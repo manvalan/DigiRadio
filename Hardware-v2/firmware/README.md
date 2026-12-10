@@ -96,6 +96,14 @@ Night mode and the sleep fade depth are firmware choices, to judge by ear.
 
 Over the air with the FeasyBlue app, as [Feasycom documents](https://document.feasycom.com/docs/fsc-audio/EN/latest/bt1058/8-firmware-upgrade.html). The firmware needs no part in it, but do not restart or update the ESP32 meanwhile: a restart turns off 3V3_AUDIO and the module with it. To check at bring-up: that the app finds the module in source mode.
 
+## First power-on
+
+1. **Without the battery**, on USB only: flash the `hwtest` of [`../firmware-tools`](../firmware-tools) (branch `claude/project-thread-9t4vtw`, PR 11) and read its report, among others the DSP SPI, PLL lock and core status with and without self boot. It also sets the charger to 256 mA.
+2. Flash this firmware with the Si4684 images in place (`idf.py --preview build`, then the `write-flash` line it prints). At first boot it writes the W25Q16 behind the Si4684 and the DSP's self boot EEPROM: keep the power on, it takes a while. Check in the log: `BQ25896 REG04` set, self boot or SPI download of the DSP, `FLASH_LOAD` of the Si4684.
+3. Join the `DigiRadio-<serial>` network, give it the Wi-Fi, then run the crystal calibration (below).
+4. Only then connect the battery: the charge current is already at the firmware's value from the first lines of the boot.
+5. Listen; tune the DSP with SigmaStudio+ over port 8086 and the settings of `/api/dsp/features`.
+
 ## To check at bring-up
 
 These were written from documents or by analogy, and only a board can confirm them.
@@ -108,8 +116,8 @@ These were written from documents or by analogy, and only a board can confirm th
 - **BT1058.** The driver follows the [AT Command Set](https://document.feasycom.com/docs/audio/BT1058_EN/latest/at-cmd-set.html): source mode, `AT+AUXCFG=3`, `AT+I2SCFG=35`, one reboot when a setting changed. Still open: that 24 bit data works with the DSP's 64 BCLK per frame (32 bit slots), and the exact reply format of `AT+MODCFG`. If that format differs, the module reboots at every boot. The scan and pairing replies come from the BT1035 parser. Feasycom has not answered about I2S slave clocking.
 - **CRC of `FLASH_CHECK_CRC32`.** AN649 does not name the polynomial; the code uses CRC-32 IEEE. A wrong guess would rewrite the flash at every boot, and the log would show it.
 - **Self boot timing.** `waitForSelfBoot()` reads the status during the attempt. If that misbehaves, the timeout still ends in a reset with SELFBOOT low and an SPI download.
-- **MAX17048 and BQ25896 registers.** Their data sheets are not in the repo.
-- **Si4684 crystal.** Run `tools/si4684_xtal_calibration.py`. The defaults are nominal frequency and CTUN 0, not the v1 trim.
+- **MAX17048 and BQ25896 registers.** Their data sheets are not in the repo. The firmware writes two BQ25896 registers, the same as the hwtest: watchdog off (REG07) and the charge current (REG04, `CONFIG_DIGIRADIO_CHARGE_CURRENT_MA`, default 1024 mA in place of 2048 mA). The log shows each write.
+- **Si4684 crystal.** Run `../../Software/tools/si4684_xtal_calibration.py --host <IP> --frequency-khz <strong FM station>`. The defaults are nominal frequency and CTUN 0, not the v1 trim; the result is kept in the identity EEPROM.
 - **PMIC_INT and MAX17048_ALERT.** One open-drain line to GPIO7, per Michele's schematic change. The firmware polls as well, so a late edge only delays a reading.
 
 ## Not done

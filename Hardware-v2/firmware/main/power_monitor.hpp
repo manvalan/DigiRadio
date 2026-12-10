@@ -17,6 +17,21 @@
 namespace power_monitor {
 
 /**
+ * @brief    limitCharging — set the BQ25896 charge current right away.
+ *
+ * @dname    limitCharging
+ * @return   n/a
+ * @pubstate turns the charger's I2C watchdog off and writes
+ *           CONFIG_DIGIRADIO_CHARGE_CURRENT_MA. Called at the start of the
+ *           boot, before the 2048 mA default can charge for long; the
+ *           power task checks it again at every poll.
+ *
+ * @author   Michele Bigi
+ * @date     2026-12-10
+ */
+void limitCharging();
+
+/**
  * @brief    start — poll both chips in a low priority task.
  *
  * @dname    start

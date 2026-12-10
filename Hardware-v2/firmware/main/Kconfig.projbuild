@@ -15,4 +15,14 @@ config DIGIRADIO_DUMP_DSP_EEPROM_BYTES
     range 32 131072
     default 65536
 
+config DIGIRADIO_CHARGE_CURRENT_MA
+    int "Battery charge current (mA)"
+    range 64 3008
+    default 1024
+    help
+        BQ25896 fast charge current, written at boot and checked at every
+        poll. The chip's default is 2048 mA, too much for the 3000 mAh
+        AFTERTECH 755060 in a closed case; 1024 mA is about 0.33 C.
+        Rounded down to 64 mA steps.
+
 endmenu

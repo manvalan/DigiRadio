@@ -25,6 +25,7 @@
 #include "audio/PresetService.hpp"
 #include "board_pins.hpp"
 #include "board_v2.hpp"
+#include "power_monitor.hpp"
 #include "bt1035/Bt1035Driver.hpp"
 #include "core/DeviceIdentity.hpp"
 #include "driver/i2c_master.h"
@@ -251,6 +252,8 @@ std::expected<void, HardwareBootError> HardwareBootstrap::boot()
     if (!board_v2::enableAnalog() || !board_v2::initBuses()) {
         return std::unexpected(HardwareBootError::Adau1701BootFailed);
     }
+    // Before anything slow: the BQ25896 starts at 2048 mA.
+    power_monitor::limitCharging();
 
     // First on the shared SPI bus: until its slave port is in SPI mode the
     // ADAU1452 would take the Si4684 traffic for I2C.
