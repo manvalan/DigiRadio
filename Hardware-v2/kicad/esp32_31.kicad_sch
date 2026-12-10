@@ -5109,10 +5109,6 @@
 		(uuid "734023a6-a465-4d02-ad7b-064ea322a7d1")
 	)
 	(no_connect
-		(at 153.67 113.03)
-		(uuid "749a683a-c889-4feb-89d2-40afab40e165")
-	)
-	(no_connect
 		(at 171.45 104.14)
 		(uuid "7fbd64c0-3e96-457f-8046-595733e799f4")
 	)
@@ -5237,16 +5233,6 @@
 			(type default)
 		)
 		(uuid "0decfa67-8de7-4073-bb56-d093bd107171")
-	)
-	(wire
-		(pts
-			(xy 153.67 104.14) (xy 153.67 113.03)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "13ab2e85-a948-4ccc-abab-4f111205ab32")
 	)
 	(wire
 		(pts
@@ -6290,6 +6276,16 @@
 	)
 	(wire
 		(pts
+			(xy 153.67 113.03) (xy 153.67 104.14)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f475fb26-0d53-45ee-a1ca-a9366b0c8fbc")
+	)
+	(wire
+		(pts
 			(xy 62.23 166.37) (xy 102.87 166.37)
 		)
 		(stroke
@@ -6757,6 +6753,17 @@
 			(justify right)
 		)
 		(uuid "70b7ccdc-ea54-4bfe-928d-a482c3d9f197")
+	)
+	(hierarchical_label "ADAU1452_SELFBOOT"
+		(shape input)
+		(at 153.67 113.03 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "7536652e-93e9-462e-b9b4-4b0c71e2b3f4")
 	)
 	(hierarchical_label "I2S_IN_ESP32_SDATA"
 		(shape input)
