@@ -17,6 +17,20 @@
 
 </div>
 
+> [!IMPORTANT]
+> **`main` now holds DigiRadio v2** (ESP32-S31, ADAU1452 DSP, BQ25896 battery charger,
+> FSC-BT1058, TOSLINK): hardware in [`Hardware-v2/`](Hardware-v2/), DSP chain in
+> [`Hardware-v2/dsp/`](Hardware-v2/dsp/), firmware in
+> [`Hardware-v2/firmware/`](Hardware-v2/firmware/).
+>
+> **DigiRadio v1** (ESP32-S3, ADAU1701, FSC-BT1035) lives on its own branch,
+> [`v1`](https://github.com/manvalan/DigiRadio/tree/v1): KiCad files, SigmaStudio
+> projects, ADAU1701 exports and the complete v1 firmware. The rest of this README
+> still describes v1.
+>
+> [`Software/`](Software/) stays in `main` because the v2 firmware builds on its
+> shared drivers, services and web server.
+
 ---
 
 ## Overview

@@ -1,7 +1,7 @@
 # DigiRadio v2 (batch 2)
 
-Hardware files for the second DigiRadio board. The first board lives in
-[`../Hardware`](../Hardware).
+Hardware files for the second DigiRadio board. The first board lives on the
+[`v1`](https://github.com/manvalan/DigiRadio/tree/v1) branch.
 
 The v2 board adds an ADAU1452 DSP. The KiCad project is in [`kicad/`](kicad/) and the
 firmware for this board in [`firmware/`](firmware/). The DSP audio chain (SigmaStudio+

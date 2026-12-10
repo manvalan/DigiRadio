@@ -1,3 +1,9 @@
+> [!NOTE]
+> In `main` this folder is the code shared with the v2 firmware
+> ([`../Hardware-v2/firmware`](../Hardware-v2/firmware)). The complete v1 firmware,
+> with the ADAU1701 SigmaStudio exports it needs to build, is on the
+> [`v1`](https://github.com/manvalan/DigiRadio/tree/v1) branch.
+
 # DigiRadio Firmware
 
 Open-source Hi-Fi DAB+/FM receiver firmware for the ESP32-S3.
