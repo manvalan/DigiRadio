@@ -70,6 +70,12 @@ constexpr int kSysCtlDeassertMs = 2500;
  *  apart. */
 constexpr int kBootBannerWaitMs = 25000;
 
+/** Diagnostic read of an optional pad; -1 where the board has none. */
+[[nodiscard]] int padLevel(int gpio) noexcept
+{
+    return gpio >= 0 ? gpio_get_level(static_cast<gpio_num_t>(gpio)) : -1;
+}
+
 void flushUartRx(int uartPort) noexcept
 {
     uart_flush_input(static_cast<uart_port_t>(uartPort));
@@ -996,8 +1002,60 @@ std::expected<void, Bt1035Error> Bt1035Driver::connectA2dp(std::string_view mac)
     return {};
 }
 
+namespace {
+
+struct Bt1058Setting {
+    const char* query;
+    const char* reply;
+    const char* set;
+};
+
+// FSC-BT1058 AT Command Set: MODCFG 1 = source; AUXCFG 3 = I2S input; I2SCFG
+// 35 = enabled, slave, 48 kHz, left aligned, 1 bit delay, 24 bit. Bit[6-5]
+// has no 32 bit value on this module, so the BT1035's 67 does not apply.
+constexpr std::array<Bt1058Setting, 3> kBt1058Settings = {{
+    {"AT+MODCFG\r\n", "+MODCFG=1", "AT+MODCFG=1\r\n"},
+    {"AT+AUXCFG\r\n", "+AUXCFG=3", "AT+AUXCFG=3\r\n"},
+    {"AT+I2SCFG\r\n", "+I2SCFG=35", "AT+I2SCFG=35\r\n"},
+}};
+
+} // namespace
+
+/**
+ * AUXCFG and I2SCFG apply only after a restart, and they persist. So compare
+ * first and reboot once, only when something changed, not at every boot.
+ */
+std::expected<void, Bt1035Error> Bt1035Driver::runBt1058Init()
+{
+    if (auto ping = sendCommand(core::Bt1035AtCommand::Ping); !ping) {
+        return ping;
+    }
+    bool changed = false;
+    for (const Bt1058Setting& setting : kBt1058Settings) {
+        const auto current = transmitAndCollect(setting.query);
+        if (current && current->find(setting.reply) != std::string::npos) {
+            continue;
+        }
+        if (auto set = transmitAndExpectOk(setting.set); !set) {
+            return set;
+        }
+        changed = true;
+    }
+    if (changed) {
+        ESP_LOGW(kTag, "BT1058 settings changed: rebooting the module");
+        (void)transmitAndExpectOk("AT+REBOOT\r\n");
+        logRawUartBoot(uartPort_);
+        uart_flush_input(static_cast<uart_port_t>(uartPort_));
+        vTaskDelay(pdMS_TO_TICKS(kPostUartMs));
+    }
+    return sendCommand(core::Bt1035AtCommand::A2dpCodecConfig);
+}
+
 std::expected<void, Bt1035Error> Bt1035Driver::runInitSequence()
 {
+    if (pins_.bt1058) {
+        return runBt1058Init();
+    }
     for (const core::Bt1035AtCommand command : core::bootInitSequence()) {
         if (auto result = transmitAndExpectOk(core::buildBt1035AtLine(command));
             !result) {
@@ -1021,8 +1079,8 @@ std::expected<void, Bt1035Error> Bt1035Driver::resetAndInitOnce()
     // a real power-cycle. Asserting RESET# is the documented way to do it.
     const auto sysCtlPin = static_cast<gpio_num_t>(pins_.sysCtlGpio);
     const auto resetPin = static_cast<gpio_num_t>(pins_.resetGpio);
-    const auto ctsPin = static_cast<gpio_num_t>(pins_.ctsGpio);
-    const auto rtsPin = static_cast<gpio_num_t>(pins_.rtsGpio);
+    const int ctsPin = pins_.ctsGpio;
+    const int rtsPin = pins_.rtsGpio;
 
     // Assert RESET# (active-low) and deassert SYS_CTRL together, held past
     // the ~1.8s Reset Protection timeout so the module actually powers
@@ -1041,11 +1099,11 @@ std::expected<void, Bt1035Error> Bt1035Driver::resetAndInitOnce()
              gpio_get_level(sysCtlPin), gpio_get_level(resetPin));
     ESP_LOGI(kTag, "before banner wait: CTS=%d (want 0, driven low) "
                    "RTS/PIO2=%d (module PA_MUTE, input)",
-             gpio_get_level(ctsPin), gpio_get_level(rtsPin));
+             padLevel(ctsPin), padLevel(rtsPin));
 
     logRawUartBoot(uartPort_);
     ESP_LOGI(kTag, "after banner wait: CTS=%d RTS/PIO2=%d",
-             gpio_get_level(ctsPin), gpio_get_level(rtsPin));
+             padLevel(ctsPin), padLevel(rtsPin));
     uart_flush_input(static_cast<uart_port_t>(uartPort_));
     vTaskDelay(pdMS_TO_TICKS(kPostUartMs));
 
@@ -1114,35 +1172,37 @@ std::expected<void, Bt1035Error> Bt1035Driver::boot()
     // matches the intermittent "0 banner bytes / silent at every baud" boot
     // (CTS read back as 1). ESP32 UART flow control stays disabled; we only
     // drive this GPIO LOW so the module is allowed to transmit.
-    gpio_config_t ctsCfg = {};
-    ctsCfg.pin_bit_mask = 1ULL << pins_.ctsGpio;
-    ctsCfg.mode = GPIO_MODE_INPUT_OUTPUT;
-    ctsCfg.pull_up_en = GPIO_PULLUP_DISABLE;
-    ctsCfg.pull_down_en = GPIO_PULLDOWN_DISABLE;
-    if (gpio_config(&ctsCfg) != ESP_OK) {
-        return std::unexpected(Bt1035Error::ResetFailed);
+    if (pins_.ctsGpio >= 0) {
+        gpio_config_t ctsCfg = {};
+        ctsCfg.pin_bit_mask = 1ULL << pins_.ctsGpio;
+        ctsCfg.mode = GPIO_MODE_INPUT_OUTPUT;
+        ctsCfg.pull_up_en = GPIO_PULLUP_DISABLE;
+        ctsCfg.pull_down_en = GPIO_PULLDOWN_DISABLE;
+        if (gpio_config(&ctsCfg) != ESP_OK) {
+            return std::unexpected(Bt1035Error::ResetFailed);
+        }
+        gpio_set_level(static_cast<gpio_num_t>(pins_.ctsGpio), 0);
     }
-    gpio_set_level(static_cast<gpio_num_t>(pins_.ctsGpio), 0);
 
-    gpio_config_t rtsCfg = {};
-    rtsCfg.pin_bit_mask = 1ULL << pins_.rtsGpio;
-    rtsCfg.mode = GPIO_MODE_INPUT;
-    rtsCfg.pull_up_en = GPIO_PULLUP_DISABLE;
-    rtsCfg.pull_down_en = GPIO_PULLDOWN_DISABLE;
-    if (gpio_config(&rtsCfg) != ESP_OK) {
-        return std::unexpected(Bt1035Error::ResetFailed);
+    if (pins_.rtsGpio >= 0) {
+        gpio_config_t rtsCfg = {};
+        rtsCfg.pin_bit_mask = 1ULL << pins_.rtsGpio;
+        rtsCfg.mode = GPIO_MODE_INPUT;
+        rtsCfg.pull_up_en = GPIO_PULLUP_DISABLE;
+        rtsCfg.pull_down_en = GPIO_PULLDOWN_DISABLE;
+        if (gpio_config(&rtsCfg) != ESP_OK) {
+            return std::unexpected(Bt1035Error::ResetFailed);
+        }
     }
 
     if (!uartInstalled_) {
-        const uart_config_t uartCfg = {
-            .baud_rate = kBaudRate,
-            .data_bits = UART_DATA_8_BITS,
-            .parity = UART_PARITY_DISABLE,
-            .stop_bits = UART_STOP_BITS_1,
-            .flow_ctrl = UART_HW_FLOWCTRL_DISABLE,
-            .rx_flow_ctrl_thresh = 0,
-            .source_clk = UART_SCLK_DEFAULT,
-        };
+        uart_config_t uartCfg = {};
+        uartCfg.baud_rate = kBaudRate;
+        uartCfg.data_bits = UART_DATA_8_BITS;
+        uartCfg.parity = UART_PARITY_DISABLE;
+        uartCfg.stop_bits = UART_STOP_BITS_1;
+        uartCfg.flow_ctrl = UART_HW_FLOWCTRL_DISABLE;
+        uartCfg.source_clk = UART_SCLK_DEFAULT;
 
         if (uart_driver_install(static_cast<uart_port_t>(uartPort_), kUartRxBuffer,
                               kUartTxBuffer, 0, nullptr, 0)
@@ -1174,7 +1234,8 @@ std::expected<void, Bt1035Error> Bt1035Driver::boot()
     ESP_LOGI(kTag, "auto-link disabled (AT+LINKCFG=0,0)");
 
     booted_ = true;
-    ESP_LOGI(kTag, "I2S slave mode enabled (AT+AUXCFG=3, AT+I2SCFG=67)");
+    ESP_LOGI(kTag, "I2S slave mode enabled (AT+AUXCFG=3, AT+I2SCFG=%d)",
+             pins_.bt1058 ? 35 : 67);
     return {};
 }
 

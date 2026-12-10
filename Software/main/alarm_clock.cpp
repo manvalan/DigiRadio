@@ -365,16 +365,7 @@ std::optional<std::string> replaceTable(std::string_view body)
 
 std::string sleepJson()
 {
-    std::int64_t deadline = 0;
-    {
-        const std::lock_guard lock(gMutex);
-        deadline = gSleepDeadlineUs;
-    }
-    const std::int64_t left = deadline == 0 ? 0 : deadline - nowUs();
-    return core::serializeSleepJson(
-        left <= 0 ? 0U
-                  : static_cast<std::uint32_t>((left + kUsPerSecond - 1)
-                                               / kUsPerSecond));
+    return core::serializeSleepJson(alarm_clock::sleepSecondsLeft());
 }
 
 std::optional<std::string> setSleep(std::string_view body)
@@ -428,6 +419,19 @@ bool start(const Services& services)
     }
     system_diag::watchTask("alarm", handle);
     return true;
+}
+
+std::uint32_t sleepSecondsLeft()
+{
+    std::int64_t deadline = 0;
+    {
+        const std::lock_guard lock(gMutex);
+        deadline = gSleepDeadlineUs;
+    }
+    const std::int64_t left = deadline == 0 ? 0 : deadline - nowUs();
+    return left <= 0 ? 0U
+                     : static_cast<std::uint32_t>((left + kUsPerSecond - 1)
+                                                  / kUsPerSecond);
 }
 
 } // namespace alarm_clock
