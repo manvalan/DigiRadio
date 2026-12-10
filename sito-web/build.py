@@ -26,6 +26,10 @@ PCBWAY_BADGE = (f'<a class="pcbway-badge" href="{PCBWAY_V2}"><img src="https://w
 FW_VERSION = "0.13.0"
 
 PAGES = ["index", "v2", "hardware", "app", "firmware", "sviluppo", "privacy"]
+# Pagine fuori dal menu, con la voce del menu da evidenziare
+SUBPAGES = {"v2-firmware": "v2", "v2-dsp": "v2"}
+FW_V2 = HW_V2 + "/firmware"
+DSP_V2 = HW_V2 + "/dsp"
 
 UI = {
     "it": {
@@ -43,8 +47,8 @@ UI = {
 }
 
 TITLES = {
-    "it": {"index": "DigiRadio", "v2": "DigiRadio v2", "hardware": "Hardware", "app": "App igiRadio", "firmware": "Firmware e aggiornamenti", "sviluppo": "Lo sviluppo", "privacy": "Privacy"},
-    "en": {"index": "DigiRadio", "v2": "DigiRadio v2", "hardware": "Hardware", "app": "igiRadio app", "firmware": "Firmware and updates", "sviluppo": "Development story", "privacy": "Privacy"},
+    "it": {"index": "DigiRadio", "v2": "DigiRadio v2", "hardware": "Hardware", "app": "App igiRadio", "firmware": "Firmware e aggiornamenti", "sviluppo": "Lo sviluppo", "privacy": "Privacy", "v2-firmware": "Il firmware della v2", "v2-dsp": "La catena DSP della v2"},
+    "en": {"index": "DigiRadio", "v2": "DigiRadio v2", "hardware": "Hardware", "app": "igiRadio app", "firmware": "Firmware and updates", "sviluppo": "Development story", "privacy": "Privacy", "v2-firmware": "The v2 firmware", "v2-dsp": "The v2 DSP chain"},
 }
 
 # ---------------------------------------------------------------- contenuti
@@ -241,7 +245,7 @@ BODY["it", "v2"] = lambda: f"""
 {PCBWAY_BADGE}
 
 <h2>Firmware e app</h2>
-<p>L'obiettivo è usare lo stesso firmware della v1, adattato ai nuovi pin e al nuovo DSP, e la stessa app <a href="app.html">igiRadio</a> per entrambe le schede.</p>
+<p>L'obiettivo è usare lo stesso firmware della v1, adattato ai nuovi pin e al nuovo DSP, e la stessa app <a href="app.html">igiRadio</a> per entrambe le schede. Il lavoro fatto finora è nella pagina <a href="v2-firmware.html">Il firmware della v2</a>.</p>
 
 <h2>Tutto aperto</h2>
 <p>Progetto KiCad, schema e distinta componenti sono nella cartella <a href="{HW_V2}">Hardware-v2</a> su GitHub, con licenza CERN-OHL-S v2. Il <a href="download/digiradio-v2-step.zip">modello 3D STEP della scheda</a> (2,6 MB, zip) si può scaricare per progettare il contenitore.</p>
@@ -318,10 +322,226 @@ BODY["en", "v2"] = lambda: f"""
 {PCBWAY_BADGE}
 
 <h2>Firmware and app</h2>
-<p>The goal is to run the same firmware as v1, adapted to the new pins and the new DSP, and the same <a href="app.html">igiRadio</a> app on both boards.</p>
+<p>The goal is to run the same firmware as v1, adapted to the new pins and the new DSP, and the same <a href="app.html">igiRadio</a> app on both boards. What has been done so far is on the <a href="v2-firmware.html">v2 firmware</a> page.</p>
 
 <h2>Fully open</h2>
 <p>The KiCad project, schematic and bill of materials are in the <a href="{HW_V2}">Hardware-v2</a> folder on GitHub, under CERN-OHL-S v2. You can download the <a href="../download/digiradio-v2-step.zip">3D STEP model of the board</a> (2.6 MB, zip), for example to design an enclosure.</p>
+"""
+
+
+BODY["it", "v2-firmware"] = lambda: f"""
+<section>
+  <p class="tag">DigiRadio v2</p>
+  <h1>Il firmware della v2</h1>
+  <p class="lead">La v2 ha due firmware: il programma audio che gira nel DSP ADAU1452 e il firmware dell'ESP32-S31, che comanda radio, Bluetooth e DSP.</p>
+</section>
+
+<div class="note"><strong>A che punto è.</strong> Entrambi si compilano, ma nessuno dei due ha mai girato: la scheda v2 non è ancora stata montata. Tutto quello che c'è in questa pagina va ancora provato sul prototipo.</div>
+
+<h2>Il programma del DSP</h2>
+<p>La v1 usa un ADAU1701, che si programma con SigmaStudio. L'ADAU1452 si programma con SigmaStudio+, che non può aprire i vecchi progetti, quindi ho rifatto il programma da zero con lo stesso percorso audio e gli stessi valori di taratura.</p>
+<div class="flow"><span class="chip">Radio · Bluetooth · ESP32 · beep</span><span class="arrow">→</span><span class="chip">Compressore</span><span class="arrow">→</span><span class="chip">EQ a 6 bande</span><span class="arrow">→</span><span class="chip">Volume</span><span class="arrow">→</span><span class="chip">Super Bass e spread stereo</span><span class="arrow">→</span><span class="chip">Bass boost</span><span class="arrow">→</span><span class="chip">Limiter</span></div>
+<p>Il programma occupa 706 parole su 8192 di memoria di programma: l'ADAU1452 ha molto spazio libero per crescere. I filtri dell'EQ e del bass boost e la curva del compressore hanno gli stessi coefficienti della v1. Il Super Bass usa invece un altro algoritmo, quindi il suono andrà giudicato a orecchio.</p>
+<p>Rispetto alla v1 c'è una sorgente in più, l'ESP32, e i livelli si leggono da celle del programma.</p>
+<p>La catena è poi cresciuta: compressore a quattro bande, EQ a dieci bande, loudness, uscite separate e suono adattivo. È tutta descritta nella pagina <a href="v2-dsp.html">La catena DSP della v2</a>.</p>
+
+<h2>Le porte audio</h2>
+<p>Tutti i clock I²S li genera il DSP, a 48 kHz, con slot da 32 bit e dati a 24 bit. Sintonizzatore, modulo Bluetooth ed ESP32 ricevono i clock.</p>
+<div class="table-wrap"><table>
+  <tr><th>Porta del DSP</th><th>Collegata a</th><th>Direzione</th></tr>
+  <tr><td>SDATA_IN0</td><td>Si4684</td><td>ingresso radio</td></tr>
+  <tr><td>SDATA_IN1</td><td>FSC-BT1058</td><td>ingresso Bluetooth</td></tr>
+  <tr><td>SDATA_IN2</td><td>ESP32-S31</td><td>ingresso webradio</td></tr>
+  <tr><td>SDATA_OUT0</td><td>FSC-BT1058</td><td>uscita Bluetooth</td></tr>
+  <tr><td>SDATA_OUT1</td><td>ESP32-S31</td><td>uscita verso l'ESP32</td></tr>
+  <tr><td>S/PDIF</td><td>TOSLINK</td><td>uscita ottica</td></tr>
+</table></div>
+
+<h2>Il firmware dell'ESP32</h2>
+<p>Tutto ciò che non dipende dalla scheda è in comune con la v1: sintonizzatore, servizi audio, web server, webradio, sveglie e aggiornamenti. Cambiano le parti legate all'hardware:</p>
+<ul>
+  <li>L'ESP32-S31 è RISC-V e richiede ESP-IDF 6.1.</li>
+  <li>Il DSP si comanda via SPI invece che I²C.</li>
+  <li>Il firmware del sintonizzatore resta nella sua flash SPI e non viene più inviato a ogni avvio.</li>
+  <li>Ci sono i driver per il caricabatterie BQ25896 e il misuratore di carica MAX17048.</li>
+</ul>
+
+<h2>Come parte il DSP</h2>
+<p>L'ADAU1452 si avvia da solo da una EEPROM da 1 Mbit. L'immagine pesa 4864 byte ed è generata da SigmaStudio+. Al primo avvio l'ESP32 la scrive nella EEPROM; se la EEPROM è vuota o l'avvio fallisce, carica il programma nel DSP via SPI.</p>
+
+<h2>Cosa resta da provare</h2>
+<ul>
+  <li>Il suono, soprattutto di Super Bass e bass boost.</li>
+  <li>Il ritorno dell'audio verso la sorgente: con il Bluetooth come ingresso, l'uscita torna allo stesso modulo.</li>
+  <li>L'avvio da EEPROM e la scrittura della EEPROM da parte dell'ESP32.</li>
+  <li>I comandi AT del BT1058, scritti partendo da quelli del BT1035.</li>
+</ul>
+
+<h2>Tutto aperto</h2>
+<p>Il firmware dell'ESP32 è nella cartella <a href="{FW_V2}">Hardware-v2/firmware</a> su GitHub, con licenza Apache 2.0. Della scheda parlo nella pagina <a href="v2.html">DigiRadio v2</a>.</p>
+"""
+
+
+BODY["en", "v2-firmware"] = lambda: f"""
+<section>
+  <p class="tag">DigiRadio v2</p>
+  <h1>The v2 firmware</h1>
+  <p class="lead">v2 has two firmwares: the audio program that runs in the ADAU1452 DSP, and the ESP32-S31 firmware, which controls the radio, Bluetooth and the DSP.</p>
+</section>
+
+<div class="note"><strong>Where it stands.</strong> Both compile, but neither has ever run: the v2 board hasn't been assembled yet. Everything on this page still has to be tried on the prototype.</div>
+
+<h2>The DSP program</h2>
+<p>v1 uses an ADAU1701, programmed with SigmaStudio. The ADAU1452 is programmed with SigmaStudio+, which can't open the old projects, so I rebuilt the program from scratch with the same audio path and the same tuning values.</p>
+<div class="flow"><span class="chip">Radio · Bluetooth · ESP32 · beep</span><span class="arrow">→</span><span class="chip">Compressor</span><span class="arrow">→</span><span class="chip">6-band EQ</span><span class="arrow">→</span><span class="chip">Volume</span><span class="arrow">→</span><span class="chip">Super Bass and stereo spread</span><span class="arrow">→</span><span class="chip">Bass boost</span><span class="arrow">→</span><span class="chip">Limiter</span></div>
+<p>The program takes 706 of the 8192 words of program memory, so the ADAU1452 has plenty of room left. The EQ and bass boost filters and the compressor curve use the same coefficients as v1. Super Bass uses a different algorithm, so its sound will have to be judged by ear.</p>
+<p>Compared with v1 there is one more source, the ESP32, and levels are read from cells in the program.</p>
+<p>The chain has grown since: a four-band compressor, a ten-band EQ, loudness, separate outputs and adaptive sound. It is all described on the <a href="v2-dsp.html">v2 DSP chain</a> page.</p>
+
+<h2>The audio ports</h2>
+<p>The DSP generates every I²S clock, at 48 kHz, with 32-bit slots and 24-bit data. The tuner, the Bluetooth module and the ESP32 receive those clocks.</p>
+<div class="table-wrap"><table>
+  <tr><th>DSP port</th><th>Connected to</th><th>Direction</th></tr>
+  <tr><td>SDATA_IN0</td><td>Si4684</td><td>radio input</td></tr>
+  <tr><td>SDATA_IN1</td><td>FSC-BT1058</td><td>Bluetooth input</td></tr>
+  <tr><td>SDATA_IN2</td><td>ESP32-S31</td><td>web radio input</td></tr>
+  <tr><td>SDATA_OUT0</td><td>FSC-BT1058</td><td>Bluetooth output</td></tr>
+  <tr><td>SDATA_OUT1</td><td>ESP32-S31</td><td>output to the ESP32</td></tr>
+  <tr><td>S/PDIF</td><td>TOSLINK</td><td>optical output</td></tr>
+</table></div>
+
+<h2>The ESP32 firmware</h2>
+<p>Everything that doesn't depend on the board is shared with v1: tuner, audio services, web server, web radio, alarms and updates. What changes is tied to the hardware:</p>
+<ul>
+  <li>The ESP32-S31 is RISC-V and needs ESP-IDF 6.1.</li>
+  <li>The DSP is controlled over SPI instead of I²C.</li>
+  <li>The tuner firmware stays in its SPI flash instead of being sent at every boot.</li>
+  <li>There are drivers for the BQ25896 charger and the MAX17048 fuel gauge.</li>
+</ul>
+
+<h2>How the DSP starts</h2>
+<p>The ADAU1452 boots by itself from a 1 Mbit EEPROM. The image is 4864 bytes and is generated by SigmaStudio+. At first boot the ESP32 writes it to the EEPROM; if the EEPROM is blank or booting fails, it loads the program into the DSP over SPI.</p>
+
+<h2>What's left to try</h2>
+<ul>
+  <li>The sound, above all Super Bass and bass boost.</li>
+  <li>Audio going back to its source: with Bluetooth as the input, the output returns to the same module.</li>
+  <li>Booting from the EEPROM, and the ESP32 writing the EEPROM.</li>
+  <li>The BT1058 AT commands, written starting from the BT1035 ones.</li>
+</ul>
+
+<h2>All open</h2>
+<p>The ESP32 firmware is in the <a href="{FW_V2}">Hardware-v2/firmware</a> folder on GitHub, under Apache 2.0. The board itself is covered on the <a href="v2.html">DigiRadio v2</a> page.</p>
+"""
+
+
+BODY["it", "v2-dsp"] = lambda: f"""
+<section>
+  <p class="tag">DigiRadio v2</p>
+  <h1>La catena DSP della v2</h1>
+  <p class="lead">Il programma audio dell'ADAU1452 riprende quello dell'ADAU1701 della v1 e aggiunge quello che il DSP più grande permette: compressione a quattro bande, EQ a dieci bande in doppia precisione, loudness, tre uscite separate e un suono che si adatta a ciò che sta suonando.</p>
+</section>
+
+<div class="note"><strong>A che punto è.</strong> Il progetto SigmaStudio+ si compila senza errori e usa il 27% della memoria di programma, ma non ha ancora girato su una scheda. Tutto quello che c'è in questa pagina va provato e ascoltato sul prototipo.</div>
+
+<figure style="margin:16px 0"><a href="img/v2-dsp-catena.png"><img src="img/v2-dsp-catena.png" width="2600" height="1600" alt="Schema a blocchi della catena DSP della v2: ingressi con trim e misuratori, selettore con mute a rampa, auto volume, compressore a 4 bande, EQ a 10 bande, EQ adattivo, Super Bass, spread, bass boost, funzioni extra, uscita Bluetooth con loudness e volume, uscite di linea verso ESP32 e TOSLINK"></a></figure>
+<p class="muted">Tocca lo schema per vederlo a piena risoluzione. In verde i nomi delle celle che il firmware scrive.</p>
+
+<h2>Il percorso del suono</h2>
+<div class="flow"><span class="chip">Radio · Bluetooth · ESP32 · beep</span><span class="arrow">→</span><span class="chip">Selettore senza click</span><span class="arrow">→</span><span class="chip">Auto volume</span><span class="arrow">→</span><span class="chip">Compressore a 4 bande</span><span class="arrow">→</span><span class="chip">EQ a 10 bande</span><span class="arrow">→</span><span class="chip">EQ adattivo</span><span class="arrow">→</span><span class="chip">Super Bass, spread, bass boost</span><span class="arrow">→</span><span class="chip">Bilanciamento, ducking, prova</span><span class="arrow">→</span><span class="chip">Uscite</span></div>
+
+<h3>Ingressi</h3>
+<p>Ogni sorgente passa per un blocco DC e per un guadagno di livello proprio, così DAB, Bluetooth e webradio arrivano alla stessa altezza. Un misuratore per canale dice al firmware quanto suona ogni ingresso.</p>
+<h3>Selezione</h3>
+<p>Il selettore ha le stesse posizioni della v1 (0 radio, 1 Bluetooth, 2 beep) più la 3, l'ESP32. Il cambio di sorgente passa da un mute con rampa: il firmware abbassa, cambia, rialza, e non si sente nessun click.</p>
+<h3>Dinamica</h3>
+<p>Un controllo automatico del volume, pesato come l'orecchio, livella stazioni e sorgenti diverse. Segue un compressore a quattro bande (tagli a 150 Hz, 1,5 kHz e 6 kHz) che usa in ogni banda la stessa curva del compressore della v1, poi un guadagno di +2 dB come nella v1.</p>
+<h3>Equalizzazione</h3>
+<p>L'EQ ha dieci bande in doppia precisione. Le prime sei sono quelle della v1, quindi i preset (Neutro, Voce, Bassi, Brillante, Loudness, Notte) funzionano come prima; le altre quattro sono libere. Dopo c'è un secondo EQ a quattro bande, quello del suono adattivo, che resta piatto finché la funzione è spenta.</p>
+<h3>Bassi e immagine stereo</h3>
+<p>Il Super Bass, cioè il bass enhancer, si accende e si spegne dall'app. Seguono lo spread stereo e il Dynamic Bass Boost, ora separato per i due canali.</p>
+<h3>Uscite</h3>
+<p>Il Bluetooth verso cuffie e casse ha loudness, volume con rampa, mute e limiter. L'uscita verso l'ESP32 e quella ottica TOSLINK sono a livello fisso, per un amplificatore esterno o per lo streaming, con il loro limiter. Ogni uscita ha un misuratore.</p>
+
+<h2>Funzioni in più</h2>
+<div class="table-wrap"><table>
+  <tr><th>Funzione</th><th>Cosa fa</th><th>Dove</th></tr>
+  <tr><td>Ducking</td><td>Il beep o un avviso abbassano la musica invece di sostituirla.</td><td>DSP</td></tr>
+  <tr><td>Sveglia e sleep in dissolvenza</td><td>Il volume sale o scende piano.</td><td>firmware</td></tr>
+  <tr><td>Modalità notte</td><td>Auto volume più stretto, bassi più contenuti, con un tasto.</td><td>firmware</td></tr>
+  <tr><td>Bilanciamento e mono</td><td>Matrice 2x2 regolabile.</td><td>DSP</td></tr>
+  <tr><td>Larghezza stereo</td><td>Regolabile dall'app.</td><td>DSP</td></tr>
+  <tr><td>VU meter</td><td>Livelli di ingressi e uscite nell'app.</td><td>DSP e app</td></tr>
+  <tr><td>Prova casse</td><td>Tono a 1 kHz e rumore rosa.</td><td>DSP</td></tr>
+  <tr><td>Ritardo TOSLINK</td><td>Fino a 150 ms, per allinearsi a TV o soundbar.</td><td>DSP</td></tr>
+</table></div>
+
+<h2>Il suono adattivo</h2>
+<p>È una funzione da attivare nell'app. Il DSP misura cinque bande (60, 200, 800, 3000 e 10000 Hz) sulla sorgente scelta; l'ESP32 le legge dieci volte al secondo e capisce se sta suonando parlato o musica, dall'andamento dei medi e da quanta energia c'è agli estremi.</p>
+<ul>
+  <li>Sul parlato toglie un po' di bassi e di rimbombo e aggiunge presenza, per capire meglio le parole.</li>
+  <li>Sulla musica avvicina lo spettro a un equilibrio morbido, compensando bassi deboli o alti spenti.</li>
+  <li>Ogni correzione resta entro 6 dB e si muove al massimo di 1,5 dB al secondo, così non si sentono salti.</li>
+  <li>Spento, l'EQ adattivo torna piatto con la stessa lentezza. I preset scelti non vengono toccati.</li>
+</ul>
+
+<h2>Tutto aperto</h2>
+<p>Progetto SigmaStudio+, script che lo ricostruisce, file esportati e codice di esempio del suono adattivo sono nella cartella <a href="{DSP_V2}">Hardware-v2/dsp</a> su GitHub. Del firmware parlo nella pagina <a href="v2-firmware.html">Il firmware della v2</a>.</p>
+"""
+
+
+BODY["en", "v2-dsp"] = lambda: f"""
+<section>
+  <p class="tag">DigiRadio v2</p>
+  <h1>The v2 DSP chain</h1>
+  <p class="lead">The ADAU1452 audio program follows the ADAU1701 one from v1 and adds what the larger DSP allows: four-band compression, a ten-band double-precision EQ, loudness, three separate outputs and a sound that adapts to what is playing.</p>
+</section>
+
+<div class="note"><strong>Where it stands.</strong> The SigmaStudio+ project compiles with no errors and uses 27% of program memory, but it hasn't run on a board yet. Everything on this page still has to be tried and listened to on the prototype.</div>
+
+<figure style="margin:16px 0"><a href="../img/v2-dsp-catena.png"><img src="../img/v2-dsp-catena.png" width="2600" height="1600" alt="Block diagram of the v2 DSP chain: inputs with trims and meters, click-free selector, auto volume, 4-band compressor, 10-band EQ, adaptive EQ, Super Bass, spread, bass boost, extra features, Bluetooth output with loudness and volume, line outputs to the ESP32 and TOSLINK"></a></figure>
+<p class="muted">Tap the diagram to see it at full size. The diagram labels are in Italian; green names are the cells the firmware writes.</p>
+
+<h2>The signal path</h2>
+<div class="flow"><span class="chip">Radio · Bluetooth · ESP32 · beep</span><span class="arrow">→</span><span class="chip">Click-free selector</span><span class="arrow">→</span><span class="chip">Auto volume</span><span class="arrow">→</span><span class="chip">4-band compressor</span><span class="arrow">→</span><span class="chip">10-band EQ</span><span class="arrow">→</span><span class="chip">Adaptive EQ</span><span class="arrow">→</span><span class="chip">Super Bass, spread, bass boost</span><span class="arrow">→</span><span class="chip">Balance, ducking, test</span><span class="arrow">→</span><span class="chip">Outputs</span></div>
+
+<h3>Inputs</h3>
+<p>Each source goes through a DC block and its own level trim, so DAB, Bluetooth and web radio arrive at the same loudness. One meter per channel tells the firmware how loud each input is.</p>
+<h3>Selection</h3>
+<p>The selector keeps the v1 positions (0 radio, 1 Bluetooth, 2 beep) and adds 3, the ESP32. Switching source goes through a ramped mute: the firmware fades down, switches and fades up, so there is no click.</p>
+<h3>Dynamics</h3>
+<p>An automatic volume control, weighted like the ear, evens out different stations and sources. Then comes a four-band compressor (crossovers at 150 Hz, 1.5 kHz and 6 kHz) that uses the v1 compressor curve in every band, followed by the same +2 dB gain as v1.</p>
+<h3>Equalisation</h3>
+<p>The EQ has ten double-precision bands. The first six are the v1 ones, so the presets (Neutral, Voice, Bass, Bright, Loudness, Night) work as before; the other four are free. After it sits a second four-band EQ for the adaptive sound, which stays flat while the feature is off.</p>
+<h3>Bass and stereo image</h3>
+<p>Super Bass, the bass enhancer, can be switched on and off from the app. Then come the stereo spread and the Dynamic Bass Boost, now separate for the two channels.</p>
+<h3>Outputs</h3>
+<p>Bluetooth to headphones and speakers has loudness, ramped volume, mute and a limiter. The output to the ESP32 and the TOSLINK optical output are at a fixed level, for an external amplifier or for streaming, with their own limiter. Every output has a meter.</p>
+
+<h2>Extra features</h2>
+<div class="table-wrap"><table>
+  <tr><th>Feature</th><th>What it does</th><th>Where</th></tr>
+  <tr><td>Ducking</td><td>A beep or a notice lowers the music instead of replacing it.</td><td>DSP</td></tr>
+  <tr><td>Fading alarm and sleep</td><td>The volume rises or falls slowly.</td><td>firmware</td></tr>
+  <tr><td>Night mode</td><td>Tighter auto volume and gentler bass, with one button.</td><td>firmware</td></tr>
+  <tr><td>Balance and mono</td><td>An adjustable 2x2 matrix.</td><td>DSP</td></tr>
+  <tr><td>Stereo width</td><td>Adjustable from the app.</td><td>DSP</td></tr>
+  <tr><td>VU meters</td><td>Input and output levels in the app.</td><td>DSP and app</td></tr>
+  <tr><td>Speaker test</td><td>A 1 kHz tone and pink noise.</td><td>DSP</td></tr>
+  <tr><td>TOSLINK delay</td><td>Up to 150 ms, to line up with a TV or soundbar.</td><td>DSP</td></tr>
+</table></div>
+
+<h2>Adaptive sound</h2>
+<p>A feature you switch on in the app. The DSP measures five bands (60, 200, 800, 3000 and 10000 Hz) of the selected source; the ESP32 reads them ten times a second and works out whether it is speech or music, from how the mids move and how much energy sits at the extremes.</p>
+<ul>
+  <li>On speech it takes away some bass and boom and adds presence, so words are clearer.</li>
+  <li>On music it nudges the spectrum towards a gentle balance, making up for weak bass or dull highs.</li>
+  <li>Each correction stays within 6 dB and moves at most 1.5 dB per second, so there are no audible jumps.</li>
+  <li>When it is off, the adaptive EQ returns to flat just as slowly. The chosen preset is never touched.</li>
+</ul>
+
+<h2>All open</h2>
+<p>The SigmaStudio+ project, the script that rebuilds it, the exported files and the adaptive sound example code are in the <a href="{DSP_V2}">Hardware-v2/dsp</a> folder on GitHub. The firmware is covered on the <a href="v2-firmware.html">v2 firmware</a> page.</p>
 """
 
 
@@ -846,7 +1066,7 @@ def page(lang, name):
     prefix = "" if lang == "it" else "../"
     other_prefix = "en/" if lang == "it" else "../"
     nav = "".join(
-        f'<a href="{p}.html"{" aria-current=\"page\"" if p == name else ""}>{ui["nav"][p]}</a>'
+        f'<a href="{p}.html"{" aria-current=\"page\"" if p == SUBPAGES.get(name, name) else ""}>{ui["nav"][p]}</a>'
         for p in PAGES)
     title = TITLES[lang][name]
     full_title = title if name == "index" else f"{title} · DigiRadio"
@@ -889,7 +1109,7 @@ def main():
     (OUT / "en").mkdir(exist_ok=True)
     shutil.copy(HERE / "style.css", OUT / "style.css")
     for lang in ("it", "en"):
-        for name in PAGES:
+        for name in PAGES + list(SUBPAGES):
             dest = OUT / (f"{name}.html" if lang == "it" else f"en/{name}.html")
             dest.write_text(page(lang, name), encoding="utf-8")
     print("ok:", OUT)
