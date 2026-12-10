@@ -25,17 +25,24 @@ PCBWAY_BADGE = (f'<a class="pcbway-badge" href="{PCBWAY_V2}"><img src="https://w
                 'alt="PCB from PCBWay" /></a>')
 FW_VERSION = "0.13.0"
 
-PAGES = ["index", "v2", "hardware", "app", "firmware", "sviluppo", "privacy"]
+PAGES = ["index", "hardware", "app", "firmware", "sviluppo", "v1", "privacy"]
+# Pagine fuori dal menu, con la voce del menu da evidenziare
+SUBPAGES = {"v1-firmware": "v1", "v2-boardlab": "hardware", "v2-dsp": "firmware"}
+# Vecchi indirizzi, per i link già pubblicati altrove
+REDIRECTS = {"v2": "hardware", "v2-firmware": "firmware"}
+# Sul branch finché non è unito a main, dove c'è ancora il vecchio README
+FW_V2 = "https://github.com/manvalan/DigiRadio/tree/claude/project-thread-cfbv5f/Hardware-v2/firmware"
+DSP_V2 = "https://github.com/manvalan/DigiRadio/tree/claude/adau1452-dsp-chain/Hardware-v2/dsp"  # finché la PR 12 non è unita
 
 UI = {
     "it": {
-        "nav": {"index": "Home", "v2": "Novità v2", "hardware": "Hardware", "app": "App iOS", "firmware": "Firmware", "sviluppo": "Sviluppo", "privacy": "Privacy"},
+        "nav": {"index": "Home", "hardware": "Hardware", "app": "App iOS", "firmware": "Firmware", "sviluppo": "Sviluppo", "v1": "La v1", "privacy": "Privacy"},
         "other": "English", "other_code": "en",
         "footer": "DigiRadio è un progetto open source di Michele Bigi. Hardware CERN-OHL-S v2, firmware Apache 2.0.",
         "desc": "DigiRadio: ricevitore DAB+/FM open source con DSP e uscita Bluetooth aptX Adaptive, e la sua app per iPhone e iPad.",
     },
     "en": {
-        "nav": {"index": "Home", "v2": "New: v2", "hardware": "Hardware", "app": "iOS app", "firmware": "Firmware", "sviluppo": "Development", "privacy": "Privacy"},
+        "nav": {"index": "Home", "hardware": "Hardware", "app": "iOS app", "firmware": "Firmware", "sviluppo": "Development", "v1": "v1", "privacy": "Privacy"},
         "other": "Italiano", "other_code": "it",
         "footer": "DigiRadio is an open-source project by Michele Bigi. Hardware CERN-OHL-S v2, firmware Apache 2.0.",
         "desc": "DigiRadio: an open-source DAB+/FM receiver with a DSP and aptX Adaptive Bluetooth output, and its iPhone and iPad app.",
@@ -43,11 +50,35 @@ UI = {
 }
 
 TITLES = {
-    "it": {"index": "DigiRadio", "v2": "DigiRadio v2", "hardware": "Hardware", "app": "App igiRadio", "firmware": "Firmware e aggiornamenti", "sviluppo": "Lo sviluppo", "privacy": "Privacy"},
-    "en": {"index": "DigiRadio", "v2": "DigiRadio v2", "hardware": "Hardware", "app": "igiRadio app", "firmware": "Firmware and updates", "sviluppo": "Development story", "privacy": "Privacy"},
+    "it": {"index": "DigiRadio", "hardware": "Hardware", "app": "App igiRadio", "firmware": "Il firmware della v2", "sviluppo": "Lo sviluppo", "v1": "DigiRadio v1", "privacy": "Privacy", "v1-firmware": "Il firmware della v1", "v2-boardlab": "Il report BoardLab della v2", "v2-dsp": "La catena DSP della v2"},
+    "en": {"index": "DigiRadio", "hardware": "Hardware", "app": "igiRadio app", "firmware": "The v2 firmware", "sviluppo": "Development story", "v1": "DigiRadio v1", "privacy": "Privacy", "v1-firmware": "The v1 firmware", "v2-boardlab": "The v2 BoardLab report", "v2-dsp": "The v2 DSP chain"},
 }
 
 # ---------------------------------------------------------------- contenuti
+
+# Citazioni letterali dai report BoardLab: (report, id, testo it, testo en)
+BL_QUOTES = {
+    "verdict": ("12", "verdict", "No open blockers. 10 items remain to review. You can order if you knowingly accept them.", None),
+    "vbusdist": ("12", "PCB-U10-020", "The extraction gives no max_distance_mm, so this is judged on distance, not on a violated limit.", None),
+    "pullup": ("2", "PCB-U2-005", "At every power-up and whenever firmware clears ENABLE_ANALOG, U13's CS and SPI/I2S inputs sit at 3.3 V while its IOVDD is 0 V, forward-biasing the input ESD diodes and phantom-powering the 3V3_AUDIO rail through the 10 kΩ pull-ups", None),
+    "reset": ("1", "PCB-U13-003", "U2 radio tx radiates into U13 logic in near (60.9, 111.0) mm: about 150 mV induced against 120 mV (-2 dB margin).", None),
+    "enable": ("3", "U4-070", "Increase the EN divider margin: change R28 from 68 kΩ to 100 kΩ (EN = 3.3 V × 100/200 = 1.65 V, margin 0.45 V over VIH max)", None),
+    "dvdd": ("7", "PCB-U13-007", "1V2 (U13 DVDD pins 20/35/53/71) carries four 100 nF (C44, C49, C50, C64), four 10 nF (C67–C70), two 10 µF (C61, C80) and ferrite FB4; there is no 1 µF capacitor on the rail.", None),
+    "flash": ("8", "PCB-U7-001", "U7 W25Q16JW: il footprint è un SOIJ / SOP 5,28 mm (208 mil) (scarto 0.07 mm), il contenitore reale è SOIC 3,9 mm (150 mil): scarto 1.40 mm.", "U7 W25Q16JW: the footprint is a SOIJ / SOP 5.28 mm (208 mil) (deviation 0.07 mm), the real package is SOIC 3.9 mm (150 mil): deviation 1.40 mm."),
+    "crystal": ("8", "PCB-Y3-001", "condensatori che centrano CL 10 pF: 11.6 pF per lato (E12 12 pF, E24 12 pF)", "capacitors that centre CL 10 pF: 11.6 pF per side (E12 12 pF, E24 12 pF)"),
+    "vbus": ("11", "PCB-U10-010", "V_USB (U10 pin 1, VBUS) carries only C10 = 100 nF (0603, 7.4 mm from U10) and C12 = 10 µF (1206, 7.0 mm from U10); there is no 1 µF ceramic on VBUS.", None),
+    "led": ("1", "U6-056", "a positive rail that is above the LED's 3.3 V forward voltage (the board's 5 V rail; a 3.3 V rail leaves no headroom for this part)", None),
+    "charge": ("8", "U10-096", "The design is only safe if firmware keeps ICHG at or below 2 A, or if the connector is upgraded.", None),
+}
+
+
+def bl_quote(key, lang):
+    report, ref, it, en = BL_QUOTES[key]
+    text = (en or it) if lang == "en" else it
+    note = " (translated)" if lang == "en" and en else ""
+    return f'<blockquote>{text}<cite>BoardLab, report {report} · {ref}{note}</cite></blockquote>'
+
+
 
 def flow():
     return ('<div class="flow"><span class="chip">FM / DAB+</span><span class="arrow">→</span>'
@@ -63,8 +94,37 @@ def links_cards(lang):
   <a class="card" href="{GITHUB}"><h3>GitHub</h3><p class="muted">{"Schema, Gerber, BOM e firmware." if it else "Schematic, Gerbers, BOM and firmware."}</p></a>
   <a class="card" href="{HACKADAY}"><h3>Hackaday.io</h3><p class="muted">{"La storia del progetto e i log." if it else "Project story and logs."}</p></a>
   <a class="card" href="{HACKSTER}"><h3>Hackster.io</h3><p class="muted">{"Il progetto con schema e componenti." if it else "The project with schematic and parts."}</p></a>
-  <a class="card" href="{PCBWAY}"><h3>PCBWay</h3><p class="muted">{"Ordina la scheda già pronta." if it else "Order the board."}</p></a>
+  <a class="card" href="{PCBWAY_V2}"><h3>PCBWay</h3><p class="muted">{"La v2 con Gerber e distinta componenti." if it else "v2 with Gerbers and bill of materials."}</p></a>
 </div>"""
+
+
+def board_3d(lang, prefix):
+    it = lang == "it"
+    alt = "Modello 3D della scheda DigiRadio v2" if it else "3D model of the DigiRadio v2 board"
+    buttons = (("0deg 0deg 90%", "Sopra", "Top"), ("0deg 180deg 90%", "Sotto", "Bottom"), ("45deg 60deg 90%", "Di lato", "Angle"))
+    views = "".join(f'<button type="button" data-orbit="{o}">{i if it else e}</button>' for o, i, e in buttons)
+    spin = "Rotazione" if it else "Spin"
+    hint = "Trascina per ruotare, pizzica o usa la rotella per lo zoom." if it else "Drag to rotate, pinch or scroll to zoom."
+    return f"""<figure class="board3d">
+  <model-viewer id="board3d" src="{prefix}3d/digiradio-v2.glb" poster="{prefix}img/v2-render.jpg" alt="{alt}" camera-controls touch-action="pan-y" auto-rotate rotation-per-second="12deg" auto-rotate-delay="0" camera-orbit="45deg 60deg 90%" tone-mapping="neutral" shadow-intensity="0.6" exposure="1" interaction-prompt="none" loading="eager"></model-viewer>
+  <figcaption><span class="b3d-views">{views}<button type="button" data-spin aria-pressed="true">{spin}</button></span><span class="muted">{hint}</span></figcaption>
+</figure>
+<script>self.ModelViewerElement = {{ meshoptDecoderLocation: "{prefix}js/meshopt_decoder.js" }};</script>
+<script type="module" src="{prefix}js/model-viewer-4.4.0.min.js"></script>
+<script>
+(function () {{
+  var v = document.getElementById("board3d");
+  document.querySelectorAll(".board3d [data-orbit]").forEach(function (b) {{
+    b.addEventListener("click", function () {{ v.cameraOrbit = b.dataset.orbit; }});
+  }});
+  var s = document.querySelector(".board3d [data-spin]");
+  s.addEventListener("click", function () {{
+    var on = !v.hasAttribute("auto-rotate");
+    v.toggleAttribute("auto-rotate", on);
+    s.setAttribute("aria-pressed", on);
+  }});
+}})();
+</script>"""
 
 
 BODY = {}
@@ -75,22 +135,23 @@ BODY["it", "index"] = lambda: f"""
     <h1>DigiRadio</h1>
     <p class="lead">Una radio DAB+ e FM open source che manda l'audio alle tue cuffie o alla tua cassa Bluetooth in aptX Adaptive, con un DSP nel mezzo e un'app per iPhone e iPad.</p>
     <div class="buttons">
-      <a class="btn primary" href="v2.html">Scopri la v2</a>
-      <a class="btn" href="hardware.html">Com'è fatta</a>
+      <a class="btn primary" href="hardware.html">Com'è fatta</a>
       <a class="btn" href="app.html">L'app igiRadio</a>
       <a class="btn" href="{GITHUB}">GitHub</a>
     </div>
   </div>
-  <img src="img/scheda.jpg" width="1600" height="1200" alt="La scheda DigiRadio montata: ESP32-S3, sintonizzatore Si4684, DSP ADAU1701 e modulo Bluetooth Feasycom">
+  {board_3d("it", "")}
 </section>
 
-<a class="banner" href="v2.html">
-  <img src="img/v2-render.jpg" width="974" height="1080" alt="Render 3D della scheda DigiRadio v2">
+<div class="note"><strong>A che punto è.</strong> Il progetto della v2 è completo e verificato, e il prossimo passo è montare il primo prototipo: per ora qui vedi il modello 3D, le foto arriveranno con la scheda. Le funzioni descritte sono quelle del firmware in uso sulla v1, e sulla v2 vanno ancora provate.</div>
+
+<a class="banner" href="v1.html">
+  <img src="img/scheda.jpg" width="1600" height="1200" alt="La scheda DigiRadio v1 montata">
   <div>
-    <span class="tag">Novità</span>
-    <h2>DigiRadio v2</h2>
-    <p>Va a batteria, ha un DSP ADAU1452 molto più potente, il Bluetooth FSC-BT1058 e un'uscita ottica S/PDIF. Tutto su una scheda a 6 strati da 60 × 80 mm.</p>
-    <span class="more">Scopri la v2 →</span>
+    <span class="tag">Prima versione</span>
+    <h2>DigiRadio v1</h2>
+    <p>La scheda da cui è partito tutto, montata e in uso: DSP ADAU1701, Bluetooth FSC-BT1035, alimentazione USB-C, su 6 strati da 50 × 90 mm.</p>
+    <span class="more">Scopri la v1 →</span>
   </div>
 </a>
 
@@ -99,17 +160,18 @@ BODY["it", "index"] = lambda: f"""
 
 <h2>Come funziona</h2>
 <p>Il percorso audio è tutto digitale, I²S a 48 kHz e 24 bit: nessuna conversione tra il sintonizzatore e il Bluetooth. L'unico DAC è quello delle cuffie o della cassa.</p>
-{flow()}
+{flow_v2("it")}
 
 <div class="cards">
   <div class="card"><h3>Radio</h3><p>DAB+, DAB e FM con RDS, testi scorrevoli, slideshow, frequenze alternative e scansione della banda.</p></div>
   <div class="card"><h3>Webradio e telefono</h3><p>Le webradio e l'audio del telefono via Wi-Fi passano dallo stesso DSP e arrivano in Bluetooth.</p></div>
-  <div class="card"><h3>Suono</h3><p>Equalizzatore, preset audio, bassi e stereo allargato, calcolati dal SigmaDSP ADAU1701.</p></div>
+  <div class="card"><h3>Suono</h3><p>Equalizzatore, preset audio, bassi e stereo allargato, calcolati dal SigmaDSP ADAU1452.</p></div>
   <div class="card"><h3>Sveglia</h3><p>Sveglie, timer di spegnimento e orologio sincronizzato via Internet.</p></div>
+  <div class="card"><h3>Batteria e uscita ottica</h3><p>Funziona a batteria con misura della carica, e con l'uscita S/PDIF si collega anche a un amplificatore o a una soundbar.</p></div>
 </div>
 
 <h2>Tutto aperto</h2>
-<p>Schema, PCB, distinta componenti e firmware sono pubblici: l'hardware con licenza CERN-OHL-S v2, il firmware con Apache 2.0. Su GitHub trovi la <a href="{HW_V1}">scheda v1</a> e la <a href="{HW_V2}">scheda v2</a>, che è anche <a href="{PCBWAY_V2}">su PCBWay</a>.</p>
+<p>Schema, PCB, distinta componenti e firmware sono pubblici: l'hardware con licenza CERN-OHL-S v2, il firmware con Apache 2.0. Su GitHub trovi la <a href="{HW_V2}">scheda v2</a>, che è anche <a href="{PCBWAY_V2}">su PCBWay</a>, e la <a href="{HW_V1}">scheda v1</a>.</p>
 {PCBWAY_BADGE}
 {links_cards("it")}
 """
@@ -120,22 +182,23 @@ BODY["en", "index"] = lambda: f"""
     <h1>DigiRadio</h1>
     <p class="lead">An open-source DAB+ and FM radio that sends its audio to your Bluetooth headphones or speaker in aptX Adaptive, with a DSP in the middle and an iPhone and iPad app.</p>
     <div class="buttons">
-      <a class="btn primary" href="v2.html">Meet v2</a>
-      <a class="btn" href="hardware.html">How it's built</a>
+      <a class="btn primary" href="hardware.html">How it's built</a>
       <a class="btn" href="app.html">The igiRadio app</a>
       <a class="btn" href="{GITHUB}">GitHub</a>
     </div>
   </div>
-  <img src="../img/scheda.jpg" width="1600" height="1200" alt="The assembled DigiRadio board: ESP32-S3, Si4684 tuner, ADAU1701 DSP and Feasycom Bluetooth module">
+  {board_3d("en", "../")}
 </section>
 
-<a class="banner" href="v2.html">
-  <img src="../img/v2-render.jpg" width="974" height="1080" alt="3D render of the DigiRadio v2 board">
+<div class="note"><strong>Status.</strong> The v2 design is complete and checked, and the next step is to assemble the first prototype: for now you see the 3D model here, and photos will come with the board. The features described are those of the firmware running on v1, and they still have to be tested on v2.</div>
+
+<a class="banner" href="v1.html">
+  <img src="../img/scheda.jpg" width="1600" height="1200" alt="The assembled DigiRadio v1 board">
   <div>
-    <span class="tag">New</span>
-    <h2>DigiRadio v2</h2>
-    <p>It runs on a battery and has a much more powerful ADAU1452 DSP, the FSC-BT1058 Bluetooth module and an optical S/PDIF output. All on a 6-layer, 60 × 80 mm board.</p>
-    <span class="more">Meet v2 →</span>
+    <span class="tag">First version</span>
+    <h2>DigiRadio v1</h2>
+    <p>The board where it all started, assembled and in use: ADAU1701 DSP, FSC-BT1035 Bluetooth, USB-C power, on 6 layers and 50 × 90 mm.</p>
+    <span class="more">Meet v1 →</span>
   </div>
 </a>
 
@@ -144,17 +207,18 @@ BODY["en", "index"] = lambda: f"""
 
 <h2>How it works</h2>
 <p>The audio path is fully digital, I²S at 48 kHz and 24 bits: no conversions between the tuner and the Bluetooth link. The only DAC is the one in your headphones or speaker.</p>
-{flow()}
+{flow_v2("en")}
 
 <div class="cards">
   <div class="card"><h3>Radio</h3><p>DAB+, DAB and FM with RDS, scrolling text, slideshow, alternate frequencies and band scan.</p></div>
   <div class="card"><h3>Web radio and phone</h3><p>Web radio and your phone's audio over Wi-Fi go through the same DSP and out over Bluetooth.</p></div>
-  <div class="card"><h3>Sound</h3><p>Equaliser, audio presets, bass and stereo enhancement, computed by the ADAU1701 SigmaDSP.</p></div>
+  <div class="card"><h3>Sound</h3><p>Equaliser, audio presets, bass and stereo enhancement, computed by the ADAU1452 SigmaDSP.</p></div>
   <div class="card"><h3>Alarm clock</h3><p>Alarms, sleep timer and a clock synced over the Internet.</p></div>
+  <div class="card"><h3>Battery and optical out</h3><p>It runs on a battery with a fuel gauge, and the S/PDIF output also connects it to an amplifier or a soundbar.</p></div>
 </div>
 
 <h2>Fully open</h2>
-<p>Schematic, PCB, bill of materials and firmware are public: hardware under CERN-OHL-S v2, firmware under Apache 2.0. On GitHub you'll find <a href="{HW_V1}">board v1</a> and <a href="{HW_V2}">board v2</a>, which is also <a href="{PCBWAY_V2}">on PCBWay</a>.</p>
+<p>Schematic, PCB, bill of materials and firmware are public: hardware under CERN-OHL-S v2, firmware under Apache 2.0. On GitHub you'll find <a href="{HW_V2}">board v2</a>, which is also <a href="{PCBWAY_V2}">on PCBWay</a>, and <a href="{HW_V1}">board v1</a>.</p>
 {PCBWAY_BADGE}
 {links_cards("en")}
 """
@@ -170,12 +234,12 @@ def flow_v2(lang):
             f'<span class="chip">S/PDIF {out}</span></div>')
 
 
-BODY["it", "v2"] = lambda: f"""
+BODY["it", "hardware"] = lambda: f"""
 <section class="hero">
   <div>
-    <p class="tag">Novità</p>
+    <p class="tag">Versione attuale</p>
     <h1>DigiRadio v2</h1>
-    <p class="lead">La seconda versione di DigiRadio va a batteria, ha un DSP molto più potente e un'uscita ottica S/PDIF. Tutto su una scheda a 6 strati da 60 × 80 mm.</p>
+    <p class="lead">DigiRadio va a batteria, ha un DSP molto più potente e un'uscita ottica S/PDIF. Tutto su una scheda a 6 strati da 60 × 80 mm.</p>
     <div class="buttons">
       <a class="btn primary" href="{PCBWAY_V2}">Il progetto su PCBWay</a>
       <a class="btn" href="{HW_V2}">File KiCad su GitHub</a>
@@ -187,7 +251,7 @@ BODY["it", "v2"] = lambda: f"""
 
 <div class="note"><strong>A che punto è.</strong> Il progetto è completo e verificato: DRC con 0 errori, schema e PCB allineati, 0 bloccanti nella revisione di <a href="https://boardlab.it">BoardLab</a>. Il prossimo passo è produrre e montare il primo prototipo.</div>
 
-<h2>Cosa cambia rispetto alla v1</h2>
+<h2>Cosa cambia rispetto alla <a href="v1.html">v1</a></h2>
 <div class="table-wrap"><table>
   <tr><th></th><th>v1</th><th>v2</th></tr>
   <tr><td>DSP</td><td>ADAU1701</td><td><strong>ADAU1452</strong>: molta più potenza di calcolo, più porte I²S, ASRC, avvio da EEPROM</td></tr>
@@ -210,13 +274,13 @@ BODY["it", "v2"] = lambda: f"""
 </div>
 
 <h2>A batteria</h2>
-<p>La v2 è pensata per essere portatile. Un BQ25896 di Texas Instruments carica la batteria dalla USB-C e un MAX17048 misura quanta carica resta, così l'app potrà mostrarla.</p>
+<p>La radio è pensata per essere portatile. Un BQ25896 di Texas Instruments carica la batteria dalla USB-C e un MAX17048 misura quanta carica resta, così l'app potrà mostrarla.</p>
 <ul>
   <li>Due buck-boost TPS63031 per le 3,3 V digitale e audio, separate.</li>
   <li>Un LDO TPS7A20 a basso rumore per la 1,8 V del sintonizzatore.</li>
   <li>Un buck TLV62568 per la 1,2 V del core del DSP.</li>
 </ul>
-<p class="muted">Per la batteria sto valutando due celle 18650 in parallelo oppure una batteria slim: la scelta non è ancora fatta.</p>
+<p class="muted">La batteria è una Li-ion piatta da 3000 mAh, 60 × 50 × 7,5 mm, che sta nel guscio inferiore del contenitore.</p>
 
 <h2>La scheda</h2>
 <p>Sei strati a impedenza controllata, 50 Ω per la RF e 90 Ω differenziali per l'USB, in 60 × 80 mm. Tocca un'immagine per vederla a piena risoluzione.</p>
@@ -234,25 +298,25 @@ BODY["it", "v2"] = lambda: f"""
 </div>
 
 <h2>Verificata con BoardLab</h2>
-<p>Prima di ordinarla ho fatto revisionare la scheda da <a href="https://boardlab.it">BoardLab</a>, un software di analisi dei PCB che sviluppo io. Legge schema, layout e il datasheet di ogni integrato e dice se la scheda si può ordinare, citando la pagina del datasheet da cui viene ogni osservazione. Sulle revisioni precedenti ha trovato problemi veri, come pull-up I²C mancanti, il carico e il drive level dei quarzi e il filtro del PLL del DSP. La storia completa è nella pagina <a href="sviluppo.html#boardlab">Sviluppo</a>.</p>
+<p>Prima di ordinarla ho fatto revisionare la scheda da <a href="https://boardlab.it">BoardLab</a>, un software di analisi dei PCB che sviluppo io. Legge schema, layout e il datasheet di ogni integrato e dice se la scheda si può ordinare, citando la pagina del datasheet da cui viene ogni osservazione. Sulle revisioni precedenti ha trovato problemi veri, come pull-up I²C mancanti, il carico e il drive level dei quarzi e il filtro del PLL del DSP. La storia completa è nella pagina <a href="sviluppo.html#boardlab">Sviluppo</a>, e il risultato commentato punto per punto è nel <a href="v2-boardlab.html">report BoardLab della v2</a>.</p>
 
 <h2>Produzione</h2>
 <p>Il progetto è pubblicato su <a href="{PCBWAY_V2}">PCBWay</a>, con Gerber e distinta componenti, e partecipa al loro 9° Project Design Contest. Questa volta la scheda la monto io: da PCBWay ordino solo le PCB e i componenti li saldo a mano.</p>
 {PCBWAY_BADGE}
 
 <h2>Firmware e app</h2>
-<p>L'obiettivo è usare lo stesso firmware della v1, adattato ai nuovi pin e al nuovo DSP, e la stessa app <a href="app.html">igiRadio</a> per entrambe le schede.</p>
+<p>L'obiettivo è usare lo stesso firmware della v1, adattato ai nuovi pin e al nuovo DSP, e la stessa app <a href="app.html">igiRadio</a> per entrambe le schede. Il lavoro fatto finora è nella pagina <a href="firmware.html">Il firmware della v2</a>.</p>
 
 <h2>Tutto aperto</h2>
 <p>Progetto KiCad, schema e distinta componenti sono nella cartella <a href="{HW_V2}">Hardware-v2</a> su GitHub, con licenza CERN-OHL-S v2. Il <a href="download/digiradio-v2-step.zip">modello 3D STEP della scheda</a> (2,6 MB, zip) si può scaricare per progettare il contenitore.</p>
 """
 
-BODY["en", "v2"] = lambda: f"""
+BODY["en", "hardware"] = lambda: f"""
 <section class="hero">
   <div>
-    <p class="tag">New</p>
+    <p class="tag">Current version</p>
     <h1>DigiRadio v2</h1>
-    <p class="lead">The second version of DigiRadio runs on a battery and has a much more powerful DSP and an optical S/PDIF output. All on a 6-layer, 60 × 80 mm board.</p>
+    <p class="lead">DigiRadio runs on a battery and has a much more powerful DSP and an optical S/PDIF output. All on a 6-layer, 60 × 80 mm board.</p>
     <div class="buttons">
       <a class="btn primary" href="{PCBWAY_V2}">The project on PCBWay</a>
       <a class="btn" href="{HW_V2}">KiCad files on GitHub</a>
@@ -264,7 +328,7 @@ BODY["en", "v2"] = lambda: f"""
 
 <div class="note"><strong>Status.</strong> The design is complete and checked: 0 DRC errors, schematic and PCB in sync, 0 blockers in the <a href="https://boardlab.it">BoardLab</a> review. The next step is to fabricate and assemble the first prototype.</div>
 
-<h2>What changes from v1</h2>
+<h2>What changes from <a href="v1.html">v1</a></h2>
 <div class="table-wrap"><table>
   <tr><th></th><th>v1</th><th>v2</th></tr>
   <tr><td>DSP</td><td>ADAU1701</td><td><strong>ADAU1452</strong>: far more processing power, more I²S ports, ASRCs, self-boot from EEPROM</td></tr>
@@ -287,13 +351,13 @@ BODY["en", "v2"] = lambda: f"""
 </div>
 
 <h2>On battery</h2>
-<p>v2 is designed to be portable. A Texas Instruments BQ25896 charges the battery from USB-C and a MAX17048 fuel gauge reports how much charge is left, so the app can show it.</p>
+<p>The radio is designed to be portable. A Texas Instruments BQ25896 charges the battery from USB-C and a MAX17048 fuel gauge reports how much charge is left, so the app can show it.</p>
 <ul>
   <li>Two TPS63031 buck-boost converters for separate digital and audio 3.3 V rails.</li>
   <li>A low-noise TPS7A20 LDO for the tuner's 1.8 V rail.</li>
   <li>A TLV62568 buck for the DSP's 1.2 V core.</li>
 </ul>
-<p class="muted">For the battery I'm weighing two 18650 cells in parallel or a slim pack: the choice isn't made yet.</p>
+<p class="muted">The battery is a flat 3000 mAh Li-ion pack, 60 × 50 × 7.5 mm, which fits in the lower shell of the case.</p>
 
 <h2>The board</h2>
 <p>Six impedance-controlled layers, 50 Ω for RF and 90 Ω differential for USB, in 60 × 80 mm. Tap an image for full resolution.</p>
@@ -311,17 +375,311 @@ BODY["en", "v2"] = lambda: f"""
 </div>
 
 <h2>Checked with BoardLab</h2>
-<p>Before ordering, I had the board reviewed by <a href="https://boardlab.it">BoardLab</a>, a PCB analysis tool I develop. It reads the schematic, the layout and the datasheet of every IC and tells you whether the board can be ordered, citing the datasheet page behind each finding. On earlier revisions it caught real issues, such as missing I²C pull-ups, crystal load and drive level, and the DSP PLL filter. The full story is on the <a href="sviluppo.html#boardlab">Development</a> page.</p>
+<p>Before ordering, I had the board reviewed by <a href="https://boardlab.it">BoardLab</a>, a PCB analysis tool I develop. It reads the schematic, the layout and the datasheet of every IC and tells you whether the board can be ordered, citing the datasheet page behind each finding. On earlier revisions it caught real issues, such as missing I²C pull-ups, crystal load and drive level, and the DSP PLL filter. The full story is on the <a href="sviluppo.html#boardlab">Development</a> page, and the result, with comments point by point, is in the <a href="v2-boardlab.html">v2 BoardLab report</a>.</p>
 
 <h2>Fabrication</h2>
 <p>The project is published on <a href="{PCBWAY_V2}">PCBWay</a>, with Gerbers and bill of materials, and is entered in their 9th Project Design Contest. This time I'm assembling the board myself: I order only the bare PCBs from PCBWay and solder the parts by hand.</p>
 {PCBWAY_BADGE}
 
 <h2>Firmware and app</h2>
-<p>The goal is to run the same firmware as v1, adapted to the new pins and the new DSP, and the same <a href="app.html">igiRadio</a> app on both boards.</p>
+<p>The goal is to run the same firmware as v1, adapted to the new pins and the new DSP, and the same <a href="app.html">igiRadio</a> app on both boards. What has been done so far is on the <a href="firmware.html">v2 firmware</a> page.</p>
 
 <h2>Fully open</h2>
 <p>The KiCad project, schematic and bill of materials are in the <a href="{HW_V2}">Hardware-v2</a> folder on GitHub, under CERN-OHL-S v2. You can download the <a href="../download/digiradio-v2-step.zip">3D STEP model of the board</a> (2.6 MB, zip), for example to design an enclosure.</p>
+"""
+
+
+BODY["it", "firmware"] = lambda: f"""
+<section>
+  <p class="tag">DigiRadio v2</p>
+  <h1>Il firmware della v2</h1>
+  <p class="lead">La v2 ha due firmware: il programma audio che gira nel DSP ADAU1452 e il firmware dell'ESP32-S31, che comanda radio, Bluetooth e DSP.</p>
+</section>
+
+<div class="note"><strong>A che punto è.</strong> Entrambi si compilano, ma nessuno dei due ha mai girato: la scheda v2 non è ancora stata montata. Tutto quello che c'è in questa pagina va ancora provato sul prototipo. Il firmware pubblicato e aggiornabile dall'app è quello della <a href="v1-firmware.html">v1</a>.</div>
+
+<h2>Il programma del DSP</h2>
+<p>La v1 usa un ADAU1701, che si programma con SigmaStudio. L'ADAU1452 si programma con SigmaStudio+, che non può aprire i vecchi progetti, quindi ho rifatto il programma da zero con lo stesso percorso audio e gli stessi valori di taratura.</p>
+<div class="flow"><span class="chip">Radio · Bluetooth · ESP32 · beep</span><span class="arrow">→</span><span class="chip">Compressore</span><span class="arrow">→</span><span class="chip">EQ a 6 bande</span><span class="arrow">→</span><span class="chip">Volume</span><span class="arrow">→</span><span class="chip">Super Bass e spread stereo</span><span class="arrow">→</span><span class="chip">Bass boost</span><span class="arrow">→</span><span class="chip">Limiter</span></div>
+<p>Il programma occupa 706 parole su 8192 di memoria di programma: l'ADAU1452 ha molto spazio libero per crescere. I filtri dell'EQ e del bass boost e la curva del compressore hanno gli stessi coefficienti della v1. Il Super Bass usa invece un altro algoritmo, quindi il suono andrà giudicato a orecchio.</p>
+<p>Rispetto alla v1 c'è una sorgente in più, l'ESP32, e i livelli si leggono da celle del programma.</p>
+<p>La catena è poi cresciuta: compressore a quattro bande, EQ a dieci bande, loudness, uscite separate e suono adattivo. È tutta descritta nella pagina <a href="v2-dsp.html">La catena DSP della v2</a>.</p>
+
+<h2>Le porte audio</h2>
+<p>Tutti i clock I²S li genera il DSP, a 48 kHz, con slot da 32 bit e dati a 24 bit. Sintonizzatore, modulo Bluetooth ed ESP32 ricevono i clock.</p>
+<div class="table-wrap"><table>
+  <tr><th>Porta del DSP</th><th>Collegata a</th><th>Direzione</th></tr>
+  <tr><td>SDATA_IN0</td><td>Si4684</td><td>ingresso radio</td></tr>
+  <tr><td>SDATA_IN1</td><td>FSC-BT1058</td><td>ingresso Bluetooth</td></tr>
+  <tr><td>SDATA_IN2</td><td>ESP32-S31</td><td>ingresso webradio</td></tr>
+  <tr><td>SDATA_OUT0</td><td>FSC-BT1058</td><td>uscita Bluetooth</td></tr>
+  <tr><td>SDATA_OUT1</td><td>ESP32-S31</td><td>uscita verso l'ESP32</td></tr>
+  <tr><td>S/PDIF</td><td>TOSLINK</td><td>uscita ottica</td></tr>
+</table></div>
+
+<h2>Il firmware dell'ESP32</h2>
+<p>Tutto ciò che non dipende dalla scheda è in comune con la v1: sintonizzatore, servizi audio, web server, webradio, sveglie e aggiornamenti. La cartella della v2 contiene solo quello che cambia.</p>
+<div class="table-wrap"><table>
+  <tr><th></th><th>v1</th><th>v2</th></tr>
+  <tr><td>Modulo</td><td>ESP32-S3-WROOM-1</td><td>ESP32-S31-WROOM-3-N16R16V: RISC-V, 16 MB di flash e 16 MB di PSRAM</td></tr>
+  <tr><td>Framework</td><td>ESP-IDF 5</td><td>ESP-IDF 6.1, dove l'S31 è ancora in anteprima</td></tr>
+  <tr><td>DSP</td><td>ADAU1701 via I²C</td><td>ADAU1452 via SPI, sullo stesso bus del Si4684</td></tr>
+  <tr><td>Bluetooth</td><td>FSC-BT1035</td><td>FSC-BT1058, UART senza CTS e RTS</td></tr>
+  <tr><td>Firmware del Si4684</td><td>Inviato dall'ESP32 a ogni avvio</td><td>Salvato una volta nella W25Q16 del Si4684</td></tr>
+  <tr><td>EEPROM di identità</td><td>24AA025E48 a 0x52</td><td>24AA025E64 a 0x50</td></tr>
+  <tr><td>Alimentazione</td><td>Sempre accesa</td><td>3V3_AUDIO comandata da ENABLE_ANALOG, batteria letta via I²C</td></tr>
+  <tr><td>Uscite audio</td><td>Bluetooth</td><td>Bluetooth e TOSLINK, generato direttamente dal DSP</td></tr>
+</table></div>
+
+<h2>I collegamenti dell'ESP32</h2>
+<p>I pin vengono dalla netlist dello schema. Quando 3V3_AUDIO è spenta, tutti i pin verso quel dominio restano in alta impedenza, per non alimentare i chip spenti attraverso i loro diodi di protezione.</p>
+<div class="table-wrap"><table>
+  <tr><th>Funzione</th><th>GPIO</th></tr>
+  <tr><td>SPI di controllo: SCLK, MOSI, MISO</td><td>1, 2, 3</td></tr>
+  <tr><td>Si4684: CS, RESET#, INT, SMODE</td><td>21, 15, 16, 17</td></tr>
+  <tr><td>ADAU1452: CS, RESET#</td><td>20, 14</td></tr>
+  <tr><td>I²S verso il DSP: BCLK, WS, uscita, ingresso</td><td>46, 47, 48, 42</td></tr>
+  <tr><td>BT1058: RX, TX, SYS_CTRL, RESET</td><td>10, 11, 12, 13</td></tr>
+  <tr><td>I²C: SCL, SDA</td><td>50, 51</td></tr>
+  <tr><td>ENABLE_ANALOG</td><td>19</td></tr>
+  <tr><td>POWER_ALERT#</td><td>7</td></tr>
+</table></div>
+<p>POWER_ALERT# unisce le uscite open-drain del caricabatterie BQ25896 e del misuratore MAX17048 su una sola linea con un pull-up. A ogni allarme il firmware legge entrambi i chip via I²C e azzera l'allarme del MAX17048, che altrimenti terrebbe bassa la linea nascondendo gli impulsi del BQ. La lettura periodica resta come riserva, e i valori si vedono in <code>GET /api/health</code>.</p>
+
+<h2>La sequenza di avvio</h2>
+<ol>
+  <li>ENABLE_ANALOG accende 3V3_AUDIO con i pin audio ancora flottanti.</li>
+  <li>Parte per primo l'ADAU1452: reset, passaggio in modalità SPI e controllo dello stato. Finché non è in SPI scambierebbe il traffico del Si4684 per I²C.</li>
+  <li>Se il DSP non è partito dalla EEPROM, l'ESP32 gli carica il programma via SPI.</li>
+  <li>Il Si4684 carica la patch e controlla le immagini nella sua flash con un CRC. Se sono diverse, le riscrive.</li>
+  <li>Il Si4684 parte dalla flash. Se la scrittura è fallita, l'ESP32 invia le immagini come sulla v1.</li>
+  <li>Il BT1058 si avvia in background.</li>
+</ol>
+<p>Un guasto del DSP non ferma l'avvio: web server e aggiornamenti restano raggiungibili.</p>
+
+<h2>Le due memorie al primo avvio</h2>
+<p><strong>W25Q16, la flash del Si4684.</strong> L'ESP32 non la vede direttamente, ma il Si4684 ha dei comandi per scriverla (AN649, §6.5). Al primo avvio il firmware scrive le immagini FM e DAB verificando ogni blocco, e da lì in poi controlla il CRC a ogni avvio.</p>
+<p><strong>25AA1024, la EEPROM dell'ADAU1452.</strong> Anche questa è raggiungibile solo attraverso il suo chip, e i registri non bastano: i pin del master SPI, usati come uscite, li comanda il programma del DSP. Per questo c'è un piccolo programma "writer" che l'ESP32 carica nel DSP per muovere quei pin.</p>
+<p>Manca però l'immagine da scrivere, perché SigmaStudio+ la crea solo con una scheda collegata. Quindi all'inizio la EEPROM resta vuota e l'ESP32 carica il programma via SPI a ogni accensione. Con il primo prototipo scriverò la EEPROM da SigmaStudio+, la rileggerò con il firmware e metterò l'immagine nel firmware, che da quel momento la scriverà da solo sulle altre schede.</p>
+
+<h2>Compilarlo</h2>
+<p>Serve ESP-IDF 6.1. Le immagini del Si4684 non sono nel repository: si recuperano con lo script descritto nella <a href="{FW_V2}">documentazione</a>.</p>
+<pre><code>idf.py --preview set-target esp32s31
+idf.py build</code></pre>
+
+<h2>Cosa resta da provare</h2>
+<ul>
+  <li>Il suono, soprattutto di Super Bass e bass boost.</li>
+  <li>L'avvio da EEPROM e la scrittura della EEPROM da parte dell'ESP32, con il programma writer.</li>
+  <li>I comandi AT del BT1058, scritti partendo da quelli del BT1035: non ho ancora la sua guida di programmazione.</li>
+  <li>La scrittura della W25Q16 attraverso il Si4684.</li>
+  <li>La taratura del quarzo del Si4684, da rifare su questa scheda.</li>
+</ul>
+
+<h2>Tutto aperto</h2>
+<p>Il firmware dell'ESP32 è nella cartella <a href="{FW_V2}">Hardware-v2/firmware</a> su GitHub, con licenza Apache 2.0, insieme all'elenco completo dei controlli da fare sul primo prototipo. Della scheda parlo nella pagina <a href="v2.html">DigiRadio v2</a>.</p>
+"""
+
+
+BODY["en", "firmware"] = lambda: f"""
+<section>
+  <p class="tag">DigiRadio v2</p>
+  <h1>The v2 firmware</h1>
+  <p class="lead">v2 has two firmwares: the audio program that runs in the ADAU1452 DSP, and the ESP32-S31 firmware, which controls the radio, Bluetooth and the DSP.</p>
+</section>
+
+<div class="note"><strong>Where it stands.</strong> Both compile, but neither has ever run: the v2 board hasn't been assembled yet. Everything on this page still has to be tried on the prototype. The published firmware, updatable from the app, is the <a href="v1-firmware.html">v1</a> one.</div>
+
+<h2>The DSP program</h2>
+<p>v1 uses an ADAU1701, programmed with SigmaStudio. The ADAU1452 is programmed with SigmaStudio+, which can't open the old projects, so I rebuilt the program from scratch with the same audio path and the same tuning values.</p>
+<div class="flow"><span class="chip">Radio · Bluetooth · ESP32 · beep</span><span class="arrow">→</span><span class="chip">Compressor</span><span class="arrow">→</span><span class="chip">6-band EQ</span><span class="arrow">→</span><span class="chip">Volume</span><span class="arrow">→</span><span class="chip">Super Bass and stereo spread</span><span class="arrow">→</span><span class="chip">Bass boost</span><span class="arrow">→</span><span class="chip">Limiter</span></div>
+<p>The program takes 706 of the 8192 words of program memory, so the ADAU1452 has plenty of room left. The EQ and bass boost filters and the compressor curve use the same coefficients as v1. Super Bass uses a different algorithm, so its sound will have to be judged by ear.</p>
+<p>Compared with v1 there is one more source, the ESP32, and levels are read from cells in the program.</p>
+<p>The chain has grown since: a four-band compressor, a ten-band EQ, loudness, separate outputs and adaptive sound. It is all described on the <a href="v2-dsp.html">v2 DSP chain</a> page.</p>
+
+<h2>The audio ports</h2>
+<p>The DSP generates every I²S clock, at 48 kHz, with 32-bit slots and 24-bit data. The tuner, the Bluetooth module and the ESP32 receive those clocks.</p>
+<div class="table-wrap"><table>
+  <tr><th>DSP port</th><th>Connected to</th><th>Direction</th></tr>
+  <tr><td>SDATA_IN0</td><td>Si4684</td><td>radio input</td></tr>
+  <tr><td>SDATA_IN1</td><td>FSC-BT1058</td><td>Bluetooth input</td></tr>
+  <tr><td>SDATA_IN2</td><td>ESP32-S31</td><td>web radio input</td></tr>
+  <tr><td>SDATA_OUT0</td><td>FSC-BT1058</td><td>Bluetooth output</td></tr>
+  <tr><td>SDATA_OUT1</td><td>ESP32-S31</td><td>output to the ESP32</td></tr>
+  <tr><td>S/PDIF</td><td>TOSLINK</td><td>optical output</td></tr>
+</table></div>
+
+<h2>The ESP32 firmware</h2>
+<p>Everything that doesn't depend on the board is shared with v1: tuner, audio services, web server, web radio, alarms and updates. The v2 folder holds only what changes.</p>
+<div class="table-wrap"><table>
+  <tr><th></th><th>v1</th><th>v2</th></tr>
+  <tr><td>Module</td><td>ESP32-S3-WROOM-1</td><td>ESP32-S31-WROOM-3-N16R16V: RISC-V, 16 MB flash and 16 MB PSRAM</td></tr>
+  <tr><td>Framework</td><td>ESP-IDF 5</td><td>ESP-IDF 6.1, where the S31 is still a preview target</td></tr>
+  <tr><td>DSP</td><td>ADAU1701 over I²C</td><td>ADAU1452 over SPI, on the same bus as the Si4684</td></tr>
+  <tr><td>Bluetooth</td><td>FSC-BT1035</td><td>FSC-BT1058, UART without CTS and RTS</td></tr>
+  <tr><td>Si4684 firmware</td><td>Sent by the ESP32 at every boot</td><td>Stored once in the Si4684's W25Q16</td></tr>
+  <tr><td>Identity EEPROM</td><td>24AA025E48 at 0x52</td><td>24AA025E64 at 0x50</td></tr>
+  <tr><td>Power</td><td>Always on</td><td>3V3_AUDIO switched by ENABLE_ANALOG, battery read over I²C</td></tr>
+  <tr><td>Audio outputs</td><td>Bluetooth</td><td>Bluetooth and TOSLINK, generated directly by the DSP</td></tr>
+</table></div>
+
+<h2>The ESP32 connections</h2>
+<p>The pins come from the schematic netlist. While 3V3_AUDIO is off, every pin to that domain stays high impedance, so the unpowered chips aren't fed through their protection diodes.</p>
+<div class="table-wrap"><table>
+  <tr><th>Function</th><th>GPIO</th></tr>
+  <tr><td>Control SPI: SCLK, MOSI, MISO</td><td>1, 2, 3</td></tr>
+  <tr><td>Si4684: CS, RESET#, INT, SMODE</td><td>21, 15, 16, 17</td></tr>
+  <tr><td>ADAU1452: CS, RESET#</td><td>20, 14</td></tr>
+  <tr><td>I²S to the DSP: BCLK, WS, output, input</td><td>46, 47, 48, 42</td></tr>
+  <tr><td>BT1058: RX, TX, SYS_CTRL, RESET</td><td>10, 11, 12, 13</td></tr>
+  <tr><td>I²C: SCL, SDA</td><td>50, 51</td></tr>
+  <tr><td>ENABLE_ANALOG</td><td>19</td></tr>
+  <tr><td>POWER_ALERT#</td><td>7</td></tr>
+</table></div>
+<p>POWER_ALERT# joins the open-drain outputs of the BQ25896 charger and the MAX17048 fuel gauge on one line with one pull-up. On each alert the firmware reads both chips over I²C and clears the MAX17048 alert, which would otherwise hold the line low and hide the BQ's pulses. Periodic polling stays as a fallback, and the values show up in <code>GET /api/health</code>.</p>
+
+<h2>The boot sequence</h2>
+<ol>
+  <li>ENABLE_ANALOG turns on 3V3_AUDIO with the audio pins still floating.</li>
+  <li>The ADAU1452 goes first: reset, switch to SPI mode, status check. Until it is in SPI mode it would take Si4684 traffic for I²C.</li>
+  <li>If the DSP didn't start from the EEPROM, the ESP32 loads the program over SPI.</li>
+  <li>The Si4684 loads its patch and checks the images in its flash with a CRC. If they differ, it rewrites them.</li>
+  <li>The Si4684 boots from the flash. If writing failed, the ESP32 sends the images as on v1.</li>
+  <li>The BT1058 starts in the background.</li>
+</ol>
+<p>A DSP failure doesn't stop the boot: the web server and updates stay reachable.</p>
+
+<h2>The two memories at first boot</h2>
+<p><strong>W25Q16, the Si4684 flash.</strong> The ESP32 can't see it directly, but the Si4684 has commands to write it (AN649, §6.5). At first boot the firmware writes the FM and DAB images, verifying each block, and from then on checks the CRC at every boot.</p>
+<p><strong>25AA1024, the ADAU1452 EEPROM.</strong> This one too can only be reached through its chip, and registers aren't enough: the master SPI pins, used as outputs, are driven by the DSP program. So a small "writer" program, loaded into the DSP by the ESP32, moves those pins.</p>
+<p>The image to write is still missing, though, because SigmaStudio+ only creates it with a board connected. So at first the EEPROM stays blank and the ESP32 loads the program over SPI at every power-up. With the first prototype I'll write the EEPROM from SigmaStudio+, read it back with the firmware and put the image in the firmware, which from then on writes it to other boards by itself.</p>
+
+<h2>Building it</h2>
+<p>ESP-IDF 6.1 is needed. The Si4684 images aren't in the repository: the script that fetches them is described in the <a href="{FW_V2}">documentation</a>.</p>
+<pre><code>idf.py --preview set-target esp32s31
+idf.py build</code></pre>
+
+<h2>What's left to try</h2>
+<ul>
+  <li>The sound, above all Super Bass and bass boost.</li>
+  <li>Booting from the EEPROM, and the ESP32 writing the EEPROM with the writer program.</li>
+  <li>The BT1058 AT commands, written starting from the BT1035 ones: I don't have its programming guide yet.</li>
+  <li>Writing the W25Q16 through the Si4684.</li>
+  <li>Calibrating the Si4684 crystal, to be redone on this board.</li>
+</ul>
+
+<h2>All open</h2>
+<p>The ESP32 firmware is in the <a href="{FW_V2}">Hardware-v2/firmware</a> folder on GitHub, under Apache 2.0, with the full list of checks to run on the first prototype. The board itself is covered on the <a href="v2.html">DigiRadio v2</a> page.</p>
+"""
+
+
+BODY["it", "v2-dsp"] = lambda: f"""
+<section>
+  <p class="tag">DigiRadio v2</p>
+  <h1>La catena DSP della v2</h1>
+  <p class="lead">Il programma audio dell'ADAU1452 riprende quello dell'ADAU1701 della v1 e aggiunge quello che il DSP più grande permette: compressione a quattro bande, EQ a dieci bande in doppia precisione, loudness, tre uscite separate e un suono che si adatta a ciò che sta suonando.</p>
+</section>
+
+<div class="note"><strong>A che punto è.</strong> Il progetto SigmaStudio+ si compila senza errori e usa il 27% della memoria di programma, ma non ha ancora girato su una scheda. Tutto quello che c'è in questa pagina va provato e ascoltato sul prototipo.</div>
+
+<figure style="margin:16px 0"><a href="img/v2-dsp-catena.png"><img src="img/v2-dsp-catena.png" width="2600" height="1600" alt="Schema a blocchi della catena DSP della v2: ingressi con trim e misuratori, selettore con mute a rampa, auto volume, compressore a 4 bande, EQ a 10 bande, EQ adattivo, Super Bass, spread, bass boost, funzioni extra, uscita Bluetooth con loudness e volume, uscite di linea verso ESP32 e TOSLINK"></a></figure>
+<p class="muted">Tocca lo schema per vederlo a piena risoluzione. In verde i nomi delle celle che il firmware scrive.</p>
+
+<h2>Il percorso del suono</h2>
+<div class="flow"><span class="chip">Radio · Bluetooth · ESP32 · beep</span><span class="arrow">→</span><span class="chip">Selettore senza click</span><span class="arrow">→</span><span class="chip">Auto volume</span><span class="arrow">→</span><span class="chip">Compressore a 4 bande</span><span class="arrow">→</span><span class="chip">EQ a 10 bande</span><span class="arrow">→</span><span class="chip">EQ adattivo</span><span class="arrow">→</span><span class="chip">Super Bass, spread, bass boost</span><span class="arrow">→</span><span class="chip">Bilanciamento, ducking, prova</span><span class="arrow">→</span><span class="chip">Uscite</span></div>
+
+<h3>Ingressi</h3>
+<p>Ogni sorgente passa per un blocco DC e per un guadagno di livello proprio, così DAB, Bluetooth e webradio arrivano alla stessa altezza. Un misuratore per canale dice al firmware quanto suona ogni ingresso.</p>
+<h3>Selezione</h3>
+<p>Il selettore ha le stesse posizioni della v1 (0 radio, 1 Bluetooth, 2 beep) più la 3, l'ESP32. Il cambio di sorgente passa da un mute con rampa: il firmware abbassa, cambia, rialza, e non si sente nessun click.</p>
+<h3>Dinamica</h3>
+<p>Un controllo automatico del volume, pesato come l'orecchio, livella stazioni e sorgenti diverse. Segue un compressore a quattro bande (tagli a 150 Hz, 1,5 kHz e 6 kHz) che usa in ogni banda la stessa curva del compressore della v1, poi un guadagno di +2 dB come nella v1.</p>
+<h3>Equalizzazione</h3>
+<p>L'EQ ha dieci bande in doppia precisione. Le prime sei sono quelle della v1, quindi i preset (Neutro, Voce, Bassi, Brillante, Loudness, Notte) funzionano come prima; le altre quattro sono libere. Dopo c'è un secondo EQ a quattro bande, quello del suono adattivo, che resta piatto finché la funzione è spenta.</p>
+<h3>Bassi e immagine stereo</h3>
+<p>Il Super Bass, cioè il bass enhancer, si accende e si spegne dall'app. Seguono lo spread stereo e il Dynamic Bass Boost, ora separato per i due canali.</p>
+<h3>Uscite</h3>
+<p>Il Bluetooth verso cuffie e casse ha loudness, volume con rampa, mute e limiter. L'uscita verso l'ESP32 e quella ottica TOSLINK sono a livello fisso, per un amplificatore esterno o per lo streaming, con il loro limiter. Ogni uscita ha un misuratore.</p>
+
+<h2>Funzioni in più</h2>
+<div class="table-wrap"><table>
+  <tr><th>Funzione</th><th>Cosa fa</th><th>Dove</th></tr>
+  <tr><td>Ducking</td><td>Il beep o un avviso abbassano la musica invece di sostituirla.</td><td>DSP</td></tr>
+  <tr><td>Sveglia e sleep in dissolvenza</td><td>Il volume sale o scende piano.</td><td>firmware</td></tr>
+  <tr><td>Modalità notte</td><td>Auto volume più stretto, bassi più contenuti, con un tasto.</td><td>firmware</td></tr>
+  <tr><td>Bilanciamento e mono</td><td>Matrice 2x2 regolabile.</td><td>DSP</td></tr>
+  <tr><td>Larghezza stereo</td><td>Regolabile dall'app.</td><td>DSP</td></tr>
+  <tr><td>VU meter</td><td>Livelli di ingressi e uscite nell'app.</td><td>DSP e app</td></tr>
+  <tr><td>Prova casse</td><td>Tono a 1 kHz e rumore rosa.</td><td>DSP</td></tr>
+  <tr><td>Ritardo TOSLINK</td><td>Fino a 150 ms, per allinearsi a TV o soundbar.</td><td>DSP</td></tr>
+</table></div>
+
+<h2>Il suono adattivo</h2>
+<p>È una funzione da attivare nell'app. Il DSP misura cinque bande (60, 200, 800, 3000 e 10000 Hz) sulla sorgente scelta; l'ESP32 le legge dieci volte al secondo e capisce se sta suonando parlato o musica, dall'andamento dei medi e da quanta energia c'è agli estremi.</p>
+<ul>
+  <li>Sul parlato toglie un po' di bassi e di rimbombo e aggiunge presenza, per capire meglio le parole.</li>
+  <li>Sulla musica avvicina lo spettro a un equilibrio morbido, compensando bassi deboli o alti spenti.</li>
+  <li>Ogni correzione resta entro 6 dB e si muove al massimo di 1,5 dB al secondo, così non si sentono salti.</li>
+  <li>Spento, l'EQ adattivo torna piatto con la stessa lentezza. I preset scelti non vengono toccati.</li>
+</ul>
+
+<h2>Tutto aperto</h2>
+<p>Progetto SigmaStudio+, script che lo ricostruisce, file esportati e codice di esempio del suono adattivo sono nella cartella <a href="{DSP_V2}">Hardware-v2/dsp</a> su GitHub. Del firmware parlo nella pagina <a href="firmware.html">Il firmware della v2</a>.</p>
+"""
+
+
+BODY["en", "v2-dsp"] = lambda: f"""
+<section>
+  <p class="tag">DigiRadio v2</p>
+  <h1>The v2 DSP chain</h1>
+  <p class="lead">The ADAU1452 audio program follows the ADAU1701 one from v1 and adds what the larger DSP allows: four-band compression, a ten-band double-precision EQ, loudness, three separate outputs and a sound that adapts to what is playing.</p>
+</section>
+
+<div class="note"><strong>Where it stands.</strong> The SigmaStudio+ project compiles with no errors and uses 27% of program memory, but it hasn't run on a board yet. Everything on this page still has to be tried and listened to on the prototype.</div>
+
+<figure style="margin:16px 0"><a href="../img/v2-dsp-catena.png"><img src="../img/v2-dsp-catena.png" width="2600" height="1600" alt="Block diagram of the v2 DSP chain: inputs with trims and meters, click-free selector, auto volume, 4-band compressor, 10-band EQ, adaptive EQ, Super Bass, spread, bass boost, extra features, Bluetooth output with loudness and volume, line outputs to the ESP32 and TOSLINK"></a></figure>
+<p class="muted">Tap the diagram to see it at full size. The diagram labels are in Italian; green names are the cells the firmware writes.</p>
+
+<h2>The signal path</h2>
+<div class="flow"><span class="chip">Radio · Bluetooth · ESP32 · beep</span><span class="arrow">→</span><span class="chip">Click-free selector</span><span class="arrow">→</span><span class="chip">Auto volume</span><span class="arrow">→</span><span class="chip">4-band compressor</span><span class="arrow">→</span><span class="chip">10-band EQ</span><span class="arrow">→</span><span class="chip">Adaptive EQ</span><span class="arrow">→</span><span class="chip">Super Bass, spread, bass boost</span><span class="arrow">→</span><span class="chip">Balance, ducking, test</span><span class="arrow">→</span><span class="chip">Outputs</span></div>
+
+<h3>Inputs</h3>
+<p>Each source goes through a DC block and its own level trim, so DAB, Bluetooth and web radio arrive at the same loudness. One meter per channel tells the firmware how loud each input is.</p>
+<h3>Selection</h3>
+<p>The selector keeps the v1 positions (0 radio, 1 Bluetooth, 2 beep) and adds 3, the ESP32. Switching source goes through a ramped mute: the firmware fades down, switches and fades up, so there is no click.</p>
+<h3>Dynamics</h3>
+<p>An automatic volume control, weighted like the ear, evens out different stations and sources. Then comes a four-band compressor (crossovers at 150 Hz, 1.5 kHz and 6 kHz) that uses the v1 compressor curve in every band, followed by the same +2 dB gain as v1.</p>
+<h3>Equalisation</h3>
+<p>The EQ has ten double-precision bands. The first six are the v1 ones, so the presets (Neutral, Voice, Bass, Bright, Loudness, Night) work as before; the other four are free. After it sits a second four-band EQ for the adaptive sound, which stays flat while the feature is off.</p>
+<h3>Bass and stereo image</h3>
+<p>Super Bass, the bass enhancer, can be switched on and off from the app. Then come the stereo spread and the Dynamic Bass Boost, now separate for the two channels.</p>
+<h3>Outputs</h3>
+<p>Bluetooth to headphones and speakers has loudness, ramped volume, mute and a limiter. The output to the ESP32 and the TOSLINK optical output are at a fixed level, for an external amplifier or for streaming, with their own limiter. Every output has a meter.</p>
+
+<h2>Extra features</h2>
+<div class="table-wrap"><table>
+  <tr><th>Feature</th><th>What it does</th><th>Where</th></tr>
+  <tr><td>Ducking</td><td>A beep or a notice lowers the music instead of replacing it.</td><td>DSP</td></tr>
+  <tr><td>Fading alarm and sleep</td><td>The volume rises or falls slowly.</td><td>firmware</td></tr>
+  <tr><td>Night mode</td><td>Tighter auto volume and gentler bass, with one button.</td><td>firmware</td></tr>
+  <tr><td>Balance and mono</td><td>An adjustable 2x2 matrix.</td><td>DSP</td></tr>
+  <tr><td>Stereo width</td><td>Adjustable from the app.</td><td>DSP</td></tr>
+  <tr><td>VU meters</td><td>Input and output levels in the app.</td><td>DSP and app</td></tr>
+  <tr><td>Speaker test</td><td>A 1 kHz tone and pink noise.</td><td>DSP</td></tr>
+  <tr><td>TOSLINK delay</td><td>Up to 150 ms, to line up with a TV or soundbar.</td><td>DSP</td></tr>
+</table></div>
+
+<h2>Adaptive sound</h2>
+<p>A feature you switch on in the app. The DSP measures five bands (60, 200, 800, 3000 and 10000 Hz) of the selected source; the ESP32 reads them ten times a second and works out whether it is speech or music, from how the mids move and how much energy sits at the extremes.</p>
+<ul>
+  <li>On speech it takes away some bass and boom and adds presence, so words are clearer.</li>
+  <li>On music it nudges the spectrum towards a gentle balance, making up for weak bass or dull highs.</li>
+  <li>Each correction stays within 6 dB and moves at most 1.5 dB per second, so there are no audible jumps.</li>
+  <li>When it is off, the adaptive EQ returns to flat just as slowly. The chosen preset is never touched.</li>
+</ul>
+
+<h2>All open</h2>
+<p>The SigmaStudio+ project, the script that rebuilds it, the exported files and the adaptive sound example code are in the <a href="{DSP_V2}">Hardware-v2/dsp</a> folder on GitHub. The firmware is covered on the <a href="firmware.html">v2 firmware</a> page.</p>
 """
 
 
@@ -333,14 +691,22 @@ def gallery(prefix, caps):
     return f'<div class="gallery">{items}</div>'
 
 
-BODY["it", "hardware"] = lambda: f"""
-<h1>Hardware</h1>
-<p class="lead">Una scheda a 6 strati da 50 × 90 mm con quattro chip principali, alimentata da USB-C.</p>
+BODY["it", "v1"] = lambda: f"""
+<section class="hero">
+  <div>
+    <p class="tag">Prima versione</p>
+    <h1>DigiRadio v1</h1>
+    <p class="lead">Una scheda a 6 strati da 50 × 90 mm con quattro chip principali, alimentata da USB-C. Funziona e la uso tutti i giorni.</p>
+    <div class="buttons">
+      <a class="btn primary" href="{PCBWAY}">Ordinala su PCBWay</a>
+      <a class="btn" href="{HW_V1}">File su GitHub</a>
+      <a class="btn" href="v1-firmware.html">Il firmware della v1</a>
+    </div>
+  </div>
+  <img src="img/scheda.jpg" width="1600" height="1200" alt="La scheda DigiRadio v1 montata: ESP32-S3, sintonizzatore Si4684, DSP ADAU1701 e modulo Bluetooth Feasycom">
+</section>
 
-<div class="cards">
-  <a class="card" href="{HW_V1}"><h3>Scheda v1 →</h3><p class="muted">Quella descritta in questa pagina: ADAU1701, BT1035. Schema, Gerber, BOM e file di montaggio.</p></a>
-  <a class="card" href="v2.html"><h3>Scheda v2 →</h3><p class="muted">ADAU1452, batteria, BT1058, uscita ottica S/PDIF. Tutti i dettagli nella pagina della v2.</p></a>
-</div>
+{flow()}
 
 <div class="cards">
   <div class="card"><h3>Si4684</h3><p class="muted">Silicon Labs</p><p>Sintonizzatore DAB+/DAB/FM, antenna esterna su connettore SMA, alimentazione dedicata a 1,8 V a basso rumore.</p></div>
@@ -372,18 +738,26 @@ BODY["it", "hardware"] = lambda: f"""
 <p>La scheda è stata prodotta e montata da <a href="https://www.pcbway.com/">PCBWay</a>, che ha sponsorizzato parte del costo. Con un sintonizzatore QFN, un DSP LQFP, due moduli a 2,4 GHz e un connettore USB-C su 6 strati, il montaggio a mano non era realistico. L'unico componente che non avevano è il modulo FSC-BT1035, che ho saldato io.</p>
 <p>Puoi ordinarla dalla <a href="{PCBWAY}">pagina del progetto su PCBWay</a>. Trasparenza: PCBWay mi riconosce una piccola percentuale di quegli ordini come credito.</p>
 
-<h2>Versione 2</h2>
-<p>Tutti i dettagli sono nella <a href="v2.html">pagina della v2</a>. In breve: DSP ADAU1452 al posto dell'ADAU1701, caricabatterie BQ25896 per funzionare a batteria e modulo Bluetooth FSC-BT1058. Il layout è stato verificato con <a href="https://boardlab.it">BoardLab</a>, uno strumento di analisi dei PCB che sviluppo io: <a href="sviluppo.html#boardlab">cosa ha trovato</a>. I file sono nella cartella <a href="{HW_V2}">Hardware-v2</a> su GitHub.</p>
+<h2>La versione attuale</h2>
+<p>La scheda è stata superata dalla <a href="hardware.html">v2</a>: DSP ADAU1452 al posto dell'ADAU1701, caricabatterie BQ25896 per funzionare a batteria, modulo Bluetooth FSC-BT1058 e uscita ottica S/PDIF.</p>
 """
 
-BODY["en", "hardware"] = lambda: f"""
-<h1>Hardware</h1>
-<p class="lead">A 6-layer, 50 × 90 mm board with four main chips, powered over USB-C.</p>
+BODY["en", "v1"] = lambda: f"""
+<section class="hero">
+  <div>
+    <p class="tag">First version</p>
+    <h1>DigiRadio v1</h1>
+    <p class="lead">A 6-layer, 50 × 90 mm board with four main chips, powered over USB-C. It works and I use it every day.</p>
+    <div class="buttons">
+      <a class="btn primary" href="{PCBWAY}">Order it on PCBWay</a>
+      <a class="btn" href="{HW_V1}">Files on GitHub</a>
+      <a class="btn" href="v1-firmware.html">The v1 firmware</a>
+    </div>
+  </div>
+  <img src="../img/scheda.jpg" width="1600" height="1200" alt="The assembled DigiRadio v1 board: ESP32-S3, Si4684 tuner, ADAU1701 DSP and Feasycom Bluetooth module">
+</section>
 
-<div class="cards">
-  <a class="card" href="{HW_V1}"><h3>Board v1 →</h3><p class="muted">The one described on this page: ADAU1701, BT1035. Schematic, Gerbers, BOM and assembly files.</p></a>
-  <a class="card" href="v2.html"><h3>Board v2 →</h3><p class="muted">ADAU1452, battery, BT1058, optical S/PDIF output. All the details on the v2 page.</p></a>
-</div>
+{flow()}
 
 <div class="cards">
   <div class="card"><h3>Si4684</h3><p class="muted">Silicon Labs</p><p>DAB+/DAB/FM tuner, external antenna on an SMA connector, its own low-noise 1.8 V rail.</p></div>
@@ -415,8 +789,8 @@ BODY["en", "hardware"] = lambda: f"""
 <p>The board was fabricated and assembled by <a href="https://www.pcbway.com/">PCBWay</a>, who sponsored part of the cost. With a QFN tuner, an LQFP DSP, two 2.4 GHz modules and a USB-C connector on 6 layers, hand assembly wasn't realistic. The only part they don't stock is the FSC-BT1035, which I soldered by hand.</p>
 <p>You can order it from the <a href="{PCBWAY}">project page on PCBWay</a>. Disclosure: PCBWay gives me a small percentage of those orders as store credit.</p>
 
-<h2>Version 2</h2>
-<p>All the details are on the <a href="v2.html">v2 page</a>. In short: an ADAU1452 DSP instead of the ADAU1701, a BQ25896 charger for battery operation and an FSC-BT1058 Bluetooth module. The layout has been reviewed with <a href="https://boardlab.it">BoardLab</a>, a PCB analysis tool I develop: <a href="sviluppo.html#boardlab">what it found</a>. The files are in the <a href="{HW_V2}">Hardware-v2</a> folder on GitHub.</p>
+<h2>The current version</h2>
+<p>This board has been superseded by <a href="hardware.html">v2</a>: an ADAU1452 DSP instead of the ADAU1701, a BQ25896 charger for battery operation, an FSC-BT1058 Bluetooth module and an optical S/PDIF output.</p>
 """
 
 BODY["it", "app"] = lambda: f"""
@@ -479,8 +853,9 @@ BODY["en", "app"] = lambda: f"""
 </div>
 """
 
-BODY["it", "firmware"] = lambda: f"""
-<h1>Firmware e aggiornamenti</h1>
+BODY["it", "v1-firmware"] = lambda: f"""
+<p class="tag">DigiRadio v1</p>
+<h1>Il firmware della v1</h1>
 <p class="lead">Il firmware gira sull'ESP32-S3 ed è scritto con ESP-IDF in C++23. Versione attuale: <strong>{FW_VERSION}</strong>.</p>
 
 <h2>Come si aggiorna</h2>
@@ -511,8 +886,9 @@ BODY["it", "firmware"] = lambda: f"""
 <p>Il codice e tutte le release sono su <a href="{GITHUB}">GitHub</a>.</p>
 """
 
-BODY["en", "firmware"] = lambda: f"""
-<h1>Firmware and updates</h1>
+BODY["en", "v1-firmware"] = lambda: f"""
+<p class="tag">DigiRadio v1</p>
+<h1>The v1 firmware</h1>
 <p class="lead">The firmware runs on the ESP32-S3 and is written with ESP-IDF in C++23. Current version: <strong>{FW_VERSION}</strong>.</p>
 
 <h2>How to update</h2>
@@ -599,12 +975,12 @@ BODY["en", "privacy"] = lambda: f"""
 
 def report_table(lang):
     it = lang == "it"
-    h = ("", "Report 4", "Report 6", "Report 7")
+    h = ("", "Report 4", "Report 6", "Report 7", "Report 12")
     rows = [
-        ("Bloccanti" if it else "Blockers", "0", "0", "0"),
-        ("Da rivedere" if it else "To review", "17", "22", "21"),
-        ("Informativi" if it else "Info", "125", "106", "—"),
-        ("Copertura" if it else "Coverage", "49 %", "62 %", "—"),
+        ("Bloccanti" if it else "Blockers", "0", "0", "0", "0"),
+        ("Da rivedere" if it else "To review", "17", "22", "21", "10"),
+        ("Informativi" if it else "Info", "125", "106", "—", "88"),
+        ("Copertura" if it else "Coverage", "49 %", "62 %", "—", "55 %"),
     ]
     head = "".join(f"<th>{c}</th>" for c in h)
     body = "".join("<tr>" + "".join(f"<td>{c}</td>" for c in r) + "</tr>" for r in rows)
@@ -657,8 +1033,8 @@ BODY["it", "sviluppo"] = lambda: f"""
 <p>La v1 funziona e la uso tutti i giorni, ma ha dei limiti chiari. Lo stream https delle webradio è al limite della memoria, il DSP è pieno e la radio va solo a corrente. La v2 nasce per risolverli:</p>
 <ul>
   <li><strong>ADAU1452 al posto dell'ADAU1701.</strong> Molta più potenza di calcolo, più porte I²S, convertitori di frequenza (ASRC) e avvio autonomo da EEPROM.</li>
-  <li><strong>ESP32-S3 con PSRAM</strong>, per webradio https stabili.</li>
-  <li><strong>Caricabatterie BQ25896</strong>, per farla funzionare a batteria e renderla portatile. Per la batteria sto valutando due celle 18650 in parallelo oppure una batteria slim: la scelta non è ancora fatta.</li>
+  <li><strong>ESP32-S31 con PSRAM</strong>, per webradio https stabili.</li>
+  <li><strong>Caricabatterie BQ25896</strong>, per farla funzionare a batteria e renderla portatile. La batteria è una Li-ion piatta da 3000 mAh.</li>
   <li><strong>Modulo Bluetooth FSC-BT1058</strong>, sempre con aptX Adaptive.</li>
   <li>Lo stesso stack-up a 6 strati: 50 Ω per la RF, 90 Ω differenziali per l'USB.</li>
 </ul>
@@ -680,23 +1056,16 @@ BODY["it", "sviluppo"] = lambda: f"""
 </div>
 <p>Ogni punto è classificato come <strong>bloccante</strong>, <strong>da rivedere</strong> o <strong>informativo</strong>, con l'indicazione di quanta parte della scheda è stata coperta dall'analisi.</p>
 
-<h3>Cosa ha trovato sulla v2</h3>
-<p>Le prime revisioni sono state le più utili. Su uno schema che passava i controlli di KiCad, BoardLab ha trovato problemi che avrebbero reso la scheda inutilizzabile:</p>
-<ul>
-  <li><strong>Il modulo Bluetooth BT1058 non aveva alimentazione.</strong> La sua linea a 3,3 V esisteva, con i suoi condensatori, ma non era collegata a nessuna sorgente.</li>
-  <li><strong>Il caricabatterie BQ25896 era isolato.</strong> Il suo ingresso non era collegato all'USB e la sua uscita non alimentava niente: la batteria non avrebbe mai alimentato la scheda.</li>
-  <li><strong>L'interrupt del caricabatterie non arrivava all'ESP32.</strong></li>
-</ul>
-<p>Sono il tipo di errore che si scopre solo a scheda montata, con un nuovo ordine e qualche settimana persa.</p>
-<p>Nelle revisioni successive i problemi sono diventati più fini:</p>
-<ul>
-  <li><strong>Pull-up su un dominio sbagliato.</strong> Due pull-up del bus SPI erano sulla 3,3 V digitale, sempre accesa, mentre i chip che servivano erano sulla 3,3 V audio, che si può spegnere. Con l'audio spento i chip sarebbero stati alimentati attraverso i diodi di protezione dei loro pin.</li>
-  <li><strong>Un LED che non si sarebbe acceso.</strong> Un LED blu, che ha bisogno di circa 3,2 V, su 3,3 V con 1 kΩ in serie.</li>
-  <li><strong>Piste di potenza da 0,127 mm</strong> negli anelli degli induttori dei regolatori, dove passa circa 1 A di picco.</li>
-  <li><strong>Margine stretto sull'abilitazione del buck a 1,2 V</strong>: 1,34 V contro una soglia di 1,2 V. Con una resistenza diversa il margine è salito a 1,65 V.</li>
-  <li><strong>La pista di reset del DSP vicino all'antenna dell'ESP32</strong>, e una zona di rame dimenticata su un segnale I²S.</li>
-  <li><strong>Condensatori e via di massa</strong> da avvicinare ai pin, secondo i datasheet del caricabatterie, del modulo Bluetooth e del regolatore.</li>
-</ul>
+<h3>Gli errori subdoli che ha evitato</h3>
+<p>Gli errori pericolosi non sono quelli che il DRC vede. Sono quelli che passano tutti i controlli di KiCad, lasciano accendere la scheda e si fanno vedere solo dopo: con l'audio spento, o quando il Wi-Fi trasmette. BoardLab ne ha trovati diversi sulla v2, prima di ordinare.</p>
+<div class="cards">
+  <div class="card"><h3>Chip alimentati dai pin</h3><p>Due pull-up del bus SPI erano sulla 3,3 V digitale, sempre accesa, mentre i chip che servivano stanno sulla 3,3 V audio, che il firmware spegne. Con l'audio spento quei chip sarebbero rimasti mezzi accesi attraverso i diodi di protezione dei loro pin: un problema difficile da capire al banco.</p>{bl_quote("pullup", "it")}</div>
+  <div class="card"><h3>Il reset vicino all'antenna</h3><p>La pista di reset del DSP passava vicino all'antenna dell'ESP32. Con il Wi-Fi in trasmissione il DSP avrebbe potuto riavviarsi ogni tanto, senza un motivo apparente. Il tipo di guasto più difficile da capire al banco.</p>{bl_quote("reset", "it")}</div>
+  <div class="card"><h3>Un buck al limite</h3><p>L'abilitazione del regolatore a 1,2 V del DSP stava a 1,34 V contro una soglia di 1,2 V. Funziona, ma con soli 0,14 V di margine. Cambiando una resistenza è salita a 1,65 V.</p>{bl_quote("enable", "it")}</div>
+  <div class="card"><h3>Il condensatore che manca</h3><p>Sulla 1,2 V del DSP mancava il condensatore da 1 µF che il datasheet chiede a pagina 193. Lo stesso punto è emerso dal confronto con la scheda di valutazione.</p>{bl_quote("dvdd", "it")}</div>
+</div>
+<p>Nelle prime revisioni ha trovato anche errori grossi nascosti nello schema gerarchico: il modulo Bluetooth BT1058 senza alimentazione, il caricabatterie BQ25896 scollegato dall'USB e dal resto della scheda, l'interrupt del caricabatterie che non arrivava all'ESP32. Sono errori che KiCad non segnala, perché ogni foglio, preso da solo, è corretto.</p>
+<p>Il resto sono rifiniture di layout: piste di potenza da 0,127 mm negli anelli degli induttori, condensatori e via di massa da avvicinare ai pin, una zona di rame dimenticata su un segnale I²S.</p>
 
 <h3>Da un report all'altro</h3>
 {report_table("it")}
@@ -706,7 +1075,7 @@ BODY["it", "sviluppo"] = lambda: f"""
 
 <h3>Come lo uso</h3>
 <p>BoardLab non decide al posto mio. Ogni segnalazione la verifico sul netlist e sul datasheet, e poi scelgo. Alcune le ho accettate così come sono: 18 via sotto il pad termico del DSP invece di 49 bastano per mezzo watt. Altre erano falsi positivi, per esempio una tabella pin del Si4684 estratta male.</p>
-<p>La cosa che conta è che la revisione avviene prima di ordinare, quando correggere costa un clic e non una scheda nuova.</p>
+<p>La cosa che conta è che la revisione avviene prima di ordinare, quando correggere costa un clic e non una scheda nuova. Il risultato sulla scheda definitiva è nel <a href="v2-boardlab.html">report commentato</a>.</p>
 
 <h2>Produzione e community</h2>
 <p>La PCB v1 è stata prodotta e assemblata da <a href="https://www.pcbway.com/">PCBWay</a> (tranne il modulo BT), che ha sponsorizzato parte del costo, e si può ordinare dalla <a href="{PCBWAY}">pagina del progetto</a>: sempre gentili, cortesi e molto professionali. La v2 la monto io: da PCBWay ordino solo le PCB, i componenti li saldo da solo.</p>
@@ -720,7 +1089,6 @@ BODY["it", "sviluppo"] = lambda: f"""
   <li>Montare e collaudare la v2.</li>
   <li>Ricalibrare il quarzo del Si4684 sulla nuova scheda.</li>
   <li>Portare il firmware sull'ADAU1452 e sulla PSRAM.</li>
-  <li>Scegliere la batteria: due 18650 in parallelo o una slim.</li>
   <li>L'app sull'App Store e la versione Android.</li>
 </ul>
 """
@@ -771,8 +1139,8 @@ BODY["en", "sviluppo"] = lambda: f"""
 <p>v1 works and I use it every day, but it has clear limits. https web radio streams are tight on memory, the DSP is full, and the radio only runs on mains power. v2 is designed to fix that:</p>
 <ul>
   <li><strong>ADAU1452 instead of the ADAU1701.</strong> Much more processing power, more I²S ports, sample rate converters (ASRC) and self-boot from EEPROM.</li>
-  <li><strong>ESP32-S3 with PSRAM</strong>, for stable https web radio.</li>
-  <li><strong>BQ25896 charger</strong>, to run on battery and make it portable. For the battery I'm considering two 18650 cells in parallel or a slim pack: the choice isn't made yet.</li>
+  <li><strong>ESP32-S31 with PSRAM</strong>, for stable https web radio.</li>
+  <li><strong>BQ25896 charger</strong>, to run on battery and make it portable. The battery is a flat 3000 mAh Li-ion pack.</li>
   <li><strong>FSC-BT1058 Bluetooth module</strong>, still with aptX Adaptive.</li>
   <li>The same 6-layer stack-up: 50 Ω for RF, 90 Ω differential for USB.</li>
 </ul>
@@ -794,23 +1162,16 @@ BODY["en", "sviluppo"] = lambda: f"""
 </div>
 <p>Each finding is classified as <strong>blocker</strong>, <strong>to review</strong> or <strong>info</strong>, together with how much of the board the analysis covered.</p>
 
-<h3>What it found on v2</h3>
-<p>The first reviews were the most valuable. On a schematic that passed KiCad's checks, BoardLab found problems that would have made the board useless:</p>
-<ul>
-  <li><strong>The BT1058 Bluetooth module had no power.</strong> Its 3.3 V rail existed, with its capacitors, but wasn't connected to any source.</li>
-  <li><strong>The BQ25896 charger was isolated.</strong> Its input wasn't connected to USB and its output powered nothing: the battery would never have powered the board.</li>
-  <li><strong>The charger's interrupt didn't reach the ESP32.</strong></li>
-</ul>
-<p>These are the kind of mistakes you only find once the board is assembled, with a new order and a few weeks lost.</p>
-<p>In later reviews the findings became subtler:</p>
-<ul>
-  <li><strong>Pull-ups on the wrong domain.</strong> Two SPI pull-ups were on the always-on digital 3.3 V, while the chips they served were on the audio 3.3 V, which can be switched off. With audio off, those chips would have been powered through their pins' protection diodes.</li>
-  <li><strong>An LED that would never light.</strong> A blue LED, which needs about 3.2 V, on 3.3 V with 1 kΩ in series.</li>
-  <li><strong>0.127 mm power traces</strong> in the regulators' inductor loops, which carry about 1 A peak.</li>
-  <li><strong>A thin margin on the 1.2 V buck enable</strong>: 1.34 V against a 1.2 V threshold. A different resistor raised it to 1.65 V.</li>
-  <li><strong>The DSP reset trace next to the ESP32 antenna</strong>, and a forgotten copper zone on an I²S signal.</li>
-  <li><strong>Capacitors and ground vias</strong> to move closer to the pins, per the charger, Bluetooth module and regulator datasheets.</li>
-</ul>
+<h3>The subtle errors it caught</h3>
+<p>The dangerous errors are not the ones DRC sees. They are the ones that pass every KiCad check, let the board power up, and only show themselves later: with the audio off, or when the Wi-Fi transmits. BoardLab found several of them on v2, before ordering.</p>
+<div class="cards">
+  <div class="card"><h3>Chips powered through their pins</h3><p>Two SPI pull-ups were on the always-on digital 3.3 V, while the chips they served are on the audio 3.3 V, which the firmware switches off. With audio off, those chips would have stayed half-powered through their pins' protection diodes: a problem that is hard to track down on the bench.</p>{bl_quote("pullup", "en")}</div>
+  <div class="card"><h3>The reset next to the antenna</h3><p>The DSP reset trace ran close to the ESP32 antenna. With the Wi-Fi transmitting, the DSP could have reset now and then for no visible reason. The kind of fault that is hardest to track down on the bench.</p>{bl_quote("reset", "en")}</div>
+  <div class="card"><h3>A buck on the edge</h3><p>The enable pin of the DSP's 1.2 V regulator sat at 1.34 V against a 1.2 V threshold. It works, but with only 0.14 V of margin. One resistor change raised it to 1.65 V.</p>{bl_quote("enable", "en")}</div>
+  <div class="card"><h3>The missing capacitor</h3><p>The DSP's 1.2 V rail was missing the 1 µF capacitor the datasheet asks for on page 193. The same point came out of the evaluation board comparison.</p>{bl_quote("dvdd", "en")}</div>
+</div>
+<p>In the first reviews it also caught big errors hidden in the hierarchical schematic: the BT1058 Bluetooth module with no power, the BQ25896 charger disconnected from USB and from the rest of the board, and the charger interrupt not reaching the ESP32. KiCad doesn't flag these, because each sheet on its own is correct.</p>
+<p>The rest were layout refinements: 0.127 mm power traces in the inductor loops, capacitors and ground vias to move closer to the pins, a forgotten copper zone on an I²S signal.</p>
 
 <h3>From one report to the next</h3>
 {report_table("en")}
@@ -820,7 +1181,7 @@ BODY["en", "sviluppo"] = lambda: f"""
 
 <h3>How I use it</h3>
 <p>BoardLab doesn't decide for me. I check every finding against the netlist and the datasheet, then I choose. Some I accepted as they are: 18 vias under the DSP's thermal pad instead of 49 are enough for half a watt. Others were false positives, for example a badly extracted Si4684 pin table.</p>
-<p>What matters is that the review happens before ordering, when a fix costs a click and not a new board.</p>
+<p>What matters is that the review happens before ordering, when a fix costs a click and not a new board. The result on the final board is in the <a href="v2-boardlab.html">commented report</a>.</p>
 
 <h2>Fabrication and community</h2>
 <p>The v1 PCB was fabricated and assembled by <a href="https://www.pcbway.com/">PCBWay</a> (except the Bluetooth module), who sponsored part of the cost, and you can order it from the <a href="{PCBWAY}">project page</a>: always kind, courteous and very professional. I'm assembling v2 myself: I order only the bare PCBs from PCBWay and solder the components on my own.</p>
@@ -834,9 +1195,180 @@ BODY["en", "sviluppo"] = lambda: f"""
   <li>Assemble and test v2.</li>
   <li>Recalibrate the Si4684 crystal on the new board.</li>
   <li>Port the firmware to the ADAU1452 and PSRAM.</li>
-  <li>Choose the battery: two 18650s in parallel or a slim pack.</li>
   <li>The app on the App Store, and the Android version.</li>
 </ul>
+"""
+
+BODY["it", "v2-boardlab"] = lambda: f"""
+<p class="tag">v2 · Revisione del PCB</p>
+<h1>Il report BoardLab della v2</h1>
+<p class="lead">Prima di ordinare i PCB della v2 ho fatto analizzare la scheda definitiva da <a href="https://boardlab.it">BoardLab</a>, il software di analisi che sviluppo io. Qui c'è il risultato, punto per punto, con il mio commento.</p>
+
+<h2>Cos'è BoardLab</h2>
+<p>BoardLab risponde a una domanda sola: <strong>questa scheda si può ordinare?</strong> Il DRC controlla la geometria, ma non sa cosa fanno i chip. BoardLab incrocia il netlist, il layout e i datasheet di ogni integrato, e per ogni problema mostra le prove: il dato misurato sulla scheda, la regola del datasheet con la sua pagina e l'azione da fare.</p>
+<div class="cards">
+  <div class="card"><h3>Datasheet letti davvero</h3><p>Limiti, pin e condizioni tipiche vengono estratti dai PDF, e ogni regola cita la pagina da cui viene.</p></div>
+  <div class="card"><h3>Schema e layout insieme</h3><p>Correnti sulle alimentazioni, ESD, impedenze, ritorni di massa e geometria del rame finiscono in un unico report.</p></div>
+  <div class="card"><h3>Mappe della scheda</h3><p>Mappa funzionale, radiografia con ogni parte colorata secondo il suo risultato peggiore, temperatura e rischio EMI.</p></div>
+  <div class="card"><h3>Copertura dichiarata</h3><p>Dice cosa ha controllato e cosa no. Un controllo senza dati non conta mai come superato.</p></div>
+</div>
+<p>Funziona con i file di KiCad e c'è anche un plugin per lavorare direttamente dall'editor. La prima scheda fino a 30 integrati si analizza gratis: <a href="https://boardlab.it">boardlab.it</a>. La storia delle revisioni della v2, con gli errori che ha trovato sugli schemi iniziali, è nella pagina <a href="sviluppo.html#boardlab">Sviluppo</a>.</p>
+
+<h2>Gli errori subdoli che ha evitato</h2>
+<p>Gli errori più pericolosi non sono quelli che il DRC vede. Sono quelli che passano tutti i controlli di KiCad, lasciano accendere la scheda e si fanno vedere solo dopo. Eccone tre che BoardLab ha trovato sulla v2 prima dell'ordine: su ognuno ho controllato che la correzione sia nel PCB definitivo. Le citazioni sono il testo dei report, nella lingua in cui BoardLab li ha scritti, con il numero del report e il codice della segnalazione.</p>
+<div class="cards">
+  <div class="card"><h3>Chip alimentati dai pin</h3><p>I pull-up R17 e R19 dei chip select SPI erano sulla 3,3 V digitale, sempre accesa, mentre DSP e sintonizzatore stanno sulla 3,3 V audio, che il firmware spegne. Con l'audio spento il DSP avrebbe visto 3,3 V su un ingresso che ne ammette 0,3 (datasheet ADAU1452, p. 21), con i diodi di protezione in conduzione. <strong>Ora i pull-up sono sulla 3,3 V audio.</strong></p>{bl_quote("pullup", "it")}</div>
+  <div class="card"><h3>Il reset vicino all'antenna</h3><p>La pista di reset del DSP passava vicino all'antenna dell'ESP32, che trasmette a 2,4 GHz. Un disturbo lì può riavviare il DSP di rado e senza motivo apparente, proprio il tipo di guasto più difficile da capire al banco. È una stima prudente, ma correggere costava un componente. <strong>Ora il reset ha un filtro con C39 da 1 nF.</strong></p>{bl_quote("reset", "it")}</div>
+  <div class="card"><h3>Un regolatore al limite</h3><p>L'abilitazione del regolatore a 1,2 V del DSP stava a 1,34 V contro una soglia massima di 1,2 V. Funziona, ma con soli 0,14 V di margine su un segnale da cui dipende l'accensione del DSP. <strong>Con R28 da 68 a 100 kΩ è salita a 1,65 V, e il margine a 0,45 V.</strong></p>{bl_quote("enable", "it")}</div>
+</div>
+<p>Altri casi dello stesso genere:</p>
+<ul>
+  <li><strong>La memoria che non calzava.</strong> Il codice generico della flash U7 corrisponde a un contenitore da 150 mil, mentre l'impronta è da 208 mil: 1,40 mm di differenza. Ora la distinta indica W25Q16JWSSIQ, cioè il contenitore giusto.{bl_quote("flash", "it")}</li>
+  <li><strong>Il carico del quarzo.</strong> BoardLab ha calcolato le capacità parassite dal rame della scheda: con 15 pF il carico era 11,7 pF, con 12 pF è 10,2 pF sui 10 pF del quarzo. Il livello di pilotaggio calcolato resta da misurare sul prototipo.{bl_quote("crystal", "it")}</li>
+  <li><strong>Due condensatori da datasheet.</strong> Il caricabatterie chiede 1 µF su VBUS (p. 5) e c'erano 100 nF: ora C10 è da 1 µF. Sulla 1,2 V del DSP mancava il condensatore da 1 µF che il datasheet chiede a pagina 193.{bl_quote("vbus", "it")}{bl_quote("dvdd", "it")}</li>
+  <li><strong>Un LED che non si sarebbe acceso.</strong> Un LED blu da circa 3,3 V su una linea a 3,3 V. Ora è un LED verde con 220 Ω.{bl_quote("led", "it")}</li>
+  <li><strong>La corrente di carica.</strong> Di fabbrica il BQ25896 carica a 2,048 A, appena sopra i 2 A del connettore della batteria. L'hardware non cambia: è un limite che il firmware deve impostare prima del collaudo con la batteria, e l'ho segnato tra le cose da fare.{bl_quote("charge", "it")}</li>
+</ul>
+<p>Sono errori che DRC e ERC non possono vedere, perché il rame è in regola. Li vede solo chi confronta il progetto con quello che dicono i datasheet.</p>
+
+<h2>Il verdetto</h2>
+<p>Il report finale è il numero 12, generato il 1° novembre 2026 sullo schema e sul PCB con le ultime modifiche.</p>
+{bl_quote("verdict", "it")}
+<div class="cards">
+  <div class="card"><h3>0 bloccanti</h3><p>Nessun problema che impedisca di ordinare la scheda.</p></div>
+  <div class="card"><h3>10 da rivedere</h3><p>Punti che una persona deve guardare e decidere. Sono commentati uno per uno qui sotto.</p></div>
+  <div class="card"><h3>8 interfacce su 8 certificate</h3><p>USB 2.0, I²C, tre I²S e tre SPI rispettano i requisiti del protocollo, misurati sulle piste reali.</p></div>
+</div>
+<p>La copertura è dichiarata: 46 controlli chiusi su 84 applicabili, cioè il 55%. Altri 30 restano aperti perché mancano dei dati, e BoardLab non li conta come superati. Gli 8 che restano sono quelli con una segnalazione.</p>
+
+<h2>Da 18 a 10: le ultime correzioni</h2>
+<p>L'analisi precedente aveva 0 bloccanti e 18 punti da rivedere. Tre erano miglioramenti facoltativi, e li ho applicati lo stesso:</p>
+<div class="table-wrap"><table>
+<tr><th>Punto</th><th>Prima</th><th>Dopo</th></tr>
+<tr><td><strong>R44-001</strong>: LRCLK cambia piano di riferimento, la via GND più vicina è lontana</td><td>7,8 mm</td><td>1,44 mm</td></tr>
+<tr><td><strong>U11-014</strong>: la pista del condensatore C54 è lunga e sottile</td><td>8,35 mm da 0,13 mm</td><td>1,8 mm da 0,35 mm</td></tr>
+<tr><td><strong>U4-012</strong>: C85 è lontano dall'induttore L7</td><td>13,5 mm</td><td>6,24 mm</td></tr>
+</table></div>
+<p>Per LRCLK ho aggiunto due via GND. Dopo le modifiche il DRC di KiCad dà 0 errori, 0 piste non collegate e 0 differenze con lo schema. Gli avvisi rimasti riguardano la serigrafia e le impronte modificate rispetto alla libreria. Nel report 12 queste tre segnalazioni non ci sono più.</p>
+
+<h2>I 10 punti, commentati</h2>
+<p>"Da rivedere" non vuol dire "sbagliato". Vuol dire che BoardLab ha visto qualcosa che merita un parere, e preferisce mostrarlo con i suoi dati piuttosto che restare in silenzio.</p>
+
+<h3>3 voluti</h3>
+<ul>
+  <li><strong>J1, J2, J5.</strong> BoardLab nota che sporgono dal bordo e chiede di controllare il disegno del costruttore. Sono connettori da bordo: USB-C, antenna e TOSLINK devono uscire dalla scheda.</li>
+</ul>
+
+<h3>4 accettati per questa serie</h3>
+<ul>
+  <li><strong>PCB-U5-017, PCB-U11-017.</strong> Il datasheet di TI consiglia masse separate per potenza e controllo sui due regolatori. Un piano continuo è accettabile su una prima serie.</li>
+  <li><strong>PCB-U13-019.</strong> Sotto il DSP ci sono 18 via di massa contro le 49 del riferimento del datasheet, e il rame grande come il pad non è su tutti gli strati. BoardLab stima 39 °C tipici e 58 °C di picco a 25 °C di ambiente, e lo tratta come un rischio sul margine, non come una violazione.</li>
+  <li><strong>PCB-layout-001.</strong> USB_D+ attraversa un tratto da 0,5 mm senza piano di riferimento, nel campo dei pin accanto al connettore USB-C J1. L'interfaccia USB risulta comunque certificata.</li>
+</ul>
+
+<h3>2 da migliorare alla prossima revisione</h3>
+<ul>
+  <li><strong>PCB-U10-019.</strong> Il condensatore di bootstrap C51 del caricabatterie è a 7,7 mm dal chip, su una pista da 0,127 mm. Accorciarlo riduce l'anello di commutazione.</li>
+  <li><strong>PCB-U10-020.</strong> C10 e C12 sono a circa 7 mm dal chip, verso il connettore USB invece che sul pin. Il datasheet li vuole il più vicino possibile, senza dare una distanza massima.{bl_quote("vbusdist", "it")}</li>
+</ul>
+
+<h3>1 falso allarme</h3>
+<ul>
+  <li><strong>PCB-U6-001.</strong> LED0 del modulo Bluetooth è stato preso per un ingresso ADC disturbato dall'antenna, ma è un'uscita. Ogni segnalazione porta con sé i dati proprio per questo: si controlla subito se regge.</li>
+</ul>
+
+<h2>Cosa significa, e cosa no</h2>
+<p>Il report mi dà la fiducia per ordinare: in un'analisi fatta da uno strumento che legge i datasheet non è rimasto nessun bloccante, e tutti i dubbi hanno una risposta motivata. Non sostituisce il collaudo: la v2 non è ancora stata prodotta, e quello che conta davvero lo dirà il primo prototipo montato. Il suo valore è che i problemi trovati qui si correggono con un clic e non con una scheda nuova.</p>
+<div class="buttons">
+  <a class="btn primary" href="https://boardlab.it">Prova BoardLab</a>
+  <a class="btn" href="hardware.html">Torna alla v2</a>
+</div>
+"""
+
+BODY["en", "v2-boardlab"] = lambda: f"""
+<p class="tag">v2 · PCB review</p>
+<h1>The v2 BoardLab report</h1>
+<p class="lead">Before ordering the v2 PCBs, I had the final board analysed by <a href="https://boardlab.it">BoardLab</a>, the analysis software I develop. Here is the result, point by point, with my comments.</p>
+
+<h2>What BoardLab is</h2>
+<p>BoardLab answers one question: <strong>can this board be ordered?</strong> DRC checks geometry, but it knows nothing about what the chips do. BoardLab cross-checks the netlist, the layout and the datasheet of every IC, and for each issue it shows the evidence: the fact measured on the board, the datasheet rule with its page, and the action to take.</p>
+<div class="cards">
+  <div class="card"><h3>Datasheets actually read</h3><p>Limits, pins and typical conditions are extracted from the PDFs, and every rule cites the page it came from.</p></div>
+  <div class="card"><h3>Schematic and layout together</h3><p>Rail current, ESD, impedance, ground returns and copper geometry end up in one report.</p></div>
+  <div class="card"><h3>Maps of the board</h3><p>A functional map, an X-ray with each part coloured by its worst result, temperature and EMI risk.</p></div>
+  <div class="card"><h3>Stated coverage</h3><p>It says what was checked and what was not. A check without data never counts as a pass.</p></div>
+</div>
+<p>It works with KiCad files, and a plugin lets you work directly from the editor. Your first board up to 30 ICs is analysed free: <a href="https://boardlab.it">boardlab.it</a>. The story of the v2 reviews, with the errors it found in the early schematics, is on the <a href="sviluppo.html#boardlab">Development</a> page.</p>
+
+<h2>The subtle errors it caught</h2>
+<p>The most dangerous errors are not the ones DRC sees. They are the ones that pass every KiCad check, let the board power up and only show themselves later. Here are three that BoardLab found on v2 before ordering: for each one, I checked that the fix is in the final PCB. The quotes are the text of the reports, with the report number and the finding's code.</p>
+<div class="cards">
+  <div class="card"><h3>Chips powered through their pins</h3><p>SPI chip-select pull-ups R17 and R19 were on the always-on digital 3.3 V, while the DSP and the tuner are on the audio 3.3 V, which the firmware switches off. With audio off, the DSP would have seen 3.3 V on an input rated for 0.3 V (ADAU1452 datasheet, p. 21), with its protection diodes conducting. <strong>The pull-ups are now on the audio 3.3 V.</strong></p>{bl_quote("pullup", "en")}</div>
+  <div class="card"><h3>The reset next to the antenna</h3><p>The DSP reset trace ran close to the ESP32 antenna, which transmits at 2.4 GHz. Noise there can reset the DSP rarely and for no visible reason, exactly the kind of fault that is hardest to track down on the bench. The estimate is conservative, but the fix only cost one part. <strong>The reset now has a filter with a 1 nF C39.</strong></p>{bl_quote("reset", "en")}</div>
+  <div class="card"><h3>A regulator on the edge</h3><p>The enable pin of the DSP's 1.2 V regulator sat at 1.34 V against a maximum threshold of 1.2 V. It works, but with only 0.14 V of margin on a signal the DSP's power-up depends on. <strong>Changing R28 from 68 to 100 kΩ raised it to 1.65 V, and the margin to 0.45 V.</strong></p>{bl_quote("enable", "en")}</div>
+</div>
+<p>Other cases of the same kind:</p>
+<ul>
+  <li><strong>The memory that didn't fit.</strong> The generic part number of flash U7 maps to a 150 mil package, while the footprint is 208 mil: a 1.40 mm difference. The BOM now says W25Q16JWSSIQ, which is the right package.{bl_quote("flash", "en")}</li>
+  <li><strong>The crystal load.</strong> BoardLab calculated the stray capacitance from the board's copper: with 15 pF the load was 11.7 pF, with 12 pF it is 10.2 pF against the crystal's 10 pF. The calculated drive level still has to be measured on the prototype.{bl_quote("crystal", "en")}</li>
+  <li><strong>Two capacitors from the datasheets.</strong> The charger asks for 1 µF on VBUS (p. 5) and there were 100 nF: C10 is now 1 µF. The DSP's 1.2 V rail was missing the 1 µF capacitor the datasheet asks for on page 193.{bl_quote("vbus", "en")}{bl_quote("dvdd", "en")}</li>
+  <li><strong>An LED that wouldn't have lit.</strong> A blue LED needing about 3.3 V, on a 3.3 V rail. It is now a green LED with 220 Ω.{bl_quote("led", "en")}</li>
+  <li><strong>The charge current.</strong> By default the BQ25896 charges at 2.048 A, just above the battery connector's 2 A. The hardware doesn't change: it's a limit the firmware has to set before testing with the battery, and it's on my to-do list.{bl_quote("charge", "en")}</li>
+</ul>
+<p>DRC and ERC can't see these errors, because the copper follows the rules. Only a comparison between the design and the datasheets can.</p>
+
+<h2>The verdict</h2>
+<p>The final report is number 12, generated on 1 November 2026 from the schematic and the PCB with the latest edits.</p>
+{bl_quote("verdict", "en")}
+<div class="cards">
+  <div class="card"><h3>0 blockers</h3><p>Nothing that prevents the board from being ordered.</p></div>
+  <div class="card"><h3>10 to review</h3><p>Points a person has to look at and decide on. Each one has a comment below.</p></div>
+  <div class="card"><h3>8 of 8 interfaces certified</h3><p>USB 2.0, I²C, three I²S and three SPI meet the protocol requirements, measured on the actual traces.</p></div>
+</div>
+<p>Coverage is stated openly: 46 of 84 applicable checks closed, which is 55%. Another 30 remain open for lack of data, and BoardLab doesn't count them as passed. The remaining 8 are the ones with a finding.</p>
+
+<h2>From 18 to 10: the last fixes</h2>
+<p>The previous analysis had 0 blockers and 18 points to review. Three were optional improvements, and I applied them anyway:</p>
+<div class="table-wrap"><table>
+<tr><th>Point</th><th>Before</th><th>After</th></tr>
+<tr><td><strong>R44-001</strong>: LRCLK changes reference plane, and the nearest GND via is far away</td><td>7.8 mm</td><td>1.44 mm</td></tr>
+<tr><td><strong>U11-014</strong>: the trace to capacitor C54 is long and thin</td><td>8.35 mm of 0.13 mm</td><td>1.8 mm of 0.35 mm</td></tr>
+<tr><td><strong>U4-012</strong>: C85 is far from inductor L7</td><td>13.5 mm</td><td>6.24 mm</td></tr>
+</table></div>
+<p>For LRCLK I added two GND vias. After these changes KiCad's DRC reports 0 errors, 0 unconnected traces and 0 differences from the schematic. The remaining warnings concern silkscreen and footprints modified from the library. These three findings are gone from report 12.</p>
+
+<h2>The 10 points, with comments</h2>
+<p>"To review" doesn't mean "wrong". It means BoardLab saw something worth an opinion, and it would rather show it with its data than stay silent.</p>
+
+<h3>3 intended</h3>
+<ul>
+  <li><strong>J1, J2, J5.</strong> BoardLab notes that they overhang the edge and asks to check the maker's drawing. They are edge connectors: USB-C, antenna and TOSLINK have to stick out of the board.</li>
+</ul>
+
+<h3>4 accepted for this batch</h3>
+<ul>
+  <li><strong>PCB-U5-017, PCB-U11-017.</strong> TI's datasheet recommends separate power and control grounds on the two regulators. A continuous plane is acceptable on a first batch.</li>
+  <li><strong>PCB-U13-019.</strong> There are 18 ground vias under the DSP against the 49 of the datasheet's reference, and pad-sized copper isn't on every layer. BoardLab estimates 39 °C typical and 58 °C peak at 25 °C ambient, and treats this as a margin risk, not a violation.</li>
+  <li><strong>PCB-layout-001.</strong> USB_D+ crosses a 0.5 mm stretch with no reference plane, in the pin field next to the USB-C connector J1. The USB interface is still certified.</li>
+</ul>
+
+<h3>2 to improve in the next revision</h3>
+<ul>
+  <li><strong>PCB-U10-019.</strong> The charger's bootstrap capacitor C51 is 7.7 mm from the chip, on a 0.127 mm trace. Moving it closer shrinks the switching loop.</li>
+  <li><strong>PCB-U10-020.</strong> C10 and C12 are about 7 mm from the chip, towards the USB connector rather than at the pin. The datasheet wants them as close as possible, without giving a maximum distance.{bl_quote("vbusdist", "en")}</li>
+</ul>
+
+<h3>1 false alarm</h3>
+<ul>
+  <li><strong>PCB-U6-001.</strong> LED0 on the Bluetooth module was taken for an ADC input disturbed by the antenna, but it's an output. This is exactly why every finding comes with its data: you can check right away whether it holds up.</li>
+</ul>
+
+<h2>What it means, and what it doesn't</h2>
+<p>The report gives me the confidence to order: an analysis by a tool that reads the datasheets left no blockers, and every doubt has a reasoned answer. It doesn't replace testing: the v2 hasn't been built yet, and what really counts will come from the first assembled prototype. Its value is that problems found here are fixed with a click and not with a new board.</p>
+<div class="buttons">
+  <a class="btn primary" href="https://boardlab.it">Try BoardLab</a>
+  <a class="btn" href="hardware.html">Back to v2</a>
+</div>
 """
 
 # ---------------------------------------------------------------- template
@@ -846,7 +1378,7 @@ def page(lang, name):
     prefix = "" if lang == "it" else "../"
     other_prefix = "en/" if lang == "it" else "../"
     nav = "".join(
-        f'<a href="{p}.html"{" aria-current=\"page\"" if p == name else ""}>{ui["nav"][p]}</a>'
+        f'<a href="{p}.html"{" aria-current=\"page\"" if p == SUBPAGES.get(name, name) else ""}>{ui["nav"][p]}</a>'
         for p in PAGES)
     title = TITLES[lang][name]
     full_title = title if name == "index" else f"{title} · DigiRadio"
@@ -859,7 +1391,7 @@ def page(lang, name):
 <meta name="description" content="{ui["desc"]}">
 <meta property="og:title" content="{full_title}">
 <meta property="og:description" content="{ui["desc"]}">
-<meta property="og:image" content="https://digiradio.michelebigi.it/img/scheda.jpg">
+<meta property="og:image" content="https://digiradio.michelebigi.it/img/v2-render.jpg">
 <link rel="alternate" hreflang="it" href="https://digiradio.michelebigi.it/{name}.html">
 <link rel="alternate" hreflang="en" href="https://digiradio.michelebigi.it/en/{name}.html">
 <link rel="icon" type="image/png" href="{prefix}favicon.png">
@@ -889,9 +1421,12 @@ def main():
     (OUT / "en").mkdir(exist_ok=True)
     shutil.copy(HERE / "style.css", OUT / "style.css")
     for lang in ("it", "en"):
-        for name in PAGES:
+        for name in PAGES + list(SUBPAGES):
             dest = OUT / (f"{name}.html" if lang == "it" else f"en/{name}.html")
             dest.write_text(page(lang, name), encoding="utf-8")
+        for old, new in REDIRECTS.items():
+            dest = OUT / (f"{old}.html" if lang == "it" else f"en/{old}.html")
+            dest.write_text(f'<!doctype html>\n<meta charset="utf-8">\n<meta http-equiv="refresh" content="0; url={new}.html">\n<link rel="canonical" href="{new}.html">\n<a href="{new}.html">{new}</a>\n', encoding="utf-8")
     print("ok:", OUT)
 
 
