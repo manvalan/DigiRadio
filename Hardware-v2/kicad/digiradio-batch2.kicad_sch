@@ -6,16 +6,16 @@
 	(paper "A4")
 	(lib_symbols)
 	(no_connect
-		(at 86.36 48.26)
-		(uuid "68ad2ad0-0696-42f1-ae6b-672a0cb5b631")
+		(at 91.44 31.75)
+		(uuid "8c3951fa-dd6c-425d-ab78-5ff2c9b8e554")
+	)
+	(no_connect
+		(at 91.44 19.05)
+		(uuid "9c684235-0a99-4958-9442-ee396966ab03")
 	)
 	(no_connect
 		(at 223.52 29.21)
 		(uuid "abcba53d-ac20-4bcf-96c9-a3f38e1058fe")
-	)
-	(no_connect
-		(at 86.36 45.72)
-		(uuid "e2e8ad37-7692-4197-8f91-5e851612a3c5")
 	)
 	(wire
 		(pts
@@ -116,6 +116,16 @@
 			(type default)
 		)
 		(uuid "0beacb18-08d9-4921-888b-dd7b13178f77")
+	)
+	(wire
+		(pts
+			(xy 83.82 19.05) (xy 91.44 19.05)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1201b2a7-6510-4874-9725-aac68addeb81")
 	)
 	(wire
 		(pts
@@ -229,6 +239,16 @@
 	)
 	(wire
 		(pts
+			(xy 199.39 73.66) (xy 210.82 73.66)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "25721a2c-86cb-4c84-a9af-d0defda7732e")
+	)
+	(wire
+		(pts
 			(xy 91.44 119.38) (xy 82.55 119.38)
 		)
 		(stroke
@@ -286,16 +306,6 @@
 			(type default)
 		)
 		(uuid "347514d2-c6f6-428b-a253-7bb5551b09af")
-	)
-	(wire
-		(pts
-			(xy 83.82 45.72) (xy 86.36 45.72)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "363baf56-c42b-474a-a11e-c2c7963ba3e9")
 	)
 	(wire
 		(pts
@@ -376,16 +386,6 @@
 			(type default)
 		)
 		(uuid "485a1431-982e-49e6-ac7c-19ef62b3f12a")
-	)
-	(wire
-		(pts
-			(xy 83.82 48.26) (xy 86.36 48.26)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "50c2f4c4-0716-4e8b-bc40-fdf52afc4888")
 	)
 	(wire
 		(pts
@@ -489,6 +489,16 @@
 	)
 	(wire
 		(pts
+			(xy 198.12 124.46) (xy 210.82 124.46)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9ba37ace-4632-41ed-81e6-b7903de9a6b9")
+	)
+	(wire
+		(pts
 			(xy 90.17 35.56) (xy 83.82 35.56)
 		)
 		(stroke
@@ -529,6 +539,16 @@
 	)
 	(wire
 		(pts
+			(xy 83.82 45.72) (xy 90.17 45.72)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b3472c0c-c06f-41e7-b569-182ad5f3ed18")
+	)
+	(wire
+		(pts
 			(xy 90.17 74.93) (xy 83.82 74.93)
 		)
 		(stroke
@@ -546,6 +566,16 @@
 			(type default)
 		)
 		(uuid "bc2eb9e6-8519-4a50-aa06-8fb0fab78d7c")
+	)
+	(wire
+		(pts
+			(xy 83.82 31.75) (xy 91.44 31.75)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c1b82d03-f94b-4c74-b88b-95c236b12ae6")
 	)
 	(wire
 		(pts
@@ -770,6 +800,30 @@
 					(size 1.27 1.27)
 				)
 				(justify left)
+			)
+		)
+	)
+	(global_label "ADAU_SELFBOOT"
+		(shape input)
+		(at 199.39 73.66 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "20937c54-5940-4c98-865b-e4d2092eed95")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 181.2857 73.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
 			)
 		)
 	)
@@ -1178,6 +1232,30 @@
 					(size 1.27 1.27)
 				)
 				(justify left)
+			)
+		)
+	)
+	(global_label "ENABLE_ANALOG"
+		(shape input)
+		(at 198.12 124.46 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "67399ce4-3f12-4e62-9277-c61cd8ee98cf")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 180.0157 124.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
 			)
 		)
 	)
@@ -1722,6 +1800,30 @@
 		(uuid "aa00b1e8-e620-4c2b-916f-cbec1dcfe8da")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 108.5765 161.29 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(global_label "ADAU_SELFBOOT"
+		(shape input)
+		(at 90.17 45.72 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "ab8801f5-4702-47c1-98bc-ac615ffeca9b")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 108.2743 45.72 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2387,6 +2489,26 @@
 				(justify left)
 			)
 		)
+		(pin "ADAU1452_SELFBOOT" input
+			(at 210.82 73.66 180)
+			(uuid "b7e276f6-6288-452f-87ba-fab6fcc830f6")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "ENABLE_ANALOG_OUT" input
+			(at 210.82 124.46 180)
+			(uuid "a26df7a6-9b1c-42ae-9202-14e69f5a2a9a")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
 		(instances
 			(project "digiradio-batch2"
 				(path "/b433c945-2781-4d63-86b0-19b6ee138fd9"
@@ -2634,7 +2756,7 @@
 			)
 		)
 		(pin "WIRELESS_CHARGE" input
-			(at 83.82 45.72 0)
+			(at 83.82 19.05 0)
 			(uuid "c5fa249f-7068-4c26-b82b-b4de967e2bad")
 			(effects
 				(font
@@ -2644,7 +2766,7 @@
 			)
 		)
 		(pin "WIRELESS_CHARGE_EN" input
-			(at 83.82 48.26 0)
+			(at 83.82 31.75 0)
 			(uuid "1747cd49-fe28-4314-8bea-5163d06455ed")
 			(effects
 				(font
@@ -2676,6 +2798,16 @@
 		(pin "POWER_ALERT#" input
 			(at 83.82 29.21 0)
 			(uuid "22b30e7a-d430-4bad-994a-b48fe67f6a97")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "ADAU1452_SELFBOOT" input
+			(at 83.82 45.72 0)
+			(uuid "2f51b13a-db33-450e-b151-5eba175350bd")
 			(effects
 				(font
 					(size 1.27 1.27)
