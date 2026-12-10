@@ -9,8 +9,8 @@
  *
  * JSON of GET/PUT /api/dsp/features (PUT takes any subset of the keys):
  *   width 0..1, night_mode, bass_enhancer, bass_intensity 0..1,
- *   adaptive, adaptive_strength 0..1, test "off" | "tone", test_hz.
- * GET also reports adaptive_available. The keys are those of the v2
+ *   test "off" | "tone", test_hz. GET also reports adaptive_available,
+ * always false: v1 has no adaptive sound. The keys are those of the v2
  * firmware that the ADAU1701 program can do without new DSP blocks.
  *
  * @author  Michele Bigi
@@ -48,7 +48,7 @@ constexpr char kTag[] = "dsp_features";
 constexpr char kNvsNamespace[] = "dspfeat";
 constexpr char kNvsKey[] = "v1";
 /** Bump when StoredSettings changes layout: old blobs are then ignored. */
-constexpr std::uint32_t kLayoutVersion = 1U;
+constexpr std::uint32_t kLayoutVersion = 2U;
 constexpr TickType_t kTickPeriod = pdMS_TO_TICKS(1000);
 /** Bass enhancer intensity when it is first switched on. */
 constexpr float kDefaultBassIntensity = 0.6F;
@@ -56,14 +56,6 @@ constexpr float kDefaultBassIntensity = 0.6F;
 constexpr float kTestToneGain = 0.1F;
 /** "Notte" in core::factoryPresets(). */
 constexpr std::size_t kNightPreset = 5U;
-
-/**
- * Adaptive sound needs analysis bands (two 1×RTA on band-passed input)
- * that DigiRadioFinale-v2 does not have. When the SigmaStudio export with
- * them lands, set this to true, read them in adaptiveStep() and move the
- * PEQ there; the settings, the API and the task are already in place.
- */
-constexpr bool kAdaptiveBandsInProgram = false;
 
 /** Compressor1 gain table as compiled (DigiRadio_IC_1_PARAM.h,
  *  DigiRadioFinale-v2 export of 2026-10-27, COMPRESSOR1_0..33). */
@@ -232,18 +224,6 @@ void keepNightEq()
         gAudio->setBassEnhance(levelOf(on ? gBassMemory : 0.0F), true));
 }
 
-// ---- Adaptive sound hook --------------------------------------------------
-
-/** One step of adaptive sound; does nothing until the program has bands. */
-void adaptiveStep()
-{
-    if (!kAdaptiveBandsInProgram || !gSettings.adaptive) {
-        return;
-    }
-    // Read the analysis bands, classify speech/music and move the PEQ
-    // toward the matching preset by gSettings.adaptiveStrength.
-}
-
 // ---- HTTP API -------------------------------------------------------------
 
 std::string featuresJsonLocked()
@@ -255,7 +235,6 @@ std::string featuresJsonLocked()
         .width = e.stereo.fraction(),
         .bassEnhancer = bass > 0.0F,
         .bassIntensity = bass > 0.0F ? bass : gBassMemory,
-        .adaptiveAvailable = kAdaptiveBandsInProgram,
     });
 }
 
@@ -329,7 +308,6 @@ void featuresTask(void* /*arg*/)
         vTaskDelayUntil(&wake, kTickPeriod);
         const std::lock_guard lock(gMutex);
         keepNightEq();
-        adaptiveStep();
     }
 }
 

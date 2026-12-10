@@ -1,7 +1,7 @@
 /**
  * @file    dsp_features.hpp
  * @brief   v1 DSP features: settings in NVS, /api/dsp/features and
- *          /api/dsp/vu, hook for adaptive sound.
+ *          /api/dsp/vu, night EQ kept over station recalls.
  *
  * DigiRadio firmware — https://github.com/manvalan/DigiRadio
  *
@@ -29,7 +29,7 @@ namespace dsp_features {
  * @dname    start
  * @param    audio  The AudioService (profile, enhancements), static.
  * @param    dsp    The ADAU1701 behind it, static.
- * @return   false if the adaptive sound task could not be created.
+ * @return   false if the task that keeps the night EQ could not be created.
  * @pubstate applies the stored settings and plugs GET/PUT
  *           /api/dsp/features and GET /api/dsp/vu into the web server.
  *

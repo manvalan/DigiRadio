@@ -32,15 +32,14 @@ namespace {
 [[nodiscard]] bool parseSubsetTest()
 {
     core::DspFeatureSettings base;
-    base.adaptiveStrength = 0.3F;
+    base.testHz = 440.0F;
     const auto parsed = core::parseDspFeaturesJson(
-        R"({"night_mode": true, "width":0.5, "test":"tone","test_hz":250})",
+        R"({"night_mode": true, "width":0.5, "test":"tone"})",
         base);
     return expect(parsed.has_value(), "subset parses")
            && expect(parsed->settings.nightMode, "night on")
-           && expect(parsed->settings.adaptiveStrength == 0.3F, "kept")
            && expect(parsed->settings.test == core::DspTestSignal::Tone, "tone")
-           && expect(parsed->settings.testHz == 250.0F, "hz")
+           && expect(parsed->settings.testHz == 440.0F, "hz kept")
            && expect(parsed->width && *parsed->width == 0.5F, "width")
            && expect(!parsed->bassEnhancer && !parsed->bassIntensity,
                      "absent profile keys");
@@ -54,7 +53,7 @@ namespace {
                      "width range")
            && expect(!core::parseDspFeaturesJson(R"({"test":"pink"})", base),
                      "no pink noise on v1")
-           && expect(!core::parseDspFeaturesJson(R"({"adaptive":1})", base),
+           && expect(!core::parseDspFeaturesJson(R"({"night_mode":1})", base),
                      "bool")
            && expect(!core::parseDspFeaturesJson(R"({"test_hz":5})", base),
                      "hz range");

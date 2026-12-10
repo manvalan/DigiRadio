@@ -703,15 +703,15 @@ lower); the night EQ is put back if a station recall rewrites the EQ.
 bass enhance levels divided by 100; \texttt{bass\_enhancer} off sets the
 bass level to 0 and on brings back the last one. \texttt{test} plays Beep1
 at \texttt{test\_hz} and $-20$~dB in place of the programme (never
-resumed at boot). \texttt{adaptive} is stored; \texttt{adaptive\_available}
-stays false until the DSP program has analysis bands.
+resumed at boot). \texttt{adaptive\_available} is always false: v1 has
+no adaptive sound, so the app hides it.
 
 \begin{drnote}[Request / response schema]
 \begin{drcode}[JSON]
 PUT {"night_mode":true}
   -> {"width":0.30,"night_mode":true,"bass_enhancer":true,
-      "bass_intensity":0.60,"adaptive":false,"adaptive_strength":0.50,
-      "adaptive_available":false,"test_hz":1000.00,"test":"off"}
+      "bass_intensity":0.60,"adaptive_available":false,
+      "test_hz":1000.00,"test":"off"}
 \end{drcode}
 \end{drnote}
 

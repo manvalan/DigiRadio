@@ -92,9 +92,6 @@ namespace {
 void readSettings(std::string_view json, DspFeatureSettings& s, bool& ok)
 {
     s.nightMode = readBool(json, "night_mode", ok).value_or(s.nightMode);
-    s.adaptive = readBool(json, "adaptive", ok).value_or(s.adaptive);
-    s.adaptiveStrength = readNumber(json, "adaptive_strength", 0.0F, 1.0F, ok)
-                             .value_or(s.adaptiveStrength);
     s.test = readTest(json, ok).value_or(s.test);
     s.testHz = readNumber(json, "test_hz", kMinTestHz, kMaxTestHz, ok)
                    .value_or(s.testHz);
@@ -144,9 +141,7 @@ std::string serializeDspFeaturesJson(const DspFeatureView& view)
     append(out, "night_mode", s.nightMode);
     append(out, "bass_enhancer", view.bassEnhancer);
     append(out, "bass_intensity", view.bassIntensity);
-    append(out, "adaptive", s.adaptive);
-    append(out, "adaptive_strength", s.adaptiveStrength);
-    append(out, "adaptive_available", view.adaptiveAvailable);
+    append(out, "adaptive_available", false); // the v1 DSP has no bands
     append(out, "test_hz", s.testHz);
     out += std::string(R"("test":")")
            + (s.test == DspTestSignal::Tone ? "tone" : "off") + "\"}";

@@ -9,7 +9,8 @@
  * SPDX-License-Identifier: Apache-2.0
  *
  * The keys follow the v2 firmware's /api/dsp/features, so one app screen
- * serves both boards; v1 answers only the keys its ADAU1701 program can do.
+ * serves both boards; v1 answers only the keys its ADAU1701 program can do,
+ * and reports "adaptive_available":false: no adaptive sound on v1.
  *
  * @author  Michele Bigi
  * @date    2026-12-10
@@ -37,8 +38,6 @@ enum class DspTestSignal {
 /** Feature settings kept by the firmware (not part of the audio profile). */
 struct DspFeatureSettings {
     bool nightMode{false};       ///< Notte EQ + compressor 12 dB lower.
-    bool adaptive{false};        ///< Adaptive sound (needs analysis bands).
-    float adaptiveStrength{0.5F}; ///< 0..1, how far adaptive sound moves EQ.
     DspTestSignal test{DspTestSignal::Off}; ///< Never stored: off at boot.
     float testHz{1000.0F};       ///< Test tone frequency, 20..20000 Hz.
 };
@@ -57,7 +56,6 @@ struct DspFeatureView {
     float width{0.0F};           ///< From the audio profile, 0..1.
     bool bassEnhancer{false};    ///< Bass Boost1 level above 0.
     float bassIntensity{0.0F};   ///< Level used when the enhancer is on.
-    bool adaptiveAvailable{false}; ///< DSP program has the analysis bands.
 };
 
 /** Points of the ADAU1701 RMS compressor gain table (COMPRESSOR1_0..33). */
