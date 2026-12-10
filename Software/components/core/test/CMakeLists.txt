@@ -71,6 +71,7 @@ add_library(digiradio_core STATIC
     "${CORE_SRC_DIR}/AlarmSchedule.cpp"
     "${CORE_SRC_DIR}/AlarmJson.cpp"
     "${CORE_SRC_DIR}/SystemDiagnostics.cpp"
+    "${CORE_SRC_DIR}/DspFeatures.cpp"
     "${CORE_SRC_DIR}/AudioPreset.cpp"
     "${CORE_SRC_DIR}/AudioPresetBank.cpp"
     "${CORE_SRC_DIR}/AudioPresetCodec.cpp"
@@ -216,6 +217,10 @@ add_test(NAME icy_stream_filter_test COMMAND icy_stream_filter_test)
 add_executable(alarm_schedule_test alarm_schedule_test.cpp)
 target_link_libraries(alarm_schedule_test PRIVATE digiradio_core)
 add_test(NAME alarm_schedule_test COMMAND alarm_schedule_test)
+
+add_executable(dsp_features_test dsp_features_test.cpp)
+target_link_libraries(dsp_features_test PRIVATE digiradio_core)
+add_test(NAME dsp_features_test COMMAND dsp_features_test)
 
 add_executable(system_diagnostics_test system_diagnostics_test.cpp)
 target_link_libraries(system_diagnostics_test PRIVATE digiradio_core)

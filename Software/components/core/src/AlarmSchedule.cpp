@@ -94,4 +94,14 @@ float alarmRampDb(float targetDb, std::uint32_t elapsedSec,
     return kAlarmRampStartDb + (targetDb - kAlarmRampStartDb) * fraction;
 }
 
+float sleepFadeDb(std::uint32_t secondsLeft) noexcept
+{
+    if (secondsLeft == 0U || secondsLeft >= kSleepFadeSeconds) {
+        return 0.0F;
+    }
+    const float remaining = static_cast<float>(secondsLeft)
+                            / static_cast<float>(kSleepFadeSeconds);
+    return -kSleepFadeDepthDb * (1.0F - remaining);
+}
+
 } // namespace core

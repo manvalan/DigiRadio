@@ -254,6 +254,7 @@ public:
 
 private:
     void registerAlarmRoutes(void* routeCtx);
+    void registerDspFeatureRoutes(void* routeCtx);
     void registerSpectrumRoutes(void* routeCtx);
     void registerPresetRoutes(void* routeCtx);
 
@@ -316,13 +317,16 @@ struct DspStoreApi {
 void setDspStoreApi(const DspStoreApi* api) noexcept;
 
 /**
- * @brief    DspFeaturesApi — v2 DSP features, owned by the v2 main.
+ * @brief    DspFeaturesApi — DSP features (night mode, width, bass
+ *           enhancer, test tone, adaptive sound), owned by main.
+ *
+ * Same routes and keys as the v2 firmware, so one app screen serves both
+ * boards; each board answers the keys its DSP program can do.
  *
  * @dname    DspFeaturesApi
  * @return   n/a (type)
- * @pubstate set once at boot by setDspFeaturesApi(); the routes exist only
- *           on the ESP32-S31 build. setFeatures returns nullopt when the
- *           body was rejected (400).
+ * @pubstate set once at boot by setDspFeaturesApi(). setFeatures returns
+ *           nullopt when the body was rejected (400).
  *
  * @author   Michele Bigi
  * @date     2026-12-10

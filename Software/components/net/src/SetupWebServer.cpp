@@ -86,7 +86,7 @@ tuner::SpectrumScanService* gSpectrum = nullptr;
 const SlideApi* gSlideApi = nullptr;
 audio::PresetService* gPresets = nullptr;
 constexpr char kTag[] = "SetupWebServer";
-constexpr char kFirmwareVersion[] = "0.13.0";
+constexpr char kFirmwareVersion[] = "0.14.0";
 constexpr unsigned kRebootDelaySec = 3;
 
 extern const uint8_t index_html_gz_start[] asm(
@@ -1372,6 +1372,7 @@ esp_err_t phoneStreamPutHandler(httpd_req_t* req)
     return httpd_resp_send(req, nullptr, 0);
 }
 
+#if CONFIG_DIGIRADIO_WEB_RADIO
 /**
  * @brief    streamingGetHandler — serve GET /api/streaming as JSON.
  *
@@ -1446,6 +1447,8 @@ esp_err_t streamingPostHandler(httpd_req_t* req)
     httpd_resp_set_type(req, "application/json");
     return httpd_resp_send(req, json.c_str(), json.size());
 }
+
+#endif // CONFIG_DIGIRADIO_WEB_RADIO
 
 /**
  * @brief    indexGetHandler — serve gzipped setup page from flash.
@@ -2539,9 +2542,8 @@ esp_err_t sendStatus(httpd_req_t* req, const char* status, const char* json)
     return httpd_resp_sendstr(req, json);
 }
 
-#if CONFIG_IDF_TARGET_ESP32S31
 /**
- * @brief    dspFeaturesGetHandler — GET /api/dsp/features (v2 settings).
+ * @brief    dspFeaturesGetHandler — GET /api/dsp/features.
  *
  * @dname    dspFeaturesGetHandler
  * @param    req  HTTP request handle from esp_http_server.
@@ -2588,7 +2590,7 @@ esp_err_t dspFeaturesPutHandler(httpd_req_t* req)
 }
 
 /**
- * @brief    dspVuGetHandler — GET /api/dsp/vu (meters and analyser bands).
+ * @brief    dspVuGetHandler — GET /api/dsp/vu (level meters in dB).
  *
  * @dname    dspVuGetHandler
  * @param    req  HTTP request handle from esp_http_server.
@@ -2605,7 +2607,6 @@ esp_err_t dspVuGetHandler(httpd_req_t* req)
     }
     return sendJson(req, gDspFeatures->vuJson());
 }
-#endif
 
 /**
  * @brief    alarmsGetHandler — GET /api/alarms (table, clock, next alarm).
@@ -3148,6 +3149,7 @@ std::expected<void, NetError> SetupWebServer::start(
     };
     httpd_register_uri_handler(server_, &phoneStreamUri);
 
+#if CONFIG_DIGIRADIO_WEB_RADIO
     const httpd_uri_t streamingGetUri = {
         .uri = "/api/streaming",
         .method = HTTP_GET,
@@ -3163,6 +3165,7 @@ std::expected<void, NetError> SetupWebServer::start(
         .user_ctx = routeCtx,
     };
     httpd_register_uri_handler(server_, &streamingPostUri);
+#endif
 
     const httpd_uri_t powerGetUri = {
         .uri = "/api/system/power",
@@ -3226,17 +3229,6 @@ std::expected<void, NetError> SetupWebServer::start(
         .user_ctx = routeCtx,
     };
     httpd_register_uri_handler(server_, &dspEepromUri);
-    const httpd_uri_t dspFeatureRoutes[] = {
-        {.uri = "/api/dsp/features", .method = HTTP_GET,
-         .handler = dspFeaturesGetHandler, .user_ctx = routeCtx},
-        {.uri = "/api/dsp/features", .method = HTTP_PUT,
-         .handler = dspFeaturesPutHandler, .user_ctx = routeCtx},
-        {.uri = "/api/dsp/vu", .method = HTTP_GET,
-         .handler = dspVuGetHandler, .user_ctx = routeCtx},
-    };
-    for (const httpd_uri_t& route : dspFeatureRoutes) {
-        httpd_register_uri_handler(server_, &route);
-    }
 #endif
 
     const httpd_uri_t otaUri = {
@@ -3416,6 +3408,7 @@ std::expected<void, NetError> SetupWebServer::start(
     httpd_register_uri_handler(server_, &stationsTuneUri);
 
     registerAlarmRoutes(routeCtx);
+    registerDspFeatureRoutes(routeCtx);
     registerSpectrumRoutes(routeCtx);
     registerPresetRoutes(routeCtx);
 
@@ -3486,6 +3479,21 @@ void SetupWebServer::registerPresetRoutes(void* routeCtx)
          .handler = presetsDeleteHandler, .user_ctx = routeCtx},
         {.uri = "/api/audio/presets/defaults", .method = HTTP_POST,
          .handler = presetsDefaultsHandler, .user_ctx = routeCtx},
+    };
+    for (const httpd_uri_t& route : routes) {
+        httpd_register_uri_handler(server_, &route);
+    }
+}
+
+void SetupWebServer::registerDspFeatureRoutes(void* routeCtx)
+{
+    const httpd_uri_t routes[] = {
+        {.uri = "/api/dsp/features", .method = HTTP_GET,
+         .handler = dspFeaturesGetHandler, .user_ctx = routeCtx},
+        {.uri = "/api/dsp/features", .method = HTTP_PUT,
+         .handler = dspFeaturesPutHandler, .user_ctx = routeCtx},
+        {.uri = "/api/dsp/vu", .method = HTTP_GET,
+         .handler = dspVuGetHandler, .user_ctx = routeCtx},
     };
     for (const httpd_uri_t& route : routes) {
         httpd_register_uri_handler(server_, &route);

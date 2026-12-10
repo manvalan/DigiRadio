@@ -391,6 +391,11 @@ audio::AudioService& HardwareBootstrap::audioService()
     return gAudioService;
 }
 
+core::IDsp& HardwareBootstrap::dsp()
+{
+    return gAdau1701Dsp;
+}
+
 audio::PresetService* HardwareBootstrap::presetService() noexcept
 {
     return gPresets ? &*gPresets : nullptr;

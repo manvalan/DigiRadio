@@ -63,6 +63,7 @@ idf_component_register(
         "src/AlarmSchedule.cpp"
         "src/AlarmJson.cpp"
         "src/SystemDiagnostics.cpp"
+        "src/DspFeatures.cpp"
     INCLUDE_DIRS "include"
 )
 

@@ -14,6 +14,7 @@
 
 #include "core/CompanionChipStatus.hpp"
 #include "core/DeviceIdentity.hpp"
+#include "core/IDsp.hpp"
 
 #include "bt1035/Bt1035Driver.hpp"
 
@@ -102,6 +103,21 @@ public:
      * @date     2026-07-06
      */
     [[nodiscard]] static audio::AudioService& audioService();
+
+    /**
+     * @brief    dsp — borrow the ADAU1701 behind the AudioService.
+     *
+     * For writes that must not touch the stored audio profile (night
+     * mode's EQ), so the profile keeps the user's own EQ.
+     *
+     * @dname    dsp
+     * @return   Reference to the static IDsp instance.
+     * @pubstate reads static storage initialised by boot().
+     *
+     * @author   Michele Bigi
+     * @date     2026-12-10
+     */
+    [[nodiscard]] static core::IDsp& dsp();
 
     /**
      * @brief    presetService — borrow the audio preset service after boot.

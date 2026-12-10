@@ -7,7 +7,7 @@
 **Open-source digital radio — Si4684 tuner · ADAU1701 SigmaDSP · Bluetooth aptX Adaptive · ESP32-S3**
 
 ![Status](https://img.shields.io/badge/hardware-verified-brightgreen)
-![Firmware](https://img.shields.io/badge/firmware-0.13.0-blue)
+![Firmware](https://img.shields.io/badge/firmware-0.14.0-blue)
 ![CI](https://github.com/manvalan/DigiRadio/actions/workflows/ci.yml/badge.svg)
 ![PCB](https://img.shields.io/badge/PCB-6--layer-blue)
 ![Hardware License](https://img.shields.io/badge/hardware-CERN--OHL--S-lightgrey)
@@ -61,7 +61,7 @@ no analogue conversions are introduced between the tuner and the wireless link.
 - **6-layer impedance-controlled PCB**, 50 × 90 mm, two ground planes
 - Three antennas (ESP32 2.4 GHz, BT1035 2.4 GHz, FM/DAB SMA) with proper keep-outs
 
-### Firmware (ESP-IDF, C++23 — fw **0.13.0**)
+### Firmware (ESP-IDF, C++23 — fw **0.14.0**)
 
 | Area | Capability |
 |------|------------|
@@ -87,6 +87,7 @@ Releases on `main` (newest first; builds are published as [GitHub releases](http
 
 | Version | Highlights |
 |---------|------------|
+| **0.14.0** | Web radio left out of the build to free memory; night mode, bass enhancer switch, sleep timer fade-out, test tone frequency, VU over `/api/dsp/vu` |
 | **0.13.0** | SigmaDSP program v2, audio presets stored in the radio, click-free input changes, alarm crash fix |
 | **0.12.x** | DAB DL+ and FM RT+ title/artist, complete FM RadioText, web radio heap headroom, hung OTA images roll back |
 | **0.11.x** | Alarm table and sleep timer; Si4684 image store; first release builds from GitHub Actions |
