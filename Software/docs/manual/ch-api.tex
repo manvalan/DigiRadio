@@ -672,7 +672,10 @@ ramp),
 
 Sleep timer: after \texttt{minutes} (1--720) the radio goes to standby and
 the web radio stops; \texttt{0} cancels. Switching to standby by hand
-cancels it too. Live only, not persisted.
+cancels it too. Live only, not persisted. Since 0.14.0 the master fades
+out over the last minute, down to 40~dB below the user's level
+(\texttt{core::sleepFadeDb()}); the level comes back once the radio is in
+standby, and moving the volume by hand during the fade stops it.
 
 \begin{drnote}[Request / response schema]
 \begin{drcode}[JSON]
@@ -684,6 +687,44 @@ POST {"minutes":30}
 HTTP status: \textbf{200 OK}; \textbf{400}
 \texttt{\{"error":"invalid\_minutes"\}}; \textbf{503} before the alarm task
 starts.
+
+\apiendpoint{GET / PUT}{/api/dsp/features}
+\label{sec:api-dsp-features}
+
+Sound features that add no DSP instructions (0.14.0,
+\texttt{main/dsp\_features.cpp}, JSON in \texttt{core/DspFeatures.hpp}).
+The keys are those of the v2 firmware that the ADAU1701 program can do;
+\texttt{PUT} takes any subset and returns the new state.
+\texttt{night\_mode} writes the factory preset Notte's EQ to the DSP
+without touching the stored profile, and the Compressor1 table read four
+points further on (\texttt{core::nightCompressorCurve()}, knees 12~dB
+lower); the night EQ is put back if a station recall rewrites the EQ.
+\texttt{width} and \texttt{bass\_intensity} are the profile's stereo and
+bass enhance levels divided by 100; \texttt{bass\_enhancer} off sets the
+bass level to 0 and on brings back the last one. \texttt{test} plays Beep1
+at \texttt{test\_hz} and $-20$~dB in place of the programme (never
+resumed at boot). \texttt{adaptive} is stored; \texttt{adaptive\_available}
+stays false until the DSP program has analysis bands.
+
+\begin{drnote}[Request / response schema]
+\begin{drcode}[JSON]
+PUT {"night_mode":true}
+  -> {"width":0.30,"night_mode":true,"bass_enhancer":true,
+      "bass_intensity":0.60,"adaptive":false,"adaptive_strength":0.50,
+      "adaptive_available":false,"test_hz":1000.00,"test":"off"}
+\end{drcode}
+\end{drnote}
+
+HTTP status: \textbf{200 OK}; \textbf{400}
+\texttt{\{"error":"invalid\_features"\}} for a bad key or value;
+\textbf{503} before the features start.
+
+\apiendpoint{GET}{/api/dsp/vu}
+\label{sec:api-dsp-vu}
+
+The six level meters in dB, in the v2 shape:
+\texttt{\{"radio":[L,R],"esp32":[L,R],"out\_bt":[L,R]\}}, or
+\texttt{\{"error":"dsp\_unavailable"\}}.
 
 \apiendpoint{GET}{/api/dsp/params}
 \label{sec:api-dsp-params}
@@ -764,6 +805,11 @@ sink fails mid-stream.
 
 \apiendpoint{GET}{/api/streaming}
 \label{sec:api-streaming-get}
+
+Since 0.14.0 the web radio is built only with
+\texttt{CONFIG\_DIGIRADIO\_WEB\_RADIO=y} (off by default, to free the
+decoder, the task and its buffers); without it both
+\texttt{/api/streaming} routes answer 404.
 
 Returns the internet radio configuration
 (\texttt{webradio::WebRadioService::config()}) plus, since 0.10.0, the

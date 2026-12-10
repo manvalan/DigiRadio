@@ -157,6 +157,29 @@ struct NextAlarm {
 [[nodiscard]] float alarmRampDb(float targetDb, std::uint32_t elapsedSec,
                                 std::uint32_t rampSeconds) noexcept;
 
+/** Sleep timer: the volume fades out over this many final seconds. */
+inline constexpr std::uint32_t kSleepFadeSeconds = 60U;
+
+/** Sleep timer: how far below the user's volume the fade ends. */
+inline constexpr float kSleepFadeDepthDb = 40.0F;
+
+/**
+ * @brief    sleepFadeDb — attenuation during the sleep timer's last minute.
+ *
+ * Linear in dB from 0 with kSleepFadeSeconds left down to
+ * −kSleepFadeDepthDb as the timer runs out, so the radio is nearly silent
+ * when it goes to standby.
+ *
+ * @dname    sleepFadeDb
+ * @param    secondsLeft  Seconds before the sleep timer fires (0 = none).
+ * @return   Gain offset to add to the user's master, in dB (0 or below).
+ * @pubstate none
+ *
+ * @author   Michele Bigi
+ * @date     2026-12-10
+ */
+[[nodiscard]] float sleepFadeDb(std::uint32_t secondsLeft) noexcept;
+
 /** Gain the fade-in starts from (barely audible). */
 inline constexpr float kAlarmRampStartDb = -45.0F;
 

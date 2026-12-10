@@ -254,6 +254,7 @@ public:
 
 private:
     void registerAlarmRoutes(void* routeCtx);
+    void registerDspFeatureRoutes(void* routeCtx);
     void registerSpectrumRoutes(void* routeCtx);
     void registerPresetRoutes(void* routeCtx);
 
@@ -285,6 +286,39 @@ using SystemDiagnosticsProvider = std::string (*)();
  * @date     2026-10-26
  */
 void setSystemDiagnosticsProvider(SystemDiagnosticsProvider provider) noexcept;
+
+/**
+ * @brief    DspFeaturesApi — DSP features (night mode, width, bass
+ *           enhancer, test tone, adaptive sound), owned by main.
+ *
+ * Same routes and keys as the v2 firmware, so one app screen serves both
+ * boards; each board answers the keys its DSP program can do.
+ *
+ * @dname    DspFeaturesApi
+ * @return   n/a (type)
+ * @pubstate set once at boot by setDspFeaturesApi(). setFeatures returns
+ *           nullopt when the body was rejected (400).
+ *
+ * @author   Michele Bigi
+ * @date     2026-12-10
+ */
+struct DspFeaturesApi {
+    std::string (*featuresJson)();                                 ///< GET.
+    std::optional<std::string> (*setFeatures)(std::string_view body); ///< PUT.
+    std::string (*vuJson)(); ///< GET /api/dsp/vu.
+};
+
+/**
+ * @brief    setDspFeaturesApi — plug /api/dsp/features and /api/dsp/vu in.
+ *
+ * @dname    setDspFeaturesApi
+ * @param    api  Static callbacks, or nullptr (routes answer 503).
+ * @pubstate stores the pointer for later requests.
+ *
+ * @author   Michele Bigi
+ * @date     2026-12-10
+ */
+void setDspFeaturesApi(const DspFeaturesApi* api) noexcept;
 
 /**
  * @brief    AlarmApi — alarm table and sleep timer, owned by main.

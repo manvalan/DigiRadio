@@ -77,6 +77,17 @@ namespace {
                      "quiet target at once");
 }
 
+[[nodiscard]] bool sleepFadeTest()
+{
+    return expect(core::sleepFadeDb(0U) == 0.0F, "no timer, no fade")
+           && expect(core::sleepFadeDb(600U) == 0.0F, "before the last minute")
+           && expect(core::sleepFadeDb(60U) == 0.0F, "fade starts at 60 s")
+           && expect(std::fabs(core::sleepFadeDb(30U) + 20.0F) < 0.01F,
+                     "half way")
+           && expect(std::fabs(core::sleepFadeDb(1U) + 39.33F) < 0.01F,
+                     "nearly silent at the end");
+}
+
 [[nodiscard]] bool jsonRoundTripTest()
 {
     auto on = weekdayAlarm();
@@ -161,6 +172,7 @@ namespace {
 int main()
 {
     const bool ok = scheduleTest() && disabledTest() && rampTest()
+                    && sleepFadeTest()
                     && jsonRoundTripTest() && jsonRejectsTest()
                     && fadeInTest() && statusAndSleepTest();
     if (!ok) {

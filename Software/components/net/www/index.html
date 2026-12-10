@@ -659,6 +659,35 @@
         <output id="bass-level-out">0</output>
       </div>
       <input id="bass-level" type="range" min="0" max="100" step="1" value="0">
+      <h2 style="margin-top: var(--space-2); font-size: var(--text-base);">Sound features</h2>
+      <div class="switch-row">
+        <div class="switch-label">
+          <strong>Night mode</strong>
+          <span>Notte EQ and a compressor 12 dB lower, for quiet listening.</span>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="feat-night">
+          <span class="track"></span>
+          <span class="thumb"></span>
+        </label>
+      </div>
+      <div class="switch-row">
+        <div class="switch-label">
+          <strong>Bass enhancer</strong>
+          <span>Switches Bass enhance off and back to its level.</span>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="feat-bass">
+          <span class="track"></span>
+          <span class="thumb"></span>
+        </label>
+      </div>
+      <div class="slider-row">
+        <label>Output level L / R</label>
+        <output id="vu-out">–</output>
+      </div>
+      <div class="meter" aria-hidden="true"><div id="vu-left"></div></div>
+      <div class="meter" aria-hidden="true" style="margin-top: 4px;"><div id="vu-right"></div></div>
       <div class="row">
         <button type="button" class="action" id="save-audio">Save profile</button>
         <button type="button" class="action secondary" id="reset-audio">Reset flat</button>
@@ -775,7 +804,9 @@
       <input id="dsp-file" type="file" accept=".bin,.dsp,application/octet-stream">
       <button type="button" class="action secondary" id="dsp-upload">Upload DSP program</button>
       <h3 class="subhead">ADAU1701 test tone</h3>
-      <p class="lede">Beep1 generator in the DSP program — bring-up aid, not saved to the audio profile.</p>
+      <p class="lede">Beep1 generator in the DSP program at −20 dB, in place of the programme. Not saved.</p>
+      <label for="tone-hz">Frequency (Hz)</label>
+      <input id="tone-hz" type="number" min="20" max="20000" step="1" value="1000">
       <button type="button" class="action secondary" id="beep-on">Start tone</button>
       <button type="button" class="action secondary" id="beep-off">Stop tone</button>
       <p class="msg" id="system-msg" aria-live="polite"></p>
@@ -870,6 +901,12 @@
       }
       if (name === "stream") {
         loadStreamingConfig();
+      }
+      if (name === "audio") {
+        loadFeatures();
+        startVuPolling();
+      } else {
+        stopVuPolling();
       }
       if (name === "signal") {
         startSignalPolling();
@@ -2102,23 +2139,83 @@
         .catch(function () { showMsg(msg, "DSP upload failed.", false); });
     });
 
-    function postBeep(enabled) {
-      var msg = $("system-msg");
-      return api("/api/audio/beep", {
-        method: "POST",
+    var vuTimer = null;
+
+    function putFeatures(body, msg) {
+      return api("/api/dsp/features", {
+        method: "PUT",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ enabled: enabled })
+        body: JSON.stringify(body)
       }).then(function (res) {
-        if (res.ok) {
-          showMsg(msg, enabled ? "Tone started." : "Tone stopped.", true);
-        } else {
-          showMsg(msg, "Beep failed: " + (res.d.error || res.d.reason || "unknown"), false);
+        if (!res.ok) {
+          showMsg(msg, "Failed: " + (res.d.error || res.status), false);
+          return null;
         }
-      }).catch(function () { showMsg(msg, "Beep request failed.", false); });
+        showFeatures(res.d);
+        return res.d;
+      }).catch(function () { showMsg(msg, "Request failed.", false); return null; });
     }
 
-    $("beep-on").addEventListener("click", function () { postBeep(true); });
-    $("beep-off").addEventListener("click", function () { postBeep(false); });
+    function showFeatures(d) {
+      $("feat-night").checked = !!d.night_mode;
+      $("feat-bass").checked = !!d.bass_enhancer;
+    }
+
+    function loadFeatures() {
+      return api("/api/dsp/features").then(function (res) {
+        if (res.ok) { showFeatures(res.d); }
+      }).catch(function () {});
+    }
+
+    function vuWidth(db) {
+      var pct = (db + 60) * 100 / 60;
+      return Math.max(0, Math.min(100, pct)) + "%";
+    }
+
+    function pollVu() {
+      api("/api/dsp/vu").then(function (res) {
+        if (!res.ok || !res.d.out_bt) { return; }
+        var l = res.d.out_bt[0], r = res.d.out_bt[1];
+        $("vu-left").style.width = vuWidth(l);
+        $("vu-right").style.width = vuWidth(r);
+        $("vu-out").textContent = l.toFixed(0) + " / " + r.toFixed(0) + " dB";
+      }).catch(function () {});
+    }
+
+    function startVuPolling() {
+      stopVuPolling();
+      vuTimer = setInterval(pollVu, 400);
+    }
+
+    function stopVuPolling() {
+      if (vuTimer) { clearInterval(vuTimer); vuTimer = null; }
+    }
+
+    $("feat-night").addEventListener("change", function () {
+      putFeatures({ night_mode: $("feat-night").checked }, $("audio-msg"));
+    });
+    $("feat-bass").addEventListener("change", function () {
+      putFeatures({ bass_enhancer: $("feat-bass").checked }, $("audio-msg"))
+        .then(function (d) { if (d) { loadAudioProfile(); } });
+    });
+
+    function setTone(on) {
+      var hz = parseFloat($("tone-hz").value) || 1000;
+      var msg = $("system-msg");
+      putFeatures(on ? { test: "tone", test_hz: hz } : { test: "off" }, msg)
+        .then(function (d) {
+          if (d) { showMsg(msg, on ? "Tone " + hz + " Hz." : "Tone stopped.", true); }
+        });
+    }
+
+    $("beep-on").addEventListener("click", function () { setTone(true); });
+    $("beep-off").addEventListener("click", function () { setTone(false); });
+
+    api("/api/streaming").then(function (res) {
+      if (res.status === 404) {
+        document.querySelector('nav.tabs button[data-tab="stream"]').hidden = true;
+      }
+    }).catch(function () {});
 
     $("save-preset").addEventListener("click", function () {
       var name = $("preset-name").value.trim();

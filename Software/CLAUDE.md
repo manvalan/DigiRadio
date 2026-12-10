@@ -130,11 +130,12 @@ Served at port 80. Key routes:
 - `POST /api/wifi` — STA provisioning (triggers reboot)
 - `POST /api/wifi/reset` — forget Wi-Fi credentials, reboot into setup SoftAP (reachable at `<hostname>.local`, default AP IP 192.168.4.1)
 - `POST /api/system/ota` — firmware image upload (reboot); the new image is confirmed only after 60 s of running AND once a client has read `GET /api/health` after that with the heap never below 4 KB (`main/system_diag.cpp`, 0.12.4+); until then a reset (task watchdog panics since 0.12.4) rolls back, and a web radio left on is not resumed at boot. Tag `vX.Y.Z` → `.github/workflows/firmware-release.yml` publishes a build without Si4684 images (`sdkconfig.release`, `CONFIG_SI4684_EMBEDDED_IMAGES=n`); the radio reads them from the flash store at 0x860000 (`Si4684ImageStore`) that a full build (0.11.1+) fills once; health reports `system.si4684_store`
-- `GET|POST /api/streaming` — web radio `{"enabled","url"}` plus live status (`state`, `error`, `sample_rate`, `buffer_percent`, `title`…); firmware switches the ADAU source itself
+- `GET|POST /api/streaming` — web radio `{"enabled","url"}` plus live status; only with `CONFIG_DIGIRADIO_WEB_RADIO=y`, off by default since 0.14.0 to free memory (404 otherwise; alarm rows with a web source then wake to the last station)
+- `GET|PUT /api/dsp/features` — 0.14.0, `main/dsp_features.cpp`, same keys as the v2 firmware where the ADAU1701 can do them: `width` 0..1, `night_mode` (Notte EQ written to the DSP only + compressor curve 12 dB lower), `bass_enhancer`/`bass_intensity` 0..1 (Bass enhance level), `test` `"off"|"tone"` with `test_hz` (Beep1 at −20 dB, source switched to Beep), `adaptive`/`adaptive_strength` stored, `adaptive_available` false until the DSP program has analysis bands. `GET /api/dsp/vu` → `{"radio":[L,R],"esp32":[L,R],"out_bt":[L,R]}` dB
 - TCP port 5005 (`_digiradio-pcm._tcp`) — raw 48 kHz s16le stereo PCM from the phone (replaces chunked `PUT /api/stream/phone`)
 - `GET|POST /api/system/power` — `{"state":"on"|"standby"}` soft standby (master mute)
 - `GET|PUT /api/alarms` — alarm table (0.11.0+, `main/alarm_clock.cpp`): up to 8 rows `{"enabled","action":"on"|"off","hour","minute","days"(bit0=Mon),"source":"preset"|"web","preset","url","volume_db","duration_min"}`; GET adds `time_valid`, `local_time`, `next`. Clock from SNTP, Europe/Rome
-- `GET|POST /api/system/sleep` — sleep timer `{"minutes":N}` (0 cancels) → `{"active","seconds_left"}`
+- `GET|POST /api/system/sleep` — sleep timer `{"minutes":N}` (0 cancels) → `{"active","seconds_left"}`; since 0.14.0 the volume fades out by 40 dB over the last minute and comes back after standby
 - `POST /api/dsp/program` — ADAU1701 DRAD blob upload (reboot)
 
 ### Dual OTA & Partitions (`partitions.csv`)

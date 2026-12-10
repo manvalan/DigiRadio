@@ -11,6 +11,8 @@
  * @date    2026-07-06
  */
 
+#include "sdkconfig.h"
+
 #include "alarm_clock.hpp"
 #include "board_pins.hpp"
 #include "hardware_bootstrap.hpp"
@@ -25,6 +27,7 @@
 #include "si4684/Si4684Tuner.hpp"
 #include "station/StationService.hpp"
 #include "dab_slideshow.hpp"
+#include "dsp_features.hpp"
 #include "tuner/AfFollowService.hpp"
 #include "tuner/SpectrumScanService.hpp"
 #include "tuner/TunerService.hpp"
@@ -34,7 +37,9 @@
 #include "phone_pcm_server.hpp"
 #include "phone_stream.hpp"
 #include "system_diag.hpp"
+#if CONFIG_DIGIRADIO_WEB_RADIO
 #include "web_radio_stream.hpp"
+#endif
 #include "webradio/WebRadioService.hpp"
 
 #include "driver/pulse_cnt.h"
@@ -352,6 +357,7 @@ extern "C" void app_main()
         system_diag::watchTask("af_follow", handle);
     }
 
+#if CONFIG_DIGIRADIO_WEB_RADIO
     // 0.12.3 measured 14 KB of 16 KB never used: the decoder state is on
     // the heap, not on this stack.
     if (xTaskCreate(web_radio_stream::run, "web_radio", 8192,
@@ -360,6 +366,7 @@ extern "C" void app_main()
     } else {
         system_diag::watchTask("web_radio", handle);
     }
+#endif
 
     if (!phone_pcm_server::start()) {
         ESP_LOGW(kTag, "phone PCM server task create failed");
@@ -373,6 +380,11 @@ extern "C" void app_main()
     };
     if (!alarm_clock::start(alarmServices)) {
         ESP_LOGW(kTag, "alarm task create failed");
+    }
+
+    if (!dsp_features::start(hardware::HardwareBootstrap::audioService(),
+                             hardware::HardwareBootstrap::dsp())) {
+        ESP_LOGW(kTag, "DSP features task create failed");
     }
 
     // Only now, with every task started, does the probation clock run: an

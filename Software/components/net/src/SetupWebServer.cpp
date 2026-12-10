@@ -18,6 +18,8 @@
 
 #include "net/SetupWebServer.hpp"
 
+#include "sdkconfig.h"
+
 #include "core/AudioProfile.hpp"
 #include "core/AudioProfileJson.hpp"
 #include "core/BluetoothJson.hpp"
@@ -75,12 +77,13 @@ namespace net {
 namespace {
 
 SystemDiagnosticsProvider gSystemDiagnostics = nullptr;
+const DspFeaturesApi* gDspFeatures = nullptr;
 const AlarmApi* gAlarmApi = nullptr;
 tuner::SpectrumScanService* gSpectrum = nullptr;
 const SlideApi* gSlideApi = nullptr;
 audio::PresetService* gPresets = nullptr;
 constexpr char kTag[] = "SetupWebServer";
-constexpr char kFirmwareVersion[] = "0.13.0";
+constexpr char kFirmwareVersion[] = "0.14.0";
 constexpr unsigned kRebootDelaySec = 3;
 
 extern const uint8_t index_html_gz_start[] asm(
@@ -1360,6 +1363,7 @@ esp_err_t phoneStreamPutHandler(httpd_req_t* req)
     return httpd_resp_send(req, nullptr, 0);
 }
 
+#if CONFIG_DIGIRADIO_WEB_RADIO
 /**
  * @brief    streamingGetHandler — serve GET /api/streaming as JSON.
  *
@@ -1434,6 +1438,8 @@ esp_err_t streamingPostHandler(httpd_req_t* req)
     httpd_resp_set_type(req, "application/json");
     return httpd_resp_send(req, json.c_str(), json.size());
 }
+
+#endif // CONFIG_DIGIRADIO_WEB_RADIO
 
 /**
  * @brief    indexGetHandler — serve gzipped setup page from flash.
@@ -2450,6 +2456,72 @@ esp_err_t sendStatus(httpd_req_t* req, const char* status, const char* json)
 }
 
 /**
+ * @brief    dspFeaturesGetHandler — GET /api/dsp/features.
+ *
+ * @dname    dspFeaturesGetHandler
+ * @param    req  HTTP request handle from esp_http_server.
+ * @return   ESP_OK on success, or an esp_err_t error code.
+ * @pubstate reads through gDspFeatures.
+ *
+ * @author   Michele Bigi
+ * @date     2026-12-10
+ */
+esp_err_t dspFeaturesGetHandler(httpd_req_t* req)
+{
+    if (gDspFeatures == nullptr) {
+        return sendStatus(req, "503 Service Unavailable", "{}");
+    }
+    return sendJson(req, gDspFeatures->featuresJson());
+}
+
+/**
+ * @brief    dspFeaturesPutHandler — PUT /api/dsp/features, partial update.
+ *
+ * @dname    dspFeaturesPutHandler
+ * @param    req  HTTP request handle from esp_http_server.
+ * @return   ESP_OK on success, or an esp_err_t error code.
+ * @pubstate applies and stores the settings through gDspFeatures.
+ *
+ * @author   Michele Bigi
+ * @date     2026-12-10
+ */
+esp_err_t dspFeaturesPutHandler(httpd_req_t* req)
+{
+    if (gDspFeatures == nullptr) {
+        return sendStatus(req, "503 Service Unavailable", "{}");
+    }
+    static std::array<char, 512> body{}; // httpd runs one handler at a time
+    if (!readRequestBody(req, body)) {
+        return sendStatus(req, "400 Bad Request", R"({"error":"empty_body"})");
+    }
+    const auto json = gDspFeatures->setFeatures(std::string_view(body.data()));
+    if (!json) {
+        return sendStatus(req, "400 Bad Request",
+                          R"({"error":"invalid_features"})");
+    }
+    return sendJson(req, *json);
+}
+
+/**
+ * @brief    dspVuGetHandler — GET /api/dsp/vu (level meters in dB).
+ *
+ * @dname    dspVuGetHandler
+ * @param    req  HTTP request handle from esp_http_server.
+ * @return   ESP_OK on success, or an esp_err_t error code.
+ * @pubstate reads the DSP meters through gDspFeatures.
+ *
+ * @author   Michele Bigi
+ * @date     2026-12-10
+ */
+esp_err_t dspVuGetHandler(httpd_req_t* req)
+{
+    if (gDspFeatures == nullptr) {
+        return sendStatus(req, "503 Service Unavailable", "{}");
+    }
+    return sendJson(req, gDspFeatures->vuJson());
+}
+
+/**
  * @brief    alarmsGetHandler — GET /api/alarms (table, clock, next alarm).
  *
  * @dname    alarmsGetHandler
@@ -2990,6 +3062,7 @@ std::expected<void, NetError> SetupWebServer::start(
     };
     httpd_register_uri_handler(server_, &phoneStreamUri);
 
+#if CONFIG_DIGIRADIO_WEB_RADIO
     const httpd_uri_t streamingGetUri = {
         .uri = "/api/streaming",
         .method = HTTP_GET,
@@ -3005,6 +3078,7 @@ std::expected<void, NetError> SetupWebServer::start(
         .user_ctx = routeCtx,
     };
     httpd_register_uri_handler(server_, &streamingPostUri);
+#endif
 
     const httpd_uri_t powerGetUri = {
         .uri = "/api/system/power",
@@ -3231,6 +3305,7 @@ std::expected<void, NetError> SetupWebServer::start(
     httpd_register_uri_handler(server_, &stationsTuneUri);
 
     registerAlarmRoutes(routeCtx);
+    registerDspFeatureRoutes(routeCtx);
     registerSpectrumRoutes(routeCtx);
     registerPresetRoutes(routeCtx);
 
@@ -3241,6 +3316,11 @@ std::expected<void, NetError> SetupWebServer::start(
 void setSystemDiagnosticsProvider(SystemDiagnosticsProvider provider) noexcept
 {
     gSystemDiagnostics = provider;
+}
+
+void setDspFeaturesApi(const DspFeaturesApi* api) noexcept
+{
+    gDspFeatures = api;
 }
 
 void setAlarmApi(const AlarmApi* api) noexcept
@@ -3291,6 +3371,21 @@ void SetupWebServer::registerPresetRoutes(void* routeCtx)
          .handler = presetsDeleteHandler, .user_ctx = routeCtx},
         {.uri = "/api/audio/presets/defaults", .method = HTTP_POST,
          .handler = presetsDefaultsHandler, .user_ctx = routeCtx},
+    };
+    for (const httpd_uri_t& route : routes) {
+        httpd_register_uri_handler(server_, &route);
+    }
+}
+
+void SetupWebServer::registerDspFeatureRoutes(void* routeCtx)
+{
+    const httpd_uri_t routes[] = {
+        {.uri = "/api/dsp/features", .method = HTTP_GET,
+         .handler = dspFeaturesGetHandler, .user_ctx = routeCtx},
+        {.uri = "/api/dsp/features", .method = HTTP_PUT,
+         .handler = dspFeaturesPutHandler, .user_ctx = routeCtx},
+        {.uri = "/api/dsp/vu", .method = HTTP_GET,
+         .handler = dspVuGetHandler, .user_ctx = routeCtx},
     };
     for (const httpd_uri_t& route : routes) {
         httpd_register_uri_handler(server_, &route);

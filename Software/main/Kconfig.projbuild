@@ -1,5 +1,16 @@
 menu "DigiRadio"
 
+config DIGIRADIO_WEB_RADIO
+    bool "Web radio (HTTP/HTTPS MP3 streams, /api/streaming)"
+    default n
+    help
+        Builds the web radio player: libhelix MP3 decoder, the "web_radio"
+        task (8 KB stack), its ring buffer and the HTTP(S) client. Off since
+        0.14.0 to give that memory back to the rest of the firmware. When
+        off, /api/streaming is not served and an alarm row with a web radio
+        source turns the radio on with the station it was last tuned to.
+        The phone stream (TCP port 5005) does not depend on it.
+
 config TEST_FIRMWARE
     bool "Run minimal test_firmware instead of app_main"
     default n

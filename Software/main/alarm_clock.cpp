@@ -13,6 +13,8 @@
 
 #include "alarm_clock.hpp"
 
+#include "sdkconfig.h"
+
 #include "system_diag.hpp"
 
 #include "audio/AudioService.hpp"
@@ -69,6 +71,14 @@ std::optional<Ramp> gRamp;
 std::int64_t gSleepDeadlineUs = 0;  // 0 = no sleep timer
 std::int64_t gAlarmOffDeadlineUs = 0; // TurnOn duration; 0 = none
 std::time_t gLastCheckedMinute = 0;
+
+/** Sleep timer fade-out in progress (alarm task only, no lock needed). */
+struct SleepFade {
+    float userDb{0.0F}; ///< Master before the fade, restored afterwards.
+    float lastDb{0.0F}; ///< Last gain the fade wrote.
+    bool userMoved{false}; ///< Volume touched by hand: fade abandoned.
+};
+std::optional<SleepFade> gSleepFade;
 
 [[nodiscard]] std::int64_t nowUs()
 {
@@ -151,7 +161,8 @@ void loadTable()
 
 void setMaster(float db)
 {
-    const auto gain = core::GainDb::tryFromDb(db);
+    const auto gain = core::GainDb::tryFromDb(
+        db < core::GainDb::kMinDb ? core::GainDb::kMinDb : db);
     if (!gain || !gServices->audio.setMasterVolume(*gain, *gain, false)) {
         ESP_LOGW(kTag, "master %.1f dB not applied", static_cast<double>(db));
     }
@@ -159,20 +170,27 @@ void setMaster(float db)
 
 void stopWebRadio()
 {
+#if CONFIG_DIGIRADIO_WEB_RADIO
     core::WebRadioConfig config = gServices->webRadio.config();
     if (config.enabled) {
         config.enabled = false;
         (void)gServices->webRadio.setConfig(config);
     }
+#endif
 }
 
 void startSource(const core::AlarmEntry& entry)
 {
     if (entry.source == core::AlarmSource::WebRadio) {
+#if CONFIG_DIGIRADIO_WEB_RADIO
         core::WebRadioConfig config{.enabled = true, .url = entry.url};
         if (!gServices->webRadio.setConfig(config)) {
             ESP_LOGW(kTag, "web radio not started");
         }
+#else
+        // No web radio in this build: wake to the station last tuned.
+        ESP_LOGI(kTag, "web radio row: playing the last station");
+#endif
         return;
     }
     stopWebRadio();
@@ -260,6 +278,54 @@ void stepRamp()
     }
 }
 
+[[nodiscard]] std::uint32_t sleepSecondsLeftLocked(std::int64_t now)
+{
+    const std::int64_t left = gSleepDeadlineUs == 0 ? 0 : gSleepDeadlineUs - now;
+    return left <= 0 ? 0U
+                     : static_cast<std::uint32_t>((left + kUsPerSecond - 1)
+                                                  / kUsPerSecond);
+}
+
+/** Ends a sleep fade: the user's volume comes back (muted if in standby). */
+void endSleepFade()
+{
+    if (gSleepFade && !gSleepFade->userMoved) {
+        setMaster(gSleepFade->userDb);
+    }
+    gSleepFade.reset();
+}
+
+/** Sleep timer: fade the master out over its last minute. */
+void stepSleepFade()
+{
+    std::uint32_t left = 0U;
+    bool expiring = false;
+    {
+        const std::lock_guard lock(gMutex);
+        left = sleepSecondsLeftLocked(nowUs());
+        expiring = gSleepDeadlineUs != 0 && left == 0U;
+    }
+    if (expiring) {
+        return; // checkDeadlines() goes to standby first, then we restore
+    }
+    const float fadeDb = core::sleepFadeDb(left);
+    if (fadeDb >= 0.0F) {
+        endSleepFade();
+        return;
+    }
+    const float master = gServices->audio.currentProfile().masterLeft.value();
+    if (!gSleepFade) {
+        gSleepFade = SleepFade{.userDb = master, .lastDb = master};
+    }
+    if (gSleepFade->userMoved
+        || std::fabs(master - gSleepFade->lastDb) > kUserMoveDb) {
+        gSleepFade->userMoved = true;
+        return;
+    }
+    gSleepFade->lastDb = gSleepFade->userDb + fadeDb;
+    setMaster(gSleepFade->lastDb);
+}
+
 [[nodiscard]] bool deadlinePassed(std::int64_t deadlineUs, std::int64_t now)
 {
     return deadlineUs != 0 && now >= deadlineUs;
@@ -315,6 +381,7 @@ void alarmTask(void* /*arg*/)
 {
     for (;;) {
         stepRamp();
+        stepSleepFade();
         checkDeadlines();
         checkSchedule();
         vTaskDelay(pdMS_TO_TICKS(1000));
@@ -365,16 +432,12 @@ std::optional<std::string> replaceTable(std::string_view body)
 
 std::string sleepJson()
 {
-    std::int64_t deadline = 0;
+    std::uint32_t left = 0U;
     {
         const std::lock_guard lock(gMutex);
-        deadline = gSleepDeadlineUs;
+        left = sleepSecondsLeftLocked(nowUs());
     }
-    const std::int64_t left = deadline == 0 ? 0 : deadline - nowUs();
-    return core::serializeSleepJson(
-        left <= 0 ? 0U
-                  : static_cast<std::uint32_t>((left + kUsPerSecond - 1)
-                                               / kUsPerSecond));
+    return core::serializeSleepJson(left);
 }
 
 std::optional<std::string> setSleep(std::string_view body)
