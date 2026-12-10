@@ -316,6 +316,36 @@ struct DspStoreApi {
 void setDspStoreApi(const DspStoreApi* api) noexcept;
 
 /**
+ * @brief    DspFeaturesApi — v2 DSP features, owned by the v2 main.
+ *
+ * @dname    DspFeaturesApi
+ * @return   n/a (type)
+ * @pubstate set once at boot by setDspFeaturesApi(); the routes exist only
+ *           on the ESP32-S31 build. setFeatures returns nullopt when the
+ *           body was rejected (400).
+ *
+ * @author   Michele Bigi
+ * @date     2026-12-10
+ */
+struct DspFeaturesApi {
+    std::string (*featuresJson)();                                 ///< GET.
+    std::optional<std::string> (*setFeatures)(std::string_view body); ///< PUT.
+    std::string (*vuJson)(); ///< GET /api/dsp/vu.
+};
+
+/**
+ * @brief    setDspFeaturesApi — plug /api/dsp/features and /api/dsp/vu in.
+ *
+ * @dname    setDspFeaturesApi
+ * @param    api  Static callbacks, or nullptr (routes answer 503).
+ * @pubstate stores the pointer for later requests.
+ *
+ * @author   Michele Bigi
+ * @date     2026-12-10
+ */
+void setDspFeaturesApi(const DspFeaturesApi* api) noexcept;
+
+/**
  * @brief    AlarmApi — alarm table and sleep timer, owned by main.
  *
  * The clock, the NVS copy and the task that fires alarms live in main

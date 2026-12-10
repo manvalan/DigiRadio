@@ -80,6 +80,7 @@ namespace {
 
 SystemDiagnosticsProvider gSystemDiagnostics = nullptr;
 const DspStoreApi* gDspStore = nullptr;
+const DspFeaturesApi* gDspFeatures = nullptr;
 const AlarmApi* gAlarmApi = nullptr;
 tuner::SpectrumScanService* gSpectrum = nullptr;
 const SlideApi* gSlideApi = nullptr;
@@ -1744,6 +1745,7 @@ esp_err_t dspEepromPostHandler(httpd_req_t* req)
     }
     return sendStoredAndReboot(req);
 }
+
 #endif
 
 /**
@@ -2537,6 +2539,74 @@ esp_err_t sendStatus(httpd_req_t* req, const char* status, const char* json)
     return httpd_resp_sendstr(req, json);
 }
 
+#if CONFIG_IDF_TARGET_ESP32S31
+/**
+ * @brief    dspFeaturesGetHandler — GET /api/dsp/features (v2 settings).
+ *
+ * @dname    dspFeaturesGetHandler
+ * @param    req  HTTP request handle from esp_http_server.
+ * @return   ESP_OK on success, or an esp_err_t error code.
+ * @pubstate reads through gDspFeatures.
+ *
+ * @author   Michele Bigi
+ * @date     2026-12-10
+ */
+esp_err_t dspFeaturesGetHandler(httpd_req_t* req)
+{
+    if (gDspFeatures == nullptr) {
+        return sendStatus(req, "503 Service Unavailable", "{}");
+    }
+    return sendJson(req, gDspFeatures->featuresJson());
+}
+
+/**
+ * @brief    dspFeaturesPutHandler — PUT /api/dsp/features, partial update.
+ *
+ * @dname    dspFeaturesPutHandler
+ * @param    req  HTTP request handle from esp_http_server.
+ * @return   ESP_OK on success, or an esp_err_t error code.
+ * @pubstate applies and stores the settings through gDspFeatures.
+ *
+ * @author   Michele Bigi
+ * @date     2026-12-10
+ */
+esp_err_t dspFeaturesPutHandler(httpd_req_t* req)
+{
+    if (gDspFeatures == nullptr) {
+        return sendStatus(req, "503 Service Unavailable", "{}");
+    }
+    static std::array<char, 1024> body{}; // httpd runs one handler at a time
+    if (!readRequestBody(req, body)) {
+        return sendStatus(req, "400 Bad Request", R"({"error":"empty_body"})");
+    }
+    const auto json = gDspFeatures->setFeatures(std::string_view(body.data()));
+    if (!json) {
+        return sendStatus(req, "400 Bad Request",
+                          R"({"error":"invalid_features"})");
+    }
+    return sendJson(req, *json);
+}
+
+/**
+ * @brief    dspVuGetHandler — GET /api/dsp/vu (meters and analyser bands).
+ *
+ * @dname    dspVuGetHandler
+ * @param    req  HTTP request handle from esp_http_server.
+ * @return   ESP_OK on success, or an esp_err_t error code.
+ * @pubstate reads the DSP meters through gDspFeatures.
+ *
+ * @author   Michele Bigi
+ * @date     2026-12-10
+ */
+esp_err_t dspVuGetHandler(httpd_req_t* req)
+{
+    if (gDspFeatures == nullptr) {
+        return sendStatus(req, "503 Service Unavailable", "{}");
+    }
+    return sendJson(req, gDspFeatures->vuJson());
+}
+#endif
+
 /**
  * @brief    alarmsGetHandler — GET /api/alarms (table, clock, next alarm).
  *
@@ -3156,6 +3226,17 @@ std::expected<void, NetError> SetupWebServer::start(
         .user_ctx = routeCtx,
     };
     httpd_register_uri_handler(server_, &dspEepromUri);
+    const httpd_uri_t dspFeatureRoutes[] = {
+        {.uri = "/api/dsp/features", .method = HTTP_GET,
+         .handler = dspFeaturesGetHandler, .user_ctx = routeCtx},
+        {.uri = "/api/dsp/features", .method = HTTP_PUT,
+         .handler = dspFeaturesPutHandler, .user_ctx = routeCtx},
+        {.uri = "/api/dsp/vu", .method = HTTP_GET,
+         .handler = dspVuGetHandler, .user_ctx = routeCtx},
+    };
+    for (const httpd_uri_t& route : dspFeatureRoutes) {
+        httpd_register_uri_handler(server_, &route);
+    }
 #endif
 
     const httpd_uri_t otaUri = {
@@ -3350,6 +3431,11 @@ void setDspStoreApi(const DspStoreApi* api) noexcept
 void setSystemDiagnosticsProvider(SystemDiagnosticsProvider provider) noexcept
 {
     gSystemDiagnostics = provider;
+}
+
+void setDspFeaturesApi(const DspFeaturesApi* api) noexcept
+{
+    gDspFeatures = api;
 }
 
 void setAlarmApi(const AlarmApi* api) noexcept

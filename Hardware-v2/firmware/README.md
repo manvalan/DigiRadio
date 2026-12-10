@@ -25,7 +25,7 @@ idf.py --preview set-target esp32s31
 idf.py build
 ```
 
-The Si4684 images must be in `../../Software/Firmware/Si4684-Firmware`. They are proprietary and not in this repo: see the README in that folder. The ADAU1452 program is in [`dsp/`](dsp/).
+The Si4684 images must be in `../../Software/Firmware/Si4684-Firmware`. They are proprietary and not in this repo: see the README in that folder. The ADAU1452 program is in [`dsp/`](dsp/): the v5 chain of [`../dsp`](../dsp).
 
 ## What differs from v1
 
@@ -65,7 +65,32 @@ Each request reboots the radio. Uploads stay in the `dsp` partition. An image al
 
 ## SigmaStudio+ over the network
 
-The firmware serves the SigmaStudio+ TCP/IP channel on port 8086, as v1 did with SigmaStudio, so no USBi is needed. In the hardware tab use the TCP/IP adaptor in place of the USBi, with the radio's IP. Then SigmaStudio+ can download and tune live.
+The firmware serves the SigmaStudio+ TCP/IP channel on port 8086, as v1 did with SigmaStudio, so no USBi is needed. In the hardware tab use the TCP/IP adaptor in place of the USBi (in the v5 project, block `ESP32_Bridge`), with the radio's IP. Then SigmaStudio+ can download and tune live.
+
+The bridge and the firmware share one lock on the DSP's SPI, so a SigmaStudio+ write never lands inside a safeload of the firmware. Once SigmaStudio+ writes program memory or SOFT_RESET, the firmware stops writing its own audio settings until the next boot, since the cell addresses may no longer match; `foreign_program` in `/api/dsp/features` says so. Tuning cells of the same program does not trigger it.
+
+## DSP features (v5 chain)
+
+`GET /api/dsp/features` returns the settings below, `PUT` takes any subset of them, applies it and keeps it in NVS. `GET /api/dsp/vu` returns every meter in dB and the five analyser bands.
+
+| Key | Range | Effect |
+|---|---|---|
+| `balance` | −1 to 1 | Stereo matrix, scales one side |
+| `width`, `mono` | 0 to 1.5, bool | Stereo matrix: 0 or `mono` is mono, 1 as recorded |
+| `loudness` | bool | Writes the linear volume to `LOUDNESSLEVEL` at every volume change |
+| `night_mode` | bool | Volume ceiling −12 dB, auto volume up to +18 dB, Super Bass off |
+| `bass_enhancer`, `bass_intensity` | bool, 0 to 2 | Super Bass on/off and scale of the compiled intensity 1.3 |
+| `duck_db` | −40 to 0 | Programme drop while the beep plays (`DUCK`, hardware ramp) |
+| `toslink_delay_ms` | 0 to 150 | TOSLINK delay, 48 samples per ms |
+| `adaptive`, `adaptive_strength` | bool, 0 to 1 | Adaptive sound; `adaptive_content` and `adaptive_gains_db` report its state |
+| `autolevel_max_gain_db` | 0 to 18 | Most the auto volume may add |
+| `trim_radio_db`, `trim_bt_db`, `trim_esp32_db` | −24 to 12 | Per-source level |
+| `eq6_*` to `eq9_*` | `_gain_db` ±12, `_hz`, `_q` | Peaking EQ on the four stages the v1 profile does not reach; 0 dB is flat |
+| `test` | `off`, `tone`, `pink` | Speaker test: 1 kHz at −20 dB or pink noise in place of the programme |
+
+Also: the source switch mutes, changes index and unmutes; the master volume uses the program's hardware slew, so the alarm fade-in (shared with v1) has no steps; over the last minute of the sleep timer the volume fades down by 40 dB before standby.
+
+Night mode and the sleep fade depth are firmware choices, to judge by ear.
 
 ## Updating the BT1058
 
@@ -77,7 +102,8 @@ These were written from documents or by analogy, and only a board can confirm th
 
 - **Self boot image and writer.** `dsp/adau1452_selfboot.bin` matches the program word for word and its checksum holds, but no chip has read it, and the writer has never driven a real EEPROM. If it does not boot, the firmware downloads the program over SPI at every boot and logs a warning. To read back what is in the EEPROM, enable `CONFIG_DIGIRADIO_DUMP_DSP_EEPROM` and use `tools/eeprom_log_to_bin.py`.
 
-- **SigmaStudio+ TCP/IP channel.** Written from the ADI wiki and sigma_tcp, never connected to SigmaStudio+. Other firmware tasks may also use the DSP while it runs.
+- **SigmaStudio+ TCP/IP channel.** Written from the ADI wiki and sigma_tcp, never connected to SigmaStudio+.
+- **v5 cells.** Meter readback is read as linear 8.24 and turned into dB; if the level detector writes dB, `meterDb()` in the driver changes. `BASSENHANCER_BYPASS_ON` is taken as 0 = on, as the v5 README says, though the compiled default is 1.0: the firmware always writes it. The 40 ms source mute wait and the hardware slew are to be measured.
 
 - **BT1058.** The driver follows the [AT Command Set](https://document.feasycom.com/docs/audio/BT1058_EN/latest/at-cmd-set.html): source mode, `AT+AUXCFG=3`, `AT+I2SCFG=35`, one reboot when a setting changed. Still open: that 24 bit data works with the DSP's 64 BCLK per frame (32 bit slots), and the exact reply format of `AT+MODCFG`. If that format differs, the module reboots at every boot. The scan and pairing replies come from the BT1035 parser. Feasycom has not answered about I2S slave clocking.
 - **CRC of `FLASH_CHECK_CRC32`.** AN649 does not name the polynomial; the code uses CRC-32 IEEE. A wrong guess would rewrite the flash at every boot, and the log would show it.

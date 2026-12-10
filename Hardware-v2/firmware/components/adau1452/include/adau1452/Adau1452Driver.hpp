@@ -28,6 +28,7 @@
 #include "freertos/FreeRTOS.h"
 #include "freertos/semphr.h"
 
+#include <array>
 #include <cstddef>
 #include <cstdint>
 #include <expected>
@@ -52,7 +53,61 @@ enum class Adau1452Error {
     DownloadFailed,
     CellsMissing,
     InvalidParameter,
+    ForeignProgram, ///< SigmaStudio+ loaded another program: cells unknown.
 };
+
+/**
+ * @brief    Biquad — one stage in the program's convention.
+ *
+ * @dname    Biquad
+ * @return   n/a (type)
+ * @pubstate y = b0*x + b1*x1 + b2*x2 + a1*y1 + a2*y2, as the v1 presets and
+ *           the v5 README: the feedback terms carry the opposite sign of
+ *           the RBJ cookbook.
+ *
+ * @author   Michele Bigi
+ * @date     2026-12-10
+ */
+struct Biquad {
+    float b0;
+    float b1;
+    float b2;
+    float a1;
+    float a2;
+};
+
+/** Identity stage: passes the signal unchanged. */
+inline constexpr Biquad kFlatBiquad = {1.0F, 0.0F, 0.0F, 0.0F, 0.0F};
+
+/**
+ * @brief    TestSignal — what TEST_SELECT sends to the outputs.
+ *
+ * @dname    TestSignal
+ * @return   n/a (type)
+ * @pubstate Off is the programme; the others replace it.
+ *
+ * @author   Michele Bigi
+ * @date     2026-12-10
+ */
+enum class TestSignal : std::uint8_t { Off = 0, Tone = 1, PinkNoise = 2 };
+
+/**
+ * @brief    TrimInput — the three inputs with a level trim.
+ *
+ * @dname    TrimInput
+ * @return   n/a (type)
+ * @pubstate order of cells::kTrim, two cells each.
+ *
+ * @author   Michele Bigi
+ * @date     2026-12-10
+ */
+enum class TrimInput : std::uint8_t { Radio = 0, Bluetooth = 1, Esp32 = 2 };
+
+/** Every meter in dB, order of cells::kVu: radio, BT1058, ESP32, output to
+ *  the BT1058, line output (TOSLINK and ESP32), each L then R. */
+using VuLevels = std::array<float, 10>;
+/** Analyser bands in dB: 60, 200, 800, 3000 and 10000 Hz. */
+using BandLevels = std::array<float, 5>;
 
 /**
  * @brief    Adau1452Pins — board wiring of the slave port.
@@ -262,6 +317,71 @@ public:
     [[nodiscard]] std::expected<std::int32_t, Adau1452Error> readCell(
         std::uint16_t address);
 
+    /**
+     * @brief    setMuted — output mute with the program's hardware slew.
+     *
+     * @dname    setMuted
+     * @param    muted  true silences the BT1058 output.
+     * @return   Ok, or Adau1452Error.
+     * @pubstate none
+     *
+     * @author   Michele Bigi
+     * @date     2026-12-10
+     */
+    [[nodiscard]] std::expected<void, Adau1452Error> setMuted(bool muted);
+
+    /** Linear volume the loudness block follows; 1.0 means no boost. */
+    [[nodiscard]] std::expected<void, Adau1452Error> setLoudnessLevel(
+        float linear);
+    /** Level trim of one input, both channels. */
+    [[nodiscard]] std::expected<void, Adau1452Error> setSourceTrim(
+        TrimInput input, core::GainDb gain);
+    /** Raw coefficients of one of the ten EQ stages, 0 included. */
+    [[nodiscard]] std::expected<void, Adau1452Error> setEqStage(
+        std::size_t stage, const Biquad& biquad);
+    /** Peaking filter on stages 6-9, which core::EqProfile does not reach. */
+    [[nodiscard]] std::expected<void, Adau1452Error> setExtraEqBand(
+        std::size_t stage, core::GainDb gain, core::FrequencyHz center,
+        float q);
+    /** One of the four adaptive EQ stages. */
+    [[nodiscard]] std::expected<void, Adau1452Error> setAdaptiveStage(
+        std::size_t stage, const Biquad& biquad);
+    /** Super Bass on or off; intensity scales the compiled 1.3, 0 to 2. */
+    [[nodiscard]] std::expected<void, Adau1452Error> setBassEnhancer(
+        bool on, float intensityScale);
+    /** Most the auto volume may add, in dB (compiled 12). */
+    [[nodiscard]] std::expected<void, Adau1452Error> setAutoLevelMaxGain(
+        float db);
+    /** 2x2 matrix after the bass boost: out L = ll*L + lr*R, out R = rl*L
+     *  + rr*R. Balance, mono and width are all written through it. */
+    [[nodiscard]] std::expected<void, Adau1452Error> setStereoMatrix(
+        float ll, float lr, float rl, float rr);
+    /** Programme gain under the beep, linear, with hardware slew. */
+    [[nodiscard]] std::expected<void, Adau1452Error> setDucking(float linear);
+    /** Level of the beep added on top of the programme, linear. */
+    [[nodiscard]] std::expected<void, Adau1452Error> setBeepMixLevel(
+        float linear);
+    [[nodiscard]] std::expected<void, Adau1452Error> setTestSignal(
+        TestSignal signal);
+    /** TOSLINK delay, 0 to 150 ms in whole samples at 48 kHz. */
+    [[nodiscard]] std::expected<void, Adau1452Error> setToslinkDelayMs(
+        unsigned milliseconds);
+    [[nodiscard]] std::expected<VuLevels, Adau1452Error> readVu();
+    [[nodiscard]] std::expected<BandLevels, Adau1452Error> readBands();
+
+    /**
+     * @brief    foreignProgram — whether SigmaStudio+ replaced the program.
+     *
+     * @dname    foreignProgram
+     * @return   true after the bridge wrote program memory or SOFT_RESET.
+     * @pubstate cleared by the next boot(). Until then every cell write
+     *           fails with ForeignProgram: the addresses may point anywhere.
+     *
+     * @author   Michele Bigi
+     * @date     2026-12-10
+     */
+    [[nodiscard]] bool foreignProgram() const noexcept { return foreign_; }
+
 private:
     [[nodiscard]] std::expected<void, Adau1452Error> ensureDevice();
     [[nodiscard]] std::expected<void, Adau1452Error> ensureReady() const;
@@ -276,6 +396,10 @@ private:
 
     [[nodiscard]] std::expected<void, Adau1452Error> writeBassBlock(
         std::size_t block, float t);
+    [[nodiscard]] std::expected<void, Adau1452Error> writeStereo(
+        const std::array<std::uint16_t, 2>& cells, std::int32_t value);
+    [[nodiscard]] std::expected<void, Adau1452Error> readDb(
+        std::span<const std::uint16_t> cells, std::span<float> db);
 
     Adau1452Pins pins_;
     core::IDspProgramSource& programSource_;
@@ -283,6 +407,7 @@ private:
     SemaphoreHandle_t lock_;
     bool booted_;
     bool selfBooted_;
+    bool foreign_;
 };
 
 } // namespace adau1452

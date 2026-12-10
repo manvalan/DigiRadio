@@ -472,3 +472,8 @@ adau1452::Adau1452Driver& board_v2::dsp() noexcept
 {
     return hardware::gAdau1452;
 }
+
+adau1452::Adau1452Dsp& board_v2::audioDsp() noexcept
+{
+    return hardware::gAdau1452Dsp;
+}

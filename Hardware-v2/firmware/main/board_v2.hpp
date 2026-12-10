@@ -13,6 +13,7 @@
 #pragma once
 
 #include "adau1452/Adau1452Driver.hpp"
+#include "adau1452/Adau1452Dsp.hpp"
 
 #include "driver/i2c_master.h"
 
@@ -77,5 +78,17 @@ void disableAnalog();
  * @date     2026-11-01
  */
 [[nodiscard]] adau1452::Adau1452Driver& dsp() noexcept;
+
+/**
+ * @brief    audioDsp — borrow the IDsp with the v5 features.
+ *
+ * @dname    audioDsp
+ * @return   Adau1452Dsp with static lifetime.
+ * @pubstate none
+ *
+ * @author   Michele Bigi
+ * @date     2026-12-10
+ */
+[[nodiscard]] adau1452::Adau1452Dsp& audioDsp() noexcept;
 
 } // namespace board_v2
