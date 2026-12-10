@@ -7,8 +7,11 @@
  * Copyright 2026 Michele Bigi
  * SPDX-License-Identifier: Apache-2.0
  *
- * The BQ25896 is only read and keeps its defaults, so its I2C watchdog has
- * nothing to revert. Both chips share one open-drain alert line: its pulse
+ * The BQ25896 keeps its defaults except two: its I2C watchdog is turned off
+ * (REG07 WATCHDOG[5:4] = 00; default 40 s, whose expiry resets the charge
+ * current) and the fast charge current is lowered from the 2048 mA default
+ * (REG04 ICHG[6:0], 64 mA/LSB, EN_PUMPX in bit 7 kept), as the hwtest of
+ * firmware-tools does. Both are checked again at every poll. Both chips share one open-drain alert line: its pulse
  * from the BQ25896 (about 256 us) is too short to poll, so a falling edge
  * wakes the task, and the MAX17048's latched ALRT is cleared or it would hold
  * the line low and hide every later pulse. Register meanings: MAX17048 data sheet
@@ -49,6 +52,11 @@ constexpr std::uint8_t kMaxVcell = 0x02U;
 constexpr std::uint8_t kMaxSoc = 0x04U;
 constexpr std::uint8_t kMaxConfig = 0x0CU;
 constexpr std::uint8_t kMaxConfigAlrt = 0x20U; // low byte of CONFIG
+constexpr std::uint8_t kBqChargeCurrent = 0x04U;
+constexpr std::uint8_t kBqIchgMask = 0x7FU;
+constexpr unsigned kBqIchgStepMa = 64U;
+constexpr std::uint8_t kBqTimerControl = 0x07U;
+constexpr std::uint8_t kBqWatchdogMask = 0x30U;
 constexpr std::uint8_t kBqStatus = 0x0BU;
 constexpr std::uint8_t kBqFault = 0x0CU;
 
@@ -111,6 +119,44 @@ std::atomic<bool> gValid{false};
     return true;
 }
 
+[[nodiscard]] bool writeRegister(i2c_master_dev_handle_t dev,
+                                 std::uint8_t reg, std::uint8_t value)
+{
+    const std::array<std::uint8_t, 2> out = {reg, value};
+    return dev != nullptr
+           && i2c_master_transmit(dev, out.data(), out.size(), kI2cTimeoutMs)
+                  == ESP_OK;
+}
+
+/** Sets the bits of mask to value, only when they differ. */
+[[nodiscard]] bool updateBits(std::uint8_t reg, std::uint8_t mask,
+                              std::uint8_t value)
+{
+    std::uint8_t now = 0U;
+    if (!readBytes(gCharger, reg, &now, 1U)) {
+        return false;
+    }
+    if ((now & mask) == value) {
+        return true;
+    }
+    const auto next = static_cast<std::uint8_t>((now & ~mask) | value);
+    ESP_LOGI(kTag, "BQ25896 REG%02X 0x%02X -> 0x%02X", reg, now, next);
+    return writeRegister(gCharger, reg, next);
+}
+
+/** Watchdog first: with it running, REG04 would return to 2048 mA. */
+void configureCharger()
+{
+    constexpr unsigned kIchg =
+        static_cast<unsigned>(CONFIG_DIGIRADIO_CHARGE_CURRENT_MA)
+        / kBqIchgStepMa;
+    if (!updateBits(kBqTimerControl, kBqWatchdogMask, 0U)
+        || !updateBits(kBqChargeCurrent, kBqIchgMask,
+                       static_cast<std::uint8_t>(kIchg))) {
+        ESP_LOGW(kTag, "BQ25896 charge current not set");
+    }
+}
+
 void pollOnce()
 {
     const bool gauge = pollGauge();
@@ -170,6 +216,7 @@ void armAlert()
     while (true) {
         // A line already low at boot gives no edge; this first pass clears it.
         clearGaugeAlert();
+        configureCharger();
         pollOnce();
         (void)ulTaskNotifyTake(pdTRUE, kPollPeriod);
     }
@@ -177,10 +224,20 @@ void armAlert()
 
 } // namespace
 
+void limitCharging()
+{
+    if (gCharger == nullptr) {
+        gCharger = addDevice(board::pins::Bq25896Addr);
+    }
+    configureCharger();
+}
+
 bool start()
 {
     gGauge = addDevice(board::pins::Max17048Addr);
-    gCharger = addDevice(board::pins::Bq25896Addr);
+    if (gCharger == nullptr) {
+        gCharger = addDevice(board::pins::Bq25896Addr);
+    }
     if (xTaskCreate(powerTask, "power", 3072, nullptr, 2, &gTask) != pdPASS) {
         return false;
     }

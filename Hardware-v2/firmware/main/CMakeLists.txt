@@ -10,6 +10,7 @@ idf_component_register(
         "esp32_i2s_sink.cpp"
         "power_monitor.cpp"
         "sigma_bridge.cpp"
+        "dsp_features.cpp"
         "${V1_MAIN}/web_radio_stream.cpp"
         "${V1_MAIN}/web_radio_fetch.cpp"
         "${V1_MAIN}/audio_routing.cpp"

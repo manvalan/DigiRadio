@@ -27,6 +27,7 @@
 #include "si4684/Si4684Tuner.hpp"
 #include "station/StationService.hpp"
 #include "dab_slideshow.hpp"
+#include "dsp_features.hpp"
 #include "tuner/AfFollowService.hpp"
 #include "tuner/SpectrumScanService.hpp"
 #include "tuner/TunerService.hpp"
@@ -338,6 +339,10 @@ extern "C" void app_main()
     };
     if (!alarm_clock::start(alarmServices)) {
         ESP_LOGW(kTag, "alarm task create failed");
+    }
+
+    if (!dsp_features::start(board_v2::audioDsp())) {
+        ESP_LOGW(kTag, "DSP features task create failed");
     }
 
     if (!sigma_bridge::start(board_v2::dsp())) {
