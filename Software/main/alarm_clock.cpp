@@ -381,7 +381,9 @@ void alarmTask(void* /*arg*/)
 {
     for (;;) {
         stepRamp();
-        stepSleepFade();
+#if !CONFIG_IDF_TARGET_ESP32S31
+        stepSleepFade(); // v2 fades in the DSP, from main/dsp_features.cpp
+#endif
         checkDeadlines();
         checkSchedule();
         vTaskDelay(pdMS_TO_TICKS(1000));
@@ -432,12 +434,7 @@ std::optional<std::string> replaceTable(std::string_view body)
 
 std::string sleepJson()
 {
-    std::uint32_t left = 0U;
-    {
-        const std::lock_guard lock(gMutex);
-        left = sleepSecondsLeftLocked(nowUs());
-    }
-    return core::serializeSleepJson(left);
+    return core::serializeSleepJson(alarm_clock::sleepSecondsLeft());
 }
 
 std::optional<std::string> setSleep(std::string_view body)
@@ -491,6 +488,12 @@ bool start(const Services& services)
     }
     system_diag::watchTask("alarm", handle);
     return true;
+}
+
+std::uint32_t sleepSecondsLeft()
+{
+    const std::lock_guard lock(gMutex);
+    return sleepSecondsLeftLocked(nowUs());
 }
 
 } // namespace alarm_clock

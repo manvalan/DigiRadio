@@ -1,0 +1,35 @@
+menu "DigiRadio v2"
+
+config DIGIRADIO_WEB_RADIO
+    bool "Web radio (HTTP/HTTPS MP3 streams, /api/streaming)"
+    default y
+    help
+        The shared web server and alarm code serve the web radio only with
+        this on. The v1 board turns it off to save memory; v2 keeps it.
+
+config DIGIRADIO_DUMP_DSP_EEPROM
+    bool "Print the DSP self boot EEPROM to the console at boot"
+    default n
+    help
+        For the first board: after SigmaStudio+ wrote the 25AA1024 over USBi,
+        this prints it through the writer program. tools/eeprom_log_to_bin.py
+        turns the log into dsp/adau1452_selfboot.bin. Slow: each bit takes
+        several DSP samples, so 64 KiB takes minutes. Turn it off afterwards.
+
+config DIGIRADIO_DUMP_DSP_EEPROM_BYTES
+    int "Bytes to print"
+    depends on DIGIRADIO_DUMP_DSP_EEPROM
+    range 32 131072
+    default 65536
+
+config DIGIRADIO_CHARGE_CURRENT_MA
+    int "Battery charge current (mA)"
+    range 64 3008
+    default 1024
+    help
+        BQ25896 fast charge current, written at boot and checked at every
+        poll. The chip's default is 2048 mA, too much for the 3000 mAh
+        AFTERTECH 755060 in a closed case; 1024 mA is about 0.33 C.
+        Rounded down to 64 mA steps.
+
+endmenu

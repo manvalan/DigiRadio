@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The v2 DSP chain · DigiRadio</title>
+<meta name="description" content="DigiRadio: an open-source DAB+/FM receiver with a DSP and aptX Adaptive Bluetooth output, and its iPhone and iPad app.">
+<meta property="og:title" content="The v2 DSP chain · DigiRadio">
+<meta property="og:description" content="DigiRadio: an open-source DAB+/FM receiver with a DSP and aptX Adaptive Bluetooth output, and its iPhone and iPad app.">
+<meta property="og:image" content="https://digiradio.michelebigi.it/img/scheda.jpg">
+<link rel="alternate" hreflang="it" href="https://digiradio.michelebigi.it/v2-dsp.html">
+<link rel="alternate" hreflang="en" href="https://digiradio.michelebigi.it/en/v2-dsp.html">
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="apple-touch-icon" href="../img/app-icon.png">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site-header"><div class="wrap">
+  <a class="brand" href="index.html"><img src="../img/app-icon.png" alt="">DigiRadio</a>
+  <nav class="nav"><a href="index.html">Home</a><a href="v2.html" aria-current="page">New: v2</a><a href="hardware.html">Hardware</a><a href="app.html">iOS app</a><a href="firmware.html">Firmware</a><a href="sviluppo.html">Development</a><a href="privacy.html">Privacy</a></nav>
+  <a class="lang" href="../v2-dsp.html" hreflang="it">Italiano</a>
+</div></header>
+<main><div class="wrap">
+<section>
+  <p class="tag">DigiRadio v2</p>
+  <h1>The v2 DSP chain</h1>
+  <p class="lead">The ADAU1452 audio program follows the ADAU1701 one from v1 and adds what the larger DSP allows: four-band compression, a ten-band double-precision EQ, loudness, three separate outputs and a sound that adapts to what is playing.</p>
+</section>
+
+<div class="note"><strong>Where it stands.</strong> The SigmaStudio+ project compiles with no errors and uses 27% of program memory, but it hasn't run on a board yet. Everything on this page still has to be tried and listened to on the prototype.</div>
+
+<figure style="margin:16px 0"><a href="../img/v2-dsp-catena.png"><img src="../img/v2-dsp-catena.png" width="2600" height="1600" alt="Block diagram of the v2 DSP chain: inputs with trims and meters, click-free selector, auto volume, 4-band compressor, 10-band EQ, adaptive EQ, Super Bass, spread, bass boost, extra features, Bluetooth output with loudness and volume, line outputs to the ESP32 and TOSLINK"></a></figure>
+<p class="muted">Tap the diagram to see it at full size. The diagram labels are in Italian; green names are the cells the firmware writes.</p>
+
+<h2>The signal path</h2>
+<div class="flow"><span class="chip">Radio · Bluetooth · ESP32 · beep</span><span class="arrow">→</span><span class="chip">Click-free selector</span><span class="arrow">→</span><span class="chip">Auto volume</span><span class="arrow">→</span><span class="chip">4-band compressor</span><span class="arrow">→</span><span class="chip">10-band EQ</span><span class="arrow">→</span><span class="chip">Adaptive EQ</span><span class="arrow">→</span><span class="chip">Super Bass, spread, bass boost</span><span class="arrow">→</span><span class="chip">Balance, ducking, test</span><span class="arrow">→</span><span class="chip">Outputs</span></div>
+
+<h3>Inputs</h3>
+<p>Each source goes through a DC block and its own level trim, so DAB, Bluetooth and web radio arrive at the same loudness. One meter per channel tells the firmware how loud each input is.</p>
+<h3>Selection</h3>
+<p>The selector keeps the v1 positions (0 radio, 1 Bluetooth, 2 beep) and adds 3, the ESP32. Switching source goes through a ramped mute: the firmware fades down, switches and fades up, so there is no click.</p>
+<h3>Dynamics</h3>
+<p>An automatic volume control, weighted like the ear, evens out different stations and sources. Then comes a four-band compressor (crossovers at 150 Hz, 1.5 kHz and 6 kHz) that uses the v1 compressor curve in every band, followed by the same +2 dB gain as v1.</p>
+<h3>Equalisation</h3>
+<p>The EQ has ten double-precision bands. The first six are the v1 ones, so the presets (Neutral, Voice, Bass, Bright, Loudness, Night) work as before; the other four are free. After it sits a second four-band EQ for the adaptive sound, which stays flat while the feature is off.</p>
+<h3>Bass and stereo image</h3>
+<p>Super Bass, the bass enhancer, can be switched on and off from the app. Then come the stereo spread and the Dynamic Bass Boost, now separate for the two channels.</p>
+<h3>Outputs</h3>
+<p>Bluetooth to headphones and speakers has loudness, ramped volume, mute and a limiter. The output to the ESP32 and the TOSLINK optical output are at a fixed level, for an external amplifier or for streaming, with their own limiter. Every output has a meter.</p>
+
+<h2>Extra features</h2>
+<div class="table-wrap"><table>
+  <tr><th>Feature</th><th>What it does</th><th>Where</th></tr>
+  <tr><td>Ducking</td><td>A beep or a notice lowers the music instead of replacing it.</td><td>DSP</td></tr>
+  <tr><td>Fading alarm and sleep</td><td>The volume rises or falls slowly.</td><td>firmware</td></tr>
+  <tr><td>Night mode</td><td>Tighter auto volume and gentler bass, with one button.</td><td>firmware</td></tr>
+  <tr><td>Balance and mono</td><td>An adjustable 2x2 matrix.</td><td>DSP</td></tr>
+  <tr><td>Stereo width</td><td>Adjustable from the app.</td><td>DSP</td></tr>
+  <tr><td>VU meters</td><td>Input and output levels in the app.</td><td>DSP and app</td></tr>
+  <tr><td>Speaker test</td><td>A 1 kHz tone and pink noise.</td><td>DSP</td></tr>
+  <tr><td>TOSLINK delay</td><td>Up to 150 ms, to line up with a TV or soundbar.</td><td>DSP</td></tr>
+</table></div>
+
+<h2>Adaptive sound</h2>
+<p>A feature you switch on in the app. The DSP measures five bands (60, 200, 800, 3000 and 10000 Hz) of the selected source; the ESP32 reads them ten times a second and works out whether it is speech or music, from how the mids move and how much energy sits at the extremes.</p>
+<ul>
+  <li>On speech it takes away some bass and boom and adds presence, so words are clearer.</li>
+  <li>On music it nudges the spectrum towards a gentle balance, making up for weak bass or dull highs.</li>
+  <li>Each correction stays within 6 dB and moves at most 1.5 dB per second, so there are no audible jumps.</li>
+  <li>When it is off, the adaptive EQ returns to flat just as slowly. The chosen preset is never touched.</li>
+</ul>
+
+<h2>All open</h2>
+<p>The SigmaStudio+ project, the script that rebuilds it, the exported files and the adaptive sound example code are in the <a href="https://github.com/manvalan/DigiRadio/tree/main/Hardware-v2/dsp">Hardware-v2/dsp</a> folder on GitHub. The firmware is covered on the <a href="v2-firmware.html">v2 firmware</a> page.</p>
+</div></main>
+<footer class="site-footer"><div class="wrap">
+  <span>DigiRadio is an open-source project by Michele Bigi. Hardware CERN-OHL-S v2, firmware Apache 2.0.</span>
+  <span><a href="https://github.com/manvalan/DigiRadio">GitHub</a> · <a href="https://hackaday.io/project/207209-digiradio">Hackaday</a> · <a href="https://www.hackster.io/mikbigi/digiradio-open-source-dab-fm-receiver-with-aptx-bluetooth-42d2b6">Hackster</a></span>
+</div></footer>
+</body>
+</html>
