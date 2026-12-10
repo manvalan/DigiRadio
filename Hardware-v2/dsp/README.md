@@ -156,7 +156,7 @@ an eye on it when the board first plays.
 
 ## Not done yet
 
-- The self-boot EEPROM image (`25AA1024`) has to be regenerated for this program.
+- The self-boot EEPROM image is in [`selfboot/`](selfboot/), with the first-boot steps.
 - Nothing has been downloaded to a DSP.
 - The firmware has to be updated for the new cell names and features.
 
