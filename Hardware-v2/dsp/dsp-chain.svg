@@ -1,0 +1,163 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2600" height="1600" viewBox="0 0 2600 1600" font-family="Segoe UI, Arial, sans-serif">
+<defs>
+<pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#252c38" stroke-width="1"/></pattern>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7fb2ff"/></marker>
+<marker id="c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#f2a14b"/></marker>
+<style>
+.b{fill:#2a313d;stroke:#4a5566;stroke-width:1.5}
+.bn{fill:#2a313d;stroke:#5fa8ff;stroke-width:2.5}
+.hd{fill:#353e4d}
+.hn{fill:#1f4f8f}
+.ti{font-size:16px;font-weight:600;fill:#f1f4f8}
+.p{font-size:13px;fill:#c9d1dc}
+.lb{font-size:13px;fill:#8e9aab}
+.cell{font-size:12px;fill:#7fdca0;font-family:Consolas,monospace}
+.w{stroke:#7fb2ff;stroke-width:2.2;fill:none;marker-end:url(#a)}
+.ctl{stroke:#f2a14b;stroke-width:2;fill:none;stroke-dasharray:6 4;marker-end:url(#c)}
+.sec{font-size:15px;font-weight:600;fill:#9fb0c6;letter-spacing:1px}
+.new{font-size:11px;font-weight:700;fill:#0d1117}
+</style>
+</defs>
+<rect width="2600" height="1600" fill="#1b212b"/>
+<rect width="2600" height="1600" fill="url(#grid)"/>
+<text x="30" y="46" font-size="28" font-weight="700" fill="#ffffff">DigiRadio v2: catena DSP nell'ADAU1452 (DigiRadio_ADAU1452_v5)</text>
+<text x="30" y="76" class="p">SigmaStudio+ 3.4, 48 kHz. Compilato: 0 errori, 1659 istruzioni, 2223 parole di PM su 8192 (27%). In verde le celle che il firmware scrive (export/*_PARAM.h, prefisso MOD_).</text>
+<g transform="translate(1800,30)"><rect x="-40" y="0" width="160" height="26" rx="4" class="bn"/><text x="-28" y="18" class="p">nuovo o potenziato</text><path d="M150,13 H200" class="w"/><text x="210" y="18" class="p">audio</text><path d="M270,13 H320" class="ctl"/><text x="330" y="18" class="p">controllo</text></g>
+
+<!-- section labels -->
+<text x="30" y="120" class="sec">INGRESSI (A)</text>
+<text x="640" y="120" class="sec">SELEZIONE E LIVELLO</text>
+<text x="1110" y="120" class="sec">DINAMICA, EQ E BASSI</text>
+
+<!-- Inputs -->
+<g>
+<rect x="30" y="140" width="120" height="110" rx="6" class="b"/><rect x="30" y="140" width="120" height="26" rx="6" class="hd"/><text x="40" y="159" class="ti">Input 0-15</text><text x="40" y="190" class="p">ch 0, 1</text><text x="40" y="210" class="p">Si4684</text><text x="40" y="240" class="lb">Radio_In</text>
+<rect x="30" y="330" width="120" height="110" rx="6" class="b"/><rect x="30" y="330" width="120" height="26" rx="6" class="hd"/><text x="40" y="349" class="ti">Input 16-31</text><text x="40" y="380" class="p">ch 16, 17</text><text x="40" y="400" class="p">BT1058</text><text x="40" y="430" class="lb">BT_In</text>
+<rect x="30" y="520" width="120" height="110" rx="6" class="b"/><rect x="30" y="520" width="120" height="26" rx="6" class="hd"/><text x="40" y="539" class="ti">Input 32-39</text><text x="40" y="570" class="p">ch 32, 33</text><text x="40" y="590" class="p">ESP32</text><text x="40" y="620" class="lb">ESP32_In</text>
+<rect x="30" y="710" width="120" height="80" rx="6" class="b"/><rect x="30" y="710" width="120" height="26" rx="6" class="hd"/><text x="40" y="729" class="ti">Beep</text><text x="40" y="758" class="p">440 Hz</text><text x="40" y="780" class="cell">BEEP_*</text>
+</g>
+<!-- DC + Trim + meters per source -->
+<g>
+<rect x="190" y="150" width="110" height="80" rx="6" class="b"/><rect x="190" y="150" width="110" height="26" rx="6" class="hd"/><text x="200" y="169" class="ti">DC Filter</text><text x="200" y="198" class="p">L e R</text><text x="200" y="220" class="lb">DC_Radio</text>
+<rect x="340" y="150" width="130" height="90" rx="6" class="bn"/><rect x="340" y="150" width="130" height="26" rx="6" class="hn"/><text x="350" y="169" class="ti">Gain (trim)</text><text x="350" y="196" class="p">0 dB, L e R</text><text x="350" y="216" class="cell">TRIM_RADIO_*</text>
+<rect x="340" y="258" width="130" height="62" rx="6" class="b"/><rect x="340" y="258" width="130" height="24" rx="6" class="hd"/><text x="350" y="276" class="ti">Level+Read</text><text x="350" y="306" class="cell">METER_RADIO L,R</text>
+
+<rect x="190" y="340" width="110" height="80" rx="6" class="b"/><rect x="190" y="340" width="110" height="26" rx="6" class="hd"/><text x="200" y="359" class="ti">DC Filter</text><text x="200" y="388" class="p">L e R</text><text x="200" y="410" class="lb">DC_BT</text>
+<rect x="340" y="340" width="130" height="90" rx="6" class="bn"/><rect x="340" y="340" width="130" height="26" rx="6" class="hn"/><text x="350" y="359" class="ti">Gain (trim)</text><text x="350" y="386" class="p">0 dB, L e R</text><text x="350" y="406" class="cell">TRIM_BT_*</text>
+<rect x="340" y="448" width="130" height="62" rx="6" class="b"/><rect x="340" y="448" width="130" height="24" rx="6" class="hd"/><text x="350" y="466" class="ti">Level+Read</text><text x="350" y="496" class="cell">METER_BT L,R</text>
+
+<rect x="190" y="530" width="110" height="80" rx="6" class="b"/><rect x="190" y="530" width="110" height="26" rx="6" class="hd"/><text x="200" y="549" class="ti">DC Filter</text><text x="200" y="578" class="p">L e R</text><text x="200" y="600" class="lb">DC_ESP32</text>
+<rect x="340" y="530" width="130" height="90" rx="6" class="bn"/><rect x="340" y="530" width="130" height="26" rx="6" class="hn"/><text x="350" y="549" class="ti">Gain (trim)</text><text x="350" y="576" class="p">0 dB, L e R</text><text x="350" y="596" class="cell">TRIM_ESP32_*</text>
+<rect x="340" y="638" width="130" height="62" rx="6" class="b"/><rect x="340" y="638" width="130" height="24" rx="6" class="hd"/><text x="350" y="656" class="ti">Level+Read</text><text x="350" y="686" class="cell">METER_ESP32 L,R</text>
+
+<rect x="190" y="715" width="110" height="70" rx="6" class="b"/><rect x="190" y="715" width="110" height="26" rx="6" class="hd"/><text x="200" y="734" class="ti">Splitter</text><text x="200" y="762" class="p">+8 dB, L e R</text>
+</g>
+<path d="M150,190 H188" class="w"/><path d="M300,190 H338" class="w"/><path d="M405,240 V256" class="w"/>
+<path d="M150,380 H188" class="w"/><path d="M300,380 H338" class="w"/><path d="M405,430 V446" class="w"/>
+<path d="M150,570 H188" class="w"/><path d="M300,570 H338" class="w"/><path d="M405,620 V636" class="w"/>
+<path d="M150,750 H188" class="w"/>
+
+<!-- Mux -->
+<rect x="660" y="250" width="140" height="300" rx="6" class="b"/><rect x="660" y="250" width="140" height="26" rx="6" class="hd"/><text x="670" y="269" class="ti">Mux Nx2</text>
+<text x="672" y="305" class="p">0 radio</text><text x="672" y="345" class="p">1 Bluetooth</text><text x="672" y="385" class="p">2 beep</text><text x="672" y="425" class="p">3 ESP32</text>
+<text x="670" y="500" class="lb">Source_Select</text><text x="670" y="530" class="cell">SOURCE_SELECT_INDEX</text>
+<path d="M470,190 C580,190 600,300 658,300" class="w"/>
+<path d="M470,380 C580,380 600,340 658,340" class="w"/>
+<path d="M300,750 C640,750 610,380 658,380" class="w"/>
+<path d="M470,570 C580,570 600,420 658,420" class="w"/>
+
+<!-- Source mute -->
+<rect x="840" y="300" width="120" height="100" rx="6" class="bn"/><rect x="840" y="300" width="120" height="26" rx="6" class="hn"/><text x="850" y="319" class="ti">Mute (rampa)</text><text x="850" y="348" class="p">L e R, HW slew</text><text x="850" y="368" class="lb">SourceMute</text><text x="850" y="390" class="cell">SOURCEMUTE_*</text>
+<path d="M800,350 H838" class="w"/>
+<text x="840" y="655" class="p">cambio sorgente senza click:</text><text x="840" y="673" class="p">mute, indice, unmute</text>
+
+<!-- AVC -->
+<rect x="840" y="500" width="150" height="130" rx="6" class="bn"/><rect x="840" y="500" width="150" height="26" rx="6" class="hn"/><text x="850" y="519" class="ti">Auto Volume</text><text x="850" y="548" class="p">uscita −18 dB</text><text x="850" y="566" class="p">+12 / −18 dB, pesato B</text><text x="850" y="590" class="lb">AutoLevel</text><text x="850" y="612" class="cell">AUTOLEVEL_*</text>
+<path d="M960,350 H1010 V475 H915 V498" class="w"/>
+
+<!-- Row 2 dynamics etc -->
+<rect x="1050" y="150" width="190" height="170" rx="6" class="bn"/><rect x="1050" y="150" width="190" height="26" rx="6" class="hn"/><text x="1060" y="169" class="ti">RMS 4-Band Comp.</text><text x="1060" y="198" class="p">L e R, tagli 150 Hz,</text><text x="1060" y="216" class="p">1,5 kHz, 6 kHz</text><text x="1060" y="236" class="p">curva dell'ADAU1701</text><text x="1060" y="256" class="p">su ogni banda (C)</text><text x="1060" y="286" class="lb">Compressor4B</text><text x="1060" y="308" class="cell">COMPRESSOR4B_*</text>
+<path d="M990,565 H1025 V235 H1048" class="w"/>
+
+<rect x="1280" y="180" width="110" height="100" rx="6" class="b"/><rect x="1280" y="180" width="110" height="26" rx="6" class="hd"/><text x="1290" y="199" class="ti">Gain</text><text x="1290" y="228" class="p">+2 dB, L e R</text><text x="1290" y="250" class="lb">Makeup</text><text x="1290" y="270" class="cell">MAKEUP_*</text>
+<path d="M1240,235 H1278" class="w"/>
+
+<rect x="1430" y="150" width="190" height="170" rx="6" class="bn"/><rect x="1430" y="150" width="190" height="26" rx="6" class="hn"/><text x="1440" y="169" class="ti">General 2nd Order</text><text x="1440" y="198" class="p">EQ 10 bande (B),</text><text x="1440" y="216" class="p">doppia precisione</text><text x="1440" y="236" class="p">0-5 = Param EQ1 1701</text><text x="1440" y="256" class="p">6-9 libere, piatte</text><text x="1440" y="286" class="lb">EQ</text><text x="1440" y="308" class="cell">EQ_STAGE0..9_*</text>
+<path d="M1390,235 H1428" class="w"/>
+
+<path d="M1620,235 H1658" class="w"/>
+
+
+
+<text x="1110" y="400" class="sec">FUNZIONI EXTRA (1, 4, 7)</text>
+<path d="M2400,235 H2450 V370 H1070 V485 H1098" class="w"/>
+<rect x="1100" y="430" width="170" height="120" rx="6" class="bn"/><rect x="1100" y="430" width="170" height="26" rx="6" class="hn"/><text x="1110" y="449" class="ti">NxM Mixer 2x2</text><text x="1110" y="478" class="p">bilanciamento</text><text x="1110" y="496" class="p">e mono (4)</text><text x="1110" y="518" class="lb">StereoMatrix</text><text x="1110" y="540" class="cell">STEREOMATRIX_VOL_*</text>
+<rect x="1310" y="430" width="150" height="120" rx="6" class="bn"/><rect x="1310" y="430" width="150" height="26" rx="6" class="hn"/><text x="1320" y="449" class="ti">Volume</text><text x="1320" y="478" class="p">ducking (1)</text><text x="1320" y="496" class="p">0 dB, rampa HW</text><text x="1320" y="518" class="lb">Duck</text><text x="1320" y="540" class="cell">DUCK_*</text>
+<rect x="1500" y="430" width="170" height="120" rx="6" class="bn"/><rect x="1500" y="430" width="170" height="26" rx="6" class="hn"/><text x="1510" y="449" class="ti">NxM Mixer 2x1</text><text x="1510" y="478" class="p">programma + beep</text><text x="1510" y="496" class="p">L e R (1)</text><text x="1510" y="518" class="lb">DuckMix</text><text x="1510" y="540" class="cell">DUCKMIX_*</text>
+<path d="M1585,385 V428" class="w"/><text x="1600" y="400" class="lb">beep dallo Splitter</text>
+<rect x="1720" y="430" width="180" height="200" rx="6" class="bn"/><rect x="1720" y="430" width="180" height="26" rx="6" class="hn"/><text x="1730" y="449" class="ti">Mux Nx2 (prova)</text><text x="1732" y="484" class="p">0 programma</text><text x="1732" y="544" class="p">1 tono</text><text x="1732" y="584" class="p">2 rumore rosa</text><text x="1730" y="620" class="cell">TEST_SELECT_INDEX</text>
+<rect x="1310" y="580" width="150" height="100" rx="6" class="bn"/><rect x="1310" y="580" width="150" height="26" rx="6" class="hn"/><text x="1320" y="599" class="ti">Sine Tone</text><text x="1320" y="628" class="p">1 kHz, −20 dB (7)</text><text x="1320" y="666" class="cell">TESTTONE_*</text>
+<rect x="1500" y="580" width="170" height="100" rx="6" class="bn"/><rect x="1500" y="580" width="170" height="26" rx="6" class="hn"/><text x="1510" y="599" class="ti">White Noise</text><text x="1510" y="628" class="p">+ filtro rosa (7)</text><text x="1510" y="646" class="cell">TESTNOISE_*</text><text x="1510" y="666" class="cell">PINKLEVEL_GAIN</text>
+<path d="M1270,490 H1308" class="w"/><path d="M1460,490 H1498" class="w"/><path d="M1670,480 H1718" class="w"/>
+<path d="M1385,680 V692 H1695 V540 H1718" class="w"/><path d="M1670,630 C1690,630 1700,580 1718,580" class="w"/>
+<path d="M1900,530 H1950 V712 H1070 V1005 H1098" class="w"/>
+<path d="M1070,1005 V1335 H1098" class="w"/>
+<rect x="1660" y="150" width="160" height="170" rx="6" class="bn"/><rect x="1660" y="150" width="160" height="26" rx="6" class="hn"/><text x="1670" y="169" class="ti">EQ adattivo</text><text x="1670" y="198" class="p">4 bande: 100 Hz,</text><text x="1670" y="216" class="p">300 Hz, 3 kHz, 8 kHz</text><text x="1670" y="236" class="p">piatto se spento</text><text x="1670" y="286" class="lb">AdaptiveEQ</text><text x="1670" y="308" class="cell">ADAPTIVEEQ_STAGE0..3</text>
+<path d="M1820,235 H1848" class="w"/>
+<g transform="translate(190,0)">
+<rect x="1660" y="150" width="170" height="170" rx="6" class="bn"/><rect x="1660" y="150" width="170" height="26" rx="6" class="hn"/><text x="1670" y="169" class="ti">Super Bass</text><text x="1670" y="198" class="p">bass enhancer</text><text x="1670" y="216" class="p">attivabile, acceso</text><text x="1670" y="236" class="p">xover 500 Hz, int. 1,3</text><text x="1670" y="286" class="lb">BassEnhancer</text><text x="1670" y="308" class="cell">BASSENHANCER_BYPASS_ON</text>
+<rect x="1870" y="180" width="130" height="100" rx="6" class="b"/><rect x="1870" y="180" width="130" height="26" rx="6" class="hd"/><text x="1880" y="199" class="ti">Phat Stereo</text><text x="1880" y="228" class="p">spread stereo</text><text x="1880" y="250" class="lb">StereoSpread</text><text x="1880" y="270" class="cell">STEREOSPREAD_*</text>
+<path d="M1830,235 H1868" class="w"/>
+<rect x="2040" y="150" width="170" height="170" rx="6" class="b"/><rect x="2040" y="150" width="170" height="26" rx="6" class="hd"/><text x="2050" y="169" class="ti">Dyn. Bass Boost</text><text x="2050" y="198" class="p">L e R (mono x2)</text><text x="2050" y="216" class="p">60 Hz, +5,9 dB</text><text x="2050" y="236" class="p">soglie −25 / −18 dB</text><text x="2050" y="286" class="lb">BassBoost</text><text x="2050" y="308" class="cell">BASSBOOST_*</text>
+<path d="M2000,235 H2038" class="w"/>
+</g>
+
+<rect x="640" y="745" width="390" height="100" rx="6" class="bn"/><rect x="640" y="745" width="390" height="26" rx="6" class="hn"/><text x="650" y="764" class="ti">Analizzatore: somma L+R e 5 passa-banda</text><text x="650" y="792" class="p">60, 200, 800, 3000, 10000 Hz, ognuno con Level+Read</text><text x="650" y="812" class="lb">AnalyzerSum, Band_*</text><text x="650" y="834" class="cell">METER_BAND_60 .. METER_BAND_10000</text>
+<path d="M840,388 H818 V700 H835 V743" class="w"/>
+<g transform="translate(0,200)">
+<text x="1110" y="720" class="sec">USCITA BT1058 CON VOLUME (D, E, G)</text>
+<text x="1110" y="1050" class="sec">USCITE DI LINEA A LIVELLO FISSO (F, G, 8)</text>
+
+
+
+<rect x="1100" y="750" width="150" height="110" rx="6" class="bn"/><rect x="1100" y="750" width="150" height="26" rx="6" class="hn"/><text x="1110" y="769" class="ti">Loudness</text><text x="1110" y="798" class="p">bassi e alti seguono</text><text x="1110" y="816" class="p">il volume (D)</text><text x="1110" y="848" class="cell">LOUDNESS_*</text>
+<rect x="1100" y="890" width="150" height="80" rx="6" class="bn"/><rect x="1100" y="890" width="150" height="26" rx="6" class="hn"/><text x="1110" y="909" class="ti">DC Input</text><text x="1110" y="936" class="p">= volume lineare</text><text x="1110" y="958" class="cell">LOUDNESSLEVEL</text>
+<path d="M1175,890 V862" class="ctl"/>
+<rect x="1290" y="750" width="150" height="110" rx="6" class="bn"/><rect x="1290" y="750" width="150" height="26" rx="6" class="hn"/><text x="1300" y="769" class="ti">Volume</text><text x="1300" y="798" class="p">−6 dB, rampa HW</text><text x="1300" y="816" class="p">L e R (E)</text><text x="1300" y="848" class="cell">MASTERVOL_*</text>
+<rect x="1480" y="750" width="130" height="110" rx="6" class="bn"/><rect x="1480" y="750" width="130" height="26" rx="6" class="hn"/><text x="1490" y="769" class="ti">Mute</text><text x="1490" y="798" class="p">con rampa</text><text x="1490" y="816" class="p">L e R (E)</text><text x="1490" y="848" class="cell">MUTE_*</text>
+<rect x="1650" y="750" width="140" height="110" rx="6" class="bn"/><rect x="1650" y="750" width="140" height="26" rx="6" class="hn"/><text x="1660" y="769" class="ti">Limiter</text><text x="1660" y="798" class="p">−1 dB, L e R</text><text x="1660" y="816" class="lb">Limiter_BT</text><text x="1660" y="848" class="cell">LIMITER_BT_*</text>
+<rect x="1830" y="750" width="130" height="80" rx="6" class="b"/><rect x="1830" y="750" width="130" height="26" rx="6" class="hd"/><text x="1840" y="769" class="ti">Level+Read</text><text x="1840" y="798" class="p">meter L, R</text><text x="1840" y="820" class="cell">METER_OUTBT</text>
+<rect x="2010" y="750" width="170" height="110" rx="6" class="b"/><rect x="2010" y="750" width="170" height="26" rx="6" class="hd"/><text x="2020" y="769" class="ti">Output</text><text x="2020" y="798" class="p">SDATA_OUT0 ch 0, 1</text><text x="2020" y="816" class="p">verso BT1058</text><text x="2020" y="846" class="lb">BT_Out</text>
+<path d="M1250,805 H1288" class="w"/><path d="M1440,805 H1478" class="w"/><path d="M1610,805 H1648" class="w"/><path d="M1790,790 H1828" class="w"/><path d="M1790,840 C1900,860 1960,840 2008,820" class="w"/>
+
+<rect x="1100" y="1080" width="140" height="110" rx="6" class="bn"/><rect x="1100" y="1080" width="140" height="26" rx="6" class="hn"/><text x="1110" y="1099" class="ti">Limiter</text><text x="1110" y="1128" class="p">−1 dB, L e R</text><text x="1110" y="1146" class="lb">Limiter_Line</text><text x="1110" y="1178" class="cell">LIMITER_LINE_*</text>
+<rect x="1290" y="1080" width="130" height="80" rx="6" class="b"/><rect x="1290" y="1080" width="130" height="26" rx="6" class="hd"/><text x="1300" y="1099" class="ti">Level+Read</text><text x="1300" y="1128" class="p">meter L, R</text><text x="1300" y="1150" class="cell">METER_OUTLINE</text>
+<rect x="1480" y="1080" width="190" height="100" rx="6" class="b"/><rect x="1480" y="1080" width="190" height="26" rx="6" class="hd"/><text x="1490" y="1099" class="ti">Output</text><text x="1490" y="1128" class="p">SDATA_OUT1 ch 16, 17</text><text x="1490" y="1148" class="p">verso ESP32 (GPIO42)</text><text x="1490" y="1170" class="lb">ESP32_Out</text>
+<rect x="1480" y="1210" width="190" height="100" rx="6" class="b"/><rect x="1480" y="1210" width="190" height="26" rx="6" class="hd"/><text x="1490" y="1229" class="ti">S/PDIF Output</text><text x="1490" y="1258" class="p">ch 0, 1</text><text x="1490" y="1278" class="p">verso TOSLINK J5</text>
+<path d="M1240,1120 H1288" class="w"/><path d="M1240,1135 H1478" class="w"/><path d="M1240,1160 C1265,1160 1265,1255 1288,1255" class="w"/><path d="M1440,1255 H1478" class="w"/><rect x="1290" y="1210" width="150" height="100" rx="6" class="bn"/><rect x="1290" y="1210" width="150" height="26" rx="6" class="hn"/><text x="1300" y="1229" class="ti">Delay</text><text x="1300" y="1258" class="p">0-150 ms, L e R (8)</text><text x="1300" y="1294" class="cell">TOSLINKDELAY_*</text>
+
+</g>
+<rect x="30" y="860" width="1000" height="710" rx="8" fill="#222a36" stroke="#3a4556"/>
+<text x="50" y="895" class="ti">Cosa fa il firmware (scrittura con safeload)</text>
+<text x="50" y="928" class="p">Sorgente: SOURCEMUTE a 1, poi SOURCE_SELECT_INDEX (0 radio, 1 BT, 2 beep, 3 ESP32), poi SOURCEMUTE a 0.</text>
+<text x="50" y="952" class="p">Volume: MASTERVOL_L/R e lo stesso valore lineare in LOUDNESSLEVEL; la rampa la fa il DSP.</text>
+<text x="50" y="976" class="p">Bass enhancer: BASSENHANCER_BYPASS_ON = 0 acceso, 1 spento.</text>
+<text x="50" y="1000" class="p">Preset (Neutro, Voce, Bassi, ...): coefficienti in EQ_STAGE0..9, stesso formato e segno di prima.</text>
+<text x="50" y="1024" class="p">Livello per sorgente: TRIM_RADIO/BT/ESP32 (lineare, 1,0 = 0 dB).</text>
+<text x="50" y="1062" class="ti">Funzioni extra</text>
+<text x="50" y="1094" class="p">1 Ducking: DUCK_L/R a −12 dB, beep attivo, poi DUCK a 0 dB. Il beep si somma alla musica (DUCKMIX ingresso 1).</text>
+<text x="50" y="1118" class="p">2 Sveglia e sleep in dissolvenza: il firmware scala MASTERVOL a piccoli passi, la rampa HW li ammorbidisce.</text>
+<text x="50" y="1142" class="p">3 Modalità notte: AUTOLEVEL più stretto (guadagno max e uscita più bassi), bass enhancer spento, preset EQ Notte.</text>
+<text x="50" y="1166" class="p">4 Bilanciamento e mono: STEREOMATRIX_VOL (stereo 1,0,0,1; mono 0,5 ovunque; bilanciamento scala un lato).</text>
+<text x="50" y="1190" class="p">5 Larghezza stereo: STEREOSPREAD_SPREADLEVEL dall'app, già presente.</text>
+<text x="50" y="1214" class="p">6 VU meter: METER_RADIO/BT/ESP32 in ingresso, METER_OUTBT e METER_OUTLINE in uscita, letti via SPI.</text>
+<text x="50" y="1238" class="p">7 Prova casse: TEST_SELECT_INDEX 1 tono (TESTTONE) o 2 rumore rosa (TESTNOISE_WHITENOISE_ENABLED, PINKLEVEL).</text>
+<text x="50" y="1286" class="p">Suono adattivo (attivabile): l'ESP32 legge METER_BAND_* a 10 Hz, riconosce parlato o musica e scrive ADAPTIVEEQ (v5/firmware).</text>
+<text x="50" y="1262" class="p">8 Ritardo TOSLINK: TOSLINKDELAY_L/R_DELAY in campioni, 48 per millisecondo, massimo 7200.</text>
+<text x="50" y="1320" class="ti">Rispetto all'ADAU1701 v2</text>
+<text x="50" y="1350" class="p">Uguali: blocchi DC, beep, curva del compressore, Param EQ1 (bande 0-5), Super Bass, spread, Dynamic Bass Boost, limiter −1 dB.</text>
+<text x="50" y="1374" class="p">Nuovi: trim per sorgente, ingresso ESP32, mute a rampa, auto volume, 4 bande di compressione, 4 bande EQ in più, loudness,</text>
+<text x="50" y="1396" class="p">volume a rampa, uscite separate con limiter e misuratori, ducking, bilanciamento e mono, segnali di prova, ritardo TOSLINK.</text>
+<text x="50" y="1436" class="lb">Indirizzi in v5/export/DigiRadio_ADAU1452_v5_ADAU145xSchematic_0_PARAM.h: cambiano a ogni compilazione.</text>
+<text x="50" y="1460" class="lb">Mai caricato su un DSP: l'immagine self-boot va rigenerata per questa versione.</text>
+</svg>

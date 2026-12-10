@@ -1,0 +1,138 @@
+ADAU145X Assembler, Analog Devices Inc.
+Version: 3.4.0,0  (built 03/06/2026)
+
+##### Compile Started: gioved? 10 dicembre 2026 11:00:28 #####
+ADAU145X Assembler, Analog Devices Inc.
+Version: 3.4.0,0  (built 03/06/2026)
+
+##### Compile Started: gioved? 10 dicembre 2026 11:00:28 #####
+warning (483,RMS4BandCompressor_1): Immediate load value '9395240960' is out of range, signed 32bit fixed point (8.24) [-128.0, 127.0] in module RMS4BandCompressor_1 (1967)
+warning (483,RMS4BandCompressor_0): Immediate load value '9395240960' is out of range, signed 32bit fixed point (8.24) [-128.0, 127.0] in module RMS4BandCompressor_0 (2605)
+##### Compile succeeded:  0 errors, 2 warnings #####
+
+##### Summary #####
+DM0 RAM used:       01364    (of 20480)
+DM1 RAM used:       15107    (of 20480)
+PM  RAM used(Data): 00000    (of 8192)
+PM  RAM used(Inst): 02223    (of 8192) 1659 instructions (32bit: 1095  64bit: 564)
+Total PM used:      02223    (of 8192)
+
+--------------------------------------------------------------------------------------
+STREAM                        Inst      Inst      DM0     DM1     PM
+Instance                      (cycles)  (size)    
+--------------------------------------------------------------------------------------
+STACK                          -         -        16      0       0       
+RMS4BandCompressor_0          566       417       407     159     0
+RMS4BandCompressor_1          566       417       407     159     0
+SuperBassStereo_0             138       195       56      67      0
+AutomaticVolumeControl_0      91        93        36      31      0
+GenSecondOrder_0              52        52        67      73      0
+GenSecondOrder_6              27        51        28      36      0
+DynamicBassBoostMono_1        38        46        54      7       0
+DynamicBassBoostMono_0        38        46        54      7       0
+FRAMEWORK                     62        43        16      7       0
+LoudnessLowHighExtCtrl_0      26        38        11      5       0
+LoudnessLowHighExtCtrl_1      26        37        11      5       0
+Limiter_1                     28        35        5       5       0
+Limiter_0                     28        35        5       5       0
+Limiter_2                     28        35        5       4       0
+Limiter_3                     28        34        5       4       0
+NxMMixerLinear_1              16        25        9       2       0
+SineTone_0                    18        18        10      1       0
+GenSecondOrder_7              11        17        10      9       0
+GenSecondOrder_5              9         16        5       10      0
+GenSecondOrder_2              9         16        5       7       0
+GenSecondOrder_3              9         16        5       7       0
+GenSecondOrder_4              9         16        5       7       0
+GenSecondOrder_1              9         16        5       7       0
+StereoSwitchNx2_1             10        14        7       2       0
+StereoSwitchNx2_0             10        13        9       2       0
+Mute_2                        8         13        3       1       0
+Mute_3                        8         13        3       1       0
+SingleVolumeControl_3         8         13        3       1       0
+SingleVolumeControl_2         8         13        3       1       0
+NxMMixerLinear_2              9         12        5       1       0
+NxMMixerLinear_3              9         12        5       1       0
+NxMMixerLinear_0              9         12        5       0       0
+PhatStereo_0                  12        12        3       2       0
+BeepSource_0                  10        11        3       3       0
+SingleVolumeControl_0         8         11        3       1       0
+SingleVolumeControl_1         8         11        3       1       0
+Mute_1                        8         11        3       0       0
+Mute_0                        8         11        3       0       0
+Delay_0                       7         9         1       7202    0
+Delay_1                       7         9         1       7202    0
+DCBlocking_0                  8         8         3       3       0
+DCBlocking_2                  8         8         3       3       0
+DCBlocking_3                  8         8         3       3       0
+DCBlocking_4                  8         8         3       3       0
+DCBlocking_5                  8         8         3       3       0
+DCBlocking_1                  8         8         3       3       0
+SingleControlSplitter_0       6         6         1       2       0
+DSPReadBack_14                3         5         1       1       0
+SingleLevelDetector_13        3         5         1       1       0
+DSPReadBack_13                3         5         1       1       0
+SingleLevelDetector_12        3         5         1       1       0
+DSPReadBack_12                3         5         1       1       0
+SingleLevelDetector_11        3         5         1       1       0
+DSPReadBack_11                3         5         1       1       0
+SingleLevelDetector_14        3         5         1       1       0
+DSPReadBack_0                 3         5         1       1       0
+Gain_8                        5         5         1       1       0
+Gain_5                        5         5         1       1       0
+Gain_4                        5         5         1       1       0
+Gain_3                        5         5         1       1       0
+Gain_2                        5         5         1       1       0
+Gain_1                        5         5         1       1       0
+Gain_0                        5         5         1       1       0
+Gain_6                        5         5         1       0       0
+Gain_7                        5         5         1       0       0
+DSPReadBack_5                 3         4         1       1       0
+DSPReadBack_4                 3         4         1       1       0
+DSPReadBack_2                 3         4         1       1       0
+DSPReadBack_3                 3         4         1       1       0
+DSPReadBack_7                 3         4         1       1       0
+DSPReadBack_10                3         4         1       1       0
+DSPReadBack_9                 3         4         1       1       0
+DSPReadBack_6                 3         4         1       1       0
+DSPReadBack_8                 3         4         1       1       0
+SingleLevelDetector_0         3         4         1       1       0
+DSPReadBack_1                 3         4         1       1       0
+WhiteNoise_0                  4         4         1       0       0
+Input32to39_0                 4         4         0       0       0
+Input16to31_0                 4         4         0       0       0
+Input0to15_0                  4         4         0       0       0
+DCInput_0                     2         3         1       1       0
+SingleLevelDetector_6         3         3         1       1       0
+SingleLevelDetector_5         3         3         1       1       0
+SingleLevelDetector_7         3         3         1       1       0
+SingleLevelDetector_8         3         3         1       1       0
+SingleLevelDetector_3         3         3         1       1       0
+SingleLevelDetector_9         3         3         1       1       0
+SingleLevelDetector_2         3         3         1       1       0
+SingleLevelDetector_10        3         3         1       1       0
+SingleLevelDetector_4         3         3         1       1       0
+SingleLevelDetector_1         3         3         1       1       0
+SPDIFOutput_0                 2         3         0       0       0
+Output_2                      2         3         0       0       0
+Output_1                      2         3         0       0       0
+Output_3                      2         3         0       0       0
+Output_0                      2         3         0       0       0
+SPDIFOutput_1                 2         3         0       0       0
+--------------------------------------------------------------------------------------
+Total                         2198      2169      1360    15103   0
+--------------------------------------------------------------------------------------
+(% Fs=48,0kHz)                36%       27%       7%      74%     0%
+
+
+======================================================================================
+                                    Total Percentage 
+======================================================================================
+FRAMEWORK                   Inst(%)   Inst(%)    DM0(%)  DM1(%)  PM(%)
+Instance                   (cycles)   (size)  
+======================================================================================
+STREAM                        36        27        7       74      0
+======================================================================================
+Total %                       36        27        7       74      0
+======================================================================================
+

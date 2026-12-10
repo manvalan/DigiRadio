@@ -18,6 +18,8 @@
 
 #include "net/SetupWebServer.hpp"
 
+#include "sdkconfig.h"
+
 #include "core/AudioProfile.hpp"
 #include "core/AudioProfileJson.hpp"
 #include "core/BluetoothJson.hpp"
@@ -45,8 +47,10 @@
 #include "bluetooth/BluetoothService.hpp"
 #include "station/StationService.hpp"
 #include "integration/IntegrationService.hpp"
+#if !CONFIG_IDF_TARGET_ESP32S31
 #include "adau1701/FlashDspProgramSource.hpp"
 #include "adau1701/Adau1701ParamTable.hpp"
+#endif
 #include "ota/OtaService.hpp"
 #include "ota/OtaError.hpp"
 #include "core/OtaAppDescriptor.hpp"
@@ -75,6 +79,8 @@ namespace net {
 namespace {
 
 SystemDiagnosticsProvider gSystemDiagnostics = nullptr;
+const DspStoreApi* gDspStore = nullptr;
+const DspFeaturesApi* gDspFeatures = nullptr;
 const AlarmApi* gAlarmApi = nullptr;
 tuner::SpectrumScanService* gSpectrum = nullptr;
 const SlideApi* gSlideApi = nullptr;
@@ -1223,10 +1229,12 @@ esp_err_t audioLevelsGetHandler(httpd_req_t* req)
 esp_err_t dspParamsGetHandler(httpd_req_t* req)
 {
     std::vector<core::DspParamInfo> params;
+#if !CONFIG_IDF_TARGET_ESP32S31
     params.reserve(adau1701::kAdau1701ParamTable.size());
     for (const auto& entry : adau1701::kAdau1701ParamTable) {
         params.push_back(core::DspParamInfo{entry.name, entry.address});
     }
+#endif
     const std::string json = core::serializeDspParamListJson(params);
     httpd_resp_set_type(req, "application/json");
     return httpd_resp_send(req, json.c_str(), json.size());
@@ -1269,7 +1277,11 @@ esp_err_t dspParamPutHandler(httpd_req_t* req)
         return httpd_resp_send(req, json.c_str(), json.size());
     }
 
+#if CONFIG_IDF_TARGET_ESP32S31
+    const std::optional<unsigned> address; // no named table on the ADAU1452 yet
+#else
     const auto address = adau1701::findAdau1701ParamAddress(parsed->name);
+#endif
     if (!address) {
         const std::string json =
             core::serializeDspParamErrorJson("unknown_param");
@@ -1596,6 +1608,51 @@ esp_err_t wifiScanPostHandler(httpd_req_t* req)
     return httpd_resp_send(req, json.c_str(), json.size());
 }
 
+[[nodiscard]] bool readDspUpload(httpd_req_t* req,
+                                 std::vector<std::uint8_t>& body)
+{
+    constexpr int kMaxBlobSize = 200 * 1024;
+    const int contentLen = req->content_len;
+    if (contentLen <= 0 || contentLen > kMaxBlobSize) {
+        httpd_resp_set_status(req, "413 Payload Too Large");
+        httpd_resp_send(req, nullptr, 0);
+        return false;
+    }
+
+    body.resize(static_cast<std::size_t>(contentLen));
+    int received = 0;
+    while (received < contentLen) {
+        const int chunk = httpd_req_recv(req,
+                                         reinterpret_cast<char*>(body.data())
+                                             + received,
+                                         contentLen - received);
+        if (chunk <= 0) {
+            httpd_resp_set_status(req, "400 Bad Request");
+            httpd_resp_send(req, nullptr, 0);
+            return false;
+        }
+        received += chunk;
+    }
+    return true;
+}
+
+esp_err_t sendStoredAndReboot(httpd_req_t* req)
+{
+    const std::string json =
+        std::string(R"({"status":"stored","reboot_sec":)")
+        + std::to_string(kRebootDelaySec) + "}";
+    httpd_resp_set_type(req, "application/json");
+    httpd_resp_send(req, json.c_str(), json.size());
+    xTaskCreate(rebootTask, "reboot", 2048, nullptr, 5, nullptr);
+    return ESP_OK;
+}
+
+esp_err_t sendDspStoreFailed(httpd_req_t* req)
+{
+    httpd_resp_set_status(req, "500 Internal Server Error");
+    return httpd_resp_send(req, nullptr, 0);
+}
+
 /**
  * @brief    dspProgramPostHandler — store validated ADAU program blob to flash.
  *
@@ -1609,25 +1666,9 @@ esp_err_t wifiScanPostHandler(httpd_req_t* req)
  */
 esp_err_t dspProgramPostHandler(httpd_req_t* req)
 {
-    constexpr int kMaxBlobSize = 200 * 1024;
-    const int contentLen = req->content_len;
-    if (contentLen <= 0 || contentLen > kMaxBlobSize) {
-        httpd_resp_set_status(req, "413 Payload Too Large");
-        return httpd_resp_send(req, nullptr, 0);
-    }
-
-    std::vector<std::uint8_t> body(static_cast<std::size_t>(contentLen));
-    int received = 0;
-    while (received < contentLen) {
-        const int chunk = httpd_req_recv(req,
-                                         reinterpret_cast<char*>(body.data())
-                                             + received,
-                                         contentLen - received);
-        if (chunk <= 0) {
-            httpd_resp_set_status(req, "400 Bad Request");
-            return httpd_resp_send(req, nullptr, 0);
-        }
-        received += chunk;
+    std::vector<std::uint8_t> body;
+    if (!readDspUpload(req, body)) {
+        return ESP_OK;
     }
 
     const auto parsed = core::parseDspProgramBlob(body);
@@ -1640,6 +1681,11 @@ esp_err_t dspProgramPostHandler(httpd_req_t* req)
         return httpd_resp_send(req, json.c_str(), json.size());
     }
 
+#if CONFIG_IDF_TARGET_ESP32S31
+    if (gDspStore == nullptr || !gDspStore->saveProgram(body)) {
+        return sendDspStoreFailed(req);
+    }
+#else
     if (auto stored = adau1701::FlashDspProgramSource::storeBlob(body); !stored) {
         const std::string json = std::string(R"({"error":")")
                                  + core::dspProgramErrorToken(stored.error())
@@ -1648,15 +1694,59 @@ esp_err_t dspProgramPostHandler(httpd_req_t* req)
         httpd_resp_set_type(req, "application/json");
         return httpd_resp_send(req, json.c_str(), json.size());
     }
-
-    const std::string json =
-        std::string(R"({"status":"stored","reboot_sec":)")
-        + std::to_string(kRebootDelaySec) + "}";
-    httpd_resp_set_type(req, "application/json");
-    httpd_resp_send(req, json.c_str(), json.size());
-    xTaskCreate(rebootTask, "reboot", 2048, nullptr, 5, nullptr);
-    return ESP_OK;
+#endif
+    return sendStoredAndReboot(req);
 }
+
+#if CONFIG_IDF_TARGET_ESP32S31
+/**
+ * @brief    dspProgramDeleteHandler — go back to the EEPROM or built-in program.
+ *
+ * @dname    dspProgramDeleteHandler
+ * @param    req  HTTP request handle.
+ * @return   ESP_OK on success, or an esp_err_t error code.
+ * @pubstate clears the uploaded program; schedules a reboot.
+ *
+ * @author   Michele Bigi
+ * @date     2026-11-01
+ */
+esp_err_t dspProgramDeleteHandler(httpd_req_t* req)
+{
+    if (gDspStore == nullptr || !gDspStore->clearProgram()) {
+        return sendDspStoreFailed(req);
+    }
+    return sendStoredAndReboot(req);
+}
+
+/**
+ * @brief    dspEepromPostHandler — store a self boot image to write at boot.
+ *
+ * @dname    dspEepromPostHandler
+ * @param    req  HTTP request handle (raw application/octet-stream body).
+ * @return   ESP_OK on success, or an esp_err_t error code.
+ * @pubstate writes the dsp partition; the next boot writes the EEPROM.
+ *
+ * @author   Michele Bigi
+ * @date     2026-11-01
+ */
+esp_err_t dspEepromPostHandler(httpd_req_t* req)
+{
+    constexpr std::uint8_t kSelfBootSentinel = 0xAAU; // data sheet, Figure 40
+    std::vector<std::uint8_t> body;
+    if (!readDspUpload(req, body)) {
+        return ESP_OK;
+    }
+    if (body[0] != kSelfBootSentinel) {
+        httpd_resp_set_status(req, "400 Bad Request");
+        return httpd_resp_send(req, nullptr, 0);
+    }
+    if (gDspStore == nullptr || !gDspStore->saveEepromImage(body)) {
+        return sendDspStoreFailed(req);
+    }
+    return sendStoredAndReboot(req);
+}
+
+#endif
 
 /**
  * @brief    otaPostHandler — stream firmware image into inactive OTA slot.
@@ -2449,6 +2539,74 @@ esp_err_t sendStatus(httpd_req_t* req, const char* status, const char* json)
     return httpd_resp_sendstr(req, json);
 }
 
+#if CONFIG_IDF_TARGET_ESP32S31
+/**
+ * @brief    dspFeaturesGetHandler — GET /api/dsp/features (v2 settings).
+ *
+ * @dname    dspFeaturesGetHandler
+ * @param    req  HTTP request handle from esp_http_server.
+ * @return   ESP_OK on success, or an esp_err_t error code.
+ * @pubstate reads through gDspFeatures.
+ *
+ * @author   Michele Bigi
+ * @date     2026-12-10
+ */
+esp_err_t dspFeaturesGetHandler(httpd_req_t* req)
+{
+    if (gDspFeatures == nullptr) {
+        return sendStatus(req, "503 Service Unavailable", "{}");
+    }
+    return sendJson(req, gDspFeatures->featuresJson());
+}
+
+/**
+ * @brief    dspFeaturesPutHandler — PUT /api/dsp/features, partial update.
+ *
+ * @dname    dspFeaturesPutHandler
+ * @param    req  HTTP request handle from esp_http_server.
+ * @return   ESP_OK on success, or an esp_err_t error code.
+ * @pubstate applies and stores the settings through gDspFeatures.
+ *
+ * @author   Michele Bigi
+ * @date     2026-12-10
+ */
+esp_err_t dspFeaturesPutHandler(httpd_req_t* req)
+{
+    if (gDspFeatures == nullptr) {
+        return sendStatus(req, "503 Service Unavailable", "{}");
+    }
+    static std::array<char, 1024> body{}; // httpd runs one handler at a time
+    if (!readRequestBody(req, body)) {
+        return sendStatus(req, "400 Bad Request", R"({"error":"empty_body"})");
+    }
+    const auto json = gDspFeatures->setFeatures(std::string_view(body.data()));
+    if (!json) {
+        return sendStatus(req, "400 Bad Request",
+                          R"({"error":"invalid_features"})");
+    }
+    return sendJson(req, *json);
+}
+
+/**
+ * @brief    dspVuGetHandler — GET /api/dsp/vu (meters and analyser bands).
+ *
+ * @dname    dspVuGetHandler
+ * @param    req  HTTP request handle from esp_http_server.
+ * @return   ESP_OK on success, or an esp_err_t error code.
+ * @pubstate reads the DSP meters through gDspFeatures.
+ *
+ * @author   Michele Bigi
+ * @date     2026-12-10
+ */
+esp_err_t dspVuGetHandler(httpd_req_t* req)
+{
+    if (gDspFeatures == nullptr) {
+        return sendStatus(req, "503 Service Unavailable", "{}");
+    }
+    return sendJson(req, gDspFeatures->vuJson());
+}
+#endif
+
 /**
  * @brief    alarmsGetHandler — GET /api/alarms (table, clock, next alarm).
  *
@@ -3053,6 +3211,33 @@ std::expected<void, NetError> SetupWebServer::start(
         .user_ctx = routeCtx,
     };
     httpd_register_uri_handler(server_, &dspProgramUri);
+#if CONFIG_IDF_TARGET_ESP32S31
+    const httpd_uri_t dspProgramDeleteUri = {
+        .uri = "/api/dsp/program",
+        .method = HTTP_DELETE,
+        .handler = dspProgramDeleteHandler,
+        .user_ctx = routeCtx,
+    };
+    httpd_register_uri_handler(server_, &dspProgramDeleteUri);
+    const httpd_uri_t dspEepromUri = {
+        .uri = "/api/dsp/eeprom",
+        .method = HTTP_POST,
+        .handler = dspEepromPostHandler,
+        .user_ctx = routeCtx,
+    };
+    httpd_register_uri_handler(server_, &dspEepromUri);
+    const httpd_uri_t dspFeatureRoutes[] = {
+        {.uri = "/api/dsp/features", .method = HTTP_GET,
+         .handler = dspFeaturesGetHandler, .user_ctx = routeCtx},
+        {.uri = "/api/dsp/features", .method = HTTP_PUT,
+         .handler = dspFeaturesPutHandler, .user_ctx = routeCtx},
+        {.uri = "/api/dsp/vu", .method = HTTP_GET,
+         .handler = dspVuGetHandler, .user_ctx = routeCtx},
+    };
+    for (const httpd_uri_t& route : dspFeatureRoutes) {
+        httpd_register_uri_handler(server_, &route);
+    }
+#endif
 
     const httpd_uri_t otaUri = {
         .uri = "/api/system/ota",
@@ -3238,9 +3423,19 @@ std::expected<void, NetError> SetupWebServer::start(
     return {};
 }
 
+void setDspStoreApi(const DspStoreApi* api) noexcept
+{
+    gDspStore = api;
+}
+
 void setSystemDiagnosticsProvider(SystemDiagnosticsProvider provider) noexcept
 {
     gSystemDiagnostics = provider;
+}
+
+void setDspFeaturesApi(const DspFeaturesApi* api) noexcept
+{
+    gDspFeatures = api;
 }
 
 void setAlarmApi(const AlarmApi* api) noexcept

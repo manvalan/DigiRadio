@@ -12,6 +12,8 @@
  */
 #pragma once
 
+#include <cstdint>
+
 namespace audio {
 class AudioService;
 }
@@ -57,5 +59,18 @@ struct Services {
  * @date     2026-10-26
  */
 [[nodiscard]] bool start(const Services& services);
+
+/**
+ * @brief    sleepSecondsLeft — time to standby on the sleep timer.
+ *
+ * @dname    sleepSecondsLeft
+ * @return   Seconds left, 0 when no sleep timer runs.
+ * @pubstate none. The v2 firmware fades the volume out over the last
+ *           seconds with it.
+ *
+ * @author   Michele Bigi
+ * @date     2026-12-10
+ */
+[[nodiscard]] std::uint32_t sleepSecondsLeft();
 
 } // namespace alarm_clock
