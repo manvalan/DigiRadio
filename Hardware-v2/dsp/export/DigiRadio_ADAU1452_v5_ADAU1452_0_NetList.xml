@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- * 
+ * This software is distributed in the hope that it will be useful, 
+ * but is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR 
+ * CONDITIONS OF ANY KIND, without even the implied warranty of 
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. 
+ * 
+ * Copyright ©2026 Analog Devices, Inc. All rights reserved.
+ * 
+-->
+<!--NetList XML file-->
+<IC name="ADAU1452_0" partnumber="ADAU1452">
+  <Core name="ADAU145xCore_0">
+    <Schematic name="ADAU145xSchematic_0">
+      <Algorithm name="Safeload" friendlyname="Schematic Params" />
+      <Algorithm name="Radio_In" friendlyname="Input SDATA0" />
+      <Algorithm name="BT_In" friendlyname="Input SDATA0" />
+      <Algorithm name="ESP32_In" friendlyname="Input SDATA0" />
+      <Algorithm name="DC_Radio_L" friendlyname="Removes DC Components that may be Present" />
+      <Algorithm name="Trim_Radio_L" friendlyname="Multiplies the Input by desired Value" />
+      <Algorithm name="Level_Radio_L" friendlyname="Displays output Level on a single bar" />
+      <Algorithm name="Meter_Radio_L" friendlyname="Reads Values Back from the DSP at any Point in the Schematic design" />
+      <Algorithm name="DC_Radio_R" friendlyname="Removes DC Components that may be Present" />
+      <Algorithm name="Trim_Radio_R" friendlyname="Multiplies the Input by desired Value" />
+      <Algorithm name="Level_Radio_R" friendlyname="Displays output Level on a single bar" />
+      <Algorithm name="Meter_Radio_R" friendlyname="Reads Values Back from the DSP at any Point in the Schematic design" />
+      <Algorithm name="DC_BT_L" friendlyname="Removes DC Components that may be Present" />
+      <Algorithm name="Trim_BT_L" friendlyname="Multiplies the Input by desired Value" />
+      <Algorithm name="Level_BT_L" friendlyname="Displays output Level on a single bar" />
+      <Algorithm name="Meter_BT_L" friendlyname="Reads Values Back from the DSP at any Point in the Schematic design" />
+      <Algorithm name="DC_BT_R" friendlyname="Removes DC Components that may be Present" />
+      <Algorithm name="Trim_BT_R" friendlyname="Multiplies the Input by desired Value" />
+      <Algorithm name="Level_BT_R" friendlyname="Displays output Level on a single bar" />
+      <Algorithm name="Meter_BT_R" friendlyname="Reads Values Back from the DSP at any Point in the Schematic design" />
+      <Algorithm name="DC_ESP32_L" friendlyname="Removes DC Components that may be Present" />
+      <Algorithm name="Trim_ESP32_L" friendlyname="Multiplies the Input by desired Value" />
+      <Algorithm name="Level_ESP32_L" friendlyname="Displays output Level on a single bar" />
+      <Algorithm name="Meter_ESP32_L" friendlyname="Reads Values Back from the DSP at any Point in the Schematic design" />
+      <Algorithm name="DC_ESP32_R" friendlyname="Removes DC Components that may be Present" />
+      <Algorithm name="Trim_ESP32_R" friendlyname="Multiplies the Input by desired Value" />
+      <Algorithm name="Level_ESP32_R" friendlyname="Displays output Level on a single bar" />
+      <Algorithm name="Meter_ESP32_R" friendlyname="Reads Values Back from the DSP at any Point in the Schematic design" />
+      <Algorithm name="Beep" friendlyname="Generates a Sine Tone with selectable Frequency" />
+      <Algorithm name="Beep_Split" friendlyname="Splits one Input Signal into Multiple Outputs.&#xA; The Output is affected by the Gain Scaled by the Values Specified in the Gain Control Knob" />
+      <Algorithm name="Source_Select" friendlyname="Allows selecting a stereo input value and route it into variable number of signal paths" />
+      <Algorithm name="SourceMute_L" friendlyname="Mute Signal" />
+      <Algorithm name="SourceMute_R" friendlyname="Mute Signal" />
+      <Algorithm name="AutoLevel" friendlyname="Every input pin has its own corresponding volume control" />
+      <Algorithm name="Compressor4B_L" friendlyname="Computes the RMS level of the input signal and applies the compressor gain to the input signal based on the RMS value. " />
+      <Algorithm name="Compressor4B_R" friendlyname="Computes the RMS level of the input signal and applies the compressor gain to the input signal based on the RMS value. " />
+      <Algorithm name="Makeup_L" friendlyname="Multiplies the Input by desired Value" />
+      <Algorithm name="Makeup_R" friendlyname="Multiplies the Input by desired Value" />
+      <Algorithm name="EQ" friendlyname="Gives access to a variety of Second Order IIR filter algorithms.&#xA; Parametric, Shelving, General LP/HP/BP/BS, Tone Control etc." />
+      <Algorithm name="AnalyzerSum" friendlyname="Mix 'N' Inputs to 'M' Outputs" />
+      <Algorithm name="Band_60" friendlyname="Gives access to a variety of Second Order IIR filter algorithms.&#xA; Parametric, Shelving, General LP/HP/BP/BS, Tone Control etc." />
+      <Algorithm name="Level_Band_60" friendlyname="Displays output Level on a single bar" />
+      <Algorithm name="Meter_Band_60" friendlyname="Reads Values Back from the DSP at any Point in the Schematic design" />
+      <Algorithm name="Band_200" friendlyname="Gives access to a variety of Second Order IIR filter algorithms.&#xA; Parametric, Shelving, General LP/HP/BP/BS, Tone Control etc." />
+      <Algorithm name="Level_Band_200" friendlyname="Displays output Level on a single bar" />
+      <Algorithm name="Meter_Band_200" friendlyname="Reads Values Back from the DSP at any Point in the Schematic design" />
+      <Algorithm name="Band_800" friendlyname="Gives access to a variety of Second Order IIR filter algorithms.&#xA; Parametric, Shelving, General LP/HP/BP/BS, Tone Control etc." />
+      <Algorithm name="Level_Band_800" friendlyname="Displays output Level on a single bar" />
+      <Algorithm name="Meter_Band_800" friendlyname="Reads Values Back from the DSP at any Point in the Schematic design" />
+      <Algorithm name="Band_3000" friendlyname="Gives access to a variety of Second Order IIR filter algorithms.&#xA; Parametric, Shelving, General LP/HP/BP/BS, Tone Control etc." />
+      <Algorithm name="Level_Band_3000" friendlyname="Displays output Level on a single bar" />
+      <Algorithm name="Meter_Band_3000" friendlyname="Reads Values Back from the DSP at any Point in the Schematic design" />
+      <Algorithm name="Band_10000" friendlyname="Gives access to a variety of Second Order IIR filter algorithms.&#xA; Parametric, Shelving, General LP/HP/BP/BS, Tone Control etc." />
+      <Algorithm name="Level_Band_10000" friendlyname="Displays output Level on a single bar" />
+      <Algorithm name="Meter_Band_10000" friendlyname="Reads Values Back from the DSP at any Point in the Schematic design" />
+      <Algorithm name="AdaptiveEQ" friendlyname="Gives access to a variety of Second Order IIR filter algorithms.&#xA; Parametric, Shelving, General LP/HP/BP/BS, Tone Control etc." />
+      <Algorithm name="BassEnhancer" friendlyname="ADI Bass Enhancement Algorithm" />
+      <Algorithm name="StereoSpread" friendlyname="Uses stereo cross coupling to simulate surround sound in a stereo speakers" />
+      <Algorithm name="BassBoost_L" friendlyname="Provides variable Bass Boost dependent on Input Signal Level" />
+      <Algorithm name="BassBoost_R" friendlyname="Provides variable Bass Boost dependent on Input Signal Level" />
+      <Algorithm name="StereoMatrix" friendlyname="Mix 'N' Inputs to 'M' Outputs" />
+      <Algorithm name="Duck_L" friendlyname="All inputs volumes are governed by one single volume slider. &#xA;Optimum for simultaneous control of various channels within a single DSP" />
+      <Algorithm name="Duck_R" friendlyname="All inputs volumes are governed by one single volume slider. &#xA;Optimum for simultaneous control of various channels within a single DSP" />
+      <Algorithm name="DuckMix_L" friendlyname="Mix 'N' Inputs to 'M' Outputs" />
+      <Algorithm name="DuckMix_R" friendlyname="Mix 'N' Inputs to 'M' Outputs" />
+      <Algorithm name="TestTone" friendlyname="Generates a Sine Tone with selectable Frequency, Phase and Gain" />
+      <Algorithm name="TestNoise" friendlyname="Outputs White Noise when turned ON" />
+      <Algorithm name="PinkFilter" friendlyname="Gives access to a variety of Second Order IIR filter algorithms.&#xA; Parametric, Shelving, General LP/HP/BP/BS, Tone Control etc." />
+      <Algorithm name="PinkLevel" friendlyname="Multiplies the Input by desired Value" />
+      <Algorithm name="Test_Select" friendlyname="Allows selecting a stereo input value and route it into variable number of signal paths" />
+      <Algorithm name="ToslinkDelay_L" friendlyname="Delays the Input Signal by the Maximum number of Samples Selected on the Spin TextBox" />
+      <Algorithm name="ToslinkDelay_R" friendlyname="Delays the Input Signal by the Maximum number of Samples Selected on the Spin TextBox" />
+      <Algorithm name="LoudnessLevel" friendlyname="Use this control to test a DC voltage input" />
+      <Algorithm name="Loudness_L" friendlyname="Low and High frequency loudness volume control. &#xA; Uses an external Volume control" />
+      <Algorithm name="Loudness_R" friendlyname="Low and High frequency loudness volume control. &#xA; Uses an external Volume control" />
+      <Algorithm name="MasterVol_L" friendlyname="All inputs volumes are governed by one single volume slider. &#xA;Optimum for simultaneous control of various channels within a single DSP" />
+      <Algorithm name="MasterVol_R" friendlyname="All inputs volumes are governed by one single volume slider. &#xA;Optimum for simultaneous control of various channels within a single DSP" />
+      <Algorithm name="Mute_L" friendlyname="Mute Signal" />
+      <Algorithm name="Mute_R" friendlyname="Mute Signal" />
+      <Algorithm name="Limiter_BT_L" friendlyname="Limits the Gain of a Signal from Exceeding a set Threshold" />
+      <Algorithm name="Limiter_BT_R" friendlyname="Limits the Gain of a Signal from Exceeding a set Threshold" />
+      <Algorithm name="Limiter_Line_L" friendlyname="Limits the Gain of a Signal from Exceeding a set Threshold" />
+      <Algorithm name="Limiter_Line_R" friendlyname="Limits the Gain of a Signal from Exceeding a set Threshold" />
+      <Algorithm name="Level_OutBT_L" friendlyname="Displays output Level on a single bar" />
+      <Algorithm name="Meter_OutBT_L" friendlyname="Reads Values Back from the DSP at any Point in the Schematic design" />
+      <Algorithm name="Level_OutLine_L" friendlyname="Displays output Level on a single bar" />
+      <Algorithm name="Meter_OutLine_L" friendlyname="Reads Values Back from the DSP at any Point in the Schematic design" />
+      <Algorithm name="Level_OutBT_R" friendlyname="Displays output Level on a single bar" />
+      <Algorithm name="Meter_OutBT_R" friendlyname="Reads Values Back from the DSP at any Point in the Schematic design" />
+      <Algorithm name="Level_OutLine_R" friendlyname="Displays output Level on a single bar" />
+      <Algorithm name="Meter_OutLine_R" friendlyname="Reads Values Back from the DSP at any Point in the Schematic design" />
+      <Algorithm name="BT_Out_L" friendlyname="Output" />
+      <Algorithm name="BT_Out_R" friendlyname="Output" />
+      <Algorithm name="ESP32_Out_L" friendlyname="Output" />
+      <Algorithm name="ESP32_Out_R" friendlyname="Output" />
+      <Algorithm name="TOSLINK_L" friendlyname="SPDIF Output" />
+      <Algorithm name="TOSLINK_R" friendlyname="SPDIF Output" />
+    </Schematic>
+  </Core>
+</IC>

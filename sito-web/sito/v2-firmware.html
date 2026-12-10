@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Il firmware della v2 · DigiRadio</title>
+<meta name="description" content="DigiRadio: ricevitore DAB+/FM open source con DSP e uscita Bluetooth aptX Adaptive, e la sua app per iPhone e iPad.">
+<meta property="og:title" content="Il firmware della v2 · DigiRadio">
+<meta property="og:description" content="DigiRadio: ricevitore DAB+/FM open source con DSP e uscita Bluetooth aptX Adaptive, e la sua app per iPhone e iPad.">
+<meta property="og:image" content="https://digiradio.michelebigi.it/img/scheda.jpg">
+<link rel="alternate" hreflang="it" href="https://digiradio.michelebigi.it/v2-firmware.html">
+<link rel="alternate" hreflang="en" href="https://digiradio.michelebigi.it/en/v2-firmware.html">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="img/app-icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header"><div class="wrap">
+  <a class="brand" href="index.html"><img src="img/app-icon.png" alt="">DigiRadio</a>
+  <nav class="nav"><a href="index.html">Home</a><a href="v2.html" aria-current="page">Novità v2</a><a href="hardware.html">Hardware</a><a href="app.html">App iOS</a><a href="firmware.html">Firmware</a><a href="sviluppo.html">Sviluppo</a><a href="privacy.html">Privacy</a></nav>
+  <a class="lang" href="en/v2-firmware.html" hreflang="en">English</a>
+</div></header>
+<main><div class="wrap">
+<section>
+  <p class="tag">DigiRadio v2</p>
+  <h1>Il firmware della v2</h1>
+  <p class="lead">La v2 ha due firmware: il programma audio che gira nel DSP ADAU1452 e il firmware dell'ESP32-S31, che comanda radio, Bluetooth e DSP.</p>
+</section>
+
+<div class="note"><strong>A che punto è.</strong> Entrambi si compilano, ma nessuno dei due ha mai girato: la scheda v2 non è ancora stata montata. Tutto quello che c'è in questa pagina va ancora provato sul prototipo.</div>
+
+<h2>Il programma del DSP</h2>
+<p>La v1 usa un ADAU1701, che si programma con SigmaStudio. L'ADAU1452 si programma con SigmaStudio+, che non può aprire i vecchi progetti, quindi ho rifatto il programma da zero con lo stesso percorso audio e gli stessi valori di taratura.</p>
+<div class="flow"><span class="chip">Radio · Bluetooth · ESP32 · beep</span><span class="arrow">→</span><span class="chip">Compressore</span><span class="arrow">→</span><span class="chip">EQ a 6 bande</span><span class="arrow">→</span><span class="chip">Volume</span><span class="arrow">→</span><span class="chip">Super Bass e spread stereo</span><span class="arrow">→</span><span class="chip">Bass boost</span><span class="arrow">→</span><span class="chip">Limiter</span></div>
+<p>Il programma occupa 706 parole su 8192 di memoria di programma: l'ADAU1452 ha molto spazio libero per crescere. I filtri dell'EQ e del bass boost e la curva del compressore hanno gli stessi coefficienti della v1. Il Super Bass usa invece un altro algoritmo, quindi il suono andrà giudicato a orecchio.</p>
+<p>Rispetto alla v1 c'è una sorgente in più, l'ESP32, e i livelli si leggono da celle del programma.</p>
+<p>La catena è poi cresciuta: compressore a quattro bande, EQ a dieci bande, loudness, uscite separate e suono adattivo. È tutta descritta nella pagina <a href="v2-dsp.html">La catena DSP della v2</a>.</p>
+
+<h2>Le porte audio</h2>
+<p>Tutti i clock I²S li genera il DSP, a 48 kHz, con slot da 32 bit e dati a 24 bit. Sintonizzatore, modulo Bluetooth ed ESP32 ricevono i clock.</p>
+<div class="table-wrap"><table>
+  <tr><th>Porta del DSP</th><th>Collegata a</th><th>Direzione</th></tr>
+  <tr><td>SDATA_IN0</td><td>Si4684</td><td>ingresso radio</td></tr>
+  <tr><td>SDATA_IN1</td><td>FSC-BT1058</td><td>ingresso Bluetooth</td></tr>
+  <tr><td>SDATA_IN2</td><td>ESP32-S31</td><td>ingresso webradio</td></tr>
+  <tr><td>SDATA_OUT0</td><td>FSC-BT1058</td><td>uscita Bluetooth</td></tr>
+  <tr><td>SDATA_OUT1</td><td>ESP32-S31</td><td>uscita verso l'ESP32</td></tr>
+  <tr><td>S/PDIF</td><td>TOSLINK</td><td>uscita ottica</td></tr>
+</table></div>
+
+<h2>Il firmware dell'ESP32</h2>
+<p>Tutto ciò che non dipende dalla scheda è in comune con la v1: sintonizzatore, servizi audio, web server, webradio, sveglie e aggiornamenti. Cambiano le parti legate all'hardware:</p>
+<ul>
+  <li>L'ESP32-S31 è RISC-V e richiede ESP-IDF 6.1.</li>
+  <li>Il DSP si comanda via SPI invece che I²C.</li>
+  <li>Il firmware del sintonizzatore resta nella sua flash SPI e non viene più inviato a ogni avvio.</li>
+  <li>Ci sono i driver per il caricabatterie BQ25896 e il misuratore di carica MAX17048.</li>
+</ul>
+
+<h2>Come parte il DSP</h2>
+<p>L'ADAU1452 si avvia da solo da una EEPROM da 1 Mbit. L'immagine pesa 4864 byte ed è generata da SigmaStudio+. Al primo avvio l'ESP32 la scrive nella EEPROM; se la EEPROM è vuota o l'avvio fallisce, carica il programma nel DSP via SPI.</p>
+
+<h2>Cosa resta da provare</h2>
+<ul>
+  <li>Il suono, soprattutto di Super Bass e bass boost.</li>
+  <li>Il ritorno dell'audio verso la sorgente: con il Bluetooth come ingresso, l'uscita torna allo stesso modulo.</li>
+  <li>L'avvio da EEPROM e la scrittura della EEPROM da parte dell'ESP32.</li>
+  <li>I comandi AT del BT1058, scritti partendo da quelli del BT1035.</li>
+</ul>
+
+<h2>Tutto aperto</h2>
+<p>Il firmware dell'ESP32 è nella cartella <a href="https://github.com/manvalan/DigiRadio/tree/main/Hardware-v2/firmware">Hardware-v2/firmware</a> su GitHub, con licenza Apache 2.0. Della scheda parlo nella pagina <a href="v2.html">DigiRadio v2</a>.</p>
+</div></main>
+<footer class="site-footer"><div class="wrap">
+  <span>DigiRadio è un progetto open source di Michele Bigi. Hardware CERN-OHL-S v2, firmware Apache 2.0.</span>
+  <span><a href="https://github.com/manvalan/DigiRadio">GitHub</a> · <a href="https://hackaday.io/project/207209-digiradio">Hackaday</a> · <a href="https://www.hackster.io/mikbigi/digiradio-open-source-dab-fm-receiver-with-aptx-bluetooth-42d2b6">Hackster</a></span>
+</div></footer>
+</body>
+</html>
