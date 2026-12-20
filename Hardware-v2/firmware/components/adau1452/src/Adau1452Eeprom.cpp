@@ -301,4 +301,59 @@ bool dumpSelfBootEeprom(Adau1452Driver& driver, std::size_t bytes)
     return spi.ok();
 }
 
+std::string probeSelfBootEeprom(Adau1452Driver& driver)
+{
+    std::string out;
+    char line[160];
+    const auto writerBlob = eepromWriterBlob();
+    if (writerBlob.empty() || !writer::kAvailable) {
+        return "writer program not in this build\n";
+    }
+    if (!startWriter(driver, writerBlob)) {
+        return "writer program download FAILED\n";
+    }
+    out += "writer program running (ADAU RAM only)\n";
+    CellSpi spi(driver);
+    spi.idle();
+    // RDID 0xAB: three dummy address bytes, then the signature (0x29).
+    spi.select();
+    (void)spi.transfer(0xABU);
+    sendAddress(spi, 0U);
+    const std::uint8_t sig = spi.transfer(0U);
+    spi.deselect();
+    spi.select();
+    (void)spi.transfer(kOpReadStatus);
+    const std::uint8_t status = spi.transfer(0U);
+    spi.deselect();
+    std::snprintf(line, sizeof(line),
+                  "25AA1024 signature 0x%02X (want 0x29), status 0x%02X (want 0x00)\n",
+                  sig, status);
+    out += line;
+    const std::span<const std::uint8_t> image = selfBootImage();
+    spi.select();
+    (void)spi.transfer(kOpRead);
+    sendAddress(spi, 0U);
+    std::size_t same = 0U;
+    std::size_t blank = 0U;
+    const std::size_t n = std::min<std::size_t>(image.size(), 4096U);
+    out += "first bytes:";
+    for (std::size_t at = 0U; at < n && spi.ok(); ++at) {
+        const std::uint8_t b = spi.transfer(0U);
+        if (at < 16U) {
+            std::snprintf(line, sizeof(line), " %02X", b);
+            out += line;
+        }
+        same += (b == image[at]) ? 1U : 0U;
+        blank += (b == 0xFFU) ? 1U : 0U;
+    }
+    spi.deselect();
+    std::snprintf(line, sizeof(line),
+                  "\nfirst %u bytes: %u match the self boot image, %u are 0xFF; bus %s\n",
+                  static_cast<unsigned>(n), static_cast<unsigned>(same),
+                  static_cast<unsigned>(blank), spi.ok() ? "ok" : "ERROR");
+    out += line;
+    out += "nothing written\n";
+    return out;
+}
+
 } // namespace adau1452

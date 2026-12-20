@@ -33,6 +33,7 @@ enum class OtaError {
     ImageTooLarge,
     SetBootFailed,
     ConfirmFailed,
+    ProtectedSlot,
 };
 
 /**

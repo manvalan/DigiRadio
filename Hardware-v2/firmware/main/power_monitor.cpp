@@ -52,6 +52,8 @@ constexpr std::uint8_t kMaxVcell = 0x02U;
 constexpr std::uint8_t kMaxSoc = 0x04U;
 constexpr std::uint8_t kMaxConfig = 0x0CU;
 constexpr std::uint8_t kMaxConfigAlrt = 0x20U; // low byte of CONFIG
+constexpr std::uint8_t kBqSysControl = 0x03U;
+constexpr std::uint8_t kBqChgConfigMask = 0x10U; // REG03 CHG_CONFIG
 constexpr std::uint8_t kBqChargeCurrent = 0x04U;
 constexpr std::uint8_t kBqIchgMask = 0x7FU;
 constexpr unsigned kBqIchgStepMa = 64U;
@@ -150,9 +152,16 @@ void configureCharger()
     constexpr unsigned kIchg =
         static_cast<unsigned>(CONFIG_DIGIRADIO_CHARGE_CURRENT_MA)
         / kBqIchgStepMa;
+#if CONFIG_DIGIRADIO_BATTERY_FITTED
+    constexpr std::uint8_t kChgConfig = kBqChgConfigMask;
+#else
+    // No cell: charging the bare BAT node makes VSYS move (see Kconfig).
+    constexpr std::uint8_t kChgConfig = 0U;
+#endif
     if (!updateBits(kBqTimerControl, kBqWatchdogMask, 0U)
         || !updateBits(kBqChargeCurrent, kBqIchgMask,
-                       static_cast<std::uint8_t>(kIchg))) {
+                       static_cast<std::uint8_t>(kIchg))
+        || !updateBits(kBqSysControl, kBqChgConfigMask, kChgConfig)) {
         ESP_LOGW(kTag, "BQ25896 charge current not set");
     }
 }
@@ -258,6 +267,23 @@ std::string systemJsonWithPower()
         json += power.data();
     }
     return json;
+}
+
+Snapshot snapshot()
+{
+    Snapshot out{};
+    out.valid = gValid.load();
+    out.millivolts = gMillivolts.load();
+    out.percent = gPercent.load();
+    out.chargerStatus = gChargerStatus.load();
+    out.chargerFault = gChargerFault.load();
+    std::uint8_t r04 = 0U;
+    std::uint8_t r07 = 0U;
+    out.settingsRead = gCharger != nullptr && readBytes(gCharger, kBqChargeCurrent, &r04, 1U)
+                       && readBytes(gCharger, kBqTimerControl, &r07, 1U);
+    out.reg04 = r04;
+    out.reg07 = r07;
+    return out;
 }
 
 } // namespace power_monitor

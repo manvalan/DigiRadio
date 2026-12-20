@@ -287,6 +287,31 @@ using SystemDiagnosticsProvider = std::string (*)();
 void setSystemDiagnosticsProvider(SystemDiagnosticsProvider provider) noexcept;
 
 /**
+ * @brief    setFullDiagnosticsProvider — serve GET /api/diag.
+ *
+ * The board firmware builds the whole JSON document (every component with
+ * pass/fail); without a provider the route answers 503.
+ *
+ * @dname    setFullDiagnosticsProvider
+ * @param    provider  Function returning a JSON object, or nullptr.
+ * @pubstate stores the pointer for later /api/diag requests.
+ *
+ * @author   Michele Bigi
+ * @date     2026-12-20
+ */
+void setFullDiagnosticsProvider(SystemDiagnosticsProvider provider) noexcept;
+
+/** Selects the safe image's slot and schedules a restart; false if none. */
+using SafeRestartRequest = bool (*)();
+
+/**
+ * @brief    setSafeRestartRequest — serve POST /api/system/safe.
+ *
+ * @param    request  Board function, or nullptr (the route answers 503).
+ */
+void setSafeRestartRequest(SafeRestartRequest request) noexcept;
+
+/**
  * @brief    DspStoreApi — DSP images kept in flash, owned by the v2 main.
  *
  * @dname    DspStoreApi

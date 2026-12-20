@@ -12,6 +12,7 @@
  */
 #pragma once
 
+#include <cstdint>
 #include <string>
 
 namespace power_monitor {
@@ -56,5 +57,29 @@ void limitCharging();
  * @date     2026-10-31
  */
 [[nodiscard]] std::string systemJsonWithPower();
+
+/** Last polled values, plus a live read of two charger settings. */
+struct Snapshot {
+    bool valid;
+    std::uint16_t millivolts;
+    std::uint8_t percent;
+    std::uint8_t chargerStatus;
+    std::uint8_t chargerFault;
+    bool settingsRead;
+    std::uint8_t reg04;  ///< ICHG, 64 mA steps
+    std::uint8_t reg07;  ///< WATCHDOG bits [5:4]
+};
+
+/**
+ * @brief    snapshot — values for GET /api/diag.
+ *
+ * @dname    snapshot
+ * @return   the last poll and a fresh read of BQ25896 REG04/REG07.
+ * @pubstate reads the charger over I2C (the bus driver serialises it).
+ *
+ * @author   Michele Bigi
+ * @date     2026-12-20
+ */
+[[nodiscard]] Snapshot snapshot();
 
 } // namespace power_monitor

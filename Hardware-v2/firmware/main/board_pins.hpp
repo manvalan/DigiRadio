@@ -17,6 +17,8 @@
  */
 #pragma once
 
+#include "sdkconfig.h"
+
 namespace board::pins {
 
 // ---- Power ----------------------------------------------------------
@@ -40,7 +42,11 @@ inline constexpr int AdauSelfBoot = 22; // SELFBOOT (pin 34), 10k pull-up (R57)
 
 // ---- I2C: 24AA025E64, MAX17048, BQ25896 (3V3_DIGITAL) ---------------
 inline constexpr int I2cScl = 50;
+#ifdef CONFIG_DIGIRADIO_I2C_SDA_GPIO
+inline constexpr int I2cSda = CONFIG_DIGIRADIO_I2C_SDA_GPIO;
+#else
 inline constexpr int I2cSda = 51;
+#endif
 inline constexpr int EepromAddr = 0x50;   // A0=A1=A2=GND
 inline constexpr int Max17048Addr = 0x36;
 inline constexpr int Bq25896Addr = 0x6B;

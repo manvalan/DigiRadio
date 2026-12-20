@@ -24,8 +24,8 @@ constexpr char kMagic[4] = {'D', 'R', 'A', 'D'};
 constexpr std::uint16_t kVersion = 1U;
 constexpr std::size_t kHeaderSize = 12U;
 constexpr std::size_t kMaxBlobSize = 200U * 1024U;
-constexpr std::size_t kMaxWriteCount = 32U;
-constexpr std::size_t kMaxWritePayload = 16U * 1024U;
+constexpr std::size_t kMaxWriteCount = 256U;  // ADAU1452 v5: 57 writes
+constexpr std::size_t kMaxWritePayload = 128U * 1024U;  // v5 program memory: 60 KB
 
 [[nodiscard]] std::uint16_t readLe16(const std::uint8_t* p)
 {

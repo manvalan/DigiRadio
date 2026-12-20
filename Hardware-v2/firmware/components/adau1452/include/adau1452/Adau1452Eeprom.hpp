@@ -23,6 +23,7 @@
 #include <cstddef>
 #include <cstdint>
 #include <span>
+#include <string>
 
 namespace adau1452 {
 
@@ -87,5 +88,12 @@ void forgetWrittenEepromImage();
  * @date     2026-10-31
  */
 [[nodiscard]] bool dumpSelfBootEeprom(Adau1452Driver& driver, std::size_t bytes);
+
+/**
+ * @brief    probeSelfBootEeprom — read-only bring-up check of the 25AA1024:
+ *           electronic signature, status, first bytes, and how much of the
+ *           self boot image already matches. Never sends WREN or WRITE.
+ */
+[[nodiscard]] std::string probeSelfBootEeprom(Adau1452Driver& driver);
 
 } // namespace adau1452

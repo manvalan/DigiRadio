@@ -71,6 +71,15 @@ std::expected<void, OtaError> OtaService::confirmBoot()
     return {};
 }
 
+namespace {
+OtaService::TargetGuard gTargetGuard = nullptr;
+} // namespace
+
+void OtaService::setTargetGuard(TargetGuard guard) noexcept
+{
+    gTargetGuard = guard;
+}
+
 std::expected<void, OtaError> OtaService::beginStream(int contentLength)
 {
     if (active_) {
@@ -87,6 +96,11 @@ std::expected<void, OtaError> OtaService::beginStream(int contentLength)
     }
     if (static_cast<std::uint32_t>(contentLength) > updatePartition->size) {
         return std::unexpected(OtaError::ImageTooLarge);
+    }
+    if (gTargetGuard != nullptr && gTargetGuard(updatePartition)) {
+        ESP_LOGE(kTag, "%s holds the protected image: update refused",
+                 updatePartition->label);
+        return std::unexpected(OtaError::ProtectedSlot);
     }
 
     esp_ota_handle_t handle = 0;

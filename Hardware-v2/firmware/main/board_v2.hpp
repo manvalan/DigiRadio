@@ -12,6 +12,8 @@
  */
 #pragma once
 
+#include <string>
+
 #include "adau1452/Adau1452Driver.hpp"
 #include "adau1452/Adau1452Dsp.hpp"
 
@@ -68,6 +70,14 @@ void disableAnalog();
 [[nodiscard]] i2c_master_bus_handle_t i2cBus() noexcept;
 
 /**
+ * @brief    initControlI2c — bring up only the 3V3_DIGITAL I2C bus.
+ *
+ * @dname    initControlI2c
+ * @pubstate creates the I2C master bus; leaves SPI and the audio pins alone.
+ */
+[[nodiscard]] bool initControlI2c();
+
+/**
  * @brief    dsp — borrow the DSP driver, defined by the bootstrap.
  *
  * @dname    dsp
@@ -90,5 +100,65 @@ void disableAnalog();
  * @date     2026-12-10
  */
 [[nodiscard]] adau1452::Adau1452Dsp& audioDsp() noexcept;
+
+/**
+ * @brief    si4684SelfTest — safe-mode bring-up of the Si4684 alone.
+ *
+ * Needs the analog side on and the ADAU1452 left in reset. Boots the DAB
+ * image over HOST_LOAD, reads part info and system state, checks the INTB
+ * line (GPIO16) with CTSIEN, and with syncFlash also checks U7 (CRC32),
+ * writes the images there when they differ and boots once more from U7.
+ * Run once per restart: switching the analog side off releases the SPI pins.
+ *
+ * @return   a plain-text transcript.
+ */
+[[nodiscard]] std::string si4684SelfTest(bool syncFlash, std::uint8_t ctun = 0);
+
+/**
+ * @brief    prepareStorage — bring up U3 (GPIO52-55, SPI3) as a LittleFS
+ *           volume at /storage and copy the Si4684 and ADAU1452 images in.
+ *
+ * Formats the whole chip only when the volume does not mount. Writes
+ * /storage/si4684/{patch,dab,fm}.bin and /storage/adau1452/{program,
+ * selfboot}.bin, reads each one back and compares it with the app copy.
+ * Touches neither the analog side nor the ADAU1452 EEPROM.
+ *
+ * @return   a plain-text transcript.
+ */
+[[nodiscard]] std::string prepareStorage();
+
+/**
+ * @brief    dspSelfTest — ADAU1452 program download over SPI (self boot
+ *           skipped, EEPROM untouched), outputs muted, test tone on, meters.
+ */
+[[nodiscard]] std::string dspSelfTest();
+
+/**
+ * @brief    espI2sDisabled — this board has the ADAU1452 <-> ESP32 I2S link
+ *           switched off (NVS "board"/"esp_i2s_off"), e.g. because
+ *           BCLK_OUT1 and LRCLK_OUT1 are shorted. The ADAU1452 then runs
+ *           SDATA_OUT1 as a slave (0xF214 = 0x2400) so the two pins are
+ *           inputs, and the firmware does not open the ESP32 I2S sink.
+ * @date     2026-12-20
+ */
+[[nodiscard]] bool espI2sDisabled();
+
+/** @brief setEspI2sDisabled — store the flag above; takes effect at the next ADAU boot. */
+[[nodiscard]] bool setEspI2sDisabled(bool off);
+
+/** @brief applyBoardQuirks — hand the per-board ADAU1452 overrides to the driver. */
+void applyBoardQuirks();
+
+/** Save a boot milestone in NVS "diag"/"bootstep" (read after a rollback). */
+void bootStep(const char* what);
+
+/** @brief si4684FmTest — HOST_LOAD boot of the FM image, part info, back in reset. */
+[[nodiscard]] std::string si4684FmTest();
+
+/** @brief eepromWrite — write and verify the v5 self boot image in U14. */
+[[nodiscard]] std::string eepromWrite();
+
+/** @brief eepromProbe — read-only check of U14 through the writer program. */
+[[nodiscard]] std::string eepromProbe();
 
 } // namespace board_v2

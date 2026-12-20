@@ -9,8 +9,11 @@ idf_component_register(
         "hardware_bootstrap.cpp"
         "esp32_i2s_sink.cpp"
         "power_monitor.cpp"
+        "safe_mode.cpp"
         "sigma_bridge.cpp"
         "dsp_features.cpp"
+        "diag_api.cpp"
+        "recovery.cpp"
         "${V1_MAIN}/web_radio_stream.cpp"
         "${V1_MAIN}/web_radio_fetch.cpp"
         "${V1_MAIN}/audio_routing.cpp"
@@ -22,5 +25,5 @@ idf_component_register(
         "${V1_MAIN}/dab_slideshow.cpp"
     INCLUDE_DIRS "." "${V1_MAIN}"
     REQUIRES core net secure_store adau1452 si4684 tuner audio bt1035 bluetooth station integration ota eeprom24aa webradio esp_driver_gpio esp_driver_i2c esp_driver_i2s esp_driver_spi esp_driver_pcnt
-    PRIV_REQUIRES esp_timer esp_netif nvs_flash esp_http_client mbedtls app_update lwip mdns esp_partition spi_flash bt esp_app_format
+    PRIV_REQUIRES esp_wifi esp_http_server esp_event esp_timer esp_netif nvs_flash esp_http_client mbedtls app_update lwip mdns esp_partition spi_flash bt esp_app_format joltwallet__littlefs
 )

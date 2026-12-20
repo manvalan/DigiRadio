@@ -79,6 +79,8 @@ namespace net {
 namespace {
 
 SystemDiagnosticsProvider gSystemDiagnostics = nullptr;
+SystemDiagnosticsProvider gFullDiagnostics = nullptr;
+SafeRestartRequest gSafeRestart = nullptr;
 const DspStoreApi* gDspStore = nullptr;
 const DspFeaturesApi* gDspFeatures = nullptr;
 const AlarmApi* gAlarmApi = nullptr;
@@ -274,6 +276,50 @@ template <std::size_t N>
 [[nodiscard]] bool readRequestBody(httpd_req_t* req, std::array<char, N>& body)
 {
     return readRequestBodyImpl(req, body);
+}
+
+/**
+ * @brief    diagGetHandler — serve GET /api/diag as JSON.
+ *
+ * @dname    diagGetHandler
+ * @param    req  HTTP request handle from esp_http_server.
+ * @return   ESP_OK on success, or an esp_err_t error code.
+ * @pubstate calls the board's full diagnostics provider.
+ *
+ * @author   Michele Bigi
+ * @date     2026-12-20
+ */
+esp_err_t diagGetHandler(httpd_req_t* req)
+{
+    if (gFullDiagnostics == nullptr) {
+        httpd_resp_set_status(req, "503 Service Unavailable");
+        return httpd_resp_sendstr(req, "{\"error\":\"no diagnostics on this board\"}");
+    }
+    const std::string body = gFullDiagnostics();
+    httpd_resp_set_type(req, "application/json");
+    httpd_resp_set_hdr(req, "Cache-Control", "no-store");
+    return httpd_resp_send(req, body.data(), static_cast<ssize_t>(body.size()));
+}
+
+/**
+ * @brief    safeRestartPostHandler — POST /api/system/safe: boot the safe image.
+ *
+ * Boards that keep a known-good image in the other OTA slot register a
+ * request function; it selects that slot and restarts shortly after this
+ * reply. Without one, or without a safe image, the route answers 409/503.
+ */
+esp_err_t safeRestartPostHandler(httpd_req_t* req)
+{
+    httpd_resp_set_type(req, "application/json");
+    if (gSafeRestart == nullptr) {
+        httpd_resp_set_status(req, "503 Service Unavailable");
+        return httpd_resp_sendstr(req, "{\"error\":\"not supported on this board\"}");
+    }
+    if (!gSafeRestart()) {
+        httpd_resp_set_status(req, "409 Conflict");
+        return httpd_resp_sendstr(req, "{\"error\":\"no safe image in the other slot\"}");
+    }
+    return httpd_resp_sendstr(req, "{\"status\":\"restarting into the safe image\"}");
 }
 
 /**
@@ -2964,6 +3010,22 @@ std::expected<void, NetError> SetupWebServer::start(
     };
     httpd_register_uri_handler(server_, &healthUri);
 
+    const httpd_uri_t diagUri = {
+        .uri = "/api/diag",
+        .method = HTTP_GET,
+        .handler = diagGetHandler,
+        .user_ctx = routeCtx,
+    };
+    httpd_register_uri_handler(server_, &diagUri);
+
+    const httpd_uri_t safeUri = {
+        .uri = "/api/system/safe",
+        .method = HTTP_POST,
+        .handler = safeRestartPostHandler,
+        .user_ctx = routeCtx,
+    };
+    httpd_register_uri_handler(server_, &safeUri);
+
     const httpd_uri_t indexUri = {
         .uri = "/",
         .method = HTTP_GET,
@@ -3431,6 +3493,16 @@ void setDspStoreApi(const DspStoreApi* api) noexcept
 void setSystemDiagnosticsProvider(SystemDiagnosticsProvider provider) noexcept
 {
     gSystemDiagnostics = provider;
+}
+
+void setFullDiagnosticsProvider(SystemDiagnosticsProvider provider) noexcept
+{
+    gFullDiagnostics = provider;
+}
+
+void setSafeRestartRequest(SafeRestartRequest request) noexcept
+{
+    gSafeRestart = request;
 }
 
 void setDspFeaturesApi(const DspFeaturesApi* api) noexcept

@@ -34,6 +34,8 @@ const char* otaErrorToken(OtaError error) noexcept
         return "set_boot_failed";
     case OtaError::ConfirmFailed:
         return "confirm_failed";
+    case OtaError::ProtectedSlot:
+        return "protected_slot";
     }
     return "unknown";
 }

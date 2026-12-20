@@ -1,5 +1,21 @@
 menu "DigiRadio v2"
 
+config DIGIRADIO_SAFE_MODE
+    bool "Safe bring-up image: Wi-Fi and OTA only, analog side kept off"
+    default n
+    help
+        For a new board. ENABLE_ANALOG stays low, the SPI and audio pins are
+        never driven, the BQ25896 charge current is limited, and the image
+        only serves a setup access point, a Wi-Fi form and POST
+        /api/system/ota. It never halts on a missing chip.
+
+config DIGIRADIO_I2C_SDA_GPIO
+    int "I2C SDA GPIO"
+    default 51
+    help
+        51 on a board built as drawn. 52 on the first v2 board, where pad 61
+        does not reach I2C_SDA and a wire joins U3 pin 1 (GPIO52) to R8.
+
 config DIGIRADIO_DUMP_DSP_EEPROM
     bool "Print the DSP self boot EEPROM to the console at boot"
     default n
@@ -14,6 +30,18 @@ config DIGIRADIO_DUMP_DSP_EEPROM_BYTES
     depends on DIGIRADIO_DUMP_DSP_EEPROM
     range 32 131072
     default 65536
+
+config DIGIRADIO_BATTERY_FITTED
+    bool "A battery is connected to J3"
+    default n
+    help
+        Off: the BQ25896 charger is kept disabled (REG03 CHG_CONFIG = 0).
+        With CE tied to GND and TS at mid REGN, the charger otherwise keeps
+        charging the empty BAT node with no cell, cycles between charge and
+        termination, and VSYS (the TPS63031 input) moves with it; Wi-Fi
+        bursts plus flash writes then reset the ESP32 (power glitch,
+        reason 14). Turn this on only with a cell fitted, or it never
+        charges.
 
 config DIGIRADIO_CHARGE_CURRENT_MA
     int "Battery charge current (mA)"

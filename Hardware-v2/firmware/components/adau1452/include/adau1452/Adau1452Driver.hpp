@@ -190,6 +190,22 @@ public:
     [[nodiscard]] std::expected<void, Adau1452Error> download(
         const core::DspProgram& program);
 
+    /**
+     * @brief    setRegisterOverride — replace one 16-bit control register
+     *           write of every program this driver downloads, and write the
+     *           value right after a self boot too. Board workarounds use it,
+     *           such as SERIAL_BYTE_5_0 (0xF214) = slave on boards whose
+     *           BCLK_OUT1/LRCLK_OUT1 pins are shorted. address 0 clears it.
+     *
+     * @author   Michele Bigi
+     * @date     2026-12-20
+     */
+    void setRegisterOverride(std::uint16_t address, std::uint16_t value) noexcept
+    {
+        overrideAddress_ = address;
+        overrideValue_ = value;
+    }
+
     [[nodiscard]] bool isBooted() const noexcept { return booted_; }
     [[nodiscard]] bool selfBooted() const noexcept { return selfBooted_; }
 
@@ -408,6 +424,8 @@ private:
     bool booted_;
     bool selfBooted_;
     bool foreign_;
+    std::uint16_t overrideAddress_ = 0U;
+    std::uint16_t overrideValue_ = 0U;
 };
 
 } // namespace adau1452

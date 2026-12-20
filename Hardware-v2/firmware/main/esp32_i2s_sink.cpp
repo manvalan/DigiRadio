@@ -74,6 +74,9 @@ bool open()
         },
     };
 
+    // Slave mode wants MCLK = 8 x BCLK (24.576 MHz); the S31 default source
+    // (XTAL, 40 MHz) is not twice that and the init fails. APLL is.
+    stdCfg.clk_cfg.clk_src = I2S_CLK_SRC_APLL;
     if (i2s_channel_init_std_mode(gTxHandle, &stdCfg) != ESP_OK
         || i2s_channel_enable(gTxHandle) != ESP_OK) {
         ESP_LOGE(kTag, "I2S TX channel init/enable failed");

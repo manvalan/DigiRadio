@@ -157,6 +157,56 @@ void putLe32(std::uint8_t* p, std::uint32_t value) noexcept
     return static_cast<std::uint32_t>(chipFreq) * 10U;
 }
 
+// Bring-up: AN649 does not spell out its CRC32 flavour. Try the common ones
+// on the first FLASH_WRITE_BLOCK_PACKET_VERIFY and keep the one accepted.
+struct NvCrcFlavour {
+    const char* name;
+    bool reflected;
+    std::uint32_t init;
+    std::uint32_t xorOut;
+    bool swapped;
+};
+constexpr NvCrcFlavour kNvCrcFlavours[] = {
+    {"crc32 (zlib)", true, 0xFFFFFFFFU, 0xFFFFFFFFU, false},
+    {"crc32 byte-swapped", true, 0xFFFFFFFFU, 0xFFFFFFFFU, true},
+    {"crc32/bzip2", false, 0xFFFFFFFFU, 0xFFFFFFFFU, false},
+    {"crc32/mpeg2", false, 0xFFFFFFFFU, 0x00000000U, false},
+    {"crc32/jamcrc", true, 0xFFFFFFFFU, 0x00000000U, false},
+    {"crc32/posix-init0", false, 0x00000000U, 0xFFFFFFFFU, false},
+    {"crc32/bzip2 byte-swapped", false, 0xFFFFFFFFU, 0xFFFFFFFFU, true},
+    {"crc32/mpeg2 byte-swapped", false, 0xFFFFFFFFU, 0x00000000U, true},
+};
+int gNvCrcFlavour = -1;
+
+std::uint32_t nvCrcUpdate(const NvCrcFlavour& f, std::uint32_t reg,
+                          std::span<const std::byte> data)
+{
+    for (const std::byte b : data) {
+        const auto v = std::to_integer<std::uint32_t>(b);
+        if (f.reflected) {
+            reg ^= v;
+            for (int bit = 0; bit < 8; ++bit) {
+                reg = (reg >> 1U) ^ (0xEDB88320U & (0U - (reg & 1U)));
+            }
+        } else {
+            reg ^= v << 24U;
+            for (int bit = 0; bit < 8; ++bit) {
+                reg = (reg & 0x80000000U) ? ((reg << 1U) ^ 0x04C11DB7U) : (reg << 1U);
+            }
+        }
+    }
+    return reg;
+}
+
+std::uint32_t nvCrcFinish(const NvCrcFlavour& f, std::uint32_t reg)
+{
+    reg ^= f.xorOut;
+    if (f.swapped) {
+        reg = __builtin_bswap32(reg);
+    }
+    return reg;
+}
+
 } // namespace
 
 Si4684Driver::Si4684Driver(Si4684Pins pins,
@@ -211,8 +261,14 @@ std::expected<void, Si4684Error> Si4684Driver::waitCts()
     std::array<std::uint8_t, 5> pollTx = {};
     std::array<std::uint8_t, 5> pollRx = {};
 
-    for (int attempt = 0; attempt < kCtsRetries; ++attempt) {
-        vTaskDelay(pdMS_TO_TICKS(kCtsPollMs));
+    // Time based: pdMS_TO_TICKS(2) is 0 ticks at 100 Hz, which made the old
+    // 5000-poll loop give up after ~0.2 s instead of the intended ~10 s.
+    const TickType_t start = xTaskGetTickCount();
+    const TickType_t limit = pdMS_TO_TICKS(kCtsRetries * kCtsPollMs);
+    for (int attempt = 0; xTaskGetTickCount() - start <= limit; ++attempt) {
+        if (attempt > 0) {
+            vTaskDelay(1);
+        }
         spi_transaction_t txn = {};
         txn.length = pollTx.size() * 8U;
         txn.tx_buffer = pollTx.data();
@@ -222,9 +278,20 @@ std::expected<void, Si4684Error> Si4684Driver::waitCts()
             return std::unexpected(Si4684Error::SpiInitFailed);
         }
         if ((pollRx[1] & 0x80U) != 0U) {
+            const unsigned tookMs = static_cast<unsigned>(
+                (xTaskGetTickCount() - start) * portTICK_PERIOD_MS);
+            if (tookMs > 100U) {
+                ESP_LOGI(kTag, "CTS after %u ms", tookMs);
+            }
+            if ((pollRx[1] & 0x40U) != 0U) {
+                ESP_LOGW(kTag, "CTS with ERR_CMD: status %02x %02x %02x %02x",
+                         pollRx[1], pollRx[2], pollRx[3], pollRx[4]);
+            }
             return {};
         }
     }
+    ESP_LOGW(kTag, "CTS timeout: last status %02x %02x %02x %02x",
+             pollRx[1], pollRx[2], pollRx[3], pollRx[4]);
     return std::unexpected(Si4684Error::CtsTimeout);
 }
 
@@ -748,6 +815,21 @@ std::expected<void, Si4684Error> Si4684Driver::powerUpAndPatch(
 
     vTaskDelay(pdMS_TO_TICKS(20));
 
+    // Bring-up trace: the bootloader answers GET_PART_INFO before any patch
+    // (AN649: CHIPREV=RESP4, ROMID=RESP5, PART=RESP8-9).
+    if (auto pi = writeCommand(Command::GetPartInfo, nullptr, 0U); pi) {
+        std::array<std::uint8_t, 12> raw = {};
+        if (readRaw(raw)) {
+            ESP_LOGI(kTag,
+                     "bootloader: status %02x %02x %02x %02x chiprev %u romid %u "
+                     "part Si%u",
+                     raw[1], raw[2], raw[3], raw[4], raw[5], raw[6],
+                     static_cast<unsigned>(raw[9] | (raw[10] << 8)));
+        }
+    } else {
+        ESP_LOGW(kTag, "GET_PART_INFO after POWER_UP failed");
+    }
+
     if (auto li = writeCommand(Command::LoadInit, nullptr, 0U); !li) {
         return std::unexpected(Si4684Error::PatchLoadFailed);
     }
@@ -795,25 +877,27 @@ std::expected<bool, Si4684Error> Si4684Driver::flashImageMatches(
     const core::IFirmwareBlobReader& image, std::uint32_t offset)
 {
     std::array<std::byte, 1024> buffer = {};
-    std::uint32_t crc = 0U;
+    const NvCrcFlavour& fl = kNvCrcFlavours[gNvCrcFlavour < 0 ? 0 : gNvCrcFlavour];
+    std::uint32_t crc = fl.init;
     for (std::size_t at = 0U; at < image.size();) {
         const std::size_t got = image.read(at, buffer);
         if (got == 0U) {
             return std::unexpected(Si4684Error::ImageLoadFailed);
         }
-        crc = core::blobCrc32(std::span<const std::byte>(buffer).first(got),
-                              crc);
+        crc = nvCrcUpdate(fl, crc, std::span<const std::byte>(buffer).first(got));
         at += got;
     }
     // AN649 Command 0x05 0x02 FLASH_CHECK_CRC32.
     std::array<std::uint8_t, 16> cmd = {kCmdFlashLoad, 0x02U};
-    putLe32(&cmd[4], crc);
+    putLe32(&cmd[4], nvCrcFinish(fl, crc));
     putLe32(&cmd[8], offset);
     putLe32(&cmd[12], static_cast<std::uint32_t>(image.size()));
     const auto ok = flashCommandOk(cmd);
     if (!ok) {
         return ok;
     }
+    ESP_LOGI(kTag, "FLASH_CHECK_CRC32 @0x%06lx: %s",
+             static_cast<unsigned long>(offset), *ok ? "match" : "differs");
     // A mismatch latches ERR_CMD until the next LOAD_INIT.
     if (auto li = writeCommand(Command::LoadInit, nullptr, 0U); !li) {
         return std::unexpected(li.error());
@@ -830,9 +914,14 @@ std::expected<void, Si4684Error> Si4684Driver::flashWriteImage(
         putLe32(&erase[4], offset + at);
         const auto ok = flashCommandOk(erase);
         if (!ok || !*ok) {
+            ESP_LOGW(kTag, "FLASH_ERASE_SECTOR 0x%06lx refused (%s)",
+                     static_cast<unsigned long>(offset + at),
+                     ok ? "ERR_CMD" : "no CTS");
             return std::unexpected(Si4684Error::ImageLoadFailed);
         }
     }
+    ESP_LOGI(kTag, "erased 0x%06lx..0x%06lx", static_cast<unsigned long>(offset),
+             static_cast<unsigned long>(offset + image.size()));
 
     auto* tx = static_cast<std::uint8_t*>(heap_caps_malloc(
         kNvWriteHeader + kNvWriteChunk, MALLOC_CAP_DMA | MALLOC_CAP_8BIT));
@@ -849,16 +938,48 @@ std::expected<void, Si4684Error> Si4684Driver::flashWriteImage(
             failed = true;
             break;
         }
-        // AN649 Command 0x05 0xF1 FLASH_WRITE_BLOCK_READBACK_VERIFY.
+        // AN649 Command 0x05 0xF2 FLASH_WRITE_BLOCK_PACKET_VERIFY.
         tx[0] = kCmdFlashLoad;
-        tx[1] = 0xF1U;
+        // 0xF2 FLASH_WRITE_BLOCK_PACKET_VERIFY: the chip checks the CRC of
+        // the data it received; the readback is checked afterwards with
+        // FLASH_CHECK_CRC32 over the whole image.
+        tx[1] = 0xF2U;
         tx[2] = 0x0CU;
         tx[3] = 0xEDU;
-        putLe32(tx + 4, core::blobCrc32(data.first(got), 0U));
         putLe32(tx + 8, offset + static_cast<std::uint32_t>(at));
         putLe32(tx + 12, static_cast<std::uint32_t>(got));
-        const auto ok = flashCommandOk({tx, kNvWriteHeader + got});
+        std::expected<bool, Si4684Error> ok = false;
+        const int first = gNvCrcFlavour < 0 ? 0 : gNvCrcFlavour;
+        const int last = gNvCrcFlavour < 0
+                             ? static_cast<int>(std::size(kNvCrcFlavours)) - 1
+                             : gNvCrcFlavour;
+        for (int v = first; v <= last; ++v) {
+            const NvCrcFlavour& fl = kNvCrcFlavours[v];
+            const std::uint32_t c =
+                nvCrcFinish(fl, nvCrcUpdate(fl, fl.init, data.first(got)));
+            putLe32(tx + 4, c);
+            ok = flashCommandOk({tx, kNvWriteHeader + got});
+            if (gNvCrcFlavour < 0) {
+                ESP_LOGI(kTag, "CRC flavour %s (%08lx): %s", fl.name,
+                         static_cast<unsigned long>(c),
+                         !ok ? "no CTS" : (*ok ? "ACCEPTED" : "refused"));
+            }
+            if (ok && *ok) {
+                gNvCrcFlavour = v;
+                break;
+            }
+            if (!ok) {
+                break;
+            }
+            // Clear the latched ERR_CMD before the next try.
+            (void)writeCommand(Command::LoadInit, nullptr, 0U);
+        }
         failed = !ok || !*ok;
+        if (failed) {
+            ESP_LOGW(kTag, "FLASH_WRITE_BLOCK 0x%06lx (%u B) refused (%s)",
+                     static_cast<unsigned long>(offset + at),
+                     static_cast<unsigned>(got), ok ? "ERR_CMD" : "no CTS");
+        }
         at += got;
     }
     heap_caps_free(tx);
@@ -875,6 +996,17 @@ std::expected<bool, Si4684Error> Si4684Driver::syncNvFlash(
     booted_ = false;
     if (auto ready = powerUpAndPatch(xtalIbias, xtalCtun, xtalFreqHz); !ready) {
         return std::unexpected(ready.error());
+    }
+    {
+        // AN649 0x05 0x11 FLASH_GET_PROPERTY 0x0202 ERASE_SECTOR_CMD (want 0x20).
+        const std::array<std::uint8_t, 4> gp = {kCmdFlashLoad, 0x11U, 0x02U, 0x02U};
+        if (sendCommand(gp)) {
+            std::array<std::uint8_t, 8> r = {};
+            if (readRaw(r)) {
+                ESP_LOGI(kTag, "FLASH_GET_PROPERTY 0x0202: status %02x, value %02x%02x",
+                         r[1], r[6], r[5]);
+            }
+        }
     }
     const auto dabOk = flashImageMatches(dabImage_, layout.dabOffset);
     if (!dabOk) {
@@ -895,6 +1027,14 @@ std::expected<bool, Si4684Error> Si4684Driver::syncNvFlash(
     if (auto done = flashWriteImage(fmImage_, layout.fmOffset); !done) {
         return std::unexpected(done.error());
     }
+    const auto dabAfter = flashImageMatches(dabImage_, layout.dabOffset);
+    const auto fmAfter = flashImageMatches(fmImage_, layout.fmOffset);
+    if (!dabAfter || !fmAfter || !*dabAfter || !*fmAfter) {
+        ESP_LOGW(kTag, "NVSPI readback CRC after write: dab=%d fm=%d",
+                 dabAfter && *dabAfter, fmAfter && *fmAfter);
+        return std::unexpected(Si4684Error::ImageLoadFailed);
+    }
+    ESP_LOGI(kTag, "NVSPI images written and verified");
     return true;
 }
 
@@ -938,6 +1078,13 @@ std::expected<void, Si4684Error> Si4684Driver::boot(
         }
     }
 
+    {
+        std::array<std::uint8_t, 6> st = {};
+        if (readRaw(st)) {
+            ESP_LOGI(kTag, "before BOOT: status %02x %02x %02x %02x", st[1], st[2],
+                     st[3], st[4]);
+        }
+    }
     if (auto bootCmd = writeCommand(Command::BootCmd, nullptr, 0U); !bootCmd) {
         return std::unexpected(Si4684Error::BootFailed);
     }

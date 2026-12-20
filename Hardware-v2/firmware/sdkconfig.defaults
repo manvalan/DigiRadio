@@ -35,3 +35,6 @@ CONFIG_SI4684_EMBEDDED_IMAGES=y
 
 # BLE provisioning runs without proof of possession, like the open SoftAP.
 CONFIG_ESP_PROTOCOMM_SUPPORT_SECURITY_VERSION_0=y
+
+# Lower Wi-Fi TX peaks on the battery-less boards (supply glitches)
+CONFIG_ESP_PHY_MAX_WIFI_TX_POWER=17

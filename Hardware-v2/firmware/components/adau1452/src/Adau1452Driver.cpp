@@ -389,7 +389,17 @@ std::expected<void, Adau1452Error> Adau1452Driver::download(
 {
     booted_ = false;
     for (const core::RegisterWrite& write : program.writes()) {
-        if (auto sent = writeBlock(write.address(), write.data()); !sent) {
+        std::span<const std::uint8_t> data = write.data();
+        const std::array<std::uint8_t, 2> patched = {
+            static_cast<std::uint8_t>(overrideValue_ >> 8),
+            static_cast<std::uint8_t>(overrideValue_)};
+        if (overrideAddress_ != 0U && write.address() == overrideAddress_
+            && data.size() == patched.size()) {
+            ESP_LOGW(kTag, "register 0x%04X: 0x%02X%02X -> 0x%04X (board override)",
+                     overrideAddress_, data[0], data[1], overrideValue_);
+            data = patched;
+        }
+        if (auto sent = writeBlock(write.address(), data); !sent) {
             return std::unexpected(Adau1452Error::DownloadFailed);
         }
         // Waits of Table 27, which the export has as separate delay steps.
@@ -420,6 +430,11 @@ std::expected<void, Adau1452Error> Adau1452Driver::boot(bool skipSelfBoot)
             return std::unexpected(selfBoot.error());
         }
         if (*selfBoot) {
+            if (overrideAddress_ != 0U) {
+                (void)writeRegister(overrideAddress_, overrideValue_);
+                ESP_LOGW(kTag, "register 0x%04X = 0x%04X after self boot (board override)",
+                         overrideAddress_, overrideValue_);
+            }
             booted_ = true;
             selfBooted_ = true;
             ESP_LOGI(kTag, "running from the self boot EEPROM");

@@ -128,6 +128,11 @@ bool initBuses()
     return true;
 }
 
+bool initControlI2c()
+{
+    return initI2c();
+}
+
 i2c_master_bus_handle_t i2cBus() noexcept
 {
     return gI2c;

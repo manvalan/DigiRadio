@@ -49,6 +49,20 @@ public:
     [[nodiscard]] static std::expected<void, OtaError> confirmBoot();
 
     /**
+     * @brief    TargetGuard — returns true when a slot must not be written.
+     *
+     * Set by a board that keeps its known-good (safe) image in one OTA
+     * slot: an update that would overwrite it is refused, so a later build
+     * can always be undone by booting that image again.
+     */
+    using TargetGuard = bool (*)(const void* partition);
+
+    /**
+     * @brief    setTargetGuard — install (or clear with nullptr) the guard.
+     */
+    static void setTargetGuard(TargetGuard guard) noexcept;
+
+    /**
      * @brief    beginStream — open esp_ota session on the inactive slot.
      *
      * @dname    beginStream
