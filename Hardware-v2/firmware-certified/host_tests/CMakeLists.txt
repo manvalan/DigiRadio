@@ -942,7 +942,9 @@ add_library(svc_stations
   ../components/services/src/station.cpp
   ../components/services/src/station_list.cpp
   ../components/services/src/station_blob_codec.cpp
-  ../components/services/src/station_store.cpp)
+  ../components/services/src/station_store.cpp
+  ../components/services/src/little_endian.cpp
+  ../components/services/src/tune_target_codec.cpp)
 target_include_directories(svc_stations PUBLIC ../components/services/include)
 target_link_libraries(svc_stations PUBLIC ble_maint)
 
@@ -971,7 +973,7 @@ add_library(svc_playback
   ../components/services/src/playback_codec.cpp
   ../components/services/src/playback_memory.cpp)
 target_include_directories(svc_playback PUBLIC ../components/services/include)
-target_link_libraries(svc_playback PUBLIC ble_maint)
+target_link_libraries(svc_playback PUBLIC svc_stations ble_maint)
 
 add_executable(playback_state_tests services/playback_state_tests.cpp)
 target_link_libraries(playback_state_tests PRIVATE svc_playback

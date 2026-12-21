@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9324-72BB-7CFA-4DAD
+// uses-cert: stamp-file GOLD 8E13-9012-7357-0DED
 /// @file
 /// Tests of the delayed saving of the playback state.
 
@@ -41,10 +41,10 @@ public:
     int failuresLeft = 0;
 };
 
-// uses-cert: stamp GOLD 64E0-9EDD-CAE5-2FEE
+// uses-cert: stamp GOLD DD4D-17FF-B9E2-94A1
 svc::PlaybackState stateAt(int volumeDb)
 {
-    return *svc::PlaybackState::create(svc_test::kStationIndex, volumeDb,
+    return *svc::PlaybackState::create(svc_test::kStationKhz, volumeDb,
                                        svc::AudioSource::Dab);
 }
 

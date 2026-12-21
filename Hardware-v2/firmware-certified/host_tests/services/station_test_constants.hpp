@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E7FC-6234-04FE-DA59
+// uses-cert: stamp-file GOLD 3A65-1DCE-DE3D-7F25
 /// @file
 /// Values used by the tests of the stations and of the station list.
 #pragma once
@@ -53,5 +53,11 @@ inline constexpr std::uint8_t kCountAboveList = 21;
 /// Values no flag, band or name length of a stored record can have.
 inline constexpr std::uint8_t kUnknownFlag = 2;
 inline constexpr std::uint8_t kNameLengthTooLong = 33;
+
+/// The text that confirms the reset of the station list, and two that do
+/// not.
+inline constexpr char kConfirmation[] = "erase-stations";
+inline constexpr char kShortConfirmation[] = "erase-station";
+inline constexpr char kLongConfirmation[] = "erase-stations ";
 
 }  // namespace station_test

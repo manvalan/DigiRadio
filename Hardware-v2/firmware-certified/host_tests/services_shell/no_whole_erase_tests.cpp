@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2B17-33A1-1A7B-1921
+// uses-cert: stamp-file GOLD 57B0-8AFD-044F-581A
 /// @file
 /// The firmware sources never wipe a whole NVS namespace or partition, so
 /// no path (BLE reset, recovery, credential removal) can wipe dr_svc.
@@ -36,12 +36,11 @@ std::string textOf(const std::filesystem::path& path)
             std::istreambuf_iterator<char>()};
 }
 
-/// The sources under the components folder that name a whole-erase call.
-// uses-cert: stamp GOLD 983E-EC02-FA9D-2523
-std::vector<std::string> sourcesNamingAWholeErase()
+/// Adds to found the sources under root that name a whole-erase call.
+// uses-cert: stamp GOLD 8AF8-C550-DB61-3337
+void collectWholeErases(const std::filesystem::path& root,
+                        std::vector<std::string>& found)
 {
-    std::vector<std::string> found;
-    const std::filesystem::path root(DIGIRADIO_COMPONENTS_DIR);
     for (const auto& entry :
          std::filesystem::recursive_directory_iterator(root)) {
         if (!entry.is_regular_file() || !isSource(entry.path())) {
@@ -54,6 +53,16 @@ std::vector<std::string> sourcesNamingAWholeErase()
             }
         }
     }
+}
+
+/// The sources of the components and of main that name a whole erase.
+// uses-cert: stamp GOLD FCF3-B5E8-91C6-002B
+std::vector<std::string> sourcesNamingAWholeErase()
+{
+    std::vector<std::string> found;
+    const std::filesystem::path components(DIGIRADIO_COMPONENTS_DIR);
+    collectWholeErases(components, found);
+    collectWholeErases(components.parent_path() / "main", found);
     return found;
 }
 
