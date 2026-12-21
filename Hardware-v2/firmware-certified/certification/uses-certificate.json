@@ -22,13 +22,13 @@
   "level": "gold",
   "summary": {
     "module": {
-      "gold": 906
+      "gold": 908
     },
     "class": {
-      "gold": 905
+      "gold": 907
     },
     "function": {
-      "gold": 3909
+      "gold": 3916
     }
   },
   "failures": {},
@@ -23374,8 +23374,8 @@
       "path": "components/boot_shell/include/boot_shell/nvs_namespaces.hpp",
       "language": "cpp",
       "lines": [
-        1,
-        39
+        2,
+        41
       ],
       "sha256": "87e449c4f3e05866341843432719ee85406287d10aa852adba62d71caf1cfb51",
       "metrics": {
@@ -23398,8 +23398,8 @@
           "path": "components/boot_shell/include/boot_shell/nvs_namespaces.hpp",
           "language": "cpp",
           "lines": [
-            26,
-            31
+            28,
+            33
           ],
           "sha256": "daf92e4fe5b5b3c25db9c23f60ae23605bc5a78760ae6d245040e37ab57c1e65",
           "metrics": {
@@ -52446,11 +52446,11 @@
       "language": "cpp",
       "lines": [
         2,
-        132
+        121
       ],
-      "sha256": "373143ac04e02558c0ad106732c5bf6838bd00a84a7eab57c70f879d436ed1c6",
+      "sha256": "cb7003547a85046cab84a95583dc27288a6fdbe8444e22b4958d801f57348a55",
       "metrics": {
-        "length_lines": 127,
+        "length_lines": 116,
         "max_line_width": 77,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -52461,7 +52461,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "02A8-9C27-70E9-EB0D",
+      "stamp": "E4FB-4F74-A13B-DC1C",
       "children": [
         {
           "kind": "function",
@@ -52540,23 +52540,23 @@
           "language": "cpp",
           "lines": [
             54,
-            130
+            119
           ],
-          "sha256": "1f91a8113e695819e9e4595e478b959f8172881e077fc3be92cd9c93cda7d63b",
+          "sha256": "61ada70520c4263964cb82ab9bd967af87921aaf0783ca6e503edf54c7f42e33",
           "metrics": {
-            "field_count": 6,
-            "method_count": 12,
-            "length_lines": 76,
+            "field_count": 3,
+            "method_count": 11,
+            "length_lines": 65,
             "has_docstring": true,
             "is_public": true,
             "undocumented_public_members": 0,
-            "weighted_complexity": 21
+            "weighted_complexity": 18
           },
           "violations": [],
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "CE36-79F1-2F16-BBFD",
+          "stamp": "6AD4-C945-AE5F-53BD",
           "children": [
             {
               "kind": "function",
@@ -52916,6 +52916,58 @@
               "children": []
             }
           ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/platform_core/include/platform/gate_record.hpp",
+      "path": "components/platform_core/include/platform/gate_record.hpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        61
+      ],
+      "sha256": "9a1311113d57439baa519f49dc96f25f6241d547ac23f2f2d98aeb10dd18ade9",
+      "metrics": {
+        "length_lines": 61,
+        "max_line_width": 76,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "0105-60C5-68BE-9DBD",
+      "children": [
+        {
+          "kind": "class",
+          "name": "platform::GateRecord",
+          "path": "components/platform_core/include/platform/gate_record.hpp",
+          "language": "cpp",
+          "lines": [
+            22,
+            59
+          ],
+          "sha256": "537047d1413a079013948ac86d95ad2752b353ecb068bb7c20244d78114901cc",
+          "metrics": {
+            "field_count": 4,
+            "method_count": 8,
+            "length_lines": 38,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 11
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "9DA1-0C49-928E-C49E",
+          "children": []
         }
       ]
     },
@@ -53805,11 +53857,11 @@
       "language": "cpp",
       "lines": [
         2,
-        120
+        113
       ],
-      "sha256": "46545503abe0a57981bf14ebc4bcd93db0621b67b9e422b4d358f1a774c46c90",
+      "sha256": "609962f9cd5a6c6999e927e0acc446281969a7650c83f47f2c354b2b320e77d3",
       "metrics": {
-        "length_lines": 107,
+        "length_lines": 101,
         "max_line_width": 73,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -53820,7 +53872,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "BA20-F25B-EE0C-E70B",
+      "stamp": "7181-7768-4BF1-14DC",
       "children": [
         {
           "kind": "function",
@@ -53864,17 +53916,17 @@
           "language": "cpp",
           "lines": [
             36,
-            118
+            111
           ],
-          "sha256": "3a926af10072250ebf7c3c63fed4508c0a75642b63233f1546a33c85edbf64d7",
+          "sha256": "242fbd7f173496021fcdc422aa59291677fe71fd4d786989363f15607fe862ec",
           "metrics": {
-            "length_lines": 73
+            "length_lines": 67
           },
           "violations": [],
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "8D37-EDBD-B7E8-EFD3",
+          "stamp": "A3B3-13CE-E8E3-74D4",
           "children": [
             {
               "kind": "function",
@@ -53885,7 +53937,7 @@
                 36,
                 43
               ],
-              "sha256": "c3feee2232efa696e86977dbd68eeea383c53914fc17735805d4a71a0aae809f",
+              "sha256": "dda8f8049c3de6d1467214dfdd4faa3db403e0566e941be4efa33be2b212c776",
               "metrics": {
                 "cyclomatic_complexity": 2,
                 "parameter_count": 0,
@@ -53908,7 +53960,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "927F-B1DB-D345-1DE0",
+              "stamp": "5EA3-3455-A3EB-327B",
               "children": []
             },
             {
@@ -53920,7 +53972,7 @@
                 46,
                 52
               ],
-              "sha256": "3c30517ed86b294ada74a7908ec01205c1b470a1d5cbe5bd428b309acef09232",
+              "sha256": "2114962512c7b42ef0629f8d545cf1f200ca33db7b030b5ac61d488cad15c08f",
               "metrics": {
                 "cyclomatic_complexity": 2,
                 "parameter_count": 0,
@@ -53943,7 +53995,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "58A7-DA38-FABE-42A3",
+              "stamp": "E975-BBA3-CD76-7B3D",
               "children": []
             },
             {
@@ -53955,7 +54007,7 @@
                 55,
                 58
               ],
-              "sha256": "aa7b62fdc7f62857b93623529d9b0524a1b01019da1a844625354f4be73e536b",
+              "sha256": "c8004ce29570f7f8521977ac143be41dec32b9551e11f4d936dba5df23a9dc57",
               "metrics": {
                 "cyclomatic_complexity": 1,
                 "parameter_count": 0,
@@ -53978,7 +54030,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "12DF-3E51-E4EE-DAD4",
+              "stamp": "B2CF-840B-9DFF-BAA1",
               "children": []
             },
             {
@@ -53990,7 +54042,7 @@
                 61,
                 64
               ],
-              "sha256": "4a3cd1a8258c6b63a5671f8492012e77235e96b64e52b0281beaef8046fd722e",
+              "sha256": "6656234a85096ab5ccb61418656c23290bb10e130b380138341280838e1368cd",
               "metrics": {
                 "cyclomatic_complexity": 2,
                 "parameter_count": 1,
@@ -54013,7 +54065,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "B9ED-2C9E-D216-D1FA",
+              "stamp": "5A1A-BC43-3961-8DEE",
               "children": []
             },
             {
@@ -54023,13 +54075,13 @@
               "language": "cpp",
               "lines": [
                 67,
-                79
+                81
               ],
-              "sha256": "55b070f6e9a66cf8238a3760c5f0ff082d8e999c1d9d7c40607729efe7ff1b40",
+              "sha256": "fc0b0b88dc888f6bce5bd8f25bee135475431473ec191eab0fc6018ca192a950",
               "metrics": {
                 "cyclomatic_complexity": 4,
                 "parameter_count": 2,
-                "length_lines": 13,
+                "length_lines": 15,
                 "max_line_width": 71,
                 "generic_name": false,
                 "swallowed_errors": 0,
@@ -54048,7 +54100,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "764B-9783-5C83-17FC",
+              "stamp": "BE11-7DE4-BB25-88F6",
               "children": []
             },
             {
@@ -54057,10 +54109,10 @@
               "path": "components/platform_core/src/analog_gate.cpp",
               "language": "cpp",
               "lines": [
-                82,
-                85
+                84,
+                87
               ],
-              "sha256": "08b53ec97b54598fba17d4e4a8ec27ee1f37861f9cd41835c37fd867426ef0ae",
+              "sha256": "3a1e8e0094975f1d7ee68d240b1777f3504f773a339e3b07559edce0f98be379",
               "metrics": {
                 "cyclomatic_complexity": 1,
                 "parameter_count": 0,
@@ -54083,7 +54135,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "7AD1-DF54-2ECC-1912",
+              "stamp": "025E-C6C4-275F-7337",
               "children": []
             },
             {
@@ -54092,22 +54144,22 @@
               "path": "components/platform_core/src/analog_gate.cpp",
               "language": "cpp",
               "lines": [
-                88,
-                92
+                90,
+                93
               ],
-              "sha256": "782ed43fdb9e63a180ba20a47bfcc79bc1eca809b20d1bf0792a74794c83baa6",
+              "sha256": "61571039648ad09ef07a5e08535d2b209c93197645f48c90cd9a9786332f80fb",
               "metrics": {
-                "cyclomatic_complexity": 2,
+                "cyclomatic_complexity": 1,
                 "parameter_count": 0,
-                "length_lines": 5,
-                "max_line_width": 52,
+                "length_lines": 4,
+                "max_line_width": 38,
                 "generic_name": false,
                 "swallowed_errors": 0,
                 "magic_numbers": 0,
                 "max_nesting": 0,
                 "return_count": 0,
                 "boolean_parameters": 0,
-                "activated_objects": 3,
+                "activated_objects": 2,
                 "global_statements": 0,
                 "mixes_command_and_query": false,
                 "has_docstring": false,
@@ -54118,7 +54170,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "2ADF-2436-50EA-DA69",
+              "stamp": "DF00-4840-229E-223C",
               "children": []
             },
             {
@@ -54127,10 +54179,10 @@
               "path": "components/platform_core/src/analog_gate.cpp",
               "language": "cpp",
               "lines": [
-                95,
-                98
+                96,
+                99
               ],
-              "sha256": "6893fc1753e44244617ae30927fc1bbb46891439277fc052c141ea4a2c9e03ad",
+              "sha256": "5ab4498be6930634e511ccee8254f00be43d4a41a9f53e7057dd5d63e4d69d46",
               "metrics": {
                 "cyclomatic_complexity": 1,
                 "parameter_count": 0,
@@ -54153,7 +54205,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "059B-7277-7DED-49B2",
+              "stamp": "22AB-D312-8625-E0AF",
               "children": []
             },
             {
@@ -54162,22 +54214,22 @@
               "path": "components/platform_core/src/analog_gate.cpp",
               "language": "cpp",
               "lines": [
-                101,
-                104
+                102,
+                105
               ],
-              "sha256": "101d57ce246302de7f3a61aa996d643119200c747e7762a1b1fa5bf93348710e",
+              "sha256": "be56fffe679595381fc0acb142119e6e25686e1b374d28938f897e8023998790",
               "metrics": {
-                "cyclomatic_complexity": 3,
+                "cyclomatic_complexity": 2,
                 "parameter_count": 0,
                 "length_lines": 4,
-                "max_line_width": 64,
+                "max_line_width": 61,
                 "generic_name": false,
                 "swallowed_errors": 0,
                 "magic_numbers": 0,
                 "max_nesting": 0,
                 "return_count": 1,
                 "boolean_parameters": 0,
-                "activated_objects": 3,
+                "activated_objects": 2,
                 "global_statements": 0,
                 "mixes_command_and_query": false,
                 "has_docstring": false,
@@ -54188,42 +54240,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "08CD-7794-0BC5-AE81",
-              "children": []
-            },
-            {
-              "kind": "function",
-              "name": "platform::AnalogGate::notePoweredOn",
-              "path": "components/platform_core/src/analog_gate.cpp",
-              "language": "cpp",
-              "lines": [
-                107,
-                112
-              ],
-              "sha256": "21ddf8fe196c00e45c4b9e66f655a9b9be624f91c17d1b639674623bbedcbddf",
-              "metrics": {
-                "cyclomatic_complexity": 1,
-                "parameter_count": 1,
-                "length_lines": 6,
-                "max_line_width": 64,
-                "generic_name": false,
-                "swallowed_errors": 0,
-                "magic_numbers": 0,
-                "max_nesting": 0,
-                "return_count": 0,
-                "boolean_parameters": 0,
-                "activated_objects": 4,
-                "global_statements": 0,
-                "mixes_command_and_query": false,
-                "has_docstring": false,
-                "is_public": false,
-                "duplicate_count": 0
-              },
-              "violations": [],
-              "score": 100,
-              "level": "gold",
-              "certified": true,
-              "stamp": "E059-E921-9AEE-53F4",
+              "stamp": "B847-2055-FF32-49B2",
               "children": []
             },
             {
@@ -54232,10 +54249,10 @@
               "path": "components/platform_core/src/analog_gate.cpp",
               "language": "cpp",
               "lines": [
-                115,
-                118
+                108,
+                111
               ],
-              "sha256": "5e764e364117d40aafc213efb20d196b0c924a1575aa4484841245301870999f",
+              "sha256": "cc49d845a5625cd7314b29883dfcd347424d87ef805ed7646b958d52bdb212da",
               "metrics": {
                 "cyclomatic_complexity": 1,
                 "parameter_count": 0,
@@ -54258,7 +54275,334 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "64F5-C9E7-FE95-A01B",
+              "stamp": "854A-E408-0F72-7706",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/platform_core/src/gate_record.cpp",
+      "path": "components/platform_core/src/gate_record.cpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        52
+      ],
+      "sha256": "b4a4882ed99348cc1a4df6c62afd40b19e687611132c4077948b2a84740d76e0",
+      "metrics": {
+        "length_lines": 52,
+        "max_line_width": 61,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "DE22-5F00-5782-348F",
+      "children": [
+        {
+          "kind": "class",
+          "name": "platform::GateRecord",
+          "path": "components/platform_core/src/gate_record.cpp",
+          "language": "cpp",
+          "lines": [
+            7,
+            50
+          ],
+          "sha256": "649598f29c551b1e561b42c1bd2c827c7104c20ad888a1a0ae50410de5d9a460",
+          "metrics": {
+            "length_lines": 44
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "2B30-9A7C-1529-8C6A",
+          "children": [
+            {
+              "kind": "function",
+              "name": "platform::GateRecord::withdrawPins",
+              "path": "components/platform_core/src/gate_record.cpp",
+              "language": "cpp",
+              "lines": [
+                7,
+                10
+              ],
+              "sha256": "f005d87aeef1a5a3b895057374d219888601bdfae76f01a3657c916d555c495b",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 4,
+                "max_line_width": 40,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "7147-7A60-AD8F-0020",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "platform::GateRecord::pinsWithdrawn",
+              "path": "components/platform_core/src/gate_record.cpp",
+              "language": "cpp",
+              "lines": [
+                12,
+                15
+              ],
+              "sha256": "4cf51f169e9273e033b44cac14f7b1e4960c6a9280be4b867296c9e8ee50a652",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 4,
+                "max_line_width": 47,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "AD42-6083-3190-DA84",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "platform::GateRecord::notePoweredOn",
+              "path": "components/platform_core/src/gate_record.cpp",
+              "language": "cpp",
+              "lines": [
+                17,
+                24
+              ],
+              "sha256": "f957c29eae0de63b1b6bfb450daf3873b90f118fdc2e14098b79ecccdb0182e4",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 1,
+                "length_lines": 8,
+                "max_line_width": 59,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 4,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "64B0-8F3E-C0C5-2B62",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "platform::GateRecord::lockForOta",
+              "path": "components/platform_core/src/gate_record.cpp",
+              "language": "cpp",
+              "lines": [
+                26,
+                30
+              ],
+              "sha256": "6f1f5b0cd082d44f5cd14f2e8cdc1df0a5c56d0d9f74d3c61ec32387da457c3d",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 1,
+                "length_lines": 5,
+                "max_line_width": 61,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 3,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "CB2D-716C-8C24-D19E",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "platform::GateRecord::unlockAfterOta",
+              "path": "components/platform_core/src/gate_record.cpp",
+              "language": "cpp",
+              "lines": [
+                32,
+                35
+              ],
+              "sha256": "802b72adb17a2d1643a8919bfd62fa1e13e160ac1ee01df84c31f0fd165a27fd",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 4,
+                "max_line_width": 42,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "9C67-4108-CDE3-9820",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "platform::GateRecord::otaLocked",
+              "path": "components/platform_core/src/gate_record.cpp",
+              "language": "cpp",
+              "lines": [
+                37,
+                40
+              ],
+              "sha256": "c15750687e0e0086d8ba9a34b3c4fa225f2728b55e8182260f5733b13c85eef4",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 4,
+                "max_line_width": 43,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "3C92-CE7E-8FD7-9BA9",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "platform::GateRecord::heldOffByOta",
+              "path": "components/platform_core/src/gate_record.cpp",
+              "language": "cpp",
+              "lines": [
+                42,
+                45
+              ],
+              "sha256": "d8def0277de206dc5d9c69efb9be9392503bcaf503a8f6d7248ac2fb2ccfb828",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 0,
+                "length_lines": 4,
+                "max_line_width": 46,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "4526-7CEF-CFD9-BBF0",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "platform::GateRecord::powerCycles",
+              "path": "components/platform_core/src/gate_record.cpp",
+              "language": "cpp",
+              "lines": [
+                47,
+                50
+              ],
+              "sha256": "8697354a534db7186ace24c096aa3f606f970a3bdd8a96ba1f02fc1b0bc7cd82",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 4,
+                "max_line_width": 54,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "CE42-B4C0-943F-0643",
               "children": []
             }
           ]
@@ -183413,5 +183757,5 @@
       ]
     }
   ],
-  "certificate_id": "C3E2-BF3A-EC10-1843"
+  "certificate_id": "AD56-8D4F-C687-87F7"
 }

@@ -1,17 +1,17 @@
-// uses-cert: stamp-file GOLD 02A8-9C27-70E9-EB0D
+// uses-cert: stamp-file GOLD E4FB-4F74-A13B-DC1C
 /// @file
 /// Keeps the ESP32 pins wired to the analog domain floating while it is off.
 #pragma once
 
 #include <algorithm>
 #include <array>
-#include <atomic>
 #include <cstddef>
 #include <cstdint>
 #include <span>
 
 #include "platform/board_constants.hpp"
 #include "platform/explicit_command.hpp"
+#include "platform/gate_record.hpp"
 #include "platform/gpio_pin.hpp"
 #include "platform/platform_error.hpp"
 #include "platform/power_rails.hpp"
@@ -50,7 +50,7 @@ static_assert(!containsPin(kAnalogDomainPins, kPinBootButton));
 /// queries meanwhile. The grant of mayUseAnalogPins is withdrawn before the
 /// first pin floats, but a task already between asking and driving a pin is
 /// not waited for.
-// uses-cert: stamp GOLD CE36-79F1-2F16-BBFD
+// uses-cert: stamp GOLD 6AD4-C945-AE5F-53BD
 class AnalogGate {
 public:
     /// One pin for each entry of kAnalogDomainPins.
@@ -113,20 +113,9 @@ public:
     [[nodiscard]] std::uint32_t powerCycles() const noexcept;
 
 private:
-    /// Bookkeeping of a power-on that succeeded: newCycles is 1 when the
-    /// domain was off before, 0 when it was already on.
-    void notePoweredOn(std::uint32_t newCycles) noexcept;
-
     PowerRails& rails_;
     AnalogPins analogPins_;
-    /// True while an OTA forbids power-on.
-    std::atomic<bool> otaLocked_{false};
-    /// True when an OTA found the domain on, until it is powered again.
-    std::atomic<bool> cutByOta_{false};
-    /// Off-to-on transitions since boot.
-    std::atomic<std::uint32_t> powerCycles_{0};
-    /// True from the floating of the pins until the next power-on command.
-    std::atomic<bool> pinsWithdrawn_{false};
+    GateRecord record_;
 };
 
 }  // namespace platform
