@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5695-B49B-1548-F1CC
+// uses-cert: stamp-file GOLD 8843-35C9-E324-E5E3
 /// @file
 /// Hand over of audio commands from other tasks to the DSP task.
 #pragma once
@@ -19,7 +19,7 @@ namespace dsp {
 
 /// Bounded queue of commands and their answers. Any task submits and waits;
 /// only the DSP task takes and completes. It never touches the chip.
-// uses-cert: stamp GOLD 0A18-1AD5-1E07-A290
+// uses-cert: stamp GOLD BC95-25C5-0E38-B5AA
 class AudioMailbox {
 public:
     /// Name of one submitted command; it is never given twice.
@@ -55,6 +55,11 @@ public:
     /// Answers a command that was taken.
     void complete(Ticket ticket, std::expected<void, DspError> outcome);
 
+    /// For the DSP task when it stops serving: answers every queued and
+    /// taken command with the cause. A later complete() of one of them is
+    /// ignored.
+    void abandonInFlight(DspError cause);
+
 private:
     /// Where the command of a slot stands.
     enum class Stage : std::uint8_t { Free, Queued, Taken, Answered };
@@ -75,6 +80,7 @@ private:
     };
 
     [[nodiscard]] static DspError giveUp(Slot* slot);
+    static void settle(Slot& slot, std::expected<void, DspError> outcome);
     [[nodiscard]] Ticket following() const;
     [[nodiscard]] Slot* find(Ticket ticket);
     [[nodiscard]] Slot* oldest(Stage stage);
