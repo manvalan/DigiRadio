@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4003-07D5-51C2-ABFD
+// uses-cert: stamp-file GOLD F3D5-1D52-5ADC-537C
 /// @file
 /// Tests of HttpServer on the fake HTTP seam: the three routes, the listening
 /// state, and the served-request rule behind isResponding().
@@ -11,6 +11,7 @@
 #include "boot/http_types.hpp"
 #include "boot/ota_endpoint.hpp"
 #include "boot_shell/http_server.hpp"
+#include "boot_shell/shell_constants.hpp"
 #include "boot_shell/idf_ota_sink.hpp"
 #include "fake_boot_parts.hpp"
 #include "board_rigs.hpp"
@@ -86,6 +87,54 @@ TEST_F(HttpServerFixture, MaintenanceRouteAnswersWithTheEndpointStatus)
     ASSERT_TRUE(status.has_value());
     EXPECT_EQ(*status, boot::kHttpStatusConflict);
     EXPECT_EQ(exchange.state.replyBody, routes_.maintenance.body);
+}
+
+/// The request body reaches the maintenance endpoint whole, because the
+/// password travels in it.
+// uses-cert: stamp GOLD 660E-BF9D-7977-A9C0
+TEST_F(HttpServerFixture, MaintenanceRouteDeliversTheRequestBody)
+{
+    startServer();
+    FakeHttpExchange exchange{boot_shell_test::kMaintenanceBody};
+
+    const auto status = http_.deliver(
+        HttpMethod::Post, boot_shell_test::kMaintenancePath, exchange);
+
+    ASSERT_TRUE(status.has_value());
+    EXPECT_EQ(routes_.maintenance.log->lastBody,
+              boot_shell_test::kMaintenanceBody);
+}
+
+/// A body longer than the limit is refused and never reaches the endpoint.
+// uses-cert: stamp GOLD 4DDC-AE30-D4E6-ABA5
+TEST_F(HttpServerFixture, MaintenanceRouteRefusesAnOversizedBody)
+{
+    startServer();
+    FakeHttpExchange exchange{
+        std::string(boot_shell::kMaxRequestBodyBytes + 1, 'x')};
+
+    const auto status = http_.deliver(
+        HttpMethod::Post, boot_shell_test::kMaintenancePath, exchange);
+
+    ASSERT_TRUE(status.has_value());
+    EXPECT_EQ(*status, boot::kHttpStatusPayloadTooLarge);
+    EXPECT_EQ(routes_.maintenance.log->count, 0);
+}
+
+/// A body that can not be read is refused and never reaches the endpoint.
+// uses-cert: stamp GOLD C580-F773-AB34-6400
+TEST_F(HttpServerFixture, MaintenanceRouteRefusesAnUnreadableBody)
+{
+    startServer();
+    FakeHttpExchange exchange{boot_shell_test::kMaintenanceBody};
+    exchange.state.readFault = boot_shell_test::kEspErrInvalidState;
+
+    const auto status = http_.deliver(
+        HttpMethod::Post, boot_shell_test::kMaintenancePath, exchange);
+
+    ASSERT_TRUE(status.has_value());
+    EXPECT_EQ(*status, boot::kHttpStatusBadRequest);
+    EXPECT_EQ(routes_.maintenance.log->count, 0);
 }
 
 // uses-cert: stamp GOLD 485D-B2B5-92BB-5E4E

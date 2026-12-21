@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 950A-B439-A5B0-5293
+// uses-cert: stamp-file GOLD 5459-1B9F-EF43-4C0C
 /// @file
 /// Names of the NVS storage the boot shell uses for the abnormal-reset
 /// counter, and the buffer sizes of the safe Wi-Fi values it reads.
@@ -29,5 +29,18 @@ constexpr std::size_t kSafeWifiSsidBufferBytes = boot::kWifiSsidMaxBytes + 1;
 /// the string terminator the NVS read writes.
 constexpr std::size_t kSafeWifiPassBufferBytes =
     boot::kWifiPassphraseMaxBytes + 1;
+
+/// Longest request body a route that reads one accepts, in bytes. Longer
+/// bodies are refused before any byte is kept.
+constexpr std::size_t kMaxRequestBodyBytes = 512;
+
+/// Bytes read at a time from a request body into the route's block.
+constexpr std::size_t kRequestBodyBlockBytes = 128;
+
+/// Answer body of a request whose body is longer than the limit.
+constexpr char kBodyTooLargeAnswer[] = "{\"error\":\"body_too_large\"}";
+
+/// Answer body of a request whose body could not be read.
+constexpr char kBodyUnreadableAnswer[] = "{\"error\":\"body_unreadable\"}";
 
 }  // namespace boot_shell

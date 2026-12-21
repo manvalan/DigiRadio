@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F186-4AB7-7828-7265
+// uses-cert: stamp-file GOLD A7C7-50BB-F98D-372A
 /// @file
 /// Constants used only by the boot-shell host tests: byte patterns, image
 /// offsets and the ESP-IDF error codes the fakes return.
@@ -104,6 +104,9 @@ constexpr std::size_t kMaintenanceRouteIndex = 3;
 
 /// Path of the extra maintenance route in the server tests.
 constexpr char kMaintenancePath[] = "/api/maintenance/test-route";
+
+/// Body of a maintenance request: a password in JSON.
+constexpr char kMaintenanceBody[] = "{\"password\":\"correct-horse\"}";
 
 /// Number of loopback probes the repeated-GET test sends.
 constexpr std::size_t kRepeatedProbes = 1000;
