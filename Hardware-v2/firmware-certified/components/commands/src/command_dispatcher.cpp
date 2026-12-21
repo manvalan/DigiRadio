@@ -1,11 +1,11 @@
-// uses-cert: stamp-file GOLD AFD1-4D6C-87AC-50F9
+// uses-cert: stamp-file GOLD 1A96-1A1D-4F95-527D
 /// @file
 /// Dispatch of the commands that need a token.
 #include "commands/command_dispatcher.hpp"
 
 namespace commands {
 
-// uses-cert: stamp GOLD AA65-75F7-57B7-9A35
+// uses-cert: stamp GOLD F6E3-2BFD-A5C3-3A0C
 std::optional<platform::ExplicitCommand> CommandDispatcher::token(
     CommandId id, Channel channel) const noexcept
 {
@@ -19,7 +19,7 @@ std::optional<platform::ExplicitCommand> CommandDispatcher::token(
         platform::CommandLayerKey{}, source);
 }
 
-// uses-cert: stamp GOLD 9C31-E2FB-38EF-A29A
+// uses-cert: stamp GOLD FD32-53C9-086C-5131
 platform::PlatformStatus CommandDispatcher::handleAnalog(
     CommandId id, Channel channel, power::IAnalogControl& control,
     std::uint32_t nowMs) const
@@ -35,6 +35,38 @@ platform::PlatformStatus CommandDispatcher::handleAnalog(
         return control.turnOn(*command, nowMs);
     }
     return control.turnOff(*command);
+}
+
+// uses-cert: stamp GOLD 58E7-4B5A-C7E7-3FA6
+platform::PlatformStatus CommandDispatcher::handleAnalogAuto(
+    CommandId id, Channel channel,
+    power::IAnalogPreference& preference) const
+{
+    if (id != CommandId::AnalogAutoOn && id != CommandId::AnalogAutoOff) {
+        return std::unexpected(platform::PlatformError::BadArgument);
+    }
+    const auto command = token(id, channel);
+    if (!command) {
+        return std::unexpected(platform::PlatformError::Denied);
+    }
+    return preference.set(*command, id == CommandId::AnalogAutoOn
+                                        ? power::AutoPreference::On
+                                        : power::AutoPreference::Off);
+}
+
+// uses-cert: stamp GOLD DA34-7754-ABB3-DA3A
+std::optional<platform::ExplicitCommand> CommandDispatcher::presetToken(
+    const power::IAnalogAutoPolicy& policy, PresetReason reason,
+    std::uint32_t nowMs) const
+{
+    if (!policy.mayAutoEnable(nowMs)) {
+        return std::nullopt;
+    }
+    const platform::CommandSource source = reason == PresetReason::Alarm
+        ? platform::CommandSource::Alarm
+        : platform::CommandSource::UserPreset;
+    return platform::CommandAuthority::fromCommand(
+        platform::CommandLayerKey{}, source);
 }
 
 }  // namespace commands

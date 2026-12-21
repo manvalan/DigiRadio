@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BFE9-1C4B-3171-3C49
+// uses-cert: stamp-file GOLD 53AE-8A23-AE28-D8DC
 /// @file
 /// What the analog domain control reports, and its names for health.
 #pragma once
@@ -31,13 +31,37 @@ enum class Refusal : std::uint8_t {
     PinError,
 };
 
-/// State of the analog domain and the last refusal.
-// uses-cert: stamp GOLD C68C-3A51-E7C0-123F
+/// Who asked for the last power-on.
+enum class PowerOrigin : std::uint8_t {
+    /// Never powered on since boot.
+    None,
+    /// A person's command.
+    Command,
+    /// The stored preference, after the boot.
+    UserPreset,
+    /// An alarm under the stored preference.
+    Alarm,
+};
+
+/// Whether the person asked for the domain to power on by itself after boot.
+enum class AutoPreference : std::uint8_t {
+    /// Only a command powers the domain on. The default.
+    Off,
+    /// It may also power on after the boot, and for alarms.
+    On,
+};
+
+/// What health reports about the analog domain.
+// uses-cert: stamp GOLD C6C3-B2EC-4851-5F90
 struct AnalogStatus {
     /// Power of the domain now.
     AnalogState state;
     /// Why the last power-on command was refused.
     Refusal lastRefusal;
+    /// Who asked for the last off-to-on transition.
+    PowerOrigin lastOrigin;
+    /// The stored automatic power-on preference.
+    AutoPreference autoPreference;
 };
 
 /// Name of AnalogState::Off.
@@ -54,6 +78,31 @@ constexpr char kRefusalChargeText[] = "charge_not_safe";
 constexpr char kRefusalOtaText[] = "ota";
 /// Name of Refusal::PinError.
 constexpr char kRefusalPinText[] = "pin_error";
+
+/// Name of PowerOrigin::None.
+constexpr char kOriginNoneText[] = "none";
+/// Name of PowerOrigin::Command.
+constexpr char kOriginCommandText[] = "command";
+/// Name of PowerOrigin::UserPreset.
+constexpr char kOriginPresetText[] = "user_preset";
+/// Name of PowerOrigin::Alarm.
+constexpr char kOriginAlarmText[] = "alarm";
+/// Name of AutoPreference::Off.
+constexpr char kAutoOffText[] = "off";
+/// Name of AutoPreference::On.
+constexpr char kAutoOnText[] = "on";
+
+/// Names of the origins, in PowerOrigin order.
+constexpr std::array kPowerOriginTexts{
+    static_cast<const char*>(kOriginNoneText),
+    static_cast<const char*>(kOriginCommandText),
+    static_cast<const char*>(kOriginPresetText),
+    static_cast<const char*>(kOriginAlarmText)};
+
+/// Names of the preference values, in AutoPreference order.
+constexpr std::array kAutoPreferenceTexts{
+    static_cast<const char*>(kAutoOffText),
+    static_cast<const char*>(kAutoOnText)};
 
 /// Names of the states, in AnalogState order.
 constexpr std::array kAnalogStateTexts{
@@ -80,6 +129,20 @@ constexpr std::array kRefusalTexts{
 [[nodiscard]] constexpr const char* textOf(Refusal refusal) noexcept
 {
     return kRefusalTexts[static_cast<std::size_t>(refusal)];
+}
+
+/// Name of the origin, as health reports it.
+// uses-cert: stamp GOLD 20D8-A7C2-AAC4-1790
+[[nodiscard]] constexpr const char* textOf(PowerOrigin origin) noexcept
+{
+    return kPowerOriginTexts[static_cast<std::size_t>(origin)];
+}
+
+/// Name of the preference, as health reports it.
+// uses-cert: stamp GOLD E933-7BB2-6D5F-CE97
+[[nodiscard]] constexpr const char* textOf(AutoPreference preference) noexcept
+{
+    return kAutoPreferenceTexts[static_cast<std::size_t>(preference)];
 }
 
 }  // namespace power

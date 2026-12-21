@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 41F2-42E4-3EAF-7AC3
+// uses-cert: stamp-file GOLD 4C18-9219-FE2D-F14E
 /// @file
 /// Host tests of the command registry: every command on every channel.
 
@@ -42,6 +42,14 @@ constexpr std::array<ExpectedVerdicts, commands::kCommandCount> kExpected{{
     {CommandId::WriteExternalFlash, Verdict::Allowed, Verdict::Denied},
     {CommandId::AnalogOn, Verdict::Allowed, Verdict::Denied},
     {CommandId::AnalogOff, Verdict::Allowed, Verdict::Allowed},
+    {CommandId::RadioRead, Verdict::Allowed, Verdict::Denied},
+    {CommandId::RadioControl, Verdict::Allowed, Verdict::Denied},
+    {CommandId::StationsRead, Verdict::Allowed, Verdict::Denied},
+    {CommandId::StationsWrite, Verdict::Allowed, Verdict::Denied},
+    {CommandId::AudioRead, Verdict::Allowed, Verdict::Denied},
+    {CommandId::AudioWrite, Verdict::Allowed, Verdict::Denied},
+    {CommandId::AnalogAutoOn, Verdict::Allowed, Verdict::Denied},
+    {CommandId::AnalogAutoOff, Verdict::Allowed, Verdict::Allowed},
 }};
 
 /// True when the side effect writes, erases or confirms an image or a memory,
@@ -121,7 +129,8 @@ constexpr std::array kWebCommands{
 constexpr std::array kBleCommands{CommandId::Status, CommandId::Diag,
                                   CommandId::WifiSet,
                                   CommandId::SafeRestart,
-                                  CommandId::AnalogOff};
+                                  CommandId::AnalogOff,
+                                  CommandId::AnalogAutoOff};
 
 /// The side effect the table records for the command.
 // uses-cert: stamp GOLD 3FBC-1F49-C1CD-19C4
@@ -184,4 +193,16 @@ TEST(CommandRules, AnalogOnIsHttpOnlyAndAnalogOffIsOnBothChannels)
               Verdict::Allowed);
     EXPECT_EQ(effectOf(CommandId::AnalogOn), SideEffect::AnalogPower);
     EXPECT_EQ(effectOf(CommandId::AnalogOff), SideEffect::AnalogPower);
+}
+
+// The preference rows store configuration; only removing it works over BLE.
+// uses-cert: stamp GOLD F155-560B-7D53-D7D4
+TEST(CommandRules, AnalogAutoRowsStoreConfiguration)
+{
+    EXPECT_EQ(commands::allows(CommandId::AnalogAutoOn, Channel::Ble),
+              Verdict::Denied);
+    EXPECT_EQ(commands::allows(CommandId::AnalogAutoOff, Channel::Ble),
+              Verdict::Allowed);
+    EXPECT_EQ(effectOf(CommandId::AnalogAutoOn), SideEffect::ConfigWrite);
+    EXPECT_EQ(effectOf(CommandId::AnalogAutoOff), SideEffect::ConfigWrite);
 }

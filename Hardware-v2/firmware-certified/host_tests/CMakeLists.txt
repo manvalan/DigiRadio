@@ -662,7 +662,8 @@ add_library(power_core
   ../components/power_core/src/power_monitor.cpp
   ../components/power_core/src/ota_power_guard.cpp
   ../components/power_core/src/power_boot.cpp
-  ../components/power_core/src/analog_control.cpp)
+  ../components/power_core/src/analog_control.cpp
+  ../components/power_core/src/analog_auto_policy.cpp)
 target_include_directories(power_core PUBLIC
   ../components/power_core/include)
 target_link_libraries(power_core PUBLIC platform_core)
@@ -1064,3 +1065,26 @@ target_include_directories(command_dispatcher_tests PRIVATE platform_core)
 target_link_libraries(command_dispatcher_tests PRIVATE commands
   GTest::gtest_main)
 add_test(NAME command_dispatcher_tests COMMAND command_dispatcher_tests)
+
+# Automatic power-on of the analog domain.
+add_executable(analog_auto_policy_tests
+  power_core/analog_auto_policy_tests.cpp)
+target_include_directories(analog_auto_policy_tests PRIVATE platform_core)
+target_link_libraries(analog_auto_policy_tests PRIVATE commands
+  GTest::gtest_main)
+add_test(NAME analog_auto_policy_tests COMMAND analog_auto_policy_tests)
+
+add_library(power_shell_logic
+  ../components/power_shell/src/nvs_analog_preference.cpp)
+target_include_directories(power_shell_logic PUBLIC
+  ../components/power_shell/include)
+target_link_libraries(power_shell_logic PUBLIC power_core boot_shell_logic)
+
+add_executable(nvs_analog_preference_tests
+  power_shell/nvs_analog_preference_tests.cpp)
+target_include_directories(nvs_analog_preference_tests PRIVATE platform_core
+  boot_shell)
+target_link_libraries(nvs_analog_preference_tests PRIVATE power_shell_logic
+  boot_shell_fakes GTest::gtest_main)
+add_test(NAME nvs_analog_preference_tests
+  COMMAND nvs_analog_preference_tests)

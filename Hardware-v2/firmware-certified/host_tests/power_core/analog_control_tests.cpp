@@ -1,10 +1,11 @@
-// uses-cert: stamp-file GOLD DAEA-C966-B802-EA69
+// uses-cert: stamp-file GOLD 7543-CB52-E273-5690
 /// @file
 /// Host tests of the explicit command control of the analog domain.
 
 #include <gtest/gtest.h>
 
 #include "command_key_for_tests.hpp"
+#include "fake_analog_preference.hpp"
 #include "gate_rig.hpp"
 #include "platform/board_constants.hpp"
 #include "power/analog_control.hpp"
@@ -35,12 +36,13 @@ platform::ExplicitCommand command()
 }
 
 /// A control over the fake power domain, after a good or a bad start-up.
-// uses-cert: stamp GOLD 22E1-55E4-AC4B-5DE9
+// uses-cert: stamp GOLD 6635-764C-206B-8632
 struct ControlRig {
-    // uses-cert: stamp GOLD 7D76-16EA-2395-338A
+    // uses-cert: stamp GOLD 84D8-F8A2-866D-0BC7
     explicit ControlRig(
         const platform::PlatformResult<power::StartupReport>& boot = kBootOk)
-        : control{domain.gate, power::ChargeSafety::fromBoot(boot)}
+        : control{domain.gate, power::ChargeSafety::fromBoot(boot),
+                  preference}
     {
     }
 
@@ -65,6 +67,7 @@ struct ControlRig {
     }
 
     platform_test::FakePowerDomain domain;
+    power_test::FakeAnalogPreference preference;
     power::AnalogControl control;
 };
 

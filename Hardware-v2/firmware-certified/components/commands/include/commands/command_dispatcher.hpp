@@ -1,6 +1,6 @@
-// uses-cert: stamp-file GOLD CB1E-D8E2-8C8B-2B1E
+// uses-cert: stamp-file GOLD A497-5741-65F7-5EAA
 /// @file
-/// Turns a person's command into the calls only a command may make.
+/// Turns a person's command or stored preference into command tokens.
 #pragma once
 
 #include <cstdint>
@@ -9,13 +9,25 @@
 #include "commands/command_rules.hpp"
 #include "platform/explicit_command.hpp"
 #include "platform/platform_error.hpp"
+#include "power/i_analog_auto_policy.hpp"
 #include "power/i_analog_control.hpp"
+#include "power/i_analog_preference.hpp"
 
 namespace commands {
 
-/// The command layer: the only code that can create command tokens. Callers
-/// are the HTTP and BLE front ends, never boot or a timer. It keeps no state.
-// uses-cert: stamp GOLD A5E9-E88E-5B76-112F
+/// Why the composition asks to apply the stored preference.
+enum class PresetReason {
+    /// The boot finished and the delay elapsed.
+    Boot,
+    /// An alarm fired.
+    Alarm,
+};
+
+/// The command layer: the only code that can create command tokens. The HTTP
+/// and BLE front ends ask for a person's commands; the composition and the
+/// alarms ask for the stored preference, which the policy must allow. It
+/// keeps no state.
+// uses-cert: stamp GOLD 73BA-F192-00AF-A710
 class CommandDispatcher {
 public:
     /// The token of a command that arrived on the channel, or nothing when
@@ -28,6 +40,19 @@ public:
     /// touches the control. Otherwise the answer of the control is returned.
     [[nodiscard]] platform::PlatformStatus handleAnalog(
         CommandId id, Channel channel, power::IAnalogControl& control,
+        std::uint32_t nowMs) const;
+
+    /// Runs AnalogAutoOn or AnalogAutoOff on the preference. Any other
+    /// command is BadArgument, and one the channel does not allow is Denied;
+    /// neither touches the preference. Otherwise its answer is returned.
+    [[nodiscard]] platform::PlatformStatus handleAnalogAuto(
+        CommandId id, Channel channel,
+        power::IAnalogPreference& preference) const;
+
+    /// The token that applies the stored preference: from UserPreset or Alarm
+    /// after the reason, and nothing unless the policy allows it now.
+    [[nodiscard]] std::optional<platform::ExplicitCommand> presetToken(
+        const power::IAnalogAutoPolicy& policy, PresetReason reason,
         std::uint32_t nowMs) const;
 };
 

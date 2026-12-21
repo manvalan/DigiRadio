@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8972-C120-6757-4C7D
+// uses-cert: stamp-file GOLD 02A8-9C27-70E9-EB0D
 /// @file
 /// Keeps the ESP32 pins wired to the analog domain floating while it is off.
 #pragma once
@@ -50,7 +50,7 @@ static_assert(!containsPin(kAnalogDomainPins, kPinBootButton));
 /// queries meanwhile. The grant of mayUseAnalogPins is withdrawn before the
 /// first pin floats, but a task already between asking and driving a pin is
 /// not waited for.
-// uses-cert: stamp GOLD 0EBB-B4A9-2BB5-CA85
+// uses-cert: stamp GOLD CE36-79F1-2F16-BBFD
 class AnalogGate {
 public:
     /// One pin for each entry of kAnalogDomainPins.
@@ -78,7 +78,7 @@ public:
     /// then the first pin error, then a failure to cut the power.
     [[nodiscard]] PlatformStatus shutDown();
 
-    /// The only way to power the analog domain: on a person's command, and
+    /// The only way to power the analog domain: with a command token, and
     /// remembering when. While it is already on, does nothing and keeps the
     /// first time. While locked for an OTA it fails with OtaInProgress and
     /// leaves the pin alone. On a pin error the domain stays off.
@@ -91,6 +91,9 @@ public:
 
     /// Accepts power-on commands again; switches nothing.
     void unlockAfterOta() noexcept;
+
+    /// True from lockForOta until unlockAfterOta.
+    [[nodiscard]] bool otaLocked() const noexcept;
 
     /// True while the domain is off and an OTA is the reason: the gate is
     /// locked, or an OTA found the domain on and no command has powered it
@@ -110,11 +113,6 @@ public:
     [[nodiscard]] std::uint32_t powerCycles() const noexcept;
 
 private:
-    /// Refuses the use of the pins, then floats every analog pin there is,
-    /// going on past failures. Returns BadArgument when an entry is null,
-    /// else the first error.
-    [[nodiscard]] PlatformStatus releaseAnalogPins();
-
     /// Bookkeeping of a power-on that succeeded: newCycles is 1 when the
     /// domain was off before, 0 when it was already on.
     void notePoweredOn(std::uint32_t newCycles) noexcept;

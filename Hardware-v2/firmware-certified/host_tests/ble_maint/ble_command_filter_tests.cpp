@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 201E-9E0D-9DC9-64FA
+// uses-cert: stamp-file GOLD 8A23-D316-8A43-A342
 /// @file
 /// Host tests of the BLE command filter: which commands the maintenance BLE
 /// may run, and which the HTTP interface runs without the same limit.
@@ -30,16 +30,19 @@ constexpr std::array kForbiddenOverBle{
     CommandId::WriteEeprom,
     CommandId::WriteExternalFlash,
     CommandId::AnalogOn,
+    CommandId::AnalogAutoOn,
 };
 
 /// Commands the BLE channel admits: two reads, two approved configuration
-/// or restart commands, and switching the analog domain off.
+/// or restart commands, and switching the analog domain or its automatic
+/// power-on off.
 constexpr std::array kAdmittedOverBle{
     CommandId::Status,
     CommandId::Diag,
     CommandId::WifiSet,
     CommandId::SafeRestart,
     CommandId::AnalogOff,
+    CommandId::AnalogAutoOff,
 };
 
 /// The first command id beyond the enumeration.

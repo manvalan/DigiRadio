@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9EC3-02FF-AC49-342B
+// uses-cert: stamp-file GOLD 2CC7-5E85-AC13-40D2
 /// @file
 /// Host tests of the command dispatcher.
 
@@ -7,6 +7,7 @@
 
 #include <gtest/gtest.h>
 
+#include "../power_core/fake_analog_preference.hpp"
 #include "commands/command_dispatcher.hpp"
 #include "gate_rig.hpp"
 #include "power/analog_control.hpp"
@@ -22,7 +23,7 @@ using platform::PlatformError;
 constexpr std::uint32_t kNowMs = 0;
 
 /// Control that only counts what it is asked.
-// uses-cert: stamp GOLD 3067-58AF-350D-DB64
+// uses-cert: stamp GOLD 2C07-47AB-4EE9-81C5
 class FakeAnalogControl final : public power::IAnalogControl {
 public:
     // uses-cert: stamp GOLD 8EDE-3CFE-DF67-75A6
@@ -44,11 +45,12 @@ public:
         return {};
     }
 
-    // uses-cert: stamp GOLD E985-8A05-1526-49E7
+    // uses-cert: stamp GOLD B5DE-C4BA-5464-F916
     power::AnalogStatus state(std::uint32_t /*nowMs*/) const override
     {
         ++reads;
-        return {power::AnalogState::Off, power::Refusal::None};
+        return {power::AnalogState::Off, power::Refusal::None,
+                power::PowerOrigin::None, power::AutoPreference::Off};
     }
 
     int ons{0};
@@ -135,12 +137,14 @@ TEST(CommandDispatcher, AnotherCommandIsABadArgumentWithNoCall)
     EXPECT_EQ(control.ons + control.offs + control.reads, 0);
 }
 
-// uses-cert: stamp GOLD EF3B-E7BA-C7A2-E4EB
+// uses-cert: stamp GOLD 058F-3FE3-21DD-BCD5
 TEST(CommandDispatcher, OnlyAnalogOnPowersTheRealDomain)
 {
     platform_test::FakePowerDomain domain;
+    const power_test::FakeAnalogPreference preference;
     power::AnalogControl control{
-        domain.gate, power::ChargeSafety::fromBoot(power::StartupReport{})};
+        domain.gate, power::ChargeSafety::fromBoot(power::StartupReport{}),
+        preference};
     const CommandDispatcher dispatcher;
 
     ASSERT_TRUE(dispatcher.handleAnalog(
@@ -149,4 +153,55 @@ TEST(CommandDispatcher, OnlyAnalogOnPowersTheRealDomain)
     ASSERT_TRUE(dispatcher.handleAnalog(
         CommandId::AnalogOn, Channel::Http, control, kNowMs));
     EXPECT_TRUE(domain.rails.analogEnabled());
+}
+
+// The preference commands reach the preference port, never the domain.
+// uses-cert: stamp GOLD DCD9-AA43-A6E5-E353
+TEST(CommandDispatcher, AnalogAutoOnOverHttpStoresOn)
+{
+    power_test::FakeAnalogPreference preference;
+
+    const auto answer = CommandDispatcher{}.handleAnalogAuto(
+        CommandId::AnalogAutoOn, Channel::Http, preference);
+
+    EXPECT_TRUE(answer.has_value());
+    EXPECT_EQ(preference.value, power::AutoPreference::On);
+}
+
+// uses-cert: stamp GOLD BC3C-B5B3-52D9-C272
+TEST(CommandDispatcher, AnalogAutoOnOverBleIsDeniedWithNoCall)
+{
+    power_test::FakeAnalogPreference preference;
+
+    const auto answer = CommandDispatcher{}.handleAnalogAuto(
+        CommandId::AnalogAutoOn, Channel::Ble, preference);
+
+    EXPECT_EQ(answer.error(), PlatformError::Denied);
+    EXPECT_EQ(preference.writes, 0);
+}
+
+// uses-cert: stamp GOLD A1BC-50E7-2EC3-59D6
+TEST(CommandDispatcher, AnalogAutoOffOverBleStoresOff)
+{
+    power_test::FakeAnalogPreference preference;
+    preference.value = power::AutoPreference::On;
+
+    const auto answer = CommandDispatcher{}.handleAnalogAuto(
+        CommandId::AnalogAutoOff, Channel::Ble, preference);
+
+    EXPECT_TRUE(answer.has_value());
+    EXPECT_EQ(preference.value, power::AutoPreference::Off);
+    EXPECT_EQ(preference.source, platform::CommandSource::Ble);
+}
+
+// uses-cert: stamp GOLD 7743-265F-2768-A7E6
+TEST(CommandDispatcher, AnotherCommandNeverTouchesThePreference)
+{
+    power_test::FakeAnalogPreference preference;
+
+    const auto answer = CommandDispatcher{}.handleAnalogAuto(
+        CommandId::AnalogOn, Channel::Http, preference);
+
+    EXPECT_EQ(answer.error(), PlatformError::BadArgument);
+    EXPECT_EQ(preference.writes, 0);
 }

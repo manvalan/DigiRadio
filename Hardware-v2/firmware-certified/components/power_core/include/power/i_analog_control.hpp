@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7CD6-AE68-0DEE-AABA
+// uses-cert: stamp-file GOLD EA6A-595C-15E5-28E9
 /// @file
 /// Port through which the command layer switches the analog domain.
 #pragma once
@@ -11,8 +11,8 @@
 
 namespace power {
 
-/// Switch of the analog domain that only a person's command can operate.
-// uses-cert: stamp GOLD EDA4-C028-A287-6AB9
+/// Switch of the analog domain that only a command token can operate.
+// uses-cert: stamp GOLD 61CF-B627-B071-618A
 class IAnalogControl {
 public:
     /// Lets the concrete control release its resources.
@@ -26,7 +26,8 @@ public:
     [[nodiscard]] virtual platform::PlatformStatus turnOff(
         const platform::ExplicitCommand& command) = 0;
 
-    /// State of the domain and the last refusal. Changes nothing.
+    /// State of the domain, last refusal and origin, and the preference.
+    /// Changes nothing.
     [[nodiscard]] virtual AnalogStatus state(std::uint32_t nowMs) const = 0;
 
 protected:

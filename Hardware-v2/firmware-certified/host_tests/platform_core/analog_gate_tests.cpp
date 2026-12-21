@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0050-6F05-ABAD-121E
+// uses-cert: stamp-file GOLD A8A6-BBBD-6F42-762A
 /// @file
 /// Host tests of the analog gate, run through GPIO pin fakes that share one
 /// log, so that the order of the calls across pins shows.
@@ -461,4 +461,16 @@ TEST(AnalogGate, OtherTasksMayReadWhileTheDomainSwitches)
         EXPECT_TRUE(rig.gate.shutDown().has_value());
     }
     reader.join();
+}
+
+// The lock query follows lock and unlock, not the state of the power.
+// uses-cert: stamp GOLD CB00-9DFD-9094-8224
+TEST(AnalogGate, ReportsTheOtaLockOnlyWhileLocked)
+{
+    GateRig rig;
+    EXPECT_FALSE(rig.gate.otaLocked());
+    rig.gate.lockForOta();
+    EXPECT_TRUE(rig.gate.otaLocked());
+    rig.gate.unlockAfterOta();
+    EXPECT_FALSE(rig.gate.otaLocked());
 }
