@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 19DB-267C-55F6-EAB2
+// uses-cert: stamp-file GOLD 1E5D-A578-CA5B-B6E8
 /// @file
 /// Host tests of the check of an image against its CRC-32.
 
@@ -48,4 +48,18 @@ TEST(ImageVerifier, RefusesAChangedImage)
     const auto result = verifyImage(flash, radio::BlobId::DabImage);
     ASSERT_FALSE(result.has_value());
     EXPECT_EQ(result.error(), radio::RadioError::ImageCorrupt);
+}
+
+/// An image of size 0 is no image, whatever CRC it claims.
+// uses-cert: stamp GOLD 306C-99ED-45CF-509A
+TEST(ImageVerifier, EmptyImageIsMissing)
+{
+    const radio_test::FakeFlashReader flash;
+    const radio::StoreImageSource source(
+        flash, {.offset = radio_test::kImageOffsets[0], .size = 0,
+                .crc32 = 0});
+    std::array<std::uint8_t, radio_test::kWindow> scratch{};
+    const auto result = radio::ImageVerifier::verify(source, scratch);
+    ASSERT_FALSE(result.has_value());
+    EXPECT_EQ(result.error(), radio::RadioError::ImageMissing);
 }

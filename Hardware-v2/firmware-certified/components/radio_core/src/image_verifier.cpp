@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FC34-E2F5-13A8-AD60
+// uses-cert: stamp-file GOLD B56C-7A15-077B-D2CE
 /// @file
 /// Check of an image against its CRC-32.
 
@@ -29,10 +29,13 @@ RadioResult<std::uint32_t> checksum(const IImageSource& source,
 
 }  // namespace
 
-// uses-cert: stamp GOLD 1A04-06C1-5E42-06B3
+// uses-cert: stamp GOLD 0ADB-D58D-1A52-1D4F
 RadioStatus ImageVerifier::verify(const IImageSource& source,
                                   std::span<std::uint8_t> scratch)
 {
+    if (source.size() == 0) {
+        return std::unexpected(RadioError::ImageMissing);
+    }
     const auto found = checksum(source, scratch);
     if (!found) {
         return std::unexpected(found.error());

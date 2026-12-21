@@ -12,7 +12,7 @@
 namespace radio {
 
 /// Reads an image in pieces and compares its CRC-32.
-// uses-cert: stamp GOLD AF2A-4BCE-52EA-AD08
+// uses-cert: stamp GOLD 9DC1-793F-8B43-8ACE
 class ImageVerifier {
 public:
     /// Ok when the image has the expected CRC; ImageCorrupt when it does
