@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8318-020A-8017-0994
+// uses-cert: stamp-file GOLD E2F3-1969-B643-295B
 /// @file
 /// Tests of the source selection on fake ports.
 #include <gtest/gtest.h>
@@ -163,6 +163,36 @@ TEST_F(SourceSelectorFixture, FailedUnmuteStillRecordsTheNewSource)
     EXPECT_EQ(selector_.select(AudioSource::Dab),
               std::unexpected(SourceError::UnmuteFailed));
     EXPECT_EQ(selector_.current(), AudioSource::Dab);
+}
+
+/// After a failed unmute, selecting the same source again retries the
+/// unmute, so the radio does not stay silent (Verifica PR 59, B1).
+// uses-cert: stamp GOLD 192B-F725-A1B4-F369
+TEST_F(SourceSelectorFixture, SameSourceRetriesAFailedUnmute)
+{
+    mute_.unmuteAnswer = std::unexpected(SourceError::UnmuteFailed);
+    EXPECT_FALSE(selector_.select(AudioSource::Dab).has_value());
+    mute_.unmuteAnswer = Answer{};
+    log_.clear();
+
+    EXPECT_TRUE(selector_.select(AudioSource::Dab).has_value());
+    EXPECT_EQ(log_, (CallLog{Call::Unmute}));
+    log_.clear();
+    EXPECT_TRUE(selector_.select(AudioSource::Dab).has_value());
+    EXPECT_TRUE(log_.empty());
+}
+
+/// After a failed mute the output may be half muted: selecting the same
+/// source again unmutes it.
+// uses-cert: stamp GOLD 5F8D-A6E1-92F6-82E5
+TEST_F(SourceSelectorFixture, SameSourceUnmutesAfterAFailedMute)
+{
+    mute_.muteAnswer = std::unexpected(SourceError::MuteFailed);
+    EXPECT_FALSE(selector_.select(AudioSource::Dab).has_value());
+    log_.clear();
+
+    EXPECT_TRUE(selector_.select(AudioSource::Fm).has_value());
+    EXPECT_EQ(log_, (CallLog{Call::Unmute}));
 }
 
 }  // namespace
