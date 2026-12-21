@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0D05-51F2-D5EC-65B6
+// uses-cert: stamp-file GOLD 7452-425C-D6E6-EF1D
 /// @file
 /// Plan of one safeload of the ADAU1452.
 
@@ -47,6 +47,16 @@ std::array<std::uint8_t, kCellBytes> cellBytes(std::int32_t value)
         byte = static_cast<std::uint8_t>((bits >> shift) & kByteMask);
     }
     return bytes;
+}
+
+// uses-cert: stamp GOLD 6AAF-513E-8BB6-152E
+std::int32_t cellValue(const std::array<std::uint8_t, kCellBytes>& bytes)
+{
+    std::uint32_t bits = 0;
+    for (const std::uint8_t byte : bytes) {
+        bits = (bits << kByteBits) | byte;
+    }
+    return static_cast<std::int32_t>(bits);
 }
 
 }  // namespace dsp
