@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7A54-C0F0-24C7-8E63
+// uses-cert: stamp-file GOLD 787C-84AB-BBC0-C800
 /// @file
 /// One value within its limits, and nothing after it.
 
@@ -13,11 +13,14 @@ namespace core::json {
 namespace {
 
 /// Moves past one value.
-// uses-cert: stamp GOLD A4E9-5CDC-F647-5853
+// uses-cert: stamp GOLD DE29-B600-1DD0-77CF
 detail::Step scanValue(std::string_view &rest)
 {
     if (rest.empty()) {
         return detail::refusal(rest);
+    }
+    if (rest.front() == kQuote) {
+        return detail::scanString(rest).transform([](std::string_view) {});
     }
     if (rest.front() == '-' || kDecimalDigits.contains(rest.front())) {
         return detail::scanNumber(rest);

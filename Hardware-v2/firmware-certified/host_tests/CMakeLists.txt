@@ -17,7 +17,10 @@ add_library(core
   ../components/core/src/crc32.cpp
   ../components/core/src/json/token.cpp
   ../components/core/src/json/number.cpp
-  ../components/core/src/json/recognize.cpp)
+  ../components/core/src/json/recognize.cpp
+  ../components/core/src/json/utf8.cpp
+  ../components/core/src/json/escape.cpp
+  ../components/core/src/json/string.cpp)
 target_include_directories(core PUBLIC ../components/core/include)
 
 add_executable(core_tests core_tests.cpp)
@@ -60,7 +63,8 @@ add_executable(firmware_version_tests core/firmware_version_tests.cpp)
 target_link_libraries(firmware_version_tests PRIVATE core GTest::gtest_main)
 add_test(NAME firmware_version_tests COMMAND firmware_version_tests)
 
-add_executable(json_tests core/json_scalar_tests.cpp)
+add_executable(json_tests core/json_scalar_tests.cpp
+  core/json_string_tests.cpp)
 target_link_libraries(json_tests PRIVATE core GTest::gtest_main)
 add_test(NAME json_tests COMMAND json_tests)
 
