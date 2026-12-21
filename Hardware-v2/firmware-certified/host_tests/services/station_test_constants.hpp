@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7747-6FFE-B0FA-C31D
+// uses-cert: stamp-file GOLD 6574-9FF7-D3D1-4DF7
 /// @file
 /// Values used by the tests of the stations and of the station list.
 #pragma once
@@ -40,5 +40,8 @@ inline constexpr std::size_t kFourth = 3;
 /// Size of the small lists used to check removal and order.
 inline constexpr std::size_t kFewStations = 4;
 inline constexpr std::size_t kThird = 2;
+
+/// Stored list with no station: version, count and CRC-32.
+inline constexpr std::size_t kEmptyBlobBytes = 6;
 
 }  // namespace station_test
