@@ -134,6 +134,59 @@ add_executable(application_tests boot_core/application_tests.cpp)
 target_link_libraries(application_tests PRIVATE boot_core GTest::gtest_main)
 add_test(NAME application_tests COMMAND application_tests)
 
+add_library(boot_shell_logic
+  ../components/boot_shell/src/ota_subtypes.cpp
+  ../components/boot_shell/src/reset_cause.cpp
+  ../components/boot_shell/src/idf_slot_table.cpp
+  ../components/boot_shell/src/idf_ota_sink.cpp
+  ../components/boot_shell/src/idf_boot_control.cpp
+  ../components/boot_shell/src/nvs_reset_history.cpp
+  ../components/boot_shell/src/idf_boot_button.cpp)
+target_include_directories(boot_shell_logic PUBLIC
+  ../components/boot_shell/include)
+target_link_libraries(boot_shell_logic PUBLIC boot_core)
+
+add_library(boot_shell_fakes
+  boot_shell/fake_flash.cpp
+  boot_shell/fake_esp_ota_api.cpp
+  boot_shell/fake_esp_nvs_api.cpp
+  boot_shell/fake_esp_board.cpp
+  boot_shell/scripted_slot_table.cpp)
+target_include_directories(boot_shell_fakes PUBLIC boot_shell)
+target_link_libraries(boot_shell_fakes PUBLIC boot_shell_logic GTest::gtest)
+
+add_executable(ota_subtypes_tests boot_shell/ota_subtypes_tests.cpp)
+target_link_libraries(ota_subtypes_tests PRIVATE boot_shell_fakes GTest::gtest_main)
+add_test(NAME ota_subtypes_tests COMMAND ota_subtypes_tests)
+
+add_executable(reset_cause_tests boot_shell/reset_cause_tests.cpp)
+target_link_libraries(reset_cause_tests PRIVATE boot_shell_fakes GTest::gtest_main)
+add_test(NAME reset_cause_tests COMMAND reset_cause_tests)
+
+add_executable(idf_slot_table_tests boot_shell/idf_slot_table_tests.cpp)
+target_link_libraries(idf_slot_table_tests PRIVATE boot_shell_fakes GTest::gtest_main)
+add_test(NAME idf_slot_table_tests COMMAND idf_slot_table_tests)
+
+add_executable(idf_ota_sink_tests boot_shell/idf_ota_sink_tests.cpp)
+target_link_libraries(idf_ota_sink_tests PRIVATE boot_shell_fakes GTest::gtest_main)
+add_test(NAME idf_ota_sink_tests COMMAND idf_ota_sink_tests)
+
+add_executable(idf_boot_control_tests boot_shell/idf_boot_control_tests.cpp)
+target_link_libraries(idf_boot_control_tests PRIVATE boot_shell_fakes GTest::gtest_main)
+add_test(NAME idf_boot_control_tests COMMAND idf_boot_control_tests)
+
+add_executable(nvs_reset_history_tests boot_shell/nvs_reset_history_tests.cpp)
+target_link_libraries(nvs_reset_history_tests PRIVATE boot_shell_fakes GTest::gtest_main)
+add_test(NAME nvs_reset_history_tests COMMAND nvs_reset_history_tests)
+
+add_executable(idf_boot_button_tests boot_shell/idf_boot_button_tests.cpp)
+target_link_libraries(idf_boot_button_tests PRIVATE boot_shell_fakes GTest::gtest_main)
+add_test(NAME idf_boot_button_tests COMMAND idf_boot_button_tests)
+
+add_executable(esp_result_tests boot_shell/esp_result_tests.cpp)
+target_link_libraries(esp_result_tests PRIVATE boot_shell_fakes GTest::gtest_main)
+add_test(NAME esp_result_tests COMMAND esp_result_tests)
+
 add_test(NAME partitions_match_firmware
   COMMAND ${CMAKE_COMMAND} -E compare_files
           ${CMAKE_CURRENT_SOURCE_DIR}/../partitions.csv
