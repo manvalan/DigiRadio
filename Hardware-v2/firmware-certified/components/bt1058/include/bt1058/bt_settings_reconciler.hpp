@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2951-C3D1-A9B6-D5B1
+// uses-cert: stamp-file GOLD 803B-0BAC-5A23-931C
 /// @file
 /// Brings the BT1058 to the settings the board needs: asks first, writes
 /// only what differs, reboots at most once for each power-up.
@@ -39,11 +39,12 @@ enum class ReconcileFailure {
 
 /// Pure state machine over the three settings: no input or output and no
 /// time. The caller writes the lines and tells it what came back.
-// uses-cert: stamp GOLD BE7D-6AE1-5707-EF8E
+// uses-cert: stamp GOLD D255-B846-3FF3-991D
 class BtSettingsReconciler {
 public:
     /// Starts, or starts again, from the first setting. The reboot already
-    /// spent in this power-up stays spent.
+    /// spent in this power-up stays spent, and a reboot owed by a write of an
+    /// earlier round that failed is still owed.
     void begin() noexcept;
 
     /// The caller wrote the line of lineToSend().
@@ -78,13 +79,13 @@ private:
     enum class RebootBudget { Available, Spent };
 
     /// Progress of one pass over the settings.
-    // uses-cert: stamp GOLD 8AD6-9C3E-10AD-774B
+    // uses-cert: stamp GOLD DC39-5B68-0972-45F4
     struct Round {
         /// Setting in hand.
         std::size_t setting = 0;
         /// What the line in hand is for.
         Step step = Step::Query;
-        /// Whether something was written.
+        /// Whether something was written and its reboot not sent yet.
         Changes changes = Changes::None;
         /// Whether an OK of a query is owed.
         QueryOk queryOk = QueryOk::NotDue;

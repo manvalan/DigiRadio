@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 92F2-527F-8567-2F9E
+// uses-cert: stamp-file GOLD D7AF-1471-5112-D974
 /// @file
 /// Reconciliation of the settings of the BT1058.
 
@@ -52,15 +52,17 @@ bool confirms(const BtEvent& event, const Setting& setting) noexcept
 
 }  // namespace
 
-// uses-cert: stamp GOLD A9FC-8770-B9DA-84F5
+// uses-cert: stamp GOLD 6761-D8B1-A0DB-D20F
 void BtSettingsReconciler::begin() noexcept
 {
+    const Changes owed = round_.changes;
     round_ = Round{};
+    round_.changes = owed;
     action_ = ReconcileAction::Send;
     failure_ = ReconcileFailure::None;
 }
 
-// uses-cert: stamp GOLD 7BB4-FAF2-2AAE-708A
+// uses-cert: stamp GOLD 5268-2306-28E8-CDC0
 void BtSettingsReconciler::markSent() noexcept
 {
     if (action_ != ReconcileAction::Send) {
@@ -68,13 +70,14 @@ void BtSettingsReconciler::markSent() noexcept
     }
     if (round_.step == Step::Reboot) {
         budget_ = RebootBudget::Spent;
+        round_.changes = Changes::None;
         action_ = ReconcileAction::AwaitRestart;
     } else {
         action_ = ReconcileAction::AwaitReply;
     }
 }
 
-// uses-cert: stamp GOLD E8E7-4857-2389-89A5
+// uses-cert: stamp GOLD 54E3-9DEE-0791-C061
 void BtSettingsReconciler::onEvent(const BtEvent& event)
 {
     if (event.kind == BtEventKind::Ok && round_.queryOk == QueryOk::Due) {
@@ -86,7 +89,7 @@ void BtSettingsReconciler::onEvent(const BtEvent& event)
     }
 }
 
-// uses-cert: stamp GOLD 3004-AB9C-5495-B4CF
+// uses-cert: stamp GOLD D1D0-6B6B-4DBE-8284
 void BtSettingsReconciler::onTimeout() noexcept
 {
     if (isWaiting(action_)) {
@@ -94,19 +97,19 @@ void BtSettingsReconciler::onTimeout() noexcept
     }
 }
 
-// uses-cert: stamp GOLD 6EF0-E1E6-948B-2632
+// uses-cert: stamp GOLD D178-062B-B8C8-85ED
 void BtSettingsReconciler::newPowerUp() noexcept
 {
     *this = BtSettingsReconciler{};
 }
 
-// uses-cert: stamp GOLD 677E-4AD7-F9EB-309C
+// uses-cert: stamp GOLD 53A8-A339-2AB5-F0EB
 ReconcileAction BtSettingsReconciler::action() const noexcept
 {
     return action_;
 }
 
-// uses-cert: stamp GOLD 6FDA-E68C-CFF2-33A6
+// uses-cert: stamp GOLD 49A2-1F84-BD7F-4ADF
 std::string_view BtSettingsReconciler::lineToSend() const noexcept
 {
     if (action_ != ReconcileAction::Send) {
@@ -119,13 +122,13 @@ std::string_view BtSettingsReconciler::lineToSend() const noexcept
     return atLine(round_.step == Step::Query ? setting.get : setting.set);
 }
 
-// uses-cert: stamp GOLD 6E61-0A94-AAB3-415F
+// uses-cert: stamp GOLD 9E7B-B3DE-EEFC-C1E0
 ReconcileFailure BtSettingsReconciler::failure() const noexcept
 {
     return failure_;
 }
 
-// uses-cert: stamp GOLD 8AD8-9247-F342-4E84
+// uses-cert: stamp GOLD E7DB-F43E-08B8-98CF
 void BtSettingsReconciler::takeReply(const BtEvent& event)
 {
     if (round_.step == Step::Query) {
@@ -135,7 +138,7 @@ void BtSettingsReconciler::takeReply(const BtEvent& event)
     }
 }
 
-// uses-cert: stamp GOLD C05D-ED6E-BB45-6182
+// uses-cert: stamp GOLD B044-0DE7-2FFB-3E95
 void BtSettingsReconciler::compare(const BtEvent& event)
 {
     const Setting& setting = kSettings[round_.setting];
@@ -154,7 +157,7 @@ void BtSettingsReconciler::compare(const BtEvent& event)
     }
 }
 
-// uses-cert: stamp GOLD 07F5-2626-728A-1C2E
+// uses-cert: stamp GOLD 15CB-EE04-9B75-49AD
 void BtSettingsReconciler::advance() noexcept
 {
     ++round_.setting;
@@ -170,7 +173,7 @@ void BtSettingsReconciler::advance() noexcept
     }
 }
 
-// uses-cert: stamp GOLD C067-214C-08F2-1C0C
+// uses-cert: stamp GOLD F7F2-D8BF-6859-D6A2
 void BtSettingsReconciler::fail(ReconcileFailure reason) noexcept
 {
     action_ = ReconcileAction::Failed;

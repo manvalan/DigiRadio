@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5883-E89F-1720-7CD2
+// uses-cert: stamp-file GOLD 55FB-C9C9-6930-7058
 /// @file
 /// Tests of the reconciliation of the BT1058 settings on a fake module.
 #include <gtest/gtest.h>
@@ -335,4 +335,22 @@ TEST_F(SettingsFixture, ThereIsALineOnlyToSend)
 
     EXPECT_EQ(reconciler_.action(), ReconcileAction::AwaitReply);
     EXPECT_TRUE(reconciler_.lineToSend().empty());
+}
+
+/// A setting written in a round that then failed still owes its reboot: the
+/// next round, finding every value right, reboots so that the module applies
+/// what was written.
+// uses-cert: stamp GOLD 9D22-96C4-491D-F809
+TEST_F(SettingsFixture, AWriteBeforeAFailureStillOwesTheReboot)
+{
+    reachAuxSet();
+    hear("OK");
+    send();
+    reconciler_.onTimeout();
+    values_.aux = "3";
+
+    runRound();
+
+    EXPECT_EQ(reboots(), 1);
+    EXPECT_EQ(reconciler_.action(), ReconcileAction::AwaitRestart);
 }
