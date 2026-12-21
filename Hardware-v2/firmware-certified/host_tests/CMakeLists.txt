@@ -546,8 +546,10 @@ add_library(net_api
   ../components/net_api/src/tuner_list_codec.cpp
   ../components/net_api/src/tuner_request_codec.cpp
   ../components/net_api/src/audio_serialize_codec.cpp
-  ../components/net_api/src/audio_parse_codec.cpp)
+  ../components/net_api/src/audio_parse_codec.cpp
+  ../components/net_api/src/endpoint_answers.cpp)
 target_include_directories(net_api PUBLIC ../components/net_api/include)
+target_link_libraries(net_api PUBLIC commands boot_core)
 
 add_executable(json_reader_parse_tests net_api/json_reader_parse_tests.cpp)
 target_link_libraries(json_reader_parse_tests PRIVATE net_api GTest::gtest_main)
@@ -598,3 +600,7 @@ add_executable(http_unavailable_tests boot_shell/http_unavailable_tests.cpp)
 target_link_libraries(http_unavailable_tests PRIVATE boot_shell_fakes
   GTest::gtest_main)
 add_test(NAME http_unavailable_tests COMMAND http_unavailable_tests)
+
+add_executable(endpoint_answers_tests net_api/endpoint_answers_tests.cpp)
+target_link_libraries(endpoint_answers_tests PRIVATE net_api GTest::gtest_main)
+add_test(NAME endpoint_answers_tests COMMAND endpoint_answers_tests)

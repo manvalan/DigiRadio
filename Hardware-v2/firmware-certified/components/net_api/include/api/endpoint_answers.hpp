@@ -1,0 +1,56 @@
+// uses-cert: stamp-file GOLD 9D07-2FFE-D27C-EF27
+/// @file
+/// The HTTP answers the application endpoints share.
+#pragma once
+
+#include <string>
+#include <string_view>
+
+#include "api/api_error.hpp"
+#include "api/port_failure.hpp"
+#include "boot/http_types.hpp"
+
+namespace api {
+
+/// Family of the port that failed; a time-out has its own status in each.
+enum class PortDomain { Tuner, Audio };
+
+/// How the legacy firmware names the refusal of a request body.
+enum class BodyRule {
+    /// Tune and play: every refusal is invalid_json.
+    AlwaysInvalidJson,
+    /// Seek and audio: unreadable text is invalid_json; a member that is
+    /// absent, of another type or out of range is missing_field.
+    ByMember
+};
+
+/// The reason token of a refused body.
+[[nodiscard]] std::string_view requestErrorToken(BodyRule rule,
+                                                 ApiError error);
+
+/// 400 with the reason of a refused body.
+[[nodiscard]] boot::HttpResponse requestErrorResponse(BodyRule rule,
+                                                      ApiError error);
+
+/// Status and reason of a failed port call, from one table:
+///
+///     failure      tuner  audio  reason
+///     Unavailable  503    503    unavailable
+///     AnalogOff    503    503    analog_off
+///     NotBooted    409    409    not_booted
+///     Timeout      409    500    timeout
+///     Rejected     409    409    rejected
+///     NotFound     404    404    not_found
+///     StoreFailed  500    500    store_failed
+///
+/// Unlike the legacy firmware, a 503 carries an error body, not an empty one.
+[[nodiscard]] boot::HttpResponse portFailureResponse(PortDomain domain,
+                                                     PortFailure failure);
+
+/// 403: the command registry refuses the command.
+[[nodiscard]] boot::HttpResponse forbiddenResponse();
+
+/// 200 with a JSON body.
+[[nodiscard]] boot::HttpResponse okResponse(std::string body);
+
+}  // namespace api

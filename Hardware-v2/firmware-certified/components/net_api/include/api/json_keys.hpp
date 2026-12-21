@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 730D-0FF8-EAC4-2E7A
+// uses-cert: stamp-file GOLD CFB9-2AF6-0BC8-2BAE
 /// @file
 /// Member names and tokens of the app contract, taken from the legacy
 /// firmware.
@@ -100,5 +100,8 @@ constexpr std::string_view kStoreFailed = "store_failed";
 constexpr std::string_view kNotFound = "not_found";
 constexpr std::string_view kTimeout = "timeout";
 constexpr std::string_view kAnalogOff = "analog_off";
+constexpr std::string_view kForbidden = "forbidden";
+constexpr std::string_view kUnavailable = "unavailable";
+constexpr std::string_view kRejected = "rejected";
 
 }  // namespace api::tokens
