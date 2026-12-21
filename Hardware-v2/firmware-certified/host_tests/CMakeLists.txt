@@ -519,6 +519,7 @@ add_library(dsp_core
   ../components/dsp_core/src/fixed_point.cpp
   ../components/dsp_core/src/healthy_read.cpp
   ../components/dsp_core/src/program_image.cpp
+  ../components/dsp_core/src/program_loader.cpp
   ../components/dsp_core/src/safeload.cpp
   ../components/dsp_core/src/spi_frame.cpp)
 target_include_directories(dsp_core PUBLIC ../components/dsp_core/include)
@@ -530,6 +531,7 @@ add_executable(dsp_core_tests
   dsp_core/fixed_point_tests.cpp
   dsp_core/healthy_read_tests.cpp
   dsp_core/program_image_tests.cpp
+  dsp_core/program_loader_tests.cpp
   dsp_core/safeload_tests.cpp
   dsp_core/spi_frame_tests.cpp)
 target_link_libraries(dsp_core_tests PRIVATE dsp_core GTest::gtest_main)
