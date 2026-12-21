@@ -25,6 +25,16 @@ idf_component_register(
         "src/http_status_line.cpp"
         "src/http_server.cpp"
         "src/health_probe.cpp"
+        "src/clock_adapter.cpp"
+        "src/delay_adapter.cpp"
+        "src/permanent_run.cpp"
+        "src/board_health_source.cpp"
+        "src/self_test_runner.cpp"
+        "src/confirm_task.cpp"
+        "src/health_bridge.cpp"
+        "src/idf_clock_api.cpp"
+        "src/idf_delay_api.cpp"
+        "src/idf_task_api.cpp"
     INCLUDE_DIRS "include"
     REQUIRES boot_core esp_partition app_update nvs_flash driver esp_system
              freertos esp_wifi esp_netif esp_event esp_http_server

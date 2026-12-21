@@ -1,0 +1,72 @@
+// uses-cert: stamp-file GOLD 43F9-D2A4-1B6F-737F
+/// @file
+/// Self-test of the board: runs each check on the real board and keeps the
+/// outcome for the confirm policy.
+#pragma once
+
+#include "boot/boot_loop_guard.hpp"
+#include "boot/clock.hpp"
+#include "boot/heartbeat_monitor.hpp"
+#include "boot/self_test_report.hpp"
+#include "boot/self_test_source.hpp"
+#include "boot/slot_table.hpp"
+#include "boot/wifi.hpp"
+#include "boot_shell/esp_nvs_api.hpp"
+#include "boot_shell/health_probe.hpp"
+
+namespace boot_shell {
+
+/// Everything the self-test checks read, as references that must outlive
+/// the runner.
+// uses-cert: stamp GOLD CD11-3A1C-0E7F-6AE0
+struct SelfTestInputs {
+    /// Storage the NVS check opens.
+    IEspNvsApi& nvs;
+    /// Station the Wi-Fi check reads.
+    const boot::IWifi& wifi;
+    /// Loopback probe of the HTTP server.
+    const HealthProbe& probe;
+    /// Heartbeat monitor the task check reads.
+    const boot::HeartbeatMonitor& tasks;
+    /// Clock the task check measures the silence with.
+    const boot::IClock& clock;
+    /// Guard whose last counter write the guard check reads.
+    const boot::BootLoopGuard& guard;
+    /// Slot table the safe-slot check reads.
+    boot::ISlotTable& slots;
+};
+
+/// Runs the six self-test checks. The boot checks run once at the start; the
+/// live checks run at each confirm period. A check that cannot pass yet is
+/// NotRun, which waits; a check that finds a fault is Failed, which rejects.
+// uses-cert: stamp GOLD 7A8C-D2CA-3F62-FF7B
+class SelfTestRunner final : public boot::ISelfTestSource {
+public:
+    /// Runs the checks against the given inputs.
+    explicit SelfTestRunner(SelfTestInputs inputs) noexcept;
+
+    /// Runs the checks that describe the boot: NVS, the guard write and the
+    /// presence of the safe image. Run once, before the start order.
+    void runBootChecks();
+
+    /// Runs the checks that describe the running board: Wi-Fi, the loopback
+    /// probe and the heartbeats. Run at each confirm period.
+    void runLiveChecks();
+
+    /// Outcome of every check as last recorded.
+    [[nodiscard]] boot::SelfTestReport report() const override;
+
+private:
+    [[nodiscard]] boot::CheckResult nvsCheck();
+    [[nodiscard]] boot::CheckResult guardWriteCheck() const;
+    [[nodiscard]] boot::CheckResult safeSlotCheck();
+    [[nodiscard]] boot::CheckResult wifiCheck() const;
+    [[nodiscard]] boot::CheckResult httpCheck() const;
+    [[nodiscard]] boot::CheckResult taskCheck() const;
+    void record(boot::CheckId check, boot::CheckResult outcome);
+
+    SelfTestInputs inputs_;
+    boot::SelfTestReport report_;
+};
+
+}  // namespace boot_shell

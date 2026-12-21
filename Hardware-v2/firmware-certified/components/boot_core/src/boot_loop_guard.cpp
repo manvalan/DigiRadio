@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9E59-56AA-8924-7982
+// uses-cert: stamp-file GOLD 4C99-1194-89BB-B3DF
 /// @file
 /// Decision of the boot loop guard on each boot and clearing on stability.
 
@@ -20,14 +20,14 @@ bool isAbnormal(ResetKind kind) noexcept
 
 }  // namespace
 
-// uses-cert: stamp GOLD 4638-D008-10F1-51B9
+// uses-cert: stamp GOLD 7EB3-FA79-56BC-B7D8
 BootLoopGuard::BootLoopGuard(IResetHistory& history,
                              std::uint8_t maxAbnormal) noexcept
     : history_(history), maxAbnormal_(maxAbnormal)
 {
 }
 
-// uses-cert: stamp GOLD 82AC-D279-D58C-A8F2
+// uses-cert: stamp GOLD 82BE-3BF6-5143-04DB
 void BootLoopGuard::recordBoot() noexcept
 {
     lastWrite_ = {};
@@ -37,27 +37,35 @@ void BootLoopGuard::recordBoot() noexcept
     }
 }
 
-// uses-cert: stamp GOLD 5186-47D3-3DF9-782F
+// uses-cert: stamp GOLD 0983-DD1F-DADC-4794
 void BootLoopGuard::onStable() noexcept
 {
+    stable_ = true;
     if (history_.abnormalCount() != 0) {
         storeCount(0);
     }
 }
 
-// uses-cert: stamp GOLD 23DA-FFE5-FD19-CD66
+/// Whether this boot has been marked stable.
+// uses-cert: stamp GOLD B29A-D4F8-2F75-1316
+bool BootLoopGuard::hasBeenStable() const noexcept
+{
+    return stable_;
+}
+
+// uses-cert: stamp GOLD 6FCE-2BEE-E77B-C157
 GuardAction BootLoopGuard::action() const noexcept
 {
     return action_;
 }
 
-// uses-cert: stamp GOLD 444D-102B-8264-FE88
+// uses-cert: stamp GOLD A77A-11AE-2E55-BB61
 std::expected<void, HistoryError> BootLoopGuard::historyError() const noexcept
 {
     return lastWrite_;
 }
 
-// uses-cert: stamp GOLD ED63-B645-90F1-0F8B
+// uses-cert: stamp GOLD 51DD-30A9-677F-2C27
 void BootLoopGuard::decideAbnormalBoot() noexcept
 {
     const std::uint8_t count = history_.abnormalCount();
@@ -70,7 +78,7 @@ void BootLoopGuard::decideAbnormalBoot() noexcept
     }
 }
 
-// uses-cert: stamp GOLD F4FB-A67A-BE6D-B644
+// uses-cert: stamp GOLD 9864-3032-CE82-883A
 void BootLoopGuard::storeCount(std::uint8_t count) noexcept
 {
     lastWrite_ = history_.storeAbnormalCount(count);

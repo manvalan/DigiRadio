@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E061-862A-E180-1D3D
+// uses-cert: stamp-file GOLD 08F0-737E-6CB7-AFE6
 /// @file
 /// Values of the ESP-IDF interface the boot shell depends on: result codes,
 /// partition subtypes and the reset-cause table size.
@@ -29,6 +29,9 @@ constexpr std::size_t kIdfPasswordFieldBytes = 64;
 
 /// Result code of a generic failure (ESP_FAIL).
 constexpr std::int32_t kEspFail = -1;
+
+/// Result code of a FreeRTOS call that started what it was asked (pdPASS).
+constexpr std::int32_t kFreeRtosPass = 1;
 
 /// Host of the loopback probe: the board probes its own HTTP server.
 constexpr char kLoopbackHost[] = "127.0.0.1";

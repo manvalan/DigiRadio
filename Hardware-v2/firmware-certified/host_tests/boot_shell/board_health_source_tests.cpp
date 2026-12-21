@@ -1,0 +1,201 @@
+// uses-cert: stamp-file GOLD 6A2A-AAA1-5FAA-F29C
+/// @file
+/// Host tests of the board health source: every field of the report comes
+/// from its live or recorded source, and a read changes nothing.
+
+#include <cstdint>
+#include <string>
+#include <vector>
+
+#include <gtest/gtest.h>
+
+#include "../boot_core/fakes.hpp"
+#include "../boot_core/fakes_io.hpp"
+#include "boot/boot_constants.hpp"
+#include "boot/boot_loop_guard.hpp"
+#include "boot/heartbeat_monitor.hpp"
+#include "board_rigs.hpp"
+#include "boot_shell/board_health_source.hpp"
+#include "boot/ota_endpoint.hpp"
+#include "boot_shell/http_server.hpp"
+#include "boot_shell/idf_ota_sink.hpp"
+#include "boot_shell/task_constants.hpp"
+#include "fake_boot_parts.hpp"
+#include "fake_esp_http_api.hpp"
+#include "fake_timing_apis.hpp"
+#include "shell_fixture.hpp"
+#include "shell_test_constants.hpp"
+
+namespace {
+
+using boot::HistoryHealth;
+using boot::ResetKind;
+using boot::SlotContent;
+using boot_shell_test::FakeEspHttpApi;
+using boot_shell_test::FakeHttpExchange;
+using boot_shell_test::productionImage;
+
+}  // namespace
+
+/// Fixture: a board whose sources the tests drive. The slots are the real
+/// slot table over the fake flash, so the slot facts read the flash.
+// uses-cert: stamp GOLD F640-2638-038F-1989
+class BoardHealthFixture : public boot_shell_test::OtaFixture {
+protected:
+    /// Reads the health report of the board.
+    // uses-cert: stamp GOLD 8D8C-EB98-AB8C-4EA9
+    boot::HealthReport report() const { return health_.report(); }
+
+    /// Starts the HTTP server and expects success.
+    // uses-cert: stamp GOLD 3C63-610E-30DA-7329
+    void startServer() { ASSERT_TRUE(rig_.server.start().has_value()); }
+
+    /// Serves one request to the health route, as a client would.
+    // uses-cert: stamp GOLD F6BA-29F7-BDF7-6ABB
+    void serveHealthRequest()
+    {
+        FakeHttpExchange exchange{std::string()};
+        ASSERT_TRUE(rig_.http.deliver(boot::HttpMethod::Get, boot::kHealthPath,
+                                  exchange)
+                        .has_value());
+    }
+
+    /// Refreshes the slot facts and expects success.
+    // uses-cert: stamp GOLD AB24-F0B2-1469-2345
+    void refreshSlots()
+    {
+        ASSERT_TRUE(health_.refreshSlotFacts().has_value());
+    }
+
+    /// Image that holds the safe marker, for the other slot.
+    // uses-cert: stamp GOLD BBEE-3124-D203-D1D3
+    static std::vector<std::uint8_t> safeImage()
+    {
+        return boot_shell_test::imageWithMarkerAt(
+            boot_shell_test::kMarkerMidOffset);
+    }
+
+    boot_shell_test::ServerRig rig_{ota_, table_};
+    boot_shell_test::RecordRig records_;
+    boot_shell_test::RuntimeRig runtime_;
+    boot_shell::BoardHealthSource health_{
+        boot_shell::LiveSources{runtime_.clock, runtime_.station,
+                                rig_.server, runtime_.monitor},
+        boot_shell::RecordSources{records_.guard, records_.history,
+                                  table_}};
+};
+
+
+/// The uptime in the report is the uptime of the clock.
+// uses-cert: stamp GOLD B991-E26C-3E3A-0486
+TEST_F(BoardHealthFixture, UptimeComesFromTheClock)
+{
+    runtime_.clock.setNowMs(boot_shell_test::kSampleUptimeMs);
+    EXPECT_EQ(report().snapshot.uptimeMs, boot_shell_test::kSampleUptimeMs);
+}
+
+/// The Wi-Fi flag follows the link of the station.
+// uses-cert: stamp GOLD 79F6-55E9-3395-67EC
+TEST_F(BoardHealthFixture, WifiFlagFollowsTheStation)
+{
+    EXPECT_FALSE(report().snapshot.wifiConnected);
+    runtime_.station.linkUp();
+    EXPECT_TRUE(report().snapshot.wifiConnected);
+    runtime_.station.linkDown();
+    EXPECT_FALSE(report().snapshot.wifiConnected);
+}
+
+/// The HTTP flag is set only after the server has answered a request.
+// uses-cert: stamp GOLD F417-2357-F1C9-81CE
+TEST_F(BoardHealthFixture, HttpFlagNeedsAServedRequest)
+{
+    startServer();
+    EXPECT_FALSE(report().snapshot.httpResponding);
+    serveHealthRequest();
+    EXPECT_TRUE(report().snapshot.httpResponding);
+}
+
+/// A supervised task that has been silent past the timeout is stuck.
+// uses-cert: stamp GOLD 2437-D3B3-F01E-7C31
+TEST_F(BoardHealthFixture, StuckTaskComesFromTheMonitor)
+{
+    ASSERT_TRUE(runtime_.monitor.registerTask(boot_shell::kConfirmTaskId, 0)
+                    .has_value());
+    runtime_.clock.setNowMs(boot::kHeartbeatTimeoutMs);
+    EXPECT_FALSE(report().snapshot.taskStuck);
+    runtime_.clock.setNowMs(boot::kHeartbeatTimeoutMs + 1);
+    EXPECT_TRUE(report().snapshot.taskStuck);
+}
+
+/// A failed write of the counter shows in the history flag of the report.
+// uses-cert: stamp GOLD 5AF3-E855-7433-92EC
+TEST_F(BoardHealthFixture, FailedCounterWriteIsReported)
+{
+    EXPECT_EQ(report().snapshot.historyWrite, HistoryHealth::Ok);
+    records_.history.failWrites();
+    records_.history.setLastReset(ResetKind::Panic);
+    records_.guard.recordBoot();
+    EXPECT_EQ(report().snapshot.historyWrite, HistoryHealth::WriteFailed);
+}
+
+/// The reset cause and the abnormal count come from the reset history.
+// uses-cert: stamp GOLD B0C3-1234-8D2C-E333
+TEST_F(BoardHealthFixture, ResetAndCountComeFromTheHistory)
+{
+    records_.history.setLastReset(ResetKind::Watchdog);
+    records_.history.setAbnormalCount(boot_shell_test::kStoredCount);
+    EXPECT_EQ(report().reset, ResetKind::Watchdog);
+    EXPECT_EQ(report().abnormalCount, boot_shell_test::kStoredCount);
+}
+
+/// Before the first refresh no slot is known: empty, and no safe slot.
+// uses-cert: stamp GOLD A604-022D-1B38-1B68
+TEST_F(BoardHealthFixture, SlotFactsAreEmptyBeforeTheFirstRefresh)
+{
+    EXPECT_EQ(report().runningContent, SlotContent::Empty);
+    EXPECT_FALSE(report().safeSlotAvailable);
+}
+
+/// A production image on both slots: nothing safe is available.
+// uses-cert: stamp GOLD 6B2B-A81E-DBED-DAC7
+TEST_F(BoardHealthFixture, RefreshSeesProductionAndNoSafeSlot)
+{
+    installSlot(boot_shell_test::kRunningSlotIndex, productionImage());
+    installSlot(boot_shell_test::kOtherSlotIndex, productionImage());
+    refreshSlots();
+    EXPECT_EQ(report().runningContent, SlotContent::Production);
+    EXPECT_FALSE(report().safeSlotAvailable);
+}
+
+/// A safe image on the other slot is reported as available.
+// uses-cert: stamp GOLD D843-423E-522E-AA10
+TEST_F(BoardHealthFixture, RefreshSeesASafeSlotOnTheOtherSlot)
+{
+    installSlot(boot_shell_test::kRunningSlotIndex, productionImage());
+    installSlot(boot_shell_test::kOtherSlotIndex, safeImage());
+    refreshSlots();
+    EXPECT_TRUE(report().safeSlotAvailable);
+}
+
+/// Reading the report many times changes no state: the only calls it makes
+/// are the reads of the reset cause, and no write reaches the history.
+// uses-cert: stamp GOLD B4C3-140E-1581-2646
+TEST_F(BoardHealthFixture, ReportIsAReadThatChangesNothing)
+{
+    for (std::size_t read = 0; read < boot_shell_test::kRepeatedProbes;
+         ++read) {
+        static_cast<void>(report());
+    }
+    EXPECT_EQ(records_.log.calls().size(),
+              boot_shell_test::kRepeatedProbes);
+    EXPECT_FALSE(report().confirmed);
+}
+
+/// Once the guard is marked stable, the report says the image is confirmed.
+// uses-cert: stamp GOLD C982-3CD7-A559-37FE
+TEST_F(BoardHealthFixture, ConfirmedComesFromTheStableMark)
+{
+    EXPECT_FALSE(report().confirmed);
+    records_.guard.onStable();
+    EXPECT_TRUE(report().confirmed);
+}

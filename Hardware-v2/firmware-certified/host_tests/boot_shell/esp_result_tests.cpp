@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D47A-DAD3-5FD3-FB0B
+// uses-cert: stamp-file GOLD 20A5-1399-786F-01CA
 /// @file
 /// Tests of the helpers that turn ESP-IDF codes into command results.
 #include <cstdint>
@@ -46,3 +46,19 @@ TEST(EspResult, FailureCodeDropsTheValue)
 }
 
 }  // namespace
+
+/// A FreeRTOS call that returns pdPASS is a success with no value.
+// uses-cert: stamp GOLD 1A43-B17A-F1B1-BDA0
+TEST(EspResultTest, FreeRtosPassIsSuccess)
+{
+    EXPECT_TRUE(boot_shell::statusOfFreeRtos(boot_shell::kFreeRtosPass));
+}
+
+/// Any other FreeRTOS return is a failure reported as the generic code.
+// uses-cert: stamp GOLD C41C-A969-2405-7076
+TEST(EspResultTest, OtherFreeRtosReturnIsTheGenericFailure)
+{
+    const auto failed = boot_shell::statusOfFreeRtos(0);
+    ASSERT_FALSE(failed.has_value());
+    EXPECT_EQ(failed.error(), boot_shell::kEspFail);
+}

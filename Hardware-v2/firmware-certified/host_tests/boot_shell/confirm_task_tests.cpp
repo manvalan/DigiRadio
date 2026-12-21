@@ -1,0 +1,247 @@
+// uses-cert: stamp-file GOLD 7F8F-C1E8-8442-3BFC
+/// @file
+/// Host tests of the confirm task: it starts one task, beats, checks and asks
+/// the application at each period, and never confirms before the window.
+
+#include <cstddef>
+#include <cstdint>
+
+#include <gtest/gtest.h>
+
+#include "../boot_core/fakes.hpp"
+#include "../boot_core/fakes_io.hpp"
+#include "boot/application.hpp"
+#include "boot/boot_constants.hpp"
+#include "boot/ota_endpoint.hpp"
+#include "boot/boot_loop_guard.hpp"
+#include "boot/health_report.hpp"
+#include "boot/heartbeat_monitor.hpp"
+#include "board_rigs.hpp"
+#include "boot_shell/confirm_task.hpp"
+#include "boot_shell/http_server.hpp"
+#include "boot_shell/idf_ota_sink.hpp"
+#include "boot_shell/self_test_runner.hpp"
+#include "boot_shell/task_constants.hpp"
+#include "fake_boot_parts.hpp"
+#include "fake_esp_http_api.hpp"
+#include "fake_esp_nvs_api.hpp"
+#include "fake_timing_apis.hpp"
+#include "shell_fixture.hpp"
+#include "shell_test_constants.hpp"
+
+namespace {
+
+/// Periods that reach the minimum window: the last tick before it.
+constexpr std::size_t kPeriodsBeforeWindow =
+    boot::kMinimumStabilityWindowMs / boot::kConfirmPollMs;
+
+/// A supervised task that is not the confirm task, for the stuck case.
+constexpr auto kOtherTask = static_cast<boot::TaskId>(2);
+
+/// Health of a board that is working, at the approved window.
+// uses-cert: stamp GOLD BFB2-B72B-7452-C4DA
+boot::HealthReport healthyReport()
+{
+    boot::HealthReport report{};
+    report.snapshot = boot::HealthSnapshot{0, true, true, false,
+                                           boot::HistoryHealth::Ok};
+    report.reset = boot::ResetKind::PowerOn;
+    report.runningIndex = boot_shell_test::kRunningSlotIndex;
+    report.runningContent = boot::SlotContent::Production;
+    report.safeSlotAvailable = true;
+    report.confirmed = false;
+    return report;
+}
+
+}  // namespace
+
+/// Fixture: a real self-test runner and application over fakes, so that the
+/// confirm task decides from the same checks the board would run.
+// uses-cert: stamp GOLD 0225-888C-B185-0DB4
+class ConfirmTaskFixture : public boot_shell_test::OtaFixture {
+protected:
+    /// Parts of the task over the fixture, with the given stop condition.
+    // uses-cert: stamp GOLD E9D8-58F2-795A-5308
+    boot_shell::ConfirmTaskParts partsWith(const boot::IRunCondition& run)
+    {
+        return boot_shell::ConfirmTaskParts{
+            app_.application, runner_, runtime_.monitor, runtime_.clock,
+            runtime_.clock, run};
+    }
+
+    /// Stop condition that runs the given number of periods from now.
+    // uses-cert: stamp GOLD 09BE-FBC1-BAC1-4195
+    boot_shell_test::RunUntil untilPeriods(std::size_t periods) const
+    {
+        return boot_shell_test::RunUntil(
+            runtime_.clock,
+            static_cast<std::uint32_t>(periods * boot::kConfirmPollMs));
+    }
+
+    /// Starts the task and expects success.
+    // uses-cert: stamp GOLD AA66-EBA0-31CB-3159
+    void startTask(boot_shell::ConfirmTask& task)
+    {
+        ASSERT_TRUE(task.start().has_value());
+    }
+
+    /// Board whose every check passes, with the link up and the server on.
+    // uses-cert: stamp GOLD 805B-7CD6-9A37-72DC
+    void arrangeHealthyBoard()
+    {
+        runtime_.station.linkUp();
+        installSlot(boot_shell_test::kOtherSlotIndex,
+                    boot_shell_test::imageWithMarkerAt(
+                        boot_shell_test::kMarkerMidOffset));
+        ASSERT_TRUE(rig_.server.start().has_value());
+        runner_.runBootChecks();
+        app_.health.setReport(healthyReport());
+    }
+
+    /// Number of confirmations the control received.
+    // uses-cert: stamp GOLD 1A91-D28F-0CF5-DAFA
+    std::size_t confirmationCount() const
+    {
+        return static_cast<std::size_t>(rig_.control.confirms);
+    }
+
+    /// Number of rejections the control received.
+    // uses-cert: stamp GOLD 804D-6892-C613-1AA4
+    std::size_t rejectionCount() const
+    {
+        return static_cast<std::size_t>(rig_.control.rejects);
+    }
+
+    boot_shell_test::ServerRig rig_{ota_, table_};
+    boot_shell_test::RecordRig records_;
+    boot_shell_test::RuntimeRig runtime_;
+    boot_shell::HealthProbe probe_{rig_.http};
+    boot_shell::SelfTestRunner runner_{boot_shell::SelfTestInputs{
+        runtime_.nvs, runtime_.station, probe_, runtime_.monitor,
+        runtime_.clock, records_.guard, table_}};
+    boot_shell_test::AppRig app_{
+        boot_shell_test::AppWiring{records_, rig_, table_, runner_}};
+    boot_shell_test::FakeEspTaskApi tasks_;
+};
+
+/// Starting the task creates one task with the confirm name, the approved
+/// stack and the approved priority.
+// uses-cert: stamp GOLD 88E1-D58C-1672-22FD
+TEST_F(ConfirmTaskFixture, StartCreatesTheConfirmTask)
+{
+    const auto run = untilPeriods(0);
+    boot_shell::ConfirmTask task(tasks_, partsWith(run));
+    startTask(task);
+    ASSERT_TRUE(tasks_.started().has_value());
+    EXPECT_STREQ(tasks_.started()->name, boot_shell::kConfirmTaskName);
+    EXPECT_EQ(tasks_.started()->stackWords,
+              boot_shell::kConfirmTaskStackWords);
+    EXPECT_EQ(tasks_.started()->priority, boot_shell::kConfirmTaskPriority);
+}
+
+/// A task the system refuses to create is reported, not hidden.
+// uses-cert: stamp GOLD DEC3-E414-A87C-1596
+TEST_F(ConfirmTaskFixture, RefusedTaskCreationIsReported)
+{
+    tasks_.failWith(boot_shell::kEspFail);
+    const auto run = untilPeriods(0);
+    boot_shell::ConfirmTask task(tasks_, partsWith(run));
+    const auto started = task.start();
+    ASSERT_FALSE(started.has_value());
+    EXPECT_EQ(started.error(), boot::BootError::TaskStartFailed);
+}
+
+/// Just before the minimum window nothing is confirmed.
+// uses-cert: stamp GOLD 1923-AE09-607A-BBBB
+TEST_F(ConfirmTaskFixture, NothingIsConfirmedBeforeTheMinimumWindow)
+{
+    arrangeHealthyBoard();
+    const auto run = untilPeriods(kPeriodsBeforeWindow);
+    boot_shell::ConfirmTask task(tasks_, partsWith(run));
+    startTask(task);
+    task.runPeriods();
+    EXPECT_EQ(confirmationCount(), 0U);
+    EXPECT_EQ(rejectionCount(), 0U);
+}
+
+/// At the minimum window, with every check passed, the image is confirmed.
+// uses-cert: stamp GOLD D952-ACBA-3213-643A
+TEST_F(ConfirmTaskFixture, TheImageIsConfirmedAtTheMinimumWindow)
+{
+    arrangeHealthyBoard();
+    const auto run = untilPeriods(kPeriodsBeforeWindow + 1);
+    boot_shell::ConfirmTask task(tasks_, partsWith(run));
+    startTask(task);
+    task.runPeriods();
+    EXPECT_EQ(confirmationCount(), 1U);
+}
+
+/// A check that has not passed yet keeps the image waiting, however long the
+/// board runs.
+// uses-cert: stamp GOLD 2198-E339-B25B-20B8
+TEST_F(ConfirmTaskFixture, ANotRunCheckBlocksTheConfirmation)
+{
+    arrangeHealthyBoard();
+    runtime_.station.linkDown();
+    const auto run = untilPeriods(kPeriodsBeforeWindow * 2);
+    boot_shell::ConfirmTask task(tasks_, partsWith(run));
+    startTask(task);
+    task.runPeriods();
+    EXPECT_EQ(confirmationCount(), 0U);
+    EXPECT_EQ(rejectionCount(), 0U);
+}
+
+/// A check that has found a fault rejects the image at once.
+// uses-cert: stamp GOLD 713D-1163-95F8-9E95
+TEST_F(ConfirmTaskFixture, AFailedCheckRejectsTheImageAtOnce)
+{
+    arrangeHealthyBoard();
+    ASSERT_TRUE(runtime_.monitor.registerTask(kOtherTask, 0).has_value());
+    runtime_.clock.setNowMs(boot::kHeartbeatTimeoutMs + 1);
+    const boot_shell_test::RunUntil run(
+        runtime_.clock, boot::kHeartbeatTimeoutMs + boot::kConfirmPollMs + 1);
+    boot_shell::ConfirmTask task(tasks_, partsWith(run));
+    task.runPeriods();
+    EXPECT_EQ(rejectionCount(), 1U);
+    EXPECT_EQ(confirmationCount(), 0U);
+}
+
+/// Once the image is confirmed, later periods do nothing more.
+// uses-cert: stamp GOLD 399D-81D9-34A2-3F3F
+TEST_F(ConfirmTaskFixture, AConfirmedImageIsConfirmedOnlyOnce)
+{
+    arrangeHealthyBoard();
+    const auto run = untilPeriods(kPeriodsBeforeWindow + 1
+                                  + boot_shell_test::kExtraPeriods);
+    boot_shell::ConfirmTask task(tasks_, partsWith(run));
+    startTask(task);
+    task.runPeriods();
+    EXPECT_EQ(confirmationCount(), 1U);
+}
+
+/// Each period beats the heartbeat of the confirm task, so a task that runs
+/// past the timeout is not seen as stuck.
+// uses-cert: stamp GOLD 840F-6D31-62EE-BA76
+TEST_F(ConfirmTaskFixture, EachPeriodBeatsTheHeartbeat)
+{
+    arrangeHealthyBoard();
+    const boot_shell_test::RunUntil run(
+        runtime_.clock, boot::kHeartbeatTimeoutMs + boot::kConfirmPollMs + 1);
+    boot_shell::ConfirmTask task(tasks_, partsWith(run));
+    startTask(task);
+    runtime_.clock.setNowMs(boot::kHeartbeatTimeoutMs + 1);
+    task.runPeriods();
+    EXPECT_FALSE(runtime_.monitor.anyStuck(runtime_.clock.nowMs()));
+}
+
+/// When the loop ends, the task parks itself so its stack stays alive.
+// uses-cert: stamp GOLD 0421-F2C9-3EA2-1CAB
+TEST_F(ConfirmTaskFixture, WhenTheLoopEndsTheTaskParksItself)
+{
+    const auto run = untilPeriods(0);
+    boot_shell::ConfirmTask task(tasks_, partsWith(run));
+    startTask(task);
+    const boot_shell::TaskSpec& spec = *tasks_.started();
+    spec.entry(spec.context);
+    EXPECT_TRUE(tasks_.suspended());
+}

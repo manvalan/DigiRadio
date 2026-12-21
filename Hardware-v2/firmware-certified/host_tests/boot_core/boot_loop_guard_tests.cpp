@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3F96-6E16-1981-1207
+// uses-cert: stamp-file GOLD 43BB-8571-8338-FAB4
 /// @file
 /// Host tests of the boot loop guard that counts abnormal resets in a row.
 
@@ -202,4 +202,21 @@ TEST_F(BootLoopGuardTest, ThreeBrownoutsGoToSafe)
     repeatBoots(history_, brownout, kBootsBelowLimit);
     EXPECT_EQ(bootAfter(history_, brownout).action(),
               boot::GuardAction::GoToSafe);
+}
+
+/// A guard that has not seen an onStable() is not stable.
+// uses-cert: stamp GOLD C142-00C9-ED2E-9EDA
+TEST_F(BootLoopGuardTest, AFreshGuardIsNotStable)
+{
+    boot::BootLoopGuard guard(history_, boot::kMaxAbnormalResets);
+    EXPECT_FALSE(guard.hasBeenStable());
+}
+
+/// onStable() marks the boot stable, even when there is no counter to clear.
+// uses-cert: stamp GOLD D52A-3872-4275-92FF
+TEST_F(BootLoopGuardTest, OnStableMarksTheBootStable)
+{
+    boot::BootLoopGuard guard(history_, boot::kMaxAbnormalResets);
+    guard.onStable();
+    EXPECT_TRUE(guard.hasBeenStable());
 }

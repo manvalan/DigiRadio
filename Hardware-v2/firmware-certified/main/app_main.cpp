@@ -1,15 +1,16 @@
-// uses-cert: stamp-file GOLD 72BD-4A13-703C-002F
+// uses-cert: stamp-file GOLD E63B-4EC2-19CD-11F4
 /// @file
-/// Entry point of the certified firmware (chapter 0 skeleton).
+/// Entry point of the certified firmware: builds the board and runs the boot.
 
-#include "core/identity.hpp"
+#include "wiring.hpp"
 
-/// Starts the firmware. The skeleton does nothing yet: it does not touch
-/// the flash, the OTA state or the recovery slot, and it never confirms
-/// the running image (confirmation arrives with the health policy of
-/// chapter 1).
-// uses-cert: stamp GOLD CA5D-6199-D054-8251
+/// Builds the board in this frame and runs the boot. The confirm task keeps
+/// pointers into the board, so the entry point parks its own task instead of
+/// returning: the board stays alive while the other tasks run.
+// uses-cert: stamp GOLD C5AB-5326-BA6C-8E16
 extern "C" void app_main(void)
 {
-    core::skeleton_name();
+    firmware::Board board;
+    firmware::runBoot(board);
+    board.seams.time.tasks.suspendCurrent();
 }

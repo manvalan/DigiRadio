@@ -151,7 +151,14 @@ add_library(boot_shell_logic
   ../components/boot_shell/src/http_server.cpp
   ../components/boot_shell/src/health_probe.cpp
   ../components/boot_shell/src/http_answer.cpp
-  ../components/boot_shell/src/http_status_line.cpp)
+  ../components/boot_shell/src/http_status_line.cpp
+  ../components/boot_shell/src/clock_adapter.cpp
+  ../components/boot_shell/src/delay_adapter.cpp
+  ../components/boot_shell/src/permanent_run.cpp
+  ../components/boot_shell/src/board_health_source.cpp
+  ../components/boot_shell/src/self_test_runner.cpp
+  ../components/boot_shell/src/confirm_task.cpp
+  ../components/boot_shell/src/health_bridge.cpp)
 target_include_directories(boot_shell_logic PUBLIC
   ../components/boot_shell/include)
 target_link_libraries(boot_shell_logic PUBLIC boot_core)
@@ -163,7 +170,9 @@ add_library(boot_shell_fakes
   boot_shell/fake_esp_board.cpp
   boot_shell/fake_esp_wifi_api.cpp
   boot_shell/fake_esp_http_api.cpp
-  boot_shell/scripted_slot_table.cpp)
+  boot_shell/scripted_slot_table.cpp
+  boot_shell/fake_timing_apis.cpp
+  boot_shell/board_rigs.cpp)
 target_include_directories(boot_shell_fakes PUBLIC boot_shell)
 target_link_libraries(boot_shell_fakes PUBLIC boot_shell_logic GTest::gtest)
 
@@ -231,6 +240,34 @@ target_link_libraries(http_status_line_tests PRIVATE boot_shell_fakes
   GTest::gtest_main)
 add_test(NAME http_status_line_tests COMMAND http_status_line_tests)
 
+add_executable(clock_adapter_tests boot_shell/clock_adapter_tests.cpp)
+target_link_libraries(clock_adapter_tests PRIVATE boot_shell_fakes
+  GTest::gtest_main)
+add_test(NAME clock_adapter_tests COMMAND clock_adapter_tests)
+add_executable(delay_adapter_tests boot_shell/delay_adapter_tests.cpp)
+target_link_libraries(delay_adapter_tests PRIVATE boot_shell_fakes
+  GTest::gtest_main)
+add_test(NAME delay_adapter_tests COMMAND delay_adapter_tests)
+add_executable(permanent_run_tests boot_shell/permanent_run_tests.cpp)
+target_link_libraries(permanent_run_tests PRIVATE boot_shell_fakes
+  GTest::gtest_main)
+add_test(NAME permanent_run_tests COMMAND permanent_run_tests)
+add_executable(board_health_source_tests boot_shell/board_health_source_tests.cpp)
+target_link_libraries(board_health_source_tests PRIVATE boot_shell_fakes
+  GTest::gtest_main)
+add_test(NAME board_health_source_tests COMMAND board_health_source_tests)
+add_executable(self_test_runner_tests boot_shell/self_test_runner_tests.cpp)
+target_link_libraries(self_test_runner_tests PRIVATE boot_shell_fakes
+  GTest::gtest_main)
+add_test(NAME self_test_runner_tests COMMAND self_test_runner_tests)
+add_executable(confirm_task_tests boot_shell/confirm_task_tests.cpp)
+target_link_libraries(confirm_task_tests PRIVATE boot_shell_fakes
+  GTest::gtest_main)
+add_test(NAME confirm_task_tests COMMAND confirm_task_tests)
+add_executable(health_bridge_tests boot_shell/health_bridge_tests.cpp)
+target_link_libraries(health_bridge_tests PRIVATE boot_shell_fakes
+  GTest::gtest_main)
+add_test(NAME health_bridge_tests COMMAND health_bridge_tests)
 add_test(NAME partitions_match_firmware
   COMMAND ${CMAKE_COMMAND} -E compare_files
           ${CMAKE_CURRENT_SOURCE_DIR}/../partitions.csv

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 53A3-0EF3-8B05-CFDD
+// uses-cert: stamp-file GOLD 269B-9AA1-FF61-D516
 /// @file
 /// Constants used only by the boot-shell host tests: byte patterns, image
 /// offsets and the ESP-IDF error codes the fakes return.
@@ -92,5 +92,26 @@ constexpr std::size_t kTinyBlockBytes = 2;
 
 /// Body of the request that the body-reader test streams in blocks.
 constexpr char kStreamedBody[] = "abcde";
+
+/// Uptime the timing fakes report in the adapter tests, in milliseconds.
+constexpr std::uint32_t kSampleUptimeMs = 1234;
+
+/// Microseconds below one whole millisecond, which the clock must drop.
+constexpr std::uint64_t kSubMillisecondMicros = 999;
+
+/// Delay the adapter tests ask for, in milliseconds.
+constexpr std::uint32_t kSampleDelayMs = 20;
+
+/// Stack size the task tests ask for, in words.
+constexpr std::uint32_t kSampleStackWords = 2048;
+
+/// Priority the task tests ask for.
+constexpr std::uint32_t kSamplePriority = 3;
+
+/// Timeline step of the confirm task tests, in milliseconds (one period).
+constexpr std::uint32_t kConfirmPeriodsForWindow = 600;
+
+/// Extra periods the confirm task tests run after the window.
+constexpr std::size_t kExtraPeriods = 5;
 
 }  // namespace boot_shell_test

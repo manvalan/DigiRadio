@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D96F-D9B6-8417-B042
+// uses-cert: stamp-file GOLD F280-91B2-D237-CED6
 /// @file
 /// Turns the raw codes of ESP-IDF calls into EspResult values. The forwarders
 /// of the seam use these helpers, so that a command returns only its result.
@@ -17,6 +17,18 @@ namespace boot_shell {
 {
     if (code != kEspOk) {
         return std::unexpected(code);
+    }
+    return {};
+}
+
+/// Result of a FreeRTOS call with no value: success when it returned pdPASS,
+/// otherwise the code it returned as a failure.
+// uses-cert: stamp GOLD 15D5-5536-BEF3-13BE
+[[nodiscard]] inline EspResult<void> statusOfFreeRtos(
+    std::int32_t freeRtosCode) noexcept
+{
+    if (freeRtosCode != kFreeRtosPass) {
+        return std::unexpected(kEspFail);
     }
     return {};
 }
