@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A710-98B9-6F9D-FAE5
+// uses-cert: stamp-file GOLD AFE0-82B8-6156-188C
 /// @file
 /// Limits of the saved stations and of the preset keys.
 #pragma once
@@ -54,6 +54,11 @@ inline constexpr std::size_t kStationNameLengthOffset = 17;
 inline constexpr std::size_t kStationNameOffset = 18;
 inline constexpr std::size_t kStationRecordBytes =
     kStationNameOffset + kMaxStationNameBytes;
+
+/// Longest station blob: header, a full list and the CRC word at the end.
+inline constexpr std::size_t kStationBlobMaxBytes =
+    kStationBlobHeaderBytes + kMaxStations * kStationRecordBytes +
+    kStationBlobWordBytes;
 
 /// Text the caller sends to confirm the reset of an unreadable list.
 inline constexpr char kStationsResetConfirmation[] = "erase-stations";
