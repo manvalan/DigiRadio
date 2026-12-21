@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 72A5-4CA0-215F-8E34
+// uses-cert: stamp-file GOLD 4AE3-6C29-9A1A-EE7B
 /// @file
 /// The station list, kept in the key-value store.
 #pragma once
@@ -16,7 +16,7 @@ namespace svc {
 enum class StationLoadError : std::uint8_t { ReadFailed, Corrupt };
 
 /// Station list in RAM, backed by the stored blob.
-// uses-cert: stamp GOLD 368F-3EF7-8FBA-F44B
+// uses-cert: stamp GOLD 105F-747E-0B2D-3DA8
 class StationStore {
 public:
     /// Starts empty; load() brings in the saved list.
@@ -29,7 +29,14 @@ public:
     /// The stations, first to last.
     [[nodiscard]] const std::vector<Station>& list() const;
 
+    /// Appends a station and saves the list.
+    [[nodiscard]] std::expected<void, StationListError> add(Station station);
+
 private:
+    /// Writes the changed list and only then makes it the current one.
+    [[nodiscard]] std::expected<void, StationListError> commit(
+        StationList next);
+
     IKeyValueStore& store_;
     StationList list_;
 };

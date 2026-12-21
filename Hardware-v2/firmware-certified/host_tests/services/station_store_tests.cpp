@@ -1,10 +1,11 @@
-// uses-cert: stamp-file GOLD 0878-ECA7-4CBB-05CC
+// uses-cert: stamp-file GOLD 8639-5A09-7A2C-71C3
 /// @file
 /// Tests of the station list kept in the key-value store.
 #include <gtest/gtest.h>
 
 #include <cstddef>
 #include <cstdint>
+#include <optional>
 #include <vector>
 
 #include "fake_key_value_store.hpp"
@@ -16,6 +17,7 @@
 namespace {
 
 using namespace station_test;
+using svc::StationListError;
 using svc::StationLoadError;
 using svc::StationStore;
 
@@ -36,6 +38,25 @@ std::vector<std::uint8_t> savedBlob()
     svc::StationList list;
     EXPECT_TRUE(list.add(numbered(0)).has_value());
     return svc::StationBlobCodec::encode(list);
+}
+
+/// The frequencies of the store, in its order.
+// uses-cert: stamp GOLD 9447-5843-B97A-98A1
+std::vector<std::optional<std::uint32_t>> order(const StationStore& store)
+{
+    std::vector<std::optional<std::uint32_t>> khz;
+    for (const auto& station : store.list()) {
+        khz.push_back(station.fmKhz());
+    }
+    return khz;
+}
+
+/// The frequencies of the numbered stations, in the order given.
+template <typename... Numbers>
+// uses-cert: stamp GOLD 49D8-16A9-265E-D1E7
+std::vector<std::optional<std::uint32_t>> orderOf(Numbers... numbers)
+{
+    return {numbered(numbers).fmKhz()...};
 }
 
 }  // namespace
@@ -93,4 +114,47 @@ TEST(StationStoreTest, ReportsAFailedRead)
     EXPECT_EQ(store.load().error(), StationLoadError::ReadFailed);
     EXPECT_TRUE(store.list().empty());
     EXPECT_EQ(flash.state().writes, 0);
+}
+
+/// One change, one write, and the written bytes hold the new list.
+// uses-cert: stamp GOLD D1ED-59D6-0052-948B
+TEST(StationStoreTest, SavesOnceOnAdd)
+{
+    FakeKeyValueStore flash;
+    StationStore store(flash);
+    ASSERT_TRUE(store.add(numbered(0)).has_value());
+    EXPECT_EQ(flash.state().writes, 1);
+    EXPECT_EQ(flash.state().values[svc::kStationsKey], savedBlob());
+    StationStore reloaded(flash);
+    ASSERT_TRUE(reloaded.load().has_value());
+    EXPECT_EQ(order(reloaded), order(store));
+}
+
+/// When the write fails the station is not added.
+// uses-cert: stamp GOLD FDB3-D25B-1D9D-1061
+TEST(StationStoreTest, KeepsTheListWhenAddCannotBeSaved)
+{
+    FakeKeyValueStore flash;
+    StationStore store(flash);
+    ASSERT_TRUE(store.add(numbered(0)).has_value());
+    flash.state().writeFailure = svc::StoreError::WriteFailed;
+    EXPECT_EQ(store.add(numbered(1)).error(),
+              StationListError::PersistFailed);
+    EXPECT_EQ(order(store), orderOf(0U));
+}
+
+/// A change the list refuses is not written, and reading writes nothing.
+// uses-cert: stamp GOLD 9796-9D8B-BB21-A12C
+TEST(StationStoreTest, WritesNothingWhenTheListRefuses)
+{
+    FakeKeyValueStore flash;
+    StationStore store(flash);
+    for (std::size_t number = 0; number < kListCapacity; ++number) {
+        ASSERT_TRUE(store.add(numbered(number)).has_value());
+    }
+    const std::size_t writes = flash.state().writes;
+    EXPECT_EQ(store.add(numbered(kListCapacity)).error(),
+              StationListError::Full);
+    EXPECT_EQ(store.list().size(), kListCapacity);
+    EXPECT_EQ(flash.state().writes, writes);
 }
