@@ -18,5 +18,6 @@ idf_component_register(SRCS
     "src/spi_adau_bus.cpp"
     "src/spi_frame.cpp"
     "src/volume_ramp.cpp"
+    "src/volume_readback.cpp"
     INCLUDE_DIRS "include"
     REQUIRES platform_core)

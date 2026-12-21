@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 24A8-DD42-29F5-B307
+// uses-cert: stamp-file GOLD 5FF8-2A0E-B36C-8792
 /// @file
 /// Host tests of the DSP ports over the platform interfaces, run through the
 /// platform fakes.
@@ -220,6 +220,52 @@ TEST(GpioDspPins, DriveTheirOwnLineToTheRightLevel)
     ASSERT_TRUE(pins.releaseReset().has_value());
     EXPECT_EQ(reset.outputLevel(), 1);
     EXPECT_EQ(selfBoot.calls().size(), 1U);
+}
+
+/// After the start SELFBOOT floats and the board pull-up takes it.
+// uses-cert: stamp GOLD 9DB1-3796-C705-4EF5
+TEST(GpioDspPins, ReleasesSelfBootOnly)
+{
+    FakeGpioPin reset;
+    FakeGpioPin selfBoot;
+    GpioDspPins pins{reset, selfBoot};
+    ASSERT_TRUE(pins.holdSelfBootLow().has_value());
+    ASSERT_TRUE(pins.releaseSelfBoot().has_value());
+    EXPECT_EQ(selfBoot.state(), FakeGpioPin::PinState::HighZ);
+    EXPECT_TRUE(reset.calls().empty());
+}
+
+/// Both lines end floating: input with no pull.
+// uses-cert: stamp GOLD 45EE-7385-BFEE-EF29
+TEST(GpioDspPins, ReleasesBothLines)
+{
+    FakeGpioPin reset;
+    FakeGpioPin selfBoot;
+    GpioDspPins pins{reset, selfBoot};
+    ASSERT_TRUE(pins.holdSelfBootLow().has_value());
+    ASSERT_TRUE(pins.releaseReset().has_value());
+    ASSERT_TRUE(pins.releaseAll().has_value());
+    EXPECT_EQ(reset.state(), FakeGpioPin::PinState::HighZ);
+    EXPECT_EQ(selfBoot.state(), FakeGpioPin::PinState::HighZ);
+}
+
+/// A failing line never stops the release of the other one.
+// uses-cert: stamp GOLD A3A2-0756-ECCA-738C
+TEST(GpioDspPins, ReleaseAllTriesBothLines)
+{
+    FakeGpioPin reset;
+    FakeGpioPin selfBoot;
+    GpioDspPins pins{reset, selfBoot};
+    ASSERT_TRUE(pins.holdSelfBootLow().has_value());
+    reset.failNext(PlatformError::Timeout);
+    const auto released = pins.releaseAll();
+    ASSERT_FALSE(released.has_value());
+    EXPECT_EQ(released.error(), DspError::Timeout);
+    EXPECT_EQ(selfBoot.state(), FakeGpioPin::PinState::HighZ);
+    selfBoot.failNext(PlatformError::Driver);
+    const auto second = pins.releaseAll();
+    ASSERT_FALSE(second.has_value());
+    EXPECT_EQ(second.error(), DspError::Spi);
 }
 
 // uses-cert: stamp GOLD A0AD-7F59-13F9-9FC9

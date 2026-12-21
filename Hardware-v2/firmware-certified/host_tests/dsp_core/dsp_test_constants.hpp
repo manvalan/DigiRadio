@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F0C5-CD0B-24DF-D6E6
+// uses-cert: stamp-file GOLD 0922-7F7E-3915-3928
 /// @file
 /// Expected values of the ADAU1452 host tests, kept here so that the test
 /// sources hold no number.
@@ -237,6 +237,9 @@ constexpr double kStepLimitDb = 3.0;
 /// Ratio of one 3 dB step, with a margin for the rounding of the words.
 constexpr double kStepRatioLimit = 1.4126;
 
+/// The same near the floor, where a word has only a few thousand steps.
+constexpr double kFloorStepRatioLimit = 1.414;
+
 /// Words of the volume cells: 0 dB, the export default and silence.
 constexpr std::int32_t kStartWord = 0x00804DCE;
 constexpr std::int32_t kSilenceWord = 0;
@@ -331,5 +334,21 @@ constexpr std::string_view kFailedText = "failed";
 
 /// Status reads that end a successful bring-up: PLL, core and serial port.
 constexpr std::size_t kFinalStatusReads = 3;
+
+/// Release calls when the first two fail.
+constexpr std::size_t kReleaseAttempts = 3;
+
+/// Master volume found on the chip, away from the export default.
+constexpr double kChipDb = -20.0;
+
+/// Cell words no working chip holds: a floating MISO line and +42 dB.
+constexpr std::int32_t kFloatingWord = -1;
+constexpr std::int32_t kHugeWord = 0x7FFFFFFF;
+
+/// A word that is audible as nothing: -100 dB, under the floor.
+constexpr std::int32_t kUnderFloorWord = 0x000000A8;
+
+/// Bus reads before a volume ramp: left and right cell.
+constexpr std::size_t kVolumeReads = 2;
 
 }  // namespace dsp::test
