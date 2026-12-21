@@ -14,7 +14,8 @@ list(APPEND srcs "src/playback_state.cpp"
      "src/playback_memory.cpp")
 
 # Source selection (10.7).
-list(APPEND srcs src/source_selector.cpp)
+list(APPEND srcs "src/source_selector.cpp"
+     "src/output_gate.cpp")
 
 # Alarms (10.11-10.12).
 list(APPEND srcs "src/alarm.cpp"

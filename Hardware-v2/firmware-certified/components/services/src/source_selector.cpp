@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 53CA-8A73-820F-6503
+// uses-cert: stamp-file GOLD 56A3-C28C-3A40-72BD
 /// @file
 /// Change of the audio source.
 
@@ -8,36 +8,35 @@
 
 namespace svc {
 
-// uses-cert: stamp GOLD A2B6-2393-830B-B337
+// uses-cert: stamp GOLD 7E75-54EF-D2B0-262D
 SourceSelector::SourceSelector(SourcePorts ports, AudioSource initial)
-    : ports_(ports), current_(initial)
+    : ports_(ports), gate_(ports.mute), current_(initial)
 {
 }
 
-// uses-cert: stamp GOLD 180A-5E2D-B8D3-F89B
+// uses-cert: stamp GOLD 1924-BA14-C1DD-3C05
 std::expected<void, SourceError> SourceSelector::select(AudioSource source)
 {
     if (!ports_.analog.analogOn()) {
         return std::unexpected(SourceError::AnalogOff);
     }
     if (source == current_) {
-        return unmuteIfLeftMuted();
+        return gate_.openIfLeftMuted();
     }
-    output_ = OutputSound::MaybeMuted;
-    if (!ports_.mute.mute()) {
+    if (!gate_.close()) {
         // The mute failure is what is reported: a failed reopening leaves
         // the output MaybeMuted and is retried by the next selection.
-        static_cast<void>(unmuteIfLeftMuted());
+        static_cast<void>(gate_.open());
         return std::unexpected(SourceError::MuteFailed);
     }
     ports_.wait.wait(kSourceMuteSettleMs);
     return switchMuted(source);
 }
 
-// uses-cert: stamp GOLD 32DA-38F6-A46C-2CCD
+// uses-cert: stamp GOLD 5EE2-1BCD-A309-EF5A
 AudioSource SourceSelector::current() const noexcept { return current_; }
 
-// uses-cert: stamp GOLD D526-FDE0-7B7B-CECF
+// uses-cert: stamp GOLD EFA6-F5E1-4260-05C0
 std::expected<void, SourceError> SourceSelector::switchMuted(
     AudioSource source)
 {
@@ -45,30 +44,11 @@ std::expected<void, SourceError> SourceSelector::switchMuted(
     if (routed) {
         current_ = source;
     }
-    const auto unmuted = ports_.mute.unmute();
-    if (unmuted) {
-        output_ = OutputSound::Audible;
-    }
+    const auto opened = gate_.open();
     if (!routed) {
         return std::unexpected(SourceError::RouteFailed);
     }
-    if (!unmuted) {
-        return std::unexpected(SourceError::UnmuteFailed);
-    }
-    return {};
-}
-
-// uses-cert: stamp GOLD 2ED0-8142-6803-B6AE
-std::expected<void, SourceError> SourceSelector::unmuteIfLeftMuted()
-{
-    if (output_ == OutputSound::Audible) {
-        return {};
-    }
-    if (!ports_.mute.unmute()) {
-        return std::unexpected(SourceError::UnmuteFailed);
-    }
-    output_ = OutputSound::Audible;
-    return {};
+    return opened;
 }
 
 }  // namespace svc
