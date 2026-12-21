@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5030-1BFC-C4CE-7C77
+// uses-cert: stamp-file GOLD 7AE2-8797-BB78-9F63
 /// @file
 /// Loading and saving of the station list.
 
@@ -13,10 +13,10 @@
 
 namespace svc {
 
-// uses-cert: stamp GOLD 80CD-0E4B-25AC-3917
+// uses-cert: stamp GOLD BCA2-92ED-583F-59AB
 StationStore::StationStore(IKeyValueStore& store) : store_(store) {}
 
-// uses-cert: stamp GOLD A938-0D9E-C9A5-EB26
+// uses-cert: stamp GOLD 02A5-30A9-11FE-FCD1
 std::expected<void, StationLoadError> StationStore::load()
 {
     list_ = StationList{};
@@ -35,13 +35,13 @@ std::expected<void, StationLoadError> StationStore::load()
     return {};
 }
 
-// uses-cert: stamp GOLD 5034-7EEE-36B0-79CC
+// uses-cert: stamp GOLD 3B52-0AFF-01C1-553A
 const std::vector<Station>& StationStore::list() const
 {
     return list_.stations();
 }
 
-// uses-cert: stamp GOLD 9F44-6193-58B6-CC99
+// uses-cert: stamp GOLD 2E16-234A-6707-39B0
 std::expected<void, StationListError> StationStore::add(Station station)
 {
     StationList next = list_;
@@ -51,7 +51,17 @@ std::expected<void, StationListError> StationStore::add(Station station)
     return commit(std::move(next));
 }
 
-// uses-cert: stamp GOLD 0E89-584A-6860-014C
+// uses-cert: stamp GOLD B010-C588-9946-184E
+std::expected<void, StationListError> StationStore::removeAt(std::size_t index)
+{
+    StationList next = list_;
+    if (const auto removed = next.removeAt(index); !removed) {
+        return removed;
+    }
+    return commit(std::move(next));
+}
+
+// uses-cert: stamp GOLD 1739-DC2F-B387-733D
 std::expected<void, StationListError> StationStore::commit(StationList next)
 {
     if (!store_.write(kStationsKey, StationBlobCodec::encode(next))) {

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8639-5A09-7A2C-71C3
+// uses-cert: stamp-file GOLD F9A8-8C02-1489-72B5
 /// @file
 /// Tests of the station list kept in the key-value store.
 #include <gtest/gtest.h>
@@ -57,6 +57,15 @@ template <typename... Numbers>
 std::vector<std::optional<std::uint32_t>> orderOf(Numbers... numbers)
 {
     return {numbered(numbers).fmKhz()...};
+}
+
+/// Saves the stations 0, 1, 2 and 3.
+// uses-cert: stamp GOLD AC62-9BE6-B0F2-65AB
+void fillFew(StationStore& store)
+{
+    for (std::size_t number = 0; number < kFewStations; ++number) {
+        EXPECT_TRUE(store.add(numbered(number)).has_value());
+    }
 }
 
 }  // namespace
@@ -156,5 +165,23 @@ TEST(StationStoreTest, WritesNothingWhenTheListRefuses)
     EXPECT_EQ(store.add(numbered(kListCapacity)).error(),
               StationListError::Full);
     EXPECT_EQ(store.list().size(), kListCapacity);
+    EXPECT_EQ(flash.state().writes, writes);
+}
+
+/// Removal is saved; a failed or refused removal leaves list and flash.
+// uses-cert: stamp GOLD 9346-1828-889B-95ED
+TEST(StationStoreTest, RemovesAndSavesOrKeepsTheList)
+{
+    FakeKeyValueStore flash;
+    StationStore store(flash);
+    fillFew(store);
+    ASSERT_TRUE(store.removeAt(1).has_value());
+    EXPECT_EQ(order(store), orderOf(0U, kThird, kFourth));
+    flash.state().writeFailure = svc::StoreError::WriteFailed;
+    EXPECT_EQ(store.removeAt(0).error(), StationListError::PersistFailed);
+    EXPECT_EQ(order(store), orderOf(0U, kThird, kFourth));
+    const std::size_t writes = flash.state().writes;
+    EXPECT_EQ(store.removeAt(kFewStations).error(),
+              StationListError::NotFound);
     EXPECT_EQ(flash.state().writes, writes);
 }
