@@ -22,13 +22,13 @@
   "level": "gold",
   "summary": {
     "module": {
-      "gold": 478
+      "gold": 486
     },
     "class": {
-      "gold": 515
+      "gold": 526
     },
     "function": {
-      "gold": 2012
+      "gold": 2034
     }
   },
   "failures": {},
@@ -40176,6 +40176,213 @@
     },
     {
       "kind": "module",
+      "name": "components/net_shell/include/net_shell/idf_mdns_api.hpp",
+      "path": "components/net_shell/include/net_shell/idf_mdns_api.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        30
+      ],
+      "sha256": "845c30772938cddd191b7348e20762a6806e2d9ab1cbf0c30115df3b3f5984b6",
+      "metrics": {
+        "length_lines": 28,
+        "max_line_width": 72,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "7AAE-FE24-BD09-79BB",
+      "children": [
+        {
+          "kind": "class",
+          "name": "net_shell::IdfMdnsApi",
+          "path": "components/net_shell/include/net_shell/idf_mdns_api.hpp",
+          "language": "cpp",
+          "lines": [
+            16,
+            28
+          ],
+          "sha256": "a5a241f4822b652c434d4f4a1e94a17136b8912ef22a790799551e651cd35c13",
+          "metrics": {
+            "field_count": 0,
+            "method_count": 3,
+            "length_lines": 13,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 4
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "345B-2442-A62D-BFA5",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/net_shell/include/net_shell/mdns_announcer.hpp",
+      "path": "components/net_shell/include/net_shell/mdns_announcer.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        56
+      ],
+      "sha256": "9de8734ede93be803f668e5c0451c631ac776e05799c006df69c412e85fc0526",
+      "metrics": {
+        "length_lines": 54,
+        "max_line_width": 76,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "6B38-D1A2-5C2E-88FD",
+      "children": [
+        {
+          "kind": "class",
+          "name": "net_shell::MdnsAnnouncer",
+          "path": "components/net_shell/include/net_shell/mdns_announcer.hpp",
+          "language": "cpp",
+          "lines": [
+            32,
+            54
+          ],
+          "sha256": "32f8e3b3447670ea21f25aa78c26f071c43fcd51cc4de4ce42b7dec554154b63",
+          "metrics": {
+            "field_count": 3,
+            "method_count": 6,
+            "length_lines": 23,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 10
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "4539-8347-5221-1055",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/net_shell/include/net_shell/mdns_api.hpp",
+      "path": "components/net_shell/include/net_shell/mdns_api.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        46
+      ],
+      "sha256": "10af2eca4404cbd0fc6525c556287eb8b634c015dc18a8b0f11d8266f3aaa6e5",
+      "metrics": {
+        "length_lines": 43,
+        "max_line_width": 77,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "9B1E-B0E4-96FF-0F84",
+      "children": [
+        {
+          "kind": "class",
+          "name": "net_shell::MdnsService",
+          "path": "components/net_shell/include/net_shell/mdns_api.hpp",
+          "language": "cpp",
+          "lines": [
+            15,
+            24
+          ],
+          "sha256": "a062e66f1844b6d1876b19046beb56115a9bc69e9f7a5ed11af325e32a689706",
+          "metrics": {
+            "field_count": 4,
+            "method_count": 0,
+            "length_lines": 10,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "137E-409E-FBA5-78CD",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "net_shell::IMdnsApi",
+          "path": "components/net_shell/include/net_shell/mdns_api.hpp",
+          "language": "cpp",
+          "lines": [
+            28,
+            44
+          ],
+          "sha256": "339cf070a1009a7b9e368e83f52c79f7b4c7107987accb736f2e803cefc49ccc",
+          "metrics": {
+            "field_count": 0,
+            "method_count": 4,
+            "length_lines": 17,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "9273-AF6B-0910-6529",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/net_shell/include/net_shell/mdns_constants.hpp",
+      "path": "components/net_shell/include/net_shell/mdns_constants.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        39
+      ],
+      "sha256": "c5c5213f1e33f3305c63658461e165569ca7570f1cb918afbc1819ad83b145b5",
+      "metrics": {
+        "length_lines": 38,
+        "max_line_width": 76,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "CDB2-327A-44D3-FF00",
+      "children": []
+    },
+    {
+      "kind": "module",
       "name": "components/net_shell/src/api_server.cpp",
       "path": "components/net_shell/src/api_server.cpp",
       "language": "cpp",
@@ -40390,6 +40597,450 @@
               "level": "gold",
               "certified": true,
               "stamp": "526D-62E5-2BAD-2DE7",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/net_shell/src/idf_mdns_api.cpp",
+      "path": "components/net_shell/src/idf_mdns_api.cpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        38
+      ],
+      "sha256": "d239df63c2da3dd698f34725487dfcf954fbd9b8db257981443ad694a8ee0008",
+      "metrics": {
+        "length_lines": 35,
+        "max_line_width": 78,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "1A36-4C85-CBBB-5EBB",
+      "children": [
+        {
+          "kind": "class",
+          "name": "net_shell::IdfMdnsApi",
+          "path": "components/net_shell/src/idf_mdns_api.cpp",
+          "language": "cpp",
+          "lines": [
+            15,
+            36
+          ],
+          "sha256": "cd40b10d75bdc641945f4473cee6f488e637306ac1521bf1ea6645e116bef2e9",
+          "metrics": {
+            "length_lines": 21
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "B228-F127-BE4E-443F",
+          "children": [
+            {
+              "kind": "function",
+              "name": "net_shell::IdfMdnsApi::init",
+              "path": "components/net_shell/src/idf_mdns_api.cpp",
+              "language": "cpp",
+              "lines": [
+                15,
+                22
+              ],
+              "sha256": "73ad2bdceab9b9e2962ad561da686496aaf7d89a40ab1dc48b8825dd48d17c12",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 0,
+                "length_lines": 8,
+                "max_line_width": 77,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "C821-BF24-FA2F-C77B",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "net_shell::IdfMdnsApi::setHostname",
+              "path": "components/net_shell/src/idf_mdns_api.cpp",
+              "language": "cpp",
+              "lines": [
+                24,
+                28
+              ],
+              "sha256": "1dbc4c624dfc259af0d09ac24f089c33a6751b31763ae7c2909ad5f84677a31e",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 5,
+                "max_line_width": 69,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "2107-8C04-3F21-6D16",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "net_shell::IdfMdnsApi::addService",
+              "path": "components/net_shell/src/idf_mdns_api.cpp",
+              "language": "cpp",
+              "lines": [
+                31,
+                36
+              ],
+              "sha256": "6e7d9fac421f25f061e78cc94feccd8bef8e0ac2740c7bffe156bbe0845ffa49",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 6,
+                "max_line_width": 78,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "BFF1-72CA-6D58-9E4A",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/net_shell/src/mdns_announcer.cpp",
+      "path": "components/net_shell/src/mdns_announcer.cpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        75
+      ],
+      "sha256": "6c219d12d1714be57be915074ba6e4066d13bf8b07c697cbb950c1e8508c73d4",
+      "metrics": {
+        "length_lines": 67,
+        "max_line_width": 77,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "F734-4F06-DFE9-6A1C",
+      "children": [
+        {
+          "kind": "function",
+          "name": "net_shell::mdnsHostname",
+          "path": "components/net_shell/src/mdns_announcer.cpp",
+          "language": "cpp",
+          "lines": [
+            16,
+            24
+          ],
+          "sha256": "8327bc7b0625262d33c17729c523ff6a038c8fdd1dde3ec2e36be3840f0cfa5f",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 1,
+            "length_lines": 9,
+            "max_line_width": 72,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "F360-4108-0279-A5EC",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "net_shell::MdnsAnnouncer",
+          "path": "components/net_shell/src/mdns_announcer.cpp",
+          "language": "cpp",
+          "lines": [
+            27,
+            73
+          ],
+          "sha256": "a3ec880eeeb7bd489bb53892dd52ca4c253241af4b7bb49d48e1b398479fcdbd",
+          "metrics": {
+            "length_lines": 42
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "3503-0BBD-A5D7-30F7",
+          "children": [
+            {
+              "kind": "function",
+              "name": "net_shell::MdnsAnnouncer::MdnsAnnouncer",
+              "path": "components/net_shell/src/mdns_announcer.cpp",
+              "language": "cpp",
+              "lines": [
+                27,
+                30
+              ],
+              "sha256": "4a26009b93904fbbdd18d99818b355aa62c10807e2184d1991451902ef21dcb1",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 2,
+                "length_lines": 4,
+                "max_line_width": 66,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "705D-9B2A-2470-42BC",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "net_shell::MdnsAnnouncer::announce",
+              "path": "components/net_shell/src/mdns_announcer.cpp",
+              "language": "cpp",
+              "lines": [
+                33,
+                41
+              ],
+              "sha256": "4a65bda913aae4419d637c8e425e0612d9aa69ee21716247ac122472c7deb8e2",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 0,
+                "length_lines": 9,
+                "max_line_width": 56,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 2,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "6922-E6CA-B43D-DDF6",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "net_shell::MdnsAnnouncer::reannounce",
+              "path": "components/net_shell/src/mdns_announcer.cpp",
+              "language": "cpp",
+              "lines": [
+                44,
+                47
+              ],
+              "sha256": "d4385e3c11fef84a3d9f9a439f88988240ae6f897c5a33c883f707b0c0c0e8b4",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 0,
+                "length_lines": 4,
+                "max_line_width": 58,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "3C91-9D50-9121-E827",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "net_shell::MdnsAnnouncer::hostname",
+              "path": "components/net_shell/src/mdns_announcer.cpp",
+              "language": "cpp",
+              "lines": [
+                50,
+                53
+              ],
+              "sha256": "a329649977c38a9e7da2ede3fc2f313ee59745d81c946e361bc76890b1f65977",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 4,
+                "max_line_width": 59,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "C122-02FD-D1E4-BCDE",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "net_shell::MdnsAnnouncer::applyHostname",
+              "path": "components/net_shell/src/mdns_announcer.cpp",
+              "language": "cpp",
+              "lines": [
+                56,
+                62
+              ],
+              "sha256": "981461c963cd373eaab2ebef912cf622714bcb5ab0d2b43c06c49da1eff5a653",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 0,
+                "length_lines": 7,
+                "max_line_width": 61,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 2,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "C2DC-869B-501D-08FA",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "net_shell::MdnsAnnouncer::publishService",
+              "path": "components/net_shell/src/mdns_announcer.cpp",
+              "language": "cpp",
+              "lines": [
+                65,
+                73
+              ],
+              "sha256": "8e7e3d1519ed4369216ec80703b78d56020700463b5ce31875944e6b914e48b2",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 0,
+                "length_lines": 9,
+                "max_line_width": 77,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 2,
+                "boolean_parameters": 0,
+                "activated_objects": 3,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "B675-0C00-02CC-FAE7",
               "children": []
             }
           ]
@@ -93652,7 +94303,7 @@
       "language": "cpp",
       "lines": [
         2,
-        223
+        231
       ],
       "sha256": "136ff61db6c6d7d292c7a514414a8c3544d8b54d46041bdbddc690baded2fa7d",
       "metrics": {
@@ -93675,8 +94326,8 @@
           "path": "host_tests/net_shell/api_server_tests.cpp",
           "language": "cpp",
           "lines": [
-            39,
-            43
+            40,
+            44
           ],
           "sha256": "f5e8f3d3a3e924a5c0dc15c8b575333528e9c5f76ccc39bb69c03c5f4fa78005",
           "metrics": {
@@ -93701,8 +94352,8 @@
           "path": "host_tests/net_shell/api_server_tests.cpp",
           "language": "cpp",
           "lines": [
-            46,
-            61
+            48,
+            64
           ],
           "sha256": "7847ce60439e31ad83571fa81ef6d91546fe4d2a2735ce899a67c374011ee9fa",
           "metrics": {
@@ -93726,8 +94377,8 @@
               "path": "host_tests/net_shell/api_server_tests.cpp",
               "language": "cpp",
               "lines": [
-                47,
-                54
+                50,
+                57
               ],
               "sha256": "c4dc1f360e06f87be9ea66005b33a5154586d349dc3b54e036264755d4dce7b6",
               "metrics": {
@@ -93763,8 +94414,8 @@
           "path": "host_tests/net_shell/api_server_tests.cpp",
           "language": "cpp",
           "lines": [
-            64,
-            76
+            68,
+            81
           ],
           "sha256": "fa92c7be9d26ed3ce586d013f0dbc4a1a018c03690fa7df8cc915dad862cdbb6",
           "metrics": {
@@ -93788,8 +94439,8 @@
               "path": "host_tests/net_shell/api_server_tests.cpp",
               "language": "cpp",
               "lines": [
-                70,
-                75
+                75,
+                80
               ],
               "sha256": "a5eac8e15e2d32dea8be33ac2589297fa81172646c659d01e9ac7aeeffbc741a",
               "metrics": {
@@ -93825,8 +94476,8 @@
           "path": "host_tests/net_shell/api_server_tests.cpp",
           "language": "cpp",
           "lines": [
-            78,
-            93
+            84,
+            99
           ],
           "sha256": "b34c6a0a6463ee918d6351478e83f60dd84bbeb66f95c7d106976af8b9d783af",
           "metrics": {
@@ -93850,8 +94501,8 @@
               "path": "host_tests/net_shell/api_server_tests.cpp",
               "language": "cpp",
               "lines": [
-                86,
-                92
+                92,
+                98
               ],
               "sha256": "ab2152d85f6112c16eca1cb16c5909e847652207fba9b23dc5ce4af46aa106fc",
               "metrics": {
@@ -93887,8 +94538,8 @@
           "path": "host_tests/net_shell/api_server_tests.cpp",
           "language": "cpp",
           "lines": [
-            96,
-            114
+            103,
+            122
           ],
           "sha256": "b4cf79c395b10005607791d644db93886094fa97ca25e3bbd14563aa99f3c3a8",
           "metrics": {
@@ -93912,8 +94563,8 @@
               "path": "host_tests/net_shell/api_server_tests.cpp",
               "language": "cpp",
               "lines": [
-                105,
-                113
+                113,
+                121
               ],
               "sha256": "83576c3557d019fc01c2f3b5026a6b88a52f13231808a1132c2a24bb088db8ff",
               "metrics": {
@@ -93949,8 +94600,8 @@
           "path": "host_tests/net_shell/api_server_tests.cpp",
           "language": "cpp",
           "lines": [
-            119,
-            130
+            127,
+            138
           ],
           "sha256": "160cdd2b381cb58746b573950ad771921f19b4fc1ee34e7012ef3ee5140d195f",
           "metrics": {
@@ -93984,8 +94635,8 @@
           "path": "host_tests/net_shell/api_server_tests.cpp",
           "language": "cpp",
           "lines": [
-            133,
-            142
+            141,
+            150
           ],
           "sha256": "6134bc3d04732fe1b5e3db27c7ed5d80c7915f2da8d8c6da689f1068a6852d3c",
           "metrics": {
@@ -94019,8 +94670,8 @@
           "path": "host_tests/net_shell/api_server_tests.cpp",
           "language": "cpp",
           "lines": [
-            145,
-            158
+            153,
+            166
           ],
           "sha256": "28809bafce663c3d8491e5c75bf4bb964a329267634ef1b96eb1db23c0a73b90",
           "metrics": {
@@ -94054,8 +94705,8 @@
           "path": "host_tests/net_shell/api_server_tests.cpp",
           "language": "cpp",
           "lines": [
-            161,
-            175
+            169,
+            183
           ],
           "sha256": "7a85c48cf1c4f2218330f22b07c994d3d2ff7da69a33946ceb81dc82913ebe19",
           "metrics": {
@@ -94089,8 +94740,8 @@
           "path": "host_tests/net_shell/api_server_tests.cpp",
           "language": "cpp",
           "lines": [
-            178,
-            188
+            186,
+            196
           ],
           "sha256": "e3ff2f3f230320db4aa954fa40e8ee074eaf6320dcac686e10ca15b5434707e8",
           "metrics": {
@@ -94124,8 +94775,8 @@
           "path": "host_tests/net_shell/api_server_tests.cpp",
           "language": "cpp",
           "lines": [
-            191,
-            199
+            199,
+            207
           ],
           "sha256": "748f51ef4fd9dba550651462e805793a78fdc10f332796a93f7e44fe3229cb28",
           "metrics": {
@@ -94159,8 +94810,8 @@
           "path": "host_tests/net_shell/api_server_tests.cpp",
           "language": "cpp",
           "lines": [
-            202,
-            211
+            210,
+            219
           ],
           "sha256": "e8f185c5e914cbd62c9bc874ab6a7a053065d9d5d1ddaf94b6a624356054b077",
           "metrics": {
@@ -94194,8 +94845,8 @@
           "path": "host_tests/net_shell/api_server_tests.cpp",
           "language": "cpp",
           "lines": [
-            214,
-            223
+            222,
+            231
           ],
           "sha256": "8afa166c7b61b6595e324ae6998b9d4381cfb70e86e2cb832407893ebe4319ce",
           "metrics": {
@@ -94227,16 +94878,16 @@
     },
     {
       "kind": "module",
-      "name": "host_tests/net_shell/net_shell_test_constants.hpp",
-      "path": "host_tests/net_shell/net_shell_test_constants.hpp",
+      "name": "host_tests/net_shell/fake_mdns_api.hpp",
+      "path": "host_tests/net_shell/fake_mdns_api.hpp",
       "language": "cpp",
       "lines": [
-        1,
-        26
+        2,
+        87
       ],
-      "sha256": "fd3db62923e6882c9588273de01f365fb0d79b418536a76b84bbbb99c1f988d0",
+      "sha256": "c645943264c73af672b69610d525ffcdc596f867141323517117a373c2c7df1d",
       "metrics": {
-        "length_lines": 26,
+        "length_lines": 78,
         "max_line_width": 75,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -94247,7 +94898,705 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "5857-8857-7867-917F",
+      "stamp": "A1A4-D5F3-5F6C-CDBC",
+      "children": [
+        {
+          "kind": "class",
+          "name": "net_shell_test::MdnsFaults",
+          "path": "host_tests/net_shell/fake_mdns_api.hpp",
+          "language": "cpp",
+          "lines": [
+            17,
+            21
+          ],
+          "sha256": "c71116ecacaf399c6bfbe86bc69c08e7c03fdc2f8cca1dbc6864636315619dd6",
+          "metrics": {
+            "field_count": 3,
+            "method_count": 0,
+            "length_lines": 5,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 3,
+            "weighted_complexity": 0
+          },
+          "violations": [
+            {
+              "rule_id": "CC-015",
+              "severity": "info",
+              "title": "Public members of a class are documented",
+              "metric": "undocumented_public_members",
+              "value": 3,
+              "threshold": 0,
+              "operator": "==",
+              "line": 17,
+              "suppressed": false
+            }
+          ],
+          "score": 98,
+          "level": "gold",
+          "certified": true,
+          "stamp": "B04B-A4E7-3344-2F94",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "net_shell_test::PublishedService",
+          "path": "host_tests/net_shell/fake_mdns_api.hpp",
+          "language": "cpp",
+          "lines": [
+            25,
+            30
+          ],
+          "sha256": "adc68a3414e2a7ae34d4641c66feca6fe230eb131b01da2206fe04ed5c21307a",
+          "metrics": {
+            "field_count": 4,
+            "method_count": 0,
+            "length_lines": 6,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 4,
+            "weighted_complexity": 0
+          },
+          "violations": [
+            {
+              "rule_id": "CC-015",
+              "severity": "info",
+              "title": "Public members of a class are documented",
+              "metric": "undocumented_public_members",
+              "value": 4,
+              "threshold": 0,
+              "operator": "==",
+              "line": 25,
+              "suppressed": false
+            }
+          ],
+          "score": 98,
+          "level": "gold",
+          "certified": true,
+          "stamp": "DE6B-DE3A-AC0C-DECD",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "net_shell_test::MdnsState",
+          "path": "host_tests/net_shell/fake_mdns_api.hpp",
+          "language": "cpp",
+          "lines": [
+            34,
+            39
+          ],
+          "sha256": "7b63df78ef633c35fa6ecbbd599ab5f7e69d04ce25ccaa69124818f5c6b9dc50",
+          "metrics": {
+            "field_count": 4,
+            "method_count": 0,
+            "length_lines": 6,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 4,
+            "weighted_complexity": 0
+          },
+          "violations": [
+            {
+              "rule_id": "CC-015",
+              "severity": "info",
+              "title": "Public members of a class are documented",
+              "metric": "undocumented_public_members",
+              "value": 4,
+              "threshold": 0,
+              "operator": "==",
+              "line": 34,
+              "suppressed": false
+            }
+          ],
+          "score": 98,
+          "level": "gold",
+          "certified": true,
+          "stamp": "6EC0-D60C-7CD1-7A2E",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "net_shell_test::FakeMdnsApi",
+          "path": "host_tests/net_shell/fake_mdns_api.hpp",
+          "language": "cpp",
+          "lines": [
+            42,
+            85
+          ],
+          "sha256": "3a744bc46e0f416d41d1357a926170d7a0f167575c12b62438ae758c4e2d3150",
+          "metrics": {
+            "field_count": 2,
+            "method_count": 4,
+            "length_lines": 40,
+            "has_docstring": false,
+            "is_public": true,
+            "undocumented_public_members": 5,
+            "weighted_complexity": 7
+          },
+          "violations": [
+            {
+              "rule_id": "CC-004",
+              "severity": "info",
+              "title": "Public classes have a docstring",
+              "metric": "has_docstring",
+              "value": false,
+              "threshold": true,
+              "operator": "==",
+              "line": 42,
+              "suppressed": false
+            },
+            {
+              "rule_id": "CC-015",
+              "severity": "info",
+              "title": "Public members of a class are documented",
+              "metric": "undocumented_public_members",
+              "value": 5,
+              "threshold": 0,
+              "operator": "==",
+              "line": 42,
+              "suppressed": false
+            }
+          ],
+          "score": 96,
+          "level": "gold",
+          "certified": true,
+          "stamp": "FA73-C3BC-AEF6-0E2F",
+          "children": [
+            {
+              "kind": "function",
+              "name": "net_shell_test::FakeMdnsApi::init",
+              "path": "host_tests/net_shell/fake_mdns_api.hpp",
+              "language": "cpp",
+              "lines": [
+                48,
+                51
+              ],
+              "sha256": "1c4c65021307e23429799f9652c46a0383eb4aaefcd90d2dc12bea182f0c7ad4",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 4,
+                "max_line_width": 61,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [
+                {
+                  "rule_id": "CC-003",
+                  "severity": "info",
+                  "title": "Public functions have a docstring",
+                  "metric": "has_docstring",
+                  "value": false,
+                  "threshold": true,
+                  "operator": "==",
+                  "line": 48,
+                  "suppressed": false
+                }
+              ],
+              "score": 98,
+              "level": "gold",
+              "certified": true,
+              "stamp": "FEED-A032-DBF8-03BE",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "net_shell_test::FakeMdnsApi::setHostname",
+              "path": "host_tests/net_shell/fake_mdns_api.hpp",
+              "language": "cpp",
+              "lines": [
+                54,
+                62
+              ],
+              "sha256": "a279c999299deba51a17f1f686d72b5e09f7c7107e735d396fe228bec5009566",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 1,
+                "length_lines": 9,
+                "max_line_width": 58,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 3,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [
+                {
+                  "rule_id": "CC-003",
+                  "severity": "info",
+                  "title": "Public functions have a docstring",
+                  "metric": "has_docstring",
+                  "value": false,
+                  "threshold": true,
+                  "operator": "==",
+                  "line": 54,
+                  "suppressed": false
+                }
+              ],
+              "score": 98,
+              "level": "gold",
+              "certified": true,
+              "stamp": "AC8A-0167-01FB-E698",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "net_shell_test::FakeMdnsApi::addService",
+              "path": "host_tests/net_shell/fake_mdns_api.hpp",
+              "language": "cpp",
+              "lines": [
+                65,
+                74
+              ],
+              "sha256": "e755dfd9e40044b9d9282f30c65bd690264d5fa54203fd9f63caa652c10e3e97",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 1,
+                "length_lines": 10,
+                "max_line_width": 75,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 3,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [
+                {
+                  "rule_id": "CC-003",
+                  "severity": "info",
+                  "title": "Public functions have a docstring",
+                  "metric": "has_docstring",
+                  "value": false,
+                  "threshold": true,
+                  "operator": "==",
+                  "line": 65,
+                  "suppressed": false
+                }
+              ],
+              "score": 98,
+              "level": "gold",
+              "certified": true,
+              "stamp": "4453-6BEA-CBEC-67BF",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "net_shell_test::FakeMdnsApi::statusOf",
+              "path": "host_tests/net_shell/fake_mdns_api.hpp",
+              "language": "cpp",
+              "lines": [
+                78,
+                84
+              ],
+              "sha256": "3a205c868e74ff9903770996b8ae75d23eccef62b3b69a6fffc04ad2bd074c0a",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 1,
+                "length_lines": 7,
+                "max_line_width": 73,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 2,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "A71D-65F3-6478-6B93",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "host_tests/net_shell/mdns_announcer_tests.cpp",
+      "path": "host_tests/net_shell/mdns_announcer_tests.cpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        112
+      ],
+      "sha256": "4c1e84f12130db83faab23086738a952df40ff522d7db177642ffffeb3b603d2",
+      "metrics": {
+        "length_lines": 102,
+        "max_line_width": 76,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "5337-340C-D5C2-B68F",
+      "children": [
+        {
+          "kind": "class",
+          "name": "MdnsAnnouncerTest",
+          "path": "host_tests/net_shell/mdns_announcer_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            21,
+            25
+          ],
+          "sha256": "6842f542be819057b477f448fd93ff8999dbfc16acfe516dade3a68d1ee4ac27",
+          "metrics": {
+            "field_count": 2,
+            "method_count": 0,
+            "length_lines": 5,
+            "has_docstring": false,
+            "is_public": false,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "2C4F-977A-8CBE-1E49",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(MdnsHostname,TakesTheLastThreeBytesAsTheLegacyFirmware)",
+          "path": "host_tests/net_shell/mdns_announcer_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            30,
+            33
+          ],
+          "sha256": "56679dd06709ceb977566f71aa199e03561efe85235502b7d6a8085b1e49cc29",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 4,
+            "max_line_width": 69,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "4EF1-6BF2-E4D7-945F",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(MdnsHostname,PadsEveryByteToTwoDigits)",
+          "path": "host_tests/net_shell/mdns_announcer_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            36,
+            39
+          ],
+          "sha256": "63231eefaf338da74aafbb77dc4e1a59a05147436cefa2751fd6f44de3d95246",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 4,
+            "max_line_width": 70,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "A7DF-9934-199C-8AC6",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST_F(MdnsAnnouncerTest,AnnouncesTheHostnameAndTheHttpService)",
+          "path": "host_tests/net_shell/mdns_announcer_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            42,
+            52
+          ],
+          "sha256": "28282c91d4b1f5051b6c469d77ef0a1bebf11fa7e6fd90159a98004c337b861e",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 11,
+            "max_line_width": 64,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "D7F5-3B25-48CE-D6A6",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST_F(MdnsAnnouncerTest,AResponderThatDoesNotStartStopsTheAnnouncement)",
+          "path": "host_tests/net_shell/mdns_announcer_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            55,
+            65
+          ],
+          "sha256": "5912710cad9887806be9a722102d969f36ce8c0e1dcc67ac1feeae3d4aa0f686",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 11,
+            "max_line_width": 73,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "B1E5-9EF2-1651-8381",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST_F(MdnsAnnouncerTest,ARefusedHostnamePublishesNoService)",
+          "path": "host_tests/net_shell/mdns_announcer_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            68,
+            77
+          ],
+          "sha256": "8eba11d14b964cb240763bd73c9d4ae9c3b281d6b483a9519b5a485251822468",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 10,
+            "max_line_width": 61,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "D3FC-54C5-5A12-8F8E",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST_F(MdnsAnnouncerTest,ARefusedServiceIsReported)",
+          "path": "host_tests/net_shell/mdns_announcer_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            80,
+            88
+          ],
+          "sha256": "d90e8ef3e19be7b8d32cdf0e7f9571d03e43f7985f7c06991c71d2251a17c8a3",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 9,
+            "max_line_width": 56,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "9E45-08DC-7F04-CEEA",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST_F(MdnsAnnouncerTest,ReannouncingSetsTheHostnameAgainOnly)",
+          "path": "host_tests/net_shell/mdns_announcer_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            91,
+            99
+          ],
+          "sha256": "7e13c3723a4308c61d97d192473d3ade5bc475286c5e62953da1e563da98b915",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 9,
+            "max_line_width": 63,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "8245-BB51-A894-919C",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST_F(MdnsAnnouncerTest,ReannouncingAfterAFailureDoesTheWholeAnnouncement)",
+          "path": "host_tests/net_shell/mdns_announcer_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            102,
+            112
+          ],
+          "sha256": "bc5262b9c5e39a9d6df73349a98d00a44df82d1f298ef97254a37f144027eb51",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 11,
+            "max_line_width": 76,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "8C75-8AC9-7763-13D0",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "host_tests/net_shell/net_shell_test_constants.hpp",
+      "path": "host_tests/net_shell/net_shell_test_constants.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        41
+      ],
+      "sha256": "b06b5cfff20ce67e3040bc038b23f802a6978317b70de99c6bb6595094efe182",
+      "metrics": {
+        "length_lines": 40,
+        "max_line_width": 75,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "A130-9507-69E5-2C4B",
       "children": []
     },
     {
@@ -95917,5 +97266,5 @@
       ]
     }
   ],
-  "certificate_id": "AD50-EE10-A16F-95EC"
+  "certificate_id": "29B3-6571-AAB2-BC5E"
 }
