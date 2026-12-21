@@ -812,7 +812,8 @@ add_test(NAME bt_channel_tests COMMAND bt_channel_tests)
 # Clock and sleep timer (10.10, 10.13).
 add_library(svc_clock
   ../components/services/src/civil_calendar.cpp
-  ../components/services/src/rome_time.cpp)
+  ../components/services/src/rome_time.cpp
+  ../components/services/src/clock.cpp)
 target_include_directories(svc_clock PUBLIC ../components/services/include)
 
 add_executable(civil_calendar_tests services/civil_calendar_tests.cpp)
@@ -822,3 +823,7 @@ add_test(NAME civil_calendar_tests COMMAND civil_calendar_tests)
 add_executable(rome_time_tests services/rome_time_tests.cpp)
 target_link_libraries(rome_time_tests PRIVATE svc_clock GTest::gtest_main)
 add_test(NAME rome_time_tests COMMAND rome_time_tests)
+
+add_executable(clock_tests services/clock_tests.cpp)
+target_link_libraries(clock_tests PRIVATE svc_clock GTest::gtest_main)
+add_test(NAME clock_tests COMMAND clock_tests)
