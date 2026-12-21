@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2A11-987E-AFBC-08A9
+// uses-cert: stamp-file GOLD 3FDC-FFE7-2BC6-7B88
 /// @file
 /// Test double that records the register writes and injects the faults of a
 /// charger: a refused write, a write that does not stick, a refused read and
@@ -30,13 +30,13 @@ struct RegisterWrite {
 };
 
 /// Faults to inject, each on one register; empty means no fault.
-// uses-cert: stamp GOLD FCE1-7629-CBFA-24FD
+// uses-cert: stamp GOLD AD42-15F6-045B-7945
 struct BusFaults {
     /// Writes to this register are refused with Nack.
     std::optional<std::uint8_t> refusedWrite{};
     /// Writes to this register are acknowledged but change nothing.
     std::optional<std::uint8_t> stuckWrite{};
-    /// Reads of this register are refused with Nack.
+    /// Reads of this register fail with readError.
     std::optional<std::uint8_t> refusedRead{};
     /// After a write to this register the charge current returns to its
     /// reset value, as when the watchdog expires.
@@ -44,10 +44,12 @@ struct BusFaults {
     /// The next read of REG0C answers with this byte, as the fault latched
     /// since the previous read; later reads give the register.
     std::optional<std::uint8_t> latchedFault{};
+    /// Error that a refused read reports.
+    platform::PlatformError readError = platform::PlatformError::Nack;
 };
 
 /// Charger on a fake bus, holding its reset registers.
-// uses-cert: stamp GOLD 79E9-C03E-87FF-C4DD
+// uses-cert: stamp GOLD 1635-8885-3EEA-2252
 class RecordingI2cBus final : public platform::II2cBus {
 public:
     /// Adds a charger with its reset values.
@@ -138,13 +140,13 @@ public:
 
     /// Logs the register and passes the exchange to the fake, unless the
     /// register is refused or a latched fault answers it.
-    // uses-cert: stamp GOLD B4F5-CA52-1A5F-161F
+    // uses-cert: stamp GOLD AA9D-0EBA-3829-D37B
     [[nodiscard]] platform::PlatformResult<std::size_t> writeRead(
         const platform::I2cExchange& exchange) override
     {
         reads_.push_back(exchange.request.front());
         if (faults_.refusedRead == exchange.request.front()) {
-            return std::unexpected(platform::PlatformError::Nack);
+            return std::unexpected(faults_.readError);
         }
         if (exchange.request.front() == power::kRegFault &&
             faults_.latchedFault) {

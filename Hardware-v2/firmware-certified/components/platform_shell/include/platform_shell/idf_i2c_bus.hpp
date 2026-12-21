@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3558-8D23-A2C0-172E
+// uses-cert: stamp-file GOLD 859A-A455-53C7-E732
 /// @file
 /// ESP-IDF implementation of the board I2C bus.
 #pragma once
@@ -26,7 +26,7 @@ struct I2cBusPins {
 /// The I2C bus on controller 0, driven by the ESP-IDF master driver.
 /// Each transfer adds its device to the bus and removes it afterwards.
 /// Compiled for the target only.
-// uses-cert: stamp GOLD 93B8-4E4F-267D-AB9F
+// uses-cert: stamp GOLD 3DBA-394E-8D17-BC04
 class IdfI2cBus final : public platform::II2cBus {
 public:
     /// Creates the bus on the pins, without internal pull-ups because the
@@ -61,6 +61,11 @@ public:
         const platform::I2cExchange& exchange) override;
 
 private:
+    /// Outcome of a transfer that ended with the code. A refused transfer
+    /// probes the address once, to tell a NACK from a bus timeout.
+    [[nodiscard]] platform::PlatformStatus transferStatus(
+        esp_err_t code, std::uint8_t address, platform::I2cTiming timing);
+
     i2c_master_bus_handle_t bus_;
 };
 

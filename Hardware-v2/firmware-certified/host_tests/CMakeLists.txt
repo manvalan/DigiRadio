@@ -728,3 +728,7 @@ add_executable(spi_nor_flash_tests storage_core/spi_nor_flash_tests.cpp)
 target_link_libraries(spi_nor_flash_tests PRIVATE storage_core
   GTest::gtest_main)
 add_test(NAME spi_nor_flash_tests COMMAND spi_nor_flash_tests)
+# Only the command layer may ask for a command token.
+add_test(NAME command_authority_callers COMMAND ${CMAKE_COMMAND}
+  -DROOT=${CMAKE_CURRENT_SOURCE_DIR}/..
+  -P ${CMAKE_CURRENT_SOURCE_DIR}/check_command_callers.cmake)

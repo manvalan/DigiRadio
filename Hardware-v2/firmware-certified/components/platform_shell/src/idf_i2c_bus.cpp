@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4C70-7284-9DCD-78E4
+// uses-cert: stamp-file GOLD 9BCD-AE46-A16C-5155
 /// @file
 /// ESP-IDF forwarders of the I2C bus.
 
@@ -25,6 +25,7 @@ static_assert(kEspCodeInvalidArg == ESP_ERR_INVALID_ARG);
 static_assert(kEspCodeInvalidState == ESP_ERR_INVALID_STATE);
 static_assert(kEspCodeNotFound == ESP_ERR_NOT_FOUND);
 static_assert(kEspCodeTimeout == ESP_ERR_TIMEOUT);
+static_assert(kEspCodeInvalidResponse == ESP_ERR_INVALID_RESPONSE);
 
 namespace {
 
@@ -79,17 +80,17 @@ esp_err_t onDevice(
     return moved != ESP_OK ? moved : removed;
 }
 
-/// Number of bytes read, when the ESP-IDF code reports success.
-// uses-cert: stamp GOLD F81D-610D-B2B8-C69A
+/// Number of bytes read, when the transfer succeeded.
+// uses-cert: stamp GOLD 33EA-7DFE-42B3-004E
 platform::PlatformResult<std::size_t> bytesRead(
-    esp_err_t code, std::size_t count)
+    const platform::PlatformStatus& status, std::size_t count)
 {
-    return statusOf(code).transform([count] { return count; });
+    return status.transform([count] { return count; });
 }
 
 }  // namespace
 
-// uses-cert: stamp GOLD 686F-EEDB-C7CC-919E
+// uses-cert: stamp GOLD 1A79-B9EF-DCFE-395D
 platform::PlatformResult<IdfI2cBus> IdfI2cBus::open(const I2cBusPins& pins)
 {
     const i2c_master_bus_config_t config = busConfig(pins);
@@ -101,14 +102,14 @@ platform::PlatformResult<IdfI2cBus> IdfI2cBus::open(const I2cBusPins& pins)
     return platform::PlatformResult<IdfI2cBus>{std::in_place, bus};
 }
 
-// uses-cert: stamp GOLD 1B57-A007-04DD-F361
+// uses-cert: stamp GOLD 71C5-50E5-8365-8161
 IdfI2cBus::~IdfI2cBus()
 {
     // A destructor has nobody to report to.
     static_cast<void>(i2c_del_master_bus(bus_));
 }
 
-// uses-cert: stamp GOLD E460-2EB6-6F48-55B9
+// uses-cert: stamp GOLD 3FE2-B018-21C2-5A3B
 platform::PlatformStatus IdfI2cBus::probe(
     std::uint8_t address, platform::I2cTiming timing)
 {
@@ -116,18 +117,19 @@ platform::PlatformStatus IdfI2cBus::probe(
         bus_, address, static_cast<int>(timing.timeoutMs)));
 }
 
-// uses-cert: stamp GOLD 5F59-6C73-1EE9-051F
+// uses-cert: stamp GOLD D894-29D2-3A86-D67C
 platform::PlatformStatus IdfI2cBus::write(
     std::uint8_t address, std::span<const std::uint8_t> data,
     platform::I2cTiming timing)
 {
-    return statusOf(onDevice(bus_, address, [&](auto device) {
+    const esp_err_t code = onDevice(bus_, address, [&](auto device) {
         return i2c_master_transmit(device, data.data(), data.size(),
             static_cast<int>(timing.timeoutMs));
-    }));
+    });
+    return transferStatus(code, address, timing);
 }
 
-// uses-cert: stamp GOLD B7F1-91A6-6A91-2B61
+// uses-cert: stamp GOLD 2121-0D67-405A-FF5F
 platform::PlatformResult<std::size_t> IdfI2cBus::read(
     std::uint8_t address, std::span<std::uint8_t> buffer,
     platform::I2cTiming timing)
@@ -136,10 +138,11 @@ platform::PlatformResult<std::size_t> IdfI2cBus::read(
         return i2c_master_receive(device, buffer.data(), buffer.size(),
             static_cast<int>(timing.timeoutMs));
     });
-    return bytesRead(code, buffer.size());
+    return bytesRead(
+        transferStatus(code, address, timing), buffer.size());
 }
 
-// uses-cert: stamp GOLD EF15-2925-87AF-7A67
+// uses-cert: stamp GOLD 1E64-02D4-C392-4CEF
 platform::PlatformResult<std::size_t> IdfI2cBus::writeRead(
     const platform::I2cExchange& exchange)
 {
@@ -150,7 +153,24 @@ platform::PlatformResult<std::size_t> IdfI2cBus::writeRead(
                 exchange.reply.data(), exchange.reply.size(),
                 static_cast<int>(exchange.timing.timeoutMs));
         });
-    return bytesRead(code, exchange.reply.size());
+    return bytesRead(
+        transferStatus(code, exchange.address, exchange.timing),
+        exchange.reply.size());
+}
+
+// uses-cert: stamp GOLD 664B-33D5-8CAF-ECD3
+platform::PlatformStatus IdfI2cBus::transferStatus(
+    esp_err_t code, std::uint8_t address, platform::I2cTiming timing)
+{
+    if (code == ESP_OK) {
+        return {};
+    }
+    esp_err_t probed = ESP_OK;
+    if (code == ESP_ERR_INVALID_RESPONSE) {
+        probed = i2c_master_probe(
+            bus_, address, static_cast<int>(timing.timeoutMs));
+    }
+    return std::unexpected(classifyFailedTransfer(code, probed));
 }
 
 }  // namespace platform_shell

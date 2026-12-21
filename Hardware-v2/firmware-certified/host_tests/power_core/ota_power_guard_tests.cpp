@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6A10-DE23-6D6F-AAD2
+// uses-cert: stamp-file GOLD 7F5E-8316-6DF6-698C
 /// @file
 /// Host tests of the power rules of an OTA.
 
@@ -10,6 +10,7 @@
 
 #include <gtest/gtest.h>
 
+#include "command_key_for_tests.hpp"
 #include "gate_rig.hpp"
 #include "power/ota_power_guard.hpp"
 #include "power_chapter_test_constants.hpp"
@@ -62,14 +63,15 @@ private:
 };
 
 /// A guard over the fake radio and the fake power domain.
-// uses-cert: stamp GOLD B949-BCAC-10DD-2798
+// uses-cert: stamp GOLD 71D8-326C-AE37-AFE9
 struct GuardRig {
     /// Asks the gate to switch the analog domain on, as a person's command
     /// would.
-    // uses-cert: stamp GOLD 225B-36B9-E574-58D6
+    // uses-cert: stamp GOLD E117-4B4E-5D98-8ED9
     platform::PlatformStatus switchOn()
     {
         const auto command = platform::CommandAuthority::fromCommand(
+            platform_test::CommandKeyForTests::make(),
             platform::CommandSource::Http);
         return domain.gate.enableAnalog(command, kStartMs);
     }

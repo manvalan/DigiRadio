@@ -1,9 +1,18 @@
-// uses-cert: stamp-file GOLD 8BB7-19D7-A78B-7DE8
+// uses-cert: stamp-file GOLD 2936-E7DD-AB44-F343
 /// @file
 /// Proof that a call comes from a person's command.
 #pragma once
 
 #include <cstdint>
+
+namespace commands {
+class CommandDispatcher;
+}  // namespace commands
+
+namespace platform_test {
+/// Stand-in for the dispatcher, defined only in the host tests.
+struct CommandKeyForTests;
+}  // namespace platform_test
 
 namespace platform {
 
@@ -43,19 +52,32 @@ private:
     CommandSource source_;
 };
 
+/// The key to ask CommandAuthority for a token. Only the dispatcher of the
+/// command layer can make one, plus the stand-in of the host tests, which
+/// no firmware source defines.
+// uses-cert: stamp GOLD EFF5-5964-8720-0060
+class CommandLayerKey {
+private:
+    friend class commands::CommandDispatcher;
+    friend struct platform_test::CommandKeyForTests;
+
+    CommandLayerKey() noexcept = default;
+};
+
 /// The single, audited entry point that creates command tokens. Only the
-/// command layer may call it: the handlers of the HTTP and BLE commands in
-/// components/commands. Search for "CommandAuthority" to review every use.
-// uses-cert: stamp GOLD 2A79-E250-84F4-770B
+/// command layer can call it, because it alone can make the key: the
+/// dispatcher of the HTTP and BLE commands in components/commands. The
+/// ctest command_authority_callers lists any other caller as a failure.
+// uses-cert: stamp GOLD 98C5-5668-E287-B5DC
 class CommandAuthority {
 public:
     /// Never built: it only offers the factory.
     CommandAuthority() = delete;
 
     /// The token for a command a person sent on the given channel.
-    // uses-cert: stamp GOLD B73E-BBD2-AAFB-FBBE
+    // uses-cert: stamp GOLD DA98-D71E-4374-B995
     [[nodiscard]] static ExplicitCommand fromCommand(
-        CommandSource source) noexcept
+        CommandLayerKey /*key*/, CommandSource source) noexcept
     {
         return ExplicitCommand{CommandPasskey{}, source};
     }

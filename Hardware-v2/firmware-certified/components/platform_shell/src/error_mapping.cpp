@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 860C-C17B-4C8D-451E
+// uses-cert: stamp-file GOLD 9AC5-A0B7-9434-E69C
 /// @file
 /// Translation of ESP-IDF results into the board results.
 
@@ -33,6 +33,19 @@ platform::PlatformError toPlatformError(int espCode) noexcept
         break;
     }
     return error;
+}
+
+// uses-cert: stamp GOLD A785-4B34-B2F7-72DF
+platform::PlatformError classifyFailedTransfer(
+    int transferCode, int probeCode) noexcept
+{
+    if (transferCode != kEspCodeInvalidResponse) {
+        return toPlatformError(transferCode);
+    }
+    if (probeCode == kEspCodeOk) {
+        return platform::PlatformError::Driver;
+    }
+    return toPlatformError(probeCode);
 }
 
 // uses-cert: stamp GOLD 61C9-8846-63F2-E9DC

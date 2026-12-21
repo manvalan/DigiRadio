@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 18F2-138A-508F-1C43
+// uses-cert: stamp-file GOLD 1AA0-0799-2F6D-7318
 /// @file
 /// Reading of the MAX17048 fuel gauge and its diagnostic verdict.
 #include "power/max17048.hpp"
@@ -25,7 +25,7 @@ std::uint32_t cellMillivolts(std::uint16_t raw) noexcept
 
 }  // namespace
 
-// uses-cert: stamp GOLD 8DDD-2B1D-0A3C-9BFC
+// uses-cert: stamp GOLD 5D98-EDB3-ADBE-5966
 platform::PlatformResult<GaugeReading> Max17048::read()
 {
     const auto answer = bus_.probe(platform::kAddrMax17048, kTiming);
@@ -38,7 +38,7 @@ platform::PlatformResult<GaugeReading> Max17048::read()
     return std::unexpected(answer.error());
 }
 
-// uses-cert: stamp GOLD 974A-F9DD-A2AF-C654
+// uses-cert: stamp GOLD D02C-F5FB-7F72-60F8
 platform::PlatformResult<GaugeReading> Max17048::readPresent()
 {
     const auto version = readWord(kRegVersion);
@@ -46,12 +46,12 @@ platform::PlatformResult<GaugeReading> Max17048::readPresent()
         return std::unexpected(version.error());
     }
     if ((*version & kVersionFamilyMask) != kVersionFamily) {
-        return std::unexpected(platform::PlatformError::Driver);
+        return std::unexpected(platform::PlatformError::WrongDevice);
     }
     return readLevel();
 }
 
-// uses-cert: stamp GOLD 6EEE-FEFE-4BB8-3197
+// uses-cert: stamp GOLD DB4D-E8B1-3C57-49C4
 platform::PlatformResult<GaugeReading> Max17048::readLevel()
 {
     const auto cell = readWord(kRegVcell);
@@ -66,7 +66,7 @@ platform::PlatformResult<GaugeReading> Max17048::readLevel()
                         {cellMillivolts(*cell), *charge}};
 }
 
-// uses-cert: stamp GOLD 7569-C48B-ADF9-CD68
+// uses-cert: stamp GOLD 5035-B5B6-11A5-A74A
 platform::PlatformResult<std::uint16_t> Max17048::readWord(std::uint8_t reg)
 {
     const std::array<std::uint8_t, 1> request{reg};
@@ -83,13 +83,13 @@ platform::PlatformResult<std::uint16_t> Max17048::readWord(std::uint8_t reg)
         (reply.front() << kGaugeHighByteShift) | reply.back());
 }
 
-// uses-cert: stamp GOLD 7F36-BB7A-0F7E-A927
+// uses-cert: stamp GOLD 5FF5-EAEF-24A1-00AC
 GaugeVerdict diagVerdict(
     const platform::PlatformResult<GaugeReading>& reading) noexcept
 {
     if (!reading.has_value()) {
         const bool stranger =
-            reading.error() == platform::PlatformError::Driver;
+            reading.error() == platform::PlatformError::WrongDevice;
         return {Verdict::Fail,
                 stranger ? GaugeReason::NotAGauge : GaugeReason::BusError};
     }

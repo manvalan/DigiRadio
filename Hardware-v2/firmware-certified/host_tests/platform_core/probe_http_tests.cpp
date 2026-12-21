@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C147-F1BA-2D3A-69F6
+// uses-cert: stamp-file GOLD 0836-2DE2-64BD-67DB
 /// @file
 /// Host tests of the HTTP status of a probe outcome.
 
@@ -45,12 +45,12 @@ TEST(ProbeHttp, UnpoweredPinIsConflict)
     EXPECT_EQ(statusOf(PlatformError::NotPowered), platform::kHttpConflict);
 }
 
-// uses-cert: stamp GOLD C545-1B72-2916-F552
+// uses-cert: stamp GOLD FE85-083A-0C18-EEDB
 TEST(ProbeHttp, AnyOtherFailureIsServerError)
 {
     for (const auto error :
          {PlatformError::Timeout, PlatformError::Nack,
-          PlatformError::Driver}) {
+          PlatformError::Driver, PlatformError::WrongDevice}) {
         EXPECT_EQ(statusOf(error), platform::kHttpServerError);
     }
 }
