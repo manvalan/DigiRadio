@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C14A-F1A4-CBEC-1217
+// uses-cert: stamp-file GOLD 64B4-6CAE-96E3-3B2D
 /// @file
 /// Expected values of the ADAU1452 host tests, kept here so that the test
 /// sources hold no number.
@@ -47,5 +47,11 @@ constexpr std::uint16_t kCoreRunning = 0x0001;
 constexpr std::size_t kSafeloadWords = 5;
 constexpr std::size_t kBlockMaxBytes = 4080;
 constexpr std::size_t kHeaderSize = 3;
+
+/// What a silent chip reads, and a value near the locked one.
+constexpr std::uint16_t kSilentLow = 0x0000;
+constexpr std::uint16_t kSilentHigh = 0xFFFF;
+constexpr std::uint16_t kNearLocked = 0x0061;
+constexpr std::uint16_t kOtherHealthy = 0x1234;
 
 }  // namespace dsp::test

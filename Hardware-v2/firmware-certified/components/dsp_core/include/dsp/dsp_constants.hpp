@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2F57-9B63-A80E-6D3C
+// uses-cert: stamp-file GOLD 2218-634F-A995-DE00
 /// @file
 /// Register addresses, memory zones and limits of the ADAU1452 (data sheet
 /// Rev. D). Values only: no function lives here.
@@ -62,6 +62,12 @@ constexpr std::size_t kBlockMaxBytes = 4080;
 /// PLL_CTRL0 value of a locked PLL on this board. 0x0000 and 0xFFFF are what
 /// a silent chip reads and are never accepted as a lock.
 constexpr std::uint16_t kPllLockedValue = 0x0060;
+
+/// Value of a 16-bit read from a chip in reset, unpowered or absent.
+constexpr std::uint16_t kSilentLowValue = 0x0000;
+
+/// Value of a 16-bit read from a floating MISO line.
+constexpr std::uint16_t kSilentHighValue = 0xFFFF;
 
 /// Core status value while the core runs.
 constexpr std::uint16_t kCoreRunningValue = 0x0001;
