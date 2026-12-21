@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B067-B519-A640-09B4
+// uses-cert: stamp-file GOLD 4212-1B50-6A95-DA9C
 /// @file
 /// Bytes of the DAB commands.
 
@@ -7,6 +7,22 @@
 #include "command_bytes.hpp"
 
 namespace radio {
+
+namespace {
+
+/// START and STOP share the argument layout.
+// uses-cert: stamp GOLD 3972-A156-2A73-B43C
+SiCommand serviceCommand(std::uint8_t opcode,
+                         const DabServiceRef& service) noexcept
+{
+    SiCommand command = withArg1(opcode, kDabServiceTypeAudio);
+    appendZeros(command, kServicePadBytes);
+    appendLe32(command, service.serviceId);
+    appendLe32(command, service.componentId);
+    return command;
+}
+
+}  // namespace
 
 // uses-cert: stamp GOLD 381C-F3D4-2943-DBEC
 SiCommand dabTuneFreq(DabChannel channel) noexcept
@@ -30,6 +46,18 @@ SiCommand dabDigradStatus(StcAck ack) noexcept
 SiCommand getDigitalServiceList() noexcept
 {
     return withoutArguments(kOpGetDigitalServiceList);
+}
+
+// uses-cert: stamp GOLD CF34-EC77-4F61-4B3C
+SiCommand startDigitalService(const DabServiceRef& service) noexcept
+{
+    return serviceCommand(kOpStartDigitalService, service);
+}
+
+// uses-cert: stamp GOLD FEBB-5E11-578C-A495
+SiCommand stopDigitalService(const DabServiceRef& service) noexcept
+{
+    return serviceCommand(kOpStopDigitalService, service);
 }
 
 }  // namespace radio

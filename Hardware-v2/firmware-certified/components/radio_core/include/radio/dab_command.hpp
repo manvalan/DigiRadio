@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 563D-5D74-D9EA-2756
+// uses-cert: stamp-file GOLD A65E-1AB0-25C1-A940
 /// @file
 /// Bytes of the DAB commands of the Si4684, as the legacy driver sends them.
 #pragma once
@@ -19,5 +19,22 @@ enum class StcAck : std::uint8_t { Keep, Acknowledge };
 
 /// GET_DIGITAL_SERVICE_LIST: asks for the services of the ensemble.
 [[nodiscard]] SiCommand getDigitalServiceList() noexcept;
+
+/// The service and component that START and STOP name.
+// uses-cert: stamp GOLD B23B-CFD7-AD90-F592
+struct DabServiceRef {
+    /// DAB service identifier.
+    std::uint32_t serviceId;
+    /// Component identifier inside the service.
+    std::uint32_t componentId;
+};
+
+/// START_DIGITAL_SERVICE of an audio component.
+[[nodiscard]] SiCommand startDigitalService(
+    const DabServiceRef& service) noexcept;
+
+/// STOP_DIGITAL_SERVICE of an audio component.
+[[nodiscard]] SiCommand stopDigitalService(
+    const DabServiceRef& service) noexcept;
 
 }  // namespace radio

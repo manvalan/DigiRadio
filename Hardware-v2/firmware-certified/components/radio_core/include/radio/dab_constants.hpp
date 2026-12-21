@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8769-ED68-0BFE-E8A8
+// uses-cert: stamp-file GOLD E586-7709-3988-EAE8
 /// @file
 /// Numbers of the DAB side of the Si4684 (AN649) and the Band III plan.
 /// Nothing else in the DAB code holds a number.
@@ -42,5 +42,14 @@ constexpr std::uint8_t kOpDabDigradStatus = 0xB2;
 constexpr std::uint8_t kDabStcAckArg = 0x01;
 
 constexpr std::uint8_t kOpGetDigitalServiceList = 0x80;
+
+constexpr std::uint8_t kOpStartDigitalService = 0x81;
+constexpr std::uint8_t kOpStopDigitalService = 0x82;
+
+/// SERTYPE of an audio service, the only kind the radio plays.
+constexpr std::uint8_t kDabServiceTypeAudio = 0;
+
+/// Zero bytes between SERTYPE and the service id.
+constexpr std::size_t kServicePadBytes = 2;
 
 }  // namespace radio
