@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E2C4-6122-613D-90A5
+// uses-cert: stamp-file GOLD 3B24-FB7B-E96D-06BE
 /// @file
 /// Status lines of the boot path, one per status code it uses. The table is
 /// data only: the lookup lives in http_status_line.cpp.
@@ -23,12 +23,14 @@ struct StatusLineEntry {
 };
 
 /// Lines of the status codes the boot path answers with.
-constexpr std::array<StatusLineEntry, 6> kStatusLines{{
+constexpr std::array<StatusLineEntry, 8> kStatusLines{{
     {boot::kHttpStatusOk, "200 OK"},
     {boot::kHttpStatusBadRequest, "400 Bad Request"},
+    {boot::kHttpStatusForbidden, "403 Forbidden"},
     {boot::kHttpStatusNotFound, "404 Not Found"},
     {boot::kHttpStatusConflict, "409 Conflict"},
     {boot::kHttpStatusPayloadTooLarge, "413 Payload Too Large"},
+    {boot::kHttpStatusTooManyRequests, "429 Too Many Requests"},
     {boot::kHttpStatusInternalError, "500 Internal Server Error"},
 }};
 

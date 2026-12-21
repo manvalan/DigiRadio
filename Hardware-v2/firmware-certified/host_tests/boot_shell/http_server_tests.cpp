@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 26B7-99A1-ED57-414A
+// uses-cert: stamp-file GOLD F3D5-1D52-5ADC-537C
 /// @file
 /// Tests of HttpServer on the fake HTTP seam: the three routes, the listening
 /// state, and the served-request rule behind isResponding().
@@ -11,8 +11,10 @@
 #include "boot/http_types.hpp"
 #include "boot/ota_endpoint.hpp"
 #include "boot_shell/http_server.hpp"
+#include "boot_shell/shell_constants.hpp"
 #include "boot_shell/idf_ota_sink.hpp"
 #include "fake_boot_parts.hpp"
+#include "board_rigs.hpp"
 #include "fake_esp_http_api.hpp"
 #include "shell_fixture.hpp"
 #include "shell_test_constants.hpp"
@@ -28,7 +30,7 @@ using boot_shell_test::FakeHttpExchange;
 
 /// Fixture: the server over the fake HTTP seam, with the OTA endpoint built
 /// on the real slot table and sink over the fake OTA flash.
-// uses-cert: stamp GOLD 5474-00D6-9939-1940
+// uses-cert: stamp GOLD FF55-A316-CB2F-C026
 class HttpServerFixture : public boot_shell_test::OtaFixture {
 protected:
     /// Starts the server and expects success.
@@ -39,18 +41,19 @@ protected:
     }
 
     FakeEspHttpApi http_;
-    FakeEndpoint health_;
-    FakeEndpoint recovery_;
+    boot_shell_test::RouteFakes routes_;
     FakeBootControl control_;
     boot_shell::IdfOtaSink sink_{ota_, table_};
     boot::OtaEndpoint upload_{table_, sink_, control_};
     boot_shell::HttpServer server_{
-        http_, boot_shell::ServerEndpoints{health_, recovery_, upload_}};
+        http_, boot_shell::ServerEndpoints{
+            routes_.health, routes_.recovery, upload_, routes_.maintenance,
+            boot_shell_test::kMaintenancePath}};
 };
 
 }  // namespace
 
-// uses-cert: stamp GOLD 1A33-C351-FFDE-4D24
+// uses-cert: stamp GOLD 5618-AEDF-9772-9400
 TEST_F(HttpServerFixture, StartRegistersTheThreeBootRoutes)
 {
     startServer();
@@ -63,6 +66,75 @@ TEST_F(HttpServerFixture, StartRegistersTheThreeBootRoutes)
     EXPECT_EQ(http_.state.routes[1].method, HttpMethod::Post);
     EXPECT_EQ(http_.state.routes[2].path, boot::kRecoveryPath);
     EXPECT_EQ(http_.state.routes[2].method, HttpMethod::Post);
+    const auto& extra =
+        http_.state.routes[boot_shell_test::kMaintenanceRouteIndex];
+    EXPECT_EQ(extra.path, boot_shell_test::kMaintenancePath);
+    EXPECT_EQ(extra.method, HttpMethod::Post);
+}
+
+/// The maintenance route answers with the status of its endpoint.
+// uses-cert: stamp GOLD FA4D-14A4-05DD-3EFA
+TEST_F(HttpServerFixture, MaintenanceRouteAnswersWithTheEndpointStatus)
+{
+    startServer();
+    routes_.maintenance.status = boot::HttpStatus::Conflict;
+    routes_.maintenance.body = "{\"error\":\"already_set\"}";
+    FakeHttpExchange exchange{std::string()};
+
+    const auto status = http_.deliver(
+        HttpMethod::Post, boot_shell_test::kMaintenancePath, exchange);
+
+    ASSERT_TRUE(status.has_value());
+    EXPECT_EQ(*status, boot::kHttpStatusConflict);
+    EXPECT_EQ(exchange.state.replyBody, routes_.maintenance.body);
+}
+
+/// The request body reaches the maintenance endpoint whole, because the
+/// password travels in it.
+// uses-cert: stamp GOLD 660E-BF9D-7977-A9C0
+TEST_F(HttpServerFixture, MaintenanceRouteDeliversTheRequestBody)
+{
+    startServer();
+    FakeHttpExchange exchange{boot_shell_test::kMaintenanceBody};
+
+    const auto status = http_.deliver(
+        HttpMethod::Post, boot_shell_test::kMaintenancePath, exchange);
+
+    ASSERT_TRUE(status.has_value());
+    EXPECT_EQ(routes_.maintenance.log->lastBody,
+              boot_shell_test::kMaintenanceBody);
+}
+
+/// A body longer than the limit is refused and never reaches the endpoint.
+// uses-cert: stamp GOLD 4DDC-AE30-D4E6-ABA5
+TEST_F(HttpServerFixture, MaintenanceRouteRefusesAnOversizedBody)
+{
+    startServer();
+    FakeHttpExchange exchange{
+        std::string(boot_shell::kMaxRequestBodyBytes + 1, 'x')};
+
+    const auto status = http_.deliver(
+        HttpMethod::Post, boot_shell_test::kMaintenancePath, exchange);
+
+    ASSERT_TRUE(status.has_value());
+    EXPECT_EQ(*status, boot::kHttpStatusPayloadTooLarge);
+    EXPECT_EQ(routes_.maintenance.log->count, 0);
+}
+
+/// A body that can not be read is refused and never reaches the endpoint.
+// uses-cert: stamp GOLD C580-F773-AB34-6400
+TEST_F(HttpServerFixture, MaintenanceRouteRefusesAnUnreadableBody)
+{
+    startServer();
+    FakeHttpExchange exchange{boot_shell_test::kMaintenanceBody};
+    exchange.state.readFault = boot_shell_test::kEspErrInvalidState;
+
+    const auto status = http_.deliver(
+        HttpMethod::Post, boot_shell_test::kMaintenancePath, exchange);
+
+    ASSERT_TRUE(status.has_value());
+    EXPECT_EQ(*status, boot::kHttpStatusBadRequest);
+    EXPECT_EQ(routes_.maintenance.log->count, 0);
 }
 
 // uses-cert: stamp GOLD 485D-B2B5-92BB-5E4E
@@ -110,12 +182,12 @@ TEST_F(HttpServerFixture, RespondingOnceAServedRequestIsAnswered)
     EXPECT_TRUE(server_.isResponding());
 }
 
-// uses-cert: stamp GOLD 828B-4648-5497-2FE5
+// uses-cert: stamp GOLD 29D7-C405-1E91-023F
 TEST_F(HttpServerFixture, RecoveryRouteAnswersWithTheEndpointStatus)
 {
     startServer();
-    recovery_.status = boot::HttpStatus::Conflict;
-    recovery_.body = "{\"error\":\"no_safe_image\"}";
+    routes_.recovery.status = boot::HttpStatus::Conflict;
+    routes_.recovery.body = "{\"error\":\"no_safe_image\"}";
     FakeHttpExchange exchange{std::string()};
 
     const auto status =
@@ -123,7 +195,7 @@ TEST_F(HttpServerFixture, RecoveryRouteAnswersWithTheEndpointStatus)
 
     ASSERT_TRUE(status.has_value());
     EXPECT_EQ(*status, boot::kHttpStatusConflict);
-    EXPECT_EQ(exchange.state.replyBody, recovery_.body);
+    EXPECT_EQ(exchange.state.replyBody, routes_.recovery.body);
 }
 
 // uses-cert: stamp GOLD 7625-B44A-4BA3-F2B1

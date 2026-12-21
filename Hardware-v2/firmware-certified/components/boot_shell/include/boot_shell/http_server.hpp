@@ -1,10 +1,11 @@
-// uses-cert: stamp-file GOLD 2A1B-1B0D-7FBC-86D1
+// uses-cert: stamp-file GOLD 2146-02E9-875E-480E
 /// @file
 /// The HTTP server of the boot path: the three boot routes, and the rule for
 /// when the server counts as responding.
 #pragma once
 
 #include <expected>
+#include <string_view>
 
 #include "boot/boot_error.hpp"
 #include "boot/endpoint.hpp"
@@ -17,7 +18,7 @@
 namespace boot_shell {
 
 /// The endpoints the server routes to, passed as one object.
-// uses-cert: stamp GOLD 4320-6C4F-4BB3-5989
+// uses-cert: stamp GOLD 5A67-5263-0799-A0B6
 struct ServerEndpoints {
     /// Read-only health endpoint, on GET.
     boot::IEndpoint& health;
@@ -27,17 +28,23 @@ struct ServerEndpoints {
 
     /// Firmware upload, on POST.
     boot::OtaEndpoint& upload;
+
+    /// Maintenance endpoint, on POST at the path below.
+    boot::IEndpoint& maintenance;
+
+    /// Path of the maintenance route.
+    std::string_view maintenancePath;
 };
 
 /// Serves the health, upload and recovery routes on the boot port.
-// uses-cert: stamp GOLD 0371-106A-0A86-6798
+// uses-cert: stamp GOLD CBB6-BCD9-1B97-2D5C
 class HttpServer final : public boot::IHttpListener {
 public:
     /// Serves the endpoints through the HTTP seam, which must outlive the
     /// server.
     HttpServer(IEspHttpApi& http, ServerEndpoints endpoints) noexcept;
 
-    /// Starts listening and registers the three routes.
+    /// Starts listening and registers the four routes.
     [[nodiscard]] std::expected<void, boot::BootError> start() override;
 
     /// True while listening and after at least one request was answered.
@@ -51,6 +58,8 @@ private:
     EndpointRoute healthRoute_;
     EndpointRoute recoveryRoute_;
     UploadRoute uploadRoute_;
+    EndpointRoute maintenanceRoute_;
+    std::string_view maintenancePath_;
     bool listening_ = false;
 };
 

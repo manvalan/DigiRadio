@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 50D6-BF02-FD4C-5689
+// uses-cert: stamp-file GOLD 21AD-5160-6287-9B95
 /// @file
 /// Fake endpoint and fake boot control of the boot-shell tests. The endpoint
 /// answers a fixed status and body; the boot control counts every command it
@@ -7,6 +7,7 @@
 
 #include <cstdint>
 #include <expected>
+#include <memory>
 #include <string>
 
 #include "boot/boot_control.hpp"
@@ -16,8 +17,26 @@
 
 namespace boot_shell_test {
 
+/// Requests received by a fake endpoint: how many and the last body.
+// uses-cert: stamp GOLD 6A7E-9E7F-E317-2072
+struct RequestLog {
+    /// Body of the last request.
+    std::string lastBody;
+
+    /// Number of requests.
+    int count = 0;
+
+    /// Keeps the body of one more request.
+    // uses-cert: stamp GOLD 2B82-4A3F-3953-A312
+    void record(const std::string& body)
+    {
+        lastBody = body;
+        ++count;
+    }
+};
+
 /// Endpoint that answers with a fixed status and body.
-// uses-cert: stamp GOLD A530-F8C3-861F-404B
+// uses-cert: stamp GOLD A05D-A9E0-22A2-B1AC
 class FakeEndpoint final : public boot::IEndpoint {
 public:
     /// Status the endpoint answers with.
@@ -26,12 +45,16 @@ public:
     /// Body the endpoint answers with.
     std::string body = "{}";
 
+    /// What the endpoint received; kept outside the endpoint, as the tests
+    /// read it and the endpoint only answers.
+    std::shared_ptr<RequestLog> log = std::make_shared<RequestLog>();
+
     /// Answers with the fixed status and body, whatever the request.
-    // uses-cert: stamp GOLD B85B-EC0F-4F04-02D5
+    // uses-cert: stamp GOLD CCA6-C8F4-11B1-459F
     [[nodiscard]] boot::HttpResponse handle(
         const boot::HttpRequest& request) override
     {
-        static_cast<void>(request);
+        log->record(request.body);
         return boot::HttpResponse{status, body};
     }
 };

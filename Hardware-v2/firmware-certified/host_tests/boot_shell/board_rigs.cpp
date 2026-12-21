@@ -1,20 +1,23 @@
-// uses-cert: stamp-file GOLD 544C-541F-CE84-4F8A
+// uses-cert: stamp-file GOLD 03D8-CD3C-D2AC-F056
 /// @file
 /// Construction of the test rigs: each one wires its members in order.
 
 #include "board_rigs.hpp"
+
+#include "shell_test_constants.hpp"
 
 #include "boot/application.hpp"
 
 namespace boot_shell_test {
 
 /// The upload path writes through the sink and boots through the control.
-// uses-cert: stamp GOLD 8DFB-8864-472C-CA1F
+// uses-cert: stamp GOLD 52FB-4462-4BD9-602E
 ServerRig::ServerRig(boot_shell::IEspOtaApi& ota, boot::ISlotTable& table)
     : sink(ota, table),
       upload(table, sink, control),
-      server(http, boot_shell::ServerEndpoints{healthEndpoint,
-                                               recoveryEndpoint, upload})
+      server(http, boot_shell::ServerEndpoints{
+                  routes.health, routes.recovery, upload,
+                  routes.maintenance, kMaintenancePath})
 {
 }
 

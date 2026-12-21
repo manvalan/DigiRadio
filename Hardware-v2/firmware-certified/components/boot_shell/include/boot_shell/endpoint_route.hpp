@@ -1,22 +1,27 @@
-// uses-cert: stamp-file GOLD 16EC-2323-0448-224D
+// uses-cert: stamp-file GOLD 77A6-8CB1-8E62-5DB7
 /// @file
-/// Route of a boot endpoint that takes no body: the request is answered by
-/// the endpoint's handle(), with an empty body.
+/// Route of a boot endpoint: the request, with its text body when it has one,
+/// is answered by the endpoint's handle().
 #pragma once
 
+#include <array>
+#include <cstdint>
+#include <expected>
 #include <string>
 #include <string_view>
 
 #include "boot/endpoint.hpp"
 #include "boot/http_types.hpp"
+#include "boot_shell/shell_constants.hpp"
 #include "boot_shell/esp_http_exchange.hpp"
 #include "boot_shell/esp_http_handler.hpp"
 
 namespace boot_shell {
 
 /// Serves one path and method with an endpoint of the boot core, and keeps
-/// track of whether a request has been answered.
-// uses-cert: stamp GOLD 72AD-6299-776E-1638
+/// track of whether a request has been answered. A body longer than
+/// kMaxRequestBodyBytes is refused, and so is one that can not be read.
+// uses-cert: stamp GOLD DF9C-8B80-AE74-CB83
 class EndpointRoute final : public IEspHttpHandler {
 public:
     /// Serves the endpoint on the path and method, which must outlive the
@@ -24,17 +29,23 @@ public:
     EndpointRoute(boot::IEndpoint& endpoint, boot::HttpMethod method,
                   std::string_view path);
 
-    /// Answers the request with the endpoint and sends the answer.
+    /// Reads the body, answers the request with the endpoint and sends the
+    /// answer.
     void onRequest(IEspHttpExchange& exchange) override;
 
     /// True once at least one request has been answered.
     [[nodiscard]] bool served() const noexcept;
 
 private:
+    [[nodiscard]] boot::HttpResponse answerFor(IEspHttpExchange& exchange);
+    [[nodiscard]] std::expected<std::string, boot::HttpResponse> readBody(
+        IEspHttpExchange& exchange);
+
     boot::IEndpoint& endpoint_;
     boot::HttpMethod method_;
     std::string path_;
     bool served_ = false;
+    std::array<std::uint8_t, kRequestBodyBlockBytes> block_{};
 };
 
 }  // namespace boot_shell
