@@ -529,6 +529,27 @@ add_executable(uart_tests platform_core/uart_tests.cpp)
 target_link_libraries(uart_tests PRIVATE platform_core GTest::gtest_main)
 add_test(NAME uart_tests COMMAND uart_tests)
 
+# Analog power domain.
+target_sources(platform_core PRIVATE
+  ../components/platform_core/src/power_rails.cpp
+  ../components/platform_core/src/analog_gate.cpp)
+
+add_executable(explicit_command_tests
+  platform_core/explicit_command_tests.cpp)
+target_link_libraries(explicit_command_tests PRIVATE platform_core
+  GTest::gtest_main)
+add_test(NAME explicit_command_tests COMMAND explicit_command_tests)
+
+add_executable(power_rails_tests platform_core/power_rails_tests.cpp)
+target_link_libraries(power_rails_tests PRIVATE platform_core
+  GTest::gtest_main)
+add_test(NAME power_rails_tests COMMAND power_rails_tests)
+
+add_executable(analog_gate_tests platform_core/analog_gate_tests.cpp)
+target_link_libraries(analog_gate_tests PRIVATE platform_core
+  GTest::gtest_main)
+add_test(NAME analog_gate_tests COMMAND analog_gate_tests)
+
 include(../cmake/FetchRules.cmake)
 uses_rules_fetch("${CMAKE_CURRENT_SOURCE_DIR}/..")
 execute_process(COMMAND uses-certifier cmake-module
@@ -537,3 +558,22 @@ execute_process(COMMAND uses-certifier cmake-module
                 COMMAND_ERROR_IS_FATAL ANY)
 include(${USES_CERTIFIER_MODULE})
 uses_certifier_check(PROJECT_DIR "${CMAKE_CURRENT_SOURCE_DIR}/..")
+
+# Pin probe.
+target_sources(platform_core PRIVATE
+  ../components/platform_core/src/probe_request.cpp
+  ../components/platform_core/src/pin_probe.cpp)
+
+add_executable(probe_request_tests platform_core/probe_request_tests.cpp)
+target_link_libraries(probe_request_tests PRIVATE platform_core
+  GTest::gtest_main)
+add_test(NAME probe_request_tests COMMAND probe_request_tests)
+
+add_executable(pin_probe_tests platform_core/pin_probe_tests.cpp)
+target_link_libraries(pin_probe_tests PRIVATE platform_core GTest::gtest_main)
+add_test(NAME pin_probe_tests COMMAND pin_probe_tests)
+
+add_executable(probe_http_tests platform_core/probe_http_tests.cpp)
+target_link_libraries(probe_http_tests PRIVATE platform_core
+  GTest::gtest_main)
+add_test(NAME probe_http_tests COMMAND probe_http_tests)

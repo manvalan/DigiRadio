@@ -1,7 +1,8 @@
-// uses-cert: stamp-file GOLD B664-9F52-9143-45C6
+// uses-cert: stamp-file GOLD 3558-558A-36FC-65A1
 /// @file
 /// Host tests of the board pin and probe constants.
 
+#include <algorithm>
 #include <array>
 #include <cstddef>
 #include <cstdint>
@@ -65,4 +66,32 @@ TEST(BoardConstants, NoTwoBoardPinsShareANumber)
 TEST(BoardConstants, ProbeWindowIsNotEmpty)
 {
     EXPECT_LT(platform::kProbeMinSeconds, platform::kProbeMaxSeconds);
+}
+
+// uses-cert: stamp GOLD 8F27-387F-521F-5C18
+TEST(BoardConstants, AnalogDomainListsTheFourBluetoothPins)
+{
+    const auto& pins = platform::kAnalogDomainPins;
+    for (const std::uint8_t pin :
+         {platform::kPinBtUartRx, platform::kPinBtUartTx,
+          platform::kPinBtSysCtrl, platform::kPinBtReset}) {
+        EXPECT_NE(std::ranges::find(pins, pin), pins.end());
+    }
+}
+
+// uses-cert: stamp GOLD D99B-0D20-28C9-FA53
+TEST(BoardConstants, AnalogDomainSkipsEnableAnalogAndBootButton)
+{
+    for (const std::uint8_t pin : platform::kAnalogDomainPins) {
+        EXPECT_NE(pin, platform::kPinEnableAnalog);
+        EXPECT_NE(pin, platform::kPinBootButton);
+    }
+}
+
+// uses-cert: stamp GOLD 8A57-979B-C450-FB91
+TEST(BoardConstants, AnalogDomainHasNoDuplicates)
+{
+    auto pins = platform::kAnalogDomainPins;
+    std::ranges::sort(pins);
+    EXPECT_EQ(std::ranges::adjacent_find(pins), pins.end());
 }
