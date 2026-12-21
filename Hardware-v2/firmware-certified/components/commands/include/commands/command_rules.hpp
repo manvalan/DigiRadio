@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AF15-EAE0-9061-1C1E
+// uses-cert: stamp-file GOLD DCC4-4C37-3B17-8E47
 /// @file
 /// Command registry: which command may arrive over which channel.
 #pragma once
@@ -46,6 +46,10 @@ enum class CommandId : std::uint8_t {
     AudioRead,
     /// Changes the audio settings.
     AudioWrite,
+    /// Powers the analog domain on.
+    AnalogOn,
+    /// Powers the analog domain off.
+    AnalogOff,
 };
 
 /// The channels a command can arrive over.
@@ -83,6 +87,8 @@ enum class SideEffect : std::uint8_t {
     /// Changes what plays or how loud; never power, OTA, confirmation or
     /// memories.
     AudioControl,
+    /// Switches the power of the analog domain.
+    AnalogPower,
 };
 
 /// One bit per channel, set when the channel admits the command.
@@ -131,6 +137,8 @@ constexpr std::array<CommandRule, kCommandCount> kCommandTable{{
     {CommandId::StationsWrite, kHttpOnly, SideEffect::ConfigWrite},
     {CommandId::AudioRead, kHttpOnly, SideEffect::ReadOnly},
     {CommandId::AudioWrite, kHttpOnly, SideEffect::AudioControl},
+    {CommandId::AnalogOn, kHttpOnly, SideEffect::AnalogPower},
+    {CommandId::AnalogOff, kBothChannels, SideEffect::AnalogPower},
 }};
 
 /// The table row of a command, or nothing when the id is not in the table.
@@ -172,7 +180,7 @@ constexpr std::size_t countAllowedOn(Channel channel)
 
 // The BLE channel is the least trusted one: the static checks below make the
 // build fail if a writing, confirming or erasing command ever reaches it, or
-// if the admitted set drifts from the four commands the product approved.
+// if the admitted set drifts from the commands the product approved.
 static_assert(allows(CommandId::Ota, Channel::Ble) == Verdict::Denied,
               "Ota must not be admitted over BLE");
 static_assert(allows(CommandId::ConfirmImage, Channel::Ble) == Verdict::Denied,
@@ -201,6 +209,10 @@ static_assert(allows(CommandId::AudioRead, Channel::Ble) == Verdict::Denied,
               "AudioRead must not be admitted over BLE");
 static_assert(allows(CommandId::AudioWrite, Channel::Ble) == Verdict::Denied,
               "AudioWrite must not be admitted over BLE");
+static_assert(allows(CommandId::AnalogOn, Channel::Ble) == Verdict::Denied,
+              "AnalogOn must not be admitted over BLE");
+static_assert(allows(CommandId::AnalogOff, Channel::Ble) == Verdict::Allowed,
+              "AnalogOff must be admitted over BLE");
 static_assert(allows(CommandId::Status, Channel::Ble) == Verdict::Allowed,
               "Status must be admitted over BLE");
 static_assert(allows(CommandId::Diag, Channel::Ble) == Verdict::Allowed,

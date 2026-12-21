@@ -1,11 +1,11 @@
-// uses-cert: stamp-file GOLD 2D04-E058-EE41-DB6B
+// uses-cert: stamp-file GOLD 78A4-2326-D758-A2F5
 /// @file
 /// Ordering of the analog power switch and the pins wired to the domain.
 #include "platform/analog_gate.hpp"
 
 namespace platform {
 
-// uses-cert: stamp GOLD CAD5-18B2-F07D-A758
+// uses-cert: stamp GOLD E69C-A30D-33F0-C578
 PlatformStatus AnalogGate::bootSafe()
 {
     const PlatformStatus off = rails_.forceOff();
@@ -13,7 +13,7 @@ PlatformStatus AnalogGate::bootSafe()
     return off.has_value() ? released : off;
 }
 
-// uses-cert: stamp GOLD 18BD-6871-7C66-D94D
+// uses-cert: stamp GOLD 50A8-14C3-5922-5BEB
 PlatformStatus AnalogGate::shutDown()
 {
     const PlatformStatus released = releaseAnalogPins();
@@ -21,7 +21,7 @@ PlatformStatus AnalogGate::shutDown()
     return released.has_value() ? off : released;
 }
 
-// uses-cert: stamp GOLD 7002-9F60-B394-B687
+// uses-cert: stamp GOLD CB38-BC37-A004-1986
 PlatformStatus AnalogGate::releaseAnalogPins()
 {
     PlatformStatus first{};
@@ -42,13 +42,19 @@ PlatformStatus AnalogGate::releaseAnalogPins()
     return first;
 }
 
-// uses-cert: stamp GOLD AB24-F27E-F531-3D7D
+// uses-cert: stamp GOLD 44B8-C7F1-B6B5-C3E8
+bool AnalogGate::analogEnabled() const noexcept
+{
+    return rails_.analogEnabled();
+}
+
+// uses-cert: stamp GOLD 8EC6-569D-4BFD-A1B2
 bool AnalogGate::mayUseAnalogPins(std::uint32_t nowMs) const noexcept
 {
     return rails_.settled(nowMs);
 }
 
-// uses-cert: stamp GOLD B223-0B8B-62F0-633C
+// uses-cert: stamp GOLD 2FB8-B66E-D20A-1A48
 PlatformStatus AnalogGate::enableAnalog(
     const ExplicitCommand& command, std::uint32_t nowMs)
 {
@@ -62,20 +68,20 @@ PlatformStatus AnalogGate::enableAnalog(
     return enabled;
 }
 
-// uses-cert: stamp GOLD 0E07-E126-3D24-4EAE
+// uses-cert: stamp GOLD 8A50-A880-6ECE-C5B0
 void AnalogGate::lockForOta() noexcept
 {
     otaLocked_ = true;
     cutByOta_ = cutByOta_ || rails_.analogEnabled();
 }
 
-// uses-cert: stamp GOLD D329-5276-9985-4888
+// uses-cert: stamp GOLD C13A-B059-CE34-DF67
 void AnalogGate::unlockAfterOta() noexcept
 {
     otaLocked_ = false;
 }
 
-// uses-cert: stamp GOLD 816C-D172-B13B-DB7B
+// uses-cert: stamp GOLD 85DB-DBC2-7C8B-4704
 bool AnalogGate::analogOffByOta() const noexcept
 {
     return !rails_.analogEnabled() && (otaLocked_ || cutByOta_);

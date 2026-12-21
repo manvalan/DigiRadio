@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A7DD-CCCD-EC4D-7F9D
+// uses-cert: stamp-file GOLD 50AC-6D6F-8CAA-0FA6
 /// @file
 /// Keeps the ESP32 pins wired to the analog domain floating while it is off.
 #pragma once
@@ -44,7 +44,7 @@ static_assert(!containsPin(kAnalogDomainPins, kPinBootButton));
 
 /// Orders the power switch and the analog pins so that the ESP32 never
 /// powers the unpowered chips through its GPIOs.
-// uses-cert: stamp GOLD 1495-F161-1700-7ACF
+// uses-cert: stamp GOLD 034C-5E77-C472-8433
 class AnalogGate {
 public:
     /// One pin for each entry of kAnalogDomainPins.
@@ -88,6 +88,9 @@ public:
     /// locked, or an OTA found the domain on and no command has powered it
     /// since.
     [[nodiscard]] bool analogOffByOta() const noexcept;
+
+    /// True while the analog domain is powered, settled or not.
+    [[nodiscard]] bool analogEnabled() const noexcept;
 
     /// True when the analog domain is on and settled.
     [[nodiscard]] bool mayUseAnalogPins(std::uint32_t nowMs) const noexcept;

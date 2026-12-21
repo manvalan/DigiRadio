@@ -1,0 +1,39 @@
+// uses-cert: stamp-file GOLD 7CD6-AE68-0DEE-AABA
+/// @file
+/// Port through which the command layer switches the analog domain.
+#pragma once
+
+#include <cstdint>
+
+#include "platform/explicit_command.hpp"
+#include "platform/platform_error.hpp"
+#include "power/analog_status.hpp"
+
+namespace power {
+
+/// Switch of the analog domain that only a person's command can operate.
+// uses-cert: stamp GOLD EDA4-C028-A287-6AB9
+class IAnalogControl {
+public:
+    /// Lets the concrete control release its resources.
+    virtual ~IAnalogControl() = default;
+
+    /// Powers the analog domain on, or says why it may not.
+    [[nodiscard]] virtual platform::PlatformStatus turnOn(
+        const platform::ExplicitCommand& command, std::uint32_t nowMs) = 0;
+
+    /// Powers the analog domain off. Never refused.
+    [[nodiscard]] virtual platform::PlatformStatus turnOff(
+        const platform::ExplicitCommand& command) = 0;
+
+    /// State of the domain and the last refusal. Changes nothing.
+    [[nodiscard]] virtual AnalogStatus state(std::uint32_t nowMs) const = 0;
+
+protected:
+    /// Only concrete controls are built; a control is not copied.
+    IAnalogControl() = default;
+    IAnalogControl(const IAnalogControl&) = delete;
+    IAnalogControl& operator=(const IAnalogControl&) = delete;
+};
+
+}  // namespace power

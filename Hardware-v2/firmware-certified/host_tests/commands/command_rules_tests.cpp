@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D782-6594-79B5-3864
+// uses-cert: stamp-file GOLD 41F2-42E4-3EAF-7AC3
 /// @file
 /// Host tests of the command registry: every command on every channel.
 
@@ -40,6 +40,8 @@ constexpr std::array<ExpectedVerdicts, commands::kCommandCount> kExpected{{
     {CommandId::EraseNvs, Verdict::Allowed, Verdict::Denied},
     {CommandId::WriteEeprom, Verdict::Allowed, Verdict::Denied},
     {CommandId::WriteExternalFlash, Verdict::Allowed, Verdict::Denied},
+    {CommandId::AnalogOn, Verdict::Allowed, Verdict::Denied},
+    {CommandId::AnalogOff, Verdict::Allowed, Verdict::Allowed},
 }};
 
 /// True when the side effect writes, erases or confirms an image or a memory,
@@ -71,8 +73,8 @@ TEST(CommandRules, EveryCommandIsAllowedOverHttp)
     }
 }
 
-// uses-cert: stamp GOLD 14EE-94D3-9D6E-C9F3
-TEST(CommandRules, BleAdmitsOnlyStatusDiagWifiSetAndSafeRestart)
+// uses-cert: stamp GOLD 2907-7D8F-24A6-CFE3
+TEST(CommandRules, BleAdmitsOnlyTheApprovedCommands)
 {
     for (const ExpectedVerdicts& expected : kExpected) {
         EXPECT_EQ(commands::allows(expected.id, Channel::Ble), expected.ble);
@@ -118,7 +120,8 @@ constexpr std::array kWebCommands{
 /// The commands the product admits over BLE.
 constexpr std::array kBleCommands{CommandId::Status, CommandId::Diag,
                                   CommandId::WifiSet,
-                                  CommandId::SafeRestart};
+                                  CommandId::SafeRestart,
+                                  CommandId::AnalogOff};
 
 /// The side effect the table records for the command.
 // uses-cert: stamp GOLD 3FBC-1F49-C1CD-19C4
@@ -149,14 +152,14 @@ TEST(CommandRules, WebCommandsRecordWhatTheyChange)
     EXPECT_EQ(effectOf(CommandId::AudioWrite), SideEffect::AudioControl);
 }
 
-// uses-cert: stamp GOLD 8A8B-C890-CEAF-C2CC
-TEST(CommandRules, BleStillAdmitsFourCommands)
+// uses-cert: stamp GOLD 0ABB-6F86-CF0E-C911
+TEST(CommandRules, BleAdmitsAsManyCommandsAsApproved)
 {
     EXPECT_EQ(commands::countAllowedOn(Channel::Ble), kBleCommands.size());
     EXPECT_EQ(commands::kBleAllowedCount, kBleCommands.size());
 }
 
-// uses-cert: stamp GOLD 315D-8C16-6388-B2A3
+// uses-cert: stamp GOLD 6A23-6406-501F-C96D
 TEST(CommandRules, WebCommandsFollowTheExistingRowsInOrder)
 {
     std::size_t index =
@@ -165,5 +168,20 @@ TEST(CommandRules, WebCommandsFollowTheExistingRowsInOrder)
         ++index;
         EXPECT_EQ(commands::kCommandTable.at(index).id, id);
     }
-    EXPECT_EQ(index + 1, commands::kCommandCount);
+    EXPECT_EQ(index + 1, static_cast<std::size_t>(CommandId::AnalogOn));
+}
+
+// uses-cert: stamp GOLD 8C03-97C1-E47F-9AF5
+TEST(CommandRules, AnalogOnIsHttpOnlyAndAnalogOffIsOnBothChannels)
+{
+    EXPECT_EQ(commands::allows(CommandId::AnalogOn, Channel::Http),
+              Verdict::Allowed);
+    EXPECT_EQ(commands::allows(CommandId::AnalogOn, Channel::Ble),
+              Verdict::Denied);
+    EXPECT_EQ(commands::allows(CommandId::AnalogOff, Channel::Http),
+              Verdict::Allowed);
+    EXPECT_EQ(commands::allows(CommandId::AnalogOff, Channel::Ble),
+              Verdict::Allowed);
+    EXPECT_EQ(effectOf(CommandId::AnalogOn), SideEffect::AnalogPower);
+    EXPECT_EQ(effectOf(CommandId::AnalogOff), SideEffect::AnalogPower);
 }
