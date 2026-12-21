@@ -583,10 +583,14 @@ add_library(power_core
   ../components/power_core/src/charge_limit.cpp
   ../components/power_core/src/bq25896.cpp
   ../components/power_core/src/charger_status.cpp
-  ../components/power_core/src/max17048.cpp)
+  ../components/power_core/src/max17048.cpp
+  ../components/power_core/src/power_alert.cpp
+  ../components/power_core/src/power_monitor.cpp
+  ../components/power_core/src/ota_power_guard.cpp
+  ../components/power_core/src/power_boot.cpp)
 target_include_directories(power_core PUBLIC
-  ../components/power_core/include
-  ../components/platform_core/include)
+  ../components/power_core/include)
+target_link_libraries(power_core PUBLIC platform_core)
 
 add_executable(bq25896_registers_tests
   power_core/bq25896_registers_tests.cpp)
@@ -613,6 +617,26 @@ add_executable(max17048_tests power_core/max17048_tests.cpp)
 target_include_directories(max17048_tests PRIVATE platform_core)
 target_link_libraries(max17048_tests PRIVATE power_core GTest::gtest_main)
 add_test(NAME max17048_tests COMMAND max17048_tests)
+
+add_executable(power_alert_tests power_core/power_alert_tests.cpp)
+target_include_directories(power_alert_tests PRIVATE platform_core)
+target_link_libraries(power_alert_tests PRIVATE power_core GTest::gtest_main)
+add_test(NAME power_alert_tests COMMAND power_alert_tests)
+
+add_executable(power_monitor_tests power_core/power_monitor_tests.cpp)
+target_include_directories(power_monitor_tests PRIVATE platform_core)
+target_link_libraries(power_monitor_tests PRIVATE power_core GTest::gtest_main)
+add_test(NAME power_monitor_tests COMMAND power_monitor_tests)
+
+add_executable(ota_power_guard_tests power_core/ota_power_guard_tests.cpp)
+target_include_directories(ota_power_guard_tests PRIVATE platform_core)
+target_link_libraries(ota_power_guard_tests PRIVATE power_core GTest::gtest_main)
+add_test(NAME ota_power_guard_tests COMMAND ota_power_guard_tests)
+
+add_executable(power_boot_tests power_core/power_boot_tests.cpp)
+target_include_directories(power_boot_tests PRIVATE platform_core)
+target_link_libraries(power_boot_tests PRIVATE power_core GTest::gtest_main)
+add_test(NAME power_boot_tests COMMAND power_boot_tests)
 
 # ESP-IDF adapters of the board interfaces: only the part without ESP-IDF.
 add_library(platform_shell_host

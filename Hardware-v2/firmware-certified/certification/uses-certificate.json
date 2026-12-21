@@ -22,13 +22,13 @@
   "level": "gold",
   "summary": {
     "module": {
-      "gold": 484
+      "gold": 499
     },
     "class": {
-      "gold": 511
+      "gold": 531
     },
     "function": {
-      "gold": 2029
+      "gold": 2104
     }
   },
   "failures": {},
@@ -37894,6 +37894,513 @@
     },
     {
       "kind": "module",
+      "name": "components/power_core/include/power/ota_power_guard.hpp",
+      "path": "components/power_core/include/power/ota_power_guard.hpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        66
+      ],
+      "sha256": "703ee1527795d65dbc11a3efdf8816ba4be6946539663649c30d5c89b306bca7",
+      "metrics": {
+        "length_lines": 66,
+        "max_line_width": 76,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "670F-238B-ED51-89E1",
+      "children": [
+        {
+          "kind": "class",
+          "name": "power::OtaPowerParts",
+          "path": "components/power_core/include/power/ota_power_guard.hpp",
+          "language": "cpp",
+          "lines": [
+            17,
+            24
+          ],
+          "sha256": "078a8ed31146f746507b7387bb217f71d9945fa4ca85b2cde22779c2b00bf2de",
+          "metrics": {
+            "field_count": 3,
+            "method_count": 0,
+            "length_lines": 8,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "62AB-BD9B-44AF-99A1",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "power::OtaPowerGuard",
+          "path": "components/power_core/include/power/ota_power_guard.hpp",
+          "language": "cpp",
+          "lines": [
+            29,
+            64
+          ],
+          "sha256": "92620068c899403da5776b68bea926e5d0ae83f56c4a90f092f9ab670e5f5fd3",
+          "metrics": {
+            "field_count": 3,
+            "method_count": 5,
+            "length_lines": 36,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 11
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "682A-3E96-40AD-7C27",
+          "children": [
+            {
+              "kind": "function",
+              "name": "power::OtaPowerGuard::OtaPowerGuard",
+              "path": "components/power_core/include/power/ota_power_guard.hpp",
+              "language": "cpp",
+              "lines": [
+                32,
+                35
+              ],
+              "sha256": "89c664813a08aa86a142a77b58240e21b3db02b668298df2c6687a75aa066cc7",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 4,
+                "max_line_width": 63,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "4026-8688-6D5D-3623",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/power_core/include/power/power_alert.hpp",
+      "path": "components/power_core/include/power/power_alert.hpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        58
+      ],
+      "sha256": "b1849242defa0b0367e4d56de5145b95c534219829911cec5456e2272b3e93d0",
+      "metrics": {
+        "length_lines": 58,
+        "max_line_width": 74,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "3158-DE8A-E8EA-4010",
+      "children": [
+        {
+          "kind": "class",
+          "name": "power::PowerAlert",
+          "path": "components/power_core/include/power/power_alert.hpp",
+          "language": "cpp",
+          "lines": [
+            25,
+            56
+          ],
+          "sha256": "d94ec5536a8c8b3090e2c678ce27a45f4f672a5ab54659335fa2a188d20effb9",
+          "metrics": {
+            "field_count": 3,
+            "method_count": 6,
+            "length_lines": 32,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 10
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "B846-426C-BE86-18FB",
+          "children": [
+            {
+              "kind": "function",
+              "name": "power::PowerAlert::PowerAlert",
+              "path": "components/power_core/include/power/power_alert.hpp",
+              "language": "cpp",
+              "lines": [
+                28,
+                31
+              ],
+              "sha256": "6da9e0857167a771ee1f619ac80af756b06cc7041c46ca4615db62f46d687337",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 4,
+                "max_line_width": 68,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "FB8F-B96E-29DC-FA5C",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/power_core/include/power/power_boot.hpp",
+      "path": "components/power_core/include/power/power_boot.hpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        41
+      ],
+      "sha256": "559cda4ea46990ccef9314ef81acc9568224c36800d0b2773313e2a7211c9ca0",
+      "metrics": {
+        "length_lines": 41,
+        "max_line_width": 76,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "6148-CD0C-4848-243C",
+      "children": [
+        {
+          "kind": "class",
+          "name": "power::PowerBootParts",
+          "path": "components/power_core/include/power/power_boot.hpp",
+          "language": "cpp",
+          "lines": [
+            13,
+            20
+          ],
+          "sha256": "c25754ec1783e40a79a97894b51bef486c3aae3092a7f32cd9684a2b4718c19e",
+          "metrics": {
+            "field_count": 3,
+            "method_count": 0,
+            "length_lines": 8,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "DB06-87F7-21DB-2335",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "power::PowerBoot",
+          "path": "components/power_core/include/power/power_boot.hpp",
+          "language": "cpp",
+          "lines": [
+            24,
+            39
+          ],
+          "sha256": "ffa045a78357e08ef0afd309453c4a03746ecd685e97fe4d16893b6f11a10717",
+          "metrics": {
+            "field_count": 1,
+            "method_count": 2,
+            "length_lines": 16,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 3
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "1425-14E3-DD21-A423",
+          "children": [
+            {
+              "kind": "function",
+              "name": "power::PowerBoot::PowerBoot",
+              "path": "components/power_core/include/power/power_boot.hpp",
+              "language": "cpp",
+              "lines": [
+                27,
+                29
+              ],
+              "sha256": "69ff67f5c52b49eb3e825ffbe5e06320da7af78d9176aca014d0f591b8a1041b",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 3,
+                "max_line_width": 76,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "FB41-EA05-CE21-F2E7",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/power_core/include/power/power_constants.hpp",
+      "path": "components/power_core/include/power/power_constants.hpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        16
+      ],
+      "sha256": "b5e59e4672d5fa23c901bec04dc770c57b4475861a80bcbd14619c2c29305c63",
+      "metrics": {
+        "length_lines": 16,
+        "max_line_width": 74,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "1600-463A-9FF3-2CD5",
+      "children": []
+    },
+    {
+      "kind": "module",
+      "name": "components/power_core/include/power/power_monitor.hpp",
+      "path": "components/power_core/include/power/power_monitor.hpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        92
+      ],
+      "sha256": "d4f21daa156d8076dff2b53fbda758f8a6daa6de12018c66a7ff4f72bf87f660",
+      "metrics": {
+        "length_lines": 92,
+        "max_line_width": 74,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "FD95-7505-EC96-A619",
+      "children": [
+        {
+          "kind": "class",
+          "name": "power::PowerStatus",
+          "path": "components/power_core/include/power/power_monitor.hpp",
+          "language": "cpp",
+          "lines": [
+            37,
+            46
+          ],
+          "sha256": "fe9dd9e5de54d8645cc24692cdf60d436ee74e2359a26b2dbadea7337b90c956",
+          "metrics": {
+            "field_count": 4,
+            "method_count": 0,
+            "length_lines": 10,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "46C4-01C0-5B42-ECB8",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "power::PowerMonitor",
+          "path": "components/power_core/include/power/power_monitor.hpp",
+          "language": "cpp",
+          "lines": [
+            51,
+            90
+          ],
+          "sha256": "d28a2d35b76ffd0276d9b4ecc9be203217853829eec0c3c8d03029796bea3c66",
+          "metrics": {
+            "field_count": 6,
+            "method_count": 7,
+            "length_lines": 40,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 14
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "F8B6-4DB0-F6C8-F45E",
+          "children": [
+            {
+              "kind": "function",
+              "name": "power::PowerMonitor::PowerMonitor",
+              "path": "components/power_core/include/power/power_monitor.hpp",
+              "language": "cpp",
+              "lines": [
+                54,
+                58
+              ],
+              "sha256": "e31f1a9fc586d1595698cf34d7c588e823738c758083451aa2c97813ea5864a1",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 3,
+                "length_lines": 5,
+                "max_line_width": 57,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 3,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "58BE-EE2A-14FE-9C67",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/power_core/include/power/radio_power.hpp",
+      "path": "components/power_core/include/power/radio_power.hpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        29
+      ],
+      "sha256": "9c9d0999929ff70084c9188997d88b6f484ac178ab9c3d9664d99f0d4965b099",
+      "metrics": {
+        "length_lines": 29,
+        "max_line_width": 73,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "8B6E-6511-722B-811C",
+      "children": [
+        {
+          "kind": "class",
+          "name": "power::IRadioPower",
+          "path": "components/power_core/include/power/radio_power.hpp",
+          "language": "cpp",
+          "lines": [
+            11,
+            27
+          ],
+          "sha256": "17027a50cedadc956222fa0c3cef8e0dad363afb9512bd401bfa4222f527331f",
+          "metrics": {
+            "field_count": 0,
+            "method_count": 6,
+            "length_lines": 17,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "B4DE-B0CA-D2D3-120B",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "components/power_core/src/bq25896.cpp",
       "path": "components/power_core/src/bq25896.cpp",
       "language": "cpp",
@@ -38686,6 +39193,754 @@
           "certified": true,
           "stamp": "7F36-BB7A-0F7E-A927",
           "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/power_core/src/ota_power_guard.cpp",
+      "path": "components/power_core/src/ota_power_guard.cpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        50
+      ],
+      "sha256": "06adbd6b09f43e55cae632cf0d254c12220e343e997aeb92d09cc2a088f63aad",
+      "metrics": {
+        "length_lines": 50,
+        "max_line_width": 74,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "CA72-CFCA-4D0D-229B",
+      "children": [
+        {
+          "kind": "class",
+          "name": "power::OtaPowerGuard",
+          "path": "components/power_core/src/ota_power_guard.cpp",
+          "language": "cpp",
+          "lines": [
+            9,
+            48
+          ],
+          "sha256": "9b1227e92e023ef6f554c1c4d8b8c5b3fbad9624b2191ee8645e2ce2a925f073",
+          "metrics": {
+            "length_lines": 40
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "0A6A-9052-757E-30C7",
+          "children": [
+            {
+              "kind": "function",
+              "name": "power::OtaPowerGuard::begin",
+              "path": "components/power_core/src/ota_power_guard.cpp",
+              "language": "cpp",
+              "lines": [
+                9,
+                22
+              ],
+              "sha256": "cd4c25aebd4014ecd141d517533e9006bd95cb17f85fd90a62becfe995595b95",
+              "metrics": {
+                "cyclomatic_complexity": 4,
+                "parameter_count": 1,
+                "length_lines": 14,
+                "max_line_width": 71,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 2,
+                "boolean_parameters": 0,
+                "activated_objects": 6,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "1A2D-FFA4-816E-B3CA",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "power::OtaPowerGuard::succeeded",
+              "path": "components/power_core/src/ota_power_guard.cpp",
+              "language": "cpp",
+              "lines": [
+                24,
+                28
+              ],
+              "sha256": "54773aa96e98b48a371775763927108628f9495cccc1830b515d29c3c94d065c",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 5,
+                "max_line_width": 40,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "8CE1-5948-B62E-8768",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "power::OtaPowerGuard::failed",
+              "path": "components/power_core/src/ota_power_guard.cpp",
+              "language": "cpp",
+              "lines": [
+                30,
+                39
+              ],
+              "sha256": "5276a772299d60562f886facb5e1c78e98b016707cbeda63e93e1cfbd773e541",
+              "metrics": {
+                "cyclomatic_complexity": 3,
+                "parameter_count": 1,
+                "length_lines": 10,
+                "max_line_width": 70,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 2,
+                "boolean_parameters": 0,
+                "activated_objects": 5,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "6BAD-BA08-05BF-7E52",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "power::OtaPowerGuard::restoreAnalog",
+              "path": "components/power_core/src/ota_power_guard.cpp",
+              "language": "cpp",
+              "lines": [
+                41,
+                48
+              ],
+              "sha256": "3ef9c1a9424c977b440b883138fd5729cbda61619f3c290dda2c34e3c68ea7b1",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 1,
+                "length_lines": 8,
+                "max_line_width": 74,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 2,
+                "boolean_parameters": 0,
+                "activated_objects": 4,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "C25A-A8C8-46E8-2D40",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/power_core/src/power_alert.cpp",
+      "path": "components/power_core/src/power_alert.cpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        48
+      ],
+      "sha256": "80563451633c3eee0c4b5a0e47d0c27e242a498bd6ef4e8d8f9522fd520fdb52",
+      "metrics": {
+        "length_lines": 48,
+        "max_line_width": 71,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "D382-7D9D-60B6-DA72",
+      "children": [
+        {
+          "kind": "class",
+          "name": "power::PowerAlert",
+          "path": "components/power_core/src/power_alert.cpp",
+          "language": "cpp",
+          "lines": [
+            9,
+            46
+          ],
+          "sha256": "f7caf7608b257da035a26f92cadb6bafa0d1f83e93550acd7047804466d0c643",
+          "metrics": {
+            "length_lines": 38
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "019E-4A23-154E-670C",
+          "children": [
+            {
+              "kind": "function",
+              "name": "power::PowerAlert::sample",
+              "path": "components/power_core/src/power_alert.cpp",
+              "language": "cpp",
+              "lines": [
+                9,
+                19
+              ],
+              "sha256": "07d6ad6bcd92b759b2e6c8419593c7cb68d0e67f85d7d8074194ca95ac863151",
+              "metrics": {
+                "cyclomatic_complexity": 3,
+                "parameter_count": 1,
+                "length_lines": 11,
+                "max_line_width": 45,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 3,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "A2E4-C932-CB44-5B1F",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "power::PowerAlert::state",
+              "path": "components/power_core/src/power_alert.cpp",
+              "language": "cpp",
+              "lines": [
+                21,
+                24
+              ],
+              "sha256": "75dda986ddf5517ea181bc13a3cec0d05c6ec65aad989f7efd0a04ce4e9d0984",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 4,
+                "max_line_width": 45,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "6D2C-6E3C-F562-B9FE",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "power::PowerAlert::active",
+              "path": "components/power_core/src/power_alert.cpp",
+              "language": "cpp",
+              "lines": [
+                26,
+                29
+              ],
+              "sha256": "957d902daa7dae97ae20dae84ca40fb92ff8ad2c2c091f58da565c4d2537c52b",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 4,
+                "max_line_width": 40,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "4FDB-4E6F-4F64-01EE",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "power::PowerAlert::restart",
+              "path": "components/power_core/src/power_alert.cpp",
+              "language": "cpp",
+              "lines": [
+                31,
+                35
+              ],
+              "sha256": "361ca75630635807b8935699e0f154d2c6450ee0fff9e926fdb69cf2ac0280d5",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 5,
+                "max_line_width": 51,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 3,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "813F-AF6D-ECBD-6059",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "power::PowerAlert::holdLow",
+              "path": "components/power_core/src/power_alert.cpp",
+              "language": "cpp",
+              "lines": [
+                37,
+                46
+              ],
+              "sha256": "6c54951f37ae2afda3cdd829c8fbc34d8c636794b0174b88fbbe12817f99426f",
+              "metrics": {
+                "cyclomatic_complexity": 3,
+                "parameter_count": 1,
+                "length_lines": 10,
+                "max_line_width": 71,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 3,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "A977-C55B-99EC-81EB",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/power_core/src/power_boot.cpp",
+      "path": "components/power_core/src/power_boot.cpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        17
+      ],
+      "sha256": "a1e08099bea898290bd254494bc5d21b2955bfbbe884976964829016256fe51b",
+      "metrics": {
+        "length_lines": 17,
+        "max_line_width": 73,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "CE86-6FD2-924D-CE68",
+      "children": [
+        {
+          "kind": "class",
+          "name": "power::PowerBoot",
+          "path": "components/power_core/src/power_boot.cpp",
+          "language": "cpp",
+          "lines": [
+            7,
+            15
+          ],
+          "sha256": "c1e74ec80658771237ba29bea46fbe577751171a3bb29a1bd1833dee3b784d37",
+          "metrics": {
+            "length_lines": 9
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "DD4B-8620-8BBD-BA3C",
+          "children": [
+            {
+              "kind": "function",
+              "name": "power::PowerBoot::run",
+              "path": "components/power_core/src/power_boot.cpp",
+              "language": "cpp",
+              "lines": [
+                7,
+                15
+              ],
+              "sha256": "e53322f342a20a50edcc1c7cb44931b8be65bdfe473026922ce436f14170db0b",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 0,
+                "length_lines": 9,
+                "max_line_width": 73,
+                "generic_name": true,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 2,
+                "boolean_parameters": 0,
+                "activated_objects": 3,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "567A-925D-67B7-2A9F",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/power_core/src/power_monitor.cpp",
+      "path": "components/power_core/src/power_monitor.cpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        66
+      ],
+      "sha256": "66857a8e0ea5ae6f57b02cf807b76c83003b3dd287f1439d7fc80667009dc01a",
+      "metrics": {
+        "length_lines": 66,
+        "max_line_width": 72,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "B31E-2F9E-A2CA-09CC",
+      "children": [
+        {
+          "kind": "class",
+          "name": "power::PowerMonitor",
+          "path": "components/power_core/src/power_monitor.cpp",
+          "language": "cpp",
+          "lines": [
+            9,
+            64
+          ],
+          "sha256": "5e3d7170cc9e1fc46fe388656ee2e9acae148b562b1a2d22fdc3dba298ef9e33",
+          "metrics": {
+            "length_lines": 56
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "883C-43F6-7168-36F3",
+          "children": [
+            {
+              "kind": "function",
+              "name": "power::PowerMonitor::poll",
+              "path": "components/power_core/src/power_monitor.cpp",
+              "language": "cpp",
+              "lines": [
+                9,
+                18
+              ],
+              "sha256": "a407ddb331307e10ef8bebfc30d2a69174510ea799cf6013c9aec6929e445d5d",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 1,
+                "length_lines": 10,
+                "max_line_width": 64,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 5,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "C23C-1E5E-4250-7CB9",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "power::PowerMonitor::last",
+              "path": "components/power_core/src/power_monitor.cpp",
+              "language": "cpp",
+              "lines": [
+                20,
+                23
+              ],
+              "sha256": "47df046ac4e324df3ca3fa7ae0e8f3c53a24ee4629a9f55fef79b0d0abf89cdf",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 4,
+                "max_line_width": 54,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "0DB0-F2CE-9056-DB92",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "power::PowerMonitor::due",
+              "path": "components/power_core/src/power_monitor.cpp",
+              "language": "cpp",
+              "lines": [
+                25,
+                28
+              ],
+              "sha256": "2bc3c630bc174d97352afc7e7d0db1d3012d4e92210ab6f488b5392a1c6c7618",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 1,
+                "length_lines": 4,
+                "max_line_width": 72,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "30BB-3E66-5007-ECAC",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "power::PowerMonitor::readChips",
+              "path": "components/power_core/src/power_monitor.cpp",
+              "language": "cpp",
+              "lines": [
+                30,
+                35
+              ],
+              "sha256": "84213d6e7ced4523e67bbe6fb135444fe15f693c35831ec9a60e8bd5e814da00",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 0,
+                "length_lines": 6,
+                "max_line_width": 59,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "090B-0A93-201C-FEC0",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "power::PowerMonitor::readCharger",
+              "path": "components/power_core/src/power_monitor.cpp",
+              "language": "cpp",
+              "lines": [
+                37,
+                47
+              ],
+              "sha256": "e8415caab8cc4003decba368b89920bf66a7acd5e733b6cad2a70daa3c76fe84",
+              "metrics": {
+                "cyclomatic_complexity": 3,
+                "parameter_count": 0,
+                "length_lines": 11,
+                "max_line_width": 71,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 2,
+                "boolean_parameters": 0,
+                "activated_objects": 3,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "EB11-B34C-6E61-2286",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "power::PowerMonitor::readGauge",
+              "path": "components/power_core/src/power_monitor.cpp",
+              "language": "cpp",
+              "lines": [
+                49,
+                64
+              ],
+              "sha256": "0ff6f1aff7b28917d1b60ce1ce8cc02946f980a9df324cd37efb54b9b7cc783a",
+              "metrics": {
+                "cyclomatic_complexity": 3,
+                "parameter_count": 0,
+                "length_lines": 16,
+                "max_line_width": 50,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 2,
+                "boolean_parameters": 0,
+                "activated_objects": 3,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "3BD7-D60F-469F-2D0F",
+              "children": []
+            }
+          ]
         }
       ]
     },
@@ -94311,6 +95566,1801 @@
     },
     {
       "kind": "module",
+      "name": "host_tests/power_core/ota_power_guard_tests.cpp",
+      "path": "host_tests/power_core/ota_power_guard_tests.cpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        187
+      ],
+      "sha256": "5b38decc232fe7855264e8283ae39641a80c22592d4811345d5e27542c7a237a",
+      "metrics": {
+        "length_lines": 187,
+        "max_line_width": 73,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "857D-9FF5-0DC3-2536",
+      "children": [
+        {
+          "kind": "class",
+          "name": "FakeRadioPower",
+          "path": "host_tests/power_core/ota_power_guard_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            23,
+            54
+          ],
+          "sha256": "06eb4e4f1bb555888b1a3fea57f5bc2cc5abe9fa74af9afb11a4d3eeb238d333",
+          "metrics": {
+            "field_count": 2,
+            "method_count": 5,
+            "length_lines": 32,
+            "has_docstring": true,
+            "is_public": false,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 6
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "D3C2-F3FD-D984-F720",
+          "children": [
+            {
+              "kind": "function",
+              "name": "FakeRadioPower::setReducedTx",
+              "path": "host_tests/power_core/ota_power_guard_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                25,
+                28
+              ],
+              "sha256": "46fc3fe9c1b65bc00b941486639cf69c021ca0f3270b669863558c8954da4aac",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 4,
+                "max_line_width": 66,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "BD03-5713-B1B5-3EF1",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "FakeRadioPower::setNormalTx",
+              "path": "host_tests/power_core/ota_power_guard_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                30,
+                33
+              ],
+              "sha256": "66e1a4e4ec79150e0c1262e402d0af7913958a7a95357e6a0abe94b49eefaa8d",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 4,
+                "max_line_width": 65,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "6287-0FBD-A72E-8CBD",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "FakeRadioPower::failNext",
+              "path": "host_tests/power_core/ota_power_guard_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                36,
+                36
+              ],
+              "sha256": "3429683c3af9f5a3d216253fa48b70870ff7141e5fa571fb8df4be31e39fc2f3",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 1,
+                "max_line_width": 59,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "FC85-F319-3F94-2316",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "FakeRadioPower::calls",
+              "path": "host_tests/power_core/ota_power_guard_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                39,
+                39
+              ],
+              "sha256": "0b52ef1ed45e33b716baeea6bb8cc6ab25565fd637e3a3d92ade4d2d272cbdaa",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 1,
+                "max_line_width": 72,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "F823-9B2A-2C91-CBBC",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "FakeRadioPower::record",
+              "path": "host_tests/power_core/ota_power_guard_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                43,
+                50
+              ],
+              "sha256": "72f7c9810d26c877668c19e2b253d023cf9ee1d32c4522f3c4d4e5d72d4c1956",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 1,
+                "length_lines": 8,
+                "max_line_width": 70,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 2,
+                "boolean_parameters": 0,
+                "activated_objects": 4,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "8049-D3B8-0AE6-384D",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "GuardRig",
+          "path": "host_tests/power_core/ota_power_guard_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            57,
+            81
+          ],
+          "sha256": "13e2c9ee7fd73c5673a1a626debc7939114371de35ba3504e7b35337cd8d9d9c",
+          "metrics": {
+            "field_count": 3,
+            "method_count": 2,
+            "length_lines": 25,
+            "has_docstring": true,
+            "is_public": false,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 4
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "D955-42C6-7B5E-DC4C",
+          "children": [
+            {
+              "kind": "function",
+              "name": "GuardRig::switchOn",
+              "path": "host_tests/power_core/ota_power_guard_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                59,
+                65
+              ],
+              "sha256": "fddaa9e25f3f0cf57644134641a725636ec52f915d63affde7fe158e9540fbf0",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 7,
+                "max_line_width": 69,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "BC29-E3CE-F358-4781",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "GuardRig::analogIsOff",
+              "path": "host_tests/power_core/ota_power_guard_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                68,
+                76
+              ],
+              "sha256": "209cce3b5ff918875da9769a9ebfa2f76ca3a3c5a6a56ebbde98b497effa3cab",
+              "metrics": {
+                "cyclomatic_complexity": 3,
+                "parameter_count": 0,
+                "length_lines": 9,
+                "max_line_width": 67,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "E83E-BF1F-2034-4A68",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "function",
+          "name": "TEST(OtaPowerGuard,BeginReducesTxAndCutsTheAnalogDomain)",
+          "path": "host_tests/power_core/ota_power_guard_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            85,
+            92
+          ],
+          "sha256": "915e4fbdb582b09731afbcb941d5c77e5860f8c8b7ac8cc9ac7d22517efa169f",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 8,
+            "max_line_width": 57,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "26F8-5EC7-37D1-01E0",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(OtaPowerGuard,RestoresNothingAfterSuccess)",
+          "path": "host_tests/power_core/ota_power_guard_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            94,
+            103
+          ],
+          "sha256": "59b20671aa56e349fa7df4ab4d0e1cb0ca1f267c585af44fa176daafc780519a",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 10,
+            "max_line_width": 61,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "E48E-AAA9-035D-D011",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(OtaPowerGuard,FailureRestoresWhatACommandHadSwitchedOn)",
+          "path": "host_tests/power_core/ota_power_guard_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            105,
+            113
+          ],
+          "sha256": "376954529eb3e2a46417aebbe9005b921d6018fd598857482ad401da212d4eee",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 9,
+            "max_line_width": 63,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "BB72-D290-CEAE-76D5",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(OtaPowerGuard,FailureWithoutCommandLeavesTheAnalogDomainOff)",
+          "path": "host_tests/power_core/ota_power_guard_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            115,
+            122
+          ],
+          "sha256": "60ef3a792d8da67c7764aaf7010e05a886c8c5aa699864d8e3e1f544291fa5f3",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 8,
+            "max_line_width": 66,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "2788-5417-84EA-A859",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(OtaPowerGuard,IgnoresACommandWhenTheDomainWasOff)",
+          "path": "host_tests/power_core/ota_power_guard_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            124,
+            132
+          ],
+          "sha256": "11fbb53e12ceacaa8ec75c8d8c487da9bd6ed356966b34cb35cfa67aac902236",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 9,
+            "max_line_width": 65,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "BE1C-B6D3-43D3-E4C3",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(OtaPowerGuard,RadioErrorStillCutsTheAnalogDomain)",
+          "path": "host_tests/power_core/ota_power_guard_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            134,
+            143
+          ],
+          "sha256": "f0c47ae2fa1bb733eb73c907fc852c8748e2ad5f885a17572ac0502bf0675591",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 10,
+            "max_line_width": 55,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "9377-01E9-C683-0A42",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(OtaPowerGuard,GateErrorIsReturnedAfterReducingTx)",
+          "path": "host_tests/power_core/ota_power_guard_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            145,
+            153
+          ],
+          "sha256": "bd5763981251e024c2b1066c99e2338a57ed7e94d91f6a86fb5cb50a769e2028",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 9,
+            "max_line_width": 65,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "6781-553D-8255-5E83",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(OtaPowerGuard,RadioErrorStillRestoresTheAnalogDomain)",
+          "path": "host_tests/power_core/ota_power_guard_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            155,
+            164
+          ],
+          "sha256": "a40622218519a3d63997ec0e08cdada1a982bc7463ee7b24553a7c730acf1c17",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 10,
+            "max_line_width": 61,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "5B9C-CA27-A55C-C593",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(OtaPowerGuard,RefusesFailedTwiceOrWithoutBegin)",
+          "path": "host_tests/power_core/ota_power_guard_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            166,
+            176
+          ],
+          "sha256": "bc5c8796afb86d3a0773a5b35f90303054f45dfc0df46293254823a7968ce874",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 11,
+            "max_line_width": 59,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "4B48-FE12-CC82-F0D1",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(OtaPowerGuard,RefusesASecondBeginAndKeepsTheFirstCommand)",
+          "path": "host_tests/power_core/ota_power_guard_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            178,
+            187
+          ],
+          "sha256": "4196eec3132d7eac2f2e652893852b501793df923c4a843dd1596a204898b92d",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 10,
+            "max_line_width": 63,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "9F33-1404-876E-D6FC",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "host_tests/power_core/power_alert_tests.cpp",
+      "path": "host_tests/power_core/power_alert_tests.cpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        102
+      ],
+      "sha256": "c75463a056924449f4f60eb817b7d258a1e313738751400a9e18a37d5cce258f",
+      "metrics": {
+        "length_lines": 102,
+        "max_line_width": 63,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "1E47-F292-2064-A657",
+      "children": [
+        {
+          "kind": "class",
+          "name": "AlertRig",
+          "path": "host_tests/power_core/power_alert_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            19,
+            31
+          ],
+          "sha256": "09b129f73417a0fa48b029ebeef158df3e801b2e75e533275e6794ab95435e26",
+          "metrics": {
+            "field_count": 2,
+            "method_count": 2,
+            "length_lines": 13,
+            "has_docstring": true,
+            "is_public": false,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 2
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "0CAA-5BBC-3C7F-6FCA",
+          "children": [
+            {
+              "kind": "function",
+              "name": "AlertRig::AlertRig",
+              "path": "host_tests/power_core/power_alert_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                20,
+                20
+              ],
+              "sha256": "057210195d19f01d62ff248858c9e1d31a1dfcc422e2878ec7bbd4a5b4a2aab9",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 1,
+                "max_line_width": 40,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "9F6B-0638-12B7-C81D",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "AlertRig::at",
+              "path": "host_tests/power_core/power_alert_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                23,
+                27
+              ],
+              "sha256": "650dcbd21c0be9f4cd5dbf88e23abc608166e8a6e8d452d0ddb81f910d0c7192",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 2,
+                "length_lines": 5,
+                "max_line_width": 52,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 4,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "A38E-306B-AF03-4407",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "function",
+          "name": "TEST(PowerAlert,UsesTheDebounceTime)",
+          "path": "host_tests/power_core/power_alert_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            35,
+            38
+          ],
+          "sha256": "2887e4a62a05fb8dc3891d3936b161e7651e315291d2b2d2d6f1531dabeed578",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 4,
+            "max_line_width": 60,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "09A3-700E-F0BC-6017",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(PowerAlert,IsUnknownBeforeTheFirstSample)",
+          "path": "host_tests/power_core/power_alert_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            40,
+            45
+          ],
+          "sha256": "57b8dcf9706080794b766ecdbaa0f79de4f60e5530cd3110a547c1fb42ffb301",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 6,
+            "max_line_width": 54,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "4394-9150-AD32-0777",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(PowerAlert,IgnoresAShortLowPulse)",
+          "path": "host_tests/power_core/power_alert_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            47,
+            57
+          ],
+          "sha256": "4381bb0c924adb2e21dd511849825239d94aa764542df08d337b227d13097de9",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 11,
+            "max_line_width": 51,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "2D84-5590-722D-B0DE",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(PowerAlert,IsActiveAfterAStableLow)",
+          "path": "host_tests/power_core/power_alert_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            59,
+            67
+          ],
+          "sha256": "fdef397161e2d883a6c051aaab9eff99af5508a00817edae810a0062c1148f4c",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 9,
+            "max_line_width": 53,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "DF9B-7FC0-9A62-A6E6",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(PowerAlert,StaysUnknownWhileTheFirstLowIsNotStable)",
+          "path": "host_tests/power_core/power_alert_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            69,
+            74
+          ],
+          "sha256": "0c05a85eafc997b651e80193004571c2a47968c71242bb9945773853d9d0a5b8",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 6,
+            "max_line_width": 57,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "2520-9E55-E1AC-F53D",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(PowerAlert,GoesIdleWhenTheLineIsBackHigh)",
+          "path": "host_tests/power_core/power_alert_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            76,
+            83
+          ],
+          "sha256": "63a52b318c463957d0ea0820c6f9948ea68c6d8b1106378f34de9c78c6718a43",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 8,
+            "max_line_width": 51,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "1323-A601-E530-DC8B",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(PowerAlert,IsUnknownOnAReadErrorAndRestartsTheDebounce)",
+          "path": "host_tests/power_core/power_alert_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            85,
+            94
+          ],
+          "sha256": "3d3473d320322b68cd0d780e16bdd8314be5f2aabe4c50d13945b2d1b1c3a059",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 10,
+            "max_line_width": 61,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "D7A3-3817-B9C3-D996",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(PowerAlert,MeasuresTheTimeAcrossAClockWrap)",
+          "path": "host_tests/power_core/power_alert_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            96,
+            102
+          ],
+          "sha256": "787861644b386073306249813ac45e7c9726104fa0d9d853f2ab013f2e5122b6",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 7,
+            "max_line_width": 63,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "224E-A4B2-D450-E2AA",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "host_tests/power_core/power_boot_tests.cpp",
+      "path": "host_tests/power_core/power_boot_tests.cpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        179
+      ],
+      "sha256": "8c0daeaadb9b62ff02b777a7978d2bbe3b8e0e2d1ed84bf51385a0bcd9e54f1e",
+      "metrics": {
+        "length_lines": 179,
+        "max_line_width": 71,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "A257-8DDC-C191-4B78",
+      "children": [
+        {
+          "kind": "function",
+          "name": "writeEntry",
+          "path": "host_tests/power_core/power_boot_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            28,
+            31
+          ],
+          "sha256": "6d51a809ffa8cc44802ab2562ef039f0639bc0d76028ccc80811ec57587ed15d",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 1,
+            "length_lines": 4,
+            "max_line_width": 42,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "BABB-2DA7-AF61-1CCC",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "LoggingPin",
+          "path": "host_tests/power_core/power_boot_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            34,
+            61
+          ],
+          "sha256": "5476fd096dc27bff8e9522ffb7478358c4cd6e99d35ca757fe1e17c83a69db70",
+          "metrics": {
+            "field_count": 2,
+            "method_count": 4,
+            "length_lines": 28,
+            "has_docstring": true,
+            "is_public": false,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 5
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "83A5-213C-8C95-5438",
+          "children": [
+            {
+              "kind": "function",
+              "name": "LoggingPin::LoggingPin",
+              "path": "host_tests/power_core/power_boot_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                36,
+                36
+              ],
+              "sha256": "8f53943f0cbcb08b9b85b72ba1665c1a250f614efa3c24cf779cda98eb48a258",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 1,
+                "max_line_width": 48,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "F29C-359E-5080-1639",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "LoggingPin::setOutput",
+              "path": "host_tests/power_core/power_boot_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                38,
+                43
+              ],
+              "sha256": "7bc28f710a433bd96af98c46347c365bfc89687c91af5e28c6ececcd23d99383",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 1,
+                "length_lines": 6,
+                "max_line_width": 71,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 3,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "AEBC-2AA2-7CD2-ABCA",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "LoggingPin::readLevel",
+              "path": "host_tests/power_core/power_boot_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                45,
+                49
+              ],
+              "sha256": "a700f1e1f52e8ee8437a755588a1cc4355ccfeb209278deadabe6b4bbbfbd084",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 5,
+                "max_line_width": 68,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "0E8B-D1DC-926C-10FA",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "LoggingPin::releaseToHighZ",
+              "path": "host_tests/power_core/power_boot_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                51,
+                54
+              ],
+              "sha256": "ba6f84cc0e13c4389835d37cc361501df7b41df32ec7fc81608a11aa619f261e",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 4,
+                "max_line_width": 68,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "0F31-3569-7839-6C4D",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "LoggingBus",
+          "path": "host_tests/power_core/power_boot_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            64,
+            100
+          ],
+          "sha256": "360bf7bbb4b0e3edefdb181139bb7a9bb3f77433260fbe299115c5dcc6b150b1",
+          "metrics": {
+            "field_count": 2,
+            "method_count": 5,
+            "length_lines": 37,
+            "has_docstring": true,
+            "is_public": false,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 5
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "EFB9-28F4-A51A-12B6",
+          "children": [
+            {
+              "kind": "function",
+              "name": "LoggingBus::LoggingBus",
+              "path": "host_tests/power_core/power_boot_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                66,
+                66
+              ],
+              "sha256": "8600219443ad9cbe64ff1d6ac92fa1f840f52ea10051411eb24e051dab11a13f",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 1,
+                "max_line_width": 48,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "650D-4E36-0B91-79CC",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "LoggingBus::probe",
+              "path": "host_tests/power_core/power_boot_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                68,
+                72
+              ],
+              "sha256": "f9ffe99e09cbbf3d61337a8c55f36e8a2aed2919c4980ef948db9618fd5288ab",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 2,
+                "length_lines": 5,
+                "max_line_width": 66,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 3,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "2DAB-7B9F-415B-00FA",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "LoggingBus::write",
+              "path": "host_tests/power_core/power_boot_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                74,
+                80
+              ],
+              "sha256": "4708251b1c6cbe67fbdc70a14d5c79e2fcc66a5077a31914cba4532f21fb515c",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 3,
+                "length_lines": 7,
+                "max_line_width": 65,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 5,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "504E-C9B5-B818-F4DF",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "LoggingBus::read",
+              "path": "host_tests/power_core/power_boot_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                82,
+                87
+              ],
+              "sha256": "ba33fca21a3a437a6b4b3b3240b5245e6f70fbe01d8caa757e11c009dbab3779",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 3,
+                "length_lines": 6,
+                "max_line_width": 61,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 4,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "575F-72D6-EECF-557F",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "LoggingBus::writeRead",
+              "path": "host_tests/power_core/power_boot_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                89,
+                93
+              ],
+              "sha256": "77b394296e48c74bec6c76dc76adbb4d87d19b9e6eca681bc4bb16238b9897fa",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 5,
+                "max_line_width": 66,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "3EE3-13A9-615C-ADBE",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "LoggedDomain",
+          "path": "host_tests/power_core/power_boot_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            103,
+            109
+          ],
+          "sha256": "c1bb3b5ef8ac2819df1c8ffe2443ba539b42becebe201fc0022856d351789492",
+          "metrics": {
+            "field_count": 5,
+            "method_count": 0,
+            "length_lines": 7,
+            "has_docstring": true,
+            "is_public": false,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "F698-EEC9-EAD2-B5C8",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "BootRig",
+          "path": "host_tests/power_core/power_boot_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            112,
+            119
+          ],
+          "sha256": "805b9f23340f107dbe7ca542e09129ea7e291981ce7237725487142ed673fceb",
+          "metrics": {
+            "field_count": 4,
+            "method_count": 0,
+            "length_lines": 8,
+            "has_docstring": true,
+            "is_public": false,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "DCFC-1168-21A0-E248",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(PowerBoot,CutsTheAnalogDomainThenConfiguresTheCharger)",
+          "path": "host_tests/power_core/power_boot_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            123,
+            130
+          ],
+          "sha256": "12582cba1f7e8930f46c5d1d118a6ebf35b19e58454d16e1690920dd4ff7b345",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 8,
+            "max_line_width": 71,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "1ABB-DD15-0919-3D04",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(PowerBoot,NeverEnablesTheAnalogDomain)",
+          "path": "host_tests/power_core/power_boot_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            132,
+            138
+          ],
+          "sha256": "9bd9937b3baeca10f56b4a1661a5fa89073138fde5c748e3817005190c7389c5",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 7,
+            "max_line_width": 69,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "9D35-E078-6F48-FB82",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(PowerBoot,ReturnsTheStartupReport)",
+          "path": "host_tests/power_core/power_boot_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            140,
+            148
+          ],
+          "sha256": "dc7758cb5d98b7718a70bde385c5a96514b08b66def6d39455e71bf0b9e17136",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 9,
+            "max_line_width": 58,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "3630-DFF3-B90D-A428",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(PowerBoot,ConfiguresTheChargerWhenTheGateFails)",
+          "path": "host_tests/power_core/power_boot_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            150,
+            159
+          ],
+          "sha256": "7e56c9567d4ac3be64af22cf8e29bb3ad645ab512ae2e6171b00e7f36ea18fee",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 10,
+            "max_line_width": 61,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "7EFC-3E00-8DB4-329C",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(PowerBoot,ReportsAChargerFailureWithTheAnalogDomainOff)",
+          "path": "host_tests/power_core/power_boot_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            161,
+            169
+          ],
+          "sha256": "87acbf4458664080a06b2bcf6e7f674879298ec523c74f01c346775327c30f79",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 9,
+            "max_line_width": 69,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "7848-0589-FDC6-7218",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(PowerBoot,ReturnsTheFirstOfTwoErrors)",
+          "path": "host_tests/power_core/power_boot_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            171,
+            179
+          ],
+          "sha256": "5c4df8a26f447acda5ec7d8ffc9fc8ed580be565c895b65b8e4de0b07e8e84ed",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 9,
+            "max_line_width": 69,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "21E6-97AE-8B4F-6CE3",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "host_tests/power_core/power_chapter_test_constants.hpp",
+      "path": "host_tests/power_core/power_chapter_test_constants.hpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        21
+      ],
+      "sha256": "a3163f766c1f3467a8d5b5743c3422723dc3dba974c9ab8a450ad852baedcc61",
+      "metrics": {
+        "length_lines": 21,
+        "max_line_width": 75,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "BF50-1F67-34F9-2135",
+      "children": []
+    },
+    {
+      "kind": "module",
       "name": "host_tests/power_core/power_core_test_constants.hpp",
       "path": "host_tests/power_core/power_core_test_constants.hpp",
       "language": "cpp",
@@ -94333,6 +97383,479 @@
       "certified": true,
       "stamp": "64F5-2441-D8F2-4FDC",
       "children": []
+    },
+    {
+      "kind": "module",
+      "name": "host_tests/power_core/power_monitor_tests.cpp",
+      "path": "host_tests/power_core/power_monitor_tests.cpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        151
+      ],
+      "sha256": "acab585d501190f822eef0d9731a0693e0d3c6e3abd916c82a791be486e7deed",
+      "metrics": {
+        "length_lines": 151,
+        "max_line_width": 71,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "02F3-7157-F875-7EDA",
+      "children": [
+        {
+          "kind": "class",
+          "name": "MonitorRig",
+          "path": "host_tests/power_core/power_monitor_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            27,
+            55
+          ],
+          "sha256": "0cca35d9614aaa200ac85d42356b0540397057f600102f9cc8f53f5d13cdefff",
+          "metrics": {
+            "field_count": 7,
+            "method_count": 3,
+            "length_lines": 29,
+            "has_docstring": true,
+            "is_public": false,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 3
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "2A2B-C6DC-CEC1-117B",
+          "children": [
+            {
+              "kind": "function",
+              "name": "MonitorRig::MonitorRig",
+              "path": "host_tests/power_core/power_monitor_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                28,
+                28
+              ],
+              "sha256": "07e688e440c4ec80341beb531a3f4ad17c789a61b39f2c6fc86b09eb5b0639a6",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 1,
+                "max_line_width": 42,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "B6E2-D9DA-18F0-27AB",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "MonitorRig::addGauge",
+              "path": "host_tests/power_core/power_monitor_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                31,
+                39
+              ],
+              "sha256": "3a78ab73237cb96b6e1ff24e8dda9ec7abdec384797552a845b7cbf5d285adc9",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 9,
+                "max_line_width": 71,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "59D4-C605-8545-83B8",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "MonitorRig::gaugeWord",
+              "path": "host_tests/power_core/power_monitor_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                42,
+                46
+              ],
+              "sha256": "71d492b7a0a04a6fd9b0da4b9783d0104644c5fc1b56dcabd9e17184ce2c2467",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 2,
+                "length_lines": 5,
+                "max_line_width": 69,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 3,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "2B97-A28F-0967-D528",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "function",
+          "name": "TEST(PowerMonitor,KnowsNothingBeforeTheFirstPoll)",
+          "path": "host_tests/power_core/power_monitor_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            59,
+            66
+          ],
+          "sha256": "80089fa262f49d931319daa037643b657f50fa3b13b942287975382cadcb2a30",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 8,
+            "max_line_width": 66,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "7E13-2E53-1090-A545",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(PowerMonitor,ReportsAHealthyBoard)",
+          "path": "host_tests/power_core/power_monitor_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            68,
+            78
+          ],
+          "sha256": "80279bf666ff06abe3791d0a62c87bc5cb54c2425e08ef36ba458a0074413a36",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 11,
+            "max_line_width": 62,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "A028-B3BE-4C01-DF58",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(PowerMonitor,ReportsAChargerFault)",
+          "path": "host_tests/power_core/power_monitor_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            80,
+            87
+          ],
+          "sha256": "0b4fa5d68c6fc77c2580455e3f4969762ac55c8d73085ab152f626506f16e60c",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 8,
+            "max_line_width": 69,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "4E6A-DBB2-297F-9A21",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(PowerMonitor,DoesNotKnowAChargerThatCannotBeRead)",
+          "path": "host_tests/power_core/power_monitor_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            89,
+            99
+          ],
+          "sha256": "cdb469f4ac305f593d2061d465a84d8cab9d7a0b03518ae43a16a0c775427b4c",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 11,
+            "max_line_width": 66,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "80A0-B493-B99C-F3C0",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(PowerMonitor,ReportsAnAbsentGauge)",
+          "path": "host_tests/power_core/power_monitor_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            101,
+            106
+          ],
+          "sha256": "ec6957522de5836f26708a5524c04fe10e6af1e5e884a23a30752973f71bea09",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 6,
+            "max_line_width": 61,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "CA22-B04A-941C-40C4",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(PowerMonitor,DoesNotKnowAGaugeThatTimesOut)",
+          "path": "host_tests/power_core/power_monitor_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            108,
+            119
+          ],
+          "sha256": "d6fcd1e5ffbd7fd8ac6f1a8edbcf434a4430a65356050b01135feaf7089de196",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 12,
+            "max_line_width": 69,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "33D2-9D35-6005-7685",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(PowerMonitor,ReadsTheBusOncePerPeriod)",
+          "path": "host_tests/power_core/power_monitor_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            121,
+            131
+          ],
+          "sha256": "444d2f7a48ffb07398ced1c0f0c5d20abf03a5cbe01cd6aa061f8e479a0854a9",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 11,
+            "max_line_width": 66,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "AB4A-A847-0E6A-B728",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(PowerMonitor,RepeatsTheErrorOfTheLastReadWithinThePeriod)",
+          "path": "host_tests/power_core/power_monitor_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            133,
+            140
+          ],
+          "sha256": "fc9ba941810d68d7f6493730c113c38873413b56433270d1d4fd7d983853963c",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 8,
+            "max_line_width": 63,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "0B75-ECD5-CB19-6E60",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(PowerMonitor,DebouncesTheAlertOnEveryPoll)",
+          "path": "host_tests/power_core/power_monitor_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            142,
+            151
+          ],
+          "sha256": "018b029dc0846ec7221809bb0d6e4d0ca6ac7cc917fa887094a8de82bf8f0625",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 10,
+            "max_line_width": 61,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "F6BB-BFAF-B6C0-6E93",
+          "children": []
+        }
+      ]
     },
     {
       "kind": "module",
@@ -96517,5 +100040,5 @@
       ]
     }
   ],
-  "certificate_id": "C8BD-C2F0-36D2-F940"
+  "certificate_id": "5820-C70B-7BA0-85B0"
 }
