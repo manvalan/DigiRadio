@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E4FB-4F74-A13B-DC1C
+// uses-cert: stamp-file GOLD 9BCD-90F2-1FED-297E
 /// @file
 /// Keeps the ESP32 pins wired to the analog domain floating while it is off.
 #pragma once
@@ -50,7 +50,7 @@ static_assert(!containsPin(kAnalogDomainPins, kPinBootButton));
 /// queries meanwhile. The grant of mayUseAnalogPins is withdrawn before the
 /// first pin floats, but a task already between asking and driving a pin is
 /// not waited for.
-// uses-cert: stamp GOLD 6AD4-C945-AE5F-53BD
+// uses-cert: stamp GOLD 2C6D-BC45-1AAB-2384
 class AnalogGate {
 public:
     /// One pin for each entry of kAnalogDomainPins.
@@ -79,9 +79,12 @@ public:
     [[nodiscard]] PlatformStatus shutDown();
 
     /// The only way to power the analog domain: with a command token, and
-    /// remembering when. While it is already on, does nothing and keeps the
-    /// first time. While locked for an OTA it fails with OtaInProgress and
-    /// leaves the pin alone. On a pin error the domain stays off.
+    /// remembering when. From off, every analog pin is floated first: if one
+    /// cannot be, the line is never driven high and that error is returned
+    /// (BadArgument for a null entry). While it is already on, touches no pin
+    /// and keeps the first time. While locked for an OTA it fails with
+    /// OtaInProgress and leaves the pin alone. On a pin error the domain stays
+    /// off.
     [[nodiscard]] PlatformStatus enableAnalog(
         const ExplicitCommand& command, std::uint32_t nowMs);
 
@@ -113,6 +116,11 @@ public:
     [[nodiscard]] std::uint32_t powerCycles() const noexcept;
 
 private:
+    /// Floats every analog pin before a power-on from off, then asks the
+    /// switch. An already powered domain keeps its pins.
+    [[nodiscard]] PlatformStatus raise(
+        const ExplicitCommand& command, std::uint32_t nowMs);
+
     PowerRails& rails_;
     AnalogPins analogPins_;
     GateRecord record_;
