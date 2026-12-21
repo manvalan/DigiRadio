@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9BF6-A818-0B9A-795E
+// uses-cert: stamp-file GOLD 9DC5-DCDB-A9B0-B52B
 /// @file
 /// Tests of the station value and of its small parts.
 #include <gtest/gtest.h>
@@ -8,6 +8,7 @@
 
 namespace {
 
+using svc::DabTarget;
 using svc::PresetSlot;
 using svc::Station;
 using svc::StationError;
@@ -74,4 +75,29 @@ TEST(StationFmTest, RefusesFrequencyOutOfBandOrOffRaster)
               StationError::OutOfRange);
     EXPECT_EQ(Station::fm(kFmOffRasterKhz, goodName()).error(),
               StationError::BadStep);
+}
+
+/// A DAB station keeps the ensemble and the service to play.
+// uses-cert: stamp GOLD F94D-0FA2-F8D0-AC0D
+TEST(StationDabTest, KeepsItsTarget)
+{
+    using namespace station_test;
+    const DabTarget target{kDabIndex, kServiceId, kComponentId};
+    const auto station = Station::dab(target, goodName());
+    ASSERT_TRUE(station.has_value());
+    EXPECT_EQ(station->band(), svc::Band::Dab);
+    EXPECT_EQ(station->dabTarget(), target);
+    EXPECT_FALSE(station->fmKhz().has_value());
+    EXPECT_FALSE(station->presetSlot().has_value());
+}
+
+/// The DAB table has the indices from 0 to 37.
+// uses-cert: stamp GOLD B273-47DA-F6CC-E16A
+TEST(StationDabTest, AcceptsOnlyIndicesOfTheTable)
+{
+    using namespace station_test;
+    EXPECT_TRUE(Station::dab({kLowestDabIndex}, goodName()).has_value());
+    EXPECT_TRUE(Station::dab({kHighestDabIndex}, goodName()).has_value());
+    EXPECT_EQ(Station::dab({kDabIndexAboveRange}, goodName()).error(),
+              StationError::OutOfRange);
 }

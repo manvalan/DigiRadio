@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B15E-2D28-A82C-BD8E
+// uses-cert: stamp-file GOLD 6595-CBCA-0AB6-6B9A
 /// @file
 /// Values used by the tests of the stations and of the station list.
 #pragma once
@@ -21,5 +21,14 @@ inline constexpr std::uint32_t kHighestFmKhz = 108000;
 inline constexpr std::uint32_t kFmBelowBandKhz = 87450;
 inline constexpr std::uint32_t kFmAboveBandKhz = 108050;
 inline constexpr std::uint32_t kFmOffRasterKhz = 87525;
+
+inline constexpr std::uint8_t kLowestDabIndex = 0;
+inline constexpr std::uint8_t kHighestDabIndex = 37;
+inline constexpr std::uint8_t kDabIndexAboveRange = 38;
+inline constexpr std::uint8_t kDabIndex = 12;
+inline constexpr std::uint32_t kServiceId = 0x5201;
+inline constexpr std::uint32_t kOtherServiceId = 0x5202;
+inline constexpr std::uint32_t kComponentId = 7;
+inline constexpr std::uint32_t kOtherComponentId = 8;
 
 }  // namespace station_test

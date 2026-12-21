@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F765-89C8-2CCF-9895
+// uses-cert: stamp-file GOLD 236C-1823-8331-2108
 /// @file
 /// A saved station and the small values it is made of.
 #pragma once
@@ -8,6 +8,7 @@
 #include <optional>
 #include <string>
 #include <string_view>
+#include <variant>
 
 namespace svc {
 
@@ -60,13 +61,32 @@ private:
 /// Receiver that plays a station.
 enum class Band : std::uint8_t { Fm, Dab };
 
+/// Where a DAB station is: the ensemble and, if known, the service.
+// uses-cert: stamp GOLD 95E2-88DB-82AB-6B96
+struct DabTarget {
+    /// Index in the band III frequency table.
+    std::uint8_t freqIndex{0};
+    /// Service to play in the ensemble.
+    std::optional<std::uint32_t> serviceId{};
+    /// Component of that service.
+    std::optional<std::uint32_t> componentId{};
+
+    /// Equal when all three are equal.
+    [[nodiscard]] bool operator==(const DabTarget&) const = default;
+};
+
 /// A saved station. It never changes and is always tunable.
-// uses-cert: stamp GOLD 4F94-E955-C9C4-F6DF
+// uses-cert: stamp GOLD B0D5-8E3D-DED4-6D85
 class Station {
 public:
     /// An FM station, or OutOfRange or BadStep.
     [[nodiscard]] static std::expected<Station, StationError> fm(
         std::uint32_t khz, StationName name,
+        std::optional<PresetSlot> slot = std::nullopt);
+
+    /// A DAB station, or OutOfRange.
+    [[nodiscard]] static std::expected<Station, StationError> dab(
+        DabTarget target, StationName name,
         std::optional<PresetSlot> slot = std::nullopt);
 
     /// The receiver that plays it.
@@ -75,6 +95,9 @@ public:
     /// The frequency of an FM station.
     [[nodiscard]] std::optional<std::uint32_t> fmKhz() const noexcept;
 
+    /// The target of a DAB station.
+    [[nodiscard]] std::optional<DabTarget> dabTarget() const noexcept;
+
     /// The name shown to the listener.
     [[nodiscard]] std::string_view name() const noexcept;
 
@@ -82,10 +105,12 @@ public:
     [[nodiscard]] std::optional<PresetSlot> presetSlot() const noexcept;
 
 private:
-    Station(std::uint32_t khz, StationName name,
-            std::optional<PresetSlot> slot);
+    /// FM frequency in kHz, or DAB target.
+    using Target = std::variant<std::uint32_t, DabTarget>;
 
-    std::uint32_t khz_;
+    Station(Target target, StationName name, std::optional<PresetSlot> slot);
+
+    Target target_;
     StationName name_;
     std::optional<PresetSlot> slot_;
 };
