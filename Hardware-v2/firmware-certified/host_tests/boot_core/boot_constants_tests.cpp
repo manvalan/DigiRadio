@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3428-B2D8-215E-E15C
+// uses-cert: stamp-file GOLD B7F9-FED0-2FE9-0FEF
 /// @file
 /// Host tests of the relations between the boot constants.
 
@@ -33,6 +33,14 @@ TEST(BootConstants, RecoveryHoldFitsInsideItsWindow)
 TEST(BootConstants, StabilityWindowIsNotBelowTheApprovedValue)
 {
     EXPECT_GE(boot::kStabilityWindowMs, boot::kMinimumStabilityWindowMs);
+}
+
+// uses-cert: stamp GOLD 2FD2-3351-69A4-A7B6
+TEST(BootConstants, StabilityWindowsAreTheApprovedTenMinutes)
+{
+    EXPECT_EQ(boot::kStabilityWindowMs, boot::kApprovedStabilityWindowMs);
+    EXPECT_EQ(boot::kMinimumStabilityWindowMs,
+              boot::kApprovedStabilityWindowMs);
 }
 
 // uses-cert: stamp GOLD CA33-1BD8-0AAC-9D3E

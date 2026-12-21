@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6CD2-317B-9139-4716
+// uses-cert: stamp-file GOLD D8B2-8BB8-2C28-E1CD
 /// @file
 /// Timing and policy values of the boot path.
 #pragma once
@@ -32,11 +32,15 @@ constexpr std::uint8_t kBootButtonGpio = 61;
 /// Abnormal resets in a row that send the device to the safe image.
 constexpr std::uint8_t kMaxAbnormalResets = 3;
 
+/// Stability window approved by the Architect: ten minutes (600 s). Shorter
+/// windows confirm an image before it has proved itself under load.
+constexpr std::uint32_t kApprovedStabilityWindowMs = 600000;
+
 /// Uptime after which a boot counts as stable and may be confirmed.
-constexpr std::uint32_t kStabilityWindowMs = 120000;
+constexpr std::uint32_t kStabilityWindowMs = kApprovedStabilityWindowMs;
 
 /// Lowest stability window the product accepts; the approved value.
-constexpr std::uint32_t kMinimumStabilityWindowMs = 120000;
+constexpr std::uint32_t kMinimumStabilityWindowMs = kApprovedStabilityWindowMs;
 
 static_assert(kStabilityWindowMs >= kMinimumStabilityWindowMs,
               "the stability window must not drop below the approved value");
