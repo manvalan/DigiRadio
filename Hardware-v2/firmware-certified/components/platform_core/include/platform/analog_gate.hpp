@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7E7F-1357-5A46-55C4
+// uses-cert: stamp-file GOLD 0609-677E-5D56-2F46
 /// @file
 /// Keeps the ESP32 pins wired to the analog domain floating while it is off.
 #pragma once
@@ -9,6 +9,7 @@
 #include <cstdint>
 #include <mutex>
 
+#include "core/power_epoch.hpp"
 #include "platform/analog_pins.hpp"
 #include "platform/board_constants.hpp"
 #include "platform/explicit_command.hpp"
@@ -52,7 +53,7 @@ static_assert(!containsPin(kAnalogDomainPins, kPinBootButton));
 /// const queries meanwhile; they do not wait. The grant of mayUseAnalogPins
 /// is withdrawn before the first pin floats, but a task already between
 /// asking and driving a pin is not waited for.
-// uses-cert: stamp GOLD 497B-98AF-39E5-269A
+// uses-cert: stamp GOLD D233-6256-7EFD-9FCE
 class AnalogGate {
 public:
     /// Takes the power switch and the analog pins. The pins and the switch
@@ -108,10 +109,10 @@ public:
     /// floated since the latest power-on command.
     [[nodiscard]] bool mayUseAnalogPins(std::uint32_t nowMs) const noexcept;
 
-    /// Times the domain went from off to on since boot. A driver that sees
-    /// it change knows its chip lost power and must start again. It may
-    /// wrap; only a change matters.
-    [[nodiscard]] std::uint32_t powerCycles() const noexcept;
+    /// The epoch of the analog supply: a new one at every change from off
+    /// to on. A driver that sees it change knows its chip lost power and
+    /// must start again.
+    [[nodiscard]] core::PowerEpoch powerCycles() const noexcept;
 
 private:
     /// Floats every analog pin before a power-on from off, then asks the

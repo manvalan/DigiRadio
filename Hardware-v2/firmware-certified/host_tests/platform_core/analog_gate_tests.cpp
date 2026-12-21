@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E453-668D-9DA7-2B0B
+// uses-cert: stamp-file GOLD AD58-F667-0139-5697
 /// @file
 /// Host tests of the analog gate, run through GPIO pin fakes that share one
 /// log, so that the order of the calls across pins shows.
@@ -51,6 +51,8 @@ using CallLog = std::vector<std::string>;
 constexpr char kDrive[] = "drive";
 constexpr char kRelease[] = "release";
 constexpr std::size_t kPinCount = kAnalogDomainPins.size();
+
+constexpr core::PowerEpoch kFirstEpoch = core::PowerEpoch::first();
 
 // The list the gate is built for: all the analog pins, the Bluetooth ones
 // among them, and neither the enable line nor the BOOT button.
@@ -377,26 +379,26 @@ TEST(AnalogGate, PowersOnAgainOnceUnlocked)
     EXPECT_EQ(rig.enable.pin.outputLevel(), 1);
 }
 
-// uses-cert: stamp GOLD 0DD1-232A-3F73-BA2F
+// uses-cert: stamp GOLD 6F9A-4EAF-7C7B-4BCF
 TEST(AnalogGate, CountsOnlyOffToOnTransitions)
 {
     GateRig rig;
-    EXPECT_EQ(rig.gate.powerCycles(), 0U);
+    EXPECT_EQ(rig.gate.powerCycles(), kFirstEpoch);
     EXPECT_TRUE(rig.gate.enableAnalog(kCommand, kPowerOnMs).has_value());
     EXPECT_TRUE(rig.gate.enableAnalog(kCommand, kPowerOnMs).has_value());
-    EXPECT_EQ(rig.gate.powerCycles(), 1U);
+    EXPECT_EQ(rig.gate.powerCycles(), kFirstEpoch.next());
     EXPECT_TRUE(rig.gate.shutDown().has_value());
     EXPECT_TRUE(rig.gate.enableAnalog(kCommand, kPowerOnMs).has_value());
-    EXPECT_EQ(rig.gate.powerCycles(), 2U);
+    EXPECT_EQ(rig.gate.powerCycles(), kFirstEpoch.next().next());
 }
 
-// uses-cert: stamp GOLD 6BAA-7774-32B9-41B7
+// uses-cert: stamp GOLD 812E-D8D6-8BCE-A451
 TEST(AnalogGate, ARefusedPowerOnIsNotCounted)
 {
     GateRig rig;
     rig.gate.lockForOta();
     EXPECT_FALSE(rig.gate.enableAnalog(kCommand, kPowerOnMs).has_value());
-    EXPECT_EQ(rig.gate.powerCycles(), 0U);
+    EXPECT_EQ(rig.gate.powerCycles(), kFirstEpoch);
 }
 
 // uses-cert: stamp GOLD 9EED-AD73-C506-F5EE

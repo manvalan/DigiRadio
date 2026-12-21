@@ -1,33 +1,34 @@
-// uses-cert: stamp-file GOLD E205-8605-C61E-99E4
+// uses-cert: stamp-file GOLD E660-475A-13FC-C710
 /// @file
 /// Bookkeeping of the analog gate.
 #include "platform/gate_record.hpp"
 
 namespace platform {
 
-// uses-cert: stamp GOLD 5FDC-48BB-77E8-61DC
+// uses-cert: stamp GOLD 775B-C330-FEDB-97F6
 void GateRecord::withdrawPins() noexcept
 {
     grant_ = PinGrant::Withdrawn;
 }
 
-// uses-cert: stamp GOLD 1088-2193-F50E-544F
+// uses-cert: stamp GOLD 42C8-BDB4-8528-DEEA
 bool GateRecord::pinsWithdrawn() const noexcept
 {
     return grant_ == PinGrant::Withdrawn;
 }
 
-// uses-cert: stamp GOLD 44A4-EDEB-0BF9-90FA
+// uses-cert: stamp GOLD 1988-1A44-4527-8F14
 void GateRecord::notePoweredOn(PowerChange change) noexcept
 {
     cut_ = OtaCut::None;
     if (change == PowerChange::PoweredOn) {
-        ++powerCycles_;
+        // Only the gate writes, one command at a time.
+        powerCycles_ = powerCycles_.load().next();
     }
     grant_ = PinGrant::Granted;
 }
 
-// uses-cert: stamp GOLD 454D-13FF-B4BB-6DEE
+// uses-cert: stamp GOLD 1C0E-780C-F50D-8D23
 void GateRecord::lockForOta(const PowerRails& rails) noexcept
 {
     ota_ = OtaLock::Locked;
@@ -36,26 +37,26 @@ void GateRecord::lockForOta(const PowerRails& rails) noexcept
     }
 }
 
-// uses-cert: stamp GOLD 8B42-64C0-4002-7111
+// uses-cert: stamp GOLD 742D-BD59-8DEB-AB8E
 void GateRecord::unlockAfterOta() noexcept
 {
     ota_ = OtaLock::Open;
 }
 
-// uses-cert: stamp GOLD 203E-68E4-BA85-CDD8
+// uses-cert: stamp GOLD 62F2-A374-AF14-20DD
 bool GateRecord::otaLocked() const noexcept
 {
     return ota_ == OtaLock::Locked;
 }
 
-// uses-cert: stamp GOLD C228-BC6D-BD25-8497
+// uses-cert: stamp GOLD 6DAD-999F-52EF-ED60
 bool GateRecord::heldOffByOta() const noexcept
 {
     return ota_ == OtaLock::Locked || cut_ == OtaCut::Cut;
 }
 
-// uses-cert: stamp GOLD 4C57-1FA8-7A3B-0085
-std::uint32_t GateRecord::powerCycles() const noexcept
+// uses-cert: stamp GOLD C095-22DA-E9FB-E759
+core::PowerEpoch GateRecord::powerCycles() const noexcept
 {
     return powerCycles_;
 }
