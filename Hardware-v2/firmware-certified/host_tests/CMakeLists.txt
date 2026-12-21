@@ -34,6 +34,7 @@ add_library(boot_core
   ../components/boot_core/src/wifi_credential_record.cpp
   ../components/boot_core/src/fallback_credential_source.cpp
   ../components/boot_core/src/reconnect_policy.cpp
+  ../components/boot_core/src/roam_policy.cpp
   ../components/boot_core/src/health_render.cpp
   ../components/boot_core/src/json_writer.cpp
   ../components/boot_core/src/ota_endpoint.cpp
@@ -462,6 +463,11 @@ add_test(NAME partitions_match_firmware
   COMMAND ${CMAKE_COMMAND} -E compare_files
           ${CMAKE_CURRENT_SOURCE_DIR}/../partitions.csv
           ${CMAKE_CURRENT_SOURCE_DIR}/../../firmware/partitions.csv)
+
+add_executable(roam_policy_tests boot_core/roam_policy_tests.cpp)
+target_include_directories(roam_policy_tests PRIVATE boot_core)
+target_link_libraries(roam_policy_tests PRIVATE boot_core GTest::gtest_main)
+add_test(NAME roam_policy_tests COMMAND roam_policy_tests)
 
 include(../cmake/FetchRules.cmake)
 uses_rules_fetch("${CMAKE_CURRENT_SOURCE_DIR}/..")

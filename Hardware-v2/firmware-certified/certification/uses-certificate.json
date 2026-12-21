@@ -22,13 +22,13 @@
   "level": "gold",
   "summary": {
     "module": {
-      "gold": 354
+      "gold": 360
     },
     "class": {
-      "gold": 375
+      "gold": 380
     },
     "function": {
-      "gold": 1406
+      "gold": 1425
     }
   },
   "failures": {},
@@ -9018,6 +9018,162 @@
     },
     {
       "kind": "module",
+      "name": "components/boot_core/include/boot/roam_policy.hpp",
+      "path": "components/boot_core/include/boot/roam_policy.hpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        54
+      ],
+      "sha256": "c0cbc5d8a2fc62f8ac1c6019083d75fb1dd46671f7cc8d2cc73f150b05b0c544",
+      "metrics": {
+        "length_lines": 54,
+        "max_line_width": 79,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "5775-7C44-CDA4-846F",
+      "children": [
+        {
+          "kind": "class",
+          "name": "boot::RoamInput",
+          "path": "components/boot_core/include/boot/roam_policy.hpp",
+          "language": "cpp",
+          "lines": [
+            14,
+            23
+          ],
+          "sha256": "5704303d542812312c19d05df65b5edcf75f934e266d2b4c1afb33308289b2d7",
+          "metrics": {
+            "field_count": 4,
+            "method_count": 0,
+            "length_lines": 10,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "4D1D-2796-87B3-598D",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "boot::RoamPolicy",
+          "path": "components/boot_core/include/boot/roam_policy.hpp",
+          "language": "cpp",
+          "lines": [
+            27,
+            52
+          ],
+          "sha256": "53d71137b34abb1e195822c3ff2cf4df6cbc33bf2e0f5783b2ab567989562760",
+          "metrics": {
+            "field_count": 4,
+            "method_count": 6,
+            "length_lines": 26,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 15
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "D06B-4256-A9A4-F4F6",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/boot_core/include/boot/roam_types.hpp",
+      "path": "components/boot_core/include/boot/roam_types.hpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        33
+      ],
+      "sha256": "064ba63bb4d7256467a70aab5dd832228530f3adc93be8ad67473c4976babc64",
+      "metrics": {
+        "length_lines": 33,
+        "max_line_width": 58,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "5C06-5911-DC50-5587",
+      "children": [
+        {
+          "kind": "class",
+          "name": "boot::ApCandidate",
+          "path": "components/boot_core/include/boot/roam_types.hpp",
+          "language": "cpp",
+          "lines": [
+            14,
+            21
+          ],
+          "sha256": "1eb3473e661594802a7e615f935a2020bda73a73fd1e0370834644142908711e",
+          "metrics": {
+            "field_count": 3,
+            "method_count": 0,
+            "length_lines": 8,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "3C8E-4F81-7DE7-8977",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "boot::LinkInfo",
+          "path": "components/boot_core/include/boot/roam_types.hpp",
+          "language": "cpp",
+          "lines": [
+            24,
+            31
+          ],
+          "sha256": "0f4ce85e6b2a94054af12fd0dd17166b9e1c3d7b859a10c9ffc78f5b33060a24",
+          "metrics": {
+            "field_count": 3,
+            "method_count": 0,
+            "length_lines": 8,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "CD53-51AB-FE15-1E9F",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "components/boot_core/include/boot/run_condition.hpp",
       "path": "components/boot_core/include/boot/run_condition.hpp",
       "language": "cpp",
@@ -9711,6 +9867,31 @@
       "level": "gold",
       "certified": true,
       "stamp": "FEFC-9156-01F6-F4EB",
+      "children": []
+    },
+    {
+      "kind": "module",
+      "name": "components/boot_core/include/boot/wifi_roam_constants.hpp",
+      "path": "components/boot_core/include/boot/wifi_roam_constants.hpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        31
+      ],
+      "sha256": "c2833c28daf3d9d9392848edcc8f0616a74c801b9eae5d885c1b30d7920f9f8a",
+      "metrics": {
+        "length_lines": 31,
+        "max_line_width": 79,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "CBE2-72F7-DAA0-55E7",
       "children": []
     },
     {
@@ -14007,6 +14188,228 @@
           "certified": true,
           "stamp": "80E1-1EF0-F25C-E294",
           "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/boot_core/src/roam_policy.cpp",
+      "path": "components/boot_core/src/roam_policy.cpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        59
+      ],
+      "sha256": "d3a90e782e6fd9f77f79682d962a3f32651d8eed34accf27c941ef9a1ae0f47f",
+      "metrics": {
+        "length_lines": 59,
+        "max_line_width": 71,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "7421-D8A6-9D9F-9B3B",
+      "children": [
+        {
+          "kind": "class",
+          "name": "boot::RoamPolicy",
+          "path": "components/boot_core/src/roam_policy.cpp",
+          "language": "cpp",
+          "lines": [
+            10,
+            57
+          ],
+          "sha256": "72f01ba51df7d036814ad8aefdbe961b2ddeba6e26a08d7e2726a5ff1a71e0b5",
+          "metrics": {
+            "length_lines": 48
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "B055-EC41-E558-EF25",
+          "children": [
+            {
+              "kind": "function",
+              "name": "boot::RoamPolicy::observe",
+              "path": "components/boot_core/src/roam_policy.cpp",
+              "language": "cpp",
+              "lines": [
+                10,
+                24
+              ],
+              "sha256": "c86f286b27d229deacf443638abb2a023a0c727be7b644b5d1c4318f1e802714",
+              "metrics": {
+                "cyclomatic_complexity": 5,
+                "parameter_count": 1,
+                "length_lines": 15,
+                "max_line_width": 66,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 6,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "9C2C-9111-8E72-F45E",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "boot::RoamPolicy::decision",
+              "path": "components/boot_core/src/roam_policy.cpp",
+              "language": "cpp",
+              "lines": [
+                26,
+                29
+              ],
+              "sha256": "5db8e8133d939d25a1bfdb147911003147988f48e0cd5e58e4ed634a01704e98",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 4,
+                "max_line_width": 58,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "B121-EFF4-1FFD-6D5B",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "boot::RoamPolicy::countWeak",
+              "path": "components/boot_core/src/roam_policy.cpp",
+              "language": "cpp",
+              "lines": [
+                31,
+                38
+              ],
+              "sha256": "a037d54befe0cb1908e2d7e841f0ce2b5e8b0524e71a3e67dfaa2ce309d35066",
+              "metrics": {
+                "cyclomatic_complexity": 3,
+                "parameter_count": 1,
+                "length_lines": 8,
+                "max_line_width": 59,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "823F-123B-13F1-109A",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "boot::RoamPolicy::pauseElapsed",
+              "path": "components/boot_core/src/roam_policy.cpp",
+              "language": "cpp",
+              "lines": [
+                40,
+                43
+              ],
+              "sha256": "339846604701bfca792c5ffd0bb54e038e587e16b42f82228390c8f2db4ee21e",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 1,
+                "length_lines": 4,
+                "max_line_width": 67,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 3,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "E38E-424E-75B8-1DEF",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "boot::RoamPolicy::bestNode",
+              "path": "components/boot_core/src/roam_policy.cpp",
+              "language": "cpp",
+              "lines": [
+                45,
+                57
+              ],
+              "sha256": "729343f7cb2407938736f5c6a91c8fb820c5609ccd4ab5c0f3f8384c6daf27db",
+              "metrics": {
+                "cyclomatic_complexity": 4,
+                "parameter_count": 1,
+                "length_lines": 13,
+                "max_line_width": 71,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 2,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 5,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "6226-3859-0D62-182A",
+              "children": []
+            }
+          ]
         }
       ]
     },
@@ -48825,6 +49228,547 @@
     },
     {
       "kind": "module",
+      "name": "host_tests/boot_core/roam_policy_tests.cpp",
+      "path": "host_tests/boot_core/roam_policy_tests.cpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        186
+      ],
+      "sha256": "3592b50322c63f0fdef12c949eb0b6d5a2e9679310a4e864c30aabecf88f4bac",
+      "metrics": {
+        "length_lines": 186,
+        "max_line_width": 79,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "A89A-1725-35D0-322A",
+      "children": [
+        {
+          "kind": "function",
+          "name": "node",
+          "path": "host_tests/boot_core/roam_policy_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            19,
+            22
+          ],
+          "sha256": "ee65d7584cf0cd1925ce86bdd5e93f4acd65d7cd902f2d797b2a6bf53e6d22a3",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 4,
+            "max_line_width": 60,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "2253-E132-6822-5D7F",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "weakAt",
+          "path": "host_tests/boot_core/roam_policy_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            25,
+            30
+          ],
+          "sha256": "92aabbbce6c12372fac25e71435cdb72bd96f222954113a82243d309156facc2",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 6,
+            "max_line_width": 76,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "0DC2-3B70-81C9-DD88",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "feedRequired",
+          "path": "host_tests/boot_core/roam_policy_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            33,
+            38
+          ],
+          "sha256": "990bc837e6fd350c6b41214655a3f5d50bd6a2382dde5626f68b0317b508be92",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 2,
+            "length_lines": 6,
+            "max_line_width": 78,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "10CB-4CFD-B29D-2A18",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(RoamPolicy,AStrongSignalStays)",
+          "path": "host_tests/boot_core/roam_policy_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            43,
+            54
+          ],
+          "sha256": "9f18a5ccb376f24e2645715f3eafb4cddb61e13c9107a12ffe2ea1ba89e9e014",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 2,
+            "length_lines": 12,
+            "max_line_width": 73,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 4,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "003A-CE0B-1D6D-4990",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(RoamPolicy,TooFewWeakReadingsStay)",
+          "path": "host_tests/boot_core/roam_policy_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            57,
+            65
+          ],
+          "sha256": "75a67b2a9da3885c0aa42a3121bf768f536ecd3bf74057fa341d33d4d4d443d7",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 9,
+            "max_line_width": 72,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "0EDE-173E-85FB-3741",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(RoamPolicy,WeakReadingsAndABetterNodeMove)",
+          "path": "host_tests/boot_core/roam_policy_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            68,
+            76
+          ],
+          "sha256": "f6d29b851bdc47e94f92ac6c3995b3f217eaa98a23aaaea091dc6eeebd664084",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 9,
+            "max_line_width": 65,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "A115-A1C5-4042-A10E",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(RoamPolicy,ANodeShortOfTheHysteresisStays)",
+          "path": "host_tests/boot_core/roam_policy_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            79,
+            86
+          ],
+          "sha256": "dea0fccd022cfaf293ec77663c04c988bd1e8f03e56ea29b5a1b29efab45e454",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 8,
+            "max_line_width": 70,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "9F56-0274-784C-B374",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(RoamPolicy,ANodeAtTheHysteresisMoves)",
+          "path": "host_tests/boot_core/roam_policy_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            89,
+            96
+          ],
+          "sha256": "9c4d6066b5291afd787912597c34d83b5d4ce33eee9ae331d9d292f157e97810",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 8,
+            "max_line_width": 67,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "5DDE-5B05-9BE4-41AC",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(RoamPolicy,TheStrongerNodeWins)",
+          "path": "host_tests/boot_core/roam_policy_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            99,
+            108
+          ],
+          "sha256": "49751534f61c19a6ad98ad9504e378a4d124e7857573c078adb9f56424363d98",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 10,
+            "max_line_width": 54,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "C3F5-73D0-1EED-35E3",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(RoamPolicy,TheCurrentNodeIsNeverATarget)",
+          "path": "host_tests/boot_core/roam_policy_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            111,
+            118
+          ],
+          "sha256": "fe61d578e2ce7196d62f8c5dd917ff6dbd480000ac84c3d2297392e36ec1d2e2",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 8,
+            "max_line_width": 66,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "1C8D-BA57-487C-C4DB",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(RoamPolicy,AStrongReadingRestartsTheCount)",
+          "path": "host_tests/boot_core/roam_policy_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            121,
+            133
+          ],
+          "sha256": "d643b815018f13a28c784c4512af65889edde96837b8ddb3fc57879943b7c404",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 13,
+            "max_line_width": 72,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "1387-FC8D-9287-D1D4",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(RoamPolicy,NoMoveDuringAnUpdateAndTheCountIsKept)",
+          "path": "host_tests/boot_core/roam_policy_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            136,
+            149
+          ],
+          "sha256": "8d7ce6c028fe187dd55abb3d72d6ba93a589519f4a5d1b0fd4a07d0549c12d32",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 2,
+            "length_lines": 14,
+            "max_line_width": 73,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 4,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "7907-CB4A-23E4-FB42",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(RoamPolicy,TheNextMoveWaitsForThePause)",
+          "path": "host_tests/boot_core/roam_policy_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            152,
+            168
+          ],
+          "sha256": "83b53ceca0276f9098bb1b624493df07a8eea5e24f69bb32506cfae4ac4ea4cd",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 2,
+            "length_lines": 17,
+            "max_line_width": 76,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 4,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "4BAD-4F01-69A7-D483",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(RoamPolicy,ThePauseSurvivesTheWrapOfTheCounter)",
+          "path": "host_tests/boot_core/roam_policy_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            171,
+            186
+          ],
+          "sha256": "77043c227cb3a0ed13b7ec214d79ffe5376439f8b54e272c068e57f467420133",
+          "metrics": {
+            "cyclomatic_complexity": 3,
+            "parameter_count": 2,
+            "length_lines": 16,
+            "max_line_width": 73,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 4,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "32AD-AB0E-CB82-6882",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "host_tests/boot_core/roam_test_constants.hpp",
+      "path": "host_tests/boot_core/roam_test_constants.hpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        54
+      ],
+      "sha256": "4b557e8ab87dfcb3e2f431d44232002156aa40186c1aed42678a78e927c57002",
+      "metrics": {
+        "length_lines": 54,
+        "max_line_width": 64,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "3D4C-B096-1097-BEB9",
+      "children": []
+    },
+    {
+      "kind": "module",
       "name": "host_tests/boot_core/safe_image_scanner_tests.cpp",
       "path": "host_tests/boot_core/safe_image_scanner_tests.cpp",
       "language": "cpp",
@@ -67825,5 +68769,5 @@
       ]
     }
   ],
-  "certificate_id": "5D26-CCEF-332C-CC10"
+  "certificate_id": "260C-C2C5-C2D1-D9CA"
 }
