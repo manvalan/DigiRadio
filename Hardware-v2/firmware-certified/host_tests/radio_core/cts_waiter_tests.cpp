@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 51D2-4371-7D09-78B2
+// uses-cert: stamp-file GOLD B26F-F397-82D8-8619
 /// @file
 /// Host tests of the wait for the clear-to-send flag of the Si4684.
 
@@ -24,7 +24,7 @@ struct Rig {
 }  // namespace
 
 /// A chip ready at once costs one read of lead-in and status, all zeros out.
-// uses-cert: stamp GOLD 3D9E-872D-C9C8-8F6F
+// uses-cert: stamp GOLD 21BC-CFE9-B67D-3A6F
 TEST(CtsWaiter, ReadyAtFirstPoll)
 {
     Rig rig;
@@ -34,4 +34,52 @@ TEST(CtsWaiter, ReadyAtFirstPoll)
     EXPECT_TRUE(std::ranges::equal(rig.spi.transfers()[0].out,
                                    radio_test::kPollBytes));
     EXPECT_EQ(rig.spi.transfers()[0].wanted, radio_test::kPollLength);
+}
+
+/// A busy chip is polled once per period until it is ready.
+// uses-cert: stamp GOLD D5CE-99DE-1E7C-9CE4
+TEST(CtsWaiter, ReadyAfterSomePolls)
+{
+    Rig rig;
+    rig.spi.addReply(radio_test::kBusyReply, radio_test::kBusyPolls);
+    rig.spi.addReply(radio_test::kReadyReply);
+    EXPECT_TRUE(rig.waiter.wait(radio::kCtsTimeoutMs).has_value());
+    EXPECT_EQ(rig.spi.transfers().size(), radio_test::kBusyPolls + 1);
+    EXPECT_EQ(rig.time.nowMs(),
+              radio_test::kBusyPolls * radio::kCtsPollPeriodMs);
+}
+
+/// The last poll falls on the limit and none after it.
+// uses-cert: stamp GOLD 0235-A1EB-203C-1F2E
+TEST(CtsWaiter, TimeoutIsExact)
+{
+    Rig rig;
+    rig.spi.addReply(radio_test::kBusyReply);
+    const auto result = rig.waiter.wait(radio_test::kOddTimeoutMs);
+    ASSERT_FALSE(result.has_value());
+    EXPECT_EQ(result.error(), radio::RadioError::Timeout);
+    EXPECT_EQ(rig.spi.transfers().back().atMs, radio_test::kOddTimeoutMs);
+    EXPECT_EQ(rig.spi.transfers().size(), radio_test::kOddTimeoutPolls);
+    EXPECT_EQ(rig.time.nowMs(), radio_test::kOddTimeoutMs);
+}
+
+/// A wait that overruns the limit is not followed by a poll.
+// uses-cert: stamp GOLD BF25-57DF-93C3-95E6
+TEST(CtsWaiter, NoPollAfterALateWakeUp)
+{
+    Rig rig;
+    rig.spi.addReply(radio_test::kBusyReply);
+    rig.time.oversleepBy(radio_test::kOddTimeoutMs);
+    const auto result = rig.waiter.wait(radio_test::kOddTimeoutMs);
+    ASSERT_FALSE(result.has_value());
+    EXPECT_EQ(result.error(), radio::RadioError::Timeout);
+    EXPECT_EQ(rig.spi.transfers().size(), 1);
+}
+
+/// The default limits are the ones of the task.
+// uses-cert: stamp GOLD CF93-EDAF-B191-E135
+TEST(CtsWaiter, DefaultLimits)
+{
+    EXPECT_EQ(radio::kCtsTimeoutMs, radio_test::kExpectedCtsTimeoutMs);
+    EXPECT_EQ(radio::kBootTimeoutMs, radio_test::kExpectedBootTimeoutMs);
 }

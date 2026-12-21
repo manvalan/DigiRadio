@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E9C9-44F8-BDC9-660A
+// uses-cert: stamp-file GOLD B765-2A3B-B054-AC48
 /// @file
 /// Wait for the clear-to-send flag of the Si4684.
 #pragma once
@@ -14,7 +14,7 @@
 namespace radio {
 
 /// Polls the status of the chip until it is ready for the next command.
-// uses-cert: stamp GOLD 574B-8953-65B5-1F6F
+// uses-cert: stamp GOLD 9638-9E03-F30B-9A73
 class CtsWaiter {
 public:
     /// The references must outlive the waiter. intb may be null: the line
@@ -24,12 +24,17 @@ public:
               IDelay& delay,
               const platform::IGpioPin* intb) noexcept;
 
-    /// Returns ok once CTS is set, at the latest timeoutMs from now.
+    /// Returns ok once CTS is set. Fails with Timeout when it is not set
+    /// within timeoutMs; no poll starts after that limit.
     [[nodiscard]] RadioStatus wait(std::uint64_t timeoutMs);
 
 private:
     /// Reads the status once: ok, NotReady or the error it shows.
     [[nodiscard]] RadioStatus pollOnce();
+
+    /// Waits one poll period, cut at the deadline. Timeout when there is
+    /// no time left for another poll.
+    [[nodiscard]] RadioStatus pauseBeforePoll(std::uint64_t deadline);
 
     platform::ISpiDevice& bus_;
     const IClockMs& clock_;

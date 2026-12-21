@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CAC7-2EDE-6302-0AAA
+// uses-cert: stamp-file GOLD 6A4D-6B91-ECD8-AA98
 /// @file
 /// Values that the tests of the radio transport use. Expected values come
 /// from the datasheet and the task, not from the code under test.
@@ -15,5 +15,18 @@ constexpr std::size_t kPollLength = 5;
 
 /// What a CTS poll clocks out: only zeros.
 constexpr std::array<std::uint8_t, kPollLength> kPollBytes = {};
+
+/// Busy reads before the chip turns ready.
+constexpr std::size_t kBusyPolls = 3;
+
+/// A limit that is not a multiple of the 2 ms poll period.
+constexpr std::uint64_t kOddTimeoutMs = 5;
+
+/// Polls within kOddTimeoutMs: at 0, 2, 4 and 5 ms.
+constexpr std::size_t kOddTimeoutPolls = 4;
+
+/// CTS timeout and boot limit that the task sets.
+constexpr std::uint64_t kExpectedCtsTimeoutMs = 500;
+constexpr std::uint64_t kExpectedBootTimeoutMs = 3000;
 
 }  // namespace radio_test
