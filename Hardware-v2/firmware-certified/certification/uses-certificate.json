@@ -22,13 +22,13 @@
   "level": "gold",
   "summary": {
     "module": {
-      "gold": 551
+      "gold": 554
     },
     "class": {
-      "gold": 536
+      "gold": 538
     },
     "function": {
-      "gold": 2101
+      "gold": 2113
     }
   },
   "failures": {},
@@ -32554,6 +32554,58 @@
     },
     {
       "kind": "module",
+      "name": "components/radio_core/include/radio/health_box.hpp",
+      "path": "components/radio_core/include/radio/health_box.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        47
+      ],
+      "sha256": "a1406e56bd658f264ebefb3968be790c63271e1adf2b1abce85be8c2e69040b1",
+      "metrics": {
+        "length_lines": 45,
+        "max_line_width": 74,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "BE05-ADA0-4FC3-D082",
+      "children": [
+        {
+          "kind": "class",
+          "name": "radio::HealthBox",
+          "path": "components/radio_core/include/radio/health_box.hpp",
+          "language": "cpp",
+          "lines": [
+            19,
+            45
+          ],
+          "sha256": "ba256658c72565f1fe69779a78c84f3e46122078696998ff2d981d5ddb47acc3",
+          "metrics": {
+            "field_count": 4,
+            "method_count": 6,
+            "length_lines": 27,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 9
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "7E64-C853-2164-E8E9",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "components/radio_core/include/radio/image_crc32.hpp",
       "path": "components/radio_core/include/radio/image_crc32.hpp",
       "language": "cpp",
@@ -38310,6 +38362,263 @@
               "level": "gold",
               "certified": true,
               "stamp": "57F7-1D2A-FFA9-5213",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/radio_core/src/health_box.cpp",
+      "path": "components/radio_core/src/health_box.cpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        54
+      ],
+      "sha256": "6e01917f9fb44d5e34448b02792cacb5cb63b228cf8c2c15383d25e3489f9baa",
+      "metrics": {
+        "length_lines": 47,
+        "max_line_width": 64,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "5FFD-7A3D-C8F2-CC00",
+      "children": [
+        {
+          "kind": "class",
+          "name": "radio::HealthBox",
+          "path": "components/radio_core/src/health_box.cpp",
+          "language": "cpp",
+          "lines": [
+            10,
+            52
+          ],
+          "sha256": "5291dfc8849502bf4ae63c3a3bd3859cce9913fede8ebe777d708374e7ac6141",
+          "metrics": {
+            "length_lines": 38
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "D54F-7BC5-7BFD-6A9B",
+          "children": [
+            {
+              "kind": "function",
+              "name": "radio::HealthBox::HealthBox",
+              "path": "components/radio_core/src/health_box.cpp",
+              "language": "cpp",
+              "lines": [
+                10,
+                13
+              ],
+              "sha256": "4adc1340131801caaa40586a8330481b131d3d1cb781ce244dc13d0452657282",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 4,
+                "max_line_width": 62,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "1628-156A-367F-1622",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "radio::HealthBox::record",
+              "path": "components/radio_core/src/health_box.cpp",
+              "language": "cpp",
+              "lines": [
+                16,
+                22
+              ],
+              "sha256": "645f42386f989483ea0d29b08987dc10282d53f600b7f378d974e926337a7f44",
+              "metrics": {
+                "cyclomatic_complexity": 3,
+                "parameter_count": 1,
+                "length_lines": 7,
+                "max_line_width": 63,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "3D1A-41B3-AE44-3E8A",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "radio::HealthBox::noteFailure",
+              "path": "components/radio_core/src/health_box.cpp",
+              "language": "cpp",
+              "lines": [
+                25,
+                30
+              ],
+              "sha256": "a287150557ba85d3b3e42411c720b66d6f3a4b65c33b37cffef726cdb0ec7d44",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 1,
+                "length_lines": 6,
+                "max_line_width": 64,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "6B8C-FA05-8D3F-869B",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "radio::HealthBox::publish",
+              "path": "components/radio_core/src/health_box.cpp",
+              "language": "cpp",
+              "lines": [
+                33,
+                39
+              ],
+              "sha256": "b2c00483ee6f53bdfa1a9579ae7740d7ae09841609719bdbc78c251095ec3446",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 7,
+                "max_line_width": 45,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 5,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "C8B5-26BC-B746-455E",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "radio::HealthBox::health",
+              "path": "components/radio_core/src/health_box.cpp",
+              "language": "cpp",
+              "lines": [
+                42,
+                46
+              ],
+              "sha256": "1160d53ceccb8aed4384c6deeb1270fdfa8be1d274798e1c675e8f51a826f479",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 5,
+                "max_line_width": 39,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "5CC1-7A1D-CF0A-65A6",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "radio::HealthBox::storeState",
+              "path": "components/radio_core/src/health_box.cpp",
+              "language": "cpp",
+              "lines": [
+                49,
+                52
+              ],
+              "sha256": "d7605a955ddde60269661f6ac1f635ab56769f85c1be71a045abcf5f7b5a8f97",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 4,
+                "max_line_width": 49,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "0425-6670-B5CA-4A5B",
               "children": []
             }
           ]
@@ -95707,6 +96016,242 @@
     },
     {
       "kind": "module",
+      "name": "host_tests/radio_core/health_box_tests.cpp",
+      "path": "host_tests/radio_core/health_box_tests.cpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        71
+      ],
+      "sha256": "9970ba7c109ed50c6e6ecf9d9b1f9021888665d11f7913f1c87d36e97657a487",
+      "metrics": {
+        "length_lines": 64,
+        "max_line_width": 76,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "D4AB-FE05-C189-AF1F",
+      "children": [
+        {
+          "kind": "function",
+          "name": "failure",
+          "path": "host_tests/radio_core/health_box_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            16,
+            19
+          ],
+          "sha256": "bb054ee3308c6d12113e57cd89ca2a98e3222634c217b45a86a27006e9f20481",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 1,
+            "length_lines": 4,
+            "max_line_width": 51,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "EBBC-38A4-8085-E757",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "published",
+          "path": "host_tests/radio_core/health_box_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            23,
+            27
+          ],
+          "sha256": "f253cf1c7cb81f9d2ac036bbf15198ac12f1fe38e3cde496755fabfd307eb54b",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 1,
+            "length_lines": 5,
+            "max_line_width": 51,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "53AD-6024-8A74-A462",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(HealthBox,StartsWithTheStoreOnly)",
+          "path": "host_tests/radio_core/health_box_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            33,
+            40
+          ],
+          "sha256": "c08ae6b27ef668ddea1de723c4335d6a9e3d57ddf4c7da08b813bd3bacd142df",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 8,
+            "max_line_width": 61,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "067E-0A7C-674C-08EA",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(HealthBox,KeepsTheLastFailureUntilASuccess)",
+          "path": "host_tests/radio_core/health_box_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            44,
+            51
+          ],
+          "sha256": "77ba8a797fd1c655d5e3d84da523850865cf078ec72b415aa6b94920fefa77d9",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 8,
+            "max_line_width": 68,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "C7D1-8682-A976-1536",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(HealthBox,NotingASuccessKeepsTheFailure)",
+          "path": "host_tests/radio_core/health_box_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            55,
+            61
+          ],
+          "sha256": "dbcbb1ec7f4496c5146f1fe9ba612e911c84e2681cc416a3df272f41d23879eb",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 7,
+            "max_line_width": 64,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "AD30-2C9B-C6DB-550D",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(HealthBox,AnalogOffClearsTheFailure)",
+          "path": "host_tests/radio_core/health_box_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            65,
+            71
+          ],
+          "sha256": "810b5b38a0b8ca0b6129b9703f7534604258eb799c65d2d2e00f574b8a2a3760",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 7,
+            "max_line_width": 55,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "B05D-844C-5F60-E473",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "host_tests/radio_core/health_test_constants.hpp",
       "path": "host_tests/radio_core/health_test_constants.hpp",
       "language": "cpp",
@@ -101482,5 +102027,5 @@
       ]
     }
   ],
-  "certificate_id": "8529-862D-C91F-7E4D"
+  "certificate_id": "D275-EF82-ACB2-0A19"
 }

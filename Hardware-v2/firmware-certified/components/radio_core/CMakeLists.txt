@@ -16,6 +16,7 @@ idf_component_register(
          "src/tuner_link.cpp"
          "src/stc_waiter.cpp"
          "src/boot_status.cpp"
+         "src/health_box.cpp"
 
          "src/radio_error_name.cpp" "src/store_inspector.cpp"
     INCLUDE_DIRS "include"
