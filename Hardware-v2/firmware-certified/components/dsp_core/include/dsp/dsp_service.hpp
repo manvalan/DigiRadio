@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 81A9-6E84-19A4-5B2A
+// uses-cert: stamp-file GOLD 98E8-8DD3-9EEB-89D4
 /// @file
 /// The composition step of the ADAU1452: brings the chip up once when the
 /// analog supply is on. It never switches that supply, never writes an
@@ -59,7 +59,7 @@ struct DspServicePorts {
 /// One attempt for each time the analog supply comes on, then watch over
 /// the running core. step() and core() belong to the task that owns the SPI
 /// bus; state(), lastError() and heartbeat() may be asked from any task.
-// uses-cert: stamp GOLD B5BB-567D-438C-189C
+// uses-cert: stamp GOLD 2BF3-AC32-9158-91D4
 class DspService final {
 public:
     /// Starts in AnalogOff and touches nothing. The ports and the probe must
@@ -74,7 +74,9 @@ public:
     /// CoreNotRunning, until the supply has been off. A tick that sees the
     /// supply off goes back to AnalogOff and releases the start pins: once
     /// for each loss of the supply, the first tick included. A release that
-    /// fails is tried again at the next tick.
+    /// fails is tried again at the next tick. A supply that goes during the
+    /// bring-up ends it in AnalogOff, not Failed, within the same tick; the
+    /// gated ports make sure that nothing is driven after it is gone.
     void step(BootInstant now);
 
     /// What is known of the core.

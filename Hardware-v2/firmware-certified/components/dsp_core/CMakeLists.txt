@@ -11,6 +11,8 @@ idf_component_register(SRCS
     "src/dsp_service.cpp"
     "src/dsp_task_tick.cpp"
     "src/fixed_point.cpp"
+    "src/gated_adau_bus.cpp"
+    "src/gated_dsp_pins.cpp"
     "src/gpio_dsp_pins.cpp"
     "src/healthy_read.cpp"
     "src/i2s_option.cpp"

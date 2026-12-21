@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 35F0-A120-3B98-8B53
+// uses-cert: stamp-file GOLD 37CC-86D0-994B-BBE8
 /// @file
 /// In-memory fakes of the ADAU1452 ports. Pins, delay and bus write into one
 /// shared log, so a test can check the order across all of them.
@@ -243,22 +243,39 @@ private:
 };
 
 /// Analog supply that is on until a test switches it off.
-// uses-cert: stamp GOLD 54A5-C2C7-0E7D-5568
+// uses-cert: stamp GOLD 3AC6-70FB-17DF-557D
 class FakeAnalogPower : public IAnalogPower {
 public:
+    /// Models the supply going away once this many calls were made.
+    // uses-cert: stamp GOLD DB8D-C203-07CB-BDEA
+    void dropWhenLogReaches(const CallLog& log, std::size_t size) noexcept
+    {
+        log_ = &log;
+        limit_ = size;
+    }
+
     /// Models a board whose analog supply is off.
     // uses-cert: stamp GOLD C659-56D1-03EF-8108
     void switchOff() noexcept { on_ = false; }
 
     /// Models the supply coming on.
-    // uses-cert: stamp GOLD 4170-741B-EC23-74E3
-    void switchOn() noexcept { on_ = true; }
+    // uses-cert: stamp GOLD 22AF-459D-BD8A-07BB
+    void switchOn() noexcept
+    {
+        on_ = true;
+        log_ = nullptr;
+    }
 
     /// State of the supply.
-    // uses-cert: stamp GOLD 50A5-AF94-DB56-783B
-    [[nodiscard]] bool analogOn() const override { return on_; }
+    // uses-cert: stamp GOLD D618-6CBE-6FA1-05B3
+    [[nodiscard]] bool analogOn() const override
+    {
+        return on_ && (log_ == nullptr || log_->size() < limit_);
+    }
 
 private:
+    const CallLog* log_ = nullptr;
+    std::size_t limit_ = 0;
     bool on_ = true;
 };
 

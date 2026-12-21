@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C4AD-525E-E584-9F4D
+// uses-cert: stamp-file GOLD B99A-C219-C9BB-59BD
 /// @file
 /// Host tests of the DSP service: one cooperative step at a time, with the
 /// real boot, loader and committed program on fake ports.
@@ -9,6 +9,7 @@
 #include <chrono>
 #include <cstddef>
 #include <span>
+#include <string>
 #include <vector>
 
 #include "dsp/dsp_service.hpp"
@@ -77,6 +78,38 @@ constexpr auto kBadReads = std::to_array<BadRead>({
     {dsp::test::kSerialByte50Address, dsp::test::kBoardSerialByte,
      dsp::DspError::OptionMismatch},
 });
+
+/// True for a call that drives nothing into the chip.
+// uses-cert: stamp GOLD 3832-C46E-AB45-C81D
+bool isHarmless(const std::string& call)
+{
+    return call == "pins.releaseSelfBoot" || call == "pins.releaseAll"
+        || call.starts_with("delay.wait");
+}
+
+/// Calls of a whole healthy bring-up.
+// uses-cert: stamp GOLD D31D-7A93-5242-DFCF
+std::size_t bringUpCalls()
+{
+    Bench bench;
+    bench.step();
+    return bench.board.log.size();
+}
+
+/// Checks a bring-up cut off by the supply after this many calls.
+// uses-cert: stamp GOLD 0855-32D6-0393-5E26
+void expectCutOff(std::size_t calls)
+{
+    Bench bench;
+    bench.board.power.dropWhenLogReaches(bench.board.log, calls);
+    bench.step();
+    const dsp::fakes::CallLog& log = bench.board.log;
+    EXPECT_EQ(bench.service.state(), State::AnalogOff) << calls;
+    EXPECT_FALSE(bench.service.lastError()) << calls;
+    EXPECT_TRUE(std::all_of(log.begin() + calls, log.end(), isHarmless))
+        << calls;
+    EXPECT_EQ(log.back(), "pins.releaseAll") << calls;
+}
 
 }  // namespace
 
@@ -381,4 +414,29 @@ TEST(DspService, UnreadableOptionCountsAsOff)
     bench.step();
     EXPECT_EQ(bench.service.state(), State::Running);
     EXPECT_FALSE(wrote(bench.board.bus, dsp::test::kExportSerialByte));
+}
+
+/// Wherever the supply goes during the start or the download, nothing is
+/// driven afterwards, the pins float and the state is AnalogOff, not Failed.
+// uses-cert: stamp GOLD 2AE8-CC5B-C603-15E3
+TEST(DspServiceSupplyLoss, StopsAtOnceAtEveryPointOfTheBringUp)
+{
+    const std::size_t calls = bringUpCalls();
+    for (std::size_t done = 1; done <= calls; ++done) {
+        expectCutOff(done);
+    }
+}
+
+/// A new supply after a cut off bring-up starts the chip again.
+// uses-cert: stamp GOLD 47AD-BA0D-0CC5-0C7D
+TEST(DspServiceSupplyLoss, StartsAgainWhenTheSupplyReturns)
+{
+    Bench bench;
+    bench.board.power.dropWhenLogReaches(bench.board.log,
+                                         bringUpCalls() / 2);
+    bench.step();
+    bench.step();
+    bench.board.power.switchOn();
+    bench.step();
+    EXPECT_EQ(bench.service.state(), State::Running);
 }

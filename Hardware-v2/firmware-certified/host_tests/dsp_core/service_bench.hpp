@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 91B6-AD8D-830D-0F60
+// uses-cert: stamp-file GOLD E453-C5DD-7E3F-AFC8
 /// @file
 /// The DSP service on fake hardware, shared by the host tests of the
 /// service and of its task tick.
@@ -13,6 +13,8 @@
 
 #include "dsp/core_probe.hpp"
 #include "dsp/dsp_service.hpp"
+#include "dsp/gated_adau_bus.hpp"
+#include "dsp/gated_dsp_pins.hpp"
 #include "dsp_test_constants.hpp"
 #include "fakes.hpp"
 
@@ -86,21 +88,26 @@ struct Board {
 };
 
 /// What the service is built from, over the fake hardware.
-// uses-cert: stamp GOLD 99A7-9142-7D91-AF55
+// uses-cert: stamp GOLD 63CE-2AF6-C384-202A
 struct Parts {
     /// The fake hardware.
     Board& board;
+    /// Bus that transfers only with the supply on.
+    dsp::GatedAdauBus bus{board.bus, board.power};
+    /// Pins driven only with the supply on.
+    dsp::GatedDspPins pins{board.pins, board.power};
+    /// Registers over the gated bus.
+    dsp::AdauRegisters registers{bus};
     /// SPI-mode start.
-    dsp::AdauBoot boot{board.registers,
-                       {board.pins, board.delay, board.power}};
+    dsp::AdauBoot boot{registers, {pins, board.delay, board.power}};
     /// Program download.
-    dsp::ProgramLoader loader{board.bus, board.delay};
+    dsp::ProgramLoader loader{bus, board.delay};
     /// Core probe of the service and the controls.
-    dsp::CoreProbe probe{board.registers};
+    dsp::CoreProbe probe{registers};
 };
 
 /// The service with the real boot and loader, over an image.
-// uses-cert: stamp GOLD 7677-2B13-8D1A-B6B0
+// uses-cert: stamp GOLD 1670-A57F-B6A7-C645
 struct Bench {
     /// A chip that answers as a healthy one.
     // uses-cert: stamp GOLD 7136-2068-852D-810C
@@ -145,7 +152,7 @@ struct Bench {
     Parts parts{board};
     /// The service under test.
     dsp::DspService service{{board.power, parts.boot, parts.loader, image,
-                             options, board.registers, board.pins},
+                             options, parts.registers, parts.pins},
                             parts.probe};
 };
 
