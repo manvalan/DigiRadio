@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F808-CC73-9602-086D
+// uses-cert: stamp-file GOLD 251E-80F6-03E4-2C68
 /// @file
 /// Fakes of the password store and of the clock, shared by the tests of the
 /// maintenance link. The store keeps its counters in an external log.
@@ -27,7 +27,7 @@ struct StoreLog {
 
 /// Store that holds one record in memory and fails on demand. A failed save
 /// leaves the old record, as the real store does.
-// uses-cert: stamp GOLD E365-8684-9F12-D058
+// uses-cert: stamp GOLD C236-77A2-74BA-0A7D
 class FakePasswordStore final : public ble_maint::IPasswordStore {
 public:
     /// Writes its counters in the given log, which must outlive the fake.
@@ -40,6 +40,14 @@ public:
     {
         record_ = record;
     }
+
+    /// Forgets the held record, as if it had been deleted.
+    // uses-cert: stamp GOLD 7D8B-4C07-9F25-E57A
+    void forget() { record_.reset(); }
+
+    /// Makes the later loads work again.
+    // uses-cert: stamp GOLD 277B-5B38-115C-190F
+    void loadWorks() { loadFailure_.reset(); }
 
     /// Makes every later load fail with the error.
     // uses-cert: stamp GOLD 9D64-A837-1B0B-1DB9
