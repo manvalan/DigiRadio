@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 59A4-25BD-38FC-69F3
+// uses-cert: stamp-file GOLD D883-DEB7-82F5-4EE2
 /// @file
 /// JSON rendering of the health report, as the health endpoint sends it.
 #pragma once
@@ -24,7 +24,9 @@ namespace boot {
 
 /// The card followed by one member for each section, in the order of
 /// registration. A section that fails, or gives an empty value or one over
-/// kMaxHealthSectionBytes, is written as null.
+/// kMaxHealthSectionBytes, is written as null. So is one that would take the
+/// body past kMaxHealthBodyBytes, keeping room to write the later ones as
+/// null: the limit holds as long as the card leaves room for those nulls.
 [[nodiscard]] std::string renderHealth(const HealthReport& report,
                                        const BuildInfo& build,
                                        const HealthSections& sections);

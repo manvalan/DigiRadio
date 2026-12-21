@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 873D-8F06-DF39-52E9
+// uses-cert: stamp-file GOLD 9D6A-A509-9237-1F85
 /// @file
 /// ApiServer over the fake HTTP seam.
 #include <gtest/gtest.h>
@@ -14,6 +14,7 @@
 #include "api/route_table.hpp"
 #include "api/station_endpoints.hpp"
 #include "api/station_reset_endpoint.hpp"
+#include "api/station_tune_endpoint.hpp"
 #include "api/tuner_command_endpoints.hpp"
 #include "api/tuner_query_endpoints.hpp"
 #include "audio_test_profile.hpp"
@@ -30,6 +31,7 @@
 #include "net_shell/api_server.hpp"
 #include "net_shell_test_constants.hpp"
 #include "shell_test_constants.hpp"
+#include "station_test_values.hpp"
 
 namespace {
 
@@ -46,6 +48,7 @@ using net_shell_test::kResetFake;
 using net_shell_test::kPlayFake;
 using net_shell_test::kProfileFake;
 using net_shell_test::kSeekFake;
+using net_shell_test::kTuneFake;
 
 /// The fake ports and gate under the real endpoints.
 // uses-cert: stamp GOLD 7B87-ECB4-EF99-9227
@@ -79,14 +82,15 @@ struct TunerSide {
 };
 
 /// The real station endpoints of net_api.
-// uses-cert: stamp GOLD A416-B334-19BB-59DD
+// uses-cert: stamp GOLD DD40-9A69-2090-F845
 struct StationSide {
-    // uses-cert: stamp GOLD D72B-50B6-6C22-31C4
+    // uses-cert: stamp GOLD 86F3-A260-B517-9F7D
     explicit StationSide(Ports& ports)
         : list(ports.stations, ports.gate),
           remove(ports.stations, ports.gate),
           reorder(ports.stations, ports.gate),
-          reset(ports.reset, ports.gate)
+          reset(ports.reset, ports.gate),
+          tune(ports.stations, ports.tuner, ports.gate)
     {
     }
 
@@ -94,10 +98,11 @@ struct StationSide {
     api::StationRemoveEndpoint remove;
     api::StationReorderEndpoint reorder;
     api::StationsResetEndpoint reset;
+    api::StationTuneEndpoint tune;
 };
 
 /// Every real endpoint over its fake port.
-// uses-cert: stamp GOLD BBFB-58E0-A85D-2FFA
+// uses-cert: stamp GOLD 63C8-B75D-207B-E63F
 struct RealEndpoints {
     Ports ports;
     TunerSide tuner{ports};
@@ -106,14 +111,14 @@ struct RealEndpoints {
     api::DiagEndpoint diag{ports.diag, ports.gate};
 
     /// The references the server takes.
-    // uses-cert: stamp GOLD CFA9-7506-4703-7A92
+    // uses-cert: stamp GOLD DB8F-991B-BFF1-5CD0
     net_shell::ApiEndpoints all()
     {
         return {{tuner.status, tuner.services, tuner.tune, tuner.play,
                  tuner.seek},
                 profile,
                 {stations.list, stations.remove, stations.reorder,
-                 stations.reset},
+                 stations.reset, stations.tune},
                 diag};
     }
 };
@@ -137,7 +142,7 @@ protected:
 };
 
 /// The server over one fake endpoint per endpoint reference.
-// uses-cert: stamp GOLD ED3E-9032-3D51-F600
+// uses-cert: stamp GOLD 68B9-482F-0157-28ED
 struct MappingRig {
     FakeEspHttpApi http;
     std::array<FakeEndpoint,
@@ -148,7 +153,7 @@ struct MappingRig {
                 fakes[kSeekFake]},
                fakes[kProfileFake],
                {fakes[kListFake], fakes[kRemoveFake],
-                fakes[kReorderFake], fakes[kResetFake]},
+                fakes[kReorderFake], fakes[kResetFake], fakes[kTuneFake]},
                fakes[kDiagFake]}};
 
     /// True when a request of the row reaches the endpoint it belongs to.
@@ -330,4 +335,19 @@ TEST_F(ApiServerTest, TheResetIsRegisteredForPost)
     ASSERT_TRUE(status.has_value());
     EXPECT_EQ(*status, boot::kHttpStatusOk);
     EXPECT_EQ(endpoints_.ports.reset.resets, 1U);
+}
+
+// uses-cert: stamp GOLD 5C05-4515-C100-046D
+TEST_F(ApiServerTest, TheStationTuneIsRegisteredForPost)
+{
+    ASSERT_TRUE(server_.start().has_value());
+    endpoints_.ports.stations.stations = {api_test::jazzStation()};
+
+    FakeHttpExchange exchange{std::string(R"({"index":0})")};
+    const auto status = http_.deliver(HttpMethod::Post,
+                                      api::kStationsTunePath, exchange);
+
+    ASSERT_TRUE(status.has_value());
+    EXPECT_EQ(*status, boot::kHttpStatusOk);
+    EXPECT_EQ(endpoints_.ports.tuner.calls.mutations, 1U);
 }
