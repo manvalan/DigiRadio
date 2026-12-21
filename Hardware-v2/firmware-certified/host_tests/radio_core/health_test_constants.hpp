@@ -1,9 +1,10 @@
-// uses-cert: stamp-file GOLD CE9B-3864-2602-2A5D
+// uses-cert: stamp-file GOLD 9D00-8CEF-F146-2150
 /// @file
 /// Sample values of the radio health tests.
 #pragma once
 
 #include <array>
+#include <cstdint>
 #include <string_view>
 #include <utility>
 
@@ -27,5 +28,8 @@ constexpr auto kErrorNames =
         {radio::RadioError::Bus, "bus"},
         {radio::RadioError::Gpio, "gpio"},
     });
+
+/// Boot time of the sample chip, in milliseconds.
+constexpr std::uint32_t kSampleBootMs = 260;
 
 }  // namespace radio_test
