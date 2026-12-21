@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 50AC-6D6F-8CAA-0FA6
+// uses-cert: stamp-file GOLD 5B41-BA22-CEAB-A74E
 /// @file
 /// Keeps the ESP32 pins wired to the analog domain floating while it is off.
 #pragma once
@@ -44,7 +44,7 @@ static_assert(!containsPin(kAnalogDomainPins, kPinBootButton));
 
 /// Orders the power switch and the analog pins so that the ESP32 never
 /// powers the unpowered chips through its GPIOs.
-// uses-cert: stamp GOLD 034C-5E77-C472-8433
+// uses-cert: stamp GOLD CC04-DB04-6CAC-29AF
 class AnalogGate {
 public:
     /// One pin for each entry of kAnalogDomainPins.
@@ -95,10 +95,19 @@ public:
     /// True when the analog domain is on and settled.
     [[nodiscard]] bool mayUseAnalogPins(std::uint32_t nowMs) const noexcept;
 
+    /// Times the domain went from off to on since boot. A driver that sees
+    /// it change knows its chip lost power and must start again. It may
+    /// wrap; only a change matters.
+    [[nodiscard]] std::uint32_t powerCycles() const noexcept;
+
 private:
     /// Floats every analog pin there is, going on past failures. Returns
     /// BadArgument when an entry is null, else the first error.
     [[nodiscard]] PlatformStatus releaseAnalogPins();
+
+    /// Bookkeeping of a power-on that succeeded: newCycles is 1 when the
+    /// domain was off before, 0 when it was already on.
+    void notePoweredOn(std::uint32_t newCycles) noexcept;
 
     PowerRails& rails_;
     AnalogPins analogPins_;
@@ -106,6 +115,8 @@ private:
     bool otaLocked_{false};
     /// True when an OTA found the domain on, until it is powered again.
     bool cutByOta_{false};
+    /// Off-to-on transitions since boot.
+    std::uint32_t powerCycles_{0};
 };
 
 }  // namespace platform

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3C97-5674-5923-8052
+// uses-cert: stamp-file GOLD F944-DEFA-BD14-1404
 /// @file
 /// Host tests of the analog gate, run through GPIO pin fakes that share one
 /// log, so that the order of the calls across pins shows.
@@ -336,4 +336,26 @@ TEST(AnalogGate, PowersOnAgainOnceUnlocked)
     rig.gate.unlockAfterOta();
     EXPECT_TRUE(rig.gate.enableAnalog(kCommand, kPowerOnMs).has_value());
     EXPECT_EQ(rig.enable.pin.outputLevel(), 1);
+}
+
+// uses-cert: stamp GOLD 0DD1-232A-3F73-BA2F
+TEST(AnalogGate, CountsOnlyOffToOnTransitions)
+{
+    GateRig rig;
+    EXPECT_EQ(rig.gate.powerCycles(), 0U);
+    EXPECT_TRUE(rig.gate.enableAnalog(kCommand, kPowerOnMs).has_value());
+    EXPECT_TRUE(rig.gate.enableAnalog(kCommand, kPowerOnMs).has_value());
+    EXPECT_EQ(rig.gate.powerCycles(), 1U);
+    EXPECT_TRUE(rig.gate.shutDown().has_value());
+    EXPECT_TRUE(rig.gate.enableAnalog(kCommand, kPowerOnMs).has_value());
+    EXPECT_EQ(rig.gate.powerCycles(), 2U);
+}
+
+// uses-cert: stamp GOLD 6BAA-7774-32B9-41B7
+TEST(AnalogGate, ARefusedPowerOnIsNotCounted)
+{
+    GateRig rig;
+    rig.gate.lockForOta();
+    EXPECT_FALSE(rig.gate.enableAnalog(kCommand, kPowerOnMs).has_value());
+    EXPECT_EQ(rig.gate.powerCycles(), 0U);
 }
