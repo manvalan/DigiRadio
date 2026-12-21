@@ -1,10 +1,11 @@
-// uses-cert: stamp-file GOLD D442-CC42-C31E-D01F
+// uses-cert: stamp-file GOLD E909-046E-4C62-5FB5
 /// @file
 /// A2DP state of the BT1058 and the answer to the request of audio.
 #pragma once
 
 #include <cstdint>
 
+#include "bt1058/bt_command_channel.hpp"
 #include "bt1058/bt_event.hpp"
 
 namespace bt1058 {
@@ -41,8 +42,9 @@ enum class AudioRequest {
 
 /// Follows the events of the module. The state changes only with
 /// +A2DPSTAT. The reply format of A2DPAUDIO is not known, so a pending
-/// request is answered only by OK or ERROR.
-// uses-cert: stamp GOLD 1EAE-198D-0EA5-E60E
+/// request is answered only by the end of its own command, as the
+/// BtCommandChannel tells it: an OK or ERROR line alone answers nothing.
+// uses-cert: stamp GOLD 4B33-0BAD-F2A6-FED6
 class A2dpTracker {
 public:
     /// Takes in one event of the module.
@@ -50,6 +52,14 @@ public:
 
     /// Records that A2dpAudioOn was sent.
     void requestAudio() noexcept;
+
+    /// How the command of the request of audio ended; to be called only
+    /// for an answer owned by Audio. Ignored when nothing is pending.
+    void onAudioAnswer(BtAnswerOutcome outcome) noexcept;
+
+    /// The module was switched off or restarted: forgets the state and
+    /// the request.
+    void forgetModule() noexcept;
 
     /// The last state the module told.
     [[nodiscard]] A2dpState state() const noexcept;
@@ -62,7 +72,6 @@ public:
 
 private:
     void takeState(std::uint32_t number) noexcept;
-    void answerRequest(AudioRequest answer) noexcept;
 
     A2dpState state_ = A2dpState::Unknown;
     AudioRequest request_ = AudioRequest::None;
