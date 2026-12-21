@@ -1,10 +1,14 @@
-// uses-cert: stamp-file GOLD 9711-FD76-72CC-7D02
+// uses-cert: stamp-file GOLD 148A-D18D-607E-6D3E
 /// @file
 /// Reading of one image of the store.
 
 #include "radio/store_image_source.hpp"
 
 #include <algorithm>
+
+// Compiled with the firmware: the build fails if the store overlaps a
+// partition.
+#include "radio/image_store_layout.hpp"
 
 namespace radio {
 
