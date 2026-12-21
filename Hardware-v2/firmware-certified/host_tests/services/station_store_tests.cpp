@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9F4A-6C85-4CEA-B430
+// uses-cert: stamp-file GOLD A4C4-51E9-5498-621D
 /// @file
 /// Tests of the station list kept in the key-value store.
 #include <gtest/gtest.h>
@@ -17,6 +17,7 @@
 namespace {
 
 using namespace station_test;
+using svc::StationListCondition;
 using svc::StationListError;
 using svc::StationLoadError;
 using svc::StationStore;
@@ -278,5 +279,42 @@ TEST(StationStoreTest, TellsWhetherTheSavedListIsLoaded)
     EXPECT_FALSE(store.loaded());
     flash.state().readFailure.reset();
     ASSERT_TRUE(store.load().has_value());
+    EXPECT_TRUE(store.loaded());
+}
+
+/// A blob that cannot be understood makes the list unreadable.
+// uses-cert: stamp GOLD EBE3-7061-1786-F656
+TEST(StationStoreConditionTest, TellsAnUnreadableList)
+{
+    auto damaged = savedBlob();
+    damaged.back() ^= 1;
+    auto unknown = savedBlob();
+    unknown[svc::kStationBlobVersionOffset] = kOtherBlobVersion;
+    for (const auto& blob : {damaged, unknown}) {
+        FakeKeyValueStore flash;
+        flash.state().values[svc::kStationsKey] = blob;
+        StationStore store(flash);
+        const svc::IStationStore& port = store;
+        EXPECT_EQ(port.condition(), StationListCondition::NotLoaded);
+        EXPECT_FALSE(store.load().has_value());
+        EXPECT_EQ(port.condition(), StationListCondition::Unreadable);
+        EXPECT_FALSE(port.loaded());
+    }
+}
+
+/// A failed read is transient: the list is just not loaded, until a load
+/// succeeds.
+// uses-cert: stamp GOLD 5F2C-B34A-ECDE-90F9
+TEST(StationStoreConditionTest, AFailedReadLeavesTheListNotLoaded)
+{
+    FakeKeyValueStore flash;
+    flash.state().values[svc::kStationsKey] = savedBlob();
+    flash.state().readFailure = svc::StoreError::ReadFailed;
+    StationStore store(flash);
+    EXPECT_FALSE(store.load().has_value());
+    EXPECT_EQ(store.condition(), StationListCondition::NotLoaded);
+    flash.state().readFailure.reset();
+    ASSERT_TRUE(store.load().has_value());
+    EXPECT_EQ(store.condition(), StationListCondition::Loaded);
     EXPECT_TRUE(store.loaded());
 }

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A7EB-29F4-8F0D-E683
+// uses-cert: stamp-file GOLD CA52-41D7-EEDF-2220
 /// @file
 /// The station list, kept in the key-value store.
 #pragma once
@@ -16,12 +16,9 @@ namespace svc {
 /// Why the saved list could not be loaded.
 enum class StationLoadError : std::uint8_t { ReadFailed, Corrupt };
 
-/// Whether the list in memory is the saved one. Until a load succeeds the
+/// Station list in RAM, backed by the stored blob. Until a load succeeds the
 /// saved bytes are unknown, so no change may write over them.
-enum class StationListOrigin : std::uint8_t { NotLoaded, Loaded };
-
-/// Station list in RAM, backed by the stored blob.
-// uses-cert: stamp GOLD 2F95-9063-A866-3F33
+// uses-cert: stamp GOLD 3BB7-4ADE-B957-4CE3
 class StationStore final : public IStationStore {
 public:
     /// Starts empty and refuses changes until load() succeeds, so a list it
@@ -32,8 +29,8 @@ public:
     /// bytes are left as they are.
     [[nodiscard]] std::expected<void, StationLoadError> load();
 
-    /// True once a load() has succeeded.
-    [[nodiscard]] bool loaded() const override;
+    /// What the last load() found.
+    [[nodiscard]] StationListCondition condition() const override;
 
     /// The stations, first to last.
     [[nodiscard]] const std::vector<Station>& list() const override;
@@ -57,7 +54,7 @@ private:
 
     IKeyValueStore& store_;
     StationList list_;
-    StationListOrigin origin_{StationListOrigin::NotLoaded};
+    StationListCondition condition_{StationListCondition::NotLoaded};
 };
 
 }  // namespace svc
