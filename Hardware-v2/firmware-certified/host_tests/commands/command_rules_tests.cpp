@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6631-E2D2-CCF9-C439
+// uses-cert: stamp-file GOLD D782-6594-79B5-3864
 /// @file
 /// Host tests of the command registry: every command on every channel.
 
@@ -105,4 +105,65 @@ TEST(CommandRules, TableHasOneRowPerCommandInOrder)
         EXPECT_EQ(commands::kCommandTable[index].id,
                   static_cast<CommandId>(index));
     }
+}
+
+namespace {
+
+/// The radio, stations and audio commands, all served over HTTP only.
+constexpr std::array kWebCommands{
+    CommandId::RadioRead,     CommandId::RadioControl,
+    CommandId::StationsRead,  CommandId::StationsWrite,
+    CommandId::AudioRead,     CommandId::AudioWrite};
+
+/// The commands the product admits over BLE.
+constexpr std::array kBleCommands{CommandId::Status, CommandId::Diag,
+                                  CommandId::WifiSet,
+                                  CommandId::SafeRestart};
+
+/// The side effect the table records for the command.
+// uses-cert: stamp GOLD 3FBC-1F49-C1CD-19C4
+SideEffect effectOf(CommandId id)
+{
+    return commands::findRule(id).value().sideEffect;
+}
+
+}  // namespace
+
+// uses-cert: stamp GOLD 01BA-162A-A5E1-165B
+TEST(CommandRules, WebCommandsAreAllowedOverHttpAndDeniedOverBle)
+{
+    for (const CommandId id : kWebCommands) {
+        EXPECT_EQ(commands::allows(id, Channel::Http), Verdict::Allowed);
+        EXPECT_EQ(commands::allows(id, Channel::Ble), Verdict::Denied);
+    }
+}
+
+// uses-cert: stamp GOLD 57A5-8892-2599-2D70
+TEST(CommandRules, WebCommandsRecordWhatTheyChange)
+{
+    EXPECT_EQ(effectOf(CommandId::RadioRead), SideEffect::ReadOnly);
+    EXPECT_EQ(effectOf(CommandId::StationsRead), SideEffect::ReadOnly);
+    EXPECT_EQ(effectOf(CommandId::AudioRead), SideEffect::ReadOnly);
+    EXPECT_EQ(effectOf(CommandId::StationsWrite), SideEffect::ConfigWrite);
+    EXPECT_EQ(effectOf(CommandId::RadioControl), SideEffect::AudioControl);
+    EXPECT_EQ(effectOf(CommandId::AudioWrite), SideEffect::AudioControl);
+}
+
+// uses-cert: stamp GOLD 8A8B-C890-CEAF-C2CC
+TEST(CommandRules, BleStillAdmitsFourCommands)
+{
+    EXPECT_EQ(commands::countAllowedOn(Channel::Ble), kBleCommands.size());
+    EXPECT_EQ(commands::kBleAllowedCount, kBleCommands.size());
+}
+
+// uses-cert: stamp GOLD 315D-8C16-6388-B2A3
+TEST(CommandRules, WebCommandsFollowTheExistingRowsInOrder)
+{
+    std::size_t index =
+        static_cast<std::size_t>(CommandId::WriteExternalFlash);
+    for (const CommandId id : kWebCommands) {
+        ++index;
+        EXPECT_EQ(commands::kCommandTable.at(index).id, id);
+    }
+    EXPECT_EQ(index + 1, commands::kCommandCount);
 }

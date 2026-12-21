@@ -1,0 +1,99 @@
+// uses-cert: stamp-file GOLD 9CAC-93A3-94A6-6CCB
+/// @file
+/// The routes of the application API: path, method and the command each one
+/// needs. The static checks keep a GET from ever changing state.
+#pragma once
+
+#include <array>
+#include <cstddef>
+#include <span>
+#include <string_view>
+
+#include "api/route_paths.hpp"
+#include "boot/http_types.hpp"
+#include "commands/command_rules.hpp"
+
+namespace api {
+
+/// One route of the application API.
+// uses-cert: stamp GOLD A72D-7B96-226C-6FAE
+struct ApiRoute {
+    /// Path served; a string with static storage.
+    const char* path;
+    /// Method served.
+    boot::HttpMethod method;
+    /// Command the endpoint of the route asks the registry about.
+    commands::CommandId command;
+};
+
+/// The routes, in the order they are registered. Still to come, each as a
+/// row here plus an endpoint in net_shell: the five stations routes
+/// (StationsRead, StationsWrite) and GET /api/diag (Diag).
+constexpr std::array<ApiRoute, kApiRouteCount> kApiRouteTable{{
+    {kTunerStatusPath, boot::HttpMethod::Get, commands::CommandId::RadioRead},
+    {kTunerServicesPath, boot::HttpMethod::Get,
+     commands::CommandId::RadioRead},
+    {kTunerTunePath, boot::HttpMethod::Post,
+     commands::CommandId::RadioControl},
+    {kTunerPlayPath, boot::HttpMethod::Post,
+     commands::CommandId::RadioControl},
+    {kTunerSeekPath, boot::HttpMethod::Post,
+     commands::CommandId::RadioControl},
+    {kAudioProfilePath, boot::HttpMethod::Get,
+     commands::CommandId::AudioRead},
+    {kAudioProfilePath, boot::HttpMethod::Put,
+     commands::CommandId::AudioWrite},
+}};
+
+/// True when every GET row has a command that changes nothing. A command
+/// missing from the registry counts as changing something.
+// uses-cert: stamp GOLD 771E-0827-0A44-C62A
+constexpr bool getRoutesReadOnly(std::span<const ApiRoute> routes)
+{
+    for (const ApiRoute& route : routes) {
+        const auto rule = commands::findRule(route.command);
+        const bool reads =
+            rule && rule->sideEffect == commands::SideEffect::ReadOnly;
+        if (route.method == boot::HttpMethod::Get && !reads) {
+            return false;
+        }
+    }
+    return true;
+}
+
+/// True when the registry admits every row's command over HTTP.
+// uses-cert: stamp GOLD EDCA-2A72-DA61-F557
+constexpr bool routesAllowedOverHttp(std::span<const ApiRoute> routes)
+{
+    for (const ApiRoute& route : routes) {
+        if (commands::allows(route.command, commands::Channel::Http) !=
+            commands::Verdict::Allowed) {
+            return false;
+        }
+    }
+    return true;
+}
+
+/// True when no two rows share both path and method.
+// uses-cert: stamp GOLD 2D90-F141-A8D8-24FD
+constexpr bool routesUnique(std::span<const ApiRoute> routes)
+{
+    for (std::size_t first = 0; first < routes.size(); ++first) {
+        for (const ApiRoute& other : routes.subspan(first + 1)) {
+            if (routes[first].method == other.method &&
+                std::string_view(routes[first].path) == other.path) {
+                return false;
+            }
+        }
+    }
+    return true;
+}
+
+static_assert(getRoutesReadOnly(kApiRouteTable),
+              "a GET route must not change state");
+static_assert(routesAllowedOverHttp(kApiRouteTable),
+              "every route command must be admitted over HTTP");
+static_assert(routesUnique(kApiRouteTable),
+              "a path and method must appear once");
+
+}  // namespace api

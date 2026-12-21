@@ -1,0 +1,163 @@
+// uses-cert: stamp-file GOLD E803-53AF-FE1E-3CD3
+/// @file
+/// POST /api/tuner/tune, /api/tuner/play and /api/tuner/seek.
+
+#include <array>
+
+#include <gtest/gtest.h>
+
+#include "api/tuner_codec.hpp"
+#include "api/tuner_command_endpoints.hpp"
+#include "api_test_constants.hpp"
+#include "endpoint_test_support.hpp"
+#include "fake_tuner_control.hpp"
+
+namespace {
+
+using api_test::requestOf;
+using boot::HttpMethod;
+
+constexpr const char *kTuneBody =
+    R"({"band":"fm","frequency_khz":101500})";
+constexpr const char *kPlayBody = R"({"service_id":42,"component_id":7})";
+constexpr const char *kSeekBody = R"({"direction":"down"})";
+
+/// An endpoint and a body it accepts.
+// uses-cert: stamp GOLD 8A93-90C1-1FE5-440E
+struct Post {
+    boot::IEndpoint *endpoint;
+    const char *body;
+};
+
+/// The fakes and the three endpoints over them.
+// uses-cert: stamp GOLD B4AA-C2C0-0A3D-7BF2
+class TunerCommandEndpointTest : public ::testing::Test {
+protected:
+    api_test::FakeTunerControl tuner;
+    api_test::FakeCommandGate gate;
+    api::TunerTuneEndpoint tune{tuner, gate};
+    api::TunerPlayEndpoint play{tuner, gate};
+    api::TunerSeekEndpoint seek{tuner, gate};
+
+    /// Every endpoint with a body it accepts.
+    // uses-cert: stamp GOLD 86AC-7C3C-02F2-A018
+    auto posts()
+    {
+        return std::to_array<Post>(
+            {{&tune, kTuneBody}, {&play, kPlayBody}, {&seek, kSeekBody}});
+    }
+
+    /// The reason answered to a body.
+    // uses-cert: stamp GOLD 0FEC-6B54-D407-586C
+    void expectRefused(boot::IEndpoint &endpoint, const char *body,
+                       const std::string &reason)
+    {
+        const auto response =
+            endpoint.handle(requestOf(HttpMethod::Post, body));
+
+        EXPECT_EQ(response.status, boot::HttpStatus::BadRequest) << body;
+        EXPECT_EQ(response.body,
+                  R"({"status":"error","reason":")" + reason + R"("})")
+            << body;
+    }
+};
+
+/// Tune passes the request on and answers the state after it.
+// uses-cert: stamp GOLD D340-6BDF-3C60-50DE
+TEST_F(TunerCommandEndpointTest, TuneAnswersTheStatus)
+{
+    tuner.view.booted = true;
+
+    const auto response =
+        tune.handle(requestOf(HttpMethod::Post, kTuneBody));
+
+    EXPECT_EQ(response.status, boot::HttpStatus::Ok);
+    EXPECT_EQ(response.body, api::serializeTunerStatus(tuner.view));
+    ASSERT_TRUE(tuner.calls.tune.has_value());
+    EXPECT_EQ(tuner.calls.tune->frequencyKhz, api_test::kFmKhz);
+    EXPECT_EQ(gate.asked, commands::CommandId::RadioControl);
+    EXPECT_EQ(tuner.calls.mutations, 1U);
+}
+
+/// Play passes the identifiers on and answers "playing".
+// uses-cert: stamp GOLD CC4C-7E33-DCFA-2DB8
+TEST_F(TunerCommandEndpointTest, PlayAnswersPlaying)
+{
+    const auto response =
+        play.handle(requestOf(HttpMethod::Post, kPlayBody));
+
+    EXPECT_EQ(response.status, boot::HttpStatus::Ok);
+    EXPECT_EQ(response.body, R"({"status":"playing"})");
+    ASSERT_TRUE(tuner.calls.play.has_value());
+    EXPECT_EQ(tuner.calls.play->serviceId, api_test::kServiceId);
+    EXPECT_EQ(tuner.calls.play->componentId, api_test::kComponentId);
+    EXPECT_EQ(gate.asked, commands::CommandId::RadioControl);
+}
+
+/// Seek passes the direction on and answers the frequency reached.
+// uses-cert: stamp GOLD 55CB-4990-4C09-E88D
+TEST_F(TunerCommandEndpointTest, SeekAnswersTheFrequency)
+{
+    tuner.soughtKhz = api_test::kFmKhz;
+
+    const auto response =
+        seek.handle(requestOf(HttpMethod::Post, kSeekBody));
+
+    EXPECT_EQ(response.status, boot::HttpStatus::Ok);
+    EXPECT_EQ(response.body, R"({"frequency_khz":101500})");
+    EXPECT_EQ(tuner.calls.seek, api::SeekDirection::Down);
+    EXPECT_EQ(gate.asked, commands::CommandId::RadioControl);
+}
+
+/// Bad bodies are refused with the legacy tokens, without a command.
+// uses-cert: stamp GOLD 483A-6A75-3C88-D198
+TEST_F(TunerCommandEndpointTest, BadBodiesAreRefused)
+{
+    expectRefused(tune, "", "invalid_json");
+    expectRefused(tune, R"({"band":"fm"})", "invalid_json");
+    expectRefused(play, "nonsense", "invalid_json");
+    expectRefused(play, R"({"service_id":1})", "invalid_json");
+    expectRefused(seek, "{", "invalid_json");
+    expectRefused(seek, R"({"direction":"left"})", "invalid_json");
+    EXPECT_EQ(tuner.calls.mutations, 0U);
+}
+
+/// Every failure of the port has its row, for the three commands.
+// uses-cert: stamp GOLD B932-329F-D80C-BC9A
+TEST_F(TunerCommandEndpointTest, EveryPortFailureIsAnswered)
+{
+    for (const api::PortFailure failure : api_test::kAllFailures) {
+        tuner.failure = failure;
+        for (const auto &[endpoint, body] : posts()) {
+            api_test::expectFailure(
+                endpoint->handle(requestOf(HttpMethod::Post, body)),
+                api::PortDomain::Tuner, failure);
+        }
+    }
+}
+
+/// Only POST is served.
+// uses-cert: stamp GOLD 4B30-9C53-137A-1CAE
+TEST_F(TunerCommandEndpointTest, OtherMethodsAreNotServed)
+{
+    for (const auto &[endpoint, body] : posts()) {
+        api_test::expectNotServed(*endpoint, HttpMethod::Get);
+        api_test::expectNotServed(*endpoint, HttpMethod::Put);
+    }
+    EXPECT_EQ(tuner.calls.mutations, 0U);
+}
+
+/// A refused command never reaches the port.
+// uses-cert: stamp GOLD F6F3-A521-847F-D675
+TEST_F(TunerCommandEndpointTest, DeniedCommandDoesNotReachThePort)
+{
+    gate.answer = commands::Verdict::Denied;
+
+    for (const auto &[endpoint, body] : posts()) {
+        api_test::expectForbidden(
+            endpoint->handle(requestOf(HttpMethod::Post, body)));
+    }
+    EXPECT_EQ(tuner.calls.mutations, 0U);
+}
+
+}  // namespace

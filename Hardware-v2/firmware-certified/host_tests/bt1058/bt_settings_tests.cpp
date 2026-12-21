@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 55FB-C9C9-6930-7058
+// uses-cert: stamp-file GOLD 3FD0-99E5-513B-7347
 /// @file
 /// Tests of the reconciliation of the BT1058 settings on a fake module.
 #include <gtest/gtest.h>
@@ -280,9 +280,25 @@ TEST_F(SettingsFixture, UnrelatedLinesAreIgnored)
     EXPECT_EQ(reconciler_.action(), ReconcileAction::AwaitReply);
 }
 
-/// The OK closing the query, read late, does not confirm the set.
-// uses-cert: stamp GOLD 4594-FC30-598E-FFAC
-TEST_F(SettingsFixture, TheLateOkOfTheQueryDoesNotConfirmTheSet)
+/// The OK closing the query, read before the set is sent, is not of the set.
+// uses-cert: stamp GOLD E2E6-967C-9A53-1E61
+TEST_F(SettingsFixture, TheOkOfTheQueryDoesNotConfirmTheSet)
+{
+    reconciler_.begin();
+    send();
+    hear("+MODCFG=0");
+    hear("OK");
+    send();
+
+    EXPECT_EQ(reconciler_.action(), ReconcileAction::AwaitReply);
+    hear("OK");
+
+    EXPECT_EQ(reconciler_.lineToSend(), atLine(BtAtCommand::AuxGet));
+}
+
+/// A query answered without its OK: the first OK after the set is the set's.
+// uses-cert: stamp GOLD BC80-F955-3D34-EE46
+TEST_F(SettingsFixture, AQueryWithoutOkLeavesTheOkToTheSet)
 {
     reconciler_.begin();
     send();
@@ -290,9 +306,8 @@ TEST_F(SettingsFixture, TheLateOkOfTheQueryDoesNotConfirmTheSet)
     send();
 
     hear("OK");
-    EXPECT_EQ(reconciler_.action(), ReconcileAction::AwaitReply);
-    hear("OK");
 
+    EXPECT_EQ(reconciler_.action(), ReconcileAction::Send);
     EXPECT_EQ(reconciler_.lineToSend(), atLine(BtAtCommand::AuxGet));
 }
 
