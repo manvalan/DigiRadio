@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C851-0DE5-68C6-A1D1
+// uses-cert: stamp-file GOLD 1737-471E-A191-30CA
 /// @file
 /// The conditions of the automatic power-on of the analog domain.
 #pragma once
@@ -6,6 +6,7 @@
 #include <atomic>
 #include <cstdint>
 
+#include "boot/boot_loop_guard.hpp"
 #include "platform/analog_gate.hpp"
 #include "platform/platform_error.hpp"
 #include "power/boot_preset.hpp"
@@ -15,16 +16,8 @@
 
 namespace power {
 
-/// Verdict of the boot-loop guard, as the composition reads it at boot.
-enum class GuardState : std::uint8_t {
-    /// The boot is a normal one.
-    Normal,
-    /// Too many abnormal resets in a row.
-    Alarm,
-};
-
 /// What the policy reads. The preference, the gate and the latch outlive it.
-// uses-cert: stamp GOLD E4EB-2691-81EB-FE93
+// uses-cert: stamp GOLD DE43-ABFA-1A4A-FDBF
 struct AnalogAutoParts {
     /// The stored automatic power-on preference.
     const IAnalogPreference& preference;
@@ -33,7 +26,7 @@ struct AnalogAutoParts {
     /// The gate, for the OTA lock.
     const platform::AnalogGate& gate;
     /// Verdict of the boot-loop guard.
-    GuardState guard;
+    boot::GuardAction guard;
     /// Whether the boot preset is over.
     const BootPresetLatch& preset;
 };
@@ -42,7 +35,7 @@ struct AnalogAutoParts {
 /// finished at least kAnalogAutoDelay ago, the charging is safe, no OTA
 /// locks the gate and the boot-loop guard is not in alarm. The boot preset
 /// also needs the latch armed; an alarm does not. It switches nothing.
-// uses-cert: stamp GOLD BEE4-82B7-FF3B-7C51
+// uses-cert: stamp GOLD BF7B-4F73-5D2B-098F
 class AnalogAutoPolicy final : public IAnalogAutoPolicy {
 public:
     /// Takes what it reads, without touching it.

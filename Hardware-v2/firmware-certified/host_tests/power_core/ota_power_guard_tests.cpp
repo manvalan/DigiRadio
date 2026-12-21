@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 47B2-11C8-7428-04DB
+// uses-cert: stamp-file GOLD 4D74-F513-AD60-E9CC
 /// @file
 /// Host tests of the power rules of an OTA.
 
@@ -189,7 +189,7 @@ TEST(OtaPowerGuard, NoCommandPowersTheAnalogDomainDuringTheOta)
     EXPECT_EQ(rig.domain.enable.outputLevel(), 0);
 }
 
-// uses-cert: stamp GOLD 85C1-5806-8247-2D17
+// uses-cert: stamp GOLD 3A80-AF4E-4A35-CC37
 TEST(OtaPowerGuard, SuccessKeepsTxReducedAndTheGateLocked)
 {
     GuardRig rig;
@@ -200,28 +200,28 @@ TEST(OtaPowerGuard, SuccessKeepsTxReducedAndTheGateLocked)
     EXPECT_EQ(rig.switchOn().error(), PlatformError::OtaInProgress);
     EXPECT_TRUE(rig.analogIsOff());
     EXPECT_TRUE(rig.guard.analogOffByOta());
-    EXPECT_FALSE(rig.guard.failed(kStartMs));
+    EXPECT_FALSE(rig.guard.failed());
 }
 
-// uses-cert: stamp GOLD 16CD-22B7-0880-91F7
+// uses-cert: stamp GOLD D97E-C691-4E03-78F5
 TEST(OtaPowerGuard, FailureNeverSwitchesTheAnalogDomainBackOn)
 {
     GuardRig rig;
     ASSERT_TRUE(rig.switchOn().has_value());
     ASSERT_TRUE(rig.guard.begin().has_value());
-    ASSERT_TRUE(rig.guard.failed(kStartMs + 1).has_value());
+    ASSERT_TRUE(rig.guard.failed().has_value());
     EXPECT_EQ(rig.radio.calls(), (Calls{"reduced", "normal"}));
     EXPECT_TRUE(rig.analogIsOff());
     EXPECT_TRUE(rig.guard.analogOffByOta());
 }
 
-// uses-cert: stamp GOLD 7580-9789-6E68-09B8
+// uses-cert: stamp GOLD 4529-10DD-F5D6-A008
 TEST(OtaPowerGuard, AfterFailureANewCommandPowersTheDomain)
 {
     GuardRig rig;
     ASSERT_TRUE(rig.switchOn().has_value());
     ASSERT_TRUE(rig.guard.begin().has_value());
-    ASSERT_TRUE(rig.guard.failed(kStartMs).has_value());
+    ASSERT_TRUE(rig.guard.failed().has_value());
     ASSERT_TRUE(rig.switchOn().has_value());
     EXPECT_EQ(rig.domain.enable.outputLevel(), 1);
     EXPECT_FALSE(rig.guard.analogOffByOta());
@@ -229,13 +229,13 @@ TEST(OtaPowerGuard, AfterFailureANewCommandPowersTheDomain)
     EXPECT_FALSE(rig.guard.analogOffByOta());
 }
 
-// uses-cert: stamp GOLD F744-6148-515E-C8F0
+// uses-cert: stamp GOLD 8429-1260-4A8E-EB35
 TEST(OtaPowerGuard, ADomainThatWasOffIsNotOffByAFailedOta)
 {
     GuardRig rig;
     EXPECT_FALSE(rig.guard.analogOffByOta());
     ASSERT_TRUE(rig.guard.begin().has_value());
-    ASSERT_TRUE(rig.guard.failed(kStartMs).has_value());
+    ASSERT_TRUE(rig.guard.failed().has_value());
     EXPECT_FALSE(rig.guard.analogOffByOta());
 }
 
@@ -262,29 +262,29 @@ TEST(OtaPowerGuard, GateErrorIsReturnedAfterReducingTx)
     EXPECT_EQ(rig.radio.calls(), Calls{"reduced"});
 }
 
-// uses-cert: stamp GOLD D5B8-0B80-D0DB-9458
+// uses-cert: stamp GOLD B7B0-6E94-CEAD-1CA0
 TEST(OtaPowerGuard, RadioErrorAfterFailureStillUnlocksTheGate)
 {
     GuardRig rig;
     ASSERT_TRUE(rig.guard.begin().has_value());
     rig.radio.failNext(PlatformError::Timeout);
-    const auto status = rig.guard.failed(kStartMs);
+    const auto status = rig.guard.failed();
     ASSERT_FALSE(status.has_value());
     EXPECT_EQ(status.error(), PlatformError::Timeout);
     EXPECT_TRUE(rig.switchOn().has_value());
 }
 
-// uses-cert: stamp GOLD 4757-E680-2261-0922
+// uses-cert: stamp GOLD F289-3172-F6AE-F473
 TEST(OtaPowerGuard, RefusesFailedTwiceOrWithoutBegin)
 {
     GuardRig rig;
-    const auto early = rig.guard.failed(kStartMs);
+    const auto early = rig.guard.failed();
     ASSERT_FALSE(early.has_value());
     EXPECT_EQ(early.error(), PlatformError::BadArgument);
     EXPECT_TRUE(rig.radio.calls().empty());
     ASSERT_TRUE(rig.guard.begin().has_value());
-    ASSERT_TRUE(rig.guard.failed(kStartMs).has_value());
-    EXPECT_EQ(rig.guard.failed(kStartMs).error(), PlatformError::BadArgument);
+    ASSERT_TRUE(rig.guard.failed().has_value());
+    EXPECT_EQ(rig.guard.failed().error(), PlatformError::BadArgument);
 }
 
 // uses-cert: stamp GOLD C1C4-065B-C141-D488
@@ -313,7 +313,7 @@ TEST(OtaPowerGuard, BeginCannotSlipInsideAPowerOn)
 }
 
 // The thread sanitizer build turns a data race here into a failure.
-// uses-cert: stamp GOLD 3608-DA32-016A-4746
+// uses-cert: stamp GOLD 49BE-E9F6-D6E2-658C
 TEST(OtaPowerGuard, CommandsFromAnotherTaskNeverPowerDuringAnOta)
 {
     GuardRig rig;
@@ -325,7 +325,7 @@ TEST(OtaPowerGuard, CommandsFromAnotherTaskNeverPowerDuringAnOta)
     for (std::uint32_t i = 0; i < platform_test::kConcurrentCycles; ++i) {
         ASSERT_TRUE(rig.guard.begin().has_value());
         EXPECT_TRUE(rig.analogIsOff());
-        ASSERT_TRUE(rig.guard.failed(kStartMs).has_value());
+        ASSERT_TRUE(rig.guard.failed().has_value());
     }
     commands.join();
 }

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BDFB-4379-6EB0-5059
+// uses-cert: stamp-file GOLD 0D89-073B-7343-204A
 /// @file
 /// Host tests of the automatic power-on: policy, preset token and control.
 
@@ -23,7 +23,7 @@ using commands::PresetReason;
 using power_test::command;
 using platform::PlatformError;
 using power::AutoPreference;
-using power::GuardState;
+using boot::GuardAction;
 using power::PowerOrigin;
 
 /// Time the boot of these tests completes.
@@ -41,12 +41,12 @@ const platform::PlatformResult<power::StartupReport> kBootFailed{
     std::unexpected(PlatformError::Nack)};
 
 /// A policy and a control over the fake domain, with the preference On.
-// uses-cert: stamp GOLD 2C5E-B28E-B9D3-5BB4
+// uses-cert: stamp GOLD E7F6-6D0B-9C1C-2AA1
 struct AutoRig {
-    // uses-cert: stamp GOLD D320-D100-D659-5A91
+    // uses-cert: stamp GOLD 826E-BE44-49C5-D9DD
     explicit AutoRig(
         const platform::PlatformResult<power::StartupReport>& boot = kBootOk,
-        GuardState guard = GuardState::Normal)
+        GuardAction guard = GuardAction::ContinueBoot)
         : policy{{preference, power::ChargeSafety::fromBoot(boot),
                   domain.gate, guard, preset}}
     {
@@ -163,10 +163,10 @@ TEST(AnalogAutoPolicy, IsFalseWithUnsafeCharge)
     EXPECT_FALSE(rig.policy.mayAutoEnable(kReadyMs));
 }
 
-// uses-cert: stamp GOLD 0E19-DB8A-6D34-585B
+// uses-cert: stamp GOLD 69DE-93C2-6814-1E21
 TEST(AnalogAutoPolicy, IsFalseWithTheGuardInAlarm)
 {
-    AutoRig rig{kBootOk, GuardState::Alarm};
+    AutoRig rig{kBootOk, GuardAction::GoToSafe};
     rig.finishBoot();
 
     EXPECT_FALSE(rig.policy.mayAutoEnable(kReadyMs));

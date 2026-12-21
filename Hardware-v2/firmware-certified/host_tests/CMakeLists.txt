@@ -731,7 +731,7 @@ add_library(power_core
   ../components/power_core/src/analog_auto_policy.cpp)
 target_include_directories(power_core PUBLIC
   ../components/power_core/include)
-target_link_libraries(power_core PUBLIC platform_core)
+target_link_libraries(power_core PUBLIC platform_core boot_core)
 
 add_executable(bq25896_registers_tests
   power_core/bq25896_registers_tests.cpp)

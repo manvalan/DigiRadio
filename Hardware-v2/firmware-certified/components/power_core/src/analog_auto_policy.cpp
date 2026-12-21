@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B770-AA7B-B893-40AC
+// uses-cert: stamp-file GOLD 79D1-B7E9-3CE5-5506
 /// @file
 /// Rules of the automatic power-on of the analog domain.
 #include "power/analog_auto_policy.hpp"
@@ -24,14 +24,14 @@ bool AnalogAutoPolicy::mayAutoEnable(std::uint32_t nowMs) const
     return !parts_.preset.spent() && mayAlarmEnable(nowMs);
 }
 
-// uses-cert: stamp GOLD 9B2C-A7F2-BB2B-F63F
+// uses-cert: stamp GOLD C2CE-14DB-1F88-2382
 bool AnalogAutoPolicy::mayAlarmEnable(std::uint32_t nowMs) const
 {
     // The delay comes first: during the boot the preference is not read.
     return delayElapsed(nowMs)
         && parts_.preference.current() == AutoPreference::On
         && !parts_.charge.failure() && !parts_.gate.otaLocked()
-        && parts_.guard == GuardState::Normal;
+        && parts_.guard == boot::GuardAction::ContinueBoot;
 }
 
 // uses-cert: stamp GOLD 4284-EAC5-2B5E-5B1D
