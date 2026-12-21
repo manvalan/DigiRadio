@@ -577,7 +577,8 @@ add_library(radio_core
   ../components/radio_core/src/fm_tuner.cpp
   ../components/radio_core/src/tuner_link.cpp
   ../components/radio_core/src/stc_waiter.cpp
-  ../components/radio_core/src/boot_status.cpp)
+  ../components/radio_core/src/boot_status.cpp
+  ../components/radio_core/src/store_inspector.cpp)
 target_include_directories(radio_core PUBLIC ../components/radio_core/include)
 target_link_libraries(radio_core PUBLIC platform_core)
 
@@ -680,7 +681,8 @@ add_test(NAME radio_health_tests COMMAND radio_health_tests)
 
 add_library(radio_health
   ../components/radio_health/src/health_member.cpp
-  ../components/radio_health/src/health_with_radio.cpp)
+  ../components/radio_health/src/health_with_radio.cpp
+  ../components/radio_health/src/store_member.cpp)
 target_include_directories(radio_health PUBLIC
   ../components/radio_health/include)
 target_link_libraries(radio_health PUBLIC boot_core radio_core)
@@ -697,6 +699,17 @@ target_include_directories(health_with_radio_tests PRIVATE radio_core)
 target_link_libraries(health_with_radio_tests PRIVATE radio_health
   GTest::gtest_main)
 add_test(NAME health_with_radio_tests COMMAND health_with_radio_tests)
+
+add_executable(store_inspector_tests radio_core/store_inspector_tests.cpp)
+target_link_libraries(store_inspector_tests PRIVATE radio_core
+  GTest::gtest_main)
+add_test(NAME store_inspector_tests COMMAND store_inspector_tests)
+
+add_executable(store_member_tests radio_health/store_member_tests.cpp)
+target_include_directories(store_member_tests PRIVATE radio_core)
+target_link_libraries(store_member_tests PRIVATE radio_health
+  GTest::gtest_main)
+add_test(NAME store_member_tests COMMAND store_member_tests)
 
 add_executable(boot_state_tests radio_core/boot_state_tests.cpp)
 target_link_libraries(boot_state_tests PRIVATE radio_core GTest::gtest_main)
