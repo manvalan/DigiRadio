@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 64A3-BF67-63B3-7462
+// uses-cert: stamp-file GOLD 9BF3-F92C-44D2-FDBA
 /// @file
 /// ApiServer over the fake HTTP seam.
 #include <gtest/gtest.h>
@@ -81,15 +81,16 @@ struct TunerSide {
 };
 
 /// The real station endpoints of net_api.
-// uses-cert: stamp GOLD DD40-9A69-2090-F845
+// uses-cert: stamp GOLD C379-1F97-8C4B-7A0F
 struct StationSide {
-    // uses-cert: stamp GOLD 86F3-A260-B517-9F7D
+    // uses-cert: stamp GOLD FB89-3D79-EC66-4558
     explicit StationSide(Ports& ports)
         : list(ports.stations, ports.gate),
           remove(ports.stations, ports.gate),
           reorder(ports.stations, ports.gate),
           reset(ports.reset, ports.gate),
-          tune(ports.stations, ports.tuner, ports.gate)
+          recaller(ports.tuner),
+          tune(ports.stations, recaller, ports.gate)
     {
     }
 
@@ -97,6 +98,7 @@ struct StationSide {
     api::StationRemoveEndpoint remove;
     api::StationReorderEndpoint reorder;
     api::StationsResetEndpoint reset;
+    api::StationRecaller recaller;
     api::StationTuneEndpoint tune;
 };
 
