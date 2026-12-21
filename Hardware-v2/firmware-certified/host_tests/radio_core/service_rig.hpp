@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8E92-31C2-BA27-610E
+// uses-cert: stamp-file GOLD 1ABC-681D-C05D-1B2E
 /// @file
 /// A RadioService over the fakes.
 #pragma once
@@ -10,6 +10,7 @@
 #include "image_test_constants.hpp"
 #include "radio/gated_reset_pin.hpp"
 #include "radio/gated_spi_device.hpp"
+#include "radio/post_boot_configurator.hpp"
 #include "radio/radio_service.hpp"
 #include "service_fakes.hpp"
 
@@ -85,10 +86,10 @@ struct ServiceGates {
 };
 
 /// The lines of the chip, the transport and the STC wait.
-// uses-cert: stamp GOLD C674-7EB9-E334-B6D1
+// uses-cert: stamp GOLD 4A9B-9DAA-8AFB-0B60
 struct ServiceWires {
     /// Wires the chip of a bench.
-    // uses-cert: stamp GOLD 6811-F712-3088-0E5B
+    // uses-cert: stamp GOLD E2D3-97C4-41DF-1A4A
     ServiceWires(Bench& bench,
                  ServiceChip& chip,
                  const radio::IAnalogState& analog)
@@ -97,7 +98,8 @@ struct ServiceWires {
           delay(bench.time, bench.journal),
           waiter(gates.bus, bench.time, bench.time, nullptr),
           transport(gates.bus, waiter),
-          stc(transport, bench.time, bench.time)
+          stc(transport, bench.time, bench.time),
+          setup(transport)
     {
     }
 
@@ -113,10 +115,12 @@ struct ServiceWires {
     radio::SiTransport transport;
     /// STC wait.
     radio::StcWaiter stc;
+    /// Configuration after BOOT.
+    radio::PostBootConfigurator setup;
 };
 
 /// The service and everything around it.
-// uses-cert: stamp GOLD 5185-9479-2712-ED23
+// uses-cert: stamp GOLD 49A8-3C6A-9C44-5192
 struct ServiceRig {
     /// A rig with this store.
     // uses-cert: stamp GOLD 7122-38AB-E928-187D
@@ -134,7 +138,8 @@ struct ServiceRig {
     Images images;
     /// Boot of the chip.
     radio::BootLoader loader{
-        {wires.transport, wires.gates.rstb, wires.delay, bench.time},
+        {wires.transport, wires.gates.rstb, wires.delay, bench.time,
+         wires.setup},
         {images.patch, images.fm, images.dab},
         {kBootIbias, kBootXtalHz, kBootCtun}};
     /// The unit under test.

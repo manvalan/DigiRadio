@@ -13,6 +13,7 @@ FetchContent_MakeAvailable(googletest)
 
 add_library(core
   ../components/core/src/identity.cpp
+  ../components/core/src/firmware_version.cpp
   ../components/core/src/crc32.cpp
   ../components/core/src/little_endian.cpp)
 target_include_directories(core PUBLIC ../components/core/include)
@@ -21,6 +22,25 @@ add_executable(core_tests core_tests.cpp)
 target_link_libraries(core_tests PRIVATE core GTest::gtest_main)
 add_test(NAME core_tests COMMAND core_tests)
 
+add_executable(units_tests core/units_tests.cpp)
+target_link_libraries(units_tests PRIVATE core GTest::gtest_main)
+add_test(NAME units_tests COMMAND units_tests)
+
+add_executable(point_tests core/point_tests.cpp)
+target_link_libraries(point_tests PRIVATE core GTest::gtest_main)
+add_test(NAME point_tests COMMAND point_tests)
+
+add_executable(bounded_tests core/bounded_tests.cpp)
+target_link_libraries(bounded_tests PRIVATE core GTest::gtest_main)
+add_test(NAME bounded_tests COMMAND bounded_tests)
+
+add_executable(ids_tests core/ids_tests.cpp)
+target_link_libraries(ids_tests PRIVATE core GTest::gtest_main)
+add_test(NAME ids_tests COMMAND ids_tests)
+
+add_executable(firmware_version_tests core/firmware_version_tests.cpp)
+target_link_libraries(firmware_version_tests PRIVATE core GTest::gtest_main)
+add_test(NAME firmware_version_tests COMMAND firmware_version_tests)
 add_executable(core_crc32_tests core_crc32_tests.cpp)
 target_link_libraries(core_crc32_tests PRIVATE core GTest::gtest_main)
 add_test(NAME core_crc32_tests COMMAND core_crc32_tests)
@@ -830,7 +850,10 @@ add_library(radio_core
   ../components/radio_core/src/radio_brief.cpp
   ../components/radio_core/src/analog_window.cpp
   ../components/radio_core/src/gated_reset_pin.cpp
-  ../components/radio_core/src/gated_spi_device.cpp)
+  ../components/radio_core/src/gated_spi_device.cpp
+  ../components/radio_core/src/running_application.cpp
+  ../components/radio_core/src/post_boot_plan.cpp
+  ../components/radio_core/src/post_boot_configurator.cpp)
 target_include_directories(radio_core PUBLIC ../components/radio_core/include)
 target_link_libraries(radio_core PUBLIC platform_core)
 
@@ -964,6 +987,21 @@ target_include_directories(image_streamer_tests PRIVATE radio_core)
 target_link_libraries(image_streamer_tests PRIVATE radio_core GTest::gtest_main)
 add_test(NAME image_streamer_tests COMMAND image_streamer_tests)
 
+add_executable(property_settings_tests
+  radio_core/property_settings_tests.cpp)
+target_include_directories(property_settings_tests PRIVATE radio_core)
+target_link_libraries(property_settings_tests
+  PRIVATE radio_core GTest::gtest_main)
+add_test(NAME property_settings_tests COMMAND property_settings_tests)
+
+add_executable(post_boot_tests
+  radio_core/post_boot_plan_tests.cpp
+  radio_core/post_boot_configurator_tests.cpp
+  radio_core/boot_configuration_tests.cpp)
+target_include_directories(post_boot_tests PRIVATE radio_core)
+target_link_libraries(post_boot_tests PRIVATE radio_core GTest::gtest_main)
+add_test(NAME post_boot_tests COMMAND post_boot_tests)
+
 add_executable(boot_image_tests radio_core/boot_image_tests.cpp)
 target_include_directories(boot_image_tests PRIVATE radio_core)
 target_link_libraries(boot_image_tests PRIVATE radio_core GTest::gtest_main)
@@ -1096,7 +1134,9 @@ add_library(net_api
   ../components/net_api/src/station_codec.cpp
   ../components/net_api/src/station_endpoints.cpp
   ../components/net_api/src/station_answers.cpp
-  ../components/net_api/src/station_reset_endpoint.cpp)
+  ../components/net_api/src/station_reset_endpoint.cpp
+  ../components/net_api/src/station_recall.cpp
+  ../components/net_api/src/station_tune_endpoint.cpp)
 target_include_directories(net_api PUBLIC ../components/net_api/include)
 target_link_libraries(net_api PUBLIC commands boot_core svc_stations)
 
@@ -1531,3 +1571,13 @@ add_test(NAME station_reset_endpoint_tests
 add_executable(station_endpoint_tests net_api/station_endpoint_tests.cpp)
 target_link_libraries(station_endpoint_tests PRIVATE net_api GTest::gtest_main)
 add_test(NAME station_endpoint_tests COMMAND station_endpoint_tests)
+
+add_executable(station_recall_tests net_api/station_recall_tests.cpp)
+target_link_libraries(station_recall_tests PRIVATE net_api GTest::gtest_main)
+add_test(NAME station_recall_tests COMMAND station_recall_tests)
+
+add_executable(station_tune_endpoint_tests
+  net_api/station_tune_endpoint_tests.cpp)
+target_link_libraries(station_tune_endpoint_tests PRIVATE net_api
+  GTest::gtest_main)
+add_test(NAME station_tune_endpoint_tests COMMAND station_tune_endpoint_tests)
