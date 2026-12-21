@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 086F-5EDC-28DA-0372
+// uses-cert: stamp-file GOLD 0A33-0366-990A-FF83
 /// @file
 /// Checks of the sections given to the health card.
 
@@ -22,11 +22,14 @@ bool isTaken(std::span<const IHealthSection* const> sections,
 }
 
 /// Checks that the card can take a member of this name.
-// uses-cert: stamp GOLD D354-C15A-B688-2310
+// uses-cert: stamp GOLD F5D2-351D-CDD5-4F70
 std::expected<void, HealthSectionError> checkName(std::string_view name)
 {
     if (name.empty()) {
         return std::unexpected(HealthSectionError::EmptyName);
+    }
+    if (name.size() > kMaxHealthSectionNameBytes) {
+        return std::unexpected(HealthSectionError::NameTooLong);
     }
     if (std::ranges::find(kReservedHealthNames, name) !=
         kReservedHealthNames.end()) {

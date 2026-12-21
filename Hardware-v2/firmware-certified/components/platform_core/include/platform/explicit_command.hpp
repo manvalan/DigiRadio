@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2936-E7DD-AB44-F343
+// uses-cert: stamp-file GOLD E319-D966-60DC-EAC1
 /// @file
 /// Proof that a call comes from a person's command.
 #pragma once
@@ -16,8 +16,25 @@ struct CommandKeyForTests;
 
 namespace platform {
 
-/// Channel through which a person sent a command.
-enum class CommandSource : std::uint8_t { Http, Ble };
+/// Where the decision behind a command comes from.
+enum class CommandSource : std::uint8_t {
+    /// A person, over HTTP.
+    Http,
+    /// A person, over BLE.
+    Ble,
+    /// A preference the person stored before, applied after the boot.
+    UserPreset,
+    /// An alarm firing under that stored preference.
+    Alarm,
+};
+
+/// True when a person is sending the command now. Calls that change stored
+/// data or the preference itself accept no other source.
+// uses-cert: stamp GOLD 83EA-405B-4DC5-F555
+[[nodiscard]] constexpr bool isPersonCommand(CommandSource source) noexcept
+{
+    return source == CommandSource::Http || source == CommandSource::Ble;
+}
 
 class CommandAuthority;
 
@@ -32,19 +49,21 @@ private:
 };
 
 /// Token that calls which must never happen on their own ask for, such as
-/// powering the analog domain. It proves that the call comes from a person's
-/// command, never from boot or a timer. CommandAuthority hands it out.
-// uses-cert: stamp GOLD 6033-26F1-449F-BDD6
+/// powering the analog domain. It proves that the call comes from a person:
+/// a command sent now, or a preference stored before and applied after the
+/// boot (see CommandSource). Never the boot itself. CommandAuthority hands it
+/// out.
+// uses-cert: stamp GOLD CA95-E024-2EB2-F005
 class ExplicitCommand {
 public:
-    /// Builds the token for a command that arrived on the given channel.
+    /// Builds the token for a command from the given source.
     // uses-cert: stamp GOLD F2C3-F9A5-CC63-8752
     ExplicitCommand(CommandPasskey /*key*/, CommandSource source) noexcept
         : source_{source}
     {
     }
 
-    /// Channel the command arrived on.
+    /// Source of the command.
     // uses-cert: stamp GOLD C6A9-B7AB-2724-7A15
     [[nodiscard]] CommandSource source() const noexcept { return source_; }
 
@@ -66,15 +85,15 @@ private:
 
 /// The single, audited entry point that creates command tokens. Only the
 /// command layer can call it, because it alone can make the key: the
-/// dispatcher of the HTTP and BLE commands in components/commands. The
+/// dispatcher of the commands in components/commands. The
 /// ctest command_authority_callers lists any other caller as a failure.
-// uses-cert: stamp GOLD 98C5-5668-E287-B5DC
+// uses-cert: stamp GOLD 8992-2F38-B7AD-BECB
 class CommandAuthority {
 public:
     /// Never built: it only offers the factory.
     CommandAuthority() = delete;
 
-    /// The token for a command a person sent on the given channel.
+    /// The token for a command from the given source.
     // uses-cert: stamp GOLD DA98-D71E-4374-B995
     [[nodiscard]] static ExplicitCommand fromCommand(
         CommandLayerKey /*key*/, CommandSource source) noexcept

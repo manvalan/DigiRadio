@@ -1,0 +1,200 @@
+// uses-cert: stamp-file GOLD A257-8DDC-C191-4B78
+/// @file
+/// Host tests of the start-up order of the power chapter.
+
+#include <algorithm>
+#include <string>
+#include <vector>
+
+#include <gtest/gtest.h>
+
+#include "gate_rig.hpp"
+#include "power/bq25896_registers.hpp"
+#include "power/power_boot.hpp"
+#include "power_core_test_constants.hpp"
+#include "recording_i2c_bus.hpp"
+
+namespace {
+
+using platform::PlatformError;
+using platform_test::FakeGpioPin;
+using Log = std::vector<std::string>;
+
+/// Name of a low drive of the enable line in the shared log.
+constexpr char kLogEnableLow[] = "enable low";
+/// Name of a high drive of the enable line in the shared log.
+constexpr char kLogEnableHigh[] = "enable high";
+
+/// Name of a write of the register in the shared log.
+// uses-cert: stamp GOLD BABB-2DA7-AF61-1CCC
+std::string writeEntry(std::uint8_t reg)
+{
+    return "write " + std::to_string(reg);
+}
+
+/// Enable line that writes its drives into the shared log.
+// uses-cert: stamp GOLD 83A5-213C-8C95-5438
+class LoggingPin final : public platform::IGpioPin {
+public:
+    // uses-cert: stamp GOLD F29C-359E-5080-1639
+    explicit LoggingPin(Log& log) : log_{log} {}
+
+    // uses-cert: stamp GOLD AEBC-2AA2-7CD2-ABCA
+    [[nodiscard]] platform::PlatformStatus setOutput(
+        std::uint8_t level) override
+    {
+        log_.emplace_back(level == 0 ? kLogEnableLow : kLogEnableHigh);
+        return inner.setOutput(level);
+    }
+
+    // uses-cert: stamp GOLD 0E8B-D1DC-926C-10FA
+    [[nodiscard]] platform::PlatformResult<std::uint8_t> readLevel()
+        const override
+    {
+        return inner.readLevel();
+    }
+
+    // uses-cert: stamp GOLD 0F31-3569-7839-6C4D
+    [[nodiscard]] platform::PlatformStatus releaseToHighZ() override
+    {
+        return inner.releaseToHighZ();
+    }
+
+    /// The pin behind the log.
+    FakeGpioPin inner;
+
+private:
+    Log& log_;
+};
+
+/// Charger bus that writes its register writes into the shared log.
+// uses-cert: stamp GOLD EFB9-28F4-A51A-12B6
+class LoggingBus final : public platform::II2cBus {
+public:
+    // uses-cert: stamp GOLD 650D-4E36-0B91-79CC
+    explicit LoggingBus(Log& log) : log_{log} {}
+
+    // uses-cert: stamp GOLD 2DAB-7B9F-415B-00FA
+    [[nodiscard]] platform::PlatformStatus probe(
+        std::uint8_t address, platform::I2cTiming timing) override
+    {
+        return inner.probe(address, timing);
+    }
+
+    // uses-cert: stamp GOLD 504E-C9B5-B818-F4DF
+    [[nodiscard]] platform::PlatformStatus write(
+        std::uint8_t address, std::span<const std::uint8_t> data,
+        platform::I2cTiming timing) override
+    {
+        log_.push_back(writeEntry(data.front()));
+        return inner.write(address, data, timing);
+    }
+
+    // uses-cert: stamp GOLD 575F-72D6-EECF-557F
+    [[nodiscard]] platform::PlatformResult<std::size_t> read(
+        std::uint8_t address, std::span<std::uint8_t> buffer,
+        platform::I2cTiming timing) override
+    {
+        return inner.read(address, buffer, timing);
+    }
+
+    // uses-cert: stamp GOLD 3EE3-13A9-615C-ADBE
+    [[nodiscard]] platform::PlatformResult<std::size_t> writeRead(
+        const platform::I2cExchange& exchange) override
+    {
+        return inner.writeRead(exchange);
+    }
+
+    /// The charger behind the log.
+    power_test::RecordingI2cBus inner;
+
+private:
+    Log& log_;
+};
+
+/// The analog domain over a logged enable line.
+// uses-cert: stamp GOLD F698-EEC9-EAD2-B5C8
+struct LoggedDomain {
+    Log log;
+    LoggingPin enable{log};
+    platform::PowerRails rails{enable};
+    platform_test::FakeAnalogPins analog;
+    platform::AnalogGate gate{rails, analog.list};
+};
+
+/// A boot over the logged domain and a logged charger.
+// uses-cert: stamp GOLD DCFC-1168-21A0-E248
+struct BootRig {
+    LoggedDomain domain;
+    LoggingBus bus{domain.log};
+    power::Bq25896 charger{bus};
+    power::PowerBoot boot{
+        {domain.gate, charger,
+         *power::ChargeLimit::fromMilliamps(power::kMaxChargeMa)}};
+};
+
+}  // namespace
+
+// uses-cert: stamp GOLD 1ABB-DD15-0919-3D04
+TEST(PowerBoot, CutsTheAnalogDomainThenConfiguresTheCharger)
+{
+    BootRig rig;
+    ASSERT_TRUE(rig.boot.run().has_value());
+    ASSERT_GE(rig.domain.log.size(), 2U);
+    EXPECT_EQ(rig.domain.log[0], kLogEnableLow);
+    EXPECT_EQ(rig.domain.log[1], writeEntry(power::kRegChargeCurrent));
+}
+
+// uses-cert: stamp GOLD 9D35-E078-6F48-FB82
+TEST(PowerBoot, NeverEnablesTheAnalogDomain)
+{
+    BootRig rig;
+    ASSERT_TRUE(rig.boot.run().has_value());
+    EXPECT_EQ(std::ranges::count(rig.domain.log, kLogEnableHigh), 0);
+    EXPECT_FALSE(rig.domain.rails.analogEnabled());
+}
+
+// uses-cert: stamp GOLD 3630-DFF3-B90D-A428
+TEST(PowerBoot, ReturnsTheStartupReport)
+{
+    BootRig rig;
+    rig.bus.inner.setByte(
+        power::kRegFault, power_test::kWatchdogFaultByte);
+    const auto report = rig.boot.run();
+    ASSERT_TRUE(report.has_value());
+    EXPECT_TRUE(report->watchdogFaultSeen);
+}
+
+// uses-cert: stamp GOLD 7EFC-3E00-8DB4-329C
+TEST(PowerBoot, ConfiguresTheChargerWhenTheGateFails)
+{
+    BootRig rig;
+    rig.domain.enable.inner.failNext(PlatformError::Busy);
+    const auto report = rig.boot.run();
+    ASSERT_FALSE(report.has_value());
+    EXPECT_EQ(report.error(), PlatformError::Busy);
+    EXPECT_EQ(rig.bus.inner.byteAt(power::kRegChargeCurrent),
+              power_test::kSafeChargeByte);
+}
+
+// uses-cert: stamp GOLD 7848-0589-FDC6-7218
+TEST(PowerBoot, ReportsAChargerFailureWithTheAnalogDomainOff)
+{
+    BootRig rig;
+    rig.bus.inner.inject({.refusedWrite = power::kRegChargeCurrent});
+    const auto report = rig.boot.run();
+    ASSERT_FALSE(report.has_value());
+    EXPECT_EQ(report.error(), PlatformError::Nack);
+    EXPECT_EQ(rig.domain.log[0], kLogEnableLow);
+}
+
+// uses-cert: stamp GOLD 21E6-97AE-8B4F-6CE3
+TEST(PowerBoot, ReturnsTheFirstOfTwoErrors)
+{
+    BootRig rig;
+    rig.domain.enable.inner.failNext(PlatformError::Busy);
+    rig.bus.inner.inject({.refusedWrite = power::kRegChargeCurrent});
+    const auto report = rig.boot.run();
+    ASSERT_FALSE(report.has_value());
+    EXPECT_EQ(report.error(), PlatformError::Busy);
+}

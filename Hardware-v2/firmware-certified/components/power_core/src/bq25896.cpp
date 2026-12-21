@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F3E1-FA9D-13FD-DC2A
+// uses-cert: stamp-file GOLD 137F-BEAE-F220-E2F3
 /// @file
 /// Safe charge configuration of the BQ25896.
 #include "power/bq25896.hpp"
@@ -18,7 +18,7 @@ constexpr platform::I2cTiming kTiming{platform::kI2cDefaultTimeoutMs};
 
 }  // namespace
 
-// uses-cert: stamp GOLD 1742-B15B-3B9F-D040
+// uses-cert: stamp GOLD 29BD-0158-E117-B7ED
 platform::PlatformResult<StartupReport> Bq25896::configureSafeCharge(
     const ChargeLimit& limit)
 {
@@ -29,21 +29,35 @@ platform::PlatformResult<StartupReport> Bq25896::configureSafeCharge(
     return readStartupReport();
 }
 
-// uses-cert: stamp GOLD 90EC-76D6-13E5-B9C5
+// uses-cert: stamp GOLD 1AFB-6D6C-6131-754E
 platform::PlatformResult<ChargerStatus> Bq25896::status()
 {
     const auto state = readRegister(kRegStatus);
     if (!state.has_value()) {
         return std::unexpected(state.error());
     }
-    const auto faults = readRegister(kRegFault);
+    const auto faults = readFaults();
     if (!faults.has_value()) {
         return std::unexpected(faults.error());
     }
     return decodeStatus(*state, *faults);
 }
 
-// uses-cert: stamp GOLD 0B63-3CEE-2EE3-6492
+// uses-cert: stamp GOLD 995E-8C6F-7295-EF3D
+platform::PlatformResult<FaultReading> Bq25896::readFaults()
+{
+    const auto latched = readRegister(kRegFault);
+    if (!latched.has_value()) {
+        return std::unexpected(latched.error());
+    }
+    const auto current = readRegister(kRegFault);
+    if (!current.has_value()) {
+        return std::unexpected(current.error());
+    }
+    return FaultReading{*latched, *current};
+}
+
+// uses-cert: stamp GOLD 0867-A1F5-4DA9-C435
 platform::PlatformStatus Bq25896::applySafeSettings(const ChargeLimit& limit)
 {
     const FieldWrite current{kRegChargeCurrent, kIchgMask, limit.ichgCode()};
@@ -62,7 +76,7 @@ platform::PlatformStatus Bq25896::applySafeSettings(const ChargeLimit& limit)
     return status;
 }
 
-// uses-cert: stamp GOLD 4A49-A8D4-3706-332D
+// uses-cert: stamp GOLD 3ACB-4629-42FA-EA01
 platform::PlatformStatus Bq25896::updateField(const FieldWrite& field)
 {
     const auto old = readRegister(field.reg);
@@ -78,7 +92,7 @@ platform::PlatformStatus Bq25896::updateField(const FieldWrite& field)
     return verifyField(field);
 }
 
-// uses-cert: stamp GOLD 7F38-AFBF-5DBD-513C
+// uses-cert: stamp GOLD 81AF-9D48-B81C-7DBF
 platform::PlatformStatus Bq25896::verifyField(const FieldWrite& field)
 {
     const auto actual = readRegister(field.reg);
@@ -91,7 +105,7 @@ platform::PlatformStatus Bq25896::verifyField(const FieldWrite& field)
     return {};
 }
 
-// uses-cert: stamp GOLD 7E68-6B73-FAF4-F49A
+// uses-cert: stamp GOLD 7AA9-E025-97A3-11AD
 platform::PlatformResult<std::uint8_t> Bq25896::readRegister(std::uint8_t reg)
 {
     const std::array<std::uint8_t, 1> request{reg};
@@ -107,7 +121,7 @@ platform::PlatformResult<std::uint8_t> Bq25896::readRegister(std::uint8_t reg)
     return reply.front();
 }
 
-// uses-cert: stamp GOLD 93D5-5570-44F4-8491
+// uses-cert: stamp GOLD 9E50-A60E-E2C6-0D83
 platform::PlatformStatus Bq25896::writeRegister(
     std::uint8_t reg, std::uint8_t value)
 {
@@ -115,7 +129,7 @@ platform::PlatformStatus Bq25896::writeRegister(
     return bus_.write(platform::kAddrBq25896, data, kTiming);
 }
 
-// uses-cert: stamp GOLD FBB2-B4E9-7431-3E8C
+// uses-cert: stamp GOLD 26F1-7337-24F8-7FE5
 platform::PlatformResult<StartupReport> Bq25896::readStartupReport()
 {
     const auto faults = readRegister(kRegFault);
