@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2CA4-450C-5275-7983
+// uses-cert: stamp-file GOLD FC2D-C358-C9F3-3444
 /// @file
 /// Byte layout of the stored playback state.
 
@@ -53,10 +53,13 @@ std::vector<std::uint8_t> PlaybackCodec::encode(const PlaybackState& state)
     return bytes;
 }
 
-// uses-cert: stamp GOLD 366D-21F4-2B31-E2DE
+// uses-cert: stamp GOLD 6A0F-5371-D634-9402
 std::expected<PlaybackState, PlaybackError> PlaybackCodec::decode(
     std::span<const std::uint8_t> bytes)
 {
+    if (bytes.size() != kPlaybackStoredBytes) {
+        return std::unexpected(PlaybackError::Corrupt);
+    }
     return PlaybackState::create(
         stationAt(bytes),
         static_cast<std::int8_t>(bytes[kPlaybackVolumeOffset]),

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FEE2-DC1B-9B0F-E67E
+// uses-cert: stamp-file GOLD 732E-4EBC-948F-744F
 /// @file
 /// Tests of the stored form of the playback state.
 
@@ -42,6 +42,19 @@ TEST(PlaybackCodec, RoundTripKeepsTheState)
         svc::PlaybackCodec::encode(svc::PlaybackState::defaults()));
     ASSERT_TRUE(plain.has_value());
     EXPECT_TRUE(*plain == svc::PlaybackState::defaults());
+}
+
+// uses-cert: stamp GOLD 92F6-397D-32F0-913B
+TEST(PlaybackCodec, TruncatedBytesAreCorrupt)
+{
+    std::vector<std::uint8_t> bytes =
+        svc::PlaybackCodec::encode(sampleState());
+    bytes.pop_back();
+    for (const auto& input : {bytes, std::vector<std::uint8_t>{}}) {
+        const auto decoded = svc::PlaybackCodec::decode(input);
+        ASSERT_FALSE(decoded.has_value());
+        EXPECT_EQ(decoded.error(), svc::PlaybackError::Corrupt);
+    }
 }
 
 }  // namespace
