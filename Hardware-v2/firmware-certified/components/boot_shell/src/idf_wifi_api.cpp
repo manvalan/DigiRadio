@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3393-31C5-AF7D-C14C
+// uses-cert: stamp-file GOLD 3AA1-2AB8-88D7-CBAA
 /// @file
 /// ESP-IDF forwarders of the Wi-Fi station seam. Each method is a short run
 /// of ESP-IDF calls; no event handler is registered.
@@ -17,6 +17,7 @@
 #include "boot_shell/esp_result.hpp"
 #include "boot_shell/esp_values.hpp"
 #include "boot_shell/esp_wifi_api.hpp"
+#include "boot_shell/idf_station_pin.hpp"
 #include "esp_event.h"
 #include "esp_netif.h"
 #include "esp_netif_ip_addr.h"
@@ -73,6 +74,7 @@ EspResult<void> startRadio()
 
 /// Sets how the station looks for a node in a mesh network: every channel,
 /// the strongest node, a floor for the signal, and 802.11k, 802.11v and MBO.
+/// The last three act only when the sdkconfig enables them in the driver.
 // uses-cert: stamp GOLD 3D05-C2C7-D0B2-C165
 void applyJoinSettings(wifi_sta_config_t& sta)
 {
@@ -115,9 +117,12 @@ EspResult<void> IdfWifiApi::configure(std::string_view ssid,
     return statusOf(esp_wifi_set_config(WIFI_IF_STA, &config));
 }
 
-// uses-cert: stamp GOLD 33E8-FF34-AE02-9ED2
+// uses-cert: stamp GOLD 94A7-A107-F035-7459
 EspResult<void> IdfWifiApi::join()
 {
+    if (const auto freed = clearPinnedNode(); !freed) {
+        return std::unexpected(freed.error());
+    }
     return statusOf(esp_wifi_connect());
 }
 

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C705-0E82-571A-8983
+// uses-cert: stamp-file GOLD 9774-F56F-7840-6694
 /// @file
 /// Fakes of the station and of the update state for the roaming tests.
 #pragma once
@@ -13,16 +13,18 @@
 namespace roam_test {
 
 /// What the fake station was asked, kept outside the fake.
-// uses-cert: stamp GOLD 55B2-B10C-F0FD-B555
+// uses-cert: stamp GOLD C836-D5FF-8DD1-105B
 struct StationLog {
     /// Scans requested.
     int scans{0};
     /// Nodes asked to move to.
     std::vector<boot::Bssid> moves{};
+    /// Times the pinned node was released.
+    int releases{0};
 };
 
 /// A station with a fixed link and a fixed scan result.
-// uses-cert: stamp GOLD E61E-D58A-4DDE-723A
+// uses-cert: stamp GOLD 52E6-60E3-FD66-F4BE
 class FakeStation final : public boot::IWifiRoaming {
 public:
     /// Records its calls in the log.
@@ -76,6 +78,14 @@ public:
             return std::unexpected(*moveError_);
         }
         log_.moves.push_back(bssid);
+        return {};
+    }
+
+    /// Counts the release of the pinned node.
+    // uses-cert: stamp GOLD 0EA4-E74D-F1A1-7198
+    [[nodiscard]] std::expected<void, boot::BootError> releaseNode() override
+    {
+        ++log_.releases;
         return {};
     }
 

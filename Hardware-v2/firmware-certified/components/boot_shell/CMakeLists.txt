@@ -23,6 +23,7 @@ idf_component_register(
         "src/wifi_station.cpp"
         "src/esp_wifi_roaming.cpp"
         "src/idf_roaming_api.cpp"
+        "src/idf_station_pin.cpp"
         "src/endpoint_route.cpp"
         "src/upload_route.cpp"
         "src/exchange_body_reader.cpp"

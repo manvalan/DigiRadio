@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8BC3-058E-953E-EE58
+// uses-cert: stamp-file GOLD FCB9-5D28-AD26-AF1D
 /// @file
 /// Interfaces the roaming needs from the Wi-Fi station and from the update.
 #pragma once
@@ -13,7 +13,7 @@
 namespace boot {
 
 /// The Wi-Fi station seen by the roaming: link, scan and move.
-// uses-cert: stamp GOLD E807-179F-1A9E-3E9D
+// uses-cert: stamp GOLD 1AB1-7EA3-C164-2301
 class IWifiRoaming {
 public:
     /// Lets the concrete station release its resources.
@@ -29,6 +29,10 @@ public:
     /// Reconnects to the given node of the same network.
     [[nodiscard]] virtual std::expected<void, BootError> connectTo(
         const Bssid& bssid) = 0;
+
+    /// Frees the station from the node it was pinned to, so that a later
+    /// join may pick any node of the network.
+    [[nodiscard]] virtual std::expected<void, BootError> releaseNode() = 0;
 };
 
 /// Tells whether a firmware update is being received.

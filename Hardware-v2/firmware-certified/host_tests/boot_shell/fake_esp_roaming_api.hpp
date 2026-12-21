@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 91C7-D8E4-B6E2-615E
+// uses-cert: stamp-file GOLD DFDE-F682-490F-8D4F
 /// @file
 /// Fake roaming seam of the boot-shell tests, driven by a state the test owns.
 #pragma once
@@ -13,7 +13,7 @@
 namespace boot_shell_test {
 
 /// Everything the tests set and read on the fake roaming seam.
-// uses-cert: stamp GOLD CDCA-8474-7BD1-050D
+// uses-cert: stamp GOLD 06CD-7084-61B2-2560
 struct RoamingState {
     /// The link the seam reports.
     std::optional<boot::LinkInfo> link;
@@ -25,10 +25,14 @@ struct RoamingState {
     boot_shell::EspCode joinCode = boot_shell::kEspOk;
     /// Nodes asked to move to.
     std::vector<boot::Bssid> joined;
+    /// Code returned by the release of the pin.
+    boot_shell::EspCode releaseCode = boot_shell::kEspOk;
+    /// Times the pin was released.
+    int releases = 0;
 };
 
 /// Roaming seam backed by a RoamingState.
-// uses-cert: stamp GOLD 562A-7CC7-2E54-168F
+// uses-cert: stamp GOLD 68F5-F7EE-3532-2F31
 class FakeEspRoamingApi final : public boot_shell::IEspRoamingApi {
 public:
     /// The state the test sets and reads.
@@ -56,6 +60,14 @@ public:
     {
         state.joined.push_back(bssid);
         return boot_shell::statusOf(state.joinCode);
+    }
+
+    /// Counts the release, or returns the state's release code.
+    // uses-cert: stamp GOLD D213-F5DF-A947-93CE
+    [[nodiscard]] boot_shell::EspResult<void> releaseNode() override
+    {
+        ++state.releases;
+        return boot_shell::statusOf(state.releaseCode);
     }
 };
 

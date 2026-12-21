@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CEB6-CC8C-DE3A-62AB
+// uses-cert: stamp-file GOLD 039D-246D-A14A-F36E
 /// @file
 /// Host tests of the roaming interface over the ESP-IDF seam.
 
@@ -89,4 +89,26 @@ TEST(EspWifiRoaming, ARefusedMoveIsRoamFailed)
     const auto moved = roaming.connectTo(roam_test::kFirst);
     ASSERT_FALSE(moved.has_value());
     EXPECT_EQ(moved.error(), boot::BootError::RoamFailed);
+}
+
+/// The release of the pin reaches the seam.
+// uses-cert: stamp GOLD 89E0-55BD-FFD3-1F1E
+TEST(EspWifiRoaming, TheReleaseReachesTheSeam)
+{
+    boot_shell_test::FakeEspRoamingApi api;
+    boot_shell::EspWifiRoaming roaming(api);
+    ASSERT_TRUE(roaming.releaseNode().has_value());
+    EXPECT_EQ(api.state.releases, 1);
+}
+
+/// A release that fails is RoamFailed.
+// uses-cert: stamp GOLD C361-089E-64E1-6B50
+TEST(EspWifiRoaming, AFailedReleaseIsRoamFailed)
+{
+    boot_shell_test::FakeEspRoamingApi api;
+    api.state.releaseCode = boot_shell::kEspFail;
+    boot_shell::EspWifiRoaming roaming(api);
+    const auto freed = roaming.releaseNode();
+    ASSERT_FALSE(freed.has_value());
+    EXPECT_EQ(freed.error(), boot::BootError::RoamFailed);
 }

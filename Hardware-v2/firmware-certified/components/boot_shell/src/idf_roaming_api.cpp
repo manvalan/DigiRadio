@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 093E-8B55-F2F3-9430
+// uses-cert: stamp-file GOLD 5541-4C7B-7F4B-5DC7
 /// @file
 /// ESP-IDF forwarders of the roaming seam. Each function is a short run of
 /// ESP-IDF calls; no event handler is registered.
@@ -16,6 +16,7 @@
 #include "boot_shell/esp_constants.hpp"
 #include "boot_shell/esp_result.hpp"
 #include "boot_shell/esp_values.hpp"
+#include "boot_shell/idf_station_pin.hpp"
 #include "esp_wifi.h"
 
 namespace boot_shell {
@@ -60,7 +61,7 @@ EspResult<std::vector<boot::ApCandidate>> collectScan()
 }  // namespace
 
 // The node the station is joined to, from the record of the join.
-// uses-cert: stamp GOLD 9444-6F73-FDEC-15DB
+// uses-cert: stamp GOLD F4F5-879E-1AF0-F979
 std::optional<boot::LinkInfo> IdfRoamingApi::linkInfo() const
 {
     wifi_ap_record_t record{};
@@ -72,7 +73,7 @@ std::optional<boot::LinkInfo> IdfRoamingApi::linkInfo() const
 }
 
 // A blocking scan of every channel for the name of the joined network.
-// uses-cert: stamp GOLD F3F8-F8AE-C4A9-ACA1
+// uses-cert: stamp GOLD 7851-C3ED-317D-5E64
 EspResult<std::vector<boot::ApCandidate>> IdfRoamingApi::scanJoinedNetwork()
 {
     wifi_ap_record_t joined{};
@@ -89,9 +90,11 @@ EspResult<std::vector<boot::ApCandidate>> IdfRoamingApi::scanJoinedNetwork()
     return collectScan();
 }
 
-// Pins the station to the node and joins again. The driver drops the pin at
-// the next connection or disconnection, because BTM and MBO are enabled.
-// uses-cert: stamp GOLD 02D5-D8CC-34A4-D9CC
+// Pins the station to the node and joins again. The pin stays until it is
+// released: by the service when the move fails, by the join of the station
+// when the link is lost. The driver does not drop it by itself in this build
+// (802.11k/v and MBO are off in the sdkconfig).
+// uses-cert: stamp GOLD 3FEC-065E-D7E5-27AE
 EspResult<void> IdfRoamingApi::joinNode(const boot::Bssid& bssid)
 {
     wifi_config_t config{};
@@ -107,6 +110,13 @@ EspResult<void> IdfRoamingApi::joinNode(const boot::Bssid& bssid)
     }
     static_cast<void>(esp_wifi_disconnect());
     return statusOf(esp_wifi_connect());
+}
+
+// Gives the station back its freedom to join any node.
+// uses-cert: stamp GOLD 459C-7AA7-DD8B-7B69
+EspResult<void> IdfRoamingApi::releaseNode()
+{
+    return clearPinnedNode();
 }
 
 }  // namespace boot_shell
