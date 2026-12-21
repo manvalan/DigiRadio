@@ -73,7 +73,11 @@ target_link_libraries(recovery_button_timeline_tests PRIVATE boot_core
 add_test(NAME recovery_button_timeline_tests
   COMMAND recovery_button_timeline_tests)
 
-add_library(ble_maint ../components/ble_maint/src/maintenance_password.cpp)
+add_library(ble_maint
+  ../components/ble_maint/src/maintenance_password.cpp
+  ../components/ble_maint/src/crc32.cpp
+  ../components/ble_maint/src/srp_verifier_record.cpp
+  ../components/ble_maint/src/password_set_policy.cpp)
 target_include_directories(ble_maint PUBLIC ../components/ble_maint/include)
 
 add_executable(maintenance_password_tests
@@ -81,6 +85,20 @@ add_executable(maintenance_password_tests
 target_link_libraries(maintenance_password_tests PRIVATE ble_maint
   GTest::gtest_main)
 add_test(NAME maintenance_password_tests COMMAND maintenance_password_tests)
+
+add_executable(crc32_tests ble_maint/crc32_tests.cpp)
+target_link_libraries(crc32_tests PRIVATE ble_maint GTest::gtest_main)
+add_test(NAME crc32_tests COMMAND crc32_tests)
+
+add_executable(srp_verifier_record_tests ble_maint/srp_verifier_record_tests.cpp)
+target_link_libraries(srp_verifier_record_tests PRIVATE ble_maint
+  GTest::gtest_main)
+add_test(NAME srp_verifier_record_tests COMMAND srp_verifier_record_tests)
+
+add_executable(password_set_policy_tests ble_maint/password_set_policy_tests.cpp)
+target_link_libraries(password_set_policy_tests PRIVATE ble_maint
+  GTest::gtest_main)
+add_test(NAME password_set_policy_tests COMMAND password_set_policy_tests)
 
 add_library(commands INTERFACE)
 target_include_directories(commands INTERFACE ../components/commands/include)
