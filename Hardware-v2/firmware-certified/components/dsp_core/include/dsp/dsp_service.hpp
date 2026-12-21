@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 612B-05F0-27D4-8C66
+// uses-cert: stamp-file GOLD 9E18-C422-6CBF-80C1
 /// @file
 /// The composition step of the ADAU1452: brings the chip up once when the
 /// analog supply is on. It never switches that supply, never writes an
@@ -15,9 +15,9 @@
 #include "dsp/adau_registers.hpp"
 #include "dsp/analog_power.hpp"
 #include "dsp/board_options.hpp"
+#include "dsp/core_probe.hpp"
 #include "dsp/dsp_error.hpp"
 #include "dsp/dsp_pins.hpp"
-#include "dsp/dsp_run_state.hpp"
 #include "dsp/program_image.hpp"
 #include "dsp/program_loader.hpp"
 #include "dsp/run_state.hpp"
@@ -58,13 +58,13 @@ struct DspServicePorts {
 /// One attempt for each time the analog supply comes on. step() and
 /// running() use the SPI bus, so they belong to the task that owns it;
 /// state(), lastError() and heartbeat() may be asked from any task.
-// uses-cert: stamp GOLD 71A2-014F-E684-0825
+// uses-cert: stamp GOLD 8AAB-A76E-00AA-9A46
 class DspService final : public IDspRunState {
 public:
     /// Starts in AnalogOff and touches nothing.
-    // uses-cert: stamp GOLD BAF8-B0EB-ABB2-EB86
+    // uses-cert: stamp GOLD D595-E416-D29D-4F76
     explicit DspService(DspServicePorts ports) noexcept
-        : ports_(ports), runState_(ports.registers) {}
+        : ports_(ports), probe_(ports.registers) {}
 
     /// One cooperative tick. The first tick that sees the supply on runs the
     /// whole bring-up, blocking until it ends in Running or Failed. A tick
@@ -101,7 +101,7 @@ private:
     void conclude(const std::expected<void, DspError>& outcome);
 
     DspServicePorts ports_;
-    DspRunState runState_;
+    CoreProbe probe_;
     std::atomic<DspState> state_{DspState::AnalogOff};
     std::atomic<std::optional<DspError>> lastError_{};
     std::atomic<std::uint32_t> heartbeat_{0};

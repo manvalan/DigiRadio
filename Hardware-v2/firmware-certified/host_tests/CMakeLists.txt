@@ -575,7 +575,7 @@ add_library(dsp_core
   ../components/dsp_core/src/audio_settings.cpp
   ../components/dsp_core/src/audio_snapshot.cpp
   ../components/dsp_core/src/cell_read.cpp
-  ../components/dsp_core/src/dsp_run_state.cpp
+  ../components/dsp_core/src/core_probe.cpp
   ../components/dsp_core/src/dsp_service.cpp
   ../components/dsp_core/src/dsp_task_tick.cpp
   ../components/dsp_core/src/fixed_point.cpp

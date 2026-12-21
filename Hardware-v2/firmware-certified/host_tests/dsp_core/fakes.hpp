@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9090-39F4-059D-915B
+// uses-cert: stamp-file GOLD 4134-6D52-4CE0-D989
 /// @file
 /// In-memory fakes of the ADAU1452 ports. Pins, delay and bus write into one
 /// shared log, so a test can check the order across all of them.
@@ -19,10 +19,10 @@
 #include "dsp/adau_bus.hpp"
 #include "dsp/analog_power.hpp"
 #include "dsp/board_options.hpp"
+#include "dsp/core_probe_port.hpp"
 #include "dsp/dsp_constants.hpp"
 #include "dsp/dsp_delay.hpp"
 #include "dsp/dsp_pins.hpp"
-#include "dsp/run_state.hpp"
 
 namespace dsp::fakes {
 
@@ -260,16 +260,23 @@ private:
 };
 
 /// Core that is running until a test stops it.
-// uses-cert: stamp GOLD 09BE-DD4A-2B48-7CD6
-class FakeRunState : public IDspRunState {
+// uses-cert: stamp GOLD 1A8A-DD55-D6C7-BB14
+class FakeCoreProbe : public ICoreProbe {
 public:
     /// Models a stopped core.
-    // uses-cert: stamp GOLD AA07-9E41-207A-37A2
+    // uses-cert: stamp GOLD 2957-18DC-19DA-43A3
     void stop() noexcept { running_ = false; }
 
-    /// Run state of the core.
-    // uses-cert: stamp GOLD 9F2F-CD59-AF34-CB30
-    [[nodiscard]] bool running() const override { return running_; }
+    /// The running word, or CoreNotRunning once stopped.
+    [[nodiscard]] std::expected<CoreStatusWord, DspError>
+    // uses-cert: stamp GOLD EF2E-00D2-5B00-743C
+    check() const override
+    {
+        if (!running_) {
+            return std::unexpected(DspError::CoreNotRunning);
+        }
+        return CoreStatusWord{};
+    }
 
 private:
     bool running_ = true;

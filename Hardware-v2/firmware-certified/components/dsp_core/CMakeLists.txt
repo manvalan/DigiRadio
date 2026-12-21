@@ -6,7 +6,7 @@ idf_component_register(SRCS
     "src/audio_settings.cpp"
     "src/audio_snapshot.cpp"
     "src/cell_read.cpp"
-    "src/dsp_run_state.cpp"
+    "src/core_probe.cpp"
     "src/dsp_service.cpp"
     "src/dsp_task_tick.cpp"
     "src/fixed_point.cpp"

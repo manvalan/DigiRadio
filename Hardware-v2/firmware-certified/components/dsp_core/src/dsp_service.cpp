@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C689-9D27-9813-C357
+// uses-cert: stamp-file GOLD 77F9-0D1E-AE2A-C34F
 /// @file
 /// The composition step of the ADAU1452.
 
@@ -17,7 +17,7 @@ std::string_view stateToken(DspState state) noexcept
     return kStateTokens[static_cast<std::size_t>(state)];
 }
 
-// uses-cert: stamp GOLD 8762-6A2E-91BC-28AE
+// uses-cert: stamp GOLD 1E95-9E95-9D4D-6EF6
 void DspService::step()
 {
     ++heartbeat_;
@@ -33,7 +33,7 @@ void DspService::step()
 /// Nothing may drive 3.3 V into the unpowered chip: the pins float. The SPI
 /// lines are the shared bus and the analog gate of the board (chapter 2), so
 /// they are left alone here.
-// uses-cert: stamp GOLD 53AC-2433-69E4-0CB0
+// uses-cert: stamp GOLD 3071-752D-443C-1F47
 void DspService::goOff()
 {
     state_ = DspState::AnalogOff;
@@ -42,15 +42,15 @@ void DspService::goOff()
     }
 }
 
-// uses-cert: stamp GOLD EC1A-0574-F38E-454B
+// uses-cert: stamp GOLD FB1E-AE28-51C1-0288
 bool DspService::running() const
 {
     return state() == DspState::Running && ports_.power.analogOn()
-        && runState_.running();
+        && probe_.check().has_value();
 }
 
 /// Checks the image, puts the chip in SPI mode and downloads the program.
-// uses-cert: stamp GOLD 8112-97AD-1734-50A5
+// uses-cert: stamp GOLD E730-1B12-A9B0-DF44
 void DspService::bringUp()
 {
     // From here on the pins may be driven again.
@@ -65,7 +65,7 @@ void DspService::bringUp()
 }
 
 /// Loads the program as this board needs it and checks the serial port.
-// uses-cert: stamp GOLD 03E4-90D1-C1D7-7E6E
+// uses-cert: stamp GOLD BE61-C779-AB3B-D444
 std::expected<void, DspError> DspService::download(Esp32I2s option)
 {
     state_ = DspState::Loading;
@@ -76,7 +76,7 @@ std::expected<void, DspError> DspService::download(Esp32I2s option)
 }
 
 /// Publishes the result of an attempt; the cause goes out before Failed.
-// uses-cert: stamp GOLD 0C54-DF61-61FE-159D
+// uses-cert: stamp GOLD 827B-CBBE-7CFD-CBE7
 void DspService::conclude(const std::expected<void, DspError>& outcome)
 {
     if (outcome) {
