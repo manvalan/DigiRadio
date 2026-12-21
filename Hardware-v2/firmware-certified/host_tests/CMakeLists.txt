@@ -742,7 +742,7 @@ add_library(svc_playback
   ../components/services/src/playback_codec.cpp
   ../components/services/src/playback_memory.cpp)
 target_include_directories(svc_playback PUBLIC ../components/services/include)
-target_link_libraries(svc_playback PUBLIC ble_maint)
+target_link_libraries(svc_playback PUBLIC svc_stations ble_maint)
 
 add_executable(playback_state_tests services/playback_state_tests.cpp)
 target_link_libraries(playback_state_tests PRIVATE svc_playback

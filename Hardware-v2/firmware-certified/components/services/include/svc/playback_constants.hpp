@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 90D9-0F4C-278E-CCBB
+// uses-cert: stamp-file GOLD D8D7-501D-B937-A308
 /// @file
 /// Values of the playback memory: stored format, write delay and volume
 /// limits.
@@ -7,20 +7,25 @@
 #include <cstddef>
 #include <cstdint>
 
+#include "svc/tune_target_constants.hpp"
+
 namespace svc {
 
-/// Version written as the first byte of the stored playback state.
-constexpr std::uint8_t kPlaybackFormatVersion = 1;
+/// Version written as the first byte of the stored playback state. Version 1
+/// kept the position of the station in the list and is not read.
+constexpr std::uint8_t kPlaybackFormatVersion = 2;
 
-/// Offsets of the fields of the stored state, one byte each.
+/// Offsets of the fields of the stored state. The last station is a stored
+/// tuning target; volume and source are one byte each.
 constexpr std::size_t kPlaybackVersionOffset = 0;
 constexpr std::size_t kPlaybackHasStationOffset = 1;
-constexpr std::size_t kPlaybackStationOffset = 2;
-constexpr std::size_t kPlaybackVolumeOffset = 3;
-constexpr std::size_t kPlaybackSourceOffset = 4;
+constexpr std::size_t kPlaybackTargetOffset = 2;
+constexpr std::size_t kPlaybackVolumeOffset =
+    kPlaybackTargetOffset + kTuneTargetBytes;
+constexpr std::size_t kPlaybackSourceOffset = kPlaybackVolumeOffset + 1;
 
 /// Offset of the CRC-32 (little endian) of all the bytes before it.
-constexpr std::size_t kPlaybackChecksumOffset = 5;
+constexpr std::size_t kPlaybackChecksumOffset = kPlaybackSourceOffset + 1;
 
 /// Bytes of the CRC-32 field.
 constexpr std::size_t kPlaybackChecksumBytes = 4;
@@ -30,7 +35,7 @@ constexpr std::size_t kPlaybackStoredBytes =
     kPlaybackChecksumOffset + kPlaybackChecksumBytes;
 
 /// Bits of one byte.
-constexpr std::size_t kPlaybackByteBits = 8;
+constexpr std::size_t kPlaybackByteBits = kByteBits;
 
 /// Quiet time after the last change before the state is written, in ms;
 /// it spares the flash.
