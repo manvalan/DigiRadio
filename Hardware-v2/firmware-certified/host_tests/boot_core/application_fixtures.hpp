@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9E6F-4D70-AFB4-4202
+// uses-cert: stamp-file GOLD E140-F3F5-679C-A154
 /// @file
 /// Fakes of one whole board and the fixture that wires the application over
 /// them, shared by the host tests of the start order.
@@ -41,7 +41,7 @@ inline boot::HealthReport healthAt(std::uint32_t uptimeMs)
 
 /// Fakes of the recovery window: the button, the wait, the slots and the
 /// boot control.
-// uses-cert: stamp GOLD F925-638F-9291-790B
+// uses-cert: stamp GOLD 331B-1B6D-9E87-A32D
 class RecoveryFakes {
 public:
     /// Binds the fakes to the log, with a button that reads the given level.
@@ -52,16 +52,18 @@ public:
     }
 
     /// Collaborators of the recovery window, as the application takes them.
-    // uses-cert: stamp GOLD 09A0-8377-95D0-E757
+    // uses-cert: stamp GOLD 9D12-0C77-CB9D-AE55
     [[nodiscard]] boot::RecoveryServices services()
     {
-        return boot::RecoveryServices{button, delay, slots, control};
+        return boot::RecoveryServices{button, delay, slots, control,
+                                      safeReturn};
     }
 
     fakes::FakeButton button;
     fakes::FakeDelay delay;
     fakes::FakeSlotTable slots;
     fakes::FakeBootControl control;
+    boot::SafeReturnStatusCell safeReturn;
 };
 
 /// Fakes of the network start: the credentials, the station and the server.

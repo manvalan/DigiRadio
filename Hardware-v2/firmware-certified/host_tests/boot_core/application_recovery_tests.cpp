@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C103-386B-1D1E-861E
+// uses-cert: stamp-file GOLD 4BC8-887D-3770-1C1C
 /// @file
 /// Host tests of the start order around the recovery: how long the button is
 /// followed after the window.
@@ -81,7 +81,7 @@ private:
 };
 
 /// A board whose BOOT button plays one press over the recovery window.
-// uses-cert: stamp GOLD A04D-C35A-9E2F-1293
+// uses-cert: stamp GOLD E019-EC5C-D0CC-904C
 class TimedPressTest : public ApplicationTest {
 protected:
     /// Runs the start order with the button following the press.
@@ -98,12 +98,12 @@ protected:
     }
 
 private:
-    // uses-cert: stamp GOLD 13EA-4C85-3FA7-4D4C
+    // uses-cert: stamp GOLD CBBF-FA20-2ABB-E1A4
     [[nodiscard]] boot::RecoveryServices recoveryWith(boot::IButton& button)
     {
         boot::RecoveryServices recovery = recovery_.services();
         return boot::RecoveryServices{button, recovery.delay, recovery.slots,
-                                      recovery.control};
+                                      recovery.control, recovery.safeReturn};
     }
 };
 
@@ -169,4 +169,94 @@ TEST(RecoverySamplingLimit, IsTheWindowPlusTheHold)
 {
     EXPECT_EQ(boot::kRecoverySamplingLimitMs,
               boot_test::kExpectedSamplingLimitMs);
+}
+
+/// Which step of the return to the safe image fails.
+// uses-cert: stamp GOLD AF57-7D24-998C-4DCB
+class FailedSafeReturnTest : public TimedPressTest {
+protected:
+    /// Makes the safe slot unreadable.
+    // uses-cert: stamp GOLD 9B20-78E0-86AA-6858
+    void failDescribe() { recovery_.slots.failRead(kSecondSlot); }
+
+    /// Makes the activation of the safe slot fail.
+    // uses-cert: stamp GOLD EFAE-AEDE-AD76-DDFF
+    void failSelect() { recovery_.control.failSelect(); }
+
+    /// Makes this boot the one at which the guard asks for the safe image.
+    // uses-cert: stamp GOLD C772-8385-B9F1-37B3
+    void makeGuardAskSafe()
+    {
+        history_.setLastReset(boot::ResetKind::Panic);
+        history_.setAbnormalCount(boot::kMaxAbnormalResets - 1);
+    }
+
+    /// The boot went on: stack, station and server started, and the failure
+    /// is published.
+    // uses-cert: stamp GOLD E52A-16E5-D814-E9C0
+    void expectBootContinued(
+        const std::expected<boot::StartOutcome, boot::BootError>& outcome)
+    {
+        ASSERT_TRUE(outcome.has_value());
+        EXPECT_EQ(*outcome, boot::StartOutcome::Continued);
+        EXPECT_EQ(log_.countOf("stack.start"), 1U);
+        EXPECT_EQ(log_.countOf("wifi.connect"), 1U);
+        EXPECT_EQ(log_.countOf("http.start"), 1U);
+        EXPECT_EQ(log_.countOf("control.restart"), 0U);
+        EXPECT_EQ(recovery_.safeReturn.get(), boot::SafeReturnStatus::Failed);
+    }
+};
+
+/// The button asks for safe and the slot cannot be read.
+// uses-cert: stamp GOLD 7F0C-1D2F-99CA-1F34
+TEST_F(FailedSafeReturnTest, ButtonWithUnreadableSlotContinues)
+{
+    failDescribe();
+    expectBootContinued(startWith(heldFrom(0)));
+}
+
+/// The button asks for safe and the activation is refused.
+// uses-cert: stamp GOLD 454C-FDD1-4A82-FEBD
+TEST_F(FailedSafeReturnTest, ButtonWithRefusedActivationContinues)
+{
+    failSelect();
+    expectBootContinued(startWith(heldFrom(0)));
+}
+
+/// The guard asks for safe and the slot cannot be read.
+// uses-cert: stamp GOLD 3AA9-7CAF-7318-134A
+TEST_F(FailedSafeReturnTest, GuardWithUnreadableSlotContinues)
+{
+    makeGuardAskSafe();
+    failDescribe();
+    expectBootContinued(application().startOrder());
+}
+
+/// The guard asks for safe and the activation is refused.
+// uses-cert: stamp GOLD E0C7-74EC-75C5-85E1
+TEST_F(FailedSafeReturnTest, GuardWithRefusedActivationContinues)
+{
+    makeGuardAskSafe();
+    failSelect();
+    expectBootContinued(application().startOrder());
+}
+
+/// With no server and no safe image the start still ends with the error.
+// uses-cert: stamp GOLD 6701-890A-1712-6357
+TEST_F(FailedSafeReturnTest, ServerAndSafeBothFailingIsAnError)
+{
+    failSelect();
+    network_.http.failStart();
+    const auto outcome = application().startOrder();
+    ASSERT_FALSE(outcome.has_value());
+    EXPECT_EQ(outcome.error(), boot::BootError::ActivationFailed);
+    EXPECT_EQ(recovery_.safeReturn.get(), boot::SafeReturnStatus::Failed);
+}
+
+/// A start that asks for nothing publishes no failure.
+// uses-cert: stamp GOLD 2807-BB35-31BE-AE4F
+TEST_F(FailedSafeReturnTest, OrdinaryStartPublishesNoFailure)
+{
+    static_cast<void>(application().startOrder());
+    EXPECT_EQ(recovery_.safeReturn.get(), boot::SafeReturnStatus::NotFailed);
 }

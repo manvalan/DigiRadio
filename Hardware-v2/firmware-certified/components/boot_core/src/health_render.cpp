@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 77D1-809A-7B1E-6413
+// uses-cert: stamp-file GOLD F951-73BC-BCC1-E30B
 /// @file
 /// Fields of the health card, in the order the endpoint sends them.
 
@@ -156,9 +156,18 @@ void addAbnormalCount(JsonObjectBuilder& json, const HealthReport& report)
     json.addNumber(kJsonAbnormalCountField, *report.abnormalCount);
 }
 
+/// Writes whether a return to the safe image failed in this boot.
+// uses-cert: stamp GOLD 21EC-C9DA-2D7F-AA9D
+void addSafeReturn(JsonObjectBuilder& json, const HealthReport& report)
+{
+    const bool failed = report.slot.safeReturn == SafeReturnStatus::Failed;
+    json.addLiteral(kJsonSafeReturnFailedField,
+                    failed ? kJsonTrue : kJsonFalse);
+}
+
 /// Writes what the boot guard knows: confirmation, history, safe image and
 /// the reset that started this boot.
-// uses-cert: stamp GOLD 76B0-A25E-BAC2-E615
+// uses-cert: stamp GOLD 85AC-2EBF-850C-F384
 void addRecovery(JsonObjectBuilder& json, const HealthReport& report)
 {
     json.addLiteral(kJsonConfirmedField,
@@ -168,6 +177,7 @@ void addRecovery(JsonObjectBuilder& json, const HealthReport& report)
     addHistoryError(json, report);
     json.addLiteral(kJsonSafeSlotField,
                     report.slot.safeAvailable ? kJsonTrue : kJsonFalse);
+    addSafeReturn(json, report);
     json.addText(kJsonResetReasonField, nameOf(kResetNames, report.reset));
     addAbnormalCount(json, report);
 }

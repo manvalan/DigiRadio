@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 24A9-C6BD-FCAC-8752
+// uses-cert: stamp-file GOLD 5086-FC31-5D3D-620F
 /// @file
 /// Construction of the test rigs: each one wires its members in order.
 
@@ -38,7 +38,7 @@ NetworkRig::NetworkRig(fakes::CallLog& log)
 }
 
 /// The application over the fakes, the guard and the real server control.
-// uses-cert: stamp GOLD 6031-3A42-11A4-23B5
+// uses-cert: stamp GOLD DEC8-DF81-4783-2DAF
 AppRig::AppRig(AppWiring wiring)
     : button(wiring.records.log, boot::ButtonLevel::Released),
       recoveryDelay(wiring.records.log),
@@ -46,7 +46,7 @@ AppRig::AppRig(AppWiring wiring)
       application(boot::Services{
           wiring.records.guard,
           boot::RecoveryServices{button, recoveryDelay, wiring.table,
-                                 wiring.server.control},
+                                 wiring.server.control, safeReturn},
           boot::NetworkServices{network.stack, network.credentials,
                                 network.wifi, network.listener,
                                 network.presence, network.stackStatus},

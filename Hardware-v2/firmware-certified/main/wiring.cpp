@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 40AE-9838-C284-B946
+// uses-cert: stamp-file GOLD D2EB-6427-FC1F-3800
 /// @file
 /// Construction of the boot path groups, in dependency order, and the start
 /// of the boot once every group exists.
@@ -35,25 +35,28 @@ boot_shell::LiveSources liveSources(const SupervisionParts& parts)
 
 /// Records of the health: guard, history, slots, image state and what the
 /// start published.
-// uses-cert: stamp GOLD B017-377A-7BA1-1F8B
+// uses-cert: stamp GOLD 4230-FF01-9386-0A40
 boot_shell::RecordSources recordSources(
     const SupervisionParts& parts, const boot::IBootStateQuery& image)
 {
     return boot_shell::RecordSources{
         parts.persistence.guard, parts.persistence.history,
-        parts.persistence.table, image, parts.maintenance.wifiPresence,
-        parts.maintenance.stackStatus};
+        parts.persistence.table, image,
+        parts.maintenance.start.wifiPresence,
+        parts.maintenance.start.stackStatus,
+        parts.maintenance.start.safeReturn};
 }
 
 /// Collaborators of the network start: the stack, the stored credentials,
 /// the station and the server.
-// uses-cert: stamp GOLD 4B48-9A33-3663-A3A5
+// uses-cert: stamp GOLD A10D-E5EB-A14D-4507
 boot::NetworkServices networkServices(const SupervisionParts& parts)
 {
     return boot::NetworkServices{
         parts.link.network, parts.maintenance.stores.credentials,
         parts.link.station, parts.web.server,
-        parts.maintenance.wifiPresence, parts.maintenance.stackStatus};
+        parts.maintenance.start.wifiPresence,
+        parts.maintenance.start.stackStatus};
 }
 
 /// Identity, size and period of the Wi-Fi sampling task.
@@ -144,7 +147,7 @@ Diagnostics::Diagnostics(StorageSeams& storage, Persistence& persistence,
 
 /// The health source is bound to the bridge of the web side, so that the
 /// health route answers from the same source the confirm policy reads.
-// uses-cert: stamp GOLD ED44-9A1A-08DD-4906
+// uses-cert: stamp GOLD 131B-DDCE-8F44-9BB4
 Supervision::Supervision(SupervisionParts parts)
     : image(parts.storage.ota),
       health(liveSources(parts),
@@ -153,7 +156,8 @@ Supervision::Supervision(SupervisionParts parts)
           parts.persistence.guard,
           boot::RecoveryServices{parts.persistence.button, parts.link.delay,
                                  parts.persistence.table,
-                                 parts.persistence.control},
+                                 parts.persistence.control,
+                                 parts.maintenance.start.safeReturn},
           networkServices(parts),
           health, parts.diagnostics.checks}),
       run(),
@@ -195,7 +199,7 @@ MaintenanceGuard::MaintenanceGuard(const boot::IResetHistory& resets)
 }
 
 /// The password route works over the stores, the crypto and the guard.
-// uses-cert: stamp GOLD D606-5CCD-59A8-3AF1
+// uses-cert: stamp GOLD 0FE4-AD0D-455D-0D47
 Maintenance::Maintenance(StorageSeams& storage, Persistence& persistence)
     : stores(storage, persistence.credentials),
       guarding(persistence.history),

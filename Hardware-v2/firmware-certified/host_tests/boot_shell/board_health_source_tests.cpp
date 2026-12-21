@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7F8C-FB78-C1C3-071F
+// uses-cert: stamp-file GOLD 71C4-9C24-D191-BF07
 /// @file
 /// Host tests of the board health source: every field of the report comes
 /// from its live or recorded source, and a read changes nothing.
@@ -42,18 +42,21 @@ using boot_shell_test::productionImage;
 }  // namespace
 
 /// The cells that other tasks write and the health card reads.
-// uses-cert: stamp GOLD 8C40-B335-E03B-8544
+// uses-cert: stamp GOLD 6C1F-7928-C9F6-3078
 struct StatusCells {
     /// Where the maintenance BLE is.
     boot::BleStatusCell ble;
     /// Whether the start found credentials.
     boot::CredentialPresenceCell presence;
+    /// Whether the network stack started.
     boot::NetworkStackStatusCell stack;
+    /// Whether a return to the safe image failed.
+    boot::SafeReturnStatusCell safeReturn;
 };
 
 /// Fixture: a board whose sources the tests drive. The slots are the real
 /// slot table over the fake flash, so the slot facts read the flash.
-// uses-cert: stamp GOLD E485-7646-44F3-E0DA
+// uses-cert: stamp GOLD 0B5A-3ECB-348B-D3B1
 class BoardHealthFixture : public boot_shell_test::OtaFixture {
 protected:
     /// Reads the health report of the board.
@@ -102,7 +105,7 @@ protected:
                                 cells_.ble},
         boot_shell::RecordSources{records_.guard, records_.history,
                                   table_, image_, cells_.presence,
-                                  cells_.stack}};
+                                  cells_.stack, cells_.safeReturn}};
 };
 
 
@@ -327,4 +330,13 @@ TEST_F(BoardHealthFixture, StackStatusComesFromTheCell)
 {
     cells_.stack.set(boot::NetworkStackStatus::Failed);
     EXPECT_EQ(report().radio.stack, boot::NetworkStackStatus::Failed);
+}
+
+/// A failed return to the safe image shows among the slot facts.
+// uses-cert: stamp GOLD 5E50-8446-F172-70E5
+TEST_F(BoardHealthFixture, FailedSafeReturnIsReported)
+{
+    EXPECT_EQ(report().slot.safeReturn, boot::SafeReturnStatus::NotFailed);
+    cells_.safeReturn.set(boot::SafeReturnStatus::Failed);
+    EXPECT_EQ(report().slot.safeReturn, boot::SafeReturnStatus::Failed);
 }

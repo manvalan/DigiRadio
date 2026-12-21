@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2B16-2516-335A-8F19
+// uses-cert: stamp-file GOLD AE3D-D086-E9EB-8C50
 /// @file
 /// Composition root of the boot path: the ESP-IDF seams, the boot classes and
 /// the order in which they are wired. Each group is built from the groups
@@ -216,6 +216,17 @@ struct MaintenanceCrypto {
     ble_maint::HashPasswordCheck check;
 };
 
+/// What the start publishes for the health card.
+// uses-cert: stamp GOLD 99C5-FB36-3B64-C401
+struct StartStatus {
+    /// Whether the start found Wi-Fi credentials.
+    boot::CredentialPresenceCell wifiPresence;
+    /// Whether the network stack started.
+    boot::NetworkStackStatusCell stackStatus;
+    /// Whether a return to the safe image failed.
+    boot::SafeReturnStatusCell safeReturn;
+};
+
 // uses-cert: stamp GOLD B4B2-198B-8BD6-2243
 struct MaintenanceGuard {
     /// Builds the guard and the clock and presence it reads.
@@ -229,7 +240,7 @@ struct MaintenanceGuard {
     ble_maint::PhysicalPresence presence;
 };
 
-// uses-cert: stamp GOLD 76ED-46BE-DA26-26AF
+// uses-cert: stamp GOLD 4BBA-6EC6-17F4-F6CB
 struct Maintenance {
     /// Builds the maintenance pieces over the storage and the persistence.
     Maintenance(StorageSeams& storage, Persistence& persistence);
@@ -244,10 +255,8 @@ struct Maintenance {
     ble_maint::BlePasswordEndpoint passwordEndpoint;
     /// Where the BLE is: written by its service, read by the health card.
     boot::BleStatusCell bleStatus;
-    /// Whether the start found Wi-Fi credentials: read by the health card.
-    boot::CredentialPresenceCell wifiPresence;
-    /// Whether the network stack started: read by the health card.
-    boot::NetworkStackStatusCell stackStatus;
+    /// What the start found and published: read by the health card.
+    StartStatus start;
 };
 
 /// HTTP side: the bridge the health route reads through, the three endpoints
@@ -303,7 +312,7 @@ struct SupervisionParts {
 
 /// Decisions of the boot: the health source, the application, the stop
 /// condition of the loops, the confirm task and the Wi-Fi sampling task.
-// uses-cert: stamp GOLD 5B9E-062B-2E17-D5EC
+// uses-cert: stamp GOLD A931-0D37-A591-01C9
 struct Supervision {
     /// Builds the decisions over the parts they are given.
     explicit Supervision(SupervisionParts parts);

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B132-DB26-D5CC-DDD2
+// uses-cert: stamp-file GOLD 2DF8-15C6-9176-DD12
 /// @file
 /// Start order of the boot path, in the order the boot must follow.
 
@@ -19,6 +19,26 @@ ConfirmSources confirmSourcesOf(const Services& services) noexcept
                           services.recovery.control, services.guard};
 }
 
+/// Finds the safe image and asks to boot it; Continued where there is none.
+// uses-cert: stamp GOLD 4E4B-5EFD-F2BF-B5C0
+std::expected<StartOutcome, BootError> requestSafeImage(
+    const RecoveryServices& recovery)
+{
+    const auto safe = findRestorableSafeSlot(recovery.slots);
+    if (!safe) {
+        return std::unexpected(safe.error());
+    }
+    if (!safe->has_value()) {
+        return StartOutcome::Continued;
+    }
+    const auto booted =
+        bootIntoSlot(recovery.control, safe->value());
+    if (!booted) {
+        return std::unexpected(booted.error());
+    }
+    return StartOutcome::SafeRequested;
+}
+
 }  // namespace
 
 // uses-cert: stamp GOLD C274-7EEC-15D1-092A
@@ -29,18 +49,16 @@ Application::Application(Services services) noexcept
 {
 }
 
-// uses-cert: stamp GOLD ECD8-CA4B-A269-FCA5
+// uses-cert: stamp GOLD BF29-D059-7CAD-3AE2
 std::expected<StartOutcome, BootError> Application::startOrder()
 {
     services_.guard.recordBoot();
     const bool buttonAsksSafe = runRecoveryWindow();
     const bool guardAsksSafe =
         services_.guard.action() == GuardAction::GoToSafe;
-    if (buttonAsksSafe || guardAsksSafe) {
-        const auto outcome = goToSafe();
-        if (!outcome || *outcome == StartOutcome::SafeRequested) {
-            return outcome;
-        }
+    if ((buttonAsksSafe || guardAsksSafe) &&
+        goToSafe() == StartOutcome::SafeRequested) {
+        return StartOutcome::SafeRequested;
     }
     return startNetworkOrSafe();
 }
@@ -67,22 +85,14 @@ bool Application::runRecoveryWindow()
     return timeline_.action() == ButtonAction::GoToSafe;
 }
 
-// uses-cert: stamp GOLD 4845-EEA9-EAB9-6846
+// uses-cert: stamp GOLD B57D-A161-4458-775A
 std::expected<StartOutcome, BootError> Application::goToSafe()
 {
-    const auto safe = findRestorableSafeSlot(services_.recovery.slots);
-    if (!safe) {
-        return std::unexpected(safe.error());
+    const auto requested = requestSafeImage(services_.recovery);
+    if (!requested) {
+        services_.recovery.safeReturn.set(SafeReturnStatus::Failed);
     }
-    if (!safe->has_value()) {
-        return StartOutcome::Continued;
-    }
-    const auto booted =
-        bootIntoSlot(services_.recovery.control, safe->value());
-    if (!booted) {
-        return std::unexpected(booted.error());
-    }
-    return StartOutcome::SafeRequested;
+    return requested;
 }
 
 /// A server that cannot start leaves the board unreachable, so the start asks

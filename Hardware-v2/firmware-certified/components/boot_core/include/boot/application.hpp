@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 89FF-B371-E9DA-A194
+// uses-cert: stamp-file GOLD 5530-F19F-E5E2-9CD7
 /// @file
 /// Start order of the boot path: wiring of the collaborators, no decisions
 /// of its own beyond the order in which they are asked.
@@ -20,6 +20,7 @@
 #include "boot/network_stack_status.hpp"
 #include "boot/no_credentials_policy.hpp"
 #include "boot/recovery_button_timeline.hpp"
+#include "boot/safe_return_status.hpp"
 #include "boot/self_test_source.hpp"
 #include "boot/slot_table.hpp"
 #include "boot/wifi.hpp"
@@ -32,7 +33,7 @@ namespace boot {
 enum class StartOutcome { Continued, SafeRequested };
 
 /// Collaborators of the recovery window and of the boot decision to safe.
-// uses-cert: stamp GOLD ACDF-C443-3496-AF7B
+// uses-cert: stamp GOLD B8E8-B883-5C9F-1DDD
 struct RecoveryServices {
     /// BOOT button sampled during the window.
     IButton& button;
@@ -42,6 +43,8 @@ struct RecoveryServices {
     ISlotTable& slots;
     /// Control that selects the slot and restarts the board.
     IBootControl& control;
+    /// Where a failed return to the safe image is published.
+    SafeReturnStatusCell& safeReturn;
 };
 
 /// Collaborators of the network start.
@@ -79,7 +82,7 @@ struct Services {
 /// Runs the start order: record the boot, sample the recovery button, apply
 /// the guard, start the stack, connect, serve. Confirmation runs later, through
 /// confirmTick().
-// uses-cert: stamp GOLD 22D7-5AD9-3690-0BD0
+// uses-cert: stamp GOLD 9872-0ED0-475C-7B5C
 class Application {
 public:
     /// Wires the application to its services.
