@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3B3B-4327-4AAC-F9CA
+// uses-cert: stamp-file GOLD 8596-EA97-470D-2589
 /// @file
 /// A2DP state of the BT1058.
 
@@ -9,46 +9,53 @@
 
 namespace bt1058 {
 
-// uses-cert: stamp GOLD BBA5-29E0-08AD-8750
+// uses-cert: stamp GOLD 3300-8A4B-E984-2C6D
 void A2dpTracker::onEvent(const BtEvent& event) noexcept
 {
-    switch (event.kind) {
-        case BtEventKind::A2dpStatus:
-            takeState(event.number);
-            break;
-        case BtEventKind::Ok:
-            answerRequest(AudioRequest::Accepted);
-            break;
-        case BtEventKind::Error:
-            answerRequest(AudioRequest::Refused);
-            break;
-        default:
-            break;
+    if (event.kind == BtEventKind::A2dpStatus) {
+        takeState(event.number);
     }
 }
 
-// uses-cert: stamp GOLD 293A-24DD-EE5E-D660
+// uses-cert: stamp GOLD 7A52-9066-74A7-E3B7
+void A2dpTracker::onAudioAnswer(BtAnswerOutcome outcome) noexcept
+{
+    if (request_ != AudioRequest::Pending) {
+        return;
+    }
+    request_ = outcome == BtAnswerOutcome::Ok ? AudioRequest::Accepted
+                                              : AudioRequest::Refused;
+}
+
+// uses-cert: stamp GOLD 0304-813E-8038-E6B5
+void A2dpTracker::forgetModule() noexcept
+{
+    state_ = A2dpState::Unknown;
+    request_ = AudioRequest::None;
+}
+
+// uses-cert: stamp GOLD 3E08-8D02-CA49-8A44
 void A2dpTracker::requestAudio() noexcept
 {
     request_ = AudioRequest::Pending;
 }
 
-// uses-cert: stamp GOLD 8E18-CDA2-38A3-0FB5
+// uses-cert: stamp GOLD 7A5D-6941-5622-DCB1
 A2dpState A2dpTracker::state() const noexcept { return state_; }
 
-// uses-cert: stamp GOLD A57B-5C69-D180-DB87
+// uses-cert: stamp GOLD EAF8-045F-AAB0-308A
 AudioRequest A2dpTracker::audioRequest() const noexcept
 {
     return request_;
 }
 
-// uses-cert: stamp GOLD DE5D-63C7-D9B7-7864
+// uses-cert: stamp GOLD 6B6A-CA9F-582C-26EB
 bool A2dpTracker::canStartAudio() const noexcept
 {
     return state_ == A2dpState::Connected || state_ == A2dpState::Paused;
 }
 
-// uses-cert: stamp GOLD 4864-E944-1332-476D
+// uses-cert: stamp GOLD CC39-2167-1E3D-6D48
 void A2dpTracker::takeState(std::uint32_t number) noexcept
 {
     constexpr auto kStates = std::to_array<A2dpState>(
@@ -56,14 +63,6 @@ void A2dpTracker::takeState(std::uint32_t number) noexcept
          A2dpState::Connected, A2dpState::Streaming, A2dpState::Paused});
     if (number < kStates.size()) {
         state_ = kStates[number];
-    }
-}
-
-// uses-cert: stamp GOLD CAA9-F8A9-BABD-BB5F
-void A2dpTracker::answerRequest(AudioRequest answer) noexcept
-{
-    if (request_ == AudioRequest::Pending) {
-        request_ = answer;
     }
 }
 
