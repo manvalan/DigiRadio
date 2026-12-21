@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B8FD-FC46-E57B-22CD
+// uses-cert: stamp-file GOLD 4FFC-44E7-240E-4C0E
 /// @file
 /// Fields of the health card, in the order the endpoint sends them.
 
@@ -7,10 +7,13 @@
 #include <array>
 #include <cstddef>
 #include <cstdint>
+#include <optional>
 #include <string>
 #include <string_view>
 #include <utility>
 
+#include "boot/health_section.hpp"
+#include "boot/health_section_constants.hpp"
 #include "boot/json_constants.hpp"
 #include "boot/json_writer.hpp"
 
@@ -226,23 +229,61 @@ void addAppMembers(JsonObjectBuilder& json, const AppIdentity& identity)
     json.addLiteral(kJsonChipsField, chipsText(identity.chips));
 }
 
+/// The value of a section, or null when it cannot be written.
+// uses-cert: stamp GOLD D738-7CFB-213B-5C4A
+std::string sectionValue(const IHealthSection& section)
+{
+    std::optional<std::string> value = section.renderValue();
+    if (!value.has_value() || value->empty() ||
+        value->size() > kMaxHealthSectionBytes) {
+        return kJsonNull;
+    }
+    return std::move(*value);
+}
+
+/// Writes one member for each section.
+// uses-cert: stamp GOLD 503F-7366-2BE5-98D2
+void addSections(JsonObjectBuilder& json, const HealthSections& sections)
+{
+    for (const IHealthSection* section : sections.list()) {
+        json.addLiteral(section->name(), sectionValue(*section));
+    }
+}
+
 }  // namespace
 
-// uses-cert: stamp GOLD C904-7590-7885-98DA
+// uses-cert: stamp GOLD BB21-EEC0-CE8B-CEAC
 std::string renderHealth(const HealthReport& report, const BuildInfo& build)
+{
+    return renderHealth(report, build, HealthSections{});
+}
+
+// uses-cert: stamp GOLD 5425-10C0-4C6E-2E87
+std::string renderHealth(const HealthReport& report, const BuildInfo& build,
+                         const AppIdentity& identity)
+{
+    return renderHealth(report, build, identity, HealthSections{});
+}
+
+// uses-cert: stamp GOLD 684E-126E-CDA9-BD3D
+std::string renderHealth(const HealthReport& report, const BuildInfo& build,
+                         const HealthSections& sections)
 {
     JsonObjectBuilder json;
     addCard(json, report, build);
+    addSections(json, sections);
     return json.str();
 }
 
-// uses-cert: stamp GOLD 5551-C96E-8F27-5CE1
+// uses-cert: stamp GOLD C3AA-005A-5D69-79C4
 std::string renderHealth(const HealthReport& report, const BuildInfo& build,
-                         const AppIdentity& identity)
+                         const AppIdentity& identity,
+                         const HealthSections& sections)
 {
     JsonObjectBuilder json;
     addCard(json, report, build);
     addAppMembers(json, identity);
+    addSections(json, sections);
     return json.str();
 }
 
