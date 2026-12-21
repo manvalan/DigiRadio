@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1E5D-A578-CA5B-B6E8
+// uses-cert: stamp-file GOLD 0C4F-20B2-4DF3-8C11
 /// @file
 /// Host tests of the check of an image against its CRC-32.
 
@@ -62,4 +62,16 @@ TEST(ImageVerifier, EmptyImageIsMissing)
     const auto result = radio::ImageVerifier::verify(source, scratch);
     ASSERT_FALSE(result.has_value());
     EXPECT_EQ(result.error(), radio::RadioError::ImageMissing);
+}
+
+/// A flash that stops giving bytes in the middle of an image is a bus
+/// failure, not a corrupt image.
+// uses-cert: stamp GOLD B5FA-0754-27A1-92E5
+TEST(ImageVerifier, ShortReadHalfwayIsABusError)
+{
+    radio_test::FakeFlashReader flash;
+    flash.cutAt(radio_test::kMidSecondImage);
+    const auto result = verifyImage(flash, radio::BlobId::DabImage);
+    ASSERT_FALSE(result.has_value());
+    EXPECT_EQ(result.error(), radio::RadioError::Bus);
 }
