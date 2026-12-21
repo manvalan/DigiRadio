@@ -29,7 +29,7 @@ list(APPEND srcs "src/civil_calendar.cpp"
      "src/sleep_timer.cpp")
 
 # Migration of the legacy station list (10.8-P1).
-list(APPEND srcs "src/utf8_text.cpp" "src/legacy_text.cpp" "src/legacy_station_json.cpp")
+list(APPEND srcs "src/utf8_text.cpp" "src/legacy_text.cpp" "src/legacy_station_json.cpp" "src/legacy_stations_codec.cpp" "src/legacy_station_reader.cpp" "src/legacy_list_split.cpp")
 
 idf_component_register(SRCS ${srcs} INCLUDE_DIRS "include"
                        PRIV_REQUIRES ble_maint)

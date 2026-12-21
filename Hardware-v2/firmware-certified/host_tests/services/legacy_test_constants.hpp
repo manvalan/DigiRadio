@@ -1,9 +1,10 @@
-// uses-cert: stamp-file GOLD 76E4-C87C-3134-28DF
+// uses-cert: stamp-file GOLD A057-B910-17FC-8A86
 /// @file
 /// Values used by the tests of the legacy station migration.
 #pragma once
 
 #include <array>
+#include <cstddef>
 #include <cstdint>
 #include <string_view>
 
@@ -59,5 +60,87 @@ inline constexpr std::uint32_t kFieldKhz = 99500;
 inline constexpr char kWrongFields[] =
     "{\"band\":1,\"fm_frequency_khz\":\"99500\","
     "\"dab_freq_index\":99999999999,\"name\":\"open}";
+
+/// The list of the plan: an FM station on key 1 and a DAB station.
+inline constexpr char kValidList[] =
+    R"({"stations":[{"name":"Rai 3","band":"fm","fm_frequency_khz":99500,)"
+    R"("preset_slot":1},{"name":"Radio X","band":"dab",)"
+    R"("dab_freq_index":12,"dab_service_id":20993,"dab_component_id":7}]})";
+inline constexpr char kFirstName[] = "Rai 3";
+inline constexpr char kSecondName[] = "Radio X";
+inline constexpr std::uint32_t kFirstKhz = 99500;
+inline constexpr int kFirstSlot = 1;
+inline constexpr std::uint8_t kSecondIndex = 12;
+inline constexpr std::uint32_t kSecondService = 20993;
+inline constexpr std::uint32_t kSecondComponent = 7;
+
+inline constexpr std::array<std::string_view, 3> kEmptyLists{
+    R"({"stations":[]})", " {\n\"stations\" : [ ] } \n",
+    "{\t\"stations\":\r[]}"};
+
+/// Texts that are not a whole legacy list.
+inline constexpr std::array<std::string_view, 12> kBrokenLists{
+    "",
+    "ciao",
+    "{}",
+    R"({"stations":1})",
+    R"({"stations":[)",
+    R"({"stations":[{"name":"Rai 3","band":"fm","fm_frequ)",
+    R"({"stations":[{"name":"A","band":"fm","fm_frequency_khz":99500})",
+    R"({"stations":[{}])",
+    R"({"stations":[{},]})",
+    R"({"stations":[{}{}]})",
+    R"({"stations":[7]})",
+    R"({"stations":[]}x)"};
+
+/// A list of one good station and four the new rules refuse: below the band,
+/// off the raster, a name that is not UTF-8 and a repeated frequency.
+inline constexpr char kPartlyRefused[] =
+    "{\"stations\":["
+    "{\"name\":\"Low\",\"band\":\"fm\",\"fm_frequency_khz\":76000},"
+    "{\"name\":\"Off\",\"band\":\"fm\",\"fm_frequency_khz\":99525},"
+    "{\"name\":\"\xC3\",\"band\":\"fm\",\"fm_frequency_khz\":90000},"
+    "{\"name\":\"Rai 3\",\"band\":\"fm\",\"fm_frequency_khz\":99500},"
+    "{\"name\":\"Again\",\"band\":\"fm\",\"fm_frequency_khz\":99500}]}";
+inline constexpr int kPartlyRefusedSkipped = 4;
+
+/// One station object each, all refused.
+inline constexpr std::array<std::string_view, 12> kRefusedStations{
+    R"({"band":"fm","fm_frequency_khz":99500})",
+    R"({"name":"","band":"fm","fm_frequency_khz":99500})",
+    R"({"name":"abcdefghijklmnopqrstuvwxyz0123456","band":"fm",)"
+    R"("fm_frequency_khz":99500})",
+    R"({"name":"A\n","band":"fm","fm_frequency_khz":99500})",
+    R"({"name":"A","fm_frequency_khz":99500})",
+    R"({"name":"A","band":"am","fm_frequency_khz":99500})",
+    R"({"name":"A","band":"fm"})",
+    R"({"name":"A","band":"dab"})",
+    R"({"name":"A","band":"dab","dab_freq_index":38})",
+    R"({"name":"A","band":"dab","dab_freq_index":256})",
+    R"({"name":"A","band":"fm","fm_frequency_khz":99500,"preset_slot":0})",
+    R"({"name":"A","band":"fm","fm_frequency_khz":99500,"preset_slot":21})"};
+
+/// A component without a service, and one above 16 bits.
+inline constexpr char kDroppedComponents[] =
+    R"({"stations":[{"name":"A","band":"dab","dab_freq_index":1,)"
+    R"("dab_component_id":7},{"name":"B","band":"dab","dab_freq_index":2,)"
+    R"("dab_service_id":5,"dab_component_id":65536}]})";
+
+/// Two stations on the same preset key.
+inline constexpr char kSameSlot[] =
+    R"({"stations":[{"name":"A","band":"fm","fm_frequency_khz":99500,)"
+    R"("preset_slot":3},{"name":"B","band":"fm","fm_frequency_khz":99600,)"
+    R"("preset_slot":3}]})";
+
+/// Pieces to build long lists.
+inline constexpr char kListStart[] = "{\"stations\":[";
+inline constexpr char kListEnd[] = "]}";
+inline constexpr char kStationStart[] =
+    "{\"name\":\"N\",\"band\":\"fm\",\"fm_frequency_khz\":";
+inline constexpr std::uint32_t kSpacingKhz = 100;
+inline constexpr std::uint32_t kLowestKhz = 87500;
+inline constexpr std::size_t kOneTooMany = 21;
+inline constexpr std::size_t kManyEmptyObjects = 300;
+inline constexpr int kCounterCeiling = 255;
 
 }  // namespace legacy_test
