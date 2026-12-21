@@ -1,9 +1,11 @@
-// uses-cert: stamp-file GOLD 1C1A-C94E-FF8B-30AF
+// uses-cert: stamp-file GOLD 0CE7-0F0C-A9BA-8B76
 /// @file
 /// Numbers used by the pin probe tests. Values only.
 #pragma once
 
 #include <cstdint>
+
+#include "core/quantity.hpp"
 
 namespace platform_test {
 
@@ -23,8 +25,10 @@ constexpr std::uint8_t kTestUnknownGpio = 10;
 constexpr std::uint32_t kTestForbiddenGpio = 4;
 /// Shortest accepted duration, in milliseconds.
 constexpr std::uint32_t kTestMinMs = 1000;
-/// Longest accepted duration, in milliseconds.
-constexpr std::uint32_t kTestMaxMs = 300000;
+/// Shortest accepted duration.
+constexpr core::Delay<core::s> kTestMin{1};
+/// Longest accepted duration.
+constexpr core::Delay<core::s> kTestMax{300};
 /// Time at which a probe starts.
 constexpr std::uint32_t kTestStartMs = 5000;
 /// Time just before the clock wraps to zero.

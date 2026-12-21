@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD ED78-D02E-A48B-9E93
+// uses-cert: stamp-file GOLD 8C71-AC36-1130-E30B
 /// @file
 /// Strict parsing of a probe request.
 #include "platform/probe_request.hpp"
@@ -52,27 +52,32 @@ std::optional<std::uint8_t> parseGpio(std::string_view text)
 }
 
 /// The level named by the text, low or high.
-// uses-cert: stamp GOLD BDD3-18D2-C59C-A918
-std::optional<std::uint8_t> parseLevel(std::string_view text)
+// uses-cert: stamp GOLD 322E-CD6A-8CF4-653C
+std::optional<core::PinLevel> parseLevel(std::string_view text)
 {
     const auto value = parseDecimal(text);
     if (!value
         || (*value != kProbeLevelLow && *value != kProbeLevelHigh)) {
         return std::nullopt;
     }
-    return static_cast<std::uint8_t>(*value);
+    return *value == kProbeLevelHigh ? core::PinLevel::High
+                                     : core::PinLevel::Low;
 }
 
-/// Milliseconds of a text that names a number of seconds in range.
-// uses-cert: stamp GOLD 75CE-0D34-CF1A-6012
-std::optional<std::uint32_t> parseDurationMs(std::string_view text)
+/// The duration of a text that names a number of seconds in range.
+// uses-cert: stamp GOLD 6ED9-2E2F-15CA-326C
+std::optional<ProbeDuration> parseDuration(std::string_view text)
 {
     const auto seconds = parseDecimal(text);
-    if (!seconds || *seconds < ProbeDurationRange::kMin.value()
-        || *seconds > ProbeDurationRange::kMax.value()) {
+    if (!seconds) {
         return std::nullopt;
     }
-    return *seconds * kMillisPerSecond;
+    const auto duration =
+        ProbeDuration::make(core::Delay<core::s>{*seconds});
+    if (!duration) {
+        return std::nullopt;
+    }
+    return *duration;
 }
 
 }  // namespace
@@ -85,16 +90,16 @@ bool isProbeGpio(std::uint32_t gpio) noexcept
         != kProbeAllowedPins.end();
 }
 
-// uses-cert: stamp GOLD 7F4C-35BA-D2B7-2810
+// uses-cert: stamp GOLD C22E-633E-67A2-BE94
 PlatformResult<ProbeRequest> ProbeRequest::parse(const ProbeFields& fields)
 {
     const auto gpio = parseGpio(fields.gpio);
     const auto level = parseLevel(fields.level);
-    const auto durationMs = parseDurationMs(fields.seconds);
-    if (!gpio || !level || !durationMs) {
+    const auto duration = parseDuration(fields.seconds);
+    if (!gpio || !level || !duration) {
         return std::unexpected(PlatformError::BadArgument);
     }
-    return ProbeRequest{*gpio, *level, *durationMs};
+    return ProbeRequest{*gpio, *level, *duration};
 }
 
 }  // namespace platform

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 652A-23A5-F73A-C4C1
+// uses-cert: stamp-file GOLD 3D88-1E2C-4A23-D2FB
 /// @file
 /// Values of the pin probe: line levels, request parsing and the HTTP
 /// answers. This file holds values only, so that every number has one name.
@@ -24,9 +24,6 @@ struct ProbeDurationRange {
     /// Longest probe.
     static constexpr core::Delay<core::s> kMax{300};
 };
-
-/// Milliseconds in one second.
-constexpr std::uint32_t kMillisPerSecond = 1000;
 
 /// Base of the numbers a probe request carries.
 constexpr int kDecimalBase = 10;

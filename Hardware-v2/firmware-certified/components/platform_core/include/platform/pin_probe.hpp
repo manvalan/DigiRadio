@@ -15,7 +15,7 @@ namespace platform {
 
 /// The pin probe. At most one pin is held; the caller passes the time in
 /// and calls tick often enough to end the probe.
-// uses-cert: stamp GOLD 3484-7137-55EC-6A19
+// uses-cert: stamp GOLD 56F1-9CD6-9C65-ED5F
 class PinProbe {
 public:
     /// Probes the pins of the source and asks the gate before driving a
