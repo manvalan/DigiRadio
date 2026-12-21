@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BDE6-F807-8C07-A5EE
+// uses-cert: stamp-file GOLD B067-B519-A640-09B4
 /// @file
 /// Bytes of the DAB commands.
 
@@ -24,6 +24,12 @@ SiCommand dabDigradStatus(StcAck ack) noexcept
     const std::uint8_t arg1 =
         ack == StcAck::Acknowledge ? kDabStcAckArg : kNoArgument;
     return withArg1(kOpDabDigradStatus, arg1);
+}
+
+// uses-cert: stamp GOLD ECFB-2191-3D08-5573
+SiCommand getDigitalServiceList() noexcept
+{
+    return withoutArguments(kOpGetDigitalServiceList);
 }
 
 }  // namespace radio

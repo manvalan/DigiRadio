@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C69A-15EE-FED0-8588
+// uses-cert: stamp-file GOLD 48CA-D5C4-FECB-EBE7
 /// @file
 /// Values that the DAB host tests expect, written from the legacy driver
 /// and the Band III plan, not from the code under test.
@@ -28,5 +28,8 @@ constexpr std::array<std::uint8_t, 6> kTuneLastBytes = {
 /// DAB_DIGRAD_STATUS with STC_ACK (bit 0) and without it.
 constexpr std::array<std::uint8_t, 2> kDigradAckBytes = {0xB2, 0x01};
 constexpr std::array<std::uint8_t, 2> kDigradKeepBytes = {0xB2, 0x00};
+
+/// GET_DIGITAL_SERVICE_LIST of the DAB list (SERTYPE 0).
+constexpr std::array<std::uint8_t, 2> kServiceListBytes = {0x80, 0x00};
 
 }  // namespace radio_test

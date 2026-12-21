@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2064-CF54-038F-2A2A
+// uses-cert: stamp-file GOLD 563D-5D74-D9EA-2756
 /// @file
 /// Bytes of the DAB commands of the Si4684, as the legacy driver sends them.
 #pragma once
@@ -16,5 +16,8 @@ enum class StcAck : std::uint8_t { Keep, Acknowledge };
 
 /// DAB_DIGRAD_STATUS: asks for the signal quality of the tuned channel.
 [[nodiscard]] SiCommand dabDigradStatus(StcAck ack) noexcept;
+
+/// GET_DIGITAL_SERVICE_LIST: asks for the services of the ensemble.
+[[nodiscard]] SiCommand getDigitalServiceList() noexcept;
 
 }  // namespace radio

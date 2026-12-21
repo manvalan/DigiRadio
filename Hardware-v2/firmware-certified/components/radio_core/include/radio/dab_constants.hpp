@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9D8D-CACC-B3C4-D21F
+// uses-cert: stamp-file GOLD 8769-ED68-0BFE-E8A8
 /// @file
 /// Numbers of the DAB side of the Si4684 (AN649) and the Band III plan.
 /// Nothing else in the DAB code holds a number.
@@ -40,5 +40,7 @@ constexpr std::uint8_t kOpDabDigradStatus = 0xB2;
 
 /// ARG1 bit of DAB_DIGRAD_STATUS that clears the seek/tune interrupt.
 constexpr std::uint8_t kDabStcAckArg = 0x01;
+
+constexpr std::uint8_t kOpGetDigitalServiceList = 0x80;
 
 }  // namespace radio

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D16A-3D5D-12EB-0D2E
+// uses-cert: stamp-file GOLD 03F1-49D6-287D-439E
 /// @file
 /// Host tests of the bytes of the DAB commands.
 
@@ -31,6 +31,13 @@ TEST(DabCommand, asksTheDigradStatus)
     EXPECT_TRUE(std::ranges::equal(
         radio::dabDigradStatus(radio::StcAck::Keep).bytes(),
         radio_test::kDigradKeepBytes));
+}
+
+// uses-cert: stamp GOLD 67BC-9007-8931-208F
+TEST(DabCommand, asksTheServiceList)
+{
+    EXPECT_TRUE(std::ranges::equal(radio::getDigitalServiceList().bytes(),
+                                   radio_test::kServiceListBytes));
 }
 
 }  // namespace
