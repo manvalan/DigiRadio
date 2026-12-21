@@ -554,5 +554,26 @@ target_link_libraries(station_list_tests PRIVATE svc_stations
 add_test(NAME station_list_tests COMMAND station_list_tests)
 
 # Playback memory (10.5-10.6).
+add_library(svc_playback
+  ../components/services/src/playback_state.cpp
+  ../components/services/src/playback_codec.cpp
+  ../components/services/src/playback_memory.cpp)
+target_include_directories(svc_playback PUBLIC ../components/services/include)
+target_link_libraries(svc_playback PUBLIC ble_maint)
+
+add_executable(playback_state_tests services/playback_state_tests.cpp)
+target_link_libraries(playback_state_tests PRIVATE svc_playback
+  GTest::gtest_main)
+add_test(NAME playback_state_tests COMMAND playback_state_tests)
+
+add_executable(playback_codec_tests services/playback_codec_tests.cpp)
+target_link_libraries(playback_codec_tests PRIVATE svc_playback
+  GTest::gtest_main)
+add_test(NAME playback_codec_tests COMMAND playback_codec_tests)
+
+add_executable(playback_memory_tests services/playback_memory_tests.cpp)
+target_link_libraries(playback_memory_tests PRIVATE svc_playback
+  GTest::gtest_main)
+add_test(NAME playback_memory_tests COMMAND playback_memory_tests)
 
 # Source selection (10.7).
