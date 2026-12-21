@@ -12,3 +12,10 @@ CONFIG_BOOTLOADER_APP_ROLLBACK_ENABLE=y
 # returning (about 8.8 KB at 0x2280). The default main task stack is too
 # small for it, so the stack is enlarged to leave room for the frame.
 CONFIG_ESP_MAIN_TASK_STACK_SIZE=16384
+# BLE maintenance access (7.A): NimBLE with protocomm security 2. The device
+# only advertises and accepts connections, so central and observer are off.
+CONFIG_BT_ENABLED=y
+CONFIG_BT_NIMBLE_ENABLED=y
+CONFIG_BT_NIMBLE_ROLE_CENTRAL=n
+CONFIG_BT_NIMBLE_ROLE_OBSERVER=n
+CONFIG_ESP_PROTOCOMM_SUPPORT_SECURITY_VERSION_2=y

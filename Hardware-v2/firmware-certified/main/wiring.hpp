@@ -1,11 +1,27 @@
-// uses-cert: stamp-file GOLD C326-3FF1-9C29-B284
+// uses-cert: stamp-file GOLD 68A0-143B-1E09-4883
 /// @file
 /// Composition root of the boot path: the ESP-IDF seams, the boot classes and
 /// the order in which they are wired. Each group is built from the groups
 /// before it, so every reference outlives the object that holds it.
 #pragma once
 
+#include "ble_maint/ble_command_router.hpp"
+#include "ble_maint/ble_password_endpoint.hpp"
+#include "ble_maint/ble_service.hpp"
+#include "ble_maint/brute_force_guard.hpp"
+#include "ble_maint/hash_password_check.hpp"
+#include "ble_maint/password_record_factory.hpp"
+#include "ble_maint/physical_presence.hpp"
+#include "ble_maint/session_gate.hpp"
+#include "ble_maint/wifi_set_endpoint.hpp"
+#include "ble_shell/idf_ble_transport.hpp"
+#include "ble_shell/idf_password_hasher.hpp"
+#include "ble_shell/idf_random_source.hpp"
+#include "ble_shell/idf_srp_math.hpp"
+#include "ble_shell/idf_wide_clock.hpp"
+#include "ble_shell/nvs_password_store.hpp"
 #include "boot/application.hpp"
+#include "boot/fallback_credential_source.hpp"
 #include "boot/boot_loop_guard.hpp"
 #include "boot/health_endpoint.hpp"
 #include "boot/heartbeat_monitor.hpp"
@@ -38,7 +54,10 @@
 #include "boot_shell/idf_slot_table.hpp"
 #include "boot_shell/idf_task_api.hpp"
 #include "boot_shell/idf_wifi_api.hpp"
+#include "boot_shell/nvs_blob_store.hpp"
+#include "boot_shell/nvs_namespaces.hpp"
 #include "boot_shell/nvs_reset_history.hpp"
+#include "boot_shell/nvs_wifi_prod_store.hpp"
 #include "boot_shell/periodic_task.hpp"
 #include "boot_shell/permanent_run.hpp"
 #include "boot_shell/task_constants.hpp"
@@ -150,13 +169,80 @@ struct Roaming {
     boot::PeriodicPair loop;
 };
 
+// uses-cert: stamp GOLD 390B-8D35-EBED-06D6
+struct MaintenanceStores {
+    /// Builds the stores over the NVS seam; the safe credentials are the
+    /// fallback of the production ones.
+    MaintenanceStores(StorageSeams& storage,
+                      const boot::IWifiCredentialSource& safe);
+
+    /// Blobs of the BLE namespace, where the password record is kept.
+    boot_shell::NvsBlobStore passwordBlobs;
+    /// Blobs of the production Wi-Fi namespace.
+    boot_shell::NvsBlobStore wifiBlobs;
+    /// Password record of the BLE maintenance.
+    ble_shell::NvsPasswordStore passwords;
+    /// Production Wi-Fi credentials: read, and written by the wifi-set
+    /// command; the safe namespace is never written.
+    boot_shell::NvsWifiProdStore wifi;
+    /// Credentials the boot uses: the production ones first, then the safe.
+    boot::FallbackCredentialSource credentials;
+};
+
+// uses-cert: stamp GOLD A01D-58D2-EBA7-342F
+struct MaintenanceCrypto {
+    /// Builds the ESP-IDF crypto, hashing and random pieces.
+    MaintenanceCrypto();
+
+    /// PBKDF2 hashing of the password.
+    ble_shell::IdfPasswordHasher hasher;
+    /// SRP salt and verifier.
+    ble_shell::IdfSrpMath srp;
+    /// Hardware random numbers.
+    ble_shell::IdfRandomSource random;
+    /// Builds the record of a new password.
+    ble_maint::PasswordRecordFactory factory;
+    /// Compares the current password with the stored one.
+    ble_maint::HashPasswordCheck check;
+};
+
+// uses-cert: stamp GOLD B4B2-198B-8BD6-2243
+struct MaintenanceGuard {
+    /// Builds the guard and the clock and presence it reads.
+    explicit MaintenanceGuard(const boot::IResetHistory& resets);
+
+    /// Uptime on 64 bits.
+    ble_shell::IdfWideClock clock;
+    /// Counts the wrong passwords and spaces the attempts.
+    ble_maint::BruteForceGuard guard;
+    /// Tells whether someone is at the board.
+    ble_maint::PhysicalPresence presence;
+};
+
+// uses-cert: stamp GOLD 7F58-15AF-8FAB-B92C
+struct Maintenance {
+    /// Builds the maintenance pieces over the storage and the persistence.
+    Maintenance(StorageSeams& storage, Persistence& persistence);
+
+    /// Stores of the password and of the Wi-Fi credentials.
+    MaintenanceStores stores;
+    /// Crypto of the password record.
+    MaintenanceCrypto crypto;
+    /// Guard against password guessing.
+    MaintenanceGuard guarding;
+    /// HTTP route that sets or changes the BLE password.
+    ble_maint::BlePasswordEndpoint passwordEndpoint;
+};
+
 /// HTTP side: the bridge the health route reads through, the three endpoints
 /// and the server that serves them.
-// uses-cert: stamp GOLD F660-140F-988C-2EB0
+// uses-cert: stamp GOLD B010-25D6-68CA-A4B8
 struct Web {
-    /// Builds the endpoints and the server over the persistence, the radio
-    /// and the roaming whose update state wraps the upload sink.
-    Web(Persistence& persistence, RadioSeams& radio, Roaming& roaming);
+    /// Builds the endpoints and the server over the persistence, the radio,
+    /// the roaming whose update state wraps the upload sink, and the
+    /// maintenance route.
+    Web(Persistence& persistence, RadioSeams& radio, Roaming& roaming,
+        Maintenance& maintenance);
 
     /// Health source the route reads; bound once the health source exists.
     boot_shell::HealthBridge bridge;
@@ -181,7 +267,7 @@ struct Diagnostics {
 };
 
 /// Groups the decisions of the boot are built over, passed as one object.
-// uses-cert: stamp GOLD E1C0-9104-DFD0-61D2
+// uses-cert: stamp GOLD 66FB-5E61-A3C5-83E1
 struct SupervisionParts {
     /// ESP-IDF seams of the storage, which the image state is read through.
     StorageSeams& storage;
@@ -195,11 +281,13 @@ struct SupervisionParts {
     Diagnostics& diagnostics;
     /// Roaming between the nodes of the network.
     Roaming& roaming;
+    /// Maintenance: the credentials the boot uses come from here.
+    Maintenance& maintenance;
 };
 
 /// Decisions of the boot: the health source, the application, the stop
 /// condition of the loops, the confirm task and the Wi-Fi sampling task.
-// uses-cert: stamp GOLD BEA6-801E-F7E2-EAE5
+// uses-cert: stamp GOLD B259-419C-6C33-A17B
 struct Supervision {
     /// Builds the decisions over the parts they are given.
     explicit Supervision(SupervisionParts parts);
@@ -231,27 +319,71 @@ struct Seams {
     TimeSeams time;
 };
 
-/// The whole board, built in dependency order. It lives in the frame of the
-/// entry point, which parks instead of returning.
-// uses-cert: stamp GOLD 73DA-EDD7-EB6F-EEE4
-struct Board {
-    /// Builds every group over the seams it holds.
-    Board();
+// uses-cert: stamp GOLD 5D74-4456-08E2-D1A9
+struct Foundations {
+    /// Builds the groups every other group stands on, over the seams.
+    explicit Foundations(Seams& seams);
 
-    /// ESP-IDF seams.
-    Seams seams;
     /// Flash-backed state of the boot.
     Persistence persistence;
     /// Station and loopback pieces.
     Link link;
     /// Roaming between the nodes of the network.
     Roaming roaming;
+    /// Maintenance: password, Wi-Fi credentials and the route that sets them.
+    Maintenance maintenance;
+};
+
+// uses-cert: stamp GOLD 6B26-A0EC-A4E8-DE60
+struct BleSideParts {
+    /// Password store, Wi-Fi credential sink and guard of the maintenance.
+    Maintenance& maintenance;
+    /// Health and recovery endpoints that the BLE commands reuse.
+    Web& web;
+    /// The station, to choose the advertising.
+    Link& link;
+    /// Run condition, monitor and clock of the tasks.
+    Supervision& supervision;
+};
+
+// uses-cert: stamp GOLD CD08-F7CF-8943-6319
+struct BleSide {
+    /// Builds the BLE maintenance over the parts it is given.
+    explicit BleSide(const BleSideParts& parts);
+
+    /// wifi-set command: stores new production credentials.
+    ble_maint::WifiSetEndpoint wifiSet;
+    /// Runs the four admitted commands and refuses the rest.
+    ble_maint::BleCommandRouter router;
+    /// Admits new sessions according to the failed ones.
+    ble_maint::SessionGate gate;
+    /// NimBLE and protocomm.
+    ble_shell::IdfBleTransport transport;
+    /// Decides whether the BLE runs, and how it advertises.
+    ble_maint::BleService service;
+    /// Task that ticks the service, supervised by the heartbeat monitor.
+    boot_shell::PeriodicTask task;
+};
+
+/// The whole board, built in dependency order. It lives in the frame of the
+/// entry point, which parks instead of returning.
+// uses-cert: stamp GOLD 89F2-2D27-CCF3-3C7C
+struct Board {
+    /// Builds every group over the seams it holds.
+    Board();
+
+    /// ESP-IDF seams.
+    Seams seams;
+    /// Persistence, link, roaming and maintenance.
+    Foundations base;
     /// HTTP side.
     Web web;
     /// Self-test of the board.
     Diagnostics diagnostics;
     /// Decisions of the boot and the confirm task.
     Supervision supervision;
+    /// BLE maintenance access.
+    BleSide ble;
 };
 
 /// Runs the boot: NVS first (never erased), then the start order, which

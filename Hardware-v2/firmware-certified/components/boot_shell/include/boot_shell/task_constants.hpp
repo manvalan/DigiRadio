@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 877D-05C4-A805-26D2
+// uses-cert: stamp-file GOLD A1B6-88F7-B107-0639
 /// @file
 /// Identity, stack and priority of the confirm task.
 #pragma once
@@ -39,6 +39,25 @@ constexpr boot::TaskId kWifiTaskId = static_cast<boot::TaskId>(2);
 
 /// Period at which the Wi-Fi link is sampled, in milliseconds.
 constexpr std::uint32_t kWifiSamplePeriodMs = 1000;
+
+/// Name of the BLE maintenance task.
+constexpr char kBleTaskName[] = "ble_task";
+
+/// Stack of the BLE task, in bytes in ESP-IDF: the start of the stack of
+/// protocomm and NimBLE runs in this task.
+constexpr std::uint32_t kBleTaskStackWords = 8192;
+
+/// Priority of the BLE task, below the Wi-Fi and confirm tasks.
+constexpr std::uint32_t kBleTaskPriority = 4;
+
+/// Identity of the BLE task in the heartbeat monitor.
+constexpr boot::TaskId kBleTaskId = static_cast<boot::TaskId>(3);
+
+/// Wait between two looks of the BLE task, in milliseconds.
+constexpr std::uint32_t kBleSamplePeriodMs = 1000;
+
+static_assert(kBleSamplePeriodMs < boot::kHeartbeatTimeoutMs,
+              "the BLE task must beat well inside the heartbeat timeout");
 
 static_assert(kWifiSamplePeriodMs < boot::kHeartbeatTimeoutMs,
               "the Wi-Fi task must beat well inside the heartbeat timeout");
