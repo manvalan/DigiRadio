@@ -716,6 +716,10 @@ add_test(NAME bt_at_line_tests COMMAND bt_at_line_tests)
 add_library(radio_core
   ../components/radio_core/src/si_command.cpp
   ../components/radio_core/src/si_reply.cpp
+  ../components/radio_core/src/command_bytes.cpp
+  ../components/radio_core/src/fm_frequency.cpp
+  ../components/radio_core/src/fm_command.cpp
+  ../components/radio_core/src/fm_signal.cpp
   ../components/radio_core/src/image_verifier.cpp
   ../components/radio_core/src/store_image_source.cpp
   ../components/radio_core/src/image_store_header.cpp
@@ -740,6 +744,21 @@ add_executable(si_reply_tests radio_core/si_reply_tests.cpp)
 target_include_directories(si_reply_tests PRIVATE radio_core)
 target_link_libraries(si_reply_tests PRIVATE radio_core GTest::gtest_main)
 add_test(NAME si_reply_tests COMMAND si_reply_tests)
+
+add_executable(fm_frequency_tests radio_core/fm_frequency_tests.cpp)
+target_include_directories(fm_frequency_tests PRIVATE radio_core)
+target_link_libraries(fm_frequency_tests PRIVATE radio_core GTest::gtest_main)
+add_test(NAME fm_frequency_tests COMMAND fm_frequency_tests)
+
+add_executable(fm_command_tests radio_core/fm_command_tests.cpp)
+target_include_directories(fm_command_tests PRIVATE radio_core)
+target_link_libraries(fm_command_tests PRIVATE radio_core GTest::gtest_main)
+add_test(NAME fm_command_tests COMMAND fm_command_tests)
+
+add_executable(fm_signal_tests radio_core/fm_signal_tests.cpp)
+target_include_directories(fm_signal_tests PRIVATE radio_core)
+target_link_libraries(fm_signal_tests PRIVATE radio_core GTest::gtest_main)
+add_test(NAME fm_signal_tests COMMAND fm_signal_tests)
 
 add_executable(image_store_layout_tests radio_core/image_store_layout_tests.cpp)
 target_include_directories(image_store_layout_tests PRIVATE radio_core)
