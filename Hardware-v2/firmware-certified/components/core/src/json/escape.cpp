@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3586-D343-361D-9B1E
+// uses-cert: stamp-file GOLD 7F0C-2121-C16B-D636
 /// @file
 /// The escapes of a string, surrogate pairs included.
 
@@ -37,27 +37,36 @@ Character takeHexUnit(std::string_view &rest)
     return unit;
 }
 
+/// Moves past the start of the second half of a surrogate pair.
+// uses-cert: stamp GOLD 1FF9-1E66-E884-A463
+Step expectSecondEscape(std::string_view &rest)
+{
+    if (rest.starts_with(kUnicodePrefix)) {
+        rest.remove_prefix(kUnicodePrefix.size());
+        return {};
+    }
+    if (kUnicodePrefix.starts_with(rest)) {
+        return std::unexpected(SyntaxError::Truncated);
+    }
+    return badEscape();
+}
+
 /// Reads the second half that must follow a first half.
-// uses-cert: stamp GOLD 438F-1F6C-DECF-FF37
+// uses-cert: stamp GOLD 4846-0D34-A639-618C
 Character takeLowHalf(std::string_view &rest, char32_t high)
 {
-    if (!rest.starts_with(kUnicodePrefix)) {
-        if (kUnicodePrefix.starts_with(rest)) {
-            return std::unexpected(SyntaxError::Truncated);
-        }
-        return badEscape();
+    if (const Step opened = expectSecondEscape(rest); !opened) {
+        return std::unexpected(opened.error());
     }
-    rest.remove_prefix(kUnicodePrefix.size());
     const Character low = takeHexUnit(rest);
-    if (!low) {
-        return low;
-    }
-    if (*low < kLowSurrogateFirst || *low > kLowSurrogateLast) {
+    if (low && (*low < kLowSurrogateFirst || *low > kLowSurrogateLast)) {
         return badEscape();
     }
-    return kSupplementaryFirst +
-           ((high - kHighSurrogateFirst) << kSurrogateBits) +
-           (*low - kLowSurrogateFirst);
+    return low.transform([high](char32_t unit) -> char32_t {
+        return kSupplementaryFirst +
+               ((high - kHighSurrogateFirst) << kSurrogateBits) +
+               (unit - kLowSurrogateFirst);
+    });
 }
 
 /// Reads what follows the u: one unit, or a surrogate pair. The null
