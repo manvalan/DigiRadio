@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FE12-EC96-D98E-3D7E
+// uses-cert: stamp-file GOLD 3E1A-040C-D21B-7028
 /// @file
 /// Groups of fakes and real boot-shell classes that the host tests of the
 /// board wire together. Each group keeps its members in dependency order.
@@ -24,9 +24,20 @@
 
 namespace boot_shell_test {
 
+/// The fake endpoints behind the routes that are not the upload.
+// uses-cert: stamp GOLD E447-449A-9F5C-14AC
+struct RouteFakes {
+    /// Answers the health route.
+    FakeEndpoint health;
+    /// Answers the recovery route.
+    FakeEndpoint recovery;
+    /// Answers the maintenance route.
+    FakeEndpoint maintenance;
+};
+
 /// Server side of the board: the HTTP server with its three routes, over the
 /// OTA seam and the slot table of the fixture.
-// uses-cert: stamp GOLD 812D-F2CE-023B-17C1
+// uses-cert: stamp GOLD DA9C-1713-3A23-E7E5
 class ServerRig {
 public:
     /// Builds the upload path over the given OTA seam and slot table.
@@ -34,10 +45,8 @@ public:
 
     /// Fake HTTP seam the server registers its routes on.
     FakeEspHttpApi http;
-    /// Fake endpoint answering the health route.
-    FakeEndpoint healthEndpoint;
-    /// Fake endpoint answering the recovery route.
-    FakeEndpoint recoveryEndpoint;
+    /// Fake endpoints answering the health, recovery and maintenance routes.
+    RouteFakes routes;
     /// Fake control that records the selections and confirmations.
     FakeBootControl control;
     /// Real sink writing through the OTA seam.

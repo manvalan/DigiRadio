@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D0F7-179E-36BA-2FFD
+// uses-cert: stamp-file GOLD CA71-9878-DAA3-C777
 /// @file
 /// Tests of HealthProbe: the loopback GET that proves HTTP answers, and the
 /// proof that reading health never confirms, rejects or restarts the board.
@@ -14,6 +14,7 @@
 #include "boot_shell/http_server.hpp"
 #include "boot_shell/idf_ota_sink.hpp"
 #include "fake_boot_parts.hpp"
+#include "board_rigs.hpp"
 #include "fake_esp_http_api.hpp"
 #include "shell_fixture.hpp"
 #include "shell_test_constants.hpp"
@@ -26,7 +27,7 @@ using boot_shell_test::FakeEndpoint;
 using boot_shell_test::FakeEspHttpApi;
 
 /// Fixture: a running server over the fake HTTP seam, and the probe on it.
-// uses-cert: stamp GOLD CD1C-177D-329F-4531
+// uses-cert: stamp GOLD 7153-5174-957E-642C
 class HealthProbeFixture : public boot_shell_test::OtaFixture {
 protected:
     /// Starts the server and expects success.
@@ -37,13 +38,14 @@ protected:
     }
 
     FakeEspHttpApi http_;
-    FakeEndpoint health_;
-    FakeEndpoint recovery_;
+    boot_shell_test::RouteFakes routes_;
     FakeBootControl control_;
     boot_shell::IdfOtaSink sink_{ota_, table_};
     boot::OtaEndpoint upload_{table_, sink_, control_};
     boot_shell::HttpServer server_{
-        http_, boot_shell::ServerEndpoints{health_, recovery_, upload_}};
+        http_, boot_shell::ServerEndpoints{
+            routes_.health, routes_.recovery, upload_, routes_.maintenance,
+            boot_shell_test::kMaintenancePath}};
 
     /// Runs one loopback probe of the running server.
     // uses-cert: stamp GOLD C16D-DD48-DD6A-3B19
@@ -69,11 +71,11 @@ TEST_F(HealthProbeFixture, FailedWhenTheServerIsNotListening)
     EXPECT_EQ(probeNow(), CheckResult::Failed);
 }
 
-// uses-cert: stamp GOLD 806D-0999-2668-9097
+// uses-cert: stamp GOLD 8FF5-DC7C-9899-83A5
 TEST_F(HealthProbeFixture, FailedWhenTheHealthRouteAnswersAnError)
 {
     startServer();
-    health_.status = boot::HttpStatus::InternalError;
+    routes_.health.status = boot::HttpStatus::InternalError;
 
     EXPECT_EQ(probeNow(), CheckResult::Failed);
 }
