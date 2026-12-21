@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C23E-079F-7527-C9E4
+// uses-cert: stamp-file GOLD 68A5-13F7-12A1-D146
 /// @file
 /// The endpoints of the saved stations over a fake store.
 
@@ -46,6 +46,10 @@ constexpr auto kErrorRows = std::to_array<ErrorRow>({
      HttpStatus::Conflict},
     {StationListError::PersistFailed, "persist_failed", HttpStatus::Conflict,
      HttpStatus::Conflict},
+    {StationListError::NotConfirmed, "not_confirmed", HttpStatus::BadRequest,
+     HttpStatus::BadRequest},
+    {StationListError::NotUnreadable, "not_unreadable", HttpStatus::Conflict,
+     HttpStatus::Conflict},
 });
 
 /// The answer that reports a reason.
@@ -56,7 +60,7 @@ std::string errorBody(std::string_view reason)
 }
 
 /// The fakes and the three endpoints over them.
-// uses-cert: stamp GOLD 37F3-094B-8690-17CA
+// uses-cert: stamp GOLD 9C4B-71E5-00D9-8A8C
 class StationEndpointTest : public ::testing::Test {
 protected:
     api_test::FakeStationStore store;
@@ -74,14 +78,25 @@ protected:
         return endpoint.handle(requestOf(HttpMethod::Post, text));
     }
 
-    /// 503 unavailable, with no other call of the store.
-    // uses-cert: stamp GOLD 760B-1F31-559D-D585
-    void expectNotLoaded(const boot::HttpResponse &response) const
+    /// 503 with a reason, with no other call of the store.
+    // uses-cert: stamp GOLD DDFD-6910-1314-490B
+    void expectStopped(const boot::HttpResponse &response,
+                       std::string_view reason) const
     {
         EXPECT_EQ(response.status, HttpStatus::ServiceUnavailable);
-        EXPECT_EQ(response.body, errorBody("unavailable"));
+        EXPECT_EQ(response.body, errorBody(reason));
         EXPECT_EQ(store.calls.reads, 0U);
         EXPECT_EQ(store.calls.mutations, 0U);
+    }
+
+    /// The four requests answer 503 with a reason.
+    // uses-cert: stamp GOLD C546-EA97-CE4B-B700
+    void expectAllStopped(std::string_view reason)
+    {
+        expectStopped(stations.handle(requestOf(HttpMethod::Get)), reason);
+        expectStopped(post(stations, kStationBody), reason);
+        expectStopped(post(removal, kIndexBody), reason);
+        expectStopped(post(reorder, kMoveBody), reason);
     }
 
     /// The three changes answer the row of an error.
@@ -197,36 +212,20 @@ TEST_F(StationEndpointTest, DeniedCommandsDoNotReachTheStore)
     EXPECT_EQ(store.calls.mutations, 0U);
 }
 
-// uses-cert: stamp GOLD 86C6-4141-455D-C4C2
-TEST_F(StationEndpointTest, ListIsUnavailableUntilLoaded)
+// uses-cert: stamp GOLD 1D19-0EAC-48F3-9836
+TEST_F(StationEndpointTest, EveryRequestIsUnavailableUntilLoaded)
 {
     store.saved = svc::StationListCondition::NotLoaded;
 
-    expectNotLoaded(stations.handle(requestOf(HttpMethod::Get)));
+    expectAllStopped("unavailable");
 }
 
-// uses-cert: stamp GOLD 7FE3-2DEC-D2A9-DE6C
-TEST_F(StationEndpointTest, AddIsUnavailableUntilLoaded)
+// uses-cert: stamp GOLD AC50-CE82-F56E-ADAC
+TEST_F(StationEndpointTest, EveryRequestSaysTheSavedListIsUnreadable)
 {
-    store.saved = svc::StationListCondition::NotLoaded;
+    store.saved = svc::StationListCondition::Unreadable;
 
-    expectNotLoaded(post(stations, kStationBody));
-}
-
-// uses-cert: stamp GOLD C748-989C-9C2F-90BE
-TEST_F(StationEndpointTest, RemoveIsUnavailableUntilLoaded)
-{
-    store.saved = svc::StationListCondition::NotLoaded;
-
-    expectNotLoaded(post(removal, kIndexBody));
-}
-
-// uses-cert: stamp GOLD 7549-E16D-F57F-C232
-TEST_F(StationEndpointTest, ReorderIsUnavailableUntilLoaded)
-{
-    store.saved = svc::StationListCondition::NotLoaded;
-
-    expectNotLoaded(post(reorder, kMoveBody));
+    expectAllStopped("stations_unreadable");
 }
 
 }  // namespace

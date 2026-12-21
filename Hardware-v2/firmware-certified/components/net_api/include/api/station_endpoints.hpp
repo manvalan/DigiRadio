@@ -1,17 +1,11 @@
-// uses-cert: stamp-file GOLD A3CC-B2FB-175B-24F7
+// uses-cert: stamp-file GOLD 9048-3678-45C5-4725
 /// @file
-/// The endpoints of the saved stations. Errors of the store, as the legacy
-/// firmware answers them unless noted:
+/// The endpoints of the saved stations. A change the store refuses is
+/// answered as api/station_answers.hpp says.
 ///
-///     error          add  remove  reorder  reason
-///     Full           409  409     409      full
-///     Duplicate      409  409     409      duplicate
-///     SlotInUse      409  409     409      slot_in_use
-///     NotFound       404  404     409      not_found
-///     PersistFailed  409  409     409      persist_failed
-///
-/// While the saved list is not read, every endpoint answers 503 with
-/// unavailable to a request the gate lets through.
+/// While the saved list is not loaded, every endpoint answers 503 to a
+/// request the gate lets through: unavailable while it is not read yet,
+/// stations_unreadable when it cannot be read (see the reset endpoint).
 ///
 /// The legacy remove answered 404 to every error; here only NotFound is 404.
 /// POST /api/stations/tune is not here yet: it needs the preset recall of the
@@ -25,7 +19,7 @@
 namespace api {
 
 /// GET /api/stations lists and changes nothing; POST saves one station.
-// uses-cert: stamp GOLD 1E6F-59A5-E82F-BC4C
+// uses-cert: stamp GOLD CB37-646E-43A3-9598
 class StationsEndpoint final : public boot::IEndpoint {
 public:
     /// Uses the port and the gate, which must outlive the endpoint.
@@ -50,7 +44,7 @@ private:
 };
 
 /// POST /api/stations/remove: deletes the station at a position.
-// uses-cert: stamp GOLD E3E1-2300-B5BD-2605
+// uses-cert: stamp GOLD BAD5-4E7C-D24B-51E3
 class StationRemoveEndpoint final : public boot::IEndpoint {
 public:
     /// Uses the port and the gate, which must outlive the endpoint.
@@ -71,7 +65,7 @@ private:
 };
 
 /// POST /api/stations/reorder: moves a station to another position.
-// uses-cert: stamp GOLD BCA0-A030-E40F-3196
+// uses-cert: stamp GOLD 4559-61D3-6382-C512
 class StationReorderEndpoint final : public boot::IEndpoint {
 public:
     /// Uses the port and the gate, which must outlive the endpoint.

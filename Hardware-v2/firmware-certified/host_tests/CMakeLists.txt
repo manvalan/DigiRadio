@@ -772,7 +772,8 @@ add_library(net_api
   ../components/net_api/src/diag_codec.cpp
   ../components/net_api/src/diag_endpoint.cpp
   ../components/net_api/src/station_codec.cpp
-  ../components/net_api/src/station_endpoints.cpp)
+  ../components/net_api/src/station_endpoints.cpp
+  ../components/net_api/src/station_answers.cpp)
 target_include_directories(net_api PUBLIC ../components/net_api/include)
 target_link_libraries(net_api PUBLIC commands boot_core svc_stations)
 

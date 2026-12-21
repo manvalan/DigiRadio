@@ -1,17 +1,16 @@
-// uses-cert: stamp-file GOLD 4729-F2C2-7E81-A53E
+// uses-cert: stamp-file GOLD F80C-9567-6017-2E08
 /// @file
 /// The saved stations: gate, loaded list, body, one call of the store, answer.
 
 #include "api/station_endpoints.hpp"
 
-#include <array>
 #include <cstddef>
 #include <optional>
-#include <string_view>
 #include <utility>
 
 #include "api/endpoint_answers.hpp"
 #include "api/json_keys.hpp"
+#include "api/station_answers.hpp"
 #include "api/station_codec.hpp"
 #include "api/status_answers.hpp"
 
@@ -27,33 +26,26 @@ constexpr Route kListRoute{boot::HttpMethod::Get,
 constexpr Route kChangeRoute{boot::HttpMethod::Post,
     commands::CommandId::StationsWrite};
 
-/// Reasons of the store errors, in the order of svc::StationListError.
-constexpr auto kStoreReasons = std::to_array<std::string_view>(
-    {tokens::kFull, tokens::kDuplicate, tokens::kSlotInUse,
-     tokens::kNotFound, tokens::kPersistFailed});
-
-/// The answer to a change the store refused.
-// uses-cert: stamp GOLD C059-1BA6-66D4-9080
-boot::HttpResponse storeRefusal(boot::HttpStatus status,
-                                svc::StationListError error)
+/// 503 with the reason why the saved list cannot be served, or nothing
+/// when it is loaded.
+// uses-cert: stamp GOLD 7F20-B988-F4FB-934B
+std::optional<boot::HttpResponse> listStopOf(
+    svc::StationListCondition condition)
 {
-    return boot::HttpResponse{
-        status,
-        errorAnswer(kStoreReasons[static_cast<std::size_t>(error)])};
-}
-
-/// Status of a refused add or remove.
-// uses-cert: stamp GOLD 7F06-2F56-3AF5-7FDD
-boot::HttpStatus statusOf(svc::StationListError error)
-{
-    return error == svc::StationListError::NotFound
-               ? boot::HttpStatus::NotFound
-               : boot::HttpStatus::Conflict;
+    if (condition == svc::StationListCondition::Loaded) {
+        return std::nullopt;
+    }
+    if (condition == svc::StationListCondition::NotLoaded) {
+        return portFailureResponse(PortDomain::Tuner,
+                                   PortFailure::Unavailable);
+    }
+    return boot::HttpResponse{boot::HttpStatus::ServiceUnavailable,
+                              errorAnswer(tokens::kStationsUnreadable)};
 }
 
 /// The answer that stops a request before its body: the shared refusals,
-/// then 503 while the saved list is not read.
-// uses-cert: stamp GOLD 9573-2DBB-EF3E-0AF8
+/// then 503 while the saved list is not loaded.
+// uses-cert: stamp GOLD 4A59-7D04-0DBD-B764
 std::optional<boot::HttpResponse> stopOf(const boot::HttpRequest &request,
     const Route &route, const ICommandGate &gate,
     const svc::IStationStore &stations)
@@ -61,11 +53,7 @@ std::optional<boot::HttpResponse> stopOf(const boot::HttpRequest &request,
     if (auto refusal = refusalOf(request, route, gate)) {
         return refusal;
     }
-    if (!stations.loaded()) {
-        return portFailureResponse(PortDomain::Tuner,
-                                   PortFailure::Unavailable);
-    }
-    return std::nullopt;
+    return listStopOf(stations.condition());
 }
 
 }  // namespace
@@ -90,7 +78,7 @@ boot::HttpResponse StationsEndpoint::read(
     return okResponse(serializeStations(stations_.list()));
 }
 
-// uses-cert: stamp GOLD 0CC7-AA8F-C6E3-C84D
+// uses-cert: stamp GOLD DB79-4421-F337-D3E0
 boot::HttpResponse StationsEndpoint::save(const boot::HttpRequest &request)
 {
     if (const auto stop =
@@ -104,12 +92,12 @@ boot::HttpResponse StationsEndpoint::save(const boot::HttpRequest &request)
     }
     const auto added = stations_.add(std::move(*station));
     if (!added) {
-        return storeRefusal(statusOf(added.error()), added.error());
+        return stationRefusal(StationChange::Edit, added.error());
     }
     return okResponse(statusAnswer(tokens::kSaved));
 }
 
-// uses-cert: stamp GOLD D061-FE6F-A6E6-0F33
+// uses-cert: stamp GOLD 4345-3664-2CEF-3F2D
 boot::HttpResponse StationRemoveEndpoint::handle(
     const boot::HttpRequest &request)
 {
@@ -124,12 +112,12 @@ boot::HttpResponse StationRemoveEndpoint::handle(
     }
     const auto removed = stations_.removeAt(*index);
     if (!removed) {
-        return storeRefusal(statusOf(removed.error()), removed.error());
+        return stationRefusal(StationChange::Edit, removed.error());
     }
     return okResponse(statusAnswer(tokens::kRemoved));
 }
 
-// uses-cert: stamp GOLD 37D1-445B-93F1-35EE
+// uses-cert: stamp GOLD 62EA-1D8B-E823-4BCB
 boot::HttpResponse StationReorderEndpoint::handle(
     const boot::HttpRequest &request)
 {
@@ -144,8 +132,7 @@ boot::HttpResponse StationReorderEndpoint::handle(
     }
     const auto moved = stations_.reorder(move->from, move->to);
     if (!moved) {
-        // The legacy firmware answers 409 here, not_found included.
-        return storeRefusal(boot::HttpStatus::Conflict, moved.error());
+        return stationRefusal(StationChange::Move, moved.error());
     }
     return okResponse(statusAnswer(tokens::kReordered));
 }
