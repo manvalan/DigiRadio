@@ -1,7 +1,7 @@
-// uses-cert: stamp-file GOLD DF86-C71E-BD91-B80D
+// uses-cert: stamp-file GOLD 4ECA-CBD0-88AD-4C94
 /// @file
 /// ESP-IDF implementation of the password hasher: PBKDF2-HMAC-SHA256 through
-/// mbedtls. Compiled for the target only.
+/// the PSA API of mbedtls 4. Compiled for the target only.
 #pragma once
 
 #include <array>
@@ -16,7 +16,7 @@
 namespace ble_shell {
 
 /// Derives the hash with kPbkdf2Iterations. One call, no decision.
-// uses-cert: stamp GOLD 74BC-7974-5CCC-4C6B
+// uses-cert: stamp GOLD F99E-149C-F12B-8672
 class IdfPasswordHasher final : public ble_maint::IPasswordHasher {
 public:
     /// PBKDF2-HMAC-SHA256 of the password with the salt.
