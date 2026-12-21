@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DD3B-8589-CAF3-A8B5
+// uses-cert: stamp-file GOLD 4D82-FF92-07DE-F7E2
 /// @file
 /// Wi-Fi credentials record: encode whole, decode checked.
 
@@ -45,15 +45,17 @@ bool isWellFormed(std::span<const std::uint8_t> record)
 
 }  // namespace
 
-// uses-cert: stamp GOLD A29E-5403-8CBA-74AB
+// uses-cert: stamp GOLD 86D1-DFD6-171E-7C3B
 std::vector<std::uint8_t> encodeWifiCredentials(
     const WifiCredentials& credentials)
 {
     const std::string_view ssid = credentials.ssid();
     const std::string_view pass = credentials.password().reveal();
-    std::vector<std::uint8_t> record = {
-        kWifiRecordVersion, static_cast<std::uint8_t>(ssid.size()),
-        static_cast<std::uint8_t>(pass.size())};
+    std::vector<std::uint8_t> record;
+    record.reserve(kWifiRecordHeaderBytes + ssid.size() + pass.size());
+    record.push_back(kWifiRecordVersion);
+    record.push_back(static_cast<std::uint8_t>(ssid.size()));
+    record.push_back(static_cast<std::uint8_t>(pass.size()));
     append(record, ssid);
     append(record, pass);
     return record;
