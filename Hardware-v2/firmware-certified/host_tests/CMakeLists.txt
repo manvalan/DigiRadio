@@ -11,12 +11,18 @@ FetchContent_Declare(googletest
   GIT_TAG 52eb8108c5bdec04579160ae17225d66034bd723)
 FetchContent_MakeAvailable(googletest)
 
-add_library(core ../components/core/src/identity.cpp)
+add_library(core
+  ../components/core/src/identity.cpp
+  ../components/core/src/crc32.cpp)
 target_include_directories(core PUBLIC ../components/core/include)
 
 add_executable(core_tests core_tests.cpp)
 target_link_libraries(core_tests PRIVATE core GTest::gtest_main)
 add_test(NAME core_tests COMMAND core_tests)
+
+add_executable(core_crc32_tests core_crc32_tests.cpp)
+target_link_libraries(core_crc32_tests PRIVATE core GTest::gtest_main)
+add_test(NAME core_crc32_tests COMMAND core_crc32_tests)
 
 add_library(boot_core
   ../components/boot_core/src/safe_image_scanner.cpp
@@ -320,7 +326,6 @@ target_include_directories(commands INTERFACE ../components/commands/include)
 
 add_library(ble_maint
   ../components/ble_maint/src/maintenance_password.cpp
-  ../components/ble_maint/src/crc32.cpp
   ../components/ble_maint/src/password_record.cpp
   ../components/ble_maint/src/password_set_policy.cpp
   ../components/ble_maint/src/brute_force_guard.cpp
@@ -341,7 +346,7 @@ add_library(ble_maint
   ../components/ble_maint/src/session_gate.cpp
   ../components/ble_maint/src/ble_password_endpoint.cpp)
 target_include_directories(ble_maint PUBLIC ../components/ble_maint/include)
-target_link_libraries(ble_maint PUBLIC commands boot_core)
+target_link_libraries(ble_maint PUBLIC commands boot_core core)
 
 add_executable(maintenance_password_tests
   ble_maint/maintenance_password_tests.cpp)
