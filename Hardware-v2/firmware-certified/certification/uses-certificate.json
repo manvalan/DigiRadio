@@ -28,7 +28,7 @@
       "gold": 605
     },
     "function": {
-      "gold": 2518
+      "gold": 2520
     }
   },
   "failures": {},
@@ -42583,12 +42583,12 @@
       "path": "components/services/include/svc/clock.hpp",
       "language": "cpp",
       "lines": [
-        1,
-        33
+        2,
+        38
       ],
-      "sha256": "8acfca73e4f1a23e4c00b0078d5ad835512a94c3df8a8e365895a51d1973aa84",
+      "sha256": "a30ecb96ccbbc384ef6945794ac27793825e41f2616d3c42bd1ed34a88f678d9",
       "metrics": {
-        "length_lines": 33,
+        "length_lines": 36,
         "max_line_width": 73,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -42599,7 +42599,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "4C23-DB5F-8006-BF81",
+      "stamp": "A0A1-58C7-BB12-ED14",
       "children": [
         {
           "kind": "class",
@@ -42607,24 +42607,24 @@
           "path": "components/services/include/svc/clock.hpp",
           "language": "cpp",
           "lines": [
-            20,
-            31
+            22,
+            36
           ],
-          "sha256": "ff3207927ae9a6620eea1a1342fe9b05aa9fedb52c736c8c831f095ffe8c223d",
+          "sha256": "6e6b68bb5abe90eeeed72705045c7094a9a4d6700e1bb651358bece2f6fed3d7",
           "metrics": {
             "field_count": 1,
-            "method_count": 2,
-            "length_lines": 12,
+            "method_count": 3,
+            "length_lines": 15,
             "has_docstring": true,
             "is_public": true,
             "undocumented_public_members": 0,
-            "weighted_complexity": 3
+            "weighted_complexity": 4
           },
           "violations": [],
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "5A4E-80FF-3941-FE9B",
+          "stamp": "9F94-1CB8-0E0F-B6C7",
           "children": []
         }
       ]
@@ -44158,13 +44158,13 @@
       "path": "components/services/src/clock.cpp",
       "language": "cpp",
       "lines": [
-        1,
-        21
+        2,
+        26
       ],
-      "sha256": "c977f909ab2f10c0414225bb153149fd80b7a9706d538cbdf9bf89bce1a70b9d",
+      "sha256": "ea640ed320e894e6424f6214e888f0f5b0fb0f5c1037743436c8578aea2d8a0e",
       "metrics": {
-        "length_lines": 21,
-        "max_line_width": 59,
+        "length_lines": 23,
+        "max_line_width": 66,
         "todo_count": 0,
         "magic_numbers": 0,
         "mutable_globals": 0,
@@ -44174,7 +44174,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "7FBF-9660-C5B5-50F5",
+      "stamp": "F113-DDF6-F317-A1E9",
       "children": [
         {
           "kind": "class",
@@ -44182,18 +44182,18 @@
           "path": "components/services/src/clock.cpp",
           "language": "cpp",
           "lines": [
-            10,
-            19
+            12,
+            24
           ],
-          "sha256": "b81d48f41cab26dce15857aea0963fbb02519d6960629bc59f190a145ef31457",
+          "sha256": "9cfb653f082676153583233dc26f7a09ba045567cf1b9c30bd65eadc97caa01b",
           "metrics": {
-            "length_lines": 10
+            "length_lines": 12
           },
           "violations": [],
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "B755-960A-10B4-3009",
+          "stamp": "A941-B85D-D959-ED0B",
           "children": [
             {
               "kind": "function",
@@ -44201,10 +44201,10 @@
               "path": "components/services/src/clock.cpp",
               "language": "cpp",
               "lines": [
-                10,
-                17
+                12,
+                19
               ],
-              "sha256": "00d48b307afd958fad930f2443296e23b0c2ee1c2bfa037ffc986edf73d0be54",
+              "sha256": "3ca40eed3de0c54ff164efbc1c5997e6b093c71f84e79cbb4697921ede32133a",
               "metrics": {
                 "cyclomatic_complexity": 2,
                 "parameter_count": 1,
@@ -44227,7 +44227,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "CF90-FF29-7C8A-993C",
+              "stamp": "3EB6-9E41-F3A0-5ED3",
               "children": []
             },
             {
@@ -44236,10 +44236,10 @@
               "path": "components/services/src/clock.cpp",
               "language": "cpp",
               "lines": [
-                19,
-                19
+                22,
+                22
               ],
-              "sha256": "6c69ca30f3fb4bfe895a07426bf447f384fc1695958c1d2349bce972d302bc83",
+              "sha256": "01b901c75d9e5b63510595e393cbc48dff407d93fbd93d33b6f13aa33c08dedc",
               "metrics": {
                 "cyclomatic_complexity": 1,
                 "parameter_count": 0,
@@ -44262,7 +44262,42 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "D1E3-6F93-38B5-6D3D",
+              "stamp": "5CC4-97C6-5CA4-31DF",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "svc::Clock::markSynced",
+              "path": "components/services/src/clock.cpp",
+              "language": "cpp",
+              "lines": [
+                24,
+                24
+              ],
+              "sha256": "65990cd6f97a0f8e99b9c0babe7bea75fc0bdd46add9da0784e203a7bbd5b160",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 1,
+                "max_line_width": 66,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "0939-5348-67E5-38E2",
               "children": []
             }
           ]
@@ -110029,13 +110064,13 @@
       "path": "host_tests/services/clock_tests.cpp",
       "language": "cpp",
       "lines": [
-        1,
-        23
+        2,
+        35
       ],
-      "sha256": "32ee86e6de3983fc05a5682f76d80f046e6f0d5f044d39affbb2debdb2c64e88",
+      "sha256": "6bea48c438e8e05d1d078362ecd08a5300b383e6bc3779c1442dc74f964cce2c",
       "metrics": {
-        "length_lines": 23,
-        "max_line_width": 52,
+        "length_lines": 33,
+        "max_line_width": 62,
         "todo_count": 0,
         "magic_numbers": 0,
         "mutable_globals": 0,
@@ -110045,16 +110080,16 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "4582-616E-D9FD-929E",
+      "stamp": "C7D4-1220-C41A-839F",
       "children": [
         {
           "kind": "function",
-          "name": "TEST",
+          "name": "TEST(Clock,GivesNoTimeBeforeTheSynchronization)",
           "path": "host_tests/services/clock_tests.cpp",
           "language": "cpp",
           "lines": [
-            14,
-            21
+            16,
+            23
           ],
           "sha256": "5be2c9b95430a3d586eb6ca2545696c9bc94b3af7f25f17789bf6adb6a94709d",
           "metrics": {
@@ -110079,7 +110114,42 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "5494-EBCF-F345-FC00",
+          "stamp": "3BFB-15AB-C3CB-DF49",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(Clock,GivesTheTimeOfRomeOnceSynchronized)",
+          "path": "host_tests/services/clock_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            25,
+            33
+          ],
+          "sha256": "47e489421fec2c988f40371bb091ab0cbfb413f4413d8e470b8ac5a8dc0819ba",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 9,
+            "max_line_width": 62,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "75EA-6A31-AF31-9765",
           "children": []
         }
       ]
@@ -119121,5 +119191,5 @@
       ]
     }
   ],
-  "certificate_id": "97D1-9161-3078-2725"
+  "certificate_id": "FF20-DE0D-7A63-B3D8"
 }

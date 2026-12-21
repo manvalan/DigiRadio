@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4C23-DB5F-8006-BF81
+// uses-cert: stamp-file GOLD A0A1-58C7-BB12-ED14
 /// @file
 /// The local time, valid only after the clock was synchronized.
 #pragma once
@@ -18,9 +18,12 @@ enum class ClockError : std::uint8_t { NotSynced };
 
 /// Gives the time of Rome once somebody has synchronized the device; the
 /// instant comes from the caller.
-// uses-cert: stamp GOLD 5A4E-80FF-3941-FE9B
+// uses-cert: stamp GOLD 9F94-1CB8-0E0F-B6C7
 class Clock {
 public:
+    /// Records that the time of the device is now right.
+    void markSynced() noexcept;
+
     /// The local time at the instant, or NotSynced.
     [[nodiscard]] std::expected<LocalTime, ClockError> now(
         std::int64_t epochSeconds) const;
