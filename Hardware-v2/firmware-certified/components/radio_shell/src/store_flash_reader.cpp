@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 178E-4FB6-5BEE-8DA0
+// uses-cert: stamp-file GOLD 03D8-7F3B-968C-2ECF
 /// @file
 /// Translation of store offsets into flash addresses.
 
@@ -14,10 +14,14 @@ StoreFlashReader::StoreFlashReader(const IFlashChipApi& chip) noexcept
 {
 }
 
-// uses-cert: stamp GOLD B28C-99B0-1BB7-F663
+// uses-cert: stamp GOLD 12B8-8AB6-F18D-4CCB
 radio::RadioResult<std::size_t> StoreFlashReader::read(
     std::size_t offset, std::span<std::uint8_t> out) const
 {
+    // Written as a subtraction so that no offset can wrap the sum.
+    if (offset > radio::kStoreSize || out.size() > radio::kStoreSize - offset) {
+        return std::unexpected(radio::RadioError::BadArgument);
+    }
     const auto address =
         static_cast<std::uint32_t>(radio::kStoreFlashOffset + offset);
     static_cast<void>(chip_.readChip(address, out));

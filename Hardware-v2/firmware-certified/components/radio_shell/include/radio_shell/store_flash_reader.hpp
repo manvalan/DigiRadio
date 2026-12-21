@@ -13,7 +13,7 @@
 namespace radio_shell {
 
 /// The image store over the flash seam, which must outlive it. Read-only.
-// uses-cert: stamp GOLD 6B4B-C451-19A5-1D41
+// uses-cert: stamp GOLD D79A-6A36-1624-0721
 class StoreFlashReader final : public radio::IFlashReader {
 public:
     /// Reads the chip through the given seam.
