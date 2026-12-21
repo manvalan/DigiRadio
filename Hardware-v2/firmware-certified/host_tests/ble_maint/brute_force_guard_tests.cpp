@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 582D-8E10-65EA-65E4
+// uses-cert: stamp-file GOLD DDDA-8F16-64C4-8025
 /// @file
 /// Host tests of the brute-force guard: the wait grows after each failure.
 
@@ -170,4 +170,17 @@ TEST(BruteForceGuard, WaitIsRightBeyondTheCounterWrap)
     EXPECT_EQ(guard.waitMs(startMs), kBleBaseWaitMs);
     EXPECT_EQ(guard.waitMs(startMs + kElapsedInsideWaitMs),
               kBleBaseWaitMs - kElapsedInsideWaitMs);
+}
+
+/// A wait that starts below 2^32 ms and ends above it is still the whole wait.
+// uses-cert: stamp GOLD F855-4654-4323-3A98
+TEST(BruteForceGuard, WaitThatCrossesTheCounterWrapIsWhole)
+{
+    const std::uint64_t startMs = kCounterWrapMs - kFirstFailureMs;
+    BruteForceGuard guard;
+    recordFailures(guard, kBleFailuresBeforeWait, startMs);
+    EXPECT_EQ(guard.waitMs(startMs), kBleBaseWaitMs);
+    EXPECT_EQ(guard.waitMs(startMs + kElapsedInsideWaitMs),
+              kBleBaseWaitMs - kElapsedInsideWaitMs);
+    EXPECT_EQ(guard.waitMs(startMs + kBleBaseWaitMs), 0U);
 }

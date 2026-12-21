@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 65A7-5EFE-4542-AC13
+// uses-cert: stamp-file GOLD 9BEC-FEAF-E632-2551
 /// @file
 /// Host tests of the password set policy: who may set or change the password.
 
@@ -14,7 +14,7 @@
 #include "ble_maint/maintenance_password.hpp"
 #include "ble_maint/password_check.hpp"
 #include "ble_maint/password_set_policy.hpp"
-#include "ble_maint/srp_verifier_record.hpp"
+#include "ble_maint/password_record.hpp"
 #include "srp_record_test_constants.hpp"
 
 namespace {
@@ -25,7 +25,7 @@ using ble_maint::PasswordMatch;
 using ble_maint::PasswordSetPolicy;
 using ble_maint::SetDecision;
 using ble_maint::SetRequest;
-using ble_maint::SrpVerifierRecord;
+using ble_maint::PasswordRecord;
 
 /// A password with a distinctive text, sent by the client as current.
 constexpr std::string_view kCurrentText = "correct horse battery";
@@ -38,7 +38,7 @@ constexpr std::size_t kOneComparison = 1;
 
 /// A check that counts the comparisons it is asked for, in an outside
 /// counter, and answers one fixed outcome to every comparison.
-// uses-cert: stamp GOLD 1451-B8B5-51D2-4BE9
+// uses-cert: stamp GOLD 437D-9C29-FD3B-A6AA
 class CountingCheck : public IPasswordCheck {
 public:
     /// Creates a check that counts into asked and answers the given outcome.
@@ -49,9 +49,9 @@ public:
     }
 
     /// Counts the comparison and answers the fixed outcome.
-        // uses-cert: stamp GOLD FED3-FFA0-EC6B-1E66
+        // uses-cert: stamp GOLD 67E8-8936-E96F-B16A
         PasswordMatch matches(const MaintenancePassword&,
-                          const SrpVerifierRecord&) const override
+                          const PasswordRecord&) const override
     {
         ++asked_;
         return answer_;
@@ -63,13 +63,14 @@ private:
 };
 
 /// A stored record of the maximal verifier length.
-// uses-cert: stamp GOLD E641-8A4D-10A8-D189
-SrpVerifierRecord storedRecord()
+// uses-cert: stamp GOLD 779D-6CF5-408E-1749
+PasswordRecord storedRecord()
 {
     const std::array<std::uint8_t, ble_maint::kSrpSaltBytes> salt{};
     const std::vector<std::uint8_t> verifier(
         ble_maint::kSrpVerifierMaxBytes, ble_maint_test::kVerifierFill);
-    return SrpVerifierRecord::make(salt, verifier).value();
+    const ble_maint::PasswordHash hash{};
+    return PasswordRecord::make(salt, verifier, hash).value();
 }
 
 /// The password the client sends as current.
@@ -110,35 +111,35 @@ TEST(PasswordSetPolicy, FirstSetIgnoresAnyCurrentPasswordWithoutComparison)
     EXPECT_EQ(asked, kNoComparison);
 }
 
-// uses-cert: stamp GOLD E4BE-2C45-5ED0-9CA5
+// uses-cert: stamp GOLD 6940-40AD-BAAF-570E
 TEST(PasswordSetPolicy, StoredRecordWithoutCurrentIsAlreadySet)
 {
     std::size_t asked = 0;
     const CountingCheck check(asked, PasswordMatch::Mismatch);
-    const SrpVerifierRecord record = storedRecord();
+    const PasswordRecord record = storedRecord();
     EXPECT_EQ(decideWith(check, SetRequest{&record, nullptr}),
               SetDecision::RefusedAlreadySet);
     EXPECT_EQ(asked, kNoComparison);
 }
 
-// uses-cert: stamp GOLD 284D-48EE-2453-55CB
+// uses-cert: stamp GOLD 8A31-7448-9A8A-CA2B
 TEST(PasswordSetPolicy, MatchingCurrentPasswordIsAllowed)
 {
     std::size_t asked = 0;
     const CountingCheck check(asked, PasswordMatch::Match);
-    const SrpVerifierRecord record = storedRecord();
+    const PasswordRecord record = storedRecord();
     const MaintenancePassword current = currentPassword();
     EXPECT_EQ(decideWith(check, SetRequest{&record, &current}),
               SetDecision::Allowed);
     EXPECT_EQ(asked, kOneComparison);
 }
 
-// uses-cert: stamp GOLD 19DD-E2F9-B09E-1172
+// uses-cert: stamp GOLD 0393-5B67-AD04-0B70
 TEST(PasswordSetPolicy, WrongCurrentPasswordIsRefused)
 {
     std::size_t asked = 0;
     const CountingCheck check(asked, PasswordMatch::Mismatch);
-    const SrpVerifierRecord record = storedRecord();
+    const PasswordRecord record = storedRecord();
     const MaintenancePassword current = currentPassword();
     EXPECT_EQ(decideWith(check, SetRequest{&record, &current}),
               SetDecision::RefusedWrongCurrent);

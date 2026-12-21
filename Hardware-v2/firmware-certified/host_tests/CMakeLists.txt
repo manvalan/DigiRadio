@@ -145,6 +145,7 @@ add_library(boot_shell_logic
   ../components/boot_shell/src/idf_boot_button.cpp
   ../components/boot_shell/src/nvs_read_only_session.cpp
   ../components/boot_shell/src/safe_wifi_credentials.cpp
+  ../components/boot_shell/src/nvs_blob_store.cpp
   ../components/boot_shell/src/wifi_station.cpp
   ../components/boot_shell/src/endpoint_route.cpp
   ../components/boot_shell/src/upload_route.cpp
@@ -267,6 +268,10 @@ add_executable(self_test_runner_tests boot_shell/self_test_runner_tests.cpp)
 target_link_libraries(self_test_runner_tests PRIVATE boot_shell_fakes
   GTest::gtest_main)
 add_test(NAME self_test_runner_tests COMMAND self_test_runner_tests)
+add_executable(nvs_blob_store_tests boot_shell/nvs_blob_store_tests.cpp)
+target_link_libraries(nvs_blob_store_tests PRIVATE boot_shell_fakes
+  GTest::gtest_main)
+add_test(NAME nvs_blob_store_tests COMMAND nvs_blob_store_tests)
 add_executable(confirm_task_tests boot_shell/confirm_task_tests.cpp)
 target_link_libraries(confirm_task_tests PRIVATE boot_shell_fakes
   GTest::gtest_main)
@@ -286,13 +291,18 @@ target_include_directories(commands INTERFACE ../components/commands/include)
 add_library(ble_maint
   ../components/ble_maint/src/maintenance_password.cpp
   ../components/ble_maint/src/crc32.cpp
-  ../components/ble_maint/src/srp_verifier_record.cpp
+  ../components/ble_maint/src/password_record.cpp
   ../components/ble_maint/src/password_set_policy.cpp
   ../components/ble_maint/src/brute_force_guard.cpp
   ../components/ble_maint/src/advertising_policy.cpp
-  ../components/ble_maint/src/ble_command_filter.cpp)
+  ../components/ble_maint/src/ble_command_filter.cpp
+  ../components/ble_maint/src/wifi_set_request.cpp
+  ../components/ble_maint/src/flat_json.cpp
+  ../components/ble_maint/src/constant_time.cpp
+  ../components/ble_maint/src/hash_password_check.cpp
+  ../components/ble_maint/src/password_record_factory.cpp)
 target_include_directories(ble_maint PUBLIC ../components/ble_maint/include)
-target_link_libraries(ble_maint PUBLIC commands)
+target_link_libraries(ble_maint PUBLIC commands boot_core)
 
 add_executable(maintenance_password_tests
   ble_maint/maintenance_password_tests.cpp)
@@ -300,14 +310,32 @@ target_link_libraries(maintenance_password_tests PRIVATE ble_maint
   GTest::gtest_main)
 add_test(NAME maintenance_password_tests COMMAND maintenance_password_tests)
 
+add_executable(wifi_set_request_tests ble_maint/wifi_set_request_tests.cpp)
+target_link_libraries(wifi_set_request_tests PRIVATE ble_maint
+  GTest::gtest_main)
+add_test(NAME wifi_set_request_tests COMMAND wifi_set_request_tests)
+
+add_executable(hash_password_check_tests
+  ble_maint/hash_password_check_tests.cpp)
+target_link_libraries(hash_password_check_tests PRIVATE ble_maint
+  GTest::gtest_main)
+add_test(NAME hash_password_check_tests COMMAND hash_password_check_tests)
+
+add_executable(password_record_factory_tests
+  ble_maint/password_record_factory_tests.cpp)
+target_link_libraries(password_record_factory_tests PRIVATE ble_maint
+  GTest::gtest_main)
+add_test(NAME password_record_factory_tests
+  COMMAND password_record_factory_tests)
+
 add_executable(crc32_tests ble_maint/crc32_tests.cpp)
 target_link_libraries(crc32_tests PRIVATE ble_maint GTest::gtest_main)
 add_test(NAME crc32_tests COMMAND crc32_tests)
 
-add_executable(srp_verifier_record_tests ble_maint/srp_verifier_record_tests.cpp)
-target_link_libraries(srp_verifier_record_tests PRIVATE ble_maint
+add_executable(password_record_tests ble_maint/password_record_tests.cpp)
+target_link_libraries(password_record_tests PRIVATE ble_maint
   GTest::gtest_main)
-add_test(NAME srp_verifier_record_tests COMMAND srp_verifier_record_tests)
+add_test(NAME password_record_tests COMMAND password_record_tests)
 
 add_executable(password_set_policy_tests ble_maint/password_set_policy_tests.cpp)
 target_link_libraries(password_set_policy_tests PRIVATE ble_maint

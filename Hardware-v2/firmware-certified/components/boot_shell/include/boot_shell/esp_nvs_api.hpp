@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F50F-43E5-AA06-7311
+// uses-cert: stamp-file GOLD F01E-8DFB-C5E0-03F3
 /// @file
 /// Seam over the ESP-IDF NVS calls used for the abnormal-reset counter.
 #pragma once
@@ -13,7 +13,7 @@ namespace boot_shell {
 
 /// Access to the NVS namespaces of the board. The interface has no erase
 /// operation: the boot shell cannot erase NVS through it.
-// uses-cert: stamp GOLD CD78-E114-F86D-36CA
+// uses-cert: stamp GOLD 93E3-243B-5317-C16E
 class IEspNvsApi {
 public:
     /// Lets the concrete seam release its resources.
@@ -44,6 +44,24 @@ public:
     [[nodiscard]] virtual EspResult<void> setU8(NvsSessionId session,
                                                 const char* key,
                                                 std::uint8_t value) = 0;
+
+    /// Reads the blob stored under the key into the buffer. Returns the bytes
+    /// written; a blob longer than the buffer fails with
+    /// kEspErrNvsInvalidLength.
+    [[nodiscard]] virtual EspResult<std::size_t> getBlob(
+        NvsSessionId session, const char* key,
+        std::span<std::uint8_t> buffer) = 0;
+
+    /// Stores a blob under the key, not yet committed.
+    [[nodiscard]] virtual EspResult<void> setBlob(
+        NvsSessionId session, const char* key,
+        std::span<const std::uint8_t> bytes) = 0;
+
+    /// Removes one key of the namespace, not yet committed. It removes no
+    /// namespace and no partition; a missing key fails with
+    /// kEspErrNvsNotFound.
+    [[nodiscard]] virtual EspResult<void> eraseKey(NvsSessionId session,
+                                                   const char* key) = 0;
 
     /// Makes the stored values of the namespace durable.
     [[nodiscard]] virtual EspResult<void> commit(NvsSessionId session) = 0;

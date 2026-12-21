@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD ADB3-33F4-26FC-6F49
+// uses-cert: stamp-file GOLD 0408-93A4-4718-83C8
 /// @file
 /// Tests of the reset history: the reset kind from the chip code, and the
 /// abnormal-reset counter in the boot guard's NVS namespace only.
@@ -155,12 +155,12 @@ TEST_F(HistoryTest, WritesOpenOnlyTheBootGuardNamespace)
     }
 }
 
-// uses-cert: stamp GOLD 000D-9F81-7F3D-E46C
+// uses-cert: stamp GOLD B229-864C-CD02-CE3E
 TEST_F(HistoryTest, EveryStoreClosesItsSession)
 {
     static_cast<void>(storeKnownCount());
     EXPECT_TRUE(nvs_.state.openSessions.empty());
-    EXPECT_EQ(nvs_.state.closes, 1);
+    EXPECT_EQ(nvs_.state.counts.closes, 1);
 }
 
 // uses-cert: stamp GOLD 98FD-3E99-5936-2755
@@ -172,14 +172,14 @@ TEST_F(HistoryTest, OpenFailureIsWriteFailed)
     EXPECT_EQ(stored.error(), HistoryError::WriteFailed);
 }
 
-// uses-cert: stamp GOLD 527D-63C2-18B9-C158
+// uses-cert: stamp GOLD BEF0-C78A-EC7D-013C
 TEST_F(HistoryTest, SetFailureIsWriteFailedAndStillCloses)
 {
     nvs_.state.faults.set = boot_shell_test::kEspErrNvsFailed;
     const auto stored = storeKnownCount();
     ASSERT_FALSE(stored.has_value());
     EXPECT_EQ(stored.error(), HistoryError::WriteFailed);
-    EXPECT_EQ(nvs_.state.closes, 1);
+    EXPECT_EQ(nvs_.state.counts.closes, 1);
 }
 
 // uses-cert: stamp GOLD A4BB-8743-287B-4E45

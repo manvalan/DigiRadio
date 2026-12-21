@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B662-8863-E99C-F232
+// uses-cert: stamp-file GOLD 17CE-2563-EDC6-CCA6
 /// @file
 /// Host tests of the self-test runner: each of the six checks records the
 /// outcome the board really shows, and a check that did not run stays NotRun.
@@ -42,7 +42,7 @@ using boot_shell_test::FakeHttpExchange;
 
 /// Fixture: the runner over fake sources, with a real HTTP server, probe,
 /// monitor and slot table, so that every check reads a real condition.
-// uses-cert: stamp GOLD 3EB9-4530-FAEB-5061
+// uses-cert: stamp GOLD 8093-CBF6-0973-DB9D
 class SelfTestRunnerFixture : public boot_shell_test::OtaFixture {
 protected:
     /// Outcome the runner recorded for the check.
@@ -76,10 +76,10 @@ protected:
 
     /// Expects that no NVS value was stored or namespace opened for writing,
     /// and that no OTA write or board change reached the flash.
-    // uses-cert: stamp GOLD 6769-9595-26D4-5407
+    // uses-cert: stamp GOLD 2314-2EAA-8051-7B71
     void expectNothingWritten() const
     {
-        EXPECT_EQ(runtime_.nvs.state.writes, 0);
+        EXPECT_EQ(runtime_.nvs.state.counts.writes, 0);
         EXPECT_EQ(ota_.state.calls.begins, 0);
         EXPECT_EQ(ota_.state.calls.ends, 0);
         EXPECT_EQ(ota_.state.calls.setBoots, 0);
