@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7613-582D-1067-981A
+// uses-cert: stamp-file GOLD 9045-BF55-2019-C8E0
 /// @file
 /// Test doubles of the radio service: a chip that boots either band and
 /// answers the tuners, the analog side and the watchdog.
@@ -21,7 +21,7 @@ namespace radio_test {
 
 /// The boot chip, made to run the application that was loaded and to answer
 /// the status and list queries of the tuners.
-// uses-cert: stamp GOLD CEB8-7F07-0BAE-57EB
+// uses-cert: stamp GOLD F4A0-A588-F445-EC1F
 class ServiceChip final : public platform::ISpiDevice {
 public:
     /// The inner chip must outlive this one.
@@ -33,12 +33,12 @@ public:
     [[nodiscard]] std::size_t transfers() const noexcept { return count_; }
 
     /// Forwards the transfer, then adds what a tuner expects.
-    // uses-cert: stamp GOLD A084-2468-EAA5-959D
+    // uses-cert: stamp GOLD 432C-BCDF-4026-A626
     [[nodiscard]] platform::PlatformResult<std::size_t> transfer(
         std::span<const std::uint8_t> out,
         std::span<std::uint8_t> in) override
     {
-        watch(out);
+        watch(out, in.size());
         auto done = inner_.transfer(out, in);
         if (!in.empty()) {
             dress(in);
@@ -47,11 +47,11 @@ public:
     }
 
 private:
-    // uses-cert: stamp GOLD 9F03-415A-A313-8C32
-    void watch(std::span<const std::uint8_t> out)
+    // uses-cert: stamp GOLD 7750-7B72-5A33-0E21
+    void watch(std::span<const std::uint8_t> out, std::size_t wanted)
     {
         ++count_;
-        if (out.size() <= 1) {
+        if (wanted != 0) {
             return;
         }
         last_ = out.front();
