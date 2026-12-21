@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 52BB-22F8-29E4-62A1
+// uses-cert: stamp-file GOLD 40D6-0B77-F2E6-7648
 /// @file
 /// Checks of an alarm.
 
@@ -33,13 +33,32 @@ std::expected<void, AlarmError> checkTime(const AlarmTime& time) noexcept
     return {};
 }
 
+/// Checks that TurnOn has a station and that the station can be tuned.
+// uses-cert: stamp GOLD 59A4-7396-D73D-C2EF
+std::expected<void, AlarmError> checkStation(const AlarmSpec& spec)
+{
+    if (!spec.station) {
+        if (spec.action == AlarmAction::TurnOn) {
+            return std::unexpected(AlarmError::MissingStation);
+        }
+        return {};
+    }
+    if (!checkTuneTarget(*spec.station)) {
+        return std::unexpected(AlarmError::BadStation);
+    }
+    return {};
+}
+
 }  // namespace
 
-// uses-cert: stamp GOLD E39E-4738-F829-FF7D
+// uses-cert: stamp GOLD 6766-B932-4C05-7F57
 std::expected<Alarm, AlarmError> Alarm::create(const AlarmSpec& spec)
 {
     if (const auto time = checkTime(spec.time); !time) {
         return std::unexpected(time.error());
+    }
+    if (const auto station = checkStation(spec); !station) {
+        return std::unexpected(station.error());
     }
     return Alarm(spec);
 }

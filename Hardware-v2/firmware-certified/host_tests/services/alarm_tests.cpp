@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD ED90-F045-9727-DCF3
+// uses-cert: stamp-file GOLD 1914-CCCC-41D8-9396
 /// @file
 /// Tests of one alarm and of its limits.
 #include <gtest/gtest.h>
@@ -63,6 +63,33 @@ TEST(Alarm, RefusesNoDayAndUnknownDays)
     EXPECT_EQ(refusal(at(0, 0, kNoDay)), AlarmError::BadDays);
     EXPECT_EQ(refusal(at(0, 0, kDaysAboveRange)), AlarmError::BadDays);
     EXPECT_EQ(refusal(at(0, 0, kBelowZero)), AlarmError::BadDays);
+}
+
+/// A spec that turns the radio on with that station.
+// uses-cert: stamp GOLD F500-D440-81A2-3772
+AlarmSpec turnOn(std::optional<svc::TuneTarget> station)
+{
+    AlarmSpec spec;
+    spec.station = station;
+    return spec;
+}
+
+// uses-cert: stamp GOLD B731-2258-1B7F-C8A6
+TEST(Alarm, NeedsAStationToTurnOn)
+{
+    EXPECT_EQ(refusal(turnOn(std::nullopt)), AlarmError::MissingStation);
+    EXPECT_FALSE(refusal(turnOn(svc::TuneTarget{kFmKhz})));
+    EXPECT_FALSE(refusal(turnOn(svc::DabTarget{kDabIndex})));
+}
+
+// uses-cert: stamp GOLD 854F-2B03-18EC-05FE
+TEST(Alarm, RefusesAStationThatCannotBeTuned)
+{
+    EXPECT_EQ(refusal(turnOn(svc::TuneTarget{kFmOffRasterKhz})),
+              AlarmError::BadStation);
+    AlarmSpec off = turnOn(svc::DabTarget{kDabIndexAboveRange});
+    off.action = svc::AlarmAction::TurnOff;
+    EXPECT_EQ(refusal(off), AlarmError::BadStation);
 }
 
 }  // namespace
