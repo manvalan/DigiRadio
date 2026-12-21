@@ -692,3 +692,9 @@ add_executable(nvs_services_store_tests
 target_link_libraries(nvs_services_store_tests PRIVATE svc_shell_lib
   boot_shell_fakes GTest::gtest_main)
 add_test(NAME nvs_services_store_tests COMMAND nvs_services_store_tests)
+
+add_executable(no_whole_erase_tests services_shell/no_whole_erase_tests.cpp)
+target_compile_definitions(no_whole_erase_tests PRIVATE
+  DIGIRADIO_COMPONENTS_DIR="${CMAKE_CURRENT_SOURCE_DIR}/../components")
+target_link_libraries(no_whole_erase_tests PRIVATE GTest::gtest_main)
+add_test(NAME no_whole_erase_tests COMMAND no_whole_erase_tests)
