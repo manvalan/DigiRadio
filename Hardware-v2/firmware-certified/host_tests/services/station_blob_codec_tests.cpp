@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 16BB-A351-0CF7-C554
+// uses-cert: stamp-file GOLD 1294-BF08-E3D7-62A6
 /// @file
 /// Tests of the stored form of the station list.
 #include <gtest/gtest.h>
@@ -98,6 +98,16 @@ void expectCorrupt(const std::vector<std::uint8_t>& bytes)
     const auto decoded = StationBlobCodec::decode(bytes);
     ASSERT_FALSE(decoded.has_value());
     EXPECT_EQ(decoded.error(), StationBlobError::Corrupt);
+}
+
+/// A different FM station for each number, with the longest name.
+// uses-cert: stamp GOLD B4D3-B8E6-3B81-4A02
+svc::Station longNamed(std::size_t number)
+{
+    const auto offset =
+        static_cast<std::uint32_t>(number) * kListSpacingKhz;
+    return *svc::Station::fm(kLowestFmKhz + offset,
+                             *svc::StationName::create(kLongestName));
 }
 
 }  // namespace
@@ -232,4 +242,51 @@ TEST(StationBlobCodecTest, RefusesFieldsThatEncodeNeverWrites)
     expectCorrupt(patched(svc::kStationNameLengthOffset, kNameLengthTooLong));
     expectCorrupt(patched(svc::kStationHasSidOffset, 1));
     expectCorrupt(patched(svc::kStationHasCidOffset, 1));
+}
+
+/// Values outside the limits of a station are refused, also when the DAB
+/// index would be valid once shortened to a byte.
+// uses-cert: stamp GOLD 5B38-7692-CB72-737D
+TEST(StationBlobCodecTest, RefusesValuesOutsideTheLimits)
+{
+    expectCorrupt(patched(svc::kStationTargetOffset, 1));
+    expectCorrupt(patched(svc::kStationSlotOffset, kSlotAboveRange));
+    expectCorrupt(patched(svc::kStationNameLengthOffset, 0));
+    StationList list;
+    ASSERT_TRUE(list.add(dabStation({kDabIndex})).has_value());
+    auto bytes = StationBlobCodec::encode(list);
+    const std::size_t target =
+        svc::kStationBlobHeaderBytes + svc::kStationTargetOffset;
+    bytes[target] = kDabIndexAboveRange;
+    expectCorrupt(resealed(bytes));
+    bytes[target] = kDabIndex;
+    bytes[target + 1] = 1;
+    expectCorrupt(resealed(bytes));
+}
+
+/// A good first record does not save a blob with a bad or repeated second.
+// uses-cert: stamp GOLD 8BD7-DCEF-98E3-F842
+TEST(StationBlobCodecTest, NeverReturnsPartOfAList)
+{
+    auto bytes = encodedFm();
+    const std::vector<std::uint8_t> record(
+        bytes.begin() + svc::kStationBlobHeaderBytes,
+        bytes.end() - svc::kStationBlobWordBytes);
+    bytes[svc::kStationBlobCountOffset] = 2;
+    bytes.insert(bytes.end() - svc::kStationBlobWordBytes, record.begin(),
+                 record.end());
+    expectCorrupt(resealed(bytes));
+}
+
+/// Twenty stations with names of 32 bytes come back in their order.
+// uses-cert: stamp GOLD 5CDC-083C-A7B4-A9D1
+TEST(StationBlobCodecTest, RoundTripsAFullListOfLongestNames)
+{
+    StationList list;
+    for (std::size_t number = 0; number < kListCapacity; ++number) {
+        ASSERT_TRUE(list.add(longNamed(number)).has_value());
+    }
+    expectRoundTrip(list);
+    EXPECT_EQ(StationBlobCodec::encode(list).size(),
+              kEmptyBlobBytes + kListCapacity * svc::kStationRecordBytes);
 }
