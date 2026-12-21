@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8A45-7165-2CFD-75DA
+// uses-cert: stamp-file GOLD C784-B4EF-FADC-6D81
 /// @file
 /// Exact text of the "store" member of the radio object.
 
@@ -37,18 +37,18 @@ TEST(StoreMember, saysOnlyThatTheStoreIsAbsent)
 }
 
 /// A valid store lists every image with its size and CRC.
-// uses-cert: stamp GOLD 032D-1847-EFB5-4FE0
+// uses-cert: stamp GOLD 2DAF-9CFA-660D-7233
 TEST(StoreMember, listsTheImagesOfAValidStore)
 {
     EXPECT_EQ(renderStoreMember(validStore()),
               R"({"state":"valid",)"
               R"("patch":{"size":100,"crc":"0x821D3E85"},)"
               R"("dab":{"size":5000,"crc":"0xA9B24858"},)"
-              R"("fm":{"size":10,"crc":"0x4D58BAD4"}})");
+              R"("fm":{"size":12,"crc":"0x51FA9C22"}})");
 }
 
 /// Only the image whose CRC differs is marked.
-// uses-cert: stamp GOLD BE9D-FCCF-841F-5E6E
+// uses-cert: stamp GOLD F834-C119-BDC6-6BE4
 TEST(StoreMember, marksTheBadImageOnly)
 {
     radio::StoreReport store = validStore();
@@ -58,5 +58,5 @@ TEST(StoreMember, marksTheBadImageOnly)
               R"({"state":"crc_bad",)"
               R"("patch":{"size":100,"crc":"0x821D3E85"},)"
               R"("dab":{"size":5000,"crc":"0xA9B24858","ok":false},)"
-              R"("fm":{"size":10,"crc":"0x4D58BAD4"}})");
+              R"("fm":{"size":12,"crc":"0x51FA9C22"}})");
 }

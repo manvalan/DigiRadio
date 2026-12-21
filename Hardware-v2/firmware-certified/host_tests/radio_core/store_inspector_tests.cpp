@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 53FA-2091-FDF5-4D96
+// uses-cert: stamp-file GOLD 66C2-A523-21FC-B9E8
 /// @file
 /// Host tests of the reading of the image store state.
 
@@ -71,5 +71,18 @@ TEST(StoreInspector, MarksAnImageCutShort)
     flash.cutAt(radio_test::kImageOffsets.back() + 1);
     const radio::StoreReport report = inspect(flash);
     EXPECT_EQ(report.state, radio::StoreState::CrcBad);
+    EXPECT_FALSE(report.images.back().ok);
+}
+
+/// An image that is not a whole number of words is not ok, though its CRC
+/// agrees: the chip takes words only.
+// uses-cert: stamp GOLD E9B3-879A-9AF4-AA01
+TEST(StoreInspector, MarksAnImageThatIsNotWordAligned)
+{
+    radio_test::FakeFlashReader flash;
+    flash.setHeader(radio_test::kUnalignedSizeHeader);
+    const radio::StoreReport report = inspect(flash);
+    EXPECT_EQ(report.state, radio::StoreState::CrcBad);
+    EXPECT_TRUE(report.images.front().ok);
     EXPECT_FALSE(report.images.back().ok);
 }

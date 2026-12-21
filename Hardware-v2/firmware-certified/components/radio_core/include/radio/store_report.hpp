@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5A34-285D-112D-C1DD
+// uses-cert: stamp-file GOLD A219-BAA7-CA40-6969
 /// @file
 /// State of the image store, as plain values.
 #pragma once
@@ -16,19 +16,21 @@ enum class StoreState : std::uint8_t {
     Absent,
     /// The header is good and every image has its CRC.
     Valid,
-    /// The header is good and at least one image does not have its CRC.
+    /// The header is good and at least one image cannot be loaded: it does
+    /// not have its CRC or is not a whole number of words.
     CrcBad,
 };
 
-/// One image as the header describes it, and whether its bytes agree. The
+/// One image as the header describes it, and whether it can be loaded. The
 /// legacy layout has no version: size and CRC are the identity of an image.
-// uses-cert: stamp GOLD 8B49-C71F-491A-6A23
+// uses-cert: stamp GOLD 740C-EE93-2EED-7F0B
 struct ImageReport {
     /// Bytes of the image.
     std::uint32_t size = 0;
     /// CRC-32 written in the header.
     std::uint32_t crc32 = 0;
-    /// The image was read to its end and has that CRC.
+    /// The image is a whole number of words, was read to its end and has
+    /// that CRC.
     bool ok = false;
 };
 

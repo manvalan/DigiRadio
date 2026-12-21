@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 832A-2D3D-36ED-4D9E
+// uses-cert: stamp-file GOLD 9BBC-9FD5-CAD8-AD70
 /// @file
 /// Fake flash of the image store tests: the legacy header followed by three
 /// synthetic images, all in RAM.
@@ -17,7 +17,7 @@ namespace radio_test {
 
 /// Flash region in RAM. A region cut short gives short reads, as a failing
 /// flash would.
-// uses-cert: stamp GOLD A73A-2710-2D08-9200
+// uses-cert: stamp GOLD FEA0-0AD8-65D9-02DB
 class FakeFlashReader : public radio::IFlashReader {
 public:
     /// A store as the legacy firmware left it.
@@ -39,6 +39,13 @@ public:
         std::ranges::copy(std::span(bytes_).subspan(from, count),
                           out.begin());
         return count;
+    }
+
+    /// Writes another header over the store.
+    // uses-cert: stamp GOLD B85F-BAC6-0149-48F6
+    void setHeader(std::span<const std::uint8_t> header)
+    {
+        std::ranges::copy(header, bytes_.begin());
     }
 
     /// Changes one byte of the region.
