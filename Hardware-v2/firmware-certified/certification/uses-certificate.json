@@ -28,7 +28,7 @@
       "gold": 609
     },
     "function": {
-      "gold": 2526
+      "gold": 2528
     }
   },
   "failures": {},
@@ -43194,11 +43194,11 @@
       "language": "cpp",
       "lines": [
         2,
-        53
+        57
       ],
-      "sha256": "f28d5fe3b89eea9293c7eaafd66b2a44e7b9a0bc52bcd27b23d8e48c317865d7",
+      "sha256": "8c7f674e104f6a845121859a885123ea846b493578f1e3019f013af67cb2f4c5",
       "metrics": {
-        "length_lines": 50,
+        "length_lines": 53,
         "max_line_width": 76,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -43209,7 +43209,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "AAB2-9230-0C06-B4A1",
+      "stamp": "F177-77F2-3901-992A",
       "children": [
         {
           "kind": "class",
@@ -43217,8 +43217,8 @@
           "path": "components/services/include/svc/sleep_timer.hpp",
           "language": "cpp",
           "lines": [
-            19,
-            25
+            20,
+            26
           ],
           "sha256": "efdcdda5e89a200297ff3794f9f5e98dbc96b5bd27f46bafb1f4806600ac256c",
           "metrics": {
@@ -43239,7 +43239,7 @@
               "value": 2,
               "threshold": 0,
               "operator": "==",
-              "line": 19,
+              "line": 20,
               "suppressed": false
             }
           ],
@@ -43255,24 +43255,24 @@
           "path": "components/services/include/svc/sleep_timer.hpp",
           "language": "cpp",
           "lines": [
-            29,
-            51
+            30,
+            55
           ],
-          "sha256": "bf1be51cc32a59837c1289016e418a6556be920bdf00dad10f4d23386566e830",
+          "sha256": "f7d8510ddb82b9c076affadd4484711f78d3fc477191d35177bc6976b5a070b1",
           "metrics": {
             "field_count": 1,
-            "method_count": 3,
-            "length_lines": 22,
+            "method_count": 4,
+            "length_lines": 25,
             "has_docstring": true,
             "is_public": true,
             "undocumented_public_members": 0,
-            "weighted_complexity": 7
+            "weighted_complexity": 9
           },
           "violations": [],
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "C79C-ADDA-D6DC-C198",
+          "stamp": "3901-F7CC-2BD9-7291",
           "children": []
         },
         {
@@ -43281,8 +43281,8 @@
           "path": "components/services/include/svc/sleep_timer.hpp",
           "language": "cpp",
           "lines": [
-            45,
-            48
+            46,
+            49
           ],
           "sha256": "0cb0fe3dc577b256df22650396e24c7d15b5028b0183cdf4ac0d9ddc7310b6be",
           "metrics": {
@@ -43303,7 +43303,7 @@
               "value": 2,
               "threshold": 0,
               "operator": "==",
-              "line": 45,
+              "line": 46,
               "suppressed": false
             }
           ],
@@ -45623,11 +45623,11 @@
       "language": "cpp",
       "lines": [
         2,
-        35
+        50
       ],
-      "sha256": "8875a6c90c131a0d47a5e5aac9ad375ae207a988d0bc2d073177229822d0eac4",
+      "sha256": "c4241372974f3d7f0c44b35560b81314380a8b1c6fba9e168bc68ca0bc061c19",
       "metrics": {
-        "length_lines": 32,
+        "length_lines": 46,
         "max_line_width": 75,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -45638,7 +45638,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "C9C0-2A9B-DC57-A27C",
+      "stamp": "FB48-C342-864B-59FE",
       "children": [
         {
           "kind": "class",
@@ -45647,17 +45647,17 @@
           "language": "cpp",
           "lines": [
             12,
-            33
+            48
           ],
-          "sha256": "77d89e44f2f06c825ef7dc134eacd39b261ba0b5da1cefca3baec38e37a0af42",
+          "sha256": "9ebdb817570fc74902b9d93503025bb517e12648790786d05ab485ef9ee5d000",
           "metrics": {
-            "length_lines": 21
+            "length_lines": 35
           },
           "violations": [],
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "815B-9EC2-FFDC-83B3",
+          "stamp": "10C2-5880-3406-99A3",
           "children": [
             {
               "kind": "function",
@@ -45668,7 +45668,7 @@
                 12,
                 20
               ],
-              "sha256": "8ab6378acdfd28e923b3adbc7280bd2fbe82a88c1698798b1c22e45da3d45b7b",
+              "sha256": "0927219dbbbd2742f23de8f4671f84ee2df60c781f772e51c1305ba1b9e8edc6",
               "metrics": {
                 "cyclomatic_complexity": 3,
                 "parameter_count": 2,
@@ -45691,7 +45691,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "43F5-829D-5BB5-E416",
+              "stamp": "984D-AB08-B65D-B68F",
               "children": []
             },
             {
@@ -45703,7 +45703,7 @@
                 23,
                 23
               ],
-              "sha256": "1c637d1cb19807faf2d21949e8cffd3883c0832e0014ee38ef9367266d7d68ad",
+              "sha256": "ae774c62009ab8de5b029a7d6b1d3204155ea7b5cbec69b86fc57353e8788b5a",
               "metrics": {
                 "cyclomatic_complexity": 1,
                 "parameter_count": 0,
@@ -45726,7 +45726,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "3F3D-F8C1-633C-866E",
+              "stamp": "43CB-5B3F-7E95-6109",
               "children": []
             },
             {
@@ -45735,15 +45735,50 @@
               "path": "components/services/src/sleep_timer.cpp",
               "language": "cpp",
               "lines": [
-                25,
-                33
+                26,
+                37
               ],
-              "sha256": "98efda5ae77cb9d3b6ea00824cc7cd5b4b120138fc5fc17c783228b09c3dbcec",
+              "sha256": "5c080e81acbff5ca6f21d44d550fdfcaf21b6cc5b38ecbca89c99fd8a518997e",
               "metrics": {
                 "cyclomatic_complexity": 3,
                 "parameter_count": 1,
-                "length_lines": 9,
-                "max_line_width": 63,
+                "length_lines": 12,
+                "max_line_width": 65,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 3,
+                "boolean_parameters": 0,
+                "activated_objects": 3,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "6DA1-3CE6-A647-2B71",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "svc::SleepTimer::stepBeforeEnd",
+              "path": "components/services/src/sleep_timer.cpp",
+              "language": "cpp",
+              "lines": [
+                39,
+                48
+              ],
+              "sha256": "a0f8f36a55ec9d2f856fc4526cd0996924a8c72ca785f9c7b4a99339a4ca0fee",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 1,
+                "length_lines": 10,
+                "max_line_width": 73,
                 "generic_name": false,
                 "swallowed_errors": 0,
                 "magic_numbers": 0,
@@ -45761,7 +45796,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "E231-418A-B336-9294",
+              "stamp": "EA0A-802D-C112-E2BF",
               "children": []
             }
           ]
@@ -112078,11 +112113,11 @@
       "language": "cpp",
       "lines": [
         2,
-        26
+        34
       ],
-      "sha256": "96453039572ebcde80e7f51f2bcea2db79248bfa9e44173a0e12723a041b47d8",
+      "sha256": "8d0750c8b57417e8830fa3c4b416950ed11ccc6c0e4894ef865f02023f7b583d",
       "metrics": {
-        "length_lines": 25,
+        "length_lines": 33,
         "max_line_width": 75,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -112093,7 +112128,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "2E88-4A14-5CC2-1489",
+      "stamp": "8FE5-0B52-3D56-2CF8",
       "children": []
     },
     {
@@ -112103,11 +112138,11 @@
       "language": "cpp",
       "lines": [
         2,
-        53
+        70
       ],
-      "sha256": "69bf8ee58e15a5da74212bd4f02e9bf421ad7d695cae913e75c5b476fc12eca5",
+      "sha256": "a52302d2948a26b7f3b68e46b5b786a6a6c529c4c5e8cb2845412aa9ff6e403e",
       "metrics": {
-        "length_lines": 51,
+        "length_lines": 66,
         "max_line_width": 72,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -112118,7 +112153,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "A5DF-EB32-BACA-392E",
+      "stamp": "EA66-5B54-293C-92F7",
       "children": [
         {
           "kind": "function",
@@ -112161,8 +112196,8 @@
           "path": "host_tests/services/sleep_timer_tests.cpp",
           "language": "cpp",
           "lines": [
-            33,
-            42
+            34,
+            43
           ],
           "sha256": "3a8d0d77a2442ba19f65ebc93fb24e622b967478922d77410161203b79df7c3a",
           "metrics": {
@@ -112196,8 +112231,8 @@
           "path": "host_tests/services/sleep_timer_tests.cpp",
           "language": "cpp",
           "lines": [
-            44,
-            51
+            46,
+            53
           ],
           "sha256": "c7e797d583d503bba5a90a2d905e9e973ef1751cc8960687667d657fb43040f8",
           "metrics": {
@@ -112223,6 +112258,41 @@
           "level": "gold",
           "certified": true,
           "stamp": "83C1-1D31-4A42-4990",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(SleepTimer,FadesOutLinearlyAtTheEnd)",
+          "path": "host_tests/services/sleep_timer_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            55,
+            68
+          ],
+          "sha256": "be5cd66f2298f608b9b1d07d7ccc4f5da57464aa39546c9db1d98d2e843f7d44",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 14,
+            "max_line_width": 68,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "48D0-7B8D-C81A-E42B",
           "children": []
         }
       ]
@@ -119652,5 +119722,5 @@
       ]
     }
   ],
-  "certificate_id": "9B8A-22AC-F225-B453"
+  "certificate_id": "6351-0017-7622-166A"
 }

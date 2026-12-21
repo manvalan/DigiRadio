@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AAB2-9230-0C06-B4A1
+// uses-cert: stamp-file GOLD F177-77F2-3901-992A
 /// @file
 /// Countdown to standby, with a fade out at its end.
 #pragma once
@@ -26,7 +26,7 @@ struct SleepStep {
 };
 
 /// Counts down to standby on a millisecond clock that may wrap at 2^32.
-// uses-cert: stamp GOLD C79C-ADDA-D6DC-C198
+// uses-cert: stamp GOLD 3901-F7CC-2BD9-7291
 class SleepTimer {
 public:
     /// Starts, or restarts, a sleep of 1 to kMaxSleepMinutes minutes. A
@@ -47,6 +47,9 @@ private:
         std::uint32_t startMs;
         std::uint32_t durationMs;
     };
+
+    /// The step while time is left: the fade out in the last part.
+    [[nodiscard]] static SleepStep stepBeforeEnd(std::uint32_t remainingMs);
 
     std::optional<Countdown> countdown_;
 };

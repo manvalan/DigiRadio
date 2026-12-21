@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A5DF-EB32-BACA-392E
+// uses-cert: stamp-file GOLD EA66-5B54-293C-92F7
 /// @file
 /// Tests of the sleep timer.
 #include <gtest/gtest.h>
@@ -49,6 +49,22 @@ TEST(SleepTimer, CountsAcrossTheWrapOfTheClock)
     ASSERT_TRUE(timer.start(2, kNearWrapMs).has_value());
     EXPECT_EQ(timer.tick(kNearWrapMs + kFadeStartsAtMs - 1), kNothing);
     EXPECT_EQ(timer.tick(kNearWrapMs + kTwoMinutesMs).action,
+              SleepAction::Standby);
+}
+
+// uses-cert: stamp GOLD 48D0-7B8D-C81A-E42B
+TEST(SleepTimer, FadesOutLinearlyAtTheEnd)
+{
+    SleepTimer timer;
+    ASSERT_TRUE(timer.start(2, kStartMs).has_value());
+    EXPECT_EQ(timer.tick(kStartMs + kFadeStartsAtMs - 1), kNothing);
+    EXPECT_EQ(timer.tick(kStartMs + kFadeStartsAtMs),
+              (SleepStep{SleepAction::FadeOut, 0}));
+    EXPECT_EQ(timer.tick(kStartMs + kHalfFadeAtMs),
+              (SleepStep{SleepAction::FadeOut, kHalfFadeDb}));
+    EXPECT_EQ(timer.tick(kStartMs + kLastSleepMs),
+              (SleepStep{SleepAction::FadeOut, kLastFadeDb}));
+    EXPECT_EQ(timer.tick(kStartMs + kTwoMinutesMs).action,
               SleepAction::Standby);
 }
 
