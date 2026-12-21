@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 644F-B8CE-FFEE-D0A4
+// uses-cert: stamp-file GOLD AC69-398A-9BD8-8D81
 /// @file
 /// Boot of the Si4684: reset, patch and application image.
 #pragma once
@@ -15,9 +15,11 @@
 
 namespace radio {
 
+class BootSequence;
+
 /// Brings the chip to the running application of one band. Any failure
 /// after the chip was touched leaves it held in reset.
-// uses-cert: stamp GOLD E8E9-8ACF-9716-9655
+// uses-cert: stamp GOLD 8AFA-62B7-60CC-6E64
 class BootLoader {
 public:
     /// The collaborators must outlive the loader.
@@ -39,6 +41,15 @@ public:
 private:
     /// Verifies the patch and the application image of the band.
     [[nodiscard]] RadioStatus checkImages(Band band);
+
+    /// Runs the boot sequence on the chip and measures it.
+    [[nodiscard]] RadioStatus run(Band band);
+
+    /// Keeps the part information of the chip.
+    [[nodiscard]] RadioStatus identify(BootSequence& steps);
+
+    /// Loads the patch, waits, loads the application.
+    [[nodiscard]] RadioStatus loadFirmware(BootSequence& steps, Band band);
 
     BootPorts ports_;
     BootImages images_;
