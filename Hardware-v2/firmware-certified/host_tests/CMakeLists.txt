@@ -940,8 +940,21 @@ add_test(NAME bt_power_tests COMMAND bt_power_tests)
 # Stations and presets (10.1-10.4).
 add_library(svc_stations
   ../components/services/src/station.cpp
-  ../components/services/src/station_list.cpp)
+  ../components/services/src/station_list.cpp
+  ../components/services/src/station_blob_codec.cpp
+  ../components/services/src/station_store.cpp)
 target_include_directories(svc_stations PUBLIC ../components/services/include)
+target_link_libraries(svc_stations PUBLIC ble_maint)
+
+add_executable(station_blob_codec_tests services/station_blob_codec_tests.cpp)
+target_link_libraries(station_blob_codec_tests PRIVATE svc_stations
+  GTest::gtest_main)
+add_test(NAME station_blob_codec_tests COMMAND station_blob_codec_tests)
+
+add_executable(station_store_tests services/station_store_tests.cpp)
+target_link_libraries(station_store_tests PRIVATE svc_stations
+  GTest::gtest_main)
+add_test(NAME station_store_tests COMMAND station_store_tests)
 
 add_executable(station_tests services/station_tests.cpp)
 target_link_libraries(station_tests PRIVATE svc_stations GTest::gtest_main)
@@ -1067,6 +1080,25 @@ target_include_directories(bt_settings_tests PRIVATE bt1058)
 target_link_libraries(bt_settings_tests PRIVATE bt1058 GTest::gtest_main)
 add_test(NAME bt_settings_tests COMMAND bt_settings_tests)
 
+# Services NVS adapter (10.8).
+add_library(svc_shell_lib
+  ../components/services_shell/src/nvs_services_store.cpp)
+target_include_directories(svc_shell_lib PUBLIC
+  ../components/services_shell/include
+  ../components/services/include)
+target_link_libraries(svc_shell_lib PUBLIC boot_shell_logic)
+
+add_executable(nvs_services_store_tests
+  services_shell/nvs_services_store_tests.cpp)
+target_link_libraries(nvs_services_store_tests PRIVATE svc_shell_lib
+  boot_shell_fakes GTest::gtest_main)
+add_test(NAME nvs_services_store_tests COMMAND nvs_services_store_tests)
+
+add_executable(no_whole_erase_tests services_shell/no_whole_erase_tests.cpp)
+target_compile_definitions(no_whole_erase_tests PRIVATE
+  DIGIRADIO_COMPONENTS_DIR="${CMAKE_CURRENT_SOURCE_DIR}/../components")
+target_link_libraries(no_whole_erase_tests PRIVATE GTest::gtest_main)
+add_test(NAME no_whole_erase_tests COMMAND no_whole_erase_tests)
 # Only the command layer may ask for a command token.
 add_test(NAME command_authority_callers COMMAND ${CMAKE_COMMAND}
   -DROOT=${CMAKE_CURRENT_SOURCE_DIR}/..

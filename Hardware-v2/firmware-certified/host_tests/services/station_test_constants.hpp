@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7747-6FFE-B0FA-C31D
+// uses-cert: stamp-file GOLD E7FC-6234-04FE-DA59
 /// @file
 /// Values used by the tests of the stations and of the station list.
 #pragma once
@@ -40,5 +40,18 @@ inline constexpr std::size_t kFourth = 3;
 /// Size of the small lists used to check removal and order.
 inline constexpr std::size_t kFewStations = 4;
 inline constexpr std::size_t kThird = 2;
+
+/// Stored list with no station: version, count and CRC-32.
+inline constexpr std::size_t kEmptyBlobBytes = 6;
+
+/// A version of the stored list that no firmware writes.
+inline constexpr std::uint8_t kOtherBlobVersion = 2;
+
+/// One more record than the list holds.
+inline constexpr std::uint8_t kCountAboveList = 21;
+
+/// Values no flag, band or name length of a stored record can have.
+inline constexpr std::uint8_t kUnknownFlag = 2;
+inline constexpr std::uint8_t kNameLengthTooLong = 33;
 
 }  // namespace station_test
