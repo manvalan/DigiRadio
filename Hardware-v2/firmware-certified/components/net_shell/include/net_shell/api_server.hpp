@@ -1,9 +1,9 @@
-// uses-cert: stamp-file GOLD F53D-62A5-EED3-AB72
+// uses-cert: stamp-file GOLD 6705-822A-80A1-7D7D
 /// @file
 /// Registers the application API on the HTTP server of the boot path.
 ///
 /// Composition, in the composition root: build the ports, the command gate
-/// (api::HttpCommandGate) and the six endpoints of net_api, pass them in an
+/// (api::HttpCommandGate) and the ten endpoints of net_api, pass them in an
 /// ApiEndpoints to an ApiServer over the same IEspHttpApi as the boot
 /// HttpServer, and call start() only after the boot HttpServer has started:
 /// this class never starts the server, it only adds routes to it. Everything
@@ -40,13 +40,28 @@ struct TunerApiEndpoints {
     boot::IEndpoint& seek;
 };
 
+/// The endpoints of the analog domain, all POST.
+// uses-cert: stamp GOLD 408E-727F-4D73-267C
+struct AnalogApiEndpoints {
+    /// Power on.
+    boot::IEndpoint& on;
+    /// Power off.
+    boot::IEndpoint& off;
+    /// Power on by itself after boot.
+    boot::IEndpoint& autoOn;
+    /// Power on only on a command.
+    boot::IEndpoint& autoOff;
+};
+
 /// The endpoints of the application API, grouped by topic.
-// uses-cert: stamp GOLD 886E-3EBC-C364-EBFF
+// uses-cert: stamp GOLD F24F-3FC1-A87E-F68E
 struct ApiEndpoints {
     /// The tuner.
     TunerApiEndpoints tuner;
     /// GET and PUT of the audio profile.
     boot::IEndpoint& audioProfile;
+    /// The analog domain.
+    AnalogApiEndpoints analog;
 };
 
 /// Serves every row of api::kApiRouteTable with its endpoint.
