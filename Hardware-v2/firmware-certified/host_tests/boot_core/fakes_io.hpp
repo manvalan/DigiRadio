@@ -1,4 +1,4 @@
-// uses-cert: stamp-file SILVER E1D9-AB55-84E2-CF4D
+// uses-cert: stamp-file GOLD 5EA8-2E7E-F213-39F0
 /// @file
 /// In-memory fakes of the sinks, readers, controls and sources of the boot
 /// path, shared by the host tests.
@@ -331,7 +331,7 @@ private:
 };
 
 /// Source of the safe Wi-Fi credentials that records each read.
-// uses-cert: stamp SILVER D9E7-603C-684A-A14A
+// uses-cert: stamp GOLD 5E6A-2543-63F7-94F5
 class FakeCredentialSource : public boot::IWifiCredentialSource {
 public:
     /// Binds the source to the shared call log.
@@ -344,14 +344,15 @@ public:
 
     /// Reads the stored credentials, which are logged.
     [[nodiscard]] std::expected<boot::WifiCredentials, boot::CredError>
-    // uses-cert: stamp SILVER 4352-3592-4C0E-BE79
+    // uses-cert: stamp GOLD 9FD9-E5B2-7771-5D74
     read() const override
     {
         log_.record("credentials.read");
         if (missing_) {
             return std::unexpected(boot::CredError::SsidEmpty);
         }
-        return boot::WifiCredentials::create("test-ssid", "fake-pass-for-tests");
+        return boot::WifiCredentials::create("test-ssid",
+                                             "fake-pass-for-tests");
     }
 
 private:

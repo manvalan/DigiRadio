@@ -19,19 +19,16 @@
     "silver",
     "bronze"
   ],
-  "level": "silver",
+  "level": "gold",
   "summary": {
     "module": {
-      "gold": 273,
-      "silver": 1
+      "gold": 274
     },
     "class": {
-      "gold": 292,
-      "silver": 1
+      "gold": 293
     },
     "function": {
-      "gold": 1114,
-      "silver": 1
+      "gold": 1115
     }
   },
   "failures": {},
@@ -28830,34 +28827,22 @@
       "language": "cpp",
       "lines": [
         2,
-        390
+        391
       ],
-      "sha256": "75e210cc5d6f87ac17323fb934cdc75179d37306850084d506d6e136cc32fab1",
+      "sha256": "d096778748edb0617fa321a604d3fdad12925d1b01714c43dd1c7d9fcfe2c9b2",
       "metrics": {
-        "length_lines": 341,
-        "max_line_width": 81,
+        "length_lines": 342,
+        "max_line_width": 80,
         "todo_count": 0,
         "magic_numbers": 0,
         "mutable_globals": 0,
         "commented_code_lines": 0
       },
-      "violations": [
-        {
-          "rule_id": "CTF-005",
-          "severity": "warning",
-          "title": "Source lines at most 80 characters wide (80/24 rule)",
-          "metric": "max_line_width",
-          "value": 81,
-          "threshold": 80,
-          "operator": "<=",
-          "line": 2,
-          "suppressed": false
-        }
-      ],
-      "score": 93,
-      "level": "silver",
+      "violations": [],
+      "score": 100,
+      "level": "gold",
       "certified": true,
-      "stamp": "E1D9-AB55-84E2-CF4D",
+      "stamp": "5EA8-2E7E-F213-39F0",
       "children": [
         {
           "kind": "class",
@@ -30218,13 +30203,13 @@
           "language": "cpp",
           "lines": [
             335,
-            360
+            361
           ],
-          "sha256": "d0e250e4f24d8c2ac27da021c61fe6022407c65a61c4e24fa09cd6a9942e5df2",
+          "sha256": "a056bec2517e297ecbc2a099867b2f8048b2d9c8f8e6f30a6dec57f14afe88d0",
           "metrics": {
             "field_count": 2,
             "method_count": 3,
-            "length_lines": 23,
+            "length_lines": 24,
             "has_docstring": true,
             "is_public": true,
             "undocumented_public_members": 0,
@@ -30232,9 +30217,9 @@
           },
           "violations": [],
           "score": 100,
-          "level": "silver",
+          "level": "gold",
           "certified": true,
-          "stamp": "D9E7-603C-684A-A14A",
+          "stamp": "5E6A-2543-63F7-94F5",
           "children": [
             {
               "kind": "function",
@@ -30313,14 +30298,14 @@
               "language": "cpp",
               "lines": [
                 348,
-                355
+                356
               ],
-              "sha256": "5fa98a5601e2434935a44b93b250a5a613c0a495097eee94a87c5233867c6394",
+              "sha256": "7e4dfeade8395a37190a59ad2fbe3ff6b502c2b4a072eb71a7ad9c47205c0163",
               "metrics": {
                 "cyclomatic_complexity": 2,
                 "parameter_count": 0,
-                "length_lines": 8,
-                "max_line_width": 81,
+                "length_lines": 9,
+                "max_line_width": 68,
                 "generic_name": false,
                 "swallowed_errors": 0,
                 "magic_numbers": 0,
@@ -30334,23 +30319,11 @@
                 "is_public": true,
                 "duplicate_count": 0
               },
-              "violations": [
-                {
-                  "rule_id": "CTF-004",
-                  "severity": "warning",
-                  "title": "Method lines at most 80 characters wide (80/24 rule)",
-                  "metric": "max_line_width",
-                  "value": 81,
-                  "threshold": 80,
-                  "operator": "<=",
-                  "line": 348,
-                  "suppressed": false
-                }
-              ],
-              "score": 93,
-              "level": "silver",
+              "violations": [],
+              "score": 100,
+              "level": "gold",
               "certified": true,
-              "stamp": "4352-3592-4C0E-BE79",
+              "stamp": "9FD9-E5B2-7771-5D74",
               "children": []
             }
           ]
@@ -30361,8 +30334,8 @@
           "path": "host_tests/boot_core/fakes_io.hpp",
           "language": "cpp",
           "lines": [
-            364,
-            388
+            365,
+            389
           ],
           "sha256": "fe19c2f27e0a1aa462ac7725675fc8e26a8be360d65e493aefa074ded2260a79",
           "metrics": {
@@ -30386,8 +30359,8 @@
               "path": "host_tests/boot_core/fakes_io.hpp",
               "language": "cpp",
               "lines": [
-                368,
-                368
+                369,
+                369
               ],
               "sha256": "ff9fffffae9ee7a54456c6f2423c340902de2a0c359daf2c11be011e392de452",
               "metrics": {
@@ -30421,8 +30394,8 @@
               "path": "host_tests/boot_core/fakes_io.hpp",
               "language": "cpp",
               "lines": [
-                372,
-                372
+                373,
+                373
               ],
               "sha256": "9e8c1415143b1dcb4ce695b2bf755c5b50ca391a10b767cea14c9322bc4e1f53",
               "metrics": {
@@ -30456,8 +30429,8 @@
               "path": "host_tests/boot_core/fakes_io.hpp",
               "language": "cpp",
               "lines": [
-                376,
-                383
+                377,
+                384
               ],
               "sha256": "42183a0152e85c8147209387237e9a386aff247f5656bec3d51cac77751b2d1a",
               "metrics": {
@@ -53466,5 +53439,5 @@
       ]
     }
   ],
-  "certificate_id": "C2FE-E5AF-FB07-1F98"
+  "certificate_id": "AB1A-4E96-75B8-CABB"
 }
