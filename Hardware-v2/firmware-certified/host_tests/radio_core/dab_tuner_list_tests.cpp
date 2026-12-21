@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3FBE-6868-5FB5-30EE
+// uses-cert: stamp-file GOLD 63BB-47F0-1EF2-8CE5
 /// @file
 /// Host tests of the DAB service list read through the tuner.
 
@@ -137,6 +137,49 @@ TEST(DabTunerList, WrongStateUsesNoBus)
     DabRig fm{radio::BootState::booted(radio::Band::Fm)};
     const auto notBooted = off.tuner.loadServiceList();
     const auto wrongBand = fm.tuner.loadServiceList();
+    ASSERT_FALSE(notBooted.has_value());
+    ASSERT_FALSE(wrongBand.has_value());
+    EXPECT_EQ(notBooted.error(), radio::RadioError::NotBooted);
+    EXPECT_EQ(wrongBand.error(), radio::RadioError::WrongBand);
+    EXPECT_TRUE(off.chip.spi.transfers().empty());
+    EXPECT_TRUE(fm.chip.spi.transfers().empty());
+}
+
+/// START and STOP name the service and the component.
+// uses-cert: stamp GOLD 950D-160A-D360-04B9
+TEST(DabTunerService, StartAndStopSendTheCommands)
+{
+    DabRig rig;
+    rig.chip.spi.addReply(radio_test::kStcPending);
+    const radio::DabServiceRef service{radio_test::kServiceId,
+                                       radio_test::kComponentId};
+    ASSERT_TRUE(rig.tuner.startService(service).has_value());
+    ASSERT_TRUE(rig.tuner.stopService(service).has_value());
+    const std::vector<radio_test::Bytes> expected = {
+        radio_test::bytesOf(radio_test::kStartBytes),
+        radio_test::bytesOf(radio_test::kStopBytes)};
+    EXPECT_EQ(rig.chip.writes(), expected);
+}
+
+/// The chip can refuse a service.
+// uses-cert: stamp GOLD 6EE6-C0EA-7384-3334
+TEST(DabTunerService, RefusedStartIsCommandRejected)
+{
+    DabRig rig;
+    rig.chip.spi.addReply(radio_test::kRefused);
+    const auto result = rig.tuner.startService({});
+    ASSERT_FALSE(result.has_value());
+    EXPECT_EQ(result.error(), radio::RadioError::CommandRejected);
+}
+
+/// Neither command reaches a chip that does not run DAB.
+// uses-cert: stamp GOLD 5717-3AD4-9E5B-9CDD
+TEST(DabTunerService, WrongStateUsesNoBus)
+{
+    DabRig off{radio::BootState{}};
+    DabRig fm{radio::BootState::booted(radio::Band::Fm)};
+    const auto notBooted = off.tuner.startService({});
+    const auto wrongBand = fm.tuner.stopService({});
     ASSERT_FALSE(notBooted.has_value());
     ASSERT_FALSE(wrongBand.has_value());
     EXPECT_EQ(notBooted.error(), radio::RadioError::NotBooted);
