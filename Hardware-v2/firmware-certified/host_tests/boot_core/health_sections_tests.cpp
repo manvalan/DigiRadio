@@ -1,7 +1,8 @@
-// uses-cert: stamp-file GOLD 5456-676E-8682-CE65
+// uses-cert: stamp-file GOLD 6A68-FC57-2802-AF65
 /// @file
 /// Host tests of the sections the chapters add to the health card.
 
+#include <algorithm>
 #include <array>
 #include <cstddef>
 #include <optional>
@@ -19,6 +20,7 @@
 #include "boot/health_section_constants.hpp"
 #include "boot/health_sections.hpp"
 #include "boot/json_constants.hpp"
+#include "card_member_names.hpp"
 #include "fakes.hpp"
 #include "fakes_io.hpp"
 #include "health_sections_test_constants.hpp"
@@ -145,6 +147,28 @@ std::vector<const boot::IHealthSection*> pointersTo(
     return list;
 }
 
+/// A section with this name is refused as reserved.
+// uses-cert: stamp GOLD 30DB-60EE-179E-211A
+void expectRefused(std::string_view name)
+{
+    const FakeSection section{std::string(name), std::nullopt};
+    const std::array<const boot::IHealthSection*, 1> list{&section};
+    EXPECT_EQ(refusal(list), boot::HealthSectionError::ReservedName) << name;
+}
+
+/// Every member of the card is one of the reserved names.
+// uses-cert: stamp GOLD 5F10-B5EB-98FB-2027
+void expectAllReserved(const std::string& card)
+{
+    const auto names = boot_test::memberNames(card);
+    EXPECT_FALSE(names.empty()) << card;
+    for (const std::string_view name : names) {
+        EXPECT_NE(std::ranges::find(boot::kReservedHealthNames, name),
+                  boot::kReservedHealthNames.end())
+            << name;
+    }
+}
+
 }  // namespace
 
 /// With no section the card is byte for byte the one of before.
@@ -251,21 +275,47 @@ TEST(HealthSectionsTest, RefusesAMissingSection)
     EXPECT_EQ(refusal(list), boot::HealthSectionError::MissingSection);
 }
 
-/// No section can take the name of a member of the card, and every
-/// reserved name is a member the card really has.
-// uses-cert: stamp GOLD C051-EAE0-82F6-4982
+/// No section can take a reserved name.
+// uses-cert: stamp GOLD E690-E6F2-3483-4978
 TEST(HealthSectionsTest, RefusesEveryReservedName)
 {
-    const std::string card = boot::renderHealth(
-        boot::HealthReport{}, sampleBuild(), boot::AppIdentity{});
     for (const std::string_view name : boot::kReservedHealthNames) {
-        const FakeSection section{std::string(name), std::nullopt};
-        const std::array<const boot::IHealthSection*, 1> list{&section};
-        EXPECT_EQ(refusal(list), boot::HealthSectionError::ReservedName);
-        EXPECT_NE(card.find("\"" + std::string(name) + "\":"),
-                  std::string::npos)
-            << name;
+        expectRefused(name);
     }
+}
+
+/// The names of the sections still to come and of the Wi-Fi state.
+// uses-cert: stamp GOLD 26DC-2B8B-E642-0395
+TEST(HealthSectionsTest, RefusesRadioBtAndWifiState)
+{
+    expectRefused(boot::kJsonRadioField);
+    expectRefused(boot::kJsonBtField);
+    expectRefused(boot::kJsonWifiStateField);
+}
+
+/// Only the members of the outermost object are listed, whatever the text
+/// of the values holds.
+// uses-cert: stamp GOLD 2480-578F-FE32-6BAD
+TEST(HealthSectionsTest, ListsOnlyTheOuterMemberNames)
+{
+    EXPECT_EQ(boot_test::memberNames(boot_test::kNestedCard),
+              (std::vector<std::string_view>{"outer", "text"}));
+}
+
+/// A member the card writes by itself can never be taken by a section.
+// uses-cert: stamp GOLD 7444-3229-7274-E3D5
+TEST(HealthSectionsTest, ReservesEveryMemberOfTheCard)
+{
+    expectAllReserved(
+        boot::renderHealth(boot::HealthReport{}, sampleBuild()));
+}
+
+/// The same holds for the members the app requires.
+// uses-cert: stamp GOLD C015-5522-6663-A175
+TEST(HealthSectionsTest, ReservesEveryMemberOfTheAppCard)
+{
+    expectAllReserved(boot::renderHealth(
+        boot::HealthReport{}, sampleBuild(), boot::AppIdentity{}));
 }
 
 /// The endpoint answers with the sections, with and without identity.
