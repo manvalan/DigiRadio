@@ -13,7 +13,8 @@ FetchContent_MakeAvailable(googletest)
 
 add_library(core
   ../components/core/src/identity.cpp
-  ../components/core/src/firmware_version.cpp)
+  ../components/core/src/firmware_version.cpp
+  ../components/core/src/crc32.cpp)
 target_include_directories(core PUBLIC ../components/core/include)
 
 add_executable(core_tests core_tests.cpp)
@@ -43,6 +44,10 @@ add_test(NAME gpio_i2c_tests COMMAND gpio_i2c_tests)
 add_executable(values_tests core/values_tests.cpp)
 target_link_libraries(values_tests PRIVATE core GTest::gtest_main)
 add_test(NAME values_tests COMMAND values_tests)
+
+add_executable(core_functions_tests core/functions_tests.cpp)
+target_link_libraries(core_functions_tests PRIVATE core GTest::gtest_main)
+add_test(NAME core_functions_tests COMMAND core_functions_tests)
 
 add_executable(firmware_version_tests core/firmware_version_tests.cpp)
 target_link_libraries(firmware_version_tests PRIVATE core GTest::gtest_main)
