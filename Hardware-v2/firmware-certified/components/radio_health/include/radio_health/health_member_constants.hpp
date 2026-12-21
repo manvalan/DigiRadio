@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9878-E629-4889-E89A
+// uses-cert: stamp-file GOLD 2A76-09DB-B104-B114
 /// @file
 /// Names of the members and values of the "radio" object.
 #pragma once
@@ -23,5 +23,14 @@ constexpr char kBootMsField[] = "boot_ms";
 /// Names of the bands, in the order of RadioBand.
 constexpr auto kBandNames =
     std::to_array<std::string_view>({"none", "fm", "dab"});
+
+/// Member with the received signal strength, in dBuV.
+constexpr char kRssiField[] = "rssi";
+
+/// Member with the signal to noise ratio, in dB.
+constexpr char kSnrField[] = "snr";
+
+/// Member with the tuned FM frequency, in kHz.
+constexpr char kFreqKhzField[] = "freq_khz";
 
 }  // namespace radio_health

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9D00-8CEF-F146-2150
+// uses-cert: stamp-file GOLD 672C-00FC-7BE8-22C6
 /// @file
 /// Sample values of the radio health tests.
 #pragma once
@@ -31,5 +31,10 @@ constexpr auto kErrorNames =
 
 /// Boot time of the sample chip, in milliseconds.
 constexpr std::uint32_t kSampleBootMs = 260;
+
+/// FM measure of the sample channel: a signal below 0 dBuV.
+constexpr std::int8_t kSampleFmRssi = -3;
+constexpr std::int8_t kSampleFmSnr = -12;
+constexpr std::uint32_t kSampleFmKhz = 104500;
 
 }  // namespace radio_test
