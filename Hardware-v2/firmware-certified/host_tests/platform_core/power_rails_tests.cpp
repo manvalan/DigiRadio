@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 76C5-FE6B-3850-A1BF
+// uses-cert: stamp-file GOLD E3FF-0ED2-4095-E7B3
 /// @file
 /// Host tests of the power rails, run through the GPIO pin fake.
 
@@ -15,6 +15,7 @@
 namespace {
 
 using platform::AnalogGate;
+using platform::AnalogPins;
 using platform::CommandAuthority;
 using platform_test::CommandKeyForTests;
 using platform::CommandSource;
@@ -62,38 +63,38 @@ TEST(PowerRails, StartsOffWithoutTouchingThePin)
     EXPECT_TRUE(pin.calls().empty());
 }
 
-// uses-cert: stamp GOLD F44A-5187-41D2-52E8
+// uses-cert: stamp GOLD FF54-2CDE-EFC0-6B91
 TEST(PowerRails, ForceOffDrivesTheLineLow)
 {
     FakeGpioPin pin;
     PowerRails rails{pin};
     FakeAnalogPins analog;
-    AnalogGate gate{rails, analog.list};
+    AnalogGate gate{rails, AnalogPins::fromSource(analog.source)};
     EXPECT_TRUE(gate.bootSafe().has_value());
     EXPECT_EQ(pin.state(), FakeGpioPin::PinState::Output);
     EXPECT_EQ(pin.outputLevel(), 0);
     EXPECT_FALSE(rails.analogEnabled());
 }
 
-// uses-cert: stamp GOLD E7D4-F7CF-B56F-37F2
+// uses-cert: stamp GOLD 0327-EFE4-84D9-B199
 TEST(PowerRails, EnableDrivesTheLineHigh)
 {
     FakeGpioPin pin;
     PowerRails rails{pin};
     FakeAnalogPins analog;
-    AnalogGate gate{rails, analog.list};
+    AnalogGate gate{rails, AnalogPins::fromSource(analog.source)};
     EXPECT_TRUE(gate.enableAnalog(kCommand, kPowerOnMs).has_value());
     EXPECT_EQ(pin.outputLevel(), 1);
     EXPECT_TRUE(rails.analogEnabled());
 }
 
-// uses-cert: stamp GOLD E939-0E9A-C5CA-3D9E
+// uses-cert: stamp GOLD 361F-1851-1926-97C6
 TEST(PowerRails, FailedEnableLeavesTheDomainOff)
 {
     FakeGpioPin pin;
     PowerRails rails{pin};
     FakeAnalogPins analog;
-    AnalogGate gate{rails, analog.list};
+    AnalogGate gate{rails, AnalogPins::fromSource(analog.source)};
     pin.failNext(PlatformError::Driver);
     const auto result = gate.enableAnalog(kCommand, kPowerOnMs);
     ASSERT_FALSE(result.has_value());
@@ -101,89 +102,89 @@ TEST(PowerRails, FailedEnableLeavesTheDomainOff)
     EXPECT_FALSE(rails.analogEnabled());
 }
 
-// uses-cert: stamp GOLD C520-EE05-1359-5425
+// uses-cert: stamp GOLD 52EB-46FD-FB4F-9564
 TEST(PowerRails, SettledOnlyAfterTheSettleTime)
 {
     FakeGpioPin pin;
     PowerRails rails{pin};
     FakeAnalogPins analog;
-    AnalogGate gate{rails, analog.list};
+    AnalogGate gate{rails, AnalogPins::fromSource(analog.source)};
     EXPECT_FALSE(rails.settled(kPowerOnMs));
     EXPECT_TRUE(gate.enableAnalog(kCommand, kPowerOnMs).has_value());
     EXPECT_FALSE(rails.settled(kPowerOnMs + kExpectedSettleMs - 1));
     EXPECT_TRUE(rails.settled(kPowerOnMs + kExpectedSettleMs));
 }
 
-// uses-cert: stamp GOLD E05B-F32D-601B-8749
+// uses-cert: stamp GOLD 5E8F-AF7C-C76C-8AA7
 TEST(PowerRails, SettleTimeSurvivesTheClockWrap)
 {
     FakeGpioPin pin;
     PowerRails rails{pin};
     FakeAnalogPins analog;
-    AnalogGate gate{rails, analog.list};
+    AnalogGate gate{rails, AnalogPins::fromSource(analog.source)};
     EXPECT_TRUE(gate.enableAnalog(kCommand, kNearWrapMs).has_value());
     EXPECT_FALSE(rails.settled(kNearWrapMs + kExpectedSettleMs - 1));
     EXPECT_TRUE(rails.settled(kNearWrapMs + kExpectedSettleMs));
 }
 
-// uses-cert: stamp GOLD A8B6-2D6E-4992-2C2A
+// uses-cert: stamp GOLD AC6D-5308-0791-0491
 TEST(PowerRails, SecondEnableKeepsTheFirstTime)
 {
     FakeGpioPin pin;
     PowerRails rails{pin};
     FakeAnalogPins analog;
-    AnalogGate gate{rails, analog.list};
+    AnalogGate gate{rails, AnalogPins::fromSource(analog.source)};
     EXPECT_TRUE(gate.enableAnalog(kCommand, kPowerOnMs).has_value());
     EXPECT_TRUE(gate.enableAnalog(kCommand, kLaterEnableMs).has_value());
     EXPECT_TRUE(rails.settled(kPowerOnMs + kExpectedSettleMs));
 }
 
-// uses-cert: stamp GOLD F1E1-665B-75C0-30B1
+// uses-cert: stamp GOLD EE04-4B14-DF19-F4C4
 TEST(PowerRails, DisableDrivesTheLineLow)
 {
     FakeGpioPin pin;
     PowerRails rails{pin};
     FakeAnalogPins analog;
-    AnalogGate gate{rails, analog.list};
+    AnalogGate gate{rails, AnalogPins::fromSource(analog.source)};
     EXPECT_TRUE(gate.enableAnalog(kCommand, kPowerOnMs).has_value());
     EXPECT_TRUE(gate.shutDown().has_value());
     EXPECT_EQ(pin.outputLevel(), 0);
     EXPECT_FALSE(rails.analogEnabled());
 }
 
-// uses-cert: stamp GOLD 9F2A-8008-EDF5-ED15
+// uses-cert: stamp GOLD 5841-9535-7880-964F
 TEST(PowerRails, FailedDisableKeepsTheDomainOn)
 {
     FakeGpioPin pin;
     PowerRails rails{pin};
     FakeAnalogPins analog;
-    AnalogGate gate{rails, analog.list};
+    AnalogGate gate{rails, AnalogPins::fromSource(analog.source)};
     EXPECT_TRUE(gate.enableAnalog(kCommand, kPowerOnMs).has_value());
     pin.failNext(PlatformError::Driver);
     EXPECT_FALSE(gate.shutDown().has_value());
     EXPECT_TRUE(rails.analogEnabled());
 }
 
-// uses-cert: stamp GOLD EDEB-6ABD-7A67-EA39
+// uses-cert: stamp GOLD 04E8-930D-9214-FBFE
 TEST(PowerRails, AReadingFromBeforePowerOnIsNotSettled)
 {
     FakeGpioPin pin;
     PowerRails rails{pin};
     FakeAnalogPins analog;
-    AnalogGate gate{rails, analog.list};
+    AnalogGate gate{rails, AnalogPins::fromSource(analog.source)};
     ASSERT_TRUE(gate.enableAnalog(kCommand, kPowerOnMs).has_value());
     EXPECT_FALSE(rails.settled(kPowerOnMs - 1));
     EXPECT_FALSE(rails.settled(kPowerOnMs + kExpectedHalfRangeMs));
     EXPECT_TRUE(rails.settled(kPowerOnMs + kExpectedHalfRangeMs - 1));
 }
 
-// uses-cert: stamp GOLD F73E-7DF8-101F-75B6
+// uses-cert: stamp GOLD B977-B4A4-3F9D-CC73
 TEST(PowerRails, StaysSettledAcrossAFullClockWrap)
 {
     FakeGpioPin pin;
     PowerRails rails{pin};
     FakeAnalogPins analog;
-    AnalogGate gate{rails, analog.list};
+    AnalogGate gate{rails, AnalogPins::fromSource(analog.source)};
     ASSERT_TRUE(gate.enableAnalog(kCommand, kPowerOnMs).has_value());
     ASSERT_TRUE(rails.settled(kPowerOnMs + kExpectedSettleMs));
     EXPECT_TRUE(rails.settled(kPowerOnMs + kExpectedHalfRangeMs));
@@ -192,13 +193,13 @@ TEST(PowerRails, StaysSettledAcrossAFullClockWrap)
     EXPECT_TRUE(rails.settled(kPowerOnMs + kPastWrapMs));
 }
 
-// uses-cert: stamp GOLD 5798-69AD-CDC2-83EB
+// uses-cert: stamp GOLD 75F2-AC95-8EC1-171F
 TEST(PowerRails, ANewPowerOnMustSettleAgain)
 {
     FakeGpioPin pin;
     PowerRails rails{pin};
     FakeAnalogPins analog;
-    AnalogGate gate{rails, analog.list};
+    AnalogGate gate{rails, AnalogPins::fromSource(analog.source)};
     ASSERT_TRUE(gate.enableAnalog(kCommand, kPowerOnMs).has_value());
     ASSERT_TRUE(rails.settled(kPowerOnMs + kExpectedSettleMs));
     ASSERT_TRUE(gate.shutDown().has_value());

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F02C-F93C-C942-3C70
+// uses-cert: stamp-file GOLD E453-668D-9DA7-2B0B
 /// @file
 /// Host tests of the analog gate, run through GPIO pin fakes that share one
 /// log, so that the order of the calls across pins shows.
@@ -19,6 +19,7 @@
 
 #include "command_key_for_tests.hpp"
 #include "fake_gpio_pin.hpp"
+#include "listed_pin_source.hpp"
 #include "platform/analog_gate.hpp"
 #include "platform/board_constants.hpp"
 #include "platform/explicit_command.hpp"
@@ -30,6 +31,7 @@
 namespace {
 
 using platform::AnalogGate;
+using platform::AnalogPins;
 using platform::CommandAuthority;
 using platform_test::CommandKeyForTests;
 using platform::CommandSource;
@@ -125,15 +127,16 @@ std::array<IGpioPin*, kPinCount> pointersTo(
 }
 
 /// The enable line, the analog pins and the gate over them.
-// uses-cert: stamp GOLD E2A9-E92B-D40E-E910
+// uses-cert: stamp GOLD D23C-C805-9EA5-B465
 struct GateRig {
     CallLog log;
     LoggedPin enable{log};
     std::array<LoggedPin, kPinCount> analog{
         loggedPins(log, std::make_index_sequence<kPinCount>{})};
     std::array<IGpioPin*, kPinCount> analogPins{pointersTo(analog)};
+    platform_test::ListedPinSource source{analogPins};
     PowerRails rails{enable};
-    AnalogGate gate{rails, analogPins};
+    AnalogGate gate{rails, AnalogPins::fromSource(source)};
 };
 
 /// Index of an analog domain GPIO in the list the gate takes.
@@ -318,14 +321,15 @@ TEST(AnalogGate, ShutDownFloatsAProbedPinBeforeCuttingPower)
     EXPECT_FALSE(probe.busy());
 }
 
-// uses-cert: stamp GOLD FB18-6E17-58F1-5860
+// uses-cert: stamp GOLD 3F36-66E1-01D4-A77D
 TEST(AnalogGate, BootSafeWithAMissingPinCutsPowerAndRefuses)
 {
     GateRig rig;
     driveAnalogPins(rig);
     rig.log.clear();
     rig.analogPins.front() = nullptr;
-    const auto result = rig.gate.bootSafe();
+    AnalogGate gate{rig.rails, AnalogPins::fromSource(rig.source)};
+    const auto result = gate.bootSafe();
     ASSERT_FALSE(result.has_value());
     EXPECT_EQ(result.error(), PlatformError::BadArgument);
     EXPECT_EQ(rig.log.front(), kDrive);
@@ -334,7 +338,7 @@ TEST(AnalogGate, BootSafeWithAMissingPinCutsPowerAndRefuses)
     EXPECT_EQ(rig.analog.back().pin.state(), FakeGpioPin::PinState::HighZ);
 }
 
-// uses-cert: stamp GOLD 6A74-6C67-B2C8-AAA7
+// uses-cert: stamp GOLD C5E3-01B7-44F8-5BD3
 TEST(AnalogGate, ShutDownWithAMissingPinStillEndsOffAndRefuses)
 {
     GateRig rig;
@@ -342,7 +346,8 @@ TEST(AnalogGate, ShutDownWithAMissingPinStillEndsOffAndRefuses)
     driveAnalogPins(rig);
     rig.analog.front().pin.failNext(PlatformError::Busy);
     rig.analogPins[1] = nullptr;
-    const auto result = rig.gate.shutDown();
+    AnalogGate gate{rig.rails, AnalogPins::fromSource(rig.source)};
+    const auto result = gate.shutDown();
     ASSERT_FALSE(result.has_value());
     EXPECT_EQ(result.error(), PlatformError::BadArgument);
     EXPECT_EQ(rig.analog.back().pin.state(), FakeGpioPin::PinState::HighZ);

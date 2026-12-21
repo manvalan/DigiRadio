@@ -578,7 +578,8 @@ add_test(NAME uart_tests COMMAND uart_tests)
 target_sources(platform_core PRIVATE
   ../components/platform_core/src/power_rails.cpp
   ../components/platform_core/src/analog_gate.cpp
-  ../components/platform_core/src/gate_record.cpp)
+  ../components/platform_core/src/gate_record.cpp
+  ../components/platform_core/src/analog_pins.cpp)
 
 add_executable(explicit_command_tests
   platform_core/explicit_command_tests.cpp)

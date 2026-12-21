@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4D74-F513-AD60-E9CC
+// uses-cert: stamp-file GOLD 0BF2-A8C0-730B-127A
 /// @file
 /// Host tests of the power rules of an OTA.
 
@@ -133,13 +133,14 @@ public:
 };
 
 /// A guard over a gate whose enable line can be interrupted.
-// uses-cert: stamp GOLD B26B-33C4-9EFB-408A
+// uses-cert: stamp GOLD F540-EB89-EA5A-70C7
 struct HookedRig {
     FakeRadioPower radio;
     HookedPin enable;
     platform::PowerRails rails{enable};
     platform_test::FakeAnalogPins analog;
-    platform::AnalogGate gate{rails, analog.list};
+    platform::AnalogGate gate{
+        rails, platform::AnalogPins::fromSource(analog.source)};
     power::OtaPowerGuard guard{{radio, gate}};
 };
 
