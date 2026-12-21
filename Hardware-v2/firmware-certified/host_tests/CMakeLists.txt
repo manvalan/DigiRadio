@@ -1189,6 +1189,26 @@ target_include_directories(i2s_link_io_tests PRIVATE platform_core)
 target_link_libraries(i2s_link_io_tests PRIVATE aio_lib GTest::gtest_main)
 add_test(NAME i2s_link_io_tests COMMAND i2s_link_io_tests)
 
+# ---- audio_shell (chapter 8.4) ----
+add_library(aio_shell_logic ../components/audio_shell/src/esp_i2s_link.cpp)
+target_include_directories(aio_shell_logic PUBLIC
+  ../components/audio_shell/include)
+target_link_libraries(aio_shell_logic PUBLIC aio_lib)
+
+add_executable(esp_i2s_error_tests audio_shell/esp_i2s_error_tests.cpp)
+target_link_libraries(esp_i2s_error_tests PRIVATE aio_shell_logic
+  GTest::gtest_main)
+add_test(NAME esp_i2s_error_tests COMMAND esp_i2s_error_tests)
+
+add_executable(esp_i2s_link_tests audio_shell/esp_i2s_link_tests.cpp)
+target_link_libraries(esp_i2s_link_tests PRIVATE aio_shell_logic
+  GTest::gtest_main)
+add_test(NAME esp_i2s_link_tests COMMAND esp_i2s_link_tests)
+
+add_executable(esp_i2s_link_io_tests audio_shell/esp_i2s_link_io_tests.cpp)
+target_link_libraries(esp_i2s_link_io_tests PRIVATE aio_shell_logic
+  GTest::gtest_main)
+add_test(NAME esp_i2s_link_io_tests COMMAND esp_i2s_link_io_tests)
 add_executable(compact_status_tests ble_maint/compact_status_tests.cpp)
 target_include_directories(compact_status_tests PRIVATE ble_maint)
 target_link_libraries(compact_status_tests PRIVATE ble_maint
