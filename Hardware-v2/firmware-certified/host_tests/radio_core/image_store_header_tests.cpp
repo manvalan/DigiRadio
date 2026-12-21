@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CDF4-690D-D896-CD00
+// uses-cert: stamp-file GOLD E54D-0513-B8E0-4203
 /// @file
 /// Host tests of the reading of the image store header.
 
@@ -142,4 +142,11 @@ TEST(ImageStoreHeader, BadSizeIsRefused)
     expectBadSize(radio::BlobId::DabImage, radio_test::kNoSize);
     expectBadSize(radio::BlobId::DabImage, radio_test::kSizePastStore);
     expectBadSize(radio::BlobId::DabImage, radio_test::kWrappingSize);
+}
+
+/// Two images must not share bytes. The legacy layout never does.
+// uses-cert: stamp GOLD 62CC-9932-6B28-CDAC
+TEST(ImageStoreHeader, OverlappingImagesAreRefused)
+{
+    expectBadSize(radio::BlobId::RomPatch, radio_test::kOverlappingSize);
 }

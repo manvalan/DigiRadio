@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3DB2-00C6-2531-1A79
+// uses-cert: stamp-file GOLD 9A91-302E-9FE5-71D6
 /// @file
 /// Reading of the header of the image store.
 
@@ -64,6 +64,30 @@ bool fitsStore(const BlobEntry& entry) noexcept
            entry.size <= kStoreSize - entry.offset;
 }
 
+/// Whether two images that fit the store share bytes.
+// uses-cert: stamp GOLD 730D-F5BD-8E17-133E
+bool overlap(const BlobEntry& one, const BlobEntry& other) noexcept
+{
+    return one.offset < other.offset + other.size &&
+           other.offset < one.offset + one.size;
+}
+
+/// Whether every image fits the store and none shares bytes with another.
+// uses-cert: stamp GOLD 9C40-FE62-A6BB-42E4
+bool isUsable(std::span<const BlobEntry> entries) noexcept
+{
+    for (std::size_t i = 0; i < entries.size(); ++i) {
+        const auto clashes = [&](const BlobEntry& earlier) {
+            return overlap(earlier, entries[i]);
+        };
+        if (!fitsStore(entries[i]) ||
+            std::ranges::any_of(entries.first(i), clashes)) {
+            return false;
+        }
+    }
+    return true;
+}
+
 }  // namespace
 
 // uses-cert: stamp GOLD FD9B-9557-6F8A-02EE
@@ -77,7 +101,7 @@ BlobEntry StoreHeader::entry(BlobId id) const noexcept
     return entries_[static_cast<std::size_t>(id)];
 }
 
-// uses-cert: stamp GOLD F38C-DB15-73F5-372C
+// uses-cert: stamp GOLD 35E0-62B6-993A-D09F
 RadioResult<StoreHeader> parseStoreHeader(
     std::span<const std::uint8_t> bytes) noexcept
 {
@@ -87,9 +111,9 @@ RadioResult<StoreHeader> parseStoreHeader(
     StoreHeader::Entries entries{};
     for (std::size_t i = 0; i < kStoreBlobCount; ++i) {
         entries[i] = entryAt(bytes, i);
-        if (!fitsStore(entries[i])) {
-            return std::unexpected(RadioError::ImageMissing);
-        }
+    }
+    if (!isUsable(entries)) {
+        return std::unexpected(RadioError::ImageMissing);
     }
     return StoreHeader(entries);
 }
