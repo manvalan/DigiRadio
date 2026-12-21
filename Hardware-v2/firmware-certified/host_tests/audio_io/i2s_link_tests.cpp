@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B719-4366-A8A3-4725
+// uses-cert: stamp-file GOLD BEFF-B341-B7F7-18B3
 /// @file
 /// Host tests of the I2S link state machine.
 
@@ -16,6 +16,19 @@ using aio::I2sError;
 using aio::I2sLinkState;
 using aio_test::LinkRig;
 using Calls = std::vector<std::string>;
+using platform_test::FakeGpioPin;
+
+/// Name that a pin logs when it is released.
+constexpr char kReleased[] = "releaseToHighZ";
+
+/// Expects the same calls on each of the four pins.
+// uses-cert: stamp GOLD 46F7-1A0D-F28D-ECB7
+void expectPinCalls(const LinkRig& rig, const Calls& expected)
+{
+    for (const FakeGpioPin* pin : {&rig.bclk, &rig.ws, &rig.dout, &rig.din}) {
+        EXPECT_EQ(pin->calls(), expected);
+    }
+}
 
 }  // namespace
 
@@ -35,4 +48,40 @@ TEST(I2sLink, StartOpensTheChannelWithTheConfiguration)
     EXPECT_EQ(rig.link.state(), I2sLinkState::Open);
     EXPECT_EQ(rig.api.calls, Calls{"open"});
     EXPECT_EQ(rig.api.opened, aio::I2sLinkConfig::forBoard());
+}
+
+// uses-cert: stamp GOLD 0160-6026-CABE-0E49
+TEST(I2sLink, StartWithTheOptionOffParksThePinsAndOpensNothing)
+{
+    LinkRig rig;
+    rig.conditions.option = false;
+    const auto started = rig.link.start();
+    ASSERT_FALSE(started.has_value());
+    EXPECT_EQ(started.error(), I2sError::Disabled);
+    EXPECT_EQ(rig.link.state(), I2sLinkState::Disabled);
+    EXPECT_TRUE(rig.api.calls.empty());
+    expectPinCalls(rig, {kReleased});
+}
+
+// uses-cert: stamp GOLD 9D8D-1EE9-1C3C-11EF
+TEST(I2sLink, OptionTurnedOffClosesAnOpenChannel)
+{
+    LinkRig rig;
+    ASSERT_TRUE(rig.link.start().has_value());
+    rig.conditions.option = false;
+    EXPECT_FALSE(rig.link.start().has_value());
+    EXPECT_EQ(rig.api.calls, (Calls{"open", "close"}));
+    EXPECT_EQ(rig.link.state(), I2sLinkState::Disabled);
+}
+
+// uses-cert: stamp GOLD B122-374B-1503-6CDB
+TEST(I2sLink, APinThatDoesNotFloatIsReportedAndTheOthersStillDo)
+{
+    LinkRig rig;
+    rig.conditions.option = false;
+    rig.bclk.failNext(platform::PlatformError::Driver);
+    const auto started = rig.link.start();
+    ASSERT_FALSE(started.has_value());
+    EXPECT_EQ(started.error(), I2sError::IoFailed);
+    expectPinCalls(rig, {kReleased});
 }
