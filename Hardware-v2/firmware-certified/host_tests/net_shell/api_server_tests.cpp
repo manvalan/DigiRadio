@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2367-A3E3-91AA-BE8E
+// uses-cert: stamp-file GOLD CD6F-3901-17B6-0957
 /// @file
 /// ApiServer over the fake HTTP seam.
 #include <gtest/gtest.h>
@@ -11,6 +11,7 @@
 #include "api/audio_codec.hpp"
 #include "api/audio_endpoint.hpp"
 #include "api/route_table.hpp"
+#include "api/station_endpoints.hpp"
 #include "api/tuner_command_endpoints.hpp"
 #include "api/tuner_query_endpoints.hpp"
 #include "audio_test_profile.hpp"
@@ -19,6 +20,7 @@
 #include "fake_audio_control.hpp"
 #include "fake_boot_parts.hpp"
 #include "fake_esp_http_api.hpp"
+#include "fake_station_store.hpp"
 #include "fake_tuner_control.hpp"
 #include "net_shell/api_server.hpp"
 #include "net_shell_test_constants.hpp"
@@ -31,15 +33,19 @@ using boot_shell_test::FakeEndpoint;
 using boot_shell_test::FakeEspHttpApi;
 using boot_shell_test::FakeHttpExchange;
 using net_shell_test::kFakeOfRow;
+using net_shell_test::kListFake;
+using net_shell_test::kRemoveFake;
+using net_shell_test::kReorderFake;
 using net_shell_test::kPlayFake;
 using net_shell_test::kProfileFake;
 using net_shell_test::kSeekFake;
 
 /// The fake ports and gate under the real endpoints.
-// uses-cert: stamp GOLD 5DD0-9031-A3C7-F9DB
+// uses-cert: stamp GOLD DEE1-CC61-DD34-40EF
 struct Ports {
     api_test::FakeTunerControl tuner;
     api_test::FakeAudioControl audio;
+    api_test::FakeStationStore stations;
     api_test::FakeCommandGate gate;
 };
 
@@ -63,20 +69,38 @@ struct TunerSide {
     api::TunerSeekEndpoint seek;
 };
 
+/// The real station endpoints of net_api.
+// uses-cert: stamp GOLD F8ED-F3D7-B635-7F2B
+struct StationSide {
+    // uses-cert: stamp GOLD DB97-700E-6329-52DD
+    explicit StationSide(Ports& ports)
+        : list(ports.stations, ports.gate),
+          remove(ports.stations, ports.gate),
+          reorder(ports.stations, ports.gate)
+    {
+    }
+
+    api::StationsEndpoint list;
+    api::StationRemoveEndpoint remove;
+    api::StationReorderEndpoint reorder;
+};
+
 /// Every real endpoint over its fake port.
-// uses-cert: stamp GOLD E9D2-15C8-0607-AFE7
+// uses-cert: stamp GOLD D13F-69E7-3311-BA30
 struct RealEndpoints {
     Ports ports;
     TunerSide tuner{ports};
     api::AudioProfileEndpoint profile{ports.audio, ports.gate};
+    StationSide stations{ports};
 
     /// The references the server takes.
-    // uses-cert: stamp GOLD 6E99-8ED3-BB5B-9B1E
+    // uses-cert: stamp GOLD 667E-2E7B-4034-A5A1
     net_shell::ApiEndpoints all()
     {
         return {{tuner.status, tuner.services, tuner.tune, tuner.play,
                  tuner.seek},
-                profile};
+                profile,
+                {stations.list, stations.remove, stations.reorder}};
     }
 };
 
@@ -99,14 +123,18 @@ protected:
 };
 
 /// The server over one fake endpoint per endpoint reference.
-// uses-cert: stamp GOLD 8732-34C1-CBB7-C044
+// uses-cert: stamp GOLD 74C9-26F0-A728-C443
 struct MappingRig {
     FakeEspHttpApi http;
-    std::array<FakeEndpoint, api::kApiRouteCount - 1> fakes;
+    std::array<FakeEndpoint,
+               api::kApiRouteCount - net_shell_test::kSharedRows>
+        fakes;
     net_shell::ApiServer server{
         http, {{fakes[0], fakes[1], fakes[2], fakes[kPlayFake],
                 fakes[kSeekFake]},
-               fakes[kProfileFake]}};
+               fakes[kProfileFake],
+               {fakes[kListFake], fakes[kRemoveFake],
+                fakes[kReorderFake]}}};
 
     /// True when a request of the row reaches the endpoint it belongs to.
     // uses-cert: stamp GOLD 0308-59D7-7601-5861
@@ -149,7 +177,7 @@ TEST_F(ApiServerTest, EveryRouteAsksTheGateAboutItsRowCommand)
     }
 }
 
-// uses-cert: stamp GOLD 8F8E-F8E7-D457-108D
+// uses-cert: stamp GOLD D3ED-46D2-42E9-1B27
 TEST_F(ApiServerTest, EveryGetRouteReadsItsPortAndChangesNothing)
 {
     ASSERT_TRUE(server_.start().has_value());
@@ -161,6 +189,8 @@ TEST_F(ApiServerTest, EveryGetRouteReadsItsPortAndChangesNothing)
     }
     EXPECT_EQ(endpoints_.ports.tuner.calls.reads, 2U);
     EXPECT_EQ(endpoints_.ports.audio.calls.reads, 1U);
+    EXPECT_EQ(endpoints_.ports.stations.calls.reads, 1U);
+    EXPECT_EQ(endpoints_.ports.stations.calls.mutations, 0U);
     EXPECT_EQ(endpoints_.ports.tuner.calls.mutations, 0U);
     EXPECT_EQ(endpoints_.ports.audio.calls.mutations, 0U);
 }
