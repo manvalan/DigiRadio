@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A7CD-6062-79A5-A297
+// uses-cert: stamp-file GOLD 3496-8743-8F6D-A166
 /// @file
 /// Value types of the HTTP requests and answers the boot path handles.
 #pragma once
@@ -10,8 +10,9 @@
 
 namespace boot {
 
-/// Methods the boot-path endpoints accept.
-enum class HttpMethod { Get, Post };
+/// Methods a request can use. The boot-path endpoints serve Get and Post
+/// only and answer not-served to Put.
+enum class HttpMethod { Get, Post, Put };
 
 /// Status codes the boot-path endpoints answer with.
 enum class HttpStatus : std::uint16_t {

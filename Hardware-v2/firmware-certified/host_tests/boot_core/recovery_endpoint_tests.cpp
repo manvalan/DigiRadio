@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 008F-49A2-F164-AE14
+// uses-cert: stamp-file GOLD 237B-84DD-A5FD-DCDD
 /// @file
 /// Host tests of the recovery endpoint that boots the safe image on request.
 
@@ -123,6 +123,18 @@ TEST_F(RecoveryEndpointTest, GetIsNotServed)
     setUpSafeIdle();
     const boot::HttpResponse response =
         endpoint_.handle(requestWith(boot::HttpMethod::Get));
+    EXPECT_EQ(response.status, boot::HttpStatus::NotFound);
+    EXPECT_EQ(log_.countOf("control.selectSlot.1"), 0U);
+    EXPECT_EQ(log_.countOf("control.restart"), 0U);
+}
+
+/// A PUT does not ask for the safe image.
+// uses-cert: stamp GOLD 939D-49B8-1F28-1AC1
+TEST_F(RecoveryEndpointTest, PutIsNotServed)
+{
+    setUpSafeIdle();
+    const boot::HttpResponse response =
+        endpoint_.handle(requestWith(boot::HttpMethod::Put));
     EXPECT_EQ(response.status, boot::HttpStatus::NotFound);
     EXPECT_EQ(log_.countOf("control.selectSlot.1"), 0U);
     EXPECT_EQ(log_.countOf("control.restart"), 0U);
