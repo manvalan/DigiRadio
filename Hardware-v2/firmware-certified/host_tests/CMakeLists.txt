@@ -687,3 +687,24 @@ add_executable(bt_settings_tests bt1058/bt_settings_tests.cpp)
 target_include_directories(bt_settings_tests PRIVATE bt1058)
 target_link_libraries(bt_settings_tests PRIVATE bt1058 GTest::gtest_main)
 add_test(NAME bt_settings_tests COMMAND bt_settings_tests)
+
+# Storage (chapter 4): identities.
+add_library(storage_core
+  ../components/storage_core/src/jedec_id.cpp
+  ../components/storage_core/src/eui64.cpp
+  ../components/storage_core/src/write_plan.cpp)
+target_include_directories(storage_core PUBLIC
+  ../components/storage_core/include)
+target_link_libraries(storage_core PUBLIC platform_core)
+
+add_executable(jedec_id_tests storage_core/jedec_id_tests.cpp)
+target_link_libraries(jedec_id_tests PRIVATE storage_core GTest::gtest_main)
+add_test(NAME jedec_id_tests COMMAND jedec_id_tests)
+
+add_executable(eui64_tests storage_core/eui64_tests.cpp)
+target_link_libraries(eui64_tests PRIVATE storage_core GTest::gtest_main)
+add_test(NAME eui64_tests COMMAND eui64_tests)
+
+add_executable(write_plan_tests storage_core/write_plan_tests.cpp)
+target_link_libraries(write_plan_tests PRIVATE storage_core GTest::gtest_main)
+add_test(NAME write_plan_tests COMMAND write_plan_tests)
