@@ -577,3 +577,26 @@ add_executable(probe_http_tests platform_core/probe_http_tests.cpp)
 target_link_libraries(probe_http_tests PRIVATE platform_core
   GTest::gtest_main)
 add_test(NAME probe_http_tests COMMAND probe_http_tests)
+
+# Power management.
+add_library(power_core
+  ../components/power_core/src/charge_limit.cpp
+  ../components/power_core/src/bq25896.cpp)
+target_include_directories(power_core PUBLIC
+  ../components/power_core/include
+  ../components/platform_core/include)
+
+add_executable(bq25896_registers_tests
+  power_core/bq25896_registers_tests.cpp)
+target_link_libraries(bq25896_registers_tests PRIVATE power_core
+  GTest::gtest_main)
+add_test(NAME bq25896_registers_tests COMMAND bq25896_registers_tests)
+
+add_executable(charge_limit_tests power_core/charge_limit_tests.cpp)
+target_link_libraries(charge_limit_tests PRIVATE power_core GTest::gtest_main)
+add_test(NAME charge_limit_tests COMMAND charge_limit_tests)
+
+add_executable(bq25896_tests power_core/bq25896_tests.cpp)
+target_include_directories(bq25896_tests PRIVATE platform_core)
+target_link_libraries(bq25896_tests PRIVATE power_core GTest::gtest_main)
+add_test(NAME bq25896_tests COMMAND bq25896_tests)

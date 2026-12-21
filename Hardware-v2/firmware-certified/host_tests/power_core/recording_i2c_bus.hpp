@@ -1,0 +1,161 @@
+// uses-cert: stamp-file GOLD 9F86-5CFD-17A8-B7EA
+/// @file
+/// Test double that records the register writes and injects the faults of a
+/// charger: a refused write, a write that does not stick, a refused read and
+/// a watchdog that expires.
+#pragma once
+
+#include <cstddef>
+#include <cstdint>
+#include <optional>
+#include <span>
+#include <vector>
+
+#include "fake_i2c_bus.hpp"
+#include "platform/board_constants.hpp"
+#include "platform/i2c_bus.hpp"
+#include "power/bq25896_registers.hpp"
+#include "power_core_test_constants.hpp"
+
+namespace power_test {
+
+/// One register write that reached the bus.
+// uses-cert: stamp GOLD 2D78-3628-675F-E645
+struct RegisterWrite {
+    /// Register number.
+    std::uint8_t reg;
+    /// Byte sent to the register.
+    std::uint8_t value;
+};
+
+/// Faults to inject, each on one register; empty means no fault.
+// uses-cert: stamp GOLD 6C47-0181-6AEA-5562
+struct BusFaults {
+    /// Writes to this register are refused with Nack.
+    std::optional<std::uint8_t> refusedWrite{};
+    /// Writes to this register are acknowledged but change nothing.
+    std::optional<std::uint8_t> stuckWrite{};
+    /// Reads of this register are refused with Nack.
+    std::optional<std::uint8_t> refusedRead{};
+    /// After a write to this register the charge current returns to its
+    /// reset value, as when the watchdog expires.
+    std::optional<std::uint8_t> expiryAfterWrite{};
+};
+
+/// Charger on a fake bus, holding its reset registers.
+// uses-cert: stamp GOLD 3EF9-DADA-6DEB-DB4A
+class RecordingI2cBus final : public platform::II2cBus {
+public:
+    /// Adds a charger with its reset values.
+    // uses-cert: stamp GOLD 2C2D-DA9F-CC21-F7D1
+    RecordingI2cBus()
+    {
+        setByte(power::kRegChargeCurrent, kResetChargeByte);
+        setByte(power::kRegTimerControl, kResetTimerByte);
+        setByte(power::kRegPowerOnConfig, kResetConfigByte);
+    }
+
+    /// Sets the byte that a charger register holds.
+    // uses-cert: stamp GOLD 0087-E139-DF6B-7094
+    void setByte(std::uint8_t reg, std::uint8_t value)
+    {
+        inner_.setRegister(platform::kAddrBq25896, reg, {value});
+    }
+
+    /// Byte that a charger register holds now.
+    // uses-cert: stamp GOLD 0C4B-5C96-5B35-7E68
+    [[nodiscard]] std::uint8_t byteAt(std::uint8_t reg)
+    {
+        const std::uint8_t request[] = {reg};
+        std::uint8_t reply[] = {0};
+        (void)inner_.writeRead(platform::I2cExchange{
+            platform::kAddrBq25896, request, reply, {0}});
+        return reply[0];
+    }
+
+    /// Selects the faults of the next calls.
+    // uses-cert: stamp GOLD 6DB4-3173-4A3C-BF4D
+    void inject(const BusFaults& faults) { faults_ = faults; }
+
+    /// Writes that reached the bus, oldest first.
+    // uses-cert: stamp GOLD F47A-7915-9B63-C6BB
+    [[nodiscard]] const std::vector<RegisterWrite>& writes() const noexcept
+    {
+        return writes_;
+    }
+
+    /// Passes the probe to the fake.
+    // uses-cert: stamp GOLD 628C-94B0-7159-4637
+    [[nodiscard]] platform::PlatformStatus probe(
+        std::uint8_t address, platform::I2cTiming timing) override
+    {
+        return inner_.probe(address, timing);
+    }
+
+    /// Records a two-byte register write and applies the faults.
+    // uses-cert: stamp GOLD 8551-B3DD-D4C6-521A
+    [[nodiscard]] platform::PlatformStatus write(
+        std::uint8_t address, std::span<const std::uint8_t> data,
+        platform::I2cTiming timing) override
+    {
+        writes_.push_back({data.front(), data.back()});
+        if (faults_.refusedWrite == data.front()) {
+            return std::unexpected(platform::PlatformError::Nack);
+        }
+        if (faults_.stuckWrite == data.front()) {
+            return {};
+        }
+        return store({address, data, timing});
+    }
+
+    /// Passes the read to the fake.
+    // uses-cert: stamp GOLD D8CB-D64D-320B-7821
+    [[nodiscard]] platform::PlatformResult<std::size_t> read(
+        std::uint8_t address, std::span<std::uint8_t> buffer,
+        platform::I2cTiming timing) override
+    {
+        return inner_.read(address, buffer, timing);
+    }
+
+    /// Passes the exchange to the fake, unless the register is refused.
+    // uses-cert: stamp GOLD 1D24-D78F-E05C-8ED2
+    [[nodiscard]] platform::PlatformResult<std::size_t> writeRead(
+        const platform::I2cExchange& exchange) override
+    {
+        if (faults_.refusedRead == exchange.request.front()) {
+            return std::unexpected(platform::PlatformError::Nack);
+        }
+        return inner_.writeRead(exchange);
+    }
+
+private:
+    /// Arguments of a write that reaches the charger.
+    // uses-cert: stamp GOLD FE50-BE4C-50B9-5CD9
+    struct Frame {
+        /// Address of the device.
+        std::uint8_t address;
+        /// Register number and byte.
+        std::span<const std::uint8_t> data;
+        /// Time limit of the transfer.
+        platform::I2cTiming timing;
+    };
+
+    /// Stores the byte, then resets the charge current when the expiry
+    /// fault asks for it.
+    // uses-cert: stamp GOLD 2C75-DB25-1BC0-A08D
+    [[nodiscard]] platform::PlatformStatus store(const Frame& frame)
+    {
+        const auto status =
+            inner_.write(frame.address, frame.data, frame.timing);
+        if (faults_.expiryAfterWrite == frame.data.front()) {
+            setByte(power::kRegChargeCurrent, kResetChargeByte);
+        }
+        return status;
+    }
+
+    platform_test::FakeI2cBus inner_;
+    std::vector<RegisterWrite> writes_;
+    BusFaults faults_;
+};
+
+}  // namespace power_test
