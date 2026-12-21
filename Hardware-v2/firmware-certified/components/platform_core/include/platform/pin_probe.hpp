@@ -1,10 +1,12 @@
-// uses-cert: stamp-file GOLD 55E0-C996-DC48-ED96
+// uses-cert: stamp-file GOLD EA94-1512-DF71-7E0B
 /// @file
 /// Drives one pin at a time for a limited time, then lets it float.
 #pragma once
 
 #include <cstdint>
+#include <optional>
 
+#include "core/quantity.hpp"
 #include "platform/analog_gate.hpp"
 #include "platform/gpio_pin.hpp"
 #include "platform/pin_source.hpp"
@@ -15,7 +17,7 @@ namespace platform {
 
 /// The pin probe. At most one pin is held; the caller passes the time in
 /// and calls tick often enough to end the probe.
-// uses-cert: stamp GOLD 56F1-9CD6-9C65-ED5F
+// uses-cert: stamp GOLD E1F2-A582-4F9C-F152
 class PinProbe {
 public:
     /// Probes the pins of the source and asks the gate before driving a
@@ -39,17 +41,21 @@ public:
     [[nodiscard]] PlatformStatus tick(std::uint32_t nowMs);
 
     /// Whether a pin is held.
-    // uses-cert: stamp GOLD F274-2B85-B036-8CD9
-    [[nodiscard]] bool busy() const noexcept { return held_ != nullptr; }
+    // uses-cert: stamp GOLD 35E6-2600-2082-700B
+    [[nodiscard]] bool busy() const noexcept { return held_.has_value(); }
 
 private:
-    /// When the held pin was driven and for how long.
-    // uses-cert: stamp GOLD B601-24BC-B056-68D2
-    struct Window {
-        /// Time of the start, in milliseconds.
+    /// The pin that is driven, since when and for how long.
+    // uses-cert: stamp GOLD 216C-BFAB-0DCF-FE4C
+    struct HeldPin {
+        /// The driven pin.
+        IGpioPin& pin;
+        /// Its GPIO number.
+        std::uint8_t gpio;
+        /// Clock reading of the start, in milliseconds.
         std::uint32_t startedMs;
-        /// Time to hold the pin, in milliseconds.
-        std::uint32_t durationMs;
+        /// Time to hold the pin.
+        core::Delay<core::ms> hold;
     };
 
     /// False for a pin of the analog domain that the gate does not yet
@@ -65,16 +71,10 @@ private:
     /// the cause, so a failure of the release is not reported.
     static void floatPin(IGpioPin& pin);
 
-    /// Remembers the driven pin, its GPIO and its time window.
-    void hold(
-        IGpioPin& pin, std::uint8_t gpio, const Window& window) noexcept;
-
     IPinSource& pins_;
     const AnalogGate& analog_;
-    IGpioPin* held_ = nullptr;
-    /// GPIO number of the held pin; meaningless while none is held.
-    std::uint8_t heldGpio_ = 0;
-    Window window_{};
+    /// Present only while a pin is driven.
+    std::optional<HeldPin> held_;
 };
 
 }  // namespace platform
