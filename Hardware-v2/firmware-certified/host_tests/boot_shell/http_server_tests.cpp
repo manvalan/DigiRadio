@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F3D5-1D52-5ADC-537C
+// uses-cert: stamp-file GOLD 2B1A-07C0-4216-6F96
 /// @file
 /// Tests of HttpServer on the fake HTTP seam: the three routes, the listening
 /// state, and the served-request rule behind isResponding().
@@ -53,13 +53,14 @@ protected:
 
 }  // namespace
 
-// uses-cert: stamp GOLD 5618-AEDF-9772-9400
+// uses-cert: stamp GOLD 3D0A-7B5B-39BD-7E34
 TEST_F(HttpServerFixture, StartRegistersTheThreeBootRoutes)
 {
     startServer();
 
     ASSERT_EQ(http_.state.routes.size(), boot_shell_test::kBootRouteCount);
     EXPECT_TRUE(http_.state.listening);
+    EXPECT_EQ(http_.state.routes.size(), boot_shell::kBootRouteCount);
     EXPECT_EQ(http_.state.routes[0].path, boot::kHealthPath);
     EXPECT_EQ(http_.state.routes[0].method, HttpMethod::Get);
     EXPECT_EQ(http_.state.routes[1].path, boot::kOtaPath);

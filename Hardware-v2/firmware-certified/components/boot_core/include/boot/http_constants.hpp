@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 61C1-78B6-F701-44D7
+// uses-cert: stamp-file GOLD 9ACE-4D97-97E3-0391
 /// @file
 /// Port and paths of the HTTP endpoints used by the boot path.
 #pragma once
@@ -46,5 +46,8 @@ constexpr std::uint16_t kHttpStatusPayloadTooLarge = 413;
 
 /// HTTP status code of a failure inside the device.
 constexpr std::uint16_t kHttpStatusInternalError = 500;
+
+/// HTTP status code of a part of the device that cannot serve now.
+constexpr std::uint16_t kHttpStatusServiceUnavailable = 503;
 
 }  // namespace boot
