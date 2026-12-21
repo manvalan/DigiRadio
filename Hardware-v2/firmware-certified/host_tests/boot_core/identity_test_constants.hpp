@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1EEC-49B4-FE16-499C
+// uses-cert: stamp-file GOLD 3ED4-D3B2-D2E0-49A4
 /// @file
 /// Values used only by the tests of the application identity.
 #pragma once
@@ -17,13 +17,7 @@ constexpr char kSampleSerial[] = "A30B1C2D3E4F";
 /// The whole EUI-64 as text.
 constexpr char kSampleEuiText[] = "0004A30B1C2D3E4F";
 
-/// The legacy serial number of an erased EEPROM.
-constexpr char kErasedSerial[] = "FFFFFFFFFFFF";
-
-/// The legacy serial number of a memory that reads all zeros.
-constexpr char kZeroSerial[] = "000000000000";
-
-/// The legacy serial number when the EEPROM was not read.
+/// The legacy serial number when the EEPROM was not read or is blank.
 constexpr char kUnreadSerial[] = "unknown";
 
 /// A version as git describe writes it in the app descriptor.
@@ -44,5 +38,22 @@ constexpr boot::Eui64 kErasedEui{0xFF, 0xFF, 0xFF, 0xFF,
 
 /// What a memory that does not answer reads.
 constexpr boot::Eui64 kZeroEui{};
+
+/// Blank but for one byte: a real identifier.
+constexpr boot::Eui64 kAlmostZeroEui{0x00, 0x00, 0x00, 0x00,
+                                     0x00, 0x00, 0x00, 0x01};
+
+/// Erased but for one byte: a real identifier.
+constexpr boot::Eui64 kAlmostErasedEui{0xFF, 0xFF, 0xFF, 0xFF,
+                                       0xFF, 0xFF, 0xFF, 0xFE};
+
+/// The serial number of kAlmostZeroEui.
+constexpr char kAlmostZeroSerial[] = "000000000001";
+
+/// The serial number of kAlmostErasedEui.
+constexpr char kAlmostErasedSerial[] = "FFFFFFFFFFFE";
+
+/// Differs from a blank memory only before the bytes of the serial.
+constexpr boot::Eui64 kFirstByteOnlyEui{0x01};
 
 }  // namespace boot_test

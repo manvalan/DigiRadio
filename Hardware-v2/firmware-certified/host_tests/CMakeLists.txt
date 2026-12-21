@@ -357,8 +357,9 @@ target_link_libraries(health_bridge_tests PRIVATE boot_shell_fakes
   GTest::gtest_main)
 add_test(NAME health_bridge_tests COMMAND health_bridge_tests)
 
-add_library(commands INTERFACE)
-target_include_directories(commands INTERFACE ../components/commands/include)
+add_library(commands ../components/commands/src/command_dispatcher.cpp)
+target_include_directories(commands PUBLIC ../components/commands/include)
+target_link_libraries(commands PUBLIC platform_core power_core)
 
 add_library(ble_maint
   ../components/ble_maint/src/maintenance_password.cpp
@@ -723,7 +724,9 @@ add_library(power_core
   ../components/power_core/src/power_alert.cpp
   ../components/power_core/src/power_monitor.cpp
   ../components/power_core/src/ota_power_guard.cpp
-  ../components/power_core/src/power_boot.cpp)
+  ../components/power_core/src/power_boot.cpp
+  ../components/power_core/src/analog_control.cpp
+  ../components/power_core/src/analog_auto_policy.cpp)
 target_include_directories(power_core PUBLIC
   ../components/power_core/include)
 target_link_libraries(power_core PUBLIC platform_core)
@@ -958,7 +961,8 @@ add_test(NAME radio_health_tests COMMAND radio_health_tests)
 
 add_library(radio_health
   ../components/radio_health/src/health_member.cpp
-  ../components/radio_health/src/store_member.cpp)
+  ../components/radio_health/src/store_member.cpp
+  ../components/radio_health/src/radio_health_section.cpp)
 target_include_directories(radio_health PUBLIC
   ../components/radio_health/include)
 target_link_libraries(radio_health PUBLIC boot_core radio_core)
@@ -979,6 +983,13 @@ target_include_directories(store_member_tests PRIVATE radio_core)
 target_link_libraries(store_member_tests PRIVATE radio_health
   GTest::gtest_main)
 add_test(NAME store_member_tests COMMAND store_member_tests)
+
+add_executable(radio_health_section_tests
+  radio_health/radio_health_section_tests.cpp)
+target_include_directories(radio_health_section_tests PRIVATE radio_core)
+target_link_libraries(radio_health_section_tests PRIVATE radio_health
+  GTest::gtest_main)
+add_test(NAME radio_health_section_tests COMMAND radio_health_section_tests)
 
 add_executable(boot_state_tests radio_core/boot_state_tests.cpp)
 target_link_libraries(boot_state_tests PRIVATE radio_core GTest::gtest_main)
@@ -1525,6 +1536,42 @@ target_link_libraries(tuner_control_adapter_tests PRIVATE radio_api
   GTest::gtest_main)
 add_test(NAME tuner_control_adapter_tests
   COMMAND tuner_control_adapter_tests)
+
+# Explicit command for the analog domain.
+add_executable(analog_control_tests power_core/analog_control_tests.cpp)
+target_include_directories(analog_control_tests PRIVATE platform_core)
+target_link_libraries(analog_control_tests PRIVATE power_core GTest::gtest_main)
+add_test(NAME analog_control_tests COMMAND analog_control_tests)
+
+add_executable(command_dispatcher_tests commands/command_dispatcher_tests.cpp)
+target_include_directories(command_dispatcher_tests PRIVATE platform_core)
+target_link_libraries(command_dispatcher_tests PRIVATE commands
+  GTest::gtest_main)
+add_test(NAME command_dispatcher_tests COMMAND command_dispatcher_tests)
+
+# Automatic power-on of the analog domain.
+add_executable(analog_auto_policy_tests
+  power_core/analog_auto_policy_tests.cpp)
+target_include_directories(analog_auto_policy_tests PRIVATE platform_core)
+target_link_libraries(analog_auto_policy_tests PRIVATE commands
+  GTest::gtest_main)
+add_test(NAME analog_auto_policy_tests COMMAND analog_auto_policy_tests)
+
+add_library(power_shell_logic
+  ../components/power_shell/src/nvs_analog_preference.cpp)
+target_include_directories(power_shell_logic PUBLIC
+  ../components/power_shell/include)
+target_link_libraries(power_shell_logic PUBLIC power_core boot_shell_logic)
+
+add_executable(nvs_analog_preference_tests
+  power_shell/nvs_analog_preference_tests.cpp)
+target_include_directories(nvs_analog_preference_tests PRIVATE platform_core
+  boot_shell)
+target_link_libraries(nvs_analog_preference_tests PRIVATE power_shell_logic
+  boot_shell_fakes GTest::gtest_main)
+add_test(NAME nvs_analog_preference_tests
+  COMMAND nvs_analog_preference_tests)
+
 add_executable(network_stack_tests boot_shell/network_stack_tests.cpp)
 target_link_libraries(network_stack_tests PRIVATE boot_shell_fakes
   GTest::gtest_main)
@@ -1614,6 +1661,13 @@ target_link_libraries(radio_task_tests PRIVATE radio_shell_logic
   GTest::gtest_main Threads::Threads)
 add_test(NAME radio_task_tests COMMAND radio_task_tests)
 
+
+foreach(app_contract request response)
+  set(app_test app_${app_contract}_contract_tests)
+  add_executable(${app_test} net_api/${app_test}.cpp)
+  target_link_libraries(${app_test} PRIVATE net_api GTest::gtest_main)
+  add_test(NAME ${app_test} COMMAND ${app_test})
+endforeach()
 add_executable(station_recall_tests net_api/station_recall_tests.cpp)
 target_link_libraries(station_recall_tests PRIVATE net_api GTest::gtest_main)
 add_test(NAME station_recall_tests COMMAND station_recall_tests)
