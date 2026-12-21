@@ -669,6 +669,7 @@ add_test(NAME probe_http_tests COMMAND probe_http_tests)
 add_library(power_core
   ../components/power_core/src/charge_limit.cpp
   ../components/power_core/src/bq25896.cpp
+  ../components/power_core/src/charge_keeper.cpp
   ../components/power_core/src/charger_status.cpp
   ../components/power_core/src/max17048.cpp
   ../components/power_core/src/power_alert.cpp
@@ -695,6 +696,12 @@ add_executable(bq25896_tests power_core/bq25896_tests.cpp)
 target_include_directories(bq25896_tests PRIVATE platform_core)
 target_link_libraries(bq25896_tests PRIVATE power_core GTest::gtest_main)
 add_test(NAME bq25896_tests COMMAND bq25896_tests)
+
+add_executable(charge_keeper_tests power_core/charge_keeper_tests.cpp)
+target_include_directories(charge_keeper_tests PRIVATE platform_core)
+target_link_libraries(charge_keeper_tests PRIVATE power_core
+  GTest::gtest_main)
+add_test(NAME charge_keeper_tests COMMAND charge_keeper_tests)
 
 add_executable(charger_status_tests power_core/charger_status_tests.cpp)
 target_include_directories(charger_status_tests PRIVATE platform_core)
@@ -1231,7 +1238,8 @@ target_link_libraries(analog_control_tests PRIVATE power_core GTest::gtest_main)
 add_test(NAME analog_control_tests COMMAND analog_control_tests)
 
 add_executable(command_dispatcher_tests commands/command_dispatcher_tests.cpp)
-target_include_directories(command_dispatcher_tests PRIVATE platform_core)
+target_include_directories(command_dispatcher_tests PRIVATE platform_core
+  power_core)
 target_link_libraries(command_dispatcher_tests PRIVATE commands
   GTest::gtest_main)
 add_test(NAME command_dispatcher_tests COMMAND command_dispatcher_tests)
@@ -1245,7 +1253,8 @@ target_link_libraries(analog_auto_policy_tests PRIVATE commands
 add_test(NAME analog_auto_policy_tests COMMAND analog_auto_policy_tests)
 
 add_library(power_shell_logic
-  ../components/power_shell/src/nvs_analog_preference.cpp)
+  ../components/power_shell/src/nvs_analog_preference.cpp
+  ../components/power_shell/src/nvs_battery_fitment.cpp)
 target_include_directories(power_shell_logic PUBLIC
   ../components/power_shell/include)
 target_link_libraries(power_shell_logic PUBLIC power_core boot_shell_logic)
@@ -1258,6 +1267,15 @@ target_link_libraries(nvs_analog_preference_tests PRIVATE power_shell_logic
   boot_shell_fakes GTest::gtest_main)
 add_test(NAME nvs_analog_preference_tests
   COMMAND nvs_analog_preference_tests)
+
+add_executable(nvs_battery_fitment_tests
+  power_shell/nvs_battery_fitment_tests.cpp)
+target_include_directories(nvs_battery_fitment_tests PRIVATE platform_core
+  boot_shell)
+target_link_libraries(nvs_battery_fitment_tests PRIVATE power_shell_logic
+  boot_shell_fakes GTest::gtest_main)
+add_test(NAME nvs_battery_fitment_tests
+  COMMAND nvs_battery_fitment_tests)
 
 add_executable(compact_status_tests ble_maint/compact_status_tests.cpp)
 target_include_directories(compact_status_tests PRIVATE ble_maint)
