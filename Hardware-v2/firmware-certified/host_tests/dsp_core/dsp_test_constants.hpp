@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FDAD-F539-CC2B-C1CD
+// uses-cert: stamp-file GOLD 502C-B7B1-8AC5-1927
 /// @file
 /// Expected values of the ADAU1452 host tests, kept here so that the test
 /// sources hold no number.
@@ -213,7 +213,8 @@ constexpr auto kDelayCount = std::to_array<std::uint8_t>({0x00, 0xFF});
 
 /// PLL values that must not pass: silent chip and a neighbour of the lock.
 constexpr auto kBadPllValues =
-    std::to_array<std::uint16_t>({kSilentLow, kSilentHigh, kNearLocked});
+    std::to_array<std::uint16_t>({kSilentLow, kSilentHigh, kNearLocked,
+                                  kPllCtrl0PowerOn});
 /// Cells of program v5 written by the audio controls, repeated on purpose.
 constexpr std::uint16_t kSourceSelectCell = 1348;
 constexpr std::uint16_t kSourceMuteLeftCell = 96;

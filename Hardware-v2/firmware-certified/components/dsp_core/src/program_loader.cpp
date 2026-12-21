@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A043-4973-E141-7DA2
+// uses-cert: stamp-file GOLD A57C-614E-FCDB-5E9E
 /// @file
 /// Download of the DSP program image.
 
@@ -140,11 +140,11 @@ std::expected<void, DspError> ProgramLoader::verifyBlock(
 }
 
 /// Passes only when the chip itself reports a locked PLL and a running core.
-// uses-cert: stamp GOLD D0D0-3EE0-B50A-5923
+// uses-cert: stamp GOLD 708F-683E-9EF0-D481
 std::expected<void, DspError> ProgramLoader::verifyStarted()
 {
     const AdauRegisters registers{bus_};
-    return verifyPllLocked(registers.read16(kRegPllCtrl0))
+    return verifyPllLocked(registers.read16(kRegPllLock))
         .and_then([&registers] {
             return verifyCoreRunning(registers.read16(kRegCoreStatus));
         });

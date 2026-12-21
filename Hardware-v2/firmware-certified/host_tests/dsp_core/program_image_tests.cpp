@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2423-822A-F157-1D54
+// uses-cert: stamp-file GOLD EC99-2BBB-30C5-BAC0
 /// @file
 /// Host tests of the DSP program image: synthetic cases and the real file.
 
@@ -58,7 +58,7 @@ Buffer committedImage()
 }  // namespace
 
 /// Both records come back with kind, address and data.
-// uses-cert: stamp GOLD 96AA-5B02-245E-C897
+// uses-cert: stamp GOLD 4665-7639-DC1A-36B5
 TEST(ProgramImage, ValidImageGivesItsRecords)
 {
     const Buffer bytes = validImage();
@@ -68,7 +68,7 @@ TEST(ProgramImage, ValidImageGivesItsRecords)
     const dsp::ImageRecord& write = image->records()[0];
     EXPECT_EQ(write.kind, dsp::RecordKind::Write);
     EXPECT_EQ(write.address, dsp::test::kPllCtrl0Address);
-    EXPECT_EQ(write.data.back(), dsp::test::kPllLocked);
+    EXPECT_EQ(write.data.back(), dsp::test::kPllCtrl0PowerOn);
 }
 
 /// A delay record keeps the count of the export as its data.

@@ -19,7 +19,7 @@ namespace dsp {
 /// Writes the records of an image to the chip and nothing else: no EEPROM,
 /// no self boot. Memory is read back block by block; registers are not,
 /// because some clear themselves or are write-only.
-// uses-cert: stamp GOLD 00F3-4FBC-B4C6-E2E1
+// uses-cert: stamp GOLD 53F6-43C6-C8BA-FD2D
 class ProgramLoader {
 public:
     /// Uses the bus and the delay, which must outlive this object.

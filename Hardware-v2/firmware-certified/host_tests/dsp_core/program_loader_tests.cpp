@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B5CD-E459-3FDE-B449
+// uses-cert: stamp-file GOLD F6B7-39ED-7716-1405
 /// @file
 /// Host tests of the DSP program download: synthetic images and the real one.
 
@@ -100,13 +100,13 @@ Buffer committedImage()
 }
 
 /// A loader on fakes whose chip reports a locked PLL and a running core.
-// uses-cert: stamp GOLD E91E-0D97-53A0-0B4A
+// uses-cert: stamp GOLD EFE6-CCB6-64E4-5D6A
 class ProgramLoaderTest : public ::testing::Test {
 protected:
-    // uses-cert: stamp GOLD AB3C-EE7F-6E37-E553
+    // uses-cert: stamp GOLD 8880-39F9-AF7E-0E26
     ProgramLoaderTest()
     {
-        answer(dsp::test::kPllCtrl0Address, dsp::test::kPllLocked);
+        answer(dsp::test::kPllLockAddress, dsp::test::kPllLocked);
         answer(dsp::test::kCoreStatusAddress, dsp::test::kCoreRunning);
     }
 
@@ -252,11 +252,11 @@ TEST_F(ProgramLoaderTest, DelayRecordWaitsElevenMs)
 }
 
 /// A silent chip or a wrong PLL value is never a success.
-// uses-cert: stamp GOLD 43AB-05DC-EC96-9B0B
+// uses-cert: stamp GOLD 415D-353A-AF76-C038
 TEST_F(ProgramLoaderTest, RefusesEveryBadPllValue)
 {
     for (const std::uint16_t value : dsp::test::kBadPllValues) {
-        answer(dsp::test::kPllCtrl0Address, value);
+        answer(dsp::test::kPllLockAddress, value);
         EXPECT_FALSE(load(imageOf({delayOf()}))) << value;
     }
 }

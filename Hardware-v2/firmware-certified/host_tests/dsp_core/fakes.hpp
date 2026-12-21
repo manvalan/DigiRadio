@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 59C0-3C09-4283-3ABC
+// uses-cert: stamp-file GOLD 01D0-BC8B-D970-713E
 /// @file
 /// In-memory fakes of the ADAU1452 ports. Pins, delay and bus write into one
 /// shared log, so a test can check the order across all of them.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0268-891C-054F-ACEC
+// uses-cert: stamp-file GOLD 6CFB-03FA-2132-C09F
 /// @file
 /// Host tests that pin the ADAU1452 register values to the data sheet.
 
