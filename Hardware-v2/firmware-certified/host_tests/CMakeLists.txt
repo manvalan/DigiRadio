@@ -1272,3 +1272,10 @@ add_test(NAME station_reset_endpoint_tests
 add_executable(station_endpoint_tests net_api/station_endpoint_tests.cpp)
 target_link_libraries(station_endpoint_tests PRIVATE net_api GTest::gtest_main)
 add_test(NAME station_endpoint_tests COMMAND station_endpoint_tests)
+
+foreach(app_contract request response)
+  set(app_test app_${app_contract}_contract_tests)
+  add_executable(${app_test} net_api/${app_test}.cpp)
+  target_link_libraries(${app_test} PRIVATE net_api GTest::gtest_main)
+  add_test(NAME ${app_test} COMMAND ${app_test})
+endforeach()
