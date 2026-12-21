@@ -820,7 +820,10 @@ add_library(radio_core
   ../components/radio_core/src/image_streamer.cpp
   ../components/radio_core/src/boot_parts.cpp
   ../components/radio_core/src/boot_loader.cpp
-  ../components/radio_core/src/boot_sequence.cpp)
+  ../components/radio_core/src/boot_sequence.cpp
+  ../components/radio_core/src/running_application.cpp
+  ../components/radio_core/src/post_boot_plan.cpp
+  ../components/radio_core/src/post_boot_configurator.cpp)
 target_include_directories(radio_core PUBLIC ../components/radio_core/include)
 target_link_libraries(radio_core PUBLIC platform_core)
 
@@ -921,6 +924,21 @@ target_include_directories(image_streamer_tests PRIVATE radio_core)
 target_link_libraries(image_streamer_tests PRIVATE radio_core GTest::gtest_main)
 add_test(NAME image_streamer_tests COMMAND image_streamer_tests)
 
+add_executable(property_settings_tests
+  radio_core/property_settings_tests.cpp)
+target_include_directories(property_settings_tests PRIVATE radio_core)
+target_link_libraries(property_settings_tests
+  PRIVATE radio_core GTest::gtest_main)
+add_test(NAME property_settings_tests COMMAND property_settings_tests)
+
+add_executable(post_boot_tests
+  radio_core/post_boot_plan_tests.cpp
+  radio_core/post_boot_configurator_tests.cpp
+  radio_core/boot_configuration_tests.cpp)
+target_include_directories(post_boot_tests PRIVATE radio_core)
+target_link_libraries(post_boot_tests PRIVATE radio_core GTest::gtest_main)
+add_test(NAME post_boot_tests COMMAND post_boot_tests)
+
 add_executable(boot_image_tests radio_core/boot_image_tests.cpp)
 target_include_directories(boot_image_tests PRIVATE radio_core)
 target_link_libraries(boot_image_tests PRIVATE radio_core GTest::gtest_main)
@@ -962,7 +980,9 @@ add_library(net_api
   ../components/net_api/src/station_codec.cpp
   ../components/net_api/src/station_endpoints.cpp
   ../components/net_api/src/station_answers.cpp
-  ../components/net_api/src/station_reset_endpoint.cpp)
+  ../components/net_api/src/station_reset_endpoint.cpp
+  ../components/net_api/src/station_recall.cpp
+  ../components/net_api/src/station_tune_endpoint.cpp)
 target_include_directories(net_api PUBLIC ../components/net_api/include)
 target_link_libraries(net_api PUBLIC commands boot_core svc_stations)
 
@@ -1366,6 +1386,16 @@ add_test(NAME station_reset_endpoint_tests
 add_executable(station_endpoint_tests net_api/station_endpoint_tests.cpp)
 target_link_libraries(station_endpoint_tests PRIVATE net_api GTest::gtest_main)
 add_test(NAME station_endpoint_tests COMMAND station_endpoint_tests)
+
+add_executable(station_recall_tests net_api/station_recall_tests.cpp)
+target_link_libraries(station_recall_tests PRIVATE net_api GTest::gtest_main)
+add_test(NAME station_recall_tests COMMAND station_recall_tests)
+
+add_executable(station_tune_endpoint_tests
+  net_api/station_tune_endpoint_tests.cpp)
+target_link_libraries(station_tune_endpoint_tests PRIVATE net_api
+  GTest::gtest_main)
+add_test(NAME station_tune_endpoint_tests COMMAND station_tune_endpoint_tests)
 
 add_executable(bt_health_section_tests boot_core/bt_health_section_tests.cpp)
 target_link_libraries(bt_health_section_tests PRIVATE net_api
