@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1FA6-BD67-59E8-3B38
+// uses-cert: stamp-file GOLD A5DA-AC74-2509-E660
 /// @file
 /// Length limits of Wi-Fi credentials, from the IEEE 802.11 and WPA2 rules.
 #pragma once
@@ -25,6 +25,11 @@ constexpr std::uint32_t kReconnectMaxDelayMs = 60000;
 
 /// Factor by which each failed attempt lengthens the next wait.
 constexpr std::uint32_t kReconnectGrowthFactor = 2;
+
+/// Grace after the first join, in milliseconds: the first sample that finds
+/// no address does not count as a failed attempt before it ends, because
+/// the association and the DHCP lease of a first join take a few seconds.
+constexpr std::uint32_t kWifiFirstJoinGraceMs = 15000;
 
 /// Transmit power of the station, in quarter dBm units: 68 is 17 dBm.
 constexpr std::int8_t kWifiTxPowerQuarterDbm = 68;
