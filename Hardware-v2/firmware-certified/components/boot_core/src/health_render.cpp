@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CE6C-90CF-249D-B508
+// uses-cert: stamp-file GOLD 42D0-F6D0-1C92-89CC
 /// @file
 /// Fields of the health card, in the order the endpoint sends them.
 
@@ -59,6 +59,20 @@ constexpr auto kBleNames = std::to_array<std::string_view>({
     kJsonBleRunning,
     kJsonBleLocked,
     kJsonBleStopped,
+});
+
+/// Names of the states of the Bluetooth module, in the order of BtStatus.
+constexpr auto kBtNames = std::to_array<std::string_view>({
+    kJsonBtNotStarted,
+    kJsonBtAnalogOff,
+    kJsonBtResetting,
+    kJsonBtWaitingModule,
+    kJsonBtConfiguring,
+    kJsonBtReady,
+    kJsonBtNoAnswer,
+    kJsonBtSettingsNotPersisted,
+    kJsonBtSettingsRefused,
+    kJsonBtStopped,
 });
 
 /// Looks up a name in a table indexed by the value of an enum class.
@@ -184,7 +198,7 @@ void addRoaming(JsonObjectBuilder& json, const HealthReport& report)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 1E84-766B-101F-88BE
+// uses-cert: stamp GOLD 97B2-3F36-FE6A-41CE
 std::string renderHealth(const HealthReport& report, const BuildInfo& build)
 {
     JsonObjectBuilder json;
@@ -194,6 +208,7 @@ std::string renderHealth(const HealthReport& report, const BuildInfo& build)
     addLink(json, report);
     addRoaming(json, report);
     json.addText(kJsonBleField, nameOf(kBleNames, report.radio.ble));
+    json.addText(kJsonBtField, nameOf(kBtNames, report.radio.bt));
     return json.str();
 }
 
