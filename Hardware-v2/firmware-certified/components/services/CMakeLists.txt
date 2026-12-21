@@ -3,7 +3,7 @@
 set(srcs)
 
 # Stations and presets (10.1-10.4).
-list(APPEND srcs "src/station.cpp")
+list(APPEND srcs "src/station.cpp" "src/station_list.cpp")
 
 # Playback memory (10.5-10.6).
 list(APPEND srcs)

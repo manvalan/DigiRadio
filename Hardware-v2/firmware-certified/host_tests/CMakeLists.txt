@@ -540,12 +540,18 @@ add_test(NAME bt_power_tests COMMAND bt_power_tests)
 
 # Stations and presets (10.1-10.4).
 add_library(svc_stations
-  ../components/services/src/station.cpp)
+  ../components/services/src/station.cpp
+  ../components/services/src/station_list.cpp)
 target_include_directories(svc_stations PUBLIC ../components/services/include)
 
 add_executable(station_tests services/station_tests.cpp)
 target_link_libraries(station_tests PRIVATE svc_stations GTest::gtest_main)
 add_test(NAME station_tests COMMAND station_tests)
+
+add_executable(station_list_tests services/station_list_tests.cpp)
+target_link_libraries(station_list_tests PRIVATE svc_stations
+  GTest::gtest_main)
+add_test(NAME station_list_tests COMMAND station_list_tests)
 
 # Playback memory (10.5-10.6).
 
