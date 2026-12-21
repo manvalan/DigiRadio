@@ -2,6 +2,7 @@
 # They speak to it only through dsp_core's mailbox and snapshot.
 idf_component_register(SRCS
     "src/command_call.cpp"
+    "src/mute_adapter.cpp"
     "src/source_route_adapter.cpp"
     INCLUDE_DIRS "include"
     REQUIRES dsp_core services net_api)
