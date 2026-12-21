@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 57E1-22F2-7177-24EE
+// uses-cert: stamp-file GOLD 4BE1-4FD7-EE83-857E
 /// @file
 /// Status and code of each answer of the password endpoint.
 
@@ -37,6 +37,7 @@ constexpr auto kAnswerTexts = std::to_array<AnswerText>({
     {boot::HttpStatus::InternalError, kErrorStoreRead},
     {boot::HttpStatus::InternalError, kErrorRecordFailed},
     {boot::HttpStatus::InternalError, kErrorStoreWrite},
+    {boot::HttpStatus::Conflict, kErrorRecordCorrupt},
 });
 
 }  // namespace

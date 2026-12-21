@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3565-21F1-C205-8A09
+// uses-cert: stamp-file GOLD 8FCE-5429-54B0-C960
 /// @file
 /// Endpoint that sets or changes the maintenance password over Wi-Fi.
 #pragma once
@@ -12,14 +12,15 @@
 #include "ble_maint/password_record_factory.hpp"
 #include "ble_maint/password_request.hpp"
 #include "ble_maint/password_set_policy.hpp"
+#include "ble_maint/physical_presence.hpp"
 #include "ble_maint/password_store.hpp"
-#include "boot/clock.hpp"
+#include "ble_maint/wide_clock.hpp"
 #include "boot/endpoint.hpp"
 
 namespace ble_maint {
 
 /// What the endpoint works with. Every member must outlive the endpoint.
-// uses-cert: stamp GOLD 0228-2617-1736-E510
+// uses-cert: stamp GOLD D78E-491E-E464-A0EA
 struct PasswordEndpointParts {
     /// Where the record is kept.
     IPasswordStore& store;
@@ -29,15 +30,18 @@ struct PasswordEndpointParts {
     const IPasswordCheck& check;
     /// Counts the wrong current passwords.
     BruteForceGuard& guard;
-    /// Uptime of the board, for the guard.
-    const boot::IClock& clock;
+    /// Tells whether someone is at the board, to replace a corrupt record.
+    const PhysicalPresence& presence;
+    /// Uptime of the board on 64 bits, for the guard.
+    const IWideClock& clock;
 };
 
 /// On POST, stores the new password when none is stored or when the current
 /// one is given right. A wrong current password feeds the brute-force guard,
-/// and while the guard says to wait the password is not even compared. The
+/// and a corrupt record is replaced only with someone at the board. While
+/// the guard says to wait the password is not even compared. The
 /// answers never hold a password.
-// uses-cert: stamp GOLD DB4F-DA21-74D3-5412
+// uses-cert: stamp GOLD 98E0-8825-1FA3-26CA
 class BlePasswordEndpoint final : public boot::IEndpoint {
 public:
     /// Works with the given parts.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7FC8-CE95-97FD-C023
+// uses-cert: stamp-file GOLD F808-CC73-9602-086D
 /// @file
 /// Fakes of the password store and of the clock, shared by the tests of the
 /// maintenance link. The store keeps its counters in an external log.
@@ -10,7 +10,8 @@
 #include <optional>
 
 #include "ble_maint/password_store.hpp"
-#include "boot/clock.hpp"
+#include "ble_maint/wide_clock.hpp"
+#include "boot/reset_history.hpp"
 
 namespace ble_maint_test {
 
@@ -89,19 +90,52 @@ private:
 };
 
 /// Clock whose reading the test sets.
-// uses-cert: stamp GOLD 8CAF-4B02-5135-4CA2
-class FakeClock final : public boot::IClock {
+// uses-cert: stamp GOLD A227-63AE-7B7D-0FF1
+class FakeClock final : public ble_maint::IWideClock {
 public:
     /// Sets the milliseconds that the next reads give.
-    // uses-cert: stamp GOLD F295-7C56-FE39-6D31
-    void setMs(std::uint32_t nowMs) { nowMs_ = nowMs; }
+    // uses-cert: stamp GOLD 5D25-7EBE-8202-8A05
+    void setMs(std::uint64_t nowMs) { nowMs_ = nowMs; }
 
     /// The milliseconds set last, zero at the start.
-    // uses-cert: stamp GOLD A977-773D-FA06-0B94
-    std::uint32_t nowMs() const override { return nowMs_; }
+    // uses-cert: stamp GOLD 60D3-417E-CFE5-95FA
+    std::uint64_t nowMs() const override { return nowMs_; }
 
 private:
-    std::uint32_t nowMs_ = 0;
+    std::uint64_t nowMs_ = 0;
+};
+
+/// Reset history that gives the reset kind the test sets, and no counter.
+// uses-cert: stamp GOLD E621-1E8F-9127-EA6C
+class FakeResets final : public boot::IResetHistory {
+public:
+    /// Sets the kind of the reset that started this boot.
+    // uses-cert: stamp GOLD 50F4-34FF-F5A0-AFBE
+    void setKind(boot::ResetKind kind) noexcept { kind_ = kind; }
+
+    /// The kind set last, a power-on at the start.
+    // uses-cert: stamp GOLD 141E-D383-4BFF-3A0E
+    boot::ResetKind lastReset() const noexcept override { return kind_; }
+
+    /// The fake keeps no counter.
+    // uses-cert: stamp GOLD B4DD-2107-3E6D-D522
+    std::expected<std::uint8_t, boot::HistoryError> abnormalCount()
+        const noexcept override
+    {
+        return std::unexpected(boot::HistoryError::ReadFailed);
+    }
+
+    /// The fake keeps no counter.
+    // uses-cert: stamp GOLD C5A4-A166-30E3-3787
+    std::expected<void, boot::HistoryError> storeAbnormalCount(
+        std::uint8_t count) noexcept override
+    {
+        static_cast<void>(count);
+        return std::unexpected(boot::HistoryError::WriteFailed);
+    }
+
+private:
+    boot::ResetKind kind_ = boot::ResetKind::PowerOn;
 };
 
 }  // namespace ble_maint_test

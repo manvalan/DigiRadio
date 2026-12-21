@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0B2D-BB26-389E-66F2
+// uses-cert: stamp-file GOLD AE76-6AC6-9FA6-F71A
 /// @file
 /// Password endpoint: parse, ask the policy, build the record, save it.
 
@@ -23,6 +23,13 @@ constexpr auto kRequestAnswers = std::to_array<PasswordAnswer>({
     PasswordAnswer::CurrentInvalid,
 });
 
+/// Number of errors of the request: the last one, counted from zero, plus one.
+constexpr std::size_t kRequestErrors =
+    static_cast<std::size_t>(PasswordRequestError::InvalidCurrent) + 1;
+
+static_assert(kRequestAnswers.size() == kRequestErrors,
+              "one answer for each error of the request");
+
 /// The stored record, or null when there is none.
 // uses-cert: stamp GOLD 9ECB-80D5-B376-EAB4
 const PasswordRecord* recordOf(const std::optional<PasswordRecord>& stored)
@@ -37,8 +44,7 @@ const MaintenancePassword* currentOf(const PasswordRequest& request)
     return request.current ? &*request.current : nullptr;
 }
 
-/// True when the stored record is unreadable but is not a storage failure:
-/// it protects nothing, so the password may be set again.
+/// True when the stored bytes are not a valid record (not a storage failure).
 // uses-cert: stamp GOLD 8283-C230-4722-79FB
 bool isCorrupt(const std::expected<std::optional<PasswordRecord>,
                                    StoreError>& loaded)
@@ -69,12 +75,16 @@ boot::HttpResponse BlePasswordEndpoint::handle(
     return change(*parsed);
 }
 
-// uses-cert: stamp GOLD 8C32-B51E-6BD7-BEA4
+// uses-cert: stamp GOLD 5BC0-0A17-8AE2-C02A
 boot::HttpResponse BlePasswordEndpoint::change(const PasswordRequest& request)
 {
     const auto loaded = parts_.store.load();
     if (!loaded && !isCorrupt(loaded)) {
         return answerResponse(PasswordAnswer::StoreReadFailed);
+    }
+    const bool present = parts_.presence.isPresent(parts_.clock.nowMs());
+    if (isCorrupt(loaded) && !present) {
+        return answerResponse(PasswordAnswer::RecordCorrupt);
     }
     const std::optional<PasswordRecord> stored =
         loaded ? *loaded : std::nullopt;

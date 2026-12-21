@@ -303,6 +303,7 @@ add_library(ble_maint
   ../components/ble_maint/src/password_record_factory.cpp
   ../components/ble_maint/src/password_request.cpp
   ../components/ble_maint/src/password_answer.cpp
+  ../components/ble_maint/src/physical_presence.cpp
   ../components/ble_maint/src/ble_password_endpoint.cpp)
 target_include_directories(ble_maint PUBLIC ../components/ble_maint/include)
 target_link_libraries(ble_maint PUBLIC commands boot_core)
@@ -343,6 +344,13 @@ target_include_directories(password_endpoint_tests PRIVATE ble_maint)
 target_link_libraries(password_endpoint_tests PRIVATE ble_maint
   GTest::gtest_main)
 add_test(NAME password_endpoint_tests COMMAND password_endpoint_tests)
+
+add_executable(physical_presence_tests
+  ble_maint/physical_presence_tests.cpp)
+target_include_directories(physical_presence_tests PRIVATE ble_maint)
+target_link_libraries(physical_presence_tests PRIVATE ble_maint
+  GTest::gtest_main)
+add_test(NAME physical_presence_tests COMMAND physical_presence_tests)
 
 add_executable(flat_json_tests ble_maint/flat_json_tests.cpp)
 target_link_libraries(flat_json_tests PRIVATE ble_maint GTest::gtest_main)

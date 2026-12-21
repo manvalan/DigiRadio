@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 85B1-402F-9B62-0E40
+// uses-cert: stamp-file GOLD 48C1-F17B-6F2C-366C
 /// @file
 /// Host tests of the password endpoint: who may set or change the
 /// maintenance password over Wi-Fi, and what the board answers.
@@ -10,6 +10,7 @@
 
 #include "ble_maint/ble_constants.hpp"
 #include "password_body.hpp"
+#include "password_test_constants.hpp"
 #include "password_endpoint_rig.hpp"
 
 namespace {
@@ -112,13 +113,13 @@ TEST(BlePasswordEndpoint, RepeatedFailuresMakeTheClientWait)
 }
 
 /// Once the wait has passed, the right current password is accepted.
-// uses-cert: stamp GOLD A165-A4EF-59DC-D2DC
+// uses-cert: stamp GOLD 0D87-12B5-4A2B-CED4
 TEST(BlePasswordEndpoint, TheWaitEnds)
 {
     PasswordRig rig;
     rig.installPassword(kFirst);
     sendWrongCurrent(rig, ble_maint::kBleFailuresBeforeWait);
-    rig.clock.setMs(ble_maint::kBleBaseWaitMs);
+    rig.time.clock.setMs(ble_maint::kBleBaseWaitMs);
 
     const auto response = rig.post(bothBody(kSecond, kFirst));
 
@@ -194,9 +195,10 @@ TEST(BlePasswordEndpoint, UnreadableStoreIsAnInternalError)
     EXPECT_EQ(rig.storeLog.saves, 0U);
 }
 
-/// A corrupt record protects nothing: the password can be set again.
-// uses-cert: stamp GOLD 7E26-9326-6A4D-72F6
-TEST(BlePasswordEndpoint, CorruptRecordCanBeReplaced)
+/// A corrupt record is replaced only with someone at the board: right after
+/// a power-on.
+// uses-cert: stamp GOLD 3C80-3E69-FBAB-0E52
+TEST(BlePasswordEndpoint, CorruptRecordIsReplacedAfterPowerOn)
 {
     PasswordRig rig;
     rig.store.failLoadWith(ble_maint::StoreError::Corrupt);
@@ -205,6 +207,22 @@ TEST(BlePasswordEndpoint, CorruptRecordCanBeReplaced)
 
     EXPECT_EQ(response.status, HttpStatus::Ok);
     EXPECT_EQ(rig.storeLog.saves, 1U);
+}
+
+/// Outside the window, or after another kind of reset, a corrupt record is a
+/// conflict and nothing is saved.
+// uses-cert: stamp GOLD 9505-8E34-EBF4-737B
+TEST(BlePasswordEndpoint, CorruptRecordIsRefusedWithNobodyAtTheBoard)
+{
+    PasswordRig rig;
+    rig.store.failLoadWith(ble_maint::StoreError::Corrupt);
+    rig.time.clock.setMs(ble_maint::kRecoveryWindowMs);
+    EXPECT_EQ(rig.post(newOnlyBody(kFirst)).status, HttpStatus::Conflict);
+
+    rig.time.clock.setMs(0);
+    rig.time.resets.setKind(boot::ResetKind::Software);
+    EXPECT_EQ(rig.post(newOnlyBody(kFirst)).status, HttpStatus::Conflict);
+    EXPECT_EQ(rig.storeLog.saves, 0U);
 }
 
 /// A record that cannot be built is an internal error, and nothing is saved.
@@ -235,4 +253,23 @@ TEST(BlePasswordEndpoint, NoAnswerHoldsAPassword)
     for (const std::string_view secret : {kFirst, kSecond, kWrong}) {
         EXPECT_EQ(answers.find(secret), std::string::npos);
     }
+}
+
+/// The wait is kept on a clock that does not wrap: past 32 bits of uptime the
+/// client waits the base wait, not days.
+// uses-cert: stamp GOLD 1A84-C17A-E05E-E2E0
+TEST(BlePasswordEndpoint, TheWaitHoldsBeyond32BitsOfUptime)
+{
+    PasswordRig rig;
+    rig.installPassword(kFirst);
+    rig.time.clock.setMs(ble_maint_test::kBeyond32BitUptimeMs);
+    sendWrongCurrent(rig, ble_maint::kBleFailuresBeforeWait);
+
+    rig.time.clock.setMs(ble_maint_test::kBeyond32BitUptimeMs +
+                    ble_maint::kBleBaseWaitMs - 1);
+    EXPECT_EQ(rig.post(bothBody(kSecond, kFirst)).status,
+              HttpStatus::TooManyRequests);
+    rig.time.clock.setMs(ble_maint_test::kBeyond32BitUptimeMs +
+                    ble_maint::kBleBaseWaitMs);
+    EXPECT_EQ(rig.post(bothBody(kSecond, kFirst)).status, HttpStatus::Ok);
 }
