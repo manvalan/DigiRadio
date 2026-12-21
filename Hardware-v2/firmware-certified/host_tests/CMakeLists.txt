@@ -37,6 +37,7 @@ add_library(boot_core
   ../components/boot_core/src/roam_policy.cpp
   ../components/boot_core/src/roaming_service.cpp
   ../components/boot_core/src/periodic_compose.cpp
+  ../components/boot_core/src/ota_activity_sink.cpp
   ../components/boot_core/src/health_render.cpp
   ../components/boot_core/src/json_writer.cpp
   ../components/boot_core/src/ota_endpoint.cpp
@@ -481,6 +482,10 @@ add_executable(periodic_compose_tests boot_core/periodic_compose_tests.cpp)
 target_include_directories(periodic_compose_tests PRIVATE boot_core)
 target_link_libraries(periodic_compose_tests PRIVATE boot_core GTest::gtest_main)
 add_test(NAME periodic_compose_tests COMMAND periodic_compose_tests)
+
+add_executable(ota_activity_sink_tests boot_core/ota_activity_sink_tests.cpp)
+target_link_libraries(ota_activity_sink_tests PRIVATE boot_core GTest::gtest_main)
+add_test(NAME ota_activity_sink_tests COMMAND ota_activity_sink_tests)
 
 include(../cmake/FetchRules.cmake)
 uses_rules_fetch("${CMAKE_CURRENT_SOURCE_DIR}/..")
