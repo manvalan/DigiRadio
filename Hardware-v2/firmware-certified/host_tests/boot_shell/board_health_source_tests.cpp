@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 29C3-8216-2A51-DEB1
+// uses-cert: stamp-file GOLD 2489-54A9-60BE-6F71
 /// @file
 /// Host tests of the board health source: every field of the report comes
 /// from its live or recorded source, and a read changes nothing.
@@ -43,7 +43,7 @@ using boot_shell_test::productionImage;
 
 /// Fixture: a board whose sources the tests drive. The slots are the real
 /// slot table over the fake flash, so the slot facts read the flash.
-// uses-cert: stamp GOLD EA62-4CEC-621D-BF42
+// uses-cert: stamp GOLD FACC-9406-85C7-55F2
 class BoardHealthFixture : public boot_shell_test::OtaFixture {
 protected:
     /// Reads the health report of the board.
@@ -84,10 +84,12 @@ protected:
     boot_shell_test::RuntimeRig runtime_;
     fakes::FakeBootStateQuery image_;
     boot_shell_test::RoamingRig roaming_;
+    boot::BleStatusCell bleStatus_;
     boot_shell::BoardHealthSource health_{
         boot_shell::LiveSources{runtime_.clock, runtime_.station,
                                 rig_.server, runtime_.monitor,
-                                roaming_.radio, roaming_.service},
+                                roaming_.radio, roaming_.service,
+                                bleStatus_},
         boot_shell::RecordSources{records_.guard, records_.history,
                                   table_, image_}};
 };
@@ -289,4 +291,13 @@ TEST_F(BoardHealthFixture, TheRoamingFailureIsReported)
     roaming_.service.tick(roam_test::kStart);
     ASSERT_TRUE(report().radio.roam.lastError.has_value());
     EXPECT_EQ(*report().radio.roam.lastError, boot::BootError::ScanFailed);
+}
+
+/// The report carries the status the BLE service published.
+// uses-cert: stamp GOLD 90C6-4D13-39C1-E2D9
+TEST_F(BoardHealthFixture, BleStatusComesFromTheSharedCell)
+{
+    EXPECT_EQ(report().radio.ble, boot::BleStatus::NotStarted);
+    bleStatus_.set(boot::BleStatus::RecordCorrupt);
+    EXPECT_EQ(report().radio.ble, boot::BleStatus::RecordCorrupt);
 }

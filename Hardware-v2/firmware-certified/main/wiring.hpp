@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 68A0-143B-1E09-4883
+// uses-cert: stamp-file GOLD 9C2B-A701-AF43-1E4F
 /// @file
 /// Composition root of the boot path: the ESP-IDF seams, the boot classes and
 /// the order in which they are wired. Each group is built from the groups
@@ -21,6 +21,7 @@
 #include "ble_shell/idf_wide_clock.hpp"
 #include "ble_shell/nvs_password_store.hpp"
 #include "boot/application.hpp"
+#include "boot/ble_status.hpp"
 #include "boot/fallback_credential_source.hpp"
 #include "boot/boot_loop_guard.hpp"
 #include "boot/health_endpoint.hpp"
@@ -219,7 +220,7 @@ struct MaintenanceGuard {
     ble_maint::PhysicalPresence presence;
 };
 
-// uses-cert: stamp GOLD 7F58-15AF-8FAB-B92C
+// uses-cert: stamp GOLD 3C26-2557-44B1-D69D
 struct Maintenance {
     /// Builds the maintenance pieces over the storage and the persistence.
     Maintenance(StorageSeams& storage, Persistence& persistence);
@@ -232,6 +233,8 @@ struct Maintenance {
     MaintenanceGuard guarding;
     /// HTTP route that sets or changes the BLE password.
     ble_maint::BlePasswordEndpoint passwordEndpoint;
+    /// Where the BLE is: written by its service, read by the health card.
+    boot::BleStatusCell bleStatus;
 };
 
 /// HTTP side: the bridge the health route reads through, the three endpoints
@@ -346,7 +349,7 @@ struct BleSideParts {
     Supervision& supervision;
 };
 
-// uses-cert: stamp GOLD CD08-F7CF-8943-6319
+// uses-cert: stamp GOLD B66D-A627-E983-B014
 struct BleSide {
     /// Builds the BLE maintenance over the parts it is given.
     explicit BleSide(const BleSideParts& parts);

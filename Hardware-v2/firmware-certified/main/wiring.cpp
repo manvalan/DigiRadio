@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7209-FA39-E066-34E2
+// uses-cert: stamp-file GOLD 8A6F-E0C0-C054-A446
 /// @file
 /// Construction of the boot path groups, in dependency order, and the start
 /// of the boot once every group exists.
@@ -24,12 +24,13 @@ boot_shell::PeriodicParts wifiParts(Link& link, Roaming& roaming,
 
 /// Live sources of the health: clock, station, server, heartbeats and the
 /// link and the roaming service.
-// uses-cert: stamp GOLD 2AE2-F0D2-1F6E-59C6
+// uses-cert: stamp GOLD D60C-3129-04D6-2D83
 boot_shell::LiveSources liveSources(const SupervisionParts& parts)
 {
     return boot_shell::LiveSources{
         parts.link.clock, parts.link.station, parts.web.server,
-        parts.link.monitor, parts.roaming.radio, parts.roaming.service};
+        parts.link.monitor, parts.roaming.radio, parts.roaming.service,
+        parts.maintenance.bleStatus};
 }
 
 /// Identity, size and period of the Wi-Fi sampling task.
@@ -173,7 +174,7 @@ MaintenanceGuard::MaintenanceGuard(const boot::IResetHistory& resets)
 }
 
 /// The password route works over the stores, the crypto and the guard.
-// uses-cert: stamp GOLD D801-474C-04DD-8DBF
+// uses-cert: stamp GOLD 0A73-A8B2-E060-1744
 Maintenance::Maintenance(StorageSeams& storage, Persistence& persistence)
     : stores(storage, persistence.credentials),
       guarding(persistence.history),
@@ -195,7 +196,7 @@ Foundations::Foundations(Seams& seams)
 
 /// The BLE commands reuse the health and recovery endpoints of the web side
 /// and store new credentials in the production namespace.
-// uses-cert: stamp GOLD 6F0B-80CD-550E-BF8E
+// uses-cert: stamp GOLD 9520-9B1C-0C16-BEA9
 BleSide::BleSide(const BleSideParts& parts)
     : wifiSet(parts.maintenance.stores.wifi),
       router(ble_maint::BleEndpoints{parts.web.healthEndpoint, wifiSet,
@@ -205,7 +206,8 @@ BleSide::BleSide(const BleSideParts& parts)
       transport(router, gate),
       service(ble_maint::BleServiceParts{parts.maintenance.stores.passwords,
                                          transport, parts.link.station,
-                                         gate}),
+                                         gate,
+                                         parts.maintenance.bleStatus}),
       task(parts.link.tasks,
            boot_shell::PeriodicParts{service, parts.link.monitor,
                                      parts.link.clock, parts.link.delay,
