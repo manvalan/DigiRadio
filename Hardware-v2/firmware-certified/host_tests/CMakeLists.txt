@@ -11,12 +11,23 @@ FetchContent_Declare(googletest
   GIT_TAG 52eb8108c5bdec04579160ae17225d66034bd723)
 FetchContent_MakeAvailable(googletest)
 
-add_library(core ../components/core/src/identity.cpp)
+add_library(core
+  ../components/core/src/identity.cpp
+  ../components/core/src/crc32.cpp
+  ../components/core/src/little_endian.cpp)
 target_include_directories(core PUBLIC ../components/core/include)
 
 add_executable(core_tests core_tests.cpp)
 target_link_libraries(core_tests PRIVATE core GTest::gtest_main)
 add_test(NAME core_tests COMMAND core_tests)
+
+add_executable(core_crc32_tests core_crc32_tests.cpp)
+target_link_libraries(core_crc32_tests PRIVATE core GTest::gtest_main)
+add_test(NAME core_crc32_tests COMMAND core_crc32_tests)
+
+add_executable(core_little_endian_tests core_little_endian_tests.cpp)
+target_link_libraries(core_little_endian_tests PRIVATE core GTest::gtest_main)
+add_test(NAME core_little_endian_tests COMMAND core_little_endian_tests)
 
 add_library(boot_core
   ../components/boot_core/src/safe_image_scanner.cpp
@@ -40,6 +51,7 @@ add_library(boot_core
   ../components/boot_core/src/ota_activity_sink.cpp
   ../components/boot_core/src/ble_status.cpp
   ../components/boot_core/src/health_render.cpp
+  ../components/boot_core/src/health_sections.cpp
   ../components/boot_core/src/json_writer.cpp
   ../components/boot_core/src/ota_endpoint.cpp
   ../components/boot_core/src/recovery_endpoint.cpp
@@ -48,6 +60,9 @@ add_library(boot_core
   ../components/boot_core/src/safe_slot.cpp
   ../components/boot_core/src/confirm_cycle.cpp
   ../components/boot_core/src/application.cpp
+  ../components/boot_core/src/credential_presence.cpp
+  ../components/boot_core/src/network_stack_status.cpp
+  ../components/boot_core/src/no_credentials_policy.cpp
   ../components/boot_core/src/app_identity.cpp)
 target_include_directories(boot_core PUBLIC ../components/boot_core/include)
 
@@ -186,7 +201,8 @@ add_library(boot_shell_logic
   ../components/boot_shell/src/self_test_runner.cpp
   ../components/boot_shell/src/confirm_task.cpp
   ../components/boot_shell/src/periodic_task.cpp
-  ../components/boot_shell/src/health_bridge.cpp)
+  ../components/boot_shell/src/health_bridge.cpp
+  ../components/boot_shell/src/network_stack.cpp)
 target_include_directories(boot_shell_logic PUBLIC
   ../components/boot_shell/include)
 target_link_libraries(boot_shell_logic PUBLIC boot_core)
@@ -326,7 +342,6 @@ target_include_directories(commands INTERFACE ../components/commands/include)
 
 add_library(ble_maint
   ../components/ble_maint/src/maintenance_password.cpp
-  ../components/ble_maint/src/crc32.cpp
   ../components/ble_maint/src/password_record.cpp
   ../components/ble_maint/src/password_set_policy.cpp
   ../components/ble_maint/src/brute_force_guard.cpp
@@ -349,7 +364,7 @@ add_library(ble_maint
   ../components/ble_maint/src/compact_status.cpp
   ../components/ble_maint/src/compact_status_endpoint.cpp)
 target_include_directories(ble_maint PUBLIC ../components/ble_maint/include)
-target_link_libraries(ble_maint PUBLIC commands boot_core)
+target_link_libraries(ble_maint PUBLIC commands boot_core core)
 
 add_executable(maintenance_password_tests
   ble_maint/maintenance_password_tests.cpp)
@@ -586,7 +601,8 @@ add_library(dsp_core
   ../components/dsp_core/src/safeload_writer.cpp
   ../components/dsp_core/src/spi_adau_bus.cpp
   ../components/dsp_core/src/spi_frame.cpp
-  ../components/dsp_core/src/volume_ramp.cpp)
+  ../components/dsp_core/src/volume_ramp.cpp
+  ../components/dsp_core/src/volume_readback.cpp)
 target_include_directories(dsp_core PUBLIC ../components/dsp_core/include)
 target_link_libraries(dsp_core PUBLIC platform_core)
 
@@ -1189,6 +1205,16 @@ target_include_directories(i2s_link_io_tests PRIVATE platform_core)
 target_link_libraries(i2s_link_io_tests PRIVATE aio_lib GTest::gtest_main)
 add_test(NAME i2s_link_io_tests COMMAND i2s_link_io_tests)
 
+add_executable(network_stack_tests boot_shell/network_stack_tests.cpp)
+target_link_libraries(network_stack_tests PRIVATE boot_shell_fakes
+  GTest::gtest_main)
+add_test(NAME network_stack_tests COMMAND network_stack_tests)
+
+add_executable(no_credentials_policy_tests
+  boot_core/no_credentials_policy_tests.cpp)
+target_link_libraries(no_credentials_policy_tests PRIVATE boot_core
+  GTest::gtest_main)
+add_test(NAME no_credentials_policy_tests COMMAND no_credentials_policy_tests)
 # ---- audio_shell (chapter 8.4) ----
 add_library(aio_shell_logic ../components/audio_shell/src/esp_i2s_link.cpp)
 target_include_directories(aio_shell_logic PUBLIC
@@ -1215,6 +1241,9 @@ target_link_libraries(compact_status_tests PRIVATE ble_maint
   GTest::gtest_main)
 add_test(NAME compact_status_tests COMMAND compact_status_tests)
 
+add_executable(health_sections_tests boot_core/health_sections_tests.cpp)
+target_link_libraries(health_sections_tests PRIVATE net_api GTest::gtest_main)
+add_test(NAME health_sections_tests COMMAND health_sections_tests)
 add_executable(station_codec_tests net_api/station_codec_tests.cpp)
 target_link_libraries(station_codec_tests PRIVATE net_api GTest::gtest_main)
 add_test(NAME station_codec_tests COMMAND station_codec_tests)

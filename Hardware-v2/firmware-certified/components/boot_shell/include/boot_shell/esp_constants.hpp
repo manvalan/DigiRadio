@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 57E5-BDCB-08FE-71E5
+// uses-cert: stamp-file GOLD E86C-6D2C-93F5-61D7
 /// @file
 /// Values of the ESP-IDF interface the boot shell depends on: result codes,
 /// partition subtypes and the reset-cause table size.
@@ -11,6 +11,10 @@ namespace boot_shell {
 
 /// Result code of a successful ESP-IDF call (ESP_OK).
 constexpr std::int32_t kEspOk = 0;
+
+/// Result code of a call made in the wrong state (ESP_ERR_INVALID_STATE):
+/// for the network start it means "already started".
+constexpr std::int32_t kEspErrInvalidState = 0x103;
 
 /// Result code of a lookup that finds nothing (ESP_ERR_NOT_FOUND).
 constexpr std::int32_t kEspErrNotFound = 0x105;
