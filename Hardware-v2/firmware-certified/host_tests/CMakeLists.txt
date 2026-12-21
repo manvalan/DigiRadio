@@ -711,7 +711,9 @@ add_library(svc_stations
   ../components/services/src/station.cpp
   ../components/services/src/station_list.cpp
   ../components/services/src/station_blob_codec.cpp
-  ../components/services/src/station_store.cpp)
+  ../components/services/src/station_store.cpp
+  ../components/services/src/little_endian.cpp
+  ../components/services/src/tune_target_codec.cpp)
 target_include_directories(svc_stations PUBLIC ../components/services/include)
 target_link_libraries(svc_stations PUBLIC ble_maint)
 
