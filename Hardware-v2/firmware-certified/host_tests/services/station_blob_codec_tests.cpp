@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 66E5-513D-F9C3-A15F
+// uses-cert: stamp-file GOLD 16BB-A351-0CF7-C554
 /// @file
 /// Tests of the stored form of the station list.
 #include <gtest/gtest.h>
@@ -80,6 +80,24 @@ void expectRoundTrip(const StationList& list)
 svc::Station dabStation(svc::DabTarget target)
 {
     return *svc::Station::dab(target, *svc::StationName::create(kName));
+}
+
+/// The FM blob with one byte of its record replaced, resealed.
+// uses-cert: stamp GOLD DC9B-EA28-ECE8-783F
+std::vector<std::uint8_t> patched(std::size_t offset, std::uint8_t value)
+{
+    auto bytes = encodedFm();
+    bytes[svc::kStationBlobHeaderBytes + offset] = value;
+    return resealed(bytes);
+}
+
+/// The bytes are refused as corrupt.
+// uses-cert: stamp GOLD 5CD4-45AF-D098-BB3E
+void expectCorrupt(const std::vector<std::uint8_t>& bytes)
+{
+    const auto decoded = StationBlobCodec::decode(bytes);
+    ASSERT_FALSE(decoded.has_value());
+    EXPECT_EQ(decoded.error(), StationBlobError::Corrupt);
 }
 
 }  // namespace
@@ -200,4 +218,18 @@ TEST(StationBlobCodecTest, RoundTripsDabStationsWithoutServiceOrComponent)
         list.add(dabStation({kDabIndex, std::nullopt, kComponentId}))
             .has_value());
     expectRoundTrip(list);
+}
+
+/// Flags, band and name length that encode never writes are refused.
+// uses-cert: stamp GOLD 2380-2B61-4663-A642
+TEST(StationBlobCodecTest, RefusesFieldsThatEncodeNeverWrites)
+{
+    for (const std::size_t offset :
+         {svc::kStationBandOffset, svc::kStationHasSidOffset,
+          svc::kStationHasCidOffset, svc::kStationHasSlotOffset}) {
+        expectCorrupt(patched(offset, kUnknownFlag));
+    }
+    expectCorrupt(patched(svc::kStationNameLengthOffset, kNameLengthTooLong));
+    expectCorrupt(patched(svc::kStationHasSidOffset, 1));
+    expectCorrupt(patched(svc::kStationHasCidOffset, 1));
 }

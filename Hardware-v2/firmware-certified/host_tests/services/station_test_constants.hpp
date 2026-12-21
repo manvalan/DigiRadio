@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BFDD-004F-6C61-53D7
+// uses-cert: stamp-file GOLD E7FC-6234-04FE-DA59
 /// @file
 /// Values used by the tests of the stations and of the station list.
 #pragma once
@@ -49,5 +49,9 @@ inline constexpr std::uint8_t kOtherBlobVersion = 2;
 
 /// One more record than the list holds.
 inline constexpr std::uint8_t kCountAboveList = 21;
+
+/// Values no flag, band or name length of a stored record can have.
+inline constexpr std::uint8_t kUnknownFlag = 2;
+inline constexpr std::uint8_t kNameLengthTooLong = 33;
 
 }  // namespace station_test

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3689-1C82-9921-5283
+// uses-cert: stamp-file GOLD D37D-AF01-F1CE-B5BD
 /// @file
 /// Byte layout of the stored station list.
 
@@ -181,17 +181,37 @@ std::expected<Station, StationError> stationAt(
                        *slot);
 }
 
+/// Whether the flags, the band and the name length are values that encode
+/// writes; an FM record has no service and no component.
+// uses-cert: stamp GOLD EFF7-5C43-E3D1-D321
+bool hasKnownFields(std::span<const std::uint8_t> record)
+{
+    const std::uint8_t band = record[kStationBandOffset];
+    const std::uint8_t sid = record[kStationHasSidOffset];
+    const std::uint8_t cid = record[kStationHasCidOffset];
+    const bool idsFit = band == static_cast<std::uint8_t>(Band::Dab)
+                            ? sid <= 1 && cid <= 1
+                            : sid == 0 && cid == 0;
+    return band <= static_cast<std::uint8_t>(Band::Dab) && idsFit &&
+           record[kStationHasSlotOffset] <= 1 &&
+           record[kStationNameLengthOffset] <= kMaxStationNameBytes;
+}
+
 /// All the records of a checked frame, or Corrupt: never part of them.
-// uses-cert: stamp GOLD DCF4-8E76-41D4-DD9F
+// uses-cert: stamp GOLD DD8D-2BC9-D138-2BD3
 std::expected<StationList, StationBlobError> readRecords(
     std::span<const std::uint8_t> bytes)
 {
     StationList list;
     const std::size_t count = bytes[kStationBlobCountOffset];
     for (std::size_t index = 0; index < count; ++index) {
-        const auto station = stationAt(bytes.subspan(
+        const auto record = bytes.subspan(
             kStationBlobHeaderBytes + index * kStationRecordBytes,
-            kStationRecordBytes));
+            kStationRecordBytes);
+        if (!hasKnownFields(record)) {
+            return std::unexpected(StationBlobError::Corrupt);
+        }
+        const auto station = stationAt(record);
         if (!station || !list.add(*station)) {
             return std::unexpected(StationBlobError::Corrupt);
         }
