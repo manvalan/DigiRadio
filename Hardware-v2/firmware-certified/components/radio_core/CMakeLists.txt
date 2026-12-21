@@ -24,5 +24,6 @@ idf_component_register(
 
          "src/radio_error_name.cpp" "src/store_inspector.cpp"
          "src/radio_brief.cpp" "src/beating_delay.cpp"
+         "src/service_list_box.cpp"
     INCLUDE_DIRS "include"
     REQUIRES platform_core)
