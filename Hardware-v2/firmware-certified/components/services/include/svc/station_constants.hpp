@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AAE2-C21D-B19A-8309
+// uses-cert: stamp-file GOLD 3AB6-B772-C009-E70A
 /// @file
 /// Limits of the saved stations and of the preset keys.
 #pragma once
@@ -52,5 +52,8 @@ inline constexpr std::size_t kStationNameLengthOffset = 17;
 inline constexpr std::size_t kStationNameOffset = 18;
 inline constexpr std::size_t kStationRecordBytes =
     kStationNameOffset + kMaxStationNameBytes;
+
+/// Key of the stored station list.
+inline constexpr char kStationsKey[] = "stations";
 
 }  // namespace svc

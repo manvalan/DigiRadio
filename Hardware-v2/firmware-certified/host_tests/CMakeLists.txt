@@ -609,7 +609,8 @@ add_test(NAME bt_power_tests COMMAND bt_power_tests)
 add_library(svc_stations
   ../components/services/src/station.cpp
   ../components/services/src/station_list.cpp
-  ../components/services/src/station_blob_codec.cpp)
+  ../components/services/src/station_blob_codec.cpp
+  ../components/services/src/station_store.cpp)
 target_include_directories(svc_stations PUBLIC ../components/services/include)
 target_link_libraries(svc_stations PUBLIC ble_maint)
 
@@ -617,6 +618,11 @@ add_executable(station_blob_codec_tests services/station_blob_codec_tests.cpp)
 target_link_libraries(station_blob_codec_tests PRIVATE svc_stations
   GTest::gtest_main)
 add_test(NAME station_blob_codec_tests COMMAND station_blob_codec_tests)
+
+add_executable(station_store_tests services/station_store_tests.cpp)
+target_link_libraries(station_store_tests PRIVATE svc_stations
+  GTest::gtest_main)
+add_test(NAME station_store_tests COMMAND station_store_tests)
 
 add_executable(station_tests services/station_tests.cpp)
 target_link_libraries(station_tests PRIVATE svc_stations GTest::gtest_main)
