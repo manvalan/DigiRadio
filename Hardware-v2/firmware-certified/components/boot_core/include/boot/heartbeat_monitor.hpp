@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 35C6-5598-2350-EEAA
+// uses-cert: stamp-file GOLD 7E44-51CD-FB71-F5BB
 /// @file
 /// Heartbeat monitor that detects a boot task that has stopped running.
 #pragma once
@@ -14,8 +14,20 @@
 
 namespace boot {
 
-/// Identity of a supervised task, chosen by the task that registers.
-enum class TaskId : std::uint8_t {};
+/// Places of the heartbeat table, one for the cycle of each service.
+enum class SupervisedTask : std::uint8_t {
+    Confirm = 1,
+    Wifi,
+    Ble,
+    Radio,
+    Dsp,
+    Bt,
+    Output,
+};
+
+static_assert(static_cast<std::size_t>(SupervisedTask::Output)
+                  < kMaxSupervisedTasks,
+              "every supervised task must have a place in the table");
 
 /// Reasons why a supervision call is refused.
 enum class MonitorError { TableFull, AlreadyRegistered, UnknownTask };
@@ -24,32 +36,32 @@ enum class MonitorError { TableFull, AlreadyRegistered, UnknownTask };
 /// than kHeartbeatTimeoutMs is stuck. The table never allocates memory. One
 /// monitor is shared by the tasks that beat and the task that watches, so
 /// every public call holds the mutex while it reads or writes the table.
-// uses-cert: stamp GOLD 57F6-5221-1F84-E1B5
+// uses-cert: stamp GOLD EAAD-91EE-512D-0A2D
 class HeartbeatMonitor {
 public:
     /// Starts supervising a task; its timeout counts from nowMs.
     [[nodiscard]] std::expected<void, MonitorError> registerTask(
-        TaskId task, std::uint32_t nowMs) noexcept;
+        SupervisedTask task, std::uint32_t nowMs) noexcept;
 
     /// Records a heartbeat of a supervised task.
     [[nodiscard]] std::expected<void, MonitorError> beat(
-        TaskId task, std::uint32_t nowMs) noexcept;
+        SupervisedTask task, std::uint32_t nowMs) noexcept;
 
     /// True when some supervised task has been silent past the timeout.
     [[nodiscard]] bool anyStuck(std::uint32_t nowMs) const noexcept;
 
 private:
     /// Last heartbeat of one supervised task.
-    // uses-cert: stamp GOLD 494A-F0D6-42FA-CDFA
+    // uses-cert: stamp GOLD 7C9A-5B2D-187D-8752
     struct Entry {
         /// Task this entry supervises.
-        TaskId task;
+        SupervisedTask task;
         /// Uptime of the last heartbeat, or of the registration.
         std::uint32_t lastBeatMs;
     };
 
     [[nodiscard]] std::optional<std::size_t> findEntry(
-        TaskId task) const noexcept;
+        SupervisedTask task) const noexcept;
 
     /// Guards the table, which the beating and the watching tasks share.
     mutable std::mutex mutex_;

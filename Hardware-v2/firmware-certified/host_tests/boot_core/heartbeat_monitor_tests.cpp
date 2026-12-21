@@ -1,8 +1,9 @@
-// uses-cert: stamp-file GOLD 2A11-6F02-239E-98C2
+// uses-cert: stamp-file GOLD DC1B-8DA9-64C1-764F
 /// @file
 /// Host tests of the heartbeat monitor that watches the boot tasks.
 
 #include <cstddef>
+#include <array>
 #include <atomic>
 #include <cstddef>
 #include <cstdint>
@@ -20,10 +21,10 @@ namespace {
 constexpr std::uint32_t kRegisteredAtMs = boot::kHeartbeatTimeoutMs;
 
 /// Identity of the task at the given position of the supervision table.
-// uses-cert: stamp GOLD DA63-7E74-069D-6CCD
-boot::TaskId taskAt(std::size_t position)
+// uses-cert: stamp GOLD ACC4-C467-12C6-3165
+boot::SupervisedTask taskAt(std::size_t position)
 {
-    return static_cast<boot::TaskId>(position);
+    return static_cast<boot::SupervisedTask>(position);
 }
 
 }  // namespace
@@ -140,6 +141,21 @@ TEST_F(HeartbeatMonitorTest, EightTasksRegisterAndTheNinthIsRefused)
         taskAt(boot_test::kExpectedSupervisedTasks), 0);
     ASSERT_FALSE(refused.has_value());
     EXPECT_EQ(refused.error(), boot::MonitorError::TableFull);
+}
+
+/// Every named place is inside the table, and all of them register together.
+// uses-cert: stamp GOLD 05C3-F657-1259-AB1F
+TEST_F(HeartbeatMonitorTest, EveryNamedTaskHasAPlaceInTheTable)
+{
+    using boot::SupervisedTask;
+    constexpr auto kTasks = std::to_array<SupervisedTask>(
+        {SupervisedTask::Confirm, SupervisedTask::Wifi, SupervisedTask::Ble,
+         SupervisedTask::Radio, SupervisedTask::Dsp, SupervisedTask::Bt,
+         SupervisedTask::Output});
+    for (const SupervisedTask task : kTasks) {
+        EXPECT_LT(static_cast<std::size_t>(task), boot::kMaxSupervisedTasks);
+        EXPECT_TRUE(monitor_.registerTask(task, 0).has_value());
+    }
 }
 
 /// Publishes one beat per round: the beat is recorded first, then the round

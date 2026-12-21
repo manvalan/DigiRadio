@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A1B6-88F7-B107-0639
+// uses-cert: stamp-file GOLD E74E-CF89-2A97-4042
 /// @file
 /// Identity, stack and priority of the confirm task.
 #pragma once
@@ -21,7 +21,8 @@ constexpr std::uint32_t kConfirmTaskStackWords = 4096;
 constexpr std::uint32_t kConfirmTaskPriority = 5;
 
 /// Identity under which the confirm task beats in the heartbeat monitor.
-constexpr boot::TaskId kConfirmTaskId = static_cast<boot::TaskId>(1);
+constexpr boot::SupervisedTask kConfirmTaskId =
+    boot::SupervisedTask::Confirm;
 
 /// Name of the Wi-Fi sampling task in the logs.
 constexpr char kWifiTaskName[] = "wifi_task";
@@ -35,7 +36,8 @@ constexpr std::uint32_t kWifiTaskPriority = 5;
 
 /// Identity under which the Wi-Fi sampling task beats in the heartbeat
 /// monitor.
-constexpr boot::TaskId kWifiTaskId = static_cast<boot::TaskId>(2);
+constexpr boot::SupervisedTask kWifiTaskId =
+    boot::SupervisedTask::Wifi;
 
 /// Period at which the Wi-Fi link is sampled, in milliseconds.
 constexpr std::uint32_t kWifiSamplePeriodMs = 1000;
@@ -51,7 +53,8 @@ constexpr std::uint32_t kBleTaskStackWords = 8192;
 constexpr std::uint32_t kBleTaskPriority = 4;
 
 /// Identity of the BLE task in the heartbeat monitor.
-constexpr boot::TaskId kBleTaskId = static_cast<boot::TaskId>(3);
+constexpr boot::SupervisedTask kBleTaskId =
+    boot::SupervisedTask::Ble;
 
 /// Wait between two looks of the BLE task, in milliseconds.
 constexpr std::uint32_t kBleSamplePeriodMs = 1000;

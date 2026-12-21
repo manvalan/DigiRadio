@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CBE1-886A-01D4-3928
+// uses-cert: stamp-file GOLD D718-3CF3-46AD-F6C8
 /// @file
 /// A supervised task that does one piece of work once per period: it beats
 /// its heartbeat and ticks the work with the uptime of the period.
@@ -34,10 +34,10 @@ struct PeriodicParts {
 };
 
 /// Identity, size and period of the task.
-// uses-cert: stamp GOLD 9611-845C-119D-4964
+// uses-cert: stamp GOLD 6A01-B5B4-CBEF-2C35
 struct PeriodicPlan {
     /// Identity under which the task beats in the heartbeat monitor.
-    boot::TaskId id;
+    boot::SupervisedTask id;
     /// Name that identifies the task in the logs.
     const char* name;
     /// Stack of the task, in words of the target.

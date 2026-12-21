@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6DFF-FCFA-37FC-6A37
+// uses-cert: stamp-file GOLD BAAB-5778-8B9F-1DFE
 /// @file
 /// Host tests of the periodic task: it starts one supervised task, and at
 /// each period beats its heartbeat and ticks its work with the uptime.
@@ -39,11 +39,11 @@ private:
 };
 
 /// Identity and period of the task of the tests.
-// uses-cert: stamp GOLD 65CD-C37B-E3DF-6C55
+// uses-cert: stamp GOLD 02A8-E57D-14AE-C363
 boot_shell::PeriodicPlan testPlan()
 {
     return boot_shell::PeriodicPlan{
-        static_cast<boot::TaskId>(1), boot_shell_test::kTestTaskName,
+        boot::SupervisedTask::Confirm, boot_shell_test::kTestTaskName,
         boot_shell_test::kTestStackWords, boot_shell_test::kTestPriority,
         boot_shell_test::kTestPeriodMs};
 }

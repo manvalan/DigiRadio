@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8366-540A-C2F6-4E8E
+// uses-cert: stamp-file GOLD 7372-073D-230D-4FD7
 /// @file
 /// Registration, heartbeats and stuck-task query of the heartbeat monitor.
 
@@ -20,9 +20,9 @@ std::uint32_t silenceMs(std::uint32_t nowMs, std::uint32_t lastBeatMs) noexcept
 
 }  // namespace
 
-// uses-cert: stamp GOLD A3C9-52A5-44EF-E930
+// uses-cert: stamp GOLD ED8C-D4AB-EA71-3B8E
 std::expected<void, MonitorError> HeartbeatMonitor::registerTask(
-    TaskId task, std::uint32_t nowMs) noexcept
+    SupervisedTask task, std::uint32_t nowMs) noexcept
 {
     const std::lock_guard<std::mutex> lock(mutex_);
     if (findEntry(task).has_value()) {
@@ -36,9 +36,9 @@ std::expected<void, MonitorError> HeartbeatMonitor::registerTask(
     return {};
 }
 
-// uses-cert: stamp GOLD 6974-A39E-C79C-15ED
+// uses-cert: stamp GOLD FE18-9181-5DEC-7FED
 std::expected<void, MonitorError> HeartbeatMonitor::beat(
-    TaskId task, std::uint32_t nowMs) noexcept
+    SupervisedTask task, std::uint32_t nowMs) noexcept
 {
     const std::lock_guard<std::mutex> lock(mutex_);
     const std::optional<std::size_t> position = findEntry(task);
@@ -49,7 +49,7 @@ std::expected<void, MonitorError> HeartbeatMonitor::beat(
     return {};
 }
 
-// uses-cert: stamp GOLD 8FBF-006C-F611-62C3
+// uses-cert: stamp GOLD 7F64-7CDB-7F44-2B4D
 bool HeartbeatMonitor::anyStuck(std::uint32_t nowMs) const noexcept
 {
     const std::lock_guard<std::mutex> lock(mutex_);
@@ -62,9 +62,9 @@ bool HeartbeatMonitor::anyStuck(std::uint32_t nowMs) const noexcept
     return false;
 }
 
-// uses-cert: stamp GOLD BD00-1340-397D-64CA
+// uses-cert: stamp GOLD EBCB-DA44-BC3F-DECA
 std::optional<std::size_t> HeartbeatMonitor::findEntry(
-    TaskId task) const noexcept
+    SupervisedTask task) const noexcept
 {
     for (std::size_t position = 0; position < count_; ++position) {
         if (entries_[position].task == task) {
