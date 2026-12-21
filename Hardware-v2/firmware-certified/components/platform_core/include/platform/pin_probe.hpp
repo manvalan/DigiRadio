@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 979C-14B0-B23C-DBBF
+// uses-cert: stamp-file GOLD 55E0-C996-DC48-ED96
 /// @file
 /// Drives one pin at a time for a limited time, then lets it float.
 #pragma once
@@ -15,7 +15,7 @@ namespace platform {
 
 /// The pin probe. At most one pin is held; the caller passes the time in
 /// and calls tick often enough to end the probe.
-// uses-cert: stamp GOLD 121C-95C7-B94F-1F7B
+// uses-cert: stamp GOLD 3484-7137-55EC-6A19
 class PinProbe {
 public:
     /// Probes the pins of the source and asks the gate before driving a
@@ -33,8 +33,9 @@ public:
     [[nodiscard]] PlatformStatus start(
         const ProbeRequest& request, std::uint32_t nowMs);
 
-    /// Releases the held pin once its time has elapsed. If the release
-    /// fails the pin stays held, so the next tick tries again.
+    /// Releases the held pin once its time has elapsed, or at once when it
+    /// is a pin of the analog domain that the gate no longer allows. If the
+    /// release fails the pin stays held, so the next tick tries again.
     [[nodiscard]] PlatformStatus tick(std::uint32_t nowMs);
 
     /// Whether a pin is held.
@@ -56,17 +57,23 @@ private:
     [[nodiscard]] bool mayDrive(
         std::uint8_t gpio, std::uint32_t nowMs) const noexcept;
 
+    /// True while the held pin is within its window and may stay driven.
+    [[nodiscard]] bool mayStayHeld(std::uint32_t nowMs) const noexcept;
+
     /// Floats a pin whose drive failed, which may have left the line
     /// driven. Best effort: the caller reports the drive error, which is
     /// the cause, so a failure of the release is not reported.
     static void floatPin(IGpioPin& pin);
 
-    /// Remembers the driven pin and its time window.
-    void hold(IGpioPin& pin, const Window& window) noexcept;
+    /// Remembers the driven pin, its GPIO and its time window.
+    void hold(
+        IGpioPin& pin, std::uint8_t gpio, const Window& window) noexcept;
 
     IPinSource& pins_;
     const AnalogGate& analog_;
     IGpioPin* held_ = nullptr;
+    /// GPIO number of the held pin; meaningless while none is held.
+    std::uint8_t heldGpio_ = 0;
     Window window_{};
 };
 

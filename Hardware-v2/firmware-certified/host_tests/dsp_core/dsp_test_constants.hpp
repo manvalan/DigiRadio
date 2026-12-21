@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5CF8-A337-D2DF-2D8F
+// uses-cert: stamp-file GOLD 25C8-EE8E-CDCE-83AE
 /// @file
 /// Expected values of the ADAU1452 host tests, kept here so that the test
 /// sources hold no number.
@@ -293,5 +293,20 @@ constexpr auto kImageAfterSerialByte = std::to_array<std::uint8_t>({
     'A',  'D',  'S',  'P',  0x01, 0x00, 0x01,
     0x01, 0xF2, 0x15, 0x00, 0x02, 0x90, 0x00,
 });
+
+/// Bytes read back over the SPI adapter, and what the chip clocks out while
+/// the header goes in (to be discarded).
+constexpr std::array<std::uint8_t, 2> kAdapterData{0xA5, 0x5A};
+constexpr std::array<std::uint8_t, 5> kAdapterReply{
+    0xDE, 0xAD, 0xBE, 0xA5, 0x5A};
+/// A reply one byte short of the header and kAdapterData.
+constexpr std::array<std::uint8_t, 4> kShortReply{0xDE, 0xAD, 0xBE, 0xA5};
+/// Value that shows a read buffer was left untouched.
+constexpr std::uint8_t kUntouched = 0x77;
+
+/// Clock readings around the switching on of the analog supply; the settle
+/// time is repeated on purpose.
+constexpr std::uint32_t kAnalogOnMs = 1000;
+constexpr std::uint32_t kAnalogSettleWaitMs = 100;
 
 }  // namespace dsp::test

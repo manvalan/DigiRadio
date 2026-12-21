@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3E8D-A3B9-00F9-4B32
+// uses-cert: stamp-file GOLD 2F1A-4F0B-30F4-FF71
 /// @file
 /// Host tests of the probe request parser.
 
@@ -36,12 +36,12 @@ TEST(ProbeRequest, ValidFieldsGiveTheirValues)
     EXPECT_EQ(request->durationMs(), platform_test::kTestMinMs);
 }
 
-// uses-cert: stamp GOLD 5954-5EE0-F115-191C
+// uses-cert: stamp GOLD 196D-8B1D-74A9-CDA9
 TEST(ProbeRequest, RefusesGpioThatIsNotAPlainDecimal)
 {
     for (const std::string_view gpio :
          {"19abc", "61.0", "0x13", "+19", " 19", "19%00", "", "3 ", "-3",
-          "3a", "0003", "257"}) {
+          "3a", "0003", "257", "01", "007", "03", "00"}) {
         EXPECT_TRUE(isRefused({gpio, "1", "1"})) << gpio;
     }
     EXPECT_TRUE(isRefused({std::string_view{}, "1", "1"}));
@@ -74,11 +74,11 @@ TEST(ProbeRequest, AcceptsBothLevelsAndNothingElse)
     }
 }
 
-// uses-cert: stamp GOLD F12F-ADA3-9DDA-8BB0
+// uses-cert: stamp GOLD 8C22-1F43-C1EC-824E
 TEST(ProbeRequest, RefusesSecondsOutOfRange)
 {
     for (const std::string_view seconds :
-         {"0", "301", "", "1.5", "-1", "1s", "1000"}) {
+         {"0", "301", "", "1.5", "-1", "1s", "1000", "020", "01", "007"}) {
         EXPECT_TRUE(isRefused({"3", "1", seconds})) << seconds;
     }
 }

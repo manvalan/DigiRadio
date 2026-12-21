@@ -1,40 +1,63 @@
-// uses-cert: stamp-file GOLD 1483-5F80-6FE9-89B5
+// uses-cert: stamp-file GOLD 030B-2ECC-23F8-CFA9
 /// @file
 /// Host tests of the analog gate, run through GPIO pin fakes that share one
 /// log, so that the order of the calls across pins shows.
 
+#include <algorithm>
 #include <array>
+#include <cstddef>
 #include <cstdint>
+#include <span>
 #include <string>
+#include <type_traits>
+#include <utility>
 #include <vector>
 
 #include <gtest/gtest.h>
 
+#include "command_key_for_tests.hpp"
 #include "fake_gpio_pin.hpp"
 #include "platform/analog_gate.hpp"
+#include "platform/board_constants.hpp"
 #include "platform/explicit_command.hpp"
+#include "platform/pin_probe.hpp"
+#include "platform/pin_source.hpp"
 #include "platform/power_rails.hpp"
 #include "power_test_constants.hpp"
 
 namespace {
 
 using platform::AnalogGate;
+using platform::CommandAuthority;
+using platform_test::CommandKeyForTests;
 using platform::CommandSource;
 using platform::ExplicitCommand;
 using platform::IGpioPin;
+using platform::kAnalogDomainPins;
 using platform::PlatformError;
 using platform::PowerRails;
 using platform_test::FakeGpioPin;
 using platform_test::kExpectedSettleMs;
-using platform_test::kGatePinCount;
 using platform_test::kPowerOnMs;
 
 using CallLog = std::vector<std::string>;
 
 constexpr char kDrive[] = "drive";
 constexpr char kRelease[] = "release";
+constexpr std::size_t kPinCount = kAnalogDomainPins.size();
 
-const ExplicitCommand kCommand{CommandSource::Ble};
+// The list the gate is built for: all the analog pins, the Bluetooth ones
+// among them, and neither the enable line nor the BOOT button.
+static_assert(platform::containsPin(
+    kAnalogDomainPins, platform::kPinBtUartTx));
+static_assert(!platform::containsPin(
+    kAnalogDomainPins, platform::kPinEnableAnalog));
+static_assert(!std::is_constructible_v<
+    AnalogGate, PowerRails&, std::span<IGpioPin* const>>);
+
+const ExplicitCommand kCommand =
+    CommandAuthority::fromCommand(
+        CommandKeyForTests::make(), CommandSource::Ble);
 
 /// Pin fake that also writes each command to a log shared with other pins.
 // uses-cert: stamp GOLD 204A-3259-305A-DCDF
@@ -72,17 +95,76 @@ private:
     CallLog& log_;
 };
 
+/// One logged pin for each index of the sequence, all on the same log.
+template <std::size_t... Index>
+// uses-cert: stamp GOLD E9E9-6808-A14B-71D0
+std::array<LoggedPin, sizeof...(Index)> loggedPins(
+    CallLog& log, std::index_sequence<Index...> /*count*/)
+{
+    return {((void)Index, LoggedPin{log})...};
+}
+
+/// The pins as the gate takes them.
+// uses-cert: stamp GOLD 0B5C-983D-B239-72BB
+std::array<IGpioPin*, kPinCount> pointersTo(
+    std::array<LoggedPin, kPinCount>& pins)
+{
+    std::array<IGpioPin*, kPinCount> list{};
+    std::ranges::transform(
+        pins, list.begin(), [](LoggedPin& pin) { return &pin; });
+    return list;
+}
+
 /// The enable line, the analog pins and the gate over them.
-// uses-cert: stamp GOLD 1996-38CB-CFA4-C989
+// uses-cert: stamp GOLD E2A9-E92B-D40E-E910
 struct GateRig {
     CallLog log;
     LoggedPin enable{log};
-    std::array<LoggedPin, kGatePinCount> analog{
-        LoggedPin{log}, LoggedPin{log}, LoggedPin{log}};
-    std::array<IGpioPin*, kGatePinCount> analogPins{
-        &analog[0], &analog[1], &analog[2]};
+    std::array<LoggedPin, kPinCount> analog{
+        loggedPins(log, std::make_index_sequence<kPinCount>{})};
+    std::array<IGpioPin*, kPinCount> analogPins{pointersTo(analog)};
     PowerRails rails{enable};
     AnalogGate gate{rails, analogPins};
+};
+
+/// Index of an analog domain GPIO in the list the gate takes.
+// uses-cert: stamp GOLD 88BC-E4B6-97B2-3983
+std::size_t slotOf(std::uint8_t gpio)
+{
+    const auto found = std::ranges::find(kAnalogDomainPins, gpio);
+    return static_cast<std::size_t>(found - kAnalogDomainPins.begin());
+}
+
+/// A request to drive the BT UART transmit line high for one second.
+// uses-cert: stamp GOLD F70C-48E2-7FF7-A204
+platform::ProbeRequest driveUartTxHigh()
+{
+    const std::string gpio = std::to_string(platform::kPinBtUartTx);
+    return platform::ProbeRequest::parse({gpio, "1", "1"}).value();
+}
+
+/// The calls of one release of every analog pin.
+// uses-cert: stamp GOLD 1029-21CD-1427-F0FB
+CallLog releaseOfEveryPin()
+{
+    return CallLog(kPinCount, kRelease);
+}
+
+/// Pin source that knows one pin, under the GPIO of the BT UART transmit.
+// uses-cert: stamp GOLD 6989-2D1B-955D-0E2F
+class OnePinSource final : public platform::IPinSource {
+public:
+    // uses-cert: stamp GOLD 79E6-32C7-9B35-E90A
+    explicit OnePinSource(IGpioPin& pin) : pin_{pin} {}
+
+    // uses-cert: stamp GOLD 2FBB-3E5B-C44F-4D75
+    [[nodiscard]] IGpioPin* pin(std::uint8_t gpio) noexcept override
+    {
+        return gpio == platform::kPinBtUartTx ? &pin_ : nullptr;
+    }
+
+private:
+    IGpioPin& pin_;
 };
 
 /// Drives every analog pin high, as a running driver would have left it.
@@ -115,16 +197,17 @@ TEST(AnalogGate, BootSafeDrivesEnableLowAndFloatsEveryAnalogPin)
     expectAnalogPinsFloating(rig);
 }
 
-// uses-cert: stamp GOLD 3846-48EE-C4EE-4B7F
+// uses-cert: stamp GOLD 195E-DEAA-F043-3385
 TEST(AnalogGate, BootSafeDrivesEnableBeforeReleasingAnyPin)
 {
     GateRig rig;
     EXPECT_TRUE(rig.gate.bootSafe().has_value());
-    const CallLog expected{kDrive, kRelease, kRelease, kRelease};
+    CallLog expected = releaseOfEveryPin();
+    expected.insert(expected.begin(), kDrive);
     EXPECT_EQ(rig.log, expected);
 }
 
-// uses-cert: stamp GOLD A67B-9063-CFD6-8A00
+// uses-cert: stamp GOLD 24CC-00C8-7A8D-6239
 TEST(AnalogGate, ShutDownReleasesThePinsBeforeCuttingPower)
 {
     GateRig rig;
@@ -132,7 +215,8 @@ TEST(AnalogGate, ShutDownReleasesThePinsBeforeCuttingPower)
     driveAnalogPins(rig);
     rig.log.clear();
     EXPECT_TRUE(rig.gate.shutDown().has_value());
-    const CallLog expected{kRelease, kRelease, kRelease, kDrive};
+    CallLog expected = releaseOfEveryPin();
+    expected.emplace_back(kDrive);
     EXPECT_EQ(rig.log, expected);
     EXPECT_EQ(rig.enable.pin.outputLevel(), 0);
     expectAnalogPinsFloating(rig);
@@ -178,4 +262,56 @@ TEST(AnalogGate, AnalogPinsAreUsableOnlyOnceTheDomainHasSettled)
     EXPECT_TRUE(rig.gate.mayUseAnalogPins(settledMs));
     EXPECT_TRUE(rig.gate.shutDown().has_value());
     EXPECT_FALSE(rig.gate.mayUseAnalogPins(settledMs));
+}
+
+// uses-cert: stamp GOLD EE22-436F-2D44-884A
+TEST(AnalogGate, ShutDownFloatsAProbedPinBeforeCuttingPower)
+{
+    GateRig rig;
+    LoggedPin& uartTx = rig.analog[slotOf(platform::kPinBtUartTx)];
+    OnePinSource source{uartTx};
+    platform::PinProbe probe{source, rig.gate};
+    const std::uint32_t settledMs = kPowerOnMs + kExpectedSettleMs;
+    ASSERT_TRUE(rig.rails.enableAnalog(kCommand, kPowerOnMs).has_value());
+    ASSERT_TRUE(probe.start(driveUartTxHigh(), settledMs).has_value());
+    rig.log.clear();
+    ASSERT_TRUE(rig.gate.shutDown().has_value());
+    CallLog expected = releaseOfEveryPin();
+    expected.emplace_back(kDrive);
+    EXPECT_EQ(rig.log, expected);
+    EXPECT_EQ(uartTx.pin.state(), FakeGpioPin::PinState::HighZ);
+    EXPECT_TRUE(probe.tick(settledMs + 1).has_value());
+    EXPECT_FALSE(probe.busy());
+}
+
+// uses-cert: stamp GOLD FB18-6E17-58F1-5860
+TEST(AnalogGate, BootSafeWithAMissingPinCutsPowerAndRefuses)
+{
+    GateRig rig;
+    driveAnalogPins(rig);
+    rig.log.clear();
+    rig.analogPins.front() = nullptr;
+    const auto result = rig.gate.bootSafe();
+    ASSERT_FALSE(result.has_value());
+    EXPECT_EQ(result.error(), PlatformError::BadArgument);
+    EXPECT_EQ(rig.log.front(), kDrive);
+    EXPECT_EQ(rig.enable.pin.outputLevel(), 0);
+    EXPECT_EQ(rig.log.size(), kPinCount);
+    EXPECT_EQ(rig.analog.back().pin.state(), FakeGpioPin::PinState::HighZ);
+}
+
+// uses-cert: stamp GOLD B0BC-6680-40BC-FE78
+TEST(AnalogGate, ShutDownWithAMissingPinStillEndsOffAndRefuses)
+{
+    GateRig rig;
+    EXPECT_TRUE(rig.rails.enableAnalog(kCommand, kPowerOnMs).has_value());
+    driveAnalogPins(rig);
+    rig.analog.front().pin.failNext(PlatformError::Busy);
+    rig.analogPins[1] = nullptr;
+    const auto result = rig.gate.shutDown();
+    ASSERT_FALSE(result.has_value());
+    EXPECT_EQ(result.error(), PlatformError::BadArgument);
+    EXPECT_EQ(rig.analog.back().pin.state(), FakeGpioPin::PinState::HighZ);
+    EXPECT_EQ(rig.enable.pin.outputLevel(), 0);
+    EXPECT_FALSE(rig.rails.analogEnabled());
 }
