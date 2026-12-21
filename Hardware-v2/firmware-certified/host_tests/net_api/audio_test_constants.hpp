@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0DA6-4047-8704-2B14
+// uses-cert: stamp-file GOLD 2DD6-77AB-74CA-1D51
 /// @file
 /// Values of the factory audio profile of the legacy firmware.
 #pragma once
@@ -22,5 +22,19 @@ constexpr char kFactoryBody[] =
     R"({"gain_db":0,"center_hz":3000,"q":1,"locked":false},)"
     R"({"gain_db":0,"center_hz":8000,"q":1,"locked":false}],)"
     R"("enhancements":{"stereo_level":0,"bass_level":0}})";
+
+/// Values of the round trip of the parser.
+constexpr double kLeftDb = -20.5;
+constexpr double kRightDb = 3;
+constexpr double kBandGain = 4.25;
+constexpr std::uint32_t kBandHz = 500;
+constexpr double kBandQ = 0.707;
+constexpr std::uint8_t kStereo = 40;
+constexpr std::uint8_t kBass = 75;
+
+/// Ends of the ranges of the parser.
+constexpr double kLowestDb = -96;
+constexpr double kHighestDb = 12;
+constexpr std::uint32_t kHighestHz = 20000;
 
 }  // namespace api_test

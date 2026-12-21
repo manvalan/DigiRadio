@@ -540,7 +540,8 @@ add_library(net_api
   ../components/net_api/src/tuner_status_codec.cpp
   ../components/net_api/src/tuner_list_codec.cpp
   ../components/net_api/src/tuner_request_codec.cpp
-  ../components/net_api/src/audio_serialize_codec.cpp)
+  ../components/net_api/src/audio_serialize_codec.cpp
+  ../components/net_api/src/audio_parse_codec.cpp)
 target_include_directories(net_api PUBLIC ../components/net_api/include)
 
 add_executable(json_reader_parse_tests net_api/json_reader_parse_tests.cpp)
@@ -574,6 +575,10 @@ add_test(NAME tuner_request_codec_tests COMMAND tuner_request_codec_tests)
 add_executable(audio_serialize_tests net_api/audio_serialize_tests.cpp)
 target_link_libraries(audio_serialize_tests PRIVATE net_api GTest::gtest_main)
 add_test(NAME audio_serialize_tests COMMAND audio_serialize_tests)
+
+add_executable(audio_parse_tests net_api/audio_parse_tests.cpp)
+target_link_libraries(audio_parse_tests PRIVATE net_api GTest::gtest_main)
+add_test(NAME audio_parse_tests COMMAND audio_parse_tests)
 
 add_executable(bt_power_tests bt1058/bt_power_tests.cpp)
 target_include_directories(bt_power_tests PRIVATE bt1058)

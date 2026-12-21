@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8FB3-122E-14E5-4436
+// uses-cert: stamp-file GOLD FD29-64EB-9A65-65CF
 /// @file
 /// Limits and tokens of the JSON exchanged with the app.
 #pragma once
@@ -130,6 +130,27 @@ constexpr IntegerRange kAntcapRange{0, 128};
 
 /// Identifiers of DAB services and components.
 constexpr IntegerRange kDabIdRange{0, UINT32_MAX};
+
+/// Bounds of a decimal number of a request, both accepted.
+// uses-cert: stamp GOLD 5D7F-EE44-C8A5-791A
+struct DecimalRange {
+    /// Smallest accepted value.
+    double min;
+    /// Largest accepted value.
+    double max;
+};
+
+/// Gains and master volume, in dB, as the legacy firmware.
+constexpr DecimalRange kGainDbRange{-96, 12};
+
+/// Centre frequencies of the bands, in whole Hz.
+constexpr DecimalRange kEqCenterHzRange{20, 20000};
+
+/// Quality factors of the bands.
+constexpr DecimalRange kEqQRange{0.2, 10};
+
+/// Levels of the enhancements.
+constexpr IntegerRange kEnhanceLevelRange{0, 100};
 
 /// Bands of the equalizer.
 constexpr std::size_t kEqBandCount = 6;
