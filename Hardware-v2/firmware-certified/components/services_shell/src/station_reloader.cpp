@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5D8A-7C12-B94F-880A
+// uses-cert: stamp-file GOLD D99B-A104-501C-F44D
 /// @file
 /// When a new load of the station list is due.
 
@@ -16,14 +16,15 @@ StationReloader::StationReloader(svc::IStationLoad& load) noexcept
 {
 }
 
-// uses-cert: stamp GOLD 5145-220C-6A28-9F79
+// uses-cert: stamp GOLD C89B-6D2B-8F9E-1EF8
 void StationReloader::tick(std::uint32_t nowMs)
 {
     if (load_.condition() != svc::StationListCondition::NotLoaded) {
         return;
     }
     // The unsigned difference stays right when the counter wraps.
-    if (lastMs_ && nowMs - *lastMs_ < kStationsReloadPeriodMs) {
+    if (lastMs_ &&
+        core::Delay<core::ms>{nowMs - *lastMs_} < kStationsReloadPeriod) {
         return;
     }
     lastMs_ = nowMs;

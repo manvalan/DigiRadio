@@ -13,7 +13,7 @@ namespace svc_shell {
 
 /// Loads the list again while it is NotLoaded, at most once per period. An
 /// Unreadable list is not retried: only the listener resets it.
-// uses-cert: stamp GOLD 3EE6-24F1-2119-B8B7
+// uses-cert: stamp GOLD C757-DC85-376A-049A
 class StationReloader final : public boot::IPeriodic {
 public:
     /// Works on the loader, which must outlive the reloader.

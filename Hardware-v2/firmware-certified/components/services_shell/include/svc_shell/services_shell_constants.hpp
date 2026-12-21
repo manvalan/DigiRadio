@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 31B7-8364-72C5-52B6
+// uses-cert: stamp-file GOLD EBA1-7954-8BD0-9CCB
 /// @file
 /// Sizes of the shell of the services.
 #pragma once
@@ -6,10 +6,10 @@
 #include <algorithm>
 #include <array>
 #include <cstddef>
-#include <cstdint>
 #include <string_view>
 
 #include "core/quantity.hpp"
+#include "core/units.hpp"
 
 namespace svc_shell {
 
@@ -30,6 +30,6 @@ static_assert(
     "every key must fit NVS");
 
 /// Time between two attempts to load a station list not loaded yet.
-inline constexpr std::uint32_t kStationsReloadPeriodMs = 5000;
+inline constexpr core::Delay<core::ms> kStationsReloadPeriod{5000};
 
 }  // namespace svc_shell
