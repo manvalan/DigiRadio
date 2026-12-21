@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B7A5-A15A-752E-2436
+// uses-cert: stamp-file GOLD C41D-8D11-BE2F-0A6F
 /// @file
 /// Fake NVS seam of the boot-shell tests. Values live in maps, and every
 /// namespace opened and every failure is recorded in the fake's state.
@@ -34,8 +34,29 @@ struct NvsFaults {
     boot_shell::EspCode commit = boot_shell::kEspOk;
 };
 
+/// Byte blobs of the fake, with the number of commits that made them durable.
+// uses-cert: stamp GOLD A46E-8F2B-966E-AC49
+struct NvsBlobs {
+    /// Stored byte blobs, keyed by "namespace/key".
+    std::map<std::string, std::vector<std::uint8_t>> values;
+
+    /// Number of commits asked for, failed or not.
+    int commits = 0;
+};
+
+/// Counters of the calls the tests look at.
+// uses-cert: stamp GOLD FA49-F0E8-C5BC-4D2C
+struct NvsCounts {
+    /// Number of sessions closed so far.
+    int closes = 0;
+
+    /// Number of calls that could change storage, failed or not: stores,
+    /// commits, and opens in ReadWrite mode.
+    int writes = 0;
+};
+
 /// Everything the tests set and read on the fake NVS seam.
-// uses-cert: stamp GOLD 3450-0504-5AD3-8108
+// uses-cert: stamp GOLD AF08-779F-F591-0761
 struct NvsState {
     /// Failures of the calls.
     NvsFaults faults;
@@ -46,6 +67,9 @@ struct NvsState {
     /// Stored texts, keyed by "namespace/key".
     std::map<std::string, std::string> texts;
 
+    /// Stored byte blobs and their commits.
+    NvsBlobs blobs;
+
     /// Name of every namespace opened, in order. A session number is the
     /// position of its open in this list.
     std::vector<std::string> openedNamespaces;
@@ -53,16 +77,12 @@ struct NvsState {
     /// Namespace of every session still open, keyed by session.
     std::map<boot_shell::NvsSessionId, std::string> openSessions;
 
-    /// Number of sessions closed so far.
-    int closes = 0;
-
-    /// Number of calls that could change storage, failed or not: stores,
-    /// commits, and opens in ReadWrite mode.
-    int writes = 0;
+    /// Counters of the calls.
+    NvsCounts counts;
 };
 
-/// NVS seam backed by maps. It has no erase: nothing can remove a value.
-// uses-cert: stamp GOLD B0FE-C9E1-EB76-8597
+/// NVS seam backed by maps. It can erase one key, never a namespace.
+// uses-cert: stamp GOLD CD8C-BC6B-2B3D-39B2
 class FakeEspNvsApi final : public boot_shell::IEspNvsApi {
 public:
     /// Everything the tests set and read on this fake.
@@ -92,6 +112,21 @@ public:
     [[nodiscard]] boot_shell::EspResult<void> setU8(
         boot_shell::NvsSessionId session, const char* key,
         std::uint8_t value) override;
+
+    /// Reads the blob stored under the key, or fails with
+    /// kEspErrNvsInvalidLength when the buffer is too small.
+    [[nodiscard]] boot_shell::EspResult<std::size_t> getBlob(
+        boot_shell::NvsSessionId session, const char* key,
+        std::span<std::uint8_t> buffer) override;
+
+    /// Stores a blob under the key, not yet committed.
+    [[nodiscard]] boot_shell::EspResult<void> setBlob(
+        boot_shell::NvsSessionId session, const char* key,
+        std::span<const std::uint8_t> bytes) override;
+
+    /// Removes the key, not yet committed; a missing key is reported.
+    [[nodiscard]] boot_shell::EspResult<void> eraseKey(
+        boot_shell::NvsSessionId session, const char* key) override;
 
     /// Makes the stored values of the namespace durable.
     [[nodiscard]] boot_shell::EspResult<void> commit(
