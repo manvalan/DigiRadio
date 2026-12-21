@@ -22,13 +22,13 @@
   "level": "gold",
   "summary": {
     "module": {
-      "gold": 467
+      "gold": 470
     },
     "class": {
-      "gold": 502
+      "gold": 505
     },
     "function": {
-      "gold": 1971
+      "gold": 1984
     }
   },
   "failures": {},
@@ -32568,6 +32568,94 @@
     },
     {
       "kind": "module",
+      "name": "components/net_api/include/api/audio_endpoint.hpp",
+      "path": "components/net_api/include/api/audio_endpoint.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        40
+      ],
+      "sha256": "5b5d9a7ad20f1df677b9653c50af50282ca54fff724fecedc00a92bb0210e6d7",
+      "metrics": {
+        "length_lines": 37,
+        "max_line_width": 77,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "CB18-40D2-48F9-6BEE",
+      "children": [
+        {
+          "kind": "class",
+          "name": "api::AudioProfileEndpoint",
+          "path": "components/net_api/include/api/audio_endpoint.hpp",
+          "language": "cpp",
+          "lines": [
+            17,
+            38
+          ],
+          "sha256": "898dc40633398d28c7084c401146a1a907cfd4d5f30df22baa005f9f68b8fdfe",
+          "metrics": {
+            "field_count": 2,
+            "method_count": 4,
+            "length_lines": 21,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 10
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "F870-A97F-F7A5-B94E",
+          "children": [
+            {
+              "kind": "function",
+              "name": "api::AudioProfileEndpoint::AudioProfileEndpoint",
+              "path": "components/net_api/include/api/audio_endpoint.hpp",
+              "language": "cpp",
+              "lines": [
+                21,
+                25
+              ],
+              "sha256": "f4e3ca408a48f813c18ade3088707f808098a233c908845609af5b6165d2e4dd",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 2,
+                "length_lines": 5,
+                "max_line_width": 46,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "ECFB-B535-6881-FF97",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "components/net_api/include/api/audio_views.hpp",
       "path": "components/net_api/include/api/audio_views.hpp",
       "language": "cpp",
@@ -32817,7 +32905,7 @@
       "language": "cpp",
       "lines": [
         2,
-        73
+        74
       ],
       "sha256": "d81a1f374463b4eb4a86942db83ee9718ca53d8c779f0ea79bbcca7526c41861",
       "metrics": {
@@ -32840,8 +32928,8 @@
           "path": "components/net_api/include/api/endpoint_answers.hpp",
           "language": "cpp",
           "lines": [
-            30,
-            35
+            31,
+            36
           ],
           "sha256": "74787c4736c9a8cd1b5f82ffcc4e34ce27cea339161e6b8f5d788117ad3e22c2",
           "metrics": {
@@ -33397,8 +33485,8 @@
       "path": "components/net_api/include/api/tuner_command_endpoints.hpp",
       "language": "cpp",
       "lines": [
-        1,
-        68
+        2,
+        75
       ],
       "sha256": "2d9ceaed305224fb8327bb860cce3e580e349a3d6c2237e190b860092206231e",
       "metrics": {
@@ -33421,8 +33509,8 @@
           "path": "components/net_api/include/api/tuner_command_endpoints.hpp",
           "language": "cpp",
           "lines": [
-            12,
-            28
+            14,
+            31
           ],
           "sha256": "ab5810a2ac92479893a3a8c9f805acdac7b07d979dee09778686760f60e8ff5e",
           "metrics": {
@@ -33446,8 +33534,8 @@
               "path": "components/net_api/include/api/tuner_command_endpoints.hpp",
               "language": "cpp",
               "lines": [
-                15,
-                19
+                18,
+                22
               ],
               "sha256": "5cf978bf573730651e9115fd622897719eb36977d33f810b065273f47c3f0ae0",
               "metrics": {
@@ -33483,8 +33571,8 @@
           "path": "components/net_api/include/api/tuner_command_endpoints.hpp",
           "language": "cpp",
           "lines": [
-            31,
-            47
+            35,
+            52
           ],
           "sha256": "e0574edc1d3c947df4a6229d17a437ca0bff32a38fa087597f4cc0b8bc936468",
           "metrics": {
@@ -33508,8 +33596,8 @@
               "path": "components/net_api/include/api/tuner_command_endpoints.hpp",
               "language": "cpp",
               "lines": [
-                34,
-                38
+                39,
+                43
               ],
               "sha256": "7f5fc41cb7623f17747649f1dbb039945526a69f45a96e9f4bd2df0054bbbcf5",
               "metrics": {
@@ -33545,8 +33633,8 @@
           "path": "components/net_api/include/api/tuner_command_endpoints.hpp",
           "language": "cpp",
           "lines": [
-            50,
-            66
+            56,
+            73
           ],
           "sha256": "75e62bd75d82bc5019b10adbf507bcfc6f8826f052e8412c5436f310bf243708",
           "metrics": {
@@ -33570,8 +33658,8 @@
               "path": "components/net_api/include/api/tuner_command_endpoints.hpp",
               "language": "cpp",
               "lines": [
-                53,
-                57
+                60,
+                64
               ],
               "sha256": "ffdbb867aa29d5dc00711aea6463fa3aa20fb6a772fb56aa1bd0123d51580298",
               "metrics": {
@@ -33661,8 +33749,8 @@
       "path": "components/net_api/include/api/tuner_query_endpoints.hpp",
       "language": "cpp",
       "lines": [
-        1,
-        49
+        2,
+        54
       ],
       "sha256": "702fae0eb6e21fd90ffb0866385f50d4c289eb21b7078568ce3d9ba4a759cbda",
       "metrics": {
@@ -33685,8 +33773,8 @@
           "path": "components/net_api/include/api/tuner_query_endpoints.hpp",
           "language": "cpp",
           "lines": [
-            12,
-            28
+            14,
+            31
           ],
           "sha256": "7fab3c146541f4fa4d1fc6db9c1d6f1fc3f46ab70a419e6eb18dceebf2b7a7a5",
           "metrics": {
@@ -33710,8 +33798,8 @@
               "path": "components/net_api/include/api/tuner_query_endpoints.hpp",
               "language": "cpp",
               "lines": [
-                15,
-                19
+                18,
+                22
               ],
               "sha256": "a631d7526f8764a493b4622107b10bf753e2078f24fdf6906526b2e42240f29e",
               "metrics": {
@@ -33747,8 +33835,8 @@
           "path": "components/net_api/include/api/tuner_query_endpoints.hpp",
           "language": "cpp",
           "lines": [
-            31,
-            47
+            35,
+            52
           ],
           "sha256": "61d117558eb7c5d610af1e8d47d3e197aaf3b00a2f0bdb8df49f813324094f04",
           "metrics": {
@@ -33772,8 +33860,8 @@
               "path": "components/net_api/include/api/tuner_query_endpoints.hpp",
               "language": "cpp",
               "lines": [
-                34,
-                38
+                39,
+                43
               ],
               "sha256": "5a56840e09673ca3ab8c3c7291deb21950f70355b10edb7e0968aa7c1e877002",
               "metrics": {
@@ -34114,6 +34202,158 @@
           "certified": true,
           "stamp": "8372-2DA5-13FA-8BAA",
           "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/net_api/src/audio_endpoint.cpp",
+      "path": "components/net_api/src/audio_endpoint.cpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        68
+      ],
+      "sha256": "629fd4bcafb2440e7e9cdab20ab1179570a1b6938460b2e017db80921f580380",
+      "metrics": {
+        "length_lines": 64,
+        "max_line_width": 73,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "7C15-D89E-B2E9-C7C4",
+      "children": [
+        {
+          "kind": "class",
+          "name": "api::AudioProfileEndpoint",
+          "path": "components/net_api/src/audio_endpoint.cpp",
+          "language": "cpp",
+          "lines": [
+            27,
+            66
+          ],
+          "sha256": "a49b113be83f894b9e3bd44ad6d078006d999c15afa63462943a7795d2e99548",
+          "metrics": {
+            "length_lines": 38
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "E212-E5FB-B54C-FA63",
+          "children": [
+            {
+              "kind": "function",
+              "name": "api::AudioProfileEndpoint::handle",
+              "path": "components/net_api/src/audio_endpoint.cpp",
+              "language": "cpp",
+              "lines": [
+                27,
+                34
+              ],
+              "sha256": "0ae392eac02a6aae81aeb19b35e6e23425c3d989cf4b6764cb7329d644d0df71",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 1,
+                "length_lines": 8,
+                "max_line_width": 50,
+                "generic_name": true,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 2,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "657D-BDAB-7592-302A",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "api::AudioProfileEndpoint::read",
+              "path": "components/net_api/src/audio_endpoint.cpp",
+              "language": "cpp",
+              "lines": [
+                37,
+                48
+              ],
+              "sha256": "fdbde849856190a6850995c0f6b4a1955e3c286427b31ee590c784d0f44f5d60",
+              "metrics": {
+                "cyclomatic_complexity": 3,
+                "parameter_count": 1,
+                "length_lines": 12,
+                "max_line_width": 71,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 3,
+                "boolean_parameters": 0,
+                "activated_objects": 5,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "9A14-6ED6-72BC-3597",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "api::AudioProfileEndpoint::write",
+              "path": "components/net_api/src/audio_endpoint.cpp",
+              "language": "cpp",
+              "lines": [
+                51,
+                66
+              ],
+              "sha256": "01a5c4af42fec394f4bb5a66b9a8b16ee877c53f6e31c2f652829ec80c2a5fb3",
+              "metrics": {
+                "cyclomatic_complexity": 4,
+                "parameter_count": 1,
+                "length_lines": 16,
+                "max_line_width": 73,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 4,
+                "boolean_parameters": 0,
+                "activated_objects": 6,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "71E2-10B6-2CC7-02A2",
+              "children": []
+            }
+          ]
         }
       ]
     },
@@ -34753,7 +34993,7 @@
       "language": "cpp",
       "lines": [
         2,
-        103
+        104
       ],
       "sha256": "5c0d2d93df73e1b2b396a301f7a5f0f7bf275f3973d036d1c9ded746f9384e38",
       "metrics": {
@@ -34872,8 +35112,8 @@
           "path": "components/net_api/src/endpoint_answers.cpp",
           "language": "cpp",
           "lines": [
-            66,
-            74
+            67,
+            75
           ],
           "sha256": "3a026987261fd19a6dba16a585a564716196c10d4f0639220c389fefab7819d9",
           "metrics": {
@@ -34907,8 +35147,8 @@
           "path": "components/net_api/src/endpoint_answers.cpp",
           "language": "cpp",
           "lines": [
-            77,
-            81
+            78,
+            82
           ],
           "sha256": "608c4004ee6fa27fcd89837db2e360c0c9bced6ae1312364df81304c23728153",
           "metrics": {
@@ -34942,8 +35182,8 @@
           "path": "components/net_api/src/endpoint_answers.cpp",
           "language": "cpp",
           "lines": [
-            84,
-            89
+            85,
+            90
           ],
           "sha256": "3c804d213617751405b878bee9ee6ee4125348b9d02152f83c11a0c332f7179b",
           "metrics": {
@@ -34977,8 +35217,8 @@
           "path": "components/net_api/src/endpoint_answers.cpp",
           "language": "cpp",
           "lines": [
-            92,
-            95
+            93,
+            96
           ],
           "sha256": "68c2be947e10c6f1c802f4cceaec0bea01d251664dd6f74bf590473a44a97b18",
           "metrics": {
@@ -35012,8 +35252,8 @@
           "path": "components/net_api/src/endpoint_answers.cpp",
           "language": "cpp",
           "lines": [
-            98,
-            101
+            99,
+            102
           ],
           "sha256": "99732d53e4dfba790b95597f30d3dea1961d3e16838451f0d37d05bdc1e3d7a5",
           "metrics": {
@@ -38427,8 +38667,8 @@
       "path": "components/net_api/src/tuner_command_endpoints.cpp",
       "language": "cpp",
       "lines": [
-        1,
-        72
+        2,
+        76
       ],
       "sha256": "b427e83ff359ea4d32ed7bbc7ebaa51d58710c1d9d6ea441e2b77cd426d54541",
       "metrics": {
@@ -38451,8 +38691,8 @@
           "path": "components/net_api/src/tuner_command_endpoints.cpp",
           "language": "cpp",
           "lines": [
-            21,
-            36
+            23,
+            38
           ],
           "sha256": "ab8c218b02bf58ece7f58fb9fc36f7bfc0c69a88a34da0925ae3fa2ac077671d",
           "metrics": {
@@ -38470,8 +38710,8 @@
               "path": "components/net_api/src/tuner_command_endpoints.cpp",
               "language": "cpp",
               "lines": [
-                21,
-                36
+                23,
+                38
               ],
               "sha256": "2900ddafa6e54565b23f185330a2c6838f48b65feb845dc60e887a71cda4bcfd",
               "metrics": {
@@ -38507,8 +38747,8 @@
           "path": "components/net_api/src/tuner_command_endpoints.cpp",
           "language": "cpp",
           "lines": [
-            38,
-            53
+            41,
+            56
           ],
           "sha256": "d4bdb06110200ffb5058bf702d3c60952a82a4716a22f3881b369af881ce274d",
           "metrics": {
@@ -38526,8 +38766,8 @@
               "path": "components/net_api/src/tuner_command_endpoints.cpp",
               "language": "cpp",
               "lines": [
-                38,
-                53
+                41,
+                56
               ],
               "sha256": "94d3a674c12daa4245e43be1d11dee1f3931286f529ae3db5ee5b61e515b20ef",
               "metrics": {
@@ -38563,8 +38803,8 @@
           "path": "components/net_api/src/tuner_command_endpoints.cpp",
           "language": "cpp",
           "lines": [
-            55,
-            70
+            59,
+            74
           ],
           "sha256": "3dc0f3203ee6575e5858510cd22facd6b4b6ba117f26ba7f1a4b205ab5424266",
           "metrics": {
@@ -38582,8 +38822,8 @@
               "path": "components/net_api/src/tuner_command_endpoints.cpp",
               "language": "cpp",
               "lines": [
-                55,
-                70
+                59,
+                74
               ],
               "sha256": "720fd5747a3a32f34f5ea0f45fe31811a0c1e8938475811a18b848e5c5fa316b",
               "metrics": {
@@ -38752,8 +38992,8 @@
       "path": "components/net_api/src/tuner_query_endpoints.cpp",
       "language": "cpp",
       "lines": [
-        1,
-        45
+        2,
+        48
       ],
       "sha256": "1f5af1646ebe60d9dc690096485a5fef87b2d7c74a10cac2bfb2eb2fb0a40bea",
       "metrics": {
@@ -38776,8 +39016,8 @@
           "path": "components/net_api/src/tuner_query_endpoints.cpp",
           "language": "cpp",
           "lines": [
-            19,
-            30
+            21,
+            32
           ],
           "sha256": "7750912ea44b04486a58b54c240b887e32ad593f4cecf1f59339560f3bba3a02",
           "metrics": {
@@ -38795,8 +39035,8 @@
               "path": "components/net_api/src/tuner_query_endpoints.cpp",
               "language": "cpp",
               "lines": [
-                19,
-                30
+                21,
+                32
               ],
               "sha256": "07e43e8ba42226abaca066bcf30b266ba6bd3ed3ac86e79ab50dbf2e9e9556fe",
               "metrics": {
@@ -38832,8 +39072,8 @@
           "path": "components/net_api/src/tuner_query_endpoints.cpp",
           "language": "cpp",
           "lines": [
-            32,
-            43
+            35,
+            46
           ],
           "sha256": "18a449a42c2c5351c1264b1ae944ac92dd26ee0b392e1765e6d9fb83a2ffd191",
           "metrics": {
@@ -38851,8 +39091,8 @@
               "path": "components/net_api/src/tuner_query_endpoints.cpp",
               "language": "cpp",
               "lines": [
-                32,
-                43
+                35,
+                46
               ],
               "sha256": "f9275d1c5f31665dce92c0cd5d7fa242da4dff9b68770835d20a8162310f308c",
               "metrics": {
@@ -85565,6 +85805,374 @@
     },
     {
       "kind": "module",
+      "name": "host_tests/net_api/audio_endpoint_tests.cpp",
+      "path": "host_tests/net_api/audio_endpoint_tests.cpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        137
+      ],
+      "sha256": "00aa794c62520f69955cce64b75d94394e2845362ea53f922145f9780fd9f97a",
+      "metrics": {
+        "length_lines": 126,
+        "max_line_width": 74,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "134C-EF3C-0A70-45BF",
+      "children": [
+        {
+          "kind": "class",
+          "name": "AudioProfileEndpointTest",
+          "path": "host_tests/net_api/audio_endpoint_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            23,
+            49
+          ],
+          "sha256": "a2bcb363cfecc6f31320b405fafb819b0fe177688fcbdd44bd8669f5da5e48e8",
+          "metrics": {
+            "field_count": 3,
+            "method_count": 3,
+            "length_lines": 24,
+            "has_docstring": true,
+            "is_public": false,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 3
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "E0B0-A573-3CD7-4CD8",
+          "children": [
+            {
+              "kind": "function",
+              "name": "AudioProfileEndpointTest::goodBody",
+              "path": "host_tests/net_api/audio_endpoint_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                31,
+                34
+              ],
+              "sha256": "7ebdb15325619ddbc5b993cfd1329c4c2d453c95bacf53d7aea140a0345bb6e5",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 4,
+                "max_line_width": 70,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "B58F-22D7-3152-C594",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "AudioProfileEndpointTest::put",
+              "path": "host_tests/net_api/audio_endpoint_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                38,
+                41
+              ],
+              "sha256": "f3d247da9923a09020142f2994eb879de870cd52931a021843d239a16ef7a4c1",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 4,
+                "max_line_width": 65,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "2C35-AC17-0AF2-95AB",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "AudioProfileEndpointTest::get",
+              "path": "host_tests/net_api/audio_endpoint_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                45,
+                48
+              ],
+              "sha256": "fccb21e482a903be685027af6dc216add1bf00519eea01c631111cdbe0afeb01",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 4,
+                "max_line_width": 59,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "9A3B-F812-364D-D9CC",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "function",
+          "name": "TEST_F(AudioProfileEndpointTest,GetAnswersTheProfile)",
+          "path": "host_tests/net_api/audio_endpoint_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            53,
+            64
+          ],
+          "sha256": "99d7868ff9ad1b6bc34bf731dea6f26275df62f009cb865b3898b96cb39fd89c",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 12,
+            "max_line_width": 58,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "0B4C-DA68-C7F2-C58C",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST_F(AudioProfileEndpointTest,PutAppliesTheProfile)",
+          "path": "host_tests/net_api/audio_endpoint_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            68,
+            82
+          ],
+          "sha256": "4212ce3a42f877fca03f5d4e85f35e93ee9134cccb41111ff67a4f8c08b91564",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 15,
+            "max_line_width": 64,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "33E3-252D-7101-4B04",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST_F(AudioProfileEndpointTest,BadBodiesAreRefused)",
+          "path": "host_tests/net_api/audio_endpoint_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            86,
+            101
+          ],
+          "sha256": "fa54b4c355b6b2a390579701e6e39c61e802df15eb56d095826877332f7585ad",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 16,
+            "max_line_width": 64,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "FB1A-AB4D-C88B-949F",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST_F(AudioProfileEndpointTest,EveryPortFailureIsAnswered)",
+          "path": "host_tests/net_api/audio_endpoint_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            105,
+            114
+          ],
+          "sha256": "58a6a2f2a9d1f867920d8c1f5e3f831f5cff8decd419d555561cbba589756700",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 2,
+            "length_lines": 10,
+            "max_line_width": 72,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "F37B-CA14-5BC3-BC47",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST_F(AudioProfileEndpointTest,PostIsNotServed)",
+          "path": "host_tests/net_api/audio_endpoint_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            118,
+            123
+          ],
+          "sha256": "238763a19380e271da542ad8c977594ef6fc72c294ca74b4edaf3837fa0dd254",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 6,
+            "max_line_width": 58,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "99F8-5D5B-C28C-19D4",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST_F(AudioProfileEndpointTest,DeniedCommandDoesNotReachThePort)",
+          "path": "host_tests/net_api/audio_endpoint_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            127,
+            135
+          ],
+          "sha256": "177c10de3ea78bb5285895fabe102d1826b3da02dd01363b709eec59123ac0f1",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 9,
+            "max_line_width": 66,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "6A01-D63C-C905-742C",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "host_tests/net_api/audio_parse_tests.cpp",
       "path": "host_tests/net_api/audio_parse_tests.cpp",
       "language": "cpp",
@@ -86739,8 +87347,8 @@
       "path": "host_tests/net_api/endpoint_test_support.hpp",
       "language": "cpp",
       "lines": [
-        1,
-        75
+        2,
+        82
       ],
       "sha256": "af0d886c05be2fb8da67ad0b05c1382429a22cb1cdcb83d82a3f12b5e5bac7f7",
       "metrics": {
@@ -86763,8 +87371,8 @@
           "path": "host_tests/net_api/endpoint_test_support.hpp",
           "language": "cpp",
           "lines": [
-            18,
-            32
+            20,
+            35
           ],
           "sha256": "b69de8f13098f555853ef46b86185a603c2145ba08bd10fab21c6fc1307bb274",
           "metrics": {
@@ -86788,8 +87396,8 @@
               "path": "host_tests/net_api/endpoint_test_support.hpp",
               "language": "cpp",
               "lines": [
-                26,
-                31
+                29,
+                34
               ],
               "sha256": "d3ea76f7701a5701d2e6bdf9a33781b8953462010578edb98c4f5379ccf1b6a3",
               "metrics": {
@@ -86825,8 +87433,8 @@
           "path": "host_tests/net_api/endpoint_test_support.hpp",
           "language": "cpp",
           "lines": [
-            42,
-            46
+            46,
+            50
           ],
           "sha256": "4dfda94a1a2b20ac138621624a73cc13895bdcfab80a7b81503d83b0e7ba72b5",
           "metrics": {
@@ -86860,8 +87468,8 @@
           "path": "host_tests/net_api/endpoint_test_support.hpp",
           "language": "cpp",
           "lines": [
-            49,
-            56
+            54,
+            61
           ],
           "sha256": "a27c0851312afdc69fd65b1c36adbcd8d88ad72113e5e34975a369d15f3e60fb",
           "metrics": {
@@ -86895,8 +87503,8 @@
           "path": "host_tests/net_api/endpoint_test_support.hpp",
           "language": "cpp",
           "lines": [
-            59,
-            66
+            65,
+            72
           ],
           "sha256": "d89d9588b4051ae73adb45e193348180d6d65348d8db6860727562ef71381658",
           "metrics": {
@@ -86930,8 +87538,8 @@
           "path": "host_tests/net_api/endpoint_test_support.hpp",
           "language": "cpp",
           "lines": [
-            69,
-            73
+            76,
+            80
           ],
           "sha256": "22bbf7f14f04d84aee5f36ff2158885dcad1e7c3ba2280640d2b848b7b550d6b",
           "metrics": {
@@ -90232,8 +90840,8 @@
       "path": "host_tests/net_api/tuner_command_endpoint_tests.cpp",
       "language": "cpp",
       "lines": [
-        1,
-        151
+        2,
+        163
       ],
       "sha256": "27e4dd0adf71b8a4768c1634a4827248301131de25005c4f860ba00dfa34a667",
       "metrics": {
@@ -90256,8 +90864,8 @@
           "path": "host_tests/net_api/tuner_command_endpoint_tests.cpp",
           "language": "cpp",
           "lines": [
-            25,
-            28
+            27,
+            30
           ],
           "sha256": "245e25fb09880710b077e5e1cc13658c20cdc7037cd5417f95e823b940688670",
           "metrics": {
@@ -90282,8 +90890,8 @@
           "path": "host_tests/net_api/tuner_command_endpoint_tests.cpp",
           "language": "cpp",
           "lines": [
-            31,
-            58
+            34,
+            63
           ],
           "sha256": "ed2931e10eec257ad04b7bfa4c896d2bea58a88d1baf64a013284d74fa769533",
           "metrics": {
@@ -90307,8 +90915,8 @@
               "path": "host_tests/net_api/tuner_command_endpoint_tests.cpp",
               "language": "cpp",
               "lines": [
-                40,
-                44
+                44,
+                48
               ],
               "sha256": "7100ce823cfdff7f5a2fcbd5a41922de5b22c15120c4e818aaceecc2ad9cec50",
               "metrics": {
@@ -90342,8 +90950,8 @@
               "path": "host_tests/net_api/tuner_command_endpoint_tests.cpp",
               "language": "cpp",
               "lines": [
-                47,
-                57
+                52,
+                62
               ],
               "sha256": "1088a2f2198f58862e9e06fcd691f7e333d10e332880af4fc27b5682e45cdb3b",
               "metrics": {
@@ -90379,8 +90987,8 @@
           "path": "host_tests/net_api/tuner_command_endpoint_tests.cpp",
           "language": "cpp",
           "lines": [
-            61,
-            74
+            67,
+            80
           ],
           "sha256": "d3e6239cfb9acd598a5933bc83c1d3c0656b6214f0aafd84d5e9632452dbe461",
           "metrics": {
@@ -90414,8 +91022,8 @@
           "path": "host_tests/net_api/tuner_command_endpoint_tests.cpp",
           "language": "cpp",
           "lines": [
-            77,
-            88
+            84,
+            95
           ],
           "sha256": "e0ad674ee7313973b67c5dd279aa8f196231b5f0041059e342308e89a2e226fe",
           "metrics": {
@@ -90449,8 +91057,8 @@
           "path": "host_tests/net_api/tuner_command_endpoint_tests.cpp",
           "language": "cpp",
           "lines": [
-            91,
-            102
+            99,
+            110
           ],
           "sha256": "5b550ee8c9b226748c53dfa71abf4609167668b003886d2eb102234b3d355b47",
           "metrics": {
@@ -90484,8 +91092,8 @@
           "path": "host_tests/net_api/tuner_command_endpoint_tests.cpp",
           "language": "cpp",
           "lines": [
-            105,
-            114
+            114,
+            123
           ],
           "sha256": "bd4cbe5ee0f08d8c1997d4bd8d577d9156ddf863a1441107f7e7103d43037456",
           "metrics": {
@@ -90519,8 +91127,8 @@
           "path": "host_tests/net_api/tuner_command_endpoint_tests.cpp",
           "language": "cpp",
           "lines": [
-            117,
-            127
+            127,
+            137
           ],
           "sha256": "acc4c9cc2782d0dd2d13452d9e7caea032d9281e2ab84a1fef1c2780a9a2a2b6",
           "metrics": {
@@ -90554,8 +91162,8 @@
           "path": "host_tests/net_api/tuner_command_endpoint_tests.cpp",
           "language": "cpp",
           "lines": [
-            130,
-            137
+            141,
+            148
           ],
           "sha256": "5481c96a28c2bf9e7b782fc47f8bc9b41b01a9d492d90485e392cfde7e6bd7bb",
           "metrics": {
@@ -90589,8 +91197,8 @@
           "path": "host_tests/net_api/tuner_command_endpoint_tests.cpp",
           "language": "cpp",
           "lines": [
-            140,
-            149
+            152,
+            161
           ],
           "sha256": "43f78ece306ce2019dd12ca652a4c07b2c983727f353d608036d49b761046b54",
           "metrics": {
@@ -90862,8 +91470,8 @@
       "path": "host_tests/net_api/tuner_query_endpoint_tests.cpp",
       "language": "cpp",
       "lines": [
-        1,
-        90
+        2,
+        97
       ],
       "sha256": "bbe6c7a4e2f44782e0df19bf6be285b28dbb678056a659f08c4fe6a924d1f43d",
       "metrics": {
@@ -90886,8 +91494,8 @@
           "path": "host_tests/net_api/tuner_query_endpoint_tests.cpp",
           "language": "cpp",
           "lines": [
-            18,
-            24
+            20,
+            26
           ],
           "sha256": "d3f6bb5d87238764f7dbc9cf1045909637891040dde1da5c6f2e72c03c8c83a4",
           "metrics": {
@@ -90912,8 +91520,8 @@
           "path": "host_tests/net_api/tuner_query_endpoint_tests.cpp",
           "language": "cpp",
           "lines": [
-            27,
-            39
+            30,
+            42
           ],
           "sha256": "2614ca6ec09e4daf73b899169a2eb1af8a9fa5ba90204d129032c6dff890dbd9",
           "metrics": {
@@ -90947,8 +91555,8 @@
           "path": "host_tests/net_api/tuner_query_endpoint_tests.cpp",
           "language": "cpp",
           "lines": [
-            42,
-            54
+            46,
+            58
           ],
           "sha256": "256bdd269986f7f4cb5c285ce5411bd4c3d498c3746e90198268b80165f9388a",
           "metrics": {
@@ -90982,8 +91590,8 @@
           "path": "host_tests/net_api/tuner_query_endpoint_tests.cpp",
           "language": "cpp",
           "lines": [
-            57,
-            68
+            62,
+            73
           ],
           "sha256": "95ccb6e75676581035194eebc51b2e7f54ea16d4805b83353460d64255345544",
           "metrics": {
@@ -91017,8 +91625,8 @@
           "path": "host_tests/net_api/tuner_query_endpoint_tests.cpp",
           "language": "cpp",
           "lines": [
-            71,
-            78
+            77,
+            84
           ],
           "sha256": "52cc6820e77cac7b3166d04639899efcbbd08da3cdf5bd7141cd3c3ac4d0391c",
           "metrics": {
@@ -91052,8 +91660,8 @@
           "path": "host_tests/net_api/tuner_query_endpoint_tests.cpp",
           "language": "cpp",
           "lines": [
-            81,
-            88
+            88,
+            95
           ],
           "sha256": "51340fce413d7fd30fc8b80202576c5a430bba3b07ae2ab015a4e74ee19345d6",
           "metrics": {
@@ -93852,5 +94460,5 @@
       ]
     }
   ],
-  "certificate_id": "E837-86C1-64A5-D929"
+  "certificate_id": "1681-9001-311B-0528"
 }
