@@ -16,7 +16,7 @@
 namespace radio {
 
 /// One service of the ensemble.
-// uses-cert: stamp GOLD EC65-2F36-0562-F22E
+// uses-cert: stamp GOLD 7F3B-8310-5614-BE99
 struct DabService {
     /// DAB service identifier.
     std::uint32_t serviceId;

@@ -1,8 +1,10 @@
-// uses-cert: stamp-file GOLD 3BC7-B7FF-8897-EDF4
+// uses-cert: stamp-file GOLD E6B0-11A9-52FE-0466
 /// @file
 /// Reading of the DAB service list.
 
 #include "radio/dab_service_list.hpp"
+
+#include <algorithm>
 
 #include "reply_bytes.hpp"
 
@@ -49,7 +51,21 @@ RadioResult<Payload> nextRecord(Payload rest) noexcept
     return rest.first(length);
 }
 
-// uses-cert: stamp GOLD 44E0-0921-586E-841E
+/// Fills label with the record's text without its trailing padding.
+// uses-cert: stamp GOLD 639B-CC64-F427-1424
+void copyLabel(Payload record,
+               std::array<char, kDabLabelBytes + 1>& label) noexcept
+{
+    const Payload text = record.subspan(kServiceLabelAt, kDabLabelBytes);
+    std::size_t length = text.size();
+    while (length > 0 &&
+           (text[length - 1] == ' ' || text[length - 1] == '\0')) {
+        --length;
+    }
+    std::ranges::copy(text.first(length), label.begin());
+}
+
+// uses-cert: stamp GOLD 550B-6F8C-AEF7-1558
 DabService serviceOf(Payload record) noexcept
 {
     DabService service{readLe32(record, 0), record[kServiceTypeAt],
@@ -58,6 +74,7 @@ DabService serviceOf(Payload record) noexcept
         service.componentIds[index] =
             readLe16(record, kServiceFixedBytes + index * kComponentBytes);
     }
+    copyLabel(record, service.label);
     return service;
 }
 
@@ -82,6 +99,12 @@ RadioResult<ServiceList> readServices(Payload rest,
 }
 
 }  // namespace
+
+// uses-cert: stamp GOLD EF78-6DC3-6A35-606A
+std::string_view DabService::name() const noexcept
+{
+    return label.data();
+}
 
 // uses-cert: stamp GOLD C149-26D0-3D1E-06BD
 std::span<const DabService> ServiceList::services() const noexcept

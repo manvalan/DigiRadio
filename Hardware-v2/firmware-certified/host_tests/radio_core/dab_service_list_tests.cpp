@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F9FD-C1D0-6F80-02EE
+// uses-cert: stamp-file GOLD 28EF-F493-BAA4-9D27
 /// @file
 /// Host tests of the reading of GET_DIGITAL_SERVICE_LIST.
 
@@ -87,6 +87,15 @@ TEST(DabServiceList, refusesMoreServicesThanTheLimit)
     std::vector<std::uint8_t> payload(radio_test::kTooManyServicesBytes);
     std::ranges::copy(radio_test::kTooManyServicesHeader, payload.begin());
     expectBadReply(payload);
+}
+
+// uses-cert: stamp GOLD 3C9C-3C2C-9619-EC11
+TEST(DabServiceList, trimsTheLabels)
+{
+    const auto list = radio::parseServiceList(radio_test::kTwoServices);
+    ASSERT_TRUE(list.has_value());
+    EXPECT_EQ(list->services().front().name(), radio_test::kFirstLabel);
+    EXPECT_EQ(list->services().back().name(), radio_test::kSecondLabel);
 }
 
 }  // namespace
