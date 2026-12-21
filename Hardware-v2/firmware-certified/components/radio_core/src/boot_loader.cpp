@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7A83-4495-A8AB-CD6E
+// uses-cert: stamp-file GOLD 79D6-C711-669A-7746
 /// @file
 /// Boot of the Si4684.
 
@@ -9,7 +9,7 @@
 
 namespace radio {
 
-// uses-cert: stamp GOLD AAD7-1BE1-D249-DFF3
+// uses-cert: stamp GOLD 0647-1E5E-D22E-EA9C
 BootLoader::BootLoader(const BootPorts& ports,
                        const BootImages& images,
                        const PowerUpParams& params) noexcept
@@ -17,7 +17,7 @@ BootLoader::BootLoader(const BootPorts& ports,
 {
 }
 
-// uses-cert: stamp GOLD F348-F193-5909-790A
+// uses-cert: stamp GOLD A48F-01D7-D9D4-4C97
 RadioStatus BootLoader::boot(Band band)
 {
     if (state_.isBooted(band)) {
@@ -33,19 +33,19 @@ RadioStatus BootLoader::boot(Band band)
     return outcome;
 }
 
-// uses-cert: stamp GOLD 4C07-FB67-B68E-DAFA
-const BootState& BootLoader::state() const noexcept
+// uses-cert: stamp GOLD C1F7-CC9A-2D2F-552C
+BootState BootLoader::state() const noexcept
 {
     return state_;
 }
 
-// uses-cert: stamp GOLD 4B7B-2B8F-898B-7911
+// uses-cert: stamp GOLD BAD7-5F43-53D5-1A27
 const BootReport& BootLoader::report() const noexcept
 {
     return report_;
 }
 
-// uses-cert: stamp GOLD 83DC-C049-B860-6A9D
+// uses-cert: stamp GOLD 7537-D6AC-9B99-92D3
 RadioStatus BootLoader::checkImages(Band band)
 {
     return ImageVerifier::verify(images_.patch, scratch_).and_then([&] {
@@ -53,7 +53,7 @@ RadioStatus BootLoader::checkImages(Band band)
     });
 }
 
-// uses-cert: stamp GOLD 4BB1-1941-A769-495C
+// uses-cert: stamp GOLD 58CF-EB9A-42C7-6C62
 void BootLoader::refuse(RadioError error) noexcept
 {
     if (state_.phase() != BootPhase::Booted) {
@@ -61,7 +61,7 @@ void BootLoader::refuse(RadioError error) noexcept
     }
 }
 
-// uses-cert: stamp GOLD CB77-B6AE-BEEC-227F
+// uses-cert: stamp GOLD 2B2D-4285-3319-82B4
 void BootLoader::conclude(Band band, const RadioStatus& outcome)
 {
     if (outcome) {
@@ -74,7 +74,7 @@ void BootLoader::conclude(Band band, const RadioStatus& outcome)
     state_ = BootState::failed(outcome.error());
 }
 
-// uses-cert: stamp GOLD DCD7-5BAA-DA88-0D2E
+// uses-cert: stamp GOLD 9B48-6F1E-4694-2015
 RadioStatus BootLoader::run(Band band)
 {
     state_ = BootState::booting();
@@ -91,7 +91,7 @@ RadioStatus BootLoader::run(Band band)
     return outcome;
 }
 
-// uses-cert: stamp GOLD F4C7-EB76-1D49-8C8C
+// uses-cert: stamp GOLD 044F-03EF-75E5-E767
 RadioStatus BootLoader::identify(BootSequence& steps)
 {
     const auto info = steps.identify();
@@ -102,7 +102,7 @@ RadioStatus BootLoader::identify(BootSequence& steps)
     return {};
 }
 
-// uses-cert: stamp GOLD CD32-2BB3-7A67-8D07
+// uses-cert: stamp GOLD 5BFD-E68C-917E-AE07
 RadioStatus BootLoader::loadFirmware(BootSequence& steps, Band band)
 {
     return steps.load(images_.patch, scratch_).and_then([&] {

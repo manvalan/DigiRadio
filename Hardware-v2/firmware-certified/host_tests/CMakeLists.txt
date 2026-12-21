@@ -572,7 +572,8 @@ add_library(radio_core
   ../components/radio_core/src/image_streamer.cpp
   ../components/radio_core/src/boot_parts.cpp
   ../components/radio_core/src/boot_loader.cpp
-  ../components/radio_core/src/boot_sequence.cpp)
+  ../components/radio_core/src/boot_sequence.cpp
+  ../components/radio_core/src/boot_status.cpp)
 target_include_directories(radio_core PUBLIC ../components/radio_core/include)
 target_link_libraries(radio_core PUBLIC platform_core)
 
@@ -720,3 +721,8 @@ add_test(NAME boot_failure_tests COMMAND boot_failure_tests)
 add_executable(stc_ack_tests radio_core/stc_ack_tests.cpp)
 target_link_libraries(stc_ack_tests PRIVATE radio_core GTest::gtest_main)
 add_test(NAME stc_ack_tests COMMAND stc_ack_tests)
+
+add_executable(boot_status_tests radio_core/boot_status_tests.cpp)
+target_include_directories(boot_status_tests PRIVATE radio_core)
+target_link_libraries(boot_status_tests PRIVATE radio_core GTest::gtest_main)
+add_test(NAME boot_status_tests COMMAND boot_status_tests)

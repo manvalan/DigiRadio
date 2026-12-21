@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4E67-0431-96F3-7334
+// uses-cert: stamp-file GOLD E241-189E-5872-8D55
 /// @file
 /// Boot of the Si4684: reset, patch and application image.
 #pragma once
@@ -10,6 +10,7 @@
 #include "radio/boot_constants.hpp"
 #include "radio/boot_parts.hpp"
 #include "radio/boot_state.hpp"
+#include "radio/boot_status.hpp"
 #include "radio/radio_error.hpp"
 #include "radio/si_command.hpp"
 
@@ -19,8 +20,8 @@ class BootSequence;
 
 /// Brings the chip to the running application of one band. Any failure
 /// after the chip was touched leaves it held in reset.
-// uses-cert: stamp GOLD 8FF7-A56E-88D5-7E52
-class BootLoader {
+// uses-cert: stamp GOLD 3A13-9A36-9000-1579
+class BootLoader : public IBootStatus {
 public:
     /// The collaborators must outlive the loader.
     BootLoader(const BootPorts& ports,
@@ -36,7 +37,7 @@ public:
     [[nodiscard]] RadioStatus boot(Band band);
 
     /// Where the boot stands.
-    [[nodiscard]] const BootState& state() const noexcept;
+    [[nodiscard]] BootState state() const noexcept override;
 
     /// Measures of the last successful boot.
     [[nodiscard]] const BootReport& report() const noexcept;
