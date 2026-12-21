@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4E3A-61DF-7D0C-73F3
+// uses-cert: stamp-file GOLD 5FF9-8A4B-4A77-C433
 /// @file
 /// Host tests of one tick of the DSP task: service step, one mailbox command
 /// and the published snapshot.
@@ -9,45 +9,15 @@
 #include <vector>
 
 #include "dsp/dsp_task_tick.hpp"
-#include "dsp/safeload.hpp"
 #include "dsp_test_constants.hpp"
 #include "safeload_log.hpp"
-#include "service_bench.hpp"
+#include "task_bench.hpp"
 
 namespace {
 
 using dsp::test::kNoWait;
 using State = dsp::DspState;
-
-/// The service with its controls, mailbox, snapshot and tick.
-// uses-cert: stamp GOLD C724-CE41-A8A3-191A
-struct TaskBench : dsp::test::Bench {
-    // uses-cert: stamp GOLD 3369-FAC4-0B2C-53B9
-    TaskBench()
-    {
-        preload(dsp::test::kMasterVolLeftCell, dsp::test::kStartWord);
-        preload(dsp::test::kMasterVolRightCell, dsp::test::kStartWord);
-        preload(dsp::test::kSourceMuteLeftCell, dsp::test::kUnityCell);
-        preload(dsp::test::kSourceMuteRightCell, dsp::test::kUnityCell);
-    }
-
-    /// Puts one word in a cell of the chip.
-    // uses-cert: stamp GOLD 21C0-3401-C017-7E60
-    void preload(std::uint16_t cell, std::int32_t word)
-    {
-        const auto bytes = dsp::cellBytes(word);
-        board.bus.preload(cell, {bytes.begin(), bytes.end()});
-    }
-
-    /// Controls over the service.
-    dsp::AudioControls controls{{board.bus, board.delay, service}};
-    /// Commands of the other tasks.
-    dsp::AudioMailbox mailbox;
-    /// Published status.
-    dsp::AudioSnapshot snapshot;
-    /// The tick under test.
-    dsp::DspTaskTick task{{service, controls, mailbox, snapshot}};
-};
+using dsp::test::TaskBench;
 
 /// The answer a command already has.
 // uses-cert: stamp GOLD 1874-142D-F1CA-9891
