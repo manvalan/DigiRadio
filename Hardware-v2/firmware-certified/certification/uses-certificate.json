@@ -22,10 +22,10 @@
   "level": "gold",
   "summary": {
     "module": {
-      "gold": 477
+      "gold": 478
     },
     "class": {
-      "gold": 506
+      "gold": 507
     },
     "function": {
       "gold": 1987
@@ -35755,6 +35755,58 @@
       "certified": true,
       "stamp": "A7BB-E21F-8B67-3B4D",
       "children": []
+    },
+    {
+      "kind": "module",
+      "name": "components/services/include/svc/key_value_store.hpp",
+      "path": "components/services/include/svc/key_value_store.hpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        41
+      ],
+      "sha256": "4967086bfb55ccd62712141b8c6b6ca47a49777e124d9da99725d68e104c4af4",
+      "metrics": {
+        "length_lines": 41,
+        "max_line_width": 75,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "5803-DDDF-4AF6-C3E2",
+      "children": [
+        {
+          "kind": "class",
+          "name": "svc::IKeyValueStore",
+          "path": "components/services/include/svc/key_value_store.hpp",
+          "language": "cpp",
+          "lines": [
+            26,
+            39
+          ],
+          "sha256": "f60ed7dddf9a7fadb9e46bca478061ee3e5139e91b132ed928145c6b6bdc7224",
+          "metrics": {
+            "field_count": 0,
+            "method_count": 3,
+            "length_lines": 14,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "90D0-CA70-A77A-BB67",
+          "children": []
+        }
+      ]
     },
     {
       "kind": "module",
@@ -94767,5 +94819,5 @@
       ]
     }
   ],
-  "certificate_id": "F159-5EEF-16D8-6158"
+  "certificate_id": "6D7D-8D24-4F49-42DD"
 }
