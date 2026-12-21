@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D59A-2E91-32F9-3C7C
+// uses-cert: stamp-file GOLD B876-06F8-216A-E68C
 /// @file
 /// Loading and delayed writing of the playback state.
 
@@ -51,13 +51,13 @@ PlaybackLoad conditionOf(PlaybackLoadError error)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 5FA3-9832-7088-341C
+// uses-cert: stamp GOLD CBE9-07F0-B79E-AC3E
 PlaybackMemory::PlaybackMemory(IKeyValueStore& store)
     : store_(store), current_(PlaybackState::defaults())
 {
 }
 
-// uses-cert: stamp GOLD 1D11-D28D-61A3-D72E
+// uses-cert: stamp GOLD F3A5-8BE0-E479-99B0
 std::expected<void, PlaybackLoadError> PlaybackMemory::load()
 {
     current_ = PlaybackState::defaults();
@@ -69,7 +69,7 @@ std::expected<void, PlaybackLoadError> PlaybackMemory::load()
     return adopt(*stored);
 }
 
-// uses-cert: stamp GOLD E351-5861-0627-44BF
+// uses-cert: stamp GOLD 1CD4-A5D3-4FC5-7497
 std::expected<void, PlaybackLoadError> PlaybackMemory::adopt(
     const std::optional<std::vector<std::uint8_t>>& stored)
 {
@@ -86,7 +86,7 @@ std::expected<void, PlaybackLoadError> PlaybackMemory::adopt(
     return {};
 }
 
-// uses-cert: stamp GOLD D973-E270-882B-3289
+// uses-cert: stamp GOLD 6A4B-CEDE-606B-7693
 std::expected<void, PlaybackLoadError> PlaybackMemory::refuse(
     PlaybackLoadError error)
 {
@@ -94,17 +94,43 @@ std::expected<void, PlaybackLoadError> PlaybackMemory::refuse(
     return std::unexpected(error);
 }
 
-// uses-cert: stamp GOLD E149-B4F2-37ED-4823
-void PlaybackMemory::change(const PlaybackState& state, std::uint32_t nowMs)
+// uses-cert: stamp GOLD 1630-ACFE-2700-46B4
+std::expected<void, PlaybackError> PlaybackMemory::chooseStation(
+    const TuneTarget& target, std::uint32_t nowMs)
 {
-    if (state == current_) {
-        return;
-    }
-    current_ = state;
-    dirtySinceMs_ = nowMs;
+    return take(current_.withStation(target), nowMs);
 }
 
-// uses-cert: stamp GOLD 09F7-1B34-EA86-E27B
+// uses-cert: stamp GOLD 1EC1-C505-B217-2744
+std::expected<void, PlaybackError> PlaybackMemory::chooseVolume(
+    int volumeDb, std::uint32_t nowMs)
+{
+    return take(current_.withVolume(volumeDb), nowMs);
+}
+
+// uses-cert: stamp GOLD 6453-A003-1848-DD3C
+std::expected<void, PlaybackError> PlaybackMemory::chooseSource(
+    AudioSource source, std::uint32_t nowMs)
+{
+    return take(current_.withSource(source), nowMs);
+}
+
+// uses-cert: stamp GOLD D9A4-9B3C-37FC-6F33
+std::expected<void, PlaybackError> PlaybackMemory::take(
+    const std::expected<PlaybackState, PlaybackDecodeError>& next,
+    std::uint32_t nowMs)
+{
+    if (!next) {
+        return std::unexpected(PlaybackError::OutOfRange);
+    }
+    if (*next != current_) {
+        current_ = *next;
+        dirtySinceMs_ = nowMs;
+    }
+    return {};
+}
+
+// uses-cert: stamp GOLD 64F6-FFF2-A24B-D048
 std::expected<void, StoreError> PlaybackMemory::tick(
     std::uint32_t nowMs)
 {
@@ -124,13 +150,10 @@ std::expected<void, StoreError> PlaybackMemory::tick(
     return {};
 }
 
-// uses-cert: stamp GOLD 08CF-6D14-F2CD-20B3
-const PlaybackState& PlaybackMemory::current() const noexcept
-{
-    return current_;
-}
+// uses-cert: stamp GOLD 8881-9C47-937A-BC6D
+PlaybackState PlaybackMemory::current() const { return current_; }
 
-// uses-cert: stamp GOLD 087E-3062-4E41-5D75
-PlaybackStatus PlaybackMemory::status() const noexcept { return status_; }
+// uses-cert: stamp GOLD 90EB-D4E9-DBEC-9792
+PlaybackStatus PlaybackMemory::status() const { return status_; }
 
 }  // namespace svc

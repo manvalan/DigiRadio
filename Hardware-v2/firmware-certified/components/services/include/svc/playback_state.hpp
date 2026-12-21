@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5CAF-445C-0667-C4F5
+// uses-cert: stamp-file GOLD 9C58-AFC5-341E-9CE7
 /// @file
 /// What the radio was playing: last station, volume and source.
 #pragma once
@@ -23,14 +23,27 @@ enum class PlaybackDecodeError : std::uint8_t {
 };
 
 /// A playback state that is valid by construction.
-// uses-cert: stamp GOLD 0C04-936D-6353-2876
+// uses-cert: stamp GOLD 4807-518B-58BF-DEA7
 class PlaybackState {
 public:
-    /// Keeps the values when the volume is in range and the last station,
-    /// if any, is a target a station could have.
+    /// Keeps the values when the volume is in range, the last station, if
+    /// any, is a target a station could have, and the source is one that
+    /// is remembered.
     static std::expected<PlaybackState, PlaybackDecodeError> create(
         std::optional<TuneTarget> lastStation, int volumeDb,
         AudioSource source);
+
+    /// The same state on that station.
+    [[nodiscard]] std::expected<PlaybackState, PlaybackDecodeError>
+    withStation(const TuneTarget& target) const;
+
+    /// The same state at that volume.
+    [[nodiscard]] std::expected<PlaybackState, PlaybackDecodeError>
+    withVolume(int volumeDb) const;
+
+    /// The same state on that source.
+    [[nodiscard]] std::expected<PlaybackState, PlaybackDecodeError>
+    withSource(AudioSource source) const;
 
     /// No station, FM and the default volume.
     static PlaybackState defaults();
