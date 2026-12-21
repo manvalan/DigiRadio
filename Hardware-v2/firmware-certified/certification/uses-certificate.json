@@ -22,13 +22,13 @@
   "level": "gold",
   "summary": {
     "module": {
-      "gold": 594
+      "gold": 598
     },
     "class": {
-      "gold": 600
+      "gold": 602
     },
     "function": {
-      "gold": 2503
+      "gold": 2509
     }
   },
   "failures": {},
@@ -42604,6 +42604,102 @@
     },
     {
       "kind": "module",
+      "name": "components/services/include/svc/floor_math.hpp",
+      "path": "components/services/include/svc/floor_math.hpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        23
+      ],
+      "sha256": "daacae75141bf8db3bf0fc64c832958f0098c1cfa07da8ba87c9280063a31e51",
+      "metrics": {
+        "length_lines": 23,
+        "max_line_width": 67,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "86C1-06E1-7F9B-9D9E",
+      "children": [
+        {
+          "kind": "function",
+          "name": "svc::floorDiv",
+          "path": "components/services/include/svc/floor_math.hpp",
+          "language": "cpp",
+          "lines": [
+            10,
+            14
+          ],
+          "sha256": "10d7ff97cd08c38113467409d6b47fcedc5406fae302503f4f372a079c36285d",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 2,
+            "length_lines": 5,
+            "max_line_width": 67,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": true,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "2E46-E05A-02AF-951B",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "svc::floorMod",
+          "path": "components/services/include/svc/floor_math.hpp",
+          "language": "cpp",
+          "lines": [
+            17,
+            21
+          ],
+          "sha256": "59eaf8e575ac958532320d0f9d1daceb6bc74d318e690988d6f8051c92b14219",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 5,
+            "max_line_width": 67,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": true,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "E0F9-5C97-7FE1-2844",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "components/services/include/svc/key_value_store.hpp",
       "path": "components/services/include/svc/key_value_store.hpp",
       "language": "cpp",
@@ -42894,6 +42990,58 @@
           "level": "gold",
           "certified": true,
           "stamp": "4D4E-5EF8-B8BB-D5DB",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/services/include/svc/rome_time.hpp",
+      "path": "components/services/include/svc/rome_time.hpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        16
+      ],
+      "sha256": "1aa9940b770c82783a5c88d2c5a44817828c9e2c0de53811e70016a874780d9f",
+      "metrics": {
+        "length_lines": 16,
+        "max_line_width": 69,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "C987-E3E0-1EAF-1698",
+      "children": [
+        {
+          "kind": "class",
+          "name": "svc::RomeTime",
+          "path": "components/services/include/svc/rome_time.hpp",
+          "language": "cpp",
+          "lines": [
+            10,
+            14
+          ],
+          "sha256": "0dafa3e162662bc3062b2bfc32e255818c6f436e3a0d6174263e54f906b0ccf1",
+          "metrics": {
+            "field_count": 0,
+            "method_count": 1,
+            "length_lines": 5,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 2
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "AB44-E194-473B-BD04",
           "children": []
         }
       ]
@@ -43589,7 +43737,7 @@
       "language": "cpp",
       "lines": [
         2,
-        91
+        92
       ],
       "sha256": "7a72715aa9332e3b3a3849425bad546f2ae2146694eca41ef0e25b8ec70f235d",
       "metrics": {
@@ -43857,8 +44005,8 @@
           "path": "components/services/src/civil_calendar.cpp",
           "language": "cpp",
           "lines": [
-            81,
-            89
+            82,
+            90
           ],
           "sha256": "080e81946f75aabbce4abbb9224a008f999beb3c564727cbd9b9bdc459d50836",
           "metrics": {
@@ -44819,6 +44967,158 @@
               "level": "gold",
               "certified": true,
               "stamp": "691A-7A6F-A712-AEAD",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/services/src/rome_time.cpp",
+      "path": "components/services/src/rome_time.cpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        38
+      ],
+      "sha256": "6b2283c5b623ebeeb4d0cde8771f3342d3a3173267e38aecf2bf199eb000e34a",
+      "metrics": {
+        "length_lines": 38,
+        "max_line_width": 73,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "F563-C00E-C857-37EB",
+      "children": [
+        {
+          "kind": "function",
+          "name": "svc::daysAfterSunday",
+          "path": "components/services/src/rome_time.cpp",
+          "language": "cpp",
+          "lines": [
+            14,
+            17
+          ],
+          "sha256": "942b90f1181322da155bfc3468529a9eb5075186f1143602bd25d21b41bf11c2",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 1,
+            "length_lines": 4,
+            "max_line_width": 60,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "1E56-19C1-29A8-FB9E",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "svc::changeInstant",
+          "path": "components/services/src/rome_time.cpp",
+          "language": "cpp",
+          "lines": [
+            20,
+            26
+          ],
+          "sha256": "b81459f715d11409fd1f784985fa7192c4aa30171d554df0e59efbdd34f42c7c",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 7,
+            "max_line_width": 73,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 4,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "A509-E3D4-AA88-F0B1",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "svc::RomeTime",
+          "path": "components/services/src/rome_time.cpp",
+          "language": "cpp",
+          "lines": [
+            30,
+            36
+          ],
+          "sha256": "ae553a0ba243fa4a531e19d6c5c380572756f4a4ee28d197a90ba14423725134",
+          "metrics": {
+            "length_lines": 7
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "A02E-3202-41EF-E708",
+          "children": [
+            {
+              "kind": "function",
+              "name": "svc::RomeTime::isSummer",
+              "path": "components/services/src/rome_time.cpp",
+              "language": "cpp",
+              "lines": [
+                30,
+                36
+              ],
+              "sha256": "b3b5981ece1c972e300ee0f3f231f1c29c0f9dbb4b65ccabd37c7a7a102519a7",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 1,
+                "length_lines": 7,
+                "max_line_width": 67,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "5794-795B-C544-A5C2",
               "children": []
             }
           ]
@@ -109402,12 +109702,12 @@
       "language": "cpp",
       "lines": [
         2,
-        25
+        40
       ],
-      "sha256": "eeaad1d7895953028b8ed0513990badcddfb600830912346cdb41cca514addab",
+      "sha256": "578e6ed9221610e2d7152a649f2b7809e89770335d7367dd465f2edd527ad52f",
       "metrics": {
-        "length_lines": 24,
-        "max_line_width": 48,
+        "length_lines": 39,
+        "max_line_width": 61,
         "todo_count": 0,
         "magic_numbers": 0,
         "mutable_globals": 0,
@@ -109417,7 +109717,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "5353-22FC-6003-B891",
+      "stamp": "B69F-A66F-0D35-3FA3",
       "children": []
     },
     {
@@ -110830,6 +111130,67 @@
       "certified": true,
       "stamp": "C4FC-1AC1-261B-FC1F",
       "children": []
+    },
+    {
+      "kind": "module",
+      "name": "host_tests/services/rome_time_tests.cpp",
+      "path": "host_tests/services/rome_time_tests.cpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        24
+      ],
+      "sha256": "4e9ddee24993a4dc9bbbeefde3340cfefa66e5a86287b8920dcc22c8edbe025d",
+      "metrics": {
+        "length_lines": 24,
+        "max_line_width": 61,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "FC27-F73B-DA41-3FD4",
+      "children": [
+        {
+          "kind": "function",
+          "name": "TEST",
+          "path": "host_tests/services/rome_time_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            13,
+            22
+          ],
+          "sha256": "e065f5425b62fee674a644f2ecaf4e5bf42c3d149bab468a901bac8e3ef32433",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 10,
+            "max_line_width": 61,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "BD6D-37D2-F02D-EA35",
+          "children": []
+        }
+      ]
     },
     {
       "kind": "module",
@@ -118256,5 +118617,5 @@
       ]
     }
   ],
-  "certificate_id": "B553-7C55-1D19-36E0"
+  "certificate_id": "35A3-1E3F-0ED1-A355"
 }

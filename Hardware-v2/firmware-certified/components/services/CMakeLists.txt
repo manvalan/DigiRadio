@@ -17,7 +17,8 @@ list(APPEND srcs "src/playback_state.cpp"
 list(APPEND srcs src/source_selector.cpp)
 
 # Clock and sleep timer (10.10, 10.13).
-list(APPEND srcs "src/civil_calendar.cpp")
+list(APPEND srcs "src/civil_calendar.cpp"
+     "src/rome_time.cpp")
 
 idf_component_register(SRCS ${srcs} INCLUDE_DIRS "include"
                        PRIV_REQUIRES ble_maint)
