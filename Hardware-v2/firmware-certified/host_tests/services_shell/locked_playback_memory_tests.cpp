@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 630D-4D2C-F8B6-2871
+// uses-cert: stamp-file GOLD 48AB-F578-336D-7AE4
 /// @file
 /// Tests of the playback memory shared between tasks; run them with TSan.
 
@@ -9,7 +9,9 @@
 #include <thread>
 
 #include "../services/fake_key_value_store.hpp"
+#include "../services/fake_millis_clock.hpp"
 #include "../services/playback_test_constants.hpp"
+#include "svc/last_station_memory.hpp"
 #include "svc/playback_constants.hpp"
 #include "svc_shell/locked_playback_memory.hpp"
 
@@ -50,6 +52,30 @@ TEST(LockedPlaybackMemory, ChoicesAndTicksOfTwoTasksDoNotRace)
     listener.join();
     services.join();
     EXPECT_EQ(memory.current().volumeDb(), svc_test::kOtherVolumeDb);
+}
+
+/// Recalls the same station again and again, as a preset key would.
+// uses-cert: stamp GOLD 923E-E39E-18A2-F326
+void recallRepeatedly(svc::ILastStation& last)
+{
+    for (std::size_t i = 0; i < svc_test::kConcurrentCalls; ++i) {
+        EXPECT_TRUE(last.remember(svc_test::kStationKhz));
+    }
+}
+
+// uses-cert: stamp GOLD 325F-D94C-1902-EF2D
+TEST(LockedPlaybackMemory, RecallsAndTicksOfTwoTasksDoNotRace)
+{
+    FakeKeyValueStore store;
+    svc_shell::LockedPlaybackMemory memory(store);
+    const svc_test::FakeMillisClock clock;
+    svc::LastStationMemory last(memory, clock);
+    std::thread recaller([&last] { recallRepeatedly(last); });
+    std::thread services([&memory] { tickRepeatedly(memory); });
+    recaller.join();
+    services.join();
+    EXPECT_EQ(memory.current().lastStation(),
+              svc::TuneTarget{svc_test::kStationKhz});
 }
 
 // uses-cert: stamp GOLD C087-BEF5-A84B-9460
