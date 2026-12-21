@@ -40,6 +40,7 @@ add_library(boot_core
   ../components/boot_core/src/ota_activity_sink.cpp
   ../components/boot_core/src/ble_status.cpp
   ../components/boot_core/src/health_render.cpp
+  ../components/boot_core/src/health_sections.cpp
   ../components/boot_core/src/json_writer.cpp
   ../components/boot_core/src/ota_endpoint.cpp
   ../components/boot_core/src/recovery_endpoint.cpp
@@ -1230,6 +1231,9 @@ target_link_libraries(compact_status_tests PRIVATE ble_maint
   GTest::gtest_main)
 add_test(NAME compact_status_tests COMMAND compact_status_tests)
 
+add_executable(health_sections_tests boot_core/health_sections_tests.cpp)
+target_link_libraries(health_sections_tests PRIVATE net_api GTest::gtest_main)
+add_test(NAME health_sections_tests COMMAND health_sections_tests)
 add_executable(station_codec_tests net_api/station_codec_tests.cpp)
 target_link_libraries(station_codec_tests PRIVATE net_api GTest::gtest_main)
 add_test(NAME station_codec_tests COMMAND station_codec_tests)
