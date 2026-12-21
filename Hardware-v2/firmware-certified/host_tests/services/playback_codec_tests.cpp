@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8E59-2376-E6E2-0E7E
+// uses-cert: stamp-file GOLD 3CAB-DF70-7234-041F
 /// @file
 /// Tests of the stored form of the playback state.
 
@@ -112,6 +112,15 @@ TEST(PlaybackCodec, AnUnknownStationFlagIsCorrupt)
         svc::kPlaybackHasStationOffset, svc_test::kBadStationFlag));
     ASSERT_FALSE(decoded.has_value());
     EXPECT_EQ(decoded.error(), svc::PlaybackError::Corrupt);
+}
+
+// uses-cert: stamp GOLD 377C-CFA7-0A4C-7DB5
+TEST(PlaybackCodec, AVolumeOutsideTheRangeIsRefused)
+{
+    const auto decoded = svc::PlaybackCodec::decode(sampleWith(
+        svc::kPlaybackVolumeOffset, svc_test::kTooLowVolumeByte));
+    ASSERT_FALSE(decoded.has_value());
+    EXPECT_EQ(decoded.error(), svc::PlaybackError::OutOfRange);
 }
 
 }  // namespace
