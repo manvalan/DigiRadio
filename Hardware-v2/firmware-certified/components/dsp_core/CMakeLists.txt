@@ -4,6 +4,7 @@ idf_component_register(SRCS
     "src/dsp_run_state.cpp"
     "src/fixed_point.cpp"
     "src/healthy_read.cpp"
+    "src/program_image.cpp"
     "src/safeload.cpp"
     "src/spi_frame.cpp"
     INCLUDE_DIRS "include")
