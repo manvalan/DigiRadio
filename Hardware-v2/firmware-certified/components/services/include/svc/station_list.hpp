@@ -22,7 +22,7 @@ enum class StationListError : std::uint8_t {
 };
 
 /// Saved stations in the order chosen by the listener.
-// uses-cert: stamp GOLD 99A8-F820-BCB9-F1F9
+// uses-cert: stamp GOLD ED2B-C716-75CD-8D07
 class StationList {
 public:
     /// The stations, first to last.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A441-1621-8D81-5CF2
+// uses-cert: stamp-file GOLD B109-F348-3487-2009
 /// @file
 /// Tests of the ordered list of saved stations.
 #include <gtest/gtest.h>
@@ -29,7 +29,7 @@ Station numbered(std::size_t number)
 }  // namespace
 
 /// Stations are kept in the order they were added.
-// uses-cert: stamp GOLD 2D6C-19BC-BCB8-F47E
+// uses-cert: stamp GOLD A65A-B7CF-1D69-A57D
 TEST(StationListTest, KeepsStationsInTheOrderAdded)
 {
     StationList list;
@@ -38,4 +38,17 @@ TEST(StationListTest, KeepsStationsInTheOrderAdded)
     ASSERT_EQ(list.stations().size(), 2);
     EXPECT_EQ(list.stations()[0].fmKhz(), numbered(0).fmKhz());
     EXPECT_EQ(list.stations()[1].fmKhz(), numbered(1).fmKhz());
+}
+
+/// The list holds 20 stations and refuses the next one.
+// uses-cert: stamp GOLD 9C73-C15F-4004-506A
+TEST(StationListTest, RefusesTheStationBeyondCapacity)
+{
+    StationList list;
+    for (std::size_t number = 0; number < kListCapacity; ++number) {
+        ASSERT_TRUE(list.add(numbered(number)).has_value());
+    }
+    EXPECT_EQ(list.add(numbered(kListCapacity)).error(),
+              StationListError::Full);
+    EXPECT_EQ(list.stations().size(), kListCapacity);
 }
