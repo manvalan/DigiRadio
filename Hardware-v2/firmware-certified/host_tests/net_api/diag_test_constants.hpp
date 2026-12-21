@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8A17-882F-31D2-0F17
+// uses-cert: stamp-file GOLD 272D-EB04-88C5-19AE
 /// @file
 /// Values used only by the diag tests.
 #pragma once
@@ -24,5 +24,9 @@ constexpr std::uint32_t kChargerFault = 0;
 
 /// An identifier read from the EEPROM.
 constexpr boot::Eui64 kDiagEui{0, 4, 0, 0, 0, 0, 0, 1};
+
+/// What an erased EEPROM reads.
+constexpr boot::Eui64 kErasedDiagEui{0xFF, 0xFF, 0xFF, 0xFF,
+                                     0xFF, 0xFF, 0xFF, 0xFF};
 
 }  // namespace api_test

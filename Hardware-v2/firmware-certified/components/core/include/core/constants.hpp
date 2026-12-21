@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DCE8-EC49-3722-83AB
+// uses-cert: stamp-file GOLD 2D19-DB13-0940-7F2C
 /// @file
 /// Named values of the core component.
 #pragma once
@@ -11,6 +11,8 @@ namespace core {
 /// Name reported by the skeleton firmware.
 constexpr char kSkeletonName[] = "digiradio-certified";
 
+/// Character between the numbers of a version.
+constexpr char kVersionSeparator = '.';
 /// Bits in one byte; the width of every shift that spells a byte.
 constexpr std::size_t kByteBits = 8;
 

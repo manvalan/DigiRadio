@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A755-33EB-890B-3A57
+// uses-cert: stamp-file GOLD 5FF8-2A0E-B36C-8792
 /// @file
 /// Host tests of the DSP ports over the platform interfaces, run through the
 /// platform fakes.
@@ -21,6 +21,7 @@
 #include "platform/explicit_command.hpp"
 #include "platform_core/command_key_for_tests.hpp"
 #include "platform_core/fake_gpio_pin.hpp"
+#include "platform_core/gate_rig.hpp"
 #include "platform_core/fake_spi_device.hpp"
 
 namespace {
@@ -283,20 +284,20 @@ TEST(GpioDspPins, PinErrorsAreReported)
     EXPECT_EQ(low.error(), DspError::Spi);
 }
 
-// uses-cert: stamp GOLD 4A47-9A10-AC6F-5AA2
+// uses-cert: stamp GOLD E2E3-7DF7-E4B2-AC3E
 TEST(RailsAnalogPower, OnOnlyOnceTheSupplyHasSettled)
 {
-    FakeGpioPin enable;
-    platform::PowerRails rails{enable};
+    platform_test::FakePowerDomain domain;
     FakeDspClock clock;
-    const RailsAnalogPower power{rails, clock};
+    const RailsAnalogPower power{domain.rails, clock};
     clock.set(kAnalogOnMs);
     EXPECT_FALSE(power.analogOn());
     const platform::ExplicitCommand command =
         platform::CommandAuthority::fromCommand(
             platform_test::CommandKeyForTests::make(),
             platform::CommandSource::Http);
-    ASSERT_TRUE(rails.enableAnalog(command, kAnalogOnMs).has_value());
+    ASSERT_TRUE(
+        domain.gate.enableAnalog(command, kAnalogOnMs).has_value());
     clock.set(kAnalogOnMs + kAnalogSettleWaitMs - 1);
     EXPECT_FALSE(power.analogOn());
     clock.set(kAnalogOnMs + kAnalogSettleWaitMs);

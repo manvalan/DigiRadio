@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6D15-91C4-2AE4-59E7
+// uses-cert: stamp-file GOLD C2EF-6FFC-9593-B043
 /// @file
 /// Test double of the radio SPI device: a scripted sequence of replies and a
 /// record of every transfer.
@@ -7,6 +7,7 @@
 #include <algorithm>
 #include <cstddef>
 #include <cstdint>
+#include <limits>
 #include <span>
 #include <vector>
 
@@ -31,7 +32,7 @@ struct Transfer {
 
 /// SPI device whose reads follow a script. A transfer that asks for no bytes
 /// is a write and uses no reply. The last reply repeats.
-// uses-cert: stamp GOLD D676-26E0-3E73-100D
+// uses-cert: stamp GOLD 832F-125F-0A85-7658
 class FakeRadioSpi final : public platform::ISpiDevice {
 public:
     /// The device stamps its transfers with the given clock.
@@ -46,9 +47,12 @@ public:
                        Bytes(reply.begin(), reply.end()));
     }
 
-    /// Makes every transfer fail from now on.
-    // uses-cert: stamp GOLD 8FFF-C454-2849-CBC9
-    void breakBus() noexcept { broken_ = true; }
+    /// Makes every transfer fail after this many more of them.
+    // uses-cert: stamp GOLD EAE4-E6E3-8A48-B22F
+    void breakBus(std::size_t healthy = 0) noexcept
+    {
+        healthyUntil_ = transfers_.size() + healthy;
+    }
 
     /// Every transfer, oldest first.
     // uses-cert: stamp GOLD 26E2-A013-7530-2647
@@ -58,14 +62,14 @@ public:
     }
 
     /// Records the transfer and answers with the next scripted reply.
-    // uses-cert: stamp GOLD 7EAD-84BB-BE37-DE82
+    // uses-cert: stamp GOLD F29E-A499-3F5B-90D6
     [[nodiscard]] platform::PlatformResult<std::size_t> transfer(
         std::span<const std::uint8_t> out,
         std::span<std::uint8_t> in) override
     {
         transfers_.push_back(
             {Bytes(out.begin(), out.end()), in.size(), time_.nowMs()});
-        if (broken_) {
+        if (transfers_.size() > healthyUntil_) {
             return std::unexpected(platform::PlatformError::Timeout);
         }
         return in.empty() ? 0 : deliver(in);
@@ -97,7 +101,7 @@ private:
     const FakeRadioTime& time_;
     std::vector<Bytes> script_;
     std::vector<Transfer> transfers_;
-    bool broken_ = false;
+    std::size_t healthyUntil_ = std::numeric_limits<std::size_t>::max();
 };
 
 }  // namespace radio_test
