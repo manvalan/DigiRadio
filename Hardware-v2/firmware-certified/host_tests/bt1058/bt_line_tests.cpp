@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F0B4-E0C3-88CE-0F3D
+// uses-cert: stamp-file GOLD C9AE-E415-8040-6267
 /// @file
 /// Tests of the line assembler and of the line reader of the BT1058.
 #include <gtest/gtest.h>
@@ -193,4 +193,18 @@ TEST(BtEventTest, UnknownLinesAreUnknown)
     EXPECT_EQ(bt1058::parseBtLine("hello").kind, BtEventKind::Unknown);
     EXPECT_EQ(bt1058::parseBtLine("+NOVALUE").kind, BtEventKind::Unknown);
     EXPECT_EQ(bt1058::parseBtLine("+=3").kind, BtEventKind::Unknown);
+}
+
+/// Spaces around the key and the value are not part of them, as the legacy
+/// driver accepted "+SCAN =" and "+SCAN= END" from the module.
+// uses-cert: stamp GOLD C2A9-25A8-D28D-A422
+TEST(BtEventTest, IgnoresSpacesAroundTheEqualsSign)
+{
+    const bt1058::BtEvent a2dp = bt1058::parseBtLine("+A2DPSTAT = 3");
+    const bt1058::BtEvent value = bt1058::parseBtLine("+MODCFG= 1 ");
+
+    EXPECT_EQ(a2dp.kind, BtEventKind::A2dpStatus);
+    EXPECT_EQ(a2dp.number, bt1058_test::kConnectedState);
+    EXPECT_EQ(value.key, "MODCFG");
+    EXPECT_EQ(value.text, "1");
 }
