@@ -548,3 +548,11 @@ add_executable(bt_pairing_tests bt1058/bt_pairing_tests.cpp)
 target_include_directories(bt_pairing_tests PRIVATE bt1058)
 target_link_libraries(bt_pairing_tests PRIVATE bt1058 GTest::gtest_main)
 add_test(NAME bt_pairing_tests COMMAND bt_pairing_tests)
+
+target_sources(bt1058 PRIVATE
+  ../components/bt1058/src/bt_command_channel.cpp)
+
+add_executable(bt_channel_tests bt1058/bt_channel_tests.cpp)
+target_include_directories(bt_channel_tests PRIVATE bt1058)
+target_link_libraries(bt_channel_tests PRIVATE bt1058 GTest::gtest_main)
+add_test(NAME bt_channel_tests COMMAND bt_channel_tests)
