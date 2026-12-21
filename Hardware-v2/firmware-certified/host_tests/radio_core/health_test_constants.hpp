@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 672C-00FC-7BE8-22C6
+// uses-cert: stamp-file GOLD 7AE8-40AE-1332-B75E
 /// @file
 /// Sample values of the radio health tests.
 #pragma once
@@ -36,5 +36,18 @@ constexpr std::uint32_t kSampleBootMs = 260;
 constexpr std::int8_t kSampleFmRssi = -3;
 constexpr std::int8_t kSampleFmSnr = -12;
 constexpr std::uint32_t kSampleFmKhz = 104500;
+
+/// DAB measure of the sample ensemble.
+constexpr std::int8_t kSampleDabRssi = 41;
+constexpr std::int8_t kSampleDabSnr = -5;
+constexpr std::uint8_t kSampleDabCnr = 14;
+constexpr std::uint8_t kSampleFicQuality = 98;
+constexpr std::uint16_t kSampleFicErrors = 700;
+
+/// Index of channel 12C in the Band III plan.
+constexpr std::uint8_t kSampleDabIndex = 30;
+
+/// An index past the last channel of the plan.
+constexpr std::uint8_t kUnknownDabIndex = 200;
 
 }  // namespace radio_test

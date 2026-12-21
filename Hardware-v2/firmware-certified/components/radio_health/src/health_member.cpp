@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BC0C-3A52-AA96-46D2
+// uses-cert: stamp-file GOLD 3838-A337-D9B9-F367
 /// @file
 /// Fields of the "radio" object, in the order the card shows them.
 
@@ -9,6 +9,7 @@
 
 #include "boot/json_constants.hpp"
 #include "boot/json_writer.hpp"
+#include "radio/dab_channel.hpp"
 #include "radio_health/health_member_constants.hpp"
 
 namespace radio_health {
@@ -42,13 +43,38 @@ void addFm(boot::JsonObjectBuilder& json, const radio::FmSignal& fm)
     json.addNumber(kFreqKhzField, fm.frequencyKhz);
 }
 
+/// Writes the name of the tuned channel, when the plan has that index.
+// uses-cert: stamp GOLD 9E04-AD74-8BC7-BA00
+void addChannel(boot::JsonObjectBuilder& json, const radio::DabLock& lock)
+{
+    const auto channel = radio::DabChannel::fromIndex(lock.tunedIndex);
+    if (channel.has_value()) {
+        json.addText(kChannelField, channel->name());
+    }
+}
+
+/// Writes the DAB measure.
+// uses-cert: stamp GOLD 90DD-D384-D815-152D
+void addDab(boot::JsonObjectBuilder& json, const radio::DabSignal& dab)
+{
+    addSigned(json, kRssiField, dab.levels.rssi);
+    addSigned(json, kSnrField, dab.levels.snr);
+    json.addNumber(kCnrField, dab.levels.cnr);
+    json.addNumber(kFicQualityField, dab.fic.quality);
+    json.addNumber(kFicErrorsField, dab.fic.errorCount);
+    addChannel(json, dab.lock);
+}
+
 /// Writes the measure that belongs to the band of the chip, if any.
-// uses-cert: stamp GOLD 0486-E64B-9546-B97B
+// uses-cert: stamp GOLD 6EDE-094C-91C8-A175
 void addMeasure(boot::JsonObjectBuilder& json,
                 const radio::RadioHealth& health)
 {
     if (health.chip.band == radio::RadioBand::Fm && health.fm.has_value()) {
         addFm(json, *health.fm);
+    }
+    if (health.chip.band == radio::RadioBand::Dab && health.dab.has_value()) {
+        addDab(json, *health.dab);
     }
 }
 

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2A76-09DB-B104-B114
+// uses-cert: stamp-file GOLD 717B-E266-8AD8-1645
 /// @file
 /// Names of the members and values of the "radio" object.
 #pragma once
@@ -32,5 +32,17 @@ constexpr char kSnrField[] = "snr";
 
 /// Member with the tuned FM frequency, in kHz.
 constexpr char kFreqKhzField[] = "freq_khz";
+
+/// Member with the carrier to noise ratio, in dB.
+constexpr char kCnrField[] = "cnr";
+
+/// Member with the quality of the Fast Information Channel.
+constexpr char kFicQualityField[] = "fic_quality";
+
+/// Member with the FIC blocks that failed their check.
+constexpr char kFicErrorsField[] = "fic_err";
+
+/// Member with the name of the tuned DAB channel.
+constexpr char kChannelField[] = "channel";
 
 }  // namespace radio_health
