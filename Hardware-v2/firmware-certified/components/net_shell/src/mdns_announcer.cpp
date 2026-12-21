@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F734-4F06-DFE9-6A1C
+// uses-cert: stamp-file GOLD 4CE8-213A-7DE3-39CF
 /// @file
 /// Name of the radio and the steps of its announcement.
 
@@ -23,36 +23,39 @@ std::string mdnsHostname(const MacAddress& mac)
     return name;
 }
 
-// uses-cert: stamp GOLD 705D-9B2A-2470-42BC
+// uses-cert: stamp GOLD 9C0C-0295-92A5-40D4
 MdnsAnnouncer::MdnsAnnouncer(IMdnsApi& api, const MacAddress& mac)
     : api_(api), hostname_(mdnsHostname(mac))
 {
 }
 
-// uses-cert: stamp GOLD 6922-E6CA-B43D-DDF6
+// uses-cert: stamp GOLD 4D46-6FF9-D24A-5729
 std::expected<void, MdnsError> MdnsAnnouncer::announce()
 {
+    if (published_) {
+        return {};
+    }
     if (!api_.init()) {
         return std::unexpected(MdnsError::InitFailed);
     }
     return applyHostname()
         .and_then([this] { return publishService(); })
-        .transform([this] { announced_ = true; });
+        .transform([this] { published_ = true; });
 }
 
-// uses-cert: stamp GOLD 3C91-9D50-9121-E827
-std::expected<void, MdnsError> MdnsAnnouncer::reannounce()
+// uses-cert: stamp GOLD 4037-AA72-E30B-177C
+bool MdnsAnnouncer::published() const noexcept
 {
-    return announced_ ? applyHostname() : announce();
+    return published_;
 }
 
-// uses-cert: stamp GOLD C122-02FD-D1E4-BCDE
+// uses-cert: stamp GOLD F47C-C2B9-0F70-EEDA
 const std::string& MdnsAnnouncer::hostname() const noexcept
 {
     return hostname_;
 }
 
-// uses-cert: stamp GOLD C2DC-869B-501D-08FA
+// uses-cert: stamp GOLD F477-D0D7-16DC-D826
 std::expected<void, MdnsError> MdnsAnnouncer::applyHostname()
 {
     if (!api_.setHostname(hostname_)) {
@@ -61,7 +64,7 @@ std::expected<void, MdnsError> MdnsAnnouncer::applyHostname()
     return {};
 }
 
-// uses-cert: stamp GOLD B675-0C00-02CC-FAE7
+// uses-cert: stamp GOLD 8A68-F3C1-3543-88A2
 std::expected<void, MdnsError> MdnsAnnouncer::publishService()
 {
     const MdnsService service{hostname_.c_str(), kServiceType, kServiceProto,

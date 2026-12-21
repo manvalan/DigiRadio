@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6B38-D1A2-5C2E-88FD
+// uses-cert: stamp-file GOLD 8437-21CE-2B8A-EC15
 /// @file
 /// Announces the radio on the local network, so that the app finds it.
 #pragma once
@@ -28,18 +28,19 @@ enum class MdnsError {
 /// the hostname as instance name. A failure leaves the radio working and
 /// reachable by address: the caller reports it (log, health) and goes on
 /// with the boot, never stopping or restarting it.
-// uses-cert: stamp GOLD 4539-8347-5221-1055
+// uses-cert: stamp GOLD 67E5-C37F-68EF-9B33
 class MdnsAnnouncer {
 public:
     /// Announces the address through the seam, which must outlive this.
     MdnsAnnouncer(IMdnsApi& api, const MacAddress& mac);
 
     /// Starts the responder, sets the hostname and publishes the service.
+    /// Once that has succeeded, it succeeds without calling the responder,
+    /// which follows the address changes by itself.
     [[nodiscard]] std::expected<void, MdnsError> announce();
 
-    /// To call after an IP change or a roaming: sets the hostname again, or
-    /// does the whole announcement when it has not succeeded yet.
-    [[nodiscard]] std::expected<void, MdnsError> reannounce();
+    /// Whether an announcement has succeeded.
+    [[nodiscard]] bool published() const noexcept;
 
     /// The hostname announced, without ".local".
     [[nodiscard]] const std::string& hostname() const noexcept;
@@ -50,7 +51,7 @@ private:
 
     IMdnsApi& api_;
     std::string hostname_;
-    bool announced_ = false;
+    bool published_ = false;
 };
 
 }  // namespace net_shell

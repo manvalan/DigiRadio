@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5543-1826-082B-7713
+// uses-cert: stamp-file GOLD 5FC6-9113-8715-1370
 /// @file
 /// Numbers of the net_shell tests.
 #pragma once
@@ -49,5 +49,9 @@ constexpr net_shell::MacAddress kPaddedMac{0x00, 0x04, 0xA3,
 
 /// Failure code of a scripted responder call.
 constexpr boot_shell::EspCode kMdnsFault = 0x103;
+
+/// ESP_ERR_INVALID_ARG, what mdns 1.16.1 answers to "Service already
+/// exists".
+constexpr boot_shell::EspCode kMdnsServiceExists = 0x102;
 
 }  // namespace net_shell_test
