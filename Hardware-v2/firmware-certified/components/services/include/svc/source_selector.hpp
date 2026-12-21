@@ -15,7 +15,7 @@ namespace svc {
 enum class OutputSound : std::uint8_t { Audible, MaybeMuted };
 
 /// Keeps the current source and changes it through the ports.
-// uses-cert: stamp GOLD 29CA-245D-58B4-F8DF
+// uses-cert: stamp GOLD D0D5-D1B5-8769-DB5A
 class SourceSelector {
 public:
     /// Starts on the source already routed. The ports must outlive this.

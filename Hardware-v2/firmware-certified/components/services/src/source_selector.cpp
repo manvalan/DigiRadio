@@ -1,8 +1,10 @@
-// uses-cert: stamp-file GOLD 8E87-5402-0964-39AB
+// uses-cert: stamp-file GOLD 53CA-8A73-820F-6503
 /// @file
 /// Change of the audio source.
 
 #include "svc/source_selector.hpp"
+
+#include "svc/source_constants.hpp"
 
 namespace svc {
 
@@ -12,7 +14,7 @@ SourceSelector::SourceSelector(SourcePorts ports, AudioSource initial)
 {
 }
 
-// uses-cert: stamp GOLD 087F-CE6F-7E9A-EBCC
+// uses-cert: stamp GOLD 180A-5E2D-B8D3-F89B
 std::expected<void, SourceError> SourceSelector::select(AudioSource source)
 {
     if (!ports_.analog.analogOn()) {
@@ -28,6 +30,7 @@ std::expected<void, SourceError> SourceSelector::select(AudioSource source)
         static_cast<void>(unmuteIfLeftMuted());
         return std::unexpected(SourceError::MuteFailed);
     }
+    ports_.wait.wait(kSourceMuteSettleMs);
     return switchMuted(source);
 }
 

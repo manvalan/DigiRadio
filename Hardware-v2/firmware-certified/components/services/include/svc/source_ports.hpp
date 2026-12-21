@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F8BB-CBF8-8EC8-595C
+// uses-cert: stamp-file GOLD 518C-2AE1-F09E-FE56
 /// @file
 /// Ports the source selection drives, and the errors of a selection.
 #pragma once
@@ -55,8 +55,19 @@ public:
     [[nodiscard]] virtual bool analogOn() const = 0;
 };
 
+/// Lets real time pass.
+// uses-cert: stamp GOLD 2100-490B-8741-68F0
+class IWait {
+public:
+    /// Lets the concrete wait release its resources.
+    virtual ~IWait() = default;
+
+    /// Returns only after at least this many milliseconds.
+    virtual void wait(std::uint32_t ms) = 0;
+};
+
 /// The ports the source selection drives; all must outlive the selector.
-// uses-cert: stamp GOLD 70CE-476E-A4FE-4207
+// uses-cert: stamp GOLD 6A15-4550-B81D-7FA9
 struct SourcePorts {
     /// Connects the chosen source.
     ISourceRoute& route;
@@ -64,6 +75,8 @@ struct SourcePorts {
     IMute& mute;
     /// Says whether the analog supply is on.
     const IAnalogStatus& analog;
+    /// Lets the mute settle.
+    IWait& wait;
 };
 
 }  // namespace svc
