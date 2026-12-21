@@ -1,0 +1,213 @@
+// uses-cert: stamp-file GOLD AD4E-9F25-F894-B3BA
+/// @file
+/// Test double of the I2C bus. Each device keeps a register map: the first
+/// byte of a write names the register, the rest of the write is its value.
+/// A read returns the register that the last write or exchange selected.
+#pragma once
+
+#include <algorithm>
+#include <cstddef>
+#include <cstdint>
+#include <map>
+#include <optional>
+#include <span>
+#include <string>
+#include <utility>
+#include <vector>
+
+#include "platform/i2c_bus.hpp"
+#include "platform/platform_error.hpp"
+
+namespace platform_test {
+
+/// Names of the calls, as they appear in the call log.
+constexpr char kCallProbe[] = "probe";
+constexpr char kCallWrite[] = "write";
+constexpr char kCallRead[] = "read";
+constexpr char kCallWriteRead[] = "writeRead";
+
+/// I2C bus fake. A device answers only when it was added or given a
+/// register. Timing is not modelled, so the timeout is accepted and ignored.
+/// Bookkeeping is mutable, so that the value-returning calls stay queries.
+// uses-cert: stamp GOLD 3A67-9576-CEAB-2009
+class FakeI2cBus final : public platform::II2cBus {
+public:
+    /// Adds a device that acknowledges at the address.
+    // uses-cert: stamp GOLD 6301-1516-CB46-5397
+    void addDevice(std::uint8_t address) { devices_.try_emplace(address); }
+
+    /// Sets the bytes that a register of the device returns. The device is
+    /// added if it is not there yet.
+    // uses-cert: stamp GOLD E5F3-278A-4CF1-EDDE
+    void setRegister(std::uint8_t address, std::uint8_t reg,
+                     std::vector<std::uint8_t> bytes)
+    {
+        devices_[address].setRegister(reg, std::move(bytes));
+    }
+
+    /// Makes the next call fail with the given error. Only that one call is
+    /// affected.
+    // uses-cert: stamp GOLD 37DC-2E43-5EE9-FFAB
+    void failNext(platform::PlatformError error) noexcept { forced_ = error; }
+
+    /// Names of the calls made so far, oldest first.
+    // uses-cert: stamp GOLD DDE4-C7B9-4360-4FF1
+    [[nodiscard]] const std::vector<std::string>& calls() const noexcept
+    {
+        return calls_;
+    }
+
+    /// Number of calls that returned an error, forced or NACK.
+    // uses-cert: stamp GOLD AB2A-0297-592A-D2BD
+    [[nodiscard]] std::size_t errorCount() const noexcept { return errors_; }
+
+    /// Records the call and acknowledges when the device is present.
+    // uses-cert: stamp GOLD C217-E2F8-7507-B4E4
+    [[nodiscard]] platform::PlatformStatus probe(
+        std::uint8_t address, platform::I2cTiming) override
+    {
+        logCall(kCallProbe);
+        if (const auto error = reject(address)) {
+            return std::unexpected(*error);
+        }
+        return {};
+    }
+
+    /// Records the call and stores the value of the register named by the
+    /// first byte of data.
+    // uses-cert: stamp GOLD 3CD2-2DA1-8432-1714
+    [[nodiscard]] platform::PlatformStatus write(
+        std::uint8_t address, std::span<const std::uint8_t> data,
+        platform::I2cTiming) override
+    {
+        logCall(kCallWrite);
+        if (const auto error = reject(address)) {
+            return std::unexpected(*error);
+        }
+        if (data.empty()) {
+            return std::unexpected(countError(
+                platform::PlatformError::BadArgument));
+        }
+        devices_.at(address).store(data);
+        return {};
+    }
+
+    /// Records the call and reads the register that the last write selected.
+    // uses-cert: stamp GOLD E791-865A-558B-E505
+    [[nodiscard]] platform::PlatformResult<std::size_t> read(
+        std::uint8_t address, std::span<std::uint8_t> buffer,
+        platform::I2cTiming) override
+    {
+        logCall(kCallRead);
+        if (const auto error = reject(address)) {
+            return std::unexpected(*error);
+        }
+        return devices_.at(address).copySelected(buffer);
+    }
+
+    /// Records the call, selects the register named by the first byte of
+    /// the request, and returns its value.
+    // uses-cert: stamp GOLD 7B54-B526-1A14-D849
+    [[nodiscard]] platform::PlatformResult<std::size_t> writeRead(
+        const platform::I2cExchange& exchange) override
+    {
+        logCall(kCallWriteRead);
+        if (const auto error = reject(exchange.address)) {
+            return std::unexpected(*error);
+        }
+        if (exchange.request.empty()) {
+            return std::unexpected(countError(
+                platform::PlatformError::BadArgument));
+        }
+        const Device& device = devices_.at(exchange.address);
+        device.select(exchange.request.front());
+        return device.copySelected(exchange.reply);
+    }
+
+private:
+    /// Register map and register pointer of one device.
+    // uses-cert: stamp GOLD 21B7-BCCC-7E29-87F4
+    class Device {
+    public:
+        /// Sets the bytes that a register returns.
+        // uses-cert: stamp GOLD 442E-F207-2150-20D7
+        void setRegister(std::uint8_t reg, std::vector<std::uint8_t> bytes)
+        {
+            registers_[reg] = std::move(bytes);
+        }
+
+        /// Stores the value after the first byte, and selects that register.
+        /// A write of the register number alone only selects it.
+        // uses-cert: stamp GOLD E6B6-BDCD-8310-8063
+        void store(std::span<const std::uint8_t> data)
+        {
+            select(data.front());
+            if (data.size() > 1) {
+                registers_[data.front()].assign(data.begin() + 1, data.end());
+            }
+        }
+
+        /// Makes the register the one that the next read returns. Mutable,
+        /// so that an exchange can select it while it stays a query.
+        // uses-cert: stamp GOLD 19AC-09A1-A8CD-99AA
+        void select(std::uint8_t reg) const noexcept { pointer_ = reg; }
+
+        /// Copies the selected register into the buffer. A register that was
+        /// never set reads as zeros. Returns the number of bytes copied.
+        // uses-cert: stamp GOLD 0453-284A-93DD-65D2
+        [[nodiscard]] std::size_t copySelected(
+            std::span<std::uint8_t> buffer) const
+        {
+            const auto found = registers_.find(pointer_);
+            if (found == registers_.end()) {
+                std::fill(buffer.begin(), buffer.end(), 0);
+                return buffer.size();
+            }
+            const std::size_t count =
+                std::min(buffer.size(), found->second.size());
+            std::copy_n(found->second.begin(), count, buffer.begin());
+            return count;
+        }
+
+    private:
+        std::map<std::uint8_t, std::vector<std::uint8_t>> registers_;
+        mutable std::uint8_t pointer_ = 0;
+    };
+
+    /// Appends the name of the call to the call log.
+    // uses-cert: stamp GOLD 5904-1E1C-482E-25AD
+    void logCall(const char* name) const { calls_.emplace_back(name); }
+
+    /// Counts one failed call and returns the error it reports.
+    // uses-cert: stamp GOLD E698-3CD0-A99D-D885
+    [[nodiscard]] platform::PlatformError countError(
+        platform::PlatformError error) const noexcept
+    {
+        ++errors_;
+        return error;
+    }
+
+    /// Returns the forced error, or NACK when the device is absent, and
+    /// counts it. Returns nothing when the call may go ahead.
+    // uses-cert: stamp GOLD 8BF3-6A9D-13EA-E3CE
+    [[nodiscard]] std::optional<platform::PlatformError> reject(
+        std::uint8_t address) const noexcept
+    {
+        const std::optional<platform::PlatformError> forced =
+            std::exchange(forced_, std::nullopt);
+        if (forced) {
+            return countError(*forced);
+        }
+        if (devices_.find(address) == devices_.end()) {
+            return countError(platform::PlatformError::Nack);
+        }
+        return std::nullopt;
+    }
+
+    std::map<std::uint8_t, Device> devices_;
+    mutable std::optional<platform::PlatformError> forced_;
+    mutable std::vector<std::string> calls_;
+    mutable std::size_t errors_ = 0;
+};
+
+}  // namespace platform_test
