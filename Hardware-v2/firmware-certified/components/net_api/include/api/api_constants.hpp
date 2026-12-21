@@ -1,9 +1,10 @@
-// uses-cert: stamp-file GOLD E9CB-5944-8B2B-1C92
+// uses-cert: stamp-file GOLD 92A5-6615-92AE-6A74
 /// @file
 /// Limits and tokens of the JSON exchanged with the app.
 #pragma once
 
 #include <cstddef>
+#include <cstdint>
 
 namespace api {
 
@@ -105,5 +106,26 @@ constexpr char kControlEscape[] = "\\u00";
 
 /// Digits of a hexadecimal number.
 constexpr char kHexDigits[] = "0123456789abcdef";
+
+/// Bounds of a whole number of a request, both accepted.
+// uses-cert: stamp GOLD 4F96-3A74-03D3-AD4F
+struct IntegerRange {
+    /// Smallest accepted value.
+    std::int64_t min;
+    /// Largest accepted value.
+    std::int64_t max;
+};
+
+/// Frequencies of a tune request, in kHz, as the legacy firmware.
+constexpr IntegerRange kFmKhzRange{64000, 108000};
+
+/// Indexes of the Band III ensembles.
+constexpr IntegerRange kDabIndexRange{0, 37};
+
+/// Values of the antenna capacitor override.
+constexpr IntegerRange kAntcapRange{0, 128};
+
+/// Identifiers of DAB services and components.
+constexpr IntegerRange kDabIdRange{0, UINT32_MAX};
 
 }  // namespace api

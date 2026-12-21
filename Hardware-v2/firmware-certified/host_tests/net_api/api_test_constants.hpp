@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1BBD-1D9B-E5A1-0524
+// uses-cert: stamp-file GOLD B4AF-4946-D265-C4CD
 /// @file
 /// Values used only by the net_api host tests.
 #pragma once
@@ -69,5 +69,12 @@ constexpr std::uint32_t kSlideId = 3;
 /// Identifiers of the service of the legacy list test.
 constexpr std::uint32_t kListedService = 1;
 constexpr std::uint32_t kListedComponent = 2;
+
+/// Ends of the tune ranges and an antenna capacitor value.
+constexpr std::uint32_t kLowestFmKhz = 64000;
+constexpr std::uint32_t kHighestFmKhz = 108000;
+constexpr std::uint8_t kHighestDabIndex = 37;
+constexpr std::uint8_t kHighestAntcap = 128;
+constexpr std::uint32_t kLargestId = 4294967295U;
 
 }  // namespace api_test

@@ -1,12 +1,15 @@
-// uses-cert: stamp-file GOLD 1DFA-A451-9AAF-BE9A
+// uses-cert: stamp-file GOLD 1363-493B-6DA3-B0AD
 /// @file
 /// JSON of the tuner endpoints, as the legacy firmware writes and reads it.
 #pragma once
 
 #include <cstdint>
+#include <expected>
 #include <span>
 #include <string>
+#include <string_view>
 
+#include "api/api_error.hpp"
 #include "api/tuner_views.hpp"
 
 namespace api {
@@ -21,5 +24,19 @@ namespace api {
 
 /// Answer to POST /api/tuner/seek: the frequency that was reached.
 [[nodiscard]] std::string serializeSeekResult(std::uint32_t frequencyKhz);
+
+/// Body of POST /api/tuner/tune. InvalidJson also for an unknown band; an
+/// unusable antcap is ignored, as the legacy firmware does.
+[[nodiscard]] std::expected<TuneRequest, ApiError> parseTuneRequest(
+    std::string_view body);
+
+/// Body of POST /api/tuner/play.
+[[nodiscard]] std::expected<PlayRequest, ApiError> parsePlayRequest(
+    std::string_view body);
+
+/// Body of POST /api/tuner/seek. Without an object, or without a direction,
+/// the seek goes up; another direction is InvalidJson.
+[[nodiscard]] std::expected<SeekDirection, ApiError> parseSeekRequest(
+    std::string_view body);
 
 }  // namespace api

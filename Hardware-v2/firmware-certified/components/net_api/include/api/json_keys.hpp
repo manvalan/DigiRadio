@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 06D9-7661-F068-73DF
+// uses-cert: stamp-file GOLD 190B-FD15-D2DF-D200
 /// @file
 /// Member names and tokens of the app contract, taken from the legacy
 /// firmware.
@@ -44,6 +44,8 @@ constexpr std::string_view kServices = "services";
 constexpr std::string_view kServiceId = "service_id";
 constexpr std::string_view kComponentId = "component_id";
 constexpr std::string_view kLabel = "label";
+constexpr std::string_view kAntcap = "antcap";
+constexpr std::string_view kDirection = "direction";
 
 }  // namespace api::keys
 
@@ -61,6 +63,9 @@ constexpr std::string_view kTuned = "tuned";
 /// Values of "band".
 constexpr std::string_view kBandFm = "fm";
 constexpr std::string_view kBandDab = "dab";
+/// Values of "direction".
+constexpr std::string_view kSeekUp = "up";
+constexpr std::string_view kSeekDown = "down";
 
 /// Reasons of a refused request.
 constexpr std::string_view kInvalidJson = "invalid_json";

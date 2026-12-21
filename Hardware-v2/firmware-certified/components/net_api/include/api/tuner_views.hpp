@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B848-30DB-FC03-DE86
+// uses-cert: stamp-file GOLD 8E4C-95D0-8416-D538
 /// @file
 /// The tuner as the HTTP layer sees it. The owners of the domain map their
 /// state into these values when the application is composed.
@@ -126,5 +126,30 @@ struct DabServiceView {
     /// Programme label in UTF-8; what follows a NUL is not sent.
     std::string label;
 };
+
+/// Body of a tune request; only the field of its band is meaningful.
+// uses-cert: stamp GOLD CC8D-5C32-FC59-6012
+struct TuneRequest {
+    /// Band to tune.
+    TunerBand band = TunerBand::Fm;
+    /// FM frequency in kHz.
+    std::uint32_t frequencyKhz = 0;
+    /// DAB ensemble index.
+    std::uint8_t freqIndex = 0;
+    /// Antenna capacitor override; absent uses the calibration.
+    std::optional<std::uint8_t> antCap;
+};
+
+/// Body of a play request.
+// uses-cert: stamp GOLD 8372-2DA5-13FA-8BAA
+struct PlayRequest {
+    /// DAB service to play.
+    std::uint32_t serviceId = 0;
+    /// Audio component of the service.
+    std::uint32_t componentId = 0;
+};
+
+/// Way of an FM seek.
+enum class SeekDirection { Up, Down };
 
 }  // namespace api
