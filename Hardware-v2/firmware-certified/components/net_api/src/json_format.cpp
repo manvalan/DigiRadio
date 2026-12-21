@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CA7B-9512-8E8D-345B
+// uses-cert: stamp-file GOLD FB59-BC41-B238-B6F9
 /// @file
 /// Escaping of texts and formatting of decimal numbers.
 
@@ -66,8 +66,8 @@ std::string quotedText(std::string_view text)
     return quoted;
 }
 
-// uses-cert: stamp GOLD 0413-A294-AC26-DF84
-std::string decimalText(double number)
+// uses-cert: stamp GOLD A5A0-18E0-02D9-F7A5
+std::string decimalText(double number, int decimals)
 {
     if (!std::isfinite(number)) {
         return kNullLiteral;
@@ -75,7 +75,7 @@ std::string decimalText(double number)
     std::array<char, kDecimalBufferSize> buffer{};
     const auto written = std::to_chars(
         buffer.data(), buffer.data() + buffer.size(), number,
-        std::chars_format::fixed, kMaxDecimals);
+        std::chars_format::fixed, decimals);
     return withoutTrailingZeros({buffer.data(), written.ptr});
 }
 

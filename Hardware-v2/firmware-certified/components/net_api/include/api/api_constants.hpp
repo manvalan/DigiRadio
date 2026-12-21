@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 92A5-6615-92AE-6A74
+// uses-cert: stamp-file GOLD 8FB3-122E-14E5-4436
 /// @file
 /// Limits and tokens of the JSON exchanged with the app.
 #pragma once
@@ -98,6 +98,9 @@ constexpr unsigned kUtf8PayloadMask = 0x3F;
 /// Most decimals of a number that is written.
 constexpr int kMaxDecimals = 2;
 
+/// Most decimals of a number written finely, such as the Q of a filter.
+constexpr int kFineDecimals = 3;
+
 /// Room for the longest double written without exponent.
 constexpr std::size_t kDecimalBufferSize = 320;
 
@@ -127,5 +130,8 @@ constexpr IntegerRange kAntcapRange{0, 128};
 
 /// Identifiers of DAB services and components.
 constexpr IntegerRange kDabIdRange{0, UINT32_MAX};
+
+/// Bands of the equalizer.
+constexpr std::size_t kEqBandCount = 6;
 
 }  // namespace api

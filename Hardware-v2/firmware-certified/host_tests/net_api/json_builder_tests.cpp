@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A96D-EEDB-50AB-C59C
+// uses-cert: stamp-file GOLD C8C4-B731-1E36-B43F
 /// @file
 /// The exact text the JSON builders write.
 
@@ -149,6 +149,16 @@ TEST(JsonArrayBuilder, WritesElementsInOrder)
     list.addObject(object);
     list.addSigned(-1);
     EXPECT_EQ(list.str(), R"([{"a":"x"},-1])");
+}
+
+// uses-cert: stamp GOLD 200A-78DB-22EE-CF6B
+TEST(JsonBuilder, WritesAFineDecimalWithAtMostThreeDecimals)
+{
+    api::JsonBuilder body;
+    body.addFineDecimal("a", api_test::kFineQ);
+    body.addFineDecimal("b", api_test::kThreeDecimals);
+    body.addFineDecimal("c", api_test::kQuarter);
+    EXPECT_EQ(body.str(), R"({"a":1.414,"b":1.239,"c":0.25})");
 }
 
 }  // namespace

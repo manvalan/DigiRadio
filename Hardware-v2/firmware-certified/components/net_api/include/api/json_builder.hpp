@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BD7D-16BB-6DDF-28E6
+// uses-cert: stamp-file GOLD 809B-0038-6B95-A0BC
 /// @file
 /// Builds the JSON bodies of the answers, member by member.
 #pragma once
@@ -20,7 +20,7 @@ class JsonArrayBuilder;
 
 /// Builds an object whose members are written in the order they are added.
 /// The names are written as given: the caller keeps them different.
-// uses-cert: stamp GOLD 7333-CE7D-566F-F0FC
+// uses-cert: stamp GOLD C04C-FCDC-B580-C0FE
 class JsonBuilder {
 public:
     /// Adds a text, quoted and escaped.
@@ -35,6 +35,9 @@ public:
     /// Adds a number with at most two decimals, never with an exponent;
     /// infinity and NaN, which JSON lacks, are written as null.
     void addDecimal(std::string_view name, double number);
+
+    /// Like addDecimal, with at most three decimals.
+    void addFineDecimal(std::string_view name, double number);
 
     /// Adds true or false.
     void addBool(std::string_view name, JsonBool flag);

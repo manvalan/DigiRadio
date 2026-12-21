@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 190B-FD15-D2DF-D200
+// uses-cert: stamp-file GOLD 730D-0FF8-EAC4-2E7A
 /// @file
 /// Member names and tokens of the app contract, taken from the legacy
 /// firmware.
@@ -47,6 +47,19 @@ constexpr std::string_view kLabel = "label";
 constexpr std::string_view kAntcap = "antcap";
 constexpr std::string_view kDirection = "direction";
 
+/// Members of the audio profile.
+constexpr std::string_view kActiveSource = "active_source";
+constexpr std::string_view kMaster = "master";
+constexpr std::string_view kLeftDb = "left_db";
+constexpr std::string_view kRightDb = "right_db";
+constexpr std::string_view kEq = "eq";
+constexpr std::string_view kGainDb = "gain_db";
+constexpr std::string_view kCenterHz = "center_hz";
+constexpr std::string_view kQ = "q";
+constexpr std::string_view kEnhancements = "enhancements";
+constexpr std::string_view kStereoLevel = "stereo_level";
+constexpr std::string_view kBassLevel = "bass_level";
+
 }  // namespace api::keys
 
 namespace api::tokens {
@@ -66,6 +79,10 @@ constexpr std::string_view kBandDab = "dab";
 /// Values of "direction".
 constexpr std::string_view kSeekUp = "up";
 constexpr std::string_view kSeekDown = "down";
+/// Values of "active_source".
+constexpr std::string_view kSourceRadio = "radio";
+constexpr std::string_view kSourceBluetooth = "bluetooth";
+constexpr std::string_view kSourceBeep = "beep";
 
 /// Reasons of a refused request.
 constexpr std::string_view kInvalidJson = "invalid_json";

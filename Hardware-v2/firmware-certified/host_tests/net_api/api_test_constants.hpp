@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B4AF-4946-D265-C4CD
+// uses-cert: stamp-file GOLD DCA0-9B6A-C252-7032
 /// @file
 /// Values used only by the net_api host tests.
 #pragma once
@@ -76,5 +76,8 @@ constexpr std::uint32_t kHighestFmKhz = 108000;
 constexpr std::uint8_t kHighestDabIndex = 37;
 constexpr std::uint8_t kHighestAntcap = 128;
 constexpr std::uint32_t kLargestId = 4294967295U;
+
+/// Q of the first band of the factory profile.
+constexpr double kFineQ = 1.414;
 
 }  // namespace api_test
