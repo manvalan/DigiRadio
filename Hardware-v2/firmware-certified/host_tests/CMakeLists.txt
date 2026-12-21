@@ -888,9 +888,13 @@ add_library(net_api
   ../components/net_api/src/tuner_command_endpoints.cpp
   ../components/net_api/src/audio_endpoint.cpp
   ../components/net_api/src/diag_codec.cpp
-  ../components/net_api/src/diag_endpoint.cpp)
+  ../components/net_api/src/diag_endpoint.cpp
+  ../components/net_api/src/station_codec.cpp
+  ../components/net_api/src/station_endpoints.cpp
+  ../components/net_api/src/station_answers.cpp
+  ../components/net_api/src/station_reset_endpoint.cpp)
 target_include_directories(net_api PUBLIC ../components/net_api/include)
-target_link_libraries(net_api PUBLIC commands boot_core)
+target_link_libraries(net_api PUBLIC commands boot_core svc_stations)
 
 add_executable(json_reader_parse_tests net_api/json_reader_parse_tests.cpp)
 target_link_libraries(json_reader_parse_tests PRIVATE net_api GTest::gtest_main)
@@ -1190,3 +1194,18 @@ target_include_directories(compact_status_tests PRIVATE ble_maint)
 target_link_libraries(compact_status_tests PRIVATE ble_maint
   GTest::gtest_main)
 add_test(NAME compact_status_tests COMMAND compact_status_tests)
+
+add_executable(station_codec_tests net_api/station_codec_tests.cpp)
+target_link_libraries(station_codec_tests PRIVATE net_api GTest::gtest_main)
+add_test(NAME station_codec_tests COMMAND station_codec_tests)
+
+add_executable(station_reset_endpoint_tests
+  net_api/station_reset_endpoint_tests.cpp)
+target_link_libraries(station_reset_endpoint_tests PRIVATE net_api
+  GTest::gtest_main)
+add_test(NAME station_reset_endpoint_tests
+  COMMAND station_reset_endpoint_tests)
+
+add_executable(station_endpoint_tests net_api/station_endpoint_tests.cpp)
+target_link_libraries(station_endpoint_tests PRIVATE net_api GTest::gtest_main)
+add_test(NAME station_endpoint_tests COMMAND station_endpoint_tests)
