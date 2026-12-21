@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 309E-077F-5BCD-8FFA
+// uses-cert: stamp-file GOLD 0CC1-10DF-BF61-989F
 /// @file
 /// Values the BT1058 tests use.
 #pragma once
@@ -18,5 +18,8 @@ constexpr std::uint32_t kStartMs = 1000;
 
 /// Distance from the largest 32-bit time at which the wrap test starts.
 constexpr std::uint32_t kWrapMarginMs = 50;
+
+/// A number above every A2DP state of the module.
+constexpr std::uint32_t kBeyondA2dpState = 6;
 
 }  // namespace bt1058_test
