@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 05B3-B204-75CE-3B69
+// uses-cert: stamp-file GOLD C326-3FF1-9C29-B284
 /// @file
 /// Composition root of the boot path: the ESP-IDF seams, the boot classes and
 /// the order in which they are wired. Each group is built from the groups
@@ -9,12 +9,16 @@
 #include "boot/boot_loop_guard.hpp"
 #include "boot/health_endpoint.hpp"
 #include "boot/heartbeat_monitor.hpp"
+#include "boot/ota_activity_sink.hpp"
 #include "boot/ota_endpoint.hpp"
+#include "boot/periodic_compose.hpp"
 #include "boot/recovery_endpoint.hpp"
+#include "boot/roaming_service.hpp"
 #include "boot_shell/board_health_source.hpp"
 #include "boot_shell/clock_adapter.hpp"
 #include "boot_shell/confirm_task.hpp"
 #include "boot_shell/delay_adapter.hpp"
+#include "boot_shell/esp_wifi_roaming.hpp"
 #include "boot_shell/health_bridge.hpp"
 #include "boot_shell/health_probe.hpp"
 #include "boot_shell/http_server.hpp"
@@ -29,6 +33,7 @@
 #include "boot_shell/idf_ota_api.hpp"
 #include "boot_shell/idf_ota_sink.hpp"
 #include "boot_shell/idf_reset_api.hpp"
+#include "boot_shell/idf_roaming_api.hpp"
 #include "boot_shell/idf_restart_api.hpp"
 #include "boot_shell/idf_slot_table.hpp"
 #include "boot_shell/idf_task_api.hpp"
@@ -57,7 +62,7 @@ struct StorageSeams {
 };
 
 /// ESP-IDF seams of the radio and of the pins: GPIO, Wi-Fi, HTTP server.
-// uses-cert: stamp GOLD C3EB-7AF9-0291-6365
+// uses-cert: stamp GOLD A90E-6990-78D9-57BB
 struct RadioSeams {
     /// BOOT pin.
     boot_shell::IdfGpioApi gpio;
@@ -65,6 +70,8 @@ struct RadioSeams {
     boot_shell::IdfWifiApi wifi;
     /// HTTP server.
     boot_shell::IdfHttpApi http;
+    /// Link, scan and move of the station.
+    boot_shell::IdfRoamingApi roaming;
 };
 
 /// ESP-IDF seams of time and tasks: timer, delay, task creation.
@@ -122,12 +129,34 @@ struct Link {
     boot_shell::IdfTaskApi& tasks;
 };
 
+/// Roaming between the nodes of the network: the update state that it reads,
+/// the service and what the Wi-Fi task runs.
+// uses-cert: stamp GOLD 4DE2-2491-62F1-55CB
+struct Roaming {
+    /// Builds the roaming over the radio seams, the station and the sink of
+    /// the firmware image.
+    Roaming(RadioSeams& radio, boot_shell::WifiStation& station,
+            boot::IOtaSink& sink);
+
+    /// Tells whether an update is being received: wraps the sink.
+    boot::OtaActivitySink update;
+    /// Roaming interface of the core over the seam.
+    boot_shell::EspWifiRoaming radio;
+    /// Looks at the signal and moves to a better node.
+    boot::RoamingService service;
+    /// The service, at most once in every roaming poll period.
+    boot::ThrottledPeriodic poll;
+    /// What the Wi-Fi task runs: the station, then the throttled service.
+    boot::PeriodicPair loop;
+};
+
 /// HTTP side: the bridge the health route reads through, the three endpoints
 /// and the server that serves them.
-// uses-cert: stamp GOLD 7ABE-D072-FA32-BF60
+// uses-cert: stamp GOLD F660-140F-988C-2EB0
 struct Web {
-    /// Builds the endpoints and the server over the persistence and radio.
-    Web(Persistence& persistence, RadioSeams& radio);
+    /// Builds the endpoints and the server over the persistence, the radio
+    /// and the roaming whose update state wraps the upload sink.
+    Web(Persistence& persistence, RadioSeams& radio, Roaming& roaming);
 
     /// Health source the route reads; bound once the health source exists.
     boot_shell::HealthBridge bridge;
@@ -152,7 +181,7 @@ struct Diagnostics {
 };
 
 /// Groups the decisions of the boot are built over, passed as one object.
-// uses-cert: stamp GOLD 9E0A-445B-9773-62F0
+// uses-cert: stamp GOLD E1C0-9104-DFD0-61D2
 struct SupervisionParts {
     /// ESP-IDF seams of the storage, which the image state is read through.
     StorageSeams& storage;
@@ -164,11 +193,13 @@ struct SupervisionParts {
     Web& web;
     /// Self-test of the board.
     Diagnostics& diagnostics;
+    /// Roaming between the nodes of the network.
+    Roaming& roaming;
 };
 
 /// Decisions of the boot: the health source, the application, the stop
 /// condition of the loops, the confirm task and the Wi-Fi sampling task.
-// uses-cert: stamp GOLD 1FF3-E344-BBB3-A858
+// uses-cert: stamp GOLD BEA6-801E-F7E2-EAE5
 struct Supervision {
     /// Builds the decisions over the parts they are given.
     explicit Supervision(SupervisionParts parts);
@@ -202,7 +233,7 @@ struct Seams {
 
 /// The whole board, built in dependency order. It lives in the frame of the
 /// entry point, which parks instead of returning.
-// uses-cert: stamp GOLD 2518-483C-AA99-2D31
+// uses-cert: stamp GOLD 73DA-EDD7-EB6F-EEE4
 struct Board {
     /// Builds every group over the seams it holds.
     Board();
@@ -213,6 +244,8 @@ struct Board {
     Persistence persistence;
     /// Station and loopback pieces.
     Link link;
+    /// Roaming between the nodes of the network.
+    Roaming roaming;
     /// HTTP side.
     Web web;
     /// Self-test of the board.

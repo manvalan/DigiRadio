@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0A3C-516A-8792-FFB7
+// uses-cert: stamp-file GOLD 57E5-BDCB-08FE-71E5
 /// @file
 /// Values of the ESP-IDF interface the boot shell depends on: result codes,
 /// partition subtypes and the reset-cause table size.
@@ -27,6 +27,9 @@ constexpr std::int32_t kEspErrNvsInvalidLength = 0x110B;
 /// Bytes of the SSID field of the ESP-IDF station configuration, terminator
 /// included (its array holds 32 bytes).
 constexpr std::size_t kIdfSsidFieldBytes = 32;
+
+/// Bytes of the hardware address of a Wi-Fi node in ESP-IDF.
+constexpr std::size_t kIdfBssidBytes = 6;
 
 /// Bytes of the passphrase field of the ESP-IDF station configuration,
 /// terminator included (its array holds 64 bytes).
