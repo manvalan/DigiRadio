@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD EA55-9696-EAA7-C806
+// uses-cert: stamp-file GOLD 5288-8130-2351-B8CC
 /// @file
 /// Router of the commands that arrive over the maintenance BLE.
 #pragma once
@@ -11,10 +11,20 @@
 
 namespace ble_maint {
 
+/// The handlers of the Bluetooth commands. A build that does not compose the
+/// Bluetooth leaves them null, and they answer that they are not available.
+// uses-cert: stamp GOLD B699-07A7-C288-7A57
+struct BleBtEndpoints {
+    /// Reports the state of the Bluetooth module (a GET).
+    boot::IEndpoint* status = nullptr;
+    /// Opens the pairing window (a POST).
+    boot::IEndpoint* pair = nullptr;
+};
+
 /// The handlers of the commands the BLE channel admits. They are the same
 /// endpoints the HTTP server runs, so that a command does one thing whatever
 /// the channel. Every one must outlive the router.
-// uses-cert: stamp GOLD 997E-97AC-F7FD-5243
+// uses-cert: stamp GOLD CB79-ADD1-9AA8-FCD9
 struct BleEndpoints {
     /// Reports the state of the device (a GET).
     boot::IEndpoint& status;
@@ -22,11 +32,13 @@ struct BleEndpoints {
     boot::IEndpoint& wifiSet;
     /// Restarts the device on the safe image (a POST).
     boot::IEndpoint& safeRestart;
+    /// The Bluetooth commands.
+    BleBtEndpoints bt{};
 };
 
 /// Runs a command on its endpoint when the BLE filter admits it. A command
 /// that the filter denies reaches no endpoint.
-// uses-cert: stamp GOLD F401-EEF8-4569-A42B
+// uses-cert: stamp GOLD E01E-ECAC-5044-989F
 class BleCommandRouter {
 public:
     /// Routes to the given endpoints.

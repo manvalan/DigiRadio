@@ -1,6 +1,6 @@
-// uses-cert: stamp-file GOLD F3D5-1D52-5ADC-537C
+// uses-cert: stamp-file GOLD 2094-4568-C43A-6DCA
 /// @file
-/// Tests of HttpServer on the fake HTTP seam: the three routes, the listening
+/// Tests of HttpServer on the fake HTTP seam: the routes, the listening
 /// state, and the served-request rule behind isResponding().
 #include <gtest/gtest.h>
 
@@ -53,8 +53,8 @@ protected:
 
 }  // namespace
 
-// uses-cert: stamp GOLD 5618-AEDF-9772-9400
-TEST_F(HttpServerFixture, StartRegistersTheThreeBootRoutes)
+// uses-cert: stamp GOLD C7ED-C990-3DAA-DE35
+TEST_F(HttpServerFixture, StartRegistersEveryRoute)
 {
     startServer();
 
@@ -237,4 +237,55 @@ TEST_F(HttpServerFixture, OtaRouteRefusesAnEmptyBodyWithoutWriting)
     EXPECT_EQ(*status, boot::kHttpStatusBadRequest);
     EXPECT_EQ(control_.selects, 0);
     EXPECT_EQ(control_.restarts, 0);
+}
+
+/// The Bluetooth routes: the state on GET, the pairing on POST.
+// uses-cert: stamp GOLD 1D18-BCAF-C66F-1443
+TEST_F(HttpServerFixture, RegistersTheBluetoothRoutes)
+{
+    startServer();
+
+    ASSERT_EQ(http_.state.routes.size(), boot_shell_test::kBootRouteCount);
+    const auto& status =
+        http_.state.routes[boot_shell_test::kBtStatusRouteIndex];
+    EXPECT_EQ(status.path, boot::kBtStatusPath);
+    EXPECT_EQ(status.method, HttpMethod::Get);
+    const auto& pair = http_.state.routes[boot_shell_test::kBtPairRouteIndex];
+    EXPECT_EQ(pair.path, boot::kBtPairPath);
+    EXPECT_EQ(pair.method, HttpMethod::Post);
+}
+
+/// Without the Bluetooth composed, its routes answer that nothing serves them.
+// uses-cert: stamp GOLD 4C85-DE38-7AFD-58C5
+TEST_F(HttpServerFixture, BluetoothRoutesNotComposedAreNotServed)
+{
+    startServer();
+    FakeHttpExchange exchange{std::string()};
+
+    const auto status =
+        http_.deliver(HttpMethod::Post, boot::kBtPairPath, exchange);
+
+    ASSERT_TRUE(status.has_value());
+    EXPECT_EQ(*status, boot::kHttpStatusNotFound);
+}
+
+/// Composed, the routes answer with their endpoints and count as served.
+// uses-cert: stamp GOLD 22F8-6633-5F02-71D9
+TEST_F(HttpServerFixture, BluetoothRoutesAnswerWithTheirEndpoints)
+{
+    boot_shell::HttpServer server{
+        http_, boot_shell::ServerEndpoints{
+            routes_.health, routes_.recovery, upload_, routes_.maintenance,
+            boot_shell_test::kMaintenancePath,
+            {&routes_.health, &routes_.maintenance}}};
+    ASSERT_TRUE(server.start().has_value());
+    routes_.maintenance.status = boot::HttpStatus::Accepted;
+    FakeHttpExchange exchange{std::string()};
+
+    const auto status =
+        http_.deliver(HttpMethod::Post, boot::kBtPairPath, exchange);
+
+    ASSERT_TRUE(status.has_value());
+    EXPECT_EQ(*status, boot::kHttpStatusAccepted);
+    EXPECT_TRUE(server.isResponding());
 }

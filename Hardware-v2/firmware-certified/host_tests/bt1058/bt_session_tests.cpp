@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 51C8-BDD1-2DED-9E89
+// uses-cert: stamp-file GOLD C34B-1F9F-AF2E-4742
 /// @file
 /// Tests of the conversation with a powered BT1058.
 #include <gtest/gtest.h>
@@ -229,7 +229,7 @@ TEST_F(SessionFixture, OnlyOneCommandIsInFlight)
     EXPECT_EQ(write(), "AT+AUXCFG\r\n");
 }
 
-// uses-cert: stamp GOLD C0E5-DD3D-E064-FCE5
+// uses-cert: stamp GOLD 457A-8EF4-B172-4CB2
 TEST_F(SessionFixture, PairingFollowsTheSettingsAndRefusalsAreCounted)
 {
     ModuleModel model;
@@ -237,11 +237,11 @@ TEST_F(SessionFixture, PairingFollowsTheSettingsAndRefusalsAreCounted)
     session_.openPairing(nowMs_);
     EXPECT_EQ(write(), "AT+PAIR=1\r\n");
     say("ERROR");
-    EXPECT_EQ(session_.pairingRefusals(), 1);
+    EXPECT_EQ(session_.features().pairingRefusals(), 1);
     session_.closePairing();
     EXPECT_EQ(write(), "AT+PAIR=0\r\n");
     say("OK");
-    EXPECT_EQ(session_.pairingRefusals(), 1);
+    EXPECT_EQ(session_.features().pairingRefusals(), 1);
 }
 
 // uses-cert: stamp GOLD 45B0-B999-E4A3-96C8

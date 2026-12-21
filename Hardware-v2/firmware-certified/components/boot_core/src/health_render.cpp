@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C2A9-4500-9A23-D722
+// uses-cert: stamp-file GOLD 290E-FB50-ACD4-3AC6
 /// @file
 /// Fields of the health card, in the order the endpoint sends them.
 
@@ -200,6 +200,12 @@ void addRoaming(JsonObjectBuilder& json, const HealthReport& report)
 }
 
 }  // namespace
+
+// uses-cert: stamp GOLD 0F8C-C61F-BDCC-92A1
+std::string_view btStatusName(BtStatus status) noexcept
+{
+    return nameOf(kBtNames, status);
+}
 
 // uses-cert: stamp GOLD 97B2-3F36-FE6A-41CE
 std::string renderHealth(const HealthReport& report, const BuildInfo& build)

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3B24-FB7B-E96D-06BE
+// uses-cert: stamp-file GOLD 7CE4-A4D0-7859-5779
 /// @file
 /// Status lines of the boot path, one per status code it uses. The table is
 /// data only: the lookup lives in http_status_line.cpp.
@@ -23,8 +23,9 @@ struct StatusLineEntry {
 };
 
 /// Lines of the status codes the boot path answers with.
-constexpr std::array<StatusLineEntry, 8> kStatusLines{{
+constexpr std::array<StatusLineEntry, 9> kStatusLines{{
     {boot::kHttpStatusOk, "200 OK"},
+    {boot::kHttpStatusAccepted, "202 Accepted"},
     {boot::kHttpStatusBadRequest, "400 Bad Request"},
     {boot::kHttpStatusForbidden, "403 Forbidden"},
     {boot::kHttpStatusNotFound, "404 Not Found"},

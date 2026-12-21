@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 797B-F1C8-3F07-FEE0
+// uses-cert: stamp-file GOLD A9B2-3E62-375C-61FF
 /// @file
 /// Command registry: which command may arrive over which channel.
 #pragma once
@@ -34,6 +34,10 @@ enum class CommandId : std::uint8_t {
     WriteEeprom,
     /// Writes the external flash.
     WriteExternalFlash,
+    /// Reports the state of the Bluetooth module. Read-only.
+    BtStatus,
+    /// Opens the Bluetooth pairing window.
+    BtPair,
 };
 
 /// The channels a command can arrive over.
@@ -68,6 +72,8 @@ enum class SideEffect : std::uint8_t {
     Erase,
     /// Writes a memory chip.
     MemoryWrite,
+    /// Makes the Bluetooth module visible for a limited time.
+    RadioVisibility,
 };
 
 /// One bit per channel, set when the channel admits the command.
@@ -110,6 +116,8 @@ constexpr std::array<CommandRule, kCommandCount> kCommandTable{{
     {CommandId::EraseNvs, kHttpOnly, SideEffect::Erase},
     {CommandId::WriteEeprom, kHttpOnly, SideEffect::MemoryWrite},
     {CommandId::WriteExternalFlash, kHttpOnly, SideEffect::MemoryWrite},
+    {CommandId::BtStatus, kBothChannels, SideEffect::ReadOnly},
+    {CommandId::BtPair, kBothChannels, SideEffect::RadioVisibility},
 }};
 
 /// The table row of a command, or nothing when the id is not in the table.
@@ -151,7 +159,7 @@ constexpr std::size_t countAllowedOn(Channel channel)
 
 // The BLE channel is the least trusted one: the static checks below make the
 // build fail if a writing, confirming or erasing command ever reaches it, or
-// if the admitted set drifts from the four commands the product approved.
+// if the admitted set drifts from the commands the product approved.
 static_assert(allows(CommandId::Ota, Channel::Ble) == Verdict::Denied,
               "Ota must not be admitted over BLE");
 static_assert(allows(CommandId::ConfirmImage, Channel::Ble) == Verdict::Denied,
@@ -173,6 +181,10 @@ static_assert(allows(CommandId::WifiSet, Channel::Ble) == Verdict::Allowed,
               "WifiSet must be admitted over BLE");
 static_assert(allows(CommandId::SafeRestart, Channel::Ble) == Verdict::Allowed,
               "SafeRestart must be admitted over BLE");
+static_assert(allows(CommandId::BtStatus, Channel::Ble) == Verdict::Allowed,
+              "BtStatus must be admitted over BLE");
+static_assert(allows(CommandId::BtPair, Channel::Ble) == Verdict::Allowed,
+              "BtPair must be admitted over BLE");
 static_assert(countAllowedOn(Channel::Ble) == kBleAllowedCount,
               "BLE must admit exactly the approved commands");
 

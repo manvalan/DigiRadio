@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 12E6-AE42-2268-A020
+// uses-cert: stamp-file GOLD BEB9-0197-3223-3D57
 /// @file
 /// Fakes of the seams of the BT1058 service, and the rig that ties them.
 #pragma once
@@ -109,11 +109,11 @@ public:
 };
 
 /// Fixture: the service over the fakes.
-// uses-cert: stamp GOLD 09C0-5879-56B4-D76A
+// uses-cert: stamp GOLD 467D-5818-7957-09B9
 class ServiceFixture : public ::testing::Test {
 protected:
     /// The fakes the service works with.
-    // uses-cert: stamp GOLD B381-E9C1-E0C4-1CD5
+    // uses-cert: stamp GOLD CE4A-E69A-7349-B328
     struct Board {
         /// What passed on the UART.
         UartLog log;
@@ -125,11 +125,16 @@ protected:
         FakeAnalog analog;
         /// Where the status is published.
         boot::BtStatusCell cell;
+        /// Where a command asks for pairing.
+        bt1058::BtPairRequestCell pairRequest;
+        /// Where the A2DP state and the window are published.
+        bt1058::BtLinkStateCell link;
     };
 
     Board board_;
     bt1058::Bt1058Service service_{
-        {board_.uart, board_.pins, board_.analog, board_.cell}};
+        {board_.uart, board_.pins, board_.analog, board_.cell,
+         board_.pairRequest, board_.link}};
     std::uint32_t nowMs_ = kStartMs;
 
     // uses-cert: stamp GOLD 633B-4B26-10D9-EAEB

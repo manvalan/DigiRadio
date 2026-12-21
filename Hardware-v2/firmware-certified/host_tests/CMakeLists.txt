@@ -767,3 +767,20 @@ add_executable(bt_service_tests bt1058/bt_service_tests.cpp)
 target_include_directories(bt_service_tests PRIVATE bt1058)
 target_link_libraries(bt_service_tests PRIVATE bt1058 GTest::gtest_main)
 add_test(NAME bt_service_tests COMMAND bt_service_tests)
+
+# 7.B.7: pairing and A2DP of the module, and the Bluetooth commands.
+target_sources(bt1058 PRIVATE
+  ../components/bt1058/src/bt_link_features.cpp)
+target_sources(bt1058 PRIVATE
+  ../components/bt1058/src/bt_remote_cells.cpp
+  ../components/bt1058/src/bt_endpoints.cpp)
+target_sources(boot_core PRIVATE
+  ../components/boot_core/src/unserved_endpoint.cpp)
+target_sources(boot_shell_logic PRIVATE
+  ../components/boot_shell/src/bt_routes.cpp)
+
+add_executable(bt_command_tests bt1058/bt_command_tests.cpp)
+target_include_directories(bt_command_tests PRIVATE bt1058)
+target_link_libraries(bt_command_tests PRIVATE bt1058 ble_maint
+  GTest::gtest_main)
+add_test(NAME bt_command_tests COMMAND bt_command_tests)

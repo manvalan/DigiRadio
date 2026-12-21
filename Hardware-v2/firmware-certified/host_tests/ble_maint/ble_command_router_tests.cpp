@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0400-1C2D-E74F-BF55
+// uses-cert: stamp-file GOLD 7AE0-C719-203B-6405
 /// @file
 /// Host tests of the command router of the maintenance BLE: the filter decides
 /// which command reaches which endpoint, and a denied command reaches none.
@@ -63,16 +63,18 @@ constexpr std::array kDenied = {
     CommandId::WriteEeprom, CommandId::WriteExternalFlash,
 };
 
-/// Fixture: a router over three named endpoints.
-// uses-cert: stamp GOLD 4D84-07F3-8C30-518E
+/// Fixture: a router over five named endpoints.
+// uses-cert: stamp GOLD 7EE6-7BF7-6DF3-FD86
 class RouterFixture : public ::testing::Test {
 protected:
     EndpointLog log_;
     NamedEndpoint status_{"status", log_};
     NamedEndpoint wifiSet_{"wifi-set", log_};
     NamedEndpoint safeRestart_{"safe-restart", log_};
-    ble_maint::BleCommandRouter router_{
-        ble_maint::BleEndpoints{status_, wifiSet_, safeRestart_}};
+    NamedEndpoint btStatus_{"bt-status", log_};
+    NamedEndpoint btPair_{"bt-pair", log_};
+    ble_maint::BleCommandRouter router_{ble_maint::BleEndpoints{
+        status_, wifiSet_, safeRestart_, {&btStatus_, &btPair_}}};
 };
 
 }  // namespace
@@ -125,5 +127,29 @@ TEST_F(RouterFixture, UnknownCommandIsForbidden)
 TEST_F(RouterFixture, DiagIsNotAvailableYet)
 {
     EXPECT_EQ(router_.run(CommandId::Diag, {}).status, HttpStatus::NotFound);
+    EXPECT_EQ(log_.calls, 0U);
+}
+
+/// bt-status is a GET and bt-pair a POST, each on its own endpoint.
+// uses-cert: stamp GOLD 3633-5045-70B4-5F63
+TEST_F(RouterFixture, BluetoothCommandsReachTheirEndpoints)
+{
+    EXPECT_EQ(router_.run(CommandId::BtStatus, {}).body, "bt-status");
+    EXPECT_EQ(log_.method, HttpMethod::Get);
+    EXPECT_EQ(router_.run(CommandId::BtPair, {}).body, "bt-pair");
+    EXPECT_EQ(log_.method, HttpMethod::Post);
+}
+
+/// Without the Bluetooth composed, its commands answer that nothing serves
+/// them.
+// uses-cert: stamp GOLD 9D24-0BF3-EB55-3079
+TEST_F(RouterFixture, BluetoothCommandsNotComposedAreNotServed)
+{
+    ble_maint::BleCommandRouter router{
+        ble_maint::BleEndpoints{status_, wifiSet_, safeRestart_}};
+
+    EXPECT_EQ(router.run(CommandId::BtStatus, {}).status,
+              HttpStatus::NotFound);
+    EXPECT_EQ(router.run(CommandId::BtPair, {}).status, HttpStatus::NotFound);
     EXPECT_EQ(log_.calls, 0U);
 }

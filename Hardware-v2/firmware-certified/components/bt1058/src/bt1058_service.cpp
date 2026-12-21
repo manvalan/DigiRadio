@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A6ED-7F22-57D3-0F4E
+// uses-cert: stamp-file GOLD 00EA-00EB-55D3-FB6F
 /// @file
 /// Periodic service of the BT1058.
 
@@ -29,13 +29,13 @@ bool wroteLine(platform::IUart& uart, std::string_view line)
 
 }  // namespace
 
-// uses-cert: stamp GOLD D1F6-3F04-6225-2E3A
+// uses-cert: stamp GOLD 73B0-FE25-F562-73D8
 Bt1058Service::Bt1058Service(const Bt1058ServiceParts& parts) noexcept
     : parts_(parts), sequencer_(parts.pins)
 {
 }
 
-// uses-cert: stamp GOLD 5167-A6E8-A97D-546A
+// uses-cert: stamp GOLD F177-12B0-A521-0290
 void Bt1058Service::tick(std::uint32_t nowMs)
 {
     if (run_ == Run::Stopped) {
@@ -50,21 +50,35 @@ void Bt1058Service::tick(std::uint32_t nowMs)
     }
     sequencer_.tick(nowMs, BtSignals{analog, session_.moduleSignal()});
     session_.consumeSignal();
+    // Before the tick of the session: in a phase without a module, the
+    // window just asked for is dropped at once.
+    parts_.pairRequest.passTo(session_, nowMs);
     session_.tick(nowMs, sequencer_.phase());
     writeNextLine(nowMs);
-    parts_.status.set(session_.status(sequencer_.phase()));
+    publish();
 }
 
-// uses-cert: stamp GOLD 9308-F0F1-BE63-6DB1
+// uses-cert: stamp GOLD 8C77-D13E-DCDF-272F
 void Bt1058Service::shutDown()
 {
     parts_.pins.set(BtPin::Reset, BtPinMode::Float);
     parts_.pins.set(BtPin::SysCtrl, BtPinMode::Float);
     parts_.status.set(boot::BtStatus::Stopped);
+    parts_.link.set(A2dpState::Unknown, BtPairing::Closed);
     run_ = Run::Stopped;
 }
 
-// uses-cert: stamp GOLD 4382-C3B1-7D87-24FB
+// uses-cert: stamp GOLD 16CB-607A-44B8-0CBF
+void Bt1058Service::publish()
+{
+    parts_.status.set(session_.status(sequencer_.phase()));
+    const BtLinkFeatures& features = session_.features();
+    parts_.link.set(features.a2dp(), features.isPairingOpen()
+                                         ? BtPairing::Open
+                                         : BtPairing::Closed);
+}
+
+// uses-cert: stamp GOLD 6EB4-FFFD-CE71-323F
 void Bt1058Service::readModule(std::uint32_t nowMs)
 {
     std::array<std::uint8_t, kBtReadChunkBytes> buffer{};
@@ -78,7 +92,7 @@ void Bt1058Service::readModule(std::uint32_t nowMs)
     }
 }
 
-// uses-cert: stamp GOLD BAD9-1B94-8F6C-ED79
+// uses-cert: stamp GOLD 4601-0788-1984-69C4
 void Bt1058Service::takeLines(std::uint32_t nowMs)
 {
     while (lines_.hasLine()) {
@@ -87,7 +101,7 @@ void Bt1058Service::takeLines(std::uint32_t nowMs)
     }
 }
 
-// uses-cert: stamp GOLD D4BA-1E0F-1E67-E71E
+// uses-cert: stamp GOLD C1AD-2E49-AE9D-8B4B
 void Bt1058Service::writeNextLine(std::uint32_t nowMs)
 {
     const auto outgoing = session_.nextLine(nowMs);

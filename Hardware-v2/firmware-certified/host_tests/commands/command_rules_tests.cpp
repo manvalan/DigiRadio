@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6631-E2D2-CCF9-C439
+// uses-cert: stamp-file GOLD 096F-0679-5281-1C38
 /// @file
 /// Host tests of the command registry: every command on every channel.
 
@@ -40,6 +40,8 @@ constexpr std::array<ExpectedVerdicts, commands::kCommandCount> kExpected{{
     {CommandId::EraseNvs, Verdict::Allowed, Verdict::Denied},
     {CommandId::WriteEeprom, Verdict::Allowed, Verdict::Denied},
     {CommandId::WriteExternalFlash, Verdict::Allowed, Verdict::Denied},
+    {CommandId::BtStatus, Verdict::Allowed, Verdict::Allowed},
+    {CommandId::BtPair, Verdict::Allowed, Verdict::Allowed},
 }};
 
 /// True when the side effect writes, erases or confirms an image or a memory,
@@ -71,8 +73,8 @@ TEST(CommandRules, EveryCommandIsAllowedOverHttp)
     }
 }
 
-// uses-cert: stamp GOLD 14EE-94D3-9D6E-C9F3
-TEST(CommandRules, BleAdmitsOnlyStatusDiagWifiSetAndSafeRestart)
+// uses-cert: stamp GOLD 2907-7D8F-24A6-CFE3
+TEST(CommandRules, BleAdmitsOnlyTheApprovedCommands)
 {
     for (const ExpectedVerdicts& expected : kExpected) {
         EXPECT_EQ(commands::allows(expected.id, Channel::Ble), expected.ble);
@@ -105,4 +107,18 @@ TEST(CommandRules, TableHasOneRowPerCommandInOrder)
         EXPECT_EQ(commands::kCommandTable[index].id,
                   static_cast<CommandId>(index));
     }
+}
+
+// The Bluetooth has these two commands and no other: none hands text to the
+// module.
+// uses-cert: stamp GOLD 558C-32F5-8A81-C2A8
+TEST(CommandRules, TheBluetoothHasNoPassthroughCommand)
+{
+    const auto first = static_cast<std::size_t>(CommandId::BtStatus);
+    const auto second = static_cast<std::size_t>(CommandId::BtPair);
+    ASSERT_EQ(second + 1, commands::kCommandCount);
+    ASSERT_EQ(first + 1, second);
+    EXPECT_EQ(commands::kCommandTable[first].sideEffect, SideEffect::ReadOnly);
+    EXPECT_EQ(commands::kCommandTable[second].sideEffect,
+              SideEffect::RadioVisibility);
 }

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DD6C-743E-BC79-F6BF
+// uses-cert: stamp-file GOLD 4D69-C503-9194-2E65
 /// @file
 /// The conversation with a powered BT1058, with no input or output.
 #pragma once
@@ -7,11 +7,10 @@
 #include <optional>
 #include <string_view>
 
-#include "bt1058/a2dp_tracker.hpp"
 #include "bt1058/bt_command_channel.hpp"
 #include "bt1058/bt_event.hpp"
+#include "bt1058/bt_link_features.hpp"
 #include "bt1058/bt_link_watch.hpp"
-#include "bt1058/bt_pairing_window.hpp"
 #include "bt1058/bt_power_sequencer.hpp"
 #include "bt1058/bt_settings_supervisor.hpp"
 #include "boot/bt_status.hpp"
@@ -32,7 +31,7 @@ struct BtOutgoing {
 /// writes the ones of nextLine() and tells the phase of the power sequence.
 /// One command is in flight at a time: any in phase Ready, only the ping in
 /// phase WaitingModule. Off, ResetLow and NoAnswer drop the pairing window.
-// uses-cert: stamp GOLD EF67-2D0F-274D-C325
+// uses-cert: stamp GOLD B974-E6C6-28A1-A090
 class BtModuleSession {
 public:
     /// Takes in one line of the module.
@@ -61,8 +60,8 @@ public:
     /// Ends the visibility for pairing.
     void closePairing() noexcept;
 
-    /// How many pairing commands the module refused.
-    [[nodiscard]] std::uint32_t pairingRefusals() const noexcept;
+    /// The pairing window and the A2DP state, to be read.
+    [[nodiscard]] const BtLinkFeatures& features() const noexcept;
 
     /// Where the module is, for the health card.
     [[nodiscard]] boot::BtStatus status(BtPhase phase) const noexcept;
@@ -73,11 +72,9 @@ private:
 
     BtCommandChannel channel_;
     BtSettingsSupervisor settings_;
-    BtPairingWindow pairing_;
-    A2dpTracker tracker_;
+    BtLinkFeatures features_;
     BtLinkWatch link_;
     BtPhase phase_ = BtPhase::Off;
-    std::uint32_t pairingRefusals_ = 0;
 };
 
 }  // namespace bt1058

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A7CD-6062-79A5-A297
+// uses-cert: stamp-file GOLD 440C-61C0-83AE-BE91
 /// @file
 /// Value types of the HTTP requests and answers the boot path handles.
 #pragma once
@@ -16,6 +16,7 @@ enum class HttpMethod { Get, Post };
 /// Status codes the boot-path endpoints answer with.
 enum class HttpStatus : std::uint16_t {
     Ok = kHttpStatusOk,
+    Accepted = kHttpStatusAccepted,
     BadRequest = kHttpStatusBadRequest,
     Forbidden = kHttpStatusForbidden,
     NotFound = kHttpStatusNotFound,
