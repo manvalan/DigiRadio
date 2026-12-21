@@ -11,7 +11,7 @@ namespace dsp_ports {
 
 /// Shows the sound the program is downloaded with and refuses any other. It
 /// commands nothing.
-// uses-cert: stamp GOLD 13FE-0CAA-249B-CC05
+// uses-cert: stamp GOLD A9D9-C3FC-E2AD-F343
 class FactorySound final : public ISoundSection {
 public:
     /// Always the sound of the program.

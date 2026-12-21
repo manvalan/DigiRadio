@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B0C2-130A-9D5E-49F2
+// uses-cert: stamp-file GOLD 095A-70DC-A794-6519
 /// @file
 /// Host tests of the audio control over the DSP task.
 
@@ -6,11 +6,11 @@
 
 #include <variant>
 
-#include "audio_test_profile.hpp"
 #include "dsp_ports/audio_control_adapter.hpp"
 #include "dsp_ports/factory_sound.hpp"
 #include "dsp_ports_test_constants.hpp"
 #include "scripted_dsp.hpp"
+#include "shown_profile.hpp"
 #include "task_bench.hpp"
 
 namespace {
@@ -42,10 +42,10 @@ struct AdapterBench {
 };
 
 /// A profile the device can apply, from this source.
-// uses-cert: stamp GOLD 6A9B-37D8-A42C-FEE4
+// uses-cert: stamp GOLD 3457-F73A-F9B8-A307
 api::AudioProfileView asking(api::AudioSource source)
 {
-    api::AudioProfileView profile = api_test::factoryProfile();
+    api::AudioProfileView profile = dsp_ports::test::shownProfile();
     profile.source = source;
     profile.master = {
         dsp_ports::test::kAskedDb, dsp_ports::test::kAskedDb};

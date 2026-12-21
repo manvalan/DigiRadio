@@ -1,16 +1,68 @@
-// uses-cert: stamp-file GOLD 8739-FA0E-5CE9-951F
+// uses-cert: stamp-file GOLD F687-C6CC-3085-3F13
 /// @file
 /// The sound section of a device whose equalizer cannot be written yet.
 
 #include "dsp_ports/factory_sound.hpp"
 
 #include <algorithm>
+#include <cmath>
+#include <cstdint>
 
+#include "dsp/eq_default_v5_constants.hpp"
 #include "dsp_ports/dsp_ports_constants.hpp"
 
 namespace dsp_ports {
 
 namespace {
+
+static_assert(dsp::kEqDefaultV5Peaks.size() + 1 == api::kEqBandCount,
+              "bands of the app are stages 0 onwards of the program");
+
+/// The value to the nearest of so many steps per unit.
+// uses-cert: stamp GOLD 1BDB-6A79-8467-2696
+double atResolution(double value, double steps)
+{
+    return std::round(value * steps) / steps;
+}
+
+/// Centre in the whole Hz of the profile.
+// uses-cert: stamp GOLD 9024-8522-E120-1C70
+std::uint32_t wholeHz(const dsp::EqCentre& centre)
+{
+    return static_cast<std::uint32_t>(std::lround(centre.hertz()));
+}
+
+/// The high pass as the app sees it: no gain, and locked.
+// uses-cert: stamp GOLD 3C71-04F5-B460-7196
+api::EqBandView shown(const dsp::EqDefaultHighPass& stage)
+{
+    return {0, wholeHz(stage.centre),
+            atResolution(stage.quality.factor(), kQStepsPerUnit), true};
+}
+
+/// A peaking stage as the app sees it.
+// uses-cert: stamp GOLD 446F-5555-E700-D2B8
+api::EqBandView shown(const dsp::EqDefaultPeak& stage)
+{
+    return {atResolution(stage.boost.decibels(), kGainStepsPerDb),
+            wholeHz(stage.centre),
+            atResolution(stage.quality.factor(), kQStepsPerUnit), false};
+}
+
+/// The sound the program is downloaded with.
+// uses-cert: stamp GOLD 6FC5-48DD-FDBD-32E3
+SoundView programSound()
+{
+    SoundView sound;
+    sound.eq.front() = shown(dsp::kEqDefaultV5HighPass);
+    std::ranges::transform(
+        dsp::kEqDefaultV5Peaks, sound.eq.begin() + 1,
+        [](const dsp::EqDefaultPeak& stage) { return shown(stage); });
+    sound.enhancements = {
+        static_cast<std::uint8_t>(dsp::kDefaultV5StereoLevel.percent()),
+        static_cast<std::uint8_t>(dsp::kDefaultV5BassLevel.percent())};
+    return sound;
+}
 
 /// True when two bands sound the same; locked is only shown to the app.
 // uses-cert: stamp GOLD 9B6F-499A-A98D-7E06
@@ -31,19 +83,19 @@ bool sameLevels(const api::EnhancementsView& left,
 
 }  // namespace
 
-// uses-cert: stamp GOLD DB13-FD41-228D-EA33
+// uses-cert: stamp GOLD CE47-E7F4-4A90-EC9A
 std::expected<SoundView, api::PortFailure> FactorySound::current() const
 {
-    return SoundView{kV5EqBands, kV5Enhancements};
+    return programSound();
 }
 
-// uses-cert: stamp GOLD 695C-CE8B-495A-687C
+// uses-cert: stamp GOLD D4BC-9BE9-400F-4957
 std::expected<void, api::PortFailure> FactorySound::apply(
     const SoundView& sound)
 {
-    const bool factory =
-        std::ranges::equal(sound.eq, kV5EqBands, sameSound)
-        && sameLevels(sound.enhancements, kV5Enhancements);
+    const SoundView own = programSound();
+    const bool factory = std::ranges::equal(sound.eq, own.eq, sameSound)
+        && sameLevels(sound.enhancements, own.enhancements);
     if (!factory) {
         return std::unexpected(api::PortFailure::Rejected);
     }

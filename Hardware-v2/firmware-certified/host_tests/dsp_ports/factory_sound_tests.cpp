@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1A33-7B36-156D-2B88
+// uses-cert: stamp-file GOLD 69A7-62BD-A21F-5861
 /// @file
 /// Host tests of the sound section of a device that cannot write it.
 
@@ -32,6 +32,26 @@ bool refused(Change change)
 }
 
 }  // namespace
+
+/// The bands and levels of program v5, not those of the legacy profile.
+// uses-cert: stamp GOLD EAF8-1FDF-55DC-6F4F
+TEST(FactorySound, ShowsTheSoundOfTheProgram)
+{
+    using namespace dsp_ports::test;
+    dsp_ports::FactorySound factory;
+    const auto sound = factory.current();
+    ASSERT_TRUE(sound);
+    for (std::size_t band = 0; band < api::kEqBandCount; ++band) {
+        const api::EqBandView& shown = sound->eq.at(band);
+        const api::EqBandView& wanted = kShownBands[band];
+        EXPECT_EQ(shown.gainDb, wanted.gainDb) << band;
+        EXPECT_EQ(shown.centerHz, wanted.centerHz) << band;
+        EXPECT_EQ(shown.q, wanted.q) << band;
+        EXPECT_EQ(shown.locked, wanted.locked) << band;
+    }
+    EXPECT_EQ(sound->enhancements.stereoLevel, kShownLevel);
+    EXPECT_EQ(sound->enhancements.bassLevel, kShownLevel);
+}
 
 /// What it shows it accepts.
 // uses-cert: stamp GOLD 306E-A9F2-00D1-F2AB
