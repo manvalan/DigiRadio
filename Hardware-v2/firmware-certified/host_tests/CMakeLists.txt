@@ -511,3 +511,12 @@ execute_process(COMMAND uses-certifier cmake-module
                 COMMAND_ERROR_IS_FATAL ANY)
 include(${USES_CERTIFIER_MODULE})
 uses_certifier_check(PROJECT_DIR "${CMAKE_CURRENT_SOURCE_DIR}/..")
+
+add_library(dsp_core ../components/dsp_core/src/spi_frame.cpp)
+target_include_directories(dsp_core PUBLIC ../components/dsp_core/include)
+
+add_executable(dsp_core_tests
+  dsp_core/spi_frame_tests.cpp
+  dsp_core/dsp_constants_tests.cpp)
+target_link_libraries(dsp_core_tests PRIVATE dsp_core GTest::gtest_main)
+add_test(NAME dsp_core_tests COMMAND dsp_core_tests)

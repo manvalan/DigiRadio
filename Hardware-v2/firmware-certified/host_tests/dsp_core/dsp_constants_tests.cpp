@@ -1,0 +1,44 @@
+// uses-cert: stamp-file GOLD 870D-E1C4-A3D9-CD1E
+/// @file
+/// Host tests that pin the ADAU1452 register values to the data sheet.
+
+#include <gtest/gtest.h>
+
+#include "dsp/dsp_constants.hpp"
+#include "dsp_test_constants.hpp"
+
+/// Every register address equals the value of data sheet Rev. D.
+// uses-cert: stamp GOLD A3C8-AD11-5C88-3109
+TEST(DspConstants, RegisterAddressesMatchTheDataSheet)
+{
+    EXPECT_EQ(dsp::kRegPllCtrl0, dsp::test::kPllCtrl0Address);
+    EXPECT_EQ(dsp::kRegPllEnable, dsp::test::kPllEnableAddress);
+    EXPECT_EQ(dsp::kRegHibernate, dsp::test::kHibernateAddress);
+    EXPECT_EQ(dsp::kRegStartCore, dsp::test::kStartCoreAddress);
+    EXPECT_EQ(dsp::kRegCoreStatus, dsp::test::kCoreStatusAddress);
+    EXPECT_EQ(dsp::kRegPanicFlag, dsp::test::kPanicFlagAddress);
+    EXPECT_EQ(dsp::kRegPanicCode, dsp::test::kPanicCodeAddress);
+    EXPECT_EQ(dsp::kRegSoftReset, dsp::test::kSoftResetAddress);
+    EXPECT_EQ(dsp::kRegSerialByte50, dsp::test::kSerialByte50Address);
+}
+
+/// Memory zones, safeload registers and limits equal the data sheet.
+// uses-cert: stamp GOLD 5BC8-5256-EED7-AA3F
+TEST(DspConstants, ZonesAndLimitsMatchTheDataSheet)
+{
+    EXPECT_EQ(dsp::kProgramFirst, dsp::test::kProgramFirstAddress);
+    EXPECT_EQ(dsp::kProgramEnd, dsp::test::kProgramEndAddress);
+    EXPECT_EQ(dsp::kSafeloadData, dsp::test::kSafeloadDataAddress);
+    EXPECT_EQ(dsp::kSafeloadTarget, dsp::test::kSafeloadTargetAddress);
+    EXPECT_EQ(dsp::kSafeloadCount, dsp::test::kSafeloadCountAddress);
+    EXPECT_EQ(dsp::kSafeloadMaxWords, dsp::test::kSafeloadWords);
+    EXPECT_EQ(dsp::kBlockMaxBytes, dsp::test::kBlockMaxBytes);
+}
+
+/// The two health values the checks wait for.
+// uses-cert: stamp GOLD D166-A753-14C2-AD55
+TEST(DspConstants, ExpectedStatusValuesMatchTheBoardFindings)
+{
+    EXPECT_EQ(dsp::kPllLockedValue, dsp::test::kPllLocked);
+    EXPECT_EQ(dsp::kCoreRunningValue, dsp::test::kCoreRunning);
+}
