@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 870D-E1C4-A3D9-CD1E
+// uses-cert: stamp-file GOLD 0268-891C-054F-ACEC
 /// @file
 /// Host tests that pin the ADAU1452 register values to the data sheet.
 
@@ -41,4 +41,13 @@ TEST(DspConstants, ExpectedStatusValuesMatchTheBoardFindings)
 {
     EXPECT_EQ(dsp::kPllLockedValue, dsp::test::kPllLocked);
     EXPECT_EQ(dsp::kCoreRunningValue, dsp::test::kCoreRunning);
+}
+
+/// The waits and the slave-select toggles of the SPI-only boot.
+// uses-cert: stamp GOLD 0B33-246F-AF1B-0AB6
+TEST(DspConstants, SpiBootTimingMatchesTheDataSheet)
+{
+    EXPECT_EQ(dsp::kResetLowMs, dsp::test::kResetLowWaitMs);
+    EXPECT_EQ(dsp::kPllLockWaitMs, dsp::test::kLockWaitMs);
+    EXPECT_EQ(dsp::kSpiToggleWrites, dsp::test::kToggleWrites);
 }

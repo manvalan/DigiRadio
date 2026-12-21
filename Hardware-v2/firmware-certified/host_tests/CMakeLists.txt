@@ -513,6 +513,9 @@ include(${USES_CERTIFIER_MODULE})
 uses_certifier_check(PROJECT_DIR "${CMAKE_CURRENT_SOURCE_DIR}/..")
 
 add_library(dsp_core
+  ../components/dsp_core/src/adau_boot.cpp
+  ../components/dsp_core/src/adau_registers.cpp
+  ../components/dsp_core/src/dsp_run_state.cpp
   ../components/dsp_core/src/fixed_point.cpp
   ../components/dsp_core/src/healthy_read.cpp
   ../components/dsp_core/src/safeload.cpp
@@ -520,6 +523,8 @@ add_library(dsp_core
 target_include_directories(dsp_core PUBLIC ../components/dsp_core/include)
 
 add_executable(dsp_core_tests
+  dsp_core/adau_boot_tests.cpp
+  dsp_core/adau_registers_tests.cpp
   dsp_core/dsp_constants_tests.cpp
   dsp_core/fixed_point_tests.cpp
   dsp_core/healthy_read_tests.cpp

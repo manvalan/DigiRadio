@@ -105,5 +105,18 @@ constexpr double kDbDivisor = 20.0;
 
 /// Highest gain accepted for a parameter cell, in dB.
 constexpr double kMaxGainDb = 12.0;
+/// Bytes of a 16-bit register.
+constexpr std::size_t kRegisterBytes = 2;
+
+/// Time the reset line is held low at the start.
+constexpr std::uint32_t kResetLowMs = 10;
+
+/// Wait after the reset is released, before the port is used: the PLL lock
+/// takes at most 10.666 ms (data sheet Table 27).
+constexpr std::uint32_t kPllLockWaitMs = 11;
+
+/// Dummy writes after reset. Each pulses the slave select once; three pulses
+/// put the slave port in SPI mode (data sheet, SPI slave port section).
+constexpr std::size_t kSpiToggleWrites = 3;
 
 }  // namespace dsp

@@ -94,5 +94,22 @@ constexpr std::array<double, 5> kRoundTripValues{
 /// Accepted error of a converted gain, in LSB, and of a round trip.
 constexpr std::int32_t kGainToleranceLsb = 4;
 constexpr double kOneLsb = 0x1p-24;
+/// Waits of the SPI-mode boot, in milliseconds (Table 27: lock 10.666 ms).
+constexpr std::uint32_t kResetLowWaitMs = 10;
+constexpr std::uint32_t kLockWaitMs = 11;
+constexpr std::size_t kToggleWrites = 3;
+
+/// A 16-bit value with distinct bytes, to catch a swapped byte order.
+constexpr std::uint16_t kDistinctValue = 0xA55A;
+constexpr std::uint8_t kDistinctValueHigh = 0xA5;
+constexpr std::uint8_t kDistinctValueLow = 0x5A;
+
+/// Ordinals of the bus call that a test makes fail.
+constexpr std::size_t kFirstCall = 1;
+constexpr std::size_t kSecondCall = 2;
+constexpr std::size_t kThirdCall = 3;
+
+/// A core status that is neither silent nor "running".
+constexpr std::uint16_t kStoppedCore = 0x0002;
 
 }  // namespace dsp::test
