@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 485B-8F38-9ACE-7451
+// uses-cert: stamp-file GOLD E5FD-8E81-CD64-582A
 /// @file
 /// Ports the source selection drives, and the errors of a selection.
 #pragma once
@@ -6,6 +6,8 @@
 #include <cstdint>
 #include <expected>
 
+#include "core/power_epoch.hpp"
+#include "core/quantity.hpp"
 #include "svc/audio_source.hpp"
 #include "svc/volume_port.hpp"
 
@@ -50,7 +52,7 @@ public:
 };
 
 /// Tells whether the analog supply is on. It cannot switch it.
-// uses-cert: stamp GOLD C807-862A-597B-BF26
+// uses-cert: stamp GOLD F293-8FCA-2C3C-951E
 class IAnalogStatus {
 public:
     /// Lets the concrete status release its resources.
@@ -59,19 +61,19 @@ public:
     /// True while the analog supply is on.
     [[nodiscard]] virtual bool analogOn() const = 0;
 
-    /// How many times the supply was switched on. Only a change matters.
-    [[nodiscard]] virtual std::uint32_t powerCycles() const = 0;
+    /// Which power-on of the supply is the current one.
+    [[nodiscard]] virtual core::PowerEpoch powerEpoch() const = 0;
 };
 
 /// Lets real time pass.
-// uses-cert: stamp GOLD 2100-490B-8741-68F0
+// uses-cert: stamp GOLD 6CAF-F5F2-DC70-B0D1
 class IWait {
 public:
     /// Lets the concrete wait release its resources.
     virtual ~IWait() = default;
 
-    /// Returns only after at least this many milliseconds.
-    virtual void wait(std::uint32_t ms) = 0;
+    /// Returns only after at least this long.
+    virtual void wait(core::Delay<core::ms> time) = 0;
 };
 
 /// The ports the source selection drives; all must outlive the selector.

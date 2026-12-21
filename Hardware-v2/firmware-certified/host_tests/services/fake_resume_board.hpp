@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CBE8-41F7-207F-895A
+// uses-cert: stamp-file GOLD 9FB6-1146-79F1-05B3
 /// @file
 /// The board the restore drives: it logs every call and fails on request.
 #pragma once
@@ -18,10 +18,10 @@
 namespace svc_test {
 
 /// The state of the fake board, set and read by the test.
-// uses-cert: stamp GOLD B4B2-3D25-3515-E66B
+// uses-cert: stamp GOLD CBA1-B1D8-B31A-E223
 struct BoardScript {
     bool analogOn{true};
-    std::uint32_t cycles{1};
+    core::PowerEpoch epoch{core::PowerEpoch::first().next()};
     std::optional<svc::VolumeError> volumeFailure;
     std::optional<svc::SourceResumeError> syncFailure;
     std::optional<svc::SourceResumeError> chosenFailure;
@@ -30,7 +30,7 @@ struct BoardScript {
 };
 
 /// Volume, source, tuner and analog supply in one.
-// uses-cert: stamp GOLD 37B2-4A0C-BF43-9199
+// uses-cert: stamp GOLD 9D7D-D224-44C1-6CBE
 class FakeResumeBoard final : public svc::IVolume,
                               public svc::ISourceResume,
                               public svc::ITuneTarget,
@@ -105,10 +105,10 @@ public:
     [[nodiscard]] bool analogOn() const override { return script_.analogOn; }
 
     /// As scripted.
-    // uses-cert: stamp GOLD 16C3-DA7F-3EE2-7D5E
-    [[nodiscard]] std::uint32_t powerCycles() const override
+    // uses-cert: stamp GOLD 9533-5C2C-FAED-E4E8
+    [[nodiscard]] core::PowerEpoch powerEpoch() const override
     {
-        return script_.cycles;
+        return script_.epoch;
     }
 
 private:

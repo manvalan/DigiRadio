@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2108-6FAA-2C74-C934
+// uses-cert: stamp-file GOLD 1289-1FE2-38A4-DE13
 /// @file
 /// Values used by the tests of the source selection.
 #pragma once
@@ -14,9 +14,6 @@ constexpr auto kLoudVolumeDb =
     core::VolumeLevel::fixed(core::Level<core::ddB>{-100});
 constexpr auto kSoftVolumeDb =
     core::VolumeLevel::fixed(core::Level<core::ddB>{-500});
-
-/// Count of power-ons just before it wraps around to zero.
-constexpr std::uint32_t kLastPowerCycle = 0xFFFFFFFF;
 
 /// Changes each thread asks for in the concurrency tests.
 constexpr int kConcurrentSelects = 1000;

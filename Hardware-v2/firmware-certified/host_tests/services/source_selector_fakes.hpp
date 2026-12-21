@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 75FB-5EDC-9D15-F1FC
+// uses-cert: stamp-file GOLD 19CC-C0BA-5651-56C4
 /// @file
 /// Fake ports of the source selection; all write into one log, so that a
 /// test can check the order of the calls.
@@ -84,7 +84,7 @@ private:
 };
 
 /// Analog supply in the state the test sets.
-// uses-cert: stamp GOLD F26F-DD8A-7C31-A312
+// uses-cert: stamp GOLD F3C4-2626-6400-2AB4
 class FakeAnalog final : public svc::IAnalogStatus {
 public:
     /// The state the test set.
@@ -92,15 +92,15 @@ public:
     bool analogOn() const override { return on; }
 
     /// The count the test set.
-    // uses-cert: stamp GOLD 9441-8929-8C5A-BFB5
-    std::uint32_t powerCycles() const override { return cycles; }
+    // uses-cert: stamp GOLD 8006-EB23-4892-59C9
+    core::PowerEpoch powerEpoch() const override { return epoch; }
 
     bool on = true;
-    std::uint32_t cycles = 1;
+    core::PowerEpoch epoch = core::PowerEpoch::first().next();
 };
 
 /// Wait that writes down how long it was asked to wait.
-// uses-cert: stamp GOLD A7DB-BE4A-918C-1E54
+// uses-cert: stamp GOLD 653B-8B1E-FF33-484E
 class FakeWait final : public svc::IWait {
 public:
     /// Writes into the log the test reads.
@@ -108,14 +108,14 @@ public:
     explicit FakeWait(CallLog& log) : log_(log) {}
 
     /// Records the call and its length, and returns at once.
-    // uses-cert: stamp GOLD E88D-6920-D67E-9194
-    void wait(std::uint32_t ms) override
+    // uses-cert: stamp GOLD 6E98-D555-706C-4DAE
+    void wait(core::Delay<core::ms> time) override
     {
         log_.push_back(Call::Wait);
-        waitedMs.push_back(ms);
+        waited.push_back(time);
     }
 
-    std::vector<std::uint32_t> waitedMs;
+    std::vector<core::Delay<core::ms>> waited;
 
 private:
     CallLog& log_;

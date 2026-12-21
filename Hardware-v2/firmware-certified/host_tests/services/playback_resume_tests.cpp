@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BBA1-8E2F-9E44-F035
+// uses-cert: stamp-file GOLD 84D5-6283-8BA8-C743
 /// @file
 /// Tests of the restore at every switch-on of the analog supply.
 
@@ -184,14 +184,14 @@ TEST(PlaybackResume, AFailedTuneRetriesOnlyTheStation)
     EXPECT_EQ(rig.resume.stage(), svc::ResumeStage::Done);
 }
 
-// uses-cert: stamp GOLD 035A-3CFA-E00E-928F
+// uses-cert: stamp GOLD 3B92-680E-B466-0B38
 TEST(PlaybackResume, ANewSwitchOnRepeatsEverything)
 {
     Rig rig;
     choose(rig, svc_test::kQuietVolumeDb);
     EXPECT_TRUE(rig.resume.step(svc_test::kBoot));
     rig.board.script().log.clear();
-    ++rig.board.script().cycles;
+    rig.board.script().epoch = rig.board.script().epoch.next();
     EXPECT_TRUE(rig.resume.step(svc_test::kBoot + svc_test::kOneMs));
     EXPECT_EQ(rig.board.script().log, restoreAt(svc_test::kQuietVolumeDb));
     rig.board.script().analogOn = false;

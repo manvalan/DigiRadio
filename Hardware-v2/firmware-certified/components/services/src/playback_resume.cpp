@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E665-588F-4EBD-3092
+// uses-cert: stamp-file GOLD D14C-2B7F-DE10-F4C6
 /// @file
 /// The stages of the restore and their retries.
 
@@ -12,14 +12,14 @@
 
 namespace svc {
 
-// uses-cert: stamp GOLD 41E5-AE2C-7572-BBF4
+// uses-cert: stamp GOLD 9A8C-8991-E47A-A51D
 PlaybackResume::PlaybackResume(ResumePorts ports) : ports_(ports) {}
 
 std::expected<void, ResumeError>
-// uses-cert: stamp GOLD E5CF-6C9D-A0DC-8C9D
+// uses-cert: stamp GOLD 0417-0678-14F4-70B3
 PlaybackResume::step(core::Instant<core::ms> now) {
     if (!ports_.analog.analogOn()) {
-        cycle_.reset();
+        epoch_.reset();
         stage_ = ResumeStage::WaitingAnalog;
         return {};
     }
@@ -35,29 +35,29 @@ PlaybackResume::step(core::Instant<core::ms> now) {
     return advanced;
 }
 
-// uses-cert: stamp GOLD 002D-26A3-6171-1A7E
+// uses-cert: stamp GOLD D05F-C95B-6F9C-82E7
 ResumeStage PlaybackResume::stage() const { return stage_; }
 
-// uses-cert: stamp GOLD 8273-C834-75F0-3723
+// uses-cert: stamp GOLD 4009-D8F5-93BD-9073
 void PlaybackResume::followPowerCycle()
 {
-    const std::uint32_t cycle = ports_.analog.powerCycles();
-    if (cycle_ == cycle) {
+    const core::PowerEpoch epoch = ports_.analog.powerEpoch();
+    if (epoch_ == epoch) {
         return;
     }
-    cycle_ = cycle;
+    epoch_ = epoch;
     stage_ = ResumeStage::Source;
     failedAt_.reset();
 }
 
-// uses-cert: stamp GOLD 65CF-1F5E-47E9-6264
+// uses-cert: stamp GOLD 316D-F018-3C9C-7C76
 bool PlaybackResume::due(core::Instant<core::ms> now) const
 {
     return stage_ != ResumeStage::Done &&
            (!failedAt_ || now - *failedAt_ >= kResumeRetry);
 }
 
-// uses-cert: stamp GOLD B152-14D7-5FD2-3EA5
+// uses-cert: stamp GOLD 98E3-ED94-9C94-D496
 std::expected<void, ResumeError> PlaybackResume::advance()
 {
     if (stage_ == ResumeStage::Source) {
@@ -74,7 +74,7 @@ std::expected<void, ResumeError> PlaybackResume::advance()
     return tuned;
 }
 
-// uses-cert: stamp GOLD F756-D6B9-485E-3926
+// uses-cert: stamp GOLD 35F8-EE0C-5944-257B
 std::expected<void, ResumeError> PlaybackResume::restoreSource()
 {
     const PlaybackState chosen = ports_.view.current();
@@ -87,7 +87,7 @@ std::expected<void, ResumeError> PlaybackResume::restoreSource()
     return {};
 }
 
-// uses-cert: stamp GOLD 3DC6-6E3B-A731-FC45
+// uses-cert: stamp GOLD DA72-8BBF-1B2C-2BFB
 std::expected<void, SourceResumeError> PlaybackResume::selectSource(
     AudioSource chosen)
 {
@@ -98,7 +98,7 @@ std::expected<void, SourceResumeError> PlaybackResume::selectSource(
     return ports_.source.select(ports_.source.lastRadio());
 }
 
-// uses-cert: stamp GOLD 9F7C-3247-4C74-E9B1
+// uses-cert: stamp GOLD 4C3D-E098-EA4C-F744
 std::expected<void, ResumeError> PlaybackResume::restoreStation()
 {
     const auto station = ports_.view.current().lastStation();

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 62EB-0555-7FE7-713C
+// uses-cert: stamp-file GOLD 3772-C74E-0F9F-85B9
 /// @file
 /// Brings volume, source and station back at every switch-on of the analog
 /// supply.
@@ -9,6 +9,7 @@
 #include <optional>
 
 #include "core/point.hpp"
+#include "core/power_epoch.hpp"
 #include "svc/analog_cycle.hpp"
 #include "svc/playback_view.hpp"
 #include "svc/resume_status.hpp"
@@ -33,7 +34,7 @@ struct ResumePorts {
 };
 
 /// Applies the start-up volume, then lets the source unmute, then tunes.
-// uses-cert: stamp GOLD 5A8D-DA4F-63D5-4A3D
+// uses-cert: stamp GOLD B404-036B-901B-4C7F
 class PlaybackResume final : public IResumeStatus {
 public:
     /// The ports must outlive this.
@@ -68,7 +69,7 @@ private:
     [[nodiscard]] std::expected<void, ResumeError> restoreStation();
 
     ResumePorts ports_;
-    std::optional<std::uint32_t> cycle_;
+    std::optional<core::PowerEpoch> epoch_;
     ResumeStage stage_{ResumeStage::WaitingAnalog};
     std::optional<core::Instant<core::ms>> failedAt_;
 };
