@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0860-3B77-96C5-7A25
+// uses-cert: stamp-file GOLD 7A0F-2525-0A35-69A3
 /// @file
 /// Wait for the clear-to-send flag of the Si4684.
 
@@ -6,6 +6,7 @@
 
 #include <algorithm>
 #include <array>
+#include <cstddef>
 
 #include "radio/si_read.hpp"
 
@@ -13,16 +14,44 @@ namespace radio {
 
 namespace {
 
-/// True while the outcome of a poll allows another one.
-// uses-cert: stamp GOLD 768A-B608-3E01-25D3
-bool isPending(const RadioStatus& outcome) noexcept
-{
-    return !outcome && outcome.error() == RadioError::NotReady;
-}
+/// Watches the outcomes of the polls and says when to stop.
+// uses-cert: stamp GOLD 4733-9E9A-5277-336F
+class PollWatch {
+public:
+    /// Takes note of one more outcome.
+    // uses-cert: stamp GOLD D4F4-B0D5-01FD-A556
+    void record(const RadioStatus& outcome) noexcept
+    {
+        const bool mute = isError(outcome, RadioError::ChipMute);
+        muteReads_ = mute ? muteReads_ + 1 : 0;
+    }
+
+    /// True while this outcome allows another poll: the chip is busy, or
+    /// mute for fewer reads in a row than the limit.
+    // uses-cert: stamp GOLD 64A4-E484-75B1-5A4F
+    [[nodiscard]] bool isPending(const RadioStatus& outcome) const noexcept
+    {
+        if (isError(outcome, RadioError::ChipMute)) {
+            return muteReads_ < kMuteReadsLimit;
+        }
+        return isError(outcome, RadioError::NotReady);
+    }
+
+private:
+    /// True when the outcome is this error.
+    // uses-cert: stamp GOLD C6D9-1BD1-130E-22ED
+    [[nodiscard]] static bool isError(const RadioStatus& outcome,
+                                      RadioError error) noexcept
+    {
+        return !outcome && outcome.error() == error;
+    }
+
+    std::size_t muteReads_ = 0;
+};
 
 }  // namespace
 
-// uses-cert: stamp GOLD DE26-EA4D-3EE1-8268
+// uses-cert: stamp GOLD FA4A-DA08-7CF4-466F
 CtsWaiter::CtsWaiter(platform::ISpiDevice& bus,
                      const IClockMs& clock,
                      IDelay& delay,
@@ -31,22 +60,25 @@ CtsWaiter::CtsWaiter(platform::ISpiDevice& bus,
 {
 }
 
-// uses-cert: stamp GOLD E6BD-3C7A-FD2E-432B
+// uses-cert: stamp GOLD 9752-9EA0-0428-D478
 RadioStatus CtsWaiter::wait(std::uint64_t timeoutMs)
 {
     const std::uint64_t deadline = clock_.nowMs() + timeoutMs;
+    PollWatch watch;
     RadioStatus outcome = pollOnce();
-    while (isPending(outcome)) {
+    watch.record(outcome);
+    while (watch.isPending(outcome)) {
         const RadioStatus paused = pauseBeforePoll(deadline);
         if (!paused) {
             return paused;
         }
         outcome = pollOnce();
+        watch.record(outcome);
     }
     return outcome;
 }
 
-// uses-cert: stamp GOLD FB51-4567-C83E-CCCF
+// uses-cert: stamp GOLD 982B-BA18-92EA-6287
 RadioStatus CtsWaiter::pauseBeforePoll(std::uint64_t deadline)
 {
     const std::uint64_t now = clock_.nowMs();
@@ -62,7 +94,7 @@ RadioStatus CtsWaiter::pauseBeforePoll(std::uint64_t deadline)
     return {};
 }
 
-// uses-cert: stamp GOLD D60D-B17C-3B73-BAC3
+// uses-cert: stamp GOLD CC49-3120-D594-CD36
 RadioStatus CtsWaiter::pollOnce()
 {
     const std::array<std::uint8_t, kCtsReplyBytes> zeros{};

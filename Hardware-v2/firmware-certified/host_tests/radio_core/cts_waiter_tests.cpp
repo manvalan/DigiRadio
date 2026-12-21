@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B26F-F397-82D8-8619
+// uses-cert: stamp-file GOLD 4E14-D0E1-455B-4751
 /// @file
 /// Host tests of the wait for the clear-to-send flag of the Si4684.
 
@@ -82,4 +82,52 @@ TEST(CtsWaiter, DefaultLimits)
 {
     EXPECT_EQ(radio::kCtsTimeoutMs, radio_test::kExpectedCtsTimeoutMs);
     EXPECT_EQ(radio::kBootTimeoutMs, radio_test::kExpectedBootTimeoutMs);
+}
+
+/// Three mute reads in a row give ChipMute, long before the timeout.
+// uses-cert: stamp GOLD 1837-78E7-FACF-BB39
+TEST(CtsWaiter, MuteChipFailsAfterThreeReads)
+{
+    Rig rig;
+    rig.spi.addReply(radio_test::kMuteReply);
+    const auto result = rig.waiter.wait(radio::kCtsTimeoutMs);
+    ASSERT_FALSE(result.has_value());
+    EXPECT_EQ(result.error(), radio::RadioError::ChipMute);
+    EXPECT_EQ(rig.spi.transfers().size(), radio_test::kExpectedMuteReads);
+}
+
+/// A real status between mute reads starts the count again.
+// uses-cert: stamp GOLD 04B1-B325-862B-CB0F
+TEST(CtsWaiter, InterruptedMuteReadsDoNotAddUp)
+{
+    Rig rig;
+    rig.spi.addReply(radio_test::kMuteReply, 2);
+    rig.spi.addReply(radio_test::kBusyReply);
+    rig.spi.addReply(radio_test::kMuteReply, 2);
+    rig.spi.addReply(radio_test::kReadyReply);
+    EXPECT_TRUE(rig.waiter.wait(radio::kCtsTimeoutMs).has_value());
+}
+
+/// CTS with ERR_CMD ends the wait with CommandRejected.
+// uses-cert: stamp GOLD 9C54-B036-6E01-D27F
+TEST(CtsWaiter, ErrCmdIsRejected)
+{
+    Rig rig;
+    rig.spi.addReply(radio_test::kRejectedReply);
+    const auto result = rig.waiter.wait(radio::kCtsTimeoutMs);
+    ASSERT_FALSE(result.has_value());
+    EXPECT_EQ(result.error(), radio::RadioError::CommandRejected);
+    EXPECT_EQ(rig.spi.transfers().size(), 1);
+}
+
+/// A failed transfer ends the wait at once.
+// uses-cert: stamp GOLD 2100-8456-FB77-7479
+TEST(CtsWaiter, BrokenBusIsBusError)
+{
+    Rig rig;
+    rig.spi.breakBus();
+    const auto result = rig.waiter.wait(radio::kCtsTimeoutMs);
+    ASSERT_FALSE(result.has_value());
+    EXPECT_EQ(result.error(), radio::RadioError::Bus);
+    EXPECT_EQ(rig.spi.transfers().size(), 1);
 }

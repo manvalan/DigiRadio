@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B765-2A3B-B054-AC48
+// uses-cert: stamp-file GOLD C0CE-6B75-92DD-6A8E
 /// @file
 /// Wait for the clear-to-send flag of the Si4684.
 #pragma once
@@ -14,7 +14,7 @@
 namespace radio {
 
 /// Polls the status of the chip until it is ready for the next command.
-// uses-cert: stamp GOLD 9638-9E03-F30B-9A73
+// uses-cert: stamp GOLD 041D-9056-D7B7-80A1
 class CtsWaiter {
 public:
     /// The references must outlive the waiter. intb may be null: the line
@@ -25,7 +25,9 @@ public:
               const platform::IGpioPin* intb) noexcept;
 
     /// Returns ok once CTS is set. Fails with Timeout when it is not set
-    /// within timeoutMs; no poll starts after that limit.
+    /// within timeoutMs; no poll starts after that limit. Also fails with
+    /// ChipMute after kMuteReadsLimit reads of all ones in a row, with
+    /// CommandRejected on ERR_CMD and with Bus on a failed transfer.
     [[nodiscard]] RadioStatus wait(std::uint64_t timeoutMs);
 
 private:

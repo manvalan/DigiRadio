@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6A4D-6B91-ECD8-AA98
+// uses-cert: stamp-file GOLD B837-6A54-9C26-0508
 /// @file
 /// Values that the tests of the radio transport use. Expected values come
 /// from the datasheet and the task, not from the code under test.
@@ -28,5 +28,8 @@ constexpr std::size_t kOddTimeoutPolls = 4;
 /// CTS timeout and boot limit that the task sets.
 constexpr std::uint64_t kExpectedCtsTimeoutMs = 500;
 constexpr std::uint64_t kExpectedBootTimeoutMs = 3000;
+
+/// Mute reads that the task accepts before giving up.
+constexpr std::size_t kExpectedMuteReads = 3;
 
 }  // namespace radio_test
