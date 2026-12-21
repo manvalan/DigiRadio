@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 16AC-A2F7-31ED-FFD7
+// uses-cert: stamp-file GOLD A4E9-C244-3597-E7E0
 /// @file
 /// Implementation of the fake OTA seam of the boot-shell tests.
 #include "fake_esp_ota_api.hpp"
@@ -49,7 +49,7 @@ boot_shell::EspCode FakeEspOtaApi::describePartition(
     return boot_shell::kEspOk;
 }
 
-// uses-cert: stamp GOLD D929-F209-03C2-D01A
+// uses-cert: stamp GOLD 94CE-719B-BC81-A6EA
 boot_shell::EspCode FakeEspOtaApi::readPartition(
     boot_shell::PartitionRef partition, std::size_t offset,
     std::span<std::uint8_t> out) const
@@ -59,6 +59,9 @@ boot_shell::EspCode FakeEspOtaApi::readPartition(
     }
     if (!flash_.readRange(partition, offset, out)) {
         return kEspErrInvalidSize;
+    }
+    if (state.afterRead) {
+        state.afterRead(partition, offset);
     }
     return boot_shell::kEspOk;
 }

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A7C7-50BB-F98D-372A
+// uses-cert: stamp-file GOLD 7DDB-F9B5-F676-DF49
 /// @file
 /// Constants used only by the boot-shell host tests: byte patterns, image
 /// offsets and the ESP-IDF error codes the fakes return.
@@ -168,5 +168,13 @@ constexpr char kTestTaskName[] = "test_task";
 /// Bytes of the blob of the NVS blob tests, and of a buffer larger than it.
 constexpr std::size_t kTestBlobBytes = 5;
 constexpr std::size_t kTestBufferBytes = 8;
+
+
+/// Describes each of the two concurrent readers of the slot table makes.
+constexpr int kReaderRounds = 20;
+
+/// Longest the reader of the safe slot waits for the other reader, in ms.
+/// A table that lets one reader in at a time makes it wait all of it.
+constexpr std::uint32_t kInterleaveWaitMs = 2000;
 
 }  // namespace boot_shell_test
