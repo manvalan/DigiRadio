@@ -1,0 +1,37 @@
+// uses-cert: stamp-file GOLD 66A0-A856-1AD6-9AE5
+/// @file
+/// Values that the tuner host tests use, from AN649 and the legacy driver.
+#pragma once
+
+#include <array>
+#include <cstddef>
+#include <cstdint>
+
+namespace radio_test {
+
+/// Reply of five bytes: CTS, STC not reached yet.
+constexpr std::array<std::uint8_t, 5> kStcPending = {0, 0x80, 0, 0, 0};
+
+/// CTS and STCINT.
+constexpr std::array<std::uint8_t, 5> kStcDone = {0, 0x81, 0, 0, 0};
+
+/// CTS and ERR_CMD.
+constexpr std::array<std::uint8_t, 5> kRefused = {0, 0xC0, 0, 0, 0};
+
+/// A chip that does not drive the bus.
+constexpr std::array<std::uint8_t, 5> kSilent = {0xFF, 0xFF, 0xFF, 0xFF,
+                                                 0xFF};
+
+/// Pending polls before the STC in the tests.
+constexpr std::size_t kPendingPolls = 3;
+
+/// A wait for the STC and the polls it makes: at 0, 20 and 30 ms.
+constexpr std::uint64_t kShortStcMs = 30;
+constexpr std::size_t kShortStcPolls = 3;
+
+/// STC limits: 150 ms of the card plus margin; the legacy 250 polls of
+/// 20 ms for DAB.
+constexpr std::uint64_t kExpectedFmStcMs = 500;
+constexpr std::uint64_t kExpectedDabStcMs = 5000;
+
+}  // namespace radio_test

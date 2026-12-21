@@ -573,6 +573,7 @@ add_library(radio_core
   ../components/radio_core/src/boot_parts.cpp
   ../components/radio_core/src/boot_loader.cpp
   ../components/radio_core/src/boot_sequence.cpp
+  ../components/radio_core/src/stc_waiter.cpp
   ../components/radio_core/src/boot_status.cpp)
 target_include_directories(radio_core PUBLIC ../components/radio_core/include)
 target_link_libraries(radio_core PUBLIC platform_core)
@@ -726,3 +727,8 @@ add_executable(boot_status_tests radio_core/boot_status_tests.cpp)
 target_include_directories(boot_status_tests PRIVATE radio_core)
 target_link_libraries(boot_status_tests PRIVATE radio_core GTest::gtest_main)
 add_test(NAME boot_status_tests COMMAND boot_status_tests)
+
+add_executable(stc_waiter_tests radio_core/stc_waiter_tests.cpp)
+target_include_directories(stc_waiter_tests PRIVATE radio_core)
+target_link_libraries(stc_waiter_tests PRIVATE radio_core GTest::gtest_main)
+add_test(NAME stc_waiter_tests COMMAND stc_waiter_tests)

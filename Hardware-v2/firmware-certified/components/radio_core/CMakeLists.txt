@@ -11,6 +11,7 @@ idf_component_register(
          "src/boot_parts.cpp" "src/boot_loader.cpp"
          "src/boot_sequence.cpp"
          "src/radio_error_name.cpp"
+         "src/stc_waiter.cpp"
          "src/boot_status.cpp"
     INCLUDE_DIRS "include"
     REQUIRES platform_core)
