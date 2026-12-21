@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F258-3473-0434-E3BE
+// uses-cert: stamp-file GOLD 1BBD-1D9B-E5A1-0524
 /// @file
 /// Values used only by the net_api host tests.
 #pragma once
@@ -65,5 +65,9 @@ constexpr std::uint8_t kFicQuality = 90;
 constexpr std::uint32_t kServiceId = 42;
 constexpr std::uint32_t kComponentId = 7;
 constexpr std::uint32_t kSlideId = 3;
+
+/// Identifiers of the service of the legacy list test.
+constexpr std::uint32_t kListedService = 1;
+constexpr std::uint32_t kListedComponent = 2;
 
 }  // namespace api_test

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D2CC-D2C1-A2A4-237C
+// uses-cert: stamp-file GOLD B848-30DB-FC03-DE86
 /// @file
 /// The tuner as the HTTP layer sees it. The owners of the domain map their
 /// state into these values when the application is composed.
@@ -114,6 +114,17 @@ struct TunerStatusView {
     std::optional<FmPartView> fm;
     /// DAB values, absent while nothing is known.
     std::optional<DabPartView> dab;
+};
+
+/// One programme of the DAB ensemble.
+// uses-cert: stamp GOLD F970-5AF1-9B9D-1ABA
+struct DabServiceView {
+    /// Identifier of the service.
+    std::uint32_t serviceId = 0;
+    /// Audio component of the service.
+    std::uint32_t componentId = 0;
+    /// Programme label in UTF-8; what follows a NUL is not sent.
+    std::string label;
 };
 
 }  // namespace api

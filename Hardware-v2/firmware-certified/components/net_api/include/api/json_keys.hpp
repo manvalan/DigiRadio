@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7806-645D-13CF-8246
+// uses-cert: stamp-file GOLD 06D9-7661-F068-73DF
 /// @file
 /// Member names and tokens of the app contract, taken from the legacy
 /// firmware.
@@ -38,6 +38,12 @@ constexpr std::string_view kPlayingComponentId = "playing_component_id";
 constexpr std::string_view kDynamicLabel = "dynamic_label";
 constexpr std::string_view kDlPlus = "dl_plus";
 constexpr std::string_view kSlideId = "slide_id";
+
+/// Members of the service list and of the tuner requests.
+constexpr std::string_view kServices = "services";
+constexpr std::string_view kServiceId = "service_id";
+constexpr std::string_view kComponentId = "component_id";
+constexpr std::string_view kLabel = "label";
 
 }  // namespace api::keys
 
