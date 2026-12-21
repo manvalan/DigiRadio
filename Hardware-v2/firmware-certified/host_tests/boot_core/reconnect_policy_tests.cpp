@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4A4C-9CE1-0128-323E
+// uses-cert: stamp-file GOLD 4675-51BA-FE30-60C2
 /// @file
 /// Host tests of the growing and capped delay between Wi-Fi reconnections.
 
@@ -83,4 +83,12 @@ TEST(ReconnectPolicy, SuccessWithoutFailureKeepsTheBaseDelay)
     boot::ReconnectPolicy policy;
     policy.recordSuccess();
     EXPECT_EQ(policy.nextDelayMs(), boot::kReconnectBaseDelayMs);
+}
+
+/// The first retry waits longer than a Wi-Fi scan lasts, so that a retry never
+/// restarts a scan that is still running.
+// uses-cert: stamp GOLD 320F-368A-2B7D-C630
+TEST(ReconnectPolicy, BaseDelayOutlastsAScan)
+{
+    EXPECT_GT(boot::kReconnectBaseDelayMs, boot::kWifiScanDurationMs);
 }
