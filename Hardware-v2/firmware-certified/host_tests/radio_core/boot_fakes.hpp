@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1C19-36F9-89F1-6849
+// uses-cert: stamp-file GOLD 0327-B03B-C37F-8C06
 /// @file
 /// Test doubles of the boot: a chip that answers by the last command, the
 /// RSTB line, the delay, an image, all writing one journal.
@@ -16,6 +16,7 @@
 #include "platform/gpio_pin.hpp"
 #include "platform/spi_device.hpp"
 #include "radio/image_crc32.hpp"
+#include "radio/boot_parts.hpp"
 #include "radio/image_source.hpp"
 
 namespace radio_test {
@@ -121,7 +122,7 @@ struct ChipScript {
 };
 
 /// Chip that answers according to the last command written to it.
-// uses-cert: stamp GOLD B7D7-DA2D-F78E-5AE2
+// uses-cert: stamp GOLD 4AEF-CF60-A515-00BD
 class BootChip final : public platform::ISpiDevice {
 public:
     /// Both must outlive the chip.
@@ -134,6 +135,13 @@ public:
     /// Behaviour of the chip, for the test to change.
     // uses-cert: stamp GOLD 7B42-82D4-A983-41EF
     [[nodiscard]] ChipScript& script() noexcept { return script_; }
+
+    /// Bytes of the last POWER_UP.
+    // uses-cert: stamp GOLD 37EE-D139-F179-9DE4
+    [[nodiscard]] const std::vector<std::uint8_t>& powerUpSent() const noexcept
+    {
+        return powerUp_;
+    }
 
     /// Sizes of the host load transfers.
     // uses-cert: stamp GOLD 35BA-214A-1722-5CB1
@@ -157,15 +165,24 @@ public:
     }
 
 private:
-    // uses-cert: stamp GOLD 7136-C9DA-EC20-8881
+    // uses-cert: stamp GOLD 510F-8C5C-1A27-91BB
     void take(std::span<const std::uint8_t> out)
     {
         last_ = out.front();
         journal_.push_back({Step::Command, last_});
+        keep(out);
+        spendTime();
+    }
+
+    // uses-cert: stamp GOLD 364F-678D-AC66-B133
+    void keep(std::span<const std::uint8_t> out)
+    {
         if (last_ == kSeenHostLoad) {
             loads_.push_back(out.size());
         }
-        spendTime();
+        if (last_ == kSeenPowerUp) {
+            powerUp_.assign(out.begin(), out.end());
+        }
     }
 
     // uses-cert: stamp GOLD 0E4E-B358-609F-70D2
@@ -221,6 +238,7 @@ private:
     Journal& journal_;
     ChipScript script_;
     std::vector<std::size_t> loads_;
+    std::vector<std::uint8_t> powerUp_;
     std::uint64_t readyAt_ = 0;
     std::uint8_t last_ = 0;
 };
@@ -292,6 +310,40 @@ struct Bench {
     Journal journal;
     /// Fake chip.
     BootChip chip{time, journal};
+};
+
+/// The lines of the chip and the transport over them.
+// uses-cert: stamp GOLD 30D1-9E3D-FAEF-5911
+struct Wires {
+    /// Wires the fake chip of a bench.
+    // uses-cert: stamp GOLD DE4F-CA84-D753-B099
+    explicit Wires(Bench& bench) noexcept
+        : pin(bench.journal),
+          delay(bench.time, bench.journal),
+          waiter(bench.chip, bench.time, bench.time, nullptr),
+          transport(bench.chip, waiter)
+    {
+    }
+
+    /// RSTB.
+    JournalPin pin;
+    /// Delay of the boot.
+    JournalDelay delay;
+    /// CTS wait.
+    radio::CtsWaiter waiter;
+    /// Commands.
+    radio::SiTransport transport;
+};
+
+/// The three synthetic images.
+// uses-cert: stamp GOLD 42E9-3879-CF4D-70F4
+struct Images {
+    /// ROM patch.
+    FakeImage patch{kPatchSize};
+    /// FM application.
+    FakeImage fm{kFmSize};
+    /// DAB application.
+    FakeImage dab{kDabSize};
 };
 
 }  // namespace radio_test

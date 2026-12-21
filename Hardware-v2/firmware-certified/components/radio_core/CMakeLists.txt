@@ -8,5 +8,6 @@ idf_component_register(
          "src/dab_channel.cpp" "src/dab_command.cpp" "src/dab_signal.cpp"
          "src/dab_service_list.cpp" "src/boot_state.cpp"
          "src/boot_deadline.cpp" "src/image_streamer.cpp"
+         "src/boot_parts.cpp" "src/boot_loader.cpp"
     INCLUDE_DIRS "include"
     REQUIRES platform_core)

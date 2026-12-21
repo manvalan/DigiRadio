@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BB26-094D-07EF-D245
+// uses-cert: stamp-file GOLD 2772-B1E3-B87A-7561
 /// @file
 /// Values that the boot host tests expect. Every image byte is synthetic.
 #pragma once
@@ -68,5 +68,15 @@ constexpr std::uint32_t kSlowBootMs = 260;
 
 /// Time a test makes every transfer take, to pass the boot limit.
 constexpr std::uint32_t kSlowTransferMs = 700;
+
+/// Crystal data the boot tests pass in.
+constexpr std::uint8_t kBootIbias = 72;
+constexpr std::uint32_t kBootXtalHz = 19200000;
+constexpr std::uint8_t kBootCtun = 5;
+
+/// POWER_UP that those values make (AN649).
+constexpr std::array<std::uint8_t, 16> kBootPowerUpBytes = {
+    0x01, 0x00, 0x17, 72, 0x00, 0xF8, 0x24, 0x01,
+    5,    0x10, 0x00, 0x00, 0x00, 0x18, 0x00, 0x00};
 
 }  // namespace radio_test
