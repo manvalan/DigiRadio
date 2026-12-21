@@ -1,7 +1,8 @@
-// uses-cert: stamp-file GOLD DCF1-FBC5-0478-7E85
+// uses-cert: stamp-file GOLD 9BE9-F0C6-31B2-D497
 /// @file
 /// Byte layout of a stored tuning target.
 
+#include "core/little_endian.hpp"
 #include "svc/tune_target_codec.hpp"
 
 #include <cstddef>
@@ -13,7 +14,6 @@
 #include <variant>
 #include <vector>
 
-#include "svc/little_endian.hpp"
 #include "svc/tune_target_constants.hpp"
 
 namespace svc {
@@ -21,52 +21,52 @@ namespace svc {
 namespace {
 
 /// Appends a presence flag and the value, zero when there is none.
-// uses-cert: stamp GOLD 0237-E4CC-C3CE-461E
+// uses-cert: stamp GOLD 17C3-4A59-C9A2-2DB9
 void appendOptionalWord(std::vector<std::uint8_t>& out,
                         std::optional<std::uint32_t> value)
 {
     out.push_back(static_cast<std::uint8_t>(value.has_value()));
-    appendWord(out, value.value_or(0));
+    core::appendU32Le(out, value.value_or(0));
 }
 
 /// Appends the band, the value and the two optional DAB fields.
-// uses-cert: stamp GOLD D0CE-A2ED-9FED-53C2
+// uses-cert: stamp GOLD C63B-302C-7940-B891
 void appendDab(std::vector<std::uint8_t>& out, const DabTarget& target)
 {
     out.push_back(static_cast<std::uint8_t>(radio::Band::Dab));
-    appendWord(out, target.channel.index());
+    core::appendU32Le(out, target.channel.index());
     appendOptionalWord(out, target.serviceId);
     appendOptionalWord(out, target.componentId);
 }
 
 /// An FM target has no service and no component.
-// uses-cert: stamp GOLD 6C41-A8D3-4E24-3F8B
+// uses-cert: stamp GOLD C4C8-1A3C-5F25-1F8C
 void appendFm(std::vector<std::uint8_t>& out,
               core::Frequency<core::kHz> frequency)
 {
     out.push_back(static_cast<std::uint8_t>(radio::Band::Fm));
-    appendWord(out, static_cast<std::uint32_t>(frequency.value()));
+    core::appendU32Le(out, static_cast<std::uint32_t>(frequency.value()));
     appendOptionalWord(out, std::nullopt);
     appendOptionalWord(out, std::nullopt);
 }
 
 /// The optional field whose flag is at that offset, followed by its value.
-// uses-cert: stamp GOLD D534-A73C-4B1C-2C80
+// uses-cert: stamp GOLD C638-CED5-47DD-22FB
 std::optional<std::uint32_t> optionalWordAt(
     std::span<const std::uint8_t> bytes, std::size_t flagOffset)
 {
     if (bytes[flagOffset] == 0) {
         return std::nullopt;
     }
-    return readWord(bytes.subspan(flagOffset + 1));
+    return core::readU32Le(bytes, flagOffset + 1);
 }
 
 /// The DAB target of the bytes; an index outside the table is refused.
-// uses-cert: stamp GOLD 3A64-C599-21EF-B38C
+// uses-cert: stamp GOLD F89E-A7A8-61D7-B33B
 std::expected<TuneTarget, StationError> dabAt(
     std::span<const std::uint8_t> bytes)
 {
-    const std::uint32_t index = readWord(bytes.subspan(kTargetValueOffset));
+    const std::uint32_t index = core::readU32Le(bytes, kTargetValueOffset);
     const auto channel = radio::DabChannel::fromIndex(index);
     if (!channel) {
         return std::unexpected(StationError::OutOfRange);
@@ -77,7 +77,7 @@ std::expected<TuneTarget, StationError> dabAt(
 }
 
 /// The target as it is written, before the rules are applied.
-// uses-cert: stamp GOLD 268C-7EE0-801C-C8CA
+// uses-cert: stamp GOLD 4BAB-B8C4-44BE-73CF
 std::expected<TuneTarget, StationError> targetAt(
     std::span<const std::uint8_t> bytes)
 {
@@ -85,7 +85,7 @@ std::expected<TuneTarget, StationError> targetAt(
     if (bytes[kTargetBandOffset] == dabBand) {
         return dabAt(bytes);
     }
-    const std::uint32_t khz = readWord(bytes.subspan(kTargetValueOffset));
+    const std::uint32_t khz = core::readU32Le(bytes, kTargetValueOffset);
     return TuneTarget{core::Frequency<core::kHz>{
         static_cast<std::int32_t>(khz)}};
 }

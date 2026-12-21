@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DB97-FD52-DDFA-B80B
+// uses-cert: stamp-file GOLD 90EE-FADE-2828-7BA1
 /// @file
 /// Tests of the source selection on fake ports.
 #include <gtest/gtest.h>
@@ -298,18 +298,18 @@ TEST_F(SourceSelectorFixture, TheLastRadioStartsFromTheInitialSource)
 }
 
 /// The beep is never a stored source: a blob that holds it is refused.
-// uses-cert: stamp GOLD 0155-39C6-F4F9-4556
+// uses-cert: stamp GOLD 17A1-7554-77BD-1CB5
 TEST(SourceSelectorStoredState, RefusesAStoredBeep)
 {
     const auto state = svc::PlaybackState::create(
-        std::nullopt, svc::kDefaultVolumeDb, AudioSource::Beep);
+        std::nullopt, svc::kDefaultVolume, AudioSource::Beep);
     ASSERT_FALSE(state.has_value());
     EXPECT_EQ(state.error(), svc::PlaybackDecodeError::OutOfRange);
 }
 
 /// After a power-on the chosen volume, capped, is written before the sound
 /// comes back.
-// uses-cert: stamp GOLD 366D-CD61-AB7D-9B6E
+// uses-cert: stamp GOLD 4177-CDE5-215D-4C6B
 TEST_F(SourceSelectorFixture, ReapplyCapsTheVolumeBeforeTheUnmute)
 {
     routeInitialSource();
@@ -319,17 +319,18 @@ TEST_F(SourceSelectorFixture, ReapplyCapsTheVolumeBeforeTheUnmute)
     EXPECT_TRUE(selector_.reapply().has_value());
     EXPECT_EQ(log_, kPowerUpSwitch);
     EXPECT_EQ(volume_.levelsDb,
-              std::vector<int>{svc::kStartupVolumeMaxDb});
+              std::vector<core::VolumeLevel>{svc::kStartupVolumeMax});
 }
 
 /// A volume below the ceiling is written as it is.
-// uses-cert: stamp GOLD 894A-2489-D43D-C125
+// uses-cert: stamp GOLD F0A0-377B-97C9-2C24
 TEST_F(SourceSelectorFixture, ReapplyKeepsASoftVolume)
 {
     chosen_.db = svc_test::kSoftVolumeDb;
 
     EXPECT_TRUE(selector_.reapply().has_value());
-    EXPECT_EQ(volume_.levelsDb, std::vector<int>{svc_test::kSoftVolumeDb});
+    EXPECT_EQ(volume_.levelsDb,
+              std::vector<core::VolumeLevel>{svc_test::kSoftVolumeDb});
 }
 
 /// Without the start-up volume the output stays muted until sync gets it.

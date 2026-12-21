@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1DC1-051D-3068-814B
+// uses-cert: stamp-file GOLD 62EB-0555-7FE7-713C
 /// @file
 /// Brings volume, source and station back at every switch-on of the analog
 /// supply.
@@ -8,6 +8,7 @@
 #include <expected>
 #include <optional>
 
+#include "core/point.hpp"
 #include "svc/analog_cycle.hpp"
 #include "svc/playback_view.hpp"
 #include "svc/resume_status.hpp"
@@ -32,15 +33,16 @@ struct ResumePorts {
 };
 
 /// Applies the start-up volume, then lets the source unmute, then tunes.
-// uses-cert: stamp GOLD E01C-A036-AB55-5BAF
+// uses-cert: stamp GOLD 5A8D-DA4F-63D5-4A3D
 class PlaybackResume final : public IResumeStatus {
 public:
     /// The ports must outlive this.
     explicit PlaybackResume(ResumePorts ports);
 
     /// Does what is still to do; call it from the services loop. A failed
-    /// step is reported and tried again after kResumeRetryMs.
-    [[nodiscard]] std::expected<void, ResumeError> step(std::uint32_t nowMs);
+    /// step is reported and tried again after kResumeRetry.
+    [[nodiscard]] std::expected<void, ResumeError>
+    step(core::Instant<core::ms> now);
 
     /// The stage reached.
     [[nodiscard]] ResumeStage stage() const override;
@@ -50,7 +52,7 @@ private:
     void followPowerCycle();
 
     /// True when there is work and no retry is being waited for.
-    [[nodiscard]] bool due(std::uint32_t nowMs) const;
+    [[nodiscard]] bool due(core::Instant<core::ms> now) const;
 
     /// Runs the stages left, up to the first failure.
     [[nodiscard]] std::expected<void, ResumeError> advance();
@@ -68,7 +70,7 @@ private:
     ResumePorts ports_;
     std::optional<std::uint32_t> cycle_;
     ResumeStage stage_{ResumeStage::WaitingAnalog};
-    std::optional<std::uint32_t> failedAtMs_;
+    std::optional<core::Instant<core::ms>> failedAt_;
 };
 
 }  // namespace svc

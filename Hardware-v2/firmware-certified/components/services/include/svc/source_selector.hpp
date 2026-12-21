@@ -18,7 +18,7 @@ namespace svc {
 /// Keeps the current source and changes it through the ports. Any task may
 /// call it: what changes the sound takes the mutex, what reads the source
 /// does not wait.
-// uses-cert: stamp GOLD F34E-CCA0-5DCD-C609
+// uses-cert: stamp GOLD ABA5-158B-D607-9EE1
 class SourceSelector final : public ISourceSelect, public IStandby {
 public:
     /// Nothing is routed until sync or select. The ports must outlive this.

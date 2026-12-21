@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7D5A-68ED-6496-D9DA
+// uses-cert: stamp-file GOLD 9E49-D52A-A130-7141
 /// @file
 /// Tests of the stored form of the alarms.
 #include <gtest/gtest.h>
@@ -10,9 +10,9 @@
 
 #include "typed_values.hpp"
 #include "alarm_test_constants.hpp"
-#include "ble_maint/crc32.hpp"
+#include "core/crc32.hpp"
+#include "core/little_endian.hpp"
 #include "svc/alarm_schedule_codec.hpp"
-#include "svc/little_endian.hpp"
 
 namespace {
 
@@ -58,7 +58,7 @@ AlarmSchedule scheduleOf(std::size_t count)
     return schedule;
 }
 
-// uses-cert: stamp GOLD AA1E-2F8C-ABF3-A38B
+// uses-cert: stamp GOLD AAC7-4C22-988F-74FE
 TEST(AlarmScheduleCodec, WritesVersionCountRecordsAndChecksum)
 {
     const auto bytes = AlarmScheduleCodec::encode(scheduleOf(2));
@@ -66,16 +66,16 @@ TEST(AlarmScheduleCodec, WritesVersionCountRecordsAndChecksum)
     EXPECT_EQ(bytes[0], 1);
     EXPECT_EQ(bytes[1], 2);
     const std::size_t body = bytes.size() - kChecksumBytes;
-    EXPECT_EQ(svc::readWord(std::span(bytes).subspan(body)),
-              ble_maint::crc32(std::span(bytes).first(body)));
+    EXPECT_EQ(core::readU32Le(bytes, body),
+              core::crc32(std::span(bytes).first(body)));
 }
 
 /// The bytes with their CRC-32 written again.
-// uses-cert: stamp GOLD F5D9-A6EE-99F9-6EE9
+// uses-cert: stamp GOLD 3F7A-F43B-EBB9-6BAE
 std::vector<std::uint8_t> resealed(std::vector<std::uint8_t> bytes)
 {
     bytes.resize(bytes.size() - kChecksumBytes);
-    svc::appendWord(bytes, ble_maint::crc32(bytes));
+    core::appendU32Le(bytes, core::crc32(bytes));
     return bytes;
 }
 

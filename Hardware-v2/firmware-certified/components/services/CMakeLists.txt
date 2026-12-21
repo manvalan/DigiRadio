@@ -5,7 +5,7 @@ set(srcs)
 # Stations and presets (10.1-10.4).
 list(APPEND srcs "src/station.cpp" "src/station_list.cpp"
      "src/station_blob_codec.cpp"
-     "src/station_store.cpp" "src/little_endian.cpp"
+     "src/station_store.cpp"
      "src/tune_target_codec.cpp")
 
 # Playback memory (10.5-10.6).
@@ -36,5 +36,4 @@ list(APPEND srcs "src/civil_calendar.cpp"
 list(APPEND srcs "src/utf8_text.cpp" "src/legacy_text.cpp" "src/legacy_station_json.cpp" "src/legacy_stations_codec.cpp" "src/legacy_station_reader.cpp" "src/legacy_list_split.cpp" "src/station_migration.cpp")
 
 idf_component_register(SRCS ${srcs} INCLUDE_DIRS "include"
-                       REQUIRES core radio_core
-                       PRIV_REQUIRES ble_maint)
+                       REQUIRES core radio_core)

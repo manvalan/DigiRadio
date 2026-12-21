@@ -1,7 +1,9 @@
-// uses-cert: stamp-file GOLD 8CE7-CF63-11FF-8C30
+// uses-cert: stamp-file GOLD 6FEA-A85F-B400-0F67
 /// @file
 /// Byte layout of the stored playback state.
 
+#include "core/crc32.hpp"
+#include "core/little_endian.hpp"
 #include "svc/playback_codec.hpp"
 
 #include <cstddef>
@@ -11,8 +13,6 @@
 #include <span>
 #include <vector>
 
-#include "ble_maint/crc32.hpp"
-#include "svc/little_endian.hpp"
 #include "svc/playback_constants.hpp"
 #include "svc/tune_target_codec.hpp"
 
@@ -43,14 +43,29 @@ std::expected<std::optional<TuneTarget>, PlaybackDecodeError> stationAt(
     return *target;
 }
 
+/// The volume of the signed byte, or OutOfRange.
+// uses-cert: stamp GOLD FBE2-F67A-B7B9-D180
+std::expected<core::VolumeLevel, PlaybackDecodeError> volumeAt(
+    std::span<const std::uint8_t> bytes)
+{
+    const core::Level<core::dB> stored{
+        static_cast<std::int8_t>(bytes[kPlaybackVolumeOffset])};
+    const auto volume =
+        core::VolumeLevel::make(core::convertTo<core::ddB>(stored));
+    if (!volume) {
+        return std::unexpected(PlaybackDecodeError::OutOfRange);
+    }
+    return *volume;
+}
+
 /// Checks the CRC-32 stored after the fields.
-// uses-cert: stamp GOLD 7E9D-BC8C-DF88-A663
+// uses-cert: stamp GOLD BA1D-C2E2-EDA1-0C7C
 std::expected<void, PlaybackDecodeError> checkChecksum(
     std::span<const std::uint8_t> bytes)
 {
     const std::uint32_t stored =
-        readWord(bytes.subspan(kPlaybackChecksumOffset));
-    if (ble_maint::crc32(bytes.first(kPlaybackChecksumOffset)) != stored) {
+        core::readU32Le(bytes, kPlaybackChecksumOffset);
+    if (core::crc32(bytes.first(kPlaybackChecksumOffset)) != stored) {
         return std::unexpected(PlaybackDecodeError::Corrupt);
     }
     return {};
@@ -86,7 +101,7 @@ bool hasKnownFields(std::span<const std::uint8_t> bytes)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 9D2A-4D8E-26BE-FE9F
+// uses-cert: stamp GOLD 26B3-11CF-EF5A-22B1
 std::vector<std::uint8_t> PlaybackCodec::encode(const PlaybackState& state)
 {
     const auto station = state.lastStation();
@@ -98,13 +113,14 @@ std::vector<std::uint8_t> PlaybackCodec::encode(const PlaybackState& state)
     } else {
         TuneTargetCodec::appendAbsent(bytes);
     }
-    bytes.push_back(static_cast<std::uint8_t>(state.volumeDb()));
+    const auto whole = core::truncateTo<core::dB>(state.volume().value());
+    bytes.push_back(static_cast<std::uint8_t>(whole.value()));
     bytes.push_back(static_cast<std::uint8_t>(state.source()));
-    appendWord(bytes, ble_maint::crc32(bytes));
+    core::appendU32Le(bytes, core::crc32(bytes));
     return bytes;
 }
 
-// uses-cert: stamp GOLD 42B0-D0E8-93D9-598D
+// uses-cert: stamp GOLD 782B-97C2-5A5F-7A14
 std::expected<PlaybackState, PlaybackDecodeError> PlaybackCodec::decode(
     std::span<const std::uint8_t> bytes)
 {
@@ -119,9 +135,12 @@ std::expected<PlaybackState, PlaybackDecodeError> PlaybackCodec::decode(
     if (!station) {
         return std::unexpected(station.error());
     }
+    const auto volume = volumeAt(bytes);
+    if (!volume) {
+        return std::unexpected(volume.error());
+    }
     return PlaybackState::create(
-        *station,
-        static_cast<std::int8_t>(bytes[kPlaybackVolumeOffset]),
+        *station, *volume,
         static_cast<AudioSource>(bytes[kPlaybackSourceOffset]));
 }
 

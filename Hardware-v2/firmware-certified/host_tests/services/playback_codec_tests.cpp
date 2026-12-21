@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 749F-B724-D83C-9FEE
+// uses-cert: stamp-file GOLD 0BF9-4CD2-83BD-2E2D
 /// @file
 /// Tests of the stored form of the playback state.
 
@@ -8,7 +8,8 @@
 #include <vector>
 
 #include "typed_values.hpp"
-#include "ble_maint/crc32.hpp"
+#include "core/crc32.hpp"
+#include "core/little_endian.hpp"
 #include "playback_test_constants.hpp"
 #include "station_test_constants.hpp"
 #include "svc/playback_codec.hpp"
@@ -28,18 +29,14 @@ svc::PlaybackState sampleState()
 }
 
 /// The bytes of the sample with one field replaced and the CRC redone.
-// uses-cert: stamp GOLD 9840-37B1-F03D-A2A7
+// uses-cert: stamp GOLD 4FE8-31EB-E9ED-D02B
 std::vector<std::uint8_t> sampleWith(std::size_t offset, std::uint8_t value)
 {
     std::vector<std::uint8_t> bytes =
         svc::PlaybackCodec::encode(sampleState());
     bytes.resize(svc::kPlaybackChecksumOffset);
     bytes[offset] = value;
-    std::uint32_t crc = ble_maint::crc32(bytes);
-    for (std::size_t i = 0; i < svc::kPlaybackChecksumBytes; ++i) {
-        bytes.push_back(static_cast<std::uint8_t>(crc));
-        crc >>= svc::kPlaybackByteBits;
-    }
+    core::appendU32Le(bytes, core::crc32(bytes));
     return bytes;
 }
 

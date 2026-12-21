@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1DEE-B476-5BA8-81A8
+// uses-cert: stamp-file GOLD CBE8-41F7-207F-895A
 /// @file
 /// The board the restore drives: it logs every call and fails on request.
 #pragma once
@@ -30,7 +30,7 @@ struct BoardScript {
 };
 
 /// Volume, source, tuner and analog supply in one.
-// uses-cert: stamp GOLD 0313-C129-BC84-3E3A
+// uses-cert: stamp GOLD 37B2-4A0C-BF43-9199
 class FakeResumeBoard final : public svc::IVolume,
                               public svc::ISourceResume,
                               public svc::ITuneTarget,
@@ -41,10 +41,12 @@ public:
     [[nodiscard]] BoardScript& script() const noexcept { return script_; }
 
     /// Logs the volume.
-    // uses-cert: stamp GOLD 9527-1456-3B4A-EE66
-    std::expected<void, svc::VolumeError> setVolume(int volumeDb) override
+    // uses-cert: stamp GOLD 1C2E-9F7B-9D0F-27A1
+    std::expected<void, svc::VolumeError> setVolume(
+        core::VolumeLevel volume) override
     {
-        script_.log.push_back("volume " + std::to_string(volumeDb));
+        const auto db = core::truncateTo<core::dB>(volume.value());
+        script_.log.push_back("volume " + std::to_string(db.value()));
         if (script_.volumeFailure) {
             return std::unexpected(*script_.volumeFailure);
         }

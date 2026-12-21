@@ -1,7 +1,9 @@
-// uses-cert: stamp-file GOLD C1AD-E88F-1F4A-BC76
+// uses-cert: stamp-file GOLD 9CF0-03E6-7CED-597E
 /// @file
 /// Byte layout of the stored alarms.
 
+#include "core/crc32.hpp"
+#include "core/little_endian.hpp"
 #include "svc/alarm_schedule_codec.hpp"
 
 #include <cstddef>
@@ -11,8 +13,6 @@
 #include <span>
 #include <vector>
 
-#include "ble_maint/crc32.hpp"
-#include "svc/little_endian.hpp"
 #include "svc/tune_target_codec.hpp"
 
 namespace svc {
@@ -20,7 +20,7 @@ namespace svc {
 namespace {
 
 /// Appends the fixed-length record of the alarm.
-// uses-cert: stamp GOLD 1A59-D4B7-84E5-00F5
+// uses-cert: stamp GOLD 8C36-EBC3-F8F2-E16D
 void appendRecord(std::vector<std::uint8_t>& out, const AlarmSpec& spec)
 {
     for (const int field :
@@ -35,9 +35,10 @@ void appendRecord(std::vector<std::uint8_t>& out, const AlarmSpec& spec)
         TuneTargetCodec::appendAbsent(out);
     }
     out.push_back(static_cast<std::uint8_t>(spec.sound.volumeDb));
-    appendWord(out,
+    core::appendU32Le(out,
                static_cast<std::uint32_t>(spec.sound.durationMinutes));
-    appendWord(out, static_cast<std::uint32_t>(spec.sound.fadeInSeconds));
+    core::appendU32Le(out,
+                      static_cast<std::uint32_t>(spec.sound.fadeInSeconds));
 }
 
 /// Checks that the count is possible and the length is the one it implies.
@@ -58,7 +59,7 @@ std::expected<void, AlarmBlobError> checkLength(
 }
 
 /// Checks the version first, then the length and the CRC-32.
-// uses-cert: stamp GOLD 1D44-228B-6715-98D8
+// uses-cert: stamp GOLD B36A-9903-4917-6ED1
 std::expected<void, AlarmBlobError> checkFrame(
     std::span<const std::uint8_t> bytes)
 {
@@ -70,7 +71,7 @@ std::expected<void, AlarmBlobError> checkFrame(
         return length;
     }
     const std::size_t body = bytes.size() - kWordBytes;
-    if (ble_maint::crc32(bytes.first(body)) != readWord(bytes.subspan(body))) {
+    if (core::crc32(bytes.first(body)) != core::readU32Le(bytes, body)) {
         return std::unexpected(AlarmBlobError::Corrupt);
     }
     return {};
@@ -113,13 +114,13 @@ std::expected<std::optional<TuneTarget>, AlarmBlobError> stationAt(
 }
 
 /// The sound as it is written, before the limits are applied.
-// uses-cert: stamp GOLD C80A-18ED-7202-E40C
+// uses-cert: stamp GOLD 239C-F811-FDBF-DD54
 AlarmSound soundAt(std::span<const std::uint8_t> record)
 {
     return {static_cast<std::int8_t>(record[kAlarmVolumeOffset]),
             static_cast<int>(
-                readWord(record.subspan(kAlarmDurationOffset))),
-            static_cast<int>(readWord(record.subspan(kAlarmFadeInOffset)))};
+                core::readU32Le(record, kAlarmDurationOffset)),
+            static_cast<int>(core::readU32Le(record, kAlarmFadeInOffset))};
 }
 
 /// The alarm of the record, through the checks of Alarm::create.
@@ -163,7 +164,7 @@ std::expected<AlarmSchedule, AlarmBlobError> readRecords(
 
 }  // namespace
 
-// uses-cert: stamp GOLD 50AA-2D1A-F859-C991
+// uses-cert: stamp GOLD DB20-5EBD-F2DF-8178
 std::vector<std::uint8_t> AlarmScheduleCodec::encode(
     const AlarmSchedule& schedule)
 {
@@ -173,7 +174,7 @@ std::vector<std::uint8_t> AlarmScheduleCodec::encode(
     for (const Alarm& alarm : schedule.alarms()) {
         appendRecord(bytes, alarm.spec());
     }
-    appendWord(bytes, ble_maint::crc32(bytes));
+    core::appendU32Le(bytes, core::crc32(bytes));
     return bytes;
 }
 

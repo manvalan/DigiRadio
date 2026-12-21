@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DE95-875F-1190-1073
+// uses-cert: stamp-file GOLD 9FD5-B8F6-16BC-13F0
 /// @file
 /// The playback state in RAM, written to storage only after a quiet time.
 #pragma once
@@ -8,6 +8,7 @@
 #include <optional>
 #include <vector>
 
+#include "core/point.hpp"
 #include "svc/key_value_store.hpp"
 #include "svc/listener_choice.hpp"
 #include "svc/playback_state.hpp"
@@ -17,7 +18,7 @@
 namespace svc {
 
 /// Remembers what is playing without wearing the flash.
-// uses-cert: stamp GOLD A437-BD27-1B49-EA1D
+// uses-cert: stamp GOLD F1A5-3123-3EED-EABB
 class PlaybackMemory final : public IListenerChoice, public IPlaybackView {
 public:
     /// Starts from the default state. The store must outlive the memory.
@@ -30,19 +31,20 @@ public:
 
     /// Takes the station at once; it is written later.
     [[nodiscard]] std::expected<void, PlaybackError> chooseStation(
-        const TuneTarget& target, std::uint32_t nowMs) override;
+        const TuneTarget& target, core::Instant<core::ms> now) override;
 
     /// Takes the volume at once; it is written later.
     [[nodiscard]] std::expected<void, PlaybackError> chooseVolume(
-        int volumeDb, std::uint32_t nowMs) override;
+        core::VolumeLevel volume, core::Instant<core::ms> now) override;
 
     /// Takes the source at once; it is written later.
     [[nodiscard]] std::expected<void, PlaybackError> chooseSource(
-        AudioSource source, std::uint32_t nowMs) override;
+        AudioSource source, core::Instant<core::ms> now) override;
 
     /// Writes the change once it has been quiet for long enough. A failed
     /// write is reported and tried again after the delay.
-    [[nodiscard]] std::expected<void, StoreError> tick(std::uint32_t nowMs);
+    [[nodiscard]] std::expected<void, StoreError>
+    tick(core::Instant<core::ms> now);
 
     /// The state that is playing.
     [[nodiscard]] PlaybackState current() const override;
@@ -62,11 +64,11 @@ private:
     /// Takes a valid new state; an equal one is not a change.
     [[nodiscard]] std::expected<void, PlaybackError> take(
         const std::expected<PlaybackState, PlaybackDecodeError>& next,
-        std::uint32_t nowMs);
+        core::Instant<core::ms> now);
 
     IKeyValueStore& store_;
     PlaybackState current_;
-    std::optional<std::uint32_t> dirtySinceMs_;
+    std::optional<core::Instant<core::ms>> dirtySince_;
     PlaybackStatus status_;
 };
 

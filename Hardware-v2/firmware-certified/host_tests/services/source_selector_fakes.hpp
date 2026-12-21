@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 82E9-83EC-51FF-DC55
+// uses-cert: stamp-file GOLD 75FB-5EDC-9D15-F1FC
 /// @file
 /// Fake ports of the source selection; all write into one log, so that a
 /// test can check the order of the calls.
@@ -122,7 +122,7 @@ private:
 };
 
 /// Volume that writes down what it is set to and answers as told.
-// uses-cert: stamp GOLD 7FD4-8811-8FD1-433A
+// uses-cert: stamp GOLD 3C56-E137-1AED-F3FC
 class FakeVolume final : public svc::IVolume {
 public:
     /// Writes into the log the test reads.
@@ -130,30 +130,32 @@ public:
     explicit FakeVolume(CallLog& log) : log_(log) {}
 
     /// Records the call and the level.
-    // uses-cert: stamp GOLD 8A1B-1400-2D75-1A44
-    std::expected<void, svc::VolumeError> setVolume(int db) override
+    // uses-cert: stamp GOLD 1636-DE3F-E88F-549F
+    std::expected<void, svc::VolumeError> setVolume(
+        core::VolumeLevel level) override
     {
         log_.push_back(Call::Volume);
-        levelsDb.push_back(db);
+        levelsDb.push_back(level);
         return answer;
     }
 
     std::expected<void, svc::VolumeError> answer{};
-    std::vector<int> levelsDb;
+    std::vector<core::VolumeLevel> levelsDb;
 
 private:
     CallLog& log_;
 };
 
 /// The volume the listener chose, as the test sets it.
-// uses-cert: stamp GOLD 9459-00DC-9ABD-6116
+// uses-cert: stamp GOLD 0019-F445-13B0-7C99
 class FakeChosenVolume final : public svc::IChosenVolume {
 public:
     /// The level the test set.
-    // uses-cert: stamp GOLD 8EFD-7395-48F0-3B96
-    int volumeDb() const override { return db; }
+    // uses-cert: stamp GOLD C2D6-A8DF-7C84-2CA1
+    core::VolumeLevel volume() const override { return db; }
 
-    int db = 0;
+    core::VolumeLevel db =
+        core::VolumeLevel::fixed(core::Level<core::ddB>{0});
 };
 
 /// Every fake port of a selector, over one log.

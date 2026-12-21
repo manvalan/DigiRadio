@@ -17,7 +17,7 @@ namespace svc {
 enum class StationBlobError : std::uint8_t { UnknownVersion, Corrupt };
 
 /// Turns a station list into the bytes that are stored.
-// uses-cert: stamp GOLD 8907-EBC7-56FA-4886
+// uses-cert: stamp GOLD C76A-78CC-6E1B-396A
 class StationBlobCodec {
 public:
     /// The bytes of the list.

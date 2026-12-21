@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5983-FE87-38B8-02E7
+// uses-cert: stamp-file GOLD 86A5-1FC5-B7C9-9F1D
 /// @file
 /// Tests of the stored form of the station list.
 #include <gtest/gtest.h>
@@ -10,7 +10,7 @@
 #include <vector>
 
 #include "typed_values.hpp"
-#include "ble_maint/crc32.hpp"
+#include "core/crc32.hpp"
 #include "station_test_constants.hpp"
 #include "svc/station_blob_codec.hpp"
 #include "svc/station_constants.hpp"
@@ -43,11 +43,11 @@ std::vector<std::uint8_t> encodedFm()
 }
 
 /// The bytes with their CRC-32 written again.
-// uses-cert: stamp GOLD 8EAD-39CC-A44B-0D2C
+// uses-cert: stamp GOLD A1BA-4168-0C06-F00F
 std::vector<std::uint8_t> resealed(std::vector<std::uint8_t> bytes)
 {
     const std::size_t body = bytes.size() - svc::kStationBlobWordBytes;
-    const std::uint32_t crc = ble_maint::crc32({bytes.data(), body});
+    const std::uint32_t crc = core::crc32({bytes.data(), body});
     for (std::size_t index = 0; index < svc::kStationBlobWordBytes; ++index) {
         bytes[body + index] = static_cast<std::uint8_t>(
             crc >> (index * svc::kStationBlobByteBits));

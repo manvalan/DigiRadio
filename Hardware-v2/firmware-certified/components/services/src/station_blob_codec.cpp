@@ -1,7 +1,9 @@
-// uses-cert: stamp-file GOLD 52DB-78E9-A793-C257
+// uses-cert: stamp-file GOLD 4AEF-FA0E-51C9-414E
 /// @file
 /// Byte layout of the stored station list.
 
+#include "core/crc32.hpp"
+#include "core/little_endian.hpp"
 #include "svc/station_blob_codec.hpp"
 
 #include <cstddef>
@@ -13,8 +15,6 @@
 #include <variant>
 #include <vector>
 
-#include "ble_maint/crc32.hpp"
-#include "svc/little_endian.hpp"
 #include "svc/station_constants.hpp"
 #include "svc/tune_target_codec.hpp"
 
@@ -69,7 +69,7 @@ std::expected<void, StationBlobError> checkLength(
 }
 
 /// Checks the version first, then the length and the CRC-32.
-// uses-cert: stamp GOLD 6911-4620-3541-66CD
+// uses-cert: stamp GOLD 7056-0A29-1AB3-0853
 std::expected<void, StationBlobError> checkFrame(
     std::span<const std::uint8_t> bytes)
 {
@@ -83,7 +83,7 @@ std::expected<void, StationBlobError> checkFrame(
         return length;
     }
     const std::size_t body = bytes.size() - kStationBlobWordBytes;
-    if (ble_maint::crc32(bytes.first(body)) != readWord(bytes.subspan(body))) {
+    if (core::crc32(bytes.first(body)) != core::readU32Le(bytes, body)) {
         return std::unexpected(StationBlobError::Corrupt);
     }
     return {};
@@ -166,7 +166,7 @@ std::expected<StationList, StationBlobError> readRecords(
 
 }  // namespace
 
-// uses-cert: stamp GOLD 004C-7BFE-FB27-F98F
+// uses-cert: stamp GOLD CA8C-329D-36D7-897D
 std::vector<std::uint8_t> StationBlobCodec::encode(const StationList& list)
 {
     std::vector<std::uint8_t> bytes{
@@ -175,7 +175,7 @@ std::vector<std::uint8_t> StationBlobCodec::encode(const StationList& list)
     for (const Station& station : list.stations()) {
         appendRecord(bytes, station);
     }
-    appendWord(bytes, ble_maint::crc32(bytes));
+    core::appendU32Le(bytes, core::crc32(bytes));
     return bytes;
 }
 

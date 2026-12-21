@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E1B0-75AC-6E2D-74EB
+// uses-cert: stamp-file GOLD B110-4BD7-23B3-AF35
 /// @file
 /// Loading and delayed writing of the playback state.
 
@@ -51,17 +51,17 @@ PlaybackLoad conditionOf(PlaybackLoadError error)
 
 }  // namespace
 
-// uses-cert: stamp GOLD CBE9-07F0-B79E-AC3E
+// uses-cert: stamp GOLD 5322-5229-8E8C-0EEC
 PlaybackMemory::PlaybackMemory(IKeyValueStore& store)
     : store_(store), current_(PlaybackState::defaults())
 {
 }
 
-// uses-cert: stamp GOLD 9B5C-4A46-C44D-AC14
+// uses-cert: stamp GOLD E043-853E-2D38-F204
 std::expected<void, PlaybackLoadError> PlaybackMemory::load()
 {
     current_ = PlaybackState::defaults();
-    dirtySinceMs_.reset();
+    dirtySince_.reset();
     const auto stored = store_.read(StoreKey::Playback);
     if (!stored) {
         return refuse(lossOf(stored.error()));
@@ -69,7 +69,7 @@ std::expected<void, PlaybackLoadError> PlaybackMemory::load()
     return adopt(*stored);
 }
 
-// uses-cert: stamp GOLD 1CD4-A5D3-4FC5-7497
+// uses-cert: stamp GOLD 387D-842E-8CBF-7A03
 std::expected<void, PlaybackLoadError> PlaybackMemory::adopt(
     const std::optional<std::vector<std::uint8_t>>& stored)
 {
@@ -86,7 +86,7 @@ std::expected<void, PlaybackLoadError> PlaybackMemory::adopt(
     return {};
 }
 
-// uses-cert: stamp GOLD 6A4B-CEDE-606B-7693
+// uses-cert: stamp GOLD A5B8-6CD3-D445-7F13
 std::expected<void, PlaybackLoadError> PlaybackMemory::refuse(
     PlaybackLoadError error)
 {
@@ -94,66 +94,65 @@ std::expected<void, PlaybackLoadError> PlaybackMemory::refuse(
     return std::unexpected(error);
 }
 
-// uses-cert: stamp GOLD 1630-ACFE-2700-46B4
+// uses-cert: stamp GOLD BE93-76F5-02D9-C000
 std::expected<void, PlaybackError> PlaybackMemory::chooseStation(
-    const TuneTarget& target, std::uint32_t nowMs)
+    const TuneTarget& target, core::Instant<core::ms> now)
 {
-    return take(current_.withStation(target), nowMs);
+    return take(current_.withStation(target), now);
 }
 
-// uses-cert: stamp GOLD 1EC1-C505-B217-2744
+// uses-cert: stamp GOLD 4CE0-4D22-A9BA-3F88
 std::expected<void, PlaybackError> PlaybackMemory::chooseVolume(
-    int volumeDb, std::uint32_t nowMs)
+    core::VolumeLevel volume, core::Instant<core::ms> now)
 {
-    return take(current_.withVolume(volumeDb), nowMs);
+    return take(current_.withVolume(volume), now);
 }
 
-// uses-cert: stamp GOLD 6453-A003-1848-DD3C
+// uses-cert: stamp GOLD BF4A-8493-1542-72A5
 std::expected<void, PlaybackError> PlaybackMemory::chooseSource(
-    AudioSource source, std::uint32_t nowMs)
+    AudioSource source, core::Instant<core::ms> now)
 {
-    return take(current_.withSource(source), nowMs);
+    return take(current_.withSource(source), now);
 }
 
-// uses-cert: stamp GOLD D9A4-9B3C-37FC-6F33
+// uses-cert: stamp GOLD 6A57-686C-878E-9B9F
 std::expected<void, PlaybackError> PlaybackMemory::take(
     const std::expected<PlaybackState, PlaybackDecodeError>& next,
-    std::uint32_t nowMs)
+    core::Instant<core::ms> now)
 {
     if (!next) {
         return std::unexpected(PlaybackError::OutOfRange);
     }
     if (*next != current_) {
         current_ = *next;
-        dirtySinceMs_ = nowMs;
+        dirtySince_ = now;
     }
     return {};
 }
 
-// uses-cert: stamp GOLD ED17-6EED-7AC9-9ACF
+// uses-cert: stamp GOLD C562-5775-7FF8-96B4
 std::expected<void, StoreError> PlaybackMemory::tick(
-    std::uint32_t nowMs)
+    core::Instant<core::ms> now)
 {
-    // Unsigned subtraction stays right when the counter wraps.
-    if (!dirtySinceMs_ || nowMs - *dirtySinceMs_ < kPlaybackWriteDelayMs) {
+    if (!dirtySince_ || now - *dirtySince_ < kPlaybackWriteDelay) {
         return {};
     }
     const auto written =
         store_.write(StoreKey::Playback, PlaybackCodec::encode(current_));
     if (!written) {
-        dirtySinceMs_ = nowMs;
+        dirtySince_ = now;
         status_.write = PlaybackWrite::Failed;
         return std::unexpected(written.error());
     }
-    dirtySinceMs_.reset();
+    dirtySince_.reset();
     status_.write = PlaybackWrite::Written;
     return {};
 }
 
-// uses-cert: stamp GOLD 8881-9C47-937A-BC6D
+// uses-cert: stamp GOLD AD01-25A2-D323-9EAD
 PlaybackState PlaybackMemory::current() const { return current_; }
 
-// uses-cert: stamp GOLD 90EB-D4E9-DBEC-9792
+// uses-cert: stamp GOLD ED9E-73DA-12D6-5EEA
 PlaybackStatus PlaybackMemory::status() const { return status_; }
 
 }  // namespace svc

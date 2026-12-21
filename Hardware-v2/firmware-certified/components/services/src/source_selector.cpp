@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9866-2673-E0D2-CBCF
+// uses-cert: stamp-file GOLD 474B-1CA6-8115-F59F
 /// @file
 /// Change of the audio source.
 
@@ -128,14 +128,14 @@ std::expected<void, SourceError> SourceSelector::abortSwitch()
     return std::unexpected(SourceError::MuteFailed);
 }
 
-// uses-cert: stamp GOLD 1170-ECFF-CA85-3CF4
+// uses-cert: stamp GOLD AFF3-22E5-D68C-8624
 std::expected<void, SourceError> SourceSelector::applyDueVolume()
 {
     if (keeper_.state() != RouteState::VolumeDue) {
         return {};
     }
-    const int db = std::min(ports_.chosen.volumeDb(), kStartupVolumeMaxDb);
-    if (!ports_.volume.setVolume(db)) {
+    const auto due = std::min(ports_.chosen.volume(), kStartupVolumeMax);
+    if (!ports_.volume.setVolume(due)) {
         return std::unexpected(SourceError::VolumeFailed);
     }
     keeper_.volumeApplied();
