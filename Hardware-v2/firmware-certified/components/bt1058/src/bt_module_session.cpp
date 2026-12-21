@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 34CC-9D93-65C1-04A6
+// uses-cert: stamp-file GOLD A24F-5812-05D1-2BB1
 /// @file
 /// Conversation with a powered BT1058.
 
@@ -35,9 +35,20 @@ void takePingAnswer(BtAnswerOutcome outcome, BtSettingsSupervisor& settings,
     }
 }
 
+/// The ping, when it is due.
+// uses-cert: stamp GOLD 6D38-9E8B-9C7F-943F
+std::optional<BtOutgoing> pingLine(const BtLinkWatch& link,
+                                   std::uint32_t nowMs)
+{
+    if (link.isPingDue(nowMs)) {
+        return BtOutgoing{atLine(BtAtCommand::Ping), BtCommandOwner::Ping};
+    }
+    return std::nullopt;
+}
+
 /// The pairing line or the ping, when the settings have nothing to write.
 /// A restarting module would lose a pairing line.
-// uses-cert: stamp GOLD 30B1-6E6A-9832-4606
+// uses-cert: stamp GOLD F9AC-4903-481A-4AD3
 std::optional<BtOutgoing> otherLine(const BtPairingWindow& pairing,
                                     const BtLinkWatch& link,
                                     ReconcileAction action,
@@ -47,10 +58,7 @@ std::optional<BtOutgoing> otherLine(const BtPairingWindow& pairing,
     if (pending && action != ReconcileAction::AwaitRestart) {
         return BtOutgoing{atLine(*pending), BtCommandOwner::Pairing};
     }
-    if (link.isPingDue(nowMs)) {
-        return BtOutgoing{atLine(BtAtCommand::Ping), BtCommandOwner::Ping};
-    }
-    return std::nullopt;
+    return pingLine(link, nowMs);
 }
 
 /// Status of a powered module that answered, from its settings.
@@ -92,7 +100,7 @@ void BtModuleSession::onEvent(const BtEvent& event, std::uint32_t nowMs)
     }
 }
 
-// uses-cert: stamp GOLD AA15-2E86-3C0E-0B5C
+// uses-cert: stamp GOLD 943A-90A6-592E-B617
 void BtModuleSession::tick(std::uint32_t nowMs, BtPhase phase)
 {
     if (phase != phase_) {
@@ -103,13 +111,21 @@ void BtModuleSession::tick(std::uint32_t nowMs, BtPhase phase)
     pairing_.tick(nowMs);
     if (phase_ == BtPhase::Ready) {
         settings_.tick(nowMs);
+    } else if (phase_ != BtPhase::WaitingModule) {
+        // Unpowered or in reset: a window asked meanwhile is dropped too.
+        pairing_.forget();
     }
 }
 
-// uses-cert: stamp GOLD 8EF6-FB1C-979D-C714
+// uses-cert: stamp GOLD A2B3-D944-6B92-6D0E
 std::optional<BtOutgoing> BtModuleSession::nextLine(std::uint32_t nowMs) const
 {
-    if (phase_ != BtPhase::Ready || !channel_.isIdle()) {
+    const bool idle = channel_.isIdle();
+    // A module that sends no banner is found by its OK to a ping.
+    if (idle && phase_ == BtPhase::WaitingModule) {
+        return pingLine(link_, nowMs);
+    }
+    if (!idle || phase_ != BtPhase::Ready) {
         return std::nullopt;
     }
     if (settings_.action() == ReconcileAction::Send) {
@@ -118,7 +134,7 @@ std::optional<BtOutgoing> BtModuleSession::nextLine(std::uint32_t nowMs) const
     return otherLine(pairing_, link_, settings_.action(), nowMs);
 }
 
-// uses-cert: stamp GOLD FA6F-D0C9-AEA9-8869
+// uses-cert: stamp GOLD 2B3D-E67E-4FC1-0685
 void BtModuleSession::markWritten(BtCommandOwner owner, std::uint32_t nowMs)
 {
     channel_.submit(owner, nowMs);
@@ -133,7 +149,7 @@ void BtModuleSession::markWritten(BtCommandOwner owner, std::uint32_t nowMs)
             pairing_.markSent();
             break;
         case BtCommandOwner::Ping:
-            link_.pingSent(nowMs);
+            link_.pingSent(nowMs, phase_);
             break;
         case BtCommandOwner::Audio:
             break;
@@ -201,7 +217,7 @@ void BtModuleSession::routeAnswer(std::uint32_t nowMs)
     }
 }
 
-// uses-cert: stamp GOLD F838-2926-8706-250D
+// uses-cert: stamp GOLD 72C3-9E4F-5DB9-2585
 void BtModuleSession::enterPhase(std::uint32_t nowMs, BtPhase phase)
 {
     phase_ = phase;
@@ -209,6 +225,7 @@ void BtModuleSession::enterPhase(std::uint32_t nowMs, BtPhase phase)
     if (phase == BtPhase::Ready) {
         settings_.begin();
     } else if (phase != BtPhase::WaitingModule) {
+        // Off, ResetLow or NoAnswer: the module keeps nothing.
         channel_.reset();
         tracker_.forgetModule();
     }

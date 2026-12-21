@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0325-9AA5-048D-E131
+// uses-cert: stamp-file GOLD 7BED-F581-CB48-B685
 /// @file
 /// Window in which the BT1058 is visible for pairing.
 #pragma once
@@ -13,7 +13,7 @@ namespace bt1058 {
 /// The pairing window: closed until a command opens it, and closed again by
 /// command or after kBtPairWindowMs. It does no I/O: it says which line is
 /// to be sent, on the time it is given (32-bit milliseconds, with wrap).
-// uses-cert: stamp GOLD 5F35-6344-AE7C-BDF5
+// uses-cert: stamp GOLD 89EA-A183-D243-7A0B
 class BtPairingWindow {
 public:
     /// Opens the window, or renews it: it lasts from this time on, and
@@ -26,6 +26,10 @@ public:
 
     /// Closes the window when its time has passed.
     void tick(std::uint32_t nowMs) noexcept;
+
+    /// The module lost its power or is being reset: closes the window with
+    /// nothing to send.
+    void forget() noexcept;
 
     /// Records that the pending line was written.
     void markSent() noexcept;

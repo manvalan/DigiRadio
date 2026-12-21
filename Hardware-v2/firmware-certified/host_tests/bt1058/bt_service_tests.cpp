@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CC42-2E62-11DA-FE05
+// uses-cert: stamp-file GOLD D11C-42C5-671F-98D8
 /// @file
 /// Tests of the periodic service of the BT1058 on fake UART, pins and supply.
 #include <gtest/gtest.h>
@@ -14,12 +14,14 @@ namespace {
 using boot::BtStatus;
 using bt1058::AnalogState;
 using bt1058::BtPinMode;
+using bt1058_test::kStepMs;
 using bt1058_test::Memory;
 using bt1058_test::ModuleModel;
 using bt1058_test::ServiceFixture;
 using bt1058_test::Writes;
 
 constexpr char kModeGet[] = "AT+MODCFG\r\n";
+constexpr char kPing[] = "AT\r\n";
 constexpr char kReboot[] = "AT+REBOOT\r\n";
 
 // uses-cert: stamp GOLD 8B42-42AC-5FFA-93D9
@@ -100,6 +102,43 @@ TEST_F(ServiceFixture, ASilentModuleIsNoAnswer)
     step();
     EXPECT_EQ(status(), BtStatus::NoAnswer);
     EXPECT_TRUE(board_.log.written.empty());
+}
+
+// uses-cert: stamp GOLD CA11-3C9C-F6A3-6AEF
+TEST_F(ServiceFixture, WithoutABannerAnOkToThePingMakesItReady)
+{
+    reachWaiting();
+    const std::uint32_t highMs = nowMs_;
+    while (nowMs_ < highMs + bt1058::kBtFirstPingMs - kStepMs) {
+        step();
+    }
+    EXPECT_TRUE(board_.log.written.empty());
+    step();
+    ASSERT_EQ(board_.log.written.size(), 1);
+    EXPECT_EQ(board_.log.written.front(), kPing);
+    board_.log.incoming = "OK\r\n";
+    step();
+    EXPECT_EQ(status(), BtStatus::Configuring);
+    EXPECT_EQ(board_.log.written.back(), kModeGet);
+    ModuleModel model;
+    answer(model, kModeGet);
+    converse(model, bt1058_test::kSettleSteps);
+    EXPECT_EQ(status(), BtStatus::Ready);
+}
+
+// uses-cert: stamp GOLD 061F-BA8A-4D6D-7999
+TEST_F(ServiceFixture, AModuleThatIgnoresThePingsIsNoAnswerOnTime)
+{
+    reachWaiting();
+    const std::uint32_t highMs = nowMs_;
+    while (nowMs_ < highMs + bt1058::kBtBannerTimeoutMs) {
+        step();
+        ASSERT_EQ(status(), BtStatus::WaitingModule);
+    }
+    step();
+    EXPECT_EQ(status(), BtStatus::NoAnswer);
+    EXPECT_FALSE(board_.log.written.empty());
+    EXPECT_EQ(count(kPing), board_.log.written.size());
 }
 
 // uses-cert: stamp GOLD 9235-8C9B-D7A1-1BB6

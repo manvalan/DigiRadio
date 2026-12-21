@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3817-BFE9-081F-DA7A
+// uses-cert: stamp-file GOLD 51C8-BDD1-2DED-9E89
 /// @file
 /// Tests of the conversation with a powered BT1058.
 #include <gtest/gtest.h>
@@ -120,8 +120,8 @@ TEST_F(SessionFixture, StatusFollowsThePhase)
     EXPECT_EQ(status(), BtStatus::Configuring);
 }
 
-// uses-cert: stamp GOLD 60AE-2953-DBEE-71D5
-TEST_F(SessionFixture, NothingIsWrittenOutsideReady)
+// uses-cert: stamp GOLD 9E56-A250-0948-BE5D
+TEST_F(SessionFixture, NothingIsWrittenBeforeTheFirstPingTime)
 {
     session_.openPairing(kStartMs);
     for (const BtPhase phase : {BtPhase::Off, BtPhase::ResetLow,
@@ -351,6 +351,97 @@ TEST_F(SessionFixture, OnlyACutSupplyAllowsAnotherReboot)
     tickAt(nowMs_, BtPhase::Off);
     converse(model, bt1058_test::kSettleSteps);
     EXPECT_EQ(count(kReboot), 2);
+}
+
+// uses-cert: stamp GOLD F1D7-497B-24D9-29C0
+TEST_F(SessionFixture, WaitingForTheModuleAsksOnlyThePing)
+{
+    tickAt(kStartMs, BtPhase::WaitingModule);
+    session_.openPairing(nowMs_);
+    tickAt(kStartMs + bt1058::kBtFirstPingMs - 1, BtPhase::WaitingModule);
+    EXPECT_EQ(write(), "");
+    tickAt(kStartMs + bt1058::kBtFirstPingMs, BtPhase::WaitingModule);
+    EXPECT_EQ(write(), kPing);
+    tickAt(nowMs_ + bt1058::kBtPingPeriodMs, BtPhase::WaitingModule);
+    EXPECT_EQ(write(), "");
+    tickAt(nowMs_ + bt1058::kBtCommandTimeoutMs, BtPhase::WaitingModule);
+    EXPECT_EQ(write(), kPing);
+    say("OK");
+    EXPECT_EQ(session_.moduleSignal(), ModuleSignal::Heard);
+    tickAt(nowMs_ + bt1058::kBtPingPeriodMs, BtPhase::WaitingModule);
+    EXPECT_EQ(write(), kPing);
+}
+
+// uses-cert: stamp GOLD 44BD-094A-BEA9-621B
+TEST_F(SessionFixture, PingsMissedWhileWaitingNeverLoseTheModule)
+{
+    tickAt(kStartMs, BtPhase::WaitingModule);
+    tickAt(kStartMs + bt1058::kBtFirstPingMs, BtPhase::WaitingModule);
+    for (std::uint32_t miss = 0; miss <= bt1058::kBtPingMissesForLost;
+         ++miss) {
+        EXPECT_EQ(write(), kPing);
+        tickAt(nowMs_ + bt1058::kBtCommandTimeoutMs, BtPhase::WaitingModule);
+        EXPECT_EQ(session_.moduleSignal(), ModuleSignal::Silent);
+    }
+}
+
+// uses-cert: stamp GOLD 720B-3950-213E-8E38
+TEST_F(SessionFixture, APingOfTheWaitThatTimesOutInReadyIsNotAMiss)
+{
+    tickAt(kStartMs, BtPhase::WaitingModule);
+    tickAt(kStartMs + bt1058::kBtFirstPingMs, BtPhase::WaitingModule);
+    ASSERT_EQ(write(), kPing);
+    const std::uint32_t readyMs = nowMs_;
+    tickAt(readyMs);
+    tickAt(readyMs + bt1058::kBtCommandTimeoutMs);
+    EXPECT_EQ(write(), kModeGet);
+    tickAt(nowMs_ + bt1058::kBtCommandTimeoutMs);
+    tickAt(readyMs + bt1058::kBtFirstPingMs);
+    for (std::uint32_t miss = 1; miss < bt1058::kBtPingMissesForLost;
+         ++miss) {
+        ASSERT_EQ(write(), kPing);
+        tickAt(nowMs_ + bt1058::kBtCommandTimeoutMs);
+    }
+    EXPECT_EQ(session_.moduleSignal(), ModuleSignal::Silent);
+}
+
+// uses-cert: stamp GOLD 33EE-71F1-9FED-83D3
+TEST_F(SessionFixture, ALostSupplyOrAResetForgetsThePairing)
+{
+    ModuleModel model;
+    converse(model, bt1058_test::kSettleSteps);
+    for (const BtPhase phase :
+         {BtPhase::Off, BtPhase::ResetLow, BtPhase::NoAnswer}) {
+        session_.openPairing(nowMs_);
+        tickAt(nowMs_, phase);
+        converse(model, bt1058_test::kSettleSteps);
+        EXPECT_EQ(count("AT+PAIR=1\r\n"), 0);
+    }
+}
+
+// uses-cert: stamp GOLD A77D-5E5D-8D73-5E84
+TEST_F(SessionFixture, AWrittenPairOnIsNotFollowedByPairOffAfterAPowerCut)
+{
+    ModuleModel model;
+    converse(model, bt1058_test::kSettleSteps);
+    session_.openPairing(nowMs_);
+    ASSERT_EQ(write(), "AT+PAIR=1\r\n");
+    say("OK");
+    tickAt(nowMs_, BtPhase::Off);
+    converse(model, bt1058_test::kManySteps);
+    EXPECT_EQ(count("AT+PAIR=1\r\n"), 1);
+    EXPECT_EQ(count("AT+PAIR=0\r\n"), 0);
+}
+
+// uses-cert: stamp GOLD D94E-46D5-110A-C953
+TEST_F(SessionFixture, APairingAskedWhileUnpoweredIsDropped)
+{
+    tickAt(kStartMs, BtPhase::Off);
+    session_.openPairing(nowMs_);
+    tickAt(nowMs_ + kStepMs, BtPhase::Off);
+    ModuleModel model;
+    converse(model, bt1058_test::kSettleSteps);
+    EXPECT_EQ(count("AT+PAIR=1\r\n"), 0);
 }
 
 }  // namespace

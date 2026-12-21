@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 659C-D3F5-FA0A-C6E3
+// uses-cert: stamp-file GOLD DD6C-743E-BC79-F6BF
 /// @file
 /// The conversation with a powered BT1058, with no input or output.
 #pragma once
@@ -30,8 +30,9 @@ struct BtOutgoing {
 /// Decides what to say to the module and takes in what it says, on the time
 /// it is given (32-bit milliseconds, with wrap). The caller reads the lines,
 /// writes the ones of nextLine() and tells the phase of the power sequence.
-/// One command is in flight at a time, and only in phase Ready.
-// uses-cert: stamp GOLD 6181-C672-8401-0003
+/// One command is in flight at a time: any in phase Ready, only the ping in
+/// phase WaitingModule. Off, ResetLow and NoAnswer drop the pairing window.
+// uses-cert: stamp GOLD EF67-2D0F-274D-C325
 class BtModuleSession {
 public:
     /// Takes in one line of the module.
