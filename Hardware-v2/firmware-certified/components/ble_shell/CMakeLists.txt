@@ -3,5 +3,6 @@ idf_component_register(
         "src/idf_password_hasher.cpp"
         "src/idf_srp_math.cpp"
         "src/idf_random_source.cpp"
+        "src/nvs_password_store.cpp"
     INCLUDE_DIRS "include"
-    REQUIRES ble_maint boot_core mbedtls protocomm esp_hw_support)
+    REQUIRES ble_maint boot_core boot_shell mbedtls protocomm esp_hw_support)

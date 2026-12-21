@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CF15-1710-4239-2906
+// uses-cert: stamp-file GOLD 38BE-3F48-6B80-FBAA
 /// @file
 /// Limits of the maintenance password accepted over BLE.
 #pragma once
@@ -65,6 +65,10 @@ constexpr std::size_t kRecordHashBytes = kHashSaltBytes + kPasswordHashBytes;
 constexpr std::size_t kRecordMinimumBytes = kRecordHeaderBytes + kSrpSaltBytes +
                                             kRecordHashBytes +
                                             kRecordChecksumBytes;
+
+/// Largest well-formed record: the smallest one with the longest verifier.
+constexpr std::size_t kRecordMaxBytes =
+    kRecordMinimumBytes + kSrpVerifierMaxBytes;
 
 /// Failed maintenance sessions tolerated before the channel starts to wait.
 constexpr std::uint32_t kBleFailuresBeforeWait = 5;

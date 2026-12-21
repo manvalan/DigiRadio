@@ -328,6 +328,20 @@ target_link_libraries(password_record_factory_tests PRIVATE ble_maint
 add_test(NAME password_record_factory_tests
   COMMAND password_record_factory_tests)
 
+add_library(ble_shell_logic
+  ../components/ble_shell/src/nvs_password_store.cpp)
+target_include_directories(ble_shell_logic PUBLIC
+  ../components/ble_shell/include)
+target_link_libraries(ble_shell_logic PUBLIC ble_maint boot_shell_logic)
+
+add_executable(nvs_password_store_tests
+  ble_shell/nvs_password_store_tests.cpp)
+target_include_directories(nvs_password_store_tests PRIVATE ble_maint
+  boot_shell)
+target_link_libraries(nvs_password_store_tests PRIVATE ble_shell_logic
+  boot_shell_fakes GTest::gtest_main)
+add_test(NAME nvs_password_store_tests COMMAND nvs_password_store_tests)
+
 add_executable(crc32_tests ble_maint/crc32_tests.cpp)
 target_link_libraries(crc32_tests PRIVATE ble_maint GTest::gtest_main)
 add_test(NAME crc32_tests COMMAND crc32_tests)
