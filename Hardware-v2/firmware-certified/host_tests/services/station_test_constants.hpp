@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6574-9FF7-D3D1-4DF7
+// uses-cert: stamp-file GOLD D3C7-1985-9E59-45CD
 /// @file
 /// Values used by the tests of the stations and of the station list.
 #pragma once
@@ -43,5 +43,8 @@ inline constexpr std::size_t kThird = 2;
 
 /// Stored list with no station: version, count and CRC-32.
 inline constexpr std::size_t kEmptyBlobBytes = 6;
+
+/// A version of the stored list that no firmware writes.
+inline constexpr std::uint8_t kOtherBlobVersion = 2;
 
 }  // namespace station_test

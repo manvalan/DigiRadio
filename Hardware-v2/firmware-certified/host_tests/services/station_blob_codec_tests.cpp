@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1C5E-8974-D3FB-BDF8
+// uses-cert: stamp-file GOLD 2A48-5523-348C-3F0E
 /// @file
 /// Tests of the stored form of the station list.
 #include <gtest/gtest.h>
@@ -17,6 +17,7 @@ namespace {
 
 using namespace station_test;
 using svc::StationBlobCodec;
+using svc::StationBlobError;
 using svc::StationList;
 
 /// An FM station with a preset key.
@@ -53,4 +54,24 @@ TEST(StationBlobCodecTest, EncodesAnFmStationAsAFixedRecord)
     EXPECT_EQ(bytes[record + svc::kStationNameLengthOffset],
               std::string_view(kName).size());
     EXPECT_EQ(bytes[record + svc::kStationNameOffset], kName[0]);
+}
+
+/// An empty list comes back empty.
+// uses-cert: stamp GOLD 80AA-379F-42B2-4661
+TEST(StationBlobCodecTest, DecodesAnEmptyList)
+{
+    const auto decoded =
+        StationBlobCodec::decode(StationBlobCodec::encode(StationList{}));
+    ASSERT_TRUE(decoded.has_value());
+    EXPECT_TRUE(decoded->stations().empty());
+}
+
+/// Another version is named as such, whatever follows it.
+// uses-cert: stamp GOLD FC39-9DD8-E353-7C8A
+TEST(StationBlobCodecTest, RefusesAnotherVersionBeforeAnythingElse)
+{
+    const std::vector<std::uint8_t> bytes{kOtherBlobVersion};
+    EXPECT_EQ(StationBlobCodec::decode(bytes).error(),
+              StationBlobError::UnknownVersion);
+    EXPECT_EQ(StationBlobCodec::decode({}).error(), StationBlobError::Corrupt);
 }

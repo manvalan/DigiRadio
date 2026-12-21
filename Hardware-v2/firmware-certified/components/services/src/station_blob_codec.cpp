@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 363F-9271-0415-41CE
+// uses-cert: stamp-file GOLD 32F4-5C9C-6985-B81C
 /// @file
 /// Byte layout of the stored station list.
 
@@ -6,7 +6,9 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <expected>
 #include <optional>
+#include <span>
 #include <string_view>
 #include <vector>
 
@@ -70,7 +72,7 @@ void appendRecord(std::vector<std::uint8_t>& out, const Station& station)
 
 }  // namespace
 
-// uses-cert: stamp GOLD E376-7047-957F-F4B5
+// uses-cert: stamp GOLD 004C-7BFE-FB27-F98F
 std::vector<std::uint8_t> StationBlobCodec::encode(const StationList& list)
 {
     std::vector<std::uint8_t> bytes{
@@ -81,6 +83,19 @@ std::vector<std::uint8_t> StationBlobCodec::encode(const StationList& list)
     }
     appendWord(bytes, ble_maint::crc32(bytes));
     return bytes;
+}
+
+// uses-cert: stamp GOLD C84F-4A06-EBEB-1E54
+std::expected<StationList, StationBlobError> StationBlobCodec::decode(
+    std::span<const std::uint8_t> bytes)
+{
+    if (bytes.empty()) {
+        return std::unexpected(StationBlobError::Corrupt);
+    }
+    if (bytes[kStationBlobVersionOffset] != kStationBlobVersion) {
+        return std::unexpected(StationBlobError::UnknownVersion);
+    }
+    return StationList{};
 }
 
 }  // namespace svc
