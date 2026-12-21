@@ -1,12 +1,14 @@
-// uses-cert: stamp-file GOLD 669C-816E-52AE-DED4
+// uses-cert: stamp-file GOLD CF7E-F4D0-6D3B-8884
 /// @file
 /// Loading and saving of the station list.
 
 #include "svc/station_store.hpp"
 
 #include <expected>
+#include <utility>
 #include <vector>
 
+#include "svc/station_blob_codec.hpp"
 #include "svc/station_constants.hpp"
 
 namespace svc {
@@ -14,11 +16,22 @@ namespace svc {
 // uses-cert: stamp GOLD 991F-2941-502A-0414
 StationStore::StationStore(IKeyValueStore& store) : store_(store) {}
 
-// uses-cert: stamp GOLD 935D-5F17-7594-54C5
+// uses-cert: stamp GOLD BF8C-6E20-D7C9-6393
 std::expected<void, StationLoadError> StationStore::load()
 {
     list_ = StationList{};
     const auto stored = store_.read(kStationsKey);
+    if (!stored) {
+        return std::unexpected(StationLoadError::ReadFailed);
+    }
+    if (!stored->has_value()) {
+        return {};
+    }
+    auto decoded = StationBlobCodec::decode(**stored);
+    if (!decoded) {
+        return std::unexpected(StationLoadError::Corrupt);
+    }
+    list_ = std::move(*decoded);
     return {};
 }
 

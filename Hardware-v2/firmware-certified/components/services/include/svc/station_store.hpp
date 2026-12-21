@@ -16,7 +16,7 @@ namespace svc {
 enum class StationLoadError : std::uint8_t { ReadFailed, Corrupt };
 
 /// Station list in RAM, backed by the stored blob.
-// uses-cert: stamp GOLD 8D33-AC31-DB4E-FBEE
+// uses-cert: stamp GOLD 368F-3EF7-8FBA-F44B
 class StationStore {
 public:
     /// Starts empty; load() brings in the saved list.
