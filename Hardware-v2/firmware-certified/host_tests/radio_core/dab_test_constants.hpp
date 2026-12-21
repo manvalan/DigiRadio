@@ -1,9 +1,10 @@
-// uses-cert: stamp-file GOLD 9334-5BB5-9E96-D963
+// uses-cert: stamp-file GOLD BD75-C505-8C0C-7A1A
 /// @file
 /// Values that the DAB host tests expect, written from the legacy driver
 /// and the Band III plan, not from the code under test.
 #pragma once
 
+#include <array>
 #include <cstddef>
 #include <cstdint>
 #include <string_view>
@@ -18,5 +19,10 @@ constexpr std::string_view kFirstName = "5A";
 constexpr std::string_view kLastName = "13F";
 constexpr std::uint32_t kFirstKhz = 174928;
 constexpr std::uint32_t kLastKhz = 239200;
+
+/// DAB_TUNE_FREQ of the last channel: opcode, injection 0, index 37, 0,
+/// antenna capacitor 0 (automatic) as 16 bits.
+constexpr std::array<std::uint8_t, 6> kTuneLastBytes = {
+    0xB0, 0x00, 37, 0x00, 0x00, 0x00};
 
 }  // namespace radio_test

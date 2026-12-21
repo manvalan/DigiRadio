@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8771-A498-985E-9803
+// uses-cert: stamp-file GOLD 2E4D-5208-F83E-DD38
 /// @file
 /// Numbers of the DAB side of the Si4684 (AN649) and the Band III plan.
 /// Nothing else in the DAB code holds a number.
@@ -29,5 +29,11 @@ constexpr std::array<std::string_view, kDabChannelCount> kDabChannelNames = {
     "7C",  "7D",  "8A",  "8B",  "8C",  "8D",  "9A",  "9B",  "9C",  "9D",
     "10A", "10B", "10C", "10D", "11A", "11B", "11C", "11D", "12A", "12B",
     "12C", "12D", "13A", "13B", "13C", "13D", "13E", "13F"};
+
+/// DAB opcodes.
+constexpr std::uint8_t kOpDabTuneFreq = 0xB0;
+
+/// Antenna capacitor value that lets the chip choose.
+constexpr std::uint16_t kDabAntCapAuto = 0;
 
 }  // namespace radio
