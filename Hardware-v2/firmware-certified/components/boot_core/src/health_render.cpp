@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AD81-A4BF-92C9-41F9
+// uses-cert: stamp-file GOLD A720-37EB-B68B-F268
 /// @file
 /// Fields of the health card, in the order the endpoint sends them.
 
@@ -16,6 +16,7 @@
 #include "boot/health_section_constants.hpp"
 #include "boot/json_constants.hpp"
 #include "boot/json_writer.hpp"
+#include "boot/wifi_state.hpp"
 
 namespace boot {
 
@@ -64,6 +65,16 @@ constexpr auto kBleNames = std::to_array<std::string_view>({
     kJsonBleStopped,
 });
 
+/// Names of the Wi-Fi states, in the order of WifiState.
+constexpr auto kWifiStateNames = std::to_array<std::string_view>({
+    kJsonWifiStateConnected,
+    kJsonWifiStateConnecting,
+    kJsonWifiStateNoCredentials,
+    kJsonWifiStateStackError,
+});
+static_assert(kWifiStateNames.size() ==
+              std::to_underlying(WifiState::StackError) + 1);
+
 /// Looks up a name in a table indexed by the value of an enum class.
 template <typename Enum, std::size_t Count>
 // uses-cert: stamp GOLD 76A2-9414-69BB-268C
@@ -84,14 +95,38 @@ void addIdentity(JsonObjectBuilder& json, const HealthReport& report,
                  nameOf(kContentNames, report.slot.content));
 }
 
+/// The Wi-Fi state of the report. A stack that did not start hides the
+/// missing credentials, which hide the state of the link.
+// uses-cert: stamp GOLD 66D7-CC3B-E7AE-FEAE
+WifiState wifiStateOf(const HealthReport& report) noexcept
+{
+    if (report.radio.stack == NetworkStackStatus::Failed) {
+        return WifiState::StackError;
+    }
+    if (report.radio.credentials == CredentialPresence::Missing) {
+        return WifiState::NoCredentials;
+    }
+    return report.snapshot.wifiConnected ? WifiState::Connected
+                                         : WifiState::Connecting;
+}
+
+/// Writes whether the station is connected, then the name of the state.
+// uses-cert: stamp GOLD 0681-E161-CAD0-13FB
+void addWifi(JsonObjectBuilder& json, const HealthReport& report)
+{
+    json.addLiteral(kJsonWifiField,
+                    report.snapshot.wifiConnected ? kJsonTrue : kJsonFalse);
+    json.addText(kJsonWifiStateField,
+                 nameOf(kWifiStateNames, wifiStateOf(report)));
+}
+
 /// Writes the uptime and the state of the Wi-Fi and of the HTTP server.
-// uses-cert: stamp GOLD 5EF5-7DED-6F0B-B83B
+// uses-cert: stamp GOLD 8C1C-807F-6B55-7FF9
 void addConnectivity(JsonObjectBuilder& json, const HealthReport& report)
 {
     const HealthSnapshot& snapshot = report.snapshot;
     json.addNumber(kJsonUptimeField, snapshot.uptimeMs);
-    json.addLiteral(kJsonWifiField,
-                    snapshot.wifiConnected ? kJsonTrue : kJsonFalse);
+    addWifi(json, report);
     json.addLiteral(kJsonHttpField,
                     snapshot.httpResponding ? kJsonTrue : kJsonFalse);
 }
