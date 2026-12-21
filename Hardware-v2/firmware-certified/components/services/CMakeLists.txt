@@ -22,5 +22,11 @@ list(APPEND srcs "src/alarm.cpp"
      "src/alarm_schedule_codec.cpp"
      "src/alarm_ramp.cpp")
 
+# Clock and sleep timer (10.10, 10.13).
+list(APPEND srcs "src/civil_calendar.cpp"
+     "src/rome_time.cpp"
+     "src/clock.cpp"
+     "src/sleep_timer.cpp")
+
 idf_component_register(SRCS ${srcs} INCLUDE_DIRS "include"
                        PRIV_REQUIRES ble_maint)
