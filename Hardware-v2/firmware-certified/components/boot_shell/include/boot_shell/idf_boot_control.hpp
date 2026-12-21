@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DA49-3494-A075-7C94
+// uses-cert: stamp-file GOLD B1BE-59C7-C613-4420
 /// @file
 /// Selection and confirmation of the booted image, through the OTA seam.
 #pragma once
@@ -14,7 +14,7 @@ namespace boot_shell {
 
 /// Decides nothing: it forwards the commands of the boot core to the OTA
 /// seam. Only confirmRunning() marks the running image valid.
-// uses-cert: stamp GOLD 41D2-7B2C-E019-8811
+// uses-cert: stamp GOLD E01A-36FE-7004-3FDF
 class IdfBootControl final : public boot::IBootControl {
 public:
     /// Works through the OTA and restart seams, which must outlive the
@@ -33,7 +33,7 @@ public:
     [[nodiscard]] std::expected<void, boot::BootError> rejectRunning()
         override;
 
-    /// Reboots the board after the answer to the caller has been sent.
+    /// Asks the restart seam for a reboot after the approved delay.
     void restart() override;
 
 private:

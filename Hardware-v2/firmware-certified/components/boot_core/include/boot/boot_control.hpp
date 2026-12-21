@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B981-7C8D-021A-6C2E
+// uses-cert: stamp-file GOLD 1973-AB2E-CF17-AD0D
 /// @file
 /// Interface that chooses which image the board boots and confirms it.
 #pragma once
@@ -12,7 +12,7 @@ namespace boot {
 
 /// Commands that decide the next boot and the fate of the running image.
 /// The safe slot is never erased or written through this interface.
-// uses-cert: stamp GOLD 2B27-DD88-E7A0-4BBC
+// uses-cert: stamp GOLD D5F1-5494-4C4F-7D9A
 class IBootControl {
 public:
     /// Lets the concrete control release its resources.
@@ -29,7 +29,8 @@ public:
     /// Marks the running image as bad and boots the other slot.
     [[nodiscard]] virtual std::expected<void, BootError> rejectRunning() = 0;
 
-    /// Reboots the board after the answer to the caller has been sent.
+    /// Asks for a reboot and returns at once: the board reboots a short while
+    /// later, so that the answer to the caller can be sent first.
     virtual void restart() = 0;
 };
 

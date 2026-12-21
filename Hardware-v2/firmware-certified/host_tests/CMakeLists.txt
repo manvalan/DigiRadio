@@ -191,7 +191,8 @@ add_library(boot_shell_logic
   ../components/boot_shell/src/confirm_task.cpp
   ../components/boot_shell/src/periodic_task.cpp
   ../components/boot_shell/src/health_bridge.cpp
-  ../components/boot_shell/src/network_stack.cpp)
+  ../components/boot_shell/src/network_stack.cpp
+  ../components/boot_shell/src/deferred_restart.cpp)
 target_include_directories(boot_shell_logic PUBLIC
   ../components/boot_shell/include)
 target_link_libraries(boot_shell_logic PUBLIC boot_core)
@@ -325,6 +326,11 @@ add_executable(health_bridge_tests boot_shell/health_bridge_tests.cpp)
 target_link_libraries(health_bridge_tests PRIVATE boot_shell_fakes
   GTest::gtest_main)
 add_test(NAME health_bridge_tests COMMAND health_bridge_tests)
+
+add_executable(deferred_restart_tests boot_shell/deferred_restart_tests.cpp)
+target_link_libraries(deferred_restart_tests PRIVATE boot_shell_fakes
+  GTest::gtest_main)
+add_test(NAME deferred_restart_tests COMMAND deferred_restart_tests)
 
 add_library(commands INTERFACE)
 target_include_directories(commands INTERFACE ../components/commands/include)
