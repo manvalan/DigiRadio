@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8AEB-9AC4-90EA-8D66
+// uses-cert: stamp-file GOLD 554A-CE87-BB98-02D8
 /// @file
 /// Host tests of the I2S link configuration.
 
@@ -12,6 +12,7 @@
 namespace {
 
 using aio::I2sGpioNumbers;
+using aio::I2sConfigError;
 using aio::I2sLinkConfig;
 
 /// The board pins, to be altered one at a time by a test.
@@ -40,4 +41,23 @@ TEST(I2sLinkConfig, BoardConfigurationUsesTheBoardPins)
     const auto config = I2sLinkConfig::forBoard();
     EXPECT_EQ(config.pins(), boardPins());
     EXPECT_EQ(config.rateHz(), aio_test::kExpectedRateHz);
+}
+
+// uses-cert: stamp GOLD 85FD-7F87-6A32-E408
+TEST(I2sLinkConfig, CreateAcceptsTheBoardValues)
+{
+    const auto config =
+        I2sLinkConfig::create(boardPins(), aio::kI2sSampleRateHz);
+    ASSERT_TRUE(config.has_value());
+    EXPECT_EQ(*config, I2sLinkConfig::forBoard());
+}
+
+// uses-cert: stamp GOLD CB9B-7F59-5414-F90A
+TEST(I2sLinkConfig, CreateRefusesAPinUsedTwice)
+{
+    auto pins = boardPins();
+    pins.din = pins.bclk;
+    const auto config = I2sLinkConfig::create(pins, aio::kI2sSampleRateHz);
+    ASSERT_FALSE(config.has_value());
+    EXPECT_EQ(config.error(), I2sConfigError::DuplicatePin);
 }

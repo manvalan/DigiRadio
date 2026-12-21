@@ -1,9 +1,10 @@
-// uses-cert: stamp-file GOLD 62C0-ED9F-41EE-74D9
+// uses-cert: stamp-file GOLD 93B0-B38A-F489-DCDE
 /// @file
 /// Validated pins and format of the I2S link.
 #pragma once
 
 #include <cstdint>
+#include <expected>
 
 namespace aio {
 
@@ -19,13 +20,23 @@ struct I2sGpioNumbers {
     bool operator==(const I2sGpioNumbers&) const = default;
 };
 
+/// Reasons why a configuration is refused.
+enum class I2sConfigError : std::uint8_t {
+    /// Two lines share one GPIO.
+    DuplicatePin,
+};
+
 /// Pins and sample rate of a link that may be opened. Only the factories
 /// build one, so every instance is valid.
-// uses-cert: stamp GOLD 00C2-347B-D95F-E778
+// uses-cert: stamp GOLD 8A52-9F1F-9BC5-A6C6
 class I2sLinkConfig {
 public:
     /// Configuration of the DigiRadio v2 board.
     [[nodiscard]] static I2sLinkConfig forBoard() noexcept;
+
+    /// Validates the pins and the rate chosen by a caller.
+    [[nodiscard]] static std::expected<I2sLinkConfig, I2sConfigError>
+    create(const I2sGpioNumbers& pins, std::uint32_t rateHz) noexcept;
 
     /// GPIO numbers of the four lines.
     // uses-cert: stamp GOLD 2626-A684-71BA-E601
