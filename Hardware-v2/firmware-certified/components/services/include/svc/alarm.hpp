@@ -63,7 +63,7 @@ struct AlarmSpec {
 };
 
 /// An alarm that is valid by construction.
-// uses-cert: stamp GOLD 71E5-E7CA-EC35-5A70
+// uses-cert: stamp GOLD 231F-5136-DCD2-D5F5
 class Alarm {
 public:
     /// The alarm, or the first value that is outside its limits.

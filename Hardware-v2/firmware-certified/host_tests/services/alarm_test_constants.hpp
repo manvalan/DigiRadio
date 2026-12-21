@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A9D5-1C3B-94C1-A4B0
+// uses-cert: stamp-file GOLD F1B5-2155-5CF1-86D8
 /// @file
 /// Values used by the tests of the alarms.
 #pragma once
@@ -25,5 +25,12 @@ inline constexpr std::uint32_t kFmKhz = 100300;
 inline constexpr std::uint32_t kFmOffRasterKhz = 100325;
 inline constexpr std::uint8_t kDabIndex = 12;
 inline constexpr std::uint8_t kDabIndexAboveRange = 38;
+
+inline constexpr int kLowestVolumeDb = -80;
+inline constexpr int kVolumeBelowRangeDb = -81;
+inline constexpr int kLongestMinutes = 720;
+inline constexpr int kMinutesAboveRange = 721;
+inline constexpr int kLongestFadeSeconds = 300;
+inline constexpr int kFadeAboveRangeSeconds = 301;
 
 }  // namespace alarm_test

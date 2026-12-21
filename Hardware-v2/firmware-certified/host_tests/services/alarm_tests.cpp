@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1914-CCCC-41D8-9396
+// uses-cert: stamp-file GOLD 510F-6D5E-9118-6D53
 /// @file
 /// Tests of one alarm and of its limits.
 #include <gtest/gtest.h>
@@ -90,6 +90,56 @@ TEST(Alarm, RefusesAStationThatCannotBeTuned)
     AlarmSpec off = turnOn(svc::DabTarget{kDabIndexAboveRange});
     off.action = svc::AlarmAction::TurnOff;
     EXPECT_EQ(refusal(off), AlarmError::BadStation);
+}
+
+/// A spec with that sound and every other value accepted.
+// uses-cert: stamp GOLD 1EAF-C298-19E2-57CD
+AlarmSpec sounding(int volumeDb, int durationMinutes, int fadeInSeconds)
+{
+    AlarmSpec spec = turnOn(svc::TuneTarget{kFmKhz});
+    spec.sound = {volumeDb, durationMinutes, fadeInSeconds};
+    return spec;
+}
+
+// uses-cert: stamp GOLD 35EA-35A0-FC46-6E13
+TEST(Alarm, AcceptsTheEdgesOfTheSound)
+{
+    EXPECT_FALSE(refusal(sounding(kLowestVolumeDb, 0, 0)));
+    EXPECT_FALSE(refusal(sounding(0, kLongestMinutes, kLongestFadeSeconds)));
+}
+
+// uses-cert: stamp GOLD 21F9-9281-3189-70DF
+TEST(Alarm, RefusesAVolumeOutOfRange)
+{
+    EXPECT_EQ(refusal(sounding(kVolumeBelowRangeDb, 0, 0)),
+              AlarmError::BadVolume);
+    EXPECT_EQ(refusal(sounding(1, 0, 0)), AlarmError::BadVolume);
+}
+
+// uses-cert: stamp GOLD 46FA-15DF-7ED3-A9AB
+TEST(Alarm, RefusesADurationOutOfRange)
+{
+    EXPECT_EQ(refusal(sounding(0, kBelowZero, 0)), AlarmError::BadDuration);
+    EXPECT_EQ(refusal(sounding(0, kMinutesAboveRange, 0)),
+              AlarmError::BadDuration);
+}
+
+// uses-cert: stamp GOLD DF5A-D18E-33A8-3A83
+TEST(Alarm, RefusesAFadeInOutOfRange)
+{
+    EXPECT_EQ(refusal(sounding(0, 0, kBelowZero)), AlarmError::BadFadeIn);
+    EXPECT_EQ(refusal(sounding(0, 0, kFadeAboveRangeSeconds)),
+              AlarmError::BadFadeIn);
+}
+
+// uses-cert: stamp GOLD 15CF-14F3-6004-4B9A
+TEST(Alarm, KeepsTheCheckedValues)
+{
+    const auto alarm = Alarm::create(sounding(kLowestVolumeDb, 1, 2));
+    ASSERT_TRUE(alarm);
+    EXPECT_EQ(alarm->spec().sound.volumeDb, kLowestVolumeDb);
+    EXPECT_EQ(alarm->spec().sound.durationMinutes, 1);
+    EXPECT_EQ(alarm->spec().sound.fadeInSeconds, 2);
 }
 
 }  // namespace
