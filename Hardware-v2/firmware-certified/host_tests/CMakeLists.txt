@@ -300,7 +300,8 @@ add_library(ble_maint
   ../components/ble_maint/src/flat_json.cpp
   ../components/ble_maint/src/constant_time.cpp
   ../components/ble_maint/src/hash_password_check.cpp
-  ../components/ble_maint/src/password_record_factory.cpp)
+  ../components/ble_maint/src/password_record_factory.cpp
+  ../components/ble_maint/src/password_request.cpp)
 target_include_directories(ble_maint PUBLIC ../components/ble_maint/include)
 target_link_libraries(ble_maint PUBLIC commands boot_core)
 
@@ -327,6 +328,16 @@ target_link_libraries(password_record_factory_tests PRIVATE ble_maint
   GTest::gtest_main)
 add_test(NAME password_record_factory_tests
   COMMAND password_record_factory_tests)
+
+add_executable(password_request_tests
+  ble_maint/password_request_tests.cpp)
+target_link_libraries(password_request_tests PRIVATE ble_maint
+  GTest::gtest_main)
+add_test(NAME password_request_tests COMMAND password_request_tests)
+
+add_executable(flat_json_tests ble_maint/flat_json_tests.cpp)
+target_link_libraries(flat_json_tests PRIVATE ble_maint GTest::gtest_main)
+add_test(NAME flat_json_tests COMMAND flat_json_tests)
 
 add_library(ble_shell_logic
   ../components/ble_shell/src/nvs_password_store.cpp)

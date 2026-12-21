@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2E7B-C96D-8BA2-21EF
+// uses-cert: stamp-file GOLD 1EBA-F539-C2B7-A639
 /// @file
 /// Reader of a flat JSON object whose values are all strings.
 #pragma once
@@ -30,5 +30,10 @@ struct JsonField {
 /// \\, no nesting, no duplicate key, nothing after the closing brace.
 [[nodiscard]] std::expected<std::vector<JsonField>, JsonError> parseFlatObject(
     std::string_view text);
+
+/// The value of the key, or null when the object has no such key. The
+/// pointer stays valid as long as the fields do.
+[[nodiscard]] const std::string* findValue(
+    const std::vector<JsonField>& fields, std::string_view key);
 
 }  // namespace ble_maint
