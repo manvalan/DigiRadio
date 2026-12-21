@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8E42-959E-075B-0797
+// uses-cert: stamp-file GOLD BBD2-BE8F-8D8A-D136
 /// @file
 /// Everything the health endpoint reports, gathered as plain values.
 #pragma once
@@ -9,6 +9,7 @@
 
 #include "boot/health_snapshot.hpp"
 #include "boot/reset_history.hpp"
+#include "boot/roam_types.hpp"
 #include "boot/slot_info.hpp"
 
 namespace boot {
@@ -33,9 +34,18 @@ struct SlotFacts {
     bool safeAvailable;
 };
 
+/// The radio side of the health card: the link and the roaming.
+// uses-cert: stamp GOLD 42C4-6910-8B81-05FA
+struct RadioHealth {
+    /// The node the station is joined to, empty when not connected.
+    std::optional<LinkInfo> link;
+    /// What the roaming did so far.
+    RoamStats roam;
+};
+
 /// Health of the board together with the boot facts the health card shows.
 /// A plain value: rendering it changes nothing.
-// uses-cert: stamp GOLD C3A1-4A85-2B73-2816
+// uses-cert: stamp GOLD 08C0-2424-5F40-97A2
 struct HealthReport {
     /// Health at this instant, the same snapshot the confirm policy reads.
     HealthSnapshot snapshot;
@@ -50,6 +60,8 @@ struct HealthReport {
     SlotFacts slot;
     /// True when the running image has been confirmed.
     bool confirmed;
+    /// The radio link and the roaming.
+    RadioHealth radio{};
 };
 
 }  // namespace boot

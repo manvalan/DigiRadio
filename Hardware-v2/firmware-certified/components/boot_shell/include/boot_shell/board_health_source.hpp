@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F231-98C4-51B5-9B37
+// uses-cert: stamp-file GOLD E507-3810-E75F-B6CF
 /// @file
 /// Health of the running board, gathered from the live sources and from the
 /// boot records. Reading it changes nothing.
@@ -18,14 +18,16 @@
 #include "boot/reset_history.hpp"
 #include "boot/slot_info.hpp"
 #include "boot/slot_table.hpp"
+#include "boot/roaming_service.hpp"
 #include "boot/wifi.hpp"
+#include "boot/wifi_roaming.hpp"
 #include "boot_shell/http_server.hpp"
 
 namespace boot_shell {
 
 /// Sources read at every report: the clock, the station, the HTTP server and
 /// the heartbeats of the tasks.
-// uses-cert: stamp GOLD C3A8-995D-19EE-F25C
+// uses-cert: stamp GOLD 15B6-377C-70BF-9790
 struct LiveSources {
     /// Uptime of the board.
     const boot::IClock& clock;
@@ -35,6 +37,10 @@ struct LiveSources {
     const HttpServer& http;
     /// Heartbeats of the supervised tasks.
     const boot::HeartbeatMonitor& tasks;
+    /// Link of the station: the node it is joined to.
+    const boot::IWifiRoaming& radio;
+    /// Roaming service, whose moves and failures are reported.
+    const boot::RoamingService& roaming;
 };
 
 /// Records read at every report: the guard, the reset history and the slots.
@@ -63,7 +69,7 @@ struct ShellSlotFacts {
 /// Reports the health of the board. The live values are read at each report;
 /// the slot facts are refreshed by a command, so that a health read never
 /// scans the flash.
-// uses-cert: stamp GOLD 6FF3-F3CD-E7A7-95F6
+// uses-cert: stamp GOLD 331C-49A8-5264-CAE9
 class BoardHealthSource final : public boot::IHealthSource {
 public:
     /// Reads the sources it is given, which must outlive the source.

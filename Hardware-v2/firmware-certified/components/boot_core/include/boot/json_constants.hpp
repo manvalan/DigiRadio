@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9DAA-E255-0CE9-E97A
+// uses-cert: stamp-file GOLD F98A-55EA-C21B-5EDE
 /// @file
 /// Syntax tokens, member names and value names of the JSON the device sends.
 #pragma once
@@ -188,5 +188,38 @@ constexpr char kErrorBodyOverrun[] = "body_overrun";
 
 /// Text of the error code body_overrun.
 constexpr char kMessageBodyOverrun[] = "corpo oltre la dimensione dichiarata";
+
+/// Name of the member with the signal of the joined node, in dBm.
+constexpr char kJsonRssiField[] = "rssi";
+
+/// Name of the member with the address of the joined node.
+constexpr char kJsonBssidField[] = "bssid";
+
+/// Name of the member with the radio channel of the joined node.
+constexpr char kJsonChannelField[] = "channel";
+
+/// Name of the member with the number of roaming moves.
+constexpr char kJsonRoamMovesField[] = "roam_moves";
+
+/// Name of the member with the last roaming failure.
+constexpr char kJsonRoamErrorField[] = "roam_error";
+
+/// Name of a failed scan.
+constexpr char kJsonScanFailed[] = "scan_failed";
+
+/// Name of a refused move to another node.
+constexpr char kJsonRoamFailed[] = "roam_failed";
+
+/// Digits of an address, in lower case.
+constexpr char kJsonHexDigits[] = "0123456789abcdef";
+
+/// Separator between the bytes of an address.
+constexpr char kJsonAddressSeparator = ':';
+
+/// Bits of one hexadecimal digit.
+constexpr unsigned kJsonNibbleBits = 4;
+
+/// Mask of one hexadecimal digit.
+constexpr unsigned kJsonNibbleMask = 15;
 
 }  // namespace boot

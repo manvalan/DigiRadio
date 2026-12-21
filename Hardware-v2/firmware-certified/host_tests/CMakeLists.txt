@@ -34,6 +34,10 @@ add_library(boot_core
   ../components/boot_core/src/wifi_credential_record.cpp
   ../components/boot_core/src/fallback_credential_source.cpp
   ../components/boot_core/src/reconnect_policy.cpp
+  ../components/boot_core/src/roam_policy.cpp
+  ../components/boot_core/src/roaming_service.cpp
+  ../components/boot_core/src/periodic_compose.cpp
+  ../components/boot_core/src/ota_activity_sink.cpp
   ../components/boot_core/src/health_render.cpp
   ../components/boot_core/src/json_writer.cpp
   ../components/boot_core/src/ota_endpoint.cpp
@@ -115,6 +119,7 @@ target_link_libraries(reconnect_policy_tests PRIVATE boot_core GTest::gtest_main
 add_test(NAME reconnect_policy_tests COMMAND reconnect_policy_tests)
 
 add_executable(render_health_tests boot_core/render_health_tests.cpp)
+target_include_directories(render_health_tests PRIVATE boot_core)
 target_link_libraries(render_health_tests PRIVATE boot_core GTest::gtest_main)
 add_test(NAME render_health_tests COMMAND render_health_tests)
 
@@ -164,6 +169,7 @@ add_library(boot_shell_logic
   ../components/boot_shell/src/nvs_blob_store.cpp
   ../components/boot_shell/src/nvs_wifi_prod_store.cpp
   ../components/boot_shell/src/wifi_station.cpp
+  ../components/boot_shell/src/esp_wifi_roaming.cpp
   ../components/boot_shell/src/endpoint_route.cpp
   ../components/boot_shell/src/upload_route.cpp
   ../components/boot_shell/src/exchange_body_reader.cpp
@@ -462,6 +468,35 @@ add_test(NAME partitions_match_firmware
   COMMAND ${CMAKE_COMMAND} -E compare_files
           ${CMAKE_CURRENT_SOURCE_DIR}/../partitions.csv
           ${CMAKE_CURRENT_SOURCE_DIR}/../../firmware/partitions.csv)
+
+add_executable(roam_policy_tests boot_core/roam_policy_tests.cpp)
+target_include_directories(roam_policy_tests PRIVATE boot_core)
+target_link_libraries(roam_policy_tests PRIVATE boot_core GTest::gtest_main)
+add_test(NAME roam_policy_tests COMMAND roam_policy_tests)
+
+add_executable(roaming_service_tests boot_core/roaming_service_tests.cpp)
+target_include_directories(roaming_service_tests PRIVATE boot_core)
+target_link_libraries(roaming_service_tests PRIVATE boot_core GTest::gtest_main)
+add_test(NAME roaming_service_tests COMMAND roaming_service_tests)
+
+add_executable(periodic_compose_tests boot_core/periodic_compose_tests.cpp)
+target_include_directories(periodic_compose_tests PRIVATE boot_core)
+target_link_libraries(periodic_compose_tests PRIVATE boot_core GTest::gtest_main)
+add_test(NAME periodic_compose_tests COMMAND periodic_compose_tests)
+
+add_executable(ota_activity_sink_tests boot_core/ota_activity_sink_tests.cpp)
+target_link_libraries(ota_activity_sink_tests PRIVATE boot_core GTest::gtest_main)
+add_test(NAME ota_activity_sink_tests COMMAND ota_activity_sink_tests)
+
+add_executable(esp_wifi_roaming_tests boot_shell/esp_wifi_roaming_tests.cpp)
+target_include_directories(esp_wifi_roaming_tests PRIVATE boot_core)
+target_link_libraries(esp_wifi_roaming_tests PRIVATE boot_shell_fakes
+  GTest::gtest_main)
+add_test(NAME esp_wifi_roaming_tests COMMAND esp_wifi_roaming_tests)
+
+add_executable(sta_join_settings_tests boot_core/sta_join_settings_tests.cpp)
+target_link_libraries(sta_join_settings_tests PRIVATE boot_core GTest::gtest_main)
+add_test(NAME sta_join_settings_tests COMMAND sta_join_settings_tests)
 
 include(../cmake/FetchRules.cmake)
 uses_rules_fetch("${CMAKE_CURRENT_SOURCE_DIR}/..")

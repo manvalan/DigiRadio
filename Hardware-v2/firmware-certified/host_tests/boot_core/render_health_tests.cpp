@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 06F4-670A-DF08-29D4
+// uses-cert: stamp-file GOLD F9E5-D6CE-8ED6-27A8
 /// @file
 /// Host tests of the JSON rendering of the health report.
 
@@ -15,7 +15,9 @@
 #include "boot/health_report.hpp"
 #include "boot/json_constants.hpp"
 #include "boot/reset_history.hpp"
+#include "boot/roam_types.hpp"
 #include "boot/slot_info.hpp"
+#include "roam_test_constants.hpp"
 
 namespace {
 
@@ -81,6 +83,32 @@ boot::HealthReport healthyReport()
     return report;
 }
 
+/// The link of the sample node.
+// uses-cert: stamp GOLD EEF3-1B7A-161C-3D20
+boot::LinkInfo sampleLink()
+{
+    return boot::LinkInfo{roam_test::kSampleRssi, roam_test::kSampleBssid,
+                          roam_test::kSampleChannel};
+}
+
+/// The roaming of the sample board, ended by the given failure.
+// uses-cert: stamp GOLD 6A72-C810-CC86-269E
+boot::RoamStats sampleRoam(boot::BootError error)
+{
+    return boot::RoamStats{roam_test::kSampleMoves, error};
+}
+
+/// Adds the members of a station that is not connected and never moved.
+// uses-cert: stamp GOLD 830F-544B-EEC2-4FF4
+void appendIdleRadio(std::vector<std::string>& members)
+{
+    members.push_back(member(boot::kJsonRssiField, boot::kJsonNull));
+    members.push_back(member(boot::kJsonBssidField, boot::kJsonNull));
+    members.push_back(member(boot::kJsonChannelField, boot::kJsonNull));
+    members.push_back(member(boot::kJsonRoamMovesField, "0"));
+    members.push_back(member(boot::kJsonRoamErrorField, boot::kJsonNull));
+}
+
 /// Build information of the sample firmware.
 // uses-cert: stamp GOLD B8F7-7B1A-E0B2-7691
 boot::BuildInfo sampleBuild()
@@ -91,10 +119,10 @@ boot::BuildInfo sampleBuild()
 }  // namespace
 
 /// Every field of the health card is present, in the card order.
-// uses-cert: stamp GOLD 3B21-7405-55C4-D127
+// uses-cert: stamp GOLD 428B-64A0-1A99-E7C7
 TEST(HealthRender, RendersEveryFieldOfTheCard)
 {
-    const std::string expected = object({
+    std::vector<std::string> members{
         member(boot::kJsonFirmwareField, quoted(kSampleFirmware)),
         member(boot::kJsonSlotField, std::to_string(kProductionSlot)),
         member(boot::kJsonSlotContentField,
@@ -109,7 +137,9 @@ TEST(HealthRender, RendersEveryFieldOfTheCard)
         member(boot::kJsonResetReasonField,
                quoted(boot::kJsonResetPowerOn)),
         member(boot::kJsonAbnormalCountField, "0"),
-    });
+    };
+    appendIdleRadio(members);
+    const std::string expected = object(members);
     EXPECT_EQ(boot::renderHealth(healthyReport(), sampleBuild()), expected);
 }
 
@@ -229,5 +259,47 @@ TEST(HealthRender, EscapesQuotesAndBackslashesInFirmwareName)
         healthyReport(), boot::BuildInfo{kQuotedFirmware});
     EXPECT_NE(json.find(member(boot::kJsonFirmwareField,
                                R"("a\"b\\c")")),
+              std::string::npos);
+}
+
+/// The joined node is reported with its signal, address and channel.
+// uses-cert: stamp GOLD 871B-8DF5-6B9B-C230
+TEST(HealthRender, ReportsTheJoinedNode)
+{
+    boot::HealthReport report = healthyReport();
+    report.radio.link = sampleLink();
+    const std::string json = boot::renderHealth(report, sampleBuild());
+    EXPECT_NE(json.find(member(boot::kJsonRssiField, "-62")),
+              std::string::npos);
+    EXPECT_NE(json.find(member(boot::kJsonBssidField,
+                               quoted("a0:0b:c0:d0:1e:ff"))),
+              std::string::npos);
+    EXPECT_NE(json.find(member(boot::kJsonChannelField, "11")),
+              std::string::npos);
+}
+
+/// The moves and the last roaming failure are reported by name.
+// uses-cert: stamp GOLD D584-8216-2810-D129
+TEST(HealthRender, ReportsTheRoamingOutcome)
+{
+    boot::HealthReport report = healthyReport();
+    report.radio.roam = sampleRoam(boot::BootError::ScanFailed);
+    const std::string json = boot::renderHealth(report, sampleBuild());
+    EXPECT_NE(json.find(member(boot::kJsonRoamMovesField, "3")),
+              std::string::npos);
+    EXPECT_NE(json.find(member(boot::kJsonRoamErrorField,
+                               quoted(boot::kJsonScanFailed))),
+              std::string::npos);
+}
+
+/// A refused move is named as such.
+// uses-cert: stamp GOLD 2BA4-A0C0-0E8A-85CC
+TEST(HealthRender, NamesARefusedMove)
+{
+    boot::HealthReport report = healthyReport();
+    report.radio.roam = sampleRoam(boot::BootError::RoamFailed);
+    const std::string json = boot::renderHealth(report, sampleBuild());
+    EXPECT_NE(json.find(member(boot::kJsonRoamErrorField,
+                               quoted(boot::kJsonRoamFailed))),
               std::string::npos);
 }
