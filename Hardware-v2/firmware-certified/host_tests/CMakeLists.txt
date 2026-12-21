@@ -693,7 +693,8 @@ add_library(storage_core
   ../components/storage_core/src/jedec_id.cpp
   ../components/storage_core/src/eui64.cpp
   ../components/storage_core/src/write_plan.cpp
-  ../components/storage_core/src/eeprom24.cpp)
+  ../components/storage_core/src/eeprom24.cpp
+  ../components/storage_core/src/fs_mount.cpp)
 target_include_directories(storage_core PUBLIC
   ../components/storage_core/include)
 target_link_libraries(storage_core PUBLIC platform_core)
@@ -713,6 +714,11 @@ add_test(NAME write_plan_tests COMMAND write_plan_tests)
 add_executable(eeprom24_tests storage_core/eeprom24_tests.cpp)
 target_link_libraries(eeprom24_tests PRIVATE storage_core GTest::gtest_main)
 add_test(NAME eeprom24_tests COMMAND eeprom24_tests)
+
+add_executable(fs_mount_tests storage_core/fs_mount_tests.cpp)
+target_include_directories(fs_mount_tests PRIVATE platform_core)
+target_link_libraries(fs_mount_tests PRIVATE storage_core GTest::gtest_main)
+add_test(NAME fs_mount_tests COMMAND fs_mount_tests)
 
 # Image verification (chapter 4).
 target_sources(storage_core PRIVATE
