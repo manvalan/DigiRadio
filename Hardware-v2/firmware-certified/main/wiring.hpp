@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9C2B-A701-AF43-1E4F
+// uses-cert: stamp-file GOLD D68C-8848-5E53-C795
 /// @file
 /// Composition root of the boot path: the ESP-IDF seams, the boot classes and
 /// the order in which they are wired. Each group is built from the groups
@@ -46,6 +46,7 @@
 #include "boot_shell/idf_delay_api.hpp"
 #include "boot_shell/idf_gpio_api.hpp"
 #include "boot_shell/idf_http_api.hpp"
+#include "boot_shell/idf_netif_api.hpp"
 #include "boot_shell/idf_nvs_api.hpp"
 #include "boot_shell/idf_ota_api.hpp"
 #include "boot_shell/idf_ota_sink.hpp"
@@ -55,6 +56,7 @@
 #include "boot_shell/idf_slot_table.hpp"
 #include "boot_shell/idf_task_api.hpp"
 #include "boot_shell/idf_wifi_api.hpp"
+#include "boot_shell/network_stack.hpp"
 #include "boot_shell/nvs_blob_store.hpp"
 #include "boot_shell/nvs_namespaces.hpp"
 #include "boot_shell/nvs_reset_history.hpp"
@@ -82,7 +84,7 @@ struct StorageSeams {
 };
 
 /// ESP-IDF seams of the radio and of the pins: GPIO, Wi-Fi, HTTP server.
-// uses-cert: stamp GOLD A90E-6990-78D9-57BB
+// uses-cert: stamp GOLD 0904-9FF9-7BF3-A3D9
 struct RadioSeams {
     /// BOOT pin.
     boot_shell::IdfGpioApi gpio;
@@ -92,6 +94,8 @@ struct RadioSeams {
     boot_shell::IdfHttpApi http;
     /// Link, scan and move of the station.
     boot_shell::IdfRoamingApi roaming;
+    /// TCP/IP stack and event loop.
+    boot_shell::IdfNetifApi netif;
 };
 
 /// ESP-IDF seams of time and tasks: timer, delay, task creation.
@@ -130,13 +134,15 @@ struct Persistence {
 
 /// Link and loopback pieces: station, loopback probe, heartbeats, adapters
 /// of the clock and of the delay, and the task seam of the confirm loop.
-// uses-cert: stamp GOLD 4090-7473-C4BE-E8DB
+// uses-cert: stamp GOLD D016-A4B1-2DA3-9BFC
 struct Link {
     /// Builds the link over the radio and time seams.
     Link(RadioSeams& radio, TimeSeams& time);
 
     /// Wi-Fi station.
     boot_shell::WifiStation station;
+    /// Network stack, started before the station and the server.
+    boot_shell::NetworkStack network;
     /// Loopback probe of the health route.
     boot_shell::HealthProbe probe;
     /// Heartbeats of the supervised tasks.
@@ -290,7 +296,7 @@ struct SupervisionParts {
 
 /// Decisions of the boot: the health source, the application, the stop
 /// condition of the loops, the confirm task and the Wi-Fi sampling task.
-// uses-cert: stamp GOLD B259-419C-6C33-A17B
+// uses-cert: stamp GOLD ECB7-1996-DC08-BE88
 struct Supervision {
     /// Builds the decisions over the parts they are given.
     explicit Supervision(SupervisionParts parts);

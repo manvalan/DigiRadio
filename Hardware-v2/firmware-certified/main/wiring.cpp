@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8A6F-E0C0-C054-A446
+// uses-cert: stamp-file GOLD 5B00-0ED3-D83F-8273
 /// @file
 /// Construction of the boot path groups, in dependency order, and the start
 /// of the boot once every group exists.
@@ -31,6 +31,16 @@ boot_shell::LiveSources liveSources(const SupervisionParts& parts)
         parts.link.clock, parts.link.station, parts.web.server,
         parts.link.monitor, parts.roaming.radio, parts.roaming.service,
         parts.maintenance.bleStatus};
+}
+
+/// Collaborators of the network start: the stack, the stored credentials,
+/// the station and the server.
+// uses-cert: stamp GOLD 7513-71E4-F400-F6B9
+boot::NetworkServices networkServices(const SupervisionParts& parts)
+{
+    return boot::NetworkServices{
+        parts.link.network, parts.maintenance.stores.credentials,
+        parts.link.station, parts.web.server};
 }
 
 /// Identity, size and period of the Wi-Fi sampling task.
@@ -70,9 +80,10 @@ Persistence::Persistence(StorageSeams& storage, RadioSeams& radio)
 
 /// The link is built over the radio and time seams; the confirm loop starts
 /// its task through the same task seam.
-// uses-cert: stamp GOLD 733A-CFB7-382D-EE6A
+// uses-cert: stamp GOLD 17C8-AEC3-7793-D50A
 Link::Link(RadioSeams& radio, TimeSeams& time)
     : station(radio.wifi),
+      network(radio.netif),
       probe(radio.http),
       clock(time.clock),
       delay(time.delay),
@@ -120,7 +131,7 @@ Diagnostics::Diagnostics(StorageSeams& storage, Persistence& persistence,
 
 /// The health source is bound to the bridge of the web side, so that the
 /// health route answers from the same source the confirm policy reads.
-// uses-cert: stamp GOLD A026-C175-D2E0-C67C
+// uses-cert: stamp GOLD D141-5D10-166B-0DC9
 Supervision::Supervision(SupervisionParts parts)
     : image(parts.storage.ota),
       health(liveSources(parts),
@@ -132,8 +143,7 @@ Supervision::Supervision(SupervisionParts parts)
           boot::RecoveryServices{parts.persistence.button, parts.link.delay,
                                  parts.persistence.table,
                                  parts.persistence.control},
-          boot::NetworkServices{parts.maintenance.stores.credentials,
-                                parts.link.station, parts.web.server},
+          networkServices(parts),
           health, parts.diagnostics.checks}),
       run(),
       confirm(parts.link.tasks,

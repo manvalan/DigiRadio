@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F294-90C2-BF08-A540
+// uses-cert: stamp-file GOLD B975-0A64-B622-BA6F
 /// @file
 /// Start order of the boot path: wiring of the collaborators, no decisions
 /// of its own beyond the order in which they are asked.
@@ -15,6 +15,7 @@
 #include "boot/delay.hpp"
 #include "boot/health_source.hpp"
 #include "boot/http_listener.hpp"
+#include "boot/network_stack.hpp"
 #include "boot/recovery_button_timeline.hpp"
 #include "boot/self_test_source.hpp"
 #include "boot/slot_table.hpp"
@@ -41,8 +42,10 @@ struct RecoveryServices {
 };
 
 /// Collaborators of the network start.
-// uses-cert: stamp GOLD 17AA-8B87-9D37-2FC8
+// uses-cert: stamp GOLD C47C-1D04-AA9B-CC72
 struct NetworkServices {
+    /// TCP/IP stack, started before anything that opens a socket.
+    INetworkStack& stack;
     /// Source of the stored home Wi-Fi credentials.
     IWifiCredentialSource& credentials;
     /// Station that joins the network.
@@ -67,8 +70,9 @@ struct Services {
 };
 
 /// Runs the start order: record the boot, sample the recovery button, apply
-/// the guard, connect, serve. Confirmation runs later, through confirmTick().
-// uses-cert: stamp GOLD 4487-9EE3-9BEA-0A1C
+/// the guard, start the stack, connect, serve. Confirmation runs later, through
+/// confirmTick().
+// uses-cert: stamp GOLD 0440-EDB4-88F3-4590
 class Application {
 public:
     /// Wires the application to its services.

@@ -185,7 +185,8 @@ add_library(boot_shell_logic
   ../components/boot_shell/src/self_test_runner.cpp
   ../components/boot_shell/src/confirm_task.cpp
   ../components/boot_shell/src/periodic_task.cpp
-  ../components/boot_shell/src/health_bridge.cpp)
+  ../components/boot_shell/src/health_bridge.cpp
+  ../components/boot_shell/src/network_stack.cpp)
 target_include_directories(boot_shell_logic PUBLIC
   ../components/boot_shell/include)
 target_link_libraries(boot_shell_logic PUBLIC boot_core)
@@ -701,3 +702,8 @@ add_executable(bt_settings_tests bt1058/bt_settings_tests.cpp)
 target_include_directories(bt_settings_tests PRIVATE bt1058)
 target_link_libraries(bt_settings_tests PRIVATE bt1058 GTest::gtest_main)
 add_test(NAME bt_settings_tests COMMAND bt_settings_tests)
+
+add_executable(network_stack_tests boot_shell/network_stack_tests.cpp)
+target_link_libraries(network_stack_tests PRIVATE boot_shell_fakes
+  GTest::gtest_main)
+add_test(NAME network_stack_tests COMMAND network_stack_tests)

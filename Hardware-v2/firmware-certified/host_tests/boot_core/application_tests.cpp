@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B847-9C29-7FA5-9E22
+// uses-cert: stamp-file GOLD 1DC2-FC14-C04B-F2E8
 /// @file
 /// Host tests of the start order: record the boot first, read the recovery
 /// button, apply the guard, connect, serve, and confirm only after the window.
@@ -66,23 +66,24 @@ public:
 };
 
 /// Fakes of the network start: the credentials, the station and the server.
-// uses-cert: stamp GOLD D87C-52C8-9B9D-8EBF
+// uses-cert: stamp GOLD D582-874E-66AF-EAD3
 class NetworkFakes {
 public:
     /// Binds the fakes to the shared log.
-    // uses-cert: stamp GOLD B416-4D6B-BAFB-247E
+    // uses-cert: stamp GOLD C477-C951-B03D-174C
     explicit NetworkFakes(fakes::CallLog& log)
-        : credentials(log), wifi(log), http(log)
+        : stack(log), credentials(log), wifi(log), http(log)
     {
     }
 
     /// Collaborators of the network start, as the application takes them.
-    // uses-cert: stamp GOLD 9683-C0CC-536B-39EE
+    // uses-cert: stamp GOLD 8218-D9D1-19C4-58BF
     [[nodiscard]] boot::NetworkServices services()
     {
-        return boot::NetworkServices{credentials, wifi, http};
+        return boot::NetworkServices{stack, credentials, wifi, http};
     }
 
+    fakes::FakeNetworkStack stack;
     fakes::FakeCredentialSource credentials;
     fakes::FakeWifi wifi;
     fakes::FakeHttpListener http;
@@ -258,4 +259,61 @@ TEST_F(ApplicationTest, NothingIsConfirmedBeforeTheWindow)
     EXPECT_EQ(log_.countOf("control.confirm"), 0U);
     static_cast<void>(app.confirmTick(boot::kStabilityWindowMs));
     EXPECT_EQ(log_.countOf("control.confirm"), 1U);
+}
+
+/// Without credentials the stack is up before the server opens its socket.
+// uses-cert: stamp GOLD 2328-E576-DC4C-5E17
+TEST_F(ApplicationTest, MissingCredentialsStartStackBeforeHttp)
+{
+    network_.credentials.setMissing();
+    auto app = application();
+    static_cast<void>(app.startOrder());
+    EXPECT_EQ(log_.countOf("stack.start"), 1U);
+    EXPECT_LT(log_.indexOf("stack.start"), log_.indexOf("http.start"));
+}
+
+/// Credentials that cannot be read leave the stack and the server as they are.
+// uses-cert: stamp GOLD F655-5861-DD57-3829
+TEST_F(ApplicationTest, UnreadableCredentialsStartStackBeforeHttp)
+{
+    network_.credentials.failWith(boot::CredError::StoreUnavailable);
+    auto app = application();
+    static_cast<void>(app.startOrder());
+    EXPECT_EQ(log_.countOf("stack.start"), 1U);
+    EXPECT_LT(log_.indexOf("stack.start"), log_.indexOf("http.start"));
+}
+
+/// Without a stack no server starts: the board asks for the safe image.
+// uses-cert: stamp GOLD 86A3-3E71-B625-74AF
+TEST_F(ApplicationTest, StackThatFailsNeverStartsHttp)
+{
+    network_.stack.failStart();
+    auto app = application();
+    const auto outcome = app.startOrder();
+    ASSERT_TRUE(outcome.has_value());
+    EXPECT_EQ(*outcome, boot::StartOutcome::SafeRequested);
+    EXPECT_EQ(log_.countOf("http.start"), 0U);
+    EXPECT_EQ(log_.countOf("wifi.connect"), 0U);
+}
+
+/// With the safe image running there is nowhere to go, and still no server.
+// uses-cert: stamp GOLD 23DE-6796-626C-99BB
+TEST_F(ApplicationTest, StackThatFailsWhileSafeRunsNeverStartsHttp)
+{
+    recovery_.slots.setRunning(kSecondSlot);
+    network_.stack.failStart();
+    auto app = application();
+    static_cast<void>(app.startOrder());
+    EXPECT_EQ(log_.countOf("http.start"), 0U);
+    EXPECT_EQ(log_.countOf("control.restart"), 0U);
+}
+
+/// With credentials the stack starts once, before the station connects.
+// uses-cert: stamp GOLD 4F67-B411-8BA2-1CBC
+TEST_F(ApplicationTest, StackStartsOnceBeforeTheStation)
+{
+    auto app = application();
+    static_cast<void>(app.startOrder());
+    EXPECT_EQ(log_.countOf("stack.start"), 1U);
+    EXPECT_LT(log_.indexOf("stack.start"), log_.indexOf("wifi.connect"));
 }
