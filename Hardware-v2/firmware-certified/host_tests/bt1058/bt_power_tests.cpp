@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 73F8-EDBB-18C4-518C
+// uses-cert: stamp-file GOLD 5786-B8B3-8924-38E8
 /// @file
 /// Tests of the power-up sequence of the BT1058 on fake pins.
 #include <gtest/gtest.h>
@@ -258,4 +258,38 @@ TEST_F(PowerFixture, SinceHighIsZeroOutsideTheWait)
     EXPECT_EQ(sequencer_.sinceHighMs(bt1058_test::kStartMs), 0U);
     tickOn(bt1058_test::kStartMs);
     EXPECT_EQ(sequencer_.sinceHighMs(bt1058_test::kStartMs), 0U);
+}
+
+/// The first step with the analog supply off releases both pins once, so
+/// that their state never depends on what the GPIOs held after the reset of
+/// the processor; later steps write nothing more.
+// uses-cert: stamp GOLD A5FF-72F3-38E4-FBEC
+TEST_F(PowerFixture, FirstStepWithAnalogOffReleasesBothPinsOnce)
+{
+    tickOff(bt1058_test::kStartMs);
+    const PinLog first = log_;
+    tickOff(bt1058_test::kStartMs + 1);
+
+    EXPECT_EQ(first, (PinLog{{BtPin::Reset, BtPinMode::Float},
+                             {BtPin::SysCtrl, BtPinMode::Float}}));
+    EXPECT_EQ(log_, first);
+}
+
+/// A ready module that stopped answering goes back to NoAnswer, then after
+/// the pause it is reset for the long recovery time.
+// uses-cert: stamp GOLD CDB4-B32C-FF50-AE28
+TEST_F(PowerFixture, ALostModuleIsResetAgainAfterThePause)
+{
+    reachWaiting();
+    const std::uint32_t high = bt1058_test::kStartMs + bt1058::kBtResetLowMs;
+    tickOn(high + 1, ModuleSignal::Heard);
+
+    tickOn(high + bt1058::kBtBannerTimeoutMs, ModuleSignal::Lost);
+    EXPECT_EQ(sequencer_.phase(), BtPhase::NoAnswer);
+    const std::uint32_t retry =
+        high + bt1058::kBtBannerTimeoutMs + bt1058::kBtRetryPauseMs;
+    tickOn(retry);
+    tickOn(retry + bt1058::kBtResetLowMs);
+
+    EXPECT_EQ(sequencer_.phase(), BtPhase::ResetLow);
 }
