@@ -1,10 +1,12 @@
-// uses-cert: stamp-file GOLD 72EE-995D-76F3-8720
+// uses-cert: stamp-file GOLD 4FA8-A7F9-498B-0C4D
 /// @file
 /// Limits of the alarms and of the wake-up fade-in.
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+
+#include "svc/tune_target_constants.hpp"
 
 namespace svc {
 
@@ -33,5 +35,34 @@ inline constexpr std::uint32_t kMinutesPerHour = 60;
 inline constexpr std::uint32_t kMinutesPerDay = 1440;
 inline constexpr std::uint32_t kDaysPerWeek = 7;
 inline constexpr std::uint32_t kMinutesPerWeek = kDaysPerWeek * kMinutesPerDay;
+
+/// NVS key of the stored alarms.
+inline constexpr char kAlarmsKey[] = "alarms";
+
+/// Version written as the first byte of the stored alarms.
+inline constexpr std::uint8_t kAlarmBlobVersion = 1;
+
+/// Header of the stored alarms: version and number of records. The CRC-32
+/// of all the bytes before it closes the blob.
+inline constexpr std::size_t kAlarmBlobVersionOffset = 0;
+inline constexpr std::size_t kAlarmBlobCountOffset = 1;
+inline constexpr std::size_t kAlarmBlobHeaderBytes = 2;
+
+/// Offsets inside one record. The station is a stored tuning target behind
+/// a presence flag; the volume is a signed byte; the two times are words.
+inline constexpr std::size_t kAlarmActionOffset = 0;
+inline constexpr std::size_t kAlarmStateOffset = 1;
+inline constexpr std::size_t kAlarmHourOffset = 2;
+inline constexpr std::size_t kAlarmMinuteOffset = 3;
+inline constexpr std::size_t kAlarmDaysOffset = 4;
+inline constexpr std::size_t kAlarmHasStationOffset = 5;
+inline constexpr std::size_t kAlarmTargetOffset = 6;
+inline constexpr std::size_t kAlarmVolumeOffset =
+    kAlarmTargetOffset + kTuneTargetBytes;
+inline constexpr std::size_t kAlarmDurationOffset = kAlarmVolumeOffset + 1;
+inline constexpr std::size_t kAlarmFadeInOffset =
+    kAlarmDurationOffset + kWordBytes;
+inline constexpr std::size_t kAlarmRecordBytes =
+    kAlarmFadeInOffset + kWordBytes;
 
 }  // namespace svc
