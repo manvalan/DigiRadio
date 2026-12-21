@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 32DC-D160-B68B-8971
+// uses-cert: stamp-file GOLD DA21-F2A2-C79B-53FA
 /// @file
 /// Host tests of the beating pause: the longest silence of a cold tune.
 
@@ -44,61 +44,78 @@ private:
     std::uint64_t longest_ = 0;
 };
 
-/// RSTB and what runs after BOOT.
-// uses-cert: stamp GOLD BEC0-C83E-6C3D-214C
+/// RSTB and the chip behind the analog gates.
+// uses-cert: stamp GOLD 792F-F03F-FC7A-1730
 struct BootLines {
-    // uses-cert: stamp GOLD 6D33-962E-7BCC-2D25
+    // uses-cert: stamp GOLD AA17-4CC2-9153-47E7
     BootLines(radio_test::Bench& bench,
-              radio::SiTransport& transport) noexcept
-        : pin(bench.journal), setup(transport)
+              radio_test::ServiceChip& chip,
+              const radio::IAnalogState& analog)
+        : pin(bench.journal), gates(analog, pin, chip)
     {
     }
 
     radio_test::JournalPin pin;
-    radio::PostBootConfigurator setup;
+    radio_test::ServiceGates gates;
 };
 
-/// The lines and the transport, with every wait beating.
-// uses-cert: stamp GOLD FA9C-2B59-499D-DF26
-struct BeatingWires {
-    // uses-cert: stamp GOLD DC71-A972-51BB-9170
-    BeatingWires(radio_test::Bench& bench,
-                 radio_test::ServiceChip& chip) noexcept
+/// The waits of the chip, each of them beating.
+// uses-cert: stamp GOLD D6F3-3B8C-8433-9F7A
+struct BeatingPause {
+    // uses-cert: stamp GOLD BF1A-8D69-C9C4-4F36
+    explicit BeatingPause(radio_test::Bench& bench) noexcept
         : alive(bench.time),
           journalDelay(bench.time, bench.journal),
-          delay(journalDelay, alive),
-          waiter(chip, bench.time, delay, nullptr),
-          transport(chip, waiter),
-          stc(transport, bench.time, delay),
-          lines(bench, transport)
+          delay(journalDelay, alive)
     {
     }
 
     GapAlive alive;
     radio_test::JournalDelay journalDelay;
     radio::BeatingDelay delay;
+};
+
+/// The lines and the transport, with every wait beating.
+// uses-cert: stamp GOLD 4792-B8DE-1B44-B71D
+struct BeatingWires {
+    // uses-cert: stamp GOLD 955E-B18D-B460-6F10
+    BeatingWires(radio_test::Bench& bench,
+                 radio_test::ServiceChip& chip,
+                 const radio::IAnalogState& analog)
+        : lines(bench, chip, analog),
+          pause(bench),
+          waiter(lines.gates.bus, bench.time, pause.delay, nullptr),
+          transport(lines.gates.bus, waiter),
+          stc(transport, bench.time, pause.delay),
+          setup(transport)
+    {
+    }
+
+    BootLines lines;
+    BeatingPause pause;
     radio::CtsWaiter waiter;
     radio::SiTransport transport;
     radio::StcWaiter stc;
-    BootLines lines;
+    radio::PostBootConfigurator setup;
 };
 
 /// A service whose waits beat, on a chip the test can hold back.
-// uses-cert: stamp GOLD 1A9B-31B5-DDE4-0762
+// uses-cert: stamp GOLD 50EC-6C26-EF09-3AB4
 struct ColdTune {
     radio_test::Bench bench;
     radio_test::ServiceChip chip{bench.chip};
     radio_test::ServiceSeams seams{radio_test::StoreSetup::Good};
-    BeatingWires wires{bench, chip};
+    BeatingWires wires{bench, chip, seams.analog};
     radio_test::Images images;
     radio::BootLoader loader{
-        {wires.transport, wires.lines.pin, wires.delay, bench.time,
-         wires.lines.setup},
+        {wires.transport, wires.lines.gates.rstb, wires.pause.delay, bench.time,
+         wires.setup},
         {images.patch, images.fm, images.dab},
         {radio_test::kBootIbias, radio_test::kBootXtalHz,
          radio_test::kBootCtun}};
     radio::RadioService service{{loader, wires.transport, wires.stc,
-                                 seams.flash, seams.analog, wires.alive}};
+                                 seams.flash, wires.lines.gates.window,
+                                 wires.pause.alive}};
 };
 
 // uses-cert: stamp GOLD 259C-ACDB-17E7-E8CA
@@ -112,17 +129,17 @@ TEST(BeatingDelay, WaitsThenBeats)
     EXPECT_EQ(alive.longestMs(), radio_test::kPauseMs);
 }
 
-// uses-cert: stamp GOLD 476E-2B2D-3773-7AEB
+// uses-cert: stamp GOLD 2227-5477-9818-32AE
 TEST(BeatingDelay, AColdDabTuneNeverStaysSilentForTheTimeout)
 {
     ColdTune rig;
-    rig.chip.withholdStc();
+    rig.chip.replies().withholdStc();
     const auto status = rig.service.handle(radio::command::TuneDab{
         *radio::DabChannel::fromIndex(radio_test::kLastIndex)});
     ASSERT_FALSE(status.outcome.has_value());
     EXPECT_EQ(status.outcome.error(), radio::RadioError::Timeout);
     EXPECT_GT(rig.bench.time.nowMs(), boot::kHeartbeatTimeoutMs);
-    EXPECT_LT(rig.wires.alive.longestMs(), boot::kHeartbeatTimeoutMs);
+    EXPECT_LT(rig.wires.pause.alive.longestMs(), boot::kHeartbeatTimeoutMs);
 }
 
 }  // namespace

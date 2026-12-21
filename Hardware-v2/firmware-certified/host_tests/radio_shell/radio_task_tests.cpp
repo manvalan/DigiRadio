@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 822D-02C3-18D2-4339
+// uses-cert: stamp-file GOLD 49FA-5CD5-2296-2B25
 /// @file
 /// Host tests of the loop of the radio task, without FreeRTOS.
 
@@ -133,7 +133,7 @@ TEST(RadioTask, RefreshesUnderAStreamOfCommands)
     EXPECT_EQ(rig.radio.opcodes(), refresh);
 }
 
-// uses-cert: stamp GOLD 1A98-CE66-0FE5-CD00
+// uses-cert: stamp GOLD E6EB-8F63-7131-C714
 TEST(RadioTask, PublishesTheListBeforeTheReplyAndWithdrawsIt)
 {
     Rig rig;
@@ -142,7 +142,7 @@ TEST(RadioTask, PublishesTheListBeforeTheReplyAndWithdrawsIt)
     ASSERT_TRUE(rig.call(command::Boot{radio::Band::Dab}));
     ASSERT_TRUE(rig.call(command::TuneDab{channel}));
     EXPECT_FALSE(rig.lists.catalog().has_value());
-    rig.radio.chip.announceList();
+    rig.radio.chip.replies().announceList();
     rig.radio.bench.time.waitMs(kRefreshPeriod.count);
     rig.task.step();
     ASSERT_TRUE(rig.lists.catalog().has_value());
@@ -158,6 +158,26 @@ TEST(RadioTask, RunsWhileToldTo)
                       kRefreshPeriod.count + kRefreshPeriod.count};
     rig.task.run(until);
     EXPECT_GE(rig.radio.bench.time.nowMs(), kRefreshPeriod.count);
+}
+
+/// With the analog side off the periodic refresh drives neither RSTB nor
+/// the bus.
+// uses-cert: stamp GOLD C204-E5BB-73E8-98AF
+TEST(RadioTask, RefreshWithTheAnalogSideOffTouchesNothing)
+{
+    Rig rig;
+    ASSERT_TRUE(rig.call(command::Boot{radio::Band::Fm}));
+    rig.radio.seams.analog.on = false;
+    const std::size_t transfers = rig.radio.chip.transfers();
+    rig.radio.bench.journal.clear();
+    rig.radio.bench.time.waitMs(kRefreshPeriod.count);
+    rig.task.step();
+    rig.radio.bench.time.waitMs(kRefreshPeriod.count);
+    rig.task.step();
+    EXPECT_EQ(rig.radio.chip.transfers(), transfers);
+    for (const auto& event : rig.radio.bench.journal) {
+        EXPECT_NE(event.step, radio_test::Step::Rstb);
+    }
 }
 
 }  // namespace

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1363-3216-DC96-EF9E
+// uses-cert: stamp-file GOLD 1E66-3F45-3A6D-BF26
 /// @file
 /// Host tests of the DAB services and of the refresh of the radio service.
 
@@ -60,12 +60,12 @@ TEST(RadioServiceDab, LoadServicesKeepsTheList)
 
 /// An ensemble whose list does not fit one read shows as a failure in the
 /// health, not as an empty list.
-// uses-cert: stamp GOLD A702-1C30-07D7-D841
+// uses-cert: stamp GOLD A90B-5FAF-749D-3D37
 TEST(RadioServiceDab, AListBeyondTheReadLimitIsAnError)
 {
     ServiceRig rig;
     prepare(rig);
-    rig.chip.announceHugeList();
+    rig.chip.replies().announceHugeList();
     const auto status = rig.service.handle(radio::command::LoadServices{});
     expectError(status, radio::RadioError::BadReply);
     EXPECT_EQ(rig.service.health().lastError, radio::RadioError::BadReply);
@@ -165,7 +165,7 @@ TEST(RadioServiceDab, AnalogDroppingDropsTheList)
 }
 
 /// The list is read by the refresh that finds it ready, not before.
-// uses-cert: stamp GOLD 248B-2B7B-2B0B-F3CA
+// uses-cert: stamp GOLD A550-D4A0-354F-196F
 TEST(RadioServiceRefresh, ReadsTheListOnceTheChipHasIt)
 {
     ServiceRig rig;
@@ -176,7 +176,7 @@ TEST(RadioServiceRefresh, ReadsTheListOnceTheChipHasIt)
     ASSERT_TRUE(rig.service.handle(radio::command::Refresh{})
                     .outcome.has_value());
     EXPECT_FALSE(rig.service.services().has_value());
-    rig.chip.announceList();
+    rig.chip.replies().announceList();
     ASSERT_TRUE(rig.service.handle(radio::command::Refresh{})
                     .outcome.has_value());
     ASSERT_TRUE(rig.service.services().has_value());
