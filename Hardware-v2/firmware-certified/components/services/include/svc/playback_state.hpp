@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3776-C3B0-92EB-19BB
+// uses-cert: stamp-file GOLD 5CAF-445C-0667-C4F5
 /// @file
 /// What the radio was playing: last station, volume and source.
 #pragma once
@@ -12,25 +12,23 @@
 
 namespace svc {
 
-/// Failures of the playback memory.
-enum class PlaybackError {
+/// Why a playback state, or its stored bytes, are refused.
+enum class PlaybackDecodeError : std::uint8_t {
     /// The stored bytes have a format version this code does not know.
     UnknownVersion,
     /// The stored bytes are damaged.
     Corrupt,
     /// A value is outside its limits.
     OutOfRange,
-    /// The state could not be written.
-    WriteFailed,
 };
 
 /// A playback state that is valid by construction.
-// uses-cert: stamp GOLD 4D4E-5EF8-B8BB-D5DB
+// uses-cert: stamp GOLD 0C04-936D-6353-2876
 class PlaybackState {
 public:
     /// Keeps the values when the volume is in range and the last station,
     /// if any, is a target a station could have.
-    static std::expected<PlaybackState, PlaybackError> create(
+    static std::expected<PlaybackState, PlaybackDecodeError> create(
         std::optional<TuneTarget> lastStation, int volumeDb,
         AudioSource source);
 
