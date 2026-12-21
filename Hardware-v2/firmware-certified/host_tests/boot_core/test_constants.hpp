@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 640C-136E-BD1D-8D37
+// uses-cert: stamp-file GOLD 85A3-2F38-95C9-52E8
 /// @file
 /// Constants used only by the host tests of the boot core.
 #pragma once
@@ -46,6 +46,6 @@ constexpr std::size_t kRecheckedPeriods = 3;
 constexpr std::uint32_t kExpectedNoCredentialsDelayMs = 120000;
 
 /// Tasks the Architect wants the heartbeat table to hold.
-constexpr std::size_t kExpectedSupervisedTasks = 8;
+constexpr std::size_t kExpectedSupervisedTasks = 10;
 
 }  // namespace boot_test
