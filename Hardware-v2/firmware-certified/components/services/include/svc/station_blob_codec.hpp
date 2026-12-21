@@ -12,7 +12,7 @@
 namespace svc {
 
 /// Turns a station list into the bytes that are stored.
-// uses-cert: stamp GOLD F409-F859-A53D-041A
+// uses-cert: stamp GOLD 3CEB-8C87-EE89-356B
 class StationBlobCodec {
 public:
     /// The bytes of the list.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9708-7A31-4098-814A
+// uses-cert: stamp-file GOLD 363F-9271-0415-41CE
 /// @file
 /// Byte layout of the stored station list.
 
@@ -6,6 +6,8 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <optional>
+#include <string_view>
 #include <vector>
 
 #include "ble_maint/crc32.hpp"
@@ -25,14 +27,58 @@ void appendWord(std::vector<std::uint8_t>& out, std::uint32_t value)
     }
 }
 
+/// Appends a presence flag and the value, zero when there is none.
+// uses-cert: stamp GOLD 8C27-DC3D-62D3-BD88
+void appendOptionalWord(std::vector<std::uint8_t>& out,
+                        std::optional<std::uint32_t> value)
+{
+    out.push_back(static_cast<std::uint8_t>(value.has_value()));
+    appendWord(out, value.value_or(0));
+}
+
+/// Appends the preset key: flag and number.
+// uses-cert: stamp GOLD 1BB6-2A41-94DC-6057
+void appendSlot(std::vector<std::uint8_t>& out,
+                std::optional<PresetSlot> slot)
+{
+    out.push_back(static_cast<std::uint8_t>(slot.has_value()));
+    out.push_back(
+        static_cast<std::uint8_t>(slot ? slot->number() : 0));
+}
+
+/// Appends the length of the name and the name, padded with zeros.
+// uses-cert: stamp GOLD 3386-C768-6FE1-483D
+void appendName(std::vector<std::uint8_t>& out, std::string_view name)
+{
+    out.push_back(static_cast<std::uint8_t>(name.size()));
+    out.insert(out.end(), name.begin(), name.end());
+    out.insert(out.end(), kMaxStationNameBytes - name.size(), 0);
+}
+
+/// Appends the fixed-length record of the station.
+// uses-cert: stamp GOLD EC88-DAFD-087F-98A2
+void appendRecord(std::vector<std::uint8_t>& out, const Station& station)
+{
+    const DabTarget dab = station.dabTarget().value_or(DabTarget{});
+    out.push_back(static_cast<std::uint8_t>(station.band()));
+    appendWord(out, station.fmKhz().value_or(dab.freqIndex));
+    appendOptionalWord(out, dab.serviceId);
+    appendOptionalWord(out, dab.componentId);
+    appendSlot(out, station.presetSlot());
+    appendName(out, station.name());
+}
+
 }  // namespace
 
-// uses-cert: stamp GOLD 764E-5080-25CA-4B8A
+// uses-cert: stamp GOLD E376-7047-957F-F4B5
 std::vector<std::uint8_t> StationBlobCodec::encode(const StationList& list)
 {
     std::vector<std::uint8_t> bytes{
         kStationBlobVersion,
         static_cast<std::uint8_t>(list.stations().size())};
+    for (const Station& station : list.stations()) {
+        appendRecord(bytes, station);
+    }
     appendWord(bytes, ble_maint::crc32(bytes));
     return bytes;
 }

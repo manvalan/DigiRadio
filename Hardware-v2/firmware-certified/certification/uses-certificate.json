@@ -28,7 +28,7 @@
       "gold": 509
     },
     "function": {
-      "gold": 1990
+      "gold": 1996
     }
   },
   "failures": {},
@@ -36319,8 +36319,8 @@
       "path": "components/services/include/svc/station_blob_codec.hpp",
       "language": "cpp",
       "lines": [
-        1,
-        20
+        2,
+        22
       ],
       "sha256": "55b806755ac59ea54a4796369cb8312e96147be25d79fe26fea9a42e20ad7cdb",
       "metrics": {
@@ -36343,10 +36343,10 @@
           "path": "components/services/include/svc/station_blob_codec.hpp",
           "language": "cpp",
           "lines": [
-            14,
-            18
+            16,
+            20
           ],
-          "sha256": "f5c0919eef2a8c50ebde26409f62588178399b9fcbd16c34090bd5225761ed73",
+          "sha256": "e0122b3b26792bc10b7cd4a7e799b6b92d0ba6f3161504d019ece27f8e9e8166",
           "metrics": {
             "field_count": 0,
             "method_count": 1,
@@ -36354,13 +36354,13 @@
             "has_docstring": true,
             "is_public": true,
             "undocumented_public_members": 0,
-            "weighted_complexity": 1
+            "weighted_complexity": 2
           },
           "violations": [],
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "F409-F859-A53D-041A",
+          "stamp": "3CEB-8C87-EE89-356B",
           "children": []
         }
       ]
@@ -36372,12 +36372,12 @@
       "language": "cpp",
       "lines": [
         2,
-        40
+        56
       ],
-      "sha256": "ecfa7121cd4b5bcb1304ac1de6537568002185f9968d3546d0334d00eb6dbc36",
+      "sha256": "5a0dc69a87f5999dfbcad8fd2ad21ca50e9d5ed0c56b2cd2d7b4f84002dccd93",
       "metrics": {
-        "length_lines": 39,
-        "max_line_width": 67,
+        "length_lines": 55,
+        "max_line_width": 75,
         "todo_count": 0,
         "magic_numbers": 0,
         "mutable_globals": 0,
@@ -36387,7 +36387,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "498A-C363-17DA-C327",
+      "stamp": "AAE2-C21D-B19A-8309",
       "children": []
     },
     {
@@ -38207,12 +38207,12 @@
       "path": "components/services/src/station_blob_codec.cpp",
       "language": "cpp",
       "lines": [
-        1,
-        37
+        2,
+        82
       ],
-      "sha256": "fae8a12412c604010e2a497eca267e54b42ddc6dece6cea44c744b3245be972c",
+      "sha256": "1c0d8c500557fc29119b797c1df001b4c89b02702f810d2504a3c3e09e78e973",
       "metrics": {
-        "length_lines": 37,
+        "length_lines": 79,
         "max_line_width": 75,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -38223,7 +38223,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "9708-7A31-4098-814A",
+      "stamp": "363F-9271-0415-41CE",
       "children": [
         {
           "kind": "function",
@@ -38231,8 +38231,8 @@
           "path": "components/services/src/station_blob_codec.cpp",
           "language": "cpp",
           "lines": [
-            18,
-            24
+            22,
+            28
           ],
           "sha256": "ad6c419f91984221378833c46c0603a9117ad966e117168bd85e06e2881c3a4c",
           "metrics": {
@@ -38261,23 +38261,163 @@
           "children": []
         },
         {
-          "kind": "class",
-          "name": "svc::StationBlobCodec",
+          "kind": "function",
+          "name": "svc::appendOptionalWord",
           "path": "components/services/src/station_blob_codec.cpp",
           "language": "cpp",
           "lines": [
-            28,
-            35
+            31,
+            36
           ],
-          "sha256": "0dcbdd2a673f9432a21e35c5a857a700a0017fcce03acd511dba93dce49f3159",
+          "sha256": "87c92be561187ae8b98bc32d683a507f192cf1498967c58211cca63ef1d9b2a1",
           "metrics": {
-            "length_lines": 8
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 6,
+            "max_line_width": 64,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
           },
           "violations": [],
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "0134-E1E7-8AC9-4904",
+          "stamp": "8C27-DC3D-62D3-BD88",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "svc::appendSlot",
+          "path": "components/services/src/station_blob_codec.cpp",
+          "language": "cpp",
+          "lines": [
+            39,
+            45
+          ],
+          "sha256": "1aa18ff56909043d4eadf10fcf00a749561f9ffdaceb3188148dcd64173e4fd9",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 2,
+            "length_lines": 7,
+            "max_line_width": 63,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "1BB6-2A41-94DC-6057",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "svc::appendName",
+          "path": "components/services/src/station_blob_codec.cpp",
+          "language": "cpp",
+          "lines": [
+            48,
+            53
+          ],
+          "sha256": "1989182b5d793b432df9bb5c172945bb0cf007f6be2c7fcd21dd8981a3b4dfc8",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 6,
+            "max_line_width": 70,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "3386-C768-6FE1-483D",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "svc::appendRecord",
+          "path": "components/services/src/station_blob_codec.cpp",
+          "language": "cpp",
+          "lines": [
+            56,
+            65
+          ],
+          "sha256": "97d94797dbefa218fb0a830187c2053cce77195baf0286447458582a6a3d1249",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 10,
+            "max_line_width": 73,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "EC88-DAFD-087F-98A2",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "svc::StationBlobCodec",
+          "path": "components/services/src/station_blob_codec.cpp",
+          "language": "cpp",
+          "lines": [
+            70,
+            80
+          ],
+          "sha256": "4a2deff7be9df05931dd3d4db1c75cd0b36cfe3bb34a2d0051dab18c10a9dcb0",
+          "metrics": {
+            "length_lines": 11
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "5DBF-A6C1-F7C8-0A7B",
           "children": [
             {
               "kind": "function",
@@ -38285,22 +38425,22 @@
               "path": "components/services/src/station_blob_codec.cpp",
               "language": "cpp",
               "lines": [
-                28,
-                35
+                70,
+                80
               ],
-              "sha256": "23d01e00ecf5cda83a8f283be3e0524c62c956a69ec3ff68fe71e69aa5ee022e",
+              "sha256": "5418ef7d2593aa8b7af58f8c46800b6b5e64484df293c190236e9dac19df945d",
               "metrics": {
-                "cyclomatic_complexity": 1,
+                "cyclomatic_complexity": 2,
                 "parameter_count": 1,
-                "length_lines": 8,
+                "length_lines": 11,
                 "max_line_width": 75,
                 "generic_name": false,
                 "swallowed_errors": 0,
                 "magic_numbers": 0,
-                "max_nesting": 0,
+                "max_nesting": 1,
                 "return_count": 1,
                 "boolean_parameters": 0,
-                "activated_objects": 2,
+                "activated_objects": 3,
                 "global_statements": 0,
                 "mixes_command_and_query": false,
                 "has_docstring": false,
@@ -38311,7 +38451,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "764E-5080-25CA-4B8A",
+              "stamp": "E376-7047-957F-F4B5",
               "children": []
             }
           ]
@@ -92445,12 +92585,12 @@
       "path": "host_tests/services/station_blob_codec_tests.cpp",
       "language": "cpp",
       "lines": [
-        1,
-        28
+        2,
+        54
       ],
-      "sha256": "98f2bbe91d2d3ead2d2f68b0354ab21713fb69ae7ee5c8d295517fce8116c5a5",
+      "sha256": "84135babe8e65b0ae140b5e8074fd40e253f2606eb1de496f54dd6e2c37382b0",
       "metrics": {
-        "length_lines": 28,
+        "length_lines": 52,
         "max_line_width": 79,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -92461,16 +92601,51 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "4B66-276B-4ED1-901F",
+      "stamp": "1C5E-8974-D3FB-BDF8",
       "children": [
         {
           "kind": "function",
-          "name": "TEST",
+          "name": "fmStation",
           "path": "host_tests/services/station_blob_codec_tests.cpp",
           "language": "cpp",
           "lines": [
-            22,
-            28
+            23,
+            27
+          ],
+          "sha256": "b1c1fcb2e7b7224317d840de9163c2ccac90f8b5bdc0233841bc2244d5cba6e1",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 0,
+            "length_lines": 5,
+            "max_line_width": 77,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "DDEC-6270-1FE3-AD0D",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(StationBlobCodecTest,EncodesAnEmptyListAsHeaderAndChecksum)",
+          "path": "host_tests/services/station_blob_codec_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            33,
+            39
           ],
           "sha256": "5c6864a44798445c92100aca9ff5b73706770ea59e26f3ee91f91a0aea62ad9a",
           "metrics": {
@@ -92495,7 +92670,42 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "3830-48A8-E2A8-ABA7",
+          "stamp": "612E-50D8-0705-AD59",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(StationBlobCodecTest,EncodesAnFmStationAsAFixedRecord)",
+          "path": "host_tests/services/station_blob_codec_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            42,
+            54
+          ],
+          "sha256": "404923858fbdd5057a93f7e7fb07ca054c9911d09bfff3625b510ba42ef0486d",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 13,
+            "max_line_width": 72,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "5A57-8C41-587C-65AC",
           "children": []
         }
       ]
@@ -95049,5 +95259,5 @@
       ]
     }
   ],
-  "certificate_id": "C4E3-51F5-2CCE-E1C4"
+  "certificate_id": "24B7-7FCA-32C5-53FB"
 }

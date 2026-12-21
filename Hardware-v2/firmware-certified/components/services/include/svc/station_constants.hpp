@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 498A-C363-17DA-C327
+// uses-cert: stamp-file GOLD AAE2-C21D-B19A-8309
 /// @file
 /// Limits of the saved stations and of the preset keys.
 #pragma once
@@ -36,5 +36,21 @@ inline constexpr std::size_t kStationBlobHeaderBytes = 2;
 /// Bytes of a 32-bit field (little endian) and bits of one byte.
 inline constexpr std::size_t kStationBlobWordBytes = 4;
 inline constexpr std::size_t kStationBlobByteBits = 8;
+
+/// Offsets inside one record. The target is the FM frequency in kHz or
+/// the DAB table index; each optional field has a flag before it; the name
+/// is padded with zeros to its longest length.
+inline constexpr std::size_t kStationBandOffset = 0;
+inline constexpr std::size_t kStationTargetOffset = 1;
+inline constexpr std::size_t kStationHasSidOffset = 5;
+inline constexpr std::size_t kStationSidOffset = 6;
+inline constexpr std::size_t kStationHasCidOffset = 10;
+inline constexpr std::size_t kStationCidOffset = 11;
+inline constexpr std::size_t kStationHasSlotOffset = 15;
+inline constexpr std::size_t kStationSlotOffset = 16;
+inline constexpr std::size_t kStationNameLengthOffset = 17;
+inline constexpr std::size_t kStationNameOffset = 18;
+inline constexpr std::size_t kStationRecordBytes =
+    kStationNameOffset + kMaxStationNameBytes;
 
 }  // namespace svc
