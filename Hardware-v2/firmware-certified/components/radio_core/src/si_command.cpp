@@ -1,8 +1,10 @@
-// uses-cert: stamp-file GOLD 7AF8-5DF5-7AF2-190B
+// uses-cert: stamp-file GOLD 6CE2-CC16-7A30-2BDA
 /// @file
 /// Bytes of the Si4684 commands.
 
 #include "radio/si_command.hpp"
+
+#include <utility>
 
 #include "command_bytes.hpp"
 
@@ -62,12 +64,13 @@ SiCommand getSysState() noexcept
     return withoutArguments(kOpGetSysState);
 }
 
-// uses-cert: stamp GOLD B517-84D4-7202-4F5C
-SiCommand setProperty(std::uint16_t id, std::uint16_t value) noexcept
+// uses-cert: stamp GOLD 098B-E795-3E97-0975
+SiCommand setProperty(const Property& property) noexcept
 {
     SiCommand command = withoutArguments(kOpSetProperty);
-    appendLe16(command, id);
-    appendLe16(command, value);
+    appendLe16(command, std::to_underlying(property.id()));
+    command.append(std::to_integer<std::uint8_t>(property.value().low()));
+    command.append(std::to_integer<std::uint8_t>(property.value().high()));
     return command;
 }
 
