@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 280C-F9AC-525B-0857
+// uses-cert: stamp-file GOLD CD55-6E97-322B-2959
 #include "core/firmware_version.hpp"
 
 #include <charconv>
@@ -31,10 +31,20 @@ std::expected<VersionTexts, VersionError> splitVersion(
                         text.substr(last + 1)};
 }
 
-// uses-cert: stamp GOLD 16C4-AF26-3901-A93E
+/// True for "0" followed by more digits, which SemVer 2.0 forbids.
+// uses-cert: stamp GOLD 2554-678E-CC86-2A3D
+bool hasLeadingZero(std::string_view text) noexcept
+{
+    return text.size() > 1 && text.front() == '0';
+}
+
+// uses-cert: stamp GOLD 7A41-F20C-ABC9-0AF4
 std::expected<VersionPart, VersionError> parsePart(
     std::string_view text) noexcept
 {
+    if (hasLeadingZero(text)) {
+        return std::unexpected(VersionError::Malformed);
+    }
     VersionPart::Rep number{};
     const char *end = text.data() + text.size();
     const auto [stop, code] = std::from_chars(text.data(), end, number);

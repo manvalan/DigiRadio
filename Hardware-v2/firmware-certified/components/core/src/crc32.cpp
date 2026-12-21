@@ -1,31 +1,35 @@
-// uses-cert: stamp-file GOLD 1718-B7C1-59AE-8E11
+// uses-cert: stamp-file GOLD F01B-46D3-C5B0-471B
 /// @file
 /// CRC-32 implementation: one register, updated bit by bit.
 #include "core/crc32.hpp"
 
-#include "core/crc_constants.hpp"
+#include <cstddef>
+#include <cstdint>
+#include <span>
+
+#include "core/constants.hpp"
 
 namespace core {
 
 namespace {
 
-/// Moves the register by one bit; a 1 falling out folds the polynomial in.
-// uses-cert: stamp GOLD 72B7-7ACF-4689-B0C4
-std::uint32_t shiftBit(std::uint32_t crc) noexcept
+/// Moves the register by one bit, folding in the polynomial when a 1 falls out.
+// uses-cert: stamp GOLD 19B1-F7EA-D718-F112
+std::uint32_t shiftBit(std::uint32_t crc)
 {
     const std::uint32_t shifted = crc >> 1;
     if ((crc & 1) != 0) {
-        return shifted ^ kCrc32Polynomial;
+        return shifted ^ kCrcPolynomial;
     }
     return shifted;
 }
 
-/// Folds one byte into the register.
-// uses-cert: stamp GOLD B3E1-1A48-1C1F-F41D
-std::uint32_t absorbByte(std::uint32_t crc, std::uint8_t byte) noexcept
+/// Folds one byte into the register, one bit at a time.
+// uses-cert: stamp GOLD EE6E-FBF9-F158-AC7B
+std::uint32_t absorbByte(std::uint32_t crc, std::uint8_t byte)
 {
     std::uint32_t result = crc ^ byte;
-    for (std::uint8_t bit = 0; bit < kCrc32BitsPerByte; ++bit) {
+    for (std::size_t bit = 0; bit < kByteBits; ++bit) {
         result = shiftBit(result);
     }
     return result;
@@ -33,14 +37,14 @@ std::uint32_t absorbByte(std::uint32_t crc, std::uint8_t byte) noexcept
 
 }  // namespace
 
-// uses-cert: stamp GOLD 62E7-5D7B-53EE-8546
-Crc32 crc32(std::span<const std::uint8_t> bytes) noexcept
+// uses-cert: stamp GOLD 97E5-86EC-EDF3-9E1D
+std::uint32_t crc32(std::span<const std::uint8_t> bytes)
 {
-    std::uint32_t crc = kCrc32Initial;
+    std::uint32_t crc = kCrcInitial;
     for (const std::uint8_t byte : bytes) {
         crc = absorbByte(crc, byte);
     }
-    return Crc32{crc ^ kCrc32XorOut};
+    return crc ^ kCrcXorOut;
 }
 
 }  // namespace core
