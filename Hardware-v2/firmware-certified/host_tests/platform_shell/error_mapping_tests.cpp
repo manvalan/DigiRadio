@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6B70-3F8D-5579-5753
+// uses-cert: stamp-file GOLD 25EE-5510-491B-E256
 /// @file
 /// Tests of the translation of ESP-IDF results into board results.
 
@@ -88,6 +88,44 @@ TEST(ErrorMapping, NothingReceivedIsTimeout)
 TEST(ErrorMapping, NegativeReceivedCountIsDriver)
 {
     EXPECT_EQ(receivedBytes(kEspCodeFail).error(), PlatformError::Driver);
+}
+
+// uses-cert: stamp GOLD 7254-37A7-5BA3-B7AA
+TEST(ErrorMapping, InvalidResponseWithoutProbeIsDriver)
+{
+    EXPECT_EQ(
+        toPlatformError(kEspCodeInvalidResponse), PlatformError::Driver);
+}
+
+// uses-cert: stamp GOLD 9263-98B6-AF35-A3A1
+TEST(ErrorMapping, RefusedTransferToASilentAddressIsNack)
+{
+    EXPECT_EQ(
+        classifyFailedTransfer(kEspCodeInvalidResponse, kEspCodeNotFound),
+        PlatformError::Nack);
+}
+
+// uses-cert: stamp GOLD 53FE-BAA5-D136-76D7
+TEST(ErrorMapping, RefusedTransferOnAHungBusIsTimeout)
+{
+    EXPECT_EQ(
+        classifyFailedTransfer(kEspCodeInvalidResponse, kEspCodeTimeout),
+        PlatformError::Timeout);
+}
+
+// uses-cert: stamp GOLD 5E77-36C2-AD31-B8A0
+TEST(ErrorMapping, RefusedTransferOfAnAnsweringDeviceIsDriver)
+{
+    EXPECT_EQ(classifyFailedTransfer(kEspCodeInvalidResponse, kEspCodeOk),
+        PlatformError::Driver);
+}
+
+// uses-cert: stamp GOLD DFB7-21F1-D79C-7303
+TEST(ErrorMapping, AnotherTransferCodeIgnoresTheProbe)
+{
+    EXPECT_EQ(
+        classifyFailedTransfer(kEspCodeInvalidState, kEspCodeNotFound),
+        PlatformError::Busy);
 }
 
 }  // namespace

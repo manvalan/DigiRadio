@@ -663,3 +663,8 @@ add_executable(bt_settings_tests bt1058/bt_settings_tests.cpp)
 target_include_directories(bt_settings_tests PRIVATE bt1058)
 target_link_libraries(bt_settings_tests PRIVATE bt1058 GTest::gtest_main)
 add_test(NAME bt_settings_tests COMMAND bt_settings_tests)
+
+# Only the command layer may ask for a command token.
+add_test(NAME command_authority_callers COMMAND ${CMAKE_COMMAND}
+  -DROOT=${CMAKE_CURRENT_SOURCE_DIR}/..
+  -P ${CMAKE_CURRENT_SOURCE_DIR}/check_command_callers.cmake)

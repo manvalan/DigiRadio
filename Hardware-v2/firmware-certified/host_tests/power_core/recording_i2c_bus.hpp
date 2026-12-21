@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9D38-429C-EFBA-429D
+// uses-cert: stamp-file GOLD 5A7B-801B-B5A5-8388
 /// @file
 /// Test double that records the register writes and injects the faults of a
 /// charger: a refused write, a write that does not stick, a refused read and
@@ -30,21 +30,23 @@ struct RegisterWrite {
 };
 
 /// Faults to inject, each on one register; empty means no fault.
-// uses-cert: stamp GOLD 6C47-0181-6AEA-5562
+// uses-cert: stamp GOLD F71A-DA2C-1B72-9C80
 struct BusFaults {
     /// Writes to this register are refused with Nack.
     std::optional<std::uint8_t> refusedWrite{};
     /// Writes to this register are acknowledged but change nothing.
     std::optional<std::uint8_t> stuckWrite{};
-    /// Reads of this register are refused with Nack.
+    /// Reads of this register fail with readError.
     std::optional<std::uint8_t> refusedRead{};
     /// After a write to this register the charge current returns to its
     /// reset value, as when the watchdog expires.
     std::optional<std::uint8_t> expiryAfterWrite{};
+    /// Error that a refused read reports.
+    platform::PlatformError readError = platform::PlatformError::Nack;
 };
 
 /// Charger on a fake bus, holding its reset registers.
-// uses-cert: stamp GOLD FFE0-C29A-9CB5-A358
+// uses-cert: stamp GOLD 2E51-DF15-B7EB-D862
 class RecordingI2cBus final : public platform::II2cBus {
 public:
     /// Adds a charger with its reset values.
@@ -127,12 +129,12 @@ public:
     }
 
     /// Passes the exchange to the fake, unless the register is refused.
-    // uses-cert: stamp GOLD 1D24-D78F-E05C-8ED2
+    // uses-cert: stamp GOLD 553D-D319-FB48-F358
     [[nodiscard]] platform::PlatformResult<std::size_t> writeRead(
         const platform::I2cExchange& exchange) override
     {
         if (faults_.refusedRead == exchange.request.front()) {
-            return std::unexpected(platform::PlatformError::Nack);
+            return std::unexpected(faults_.readError);
         }
         return inner_.writeRead(exchange);
     }

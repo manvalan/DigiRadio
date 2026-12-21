@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FA99-5195-E3A7-2A7B
+// uses-cert: stamp-file GOLD 030B-2ECC-23F8-CFA9
 /// @file
 /// Host tests of the analog gate, run through GPIO pin fakes that share one
 /// log, so that the order of the calls across pins shows.
@@ -15,6 +15,7 @@
 
 #include <gtest/gtest.h>
 
+#include "command_key_for_tests.hpp"
 #include "fake_gpio_pin.hpp"
 #include "platform/analog_gate.hpp"
 #include "platform/board_constants.hpp"
@@ -28,6 +29,7 @@ namespace {
 
 using platform::AnalogGate;
 using platform::CommandAuthority;
+using platform_test::CommandKeyForTests;
 using platform::CommandSource;
 using platform::ExplicitCommand;
 using platform::IGpioPin;
@@ -54,7 +56,8 @@ static_assert(!std::is_constructible_v<
     AnalogGate, PowerRails&, std::span<IGpioPin* const>>);
 
 const ExplicitCommand kCommand =
-    CommandAuthority::fromCommand(CommandSource::Ble);
+    CommandAuthority::fromCommand(
+        CommandKeyForTests::make(), CommandSource::Ble);
 
 /// Pin fake that also writes each command to a log shared with other pins.
 // uses-cert: stamp GOLD 204A-3259-305A-DCDF

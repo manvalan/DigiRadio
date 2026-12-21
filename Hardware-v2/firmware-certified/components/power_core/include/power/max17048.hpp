@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DBD9-043B-F220-28C8
+// uses-cert: stamp-file GOLD 4C9B-B9AA-0783-B65B
 /// @file
 /// Driver of the MAX17048 fuel gauge and its diagnostic verdict.
 #pragma once
@@ -67,7 +67,7 @@ struct GaugeVerdict {
 };
 
 /// The MAX17048 on the board bus.
-// uses-cert: stamp GOLD A67B-51C8-4AE2-1E2C
+// uses-cert: stamp GOLD 3403-C322-B030-4E51
 class Max17048 {
 public:
     /// Uses the bus without talking to the gauge yet.
@@ -76,10 +76,11 @@ public:
 
     /// Probes the address, then reads VERSION, VCELL and SOC. A NACK of
     /// the probe is a successful reading with state Absent. Any other bus
-    /// error is returned as it is. A short answer, or a VERSION outside
-    /// 0x001x, fails with Driver: a device that answers but is not a
-    /// MAX17048 is not believed. The first SOC is valid about 1 s after
-    /// power-on (p.10); an earlier call is not detected here.
+    /// error is returned as it is. A short answer fails with Driver. A
+    /// VERSION outside 0x001x fails with WrongDevice: a device that
+    /// answers but is not a MAX17048 is not believed. The first SOC is
+    /// valid about 1 s after power-on (p.10); an earlier call is not
+    /// detected here.
     [[nodiscard]] platform::PlatformResult<GaugeReading> read();
 
 private:
@@ -96,8 +97,8 @@ private:
     platform::II2cBus& bus_;
 };
 
-/// Diagnostic verdict of a reading. A Driver error means NotAGauge, every
-/// other error BusError, and an Absent reading fails with Absent.
+/// Diagnostic verdict of a reading. A WrongDevice error means NotAGauge,
+/// every other error BusError, and an Absent reading fails with Absent.
 [[nodiscard]] GaugeVerdict diagVerdict(
     const platform::PlatformResult<GaugeReading>& reading) noexcept;
 

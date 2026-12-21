@@ -1,9 +1,10 @@
-// uses-cert: stamp-file GOLD E553-EF82-9249-0FDB
+// uses-cert: stamp-file GOLD 70FB-B1BC-8864-EFC2
 /// @file
 /// Host tests of the power rails, run through the GPIO pin fake.
 
 #include <gtest/gtest.h>
 
+#include "command_key_for_tests.hpp"
 #include "fake_gpio_pin.hpp"
 #include "gate_rig.hpp"
 #include "platform/analog_gate.hpp"
@@ -15,6 +16,7 @@ namespace {
 
 using platform::AnalogGate;
 using platform::CommandAuthority;
+using platform_test::CommandKeyForTests;
 using platform::CommandSource;
 using platform::ExplicitCommand;
 using platform::PlatformError;
@@ -27,7 +29,8 @@ using platform_test::kNearWrapMs;
 using platform_test::kPowerOnMs;
 
 const ExplicitCommand kCommand =
-    CommandAuthority::fromCommand(CommandSource::Http);
+    CommandAuthority::fromCommand(
+        CommandKeyForTests::make(), CommandSource::Http);
 
 /// Whether code outside the gate can call disableAnalog().
 template <typename T>
