@@ -22,13 +22,13 @@
   "level": "gold",
   "summary": {
     "module": {
-      "gold": 873
+      "gold": 876
     },
     "class": {
-      "gold": 869
+      "gold": 870
     },
     "function": {
-      "gold": 3720
+      "gold": 3728
     }
   },
   "failures": {},
@@ -44562,6 +44562,58 @@
     },
     {
       "kind": "module",
+      "name": "components/net_api/include/api/station_recall.hpp",
+      "path": "components/net_api/include/api/station_recall.hpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        24
+      ],
+      "sha256": "76b85d5ca2343593db61673c8035281a5e3462d244b976f606e01760d14b64a5",
+      "metrics": {
+        "length_lines": 24,
+        "max_line_width": 73,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "A7AE-BA70-9264-F7B9",
+      "children": [
+        {
+          "kind": "class",
+          "name": "api::StationRecall",
+          "path": "components/net_api/include/api/station_recall.hpp",
+          "language": "cpp",
+          "lines": [
+            13,
+            18
+          ],
+          "sha256": "553419f82d7b1e59219ba5981b79c4f6dc90d34dac6b321d6e4dead048dcacf9",
+          "metrics": {
+            "field_count": 2,
+            "method_count": 0,
+            "length_lines": 6,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "9759-9E82-87AC-3AB6",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "components/net_api/include/api/station_reset_endpoint.hpp",
       "path": "components/net_api/include/api/station_reset_endpoint.hpp",
       "language": "cpp",
@@ -51677,6 +51729,172 @@
               "children": []
             }
           ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/net_api/src/station_recall.cpp",
+      "path": "components/net_api/src/station_recall.cpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        50
+      ],
+      "sha256": "137393f0a2543ae60a0a7caf035525ee708ab55856a96ceb9e296d3d75474138",
+      "metrics": {
+        "length_lines": 50,
+        "max_line_width": 68,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "CDA7-2CB3-8A05-5E83",
+      "children": [
+        {
+          "kind": "function",
+          "name": "api::fmRecall",
+          "path": "components/net_api/src/station_recall.cpp",
+          "language": "cpp",
+          "lines": [
+            14,
+            20
+          ],
+          "sha256": "1cb18e66602d34acf960462f60818b562e339d7da36cc933fec71ec416efbca5",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 1,
+            "length_lines": 7,
+            "max_line_width": 45,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "C983-94A4-F7E5-7D44",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "api::programmeOf",
+          "path": "components/net_api/src/station_recall.cpp",
+          "language": "cpp",
+          "lines": [
+            23,
+            29
+          ],
+          "sha256": "bbd373f9f2d6a9ea12730d750aff61519d05664514f9ded9c95c931f819bc90f",
+          "metrics": {
+            "cyclomatic_complexity": 3,
+            "parameter_count": 1,
+            "length_lines": 7,
+            "max_line_width": 68,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 2,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "6457-AD37-5CAB-85EA",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "api::dabRecall",
+          "path": "components/net_api/src/station_recall.cpp",
+          "language": "cpp",
+          "lines": [
+            32,
+            38
+          ],
+          "sha256": "bdadc39c4502daacb47e081a9cdeacca79f0ca4b4851e4927f862f7398d3677d",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 1,
+            "length_lines": 7,
+            "max_line_width": 53,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "518B-1CAC-D29B-4104",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "api::recallOf",
+          "path": "components/net_api/src/station_recall.cpp",
+          "language": "cpp",
+          "lines": [
+            42,
+            48
+          ],
+          "sha256": "ae7bffe65f0f0cb0a909c5bf7aaa2c9f268271d1fcd5e1af8d5b2bc02de27dea",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 1,
+            "length_lines": 7,
+            "max_line_width": 65,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 2,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "A8CC-8F1B-171E-8EEE",
+          "children": []
         }
       ]
     },
@@ -142537,6 +142755,172 @@
     },
     {
       "kind": "module",
+      "name": "host_tests/net_api/station_recall_tests.cpp",
+      "path": "host_tests/net_api/station_recall_tests.cpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        54
+      ],
+      "sha256": "f95f5eccf231e26c4830a1692b724d6c0e0ca347e5c7ed350fe5a0549a78b5e6",
+      "metrics": {
+        "length_lines": 54,
+        "max_line_width": 66,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "E040-EC9F-D1A4-450A",
+      "children": [
+        {
+          "kind": "function",
+          "name": "expectOnlyTuned",
+          "path": "host_tests/net_api/station_recall_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            17,
+            23
+          ],
+          "sha256": "e597357012fe9f01136ae651d3b6b5697b9705ebe7034cbf453bc75e742dfa88",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 1,
+            "length_lines": 7,
+            "max_line_width": 53,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "00EC-70D0-50D4-7B84",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(StationRecall,AnFmTargetIsTunedByFrequency)",
+          "path": "host_tests/net_api/station_recall_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            27,
+            35
+          ],
+          "sha256": "cdda9e1681f88c319ce2062ef2ed0f9c52e3e6b22287b3862034772499c86036",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 9,
+            "max_line_width": 65,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "5438-BA05-A2D5-1058",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(StationRecall,ADabTargetWithIdsIsTunedAndPlayed)",
+          "path": "host_tests/net_api/station_recall_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            37,
+            47
+          ],
+          "sha256": "85a0cb428e8189b9e9493ed74d59222795cf60424c0500fd50e2f625b41bbec6",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 11,
+            "max_line_width": 63,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "F8F1-8302-8B49-04E2",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(StationRecall,ADabTargetWithoutBothIdsIsOnlyTuned)",
+          "path": "host_tests/net_api/station_recall_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            49,
+            54
+          ],
+          "sha256": "4f718cf2b074f75044a59d97196f7732a14f457197b429949bb64cb5b38e404e",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 6,
+            "max_line_width": 62,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "39BB-4937-0DA7-0745",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "host_tests/net_api/station_reset_endpoint_tests.cpp",
       "path": "host_tests/net_api/station_reset_endpoint_tests.cpp",
       "language": "cpp",
@@ -175061,5 +175445,5 @@
       ]
     }
   ],
-  "certificate_id": "429D-2832-C819-C012"
+  "certificate_id": "AA4B-129A-B8EE-1129"
 }
