@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4087-9853-5E58-77F6
+// uses-cert: stamp-file GOLD 7706-15B0-81D8-3B57
 /// @file
 /// Values used by the tests of the playback memory.
 #pragma once
@@ -27,5 +27,17 @@ constexpr std::uint8_t kBadStationFlag = 2;
 
 /// A volume byte below the range: -100 dB as a signed byte.
 constexpr std::uint8_t kTooLowVolumeByte = 156;
+
+/// Time of the first change, in ms.
+constexpr std::uint32_t kFirstChangeMs = 1000;
+
+/// Gap between two changes, shorter than the write delay, in ms.
+constexpr std::uint32_t kShortGapMs = 3000;
+
+/// A time just before the 32 bit millisecond counter wraps.
+constexpr std::uint32_t kNearWrapMs = 4294967000U;
+
+/// A volume above the start-up limit.
+constexpr int kLoudVolumeDb = -5;
 
 }  // namespace svc_test
