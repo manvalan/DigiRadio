@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C2A9-4500-9A23-D722
+// uses-cert: stamp-file GOLD B8FD-FC46-E57B-22CD
 /// @file
 /// Fields of the health card, in the order the endpoint sends them.
 
@@ -199,12 +199,31 @@ void addRoaming(JsonObjectBuilder& json, const HealthReport& report)
                  scan ? kJsonScanFailed : kJsonRoamFailed);
 }
 
-}  // namespace
+/// The JSON literal of a chip state: true only for a verified boot.
+// uses-cert: stamp GOLD 8E8E-B7C1-C9D5-14FB
+std::string_view chipLiteral(ChipState state)
+{
+    return state == ChipState::Verified ? kJsonTrue : kJsonFalse;
+}
 
-// uses-cert: stamp GOLD 97B2-3F36-FE6A-41CE
-std::string renderHealth(const HealthReport& report, const BuildInfo& build)
+/// The chips object, each real name followed by its legacy alias.
+// uses-cert: stamp GOLD 3995-F05A-04E6-DD5A
+std::string chipsText(const ChipStates& chips)
 {
     JsonObjectBuilder json;
+    json.addLiteral(kJsonChipSi4684, chipLiteral(chips.si4684));
+    json.addLiteral(kJsonChipAdau1452, chipLiteral(chips.adau1452));
+    json.addLiteral(kJsonChipAdau1701Alias, chipLiteral(chips.adau1452));
+    json.addLiteral(kJsonChipBt1058, chipLiteral(chips.bt1058));
+    json.addLiteral(kJsonChipBt1035Alias, chipLiteral(chips.bt1058));
+    return json.str();
+}
+
+/// Writes every member of the health card.
+// uses-cert: stamp GOLD B1E9-1C38-D91A-257B
+void addCard(JsonObjectBuilder& json, const HealthReport& report,
+             const BuildInfo& build)
+{
     addIdentity(json, report, build);
     addConnectivity(json, report);
     addRecovery(json, report);
@@ -212,6 +231,36 @@ std::string renderHealth(const HealthReport& report, const BuildInfo& build)
     addRoaming(json, report);
     json.addText(kJsonBleField, nameOf(kBleNames, report.radio.ble));
     json.addText(kJsonBtField, nameOf(kBtNames, report.radio.bt));
+}
+
+/// Writes the members the app requires.
+// uses-cert: stamp GOLD 9CD7-558F-5CD0-3906
+void addAppMembers(JsonObjectBuilder& json, const AppIdentity& identity)
+{
+    json.addText(kJsonStatusField, kJsonStatusOk);
+    json.addText(kJsonFwField, firmwareText(identity.image));
+    json.addText(kJsonSerialField, serialNumberText(identity.eui64));
+    json.addText(kJsonEui64Field, eui64Text(identity.eui64));
+    json.addLiteral(kJsonChipsField, chipsText(identity.chips));
+}
+
+}  // namespace
+
+// uses-cert: stamp GOLD C904-7590-7885-98DA
+std::string renderHealth(const HealthReport& report, const BuildInfo& build)
+{
+    JsonObjectBuilder json;
+    addCard(json, report, build);
+    return json.str();
+}
+
+// uses-cert: stamp GOLD 5551-C96E-8F27-5CE1
+std::string renderHealth(const HealthReport& report, const BuildInfo& build,
+                         const AppIdentity& identity)
+{
+    JsonObjectBuilder json;
+    addCard(json, report, build);
+    addAppMembers(json, identity);
     return json.str();
 }
 

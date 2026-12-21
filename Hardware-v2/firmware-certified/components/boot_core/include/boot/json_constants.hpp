@@ -119,6 +119,38 @@ constexpr char kJsonMessageField[] = "message";
 /// Member with the state of an accepted command.
 constexpr char kJsonStatusField[] = "status";
 
+/// "status" of the health card. It means "the HTTP service is alive" and
+/// nothing else: the probe of the iOS app requires this exact value. It is
+/// NOT a verdict on the board, and the confirm decision never reads it.
+constexpr char kJsonStatusOk[] = "ok";
+
+/// Member of the app: name and version of the firmware.
+constexpr char kJsonFwField[] = "fw";
+
+/// Member of the app: serial number of the board.
+constexpr char kJsonSerialField[] = "serialNumber";
+
+/// Member of the app: the whole EUI-64 of the board.
+constexpr char kJsonEui64Field[] = "eui64";
+
+/// Member of the app: the chips that have started.
+constexpr char kJsonChipsField[] = "chips";
+
+/// Chip flag of the radio receiver.
+constexpr char kJsonChipSi4684[] = "si4684";
+
+/// Chip flag of the audio processor.
+constexpr char kJsonChipAdau1452[] = "adau1452";
+
+/// Name the legacy app uses for the audio processor, an alias of adau1452.
+constexpr char kJsonChipAdau1701Alias[] = "adau1701";
+
+/// Chip flag of the Bluetooth module.
+constexpr char kJsonChipBt1058[] = "bt1058";
+
+/// Name the legacy app uses for the Bluetooth module, an alias of bt1058.
+constexpr char kJsonChipBt1035Alias[] = "bt1035";
+
 /// Status of an accepted image or recovery: the board restarts.
 constexpr char kJsonStatusRestarting[] = "restarting";
 
