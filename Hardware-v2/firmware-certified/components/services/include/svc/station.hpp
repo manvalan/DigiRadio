@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 236C-1823-8331-2108
+// uses-cert: stamp-file GOLD E057-2CDA-31FC-B344
 /// @file
 /// A saved station and the small values it is made of.
 #pragma once
@@ -76,7 +76,7 @@ struct DabTarget {
 };
 
 /// A saved station. It never changes and is always tunable.
-// uses-cert: stamp GOLD B0D5-8E3D-DED4-6D85
+// uses-cert: stamp GOLD F068-3509-49C0-CB24
 class Station {
 public:
     /// An FM station, or OutOfRange or BadStep.
@@ -103,6 +103,9 @@ public:
 
     /// The preset key, if one is assigned.
     [[nodiscard]] std::optional<PresetSlot> presetSlot() const noexcept;
+
+    /// Whether both tune and play the same broadcast.
+    [[nodiscard]] bool sameTuneTarget(const Station& other) const noexcept;
 
 private:
     /// FM frequency in kHz, or DAB target.

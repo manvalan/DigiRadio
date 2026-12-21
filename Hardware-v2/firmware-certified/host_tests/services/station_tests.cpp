@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9DC5-DCDB-A9B0-B52B
+// uses-cert: stamp-file GOLD 06F7-B499-6797-1B2C
 /// @file
 /// Tests of the station value and of its small parts.
 #include <gtest/gtest.h>
@@ -100,4 +100,37 @@ TEST(StationDabTest, AcceptsOnlyIndicesOfTheTable)
     EXPECT_TRUE(Station::dab({kHighestDabIndex}, goodName()).has_value());
     EXPECT_EQ(Station::dab({kDabIndexAboveRange}, goodName()).error(),
               StationError::OutOfRange);
+}
+
+/// The same frequency is the same station, whatever its name and key.
+// uses-cert: stamp GOLD 3447-135D-CE45-44B9
+TEST(StationTargetTest, FmComparesTheFrequency)
+{
+    using namespace station_test;
+    const auto low = *Station::fm(kLowestFmKhz, goodName());
+    const auto lowWithKey = *Station::fm(
+        kLowestFmKhz, *StationName::create(kLongestName),
+        *PresetSlot::create(kLowestSlot));
+    EXPECT_TRUE(low.sameTuneTarget(lowWithKey));
+    EXPECT_FALSE(low.sameTuneTarget(
+        *Station::fm(kHighestFmKhz, goodName())));
+}
+
+/// DAB compares index, service and component; FM is never DAB.
+// uses-cert: stamp GOLD CF5E-8E1A-00DA-1913
+TEST(StationTargetTest, DabComparesIndexServiceAndComponent)
+{
+    using namespace station_test;
+    const DabTarget target{kDabIndex, kServiceId, kComponentId};
+    const auto dab = *Station::dab(target, goodName());
+    EXPECT_TRUE(dab.sameTuneTarget(*Station::dab(target, goodName())));
+    EXPECT_FALSE(dab.sameTuneTarget(*Station::dab(
+        {kDabIndex, kOtherServiceId, kComponentId}, goodName())));
+    EXPECT_FALSE(dab.sameTuneTarget(*Station::dab(
+        {kDabIndex, kServiceId, kOtherComponentId}, goodName())));
+    EXPECT_FALSE(dab.sameTuneTarget(
+        *Station::dab({kLowestDabIndex, kServiceId, kComponentId},
+                      goodName())));
+    EXPECT_FALSE(dab.sameTuneTarget(
+        *Station::fm(kLowestFmKhz, goodName())));
 }
