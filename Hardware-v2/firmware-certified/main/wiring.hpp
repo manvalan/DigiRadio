@@ -166,7 +166,7 @@ struct SupervisionParts {
 
 /// Decisions of the boot: the health source, the application, the stop
 /// condition of the confirm loop and the confirm task.
-// uses-cert: stamp GOLD DBDE-4182-D07D-8A71
+// uses-cert: stamp GOLD 4A76-D2EB-1085-D92D
 struct Supervision {
     /// Builds the decisions over the parts they are given.
     explicit Supervision(SupervisionParts parts);

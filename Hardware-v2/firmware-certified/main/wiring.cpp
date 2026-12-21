@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 18D6-E618-9E06-105E
+// uses-cert: stamp-file GOLD AEA0-40D8-3E26-41BC
 /// @file
 /// Construction of the boot path groups, in dependency order, and the start
 /// of the boot once every group exists.
@@ -59,7 +59,7 @@ Diagnostics::Diagnostics(StorageSeams& storage, Persistence& persistence,
 
 /// The health source is bound to the bridge of the web side, so that the
 /// health route answers from the same source the confirm policy reads.
-// uses-cert: stamp GOLD 2574-E664-BB07-28A5
+// uses-cert: stamp GOLD 012D-9BA6-823B-BD54
 Supervision::Supervision(SupervisionParts parts)
     : image(parts.storage.ota),
       health(boot_shell::LiveSources{parts.link.clock, parts.link.station,
@@ -78,8 +78,8 @@ Supervision::Supervision(SupervisionParts parts)
       run(),
       confirm(parts.link.tasks,
               boot_shell::ConfirmTaskParts{
-                  app, parts.diagnostics.checks, parts.link.monitor,
-                  parts.link.clock, parts.link.delay, run})
+                  app, parts.link.monitor, parts.link.clock,
+                  parts.link.delay, run})
 {
     parts.web.bridge.bind(health);
 }

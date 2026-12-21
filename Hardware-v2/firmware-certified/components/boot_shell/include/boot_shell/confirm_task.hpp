@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FCD6-C0F1-F7A4-FF23
+// uses-cert: stamp-file GOLD 0627-1722-77D5-1DF6
 /// @file
 /// The confirm task of the board: once per period it beats its heartbeat,
 /// asks the application to decide on the image.
@@ -19,13 +19,10 @@ namespace boot_shell {
 
 /// Collaborators of the confirm task, passed as one object. All of them must
 /// outlive the task.
-// uses-cert: stamp GOLD F8A0-BD5D-09E0-B4D2
+// uses-cert: stamp GOLD 7969-2361-B41D-4A6D
 struct ConfirmTaskParts {
     /// Application that decides on the running image.
     boot::Application& app;
-    /// Self-test runner. The task does not run the checks itself: the confirm
-    /// cycle rechecks them at each period, so the work is not done twice.
-    SelfTestRunner& checks;
     /// Heartbeat monitor where the task beats.
     boot::HeartbeatMonitor& monitor;
     /// Clock that gives the uptime at each period.

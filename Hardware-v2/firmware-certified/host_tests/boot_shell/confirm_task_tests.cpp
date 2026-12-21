@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E4FC-216D-416E-5B83
+// uses-cert: stamp-file GOLD 91D5-F799-0CBF-4E54
 /// @file
 /// Host tests of the confirm task: it starts one task, beats, checks and asks
 /// the application at each period, and never confirms before the window.
@@ -87,15 +87,15 @@ boot::HealthReport healthyReport()
 
 /// Fixture: a real self-test runner and application over fakes, so that the
 /// confirm task decides from the same checks the board would run.
-// uses-cert: stamp GOLD BD6B-69AD-319B-65AF
+// uses-cert: stamp GOLD E4AB-7B4F-7876-265B
 class ConfirmTaskFixture : public boot_shell_test::OtaFixture {
 protected:
     /// Parts of the task over the fixture, with the given stop condition.
-    // uses-cert: stamp GOLD E9D8-58F2-795A-5308
+    // uses-cert: stamp GOLD 7289-4132-ACD5-526A
     boot_shell::ConfirmTaskParts partsWith(const boot::IRunCondition& run)
     {
         return boot_shell::ConfirmTaskParts{
-            app_.application, runner_, runtime_.monitor, runtime_.clock,
+            app_.application, runtime_.monitor, runtime_.clock,
             runtime_.clock, run};
     }
 
@@ -317,7 +317,7 @@ TEST_F(ConfirmTaskFixture, AMissingSafeImageIsRejectedAtTheWindow)
 
 /// A Wi-Fi link that joins after the start turns its NotRun into Passed on a
 /// later period, so the mature image is confirmed at the window.
-// uses-cert: stamp GOLD 78CE-E04D-1DDB-A8F6
+// uses-cert: stamp GOLD 2B1E-82A5-F003-3BDB
 TEST_F(ConfirmTaskFixture, AWifiLinkThatJoinsLaterIsConfirmedAtTheWindow)
 {
     arrangeHealthyBoard();
@@ -326,8 +326,7 @@ TEST_F(ConfirmTaskFixture, AWifiLinkThatJoinsLaterIsConfirmedAtTheWindow)
                          boot::kMinimumStabilityWindowMs / 2};
     const auto run = untilPeriods(kPeriodsBeforeWindow + 1);
     boot_shell::ConfirmTaskParts parts{
-        app_.application, runner_, runtime_.monitor, runtime_.clock,
-        joining, run};
+        app_.application, runtime_.monitor, runtime_.clock, joining, run};
     boot_shell::ConfirmTask task(tasks_, parts);
     startTask(task);
     task.runPeriods();
