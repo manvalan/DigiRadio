@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E9D8-D4D8-B98D-E070
+// uses-cert: stamp-file GOLD 975A-336E-2611-5EA9
 /// @file
 /// Synthetic data of the image store host tests. No byte comes from a real
 /// Si4684 firmware image.
@@ -57,5 +57,17 @@ constexpr std::uint32_t kWrappingSize = 0xFFFFFFFF;
 
 /// A size of the first image that runs into the second one.
 constexpr std::uint32_t kOverlappingSize = 4097;
+
+/// Step of the synthetic pattern: byte k of image i is (7 k + i) mod 256.
+constexpr std::size_t kPatternStep = 7;
+
+/// Bytes of the fake flash: up to the end of the last image.
+constexpr std::size_t kFakeStoreBytes = 16384 + 10;
+
+/// A read window, and a position in the first image that leaves fewer bytes
+/// than the window before its end.
+constexpr std::size_t kWindow = 16;
+constexpr std::size_t kNearEnd = 90;
+constexpr std::size_t kLeftAtNearEnd = 10;
 
 }  // namespace radio_test
