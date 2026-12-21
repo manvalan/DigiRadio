@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7582-19AC-1787-28C4
+// uses-cert: stamp-file GOLD 4EED-E2FF-0688-3AE8
 /// @file
 /// Lengths of the byte identifiers.
 #pragma once
@@ -15,5 +15,8 @@ constexpr std::size_t kEui64Length = 8;
 
 /// Bytes of a MAC address (MAC-48).
 constexpr std::size_t kMacAddressLength = 6;
+
+/// Bytes of an IPv4 address (RFC 791).
+constexpr std::size_t kIpv4AddressLength = 4;
 
 }  // namespace core

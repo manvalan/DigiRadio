@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1849-E158-B298-8F06
+// uses-cert: stamp-file GOLD 2090-4EC2-3FC8-4A0F
 /// @file
 /// Identifiers shared by the components.
 #pragma once
@@ -74,6 +74,55 @@ struct I2cAddressTag {
     using Rep = std::uint8_t;
 };
 
+/// Family of the OTA application slots.
+// uses-cert: stamp GOLD 0BED-C09D-28B8-B86D
+struct SlotTag {
+    /// Width of a slot number.
+    using Rep = std::uint8_t;
+};
+
+/// Family of the TCP ports.
+// uses-cert: stamp GOLD 3B53-6E0F-5446-C36E
+struct TcpPortTag {
+    /// Width of a port number.
+    using Rep = std::uint16_t;
+};
+
+/// Family of the Wi-Fi channels.
+// uses-cert: stamp GOLD 2D9F-8D68-A47A-C110
+struct WifiChannelTag {
+    /// Width of a channel number.
+    using Rep = std::uint8_t;
+};
+
+/// Family of the UART controllers.
+// uses-cert: stamp GOLD 05AF-3D50-922A-88BC
+struct UartPortTag {
+    /// Width of a controller number.
+    using Rep = std::uint8_t;
+};
+
+/// Family of the task priorities.
+// uses-cert: stamp GOLD 2723-7C4E-1B5C-E903
+struct TaskPriorityTag {
+    /// Width of a priority.
+    using Rep = std::uint8_t;
+};
+
+/// Family of the CPU cores.
+// uses-cert: stamp GOLD 1F0D-0737-CD3B-F02D
+struct CpuCoreTag {
+    /// Width of a core number.
+    using Rep = std::uint8_t;
+};
+
+/// Family of the IPv4 addresses.
+// uses-cert: stamp GOLD D791-96A5-FF3B-CEEC
+struct Ipv4Tag {
+    /// Bytes of an address.
+    static constexpr std::size_t kLength = kIpv4AddressLength;
+};
+
 /// A SHA-256 digest.
 using Sha256Digest = FixedBytes<Sha256Tag>;
 
@@ -82,5 +131,12 @@ using Eui64 = FixedBytes<Eui64Tag>;
 
 /// A network interface address.
 using MacAddress = FixedBytes<MacAddressTag>;
+
+
+/// An IPv4 address, in network order.
+using Ipv4Address = FixedBytes<Ipv4Tag>;
+
+/// A UART controller; the platform checks that the chip has it.
+using UartPort = Id<UartPortTag>;
 
 }  // namespace core

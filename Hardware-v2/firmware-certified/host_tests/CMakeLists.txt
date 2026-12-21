@@ -40,6 +40,10 @@ add_executable(gpio_i2c_tests core/gpio_i2c_tests.cpp)
 target_link_libraries(gpio_i2c_tests PRIVATE core GTest::gtest_main)
 add_test(NAME gpio_i2c_tests COMMAND gpio_i2c_tests)
 
+add_executable(values_tests core/values_tests.cpp)
+target_link_libraries(values_tests PRIVATE core GTest::gtest_main)
+add_test(NAME values_tests COMMAND values_tests)
+
 add_executable(firmware_version_tests core/firmware_version_tests.cpp)
 target_link_libraries(firmware_version_tests PRIVATE core GTest::gtest_main)
 add_test(NAME firmware_version_tests COMMAND firmware_version_tests)
