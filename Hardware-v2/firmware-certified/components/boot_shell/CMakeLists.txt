@@ -14,6 +14,8 @@ idf_component_register(
         "src/idf_gpio_api.cpp"
         "src/idf_restart_api.cpp"
         "src/idf_wifi_api.cpp"
+        "src/network_stack.cpp"
+        "src/idf_netif_api.cpp"
         "src/idf_http_api.cpp"
         "src/idf_http_exchange.cpp"
         "src/nvs_read_only_session.cpp"

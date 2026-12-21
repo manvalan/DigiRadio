@@ -1,10 +1,11 @@
-// uses-cert: stamp-file GOLD A7EB-29F4-8F0D-E683
+// uses-cert: stamp-file GOLD E77B-5711-105B-DAB9
 /// @file
 /// The station list, kept in the key-value store.
 #pragma once
 
 #include <cstdint>
 #include <expected>
+#include <string_view>
 #include <vector>
 
 #include "svc/key_value_store.hpp"
@@ -16,13 +17,10 @@ namespace svc {
 /// Why the saved list could not be loaded.
 enum class StationLoadError : std::uint8_t { ReadFailed, Corrupt };
 
-/// Whether the list in memory is the saved one. Until a load succeeds the
+/// Station list in RAM, backed by the stored blob. Until a load succeeds the
 /// saved bytes are unknown, so no change may write over them.
-enum class StationListOrigin : std::uint8_t { NotLoaded, Loaded };
-
-/// Station list in RAM, backed by the stored blob.
-// uses-cert: stamp GOLD 2F95-9063-A866-3F33
-class StationStore final : public IStationStore {
+// uses-cert: stamp GOLD F232-3E22-2E51-1A1B
+class StationStore final : public IStationStore, public IStationReset {
 public:
     /// Starts empty and refuses changes until load() succeeds, so a list it
     /// could not read is never written over.
@@ -32,8 +30,8 @@ public:
     /// bytes are left as they are.
     [[nodiscard]] std::expected<void, StationLoadError> load();
 
-    /// True once a load() has succeeded.
-    [[nodiscard]] bool loaded() const override;
+    /// What the last load() found.
+    [[nodiscard]] StationListCondition condition() const override;
 
     /// The stations, first to last.
     [[nodiscard]] const std::vector<Station>& list() const override;
@@ -50,14 +48,25 @@ public:
     [[nodiscard]] std::expected<void, StationListError> reorder(
         std::size_t from, std::size_t to) override;
 
+    /// Replaces an Unreadable saved list with an empty one; in any other
+    /// condition it is NotUnreadable and writes nothing. When the write
+    /// fails the saved bytes and the condition stay. Only the listener asks
+    /// for it: the store never does it by itself.
+    [[nodiscard]] std::expected<void, StationListError> resetUnreadable(
+        ResetConfirmation confirmation) override;
+
 private:
+    /// Records the condition a failed read leaves, and reports it.
+    [[nodiscard]] std::expected<void, StationLoadError> failedRead(
+        StoreError error);
+
     /// Writes the changed list and only then makes it the current one.
     [[nodiscard]] std::expected<void, StationListError> commit(
         StationList next);
 
     IKeyValueStore& store_;
     StationList list_;
-    StationListOrigin origin_{StationListOrigin::NotLoaded};
+    StationListCondition condition_{StationListCondition::NotLoaded};
 };
 
 }  // namespace svc

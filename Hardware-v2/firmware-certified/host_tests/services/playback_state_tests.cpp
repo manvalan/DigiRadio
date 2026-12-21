@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2522-D00A-2D2E-03D8
+// uses-cert: stamp-file GOLD B893-7B78-6BDA-3AC3
 /// @file
 /// Tests of the playback state value.
 
@@ -7,19 +7,21 @@
 #include <optional>
 
 #include "playback_test_constants.hpp"
+#include "station_test_constants.hpp"
 #include "svc/playback_constants.hpp"
 #include "svc/playback_state.hpp"
 
 namespace {
 
-// uses-cert: stamp GOLD 04F2-DE34-434D-776C
+// uses-cert: stamp GOLD 1A25-0A26-F10D-453E
 TEST(PlaybackState, CreateKeepsTheFields)
 {
     const auto state = svc::PlaybackState::create(
-        svc_test::kStationIndex, svc_test::kQuietVolumeDb,
+        svc_test::kStationKhz, svc_test::kQuietVolumeDb,
         svc::AudioSource::Dab);
     ASSERT_TRUE(state.has_value());
-    EXPECT_EQ(state->lastStation(), svc_test::kStationIndex);
+    EXPECT_EQ(state->lastStation(),
+              svc::TuneTarget{svc_test::kStationKhz});
     EXPECT_EQ(state->volumeDb(), svc_test::kQuietVolumeDb);
     EXPECT_EQ(state->source(), svc::AudioSource::Dab);
 }
@@ -31,6 +33,20 @@ TEST(PlaybackState, VolumeOutsideTheRangeIsRefused)
          {svc::kVolumeMinDb - 1, svc::kVolumeMaxDb + 1}) {
         const auto state = svc::PlaybackState::create(
             std::nullopt, volume, svc::AudioSource::Fm);
+        ASSERT_FALSE(state.has_value());
+        EXPECT_EQ(state.error(), svc::PlaybackError::OutOfRange);
+    }
+}
+
+// uses-cert: stamp GOLD A6CD-AED4-B0E8-EF5E
+TEST(PlaybackState, ATargetNoStationCouldHaveIsRefused)
+{
+    for (const svc::TuneTarget& target :
+         {svc::TuneTarget{station_test::kFmOffRasterKhz},
+          svc::TuneTarget{
+              svc::DabTarget{station_test::kDabIndexAboveRange}}}) {
+        const auto state = svc::PlaybackState::create(
+            target, svc_test::kQuietVolumeDb, svc::AudioSource::Fm);
         ASSERT_FALSE(state.has_value());
         EXPECT_EQ(state.error(), svc::PlaybackError::OutOfRange);
     }

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B0A6-53F8-D665-6710
+// uses-cert: stamp-file GOLD 2B16-2516-335A-8F19
 /// @file
 /// Composition root of the boot path: the ESP-IDF seams, the boot classes and
 /// the order in which they are wired. Each group is built from the groups
@@ -23,10 +23,12 @@
 #include "ble_shell/nvs_password_store.hpp"
 #include "boot/application.hpp"
 #include "boot/ble_status.hpp"
+#include "boot/credential_presence.hpp"
 #include "boot/fallback_credential_source.hpp"
 #include "boot/boot_loop_guard.hpp"
 #include "boot/health_endpoint.hpp"
 #include "boot/heartbeat_monitor.hpp"
+#include "boot/network_stack_status.hpp"
 #include "boot/ota_activity_sink.hpp"
 #include "boot/ota_endpoint.hpp"
 #include "boot/periodic_compose.hpp"
@@ -47,6 +49,7 @@
 #include "boot_shell/idf_delay_api.hpp"
 #include "boot_shell/idf_gpio_api.hpp"
 #include "boot_shell/idf_http_api.hpp"
+#include "boot_shell/idf_netif_api.hpp"
 #include "boot_shell/idf_nvs_api.hpp"
 #include "boot_shell/idf_ota_api.hpp"
 #include "boot_shell/idf_ota_sink.hpp"
@@ -56,6 +59,7 @@
 #include "boot_shell/idf_slot_table.hpp"
 #include "boot_shell/idf_task_api.hpp"
 #include "boot_shell/idf_wifi_api.hpp"
+#include "boot_shell/network_stack.hpp"
 #include "boot_shell/nvs_blob_store.hpp"
 #include "boot_shell/nvs_namespaces.hpp"
 #include "boot_shell/nvs_reset_history.hpp"
@@ -83,7 +87,7 @@ struct StorageSeams {
 };
 
 /// ESP-IDF seams of the radio and of the pins: GPIO, Wi-Fi, HTTP server.
-// uses-cert: stamp GOLD A90E-6990-78D9-57BB
+// uses-cert: stamp GOLD 0904-9FF9-7BF3-A3D9
 struct RadioSeams {
     /// BOOT pin.
     boot_shell::IdfGpioApi gpio;
@@ -93,6 +97,8 @@ struct RadioSeams {
     boot_shell::IdfHttpApi http;
     /// Link, scan and move of the station.
     boot_shell::IdfRoamingApi roaming;
+    /// TCP/IP stack and event loop.
+    boot_shell::IdfNetifApi netif;
 };
 
 /// ESP-IDF seams of time and tasks: timer, delay, task creation.
@@ -131,13 +137,15 @@ struct Persistence {
 
 /// Link and loopback pieces: station, loopback probe, heartbeats, adapters
 /// of the clock and of the delay, and the task seam of the confirm loop.
-// uses-cert: stamp GOLD 4090-7473-C4BE-E8DB
+// uses-cert: stamp GOLD D016-A4B1-2DA3-9BFC
 struct Link {
     /// Builds the link over the radio and time seams.
     Link(RadioSeams& radio, TimeSeams& time);
 
     /// Wi-Fi station.
     boot_shell::WifiStation station;
+    /// Network stack, started before the station and the server.
+    boot_shell::NetworkStack network;
     /// Loopback probe of the health route.
     boot_shell::HealthProbe probe;
     /// Heartbeats of the supervised tasks.
@@ -221,7 +229,7 @@ struct MaintenanceGuard {
     ble_maint::PhysicalPresence presence;
 };
 
-// uses-cert: stamp GOLD 3C26-2557-44B1-D69D
+// uses-cert: stamp GOLD 76ED-46BE-DA26-26AF
 struct Maintenance {
     /// Builds the maintenance pieces over the storage and the persistence.
     Maintenance(StorageSeams& storage, Persistence& persistence);
@@ -236,6 +244,10 @@ struct Maintenance {
     ble_maint::BlePasswordEndpoint passwordEndpoint;
     /// Where the BLE is: written by its service, read by the health card.
     boot::BleStatusCell bleStatus;
+    /// Whether the start found Wi-Fi credentials: read by the health card.
+    boot::CredentialPresenceCell wifiPresence;
+    /// Whether the network stack started: read by the health card.
+    boot::NetworkStackStatusCell stackStatus;
 };
 
 /// HTTP side: the bridge the health route reads through, the three endpoints
@@ -291,7 +303,7 @@ struct SupervisionParts {
 
 /// Decisions of the boot: the health source, the application, the stop
 /// condition of the loops, the confirm task and the Wi-Fi sampling task.
-// uses-cert: stamp GOLD B259-419C-6C33-A17B
+// uses-cert: stamp GOLD 5B9E-062B-2E17-D5EC
 struct Supervision {
     /// Builds the decisions over the parts they are given.
     explicit Supervision(SupervisionParts parts);

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5FF9-8A4B-4A77-C433
+// uses-cert: stamp-file GOLD C4E0-0209-774B-8F2B
 /// @file
 /// Host tests of one tick of the DSP task: service step, one mailbox command
 /// and the published snapshot.
@@ -10,6 +10,7 @@
 
 #include "dsp/dsp_task_tick.hpp"
 #include "dsp_test_constants.hpp"
+#include "mailbox_test_constants.hpp"
 #include "safeload_log.hpp"
 #include "task_bench.hpp"
 
