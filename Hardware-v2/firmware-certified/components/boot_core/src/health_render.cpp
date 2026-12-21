@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B8FD-FC46-E57B-22CD
+// uses-cert: stamp-file GOLD 2354-F214-A792-8893
 /// @file
 /// Fields of the health card, in the order the endpoint sends them.
 
@@ -59,6 +59,14 @@ constexpr auto kBleNames = std::to_array<std::string_view>({
     kJsonBleRunning,
     kJsonBleLocked,
     kJsonBleStopped,
+});
+
+/// Names of the station list states, in the order of StoredListState.
+constexpr auto kStoredListNames = std::to_array<std::string_view>({
+    kJsonListUnknown,
+    kJsonListNotLoaded,
+    kJsonListLoaded,
+    kJsonListUnreadable,
 });
 
 /// Looks up a name in a table indexed by the value of an enum class.
@@ -216,7 +224,7 @@ void addCard(JsonObjectBuilder& json, const HealthReport& report,
 }
 
 /// Writes the members the app requires.
-// uses-cert: stamp GOLD 9CD7-558F-5CD0-3906
+// uses-cert: stamp GOLD FA43-9070-4DC7-1D89
 void addAppMembers(JsonObjectBuilder& json, const AppIdentity& identity)
 {
     json.addText(kJsonStatusField, kJsonStatusOk);
@@ -224,6 +232,8 @@ void addAppMembers(JsonObjectBuilder& json, const AppIdentity& identity)
     json.addText(kJsonSerialField, serialNumberText(identity.eui64));
     json.addText(kJsonEui64Field, eui64Text(identity.eui64));
     json.addLiteral(kJsonChipsField, chipsText(identity.chips));
+    json.addText(kJsonStationsField,
+                 nameOf(kStoredListNames, identity.stations));
 }
 
 }  // namespace
