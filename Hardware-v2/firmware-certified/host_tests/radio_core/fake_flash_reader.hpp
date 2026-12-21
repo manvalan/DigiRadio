@@ -1,0 +1,65 @@
+// uses-cert: stamp-file GOLD 6F84-7546-B605-8B7D
+/// @file
+/// Fake flash of the image store tests: the legacy header followed by three
+/// synthetic images, all in RAM.
+#pragma once
+
+#include <algorithm>
+#include <cstddef>
+#include <cstdint>
+#include <span>
+#include <vector>
+
+#include "image_test_constants.hpp"
+#include "radio/flash_reader.hpp"
+
+namespace radio_test {
+
+/// Flash region in RAM. A region cut short gives short reads, as a failing
+/// flash would.
+// uses-cert: stamp GOLD 4F87-3F85-4929-8300
+class FakeFlashReader : public radio::IFlashReader {
+public:
+    /// A store as the legacy firmware left it.
+    // uses-cert: stamp GOLD 47C0-F430-EA6B-2E08
+    FakeFlashReader() : bytes_(kFakeStoreBytes)
+    {
+        std::ranges::copy(kLegacyHeader, bytes_.begin());
+        for (std::size_t i = 0; i < kImageSizes.size(); ++i) {
+            writeImage(i);
+        }
+    }
+
+    // uses-cert: stamp GOLD 61A9-9C9B-4FA1-9B4D
+    [[nodiscard]] radio::RadioResult<std::size_t> read(
+        std::size_t offset, std::span<std::uint8_t> out) const override
+    {
+        const std::size_t from = std::min(offset, bytes_.size());
+        const std::size_t count = std::min(out.size(), bytes_.size() - from);
+        std::ranges::copy(std::span(bytes_).subspan(from, count),
+                          out.begin());
+        return count;
+    }
+
+    /// Changes one byte of the region.
+    // uses-cert: stamp GOLD 4069-5AA7-B32D-7F8C
+    void flip(std::size_t offset) { bytes_.at(offset) ^= 1; }
+
+    /// Drops every byte from an offset on.
+    // uses-cert: stamp GOLD A552-215E-2A5E-9E52
+    void cutAt(std::size_t offset) { bytes_.resize(offset); }
+
+private:
+    // uses-cert: stamp GOLD 8A73-A47A-36DF-425F
+    void writeImage(std::size_t image)
+    {
+        for (std::size_t k = 0; k < kImageSizes[image]; ++k) {
+            bytes_[kImageOffsets[image] + k] =
+                static_cast<std::uint8_t>(k * kPatternStep + image);
+        }
+    }
+
+    std::vector<std::uint8_t> bytes_;
+};
+
+}  // namespace radio_test
