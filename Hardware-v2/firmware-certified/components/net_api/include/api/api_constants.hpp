@@ -1,0 +1,97 @@
+// uses-cert: stamp-file GOLD 0A47-DDDF-263F-56B9
+/// @file
+/// Limits and tokens of the JSON exchanged with the app.
+#pragma once
+
+#include <cstddef>
+
+namespace api {
+
+/// Bytes of the largest request body that is read.
+constexpr std::size_t kMaxBodyBytes = 2048;
+
+/// Deepest nesting of objects and arrays, the outer object included.
+constexpr std::size_t kMaxDepth = 4;
+
+/// Most members of one object.
+constexpr std::size_t kMaxMembers = 32;
+
+/// Token that opens a JSON object.
+constexpr char kObjectOpen = '{';
+
+/// Token that closes a JSON object.
+constexpr char kObjectClose = '}';
+
+/// Token that opens a JSON array.
+constexpr char kArrayOpen = '[';
+
+/// Token that closes a JSON array.
+constexpr char kArrayClose = ']';
+
+/// Token between two members or elements.
+constexpr char kItemSeparator = ',';
+
+/// Token between a member name and its value.
+constexpr char kNameSeparator = ':';
+
+/// Quote that opens and closes a JSON string.
+constexpr char kQuote = '"';
+
+/// Character that starts an escape inside a string.
+constexpr char kEscape = '\\';
+
+/// Letter of the escape written with a code point.
+constexpr char kUnicodeEscape = 'u';
+
+/// JSON literal of a true flag.
+constexpr char kTrueLiteral[] = "true";
+
+/// JSON literal of a false flag.
+constexpr char kFalseLiteral[] = "false";
+
+/// JSON literal of an absent value.
+constexpr char kNullLiteral[] = "null";
+
+/// Characters JSON allows between tokens.
+constexpr char kSpaces[] = " \t\r\n";
+
+/// Decimal digits of a number.
+constexpr char kDigits[] = "0123456789";
+
+/// First character a string may hold without an escape.
+constexpr unsigned char kFirstPlainCharacter = 0x20;
+
+/// Hexadecimal digits of a code point.
+constexpr std::size_t kCodePointDigits = 4;
+
+/// Base of the digits of a code point.
+constexpr int kHexBase = 16;
+
+/// First code point of the surrogates, which are refused.
+constexpr unsigned kSurrogateFirst = 0xD800;
+
+/// Last code point of the surrogates.
+constexpr unsigned kSurrogateLast = 0xDFFF;
+
+/// First code point that needs two UTF-8 bytes.
+constexpr unsigned kUtf8TwoByteFirst = 0x80;
+
+/// First code point that needs three UTF-8 bytes.
+constexpr unsigned kUtf8ThreeByteFirst = 0x800;
+
+/// Marker of the first byte of a two-byte UTF-8 sequence.
+constexpr unsigned kUtf8TwoByteLead = 0xC0;
+
+/// Marker of the first byte of a three-byte UTF-8 sequence.
+constexpr unsigned kUtf8ThreeByteLead = 0xE0;
+
+/// Marker of a UTF-8 continuation byte.
+constexpr unsigned kUtf8Continuation = 0x80;
+
+/// Payload bits of a UTF-8 continuation byte.
+constexpr unsigned kUtf8PayloadBits = 6;
+
+/// Mask of the payload of a UTF-8 continuation byte.
+constexpr unsigned kUtf8PayloadMask = 0x3F;
+
+}  // namespace api
