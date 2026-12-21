@@ -22,13 +22,13 @@
   "level": "gold",
   "summary": {
     "module": {
-      "gold": 333
+      "gold": 337
     },
     "class": {
-      "gold": 349
+      "gold": 354
     },
     "function": {
-      "gold": 1330
+      "gold": 1342
     }
   },
   "failures": {},
@@ -8391,6 +8391,58 @@
     },
     {
       "kind": "module",
+      "name": "components/boot_core/include/boot/wifi_credential_sink.hpp",
+      "path": "components/boot_core/include/boot/wifi_credential_sink.hpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        22
+      ],
+      "sha256": "b5a9bc07ce364bed6299dde3152c39af373287d69846256c51db7e9cc7d8e369",
+      "metrics": {
+        "length_lines": 22,
+        "max_line_width": 73,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "9EF7-399F-BBE4-9955",
+      "children": [
+        {
+          "kind": "class",
+          "name": "boot::IWifiCredentialSink",
+          "path": "components/boot_core/include/boot/wifi_credential_sink.hpp",
+          "language": "cpp",
+          "lines": [
+            12,
+            20
+          ],
+          "sha256": "63c97fef1db891f3405b565abd26eda9023e0bf8a781c050c51b43a19da3cb45",
+          "metrics": {
+            "field_count": 0,
+            "method_count": 2,
+            "length_lines": 9,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "F90F-C901-4816-666A",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "components/boot_core/include/boot/wifi_credential_source.hpp",
       "path": "components/boot_core/include/boot/wifi_credential_source.hpp",
       "language": "cpp",
@@ -8500,12 +8552,12 @@
       "language": "cpp",
       "lines": [
         2,
-        23
+        29
       ],
-      "sha256": "4d8a86fe3765aa5aa146971e9974532afe20ede6f0dc8f3f44a9e6144a502e92",
+      "sha256": "e959be37b76d4c3ee0fe5cb9ca6040dda795f93dfe000331520e741ad84dfea5",
       "metrics": {
-        "length_lines": 22,
-        "max_line_width": 75,
+        "length_lines": 28,
+        "max_line_width": 79,
         "todo_count": 0,
         "magic_numbers": 0,
         "mutable_globals": 0,
@@ -8515,7 +8567,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "89A0-B49B-6481-198C",
+      "stamp": "FEFC-9156-01F6-F4EB",
       "children": []
     },
     {
@@ -16965,6 +17017,58 @@
     },
     {
       "kind": "module",
+      "name": "components/boot_shell/include/boot_shell/nvs_wifi_prod_store.hpp",
+      "path": "components/boot_shell/include/boot_shell/nvs_wifi_prod_store.hpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        39
+      ],
+      "sha256": "989f43be7969c7003eca824dc2996da75e8213f730907d3fee9f0d4e5606d35f",
+      "metrics": {
+        "length_lines": 39,
+        "max_line_width": 78,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "926A-CC5B-FA88-4EA8",
+      "children": [
+        {
+          "kind": "class",
+          "name": "boot_shell::NvsWifiProdStore",
+          "path": "components/boot_shell/include/boot_shell/nvs_wifi_prod_store.hpp",
+          "language": "cpp",
+          "lines": [
+            19,
+            37
+          ],
+          "sha256": "c334bd47c410f1f62fa53233cf8cdd882c27618b82e866b1383e45a590f362ae",
+          "metrics": {
+            "field_count": 1,
+            "method_count": 3,
+            "length_lines": 19,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 6
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "72FC-F00A-5647-FB1C",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "components/boot_shell/include/boot_shell/ota_subtypes.hpp",
       "path": "components/boot_shell/include/boot_shell/ota_subtypes.hpp",
       "language": "cpp",
@@ -23447,6 +23551,220 @@
               "level": "gold",
               "certified": true,
               "stamp": "AA14-BB9D-AC31-C2E3",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/boot_shell/src/nvs_wifi_prod_store.cpp",
+      "path": "components/boot_shell/src/nvs_wifi_prod_store.cpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        63
+      ],
+      "sha256": "90c8b6d2d9b17f86fa399a87d731f4125f3fddfcdd3e30d00237f46ad9186d10",
+      "metrics": {
+        "length_lines": 63,
+        "max_line_width": 73,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "A845-9964-7A3F-A7DD",
+      "children": [
+        {
+          "kind": "class",
+          "name": "boot_shell::RecordBuffer",
+          "path": "components/boot_shell/src/nvs_wifi_prod_store.cpp",
+          "language": "cpp",
+          "lines": [
+            20,
+            27
+          ],
+          "sha256": "3f67405bb7c71ea1bcf0698b3168aaac56fe1222d773dddf3544acc2c4bf08ea",
+          "metrics": {
+            "field_count": 1,
+            "method_count": 1,
+            "length_lines": 8,
+            "has_docstring": true,
+            "is_public": false,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 1
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "4602-28B8-10FF-2224",
+          "children": [
+            {
+              "kind": "function",
+              "name": "boot_shell::RecordBuffer::~RecordBuffer",
+              "path": "components/boot_shell/src/nvs_wifi_prod_store.cpp",
+              "language": "cpp",
+              "lines": [
+                23,
+                23
+              ],
+              "sha256": "191cf75a81e5e276ae643f7f8ec97aebb5ee048659625c429d8fea56227f40b6",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 1,
+                "max_line_width": 38,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "4F20-FB4E-4654-9A44",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "boot_shell::NvsWifiProdStore",
+          "path": "components/boot_shell/src/nvs_wifi_prod_store.cpp",
+          "language": "cpp",
+          "lines": [
+            31,
+            61
+          ],
+          "sha256": "64a7ddacaac08839a48443244805b32be87b9db763e58fb0e032fb44594f9fef",
+          "metrics": {
+            "length_lines": 31
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "D440-1110-D611-B642",
+          "children": [
+            {
+              "kind": "function",
+              "name": "boot_shell::NvsWifiProdStore::NvsWifiProdStore",
+              "path": "components/boot_shell/src/nvs_wifi_prod_store.cpp",
+              "language": "cpp",
+              "lines": [
+                31,
+                34
+              ],
+              "sha256": "12523ff2b64a3532a3844fb56a4e42bff86b551585683598b0ce4bec458aaf76",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 4,
+                "max_line_width": 64,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "81ED-63C7-CD36-D5CD",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "boot_shell::NvsWifiProdStore::read",
+              "path": "components/boot_shell/src/nvs_wifi_prod_store.cpp",
+              "language": "cpp",
+              "lines": [
+                37,
+                49
+              ],
+              "sha256": "01c4b1e2f2b8821253472566723471dd2d9efb859b76bfdf9ab8dc79b110c6e0",
+              "metrics": {
+                "cyclomatic_complexity": 3,
+                "parameter_count": 0,
+                "length_lines": 13,
+                "max_line_width": 68,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 3,
+                "boolean_parameters": 0,
+                "activated_objects": 3,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "E655-CECE-B963-64AD",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "boot_shell::NvsWifiProdStore::save",
+              "path": "components/boot_shell/src/nvs_wifi_prod_store.cpp",
+              "language": "cpp",
+              "lines": [
+                51,
+                61
+              ],
+              "sha256": "fdb998f8912861c42f19c4568a523ceb52f10bb98b8139f559a581647dc719ed",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 1,
+                "length_lines": 11,
+                "max_line_width": 66,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 2,
+                "boolean_parameters": 0,
+                "activated_objects": 4,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "947F-EE58-5FC7-DAC0",
               "children": []
             }
           ]
@@ -58922,6 +59240,338 @@
     },
     {
       "kind": "module",
+      "name": "host_tests/boot_shell/nvs_wifi_prod_store_tests.cpp",
+      "path": "host_tests/boot_shell/nvs_wifi_prod_store_tests.cpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        121
+      ],
+      "sha256": "a6aea70f27cb68c438f7bc06f1360a025ce2b2fb1b9cf37b6984fdc2afa8fe80",
+      "metrics": {
+        "length_lines": 121,
+        "max_line_width": 76,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "F660-C860-79C3-0C24",
+      "children": [
+        {
+          "kind": "function",
+          "name": "recordKey",
+          "path": "host_tests/boot_shell/nvs_wifi_prod_store_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            28,
+            32
+          ],
+          "sha256": "6c7ded8dfaee5ea7735ee45cde6c169f7cef967a50c394d8c8a650283e070ea2",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 0,
+            "length_lines": 5,
+            "max_line_width": 62,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "C858-705C-C0A9-DB4A",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "credentialsOf",
+          "path": "host_tests/boot_shell/nvs_wifi_prod_store_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            35,
+            38
+          ],
+          "sha256": "6e3ead352dbc4e725a149605dd33c00f26eb96548625d633c1cacf89ac851493",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 1,
+            "length_lines": 4,
+            "max_line_width": 68,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "4E32-8359-2267-A3CB",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "WifiProdFixture",
+          "path": "host_tests/boot_shell/nvs_wifi_prod_store_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            43,
+            48
+          ],
+          "sha256": "a8023beb51ab05c5a34de7086b2634abee5e35fcbec20632f8a1514aba8b8701",
+          "metrics": {
+            "field_count": 3,
+            "method_count": 0,
+            "length_lines": 6,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "5D6F-C87B-745C-61CC",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST_F(WifiProdFixture,NothingStoredReadsAsMissing)",
+          "path": "host_tests/boot_shell/nvs_wifi_prod_store_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            52,
+            58
+          ],
+          "sha256": "426df4acbc05a96c60866d55135b9e193d65f9a40fdd7575cc5a128902cfe939",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 7,
+            "max_line_width": 58,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "2D1F-A1C3-6967-8DEF",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST_F(WifiProdFixture,SavedCredentialsReadBack)",
+          "path": "host_tests/boot_shell/nvs_wifi_prod_store_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            61,
+            71
+          ],
+          "sha256": "89c781c9040a232f49ba2d7e18adb59f4f4e2936527fbbb14278b073c71a85bb",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 11,
+            "max_line_width": 62,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "01B0-D474-A515-185B",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST_F(WifiProdFixture,TheSafeNamespaceIsNeverOpened)",
+          "path": "host_tests/boot_shell/nvs_wifi_prod_store_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            74,
+            82
+          ],
+          "sha256": "bb0157196ad810b2dfbfee7cb2e76c1d0f23d3d25d996fc0be36caea8e11c04e",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 2,
+            "length_lines": 9,
+            "max_line_width": 65,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "0E38-3F6C-F14C-CD7F",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST_F(WifiProdFixture,CorruptRecordIsAnErrorAndNeverTouched)",
+          "path": "host_tests/boot_shell/nvs_wifi_prod_store_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            85,
+            97
+          ],
+          "sha256": "d3bae93deaee4b8dd65b8bea3aaafb6f375b86ee02629241c8b8ccd9c18bcfc4",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 13,
+            "max_line_width": 63,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "6F14-CAC5-E98E-8EAC",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST_F(WifiProdFixture,FailedSaveKeepsTheOldCredentials)",
+          "path": "host_tests/boot_shell/nvs_wifi_prod_store_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            100,
+            110
+          ],
+          "sha256": "a77ba1ce992f73cac9cb442fc8fee38d092414141837d4bde6041be51426b106",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 11,
+            "max_line_width": 64,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "D954-2BE3-3AE3-5F76",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST_F(WifiProdFixture,ReadFaultIsUnavailable)",
+          "path": "host_tests/boot_shell/nvs_wifi_prod_store_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            113,
+            121
+          ],
+          "sha256": "d6ca67bf5cd00b05e4efccafdd5cac214fca214f9cd7afa5b5925d35c60ea33e",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 9,
+            "max_line_width": 63,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "E0E6-FB60-E88D-2BCF",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "host_tests/boot_shell/ota_subtypes_tests.cpp",
       "path": "host_tests/boot_shell/ota_subtypes_tests.cpp",
       "language": "cpp",
@@ -63963,5 +64613,5 @@
       ]
     }
   ],
-  "certificate_id": "7D03-15B3-6202-D301"
+  "certificate_id": "A2C6-0B7E-C709-6E3D"
 }

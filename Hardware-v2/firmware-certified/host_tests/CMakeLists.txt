@@ -154,6 +154,7 @@ add_library(boot_shell_logic
   ../components/boot_shell/src/nvs_read_only_session.cpp
   ../components/boot_shell/src/safe_wifi_credentials.cpp
   ../components/boot_shell/src/nvs_blob_store.cpp
+  ../components/boot_shell/src/nvs_wifi_prod_store.cpp
   ../components/boot_shell/src/wifi_station.cpp
   ../components/boot_shell/src/endpoint_route.cpp
   ../components/boot_shell/src/upload_route.cpp
@@ -211,6 +212,12 @@ add_test(NAME idf_ota_sink_tests COMMAND idf_ota_sink_tests)
 add_executable(idf_boot_control_tests boot_shell/idf_boot_control_tests.cpp)
 target_link_libraries(idf_boot_control_tests PRIVATE boot_shell_fakes GTest::gtest_main)
 add_test(NAME idf_boot_control_tests COMMAND idf_boot_control_tests)
+
+add_executable(nvs_wifi_prod_store_tests
+  boot_shell/nvs_wifi_prod_store_tests.cpp)
+target_link_libraries(nvs_wifi_prod_store_tests PRIVATE boot_shell_fakes
+  GTest::gtest_main)
+add_test(NAME nvs_wifi_prod_store_tests COMMAND nvs_wifi_prod_store_tests)
 
 add_executable(nvs_reset_history_tests boot_shell/nvs_reset_history_tests.cpp)
 target_link_libraries(nvs_reset_history_tests PRIVATE boot_shell_fakes GTest::gtest_main)
