@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3D6C-D400-D870-0B10
+// uses-cert: stamp-file GOLD BDE6-F807-8C07-A5EE
 /// @file
 /// Bytes of the DAB commands.
 
@@ -16,6 +16,14 @@ SiCommand dabTuneFreq(DabChannel channel) noexcept
     command.append(0);
     appendLe16(command, kDabAntCapAuto);
     return command;
+}
+
+// uses-cert: stamp GOLD FDED-AF1A-1DD6-D09A
+SiCommand dabDigradStatus(StcAck ack) noexcept
+{
+    const std::uint8_t arg1 =
+        ack == StcAck::Acknowledge ? kDabStcAckArg : kNoArgument;
+    return withArg1(kOpDabDigradStatus, arg1);
 }
 
 }  // namespace radio

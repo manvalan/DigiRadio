@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 17BC-A921-E458-454D
+// uses-cert: stamp-file GOLD 2064-CF54-038F-2A2A
 /// @file
 /// Bytes of the DAB commands of the Si4684, as the legacy driver sends them.
 #pragma once
@@ -10,5 +10,11 @@ namespace radio {
 
 /// DAB_TUNE_FREQ: tunes a channel of the installed frequency list.
 [[nodiscard]] SiCommand dabTuneFreq(DabChannel channel) noexcept;
+
+/// Whether a status read also clears the tune-complete interrupt.
+enum class StcAck : std::uint8_t { Keep, Acknowledge };
+
+/// DAB_DIGRAD_STATUS: asks for the signal quality of the tuned channel.
+[[nodiscard]] SiCommand dabDigradStatus(StcAck ack) noexcept;
 
 }  // namespace radio

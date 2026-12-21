@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 226E-1AF9-B6F5-7B2E
+// uses-cert: stamp-file GOLD D16A-3D5D-12EB-0D2E
 /// @file
 /// Host tests of the bytes of the DAB commands.
 
@@ -13,13 +13,24 @@ namespace {
 
 using radio::DabChannel;
 
-// uses-cert: stamp GOLD 31C2-0415-51F5-B829
+// uses-cert: stamp GOLD 04A1-9042-202D-8A2B
 TEST(DabCommand, tunesAChannelByItsIndex)
 {
     const auto channel = DabChannel::fromIndex(radio_test::kLastIndex);
     ASSERT_TRUE(channel.has_value());
     EXPECT_TRUE(std::ranges::equal(radio::dabTuneFreq(*channel).bytes(),
                                    radio_test::kTuneLastBytes));
+}
+
+// uses-cert: stamp GOLD 4342-2C34-7052-8DDF
+TEST(DabCommand, asksTheDigradStatus)
+{
+    EXPECT_TRUE(std::ranges::equal(
+        radio::dabDigradStatus(radio::StcAck::Acknowledge).bytes(),
+        radio_test::kDigradAckBytes));
+    EXPECT_TRUE(std::ranges::equal(
+        radio::dabDigradStatus(radio::StcAck::Keep).bytes(),
+        radio_test::kDigradKeepBytes));
 }
 
 }  // namespace
