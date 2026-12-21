@@ -1,11 +1,9 @@
-// uses-cert: stamp-file GOLD C0FA-6D4E-28E6-BEBF
+// uses-cert: stamp-file GOLD 903D-0B3B-47AD-292E
 /// @file
 /// ESP-IDF implementation of the I2S channel seam. Compiled for the target
 /// only.
 #pragma once
 
-#include <cstddef>
-#include <cstdint>
 #include <span>
 
 #include "audio_shell/esp_i2s_channel_api.hpp"
@@ -16,7 +14,7 @@ namespace aio_shell {
 
 /// Forwards the calls to the ESP-IDF standard mode driver of I2S port 0 and
 /// keeps the two handles it creates.
-// uses-cert: stamp GOLD 1B12-5E33-02F2-EDCD
+// uses-cert: stamp GOLD 9FE5-A929-556E-0B4C
 class IdfI2sChannelApi final : public IEspI2sChannelApi {
 public:
     /// Creates both channels at once, as slaves of the bus.
@@ -36,12 +34,13 @@ public:
     void deleteChannel(I2sDirection direction) override;
 
     /// Receives, waiting at most the timeout. Returns the bytes received.
-    [[nodiscard]] EspResult<std::size_t> read(
-        std::span<std::int32_t> buffer, core::Delay<core::ms> timeout) override;
+    [[nodiscard]] EspResult<core::Size<core::bytes>> read(
+        std::span<aio::PcmFrame> buffer,
+        core::Delay<core::ms> timeout) override;
 
     /// Sends, waiting at most the timeout. Returns the bytes sent.
-    [[nodiscard]] EspResult<std::size_t> write(
-        std::span<const std::int32_t> samples,
+    [[nodiscard]] EspResult<core::Size<core::bytes>> write(
+        std::span<const aio::PcmFrame> frames,
         core::Delay<core::ms> timeout) override;
 
 private:

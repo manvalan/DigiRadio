@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3118-F3E4-5862-F3D2
+// uses-cert: stamp-file GOLD 46B3-18CF-D3A7-4C4C
 /// @file
 /// Host tests of the I2S link configuration.
 
@@ -6,6 +6,7 @@
 
 #include "aio/audio_constants.hpp"
 #include "aio/i2s_link_config.hpp"
+#include "aio/pcm_frame.hpp"
 #include "audio_io_test_constants.hpp"
 #include "platform/board_constants.hpp"
 
@@ -28,12 +29,12 @@ I2sGpioNumbers boardPins()
 
 }  // namespace
 
-// uses-cert: stamp GOLD 4E92-8D8F-3CDB-A6D3
+// uses-cert: stamp GOLD 5168-4428-17EB-1954
 TEST(AudioConstants, DescribeThePhilipsFrame)
 {
     EXPECT_EQ(aio::kI2sSampleRate, aio_test::kExpectedRate);
     EXPECT_EQ(aio::kI2sSlotWidth, aio::SlotWidth::Bits32);
-    EXPECT_EQ(aio::kI2sSlotCount, 2);
+    EXPECT_EQ(sizeof(aio::PcmFrame), 2 * sizeof(aio::PcmSample));
     EXPECT_EQ(aio::kI2sIoTimeout, aio_test::kExpectedTimeout);
 }
 

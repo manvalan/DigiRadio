@@ -1,10 +1,8 @@
-// uses-cert: stamp-file GOLD 0F03-1C19-A96B-5594
+// uses-cert: stamp-file GOLD BFD5-5C68-7BAC-2BD0
 /// @file
 /// Test double of the I2S channel seam.
 #pragma once
 
-#include <cstddef>
-#include <cstdint>
 #include <map>
 #include <optional>
 #include <span>
@@ -17,7 +15,7 @@
 namespace aio_shell_test {
 
 /// Logs the calls and fails the steps that a test names.
-// uses-cert: stamp GOLD F5C0-2C49-4129-3D9C
+// uses-cert: stamp GOLD D4A4-37A2-BEAA-1B05
 class FakeEspI2sChannelApi final : public aio_shell::IEspI2sChannelApi {
 public:
     /// Names of the calls, oldest first.
@@ -29,7 +27,7 @@ public:
     /// Timeout of the last transfer.
     core::Delay<core::ms> lastTimeout{0};
     /// Bytes that a transfer reports as moved.
-    std::size_t movedBytes = 0;
+    core::Size<core::bytes> movedBytes{0};
 
     /// Records the creation of the pair.
     // uses-cert: stamp GOLD 979A-F7F7-4C21-CA32
@@ -71,18 +69,18 @@ public:
     }
 
     /// Records the timeout and answers as scripted.
-    // uses-cert: stamp GOLD B59A-C326-6D3F-5B21
-    [[nodiscard]] aio_shell::EspResult<std::size_t> read(
-        std::span<std::int32_t>, core::Delay<core::ms> timeout) override
+    // uses-cert: stamp GOLD CFA6-1373-FBEE-2DAE
+    [[nodiscard]] aio_shell::EspResult<core::Size<core::bytes>> read(
+        std::span<aio::PcmFrame>, core::Delay<core::ms> timeout) override
     {
         noteTimeout(timeout);
         return transfer("read");
     }
 
     /// Records the timeout and answers as scripted.
-    // uses-cert: stamp GOLD DBD5-74C1-2E56-E284
-    [[nodiscard]] aio_shell::EspResult<std::size_t> write(
-        std::span<const std::int32_t>, core::Delay<core::ms> timeout) override
+    // uses-cert: stamp GOLD 696A-6725-1638-4E6F
+    [[nodiscard]] aio_shell::EspResult<core::Size<core::bytes>> write(
+        std::span<const aio::PcmFrame>, core::Delay<core::ms> timeout) override
     {
         noteTimeout(timeout);
         return transfer("write");
@@ -116,8 +114,8 @@ private:
     void noteTimeout(core::Delay<core::ms> timeout) { lastTimeout = timeout; }
 
     /// Logs one transfer and answers as scripted.
-    // uses-cert: stamp GOLD F0F6-7281-EC6E-7DAF
-    [[nodiscard]] aio_shell::EspResult<std::size_t> transfer(
+    // uses-cert: stamp GOLD 133B-F75A-A445-44D8
+    [[nodiscard]] aio_shell::EspResult<core::Size<core::bytes>> transfer(
         const std::string& name)
     {
         const auto outcome = step(name);

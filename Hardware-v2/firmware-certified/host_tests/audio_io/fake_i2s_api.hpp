@@ -1,10 +1,8 @@
-// uses-cert: stamp-file GOLD 4D42-61A7-D467-BD88
+// uses-cert: stamp-file GOLD 74CB-25A0-ABEF-DD57
 /// @file
 /// Test doubles of the I2S driver and of the start conditions.
 #pragma once
 
-#include <cstddef>
-#include <cstdint>
 #include <functional>
 #include <optional>
 #include <span>
@@ -13,12 +11,13 @@
 
 #include "aio/i2s_api.hpp"
 #include "aio/i2s_preconditions.hpp"
+#include "aio/pcm_frame.hpp"
 #include "core/quantity.hpp"
 
 namespace aio_test {
 
 /// I2S driver fake: it logs the calls and returns what the test scripted.
-// uses-cert: stamp GOLD 61F1-DB35-24A6-3615
+// uses-cert: stamp GOLD 5998-6A61-4B2F-5535
 class FakeI2sApi final : public aio::II2sApi {
 public:
     /// Names of the calls, oldest first.
@@ -31,8 +30,8 @@ public:
     std::function<void()> onClose;
     /// Timeout of the last transfer.
     core::Delay<core::ms> lastTimeout{0};
-    /// Samples that a transfer reports as moved.
-    std::size_t transferred = 0;
+    /// Frames that a transfer reports as moved.
+    aio::FrameCount transferred{0};
 
     /// Records the configuration, or fails as scripted.
     // uses-cert: stamp GOLD BF6A-E3B1-1D38-1A61
@@ -58,18 +57,18 @@ public:
     }
 
     /// Records the timeout and answers as scripted.
-    // uses-cert: stamp GOLD 67AD-2D9C-7EBC-0E1C
-    [[nodiscard]] aio::I2sResult<std::size_t> write(
-        std::span<const std::int32_t>, core::Delay<core::ms> timeout) override
+    // uses-cert: stamp GOLD ADCF-90C4-39E5-7C5B
+    [[nodiscard]] aio::I2sResult<aio::FrameCount> write(
+        std::span<const aio::PcmFrame>, core::Delay<core::ms> timeout) override
     {
         record("write", timeout);
         return answer();
     }
 
     /// Records the timeout and answers as scripted.
-    // uses-cert: stamp GOLD 2139-ACEF-3F7E-CD8C
-    [[nodiscard]] aio::I2sResult<std::size_t> read(
-        std::span<std::int32_t>, core::Delay<core::ms> timeout) override
+    // uses-cert: stamp GOLD 34E8-F0FE-432F-F1A6
+    [[nodiscard]] aio::I2sResult<aio::FrameCount> read(
+        std::span<aio::PcmFrame>, core::Delay<core::ms> timeout) override
     {
         record("read", timeout);
         return answer();
@@ -85,8 +84,8 @@ private:
     }
 
     /// Outcome of a transfer as scripted.
-    // uses-cert: stamp GOLD 4AD9-11AA-E873-69C0
-    [[nodiscard]] aio::I2sResult<std::size_t> answer() const
+    // uses-cert: stamp GOLD 77D3-C018-4CBA-3758
+    [[nodiscard]] aio::I2sResult<aio::FrameCount> answer() const
     {
         if (failure) {
             return std::unexpected(*failure);

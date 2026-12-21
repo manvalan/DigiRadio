@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E7E8-D7C7-CCDF-A1B8
+// uses-cert: stamp-file GOLD 068C-1500-C90E-52D1
 /// @file
 /// ESP-IDF forwarders of the I2S channel seam. The link is a slave of the
 /// codec: Philips format, 32 bit stereo slots, no MCLK line.
@@ -12,29 +12,30 @@
 namespace aio_shell {
 namespace {
 
-static_assert(kEspOk == ESP_OK);
-static_assert(kEspErrTimeout == ESP_ERR_TIMEOUT);
+static_assert(static_cast<esp_err_t>(EspCode::Ok) == ESP_OK);
+static_assert(static_cast<esp_err_t>(EspCode::Timeout) == ESP_ERR_TIMEOUT);
 // The slot width below is the one that the link constants name.
 static_assert(aio::kI2sSlotWidth == aio::SlotWidth::Bits32);
 
 /// Success, or the code that the driver returned.
-// uses-cert: stamp GOLD 439E-6E01-3486-4B82
+// uses-cert: stamp GOLD 1E60-8996-97BA-2A95
 EspResult<void> statusOf(esp_err_t code) noexcept
 {
     if (code != ESP_OK) {
-        return std::unexpected(code);
+        return std::unexpected(static_cast<EspCode>(code));
     }
     return {};
 }
 
 /// Bytes that a transfer moved, or the code that the driver returned.
-// uses-cert: stamp GOLD A91A-5489-7A8A-D676
-EspResult<std::size_t> movedOf(esp_err_t code, std::size_t bytes) noexcept
+// uses-cert: stamp GOLD 697D-A35C-A82E-610D
+EspResult<core::Size<core::bytes>> movedOf(
+    esp_err_t code, std::size_t bytes) noexcept
 {
     if (code != ESP_OK) {
-        return std::unexpected(code);
+        return std::unexpected(static_cast<EspCode>(code));
     }
-    return bytes;
+    return core::Size<core::bytes>{static_cast<core::bytes::Rep>(bytes)};
 }
 
 /// The number of the line as the driver names it.
@@ -87,7 +88,7 @@ i2s_std_config_t stdConfigOf(const aio::I2sLinkConfig& config) noexcept
 
 }  // namespace
 
-// uses-cert: stamp GOLD F29A-A7DD-849A-AC82
+// uses-cert: stamp GOLD 4D53-AB72-80FA-7184
 EspResult<void> IdfI2sChannelApi::newSlaveChannel()
 {
     i2s_chan_config_t channel =
@@ -97,7 +98,7 @@ EspResult<void> IdfI2sChannelApi::newSlaveChannel()
     return statusOf(i2s_new_channel(&channel, &transmit_, &receive_));
 }
 
-// uses-cert: stamp GOLD 8FFF-5942-16D7-E6C5
+// uses-cert: stamp GOLD EAAA-1DE2-871F-DE07
 EspResult<void> IdfI2sChannelApi::initStd(
     I2sDirection direction, const aio::I2sLinkConfig& config)
 {
@@ -106,20 +107,20 @@ EspResult<void> IdfI2sChannelApi::initStd(
         i2s_channel_init_std_mode(handleOf(direction), &standard));
 }
 
-// uses-cert: stamp GOLD 82F5-EE3C-EA00-487A
+// uses-cert: stamp GOLD F794-EE83-613F-EF9F
 EspResult<void> IdfI2sChannelApi::enable(I2sDirection direction)
 {
     return statusOf(i2s_channel_enable(handleOf(direction)));
 }
 
-// uses-cert: stamp GOLD C745-1E0E-8C7B-1181
+// uses-cert: stamp GOLD 7DBD-0C9D-E3DA-CB8E
 void IdfI2sChannelApi::disable(I2sDirection direction)
 {
     // A teardown step: there is nothing to do when the driver refuses.
     static_cast<void>(i2s_channel_disable(handleOf(direction)));
 }
 
-// uses-cert: stamp GOLD 47DD-9D6E-203F-AFAF
+// uses-cert: stamp GOLD AFB7-E33F-BEDE-8303
 void IdfI2sChannelApi::deleteChannel(I2sDirection direction)
 {
     i2s_chan_handle_t& handle = handleOf(direction);
@@ -127,9 +128,9 @@ void IdfI2sChannelApi::deleteChannel(I2sDirection direction)
     handle = nullptr;
 }
 
-// uses-cert: stamp GOLD 3176-055D-981A-D7E4
-EspResult<std::size_t> IdfI2sChannelApi::read(
-    std::span<std::int32_t> buffer, core::Delay<core::ms> timeout)
+// uses-cert: stamp GOLD 2828-0807-4AEA-CDAB
+EspResult<core::Size<core::bytes>> IdfI2sChannelApi::read(
+    std::span<aio::PcmFrame> buffer, core::Delay<core::ms> timeout)
 {
     std::size_t received = 0;
     const esp_err_t code = i2s_channel_read(
@@ -138,18 +139,18 @@ EspResult<std::size_t> IdfI2sChannelApi::read(
     return movedOf(code, received);
 }
 
-// uses-cert: stamp GOLD 6FBB-BBEA-C362-4CA4
-EspResult<std::size_t> IdfI2sChannelApi::write(
-    std::span<const std::int32_t> samples, core::Delay<core::ms> timeout)
+// uses-cert: stamp GOLD E83C-DE3D-9558-E717
+EspResult<core::Size<core::bytes>> IdfI2sChannelApi::write(
+    std::span<const aio::PcmFrame> frames, core::Delay<core::ms> timeout)
 {
     std::size_t sent = 0;
     const esp_err_t code = i2s_channel_write(
-        transmit_, samples.data(), samples.size_bytes(), &sent,
+        transmit_, frames.data(), frames.size_bytes(), &sent,
         idfTimeoutOf(timeout));
     return movedOf(code, sent);
 }
 
-// uses-cert: stamp GOLD D1FC-4CAE-94EB-5CA4
+// uses-cert: stamp GOLD 2C05-B389-1C0D-D8AF
 i2s_chan_handle_t& IdfI2sChannelApi::handleOf(I2sDirection direction)
 {
     return direction == I2sDirection::Transmit ? transmit_ : receive_;
