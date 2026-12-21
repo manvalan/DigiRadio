@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9D76-E8ED-9A8A-4A5B
+// uses-cert: stamp-file GOLD 4139-4CFC-E924-D4FF
 /// @file
 /// Tests of the read-only NVS reader of the legacy stations, alone and under
 /// the migration.
@@ -17,6 +17,8 @@
 #include "svc/station_migration.hpp"
 #include "svc/station_store.hpp"
 #include "svc_shell/nvs_legacy_stations.hpp"
+#include "services_shell_test_constants.hpp"
+#include "svc_shell/station_reloader.hpp"
 
 namespace {
 
@@ -129,4 +131,24 @@ TEST_F(NvsLegacyFixture, TheMigrationOnlyReadsTheLegacyNamespace)
     EXPECT_EQ(store.list().size(), 2);
     EXPECT_EQ(nvs_.state.texts[kLegacyKey], kValidList);
     expectOnlyReads();
+}
+
+/// A legacy read that fails at boot is imported at a later tick.
+// uses-cert: stamp GOLD 9096-6228-AC63-E065
+TEST_F(NvsLegacyFixture, TheReloaderImportsAfterAFailedRead)
+{
+    save(kValidList);
+    station_test::FakeKeyValueStore flash;
+    svc::StationStore store{flash};
+    svc::StationMigration migration{flash, legacy_, store};
+    svc_shell::StationReloader reloader{migration};
+    nvs_.state.faults.get = boot_shell_test::kEspErrNvsFailed;
+    reloader.tick(services_shell_test::kStartMs);
+    EXPECT_EQ(migration.report().outcome, svc::LegacyMigration::Retry);
+
+    nvs_.state.faults.get = boot_shell::kEspOk;
+    reloader.tick(services_shell_test::kRetryMs);
+
+    EXPECT_EQ(migration.report().outcome, svc::LegacyMigration::Imported);
+    EXPECT_EQ(store.list().size(), 2);
 }

@@ -1292,7 +1292,8 @@ target_link_libraries(station_migration_tests PRIVATE svc_migration GTest::gtest
 add_test(NAME station_migration_tests COMMAND station_migration_tests)
 
 add_library(svc_migration_shell
-  ../components/services_shell/src/nvs_legacy_stations.cpp)
+  ../components/services_shell/src/nvs_legacy_stations.cpp
+  ../components/services_shell/src/station_reloader.cpp)
 target_include_directories(svc_migration_shell PUBLIC
   ../components/services_shell/include)
 target_link_libraries(svc_migration_shell PUBLIC svc_migration
@@ -1304,3 +1305,9 @@ target_include_directories(nvs_legacy_stations_tests PRIVATE services)
 target_link_libraries(nvs_legacy_stations_tests PRIVATE svc_migration_shell
   boot_shell_fakes GTest::gtest_main)
 add_test(NAME nvs_legacy_stations_tests COMMAND nvs_legacy_stations_tests)
+
+add_executable(station_reloader_tests
+  services_shell/station_reloader_tests.cpp)
+target_link_libraries(station_reloader_tests PRIVATE svc_migration_shell
+  GTest::gtest_main)
+add_test(NAME station_reloader_tests COMMAND station_reloader_tests)

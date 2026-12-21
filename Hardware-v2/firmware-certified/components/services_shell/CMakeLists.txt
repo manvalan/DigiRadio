@@ -2,5 +2,6 @@
 # board.
 idf_component_register(SRCS "src/nvs_services_store.cpp"
                             "src/nvs_legacy_stations.cpp"
+                            "src/station_reloader.cpp"
                        INCLUDE_DIRS "include"
-                       REQUIRES services boot_shell)
+                       REQUIRES services boot_core boot_shell)
