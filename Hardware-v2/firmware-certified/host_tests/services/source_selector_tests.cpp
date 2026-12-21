@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B5A9-792E-671A-D830
+// uses-cert: stamp-file GOLD 64C6-F9FF-2CFF-5C04
 /// @file
 /// Tests of the source selection on fake ports.
 #include <gtest/gtest.h>
@@ -134,15 +134,20 @@ TEST_F(SourceSelectorFixture, SameSourceSucceedsWithoutCalls)
     EXPECT_TRUE(log_.empty());
 }
 
-// uses-cert: stamp GOLD 56AF-ECC7-09DF-120E
-TEST_F(SourceSelectorFixture, FailedMuteStopsBeforeTheRoute)
+/// A failed mute may have half silenced the output: it is reopened at once
+/// and the route is not touched.
+// uses-cert: stamp GOLD 2332-07D3-C964-D78A
+TEST_F(SourceSelectorFixture, FailedMuteReopensAtOnceWithoutRouting)
 {
     mute_.muteAnswer = std::unexpected(SourceError::MuteFailed);
 
     EXPECT_EQ(selector_.select(AudioSource::Dab),
               std::unexpected(SourceError::MuteFailed));
-    EXPECT_EQ(log_, CallLog{Call::Mute});
+    EXPECT_EQ(log_, (CallLog{Call::Mute, Call::Unmute}));
     EXPECT_EQ(selector_.current(), AudioSource::Fm);
+    log_.clear();
+    EXPECT_TRUE(selector_.select(AudioSource::Fm).has_value());
+    EXPECT_TRUE(log_.empty());
 }
 
 // uses-cert: stamp GOLD 6EAA-D57E-5228-DC66
@@ -183,13 +188,16 @@ TEST_F(SourceSelectorFixture, SameSourceRetriesAFailedUnmute)
     EXPECT_TRUE(log_.empty());
 }
 
-/// After a failed mute the output may be half muted: selecting the same
-/// source again unmutes it.
-// uses-cert: stamp GOLD 5F8D-A6E1-92F6-82E5
-TEST_F(SourceSelectorFixture, SameSourceUnmutesAfterAFailedMute)
+/// When mute and unmute both fail, the next selection of the same source
+/// tries to unmute again.
+// uses-cert: stamp GOLD E1EE-D405-6ECE-6139
+TEST_F(SourceSelectorFixture, SameSourceUnmutesWhenTheReopeningFailed)
 {
     mute_.muteAnswer = std::unexpected(SourceError::MuteFailed);
-    EXPECT_FALSE(selector_.select(AudioSource::Dab).has_value());
+    mute_.unmuteAnswer = std::unexpected(SourceError::UnmuteFailed);
+    EXPECT_EQ(selector_.select(AudioSource::Dab),
+              std::unexpected(SourceError::MuteFailed));
+    mute_.unmuteAnswer = Answer{};
     log_.clear();
 
     EXPECT_TRUE(selector_.select(AudioSource::Fm).has_value());

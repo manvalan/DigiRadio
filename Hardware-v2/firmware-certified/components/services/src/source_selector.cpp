@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8F0F-289D-E85D-A072
+// uses-cert: stamp-file GOLD 8E87-5402-0964-39AB
 /// @file
 /// Change of the audio source.
 
@@ -12,7 +12,7 @@ SourceSelector::SourceSelector(SourcePorts ports, AudioSource initial)
 {
 }
 
-// uses-cert: stamp GOLD 05FF-DCC8-E3DA-CD8F
+// uses-cert: stamp GOLD 087F-CE6F-7E9A-EBCC
 std::expected<void, SourceError> SourceSelector::select(AudioSource source)
 {
     if (!ports_.analog.analogOn()) {
@@ -23,6 +23,9 @@ std::expected<void, SourceError> SourceSelector::select(AudioSource source)
     }
     output_ = OutputSound::MaybeMuted;
     if (!ports_.mute.mute()) {
+        // The mute failure is what is reported: a failed reopening leaves
+        // the output MaybeMuted and is retried by the next selection.
+        static_cast<void>(unmuteIfLeftMuted());
         return std::unexpected(SourceError::MuteFailed);
     }
     return switchMuted(source);
