@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 06F7-B499-6797-1B2C
+// uses-cert: stamp-file GOLD 4A88-0E8C-7C85-15FD
 /// @file
 /// Tests of the station value and of its small parts.
 #include <gtest/gtest.h>
@@ -133,4 +133,16 @@ TEST(StationTargetTest, DabComparesIndexServiceAndComponent)
                       goodName())));
     EXPECT_FALSE(dab.sameTuneTarget(
         *Station::fm(kLowestFmKhz, goodName())));
+}
+
+/// The tuning target of a station is its frequency or its DAB target.
+// uses-cert: stamp GOLD 52D5-1B4C-6777-F3BF
+TEST(StationTuneTargetTest, TellsWhatToTune)
+{
+    using namespace station_test;
+    const auto fm = Station::fm(kLowestFmKhz, goodName());
+    EXPECT_EQ(fm->tuneTarget(), svc::TuneTarget{kLowestFmKhz});
+    const DabTarget target{kDabIndex, kServiceId, kComponentId};
+    const auto dab = Station::dab(target, goodName());
+    EXPECT_EQ(dab->tuneTarget(), svc::TuneTarget{target});
 }

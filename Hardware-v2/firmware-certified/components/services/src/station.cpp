@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5B1D-81F8-FD1B-B06C
+// uses-cert: stamp-file GOLD 751B-3678-1C0C-5D28
 /// @file
 /// Checks of a station and of its parts.
 
@@ -64,7 +64,7 @@ std::string_view StationName::text() const noexcept { return text_; }
 // uses-cert: stamp GOLD 14BB-3130-4F9C-F5CE
 StationName::StationName(std::string_view text) : text_(text) {}
 
-// uses-cert: stamp GOLD 3C0C-2CE9-052C-1A80
+// uses-cert: stamp GOLD 6E81-D083-1F3A-ED5E
 std::expected<Station, StationError> Station::fm(
     std::uint32_t khz, StationName name, std::optional<PresetSlot> slot)
 {
@@ -74,26 +74,26 @@ std::expected<Station, StationError> Station::fm(
     if (!isOnFmRaster(khz)) {
         return std::unexpected(StationError::BadStep);
     }
-    return Station(Target{khz}, std::move(name), slot);
+    return Station(TuneTarget{khz}, std::move(name), slot);
 }
 
-// uses-cert: stamp GOLD F846-0C3F-3676-496E
+// uses-cert: stamp GOLD AADC-7135-356C-B759
 std::expected<Station, StationError> Station::dab(
     DabTarget target, StationName name, std::optional<PresetSlot> slot)
 {
     if (target.freqIndex > kDabMaxFreqIndex) {
         return std::unexpected(StationError::OutOfRange);
     }
-    return Station(Target{target}, std::move(name), slot);
+    return Station(TuneTarget{target}, std::move(name), slot);
 }
 
-// uses-cert: stamp GOLD 52B4-5EA1-8B6E-7330
+// uses-cert: stamp GOLD 90EA-353D-78C3-305B
 Band Station::band() const noexcept
 {
     return std::holds_alternative<DabTarget>(target_) ? Band::Dab : Band::Fm;
 }
 
-// uses-cert: stamp GOLD B952-7DF6-4275-A6B4
+// uses-cert: stamp GOLD C5C7-9BEF-754C-15BF
 std::optional<std::uint32_t> Station::fmKhz() const noexcept
 {
     if (const auto* khz = std::get_if<std::uint32_t>(&target_)) {
@@ -102,7 +102,7 @@ std::optional<std::uint32_t> Station::fmKhz() const noexcept
     return std::nullopt;
 }
 
-// uses-cert: stamp GOLD 8538-A0CB-4C73-B145
+// uses-cert: stamp GOLD A22F-7B90-1DC5-0AEA
 std::optional<DabTarget> Station::dabTarget() const noexcept
 {
     if (const auto* dab = std::get_if<DabTarget>(&target_)) {
@@ -111,23 +111,26 @@ std::optional<DabTarget> Station::dabTarget() const noexcept
     return std::nullopt;
 }
 
-// uses-cert: stamp GOLD 6436-F8E8-AC70-CB5C
+// uses-cert: stamp GOLD 3D77-FAB3-DA32-1660
+TuneTarget Station::tuneTarget() const noexcept { return target_; }
+
+// uses-cert: stamp GOLD 4FF3-0088-CE83-1A0B
 std::string_view Station::name() const noexcept { return name_.text(); }
 
-// uses-cert: stamp GOLD 99C1-2A7F-D8C9-AAF0
+// uses-cert: stamp GOLD 8642-B313-F66B-F413
 std::optional<PresetSlot> Station::presetSlot() const noexcept
 {
     return slot_;
 }
 
-// uses-cert: stamp GOLD EB0F-28C5-26AD-B3BF
+// uses-cert: stamp GOLD EEEF-5FFC-A0B3-54EF
 bool Station::sameTuneTarget(const Station& other) const noexcept
 {
     return target_ == other.target_;
 }
 
-// uses-cert: stamp GOLD D18D-8940-90C9-70CD
-Station::Station(Target target, StationName name,
+// uses-cert: stamp GOLD 9623-2A41-77C2-8E4D
+Station::Station(TuneTarget target, StationName name,
                  std::optional<PresetSlot> slot)
     : target_(std::move(target)), name_(std::move(name)), slot_(slot)
 {

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E057-2CDA-31FC-B344
+// uses-cert: stamp-file GOLD D820-F737-02EC-C0F7
 /// @file
 /// A saved station and the small values it is made of.
 #pragma once
@@ -75,8 +75,11 @@ struct DabTarget {
     [[nodiscard]] bool operator==(const DabTarget&) const = default;
 };
 
+/// What to tune: an FM frequency in kHz, or a DAB target.
+using TuneTarget = std::variant<std::uint32_t, DabTarget>;
+
 /// A saved station. It never changes and is always tunable.
-// uses-cert: stamp GOLD F068-3509-49C0-CB24
+// uses-cert: stamp GOLD 5D30-DD5D-A533-30AF
 class Station {
 public:
     /// An FM station, or OutOfRange or BadStep.
@@ -98,6 +101,9 @@ public:
     /// The target of a DAB station.
     [[nodiscard]] std::optional<DabTarget> dabTarget() const noexcept;
 
+    /// The frequency or DAB target to tune.
+    [[nodiscard]] TuneTarget tuneTarget() const noexcept;
+
     /// The name shown to the listener.
     [[nodiscard]] std::string_view name() const noexcept;
 
@@ -108,12 +114,10 @@ public:
     [[nodiscard]] bool sameTuneTarget(const Station& other) const noexcept;
 
 private:
-    /// FM frequency in kHz, or DAB target.
-    using Target = std::variant<std::uint32_t, DabTarget>;
+    Station(TuneTarget target, StationName name,
+            std::optional<PresetSlot> slot);
 
-    Station(Target target, StationName name, std::optional<PresetSlot> slot);
-
-    Target target_;
+    TuneTarget target_;
     StationName name_;
     std::optional<PresetSlot> slot_;
 };
