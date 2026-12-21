@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 70D2-02BE-DCAC-C0E3
+// uses-cert: stamp-file GOLD 6865-25A6-1101-8667
 /// @file
 /// Tuner port that records the calls and answers what the test scripted.
 #pragma once
@@ -56,11 +56,13 @@ struct TunerCalls {
 
 /// A tuner that counts reads and mutations; with a failure set, every call
 /// answers it.
-// uses-cert: stamp GOLD 2A85-50B9-B641-F8B5
+// uses-cert: stamp GOLD 7FD8-DFB9-3952-6332
 class FakeTunerControl final : public api::ITunerControl {
 public:
     /// Failure every call answers, when set.
     std::optional<api::PortFailure> failure;
+    /// Failure play alone answers, when set.
+    std::optional<api::PortFailure> playFailure;
     /// State answered by status and tune.
     api::TunerStatusView view;
     /// Frequency answered by seek.
@@ -89,13 +91,13 @@ public:
     }
 
     /// Records the request.
-    // uses-cert: stamp GOLD 890A-7046-A6C8-936D
+    // uses-cert: stamp GOLD 5314-23AB-CD22-CB1D
     [[nodiscard]] std::expected<void, api::PortFailure> play(
         const api::PlayRequest &request) override
     {
         calls.note(request);
-        if (failure) {
-            return std::unexpected(*failure);
+        if (const auto refused = playFailure ? playFailure : failure) {
+            return std::unexpected(*refused);
         }
         return {};
     }

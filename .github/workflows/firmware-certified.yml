@@ -3,8 +3,24 @@ on:
   pull_request:
     paths:
       - "Hardware-v2/firmware-certified/**"
+      - "Hardware-v2/third_party/**"
+      - ".gitmodules"
       - ".github/workflows/firmware-certified.yml"
 jobs:
+  third-party:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # Every submodule must point at the commit listed in pins.txt, and
+      # the certified tree must not ask the component manager for code.
+      - run: |
+          while read -r path sha tag; do
+            got="$(git ls-tree HEAD "$path" | awk '{print $3}')"
+            echo "$path: $got (want $sha, $tag)"
+            test "$got" = "$sha"
+          done < Hardware-v2/third_party/pins.txt
+          if find Hardware-v2/firmware-certified -name idf_component.yml \
+            | grep .; then exit 1; fi
   certificate:
     runs-on: ubuntu-latest
     defaults:
