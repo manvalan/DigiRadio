@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0EF2-5635-EBD7-1C3C
+// uses-cert: stamp-file GOLD E6CD-5ABC-21D0-71DD
 /// @file
 /// Test doubles of the radio service: a chip that boots either band and
 /// answers the tuners, the analog side and the watchdog.
@@ -23,7 +23,7 @@ namespace radio_test {
 
 /// The boot chip, made to run the application that was loaded and to answer
 /// the status and list queries of the tuners.
-// uses-cert: stamp GOLD 9C58-6463-3A66-0F4E
+// uses-cert: stamp GOLD 49C9-A531-6B17-851B
 class ServiceChip final : public platform::ISpiDevice {
 public:
     /// The inner chip must outlive this one.
@@ -38,6 +38,12 @@ public:
     // uses-cert: stamp GOLD 92CB-02E0-7C0A-2369
     void announceHugeList() noexcept { hugeList_ = true; }
 
+    /// From now on every transfer fails, or goes through again.
+    // uses-cert: stamp GOLD 5664-63A7-196F-334B
+    void breakBus() noexcept { broken_ = true; }
+    // uses-cert: stamp GOLD 0635-0469-3E99-6A44
+    void repairBus() noexcept { broken_ = false; }
+
     /// Runs hook at every later transfer; an empty one stops.
     // uses-cert: stamp GOLD 1D00-93D8-C97F-3F38
     void duringTransfer(std::function<void()> hook)
@@ -46,7 +52,7 @@ public:
     }
 
     /// Forwards the transfer, then adds what a tuner expects.
-    // uses-cert: stamp GOLD 9846-E499-A572-1BE7
+    // uses-cert: stamp GOLD 4C6C-2B46-C840-0754
     [[nodiscard]] platform::PlatformResult<std::size_t> transfer(
         std::span<const std::uint8_t> out,
         std::span<std::uint8_t> in) override
@@ -54,6 +60,9 @@ public:
         watch(out, in.size());
         if (hook_) {
             hook_();
+        }
+        if (broken_) {
+            return std::unexpected(platform::PlatformError::Timeout);
         }
         auto done = inner_.transfer(out, in);
         if (!in.empty()) {
@@ -118,6 +127,7 @@ private:
     std::size_t count_ = 0;
     std::uint8_t last_ = 0;
     bool hugeList_ = false;
+    bool broken_ = false;
     std::function<void()> hook_;
 };
 

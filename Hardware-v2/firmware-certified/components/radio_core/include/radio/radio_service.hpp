@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9808-4EA3-2BA1-DBB4
+// uses-cert: stamp-file GOLD 38F6-5CFA-F30B-DD73
 /// @file
 /// The radio: one owner of the chip that takes commands and publishes its
 /// health.
@@ -32,7 +32,7 @@ struct CommandStatus {
 /// handle() on one task only; health() and brief() may be called from any
 /// task. About 7 KB with the tuners: keep it static. It never powers the
 /// analog side.
-// uses-cert: stamp GOLD F72D-A72A-3550-9F07
+// uses-cert: stamp GOLD 5BE5-1E08-CA5C-1D43
 class RadioService final
     : public IRadioHealthSource, public IRadioBriefState {
 public:
@@ -45,7 +45,9 @@ public:
     /// analog side is off; the chip is then held in reset and forgotten.
     /// The same happens first when the analog side was powered again since
     /// the last command, and after a command during which it dropped or was
-    /// powered again: that command is AnalogOff too, whatever it did.
+    /// powered again: that command is AnalogOff too, whatever it did. After
+    /// ChipMute or Bus a booted chip is held in reset and forgotten, so the
+    /// next command that needs it boots it again.
     [[nodiscard]] CommandStatus handle(const RadioCommand& command);
 
     /// The DAB services read since the last tune, a copy of about 2 KB.
@@ -67,6 +69,9 @@ private:
 
     /// Holds the chip in reset, forgets it and opens the window of now.
     void forgetChip();
+
+    /// Forgets a booted chip that this outcome shows as out of reach.
+    void forgetUnreachableChip(const RadioStatus& outcome);
 
     /// Publishes what is known now.
     void publish();

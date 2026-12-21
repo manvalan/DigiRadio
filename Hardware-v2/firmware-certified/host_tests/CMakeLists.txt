@@ -1038,6 +1038,13 @@ target_link_libraries(radio_service_analog_tests PRIVATE radio_core
   GTest::gtest_main)
 add_test(NAME radio_service_analog_tests COMMAND radio_service_analog_tests)
 
+add_executable(radio_service_fault_tests
+  radio_core/radio_service_fault_tests.cpp)
+target_include_directories(radio_service_fault_tests PRIVATE radio_core)
+target_link_libraries(radio_service_fault_tests PRIVATE radio_core
+  GTest::gtest_main)
+add_test(NAME radio_service_fault_tests COMMAND radio_service_fault_tests)
+
 add_library(radio_shell_logic
   ../components/radio_shell/src/radio_clock.cpp
   ../components/radio_shell/src/radio_delay.cpp
