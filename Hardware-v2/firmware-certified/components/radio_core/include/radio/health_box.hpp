@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BE05-ADA0-4FC3-D082
+// uses-cert: stamp-file GOLD CEFD-55F7-5A38-AF8D
 /// @file
 /// The health of the radio as last published, safe to read from any task.
 #pragma once
@@ -15,7 +15,7 @@ namespace radio {
 
 /// Keeps the store report and the last failure, and hands out copies of
 /// the health. Only the radio task writes; any task may read health().
-// uses-cert: stamp GOLD 7E64-C853-2164-E8E9
+// uses-cert: stamp GOLD B7DC-E8B1-F751-E39B
 class HealthBox final : public IRadioHealthSource {
 public:
     /// Until the first publish only the store is known.
@@ -35,7 +35,7 @@ public:
     [[nodiscard]] RadioHealth health() const override;
 
     /// What the image store held when it was inspected.
-    [[nodiscard]] StoreState storeState() const noexcept;
+    [[nodiscard]] const StoreReport& storeReport() const noexcept;
 
 private:
     const StoreReport store_;

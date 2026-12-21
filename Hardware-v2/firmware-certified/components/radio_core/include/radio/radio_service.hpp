@@ -31,7 +31,7 @@ struct CommandStatus {
 /// Single owner of the transport and the tuners: construct it and call
 /// handle() on one task only; health() may be called from any task. About
 /// 7 KB with the tuners: keep it static. It never powers the analog side.
-// uses-cert: stamp GOLD EE00-2AA2-EA9D-55EC
+// uses-cert: stamp GOLD C661-27CB-70BF-1DBE
 class RadioService final : public IRadioHealthSource {
 public:
     /// Reads the whole image store once (kStoreScratchBytes of stack) and

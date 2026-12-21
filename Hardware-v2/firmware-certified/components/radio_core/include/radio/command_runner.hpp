@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 190C-3F00-D515-1B18
+// uses-cert: stamp-file GOLD 3073-94CF-5C8F-4893
 /// @file
 /// Carries out the radio commands on the chip.
 #pragma once
@@ -15,11 +15,11 @@ namespace radio {
 
 /// Does what a command says. It does not ask about the analog side: the
 /// service calls it only when the chip may be used.
-// uses-cert: stamp GOLD B7D6-94DF-67B0-AF36
+// uses-cert: stamp GOLD C5E8-2673-B0FE-111E
 class CommandRunner {
 public:
     /// The collaborators must outlive the runner.
-    CommandRunner(const RadioParts& parts, StoreState store) noexcept;
+    CommandRunner(const RadioParts& parts, const StoreReport& store) noexcept;
 
     /// Carries out the command.
     [[nodiscard]] RadioStatus run(const RadioCommand& command);

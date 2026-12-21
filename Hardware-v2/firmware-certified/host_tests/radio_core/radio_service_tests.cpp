@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8B8B-7BF5-0292-80F3
+// uses-cert: stamp-file GOLD 66A8-3DFE-CFA0-0B05
 /// @file
 /// Host tests of the radio service: boot, analog side and store.
 
@@ -175,13 +175,38 @@ TEST(RadioService, AbsentStoreIsImageMissing)
     EXPECT_EQ(rig.chip.transfers(), 0);
 }
 
-/// A damaged image: ImageCorrupt, the chip and RSTB left alone.
-// uses-cert: stamp GOLD C2A1-9640-EB00-277C
-TEST(RadioService, CorruptStoreIsImageCorrupt)
+/// A damaged image blocks its band only, chip and RSTB left alone.
+// uses-cert: stamp GOLD AA8C-8D1F-7835-8B8C
+TEST(RadioService, ADamagedImageBlocksItsBand)
 {
-    ServiceRig rig{StoreSetup::Corrupt};
-    const auto status = rig.service.handle(kBootFm);
+    ServiceRig rig{StoreSetup::BadDab};
+    const auto status = rig.service.handle(tuneDab());
     expectError(status, radio::RadioError::ImageCorrupt);
+    EXPECT_TRUE(rig.bench.journal.empty());
+    EXPECT_TRUE(rig.service.handle(tuneFm()).outcome.has_value());
+}
+
+/// An FM image that cannot be loaded leaves DAB working.
+// uses-cert: stamp GOLD 80AD-7793-57AF-83FE
+TEST(RadioService, ADamagedFmImageLeavesDab)
+{
+    for (const auto setup : {StoreSetup::BadFm, StoreSetup::UnalignedFm}) {
+        ServiceRig rig{setup};
+        const auto status = rig.service.handle(kBootFm);
+        expectError(status, radio::RadioError::ImageCorrupt);
+        EXPECT_TRUE(rig.service.handle(tuneDab()).outcome.has_value());
+    }
+}
+
+/// Both bands need the ROM patch.
+// uses-cert: stamp GOLD DEB0-5623-F9CB-C49A
+TEST(RadioService, ADamagedPatchBlocksBothBands)
+{
+    ServiceRig rig{StoreSetup::BadPatch};
+    expectError(rig.service.handle(tuneFm()),
+                radio::RadioError::ImageCorrupt);
+    expectError(rig.service.handle(tuneDab()),
+                radio::RadioError::ImageCorrupt);
     EXPECT_TRUE(rig.bench.journal.empty());
 }
 

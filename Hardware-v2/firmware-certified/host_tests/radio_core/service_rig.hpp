@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6DEC-99FD-45E5-2745
+// uses-cert: stamp-file GOLD EB3C-C279-9C9E-2CF7
 /// @file
 /// A RadioService over the fakes.
 #pragma once
@@ -14,20 +14,43 @@
 namespace radio_test {
 
 /// What the image store of a rig holds.
-enum class StoreSetup : std::uint8_t { Good, Erased, Corrupt };
+enum class StoreSetup : std::uint8_t {
+    Good,
+    Erased,
+    BadPatch,
+    BadDab,
+    BadFm,
+    UnalignedFm
+};
 
 /// Flash, analog side and watchdog.
-// uses-cert: stamp GOLD F093-701D-AE27-2C32
+// uses-cert: stamp GOLD 5F02-0629-3C49-C3EE
 struct ServiceSeams {
     /// Prepares the store.
-    // uses-cert: stamp GOLD 677A-964D-D7F0-F72C
+    // uses-cert: stamp GOLD 5EAD-08AB-FD4F-AFCB
     explicit ServiceSeams(StoreSetup setup)
     {
         if (setup == StoreSetup::Erased) {
             flash.erase();
         }
-        if (setup == StoreSetup::Corrupt) {
+        damage(setup);
+    }
+
+    /// Spoils the one image the setup names.
+    // uses-cert: stamp GOLD 91C1-0941-AC46-7458
+    void damage(StoreSetup setup)
+    {
+        if (setup == StoreSetup::BadPatch) {
+            flash.flip(kImageOffsets[0]);
+        }
+        if (setup == StoreSetup::BadDab) {
             flash.flip(kMidSecondImage);
+        }
+        if (setup == StoreSetup::BadFm) {
+            flash.flip(kImageOffsets[2]);
+        }
+        if (setup == StoreSetup::UnalignedFm) {
+            flash.setHeader(kUnalignedSizeHeader);
         }
     }
 

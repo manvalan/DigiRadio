@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1D6D-3F02-39AD-EF16
+// uses-cert: stamp-file GOLD 9002-CF56-1DF9-AF4F
 /// @file
 /// The radio service.
 
@@ -25,12 +25,12 @@ StoreReport inspectOnce(const IFlashReader& flash)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 4F1B-EA1C-74EE-A0ED
+// uses-cert: stamp GOLD D50F-0EA5-3D06-329A
 RadioService::RadioService(const RadioParts& parts)
     : analog_(parts.analog),
       alive_(parts.alive),
       box_(inspectOnce(parts.flash)),
-      runner_(parts, box_.storeState()),
+      runner_(parts, box_.storeReport()),
       powerCycles_(parts.analog.powerCycles())
 {
     publish();
