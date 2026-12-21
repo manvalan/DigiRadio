@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AE6A-1189-1C4F-791A
+// uses-cert: stamp-file GOLD 1EF0-D60E-DDCA-F5F9
 /// @file
 /// In-memory fakes of the ADAU1452 ports. Pins, delay and bus write into one
 /// shared log, so a test can check the order across all of them.
@@ -188,12 +188,16 @@ private:
 };
 
 /// Analog supply that is on until a test switches it off.
-// uses-cert: stamp GOLD 3E0E-3DA6-1E2E-2E73
+// uses-cert: stamp GOLD 54A5-C2C7-0E7D-5568
 class FakeAnalogPower : public IAnalogPower {
 public:
     /// Models a board whose analog supply is off.
     // uses-cert: stamp GOLD C659-56D1-03EF-8108
     void switchOff() noexcept { on_ = false; }
+
+    /// Models the supply coming on.
+    // uses-cert: stamp GOLD 4170-741B-EC23-74E3
+    void switchOn() noexcept { on_ = true; }
 
     /// State of the supply.
     // uses-cert: stamp GOLD 50A5-AF94-DB56-783B
@@ -220,23 +224,23 @@ private:
 };
 
 /// Board options that answer what a test put there. Untouched, the option
-/// is On.
-// uses-cert: stamp GOLD 44DA-0A39-D476-57E4
+/// is stored On.
+// uses-cert: stamp GOLD 7321-2F43-EEB7-0123
 class FakeBoardOptions : public IBoardOptions {
 public:
-    /// Sets the answer: a value, or the error of an unreadable option.
-    // uses-cert: stamp GOLD 8550-37C9-CA4D-FCF7
-    void answer(std::expected<Esp32I2s, DspError> option) { option_ = option; }
+    /// Sets the answer: a value, no key, or the error of a failed read.
+    // uses-cert: stamp GOLD 57F4-8C1C-20B0-2021
+    void answer(StoredEspI2s option) { option_ = option; }
 
     /// The stored answer.
-    // uses-cert: stamp GOLD 9979-C744-D41A-8D86
-    [[nodiscard]] std::expected<Esp32I2s, DspError> espI2s() const override
+    // uses-cert: stamp GOLD 8A6A-614D-2628-0A5B
+    [[nodiscard]] StoredEspI2s espI2s() const override
     {
         return option_;
     }
 
 private:
-    std::expected<Esp32I2s, DspError> option_{Esp32I2s::On};
+    StoredEspI2s option_{Esp32I2s::On};
 };
 
 }  // namespace dsp::fakes

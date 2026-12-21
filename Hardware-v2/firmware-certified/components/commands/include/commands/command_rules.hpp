@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 797B-F1C8-3F07-FEE0
+// uses-cert: stamp-file GOLD AF15-EAE0-9061-1C1E
 /// @file
 /// Command registry: which command may arrive over which channel.
 #pragma once
@@ -34,6 +34,18 @@ enum class CommandId : std::uint8_t {
     WriteEeprom,
     /// Writes the external flash.
     WriteExternalFlash,
+    /// Reports what the radio is playing. Read-only.
+    RadioRead,
+    /// Tunes, plays or stops the radio.
+    RadioControl,
+    /// Reports the stored stations. Read-only.
+    StationsRead,
+    /// Changes the stored stations.
+    StationsWrite,
+    /// Reports the audio settings. Read-only.
+    AudioRead,
+    /// Changes the audio settings.
+    AudioWrite,
 };
 
 /// The channels a command can arrive over.
@@ -68,6 +80,9 @@ enum class SideEffect : std::uint8_t {
     Erase,
     /// Writes a memory chip.
     MemoryWrite,
+    /// Changes what plays or how loud; never power, OTA, confirmation or
+    /// memories.
+    AudioControl,
 };
 
 /// One bit per channel, set when the channel admits the command.
@@ -110,6 +125,12 @@ constexpr std::array<CommandRule, kCommandCount> kCommandTable{{
     {CommandId::EraseNvs, kHttpOnly, SideEffect::Erase},
     {CommandId::WriteEeprom, kHttpOnly, SideEffect::MemoryWrite},
     {CommandId::WriteExternalFlash, kHttpOnly, SideEffect::MemoryWrite},
+    {CommandId::RadioRead, kHttpOnly, SideEffect::ReadOnly},
+    {CommandId::RadioControl, kHttpOnly, SideEffect::AudioControl},
+    {CommandId::StationsRead, kHttpOnly, SideEffect::ReadOnly},
+    {CommandId::StationsWrite, kHttpOnly, SideEffect::ConfigWrite},
+    {CommandId::AudioRead, kHttpOnly, SideEffect::ReadOnly},
+    {CommandId::AudioWrite, kHttpOnly, SideEffect::AudioControl},
 }};
 
 /// The table row of a command, or nothing when the id is not in the table.
@@ -165,6 +186,21 @@ static_assert(allows(CommandId::WriteEeprom, Channel::Ble) == Verdict::Denied,
 static_assert(allows(CommandId::WriteExternalFlash, Channel::Ble)
                   == Verdict::Denied,
               "WriteExternalFlash must not be admitted over BLE");
+static_assert(allows(CommandId::RadioRead, Channel::Ble) == Verdict::Denied,
+              "RadioRead must not be admitted over BLE");
+static_assert(allows(CommandId::RadioControl, Channel::Ble)
+                  == Verdict::Denied,
+              "RadioControl must not be admitted over BLE");
+static_assert(allows(CommandId::StationsRead, Channel::Ble)
+                  == Verdict::Denied,
+              "StationsRead must not be admitted over BLE");
+static_assert(allows(CommandId::StationsWrite, Channel::Ble)
+                  == Verdict::Denied,
+              "StationsWrite must not be admitted over BLE");
+static_assert(allows(CommandId::AudioRead, Channel::Ble) == Verdict::Denied,
+              "AudioRead must not be admitted over BLE");
+static_assert(allows(CommandId::AudioWrite, Channel::Ble) == Verdict::Denied,
+              "AudioWrite must not be admitted over BLE");
 static_assert(allows(CommandId::Status, Channel::Ble) == Verdict::Allowed,
               "Status must be admitted over BLE");
 static_assert(allows(CommandId::Diag, Channel::Ble) == Verdict::Allowed,

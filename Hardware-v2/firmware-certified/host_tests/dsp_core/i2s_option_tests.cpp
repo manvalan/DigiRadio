@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B58F-5A07-E781-5374
+// uses-cert: stamp-file GOLD CBC6-3DE0-82BC-2762
 /// @file
 /// Host tests of the per-board option "ESP32 I2S off".
 
@@ -9,6 +9,7 @@
 #include <fstream>
 #include <iterator>
 #include <span>
+#include <utility>
 #include <vector>
 
 #include "dsp/board_option_constants.hpp"
@@ -21,7 +22,17 @@
 namespace {
 
 using Buffer = std::vector<std::uint8_t>;
-using Option = std::expected<dsp::Esp32I2s, dsp::DspError>;
+using Stored = dsp::StoredEspI2s;
+
+/// Passes when the stored answer resolves to this value and origin.
+// uses-cert: stamp GOLD B354-C0BA-964E-F297
+void expectSetting(const Stored& stored, dsp::Esp32I2s value,
+                   dsp::OptionOrigin origin)
+{
+    const dsp::EspI2sSetting setting = dsp::resolveEspI2sSetting(stored);
+    EXPECT_EQ(setting.value, value);
+    EXPECT_EQ(setting.origin, origin);
+}
 
 /// The two bytes of a register value, high byte first.
 // uses-cert: stamp GOLD CFF7-8E70-E045-3054
@@ -97,21 +108,47 @@ TEST(BoardOptionNames, AreTheLegacyOnes)
 }
 
 /// An option that was read is kept.
-// uses-cert: stamp GOLD 589D-6C2D-0791-7668
-TEST(ResolveEspI2s, KeepsAReadValue)
+// uses-cert: stamp GOLD 32F9-97D6-527B-FC13
+TEST(ResolveEspI2sSetting, KeepsAReadValue)
 {
-    EXPECT_EQ(dsp::resolveEspI2s(Option{dsp::Esp32I2s::On}),
-              dsp::Esp32I2s::On);
-    EXPECT_EQ(dsp::resolveEspI2s(Option{dsp::Esp32I2s::Off}),
-              dsp::Esp32I2s::Off);
+    expectSetting(Stored{dsp::Esp32I2s::On}, dsp::Esp32I2s::On,
+                  dsp::OptionOrigin::Read);
+    expectSetting(Stored{dsp::Esp32I2s::Off}, dsp::Esp32I2s::Off,
+                  dsp::OptionOrigin::Read);
 }
 
-/// Missing or unreadable: no clock is driven toward the ESP32.
-// uses-cert: stamp GOLD EC1E-927D-A03D-7480
-TEST(ResolveEspI2s, AnUnreadableOptionIsOff)
+/// No key: no clock is driven toward the ESP32.
+// uses-cert: stamp GOLD AEA5-F140-674F-A50C
+TEST(ResolveEspI2sSetting, AnAbsentOptionIsOff)
 {
-    EXPECT_EQ(dsp::resolveEspI2s(std::unexpected(dsp::DspError::BadArgument)),
-              dsp::Esp32I2s::Off);
+    expectSetting(Stored{std::nullopt}, dsp::Esp32I2s::Off,
+                  dsp::OptionOrigin::Absent);
+}
+
+/// A failed read is Off too, and is not reported as a missing key.
+// uses-cert: stamp GOLD 7D96-C748-49AA-5686
+TEST(ResolveEspI2sSetting, AFailedReadIsOff)
+{
+    expectSetting(std::unexpected(dsp::DspError::BadArgument),
+                  dsp::Esp32I2s::Off, dsp::OptionOrigin::ReadError);
+}
+
+/// The names of the value are those of the safe image endpoint.
+// uses-cert: stamp GOLD D519-9910-4B17-CEE9
+TEST(SettingNames, NameTheValue)
+{
+    EXPECT_EQ(dsp::toText(dsp::Esp32I2s::On), dsp::test::kOnName);
+    EXPECT_EQ(dsp::toText(dsp::Esp32I2s::Off), dsp::test::kOffName);
+}
+
+/// Each origin has its own name.
+// uses-cert: stamp GOLD 8EB3-13F8-B8C4-AD9D
+TEST(SettingNames, NameTheOrigin)
+{
+    EXPECT_EQ(dsp::toText(dsp::OptionOrigin::Read), dsp::test::kReadName);
+    EXPECT_EQ(dsp::toText(dsp::OptionOrigin::Absent), dsp::test::kAbsentName);
+    EXPECT_EQ(dsp::toText(dsp::OptionOrigin::ReadError),
+              dsp::test::kReadErrorName);
 }
 
 /// Off replaces SERIAL_BYTE_5_0 with the slave value.
@@ -240,16 +277,34 @@ TEST_F(VerifyI2sTest, ReturnsTheBusError)
     EXPECT_EQ(outcome.error(), dsp::DspError::Spi);
 }
 
-/// The view is enabled only when the board says On.
-// uses-cert: stamp GOLD 94A9-8FEF-E72B-3A51
+/// The view is enabled only when the setting resolves to On.
+// uses-cert: stamp GOLD 861D-6C84-F7EA-0B14
 TEST(EspI2sOptionView, EnabledOnlyWhenResolvedOn)
 {
     dsp::fakes::FakeBoardOptions options;
+    for (const auto& [stored, enabled] :
+         {std::pair{Stored{dsp::Esp32I2s::On}, true},
+          std::pair{Stored{dsp::Esp32I2s::Off}, false},
+          std::pair{Stored{std::nullopt}, false},
+          std::pair{Stored{std::unexpected(dsp::DspError::BadArgument)},
+                    false}}) {
+        options.answer(stored);
+        const dsp::EspI2sOptionView view{options};
+        const dsp::IEspI2sOption& port = view;
+        EXPECT_EQ(port.enabled(), enabled);
+    }
+}
+
+/// The option is read once: the view keeps reporting what the DSP got.
+// uses-cert: stamp GOLD F9DB-C710-DEE6-DFFE
+TEST(EspI2sOptionView, ReadsTheOptionOnce)
+{
+    dsp::fakes::FakeBoardOptions options;
+    options.answer(std::nullopt);
     const dsp::EspI2sOptionView view{options};
-    const dsp::IEspI2sOption& port = view;
-    EXPECT_TRUE(port.enabled());
-    options.answer(dsp::Esp32I2s::Off);
-    EXPECT_FALSE(port.enabled());
-    options.answer(std::unexpected(dsp::DspError::BadArgument));
-    EXPECT_FALSE(port.enabled());
+    options.answer(dsp::Esp32I2s::On);
+    EXPECT_EQ(view.setting().origin, dsp::OptionOrigin::Absent);
+    EXPECT_EQ(view.setting().origin, dsp::OptionOrigin::Absent);
+    EXPECT_EQ(view.setting().value, dsp::Esp32I2s::Off);
+    EXPECT_FALSE(view.enabled());
 }

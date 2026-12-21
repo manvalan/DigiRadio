@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 618F-6BC6-935B-39E9
+// uses-cert: stamp-file GOLD 49BB-D49C-1858-8C5C
 /// @file
 /// Errors that the board drivers report, and the result type they return.
 #pragma once
@@ -22,6 +22,8 @@ enum class PlatformError : std::uint8_t {
     NotPowered,
     /// The underlying driver reported a failure of its own.
     Driver,
+    /// A device answered, but it is not the one the driver expects.
+    WrongDevice,
 };
 
 /// Value of a driver call, or the reason it failed.
