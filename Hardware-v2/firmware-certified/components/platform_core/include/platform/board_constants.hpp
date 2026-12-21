@@ -1,10 +1,11 @@
-// uses-cert: stamp-file GOLD 09C9-FBF1-D9B3-51B1
+// uses-cert: stamp-file GOLD 7F40-105E-61E8-827A
 /// @file
 /// Pin numbers, bus addresses and probe limits of the DigiRadio v2 board.
 /// This file holds values only, so that every number has one name.
 #pragma once
 
 #include <array>
+#include <cstddef>
 #include <cstdint>
 
 namespace platform {
@@ -110,5 +111,23 @@ constexpr std::uint32_t kProbeMinSeconds = 1;
 
 /// Longest time, in seconds, that one probe may last.
 constexpr std::uint32_t kProbeMaxSeconds = 300;
+
+// Analog power domain: the pins wired to the chips it powers, and its
+// settle time.
+
+/// Milliseconds after ENABLE_ANALOG goes high before the analog pins may be
+/// driven.
+constexpr std::uint32_t kAnalogSettleMs = 100;
+
+/// Number of ESP32 pins the schematic wires to the analog domain.
+constexpr std::size_t kAnalogDomainPinCount = 18;
+
+/// ESP32 pins wired to the analog domain. They must float while it is off.
+inline constexpr std::array<std::uint8_t, 18> kAnalogDomainPins{
+    kPinSpiSclk,      kPinSpiMosi,    kPinSpiMiso,      kPinBtUartRx,
+    kPinBtUartTx,     kPinBtSysCtrl,  kPinBtReset,      kPinAdauReset,
+    kPinSi4684Rstb,   kPinSi4684Intb, kPinSi4684Smode,  kPinAdauCs,
+    kPinSi4684Cs,     kPinAdauSelfBoot, kPinI2sDin,     kPinI2sBclk,
+    kPinI2sWs,        kPinI2sDout};
 
 }  // namespace platform
