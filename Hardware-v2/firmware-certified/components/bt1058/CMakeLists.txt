@@ -1,1 +1,1 @@
-idf_component_register(SRCS "src/bt_at_line.cpp" "src/bt_device_name.cpp" "src/bt_event.cpp" "src/bt_line_assembler.cpp" "src/bt_power_sequencer.cpp" INCLUDE_DIRS "include")
+idf_component_register(SRCS "src/bt_at_line.cpp" "src/bt_device_name.cpp" "src/bt_event.cpp" "src/bt_line_assembler.cpp" "src/bt_power_sequencer.cpp" "src/bt_pairing_window.cpp" "src/a2dp_tracker.cpp" INCLUDE_DIRS "include")
