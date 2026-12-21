@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E5C0-C506-BC8C-FBDA
+// uses-cert: stamp-file GOLD C366-2840-9B1A-19D0
 /// @file
 /// Ports the source selection drives, and the errors of a selection.
 #pragma once
@@ -16,6 +16,8 @@ enum class SourceError : std::uint8_t {
     MuteFailed,
     RouteFailed,
     UnmuteFailed,
+    /// The source cannot be listened to with this hardware role.
+    Unavailable,
 };
 
 /// Connects one source to the audio output.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C65D-636B-E956-A829
+// uses-cert: stamp-file GOLD 5BEC-610D-0BAC-2929
 /// @file
 /// Change of the audio source, silent and only with the analog supply on.
 #pragma once
@@ -14,13 +14,14 @@
 namespace svc {
 
 /// Keeps the current source and changes it through the ports.
-// uses-cert: stamp GOLD 4E16-B969-57B9-D755
+// uses-cert: stamp GOLD 25DE-91E7-3D49-E8AC
 class SourceSelector {
 public:
     /// Nothing is routed until sync or select. The ports must outlive this.
     SourceSelector(SourcePorts ports, AudioSource initial);
 
-    /// Changes the source; refuses while the analog supply is off.
+    /// Changes the source; refuses a source that cannot be listened to, and
+    /// any change while the analog supply is off.
     [[nodiscard]] std::expected<void, SourceError> select(AudioSource source);
 
     /// Brings the DSP in line with the chosen source; does nothing while the
@@ -29,6 +30,9 @@ public:
 
     /// The chosen source.
     [[nodiscard]] AudioSource current() const noexcept;
+
+    /// The radio band last selected, FM before any.
+    [[nodiscard]] AudioSource lastRadio() const noexcept;
 
 private:
     /// Forgets the route when the supply was switched on again.
