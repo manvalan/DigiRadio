@@ -346,7 +346,9 @@ add_library(ble_maint
   ../components/ble_maint/src/error_response.cpp
   ../components/ble_maint/src/ble_service.cpp
   ../components/ble_maint/src/session_gate.cpp
-  ../components/ble_maint/src/ble_password_endpoint.cpp)
+  ../components/ble_maint/src/ble_password_endpoint.cpp
+  ../components/ble_maint/src/compact_status.cpp
+  ../components/ble_maint/src/compact_status_endpoint.cpp)
 target_include_directories(ble_maint PUBLIC ../components/ble_maint/include)
 target_link_libraries(ble_maint PUBLIC commands boot_core)
 
@@ -571,32 +573,43 @@ add_library(dsp_core
   ../components/dsp_core/src/adau_registers.cpp
   ../components/dsp_core/src/audio_controls.cpp
   ../components/dsp_core/src/dsp_run_state.cpp
+  ../components/dsp_core/src/dsp_service.cpp
   ../components/dsp_core/src/fixed_point.cpp
+  ../components/dsp_core/src/gpio_dsp_pins.cpp
   ../components/dsp_core/src/healthy_read.cpp
   ../components/dsp_core/src/i2s_option.cpp
+  ../components/dsp_core/src/platform_errors.cpp
   ../components/dsp_core/src/program_image.cpp
   ../components/dsp_core/src/program_loader.cpp
+  ../components/dsp_core/src/rails_analog_power.cpp
   ../components/dsp_core/src/register_span.cpp
   ../components/dsp_core/src/safeload.cpp
   ../components/dsp_core/src/safeload_writer.cpp
+  ../components/dsp_core/src/spi_adau_bus.cpp
   ../components/dsp_core/src/spi_frame.cpp
   ../components/dsp_core/src/volume_ramp.cpp)
 target_include_directories(dsp_core PUBLIC ../components/dsp_core/include)
+target_link_libraries(dsp_core PUBLIC platform_core)
 
 add_executable(dsp_core_tests
   dsp_core/adau_boot_tests.cpp
   dsp_core/adau_registers_tests.cpp
   dsp_core/audio_controls_tests.cpp
   dsp_core/dsp_constants_tests.cpp
+  dsp_core/dsp_service_tests.cpp
   dsp_core/fixed_point_tests.cpp
   dsp_core/healthy_read_tests.cpp
   dsp_core/i2s_option_tests.cpp
+  dsp_core/platform_adapters_tests.cpp
   dsp_core/program_image_tests.cpp
   dsp_core/program_loader_tests.cpp
   dsp_core/safeload_tests.cpp
   dsp_core/safeload_writer_tests.cpp
   dsp_core/spi_frame_tests.cpp)
-target_link_libraries(dsp_core_tests PRIVATE dsp_core GTest::gtest_main)
+target_include_directories(dsp_core_tests PRIVATE
+  ${CMAKE_CURRENT_SOURCE_DIR})
+target_link_libraries(dsp_core_tests PRIVATE dsp_core platform_core
+  GTest::gtest_main)
 add_test(NAME dsp_core_tests COMMAND dsp_core_tests)
 
 # The committed DSP program image: the tests read it and check its digest,
@@ -753,13 +766,28 @@ add_test(NAME bt_at_line_tests COMMAND bt_at_line_tests)
 add_library(radio_core
   ../components/radio_core/src/si_command.cpp
   ../components/radio_core/src/si_reply.cpp
+  ../components/radio_core/src/dab_channel.cpp
+  ../components/radio_core/src/command_bytes.cpp
+  ../components/radio_core/src/dab_command.cpp
+  ../components/radio_core/src/reply_bytes.cpp
+  ../components/radio_core/src/dab_signal.cpp
+  ../components/radio_core/src/dab_service_list.cpp
+  ../components/radio_core/src/fm_frequency.cpp
+  ../components/radio_core/src/fm_command.cpp
+  ../components/radio_core/src/fm_signal.cpp
   ../components/radio_core/src/image_verifier.cpp
   ../components/radio_core/src/store_image_source.cpp
   ../components/radio_core/src/image_store_header.cpp
   ../components/radio_core/src/image_crc32.cpp
   ../components/radio_core/src/si_read.cpp
   ../components/radio_core/src/cts_waiter.cpp
-  ../components/radio_core/src/si_transport.cpp)
+  ../components/radio_core/src/si_transport.cpp
+  ../components/radio_core/src/boot_state.cpp
+  ../components/radio_core/src/boot_deadline.cpp
+  ../components/radio_core/src/image_streamer.cpp
+  ../components/radio_core/src/boot_parts.cpp
+  ../components/radio_core/src/boot_loader.cpp
+  ../components/radio_core/src/boot_sequence.cpp)
 target_include_directories(radio_core PUBLIC ../components/radio_core/include)
 target_link_libraries(radio_core PUBLIC platform_core)
 
@@ -777,6 +805,41 @@ add_executable(si_reply_tests radio_core/si_reply_tests.cpp)
 target_include_directories(si_reply_tests PRIVATE radio_core)
 target_link_libraries(si_reply_tests PRIVATE radio_core GTest::gtest_main)
 add_test(NAME si_reply_tests COMMAND si_reply_tests)
+
+add_executable(dab_channel_tests radio_core/dab_channel_tests.cpp)
+target_include_directories(dab_channel_tests PRIVATE radio_core)
+target_link_libraries(dab_channel_tests PRIVATE radio_core GTest::gtest_main)
+add_test(NAME dab_channel_tests COMMAND dab_channel_tests)
+
+add_executable(dab_command_tests radio_core/dab_command_tests.cpp)
+target_include_directories(dab_command_tests PRIVATE radio_core)
+target_link_libraries(dab_command_tests PRIVATE radio_core GTest::gtest_main)
+add_test(NAME dab_command_tests COMMAND dab_command_tests)
+
+add_executable(dab_signal_tests radio_core/dab_signal_tests.cpp)
+target_include_directories(dab_signal_tests PRIVATE radio_core)
+target_link_libraries(dab_signal_tests PRIVATE radio_core GTest::gtest_main)
+add_test(NAME dab_signal_tests COMMAND dab_signal_tests)
+
+add_executable(dab_service_list_tests radio_core/dab_service_list_tests.cpp)
+target_include_directories(dab_service_list_tests PRIVATE radio_core)
+target_link_libraries(dab_service_list_tests PRIVATE radio_core GTest::gtest_main)
+add_test(NAME dab_service_list_tests COMMAND dab_service_list_tests)
+
+add_executable(fm_frequency_tests radio_core/fm_frequency_tests.cpp)
+target_include_directories(fm_frequency_tests PRIVATE radio_core)
+target_link_libraries(fm_frequency_tests PRIVATE radio_core GTest::gtest_main)
+add_test(NAME fm_frequency_tests COMMAND fm_frequency_tests)
+
+add_executable(fm_command_tests radio_core/fm_command_tests.cpp)
+target_include_directories(fm_command_tests PRIVATE radio_core)
+target_link_libraries(fm_command_tests PRIVATE radio_core GTest::gtest_main)
+add_test(NAME fm_command_tests COMMAND fm_command_tests)
+
+add_executable(fm_signal_tests radio_core/fm_signal_tests.cpp)
+target_include_directories(fm_signal_tests PRIVATE radio_core)
+target_link_libraries(fm_signal_tests PRIVATE radio_core GTest::gtest_main)
+add_test(NAME fm_signal_tests COMMAND fm_signal_tests)
 
 add_executable(image_store_layout_tests radio_core/image_store_layout_tests.cpp)
 target_include_directories(image_store_layout_tests PRIVATE radio_core)
@@ -816,6 +879,29 @@ target_include_directories(si_transport_tests PRIVATE radio_core)
 target_link_libraries(si_transport_tests PRIVATE radio_core GTest::gtest_main)
 add_test(NAME si_transport_tests COMMAND si_transport_tests)
 
+add_executable(boot_state_tests radio_core/boot_state_tests.cpp)
+target_link_libraries(boot_state_tests PRIVATE radio_core GTest::gtest_main)
+add_test(NAME boot_state_tests COMMAND boot_state_tests)
+
+add_executable(image_streamer_tests radio_core/image_streamer_tests.cpp)
+target_include_directories(image_streamer_tests PRIVATE radio_core)
+target_link_libraries(image_streamer_tests PRIVATE radio_core GTest::gtest_main)
+add_test(NAME image_streamer_tests COMMAND image_streamer_tests)
+
+add_executable(boot_image_tests radio_core/boot_image_tests.cpp)
+target_include_directories(boot_image_tests PRIVATE radio_core)
+target_link_libraries(boot_image_tests PRIVATE radio_core GTest::gtest_main)
+add_test(NAME boot_image_tests COMMAND boot_image_tests)
+
+add_executable(boot_sequence_tests radio_core/boot_sequence_tests.cpp)
+target_include_directories(boot_sequence_tests PRIVATE radio_core)
+target_link_libraries(boot_sequence_tests PRIVATE radio_core GTest::gtest_main)
+add_test(NAME boot_sequence_tests COMMAND boot_sequence_tests)
+
+add_executable(boot_failure_tests radio_core/boot_failure_tests.cpp)
+target_include_directories(boot_failure_tests PRIVATE radio_core)
+target_link_libraries(boot_failure_tests PRIVATE radio_core GTest::gtest_main)
+add_test(NAME boot_failure_tests COMMAND boot_failure_tests)
 add_executable(bt_line_tests bt1058/bt_line_tests.cpp)
 target_link_libraries(bt_line_tests PRIVATE bt1058 GTest::gtest_main)
 add_test(NAME bt_line_tests COMMAND bt_line_tests)
@@ -884,6 +970,70 @@ target_include_directories(bt_power_tests PRIVATE bt1058)
 target_link_libraries(bt_power_tests PRIVATE bt1058 GTest::gtest_main)
 add_test(NAME bt_power_tests COMMAND bt_power_tests)
 
+# ---- services (chapter 10) -------------------------------------------
+# Each part has its own library and tests, so that its writer edits only
+# its own block.
+
+# Stations and presets (10.1-10.4).
+add_library(svc_stations
+  ../components/services/src/station.cpp
+  ../components/services/src/station_list.cpp
+  ../components/services/src/station_blob_codec.cpp
+  ../components/services/src/station_store.cpp)
+target_include_directories(svc_stations PUBLIC ../components/services/include)
+target_link_libraries(svc_stations PUBLIC ble_maint)
+
+add_executable(station_blob_codec_tests services/station_blob_codec_tests.cpp)
+target_link_libraries(station_blob_codec_tests PRIVATE svc_stations
+  GTest::gtest_main)
+add_test(NAME station_blob_codec_tests COMMAND station_blob_codec_tests)
+
+add_executable(station_store_tests services/station_store_tests.cpp)
+target_link_libraries(station_store_tests PRIVATE svc_stations
+  GTest::gtest_main)
+add_test(NAME station_store_tests COMMAND station_store_tests)
+
+add_executable(station_tests services/station_tests.cpp)
+target_link_libraries(station_tests PRIVATE svc_stations GTest::gtest_main)
+add_test(NAME station_tests COMMAND station_tests)
+
+add_executable(station_list_tests services/station_list_tests.cpp)
+target_link_libraries(station_list_tests PRIVATE svc_stations
+  GTest::gtest_main)
+add_test(NAME station_list_tests COMMAND station_list_tests)
+
+# Playback memory (10.5-10.6).
+add_library(svc_playback
+  ../components/services/src/playback_state.cpp
+  ../components/services/src/playback_codec.cpp
+  ../components/services/src/playback_memory.cpp)
+target_include_directories(svc_playback PUBLIC ../components/services/include)
+target_link_libraries(svc_playback PUBLIC ble_maint)
+
+add_executable(playback_state_tests services/playback_state_tests.cpp)
+target_link_libraries(playback_state_tests PRIVATE svc_playback
+  GTest::gtest_main)
+add_test(NAME playback_state_tests COMMAND playback_state_tests)
+
+add_executable(playback_codec_tests services/playback_codec_tests.cpp)
+target_link_libraries(playback_codec_tests PRIVATE svc_playback
+  GTest::gtest_main)
+add_test(NAME playback_codec_tests COMMAND playback_codec_tests)
+
+add_executable(playback_memory_tests services/playback_memory_tests.cpp)
+target_link_libraries(playback_memory_tests PRIVATE svc_playback
+  GTest::gtest_main)
+add_test(NAME playback_memory_tests COMMAND playback_memory_tests)
+
+# Source selection (10.7).
+add_library(svc_source
+  ../components/services/src/source_selector.cpp)
+target_include_directories(svc_source PUBLIC ../components/services/include)
+
+add_executable(source_selector_tests services/source_selector_tests.cpp)
+target_link_libraries(source_selector_tests PRIVATE svc_source
+  GTest::gtest_main)
+add_test(NAME source_selector_tests COMMAND source_selector_tests)
 add_executable(port_fakes_tests net_api/port_fakes_tests.cpp)
 target_link_libraries(port_fakes_tests PRIVATE net_api GTest::gtest_main)
 add_test(NAME port_fakes_tests COMMAND port_fakes_tests)
@@ -1020,6 +1170,26 @@ add_executable(spi_nor_flash_tests storage_core/spi_nor_flash_tests.cpp)
 target_link_libraries(spi_nor_flash_tests PRIVATE storage_core
   GTest::gtest_main)
 add_test(NAME spi_nor_flash_tests COMMAND spi_nor_flash_tests)
+
+# Services NVS adapter (10.8).
+add_library(svc_shell_lib
+  ../components/services_shell/src/nvs_services_store.cpp)
+target_include_directories(svc_shell_lib PUBLIC
+  ../components/services_shell/include
+  ../components/services/include)
+target_link_libraries(svc_shell_lib PUBLIC boot_shell_logic)
+
+add_executable(nvs_services_store_tests
+  services_shell/nvs_services_store_tests.cpp)
+target_link_libraries(nvs_services_store_tests PRIVATE svc_shell_lib
+  boot_shell_fakes GTest::gtest_main)
+add_test(NAME nvs_services_store_tests COMMAND nvs_services_store_tests)
+
+add_executable(no_whole_erase_tests services_shell/no_whole_erase_tests.cpp)
+target_compile_definitions(no_whole_erase_tests PRIVATE
+  DIGIRADIO_COMPONENTS_DIR="${CMAKE_CURRENT_SOURCE_DIR}/../components")
+target_link_libraries(no_whole_erase_tests PRIVATE GTest::gtest_main)
+add_test(NAME no_whole_erase_tests COMMAND no_whole_erase_tests)
 # Only the command layer may ask for a command token.
 add_test(NAME command_authority_callers COMMAND ${CMAKE_COMMAND}
   -DROOT=${CMAKE_CURRENT_SOURCE_DIR}/..
@@ -1088,3 +1258,9 @@ target_link_libraries(nvs_analog_preference_tests PRIVATE power_shell_logic
   boot_shell_fakes GTest::gtest_main)
 add_test(NAME nvs_analog_preference_tests
   COMMAND nvs_analog_preference_tests)
+
+add_executable(compact_status_tests ble_maint/compact_status_tests.cpp)
+target_include_directories(compact_status_tests PRIVATE ble_maint)
+target_link_libraries(compact_status_tests PRIVATE ble_maint
+  GTest::gtest_main)
+add_test(NAME compact_status_tests COMMAND compact_status_tests)

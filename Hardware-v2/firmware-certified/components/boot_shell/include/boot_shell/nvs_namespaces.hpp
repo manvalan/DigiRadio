@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8DFD-00F3-73CC-4DBD
+// uses-cert: stamp-file GOLD 44CE-1962-224F-A5D5
 /// @file
 /// The NVS namespaces the production may write. The namespace of the safe
 /// firmware is never in this list: the production only reads it.
@@ -20,15 +20,22 @@ constexpr char kBleMaintNamespace[] = "ble_maint";
 /// NVS namespace of the preferences of the platform.
 constexpr char kPlatformNamespace[] = "platform";
 
+/// NVS namespace of the values the services keep (stations, playback).
+constexpr char kServicesNamespace[] = "dr_svc";
+
 /// True for the namespaces the production writes and erases keys of.
-// uses-cert: stamp GOLD D77F-15ED-8B1E-D1E7
+// uses-cert: stamp GOLD 5573-D465-8177-A7D6
 constexpr bool isProductionNamespace(std::string_view name) noexcept
 {
     return name == kBootGuardNamespace || name == kWifiProdNamespace ||
-           name == kBleMaintNamespace || name == kPlatformNamespace;
+           name == kBleMaintNamespace || name == kServicesNamespace ||
+           name == kPlatformNamespace;
 }
 
 static_assert(!isProductionNamespace(boot::kSafeWifiNamespace),
               "the production must never write the safe Wi-Fi namespace");
+static_assert(std::string_view(kServicesNamespace) !=
+                  std::string_view(boot::kSafeWifiNamespace),
+              "the services must not share the safe Wi-Fi namespace");
 
 }  // namespace boot_shell
