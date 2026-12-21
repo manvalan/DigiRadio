@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1483-5F80-6FE9-89B5
+// uses-cert: stamp-file GOLD 545C-3F78-1DCD-C442
 /// @file
 /// Host tests of the analog gate, run through GPIO pin fakes that share one
 /// log, so that the order of the calls across pins shows.
@@ -13,6 +13,8 @@
 #include "fake_gpio_pin.hpp"
 #include "platform/analog_gate.hpp"
 #include "platform/explicit_command.hpp"
+#include "platform/pin_probe.hpp"
+#include "platform/pin_source.hpp"
 #include "platform/power_rails.hpp"
 #include "power_test_constants.hpp"
 
@@ -83,6 +85,23 @@ struct GateRig {
         &analog[0], &analog[1], &analog[2]};
     PowerRails rails{enable};
     AnalogGate gate{rails, analogPins};
+};
+
+/// Pin source that knows one pin, under the GPIO of the BT UART transmit.
+// uses-cert: stamp GOLD 6989-2D1B-955D-0E2F
+class OnePinSource final : public platform::IPinSource {
+public:
+    // uses-cert: stamp GOLD 79E6-32C7-9B35-E90A
+    explicit OnePinSource(IGpioPin& pin) : pin_{pin} {}
+
+    // uses-cert: stamp GOLD 2FBB-3E5B-C44F-4D75
+    [[nodiscard]] IGpioPin* pin(std::uint8_t gpio) noexcept override
+    {
+        return gpio == platform::kPinBtUartTx ? &pin_ : nullptr;
+    }
+
+private:
+    IGpioPin& pin_;
 };
 
 /// Drives every analog pin high, as a running driver would have left it.
@@ -178,4 +197,24 @@ TEST(AnalogGate, AnalogPinsAreUsableOnlyOnceTheDomainHasSettled)
     EXPECT_TRUE(rig.gate.mayUseAnalogPins(settledMs));
     EXPECT_TRUE(rig.gate.shutDown().has_value());
     EXPECT_FALSE(rig.gate.mayUseAnalogPins(settledMs));
+}
+
+// uses-cert: stamp GOLD F901-DCED-F027-5D57
+TEST(AnalogGate, ShutDownFloatsAProbedPinBeforeCuttingPower)
+{
+    GateRig rig;
+    OnePinSource source{rig.analog[1]};
+    platform::PinProbe probe{source, rig.gate};
+    const std::uint32_t settledMs = kPowerOnMs + kExpectedSettleMs;
+    ASSERT_TRUE(rig.rails.enableAnalog(kCommand, kPowerOnMs).has_value());
+    const std::string gpio = std::to_string(platform::kPinBtUartTx);
+    const auto request = platform::ProbeRequest::parse({gpio, "1", "1"});
+    ASSERT_TRUE(probe.start(request.value(), settledMs).has_value());
+    rig.log.clear();
+    ASSERT_TRUE(rig.gate.shutDown().has_value());
+    const CallLog expected{kRelease, kRelease, kRelease, kDrive};
+    EXPECT_EQ(rig.log, expected);
+    EXPECT_EQ(rig.analog[1].pin.state(), FakeGpioPin::PinState::HighZ);
+    EXPECT_TRUE(probe.tick(settledMs + 1).has_value());
+    EXPECT_FALSE(probe.busy());
 }

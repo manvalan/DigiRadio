@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0DDC-29F6-4EC4-CF18
+// uses-cert: stamp-file GOLD 3524-7F5B-5A23-81F6
 /// @file
 /// Host tests of the pin probe, run through a fake pin source.
 
@@ -68,6 +68,22 @@ protected:
     PowerRails rails_{enable_};
     AnalogGate gate_{rails_, {}};
     PinProbe probe_{source_, gate_};
+};
+
+/// Starts a probe on the pin of the analog domain and leaves it held.
+// uses-cert: stamp GOLD 7327-C91B-DD4E-54C4
+class PinProbeAnalogHeldTest : public PinProbeTest {
+protected:
+    // uses-cert: stamp GOLD 248B-2BED-4CA6-6133
+    void SetUp() override
+    {
+        PinProbeTest::SetUp();
+        const auto started =
+            probe_.start(highFor1s("11"), kTestStartMs);
+        ASSERT_TRUE(started.has_value());
+    }
+
+    FakeGpioPin& analog_ = source_.add(kTestAnalogGpio);
 };
 
 /// The same probe with the analog domain off, and one of its pins.
@@ -227,4 +243,37 @@ TEST_F(PinProbeAnalogOffTest, PinOutsideTheDomainIsDrivenWhileItIsOff)
     FakeGpioPin& digital = source_.add(kTestDigitalGpio);
     EXPECT_TRUE(probe_.start(highFor1s("37"), kTestStartMs).has_value());
     EXPECT_EQ(digital.state(), FakeGpioPin::PinState::Output);
+}
+
+// uses-cert: stamp GOLD 817E-5EC2-70C8-061A
+TEST_F(PinProbeAnalogHeldTest, DomainOffReleasesThePinBeforeTheWindowEnds)
+{
+    ASSERT_TRUE(gate_.shutDown().has_value());
+    EXPECT_TRUE(probe_.tick(kTestStartMs + 1).has_value());
+    EXPECT_EQ(analog_.state(), FakeGpioPin::PinState::HighZ);
+    EXPECT_FALSE(probe_.busy());
+}
+
+// uses-cert: stamp GOLD F7E0-C608-CF42-EA6D
+TEST_F(PinProbeAnalogHeldTest, FailedEarlyReleaseStaysHeldAndIsRetried)
+{
+    ASSERT_TRUE(gate_.shutDown().has_value());
+    analog_.failNext(PlatformError::Driver);
+    const auto failed = probe_.tick(kTestStartMs + 1);
+    ASSERT_FALSE(failed.has_value());
+    EXPECT_EQ(failed.error(), PlatformError::Driver);
+    EXPECT_TRUE(probe_.busy());
+    EXPECT_TRUE(probe_.tick(kTestStartMs + 2).has_value());
+    EXPECT_FALSE(probe_.busy());
+}
+
+// uses-cert: stamp GOLD EE8A-28C2-8DBA-991F
+TEST_F(PinProbeTest, PinOutsideTheDomainIsHeldWhenTheDomainGoesOff)
+{
+    FakeGpioPin& digital = source_.add(kTestDigitalGpio);
+    ASSERT_TRUE(probe_.start(highFor1s("37"), kTestStartMs).has_value());
+    ASSERT_TRUE(gate_.shutDown().has_value());
+    EXPECT_TRUE(probe_.tick(kTestStartMs + 1).has_value());
+    EXPECT_EQ(digital.state(), FakeGpioPin::PinState::Output);
+    EXPECT_TRUE(probe_.busy());
 }
