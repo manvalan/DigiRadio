@@ -1021,6 +1021,12 @@ add_executable(source_selector_tests services/source_selector_tests.cpp)
 target_link_libraries(source_selector_tests PRIVATE svc_source
   svc_playback GTest::gtest_main)
 add_test(NAME source_selector_tests COMMAND source_selector_tests)
+
+add_executable(source_concurrency_tests
+  services/source_concurrency_tests.cpp)
+target_link_libraries(source_concurrency_tests PRIVATE svc_source
+  GTest::gtest_main)
+add_test(NAME source_concurrency_tests COMMAND source_concurrency_tests)
 add_executable(port_fakes_tests net_api/port_fakes_tests.cpp)
 target_link_libraries(port_fakes_tests PRIVATE net_api GTest::gtest_main)
 add_test(NAME port_fakes_tests COMMAND port_fakes_tests)

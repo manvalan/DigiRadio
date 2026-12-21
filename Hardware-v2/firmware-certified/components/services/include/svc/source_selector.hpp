@@ -1,10 +1,11 @@
-// uses-cert: stamp-file GOLD AC25-F0CF-462C-9B9A
+// uses-cert: stamp-file GOLD 0F77-2B74-D147-DA97
 /// @file
 /// Change of the audio source, silent and only with the analog supply on.
 #pragma once
 
 #include <cstdint>
 #include <expected>
+#include <mutex>
 
 #include "svc/audio_source.hpp"
 #include "svc/output_gate.hpp"
@@ -14,16 +15,19 @@
 
 namespace svc {
 
-/// Keeps the current source and changes it through the ports.
-// uses-cert: stamp GOLD 1F66-1430-16E4-E27E
-class SourceSelector final : public IStandby {
+/// Keeps the current source and changes it through the ports. Any task may
+/// call it: what changes the sound takes the mutex, what reads the source
+/// does not wait.
+// uses-cert: stamp GOLD F34E-CCA0-5DCD-C609
+class SourceSelector final : public ISourceSelect, public IStandby {
 public:
     /// Nothing is routed until sync or select. The ports must outlive this.
     SourceSelector(SourcePorts ports, AudioSource initial);
 
     /// Changes the source; refuses a source that cannot be listened to, and
     /// any change while the analog supply is off.
-    [[nodiscard]] std::expected<void, SourceError> select(AudioSource source);
+    [[nodiscard]] std::expected<void, SourceError> select(
+        AudioSource source) override;
 
     /// Brings the DSP in line with the chosen source; does nothing while the
     /// analog supply is off.
@@ -40,10 +44,10 @@ public:
     [[nodiscard]] std::expected<void, SourceError> leave() override;
 
     /// The chosen source.
-    [[nodiscard]] AudioSource current() const noexcept;
+    [[nodiscard]] AudioSource current() const noexcept override;
 
     /// The radio band last selected, FM before any.
-    [[nodiscard]] AudioSource lastRadio() const noexcept;
+    [[nodiscard]] AudioSource lastRadio() const noexcept override;
 
 private:
     /// Forgets route and standby when the supply was switched on again.
@@ -63,6 +67,7 @@ private:
     OutputGate gate_;
     RouteKeeper keeper_;
     std::uint32_t powerCycle_{0};
+    std::mutex mutex_;
 };
 
 }  // namespace svc

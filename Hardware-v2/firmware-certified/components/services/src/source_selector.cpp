@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A0BA-B909-302A-A352
+// uses-cert: stamp-file GOLD 9866-2673-E0D2-CBCF
 /// @file
 /// Change of the audio source.
 
@@ -23,7 +23,7 @@ bool isSelectable(AudioSource source)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 656D-2A7B-748D-EEA6
+// uses-cert: stamp GOLD 7A7D-0508-E863-DAE9
 SourceSelector::SourceSelector(SourcePorts ports, AudioSource initial)
     : ports_(ports),
       gate_(ports.mute),
@@ -32,9 +32,10 @@ SourceSelector::SourceSelector(SourcePorts ports, AudioSource initial)
 {
 }
 
-// uses-cert: stamp GOLD D9C4-A499-17D8-35C6
+// uses-cert: stamp GOLD E558-8DF7-E7C0-E1AA
 std::expected<void, SourceError> SourceSelector::select(AudioSource source)
 {
+    const std::lock_guard lock(mutex_);
     if (!isSelectable(source)) {
         return std::unexpected(SourceError::Unavailable);
     }
@@ -48,9 +49,10 @@ std::expected<void, SourceError> SourceSelector::select(AudioSource source)
     return switchTo(source);
 }
 
-// uses-cert: stamp GOLD B405-DBA3-9E33-66CB
+// uses-cert: stamp GOLD D9BC-B77E-6D1E-30DC
 std::expected<void, SourceError> SourceSelector::sync()
 {
+    const std::lock_guard lock(mutex_);
     if (!ports_.analog.analogOn()) {
         return {};
     }
@@ -61,19 +63,19 @@ std::expected<void, SourceError> SourceSelector::sync()
     return gate_.openIfLeftMuted();
 }
 
-// uses-cert: stamp GOLD FCFB-E469-83AF-D019
+// uses-cert: stamp GOLD A5DB-1F83-CB7A-DC40
 AudioSource SourceSelector::current() const noexcept
 {
     return keeper_.current();
 }
 
-// uses-cert: stamp GOLD 428F-33BA-66E3-9ED5
+// uses-cert: stamp GOLD 4898-251E-2181-EB19
 AudioSource SourceSelector::lastRadio() const noexcept
 {
     return keeper_.lastRadio();
 }
 
-// uses-cert: stamp GOLD 63A5-3B28-DDA7-B8C1
+// uses-cert: stamp GOLD B725-0F4A-BC8D-330F
 void SourceSelector::refreshPower()
 {
     const std::uint32_t cycles = ports_.analog.powerCycles();
@@ -84,7 +86,7 @@ void SourceSelector::refreshPower()
     }
 }
 
-// uses-cert: stamp GOLD 5480-4EE9-15C7-53EC
+// uses-cert: stamp GOLD F03F-9A9F-2EDA-872E
 std::expected<void, SourceError> SourceSelector::switchTo(AudioSource target)
 {
     if (!gate_.close()) {
@@ -102,9 +104,10 @@ std::expected<void, SourceError> SourceSelector::switchTo(AudioSource target)
     return opened;
 }
 
-// uses-cert: stamp GOLD 644E-555A-9CB8-E795
+// uses-cert: stamp GOLD AFE0-82ED-EBD8-1B49
 std::expected<void, SourceError> SourceSelector::reapply()
 {
+    const std::lock_guard lock(mutex_);
     if (!ports_.analog.analogOn()) {
         return std::unexpected(SourceError::AnalogOff);
     }
@@ -113,7 +116,7 @@ std::expected<void, SourceError> SourceSelector::reapply()
     return switchTo(keeper_.current());
 }
 
-// uses-cert: stamp GOLD 8498-2C84-2A91-E1FF
+// uses-cert: stamp GOLD 00F7-535A-03E8-87A4
 std::expected<void, SourceError> SourceSelector::abortSwitch()
 {
     // A DSP still without its start-up volume is not reopened. Otherwise the
@@ -125,7 +128,7 @@ std::expected<void, SourceError> SourceSelector::abortSwitch()
     return std::unexpected(SourceError::MuteFailed);
 }
 
-// uses-cert: stamp GOLD 0D04-EF2D-FFC7-693D
+// uses-cert: stamp GOLD 1170-ECFF-CA85-3CF4
 std::expected<void, SourceError> SourceSelector::applyDueVolume()
 {
     if (keeper_.state() != RouteState::VolumeDue) {
@@ -139,9 +142,10 @@ std::expected<void, SourceError> SourceSelector::applyDueVolume()
     return {};
 }
 
-// uses-cert: stamp GOLD 797C-4A5E-9A23-8A3F
+// uses-cert: stamp GOLD 21CE-7E74-DAC2-AF8A
 std::expected<void, SourceError> SourceSelector::enter()
 {
+    const std::lock_guard lock(mutex_);
     if (!ports_.analog.analogOn()) {
         return std::unexpected(SourceError::AnalogOff);
     }
@@ -156,9 +160,10 @@ std::expected<void, SourceError> SourceSelector::enter()
     return {};
 }
 
-// uses-cert: stamp GOLD AFF1-0D1F-32F3-DD54
+// uses-cert: stamp GOLD BB61-E4E9-B1BB-ABA0
 std::expected<void, SourceError> SourceSelector::leave()
 {
+    const std::lock_guard lock(mutex_);
     refreshPower();
     if (!gate_.inStandby()) {
         return {};
