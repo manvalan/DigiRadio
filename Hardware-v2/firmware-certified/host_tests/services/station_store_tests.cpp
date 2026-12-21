@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 77CE-1790-834E-A22F
+// uses-cert: stamp-file GOLD 9AF7-BB29-5AE7-0FFE
 /// @file
 /// Tests of the station list kept in the key-value store.
 #include <gtest/gtest.h>
@@ -126,11 +126,12 @@ TEST(StationStoreTest, ReportsAFailedRead)
 }
 
 /// One change, one write, and the written bytes hold the new list.
-// uses-cert: stamp GOLD D1ED-59D6-0052-948B
+// uses-cert: stamp GOLD E594-4540-365F-158B
 TEST(StationStoreTest, SavesOnceOnAdd)
 {
     FakeKeyValueStore flash;
     StationStore store(flash);
+    ASSERT_TRUE(store.load().has_value());
     ASSERT_TRUE(store.add(numbered(0)).has_value());
     EXPECT_EQ(flash.state().writes, 1);
     EXPECT_EQ(flash.state().values[svc::kStationsKey], savedBlob());
@@ -140,11 +141,12 @@ TEST(StationStoreTest, SavesOnceOnAdd)
 }
 
 /// When the write fails the station is not added.
-// uses-cert: stamp GOLD FDB3-D25B-1D9D-1061
+// uses-cert: stamp GOLD 6E84-4775-7AEB-088D
 TEST(StationStoreTest, KeepsTheListWhenAddCannotBeSaved)
 {
     FakeKeyValueStore flash;
     StationStore store(flash);
+    ASSERT_TRUE(store.load().has_value());
     ASSERT_TRUE(store.add(numbered(0)).has_value());
     flash.state().writeFailure = svc::StoreError::WriteFailed;
     EXPECT_EQ(store.add(numbered(1)).error(),
@@ -153,11 +155,12 @@ TEST(StationStoreTest, KeepsTheListWhenAddCannotBeSaved)
 }
 
 /// A change the list refuses is not written, and reading writes nothing.
-// uses-cert: stamp GOLD 9796-9D8B-BB21-A12C
+// uses-cert: stamp GOLD 5342-80C1-B62B-6526
 TEST(StationStoreTest, WritesNothingWhenTheListRefuses)
 {
     FakeKeyValueStore flash;
     StationStore store(flash);
+    ASSERT_TRUE(store.load().has_value());
     for (std::size_t number = 0; number < kListCapacity; ++number) {
         ASSERT_TRUE(store.add(numbered(number)).has_value());
     }
@@ -169,11 +172,12 @@ TEST(StationStoreTest, WritesNothingWhenTheListRefuses)
 }
 
 /// Removal is saved; a failed or refused removal leaves list and flash.
-// uses-cert: stamp GOLD 9346-1828-889B-95ED
+// uses-cert: stamp GOLD 4B2B-4A7B-A366-BF6F
 TEST(StationStoreTest, RemovesAndSavesOrKeepsTheList)
 {
     FakeKeyValueStore flash;
     StationStore store(flash);
+    ASSERT_TRUE(store.load().has_value());
     fillFew(store);
     ASSERT_TRUE(store.removeAt(1).has_value());
     EXPECT_EQ(order(store), orderOf(0U, kThird, kFourth));
@@ -187,11 +191,12 @@ TEST(StationStoreTest, RemovesAndSavesOrKeepsTheList)
 }
 
 /// A move is saved; a failed or refused move leaves list and flash.
-// uses-cert: stamp GOLD 21C7-DE1F-97F9-C2D5
+// uses-cert: stamp GOLD FFFF-6181-44B5-6766
 TEST(StationStoreTest, ReordersAndSavesOrKeepsTheList)
 {
     FakeKeyValueStore flash;
     StationStore store(flash);
+    ASSERT_TRUE(store.load().has_value());
     fillFew(store);
     ASSERT_TRUE(store.reorder(0, kThird).has_value());
     EXPECT_EQ(order(store), orderOf(1U, kThird, 0U, kFourth));
@@ -209,11 +214,12 @@ TEST(StationStoreTest, ReordersAndSavesOrKeepsTheList)
 }
 
 /// The store works through the port the network endpoints use.
-// uses-cert: stamp GOLD 0BFD-CF94-92B7-911F
+// uses-cert: stamp GOLD 2260-E6A1-4E71-10AD
 TEST(StationStoreTest, WorksThroughThePort)
 {
     FakeKeyValueStore flash;
     StationStore store(flash);
+    ASSERT_TRUE(store.load().has_value());
     svc::IStationStore& port = store;
     ASSERT_TRUE(port.add(numbered(0)).has_value());
     ASSERT_TRUE(port.add(numbered(1)).has_value());
@@ -221,4 +227,40 @@ TEST(StationStoreTest, WorksThroughThePort)
     ASSERT_TRUE(port.removeAt(0).has_value());
     ASSERT_EQ(port.list().size(), 1);
     EXPECT_EQ(port.list()[0].fmKhz(), numbered(0).fmKhz());
+}
+
+/// A list that could not be read is never written over: after a damaged
+/// blob, an unknown version (an older firmware after a rollback) or a read
+/// error, every change is refused and the saved bytes stay as they are.
+// uses-cert: stamp GOLD DB21-DF27-DEB1-34E3
+TEST(StationStoreTest, NeverWritesOverAListItCouldNotRead)
+{
+    auto damaged = savedBlob();
+    damaged.back() ^= 1;
+    FakeKeyValueStore flash;
+    flash.state().values[svc::kStationsKey] = damaged;
+    StationStore store(flash);
+    EXPECT_FALSE(store.load().has_value());
+    EXPECT_EQ(store.add(numbered(1)).error(),
+              StationListError::PersistFailed);
+    EXPECT_EQ(flash.state().writes, 0);
+    EXPECT_EQ(flash.state().values[svc::kStationsKey], damaged);
+}
+
+/// A read error blocks the changes too, until a load succeeds.
+// uses-cert: stamp GOLD 6D34-C288-0EDA-EE55
+TEST(StationStoreTest, ChangesWaitForASuccessfulLoad)
+{
+    FakeKeyValueStore flash;
+    flash.state().readFailure = svc::StoreError::ReadFailed;
+    StationStore store(flash);
+    EXPECT_EQ(store.add(numbered(0)).error(),
+              StationListError::PersistFailed);
+    EXPECT_EQ(store.load().error(), StationLoadError::ReadFailed);
+    EXPECT_EQ(store.add(numbered(0)).error(),
+              StationListError::PersistFailed);
+    flash.state().readFailure.reset();
+    ASSERT_TRUE(store.load().has_value());
+    EXPECT_TRUE(store.add(numbered(0)).has_value());
+    EXPECT_EQ(flash.state().writes, 1);
 }

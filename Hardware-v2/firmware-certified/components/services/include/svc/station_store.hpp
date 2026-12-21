@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6AD4-CFFA-45B9-FCB7
+// uses-cert: stamp-file GOLD 7E94-4491-DF84-4862
 /// @file
 /// The station list, kept in the key-value store.
 #pragma once
@@ -16,11 +16,16 @@ namespace svc {
 /// Why the saved list could not be loaded.
 enum class StationLoadError : std::uint8_t { ReadFailed, Corrupt };
 
+/// Whether the list in memory is the saved one. Until a load succeeds the
+/// saved bytes are unknown, so no change may write over them.
+enum class StationListOrigin : std::uint8_t { NotLoaded, Loaded };
+
 /// Station list in RAM, backed by the stored blob.
-// uses-cert: stamp GOLD CA2A-1CBD-F2C8-97F4
+// uses-cert: stamp GOLD EEDF-6A45-51D6-683E
 class StationStore final : public IStationStore {
 public:
-    /// Starts empty; load() brings in the saved list.
+    /// Starts empty and refuses changes until load() succeeds, so a list it
+    /// could not read is never written over.
     explicit StationStore(IKeyValueStore& store);
 
     /// Takes the saved list. On error the list is empty and the stored
@@ -49,6 +54,7 @@ private:
 
     IKeyValueStore& store_;
     StationList list_;
+    StationListOrigin origin_{StationListOrigin::NotLoaded};
 };
 
 }  // namespace svc
