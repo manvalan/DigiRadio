@@ -665,3 +665,17 @@ add_executable(bt_settings_tests bt1058/bt_settings_tests.cpp)
 target_include_directories(bt_settings_tests PRIVATE bt1058)
 target_link_libraries(bt_settings_tests PRIVATE bt1058 GTest::gtest_main)
 add_test(NAME bt_settings_tests COMMAND bt_settings_tests)
+
+# Services NVS adapter (10.8).
+add_library(svc_shell_lib
+  ../components/services_shell/src/nvs_services_store.cpp)
+target_include_directories(svc_shell_lib PUBLIC
+  ../components/services_shell/include
+  ../components/services/include)
+target_link_libraries(svc_shell_lib PUBLIC boot_shell_logic)
+
+add_executable(nvs_services_store_tests
+  services_shell/nvs_services_store_tests.cpp)
+target_link_libraries(nvs_services_store_tests PRIVATE svc_shell_lib
+  boot_shell_fakes GTest::gtest_main)
+add_test(NAME nvs_services_store_tests COMMAND nvs_services_store_tests)
