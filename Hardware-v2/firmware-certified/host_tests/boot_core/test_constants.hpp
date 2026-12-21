@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B78B-84B1-2725-80C1
+// uses-cert: stamp-file GOLD C85D-CDA0-66D8-9FB9
 /// @file
 /// Constants used only by the host tests of the boot core.
 #pragma once
@@ -44,5 +44,20 @@ constexpr std::size_t kRecheckedPeriods = 3;
 
 /// Delay the Architect set before a board with no way in leaves for safe.
 constexpr std::uint32_t kExpectedNoCredentialsDelayMs = 120000;
+
+/// A press that starts too late to complete inside the recovery window.
+constexpr std::uint32_t kLatePressMs = 2500;
+
+/// Last sample of the recovery window, one poll before it closes.
+constexpr std::uint32_t kLastSamplePressMs = 4980;
+
+/// Release of a late press, after the window has closed.
+constexpr std::uint32_t kReleaseAfterWindowMs = 5500;
+
+/// Wait after which that release is confirmed by the debounce.
+constexpr std::uint32_t kReleaseSeenMs = 5520;
+
+/// Longest the sampling of the button may last: window plus hold.
+constexpr std::uint32_t kExpectedSamplingLimitMs = 8000;
 
 }  // namespace boot_test

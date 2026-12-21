@@ -1,0 +1,131 @@
+// uses-cert: stamp-file GOLD 9E6F-4D70-AFB4-4202
+/// @file
+/// Fakes of one whole board and the fixture that wires the application over
+/// them, shared by the host tests of the start order.
+#pragma once
+
+#include <cstddef>
+#include <cstdint>
+
+#include <gtest/gtest.h>
+
+#include "boot/application.hpp"
+#include "boot/boot_constants.hpp"
+#include "boot/boot_loop_guard.hpp"
+#include "boot/button.hpp"
+#include "boot/health_report.hpp"
+#include "fakes.hpp"
+#include "fakes_io.hpp"
+#include "self_test_fixtures.hpp"
+
+/// Index of the first OTA slot.
+inline constexpr std::uint8_t kFirstSlot = 0;
+
+/// Index of the second OTA slot, where the safe image lives.
+inline constexpr std::uint8_t kSecondSlot = 1;
+
+/// Samples taken with no press: the window, and the one that closes it.
+inline constexpr std::size_t kWindowSamples =
+    boot::kRecoveryWindowMs / boot::kButtonPollMs + 1;
+
+/// Health of a board that is working, with the given uptime.
+// uses-cert: stamp GOLD 8A36-C404-2182-3E52
+inline boot::HealthReport healthAt(std::uint32_t uptimeMs)
+{
+    boot::HealthReport report{};
+    report.snapshot = boot::HealthSnapshot{uptimeMs, true, true, false,
+                                           boot::HistoryHealth::Ok};
+    report.reset = boot::ResetKind::PowerOn;
+    return report;
+}
+
+/// Fakes of the recovery window: the button, the wait, the slots and the
+/// boot control.
+// uses-cert: stamp GOLD F925-638F-9291-790B
+class RecoveryFakes {
+public:
+    /// Binds the fakes to the log, with a button that reads the given level.
+    // uses-cert: stamp GOLD 0C9C-81EE-FD98-5A97
+    RecoveryFakes(fakes::CallLog& log, boot::ButtonLevel level)
+        : button(log, level), delay(log), slots(log), control(log)
+    {
+    }
+
+    /// Collaborators of the recovery window, as the application takes them.
+    // uses-cert: stamp GOLD 09A0-8377-95D0-E757
+    [[nodiscard]] boot::RecoveryServices services()
+    {
+        return boot::RecoveryServices{button, delay, slots, control};
+    }
+
+    fakes::FakeButton button;
+    fakes::FakeDelay delay;
+    fakes::FakeSlotTable slots;
+    fakes::FakeBootControl control;
+};
+
+/// Fakes of the network start: the credentials, the station and the server.
+// uses-cert: stamp GOLD 00AC-E013-C1D8-293F
+class NetworkFakes {
+public:
+    /// Binds the fakes to the shared log.
+    // uses-cert: stamp GOLD CE3F-46E4-7053-4860
+    explicit NetworkFakes(fakes::CallLog& log)
+        : stack(log), credentials(log), wifi(log), http(log)
+    {
+    }
+
+    /// Collaborators of the network start, as the application takes them.
+    // uses-cert: stamp GOLD B174-343C-FBE9-458A
+    [[nodiscard]] boot::NetworkServices services()
+    {
+        return boot::NetworkServices{stack, credentials, wifi, http, presence,
+                                     stackStatus};
+    }
+
+    fakes::FakeNetworkStack stack;
+    fakes::FakeCredentialSource credentials;
+    fakes::FakeWifi wifi;
+    fakes::FakeHttpListener http;
+    boot::CredentialPresenceCell presence;
+    boot::NetworkStackStatusCell stackStatus;
+};
+
+/// Every fake of one board, with the application built over them.
+// uses-cert: stamp GOLD 069D-BE9C-B439-E672
+class ApplicationTest : public ::testing::Test {
+protected:
+    /// Board whose recovery button reads the given level.
+    // uses-cert: stamp GOLD C1E2-067B-B7AC-654E
+    explicit ApplicationTest(
+        boot::ButtonLevel level = boot::ButtonLevel::Released)
+        : recovery_(log_, level)
+    {
+        fakes::arrangeProductionRunningBesideSafe(recovery_.slots);
+        health_.setReport(healthAt(boot::kStabilityWindowMs));
+        selfTest_.setReport(fixtures::passedReport());
+    }
+
+    /// Application over the board's fakes.
+    // uses-cert: stamp GOLD 8400-7766-168A-CEFF
+    boot::Application application()
+    {
+        return boot::Application(services());
+    }
+
+    /// Services that wire the fakes of this board.
+    // uses-cert: stamp GOLD BB5D-9975-9446-3B13
+    boot::Services services()
+    {
+        return boot::Services{guard_, recovery_.services(),
+                              network_.services(), health_, selfTest_};
+    }
+
+    fakes::CallLog log_;
+    fakes::FakeResetHistory history_{log_};
+    boot::BootLoopGuard guard_{history_, boot::kMaxAbnormalResets};
+    RecoveryFakes recovery_;
+    NetworkFakes network_{log_};
+    fakes::FakeHealthSource health_;
+    fakes::FakeSelfTestSource selfTest_;
+};

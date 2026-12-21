@@ -8,14 +8,14 @@
 
 namespace boot {
 
-// uses-cert: stamp GOLD D72F-34B7-05AD-60D8
+// uses-cert: stamp GOLD F73E-0594-63F5-B0C5
 RecoveryButtonTimeline::RecoveryButtonTimeline(std::uint32_t windowMs,
                                                std::uint32_t holdMs) noexcept
     : windowMs_(windowMs), holdMs_(holdMs)
 {
 }
 
-// uses-cert: stamp GOLD B179-0674-4CC4-E295
+// uses-cert: stamp GOLD 19AF-A5A8-CD21-9E1C
 void RecoveryButtonTimeline::sample(std::uint32_t elapsedMs,
                                     ButtonLevel level) noexcept
 {
@@ -32,7 +32,7 @@ void RecoveryButtonTimeline::sample(std::uint32_t elapsedMs,
     }
 }
 
-// uses-cert: stamp GOLD 0392-013E-0B98-3D24
+// uses-cert: stamp GOLD 97C8-581F-2E75-5906
 ButtonAction RecoveryButtonTimeline::action() const noexcept
 {
     if (phase_ == Phase::Completed) {
@@ -44,7 +44,7 @@ ButtonAction RecoveryButtonTimeline::action() const noexcept
     return ButtonAction::Waiting;
 }
 
-// uses-cert: stamp GOLD F294-A4AA-63D8-322F
+// uses-cert: stamp GOLD C02E-08ED-394A-C08C
 void RecoveryButtonTimeline::reset() noexcept
 {
     phase_ = Phase::Armed;
@@ -52,7 +52,7 @@ void RecoveryButtonTimeline::reset() noexcept
     releasedRun_ = 0;
 }
 
-// uses-cert: stamp GOLD 863B-7C98-8232-8A04
+// uses-cert: stamp GOLD 42EA-1AEB-000A-C0D4
 void RecoveryButtonTimeline::sampleArmed(std::uint32_t elapsedMs,
                                          ButtonLevel level) noexcept
 {
@@ -63,7 +63,7 @@ void RecoveryButtonTimeline::sampleArmed(std::uint32_t elapsedMs,
     }
 }
 
-// uses-cert: stamp GOLD 8894-B5BD-61DE-3311
+// uses-cert: stamp GOLD 0CE5-C896-2668-2A32
 void RecoveryButtonTimeline::samplePressing(std::uint32_t elapsedMs,
                                             ButtonLevel level) noexcept
 {
@@ -79,7 +79,7 @@ void RecoveryButtonTimeline::samplePressing(std::uint32_t elapsedMs,
     }
 }
 
-// uses-cert: stamp GOLD C878-E710-461D-B763
+// uses-cert: stamp GOLD 96B9-296E-3488-F72E
 void RecoveryButtonTimeline::startPress(std::uint32_t elapsedMs) noexcept
 {
     pressedSinceMs_ = elapsedMs;
@@ -87,21 +87,21 @@ void RecoveryButtonTimeline::startPress(std::uint32_t elapsedMs) noexcept
     phase_ = Phase::Pressing;
 }
 
-// uses-cert: stamp GOLD 37DD-B99F-D7D3-F3CB
+// uses-cert: stamp GOLD 6BDC-8F0F-A60B-77F3
 void RecoveryButtonTimeline::releasePress(std::uint32_t elapsedMs) noexcept
 {
     releasedRun_ = 0;
     phase_ = windowClosed(elapsedMs) ? Phase::Expired : Phase::Armed;
 }
 
-// uses-cert: stamp GOLD 0D49-0E33-2F06-6C31
+// uses-cert: stamp GOLD 9B6E-FB21-4FDA-73BD
 bool RecoveryButtonTimeline::windowClosed(
     std::uint32_t elapsedMs) const noexcept
 {
     return elapsedMs >= windowMs_;
 }
 
-// uses-cert: stamp GOLD F1D3-5654-4046-0E8D
+// uses-cert: stamp GOLD 79B0-7002-76C3-2765
 std::uint32_t RecoveryButtonTimeline::heldMs(
     std::uint32_t elapsedMs) const noexcept
 {

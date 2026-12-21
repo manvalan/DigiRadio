@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5BBE-20CE-1A28-366A
+// uses-cert: stamp-file GOLD 0049-6ABB-E6DB-035E
 /// @file
 /// Timing and policy values of the boot path.
 #pragma once
@@ -12,9 +12,14 @@ namespace boot {
 /// safe image.
 constexpr std::uint32_t kRecoveryWindowMs = 5000;
 
-/// Time BOOT must stay pressed inside the recovery window to pick the safe
-/// image.
+/// Time BOOT must stay pressed to pick the safe image. The press must start
+/// inside the recovery window; the hold may end after it.
 constexpr std::uint32_t kRecoveryHoldMs = 3000;
+
+/// Hard end of the sampling of the button: the latest a press that started
+/// inside the window can complete its hold.
+constexpr std::uint32_t kRecoverySamplingLimitMs =
+    kRecoveryWindowMs + kRecoveryHoldMs;
 
 /// Sampling period of the BOOT button during the recovery window.
 constexpr std::uint32_t kButtonPollMs = 20;

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D02A-FB5B-60FF-E6C0
+// uses-cert: stamp-file GOLD B132-DB26-D5CC-DDD2
 /// @file
 /// Start order of the boot path, in the order the boot must follow.
 
@@ -53,18 +53,18 @@ std::expected<void, BootError> Application::confirmTick(std::uint32_t nowMs)
     return stepped ? supervised : stepped;
 }
 
-// uses-cert: stamp GOLD AE28-64BE-08B9-DD3B
+// uses-cert: stamp GOLD 8959-2E05-A6CE-EE6C
 bool Application::runRecoveryWindow()
 {
-    for (std::uint32_t elapsed = 0; elapsed < kRecoveryWindowMs;
+    for (std::uint32_t elapsed = 0; elapsed < kRecoverySamplingLimitMs;
          elapsed += kButtonPollMs) {
         timeline_.sample(elapsed, services_.recovery.button.read());
-        if (timeline_.action() == ButtonAction::GoToSafe) {
-            return true;
+        if (timeline_.action() != ButtonAction::Waiting) {
+            break;
         }
         services_.recovery.delay.waitMs(kButtonPollMs);
     }
-    return false;
+    return timeline_.action() == ButtonAction::GoToSafe;
 }
 
 // uses-cert: stamp GOLD 4845-EEA9-EAB9-6846

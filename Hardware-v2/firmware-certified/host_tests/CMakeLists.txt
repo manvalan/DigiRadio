@@ -161,6 +161,12 @@ add_executable(application_tests boot_core/application_tests.cpp)
 target_link_libraries(application_tests PRIVATE boot_core GTest::gtest_main)
 add_test(NAME application_tests COMMAND application_tests)
 
+add_executable(application_recovery_tests
+  boot_core/application_recovery_tests.cpp)
+target_link_libraries(application_recovery_tests
+  PRIVATE boot_core GTest::gtest_main)
+add_test(NAME application_recovery_tests COMMAND application_recovery_tests)
+
 add_library(boot_shell_logic
   ../components/boot_shell/src/ota_subtypes.cpp
   ../components/boot_shell/src/idf_boot_state_query.cpp
