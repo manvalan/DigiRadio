@@ -1,4 +1,5 @@
-## Managed components of net_shell. Same version rule as the legacy
-## Software/main/idf_component.yml.
+## Managed components of net_shell. The legacy
+## Software/main/idf_component.yml takes any version ('*'); here the
+## version is pinned exactly, so that builds are reproducible.
 dependencies:
-  espressif/mdns: '*'
+  espressif/mdns: '==1.16.1'

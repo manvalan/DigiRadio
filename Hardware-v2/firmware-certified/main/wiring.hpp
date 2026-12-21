@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 92EF-6D96-D4E8-8241
+// uses-cert: stamp-file GOLD 2B16-2516-335A-8F19
 /// @file
 /// Composition root of the boot path: the ESP-IDF seams, the boot classes and
 /// the order in which they are wired. Each group is built from the groups
@@ -9,6 +9,7 @@
 #include "ble_maint/ble_password_endpoint.hpp"
 #include "ble_maint/ble_service.hpp"
 #include "ble_maint/brute_force_guard.hpp"
+#include "ble_maint/compact_status_endpoint.hpp"
 #include "ble_maint/hash_password_check.hpp"
 #include "ble_maint/password_record_factory.hpp"
 #include "ble_maint/physical_presence.hpp"
@@ -349,11 +350,11 @@ struct Foundations {
     Maintenance maintenance;
 };
 
-// uses-cert: stamp GOLD 6B26-A0EC-A4E8-DE60
+// uses-cert: stamp GOLD FB8B-F809-A257-B644
 struct BleSideParts {
     /// Password store, Wi-Fi credential sink and guard of the maintenance.
     Maintenance& maintenance;
-    /// Health and recovery endpoints that the BLE commands reuse.
+    /// Health source of the status and recovery endpoint the BLE reuses.
     Web& web;
     /// The station, to choose the advertising.
     Link& link;
@@ -361,13 +362,15 @@ struct BleSideParts {
     Supervision& supervision;
 };
 
-// uses-cert: stamp GOLD B66D-A627-E983-B014
+// uses-cert: stamp GOLD 2662-A8FF-DAC4-7656
 struct BleSide {
     /// Builds the BLE maintenance over the parts it is given.
     explicit BleSide(const BleSideParts& parts);
 
     /// wifi-set command: stores new production credentials.
     ble_maint::WifiSetEndpoint wifiSet;
+    /// status command: the compact status, over the health source.
+    ble_maint::CompactStatusEndpoint status;
     /// Runs the four admitted commands and refuses the rest.
     ble_maint::BleCommandRouter router;
     /// Admits new sessions according to the failed ones.

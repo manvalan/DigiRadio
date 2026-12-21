@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 82C0-5A1B-A3C5-8807
+// uses-cert: stamp-file GOLD 40AE-9838-C284-B946
 /// @file
 /// Construction of the boot path groups, in dependency order, and the start
 /// of the boot once every group exists.
@@ -215,12 +215,13 @@ Foundations::Foundations(Seams& seams)
 {
 }
 
-/// The BLE commands reuse the health and recovery endpoints of the web side
-/// and store new credentials in the production namespace.
-// uses-cert: stamp GOLD 9520-9B1C-0C16-BEA9
+/// The BLE status reads the health source of the web side; the safe restart is
+/// its recovery endpoint; new credentials go to the production namespace.
+// uses-cert: stamp GOLD 4928-C1FF-C74B-D323
 BleSide::BleSide(const BleSideParts& parts)
     : wifiSet(parts.maintenance.stores.wifi),
-      router(ble_maint::BleEndpoints{parts.web.healthEndpoint, wifiSet,
+      status(parts.web.bridge, boot::BuildInfo{kFirmwareName}),
+      router(ble_maint::BleEndpoints{status, wifiSet,
                                      parts.web.recoveryEndpoint}),
       gate(parts.maintenance.guarding.guard,
            parts.maintenance.guarding.clock),

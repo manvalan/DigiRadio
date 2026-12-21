@@ -1,19 +1,29 @@
-// uses-cert: stamp-file GOLD 71C8-8ED3-96C5-6FAB
+// uses-cert: stamp-file GOLD 75BC-39E0-F6DB-15E0
 /// @file
-/// Pieces shared by the builders of the Si4684 commands.
+/// Helpers that fill a command, shared by the command builders.
 #pragma once
 
+#include <cstddef>
 #include <cstdint>
 
 #include "radio/si_command.hpp"
 
-namespace radio::detail {
+namespace radio {
 
-/// Command that starts with the opcode and ARG1.
-[[nodiscard]] SiCommand startCommand(std::uint8_t opcode,
-                                     std::uint8_t arg1) noexcept;
+/// Command that starts with the opcode and its ARG1.
+[[nodiscard]] SiCommand withArg1(std::uint8_t opcode,
+                                 std::uint8_t arg1) noexcept;
+
+/// Command that is the opcode and a zero ARG1.
+[[nodiscard]] SiCommand withoutArguments(std::uint8_t opcode) noexcept;
 
 /// Adds a 16-bit number, low byte first.
 void appendLe16(SiCommand& command, std::uint16_t value) noexcept;
 
-}  // namespace radio::detail
+/// Adds a 32-bit number, low byte first.
+void appendLe32(SiCommand& command, std::uint32_t value) noexcept;
+
+/// Adds count zero bytes.
+void appendZeros(SiCommand& command, std::size_t count) noexcept;
+
+}  // namespace radio
