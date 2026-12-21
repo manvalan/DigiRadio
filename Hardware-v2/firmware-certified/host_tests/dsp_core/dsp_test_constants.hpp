@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0871-932B-A896-DF67
+// uses-cert: stamp-file GOLD 51DF-5D34-2B07-4519
 /// @file
 /// Expected values of the ADAU1452 host tests, kept here so that the test
 /// sources hold no number.
@@ -439,5 +439,61 @@ constexpr std::size_t kEqWrites = 7;
 constexpr std::size_t kTargetWrite = 5;
 constexpr std::size_t kCountWrite = 6;
 constexpr std::int32_t kEqWordCount = 5;
+
+/// SigmaStudio+ frames in the legacy layout, spelled out byte by byte.
+/// Write of eight bytes to 0x0010.
+constexpr std::array<std::uint8_t, 22> kSigmaWriteFrame{0x09, 0x00, 0x00,
+    0x00, 0x00, 0x00, 0x16, 0x00, 0x00, 0x00, 0x00, 0x08, 0x00, 0x10,
+    0x11, 0x12, 0x13, 0x14, 0x15, 0x16, 0x17, 0x18};
+/// Payload of kSigmaWriteFrame.
+constexpr std::array<std::uint8_t, 8> kSigmaPayload{
+    0x11, 0x12, 0x13, 0x14, 0x15, 0x16, 0x17, 0x18};
+/// Read of four bytes at 0x0010.
+constexpr std::array<std::uint8_t, 14> kSigmaReadFrame{0x0A, 0x00, 0x00,
+    0x00, 0x0E, 0x00, 0x00, 0x00, 0x00, 0x04, 0x00, 0x10, 0x00, 0x00};
+/// Answer to kSigmaReadFrame holding the unity cell.
+constexpr std::array<std::uint8_t, 18> kSigmaReadAnswer{0x0B, 0x00, 0x00,
+    0x00, 0x12, 0x00, 0x00, 0x00, 0x00, 0x04, 0x00, 0x10, 0x00, 0x00,
+    0x01, 0x00, 0x00, 0x00};
+/// Answer to kSigmaReadFrame when the read is refused or fails.
+constexpr std::array<std::uint8_t, 18> kSigmaReadRefusal{0x0B, 0x00, 0x00,
+    0x00, 0x12, 0x00, 0x00, 0x00, 0x00, 0x04, 0x00, 0x10, 0x01, 0x00,
+    0x00, 0x00, 0x00, 0x00};
+
+/// Offsets of the fields a test changes in a frame.
+constexpr std::size_t kSigmaSafeloadAt = 1;
+constexpr std::size_t kSigmaWriteTotalAt = 3;
+constexpr std::size_t kSigmaWriteChipAt = 7;
+constexpr std::size_t kSigmaWriteLengthAt = 8;
+constexpr std::size_t kSigmaWriteAddressAt = 12;
+constexpr std::size_t kSigmaReadTotalAt = 1;
+constexpr std::size_t kSigmaReadLengthAt = 6;
+constexpr std::size_t kSigmaReadAddressAt = 10;
+constexpr std::size_t kSigmaHeaderSize = 14;
+
+/// A command byte the protocol does not have.
+constexpr std::uint8_t kSigmaUnknownCommand = 0x0C;
+/// A chip that is not the DSP.
+constexpr std::uint8_t kSigmaOtherChip = 0x50;
+/// Where one frame is cut to arrive in two chunks.
+constexpr std::size_t kSigmaSplitAt = 9;
+/// Data memory target of the safeload tests.
+constexpr std::uint16_t kSigmaDataAddress = 0x0010;
+/// Addresses no image zone holds.
+constexpr std::uint16_t kSigmaHoleAddress = 0x5000;
+constexpr std::uint16_t kSigmaBeyondProgram = 0xE000;
+/// Last word of DM0: two words from here leave the zone.
+constexpr std::uint16_t kSigmaLastDataWord = 0x4FFF;
+/// Sizes of writes: one word, five words, six words, not a whole word.
+constexpr std::size_t kSigmaOneWord = 4;
+constexpr std::size_t kSigmaFiveWords = 20;
+constexpr std::size_t kSigmaSixWords = 24;
+constexpr std::size_t kSigmaTornWord = 6;
+/// The largest block and one byte more.
+constexpr std::size_t kSigmaOversize = 4081;
+/// Enough bytes to overflow the parser in one chunk.
+constexpr std::size_t kSigmaFlood = 20000;
+/// Settle wait after a slow register, as logged by the fake delay.
+constexpr std::string_view kSigmaSlowWait = "delay.wait 100";
 
 }  // namespace dsp::test
