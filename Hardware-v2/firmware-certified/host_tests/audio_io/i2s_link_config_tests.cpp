@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 46B3-18CF-D3A7-4C4C
+// uses-cert: stamp-file GOLD 05A7-A864-F9A1-B541
 /// @file
 /// Host tests of the I2S link configuration.
 
@@ -36,6 +36,13 @@ TEST(AudioConstants, DescribeThePhilipsFrame)
     EXPECT_EQ(aio::kI2sSlotWidth, aio::SlotWidth::Bits32);
     EXPECT_EQ(sizeof(aio::PcmFrame), 2 * sizeof(aio::PcmSample));
     EXPECT_EQ(aio::kI2sIoTimeout, aio_test::kExpectedTimeout);
+}
+
+// uses-cert: stamp GOLD B4C0-D194-BD0D-F3AB
+TEST(AudioConstants, KeepTheDefaultDmaQueueOfTheDriver)
+{
+    EXPECT_EQ(aio::kI2sDma.descriptors, aio_test::kIdfDmaDescriptors);
+    EXPECT_EQ(aio::kI2sDma.framesPerDescriptor, aio_test::kIdfDmaFrames);
 }
 
 // uses-cert: stamp GOLD 105E-6B36-352E-75AA

@@ -14,7 +14,7 @@ namespace aio_shell {
 
 /// Forwards the calls to the ESP-IDF standard mode driver of I2S port 0 and
 /// keeps the two handles it creates.
-// uses-cert: stamp GOLD 9FE5-A929-556E-0B4C
+// uses-cert: stamp GOLD 24D6-9888-4D78-F529
 class IdfI2sChannelApi final : public IEspI2sChannelApi {
 public:
     /// Creates both channels at once, as slaves of the bus.

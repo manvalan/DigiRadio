@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 068C-1500-C90E-52D1
+// uses-cert: stamp-file GOLD 707C-1ABA-B156-160D
 /// @file
 /// ESP-IDF forwarders of the I2S channel seam. The link is a slave of the
 /// codec: Philips format, 32 bit stereo slots, no MCLK line.
@@ -88,13 +88,16 @@ i2s_std_config_t stdConfigOf(const aio::I2sLinkConfig& config) noexcept
 
 }  // namespace
 
-// uses-cert: stamp GOLD 4D53-AB72-80FA-7184
+// uses-cert: stamp GOLD 2964-3FA0-54C3-3A91
 EspResult<void> IdfI2sChannelApi::newSlaveChannel()
 {
     i2s_chan_config_t channel =
         I2S_CHANNEL_DEFAULT_CONFIG(I2S_NUM_0, I2S_ROLE_SLAVE);
     // Silence, not the last buffer again, when the producer falls behind.
     channel.auto_clear_after_cb = true;
+    channel.dma_desc_num = aio::kI2sDma.descriptors;
+    channel.dma_frame_num = static_cast<std::uint32_t>(
+        aio::kI2sDma.framesPerDescriptor.value());
     return statusOf(i2s_new_channel(&channel, &transmit_, &receive_));
 }
 

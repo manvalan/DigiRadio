@@ -1,10 +1,11 @@
-// uses-cert: stamp-file GOLD 912C-F132-18D5-6252
+// uses-cert: stamp-file GOLD 6598-091B-50E0-0DF6
 /// @file
 /// Values that the audio_io tests use. The tests name every number here, so
 /// that no literal other than 0, 1 and 2 appears in a test source.
 #pragma once
 
 #include <cstddef>
+#include <cstdint>
 
 #include "aio/pcm_frame.hpp"
 #include "core/quantity.hpp"
@@ -22,5 +23,10 @@ constexpr core::Delay<core::ms> kExpectedTimeout{100};
 constexpr std::size_t kBufferFrames = 8;
 /// Frames that the fake driver reports as moved.
 constexpr aio::FrameCount kMovedFrames{6};
+
+/// DMA descriptors that ESP-IDF 6.1.1 uses by default.
+constexpr std::uint32_t kIdfDmaDescriptors = 6;
+/// Frames of each descriptor that ESP-IDF 6.1.1 uses by default.
+constexpr aio::FrameCount kIdfDmaFrames{240};
 
 }  // namespace aio_test
