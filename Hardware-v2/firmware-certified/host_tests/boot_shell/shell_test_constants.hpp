@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3D99-B65C-B764-CEB9
+// uses-cert: stamp-file GOLD 35DE-F21A-B26C-C635
 /// @file
 /// Constants used only by the boot-shell host tests: byte patterns, image
 /// offsets and the ESP-IDF error codes the fakes return.
@@ -155,5 +155,9 @@ constexpr std::uint32_t kTestPriority = 4;
 
 /// Name of the periodic task of the tests.
 constexpr char kTestTaskName[] = "test_task";
+
+/// Bytes of the blob of the NVS blob tests, and of a buffer larger than it.
+constexpr std::size_t kTestBlobBytes = 5;
+constexpr std::size_t kTestBufferBytes = 8;
 
 }  // namespace boot_shell_test

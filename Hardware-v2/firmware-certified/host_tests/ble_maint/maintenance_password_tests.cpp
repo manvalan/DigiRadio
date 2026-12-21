@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0710-0C92-081D-15A2
+// uses-cert: stamp-file GOLD E8FB-6965-0649-EDF3
 /// @file
 /// Host tests of the maintenance password: limits, alphabet and wiping.
 
@@ -189,4 +189,48 @@ TEST(MaintenancePassword, DestructionErasesTheBuffer)
     EXPECT_EQ(std::search(storage.begin(), storage.end(), kSecretText.begin(),
                           kSecretText.end()),
               storage.end());
+}
+
+namespace {
+
+/// Longest password with a distinctive second half: a wipe that erased only
+/// the first half of the buffer would leave this half behind.
+// uses-cert: stamp GOLD 892D-937B-8EB7-3AC3
+std::string longestPasswordWithDistinctHalves()
+{
+    const std::size_t half = ble_maint_test::kApprovedMaxPasswordBytes / 2;
+    return std::string(half, 'x') + std::string(half, 'y');
+}
+
+}  // namespace
+
+// uses-cert: stamp GOLD 4A50-E632-2A5A-B850
+TEST(MaintenancePassword, DestructionErasesTheWholeBufferOfTheLongestPassword)
+{
+    const std::string text = longestPasswordWithDistinctHalves();
+    const std::string secondHalf =
+        text.substr(ble_maint_test::kApprovedMaxPasswordBytes / 2);
+    auto parsed = MaintenancePassword::create(text);
+    ASSERT_TRUE(parsed.has_value());
+    alignas(MaintenancePassword)
+        std::array<char, sizeof(MaintenancePassword)> storage{};
+    MaintenancePassword* placed =
+        new (storage.data()) MaintenancePassword(std::move(*parsed));
+    placed->~MaintenancePassword();
+    EXPECT_EQ(std::search(storage.begin(), storage.end(), secondHalf.begin(),
+                          secondHalf.end()),
+              storage.end());
+}
+
+// uses-cert: stamp GOLD 85EA-B1BF-B2EE-89FC
+TEST(MaintenancePassword, MoveAssignmentErasesTheSource)
+{
+    auto source = MaintenancePassword::create(kSecretText);
+    auto target = MaintenancePassword::create(textOfLength(
+        ble_maint_test::kApprovedMinPasswordBytes));
+    ASSERT_TRUE(source.has_value());
+    ASSERT_TRUE(target.has_value());
+    *target = std::move(*source);
+    EXPECT_EQ(target->reveal(), kSecretText);
+    EXPECT_TRUE(source->reveal().empty());
 }

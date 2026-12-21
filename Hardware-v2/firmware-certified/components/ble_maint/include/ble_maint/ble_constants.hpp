@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A9A8-282B-E338-502C
+// uses-cert: stamp-file GOLD CF15-1710-4239-2906
 /// @file
 /// Limits of the maintenance password accepted over BLE.
 #pragma once
@@ -27,7 +27,22 @@ constexpr std::size_t kSrpSaltBytes = 16;
 constexpr std::size_t kSrpVerifierMaxBytes = 384;
 
 /// Version written as the first byte of every SRP verifier record.
-constexpr std::uint8_t kRecordVersion = 1;
+constexpr std::uint8_t kRecordVersion = 2;
+
+/// Bytes of the random salt of the hash that checks the current password.
+constexpr std::size_t kHashSaltBytes = 16;
+
+/// Bytes of the PBKDF2-HMAC-SHA256 hash of the password (the SHA-256 size).
+constexpr std::size_t kPasswordHashBytes = 32;
+
+/// PBKDF2 iterations of the hash that checks the current password. The
+/// highest value that keeps the derivation under about a second on the S31;
+/// Verifica measures it in the emulator and on the board.
+constexpr std::uint32_t kPbkdf2Iterations = 10000;
+
+/// User name of the SRP exchange of the maintenance link. It is not a secret:
+/// the phone application is told the same name.
+constexpr char kSrpUsername[] = "digiradio-maint";
 
 /// Bytes of the record version field.
 constexpr std::size_t kRecordVersionBytes = 1;
@@ -42,9 +57,14 @@ constexpr std::size_t kRecordChecksumBytes = 4;
 constexpr std::size_t kRecordHeaderBytes =
     kRecordVersionBytes + kRecordLengthBytes;
 
-/// Smallest well-formed record: header, salt and checksum, no verifier byte.
-constexpr std::size_t kRecordMinimumBytes =
-    kRecordHeaderBytes + kSrpSaltBytes + kRecordChecksumBytes;
+/// Bytes of the hash part of the record: its salt and the hash.
+constexpr std::size_t kRecordHashBytes = kHashSaltBytes + kPasswordHashBytes;
+
+/// Smallest well-formed record: header, salt, hash part and checksum, no
+/// verifier byte.
+constexpr std::size_t kRecordMinimumBytes = kRecordHeaderBytes + kSrpSaltBytes +
+                                            kRecordHashBytes +
+                                            kRecordChecksumBytes;
 
 /// Failed maintenance sessions tolerated before the channel starts to wait.
 constexpr std::uint32_t kBleFailuresBeforeWait = 5;

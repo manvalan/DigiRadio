@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 825C-3691-90B6-A6C0
+// uses-cert: stamp-file GOLD 89E6-8E22-ACBE-BCB4
 /// @file
 /// Tests of SafeWifiCredentials: read-only access to the safe Wi-Fi keys.
 #include <gtest/gtest.h>
@@ -170,7 +170,7 @@ TEST_F(SafeWifiFixture, UnreadableValueIsUnavailable)
     EXPECT_EQ(credentials.error(), CredError::StoreUnavailable);
 }
 
-// uses-cert: stamp GOLD 43DF-DBE6-9B9C-3184
+// uses-cert: stamp GOLD 5A84-E73E-339E-B849
 TEST_F(SafeWifiFixture, ReadOpensOnlyTheSafeNamespaceReadOnlyAndWritesNothing)
 {
     storeValidPair();
@@ -180,18 +180,18 @@ TEST_F(SafeWifiFixture, ReadOpensOnlyTheSafeNamespaceReadOnlyAndWritesNothing)
     ASSERT_EQ(nvs_.state.openedNamespaces.size(), 1U);
     EXPECT_EQ(nvs_.state.openedNamespaces.front(),
               std::string(boot::kSafeWifiNamespace));
-    EXPECT_EQ(nvs_.state.writes, 0);
-    EXPECT_EQ(nvs_.state.closes, 1);
+    EXPECT_EQ(nvs_.state.counts.writes, 0);
+    EXPECT_EQ(nvs_.state.counts.closes, 1);
     EXPECT_TRUE(nvs_.state.openSessions.empty());
 }
 
-// uses-cert: stamp GOLD CEC2-2284-76E8-3682
+// uses-cert: stamp GOLD BB07-64A1-A61B-9ED0
 TEST_F(SafeWifiFixture, SessionIsClosedWhenTheValueIsRefused)
 {
     storeSsid(textOfLength(boot::kWifiSsidMaxBytes + 1));
 
     static_cast<void>(source_.read());
 
-    EXPECT_EQ(nvs_.state.closes, 1);
+    EXPECT_EQ(nvs_.state.counts.closes, 1);
     EXPECT_TRUE(nvs_.state.openSessions.empty());
 }

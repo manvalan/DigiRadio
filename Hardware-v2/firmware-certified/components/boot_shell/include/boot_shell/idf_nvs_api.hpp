@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 012A-F0BA-2081-B0EC
+// uses-cert: stamp-file GOLD 32F3-6FD3-E1D4-0075
 /// @file
 /// ESP-IDF implementation of the NVS seam. Each method forwards one call.
 #pragma once
@@ -12,7 +12,7 @@
 namespace boot_shell {
 
 /// Forwards every NVS call to ESP-IDF. Compiled for the target only.
-// uses-cert: stamp GOLD C2E2-965C-DC9B-79C8
+// uses-cert: stamp GOLD 4E08-90FE-16F9-7E34
 class IdfNvsApi final : public IEspNvsApi {
 public:
     /// Starts the NVS storage; never erases it.
@@ -37,6 +37,20 @@ public:
     [[nodiscard]] EspResult<void> setU8(NvsSessionId session,
                                         const char* key,
                                         std::uint8_t value) override;
+
+    /// Reads the blob stored under the key.
+    [[nodiscard]] EspResult<std::size_t> getBlob(
+        NvsSessionId session, const char* key,
+        std::span<std::uint8_t> buffer) override;
+
+    /// Stores a blob under the key, not yet committed.
+    [[nodiscard]] EspResult<void> setBlob(
+        NvsSessionId session, const char* key,
+        std::span<const std::uint8_t> bytes) override;
+
+    /// Removes one key of the namespace, not yet committed.
+    [[nodiscard]] EspResult<void> eraseKey(NvsSessionId session,
+                                           const char* key) override;
 
     /// Makes the stored values of the namespace durable.
     [[nodiscard]] EspResult<void> commit(NvsSessionId session) override;
