@@ -1,0 +1,103 @@
+// uses-cert: stamp-file GOLD 6EB0-4DEA-641E-8CBD
+/// @file
+/// Reading of one line of the BT1058.
+
+#include "bt1058/bt_event.hpp"
+
+#include <charconv>
+#include <cstdint>
+#include <optional>
+#include <string>
+#include <string_view>
+
+#include "bt1058/bt_constants.hpp"
+
+namespace bt1058 {
+
+namespace {
+
+constexpr BtEvent kUnknownEvent{BtEventKind::Unknown, {}, {}, 0};
+
+// uses-cert: stamp GOLD E601-89C8-CE52-98D3
+std::string_view trimmed(std::string_view text) noexcept
+{
+    const std::size_t first = text.find_first_not_of(kTrimChars);
+    if (first == std::string_view::npos) {
+        return {};
+    }
+    return text.substr(first, text.find_last_not_of(kTrimChars) - first + 1);
+}
+
+// uses-cert: stamp GOLD 7C19-FE34-B910-8585
+std::optional<std::uint32_t> numberOf(std::string_view text) noexcept
+{
+    std::uint32_t value = 0;
+    const char* end = text.data() + text.size();
+    const auto [stop, error] = std::from_chars(text.data(), end, value);
+    if (text.empty() || error != std::errc() || stop != end) {
+        return std::nullopt;
+    }
+    return value;
+}
+
+// uses-cert: stamp GOLD 525B-DB30-BAC3-EFEA
+BtEvent numbered(BtEventKind kind, std::string_view key, std::string_view text)
+{
+    const auto number = numberOf(text);
+    if (!number || (kind == BtEventKind::A2dpStatus &&
+                    *number > kA2dpStatusMax)) {
+        return kUnknownEvent;
+    }
+    return BtEvent{kind, std::string(key), std::string(text), *number};
+}
+
+// uses-cert: stamp GOLD 6910-5A20-F56F-773A
+BtEvent classify(std::string_view key, std::string_view text)
+{
+    if (key == kKeyVersion) {
+        return BtEvent{BtEventKind::Banner, std::string(key),
+                       std::string(text), 0};
+    }
+    if (key == kKeyDeviceStatus) {
+        return numbered(BtEventKind::DeviceStatus, key, text);
+    }
+    if (key == kKeyA2dpStatus) {
+        return numbered(BtEventKind::A2dpStatus, key, text);
+    }
+    if (key == kKeyPair) {
+        return numbered(BtEventKind::Pair, key, text);
+    }
+    return BtEvent{BtEventKind::Value, std::string(key), std::string(text), 0};
+}
+
+// uses-cert: stamp GOLD A45C-73FD-3256-805F
+BtEvent parseValueLine(std::string_view line)
+{
+    const std::size_t equals = line.find(kReplyEquals);
+    if (line.empty() || line.front() != kReplyPlus ||
+        equals == std::string_view::npos) {
+        return kUnknownEvent;
+    }
+    const std::string_view key = trimmed(line.substr(1, equals - 1));
+    if (key.empty()) {
+        return kUnknownEvent;
+    }
+    return classify(key, trimmed(line.substr(equals + 1)));
+}
+
+}  // namespace
+
+// uses-cert: stamp GOLD 9BDA-8B47-2174-3928
+BtEvent parseBtLine(std::string_view raw)
+{
+    const std::string_view line = trimmed(raw);
+    if (line == kReplyOk) {
+        return BtEvent{BtEventKind::Ok, {}, {}, 0};
+    }
+    if (line.starts_with(kReplyError)) {
+        return BtEvent{BtEventKind::Error, {}, {}, 0};
+    }
+    return parseValueLine(line);
+}
+
+}  // namespace bt1058
