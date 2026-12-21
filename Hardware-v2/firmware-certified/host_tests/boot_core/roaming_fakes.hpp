@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9774-F56F-7840-6694
+// uses-cert: stamp-file GOLD A226-A6EF-EAE6-455B
 /// @file
 /// Fakes of the station and of the update state for the roaming tests.
 #pragma once
@@ -24,7 +24,7 @@ struct StationLog {
 };
 
 /// A station with a fixed link and a fixed scan result.
-// uses-cert: stamp GOLD 52E6-60E3-FD66-F4BE
+// uses-cert: stamp GOLD 2449-6A35-171F-3474
 class FakeStation final : public boot::IWifiRoaming {
 public:
     /// Records its calls in the log.
@@ -40,6 +40,10 @@ public:
     {
         nodes_ = std::move(nodes);
     }
+
+    /// Changes the link the station reports.
+    // uses-cert: stamp GOLD EFA8-9C8E-356E-F098
+    void moveLinkTo(std::optional<boot::LinkInfo> link) { link_ = link; }
 
     /// Makes scans fail with the given error.
     // uses-cert: stamp GOLD 29A9-BEAD-8095-EA3F
