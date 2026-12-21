@@ -11,7 +11,7 @@
 namespace svc {
 
 /// Keeps the current source and changes it through the ports.
-// uses-cert: stamp GOLD 56EE-ACCB-D578-7448
+// uses-cert: stamp GOLD D757-C605-C388-9563
 class SourceSelector {
 public:
     /// Starts on the source already routed. The ports must outlive this.
