@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 803B-0BAC-5A23-931C
+// uses-cert: stamp-file GOLD 028C-EC9C-8A20-098D
 /// @file
 /// Brings the BT1058 to the settings the board needs: asks first, writes
 /// only what differs, reboots at most once for each power-up.
@@ -39,7 +39,7 @@ enum class ReconcileFailure {
 
 /// Pure state machine over the three settings: no input or output and no
 /// time. The caller writes the lines and tells it what came back.
-// uses-cert: stamp GOLD D255-B846-3FF3-991D
+// uses-cert: stamp GOLD DF4E-FC95-4662-7D89
 class BtSettingsReconciler {
 public:
     /// Starts, or starts again, from the first setting. The reboot already
@@ -47,7 +47,8 @@ public:
     /// earlier round that failed is still owed.
     void begin() noexcept;
 
-    /// The caller wrote the line of lineToSend().
+    /// The caller wrote the line of lineToSend(). The OK of an earlier query
+    /// not heard yet is not awaited any more.
     void markSent() noexcept;
 
     /// Takes what one line of the module says.

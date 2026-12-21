@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B2A4-CB55-35B9-860D
+// uses-cert: stamp-file GOLD B193-4BD8-37E9-9E64
 /// @file
 /// Tests of the pairing window and of the A2DP tracker of the BT1058.
 #include <gtest/gtest.h>
@@ -11,6 +11,7 @@
 
 #include "bt1058/a2dp_tracker.hpp"
 #include "bt1058/bt_at_line.hpp"
+#include "bt1058/bt_command_channel.hpp"
 #include "bt1058/bt_event.hpp"
 #include "bt1058/bt_pairing_constants.hpp"
 #include "bt1058/bt_pairing_window.hpp"
@@ -21,6 +22,7 @@ namespace {
 using bt1058::A2dpState;
 using bt1058::A2dpTracker;
 using bt1058::AudioRequest;
+using bt1058::BtAnswerOutcome;
 using bt1058::BtAtCommand;
 using bt1058::BtPairingWindow;
 using bt1058::kBtPairWindowMs;
@@ -194,38 +196,70 @@ TEST(A2dpTracker, IgnoresAStateNumberOutOfRange)
     EXPECT_EQ(tracker.state(), A2dpState::Unknown);
 }
 
-// uses-cert: stamp GOLD BD56-DA7F-DE9B-CB41
-TEST(A2dpTracker, OkAndErrorWithoutRequestDoNothing)
+// uses-cert: stamp GOLD 95CD-0584-4D64-E16A
+TEST(A2dpTracker, AnAnswerWithoutRequestDoesNothing)
 {
     A2dpTracker tracker;
-    feed(tracker, "OK");
-    feed(tracker, "ERROR");
+    tracker.onAudioAnswer(BtAnswerOutcome::Ok);
+    tracker.onAudioAnswer(BtAnswerOutcome::Error);
     EXPECT_EQ(tracker.audioRequest(), AudioRequest::None);
     EXPECT_EQ(tracker.state(), A2dpState::Unknown);
 }
 
-// uses-cert: stamp GOLD FF5C-3995-EFDC-0FDC
+// uses-cert: stamp GOLD 4C0A-D931-E593-60B3
 TEST(A2dpTracker, OkAcceptsThePendingRequest)
 {
     A2dpTracker tracker;
     tracker.requestAudio();
     EXPECT_EQ(tracker.audioRequest(), AudioRequest::Pending);
-    feed(tracker, "OK");
+    tracker.onAudioAnswer(BtAnswerOutcome::Ok);
     EXPECT_EQ(tracker.audioRequest(), AudioRequest::Accepted);
-    feed(tracker, "ERROR");
+    tracker.onAudioAnswer(BtAnswerOutcome::Error);
     EXPECT_EQ(tracker.audioRequest(), AudioRequest::Accepted);
     EXPECT_EQ(tracker.state(), A2dpState::Unknown);
 }
 
-// uses-cert: stamp GOLD F43E-F776-B87B-EBBF
+// uses-cert: stamp GOLD 3DF4-AA77-961F-5F41
 TEST(A2dpTracker, ErrorRefusesThePendingRequest)
 {
     A2dpTracker tracker;
     tracker.requestAudio();
-    feed(tracker, "ERROR");
+    tracker.onAudioAnswer(BtAnswerOutcome::Error);
     EXPECT_EQ(tracker.audioRequest(), AudioRequest::Refused);
+    tracker.onAudioAnswer(BtAnswerOutcome::Ok);
+    EXPECT_EQ(tracker.audioRequest(), AudioRequest::Refused);
+}
+
+// uses-cert: stamp GOLD 85C1-9681-549E-B10E
+TEST(A2dpTracker, NoAnswerInTimeRefusesThePendingRequest)
+{
+    A2dpTracker tracker;
+    tracker.requestAudio();
+    tracker.onAudioAnswer(BtAnswerOutcome::TimedOut);
+    EXPECT_EQ(tracker.audioRequest(), AudioRequest::Refused);
+}
+
+// uses-cert: stamp GOLD D912-43C0-6556-1B19
+TEST(A2dpTracker, AnOkOfTheLinesDoesNotAnswerTheRequest)
+{
+    A2dpTracker tracker;
+    tracker.requestAudio();
     feed(tracker, "OK");
-    EXPECT_EQ(tracker.audioRequest(), AudioRequest::Refused);
+    EXPECT_EQ(tracker.audioRequest(), AudioRequest::Pending);
+    feed(tracker, "ERROR");
+    EXPECT_EQ(tracker.audioRequest(), AudioRequest::Pending);
+}
+
+// uses-cert: stamp GOLD C5D3-6F66-97EA-EB89
+TEST(A2dpTracker, ForgettingTheModuleClearsStateAndRequest)
+{
+    A2dpTracker tracker;
+    feed(tracker, "+A2DPSTAT=3");
+    tracker.requestAudio();
+    tracker.forgetModule();
+    EXPECT_EQ(tracker.state(), A2dpState::Unknown);
+    EXPECT_EQ(tracker.audioRequest(), AudioRequest::None);
+    EXPECT_FALSE(tracker.canStartAudio());
 }
 
 // uses-cert: stamp GOLD 5C58-6F23-A9A9-C888
@@ -240,7 +274,7 @@ TEST(A2dpTracker, OtherEventsLeaveTheRequestPending)
     }
 }
 
-// uses-cert: stamp GOLD 2D24-700D-3AC3-3DD6
+// uses-cert: stamp GOLD 4D91-5C96-FD84-55B4
 TEST(A2dpTracker, StateLineDoesNotAnswerTheRequest)
 {
     A2dpTracker tracker;
@@ -248,7 +282,7 @@ TEST(A2dpTracker, StateLineDoesNotAnswerTheRequest)
     feed(tracker, "+A2DPSTAT=4");
     EXPECT_EQ(tracker.audioRequest(), AudioRequest::Pending);
     EXPECT_EQ(tracker.state(), A2dpState::Streaming);
-    feed(tracker, "OK");
+    tracker.onAudioAnswer(BtAnswerOutcome::Ok);
     feed(tracker, "+A2DPSTAT=4");
     EXPECT_EQ(tracker.audioRequest(), AudioRequest::Accepted);
 }
