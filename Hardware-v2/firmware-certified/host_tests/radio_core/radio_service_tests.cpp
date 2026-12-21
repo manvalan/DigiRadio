@@ -1,8 +1,11 @@
-// uses-cert: stamp-file GOLD 1312-E0CF-90C4-7465
+// uses-cert: stamp-file GOLD 6B2B-9AEA-8389-04D1
 /// @file
 /// Host tests of the radio service: boot, analog side and store.
 
 #include <gtest/gtest.h>
+
+#include <initializer_list>
+#include <vector>
 
 #include "service_rig.hpp"
 
@@ -20,6 +23,30 @@ void expectError(const radio::CommandStatus& status, radio::RadioError error)
 {
     ASSERT_FALSE(status.outcome.has_value());
     EXPECT_EQ(status.outcome.error(), error);
+}
+
+/// The FM command of the tests.
+// uses-cert: stamp GOLD 462B-D617-A9EE-59BA
+radio::RadioCommand tuneFm()
+{
+    return radio::command::TuneFm{
+        *radio::FmFrequency::fromKHz(radio_test::kMidKhz)};
+}
+
+/// The boot of the chip, as opcodes.
+const std::vector<std::uint32_t> kBootOpcodes = {
+    radio_test::kSeenPowerUp,  radio_test::kSeenPartInfo,
+    radio_test::kSeenLoadInit, radio_test::kSeenHostLoad,
+    radio_test::kSeenLoadInit, radio_test::kSeenHostLoad,
+    radio_test::kSeenBoot,     radio_test::kSeenSysState};
+
+/// The opcodes followed by more.
+// uses-cert: stamp GOLD DF32-5E32-DD7A-584F
+std::vector<std::uint32_t> then(std::vector<std::uint32_t> sent,
+                                std::initializer_list<std::uint32_t> more)
+{
+    sent.insert(sent.end(), more);
+    return sent;
 }
 
 }  // namespace
@@ -115,4 +142,20 @@ TEST(RadioService, CorruptStoreIsImageCorrupt)
     const auto status = rig.service.handle(kBootFm);
     expectError(status, radio::RadioError::ImageCorrupt);
     EXPECT_TRUE(rig.bench.journal.empty());
+}
+
+/// From cold, tuning FM boots FM first and then tunes.
+// uses-cert: stamp GOLD 3485-BD15-FA96-C288
+TEST(RadioService, TuneFmFromColdBootsThenTunes)
+{
+    ServiceRig rig;
+    const auto status = rig.service.handle(tuneFm());
+    ASSERT_TRUE(status.outcome.has_value());
+    EXPECT_EQ(rig.opcodes(), then(kBootOpcodes, {radio_test::kSeenFmRsq,
+                                                 radio_test::kSeenFmTune,
+                                                 radio_test::kSeenFmRsq}));
+    EXPECT_EQ(status.health.chip.band, radio::RadioBand::Fm);
+    ASSERT_TRUE(status.health.fm.has_value());
+    EXPECT_EQ(status.health.fm->frequencyKhz, radio_test::kMidKhz);
+    EXPECT_FALSE(status.health.dab.has_value());
 }

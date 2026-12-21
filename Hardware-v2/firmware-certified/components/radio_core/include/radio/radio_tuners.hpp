@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2D87-9FBD-806E-651E
+// uses-cert: stamp-file GOLD 40DE-CA78-F784-F7F0
 /// @file
 /// The two tuners of the service, forgotten whenever the chip restarts.
 #pragma once
@@ -15,7 +15,7 @@
 namespace radio {
 
 /// Owner of the FM and DAB tuners. About 4 KB: keep it static.
-// uses-cert: stamp GOLD 8B38-BD29-E3C1-A668
+// uses-cert: stamp GOLD 5669-DD2E-2EEA-7AA7
 class RadioTuners {
 public:
     /// The references must outlive the tuners.
@@ -25,6 +25,9 @@ public:
 
     /// Drops every measure and list: the chip has lost them.
     void forget() noexcept;
+
+    /// The FM side.
+    [[nodiscard]] FmTuner& fm() noexcept;
 
     /// Adds the measures of the tuned channels to the readings.
     void addReadings(RadioHealth& readings) const noexcept;

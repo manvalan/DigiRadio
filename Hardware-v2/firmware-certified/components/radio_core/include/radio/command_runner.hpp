@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3AB0-D8B9-163F-03DE
+// uses-cert: stamp-file GOLD CA14-61E3-8531-360C
 /// @file
 /// Carries out the radio commands on the chip.
 #pragma once
@@ -15,7 +15,7 @@ namespace radio {
 
 /// Does what a command says. It does not ask about the analog side: the
 /// service calls it only when the chip may be used.
-// uses-cert: stamp GOLD CC25-DE32-0ACD-BE52
+// uses-cert: stamp GOLD 9273-03B8-9E0B-F3CC
 class CommandRunner {
 public:
     /// The collaborators must outlive the runner.
@@ -30,6 +30,9 @@ public:
 private:
     /// Boots the band.
     [[nodiscard]] RadioStatus apply(const command::Boot& boot);
+
+    /// Boots FM when needed, then tunes.
+    [[nodiscard]] RadioStatus apply(const command::TuneFm& tune);
 
     /// Holds the chip in reset.
     [[nodiscard]] RadioStatus apply(const command::Shutdown& shutdown);
