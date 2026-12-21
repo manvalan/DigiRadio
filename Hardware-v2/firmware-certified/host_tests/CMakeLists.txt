@@ -1117,6 +1117,56 @@ target_include_directories(bt_channel_tests PRIVATE bt1058)
 target_link_libraries(bt_channel_tests PRIVATE bt1058 GTest::gtest_main)
 add_test(NAME bt_channel_tests COMMAND bt_channel_tests)
 
+# Alarms (10.11-10.12).
+add_library(svc_alarms
+  ../components/services/src/alarm.cpp
+  ../components/services/src/alarm_schedule.cpp
+  ../components/services/src/alarm_schedule_codec.cpp
+  ../components/services/src/alarm_ramp.cpp)
+target_include_directories(svc_alarms PUBLIC ../components/services/include)
+target_link_libraries(svc_alarms PUBLIC svc_stations ble_maint)
+
+add_executable(alarm_tests services/alarm_tests.cpp)
+target_link_libraries(alarm_tests PRIVATE svc_alarms GTest::gtest_main)
+add_test(NAME alarm_tests COMMAND alarm_tests)
+
+add_executable(alarm_schedule_tests services/alarm_schedule_tests.cpp)
+target_link_libraries(alarm_schedule_tests PRIVATE svc_alarms
+  GTest::gtest_main)
+add_test(NAME alarm_schedule_tests COMMAND alarm_schedule_tests)
+
+add_executable(alarm_schedule_codec_tests
+  services/alarm_schedule_codec_tests.cpp)
+target_link_libraries(alarm_schedule_codec_tests PRIVATE svc_alarms
+  GTest::gtest_main)
+add_test(NAME alarm_schedule_codec_tests COMMAND alarm_schedule_codec_tests)
+
+add_executable(alarm_ramp_tests services/alarm_ramp_tests.cpp)
+target_link_libraries(alarm_ramp_tests PRIVATE svc_alarms GTest::gtest_main)
+add_test(NAME alarm_ramp_tests COMMAND alarm_ramp_tests)
+# Clock and sleep timer (10.10, 10.13).
+add_library(svc_clock
+  ../components/services/src/civil_calendar.cpp
+  ../components/services/src/rome_time.cpp
+  ../components/services/src/clock.cpp
+  ../components/services/src/sleep_timer.cpp)
+target_include_directories(svc_clock PUBLIC ../components/services/include)
+
+add_executable(civil_calendar_tests services/civil_calendar_tests.cpp)
+target_link_libraries(civil_calendar_tests PRIVATE svc_clock GTest::gtest_main)
+add_test(NAME civil_calendar_tests COMMAND civil_calendar_tests)
+
+add_executable(rome_time_tests services/rome_time_tests.cpp)
+target_link_libraries(rome_time_tests PRIVATE svc_clock GTest::gtest_main)
+add_test(NAME rome_time_tests COMMAND rome_time_tests)
+
+add_executable(clock_tests services/clock_tests.cpp)
+target_link_libraries(clock_tests PRIVATE svc_clock GTest::gtest_main)
+add_test(NAME clock_tests COMMAND clock_tests)
+
+add_executable(sleep_timer_tests services/sleep_timer_tests.cpp)
+target_link_libraries(sleep_timer_tests PRIVATE svc_clock GTest::gtest_main)
+add_test(NAME sleep_timer_tests COMMAND sleep_timer_tests)
 # ---- audio_io (chapter 8) ----
 add_library(aio_lib
   ../components/audio_io/src/i2s_link_config.cpp
