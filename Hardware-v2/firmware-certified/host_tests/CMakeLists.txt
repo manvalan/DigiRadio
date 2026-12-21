@@ -330,6 +330,7 @@ add_library(ble_maint
   ../components/ble_maint/src/ble_command_router.cpp
   ../components/ble_maint/src/wifi_set_endpoint.cpp
   ../components/ble_maint/src/error_response.cpp
+  ../components/ble_maint/src/ble_service.cpp
   ../components/ble_maint/src/ble_password_endpoint.cpp)
 target_include_directories(ble_maint PUBLIC ../components/ble_maint/include)
 target_link_libraries(ble_maint PUBLIC commands boot_core)
@@ -394,6 +395,11 @@ add_executable(error_response_tests ble_maint/error_response_tests.cpp)
 target_link_libraries(error_response_tests PRIVATE ble_maint
   GTest::gtest_main)
 add_test(NAME error_response_tests COMMAND error_response_tests)
+
+add_executable(ble_service_tests ble_maint/ble_service_tests.cpp)
+target_include_directories(ble_service_tests PRIVATE ble_maint)
+target_link_libraries(ble_service_tests PRIVATE ble_maint GTest::gtest_main)
+add_test(NAME ble_service_tests COMMAND ble_service_tests)
 
 add_executable(flat_json_tests ble_maint/flat_json_tests.cpp)
 target_link_libraries(flat_json_tests PRIVATE ble_maint GTest::gtest_main)
