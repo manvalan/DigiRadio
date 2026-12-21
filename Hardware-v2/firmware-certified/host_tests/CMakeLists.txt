@@ -1013,7 +1013,8 @@ add_test(NAME playback_memory_tests COMMAND playback_memory_tests)
 # Source selection (10.7).
 add_library(svc_source
   ../components/services/src/source_selector.cpp
-  ../components/services/src/output_gate.cpp)
+  ../components/services/src/output_gate.cpp
+  ../components/services/src/route_keeper.cpp)
 target_include_directories(svc_source PUBLIC ../components/services/include)
 
 add_executable(source_selector_tests services/source_selector_tests.cpp)

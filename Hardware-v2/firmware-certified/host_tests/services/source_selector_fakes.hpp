@@ -1,9 +1,10 @@
-// uses-cert: stamp-file GOLD C51C-3C5A-3815-690F
+// uses-cert: stamp-file GOLD 2E86-7B18-F47F-BFD3
 /// @file
 /// Fake ports of the source selection; all write into one log, so that a
 /// test can check the order of the calls.
 #pragma once
 
+#include <algorithm>
 #include <cstdint>
 #include <expected>
 #include <vector>
@@ -24,8 +25,8 @@ using CallLog = std::vector<Call>;
 /// What a fake port answers.
 using Answer = std::expected<void, SourceError>;
 
-/// Route that writes down each call and answers as told.
-// uses-cert: stamp GOLD 404C-0A1A-632B-EA51
+/// Route that writes down each call and refuses the sources it is told to.
+// uses-cert: stamp GOLD 841B-4DC4-9558-10F5
 class FakeRoute final : public svc::ISourceRoute {
 public:
     /// Writes into the log the test reads.
@@ -33,15 +34,18 @@ public:
     explicit FakeRoute(CallLog& log) : log_(log) {}
 
     /// Records the call and the routed source.
-    // uses-cert: stamp GOLD 628F-C8A2-7451-6F54
+    // uses-cert: stamp GOLD 6907-6E47-AD56-6B95
     Answer route(AudioSource source) override
     {
         log_.push_back(Call::Route);
         routed.push_back(source);
-        return answer;
+        if (std::ranges::find(refused, source) != refused.end()) {
+            return std::unexpected(SourceError::RouteFailed);
+        }
+        return {};
     }
 
-    Answer answer{};
+    std::vector<AudioSource> refused;
     std::vector<AudioSource> routed;
 
 private:
@@ -80,14 +84,19 @@ private:
 };
 
 /// Analog supply in the state the test sets.
-// uses-cert: stamp GOLD 6F0B-1A68-708B-5778
+// uses-cert: stamp GOLD F26F-DD8A-7C31-A312
 class FakeAnalog final : public svc::IAnalogStatus {
 public:
     /// The state the test set.
     // uses-cert: stamp GOLD 623B-C81B-C269-3423
     bool analogOn() const override { return on; }
 
+    /// The count the test set.
+    // uses-cert: stamp GOLD 9441-8929-8C5A-BFB5
+    std::uint32_t powerCycles() const override { return cycles; }
+
     bool on = true;
+    std::uint32_t cycles = 1;
 };
 
 /// Wait that writes down how long it was asked to wait.

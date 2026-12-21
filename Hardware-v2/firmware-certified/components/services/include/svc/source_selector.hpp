@@ -1,37 +1,47 @@
-// uses-cert: stamp-file GOLD E883-76E6-A197-6A87
+// uses-cert: stamp-file GOLD C65D-636B-E956-A829
 /// @file
 /// Change of the audio source, silent and only with the analog supply on.
 #pragma once
 
+#include <cstdint>
 #include <expected>
 
 #include "svc/audio_source.hpp"
 #include "svc/output_gate.hpp"
+#include "svc/route_keeper.hpp"
 #include "svc/source_ports.hpp"
 
 namespace svc {
 
 /// Keeps the current source and changes it through the ports.
-// uses-cert: stamp GOLD B881-9FDA-B281-BB03
+// uses-cert: stamp GOLD 4E16-B969-57B9-D755
 class SourceSelector {
 public:
-    /// Starts on the source already routed. The ports must outlive this.
+    /// Nothing is routed until sync or select. The ports must outlive this.
     SourceSelector(SourcePorts ports, AudioSource initial);
 
     /// Changes the source; refuses while the analog supply is off.
     [[nodiscard]] std::expected<void, SourceError> select(AudioSource source);
 
-    /// The source routed to the output.
+    /// Brings the DSP in line with the chosen source; does nothing while the
+    /// analog supply is off.
+    [[nodiscard]] std::expected<void, SourceError> sync();
+
+    /// The chosen source.
     [[nodiscard]] AudioSource current() const noexcept;
 
 private:
-    /// Routes the source on a muted output, then unmutes.
-    [[nodiscard]] std::expected<void, SourceError> switchMuted(
-        AudioSource source);
+    /// Forgets the route when the supply was switched on again.
+    void refreshPower();
+
+    /// Mute, one wait, route, unmute.
+    [[nodiscard]] std::expected<void, SourceError> switchTo(
+        AudioSource target);
 
     SourcePorts ports_;
     OutputGate gate_;
-    AudioSource current_;
+    RouteKeeper keeper_;
+    std::uint32_t powerCycle_{0};
 };
 
 }  // namespace svc

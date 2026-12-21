@@ -15,7 +15,8 @@ list(APPEND srcs "src/playback_state.cpp"
 
 # Source selection (10.7).
 list(APPEND srcs "src/source_selector.cpp"
-     "src/output_gate.cpp")
+     "src/output_gate.cpp"
+     "src/route_keeper.cpp")
 
 # Alarms (10.11-10.12).
 list(APPEND srcs "src/alarm.cpp"

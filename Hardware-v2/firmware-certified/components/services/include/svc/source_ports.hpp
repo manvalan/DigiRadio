@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 518C-2AE1-F09E-FE56
+// uses-cert: stamp-file GOLD E5C0-C506-BC8C-FBDA
 /// @file
 /// Ports the source selection drives, and the errors of a selection.
 #pragma once
@@ -45,7 +45,7 @@ public:
 };
 
 /// Tells whether the analog supply is on. It cannot switch it.
-// uses-cert: stamp GOLD D562-F39A-A053-4AF4
+// uses-cert: stamp GOLD C807-862A-597B-BF26
 class IAnalogStatus {
 public:
     /// Lets the concrete status release its resources.
@@ -53,6 +53,9 @@ public:
 
     /// True while the analog supply is on.
     [[nodiscard]] virtual bool analogOn() const = 0;
+
+    /// How many times the supply was switched on. Only a change matters.
+    [[nodiscard]] virtual std::uint32_t powerCycles() const = 0;
 };
 
 /// Lets real time pass.
