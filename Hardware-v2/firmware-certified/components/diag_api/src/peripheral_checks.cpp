@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AF4B-C20D-B918-1231
+// uses-cert: stamp-file GOLD 3399-3289-4747-09F4
 /// @file
 /// Translation of the registry readings into the views of the API.
 
@@ -39,15 +39,27 @@ api::DiagCheck viewOf(PeripheralCheck check, const Reading& reading)
         .detail = std::string{reading.detail.begin(), end}};
 }
 
+/// The extra view that says a registration was refused.
+// uses-cert: stamp GOLD BAEA-5854-FD67-6151
+api::DiagCheck registryErrorView()
+{
+    return api::DiagCheck{.name = kRegistryName,
+                          .outcome = api::CheckOutcome::MeasuredFailed,
+                          .detail = kRegistryErrorDetail};
+}
+
 }  // namespace
 
-// uses-cert: stamp GOLD 9C24-103C-1BF3-F819
+// uses-cert: stamp GOLD 5246-59AE-920B-726C
 std::vector<api::DiagCheck> peripheralChecks(const DiagRegistry& registry)
 {
     std::vector<api::DiagCheck> views;
-    views.reserve(kExpectedChecks.size());
+    views.reserve(kExpectedChecks.size() + 1);
     for (const auto check : kExpectedChecks) {
         views.push_back(viewOf(check, registry.reading(check)));
+    }
+    if (registry.registrations() == Registrations::Refused) {
+        views.push_back(registryErrorView());
     }
     return views;
 }

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0F59-6E38-6F1A-63C2
+// uses-cert: stamp-file GOLD 975D-D512-CB94-82F8
 /// @file
 /// Registration and reading of the peripheral checks.
 
@@ -9,13 +9,14 @@
 
 namespace diag {
 
-/// A refused registration leaves the registry as it was.
-// uses-cert: stamp GOLD C494-0B0F-1451-54DA
+/// A refused registration keeps the checks as they were and is remembered.
+// uses-cert: stamp GOLD 9CBE-A373-78E2-9B55
 platform::PlatformStatus DiagRegistry::add(PeripheralCheck check,
                                            const IDiagCheck& source)
 {
     const auto index = static_cast<std::size_t>(check);
     if (index >= checks_.size() || checks_[index] != nullptr) {
+        registrations_ = Registrations::Refused;
         return std::unexpected(platform::PlatformError::BadArgument);
     }
     checks_[index] = &source;
@@ -23,7 +24,7 @@ platform::PlatformStatus DiagRegistry::add(PeripheralCheck check,
 }
 
 /// An id outside the list has no check either, so it reads the same way.
-// uses-cert: stamp GOLD 4DDD-2462-E2D5-7A42
+// uses-cert: stamp GOLD E0F7-6A0D-23AC-9A04
 Reading DiagRegistry::reading(PeripheralCheck check) const
 {
     const auto index = static_cast<std::size_t>(check);
@@ -35,9 +36,12 @@ Reading DiagRegistry::reading(PeripheralCheck check) const
 
 /// Each check is read once, so one that changes during the walk cannot be
 /// seen twice with two outcomes.
-// uses-cert: stamp GOLD 421F-324E-FB9C-B15D
+// uses-cert: stamp GOLD 01E1-304D-6263-F152
 Outcome DiagRegistry::summary() const
 {
+    if (registrations_ == Registrations::Refused) {
+        return Outcome::Failed;
+    }
     Outcome total = Outcome::Passed;
     for (const auto check : kExpectedChecks) {
         const Outcome outcome = reading(check).outcome;
@@ -49,6 +53,12 @@ Outcome DiagRegistry::summary() const
         }
     }
     return total;
+}
+
+// uses-cert: stamp GOLD D761-FDA1-C022-17E4
+Registrations DiagRegistry::registrations() const noexcept
+{
+    return registrations_;
 }
 
 }  // namespace diag

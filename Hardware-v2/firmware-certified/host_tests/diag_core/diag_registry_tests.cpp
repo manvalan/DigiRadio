@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0F50-D86D-9AFF-B16B
+// uses-cert: stamp-file GOLD B04F-B64D-45A2-2FA4
 /// @file
 /// Host tests of the registry of the peripheral checks.
 
@@ -77,7 +77,7 @@ TEST(DiagRegistry, SummaryReadsEachCheckOnce)
     }
 }
 
-// uses-cert: stamp GOLD EB84-4BB4-821A-B28D
+// uses-cert: stamp GOLD 97A0-C611-A1B9-783E
 TEST(DiagRegistry, DuplicateIsRefusedAndTheFirstIsKept)
 {
     diag_test::FilledRegistry filled;
@@ -86,10 +86,11 @@ TEST(DiagRegistry, DuplicateIsRefusedAndTheFirstIsKept)
     const auto added = filled.registry.add(PeripheralCheck::Charger, other);
     ASSERT_FALSE(added.has_value());
     EXPECT_EQ(added.error(), platform::PlatformError::BadArgument);
-    EXPECT_EQ(filled.registry.summary(), Outcome::Passed);
+    EXPECT_EQ(filled.registry.reading(PeripheralCheck::Charger).outcome,
+              Outcome::Passed);
 }
 
-// uses-cert: stamp GOLD FC15-E956-5A72-D2B6
+// uses-cert: stamp GOLD 7F9D-919D-1AA5-58B6
 TEST(DiagRegistry, IdOutsideTheListIsRefused)
 {
     diag::DiagRegistry registry;
@@ -101,4 +102,18 @@ TEST(DiagRegistry, IdOutsideTheListIsRefused)
     EXPECT_EQ(added.error(), platform::PlatformError::BadArgument);
     EXPECT_EQ(registry.reading(outside).outcome, Outcome::NotRun);
     EXPECT_EQ(check.count.reads, 0);
+    EXPECT_EQ(registry.registrations(), diag::Registrations::Refused);
+    EXPECT_EQ(registry.summary(), Outcome::Failed);
+}
+
+// uses-cert: stamp GOLD CD9A-E9B7-21B8-A2FC
+TEST(DiagRegistry, DuplicateMakesTheSummaryFailedWithAllChecksPassing)
+{
+    diag_test::FilledRegistry filled;
+    EXPECT_EQ(filled.registry.registrations(),
+              diag::Registrations::AllAccepted);
+    const diag_test::FakeCheck other;
+    ASSERT_FALSE(filled.registry.add(PeripheralCheck::Charger, other));
+    EXPECT_EQ(filled.registry.registrations(), diag::Registrations::Refused);
+    EXPECT_EQ(filled.registry.summary(), Outcome::Failed);
 }

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5AD5-2BDC-DC17-9AFF
+// uses-cert: stamp-file GOLD E6EE-EE1C-1E2F-30F7
 /// @file
 /// The peripheral checks as GET /api/diag reports them.
 ///
@@ -16,6 +16,8 @@ namespace diag {
 
 /// One api::DiagCheck for each expected peripheral, in the order of
 /// kExpectedChecks. A check that did not run is NotRun, never MeasuredOk.
+/// Only after a refused registration, one more follows: "registry",
+/// MeasuredFailed, "registry_error".
 [[nodiscard]] std::vector<api::DiagCheck> peripheralChecks(
     const DiagRegistry& registry);
 

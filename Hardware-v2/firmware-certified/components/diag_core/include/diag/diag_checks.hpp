@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C468-7AB9-F6DE-A266
+// uses-cert: stamp-file GOLD FE73-572B-44D2-979F
 /// @file
 /// The fixed list of the peripheral checks, their names and the sizes of a
 /// reading. This file holds values only. The Wi-Fi is not listed: it is a
@@ -67,5 +67,11 @@ inline constexpr std::size_t kDetailSize = 48;
 
 /// Detail of the reading of a check that nothing registered.
 inline constexpr char kNotRegisteredDetail[] = "not_registered";
+
+/// Name of the extra check reported after a refused registration.
+inline constexpr char kRegistryName[] = "registry";
+
+/// Detail of that extra check.
+inline constexpr char kRegistryErrorDetail[] = "registry_error";
 
 }  // namespace diag

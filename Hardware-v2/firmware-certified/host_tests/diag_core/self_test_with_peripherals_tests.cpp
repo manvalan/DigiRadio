@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2240-7CA5-586E-1E38
+// uses-cert: stamp-file GOLD 1A44-24B1-ABCA-922C
 /// @file
 /// Host tests of the peripherals added to the boot self-test, judged by the
 /// real confirm policy.
@@ -124,4 +124,13 @@ TEST(SelfTestWithPeripherals, RecheckGoesToTheInnerSource)
     diag::SelfTestWithPeripherals source{inner, registry};
     source.recheck();
     EXPECT_EQ(inner.rechecks, 1);
+}
+
+// uses-cert: stamp GOLD 9084-4639-EAD3-BF5D
+TEST(SelfTestWithPeripherals, ARefusedRegistrationIsNotConfirmed)
+{
+    diag_test::FilledRegistry filled;
+    const diag_test::FakeCheck other;
+    ASSERT_FALSE(filled.registry.add(diag::PeripheralCheck::Dsp, other));
+    EXPECT_EQ(decisionFor(filled.registry), boot::ConfirmDecision::Wait);
 }

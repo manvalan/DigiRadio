@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3FF5-5B64-4946-1C75
+// uses-cert: stamp-file GOLD EC71-EA34-8BA4-4909
 /// @file
 /// Host tests of the peripheral checks as the API reports them.
 
@@ -73,4 +73,18 @@ TEST(PeripheralChecks, UnterminatedDetailStopsAtTheBufferEnd)
     ASSERT_TRUE(registry.add(diag::PeripheralCheck::Charger, check));
     EXPECT_EQ(diag::peripheralChecks(registry).front().detail,
               std::string(diag::kDetailSize, 'x'));
+}
+
+// uses-cert: stamp GOLD 72AE-7C34-ED1D-3D34
+TEST(PeripheralChecks, ARefusedRegistrationAddsTheRegistryError)
+{
+    diag_test::FilledRegistry filled;
+    const diag_test::FakeCheck other;
+    ASSERT_FALSE(filled.registry.add(diag::PeripheralCheck::Bt, other));
+    const auto views = diag::peripheralChecks(filled.registry);
+    ASSERT_EQ(views.size(), diag::kPeripheralCheckCount + 1);
+    EXPECT_EQ(views.front().name, diag::kPeripheralCheckNames.front());
+    EXPECT_EQ(views.back().name, "registry");
+    EXPECT_EQ(views.back().outcome, CheckOutcome::MeasuredFailed);
+    EXPECT_EQ(views.back().detail, "registry_error");
 }
