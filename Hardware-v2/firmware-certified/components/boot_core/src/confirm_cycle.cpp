@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DADC-79AE-404D-F262
+// uses-cert: stamp-file GOLD A4A4-F43D-2F1C-CDBC
 /// @file
 /// Confirm cycle: builds the snapshot, asks the policy, applies the answer.
 
@@ -9,19 +9,20 @@
 
 namespace boot {
 
-// uses-cert: stamp GOLD 67E3-EB95-C876-E6EE
+// uses-cert: stamp GOLD 0211-7849-A036-F6EB
 ConfirmCycle::ConfirmCycle(ConfirmSources sources,
                            std::uint32_t stabilityWindowMs) noexcept
     : sources_(sources), policy_(stabilityWindowMs)
 {
 }
 
-// uses-cert: stamp GOLD 2007-A6D9-E44C-6E28
+// uses-cert: stamp GOLD 6F62-A043-AAD5-31E7
 std::expected<void, BootError> ConfirmCycle::step(std::uint32_t nowMs)
 {
     if (settled_) {
         return {};
     }
+    sources_.selfTest.recheck();
     const SelfTestReport selfTest = sources_.selfTest.report();
     const ConfirmDecision decision =
         policy_.evaluate(snapshotAt(nowMs), selfTest);
@@ -34,7 +35,7 @@ std::expected<void, BootError> ConfirmCycle::step(std::uint32_t nowMs)
     return {};
 }
 
-// uses-cert: stamp GOLD 2253-4661-70FB-BCA4
+// uses-cert: stamp GOLD 5135-E298-BE0A-98C8
 HealthSnapshot ConfirmCycle::snapshotAt(std::uint32_t nowMs) const
 {
     const HealthSnapshot current = sources_.health.report().snapshot;
@@ -43,7 +44,7 @@ HealthSnapshot ConfirmCycle::snapshotAt(std::uint32_t nowMs) const
                           current.historyWrite};
 }
 
-// uses-cert: stamp GOLD C3EF-A20F-AB68-430A
+// uses-cert: stamp GOLD CB2B-4DF8-10D0-086F
 std::expected<void, BootError> ConfirmCycle::confirm()
 {
     const auto outcome = sources_.control.confirmRunning();
@@ -55,7 +56,7 @@ std::expected<void, BootError> ConfirmCycle::confirm()
     return {};
 }
 
-// uses-cert: stamp GOLD 6073-AAC5-D8DE-649C
+// uses-cert: stamp GOLD 4EBD-4E5C-6889-28C0
 std::expected<void, BootError> ConfirmCycle::reject()
 {
     const auto rejected = sources_.control.rejectRunning();

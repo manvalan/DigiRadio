@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 15D3-7445-14DA-67B4
+// uses-cert: stamp-file GOLD 443B-6FA7-C552-3CC2
 /// @file
 /// In-memory fakes of the sinks, readers, controls and sources of the boot
 /// path, shared by the host tests.
@@ -270,7 +270,7 @@ private:
 };
 
 /// Self-test source that returns a fixed report, set by the test.
-// uses-cert: stamp GOLD 4E2E-936C-9383-9D92
+// uses-cert: stamp GOLD E8BF-4251-EAA2-68BF
 class FakeSelfTestSource : public boot::ISelfTestSource {
 public:
     /// Sets the report the source returns from now on.
@@ -287,8 +287,17 @@ public:
         return report_;
     }
 
+    /// Counts one recheck asked by the confirm cycle or the confirm task.
+    // uses-cert: stamp GOLD D4AB-6042-6831-186E
+    void recheck() noexcept { ++rechecks_; }
+
+    /// Number of rechecks asked so far.
+    // uses-cert: stamp GOLD 088C-B5BA-87C6-411C
+    [[nodiscard]] std::size_t rechecks() const noexcept { return rechecks_; }
+
 private:
     boot::SelfTestReport report_{};
+    std::size_t rechecks_ = 0;
 };
 
 /// Wi-Fi station that records each connect request.

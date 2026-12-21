@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1840-5626-4A58-352C
+// uses-cert: stamp-file GOLD E4FC-216D-416E-5B83
 /// @file
 /// Host tests of the confirm task: it starts one task, beats, checks and asks
 /// the application at each period, and never confirms before the window.
@@ -38,17 +38,47 @@ constexpr std::size_t kPeriodsBeforeWindow =
 /// A supervised task that is not the confirm task, for the stuck case.
 constexpr auto kOtherTask = static_cast<boot::TaskId>(2);
 
+/// Delay that moves the clock like the fake timeline, and lets the Wi-Fi
+/// station join once the clock has reached the join time.
+// uses-cert: stamp GOLD 7A0A-36DB-9BFA-931C
+class JoiningDelay final : public boot::IDelay {
+public:
+    /// Binds the delay to the clock and the station, and sets the join time.
+    // uses-cert: stamp GOLD F59A-B0BC-135D-BA7B
+    JoiningDelay(boot_shell_test::FakeTimeline& clock,
+                 boot_shell_test::FakeStation& station,
+                 std::uint32_t joinAtMs) noexcept
+        : clock_(clock), station_(station), joinAtMs_(joinAtMs)
+    {
+    }
+
+    /// Advances the clock; the station joins when the join time is reached.
+    // uses-cert: stamp GOLD 2B5C-035A-0C16-32A4
+    void waitMs(std::uint32_t milliseconds) override
+    {
+        clock_.waitMs(milliseconds);
+        if (clock_.nowMs() >= joinAtMs_) {
+            station_.linkUp();
+        }
+    }
+
+private:
+    boot_shell_test::FakeTimeline& clock_;
+    boot_shell_test::FakeStation& station_;
+    std::uint32_t joinAtMs_;
+};
+
 /// Health of a board that is working, at the approved window.
-// uses-cert: stamp GOLD BFB2-B72B-7452-C4DA
+// uses-cert: stamp GOLD 95B5-C927-8E08-2730
 boot::HealthReport healthyReport()
 {
     boot::HealthReport report{};
     report.snapshot = boot::HealthSnapshot{0, true, true, false,
                                            boot::HistoryHealth::Ok};
     report.reset = boot::ResetKind::PowerOn;
-    report.runningIndex = boot_shell_test::kRunningSlotIndex;
-    report.runningContent = boot::SlotContent::Production;
-    report.safeSlotAvailable = true;
+    report.slot.index = boot_shell_test::kRunningSlotIndex;
+    report.slot.content = boot::SlotContent::Production;
+    report.slot.safeAvailable = true;
     report.confirmed = false;
     return report;
 }
@@ -57,7 +87,7 @@ boot::HealthReport healthyReport()
 
 /// Fixture: a real self-test runner and application over fakes, so that the
 /// confirm task decides from the same checks the board would run.
-// uses-cert: stamp GOLD A3C4-8307-3517-FC22
+// uses-cert: stamp GOLD BD6B-69AD-319B-65AF
 class ConfirmTaskFixture : public boot_shell_test::OtaFixture {
 protected:
     /// Parts of the task over the fixture, with the given stop condition.
@@ -88,13 +118,21 @@ protected:
     /// Board whose every check passes, with the link up and the server on.
     /// The start order records the boot before any check, so the board does
     /// the same: without that record the guard check has no proof and waits.
-    // uses-cert: stamp GOLD 9D99-ABB9-E3B0-F914
+    // uses-cert: stamp GOLD FC3F-5500-6BE4-7FF7
     void arrangeHealthyBoard()
     {
-        runtime_.station.linkUp();
         installSlot(boot_shell_test::kOtherSlotIndex,
                     boot_shell_test::imageWithMarkerAt(
                         boot_shell_test::kMarkerMidOffset));
+        arrangeBoardWithoutSafeSlot();
+    }
+
+    /// Board as the start leaves it when no safe image is on the other slot:
+    /// the link is up, the server answers, the boot is recorded and checked.
+    // uses-cert: stamp GOLD 14F1-C71B-3C68-958A
+    void arrangeBoardWithoutSafeSlot()
+    {
+        runtime_.station.linkUp();
         ASSERT_TRUE(rig_.server.start().has_value());
         records_.guard.recordBoot();
         runner_.runBootChecks();
@@ -247,4 +285,52 @@ TEST_F(ConfirmTaskFixture, WhenTheLoopEndsTheTaskParksItself)
     const boot_shell::TaskSpec& spec = *tasks_.started();
     spec.entry(spec.context);
     EXPECT_TRUE(tasks_.suspended());
+}
+
+/// Without a safe image the safe-slot check waits inside the window, so the
+/// image is neither rejected nor confirmed there.
+// uses-cert: stamp GOLD 9CF2-33CD-2151-9898
+TEST_F(ConfirmTaskFixture, AMissingSafeImageWaitsInsideTheWindow)
+{
+    arrangeBoardWithoutSafeSlot();
+    const auto run = untilPeriods(kPeriodsBeforeWindow);
+    boot_shell::ConfirmTask task(tasks_, partsWith(run));
+    startTask(task);
+    task.runPeriods();
+    EXPECT_EQ(rejectionCount(), 0U);
+    EXPECT_EQ(confirmationCount(), 0U);
+}
+
+/// Without a safe image, the recheck at the window finds the check Failed:
+/// the image is rejected through the control and never confirmed.
+// uses-cert: stamp GOLD 61ED-593F-94BC-B1F4
+TEST_F(ConfirmTaskFixture, AMissingSafeImageIsRejectedAtTheWindow)
+{
+    arrangeBoardWithoutSafeSlot();
+    const auto run = untilPeriods(kPeriodsBeforeWindow + 1);
+    boot_shell::ConfirmTask task(tasks_, partsWith(run));
+    startTask(task);
+    task.runPeriods();
+    EXPECT_EQ(rejectionCount(), 1U);
+    EXPECT_EQ(confirmationCount(), 0U);
+}
+
+/// A Wi-Fi link that joins after the start turns its NotRun into Passed on a
+/// later period, so the mature image is confirmed at the window.
+// uses-cert: stamp GOLD 78CE-E04D-1DDB-A8F6
+TEST_F(ConfirmTaskFixture, AWifiLinkThatJoinsLaterIsConfirmedAtTheWindow)
+{
+    arrangeHealthyBoard();
+    runtime_.station.linkDown();
+    JoiningDelay joining{runtime_.clock, runtime_.station,
+                         boot::kMinimumStabilityWindowMs / 2};
+    const auto run = untilPeriods(kPeriodsBeforeWindow + 1);
+    boot_shell::ConfirmTaskParts parts{
+        app_.application, runner_, runtime_.monitor, runtime_.clock,
+        joining, run};
+    boot_shell::ConfirmTask task(tasks_, parts);
+    startTask(task);
+    task.runPeriods();
+    EXPECT_EQ(confirmationCount(), 1U);
+    EXPECT_EQ(rejectionCount(), 0U);
 }

@@ -1,10 +1,12 @@
-// uses-cert: stamp-file GOLD 5528-C3A1-5633-A2EA
+// uses-cert: stamp-file GOLD C9E4-383A-17FC-B208
 /// @file
 /// Health of the running board, gathered from the live sources and from the
 /// boot records. Reading it changes nothing.
 #pragma once
 
+#include <cstdint>
 #include <expected>
+#include <optional>
 
 #include "boot/boot_error.hpp"
 #include "boot/boot_loop_guard.hpp"
@@ -61,7 +63,7 @@ struct SlotFacts {
 /// Reports the health of the board. The live values are read at each report;
 /// the slot facts are refreshed by a command, so that a health read never
 /// scans the flash.
-// uses-cert: stamp GOLD E3BE-7E9A-AFC7-88D3
+// uses-cert: stamp GOLD 6908-F4FB-B911-C827
 class BoardHealthSource final : public boot::IHealthSource {
 public:
     /// Reads the sources it is given, which must outlive the source.
@@ -76,7 +78,8 @@ public:
 private:
     [[nodiscard]] boot::HealthSnapshot snapshot() const;
     [[nodiscard]] boot::HistoryHealth historyHealth() const;
-    [[nodiscard]] std::uint8_t abnormalCountShown() const;
+    [[nodiscard]] std::optional<std::uint8_t> abnormalCount() const;
+    [[nodiscard]] std::optional<boot::HistoryError> historyError() const;
     [[nodiscard]] bool isConfirmed() const;
 
     LiveSources live_;

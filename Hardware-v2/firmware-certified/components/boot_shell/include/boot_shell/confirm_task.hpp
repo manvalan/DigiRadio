@@ -1,7 +1,7 @@
-// uses-cert: stamp-file GOLD D4F3-FCAC-303F-DD6C
+// uses-cert: stamp-file GOLD FCD6-C0F1-F7A4-FF23
 /// @file
 /// The confirm task of the board: once per period it beats its heartbeat,
-/// checks the board and asks the application to decide on the image.
+/// asks the application to decide on the image.
 #pragma once
 
 #include <expected>
@@ -19,11 +19,12 @@ namespace boot_shell {
 
 /// Collaborators of the confirm task, passed as one object. All of them must
 /// outlive the task.
-// uses-cert: stamp GOLD 7284-1500-3893-CF13
+// uses-cert: stamp GOLD F8A0-BD5D-09E0-B4D2
 struct ConfirmTaskParts {
     /// Application that decides on the running image.
     boot::Application& app;
-    /// Self-test runner whose live checks run at each period.
+    /// Self-test runner. The task does not run the checks itself: the confirm
+    /// cycle rechecks them at each period, so the work is not done twice.
     SelfTestRunner& checks;
     /// Heartbeat monitor where the task beats.
     boot::HeartbeatMonitor& monitor;
@@ -37,7 +38,7 @@ struct ConfirmTaskParts {
 
 /// Runs the confirm loop as a task of the system. The loop ends only when its
 /// stop condition does; a task that ends parks itself rather than returning.
-// uses-cert: stamp GOLD C575-F235-F15F-E0ED
+// uses-cert: stamp GOLD B543-FC90-C9F8-B8A2
 class ConfirmTask final {
 public:
     /// Starts the task through the given seam, with the given collaborators.
@@ -53,7 +54,7 @@ private:
     /// Entry point the system calls with this task as the context.
     static void entry(void* context);
 
-    /// One period: beat, live checks, then the application's decision.
+    /// One period: beat, then the application's decision.
     void tick();
 
     /// Description of the system task that runs this loop.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 13E0-B662-F92D-9E4C
+// uses-cert: stamp-file GOLD B45C-FDDE-CE3F-445C
 /// @file
 /// Fields of the health card, in the order the endpoint sends them.
 
@@ -29,6 +29,12 @@ constexpr auto kHistoryNames = std::to_array<std::string_view>({
     kJsonHistoryFailed,
 });
 
+/// Names of the history errors, in the order of HistoryError.
+constexpr auto kHistoryErrorNames = std::to_array<std::string_view>({
+    kJsonHistoryReadFailed,
+    kJsonHistoryWriteFailed,
+});
+
 /// Names of the reset kinds, in the order of ResetKind.
 constexpr auto kResetNames = std::to_array<std::string_view>({
     kJsonResetPowerOn,
@@ -51,14 +57,14 @@ std::string_view nameOf(const std::array<std::string_view, Count>& names,
 }
 
 /// Writes the identity of the firmware and of the running slot.
-// uses-cert: stamp GOLD 7AA2-29F0-B9FD-0AF4
+// uses-cert: stamp GOLD 4F72-6715-13FE-8A2C
 void addIdentity(JsonObjectBuilder& json, const HealthReport& report,
                  const BuildInfo& build)
 {
     json.addText(kJsonFirmwareField, build.firmware);
-    json.addNumber(kJsonSlotField, report.runningIndex);
+    json.addNumber(kJsonSlotField, report.slot.index);
     json.addText(kJsonSlotContentField,
-                 nameOf(kContentNames, report.runningContent));
+                 nameOf(kContentNames, report.slot.content));
 }
 
 /// Writes the uptime and the state of the Wi-Fi and of the HTTP server.
@@ -73,19 +79,45 @@ void addConnectivity(JsonObjectBuilder& json, const HealthReport& report)
                     snapshot.httpResponding ? kJsonTrue : kJsonFalse);
 }
 
+/// Writes the failure of the boot history by name, or null when no access
+/// of the history failed in this boot.
+// uses-cert: stamp GOLD 9171-E929-7230-53A6
+void addHistoryError(JsonObjectBuilder& json, const HealthReport& report)
+{
+    if (!report.historyError.has_value()) {
+        json.addLiteral(kJsonHistoryErrorField, kJsonNull);
+        return;
+    }
+    json.addText(kJsonHistoryErrorField,
+                 nameOf(kHistoryErrorNames, *report.historyError));
+}
+
+/// Writes the abnormal-reset count, or null when the counter is unreadable:
+/// a made-up count would hide the fault from whoever reads the card.
+// uses-cert: stamp GOLD 97F6-B455-DA3E-E5AC
+void addAbnormalCount(JsonObjectBuilder& json, const HealthReport& report)
+{
+    if (!report.abnormalCount.has_value()) {
+        json.addLiteral(kJsonAbnormalCountField, kJsonNull);
+        return;
+    }
+    json.addNumber(kJsonAbnormalCountField, *report.abnormalCount);
+}
+
 /// Writes what the boot guard knows: confirmation, history, safe image and
 /// the reset that started this boot.
-// uses-cert: stamp GOLD 8654-49BA-EA4B-17D6
+// uses-cert: stamp GOLD 76B0-A25E-BAC2-E615
 void addRecovery(JsonObjectBuilder& json, const HealthReport& report)
 {
     json.addLiteral(kJsonConfirmedField,
                     report.confirmed ? kJsonTrue : kJsonFalse);
     json.addText(kJsonHistoryWriteField,
                  nameOf(kHistoryNames, report.snapshot.historyWrite));
+    addHistoryError(json, report);
     json.addLiteral(kJsonSafeSlotField,
-                    report.safeSlotAvailable ? kJsonTrue : kJsonFalse);
+                    report.slot.safeAvailable ? kJsonTrue : kJsonFalse);
     json.addText(kJsonResetReasonField, nameOf(kResetNames, report.reset));
-    json.addNumber(kJsonAbnormalCountField, report.abnormalCount);
+    addAbnormalCount(json, report);
 }
 
 }  // namespace

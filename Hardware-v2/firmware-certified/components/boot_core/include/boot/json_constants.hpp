@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6986-670D-B6D5-845F
+// uses-cert: stamp-file GOLD 9DAA-E255-0CE9-E97A
 /// @file
 /// Syntax tokens, member names and value names of the JSON the device sends.
 #pragma once
@@ -50,6 +50,9 @@ constexpr char kJsonConfirmedField[] = "confirmed";
 /// Member with the outcome of the last write of the boot history.
 constexpr char kJsonHistoryWriteField[] = "history_write";
 
+/// Member with the failure of the boot history, or null when none failed.
+constexpr char kJsonHistoryErrorField[] = "history_error";
+
 /// Member that tells whether a safe image is present.
 constexpr char kJsonSafeSlotField[] = "safe_slot_available";
 
@@ -73,6 +76,15 @@ constexpr char kJsonHistoryOk[] = "ok";
 
 /// History write value when the last write failed.
 constexpr char kJsonHistoryFailed[] = "failed";
+
+/// JSON literal of a value that is absent, such as an unreadable count.
+constexpr char kJsonNull[] = "null";
+
+/// History error value when the counter could not be read.
+constexpr char kJsonHistoryReadFailed[] = "read_failed";
+
+/// History error value when the counter could not be written.
+constexpr char kJsonHistoryWriteFailed[] = "write_failed";
 
 /// Reset reason value of a power-on reset.
 constexpr char kJsonResetPowerOn[] = "power_on";

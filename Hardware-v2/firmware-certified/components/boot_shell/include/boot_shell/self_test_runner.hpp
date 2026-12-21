@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 43F9-D2A4-1B6F-737F
+// uses-cert: stamp-file GOLD F483-29AA-D94E-38BC
 /// @file
 /// Self-test of the board: runs each check on the real board and keeps the
 /// outcome for the confirm policy.
@@ -36,10 +36,11 @@ struct SelfTestInputs {
     boot::ISlotTable& slots;
 };
 
-/// Runs the six self-test checks. The boot checks run once at the start; the
-/// live checks run at each confirm period. A check that cannot pass yet is
-/// NotRun, which waits; a check that finds a fault is Failed, which rejects.
-// uses-cert: stamp GOLD A0B9-B11F-51D3-4DD3
+/// Runs the six self-test checks. The boot checks run once at the start and
+/// again at each recheck; the live checks run at each recheck too. A check
+/// that cannot pass yet is NotRun, which waits; a check that finds a fault is
+/// Failed, which rejects and stays Failed.
+// uses-cert: stamp GOLD 199B-99B6-6381-9946
 class SelfTestRunner final : public boot::ISelfTestSource {
 public:
     /// Runs the checks against the given inputs.
@@ -50,8 +51,12 @@ public:
     void runBootChecks();
 
     /// Runs the checks that describe the running board: Wi-Fi, the loopback
-    /// probe and the heartbeats. Run at each confirm period.
+    /// probe and the heartbeats.
     void runLiveChecks();
+
+    /// Runs all six checks again at the uptime of the clock. Called at each
+    /// confirm period, so that a check that was NotRun can pass later.
+    void recheck() override;
 
     /// Outcome of every check as last recorded.
     [[nodiscard]] boot::SelfTestReport report() const override;
@@ -63,6 +68,7 @@ private:
     [[nodiscard]] boot::CheckResult wifiCheck() const;
     [[nodiscard]] boot::CheckResult httpCheck() const;
     [[nodiscard]] boot::CheckResult taskCheck() const;
+    /// Stores an outcome, except that a Failed check is never replaced.
     void record(boot::CheckId check, boot::CheckResult outcome);
 
     SelfTestInputs inputs_;

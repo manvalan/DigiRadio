@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D804-8742-E18C-8BD6
+// uses-cert: stamp-file GOLD C0E0-2E27-54B0-5DC4
 /// @file
 /// Constants used only by the host tests of the boot core.
 #pragma once
@@ -38,5 +38,8 @@ constexpr std::size_t kSafeSlotSample = 1;
 
 /// Rounds of beats and queries the cross-thread heartbeat tests run.
 constexpr std::uint32_t kConcurrentRounds = 20000;
+
+/// Confirm periods the cycle runs before the window, in the recheck test.
+constexpr std::size_t kRecheckedPeriods = 3;
 
 }  // namespace boot_test

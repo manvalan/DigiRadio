@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CA5E-4B3F-4A3C-1BAE
+// uses-cert: stamp-file GOLD 5440-7A0F-B6F5-A5E0
 /// @file
 /// Host tests of the confirm cycle: it confirms only after the stability
 /// window with every check passed, and rejects at once on a fault.
@@ -23,15 +23,15 @@
 namespace {
 
 /// Health of a board that is working, with the given uptime.
-// uses-cert: stamp GOLD 3FBE-89BA-B7BA-0D33
+// uses-cert: stamp GOLD 98D3-1595-88C4-1AEE
 boot::HealthReport healthAt(std::uint32_t uptimeMs)
 {
     boot::HealthReport report{};
     report.snapshot = boot::HealthSnapshot{uptimeMs, true, true, false,
                                            boot::HistoryHealth::Ok};
     report.reset = boot::ResetKind::PowerOn;
-    report.runningIndex = 0;
-    report.runningContent = boot::SlotContent::Production;
+    report.slot.index = 0;
+    report.slot.content = boot::SlotContent::Production;
     return report;
 }
 
@@ -226,4 +226,17 @@ TEST_F(ConfirmCycleTest, FailedRejectIsReportedAndRetried)
     EXPECT_FALSE(cycle().step(boot::kStabilityWindowMs).has_value());
     stepAt(boot::kStabilityWindowMs + 1);
     EXPECT_EQ(log_.countOf("control.reject"), 2U);
+}
+
+/// The checks are read again at every confirm period, not once at the start:
+/// a check that was NotRun before the window can change during it.
+// uses-cert: stamp GOLD F123-D2C2-CFBE-D69B
+TEST_F(ConfirmCycleTest, TheChecksAreRecheckedAtEachPeriod)
+{
+    setHealthy(0);
+    for (std::size_t period = 0; period < boot_test::kRecheckedPeriods;
+         ++period) {
+        stepAt(static_cast<std::uint32_t>(period) * boot::kConfirmPollMs);
+    }
+    EXPECT_EQ(selfTest_.rechecks(), boot_test::kRecheckedPeriods);
 }

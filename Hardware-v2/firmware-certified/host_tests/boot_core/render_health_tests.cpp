@@ -1,9 +1,10 @@
-// uses-cert: stamp-file GOLD 095F-E418-9062-4AAF
+// uses-cert: stamp-file GOLD 06F4-670A-DF08-29D4
 /// @file
 /// Host tests of the JSON rendering of the health report.
 
 #include <cstddef>
 #include <cstdint>
+#include <optional>
 #include <string>
 #include <vector>
 
@@ -65,7 +66,7 @@ std::string object(const std::vector<std::string>& members)
 }
 
 /// Health of a board that is working and has nothing to report.
-// uses-cert: stamp GOLD C917-3EC2-2B5D-BB7B
+// uses-cert: stamp GOLD 18BB-5DB2-DD3D-4D9F
 boot::HealthReport healthyReport()
 {
     boot::HealthReport report{};
@@ -73,9 +74,9 @@ boot::HealthReport healthyReport()
                                            false, boot::HistoryHealth::Ok};
     report.reset = boot::ResetKind::PowerOn;
     report.abnormalCount = 0;
-    report.runningIndex = kProductionSlot;
-    report.runningContent = boot::SlotContent::Production;
-    report.safeSlotAvailable = true;
+    report.slot.index = kProductionSlot;
+    report.slot.content = boot::SlotContent::Production;
+    report.slot.safeAvailable = true;
     report.confirmed = false;
     return report;
 }
@@ -90,7 +91,7 @@ boot::BuildInfo sampleBuild()
 }  // namespace
 
 /// Every field of the health card is present, in the card order.
-// uses-cert: stamp GOLD 7DA1-1488-E83B-FBAF
+// uses-cert: stamp GOLD 3B21-7405-55C4-D127
 TEST(HealthRender, RendersEveryFieldOfTheCard)
 {
     const std::string expected = object({
@@ -103,6 +104,7 @@ TEST(HealthRender, RendersEveryFieldOfTheCard)
         member(boot::kJsonHttpField, boot::kJsonTrue),
         member(boot::kJsonConfirmedField, boot::kJsonFalse),
         member(boot::kJsonHistoryWriteField, quoted(boot::kJsonHistoryOk)),
+        member(boot::kJsonHistoryErrorField, boot::kJsonNull),
         member(boot::kJsonSafeSlotField, boot::kJsonTrue),
         member(boot::kJsonResetReasonField,
                quoted(boot::kJsonResetPowerOn)),
@@ -124,12 +126,12 @@ TEST(HealthRender, ReportsFailedHistoryWrite)
 }
 
 /// The safe image running from the second slot is named as such.
-// uses-cert: stamp GOLD 12F6-5508-EFFF-29F1
+// uses-cert: stamp GOLD C6A1-72AC-E417-19E2
 TEST(HealthRender, ReportsRunningSafeSlot)
 {
     boot::HealthReport report = healthyReport();
-    report.runningIndex = kSafeSlot;
-    report.runningContent = boot::SlotContent::Safe;
+    report.slot.index = kSafeSlot;
+    report.slot.content = boot::SlotContent::Safe;
     const std::string json = boot::renderHealth(report, sampleBuild());
     EXPECT_NE(json.find(member(boot::kJsonSlotField,
                                std::to_string(kSafeSlot))),
@@ -170,16 +172,52 @@ TEST(HealthRender, ReportsLostWifiAndSilentHttp)
 }
 
 /// A confirmed image with no safe slot is shown as confirmed.
-// uses-cert: stamp GOLD BFA9-A08B-747B-EADF
+// uses-cert: stamp GOLD 8350-C6C2-5767-12B1
 TEST(HealthRender, ReportsConfirmedImageWithoutSafeSlot)
 {
     boot::HealthReport report = healthyReport();
     report.confirmed = true;
-    report.safeSlotAvailable = false;
+    report.slot.safeAvailable = false;
     const std::string json = boot::renderHealth(report, sampleBuild());
     EXPECT_NE(json.find(member(boot::kJsonConfirmedField, boot::kJsonTrue)),
               std::string::npos);
     EXPECT_NE(json.find(member(boot::kJsonSafeSlotField, boot::kJsonFalse)),
+              std::string::npos);
+}
+
+/// A counter that cannot be read is shown as null, never as a made-up count.
+// uses-cert: stamp GOLD 7E61-1234-C75C-C684
+TEST(HealthRender, ShowsNullAbnormalCountWhenUnreadable)
+{
+    boot::HealthReport report = healthyReport();
+    report.abnormalCount = std::nullopt;
+    const std::string json = boot::renderHealth(report, sampleBuild());
+    EXPECT_NE(json.find(member(boot::kJsonAbnormalCountField,
+                               boot::kJsonNull)),
+              std::string::npos);
+}
+
+/// A failed read of the boot history is reported as read_failed.
+// uses-cert: stamp GOLD 6A51-6257-74F0-1E6E
+TEST(HealthRender, ReportsReadFailedHistoryError)
+{
+    boot::HealthReport report = healthyReport();
+    report.historyError = boot::HistoryError::ReadFailed;
+    const std::string json = boot::renderHealth(report, sampleBuild());
+    EXPECT_NE(json.find(member(boot::kJsonHistoryErrorField,
+                               quoted(boot::kJsonHistoryReadFailed))),
+              std::string::npos);
+}
+
+/// A failed write of the boot history is reported as write_failed.
+// uses-cert: stamp GOLD 2146-8696-5A90-3686
+TEST(HealthRender, ReportsWriteFailedHistoryError)
+{
+    boot::HealthReport report = healthyReport();
+    report.historyError = boot::HistoryError::WriteFailed;
+    const std::string json = boot::renderHealth(report, sampleBuild());
+    EXPECT_NE(json.find(member(boot::kJsonHistoryErrorField,
+                               quoted(boot::kJsonHistoryWriteFailed))),
               std::string::npos);
 }
 

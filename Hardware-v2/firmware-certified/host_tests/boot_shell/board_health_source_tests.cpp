@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7A35-7A8C-8ED4-C836
+// uses-cert: stamp-file GOLD BEAF-A0CF-0897-B826
 /// @file
 /// Host tests of the board health source: every field of the report comes
 /// from its live or recorded source, and a read changes nothing.
@@ -29,6 +29,7 @@
 
 namespace {
 
+using boot::HistoryError;
 using boot::HistoryHealth;
 using boot::ResetKind;
 using boot::SlotContent;
@@ -151,32 +152,32 @@ TEST_F(BoardHealthFixture, ResetAndCountComeFromTheHistory)
 }
 
 /// Before the first refresh no slot is known: empty, and no safe slot.
-// uses-cert: stamp GOLD A604-022D-1B38-1B68
+// uses-cert: stamp GOLD A3EF-9055-34AC-1DB8
 TEST_F(BoardHealthFixture, SlotFactsAreEmptyBeforeTheFirstRefresh)
 {
-    EXPECT_EQ(report().runningContent, SlotContent::Empty);
-    EXPECT_FALSE(report().safeSlotAvailable);
+    EXPECT_EQ(report().slot.content, SlotContent::Empty);
+    EXPECT_FALSE(report().slot.safeAvailable);
 }
 
 /// A production image on both slots: nothing safe is available.
-// uses-cert: stamp GOLD 6B2B-A81E-DBED-DAC7
+// uses-cert: stamp GOLD AF8C-4CFB-4892-C788
 TEST_F(BoardHealthFixture, RefreshSeesProductionAndNoSafeSlot)
 {
     installSlot(boot_shell_test::kRunningSlotIndex, productionImage());
     installSlot(boot_shell_test::kOtherSlotIndex, productionImage());
     refreshSlots();
-    EXPECT_EQ(report().runningContent, SlotContent::Production);
-    EXPECT_FALSE(report().safeSlotAvailable);
+    EXPECT_EQ(report().slot.content, SlotContent::Production);
+    EXPECT_FALSE(report().slot.safeAvailable);
 }
 
 /// A safe image on the other slot is reported as available.
-// uses-cert: stamp GOLD D843-423E-522E-AA10
+// uses-cert: stamp GOLD CD27-D70A-BE28-19EE
 TEST_F(BoardHealthFixture, RefreshSeesASafeSlotOnTheOtherSlot)
 {
     installSlot(boot_shell_test::kRunningSlotIndex, productionImage());
     installSlot(boot_shell_test::kOtherSlotIndex, safeImage());
     refreshSlots();
-    EXPECT_TRUE(report().safeSlotAvailable);
+    EXPECT_TRUE(report().slot.safeAvailable);
 }
 
 /// Reading the report many times changes no state: the only calls it makes
@@ -226,4 +227,39 @@ TEST_F(BoardHealthFixture, StableMarkAloneDoesNotConfirm)
     image_.setState(boot::BootImageState::PendingVerify);
     records_.guard.onStable();
     EXPECT_FALSE(report().confirmed);
+}
+
+/// A counter that cannot be read is shown as no value, not as the limit.
+// uses-cert: stamp GOLD C6F1-FA1C-0FA7-0C58
+TEST_F(BoardHealthFixture, UnreadableCounterShowsNoValue)
+{
+    records_.history.failReads();
+    EXPECT_FALSE(report().abnormalCount.has_value());
+}
+
+/// Without any failed access of the boot history there is no history error.
+// uses-cert: stamp GOLD 6B78-E45C-743C-01EF
+TEST_F(BoardHealthFixture, HistoryErrorIsNullWithoutFailure)
+{
+    records_.guard.recordBoot();
+    EXPECT_FALSE(report().historyError.has_value());
+}
+
+/// A failed read of the counter at boot is reported as the read error.
+// uses-cert: stamp GOLD 682F-FC69-7445-2545
+TEST_F(BoardHealthFixture, FailedCounterReadIsReportedAsError)
+{
+    records_.history.failReads();
+    records_.guard.recordBoot();
+    EXPECT_EQ(report().historyError, HistoryError::ReadFailed);
+}
+
+/// A failed write of the counter at boot is reported as the write error.
+// uses-cert: stamp GOLD 8921-4DFB-2914-C364
+TEST_F(BoardHealthFixture, FailedCounterWriteIsReportedAsError)
+{
+    records_.history.setLastReset(ResetKind::Panic);
+    records_.history.failWrites();
+    records_.guard.recordBoot();
+    EXPECT_EQ(report().historyError, HistoryError::WriteFailed);
 }
