@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 155A-0073-1C2C-BB33
+// uses-cert: stamp-file GOLD 1DC1-051D-3068-814B
 /// @file
 /// Brings volume, source and station back at every switch-on of the analog
 /// supply.
@@ -13,7 +13,7 @@
 #include "svc/resume_status.hpp"
 #include "svc/source_resume.hpp"
 #include "svc/tune_target_port.hpp"
-#include "svc/volume.hpp"
+#include "svc/volume_port.hpp"
 
 namespace svc {
 

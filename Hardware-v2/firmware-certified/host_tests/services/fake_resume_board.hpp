@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4F0A-E264-2C9F-A506
+// uses-cert: stamp-file GOLD 9573-3F49-DAAE-1DB0
 /// @file
 /// The board the restore drives: it logs every call and fails on request.
 #pragma once
@@ -13,7 +13,7 @@
 #include "svc/analog_cycle.hpp"
 #include "svc/source_resume.hpp"
 #include "svc/tune_target_port.hpp"
-#include "svc/volume.hpp"
+#include "svc/volume_port.hpp"
 
 namespace svc_test {
 
