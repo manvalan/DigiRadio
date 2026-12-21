@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0361-5145-D992-7B7E
+// uses-cert: stamp-file GOLD 9B52-BFF2-B7F1-F268
 /// @file
 /// Driver of the BQ25896 charger: safe charge configuration and status.
 #pragma once
@@ -24,7 +24,7 @@ struct StartupReport {
 /// The BQ25896 on the board bus. A bus failure keeps its own error; a
 /// register that does not read back as written fails with Driver, because
 /// the chip did not do what the driver asked.
-// uses-cert: stamp GOLD 22E1-8F8F-C92F-BB2D
+// uses-cert: stamp GOLD D6CF-7D6C-325A-B00F
 class Bq25896 {
 public:
     /// Uses the bus without talking to the charger yet.

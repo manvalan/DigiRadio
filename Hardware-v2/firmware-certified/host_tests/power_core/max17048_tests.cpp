@@ -1,3 +1,4 @@
+// uses-cert: stamp-file GOLD B597-4CCD-4D49-2AE6
 /// @file
 /// Host tests of the MAX17048 fuel gauge and of its diagnostic verdict.
 
@@ -19,6 +20,7 @@ using power::Verdict;
 using power_test::RecordingI2cBus;
 
 /// Gives the bus a gauge holding the test voltage, charge and version.
+// uses-cert: stamp GOLD AD05-7E49-A59B-6025
 void addGauge(RecordingI2cBus& bus)
 {
     bus.setBytes(platform::kAddrMax17048, power::kRegVcell,
@@ -31,6 +33,7 @@ void addGauge(RecordingI2cBus& bus)
 }
 
 /// Reads the gauge on the bus once.
+// uses-cert: stamp GOLD 2AF5-EFBD-1F89-628A
 platform::PlatformResult<power::GaugeReading> readGauge(
     platform::II2cBus& bus)
 {
@@ -39,6 +42,7 @@ platform::PlatformResult<power::GaugeReading> readGauge(
 }
 
 /// Expects a failed verdict for the reason.
+// uses-cert: stamp GOLD 57FA-C2AA-E368-3020
 void expectFail(
     const platform::PlatformResult<power::GaugeReading>& reading,
     GaugeReason reason)
@@ -49,6 +53,7 @@ void expectFail(
 }
 
 /// Expects the read to have failed with the error.
+// uses-cert: stamp GOLD CAD1-8423-E016-6F02
 void expectError(
     const platform::PlatformResult<power::GaugeReading>& reading,
     PlatformError error)
@@ -58,6 +63,7 @@ void expectError(
 }
 
 /// Expects a refused read of one gauge register to be a bus error.
+// uses-cert: stamp GOLD 056E-B84F-198A-C93D
 void expectRefusedRegister(std::uint8_t reg)
 {
     RecordingI2cBus bus;
@@ -69,6 +75,7 @@ void expectRefusedRegister(std::uint8_t reg)
 }
 
 /// Expects a one-byte answer of the register not to be believed.
+// uses-cert: stamp GOLD B080-4AF1-C532-086E
 void expectShortRegister(std::uint8_t reg)
 {
     RecordingI2cBus bus;
@@ -82,6 +89,7 @@ void expectShortRegister(std::uint8_t reg)
 
 }  // namespace
 
+// uses-cert: stamp GOLD 7CB3-0CE2-DCE9-DC2D
 TEST(Max17048, ReadsVoltageAndChargeOfAPresentGauge)
 {
     RecordingI2cBus bus;
@@ -94,6 +102,7 @@ TEST(Max17048, ReadsVoltageAndChargeOfAPresentGauge)
               power_test::kExpectedPercentTimes256);
 }
 
+// uses-cert: stamp GOLD C87B-EAC9-1108-CDED
 TEST(Max17048, PresentGaugePassesTheDiagnostic)
 {
     RecordingI2cBus bus;
@@ -103,6 +112,7 @@ TEST(Max17048, PresentGaugePassesTheDiagnostic)
     EXPECT_EQ(verdict.reason, GaugeReason::None);
 }
 
+// uses-cert: stamp GOLD 7FE2-4A4B-D5EA-85DD
 TEST(Max17048, FullScaleVoltageDoesNotOverflow)
 {
     RecordingI2cBus bus;
@@ -114,6 +124,7 @@ TEST(Max17048, FullScaleVoltageDoesNotOverflow)
     EXPECT_EQ(reading->level.millivolts, power_test::kExpectedFullScaleMv);
 }
 
+// uses-cert: stamp GOLD 645E-20C9-86D1-F8E7
 TEST(Max17048, AbsentGaugeIsAnExplicitStateThatFails)
 {
     platform_test::FakeI2cBus bus;
@@ -126,6 +137,7 @@ TEST(Max17048, AbsentGaugeIsAnExplicitStateThatFails)
     expectFail(reading, GaugeReason::Absent);
 }
 
+// uses-cert: stamp GOLD CB10-EF4A-3B3E-9541
 TEST(Max17048, TimeoutOfTheProbeIsABusError)
 {
     platform_test::FakeI2cBus bus;
@@ -136,6 +148,7 @@ TEST(Max17048, TimeoutOfTheProbeIsABusError)
     expectFail(reading, GaugeReason::BusError);
 }
 
+// uses-cert: stamp GOLD B9E6-0C3C-FA60-E15B
 TEST(Max17048, ZeroVersionIsNotBelieved)
 {
     platform_test::FakeI2cBus bus;
@@ -145,6 +158,7 @@ TEST(Max17048, ZeroVersionIsNotBelieved)
     expectFail(reading, GaugeReason::NotAGauge);
 }
 
+// uses-cert: stamp GOLD 4862-4D75-9DA4-EF3C
 TEST(Max17048, AnotherVersionFamilyIsNotBelieved)
 {
     RecordingI2cBus bus;
@@ -157,31 +171,37 @@ TEST(Max17048, AnotherVersionFamilyIsNotBelieved)
     expectFail(reading, GaugeReason::NotAGauge);
 }
 
+// uses-cert: stamp GOLD 72AE-3EC1-38E4-5E63
 TEST(Max17048, ShortVersionIsNotBelieved)
 {
     expectShortRegister(power::kRegVersion);
 }
 
+// uses-cert: stamp GOLD 73DA-FDE7-0964-DBA9
 TEST(Max17048, ShortVoltageIsNotBelieved)
 {
     expectShortRegister(power::kRegVcell);
 }
 
+// uses-cert: stamp GOLD 924E-9B69-FFE1-93A3
 TEST(Max17048, ShortChargeIsNotBelieved)
 {
     expectShortRegister(power::kRegSoc);
 }
 
+// uses-cert: stamp GOLD F8DD-A186-712A-3A15
 TEST(Max17048, RefusedVersionReadIsABusError)
 {
     expectRefusedRegister(power::kRegVersion);
 }
 
+// uses-cert: stamp GOLD 510B-6D30-B5F8-7361
 TEST(Max17048, RefusedVoltageReadIsABusError)
 {
     expectRefusedRegister(power::kRegVcell);
 }
 
+// uses-cert: stamp GOLD 3466-3F10-B7B1-D9A3
 TEST(Max17048, RefusedChargeReadIsABusError)
 {
     expectRefusedRegister(power::kRegSoc);

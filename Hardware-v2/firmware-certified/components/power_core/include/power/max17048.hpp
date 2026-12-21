@@ -1,3 +1,4 @@
+// uses-cert: stamp-file GOLD DBD9-043B-F220-28C8
 /// @file
 /// Driver of the MAX17048 fuel gauge and its diagnostic verdict.
 #pragma once
@@ -10,6 +11,7 @@
 namespace power {
 
 /// Cell voltage and charge as the gauge estimates them.
+// uses-cert: stamp GOLD 55B2-26C0-8B4E-BAF1
 struct BatteryLevel {
     /// Cell voltage in mV, truncated from steps of 78.125 uV.
     std::uint32_t millivolts;
@@ -26,6 +28,7 @@ enum class GaugeState : std::uint8_t {
 };
 
 /// One reading of the gauge.
+// uses-cert: stamp GOLD A62F-C727-E242-8047
 struct GaugeReading {
     /// Whether there is a gauge.
     GaugeState state;
@@ -55,6 +58,7 @@ enum class GaugeReason : std::uint8_t {
 };
 
 /// Verdict of the diagnostic and its reason.
+// uses-cert: stamp GOLD B432-E34A-BA28-9F93
 struct GaugeVerdict {
     /// Pass only for a Present reading.
     Verdict verdict;
@@ -63,9 +67,11 @@ struct GaugeVerdict {
 };
 
 /// The MAX17048 on the board bus.
+// uses-cert: stamp GOLD A67B-51C8-4AE2-1E2C
 class Max17048 {
 public:
     /// Uses the bus without talking to the gauge yet.
+    // uses-cert: stamp GOLD 23D8-DB9D-45D4-BEBD
     explicit Max17048(platform::II2cBus& bus) noexcept : bus_{bus} {}
 
     /// Probes the address, then reads VERSION, VCELL and SOC. A NACK of

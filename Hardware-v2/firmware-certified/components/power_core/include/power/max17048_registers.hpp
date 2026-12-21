@@ -1,3 +1,4 @@
+// uses-cert: stamp-file GOLD 05A0-8CC8-18C2-7172
 /// @file
 /// Registers and scales of the MAX17048 fuel gauge, from the Analog Devices
 /// MAX17048/MAX17049 datasheet. This file holds values only, so that every

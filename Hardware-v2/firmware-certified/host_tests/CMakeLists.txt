@@ -626,3 +626,40 @@ add_executable(error_mapping_tests
 target_link_libraries(error_mapping_tests PRIVATE platform_shell_host
   GTest::gtest_main)
 add_test(NAME error_mapping_tests COMMAND error_mapping_tests)
+
+add_library(bt1058
+  ../components/bt1058/src/bt_at_line.cpp
+  ../components/bt1058/src/bt_device_name.cpp
+  ../components/bt1058/src/bt_event.cpp
+  ../components/bt1058/src/bt_line_assembler.cpp
+  ../components/bt1058/src/bt_power_sequencer.cpp
+  ../components/bt1058/src/bt_settings_reconciler.cpp)
+target_include_directories(bt1058 PUBLIC ../components/bt1058/include)
+
+add_executable(bt_at_line_tests bt1058/bt_at_line_tests.cpp)
+target_link_libraries(bt_at_line_tests PRIVATE bt1058 GTest::gtest_main)
+add_test(NAME bt_at_line_tests COMMAND bt_at_line_tests)
+
+add_executable(bt_line_tests bt1058/bt_line_tests.cpp)
+target_link_libraries(bt_line_tests PRIVATE bt1058 GTest::gtest_main)
+add_test(NAME bt_line_tests COMMAND bt_line_tests)
+target_include_directories(bt_line_tests PRIVATE bt1058)
+
+add_executable(bt_power_tests bt1058/bt_power_tests.cpp)
+target_include_directories(bt_power_tests PRIVATE bt1058)
+target_link_libraries(bt_power_tests PRIVATE bt1058 GTest::gtest_main)
+add_test(NAME bt_power_tests COMMAND bt_power_tests)
+
+target_sources(bt1058 PRIVATE
+  ../components/bt1058/src/bt_pairing_window.cpp
+  ../components/bt1058/src/a2dp_tracker.cpp)
+
+add_executable(bt_pairing_tests bt1058/bt_pairing_tests.cpp)
+target_include_directories(bt_pairing_tests PRIVATE bt1058)
+target_link_libraries(bt_pairing_tests PRIVATE bt1058 GTest::gtest_main)
+add_test(NAME bt_pairing_tests COMMAND bt_pairing_tests)
+
+add_executable(bt_settings_tests bt1058/bt_settings_tests.cpp)
+target_include_directories(bt_settings_tests PRIVATE bt1058)
+target_link_libraries(bt_settings_tests PRIVATE bt1058 GTest::gtest_main)
+add_test(NAME bt_settings_tests COMMAND bt_settings_tests)

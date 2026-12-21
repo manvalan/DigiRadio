@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9AB7-15E4-DBDC-8034
+// uses-cert: stamp-file GOLD F3E1-FA9D-13FD-DC2A
 /// @file
 /// Safe charge configuration of the BQ25896.
 #include "power/bq25896.hpp"
@@ -18,7 +18,7 @@ constexpr platform::I2cTiming kTiming{platform::kI2cDefaultTimeoutMs};
 
 }  // namespace
 
-// uses-cert: stamp GOLD B501-771F-CF98-4732
+// uses-cert: stamp GOLD 1742-B15B-3B9F-D040
 platform::PlatformResult<StartupReport> Bq25896::configureSafeCharge(
     const ChargeLimit& limit)
 {
@@ -29,6 +29,7 @@ platform::PlatformResult<StartupReport> Bq25896::configureSafeCharge(
     return readStartupReport();
 }
 
+// uses-cert: stamp GOLD 90EC-76D6-13E5-B9C5
 platform::PlatformResult<ChargerStatus> Bq25896::status()
 {
     const auto state = readRegister(kRegStatus);
@@ -42,7 +43,7 @@ platform::PlatformResult<ChargerStatus> Bq25896::status()
     return decodeStatus(*state, *faults);
 }
 
-// uses-cert: stamp GOLD 6281-2B09-C4E3-9DAD
+// uses-cert: stamp GOLD 0B63-3CEE-2EE3-6492
 platform::PlatformStatus Bq25896::applySafeSettings(const ChargeLimit& limit)
 {
     const FieldWrite current{kRegChargeCurrent, kIchgMask, limit.ichgCode()};
@@ -61,7 +62,7 @@ platform::PlatformStatus Bq25896::applySafeSettings(const ChargeLimit& limit)
     return status;
 }
 
-// uses-cert: stamp GOLD 5B10-62F9-1CAD-A9EB
+// uses-cert: stamp GOLD 4A49-A8D4-3706-332D
 platform::PlatformStatus Bq25896::updateField(const FieldWrite& field)
 {
     const auto old = readRegister(field.reg);
@@ -77,7 +78,7 @@ platform::PlatformStatus Bq25896::updateField(const FieldWrite& field)
     return verifyField(field);
 }
 
-// uses-cert: stamp GOLD 2991-E64D-5DFA-C32A
+// uses-cert: stamp GOLD 7F38-AFBF-5DBD-513C
 platform::PlatformStatus Bq25896::verifyField(const FieldWrite& field)
 {
     const auto actual = readRegister(field.reg);
@@ -90,7 +91,7 @@ platform::PlatformStatus Bq25896::verifyField(const FieldWrite& field)
     return {};
 }
 
-// uses-cert: stamp GOLD 4DD9-CC86-E5B0-3964
+// uses-cert: stamp GOLD 7E68-6B73-FAF4-F49A
 platform::PlatformResult<std::uint8_t> Bq25896::readRegister(std::uint8_t reg)
 {
     const std::array<std::uint8_t, 1> request{reg};
@@ -106,7 +107,7 @@ platform::PlatformResult<std::uint8_t> Bq25896::readRegister(std::uint8_t reg)
     return reply.front();
 }
 
-// uses-cert: stamp GOLD FD4B-3163-7A48-120A
+// uses-cert: stamp GOLD 93D5-5570-44F4-8491
 platform::PlatformStatus Bq25896::writeRegister(
     std::uint8_t reg, std::uint8_t value)
 {
@@ -114,7 +115,7 @@ platform::PlatformStatus Bq25896::writeRegister(
     return bus_.write(platform::kAddrBq25896, data, kTiming);
 }
 
-// uses-cert: stamp GOLD FA19-CBE6-F6F3-6670
+// uses-cert: stamp GOLD FBB2-B4E9-7431-3E8C
 platform::PlatformResult<StartupReport> Bq25896::readStartupReport()
 {
     const auto faults = readRegister(kRegFault);

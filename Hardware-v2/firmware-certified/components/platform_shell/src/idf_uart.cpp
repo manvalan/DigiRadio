@@ -1,3 +1,4 @@
+// uses-cert: stamp-file GOLD 9B9B-895A-9A6B-400B
 /// @file
 /// ESP-IDF forwarders of one UART port.
 
@@ -14,6 +15,7 @@
 
 namespace platform_shell {
 
+// uses-cert: stamp GOLD 5CFF-1E4D-B406-EDF9
 platform::PlatformResult<std::size_t> IdfUart::write(
     std::span<const std::uint8_t> data)
 {
@@ -21,6 +23,7 @@ platform::PlatformResult<std::size_t> IdfUart::write(
         static_cast<uart_port_t>(port_), data.data(), data.size()));
 }
 
+// uses-cert: stamp GOLD B291-2F40-4F26-63E5
 platform::PlatformResult<std::size_t> IdfUart::read(
     std::span<std::uint8_t> buffer, std::uint32_t timeoutMs)
 {

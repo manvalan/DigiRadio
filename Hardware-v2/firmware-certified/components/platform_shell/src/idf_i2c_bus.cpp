@@ -1,3 +1,4 @@
+// uses-cert: stamp-file GOLD 4C70-7284-9DCD-78E4
 /// @file
 /// ESP-IDF forwarders of the I2C bus.
 
@@ -28,6 +29,7 @@ static_assert(kEspCodeTimeout == ESP_ERR_TIMEOUT);
 namespace {
 
 /// Configuration of the bus on the pins, with no internal pull-ups.
+// uses-cert: stamp GOLD 9B09-6390-04B6-662D
 i2c_master_bus_config_t busConfig(const I2cBusPins& pins)
 {
     i2c_master_bus_config_t config{};
@@ -41,6 +43,7 @@ i2c_master_bus_config_t busConfig(const I2cBusPins& pins)
 }
 
 /// Configuration of the device at a 7-bit address.
+// uses-cert: stamp GOLD DB87-5B4E-4D6F-39D6
 i2c_device_config_t deviceConfig(std::uint8_t address)
 {
     i2c_device_config_t config{};
@@ -51,6 +54,7 @@ i2c_device_config_t deviceConfig(std::uint8_t address)
 }
 
 /// Adds the device at the address to the bus and hands out its handle.
+// uses-cert: stamp GOLD 46B4-6EC2-21BD-906D
 esp_err_t addDevice(i2c_master_bus_handle_t bus, std::uint8_t address,
     i2c_master_dev_handle_t& device)
 {
@@ -61,6 +65,7 @@ esp_err_t addDevice(i2c_master_bus_handle_t bus, std::uint8_t address,
 /// Adds the device, runs the transfer on it and removes it again. Returns
 /// the first error.
 template <typename Transfer>
+// uses-cert: stamp GOLD 5C53-644B-DBB5-6651
 esp_err_t onDevice(
     i2c_master_bus_handle_t bus, std::uint8_t address, Transfer transfer)
 {
@@ -75,6 +80,7 @@ esp_err_t onDevice(
 }
 
 /// Number of bytes read, when the ESP-IDF code reports success.
+// uses-cert: stamp GOLD F81D-610D-B2B8-C69A
 platform::PlatformResult<std::size_t> bytesRead(
     esp_err_t code, std::size_t count)
 {
@@ -83,6 +89,7 @@ platform::PlatformResult<std::size_t> bytesRead(
 
 }  // namespace
 
+// uses-cert: stamp GOLD 686F-EEDB-C7CC-919E
 platform::PlatformResult<IdfI2cBus> IdfI2cBus::open(const I2cBusPins& pins)
 {
     const i2c_master_bus_config_t config = busConfig(pins);
@@ -94,12 +101,14 @@ platform::PlatformResult<IdfI2cBus> IdfI2cBus::open(const I2cBusPins& pins)
     return platform::PlatformResult<IdfI2cBus>{std::in_place, bus};
 }
 
+// uses-cert: stamp GOLD 1B57-A007-04DD-F361
 IdfI2cBus::~IdfI2cBus()
 {
     // A destructor has nobody to report to.
     static_cast<void>(i2c_del_master_bus(bus_));
 }
 
+// uses-cert: stamp GOLD E460-2EB6-6F48-55B9
 platform::PlatformStatus IdfI2cBus::probe(
     std::uint8_t address, platform::I2cTiming timing)
 {
@@ -107,6 +116,7 @@ platform::PlatformStatus IdfI2cBus::probe(
         bus_, address, static_cast<int>(timing.timeoutMs)));
 }
 
+// uses-cert: stamp GOLD 5F59-6C73-1EE9-051F
 platform::PlatformStatus IdfI2cBus::write(
     std::uint8_t address, std::span<const std::uint8_t> data,
     platform::I2cTiming timing)
@@ -117,6 +127,7 @@ platform::PlatformStatus IdfI2cBus::write(
     }));
 }
 
+// uses-cert: stamp GOLD B7F1-91A6-6A91-2B61
 platform::PlatformResult<std::size_t> IdfI2cBus::read(
     std::uint8_t address, std::span<std::uint8_t> buffer,
     platform::I2cTiming timing)
@@ -128,6 +139,7 @@ platform::PlatformResult<std::size_t> IdfI2cBus::read(
     return bytesRead(code, buffer.size());
 }
 
+// uses-cert: stamp GOLD EF15-2925-87AF-7A67
 platform::PlatformResult<std::size_t> IdfI2cBus::writeRead(
     const platform::I2cExchange& exchange)
 {

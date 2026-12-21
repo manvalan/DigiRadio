@@ -1,3 +1,4 @@
+// uses-cert: stamp-file GOLD A508-CC85-CF9B-B47F
 /// @file
 /// Charge phase, input and faults as the BQ25896 reports them.
 #pragma once
@@ -19,6 +20,7 @@ enum class ChargePhase : std::uint8_t {
 };
 
 /// State of the charger at one reading.
+// uses-cert: stamp GOLD 79AE-C0BB-00AE-3D3C
 struct ChargerStatus {
     /// Charge phase.
     ChargePhase phase;

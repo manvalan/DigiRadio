@@ -1,3 +1,4 @@
+// uses-cert: stamp-file GOLD 2FAD-828C-D99A-CCB9
 /// @file
 /// Turns the raw results of ESP-IDF calls into the results of the board
 /// interfaces. No ESP-IDF header is needed, so it is tested on the host.

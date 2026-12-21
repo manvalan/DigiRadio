@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9F86-5CFD-17A8-B7EA
+// uses-cert: stamp-file GOLD 9D38-429C-EFBA-429D
 /// @file
 /// Test double that records the register writes and injects the faults of a
 /// charger: a refused write, a write that does not stick, a refused read and
@@ -44,7 +44,7 @@ struct BusFaults {
 };
 
 /// Charger on a fake bus, holding its reset registers.
-// uses-cert: stamp GOLD 3EF9-DADA-6DEB-DB4A
+// uses-cert: stamp GOLD FFE0-C29A-9CB5-A358
 class RecordingI2cBus final : public platform::II2cBus {
 public:
     /// Adds a charger with its reset values.
@@ -75,6 +75,7 @@ public:
     }
 
     /// Sets the bytes of a register of any device, adding the device.
+    // uses-cert: stamp GOLD BCC5-B772-7CD5-85CC
     void setBytes(std::uint8_t address, std::uint8_t reg,
                   std::vector<std::uint8_t> bytes)
     {
