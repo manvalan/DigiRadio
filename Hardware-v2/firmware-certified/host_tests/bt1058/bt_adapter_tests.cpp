@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9097-8FED-DAC1-03F0
+// uses-cert: stamp-file GOLD 6D89-4638-0F71-2911
 /// @file
 /// Host tests of the adapters that join the BT1058 to the board layer: its
 /// control pins over GPIO and its view of the analog supply.
@@ -34,12 +34,52 @@ constexpr std::uint32_t kSettledMs = kStartMs + platform::kAnalogSettleMs;
 
 const platform::ExplicitCommand kCommand{platform::CommandSource::Ble};
 
+/// A clock that shows the time it is told.
+// uses-cert: stamp GOLD 7C39-2480-9A82-682B
+class SetClock final : public boot::IClock {
+public:
+    /// The time the next reads see, in ms.
+    std::uint32_t now = kStartMs;
+
+    /// The time it was told.
+    // uses-cert: stamp GOLD 5F43-9767-D662-3C2B
+    [[nodiscard]] std::uint32_t nowMs() const override { return now; }
+};
+
+/// A view that answers as told and notes when it was looked at.
+// uses-cert: stamp GOLD E1F0-5181-7B3C-D556
+class CountingView final : public bt1058::IBtAnalogView {
+public:
+    /// What the next reads answer.
+    AnalogState state = AnalogState::On;
+
+    /// Answers and notes the time of the read.
+    // uses-cert: stamp GOLD 74A8-69BD-7575-7390
+    [[nodiscard]] AnalogState analog(std::uint32_t nowMs) const override
+    {
+        reads_.push_back(nowMs);
+        return state;
+    }
+
+    /// Times of the reads so far, in order.
+    // uses-cert: stamp GOLD 7387-ED3C-CA37-364D
+    [[nodiscard]] const std::vector<std::uint32_t>& reads() const
+    {
+        return reads_;
+    }
+
+private:
+    mutable std::vector<std::uint32_t> reads_;
+};
+
 /// The two control pins and the adapter over them.
-// uses-cert: stamp GOLD E370-509D-9F89-608B
+// uses-cert: stamp GOLD 1BC5-F44D-05E2-F15C
 struct PinsRig {
     FakeGpioPin reset;
     FakeGpioPin sysCtrl;
-    bt1058::BtGpioPins pins{reset, sysCtrl};
+    CountingView view;
+    SetClock clock;
+    bt1058::BtGpioPins pins{reset, sysCtrl, view, clock};
 
     /// The fake behind the pin of the module.
     // uses-cert: stamp GOLD 5050-C220-774E-A98D
@@ -72,13 +112,15 @@ class BtGpioPinsEachPin : public ::testing::TestWithParam<BtPin> {};
 
 }  // namespace
 
-// uses-cert: stamp GOLD 6344-8B99-F2CC-593E
+// uses-cert: stamp GOLD 9133-26DC-30BE-B501
 TEST(BtGpioPins, BuildingTouchesNoPin)
 {
     const PinsRig rig;
     EXPECT_TRUE(rig.reset.calls().empty());
     EXPECT_TRUE(rig.sysCtrl.calls().empty());
     EXPECT_EQ(rig.pins.failures(), 0U);
+    EXPECT_EQ(rig.pins.refusedDrives(), 0U);
+    EXPECT_TRUE(rig.view.reads().empty());
 }
 
 // uses-cert: stamp GOLD FB84-14B5-0DA0-423F
@@ -146,6 +188,68 @@ TEST_P(BtGpioPinsEachPin, ACallThatWorksIsNotCounted)
     rig.pins.set(GetParam(), BtPinMode::Float);
     EXPECT_EQ(rig.driven(GetParam()).calls().size(), 2U);
     EXPECT_EQ(rig.pins.failures(), 0U);
+}
+
+// uses-cert: stamp GOLD 0D7C-DE68-08E5-1CA3
+TEST_P(BtGpioPinsEachPin, ALevelIsReleasedWhenTheSupplyIsOff)
+{
+    PinsRig rig;
+    rig.view.state = AnalogState::Off;
+    std::uint32_t refused = 0;
+    for (const BtPinMode mode : {BtPinMode::Low, BtPinMode::High}) {
+        rig.pins.set(GetParam(), mode);
+        EXPECT_EQ(rig.pins.refusedDrives(), ++refused);
+    }
+    const Calls expected{kCallReleaseToHighZ, kCallReleaseToHighZ};
+    EXPECT_EQ(rig.driven(GetParam()).calls(), expected);
+    EXPECT_TRUE(rig.other(GetParam()).calls().empty());
+    EXPECT_EQ(rig.pins.failures(), 0U);
+}
+
+// uses-cert: stamp GOLD 1AFF-A151-B1CA-F03B
+TEST_P(BtGpioPinsEachPin, ADrivenPinIsReleasedOnceTheSupplyGoesOff)
+{
+    PinsRig rig;
+    rig.pins.set(GetParam(), BtPinMode::High);
+    rig.view.state = AnalogState::Off;
+    rig.pins.set(GetParam(), BtPinMode::High);
+    const Calls expected{kCallSetOutput, kCallReleaseToHighZ};
+    EXPECT_EQ(rig.driven(GetParam()).calls(), expected);
+    EXPECT_EQ(rig.driven(GetParam()).state(), FakeGpioPin::PinState::HighZ);
+}
+
+// uses-cert: stamp GOLD BE54-7102-FF0D-B79F
+TEST_P(BtGpioPinsEachPin, FloatReleasesWithoutLookingAtTheSupply)
+{
+    PinsRig rig;
+    rig.view.state = AnalogState::Off;
+    rig.pins.set(GetParam(), BtPinMode::Float);
+    EXPECT_EQ(rig.driven(GetParam()).calls(), Calls{kCallReleaseToHighZ});
+    EXPECT_TRUE(rig.view.reads().empty());
+    EXPECT_EQ(rig.pins.refusedDrives(), 0U);
+}
+
+// uses-cert: stamp GOLD 9FF2-20E4-DC21-1AD1
+TEST_P(BtGpioPinsEachPin, TheSupplyIsReadAgainBeforeEveryLevel)
+{
+    PinsRig rig;
+    rig.pins.set(GetParam(), BtPinMode::Low);
+    rig.clock.now = kSettledMs;
+    rig.pins.set(GetParam(), BtPinMode::High);
+    rig.pins.set(GetParam(), BtPinMode::High);
+    const std::vector<std::uint32_t> expected{kStartMs, kSettledMs, kSettledMs};
+    EXPECT_EQ(rig.view.reads(), expected);
+}
+
+// uses-cert: stamp GOLD 0934-A543-4A8D-9E3C
+TEST_P(BtGpioPinsEachPin, AFailedReleaseInPlaceOfALevelIsCountedInBoth)
+{
+    PinsRig rig;
+    rig.view.state = AnalogState::Off;
+    rig.driven(GetParam()).failNext(PlatformError::Driver);
+    rig.pins.set(GetParam(), BtPinMode::High);
+    EXPECT_EQ(rig.pins.refusedDrives(), 1U);
+    EXPECT_EQ(rig.pins.failures(), 1U);
 }
 
 INSTANTIATE_TEST_SUITE_P(Pins, BtGpioPinsEachPin,

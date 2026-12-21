@@ -25,10 +25,10 @@
       "gold": 593
     },
     "class": {
-      "gold": 617
+      "gold": 619
     },
     "function": {
-      "gold": 2498
+      "gold": 2509
     }
   },
   "failures": {},
@@ -32766,12 +32766,12 @@
       "language": "cpp",
       "lines": [
         2,
-        36
+        57
       ],
-      "sha256": "50737e6e606ff87557f69040b76460001f720e129bf445f939d7b9e948d75415",
+      "sha256": "4446d537a626a549dc2a6eb744b6ea52bd7ebc1b0ac6edfc51266888c8c8a25a",
       "metrics": {
-        "length_lines": 34,
-        "max_line_width": 80,
+        "length_lines": 55,
+        "max_line_width": 77,
         "todo_count": 0,
         "magic_numbers": 0,
         "mutable_globals": 0,
@@ -32781,7 +32781,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "608E-F5BA-891B-9C85",
+      "stamp": "5BF5-7BF7-58A6-3760",
       "children": [
         {
           "kind": "class",
@@ -32789,24 +32789,24 @@
           "path": "components/bt1058/include/bt1058/bt_gpio_pins.hpp",
           "language": "cpp",
           "lines": [
-            17,
-            34
+            22,
+            55
           ],
-          "sha256": "c134d146c7291a3f1fd914f771a61baf65b4ffcf095972700c92f588cc3c1175",
+          "sha256": "afb5d9b4cf80d917411ddc107021993f480509120da01cfa4ace556bd7753cac",
           "metrics": {
-            "field_count": 3,
-            "method_count": 3,
-            "length_lines": 18,
+            "field_count": 6,
+            "method_count": 6,
+            "length_lines": 34,
             "has_docstring": true,
             "is_public": true,
             "undocumented_public_members": 0,
-            "weighted_complexity": 5
+            "weighted_complexity": 10
           },
           "violations": [],
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "1181-A942-A350-AE5E",
+          "stamp": "AD14-142E-CE42-C43E",
           "children": []
         }
       ]
@@ -35428,13 +35428,13 @@
       "path": "components/bt1058/src/bt_gpio_pins.cpp",
       "language": "cpp",
       "lines": [
-        1,
-        40
+        2,
+        68
       ],
-      "sha256": "7413d41972e539c2c7ffe1f53e57dec40efefca8b36fe0805c48ab6a8c4e6b23",
+      "sha256": "d8bb6c92f8e26dd87d0e1d75cd59869b0af2a5a10d8900f39e3894e3f0c30575",
       "metrics": {
-        "length_lines": 40,
-        "max_line_width": 76,
+        "length_lines": 60,
+        "max_line_width": 78,
         "todo_count": 0,
         "magic_numbers": 0,
         "mutable_globals": 0,
@@ -35444,7 +35444,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "AE8C-9AB7-34A9-C0AF",
+      "stamp": "F257-B29B-A0FF-1F8F",
       "children": [
         {
           "kind": "function",
@@ -35452,8 +35452,8 @@
           "path": "components/bt1058/src/bt_gpio_pins.cpp",
           "language": "cpp",
           "lines": [
-            9,
-            20
+            11,
+            22
           ],
           "sha256": "5d10e7647bf7feef85e69ddc729e02b53d2171a64fbd889025ac82bdf5915c17",
           "metrics": {
@@ -35487,18 +35487,18 @@
           "path": "components/bt1058/src/bt_gpio_pins.cpp",
           "language": "cpp",
           "lines": [
-            24,
-            38
+            27,
+            66
           ],
-          "sha256": "6f3e0f919e922a64d9aa15e9fb6a603fdb4b2910d81f519594efb0a5fd0b596f",
+          "sha256": "cd621f33e4d3910fecdc30ff96d71bdbc592430a945ee988b3621689a44148c5",
           "metrics": {
-            "length_lines": 15
+            "length_lines": 35
           },
           "violations": [],
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "20C2-C100-626E-9368",
+          "stamp": "7C0D-79B1-7168-655D",
           "children": [
             {
               "kind": "function",
@@ -35506,22 +35506,69 @@
               "path": "components/bt1058/src/bt_gpio_pins.cpp",
               "language": "cpp",
               "lines": [
-                24,
-                28
+                27,
+                31
               ],
-              "sha256": "35fd396bdf35ad08dfc4bb096d69e491d662b69f8e0ef636ce09b3ba5c971482",
+              "sha256": "229f431e324642aa015de4367e3f92ba556c4e9b501a0df2006f6967f102b26c",
               "metrics": {
                 "cyclomatic_complexity": 1,
-                "parameter_count": 2,
+                "parameter_count": 4,
                 "length_lines": 5,
-                "max_line_width": 68,
+                "max_line_width": 78,
                 "generic_name": false,
                 "swallowed_errors": 0,
                 "magic_numbers": 0,
                 "max_nesting": 0,
                 "return_count": 0,
                 "boolean_parameters": 0,
-                "activated_objects": 2,
+                "activated_objects": 4,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [
+                {
+                  "rule_id": "CC-001",
+                  "severity": "info",
+                  "title": "Preferably at most 3 arguments",
+                  "metric": "parameter_count",
+                  "value": 4,
+                  "threshold": 3,
+                  "operator": "<=",
+                  "line": 27,
+                  "suppressed": false
+                }
+              ],
+              "score": 98,
+              "level": "gold",
+              "certified": true,
+              "stamp": "EFAC-D4E0-33BF-084D",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "bt1058::BtGpioPins::set",
+              "path": "components/bt1058/src/bt_gpio_pins.cpp",
+              "language": "cpp",
+              "lines": [
+                34,
+                42
+              ],
+              "sha256": "106fe3dad68a7595f4b9354101146f6b3ec05de8706982bd687c41ed62ab6fdf",
+              "metrics": {
+                "cyclomatic_complexity": 3,
+                "parameter_count": 2,
+                "length_lines": 9,
+                "max_line_width": 52,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 3,
                 "global_statements": 0,
                 "mixes_command_and_query": false,
                 "has_docstring": false,
@@ -35532,19 +35579,19 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "10A2-AFD9-0E25-480D",
+              "stamp": "0E8E-A5B8-EA09-11FD",
               "children": []
             },
             {
               "kind": "function",
-              "name": "bt1058::BtGpioPins::set",
+              "name": "bt1058::BtGpioPins::apply",
               "path": "components/bt1058/src/bt_gpio_pins.cpp",
               "language": "cpp",
               "lines": [
-                30,
-                36
+                45,
+                51
               ],
-              "sha256": "5f5ab89b2d09e6c159cb96c9cf46c73af9c85841a4761c9f817ac73d83cf723f",
+              "sha256": "3656696500413b4cd02c2220645413aa524c11b856009fd87ea652c9236cb201",
               "metrics": {
                 "cyclomatic_complexity": 3,
                 "parameter_count": 2,
@@ -35567,7 +35614,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "5048-384B-96A9-FC68",
+              "stamp": "9D17-5D1D-F7E9-4EC4",
               "children": []
             },
             {
@@ -35576,10 +35623,10 @@
               "path": "components/bt1058/src/bt_gpio_pins.cpp",
               "language": "cpp",
               "lines": [
-                38,
-                38
+                54,
+                54
               ],
-              "sha256": "68ef7404ed9d07bf2033b3e108498427506a3999ff4d07e2c10309d2990ec032",
+              "sha256": "0cd6d6e8b0f3d2ce3f2fd30a6cb6b47fefcd9eb8e5a43e841a53ae55a38c1e02",
               "metrics": {
                 "cyclomatic_complexity": 1,
                 "parameter_count": 0,
@@ -35602,7 +35649,77 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "A919-981F-3512-DEDA",
+              "stamp": "5961-F1A7-1F0E-8A22",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "bt1058::BtGpioPins::refusedDrives",
+              "path": "components/bt1058/src/bt_gpio_pins.cpp",
+              "language": "cpp",
+              "lines": [
+                57,
+                60
+              ],
+              "sha256": "9a858c03cb4aa2220341121340af007bd1f1cbc8b0fcd645c2c5718df9caa9f3",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 4,
+                "max_line_width": 56,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "5558-F789-746C-3024",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "bt1058::BtGpioPins::supplyIsOff",
+              "path": "components/bt1058/src/bt_gpio_pins.cpp",
+              "language": "cpp",
+              "lines": [
+                63,
+                66
+              ],
+              "sha256": "42611c626490ecfab796bd61a492a39265330baa2fd959030425a94f5b77ff59",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 4,
+                "max_line_width": 62,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "B58E-C3E6-19A6-22F1",
               "children": []
             }
           ]
@@ -93261,12 +93378,12 @@
       "language": "cpp",
       "lines": [
         2,
-        195
+        299
       ],
-      "sha256": "1f4011f740e51f71cf581e8ef6fad38f9ca277e9e2ea24a8b123341091955f1c",
+      "sha256": "f08c86436d961f00c2e075482b9fba577a3b8633baeb73b305b4cf1612e11801",
       "metrics": {
-        "length_lines": 178,
-        "max_line_width": 77,
+        "length_lines": 272,
+        "max_line_width": 80,
         "todo_count": 0,
         "magic_numbers": 0,
         "mutable_globals": 0,
@@ -93276,22 +93393,181 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "9097-8FED-DAC1-03F0",
+      "stamp": "6D89-4638-0F71-2911",
       "children": [
+        {
+          "kind": "class",
+          "name": "SetClock",
+          "path": "host_tests/bt1058/bt_adapter_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            39,
+            47
+          ],
+          "sha256": "b9c881807a36631cb270edc8d66b3b04c2f5e5e1c0299b42e75eb872b6c12019",
+          "metrics": {
+            "field_count": 1,
+            "method_count": 1,
+            "length_lines": 8,
+            "has_docstring": true,
+            "is_public": false,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 1
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "7C39-2480-9A82-682B",
+          "children": [
+            {
+              "kind": "function",
+              "name": "SetClock::nowMs",
+              "path": "host_tests/bt1058/bt_adapter_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                46,
+                46
+              ],
+              "sha256": "cb87247ebf27cc3f08dd632ebce382e746296e73ad60d85668b03bc496ede5cd",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 1,
+                "max_line_width": 70,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "5F43-9767-D662-3C2B",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "CountingView",
+          "path": "host_tests/bt1058/bt_adapter_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            51,
+            73
+          ],
+          "sha256": "7a3250c1bf9b9cf39a989a5ec880cea0b917fdbe1f82e0ddea08e37d2867cc99",
+          "metrics": {
+            "field_count": 2,
+            "method_count": 2,
+            "length_lines": 21,
+            "has_docstring": true,
+            "is_public": false,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 2
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "E1F0-5181-7B3C-D556",
+          "children": [
+            {
+              "kind": "function",
+              "name": "CountingView::analog",
+              "path": "host_tests/bt1058/bt_adapter_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                58,
+                62
+              ],
+              "sha256": "c6ae85512d9180770a43787992115f4b0230d2fd55617aa661d1aa3879c9244e",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 5,
+                "max_line_width": 72,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 3,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "74A8-69BD-7575-7390",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "CountingView::reads",
+              "path": "host_tests/bt1058/bt_adapter_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                66,
+                69
+              ],
+              "sha256": "ebfdab058eace51838aafd8f56fbb7a7a63170080a6973d217ebad1096588741",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 4,
+                "max_line_width": 65,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "7387-ED3C-CA37-364D",
+              "children": []
+            }
+          ]
+        },
         {
           "kind": "class",
           "name": "PinsRig",
           "path": "host_tests/bt1058/bt_adapter_tests.cpp",
           "language": "cpp",
           "lines": [
-            39,
-            57
+            77,
+            97
           ],
-          "sha256": "eaac8161eff32b9115418aae674ec7a0ca4766025ae3dd6ce21232ed7f367ed3",
+          "sha256": "d1715d4ad3805efdfc0ae64769ca3ece2b61b0494d891bee58d578b16f7c6117",
           "metrics": {
-            "field_count": 3,
+            "field_count": 5,
             "method_count": 2,
-            "length_lines": 17,
+            "length_lines": 19,
             "has_docstring": true,
             "is_public": false,
             "undocumented_public_members": 0,
@@ -93301,7 +93577,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "E370-509D-9F89-608B",
+          "stamp": "1BC5-F44D-05E2-F15C",
           "children": [
             {
               "kind": "function",
@@ -93309,8 +93585,8 @@
               "path": "host_tests/bt1058/bt_adapter_tests.cpp",
               "language": "cpp",
               "lines": [
-                46,
-                49
+                86,
+                89
               ],
               "sha256": "4eeeded1584bbf3575fd7157d1d845652532953d228c46c9bae71be84baf7498",
               "metrics": {
@@ -93344,8 +93620,8 @@
               "path": "host_tests/bt1058/bt_adapter_tests.cpp",
               "language": "cpp",
               "lines": [
-                53,
-                56
+                93,
+                96
               ],
               "sha256": "617589488011bda74dbebe982cc3758d4995adad5c883eb580f591db3669171f",
               "metrics": {
@@ -93381,8 +93657,8 @@
           "path": "host_tests/bt1058/bt_adapter_tests.cpp",
           "language": "cpp",
           "lines": [
-            61,
-            68
+            101,
+            108
           ],
           "sha256": "f985a269b80ad38e0c6dec7ffcd12b928878fcc1747ae5ceef3404baa8bba1ab",
           "metrics": {
@@ -93407,8 +93683,8 @@
           "path": "host_tests/bt1058/bt_adapter_tests.cpp",
           "language": "cpp",
           "lines": [
-            71,
-            71
+            111,
+            111
           ],
           "sha256": "c58ddb4dbf379190dd47e9281df99e814a2ef3510b29248dda0eaa078160d9c0",
           "metrics": {
@@ -93433,14 +93709,14 @@
           "path": "host_tests/bt1058/bt_adapter_tests.cpp",
           "language": "cpp",
           "lines": [
-            76,
-            82
+            116,
+            124
           ],
-          "sha256": "cc7534b8885324975568a20a374187367a1c706767f33224a1ec8ba3e4a92ebd",
+          "sha256": "d774e5fa936b28ef118b23ebee7150f9b983cc45432dfd80a98f502450430c19",
           "metrics": {
             "cyclomatic_complexity": 1,
             "parameter_count": 2,
-            "length_lines": 7,
+            "length_lines": 9,
             "max_line_width": 45,
             "generic_name": false,
             "swallowed_errors": 0,
@@ -93459,7 +93735,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "6344-8B99-F2CC-593E",
+          "stamp": "9133-26DC-30BE-B501",
           "children": []
         },
         {
@@ -93468,8 +93744,8 @@
           "path": "host_tests/bt1058/bt_adapter_tests.cpp",
           "language": "cpp",
           "lines": [
-            85,
-            94
+            127,
+            136
           ],
           "sha256": "7a67a3f075022ec9492843a157cc88c19b3e49f6112c54142c296d5138ab5c44",
           "metrics": {
@@ -93503,8 +93779,8 @@
           "path": "host_tests/bt1058/bt_adapter_tests.cpp",
           "language": "cpp",
           "lines": [
-            97,
-            105
+            139,
+            147
           ],
           "sha256": "64b402b14a5cca8a1a763dcee0822fcc1395896fdf8e20888d787fa7b9045945",
           "metrics": {
@@ -93538,8 +93814,8 @@
           "path": "host_tests/bt1058/bt_adapter_tests.cpp",
           "language": "cpp",
           "lines": [
-            108,
-            115
+            150,
+            157
           ],
           "sha256": "07ea103a67fb80cfe6c14e7ea53f564d1f4bc20fba5e4fb3c289ae2eeef32f3b",
           "metrics": {
@@ -93573,8 +93849,8 @@
           "path": "host_tests/bt1058/bt_adapter_tests.cpp",
           "language": "cpp",
           "lines": [
-            118,
-            126
+            160,
+            168
           ],
           "sha256": "4369b7968e3db0fbbdc2997fef475fc3942fc4def7ef98e0ee2c343bace2a0ee",
           "metrics": {
@@ -93608,8 +93884,8 @@
           "path": "host_tests/bt1058/bt_adapter_tests.cpp",
           "language": "cpp",
           "lines": [
-            129,
-            139
+            171,
+            181
           ],
           "sha256": "eb73e90abbf528f1f5ea6bb897d46ce03fc8721befbc84dcb0d49ac92af17280",
           "metrics": {
@@ -93643,8 +93919,8 @@
           "path": "host_tests/bt1058/bt_adapter_tests.cpp",
           "language": "cpp",
           "lines": [
-            142,
-            149
+            184,
+            191
           ],
           "sha256": "2dc2efcaed9562d1ac0b5b546b1f33b7d1a897ee3824ca325e6ed75da2a82b1b",
           "metrics": {
@@ -93674,12 +93950,187 @@
         },
         {
           "kind": "function",
+          "name": "TEST_P(BtGpioPinsEachPin,ALevelIsReleasedWhenTheSupplyIsOff)",
+          "path": "host_tests/bt1058/bt_adapter_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            194,
+            207
+          ],
+          "sha256": "29d28d488c4544408ee89ff8ebd6fceec292592a4d1e04eaf1d0e655dfd47add",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 2,
+            "length_lines": 14,
+            "max_line_width": 68,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 4,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "0D7C-DE68-08E5-1CA3",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST_P(BtGpioPinsEachPin,ADrivenPinIsReleasedOnceTheSupplyGoesOff)",
+          "path": "host_tests/bt1058/bt_adapter_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            210,
+            219
+          ],
+          "sha256": "4a5e320d35dcfa198dd07bbb4546fe52b6e3a66036874032cfa9bd1229bd702d",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 10,
+            "max_line_width": 76,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "1AFF-A151-B1CA-F03B",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST_P(BtGpioPinsEachPin,FloatReleasesWithoutLookingAtTheSupply)",
+          "path": "host_tests/bt1058/bt_adapter_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            222,
+            230
+          ],
+          "sha256": "b2d99d4f018c4f693ada8d5e923fcc98fdc65846046cf49177ec839ac7bc9181",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 9,
+            "max_line_width": 74,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "BE54-7102-FF0D-B79F",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST_P(BtGpioPinsEachPin,TheSupplyIsReadAgainBeforeEveryLevel)",
+          "path": "host_tests/bt1058/bt_adapter_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            233,
+            242
+          ],
+          "sha256": "6f22812a552b9cdff2ad2218fb07fddd8602e2b630b399c9ce0049e67767cf19",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 10,
+            "max_line_width": 80,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "9FF2-20E4-DC21-1AD1",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST_P(BtGpioPinsEachPin,AFailedReleaseInPlaceOfALevelIsCountedInBoth)",
+          "path": "host_tests/bt1058/bt_adapter_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            245,
+            253
+          ],
+          "sha256": "9b9ce64da6fe88964d640ae007da37d2772dd7789187f14454b482d88e5a1580",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 9,
+            "max_line_width": 71,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "0934-A543-4A8D-9E3C",
+          "children": []
+        },
+        {
+          "kind": "function",
           "name": "TEST(GateAnalogView,IsOffWhileTheSupplyWasNeverSwitchedOn)",
           "path": "host_tests/bt1058/bt_adapter_tests.cpp",
           "language": "cpp",
           "lines": [
-            155,
-            160
+            259,
+            264
           ],
           "sha256": "5c94c8e272d34c77e3de50ef66ef1c76fdf572d24a758c496322f7b551803f9c",
           "metrics": {
@@ -93713,8 +94164,8 @@
           "path": "host_tests/bt1058/bt_adapter_tests.cpp",
           "language": "cpp",
           "lines": [
-            163,
-            170
+            267,
+            274
           ],
           "sha256": "b0164acb9dff6a226851e5722ef16b3786b6a6a3873dc42c59ba7ff1e22063d0",
           "metrics": {
@@ -93748,8 +94199,8 @@
           "path": "host_tests/bt1058/bt_adapter_tests.cpp",
           "language": "cpp",
           "lines": [
-            173,
-            180
+            277,
+            284
           ],
           "sha256": "90d4512ea31d1c5fb4d8bb4702592caecfaa556a68129f88a396c0b3685996d2",
           "metrics": {
@@ -93783,8 +94234,8 @@
           "path": "host_tests/bt1058/bt_adapter_tests.cpp",
           "language": "cpp",
           "lines": [
-            183,
-            195
+            287,
+            299
           ],
           "sha256": "4604b6f0cc46078f50d3965ca9bc897e29e78b0dd68dd92f1853a9ecf6ec5158",
           "metrics": {
@@ -118477,5 +118928,5 @@
       ]
     }
   ],
-  "certificate_id": "5A07-D05D-1C1A-5E09"
+  "certificate_id": "BC98-C0EA-B70A-B785"
 }
