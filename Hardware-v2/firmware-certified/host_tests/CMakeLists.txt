@@ -503,6 +503,32 @@ add_executable(sta_join_settings_tests boot_core/sta_join_settings_tests.cpp)
 target_link_libraries(sta_join_settings_tests PRIVATE boot_core GTest::gtest_main)
 add_test(NAME sta_join_settings_tests COMMAND sta_join_settings_tests)
 
+add_library(platform_core
+  ../components/platform_core/src/platform_core.cpp)
+target_include_directories(platform_core PUBLIC
+  ../components/platform_core/include)
+
+add_executable(board_constants_tests platform_core/board_constants_tests.cpp)
+target_link_libraries(board_constants_tests PRIVATE platform_core
+  GTest::gtest_main)
+add_test(NAME board_constants_tests COMMAND board_constants_tests)
+
+add_executable(gpio_pin_tests platform_core/gpio_pin_tests.cpp)
+target_link_libraries(gpio_pin_tests PRIVATE platform_core GTest::gtest_main)
+add_test(NAME gpio_pin_tests COMMAND gpio_pin_tests)
+
+add_executable(i2c_bus_tests platform_core/i2c_bus_tests.cpp)
+target_link_libraries(i2c_bus_tests PRIVATE platform_core GTest::gtest_main)
+add_test(NAME i2c_bus_tests COMMAND i2c_bus_tests)
+
+add_executable(spi_device_tests platform_core/spi_device_tests.cpp)
+target_link_libraries(spi_device_tests PRIVATE platform_core GTest::gtest_main)
+add_test(NAME spi_device_tests COMMAND spi_device_tests)
+
+add_executable(uart_tests platform_core/uart_tests.cpp)
+target_link_libraries(uart_tests PRIVATE platform_core GTest::gtest_main)
+add_test(NAME uart_tests COMMAND uart_tests)
+
 include(../cmake/FetchRules.cmake)
 uses_rules_fetch("${CMAKE_CURRENT_SOURCE_DIR}/..")
 execute_process(COMMAND uses-certifier cmake-module
@@ -529,8 +555,19 @@ add_library(radio_core
   ../components/radio_core/src/dab_command.cpp
   ../components/radio_core/src/reply_bytes.cpp
   ../components/radio_core/src/dab_signal.cpp
-  ../components/radio_core/src/dab_service_list.cpp)
+  ../components/radio_core/src/dab_service_list.cpp
+  ../components/radio_core/src/fm_frequency.cpp
+  ../components/radio_core/src/fm_command.cpp
+  ../components/radio_core/src/fm_signal.cpp
+  ../components/radio_core/src/image_verifier.cpp
+  ../components/radio_core/src/store_image_source.cpp
+  ../components/radio_core/src/image_store_header.cpp
+  ../components/radio_core/src/image_crc32.cpp
+  ../components/radio_core/src/si_read.cpp
+  ../components/radio_core/src/cts_waiter.cpp
+  ../components/radio_core/src/si_transport.cpp)
 target_include_directories(radio_core PUBLIC ../components/radio_core/include)
+target_link_libraries(radio_core PUBLIC platform_core)
 
 add_executable(si_command_tests radio_core/si_command_tests.cpp)
 target_include_directories(si_command_tests PRIVATE radio_core)
@@ -566,3 +603,56 @@ add_executable(dab_service_list_tests radio_core/dab_service_list_tests.cpp)
 target_include_directories(dab_service_list_tests PRIVATE radio_core)
 target_link_libraries(dab_service_list_tests PRIVATE radio_core GTest::gtest_main)
 add_test(NAME dab_service_list_tests COMMAND dab_service_list_tests)
+
+add_executable(fm_frequency_tests radio_core/fm_frequency_tests.cpp)
+target_include_directories(fm_frequency_tests PRIVATE radio_core)
+target_link_libraries(fm_frequency_tests PRIVATE radio_core GTest::gtest_main)
+add_test(NAME fm_frequency_tests COMMAND fm_frequency_tests)
+
+add_executable(fm_command_tests radio_core/fm_command_tests.cpp)
+target_include_directories(fm_command_tests PRIVATE radio_core)
+target_link_libraries(fm_command_tests PRIVATE radio_core GTest::gtest_main)
+add_test(NAME fm_command_tests COMMAND fm_command_tests)
+
+add_executable(fm_signal_tests radio_core/fm_signal_tests.cpp)
+target_include_directories(fm_signal_tests PRIVATE radio_core)
+target_link_libraries(fm_signal_tests PRIVATE radio_core GTest::gtest_main)
+add_test(NAME fm_signal_tests COMMAND fm_signal_tests)
+
+add_executable(image_store_layout_tests radio_core/image_store_layout_tests.cpp)
+target_include_directories(image_store_layout_tests PRIVATE radio_core)
+target_link_libraries(image_store_layout_tests PRIVATE radio_core
+  GTest::gtest_main)
+target_compile_definitions(image_store_layout_tests PRIVATE
+  PARTITIONS_CSV="${CMAKE_CURRENT_SOURCE_DIR}/../partitions.csv")
+add_test(NAME image_store_layout_tests COMMAND image_store_layout_tests)
+
+add_executable(image_crc32_tests radio_core/image_crc32_tests.cpp)
+target_include_directories(image_crc32_tests PRIVATE radio_core)
+target_link_libraries(image_crc32_tests PRIVATE radio_core GTest::gtest_main)
+add_test(NAME image_crc32_tests COMMAND image_crc32_tests)
+
+add_executable(image_store_header_tests radio_core/image_store_header_tests.cpp)
+target_include_directories(image_store_header_tests PRIVATE radio_core)
+target_link_libraries(image_store_header_tests PRIVATE radio_core GTest::gtest_main)
+add_test(NAME image_store_header_tests COMMAND image_store_header_tests)
+
+add_executable(store_image_source_tests radio_core/store_image_source_tests.cpp)
+target_include_directories(store_image_source_tests PRIVATE radio_core)
+target_link_libraries(store_image_source_tests PRIVATE radio_core GTest::gtest_main)
+add_test(NAME store_image_source_tests COMMAND store_image_source_tests)
+
+add_executable(image_verifier_tests radio_core/image_verifier_tests.cpp)
+target_include_directories(image_verifier_tests PRIVATE radio_core)
+target_link_libraries(image_verifier_tests PRIVATE radio_core GTest::gtest_main)
+add_test(NAME image_verifier_tests COMMAND image_verifier_tests)
+
+add_executable(cts_waiter_tests radio_core/cts_waiter_tests.cpp)
+target_include_directories(cts_waiter_tests PRIVATE radio_core platform_core)
+target_link_libraries(cts_waiter_tests PRIVATE radio_core GTest::gtest_main)
+add_test(NAME cts_waiter_tests COMMAND cts_waiter_tests)
+
+add_executable(si_transport_tests radio_core/si_transport_tests.cpp)
+target_include_directories(si_transport_tests PRIVATE radio_core)
+target_link_libraries(si_transport_tests PRIVATE radio_core GTest::gtest_main)
+add_test(NAME si_transport_tests COMMAND si_transport_tests)
