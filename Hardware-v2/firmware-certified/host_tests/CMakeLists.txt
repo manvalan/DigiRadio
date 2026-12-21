@@ -808,3 +808,13 @@ add_executable(bt_channel_tests bt1058/bt_channel_tests.cpp)
 target_include_directories(bt_channel_tests PRIVATE bt1058)
 target_link_libraries(bt_channel_tests PRIVATE bt1058 GTest::gtest_main)
 add_test(NAME bt_channel_tests COMMAND bt_channel_tests)
+
+# Alarms (10.11-10.12).
+add_library(svc_alarms
+  ../components/services/src/alarm.cpp)
+target_include_directories(svc_alarms PUBLIC ../components/services/include)
+target_link_libraries(svc_alarms PUBLIC svc_stations ble_maint)
+
+add_executable(alarm_tests services/alarm_tests.cpp)
+target_link_libraries(alarm_tests PRIVATE svc_alarms GTest::gtest_main)
+add_test(NAME alarm_tests COMMAND alarm_tests)
