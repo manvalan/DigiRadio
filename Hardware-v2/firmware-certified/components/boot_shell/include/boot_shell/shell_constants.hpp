@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 79E0-11FC-4980-0A36
+// uses-cert: stamp-file GOLD 4924-EBDA-A5CD-5E70
 /// @file
 /// Names of the NVS storage the boot shell uses for the abnormal-reset
 /// counter, and the buffer sizes of the safe Wi-Fi values it reads.
@@ -30,8 +30,21 @@ constexpr std::size_t kSafeWifiSsidBufferBytes = boot::kWifiSsidMaxBytes + 1;
 constexpr std::size_t kSafeWifiPassBufferBytes =
     boot::kWifiPassphraseMaxBytes + 1;
 
-/// Longest request body a route that reads one accepts, in bytes. Longer
-/// bodies are refused before any byte is kept.
+/// Routes of the boot server: health, upload, recovery and maintenance.
+constexpr std::size_t kBootRouteCount = 4;
+
+/// Routes left to the application API on the same server: the seven of the
+/// tuner and audio, six of the stations (tune still to come) and one of
+/// the diagnostics.
+constexpr std::size_t kApplicationRouteSlots = 14;
+
+/// Most URI handlers the HTTP server must hold. The ESP-IDF default of 8 is
+/// too small for the boot routes plus the application ones.
+constexpr std::size_t kMaxUriHandlers =
+    kBootRouteCount + kApplicationRouteSlots;
+
+/// Longest request body a route that reads one accepts by default,
+/// in bytes. Longer bodies are refused before any byte is kept.
 constexpr std::size_t kMaxRequestBodyBytes = 512;
 
 /// Bytes read at a time from a request body into the route's block.
