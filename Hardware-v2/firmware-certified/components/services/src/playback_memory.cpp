@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F862-1C97-FC96-003E
+// uses-cert: stamp-file GOLD E9AA-22E2-DCAD-7C1C
 /// @file
 /// Delayed writing of the playback state.
 
@@ -29,7 +29,7 @@ void PlaybackMemory::change(const PlaybackState& state, std::uint32_t nowMs)
     unsavedSinceMs_ = nowMs;
 }
 
-// uses-cert: stamp GOLD B9C4-A647-B5A9-406B
+// uses-cert: stamp GOLD 20AD-DC82-2BB6-6567
 void PlaybackMemory::tick(std::uint32_t nowMs)
 {
     // Unsigned subtraction stays right when the counter wraps.
@@ -37,9 +37,11 @@ void PlaybackMemory::tick(std::uint32_t nowMs)
         nowMs - *unsavedSinceMs_ < kPlaybackWriteDelayMs) {
         return;
     }
-    if (sink_.write(PlaybackCodec::encode(current_))) {
-        unsavedSinceMs_.reset();
+    if (!sink_.write(PlaybackCodec::encode(current_))) {
+        unsavedSinceMs_ = nowMs;
+        return;
     }
+    unsavedSinceMs_.reset();
 }
 
 // uses-cert: stamp GOLD F981-A7B1-6517-DED4

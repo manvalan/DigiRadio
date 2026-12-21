@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD EF37-7C27-F7B8-541A
+// uses-cert: stamp-file GOLD 252C-6603-7805-BCC7
 /// @file
 /// Tests of the delayed saving of the playback state.
 
@@ -115,6 +115,24 @@ TEST(PlaybackMemory, AnEqualStateIsNotAChange)
     memory.change(svc::PlaybackState::defaults(), svc_test::kFirstChangeMs);
     memory.tick(svc_test::kFirstChangeMs + svc::kPlaybackWriteDelayMs);
     EXPECT_EQ(sink.attempts, 0);
+}
+
+// uses-cert: stamp GOLD 1BC0-7D61-BEC3-394E
+TEST(PlaybackMemory, AFailedWriteIsRetriedAfterAnotherWholeDelay)
+{
+    RecordingSink sink;
+    sink.failuresLeft = 1;
+    svc::PlaybackMemory memory(sink);
+    memory.change(stateAt(svc_test::kQuietVolumeDb), svc_test::kFirstChangeMs);
+    const std::uint32_t due =
+        svc_test::kFirstChangeMs + svc::kPlaybackWriteDelayMs;
+    memory.tick(due);
+    memory.tick(due + 1);
+    memory.tick(due + svc::kPlaybackWriteDelayMs - 1);
+    EXPECT_EQ(sink.attempts, 1);
+    memory.tick(due + svc::kPlaybackWriteDelayMs);
+    EXPECT_EQ(sink.attempts, 2);
+    EXPECT_TRUE(sink.saved.has_value());
 }
 
 }  // namespace

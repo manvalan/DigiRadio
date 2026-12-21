@@ -24,7 +24,7 @@ public:
 };
 
 /// Remembers what is playing without wearing the flash.
-// uses-cert: stamp GOLD 958A-E211-6C92-A9E5
+// uses-cert: stamp GOLD 4ED8-17F0-C0FC-6833
 class PlaybackMemory {
 public:
     /// Starts from the default state.
