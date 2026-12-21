@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AC69-398A-9BD8-8D81
+// uses-cert: stamp-file GOLD 4E67-0431-96F3-7334
 /// @file
 /// Boot of the Si4684: reset, patch and application image.
 #pragma once
@@ -19,7 +19,7 @@ class BootSequence;
 
 /// Brings the chip to the running application of one band. Any failure
 /// after the chip was touched leaves it held in reset.
-// uses-cert: stamp GOLD 8AFA-62B7-60CC-6E64
+// uses-cert: stamp GOLD 8FF7-A56E-88D5-7E52
 class BootLoader {
 public:
     /// The collaborators must outlive the loader.
@@ -29,7 +29,10 @@ public:
 
     /// Ok once the application of the band runs. Nothing happens when it
     /// already runs. Both images are checked first: ImageMissing or
-    /// ImageCorrupt leave the bus and RSTB alone.
+    /// ImageCorrupt leave the bus and RSTB alone, and a chip that runs
+    /// stays booted. Any later failure drives RSTB low and leaves the
+    /// state Failed: ChipMute, CommandRejected, Timeout, Gpio, Bus,
+    /// BadReply, NotBooted (bootloader still running) or WrongBand.
     [[nodiscard]] RadioStatus boot(Band band);
 
     /// Where the boot stands.
@@ -41,6 +44,12 @@ public:
 private:
     /// Verifies the patch and the application image of the band.
     [[nodiscard]] RadioStatus checkImages(Band band);
+
+    /// Records a bad image; a chip that runs keeps its state.
+    void refuse(RadioError error) noexcept;
+
+    /// Records the result of a boot; a failed one holds the chip in reset.
+    void conclude(Band band, const RadioStatus& outcome);
 
     /// Runs the boot sequence on the chip and measures it.
     [[nodiscard]] RadioStatus run(Band band);
