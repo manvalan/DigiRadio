@@ -22,13 +22,13 @@
   "level": "gold",
   "summary": {
     "module": {
-      "gold": 388
+      "gold": 395
     },
     "class": {
-      "gold": 430
+      "gold": 432
     },
     "function": {
-      "gold": 1578
+      "gold": 1599
     }
   },
   "failures": {},
@@ -30707,6 +30707,133 @@
           "children": []
         }
       ]
+    },
+    {
+      "kind": "module",
+      "name": "components/platform_core/include/platform/board_constants.hpp",
+      "path": "components/platform_core/include/platform/board_constants.hpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        113
+      ],
+      "sha256": "8d49134021411ea0288e0060c307d7a44209d160190c53e16aa70f298ca9831c",
+      "metrics": {
+        "length_lines": 113,
+        "max_line_width": 74,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "09C9-FBF1-D9B3-51B1",
+      "children": []
+    },
+    {
+      "kind": "module",
+      "name": "components/platform_core/include/platform/gpio_pin.hpp",
+      "path": "components/platform_core/include/platform/gpio_pin.hpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        35
+      ],
+      "sha256": "48f6a00670fdc91cbcf7e61e37f1df933884e038d6d59651c44f80e61fdd3945",
+      "metrics": {
+        "length_lines": 35,
+        "max_line_width": 77,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "E9FB-6751-0194-7535",
+      "children": [
+        {
+          "kind": "class",
+          "name": "platform::IGpioPin",
+          "path": "components/platform_core/include/platform/gpio_pin.hpp",
+          "language": "cpp",
+          "lines": [
+            13,
+            33
+          ],
+          "sha256": "7015411c6c986c8101cb380cc0ab3cf26141045364e3562b530900556a0efd0b",
+          "metrics": {
+            "field_count": 0,
+            "method_count": 7,
+            "length_lines": 21,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "161D-5BD5-A333-AC01",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/platform_core/include/platform/platform_error.hpp",
+      "path": "components/platform_core/include/platform/platform_error.hpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        34
+      ],
+      "sha256": "68d346e0b47b90a726d790ada6d614c65ec35a12b140c1ef4cf724da250599ea",
+      "metrics": {
+        "length_lines": 34,
+        "max_line_width": 74,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "618F-6BC6-935B-39E9",
+      "children": []
+    },
+    {
+      "kind": "module",
+      "name": "components/platform_core/src/platform_core.cpp",
+      "path": "components/platform_core/src/platform_core.cpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        6
+      ],
+      "sha256": "c349aa06e1aa39d136ba422b69cf5f7ce33a167dd33b24bebbed319c6cc10737",
+      "metrics": {
+        "length_lines": 6,
+        "max_line_width": 73,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "3351-0EC6-E7A3-2D62",
+      "children": []
     },
     {
       "kind": "module",
@@ -74548,6 +74675,846 @@
     },
     {
       "kind": "module",
+      "name": "host_tests/platform_core/board_constants_tests.cpp",
+      "path": "host_tests/platform_core/board_constants_tests.cpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        63
+      ],
+      "sha256": "60d07092dc8dd4a94362eb6b11f822872df91c93b627e5952b86a0d1c8184d3b",
+      "metrics": {
+        "length_lines": 63,
+        "max_line_width": 75,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "B664-9F52-9143-45C6",
+      "children": [
+        {
+          "kind": "function",
+          "name": "TEST(BoardConstants,ProbeListIsStrictlyAscending)",
+          "path": "host_tests/platform_core/board_constants_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            34,
+            40
+          ],
+          "sha256": "c1fa184861d510b7fa5584b6ee5d01507eecd5caaedad772110045215c2e8afa",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 2,
+            "length_lines": 7,
+            "max_line_width": 53,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "EFEE-FE8F-9066-8673",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(BoardConstants,ProbeListSkipsEnableAnalogAndBootButton)",
+          "path": "host_tests/platform_core/board_constants_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            42,
+            48
+          ],
+          "sha256": "361a405b71500949d1441f36e9ea5765748a33c0d8622ded20af7b04677e6ae9",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 2,
+            "length_lines": 7,
+            "max_line_width": 64,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "6488-9FC7-4B8B-5CCA",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(BoardConstants,NoTwoBoardPinsShareANumber)",
+          "path": "host_tests/platform_core/board_constants_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            50,
+            58
+          ],
+          "sha256": "2cc613e6addc0a43e12f3ea9d21531df277145b25050efd6f65d57f0e1a84909",
+          "metrics": {
+            "cyclomatic_complexity": 3,
+            "parameter_count": 2,
+            "length_lines": 9,
+            "max_line_width": 75,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 2,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "23B2-7DEA-B277-96A2",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(BoardConstants,ProbeWindowIsNotEmpty)",
+          "path": "host_tests/platform_core/board_constants_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            60,
+            63
+          ],
+          "sha256": "aacb0346c4848e6a82559a93f41b6daeb80e5d2c8d1a0f8f1c26d17b4f601989",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 4,
+            "max_line_width": 70,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "71BF-C437-B4CB-F322",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "host_tests/platform_core/fake_gpio_pin.hpp",
+      "path": "host_tests/platform_core/fake_gpio_pin.hpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        106
+      ],
+      "sha256": "99d9df7420e88d0d1e129715b0bc3d7852b1be6b92bf148f79a21f6b83c03a06",
+      "metrics": {
+        "length_lines": 106,
+        "max_line_width": 76,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "F81F-DC64-742D-8CF6",
+      "children": [
+        {
+          "kind": "class",
+          "name": "platform_test::FakeGpioPin",
+          "path": "host_tests/platform_core/fake_gpio_pin.hpp",
+          "language": "cpp",
+          "lines": [
+            23,
+            104
+          ],
+          "sha256": "6e6122683698854de1d47eedf079afd1de69ab07a6c1a1cd1bd848e90186b798",
+          "metrics": {
+            "field_count": 5,
+            "method_count": 9,
+            "length_lines": 82,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 13
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "5067-3F4D-239A-FD92",
+          "children": [
+            {
+              "kind": "function",
+              "name": "platform_test::FakeGpioPin::setInputLevel",
+              "path": "host_tests/platform_core/fake_gpio_pin.hpp",
+              "language": "cpp",
+              "lines": [
+                29,
+                29
+              ],
+              "sha256": "23a626cf5ebf23dc4a07f32e15f1beb9739795669eed88ee2bfc5336c95ae750",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 1,
+                "max_line_width": 76,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "417F-E4A4-F5E4-B473",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "platform_test::FakeGpioPin::failNext",
+              "path": "host_tests/platform_core/fake_gpio_pin.hpp",
+              "language": "cpp",
+              "lines": [
+                33,
+                36
+              ],
+              "sha256": "a3465f38e3b6eb53e65547e25ee7004fc7fdd244d38ef7bb45c6300e30a033b4",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 4,
+                "max_line_width": 57,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "3605-DDC3-DF42-8F08",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "platform_test::FakeGpioPin::state",
+              "path": "host_tests/platform_core/fake_gpio_pin.hpp",
+              "language": "cpp",
+              "lines": [
+                39,
+                39
+              ],
+              "sha256": "351c2466afbc37109af9f94eeaf555cdf0d3007a8e6cc09c974e77d61c9dc92e",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 1,
+                "max_line_width": 68,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "FBD3-4EF4-BF98-DA63",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "platform_test::FakeGpioPin::outputLevel",
+              "path": "host_tests/platform_core/fake_gpio_pin.hpp",
+              "language": "cpp",
+              "lines": [
+                42,
+                45
+              ],
+              "sha256": "a1dafb869c82abdcc2b4d5583f94d8419ac5fdcc25e2fd9c26cdf863d881334d",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 4,
+                "max_line_width": 59,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "AB9F-FFD2-30FF-0B78",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "platform_test::FakeGpioPin::calls",
+              "path": "host_tests/platform_core/fake_gpio_pin.hpp",
+              "language": "cpp",
+              "lines": [
+                48,
+                51
+              ],
+              "sha256": "7024c4a0977bc3e831d47dffe4b9e8a1b4f175288e0631775a764556c08b090f",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 4,
+                "max_line_width": 72,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "320C-5CB9-C738-7798",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "platform_test::FakeGpioPin::setOutput",
+              "path": "host_tests/platform_core/fake_gpio_pin.hpp",
+              "language": "cpp",
+              "lines": [
+                54,
+                64
+              ],
+              "sha256": "099b3d64cc3d952d13fadda039331c5b9a4fa230d35effcbc7fe7e69ef238f40",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 1,
+                "length_lines": 11,
+                "max_line_width": 53,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 2,
+                "boolean_parameters": 0,
+                "activated_objects": 5,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "54A5-CCC6-F7F3-4759",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "platform_test::FakeGpioPin::readLevel",
+              "path": "host_tests/platform_core/fake_gpio_pin.hpp",
+              "language": "cpp",
+              "lines": [
+                68,
+                76
+              ],
+              "sha256": "018cbb369043e6e7fa099e964c7493a12791231594089c7a45b92a676530e6dd",
+              "metrics": {
+                "cyclomatic_complexity": 3,
+                "parameter_count": 0,
+                "length_lines": 9,
+                "max_line_width": 71,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 2,
+                "boolean_parameters": 0,
+                "activated_objects": 5,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "DD66-E1B3-EC55-560F",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "platform_test::FakeGpioPin::releaseToHighZ",
+              "path": "host_tests/platform_core/fake_gpio_pin.hpp",
+              "language": "cpp",
+              "lines": [
+                79,
+                87
+              ],
+              "sha256": "3d9f59a650bf443e322dbc53ffc46cc11e61a4489d4eed9c3fae652cba165d64",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 0,
+                "length_lines": 9,
+                "max_line_width": 68,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 2,
+                "boolean_parameters": 0,
+                "activated_objects": 3,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "DCB6-A3C6-896E-5298",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "platform_test::FakeGpioPin::takeForcedError",
+              "path": "host_tests/platform_core/fake_gpio_pin.hpp",
+              "language": "cpp",
+              "lines": [
+                91,
+                97
+              ],
+              "sha256": "9102b237cdddedfbe65254560d9ac72ce12c8d907fc5ea63668c56a19278c470",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 7,
+                "max_line_width": 74,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "5EF3-17B5-2A17-D06D",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "host_tests/platform_core/gpio_pin_tests.cpp",
+      "path": "host_tests/platform_core/gpio_pin_tests.cpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        88
+      ],
+      "sha256": "384d109f63bafcd1c7bb9533467c5c83d6ee652c83362d05bb503957324a432b",
+      "metrics": {
+        "length_lines": 88,
+        "max_line_width": 63,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "39E7-4C83-9290-1B04",
+      "children": [
+        {
+          "kind": "function",
+          "name": "TEST(GpioPin,StartsFloating)",
+          "path": "host_tests/platform_core/gpio_pin_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            19,
+            23
+          ],
+          "sha256": "92902eacef08f6f59ad91d5a9bd78374257fb01f5f0f3ac5c2f93d79b2fbbd34",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 5,
+            "max_line_width": 57,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "E2D4-82E6-669F-E17F",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(GpioPin,SetOutputDrivesTheGivenLevel)",
+          "path": "host_tests/platform_core/gpio_pin_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            25,
+            31
+          ],
+          "sha256": "b6d3d505972b548b6c50af705929fccc5bc9eb77b28de6844403c1cf24575d5b",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 7,
+            "max_line_width": 58,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "C33E-3B35-513C-3B97",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(GpioPin,ReleaseReturnsPinToHighZ)",
+          "path": "host_tests/platform_core/gpio_pin_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            33,
+            39
+          ],
+          "sha256": "88108c3fc338cf0941e5d04e2652bf27e6a0b3c3fdfbf5ccf19d261f6bb94c8d",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 7,
+            "max_line_width": 57,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "0AAF-5CBC-2ECF-B145",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(GpioPin,ReadLevelOfInputReturnsConfiguredLevel)",
+          "path": "host_tests/platform_core/gpio_pin_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            41,
+            48
+          ],
+          "sha256": "f89813a97139524894bc63287c763e145622ad68c93dbf6b95fb64859c8419ee",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 8,
+            "max_line_width": 53,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "7342-0671-3ABF-03BE",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(GpioPin,ReadLevelOfOutputReturnsDrivenLevel)",
+          "path": "host_tests/platform_core/gpio_pin_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            50,
+            57
+          ],
+          "sha256": "667fa7bd97bfaa7959f984f89a01a9e07c3b605ecada0695d957a19f32701aa1",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 8,
+            "max_line_width": 50,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "8CE0-77DE-9CE8-0C3D",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(GpioPin,ForcedErrorIsReturnedAndLeavesStateUnchanged)",
+          "path": "host_tests/platform_core/gpio_pin_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            59,
+            68
+          ],
+          "sha256": "b00ee3ccda92c65a7e37dfd4c8b608f7f2fda86a396b70223722dce030754167",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 10,
+            "max_line_width": 59,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "98E7-DE52-8737-E242",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(GpioPin,ForcedErrorAffectsOnlyTheNextCall)",
+          "path": "host_tests/platform_core/gpio_pin_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            70,
+            77
+          ],
+          "sha256": "3b42a3d4721629b7d0f04c2d058ae672706fc1e61aeeaad02cb12c5b43db3f42",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 8,
+            "max_line_width": 58,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "D14F-C111-1092-5DC7",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(GpioPin,CallsAreRecordedInOrder)",
+          "path": "host_tests/platform_core/gpio_pin_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            79,
+            88
+          ],
+          "sha256": "6eb9a5f0021fefb382ebff975323affc9ef91160df603f0e1a49b4463f642426",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 10,
+            "max_line_width": 52,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "643D-7248-BBC5-027E",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "main/app_main.cpp",
       "path": "main/app_main.cpp",
       "language": "cpp",
@@ -76213,5 +77180,5 @@
       ]
     }
   ],
-  "certificate_id": "3A5F-D796-8161-6361"
+  "certificate_id": "A57B-D3A2-DD0E-4EC7"
 }

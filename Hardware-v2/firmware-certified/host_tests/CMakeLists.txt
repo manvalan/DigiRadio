@@ -503,6 +503,20 @@ add_executable(sta_join_settings_tests boot_core/sta_join_settings_tests.cpp)
 target_link_libraries(sta_join_settings_tests PRIVATE boot_core GTest::gtest_main)
 add_test(NAME sta_join_settings_tests COMMAND sta_join_settings_tests)
 
+add_library(platform_core
+  ../components/platform_core/src/platform_core.cpp)
+target_include_directories(platform_core PUBLIC
+  ../components/platform_core/include)
+
+add_executable(board_constants_tests platform_core/board_constants_tests.cpp)
+target_link_libraries(board_constants_tests PRIVATE platform_core
+  GTest::gtest_main)
+add_test(NAME board_constants_tests COMMAND board_constants_tests)
+
+add_executable(gpio_pin_tests platform_core/gpio_pin_tests.cpp)
+target_link_libraries(gpio_pin_tests PRIVATE platform_core GTest::gtest_main)
+add_test(NAME gpio_pin_tests COMMAND gpio_pin_tests)
+
 include(../cmake/FetchRules.cmake)
 uses_rules_fetch("${CMAKE_CURRENT_SOURCE_DIR}/..")
 execute_process(COMMAND uses-certifier cmake-module
