@@ -22,13 +22,13 @@
   "level": "gold",
   "summary": {
     "module": {
-      "gold": 923
+      "gold": 926
     },
     "class": {
-      "gold": 940
+      "gold": 944
     },
     "function": {
-      "gold": 3895
+      "gold": 3900
     }
   },
   "failures": {},
@@ -39857,6 +39857,110 @@
           "level": "gold",
           "certified": true,
           "stamp": "529F-FC68-95A4-D90F",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/core/include/core/monotonic_clock.hpp",
+      "path": "components/core/include/core/monotonic_clock.hpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        21
+      ],
+      "sha256": "b62b8d51b187f31c99ddaf20b6cf88a6610106e3ee1f9e779ff36ca031630285",
+      "metrics": {
+        "length_lines": 21,
+        "max_line_width": 78,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "EB79-8FB9-0C7D-9D38",
+      "children": [
+        {
+          "kind": "class",
+          "name": "core::IMonotonicClock",
+          "path": "components/core/include/core/monotonic_clock.hpp",
+          "language": "cpp",
+          "lines": [
+            12,
+            19
+          ],
+          "sha256": "c9ed810b6878245f836d43aa17cade4ec780b66a2475a22ab435bc68df1c6c88",
+          "metrics": {
+            "field_count": 0,
+            "method_count": 2,
+            "length_lines": 8,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "8250-64AE-FCB0-8B6F",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/core/include/core/periodic.hpp",
+      "path": "components/core/include/core/periodic.hpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        21
+      ],
+      "sha256": "2b0b9a8ccc2a31d51b4a9b947e95c1a25b2ac98ab1cc3b02beefec535df01981",
+      "metrics": {
+        "length_lines": 21,
+        "max_line_width": 75,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "AF08-9D51-6CB6-91C3",
+      "children": [
+        {
+          "kind": "class",
+          "name": "core::IPeriodic",
+          "path": "components/core/include/core/periodic.hpp",
+          "language": "cpp",
+          "lines": [
+            12,
+            19
+          ],
+          "sha256": "6f9b2d3e5c6776eb86eb983cf4f5e4db416f55c8a82c0503fb0df6d315e25b37",
+          "metrics": {
+            "field_count": 0,
+            "method_count": 2,
+            "length_lines": 8,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "688C-67E5-E64F-BCDB",
           "children": []
         }
       ]
@@ -133757,6 +133861,261 @@
     },
     {
       "kind": "module",
+      "name": "host_tests/core/clock_ports_tests.cpp",
+      "path": "host_tests/core/clock_ports_tests.cpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        48
+      ],
+      "sha256": "356ad106bce189a376ba6ad53ff38f49d623867be3e2d21dea1a58469bd12ac3",
+      "metrics": {
+        "length_lines": 48,
+        "max_line_width": 72,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "A70E-8A95-37C7-3005",
+      "children": [
+        {
+          "kind": "class",
+          "name": "FakeClock",
+          "path": "host_tests/core/clock_ports_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            16,
+            25
+          ],
+          "sha256": "79775087a7a817f7df9898252c4b16711c3cfb933b0528dfaabcf4d09733fb16",
+          "metrics": {
+            "field_count": 1,
+            "method_count": 2,
+            "length_lines": 10,
+            "has_docstring": true,
+            "is_public": false,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 2
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "E0FF-7050-659F-3386",
+          "children": [
+            {
+              "kind": "function",
+              "name": "FakeClock::set",
+              "path": "host_tests/core/clock_ports_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                19,
+                19
+              ],
+              "sha256": "eb4e590d74c2a6d9cc2548bd334c60ddfe5a2789818da5ff9e72130dc07cfd31",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 1,
+                "max_line_width": 62,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "F841-3599-27ED-0895",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "FakeClock::now",
+              "path": "host_tests/core/clock_ports_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                21,
+                21
+              ],
+              "sha256": "58f4f4f11eecf9e715defe8665f749857239c9248bacfbc81f0ae102c7707ab4",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 1,
+                "max_line_width": 67,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "035B-71C0-5E14-D5D7",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "LastTick",
+          "path": "host_tests/core/clock_ports_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            28,
+            37
+          ],
+          "sha256": "997ac7a7a960e0f3c17b0e23a547f8f66c72d31300451718674182c892c268d5",
+          "metrics": {
+            "field_count": 1,
+            "method_count": 2,
+            "length_lines": 10,
+            "has_docstring": true,
+            "is_public": false,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 2
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "EB8F-546E-88B8-CE60",
+          "children": [
+            {
+              "kind": "function",
+              "name": "LastTick::tick",
+              "path": "host_tests/core/clock_ports_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                30,
+                30
+              ],
+              "sha256": "401eb30b7e4f1aa104fe2a7c347971e35bd13a41bb6d6ccd434a79e811588f60",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 1,
+                "max_line_width": 56,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "719C-9FC2-41CF-F60D",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "LastTick::last",
+              "path": "host_tests/core/clock_ports_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                33,
+                33
+              ],
+              "sha256": "13ede892360b8bf3699bc43b8d59b23ed05cf23f04aafaf204e9499766b108aa",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 1,
+                "max_line_width": 69,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "FA3C-7B85-E31D-8EF8",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "function",
+          "name": "TEST",
+          "path": "host_tests/core/clock_ports_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            39,
+            46
+          ],
+          "sha256": "2d1a35b7e86a96163e1f4d7291b976c07af507ef0a08d0f9126849999a755644",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 8,
+            "max_line_width": 61,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "D6D5-5052-8827-33AB",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "host_tests/core/firmware_version_test_constants.hpp",
       "path": "host_tests/core/firmware_version_test_constants.hpp",
       "language": "cpp",
@@ -184212,5 +184571,5 @@
       ]
     }
   ],
-  "certificate_id": "D09C-15EA-8034-4C4B"
+  "certificate_id": "6531-C728-7509-D5A6"
 }
