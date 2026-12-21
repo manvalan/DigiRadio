@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A057-B910-17FC-8A86
+// uses-cert: stamp-file GOLD 4782-57B9-EBA2-04E6
 /// @file
 /// Values used by the tests of the legacy station migration.
 #pragma once
@@ -142,5 +142,10 @@ inline constexpr std::uint32_t kLowestKhz = 87500;
 inline constexpr std::size_t kOneTooMany = 21;
 inline constexpr std::size_t kManyEmptyObjects = 300;
 inline constexpr int kCounterCeiling = 255;
+
+/// Keys as the fake NVS files them: namespace, slash, key.
+inline constexpr char kLegacyKey[] = "digiradio/station_list";
+inline constexpr char kOtherLegacyKey[] = "digiradio/wifi_pwd";
+inline constexpr char kOtherValue[] = "secret";
 
 }  // namespace legacy_test
