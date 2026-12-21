@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2478-B2FE-20A5-3355
+// uses-cert: stamp-file GOLD 3776-C3B0-92EB-19BB
 /// @file
 /// What the radio was playing: last station, volume and source.
 #pragma once
@@ -8,6 +8,7 @@
 #include <optional>
 
 #include "svc/audio_source.hpp"
+#include "svc/station.hpp"
 
 namespace svc {
 
@@ -24,12 +25,13 @@ enum class PlaybackError {
 };
 
 /// A playback state that is valid by construction.
-// uses-cert: stamp GOLD F9B5-EA34-0EA7-1922
+// uses-cert: stamp GOLD 4D4E-5EF8-B8BB-D5DB
 class PlaybackState {
 public:
-    /// Checks the volume and keeps the values when it is in range.
+    /// Keeps the values when the volume is in range and the last station,
+    /// if any, is a target a station could have.
     static std::expected<PlaybackState, PlaybackError> create(
-        std::optional<std::uint8_t> lastStation, int volumeDb,
+        std::optional<TuneTarget> lastStation, int volumeDb,
         AudioSource source);
 
     /// No station, FM and the default volume.
@@ -42,8 +44,8 @@ public:
     friend bool operator==(const PlaybackState&,
                            const PlaybackState&) = default;
 
-    /// Index of the last station, if one was chosen.
-    [[nodiscard]] std::optional<std::uint8_t> lastStation() const noexcept;
+    /// What the last station tunes, if one was chosen.
+    [[nodiscard]] std::optional<TuneTarget> lastStation() const noexcept;
 
     /// Volume in dB.
     [[nodiscard]] int volumeDb() const noexcept;
@@ -52,10 +54,10 @@ public:
     [[nodiscard]] AudioSource source() const noexcept;
 
 private:
-    PlaybackState(std::optional<std::uint8_t> lastStation, int volumeDb,
+    PlaybackState(std::optional<TuneTarget> lastStation, int volumeDb,
                   AudioSource source);
 
-    std::optional<std::uint8_t> lastStation_;
+    std::optional<TuneTarget> lastStation_;
     int volumeDb_;
     AudioSource source_;
 };

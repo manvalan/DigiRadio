@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3CAB-DF70-7234-041F
+// uses-cert: stamp-file GOLD 93FF-A63E-E2E9-F8CB
 /// @file
 /// Tests of the stored form of the playback state.
 
@@ -9,16 +9,17 @@
 
 #include "ble_maint/crc32.hpp"
 #include "playback_test_constants.hpp"
+#include "station_test_constants.hpp"
 #include "svc/playback_codec.hpp"
 #include "svc/playback_constants.hpp"
 #include "svc/playback_state.hpp"
 
 namespace {
 
-// uses-cert: stamp GOLD 9A54-C48F-44CB-431E
+// uses-cert: stamp GOLD CD5F-DB52-EA74-2294
 svc::PlaybackState sampleState()
 {
-    return *svc::PlaybackState::create(svc_test::kStationIndex,
+    return *svc::PlaybackState::create(svc_test::kStationKhz,
                                        svc_test::kQuietVolumeDb,
                                        svc::AudioSource::Bluetooth);
 }
@@ -121,6 +122,62 @@ TEST(PlaybackCodec, AVolumeOutsideTheRangeIsRefused)
         svc::kPlaybackVolumeOffset, svc_test::kTooLowVolumeByte));
     ASSERT_FALSE(decoded.has_value());
     EXPECT_EQ(decoded.error(), svc::PlaybackError::OutOfRange);
+}
+
+/// A state whose last station is that target.
+// uses-cert: stamp GOLD A24B-9AC9-F7AF-8AAB
+svc::PlaybackState stateOn(const svc::TuneTarget& target)
+{
+    return *svc::PlaybackState::create(target, svc_test::kQuietVolumeDb,
+                                       svc::AudioSource::Dab);
+}
+
+// uses-cert: stamp GOLD 94CC-7F19-5665-6EEB
+TEST(PlaybackCodec, RoundTripKeepsEveryKindOfTarget)
+{
+    using namespace station_test;
+    for (const svc::TuneTarget& target :
+         {svc::TuneTarget{kHighestFmKhz},
+          svc::TuneTarget{svc::DabTarget{kDabIndex, kServiceId, kComponentId}},
+          svc::TuneTarget{svc::DabTarget{kDabIndex, kServiceId}},
+          svc::TuneTarget{
+              svc::DabTarget{kDabIndex, std::nullopt, kComponentId}},
+          svc::TuneTarget{svc::DabTarget{kHighestDabIndex}}}) {
+        const auto decoded = svc::PlaybackCodec::decode(
+            svc::PlaybackCodec::encode(stateOn(target)));
+        ASSERT_TRUE(decoded.has_value());
+        EXPECT_EQ(decoded->lastStation(), target);
+    }
+}
+
+// uses-cert: stamp GOLD CD60-C569-FDD5-E0F9
+TEST(PlaybackCodec, ATargetOutsideTheLimitsIsCorrupt)
+{
+    const std::size_t value =
+        svc::kPlaybackTargetOffset + svc::kTargetValueOffset;
+    const auto decoded = svc::PlaybackCodec::decode(sampleWith(value, 1));
+    ASSERT_FALSE(decoded.has_value());
+    EXPECT_EQ(decoded.error(), svc::PlaybackError::Corrupt);
+}
+
+// uses-cert: stamp GOLD 8D9B-5662-F94E-C1DB
+TEST(PlaybackCodec, AServiceOnAnFmTargetIsCorrupt)
+{
+    const auto decoded = svc::PlaybackCodec::decode(sampleWith(
+        svc::kPlaybackTargetOffset + svc::kTargetHasSidOffset, 1));
+    ASSERT_FALSE(decoded.has_value());
+    EXPECT_EQ(decoded.error(), svc::PlaybackError::Corrupt);
+}
+
+/// The first format kept a position in the list: it is not migrated.
+// uses-cert: stamp GOLD 794C-14F4-058F-1407
+TEST(PlaybackCodec, TheFirstFormatIsUnknown)
+{
+    std::vector<std::uint8_t> bytes(svc_test::kFirstFormatBytes);
+    bytes[svc::kPlaybackVersionOffset] = svc_test::kFirstFormatVersion;
+    const auto decoded = svc::PlaybackCodec::decode(bytes);
+    ASSERT_FALSE(decoded.has_value());
+    EXPECT_EQ(decoded.error(), svc::PlaybackError::UnknownVersion);
 }
 
 }  // namespace
