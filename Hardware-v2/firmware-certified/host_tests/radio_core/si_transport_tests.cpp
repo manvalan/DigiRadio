@@ -1,0 +1,211 @@
+// uses-cert: stamp-file GOLD 21F8-33FC-ED11-ECA1
+/// @file
+/// Host tests of the transport of Si4684 commands over SPI.
+
+#include <algorithm>
+#include <array>
+
+#include <gtest/gtest.h>
+
+#include "fake_radio_spi.hpp"
+#include "radio/si_transport.hpp"
+#include "radio_test_constants.hpp"
+#include "transport_test_constants.hpp"
+
+namespace {
+
+/// A transport without INTB over a fake chip and a fake clock.
+// uses-cert: stamp GOLD 49B9-F291-C1D6-91F3
+struct Rig {
+    radio_test::FakeRadioTime time;
+    radio_test::FakeRadioSpi spi{time};
+    radio::CtsWaiter waiter{spi, time, time, nullptr};
+    radio::SiTransport transport{spi, waiter};
+};
+
+}  // namespace
+
+/// The command bytes go out first, then the chip is polled until ready.
+// uses-cert: stamp GOLD 4CF2-BE0F-032F-33E5
+TEST(SiTransport, SendWritesThenWaitsForCts)
+{
+    Rig rig;
+    rig.spi.addReply(radio_test::kBusyReply);
+    rig.spi.addReply(radio_test::kReadyReply);
+    EXPECT_TRUE(rig.transport.send(radio::loadInit()).has_value());
+    const auto& seen = rig.spi.transfers();
+    ASSERT_EQ(seen.size(), radio_test::kSendTransfers);
+    EXPECT_TRUE(std::ranges::equal(seen[0].out, radio_test::kLoadInitBytes));
+    EXPECT_EQ(seen[0].wanted, 0);
+    EXPECT_EQ(seen[1].wanted, radio_test::kPollLength);
+}
+
+/// A long wait is passed explicitly and replaces the default.
+// uses-cert: stamp GOLD CB12-B27E-DD65-9CB2
+TEST(SiTransport, SendUsesTheGivenTimeout)
+{
+    Rig rig;
+    rig.spi.addReply(radio_test::kBusyReply);
+    const auto result =
+        rig.transport.send(radio::boot(), radio_test::kOddTimeoutMs);
+    ASSERT_FALSE(result.has_value());
+    EXPECT_EQ(result.error(), radio::RadioError::Timeout);
+    EXPECT_EQ(rig.time.nowMs(), radio_test::kOddTimeoutMs);
+}
+
+/// When the write fails nothing is polled.
+// uses-cert: stamp GOLD 8A6C-00D5-6F88-61ED
+TEST(SiTransport, SendOnBrokenBusDoesNotPoll)
+{
+    Rig rig;
+    rig.spi.breakBus();
+    const auto result = rig.transport.send(radio::boot());
+    ASSERT_FALSE(result.has_value());
+    EXPECT_EQ(result.error(), radio::RadioError::Bus);
+    EXPECT_EQ(rig.spi.transfers().size(), 1);
+}
+
+/// Header and payload leave in one transfer, followed by the CTS poll.
+// uses-cert: stamp GOLD 9851-3BF9-FD4E-A27A
+TEST(SiTransport, HostLoadIsOneTransfer)
+{
+    Rig rig;
+    rig.spi.addReply(radio_test::kReadyReply);
+    const auto header =
+        radio::hostLoadHeader(radio_test::kReadyPayload.size());
+    ASSERT_TRUE(header.has_value());
+    EXPECT_TRUE(rig.transport
+                    .sendHostLoad(*header, radio_test::kReadyPayload)
+                    .has_value());
+    const auto& seen = rig.spi.transfers();
+    ASSERT_EQ(seen.size(), 2);
+    EXPECT_TRUE(std::ranges::equal(seen[0].out,
+                                   radio_test::kHostLoadTransfer));
+}
+
+/// The largest payload of the datasheet fits.
+// uses-cert: stamp GOLD B8F4-5CAF-D5E2-B644
+TEST(SiTransport, HostLoadTakesTheLargestPayload)
+{
+    Rig rig;
+    rig.spi.addReply(radio_test::kReadyReply);
+    const auto header = radio::hostLoadHeader(radio_test::kMaxPayload);
+    ASSERT_TRUE(header.has_value());
+    const radio_test::Bytes payload(radio_test::kMaxPayload, 1);
+    EXPECT_TRUE(rig.transport.sendHostLoad(*header, payload).has_value());
+    EXPECT_EQ(rig.spi.transfers()[0].out.size(),
+              radio_test::kHostLoadHeaderBytes.size() + payload.size());
+}
+
+/// Too much or no payload is refused before the bus is used.
+// uses-cert: stamp GOLD A656-F605-3622-0215
+TEST(SiTransport, HostLoadRefusesBadSizes)
+{
+    Rig rig;
+    const auto header = radio::hostLoadHeader(radio_test::kMaxPayload);
+    ASSERT_TRUE(header.has_value());
+    const radio_test::Bytes tooBig(radio_test::kTooBigPayload, 1);
+    const auto big = rig.transport.sendHostLoad(*header, tooBig);
+    const auto empty = rig.transport.sendHostLoad(*header, {});
+    ASSERT_FALSE(big.has_value());
+    ASSERT_FALSE(empty.has_value());
+    EXPECT_EQ(big.error(), radio::RadioError::BadArgument);
+    EXPECT_EQ(empty.error(), radio::RadioError::BadArgument);
+    EXPECT_TRUE(rig.spi.transfers().empty());
+}
+
+/// Only a header of the host load size is accepted.
+// uses-cert: stamp GOLD 3D02-F119-6C49-5D4B
+TEST(SiTransport, HostLoadRefusesAnotherCommandAsHeader)
+{
+    Rig rig;
+    const auto result =
+        rig.transport.sendHostLoad(radio::boot(), radio_test::kReadyPayload);
+    ASSERT_FALSE(result.has_value());
+    EXPECT_EQ(result.error(), radio::RadioError::BadArgument);
+    EXPECT_TRUE(rig.spi.transfers().empty());
+}
+
+/// A failed host load write is a bus error and is not polled.
+// uses-cert: stamp GOLD D8EB-AFE6-32A4-44F6
+TEST(SiTransport, HostLoadOnBrokenBusDoesNotPoll)
+{
+    Rig rig;
+    rig.spi.breakBus();
+    const auto header =
+        radio::hostLoadHeader(radio_test::kReadyPayload.size());
+    ASSERT_TRUE(header.has_value());
+    const auto result =
+        rig.transport.sendHostLoad(*header, radio_test::kReadyPayload);
+    ASSERT_FALSE(result.has_value());
+    EXPECT_EQ(result.error(), radio::RadioError::Bus);
+    EXPECT_EQ(rig.spi.transfers().size(), 1);
+}
+
+/// A reply is as long as the buffer and is parsed into status and payload.
+// uses-cert: stamp GOLD D169-4EFC-B381-1F4F
+TEST(SiTransport, ReadReplyReadsTheBufferLength)
+{
+    Rig rig;
+    rig.spi.addReply(radio_test::kReadyReply);
+    std::array<std::uint8_t, radio_test::kReadyReply.size()> buffer{};
+    const auto reply = rig.transport.readReply(buffer);
+    ASSERT_TRUE(reply.has_value());
+    EXPECT_TRUE(std::ranges::equal(reply->payload(),
+                                   radio_test::kReadyPayload));
+    EXPECT_EQ(rig.spi.transfers()[0].wanted, buffer.size());
+}
+
+/// Only zeros are clocked out, also after a host load used the same memory.
+// uses-cert: stamp GOLD 9C2A-0DE7-AA5B-AAB5
+TEST(SiTransport, ReadReplyClocksOutZeros)
+{
+    Rig rig;
+    rig.spi.addReply(radio_test::kReadyReply);
+    const auto header =
+        radio::hostLoadHeader(radio_test::kReadyPayload.size());
+    ASSERT_TRUE(header.has_value());
+    ASSERT_TRUE(rig.transport
+                    .sendHostLoad(*header, radio_test::kReadyPayload)
+                    .has_value());
+    std::array<std::uint8_t, radio_test::kReadyReply.size()> buffer{};
+    ASSERT_TRUE(rig.transport.readReply(buffer).has_value());
+    const auto& out = rig.spi.transfers().back().out;
+    EXPECT_EQ(out, radio_test::Bytes(buffer.size(), 0));
+}
+
+/// A mute chip is reported by the read itself.
+// uses-cert: stamp GOLD 0B91-D229-F798-AC8F
+TEST(SiTransport, ReadReplyDetectsAMuteChip)
+{
+    Rig rig;
+    rig.spi.addReply(radio_test::kMuteReply);
+    std::array<std::uint8_t, radio_test::kMuteReply.size()> buffer{};
+    const auto reply = rig.transport.readReply(buffer);
+    ASSERT_FALSE(reply.has_value());
+    EXPECT_EQ(reply.error(), radio::RadioError::ChipMute);
+}
+
+/// A failed transfer is a bus error.
+// uses-cert: stamp GOLD FBF8-F6E0-3907-B0D7
+TEST(SiTransport, ReadReplyOnBrokenBusIsBusError)
+{
+    Rig rig;
+    rig.spi.breakBus();
+    std::array<std::uint8_t, radio_test::kPollLength> buffer{};
+    const auto reply = rig.transport.readReply(buffer);
+    ASSERT_FALSE(reply.has_value());
+    EXPECT_EQ(reply.error(), radio::RadioError::Bus);
+}
+
+/// A buffer larger than the transport memory is refused.
+// uses-cert: stamp GOLD E96B-D37E-E323-1948
+TEST(SiTransport, ReadReplyRefusesAHugeBuffer)
+{
+    Rig rig;
+    std::array<std::uint8_t, radio_test::kTooBigReply> buffer{};
+    const auto reply = rig.transport.readReply(buffer);
+    ASSERT_FALSE(reply.has_value());
+    EXPECT_EQ(reply.error(), radio::RadioError::BadArgument);
+    EXPECT_TRUE(rig.spi.transfers().empty());
+}
