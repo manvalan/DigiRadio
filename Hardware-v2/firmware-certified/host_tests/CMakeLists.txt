@@ -529,6 +529,27 @@ add_executable(uart_tests platform_core/uart_tests.cpp)
 target_link_libraries(uart_tests PRIVATE platform_core GTest::gtest_main)
 add_test(NAME uart_tests COMMAND uart_tests)
 
+# Analog power domain.
+target_sources(platform_core PRIVATE
+  ../components/platform_core/src/power_rails.cpp
+  ../components/platform_core/src/analog_gate.cpp)
+
+add_executable(explicit_command_tests
+  platform_core/explicit_command_tests.cpp)
+target_link_libraries(explicit_command_tests PRIVATE platform_core
+  GTest::gtest_main)
+add_test(NAME explicit_command_tests COMMAND explicit_command_tests)
+
+add_executable(power_rails_tests platform_core/power_rails_tests.cpp)
+target_link_libraries(power_rails_tests PRIVATE platform_core
+  GTest::gtest_main)
+add_test(NAME power_rails_tests COMMAND power_rails_tests)
+
+add_executable(analog_gate_tests platform_core/analog_gate_tests.cpp)
+target_link_libraries(analog_gate_tests PRIVATE platform_core
+  GTest::gtest_main)
+add_test(NAME analog_gate_tests COMMAND analog_gate_tests)
+
 include(../cmake/FetchRules.cmake)
 uses_rules_fetch("${CMAKE_CURRENT_SOURCE_DIR}/..")
 execute_process(COMMAND uses-certifier cmake-module
@@ -538,9 +559,99 @@ execute_process(COMMAND uses-certifier cmake-module
 include(${USES_CERTIFIER_MODULE})
 uses_certifier_check(PROJECT_DIR "${CMAKE_CURRENT_SOURCE_DIR}/..")
 
+add_library(dsp_core
+  ../components/dsp_core/src/adau_boot.cpp
+  ../components/dsp_core/src/adau_registers.cpp
+  ../components/dsp_core/src/audio_controls.cpp
+  ../components/dsp_core/src/dsp_run_state.cpp
+  ../components/dsp_core/src/fixed_point.cpp
+  ../components/dsp_core/src/healthy_read.cpp
+  ../components/dsp_core/src/i2s_option.cpp
+  ../components/dsp_core/src/program_image.cpp
+  ../components/dsp_core/src/program_loader.cpp
+  ../components/dsp_core/src/register_span.cpp
+  ../components/dsp_core/src/safeload.cpp
+  ../components/dsp_core/src/safeload_writer.cpp
+  ../components/dsp_core/src/spi_frame.cpp
+  ../components/dsp_core/src/volume_ramp.cpp)
+target_include_directories(dsp_core PUBLIC ../components/dsp_core/include)
+
+add_executable(dsp_core_tests
+  dsp_core/adau_boot_tests.cpp
+  dsp_core/adau_registers_tests.cpp
+  dsp_core/audio_controls_tests.cpp
+  dsp_core/dsp_constants_tests.cpp
+  dsp_core/fixed_point_tests.cpp
+  dsp_core/healthy_read_tests.cpp
+  dsp_core/i2s_option_tests.cpp
+  dsp_core/program_image_tests.cpp
+  dsp_core/program_loader_tests.cpp
+  dsp_core/safeload_tests.cpp
+  dsp_core/safeload_writer_tests.cpp
+  dsp_core/spi_frame_tests.cpp)
+target_link_libraries(dsp_core_tests PRIVATE dsp_core GTest::gtest_main)
+add_test(NAME dsp_core_tests COMMAND dsp_core_tests)
+
+# The committed DSP program image: the tests read it and check its digest,
+# and it must be what the converter makes from the committed export.
+set(DSP_PROGRAM_V5
+  ${CMAKE_CURRENT_SOURCE_DIR}/../components/dsp_core/data/dsp_program_v5.bin)
+set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS
+  ${DSP_PROGRAM_V5})
+file(SHA256 ${DSP_PROGRAM_V5} DSP_PROGRAM_V5_SHA256)
+target_compile_definitions(dsp_core_tests PRIVATE
+  DSP_PROGRAM_V5_PATH="${DSP_PROGRAM_V5}"
+  DSP_PROGRAM_V5_SHA256="${DSP_PROGRAM_V5_SHA256}")
+
+find_package(Python3 REQUIRED COMPONENTS Interpreter)
+set(DSP_IMAGE_TOOLS ${CMAKE_CURRENT_SOURCE_DIR}/../tools/dsp_image)
+add_test(NAME dsp_image_converter_tests
+  COMMAND ${Python3_EXECUTABLE} -I ${DSP_IMAGE_TOOLS}/test_make_dsp_image.py)
+add_test(NAME dsp_image_generate
+  COMMAND ${Python3_EXECUTABLE} -I ${DSP_IMAGE_TOOLS}/make_dsp_image.py
+          --output ${CMAKE_CURRENT_BINARY_DIR}/dsp_program_v5.bin)
+set_tests_properties(dsp_image_generate PROPERTIES FIXTURES_SETUP dsp_image)
+add_test(NAME dsp_image_reproducible
+  COMMAND ${CMAKE_COMMAND} -E compare_files
+          ${CMAKE_CURRENT_BINARY_DIR}/dsp_program_v5.bin ${DSP_PROGRAM_V5})
+set_tests_properties(dsp_image_reproducible PROPERTIES
+  FIXTURES_REQUIRED dsp_image)
+
+# The committed cell map must be what the generator makes from the export.
+set(DSP_CELL_MAP
+  ${CMAKE_CURRENT_SOURCE_DIR}/../components/dsp_core/include/dsp/cell_map_v5_constants.hpp)
+add_test(NAME dsp_cell_map_converter_tests
+  COMMAND ${Python3_EXECUTABLE} -I ${DSP_IMAGE_TOOLS}/test_make_cell_map.py)
+add_test(NAME dsp_cell_map_reproducible
+  COMMAND ${Python3_EXECUTABLE} -I ${DSP_IMAGE_TOOLS}/make_cell_map.py
+          --output ${CMAKE_CURRENT_BINARY_DIR}/cell_map_v5_constants.hpp
+          --compare ${DSP_CELL_MAP})
+# Pin probe.
+target_sources(platform_core PRIVATE
+  ../components/platform_core/src/probe_request.cpp
+  ../components/platform_core/src/pin_probe.cpp)
+
+add_executable(probe_request_tests platform_core/probe_request_tests.cpp)
+target_link_libraries(probe_request_tests PRIVATE platform_core
+  GTest::gtest_main)
+add_test(NAME probe_request_tests COMMAND probe_request_tests)
+
+add_executable(pin_probe_tests platform_core/pin_probe_tests.cpp)
+target_link_libraries(pin_probe_tests PRIVATE platform_core GTest::gtest_main)
+add_test(NAME pin_probe_tests COMMAND pin_probe_tests)
+
+add_executable(probe_http_tests platform_core/probe_http_tests.cpp)
+target_link_libraries(probe_http_tests PRIVATE platform_core
+  GTest::gtest_main)
+add_test(NAME probe_http_tests COMMAND probe_http_tests)
+
 add_library(bt1058
   ../components/bt1058/src/bt_at_line.cpp
-  ../components/bt1058/src/bt_device_name.cpp)
+  ../components/bt1058/src/bt_device_name.cpp
+  ../components/bt1058/src/bt_event.cpp
+  ../components/bt1058/src/bt_line_assembler.cpp
+  ../components/bt1058/src/bt_power_sequencer.cpp
+  ../components/bt1058/src/bt_settings_reconciler.cpp)
 target_include_directories(bt1058 PUBLIC ../components/bt1058/include)
 
 add_executable(bt_at_line_tests bt1058/bt_at_line_tests.cpp)
@@ -580,3 +691,27 @@ add_executable(si_transport_tests radio_core/si_transport_tests.cpp)
 target_include_directories(si_transport_tests PRIVATE radio_core)
 target_link_libraries(si_transport_tests PRIVATE radio_core GTest::gtest_main)
 add_test(NAME si_transport_tests COMMAND si_transport_tests)
+
+add_executable(bt_line_tests bt1058/bt_line_tests.cpp)
+target_link_libraries(bt_line_tests PRIVATE bt1058 GTest::gtest_main)
+add_test(NAME bt_line_tests COMMAND bt_line_tests)
+target_include_directories(bt_line_tests PRIVATE bt1058)
+
+add_executable(bt_power_tests bt1058/bt_power_tests.cpp)
+target_include_directories(bt_power_tests PRIVATE bt1058)
+target_link_libraries(bt_power_tests PRIVATE bt1058 GTest::gtest_main)
+add_test(NAME bt_power_tests COMMAND bt_power_tests)
+
+target_sources(bt1058 PRIVATE
+  ../components/bt1058/src/bt_pairing_window.cpp
+  ../components/bt1058/src/a2dp_tracker.cpp)
+
+add_executable(bt_pairing_tests bt1058/bt_pairing_tests.cpp)
+target_include_directories(bt_pairing_tests PRIVATE bt1058)
+target_link_libraries(bt_pairing_tests PRIVATE bt1058 GTest::gtest_main)
+add_test(NAME bt_pairing_tests COMMAND bt_pairing_tests)
+
+add_executable(bt_settings_tests bt1058/bt_settings_tests.cpp)
+target_include_directories(bt_settings_tests PRIVATE bt1058)
+target_link_libraries(bt_settings_tests PRIVATE bt1058 GTest::gtest_main)
+add_test(NAME bt_settings_tests COMMAND bt_settings_tests)

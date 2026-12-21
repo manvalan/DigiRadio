@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3C8E-2A20-D010-1576
+// uses-cert: stamp-file GOLD 90C9-75E0-B2B0-D4E3
 /// @file
 /// Values of the FSC-BT1058 AT interface: the lines the board sends and the
 /// limits of the device name. Everything here is a fact of the module or of
@@ -6,6 +6,7 @@
 #pragma once
 
 #include <cstddef>
+#include <cstdint>
 
 namespace bt1058 {
 
@@ -50,5 +51,53 @@ constexpr char kAtI2sSetSlave48k[] = "AT+I2SCFG=35\r\n";
 constexpr char kAtNameSetPrefix[] = "AT+NAME=";
 constexpr char kAtNameNoSuffix[] = ",0\r\n";
 constexpr char kAtNameMacSuffix[] = ",1\r\n";
+
+/// Longest line of the module that is kept, in bytes. A longer one is
+/// dropped whole and counted, so that a noisy UART never grows a buffer.
+constexpr std::size_t kBtLineMaxBytes = 128;
+
+/// Lines that wait to be read; one more is dropped and counted.
+constexpr std::size_t kBtPendingLinesMax = 16;
+
+/// Replies of the module.
+constexpr char kReplyOk[] = "OK";
+constexpr char kReplyError[] = "ERROR";
+
+/// Start of an event or of a value line, and what separates its key.
+constexpr char kReplyPlus = '+';
+constexpr char kReplyEquals = '=';
+
+/// Keys of the lines that have their own meaning.
+constexpr char kKeyVersion[] = "VER";
+constexpr char kKeyDeviceStatus[] = "DEVSTAT";
+constexpr char kKeyA2dpStatus[] = "A2DPSTAT";
+constexpr char kKeyPair[] = "PAIR";
+
+/// Highest value of +A2DPSTAT: 0 unsupported, 1 standby, 2 connecting,
+/// 3 connected, 4 streaming, 5 paused.
+constexpr unsigned kA2dpStatusMax = 5;
+
+/// Characters that end a line, and the ones trimmed around it.
+constexpr char kLineEndChars[] = "\r\n";
+constexpr char kTrimChars[] = " \t\r\n";
+
+/// Time RESET and SYS_CTRL stay low in the normal power-up, in ms.
+constexpr std::uint32_t kBtResetLowMs = 100;
+
+/// Time they stay low when the module did not answer the last time: long
+/// enough for its own reset protection to power it down completely.
+constexpr std::uint32_t kBtRecoveryResetLowMs = 2500;
+
+/// Time the module has to say it is alive after the pins went high, in ms:
+/// its banner, or OK to an AT. The legacy driver waited as long.
+constexpr std::uint32_t kBtBannerTimeoutMs = 25000;
+
+/// Time after the pins went high before the first AT is sent, and between
+/// two ATs, in ms.
+constexpr std::uint32_t kBtFirstPingMs = 5000;
+constexpr std::uint32_t kBtPingPeriodMs = 1000;
+
+/// Time to wait after a failed power-up before the next one, in ms.
+constexpr std::uint32_t kBtRetryPauseMs = 30000;
 
 }  // namespace bt1058
