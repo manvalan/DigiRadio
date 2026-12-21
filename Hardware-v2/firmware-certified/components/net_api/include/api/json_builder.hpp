@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD EE46-D91C-C124-15CC
+// uses-cert: stamp-file GOLD BD7D-16BB-6DDF-28E6
 /// @file
 /// Builds the JSON bodies of the answers, member by member.
 #pragma once
@@ -20,7 +20,7 @@ class JsonArrayBuilder;
 
 /// Builds an object whose members are written in the order they are added.
 /// The names are written as given: the caller keeps them different.
-// uses-cert: stamp GOLD B9C8-AAA9-C3AA-4781
+// uses-cert: stamp GOLD 7333-CE7D-566F-F0FC
 class JsonBuilder {
 public:
     /// Adds a text, quoted and escaped.
@@ -38,6 +38,9 @@ public:
 
     /// Adds true or false.
     void addBool(std::string_view name, JsonBool flag);
+
+    /// Adds a member whose value is null.
+    void addNull(std::string_view name);
 
     /// Adds a nested object.
     void addObject(std::string_view name, const JsonBuilder &object);

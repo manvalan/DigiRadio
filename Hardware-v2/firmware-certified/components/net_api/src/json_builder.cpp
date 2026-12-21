@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 05B4-879B-C49F-CDF6
+// uses-cert: stamp-file GOLD 3E9E-1600-BFC0-768B
 /// @file
 /// Member-by-member construction of objects and lists.
 
@@ -30,55 +30,61 @@ std::string enclosed(char open, const std::string &items, char close)
 
 }  // namespace
 
-// uses-cert: stamp GOLD E040-2AA3-D8C6-79CD
+// uses-cert: stamp GOLD F5A9-8509-E975-ADEF
 void JsonBuilder::addText(std::string_view name, std::string_view text)
 {
     addMember(name, quotedText(text));
 }
 
-// uses-cert: stamp GOLD A1AD-6C7E-6DCB-EB15
+// uses-cert: stamp GOLD A879-045C-922A-A25B
 void JsonBuilder::addSigned(std::string_view name, std::int64_t number)
 {
     addMember(name, std::to_string(number));
 }
 
-// uses-cert: stamp GOLD 8DD2-8960-5119-1E96
+// uses-cert: stamp GOLD D4E0-5794-4A8E-3D4F
 void JsonBuilder::addUnsigned(std::string_view name, std::uint64_t number)
 {
     addMember(name, std::to_string(number));
 }
 
-// uses-cert: stamp GOLD D603-E20C-B7E4-D730
+// uses-cert: stamp GOLD 8E67-D5D2-E3E9-798F
 void JsonBuilder::addDecimal(std::string_view name, double number)
 {
     addMember(name, decimalText(number));
 }
 
-// uses-cert: stamp GOLD CCC2-AFC3-4153-B329
+// uses-cert: stamp GOLD 384A-8D97-52EC-D584
 void JsonBuilder::addBool(std::string_view name, JsonBool flag)
 {
     addMember(name, flag.value ? kTrueLiteral : kFalseLiteral);
 }
 
-// uses-cert: stamp GOLD BFB0-FA95-2310-76A4
+// uses-cert: stamp GOLD 71E7-EE2E-F804-CB57
+void JsonBuilder::addNull(std::string_view name)
+{
+    addMember(name, kNullLiteral);
+}
+
+// uses-cert: stamp GOLD 59AC-39B0-E927-33B8
 void JsonBuilder::addObject(std::string_view name, const JsonBuilder &object)
 {
     addMember(name, object.str());
 }
 
-// uses-cert: stamp GOLD 37DE-AF46-6F40-4EDF
+// uses-cert: stamp GOLD 5763-AC11-A455-5A50
 void JsonBuilder::addArray(std::string_view name, const JsonArrayBuilder &list)
 {
     addMember(name, list.str());
 }
 
-// uses-cert: stamp GOLD 1B07-620B-4110-EFE4
+// uses-cert: stamp GOLD B81F-6B7A-9319-ED0C
 std::string JsonBuilder::str() const
 {
     return enclosed(kObjectOpen, members_, kObjectClose);
 }
 
-// uses-cert: stamp GOLD 6B61-D716-F930-594D
+// uses-cert: stamp GOLD 2C16-E973-6EB3-ED88
 void JsonBuilder::addMember(std::string_view name, std::string_view valueText)
 {
     std::string member = quotedText(name);

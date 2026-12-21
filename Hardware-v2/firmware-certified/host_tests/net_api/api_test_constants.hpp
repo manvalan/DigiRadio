@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4A03-A277-B753-C9F1
+// uses-cert: stamp-file GOLD F258-3473-0434-E3BE
 /// @file
 /// Values used only by the net_api host tests.
 #pragma once
@@ -52,5 +52,18 @@ constexpr std::uint64_t kLargestUnsigned = 18446744073709551615U;
 
 /// Smallest signed number of 64 bits.
 constexpr std::int64_t kSmallestWhole = -9223372036854775807 - 1;
+
+/// Values of the tuner contract tests, as in the legacy tests.
+constexpr std::uint32_t kFmKhz = 101500;
+constexpr std::int32_t kRssi = -20;
+constexpr std::int32_t kSnr = 25;
+constexpr std::int32_t kFreqOff = -4;
+constexpr std::uint8_t kVolume = 40;
+constexpr std::uint16_t kProgramId = 21;
+constexpr std::uint8_t kDabIndex = 12;
+constexpr std::uint8_t kFicQuality = 90;
+constexpr std::uint32_t kServiceId = 42;
+constexpr std::uint32_t kComponentId = 7;
+constexpr std::uint32_t kSlideId = 3;
 
 }  // namespace api_test

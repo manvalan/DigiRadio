@@ -1,0 +1,119 @@
+// uses-cert: stamp-file GOLD D2CC-D2C1-A2A4-237C
+/// @file
+/// The tuner as the HTTP layer sees it. The owners of the domain map their
+/// state into these values when the application is composed.
+#pragma once
+
+#include <cstdint>
+#include <optional>
+#include <string>
+#include <vector>
+
+namespace api {
+
+/// Band of the tuner.
+enum class TunerBand { Fm, Dab };
+
+/// Title and artist of what is on air; an empty text is not sent.
+// uses-cert: stamp GOLD 37D3-32C0-3704-CE73
+struct ItemTagsView {
+    /// Title of the item.
+    std::string title;
+    /// Artist of the item.
+    std::string artist;
+};
+
+/// What the tuner measures on the FM frequency.
+// uses-cert: stamp GOLD 0A5B-6E9D-4D34-E8FF
+struct FmSignalView {
+    /// Tuned frequency in kHz. The app requires it.
+    std::uint32_t frequencyKhz = 0;
+    /// Signal strength in dBuV.
+    std::optional<std::int32_t> rssiDbuv;
+    /// Signal to noise ratio in dB.
+    std::optional<std::int32_t> snrDb;
+    /// Carrier offset in ppm, already scaled from the chip units.
+    std::optional<std::int32_t> freqOffPpm;
+    /// Stereo pilot detected.
+    std::optional<bool> stereo;
+};
+
+/// What the RDS of the FM station says. Empty values are not sent.
+// uses-cert: stamp GOLD 2D48-0965-2953-1D44
+struct FmRdsView {
+    /// Programme service name.
+    std::string stationName;
+    /// RadioText.
+    std::string radiotext;
+    /// Title and artist from the RT+ tags.
+    ItemTagsView rtPlus;
+    /// Programme identification code.
+    std::optional<std::uint16_t> programId;
+    /// Alternate frequencies in kHz.
+    std::vector<std::uint32_t> alternateKhz;
+};
+
+/// The FM part of the status.
+// uses-cert: stamp GOLD 2575-5DA5-BE9C-D830
+struct FmPartView {
+    /// Measures of the radio signal.
+    FmSignalView signal;
+    /// Content of the RDS.
+    FmRdsView rds;
+};
+
+/// What the tuner measures on the DAB ensemble.
+// uses-cert: stamp GOLD 38C7-542B-D9E2-81F6
+struct DabSignalView {
+    /// Band III ensemble index.
+    std::uint8_t freqIndex = 0;
+    /// Quality of the fast information channel, 0 to 100.
+    std::optional<std::uint8_t> ficQuality;
+    /// Carrier to noise ratio in dB.
+    std::optional<std::int32_t> cnrDb;
+    /// Signal strength in dBuV.
+    std::optional<std::int32_t> rssiDbuv;
+};
+
+/// The DAB service being played. Empty values are not sent.
+// uses-cert: stamp GOLD A9B9-1A9E-A561-127D
+struct DabProgrammeView {
+    /// Identifier of the service.
+    std::optional<std::uint32_t> serviceId;
+    /// Audio component of the service.
+    std::optional<std::uint32_t> componentId;
+    /// Dynamic label.
+    std::string dynamicLabel;
+    /// Title and artist from the DL+ tags.
+    ItemTagsView dlPlus;
+    /// Number of the current slideshow image.
+    std::optional<std::uint32_t> slideId;
+};
+
+/// The DAB part of the status.
+// uses-cert: stamp GOLD A47E-7B02-2C19-F150
+struct DabPartView {
+    /// Measures of the radio signal.
+    DabSignalView signal;
+    /// The programme on air.
+    DabProgrammeView programme;
+};
+
+/// Snapshot of the tuner. Only the part of its band is sent.
+// uses-cert: stamp GOLD 415F-58DA-E91A-081A
+struct TunerStatusView {
+    /// The tuner chip has started.
+    bool booted = false;
+    /// Active band.
+    TunerBand band = TunerBand::Fm;
+    /// A valid signal is received.
+    bool locked = false;
+    /// Volume, 0 to 100.
+    std::uint8_t volume = 0;
+    /// FM values, absent while nothing is known.
+    std::optional<FmPartView> fm;
+    /// DAB values, absent while nothing is known.
+    std::optional<DabPartView> dab;
+};
+
+}  // namespace api

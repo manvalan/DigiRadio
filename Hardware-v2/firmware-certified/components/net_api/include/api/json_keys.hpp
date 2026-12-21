@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 74B2-AF5F-02B0-F801
+// uses-cert: stamp-file GOLD 7806-645D-13CF-8246
 /// @file
 /// Member names and tokens of the app contract, taken from the legacy
 /// firmware.
@@ -10,6 +10,34 @@ namespace api::keys {
 
 constexpr std::string_view kStatus = "status";
 constexpr std::string_view kReason = "reason";
+
+/// Members of the tuner status.
+constexpr std::string_view kBooted = "booted";
+constexpr std::string_view kBand = "band";
+constexpr std::string_view kLocked = "locked";
+constexpr std::string_view kVolume = "volume";
+constexpr std::string_view kFm = "fm";
+constexpr std::string_view kDab = "dab";
+constexpr std::string_view kFrequencyKhz = "frequency_khz";
+constexpr std::string_view kRssiDbuv = "rssi_dbuv";
+constexpr std::string_view kSnrDb = "snr_db";
+constexpr std::string_view kFreqoffPpm = "freqoff_ppm";
+constexpr std::string_view kStereo = "stereo";
+constexpr std::string_view kStationName = "station_name";
+constexpr std::string_view kRadiotext = "radiotext";
+constexpr std::string_view kRtPlus = "rt_plus";
+constexpr std::string_view kTitle = "title";
+constexpr std::string_view kArtist = "artist";
+constexpr std::string_view kPi = "pi";
+constexpr std::string_view kAfKhz = "af_khz";
+constexpr std::string_view kFreqIndex = "freq_index";
+constexpr std::string_view kFicQuality = "fic_quality";
+constexpr std::string_view kCnrDb = "cnr_db";
+constexpr std::string_view kPlayingServiceId = "playing_service_id";
+constexpr std::string_view kPlayingComponentId = "playing_component_id";
+constexpr std::string_view kDynamicLabel = "dynamic_label";
+constexpr std::string_view kDlPlus = "dl_plus";
+constexpr std::string_view kSlideId = "slide_id";
 
 }  // namespace api::keys
 
@@ -23,6 +51,10 @@ constexpr std::string_view kPlaying = "playing";
 constexpr std::string_view kRemoved = "removed";
 constexpr std::string_view kReordered = "reordered";
 constexpr std::string_view kTuned = "tuned";
+
+/// Values of "band".
+constexpr std::string_view kBandFm = "fm";
+constexpr std::string_view kBandDab = "dab";
 
 /// Reasons of a refused request.
 constexpr std::string_view kInvalidJson = "invalid_json";
