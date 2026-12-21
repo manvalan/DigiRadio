@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5479-0F95-767E-99CD
+// uses-cert: stamp-file GOLD E266-38A5-65C6-21C4
 /// @file
 /// Host tests of failed boots and of booting again.
 
@@ -44,6 +44,16 @@ TEST(BootFailure, MuteChip)
 {
     radio_test::LoaderRig rig;
     rig.bench.chip.script().mute = true;
+    expectFailure(rig, radio::RadioError::ChipMute);
+    EXPECT_EQ(timesSent(rig.bench.journal, radio_test::kSeenLoadInit), 0);
+}
+
+/// A chip that falls silent at GET_PART_INFO is fatal too.
+// uses-cert: stamp GOLD 3B16-844D-827F-E62A
+TEST(BootFailure, ChipFallsMuteAtPartInfo)
+{
+    radio_test::LoaderRig rig;
+    rig.bench.chip.script().muteFrom = radio_test::kSeenPartInfo;
     expectFailure(rig, radio::RadioError::ChipMute);
     EXPECT_EQ(timesSent(rig.bench.journal, radio_test::kSeenLoadInit), 0);
 }

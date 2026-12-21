@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0327-B03B-C37F-8C06
+// uses-cert: stamp-file GOLD 401A-D315-0ABE-E9A2
 /// @file
 /// Test doubles of the boot: a chip that answers by the last command, the
 /// RSTB line, the delay, an image, all writing one journal.
@@ -107,7 +107,7 @@ private:
 };
 
 /// What a test makes the fake chip do.
-// uses-cert: stamp GOLD 0C98-08BF-3818-BAB8
+// uses-cert: stamp GOLD 0BB3-1D66-3152-976F
 struct ChipScript {
     /// Opcode answered with ERR_CMD.
     std::optional<std::uint8_t> refused;
@@ -119,10 +119,12 @@ struct ChipScript {
     std::uint32_t writeMs = 0;
     /// Reads only ones.
     bool mute = false;
+    /// Reads only ones once this opcode was written.
+    std::optional<std::uint8_t> muteFrom;
 };
 
 /// Chip that answers according to the last command written to it.
-// uses-cert: stamp GOLD 4AEF-CF60-A515-00BD
+// uses-cert: stamp GOLD 1A27-4B6A-67A8-95D8
 class BootChip final : public platform::ISpiDevice {
 public:
     /// Both must outlive the chip.
@@ -165,12 +167,13 @@ public:
     }
 
 private:
-    // uses-cert: stamp GOLD 510F-8C5C-1A27-91BB
+    // uses-cert: stamp GOLD 5CD1-CE07-5D0F-8661
     void take(std::span<const std::uint8_t> out)
     {
         last_ = out.front();
         journal_.push_back({Step::Command, last_});
         keep(out);
+        script_.mute = script_.mute || last_ == script_.muteFrom;
         spendTime();
     }
 
