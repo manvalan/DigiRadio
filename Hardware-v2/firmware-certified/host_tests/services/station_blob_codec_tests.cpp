@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2A48-5523-348C-3F0E
+// uses-cert: stamp-file GOLD 18E6-AEE8-FBB7-3583
 /// @file
 /// Tests of the stored form of the station list.
 #include <gtest/gtest.h>
@@ -8,6 +8,7 @@
 #include <string_view>
 #include <vector>
 
+#include "ble_maint/crc32.hpp"
 #include "station_test_constants.hpp"
 #include "svc/station_blob_codec.hpp"
 #include "svc/station_constants.hpp"
@@ -26,6 +27,28 @@ svc::Station fmStation()
 {
     return *svc::Station::fm(kHighestFmKhz, *svc::StationName::create(kName),
                              *svc::PresetSlot::create(kHighestSlot));
+}
+
+/// The stored form of a list with that FM station.
+// uses-cert: stamp GOLD 6A1D-5FFC-DD21-8E1F
+std::vector<std::uint8_t> encodedFm()
+{
+    StationList list;
+    EXPECT_TRUE(list.add(fmStation()).has_value());
+    return StationBlobCodec::encode(list);
+}
+
+/// The bytes with their CRC-32 written again.
+// uses-cert: stamp GOLD 8EAD-39CC-A44B-0D2C
+std::vector<std::uint8_t> resealed(std::vector<std::uint8_t> bytes)
+{
+    const std::size_t body = bytes.size() - svc::kStationBlobWordBytes;
+    const std::uint32_t crc = ble_maint::crc32({bytes.data(), body});
+    for (std::size_t index = 0; index < svc::kStationBlobWordBytes; ++index) {
+        bytes[body + index] = static_cast<std::uint8_t>(
+            crc >> (index * svc::kStationBlobByteBits));
+    }
+    return bytes;
 }
 
 }  // namespace
@@ -74,4 +97,42 @@ TEST(StationBlobCodecTest, RefusesAnotherVersionBeforeAnythingElse)
     EXPECT_EQ(StationBlobCodec::decode(bytes).error(),
               StationBlobError::UnknownVersion);
     EXPECT_EQ(StationBlobCodec::decode({}).error(), StationBlobError::Corrupt);
+}
+
+/// A changed byte no longer matches the CRC-32.
+// uses-cert: stamp GOLD 0A13-F278-1D5C-E678
+TEST(StationBlobCodecTest, RefusesAWrongChecksum)
+{
+    auto bytes = StationBlobCodec::encode(StationList{});
+    bytes.back() ^= 1;
+    EXPECT_EQ(StationBlobCodec::decode(bytes).error(),
+              StationBlobError::Corrupt);
+}
+
+/// A cut or lengthened blob is refused even with a matching CRC-32.
+// uses-cert: stamp GOLD 1779-BC7F-0026-EDF7
+TEST(StationBlobCodecTest, RefusesALengthThatDoesNotMatchTheCount)
+{
+    const auto whole = encodedFm();
+    auto cut = whole;
+    cut.pop_back();
+    EXPECT_EQ(StationBlobCodec::decode(cut).error(),
+              StationBlobError::Corrupt);
+    auto longer = whole;
+    longer.push_back(0);
+    EXPECT_EQ(StationBlobCodec::decode(resealed(longer)).error(),
+              StationBlobError::Corrupt);
+    const std::vector<std::uint8_t> header{svc::kStationBlobVersion};
+    EXPECT_EQ(StationBlobCodec::decode(header).error(),
+              StationBlobError::Corrupt);
+}
+
+/// More records than the list holds are refused, even when well formed.
+// uses-cert: stamp GOLD 1923-A401-1945-6A56
+TEST(StationBlobCodecTest, RefusesACountAboveCapacity)
+{
+    std::vector<std::uint8_t> bytes{svc::kStationBlobVersion, kCountAboveList};
+    bytes.resize(kEmptyBlobBytes + kCountAboveList * svc::kStationRecordBytes);
+    EXPECT_EQ(StationBlobCodec::decode(resealed(bytes)).error(),
+              StationBlobError::Corrupt);
 }

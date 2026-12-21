@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 32F4-5C9C-6985-B81C
+// uses-cert: stamp-file GOLD 98D6-553E-7A6F-61AF
 /// @file
 /// Byte layout of the stored station list.
 
@@ -70,6 +70,57 @@ void appendRecord(std::vector<std::uint8_t>& out, const Station& station)
     appendName(out, station.name());
 }
 
+/// The little-endian number at the start of the bytes.
+// uses-cert: stamp GOLD B69A-27DD-8185-24EC
+std::uint32_t readWord(std::span<const std::uint8_t> bytes)
+{
+    std::uint32_t value = 0;
+    for (std::size_t index = 0; index < kStationBlobWordBytes; ++index) {
+        value |= static_cast<std::uint32_t>(bytes[index])
+                 << (index * kStationBlobByteBits);
+    }
+    return value;
+}
+
+/// Checks that the count is possible and the length is the one it implies.
+// uses-cert: stamp GOLD 132C-C8E0-56BE-3044
+std::expected<void, StationBlobError> checkLength(
+    std::span<const std::uint8_t> bytes)
+{
+    constexpr std::size_t kEnvelope =
+        kStationBlobHeaderBytes + kStationBlobWordBytes;
+    if (bytes.size() < kEnvelope) {
+        return std::unexpected(StationBlobError::Corrupt);
+    }
+    const std::size_t count = bytes[kStationBlobCountOffset];
+    if (count > kMaxStations ||
+        bytes.size() != kEnvelope + count * kStationRecordBytes) {
+        return std::unexpected(StationBlobError::Corrupt);
+    }
+    return {};
+}
+
+/// Checks the version first, then the length and the CRC-32.
+// uses-cert: stamp GOLD 6911-4620-3541-66CD
+std::expected<void, StationBlobError> checkFrame(
+    std::span<const std::uint8_t> bytes)
+{
+    if (bytes.empty()) {
+        return std::unexpected(StationBlobError::Corrupt);
+    }
+    if (bytes[kStationBlobVersionOffset] != kStationBlobVersion) {
+        return std::unexpected(StationBlobError::UnknownVersion);
+    }
+    if (const auto length = checkLength(bytes); !length) {
+        return length;
+    }
+    const std::size_t body = bytes.size() - kStationBlobWordBytes;
+    if (ble_maint::crc32(bytes.first(body)) != readWord(bytes.subspan(body))) {
+        return std::unexpected(StationBlobError::Corrupt);
+    }
+    return {};
+}
+
 }  // namespace
 
 // uses-cert: stamp GOLD 004C-7BFE-FB27-F98F
@@ -85,15 +136,12 @@ std::vector<std::uint8_t> StationBlobCodec::encode(const StationList& list)
     return bytes;
 }
 
-// uses-cert: stamp GOLD C84F-4A06-EBEB-1E54
+// uses-cert: stamp GOLD 2F2E-66A9-1285-D2E8
 std::expected<StationList, StationBlobError> StationBlobCodec::decode(
     std::span<const std::uint8_t> bytes)
 {
-    if (bytes.empty()) {
-        return std::unexpected(StationBlobError::Corrupt);
-    }
-    if (bytes[kStationBlobVersionOffset] != kStationBlobVersion) {
-        return std::unexpected(StationBlobError::UnknownVersion);
+    if (const auto frame = checkFrame(bytes); !frame) {
+        return std::unexpected(frame.error());
     }
     return StationList{};
 }
