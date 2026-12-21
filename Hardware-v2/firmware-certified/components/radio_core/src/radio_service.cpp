@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CACA-8BA9-43AD-7CBA
+// uses-cert: stamp-file GOLD 1D6D-3F02-39AD-EF16
 /// @file
 /// The radio service.
 
@@ -25,19 +25,21 @@ StoreReport inspectOnce(const IFlashReader& flash)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 529E-5D26-515C-6B86
+// uses-cert: stamp GOLD 4F1B-EA1C-74EE-A0ED
 RadioService::RadioService(const RadioParts& parts)
     : analog_(parts.analog),
       alive_(parts.alive),
       box_(inspectOnce(parts.flash)),
-      runner_(parts, box_.storeState())
+      runner_(parts, box_.storeState()),
+      powerCycles_(parts.analog.powerCycles())
 {
     publish();
 }
 
-// uses-cert: stamp GOLD 1C06-5254-4A99-A1BE
+// uses-cert: stamp GOLD 829A-A326-B93B-2C2E
 CommandStatus RadioService::handle(const RadioCommand& command)
 {
+    forgetAfterPowerCycle();
     const RadioStatus outcome = gated(command);
     // A refresh that works says nothing about the command that failed.
     if (std::holds_alternative<command::Refresh>(command)) {
@@ -50,19 +52,19 @@ CommandStatus RadioService::handle(const RadioCommand& command)
     return {outcome, box_.health()};
 }
 
-// uses-cert: stamp GOLD A062-B47B-739A-9502
+// uses-cert: stamp GOLD ED7D-51A6-5E45-752B
 std::optional<ServiceList> RadioService::services() const noexcept
 {
     return runner_.services();
 }
 
-// uses-cert: stamp GOLD ECB1-8585-92CD-29A1
+// uses-cert: stamp GOLD 0D28-E275-D7C1-AF52
 RadioHealth RadioService::health() const
 {
     return box_.health();
 }
 
-// uses-cert: stamp GOLD 7947-944E-8612-2FA0
+// uses-cert: stamp GOLD 8D6A-4130-8683-28AC
 RadioStatus RadioService::gated(const RadioCommand& command)
 {
     if (analog_.analogOn() ||
@@ -75,7 +77,20 @@ RadioStatus RadioService::gated(const RadioCommand& command)
     return std::unexpected(RadioError::AnalogOff);
 }
 
-// uses-cert: stamp GOLD A499-A7B9-83F4-8886
+// uses-cert: stamp GOLD BC58-6136-F209-C603
+void RadioService::forgetAfterPowerCycle()
+{
+    const std::uint32_t now = analog_.powerCycles();
+    if (now == powerCycles_) {
+        return;
+    }
+    powerCycles_ = now;
+    // The state is forgotten even when the reset line fails; the command
+    // that follows reports its own outcome.
+    static_cast<void>(runner_.run(command::Shutdown{}));
+}
+
+// uses-cert: stamp GOLD 2650-D52A-E8E7-4CB4
 void RadioService::publish()
 {
     RadioHealth readings{.analog = analog_.analogOn()};

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8F68-1F14-9E34-C17B
+// uses-cert: stamp-file GOLD 8B8B-7BF5-0292-80F3
 /// @file
 /// Host tests of the radio service: boot, analog side and store.
 
@@ -117,6 +117,38 @@ TEST(RadioService, AnalogDroppingInvalidatesTheBoot)
               (radio_test::Event{radio_test::Step::Rstb, 0}));
     EXPECT_EQ(rig.chip.transfers(), before);
     EXPECT_EQ(rig.loader.state().phase(), radio::BootPhase::Off);
+}
+
+/// A power cycle that no command saw still loses the chip: it is held in
+/// reset and forgotten before the next command runs.
+// uses-cert: stamp GOLD B059-0877-ADB9-8290
+TEST(RadioService, APowerCycleBetweenCommandsForgetsTheBoot)
+{
+    ServiceRig rig;
+    ASSERT_TRUE(rig.service.handle(tuneDab()).outcome.has_value());
+    ++rig.seams.analog.cycles;
+    rig.bench.journal.clear();
+    const auto status = rig.service.handle(radio::command::Refresh{});
+    EXPECT_TRUE(status.outcome.has_value());
+    EXPECT_FALSE(status.health.chip.booted);
+    EXPECT_FALSE(status.health.dab.has_value());
+    EXPECT_EQ(rig.bench.journal,
+              (radio_test::Journal{{radio_test::Step::Rstb, 0}}));
+}
+
+/// The next tune after a power cycle boots again and sends the plan.
+// uses-cert: stamp GOLD 2602-F443-49F0-1FD5
+TEST(RadioService, APowerCycleMakesTheNextTuneBootAgain)
+{
+    ServiceRig rig;
+    ASSERT_TRUE(rig.service.handle(tuneDab()).outcome.has_value());
+    ++rig.seams.analog.cycles;
+    rig.bench.journal.clear();
+    ASSERT_TRUE(rig.service.handle(tuneDab()).outcome.has_value());
+    EXPECT_EQ(std::ranges::count(rig.opcodes(), radio_test::kSeenPowerUp),
+              1);
+    EXPECT_EQ(std::ranges::count(rig.opcodes(), radio_test::kSeenFreqList),
+              1);
 }
 
 /// Shutdown works with the analog side off too.

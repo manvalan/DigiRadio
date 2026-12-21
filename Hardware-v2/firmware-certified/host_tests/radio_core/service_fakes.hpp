@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7E87-993C-CC26-8768
+// uses-cert: stamp-file GOLD 6435-B5A9-7659-E40A
 /// @file
 /// Test doubles of the radio service: a chip that boots either band and
 /// answers the tuners, the analog side and the watchdog.
@@ -109,15 +109,25 @@ private:
 };
 
 /// Analog side that the test switches.
-// uses-cert: stamp GOLD D5BC-F24F-FB1A-F2CD
+// uses-cert: stamp GOLD AEE4-C172-DD60-2F91
 class FakeAnalog final : public radio::IAnalogState {
 public:
     /// What the test set; on at the start.
     // uses-cert: stamp GOLD 4E39-771D-0998-4DB8
     [[nodiscard]] bool analogOn() const override { return on; }
 
+    /// The power-ons the test counted.
+    // uses-cert: stamp GOLD 67E1-9038-1547-686B
+    [[nodiscard]] std::uint32_t powerCycles() const override
+    {
+        return cycles;
+    }
+
     /// The state of the section.
     bool on = true;
+
+    /// Power-ons so far.
+    std::uint32_t cycles = 1;
 };
 
 /// Watchdog that counts.
