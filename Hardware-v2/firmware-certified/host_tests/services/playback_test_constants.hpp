@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D4A1-DDF1-B00B-388D
+// uses-cert: stamp-file GOLD 6A08-6C16-9B39-C26B
 /// @file
 /// Values used by the tests of the playback memory.
 #pragma once
@@ -15,5 +15,8 @@ constexpr int kOtherVolumeDb = -50;
 
 /// A station index.
 constexpr std::uint8_t kStationIndex = 7;
+
+/// A format version that does not exist.
+constexpr std::uint8_t kUnknownVersion = 99;
 
 }  // namespace svc_test

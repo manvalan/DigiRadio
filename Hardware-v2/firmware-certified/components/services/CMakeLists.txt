@@ -6,9 +6,11 @@ set(srcs)
 list(APPEND srcs)
 
 # Playback memory (10.5-10.6).
-list(APPEND srcs "src/playback_state.cpp")
+list(APPEND srcs "src/playback_state.cpp"
+     "src/playback_codec.cpp")
 
 # Source selection (10.7).
 list(APPEND srcs)
 
-idf_component_register(SRCS ${srcs} INCLUDE_DIRS "include")
+idf_component_register(SRCS ${srcs} INCLUDE_DIRS "include"
+                       PRIV_REQUIRES ble_maint)
