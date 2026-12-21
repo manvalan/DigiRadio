@@ -30,6 +30,10 @@ add_executable(point_tests core/point_tests.cpp)
 target_link_libraries(point_tests PRIVATE core GTest::gtest_main)
 add_test(NAME point_tests COMMAND point_tests)
 
+add_executable(clock_ports_tests core/clock_ports_tests.cpp)
+target_link_libraries(clock_ports_tests PRIVATE core GTest::gtest_main)
+add_test(NAME clock_ports_tests COMMAND clock_ports_tests)
+
 add_executable(bounded_tests core/bounded_tests.cpp)
 target_link_libraries(bounded_tests PRIVATE core GTest::gtest_main)
 add_test(NAME bounded_tests COMMAND bounded_tests)
