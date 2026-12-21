@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A6F2-2D61-64D3-8D34
+// uses-cert: stamp-file GOLD 5353-22FC-6003-B891
 /// @file
 /// Values used by the tests of the local clock.
 #pragma once
@@ -17,5 +17,9 @@ constexpr unsigned kLeapDay = 29;
 
 /// The year of the epoch.
 constexpr int kEpochYear = 1970;
+
+/// The last day of a year.
+constexpr unsigned kDecember = 12;
+constexpr unsigned kLastOfDecember = 31;
 
 }  // namespace svc_test
