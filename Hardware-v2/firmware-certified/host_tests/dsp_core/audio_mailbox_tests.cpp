@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D237-4AC0-1739-637F
+// uses-cert: stamp-file GOLD 9E01-88D9-614B-5365
 /// @file
 /// Host tests of the audio mailbox: order, capacity, timeouts and the hand
 /// over between two threads.
@@ -245,19 +245,33 @@ TEST(AudioMailbox, AnswersTheRightTicket)
     EXPECT_TRUE(mailbox.awaitResult(first, kNoWait));
 }
 
-/// Answers nobody collects do not fill the mailbox for ever.
-// uses-cert: stamp GOLD B79D-CF2C-0569-605B
-TEST(AudioMailbox, UncollectedAnswersMakeRoomOldestFirst)
+/// An answer nobody has collected is never evicted: with every slot holding
+/// one the mailbox is Busy, and each waiter still gets its own answer.
+// uses-cert: stamp GOLD A00B-2677-EDA1-8991
+TEST(AudioMailbox, UncollectedAnswersAreNeverEvicted)
 {
     dsp::AudioMailbox mailbox;
     const auto tickets = fill(mailbox);
     for (std::size_t slot = 0; slot < tickets.size(); ++slot) {
         answer(mailbox);
     }
-    ASSERT_TRUE(mailbox.submit(dsp::Mute{}));
-    EXPECT_EQ(mailbox.awaitResult(tickets.front(), kNoWait).error(),
+    EXPECT_EQ(mailbox.submit(dsp::Mute{}).error(), dsp::DspError::Busy);
+    for (const Ticket ticket : tickets) {
+        EXPECT_TRUE(mailbox.awaitResult(ticket, kNoWait));
+    }
+    EXPECT_TRUE(mailbox.submit(dsp::Mute{}));
+}
+
+/// A ticket no longer held is never reported as a success.
+// uses-cert: stamp GOLD 254A-980D-8660-5D3A
+TEST(AudioMailbox, CollectedTicketIsUnknown)
+{
+    dsp::AudioMailbox mailbox;
+    const auto ticket = mailbox.submit(dsp::Mute{}).value();
+    answer(mailbox);
+    ASSERT_TRUE(mailbox.awaitResult(ticket, kNoWait));
+    EXPECT_EQ(mailbox.awaitResult(ticket, kNoWait).error(),
               dsp::DspError::OutcomeUnknown);
-    EXPECT_TRUE(mailbox.awaitResult(tickets.back(), kNoWait));
 }
 
 /// One thread produces, this one plays the DSP task; every command is
