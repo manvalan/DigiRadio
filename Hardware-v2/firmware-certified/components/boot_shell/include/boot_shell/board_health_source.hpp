@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C9E4-383A-17FC-B208
+// uses-cert: stamp-file GOLD F231-98C4-51B5-9B37
 /// @file
 /// Health of the running board, gathered from the live sources and from the
 /// boot records. Reading it changes nothing.
@@ -52,8 +52,8 @@ struct RecordSources {
 
 /// What the slots held at the last refresh. The flash is scanned only at a
 /// refresh, never at every health read.
-// uses-cert: stamp GOLD EB2A-3630-6ED8-2910
-struct SlotFacts {
+// uses-cert: stamp GOLD 9A6F-ADA8-70E1-95E5
+struct ShellSlotFacts {
     /// Content of the slot the firmware runs from.
     boot::SlotContent runningContent = boot::SlotContent::Empty;
     /// True when a safe image sits on the slot that is not running.
@@ -63,7 +63,7 @@ struct SlotFacts {
 /// Reports the health of the board. The live values are read at each report;
 /// the slot facts are refreshed by a command, so that a health read never
 /// scans the flash.
-// uses-cert: stamp GOLD 6908-F4FB-B911-C827
+// uses-cert: stamp GOLD 6FF3-F3CD-E7A7-95F6
 class BoardHealthSource final : public boot::IHealthSource {
 public:
     /// Reads the sources it is given, which must outlive the source.
@@ -84,7 +84,7 @@ private:
 
     LiveSources live_;
     RecordSources records_;
-    SlotFacts facts_;
+    ShellSlotFacts facts_;
 };
 
 }  // namespace boot_shell

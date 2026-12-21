@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6D8F-DA1D-45FE-FB71
+// uses-cert: stamp-file GOLD C9B5-DBF4-A0A7-406B
 /// @file
 /// Assembly of the health report from its live and recorded sources.
 
@@ -12,7 +12,7 @@
 namespace boot_shell {
 
 /// Keeps the sources; the slot facts start empty until a refresh.
-// uses-cert: stamp GOLD 266C-0140-27F9-B651
+// uses-cert: stamp GOLD 002C-6393-3BF4-C464
 BoardHealthSource::BoardHealthSource(LiveSources live,
                                      RecordSources records) noexcept
     : live_(live), records_(records)
@@ -20,7 +20,7 @@ BoardHealthSource::BoardHealthSource(LiveSources live,
 }
 
 /// The report is the snapshot, the boot records and the last slot facts.
-// uses-cert: stamp GOLD 2045-978D-D54C-5A6F
+// uses-cert: stamp GOLD F59A-3565-461B-5DB2
 boot::HealthReport BoardHealthSource::report() const
 {
     return boot::HealthReport{
@@ -33,7 +33,7 @@ boot::HealthReport BoardHealthSource::report() const
 
 /// Describes the running slot, then looks for a safe image on the other one.
 /// A slot that cannot be read leaves the previous facts in place.
-// uses-cert: stamp GOLD C6F4-3DCE-D090-6BD9
+// uses-cert: stamp GOLD 5C1E-4993-2641-DBF7
 std::expected<void, boot::BootError> BoardHealthSource::refreshSlotFacts()
 {
     const auto running =
@@ -45,13 +45,13 @@ std::expected<void, boot::BootError> BoardHealthSource::refreshSlotFacts()
     if (!safe) {
         return std::unexpected(safe.error());
     }
-    facts_ = SlotFacts{running->content(), safe->has_value()};
+    facts_ = ShellSlotFacts{running->content(), safe->has_value()};
     return {};
 }
 
 /// Uptime from the clock, the link and the server, the stuck flag from the
 /// heartbeats and the history flag from the guard.
-// uses-cert: stamp GOLD 9BF2-D7CC-D6B5-0E9D
+// uses-cert: stamp GOLD 912D-8A25-E8EC-F1ED
 boot::HealthSnapshot BoardHealthSource::snapshot() const
 {
     const std::uint32_t nowMs = live_.clock.nowMs();
@@ -62,7 +62,7 @@ boot::HealthSnapshot BoardHealthSource::snapshot() const
 }
 
 /// A failed counter access of the boot is reported, never hidden.
-// uses-cert: stamp GOLD 43E5-3255-0B27-FCE1
+// uses-cert: stamp GOLD 93F1-CF08-B6D1-2B79
 boot::HistoryHealth BoardHealthSource::historyHealth() const
 {
     if (records_.guard.historyError().has_value()) {
@@ -72,7 +72,7 @@ boot::HistoryHealth BoardHealthSource::historyHealth() const
 }
 
 /// The count the history holds, or no value when the counter cannot be read.
-// uses-cert: stamp GOLD F3CA-FA5C-7515-923F
+// uses-cert: stamp GOLD 083A-B5A9-4BB6-4C74
 std::optional<std::uint8_t> BoardHealthSource::abnormalCount() const
 {
     const auto counted = records_.history.abnormalCount();
@@ -83,7 +83,7 @@ std::optional<std::uint8_t> BoardHealthSource::abnormalCount() const
 }
 
 /// The first failed access of the boot history, or no value when none failed.
-// uses-cert: stamp GOLD 663B-A2E6-AD4B-2D66
+// uses-cert: stamp GOLD 6318-18A4-07FB-853E
 std::optional<boot::HistoryError> BoardHealthSource::historyError() const
 {
     const auto outcome = records_.guard.historyError();
@@ -94,7 +94,7 @@ std::optional<boot::HistoryError> BoardHealthSource::historyError() const
 }
 
 /// Confirmed exactly when the running image is in the Valid state.
-// uses-cert: stamp GOLD 627A-D614-29D8-4029
+// uses-cert: stamp GOLD 47D1-FA4E-3F7E-6495
 bool BoardHealthSource::isConfirmed() const
 {
     return records_.image.runningState() == boot::BootImageState::Valid;
