@@ -25,7 +25,9 @@ add_library(boot_core
   ../components/boot_core/src/ota_session.cpp
   ../components/boot_core/src/self_test_report.cpp
   ../components/boot_core/src/boot_confirm_policy.cpp
-  ../components/boot_core/src/heartbeat_monitor.cpp)
+  ../components/boot_core/src/heartbeat_monitor.cpp
+  ../components/boot_core/src/boot_loop_guard.cpp
+  ../components/boot_core/src/recovery_button_timeline.cpp)
 target_include_directories(boot_core PUBLIC ../components/boot_core/include)
 
 add_executable(safe_image_scanner_tests boot_core/safe_image_scanner_tests.cpp)
@@ -59,6 +61,17 @@ add_test(NAME boot_confirm_policy_tests COMMAND boot_confirm_policy_tests)
 add_executable(heartbeat_monitor_tests boot_core/heartbeat_monitor_tests.cpp)
 target_link_libraries(heartbeat_monitor_tests PRIVATE boot_core GTest::gtest_main)
 add_test(NAME heartbeat_monitor_tests COMMAND heartbeat_monitor_tests)
+
+add_executable(boot_loop_guard_tests boot_core/boot_loop_guard_tests.cpp)
+target_link_libraries(boot_loop_guard_tests PRIVATE boot_core GTest::gtest_main)
+add_test(NAME boot_loop_guard_tests COMMAND boot_loop_guard_tests)
+
+add_executable(recovery_button_timeline_tests
+  boot_core/recovery_button_timeline_tests.cpp)
+target_link_libraries(recovery_button_timeline_tests PRIVATE boot_core
+  GTest::gtest_main)
+add_test(NAME recovery_button_timeline_tests
+  COMMAND recovery_button_timeline_tests)
 
 add_test(NAME partitions_match_firmware
   COMMAND ${CMAKE_COMMAND} -E compare_files
