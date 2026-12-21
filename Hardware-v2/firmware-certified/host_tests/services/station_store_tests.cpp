@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A4C4-51E9-5498-621D
+// uses-cert: stamp-file GOLD 6645-D8E1-EDD3-77C2
 /// @file
 /// Tests of the station list kept in the key-value store.
 #include <gtest/gtest.h>
@@ -6,6 +6,7 @@
 #include <cstddef>
 #include <cstdint>
 #include <optional>
+#include <type_traits>
 #include <vector>
 
 #include "fake_key_value_store.hpp"
@@ -317,4 +318,54 @@ TEST(StationStoreConditionTest, AFailedReadLeavesTheListNotLoaded)
     ASSERT_TRUE(store.load().has_value());
     EXPECT_EQ(store.condition(), StationListCondition::Loaded);
     EXPECT_TRUE(store.loaded());
+}
+
+/// Only the exact confirmation text gives a confirmation.
+// uses-cert: stamp GOLD AB71-5F01-6EF9-BD51
+TEST(ResetConfirmationTest, IsBuiltOnlyFromTheExactText)
+{
+    static_assert(!std::is_default_constructible_v<svc::ResetConfirmation>);
+    EXPECT_TRUE(svc::ResetConfirmation::create(kConfirmation).has_value());
+    for (const char* text : {"", kShortConfirmation, kLongConfirmation}) {
+        EXPECT_EQ(svc::ResetConfirmation::create(text).error(),
+                  StationListError::NotConfirmed);
+    }
+}
+
+namespace {
+
+/// A flash whose station list cannot be understood.
+// uses-cert: stamp GOLD 0ADA-9BB3-7A4D-97A2
+FakeKeyValueStore damagedFlash()
+{
+    auto damaged = savedBlob();
+    damaged.back() ^= 1;
+    FakeKeyValueStore flash;
+    flash.state().values[svc::kStationsKey] = damaged;
+    return flash;
+}
+
+/// The confirmation the listener gives.
+// uses-cert: stamp GOLD EC7F-E98E-E351-9286
+svc::ResetConfirmation confirmed()
+{
+    return *svc::ResetConfirmation::create(kConfirmation);
+}
+
+}  // namespace
+
+/// The reset writes a valid empty list, and the store works again.
+// uses-cert: stamp GOLD F7FC-D42B-C756-04A3
+TEST(StationStoreResetTest, ReplacesAnUnreadableListWithAnEmptyOne)
+{
+    FakeKeyValueStore flash = damagedFlash();
+    StationStore store(flash);
+    ASSERT_FALSE(store.load().has_value());
+    ASSERT_TRUE(store.resetUnreadable(confirmed()).has_value());
+    EXPECT_EQ(store.condition(), StationListCondition::Loaded);
+    EXPECT_TRUE(store.list().empty());
+    EXPECT_EQ(flash.state().writes, 1);
+    EXPECT_EQ(flash.state().values[svc::kStationsKey],
+              svc::StationBlobCodec::encode(svc::StationList{}));
+    EXPECT_TRUE(store.add(numbered(1)).has_value());
 }

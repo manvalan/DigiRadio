@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E321-43A5-2F86-DE84
+// uses-cert: stamp-file GOLD A710-98B9-6F9D-FAE5
 /// @file
 /// Limits of the saved stations and of the preset keys.
 #pragma once
@@ -54,6 +54,9 @@ inline constexpr std::size_t kStationNameLengthOffset = 17;
 inline constexpr std::size_t kStationNameOffset = 18;
 inline constexpr std::size_t kStationRecordBytes =
     kStationNameOffset + kMaxStationNameBytes;
+
+/// Text the caller sends to confirm the reset of an unreadable list.
+inline constexpr char kStationsResetConfirmation[] = "erase-stations";
 
 /// Key of the stored station list.
 inline constexpr char kStationsKey[] = "stations";
