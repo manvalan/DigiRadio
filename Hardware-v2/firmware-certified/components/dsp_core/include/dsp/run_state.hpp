@@ -1,7 +1,11 @@
-// uses-cert: stamp-file GOLD 55BB-B7B3-C871-1E55
+// uses-cert: stamp-file GOLD B9D3-C4F7-DC11-C0AD
 /// @file
 /// Query that tells whether the DSP core is running.
 #pragma once
+
+#include <expected>
+
+#include "dsp/dsp_error.hpp"
 
 namespace dsp {
 
@@ -15,5 +19,16 @@ public:
     /// True only when the chip itself says that the core runs.
     [[nodiscard]] virtual bool running() const = 0;
 };
+
+/// The guard of every command: CoreNotRunning unless the core runs.
+// uses-cert: stamp GOLD 4574-E13C-C89B-4CB9
+[[nodiscard]] inline std::expected<void, DspError> requireRunning(
+    const IDspRunState& runState)
+{
+    if (!runState.running()) {
+        return std::unexpected(DspError::CoreNotRunning);
+    }
+    return {};
+}
 
 }  // namespace dsp

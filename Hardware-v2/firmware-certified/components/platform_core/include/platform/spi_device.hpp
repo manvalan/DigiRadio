@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E8FB-20EF-0538-E489
+// uses-cert: stamp-file GOLD C901-9033-7878-1FA4
 /// @file
 /// Interface of one SPI device on the shared bus.
 #pragma once
@@ -13,14 +13,17 @@ namespace platform {
 
 /// One SPI device. The chip select line is handled inside the concrete
 /// device, so the caller only moves bytes.
-// uses-cert: stamp GOLD A4F4-BD63-6AC3-A1A2
+// uses-cert: stamp GOLD 37E1-FEB8-CE36-E404
 class ISpiDevice {
 public:
     /// Lets the concrete device release its resources.
     virtual ~ISpiDevice() = default;
 
-    /// Clocks out the bytes of out and receives up to in.size() bytes into
-    /// in. Returns the number of bytes received.
+    /// One FULL DUPLEX frame: the reply is clocked in while out is sent, so
+    /// in[i] arrives with out[i]. A driver therefore pads its command with
+    /// dummy bytes for the reply it expects, and skips the bytes received
+    /// while the command was going out. Returns the number of bytes
+    /// received into in.
     [[nodiscard]] virtual PlatformResult<std::size_t> transfer(
         std::span<const std::uint8_t> out,
         std::span<std::uint8_t> in) = 0;
