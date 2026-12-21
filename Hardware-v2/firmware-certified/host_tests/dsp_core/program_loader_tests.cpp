@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C4D2-9FFD-023E-37E8
+// uses-cert: stamp-file GOLD 4DAC-2389-C414-205D
 /// @file
 /// Host tests of the DSP program download: synthetic images and the real one.
 
@@ -11,7 +11,9 @@
 #include <span>
 #include <vector>
 
+#include "dsp/audio_constants.hpp"
 #include "dsp/program_loader.hpp"
+#include "dsp/safeload.hpp"
 #include "dsp_test_constants.hpp"
 #include "fakes.hpp"
 
@@ -147,6 +149,11 @@ protected:
 /// The board value of SERIAL_BYTE_5_0.
 constexpr dsp::RegisterOverride kBoardOverride{
     dsp::test::kSerialByte50Address, dsp::test::kBoardSerialByte};
+
+/// The second and the fourth cell of a write at DM1.
+constexpr dsp::CellOverride kInnerCells{
+    {dsp::test::kDm1Address + 1, dsp::test::kDm1Address + 1 + 2},
+    dsp::ParamWord{dsp::test::kSilenceWord}};
 
 /// The bytes of all writes, one after the other.
 // uses-cert: stamp GOLD 324B-E39A-CB06-AD17
@@ -362,4 +369,37 @@ TEST_F(ProgramLoaderTest, CommittedProgramTakesTheBoardValue)
                                 dsp::test::kExportSerialByte));
     EXPECT_TRUE(sentToRegister(bus_, dsp::test::kSerialByte50Address,
                                dsp::test::kBoardSerialByte));
+}
+
+/// Both cells of a pair take the new word; the cells around them keep theirs.
+// uses-cert: stamp GOLD EDF3-9230-7CD0-95B3
+TEST_F(ProgramLoaderTest, CellOverrideReplacesOnlyItsCells)
+{
+    const Buffer data = pattern(dsp::test::kFourCellBytes);
+    const Buffer bytes = imageOf({writeOf(dsp::test::kDm1Address, data)});
+    const auto image = dsp::ProgramImage::parse(bytes);
+    ASSERT_TRUE(image);
+    dsp::ProgramLoader loader{bus_, delay_};
+    ASSERT_TRUE(loader.load(*image, {std::nullopt, kInnerCells}));
+    Buffer expected = data;
+    std::ranges::copy(dsp::cellBytes(dsp::test::kSilenceWord),
+                      expected.begin() + dsp::kCellBytes);
+    std::ranges::copy(dsp::cellBytes(dsp::test::kSilenceWord),
+                      expected.end() - dsp::kCellBytes);
+    expectWrite(0, dsp::test::kDm1Address, expected);
+}
+
+/// An image that does not write both cells cannot take the override.
+// uses-cert: stamp GOLD 0D81-F870-5934-9B14
+TEST_F(ProgramLoaderTest, RefusesAnImageThatMissesACell)
+{
+    const Buffer bytes = imageOf({writeOf(
+        dsp::test::kDm1Address, pattern(dsp::test::kFourCellBytes))});
+    const auto image = dsp::ProgramImage::parse(bytes);
+    ASSERT_TRUE(image);
+    EXPECT_TRUE(dsp::checkImageSetsCells(*image, kInnerCells.cells));
+    const auto missing =
+        dsp::checkImageSetsCells(*image, dsp::kStartSilent.cells);
+    ASSERT_FALSE(missing);
+    EXPECT_EQ(missing.error(), dsp::DspError::BadImage);
 }

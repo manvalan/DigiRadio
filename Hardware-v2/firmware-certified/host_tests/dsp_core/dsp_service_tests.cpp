@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B99A-C219-C9BB-59BD
+// uses-cert: stamp-file GOLD 19CD-ED82-4D86-6DBC
 /// @file
 /// Host tests of the DSP service: one cooperative step at a time, with the
 /// real boot, loader and committed program on fake ports.
@@ -11,6 +11,10 @@
 #include <span>
 #include <string>
 #include <vector>
+
+#include "dsp/audio_constants.hpp"
+#include "dsp/safeload.hpp"
+#include "dsp/volume_readback.hpp"
 
 #include "dsp/dsp_service.hpp"
 #include "dsp/dsp_service_constants.hpp"
@@ -47,6 +51,36 @@ bool wrote(const dsp::fakes::FakeAdauBus& bus, std::uint16_t value)
                          std::span{write.data}.subspan(*at, wanted.size()),
                          wanted);
     });
+}
+
+/// Writes of the bus before the one that starts the core.
+// uses-cert: stamp GOLD BD99-696E-AD6D-340D
+std::span<const dsp::fakes::BusWrite> beforeCoreStart(
+    const dsp::fakes::FakeAdauBus& bus)
+{
+    const Buffer run = registerBytes(1);
+    const auto start = std::ranges::find_if(bus.writes(), [&run](auto& write) {
+        return write.address == dsp::test::kStartCoreAddress
+            && write.data == run;
+    });
+    return {bus.writes().begin(), start};
+}
+
+/// Every word these writes put into a parameter cell, in order.
+// uses-cert: stamp GOLD 50D7-4D57-8576-0711
+std::vector<Buffer> sentToCell(
+    std::span<const dsp::fakes::BusWrite> writes, std::uint16_t cell)
+{
+    std::vector<Buffer> words;
+    for (const auto& write : writes) {
+        const std::size_t cells = write.data.size() / dsp::kCellBytes;
+        if (write.address <= cell && cell < write.address + cells) {
+            const auto at = write.data.begin()
+                + (cell - write.address) * dsp::kCellBytes;
+            words.emplace_back(at, at + dsp::kCellBytes);
+        }
+    }
+    return words;
 }
 
 /// Checks a failed attempt and its cause.
@@ -439,4 +473,28 @@ TEST(DspServiceSupplyLoss, StartsAgainWhenTheSupplyReturns)
     bench.board.power.switchOn();
     bench.step();
     EXPECT_EQ(bench.service.state(), State::Running);
+}
+
+/// The program starts muted: the one word each master volume cell gets
+/// before the core starts is silence, and the chip reads back as silent.
+// uses-cert: stamp GOLD 7876-618E-F9ED-E25F
+TEST(DspService, StartsTheCoreWithTheVolumeSilent)
+{
+    Bench bench;
+    bench.step();
+    ASSERT_EQ(bench.service.state(), State::Running);
+    const auto sent = beforeCoreStart(bench.board.bus);
+    ASSERT_LT(sent.size(), bench.board.bus.writes().size());
+    const auto silent = dsp::cellBytes(dsp::test::kSilenceWord);
+    const std::vector<Buffer> once{{silent.begin(), silent.end()}};
+    for (const std::uint16_t cell :
+         {dsp::test::kMasterVolLeftCell, dsp::test::kMasterVolRightCell}) {
+        const auto words = sentToCell(sent, cell);
+        ASSERT_EQ(words, once) << cell;
+        bench.board.bus.preload(cell, words.front());
+    }
+    const auto held = dsp::readMasterVolume(bench.board.bus);
+    ASSERT_TRUE(held);
+    EXPECT_EQ(held->leftDb, dsp::kSilenceVolumeDb);
+    EXPECT_EQ(held->rightDb, dsp::kSilenceVolumeDb);
 }

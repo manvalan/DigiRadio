@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4D9D-5DAE-F1C9-6395
+// uses-cert: stamp-file GOLD C358-5E69-9772-FD2D
 /// @file
 /// Download of the DSP program image.
 
@@ -53,13 +53,16 @@ void applyOverride(Block& block, std::uint16_t address,
 
 /// The first block of the bytes left to write at the address, as this board
 /// sends it.
-// uses-cert: stamp GOLD B2C6-168B-BDDC-94E2
+// uses-cert: stamp GOLD 1A4E-9F3E-8888-2A10
 Block boardBlock(std::span<const std::uint8_t> rest, std::uint16_t address,
     const ImagePatch& patch)
 {
     const auto part = rest.first(std::min(kBlockMaxBytes, rest.size()));
     Block block{part.begin(), part.end()};
     applyOverride(block, address, patch.registerValue);
+    if (patch.cells) {
+        applyCellOverride(block, address, *patch.cells);
+    }
     return block;
 }
 

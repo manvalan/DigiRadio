@@ -589,6 +589,7 @@ add_library(dsp_core
   ../components/dsp_core/src/audio_mailbox.cpp
   ../components/dsp_core/src/audio_settings.cpp
   ../components/dsp_core/src/audio_snapshot.cpp
+  ../components/dsp_core/src/cell_override.cpp
   ../components/dsp_core/src/cell_read.cpp
   ../components/dsp_core/src/core_probe.cpp
   ../components/dsp_core/src/core_watch.cpp

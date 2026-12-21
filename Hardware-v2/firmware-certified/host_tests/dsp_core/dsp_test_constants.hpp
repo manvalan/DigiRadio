@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 15BA-D73D-C457-F53B
+// uses-cert: stamp-file GOLD C364-B103-EA91-B280
 /// @file
 /// Expected values of the ADAU1452 host tests, kept here so that the test
 /// sources hold no number.
@@ -496,5 +496,8 @@ constexpr std::size_t kSigmaOversize = 4081;
 constexpr std::size_t kSigmaFlood = 20000;
 /// Settle wait after a slow register, as logged by the fake delay.
 constexpr std::string_view kSigmaSlowWait = "delay.wait 100";
+
+/// Bytes of a write of four parameter cells.
+constexpr std::size_t kFourCellBytes = 16;
 
 }  // namespace dsp::test

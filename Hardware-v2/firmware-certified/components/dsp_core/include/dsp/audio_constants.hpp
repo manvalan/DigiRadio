@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CBBA-0DE7-CD62-E417
+// uses-cert: stamp-file GOLD 13E4-3468-B328-D674
 /// @file
 /// Levels, waits and cell pairs of the audio controls. Values only: no
 /// function lives here.
@@ -7,6 +7,7 @@
 #include <cstdint>
 
 #include "dsp/cell_map_v5_constants.hpp"
+#include "dsp/cell_override.hpp"
 #include "dsp/dsp_constants.hpp"
 #include "dsp/safeload_writer.hpp"
 
@@ -16,7 +17,8 @@ namespace dsp {
 /// word of a level gives that level again.
 constexpr double kReadStepsPerDb = 100.0;
 
-/// Volume of the program right after its download (export default).
+/// Volume the export gives the program. The download replaces it with silence
+/// (kStartSilent); VolumeRamp::volumeDb() reports it before the first ramp.
 constexpr double kStartVolumeDb = -6.0;
 
 /// Lowest audible volume; anything below it is silence.
@@ -52,5 +54,9 @@ constexpr StereoCells kMasterVolCells{kCellMasterVolLeft, kCellMasterVolRight};
 /// Source mute cells.
 constexpr StereoCells kSourceMuteCells{
     kCellSourceMuteLeft, kCellSourceMuteRight};
+
+/// The program starts with the master volume silent: whoever owns the
+/// volume raises it, and nothing plays at the level of the export before.
+constexpr CellOverride kStartSilent{kMasterVolCells, ParamWord{kMuteClosed}};
 
 }  // namespace dsp
