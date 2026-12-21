@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 56E4-EA58-B810-7DEA
+// uses-cert: stamp-file GOLD A488-F910-57F9-F6A7
 /// @file
 /// Command router: the filter first, then the endpoint of the command.
 
@@ -6,22 +6,12 @@
 
 #include <string>
 
+#include "ble_maint/error_response.hpp"
 #include "ble_maint/router_constants.hpp"
-#include "boot/json_constants.hpp"
-#include "boot/json_writer.hpp"
 
 namespace ble_maint {
 
 namespace {
-
-/// An answer with a status and an error code.
-// uses-cert: stamp GOLD 846F-E801-A47A-3969
-boot::HttpResponse refusal(boot::HttpStatus status, const char* code)
-{
-    boot::JsonObjectBuilder json;
-    json.addText(boot::kJsonErrorField, code);
-    return boot::HttpResponse{status, json.str()};
-}
 
 /// The request that an endpoint gets: a method, no path, the body.
 // uses-cert: stamp GOLD F3EF-4ACA-2D40-3180
@@ -38,17 +28,17 @@ BleCommandRouter::BleCommandRouter(const BleEndpoints& endpoints) noexcept
 {
 }
 
-// uses-cert: stamp GOLD D6CC-C375-6EE8-EA47
+// uses-cert: stamp GOLD 62CB-28CE-C3D7-CDC6
 boot::HttpResponse BleCommandRouter::run(commands::CommandId id,
                                          std::string_view body)
 {
     if (filter_.check(id) != commands::Verdict::Allowed) {
-        return refusal(boot::HttpStatus::Forbidden, kErrorCommandDenied);
+        return errorResponse(boot::HttpStatus::Forbidden, kErrorCommandDenied);
     }
     return dispatch(id, body);
 }
 
-// uses-cert: stamp GOLD 03AD-AB2A-0A99-E3CE
+// uses-cert: stamp GOLD 2976-814D-5885-E3DD
 boot::HttpResponse BleCommandRouter::dispatch(commands::CommandId id,
                                               std::string_view body)
 {
@@ -63,7 +53,7 @@ boot::HttpResponse BleCommandRouter::dispatch(commands::CommandId id,
         return endpoints_.safeRestart.handle(
             requestOf(boot::HttpMethod::Post, body));
     default:
-        return refusal(boot::HttpStatus::NotFound, kErrorNotAvailable);
+        return errorResponse(boot::HttpStatus::NotFound, kErrorNotAvailable);
     }
 }
 

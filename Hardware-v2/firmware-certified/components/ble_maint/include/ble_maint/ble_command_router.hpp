@@ -26,7 +26,7 @@ struct BleEndpoints {
 
 /// Runs a command on its endpoint when the BLE filter admits it. A command
 /// that the filter denies reaches no endpoint.
-// uses-cert: stamp GOLD 860D-E2EC-D03A-464A
+// uses-cert: stamp GOLD F401-EEF8-4569-A42B
 class BleCommandRouter {
 public:
     /// Routes to the given endpoints.
