@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 61DE-7836-B75C-3CB0
+// uses-cert: stamp-file GOLD 910B-3214-D7E2-C837
 /// @file
 /// The band switch.
 
@@ -17,7 +17,7 @@ RadioBand healthBand(Band band) noexcept
 
 }  // namespace
 
-// uses-cert: stamp GOLD 5CB3-CFF6-7294-28AA
+// uses-cert: stamp GOLD 4229-690E-10D9-0E55
 BandSwitch::BandSwitch(BootLoader& loader,
                        RadioTuners& tuners,
                        StoreState store) noexcept
@@ -25,7 +25,7 @@ BandSwitch::BandSwitch(BootLoader& loader,
 {
 }
 
-// uses-cert: stamp GOLD AD6C-63A8-699B-1764
+// uses-cert: stamp GOLD 3EAC-53CA-5E36-83B8
 RadioStatus BandSwitch::ensure(Band band)
 {
     if (loader_.state().isBooted(band)) {
@@ -34,19 +34,27 @@ RadioStatus BandSwitch::ensure(Band band)
     asked_ = healthBand(band);
     return checkStore().and_then([&] {
         tuners_.forget();
+        planSent_ = false;
         return loader_.boot(band);
     });
 }
 
-// uses-cert: stamp GOLD 107A-CD2F-66C3-13AA
+// uses-cert: stamp GOLD FBB1-2FA5-ED8E-10CB
+RadioStatus BandSwitch::ensureDabPlan()
+{
+    return ensure(Band::Dab).and_then([&] { return sendPlan(); });
+}
+
+// uses-cert: stamp GOLD 5B66-CEA0-193F-C670
 RadioStatus BandSwitch::shutdown()
 {
     asked_ = RadioBand::None;
+    planSent_ = false;
     tuners_.forget();
     return loader_.shutdown();
 }
 
-// uses-cert: stamp GOLD 29DE-FED7-0078-F0F8
+// uses-cert: stamp GOLD 8C91-CD12-4EE8-E85C
 RadioBoot BandSwitch::chip() const noexcept
 {
     const BootState state = loader_.state();
@@ -62,7 +70,18 @@ RadioBoot BandSwitch::chip() const noexcept
     return chip;
 }
 
-// uses-cert: stamp GOLD 9D9E-C846-DA0D-F17D
+// uses-cert: stamp GOLD 1479-7061-ABD2-21D5
+RadioStatus BandSwitch::sendPlan()
+{
+    if (planSent_) {
+        return {};
+    }
+    const RadioStatus sent = tuners_.dab().setFrequencyList();
+    planSent_ = sent.has_value();
+    return sent;
+}
+
+// uses-cert: stamp GOLD F20D-B8A1-A13E-DD1A
 RadioStatus BandSwitch::checkStore() const noexcept
 {
     if (store_ == StoreState::Absent) {

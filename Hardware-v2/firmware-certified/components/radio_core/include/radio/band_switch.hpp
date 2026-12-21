@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD EE89-AB84-9218-3DC0
+// uses-cert: stamp-file GOLD FE8D-71D3-48EE-D02F
 /// @file
 /// Keeps the chip on the band that a command needs.
 #pragma once
@@ -13,7 +13,7 @@
 namespace radio {
 
 /// Boots and shuts down the chip, and remembers what it was asked.
-// uses-cert: stamp GOLD F77C-B683-7F93-28C7
+// uses-cert: stamp GOLD 34C5-5353-9925-7A2C
 class BandSwitch {
 public:
     /// The references must outlive the switch; store is what the image
@@ -26,6 +26,10 @@ public:
     /// ImageCorrupt, without touching the chip, when the store is bad.
     [[nodiscard]] RadioStatus ensure(Band band);
 
+    /// Like ensure(Band::Dab), then gives the chip the frequency list if
+    /// this boot has not had it yet.
+    [[nodiscard]] RadioStatus ensureDabPlan();
+
     /// Holds the chip in reset and forgets the tuners.
     [[nodiscard]] RadioStatus shutdown();
 
@@ -33,6 +37,9 @@ public:
     [[nodiscard]] RadioBoot chip() const noexcept;
 
 private:
+    /// Sends the frequency list unless this boot has it.
+    [[nodiscard]] RadioStatus sendPlan();
+
     /// Ok when the images of the store can be loaded.
     [[nodiscard]] RadioStatus checkStore() const noexcept;
 
@@ -40,6 +47,7 @@ private:
     RadioTuners& tuners_;
     StoreState store_;
     RadioBand asked_ = RadioBand::None;
+    bool planSent_ = false;
 };
 
 }  // namespace radio

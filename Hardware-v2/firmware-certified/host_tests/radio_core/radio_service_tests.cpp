@@ -1,9 +1,10 @@
-// uses-cert: stamp-file GOLD 6B2B-9AEA-8389-04D1
+// uses-cert: stamp-file GOLD 8F68-1F14-9E34-C17B
 /// @file
 /// Host tests of the radio service: boot, analog side and store.
 
 #include <gtest/gtest.h>
 
+#include <algorithm>
 #include <initializer_list>
 #include <vector>
 
@@ -31,6 +32,14 @@ radio::RadioCommand tuneFm()
 {
     return radio::command::TuneFm{
         *radio::FmFrequency::fromKHz(radio_test::kMidKhz)};
+}
+
+/// The DAB command of the tests.
+// uses-cert: stamp GOLD D037-FB4E-F89C-9035
+radio::RadioCommand tuneDab()
+{
+    return radio::command::TuneDab{
+        *radio::DabChannel::fromIndex(radio_test::kLastIndex)};
 }
 
 /// The boot of the chip, as opcodes.
@@ -158,4 +167,48 @@ TEST(RadioService, TuneFmFromColdBootsThenTunes)
     ASSERT_TRUE(status.health.fm.has_value());
     EXPECT_EQ(status.health.fm->frequencyKhz, radio_test::kMidKhz);
     EXPECT_FALSE(status.health.dab.has_value());
+}
+
+/// Changing band reboots, and the frequency list goes once per boot.
+// uses-cert: stamp GOLD 5585-D836-2571-1CCF
+TEST(RadioService, SwitchingToDabRebootsAndSendsThePlanOnce)
+{
+    ServiceRig rig;
+    ASSERT_TRUE(rig.service.handle(tuneFm()).outcome.has_value());
+    rig.bench.journal.clear();
+    ASSERT_TRUE(rig.service.handle(tuneDab()).outcome.has_value());
+    ASSERT_TRUE(rig.service.handle(tuneDab()).outcome.has_value());
+    const std::initializer_list<std::uint32_t> tune = {
+        radio_test::kSeenDigrad, radio_test::kSeenDabTune,
+        radio_test::kSeenDigrad};
+    const auto first = then(then(kBootOpcodes, {radio_test::kSeenFreqList}),
+                            tune);
+    EXPECT_EQ(rig.opcodes(), then(first, tune));
+}
+
+/// The health follows the band: the FM measure goes, the DAB one comes.
+// uses-cert: stamp GOLD 1764-9BDA-E030-60C2
+TEST(RadioService, DabHealthReplacesTheFmMeasure)
+{
+    ServiceRig rig;
+    ASSERT_TRUE(rig.service.handle(tuneFm()).outcome.has_value());
+    const auto status = rig.service.handle(tuneDab());
+    EXPECT_EQ(status.health.chip.band, radio::RadioBand::Dab);
+    EXPECT_FALSE(status.health.fm.has_value());
+    ASSERT_TRUE(status.health.dab.has_value());
+    EXPECT_EQ(status.health.dab->levels.rssi, radio_test::kRssi);
+}
+
+/// After a shutdown the next DAB tune sends the list again.
+// uses-cert: stamp GOLD AD63-B1A6-095A-3BF1
+TEST(RadioService, ANewBootSendsThePlanAgain)
+{
+    ServiceRig rig;
+    ASSERT_TRUE(rig.service.handle(tuneDab()).outcome.has_value());
+    ASSERT_TRUE(rig.service.handle(radio::command::Shutdown{})
+                    .outcome.has_value());
+    rig.bench.journal.clear();
+    ASSERT_TRUE(rig.service.handle(tuneDab()).outcome.has_value());
+    EXPECT_EQ(std::ranges::count(rig.opcodes(), radio_test::kSeenFreqList),
+              1);
 }
