@@ -22,13 +22,13 @@
   "level": "gold",
   "summary": {
     "module": {
-      "gold": 394
+      "gold": 400
     },
     "class": {
-      "gold": 432
+      "gold": 435
     },
     "function": {
-      "gold": 1592
+      "gold": 1619
     }
   },
   "failures": {},
@@ -30412,11 +30412,11 @@
       "language": "cpp",
       "lines": [
         2,
-        54
+        83
       ],
-      "sha256": "a3f718e8644c7c7c53092be63c85a5943223725fea0451d29470c070e0a6ed52",
+      "sha256": "75a3af64697df82afe4ac4c7de771842264d8dacd5c636456d32ab6db1e3d447",
       "metrics": {
-        "length_lines": 53,
+        "length_lines": 82,
         "max_line_width": 76,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -30427,7 +30427,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "3C8E-2A20-D010-1576",
+      "stamp": "85DB-D383-3712-6E1F",
       "children": []
     },
     {
@@ -30484,12 +30484,116 @@
     },
     {
       "kind": "module",
+      "name": "components/bt1058/include/bt1058/bt_event.hpp",
+      "path": "components/bt1058/include/bt1058/bt_event.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        49
+      ],
+      "sha256": "ceab1c3f023a4578d01f363b479751fb82e581551ede8d6534ba19af304fd899",
+      "metrics": {
+        "length_lines": 47,
+        "max_line_width": 74,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "3233-95F9-CC85-C58D",
+      "children": [
+        {
+          "kind": "class",
+          "name": "bt1058::BtEvent",
+          "path": "components/bt1058/include/bt1058/bt_event.hpp",
+          "language": "cpp",
+          "lines": [
+            35,
+            44
+          ],
+          "sha256": "aac44239f575463eebd1a796a1e42be7879d5f851cc5913bed95f8da7835fd51",
+          "metrics": {
+            "field_count": 4,
+            "method_count": 0,
+            "length_lines": 10,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "FF96-ADA9-B2A1-680A",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/bt1058/include/bt1058/bt_line_assembler.hpp",
+      "path": "components/bt1058/include/bt1058/bt_line_assembler.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        49
+      ],
+      "sha256": "78ee094a7ab4d2094a296dc3fbe3eaac93134f74192dd550c569da1f8328673e",
+      "metrics": {
+        "length_lines": 47,
+        "max_line_width": 78,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "1507-C4B0-77CE-6ED1",
+      "children": [
+        {
+          "kind": "class",
+          "name": "bt1058::BtLineAssembler",
+          "path": "components/bt1058/include/bt1058/bt_line_assembler.hpp",
+          "language": "cpp",
+          "lines": [
+            20,
+            47
+          ],
+          "sha256": "4c0304dd390ab08f3f35839dee8d33accd2e18c8217020d58ecb263cf1b52ce5",
+          "metrics": {
+            "field_count": 5,
+            "method_count": 7,
+            "length_lines": 28,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 16
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "CE04-8787-6C4E-C918",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "components/bt1058/src/bt_at_line.cpp",
       "path": "components/bt1058/src/bt_at_line.cpp",
       "language": "cpp",
       "lines": [
-        1,
-        43
+        2,
+        46
       ],
       "sha256": "75445bf82d33c0dceab6b656e6d7440770075303215e00ca4a9c9e841339e574",
       "metrics": {
@@ -30512,8 +30616,8 @@
           "path": "components/bt1058/src/bt_at_line.cpp",
           "language": "cpp",
           "lines": [
-            30,
-            33
+            32,
+            35
           ],
           "sha256": "2c7cb671569791ae789d2376f97dcbf9d476220c2988086f3818d574ff4082c8",
           "metrics": {
@@ -30547,8 +30651,8 @@
           "path": "components/bt1058/src/bt_at_line.cpp",
           "language": "cpp",
           "lines": [
-            35,
-            41
+            38,
+            44
           ],
           "sha256": "8d099c7f82624e34a66146043630a53730f1deddfcfc12efa5f330f2bcbb6a5e",
           "metrics": {
@@ -30584,8 +30688,8 @@
       "path": "components/bt1058/src/bt_device_name.cpp",
       "language": "cpp",
       "lines": [
-        1,
-        44
+        2,
+        49
       ],
       "sha256": "45ec9f6e18062d7de756b7389df57938c1e088bb4a42414ee78fab277a363ccb",
       "metrics": {
@@ -30608,8 +30712,8 @@
           "path": "components/bt1058/src/bt_device_name.cpp",
           "language": "cpp",
           "lines": [
-            17,
-            21
+            19,
+            23
           ],
           "sha256": "4db0d6c1e5181f48a49dafd3e3f9849ab5a07ac5429aa51f2343987d97bc55af",
           "metrics": {
@@ -30643,8 +30747,8 @@
           "path": "components/bt1058/src/bt_device_name.cpp",
           "language": "cpp",
           "lines": [
-            25,
-            42
+            28,
+            47
           ],
           "sha256": "6dea4b4ec94e6784c8056b012d5bfc3b002008b5ba707ccb4351a629f5cc5869",
           "metrics": {
@@ -30662,8 +30766,8 @@
               "path": "components/bt1058/src/bt_device_name.cpp",
               "language": "cpp",
               "lines": [
-                25,
-                38
+                28,
+                41
               ],
               "sha256": "5041f1b410bfef2f648aeed0a6606aaabdd8a00f8e4f9f819bbb6788905acb9b",
               "metrics": {
@@ -30697,8 +30801,8 @@
               "path": "components/bt1058/src/bt_device_name.cpp",
               "language": "cpp",
               "lines": [
-                40,
-                40
+                44,
+                44
               ],
               "sha256": "34554128ada33b2cea2a7a7f7b9e60749f8a6b2c27ec97b887d0380938cbc599",
               "metrics": {
@@ -30732,8 +30836,8 @@
               "path": "components/bt1058/src/bt_device_name.cpp",
               "language": "cpp",
               "lines": [
-                42,
-                42
+                47,
+                47
               ],
               "sha256": "38a2f8445026196c3dc5ba2c8aaaf0bc74e5669641a18098164b940fca4f8288",
               "metrics": {
@@ -30759,6 +30863,546 @@
               "level": "gold",
               "certified": true,
               "stamp": "F570-7726-D63C-1994",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/bt1058/src/bt_event.cpp",
+      "path": "components/bt1058/src/bt_event.cpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        93
+      ],
+      "sha256": "fcd31fe61b1784a3276facfdc563cd0fc19a128b404fa7f4d2329cc7d0e41fc4",
+      "metrics": {
+        "length_lines": 87,
+        "max_line_width": 79,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "EC06-ABE6-49DD-DA54",
+      "children": [
+        {
+          "kind": "function",
+          "name": "bt1058::trimmed",
+          "path": "components/bt1058/src/bt_event.cpp",
+          "language": "cpp",
+          "lines": [
+            22,
+            29
+          ],
+          "sha256": "3cf1bb8d2962f95303ec50519564d477a03890fe1058e5e45d5a5983de715599",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 1,
+            "length_lines": 8,
+            "max_line_width": 77,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 2,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "E601-89C8-CE52-98D3",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "bt1058::numberOf",
+          "path": "components/bt1058/src/bt_event.cpp",
+          "language": "cpp",
+          "lines": [
+            32,
+            41
+          ],
+          "sha256": "e411e7c5b0da4d67fdb71cb5e74eb7263c57cb161e44975691e987c1b5b9cb82",
+          "metrics": {
+            "cyclomatic_complexity": 4,
+            "parameter_count": 1,
+            "length_lines": 10,
+            "max_line_width": 72,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 2,
+            "boolean_parameters": 0,
+            "activated_objects": 5,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "7C19-FE34-B910-8585",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "bt1058::numbered",
+          "path": "components/bt1058/src/bt_event.cpp",
+          "language": "cpp",
+          "lines": [
+            44,
+            52
+          ],
+          "sha256": "b3a1357b7a1866b8e325b906129e2119b84181371c65db370750e65736056536",
+          "metrics": {
+            "cyclomatic_complexity": 4,
+            "parameter_count": 3,
+            "length_lines": 9,
+            "max_line_width": 79,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 2,
+            "boolean_parameters": 0,
+            "activated_objects": 4,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "525B-DB30-BAC3-EFEA",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "bt1058::classify",
+          "path": "components/bt1058/src/bt_event.cpp",
+          "language": "cpp",
+          "lines": [
+            55,
+            71
+          ],
+          "sha256": "611f4d8fbd10849d4704ea42b008d4a874a5db6bcaea217d3b1027993076da04",
+          "metrics": {
+            "cyclomatic_complexity": 5,
+            "parameter_count": 2,
+            "length_lines": 17,
+            "max_line_width": 79,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 5,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [
+            {
+              "rule_id": "CC-006",
+              "severity": "info",
+              "title": "At most 4 returns per function",
+              "metric": "return_count",
+              "value": 5,
+              "threshold": 4,
+              "operator": "<=",
+              "line": 55,
+              "suppressed": false
+            }
+          ],
+          "score": 98,
+          "level": "gold",
+          "certified": true,
+          "stamp": "6910-5A20-F56F-773A",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "bt1058::parseBtLine",
+          "path": "components/bt1058/src/bt_event.cpp",
+          "language": "cpp",
+          "lines": [
+            76,
+            91
+          ],
+          "sha256": "1e983af6b5a3e3f0f902a4b594965fa3e9621a99e96ce029d76ab01fe27cfda6",
+          "metrics": {
+            "cyclomatic_complexity": 7,
+            "parameter_count": 1,
+            "length_lines": 16,
+            "max_line_width": 73,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 4,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "25FC-0FD1-B433-536E",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/bt1058/src/bt_line_assembler.cpp",
+      "path": "components/bt1058/src/bt_line_assembler.cpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        87
+      ],
+      "sha256": "c145ee703c353c3385abdd36aca07d516dbb658cd10495a6c9993caf06580b92",
+      "metrics": {
+        "length_lines": 78,
+        "max_line_width": 79,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "FD1A-BF5B-9833-B4F9",
+      "children": [
+        {
+          "kind": "function",
+          "name": "bt1058::isLineEnd",
+          "path": "components/bt1058/src/bt_line_assembler.cpp",
+          "language": "cpp",
+          "lines": [
+            21,
+            24
+          ],
+          "sha256": "cc69116d621d500025f4f5a54c7d1a137c7e50b9e463f540eca1f70a2123d378",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 1,
+            "length_lines": 4,
+            "max_line_width": 42,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "6EF0-E7E7-5A56-0E78",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "bt1058::BtLineAssembler",
+          "path": "components/bt1058/src/bt_line_assembler.cpp",
+          "language": "cpp",
+          "lines": [
+            29,
+            85
+          ],
+          "sha256": "d1915a8d4942dea31bec7c86c7cfe30325aeec935940f4b6cfea2dd964ff939a",
+          "metrics": {
+            "length_lines": 51
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "BE17-5BC4-7417-7A65",
+          "children": [
+            {
+              "kind": "function",
+              "name": "bt1058::BtLineAssembler::feed",
+              "path": "components/bt1058/src/bt_line_assembler.cpp",
+              "language": "cpp",
+              "lines": [
+                29,
+                34
+              ],
+              "sha256": "88a786bd4d88602832f14c0e97cdac94f6b77a76d7cd96518ca1415a0b477e13",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 1,
+                "length_lines": 6,
+                "max_line_width": 63,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "4E55-D0B9-5194-9E63",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "bt1058::BtLineAssembler::hasLine",
+              "path": "components/bt1058/src/bt_line_assembler.cpp",
+              "language": "cpp",
+              "lines": [
+                37,
+                37
+              ],
+              "sha256": "f30c7b547024206f56d21774039b7bb40fb3acb7ee5428a3ed7fdc8163b161ff",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 1,
+                "max_line_width": 74,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "3A4B-AB17-1B2C-BDC9",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "bt1058::BtLineAssembler::next",
+              "path": "components/bt1058/src/bt_line_assembler.cpp",
+              "language": "cpp",
+              "lines": [
+                40,
+                47
+              ],
+              "sha256": "b0d36e444ecf4fa75901fc6552b380631bc74836150d2dddbc2d8e2a03795288",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 0,
+                "length_lines": 8,
+                "max_line_width": 41,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "1227-BC38-B6A7-412F",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "bt1058::BtLineAssembler::current",
+              "path": "components/bt1058/src/bt_line_assembler.cpp",
+              "language": "cpp",
+              "lines": [
+                50,
+                50
+              ],
+              "sha256": "67b456a27caa7d0921291f252f2b825f204a1cc988d890831d10252b4c8b67f2",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 1,
+                "max_line_width": 79,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "1F61-1670-ADAF-1CBB",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "bt1058::BtLineAssembler::dropped",
+              "path": "components/bt1058/src/bt_line_assembler.cpp",
+              "language": "cpp",
+              "lines": [
+                53,
+                53
+              ],
+              "sha256": "8a243efe34ac82814533cc720dda624f3c750a04a9042b7c4684cfd9e3aef084",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 1,
+                "max_line_width": 74,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "F71A-BD1B-EA28-D244",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "bt1058::BtLineAssembler::addByte",
+              "path": "components/bt1058/src/bt_line_assembler.cpp",
+              "language": "cpp",
+              "lines": [
+                56,
+                69
+              ],
+              "sha256": "aea5d5cae6eddccba5b8d1a02e37aec94d592d66c93ada49d7babf4c6b6d2a83",
+              "metrics": {
+                "cyclomatic_complexity": 5,
+                "parameter_count": 1,
+                "length_lines": 14,
+                "max_line_width": 52,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 4,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "4ADF-4364-30C0-3AF8",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "bt1058::BtLineAssembler::endLine",
+              "path": "components/bt1058/src/bt_line_assembler.cpp",
+              "language": "cpp",
+              "lines": [
+                72,
+                85
+              ],
+              "sha256": "1a8726aa622c849a7609d9403d2ea0364e16bce39c1bd9a19fc1775f2b3d347c",
+              "metrics": {
+                "cyclomatic_complexity": 4,
+                "parameter_count": 0,
+                "length_lines": 14,
+                "max_line_width": 56,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 5,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "F272-9C61-972D-8902",
               "children": []
             }
           ]
@@ -74881,6 +75525,547 @@
     },
     {
       "kind": "module",
+      "name": "host_tests/bt1058/bt_line_tests.cpp",
+      "path": "host_tests/bt1058/bt_line_tests.cpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        196
+      ],
+      "sha256": "39a91f02451f4d6e5a879b614ef49d1b8dda759a3e75cca142e56cb6ff4c4033",
+      "metrics": {
+        "length_lines": 181,
+        "max_line_width": 77,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "F0B4-E0C3-88CE-0F3D",
+      "children": [
+        {
+          "kind": "function",
+          "name": "feedText",
+          "path": "host_tests/bt1058/bt_line_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            24,
+            28
+          ],
+          "sha256": "282001d353651230e2cda9f970b9b46164fee3d73df9ada6d147ee98a94fae2d",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 5,
+            "max_line_width": 72,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "C144-961F-A987-D7B8",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "drain",
+          "path": "host_tests/bt1058/bt_line_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            32,
+            40
+          ],
+          "sha256": "0eefa15fe9b65fdc356b3da124b5bda1401f81ad09ee8326f7ea0c3c6b5b5add",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 1,
+            "length_lines": 9,
+            "max_line_width": 66,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "BCE0-26FA-7607-BEF8",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(BtLineAssemblerTest,JoinsALineSplitAcrossReads)",
+          "path": "host_tests/bt1058/bt_line_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            46,
+            55
+          ],
+          "sha256": "ff975353f6754037fa9384a818921a8aa4bd7abd0de2520d690a9bb5d67efb44",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 10,
+            "max_line_width": 77,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "86DA-6E46-1483-AF95",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(BtLineAssemblerTest,SeparatesTwoLinesOfOneRead)",
+          "path": "host_tests/bt1058/bt_line_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            60,
+            68
+          ],
+          "sha256": "aa4f2b5e24494dc604a5d0fd222b0d9631ba382a9dd618d87dd0451c0dccf30c",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 9,
+            "max_line_width": 62,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "16CC-177C-BA72-7CEB",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(BtLineAssemblerTest,IgnoresNulBytes)",
+          "path": "host_tests/bt1058/bt_line_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            72,
+            79
+          ],
+          "sha256": "7381bab2db577eb283e933d86cbe185457e1f68aa33003dd29839f93ee516086",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 8,
+            "max_line_width": 64,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "279D-EC9E-662A-2DC7",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(BtLineAssemblerTest,DropsAnOverlongLineWhole)",
+          "path": "host_tests/bt1058/bt_line_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            84,
+            95
+          ],
+          "sha256": "8af9ee9c638232593071a341f395526866b1f1a181deb273408aef99735f41f7",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 12,
+            "max_line_width": 75,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "3662-E93F-9E20-68D9",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(BtLineAssemblerTest,DropsLinesWhenTheQueueIsFull)",
+          "path": "host_tests/bt1058/bt_line_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            100,
+            111
+          ],
+          "sha256": "ceb932c41ac6a968247c968858e67fa25cf391740dc193d41be9af64f7160c9c",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 2,
+            "length_lines": 12,
+            "max_line_width": 68,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "8CDF-C54D-BEF4-243A",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(BtLineAssemblerTest,NextWithNoLineKeepsTheCurrentOne)",
+          "path": "host_tests/bt1058/bt_line_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            115,
+            124
+          ],
+          "sha256": "8848c4be0979364b7208deef08320975360be575c69c7b3826f8811dabb8ce37",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 10,
+            "max_line_width": 59,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "C02D-DC72-00EA-0F62",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(BtEventTest,ReadsOkAndError)",
+          "path": "host_tests/bt1058/bt_line_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            128,
+            134
+          ],
+          "sha256": "392cdb2aea1dcd75d41a60bcbc03b2ce2186631bb7986acd62efd80b572209b3",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 7,
+            "max_line_width": 71,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "6DF7-C145-5504-AC42",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(BtEventTest,ReadsTheBanner)",
+          "path": "host_tests/bt1058/bt_line_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            138,
+            146
+          ],
+          "sha256": "1876d25a4c4ab4c3ab5abbb70c3c2110d095df2df063405f43ec5b82f012ac62",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 9,
+            "max_line_width": 63,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "BD22-4D20-9DD3-8D31",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(BtEventTest,ReadsTheNumberedEvents)",
+          "path": "host_tests/bt1058/bt_line_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            150,
+            162
+          ],
+          "sha256": "0ec361a98628d054c9586f1b58acfb8a41c6458a6cce6deb2010abe1732f9752",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 13,
+            "max_line_width": 69,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "0096-77CD-5B19-1452",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(BtEventTest,RefusesAnA2dpStateOutOfRange)",
+          "path": "host_tests/bt1058/bt_line_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            167,
+            174
+          ],
+          "sha256": "8b81d941260b606928d89c5d630ffec58afaa1607d5faee9b10f74b23f5c11e4",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 8,
+            "max_line_width": 77,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "9021-178D-2AF8-89F8",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(BtEventTest,ReadsAValueLine)",
+          "path": "host_tests/bt1058/bt_line_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            179,
+            186
+          ],
+          "sha256": "0c5444c43dffd209de8ec672cc6ccbbed07439414a7bbe33aee0d48ed6532e09",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 8,
+            "max_line_width": 67,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "43FC-953B-2C81-85CF",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(BtEventTest,UnknownLinesAreUnknown)",
+          "path": "host_tests/bt1058/bt_line_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            190,
+            196
+          ],
+          "sha256": "9e8777d7be866fe6090267c5e05dfdca3f8fe828d89a28cfa3a638dab4fb2b1b",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 7,
+            "max_line_width": 74,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "C9DC-517B-801B-A3DF",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "host_tests/bt1058/bt_test_constants.hpp",
+      "path": "host_tests/bt1058/bt_test_constants.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        13
+      ],
+      "sha256": "a0130a06fcd53619f1af07eb471041cd667c4f62cacef677d38a72a9fe505329",
+      "metrics": {
+        "length_lines": 12,
+        "max_line_width": 44,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "F3AB-651F-F000-7146",
+      "children": []
+    },
+    {
+      "kind": "module",
       "name": "host_tests/commands/command_rules_tests.cpp",
       "path": "host_tests/commands/command_rules_tests.cpp",
       "language": "cpp",
@@ -76904,5 +78089,5 @@
       ]
     }
   ],
-  "certificate_id": "6C45-C740-3771-5D83"
+  "certificate_id": "8B43-B987-28F3-B47C"
 }
