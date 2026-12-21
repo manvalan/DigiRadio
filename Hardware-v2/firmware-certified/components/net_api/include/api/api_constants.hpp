@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FD29-64EB-9A65-65CF
+// uses-cert: stamp-file GOLD AC8C-6249-503A-97D2
 /// @file
 /// Limits and tokens of the JSON exchanged with the app.
 #pragma once
@@ -154,5 +154,10 @@ constexpr IntegerRange kEnhanceLevelRange{0, 100};
 
 /// Bands of the equalizer.
 constexpr std::size_t kEqBandCount = 6;
+
+/// Longest time, in milliseconds, a port of the HTTP layer may take to
+/// answer. Implementers must respect it and answer Timeout past it, since a
+/// handler calls its port once and waits for nothing else.
+constexpr std::uint32_t kPortReplyTimeoutMs = 2000;
 
 }  // namespace api

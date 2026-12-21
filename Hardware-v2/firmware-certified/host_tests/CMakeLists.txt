@@ -589,3 +589,7 @@ add_executable(bt_power_tests bt1058/bt_power_tests.cpp)
 target_include_directories(bt_power_tests PRIVATE bt1058)
 target_link_libraries(bt_power_tests PRIVATE bt1058 GTest::gtest_main)
 add_test(NAME bt_power_tests COMMAND bt_power_tests)
+
+add_executable(port_fakes_tests net_api/port_fakes_tests.cpp)
+target_link_libraries(port_fakes_tests PRIVATE net_api GTest::gtest_main)
+add_test(NAME port_fakes_tests COMMAND port_fakes_tests)
