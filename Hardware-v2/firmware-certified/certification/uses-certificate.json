@@ -28,7 +28,7 @@
       "gold": 905
     },
     "function": {
-      "gold": 3909
+      "gold": 3912
     }
   },
   "failures": {},
@@ -23374,8 +23374,8 @@
       "path": "components/boot_shell/include/boot_shell/nvs_namespaces.hpp",
       "language": "cpp",
       "lines": [
-        1,
-        39
+        2,
+        41
       ],
       "sha256": "87e449c4f3e05866341843432719ee85406287d10aa852adba62d71caf1cfb51",
       "metrics": {
@@ -23398,8 +23398,8 @@
           "path": "components/boot_shell/include/boot_shell/nvs_namespaces.hpp",
           "language": "cpp",
           "lines": [
-            26,
-            31
+            28,
+            33
           ],
           "sha256": "daf92e4fe5b5b3c25db9c23f60ae23605bc5a78760ae6d245040e37ab57c1e65",
           "metrics": {
@@ -154768,11 +154768,11 @@
       "language": "cpp",
       "lines": [
         2,
-        188
+        224
       ],
-      "sha256": "4767cb339bafbbcf344b6fe61723c1d6c5aa24d0819841fbc09addfb7458808e",
+      "sha256": "76814f4cc1ad97bcdd89bbb572f707fd937f04af9330969f16d7f33275efa092",
       "metrics": {
-        "length_lines": 172,
+        "length_lines": 209,
         "max_line_width": 78,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -154783,7 +154783,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "7543-CB52-E273-5690",
+      "stamp": "CBE1-BE69-8284-A1EF",
       "children": [
         {
           "kind": "function",
@@ -154989,12 +154989,82 @@
         },
         {
           "kind": "function",
-          "name": "TEST(AnalogControl,ConstructionAndQueriesPowerNothing)",
+          "name": "powerOnAndDrivePins",
           "path": "host_tests/power_core/analog_control_tests.cpp",
           "language": "cpp",
           "lines": [
             77,
-            84
+            85
+          ],
+          "sha256": "25d1146bd6ad1c3eab4e294bddb6f1c23c5218046e82e217d64eaf8074d9c586",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 1,
+            "length_lines": 9,
+            "max_line_width": 71,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "1D25-8532-7D1B-0E3E",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "expectDomainShutDown",
+          "path": "host_tests/power_core/analog_control_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            88,
+            95
+          ],
+          "sha256": "fd5e6dcccf958d904959e3d6bbf3ef5673ed25037d82fb0dc382a108c2f3f7f6",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 1,
+            "length_lines": 8,
+            "max_line_width": 61,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "D647-E656-4D07-BC18",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(AnalogControl,ConstructionAndQueriesPowerNothing)",
+          "path": "host_tests/power_core/analog_control_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            100,
+            107
           ],
           "sha256": "9ae1792ddd7441d969bedb39ff8cedf19c32e5ff77ecea5c7f5184f7cf1a219d",
           "metrics": {
@@ -155028,8 +155098,8 @@
           "path": "host_tests/power_core/analog_control_tests.cpp",
           "language": "cpp",
           "lines": [
-            87,
-            97
+            110,
+            120
           ],
           "sha256": "0fb46e55375a4bc49fbe58a76c789e21f0ef8eb4f3f6fe78306b0a4004205fee",
           "metrics": {
@@ -155063,8 +155133,8 @@
           "path": "host_tests/power_core/analog_control_tests.cpp",
           "language": "cpp",
           "lines": [
-            100,
-            111
+            123,
+            134
           ],
           "sha256": "bddd1d583dd335e2327ab26f3201367c9dc259c1cf09445268094c0d13fedc9a",
           "metrics": {
@@ -155094,19 +155164,19 @@
         },
         {
           "kind": "function",
-          "name": "TEST(AnalogControl,TurnOffIsAcceptedWithUnsafeCharge)",
+          "name": "TEST(AnalogControl,TurnOffWithUnsafeChargeFloatsPinsAndCutsPower)",
           "path": "host_tests/power_core/analog_control_tests.cpp",
           "language": "cpp",
           "lines": [
-            114,
-            120
+            136,
+            144
           ],
-          "sha256": "5f7ce3bfd73e679e719328bde56d6b77ccb7170f46ac8e5f1d8f26d24bb319ce",
+          "sha256": "bb796debb31b1f09d9a08c2bb08c1cefdc6f5f725501911dfa7e1430b313ccce",
           "metrics": {
             "cyclomatic_complexity": 1,
             "parameter_count": 2,
-            "length_lines": 7,
-            "max_line_width": 60,
+            "length_lines": 9,
+            "max_line_width": 66,
             "generic_name": false,
             "swallowed_errors": 0,
             "magic_numbers": 0,
@@ -155124,7 +155194,42 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "BDCA-01C7-9DC4-5696",
+          "stamp": "4FC4-5712-1082-1042",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(AnalogControl,TurnOffDuringAnOtaFloatsPinsAndCutsPower)",
+          "path": "host_tests/power_core/analog_control_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            146,
+            156
+          ],
+          "sha256": "1efab7c4ca9d4551c9b7e7f557e98d0dd81a4ccd79d8623a8f2bbcecd2bccaa8",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 11,
+            "max_line_width": 61,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "566B-E781-7D4A-EAD3",
           "children": []
         },
         {
@@ -155133,8 +155238,8 @@
           "path": "host_tests/power_core/analog_control_tests.cpp",
           "language": "cpp",
           "lines": [
-            123,
-            135
+            159,
+            171
           ],
           "sha256": "39f2f2f5f9bcd262b9fd09d04f9ba0892c7f443ff5e598dcf31e16f6095a4451",
           "metrics": {
@@ -155168,8 +155273,8 @@
           "path": "host_tests/power_core/analog_control_tests.cpp",
           "language": "cpp",
           "lines": [
-            138,
-            148
+            174,
+            184
           ],
           "sha256": "b655d8e015b8abe2d5780ab0818b2aaaa447a86cf7de31b8b266146e77140aae",
           "metrics": {
@@ -155203,8 +155308,8 @@
           "path": "host_tests/power_core/analog_control_tests.cpp",
           "language": "cpp",
           "lines": [
-            151,
-            160
+            187,
+            196
           ],
           "sha256": "820d8f9ca21dc839ec7f825c1db677c7704da8bb9ae474c6109ea3e9f7d914db",
           "metrics": {
@@ -155238,8 +155343,8 @@
           "path": "host_tests/power_core/analog_control_tests.cpp",
           "language": "cpp",
           "lines": [
-            163,
-            176
+            199,
+            212
           ],
           "sha256": "aa0b95ed60ce3a6f4de9f10d137148eb3767e1806eb6ecef53d21de58e5ff680",
           "metrics": {
@@ -155273,8 +155378,8 @@
           "path": "host_tests/power_core/analog_control_tests.cpp",
           "language": "cpp",
           "lines": [
-            179,
-            188
+            215,
+            224
           ],
           "sha256": "6157f010aaf6d431f299c690280ba80b0bad3b592acab43c6aff241c64751289",
           "metrics": {
@@ -183413,5 +183518,5 @@
       ]
     }
   ],
-  "certificate_id": "C3E2-BF3A-EC10-1843"
+  "certificate_id": "F2EE-B212-2645-409E"
 }
