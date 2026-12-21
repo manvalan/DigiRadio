@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 33F6-8F38-92DB-84C9
+// uses-cert: stamp-file GOLD 9B0E-6D19-FBDC-A6AD
 /// @file
 /// The pin probe: one held pin, released when its time is up.
 #include "platform/pin_probe.hpp"
@@ -7,18 +7,7 @@
 
 namespace platform {
 
-namespace {
-
-/// The level as the pin port takes it.
-// uses-cert: stamp GOLD 6CD3-A1E3-ADA4-331F
-std::uint8_t wireLevel(core::PinLevel level) noexcept
-{
-    return level == core::PinLevel::High ? kProbeLevelHigh : kProbeLevelLow;
-}
-
-}  // namespace
-
-// uses-cert: stamp GOLD 86AC-DF94-34DA-6BC4
+// uses-cert: stamp GOLD DDB2-D534-319C-FF65
 PlatformStatus PinProbe::start(
     const ProbeRequest& request, std::uint32_t nowMs)
 {
@@ -34,7 +23,7 @@ PlatformStatus PinProbe::start(
     if (!mayDrive(request.gpio(), nowMs)) {
         return std::unexpected(PlatformError::NotPowered);
     }
-    const PlatformStatus driven = pin->setOutput(wireLevel(request.level()));
+    const PlatformStatus driven = pin->setOutput(request.level());
     if (driven) {
         held_.emplace(*pin, request.gpio(), nowMs,
                       core::convertTo<core::ms>(request.duration().value()));

@@ -1,10 +1,8 @@
-// uses-cert: stamp-file GOLD A8CE-B529-7E93-5C71
+// uses-cert: stamp-file GOLD 939C-C56F-72E5-87E3
 /// @file
 /// ESP-IDF forwarders of one GPIO pin.
 
 #include "platform_shell/idf_gpio_pin.hpp"
-
-#include <cstdint>
 
 #include "driver/gpio.h"
 #include "platform/platform_error.hpp"
@@ -12,8 +10,8 @@
 
 namespace platform_shell {
 
-// uses-cert: stamp GOLD 248E-75AB-AE13-0FAE
-platform::PlatformStatus IdfGpioPin::setOutput(std::uint8_t level)
+// uses-cert: stamp GOLD DA16-AD51-1048-85F8
+platform::PlatformStatus IdfGpioPin::setOutput(core::PinLevel level)
 {
     const auto pin = static_cast<gpio_num_t>(gpio_.value());
     // A pull left from before would fight the driven level through the
@@ -23,21 +21,23 @@ platform::PlatformStatus IdfGpioPin::setOutput(std::uint8_t level)
     if (!unpulled) {
         return unpulled;
     }
-    const auto latched = statusOf(gpio_set_level(pin, level));
+    const auto latched = statusOf(
+        gpio_set_level(pin, level == core::PinLevel::High ? 1 : 0));
     if (!latched) {
         return latched;
     }
     return statusOf(gpio_set_direction(pin, GPIO_MODE_INPUT_OUTPUT));
 }
 
-// uses-cert: stamp GOLD E4E6-3729-10A4-C02B
-platform::PlatformResult<std::uint8_t> IdfGpioPin::readLevel() const
+// uses-cert: stamp GOLD 38C4-8851-B710-BACA
+platform::PlatformResult<core::PinLevel> IdfGpioPin::readLevel() const
 {
-    return static_cast<std::uint8_t>(
-        gpio_get_level(static_cast<gpio_num_t>(gpio_.value())));
+    const int read =
+        gpio_get_level(static_cast<gpio_num_t>(gpio_.value()));
+    return read == 0 ? core::PinLevel::Low : core::PinLevel::High;
 }
 
-// uses-cert: stamp GOLD 148C-21F8-2ABD-5F20
+// uses-cert: stamp GOLD EAA2-3736-66E4-E4E2
 platform::PlatformStatus IdfGpioPin::releaseToHighZ()
 {
     const auto pin = static_cast<gpio_num_t>(gpio_.value());

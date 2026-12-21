@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD EEDC-919E-AB6D-441E
+// uses-cert: stamp-file GOLD 42B3-FB68-FC9A-B989
 /// @file
 /// Switching of the analog power domain.
 #include "platform/power_rails.hpp"
@@ -18,24 +18,24 @@ bool isOnEpoch(std::uint32_t epoch) noexcept
 
 }  // namespace
 
-// uses-cert: stamp GOLD A188-97DE-1FEC-D92A
+// uses-cert: stamp GOLD FC0A-9130-E54A-4A4A
 PlatformStatus PowerRails::forceOff()
 {
-    const PlatformStatus driven = enablePin_.setOutput(0);
+    const PlatformStatus driven = enablePin_.setOutput(core::PinLevel::Low);
     if (driven.has_value() && analogEnabled()) {
         epoch_.fetch_add(1, std::memory_order_release);
     }
     return driven;
 }
 
-// uses-cert: stamp GOLD D4BD-A475-996C-529C
+// uses-cert: stamp GOLD E736-257C-2EA7-C900
 PlatformStatus PowerRails::enableAnalog(
     const ExplicitCommand& /*proof*/, std::uint32_t nowMs)
 {
     if (analogEnabled()) {
         return {};
     }
-    const PlatformStatus driven = enablePin_.setOutput(1);
+    const PlatformStatus driven = enablePin_.setOutput(core::PinLevel::High);
     if (driven.has_value()) {
         onSinceMs_.store(nowMs, std::memory_order_release);
         epoch_.fetch_add(1, std::memory_order_release);

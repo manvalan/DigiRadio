@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 401A-D315-0ABE-E9A2
+// uses-cert: stamp-file GOLD C446-1674-C873-77DE
 /// @file
 /// Test doubles of the boot: a chip that answers by the last command, the
 /// RSTB line, the delay, an image, all writing one journal.
@@ -63,7 +63,7 @@ private:
 };
 
 /// RSTB line that writes the journal.
-// uses-cert: stamp GOLD 729B-9F9E-9F04-FC3D
+// uses-cert: stamp GOLD F4D6-6072-A11F-4E52
 class JournalPin final : public platform::IGpioPin {
 public:
     /// The journal must outlive the pin.
@@ -75,11 +75,12 @@ public:
     void breakPin() noexcept { broken_ = true; }
 
     /// Writes the level down.
-    // uses-cert: stamp GOLD 661E-9D01-A578-89C5
+    // uses-cert: stamp GOLD BA58-6E69-2A0B-2BBF
     [[nodiscard]] platform::PlatformStatus setOutput(
-        std::uint8_t level) override
+        core::PinLevel level) override
     {
-        journal_.push_back({Step::Rstb, level});
+        journal_.push_back(
+            {Step::Rstb, static_cast<std::uint32_t>(level)});
         if (broken_) {
             return std::unexpected(platform::PlatformError::Timeout);
         }
@@ -87,11 +88,11 @@ public:
     }
 
     /// Always low: the boot never reads it.
-    // uses-cert: stamp GOLD 472A-D82D-D9CC-C2B4
-    [[nodiscard]] platform::PlatformResult<std::uint8_t> readLevel()
+    // uses-cert: stamp GOLD ED5E-CDA6-AE74-1417
+    [[nodiscard]] platform::PlatformResult<core::PinLevel> readLevel()
         const override
     {
-        return std::uint8_t{0};
+        return core::PinLevel::Low;
     }
 
     /// The boot never releases the line.

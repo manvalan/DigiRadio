@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1E47-F292-2064-A657
+// uses-cert: stamp-file GOLD 21AD-3C83-0EC2-30CF
 /// @file
 /// Host tests of the debounced PWR_ALERT line.
 
@@ -16,15 +16,18 @@ using power::AlertState;
 using power_test::kExpectedDebounceMs;
 using power_test::kStartMs;
 
+constexpr core::PinLevel kLow = core::PinLevel::Low;
+constexpr core::PinLevel kHigh = core::PinLevel::High;
+
 /// An alert on a fake line that idles high.
-// uses-cert: stamp GOLD 0CAA-5BBC-3C7F-6FCA
+// uses-cert: stamp GOLD 66D6-6E6D-4AA1-7BAF
 struct AlertRig {
-    // uses-cert: stamp GOLD 9F6B-0638-12B7-C81D
-    AlertRig() { pin.setInputLevel(1); }
+    // uses-cert: stamp GOLD 2616-7327-A373-2A11
+    AlertRig() { pin.setInputLevel(core::PinLevel::High); }
 
     /// Samples with the line at the level.
-    // uses-cert: stamp GOLD A38E-306B-AF03-4407
-    void at(std::uint8_t level, std::uint32_t nowMs)
+    // uses-cert: stamp GOLD 07CD-F3F5-EF21-0C33
+    void at(core::PinLevel level, std::uint32_t nowMs)
     {
         pin.setInputLevel(level);
         alert.sample(nowMs);
@@ -50,53 +53,53 @@ TEST(PowerAlert, IsUnknownBeforeTheFirstSample)
     EXPECT_FALSE(rig.alert.active());
 }
 
-// uses-cert: stamp GOLD 2D84-5590-722D-B0DE
+// uses-cert: stamp GOLD 2807-01FB-F8EF-3BE0
 TEST(PowerAlert, IgnoresAShortLowPulse)
 {
     AlertRig rig;
-    rig.at(1, kStartMs);
-    rig.at(0, kStartMs + 1);
-    rig.at(0, kStartMs + kExpectedDebounceMs);
+    rig.at(kHigh, kStartMs);
+    rig.at(kLow, kStartMs + 1);
+    rig.at(kLow, kStartMs + kExpectedDebounceMs);
     EXPECT_EQ(rig.alert.state(), AlertState::Idle);
-    rig.at(1, kStartMs + kExpectedDebounceMs + 1);
-    rig.at(0, kStartMs + kExpectedDebounceMs + 2);
+    rig.at(kHigh, kStartMs + kExpectedDebounceMs + 1);
+    rig.at(kLow, kStartMs + kExpectedDebounceMs + 2);
     EXPECT_EQ(rig.alert.state(), AlertState::Idle);
 }
 
-// uses-cert: stamp GOLD DF9B-7FC0-9A62-A6E6
+// uses-cert: stamp GOLD DF1D-BAEB-74B5-3A27
 TEST(PowerAlert, IsActiveAfterAStableLow)
 {
     AlertRig rig;
-    rig.at(1, kStartMs);
-    rig.at(0, kStartMs);
-    rig.at(0, kStartMs + kExpectedDebounceMs);
+    rig.at(kHigh, kStartMs);
+    rig.at(kLow, kStartMs);
+    rig.at(kLow, kStartMs + kExpectedDebounceMs);
     EXPECT_EQ(rig.alert.state(), AlertState::Active);
     EXPECT_TRUE(rig.alert.active());
 }
 
-// uses-cert: stamp GOLD 2520-9E55-E1AC-F53D
+// uses-cert: stamp GOLD 593A-B62C-CBC5-33AC
 TEST(PowerAlert, StaysUnknownWhileTheFirstLowIsNotStable)
 {
     AlertRig rig;
-    rig.at(0, kStartMs);
+    rig.at(kLow, kStartMs);
     EXPECT_EQ(rig.alert.state(), AlertState::Unknown);
 }
 
-// uses-cert: stamp GOLD 1323-A601-E530-DC8B
+// uses-cert: stamp GOLD D71B-A18A-FCD2-04BB
 TEST(PowerAlert, GoesIdleWhenTheLineIsBackHigh)
 {
     AlertRig rig;
-    rig.at(0, kStartMs);
-    rig.at(0, kStartMs + kExpectedDebounceMs);
-    rig.at(1, kStartMs + kExpectedDebounceMs + 1);
+    rig.at(kLow, kStartMs);
+    rig.at(kLow, kStartMs + kExpectedDebounceMs);
+    rig.at(kHigh, kStartMs + kExpectedDebounceMs + 1);
     EXPECT_EQ(rig.alert.state(), AlertState::Idle);
 }
 
-// uses-cert: stamp GOLD D7A3-3817-B9C3-D996
+// uses-cert: stamp GOLD 3B42-6424-044C-24C1
 TEST(PowerAlert, IsUnknownOnAReadErrorAndRestartsTheDebounce)
 {
     AlertRig rig;
-    rig.at(0, kStartMs);
+    rig.at(kLow, kStartMs);
     rig.pin.failNext(platform::PlatformError::Driver);
     rig.alert.sample(kStartMs + 1);
     EXPECT_EQ(rig.alert.state(), AlertState::Unknown);
@@ -104,11 +107,11 @@ TEST(PowerAlert, IsUnknownOnAReadErrorAndRestartsTheDebounce)
     EXPECT_EQ(rig.alert.state(), AlertState::Unknown);
 }
 
-// uses-cert: stamp GOLD 224E-A4B2-D450-E2AA
+// uses-cert: stamp GOLD B7EB-D3F4-A392-F287
 TEST(PowerAlert, MeasuresTheTimeAcrossAClockWrap)
 {
     AlertRig rig;
-    rig.at(0, power_test::kBeforeWrapMs);
-    rig.at(0, power_test::kBeforeWrapMs + kExpectedDebounceMs);
+    rig.at(kLow, power_test::kBeforeWrapMs);
+    rig.at(kLow, power_test::kBeforeWrapMs + kExpectedDebounceMs);
     EXPECT_EQ(rig.alert.state(), AlertState::Active);
 }

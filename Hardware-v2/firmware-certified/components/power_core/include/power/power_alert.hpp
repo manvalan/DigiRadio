@@ -25,7 +25,7 @@ enum class AlertState : std::uint8_t {
 /// kAlertDebounceMs is ignored.
 /// Deferred until after Thursday, per the Architect: edge capture of the
 /// BQ25896 INT pulse (about 256 us), which level sampling can miss.
-// uses-cert: stamp GOLD B846-426C-BE86-18FB
+// uses-cert: stamp GOLD 84CC-BE36-91A9-84BC
 class PowerAlert {
 public:
     /// Uses the line without reading it yet; the state is Unknown.

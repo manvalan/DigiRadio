@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0BF2-A8C0-730B-127A
+// uses-cert: stamp-file GOLD C57D-FC83-B8A1-5A08
 /// @file
 /// Host tests of the power rules of an OTA.
 
@@ -68,7 +68,7 @@ private:
 };
 
 /// A guard over the fake radio and the fake power domain.
-// uses-cert: stamp GOLD 343D-D4D1-28E4-7A98
+// uses-cert: stamp GOLD A3F5-E60A-D289-9BA6
 struct GuardRig {
     /// Asks the gate to switch the analog domain on, as a person's command
     /// would.
@@ -83,7 +83,7 @@ struct GuardRig {
     }
 
     /// True when the switch is driven low and every analog pin floats.
-    // uses-cert: stamp GOLD E83E-BF1F-2034-4A68
+    // uses-cert: stamp GOLD C951-49B9-6531-8586
     [[nodiscard]] bool analogIsOff() const
     {
         const bool floating = std::ranges::all_of(
@@ -91,7 +91,7 @@ struct GuardRig {
                 return pin.state() == FakeGpioPin::PinState::HighZ;
             });
         return floating && !domain.rails.analogEnabled() &&
-               domain.enable.outputLevel() == 0;
+               domain.enable.outputLevel() == core::PinLevel::Low;
     }
 
     FakeRadioPower radio;
@@ -100,21 +100,21 @@ struct GuardRig {
 };
 
 /// Enable pin that lets another task act just before it is driven high.
-// uses-cert: stamp GOLD 24A2-75EF-F804-ECB9
+// uses-cert: stamp GOLD 2C15-A1FE-3D96-E857
 class HookedPin final : public platform::IGpioPin {
 public:
-    // uses-cert: stamp GOLD 4BD2-A44D-3C3D-1817
+    // uses-cert: stamp GOLD 3211-6998-A6D1-043E
     [[nodiscard]] platform::PlatformStatus setOutput(
-        std::uint8_t level) override
+        core::PinLevel level) override
     {
-        if (level != 0 && onRise) {
+        if (level != core::PinLevel::Low && onRise) {
             onRise();
         }
         return pin.setOutput(level);
     }
 
-    // uses-cert: stamp GOLD 36D4-DF17-A3AD-2176
-    [[nodiscard]] platform::PlatformResult<std::uint8_t> readLevel()
+    // uses-cert: stamp GOLD FB94-F3CF-DE1A-2A29
+    [[nodiscard]] platform::PlatformResult<core::PinLevel> readLevel()
         const override
     {
         return pin.readLevel();
@@ -179,7 +179,7 @@ TEST(OtaPowerGuard, BeginReducesTxAndCutsTheAnalogDomain)
     EXPECT_TRUE(rig.guard.analogOffByOta());
 }
 
-// uses-cert: stamp GOLD F2B0-5142-3D6B-2EAE
+// uses-cert: stamp GOLD 16CD-1E24-5B5C-4CCA
 TEST(OtaPowerGuard, NoCommandPowersTheAnalogDomainDuringTheOta)
 {
     GuardRig rig;
@@ -187,7 +187,7 @@ TEST(OtaPowerGuard, NoCommandPowersTheAnalogDomainDuringTheOta)
     const auto status = rig.switchOn();
     ASSERT_FALSE(status.has_value());
     EXPECT_EQ(status.error(), PlatformError::OtaInProgress);
-    EXPECT_EQ(rig.domain.enable.outputLevel(), 0);
+    EXPECT_EQ(rig.domain.enable.outputLevel(), core::PinLevel::Low);
 }
 
 // uses-cert: stamp GOLD 3A80-AF4E-4A35-CC37
@@ -216,7 +216,7 @@ TEST(OtaPowerGuard, FailureNeverSwitchesTheAnalogDomainBackOn)
     EXPECT_TRUE(rig.guard.analogOffByOta());
 }
 
-// uses-cert: stamp GOLD 4529-10DD-F5D6-A008
+// uses-cert: stamp GOLD D756-3540-58A7-6DAD
 TEST(OtaPowerGuard, AfterFailureANewCommandPowersTheDomain)
 {
     GuardRig rig;
@@ -224,7 +224,7 @@ TEST(OtaPowerGuard, AfterFailureANewCommandPowersTheDomain)
     ASSERT_TRUE(rig.guard.begin().has_value());
     ASSERT_TRUE(rig.guard.failed().has_value());
     ASSERT_TRUE(rig.switchOn().has_value());
-    EXPECT_EQ(rig.domain.enable.outputLevel(), 1);
+    EXPECT_EQ(rig.domain.enable.outputLevel(), core::PinLevel::High);
     EXPECT_FALSE(rig.guard.analogOffByOta());
     ASSERT_TRUE(rig.domain.gate.shutDown().has_value());
     EXPECT_FALSE(rig.guard.analogOffByOta());
@@ -297,7 +297,7 @@ TEST(OtaPowerGuard, RefusesASecondBegin)
     EXPECT_EQ(rig.radio.calls(), Calls{"reduced"});
 }
 
-// uses-cert: stamp GOLD C297-FBA3-82B4-01A2
+// uses-cert: stamp GOLD A574-B453-7BE1-628A
 TEST(OtaPowerGuard, BeginCannotSlipInsideAPowerOn)
 {
     HookedRig rig;
@@ -310,7 +310,7 @@ TEST(OtaPowerGuard, BeginCannotSlipInsideAPowerOn)
 
     EXPECT_FALSE(ota.slipped);
     EXPECT_FALSE(rig.rails.analogEnabled());
-    EXPECT_EQ(rig.enable.pin.outputLevel(), 0);
+    EXPECT_EQ(rig.enable.pin.outputLevel(), core::PinLevel::Low);
 }
 
 // The thread sanitizer build turns a data race here into a failure.

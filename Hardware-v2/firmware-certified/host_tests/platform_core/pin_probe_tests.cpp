@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CD7A-FB73-5725-BBBD
+// uses-cert: stamp-file GOLD A405-E05D-7495-5F5E
 /// @file
 /// Host tests of the pin probe, run through a fake pin source.
 
@@ -100,13 +100,13 @@ protected:
 
 }  // namespace
 
-// uses-cert: stamp GOLD 8E20-CA62-9877-3F3C
+// uses-cert: stamp GOLD EFD9-1094-FBAC-188A
 TEST_F(PinProbeTest, StartDrivesTheLevel)
 {
     EXPECT_TRUE(probe_.start(highFor1s("3"), kTestStartMs).has_value());
     EXPECT_TRUE(probe_.busy());
     EXPECT_EQ(pin_.state(), FakeGpioPin::PinState::Output);
-    EXPECT_EQ(pin_.outputLevel(), 1);
+    EXPECT_EQ(pin_.outputLevel(), core::PinLevel::High);
 }
 
 // uses-cert: stamp GOLD 177B-340F-8F83-358E

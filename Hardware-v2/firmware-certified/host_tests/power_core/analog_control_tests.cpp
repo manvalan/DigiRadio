@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5928-B080-6CE6-582A
+// uses-cert: stamp-file GOLD 9DE8-4A3D-CBEE-81EE
 /// @file
 /// Host tests of the explicit command control of the analog domain.
 
@@ -29,7 +29,7 @@ const platform::PlatformResult<power::StartupReport> kBootFailed{
     std::unexpected(PlatformError::Nack)};
 
 /// A control over the fake power domain, after a good or a bad start-up.
-// uses-cert: stamp GOLD 398F-7811-37DD-DB2A
+// uses-cert: stamp GOLD 3619-8AF9-36D5-E2A8
 struct ControlRig {
     // uses-cert: stamp GOLD 5F80-BDC2-A060-E83E
     explicit ControlRig(
@@ -40,10 +40,10 @@ struct ControlRig {
     }
 
     /// True when the enable line was never driven high and the domain is off.
-    // uses-cert: stamp GOLD C740-E7CA-7601-C73D
+    // uses-cert: stamp GOLD ABF3-AE4F-B02F-EC6E
     [[nodiscard]] bool stayedOff() const
     {
-        return domain.enable.outputLevel() == 0 &&
+        return domain.enable.outputLevel() == core::PinLevel::Low &&
                !domain.rails.analogEnabled();
     }
 
@@ -153,12 +153,12 @@ TEST(AnalogControl, AnAcceptedTurnOnForgetsTheRefusal)
     EXPECT_EQ(rig.refusal(), Refusal::None);
 }
 
-// uses-cert: stamp GOLD 1417-4AC8-7762-1E32
+// uses-cert: stamp GOLD 82CA-D12C-3182-FF89
 TEST(AnalogControl, StateGoesFromOffToSettlingToOnAndBack)
 {
     ControlRig rig;
     ASSERT_TRUE(rig.control.turnOn(command(), kStartMs).has_value());
-    EXPECT_EQ(rig.domain.enable.outputLevel(), 1);
+    EXPECT_EQ(rig.domain.enable.outputLevel(), core::PinLevel::High);
     EXPECT_EQ(rig.stateNow(), AnalogState::Settling);
 
     const auto later = static_cast<std::uint32_t>(

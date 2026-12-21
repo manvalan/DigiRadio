@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D988-9930-1AC4-1194
+// uses-cert: stamp-file GOLD 3093-9111-811A-FF7C
 /// @file
 /// Host tests of the analog gate, run through GPIO pin fakes that share one
 /// log, so that the order of the calls across pins shows.
@@ -68,22 +68,22 @@ const ExplicitCommand kCommand =
         CommandKeyForTests::make(), CommandSource::Ble);
 
 /// Pin fake that also writes each command to a log shared with other pins.
-// uses-cert: stamp GOLD C08D-C67E-EDDC-6B3D
+// uses-cert: stamp GOLD 2579-CB0E-89FF-D077
 class LoggedPin final : public IGpioPin {
 public:
     // uses-cert: stamp GOLD 0AF6-40A1-E6D0-D850
     explicit LoggedPin(CallLog& log) : log_{log} {}
 
-    // uses-cert: stamp GOLD 8B23-BAE6-A12C-EA5C
+    // uses-cert: stamp GOLD 0CE9-4E0B-055F-8F6E
     [[nodiscard]] platform::PlatformStatus setOutput(
-        std::uint8_t level) override
+        core::PinLevel level) override
     {
         log_.emplace_back(kDrive);
         return pin.setOutput(level);
     }
 
-    // uses-cert: stamp GOLD 4D51-6F77-B500-C11F
-    [[nodiscard]] platform::PlatformResult<std::uint8_t> readLevel()
+    // uses-cert: stamp GOLD 94CF-FAEC-05D7-05EA
+    [[nodiscard]] platform::PlatformResult<core::PinLevel> readLevel()
         const override
     {
         return pin.readLevel();
@@ -182,11 +182,11 @@ private:
 };
 
 /// Drives every analog pin high, as a running driver would have left it.
-// uses-cert: stamp GOLD C32B-8576-25B7-1522
+// uses-cert: stamp GOLD 1A06-1EAC-AF8E-1345
 void driveAnalogPins(GateRig& rig)
 {
     for (LoggedPin& analog : rig.analog) {
-        EXPECT_TRUE(analog.pin.setOutput(1).has_value());
+        EXPECT_TRUE(analog.pin.setOutput(core::PinLevel::High).has_value());
     }
 }
 
@@ -225,14 +225,14 @@ void pollGate(const GateRig& rig)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 764E-3B2E-539C-F776
+// uses-cert: stamp GOLD C80A-7445-B8AB-CEE3
 TEST(AnalogGate, BootSafeDrivesEnableLowAndFloatsEveryAnalogPin)
 {
     GateRig rig;
     driveAnalogPins(rig);
     EXPECT_TRUE(rig.gate.bootSafe().has_value());
     EXPECT_EQ(rig.enable.pin.state(), FakeGpioPin::PinState::Output);
-    EXPECT_EQ(rig.enable.pin.outputLevel(), 0);
+    EXPECT_EQ(rig.enable.pin.outputLevel(), core::PinLevel::Low);
     expectAnalogPinsFloating(rig);
 }
 
@@ -246,7 +246,7 @@ TEST(AnalogGate, BootSafeDrivesEnableBeforeReleasingAnyPin)
     EXPECT_EQ(rig.log, expected);
 }
 
-// uses-cert: stamp GOLD 3C60-AC6D-DC95-0D62
+// uses-cert: stamp GOLD 0AA0-E25B-C1B6-5EA9
 TEST(AnalogGate, ShutDownReleasesThePinsBeforeCuttingPower)
 {
     GateRig rig;
@@ -257,7 +257,7 @@ TEST(AnalogGate, ShutDownReleasesThePinsBeforeCuttingPower)
     CallLog expected = releaseOfEveryPin();
     expected.emplace_back(kDrive);
     EXPECT_EQ(rig.log, expected);
-    EXPECT_EQ(rig.enable.pin.outputLevel(), 0);
+    EXPECT_EQ(rig.enable.pin.outputLevel(), core::PinLevel::Low);
     expectAnalogPinsFloating(rig);
 }
 
@@ -323,7 +323,7 @@ TEST(AnalogGate, ShutDownFloatsAProbedPinBeforeCuttingPower)
     EXPECT_FALSE(probe.busy());
 }
 
-// uses-cert: stamp GOLD 3F36-66E1-01D4-A77D
+// uses-cert: stamp GOLD CF4F-CA02-15CF-CDBD
 TEST(AnalogGate, BootSafeWithAMissingPinCutsPowerAndRefuses)
 {
     GateRig rig;
@@ -335,12 +335,12 @@ TEST(AnalogGate, BootSafeWithAMissingPinCutsPowerAndRefuses)
     ASSERT_FALSE(result.has_value());
     EXPECT_EQ(result.error(), PlatformError::BadArgument);
     EXPECT_EQ(rig.log.front(), kDrive);
-    EXPECT_EQ(rig.enable.pin.outputLevel(), 0);
+    EXPECT_EQ(rig.enable.pin.outputLevel(), core::PinLevel::Low);
     EXPECT_EQ(rig.log.size(), kPinCount);
     EXPECT_EQ(rig.analog.back().pin.state(), FakeGpioPin::PinState::HighZ);
 }
 
-// uses-cert: stamp GOLD C5E3-01B7-44F8-5BD3
+// uses-cert: stamp GOLD 8884-EE86-1E26-8EF6
 TEST(AnalogGate, ShutDownWithAMissingPinStillEndsOffAndRefuses)
 {
     GateRig rig;
@@ -353,7 +353,7 @@ TEST(AnalogGate, ShutDownWithAMissingPinStillEndsOffAndRefuses)
     ASSERT_FALSE(result.has_value());
     EXPECT_EQ(result.error(), PlatformError::BadArgument);
     EXPECT_EQ(rig.analog.back().pin.state(), FakeGpioPin::PinState::HighZ);
-    EXPECT_EQ(rig.enable.pin.outputLevel(), 0);
+    EXPECT_EQ(rig.enable.pin.outputLevel(), core::PinLevel::Low);
     EXPECT_FALSE(rig.rails.analogEnabled());
 }
 
@@ -369,14 +369,14 @@ TEST(AnalogGate, RefusesToPowerOnWhileLockedForAnOta)
     EXPECT_FALSE(rig.rails.analogEnabled());
 }
 
-// uses-cert: stamp GOLD EA8C-7822-BE74-8923
+// uses-cert: stamp GOLD C831-C1B0-6331-B88B
 TEST(AnalogGate, PowersOnAgainOnceUnlocked)
 {
     GateRig rig;
     rig.gate.lockForOta();
     rig.gate.unlockAfterOta();
     EXPECT_TRUE(rig.gate.enableAnalog(kCommand, kPowerOnMs).has_value());
-    EXPECT_EQ(rig.enable.pin.outputLevel(), 1);
+    EXPECT_EQ(rig.enable.pin.outputLevel(), core::PinLevel::High);
 }
 
 // uses-cert: stamp GOLD 6F9A-4EAF-7C7B-4BCF

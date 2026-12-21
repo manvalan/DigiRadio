@@ -21,7 +21,7 @@ class AnalogGate;
 ///
 /// The gate switches it under its lock, one command at a time; any task may
 /// read the state meanwhile.
-// uses-cert: stamp GOLD B0BD-70AD-437C-51F8
+// uses-cert: stamp GOLD 7C14-0E8A-96BE-C224
 class PowerRails {
 public:
     /// Takes the enable line without touching it; the state is off. Call

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E3FF-0ED2-4095-E7B3
+// uses-cert: stamp-file GOLD DFD5-5E81-6C2A-1112
 /// @file
 /// Host tests of the power rails, run through the GPIO pin fake.
 
@@ -63,7 +63,7 @@ TEST(PowerRails, StartsOffWithoutTouchingThePin)
     EXPECT_TRUE(pin.calls().empty());
 }
 
-// uses-cert: stamp GOLD FF54-2CDE-EFC0-6B91
+// uses-cert: stamp GOLD 8986-96E2-730A-E68B
 TEST(PowerRails, ForceOffDrivesTheLineLow)
 {
     FakeGpioPin pin;
@@ -72,11 +72,11 @@ TEST(PowerRails, ForceOffDrivesTheLineLow)
     AnalogGate gate{rails, AnalogPins::fromSource(analog.source)};
     EXPECT_TRUE(gate.bootSafe().has_value());
     EXPECT_EQ(pin.state(), FakeGpioPin::PinState::Output);
-    EXPECT_EQ(pin.outputLevel(), 0);
+    EXPECT_EQ(pin.outputLevel(), core::PinLevel::Low);
     EXPECT_FALSE(rails.analogEnabled());
 }
 
-// uses-cert: stamp GOLD 0327-EFE4-84D9-B199
+// uses-cert: stamp GOLD CA3D-9EC8-DA07-424A
 TEST(PowerRails, EnableDrivesTheLineHigh)
 {
     FakeGpioPin pin;
@@ -84,7 +84,7 @@ TEST(PowerRails, EnableDrivesTheLineHigh)
     FakeAnalogPins analog;
     AnalogGate gate{rails, AnalogPins::fromSource(analog.source)};
     EXPECT_TRUE(gate.enableAnalog(kCommand, kPowerOnMs).has_value());
-    EXPECT_EQ(pin.outputLevel(), 1);
+    EXPECT_EQ(pin.outputLevel(), core::PinLevel::High);
     EXPECT_TRUE(rails.analogEnabled());
 }
 
@@ -139,7 +139,7 @@ TEST(PowerRails, SecondEnableKeepsTheFirstTime)
     EXPECT_TRUE(rails.settled(kPowerOnMs + kExpectedSettleMs));
 }
 
-// uses-cert: stamp GOLD EE04-4B14-DF19-F4C4
+// uses-cert: stamp GOLD B10A-7E5C-052D-F540
 TEST(PowerRails, DisableDrivesTheLineLow)
 {
     FakeGpioPin pin;
@@ -148,7 +148,7 @@ TEST(PowerRails, DisableDrivesTheLineLow)
     AnalogGate gate{rails, AnalogPins::fromSource(analog.source)};
     EXPECT_TRUE(gate.enableAnalog(kCommand, kPowerOnMs).has_value());
     EXPECT_TRUE(gate.shutDown().has_value());
-    EXPECT_EQ(pin.outputLevel(), 0);
+    EXPECT_EQ(pin.outputLevel(), core::PinLevel::Low);
     EXPECT_FALSE(rails.analogEnabled());
 }
 

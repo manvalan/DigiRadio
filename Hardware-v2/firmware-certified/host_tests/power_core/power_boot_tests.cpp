@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B653-23CF-314C-4E59
+// uses-cert: stamp-file GOLD 0C35-ACEC-FF88-4630
 /// @file
 /// Host tests of the start-up order of the power chapter.
 
@@ -33,22 +33,24 @@ std::string writeEntry(std::uint8_t reg)
 }
 
 /// Enable line that writes its drives into the shared log.
-// uses-cert: stamp GOLD 83A5-213C-8C95-5438
+// uses-cert: stamp GOLD 7378-418C-E005-5CCF
 class LoggingPin final : public platform::IGpioPin {
 public:
     // uses-cert: stamp GOLD F29C-359E-5080-1639
     explicit LoggingPin(Log& log) : log_{log} {}
 
-    // uses-cert: stamp GOLD AEBC-2AA2-7CD2-ABCA
+    // uses-cert: stamp GOLD C140-DA23-AE05-0F84
     [[nodiscard]] platform::PlatformStatus setOutput(
-        std::uint8_t level) override
+        core::PinLevel level) override
     {
-        log_.emplace_back(level == 0 ? kLogEnableLow : kLogEnableHigh);
+        log_.emplace_back(level == core::PinLevel::Low
+                              ? kLogEnableLow
+                              : kLogEnableHigh);
         return inner.setOutput(level);
     }
 
-    // uses-cert: stamp GOLD 0E8B-D1DC-926C-10FA
-    [[nodiscard]] platform::PlatformResult<std::uint8_t> readLevel()
+    // uses-cert: stamp GOLD E7BD-C7D1-E062-8A52
+    [[nodiscard]] platform::PlatformResult<core::PinLevel> readLevel()
         const override
     {
         return inner.readLevel();

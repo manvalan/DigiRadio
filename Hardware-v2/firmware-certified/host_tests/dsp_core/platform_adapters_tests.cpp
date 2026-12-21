@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5FF8-2A0E-B36C-8792
+// uses-cert: stamp-file GOLD 4A78-873E-E84B-C2A1
 /// @file
 /// Host tests of the DSP ports over the platform interfaces, run through the
 /// platform fakes.
@@ -204,7 +204,7 @@ TEST(PlatformErrors, MapToTheDspCauses)
     EXPECT_EQ(dsp::toDspError(PlatformError::Driver), DspError::Spi);
 }
 
-// uses-cert: stamp GOLD 09FE-7878-DA91-5AF4
+// uses-cert: stamp GOLD 61A2-8E6E-DDAE-6622
 TEST(GpioDspPins, DriveTheirOwnLineToTheRightLevel)
 {
     FakeGpioPin reset;
@@ -212,13 +212,13 @@ TEST(GpioDspPins, DriveTheirOwnLineToTheRightLevel)
     GpioDspPins pins{reset, selfBoot};
     ASSERT_TRUE(pins.holdSelfBootLow().has_value());
     EXPECT_EQ(selfBoot.state(), FakeGpioPin::PinState::Output);
-    EXPECT_EQ(selfBoot.outputLevel(), 0);
+    EXPECT_EQ(selfBoot.outputLevel(), core::PinLevel::Low);
     EXPECT_TRUE(reset.calls().empty());
     ASSERT_TRUE(pins.holdReset().has_value());
     EXPECT_EQ(reset.state(), FakeGpioPin::PinState::Output);
-    EXPECT_EQ(reset.outputLevel(), 0);
+    EXPECT_EQ(reset.outputLevel(), core::PinLevel::Low);
     ASSERT_TRUE(pins.releaseReset().has_value());
-    EXPECT_EQ(reset.outputLevel(), 1);
+    EXPECT_EQ(reset.outputLevel(), core::PinLevel::High);
     EXPECT_EQ(selfBoot.calls().size(), 1U);
 }
 

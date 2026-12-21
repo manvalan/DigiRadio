@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CF83-11FD-4F97-54B9
+// uses-cert: stamp-file GOLD B10C-880C-5BFD-C93C
 /// @file
 /// The steps of one boot, in the order of the legacy driver.
 #pragma once
@@ -15,7 +15,7 @@
 namespace radio {
 
 /// One attempt to boot: every step is checked against the boot limit.
-// uses-cert: stamp GOLD 14C0-30FB-984E-0C00
+// uses-cert: stamp GOLD 50E4-16C8-6A54-050E
 class BootSequence {
 public:
     /// Both must outlive the sequence.
@@ -53,7 +53,7 @@ private:
     [[nodiscard]] RadioResult<PartInfo> askPartInfo();
 
     /// Writes the RSTB level, Gpio on failure.
-    [[nodiscard]] RadioStatus driveRstb(std::uint8_t level);
+    [[nodiscard]] RadioStatus driveRstb(core::PinLevel level);
 
     const BootPorts& ports_;
     const BootDeadline& deadline_;

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FB5D-30C3-BFB4-F965
+// uses-cert: stamp-file GOLD 2974-29C5-5E40-41A3
 /// @file
 /// ESP-IDF implementation of one GPIO pin.
 #pragma once
@@ -6,13 +6,14 @@
 #include <cstdint>
 
 #include "core/gpio_number.hpp"
+#include "core/pin_level.hpp"
 #include "platform/gpio_pin.hpp"
 #include "platform/platform_error.hpp"
 
 namespace platform_shell {
 
 /// One GPIO of the ESP32. Compiled for the target only.
-// uses-cert: stamp GOLD EF6F-16BD-11B9-E062
+// uses-cert: stamp GOLD 1BCE-97DF-FF6E-06BA
 class IdfGpioPin final : public platform::IGpioPin {
 public:
     /// Names the GPIO without touching the hardware.
@@ -26,11 +27,11 @@ public:
     /// input stays enabled, so that
     /// readLevel reads the driven line.
     [[nodiscard]] platform::PlatformStatus setOutput(
-        std::uint8_t level) override;
+        core::PinLevel level) override;
 
-    /// Level on the line: 0 or 1. ESP-IDF reports no error for this read,
+    /// Level on the line. ESP-IDF reports no error for this read,
     /// and a pin whose input was never enabled reads 0.
-    [[nodiscard]] platform::PlatformResult<std::uint8_t> readLevel()
+    [[nodiscard]] platform::PlatformResult<core::PinLevel> readLevel()
         const override;
 
     /// Removes the pulls and makes the pin an input, so the line floats.
