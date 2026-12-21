@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C7A8-38F5-FB6B-BBEC
+// uses-cert: stamp-file GOLD A05E-E7F9-55B5-7E7A
 /// @file
 /// Change of the audio source.
 
@@ -6,7 +6,7 @@
 
 namespace svc {
 
-// uses-cert: stamp GOLD 28C1-6150-D4B1-2BFD
+// uses-cert: stamp GOLD ECF8-8343-4F7E-37AB
 SourceSelector::SourceSelector(ISourceRoute& route, IMute& mute,
                                const IAnalogStatus& analog,
                                AudioSource initial)
@@ -14,7 +14,7 @@ SourceSelector::SourceSelector(ISourceRoute& route, IMute& mute,
 {
 }
 
-// uses-cert: stamp GOLD 1360-2CA3-C72F-3F70
+// uses-cert: stamp GOLD 7E80-32B2-CD00-A0C8
 std::expected<void, SourceError> SourceSelector::select(AudioSource source)
 {
     if (!analog_.analogOn()) {
@@ -23,17 +23,19 @@ std::expected<void, SourceError> SourceSelector::select(AudioSource source)
     if (source == current_) {
         return {};
     }
+    if (!mute_.mute()) {
+        return std::unexpected(SourceError::MuteFailed);
+    }
     return switchMuted(source);
 }
 
-// uses-cert: stamp GOLD A18D-9735-2206-2D5E
+// uses-cert: stamp GOLD 42CC-E95E-C070-30CD
 AudioSource SourceSelector::current() const noexcept { return current_; }
 
-// uses-cert: stamp GOLD 5F5E-A6B5-7806-EFA8
+// uses-cert: stamp GOLD D040-EF12-7D59-AAB7
 std::expected<void, SourceError> SourceSelector::switchMuted(
     AudioSource source)
 {
-    static_cast<void>(mute_.mute());
     static_cast<void>(route_.route(source));
     static_cast<void>(mute_.unmute());
     current_ = source;

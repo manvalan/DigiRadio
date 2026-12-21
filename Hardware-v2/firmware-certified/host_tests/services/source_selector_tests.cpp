@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD EBB4-C432-32F6-7755
+// uses-cert: stamp-file GOLD 2B22-4E32-C277-159E
 /// @file
 /// Tests of the source selection on fake ports.
 #include <gtest/gtest.h>
@@ -131,6 +131,17 @@ TEST_F(SourceSelectorFixture, SameSourceSucceedsWithoutCalls)
 {
     EXPECT_TRUE(selector_.select(AudioSource::Fm).has_value());
     EXPECT_TRUE(log_.empty());
+}
+
+// uses-cert: stamp GOLD 56AF-ECC7-09DF-120E
+TEST_F(SourceSelectorFixture, FailedMuteStopsBeforeTheRoute)
+{
+    mute_.muteAnswer = std::unexpected(SourceError::MuteFailed);
+
+    EXPECT_EQ(selector_.select(AudioSource::Dab),
+              std::unexpected(SourceError::MuteFailed));
+    EXPECT_EQ(log_, CallLog{Call::Mute});
+    EXPECT_EQ(selector_.current(), AudioSource::Fm);
 }
 
 }  // namespace

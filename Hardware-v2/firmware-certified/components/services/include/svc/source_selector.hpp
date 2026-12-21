@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7040-5ABF-2815-1260
+// uses-cert: stamp-file GOLD 6B9B-9EC1-833B-ACFE
 /// @file
 /// Change of the audio source, silent and only with the analog supply on.
 #pragma once
@@ -11,7 +11,7 @@
 namespace svc {
 
 /// Keeps the current source and changes it through the ports.
-// uses-cert: stamp GOLD E11C-F503-0C3A-ACD2
+// uses-cert: stamp GOLD 56EE-ACCB-D578-7448
 class SourceSelector {
 public:
     /// Starts on the source already routed. The ports must outlive this.
@@ -25,7 +25,7 @@ public:
     [[nodiscard]] AudioSource current() const noexcept;
 
 private:
-    /// Routes the source between mute and unmute.
+    /// Routes the source on a muted output, then unmutes.
     [[nodiscard]] std::expected<void, SourceError> switchMuted(
         AudioSource source);
 
