@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A313-F296-91AF-9E73
+// uses-cert: stamp-file GOLD EA94-C39F-8502-3775
 /// @file
 /// The two tuners of the service, forgotten whenever the chip restarts.
 #pragma once
@@ -15,7 +15,7 @@
 namespace radio {
 
 /// Owner of the FM and DAB tuners. About 4 KB: keep it static.
-// uses-cert: stamp GOLD AE45-2F65-B900-4A10
+// uses-cert: stamp GOLD A952-433A-D31A-F534
 class RadioTuners {
 public:
     /// The references must outlive the tuners.
@@ -35,8 +35,9 @@ public:
     /// Tunes DAB; the service that played is gone with the old ensemble.
     [[nodiscard]] RadioStatus tuneDab(DabChannel channel);
 
-    /// Starts a service and remembers it. NotReady, without using the bus,
-    /// when no list is loaded.
+    /// Starts a service and remembers it, after stopping the one that
+    /// plays. Without using the bus: NotReady when no list is loaded,
+    /// UnknownService when the list does not have it.
     [[nodiscard]] RadioStatus startService(const DabServiceRef& service);
 
     /// Stops what was started; Ok when nothing plays.

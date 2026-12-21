@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DD45-4EE2-B07C-4D9B
+// uses-cert: stamp-file GOLD 79AD-4971-7051-ECAC
 /// @file
 /// Sample values of the radio health tests.
 #pragma once
@@ -29,6 +29,7 @@ constexpr auto kErrorNames =
         {radio::RadioError::Bus, "bus"},
         {radio::RadioError::Gpio, "gpio"},
         {radio::RadioError::AnalogOff, "analog_off"},
+        {radio::RadioError::UnknownService, "unknown_service"},
     });
 
 /// Longest value one BLE attribute carries, the tag that security 2 adds to

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AFE6-6377-85F5-39EE
+// uses-cert: stamp-file GOLD CE99-EFD0-8D18-572D
 /// @file
 /// Errors of the Si4684 radio code, and the result type it returns.
 #pragma once
@@ -36,10 +36,12 @@ enum class RadioError : std::uint8_t {
     Gpio,
     /// The analog section is off: the chip was not touched.
     AnalogOff,
+    /// The service and component are not in the loaded list.
+    UnknownService,
 };
 
 /// The last value of RadioError: move it when a value is added after it.
-constexpr RadioError kLastRadioError = RadioError::AnalogOff;
+constexpr RadioError kLastRadioError = RadioError::UnknownService;
 
 /// Value of a radio operation, or the reason it failed.
 template <typename T>

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C008-DDD0-C003-71CE
+// uses-cert: stamp-file GOLD FB7C-F225-FDC3-4BA8
 /// @file
 /// Host tests of the DAB services and of the refresh of the radio service.
 
@@ -12,9 +12,17 @@ namespace {
 
 using radio_test::ServiceRig;
 
-/// A service of the canned ensemble.
-constexpr radio::DabServiceRef kService{radio_test::kServiceId,
-                                        radio_test::kComponentId};
+/// A service of the canned ensemble, and another of its components.
+constexpr radio::DabServiceRef kService{radio_test::kFirstServiceId,
+                                        radio_test::kFirstComponents[0]};
+constexpr radio::DabServiceRef kOtherComponent{
+    radio_test::kFirstServiceId, radio_test::kFirstComponents[1]};
+
+/// A service and a component that the ensemble does not have.
+constexpr radio::DabServiceRef kNoSuchService{
+    radio_test::kServiceId, radio_test::kFirstComponents[0]};
+constexpr radio::DabServiceRef kNoSuchComponent{
+    radio_test::kFirstServiceId, radio_test::kComponentId};
 
 /// Tunes DAB and loads the list: the start of every service test.
 // uses-cert: stamp GOLD 18CC-8BEF-79B5-5704
@@ -90,6 +98,41 @@ TEST(RadioServiceDab, StartThenStop)
                     .outcome.has_value());
     const std::vector<std::uint32_t> expected = {radio_test::kSeenStart,
                                                  radio_test::kSeenStop};
+    EXPECT_EQ(rig.opcodes(), expected);
+}
+
+/// A service or component outside the list is refused: no byte goes out
+/// and what plays goes on.
+// uses-cert: stamp GOLD AF56-F625-9756-062A
+TEST(RadioServiceDab, StartingWhatIsNotListedIsRefused)
+{
+    ServiceRig rig;
+    prepare(rig);
+    ASSERT_TRUE(rig.service.handle(radio::command::StartService{kService})
+                    .outcome.has_value());
+    rig.bench.journal.clear();
+    for (const auto& wanted : {kNoSuchService, kNoSuchComponent}) {
+        const auto status =
+            rig.service.handle(radio::command::StartService{wanted});
+        expectError(status, radio::RadioError::UnknownService);
+    }
+    EXPECT_TRUE(rig.opcodes().empty());
+}
+
+/// Starting a second service stops the one that plays first.
+// uses-cert: stamp GOLD 9C8E-911E-DAD3-122A
+TEST(RadioServiceDab, StartStopsThePreviousService)
+{
+    ServiceRig rig;
+    prepare(rig);
+    ASSERT_TRUE(rig.service.handle(radio::command::StartService{kService})
+                    .outcome.has_value());
+    rig.bench.journal.clear();
+    ASSERT_TRUE(
+        rig.service.handle(radio::command::StartService{kOtherComponent})
+            .outcome.has_value());
+    const std::vector<std::uint32_t> expected = {radio_test::kSeenStop,
+                                                 radio_test::kSeenStart};
     EXPECT_EQ(rig.opcodes(), expected);
 }
 
