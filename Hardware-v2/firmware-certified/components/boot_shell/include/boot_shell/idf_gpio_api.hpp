@@ -10,7 +10,7 @@
 namespace boot_shell {
 
 /// Forwards the GPIO calls to ESP-IDF. Compiled for the target only.
-// uses-cert: stamp GOLD A546-F3A7-865B-C6CF
+// uses-cert: stamp GOLD D556-BC1F-2371-D0F5
 class IdfGpioApi final : public IEspGpioApi {
 public:
     /// Configures the pin as an input with the pull-up enabled.

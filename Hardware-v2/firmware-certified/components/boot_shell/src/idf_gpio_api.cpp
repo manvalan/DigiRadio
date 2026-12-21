@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 51DC-ACCD-4DFE-2142
+// uses-cert: stamp-file GOLD FE15-70BB-7E4E-F600
 /// @file
 /// ESP-IDF forwarders of the GPIO seam. The pin configuration is the one the
 /// BOOT button needs: an input with the pull-up enabled and no interrupt.
@@ -12,7 +12,7 @@
 
 namespace boot_shell {
 
-// uses-cert: stamp GOLD 2F93-7CE1-E208-22A6
+// uses-cert: stamp GOLD 40D1-3A6A-3A23-ACF3
 EspResult<void> IdfGpioApi::configureInputPullUp(std::uint8_t pin)
 {
     const gpio_config_t config{
@@ -21,6 +21,7 @@ EspResult<void> IdfGpioApi::configureInputPullUp(std::uint8_t pin)
         .pull_up_en = GPIO_PULLUP_ENABLE,
         .pull_down_en = GPIO_PULLDOWN_DISABLE,
         .intr_type = GPIO_INTR_DISABLE,
+        .hys_ctrl_mode = GPIO_HYS_SOFT_DISABLE,
     };
     return statusOf(gpio_config(&config));
 }
