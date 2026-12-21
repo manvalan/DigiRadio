@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 97AC-D4E0-62F1-C2CE
+// uses-cert: stamp-file GOLD ADDC-7E4E-E8FB-28F5
 /// @file
 /// Host tests of the I2S link state machine.
 
@@ -118,4 +118,35 @@ TEST(I2sLink, AFailedOpenParksThePins)
     EXPECT_EQ(started.error(), I2sError::OpenFailed);
     EXPECT_EQ(rig.link.state(), I2sLinkState::Parked);
     expectPinCalls(rig, {kReleased});
+}
+
+// uses-cert: stamp GOLD 3C3C-1326-0940-551D
+TEST(I2sLink, StopClosesTheChannelBeforeParkingThePins)
+{
+    LinkRig rig;
+    ASSERT_TRUE(rig.link.start().has_value());
+    rig.api.onClose = [&rig] { expectPinCalls(rig, {}); };
+    EXPECT_TRUE(rig.link.stop().has_value());
+    EXPECT_EQ(rig.api.calls, (Calls{"open", "close"}));
+    EXPECT_EQ(rig.link.state(), I2sLinkState::Parked);
+    expectPinCalls(rig, {kReleased});
+}
+
+// uses-cert: stamp GOLD EB33-1FFC-18A9-05C4
+TEST(I2sLink, StopWithoutAChannelOnlyParksThePins)
+{
+    LinkRig rig;
+    EXPECT_TRUE(rig.link.stop().has_value());
+    EXPECT_TRUE(rig.api.calls.empty());
+    expectPinCalls(rig, {kReleased});
+}
+
+// uses-cert: stamp GOLD 4376-285C-B478-86FB
+TEST(I2sLink, StopReportsAPinThatDoesNotFloat)
+{
+    LinkRig rig;
+    rig.din.failNext(platform::PlatformError::Driver);
+    const auto stopped = rig.link.stop();
+    ASSERT_FALSE(stopped.has_value());
+    EXPECT_EQ(stopped.error(), I2sError::IoFailed);
 }

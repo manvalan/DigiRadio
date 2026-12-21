@@ -1,11 +1,11 @@
-// uses-cert: stamp-file GOLD A8D0-BDBD-47DA-7111
+// uses-cert: stamp-file GOLD 7FAF-20B8-94F0-4B3C
 /// @file
 /// The I2S link state machine.
 #include "aio/i2s_link.hpp"
 
 namespace aio {
 
-// uses-cert: stamp GOLD 0041-EF39-0AF5-DA68
+// uses-cert: stamp GOLD 6ACB-363C-7B67-FF00
 I2sStatus I2sLink::start()
 {
     if (!conditions_.optionEnabled()) {
@@ -20,7 +20,7 @@ I2sStatus I2sLink::start()
     return openChannel();
 }
 
-// uses-cert: stamp GOLD 7913-236D-8F34-76C1
+// uses-cert: stamp GOLD E79D-91CB-EF5E-945F
 I2sStatus I2sLink::openChannel()
 {
     if (api_.open(config_)) {
@@ -34,7 +34,7 @@ I2sStatus I2sLink::openChannel()
     return std::unexpected(I2sError::OpenFailed);
 }
 
-// uses-cert: stamp GOLD E355-398E-A8FB-CD16
+// uses-cert: stamp GOLD 9F6B-4B86-429B-5F41
 I2sStatus I2sLink::disable()
 {
     closeIfOpen();
@@ -46,7 +46,7 @@ I2sStatus I2sLink::disable()
     return std::unexpected(I2sError::Disabled);
 }
 
-// uses-cert: stamp GOLD C814-3D3A-842D-E299
+// uses-cert: stamp GOLD 3E97-A95C-7ABA-484B
 void I2sLink::closeIfOpen()
 {
     if (state_ == I2sLinkState::Open) {
@@ -54,7 +54,7 @@ void I2sLink::closeIfOpen()
     }
 }
 
-// uses-cert: stamp GOLD DA12-A12A-3C7F-575B
+// uses-cert: stamp GOLD 61E2-1AF5-B5EF-086A
 I2sStatus I2sLink::parkPins()
 {
     I2sStatus outcome{};
@@ -64,6 +64,14 @@ I2sStatus I2sLink::parkPins()
         }
     }
     return outcome;
+}
+
+// uses-cert: stamp GOLD FC8E-6E3D-84B8-90AB
+I2sStatus I2sLink::stop()
+{
+    closeIfOpen();
+    state_ = I2sLinkState::Parked;
+    return parkPins();
 }
 
 }  // namespace aio
