@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A089-2377-89FA-4EE4
+// uses-cert: stamp-file GOLD 2243-849B-64E9-D5CE
 /// @file
 /// Syntax tokens, member names and value names of the JSON the device sends.
 #pragma once
@@ -150,16 +150,6 @@ constexpr char kJsonChipBt1058[] = "bt1058";
 
 /// Name the legacy app uses for the Bluetooth module, an alias of bt1058.
 constexpr char kJsonChipBt1035Alias[] = "bt1035";
-
-/// Member with the state of the saved station list.
-constexpr char kJsonStationsField[] = "stations";
-
-/// Names of the states of the station list, in the order of
-/// StoredListState.
-constexpr char kJsonListUnknown[] = "unknown";
-constexpr char kJsonListNotLoaded[] = "not_loaded";
-constexpr char kJsonListLoaded[] = "loaded";
-constexpr char kJsonListUnreadable[] = "unreadable";
 
 /// Status of an accepted image or recovery: the board restarts.
 constexpr char kJsonStatusRestarting[] = "restarting";

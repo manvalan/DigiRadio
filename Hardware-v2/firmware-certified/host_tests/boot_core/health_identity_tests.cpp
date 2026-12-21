@@ -1,13 +1,10 @@
-// uses-cert: stamp-file GOLD 2A0C-6EF8-DD4E-4D1B
+// uses-cert: stamp-file GOLD 6429-A93B-AEAD-C9D2
 /// @file
 /// Contract of the health card with the app: HealthResponse of the iOS
 /// client, decoded with a JSON reader.
 
-#include <array>
 #include <string>
-#include <string_view>
 #include <type_traits>
-#include <utility>
 
 #include <gtest/gtest.h>
 
@@ -197,33 +194,6 @@ TEST_F(HealthIdentityTest, KeepsTheCertifiedCardUnchanged)
         health.report(), boot::BuildInfo{kSampleFirmware});
 
     EXPECT_EQ(answer().find(plain.substr(0, plain.size() - 1)), 0U);
-}
-
-/// The state of the saved station list is unknown until a source says it.
-// uses-cert: stamp GOLD D7B1-582B-7256-E271
-TEST_F(HealthIdentityTest, StationsAreUnknownByDefault)
-{
-    const std::string body = answer();
-
-    EXPECT_EQ(decode(body).text("stations").value_or(""), "unknown");
-}
-
-/// Each state of the saved list has its own text.
-// uses-cert: stamp GOLD 879E-5B57-65B3-6B30
-TEST_F(HealthIdentityTest, StationsFollowTheSavedList)
-{
-    const auto states = std::to_array<
-        std::pair<boot::StoredListState, std::string_view>>(
-        {{boot::StoredListState::Unknown, "unknown"},
-         {boot::StoredListState::NotLoaded, "not_loaded"},
-         {boot::StoredListState::Loaded, "loaded"},
-         {boot::StoredListState::Unreadable, "unreadable"}});
-    for (const auto &[state, text] : states) {
-        identity.current.stations = state;
-        const std::string body = answer();
-
-        EXPECT_EQ(decode(body).text("stations").value_or(""), text);
-    }
 }
 
 /// Another method gets no health card.

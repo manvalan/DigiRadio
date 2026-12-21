@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7024-E478-27C0-8170
+// uses-cert: stamp-file GOLD FC27-9457-5351-D6BC
 /// @file
 /// What the app needs to recognise the radio: its identifier, the running
 /// image and the chips that have started.
@@ -48,20 +48,8 @@ struct ChipStates {
     ChipState bt1058 = ChipState::NotVerified;
 };
 
-/// What is known of the list of stations saved on the board.
-enum class StoredListState {
-    /// Nothing has reported it.
-    Unknown,
-    /// Not read yet, or the read failed.
-    NotLoaded,
-    /// The saved list has been read.
-    Loaded,
-    /// The saved bytes cannot be read; only a reset brings the list back.
-    Unreadable
-};
-
 /// The identity of the board at one instant.
-// uses-cert: stamp GOLD CB54-BE58-FE1E-26CB
+// uses-cert: stamp GOLD 3134-BBA5-DB90-3814
 struct AppIdentity {
     /// The identifier read from the EEPROM; empty when it was not read.
     std::optional<Eui64> eui64;
@@ -69,8 +57,6 @@ struct AppIdentity {
     ChipStates chips;
     /// The running image.
     ImageIdentity image{};
-    /// The saved station list.
-    StoredListState stations = StoredListState::Unknown;
 };
 
 /// Read-only source of the identity. A read changes nothing and returns at
