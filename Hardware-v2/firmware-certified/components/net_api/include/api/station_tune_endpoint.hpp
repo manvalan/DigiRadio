@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 114D-080C-B62B-3FB4
+// uses-cert: stamp-file GOLD 50B6-0A7E-BA70-C0E0
 /// @file
 /// The recall of a saved station.
 #pragma once
@@ -24,7 +24,7 @@ namespace api {
 ///
 /// Unlike the legacy firmware it applies no audio profile and does not
 /// remember the position as the last one recalled.
-// uses-cert: stamp GOLD 7470-D756-27B0-66E9
+// uses-cert: stamp GOLD 90E3-CBDE-6416-89D3
 class StationTuneEndpoint final : public boot::IEndpoint {
 public:
     /// Uses the ports and the gate, which must outlive the endpoint.
@@ -40,7 +40,7 @@ public:
         const boot::HttpRequest &request) override;
 
 private:
-    [[nodiscard]] boot::HttpResponse recall(std::size_t index);
+    [[nodiscard]] boot::HttpResponse recall(svc::PresetIndex index);
     [[nodiscard]] std::expected<void, PortFailure> perform(
         const StationRecall &recall);
 

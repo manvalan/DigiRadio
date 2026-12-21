@@ -36,4 +36,5 @@ list(APPEND srcs "src/civil_calendar.cpp"
 list(APPEND srcs "src/utf8_text.cpp" "src/legacy_text.cpp" "src/legacy_station_json.cpp" "src/legacy_stations_codec.cpp" "src/legacy_station_reader.cpp" "src/legacy_list_split.cpp" "src/station_migration.cpp")
 
 idf_component_register(SRCS ${srcs} INCLUDE_DIRS "include"
+                       REQUIRES core radio_core
                        PRIV_REQUIRES ble_maint)

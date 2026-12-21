@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BDDE-AE3E-120C-98D3
+// uses-cert: stamp-file GOLD E2DD-0DCE-3B44-892F
 /// @file
 /// Tests of the delayed saving of the playback state.
 
@@ -45,17 +45,17 @@ void choose(svc::PlaybackMemory& memory, int volumeDb, std::uint32_t nowMs)
 }
 
 /// Puts the bytes under the playback key.
-// uses-cert: stamp GOLD 28EC-1218-C375-D9BB
+// uses-cert: stamp GOLD 1279-ABDC-9CDB-74FD
 void keep(const FakeKeyValueStore& store, const Bytes& bytes)
 {
-    store.state().values[svc::kPlaybackKey] = bytes;
+    store.state().values[svc::StoreKey::Playback] = bytes;
 }
 
 /// What the store holds under the playback key.
-// uses-cert: stamp GOLD 29D9-C208-00F6-76C2
+// uses-cert: stamp GOLD 5327-C190-00EC-0511
 Bytes kept(const FakeKeyValueStore& store)
 {
-    return store.state().values[svc::kPlaybackKey];
+    return store.state().values[svc::StoreKey::Playback];
 }
 
 /// Ticks and expects no failure and that many writes so far.
@@ -231,7 +231,7 @@ TEST(PlaybackMemory, LoadLimitsALoudVolumeAndDoesNotWrite)
     tickExpectingWrites(memory, store, kDueMs, 0);
 }
 
-// uses-cert: stamp GOLD 0124-08D1-5BAF-DBC5
+// uses-cert: stamp GOLD 7B34-886A-FF27-CFE8
 TEST(PlaybackMemory, TheStateIsKeptUnderThePlaybackKey)
 {
     FakeKeyValueStore store;
@@ -240,7 +240,7 @@ TEST(PlaybackMemory, TheStateIsKeptUnderThePlaybackKey)
     tickExpectingWrites(memory, store, kDueMs, 1);
     ASSERT_EQ(store.state().values.size(), 1U);
     EXPECT_EQ(store.state().values.begin()->first,
-              std::string("playback"));
+              svc::StoreKey::Playback);
 }
 
 // Who only reads cannot record a choice (C12).

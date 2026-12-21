@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 227F-FE27-C64B-BC95
+// uses-cert: stamp-file GOLD F1C9-33EC-254F-C3DC
 /// @file
 /// The recall: gate, loaded list, body, tune, play, answer.
 
@@ -20,7 +20,7 @@ constexpr Route kTuneRoute{boot::HttpMethod::Post,
 
 }  // namespace
 
-// uses-cert: stamp GOLD C242-1908-EEFD-BC6A
+// uses-cert: stamp GOLD 9CA8-5350-C866-5F46
 boot::HttpResponse StationTuneEndpoint::handle(
     const boot::HttpRequest &request)
 {
@@ -35,25 +35,29 @@ boot::HttpResponse StationTuneEndpoint::handle(
         return requestErrorResponse(BodyRule::AlwaysMissingField,
                                     index.error());
     }
-    return recall(*index);
-}
-
-// uses-cert: stamp GOLD A1E7-E998-415F-D9C5
-boot::HttpResponse StationTuneEndpoint::recall(std::size_t index)
-{
-    const auto &stations = stations_.list();
-    if (index >= stations.size()) {
+    if (!*index) {
         return stationRefusal(StationChange::Edit,
                               svc::StationListError::NotFound);
     }
-    const auto done = perform(recallOf(stations[index].tuneTarget()));
+    return recall(**index);
+}
+
+// uses-cert: stamp GOLD 6C4F-5AD1-4E16-1ADF
+boot::HttpResponse StationTuneEndpoint::recall(svc::PresetIndex index)
+{
+    const auto &stations = stations_.list();
+    if (index.value() >= stations.size()) {
+        return stationRefusal(StationChange::Edit,
+                              svc::StationListError::NotFound);
+    }
+    const auto done = perform(recallOf(stations[index.value()].tuneTarget()));
     if (!done) {
         return recallFailureResponse(done.error());
     }
     return okResponse(statusAnswer(tokens::kTuned));
 }
 
-// uses-cert: stamp GOLD 1C8A-B79B-2D7D-63BB
+// uses-cert: stamp GOLD 314E-ED8D-D213-F78E
 std::expected<void, PortFailure> StationTuneEndpoint::perform(
     const StationRecall &recall)
 {

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B876-06F8-216A-E68C
+// uses-cert: stamp-file GOLD E1B0-75AC-6E2D-74EB
 /// @file
 /// Loading and delayed writing of the playback state.
 
@@ -57,12 +57,12 @@ PlaybackMemory::PlaybackMemory(IKeyValueStore& store)
 {
 }
 
-// uses-cert: stamp GOLD F3A5-8BE0-E479-99B0
+// uses-cert: stamp GOLD 9B5C-4A46-C44D-AC14
 std::expected<void, PlaybackLoadError> PlaybackMemory::load()
 {
     current_ = PlaybackState::defaults();
     dirtySinceMs_.reset();
-    const auto stored = store_.read(kPlaybackKey);
+    const auto stored = store_.read(StoreKey::Playback);
     if (!stored) {
         return refuse(lossOf(stored.error()));
     }
@@ -130,7 +130,7 @@ std::expected<void, PlaybackError> PlaybackMemory::take(
     return {};
 }
 
-// uses-cert: stamp GOLD 64F6-FFF2-A24B-D048
+// uses-cert: stamp GOLD ED17-6EED-7AC9-9ACF
 std::expected<void, StoreError> PlaybackMemory::tick(
     std::uint32_t nowMs)
 {
@@ -139,7 +139,7 @@ std::expected<void, StoreError> PlaybackMemory::tick(
         return {};
     }
     const auto written =
-        store_.write(kPlaybackKey, PlaybackCodec::encode(current_));
+        store_.write(StoreKey::Playback, PlaybackCodec::encode(current_));
     if (!written) {
         dirtySinceMs_ = nowMs;
         status_.write = PlaybackWrite::Failed;

@@ -1,8 +1,9 @@
-// uses-cert: stamp-file GOLD F190-810A-2CA3-1180
+// uses-cert: stamp-file GOLD A4E7-3207-90EA-264D
 /// @file
 /// Values used by the tests of the playback memory.
 #pragma once
 
+#include "core/quantity.hpp"
 #include <cstddef>
 #include <cstdint>
 
@@ -15,10 +16,10 @@ constexpr int kQuietVolumeDb = -42;
 constexpr int kOtherVolumeDb = -50;
 
 /// The FM frequency of the last station, in kHz.
-constexpr std::uint32_t kStationKhz = 101500;
+constexpr core::Frequency<core::kHz> kStationKhz{101500};
 
 /// A frequency in kHz that is not on the FM raster.
-constexpr std::uint32_t kBadStationKhz = 101533;
+constexpr core::Frequency<core::kHz> kBadStationKhz{101533};
 
 /// A format version that was stored by no radio: the first one, which kept
 /// the position of the station in the list.

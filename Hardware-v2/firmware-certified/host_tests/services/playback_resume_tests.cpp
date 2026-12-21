@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E79E-A2E2-4013-7720
+// uses-cert: stamp-file GOLD 244C-E236-EAE2-E298
 /// @file
 /// Tests of the restore at every switch-on of the analog supply.
 
@@ -48,10 +48,10 @@ std::string selectCall(svc::AudioSource source)
     return "select " + std::to_string(static_cast<int>(source));
 }
 
-// uses-cert: stamp GOLD 8880-C4A4-FCF0-32E7
+// uses-cert: stamp GOLD 227A-AC60-A240-B299
 std::string tuneCall()
 {
-    return "tune " + std::to_string(svc_test::kStationKhz);
+    return "tune " + std::to_string(svc_test::kStationKhz.value());
 }
 
 /// The calls of a whole restore on FM at that volume.

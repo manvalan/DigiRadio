@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 74DB-5A1E-FFFE-74B3
+// uses-cert: stamp-file GOLD 7D5A-68ED-6496-D9DA
 /// @file
 /// Tests of the stored form of the alarms.
 #include <gtest/gtest.h>
@@ -8,12 +8,15 @@
 #include <optional>
 #include <vector>
 
+#include "typed_values.hpp"
 #include "alarm_test_constants.hpp"
 #include "ble_maint/crc32.hpp"
 #include "svc/alarm_schedule_codec.hpp"
 #include "svc/little_endian.hpp"
 
 namespace {
+
+using svc_test::channelOf;
 
 using namespace alarm_test;
 using svc::AlarmSchedule;
@@ -41,12 +44,13 @@ svc::Alarm offAlarm()
 }
 
 /// A schedule with that many alarms, FM, DAB and off in turn.
-// uses-cert: stamp GOLD F336-A2F2-AFF4-78D5
+// uses-cert: stamp GOLD 95A9-B5F9-B921-09F2
 AlarmSchedule scheduleOf(std::size_t count)
 {
     const std::vector<svc::Alarm> kinds{
         radioAlarm(svc::TuneTarget{kFmKhz}),
-        radioAlarm(svc::DabTarget{kDabIndex, kServiceId}), offAlarm()};
+        radioAlarm(svc::DabTarget{channelOf(kDabIndex), kServiceId}),
+        offAlarm()};
     AlarmSchedule schedule;
     for (std::size_t index = 0; index < count; ++index) {
         EXPECT_TRUE(schedule.add(kinds[index % kinds.size()]));
@@ -106,7 +110,7 @@ TEST(AlarmScheduleCodec, ReadsBackNoneOneAndEightAlarms)
     }
 }
 
-// uses-cert: stamp GOLD 6867-03B1-2B87-2D80
+// uses-cert: stamp GOLD 4761-9AC7-A58B-FA42
 TEST(AlarmScheduleCodec, ReadsBackEveryValue)
 {
     const auto read = AlarmScheduleCodec::decode(
@@ -116,7 +120,8 @@ TEST(AlarmScheduleCodec, ReadsBackEveryValue)
     EXPECT_EQ(spec.state, svc::AlarmState::Disabled);
     EXPECT_EQ(spec.time.daysMask, kMondayAndSunday);
     EXPECT_EQ(spec.station,
-              (svc::TuneTarget{svc::DabTarget{kDabIndex, kServiceId}}));
+              (svc::TuneTarget{
+                  svc::DabTarget{channelOf(kDabIndex), kServiceId}}));
     EXPECT_EQ(spec.sound.volumeDb, kLowestVolumeDb);
     EXPECT_EQ(spec.sound.durationMinutes, kLongestMinutes);
     EXPECT_EQ(spec.sound.fadeInSeconds, kLongestFadeSeconds);

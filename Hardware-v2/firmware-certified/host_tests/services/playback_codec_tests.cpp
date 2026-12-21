@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6FBD-2A54-3794-FCD7
+// uses-cert: stamp-file GOLD 749F-B724-D83C-9FEE
 /// @file
 /// Tests of the stored form of the playback state.
 
@@ -7,6 +7,7 @@
 #include <cstdint>
 #include <vector>
 
+#include "typed_values.hpp"
 #include "ble_maint/crc32.hpp"
 #include "playback_test_constants.hpp"
 #include "station_test_constants.hpp"
@@ -15,6 +16,8 @@
 #include "svc/playback_state.hpp"
 
 namespace {
+
+using svc_test::channelOf;
 
 // uses-cert: stamp GOLD CD5F-DB52-EA74-2294
 svc::PlaybackState sampleState()
@@ -132,17 +135,20 @@ svc::PlaybackState stateOn(const svc::TuneTarget& target)
                                        svc::AudioSource::Dab);
 }
 
-// uses-cert: stamp GOLD 94CC-7F19-5665-6EEB
+// uses-cert: stamp GOLD 9A1E-EB03-C0B0-FD3B
 TEST(PlaybackCodec, RoundTripKeepsEveryKindOfTarget)
 {
     using namespace station_test;
     for (const svc::TuneTarget& target :
          {svc::TuneTarget{kHighestFmKhz},
-          svc::TuneTarget{svc::DabTarget{kDabIndex, kServiceId, kComponentId}},
-          svc::TuneTarget{svc::DabTarget{kDabIndex, kServiceId}},
+          svc::TuneTarget{svc::DabTarget{channelOf(kDabIndex), kServiceId,
+                                         kComponentId}},
           svc::TuneTarget{
-              svc::DabTarget{kDabIndex, std::nullopt, kComponentId}},
-          svc::TuneTarget{svc::DabTarget{kHighestDabIndex}}}) {
+              svc::DabTarget{channelOf(kDabIndex), kServiceId}},
+          svc::TuneTarget{svc::DabTarget{channelOf(kDabIndex), std::nullopt,
+                                         kComponentId}},
+          svc::TuneTarget{
+              svc::DabTarget{channelOf(kHighestDabIndex)}}}) {
         const auto decoded = svc::PlaybackCodec::decode(
             svc::PlaybackCodec::encode(stateOn(target)));
         ASSERT_TRUE(decoded.has_value());

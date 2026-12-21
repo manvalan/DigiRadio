@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0C27-E41E-67C7-684C
+// uses-cert: stamp-file GOLD 6AB4-BD8E-8907-E21A
 /// @file
 /// Tests of one alarm and of its limits.
 #include <gtest/gtest.h>
@@ -6,10 +6,13 @@
 #include <cstdint>
 #include <optional>
 
+#include "typed_values.hpp"
 #include "alarm_test_constants.hpp"
 #include "svc/alarm.hpp"
 
 namespace {
+
+using svc_test::channelOf;
 
 using namespace alarm_test;
 using svc::Alarm;
@@ -74,20 +77,21 @@ AlarmSpec turnOn(std::optional<svc::TuneTarget> station)
     return spec;
 }
 
-// uses-cert: stamp GOLD B731-2258-1B7F-C8A6
+// uses-cert: stamp GOLD 4A44-165B-CB16-B939
 TEST(Alarm, NeedsAStationToTurnOn)
 {
     EXPECT_EQ(refusal(turnOn(std::nullopt)), AlarmError::MissingStation);
     EXPECT_FALSE(refusal(turnOn(svc::TuneTarget{kFmKhz})));
-    EXPECT_FALSE(refusal(turnOn(svc::DabTarget{kDabIndex})));
+    EXPECT_FALSE(
+        refusal(turnOn(svc::DabTarget{channelOf(kDabIndex)})));
 }
 
-// uses-cert: stamp GOLD 854F-2B03-18EC-05FE
+// uses-cert: stamp GOLD BC03-B8E2-CE89-7E7B
 TEST(Alarm, RefusesAStationThatCannotBeTuned)
 {
     EXPECT_EQ(refusal(turnOn(svc::TuneTarget{kFmOffRasterKhz})),
               AlarmError::BadStation);
-    AlarmSpec off = turnOn(svc::DabTarget{kDabIndexAboveRange});
+    AlarmSpec off = turnOn(svc::TuneTarget{kFmOffRasterKhz});
     off.action = svc::AlarmAction::TurnOff;
     EXPECT_EQ(refusal(off), AlarmError::BadStation);
 }

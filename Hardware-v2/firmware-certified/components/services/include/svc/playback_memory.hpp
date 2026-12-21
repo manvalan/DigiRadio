@@ -17,7 +17,7 @@
 namespace svc {
 
 /// Remembers what is playing without wearing the flash.
-// uses-cert: stamp GOLD 8AF6-20AE-3706-129B
+// uses-cert: stamp GOLD A437-BD27-1B49-EA1D
 class PlaybackMemory final : public IListenerChoice, public IPlaybackView {
 public:
     /// Starts from the default state. The store must outlive the memory.

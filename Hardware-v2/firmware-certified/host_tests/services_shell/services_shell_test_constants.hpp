@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D271-5681-72F9-8427
+// uses-cert: stamp-file GOLD C4F6-5308-3E47-6261
 /// @file
 /// Values used by the tests of the services shell.
 #pragma once
@@ -10,7 +10,6 @@
 
 namespace services_shell_test {
 
-inline constexpr char kKey[] = "stations";
 /// The key as the fake NVS files it: namespace, slash, key.
 inline constexpr char kStoredKey[] = "dr_svc/stations";
 inline constexpr std::size_t kValueBytes = 32;

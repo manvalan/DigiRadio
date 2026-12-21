@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4FA8-A7F9-498B-0C4D
+// uses-cert: stamp-file GOLD F92D-BD6C-ABDE-0D8D
 /// @file
 /// Limits of the alarms and of the wake-up fade-in.
 #pragma once
@@ -35,9 +35,6 @@ inline constexpr std::uint32_t kMinutesPerHour = 60;
 inline constexpr std::uint32_t kMinutesPerDay = 1440;
 inline constexpr std::uint32_t kDaysPerWeek = 7;
 inline constexpr std::uint32_t kMinutesPerWeek = kDaysPerWeek * kMinutesPerDay;
-
-/// NVS key of the stored alarms.
-inline constexpr char kAlarmsKey[] = "alarms";
 
 /// Version written as the first byte of the stored alarms.
 inline constexpr std::uint8_t kAlarmBlobVersion = 1;

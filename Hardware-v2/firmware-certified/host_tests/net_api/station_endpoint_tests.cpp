@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 68A5-13F7-12A1-D146
+// uses-cert: stamp-file GOLD AF58-44A0-BFCA-1513
 /// @file
 /// The endpoints of the saved stations over a fake store.
 
@@ -25,6 +25,9 @@ constexpr std::string_view kStationBody =
     R"({"name":"X","band":"fm","fm_frequency_khz":101500})";
 constexpr std::string_view kIndexBody = R"({"index":2})";
 constexpr std::string_view kMoveBody = R"({"from":1,"to":0})";
+/// Positions no list of 20 stations can have.
+constexpr std::string_view kBeyondIndexBody = R"({"index":20})";
+constexpr std::string_view kBeyondMoveBody = R"({"from":0,"to":25})";
 
 /// One store error with its reason and the status of each change.
 // uses-cert: stamp GOLD 87C1-2B0F-3804-7CD8
@@ -162,6 +165,19 @@ TEST_F(StationEndpointTest, ReorderNamesBothPositions)
     EXPECT_EQ(gate.asked, commands::CommandId::StationsWrite);
     EXPECT_EQ(store.calls.position, 1U);
     EXPECT_EQ(store.calls.destination, 0U);
+}
+
+// uses-cert: stamp GOLD 55B6-1D45-0616-18FA
+TEST_F(StationEndpointTest, APositionBeyondEveryListIsNotFound)
+{
+    const auto removed = post(removal, kBeyondIndexBody);
+    const auto moved = post(reorder, kBeyondMoveBody);
+
+    EXPECT_EQ(removed.status, HttpStatus::NotFound);
+    EXPECT_EQ(removed.body, errorBody("not_found"));
+    EXPECT_EQ(moved.status, HttpStatus::Conflict);
+    EXPECT_EQ(moved.body, errorBody("not_found"));
+    EXPECT_EQ(store.calls.mutations, 0U);
 }
 
 // uses-cert: stamp GOLD C539-8105-5EDE-ED28

@@ -1052,7 +1052,7 @@ add_library(svc_stations
   ../components/services/src/little_endian.cpp
   ../components/services/src/tune_target_codec.cpp)
 target_include_directories(svc_stations PUBLIC ../components/services/include)
-target_link_libraries(svc_stations PUBLIC ble_maint)
+target_link_libraries(svc_stations PUBLIC core radio_core ble_maint)
 
 add_executable(station_blob_codec_tests services/station_blob_codec_tests.cpp)
 target_link_libraries(station_blob_codec_tests PRIVATE svc_stations
@@ -1279,7 +1279,7 @@ add_library(svc_shell_lib
 target_include_directories(svc_shell_lib PUBLIC
   ../components/services_shell/include
   ../components/services/include)
-target_link_libraries(svc_shell_lib PUBLIC boot_shell_logic)
+target_link_libraries(svc_shell_lib PUBLIC core radio_core boot_shell_logic)
 
 add_executable(nvs_services_store_tests
   services_shell/nvs_services_store_tests.cpp)

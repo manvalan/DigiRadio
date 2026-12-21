@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1C1A-9C62-FA84-154B
+// uses-cert: stamp-file GOLD 4BD2-1CAA-69E5-E773
 /// @file
 /// Tests of the playback state value.
 
@@ -6,12 +6,15 @@
 
 #include <optional>
 
+#include "typed_values.hpp"
 #include "playback_test_constants.hpp"
 #include "station_test_constants.hpp"
 #include "svc/playback_constants.hpp"
 #include "svc/playback_state.hpp"
 
 namespace {
+
+using svc_test::channelOf;
 
 // uses-cert: stamp GOLD 1A25-0A26-F10D-453E
 TEST(PlaybackState, CreateKeepsTheFields)
@@ -38,13 +41,12 @@ TEST(PlaybackState, VolumeOutsideTheRangeIsRefused)
     }
 }
 
-// uses-cert: stamp GOLD 95DD-63C8-6602-DD4A
+// uses-cert: stamp GOLD EFC0-0EDF-640D-4541
 TEST(PlaybackState, ATargetNoStationCouldHaveIsRefused)
 {
     for (const svc::TuneTarget& target :
          {svc::TuneTarget{station_test::kFmOffRasterKhz},
-          svc::TuneTarget{
-              svc::DabTarget{station_test::kDabIndexAboveRange}}}) {
+          svc::TuneTarget{station_test::kFmAboveBandKhz}}) {
         const auto state = svc::PlaybackState::create(
             target, svc_test::kQuietVolumeDb, svc::AudioSource::Fm);
         ASSERT_FALSE(state.has_value());

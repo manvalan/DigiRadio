@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AFF4-B2FD-DCBA-138D
+// uses-cert: stamp-file GOLD 4808-FD4F-3ED4-EBC7
 /// @file
 /// Values of the playback memory: stored format, write delay and volume
 /// limits.
@@ -54,8 +54,5 @@ constexpr int kStartupVolumeMaxDb = -30;
 
 /// Volume of a radio with no stored state, in dB.
 constexpr int kDefaultVolumeDb = kStartupVolumeMaxDb;
-
-/// NVS key of the stored playback state.
-constexpr char kPlaybackKey[] = "playback";
 
 }  // namespace svc

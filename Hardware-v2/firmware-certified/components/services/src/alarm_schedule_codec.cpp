@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1E92-3F29-1631-D086
+// uses-cert: stamp-file GOLD C1AD-E88F-1F4A-BC76
 /// @file
 /// Byte layout of the stored alarms.
 
@@ -20,7 +20,7 @@ namespace svc {
 namespace {
 
 /// Appends the fixed-length record of the alarm.
-// uses-cert: stamp GOLD ACF1-4646-897D-E143
+// uses-cert: stamp GOLD 1A59-D4B7-84E5-00F5
 void appendRecord(std::vector<std::uint8_t>& out, const AlarmSpec& spec)
 {
     for (const int field :
@@ -29,7 +29,11 @@ void appendRecord(std::vector<std::uint8_t>& out, const AlarmSpec& spec)
           static_cast<int>(spec.station.has_value())}) {
         out.push_back(static_cast<std::uint8_t>(field));
     }
-    TuneTargetCodec::append(out, spec.station.value_or(TuneTarget{}));
+    if (spec.station) {
+        TuneTargetCodec::append(out, *spec.station);
+    } else {
+        TuneTargetCodec::appendAbsent(out);
+    }
     out.push_back(static_cast<std::uint8_t>(spec.sound.volumeDb));
     appendWord(out,
                static_cast<std::uint32_t>(spec.sound.durationMinutes));

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1294-BF08-E3D7-62A6
+// uses-cert: stamp-file GOLD 5983-FE87-38B8-02E7
 /// @file
 /// Tests of the stored form of the station list.
 #include <gtest/gtest.h>
@@ -9,6 +9,7 @@
 #include <string_view>
 #include <vector>
 
+#include "typed_values.hpp"
 #include "ble_maint/crc32.hpp"
 #include "station_test_constants.hpp"
 #include "svc/station_blob_codec.hpp"
@@ -17,17 +18,19 @@
 
 namespace {
 
+using svc_test::channelOf;
+
 using namespace station_test;
 using svc::StationBlobCodec;
 using svc::StationBlobError;
 using svc::StationList;
 
 /// An FM station with a preset key.
-// uses-cert: stamp GOLD DDEC-6270-1FE3-AD0D
+// uses-cert: stamp GOLD 8ACB-5416-F689-E8BB
 svc::Station fmStation()
 {
-    return *svc::Station::fm(kHighestFmKhz, *svc::StationName::create(kName),
-                             *svc::PresetSlot::create(kHighestSlot));
+    return *svc::Station::fm(kHighestFmKhz, *svc::StationName::make(kName),
+                             *svc::PresetSlot::make(kHighestSlot));
 }
 
 /// The stored form of a list with that FM station.
@@ -76,10 +79,10 @@ void expectRoundTrip(const StationList& list)
 }
 
 /// A DAB station with that target and no preset key.
-// uses-cert: stamp GOLD 0B03-FDDF-41CB-B13B
+// uses-cert: stamp GOLD AD49-0886-6C9B-90BB
 svc::Station dabStation(svc::DabTarget target)
 {
-    return *svc::Station::dab(target, *svc::StationName::create(kName));
+    return *svc::Station::dab(target, *svc::StationName::make(kName));
 }
 
 /// The FM blob with one byte of its record replaced, resealed.
@@ -101,13 +104,13 @@ void expectCorrupt(const std::vector<std::uint8_t>& bytes)
 }
 
 /// A different FM station for each number, with the longest name.
-// uses-cert: stamp GOLD B4D3-B8E6-3B81-4A02
+// uses-cert: stamp GOLD C6DB-5460-0D3F-F6D7
 svc::Station longNamed(std::size_t number)
 {
     const auto offset =
-        static_cast<std::uint32_t>(number) * kListSpacingKhz;
+        kListSpacingKhz * static_cast<std::int32_t>(number);
     return *svc::Station::fm(kLowestFmKhz + offset,
-                             *svc::StationName::create(kLongestName));
+                             *svc::StationName::make(kLongestName));
 }
 
 }  // namespace
@@ -206,26 +209,27 @@ TEST(StationBlobCodecTest, RoundTripsAnFmStation)
 }
 
 /// A DAB station comes back with service and component.
-// uses-cert: stamp GOLD 143B-B27E-9207-F719
+// uses-cert: stamp GOLD 782E-2ADE-F516-AF59
 TEST(StationBlobCodecTest, RoundTripsADabStationWithServiceAndComponent)
 {
     StationList list;
     ASSERT_TRUE(
-        list.add(dabStation({kDabIndex, kServiceId, kComponentId}))
+        list.add(dabStation({channelOf(kDabIndex), kServiceId, kComponentId}))
             .has_value());
     expectRoundTrip(list);
 }
 
 /// Missing service and component stay missing, together or one at a time.
-// uses-cert: stamp GOLD D66C-1304-E103-0CB5
+// uses-cert: stamp GOLD FB93-F4EE-F250-0743
 TEST(StationBlobCodecTest, RoundTripsDabStationsWithoutServiceOrComponent)
 {
     StationList list;
-    ASSERT_TRUE(list.add(dabStation({kLowestDabIndex})).has_value());
+    ASSERT_TRUE(list.add(dabStation({channelOf(kLowestDabIndex)})).has_value());
     ASSERT_TRUE(
-        list.add(dabStation({kHighestDabIndex, kServiceId})).has_value());
+        list.add(dabStation({channelOf(kHighestDabIndex), kServiceId}))
+            .has_value());
     ASSERT_TRUE(
-        list.add(dabStation({kDabIndex, std::nullopt, kComponentId}))
+        list.add(dabStation({channelOf(kDabIndex), std::nullopt, kComponentId}))
             .has_value());
     expectRoundTrip(list);
 }
@@ -246,14 +250,14 @@ TEST(StationBlobCodecTest, RefusesFieldsThatEncodeNeverWrites)
 
 /// Values outside the limits of a station are refused, also when the DAB
 /// index would be valid once shortened to a byte.
-// uses-cert: stamp GOLD 5B38-7692-CB72-737D
+// uses-cert: stamp GOLD 3147-E23A-5D89-59CE
 TEST(StationBlobCodecTest, RefusesValuesOutsideTheLimits)
 {
     expectCorrupt(patched(svc::kStationTargetOffset, 1));
     expectCorrupt(patched(svc::kStationSlotOffset, kSlotAboveRange));
     expectCorrupt(patched(svc::kStationNameLengthOffset, 0));
     StationList list;
-    ASSERT_TRUE(list.add(dabStation({kDabIndex})).has_value());
+    ASSERT_TRUE(list.add(dabStation({channelOf(kDabIndex)})).has_value());
     auto bytes = StationBlobCodec::encode(list);
     const std::size_t target =
         svc::kStationBlobHeaderBytes + svc::kStationTargetOffset;

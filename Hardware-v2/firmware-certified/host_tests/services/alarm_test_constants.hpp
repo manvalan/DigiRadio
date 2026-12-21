@@ -1,8 +1,9 @@
-// uses-cert: stamp-file GOLD 091C-98A1-F17F-9AFB
+// uses-cert: stamp-file GOLD BDAB-44D5-FFBE-8DE9
 /// @file
 /// Values used by the tests of the alarms.
 #pragma once
 
+#include "core/quantity.hpp"
 #include <cstddef>
 #include <cstdint>
 
@@ -21,8 +22,8 @@ inline constexpr int kDaysAboveRange = 0x80;
 inline constexpr int kHour = 7;
 inline constexpr int kMinute = 30;
 
-inline constexpr std::uint32_t kFmKhz = 100300;
-inline constexpr std::uint32_t kFmOffRasterKhz = 100325;
+inline constexpr core::Frequency<core::kHz> kFmKhz{100300};
+inline constexpr core::Frequency<core::kHz> kFmOffRasterKhz{100325};
 inline constexpr std::uint8_t kDabIndex = 12;
 inline constexpr std::uint8_t kDabIndexAboveRange = 38;
 

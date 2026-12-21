@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7B13-010E-4727-F5B0
+// uses-cert: stamp-file GOLD 52DB-78E9-A793-C257
 /// @file
 /// Byte layout of the stored station list.
 
@@ -90,18 +90,18 @@ std::expected<void, StationBlobError> checkFrame(
 }
 
 /// The preset key of the record, none, or why its number is refused.
-// uses-cert: stamp GOLD 2699-00D2-6DA9-FB14
+// uses-cert: stamp GOLD F04C-43D4-0A35-C56C
 std::expected<std::optional<PresetSlot>, StationError> slotAt(
     std::span<const std::uint8_t> record)
 {
     if (record[kStationHasSlotOffset] == 0) {
         return std::nullopt;
     }
-    return PresetSlot::create(record[kStationSlotOffset]);
+    return PresetSlot::make(record[kStationSlotOffset]);
 }
 
 /// The station of the record with that target.
-// uses-cert: stamp GOLD 2A2C-9E07-A01F-56C7
+// uses-cert: stamp GOLD 1A7A-CD03-3106-0F17
 std::expected<Station, StationError> stationFor(
     const TuneTarget& target, const StationName& name,
     std::optional<PresetSlot> slot)
@@ -109,15 +109,16 @@ std::expected<Station, StationError> stationFor(
     if (const auto* dab = std::get_if<DabTarget>(&target)) {
         return Station::dab(*dab, name, slot);
     }
-    return Station::fm(std::get<std::uint32_t>(target), name, slot);
+    return Station::fm(std::get<core::Frequency<core::kHz>>(target), name,
+                       slot);
 }
 
 /// The station of the record, through the checks of the Station factories.
-// uses-cert: stamp GOLD 63AA-3AE9-44A2-0A5D
+// uses-cert: stamp GOLD 13BE-7368-A863-EE25
 std::expected<Station, StationError> stationAt(
     std::span<const std::uint8_t> record)
 {
-    const auto name = StationName::create(
+    const auto name = StationName::make(
         {reinterpret_cast<const char*>(&record[kStationNameOffset]),
          record[kStationNameLengthOffset]});
     const auto slot = slotAt(record);

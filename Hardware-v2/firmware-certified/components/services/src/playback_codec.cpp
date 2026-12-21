@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6A43-8806-103B-7418
+// uses-cert: stamp-file GOLD 8CE7-CF63-11FF-8C30
 /// @file
 /// Byte layout of the stored playback state.
 
@@ -86,14 +86,18 @@ bool hasKnownFields(std::span<const std::uint8_t> bytes)
 
 }  // namespace
 
-// uses-cert: stamp GOLD CBEA-AD74-EB4C-4C30
+// uses-cert: stamp GOLD 9D2A-4D8E-26BE-FE9F
 std::vector<std::uint8_t> PlaybackCodec::encode(const PlaybackState& state)
 {
     const auto station = state.lastStation();
     std::vector<std::uint8_t> bytes{
         kPlaybackFormatVersion,
         static_cast<std::uint8_t>(station.has_value())};
-    TuneTargetCodec::append(bytes, station.value_or(TuneTarget{}));
+    if (station) {
+        TuneTargetCodec::append(bytes, *station);
+    } else {
+        TuneTargetCodec::appendAbsent(bytes);
+    }
     bytes.push_back(static_cast<std::uint8_t>(state.volumeDb()));
     bytes.push_back(static_cast<std::uint8_t>(state.source()));
     appendWord(bytes, ble_maint::crc32(bytes));
