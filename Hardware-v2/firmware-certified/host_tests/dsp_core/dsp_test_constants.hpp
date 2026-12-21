@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DEEF-10C9-2917-EA42
+// uses-cert: stamp-file GOLD 5683-0070-3B93-ACEF
 /// @file
 /// Expected values of the ADAU1452 host tests, kept here so that the test
 /// sources hold no number.
