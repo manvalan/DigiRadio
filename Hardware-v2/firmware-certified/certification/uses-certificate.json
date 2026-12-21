@@ -22,13 +22,13 @@
   "level": "gold",
   "summary": {
     "module": {
-      "gold": 565
+      "gold": 569
     },
     "class": {
-      "gold": 547
+      "gold": 551
     },
     "function": {
-      "gold": 2123
+      "gold": 2126
     }
   },
   "failures": {},
@@ -41799,6 +41799,110 @@
     },
     {
       "kind": "module",
+      "name": "components/radio_shell/include/radio_shell/idf_flash_chip_api.hpp",
+      "path": "components/radio_shell/include/radio_shell/idf_flash_chip_api.hpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        20
+      ],
+      "sha256": "2ffe63b3da76dc69a76142d1996c06ef0952569d55a84827f07b89bb04253c9e",
+      "metrics": {
+        "length_lines": 20,
+        "max_line_width": 75,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "D8AB-5307-5AB4-B032",
+      "children": [
+        {
+          "kind": "class",
+          "name": "radio_shell::IdfFlashChipApi",
+          "path": "components/radio_shell/include/radio_shell/idf_flash_chip_api.hpp",
+          "language": "cpp",
+          "lines": [
+            13,
+            18
+          ],
+          "sha256": "942e373a3b050a99d07d09278fb15238a6a1bc5ea437f744b502f67c35e6ed11",
+          "metrics": {
+            "field_count": 0,
+            "method_count": 1,
+            "length_lines": 6,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 1
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "3C3F-B3F0-851E-BC74",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/radio_shell/include/radio_shell/idf_rtos_tick_api.hpp",
+      "path": "components/radio_shell/include/radio_shell/idf_rtos_tick_api.hpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        21
+      ],
+      "sha256": "a764ccf79fd1a9e6c31f9f0377c1c47c832cdc47eab4669a86d7c2b2476d107d",
+      "metrics": {
+        "length_lines": 21,
+        "max_line_width": 75,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "7295-DABF-ADDD-3E4C",
+      "children": [
+        {
+          "kind": "class",
+          "name": "radio_shell::IdfRtosTickApi",
+          "path": "components/radio_shell/include/radio_shell/idf_rtos_tick_api.hpp",
+          "language": "cpp",
+          "lines": [
+            12,
+            19
+          ],
+          "sha256": "c98749c92a87b1b1be6cc6e3b41bfae971d375c5c7ce080cd3736dfb1762f54f",
+          "metrics": {
+            "field_count": 0,
+            "method_count": 2,
+            "length_lines": 8,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 2
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "7A26-B48B-2738-4236",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "components/radio_shell/include/radio_shell/radio_clock.hpp",
       "path": "components/radio_shell/include/radio_shell/radio_clock.hpp",
       "language": "cpp",
@@ -42002,6 +42106,205 @@
           "certified": true,
           "stamp": "2107-661A-D52A-882F",
           "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/radio_shell/src/idf_flash_chip_api.cpp",
+      "path": "components/radio_shell/src/idf_flash_chip_api.cpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        17
+      ],
+      "sha256": "0f71fb6bed861380b85f553c4e943356837b39339519d74e4a4be8fba304b549",
+      "metrics": {
+        "length_lines": 17,
+        "max_line_width": 70,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "2DAD-3503-7E18-808E",
+      "children": [
+        {
+          "kind": "class",
+          "name": "radio_shell::IdfFlashChipApi",
+          "path": "components/radio_shell/src/idf_flash_chip_api.cpp",
+          "language": "cpp",
+          "lines": [
+            10,
+            15
+          ],
+          "sha256": "d5c17e5c2fc9885c99c07302631cd13b6ca76f172cda68c4b955593e05ec9aaa",
+          "metrics": {
+            "length_lines": 6
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "8178-E76F-062F-4432",
+          "children": [
+            {
+              "kind": "function",
+              "name": "radio_shell::IdfFlashChipApi::readChip",
+              "path": "components/radio_shell/src/idf_flash_chip_api.cpp",
+              "language": "cpp",
+              "lines": [
+                10,
+                15
+              ],
+              "sha256": "23307b4b4feb1a76e818eb0469a50521bea295ce71884b519de84d75b81c1ba9",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 2,
+                "length_lines": 6,
+                "max_line_width": 70,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "3B2E-29B8-01A8-A138",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/radio_shell/src/idf_rtos_tick_api.cpp",
+      "path": "components/radio_shell/src/idf_rtos_tick_api.cpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        21
+      ],
+      "sha256": "6967216e6e54ed48d5f76c5e7184c24a2fd9cdc765230aba4ea0e175b3cdd291",
+      "metrics": {
+        "length_lines": 21,
+        "max_line_width": 52,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "0555-D6AE-CB28-D913",
+      "children": [
+        {
+          "kind": "class",
+          "name": "radio_shell::IdfRtosTickApi",
+          "path": "components/radio_shell/src/idf_rtos_tick_api.cpp",
+          "language": "cpp",
+          "lines": [
+            11,
+            19
+          ],
+          "sha256": "7a7ef4e417c3ddab71c335bf07eed937d61484c2344045446313261574c84cc2",
+          "metrics": {
+            "length_lines": 9
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "3D34-86CC-AA8E-9FE3",
+          "children": [
+            {
+              "kind": "function",
+              "name": "radio_shell::IdfRtosTickApi::tickPeriodMs",
+              "path": "components/radio_shell/src/idf_rtos_tick_api.cpp",
+              "language": "cpp",
+              "lines": [
+                11,
+                14
+              ],
+              "sha256": "263a6b86cc38583295d902fcd539499d66aa53b89f00731a821a2d603127c363",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 4,
+                "max_line_width": 50,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "424F-21B1-40A0-FECF",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "radio_shell::IdfRtosTickApi::delayTicks",
+              "path": "components/radio_shell/src/idf_rtos_tick_api.cpp",
+              "language": "cpp",
+              "lines": [
+                16,
+                19
+              ],
+              "sha256": "bf3008662feacd97bbc57e1ef9b1a465ce588c849300d518136a1a9b82bac274",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 4,
+                "max_line_width": 52,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "18CC-ED59-873B-AECE",
+              "children": []
+            }
+          ]
         }
       ]
     },
@@ -102900,5 +103203,5 @@
       ]
     }
   ],
-  "certificate_id": "C3FD-56DD-3FA1-13FD"
+  "certificate_id": "6F28-944C-5B81-8D8B"
 }
