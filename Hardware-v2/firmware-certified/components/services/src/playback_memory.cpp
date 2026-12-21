@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D280-95E4-9C64-50F8
+// uses-cert: stamp-file GOLD F862-1C97-FC96-003E
 /// @file
 /// Delayed writing of the playback state.
 
@@ -19,9 +19,12 @@ PlaybackMemory::PlaybackMemory(IPlaybackSink& sink)
 {
 }
 
-// uses-cert: stamp GOLD E2AA-A3E9-F67B-EFB2
+// uses-cert: stamp GOLD CA07-82A7-FE04-3C99
 void PlaybackMemory::change(const PlaybackState& state, std::uint32_t nowMs)
 {
+    if (state == current_) {
+        return;
+    }
     current_ = state;
     unsavedSinceMs_ = nowMs;
 }

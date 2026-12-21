@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 20DE-DE9E-C947-F5FD
+// uses-cert: stamp-file GOLD EF37-7C27-F7B8-541A
 /// @file
 /// Tests of the delayed saving of the playback state.
 
@@ -105,6 +105,16 @@ TEST(PlaybackMemory, TheDelayHoldsAcrossTheCounterWrap)
     EXPECT_EQ(sink.attempts, 0);
     memory.tick(due);
     EXPECT_EQ(sink.attempts, 1);
+}
+
+// uses-cert: stamp GOLD 3EFB-C64F-5897-0F2E
+TEST(PlaybackMemory, AnEqualStateIsNotAChange)
+{
+    RecordingSink sink;
+    svc::PlaybackMemory memory(sink);
+    memory.change(svc::PlaybackState::defaults(), svc_test::kFirstChangeMs);
+    memory.tick(svc_test::kFirstChangeMs + svc::kPlaybackWriteDelayMs);
+    EXPECT_EQ(sink.attempts, 0);
 }
 
 }  // namespace
