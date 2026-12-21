@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4134-6D52-4CE0-D989
+// uses-cert: stamp-file GOLD 35F0-A120-3B98-8B53
 /// @file
 /// In-memory fakes of the ADAU1452 ports. Pins, delay and bus write into one
 /// shared log, so a test can check the order across all of them.
@@ -6,6 +6,8 @@
 
 #include <algorithm>
 #include <array>
+#include <atomic>
+#include <chrono>
 #include <cstddef>
 #include <cstdint>
 #include <expected>
@@ -20,6 +22,7 @@
 #include "dsp/analog_power.hpp"
 #include "dsp/board_options.hpp"
 #include "dsp/core_probe_port.hpp"
+#include "dsp/dsp_clock.hpp"
 #include "dsp/dsp_constants.hpp"
 #include "dsp/dsp_delay.hpp"
 #include "dsp/dsp_pins.hpp"
@@ -260,14 +263,18 @@ private:
 };
 
 /// Core that is running until a test stops it.
-// uses-cert: stamp GOLD 1A8A-DD55-D6C7-BB14
+// uses-cert: stamp GOLD 3CDF-2F52-0BAE-2ED9
 class FakeCoreProbe : public ICoreProbe {
 public:
     /// Models a stopped core.
     // uses-cert: stamp GOLD 2957-18DC-19DA-43A3
     void stop() noexcept { running_ = false; }
 
-    /// The running word, or CoreNotRunning once stopped.
+    /// Models a core that runs again.
+    // uses-cert: stamp GOLD 594F-2ECE-D77B-E17B
+    void start() noexcept { running_ = true; }
+
+    /// The running word, or CoreNotRunning while stopped.
     [[nodiscard]] std::expected<CoreStatusWord, DspError>
     // uses-cert: stamp GOLD EF2E-00D2-5B00-743C
     check() const override
@@ -280,6 +287,32 @@ public:
 
 private:
     bool running_ = true;
+};
+
+/// Clock that reads what the test set; it may be read from another thread.
+// uses-cert: stamp GOLD D740-3749-F8EB-294D
+class FakeDspClock : public IDspClock {
+public:
+    /// Moves the clock to this time since boot.
+    // uses-cert: stamp GOLD 184F-570E-B0B2-67D4
+    void set(std::uint32_t milliseconds) noexcept { now_ = milliseconds; }
+
+    /// Lets time pass.
+    // uses-cert: stamp GOLD DF92-B40B-0FDA-0F10
+    void advance(std::chrono::milliseconds by) noexcept
+    {
+        now_ += by.count();
+    }
+
+    /// The reading.
+    // uses-cert: stamp GOLD 3B39-8BF2-B212-8C8F
+    [[nodiscard]] BootInstant now() const override
+    {
+        return BootInstant{std::chrono::milliseconds{now_.load()}};
+    }
+
+private:
+    std::atomic<std::int64_t> now_{0};
 };
 
 /// Board options that answer what a test put there. Untouched, the option

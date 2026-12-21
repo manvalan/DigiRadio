@@ -1,15 +1,17 @@
-// uses-cert: stamp-file GOLD 1D89-91C9-53CE-76A6
+// uses-cert: stamp-file GOLD 91B6-AD8D-830D-0F60
 /// @file
 /// The DSP service on fake hardware, shared by the host tests of the
 /// service and of its task tick.
 #pragma once
 
+#include <chrono>
 #include <cstdint>
 #include <fstream>
 #include <iterator>
 #include <utility>
 #include <vector>
 
+#include "dsp/core_probe.hpp"
 #include "dsp/dsp_service.hpp"
 #include "dsp_test_constants.hpp"
 #include "fakes.hpp"
@@ -65,7 +67,7 @@ private:
 };
 
 /// The fake hardware.
-// uses-cert: stamp GOLD 2619-A7A7-DBC4-E95A
+// uses-cert: stamp GOLD F741-2E6C-6358-228F
 struct Board {
     /// Calls on the fakes.
     dsp::fakes::CallLog log;
@@ -79,10 +81,26 @@ struct Board {
     dsp::fakes::FakeAdauBus bus{log};
     /// Registers over the bus.
     dsp::AdauRegisters registers{bus};
+    /// Time since boot.
+    dsp::fakes::FakeDspClock clock;
+};
+
+/// What the service is built from, over the fake hardware.
+// uses-cert: stamp GOLD 99A7-9142-7D91-AF55
+struct Parts {
+    /// The fake hardware.
+    Board& board;
+    /// SPI-mode start.
+    dsp::AdauBoot boot{board.registers,
+                       {board.pins, board.delay, board.power}};
+    /// Program download.
+    dsp::ProgramLoader loader{board.bus, board.delay};
+    /// Core probe of the service and the controls.
+    dsp::CoreProbe probe{board.registers};
 };
 
 /// The service with the real boot and loader, over an image.
-// uses-cert: stamp GOLD 6252-4D3C-D90A-8079
+// uses-cert: stamp GOLD 7677-2B13-8D1A-B6B0
 struct Bench {
     /// A chip that answers as a healthy one.
     // uses-cert: stamp GOLD 7136-2068-852D-810C
@@ -94,6 +112,18 @@ struct Bench {
         serve(dsp::test::kSerialByte50Address,
               dsp::test::kExportSerialByte);
         board.delay.watch(service);
+    }
+
+    /// One step of the service at the time of the clock.
+    // uses-cert: stamp GOLD 1334-5BF7-89C4-5010
+    void step() { service.step(board.clock.now()); }
+
+    /// One step after this much time.
+    // uses-cert: stamp GOLD DF61-AEA8-52F5-B132
+    void stepAfter(std::chrono::milliseconds wait)
+    {
+        board.clock.advance(wait);
+        step();
     }
 
     /// Forces the value of a register of the chip.
@@ -111,14 +141,12 @@ struct Bench {
     Buffer bytes;
     /// The parsed program.
     dsp::ProgramImage image{*dsp::ProgramImage::parse(bytes)};
-    /// SPI-mode start.
-    dsp::AdauBoot boot{board.registers,
-                       {board.pins, board.delay, board.power}};
-    /// Program download.
-    dsp::ProgramLoader loader{board.bus, board.delay};
+    /// Start, download and probe.
+    Parts parts{board};
     /// The service under test.
-    dsp::DspService service{{board.power, boot, loader, image, options,
-                             board.registers, board.pins}};
+    dsp::DspService service{{board.power, parts.boot, parts.loader, image,
+                             options, board.registers, board.pins},
+                            parts.probe};
 };
 
 }  // namespace dsp::test

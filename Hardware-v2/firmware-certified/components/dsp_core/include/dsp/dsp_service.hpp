@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9E18-C422-6CBF-80C1
+// uses-cert: stamp-file GOLD 81A9-6E84-19A4-5B2A
 /// @file
 /// The composition step of the ADAU1452: brings the chip up once when the
 /// analog supply is on. It never switches that supply, never writes an
@@ -15,12 +15,13 @@
 #include "dsp/adau_registers.hpp"
 #include "dsp/analog_power.hpp"
 #include "dsp/board_options.hpp"
-#include "dsp/core_probe.hpp"
+#include "dsp/boot_instant.hpp"
+#include "dsp/core_probe_port.hpp"
+#include "dsp/core_watch.hpp"
 #include "dsp/dsp_error.hpp"
 #include "dsp/dsp_pins.hpp"
 #include "dsp/program_image.hpp"
 #include "dsp/program_loader.hpp"
-#include "dsp/run_state.hpp"
 
 namespace dsp {
 
@@ -55,23 +56,30 @@ struct DspServicePorts {
     IDspPins& pins;
 };
 
-/// One attempt for each time the analog supply comes on. step() and
-/// running() use the SPI bus, so they belong to the task that owns it;
-/// state(), lastError() and heartbeat() may be asked from any task.
-// uses-cert: stamp GOLD 8AAB-A76E-00AA-9A46
-class DspService final : public IDspRunState {
+/// One attempt for each time the analog supply comes on, then watch over
+/// the running core. step() and core() belong to the task that owns the SPI
+/// bus; state(), lastError() and heartbeat() may be asked from any task.
+// uses-cert: stamp GOLD B5BB-567D-438C-189C
+class DspService final {
 public:
-    /// Starts in AnalogOff and touches nothing.
-    // uses-cert: stamp GOLD D595-E416-D29D-4F76
-    explicit DspService(DspServicePorts ports) noexcept
-        : ports_(ports), probe_(ports.registers) {}
+    /// Starts in AnalogOff and touches nothing. The ports and the probe must
+    /// outlive the service.
+    // uses-cert: stamp GOLD 1D4D-977E-F937-B7C3
+    DspService(DspServicePorts ports, const ICoreProbe& probe) noexcept
+        : ports_(ports), watch_(probe) {}
 
     /// One cooperative tick. The first tick that sees the supply on runs the
-    /// whole bring-up, blocking until it ends in Running or Failed. A tick
-    /// that sees the supply off goes back to AnalogOff and releases the start
-    /// pins: once for each loss of the supply, the first tick included. A
-    /// release that fails is tried again at the next tick.
-    void step();
+    /// whole bring-up, blocking until it ends in Running or Failed. In
+    /// Running it watches the core: a lost core ends in Failed with
+    /// CoreNotRunning, until the supply has been off. A tick that sees the
+    /// supply off goes back to AnalogOff and releases the start pins: once
+    /// for each loss of the supply, the first tick included. A release that
+    /// fails is tried again at the next tick.
+    void step(BootInstant now);
+
+    /// What is known of the core.
+    // uses-cert: stamp GOLD 9349-119D-1BF3-CD7E
+    [[nodiscard]] CoreView core() const { return watch_.view(); }
 
     /// Where the service stands.
     // uses-cert: stamp GOLD E1DB-3BC3-685E-5CC5
@@ -91,17 +99,15 @@ public:
         return heartbeat_.load();
     }
 
-    /// True only in Running, with the supply on and a healthy core read now.
-    [[nodiscard]] bool running() const override;
-
 private:
     void goOff();
     void bringUp();
+    void supervise(BootInstant now);
     std::expected<void, DspError> download(Esp32I2s option);
     void conclude(const std::expected<void, DspError>& outcome);
 
     DspServicePorts ports_;
-    CoreProbe probe_;
+    CoreWatch watch_;
     std::atomic<DspState> state_{DspState::AnalogOff};
     std::atomic<std::optional<DspError>> lastError_{};
     std::atomic<std::uint32_t> heartbeat_{0};
