@@ -19,6 +19,6 @@ jobs:
           USES_RULES_CACHE: ${{ github.workspace }}/Hardware-v2/firmware-certified/.uses-rules
       - run: uses-certifier check
       - run: |
-          cmake -S host_tests -B host_tests/build
-          cmake --build host_tests/build
-          ctest --test-dir host_tests/build --output-on-failure
+          cmake -S host_tests -B "$RUNNER_TEMP/host-build"
+          cmake --build "$RUNNER_TEMP/host-build"
+          ctest --test-dir "$RUNNER_TEMP/host-build" --output-on-failure

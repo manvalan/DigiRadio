@@ -44,8 +44,11 @@ The first build step is "Checking code certification".
 
 ## Host tests
 
-    cmake -S host_tests -B host_tests/build && cmake --build host_tests/build
-    ctest --test-dir host_tests/build
+    cmake -S host_tests -B /tmp/host-build && cmake --build /tmp/host-build
+    ctest --test-dir /tmp/host-build
+
+Build outside the source tree: the dependencies downloaded into a build
+folder inside the project would be seen as uncertified sources.
 
 ## Known limits
 
