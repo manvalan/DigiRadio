@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BEAF-A0CF-0897-B826
+// uses-cert: stamp-file GOLD 29C3-8216-2A51-DEB1
 /// @file
 /// Host tests of the board health source: every field of the report comes
 /// from its live or recorded source, and a read changes nothing.
@@ -22,7 +22,9 @@
 #include "boot_shell/idf_ota_sink.hpp"
 #include "boot_shell/task_constants.hpp"
 #include "fake_boot_parts.hpp"
+#include "../boot_core/roam_test_constants.hpp"
 #include "fake_esp_http_api.hpp"
+#include "roaming_rig.hpp"
 #include "fake_timing_apis.hpp"
 #include "shell_fixture.hpp"
 #include "shell_test_constants.hpp"
@@ -41,7 +43,7 @@ using boot_shell_test::productionImage;
 
 /// Fixture: a board whose sources the tests drive. The slots are the real
 /// slot table over the fake flash, so the slot facts read the flash.
-// uses-cert: stamp GOLD 5A61-FA98-19EE-8EB9
+// uses-cert: stamp GOLD EA62-4CEC-621D-BF42
 class BoardHealthFixture : public boot_shell_test::OtaFixture {
 protected:
     /// Reads the health report of the board.
@@ -81,9 +83,11 @@ protected:
     boot_shell_test::RecordRig records_;
     boot_shell_test::RuntimeRig runtime_;
     fakes::FakeBootStateQuery image_;
+    boot_shell_test::RoamingRig roaming_;
     boot_shell::BoardHealthSource health_{
         boot_shell::LiveSources{runtime_.clock, runtime_.station,
-                                rig_.server, runtime_.monitor},
+                                rig_.server, runtime_.monitor,
+                                roaming_.radio, roaming_.service},
         boot_shell::RecordSources{records_.guard, records_.history,
                                   table_, image_}};
 };
@@ -262,4 +266,27 @@ TEST_F(BoardHealthFixture, FailedCounterWriteIsReportedAsError)
     records_.history.failWrites();
     records_.guard.recordBoot();
     EXPECT_EQ(report().historyError, HistoryError::WriteFailed);
+}
+
+/// The joined node in the report comes from the roaming seam.
+// uses-cert: stamp GOLD 4572-6C02-CEAF-8AC1
+TEST_F(BoardHealthFixture, TheLinkComesFromTheRoamingSeam)
+{
+    EXPECT_FALSE(report().radio.link.has_value());
+    roaming_.api.state.link = boot::LinkInfo{
+        roam_test::kWeak, roam_test::kCurrent, roam_test::kChannel};
+    ASSERT_TRUE(report().radio.link.has_value());
+    EXPECT_EQ(report().radio.link->bssid, roam_test::kCurrent);
+}
+
+/// The failures of the roaming service are in the report.
+// uses-cert: stamp GOLD EB28-E2FB-C4A6-AD06
+TEST_F(BoardHealthFixture, TheRoamingFailureIsReported)
+{
+    roaming_.api.state.link = boot::LinkInfo{
+        roam_test::kWeak, roam_test::kCurrent, roam_test::kChannel};
+    roaming_.api.state.scanCode = boot_shell::kEspFail;
+    roaming_.service.tick(roam_test::kStart);
+    ASSERT_TRUE(report().radio.roam.lastError.has_value());
+    EXPECT_EQ(*report().radio.roam.lastError, boot::BootError::ScanFailed);
 }
