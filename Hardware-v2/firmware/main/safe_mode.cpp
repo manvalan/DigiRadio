@@ -164,8 +164,14 @@ void startWifi()
 
     std::array<std::uint8_t, 6> mac = {};
     (void)esp_read_mac(mac.data(), ESP_MAC_WIFI_SOFTAP);
+#if CONFIG_DIGIRADIO_PIN_TEST
+    // Not the safe marker: recovery must never take this image for a safe one.
+    std::snprintf(gApSsid, sizeof(gApSsid), "DigiRadio-PIN-%02X%02X",
+                  mac[4], mac[5]);
+#else
     std::snprintf(gApSsid, sizeof(gApSsid), "DigiRadio-SAFE-%02X%02X",
                   mac[4], mac[5]);
+#endif
 
     wifi_config_t ap = {};
     std::strncpy(reinterpret_cast<char*>(ap.ap.ssid), gApSsid,
@@ -349,8 +355,21 @@ void holdTask(void* arg)
  * with the weakest drive (about 5 mA), then float it again. For checking
  * each ESP32 pad with a meter. Analog side off only.
  */
+#if CONFIG_DIGIRADIO_PIN_TEST
+// Every GPIO that leaves the module and reaches a net on the v2 board.
+// Left out: GPIO19 (ENABLE_ANALOG: use /api/analog), GPIO61 (BOOT strap,
+// button), USB D+/D- (pads 40/41, not GPIOs), UART0 58/59 (unwired),
+// flash/PSRAM (inside the module).
+constexpr std::array<int, 27> kProbePins = {
+    1, 2, 3, 7, 10, 11, 12, 13, 14, 15, 16, 17, 20, 21, 22, 37,
+    42, 46, 47, 48, 50, 51, 52, 53, 54, 55, 0};
+constexpr int kProbeCount = 26;
+#else
 constexpr std::array<int, 9> kProbePins = {7, 10, 11, 16, 37, 42, 46, 47, 48};
+constexpr int kProbeCount = 9;
+#endif
 bool gPinBusy = false;
+int gPinSeconds = 20;
 
 void pinTask(void* arg)
 {
@@ -363,8 +382,9 @@ void pinTask(void* arg)
     gpio_set_level(pin, level);
     gpio_set_direction(pin, GPIO_MODE_OUTPUT);
     gpio_set_level(pin, level);
-    ESP_LOGW(kTag, "GPIO%d driven %d for 20 s", static_cast<int>(pin), level);
-    vTaskDelay(pdMS_TO_TICKS(20000));
+    ESP_LOGW(kTag, "GPIO%d driven %d for %d s", static_cast<int>(pin), level,
+             gPinSeconds);
+    vTaskDelay(pdMS_TO_TICKS(gPinSeconds * 1000));
     gpio_set_direction(pin, GPIO_MODE_DISABLE);
     gpio_set_pull_mode(pin, GPIO_FLOATING);
     ESP_LOGW(kTag, "GPIO%d released", static_cast<int>(pin));
@@ -386,23 +406,42 @@ esp_err_t handlePin(httpd_req_t* req)
             level = value[0] == '0' ? 0 : 1;
         }
     }
-    if (std::find(kProbePins.begin(), kProbePins.end(), pin) == kProbePins.end()) {
+    int seconds = 20;
+#if CONFIG_DIGIRADIO_PIN_TEST
+    if (httpd_query_key_value(query, "sec", value, sizeof(value)) == ESP_OK) {
+        seconds = std::clamp(std::atoi(value), 1, 300);
+    }
+#endif
+    const auto last = kProbePins.begin() + kProbeCount;
+    if (std::find(kProbePins.begin(), last, pin) == last) {
+#if CONFIG_DIGIRADIO_PIN_TEST
+        return httpd_resp_send_err(req, HTTPD_400_BAD_REQUEST,
+                                   "gpio=1|2|3|7|10-17|20-22|37|42|46-48|50-55");
+#else
         return httpd_resp_send_err(req, HTTPD_400_BAD_REQUEST,
                                    "gpio=7|10|11|16|37|42|46|47|48");
+#endif
     }
+#if !CONFIG_DIGIRADIO_PIN_TEST
     if (gAnalogOn) {
         return httpd_resp_send_err(req, HTTPD_400_BAD_REQUEST,
                                    "analog side must be off");
     }
+#endif
     if (gPinBusy) {
         return httpd_resp_sendstr(req, "busy");
     }
     gPinBusy = true;
+    gPinSeconds = seconds;
     (void)xTaskCreate(pinTask, "pin_probe", 2048,
                       reinterpret_cast<void*>(
                           static_cast<intptr_t>(pin | (level << 8))),
                       5, nullptr);
-    return httpd_resp_sendstr(req, "{\"driven_sec\":20}");
+    const std::string reply =
+        "{\"gpio\":" + std::to_string(pin) + ",\"level\":"
+        + std::to_string(level) + ",\"driven_sec\":"
+        + std::to_string(seconds) + "}";
+    return httpd_resp_sendstr(req, reply.c_str());
 }
 
 /**
@@ -1522,6 +1561,11 @@ void rebootTask(void* /*arg*/)
 
 esp_err_t handleOta(httpd_req_t* req)
 {
+#if CONFIG_DIGIRADIO_PIN_TEST
+    // The other slot holds the safe image: this test image never writes it.
+    return httpd_resp_send_err(req, HTTPD_403_FORBIDDEN,
+                               "{\"error\":\"pin test image: no OTA\"}");
+#endif
     const esp_partition_t* target = esp_ota_get_next_update_partition(nullptr);
     if (target == nullptr || req->content_len <= 0
         || static_cast<size_t>(req->content_len) > target->size) {
@@ -1692,8 +1736,13 @@ void run()
     loadFsLast();
     suiteResume();
 
+#if CONFIG_DIGIRADIO_PIN_TEST
+    // Line-test image: never confirmed. Any reset rolls back to the safe one.
+    ESP_LOGW(kTag, "pin test image: NOT confirmed, rollback on next reset");
+#else
     // This image is the known-good fallback: keep it even with rollback on.
     (void)esp_ota_mark_app_valid_cancel_rollback();
+#endif
 
     while (true) {
         vTaskDelay(pdMS_TO_TICKS(30000));

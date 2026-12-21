@@ -9,6 +9,17 @@ config DIGIRADIO_SAFE_MODE
         only serves a setup access point, a Wi-Fi form and POST
         /api/system/ota. It never halts on a missing chip.
 
+config DIGIRADIO_PIN_TEST
+    bool "Line-test image: /api/pin drives every wired GPIO"
+    depends on DIGIRADIO_SAFE_MODE
+    default n
+    help
+        Temporary diagnostic image for the production slot. /api/pin?gpio=N
+        &level=0|1&sec=S drives any wired GPIO (not ENABLE_ANALOG, not BOOT)
+        for S seconds (1-300), also with the analog side on. The AP is
+        DigiRadio-PIN-xxxx, so it is never taken for a safe image, and it
+        never confirms itself: any reset rolls back to the safe image.
+
 config DIGIRADIO_I2C_SDA_GPIO
     int "I2C SDA GPIO"
     default 51
