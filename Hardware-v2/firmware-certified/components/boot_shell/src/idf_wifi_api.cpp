@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD ED81-2E3A-E6BE-23F0
+// uses-cert: stamp-file GOLD 3393-31C5-AF7D-C14C
 /// @file
 /// ESP-IDF forwarders of the Wi-Fi station seam. Each method is a short run
 /// of ESP-IDF calls; no event handler is registered.
@@ -12,6 +12,7 @@
 #include <string>
 #include <string_view>
 
+#include "boot/wifi_roam_constants.hpp"
 #include "boot_shell/esp_constants.hpp"
 #include "boot_shell/esp_result.hpp"
 #include "boot_shell/esp_values.hpp"
@@ -70,6 +71,22 @@ EspResult<void> startRadio()
     return statusOf(esp_wifi_start());
 }
 
+/// Sets how the station looks for a node in a mesh network: every channel,
+/// the strongest node, a floor for the signal, and 802.11k, 802.11v and MBO.
+// uses-cert: stamp GOLD 3D05-C2C7-D0B2-C165
+void applyJoinSettings(wifi_sta_config_t& sta)
+{
+    const boot::StaJoinSettings& settings = boot::kStaJoinSettings;
+    sta.scan_method = settings.scanAllChannels ? WIFI_ALL_CHANNEL_SCAN
+                                               : WIFI_FAST_SCAN;
+    sta.sort_method = settings.sortBySignal ? WIFI_CONNECT_AP_BY_SIGNAL
+                                            : WIFI_CONNECT_AP_BY_SECURITY;
+    sta.threshold.rssi = settings.minRssiDbm;
+    sta.rm_enabled = settings.radioMeasurements ? 1 : 0;
+    sta.btm_enabled = settings.transitionManagement ? 1 : 0;
+    sta.mbo_enabled = settings.multiBandOperation ? 1 : 0;
+}
+
 }  // namespace
 
 // uses-cert: stamp GOLD C79A-6DB6-7E38-F649
@@ -84,7 +101,7 @@ EspResult<void> IdfWifiApi::setTxPowerQuarterDbm(std::int8_t quarterDbm)
     return statusOf(esp_wifi_set_max_tx_power(quarterDbm));
 }
 
-// uses-cert: stamp GOLD ABCC-351F-5108-3099
+// uses-cert: stamp GOLD 1D17-2F6C-DD87-501D
 EspResult<void> IdfWifiApi::configure(std::string_view ssid,
                                       std::string_view password)
 {
@@ -94,6 +111,7 @@ EspResult<void> IdfWifiApi::configure(std::string_view ssid,
     if (!password.empty()) {
         config.sta.threshold.authmode = WIFI_AUTH_WPA2_PSK;
     }
+    applyJoinSettings(config.sta);
     return statusOf(esp_wifi_set_config(WIFI_IF_STA, &config));
 }
 

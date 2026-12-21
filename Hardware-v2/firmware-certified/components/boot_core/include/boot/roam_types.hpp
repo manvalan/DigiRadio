@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6006-CAF7-E901-CE4C
+// uses-cert: stamp-file GOLD B3F9-59FA-3759-FF21
 /// @file
 /// What the station knows about the nodes of its network.
 #pragma once
@@ -23,6 +23,23 @@ struct ApCandidate {
     std::int8_t rssi;
     /// Radio channel of the node.
     std::uint8_t channel;
+};
+
+/// How the station looks for the node to join in a mesh network.
+// uses-cert: stamp GOLD 96D4-8DDB-92AB-F3FC
+struct StaJoinSettings {
+    /// Scan every channel before joining, not only until the first match.
+    bool scanAllChannels;
+    /// Take the strongest of the matching nodes.
+    bool sortBySignal;
+    /// Weakest signal accepted for a join, in dBm.
+    std::int8_t minRssiDbm;
+    /// 802.11k radio measurements: the node can suggest neighbours.
+    bool radioMeasurements;
+    /// 802.11v transition management: the node can ask to move.
+    bool transitionManagement;
+    /// MBO: the station tells the node what it prefers.
+    bool multiBandOperation;
 };
 
 /// The node the station is joined to.

@@ -494,6 +494,10 @@ target_link_libraries(esp_wifi_roaming_tests PRIVATE boot_shell_fakes
   GTest::gtest_main)
 add_test(NAME esp_wifi_roaming_tests COMMAND esp_wifi_roaming_tests)
 
+add_executable(sta_join_settings_tests boot_core/sta_join_settings_tests.cpp)
+target_link_libraries(sta_join_settings_tests PRIVATE boot_core GTest::gtest_main)
+add_test(NAME sta_join_settings_tests COMMAND sta_join_settings_tests)
+
 include(../cmake/FetchRules.cmake)
 uses_rules_fetch("${CMAKE_CURRENT_SOURCE_DIR}/..")
 execute_process(COMMAND uses-certifier cmake-module
