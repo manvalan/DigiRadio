@@ -1,0 +1,89 @@
+# uses-cert: stamp-file GOLD 6C8B-CFD8-36AE-F105
+"""Tests of the cell map generator on a synthetic PARAM header."""
+
+import contextlib
+import io
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+sys.dont_write_bytecode = True
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+import cell_map_constants as cells  # noqa: E402
+import cell_map_samples as samples  # noqa: E402
+import image_constants as const  # noqa: E402
+import make_cell_map  # noqa: E402
+
+
+# uses-cert: stamp GOLD 45D8-2F17-9836-8360
+class CellMapTest(unittest.TestCase):
+    """The generator goes through its command line."""
+
+    # uses-cert: stamp GOLD 1AA3-3C65-63EF-FD59
+    def setUp(self):
+        """Creates an empty export folder."""
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        self.folder = Path(folder.name)
+        self.output = self.folder / "cells.hpp"
+
+    # uses-cert: stamp GOLD 45D8-45AA-D32A-FE62
+    def _write_export(self, text):
+        """Puts the text where the export keeps its PARAM header."""
+        name = const.EXPORT_STEM + cells.PARAM_SUFFIX
+        (self.folder / name).write_text(text, encoding="utf-8")
+
+    # uses-cert: stamp GOLD FB92-1140-EF1F-7B62
+    def _run(self, text=samples.PARAM_HEADER, extra=()):
+        """Generates from the header text; returns status and errors."""
+        self._write_export(text)
+        arguments = [
+            "--export", str(self.folder), "--output", str(self.output)]
+        with contextlib.redirect_stderr(io.StringIO()) as errors:
+            status = make_cell_map.main(arguments + list(extra))
+        return status, errors.getvalue()
+
+    # uses-cert: stamp GOLD E927-4CDB-DDC7-78C7
+    def test_every_cell_becomes_a_constant(self):
+        """The header holds a banner and one constant per cell."""
+        status, _ = self._run()
+        self.assertEqual(status, 0)
+        text = self.output.read_text(encoding="utf-8")
+        self.assertIn("GENERATED", text)
+        for line in samples.EXPECTED_LINES:
+            self.assertIn(line, text)
+
+    # uses-cert: stamp GOLD BC4A-818D-4D61-255F
+    def test_missing_or_oversized_cell_is_refused(self):
+        """Nothing is written and the reason is printed."""
+        damages = (
+            (samples.MISSING_NAME, samples.RENAMED),
+            (samples.IN_RANGE, samples.OUT_OF_RANGE),
+        )
+        for old, new in damages:
+            with self.subTest(new=new):
+                text = samples.PARAM_HEADER.replace(old, new)
+                status, message = self._run(text)
+                self.assertEqual(status, 1)
+                self.assertIn("make_cell_map:", message)
+                self.assertFalse(self.output.exists())
+
+    # uses-cert: stamp GOLD 18ED-A6CD-6947-7332
+    def test_comparison_ignores_only_certification_stamps(self):
+        """A stamped copy passes; a changed address does not."""
+        self._run()
+        text = self.output.read_text(encoding="utf-8")
+        committed = self.folder / "committed.hpp"
+        compare = ("--compare", str(committed))
+        committed.write_text(samples.STAMP_LINE + text, encoding="utf-8")
+        self.assertEqual(self._run(extra=compare)[0], 0)
+        committed.write_text(text.replace("= 11;", "= 12;"), encoding="utf-8")
+        status, message = self._run(extra=compare)
+        self.assertEqual(status, 1)
+        self.assertIn("differs", message)
+
+
+if __name__ == "__main__":
+    unittest.main()

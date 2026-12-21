@@ -1,0 +1,52 @@
+// uses-cert: stamp-file GOLD A30C-9D0A-6FB4-565A
+/// @file
+/// Levels, waits and cell pairs of the audio controls. Values only: no
+/// function lives here.
+#pragma once
+
+#include <cstdint>
+
+#include "dsp/cell_map_v5_constants.hpp"
+#include "dsp/dsp_constants.hpp"
+#include "dsp/safeload_writer.hpp"
+
+namespace dsp {
+
+/// Volume of the program right after its download (export default).
+constexpr double kStartVolumeDb = -6.0;
+
+/// Lowest audible volume; anything below it is silence.
+constexpr double kMinVolumeDb = -80.0;
+
+/// Highest volume accepted.
+constexpr double kMaxVolumeDb = 0.0;
+
+/// Level that stands for silence, just under the audible range.
+constexpr double kSilenceVolumeDb = kMinVolumeDb - 1;
+
+/// Largest change of one step of the volume ramp.
+constexpr double kVolumeStepDb = 3.0;
+
+/// Wait between two steps of the volume ramp.
+constexpr std::uint32_t kVolumeStepWaitMs = 20;
+
+/// Wait after a safeload trigger: more than one audio frame.
+constexpr std::uint32_t kSafeloadSettleMs = 1;
+
+/// Wait for the hardware slew of the source mute before switching.
+constexpr std::uint32_t kSourceMuteSlewMs = 20;
+
+/// Word of a mute cell that silences the signal.
+constexpr std::int32_t kMuteClosed = 0;
+
+/// Word of a mute cell that passes the signal: 1.0 in 8.24.
+constexpr std::int32_t kMuteOpen = std::int32_t{1} << kFixedFractionBits;
+
+/// Master volume cells.
+constexpr StereoCells kMasterVolCells{kCellMasterVolLeft, kCellMasterVolRight};
+
+/// Source mute cells.
+constexpr StereoCells kSourceMuteCells{
+    kCellSourceMuteLeft, kCellSourceMuteRight};
+
+}  // namespace dsp

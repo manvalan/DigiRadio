@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6028-CCF3-35A9-F948
+// uses-cert: stamp-file GOLD ED90-B020-1AC3-DAFC
 /// @file
 /// Power-up sequence of the BT1058: pins, waits and the sign of life.
 #pragma once
@@ -13,9 +13,9 @@ namespace bt1058 {
 /// it on: it only follows it.
 enum class AnalogState { Off, On };
 
-/// Whether the module has said it is alive since the pins went high: its
-/// banner, or OK to an AT.
-enum class ModuleSignal { Silent, Heard };
+/// What the module has shown since the last step: nothing, a sign of life
+/// (its banner, or OK to an AT), or, once ready, that it stopped answering.
+enum class ModuleSignal { Silent, Heard, Lost };
 
 /// Where the sequence is.
 enum class BtPhase {
@@ -42,8 +42,8 @@ struct BtSignals {
 
 /// Drives the module through reset and power-up, on the time it is given
 /// (32-bit milliseconds, with wrap). With the analog supply off it drives
-/// nothing: both pins are released.
-// uses-cert: stamp GOLD 52A0-93D3-D177-6836
+/// nothing: both pins are released, from the very first step.
+// uses-cert: stamp GOLD 830D-52B1-031E-1FC9
 class BtPowerSequencer {
 public:
     /// Works on the pins, which must outlive it.
@@ -65,10 +65,16 @@ private:
     void finishReset(std::uint32_t nowMs);
     void waitForModule(std::uint32_t nowMs, ModuleSignal module);
     void waitToRetry(std::uint32_t nowMs);
+    void watchReady(std::uint32_t nowMs, ModuleSignal module);
+    void giveUp(std::uint32_t nowMs);
     [[nodiscard]] std::uint32_t resetLowMs() const noexcept;
+
+    /// Whether the pins have been released since the last power-down.
+    enum class PinsReleased { No, Yes };
 
     IBtPins& pins_;
     BtPhase phase_ = BtPhase::Off;
+    PinsReleased released_ = PinsReleased::No;
     std::uint32_t phaseStartMs_ = 0;
     bool afterFailure_ = false;
 };
