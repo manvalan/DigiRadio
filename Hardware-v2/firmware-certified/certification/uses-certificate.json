@@ -22,13 +22,13 @@
   "level": "gold",
   "summary": {
     "module": {
-      "gold": 939
+      "gold": 942
     },
     "class": {
-      "gold": 914
+      "gold": 916
     },
     "function": {
-      "gold": 3974
+      "gold": 3985
     }
   },
   "failures": {},
@@ -71267,11 +71267,11 @@
       "language": "cpp",
       "lines": [
         2,
-        51
+        54
       ],
-      "sha256": "1d31ad663ddeb854f33377bfb2941d9602d12e5a19a789fca63488b75958079c",
+      "sha256": "d30afcf7d14d9df610d224959d7bbfc4b3095fc19b73dc470be893fff2f57adb",
       "metrics": {
-        "length_lines": 50,
+        "length_lines": 53,
         "max_line_width": 73,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -71282,8 +71282,60 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "BB53-28A2-B87E-A933",
+      "stamp": "103E-880F-17F4-E960",
       "children": []
+    },
+    {
+      "kind": "module",
+      "name": "components/radio_health/include/radio_health/radio_health_section.hpp",
+      "path": "components/radio_health/include/radio_health/radio_health_section.hpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        33
+      ],
+      "sha256": "d87832559f672a154d78a51b662a85851c68a977bb79baa3a02711b5ebf3d367",
+      "metrics": {
+        "length_lines": 33,
+        "max_line_width": 74,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "5AB6-F6FA-39EE-B23D",
+      "children": [
+        {
+          "kind": "class",
+          "name": "radio_health::RadioHealthSection",
+          "path": "components/radio_health/include/radio_health/radio_health_section.hpp",
+          "language": "cpp",
+          "lines": [
+            17,
+            31
+          ],
+          "sha256": "42865e5dbffcbcf9432ca9347f508746754b5fb9b7fa681dd0bb47f2e8cdc4e2",
+          "metrics": {
+            "field_count": 1,
+            "method_count": 3,
+            "length_lines": 15,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 3
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "3D65-6761-187D-E0CC",
+          "children": []
+        }
+      ]
     },
     {
       "kind": "module",
@@ -71588,6 +71640,158 @@
           "certified": true,
           "stamp": "2B7B-2CFA-E32C-E0E2",
           "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/radio_health/src/radio_health_section.cpp",
+      "path": "components/radio_health/src/radio_health_section.cpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        27
+      ],
+      "sha256": "20f9e7fe02412b30c60878655899073f4b1d7605769a82cb27eb45139927e4a6",
+      "metrics": {
+        "length_lines": 27,
+        "max_line_width": 70,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "D72B-CE23-A593-C822",
+      "children": [
+        {
+          "kind": "class",
+          "name": "radio_health::RadioHealthSection",
+          "path": "components/radio_health/src/radio_health_section.cpp",
+          "language": "cpp",
+          "lines": [
+            11,
+            25
+          ],
+          "sha256": "2fe9e7617dbb0de95299fa77dbd8521fb069ad5fa330eb1050c3242e2bcd66b3",
+          "metrics": {
+            "length_lines": 15
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "B06D-D9C3-1C7C-F9CE",
+          "children": [
+            {
+              "kind": "function",
+              "name": "radio_health::RadioHealthSection::RadioHealthSection",
+              "path": "components/radio_health/src/radio_health_section.cpp",
+              "language": "cpp",
+              "lines": [
+                11,
+                15
+              ],
+              "sha256": "5084be59d5369943c4c963f89e8ca3b53c34c877a7e465c5ef13372e5de33081",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 5,
+                "max_line_width": 52,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "DF55-77D6-821D-471D",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "radio_health::RadioHealthSection::name",
+              "path": "components/radio_health/src/radio_health_section.cpp",
+              "language": "cpp",
+              "lines": [
+                17,
+                20
+              ],
+              "sha256": "d87d98251564e0861aaf7db2cc86d8200a35588de7e0d520d4982f99f4d04c1c",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 4,
+                "max_line_width": 49,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "8ABC-CC18-61A7-82CF",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "radio_health::RadioHealthSection::renderValue",
+              "path": "components/radio_health/src/radio_health_section.cpp",
+              "language": "cpp",
+              "lines": [
+                22,
+                25
+              ],
+              "sha256": "55fe4f68f3197e86d947436f3098f4be1dc2b57f1d36eb8db363a86d5865943d",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 4,
+                "max_line_width": 66,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "086C-9FC5-5853-4D38",
+              "children": []
+            }
+          ]
         }
       ]
     },
@@ -174742,6 +174946,312 @@
     },
     {
       "kind": "module",
+      "name": "host_tests/radio_health/radio_health_section_tests.cpp",
+      "path": "host_tests/radio_health/radio_health_section_tests.cpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        103
+      ],
+      "sha256": "31735585982ee0ab783d41a821c27c17df58445d9370f3f997435d392ae21470",
+      "metrics": {
+        "length_lines": 103,
+        "max_line_width": 77,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "2CD8-B7E7-1EBC-F3B0",
+      "children": [
+        {
+          "kind": "function",
+          "name": "bootedFmRadio",
+          "path": "host_tests/radio_health/radio_health_section_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            18,
+            25
+          ],
+          "sha256": "2b35fd94b3ab2f7dccdc9699b3f3ddf03e88f6773be17989b5b72c31854b6943",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 0,
+            "length_lines": 8,
+            "max_line_width": 62,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "2603-CBA7-CF98-5949",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "widestDab",
+          "path": "host_tests/radio_health/radio_health_section_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            28,
+            37
+          ],
+          "sha256": "a5920578dc75b5705808d13919d16b3a7bc1a6539d9578778850369d318c761f",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 0,
+            "length_lines": 10,
+            "max_line_width": 60,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "C1F8-1A4F-9126-AC05",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(RadioHealthSection,isTheRadioMember)",
+          "path": "host_tests/radio_health/radio_health_section_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            39,
+            44
+          ],
+          "sha256": "d0a208e915960bcf39f16bf4852c2f2e0ab67520391591a27cdcc1245fd364d5",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 6,
+            "max_line_width": 58,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "1917-6F8D-390D-73B0",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(RadioHealthSection,rendersARadioThatIsNotBooted)",
+          "path": "host_tests/radio_health/radio_health_section_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            46,
+            54
+          ],
+          "sha256": "25ecf72ad82a2a393a900765720860ca3b988a04a607a6ff1d077aac15802d36",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 9,
+            "max_line_width": 77,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "1960-4935-EF39-4D87",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(RadioHealthSection,rendersABootedRadio)",
+          "path": "host_tests/radio_health/radio_health_section_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            56,
+            63
+          ],
+          "sha256": "b334999f7dc6b8d310035dcebfa9e04998f218fa56c4ccdb5b695ccd6fbe2613",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 8,
+            "max_line_width": 76,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "C1B9-9815-EDEA-1C23",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(RadioHealthSection,rendersTheErrorOfTheRadio)",
+          "path": "host_tests/radio_health/radio_health_section_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            65,
+            74
+          ],
+          "sha256": "441bbdd20942a6a9f8773db77894ca803d52a62ac98b42dc8b2999970dc00e01",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 10,
+            "max_line_width": 75,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "3916-CC62-D5C2-A9FA",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(RadioHealthSection,isWrittenInTheCard)",
+          "path": "host_tests/radio_health/radio_health_section_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            76,
+            86
+          ],
+          "sha256": "2fb62be889a62a2acfa412ecfc7b4f144c1caf4903dfe5aeabc1bbee5e8d3e6c",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 11,
+            "max_line_width": 75,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 5,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "BD69-D90D-7EBD-B94F",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(RadioHealthSection,fitsTheLimitAtItsLongest)",
+          "path": "host_tests/radio_health/radio_health_section_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            88,
+            101
+          ],
+          "sha256": "957f45bd65dff4fb50069756a9cce975e20c6205243df9e8329457569b10b863",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 14,
+            "max_line_width": 63,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "D8C9-A4BB-503D-DA4B",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "host_tests/services/alarm_ramp_tests.cpp",
       "path": "host_tests/services/alarm_ramp_tests.cpp",
       "language": "cpp",
@@ -186834,5 +187344,5 @@
       ]
     }
   ],
-  "certificate_id": "7F9D-78A2-9F14-6730"
+  "certificate_id": "549D-0838-2075-1EC1"
 }

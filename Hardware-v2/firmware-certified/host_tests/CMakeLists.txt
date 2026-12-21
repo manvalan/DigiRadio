@@ -875,7 +875,8 @@ target_link_libraries(radio_health_tests PRIVATE radio_core GTest::gtest_main)
 add_test(NAME radio_health_tests COMMAND radio_health_tests)
 
 add_library(radio_health
-  ../components/radio_health/src/health_member.cpp)
+  ../components/radio_health/src/health_member.cpp
+  ../components/radio_health/src/radio_health_section.cpp)
 target_include_directories(radio_health PUBLIC
   ../components/radio_health/include)
 target_link_libraries(radio_health PUBLIC boot_core radio_core)
@@ -885,6 +886,13 @@ target_include_directories(health_member_tests PRIVATE radio_core)
 target_link_libraries(health_member_tests PRIVATE radio_health
   GTest::gtest_main)
 add_test(NAME health_member_tests COMMAND health_member_tests)
+
+add_executable(radio_health_section_tests
+  radio_health/radio_health_section_tests.cpp)
+target_include_directories(radio_health_section_tests PRIVATE radio_core)
+target_link_libraries(radio_health_section_tests PRIVATE radio_health
+  GTest::gtest_main)
+add_test(NAME radio_health_section_tests COMMAND radio_health_section_tests)
 
 add_executable(boot_state_tests radio_core/boot_state_tests.cpp)
 target_link_libraries(boot_state_tests PRIVATE radio_core GTest::gtest_main)
