@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C7ED-1BD9-E4F2-18C4
+// uses-cert: stamp-file GOLD A747-BE68-69B6-BBA1
 /// @file
 /// Host tests of the maintenance service: whether the BLE runs depends on the
 /// stored password, the advertising follows the Wi-Fi link, and failed
@@ -13,6 +13,7 @@
 #include "fake_ble_transport.hpp"
 #include "fake_password_store.hpp"
 #include "password_endpoint_rig.hpp"
+#include "password_test_constants.hpp"
 
 namespace {
 
@@ -181,4 +182,21 @@ TEST_F(ServiceFixture, TheAdvertisingStopsWhileAWaitRuns)
     service_.tick(2);
 
     EXPECT_EQ(transportLog_.advertised.back().mode, AdvertisingMode::Slow);
+}
+
+/// A closed BLE looks for a password again after the approved interval, not
+/// before: the interval is pinned here so that a change of the constant makes
+/// a test fail.
+// uses-cert: stamp GOLD 6DF6-3BCD-DCDA-20F5
+TEST_F(ServiceFixture, TheRecheckIntervalIsTheApprovedOne)
+{
+    EXPECT_EQ(ble_maint::kBleRecheckMs, ble_maint_test::kApprovedRecheckMs);
+
+    service_.tick(0);
+    rig_.installPassword(kPassword);
+    service_.tick(ble_maint_test::kApprovedRecheckMs - 1);
+    EXPECT_EQ(service_.state(), BleState::NoPassword);
+
+    service_.tick(ble_maint_test::kApprovedRecheckMs);
+    EXPECT_EQ(service_.state(), BleState::Running);
 }
