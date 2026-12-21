@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9B52-BFF2-B7F1-F268
+// uses-cert: stamp-file GOLD 37DE-315B-BCA4-89D1
 /// @file
 /// Driver of the BQ25896 charger: safe charge configuration and status.
 #pragma once
@@ -24,7 +24,7 @@ struct StartupReport {
 /// The BQ25896 on the board bus. A bus failure keeps its own error; a
 /// register that does not read back as written fails with Driver, because
 /// the chip did not do what the driver asked.
-// uses-cert: stamp GOLD D6CF-7D6C-325A-B00F
+// uses-cert: stamp GOLD 8679-BC04-C4DD-48E6
 class Bq25896 {
 public:
     /// Uses the bus without talking to the charger yet.
@@ -38,10 +38,10 @@ public:
     [[nodiscard]] platform::PlatformResult<StartupReport> configureSafeCharge(
         const ChargeLimit& limit);
 
-    /// Reads REG0B, then REG0C, on every call. REG0C answers with the
-    /// faults latched since its previous read (p.45), so a fault may be
-    /// reported once after it has cleared. A failed read is its error,
-    /// never a default status.
+    /// Reads REG0B, then REG0C twice, on every call. REG0C answers first
+    /// with the faults latched since its previous read, then with the
+    /// present ones (p.45). A failed read is its error, never a default
+    /// status.
     [[nodiscard]] platform::PlatformResult<ChargerStatus> status();
 
 private:
@@ -75,6 +75,9 @@ private:
     /// Sends one byte to the register.
     [[nodiscard]] platform::PlatformStatus writeRegister(
         std::uint8_t reg, std::uint8_t value);
+
+    /// Reads REG0C twice: the latched faults, then the present ones.
+    [[nodiscard]] platform::PlatformResult<FaultReading> readFaults();
 
     /// Reads REG0C once and describes it.
     [[nodiscard]] platform::PlatformResult<StartupReport> readStartupReport();

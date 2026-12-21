@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 030B-2ECC-23F8-CFA9
+// uses-cert: stamp-file GOLD 3C97-5674-5923-8052
 /// @file
 /// Host tests of the analog gate, run through GPIO pin fakes that share one
 /// log, so that the order of the calls across pins shows.
@@ -207,11 +207,11 @@ TEST(AnalogGate, BootSafeDrivesEnableBeforeReleasingAnyPin)
     EXPECT_EQ(rig.log, expected);
 }
 
-// uses-cert: stamp GOLD 24CC-00C8-7A8D-6239
+// uses-cert: stamp GOLD 3C60-AC6D-DC95-0D62
 TEST(AnalogGate, ShutDownReleasesThePinsBeforeCuttingPower)
 {
     GateRig rig;
-    EXPECT_TRUE(rig.rails.enableAnalog(kCommand, kPowerOnMs).has_value());
+    EXPECT_TRUE(rig.gate.enableAnalog(kCommand, kPowerOnMs).has_value());
     driveAnalogPins(rig);
     rig.log.clear();
     EXPECT_TRUE(rig.gate.shutDown().has_value());
@@ -222,11 +222,11 @@ TEST(AnalogGate, ShutDownReleasesThePinsBeforeCuttingPower)
     expectAnalogPinsFloating(rig);
 }
 
-// uses-cert: stamp GOLD B446-D513-0DB0-78F4
+// uses-cert: stamp GOLD 6874-599B-E268-B4A0
 TEST(AnalogGate, PinErrorStillReleasesTheOthersAndCutsPower)
 {
     GateRig rig;
-    EXPECT_TRUE(rig.rails.enableAnalog(kCommand, kPowerOnMs).has_value());
+    EXPECT_TRUE(rig.gate.enableAnalog(kCommand, kPowerOnMs).has_value());
     driveAnalogPins(rig);
     rig.analog[0].pin.failNext(PlatformError::Busy);
     const auto result = rig.gate.shutDown();
@@ -251,20 +251,20 @@ TEST(AnalogGate, BootSafeReportsTheEnableErrorAndStillReleases)
     EXPECT_EQ(rig.analog[2].pin.state(), FakeGpioPin::PinState::HighZ);
 }
 
-// uses-cert: stamp GOLD 9BBE-1ED7-4293-BFE4
+// uses-cert: stamp GOLD 7283-07B4-3865-BA20
 TEST(AnalogGate, AnalogPinsAreUsableOnlyOnceTheDomainHasSettled)
 {
     GateRig rig;
     const std::uint32_t settledMs = kPowerOnMs + kExpectedSettleMs;
     EXPECT_FALSE(rig.gate.mayUseAnalogPins(settledMs));
-    EXPECT_TRUE(rig.rails.enableAnalog(kCommand, kPowerOnMs).has_value());
+    EXPECT_TRUE(rig.gate.enableAnalog(kCommand, kPowerOnMs).has_value());
     EXPECT_FALSE(rig.gate.mayUseAnalogPins(kPowerOnMs));
     EXPECT_TRUE(rig.gate.mayUseAnalogPins(settledMs));
     EXPECT_TRUE(rig.gate.shutDown().has_value());
     EXPECT_FALSE(rig.gate.mayUseAnalogPins(settledMs));
 }
 
-// uses-cert: stamp GOLD EE22-436F-2D44-884A
+// uses-cert: stamp GOLD 9931-8ECD-6B80-0052
 TEST(AnalogGate, ShutDownFloatsAProbedPinBeforeCuttingPower)
 {
     GateRig rig;
@@ -272,7 +272,7 @@ TEST(AnalogGate, ShutDownFloatsAProbedPinBeforeCuttingPower)
     OnePinSource source{uartTx};
     platform::PinProbe probe{source, rig.gate};
     const std::uint32_t settledMs = kPowerOnMs + kExpectedSettleMs;
-    ASSERT_TRUE(rig.rails.enableAnalog(kCommand, kPowerOnMs).has_value());
+    ASSERT_TRUE(rig.gate.enableAnalog(kCommand, kPowerOnMs).has_value());
     ASSERT_TRUE(probe.start(driveUartTxHigh(), settledMs).has_value());
     rig.log.clear();
     ASSERT_TRUE(rig.gate.shutDown().has_value());
@@ -300,11 +300,11 @@ TEST(AnalogGate, BootSafeWithAMissingPinCutsPowerAndRefuses)
     EXPECT_EQ(rig.analog.back().pin.state(), FakeGpioPin::PinState::HighZ);
 }
 
-// uses-cert: stamp GOLD B0BC-6680-40BC-FE78
+// uses-cert: stamp GOLD 6A74-6C67-B2C8-AAA7
 TEST(AnalogGate, ShutDownWithAMissingPinStillEndsOffAndRefuses)
 {
     GateRig rig;
-    EXPECT_TRUE(rig.rails.enableAnalog(kCommand, kPowerOnMs).has_value());
+    EXPECT_TRUE(rig.gate.enableAnalog(kCommand, kPowerOnMs).has_value());
     driveAnalogPins(rig);
     rig.analog.front().pin.failNext(PlatformError::Busy);
     rig.analogPins[1] = nullptr;
@@ -314,4 +314,26 @@ TEST(AnalogGate, ShutDownWithAMissingPinStillEndsOffAndRefuses)
     EXPECT_EQ(rig.analog.back().pin.state(), FakeGpioPin::PinState::HighZ);
     EXPECT_EQ(rig.enable.pin.outputLevel(), 0);
     EXPECT_FALSE(rig.rails.analogEnabled());
+}
+
+// uses-cert: stamp GOLD D933-8744-1C40-DF83
+TEST(AnalogGate, RefusesToPowerOnWhileLockedForAnOta)
+{
+    GateRig rig;
+    rig.gate.lockForOta();
+    const auto result = rig.gate.enableAnalog(kCommand, kPowerOnMs);
+    ASSERT_FALSE(result.has_value());
+    EXPECT_EQ(result.error(), PlatformError::OtaInProgress);
+    EXPECT_TRUE(rig.log.empty());
+    EXPECT_FALSE(rig.rails.analogEnabled());
+}
+
+// uses-cert: stamp GOLD EA8C-7822-BE74-8923
+TEST(AnalogGate, PowersOnAgainOnceUnlocked)
+{
+    GateRig rig;
+    rig.gate.lockForOta();
+    rig.gate.unlockAfterOta();
+    EXPECT_TRUE(rig.gate.enableAnalog(kCommand, kPowerOnMs).has_value());
+    EXPECT_EQ(rig.enable.pin.outputLevel(), 1);
 }

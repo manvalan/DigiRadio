@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9048-3678-45C5-4725
+// uses-cert: stamp-file GOLD 66BD-A4B5-E53A-5E71
 /// @file
 /// The endpoints of the saved stations. A change the store refuses is
 /// answered as api/station_answers.hpp says.
@@ -8,8 +8,7 @@
 /// stations_unreadable when it cannot be read (see the reset endpoint).
 ///
 /// The legacy remove answered 404 to every error; here only NotFound is 404.
-/// POST /api/stations/tune is not here yet: it needs the preset recall of the
-/// services component.
+/// POST /api/stations/tune is in api/station_tune_endpoint.hpp.
 #pragma once
 
 #include "api/command_gate.hpp"
