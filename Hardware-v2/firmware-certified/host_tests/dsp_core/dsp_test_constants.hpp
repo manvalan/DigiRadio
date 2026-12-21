@@ -1,10 +1,11 @@
-// uses-cert: stamp-file GOLD 0922-7F7E-3915-3928
+// uses-cert: stamp-file GOLD 3CEB-3E6C-B403-52DE
 /// @file
 /// Expected values of the ADAU1452 host tests, kept here so that the test
 /// sources hold no number.
 #pragma once
 
 #include <array>
+#include <chrono>
 #include <cstddef>
 #include <cstdint>
 #include <string_view>
@@ -350,5 +351,19 @@ constexpr std::int32_t kUnderFloorWord = 0x000000A8;
 
 /// Bus reads before a volume ramp: left and right cell.
 constexpr std::size_t kVolumeReads = 2;
+
+/// Commands the mailbox holds, repeated on purpose.
+constexpr std::size_t kMailboxSlots = 8;
+
+/// Wait of a test that expects no result, and of one that expects it.
+constexpr std::chrono::milliseconds kNoWait{0};
+constexpr std::chrono::milliseconds kShortWait{10};
+constexpr std::chrono::milliseconds kLongWait{5000};
+
+/// Commands of the producer thread: many times the mailbox capacity.
+constexpr std::size_t kProducedCommands = 100;
+
+/// A source cell word that names no source.
+constexpr std::int32_t kNoSourceWord = 4;
 
 }  // namespace dsp::test
