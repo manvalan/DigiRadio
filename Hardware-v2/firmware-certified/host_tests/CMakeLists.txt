@@ -699,10 +699,14 @@ add_library(power_core
   ../components/power_core/src/charge_limit.cpp
   ../components/power_core/src/bq25896.cpp
   ../components/power_core/src/charger_status.cpp
-  ../components/power_core/src/max17048.cpp)
+  ../components/power_core/src/max17048.cpp
+  ../components/power_core/src/power_alert.cpp
+  ../components/power_core/src/power_monitor.cpp
+  ../components/power_core/src/ota_power_guard.cpp
+  ../components/power_core/src/power_boot.cpp)
 target_include_directories(power_core PUBLIC
-  ../components/power_core/include
-  ../components/platform_core/include)
+  ../components/power_core/include)
+target_link_libraries(power_core PUBLIC platform_core)
 
 add_executable(bq25896_registers_tests
   power_core/bq25896_registers_tests.cpp)
@@ -730,6 +734,26 @@ target_include_directories(max17048_tests PRIVATE platform_core)
 target_link_libraries(max17048_tests PRIVATE power_core GTest::gtest_main)
 add_test(NAME max17048_tests COMMAND max17048_tests)
 
+add_executable(power_alert_tests power_core/power_alert_tests.cpp)
+target_include_directories(power_alert_tests PRIVATE platform_core)
+target_link_libraries(power_alert_tests PRIVATE power_core GTest::gtest_main)
+add_test(NAME power_alert_tests COMMAND power_alert_tests)
+
+add_executable(power_monitor_tests power_core/power_monitor_tests.cpp)
+target_include_directories(power_monitor_tests PRIVATE platform_core)
+target_link_libraries(power_monitor_tests PRIVATE power_core GTest::gtest_main)
+add_test(NAME power_monitor_tests COMMAND power_monitor_tests)
+
+add_executable(ota_power_guard_tests power_core/ota_power_guard_tests.cpp)
+target_include_directories(ota_power_guard_tests PRIVATE platform_core)
+target_link_libraries(ota_power_guard_tests PRIVATE power_core GTest::gtest_main)
+add_test(NAME ota_power_guard_tests COMMAND ota_power_guard_tests)
+
+add_executable(power_boot_tests power_core/power_boot_tests.cpp)
+target_include_directories(power_boot_tests PRIVATE platform_core)
+target_link_libraries(power_boot_tests PRIVATE power_core GTest::gtest_main)
+add_test(NAME power_boot_tests COMMAND power_boot_tests)
+
 # ESP-IDF adapters of the board interfaces: only the part without ESP-IDF.
 add_library(platform_shell_host
   ../components/platform_shell/src/error_mapping.cpp)
@@ -742,6 +766,16 @@ add_executable(error_mapping_tests
 target_link_libraries(error_mapping_tests PRIVATE platform_shell_host
   GTest::gtest_main)
 add_test(NAME error_mapping_tests COMMAND error_mapping_tests)
+
+add_library(storage_shell_host
+  ../components/storage_shell/src/delay_ticks.cpp)
+target_include_directories(storage_shell_host PUBLIC
+  ../components/storage_shell/include)
+
+add_executable(delay_ticks_tests storage_shell/delay_ticks_tests.cpp)
+target_link_libraries(delay_ticks_tests PRIVATE storage_shell_host
+  GTest::gtest_main)
+add_test(NAME delay_ticks_tests COMMAND delay_ticks_tests)
 
 add_library(bt1058
   ../components/bt1058/src/bt_at_line.cpp
@@ -1115,6 +1149,60 @@ add_executable(bt_settings_tests bt1058/bt_settings_tests.cpp)
 target_include_directories(bt_settings_tests PRIVATE bt1058)
 target_link_libraries(bt_settings_tests PRIVATE bt1058 GTest::gtest_main)
 add_test(NAME bt_settings_tests COMMAND bt_settings_tests)
+
+# Storage (chapter 4): identities.
+add_library(storage_core
+  ../components/storage_core/src/jedec_id.cpp
+  ../components/storage_core/src/eui64.cpp
+  ../components/storage_core/src/write_plan.cpp
+  ../components/storage_core/src/eeprom24.cpp
+  ../components/storage_core/src/fs_mount.cpp)
+target_include_directories(storage_core PUBLIC
+  ../components/storage_core/include)
+target_link_libraries(storage_core PUBLIC platform_core)
+
+add_executable(jedec_id_tests storage_core/jedec_id_tests.cpp)
+target_link_libraries(jedec_id_tests PRIVATE storage_core GTest::gtest_main)
+add_test(NAME jedec_id_tests COMMAND jedec_id_tests)
+
+add_executable(eui64_tests storage_core/eui64_tests.cpp)
+target_link_libraries(eui64_tests PRIVATE storage_core GTest::gtest_main)
+add_test(NAME eui64_tests COMMAND eui64_tests)
+
+add_executable(write_plan_tests storage_core/write_plan_tests.cpp)
+target_link_libraries(write_plan_tests PRIVATE storage_core GTest::gtest_main)
+add_test(NAME write_plan_tests COMMAND write_plan_tests)
+
+add_executable(eeprom24_tests storage_core/eeprom24_tests.cpp)
+target_link_libraries(eeprom24_tests PRIVATE storage_core GTest::gtest_main)
+add_test(NAME eeprom24_tests COMMAND eeprom24_tests)
+
+add_executable(fs_mount_tests storage_core/fs_mount_tests.cpp)
+target_include_directories(fs_mount_tests PRIVATE platform_core)
+target_link_libraries(fs_mount_tests PRIVATE storage_core GTest::gtest_main)
+add_test(NAME fs_mount_tests COMMAND fs_mount_tests)
+
+# Image verification (chapter 4).
+target_sources(storage_core PRIVATE
+  ../components/storage_core/src/crc32.cpp
+  ../components/storage_core/src/image_verifier.cpp)
+
+add_executable(storage_image_verifier_tests
+  storage_core/image_verifier_tests.cpp)
+target_include_directories(storage_image_verifier_tests PRIVATE storage_core)
+target_link_libraries(storage_image_verifier_tests PRIVATE storage_core
+  GTest::gtest_main)
+add_test(NAME storage_image_verifier_tests
+  COMMAND storage_image_verifier_tests)
+
+# SPI NOR flash driver (chapter 4).
+target_sources(storage_core PRIVATE
+  ../components/storage_core/src/spi_nor_flash.cpp)
+
+add_executable(spi_nor_flash_tests storage_core/spi_nor_flash_tests.cpp)
+target_link_libraries(spi_nor_flash_tests PRIVATE storage_core
+  GTest::gtest_main)
+add_test(NAME spi_nor_flash_tests COMMAND spi_nor_flash_tests)
 
 # Services NVS adapter (10.8).
 add_library(svc_shell_lib
