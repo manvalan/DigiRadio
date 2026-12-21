@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3564-B290-CD90-D97D
+// uses-cert: stamp-file GOLD 20DE-DE9E-C947-F5FD
 /// @file
 /// Tests of the delayed saving of the playback state.
 
@@ -73,6 +73,38 @@ TEST(PlaybackMemory, WritesOnlyAfterTheDelayAndOnlyOnce)
     EXPECT_EQ(sink.attempts, 1);
     EXPECT_EQ(sink.saved,
               svc::PlaybackCodec::encode(stateAt(svc_test::kQuietVolumeDb)));
+}
+
+// uses-cert: stamp GOLD 6F60-80B6-06B0-58DF
+TEST(PlaybackMemory, CloseChangesGiveOneWriteAfterTheLast)
+{
+    RecordingSink sink;
+    svc::PlaybackMemory memory(sink);
+    const std::uint32_t last =
+        svc_test::kFirstChangeMs + svc_test::kShortGapMs;
+    memory.change(stateAt(svc_test::kQuietVolumeDb), svc_test::kFirstChangeMs);
+    memory.change(stateAt(svc_test::kOtherVolumeDb), last);
+    memory.tick(svc_test::kFirstChangeMs + svc::kPlaybackWriteDelayMs);
+    EXPECT_EQ(sink.attempts, 0);
+    memory.tick(last + svc::kPlaybackWriteDelayMs);
+    EXPECT_EQ(sink.attempts, 1);
+    EXPECT_EQ(sink.saved,
+              svc::PlaybackCodec::encode(stateAt(svc_test::kOtherVolumeDb)));
+}
+
+// uses-cert: stamp GOLD 2DC4-2F28-8BA0-A64E
+TEST(PlaybackMemory, TheDelayHoldsAcrossTheCounterWrap)
+{
+    RecordingSink sink;
+    svc::PlaybackMemory memory(sink);
+    memory.change(stateAt(svc_test::kQuietVolumeDb), svc_test::kNearWrapMs);
+    const std::uint32_t due =
+        svc_test::kNearWrapMs + svc::kPlaybackWriteDelayMs;
+    ASSERT_LT(due, svc_test::kNearWrapMs);
+    memory.tick(due - 1);
+    EXPECT_EQ(sink.attempts, 0);
+    memory.tick(due);
+    EXPECT_EQ(sink.attempts, 1);
 }
 
 }  // namespace
