@@ -1,7 +1,8 @@
-// uses-cert: stamp-file GOLD 1E66-3F45-3A6D-BF26
+// uses-cert: stamp-file GOLD DC69-348D-1F90-A9CE
 /// @file
 /// Host tests of the DAB services and of the refresh of the radio service.
 
+#include <algorithm>
 #include <thread>
 
 #include <gtest/gtest.h>
@@ -254,4 +255,26 @@ TEST(RadioServiceThreads, HealthIsReadWhileCommandsRun)
                     .outcome.has_value());
     reader.join();
     EXPECT_EQ(seen, radio_test::kConcurrentReads);
+}
+
+/// Booted on DAB and never asked for the services, a tune still gives the
+/// chip the frequency list before DAB_TUNE_FREQ.
+// uses-cert: stamp GOLD F205-3065-15F1-7565
+TEST(RadioServiceDab, ATuneAfterABootAloneSendsThePlanFirst)
+{
+    ServiceRig rig;
+    ASSERT_TRUE(rig.service.handle(radio::command::Boot{radio::Band::Dab})
+                    .outcome.has_value());
+    const auto booted = rig.opcodes();
+    EXPECT_EQ(std::ranges::count(booted, radio_test::kSeenFreqList), 0);
+    rig.bench.journal.clear();
+    ASSERT_TRUE(rig.service
+                    .handle(radio::command::TuneDab{
+                        *radio::DabChannel::fromIndex(radio_test::kLastIndex)})
+                    .outcome.has_value());
+    const auto sent = rig.opcodes();
+    const auto plan = std::ranges::find(sent, radio_test::kSeenFreqList);
+    const auto tune = std::ranges::find(sent, radio_test::kSeenDabTune);
+    ASSERT_NE(tune, sent.end());
+    EXPECT_LT(plan, tune);
 }
