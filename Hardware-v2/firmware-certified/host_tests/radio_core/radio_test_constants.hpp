@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4670-14CD-63A4-672B
+// uses-cert: stamp-file GOLD FDC3-0ED8-5A42-67FE
 /// @file
 /// Byte values that the radio host tests expect, copied from the datasheet
 /// (AN649) and not from the code under test.
@@ -47,5 +47,29 @@ constexpr std::array<std::uint8_t, 4> kHostLoadHeaderBytes = {
 /// Largest host load payload of AN649 (2044) and one more.
 constexpr std::size_t kMaxPayload = 2044;
 constexpr std::size_t kTooBigPayload = 2045;
+
+/// Reply of a chip that is ready: lead-in, STATUS0 = CTS, STATUS1-3, two
+/// payload bytes.
+constexpr std::array<std::uint8_t, 7> kReadyReply = {
+    0x00, 0x80, 0x01, 0x02, 0x03, 0xAA, 0xBB};
+
+/// Reply of a chip that is not ready yet: CTS low.
+constexpr std::array<std::uint8_t, 5> kBusyReply = {
+    0x00, 0x00, 0x00, 0x00, 0x00};
+
+/// Reply of a chip that refused the command: CTS and ERR_CMD.
+constexpr std::array<std::uint8_t, 5> kRejectedReply = {
+    0x00, 0xC0, 0x00, 0x00, 0x00};
+
+/// Reply of a chip that does not answer: all ones, as when the bus floats.
+constexpr std::array<std::uint8_t, 7> kMuteReply = {
+    0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF};
+
+/// STATUS1 of kReadyReply and the payload after the four status bytes.
+constexpr std::uint8_t kStatus1 = 0x01;
+constexpr std::array<std::uint8_t, 2> kReadyPayload = {0xAA, 0xBB};
+
+/// A reply cut before STATUS3: lead-in and three bytes.
+constexpr std::array<std::uint8_t, 4> kShortReply = {0x00, 0x80, 0x00, 0x00};
 
 }  // namespace radio_test

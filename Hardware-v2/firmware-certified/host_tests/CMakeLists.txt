@@ -535,3 +535,8 @@ add_test(NAME si_command_tests COMMAND si_command_tests)
 
 
 
+
+add_executable(si_reply_tests radio_core/si_reply_tests.cpp)
+target_include_directories(si_reply_tests PRIVATE radio_core)
+target_link_libraries(si_reply_tests PRIVATE radio_core GTest::gtest_main)
+add_test(NAME si_reply_tests COMMAND si_reply_tests)
