@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 838C-E5CE-B4CA-A286
+// uses-cert: stamp-file GOLD C008-DDD0-C003-71CE
 /// @file
 /// Host tests of the DAB services and of the refresh of the radio service.
 
@@ -48,6 +48,20 @@ TEST(RadioServiceDab, LoadServicesKeepsTheList)
     ASSERT_TRUE(list.has_value());
     ASSERT_EQ(list->services().size(), 2);
     EXPECT_EQ(list->services()[0].name(), radio_test::kFirstLabel);
+}
+
+/// An ensemble whose list does not fit one read shows as a failure in the
+/// health, not as an empty list.
+// uses-cert: stamp GOLD A702-1C30-07D7-D841
+TEST(RadioServiceDab, AListBeyondTheReadLimitIsAnError)
+{
+    ServiceRig rig;
+    prepare(rig);
+    rig.chip.announceHugeList();
+    const auto status = rig.service.handle(radio::command::LoadServices{});
+    expectError(status, radio::RadioError::BadReply);
+    EXPECT_EQ(rig.service.health().lastError, radio::RadioError::BadReply);
+    EXPECT_FALSE(rig.service.services().has_value());
 }
 
 /// Without a loaded list no service starts and no byte goes out.

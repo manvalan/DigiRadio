@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 83D0-F6CE-E66A-2A16
+// uses-cert: stamp-file GOLD 7E87-993C-CC26-8768
 /// @file
 /// Test doubles of the radio service: a chip that boots either band and
 /// answers the tuners, the analog side and the watchdog.
@@ -21,7 +21,7 @@ namespace radio_test {
 
 /// The boot chip, made to run the application that was loaded and to answer
 /// the status and list queries of the tuners.
-// uses-cert: stamp GOLD 0BC7-85E0-C8F0-35B9
+// uses-cert: stamp GOLD A264-1ADD-46AE-CCEB
 class ServiceChip final : public platform::ISpiDevice {
 public:
     /// The inner chip must outlive this one.
@@ -31,6 +31,10 @@ public:
     /// Every transfer, reads and writes.
     // uses-cert: stamp GOLD 32C3-DC48-71EB-9318
     [[nodiscard]] std::size_t transfers() const noexcept { return count_; }
+
+    /// From now on the list says it is longer than one read can carry.
+    // uses-cert: stamp GOLD 92CB-02E0-7C0A-2369
+    void announceHugeList() noexcept { hugeList_ = true; }
 
     /// Forwards the transfer, then adds what a tuner expects.
     // uses-cert: stamp GOLD 432C-BCDF-4026-A626
@@ -63,7 +67,7 @@ private:
         }
     }
 
-    // uses-cert: stamp GOLD 9BD9-63A4-7623-2EE8
+    // uses-cert: stamp GOLD 5B58-BE09-4AE0-8483
     void dress(std::span<std::uint8_t> in) const
     {
         in[1] |= kStcBit;
@@ -74,7 +78,7 @@ private:
             copy(kDigradReply, in);
         }
         if (last_ == kSeenServiceList) {
-            copyList(in);
+            describeList(in);
         }
     }
 
@@ -86,10 +90,14 @@ private:
                           in.begin());
     }
 
-    // uses-cert: stamp GOLD 8FAB-4BF8-6544-6670
-    static void copyList(std::span<std::uint8_t> in)
+    // uses-cert: stamp GOLD 873D-4906-5575-2241
+    void describeList(std::span<std::uint8_t> in) const
     {
         std::ranges::fill(in, std::uint8_t{0});
+        if (hugeList_) {
+            copy(kHugeListHead, in);
+            return;
+        }
         copy(kReplyHead, in);
         copy(kTwoServices, in.subspan(std::min(kReplyHead.size(), in.size())));
     }
@@ -97,6 +105,7 @@ private:
     BootChip& inner_;
     std::size_t count_ = 0;
     std::uint8_t last_ = 0;
+    bool hugeList_ = false;
 };
 
 /// Analog side that the test switches.
