@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 17CE-2563-EDC6-CCA6
+// uses-cert: stamp-file GOLD 7BFD-93EF-F167-F984
 /// @file
 /// Host tests of the self-test runner: each of the six checks records the
 /// outcome the board really shows, and a check that did not run stays NotRun.
@@ -29,8 +29,14 @@
 #include "../boot_core/fakes.hpp"
 #include "shell_fixture.hpp"
 #include "shell_test_constants.hpp"
+#include "../instant_at.hpp"
 
 namespace {
+
+using test_time::at;
+
+/// A duration of the tests.
+using Delay = core::Delay<core::ms>;
 
 using boot::CheckId;
 using boot::CheckResult;
@@ -172,47 +178,47 @@ TEST_F(SelfTestRunnerFixture, NormalBootRewritesTheCounterPassesGuardWrite)
 
 /// Without a safe image, the safe-slot check waits during the stability
 /// window: the image may still be placed there.
-// uses-cert: stamp GOLD 90A9-8E1D-708A-F578
+// uses-cert: stamp GOLD FCAD-2715-4578-C02D
 TEST_F(SelfTestRunnerFixture, MissingSafeSlotIsNotRunInsideTheWindow)
 {
-    runtime_.clock.setNowMs(boot::kMinimumStabilityWindowMs - 1);
+    runtime_.clock.setUptime(boot::kMinimumStabilityWindow - Delay{1});
     runner_.runBootChecks();
     EXPECT_EQ(resultOf(CheckId::SafeSlotPresent), CheckResult::NotRun);
 }
 
 /// Without a safe image once the window has passed, the check fails.
-// uses-cert: stamp GOLD 3643-9AC9-4DBD-EDE7
+// uses-cert: stamp GOLD 8E6C-9377-173C-36B2
 TEST_F(SelfTestRunnerFixture, MissingSafeSlotFailsAfterTheWindow)
 {
-    runtime_.clock.setNowMs(boot::kMinimumStabilityWindowMs);
+    runtime_.clock.setUptime(boot::kMinimumStabilityWindow);
     runner_.runBootChecks();
     EXPECT_EQ(resultOf(CheckId::SafeSlotPresent), CheckResult::Failed);
 }
 
 /// A safe image present passes the check whatever the uptime.
-// uses-cert: stamp GOLD 34F2-A8AA-8617-71C5
+// uses-cert: stamp GOLD 4233-A24E-1514-F939
 TEST_F(SelfTestRunnerFixture, SafeSlotPassesAfterTheWindowWhenPresent)
 {
     installSafeSlot();
-    runtime_.clock.setNowMs(boot::kMinimumStabilityWindowMs + 1);
+    runtime_.clock.setUptime(boot::kMinimumStabilityWindow + Delay{1});
     runner_.runBootChecks();
     EXPECT_EQ(resultOf(CheckId::SafeSlotPresent), CheckResult::Passed);
 }
 
 /// A NotRun check keeps a mature, healthy image from being confirmed: only
 /// the other checks are passed here, the safe slot is still NotRun.
-// uses-cert: stamp GOLD E71F-EA23-36A9-815B
+// uses-cert: stamp GOLD FE73-9E8A-31C6-DAB7
 TEST_F(SelfTestRunnerFixture, NotRunSafeSlotKeepsTheImageUnconfirmed)
 {
     recordBootWithWrite();
     runtime_.station.linkUp();
     startServer();
-    runtime_.clock.setNowMs(boot::kMinimumStabilityWindowMs - 1);
+    runtime_.clock.setUptime(boot::kMinimumStabilityWindow - Delay{1});
     runner_.runBootChecks();
     runner_.runLiveChecks();
-    const boot::BootConfirmPolicy policy{boot::kStabilityWindowMs};
+    const boot::BootConfirmPolicy policy{boot::kStabilityWindow};
     const boot::HealthSnapshot mature{
-        .uptimeMs = boot::kStabilityWindowMs,
+        .uptime = at(boot::kStabilityWindow),
         .wifiConnected = true,
         .httpResponding = true,
         .taskStuck = false,
@@ -253,12 +259,13 @@ TEST_F(SelfTestRunnerFixture, ServerNotListeningIsNotRunNotFailed)
 }
 
 /// A supervised task that has stopped fails the heartbeat check.
-// uses-cert: stamp GOLD 82AE-8164-01A9-FBAD
+// uses-cert: stamp GOLD C36D-883A-13BC-0F70
 TEST_F(SelfTestRunnerFixture, StuckTaskFailsTheHeartbeatCheck)
 {
-    ASSERT_TRUE(runtime_.monitor.registerTask(boot_shell::kConfirmTaskId, 0)
+    ASSERT_TRUE(runtime_.monitor.registerTask(boot_shell::kConfirmTaskId,
+                                              at(Delay{0}))
                     .has_value());
-    runtime_.clock.setNowMs(boot::kHeartbeatTimeoutMs + 1);
+    runtime_.clock.setUptime(boot::kHeartbeatTimeout + Delay{1});
     runner_.runLiveChecks();
     EXPECT_EQ(resultOf(CheckId::TaskHeartbeat), CheckResult::Failed);
 }
@@ -277,22 +284,22 @@ TEST_F(SelfTestRunnerFixture, ALaterRunReplacesTheEarlierOutcome)
 
 /// The safe-slot check waits inside the window and fails at the window, when
 /// the rechecks run at the uptime of each confirm period.
-// uses-cert: stamp GOLD 6FED-6FCE-945E-BA32
+// uses-cert: stamp GOLD 6A70-9A92-3D5D-EC6C
 TEST_F(SelfTestRunnerFixture, MissingSafeSlotFailsOnTheRecheckAtTheWindow)
 {
-    runtime_.clock.setNowMs(boot::kMinimumStabilityWindowMs - 1);
+    runtime_.clock.setUptime(boot::kMinimumStabilityWindow - Delay{1});
     runner_.recheck();
     EXPECT_EQ(resultOf(CheckId::SafeSlotPresent), CheckResult::NotRun);
-    runtime_.clock.setNowMs(boot::kMinimumStabilityWindowMs);
+    runtime_.clock.setUptime(boot::kMinimumStabilityWindow);
     runner_.recheck();
     EXPECT_EQ(resultOf(CheckId::SafeSlotPresent), CheckResult::Failed);
 }
 
 /// A safe image placed after a NotRun recheck passes the next recheck.
-// uses-cert: stamp GOLD 8C7F-31E1-5957-FDBA
+// uses-cert: stamp GOLD EE28-8E5D-CFAB-0CBD
 TEST_F(SelfTestRunnerFixture, SafeSlotPassesOnARecheckOnceInstalled)
 {
-    runtime_.clock.setNowMs(boot::kMinimumStabilityWindowMs - 1);
+    runtime_.clock.setUptime(boot::kMinimumStabilityWindow - Delay{1});
     runner_.recheck();
     installSafeSlot();
     runner_.recheck();
@@ -301,29 +308,30 @@ TEST_F(SelfTestRunnerFixture, SafeSlotPassesOnARecheckOnceInstalled)
 
 /// A Failed check stays Failed on later rechecks, even when its fault is gone:
 /// a fault is never cleared inside the confirm cycle.
-// uses-cert: stamp GOLD 3C00-3BDC-9ED6-45C5
+// uses-cert: stamp GOLD 5A2E-452C-0AE7-CF38
 TEST_F(SelfTestRunnerFixture, FailedSafeSlotStaysFailedOnLaterRechecks)
 {
-    runtime_.clock.setNowMs(boot::kMinimumStabilityWindowMs);
+    runtime_.clock.setUptime(boot::kMinimumStabilityWindow);
     runner_.recheck();
     installSafeSlot();
-    runtime_.clock.setNowMs(boot::kMinimumStabilityWindowMs
-                            + boot::kConfirmPollMs);
+    runtime_.clock.setUptime(boot::kMinimumStabilityWindow
+                            + boot::kConfirmPoll);
     runner_.recheck();
     EXPECT_EQ(resultOf(CheckId::SafeSlotPresent), CheckResult::Failed);
 }
 
 /// A supervised task that beats again does not clear its Failed check.
-// uses-cert: stamp GOLD A470-D111-89BE-3870
+// uses-cert: stamp GOLD 5686-EB5B-05FD-3DF8
 TEST_F(SelfTestRunnerFixture, FailedHeartbeatStaysFailedAfterTheTaskBeatsAgain)
 {
-    ASSERT_TRUE(runtime_.monitor.registerTask(boot_shell::kConfirmTaskId, 0)
+    ASSERT_TRUE(runtime_.monitor.registerTask(boot_shell::kConfirmTaskId,
+                                              at(Delay{0}))
                     .has_value());
-    runtime_.clock.setNowMs(boot::kHeartbeatTimeoutMs + 1);
+    runtime_.clock.setUptime(boot::kHeartbeatTimeout + Delay{1});
     runner_.recheck();
     ASSERT_EQ(resultOf(CheckId::TaskHeartbeat), CheckResult::Failed);
     ASSERT_TRUE(runtime_.monitor
-                    .beat(boot_shell::kConfirmTaskId, runtime_.clock.nowMs())
+                    .beat(boot_shell::kConfirmTaskId, runtime_.clock.now())
                     .has_value());
     runner_.recheck();
     EXPECT_EQ(resultOf(CheckId::TaskHeartbeat), CheckResult::Failed);
@@ -331,19 +339,19 @@ TEST_F(SelfTestRunnerFixture, FailedHeartbeatStaysFailedAfterTheTaskBeatsAgain)
 
 /// A Failed check keeps the image rejected at any later uptime, however
 /// healthy the rest of the board is: the policy never confirms it.
-// uses-cert: stamp GOLD 902A-E120-2157-FD20
+// uses-cert: stamp GOLD 86AD-BD54-6513-3B92
 TEST_F(SelfTestRunnerFixture, AFailedCheckNeverLetsTheImageBeConfirmed)
 {
-    runtime_.clock.setNowMs(boot::kMinimumStabilityWindowMs);
+    runtime_.clock.setUptime(boot::kMinimumStabilityWindow);
     runner_.recheck();
     installSafeSlot();
     runtime_.station.linkUp();
     startServer();
-    runtime_.clock.setNowMs(boot::kStabilityWindowMs + boot::kConfirmPollMs);
+    runtime_.clock.setUptime(boot::kStabilityWindow + boot::kConfirmPoll);
     runner_.recheck();
-    const boot::BootConfirmPolicy policy{boot::kStabilityWindowMs};
+    const boot::BootConfirmPolicy policy{boot::kStabilityWindow};
     const boot::HealthSnapshot mature{
-        .uptimeMs = boot::kStabilityWindowMs + boot::kConfirmPollMs,
+        .uptime = at(boot::kStabilityWindow + boot::kConfirmPoll),
         .wifiConnected = true,
         .httpResponding = true,
         .taskStuck = false,
@@ -364,7 +372,7 @@ TEST_F(SelfTestRunnerFixture, BootChecksWriteNothingToNvs)
 
 /// A recheck only reads: at every uptime, with or without a safe image, no
 /// NVS value is written and no flash partition is written or changed.
-// uses-cert: stamp GOLD A2D7-BB2B-610B-5978
+// uses-cert: stamp GOLD D04F-7FD8-850D-0D71
 TEST_F(SelfTestRunnerFixture, RecheckNeverWritesNvsOrFlash)
 {
     recordBootWithWrite();
@@ -372,7 +380,7 @@ TEST_F(SelfTestRunnerFixture, RecheckNeverWritesNvsOrFlash)
     startServer();
     runner_.runBootChecks();
     runner_.recheck();
-    runtime_.clock.setNowMs(boot::kMinimumStabilityWindowMs);
+    runtime_.clock.setUptime(boot::kMinimumStabilityWindow);
     runner_.recheck();
     installSafeSlot();
     runner_.recheck();

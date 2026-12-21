@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2A02-D506-CEE4-4BAF
+// uses-cert: stamp-file GOLD 1656-1687-69E2-1B5B
 /// @file
 /// Host tests of the sections the chapters add to the health card.
 
@@ -175,11 +175,12 @@ boot::RadioHealth longestRadio()
 }
 
 /// The report whose card is the longest.
-// uses-cert: stamp GOLD F016-7A9A-8FD4-1834
+// uses-cert: stamp GOLD CCC0-EDEB-2F5A-EC20
 boot::HealthReport longestReport()
 {
     boot::HealthReport report{};
-    report.snapshot.uptimeMs = std::numeric_limits<std::uint32_t>::max();
+    report.snapshot.uptime = core::Instant<core::ms>{core::Delay<core::ms>{
+        std::numeric_limits<std::int64_t>::max()}};
     report.snapshot.historyWrite = boot::HistoryHealth::WriteFailed;
     report.reset = boot::ResetKind::DeepSleep;
     report.abnormalCount = std::numeric_limits<std::uint8_t>::max();

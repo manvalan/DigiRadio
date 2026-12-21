@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 846D-F55B-7084-6D0E
+// uses-cert: stamp-file GOLD 94C2-B8B6-D990-C362
 /// @file
 /// In-memory fakes of the boot-path interfaces, shared by the host tests.
 #pragma once
@@ -150,7 +150,7 @@ private:
 };
 
 /// Delay that records how long each wait lasts, without waiting.
-// uses-cert: stamp GOLD ABCB-CBB3-A112-89D7
+// uses-cert: stamp GOLD 2455-911D-0388-9DFA
 class FakeDelay : public boot::IDelay {
 public:
     /// Binds the delay to the shared call log.
@@ -158,23 +158,23 @@ public:
     explicit FakeDelay(CallLog& log) noexcept : log_(log) {}
 
     /// Records one wait; no time passes.
-    // uses-cert: stamp GOLD 46AA-F2D5-ADA7-93B0
-    void waitMs(std::uint32_t milliseconds) override
+    // uses-cert: stamp GOLD 5A7B-84F4-B20A-9D1D
+    void wait(core::Delay<core::ms> duration) override
     {
         log_.record("delay.wait");
-        lastWaitMs_ = milliseconds;
+        lastWait_ = duration;
     }
 
     /// Length of the last wait.
-    // uses-cert: stamp GOLD DCFD-3CEE-0701-7CEF
-    [[nodiscard]] std::uint32_t lastWaitMs() const noexcept
+    // uses-cert: stamp GOLD AC0C-945F-CB73-8FF5
+    [[nodiscard]] core::Delay<core::ms> lastWait() const noexcept
     {
-        return lastWaitMs_;
+        return lastWait_;
     }
 
 private:
     CallLog& log_;
-    std::uint32_t lastWaitMs_ = 0;
+    core::Delay<core::ms> lastWait_{0};
 };
 
 /// One OTA slot as the fake table describes it.
