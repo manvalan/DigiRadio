@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4B82-9977-3D2B-FD72
+// uses-cert: stamp-file GOLD E3E7-FE69-C478-15D9
 /// @file
 /// JSON escapes the legacy firmware understood, and the UTF-8 layout used to
 /// write a \u code.
@@ -11,9 +11,11 @@
 namespace svc {
 
 /// A one-letter escape and the character it stands for.
-// uses-cert: stamp GOLD 3AB7-9280-BD09-EBC4
+// uses-cert: stamp GOLD EE9F-602F-AF05-E8A2
 struct LegacyEscape {
+    /// The letter after the backslash.
     char letter;
+    /// The character it stands for.
     char value;
 };
 

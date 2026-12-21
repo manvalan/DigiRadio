@@ -1262,6 +1262,7 @@ add_test(NAME station_endpoint_tests COMMAND station_endpoint_tests)
 # ---- legacy station migration (10.8-P1) -------------------------------
 add_library(svc_migration
   ../components/services/src/legacy_text.cpp
+  ../components/services/src/legacy_station_json.cpp
   ../components/services/src/utf8_text.cpp)
 target_include_directories(svc_migration PUBLIC ../components/services/include)
 target_link_libraries(svc_migration PUBLIC svc_stations)
@@ -1273,3 +1274,7 @@ add_test(NAME utf8_text_tests COMMAND utf8_text_tests)
 add_executable(legacy_text_tests services/legacy_text_tests.cpp)
 target_link_libraries(legacy_text_tests PRIVATE svc_migration GTest::gtest_main)
 add_test(NAME legacy_text_tests COMMAND legacy_text_tests)
+
+add_executable(legacy_station_json_tests services/legacy_station_json_tests.cpp)
+target_link_libraries(legacy_station_json_tests PRIVATE svc_migration GTest::gtest_main)
+add_test(NAME legacy_station_json_tests COMMAND legacy_station_json_tests)
