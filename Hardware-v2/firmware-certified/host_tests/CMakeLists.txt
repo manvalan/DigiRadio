@@ -30,6 +30,10 @@ add_executable(bounded_tests core/bounded_tests.cpp)
 target_link_libraries(bounded_tests PRIVATE core GTest::gtest_main)
 add_test(NAME bounded_tests COMMAND bounded_tests)
 
+add_executable(ids_tests core/ids_tests.cpp)
+target_link_libraries(ids_tests PRIVATE core GTest::gtest_main)
+add_test(NAME ids_tests COMMAND ids_tests)
+
 add_library(boot_core
   ../components/boot_core/src/safe_image_scanner.cpp
   ../components/boot_core/src/slot_info.cpp
