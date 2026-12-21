@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5B56-3DCF-116C-6B3D
+// uses-cert: stamp-file GOLD 2CA4-450C-5275-7983
 /// @file
 /// Byte layout of the stored playback state.
 
@@ -6,6 +6,9 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <expected>
+#include <optional>
+#include <span>
 #include <vector>
 
 #include "ble_maint/crc32.hpp"
@@ -25,9 +28,19 @@ void appendChecksum(std::vector<std::uint8_t>& out, std::uint32_t value)
     }
 }
 
+/// The station of the bytes, if the flag says there is one.
+// uses-cert: stamp GOLD CD0C-25A1-207B-F427
+std::optional<std::uint8_t> stationAt(std::span<const std::uint8_t> bytes)
+{
+    if (bytes[kPlaybackHasStationOffset] == 0) {
+        return std::nullopt;
+    }
+    return bytes[kPlaybackStationOffset];
+}
+
 }  // namespace
 
-// uses-cert: stamp GOLD 6C76-3829-E855-9572
+// uses-cert: stamp GOLD 797A-3D9F-BDE0-188F
 std::vector<std::uint8_t> PlaybackCodec::encode(const PlaybackState& state)
 {
     std::vector<std::uint8_t> bytes{
@@ -38,6 +51,16 @@ std::vector<std::uint8_t> PlaybackCodec::encode(const PlaybackState& state)
         static_cast<std::uint8_t>(state.source())};
     appendChecksum(bytes, ble_maint::crc32(bytes));
     return bytes;
+}
+
+// uses-cert: stamp GOLD 366D-21F4-2B31-E2DE
+std::expected<PlaybackState, PlaybackError> PlaybackCodec::decode(
+    std::span<const std::uint8_t> bytes)
+{
+    return PlaybackState::create(
+        stationAt(bytes),
+        static_cast<std::int8_t>(bytes[kPlaybackVolumeOffset]),
+        static_cast<AudioSource>(bytes[kPlaybackSourceOffset]));
 }
 
 }  // namespace svc
