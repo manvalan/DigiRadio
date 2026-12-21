@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7037-828F-8AF0-C6AF
+// uses-cert: stamp-file GOLD 64C7-0927-6DAE-90D3
 /// @file
 /// Host tests of the JSON rendering of the health report.
 
@@ -332,4 +332,18 @@ TEST(HealthRender, ReportsEachBleStatusByName)
                   std::string::npos)
             << name;
     }
+}
+
+/// Without credentials the Wi-Fi state is named, not just false.
+// uses-cert: stamp GOLD 382B-6895-74E8-7932
+TEST(HealthRender, ReportsMissingCredentials)
+{
+    boot::HealthReport report = healthyReport();
+    report.snapshot.wifiConnected = false;
+    report.radio.credentials = boot::CredentialPresence::Missing;
+    const std::string json = boot::renderHealth(report, sampleBuild());
+    EXPECT_NE(json.find(member(boot::kJsonWifiField,
+                               quoted(boot::kJsonWifiNoCredentials))),
+              std::string::npos);
+    EXPECT_STREQ(boot::kJsonWifiNoCredentials, "no_credentials");
 }

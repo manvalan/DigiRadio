@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9C83-9AD1-0B5C-4C49
+// uses-cert: stamp-file GOLD 41E2-A8DE-C406-0425
 /// @file
 /// Groups of fakes and real boot-shell classes that the host tests of the
 /// board wire together. Each group keeps its members in dependency order.
@@ -103,7 +103,7 @@ struct AppWiring {
 };
 
 /// Fakes of the network start, writing to the shared call log.
-// uses-cert: stamp GOLD B66D-E500-7559-79D8
+// uses-cert: stamp GOLD ABE4-8D96-9C53-0F63
 struct NetworkRig {
     /// Builds the fakes over the log.
     explicit NetworkRig(fakes::CallLog& log);
@@ -116,11 +116,13 @@ struct NetworkRig {
     fakes::FakeWifi wifi;
     /// Fake HTTP listener.
     fakes::FakeHttpListener listener;
+    /// Where the start publishes the presence of the credentials.
+    boot::CredentialPresenceCell presence;
 };
 
 /// Application over the rigs: the services of the boot path, with fake
 /// button, delay, credentials, station and listener on the shared log.
-// uses-cert: stamp GOLD 88DB-3CA2-4935-EE87
+// uses-cert: stamp GOLD AD26-7A20-61FC-0CAF
 class AppRig {
 public:
     /// Builds the application over the wiring it is given.

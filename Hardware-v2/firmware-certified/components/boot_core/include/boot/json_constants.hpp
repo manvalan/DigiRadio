@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FC78-C6EB-7FF6-ED6D
+// uses-cert: stamp-file GOLD 0C51-C722-8FAC-D804
 /// @file
 /// Syntax tokens, member names and value names of the JSON the device sends.
 #pragma once
@@ -40,6 +40,9 @@ constexpr char kJsonUptimeField[] = "uptime_ms";
 
 /// Member with the Wi-Fi state.
 constexpr char kJsonWifiField[] = "wifi";
+
+/// Value of the Wi-Fi state when there are no credentials to join with.
+constexpr char kJsonWifiNoCredentials[] = "no_credentials";
 
 /// Member with the HTTP state.
 constexpr char kJsonHttpField[] = "http";

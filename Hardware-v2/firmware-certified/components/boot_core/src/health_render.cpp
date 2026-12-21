@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CE6C-90CF-249D-B508
+// uses-cert: stamp-file GOLD 8C5C-5956-F4CF-39B2
 /// @file
 /// Fields of the health card, in the order the endpoint sends them.
 
@@ -81,14 +81,25 @@ void addIdentity(JsonObjectBuilder& json, const HealthReport& report,
                  nameOf(kContentNames, report.slot.content));
 }
 
+/// Writes whether the station is connected, or names the missing credentials.
+// uses-cert: stamp GOLD A43F-699C-B946-B19E
+void addWifi(JsonObjectBuilder& json, const HealthReport& report)
+{
+    if (report.radio.credentials == CredentialPresence::Missing) {
+        json.addText(kJsonWifiField, kJsonWifiNoCredentials);
+        return;
+    }
+    json.addLiteral(kJsonWifiField,
+                    report.snapshot.wifiConnected ? kJsonTrue : kJsonFalse);
+}
+
 /// Writes the uptime and the state of the Wi-Fi and of the HTTP server.
-// uses-cert: stamp GOLD 5EF5-7DED-6F0B-B83B
+// uses-cert: stamp GOLD 8C1C-807F-6B55-7FF9
 void addConnectivity(JsonObjectBuilder& json, const HealthReport& report)
 {
     const HealthSnapshot& snapshot = report.snapshot;
     json.addNumber(kJsonUptimeField, snapshot.uptimeMs);
-    json.addLiteral(kJsonWifiField,
-                    snapshot.wifiConnected ? kJsonTrue : kJsonFalse);
+    addWifi(json, report);
     json.addLiteral(kJsonHttpField,
                     snapshot.httpResponding ? kJsonTrue : kJsonFalse);
 }

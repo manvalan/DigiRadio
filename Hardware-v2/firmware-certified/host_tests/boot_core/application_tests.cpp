@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1DC2-FC14-C04B-F2E8
+// uses-cert: stamp-file GOLD B3E0-12AC-A50A-927F
 /// @file
 /// Host tests of the start order: record the boot first, read the recovery
 /// button, apply the guard, connect, serve, and confirm only after the window.
@@ -66,7 +66,7 @@ public:
 };
 
 /// Fakes of the network start: the credentials, the station and the server.
-// uses-cert: stamp GOLD D582-874E-66AF-EAD3
+// uses-cert: stamp GOLD 890B-6D57-F7F4-76D2
 class NetworkFakes {
 public:
     /// Binds the fakes to the shared log.
@@ -77,16 +77,17 @@ public:
     }
 
     /// Collaborators of the network start, as the application takes them.
-    // uses-cert: stamp GOLD 8218-D9D1-19C4-58BF
+    // uses-cert: stamp GOLD A7C3-10B5-E872-609B
     [[nodiscard]] boot::NetworkServices services()
     {
-        return boot::NetworkServices{stack, credentials, wifi, http};
+        return boot::NetworkServices{stack, credentials, wifi, http, presence};
     }
 
     fakes::FakeNetworkStack stack;
     fakes::FakeCredentialSource credentials;
     fakes::FakeWifi wifi;
     fakes::FakeHttpListener http;
+    boot::CredentialPresenceCell presence;
 };
 
 }  // namespace
@@ -316,4 +317,68 @@ TEST_F(ApplicationTest, StackStartsOnceBeforeTheStation)
     static_cast<void>(app.startOrder());
     EXPECT_EQ(log_.countOf("stack.start"), 1U);
     EXPECT_LT(log_.indexOf("stack.start"), log_.indexOf("wifi.connect"));
+}
+
+/// A board without credentials, whose BLE is in the given state.
+// uses-cert: stamp GOLD 785C-1398-11FF-3629
+class NoCredentialsBootTest : public ApplicationTest {
+protected:
+    /// Removes the credentials and shows the BLE state on the health card.
+    // uses-cert: stamp GOLD 2AE5-D289-405D-03C9
+    void arrange(boot::BleStatus ble)
+    {
+        network_.credentials.setMissing();
+        boot::HealthReport report = healthAt(0);
+        report.radio.ble = ble;
+        health_.setReport(report);
+    }
+};
+
+/// The start publishes that the credentials are missing.
+// uses-cert: stamp GOLD B0B3-70FB-DCA5-2168
+TEST_F(NoCredentialsBootTest, MissingCredentialsArePublished)
+{
+    arrange(boot::BleStatus::Running);
+    auto app = application();
+    static_cast<void>(app.startOrder());
+    EXPECT_EQ(network_.presence.get(), boot::CredentialPresence::Missing);
+}
+
+/// With no way in, the board leaves for safe at the delay, and only once.
+// uses-cert: stamp GOLD 7CDC-2F51-502E-0DF3
+TEST_F(NoCredentialsBootTest, NoWayInLeavesForSafeOnce)
+{
+    arrange(boot::BleStatus::NoPassword);
+    auto app = application();
+    static_cast<void>(app.startOrder());
+    static_cast<void>(app.confirmTick(boot::kNoCredentialsSafeDelayMs - 1));
+    EXPECT_EQ(log_.countOf("control.restart"), 0U);
+    static_cast<void>(app.confirmTick(boot::kNoCredentialsSafeDelayMs));
+    static_cast<void>(app.confirmTick(boot::kStabilityWindowMs));
+    EXPECT_EQ(log_.countOf("control.selectSlot.1"), 1U);
+    EXPECT_EQ(log_.countOf("control.restart"), 1U);
+}
+
+/// A running BLE keeps the board in this image.
+// uses-cert: stamp GOLD B29D-2071-FE20-A774
+TEST_F(NoCredentialsBootTest, RunningBleKeepsTheBoard)
+{
+    arrange(boot::BleStatus::Running);
+    auto app = application();
+    static_cast<void>(app.startOrder());
+    static_cast<void>(app.confirmTick(boot::kNoCredentialsSafeDelayMs));
+    EXPECT_EQ(log_.countOf("control.restart"), 0U);
+}
+
+/// With the safe image running there is nowhere to go.
+// uses-cert: stamp GOLD F75A-FCDB-0458-D7AB
+TEST_F(NoCredentialsBootTest, NoSafeImageDoesNothing)
+{
+    arrange(boot::BleStatus::NoPassword);
+    recovery_.slots.setRunning(kSecondSlot);
+    auto app = application();
+    static_cast<void>(app.startOrder());
+    static_cast<void>(app.confirmTick(boot::kNoCredentialsSafeDelayMs));
+    EXPECT_EQ(log_.countOf("control.selectSlot.1"), 0U);
+    EXPECT_EQ(log_.countOf("control.restart"), 0U);
 }

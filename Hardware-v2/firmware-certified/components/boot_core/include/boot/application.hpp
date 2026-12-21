@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B975-0A64-B622-BA6F
+// uses-cert: stamp-file GOLD D980-00A3-E824-493D
 /// @file
 /// Start order of the boot path: wiring of the collaborators, no decisions
 /// of its own beyond the order in which they are asked.
@@ -12,10 +12,12 @@
 #include "boot/boot_loop_guard.hpp"
 #include "boot/button.hpp"
 #include "boot/confirm_cycle.hpp"
+#include "boot/credential_presence.hpp"
 #include "boot/delay.hpp"
 #include "boot/health_source.hpp"
 #include "boot/http_listener.hpp"
 #include "boot/network_stack.hpp"
+#include "boot/no_credentials_policy.hpp"
 #include "boot/recovery_button_timeline.hpp"
 #include "boot/self_test_source.hpp"
 #include "boot/slot_table.hpp"
@@ -42,7 +44,7 @@ struct RecoveryServices {
 };
 
 /// Collaborators of the network start.
-// uses-cert: stamp GOLD C47C-1D04-AA9B-CC72
+// uses-cert: stamp GOLD 6C0C-8A75-1F51-61E1
 struct NetworkServices {
     /// TCP/IP stack, started before anything that opens a socket.
     INetworkStack& stack;
@@ -52,6 +54,8 @@ struct NetworkServices {
     IWifi& wifi;
     /// HTTP server that serves the boot endpoints.
     IHttpListener& http;
+    /// Where the start publishes whether it found credentials.
+    CredentialPresenceCell& presence;
 };
 
 /// Every collaborator of the boot path, passed as one object.
@@ -72,7 +76,7 @@ struct Services {
 /// Runs the start order: record the boot, sample the recovery button, apply
 /// the guard, start the stack, connect, serve. Confirmation runs later, through
 /// confirmTick().
-// uses-cert: stamp GOLD 0440-EDB4-88F3-4590
+// uses-cert: stamp GOLD 25CE-E61E-000D-06CB
 class Application {
 public:
     /// Wires the application to its services.
@@ -82,7 +86,8 @@ public:
     /// the safe image was asked, which ends the start.
     [[nodiscard]] std::expected<StartOutcome, BootError> startOrder();
 
-    /// Gives the confirm cycle the uptime of the board, once per period.
+    /// Gives the confirm cycle and the rule of the missing credentials the
+    /// uptime of the board, once per period.
     [[nodiscard]] std::expected<void, BootError> confirmTick(
         std::uint32_t nowMs);
 
@@ -92,10 +97,14 @@ private:
     [[nodiscard]] std::expected<StartOutcome, BootError> startNetwork();
     [[nodiscard]] std::expected<StartOutcome, BootError> startNetworkOrSafe();
     void connectWifi();
+    [[nodiscard]] std::expected<void, BootError> superviseCredentials(
+        std::uint32_t nowMs);
 
     Services services_;
     RecoveryButtonTimeline timeline_;
     ConfirmCycle confirm_;
+    NoCredentialsPolicy noCredentials_{0};
+    bool leftForSafe_ = false;
 };
 
 }  // namespace boot

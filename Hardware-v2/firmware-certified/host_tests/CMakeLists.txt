@@ -47,7 +47,9 @@ add_library(boot_core
   ../components/boot_core/src/endpoint_response.cpp
   ../components/boot_core/src/safe_slot.cpp
   ../components/boot_core/src/confirm_cycle.cpp
-  ../components/boot_core/src/application.cpp)
+  ../components/boot_core/src/application.cpp
+  ../components/boot_core/src/credential_presence.cpp
+  ../components/boot_core/src/no_credentials_policy.cpp)
 target_include_directories(boot_core PUBLIC ../components/boot_core/include)
 
 add_executable(safe_image_scanner_tests boot_core/safe_image_scanner_tests.cpp)
@@ -707,3 +709,9 @@ add_executable(network_stack_tests boot_shell/network_stack_tests.cpp)
 target_link_libraries(network_stack_tests PRIVATE boot_shell_fakes
   GTest::gtest_main)
 add_test(NAME network_stack_tests COMMAND network_stack_tests)
+
+add_executable(no_credentials_policy_tests
+  boot_core/no_credentials_policy_tests.cpp)
+target_link_libraries(no_credentials_policy_tests PRIVATE boot_core
+  GTest::gtest_main)
+add_test(NAME no_credentials_policy_tests COMMAND no_credentials_policy_tests)

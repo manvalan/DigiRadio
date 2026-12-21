@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 925E-B779-850C-C5A4
+// uses-cert: stamp-file GOLD E545-D741-EFBB-BE36
 /// @file
 /// Timing and policy values of the boot path.
 #pragma once
@@ -65,6 +65,10 @@ constexpr std::size_t kCheckCount = 6;
 
 /// Number of boot tasks the heartbeat monitor can supervise at once.
 constexpr std::size_t kMaxSupervisedTasks = 4;
+
+/// Uptime after which a board with no credentials and no BLE way in leaves
+/// for the safe image.
+constexpr std::uint32_t kNoCredentialsSafeDelayMs = 120000;
 
 /// Short pause between the reply to a restart request and the reboot.
 constexpr std::uint32_t kRestartDelayMs = 1000;

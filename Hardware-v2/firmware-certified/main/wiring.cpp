@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5B00-0ED3-D83F-8273
+// uses-cert: stamp-file GOLD 0E65-40E8-0AD3-2385
 /// @file
 /// Construction of the boot path groups, in dependency order, and the start
 /// of the boot once every group exists.
@@ -35,12 +35,13 @@ boot_shell::LiveSources liveSources(const SupervisionParts& parts)
 
 /// Collaborators of the network start: the stack, the stored credentials,
 /// the station and the server.
-// uses-cert: stamp GOLD 7513-71E4-F400-F6B9
+// uses-cert: stamp GOLD B917-0E31-3B62-983A
 boot::NetworkServices networkServices(const SupervisionParts& parts)
 {
     return boot::NetworkServices{
         parts.link.network, parts.maintenance.stores.credentials,
-        parts.link.station, parts.web.server};
+        parts.link.station, parts.web.server,
+        parts.maintenance.wifiPresence};
 }
 
 /// Identity, size and period of the Wi-Fi sampling task.
@@ -131,13 +132,14 @@ Diagnostics::Diagnostics(StorageSeams& storage, Persistence& persistence,
 
 /// The health source is bound to the bridge of the web side, so that the
 /// health route answers from the same source the confirm policy reads.
-// uses-cert: stamp GOLD D141-5D10-166B-0DC9
+// uses-cert: stamp GOLD DF11-DAEB-A493-CC09
 Supervision::Supervision(SupervisionParts parts)
     : image(parts.storage.ota),
       health(liveSources(parts),
              boot_shell::RecordSources{parts.persistence.guard,
                                        parts.persistence.history,
-                                       parts.persistence.table, image}),
+                                       parts.persistence.table, image,
+                                       parts.maintenance.wifiPresence}),
       app(boot::Services{
           parts.persistence.guard,
           boot::RecoveryServices{parts.persistence.button, parts.link.delay,
@@ -184,7 +186,7 @@ MaintenanceGuard::MaintenanceGuard(const boot::IResetHistory& resets)
 }
 
 /// The password route works over the stores, the crypto and the guard.
-// uses-cert: stamp GOLD 0A73-A8B2-E060-1744
+// uses-cert: stamp GOLD 3A0A-A55F-92C8-9813
 Maintenance::Maintenance(StorageSeams& storage, Persistence& persistence)
     : stores(storage, persistence.credentials),
       guarding(persistence.history),

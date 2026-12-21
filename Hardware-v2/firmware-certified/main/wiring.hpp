@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D68C-8848-5E53-C795
+// uses-cert: stamp-file GOLD 652C-BADE-6336-B810
 /// @file
 /// Composition root of the boot path: the ESP-IDF seams, the boot classes and
 /// the order in which they are wired. Each group is built from the groups
@@ -22,6 +22,7 @@
 #include "ble_shell/nvs_password_store.hpp"
 #include "boot/application.hpp"
 #include "boot/ble_status.hpp"
+#include "boot/credential_presence.hpp"
 #include "boot/fallback_credential_source.hpp"
 #include "boot/boot_loop_guard.hpp"
 #include "boot/health_endpoint.hpp"
@@ -226,7 +227,7 @@ struct MaintenanceGuard {
     ble_maint::PhysicalPresence presence;
 };
 
-// uses-cert: stamp GOLD 3C26-2557-44B1-D69D
+// uses-cert: stamp GOLD 43CA-9D51-73F1-BCBF
 struct Maintenance {
     /// Builds the maintenance pieces over the storage and the persistence.
     Maintenance(StorageSeams& storage, Persistence& persistence);
@@ -241,6 +242,8 @@ struct Maintenance {
     ble_maint::BlePasswordEndpoint passwordEndpoint;
     /// Where the BLE is: written by its service, read by the health card.
     boot::BleStatusCell bleStatus;
+    /// Whether the start found Wi-Fi credentials: read by the health card.
+    boot::CredentialPresenceCell wifiPresence;
 };
 
 /// HTTP side: the bridge the health route reads through, the three endpoints
@@ -296,7 +299,7 @@ struct SupervisionParts {
 
 /// Decisions of the boot: the health source, the application, the stop
 /// condition of the loops, the confirm task and the Wi-Fi sampling task.
-// uses-cert: stamp GOLD ECB7-1996-DC08-BE88
+// uses-cert: stamp GOLD F622-E71B-C646-CCB5
 struct Supervision {
     /// Builds the decisions over the parts they are given.
     explicit Supervision(SupervisionParts parts);
