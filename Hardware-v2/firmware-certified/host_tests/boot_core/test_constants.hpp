@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B78B-84B1-2725-80C1
+// uses-cert: stamp-file GOLD 640C-136E-BD1D-8D37
 /// @file
 /// Constants used only by the host tests of the boot core.
 #pragma once
@@ -44,5 +44,8 @@ constexpr std::size_t kRecheckedPeriods = 3;
 
 /// Delay the Architect set before a board with no way in leaves for safe.
 constexpr std::uint32_t kExpectedNoCredentialsDelayMs = 120000;
+
+/// Tasks the Architect wants the heartbeat table to hold.
+constexpr std::size_t kExpectedSupervisedTasks = 8;
 
 }  // namespace boot_test

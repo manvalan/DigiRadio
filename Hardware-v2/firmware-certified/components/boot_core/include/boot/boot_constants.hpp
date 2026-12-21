@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5BBE-20CE-1A28-366A
+// uses-cert: stamp-file GOLD 574E-2714-9037-00E3
 /// @file
 /// Timing and policy values of the boot path.
 #pragma once
@@ -64,7 +64,7 @@ constexpr std::uint32_t kHeartbeatTimeoutMs = 5000;
 constexpr std::size_t kCheckCount = 6;
 
 /// Number of boot tasks the heartbeat monitor can supervise at once.
-constexpr std::size_t kMaxSupervisedTasks = 4;
+constexpr std::size_t kMaxSupervisedTasks = 8;
 
 /// Uptime after which a board with no credentials and no BLE way in leaves
 /// for the safe image.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1637-9AE8-5E85-933F
+// uses-cert: stamp-file GOLD 2A11-6F02-239E-98C2
 /// @file
 /// Host tests of the heartbeat monitor that watches the boot tasks.
 
@@ -124,6 +124,20 @@ TEST_F(HeartbeatMonitorTest, RegistersUpToTheLimitThenRefuses)
     }
     const auto refused =
         monitor_.registerTask(taskAt(boot::kMaxSupervisedTasks), 0);
+    ASSERT_FALSE(refused.has_value());
+    EXPECT_EQ(refused.error(), boot::MonitorError::TableFull);
+}
+
+/// The table holds the eight tasks of the product: a ninth one is refused.
+// uses-cert: stamp GOLD FB12-5D7F-5053-7AD4
+TEST_F(HeartbeatMonitorTest, EightTasksRegisterAndTheNinthIsRefused)
+{
+    for (std::size_t position = 0;
+         position < boot_test::kExpectedSupervisedTasks; ++position) {
+        ASSERT_TRUE(monitor_.registerTask(taskAt(position), 0).has_value());
+    }
+    const auto refused = monitor_.registerTask(
+        taskAt(boot_test::kExpectedSupervisedTasks), 0);
     ASSERT_FALSE(refused.has_value());
     EXPECT_EQ(refused.error(), boot::MonitorError::TableFull);
 }
