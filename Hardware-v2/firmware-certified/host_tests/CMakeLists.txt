@@ -26,6 +26,10 @@ add_executable(point_tests core/point_tests.cpp)
 target_link_libraries(point_tests PRIVATE core GTest::gtest_main)
 add_test(NAME point_tests COMMAND point_tests)
 
+add_executable(bounded_tests core/bounded_tests.cpp)
+target_link_libraries(bounded_tests PRIVATE core GTest::gtest_main)
+add_test(NAME bounded_tests COMMAND bounded_tests)
+
 add_library(boot_core
   ../components/boot_core/src/safe_image_scanner.cpp
   ../components/boot_core/src/slot_info.cpp

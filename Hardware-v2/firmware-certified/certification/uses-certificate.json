@@ -22,13 +22,13 @@
   "level": "gold",
   "summary": {
     "module": {
-      "gold": 908
+      "gold": 912
     },
     "class": {
-      "gold": 923
+      "gold": 926
     },
     "function": {
-      "gold": 3862
+      "gold": 3870
     }
   },
   "failures": {},
@@ -38948,6 +38948,199 @@
     },
     {
       "kind": "module",
+      "name": "components/core/include/core/bounded.hpp",
+      "path": "components/core/include/core/bounded.hpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        69
+      ],
+      "sha256": "9aaff1bfd1fde59fd0c4118835acd88d8ee2bd9b9643ad753b4e6d2dc78c8840",
+      "metrics": {
+        "length_lines": 69,
+        "max_line_width": 75,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "2057-115C-3F64-F01C",
+      "children": [
+        {
+          "kind": "class",
+          "name": "core::Bounded",
+          "path": "components/core/include/core/bounded.hpp",
+          "language": "cpp",
+          "lines": [
+            27,
+            67
+          ],
+          "sha256": "3d3127b25bcde8659f73301db98dd39dd3b90120d04833e06e55e47ad37bf293",
+          "metrics": {
+            "field_count": 1,
+            "method_count": 6,
+            "length_lines": 41,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 8
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "2CEB-A316-C1A8-BC5B",
+          "children": [
+            {
+              "kind": "function",
+              "name": "core::Bounded::make",
+              "path": "components/core/include/core/bounded.hpp",
+              "language": "cpp",
+              "lines": [
+                31,
+                41
+              ],
+              "sha256": "a6d7cfee15ea88b3089f560b72c670bad78e5a4fa5e0cfbe7041655c7a47e25b",
+              "metrics": {
+                "cyclomatic_complexity": 3,
+                "parameter_count": 1,
+                "length_lines": 11,
+                "max_line_width": 75,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 3,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "78D8-CA2E-A9AA-A9BF",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "core::Bounded::fixed",
+              "path": "components/core/include/core/bounded.hpp",
+              "language": "cpp",
+              "lines": [
+                44,
+                50
+              ],
+              "sha256": "a9b066097dcceed8e198f3910ec2988eb756c2381a601ff318e4d9a195155858",
+              "metrics": {
+                "cyclomatic_complexity": 3,
+                "parameter_count": 1,
+                "length_lines": 7,
+                "max_line_width": 61,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "95A5-1697-300A-64B6",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "core::Bounded::value",
+              "path": "components/core/include/core/bounded.hpp",
+              "language": "cpp",
+              "lines": [
+                53,
+                53
+              ],
+              "sha256": "6431ebf903db49d944f34480485ff6230c5dd9ecb05ebf02999a6bc5bdd74674",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 1,
+                "max_line_width": 75,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "5FEE-93B6-54B6-8297",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "core::Bounded::Bounded",
+              "path": "components/core/include/core/bounded.hpp",
+              "language": "cpp",
+              "lines": [
+                64,
+                64
+              ],
+              "sha256": "90e5ddb6fde3b8995ee90d7ae51c274041b6e70621b11e10396fc527e407e795",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 1,
+                "max_line_width": 71,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "EC18-F1AF-BD7A-8BAD",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "components/core/include/core/constants.hpp",
       "path": "components/core/include/core/constants.hpp",
       "language": "cpp",
@@ -39002,8 +39195,8 @@
       "path": "components/core/include/core/point.hpp",
       "language": "cpp",
       "lines": [
-        1,
-        71
+        2,
+        80
       ],
       "sha256": "1916ef925a6f167ab54a1beed0d78ed10c6780e24f72cad6144922c6c9ee59ab",
       "metrics": {
@@ -39026,8 +39219,8 @@
           "path": "components/core/include/core/point.hpp",
           "language": "cpp",
           "lines": [
-            13,
-            56
+            15,
+            63
           ],
           "sha256": "839f1b2e50162569b2bea313c02883f0fdda85dc0d1c5cf1523f4adc6275765a",
           "metrics": {
@@ -39051,8 +39244,8 @@
               "path": "components/core/include/core/point.hpp",
               "language": "cpp",
               "lines": [
-                17,
-                20
+                20,
+                23
               ],
               "sha256": "ea0d182d3a6b5331afd8441b2ceb27b68517ef033346e24ea121b625e1e704f8",
               "metrics": {
@@ -39086,8 +39279,8 @@
               "path": "components/core/include/core/point.hpp",
               "language": "cpp",
               "lines": [
-                23,
-                26
+                27,
+                30
               ],
               "sha256": "8d9e854cc59a94ef739521e1018490846d3cbd5e8f024e976f51556c60c16dca",
               "metrics": {
@@ -39121,8 +39314,8 @@
               "path": "components/core/include/core/point.hpp",
               "language": "cpp",
               "lines": [
-                37,
-                40
+                42,
+                45
               ],
               "sha256": "395522f014f3c9e01ea9bb0d4ffac7af4977cd59b6cb67ca89bb5392376de02e",
               "metrics": {
@@ -39156,8 +39349,8 @@
               "path": "components/core/include/core/point.hpp",
               "language": "cpp",
               "lines": [
-                43,
-                46
+                49,
+                52
               ],
               "sha256": "3dee047981959dfd43bd4fa78525ffa22ae1b6999d69912f09837916caef6b31",
               "metrics": {
@@ -39191,8 +39384,8 @@
               "path": "components/core/include/core/point.hpp",
               "language": "cpp",
               "lines": [
-                49,
-                52
+                56,
+                59
               ],
               "sha256": "f5872e9b11fce5e18167174cecaf0bcfb4799f7cad6092ef2b5197c78dfc36de",
               "metrics": {
@@ -39228,8 +39421,8 @@
           "path": "components/core/include/core/point.hpp",
           "language": "cpp",
           "lines": [
-            59,
-            59
+            67,
+            67
           ],
           "sha256": "698f8657bef8d76134324a785c9dc1a9a0f1a25f62c2a21e5a129e1a1ed82e3d",
           "metrics": {
@@ -39254,8 +39447,8 @@
           "path": "components/core/include/core/point.hpp",
           "language": "cpp",
           "lines": [
-            62,
-            62
+            71,
+            71
           ],
           "sha256": "eb09cbe4c72a667ff353564d98127d454e5a662de0294216e04e0585ae07c3ff",
           "metrics": {
@@ -39640,6 +39833,84 @@
           "level": "gold",
           "certified": true,
           "stamp": "831C-01B3-C9A4-4619",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/core/include/core/unit_ranges.hpp",
+      "path": "components/core/include/core/unit_ranges.hpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        29
+      ],
+      "sha256": "1b1925fcdcf621090d448ffb54e51d0aa6c65ccc4cd2cd6382aed70f64398361",
+      "metrics": {
+        "length_lines": 29,
+        "max_line_width": 58,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "77F3-7207-345A-ED4E",
+      "children": [
+        {
+          "kind": "class",
+          "name": "core::BaudRange",
+          "path": "components/core/include/core/unit_ranges.hpp",
+          "language": "cpp",
+          "lines": [
+            11,
+            16
+          ],
+          "sha256": "517aac06b49b1f592175494c44ba86060f08030af297904a2ac2452de73337e7",
+          "metrics": {
+            "field_count": 0,
+            "method_count": 0,
+            "length_lines": 6,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "D4FF-D377-9812-0D6D",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "core::PercentRange",
+          "path": "components/core/include/core/unit_ranges.hpp",
+          "language": "cpp",
+          "lines": [
+            19,
+            24
+          ],
+          "sha256": "480bd762fcd7f377fae44744da4b521440805a6146a23d3ec24a97912a92fbbb",
+          "metrics": {
+            "field_count": 0,
+            "method_count": 0,
+            "length_lines": 6,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "F1B7-32A1-6E4C-4196",
           "children": []
         }
       ]
@@ -132385,12 +132656,203 @@
     },
     {
       "kind": "module",
+      "name": "host_tests/core/bounded_test_constants.hpp",
+      "path": "host_tests/core/bounded_test_constants.hpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        36
+      ],
+      "sha256": "e751ccd78a55871e2ae4bee96b16035bab8775caf28668ad9b91bcc257c13e8d",
+      "metrics": {
+        "length_lines": 36,
+        "max_line_width": 56,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "5151-EE9A-424F-9045",
+      "children": []
+    },
+    {
+      "kind": "module",
+      "name": "host_tests/core/bounded_tests.cpp",
+      "path": "host_tests/core/bounded_tests.cpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        74
+      ],
+      "sha256": "cb8d13b52aecb42d74802fe72afbeb8ac2dd40393ca6d1fa008653f3713b900c",
+      "metrics": {
+        "length_lines": 74,
+        "max_line_width": 75,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "210C-25EC-0957-AEC9",
+      "children": [
+        {
+          "kind": "function",
+          "name": "TEST(Bounded,AcceptsBothEndsOfTheRange)",
+          "path": "host_tests/core/bounded_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            34,
+            42
+          ],
+          "sha256": "f1a78ff46168a8522fc1425294b4915b4a65c4a41409af3dd09e75f61a601096",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 9,
+            "max_line_width": 70,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "2353-64D6-C447-25B8",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(Bounded,RefusesAValueJustOutside)",
+          "path": "host_tests/core/bounded_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            44,
+            52
+          ],
+          "sha256": "9415a83138dbaacc35e99607241a5923a0161360cfc458f52f6a85bc66563a23",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 9,
+            "max_line_width": 67,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "0419-F15F-C7F4-23A9",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(Bounded,ChecksPercentagesTheSameWay)",
+          "path": "host_tests/core/bounded_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            54,
+            62
+          ],
+          "sha256": "36f1ee20568448a26cf3fb357c6596de6f8136d9d49a514ab0717152c6680e04",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 9,
+            "max_line_width": 70,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "4061-A68B-9F84-4266",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(Bounded,BuildsConstantsAndComparesThem)",
+          "path": "host_tests/core/bounded_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            64,
+            72
+          ],
+          "sha256": "afe1e15a33d5754f06db2159ca0731efc9994a75b2e1c3bf5fd8f265a2f330f9",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 9,
+            "max_line_width": 75,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "A302-DDFB-1A47-73E6",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "host_tests/core/point_test_constants.hpp",
       "path": "host_tests/core/point_test_constants.hpp",
       "language": "cpp",
       "lines": [
-        1,
-        30
+        2,
+        31
       ],
       "sha256": "5f9161daf9324baf45d2f66a56f7787c1df8d3110c2c9ec3587f62bba03f8c8f",
       "metrics": {
@@ -132414,8 +132876,8 @@
       "path": "host_tests/core/point_tests.cpp",
       "language": "cpp",
       "lines": [
-        1,
-        68
+        2,
+        75
       ],
       "sha256": "71ab6201a3ba4f9cbe843216bcf76eb04537bc713567e3a25a172646cd509837",
       "metrics": {
@@ -132438,8 +132900,8 @@
           "path": "host_tests/core/point_tests.cpp",
           "language": "cpp",
           "lines": [
-            17,
-            17
+            19,
+            19
           ],
           "sha256": "250933f23a778e585f2199e53e7c52b697e43694d3fbf363b0483d60cdee55f3",
           "metrics": {
@@ -132465,8 +132927,8 @@
           "path": "host_tests/core/point_tests.cpp",
           "language": "cpp",
           "lines": [
-            20,
-            20
+            23,
+            23
           ],
           "sha256": "9364ce10072e1861475d652150aae4ea0446dcddce392401d9261ce67ac6b6ca",
           "metrics": {
@@ -132492,8 +132954,8 @@
           "path": "host_tests/core/point_tests.cpp",
           "language": "cpp",
           "lines": [
-            37,
-            43
+            41,
+            47
           ],
           "sha256": "07e6da45fc10edf5ac1d827b7cc1aec970ed1d1f4e6b74bd77e2da9a306fbffa",
           "metrics": {
@@ -132527,8 +132989,8 @@
           "path": "host_tests/core/point_tests.cpp",
           "language": "cpp",
           "lines": [
-            45,
-            52
+            50,
+            57
           ],
           "sha256": "4c817c2ffbc9b065481573166a2fa08a0bc961be7bbcedc9646503675289170f",
           "metrics": {
@@ -132562,8 +133024,8 @@
           "path": "host_tests/core/point_tests.cpp",
           "language": "cpp",
           "lines": [
-            54,
-            58
+            60,
+            64
           ],
           "sha256": "809a0ea9f8d9ef579700e57b98b469559c75b62e06005dfc3591d26d2aad3e2c",
           "metrics": {
@@ -132597,8 +133059,8 @@
           "path": "host_tests/core/point_tests.cpp",
           "language": "cpp",
           "lines": [
-            60,
-            66
+            67,
+            73
           ],
           "sha256": "0ce5add7bfcf6f176a835951128401a7db870cfbba39eeb14d5ddcf4c0759b76",
           "metrics": {
@@ -182255,5 +182717,5 @@
       ]
     }
   ],
-  "certificate_id": "94A3-ACF9-0165-C09A"
+  "certificate_id": "F5B0-DC5E-10C4-A4BF"
 }
