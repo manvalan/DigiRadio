@@ -565,16 +565,21 @@ add_library(dsp_core
   ../components/dsp_core/src/audio_controls.cpp
   ../components/dsp_core/src/dsp_run_state.cpp
   ../components/dsp_core/src/fixed_point.cpp
+  ../components/dsp_core/src/gpio_dsp_pins.cpp
   ../components/dsp_core/src/healthy_read.cpp
   ../components/dsp_core/src/i2s_option.cpp
   ../components/dsp_core/src/program_image.cpp
+  ../components/dsp_core/src/platform_errors.cpp
   ../components/dsp_core/src/program_loader.cpp
+  ../components/dsp_core/src/rails_analog_power.cpp
   ../components/dsp_core/src/register_span.cpp
   ../components/dsp_core/src/safeload.cpp
   ../components/dsp_core/src/safeload_writer.cpp
+  ../components/dsp_core/src/spi_adau_bus.cpp
   ../components/dsp_core/src/spi_frame.cpp
   ../components/dsp_core/src/volume_ramp.cpp)
 target_include_directories(dsp_core PUBLIC ../components/dsp_core/include)
+target_link_libraries(dsp_core PUBLIC platform_core)
 
 add_executable(dsp_core_tests
   dsp_core/adau_boot_tests.cpp
@@ -584,12 +589,16 @@ add_executable(dsp_core_tests
   dsp_core/fixed_point_tests.cpp
   dsp_core/healthy_read_tests.cpp
   dsp_core/i2s_option_tests.cpp
+  dsp_core/platform_adapters_tests.cpp
   dsp_core/program_image_tests.cpp
   dsp_core/program_loader_tests.cpp
   dsp_core/safeload_tests.cpp
   dsp_core/safeload_writer_tests.cpp
   dsp_core/spi_frame_tests.cpp)
-target_link_libraries(dsp_core_tests PRIVATE dsp_core GTest::gtest_main)
+target_include_directories(dsp_core_tests PRIVATE
+  ${CMAKE_CURRENT_SOURCE_DIR})
+target_link_libraries(dsp_core_tests PRIVATE dsp_core platform_core
+  GTest::gtest_main)
 add_test(NAME dsp_core_tests COMMAND dsp_core_tests)
 
 # The committed DSP program image: the tests read it and check its digest,
