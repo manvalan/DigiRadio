@@ -698,3 +698,8 @@ add_executable(i2s_link_tests audio_io/i2s_link_tests.cpp)
 target_include_directories(i2s_link_tests PRIVATE platform_core)
 target_link_libraries(i2s_link_tests PRIVATE aio_lib GTest::gtest_main)
 add_test(NAME i2s_link_tests COMMAND i2s_link_tests)
+
+add_executable(i2s_link_io_tests audio_io/i2s_link_io_tests.cpp)
+target_include_directories(i2s_link_io_tests PRIVATE platform_core)
+target_link_libraries(i2s_link_io_tests PRIVATE aio_lib GTest::gtest_main)
+add_test(NAME i2s_link_io_tests COMMAND i2s_link_io_tests)
