@@ -514,12 +514,39 @@ uses_certifier_check(PROJECT_DIR "${CMAKE_CURRENT_SOURCE_DIR}/..")
 
 add_library(dsp_core
   ../components/dsp_core/src/spi_frame.cpp
-  ../components/dsp_core/src/healthy_read.cpp)
+  ../components/dsp_core/src/healthy_read.cpp
+  ../components/dsp_core/src/program_image.cpp)
 target_include_directories(dsp_core PUBLIC ../components/dsp_core/include)
 
 add_executable(dsp_core_tests
   dsp_core/spi_frame_tests.cpp
   dsp_core/dsp_constants_tests.cpp
-  dsp_core/healthy_read_tests.cpp)
+  dsp_core/healthy_read_tests.cpp
+  dsp_core/program_image_tests.cpp)
 target_link_libraries(dsp_core_tests PRIVATE dsp_core GTest::gtest_main)
 add_test(NAME dsp_core_tests COMMAND dsp_core_tests)
+
+# The committed DSP program image: the tests read it and check its digest,
+# and it must be what the converter makes from the committed export.
+set(DSP_PROGRAM_V5
+  ${CMAKE_CURRENT_SOURCE_DIR}/../components/dsp_core/data/dsp_program_v5.bin)
+set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS
+  ${DSP_PROGRAM_V5})
+file(SHA256 ${DSP_PROGRAM_V5} DSP_PROGRAM_V5_SHA256)
+target_compile_definitions(dsp_core_tests PRIVATE
+  DSP_PROGRAM_V5_PATH="${DSP_PROGRAM_V5}"
+  DSP_PROGRAM_V5_SHA256="${DSP_PROGRAM_V5_SHA256}")
+
+find_package(Python3 REQUIRED COMPONENTS Interpreter)
+set(DSP_IMAGE_TOOLS ${CMAKE_CURRENT_SOURCE_DIR}/../tools/dsp_image)
+add_test(NAME dsp_image_converter_tests
+  COMMAND ${Python3_EXECUTABLE} -I ${DSP_IMAGE_TOOLS}/test_make_dsp_image.py)
+add_test(NAME dsp_image_generate
+  COMMAND ${Python3_EXECUTABLE} -I ${DSP_IMAGE_TOOLS}/make_dsp_image.py
+          --output ${CMAKE_CURRENT_BINARY_DIR}/dsp_program_v5.bin)
+set_tests_properties(dsp_image_generate PROPERTIES FIXTURES_SETUP dsp_image)
+add_test(NAME dsp_image_reproducible
+  COMMAND ${CMAKE_COMMAND} -E compare_files
+          ${CMAKE_CURRENT_BINARY_DIR}/dsp_program_v5.bin ${DSP_PROGRAM_V5})
+set_tests_properties(dsp_image_reproducible PROPERTIES
+  FIXTURES_REQUIRED dsp_image)

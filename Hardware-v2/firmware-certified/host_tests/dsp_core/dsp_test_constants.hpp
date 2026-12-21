@@ -1,9 +1,10 @@
-// uses-cert: stamp-file GOLD 64B4-6CAE-96E3-3B2D
+// uses-cert: stamp-file GOLD B073-A457-F0A3-4F85
 /// @file
 /// Expected values of the ADAU1452 host tests, kept here so that the test
 /// sources hold no number.
 #pragma once
 
+#include <array>
 #include <cstddef>
 #include <cstdint>
 
@@ -53,5 +54,64 @@ constexpr std::uint16_t kSilentLow = 0x0000;
 constexpr std::uint16_t kSilentHigh = 0xFFFF;
 constexpr std::uint16_t kNearLocked = 0x0061;
 constexpr std::uint16_t kOtherHealthy = 0x1234;
+
+
+/// A small image: one write of PLL_CTRL0 and one delay.
+constexpr auto kValidImage = std::to_array<std::uint8_t>({
+    'A',  'D',  'S',  'P',  0x01, 0x00, 0x02,
+    0x01, 0xF0, 0x00, 0x00, 0x02, 0x00, 0x60,
+    0x02, 0x00, 0x00, 0x00, 0x02, 0x00, 0xFF,
+});
+
+/// What the two records of kValidImage hold.
+constexpr std::size_t kValidRecords = 2;
+constexpr std::uint16_t kValidDelayCount = 0x00FF;
+
+/// One byte of kValidImage replaced to make it wrong.
+// uses-cert: stamp GOLD FD0A-CBB6-CBAF-9244
+struct Patch {
+    /// Position of the byte.
+    std::size_t offset;
+    /// Wrong value put there.
+    std::uint8_t value;
+};
+
+/// Bad magic, version, count (0, too few, too many), kind, length (zero,
+/// too long), delay address and delay length.
+constexpr auto kBadPatches = std::to_array<Patch>({
+    {0, 'X'},   {3, 'X'},   {4, 0x02},  {6, 0x00},  {6, 0x01},
+    {6, 0x03},  {5, 0x01},  {7, 0x00},  {7, 0x03},  {11, 0x00},
+    {11, 0x04}, {16, 0x01}, {18, 0x01},
+});
+
+/// Bytes of an image before the records of a one-write image.
+constexpr auto kOneRecordHead = std::to_array<std::uint8_t>(
+    {'A', 'D', 'S', 'P', 0x01, 0x00, 0x01, 0x01});
+
+/// One write given by its target address and its length in bytes.
+// uses-cert: stamp GOLD E4A5-8755-52ED-7E7E
+struct WriteCase {
+    /// Target address.
+    std::uint16_t address;
+    /// Data bytes of the write.
+    std::uint16_t bytes;
+};
+
+/// Writes at the edges of DM0, DM1, program memory and the registers.
+constexpr auto kAllowedWrites = std::to_array<WriteCase>({
+    {0x0000, 4}, {0x4FFF, 4}, {0x6000, 8}, {0xAFFF, 4},
+    {0xC000, 4}, {0xDFFF, 4}, {0xF000, 2}, {0xFFFF, 2},
+});
+
+/// Writes outside every zone, across a zone end or not in whole words.
+constexpr auto kRefusedWrites = std::to_array<WriteCase>({
+    {0x5000, 4}, {0x4FFF, 8}, {0x5FFF, 4}, {0xB000, 4}, {0xAFFF, 8},
+    {0xBFFF, 4}, {0xE000, 4}, {0xDFFF, 8}, {0xEFFF, 2}, {0xFFFF, 4},
+    {0xC000, 2}, {0xF000, 1}, {0x0000, 0},
+});
+
+/// Content of the program v5 export: steps, and how many are delays.
+constexpr std::size_t kV5Records = 61;
+constexpr std::size_t kV5Delays = 4;
 
 }  // namespace dsp::test
