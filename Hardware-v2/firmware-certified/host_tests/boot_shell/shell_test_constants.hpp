@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7DDB-F9B5-F676-DF49
+// uses-cert: stamp-file GOLD 853B-8F24-B0B9-5DFD
 /// @file
 /// Constants used only by the boot-shell host tests: byte patterns, image
 /// offsets and the ESP-IDF error codes the fakes return.
@@ -44,6 +44,9 @@ constexpr std::size_t kTestImageBytes = 1024;
 
 /// Offset of a safe marker that lies well inside the scanned part.
 constexpr std::size_t kMarkerMidOffset = 100000;
+
+/// Offset of a safe marker just past the first three megabytes of a slot.
+constexpr std::size_t kPastThreeMegabytesOffset = 0x300000;
 
 /// Bytes of the safe marker that fall into the first block of a split.
 constexpr std::size_t kMarkerSplitHeadBytes = 3;
