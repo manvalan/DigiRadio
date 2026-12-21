@@ -1,14 +1,13 @@
-// uses-cert: stamp-file GOLD 1FE5-5D23-0F97-C18D
+// uses-cert: stamp-file GOLD D173-54AD-4BBC-2D28
 /// @file
 /// The radio: one owner of the chip that takes commands and publishes its
 /// health.
 #pragma once
 
-#include <cstdint>
 #include <optional>
 
 #include "radio/alive.hpp"
-#include "radio/analog_state.hpp"
+#include "radio/analog_window.hpp"
 #include "radio/command_runner.hpp"
 #include "radio/health_box.hpp"
 #include "radio/radio_brief.hpp"
@@ -33,7 +32,7 @@ struct CommandStatus {
 /// handle() on one task only; health() and brief() may be called from any
 /// task. About 7 KB with the tuners: keep it static. It never powers the
 /// analog side.
-// uses-cert: stamp GOLD BAA9-3AD2-1FC8-AECE
+// uses-cert: stamp GOLD 64E1-0563-D5CD-C431
 class RadioService final
     : public IRadioHealthSource, public IRadioBriefState {
 public:
@@ -45,7 +44,7 @@ public:
     /// without using the bus, for every command but Shutdown while the
     /// analog side is off; the chip is then held in reset and forgotten.
     /// The same happens first when the analog side was powered again since
-    /// the last command.
+    /// the last command. A command that the gates cut short is AnalogOff.
     [[nodiscard]] CommandStatus handle(const RadioCommand& command);
 
     /// The DAB services read since the last tune, a copy of about 2 KB.
@@ -68,11 +67,10 @@ private:
     /// Publishes what is known now.
     void publish();
 
-    const IAnalogState& analog_;
+    AnalogWindow& window_;
     IAlive& alive_;
     HealthBox box_;
     CommandRunner runner_;
-    std::uint32_t powerCycles_;
 };
 
 }  // namespace radio

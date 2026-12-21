@@ -24,5 +24,7 @@ idf_component_register(
 
          "src/radio_error_name.cpp" "src/store_inspector.cpp"
          "src/radio_brief.cpp"
+         "src/analog_window.cpp" "src/gated_reset_pin.cpp"
+         "src/gated_spi_device.cpp"
     INCLUDE_DIRS "include"
     REQUIRES platform_core)
