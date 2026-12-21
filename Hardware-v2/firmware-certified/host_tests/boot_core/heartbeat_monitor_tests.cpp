@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9F9D-46C0-BDB7-FF63
+// uses-cert: stamp-file GOLD D83C-9529-2262-77E9
 /// @file
 /// Host tests of the heartbeat monitor that watches the boot tasks.
 
@@ -21,10 +21,10 @@ namespace {
 constexpr std::uint32_t kRegisteredAtMs = boot::kHeartbeatTimeoutMs;
 
 /// Identity of the task at the given position of the supervision table.
-// uses-cert: stamp GOLD ACC4-C467-12C6-3165
-boot::SupervisedTask taskAt(std::size_t position)
+// uses-cert: stamp GOLD DA63-7E74-069D-6CCD
+boot::TaskId taskAt(std::size_t position)
 {
-    return static_cast<boot::SupervisedTask>(position);
+    return static_cast<boot::TaskId>(position);
 }
 
 }  // namespace
@@ -144,17 +144,32 @@ TEST_F(HeartbeatMonitorTest, TenTasksRegisterAndTheEleventhIsRefused)
 }
 
 /// Every named place is inside the table, and all of them register together.
-// uses-cert: stamp GOLD 05C3-F657-1259-AB1F
+// uses-cert: stamp GOLD 4632-FB2B-2A68-5899
 TEST_F(HeartbeatMonitorTest, EveryNamedTaskHasAPlaceInTheTable)
 {
-    using boot::SupervisedTask;
-    constexpr auto kTasks = std::to_array<SupervisedTask>(
-        {SupervisedTask::Confirm, SupervisedTask::Wifi, SupervisedTask::Ble,
-         SupervisedTask::Radio, SupervisedTask::Dsp, SupervisedTask::Bt,
-         SupervisedTask::Output});
-    for (const SupervisedTask task : kTasks) {
+    using boot::TaskId;
+    constexpr auto kTasks = std::to_array<TaskId>(
+        {TaskId::Confirm, TaskId::Wifi, TaskId::Ble,
+         TaskId::Radio, TaskId::Dsp, TaskId::Bt,
+         TaskId::Output, TaskId::Services});
+    static_assert(kTasks.size() == boot_test::kExpectedTaskPlaces.size());
+    for (const TaskId task : kTasks) {
         EXPECT_LT(static_cast<std::size_t>(task), boot::kMaxSupervisedTasks);
         EXPECT_TRUE(monitor_.registerTask(task, 0).has_value());
+    }
+}
+
+/// Each name keeps the place decided for it.
+// uses-cert: stamp GOLD 1244-38FD-6243-9155
+TEST_F(HeartbeatMonitorTest, NamedTasksHaveTheDecidedPlaces)
+{
+    using boot::TaskId;
+    constexpr auto kTasks = std::to_array<TaskId>(
+        {TaskId::Confirm, TaskId::Wifi, TaskId::Ble, TaskId::Radio,
+         TaskId::Dsp, TaskId::Bt, TaskId::Output, TaskId::Services});
+    for (std::size_t index = 0; index < kTasks.size(); ++index) {
+        EXPECT_EQ(static_cast<std::size_t>(kTasks[index]),
+                  boot_test::kExpectedTaskPlaces.at(index));
     }
 }
 
