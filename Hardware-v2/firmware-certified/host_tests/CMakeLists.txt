@@ -629,3 +629,14 @@ add_test(NAME endpoint_route_limit_tests COMMAND endpoint_route_limit_tests)
 add_executable(route_table_tests net_api/route_table_tests.cpp)
 target_link_libraries(route_table_tests PRIVATE net_api GTest::gtest_main)
 add_test(NAME route_table_tests COMMAND route_table_tests)
+
+add_library(net_shell_logic ../components/net_shell/src/api_server.cpp)
+target_include_directories(net_shell_logic PUBLIC
+  ../components/net_shell/include)
+target_link_libraries(net_shell_logic PUBLIC net_api boot_shell_logic)
+
+add_executable(api_server_tests net_shell/api_server_tests.cpp)
+target_include_directories(api_server_tests PRIVATE net_api boot_shell)
+target_link_libraries(api_server_tests PRIVATE net_shell_logic
+  boot_shell_fakes GTest::gtest_main)
+add_test(NAME api_server_tests COMMAND api_server_tests)
