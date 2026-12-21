@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 64B4-6CAE-96E3-3B2D
+// uses-cert: stamp-file GOLD 83E9-289D-A745-D83B
 /// @file
 /// Expected values of the ADAU1452 host tests, kept here so that the test
 /// sources hold no number.
@@ -42,7 +42,9 @@ constexpr std::uint16_t kProgramEndAddress = 0xE000;
 constexpr std::uint16_t kSafeloadDataAddress = 0x6000;
 constexpr std::uint16_t kSafeloadTargetAddress = 0x6005;
 constexpr std::uint16_t kSafeloadCountAddress = 0x6006;
-constexpr std::uint16_t kPllLocked = 0x0060;
+constexpr std::uint16_t kPllCtrl0PowerOn = 0x0060;
+constexpr std::uint16_t kPllLockAddress = 0xF004;
+constexpr std::uint16_t kPllLocked = 0x0001;
 constexpr std::uint16_t kCoreRunning = 0x0001;
 constexpr std::size_t kSafeloadWords = 5;
 constexpr std::size_t kBlockMaxBytes = 4080;

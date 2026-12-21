@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 11CB-ECA0-7E9B-7482
+// uses-cert: stamp-file GOLD FA2E-FF3F-0F78-E9B6
 /// @file
 /// Host tests of the rules that decide whether a register read proves
 /// anything: a silent chip never passes.
@@ -59,27 +59,31 @@ TEST(HealthyRead, BusErrorIsPassedOn)
     EXPECT_EQ(read.error(), dsp::DspError::Spi);
 }
 
-/// Only the exact locked value passes the PLL check.
-// uses-cert: stamp GOLD EAC1-FA2A-8D3E-FB4B
-TEST(PllCheck, OnlyTheLockedValuePasses)
+/// Only PLL_LOCK = 0x0001 passes; the PLL_CTRL0 power-on value 0x0060,
+/// which a live chip reads locked or not, never proves a lock.
+// uses-cert: stamp GOLD 063E-D2C2-5A0E-D058
+TEST(PllCheck, OnlyTheLockedFlagPasses)
 {
     EXPECT_TRUE(dsp::verifyPllLocked(Raw{dsp::test::kPllLocked}).has_value());
     for (const std::uint16_t value :
          {dsp::test::kSilentLow, dsp::test::kSilentHigh,
-          dsp::test::kNearLocked}) {
+          dsp::test::kPllCtrl0PowerOn, dsp::test::kNearLocked}) {
         const auto result = dsp::verifyPllLocked(Raw{value});
         ASSERT_FALSE(result.has_value());
     }
 }
 
-/// The silent values give "unhealthy", a wrong value gives "no lock".
-// uses-cert: stamp GOLD 5B77-7964-2277-1BD0
+/// 0x0000 is "not locked", 0xFFFF and reserved bits are unhealthy reads,
+/// and a bus error keeps its cause.
+// uses-cert: stamp GOLD 8B3B-869A-3B16-AD0D
 TEST(PllCheck, CausesAreTold)
 {
+    EXPECT_EQ(dsp::verifyPllLocked(Raw{dsp::test::kSilentLow}).error(),
+              dsp::DspError::PllNoLock);
     EXPECT_EQ(dsp::verifyPllLocked(Raw{dsp::test::kSilentHigh}).error(),
               dsp::DspError::Unhealthy);
-    EXPECT_EQ(dsp::verifyPllLocked(Raw{dsp::test::kNearLocked}).error(),
-              dsp::DspError::PllNoLock);
+    EXPECT_EQ(dsp::verifyPllLocked(Raw{dsp::test::kPllCtrl0PowerOn}).error(),
+              dsp::DspError::Unhealthy);
     EXPECT_EQ(dsp::verifyPllLocked(busFailure()).error(),
               dsp::DspError::Spi);
 }

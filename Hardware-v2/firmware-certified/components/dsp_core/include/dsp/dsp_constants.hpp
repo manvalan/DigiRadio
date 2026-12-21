@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2218-634F-A995-DE00
+// uses-cert: stamp-file GOLD C01F-880A-B255-57B3
 /// @file
 /// Register addresses, memory zones and limits of the ADAU1452 (data sheet
 /// Rev. D). Values only: no function lives here.
@@ -9,11 +9,15 @@
 
 namespace dsp {
 
-/// PLL control register. A locked PLL reads kPllLockedValue (Table 27).
+/// PLL control register (feedback divider). Its value proves only that the
+/// SPI port answers, never that the PLL is locked: see kRegPllLock.
 constexpr std::uint16_t kRegPllCtrl0 = 0xF000;
 
 /// PLL enable register, written during the start sequence (Table 27).
 constexpr std::uint16_t kRegPllEnable = 0xF003;
+
+/// PLL lock register: bit 0 is set once the PLL has locked (Table 27).
+constexpr std::uint16_t kRegPllLock = 0xF004;
 
 /// Serial port clock mode register (SERIAL_BYTE_5_0). The per-board option
 /// "ESP32 I2S off" makes output port 1 a slave through it.
@@ -59,9 +63,14 @@ constexpr std::size_t kSafeloadMaxWords = 5;
 /// every word size (2, 4 and 5 bytes).
 constexpr std::size_t kBlockMaxBytes = 4080;
 
-/// PLL_CTRL0 value of a locked PLL on this board. 0x0000 and 0xFFFF are what
-/// a silent chip reads and are never accepted as a lock.
-constexpr std::uint16_t kPllLockedValue = 0x0060;
+/// PLL_CTRL0 power-on value: feedback divider 96 (data sheet Rev. D,
+/// Table 21). A live chip reads it with the PLL locked or not, so it is
+/// never used as a lock check.
+constexpr std::uint16_t kPllCtrl0PowerOn = 0x0060;
+
+/// PLL_LOCK value of a locked PLL: bit 0 set, reserved bits clear. 0x0000 is
+/// "not locked"; any other value is an implausible read.
+constexpr std::uint16_t kPllLockedFlag = 0x0001;
 
 /// Value of a 16-bit read from a chip in reset, unpowered or absent.
 constexpr std::uint16_t kSilentLowValue = 0x0000;
