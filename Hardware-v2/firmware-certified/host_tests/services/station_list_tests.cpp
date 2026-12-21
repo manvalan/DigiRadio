@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7442-7B9F-D72C-536D
+// uses-cert: stamp-file GOLD F8D9-C8A7-0E07-8D37
 /// @file
 /// Tests of the ordered list of saved stations.
 #include <gtest/gtest.h>
@@ -24,6 +24,15 @@ Station numbered(std::size_t number)
         static_cast<std::uint32_t>(number) * kListSpacingKhz;
     return *Station::fm(kLowestFmKhz + offset,
                         *svc::StationName::create(kName));
+}
+
+/// The numbered station, on a preset key.
+// uses-cert: stamp GOLD 6003-71BD-CE40-7BA4
+Station onKey(std::size_t number, int key)
+{
+    return *Station::fm(*numbered(number).fmKhz(),
+                        *svc::StationName::create(kName),
+                        *svc::PresetSlot::create(key));
 }
 
 }  // namespace
@@ -61,4 +70,17 @@ TEST(StationListTest, RefusesTheSameTuneTarget)
     ASSERT_TRUE(list.add(numbered(0)).has_value());
     EXPECT_EQ(list.add(numbered(0)).error(), StationListError::Duplicate);
     EXPECT_EQ(list.stations().size(), 1);
+}
+
+/// A preset key belongs to one station; stations without a key are free.
+// uses-cert: stamp GOLD 7156-10D3-08A4-E41C
+TEST(StationListTest, RefusesAKeyAlreadyTaken)
+{
+    StationList list;
+    ASSERT_TRUE(list.add(onKey(0, kLowestSlot)).has_value());
+    ASSERT_TRUE(list.add(numbered(1)).has_value());
+    ASSERT_TRUE(list.add(numbered(2)).has_value());
+    EXPECT_EQ(list.add(onKey(kFourth, kLowestSlot)).error(),
+              StationListError::SlotInUse);
+    EXPECT_TRUE(list.add(onKey(kFourth, kHighestSlot)).has_value());
 }

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E98D-09A9-F329-A9CA
+// uses-cert: stamp-file GOLD 4829-0B39-8CF4-96BD
 /// @file
 /// The ordered list of saved stations.
 #pragma once
@@ -22,7 +22,7 @@ enum class StationListError : std::uint8_t {
 };
 
 /// Saved stations in the order chosen by the listener.
-// uses-cert: stamp GOLD 2796-AD40-7064-39D6
+// uses-cert: stamp GOLD A608-D495-0BC8-B4C1
 class StationList {
 public:
     /// The stations, first to last.
@@ -33,6 +33,7 @@ public:
 
 private:
     [[nodiscard]] bool holdsTarget(const Station& candidate) const;
+    [[nodiscard]] bool keyTaken(const Station& candidate) const;
 
     std::vector<Station> stations_;
 };
