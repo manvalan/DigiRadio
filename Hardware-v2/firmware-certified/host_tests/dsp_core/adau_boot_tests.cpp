@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 71CA-342B-5D70-59D9
+// uses-cert: stamp-file GOLD AD61-5D9D-9DDE-8DA8
 /// @file
 /// Host tests of the sequence that puts the ADAU1452 slave port in SPI mode.
 
@@ -34,13 +34,13 @@ std::string waitOf(std::uint32_t milliseconds)
 }
 
 /// The whole log of a successful sequence.
-// uses-cert: stamp GOLD CD8F-A3DC-073F-9DE3
+// uses-cert: stamp GOLD 098F-D640-BBB4-4D84
 dsp::fakes::CallLog fullSequence()
 {
     return {"pins.holdSelfBootLow", "pins.holdReset",
             waitOf(dsp::test::kResetLowWaitMs), "pins.releaseReset",
-            waitOf(dsp::test::kLockWaitMs), "bus.write", "bus.write",
-            "bus.write"};
+            waitOf(dsp::test::kLockWaitMs), "pins.releaseSelfBoot", "bus.write",
+            "bus.write", "bus.write"};
 }
 
 /// The log of a sequence that stopped after the given number of entries.
@@ -95,11 +95,12 @@ TEST(AdauBoot, RefusesWithoutAnalogSupply)
 }
 
 /// A pin failure at any step stops everything after it.
-// uses-cert: stamp GOLD F6E6-162C-9AAF-F0B6
+// uses-cert: stamp GOLD DF18-6C5E-4260-A445
 TEST(AdauBoot, PinFailureStopsTheSequence)
 {
     for (const char* action :
-         {"pins.holdSelfBootLow", "pins.holdReset", "pins.releaseReset"}) {
+         {"pins.holdSelfBootLow", "pins.holdReset", "pins.releaseReset",
+          "pins.releaseSelfBoot"}) {
         Bench bench;
         bench.pins.failOn(action);
         const auto result = bench.boot.enterSpiMode();

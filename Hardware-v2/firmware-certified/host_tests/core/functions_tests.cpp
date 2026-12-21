@@ -1,15 +1,13 @@
-// uses-cert: stamp-file GOLD F171-BC1D-1BD0-E1DE
+// uses-cert: stamp-file GOLD F576-A8B9-0AE2-E66F
 /// @file
 /// Host tests of the core functions and of the flash regions.
 
 #include <algorithm>
 #include <cstdint>
 #include <type_traits>
-#include <vector>
 
 #include <gtest/gtest.h>
 
-#include "core/crc32.hpp"
 #include "core/eui64_parse.hpp"
 #include "core/flash_region.hpp"
 #include "core/levels.hpp"
@@ -34,20 +32,6 @@ FlashRegion regionAt(std::int64_t start)
     return FlashRegion::make(FlashOffset{Size<bytes>{start}},
                              Size<bytes>{kRegionLength})
         .value();
-}
-
-// uses-cert: stamp GOLD 2DF2-A82C-A6DB-1806
-TEST(CoreCrc32, MatchesTheStandardCheckValue)
-{
-    const std::vector<std::uint8_t> input(kCrc32CheckInput.begin(),
-                                          kCrc32CheckInput.end());
-    EXPECT_EQ(crc32(input), Crc32{kCrc32CheckValue});
-}
-
-// uses-cert: stamp GOLD 745D-3F50-E5DB-FC09
-TEST(CoreCrc32, GivesZeroForNoBytes)
-{
-    EXPECT_EQ(crc32({}), Crc32{0});
 }
 
 // uses-cert: stamp GOLD 62F0-8164-C34B-8906

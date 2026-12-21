@@ -1,10 +1,12 @@
-// uses-cert: stamp-file GOLD BF88-A8DB-C361-1DF6
+// uses-cert: stamp-file GOLD 5D8C-7D6C-08EE-953E
 /// @file
 /// Limits of the maintenance password accepted over BLE.
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+
+#include "core/constants.hpp"
 
 namespace ble_maint {
 
@@ -106,16 +108,7 @@ constexpr std::uint32_t kAdvFastIntervalMs = 100;
 /// Microseconds in a millisecond.
 constexpr std::int64_t kMicrosPerMilli = 1000;
 
-/// Bits in one byte; the width of every shift that spells a byte.
-constexpr std::size_t kByteBits = 8;
-
-/// Initial register of CRC-32, all bits set.
-constexpr std::uint32_t kCrcInitial = 0xFFFFFFFF;
-
-/// Mask applied to the CRC-32 register when it is read out.
-constexpr std::uint32_t kCrcXorOut = 0xFFFFFFFF;
-
-/// Reflected generator polynomial of CRC-32 (IEEE 802.3).
-constexpr std::uint32_t kCrcPolynomial = 0xEDB88320;
+/// Bits in one byte, shared with the core component.
+using core::kByteBits;
 
 }  // namespace ble_maint

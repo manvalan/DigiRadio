@@ -36,11 +36,17 @@ rules changed and the certificate was not regenerated.
 
 ## Build
 
+    git submodule update --init Hardware-v2/third_party/esp-protocols
     pip install git+https://github.com/manvalan/uses-certifier
     idf.py --preview set-target esp32s31
     idf.py build
 
 The first build step is "Checking code certification".
+
+Third-party components (mdns 1.16.1) come from `../third_party`, pinned
+as git submodules, through `EXTRA_COMPONENT_DIRS`. The project sets
+`IDF_COMPONENT_MANAGER=0`: no `idf_component.yml`, no registry download,
+no `managed_components/` in the certified tree. See `../third_party/README.md`.
 
 ## Host tests
 
