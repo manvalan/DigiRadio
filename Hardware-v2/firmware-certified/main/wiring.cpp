@@ -1,9 +1,11 @@
-// uses-cert: stamp-file GOLD 40AE-9838-C284-B946
+// uses-cert: stamp-file GOLD E01F-D20A-664A-30CA
 /// @file
 /// Construction of the boot path groups, in dependency order, and the start
 /// of the boot once every group exists.
 
 #include "wiring.hpp"
+
+#include <array>
 
 #include "boot/wifi_roam_constants.hpp"
 #include "firmware_constants.hpp"
@@ -76,6 +78,17 @@ boot_shell::PeriodicPlan blePlan()
         boot_shell::kBleSamplePeriodMs};
 }
 
+/// Members the components add to the health card. The list cannot be
+/// refused: each section has its own name, not one of the card's.
+// uses-cert: stamp GOLD E67E-7B03-4DB5-7FBE
+boot::HealthSections healthSections(const Bluetooth& bluetooth)
+{
+    const auto list =
+        std::to_array<const boot::IHealthSection*>({&bluetooth.section});
+    return boot::HealthSections::create(list).value_or(
+        boot::HealthSections{});
+}
+
 }  // namespace
 
 /// The state is built from the seams it reads and writes through.
@@ -119,16 +132,18 @@ Roaming::Roaming(RadioSeams& radio, boot_shell::WifiStation& station,
 
 /// The web side reads the health through the bridge, bound later by the
 /// supervision that builds the health source.
-// uses-cert: stamp GOLD 3DC0-86CC-75FA-A859
-Web::Web(Persistence& persistence, RadioSeams& radio, Roaming& roaming,
-         Maintenance& maintenance)
-    : healthEndpoint(bridge, boot::BuildInfo{kFirmwareName}),
-      recoveryEndpoint(persistence.table, persistence.control),
-      upload(persistence.table, roaming.update, persistence.control),
+// uses-cert: stamp GOLD 2A91-4CE7-A647-283C
+Web::Web(Foundations& base, RadioSeams& radio)
+    : healthEndpoint(bridge, boot::BuildInfo{kFirmwareName},
+                     healthSections(base.bluetooth)),
+      recoveryEndpoint(base.persistence.table, base.persistence.control),
+      upload(base.persistence.table, base.roaming.update,
+             base.persistence.control),
       server(radio.http,
              boot_shell::ServerEndpoints{
-                  healthEndpoint, recoveryEndpoint, upload,
-                  maintenance.passwordEndpoint, ble_maint::kBlePasswordPath})
+                 healthEndpoint, recoveryEndpoint, upload,
+                 base.maintenance.passwordEndpoint,
+                 ble_maint::kBlePasswordPath})
 {
 }
 
@@ -206,7 +221,7 @@ Maintenance::Maintenance(StorageSeams& storage, Persistence& persistence)
 }
 
 /// The groups every other group stands on, in dependency order.
-// uses-cert: stamp GOLD 166E-E300-B436-D9BB
+// uses-cert: stamp GOLD 2D45-F0DF-FD51-E413
 Foundations::Foundations(Seams& seams)
     : persistence(seams.storage, seams.radio),
       link(seams.radio, seams.time),
@@ -239,10 +254,10 @@ BleSide::BleSide(const BleSideParts& parts)
 }
 
 /// Builds the groups in the order they depend on each other.
-// uses-cert: stamp GOLD DD7F-4B45-82F3-828B
+// uses-cert: stamp GOLD E35C-E0AC-A394-8356
 Board::Board()
     : base(seams),
-      web(base.persistence, seams.radio, base.roaming, base.maintenance),
+      web(base, seams.radio),
       diagnostics(seams.storage, base.persistence, base.link),
       supervision(SupervisionParts{seams.storage, base.persistence, base.link,
                                    web, diagnostics, base.roaming,
