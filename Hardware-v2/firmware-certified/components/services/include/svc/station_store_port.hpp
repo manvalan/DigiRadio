@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5EFE-660E-FB0C-621F
+// uses-cert: stamp-file GOLD CF86-A646-9ABA-FC04
 /// @file
 /// Port to the saved stations, used by the parts that show and change them.
 #pragma once
@@ -6,6 +6,7 @@
 #include <cstddef>
 #include <cstdint>
 #include <expected>
+#include <string_view>
 #include <vector>
 
 #include "svc/station_list.hpp"
@@ -54,6 +55,33 @@ public:
     /// Moves a station from one position to another.
     [[nodiscard]] virtual std::expected<void, StationListError> reorder(
         std::size_t from, std::size_t to) = 0;
+};
+
+/// Proof that the reset of the station list was asked for on purpose.
+// uses-cert: stamp GOLD 1CC3-EB63-2282-4C3E
+class ResetConfirmation {
+public:
+    /// A confirmation when the text is kStationsResetConfirmation, or
+    /// NotConfirmed.
+    [[nodiscard]] static std::expected<ResetConfirmation, StationListError>
+    create(std::string_view text);
+
+private:
+    ResetConfirmation() = default;
+};
+
+/// The explicit reset of a saved list that cannot be read, kept apart from
+/// IStationStore so that only the parts allowed to reset see it.
+// uses-cert: stamp GOLD E100-DAC4-5584-6271
+class IStationReset {
+public:
+    /// Lets the concrete store release its resources.
+    virtual ~IStationReset() = default;
+
+    /// Replaces an Unreadable list with an empty valid one. Refused unless
+    /// the list is Unreadable; never erases the namespace.
+    [[nodiscard]] virtual std::expected<void, StationListError>
+    resetUnreadable(ResetConfirmation confirmation) = 0;
 };
 
 }  // namespace svc

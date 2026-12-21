@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9665-0BAD-6EC1-2108
+// uses-cert: stamp-file GOLD E77B-5711-105B-DAB9
 /// @file
 /// The station list, kept in the key-value store.
 #pragma once
@@ -17,23 +17,10 @@ namespace svc {
 /// Why the saved list could not be loaded.
 enum class StationLoadError : std::uint8_t { ReadFailed, Corrupt };
 
-/// Proof that the reset of the station list was asked for on purpose.
-// uses-cert: stamp GOLD 2933-C82A-55F2-FFAE
-class ResetConfirmation {
-public:
-    /// A confirmation when the text is kStationsResetConfirmation, or
-    /// NotConfirmed.
-    [[nodiscard]] static std::expected<ResetConfirmation, StationListError>
-    create(std::string_view text);
-
-private:
-    ResetConfirmation() = default;
-};
-
 /// Station list in RAM, backed by the stored blob. Until a load succeeds the
 /// saved bytes are unknown, so no change may write over them.
-// uses-cert: stamp GOLD 6160-9628-C0FF-A6AF
-class StationStore final : public IStationStore {
+// uses-cert: stamp GOLD F232-3E22-2E51-1A1B
+class StationStore final : public IStationStore, public IStationReset {
 public:
     /// Starts empty and refuses changes until load() succeeds, so a list it
     /// could not read is never written over.
@@ -66,9 +53,13 @@ public:
     /// fails the saved bytes and the condition stay. Only the listener asks
     /// for it: the store never does it by itself.
     [[nodiscard]] std::expected<void, StationListError> resetUnreadable(
-        ResetConfirmation confirmation);
+        ResetConfirmation confirmation) override;
 
 private:
+    /// Records the condition a failed read leaves, and reports it.
+    [[nodiscard]] std::expected<void, StationLoadError> failedRead(
+        StoreError error);
+
     /// Writes the changed list and only then makes it the current one.
     [[nodiscard]] std::expected<void, StationListError> commit(
         StationList next);

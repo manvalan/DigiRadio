@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 75EE-9909-6B40-7A14
+// uses-cert: stamp-file GOLD A40B-328D-AC8A-F7A7
 /// @file
 /// Tests of the station list kept in the key-value store.
 #include <gtest/gtest.h>
@@ -435,4 +435,34 @@ TEST(StationStoreResetTest, AFailedWriteLeavesTheListUnreadable)
     ASSERT_FALSE(restarted.load().has_value());
     EXPECT_EQ(restarted.condition(), StationListCondition::Unreadable);
     EXPECT_TRUE(restarted.list().empty());
+}
+
+/// A saved value too long for the store never becomes readable by retrying,
+/// so it is Unreadable (and can be reset), not a transient read failure.
+// uses-cert: stamp GOLD 2AFC-3AD1-D8DB-0E67
+TEST(StationStoreTest, ATooLongValueIsUnreadable)
+{
+    FakeKeyValueStore flash;
+    flash.state().readFailure = svc::StoreError::TooLarge;
+    StationStore store(flash);
+    EXPECT_EQ(store.load().error(), StationLoadError::Corrupt);
+    EXPECT_EQ(store.condition(), svc::StationListCondition::Unreadable);
+}
+
+/// The reset is reachable through its own port, for the API.
+// uses-cert: stamp GOLD 3E68-B29E-F5A0-2993
+TEST(StationStoreTest, ResetsThroughItsPort)
+{
+    auto damaged = savedBlob();
+    damaged.back() ^= 1;
+    FakeKeyValueStore flash;
+    flash.state().values[svc::kStationsKey] = damaged;
+    StationStore store(flash);
+    EXPECT_FALSE(store.load().has_value());
+    svc::IStationReset& reset = store;
+    const auto confirmation =
+        svc::ResetConfirmation::create(svc::kStationsResetConfirmation);
+    ASSERT_TRUE(confirmation.has_value());
+    EXPECT_TRUE(reset.resetUnreadable(*confirmation).has_value());
+    EXPECT_TRUE(store.loaded());
 }
