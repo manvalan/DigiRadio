@@ -79,6 +79,7 @@ add_library(boot_core
   ../components/boot_core/src/no_credentials_policy.cpp
   ../components/boot_core/src/app_identity.cpp)
 target_include_directories(boot_core PUBLIC ../components/boot_core/include)
+target_link_libraries(boot_core PUBLIC core)
 
 add_executable(safe_image_scanner_tests boot_core/safe_image_scanner_tests.cpp)
 target_link_libraries(safe_image_scanner_tests PRIVATE boot_core GTest::gtest_main)

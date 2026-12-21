@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 78E4-836F-DA09-A078
+// uses-cert: stamp-file GOLD 3A7F-48C4-BA66-082E
 /// @file
 /// Builds one flat JSON object member by member.
 #pragma once
@@ -11,14 +11,14 @@ namespace boot {
 
 /// Builds a JSON object whose members are added in order. Text values are
 /// quoted and escaped; numbers and literals are written as they are.
-// uses-cert: stamp GOLD EB63-1228-8CF8-05A3
+// uses-cert: stamp GOLD A259-3197-19C4-3712
 class JsonObjectBuilder {
 public:
     /// Adds a member whose value is a text.
     void addText(std::string_view name, std::string_view text);
 
     /// Adds a member whose value is an unsigned number.
-    void addNumber(std::string_view name, std::uint32_t value);
+    void addNumber(std::string_view name, std::uint64_t value);
 
     /// Adds a member whose value is a JSON literal such as true.
     void addLiteral(std::string_view name, std::string_view literal);

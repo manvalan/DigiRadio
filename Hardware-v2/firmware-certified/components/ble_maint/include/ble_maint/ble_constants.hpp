@@ -1,10 +1,12 @@
-// uses-cert: stamp-file GOLD BF88-A8DB-C361-1DF6
+// uses-cert: stamp-file GOLD 346B-FE4B-D9B1-4675
 /// @file
 /// Limits of the maintenance password accepted over BLE.
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+
+#include "core/quantity.hpp"
 
 namespace ble_maint {
 
@@ -73,38 +75,35 @@ constexpr std::size_t kRecordMaxBytes =
 /// Failed maintenance sessions tolerated before the channel starts to wait.
 constexpr std::uint32_t kBleFailuresBeforeWait = 5;
 
-/// Wait after the first failure past the tolerance, in milliseconds (1 min).
-constexpr std::uint32_t kBleBaseWaitMs = 60000;
+/// Wait after the first failure past the tolerance (1 min).
+constexpr core::Delay<core::ms> kBleBaseWait{60000};
 
 /// Longest wait the channel imposes after repeated failures (60 min).
-constexpr std::uint32_t kBleMaxWaitMs = 3600000;
+constexpr core::Delay<core::ms> kBleMaxWait{3600000};
 
 /// Window after a power-on boot in which a corrupt password record may be
 /// replaced (2 min): the time to reach the board after plugging it in.
-constexpr std::uint32_t kRecoveryWindowMs = 120000;
+constexpr core::Delay<core::ms> kRecoveryWindow{120000};
 
 /// How often a closed BLE looks again for a password (10 s), so that setting
 /// the password over Wi-Fi opens it without a restart.
-constexpr std::uint32_t kBleRecheckMs = 10000;
+constexpr core::Delay<core::ms> kBleRecheck{10000};
 
 /// Checks in a row that find the record gone or corrupt before a BLE that is
 /// running is closed. One miss may be a passing fault.
 constexpr std::uint32_t kBleMissesBeforeClose = 2;
 
 /// Advertising interval when the channel is off: it does not advertise.
-constexpr std::uint32_t kAdvOffIntervalMs = 0;
+constexpr core::Delay<core::ms> kAdvOffInterval{0};
 
 /// Advertising interval while Wi-Fi is up. The value is to be confirmed in
 /// Verifica for the radio coexistence with Wi-Fi.
-constexpr std::uint32_t kAdvSlowIntervalMs = 1000;
+constexpr core::Delay<core::ms> kAdvSlowInterval{1000};
 
 /// Advertising interval while Wi-Fi is down, so that a phone finds the
 /// device quickly. The value is to be confirmed in Verifica for the radio
 /// coexistence with Wi-Fi.
-constexpr std::uint32_t kAdvFastIntervalMs = 100;
-
-/// Microseconds in a millisecond.
-constexpr std::int64_t kMicrosPerMilli = 1000;
+constexpr core::Delay<core::ms> kAdvFastInterval{100};
 
 /// Bits in one byte; the width of every shift that spells a byte.
 constexpr std::size_t kByteBits = 8;
