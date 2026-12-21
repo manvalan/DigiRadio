@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7255-F8EF-46BC-7100
+// uses-cert: stamp-file GOLD 0569-886C-D2BC-702E
 /// @file
 /// The playback state in RAM, written to storage only after a quiet time.
 #pragma once
@@ -24,7 +24,7 @@ public:
 };
 
 /// Remembers what is playing without wearing the flash.
-// uses-cert: stamp GOLD 65BC-7185-9B31-74D4
+// uses-cert: stamp GOLD 6FED-15C2-AD70-4A2B
 class PlaybackMemory {
 public:
     /// Starts from the default state.
@@ -32,6 +32,9 @@ public:
 
     /// Takes the new state at once; it is written later.
     void change(const PlaybackState& state, std::uint32_t nowMs);
+
+    /// Writes the change once it has been quiet for long enough.
+    void tick(std::uint32_t nowMs);
 
     /// The state that is playing.
     [[nodiscard]] const PlaybackState& current() const noexcept;

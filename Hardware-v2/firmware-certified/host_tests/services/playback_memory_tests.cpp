@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 73EA-3171-4327-DE01
+// uses-cert: stamp-file GOLD 3564-B290-CD90-D97D
 /// @file
 /// Tests of the delayed saving of the playback state.
 
@@ -47,7 +47,7 @@ svc::PlaybackState stateAt(int volumeDb)
                                        svc::AudioSource::Dab);
 }
 
-// uses-cert: stamp GOLD 85DE-5374-3273-253E
+// uses-cert: stamp GOLD 8E51-1B33-7068-985D
 TEST(PlaybackMemory, AChangeIsSeenAtOnceAndNotWritten)
 {
     RecordingSink sink;
@@ -56,6 +56,23 @@ TEST(PlaybackMemory, AChangeIsSeenAtOnceAndNotWritten)
     memory.change(stateAt(svc_test::kQuietVolumeDb), svc_test::kFirstChangeMs);
     EXPECT_TRUE(memory.current() == stateAt(svc_test::kQuietVolumeDb));
     EXPECT_EQ(sink.attempts, 0);
+}
+
+// uses-cert: stamp GOLD 501B-2CC7-FFE7-F696
+TEST(PlaybackMemory, WritesOnlyAfterTheDelayAndOnlyOnce)
+{
+    RecordingSink sink;
+    svc::PlaybackMemory memory(sink);
+    memory.change(stateAt(svc_test::kQuietVolumeDb), svc_test::kFirstChangeMs);
+    const std::uint32_t due =
+        svc_test::kFirstChangeMs + svc::kPlaybackWriteDelayMs;
+    memory.tick(due - 1);
+    EXPECT_EQ(sink.attempts, 0);
+    memory.tick(due);
+    memory.tick(due + svc::kPlaybackWriteDelayMs);
+    EXPECT_EQ(sink.attempts, 1);
+    EXPECT_EQ(sink.saved,
+              svc::PlaybackCodec::encode(stateAt(svc_test::kQuietVolumeDb)));
 }
 
 }  // namespace
