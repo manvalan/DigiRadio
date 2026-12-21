@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F80C-9567-6017-2E08
+// uses-cert: stamp-file GOLD B625-41AB-86EF-313F
 /// @file
 /// The saved stations: gate, loaded list, body, one call of the store, answer.
 
@@ -26,26 +26,9 @@ constexpr Route kListRoute{boot::HttpMethod::Get,
 constexpr Route kChangeRoute{boot::HttpMethod::Post,
     commands::CommandId::StationsWrite};
 
-/// 503 with the reason why the saved list cannot be served, or nothing
-/// when it is loaded.
-// uses-cert: stamp GOLD 7F20-B988-F4FB-934B
-std::optional<boot::HttpResponse> listStopOf(
-    svc::StationListCondition condition)
-{
-    if (condition == svc::StationListCondition::Loaded) {
-        return std::nullopt;
-    }
-    if (condition == svc::StationListCondition::NotLoaded) {
-        return portFailureResponse(PortDomain::Tuner,
-                                   PortFailure::Unavailable);
-    }
-    return boot::HttpResponse{boot::HttpStatus::ServiceUnavailable,
-                              errorAnswer(tokens::kStationsUnreadable)};
-}
-
 /// The answer that stops a request before its body: the shared refusals,
 /// then 503 while the saved list is not loaded.
-// uses-cert: stamp GOLD 4A59-7D04-0DBD-B764
+// uses-cert: stamp GOLD 9899-90E1-E361-1F7F
 std::optional<boot::HttpResponse> stopOf(const boot::HttpRequest &request,
     const Route &route, const ICommandGate &gate,
     const svc::IStationStore &stations)
@@ -53,7 +36,7 @@ std::optional<boot::HttpResponse> stopOf(const boot::HttpRequest &request,
     if (auto refusal = refusalOf(request, route, gate)) {
         return refusal;
     }
-    return listStopOf(stations.condition());
+    return stationListStop(stations.condition());
 }
 
 }  // namespace

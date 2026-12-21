@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 77D1-809A-7B1E-6413
+// uses-cert: stamp-file GOLD A720-37EB-B68B-F268
 /// @file
 /// Fields of the health card, in the order the endpoint sends them.
 
@@ -276,12 +276,31 @@ std::string sectionValue(const IHealthSection& section)
     return std::move(*value);
 }
 
-/// Writes one member for each section.
-// uses-cert: stamp GOLD 503F-7366-2BE5-98D2
+/// Writes the member of one section, as null when its value would take the
+/// body past the limit once the reserved bytes are kept.
+// uses-cert: stamp GOLD CF81-9ADF-D552-B2E9
+void addSection(JsonObjectBuilder& json, const IHealthSection& section,
+                std::size_t reserved)
+{
+    const std::string_view name = section.name();
+    std::string value = sectionValue(section);
+    const std::size_t member = quoteJsonText(name).size() +
+                               sizeof(kJsonNameSeparator) - 1 +
+                               sizeof(kJsonFieldSeparator) - 1 + value.size();
+    if (json.size() + member + reserved > kMaxHealthBodyBytes) {
+        value = kJsonNull;
+    }
+    json.addLiteral(name, value);
+}
+
+/// Writes one member for each section, keeping room for the later ones.
+// uses-cert: stamp GOLD 5286-87E5-31EB-BB40
 void addSections(JsonObjectBuilder& json, const HealthSections& sections)
 {
+    std::size_t later = sections.list().size();
     for (const IHealthSection* section : sections.list()) {
-        json.addLiteral(section->name(), sectionValue(*section));
+        --later;
+        addSection(json, *section, later * kMaxHealthNullMemberBytes);
     }
 }
 

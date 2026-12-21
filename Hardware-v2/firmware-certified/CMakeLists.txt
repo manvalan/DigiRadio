@@ -5,6 +5,19 @@ cmake_minimum_required(VERSION 3.22)
 include(cmake/FetchRules.cmake)
 uses_rules_fetch("${CMAKE_SOURCE_DIR}")
 
+# Third-party components live outside the certified tree, pinned by
+# git submodule (see ../third_party/README.md). The component manager is
+# off: nothing is downloaded and no managed_components folder appears
+# inside the certified sources.
+set(ENV{IDF_COMPONENT_MANAGER} 0)
+set(DIGIRADIO_THIRD_PARTY "${CMAKE_SOURCE_DIR}/../third_party")
+set(DIGIRADIO_MDNS "${DIGIRADIO_THIRD_PARTY}/esp-protocols/components/mdns")
+if(NOT EXISTS "${DIGIRADIO_MDNS}/CMakeLists.txt")
+    message(FATAL_ERROR "mdns missing: run "
+        "'git submodule update --init Hardware-v2/third_party/esp-protocols'")
+endif()
+set(EXTRA_COMPONENT_DIRS "${DIGIRADIO_MDNS}")
+
 include($ENV{IDF_PATH}/tools/cmake/project.cmake)
 project(digiradio_certified)
 idf_build_set_property(CXX_COMPILE_OPTIONS "-std=gnu++23" APPEND)

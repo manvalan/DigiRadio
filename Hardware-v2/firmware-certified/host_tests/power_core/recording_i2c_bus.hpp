@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5A7B-801B-B5A5-8388
+// uses-cert: stamp-file GOLD 3FDC-FFE7-2BC6-7B88
 /// @file
 /// Test double that records the register writes and injects the faults of a
 /// charger: a refused write, a write that does not stick, a refused read and
@@ -30,7 +30,7 @@ struct RegisterWrite {
 };
 
 /// Faults to inject, each on one register; empty means no fault.
-// uses-cert: stamp GOLD F71A-DA2C-1B72-9C80
+// uses-cert: stamp GOLD AD42-15F6-045B-7945
 struct BusFaults {
     /// Writes to this register are refused with Nack.
     std::optional<std::uint8_t> refusedWrite{};
@@ -41,12 +41,15 @@ struct BusFaults {
     /// After a write to this register the charge current returns to its
     /// reset value, as when the watchdog expires.
     std::optional<std::uint8_t> expiryAfterWrite{};
+    /// The next read of REG0C answers with this byte, as the fault latched
+    /// since the previous read; later reads give the register.
+    std::optional<std::uint8_t> latchedFault{};
     /// Error that a refused read reports.
     platform::PlatformError readError = platform::PlatformError::Nack;
 };
 
 /// Charger on a fake bus, holding its reset registers.
-// uses-cert: stamp GOLD 2E51-DF15-B7EB-D862
+// uses-cert: stamp GOLD 1635-8885-3EEA-2252
 class RecordingI2cBus final : public platform::II2cBus {
 public:
     /// Adds a charger with its reset values.
@@ -95,6 +98,13 @@ public:
         return writes_;
     }
 
+    /// Registers read, oldest first.
+    // uses-cert: stamp GOLD 6BD4-5047-366B-47AE
+    [[nodiscard]] const std::vector<std::uint8_t>& reads() const noexcept
+    {
+        return reads_;
+    }
+
     /// Passes the probe to the fake.
     // uses-cert: stamp GOLD 628C-94B0-7159-4637
     [[nodiscard]] platform::PlatformStatus probe(
@@ -128,13 +138,21 @@ public:
         return inner_.read(address, buffer, timing);
     }
 
-    /// Passes the exchange to the fake, unless the register is refused.
-    // uses-cert: stamp GOLD 553D-D319-FB48-F358
+    /// Logs the register and passes the exchange to the fake, unless the
+    /// register is refused or a latched fault answers it.
+    // uses-cert: stamp GOLD AA9D-0EBA-3829-D37B
     [[nodiscard]] platform::PlatformResult<std::size_t> writeRead(
         const platform::I2cExchange& exchange) override
     {
+        reads_.push_back(exchange.request.front());
         if (faults_.refusedRead == exchange.request.front()) {
             return std::unexpected(faults_.readError);
+        }
+        if (exchange.request.front() == power::kRegFault &&
+            faults_.latchedFault) {
+            exchange.reply.front() = *faults_.latchedFault;
+            faults_.latchedFault.reset();
+            return exchange.reply.size();
         }
         return inner_.writeRead(exchange);
     }
@@ -166,6 +184,7 @@ private:
 
     platform_test::FakeI2cBus inner_;
     std::vector<RegisterWrite> writes_;
+    std::vector<std::uint8_t> reads_;
     BusFaults faults_;
 };
 

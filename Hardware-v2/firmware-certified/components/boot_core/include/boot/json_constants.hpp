@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C558-72CC-4E94-A179
+// uses-cert: stamp-file GOLD 6554-4758-8358-F8B6
 /// @file
 /// Syntax tokens, member names and value names of the JSON the device sends.
 #pragma once
@@ -256,9 +256,6 @@ constexpr char kJsonScanFailed[] = "scan_failed";
 
 /// Name of a refused move to another node.
 constexpr char kJsonRoamFailed[] = "roam_failed";
-
-/// Name kept for the member of the radio health section.
-constexpr char kJsonRadioField[] = "radio";
 
 /// Name kept for the member of the Bluetooth health section.
 constexpr char kJsonBtField[] = "bt";

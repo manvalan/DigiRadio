@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F792-8CA9-730C-AB68
+// uses-cert: stamp-file GOLD 532A-6897-1435-784F
 /// @file
 /// Host tests of the serial number, of the EUI-64 text and of the firmware
 /// version text.
@@ -26,14 +26,32 @@ TEST(SerialNumberTest, IsUnknownWhenNotRead)
     EXPECT_EQ(boot::serialNumberText(std::nullopt), boot_test::kUnreadSerial);
 }
 
-/// The legacy firmware sends blank bytes as they were read.
-// uses-cert: stamp GOLD A24E-0ACC-6513-334A
-TEST(SerialNumberTest, IsTheBytesReadWhenBlank)
+/// A blank memory is not a serial number.
+// uses-cert: stamp GOLD AE78-7C45-C71B-DB75
+TEST(SerialNumberTest, IsUnknownWhenErasedOrZero)
 {
     EXPECT_EQ(boot::serialNumberText(boot_test::kErasedEui),
-              boot_test::kErasedSerial);
+              boot_test::kUnreadSerial);
     EXPECT_EQ(boot::serialNumberText(boot_test::kZeroEui),
-              boot_test::kZeroSerial);
+              boot_test::kUnreadSerial);
+}
+
+/// One byte that differs makes the identifier real.
+// uses-cert: stamp GOLD FB16-78AB-62FB-0DF7
+TEST(SerialNumberTest, IsTheBytesReadWhenOnlyOneDiffers)
+{
+    EXPECT_EQ(boot::serialNumberText(boot_test::kAlmostZeroEui),
+              boot_test::kAlmostZeroSerial);
+    EXPECT_EQ(boot::serialNumberText(boot_test::kAlmostErasedEui),
+              boot_test::kAlmostErasedSerial);
+}
+
+/// Blank means the whole EUI-64, not only the bytes of the serial.
+// uses-cert: stamp GOLD E475-D306-22A3-8A37
+TEST(SerialNumberTest, JudgesBlankOnTheWholeEui)
+{
+    EXPECT_NE(boot::serialNumberText(boot_test::kFirstByteOnlyEui),
+              boot_test::kUnreadSerial);
 }
 
 /// The eui64 member is the whole identifier.
