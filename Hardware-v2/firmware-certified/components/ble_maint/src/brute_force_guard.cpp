@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C089-6FC0-E5BA-F716
+// uses-cert: stamp-file GOLD A50C-7BF2-0155-62F8
 /// @file
 /// Brute-force guard implementation: doubling wait on a 64-bit clock.
 #include "ble_maint/brute_force_guard.hpp"
@@ -40,25 +40,28 @@ std::uint64_t remainingAt(std::uint64_t deadlineMs, std::uint64_t nowMs)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 49A3-E68E-D4C2-C1AD
+// uses-cert: stamp GOLD 721A-9D83-CC46-8956
 void BruteForceGuard::recordFailure(std::uint64_t nowMs)
 {
+    const std::lock_guard<std::mutex> lock(mutex_);
     if (failures_ != std::numeric_limits<std::uint32_t>::max()) {
         ++failures_;
     }
     blockedUntilMs_ = nowMs + waitAfterFailures(failures_);
 }
 
-// uses-cert: stamp GOLD 5D60-71D1-87A0-D82D
+// uses-cert: stamp GOLD E879-67F6-EC2A-27BA
 void BruteForceGuard::recordSuccess()
 {
+    const std::lock_guard<std::mutex> lock(mutex_);
     failures_ = 0;
     blockedUntilMs_ = 0;
 }
 
-// uses-cert: stamp GOLD 4A79-190A-3F78-B8C2
+// uses-cert: stamp GOLD B022-35F6-DC10-1B48
 std::uint64_t BruteForceGuard::waitMs(std::uint64_t nowMs) const
 {
+    const std::lock_guard<std::mutex> lock(mutex_);
     if (failures_ < kBleFailuresBeforeWait) {
         return 0;
     }
