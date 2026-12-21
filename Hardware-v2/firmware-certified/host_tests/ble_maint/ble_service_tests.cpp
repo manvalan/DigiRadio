@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 191D-F367-24D3-B3AF
+// uses-cert: stamp-file GOLD 53E2-27A2-1B9A-003E
 /// @file
 /// Host tests of the maintenance service: whether the BLE runs depends on the
 /// stored password, the advertising follows the Wi-Fi link, and failed
@@ -297,4 +297,44 @@ TEST_F(ServiceFixture, ANewPasswordOpensTheBleAgainAfterItClosed)
 
     EXPECT_EQ(service_.state(), BleState::Running);
     EXPECT_EQ(transportLog_.starts, 2U);
+}
+
+/// A read that fails between two corrupt reads breaks the row: the BLE stays
+/// open.
+// uses-cert: stamp GOLD 08E1-4A8E-F070-9F17
+TEST_F(ServiceFixture, AReadFailureBetweenTwoCorruptReadsKeepsTheBleOpen)
+{
+    rig_.installPassword(kPassword);
+    service_.tick(0);
+    rig_.store.failLoadWith(ble_maint::StoreError::Corrupt);
+    nextCheck();
+    rig_.store.failLoadWith(ble_maint::StoreError::ReadFailed);
+    nextCheck();
+    rig_.store.failLoadWith(ble_maint::StoreError::Corrupt);
+
+    nextCheck();
+
+    EXPECT_EQ(service_.state(), BleState::Running);
+    EXPECT_EQ(transportLog_.stops, 0U);
+}
+
+/// After the BLE closed and opened again, one miss is not enough to close it
+/// again: the count of misses starts from zero.
+// uses-cert: stamp GOLD 6C7D-F078-BCF9-98B2
+TEST_F(ServiceFixture, AReopenedBleNeedsTwoMissesToCloseAgain)
+{
+    rig_.installPassword(kPassword);
+    service_.tick(0);
+    rig_.store.forget();
+    nextCheck();
+    nextCheck();
+    ASSERT_EQ(service_.state(), BleState::NoPassword);
+    rig_.installPassword("fake-second-password");
+    nextCheck();
+    ASSERT_EQ(service_.state(), BleState::Running);
+    rig_.store.forget();
+
+    nextCheck();
+
+    EXPECT_EQ(service_.state(), BleState::Running);
 }

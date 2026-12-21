@@ -28,7 +28,7 @@
       "gold": 409
     },
     "function": {
-      "gold": 1537
+      "gold": 1539
     }
   },
   "failures": {},
@@ -30483,11 +30483,11 @@
       "language": "cpp",
       "lines": [
         2,
-        300
+        338
       ],
-      "sha256": "51d30cd17034a01dd782ec8834c906c825e556df36044d132d3a1f1c38e9fb30",
+      "sha256": "94ee8a2068b7566c909b4a7513ba789678a21332b72e792be723ae657ea2a519",
       "metrics": {
-        "length_lines": 282,
+        "length_lines": 320,
         "max_line_width": 78,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -30498,7 +30498,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "191D-F367-24D3-B3AF",
+      "stamp": "53E2-27A2-1B9A-003E",
       "children": [
         {
           "kind": "class",
@@ -31085,6 +31085,76 @@
           "level": "gold",
           "certified": true,
           "stamp": "4F1B-7C93-A2E7-07FA",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST_F(ServiceFixture,AReadFailureBetweenTwoCorruptReadsKeepsTheBleOpen)",
+          "path": "host_tests/ble_maint/ble_service_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            304,
+            318
+          ],
+          "sha256": "5cdab9e3255d8bd0a0222d6c6a7616071a538b28e092fbdec379bec9a93b1e98",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 15,
+            "max_line_width": 73,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "08E1-4A8E-F070-9F17",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST_F(ServiceFixture,AReopenedBleNeedsTwoMissesToCloseAgain)",
+          "path": "host_tests/ble_maint/ble_service_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            322,
+            338
+          ],
+          "sha256": "8ea771fbd300cba7b6a743319e094745f23d23eba1035d3522d48ff79b8a4349",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 17,
+            "max_line_width": 62,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "6C7D-F078-BCF9-98B2",
           "children": []
         }
       ]
@@ -73985,5 +74055,5 @@
       ]
     }
   ],
-  "certificate_id": "7576-CB58-F336-B630"
+  "certificate_id": "A554-A652-4B30-A1A5"
 }
