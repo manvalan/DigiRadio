@@ -57,6 +57,12 @@ add_executable(firmware_version_tests core/firmware_version_tests.cpp)
 target_link_libraries(firmware_version_tests PRIVATE core GTest::gtest_main)
 add_test(NAME firmware_version_tests COMMAND firmware_version_tests)
 
+add_executable(flash_map_tests core/flash_map_tests.cpp)
+target_link_libraries(flash_map_tests PRIVATE core GTest::gtest_main)
+target_compile_definitions(flash_map_tests PRIVATE
+  PARTITIONS_CSV="${CMAKE_CURRENT_SOURCE_DIR}/../partitions.csv")
+add_test(NAME flash_map_tests COMMAND flash_map_tests)
+
 add_library(boot_core
   ../components/boot_core/src/safe_image_scanner.cpp
   ../components/boot_core/src/slot_info.cpp
