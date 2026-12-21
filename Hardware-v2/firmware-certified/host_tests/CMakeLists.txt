@@ -13,7 +13,8 @@ FetchContent_MakeAvailable(googletest)
 
 add_library(core
   ../components/core/src/identity.cpp
-  ../components/core/src/crc32.cpp)
+  ../components/core/src/crc32.cpp
+  ../components/core/src/little_endian.cpp)
 target_include_directories(core PUBLIC ../components/core/include)
 
 add_executable(core_tests core_tests.cpp)
@@ -23,6 +24,10 @@ add_test(NAME core_tests COMMAND core_tests)
 add_executable(core_crc32_tests core_crc32_tests.cpp)
 target_link_libraries(core_crc32_tests PRIVATE core GTest::gtest_main)
 add_test(NAME core_crc32_tests COMMAND core_crc32_tests)
+
+add_executable(core_little_endian_tests core_little_endian_tests.cpp)
+target_link_libraries(core_little_endian_tests PRIVATE core GTest::gtest_main)
+add_test(NAME core_little_endian_tests COMMAND core_little_endian_tests)
 
 add_library(boot_core
   ../components/boot_core/src/safe_image_scanner.cpp

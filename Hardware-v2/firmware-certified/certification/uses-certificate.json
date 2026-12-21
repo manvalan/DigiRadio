@@ -22,13 +22,13 @@
   "level": "gold",
   "summary": {
     "module": {
-      "gold": 535
+      "gold": 538
     },
     "class": {
       "gold": 545
     },
     "function": {
-      "gold": 2211
+      "gold": 2217
     }
   },
   "failures": {},
@@ -34039,11 +34039,11 @@
       "language": "cpp",
       "lines": [
         2,
-        26
+        29
       ],
-      "sha256": "f405400039e7a1d24bd865aa46dd54d0cd0bc951575c524b97cf6a31de8b9824",
+      "sha256": "12f210dddfee834456cc4dff0fc6b44bf1861830590dc4a84e671606f3accbe0",
       "metrics": {
-        "length_lines": 25,
+        "length_lines": 28,
         "max_line_width": 66,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -34054,7 +34054,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "CB37-47F7-0060-5089",
+      "stamp": "DCE8-EC49-3722-83AB",
       "children": []
     },
     {
@@ -34105,6 +34105,31 @@
       "level": "gold",
       "certified": true,
       "stamp": "75CB-DA36-2B9D-C79D",
+      "children": []
+    },
+    {
+      "kind": "module",
+      "name": "components/core/include/core/little_endian.hpp",
+      "path": "components/core/include/core/little_endian.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        21
+      ],
+      "sha256": "7ac4c6bbcdb080a94dd68ae62fae3cd492572fc0f8a4f7dac23f9064b5b992a7",
+      "metrics": {
+        "length_lines": 20,
+        "max_line_width": 75,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "28AE-5C2A-E990-312E",
       "children": []
     },
     {
@@ -34295,6 +34320,102 @@
           "level": "gold",
           "certified": true,
           "stamp": "8EA4-95A8-0437-6F02",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/core/src/little_endian.cpp",
+      "path": "components/core/src/little_endian.cpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        37
+      ],
+      "sha256": "bf44bff34d275bca054ce308674b79a14b8c5fa2631c99b28763ee860075369c",
+      "metrics": {
+        "length_lines": 34,
+        "max_line_width": 79,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "31B8-0C83-27AF-4510",
+      "children": [
+        {
+          "kind": "function",
+          "name": "core::appendU32Le",
+          "path": "components/core/src/little_endian.cpp",
+          "language": "cpp",
+          "lines": [
+            16,
+            21
+          ],
+          "sha256": "2e6dead469920f571631f0aa56309bdc8df4e3be694759b97a9b98a837df85c5",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 2,
+            "length_lines": 6,
+            "max_line_width": 79,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "BFD7-249A-97CA-19D1",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "core::readU32Le",
+          "path": "components/core/src/little_endian.cpp",
+          "language": "cpp",
+          "lines": [
+            24,
+            35
+          ],
+          "sha256": "8369414586c19df3e2e74c04f82df2bab16d0660dcdca976c2bb39f12a5a3412",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 2,
+            "length_lines": 12,
+            "max_line_width": 64,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 5,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "1FDC-3256-1D38-4293",
           "children": []
         }
       ]
@@ -89566,17 +89687,17 @@
     },
     {
       "kind": "module",
-      "name": "host_tests/core_test_constants.hpp",
-      "path": "host_tests/core_test_constants.hpp",
+      "name": "host_tests/core_little_endian_tests.cpp",
+      "path": "host_tests/core_little_endian_tests.cpp",
       "language": "cpp",
       "lines": [
         2,
-        23
+        44
       ],
-      "sha256": "51ecda69dba0475235dea431c9b40d1df314dff6325e6281957c1407b8de150a",
+      "sha256": "99f81db5b982e966ddd6511343b7c14776f66913597217a7c67c8abf21bb29d1",
       "metrics": {
-        "length_lines": 22,
-        "max_line_width": 60,
+        "length_lines": 39,
+        "max_line_width": 76,
         "todo_count": 0,
         "magic_numbers": 0,
         "mutable_globals": 0,
@@ -89586,7 +89707,173 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "5048-FEE3-F102-24FE",
+      "stamp": "DB35-D527-3D66-9C26",
+      "children": [
+        {
+          "kind": "function",
+          "name": "TEST(LittleEndian,AppendWritesTheLowestByteFirst)",
+          "path": "host_tests/core_little_endian_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            14,
+            20
+          ],
+          "sha256": "5c14f43e11674f43ba8a45332d66e492da024edb551bc4a13ae9653752155f64",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 7,
+            "max_line_width": 73,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "B69E-BB96-9ECD-95C9",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(LittleEndian,AppendKeepsTheBytesAlreadyThere)",
+          "path": "host_tests/core_little_endian_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            23,
+            29
+          ],
+          "sha256": "f238207c658c44f92b717709a938034d1a6c128e1c23cd48def0bd46c34b1399",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 7,
+            "max_line_width": 61,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "1EE5-C097-EFB0-2A41",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(LittleEndian,ReadTakesTheFirstByteAsTheLowest)",
+          "path": "host_tests/core_little_endian_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            32,
+            35
+          ],
+          "sha256": "13130ca77c98f4e182e7c30366806917bad9d434477964f00723756b02ef8296",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 4,
+            "max_line_width": 76,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "98D3-3EBC-F5F0-5645",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(LittleEndian,RoundTripAtAnOffsetGivesTheValueBack)",
+          "path": "host_tests/core_little_endian_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            38,
+            44
+          ],
+          "sha256": "fd80db4ed7347a06bcfbdf91b1a5986020646999e8f6f1c6385db87401f66460",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 7,
+            "max_line_width": 66,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "2BEA-6B93-D6D7-1E87",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "host_tests/core_test_constants.hpp",
+      "path": "host_tests/core_test_constants.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        40
+      ],
+      "sha256": "3533cbc414f655c02a4ed2dface62f0fbf56fc3179b9f2b98cc280a5652d42bd",
+      "metrics": {
+        "length_lines": 39,
+        "max_line_width": 72,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "E6E8-5C28-6248-AD31",
       "children": []
     },
     {
@@ -105073,5 +105360,5 @@
       ]
     }
   ],
-  "certificate_id": "B639-3328-3676-1041"
+  "certificate_id": "1E64-B424-246C-67CD"
 }

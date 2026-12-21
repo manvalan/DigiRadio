@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CB37-47F7-0060-5089
+// uses-cert: stamp-file GOLD DCE8-EC49-3722-83AB
 /// @file
 /// Named values of the core component.
 #pragma once
@@ -13,6 +13,9 @@ constexpr char kSkeletonName[] = "digiradio-certified";
 
 /// Bits in one byte; the width of every shift that spells a byte.
 constexpr std::size_t kByteBits = 8;
+
+/// Bytes of a 32-bit number.
+constexpr std::size_t kU32Bytes = 4;
 
 /// Initial register of CRC-32, all bits set.
 constexpr std::uint32_t kCrcInitial = 0xFFFFFFFF;

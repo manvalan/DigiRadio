@@ -1,8 +1,10 @@
-// uses-cert: stamp-file GOLD 5048-FEE3-F102-24FE
+// uses-cert: stamp-file GOLD E6E8-5C28-6248-AD31
 /// @file
-/// Test values of the core tests: CRC-32 reference vectors.
+/// Test values of the core tests: CRC-32 and little-endian vectors.
 #pragma once
 
+#include <array>
+#include <cstddef>
 #include <cstdint>
 #include <string_view>
 
@@ -19,5 +21,20 @@ constexpr std::uint8_t kCrcSingleByte = 0x61;
 
 /// CRC-32 (IEEE 802.3) of kCrcSingleByte alone.
 constexpr std::uint32_t kCrcSingleByteValue = 0xE8B7BE43;
+
+/// A 32-bit value whose four bytes are all different.
+constexpr std::uint32_t kLeValue = 0x04030201;
+
+/// kLeValue as it is stored: lowest byte first.
+constexpr std::array<std::uint8_t, 4> kLeBytes{0x01, 0x02, 0x03, 0x04};
+
+/// A value with the top bit of every byte set, to catch sign extension.
+constexpr std::uint32_t kLeHighBitsValue = 0xFCFDFEFF;
+
+/// A byte that precedes a number in a buffer.
+constexpr std::uint8_t kLeLeadingByte = 0xAA;
+
+/// Offset of a number that follows one leading byte.
+constexpr std::size_t kLeOffsetAfterLead = 1;
 
 }  // namespace core_test
