@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 147C-A73E-069D-9492
+// uses-cert: stamp-file GOLD 2478-B2FE-20A5-3355
 /// @file
 /// What the radio was playing: last station, volume and source.
 #pragma once
@@ -24,7 +24,7 @@ enum class PlaybackError {
 };
 
 /// A playback state that is valid by construction.
-// uses-cert: stamp GOLD 4FFC-B61F-965E-7137
+// uses-cert: stamp GOLD F9B5-EA34-0EA7-1922
 class PlaybackState {
 public:
     /// Checks the volume and keeps the values when it is in range.
@@ -34,6 +34,9 @@ public:
 
     /// No station, FM and the default volume.
     static PlaybackState defaults();
+
+    /// The same state with the volume not above kStartupVolumeMaxDb.
+    [[nodiscard]] PlaybackState atStartupVolume() const;
 
     /// True when every field is equal.
     friend bool operator==(const PlaybackState&,

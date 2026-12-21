@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0EAA-DA53-A23C-0418
+// uses-cert: stamp-file GOLD 79FD-E745-E17B-A7EB
 /// @file
 /// Delayed writing of the playback state.
 
@@ -34,11 +34,11 @@ PlaybackMemory::PlaybackMemory(IPlaybackSink& sink)
 {
 }
 
-// uses-cert: stamp GOLD 749A-F957-2987-8200
+// uses-cert: stamp GOLD 53D0-0BA6-1ECE-3826
 void PlaybackMemory::restore(
     const std::optional<std::vector<std::uint8_t>>& stored)
 {
-    current_ = stateFrom(stored);
+    current_ = stateFrom(stored).atStartupVolume();
     unsavedSinceMs_.reset();
 }
 

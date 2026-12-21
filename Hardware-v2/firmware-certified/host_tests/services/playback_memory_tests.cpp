@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A78B-F194-5C9D-8F81
+// uses-cert: stamp-file GOLD 9324-72BB-7CFA-4DAD
 /// @file
 /// Tests of the delayed saving of the playback state.
 
@@ -166,6 +166,16 @@ TEST(PlaybackMemory, RestoreWithoutUsableBytesGivesTheDefaults)
     }
     memory.tick(svc_test::kFirstChangeMs + svc::kPlaybackWriteDelayMs);
     EXPECT_EQ(sink.attempts, 0);
+}
+
+// uses-cert: stamp GOLD CCEA-6E4A-3A77-A348
+TEST(PlaybackMemory, RestoreLimitsALoudVolume)
+{
+    RecordingSink sink;
+    svc::PlaybackMemory memory(sink);
+    memory.restore(
+        svc::PlaybackCodec::encode(stateAt(svc_test::kLoudVolumeDb)));
+    EXPECT_TRUE(memory.current() == stateAt(svc::kStartupVolumeMaxDb));
 }
 
 }  // namespace
