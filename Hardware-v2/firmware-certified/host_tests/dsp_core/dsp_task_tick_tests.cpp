@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C957-33CF-0B47-D571
+// uses-cert: stamp-file GOLD A3E6-7C33-EFBE-7B5F
 /// @file
 /// Host tests of one tick of the DSP task: service step, one mailbox command
 /// and the published snapshot.
@@ -171,6 +171,21 @@ TEST(DspTaskTick, CarriesOutOneCommandPerTick)
     bench.task.tick();
     EXPECT_TRUE(answerOf(bench, second));
     EXPECT_FALSE(bench.snapshot.latest().audio->muted);
+}
+
+/// A volume whose waiter gave up never reaches the chip.
+// uses-cert: stamp GOLD A540-5E1A-ACE7-D151
+TEST(DspTaskTick, DoesNotCarryOutATimedOutCommand)
+{
+    TaskBench bench;
+    bench.task.tick();
+    const auto writes = bench.board.bus.writes().size();
+    const auto ticket = bench.mailbox.submit(
+        dsp::SetVolumeDb{dsp::test::kFullDb}).value();
+    EXPECT_EQ(answerOf(bench, ticket).error(), dsp::DspError::Timeout);
+    bench.task.tick();
+    EXPECT_EQ(bench.board.bus.writes().size(), writes);
+    EXPECT_EQ(bench.snapshot.latest().audio->volumeDb, dsp::test::kStartDb);
 }
 
 /// A command that fails gives its cause to its waiter.

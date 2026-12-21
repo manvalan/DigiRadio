@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CDBE-7891-7013-B3BB
+// uses-cert: stamp-file GOLD 7C8B-042C-01D4-A751
 /// @file
 /// Hand over of audio commands from other tasks to the DSP task.
 #pragma once
@@ -19,7 +19,7 @@ namespace dsp {
 
 /// Bounded queue of commands and their answers. Any task submits and waits;
 /// only the DSP task takes and completes. It never touches the chip.
-// uses-cert: stamp GOLD 1788-9C6D-DC9E-587C
+// uses-cert: stamp GOLD C519-CED9-DE85-3EE9
 class AudioMailbox {
 public:
     /// Name of one submitted command; it is never given twice.
@@ -40,9 +40,12 @@ public:
     [[nodiscard]] std::expected<Ticket, DspError> submit(
         AudioCommand command);
 
-    /// Waits for the answer and collects it, once. Timeout when there is
-    /// none in time: the command stays queued and may still be carried out,
-    /// but its answer is dropped.
+    /// Waits for the answer and collects it, once. Without one in time:
+    /// Timeout means the command was still queued, is now cancelled and is
+    /// never carried out; OutcomeUnknown means it was in progress and may
+    /// or may not take effect, its answer being dropped. OutcomeUnknown is
+    /// also given for a ticket no longer held, such as an answer that gave
+    /// up its room.
     [[nodiscard]] std::expected<void, DspError> awaitResult(
         Ticket ticket, std::chrono::milliseconds timeout);
 
@@ -57,7 +60,7 @@ private:
     enum class Stage : std::uint8_t { Free, Queued, Taken, Answered };
 
     /// Room for one command and its answer.
-    // uses-cert: stamp GOLD 31F8-16C6-0FFF-F3C9
+    // uses-cert: stamp GOLD 9142-A64A-E57C-0D94
     struct Slot {
         /// Where its command stands.
         Stage stage = Stage::Free;
@@ -67,10 +70,11 @@ private:
         AudioCommand command{Mute{}};
         /// Its answer, once Answered.
         std::expected<void, DspError> outcome{};
-        /// Its waiter gave up: the answer is not kept.
+        /// Its waiter gave up while it was taken: the answer is not kept.
         bool abandoned = false;
     };
 
+    [[nodiscard]] static DspError giveUp(Slot* slot);
     [[nodiscard]] Ticket following() const;
     [[nodiscard]] Slot* find(Ticket ticket);
     [[nodiscard]] Slot* oldest(Stage stage);

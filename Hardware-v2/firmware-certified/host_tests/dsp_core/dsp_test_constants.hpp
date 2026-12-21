@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3CEB-3E6C-B403-52DE
+// uses-cert: stamp-file GOLD 1E55-8AA9-2860-2CBB
 /// @file
 /// Expected values of the ADAU1452 host tests, kept here so that the test
 /// sources hold no number.
@@ -362,6 +362,9 @@ constexpr std::chrono::milliseconds kLongWait{5000};
 
 /// Commands of the producer thread: many times the mailbox capacity.
 constexpr std::size_t kProducedCommands = 100;
+
+/// Commands whose waiter gives up while the DSP side takes them.
+constexpr std::size_t kRacedCommands = 2000;
 
 /// A source cell word that names no source.
 constexpr std::int32_t kNoSourceWord = 4;

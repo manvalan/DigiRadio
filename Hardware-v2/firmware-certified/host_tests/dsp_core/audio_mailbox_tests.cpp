@@ -1,10 +1,12 @@
-// uses-cert: stamp-file GOLD 694E-459A-FDA7-8499
+// uses-cert: stamp-file GOLD D237-4AC0-1739-637F
 /// @file
 /// Host tests of the audio mailbox: order, capacity, timeouts and the hand
 /// over between two threads.
 
 #include <gtest/gtest.h>
 
+#include <algorithm>
+#include <atomic>
 #include <cstddef>
 #include <thread>
 #include <variant>
@@ -54,6 +56,62 @@ void produce(dsp::AudioMailbox& mailbox, std::size_t& answered)
     }
 }
 
+/// What the waiter of one raced command was told.
+// uses-cert: stamp GOLD 5DFB-C8E9-57B1-E32C
+struct Raced {
+    /// The command.
+    Ticket ticket;
+    /// Its waiter's answer.
+    Outcome told;
+};
+
+/// Submits commands and gives up at once on each, then raises done.
+// uses-cert: stamp GOLD D55D-DC78-5BD0-C546
+void giveUpOnEach(dsp::AudioMailbox& mailbox, std::vector<Raced>& raced,
+                  std::atomic<bool>& done)
+{
+    for (std::size_t i = 0; i < dsp::test::kRacedCommands; ++i) {
+        const auto ticket = mailbox.submit(dsp::Mute{});
+        if (!ticket) {
+            continue;
+        }
+        if (i % 2 != 0) {
+            std::this_thread::yield();
+        }
+        raced.push_back({*ticket, mailbox.awaitResult(*ticket, kNoWait)});
+    }
+    done = true;
+}
+
+/// Plays the DSP task until done; gives the tickets it took.
+// uses-cert: stamp GOLD 8752-E706-13B1-DC40
+std::vector<Ticket> serveUntil(dsp::AudioMailbox& mailbox,
+                               const std::atomic<bool>& done)
+{
+    std::vector<Ticket> taken;
+    while (!done) {
+        if (const auto next = mailbox.takeNext()) {
+            taken.push_back(next->ticket);
+            std::this_thread::yield();
+            mailbox.complete(next->ticket, {});
+        }
+    }
+    return taken;
+}
+
+/// True when what the waiter was told agrees with what the DSP side did.
+// uses-cert: stamp GOLD 455E-3850-27EE-C00F
+bool truthful(const Raced& raced, const std::vector<Ticket>& taken)
+{
+    const bool ran = std::ranges::find(taken, raced.ticket) != taken.end();
+    if (raced.told) {
+        return ran;
+    }
+    const auto expected = ran ? dsp::DspError::OutcomeUnknown
+                              : dsp::DspError::Timeout;
+    return raced.told.error() == expected;
+}
+
 }  // namespace
 
 /// Commands leave in the order they came, with their values.
@@ -100,31 +158,76 @@ TEST(AudioMailbox, NoAnswerIsTimeout)
     EXPECT_EQ(outcome.error(), dsp::DspError::Timeout);
 }
 
-/// An answer after the timeout is dropped, and no other ticket gets it.
-// uses-cert: stamp GOLD E53D-2EA3-81A6-12A5
-TEST(AudioMailbox, LateAnswerIsDropped)
+/// A command that timed out while queued is never handed to the DSP side.
+// uses-cert: stamp GOLD FD42-6FEA-FA56-53D7
+TEST(AudioMailbox, TimedOutQueuedCommandIsCancelled)
 {
     dsp::AudioMailbox mailbox;
-    const auto late = mailbox.submit(dsp::Mute{}).value();
-    ASSERT_FALSE(mailbox.awaitResult(late, kNoWait));
-    const auto other = mailbox.submit(dsp::Unmute{}).value();
-    answer(mailbox, std::unexpected(dsp::DspError::Spi));
-    EXPECT_EQ(mailbox.awaitResult(other, kNoWait).error(),
+    const auto ticket = mailbox.submit(
+        dsp::SetVolumeDb{dsp::test::kFullDb}).value();
+    EXPECT_EQ(mailbox.awaitResult(ticket, kNoWait).error(),
               dsp::DspError::Timeout);
-    EXPECT_EQ(mailbox.awaitResult(late, kNoWait).error(),
-              dsp::DspError::Timeout);
+    EXPECT_FALSE(mailbox.takeNext());
 }
 
-/// The slot of an abandoned command is free again once it is answered.
-// uses-cert: stamp GOLD 33A4-FE14-61C8-C00B
-TEST(AudioMailbox, AnsweredAbandonedCommandsFreeTheirSlots)
+/// Cancelling one command keeps the others in their order.
+// uses-cert: stamp GOLD 7848-0A5C-5C12-F5EF
+TEST(AudioMailbox, CancellingKeepsTheOrderOfTheOthers)
+{
+    dsp::AudioMailbox mailbox;
+    const auto first = mailbox.submit(dsp::Mute{}).value();
+    const auto middle = mailbox.submit(dsp::Unmute{}).value();
+    const auto last = mailbox.submit(dsp::Mute{}).value();
+    ASSERT_FALSE(mailbox.awaitResult(middle, kNoWait));
+    const auto next = mailbox.takeNext();
+    const auto after = mailbox.takeNext();
+    ASSERT_TRUE(next && after);
+    EXPECT_EQ(next->ticket, first);
+    EXPECT_EQ(after->ticket, last);
+    EXPECT_FALSE(mailbox.takeNext());
+}
+
+/// Cancelled commands give their room back at once.
+// uses-cert: stamp GOLD 80FC-DD35-4CC9-D7F8
+TEST(AudioMailbox, CancelledCommandsFreeTheirSlots)
 {
     dsp::AudioMailbox mailbox;
     for (const Ticket ticket : fill(mailbox)) {
         ASSERT_FALSE(mailbox.awaitResult(ticket, kNoWait));
     }
-    ASSERT_FALSE(mailbox.submit(dsp::Mute{}));
+    EXPECT_TRUE(mailbox.submit(dsp::Mute{}));
+}
+
+/// A command already taken has an unknown outcome, and its late answer is
+/// dropped: no other ticket gets it.
+// uses-cert: stamp GOLD 7B73-8554-3BE0-270D
+TEST(AudioMailbox, TimedOutTakenCommandIsUnknownAndItsAnswerDropped)
+{
+    dsp::AudioMailbox mailbox;
+    const auto late = mailbox.submit(dsp::Mute{}).value();
+    const auto next = mailbox.takeNext();
+    ASSERT_TRUE(next);
+    EXPECT_EQ(mailbox.awaitResult(late, kNoWait).error(),
+              dsp::DspError::OutcomeUnknown);
+    const auto other = mailbox.submit(dsp::Unmute{}).value();
+    mailbox.complete(next->ticket, std::unexpected(dsp::DspError::Spi));
+    EXPECT_EQ(mailbox.awaitResult(late, kNoWait).error(),
+              dsp::DspError::OutcomeUnknown);
     answer(mailbox);
+    EXPECT_TRUE(mailbox.awaitResult(other, kNoWait));
+}
+
+/// The slot of an abandoned command is free again once it is answered.
+// uses-cert: stamp GOLD B1E9-C58F-C64F-C7A8
+TEST(AudioMailbox, AnsweredAbandonedCommandsFreeTheirSlots)
+{
+    dsp::AudioMailbox mailbox;
+    const auto tickets = fill(mailbox);
+    const auto next = mailbox.takeNext();
+    ASSERT_TRUE(next);
+    ASSERT_FALSE(mailbox.awaitResult(tickets.front(), kNoWait));
+    ASSERT_FALSE(mailbox.submit(dsp::Mute{}));
+    mailbox.complete(next->ticket, {});
     EXPECT_TRUE(mailbox.submit(dsp::Mute{}));
 }
 
@@ -143,7 +246,7 @@ TEST(AudioMailbox, AnswersTheRightTicket)
 }
 
 /// Answers nobody collects do not fill the mailbox for ever.
-// uses-cert: stamp GOLD 2DE7-4302-AE79-5E18
+// uses-cert: stamp GOLD B79D-CF2C-0569-605B
 TEST(AudioMailbox, UncollectedAnswersMakeRoomOldestFirst)
 {
     dsp::AudioMailbox mailbox;
@@ -152,7 +255,8 @@ TEST(AudioMailbox, UncollectedAnswersMakeRoomOldestFirst)
         answer(mailbox);
     }
     ASSERT_TRUE(mailbox.submit(dsp::Mute{}));
-    EXPECT_FALSE(mailbox.awaitResult(tickets.front(), kNoWait));
+    EXPECT_EQ(mailbox.awaitResult(tickets.front(), kNoWait).error(),
+              dsp::DspError::OutcomeUnknown);
     EXPECT_TRUE(mailbox.awaitResult(tickets.back(), kNoWait));
 }
 
@@ -174,4 +278,21 @@ TEST(AudioMailbox, ServesAnotherThread)
     }
     producer.join();
     EXPECT_EQ(answered, dsp::test::kProducedCommands);
+}
+
+/// A waiter gives up while the DSP side takes: Timeout means never taken,
+/// anything else means taken. Also run under ThreadSanitizer.
+// uses-cert: stamp GOLD DFD1-9488-5AD9-BE41
+TEST(AudioMailbox, TimeoutRacingTakeStaysTruthful)
+{
+    dsp::AudioMailbox mailbox;
+    std::vector<Raced> raced;
+    std::atomic<bool> done = false;
+    std::thread waiter{giveUpOnEach, std::ref(mailbox), std::ref(raced),
+                       std::ref(done)};
+    const auto taken = serveUntil(mailbox, done);
+    waiter.join();
+    for (const Raced& one : raced) {
+        EXPECT_TRUE(truthful(one, taken));
+    }
 }
