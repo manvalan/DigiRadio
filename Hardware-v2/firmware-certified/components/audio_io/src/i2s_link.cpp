@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 457C-69D7-8B12-D23F
+// uses-cert: stamp-file GOLD 2C36-A508-C553-9480
 /// @file
 /// The I2S link state machine.
 #include "aio/i2s_link.hpp"
@@ -7,7 +7,7 @@
 
 namespace aio {
 
-// uses-cert: stamp GOLD 1C98-7212-91D9-C856
+// uses-cert: stamp GOLD BDE6-C471-5C0C-20EC
 I2sStatus I2sLink::start()
 {
     if (!conditions_.optionEnabled()) {
@@ -22,7 +22,7 @@ I2sStatus I2sLink::start()
     return openChannel();
 }
 
-// uses-cert: stamp GOLD 6352-41C4-5C88-B001
+// uses-cert: stamp GOLD 9691-9039-1F3D-3363
 I2sStatus I2sLink::openChannel()
 {
     if (api_.open(config_)) {
@@ -36,7 +36,7 @@ I2sStatus I2sLink::openChannel()
     return std::unexpected(I2sError::OpenFailed);
 }
 
-// uses-cert: stamp GOLD 1BA8-35C2-C1F6-0852
+// uses-cert: stamp GOLD DFB8-5653-DB18-7AC8
 I2sStatus I2sLink::disable()
 {
     closeIfOpen();
@@ -48,7 +48,7 @@ I2sStatus I2sLink::disable()
     return std::unexpected(I2sError::Disabled);
 }
 
-// uses-cert: stamp GOLD 1789-E86D-8B28-C2E8
+// uses-cert: stamp GOLD 8CC6-D424-4C30-4E26
 void I2sLink::closeIfOpen()
 {
     if (state_ == I2sLinkState::Open) {
@@ -56,7 +56,7 @@ void I2sLink::closeIfOpen()
     }
 }
 
-// uses-cert: stamp GOLD 2F7F-CBAE-0056-A44F
+// uses-cert: stamp GOLD C9D5-F302-AA3E-4929
 I2sStatus I2sLink::parkPins()
 {
     I2sStatus outcome{};
@@ -68,7 +68,7 @@ I2sStatus I2sLink::parkPins()
     return outcome;
 }
 
-// uses-cert: stamp GOLD DD28-2AF1-8E26-420C
+// uses-cert: stamp GOLD C477-C012-C6CE-44EC
 I2sStatus I2sLink::stop()
 {
     closeIfOpen();
@@ -76,13 +76,22 @@ I2sStatus I2sLink::stop()
     return parkPins();
 }
 
-// uses-cert: stamp GOLD EF7A-78D0-91E1-7480
+// uses-cert: stamp GOLD 07A1-2360-BB54-1772
 I2sResult<std::size_t> I2sLink::write(std::span<const std::int32_t> samples)
 {
     if (state_ != I2sLinkState::Open) {
         return std::unexpected(I2sError::NotOpen);
     }
     return api_.write(samples, kI2sIoTimeoutMs);
+}
+
+// uses-cert: stamp GOLD 1982-0DFB-4ADD-CC7B
+I2sResult<std::size_t> I2sLink::read(std::span<std::int32_t> buffer)
+{
+    if (state_ != I2sLinkState::Open) {
+        return std::unexpected(I2sError::NotOpen);
+    }
+    return api_.read(buffer, kI2sIoTimeoutMs);
 }
 
 }  // namespace aio

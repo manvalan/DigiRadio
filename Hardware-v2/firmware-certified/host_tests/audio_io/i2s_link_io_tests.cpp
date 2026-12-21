@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 558B-6F6B-786C-55D8
+// uses-cert: stamp-file GOLD DEF6-6639-8929-975D
 /// @file
 /// Host tests of the reads and writes of the I2S link.
 
@@ -52,4 +52,42 @@ TEST(I2sLinkTransfer, AWriteTimeoutIsReportedAsSuch)
     const auto written = rig.link.write(samples);
     ASSERT_FALSE(written.has_value());
     EXPECT_EQ(written.error(), I2sError::Timeout);
+}
+
+// uses-cert: stamp GOLD C21C-46F2-EF4C-B2BB
+TEST(I2sLinkTransfer, ReadWhileNotOpenNeverReachesTheDriver)
+{
+    LinkRig rig;
+    ASSERT_TRUE(rig.link.start().has_value());
+    ASSERT_TRUE(rig.link.stop().has_value());
+    rig.api.calls.clear();
+    Samples buffer{};
+    const auto received = rig.link.read(buffer);
+    ASSERT_FALSE(received.has_value());
+    EXPECT_EQ(received.error(), I2sError::NotOpen);
+    EXPECT_TRUE(rig.api.calls.empty());
+}
+
+// uses-cert: stamp GOLD 61C3-77AA-16A2-108E
+TEST(I2sLinkTransfer, ReadUsesTheConstantTimeout)
+{
+    LinkRig rig;
+    rig.api.transferred = aio_test::kMovedSamples;
+    ASSERT_TRUE(rig.link.start().has_value());
+    Samples buffer{};
+    const auto received = rig.link.read(buffer);
+    EXPECT_EQ(received, aio_test::kMovedSamples);
+    EXPECT_EQ(rig.api.lastTimeoutMs, aio_test::kExpectedTimeoutMs);
+}
+
+// uses-cert: stamp GOLD 2B5F-368A-A2EE-8C87
+TEST(I2sLinkTransfer, AReadTimeoutIsReportedAsSuch)
+{
+    LinkRig rig;
+    ASSERT_TRUE(rig.link.start().has_value());
+    rig.api.failure = I2sError::Timeout;
+    Samples buffer{};
+    const auto received = rig.link.read(buffer);
+    ASSERT_FALSE(received.has_value());
+    EXPECT_EQ(received.error(), I2sError::Timeout);
 }

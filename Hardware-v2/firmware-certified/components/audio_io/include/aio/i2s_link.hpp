@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 44F6-D2AC-93E2-707D
+// uses-cert: stamp-file GOLD 0E65-65C1-8FA2-97C7
 /// @file
 /// State machine that opens and parks the ESP32 I2S link.
 #pragma once
@@ -36,7 +36,7 @@ enum class I2sLinkState : std::uint8_t {
 
 /// The ESP32 side of the audio bus. It never powers the analog section: it
 /// only opens the channel once others have brought the DSP up.
-// uses-cert: stamp GOLD 43D2-EF83-5257-7629
+// uses-cert: stamp GOLD 5CD5-9243-AE68-4AFC
 class I2sLink {
 public:
     /// The driver, the conditions and the pins outlive the link.
@@ -58,6 +58,10 @@ public:
     /// Sends samples on an open link, never waiting without end.
     [[nodiscard]] I2sResult<std::size_t> write(
         std::span<const std::int32_t> samples);
+
+    /// Receives samples on an open link, never waiting without end.
+    [[nodiscard]] I2sResult<std::size_t> read(
+        std::span<std::int32_t> buffer);
 
     /// Where the link is now.
     // uses-cert: stamp GOLD 00F8-3CEA-8C29-3C72
