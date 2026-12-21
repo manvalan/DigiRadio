@@ -1,9 +1,10 @@
-// uses-cert: stamp-file GOLD DDDA-8F16-64C4-8025
+// uses-cert: stamp-file GOLD 2B57-F2DF-5031-192C
 /// @file
 /// Host tests of the brute-force guard: the wait grows after each failure.
 
 #include <algorithm>
 #include <cstdint>
+#include <thread>
 
 #include <gtest/gtest.h>
 
@@ -183,4 +184,23 @@ TEST(BruteForceGuard, WaitThatCrossesTheCounterWrapIsWhole)
     EXPECT_EQ(guard.waitMs(startMs + kElapsedInsideWaitMs),
               kBleBaseWaitMs - kElapsedInsideWaitMs);
     EXPECT_EQ(guard.waitMs(startMs + kBleBaseWaitMs), 0U);
+}
+
+/// Two tasks use the guard at once, as the endpoint and the service do: the
+/// failures of both are counted and the wait is the one of all of them.
+// uses-cert: stamp GOLD 7D4A-2087-004F-1254
+TEST(BruteForceGuard, TwoThreadsCountEveryFailure)
+{
+    BruteForceGuard guard;
+    std::thread other([&guard] {
+        recordFailures(guard, kBleFailuresBeforeWait, kStartMs);
+    });
+
+    recordFailures(guard, kBleFailuresBeforeWait, kStartMs);
+    other.join();
+
+    const std::uint32_t both = 2 * kBleFailuresBeforeWait;
+    BruteForceGuard serial;
+    recordFailures(serial, both, kStartMs);
+    EXPECT_EQ(guard.waitMs(kStartMs), serial.waitMs(kStartMs));
 }

@@ -19,6 +19,7 @@ idf_component_register(
         "src/nvs_read_only_session.cpp"
         "src/safe_wifi_credentials.cpp"
         "src/nvs_blob_store.cpp"
+        "src/nvs_wifi_prod_store.cpp"
         "src/wifi_station.cpp"
         "src/endpoint_route.cpp"
         "src/upload_route.cpp"

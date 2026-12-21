@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9832-619A-8109-7E52
+// uses-cert: stamp-file GOLD 4BDC-5511-C74B-0F5D
 /// @file
 /// Limits of the maintenance password accepted over BLE.
 #pragma once
@@ -82,6 +82,10 @@ constexpr std::uint32_t kBleMaxWaitMs = 3600000;
 /// Window after a power-on boot in which a corrupt password record may be
 /// replaced (2 min): the time to reach the board after plugging it in.
 constexpr std::uint32_t kRecoveryWindowMs = 120000;
+
+/// How often a closed BLE looks again for a password (10 s), so that setting
+/// the password over Wi-Fi opens it without a restart.
+constexpr std::uint32_t kBleRecheckMs = 10000;
 
 /// Advertising interval when the channel is off: it does not advertise.
 constexpr std::uint32_t kAdvOffIntervalMs = 0;

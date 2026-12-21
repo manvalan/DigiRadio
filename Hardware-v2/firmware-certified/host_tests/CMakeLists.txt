@@ -31,6 +31,8 @@ add_library(boot_core
   ../components/boot_core/src/reset_reason.cpp
   ../components/boot_core/src/secret.cpp
   ../components/boot_core/src/wifi_credentials.cpp
+  ../components/boot_core/src/wifi_credential_record.cpp
+  ../components/boot_core/src/fallback_credential_source.cpp
   ../components/boot_core/src/reconnect_policy.cpp
   ../components/boot_core/src/health_render.cpp
   ../components/boot_core/src/json_writer.cpp
@@ -94,6 +96,20 @@ add_executable(wifi_credentials_tests boot_core/wifi_credentials_tests.cpp)
 target_link_libraries(wifi_credentials_tests PRIVATE boot_core GTest::gtest_main)
 add_test(NAME wifi_credentials_tests COMMAND wifi_credentials_tests)
 
+add_executable(wifi_credential_record_tests
+  boot_core/wifi_credential_record_tests.cpp)
+target_link_libraries(wifi_credential_record_tests PRIVATE boot_core
+  GTest::gtest_main)
+add_test(NAME wifi_credential_record_tests
+  COMMAND wifi_credential_record_tests)
+
+add_executable(fallback_credential_source_tests
+  boot_core/fallback_credential_source_tests.cpp)
+target_link_libraries(fallback_credential_source_tests PRIVATE boot_core
+  GTest::gtest_main)
+add_test(NAME fallback_credential_source_tests
+  COMMAND fallback_credential_source_tests)
+
 add_executable(reconnect_policy_tests boot_core/reconnect_policy_tests.cpp)
 target_link_libraries(reconnect_policy_tests PRIVATE boot_core GTest::gtest_main)
 add_test(NAME reconnect_policy_tests COMMAND reconnect_policy_tests)
@@ -146,6 +162,7 @@ add_library(boot_shell_logic
   ../components/boot_shell/src/nvs_read_only_session.cpp
   ../components/boot_shell/src/safe_wifi_credentials.cpp
   ../components/boot_shell/src/nvs_blob_store.cpp
+  ../components/boot_shell/src/nvs_wifi_prod_store.cpp
   ../components/boot_shell/src/wifi_station.cpp
   ../components/boot_shell/src/endpoint_route.cpp
   ../components/boot_shell/src/upload_route.cpp
@@ -203,6 +220,12 @@ add_test(NAME idf_ota_sink_tests COMMAND idf_ota_sink_tests)
 add_executable(idf_boot_control_tests boot_shell/idf_boot_control_tests.cpp)
 target_link_libraries(idf_boot_control_tests PRIVATE boot_shell_fakes GTest::gtest_main)
 add_test(NAME idf_boot_control_tests COMMAND idf_boot_control_tests)
+
+add_executable(nvs_wifi_prod_store_tests
+  boot_shell/nvs_wifi_prod_store_tests.cpp)
+target_link_libraries(nvs_wifi_prod_store_tests PRIVATE boot_shell_fakes
+  GTest::gtest_main)
+add_test(NAME nvs_wifi_prod_store_tests COMMAND nvs_wifi_prod_store_tests)
 
 add_executable(nvs_reset_history_tests boot_shell/nvs_reset_history_tests.cpp)
 target_link_libraries(nvs_reset_history_tests PRIVATE boot_shell_fakes GTest::gtest_main)
@@ -304,6 +327,11 @@ add_library(ble_maint
   ../components/ble_maint/src/password_request.cpp
   ../components/ble_maint/src/password_answer.cpp
   ../components/ble_maint/src/physical_presence.cpp
+  ../components/ble_maint/src/ble_command_router.cpp
+  ../components/ble_maint/src/wifi_set_endpoint.cpp
+  ../components/ble_maint/src/error_response.cpp
+  ../components/ble_maint/src/ble_service.cpp
+  ../components/ble_maint/src/session_gate.cpp
   ../components/ble_maint/src/ble_password_endpoint.cpp)
 target_include_directories(ble_maint PUBLIC ../components/ble_maint/include)
 target_link_libraries(ble_maint PUBLIC commands boot_core)
@@ -351,6 +379,33 @@ target_include_directories(physical_presence_tests PRIVATE ble_maint)
 target_link_libraries(physical_presence_tests PRIVATE ble_maint
   GTest::gtest_main)
 add_test(NAME physical_presence_tests COMMAND physical_presence_tests)
+
+add_executable(ble_command_router_tests
+  ble_maint/ble_command_router_tests.cpp)
+target_link_libraries(ble_command_router_tests PRIVATE ble_maint
+  GTest::gtest_main)
+add_test(NAME ble_command_router_tests COMMAND ble_command_router_tests)
+
+add_executable(wifi_set_endpoint_tests
+  ble_maint/wifi_set_endpoint_tests.cpp)
+target_link_libraries(wifi_set_endpoint_tests PRIVATE ble_maint
+  GTest::gtest_main)
+add_test(NAME wifi_set_endpoint_tests COMMAND wifi_set_endpoint_tests)
+
+add_executable(error_response_tests ble_maint/error_response_tests.cpp)
+target_link_libraries(error_response_tests PRIVATE ble_maint
+  GTest::gtest_main)
+add_test(NAME error_response_tests COMMAND error_response_tests)
+
+add_executable(ble_service_tests ble_maint/ble_service_tests.cpp)
+target_include_directories(ble_service_tests PRIVATE ble_maint)
+target_link_libraries(ble_service_tests PRIVATE ble_maint GTest::gtest_main)
+add_test(NAME ble_service_tests COMMAND ble_service_tests)
+
+add_executable(session_gate_tests ble_maint/session_gate_tests.cpp)
+target_include_directories(session_gate_tests PRIVATE ble_maint)
+target_link_libraries(session_gate_tests PRIVATE ble_maint GTest::gtest_main)
+add_test(NAME session_gate_tests COMMAND session_gate_tests)
 
 add_executable(flat_json_tests ble_maint/flat_json_tests.cpp)
 target_link_libraries(flat_json_tests PRIVATE ble_maint GTest::gtest_main)
