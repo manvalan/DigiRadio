@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B109-F348-3487-2009
+// uses-cert: stamp-file GOLD 7442-7B9F-D72C-536D
 /// @file
 /// Tests of the ordered list of saved stations.
 #include <gtest/gtest.h>
@@ -51,4 +51,14 @@ TEST(StationListTest, RefusesTheStationBeyondCapacity)
     EXPECT_EQ(list.add(numbered(kListCapacity)).error(),
               StationListError::Full);
     EXPECT_EQ(list.stations().size(), kListCapacity);
+}
+
+/// The same broadcast cannot be saved twice.
+// uses-cert: stamp GOLD 7B32-9FA8-C011-FC9C
+TEST(StationListTest, RefusesTheSameTuneTarget)
+{
+    StationList list;
+    ASSERT_TRUE(list.add(numbered(0)).has_value());
+    EXPECT_EQ(list.add(numbered(0)).error(), StationListError::Duplicate);
+    EXPECT_EQ(list.stations().size(), 1);
 }
