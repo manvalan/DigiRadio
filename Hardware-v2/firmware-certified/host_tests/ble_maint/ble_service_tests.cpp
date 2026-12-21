@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 852D-E4BD-2EA0-E4BB
+// uses-cert: stamp-file GOLD 7052-949E-CA09-53FF
 /// @file
 /// Host tests of the maintenance service: whether the BLE runs depends on the
 /// stored password, the advertising follows the Wi-Fi link, and failed
@@ -185,7 +185,7 @@ TEST_F(ServiceFixture, ChangingThePasswordRestartsTheTransport)
 
 /// While a wait is running the advertising is switched off, so that no new
 /// session can be started; it comes back when the wait is over.
-// uses-cert: stamp GOLD 5D4E-78BC-D7D4-99EE
+// uses-cert: stamp GOLD E72F-282C-90A4-C1B4
 TEST_F(ServiceFixture, TheAdvertisingStopsWhileAWaitRuns)
 {
     rig_.installPassword(kPassword);
@@ -198,10 +198,12 @@ TEST_F(ServiceFixture, TheAdvertisingStopsWhileAWaitRuns)
 
     service_.tick(1);
     EXPECT_EQ(transportLog_.advertised.back().mode, AdvertisingMode::Off);
+    EXPECT_EQ(observed_.status.get(), boot::BleStatus::Locked);
     rig_.time.clock.setMs(ble_maint::kBleBaseWaitMs);
     service_.tick(2);
 
     EXPECT_EQ(transportLog_.advertised.back().mode, AdvertisingMode::Slow);
+    EXPECT_EQ(observed_.status.get(), boot::BleStatus::Running);
 }
 
 /// A closed BLE looks for a password again after the approved interval, not

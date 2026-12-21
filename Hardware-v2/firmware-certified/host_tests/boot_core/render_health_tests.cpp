@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 38DE-ECBD-D604-BB9B
+// uses-cert: stamp-file GOLD 7037-828F-8AF0-C6AF
 /// @file
 /// Host tests of the JSON rendering of the health report.
 
@@ -310,7 +310,7 @@ TEST(HealthRender, NamesARefusedMove)
 
 /// Each state of the BLE is reported by its name, so that a client can tell
 /// why the BLE is closed.
-// uses-cert: stamp GOLD 7B20-6986-DD65-63EE
+// uses-cert: stamp GOLD 83D3-3D35-0AD2-D30C
 TEST(HealthRender, ReportsEachBleStatusByName)
 {
     using boot::BleStatus;
@@ -321,6 +321,7 @@ TEST(HealthRender, ReportsEachBleStatusByName)
         {BleStatus::StoreUnreadable, boot::kJsonBleStoreUnreadable},
         {BleStatus::TransportFailed, boot::kJsonBleTransportFailed},
         {BleStatus::Running, boot::kJsonBleRunning},
+        {BleStatus::Locked, boot::kJsonBleLocked},
         {BleStatus::Stopped, boot::kJsonBleStopped}});
 
     for (const auto& [status, name] : expected) {

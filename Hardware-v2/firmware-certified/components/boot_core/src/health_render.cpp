@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7A20-4607-2EAB-D8EE
+// uses-cert: stamp-file GOLD CE6C-90CF-249D-B508
 /// @file
 /// Fields of the health card, in the order the endpoint sends them.
 
@@ -57,6 +57,7 @@ constexpr auto kBleNames = std::to_array<std::string_view>({
     kJsonBleStoreUnreadable,
     kJsonBleTransportFailed,
     kJsonBleRunning,
+    kJsonBleLocked,
     kJsonBleStopped,
 });
 

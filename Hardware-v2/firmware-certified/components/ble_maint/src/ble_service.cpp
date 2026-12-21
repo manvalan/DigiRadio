@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 719D-F5E4-3DB4-DC89
+// uses-cert: stamp-file GOLD E589-8E17-7BF3-472C
 /// @file
 /// Maintenance service: record, transport and advertising.
 
@@ -127,7 +127,7 @@ void BleService::noteMiss(BleState reason)
     misses_ = 0;
 }
 
-// uses-cert: stamp GOLD BB42-E092-3AAC-1742
+// uses-cert: stamp GOLD DC44-E9B3-26F6-460B
 void BleService::refreshAdvertising()
 {
     const AdvertisingMode mode = wantedMode();
@@ -136,6 +136,8 @@ void BleService::refreshAdvertising()
     }
     parts_.transport.advertise(mode, policy_.intervalMs(mode));
     lastMode_ = mode;
+    parts_.status.set(mode == AdvertisingMode::Off ? BleState::Locked
+                                                   : BleState::Running);
 }
 
 // uses-cert: stamp GOLD 44D6-F230-22FA-FCBA

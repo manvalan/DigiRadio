@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D19A-2669-4A1F-E010
+// uses-cert: stamp-file GOLD FC78-C6EB-7FF6-ED6D
 /// @file
 /// Syntax tokens, member names and value names of the JSON the device sends.
 #pragma once
@@ -220,6 +220,7 @@ constexpr char kJsonBleRecordCorrupt[] = "record_corrupt";
 constexpr char kJsonBleStoreUnreadable[] = "store_unreadable";
 constexpr char kJsonBleTransportFailed[] = "transport_failed";
 constexpr char kJsonBleRunning[] = "running";
+constexpr char kJsonBleLocked[] = "locked";
 constexpr char kJsonBleStopped[] = "stopped";
 
 /// Digits of an address, in lower case.

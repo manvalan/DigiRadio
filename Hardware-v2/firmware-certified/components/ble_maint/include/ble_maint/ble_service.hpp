@@ -42,7 +42,7 @@ using BleState = boot::BleStatus;
 /// over Wi-Fi opens it without a restart; while it runs, the same check
 /// restarts the transport when the record has changed. The advertising is off
 /// while the session gate makes the clients wait.
-// uses-cert: stamp GOLD 5520-3671-AB99-92D3
+// uses-cert: stamp GOLD 2EA9-C526-BA18-C2B3
 class BleService final : public boot::IPeriodic {
 public:
     /// Works with the given parts.

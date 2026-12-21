@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9B9E-D8EC-A280-D270
+// uses-cert: stamp-file GOLD B4D5-5099-289A-EA9C
 /// @file
 /// Where the maintenance BLE is, shared between the BLE service that sets it
 /// and the health card that shows it.
@@ -23,6 +23,9 @@ enum class BleStatus : std::uint8_t {
     TransportFailed,
     /// The link is up.
     Running,
+    /// The link is up but closed to new sessions while a wait after wrong
+    /// passwords runs.
+    Locked,
     /// The service was shut down.
     Stopped,
 };
