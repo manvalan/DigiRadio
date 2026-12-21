@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0C4F-20B2-4DF3-8C11
+// uses-cert: stamp-file GOLD 1994-AAB8-FA91-A733
 /// @file
 /// Host tests of the check of an image against its CRC-32.
 
@@ -74,4 +74,18 @@ TEST(ImageVerifier, ShortReadHalfwayIsABusError)
     const auto result = verifyImage(flash, radio::BlobId::DabImage);
     ASSERT_FALSE(result.has_value());
     EXPECT_EQ(result.error(), radio::RadioError::Bus);
+}
+
+/// With no room to read into, the check cannot run.
+// uses-cert: stamp GOLD 2673-7F78-74CB-F574
+TEST(ImageVerifier, EmptyScratchIsABadArgument)
+{
+    const radio_test::FakeFlashReader flash;
+    const radio::StoreImageSource source(
+        flash, {.offset = radio_test::kImageOffsets[0],
+                .size = radio_test::kImageSizes[0],
+                .crc32 = radio_test::kImageCrcs[0]});
+    const auto result = radio::ImageVerifier::verify(source, {});
+    ASSERT_FALSE(result.has_value());
+    EXPECT_EQ(result.error(), radio::RadioError::BadArgument);
 }
