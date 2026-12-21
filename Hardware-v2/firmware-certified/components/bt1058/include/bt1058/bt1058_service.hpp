@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9168-8EE5-4441-E5CB
+// uses-cert: stamp-file GOLD 5689-98EC-9FD3-6544
 /// @file
 /// Periodic service of the BT1058: the UART, the pins and the status around
 /// the power sequencer and the module session.
@@ -12,17 +12,21 @@
 #include "bt1058/bt_pins.hpp"
 #include "bt1058/bt_power_sequencer.hpp"
 #include "bt1058/bt_remote_cells.hpp"
+#include "bt1058/bt_serial_hookup.hpp"
 #include "boot/bt_status.hpp"
 #include "boot/periodic.hpp"
+#include "platform/uart_lines.hpp"
 #include "platform/uart_port.hpp"
 
 namespace bt1058 {
 
 /// What the service works with. Every member must outlive the service.
-// uses-cert: stamp GOLD 88CE-174F-7212-5AF7
+// uses-cert: stamp GOLD 12A3-FF6B-E3AA-A63C
 struct Bt1058ServiceParts {
     /// The UART of the module.
     platform::IUart& uart;
+    /// The TX and RX lines of that UART, released when handed over.
+    platform::IUartLines& serial;
     /// The control pins of the module.
     IBtPins& pins;
     /// The analog supply, only looked at.
@@ -36,8 +40,9 @@ struct Bt1058ServiceParts {
 };
 
 /// Driven once per period by its task. With the analog supply off it moves no
-/// byte on the UART and leaves both pins released.
-// uses-cert: stamp GOLD 2835-8501-604F-85B8
+/// byte on the UART and leaves its lines and both pins released. It moves
+/// bytes only while the lines are connected.
+// uses-cert: stamp GOLD A8CA-1E9A-C593-33A5
 class Bt1058Service final : public boot::IPeriodic {
 public:
     /// Works with the given parts.
@@ -47,14 +52,18 @@ public:
     /// at most one line and publishes the status.
     void tick(std::uint32_t nowMs) override;
 
-    /// Releases both pins and publishes Stopped; the service does nothing
-    /// after this.
+    /// Releases the UART lines and both pins and publishes Stopped; the
+    /// service does nothing after this.
     void shutDown();
+
+    /// Connections and releases of the UART lines that failed.
+    [[nodiscard]] std::uint32_t lineFailures() const noexcept;
 
 private:
     /// Whether the service still works.
     enum class Run { Active, Stopped };
 
+    void listen(AnalogState analog, std::uint32_t nowMs);
     void readModule(std::uint32_t nowMs);
     void takeLines(std::uint32_t nowMs);
     void writeNextLine(std::uint32_t nowMs);
@@ -64,6 +73,7 @@ private:
     BtPowerSequencer sequencer_;
     BtLineAssembler lines_;
     BtModuleSession session_;
+    BtSerialHookup serial_;
     Run run_ = Run::Active;
 };
 

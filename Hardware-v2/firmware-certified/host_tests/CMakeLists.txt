@@ -794,3 +794,13 @@ add_executable(bt_adapter_tests bt1058/bt_adapter_tests.cpp)
 target_include_directories(bt_adapter_tests PRIVATE bt1058 platform_core)
 target_link_libraries(bt_adapter_tests PRIVATE bt1058 GTest::gtest_main)
 add_test(NAME bt_adapter_tests COMMAND bt_adapter_tests)
+
+# 7.B.17: UART lines of the BT1058, connected only with the rail on.
+target_sources(platform_core PRIVATE
+  ../components/platform_core/src/uart_lines.cpp)
+target_sources(bt1058 PRIVATE
+  ../components/bt1058/src/bt_serial_hookup.cpp)
+
+add_executable(uart_lines_tests platform_core/uart_lines_tests.cpp)
+target_link_libraries(uart_lines_tests PRIVATE platform_core GTest::gtest_main)
+add_test(NAME uart_lines_tests COMMAND uart_lines_tests)

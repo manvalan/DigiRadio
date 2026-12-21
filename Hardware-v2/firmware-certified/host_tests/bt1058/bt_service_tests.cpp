@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D11C-42C5-671F-98D8
+// uses-cert: stamp-file GOLD 2825-EB27-4933-1E48
 /// @file
 /// Tests of the periodic service of the BT1058 on fake UART, pins and supply.
 #include <gtest/gtest.h>
@@ -15,6 +15,8 @@ using boot::BtStatus;
 using bt1058::AnalogState;
 using bt1058::BtPinMode;
 using bt1058_test::kStepMs;
+using bt1058_test::LineCalls;
+using bt1058_test::Lines;
 using bt1058_test::Memory;
 using bt1058_test::ModuleModel;
 using bt1058_test::ServiceFixture;
@@ -215,6 +217,109 @@ TEST_F(ServiceFixture, ShutDownReleasesThePinsAndStopsForGood)
     EXPECT_TRUE(board_.log.written.empty());
     EXPECT_EQ(board_.pins.reset, BtPinMode::Float);
     EXPECT_EQ(status(), BtStatus::Stopped);
+}
+
+// uses-cert: stamp GOLD 1D65-BB78-724D-23C8
+TEST_F(ServiceFixture, NeverConnectsWithTheSupplyOffFromTheStart)
+{
+    board_.analog.state = AnalogState::Off;
+    for (std::uint32_t done = 0; done < bt1058_test::kManySteps; ++done) {
+        step();
+    }
+    EXPECT_EQ(board_.log.lines.connects, 0);
+    EXPECT_EQ(board_.log.lines.releases, 0);
+}
+
+// uses-cert: stamp GOLD 841D-168F-2E78-E90F
+TEST_F(ServiceFixture, ConnectsOnceBeforeTheFirstByte)
+{
+    ModuleModel model;
+    startWith(model, bt1058_test::kSettleSteps);
+    EXPECT_EQ(board_.log.lines.connects, 1);
+    EXPECT_EQ(board_.log.lines.strayUses, 0);
+    EXPECT_EQ(status(), BtStatus::Ready);
+}
+
+// uses-cert: stamp GOLD 9605-AE0F-74D8-51E9
+TEST_F(ServiceFixture, ReleasesTheLinesOnceWhenTheSupplyGoesOff)
+{
+    reachWaiting();
+    board_.analog.state = AnalogState::Off;
+    const std::size_t reads = board_.log.reads;
+    step();
+    step();
+    EXPECT_EQ(board_.log.lines.releases, 1);
+    EXPECT_EQ(board_.log.lines.state, Lines::Released);
+    EXPECT_EQ(board_.log.reads, reads);
+}
+
+// uses-cert: stamp GOLD 2212-C1F6-52ED-A823
+TEST_F(ServiceFixture, ConnectsAgainWhenTheSupplyReturns)
+{
+    ModuleModel model;
+    startWith(model, bt1058_test::kSettleSteps);
+    board_.analog.state = AnalogState::Off;
+    step();
+    board_.analog.state = AnalogState::On;
+    startWith(model, bt1058_test::kSettleSteps);
+    EXPECT_EQ(board_.log.lines.connects, 2);
+    EXPECT_EQ(board_.log.lines.releases, 1);
+    EXPECT_EQ(board_.log.lines.strayUses, 0);
+    EXPECT_EQ(status(), BtStatus::Ready);
+}
+
+// uses-cert: stamp GOLD DE57-46BE-AAF1-6489
+TEST_F(ServiceFixture, AFailedConnectionMovesNoByteAndIsRepeated)
+{
+    board_.log.lines.calls = LineCalls::Fail;
+    board_.log.incoming = "+VER=1\r\n";
+    reachWaiting();
+    EXPECT_EQ(board_.log.reads, 0);
+    EXPECT_TRUE(board_.log.written.empty());
+    EXPECT_EQ(board_.log.lines.connects, 2);
+    EXPECT_EQ(service_.lineFailures(), 2);
+    board_.log.lines.calls = LineCalls::Succeed;
+    step();
+    EXPECT_EQ(board_.log.lines.state, Lines::Connected);
+    EXPECT_EQ(status(), BtStatus::Configuring);
+}
+
+// uses-cert: stamp GOLD 5F08-6111-5D65-9F42
+TEST_F(ServiceFixture, LinesThatNeverConnectEndInNoAnswerWithoutAByte)
+{
+    board_.log.lines.calls = LineCalls::Fail;
+    reachWaiting();
+    nowMs_ += bt1058::kBtBannerTimeoutMs;
+    step();
+    EXPECT_EQ(status(), BtStatus::NoAnswer);
+    EXPECT_TRUE(board_.log.written.empty());
+    EXPECT_EQ(board_.log.lines.strayUses, 0);
+}
+
+// uses-cert: stamp GOLD 09E0-8E57-4586-368C
+TEST_F(ServiceFixture, AFailedReleaseIsCountedAndRepeated)
+{
+    reachWaiting();
+    board_.log.lines.calls = LineCalls::Fail;
+    board_.analog.state = AnalogState::Off;
+    const std::size_t reads = board_.log.reads;
+    step();
+    EXPECT_EQ(service_.lineFailures(), 1);
+    EXPECT_EQ(board_.log.reads, reads);
+    board_.log.lines.calls = LineCalls::Succeed;
+    step();
+    step();
+    EXPECT_EQ(board_.log.lines.releases, 2);
+    EXPECT_EQ(board_.log.lines.state, Lines::Released);
+}
+
+// uses-cert: stamp GOLD 1690-FA70-F7A2-2FBD
+TEST_F(ServiceFixture, ShutDownReleasesTheLines)
+{
+    reachWaiting();
+    service_.shutDown();
+    EXPECT_EQ(board_.log.lines.releases, 1);
+    EXPECT_EQ(board_.log.lines.state, Lines::Released);
 }
 
 }  // namespace
