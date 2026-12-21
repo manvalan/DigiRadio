@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2EB3-564F-5D82-D624
+// uses-cert: stamp-file GOLD 641D-B5FB-CD17-513B
 /// @file
 /// Rules of the explicit switching of the analog domain.
 #include "power/analog_control.hpp"
@@ -41,10 +41,11 @@ platform::PlatformError errorOf(Refusal barrier) noexcept
 
 }  // namespace
 
-// uses-cert: stamp GOLD 2663-F743-E9C8-C075
+// uses-cert: stamp GOLD 0AD7-E0C2-B376-43D9
 platform::PlatformStatus AnalogControl::turnOn(
     const platform::ExplicitCommand& command, std::uint32_t nowMs)
 {
+    const std::lock_guard held{commands_};
     const Refusal barrier = barrierTo(command.source());
     if (barrier != Refusal::None) {
         lastRefusal_ = barrier;
@@ -52,14 +53,10 @@ platform::PlatformStatus AnalogControl::turnOn(
     }
     const platform::PlatformStatus answer = enableThroughGate(command, nowMs);
     lastRefusal_ = refusalOf(answer);
-    if (answer.has_value()
-        && command.source() == platform::CommandSource::UserPreset) {
-        preset_.latch.spend();
-    }
     return answer;
 }
 
-// uses-cert: stamp GOLD 529B-9B40-8993-6256
+// uses-cert: stamp GOLD E287-4B8D-B347-93F9
 Refusal AnalogControl::barrierTo(platform::CommandSource source) const noexcept
 {
     if (charge_.failure()) {
@@ -70,37 +67,43 @@ Refusal AnalogControl::barrierTo(platform::CommandSource source) const noexcept
     return overPreset ? Refusal::PresetSpent : Refusal::None;
 }
 
-// uses-cert: stamp GOLD 5BBE-30E4-D366-DE3C
+// uses-cert: stamp GOLD 6241-0273-2C5B-0C89
 platform::PlatformStatus AnalogControl::enableThroughGate(
     const platform::ExplicitCommand& command, std::uint32_t nowMs)
 {
-    const bool wasOn = gate_.analogEnabled();
-    const platform::PlatformStatus answer =
+    const platform::PlatformResult<platform::PowerChange> answer =
         gate_.enableAnalog(command, nowMs);
-    if (answer.has_value() && !wasOn) {
+    if (!answer.has_value()) {
+        return std::unexpected(answer.error());
+    }
+    if (*answer == platform::PowerChange::PoweredOn) {
         lastOrigin_ = originOf(command.source());
     }
-    return answer;
+    if (command.source() == platform::CommandSource::UserPreset) {
+        preset_.latch.spend();
+    }
+    return {};
 }
 
-// uses-cert: stamp GOLD E232-503E-A127-D868
+// uses-cert: stamp GOLD 3645-CC32-E92F-C865
 platform::PlatformStatus AnalogControl::turnOff(
     const platform::ExplicitCommand& command)
 {
+    const std::lock_guard held{commands_};
     if (platform::isPersonCommand(command.source())) {
         preset_.latch.spend();
     }
     return gate_.shutDown();
 }
 
-// uses-cert: stamp GOLD 25CB-5C12-CCA3-85BC
+// uses-cert: stamp GOLD D387-D438-E633-AF29
 AnalogStatus AnalogControl::state(std::uint32_t nowMs) const
 {
     return AnalogStatus{powerAt(nowMs), lastRefusal_, lastOrigin_,
                         preset_.preference.current()};
 }
 
-// uses-cert: stamp GOLD 0E61-71CD-A499-3A1F
+// uses-cert: stamp GOLD 1EB6-5403-8BD1-52E1
 AnalogState AnalogControl::powerAt(std::uint32_t nowMs) const noexcept
 {
     if (!gate_.analogEnabled()) {

@@ -1,10 +1,11 @@
-// uses-cert: stamp-file GOLD 0B0A-0428-543E-6ACC
+// uses-cert: stamp-file GOLD 1595-4652-DCD5-115C
 /// @file
 /// Explicit command control of the analog domain.
 #pragma once
 
 #include <atomic>
 #include <cstdint>
+#include <mutex>
 
 #include "platform/analog_gate.hpp"
 #include "platform/explicit_command.hpp"
@@ -27,8 +28,9 @@ struct PresetSources {
 
 /// Switches the analog domain with a command token, through the gate only.
 /// Nothing is stored here: after a reboot the domain is off until a token
-/// powers it.
-// uses-cert: stamp GOLD 0545-2435-D4E6-9636
+/// powers it. Any task may command it: a command and its check of the boot
+/// preset run as one.
+// uses-cert: stamp GOLD 4AED-B74A-D760-3A5E
 class AnalogControl final : public IAnalogControl {
 public:
     /// Takes the gate, which outlives the control, the outcome of the
@@ -63,7 +65,8 @@ private:
     [[nodiscard]] Refusal barrierTo(
         platform::CommandSource source) const noexcept;
 
-    /// Asks the gate, and records the origin when the domain was off.
+    /// Asks the gate; on success records the origin when the domain was
+    /// off, and ends the boot preset when it is the source.
     [[nodiscard]] platform::PlatformStatus enableThroughGate(
         const platform::ExplicitCommand& command, std::uint32_t nowMs);
 
@@ -75,6 +78,8 @@ private:
     PresetSources preset_;
     std::atomic<Refusal> lastRefusal_{Refusal::None};
     std::atomic<PowerOrigin> lastOrigin_{PowerOrigin::None};
+    /// Held by turnOn and turnOff, taken before the lock of the gate.
+    std::mutex commands_;
 };
 
 }  // namespace power

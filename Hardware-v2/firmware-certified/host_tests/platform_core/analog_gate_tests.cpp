@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D861-381C-CB2C-BEF8
+// uses-cert: stamp-file GOLD F02C-F93C-C942-3C70
 /// @file
 /// Host tests of the analog gate, run through GPIO pin fakes that share one
 /// log, so that the order of the calls across pins shows.
@@ -482,6 +482,16 @@ TEST(AnalogGate, ACommandWhileOnTouchesNoPin)
     rig.log.clear();
     EXPECT_TRUE(rig.gate.enableAnalog(kCommand, kPowerOnMs).has_value());
     EXPECT_TRUE(rig.log.empty());
+}
+
+// uses-cert: stamp GOLD 5A70-C9DD-B3BD-D564
+TEST(AnalogGate, SaysWhetherTheCallPoweredTheDomain)
+{
+    GateRig rig;
+    EXPECT_EQ(rig.gate.enableAnalog(kCommand, kPowerOnMs),
+              platform::PowerChange::PoweredOn);
+    EXPECT_EQ(rig.gate.enableAnalog(kCommand, kPowerOnMs),
+              platform::PowerChange::Unchanged);
 }
 
 // The thread sanitizer build turns a data race here into a failure.
