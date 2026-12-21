@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 040D-3B98-197E-AF77
+// uses-cert: stamp-file GOLD 3919-B835-2777-01FE
 /// @file
 /// Host tests of the SRP verifier record: format, limits and corruption.
 
@@ -44,6 +44,16 @@ Salt filledSalt()
     return salt;
 }
 
+/// The hash that checks the current password, with repeated byte values.
+// uses-cert: stamp GOLD 0D3E-35D2-0697-6D08
+ble_maint::PasswordHash filledHash()
+{
+    ble_maint::PasswordHash hash{};
+    hash.salt.fill(ble_maint_test::kHashSaltFill);
+    hash.hash.fill(ble_maint_test::kHashFill);
+    return hash;
+}
+
 /// A verifier of the given length with one repeated byte value.
 // uses-cert: stamp GOLD D630-5EAB-1188-D43E
 Blob verifierOfLength(std::size_t length)
@@ -52,10 +62,11 @@ Blob verifierOfLength(std::size_t length)
 }
 
 /// The serialized record of a verifier of the given length.
-// uses-cert: stamp GOLD 1BD3-A8D0-4BAC-5374
+// uses-cert: stamp GOLD AB8D-31D8-9149-C4E2
 Blob blobWithVerifier(std::size_t length)
 {
-    return PasswordRecord::make(filledSalt(), verifierOfLength(length))
+    return PasswordRecord::make(filledSalt(), verifierOfLength(length),
+                                filledHash())
         .value()
         .serialize();
 }
@@ -131,10 +142,11 @@ std::optional<RecordError> parseRefusal(const Blob& blob)
 }
 
 /// The reason the verifier is refused by make(), or nothing when accepted.
-// uses-cert: stamp GOLD 5FB6-9024-E2A6-0AB2
+// uses-cert: stamp GOLD A252-1961-1F2B-7100
 std::optional<RecordError> makeRefusal(const Blob& verifier)
 {
-    const auto made = PasswordRecord::make(filledSalt(), verifier);
+    const auto made =
+        PasswordRecord::make(filledSalt(), verifier, filledHash());
     if (made) {
         return std::nullopt;
     }
@@ -142,22 +154,25 @@ std::optional<RecordError> makeRefusal(const Blob& verifier)
 }
 
 /// Makes a record of the verifier length, serializes and parses it back.
-// uses-cert: stamp GOLD E653-1070-011B-BC5B
+// uses-cert: stamp GOLD 7E71-09B2-2373-D050
 void expectRoundTrip(std::size_t verifierLength)
 {
     const Blob verifier = verifierOfLength(verifierLength);
-    const auto made = PasswordRecord::make(filledSalt(), verifier);
+    const auto made =
+        PasswordRecord::make(filledSalt(), verifier, filledHash());
     ASSERT_TRUE(made.has_value());
     const auto parsed = PasswordRecord::parse(made->serialize());
     ASSERT_TRUE(parsed.has_value());
     EXPECT_TRUE(std::ranges::equal(parsed->salt(), filledSalt()));
     EXPECT_TRUE(std::ranges::equal(parsed->verifier(), verifier));
+    EXPECT_EQ(parsed->hash().salt, filledHash().salt);
+    EXPECT_EQ(parsed->hash().hash, filledHash().hash);
 }
 
 /// A record whose header declares declaredLength while its body carries
 /// verifierBytes of verifier. The body is sized by the format and sealed with
 /// a valid checksum, so only the declared length can be at fault.
-// uses-cert: stamp GOLD 50A1-C0CD-5D39-E8E6
+// uses-cert: stamp GOLD B54F-7BD8-15C2-C11C
 Blob recordDeclaring(std::uint32_t declaredLength, std::size_t verifierBytes)
 {
     Blob body(ble_maint::kRecordHeaderBytes, 0);
@@ -168,15 +183,19 @@ Blob recordDeclaring(std::uint32_t declaredLength, std::size_t verifierBytes)
     body.insert(body.end(), salt.begin(), salt.end());
     const Blob verifier = verifierOfLength(verifierBytes);
     body.insert(body.end(), verifier.begin(), verifier.end());
+    const ble_maint::PasswordHash hash = filledHash();
+    body.insert(body.end(), hash.salt.begin(), hash.salt.end());
+    body.insert(body.end(), hash.hash.begin(), hash.hash.end());
     return sealed(body);
 }
 
 /// Size of a record with the given verifier length, by the format.
-// uses-cert: stamp GOLD CC92-2BBB-7510-BF06
+// uses-cert: stamp GOLD D87F-71F5-B2B1-FD12
 std::size_t expectedBlobBytes(std::size_t verifierLength)
 {
     return ble_maint::kRecordHeaderBytes + ble_maint::kSrpSaltBytes +
-           verifierLength + ble_maint::kRecordChecksumBytes;
+           verifierLength + ble_maint::kHashSaltBytes +
+           ble_maint::kPasswordHashBytes + ble_maint::kRecordChecksumBytes;
 }
 
 }  // namespace
@@ -286,12 +305,38 @@ TEST(PasswordRecord, VersionZeroIsBadVersion)
     EXPECT_EQ(parseRefusal(blob), RecordError::BadVersion);
 }
 
-// uses-cert: stamp GOLD 3AE6-E97A-D368-3BCA
-TEST(PasswordRecord, VersionTwoIsBadVersion)
+// uses-cert: stamp GOLD 5A7F-DF04-4389-DB2D
+TEST(PasswordRecord, TheFormerVersionOneIsBadVersion)
 {
     const Blob blob =
-        withVersion(blobWithVerifier(ble_maint::kSrpSaltBytes), 2);
+        withVersion(blobWithVerifier(ble_maint::kSrpSaltBytes), 1);
     EXPECT_EQ(parseRefusal(blob), RecordError::BadVersion);
+}
+
+// uses-cert: stamp GOLD 8BD3-F8AB-E405-33D0
+TEST(PasswordRecord, ALaterVersionIsBadVersion)
+{
+    const Blob blob = withVersion(blobWithVerifier(ble_maint::kSrpSaltBytes),
+                                  ble_maint::kRecordVersion + 1);
+    EXPECT_EQ(parseRefusal(blob), RecordError::BadVersion);
+}
+
+// uses-cert: stamp GOLD DDD3-5ED3-E50D-C85E
+TEST(PasswordRecord, BitFlipInTheHashIsBadChecksum)
+{
+    const Blob blob = withBitFlipped(
+        blobWithVerifier(ble_maint::kSrpSaltBytes),
+        kVerifierOffset + ble_maint::kSrpSaltBytes);
+    EXPECT_EQ(parseRefusal(blob), RecordError::BadChecksum);
+}
+
+// uses-cert: stamp GOLD 82F7-94F7-D88D-E2AF
+TEST(PasswordRecord, RecordWithoutTheHashIsBadLength)
+{
+    Blob body = bodyOf(blobWithVerifier(ble_maint::kSrpSaltBytes));
+    body.resize(body.size() - ble_maint::kHashSaltBytes -
+                ble_maint::kPasswordHashBytes);
+    EXPECT_EQ(parseRefusal(sealed(body)), RecordError::BadLength);
 }
 
 // uses-cert: stamp GOLD F765-49B1-63A0-4099

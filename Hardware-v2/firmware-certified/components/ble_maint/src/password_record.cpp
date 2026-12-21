@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1F06-8226-E62F-2685
+// uses-cert: stamp-file GOLD 50FA-6A3C-441A-A6FB
 /// @file
 /// SRP verifier record implementation: layout checked first, CRC-32 after.
 #include "ble_maint/password_record.hpp"
@@ -41,11 +41,11 @@ void appendLittleEndian(std::vector<std::uint8_t>& out, std::uint32_t value,
 }
 
 /// Number of bytes of a record whose verifier has the given length.
-// uses-cert: stamp GOLD 2253-A62E-834D-A956
+// uses-cert: stamp GOLD 963F-D8DD-12CD-C956
 std::size_t recordBytesFor(std::size_t verifierLength)
 {
     return kRecordHeaderBytes + kSrpSaltBytes + verifierLength +
-           kRecordChecksumBytes;
+           kRecordHashBytes + kRecordChecksumBytes;
 }
 
 /// The verifier length the record declares in its header.
@@ -99,9 +99,20 @@ std::expected<void, RecordError> checkChecksum(
     return {};
 }
 
+/// The salt and the hash, read from the hash part of a blob.
+// uses-cert: stamp GOLD 1D1E-2716-A705-0DFA
+PasswordHash hashAt(std::span<const std::uint8_t> part)
+{
+    PasswordHash hash{};
+    std::copy_n(part.begin(), kHashSaltBytes, hash.salt.begin());
+    std::copy_n(part.begin() + kHashSaltBytes, kPasswordHashBytes,
+                hash.hash.begin());
+    return hash;
+}
+
 }  // namespace
 
-// uses-cert: stamp GOLD 511A-A2D4-825E-CAF0
+// uses-cert: stamp GOLD EFAB-9D1A-2207-20A7
 std::expected<PasswordRecord, RecordError> PasswordRecord::parse(
     std::span<const std::uint8_t> blob)
 {
@@ -113,24 +124,27 @@ std::expected<PasswordRecord, RecordError> PasswordRecord::parse(
     if (!checksum) {
         return std::unexpected(checksum.error());
     }
+    const std::size_t verifierLength = declaredLengthOf(blob);
     return PasswordRecord(
         blob.subspan<kRecordHeaderBytes, kSrpSaltBytes>(),
-        blob.subspan(kRecordHeaderBytes + kSrpSaltBytes,
-                     declaredLengthOf(blob)));
+        blob.subspan(kRecordHeaderBytes + kSrpSaltBytes, verifierLength),
+        hashAt(blob.subspan(kRecordHeaderBytes + kSrpSaltBytes +
+                                verifierLength,
+                            kRecordHashBytes)));
 }
 
-// uses-cert: stamp GOLD 2DBA-07B9-A32A-9395
+// uses-cert: stamp GOLD 6182-B145-4225-D9D2
 std::expected<PasswordRecord, RecordError> PasswordRecord::make(
     std::span<const std::uint8_t, kSrpSaltBytes> salt,
-    std::span<const std::uint8_t> verifier)
+    std::span<const std::uint8_t> verifier, const PasswordHash& hash)
 {
     if (verifier.empty() || verifier.size() > kSrpVerifierMaxBytes) {
         return std::unexpected(RecordError::BadLength);
     }
-    return PasswordRecord(salt, verifier);
+    return PasswordRecord(salt, verifier, hash);
 }
 
-// uses-cert: stamp GOLD B191-10FE-924A-FD3A
+// uses-cert: stamp GOLD FEDB-8E41-DA93-541B
 std::vector<std::uint8_t> PasswordRecord::serialize() const
 {
     std::vector<std::uint8_t> blob;
@@ -141,30 +155,38 @@ std::vector<std::uint8_t> PasswordRecord::serialize() const
     blob.insert(blob.end(), salt_.begin(), salt_.end());
     const std::span<const std::uint8_t> verifierBytes = verifier();
     blob.insert(blob.end(), verifierBytes.begin(), verifierBytes.end());
+    blob.insert(blob.end(), hash_.salt.begin(), hash_.salt.end());
+    blob.insert(blob.end(), hash_.hash.begin(), hash_.hash.end());
     appendLittleEndian(blob, crc32(blob), kRecordChecksumBytes);
     return blob;
 }
 
-// uses-cert: stamp GOLD 0A2D-AAF2-5642-0350
+// uses-cert: stamp GOLD 0A9D-F346-787A-D1F1
 std::span<const std::uint8_t> PasswordRecord::salt() const
 {
     return std::span<const std::uint8_t>(salt_);
 }
 
-// uses-cert: stamp GOLD E4EB-D3ED-F526-ABAC
+// uses-cert: stamp GOLD 40B0-8625-5362-ECEE
 std::span<const std::uint8_t> PasswordRecord::verifier() const
 {
     return std::span<const std::uint8_t>(verifier_).first(verifierLength_);
 }
 
-// uses-cert: stamp GOLD 169C-8021-B339-FB2A
+// uses-cert: stamp GOLD 6F4D-E868-67F7-9FE5
 PasswordRecord::PasswordRecord(
     std::span<const std::uint8_t, kSrpSaltBytes> salt,
-    std::span<const std::uint8_t> verifier)
-    : salt_{}, verifier_{}, verifierLength_(verifier.size())
+    std::span<const std::uint8_t> verifier, const PasswordHash& hash)
+    : salt_{}, verifier_{}, verifierLength_(verifier.size()), hash_(hash)
 {
     std::copy(salt.begin(), salt.end(), salt_.begin());
     std::copy(verifier.begin(), verifier.end(), verifier_.begin());
+}
+
+// uses-cert: stamp GOLD D05E-5EAA-D714-D967
+const PasswordHash& PasswordRecord::hash() const
+{
+    return hash_;
 }
 
 }  // namespace ble_maint

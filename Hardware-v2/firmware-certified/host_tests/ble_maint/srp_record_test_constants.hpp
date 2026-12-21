@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C089-DE3C-E442-8463
+// uses-cert: stamp-file GOLD D98A-D71E-7E43-16FA
 /// @file
 /// Test values of the SRP record and CRC-32 tests: fill bytes and vectors.
 #pragma once
@@ -15,6 +15,12 @@ constexpr std::uint8_t kSaltFill = 0xA5;
 constexpr std::uint8_t kVerifierFill = 0x5C;
 
 /// Mask of the bit that a corruption test inverts.
+/// Fill byte of the salt of the hash in the tests.
+constexpr std::uint8_t kHashSaltFill = 0x3C;
+
+/// Fill byte of the hash in the tests.
+constexpr std::uint8_t kHashFill = 0x96;
+
 constexpr std::uint8_t kFlipMask = 1;
 
 /// Input of the standard CRC-32 check value.

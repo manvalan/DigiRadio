@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 762A-0256-32A7-8C34
+// uses-cert: stamp-file GOLD F611-D7D0-808F-439F
 /// @file
 /// Record of the maintenance password: the SRP salt and verifier, stored as
 /// one record.
@@ -26,22 +26,35 @@ enum class RecordError {
     BadChecksum,
 };
 
-/// Salt and verifier of the maintenance password. It is valid by
-/// construction: the salt has its exact size and the verifier is never empty
-/// nor larger than kSrpVerifierMaxBytes.
-// uses-cert: stamp GOLD 0E82-58F5-2D99-047E
+/// Salted hash of the maintenance password, used only to check the current
+/// password when it is changed. It is PBKDF2-HMAC-SHA256 with a random salt.
+// uses-cert: stamp GOLD 4A7C-765B-0BB1-0E1C
+struct PasswordHash {
+    /// Random salt of the hash, never reused.
+    std::array<std::uint8_t, kHashSaltBytes> salt;
+    /// The hash of the password with that salt.
+    std::array<std::uint8_t, kPasswordHashBytes> hash;
+};
+
+/// What the board keeps of the maintenance password: the SRP salt and
+/// verifier for the Bluetooth link, and the salted hash that checks the
+/// current password. It is valid by construction: the salt has its exact size
+/// and the verifier is never empty nor larger than kSrpVerifierMaxBytes.
+// uses-cert: stamp GOLD 7A55-54A5-9B21-0239
 class PasswordRecord {
 public:
     /// Reads a stored record, refusing it when its layout or CRC is wrong.
     static std::expected<PasswordRecord, RecordError> parse(
         std::span<const std::uint8_t> blob);
 
-    /// Builds a record from a salt and a verifier of allowed length.
+    /// Builds a record from a salt and a verifier of allowed length, and the
+    /// hash of the same password.
     static std::expected<PasswordRecord, RecordError> make(
         std::span<const std::uint8_t, kSrpSaltBytes> salt,
-        std::span<const std::uint8_t> verifier);
+        std::span<const std::uint8_t> verifier, const PasswordHash& hash);
 
-    /// The exact bytes to store: version, length, salt, verifier, CRC-32.
+    /// The exact bytes to store: version, length, salt, verifier, hash salt,
+    /// hash, CRC-32.
     std::vector<std::uint8_t> serialize() const;
 
     /// The salt, always kSrpSaltBytes long.
@@ -50,13 +63,18 @@ public:
     /// The verifier, as long as the record declared it.
     std::span<const std::uint8_t> verifier() const;
 
+    /// The salted hash of the password.
+    const PasswordHash& hash() const;
+
 private:
     PasswordRecord(std::span<const std::uint8_t, kSrpSaltBytes> salt,
-                      std::span<const std::uint8_t> verifier);
+                   std::span<const std::uint8_t> verifier,
+                   const PasswordHash& hash);
 
     std::array<std::uint8_t, kSrpSaltBytes> salt_;
     std::array<std::uint8_t, kSrpVerifierMaxBytes> verifier_;
     std::size_t verifierLength_;
+    PasswordHash hash_;
 };
 
 }  // namespace ble_maint
