@@ -10,7 +10,7 @@
 namespace api {
 
 /// GET /api/tuner/status: the state of the tuner. Changes nothing.
-// uses-cert: stamp GOLD 1A43-78A6-6B07-D041
+// uses-cert: stamp GOLD A6AC-56E6-D5FD-23C0
 class TunerStatusEndpoint final : public boot::IEndpoint {
 public:
     /// Uses the port and the gate, which must outlive the endpoint.

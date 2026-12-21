@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 90FA-D401-EDB1-863E
+// uses-cert: stamp-file GOLD 2ECA-91EC-B285-ABE3
 /// @file
 /// The HTTP answers the application endpoints share.
 
@@ -17,10 +17,11 @@ namespace api {
 namespace {
 
 /// Statuses and reason of one port failure.
-// uses-cert: stamp GOLD 63BF-AA4C-B18F-A311
+// uses-cert: stamp GOLD A9DD-A4AB-5228-27A5
 struct FailureRow {
     boot::HttpStatus tuner;
     boot::HttpStatus audio;
+    boot::HttpStatus tunerStatus;
     std::string_view reason;
 };
 
@@ -29,16 +30,33 @@ using boot::HttpStatus;
 /// The rows, in the order of PortFailure.
 constexpr auto kFailureRows = std::to_array<FailureRow>({
     {HttpStatus::ServiceUnavailable, HttpStatus::ServiceUnavailable,
-     tokens::kUnavailable},
+     HttpStatus::ServiceUnavailable, tokens::kUnavailable},
     {HttpStatus::ServiceUnavailable, HttpStatus::ServiceUnavailable,
-     tokens::kAnalogOff},
-    {HttpStatus::Conflict, HttpStatus::Conflict, tokens::kNotBooted},
-    {HttpStatus::Conflict, HttpStatus::InternalError, tokens::kTimeout},
-    {HttpStatus::Conflict, HttpStatus::Conflict, tokens::kRejected},
-    {HttpStatus::NotFound, HttpStatus::NotFound, tokens::kNotFound},
+     HttpStatus::ServiceUnavailable, tokens::kAnalogOff},
+    {HttpStatus::Conflict, HttpStatus::Conflict, HttpStatus::InternalError,
+     tokens::kNotBooted},
+    {HttpStatus::Conflict, HttpStatus::InternalError,
+     HttpStatus::InternalError, tokens::kTimeout},
+    {HttpStatus::Conflict, HttpStatus::Conflict, HttpStatus::InternalError,
+     tokens::kRejected},
+    {HttpStatus::NotFound, HttpStatus::NotFound, HttpStatus::InternalError,
+     tokens::kNotFound},
     {HttpStatus::InternalError, HttpStatus::InternalError,
-     tokens::kStoreFailed},
+     HttpStatus::InternalError, tokens::kStoreFailed},
 });
+
+/// The status of one row for the family of the port.
+// uses-cert: stamp GOLD 0500-545C-4981-CE4F
+HttpStatus statusOf(const FailureRow &row, PortDomain domain)
+{
+    if (domain == PortDomain::Tuner) {
+        return row.tuner;
+    }
+    if (domain == PortDomain::TunerStatus) {
+        return row.tunerStatus;
+    }
+    return row.audio;
+}
 
 /// An answer that reports a failure.
 // uses-cert: stamp GOLD 8A22-B434-B313-6614
@@ -81,12 +99,11 @@ boot::HttpResponse requestErrorResponse(BodyRule rule, ApiError error)
                          requestErrorToken(rule, error));
 }
 
-// uses-cert: stamp GOLD 7A8A-7EE4-8B7F-F276
+// uses-cert: stamp GOLD 04BE-0465-BAEC-55F3
 boot::HttpResponse portFailureResponse(PortDomain domain, PortFailure failure)
 {
     const FailureRow &row = kFailureRows[static_cast<std::size_t>(failure)];
-    return errorResponse(
-        domain == PortDomain::Tuner ? row.tuner : row.audio, row.reason);
+    return errorResponse(statusOf(row, domain), row.reason);
 }
 
 // uses-cert: stamp GOLD B5D2-AE43-CDF0-1822
