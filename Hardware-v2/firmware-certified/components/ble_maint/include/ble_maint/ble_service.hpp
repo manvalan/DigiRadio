@@ -1,11 +1,13 @@
-// uses-cert: stamp-file GOLD 3736-A397-E4EF-3CF4
+// uses-cert: stamp-file GOLD 6962-B8CA-F003-DFF0
 /// @file
 /// Service of the maintenance BLE: starts the link when a password is stored
 /// and follows the Wi-Fi link with the advertising.
 #pragma once
 
 #include <cstdint>
+#include <expected>
 #include <optional>
+#include <vector>
 
 #include "ble_maint/advertising_policy.hpp"
 #include "ble_maint/ble_transport.hpp"
@@ -50,10 +52,20 @@ enum class BleState {
     Stopped,
 };
 
+/// Whether a new session may start now.
+enum class SessionVerdict {
+    /// The channel is free.
+    Admit,
+    /// Too many failed sessions: the client must wait.
+    Wait,
+};
+
 /// Driven once per period by the BLE task. While the BLE is closed it looks
 /// again for a password every kBleRecheckMs, so that setting the password
-/// over Wi-Fi opens it without a restart.
-// uses-cert: stamp GOLD F318-62D3-C192-6398
+/// over Wi-Fi opens it without a restart; while it runs, the same check
+/// restarts the transport when the record has changed. Failed sessions feed
+/// the brute-force guard.
+// uses-cert: stamp GOLD 2590-77C0-87A3-4C00
 class BleService final : public boot::IPeriodic {
 public:
     /// Works with the given parts.
@@ -69,10 +81,21 @@ public:
     /// Stops the transport; the service does nothing after this.
     void shutdown();
 
+    /// Whether a session that begins now may go on. Changes nothing.
+    [[nodiscard]] SessionVerdict admitSession() const;
+
+    /// A session ended with a wrong password: the guard counts it.
+    void sessionFailed();
+
+    /// A session ended well: the guard forgets the failures.
+    void sessionSucceeded();
+
 private:
     [[nodiscard]] bool isCheckDue(std::uint32_t nowMs) const noexcept;
     void checkRecord(std::uint32_t nowMs);
     void startTransport(const PasswordRecord& record);
+    void followRecord(const std::expected<std::optional<PasswordRecord>,
+                                          StoreError>& loaded);
     void refreshAdvertising();
 
     BleServiceParts parts_;
@@ -80,6 +103,7 @@ private:
     BleState state_ = BleState::NotStarted;
     std::uint32_t lastCheckMs_ = 0;
     std::optional<AdvertisingMode> lastMode_;
+    std::vector<std::uint8_t> startedRecord_;
 };
 
 }  // namespace ble_maint

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8453-9107-0615-5A6D
+// uses-cert: stamp-file GOLD F358-FEF8-2EF2-FC84
 /// @file
 /// Host tests of the maintenance service: whether the BLE runs depends on the
 /// stored password, the advertising follows the Wi-Fi link, and failed
@@ -128,4 +128,70 @@ TEST_F(ServiceFixture, ShutdownStopsTheTransport)
     EXPECT_EQ(transportLog_.stops, 1U);
     EXPECT_EQ(service_.state(), BleState::Stopped);
     EXPECT_EQ(transportLog_.advertised.size(), 1U);
+}
+
+/// Sessions are admitted while the guard says the channel is free.
+// uses-cert: stamp GOLD 1896-A310-0154-E192
+TEST_F(ServiceFixture, SessionsAreAdmittedWhileTheChannelIsFree)
+{
+    EXPECT_EQ(service_.admitSession(), ble_maint::SessionVerdict::Admit);
+}
+
+/// After the tolerated failed sessions the next ones are told to wait, and
+/// admitted again once the wait is over.
+// uses-cert: stamp GOLD 571A-A38A-A1CC-F6FA
+TEST_F(ServiceFixture, FailedSessionsMakeTheNextOnesWait)
+{
+    for (std::size_t index = 0; index < ble_maint::kBleFailuresBeforeWait;
+         ++index) {
+        service_.sessionFailed();
+    }
+
+    EXPECT_EQ(service_.admitSession(), ble_maint::SessionVerdict::Wait);
+    rig_.time.clock.setMs(ble_maint::kBleBaseWaitMs);
+    EXPECT_EQ(service_.admitSession(), ble_maint::SessionVerdict::Admit);
+}
+
+/// A session that succeeds forgets the failures.
+// uses-cert: stamp GOLD 8468-AC95-ED06-DBF6
+TEST_F(ServiceFixture, ASuccessfulSessionClearsTheFailures)
+{
+    for (std::size_t index = 0; index < ble_maint::kBleFailuresBeforeWait;
+         ++index) {
+        service_.sessionFailed();
+    }
+    service_.sessionSucceeded();
+
+    EXPECT_EQ(service_.admitSession(), ble_maint::SessionVerdict::Admit);
+}
+
+/// Setting the password while the BLE is closed opens it at the next check,
+/// without a restart.
+// uses-cert: stamp GOLD CF9B-D97F-0B34-C724
+TEST_F(ServiceFixture, SettingThePasswordOpensTheBle)
+{
+    service_.tick(0);
+    rig_.installPassword(kPassword);
+
+    service_.tick(ble_maint::kBleRecheckMs);
+
+    EXPECT_EQ(service_.state(), BleState::Running);
+}
+
+/// Changing the password while the BLE runs restarts the transport with the
+/// new record; an unchanged record leaves it alone.
+// uses-cert: stamp GOLD 297B-4385-B42E-5352
+TEST_F(ServiceFixture, ChangingThePasswordRestartsTheTransport)
+{
+    rig_.installPassword(kPassword);
+    service_.tick(0);
+    service_.tick(ble_maint::kBleRecheckMs);
+    EXPECT_EQ(transportLog_.starts, 1U);
+
+    rig_.installPassword("fake-second-password");
+    service_.tick(2 * ble_maint::kBleRecheckMs);
+
+    EXPECT_EQ(transportLog_.starts, 2U);
+    EXPECT_EQ(transportLog_.stops, 1U);
+    EXPECT_EQ(service_.state(), BleState::Running);
 }
