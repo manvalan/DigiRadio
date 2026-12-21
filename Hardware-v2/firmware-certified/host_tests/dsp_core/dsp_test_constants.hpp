@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 25C8-EE8E-CDCE-83AE
+// uses-cert: stamp-file GOLD 0643-2B75-8D2C-8193
 /// @file
 /// Expected values of the ADAU1452 host tests, kept here so that the test
 /// sources hold no number.
@@ -308,5 +308,19 @@ constexpr std::uint8_t kUntouched = 0x77;
 /// time is repeated on purpose.
 constexpr std::uint32_t kAnalogOnMs = 1000;
 constexpr std::uint32_t kAnalogSettleWaitMs = 100;
+
+
+/// Ticks of the DSP service: enough to show that nothing repeats.
+constexpr std::uint32_t kManyTicks = 100;
+
+/// Health tokens of the service states, repeated on purpose.
+constexpr std::string_view kAnalogOffText = "analog_off";
+constexpr std::string_view kBootingText = "booting";
+constexpr std::string_view kLoadingText = "loading";
+constexpr std::string_view kRunningText = "running";
+constexpr std::string_view kFailedText = "failed";
+
+/// Status reads that end a successful bring-up: PLL, core and serial port.
+constexpr std::size_t kFinalStatusReads = 3;
 
 }  // namespace dsp::test

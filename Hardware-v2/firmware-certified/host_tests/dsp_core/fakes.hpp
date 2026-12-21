@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AE6A-1189-1C4F-791A
+// uses-cert: stamp-file GOLD 4178-6FB0-5E10-8A1B
 /// @file
 /// In-memory fakes of the ADAU1452 ports. Pins, delay and bus write into one
 /// shared log, so a test can check the order across all of them.
@@ -188,12 +188,16 @@ private:
 };
 
 /// Analog supply that is on until a test switches it off.
-// uses-cert: stamp GOLD 3E0E-3DA6-1E2E-2E73
+// uses-cert: stamp GOLD 54A5-C2C7-0E7D-5568
 class FakeAnalogPower : public IAnalogPower {
 public:
     /// Models a board whose analog supply is off.
     // uses-cert: stamp GOLD C659-56D1-03EF-8108
     void switchOff() noexcept { on_ = false; }
+
+    /// Models the supply coming on.
+    // uses-cert: stamp GOLD 4170-741B-EC23-74E3
+    void switchOn() noexcept { on_ = true; }
 
     /// State of the supply.
     // uses-cert: stamp GOLD 50A5-AF94-DB56-783B

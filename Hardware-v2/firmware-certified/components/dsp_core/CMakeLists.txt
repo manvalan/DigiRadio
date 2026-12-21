@@ -3,6 +3,7 @@ idf_component_register(SRCS
     "src/adau_registers.cpp"
     "src/audio_controls.cpp"
     "src/dsp_run_state.cpp"
+    "src/dsp_service.cpp"
     "src/fixed_point.cpp"
     "src/gpio_dsp_pins.cpp"
     "src/healthy_read.cpp"
