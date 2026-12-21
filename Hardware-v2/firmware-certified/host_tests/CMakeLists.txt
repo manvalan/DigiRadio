@@ -11,7 +11,9 @@ FetchContent_Declare(googletest
   GIT_TAG 52eb8108c5bdec04579160ae17225d66034bd723)
 FetchContent_MakeAvailable(googletest)
 
-add_library(core ../components/core/src/identity.cpp)
+add_library(core
+  ../components/core/src/identity.cpp
+  ../components/core/src/firmware_version.cpp)
 target_include_directories(core PUBLIC ../components/core/include)
 
 add_executable(core_tests core_tests.cpp)
@@ -33,6 +35,10 @@ add_test(NAME bounded_tests COMMAND bounded_tests)
 add_executable(ids_tests core/ids_tests.cpp)
 target_link_libraries(ids_tests PRIVATE core GTest::gtest_main)
 add_test(NAME ids_tests COMMAND ids_tests)
+
+add_executable(firmware_version_tests core/firmware_version_tests.cpp)
+target_link_libraries(firmware_version_tests PRIVATE core GTest::gtest_main)
+add_test(NAME firmware_version_tests COMMAND firmware_version_tests)
 
 add_library(boot_core
   ../components/boot_core/src/safe_image_scanner.cpp
