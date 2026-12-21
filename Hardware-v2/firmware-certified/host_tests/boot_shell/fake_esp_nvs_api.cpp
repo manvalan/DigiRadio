@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5CE2-EAA3-8A36-EEDA
+// uses-cert: stamp-file GOLD 0073-8ED7-F345-6F77
 /// @file
 /// Implementation of the fake NVS seam of the boot-shell tests.
 #include "fake_esp_nvs_api.hpp"
@@ -45,7 +45,7 @@ void FakeEspNvsApi::close(boot_shell::NvsSessionId session)
     ++state.closes;
 }
 
-// uses-cert: stamp GOLD C725-3632-14EF-E96E
+// uses-cert: stamp GOLD B25D-CD82-4CB8-CD5E
 boot_shell::EspResult<std::uint8_t> FakeEspNvsApi::getU8(
     boot_shell::NvsSessionId session, const char* key)
 {
@@ -54,12 +54,12 @@ boot_shell::EspResult<std::uint8_t> FakeEspNvsApi::getU8(
     }
     const auto found = state.stored.find(keyOf(session, key));
     if (found == state.stored.end()) {
-        return std::unexpected(boot_shell::kEspErrNotFound);
+        return std::unexpected(boot_shell::kEspErrNvsNotFound);
     }
     return found->second;
 }
 
-// uses-cert: stamp GOLD 3D1B-3E8E-1535-98DD
+// uses-cert: stamp GOLD DF7F-F5AF-5164-2AAA
 boot_shell::EspResult<std::size_t> FakeEspNvsApi::getString(
     boot_shell::NvsSessionId session, const char* key,
     std::span<char> buffer)
@@ -69,7 +69,7 @@ boot_shell::EspResult<std::size_t> FakeEspNvsApi::getString(
     }
     const auto found = state.texts.find(keyOf(session, key));
     if (found == state.texts.end()) {
-        return std::unexpected(boot_shell::kEspErrNotFound);
+        return std::unexpected(boot_shell::kEspErrNvsNotFound);
     }
     const std::size_t needed = found->second.size() + 1;
     if (needed > buffer.size()) {

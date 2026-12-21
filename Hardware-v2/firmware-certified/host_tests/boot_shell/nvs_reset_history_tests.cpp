@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9DD0-1D50-A424-A0F5
+// uses-cert: stamp-file GOLD ADB3-33F4-26FC-6F49
 /// @file
 /// Tests of the reset history: the reset kind from the chip code, and the
 /// abnormal-reset counter in the boot guard's NVS namespace only.
@@ -8,6 +8,8 @@
 
 #include <gtest/gtest.h>
 
+#include "boot/boot_constants.hpp"
+#include "boot/boot_loop_guard.hpp"
 #include "boot/partition_constants.hpp"
 #include "boot/reset_history.hpp"
 #include "boot_shell/esp_constants.hpp"
@@ -80,10 +82,10 @@ TEST_F(HistoryTest, StoredCountIsReadBack)
 }
 
 /// A namespace that does not exist yet means no counter has been stored.
-// uses-cert: stamp GOLD 9D06-1232-7B5E-0A75
+// uses-cert: stamp GOLD 5007-9D4E-6B57-5954
 TEST_F(HistoryTest, MissingNamespaceReadsAsZero)
 {
-    nvs_.state.faults.open = boot_shell::kEspErrNotFound;
+    nvs_.state.faults.open = boot_shell::kEspErrNvsNotFound;
     EXPECT_EQ(storedCount().value(), boot_shell::kNoStoredCount);
 }
 
@@ -111,10 +113,23 @@ TEST_F(HistoryTest, FailedReadIsReadFailed)
 
 /// A key that was never written reads as zero: the storage works, the value
 /// is simply absent.
-// uses-cert: stamp GOLD C256-30D3-EA5A-53D8
+// uses-cert: stamp GOLD B718-7475-7D13-E7A6
 TEST_F(HistoryTest, MissingKeyReadsAsZero)
 {
-    nvs_.state.faults.get = boot_shell::kEspErrNotFound;
+    nvs_.state.faults.get = boot_shell::kEspErrNvsNotFound;
+    EXPECT_EQ(storedCount().value(), boot_shell::kNoStoredCount);
+}
+
+/// First boot of a new board: nothing has ever been written to NVS, so the
+/// lookup answers with the NVS not-found code. That is an ordinary boot, not
+/// a read failure, so the guard must continue and the counter must read zero.
+// uses-cert: stamp GOLD 9087-F5A8-7CDA-0727
+TEST_F(HistoryTest, FirstBootWithEmptyNvsContinues)
+{
+    reset_.setCauseCode(1);
+    boot::BootLoopGuard guard(history_, boot::kMaxAbnormalResets);
+    guard.recordBoot();
+    EXPECT_EQ(guard.action(), boot::GuardAction::ContinueBoot);
     EXPECT_EQ(storedCount().value(), boot_shell::kNoStoredCount);
 }
 

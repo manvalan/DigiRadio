@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5148-16F1-503E-7E0B
+// uses-cert: stamp-file GOLD 64D8-73D5-C0C0-3FCF
 /// @file
 /// Reset cause and abnormal-reset counter, from the chip reset code and the
 /// boot guard's NVS namespace.
@@ -19,11 +19,11 @@ namespace {
 
 /// A namespace or key that was never written means nothing is stored yet.
 /// Any other code means the storage could not be read.
-// uses-cert: stamp GOLD 8824-A97A-8015-866E
+// uses-cert: stamp GOLD E153-B907-C244-A865
 std::expected<std::uint8_t, boot::HistoryError> countOrFailure(
     EspCode code) noexcept
 {
-    if (code == kEspErrNotFound) {
+    if (code == kEspErrNvsNotFound) {
         return kNoStoredCount;
     }
     return std::unexpected(boot::HistoryError::ReadFailed);

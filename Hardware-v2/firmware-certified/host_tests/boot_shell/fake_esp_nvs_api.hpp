@@ -62,7 +62,7 @@ struct NvsState {
 };
 
 /// NVS seam backed by maps. It has no erase: nothing can remove a value.
-// uses-cert: stamp GOLD 9193-26BA-3E8B-FE50
+// uses-cert: stamp GOLD B0FE-C9E1-EB76-8597
 class FakeEspNvsApi final : public boot_shell::IEspNvsApi {
 public:
     /// Everything the tests set and read on this fake.

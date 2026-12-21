@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5ACA-5F33-E371-A38E
+// uses-cert: stamp-file GOLD F3AF-AF07-D8E5-CDFF
 /// @file
 /// Reads the safe Wi-Fi keys and turns them into checked credentials.
 
@@ -48,10 +48,10 @@ std::string_view textIn(const char* buffer, std::size_t bytesWritten) noexcept
 }
 
 /// Reason why the network name could not be read.
-// uses-cert: stamp GOLD 9821-F805-CD0D-BB7C
+// uses-cert: stamp GOLD C0A0-E1D4-A389-EF6D
 boot::CredError ssidFailure(EspCode code) noexcept
 {
-    if (code == kEspErrNotFound) {
+    if (code == kEspErrNvsNotFound) {
         return boot::CredError::SsidMissing;
     }
     if (code == kEspErrNvsInvalidLength) {
@@ -61,10 +61,10 @@ boot::CredError ssidFailure(EspCode code) noexcept
 }
 
 /// Reason why the passphrase could not be read.
-// uses-cert: stamp GOLD 0D63-C193-FFCC-731A
+// uses-cert: stamp GOLD 7334-B3DB-EE1B-A8C4
 boot::CredError passphraseFailure(EspCode code) noexcept
 {
-    if (code == kEspErrNotFound) {
+    if (code == kEspErrNvsNotFound) {
         return boot::CredError::PassphraseMissing;
     }
     if (code == kEspErrNvsInvalidLength) {

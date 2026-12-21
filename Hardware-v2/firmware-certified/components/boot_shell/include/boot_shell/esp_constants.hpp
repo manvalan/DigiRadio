@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3948-17E2-A415-B8DC
+// uses-cert: stamp-file GOLD 0A3C-516A-8792-FFB7
 /// @file
 /// Values of the ESP-IDF interface the boot shell depends on: result codes,
 /// partition subtypes and the reset-cause table size.
@@ -14,6 +14,11 @@ constexpr std::int32_t kEspOk = 0;
 
 /// Result code of a lookup that finds nothing (ESP_ERR_NOT_FOUND).
 constexpr std::int32_t kEspErrNotFound = 0x105;
+
+/// Result code of an NVS lookup that finds nothing: a namespace or a key that
+/// was never written (ESP_ERR_NVS_NOT_FOUND, ESP_ERR_NVS_BASE + 2). NVS has
+/// its own code, so it is never compared with kEspErrNotFound.
+constexpr std::int32_t kEspErrNvsNotFound = 0x1102;
 
 /// Result code of an NVS read whose buffer is too small for the stored value
 /// (ESP_ERR_NVS_INVALID_LENGTH). It is how an over-long stored text shows.
