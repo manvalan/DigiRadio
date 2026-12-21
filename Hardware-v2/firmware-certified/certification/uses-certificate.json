@@ -1,0 +1,268 @@
+{
+  "format": 3,
+  "certifier": {
+    "name": "uses-certifier",
+    "version": "0.7.0"
+  },
+  "root": "..",
+  "signed": false,
+  "rules": {
+    "rulesets": [
+      "api-design",
+      "clean-code",
+      "ctfiyh"
+    ],
+    "digest": "14c7070ec1f47c29d670246877e571055b80db2fb2b5034be745f6b558a8e979"
+  },
+  "levels": [
+    "gold",
+    "silver",
+    "bronze"
+  ],
+  "level": "gold",
+  "summary": {
+    "module": {
+      "gold": 5
+    },
+    "function": {
+      "gold": 3
+    }
+  },
+  "failures": {},
+  "files": [
+    {
+      "kind": "module",
+      "name": "components/core/include/core/constants.hpp",
+      "path": "components/core/include/core/constants.hpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        10
+      ],
+      "sha256": "9b9a573ee5cbed8984484253d5374ddd40efeacdd84f3ff1d0674305aa6af8c0",
+      "metrics": {
+        "length_lines": 10,
+        "max_line_width": 55,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "701D-6B6F-39F8-78E3",
+      "children": []
+    },
+    {
+      "kind": "module",
+      "name": "components/core/include/core/identity.hpp",
+      "path": "components/core/include/core/identity.hpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        10
+      ],
+      "sha256": "40e5dff375adba3daf9bb44efdb9318fc0111ecdae6ec608513a356363f73e6c",
+      "metrics": {
+        "length_lines": 10,
+        "max_line_width": 62,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "75CB-DA36-2B9D-C79D",
+      "children": []
+    },
+    {
+      "kind": "module",
+      "name": "components/core/src/identity.cpp",
+      "path": "components/core/src/identity.cpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        12
+      ],
+      "sha256": "5705f746ca49a9d71892b96e0435e64d07229985a37d71698730168e6e03cc5c",
+      "metrics": {
+        "length_lines": 12,
+        "max_line_width": 29,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "834B-44F6-4E64-62C8",
+      "children": [
+        {
+          "kind": "function",
+          "name": "core::skeleton_name",
+          "path": "components/core/src/identity.cpp",
+          "language": "cpp",
+          "lines": [
+            7,
+            10
+          ],
+          "sha256": "6e7af2268eeca173b71adf5368170476a2a5e71a0986c304344bd61289e6616f",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 0,
+            "length_lines": 4,
+            "max_line_width": 27,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "8EA4-95A8-0437-6F02",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "host_tests/core_tests.cpp",
+      "path": "host_tests/core_tests.cpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        14
+      ],
+      "sha256": "5ea00c443231fce5521ea3465cd3157cc0852148f57f0c219eb9c9e257f79889",
+      "metrics": {
+        "length_lines": 14,
+        "max_line_width": 71,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "ECF7-AE4C-A4CB-CD4E",
+      "children": [
+        {
+          "kind": "function",
+          "name": "TEST",
+          "path": "host_tests/core_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            11,
+            14
+          ],
+          "sha256": "07dcbc5a06a22eccfeefb1e2a8e297afd4ea037bc822d7f77a0b44c10af5dd9f",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 4,
+            "max_line_width": 71,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "EBE5-C939-5B81-83AC",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "main/app_main.cpp",
+      "path": "main/app_main.cpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        13
+      ],
+      "sha256": "8fdddd636e62e7615f35c8fb35086dae678c524b8c81874d25bf720dc9f0ddb1",
+      "metrics": {
+        "length_lines": 13,
+        "max_line_width": 73,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "72BD-4A13-703C-002F",
+      "children": [
+        {
+          "kind": "function",
+          "name": "app_main",
+          "path": "main/app_main.cpp",
+          "language": "cpp",
+          "lines": [
+            10,
+            13
+          ],
+          "sha256": "3aca8c8c2e86eb8a399df7fa8efbd4652ddc9792c407babfc738906c0c698e42",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 0,
+            "length_lines": 4,
+            "max_line_width": 30,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "CA5D-6199-D054-8251",
+          "children": []
+        }
+      ]
+    }
+  ],
+  "certificate_id": "08B3-8DB9-D1B4-FE14"
+}
