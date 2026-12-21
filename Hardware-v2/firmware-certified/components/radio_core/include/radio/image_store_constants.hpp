@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8640-9983-6480-6ED1
+// uses-cert: stamp-file GOLD 47B1-1C03-5E3B-7CE4
 /// @file
 /// Place and format of the Si4684 image store: the legacy BlobStore layout
 /// in flash that the partition table leaves unused. Format numbers are
@@ -57,5 +57,11 @@ constexpr std::size_t kStoreHeaderCrcAt =
 constexpr std::size_t kWordBytes = 4;
 
 static_assert(kStoreHeaderCrcAt + kWordBytes <= kStoreHeaderSize);
+
+/// CRC-32 (zlib, IEEE 802.3) in reflected form: polynomial, initial value
+/// of the register and value folded into the result.
+constexpr std::uint32_t kImageCrcPolynomial = 0xEDB88320;
+constexpr std::uint32_t kImageCrcInitial = 0xFFFFFFFF;
+constexpr std::uint32_t kImageCrcXorOut = 0xFFFFFFFF;
 
 }  // namespace radio

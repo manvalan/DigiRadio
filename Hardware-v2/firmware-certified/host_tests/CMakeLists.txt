@@ -523,7 +523,8 @@ add_test(NAME bt_at_line_tests COMMAND bt_at_line_tests)
 
 add_library(radio_core
   ../components/radio_core/src/si_command.cpp
-  ../components/radio_core/src/si_reply.cpp)
+  ../components/radio_core/src/si_reply.cpp
+  ../components/radio_core/src/image_crc32.cpp)
 target_include_directories(radio_core PUBLIC ../components/radio_core/include)
 
 add_executable(si_command_tests radio_core/si_command_tests.cpp)
@@ -548,3 +549,8 @@ target_link_libraries(image_store_layout_tests PRIVATE radio_core
 target_compile_definitions(image_store_layout_tests PRIVATE
   PARTITIONS_CSV="${CMAKE_CURRENT_SOURCE_DIR}/../partitions.csv")
 add_test(NAME image_store_layout_tests COMMAND image_store_layout_tests)
+
+add_executable(image_crc32_tests radio_core/image_crc32_tests.cpp)
+target_include_directories(image_crc32_tests PRIVATE radio_core)
+target_link_libraries(image_crc32_tests PRIVATE radio_core GTest::gtest_main)
+add_test(NAME image_crc32_tests COMMAND image_crc32_tests)
