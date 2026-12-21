@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8147-9F3D-BD5F-13DE
+// uses-cert: stamp-file GOLD 612B-05F0-27D4-8C66
 /// @file
 /// The composition step of the ADAU1452: brings the chip up once when the
 /// analog supply is on. It never switches that supply, never writes an
@@ -16,6 +16,7 @@
 #include "dsp/analog_power.hpp"
 #include "dsp/board_options.hpp"
 #include "dsp/dsp_error.hpp"
+#include "dsp/dsp_pins.hpp"
 #include "dsp/dsp_run_state.hpp"
 #include "dsp/program_image.hpp"
 #include "dsp/program_loader.hpp"
@@ -36,7 +37,7 @@ enum class DspState : std::uint8_t {
 [[nodiscard]] std::string_view stateToken(DspState state) noexcept;
 
 /// What the service uses. All of them must outlive the service.
-// uses-cert: stamp GOLD 57C0-9FCA-20CA-8BAB
+// uses-cert: stamp GOLD 5FBE-A669-CDEA-14EF
 struct DspServicePorts {
     /// Analog supply state, only asked.
     const IAnalogPower& power;
@@ -50,12 +51,14 @@ struct DspServicePorts {
     const IBoardOptions& options;
     /// Registers, for the checks after the download.
     const AdauRegisters& registers;
+    /// Start pins, only released while the analog supply is off.
+    IDspPins& pins;
 };
 
 /// One attempt for each time the analog supply comes on. step() and
 /// running() use the SPI bus, so they belong to the task that owns it;
 /// state(), lastError() and heartbeat() may be asked from any task.
-// uses-cert: stamp GOLD 59D5-AB0D-CB3A-7777
+// uses-cert: stamp GOLD 71A2-014F-E684-0825
 class DspService final : public IDspRunState {
 public:
     /// Starts in AnalogOff and touches nothing.
@@ -65,7 +68,9 @@ public:
 
     /// One cooperative tick. The first tick that sees the supply on runs the
     /// whole bring-up, blocking until it ends in Running or Failed. A tick
-    /// that sees the supply off goes back to AnalogOff without any action.
+    /// that sees the supply off goes back to AnalogOff and releases the start
+    /// pins: once for each loss of the supply, the first tick included. A
+    /// release that fails is tried again at the next tick.
     void step();
 
     /// Where the service stands.
@@ -90,6 +95,7 @@ public:
     [[nodiscard]] bool running() const override;
 
 private:
+    void goOff();
     void bringUp();
     std::expected<void, DspError> download(Esp32I2s option);
     void conclude(const std::expected<void, DspError>& outcome);
@@ -99,6 +105,7 @@ private:
     std::atomic<DspState> state_{DspState::AnalogOff};
     std::atomic<std::optional<DspError>> lastError_{};
     std::atomic<std::uint32_t> heartbeat_{0};
+    bool pinsReleased_ = false;
 };
 
 }  // namespace dsp

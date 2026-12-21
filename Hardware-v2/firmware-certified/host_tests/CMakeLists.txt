@@ -590,7 +590,8 @@ add_library(dsp_core
   ../components/dsp_core/src/safeload_writer.cpp
   ../components/dsp_core/src/spi_adau_bus.cpp
   ../components/dsp_core/src/spi_frame.cpp
-  ../components/dsp_core/src/volume_ramp.cpp)
+  ../components/dsp_core/src/volume_ramp.cpp
+  ../components/dsp_core/src/volume_readback.cpp)
 target_include_directories(dsp_core PUBLIC ../components/dsp_core/include)
 target_link_libraries(dsp_core PUBLIC platform_core)
 

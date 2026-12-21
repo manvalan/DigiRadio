@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B71C-15AC-9133-B664
+// uses-cert: stamp-file GOLD 71AC-44A4-C415-D74B
 /// @file
 /// Volume that moves in small steps on the ADAU1452.
 
@@ -26,14 +26,16 @@ std::expected<std::int32_t, DspError> volumeWord(double db)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 8639-5DF6-90B1-CD7F
-std::expected<void, DspError> VolumeRamp::rampTo(double targetDb)
+// uses-cert: stamp GOLD 1507-B221-5EBA-FCF9
+std::expected<void, DspError> VolumeRamp::rampTo(
+    const ChannelLevels& from, double targetDb)
 {
     if (std::isnan(targetDb) || targetDb > kMaxVolumeDb) {
         return std::unexpected(DspError::BadArgument);
     }
     const double target = std::max(targetDb, kSilenceVolumeDb);
-    auto done = realign();
+    currentDb_ = std::min(from.leftDb, from.rightDb);
+    auto done = balance(from);
     while (done && currentDb_ != target) {
         done = writeStep(std::clamp(
             target, currentDb_ - kVolumeStepDb, currentDb_ + kVolumeStepDb));
@@ -44,34 +46,29 @@ std::expected<void, DspError> VolumeRamp::rampTo(double targetDb)
     return done;
 }
 
-// A step cut short by a bus error may have reached one channel only. Both are
-// brought to the lower of the two levels, so that none gets louder.
-// uses-cert: stamp GOLD E9A7-FED5-4314-0D2E
-std::expected<void, DspError> VolumeRamp::realign()
+// Uneven channels (a step cut short by a bus error) are both brought to the
+// lower of the two levels, so that none gets louder.
+// uses-cert: stamp GOLD 681E-1CD0-688F-1159
+std::expected<void, DspError> VolumeRamp::balance(const ChannelLevels& from)
 {
-    if (attemptedDb_ == currentDb_) {
+    if (from.leftDb == from.rightDb) {
         return {};
     }
-    return writeStep(std::min(currentDb_, attemptedDb_))
+    return writeStep(currentDb_)
         .transform([this] { delay_.waitMs(kVolumeStepWaitMs); });
 }
 
-// uses-cert: stamp GOLD 1B31-03E5-B980-3FAB
+// uses-cert: stamp GOLD DCBE-0F7B-8D2E-9DA8
 std::expected<void, DspError> VolumeRamp::writeStep(double db)
 {
-    if (attemptedDb_ == currentDb_) {
-        attemptedDb_ = db;
-    }
     const auto loadAll = [this](std::int32_t word) {
         return writer_.writeStereo(kMasterVolCells, word).and_then(
             [this, word] {
                 return writer_.writeWord(kCellLoudnessLevel, word);
             });
     };
-    return volumeWord(db).and_then(loadAll).transform([this, db] {
-        currentDb_ = db;
-        attemptedDb_ = db;
-    });
+    return volumeWord(db).and_then(loadAll).transform(
+        [this, db] { currentDb_ = db; });
 }
 
 }  // namespace dsp
