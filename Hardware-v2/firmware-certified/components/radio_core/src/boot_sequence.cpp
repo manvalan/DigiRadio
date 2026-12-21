@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C48B-4365-7F70-8F28
+// uses-cert: stamp-file GOLD 3567-A28F-FFA1-090C
 /// @file
 /// The steps of one boot.
 
@@ -12,20 +12,6 @@
 namespace radio {
 
 namespace {
-
-/// Error of an IMAGE value that is not the application of the band.
-// uses-cert: stamp GOLD DBDA-D52C-8905-DAF9
-RadioStatus imageStatus(std::uint8_t image, Band band) noexcept
-{
-    const std::uint8_t wanted =
-        band == Band::Fm ? kImageFmApplication : kImageDabApplication;
-    if (image == wanted) {
-        return {};
-    }
-    return std::unexpected(image == kImageBootloader
-                               ? RadioError::NotBooted
-                               : RadioError::WrongBand);
-}
 
 /// Fields of the payload of GET_PART_INFO.
 // uses-cert: stamp GOLD D8E4-4F6F-5D19-86CE
@@ -45,14 +31,14 @@ RadioResult<PartInfo> partInfoOf(
 
 }  // namespace
 
-// uses-cert: stamp GOLD 0679-A252-921F-5EC3
+// uses-cert: stamp GOLD 23CC-C368-36A4-A523
 BootSequence::BootSequence(const BootPorts& ports,
                            const BootDeadline& deadline) noexcept
     : ports_(ports), deadline_(deadline)
 {
 }
 
-// uses-cert: stamp GOLD 0DAC-E99F-8699-CDC5
+// uses-cert: stamp GOLD 42D7-B7A0-2E07-3A54
 RadioStatus BootSequence::reset()
 {
     return driveRstb(kRstbAsserted).and_then([this] {
@@ -64,7 +50,7 @@ RadioStatus BootSequence::reset()
     });
 }
 
-// uses-cert: stamp GOLD 2493-78A7-193B-D55E
+// uses-cert: stamp GOLD 8E37-FE94-6E47-D99F
 RadioStatus BootSequence::powerUp(const PowerUpParams& params)
 {
     return command(radio::powerUp(params)).and_then([this] {
@@ -73,7 +59,7 @@ RadioStatus BootSequence::powerUp(const PowerUpParams& params)
     });
 }
 
-// uses-cert: stamp GOLD 9EF0-FB48-D648-55A4
+// uses-cert: stamp GOLD FE00-B61C-DCED-D6F0
 RadioResult<std::optional<PartInfo>> BootSequence::identify()
 {
     const RadioResult<PartInfo> info = askPartInfo();
@@ -83,7 +69,7 @@ RadioResult<std::optional<PartInfo>> BootSequence::identify()
     return info ? std::optional<PartInfo>(*info) : std::nullopt;
 }
 
-// uses-cert: stamp GOLD 7C5A-F249-3700-C197
+// uses-cert: stamp GOLD C281-32C2-D5C5-5053
 RadioStatus BootSequence::load(const IImageSource& image,
                                std::span<std::uint8_t> scratch)
 {
@@ -93,31 +79,32 @@ RadioStatus BootSequence::load(const IImageSource& image,
     });
 }
 
-// uses-cert: stamp GOLD A41E-4AAA-17C3-F0C9
+// uses-cert: stamp GOLD 6EB5-C7C5-A4AD-7A92
 void BootSequence::settlePatch()
 {
     ports_.delay.waitMs(kPatchSettleMs);
 }
 
-// uses-cert: stamp GOLD 0024-13AD-7B63-A2EF
-RadioStatus BootSequence::start(Band band)
+// uses-cert: stamp GOLD 804C-CB5D-B2E1-95FE
+RadioResult<RunningApplication> BootSequence::start(Band band)
 {
     return command(boot()).and_then(
         [this, band] { return checkRunning(band); });
 }
 
-// uses-cert: stamp GOLD E742-07CA-E0DD-D908
+// uses-cert: stamp GOLD 15CE-C82D-6435-EC51
 RadioStatus BootSequence::command(const SiCommand& command)
 {
     return ports_.transport.send(command).and_then(
         [this] { return deadline_.inTime(); });
 }
 
-// uses-cert: stamp GOLD F90D-6925-C4F6-9DDD
-RadioStatus BootSequence::checkRunning(Band band)
+// uses-cert: stamp GOLD C814-AD53-5657-18AB
+RadioResult<RunningApplication> BootSequence::checkRunning(Band band)
 {
     std::array<std::uint8_t, kSysStateReplyBytes> buffer{};
-    return command(getSysState()).and_then([&]() -> RadioStatus {
+    return command(getSysState()).and_then(
+        [&]() -> RadioResult<RunningApplication> {
         const auto reply = ports_.transport.readReply(buffer);
         if (!reply) {
             return std::unexpected(reply.error());
@@ -125,11 +112,12 @@ RadioStatus BootSequence::checkRunning(Band band)
         if (reply->payload().empty()) {
             return std::unexpected(RadioError::BadReply);
         }
-        return imageStatus(reply->payload().front(), band);
+        return RunningApplication::from(
+                static_cast<SysImage>(reply->payload().front()), band);
     });
 }
 
-// uses-cert: stamp GOLD BDD2-2C89-D57A-3143
+// uses-cert: stamp GOLD 8BF1-05E8-7700-F5DD
 RadioResult<PartInfo> BootSequence::askPartInfo()
 {
     std::array<std::uint8_t, kPartInfoReplyBytes> buffer{};
@@ -141,7 +129,7 @@ RadioResult<PartInfo> BootSequence::askPartInfo()
         [](const SiReply& reply) { return partInfoOf(reply.payload()); });
 }
 
-// uses-cert: stamp GOLD 3EA5-E376-79F8-6E0C
+// uses-cert: stamp GOLD 3396-6CBB-3F1F-E2F0
 RadioStatus BootSequence::driveRstb(std::uint8_t level)
 {
     if (!ports_.rstb.setOutput(level)) {

@@ -21,9 +21,10 @@ idf_component_register(
          "src/command_runner.cpp"
          "src/band_switch.cpp"
          "src/radio_tuners.cpp"
-
-         "src/radio_error_name.cpp" "src/store_inspector.cpp"
+         "src/store_inspector.cpp"
          "src/radio_brief.cpp" "src/beating_delay.cpp"
          "src/service_list_box.cpp"
+         "src/running_application.cpp"
+         "src/post_boot_plan.cpp" "src/post_boot_configurator.cpp"
     INCLUDE_DIRS "include"
     REQUIRES platform_core)

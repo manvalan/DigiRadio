@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FD1E-110B-E871-DB2F
+// uses-cert: stamp-file GOLD D51E-391F-EDED-60D7
 /// @file
 /// Waits and reply layout of the boot of the Si4684 (AN649 and the legacy
 /// driver). Nothing else in the boot code holds a number.
@@ -31,11 +31,6 @@ constexpr std::uint32_t kPatchSettleMs = 4;
 /// patch: the sizes of the legacy driver, the only ones tried on the board.
 constexpr std::size_t kHostLoadChunkBytes = kMaxHostLoadPayload;
 constexpr std::size_t kPatchChunkBytes = 124;
-
-/// IMAGE field of GET_SYS_STATE: which firmware runs.
-constexpr std::uint8_t kImageBootloader = 0;
-constexpr std::uint8_t kImageFmApplication = 1;
-constexpr std::uint8_t kImageDabApplication = 2;
 
 /// Bytes read for GET_SYS_STATE: lead-in, status, RESP4 and RESP5.
 constexpr std::size_t kSysStateReplyBytes = 7;

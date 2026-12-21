@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0AF2-E038-FD69-F843
+// uses-cert: stamp-file GOLD 32DC-D160-B68B-8971
 /// @file
 /// Host tests of the beating pause: the longest silence of a cold tune.
 
@@ -9,6 +9,7 @@
 #include "beating_delay_test_constants.hpp"
 #include "boot/boot_constants.hpp"
 #include "radio/beating_delay.hpp"
+#include "radio/post_boot_configurator.hpp"
 #include "service_rig.hpp"
 
 namespace {
@@ -43,10 +44,24 @@ private:
     std::uint64_t longest_ = 0;
 };
 
+/// RSTB and what runs after BOOT.
+// uses-cert: stamp GOLD BEC0-C83E-6C3D-214C
+struct BootLines {
+    // uses-cert: stamp GOLD 6D33-962E-7BCC-2D25
+    BootLines(radio_test::Bench& bench,
+              radio::SiTransport& transport) noexcept
+        : pin(bench.journal), setup(transport)
+    {
+    }
+
+    radio_test::JournalPin pin;
+    radio::PostBootConfigurator setup;
+};
+
 /// The lines and the transport, with every wait beating.
-// uses-cert: stamp GOLD 491D-3F00-D587-E5C4
+// uses-cert: stamp GOLD FA9C-2B59-499D-DF26
 struct BeatingWires {
-    // uses-cert: stamp GOLD 44C3-07C2-2C1A-0613
+    // uses-cert: stamp GOLD DC71-A972-51BB-9170
     BeatingWires(radio_test::Bench& bench,
                  radio_test::ServiceChip& chip) noexcept
         : alive(bench.time),
@@ -55,7 +70,7 @@ struct BeatingWires {
           waiter(chip, bench.time, delay, nullptr),
           transport(chip, waiter),
           stc(transport, bench.time, delay),
-          pin(bench.journal)
+          lines(bench, transport)
     {
     }
 
@@ -65,11 +80,11 @@ struct BeatingWires {
     radio::CtsWaiter waiter;
     radio::SiTransport transport;
     radio::StcWaiter stc;
-    radio_test::JournalPin pin;
+    BootLines lines;
 };
 
 /// A service whose waits beat, on a chip the test can hold back.
-// uses-cert: stamp GOLD F0FB-727A-C49A-DE96
+// uses-cert: stamp GOLD 1A9B-31B5-DDE4-0762
 struct ColdTune {
     radio_test::Bench bench;
     radio_test::ServiceChip chip{bench.chip};
@@ -77,7 +92,8 @@ struct ColdTune {
     BeatingWires wires{bench, chip};
     radio_test::Images images;
     radio::BootLoader loader{
-        {wires.transport, wires.pin, wires.delay, bench.time},
+        {wires.transport, wires.lines.pin, wires.delay, bench.time,
+         wires.lines.setup},
         {images.patch, images.fm, images.dab},
         {radio_test::kBootIbias, radio_test::kBootXtalHz,
          radio_test::kBootCtun}};

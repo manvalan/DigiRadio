@@ -1,6 +1,7 @@
-// uses-cert: stamp-file GOLD D8DD-8383-F757-85CC
+// uses-cert: stamp-file GOLD 5891-0171-3F29-D1EB
 /// @file
-/// Boot of the Si4684: reset, patch and application image.
+/// Boot of the Si4684: reset, patch, application image and its
+/// configuration.
 #pragma once
 
 #include <array>
@@ -16,11 +17,13 @@
 
 namespace radio {
 
+class BootDeadline;
 class BootSequence;
+class RunningApplication;
 
 /// Brings the chip to the running application of one band. Any failure
 /// after the chip was touched leaves it held in reset.
-// uses-cert: stamp GOLD 99DC-F38D-63B3-B0E6
+// uses-cert: stamp GOLD 166C-E449-248E-15D6
 class BootLoader : public IBootStatus {
 public:
     /// The collaborators must outlive the loader.
@@ -28,12 +31,12 @@ public:
                const BootImages& images,
                const PowerUpParams& params) noexcept;
 
-    /// Ok once the application of the band runs. Nothing happens when it
-    /// already runs. Both images are checked first: ImageMissing or
-    /// ImageCorrupt leave the bus and RSTB alone, and a chip that runs
-    /// stays booted. Any later failure drives RSTB low and leaves the
-    /// state Failed: ChipMute, CommandRejected, Timeout, Gpio, Bus,
-    /// BadReply, NotBooted (bootloader still running) or WrongBand.
+    /// Ok once the application of the band runs and is configured.
+    /// Nothing happens when it already is. Both images are checked first:
+    /// ImageMissing or ImageCorrupt leave the bus and RSTB alone, and a
+    /// chip that runs stays booted. Any later failure drives RSTB low and
+    /// leaves the state Failed: ChipMute, CommandRejected, Timeout, Gpio,
+    /// Bus, BadReply, NotBooted (bootloader still running) or WrongBand.
     [[nodiscard]] RadioStatus boot(Band band);
 
     /// Holds the chip in reset and forgets the boot: state Off. Uses no
@@ -64,6 +67,10 @@ private:
 
     /// Loads the patch, waits, loads the application.
     [[nodiscard]] RadioStatus loadFirmware(BootSequence& steps, Band band);
+
+    /// Configures the running application and keeps what it refused.
+    [[nodiscard]] RadioStatus configure(const RunningApplication& running,
+                                        const BootDeadline& deadline);
 
     BootPorts ports_;
     BootImages images_;

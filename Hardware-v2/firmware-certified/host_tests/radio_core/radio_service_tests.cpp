@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 66A8-3DFE-CFA0-0B05
+// uses-cert: stamp-file GOLD 440E-C2C4-845D-D0EF
 /// @file
 /// Host tests of the radio service: boot, analog side and store.
 
@@ -8,6 +8,7 @@
 #include <initializer_list>
 #include <vector>
 
+#include "radio/post_boot_plan.hpp"
 #include "service_rig.hpp"
 
 namespace {
@@ -55,6 +56,16 @@ std::vector<std::uint32_t> then(std::vector<std::uint32_t> sent,
                                 std::initializer_list<std::uint32_t> more)
 {
     sent.insert(sent.end(), more);
+    return sent;
+}
+
+/// The boot of one band: the load, then one SET_PROPERTY per planned one.
+// uses-cert: stamp GOLD CF09-99EF-1741-79D4
+std::vector<std::uint32_t> bootOf(radio::Band band)
+{
+    std::vector<std::uint32_t> sent = kBootOpcodes;
+    sent.insert(sent.end(), radio::PostBootPlan::forBand(band).size(),
+                radio_test::kSeenSetProperty);
     return sent;
 }
 
@@ -211,15 +222,16 @@ TEST(RadioService, ADamagedPatchBlocksBothBands)
 }
 
 /// From cold, tuning FM boots FM first and then tunes.
-// uses-cert: stamp GOLD 3485-BD15-FA96-C288
+// uses-cert: stamp GOLD FDA8-8F57-EBDA-2A8F
 TEST(RadioService, TuneFmFromColdBootsThenTunes)
 {
     ServiceRig rig;
     const auto status = rig.service.handle(tuneFm());
     ASSERT_TRUE(status.outcome.has_value());
-    EXPECT_EQ(rig.opcodes(), then(kBootOpcodes, {radio_test::kSeenFmRsq,
-                                                 radio_test::kSeenFmTune,
-                                                 radio_test::kSeenFmRsq}));
+    EXPECT_EQ(rig.opcodes(),
+              then(bootOf(radio::Band::Fm),
+                   {radio_test::kSeenFmRsq, radio_test::kSeenFmTune,
+                    radio_test::kSeenFmRsq}));
     EXPECT_EQ(status.health.chip.band, radio::RadioBand::Fm);
     ASSERT_TRUE(status.health.fm.has_value());
     EXPECT_EQ(status.health.fm->frequencyKhz, radio_test::kMidKhz);
@@ -227,7 +239,7 @@ TEST(RadioService, TuneFmFromColdBootsThenTunes)
 }
 
 /// Changing band reboots, and the frequency list goes once per boot.
-// uses-cert: stamp GOLD 5585-D836-2571-1CCF
+// uses-cert: stamp GOLD EA2A-2DF5-1B08-11F8
 TEST(RadioService, SwitchingToDabRebootsAndSendsThePlanOnce)
 {
     ServiceRig rig;
@@ -238,8 +250,9 @@ TEST(RadioService, SwitchingToDabRebootsAndSendsThePlanOnce)
     const std::initializer_list<std::uint32_t> tune = {
         radio_test::kSeenDigrad, radio_test::kSeenDabTune,
         radio_test::kSeenDigrad};
-    const auto first = then(then(kBootOpcodes, {radio_test::kSeenFreqList}),
-                            tune);
+    const auto planned =
+        then(bootOf(radio::Band::Dab), {radio_test::kSeenFreqList});
+    const auto first = then(planned, tune);
     EXPECT_EQ(rig.opcodes(), then(first, tune));
 }
 
