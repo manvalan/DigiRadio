@@ -784,3 +784,13 @@ target_include_directories(bt_command_tests PRIVATE bt1058)
 target_link_libraries(bt_command_tests PRIVATE bt1058 ble_maint
   GTest::gtest_main)
 add_test(NAME bt_command_tests COMMAND bt_command_tests)
+
+# 7.B.8a: BT1058 pins and analog view over the platform HAL.
+target_sources(bt1058 PRIVATE
+  ../components/bt1058/src/bt_gpio_pins.cpp
+  ../components/bt1058/src/gate_analog_view.cpp)
+
+add_executable(bt_adapter_tests bt1058/bt_adapter_tests.cpp)
+target_include_directories(bt_adapter_tests PRIVATE bt1058 platform_core)
+target_link_libraries(bt_adapter_tests PRIVATE bt1058 GTest::gtest_main)
+add_test(NAME bt_adapter_tests COMMAND bt_adapter_tests)
