@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7FD0-B9C4-076A-AE72
+// uses-cert: stamp-file GOLD FF52-0C7C-20C8-FD3A
 /// @file
 /// The recall of a saved station over a fake store and a fake tuner.
 
@@ -37,7 +37,7 @@ constexpr auto kRecallRows = std::to_array<RecallRow>({
     {PortFailure::Unavailable, HttpStatus::ServiceUnavailable,
      "unavailable"},
     {PortFailure::AnalogOff, HttpStatus::ServiceUnavailable, "analog_off"},
-    {PortFailure::NotBooted, HttpStatus::ServiceUnavailable, "not_booted"},
+    {PortFailure::NotBooted, HttpStatus::Conflict, "not_booted"},
     {PortFailure::Timeout, HttpStatus::InternalError, "tune_failed"},
     {PortFailure::Rejected, HttpStatus::InternalError, "tune_failed"},
     {PortFailure::NotFound, HttpStatus::InternalError, "tune_failed"},

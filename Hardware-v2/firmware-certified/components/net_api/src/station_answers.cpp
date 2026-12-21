@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C402-6189-D999-A0B7
+// uses-cert: stamp-file GOLD 365A-04BA-4C14-F1B0
 /// @file
 /// The one table of the store errors: reason and statuses.
 
@@ -43,14 +43,13 @@ static_assert(kStoreRows.size() ==
                       svc::StationListError::NotUnreadable) + 1,
               "every store error needs its row");
 
-/// The answer of a tuner that cannot be used yet: the reason of the port
-/// failure table, always 503.
-// uses-cert: stamp GOLD 4DC0-64C4-63BA-D58D
+/// The answer of a tuner that cannot be used yet, as the tuner commands
+/// give it: 503 unavailable or analog_off, 409 not_booted (the app shows
+/// "radio not ready" for that pair).
+// uses-cert: stamp GOLD 88A4-0A21-4FC8-6485
 boot::HttpResponse notReadyResponse(PortFailure failure)
 {
-    auto answer = portFailureResponse(PortDomain::TunerStatus, failure);
-    answer.status = HttpStatus::ServiceUnavailable;
-    return answer;
+    return portFailureResponse(PortDomain::Tuner, failure);
 }
 
 /// A recall the tuner or the store could not do.
