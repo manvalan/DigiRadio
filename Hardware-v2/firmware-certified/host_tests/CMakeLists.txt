@@ -47,7 +47,8 @@ add_library(boot_core
   ../components/boot_core/src/endpoint_response.cpp
   ../components/boot_core/src/safe_slot.cpp
   ../components/boot_core/src/confirm_cycle.cpp
-  ../components/boot_core/src/application.cpp)
+  ../components/boot_core/src/application.cpp
+  ../components/boot_core/src/app_identity.cpp)
 target_include_directories(boot_core PUBLIC ../components/boot_core/include)
 
 add_executable(safe_image_scanner_tests boot_core/safe_image_scanner_tests.cpp)
@@ -261,6 +262,11 @@ add_executable(http_server_tests boot_shell/http_server_tests.cpp)
 target_link_libraries(http_server_tests PRIVATE boot_shell_fakes
   GTest::gtest_main)
 add_test(NAME http_server_tests COMMAND http_server_tests)
+
+add_executable(http_method_map_tests boot_shell/http_method_map_tests.cpp)
+target_link_libraries(http_method_map_tests PRIVATE boot_shell_fakes
+  GTest::gtest_main)
+add_test(NAME http_method_map_tests COMMAND http_method_map_tests)
 
 add_executable(exchange_body_reader_tests
   boot_shell/exchange_body_reader_tests.cpp)
@@ -697,10 +703,137 @@ target_link_libraries(bt_line_tests PRIVATE bt1058 GTest::gtest_main)
 add_test(NAME bt_line_tests COMMAND bt_line_tests)
 target_include_directories(bt_line_tests PRIVATE bt1058)
 
+add_library(net_api
+  ../components/net_api/src/json_builder.cpp
+  ../components/net_api/src/json_format.cpp
+  ../components/net_api/src/json_reader.cpp
+  ../components/net_api/src/json_scan.cpp
+  ../components/net_api/src/json_text.cpp
+  ../components/net_api/src/json_value.cpp
+  ../components/net_api/src/status_answers.cpp
+  ../components/net_api/src/tuner_status_codec.cpp
+  ../components/net_api/src/tuner_list_codec.cpp
+  ../components/net_api/src/tuner_request_codec.cpp
+  ../components/net_api/src/audio_serialize_codec.cpp
+  ../components/net_api/src/audio_parse_codec.cpp
+  ../components/net_api/src/endpoint_answers.cpp
+  ../components/net_api/src/tuner_query_endpoints.cpp
+  ../components/net_api/src/tuner_command_endpoints.cpp
+  ../components/net_api/src/audio_endpoint.cpp
+  ../components/net_api/src/diag_codec.cpp
+  ../components/net_api/src/diag_endpoint.cpp)
+target_include_directories(net_api PUBLIC ../components/net_api/include)
+target_link_libraries(net_api PUBLIC commands boot_core)
+
+add_executable(json_reader_parse_tests net_api/json_reader_parse_tests.cpp)
+target_link_libraries(json_reader_parse_tests PRIVATE net_api GTest::gtest_main)
+add_test(NAME json_reader_parse_tests COMMAND json_reader_parse_tests)
+
+add_executable(json_object_tests net_api/json_object_tests.cpp)
+target_link_libraries(json_object_tests PRIVATE net_api GTest::gtest_main)
+add_test(NAME json_object_tests COMMAND json_object_tests)
+
+add_executable(json_builder_tests net_api/json_builder_tests.cpp)
+target_link_libraries(json_builder_tests PRIVATE net_api GTest::gtest_main)
+add_test(NAME json_builder_tests COMMAND json_builder_tests)
+
+add_executable(status_answers_tests net_api/status_answers_tests.cpp)
+target_link_libraries(status_answers_tests PRIVATE net_api GTest::gtest_main)
+add_test(NAME status_answers_tests COMMAND status_answers_tests)
+
+add_executable(tuner_status_codec_tests net_api/tuner_status_codec_tests.cpp)
+target_link_libraries(tuner_status_codec_tests PRIVATE net_api GTest::gtest_main)
+add_test(NAME tuner_status_codec_tests COMMAND tuner_status_codec_tests)
+
+add_executable(tuner_list_codec_tests net_api/tuner_list_codec_tests.cpp)
+target_link_libraries(tuner_list_codec_tests PRIVATE net_api GTest::gtest_main)
+add_test(NAME tuner_list_codec_tests COMMAND tuner_list_codec_tests)
+
+add_executable(tuner_request_codec_tests net_api/tuner_request_codec_tests.cpp)
+target_link_libraries(tuner_request_codec_tests PRIVATE net_api GTest::gtest_main)
+add_test(NAME tuner_request_codec_tests COMMAND tuner_request_codec_tests)
+
+add_executable(audio_serialize_tests net_api/audio_serialize_tests.cpp)
+target_link_libraries(audio_serialize_tests PRIVATE net_api GTest::gtest_main)
+add_test(NAME audio_serialize_tests COMMAND audio_serialize_tests)
+
+add_executable(audio_parse_tests net_api/audio_parse_tests.cpp)
+target_link_libraries(audio_parse_tests PRIVATE net_api GTest::gtest_main)
+add_test(NAME audio_parse_tests COMMAND audio_parse_tests)
+
 add_executable(bt_power_tests bt1058/bt_power_tests.cpp)
 target_include_directories(bt_power_tests PRIVATE bt1058)
 target_link_libraries(bt_power_tests PRIVATE bt1058 GTest::gtest_main)
 add_test(NAME bt_power_tests COMMAND bt_power_tests)
+
+add_executable(port_fakes_tests net_api/port_fakes_tests.cpp)
+target_link_libraries(port_fakes_tests PRIVATE net_api GTest::gtest_main)
+add_test(NAME port_fakes_tests COMMAND port_fakes_tests)
+
+add_executable(http_unavailable_tests boot_shell/http_unavailable_tests.cpp)
+target_link_libraries(http_unavailable_tests PRIVATE boot_shell_fakes
+  GTest::gtest_main)
+add_test(NAME http_unavailable_tests COMMAND http_unavailable_tests)
+
+add_executable(endpoint_answers_tests net_api/endpoint_answers_tests.cpp)
+target_link_libraries(endpoint_answers_tests PRIVATE net_api GTest::gtest_main)
+add_test(NAME endpoint_answers_tests COMMAND endpoint_answers_tests)
+
+add_executable(tuner_query_endpoint_tests net_api/tuner_query_endpoint_tests.cpp)
+target_link_libraries(tuner_query_endpoint_tests PRIVATE net_api GTest::gtest_main)
+add_test(NAME tuner_query_endpoint_tests COMMAND tuner_query_endpoint_tests)
+
+add_executable(tuner_command_endpoint_tests net_api/tuner_command_endpoint_tests.cpp)
+target_link_libraries(tuner_command_endpoint_tests PRIVATE net_api GTest::gtest_main)
+add_test(NAME tuner_command_endpoint_tests COMMAND tuner_command_endpoint_tests)
+
+add_executable(audio_endpoint_tests net_api/audio_endpoint_tests.cpp)
+target_link_libraries(audio_endpoint_tests PRIVATE net_api GTest::gtest_main)
+add_test(NAME audio_endpoint_tests COMMAND audio_endpoint_tests)
+
+add_executable(app_identity_tests boot_core/app_identity_tests.cpp)
+target_link_libraries(app_identity_tests PRIVATE boot_core GTest::gtest_main)
+add_test(NAME app_identity_tests COMMAND app_identity_tests)
+
+add_executable(health_identity_tests boot_core/health_identity_tests.cpp)
+target_link_libraries(health_identity_tests PRIVATE net_api GTest::gtest_main)
+add_test(NAME health_identity_tests COMMAND health_identity_tests)
+
+add_executable(diag_codec_tests net_api/diag_codec_tests.cpp)
+target_link_libraries(diag_codec_tests PRIVATE net_api GTest::gtest_main)
+add_test(NAME diag_codec_tests COMMAND diag_codec_tests)
+
+add_executable(diag_endpoint_tests net_api/diag_endpoint_tests.cpp)
+target_link_libraries(diag_endpoint_tests PRIVATE net_api GTest::gtest_main)
+add_test(NAME diag_endpoint_tests COMMAND diag_endpoint_tests)
+
+add_executable(endpoint_route_limit_tests
+  boot_shell/endpoint_route_limit_tests.cpp)
+target_link_libraries(endpoint_route_limit_tests PRIVATE boot_shell_fakes
+  GTest::gtest_main)
+add_test(NAME endpoint_route_limit_tests COMMAND endpoint_route_limit_tests)
+
+add_executable(route_table_tests net_api/route_table_tests.cpp)
+target_link_libraries(route_table_tests PRIVATE net_api GTest::gtest_main)
+add_test(NAME route_table_tests COMMAND route_table_tests)
+
+add_library(net_shell_logic
+  ../components/net_shell/src/api_server.cpp
+  ../components/net_shell/src/mdns_announcer.cpp)
+target_include_directories(net_shell_logic PUBLIC
+  ../components/net_shell/include)
+target_link_libraries(net_shell_logic PUBLIC net_api boot_shell_logic)
+
+add_executable(api_server_tests net_shell/api_server_tests.cpp)
+target_include_directories(api_server_tests PRIVATE net_api boot_shell)
+target_link_libraries(api_server_tests PRIVATE net_shell_logic
+  boot_shell_fakes GTest::gtest_main)
+add_test(NAME api_server_tests COMMAND api_server_tests)
+
+add_executable(mdns_announcer_tests net_shell/mdns_announcer_tests.cpp)
+target_link_libraries(mdns_announcer_tests PRIVATE net_shell_logic
+  GTest::gtest_main)
+add_test(NAME mdns_announcer_tests COMMAND mdns_announcer_tests)
 
 target_sources(bt1058 PRIVATE
   ../components/bt1058/src/bt_pairing_window.cpp
