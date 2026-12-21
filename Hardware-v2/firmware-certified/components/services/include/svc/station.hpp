@@ -1,10 +1,11 @@
-// uses-cert: stamp-file GOLD 7A55-4C27-5FD8-6F8D
+// uses-cert: stamp-file GOLD F765-89C8-2CCF-9895
 /// @file
 /// A saved station and the small values it is made of.
 #pragma once
 
 #include <cstdint>
 #include <expected>
+#include <optional>
 #include <string>
 #include <string_view>
 
@@ -54,6 +55,39 @@ private:
     explicit StationName(std::string_view text);
 
     std::string text_;
+};
+
+/// Receiver that plays a station.
+enum class Band : std::uint8_t { Fm, Dab };
+
+/// A saved station. It never changes and is always tunable.
+// uses-cert: stamp GOLD 4F94-E955-C9C4-F6DF
+class Station {
+public:
+    /// An FM station, or OutOfRange or BadStep.
+    [[nodiscard]] static std::expected<Station, StationError> fm(
+        std::uint32_t khz, StationName name,
+        std::optional<PresetSlot> slot = std::nullopt);
+
+    /// The receiver that plays it.
+    [[nodiscard]] Band band() const noexcept;
+
+    /// The frequency of an FM station.
+    [[nodiscard]] std::optional<std::uint32_t> fmKhz() const noexcept;
+
+    /// The name shown to the listener.
+    [[nodiscard]] std::string_view name() const noexcept;
+
+    /// The preset key, if one is assigned.
+    [[nodiscard]] std::optional<PresetSlot> presetSlot() const noexcept;
+
+private:
+    Station(std::uint32_t khz, StationName name,
+            std::optional<PresetSlot> slot);
+
+    std::uint32_t khz_;
+    StationName name_;
+    std::optional<PresetSlot> slot_;
 };
 
 }  // namespace svc
