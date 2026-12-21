@@ -566,7 +566,13 @@ add_library(radio_core
   ../components/radio_core/src/si_read.cpp
   ../components/radio_core/src/cts_waiter.cpp
   ../components/radio_core/src/si_transport.cpp
-  ../components/radio_core/src/radio_error_name.cpp)
+  ../components/radio_core/src/radio_error_name.cpp
+  ../components/radio_core/src/boot_state.cpp
+  ../components/radio_core/src/boot_deadline.cpp
+  ../components/radio_core/src/image_streamer.cpp
+  ../components/radio_core/src/boot_parts.cpp
+  ../components/radio_core/src/boot_loader.cpp
+  ../components/radio_core/src/boot_sequence.cpp)
 target_include_directories(radio_core PUBLIC ../components/radio_core/include)
 target_link_libraries(radio_core PUBLIC platform_core)
 
@@ -686,3 +692,27 @@ target_include_directories(health_with_radio_tests PRIVATE radio_core)
 target_link_libraries(health_with_radio_tests PRIVATE radio_health
   GTest::gtest_main)
 add_test(NAME health_with_radio_tests COMMAND health_with_radio_tests)
+
+add_executable(boot_state_tests radio_core/boot_state_tests.cpp)
+target_link_libraries(boot_state_tests PRIVATE radio_core GTest::gtest_main)
+add_test(NAME boot_state_tests COMMAND boot_state_tests)
+
+add_executable(image_streamer_tests radio_core/image_streamer_tests.cpp)
+target_include_directories(image_streamer_tests PRIVATE radio_core)
+target_link_libraries(image_streamer_tests PRIVATE radio_core GTest::gtest_main)
+add_test(NAME image_streamer_tests COMMAND image_streamer_tests)
+
+add_executable(boot_image_tests radio_core/boot_image_tests.cpp)
+target_include_directories(boot_image_tests PRIVATE radio_core)
+target_link_libraries(boot_image_tests PRIVATE radio_core GTest::gtest_main)
+add_test(NAME boot_image_tests COMMAND boot_image_tests)
+
+add_executable(boot_sequence_tests radio_core/boot_sequence_tests.cpp)
+target_include_directories(boot_sequence_tests PRIVATE radio_core)
+target_link_libraries(boot_sequence_tests PRIVATE radio_core GTest::gtest_main)
+add_test(NAME boot_sequence_tests COMMAND boot_sequence_tests)
+
+add_executable(boot_failure_tests radio_core/boot_failure_tests.cpp)
+target_include_directories(boot_failure_tests PRIVATE radio_core)
+target_link_libraries(boot_failure_tests PRIVATE radio_core GTest::gtest_main)
+add_test(NAME boot_failure_tests COMMAND boot_failure_tests)
