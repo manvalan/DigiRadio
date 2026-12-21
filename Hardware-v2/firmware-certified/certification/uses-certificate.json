@@ -22,13 +22,13 @@
   "level": "gold",
   "summary": {
     "module": {
-      "gold": 602
+      "gold": 607
     },
     "class": {
-      "gold": 605
+      "gold": 608
     },
     "function": {
-      "gold": 2520
+      "gold": 2523
     }
   },
   "failures": {},
@@ -43164,6 +43164,121 @@
     },
     {
       "kind": "module",
+      "name": "components/services/include/svc/sleep_constants.hpp",
+      "path": "components/services/include/svc/sleep_constants.hpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        22
+      ],
+      "sha256": "0666bde7c98cfd1334bfde36465c464270e8aa3cf4f6173ab24df14e517b3a0a",
+      "metrics": {
+        "length_lines": 22,
+        "max_line_width": 58,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "5217-258E-53EE-449A",
+      "children": []
+    },
+    {
+      "kind": "module",
+      "name": "components/services/include/svc/sleep_timer.hpp",
+      "path": "components/services/include/svc/sleep_timer.hpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        35
+      ],
+      "sha256": "53c6c22fc89874ea9c66ca0b6711714dfca7f2d345d47bece1f1e110ca1e31fd",
+      "metrics": {
+        "length_lines": 35,
+        "max_line_width": 72,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "528B-8E85-DAFC-6874",
+      "children": [
+        {
+          "kind": "class",
+          "name": "svc::SleepTimer",
+          "path": "components/services/include/svc/sleep_timer.hpp",
+          "language": "cpp",
+          "lines": [
+            15,
+            33
+          ],
+          "sha256": "89406732cd1486fbb447002496db475b2c05c4e9be487ab4c8c214fd05fdd14d",
+          "metrics": {
+            "field_count": 1,
+            "method_count": 2,
+            "length_lines": 19,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 4
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "57F3-A9C4-49EA-CDA0",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "svc::SleepTimer::Countdown",
+          "path": "components/services/include/svc/sleep_timer.hpp",
+          "language": "cpp",
+          "lines": [
+            27,
+            30
+          ],
+          "sha256": "0cb0fe3dc577b256df22650396e24c7d15b5028b0183cdf4ac0d9ddc7310b6be",
+          "metrics": {
+            "field_count": 2,
+            "method_count": 0,
+            "length_lines": 4,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 2,
+            "weighted_complexity": 0
+          },
+          "violations": [
+            {
+              "rule_id": "CC-015",
+              "severity": "info",
+              "title": "Public members of a class are documented",
+              "metric": "undocumented_public_members",
+              "value": 2,
+              "threshold": 0,
+              "operator": "==",
+              "line": 27,
+              "suppressed": false
+            }
+          ],
+          "score": 98,
+          "level": "gold",
+          "certified": true,
+          "stamp": "D655-197B-3ED7-C2B1",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "components/services/include/svc/source_ports.hpp",
       "path": "components/services/include/svc/source_ports.hpp",
       "language": "cpp",
@@ -44159,7 +44274,7 @@
       "language": "cpp",
       "lines": [
         2,
-        26
+        27
       ],
       "sha256": "ea640ed320e894e6424f6214e888f0f5b0fb0f5c1037743436c8578aea2d8a0e",
       "metrics": {
@@ -44183,7 +44298,7 @@
           "language": "cpp",
           "lines": [
             12,
-            24
+            25
           ],
           "sha256": "9cfb653f082676153583233dc26f7a09ba045567cf1b9c30bd65eadc97caa01b",
           "metrics": {
@@ -44271,8 +44386,8 @@
               "path": "components/services/src/clock.cpp",
               "language": "cpp",
               "lines": [
-                24,
-                24
+                25,
+                25
               ],
               "sha256": "65990cd6f97a0f8e99b9c0babe7bea75fc0bdd46add9da0784e203a7bbd5b160",
               "metrics": {
@@ -45457,6 +45572,123 @@
               "level": "gold",
               "certified": true,
               "stamp": "244C-08C3-881B-70C6",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/services/src/sleep_timer.cpp",
+      "path": "components/services/src/sleep_timer.cpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        22
+      ],
+      "sha256": "2f4d2177565132834da43d8cac62ef04d8f4f6977004bbf4bd93a5c90dd8992d",
+      "metrics": {
+        "length_lines": 22,
+        "max_line_width": 75,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "FAF6-BFB8-9CB5-F53C",
+      "children": [
+        {
+          "kind": "class",
+          "name": "svc::SleepTimer",
+          "path": "components/services/src/sleep_timer.cpp",
+          "language": "cpp",
+          "lines": [
+            10,
+            20
+          ],
+          "sha256": "b5f0a45cb9a68d72f0f4beff8bae41673efad97f21059df29859324870d0a39b",
+          "metrics": {
+            "length_lines": 11
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "EE27-EF79-2E31-E75D",
+          "children": [
+            {
+              "kind": "function",
+              "name": "svc::SleepTimer::start",
+              "path": "components/services/src/sleep_timer.cpp",
+              "language": "cpp",
+              "lines": [
+                10,
+                18
+              ],
+              "sha256": "aecc732a6708df15e68f1e0dc7aeeb2b9e8efe27d421cb9cf3684a52e786401d",
+              "metrics": {
+                "cyclomatic_complexity": 3,
+                "parameter_count": 2,
+                "length_lines": 9,
+                "max_line_width": 72,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 2,
+                "boolean_parameters": 0,
+                "activated_objects": 3,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "8E72-C055-FC7C-6CCC",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "svc::SleepTimer::active",
+              "path": "components/services/src/sleep_timer.cpp",
+              "language": "cpp",
+              "lines": [
+                20,
+                20
+              ],
+              "sha256": "193ea1c6986590699b5a84a015d1ec1106f9db2515a3812b2ddc0b2e8a95221f",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 1,
+                "max_line_width": 75,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "4252-A3BE-7E17-85FE",
               "children": []
             }
           ]
@@ -110065,7 +110297,7 @@
       "language": "cpp",
       "lines": [
         2,
-        35
+        36
       ],
       "sha256": "6bea48c438e8e05d1d078362ecd08a5300b383e6bc3779c1442dc74f964cce2c",
       "metrics": {
@@ -110123,8 +110355,8 @@
           "path": "host_tests/services/clock_tests.cpp",
           "language": "cpp",
           "lines": [
-            25,
-            33
+            26,
+            34
           ],
           "sha256": "47e489421fec2c988f40371bb091ab0cbfb413f4413d8e470b8ac5a8dc0819ba",
           "metrics": {
@@ -111762,6 +111994,92 @@
           "level": "gold",
           "certified": true,
           "stamp": "2F3C-02BE-8651-2DA8",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "host_tests/services/sleep_test_constants.hpp",
+      "path": "host_tests/services/sleep_test_constants.hpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        18
+      ],
+      "sha256": "cb11ce79e7833c8d65661b5e3d3524b4d3e23099a8af187880c888b105e7dc55",
+      "metrics": {
+        "length_lines": 18,
+        "max_line_width": 48,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "73D6-A942-806D-D05A",
+      "children": []
+    },
+    {
+      "kind": "module",
+      "name": "host_tests/services/sleep_timer_tests.cpp",
+      "path": "host_tests/services/sleep_timer_tests.cpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        26
+      ],
+      "sha256": "657f26bdcc8ae953d557d48ce06b6db0a60d948e98711cb8ba09f17602169187",
+      "metrics": {
+        "length_lines": 26,
+        "max_line_width": 72,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "AA68-4F18-46FE-FFC9",
+      "children": [
+        {
+          "kind": "function",
+          "name": "TEST",
+          "path": "host_tests/services/sleep_timer_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            14,
+            24
+          ],
+          "sha256": "015a73d8d09e86fca5d60877f45cb4ce08eee86ea00782edfb411bf7fd426dc1",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 11,
+            "max_line_width": 72,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "7014-B7F9-93F7-D7B5",
           "children": []
         }
       ]
@@ -119191,5 +119509,5 @@
       ]
     }
   ],
-  "certificate_id": "FF20-DE0D-7A63-B3D8"
+  "certificate_id": "CD90-DE45-253D-AFA4"
 }
