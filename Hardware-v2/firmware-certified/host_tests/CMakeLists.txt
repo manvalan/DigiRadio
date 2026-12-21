@@ -662,3 +662,7 @@ add_executable(radio_error_name_tests radio_core/radio_error_name_tests.cpp)
 target_link_libraries(radio_error_name_tests PRIVATE radio_core
   GTest::gtest_main)
 add_test(NAME radio_error_name_tests COMMAND radio_error_name_tests)
+
+add_executable(radio_health_tests radio_core/radio_health_tests.cpp)
+target_link_libraries(radio_health_tests PRIVATE radio_core GTest::gtest_main)
+add_test(NAME radio_health_tests COMMAND radio_health_tests)
