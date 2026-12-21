@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3524-7F5B-5A23-81F6
+// uses-cert: stamp-file GOLD 2E06-C0BA-EB09-A2C3
 /// @file
 /// Host tests of the pin probe, run through a fake pin source.
 
@@ -9,6 +9,7 @@
 #include <gtest/gtest.h>
 
 #include "fake_pin_source.hpp"
+#include "gate_rig.hpp"
 #include "platform/analog_gate.hpp"
 #include "platform/board_constants.hpp"
 #include "platform/explicit_command.hpp"
@@ -19,15 +20,14 @@
 
 namespace {
 
-using platform::AnalogGate;
+using platform::CommandAuthority;
 using platform::CommandSource;
-using platform::ExplicitCommand;
 using platform::PinProbe;
 using platform::PlatformError;
-using platform::PowerRails;
 using platform::ProbeRequest;
 using platform_test::FakeGpioPin;
 using platform_test::FakePinSource;
+using platform_test::FakePowerDomain;
 using platform_test::kExpectedSettleMs;
 using platform_test::kPowerOnMs;
 using platform_test::kRailsBootMs;
@@ -48,26 +48,26 @@ ProbeRequest highFor1s(std::string_view gpio)
 
 /// A probe over a source with two pins, with the analog domain powered
 /// long enough ago to be settled.
-// uses-cert: stamp GOLD A386-9E30-A1C7-53E1
+// uses-cert: stamp GOLD ECE8-D18A-3F11-C842
 class PinProbeTest : public ::testing::Test {
 protected:
     // uses-cert: stamp GOLD 7B29-9D94-DA19-4011
     void SetUp() override { powerAnalog(kRailsBootMs); }
 
-    // uses-cert: stamp GOLD 8F0F-1DBE-677F-85F2
+    // uses-cert: stamp GOLD 9E6D-B0B4-BA8E-E3A9
     void powerAnalog(std::uint32_t nowMs)
     {
-        const ExplicitCommand command{CommandSource::Http};
-        ASSERT_TRUE(rails_.enableAnalog(command, nowMs).has_value());
+        const auto command =
+            CommandAuthority::fromCommand(CommandSource::Http);
+        ASSERT_TRUE(
+            power_.rails.enableAnalog(command, nowMs).has_value());
     }
 
     FakePinSource source_;
     FakeGpioPin& pin_ = source_.add(kTestGpio);
     FakeGpioPin& other_ = source_.add(kTestOtherGpio);
-    FakeGpioPin enable_;
-    PowerRails rails_{enable_};
-    AnalogGate gate_{rails_, {}};
-    PinProbe probe_{source_, gate_};
+    FakePowerDomain power_;
+    PinProbe probe_{source_, power_.gate};
 };
 
 /// Starts a probe on the pin of the analog domain and leaves it held.
@@ -245,19 +245,19 @@ TEST_F(PinProbeAnalogOffTest, PinOutsideTheDomainIsDrivenWhileItIsOff)
     EXPECT_EQ(digital.state(), FakeGpioPin::PinState::Output);
 }
 
-// uses-cert: stamp GOLD 817E-5EC2-70C8-061A
+// uses-cert: stamp GOLD C949-4747-4552-D2A1
 TEST_F(PinProbeAnalogHeldTest, DomainOffReleasesThePinBeforeTheWindowEnds)
 {
-    ASSERT_TRUE(gate_.shutDown().has_value());
+    ASSERT_TRUE(power_.gate.shutDown().has_value());
     EXPECT_TRUE(probe_.tick(kTestStartMs + 1).has_value());
     EXPECT_EQ(analog_.state(), FakeGpioPin::PinState::HighZ);
     EXPECT_FALSE(probe_.busy());
 }
 
-// uses-cert: stamp GOLD F7E0-C608-CF42-EA6D
+// uses-cert: stamp GOLD F36C-D04D-57E4-98D4
 TEST_F(PinProbeAnalogHeldTest, FailedEarlyReleaseStaysHeldAndIsRetried)
 {
-    ASSERT_TRUE(gate_.shutDown().has_value());
+    ASSERT_TRUE(power_.gate.shutDown().has_value());
     analog_.failNext(PlatformError::Driver);
     const auto failed = probe_.tick(kTestStartMs + 1);
     ASSERT_FALSE(failed.has_value());
@@ -267,12 +267,12 @@ TEST_F(PinProbeAnalogHeldTest, FailedEarlyReleaseStaysHeldAndIsRetried)
     EXPECT_FALSE(probe_.busy());
 }
 
-// uses-cert: stamp GOLD EE8A-28C2-8DBA-991F
+// uses-cert: stamp GOLD 028C-06B8-B40B-1B5F
 TEST_F(PinProbeTest, PinOutsideTheDomainIsHeldWhenTheDomainGoesOff)
 {
     FakeGpioPin& digital = source_.add(kTestDigitalGpio);
     ASSERT_TRUE(probe_.start(highFor1s("37"), kTestStartMs).has_value());
-    ASSERT_TRUE(gate_.shutDown().has_value());
+    ASSERT_TRUE(power_.gate.shutDown().has_value());
     EXPECT_TRUE(probe_.tick(kTestStartMs + 1).has_value());
     EXPECT_EQ(digital.state(), FakeGpioPin::PinState::Output);
     EXPECT_TRUE(probe_.busy());
