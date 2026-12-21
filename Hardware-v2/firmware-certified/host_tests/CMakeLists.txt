@@ -708,3 +708,23 @@ add_test(NAME eui64_tests COMMAND eui64_tests)
 add_executable(write_plan_tests storage_core/write_plan_tests.cpp)
 target_link_libraries(write_plan_tests PRIVATE storage_core GTest::gtest_main)
 add_test(NAME write_plan_tests COMMAND write_plan_tests)
+
+# Image verification (chapter 4).
+target_sources(storage_core PRIVATE
+  ../components/storage_core/src/crc32.cpp
+  ../components/storage_core/src/image_verifier.cpp)
+
+add_executable(image_verifier_tests storage_core/image_verifier_tests.cpp)
+target_include_directories(image_verifier_tests PRIVATE storage_core)
+target_link_libraries(image_verifier_tests PRIVATE storage_core
+  GTest::gtest_main)
+add_test(NAME image_verifier_tests COMMAND image_verifier_tests)
+
+# SPI NOR flash driver (chapter 4).
+target_sources(storage_core PRIVATE
+  ../components/storage_core/src/spi_nor_flash.cpp)
+
+add_executable(spi_nor_flash_tests storage_core/spi_nor_flash_tests.cpp)
+target_link_libraries(spi_nor_flash_tests PRIVATE storage_core
+  GTest::gtest_main)
+add_test(NAME spi_nor_flash_tests COMMAND spi_nor_flash_tests)
