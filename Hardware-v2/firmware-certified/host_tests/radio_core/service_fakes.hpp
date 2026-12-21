@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9045-BF55-2019-C8E0
+// uses-cert: stamp-file GOLD 83D0-F6CE-E66A-2A16
 /// @file
 /// Test doubles of the radio service: a chip that boots either band and
 /// answers the tuners, the analog side and the watchdog.
@@ -21,7 +21,7 @@ namespace radio_test {
 
 /// The boot chip, made to run the application that was loaded and to answer
 /// the status and list queries of the tuners.
-// uses-cert: stamp GOLD F4A0-A588-F445-EC1F
+// uses-cert: stamp GOLD 0BC7-85E0-C8F0-35B9
 class ServiceChip final : public platform::ISpiDevice {
 public:
     /// The inner chip must outlive this one.
@@ -47,7 +47,7 @@ public:
     }
 
 private:
-    // uses-cert: stamp GOLD 7750-7B72-5A33-0E21
+    // uses-cert: stamp GOLD C9A7-F904-9A88-3AAA
     void watch(std::span<const std::uint8_t> out, std::size_t wanted)
     {
         ++count_;
@@ -56,7 +56,9 @@ private:
         }
         last_ = out.front();
         if (last_ == kSeenHostLoad) {
-            const bool dab = out.size() == kDabSize + kLoadHeader;
+            // Pieces are padded to the same length: only the DAB image
+            // has a byte past the end of the FM one.
+            const bool dab = out[kLoadHeader + kFmSize] != 0;
             inner_.script().image = dab ? kRunsDab : kRunsFm;
         }
     }

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 401A-D315-0ABE-E9A2
+// uses-cert: stamp-file GOLD 34CE-1888-50BA-12A1
 /// @file
 /// Test doubles of the boot: a chip that answers by the last command, the
 /// RSTB line, the delay, an image, all writing one journal.
@@ -124,7 +124,7 @@ struct ChipScript {
 };
 
 /// Chip that answers according to the last command written to it.
-// uses-cert: stamp GOLD 1A27-4B6A-67A8-95D8
+// uses-cert: stamp GOLD F822-58E4-AF6F-15AF
 class BootChip final : public platform::ISpiDevice {
 public:
     /// Both must outlive the chip.
@@ -145,9 +145,10 @@ public:
         return powerUp_;
     }
 
-    /// Sizes of the host load transfers.
-    // uses-cert: stamp GOLD 35BA-214A-1722-5CB1
-    [[nodiscard]] const std::vector<std::size_t>& loads() const noexcept
+    /// Bytes of the host load transfers, oldest first.
+    // uses-cert: stamp GOLD D65A-D359-91AF-1380
+    [[nodiscard]] const std::vector<std::vector<std::uint8_t>>& loads()
+        const noexcept
     {
         return loads_;
     }
@@ -177,11 +178,11 @@ private:
         spendTime();
     }
 
-    // uses-cert: stamp GOLD 364F-678D-AC66-B133
+    // uses-cert: stamp GOLD 44EB-F91A-F86D-9540
     void keep(std::span<const std::uint8_t> out)
     {
         if (last_ == kSeenHostLoad) {
-            loads_.push_back(out.size());
+            loads_.emplace_back(out.begin(), out.end());
         }
         if (last_ == kSeenPowerUp) {
             powerUp_.assign(out.begin(), out.end());
@@ -240,11 +241,23 @@ private:
     FakeRadioTime& time_;
     Journal& journal_;
     ChipScript script_;
-    std::vector<std::size_t> loads_;
+    std::vector<std::vector<std::uint8_t>> loads_;
     std::vector<std::uint8_t> powerUp_;
     std::uint64_t readyAt_ = 0;
     std::uint8_t last_ = 0;
 };
+
+/// How long each transfer is.
+// uses-cert: stamp GOLD E1EF-2339-76CE-A3EF
+inline std::vector<std::size_t> sizesOf(
+    const std::vector<std::vector<std::uint8_t>>& transfers)
+{
+    std::vector<std::size_t> sizes;
+    for (const auto& each : transfers) {
+        sizes.push_back(each.size());
+    }
+    return sizes;
+}
 
 /// Synthetic image in RAM with its true CRC.
 // uses-cert: stamp GOLD E708-F91C-B3BA-FDB6

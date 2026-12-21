@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9F9C-8997-8BBD-8FC1
+// uses-cert: stamp-file GOLD A384-4234-3C11-A249
 /// @file
 /// Boot of the Si4684.
 
@@ -112,10 +112,11 @@ RadioStatus BootLoader::identify(BootSequence& steps)
     return {};
 }
 
-// uses-cert: stamp GOLD 6007-AEF5-B889-7061
+// uses-cert: stamp GOLD 663B-6B43-9A09-44B0
 RadioStatus BootLoader::loadFirmware(BootSequence& steps, Band band)
 {
-    return steps.load(images_.patch, scratch_).and_then([&] {
+    const auto patchPiece = std::span(scratch_).first(kPatchChunkBytes);
+    return steps.load(images_.patch, patchPiece).and_then([&] {
         steps.settlePatch();
         return steps.load(images_.application(band), scratch_);
     });

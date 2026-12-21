@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CB04-CCB7-ABD7-6B27
+// uses-cert: stamp-file GOLD FD1E-110B-E871-DB2F
 /// @file
 /// Waits and reply layout of the boot of the Si4684 (AN649 and the legacy
 /// driver). Nothing else in the boot code holds a number.
@@ -27,8 +27,10 @@ constexpr std::uint32_t kPowerUpSettleMs = 20;
 /// Wait after the ROM patch, before the next LOAD_INIT.
 constexpr std::uint32_t kPatchSettleMs = 4;
 
-/// Bytes of one host load piece of the patch and of the application image.
+/// Bytes of one host load piece of the application image and of the ROM
+/// patch: the sizes of the legacy driver, the only ones tried on the board.
 constexpr std::size_t kHostLoadChunkBytes = kMaxHostLoadPayload;
+constexpr std::size_t kPatchChunkBytes = 124;
 
 /// IMAGE field of GET_SYS_STATE: which firmware runs.
 constexpr std::uint8_t kImageBootloader = 0;

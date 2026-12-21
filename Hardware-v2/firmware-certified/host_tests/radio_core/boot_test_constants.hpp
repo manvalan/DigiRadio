@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2772-B1E3-B87A-7561
+// uses-cert: stamp-file GOLD B66B-1106-C007-7E66
 /// @file
 /// Values that the boot host tests expect. Every image byte is synthetic.
 #pragma once
@@ -33,7 +33,15 @@ constexpr std::size_t kDabSize = 6;
 constexpr std::size_t kChunk = 2044;
 constexpr std::size_t kLoadHeader = 4;
 constexpr std::size_t kThreeChunkSize = 4089;
-constexpr std::array<std::size_t, 3> kThreeChunkTransfers = {2048, 2048, 5};
+constexpr std::array<std::size_t, 3> kThreeChunkTransfers = {2048, 2048, 2048};
+
+/// Bytes of one patch piece, and of its transfer with the header.
+constexpr std::size_t kPatchPiece = 124;
+constexpr std::size_t kPatchTransfer = 128;
+
+/// A patch and an application image one byte past a whole number of pieces.
+constexpr std::size_t kOddPatchSize = 249;
+constexpr std::size_t kOddImageSize = 2045;
 
 /// Step of the pattern that fills an image.
 constexpr std::size_t kByteStep = 7;

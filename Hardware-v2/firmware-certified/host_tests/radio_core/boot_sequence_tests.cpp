@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0149-4143-492F-671C
+// uses-cert: stamp-file GOLD C7E7-9DEE-E509-B284
 /// @file
 /// Host tests of the order of the boot: reset, commands, waits.
 
@@ -30,6 +30,21 @@ const radio_test::Journal kBootJournal = {
     {Step::Command, radio_test::kSeenSysState},
 };
 
+/// The payload of a transfer starts with the byte at this place of the
+/// image and goes on with zeros only.
+// uses-cert: stamp GOLD 4B50-F8EF-4792-928E
+void expectPadded(const std::vector<std::uint8_t>& transfer,
+                  std::size_t lastAt)
+{
+    const auto payload =
+        std::span(transfer).subspan(radio_test::kLoadHeader);
+    EXPECT_EQ(payload.front(), static_cast<std::uint8_t>(
+                                   lastAt * radio_test::kByteStep));
+    EXPECT_TRUE(std::ranges::all_of(payload.subspan(1), [](auto byte) {
+        return byte == 0;
+    }));
+}
+
 }  // namespace
 
 /// RSTB, waits and commands come in the legacy order.
@@ -53,16 +68,16 @@ TEST(BootSequence, PowersUpWithTheBoardCrystal)
 }
 
 /// Patch first, then the application of the band.
-// uses-cert: stamp GOLD 4847-7D2E-0DCD-069C
+// uses-cert: stamp GOLD 2C62-02AC-A737-F054
 TEST(BootSequence, LoadsTheApplicationOfTheBand)
 {
     radio_test::LoaderRig rig;
     rig.bench.chip.script().image = radio_test::kRunsDab;
     ASSERT_TRUE(rig.loader.boot(radio::Band::Dab).has_value());
     const std::vector<std::size_t> expected = {
-        radio_test::kPatchSize + radio_test::kLoadHeader,
-        radio_test::kDabSize + radio_test::kLoadHeader};
-    EXPECT_EQ(rig.bench.chip.loads(), expected);
+        radio_test::kPatchTransfer,
+        radio_test::kChunk + radio_test::kLoadHeader};
+    EXPECT_EQ(radio_test::sizesOf(rig.bench.chip.loads()), expected);
     EXPECT_TRUE(rig.loader.state().isBooted(radio::Band::Dab));
 }
 
@@ -96,4 +111,37 @@ TEST(BootSequence, ReportsTheDuration)
     radio_test::LoaderRig rig;
     ASSERT_TRUE(rig.loader.boot(radio::Band::Fm).has_value());
     EXPECT_EQ(rig.loader.report().durationMs, rig.bench.time.nowMs());
+}
+
+/// The ROM patch goes in pieces of 124 bytes, as the legacy firmware sends
+/// it: the last one is padded with zeros to the full length.
+// uses-cert: stamp GOLD 38F8-2252-9CED-20C1
+TEST(BootSequence, LoadsThePatchInPiecesOfTheLegacy)
+{
+    radio_test::LoaderRig rig;
+    rig.images.patch = radio_test::FakeImage(radio_test::kOddPatchSize);
+    ASSERT_TRUE(rig.loader.boot(radio::Band::Fm).has_value());
+    const std::vector<std::size_t> expected = {
+        radio_test::kPatchTransfer, radio_test::kPatchTransfer,
+        radio_test::kPatchTransfer,
+        radio_test::kChunk + radio_test::kLoadHeader};
+    const auto& loads = rig.bench.chip.loads();
+    ASSERT_EQ(radio_test::sizesOf(loads), expected);
+    expectPadded(loads[2], radio_test::kOddPatchSize - 1);
+}
+
+/// The application goes in pieces of 2044 bytes, the last one padded too.
+// uses-cert: stamp GOLD A0A8-6199-5430-40FB
+TEST(BootSequence, LoadsTheApplicationInFullPieces)
+{
+    radio_test::LoaderRig rig;
+    rig.images.fm = radio_test::FakeImage(radio_test::kOddImageSize);
+    ASSERT_TRUE(rig.loader.boot(radio::Band::Fm).has_value());
+    const std::vector<std::size_t> expected = {
+        radio_test::kPatchTransfer,
+        radio_test::kChunk + radio_test::kLoadHeader,
+        radio_test::kChunk + radio_test::kLoadHeader};
+    const auto& loads = rig.bench.chip.loads();
+    ASSERT_EQ(radio_test::sizesOf(loads), expected);
+    expectPadded(loads.back(), radio_test::kChunk);
 }
