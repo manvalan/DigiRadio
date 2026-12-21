@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7CE4-A4D0-7859-5779
+// uses-cert: stamp-file GOLD 895D-C872-D32D-D8F0
 /// @file
 /// Status lines of the boot path, one per status code it uses. The table is
 /// data only: the lookup lives in http_status_line.cpp.
@@ -23,7 +23,7 @@ struct StatusLineEntry {
 };
 
 /// Lines of the status codes the boot path answers with.
-constexpr std::array<StatusLineEntry, 9> kStatusLines{{
+constexpr auto kStatusLines = std::to_array<StatusLineEntry>({
     {boot::kHttpStatusOk, "200 OK"},
     {boot::kHttpStatusAccepted, "202 Accepted"},
     {boot::kHttpStatusBadRequest, "400 Bad Request"},
@@ -33,7 +33,8 @@ constexpr std::array<StatusLineEntry, 9> kStatusLines{{
     {boot::kHttpStatusPayloadTooLarge, "413 Payload Too Large"},
     {boot::kHttpStatusTooManyRequests, "429 Too Many Requests"},
     {boot::kHttpStatusInternalError, "500 Internal Server Error"},
-}};
+    {boot::kHttpStatusServiceUnavailable, "503 Service Unavailable"},
+});
 
 /// Line sent for any status code the table does not hold.
 constexpr std::string_view kUnknownStatusLine = "500 Internal Server Error";

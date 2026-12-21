@@ -1,9 +1,9 @@
-// uses-cert: stamp-file GOLD 6D89-4638-0F71-2911
+// uses-cert: stamp-file GOLD 0A75-CEAE-5814-8025
 /// @file
 /// Host tests of the adapters that join the BT1058 to the board layer: its
 /// control pins over GPIO and its view of the analog supply.
 
-#include <array>
+#include <algorithm>
 #include <cstdint>
 #include <string>
 #include <vector>
@@ -13,7 +13,9 @@
 #include "bt1058/bt_gpio_pins.hpp"
 #include "bt1058/gate_analog_view.hpp"
 #include "bt_test_constants.hpp"
+#include "command_key_for_tests.hpp"
 #include "fake_gpio_pin.hpp"
+#include "gate_rig.hpp"
 #include "platform/board_constants.hpp"
 #include "platform/explicit_command.hpp"
 
@@ -32,7 +34,10 @@ using Calls = std::vector<std::string>;
 
 constexpr std::uint32_t kSettledMs = kStartMs + platform::kAnalogSettleMs;
 
-const platform::ExplicitCommand kCommand{platform::CommandSource::Ble};
+const platform::ExplicitCommand kCommand =
+    platform::CommandAuthority::fromCommand(
+        platform_test::CommandKeyForTests::make(),
+        platform::CommandSource::Ble);
 
 /// A clock that shows the time it is told.
 // uses-cert: stamp GOLD 7C39-2480-9A82-682B
@@ -97,15 +102,23 @@ struct PinsRig {
 };
 
 /// A gate over fake lines, and the view of it.
-// uses-cert: stamp GOLD 6CE7-79B6-05CE-E2A4
+// uses-cert: stamp GOLD 863D-5B92-E754-E1DF
 struct ViewRig {
     FakeGpioPin enable;
-    FakeGpioPin analogPin;
-    std::array<platform::IGpioPin*, 1> analogPins{&analogPin};
+    platform_test::FakeAnalogPins analog;
     platform::PowerRails rails{enable};
-    platform::AnalogGate gate{rails, analogPins};
+    platform::AnalogGate gate{rails, analog.list};
     bt1058::GateAnalogView view{gate};
 };
+
+/// True when no call reached any of the analog pins.
+// uses-cert: stamp GOLD EAB9-7F09-F13C-7139
+[[nodiscard]] bool untouched(const platform_test::FakeAnalogPins& analog)
+{
+    return std::ranges::all_of(analog.pins, [](const FakeGpioPin& pin) {
+        return pin.calls().empty();
+    });
+}
 
 // uses-cert: stamp GOLD B0D3-8578-18FD-8149
 class BtGpioPinsEachPin : public ::testing::TestWithParam<BtPin> {};
@@ -263,37 +276,37 @@ TEST(GateAnalogView, IsOffWhileTheSupplyWasNeverSwitchedOn)
     EXPECT_EQ(rig.view.analog(kSettledMs), AnalogState::Off);
 }
 
-// uses-cert: stamp GOLD 9941-FB1A-56C9-E695
+// uses-cert: stamp GOLD 198E-ED0D-1986-B6A1
 TEST(GateAnalogView, IsOnOnlyOnceTheSupplyHasSettled)
 {
     ViewRig rig;
-    ASSERT_TRUE(rig.rails.enableAnalog(kCommand, kStartMs).has_value());
+    ASSERT_TRUE(rig.gate.enableAnalog(kCommand, kStartMs).has_value());
     EXPECT_EQ(rig.view.analog(kStartMs), AnalogState::Off);
     EXPECT_EQ(rig.view.analog(kSettledMs - 1), AnalogState::Off);
     EXPECT_EQ(rig.view.analog(kSettledMs), AnalogState::On);
 }
 
-// uses-cert: stamp GOLD 2FB5-0545-7DB9-EF4B
+// uses-cert: stamp GOLD E5F5-7304-9CBD-FFB4
 TEST(GateAnalogView, IsOffAgainAfterTheSupplyIsCut)
 {
     ViewRig rig;
-    ASSERT_TRUE(rig.rails.enableAnalog(kCommand, kStartMs).has_value());
+    ASSERT_TRUE(rig.gate.enableAnalog(kCommand, kStartMs).has_value());
     EXPECT_EQ(rig.view.analog(kSettledMs), AnalogState::On);
     ASSERT_TRUE(rig.gate.shutDown().has_value());
     EXPECT_EQ(rig.view.analog(kSettledMs), AnalogState::Off);
 }
 
-// uses-cert: stamp GOLD C2FC-A683-5FEE-13E9
+// uses-cert: stamp GOLD 6C22-7C21-BD86-F254
 TEST(GateAnalogView, LookingSwitchesAndDrivesNothing)
 {
     ViewRig rig;
     EXPECT_EQ(rig.view.analog(kSettledMs), AnalogState::Off);
     EXPECT_TRUE(rig.enable.calls().empty());
-    EXPECT_TRUE(rig.analogPin.calls().empty());
+    EXPECT_TRUE(untouched(rig.analog));
     EXPECT_FALSE(rig.rails.analogEnabled());
-    ASSERT_TRUE(rig.rails.enableAnalog(kCommand, kStartMs).has_value());
+    ASSERT_TRUE(rig.gate.enableAnalog(kCommand, kStartMs).has_value());
     EXPECT_EQ(rig.view.analog(kSettledMs), AnalogState::On);
     EXPECT_EQ(rig.enable.calls(), Calls{kCallSetOutput});
-    EXPECT_TRUE(rig.analogPin.calls().empty());
+    EXPECT_TRUE(untouched(rig.analog));
     EXPECT_TRUE(rig.rails.analogEnabled());
 }

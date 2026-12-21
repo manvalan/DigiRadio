@@ -1,9 +1,10 @@
-// uses-cert: stamp-file GOLD 24A1-4EC9-8EA7-899E
+// uses-cert: stamp-file GOLD DEB1-9BFC-289A-FF09
 /// @file
 /// Route of an endpoint: reads the body, builds the request, sends the answer.
 
 #include "boot_shell/endpoint_route.hpp"
 
+#include <cstddef>
 #include <expected>
 #include <string>
 #include <utility>
@@ -18,14 +19,16 @@
 
 namespace boot_shell {
 
-// uses-cert: stamp GOLD 7281-3DC1-43E8-CF2A
+// uses-cert: stamp GOLD A79B-60E9-D20B-020C
 EndpointRoute::EndpointRoute(boot::IEndpoint& endpoint,
-                             boot::HttpMethod method, std::string_view path)
-    : endpoint_(endpoint), method_(method), path_(path)
+                             boot::HttpMethod method, std::string_view path,
+                             std::size_t maxBodyBytes)
+    : endpoint_(endpoint), method_(method), path_(path),
+      maxBodyBytes_(maxBodyBytes)
 {
 }
 
-// uses-cert: stamp GOLD 48DC-F6FF-B33F-E1BD
+// uses-cert: stamp GOLD 2F29-F411-7339-2EB2
 void EndpointRoute::onRequest(IEspHttpExchange& exchange)
 {
     if (sendAnswer(exchange, answerFor(exchange))) {
@@ -33,7 +36,7 @@ void EndpointRoute::onRequest(IEspHttpExchange& exchange)
     }
 }
 
-// uses-cert: stamp GOLD 3336-A676-C95E-0D21
+// uses-cert: stamp GOLD 7043-4900-0FB6-855B
 boot::HttpResponse EndpointRoute::answerFor(IEspHttpExchange& exchange)
 {
     auto body = readBody(exchange);
@@ -44,11 +47,11 @@ boot::HttpResponse EndpointRoute::answerFor(IEspHttpExchange& exchange)
         boot::HttpRequest{method_, path_, std::move(*body)});
 }
 
-// uses-cert: stamp GOLD 5B57-9884-1D6C-464A
+// uses-cert: stamp GOLD C3AA-AE6E-9252-BC2C
 std::expected<std::string, boot::HttpResponse> EndpointRoute::readBody(
     IEspHttpExchange& exchange)
 {
-    if (exchange.contentLength() > kMaxRequestBodyBytes) {
+    if (exchange.contentLength() > maxBodyBytes_) {
         return std::unexpected(boot::HttpResponse{
             boot::HttpStatus::PayloadTooLarge, kBodyTooLargeAnswer});
     }
@@ -65,13 +68,13 @@ std::expected<std::string, boot::HttpResponse> EndpointRoute::readBody(
     return text;
 }
 
-// uses-cert: stamp GOLD BFF9-9337-B6BB-C11E
+// uses-cert: stamp GOLD 34D3-B541-FAED-8C2C
 std::string_view EndpointRoute::path() const noexcept
 {
     return path_;
 }
 
-// uses-cert: stamp GOLD 71FF-9A6A-F9C7-B85B
+// uses-cert: stamp GOLD 4D98-E54D-E984-4EA2
 bool EndpointRoute::served() const noexcept
 {
     return served_;

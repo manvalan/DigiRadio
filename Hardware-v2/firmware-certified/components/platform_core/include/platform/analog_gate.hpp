@@ -1,59 +1,108 @@
-// uses-cert: stamp-file GOLD 67B2-B43F-1EDC-4CE6
+// uses-cert: stamp-file GOLD A7DD-CCCD-EC4D-7F9D
 /// @file
 /// Keeps the ESP32 pins wired to the analog domain floating while it is off.
 #pragma once
 
 #include <algorithm>
+#include <array>
+#include <cstddef>
 #include <cstdint>
 #include <span>
 
 #include "platform/board_constants.hpp"
+#include "platform/explicit_command.hpp"
 #include "platform/gpio_pin.hpp"
 #include "platform/platform_error.hpp"
 #include "platform/power_rails.hpp"
 
 namespace platform {
 
+/// True when the list names the GPIO.
+template <std::size_t Count>
+// uses-cert: stamp GOLD 1D04-6DB6-4746-B8A4
+[[nodiscard]] constexpr bool containsPin(
+    const std::array<std::uint8_t, Count>& pins, std::uint8_t gpio) noexcept
+{
+    return std::ranges::find(pins, gpio) != pins.end();
+}
+
+// The gate is only as safe as the list it floats.
+static_assert(kAnalogDomainPins.size() == kAnalogDomainPinCount);
+static_assert(containsPin(kAnalogDomainPins, kPinBtUartRx));
+static_assert(containsPin(kAnalogDomainPins, kPinBtUartTx));
+static_assert(containsPin(kAnalogDomainPins, kPinBtSysCtrl));
+static_assert(containsPin(kAnalogDomainPins, kPinBtReset));
+static_assert(!containsPin(kAnalogDomainPins, kPinEnableAnalog));
+static_assert(!containsPin(kAnalogDomainPins, kPinBootButton));
+
 /// True when the GPIO is wired to the analog domain.
-// uses-cert: stamp GOLD 2711-119C-81D5-D235
+// uses-cert: stamp GOLD BD27-FF9D-B3C5-E540
 [[nodiscard]] inline bool isAnalogDomainPin(std::uint8_t gpio) noexcept
 {
-    return std::ranges::find(kAnalogDomainPins, gpio)
-        != kAnalogDomainPins.end();
+    return containsPin(kAnalogDomainPins, gpio);
 }
 
 /// Orders the power switch and the analog pins so that the ESP32 never
 /// powers the unpowered chips through its GPIOs.
-// uses-cert: stamp GOLD 72C6-9A69-27AB-1C34
+// uses-cert: stamp GOLD 1495-F161-1700-7ACF
 class AnalogGate {
 public:
-    /// Takes the power switch and the pins of kAnalogDomainPins. The pins
-    /// are not null and, like the switch, outlive the gate.
-    // uses-cert: stamp GOLD 61B6-C68B-A6A5-E15F
-    AnalogGate(
-        PowerRails& rails, std::span<IGpioPin* const> analogPins) noexcept
+    /// One pin for each entry of kAnalogDomainPins.
+    using AnalogPins =
+        std::span<IGpioPin* const, kAnalogDomainPins.size()>;
+
+    /// Takes the power switch and the analog pins: entry i must be the pin
+    /// of GPIO kAnalogDomainPins[i], which only the caller can check. The
+    /// list, the pins and the switch outlive the gate.
+    // uses-cert: stamp GOLD DC69-6240-4A08-D5D1
+    AnalogGate(PowerRails& rails, AnalogPins analogPins) noexcept
         : rails_{rails}, analogPins_{analogPins}
     {
     }
 
     /// Cuts the analog power, then floats every analog pin. Every step runs
-    /// even after a failure; the first error is returned.
+    /// even after a failure. A failure to cut the power is returned first,
+    /// then BadArgument for a null entry, then the first pin error.
     [[nodiscard]] PlatformStatus bootSafe();
 
     /// Floats every analog pin, then cuts the analog power. Every step runs
-    /// even after a failure; the first error is returned.
+    /// even after a failure. BadArgument for a null entry is returned first,
+    /// then the first pin error, then a failure to cut the power.
     [[nodiscard]] PlatformStatus shutDown();
+
+    /// The only way to power the analog domain: on a person's command, and
+    /// remembering when. While it is already on, does nothing and keeps the
+    /// first time. While locked for an OTA it fails with OtaInProgress and
+    /// leaves the pin alone. On a pin error the domain stays off.
+    [[nodiscard]] PlatformStatus enableAnalog(
+        const ExplicitCommand& command, std::uint32_t nowMs);
+
+    /// Refuses every power-on until unlockAfterOta. Call it before shutting
+    /// the domain down for an OTA.
+    void lockForOta() noexcept;
+
+    /// Accepts power-on commands again; switches nothing.
+    void unlockAfterOta() noexcept;
+
+    /// True while the domain is off and an OTA is the reason: the gate is
+    /// locked, or an OTA found the domain on and no command has powered it
+    /// since.
+    [[nodiscard]] bool analogOffByOta() const noexcept;
 
     /// True when the analog domain is on and settled.
     [[nodiscard]] bool mayUseAnalogPins(std::uint32_t nowMs) const noexcept;
 
 private:
-    /// Floats every analog pin, going on past failures. Returns the first
-    /// error.
+    /// Floats every analog pin there is, going on past failures. Returns
+    /// BadArgument when an entry is null, else the first error.
     [[nodiscard]] PlatformStatus releaseAnalogPins();
 
     PowerRails& rails_;
-    std::span<IGpioPin* const> analogPins_;
+    AnalogPins analogPins_;
+    /// True while an OTA forbids power-on.
+    bool otaLocked_{false};
+    /// True when an OTA found the domain on, until it is powered again.
+    bool cutByOta_{false};
 };
 
 }  // namespace platform
