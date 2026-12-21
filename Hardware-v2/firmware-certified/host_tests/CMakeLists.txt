@@ -299,7 +299,8 @@ add_library(ble_maint
   ../components/ble_maint/src/wifi_set_request.cpp
   ../components/ble_maint/src/flat_json.cpp
   ../components/ble_maint/src/constant_time.cpp
-  ../components/ble_maint/src/hash_password_check.cpp)
+  ../components/ble_maint/src/hash_password_check.cpp
+  ../components/ble_maint/src/password_record_factory.cpp)
 target_include_directories(ble_maint PUBLIC ../components/ble_maint/include)
 target_link_libraries(ble_maint PUBLIC commands boot_core)
 
@@ -319,6 +320,13 @@ add_executable(hash_password_check_tests
 target_link_libraries(hash_password_check_tests PRIVATE ble_maint
   GTest::gtest_main)
 add_test(NAME hash_password_check_tests COMMAND hash_password_check_tests)
+
+add_executable(password_record_factory_tests
+  ble_maint/password_record_factory_tests.cpp)
+target_link_libraries(password_record_factory_tests PRIVATE ble_maint
+  GTest::gtest_main)
+add_test(NAME password_record_factory_tests
+  COMMAND password_record_factory_tests)
 
 add_executable(crc32_tests ble_maint/crc32_tests.cpp)
 target_link_libraries(crc32_tests PRIVATE ble_maint GTest::gtest_main)
