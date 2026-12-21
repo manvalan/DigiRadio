@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 637D-408A-D705-DC2A
+// uses-cert: stamp-file GOLD EDF5-C899-EBE3-51FF
 /// @file
 /// Which source is really connected to the output.
 #pragma once
@@ -12,12 +12,13 @@
 
 namespace svc {
 
-/// What is applied to the DSP.
-enum class RouteState : std::uint8_t { Pending, Routed };
+/// What is applied to the DSP. After a power-on it first needs the start-up
+/// volume (VolumeDue), then the route (Pending).
+enum class RouteState : std::uint8_t { VolumeDue, Pending, Routed };
 
 /// The one owner of the route port: it keeps the chosen source and whether
 /// the DSP really has it.
-// uses-cert: stamp GOLD 1258-54C8-7E02-D054
+// uses-cert: stamp GOLD 5329-B689-FAB2-9CB6
 class RouteKeeper {
 public:
     /// Nothing is routed yet. The route must outlive this.
@@ -38,9 +39,13 @@ public:
     /// True when exactly this source is routed.
     [[nodiscard]] bool holds(AudioSource source) const noexcept;
 
-    /// Forgets the route: the DSP was powered again.
-    // uses-cert: stamp GOLD AA08-F579-317D-C371
-    void expire() noexcept { state_ = RouteState::Pending; }
+    /// Forgets route and volume: the DSP was powered again.
+    // uses-cert: stamp GOLD B5B7-9A26-994F-0119
+    void expire() noexcept { state_ = RouteState::VolumeDue; }
+
+    /// The start-up volume is set; the route is still to write.
+    // uses-cert: stamp GOLD 58AB-0B16-FBDD-5FCB
+    void volumeApplied() noexcept { state_ = RouteState::Pending; }
 
     /// Routes the target; when refused writes the current source again, as
     /// the DSP may have taken part of the change.
@@ -53,7 +58,7 @@ private:
     ISourceRoute& route_;
     std::atomic<AudioSource> current_;
     std::atomic<AudioSource> lastRadio_;
-    RouteState state_{RouteState::Pending};
+    RouteState state_{RouteState::VolumeDue};
 };
 
 }  // namespace svc

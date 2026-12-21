@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2E86-7B18-F47F-BFD3
+// uses-cert: stamp-file GOLD 82E9-83EC-51FF-DC55
 /// @file
 /// Fake ports of the source selection; all write into one log, so that a
 /// test can check the order of the calls.
@@ -17,7 +17,7 @@ using svc::AudioSource;
 using svc::SourceError;
 
 /// One call a fake port received.
-enum class Call { Mute, Wait, Route, Unmute };
+enum class Call { Mute, Wait, Volume, Route, Unmute };
 
 /// Every call the selector made, in order.
 using CallLog = std::vector<Call>;
@@ -119,6 +119,61 @@ public:
 
 private:
     CallLog& log_;
+};
+
+/// Volume that writes down what it is set to and answers as told.
+// uses-cert: stamp GOLD 7FD4-8811-8FD1-433A
+class FakeVolume final : public svc::IVolume {
+public:
+    /// Writes into the log the test reads.
+    // uses-cert: stamp GOLD 6BDE-87C8-B9D1-C07C
+    explicit FakeVolume(CallLog& log) : log_(log) {}
+
+    /// Records the call and the level.
+    // uses-cert: stamp GOLD 8A1B-1400-2D75-1A44
+    std::expected<void, svc::VolumeError> setVolume(int db) override
+    {
+        log_.push_back(Call::Volume);
+        levelsDb.push_back(db);
+        return answer;
+    }
+
+    std::expected<void, svc::VolumeError> answer{};
+    std::vector<int> levelsDb;
+
+private:
+    CallLog& log_;
+};
+
+/// The volume the listener chose, as the test sets it.
+// uses-cert: stamp GOLD 9459-00DC-9ABD-6116
+class FakeChosenVolume final : public svc::IChosenVolume {
+public:
+    /// The level the test set.
+    // uses-cert: stamp GOLD 8EFD-7395-48F0-3B96
+    int volumeDb() const override { return db; }
+
+    int db = 0;
+};
+
+/// Every fake port of a selector, over one log.
+// uses-cert: stamp GOLD D2E5-22F9-663E-4651
+class FakeBoard {
+public:
+    /// The fakes as the selector takes them.
+    // uses-cert: stamp GOLD A7B9-2122-58BC-1D93
+    svc::SourcePorts ports()
+    {
+        return {route_, mute_, analog_, wait_, volume_, chosen_};
+    }
+
+    CallLog log_;
+    FakeRoute route_{log_};
+    FakeMute mute_{log_};
+    FakeAnalog analog_;
+    FakeWait wait_{log_};
+    FakeVolume volume_{log_};
+    FakeChosenVolume chosen_;
 };
 
 }  // namespace svc_test

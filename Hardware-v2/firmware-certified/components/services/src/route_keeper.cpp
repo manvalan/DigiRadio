@@ -17,7 +17,7 @@ bool isRadio(AudioSource source)
 
 }  // namespace
 
-// uses-cert: stamp GOLD F50F-FAEC-70CD-4F6B
+// uses-cert: stamp GOLD 3354-D43D-FF87-F459
 RouteKeeper::RouteKeeper(ISourceRoute& route, AudioSource initial)
     : route_(route),
       current_(initial),
@@ -25,7 +25,7 @@ RouteKeeper::RouteKeeper(ISourceRoute& route, AudioSource initial)
 {
 }
 
-// uses-cert: stamp GOLD BB6D-BD56-EC5F-C13E
+// uses-cert: stamp GOLD C5FC-857F-A46F-F2B4
 void RouteKeeper::accept(AudioSource source) noexcept
 {
     current_ = source;
@@ -35,13 +35,13 @@ void RouteKeeper::accept(AudioSource source) noexcept
     }
 }
 
-// uses-cert: stamp GOLD 712B-F528-05A9-DDCC
+// uses-cert: stamp GOLD 9780-99B0-927D-9C74
 bool RouteKeeper::holds(AudioSource source) const noexcept
 {
     return state_ == RouteState::Routed && source == current_;
 }
 
-// uses-cert: stamp GOLD 6874-DB6D-BD6C-CA3C
+// uses-cert: stamp GOLD A5B6-EF74-954C-333A
 std::expected<void, SourceError> RouteKeeper::route(AudioSource target)
 {
     if (route_.route(target)) {

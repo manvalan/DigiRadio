@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C366-2840-9B1A-19D0
+// uses-cert: stamp-file GOLD 485B-8F38-9ACE-7451
 /// @file
 /// Ports the source selection drives, and the errors of a selection.
 #pragma once
@@ -7,6 +7,7 @@
 #include <expected>
 
 #include "svc/audio_source.hpp"
+#include "svc/volume_port.hpp"
 
 namespace svc {
 
@@ -18,6 +19,8 @@ enum class SourceError : std::uint8_t {
     UnmuteFailed,
     /// The source cannot be listened to with this hardware role.
     Unavailable,
+    /// The start-up volume could not be set; the output stays muted.
+    VolumeFailed,
 };
 
 /// Connects one source to the audio output.
@@ -72,7 +75,7 @@ public:
 };
 
 /// The ports the source selection drives; all must outlive the selector.
-// uses-cert: stamp GOLD 6A15-4550-B81D-7FA9
+// uses-cert: stamp GOLD F425-251F-5627-3A37
 struct SourcePorts {
     /// Connects the chosen source.
     ISourceRoute& route;
@@ -82,6 +85,10 @@ struct SourcePorts {
     const IAnalogStatus& analog;
     /// Lets the mute settle.
     IWait& wait;
+    /// Sets the volume of a DSP just powered.
+    IVolume& volume;
+    /// The volume to set, before the start-up ceiling.
+    const IChosenVolume& chosen;
 };
 
 }  // namespace svc
