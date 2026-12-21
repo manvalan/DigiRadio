@@ -716,6 +716,10 @@ add_test(NAME bt_at_line_tests COMMAND bt_at_line_tests)
 add_library(radio_core
   ../components/radio_core/src/si_command.cpp
   ../components/radio_core/src/si_reply.cpp
+  ../components/radio_core/src/image_verifier.cpp
+  ../components/radio_core/src/store_image_source.cpp
+  ../components/radio_core/src/image_store_header.cpp
+  ../components/radio_core/src/image_crc32.cpp
   ../components/radio_core/src/si_read.cpp
   ../components/radio_core/src/cts_waiter.cpp
   ../components/radio_core/src/si_transport.cpp)
@@ -736,6 +740,34 @@ add_executable(si_reply_tests radio_core/si_reply_tests.cpp)
 target_include_directories(si_reply_tests PRIVATE radio_core)
 target_link_libraries(si_reply_tests PRIVATE radio_core GTest::gtest_main)
 add_test(NAME si_reply_tests COMMAND si_reply_tests)
+
+add_executable(image_store_layout_tests radio_core/image_store_layout_tests.cpp)
+target_include_directories(image_store_layout_tests PRIVATE radio_core)
+target_link_libraries(image_store_layout_tests PRIVATE radio_core
+  GTest::gtest_main)
+target_compile_definitions(image_store_layout_tests PRIVATE
+  PARTITIONS_CSV="${CMAKE_CURRENT_SOURCE_DIR}/../partitions.csv")
+add_test(NAME image_store_layout_tests COMMAND image_store_layout_tests)
+
+add_executable(image_crc32_tests radio_core/image_crc32_tests.cpp)
+target_include_directories(image_crc32_tests PRIVATE radio_core)
+target_link_libraries(image_crc32_tests PRIVATE radio_core GTest::gtest_main)
+add_test(NAME image_crc32_tests COMMAND image_crc32_tests)
+
+add_executable(image_store_header_tests radio_core/image_store_header_tests.cpp)
+target_include_directories(image_store_header_tests PRIVATE radio_core)
+target_link_libraries(image_store_header_tests PRIVATE radio_core GTest::gtest_main)
+add_test(NAME image_store_header_tests COMMAND image_store_header_tests)
+
+add_executable(store_image_source_tests radio_core/store_image_source_tests.cpp)
+target_include_directories(store_image_source_tests PRIVATE radio_core)
+target_link_libraries(store_image_source_tests PRIVATE radio_core GTest::gtest_main)
+add_test(NAME store_image_source_tests COMMAND store_image_source_tests)
+
+add_executable(image_verifier_tests radio_core/image_verifier_tests.cpp)
+target_include_directories(image_verifier_tests PRIVATE radio_core)
+target_link_libraries(image_verifier_tests PRIVATE radio_core GTest::gtest_main)
+add_test(NAME image_verifier_tests COMMAND image_verifier_tests)
 
 add_executable(cts_waiter_tests radio_core/cts_waiter_tests.cpp)
 target_include_directories(cts_waiter_tests PRIVATE radio_core platform_core)
