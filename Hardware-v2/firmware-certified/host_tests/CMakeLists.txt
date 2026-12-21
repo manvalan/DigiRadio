@@ -38,6 +38,22 @@ add_executable(ids_tests core/ids_tests.cpp)
 target_link_libraries(ids_tests PRIVATE core GTest::gtest_main)
 add_test(NAME ids_tests COMMAND ids_tests)
 
+add_executable(gpio_i2c_tests core/gpio_i2c_tests.cpp)
+target_link_libraries(gpio_i2c_tests PRIVATE core GTest::gtest_main)
+add_test(NAME gpio_i2c_tests COMMAND gpio_i2c_tests)
+
+add_executable(values_tests core/values_tests.cpp)
+target_link_libraries(values_tests PRIVATE core GTest::gtest_main)
+add_test(NAME values_tests COMMAND values_tests)
+
+add_executable(core_functions_tests core/functions_tests.cpp)
+target_link_libraries(core_functions_tests PRIVATE core GTest::gtest_main)
+add_test(NAME core_functions_tests COMMAND core_functions_tests)
+
+add_executable(secret_tests core/secret_tests.cpp)
+target_link_libraries(secret_tests PRIVATE core GTest::gtest_main)
+add_test(NAME secret_tests COMMAND secret_tests)
+
 add_executable(firmware_version_tests core/firmware_version_tests.cpp)
 target_link_libraries(firmware_version_tests PRIVATE core GTest::gtest_main)
 add_test(NAME firmware_version_tests COMMAND firmware_version_tests)
@@ -840,7 +856,10 @@ add_library(radio_core
   ../components/radio_core/src/image_streamer.cpp
   ../components/radio_core/src/boot_parts.cpp
   ../components/radio_core/src/boot_loader.cpp
-  ../components/radio_core/src/boot_sequence.cpp)
+  ../components/radio_core/src/boot_sequence.cpp
+  ../components/radio_core/src/running_application.cpp
+  ../components/radio_core/src/post_boot_plan.cpp
+  ../components/radio_core/src/post_boot_configurator.cpp)
 target_include_directories(radio_core PUBLIC ../components/radio_core/include)
 target_link_libraries(radio_core PUBLIC platform_core)
 
@@ -940,6 +959,21 @@ add_executable(image_streamer_tests radio_core/image_streamer_tests.cpp)
 target_include_directories(image_streamer_tests PRIVATE radio_core)
 target_link_libraries(image_streamer_tests PRIVATE radio_core GTest::gtest_main)
 add_test(NAME image_streamer_tests COMMAND image_streamer_tests)
+
+add_executable(property_settings_tests
+  radio_core/property_settings_tests.cpp)
+target_include_directories(property_settings_tests PRIVATE radio_core)
+target_link_libraries(property_settings_tests
+  PRIVATE radio_core GTest::gtest_main)
+add_test(NAME property_settings_tests COMMAND property_settings_tests)
+
+add_executable(post_boot_tests
+  radio_core/post_boot_plan_tests.cpp
+  radio_core/post_boot_configurator_tests.cpp
+  radio_core/boot_configuration_tests.cpp)
+target_include_directories(post_boot_tests PRIVATE radio_core)
+target_link_libraries(post_boot_tests PRIVATE radio_core GTest::gtest_main)
+add_test(NAME post_boot_tests COMMAND post_boot_tests)
 
 add_executable(boot_image_tests radio_core/boot_image_tests.cpp)
 target_include_directories(boot_image_tests PRIVATE radio_core)
