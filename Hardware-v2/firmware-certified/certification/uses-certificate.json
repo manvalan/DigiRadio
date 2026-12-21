@@ -22,13 +22,13 @@
   "level": "gold",
   "summary": {
     "module": {
-      "gold": 838
+      "gold": 845
     },
     "class": {
-      "gold": 843
+      "gold": 846
     },
     "function": {
-      "gold": 3564
+      "gold": 3577
     }
   },
   "failures": {},
@@ -44617,6 +44617,357 @@
           "certified": true,
           "stamp": "BBA2-F92A-E66B-F346",
           "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/dsp_ports/include/dsp_ports/command_call.hpp",
+      "path": "components/dsp_ports/include/dsp_ports/command_call.hpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        19
+      ],
+      "sha256": "dce696d1645bdcf77afe8b131a0ee6b93a9f7db24af2303885b1cb0a8b34551f",
+      "metrics": {
+        "length_lines": 19,
+        "max_line_width": 76,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "C6D7-C2FE-D7AE-F536",
+      "children": []
+    },
+    {
+      "kind": "module",
+      "name": "components/dsp_ports/include/dsp_ports/dsp_ports_constants.hpp",
+      "path": "components/dsp_ports/include/dsp_ports/dsp_ports_constants.hpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        13
+      ],
+      "sha256": "a8660e67f9956a1b7c558dd660ce783fb898b7cb172a1a04a64c0726893f72fd",
+      "metrics": {
+        "length_lines": 13,
+        "max_line_width": 73,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "C72A-0204-2524-FF61",
+      "children": []
+    },
+    {
+      "kind": "module",
+      "name": "components/dsp_ports/include/dsp_ports/source_route_adapter.hpp",
+      "path": "components/dsp_ports/include/dsp_ports/source_route_adapter.hpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        29
+      ],
+      "sha256": "77aede43780a234b97ddfc052b0c9441defc2fa8de26acdf8f0f676ad9555c5f",
+      "metrics": {
+        "length_lines": 29,
+        "max_line_width": 73,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "3CEF-8F02-E12C-7881",
+      "children": [
+        {
+          "kind": "class",
+          "name": "dsp_ports::SourceRouteAdapter",
+          "path": "components/dsp_ports/include/dsp_ports/source_route_adapter.hpp",
+          "language": "cpp",
+          "lines": [
+            14,
+            27
+          ],
+          "sha256": "a547b5530283e405debeed9306ec5592c66d3ac70a344a5620c9af038060c5b7",
+          "metrics": {
+            "field_count": 1,
+            "method_count": 2,
+            "length_lines": 14,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 2
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "FB83-0813-FF96-BE12",
+          "children": [
+            {
+              "kind": "function",
+              "name": "dsp_ports::SourceRouteAdapter::SourceRouteAdapter",
+              "path": "components/dsp_ports/include/dsp_ports/source_route_adapter.hpp",
+              "language": "cpp",
+              "lines": [
+                17,
+                18
+              ],
+              "sha256": "33375098ce31a131e5f008622807a13af824f4cc6f1814af0ba6d78d04e37ebb",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 2,
+                "max_line_width": 68,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "D5E5-CA7B-DCA8-8AA4",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/dsp_ports/src/command_call.cpp",
+      "path": "components/dsp_ports/src/command_call.cpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        19
+      ],
+      "sha256": "f197d1f69141bab1092e193400acfd6b700c82669c1d014a2bc504f15e97bc55",
+      "metrics": {
+        "length_lines": 19,
+        "max_line_width": 64,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "824D-FDF7-8C0E-F9A1",
+      "children": [
+        {
+          "kind": "function",
+          "name": "dsp_ports::carryOut",
+          "path": "components/dsp_ports/src/command_call.cpp",
+          "language": "cpp",
+          "lines": [
+            10,
+            17
+          ],
+          "sha256": "bdd70ed29576a593bc00712539459aec5aeba309f0211ffbb2a019e18a93c541",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 8,
+            "max_line_width": 64,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "3422-D3C1-5A6B-D36F",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/dsp_ports/src/source_route_adapter.cpp",
+      "path": "components/dsp_ports/src/source_route_adapter.cpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        44
+      ],
+      "sha256": "d6ef9a74fd5fcff52b9f23e4c68a99c64ece08c91209a01f0d3447708a175b51",
+      "metrics": {
+        "length_lines": 44,
+        "max_line_width": 73,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "1DE9-FECE-74F1-F594",
+      "children": [
+        {
+          "kind": "function",
+          "name": "dsp_ports::inputOf",
+          "path": "components/dsp_ports/src/source_route_adapter.cpp",
+          "language": "cpp",
+          "lines": [
+            13,
+            25
+          ],
+          "sha256": "3398841a2770c73bd8d740627839e6792c77763698773d6da5d00dc9631d51d3",
+          "metrics": {
+            "cyclomatic_complexity": 5,
+            "parameter_count": 1,
+            "length_lines": 13,
+            "max_line_width": 49,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 3,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "B9CF-CFBD-81FE-6C61",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "dsp_ports::routeError",
+          "path": "components/dsp_ports/src/source_route_adapter.cpp",
+          "language": "cpp",
+          "lines": [
+            28,
+            33
+          ],
+          "sha256": "b244999a3c42116a0420d821196624b681886bb577daa744bfa0c73d3596a489",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 1,
+            "length_lines": 6,
+            "max_line_width": 48,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "03CF-F73E-26F9-6FF0",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "dsp_ports::SourceRouteAdapter",
+          "path": "components/dsp_ports/src/source_route_adapter.cpp",
+          "language": "cpp",
+          "lines": [
+            37,
+            42
+          ],
+          "sha256": "8fad49872a343cebb5f42bd089a0082a017359f22e4e174372efb97ab6066a0d",
+          "metrics": {
+            "length_lines": 6
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "2B58-0E22-B89F-00B6",
+          "children": [
+            {
+              "kind": "function",
+              "name": "dsp_ports::SourceRouteAdapter::route",
+              "path": "components/dsp_ports/src/source_route_adapter.cpp",
+              "language": "cpp",
+              "lines": [
+                37,
+                42
+              ],
+              "sha256": "5a98c22c39cf756978986cf5636d1e6a2211fed59688fa6e1cb1d53281c9fac6",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 6,
+                "max_line_width": 67,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "63F1-D0D2-6FB0-AFAE",
+              "children": []
+            }
+          ]
         }
       ]
     },
@@ -133357,8 +133708,8 @@
       "path": "host_tests/dsp_core/task_bench.hpp",
       "language": "cpp",
       "lines": [
-        1,
-        45
+        2,
+        46
       ],
       "sha256": "12816c6fb6a6b40ee8e7ab6a8f4c87c67a13e786ae17f2a0ad48738c8731e905",
       "metrics": {
@@ -133381,8 +133732,8 @@
           "path": "host_tests/dsp_core/task_bench.hpp",
           "language": "cpp",
           "lines": [
-            17,
-            43
+            18,
+            44
           ],
           "sha256": "491268295323ee977abde0c536f459f7b7553d2b1367ec4276a0692d1e8499bc",
           "metrics": {
@@ -133403,7 +133754,7 @@
               "value": 1,
               "threshold": 0,
               "operator": "==",
-              "line": 17,
+              "line": 18,
               "suppressed": false
             }
           ],
@@ -133418,8 +133769,8 @@
               "path": "host_tests/dsp_core/task_bench.hpp",
               "language": "cpp",
               "lines": [
-                19,
-                25
+                20,
+                26
               ],
               "sha256": "d9d8851b47fa0ae0f7e76bc3c3b156613c1cb2d73392dcfa1ab327cd564c3839",
               "metrics": {
@@ -133449,7 +133800,7 @@
                   "value": false,
                   "threshold": true,
                   "operator": "==",
-                  "line": 19,
+                  "line": 20,
                   "suppressed": false
                 }
               ],
@@ -133465,8 +133816,8 @@
               "path": "host_tests/dsp_core/task_bench.hpp",
               "language": "cpp",
               "lines": [
-                29,
-                33
+                30,
+                34
               ],
               "sha256": "a8ddc83341fbdf8a3346f2d00b78e74bfee31bbed6ca4a53bc6147af797f2261",
               "metrics": {
@@ -133495,6 +133846,365 @@
               "children": []
             }
           ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "host_tests/dsp_ports/scripted_dsp.hpp",
+      "path": "host_tests/dsp_ports/scripted_dsp.hpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        56
+      ],
+      "sha256": "d4c5ce3c83a7b9c2bd10ded6c88c55e698d187e52a842af07cfc9dfe3f7789d1",
+      "metrics": {
+        "length_lines": 56,
+        "max_line_width": 72,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "6785-5498-3801-4084",
+      "children": [
+        {
+          "kind": "class",
+          "name": "dsp_ports::test::ScriptedDsp",
+          "path": "host_tests/dsp_ports/scripted_dsp.hpp",
+          "language": "cpp",
+          "lines": [
+            19,
+            54
+          ],
+          "sha256": "1d7e738e584fc632a54f20b099018346872fe3f294bb5fd3c2e0aa0e9aad2826",
+          "metrics": {
+            "field_count": 4,
+            "method_count": 3,
+            "length_lines": 36,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 5
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "CB56-EAF0-4A50-8801",
+          "children": [
+            {
+              "kind": "function",
+              "name": "dsp_ports::test::ScriptedDsp::ScriptedDsp",
+              "path": "host_tests/dsp_ports/scripted_dsp.hpp",
+              "language": "cpp",
+              "lines": [
+                22,
+                28
+              ],
+              "sha256": "d7bcf13c285d00f088b747dcb834dbafbc26459869b175c7e59e4415bc264874",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 2,
+                "length_lines": 7,
+                "max_line_width": 66,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 3,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "F27E-6563-DCDC-0ABA",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "dsp_ports::test::ScriptedDsp::commands",
+              "path": "host_tests/dsp_ports/scripted_dsp.hpp",
+              "language": "cpp",
+              "lines": [
+                31,
+                36
+              ],
+              "sha256": "76bb152665e4a9da9046343ea944d968f055a6e3e2fd763f6ef5acb16f964c44",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 6,
+                "max_line_width": 45,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "CAB6-0FD5-5A61-CA4B",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "dsp_ports::test::ScriptedDsp::serve",
+              "path": "host_tests/dsp_ports/scripted_dsp.hpp",
+              "language": "cpp",
+              "lines": [
+                39,
+                48
+              ],
+              "sha256": "311b7701ca8c8740fe1c3b60c0d21a163da4c0f554690e107704d32eb554adce",
+              "metrics": {
+                "cyclomatic_complexity": 3,
+                "parameter_count": 1,
+                "length_lines": 10,
+                "max_line_width": 58,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 2,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 5,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "7F78-40D1-7182-9178",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "host_tests/dsp_ports/source_route_adapter_tests.cpp",
+      "path": "host_tests/dsp_ports/source_route_adapter_tests.cpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        66
+      ],
+      "sha256": "f17df8e9c97d665af47fa52326a1bc154347a9535d878ad9a624912b0e7a2bb1",
+      "metrics": {
+        "length_lines": 66,
+        "max_line_width": 76,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "90E7-8323-C613-35F6",
+      "children": [
+        {
+          "kind": "function",
+          "name": "expectInput",
+          "path": "host_tests/dsp_ports/source_route_adapter_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            17,
+            26
+          ],
+          "sha256": "8e3d462cfd5d37c798618200687ecaf855c56a194414ceb0d38af00c86c8e9ac",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 10,
+            "max_line_width": 73,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 6,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "270B-6B68-8E93-1114",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "errorFor",
+          "path": "host_tests/dsp_ports/source_route_adapter_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            29,
+            35
+          ],
+          "sha256": "2db18e59ad8afc791ada219ef7a42f8c2fad35fb7f6e0da7737b89a21bbc9611",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 1,
+            "length_lines": 7,
+            "max_line_width": 54,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 4,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "20A4-BC9B-745B-990C",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(SourceRouteAdapter,SelectsTheInputOfTheSource)",
+          "path": "host_tests/dsp_ports/source_route_adapter_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            40,
+            46
+          ],
+          "sha256": "cf121a24cb6566aac82a10e3708eea01501101f01a6cbe329e982901f0d32d40",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 7,
+            "max_line_width": 64,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "6515-760B-7D1A-B582",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(SourceRouteAdapter,MapsTheFailures)",
+          "path": "host_tests/dsp_ports/source_route_adapter_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            49,
+            56
+          ],
+          "sha256": "22db7fd97ec515316b930aeac168bf7079a233c9a6b7089094ae1be3b8690f6f",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 8,
+            "max_line_width": 75,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "8B12-513E-8D78-9EDF",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(SourceRouteAdapter,WithoutAnAnswerFails)",
+          "path": "host_tests/dsp_ports/source_route_adapter_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            59,
+            66
+          ],
+          "sha256": "458b319ec7613c843661eee3aa22091f810e89d525fc1babccb45224720d9c23",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 8,
+            "max_line_width": 49,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "AF2D-D12E-5672-5EEC",
+          "children": []
         }
       ]
     },
@@ -168022,5 +168732,5 @@
       ]
     }
   ],
-  "certificate_id": "5E3B-D20A-F9E5-B3A4"
+  "certificate_id": "5B82-87E2-D093-F3A0"
 }
