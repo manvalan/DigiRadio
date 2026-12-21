@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7536-1BA0-6ADC-552F
+// uses-cert: stamp-file GOLD F615-D915-BE07-E962
 /// @file
 /// The ordered list of saved stations.
 #pragma once
@@ -18,7 +18,11 @@ enum class StationListError : std::uint8_t {
     Duplicate,
     SlotInUse,
     NotFound,
-    PersistFailed
+    PersistFailed,
+    /// The confirmation text of a reset is wrong.
+    NotConfirmed,
+    /// The saved list is not unreadable, so it must not be reset.
+    NotUnreadable
 };
 
 /// Saved stations in the order chosen by the listener.
