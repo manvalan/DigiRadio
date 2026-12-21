@@ -22,13 +22,13 @@
   "level": "gold",
   "summary": {
     "module": {
-      "gold": 551
+      "gold": 555
     },
     "class": {
-      "gold": 536
+      "gold": 538
     },
     "function": {
-      "gold": 2096
+      "gold": 2099
     }
   },
   "failures": {},
@@ -41742,6 +41742,175 @@
           "certified": true,
           "stamp": "364A-CD54-6FAE-20CB",
           "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/radio_shell/include/radio_shell/radio_clock.hpp",
+      "path": "components/radio_shell/include/radio_shell/radio_clock.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        27
+      ],
+      "sha256": "a2aa045c879ce7b39cd9c2af59214c73a99f952f158adef5696f307d877163a7",
+      "metrics": {
+        "length_lines": 25,
+        "max_line_width": 72,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "58A3-013A-4490-B18B",
+      "children": [
+        {
+          "kind": "class",
+          "name": "radio_shell::RadioClock",
+          "path": "components/radio_shell/include/radio_shell/radio_clock.hpp",
+          "language": "cpp",
+          "lines": [
+            15,
+            25
+          ],
+          "sha256": "7b64de57a6aab4bdb74bd7f587ef3451b92aa769e7e0c9dbf27229b76365f2ff",
+          "metrics": {
+            "field_count": 1,
+            "method_count": 2,
+            "length_lines": 11,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 2
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "DFB9-8D14-F26E-6988",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/radio_shell/src/radio_clock.cpp",
+      "path": "components/radio_shell/src/radio_clock.cpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        23
+      ],
+      "sha256": "b30699d4937b5d60f1527401ef38d0c6d4b23477369d9116e1dcb4c1bb827dd6",
+      "metrics": {
+        "length_lines": 20,
+        "max_line_width": 70,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "BEB6-824B-292F-FCD9",
+      "children": [
+        {
+          "kind": "class",
+          "name": "radio_shell::RadioClock",
+          "path": "components/radio_shell/src/radio_clock.cpp",
+          "language": "cpp",
+          "lines": [
+            12,
+            21
+          ],
+          "sha256": "0f46a300f53dfc25feeb91db07ca5c5b8b9c09a69f1ad066fae4905c77152f0b",
+          "metrics": {
+            "length_lines": 9
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "389B-C88A-3AA5-6BE4",
+          "children": [
+            {
+              "kind": "function",
+              "name": "radio_shell::RadioClock::RadioClock",
+              "path": "components/radio_shell/src/radio_clock.cpp",
+              "language": "cpp",
+              "lines": [
+                12,
+                15
+              ],
+              "sha256": "8a7df611239fc1a3b8f2f36e384fd6165c321abee2d0a5b47055b2faa3c632be",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 4,
+                "max_line_width": 70,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "405D-D5F4-3AD4-840E",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "radio_shell::RadioClock::nowMs",
+              "path": "components/radio_shell/src/radio_clock.cpp",
+              "language": "cpp",
+              "lines": [
+                18,
+                21
+              ],
+              "sha256": "f02d5852e54e037be11b131c3e8aac870163ca725f32309517e8bdb30c442e3e",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 4,
+                "max_line_width": 66,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "BAB3-E58E-6E55-A030",
+              "children": []
+            }
+          ]
         }
       ]
     },
@@ -99642,6 +99811,92 @@
     },
     {
       "kind": "module",
+      "name": "host_tests/radio_shell/radio_clock_tests.cpp",
+      "path": "host_tests/radio_shell/radio_clock_tests.cpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        22
+      ],
+      "sha256": "026d15d350e99b10523be810d8fe8ccfde7c442909d0ddfeb8b09b7296eddffb",
+      "metrics": {
+        "length_lines": 20,
+        "max_line_width": 68,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "46E0-586D-1996-1A45",
+      "children": [
+        {
+          "kind": "function",
+          "name": "TEST",
+          "path": "host_tests/radio_shell/radio_clock_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            14,
+            22
+          ],
+          "sha256": "b267da99ed6bc94d88c0e97c8ce83dde20b1ebcc4be576ad872de8da97a1b8e9",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 9,
+            "max_line_width": 68,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "210C-C8FE-A2C4-6CEE",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "host_tests/radio_shell/radio_shell_test_constants.hpp",
+      "path": "host_tests/radio_shell/radio_shell_test_constants.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        16
+      ],
+      "sha256": "a76e6543841ad425fff9a54bfa6a28272a577735e4fdb90f24940e1b83e2f184",
+      "metrics": {
+        "length_lines": 15,
+        "max_line_width": 61,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "1871-D5F9-7E0B-7A61",
+      "children": []
+    },
+    {
+      "kind": "module",
       "name": "main/app_main.cpp",
       "path": "main/app_main.cpp",
       "language": "cpp",
@@ -101307,5 +101562,5 @@
       ]
     }
   ],
-  "certificate_id": "0301-34BC-9AC1-7435"
+  "certificate_id": "4869-08F7-5882-873D"
 }
