@@ -1664,6 +1664,19 @@ void startServer()
                                       .handler = &handlePin,
                                       .user_ctx = nullptr};
     (void)httpd_register_uri_handler(server, &btPin);
+#if CONFIG_DIGIRADIO_PIN_TEST
+    // Line-test image: only the pin, BT and read-only pages, plus reboot
+    // (back to the safe image). Nothing that writes flash, U14, U7 or NVS.
+    static const httpd_uri_t pinExtra[] = {
+        {.uri = "/api/suite/report", .method = HTTP_GET, .handler = &handleSuiteReport, .user_ctx = nullptr},
+        {.uri = "/api/log", .method = HTTP_GET, .handler = &handleLog, .user_ctx = nullptr},
+        {.uri = "/api/reboot", .method = HTTP_GET, .handler = &handleReboot, .user_ctx = nullptr},
+    };
+    for (const auto& u : pinExtra) {
+        (void)httpd_register_uri_handler(server, &u);
+    }
+    return;
+#endif
     static const httpd_uri_t extra[] = {
         {.uri = "/api/si/test", .method = HTTP_GET, .handler = &handleSiTest, .user_ctx = nullptr},
         {.uri = "/api/si/result", .method = HTTP_GET, .handler = &handleSiResult, .user_ctx = nullptr},
@@ -1734,7 +1747,9 @@ void run()
     startWifi();
     startServer();
     loadFsLast();
+#if !CONFIG_DIGIRADIO_PIN_TEST
     suiteResume();
+#endif
 
 #if CONFIG_DIGIRADIO_PIN_TEST
     // Line-test image: never confirmed. Any reset rolls back to the safe one.
