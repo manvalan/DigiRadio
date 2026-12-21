@@ -1,6 +1,8 @@
-// uses-cert: stamp-file GOLD 35BC-F823-4897-6553
+// uses-cert: stamp-file GOLD 838C-E5CE-B4CA-A286
 /// @file
 /// Host tests of the DAB services and of the refresh of the radio service.
+
+#include <thread>
 
 #include <gtest/gtest.h>
 
@@ -103,4 +105,76 @@ TEST(RadioServiceDab, AnalogDroppingDropsTheList)
     expectError(status, radio::RadioError::AnalogOff);
     EXPECT_FALSE(rig.service.services().has_value());
     EXPECT_FALSE(status.health.dab.has_value());
+}
+
+/// Refresh reads the signal of the running band again, and nothing else.
+// uses-cert: stamp GOLD D422-1967-BA18-4652
+TEST(RadioServiceRefresh, ReadsTheSignalOfTheBand)
+{
+    ServiceRig rig;
+    prepare(rig);
+    const auto status = rig.service.handle(radio::command::Refresh{});
+    ASSERT_TRUE(status.outcome.has_value());
+    const std::vector<std::uint32_t> expected = {radio_test::kSeenDigrad};
+    EXPECT_EQ(rig.opcodes(), expected);
+    EXPECT_TRUE(status.health.dab.has_value());
+    EXPECT_TRUE(rig.service.services().has_value());
+}
+
+/// The same on FM.
+// uses-cert: stamp GOLD FB7B-9D4F-9A12-A649
+TEST(RadioServiceRefresh, ReadsTheFmSignal)
+{
+    ServiceRig rig;
+    ASSERT_TRUE(rig.service.handle(radio::command::Boot{radio::Band::Fm})
+                    .outcome.has_value());
+    rig.bench.journal.clear();
+    const auto status = rig.service.handle(radio::command::Refresh{});
+    const std::vector<std::uint32_t> expected = {radio_test::kSeenFmRsq};
+    EXPECT_EQ(rig.opcodes(), expected);
+    EXPECT_TRUE(status.health.fm.has_value());
+}
+
+/// With nothing booted there is nothing to read, and the last failure
+/// stays visible.
+// uses-cert: stamp GOLD E52B-0342-38F1-0FDC
+TEST(RadioServiceRefresh, KeepsTheLastFailure)
+{
+    ServiceRig rig;
+    static_cast<void>(
+        rig.service.handle(radio::command::StartService{kService}));
+    const auto status = rig.service.handle(radio::command::Refresh{});
+    EXPECT_TRUE(status.outcome.has_value());
+    EXPECT_EQ(status.health.lastError, radio::RadioError::NotReady);
+    EXPECT_EQ(rig.chip.transfers(), 0);
+    EXPECT_EQ(rig.seams.alive.beats, 2);
+}
+
+/// Refresh is a chip command too.
+// uses-cert: stamp GOLD 4F9A-FE85-6085-BA13
+TEST(RadioServiceRefresh, AnalogOffUsesNoBus)
+{
+    ServiceRig rig;
+    rig.seams.analog.on = false;
+    const auto status = rig.service.handle(radio::command::Refresh{});
+    expectError(status, radio::RadioError::AnalogOff);
+    EXPECT_EQ(rig.chip.transfers(), 0);
+}
+
+/// health() is read by other tasks while the radio task works.
+// uses-cert: stamp GOLD 28E5-7117-04CB-742E
+TEST(RadioServiceThreads, HealthIsReadWhileCommandsRun)
+{
+    ServiceRig rig;
+    std::size_t seen = 0;
+    std::thread reader([&] {
+        for (std::size_t i = 0; i < radio_test::kConcurrentReads; ++i) {
+            seen += rig.service.health().analog ? 1 : 0;
+        }
+    });
+    prepare(rig);
+    ASSERT_TRUE(rig.service.handle(radio::command::Refresh{})
+                    .outcome.has_value());
+    reader.join();
+    EXPECT_EQ(seen, radio_test::kConcurrentReads);
 }

@@ -782,6 +782,7 @@ add_test(NAME radio_service_tests COMMAND radio_service_tests)
 add_executable(radio_service_dab_tests
   radio_core/radio_service_dab_tests.cpp)
 target_include_directories(radio_service_dab_tests PRIVATE radio_core)
+find_package(Threads REQUIRED)
 target_link_libraries(radio_service_dab_tests PRIVATE radio_core
-  GTest::gtest_main)
+  GTest::gtest_main Threads::Threads)
 add_test(NAME radio_service_dab_tests COMMAND radio_service_dab_tests)

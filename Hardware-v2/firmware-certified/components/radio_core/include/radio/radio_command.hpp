@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CC14-A675-064C-026A
+// uses-cert: stamp-file GOLD 6DAA-2A6B-D77B-BF9A
 /// @file
 /// What the radio task can be asked to do.
 #pragma once
@@ -50,6 +50,11 @@ struct StartService {
 // uses-cert: stamp GOLD 9A99-4CB5-E197-AD77
 struct StopService {};
 
+/// Read the signal of the running band again, for the health. Ok, with
+/// nothing to do, when no application runs.
+// uses-cert: stamp GOLD A88D-90FD-E498-852C
+struct Refresh {};
+
 /// Hold the chip in reset. Works with the analog side off too.
 // uses-cert: stamp GOLD BE49-1C2F-5337-200D
 struct Shutdown {};
@@ -60,6 +65,7 @@ struct Shutdown {};
 using RadioCommand = std::variant<command::Boot, command::TuneFm,
                                    command::TuneDab, command::LoadServices,
                                    command::StartService,
-                                   command::StopService, command::Shutdown>;
+                                   command::StopService, command::Refresh,
+                                   command::Shutdown>;
 
 }  // namespace radio

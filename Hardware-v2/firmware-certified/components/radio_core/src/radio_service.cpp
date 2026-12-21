@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 291E-7085-E188-9A26
+// uses-cert: stamp-file GOLD CACA-8BA9-43AD-7CBA
 /// @file
 /// The radio service.
 
@@ -35,11 +35,16 @@ RadioService::RadioService(const RadioParts& parts)
     publish();
 }
 
-// uses-cert: stamp GOLD AFD7-DD07-7A88-4C65
+// uses-cert: stamp GOLD 1C06-5254-4A99-A1BE
 CommandStatus RadioService::handle(const RadioCommand& command)
 {
     const RadioStatus outcome = gated(command);
-    box_.record(outcome);
+    // A refresh that works says nothing about the command that failed.
+    if (std::holds_alternative<command::Refresh>(command)) {
+        box_.noteFailure(outcome);
+    } else {
+        box_.record(outcome);
+    }
     publish();
     alive_.beat();
     return {outcome, box_.health()};
