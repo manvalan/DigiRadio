@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7FFF-BFE6-A638-ACDF
+// uses-cert: stamp-file GOLD 6F1E-BE20-059D-63FE
 /// @file
 /// The station list, kept in the key-value store.
 #pragma once
@@ -16,7 +16,7 @@ namespace svc {
 enum class StationLoadError : std::uint8_t { ReadFailed, Corrupt };
 
 /// Station list in RAM, backed by the stored blob.
-// uses-cert: stamp GOLD 894D-686C-21CE-BB4C
+// uses-cert: stamp GOLD F71D-C1DD-4513-C880
 class StationStore {
 public:
     /// Starts empty; load() brings in the saved list.
@@ -36,6 +36,11 @@ public:
     /// Deletes the station at this position and saves the list.
     [[nodiscard]] std::expected<void, StationListError> removeAt(
         std::size_t index);
+
+
+    /// Moves a station to another position and saves the list.
+    [[nodiscard]] std::expected<void, StationListError> reorder(
+        std::size_t from, std::size_t to);
 
 private:
     /// Writes the changed list and only then makes it the current one.

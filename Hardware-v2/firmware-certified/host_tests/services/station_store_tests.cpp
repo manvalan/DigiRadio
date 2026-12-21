@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F9A8-8C02-1489-72B5
+// uses-cert: stamp-file GOLD 5830-61F0-CCEF-D8C3
 /// @file
 /// Tests of the station list kept in the key-value store.
 #include <gtest/gtest.h>
@@ -182,6 +182,28 @@ TEST(StationStoreTest, RemovesAndSavesOrKeepsTheList)
     EXPECT_EQ(order(store), orderOf(0U, kThird, kFourth));
     const std::size_t writes = flash.state().writes;
     EXPECT_EQ(store.removeAt(kFewStations).error(),
+              StationListError::NotFound);
+    EXPECT_EQ(flash.state().writes, writes);
+}
+
+/// A move is saved; a failed or refused move leaves list and flash.
+// uses-cert: stamp GOLD 21C7-DE1F-97F9-C2D5
+TEST(StationStoreTest, ReordersAndSavesOrKeepsTheList)
+{
+    FakeKeyValueStore flash;
+    StationStore store(flash);
+    fillFew(store);
+    ASSERT_TRUE(store.reorder(0, kThird).has_value());
+    EXPECT_EQ(order(store), orderOf(1U, kThird, 0U, kFourth));
+    StationStore reloaded(flash);
+    ASSERT_TRUE(reloaded.load().has_value());
+    EXPECT_EQ(order(reloaded), order(store));
+    flash.state().writeFailure = svc::StoreError::WriteFailed;
+    EXPECT_EQ(store.reorder(kThird, 0).error(),
+              StationListError::PersistFailed);
+    EXPECT_EQ(order(store), orderOf(1U, kThird, 0U, kFourth));
+    const std::size_t writes = flash.state().writes;
+    EXPECT_EQ(store.reorder(0, kFewStations).error(),
               StationListError::NotFound);
     EXPECT_EQ(flash.state().writes, writes);
 }

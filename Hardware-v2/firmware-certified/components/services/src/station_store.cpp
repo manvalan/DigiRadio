@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7AE2-8797-BB78-9F63
+// uses-cert: stamp-file GOLD 9776-E5E0-D64E-3258
 /// @file
 /// Loading and saving of the station list.
 
@@ -13,10 +13,10 @@
 
 namespace svc {
 
-// uses-cert: stamp GOLD BCA2-92ED-583F-59AB
+// uses-cert: stamp GOLD 987D-D9BB-4B44-9F37
 StationStore::StationStore(IKeyValueStore& store) : store_(store) {}
 
-// uses-cert: stamp GOLD 02A5-30A9-11FE-FCD1
+// uses-cert: stamp GOLD CBF3-7F7B-9F3E-5DAA
 std::expected<void, StationLoadError> StationStore::load()
 {
     list_ = StationList{};
@@ -35,13 +35,13 @@ std::expected<void, StationLoadError> StationStore::load()
     return {};
 }
 
-// uses-cert: stamp GOLD 3B52-0AFF-01C1-553A
+// uses-cert: stamp GOLD 0959-7254-9EBF-8A46
 const std::vector<Station>& StationStore::list() const
 {
     return list_.stations();
 }
 
-// uses-cert: stamp GOLD 2E16-234A-6707-39B0
+// uses-cert: stamp GOLD BBCD-611B-3F3D-C51D
 std::expected<void, StationListError> StationStore::add(Station station)
 {
     StationList next = list_;
@@ -51,7 +51,7 @@ std::expected<void, StationListError> StationStore::add(Station station)
     return commit(std::move(next));
 }
 
-// uses-cert: stamp GOLD B010-C588-9946-184E
+// uses-cert: stamp GOLD D57A-0F8C-C9AE-B04E
 std::expected<void, StationListError> StationStore::removeAt(std::size_t index)
 {
     StationList next = list_;
@@ -61,7 +61,18 @@ std::expected<void, StationListError> StationStore::removeAt(std::size_t index)
     return commit(std::move(next));
 }
 
-// uses-cert: stamp GOLD 1739-DC2F-B387-733D
+// uses-cert: stamp GOLD 10C9-79D8-EDD0-416F
+std::expected<void, StationListError> StationStore::reorder(std::size_t from,
+                                                            std::size_t to)
+{
+    StationList next = list_;
+    if (const auto moved = next.reorder(from, to); !moved) {
+        return moved;
+    }
+    return commit(std::move(next));
+}
+
+// uses-cert: stamp GOLD BC2C-80BA-5BFB-9379
 std::expected<void, StationListError> StationStore::commit(StationList next)
 {
     if (!store_.write(kStationsKey, StationBlobCodec::encode(next))) {
