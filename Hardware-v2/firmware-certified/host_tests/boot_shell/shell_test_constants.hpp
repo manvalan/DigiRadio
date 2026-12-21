@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D484-EFDA-D95A-C3E7
+// uses-cert: stamp-file GOLD 4E89-FBBC-4892-38D6
 /// @file
 /// Constants used only by the boot-shell host tests: byte patterns, image
 /// offsets and the ESP-IDF error codes the fakes return.
@@ -131,5 +131,14 @@ constexpr std::uint32_t kConfirmPeriodsForWindow = 600;
 
 /// Extra periods the confirm task tests run after the window.
 constexpr std::size_t kExtraPeriods = 5;
+
+/// Distance from the largest uptime at which the wrap test starts, in ms.
+constexpr std::uint32_t kWrapMarginMs = 500;
+
+/// A time far past every wait of the station, in ms.
+constexpr std::uint32_t kFarFutureMs = 1000000;
+
+/// Joins seen after the first one and two refused retries.
+constexpr std::size_t kJoinsAfterTwoRetries = 3;
 
 }  // namespace boot_shell_test

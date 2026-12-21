@@ -1,12 +1,13 @@
-// uses-cert: stamp-file GOLD 6FE4-60B8-0795-9941
+// uses-cert: stamp-file GOLD 40FB-CF10-DD00-134C
 /// @file
-/// Tests of WifiStation on the fake Wi-Fi seam: start, join, the reconnection
-/// delays from ReconnectPolicy, and the link events.
+/// Tests of WifiStation on the fake Wi-Fi seam: start, join, and the
+/// reconnection sampled at each tick with the delays of ReconnectPolicy.
 #include <gtest/gtest.h>
 
 #include <algorithm>
 #include <cstddef>
 #include <cstdint>
+#include <limits>
 #include <string>
 #include <utility>
 #include <vector>
@@ -31,13 +32,6 @@ boot::WifiCredentials validCredentials()
     auto made = boot::WifiCredentials::create(boot_shell_test::kTestSsid,
                                               boot_shell_test::kTestPassphrase);
     return std::move(*made);
-}
-
-/// Call that the seam records when the reconnection waits the given delay.
-// uses-cert: stamp GOLD 3B7B-4428-6DFB-93F5
-std::string joinAfterCall(std::uint32_t delayMs)
-{
-    return "joinAfter:" + std::to_string(delayMs);
 }
 
 /// Number of entries of the call log that equal the given one.
@@ -66,17 +60,15 @@ protected:
 
 }  // namespace
 
-// uses-cert: stamp GOLD 2009-7F75-3A33-DF87
-TEST_F(WifiStationFixture, ConnectStartsConfiguresSubscribesThenJoins)
+// uses-cert: stamp GOLD 70AB-4618-2DBA-7B99
+TEST_F(WifiStationFixture, ConnectStartsConfiguresThenJoins)
 {
     connectValid();
 
     const std::vector<std::string> expected{
         "start",
         "power:" + std::to_string(boot::kWifiTxPowerQuarterDbm),
-        std::string("configure:") + boot_shell_test::kTestSsid,
-        "subscribe",
-        "join"};
+        std::string("configure:") + boot_shell_test::kTestSsid, "join"};
     EXPECT_EQ(api_.state.calls, expected);
 }
 
@@ -153,53 +145,118 @@ TEST_F(WifiStationFixture, NotConnectedWithoutAnAddress)
     EXPECT_TRUE(station_.ipAddress().empty());
 }
 
-// uses-cert: stamp GOLD 7E1E-6991-5D00-CFF7
+// uses-cert: stamp GOLD 9E93-3F75-8A3A-DA97
 TEST_F(WifiStationFixture, ConnectedOnceTheAddressIsObtained)
 {
     connectValid();
 
-    api_.raiseLinkUp(boot_shell_test::kTestAddress);
+    api_.setAddress(boot_shell_test::kTestAddress);
 
     EXPECT_TRUE(station_.isConnected());
     EXPECT_EQ(station_.ipAddress(), boot_shell_test::kTestAddress);
 }
 
-// uses-cert: stamp GOLD 4EAA-3C8C-5F53-5A50
+// uses-cert: stamp GOLD 33F7-D1E7-D093-101D
+TEST_F(WifiStationFixture, TickBeforeConnectNeverJoins)
+{
+    station_.tick(0);
+    station_.tick(boot_shell_test::kFarFutureMs);
+
+    EXPECT_EQ(countCalls(api_.state.calls, "join"), 0U);
+}
+
+// uses-cert: stamp GOLD C167-601C-8951-75C6
+TEST_F(WifiStationFixture, TickWhileConnectedNeverJoinsAgain)
+{
+    connectValid();
+    api_.setAddress(boot_shell_test::kTestAddress);
+
+    station_.tick(0);
+    station_.tick(boot_shell_test::kFarFutureMs);
+
+    EXPECT_EQ(countCalls(api_.state.calls, "join"), 1U);
+}
+
+// uses-cert: stamp GOLD C1D9-ADD2-78F9-F7CB
 TEST_F(WifiStationFixture, LinkLossRetriesAfterTheBaseDelay)
 {
     connectValid();
 
-    api_.raiseLinkDown();
+    station_.tick(0);
+    station_.tick(boot::kReconnectBaseDelayMs - 1);
+    EXPECT_EQ(countCalls(api_.state.calls, "join"), 1U);
 
-    EXPECT_EQ(api_.state.calls.back(),
-              joinAfterCall(boot::kReconnectBaseDelayMs));
+    station_.tick(boot::kReconnectBaseDelayMs);
+    EXPECT_EQ(countCalls(api_.state.calls, "join"), 2U);
 }
 
-// uses-cert: stamp GOLD EA81-D60A-9355-21AA
+// uses-cert: stamp GOLD C7B3-DEA3-FE69-1C6C
 TEST_F(WifiStationFixture, RetryDelaysGrowAndStopAtTheCap)
 {
     connectValid();
-    std::uint32_t expected = boot::kReconnectBaseDelayMs;
+    station_.tick(0);
+    std::uint32_t now = 0;
+    std::uint32_t wait = boot::kReconnectBaseDelayMs;
 
     for (std::size_t step = 0; step < boot_shell_test::kBackoffSteps;
          ++step) {
-        api_.raiseLinkDown();
-        EXPECT_EQ(api_.state.calls.back(), joinAfterCall(expected));
-        expected = std::min(expected * boot::kReconnectGrowthFactor,
-                            boot::kReconnectMaxDelayMs);
+        station_.tick(now + wait - 1);
+        EXPECT_EQ(countCalls(api_.state.calls, "join"), step + 1);
+        now += wait;
+        station_.tick(now);
+        EXPECT_EQ(countCalls(api_.state.calls, "join"), step + 2);
+        wait = std::min(wait * boot::kReconnectGrowthFactor,
+                        boot::kReconnectMaxDelayMs);
     }
 }
 
-// uses-cert: stamp GOLD 6625-C3F3-79B0-7280
+// uses-cert: stamp GOLD 0CD9-69A0-5F71-C09D
 TEST_F(WifiStationFixture, LinkUpRestartsTheBackoff)
 {
     connectValid();
-    api_.raiseLinkDown();
-    api_.raiseLinkDown();
-    api_.raiseLinkUp(boot_shell_test::kTestAddress);
+    station_.tick(0);
+    station_.tick(boot::kReconnectBaseDelayMs);
+    api_.setAddress(boot_shell_test::kTestAddress);
+    station_.tick(boot_shell_test::kFarFutureMs);
+    api_.clearAddress();
+    const std::uint32_t lost = boot_shell_test::kFarFutureMs + 1;
+    station_.tick(lost);
+    const std::size_t before = countCalls(api_.state.calls, "join");
 
-    api_.raiseLinkDown();
+    station_.tick(lost + boot::kReconnectBaseDelayMs - 1);
+    EXPECT_EQ(countCalls(api_.state.calls, "join"), before);
 
-    EXPECT_EQ(api_.state.calls.back(),
-              joinAfterCall(boot::kReconnectBaseDelayMs));
+    station_.tick(lost + boot::kReconnectBaseDelayMs);
+    EXPECT_EQ(countCalls(api_.state.calls, "join"), before + 1);
+}
+
+// uses-cert: stamp GOLD FE53-4A4D-3FFD-0FBB
+TEST_F(WifiStationFixture, RetryWaitSurvivesTheUptimeWrap)
+{
+    connectValid();
+    const std::uint32_t start = std::numeric_limits<std::uint32_t>::max() -
+                                boot_shell_test::kWrapMarginMs;
+    const std::uint32_t due = start + boot::kReconnectBaseDelayMs;
+
+    station_.tick(start);
+    station_.tick(std::numeric_limits<std::uint32_t>::max());
+    EXPECT_EQ(countCalls(api_.state.calls, "join"), 1U);
+
+    station_.tick(due);
+    EXPECT_EQ(countCalls(api_.state.calls, "join"), 2U);
+}
+
+// uses-cert: stamp GOLD 3161-F5DB-61DC-B095
+TEST_F(WifiStationFixture, RefusedRetryJoinIsTriedAgainAtTheNextDelay)
+{
+    connectValid();
+    api_.state.faults.join = boot_shell_test::kEspErrInvalidState;
+    station_.tick(0);
+
+    station_.tick(boot::kReconnectBaseDelayMs);
+    station_.tick(boot::kReconnectBaseDelayMs +
+                  boot::kReconnectBaseDelayMs * boot::kReconnectGrowthFactor);
+
+    EXPECT_EQ(countCalls(api_.state.calls, "join"),
+              boot_shell_test::kJoinsAfterTwoRetries);
 }
