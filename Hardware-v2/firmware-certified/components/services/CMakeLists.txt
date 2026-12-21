@@ -17,7 +17,8 @@ list(APPEND srcs "src/playback_state.cpp"
 list(APPEND srcs src/source_selector.cpp)
 
 # Alarms (10.11-10.12).
-list(APPEND srcs "src/alarm.cpp")
+list(APPEND srcs "src/alarm.cpp"
+     "src/alarm_schedule.cpp")
 
 idf_component_register(SRCS ${srcs} INCLUDE_DIRS "include"
                        PRIV_REQUIRES ble_maint)
