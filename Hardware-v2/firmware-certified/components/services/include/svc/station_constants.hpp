@@ -1,10 +1,12 @@
-// uses-cert: stamp-file GOLD 3AB6-B772-C009-E70A
+// uses-cert: stamp-file GOLD A710-98B9-6F9D-FAE5
 /// @file
 /// Limits of the saved stations and of the preset keys.
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+
+#include "svc/tune_target_constants.hpp"
 
 namespace svc {
 
@@ -34,24 +36,27 @@ inline constexpr std::size_t kStationBlobCountOffset = 1;
 inline constexpr std::size_t kStationBlobHeaderBytes = 2;
 
 /// Bytes of a 32-bit field (little endian) and bits of one byte.
-inline constexpr std::size_t kStationBlobWordBytes = 4;
-inline constexpr std::size_t kStationBlobByteBits = 8;
+inline constexpr std::size_t kStationBlobWordBytes = kWordBytes;
+inline constexpr std::size_t kStationBlobByteBits = kByteBits;
 
-/// Offsets inside one record. The target is the FM frequency in kHz or
-/// the DAB table index; each optional field has a flag before it; the name
-/// is padded with zeros to its longest length.
-inline constexpr std::size_t kStationBandOffset = 0;
-inline constexpr std::size_t kStationTargetOffset = 1;
-inline constexpr std::size_t kStationHasSidOffset = 5;
-inline constexpr std::size_t kStationSidOffset = 6;
-inline constexpr std::size_t kStationHasCidOffset = 10;
-inline constexpr std::size_t kStationCidOffset = 11;
+/// Offsets inside one record. It starts with the stored tuning target; each
+/// optional field has a flag before it; the name is padded with zeros to its
+/// longest length.
+inline constexpr std::size_t kStationBandOffset = kTargetBandOffset;
+inline constexpr std::size_t kStationTargetOffset = kTargetValueOffset;
+inline constexpr std::size_t kStationHasSidOffset = kTargetHasSidOffset;
+inline constexpr std::size_t kStationSidOffset = kTargetSidOffset;
+inline constexpr std::size_t kStationHasCidOffset = kTargetHasCidOffset;
+inline constexpr std::size_t kStationCidOffset = kTargetCidOffset;
 inline constexpr std::size_t kStationHasSlotOffset = 15;
 inline constexpr std::size_t kStationSlotOffset = 16;
 inline constexpr std::size_t kStationNameLengthOffset = 17;
 inline constexpr std::size_t kStationNameOffset = 18;
 inline constexpr std::size_t kStationRecordBytes =
     kStationNameOffset + kMaxStationNameBytes;
+
+/// Text the caller sends to confirm the reset of an unreadable list.
+inline constexpr char kStationsResetConfirmation[] = "erase-stations";
 
 /// Key of the stored station list.
 inline constexpr char kStationsKey[] = "stations";

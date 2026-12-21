@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9165-840E-3079-5B51
+// uses-cert: stamp-file GOLD C23E-079F-7527-C9E4
 /// @file
 /// The endpoints of the saved stations over a fake store.
 
@@ -197,34 +197,34 @@ TEST_F(StationEndpointTest, DeniedCommandsDoNotReachTheStore)
     EXPECT_EQ(store.calls.mutations, 0U);
 }
 
-// uses-cert: stamp GOLD BAC8-A2E1-7BFC-F6E7
+// uses-cert: stamp GOLD 86C6-4141-455D-C4C2
 TEST_F(StationEndpointTest, ListIsUnavailableUntilLoaded)
 {
-    store.isLoaded = false;
+    store.saved = svc::StationListCondition::NotLoaded;
 
     expectNotLoaded(stations.handle(requestOf(HttpMethod::Get)));
 }
 
-// uses-cert: stamp GOLD BCB5-3164-69E9-2501
+// uses-cert: stamp GOLD 7FE3-2DEC-D2A9-DE6C
 TEST_F(StationEndpointTest, AddIsUnavailableUntilLoaded)
 {
-    store.isLoaded = false;
+    store.saved = svc::StationListCondition::NotLoaded;
 
     expectNotLoaded(post(stations, kStationBody));
 }
 
-// uses-cert: stamp GOLD 44E2-C78E-A52B-E895
+// uses-cert: stamp GOLD C748-989C-9C2F-90BE
 TEST_F(StationEndpointTest, RemoveIsUnavailableUntilLoaded)
 {
-    store.isLoaded = false;
+    store.saved = svc::StationListCondition::NotLoaded;
 
     expectNotLoaded(post(removal, kIndexBody));
 }
 
-// uses-cert: stamp GOLD 5951-E09F-06B0-C4EC
+// uses-cert: stamp GOLD 7549-E16D-F57F-C232
 TEST_F(StationEndpointTest, ReorderIsUnavailableUntilLoaded)
 {
-    store.isLoaded = false;
+    store.saved = svc::StationListCondition::NotLoaded;
 
     expectNotLoaded(post(reorder, kMoveBody));
 }

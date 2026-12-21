@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3BA6-88F8-F70C-5F93
+// uses-cert: stamp-file GOLD B2DC-64AC-CE0A-74A4
 /// @file
 /// Checks and accessors of the playback state.
 
@@ -13,42 +13,44 @@
 
 namespace svc {
 
-// uses-cert: stamp GOLD 52A5-B3DD-6B1D-1D13
+// uses-cert: stamp GOLD A4D4-2B41-047F-22A7
 std::expected<PlaybackState, PlaybackError> PlaybackState::create(
-    std::optional<std::uint8_t> lastStation, int volumeDb, AudioSource source)
+    std::optional<TuneTarget> lastStation, int volumeDb, AudioSource source)
 {
-    if (volumeDb < kVolumeMinDb || volumeDb > kVolumeMaxDb) {
+    const bool volumeFits =
+        volumeDb >= kVolumeMinDb && volumeDb <= kVolumeMaxDb;
+    if (!volumeFits || (lastStation && !checkTuneTarget(*lastStation))) {
         return std::unexpected(PlaybackError::OutOfRange);
     }
     return PlaybackState(lastStation, volumeDb, source);
 }
 
-// uses-cert: stamp GOLD F621-E763-68FB-E37C
-std::optional<std::uint8_t> PlaybackState::lastStation() const noexcept
+// uses-cert: stamp GOLD F01E-E288-78DA-B41D
+std::optional<TuneTarget> PlaybackState::lastStation() const noexcept
 {
     return lastStation_;
 }
 
-// uses-cert: stamp GOLD D467-F135-4FA5-DF72
+// uses-cert: stamp GOLD 567A-252F-A560-5C5E
 int PlaybackState::volumeDb() const noexcept { return volumeDb_; }
 
-// uses-cert: stamp GOLD 3086-B2BB-8FFE-39F8
+// uses-cert: stamp GOLD 9B54-B2BB-7F26-FC6D
 AudioSource PlaybackState::source() const noexcept { return source_; }
 
-// uses-cert: stamp GOLD 3B4D-4E15-1FE6-DDCC
-PlaybackState::PlaybackState(std::optional<std::uint8_t> lastStation,
+// uses-cert: stamp GOLD 37FC-C97D-E8CB-17D8
+PlaybackState::PlaybackState(std::optional<TuneTarget> lastStation,
                              int volumeDb, AudioSource source)
     : lastStation_(lastStation), volumeDb_(volumeDb), source_(source)
 {
 }
 
-// uses-cert: stamp GOLD 6EF6-5E93-6632-9FD9
+// uses-cert: stamp GOLD F19A-B85A-6B54-3DDE
 PlaybackState PlaybackState::defaults()
 {
     return PlaybackState(std::nullopt, kDefaultVolumeDb, AudioSource::Fm);
 }
 
-// uses-cert: stamp GOLD 46CB-676A-4282-DD47
+// uses-cert: stamp GOLD 691A-7A6F-A712-AEAD
 PlaybackState PlaybackState::atStartupVolume() const
 {
     return PlaybackState(lastStation_,
