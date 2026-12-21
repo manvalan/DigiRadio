@@ -1029,6 +1029,7 @@ add_library(radio_shell_logic
   ../components/radio_shell/src/heartbeat_alive.cpp
   ../components/radio_shell/src/mailbox_slots.cpp
   ../components/radio_shell/src/radio_mailbox.cpp
+  ../components/radio_shell/src/radio_task.cpp
   ../components/radio_shell/src/radio_clock.cpp
   ../components/radio_shell/src/radio_delay.cpp
   ../components/radio_shell/src/store_flash_reader.cpp)
@@ -1544,3 +1545,9 @@ add_executable(service_list_box_tests radio_core/service_list_box_tests.cpp)
 target_link_libraries(service_list_box_tests PRIVATE radio_core
   GTest::gtest_main Threads::Threads)
 add_test(NAME service_list_box_tests COMMAND service_list_box_tests)
+
+add_executable(radio_task_tests radio_shell/radio_task_tests.cpp)
+target_include_directories(radio_task_tests PRIVATE radio_core)
+target_link_libraries(radio_task_tests PRIVATE radio_shell_logic
+  GTest::gtest_main Threads::Threads)
+add_test(NAME radio_task_tests COMMAND radio_task_tests)

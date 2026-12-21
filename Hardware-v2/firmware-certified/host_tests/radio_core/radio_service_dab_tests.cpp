@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FB7C-F225-FDC3-4BA8
+// uses-cert: stamp-file GOLD 1363-3216-DC96-EF9E
 /// @file
 /// Host tests of the DAB services and of the refresh of the radio service.
 
@@ -164,15 +164,35 @@ TEST(RadioServiceDab, AnalogDroppingDropsTheList)
     EXPECT_FALSE(status.health.dab.has_value());
 }
 
+/// The list is read by the refresh that finds it ready, not before.
+// uses-cert: stamp GOLD 248B-2B7B-2B0B-F3CA
+TEST(RadioServiceRefresh, ReadsTheListOnceTheChipHasIt)
+{
+    ServiceRig rig;
+    ASSERT_TRUE(rig.service
+                    .handle(radio::command::TuneDab{*radio::DabChannel::
+                        fromIndex(radio_test::kLastIndex)})
+                    .outcome.has_value());
+    ASSERT_TRUE(rig.service.handle(radio::command::Refresh{})
+                    .outcome.has_value());
+    EXPECT_FALSE(rig.service.services().has_value());
+    rig.chip.announceList();
+    ASSERT_TRUE(rig.service.handle(radio::command::Refresh{})
+                    .outcome.has_value());
+    ASSERT_TRUE(rig.service.services().has_value());
+    EXPECT_EQ(rig.service.services()->services().size(), 2);
+}
+
 /// Refresh reads the signal of the running band again, and nothing else.
-// uses-cert: stamp GOLD D422-1967-BA18-4652
+// uses-cert: stamp GOLD F894-F192-4E72-18B8
 TEST(RadioServiceRefresh, ReadsTheSignalOfTheBand)
 {
     ServiceRig rig;
     prepare(rig);
     const auto status = rig.service.handle(radio::command::Refresh{});
     ASSERT_TRUE(status.outcome.has_value());
-    const std::vector<std::uint32_t> expected = {radio_test::kSeenDigrad};
+    const std::vector<std::uint32_t> expected = {radio_test::kSeenDigrad,
+                                                 radio_test::kSeenEvents};
     EXPECT_EQ(rig.opcodes(), expected);
     EXPECT_TRUE(status.health.dab.has_value());
     EXPECT_TRUE(rig.service.services().has_value());

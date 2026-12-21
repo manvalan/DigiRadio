@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4828-5808-A07C-A35D
+// uses-cert: stamp-file GOLD C325-6769-4B65-6E2A
 /// @file
 /// Test doubles of the radio service: a chip that boots either band and
 /// answers the tuners, the analog side and the watchdog.
@@ -23,7 +23,7 @@ namespace radio_test {
 
 /// The boot chip, made to run the application that was loaded and to answer
 /// the status and list queries of the tuners.
-// uses-cert: stamp GOLD 08DB-AD9A-8720-A08B
+// uses-cert: stamp GOLD 4F1D-3702-FCFA-A751
 class ServiceChip final : public platform::ISpiDevice {
 public:
     /// The inner chip must outlive this one.
@@ -37,6 +37,10 @@ public:
     /// From now on the list says it is longer than one read can carry.
     // uses-cert: stamp GOLD 92CB-02E0-7C0A-2369
     void announceHugeList() noexcept { hugeList_ = true; }
+
+    /// From now on the chip says a new service list is ready, once.
+    // uses-cert: stamp GOLD 9356-AA2C-F5FF-120F
+    void announceList() noexcept { listNews_ = true; }
 
     /// From now on no tune ever ends: STCINT stays low.
     // uses-cert: stamp GOLD 9C82-4B22-1118-8325
@@ -83,8 +87,8 @@ private:
         }
     }
 
-    // uses-cert: stamp GOLD 65F6-FB5B-9AE5-550A
-    void dress(std::span<std::uint8_t> in) const
+    // uses-cert: stamp GOLD 64EF-1D0A-7E83-6B2C
+    void dress(std::span<std::uint8_t> in)
     {
         in[1] |= stc_;
         if (last_ == kSeenFmRsq) {
@@ -93,8 +97,23 @@ private:
         if (last_ == kSeenDigrad) {
             copy(kDigradReply, in);
         }
+        if (last_ == kSeenEvents) {
+            tellNews(in);
+        }
         if (last_ == kSeenServiceList) {
             describeList(in);
+        }
+    }
+
+    // uses-cert: stamp GOLD 3ACA-50D8-9E47-7435
+    void tellNews(std::span<std::uint8_t> in)
+    {
+        std::ranges::fill(in, std::uint8_t{0});
+        const std::span head{kReplyHead};
+        copy(head, in);
+        if (in.size() > head.size()) {
+            in[head.size()] = listNews_ ? kListNewsBit : 0;
+            listNews_ = false;
         }
     }
 
@@ -123,6 +142,7 @@ private:
     std::uint8_t last_ = 0;
     std::uint8_t stc_ = kStcBit;
     bool hugeList_ = false;
+    bool listNews_ = false;
     std::function<void()> hook_;
 };
 
