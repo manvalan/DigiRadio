@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5830-61F0-CCEF-D8C3
+// uses-cert: stamp-file GOLD 77CE-1790-834E-A22F
 /// @file
 /// Tests of the station list kept in the key-value store.
 #include <gtest/gtest.h>
@@ -206,4 +206,19 @@ TEST(StationStoreTest, ReordersAndSavesOrKeepsTheList)
     EXPECT_EQ(store.reorder(0, kFewStations).error(),
               StationListError::NotFound);
     EXPECT_EQ(flash.state().writes, writes);
+}
+
+/// The store works through the port the network endpoints use.
+// uses-cert: stamp GOLD 0BFD-CF94-92B7-911F
+TEST(StationStoreTest, WorksThroughThePort)
+{
+    FakeKeyValueStore flash;
+    StationStore store(flash);
+    svc::IStationStore& port = store;
+    ASSERT_TRUE(port.add(numbered(0)).has_value());
+    ASSERT_TRUE(port.add(numbered(1)).has_value());
+    ASSERT_TRUE(port.reorder(0, 1).has_value());
+    ASSERT_TRUE(port.removeAt(0).has_value());
+    ASSERT_EQ(port.list().size(), 1);
+    EXPECT_EQ(port.list()[0].fmKhz(), numbered(0).fmKhz());
 }

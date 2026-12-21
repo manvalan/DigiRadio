@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6F1E-BE20-059D-63FE
+// uses-cert: stamp-file GOLD 6AD4-CFFA-45B9-FCB7
 /// @file
 /// The station list, kept in the key-value store.
 #pragma once
@@ -9,6 +9,7 @@
 
 #include "svc/key_value_store.hpp"
 #include "svc/station_list.hpp"
+#include "svc/station_store_port.hpp"
 
 namespace svc {
 
@@ -16,8 +17,8 @@ namespace svc {
 enum class StationLoadError : std::uint8_t { ReadFailed, Corrupt };
 
 /// Station list in RAM, backed by the stored blob.
-// uses-cert: stamp GOLD F71D-C1DD-4513-C880
-class StationStore {
+// uses-cert: stamp GOLD CA2A-1CBD-F2C8-97F4
+class StationStore final : public IStationStore {
 public:
     /// Starts empty; load() brings in the saved list.
     explicit StationStore(IKeyValueStore& store);
@@ -27,20 +28,19 @@ public:
     [[nodiscard]] std::expected<void, StationLoadError> load();
 
     /// The stations, first to last.
-    [[nodiscard]] const std::vector<Station>& list() const;
+    [[nodiscard]] const std::vector<Station>& list() const override;
 
     /// Appends a station and saves the list.
-    [[nodiscard]] std::expected<void, StationListError> add(Station station);
-
+    [[nodiscard]] std::expected<void, StationListError> add(
+        Station station) override;
 
     /// Deletes the station at this position and saves the list.
     [[nodiscard]] std::expected<void, StationListError> removeAt(
-        std::size_t index);
-
+        std::size_t index) override;
 
     /// Moves a station to another position and saves the list.
     [[nodiscard]] std::expected<void, StationListError> reorder(
-        std::size_t from, std::size_t to);
+        std::size_t from, std::size_t to) override;
 
 private:
     /// Writes the changed list and only then makes it the current one.
