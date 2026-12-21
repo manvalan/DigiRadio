@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F8DC-0A94-071F-AD0F
+// uses-cert: stamp-file GOLD E061-862A-E180-1D3D
 /// @file
 /// Values of the ESP-IDF interface the boot shell depends on: result codes,
 /// partition subtypes and the reset-cause table size.
@@ -14,6 +14,31 @@ constexpr std::int32_t kEspOk = 0;
 
 /// Result code of a lookup that finds nothing (ESP_ERR_NOT_FOUND).
 constexpr std::int32_t kEspErrNotFound = 0x105;
+
+/// Result code of an NVS read whose buffer is too small for the stored value
+/// (ESP_ERR_NVS_INVALID_LENGTH). It is how an over-long stored text shows.
+constexpr std::int32_t kEspErrNvsInvalidLength = 0x110B;
+
+/// Bytes of the SSID field of the ESP-IDF station configuration, terminator
+/// included (its array holds 32 bytes).
+constexpr std::size_t kIdfSsidFieldBytes = 32;
+
+/// Bytes of the passphrase field of the ESP-IDF station configuration,
+/// terminator included (its array holds 64 bytes).
+constexpr std::size_t kIdfPasswordFieldBytes = 64;
+
+/// Result code of a generic failure (ESP_FAIL).
+constexpr std::int32_t kEspFail = -1;
+
+/// Host of the loopback probe: the board probes its own HTTP server.
+constexpr char kLoopbackHost[] = "127.0.0.1";
+
+/// Bytes of the text of an IPv4 address, terminator included.
+constexpr std::size_t kIpv4TextBytes = 16;
+
+/// Microseconds in one millisecond, to convert the delays of the boot path
+/// into the units of the ESP-IDF timers.
+constexpr std::uint64_t kMicrosPerMilli = 1000;
 
 /// Partition reference that means "no partition" (a null partition pointer).
 constexpr std::uintptr_t kNoPartitionRef = 0;

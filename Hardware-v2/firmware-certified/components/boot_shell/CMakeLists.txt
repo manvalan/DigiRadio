@@ -12,6 +12,20 @@ idf_component_register(
         "src/idf_reset_api.cpp"
         "src/idf_gpio_api.cpp"
         "src/idf_restart_api.cpp"
+        "src/idf_wifi_api.cpp"
+        "src/idf_http_api.cpp"
+        "src/idf_http_exchange.cpp"
+        "src/nvs_read_only_session.cpp"
+        "src/safe_wifi_credentials.cpp"
+        "src/wifi_station.cpp"
+        "src/endpoint_route.cpp"
+        "src/upload_route.cpp"
+        "src/exchange_body_reader.cpp"
+        "src/http_answer.cpp"
+        "src/http_status_line.cpp"
+        "src/http_server.cpp"
+        "src/health_probe.cpp"
     INCLUDE_DIRS "include"
     REQUIRES boot_core esp_partition app_update nvs_flash driver esp_system
-             freertos)
+             freertos esp_wifi esp_netif esp_event esp_http_server
+             esp_http_client esp_timer)

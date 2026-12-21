@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9C08-858D-5F92-BEB2
+// uses-cert: stamp-file GOLD 5F3A-C02C-130E-1B3B
 /// @file
 /// Port and paths of the HTTP endpoints used by the boot path.
 #pragma once
@@ -19,6 +19,9 @@ constexpr char kOtaPath[] = "/api/system/ota";
 
 /// Endpoint that asks the device to start the safe image.
 constexpr char kRecoveryPath[] = "/api/recovery/safe";
+
+/// Size in bytes of the blocks in which a firmware image is streamed.
+constexpr std::size_t kOtaChunkBytes = 4096;
 
 /// HTTP status code of a successful answer.
 constexpr std::uint16_t kHttpStatusOk = 200;

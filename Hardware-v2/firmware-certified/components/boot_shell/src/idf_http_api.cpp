@@ -1,0 +1,87 @@
+// uses-cert: stamp-file GOLD 2992-6572-252E-5A1D
+/// @file
+/// ESP-IDF forwarders of the HTTP server seam: start, register, loopback GET.
+
+#include "boot_shell/idf_http_api.hpp"
+
+#include <cstdint>
+#include <expected>
+#include <string>
+#include <string_view>
+
+#include "boot/http_types.hpp"
+#include "boot_shell/esp_constants.hpp"
+#include "boot_shell/esp_http_api.hpp"
+#include "boot_shell/esp_http_handler.hpp"
+#include "boot_shell/esp_result.hpp"
+#include "boot_shell/esp_values.hpp"
+#include "boot_shell/idf_http_exchange.hpp"
+#include "esp_http_client.h"
+#include "esp_http_server.h"
+
+namespace boot_shell {
+
+namespace {
+
+/// Runs the handler of a route for one request the ESP-IDF server received.
+// uses-cert: stamp GOLD E002-8374-0A0A-8645
+esp_err_t dispatchRequest(httpd_req_t* request)
+{
+    auto* handler = static_cast<IEspHttpHandler*>(request->user_ctx);
+    IdfHttpExchange exchange(request);
+    handler->onRequest(exchange);
+    return ESP_OK;
+}
+
+/// Address of the path on the loopback host and port.
+// uses-cert: stamp GOLD 3453-2742-3E79-F9F5
+std::string loopbackUrl(std::uint16_t port, std::string_view path)
+{
+    return std::string("http://") + kLoopbackHost + ":" +
+           std::to_string(port) + std::string(path);
+}
+
+}  // namespace
+
+// uses-cert: stamp GOLD 360C-D20E-4670-010A
+EspResult<void> IdfHttpApi::start(std::uint16_t port)
+{
+    httpd_config_t config = HTTPD_DEFAULT_CONFIG();
+    config.server_port = port;
+    return statusOf(httpd_start(&server_, &config));
+}
+
+// uses-cert: stamp GOLD F1EB-81B9-48C9-4CE7
+EspResult<void> IdfHttpApi::registerRoute(std::string_view path,
+                                          boot::HttpMethod method,
+                                          IEspHttpHandler& handler)
+{
+    httpd_uri_t uri{};
+    uri.uri = path.data();
+    uri.method = method == boot::HttpMethod::Get ? HTTP_GET : HTTP_POST;
+    uri.handler = dispatchRequest;
+    uri.user_ctx = &handler;
+    return statusOf(httpd_register_uri_handler(server_, &uri));
+}
+
+// uses-cert: stamp GOLD CE0F-7EA1-9B1C-435E
+EspResult<std::uint16_t> IdfHttpApi::requestStatus(std::uint16_t port,
+                                                   std::string_view path) const
+{
+    const std::string url = loopbackUrl(port, path);
+    esp_http_client_config_t config{};
+    config.url = url.c_str();
+    esp_http_client_handle_t client = esp_http_client_init(&config);
+    if (client == nullptr) {
+        return std::unexpected(kEspFail);
+    }
+    const EspCode result = esp_http_client_perform(client);
+    const int status = esp_http_client_get_status_code(client);
+    static_cast<void>(esp_http_client_cleanup(client));
+    if (result != kEspOk) {
+        return std::unexpected(result);
+    }
+    return static_cast<std::uint16_t>(status);
+}
+
+}  // namespace boot_shell

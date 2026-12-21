@@ -141,7 +141,17 @@ add_library(boot_shell_logic
   ../components/boot_shell/src/idf_ota_sink.cpp
   ../components/boot_shell/src/idf_boot_control.cpp
   ../components/boot_shell/src/nvs_reset_history.cpp
-  ../components/boot_shell/src/idf_boot_button.cpp)
+  ../components/boot_shell/src/idf_boot_button.cpp
+  ../components/boot_shell/src/nvs_read_only_session.cpp
+  ../components/boot_shell/src/safe_wifi_credentials.cpp
+  ../components/boot_shell/src/wifi_station.cpp
+  ../components/boot_shell/src/endpoint_route.cpp
+  ../components/boot_shell/src/upload_route.cpp
+  ../components/boot_shell/src/exchange_body_reader.cpp
+  ../components/boot_shell/src/http_server.cpp
+  ../components/boot_shell/src/health_probe.cpp
+  ../components/boot_shell/src/http_answer.cpp
+  ../components/boot_shell/src/http_status_line.cpp)
 target_include_directories(boot_shell_logic PUBLIC
   ../components/boot_shell/include)
 target_link_libraries(boot_shell_logic PUBLIC boot_core)
@@ -151,6 +161,8 @@ add_library(boot_shell_fakes
   boot_shell/fake_esp_ota_api.cpp
   boot_shell/fake_esp_nvs_api.cpp
   boot_shell/fake_esp_board.cpp
+  boot_shell/fake_esp_wifi_api.cpp
+  boot_shell/fake_esp_http_api.cpp
   boot_shell/scripted_slot_table.cpp)
 target_include_directories(boot_shell_fakes PUBLIC boot_shell)
 target_link_libraries(boot_shell_fakes PUBLIC boot_shell_logic GTest::gtest)
@@ -186,6 +198,38 @@ add_test(NAME idf_boot_button_tests COMMAND idf_boot_button_tests)
 add_executable(esp_result_tests boot_shell/esp_result_tests.cpp)
 target_link_libraries(esp_result_tests PRIVATE boot_shell_fakes GTest::gtest_main)
 add_test(NAME esp_result_tests COMMAND esp_result_tests)
+
+add_executable(safe_wifi_credentials_tests
+  boot_shell/safe_wifi_credentials_tests.cpp)
+target_link_libraries(safe_wifi_credentials_tests PRIVATE boot_shell_fakes
+  GTest::gtest_main)
+add_test(NAME safe_wifi_credentials_tests COMMAND safe_wifi_credentials_tests)
+
+add_executable(wifi_station_tests boot_shell/wifi_station_tests.cpp)
+target_link_libraries(wifi_station_tests PRIVATE boot_shell_fakes
+  GTest::gtest_main)
+add_test(NAME wifi_station_tests COMMAND wifi_station_tests)
+
+add_executable(http_server_tests boot_shell/http_server_tests.cpp)
+target_link_libraries(http_server_tests PRIVATE boot_shell_fakes
+  GTest::gtest_main)
+add_test(NAME http_server_tests COMMAND http_server_tests)
+
+add_executable(exchange_body_reader_tests
+  boot_shell/exchange_body_reader_tests.cpp)
+target_link_libraries(exchange_body_reader_tests PRIVATE boot_shell_fakes
+  GTest::gtest_main)
+add_test(NAME exchange_body_reader_tests COMMAND exchange_body_reader_tests)
+
+add_executable(health_probe_tests boot_shell/health_probe_tests.cpp)
+target_link_libraries(health_probe_tests PRIVATE boot_shell_fakes
+  GTest::gtest_main)
+add_test(NAME health_probe_tests COMMAND health_probe_tests)
+
+add_executable(http_status_line_tests boot_shell/http_status_line_tests.cpp)
+target_link_libraries(http_status_line_tests PRIVATE boot_shell_fakes
+  GTest::gtest_main)
+add_test(NAME http_status_line_tests COMMAND http_status_line_tests)
 
 add_test(NAME partitions_match_firmware
   COMMAND ${CMAKE_COMMAND} -E compare_files

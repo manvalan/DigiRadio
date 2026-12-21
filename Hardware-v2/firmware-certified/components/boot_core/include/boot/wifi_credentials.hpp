@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2F75-E14B-3DB5-152F
+// uses-cert: stamp-file GOLD 6A86-2821-BBB0-B64B
 /// @file
 /// Wi-Fi network name and passphrase, checked once when they are built.
 #pragma once
@@ -16,7 +16,10 @@ enum class CredError {
     SsidEmpty,
     SsidTooLong,
     PassphraseTooShort,
-    PassphraseTooLong
+    PassphraseTooLong,
+    SsidMissing,
+    PassphraseMissing,
+    StoreUnavailable
 };
 
 /// Valid Wi-Fi credentials. An object exists only when both values passed

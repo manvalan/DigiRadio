@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9310-B989-65DE-2669
+// uses-cert: stamp-file GOLD A4ED-FBD4-6E34-FCD8
 /// @file
 /// Reasons why a command of the boot path fails.
 #pragma once
@@ -14,7 +14,8 @@ enum class BootError {
     RejectFailed,
     ConnectFailed,
     BodyReadFailed,
-    SlotReadFailed
+    SlotReadFailed,
+    ListenFailed
 };
 
 }  // namespace boot

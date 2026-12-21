@@ -1,17 +1,26 @@
-// uses-cert: stamp-file GOLD 0D67-28AB-E93B-0593
+// uses-cert: stamp-file GOLD 1F2F-6444-F1A3-AE82
 /// @file
 /// ESP-IDF forwarders of the NVS seam. Each method is one ESP-IDF call.
 
 #include "boot_shell/idf_nvs_api.hpp"
 
+#include <cstddef>
 #include <cstdint>
+#include <span>
 
 #include "boot_shell/esp_result.hpp"
 #include "nvs.h"
+#include "nvs_flash.h"
 
 namespace boot_shell {
 
-// uses-cert: stamp GOLD F092-24D4-7982-1355
+// uses-cert: stamp GOLD 4B2E-56A1-D2FD-94A2
+EspResult<void> IdfNvsApi::initialize()
+{
+    return statusOf(nvs_flash_init());
+}
+
+// uses-cert: stamp GOLD 2598-9960-BEF5-EEF7
 EspResult<NvsSessionId> IdfNvsApi::open(const char* name, NvsAccess access)
 {
     const auto mode = static_cast<std::uint8_t>(access);
@@ -21,13 +30,13 @@ EspResult<NvsSessionId> IdfNvsApi::open(const char* name, NvsAccess access)
     return valueOf(code, session);
 }
 
-// uses-cert: stamp GOLD 73C7-375C-4CB6-F4D8
+// uses-cert: stamp GOLD AAF6-808C-5979-8A45
 void IdfNvsApi::close(NvsSessionId session)
 {
     nvs_close(session);
 }
 
-// uses-cert: stamp GOLD 9DF4-4C3F-4667-A40D
+// uses-cert: stamp GOLD 430C-FC99-1443-1533
 EspResult<std::uint8_t> IdfNvsApi::getU8(NvsSessionId session,
                                          const char* key)
 {
@@ -36,14 +45,24 @@ EspResult<std::uint8_t> IdfNvsApi::getU8(NvsSessionId session,
     return valueOf(code, value);
 }
 
-// uses-cert: stamp GOLD C64B-4624-B3D1-8FEE
+// uses-cert: stamp GOLD 4412-98F8-ED56-C4D2
+EspResult<std::size_t> IdfNvsApi::getString(NvsSessionId session,
+                                            const char* key,
+                                            std::span<char> buffer)
+{
+    std::size_t bytes = buffer.size();
+    const EspCode code = nvs_get_str(session, key, buffer.data(), &bytes);
+    return valueOf(code, bytes);
+}
+
+// uses-cert: stamp GOLD 1A69-0D02-5168-5A38
 EspResult<void> IdfNvsApi::setU8(NvsSessionId session, const char* key,
                                  std::uint8_t value)
 {
     return statusOf(nvs_set_u8(session, key, value));
 }
 
-// uses-cert: stamp GOLD B532-1EF8-46EB-78CA
+// uses-cert: stamp GOLD AF00-EFB4-D7B8-419B
 EspResult<void> IdfNvsApi::commit(NvsSessionId session)
 {
     return statusOf(nvs_commit(session));

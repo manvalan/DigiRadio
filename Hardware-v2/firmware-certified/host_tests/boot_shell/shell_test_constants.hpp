@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 08FE-564A-4D7B-F217
+// uses-cert: stamp-file GOLD 53A3-0EF3-8B05-CFDD
 /// @file
 /// Constants used only by the boot-shell host tests: byte patterns, image
 /// offsets and the ESP-IDF error codes the fakes return.
@@ -68,5 +68,29 @@ constexpr std::int32_t kNegativeChipCode = -1;
 
 /// Pin level that the BOOT button reads when it is released.
 constexpr std::uint8_t kReleasedLevel = 1;
+
+/// Network name used by the Wi-Fi tests as a valid stored value.
+constexpr char kTestSsid[] = "home-net";
+
+/// Passphrase used by the Wi-Fi tests as a valid stored value.
+constexpr char kTestPassphrase[] = "secret-pass";
+
+/// Address the station reports once it has joined, in the tests.
+constexpr char kTestAddress[] = "192.168.1.20";
+
+/// Number of routes the HTTP server registers: health, upload and recovery.
+constexpr std::size_t kBootRouteCount = 3;
+
+/// Number of loopback probes the repeated-GET test sends.
+constexpr std::size_t kRepeatedProbes = 1000;
+
+/// Number of failed joins the backoff test observes in a row.
+constexpr std::size_t kBackoffSteps = 8;
+
+/// Size of a deliberately small read buffer, so that a body needs blocks.
+constexpr std::size_t kTinyBlockBytes = 2;
+
+/// Body of the request that the body-reader test streams in blocks.
+constexpr char kStreamedBody[] = "abcde";
 
 }  // namespace boot_shell_test
