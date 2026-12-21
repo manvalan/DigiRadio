@@ -1010,6 +1010,16 @@ target_link_libraries(playback_memory_tests PRIVATE svc_playback
   GTest::gtest_main)
 add_test(NAME playback_memory_tests COMMAND playback_memory_tests)
 
+add_executable(locked_playback_memory_tests
+  services_shell/locked_playback_memory_tests.cpp
+  ../components/services_shell/src/locked_playback_memory.cpp)
+target_include_directories(locked_playback_memory_tests PRIVATE
+  ../components/services_shell/include)
+target_link_libraries(locked_playback_memory_tests PRIVATE svc_playback
+  GTest::gtest_main)
+add_test(NAME locked_playback_memory_tests
+  COMMAND locked_playback_memory_tests)
+
 # Source selection (10.7).
 add_library(svc_source
   ../components/services/src/source_selector.cpp)

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6378-77AA-27D8-8827
+// uses-cert: stamp-file GOLD F190-810A-2CA3-1180
 /// @file
 /// Values used by the tests of the playback memory.
 #pragma once
@@ -47,6 +47,9 @@ constexpr std::uint32_t kShortGapMs = 3000;
 
 /// A time just before the 32 bit millisecond counter wraps.
 constexpr std::uint32_t kNearWrapMs = 4294967000U;
+
+/// Calls each task makes in the concurrency test.
+constexpr std::size_t kConcurrentCalls = 1000;
 
 /// A volume above the start-up limit.
 constexpr int kLoudVolumeDb = -5;
