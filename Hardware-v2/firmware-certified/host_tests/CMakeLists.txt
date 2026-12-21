@@ -563,6 +563,7 @@ add_library(dsp_core
   ../components/dsp_core/src/adau_boot.cpp
   ../components/dsp_core/src/adau_registers.cpp
   ../components/dsp_core/src/audio_controls.cpp
+  ../components/dsp_core/src/big_endian.cpp
   ../components/dsp_core/src/biquad.cpp
   ../components/dsp_core/src/dsp_run_state.cpp
   ../components/dsp_core/src/dsp_service.cpp
@@ -580,10 +581,15 @@ add_library(dsp_core
   ../components/dsp_core/src/register_span.cpp
   ../components/dsp_core/src/safeload.cpp
   ../components/dsp_core/src/safeload_writer.cpp
+  ../components/dsp_core/src/sigma_bridge_core.cpp
+  ../components/dsp_core/src/sigma_parser.cpp
+  ../components/dsp_core/src/sigma_policy.cpp
+  ../components/dsp_core/src/sigma_protocol.cpp
   ../components/dsp_core/src/spi_adau_bus.cpp
   ../components/dsp_core/src/spi_frame.cpp
   ../components/dsp_core/src/volume_ramp.cpp
-  ../components/dsp_core/src/volume_readback.cpp)
+  ../components/dsp_core/src/volume_readback.cpp
+  ../components/dsp_core/src/zone_fit.cpp)
 target_include_directories(dsp_core PUBLIC ../components/dsp_core/include)
 target_link_libraries(dsp_core PUBLIC platform_core)
 
@@ -603,6 +609,8 @@ add_executable(dsp_core_tests
   dsp_core/program_loader_tests.cpp
   dsp_core/safeload_tests.cpp
   dsp_core/safeload_writer_tests.cpp
+  dsp_core/sigma_bridge_tests.cpp
+  dsp_core/sigma_parser_tests.cpp
   dsp_core/spi_frame_tests.cpp)
 target_include_directories(dsp_core_tests PRIVATE
   ${CMAKE_CURRENT_SOURCE_DIR})
