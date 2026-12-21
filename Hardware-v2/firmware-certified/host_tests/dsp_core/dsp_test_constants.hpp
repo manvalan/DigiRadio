@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 25C8-EE8E-CDCE-83AE
+// uses-cert: stamp-file GOLD F0C5-CD0B-24DF-D6E6
 /// @file
 /// Expected values of the ADAU1452 host tests, kept here so that the test
 /// sources hold no number.
@@ -268,10 +268,19 @@ constexpr unsigned kByteWidth = 8;
 constexpr std::array<std::uint8_t, 4> kParameterBytes{0x00, 0x00, 0x01, 0x23};
 constexpr std::array<std::uint8_t, 4> kOneWordBytes{0x00, 0x00, 0x00, 0x01};
 
-/// NVS names of the per-board option, as the legacy firmware wrote them.
+/// NVS names of the per-board option, as the legacy firmware wrote them
+/// (board_v2::setEspI2sDisabled, safe image /api/board/esp-i2s).
 constexpr std::string_view kBoardNamespaceName = "board";
 constexpr std::string_view kEspI2sOffKeyName = "esp_i2s_off";
 constexpr std::size_t kNvsNameLimit = 15;
+
+/// Names that health and diag show: the tokens of the safe image endpoint,
+/// and where the value came from.
+constexpr std::string_view kOnName = "on";
+constexpr std::string_view kOffName = "off";
+constexpr std::string_view kReadName = "read";
+constexpr std::string_view kAbsentName = "absent";
+constexpr std::string_view kReadErrorName = "read_error";
 
 /// Registers just after SERIAL_BYTE_5_0, and bytes of a long memory write.
 constexpr std::uint16_t kAfterSerialByte = 0xF215;
@@ -308,5 +317,19 @@ constexpr std::uint8_t kUntouched = 0x77;
 /// time is repeated on purpose.
 constexpr std::uint32_t kAnalogOnMs = 1000;
 constexpr std::uint32_t kAnalogSettleWaitMs = 100;
+
+
+/// Ticks of the DSP service: enough to show that nothing repeats.
+constexpr std::uint32_t kManyTicks = 100;
+
+/// Health tokens of the service states, repeated on purpose.
+constexpr std::string_view kAnalogOffText = "analog_off";
+constexpr std::string_view kBootingText = "booting";
+constexpr std::string_view kLoadingText = "loading";
+constexpr std::string_view kRunningText = "running";
+constexpr std::string_view kFailedText = "failed";
+
+/// Status reads that end a successful bring-up: PLL, core and serial port.
+constexpr std::size_t kFinalStatusReads = 3;
 
 }  // namespace dsp::test
