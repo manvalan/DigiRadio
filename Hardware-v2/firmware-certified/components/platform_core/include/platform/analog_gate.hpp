@@ -1,10 +1,11 @@
-// uses-cert: stamp-file GOLD 5B41-BA22-CEAB-A74E
+// uses-cert: stamp-file GOLD 8972-C120-6757-4C7D
 /// @file
 /// Keeps the ESP32 pins wired to the analog domain floating while it is off.
 #pragma once
 
 #include <algorithm>
 #include <array>
+#include <atomic>
 #include <cstddef>
 #include <cstdint>
 #include <span>
@@ -44,7 +45,12 @@ static_assert(!containsPin(kAnalogDomainPins, kPinBootButton));
 
 /// Orders the power switch and the analog pins so that the ESP32 never
 /// powers the unpowered chips through its GPIOs.
-// uses-cert: stamp GOLD CC04-DB04-6CAC-29AF
+///
+/// One task at a time may command the gate; any task may call its const
+/// queries meanwhile. The grant of mayUseAnalogPins is withdrawn before the
+/// first pin floats, but a task already between asking and driving a pin is
+/// not waited for.
+// uses-cert: stamp GOLD 0EBB-B4A9-2BB5-CA85
 class AnalogGate {
 public:
     /// One pin for each entry of kAnalogDomainPins.
@@ -60,12 +66,14 @@ public:
     {
     }
 
-    /// Cuts the analog power, then floats every analog pin. Every step runs
+    /// Cuts the analog power, then floats every analog pin, whose use is
+    /// refused from before the first one until a power-on. Every step runs
     /// even after a failure. A failure to cut the power is returned first,
     /// then BadArgument for a null entry, then the first pin error.
     [[nodiscard]] PlatformStatus bootSafe();
 
-    /// Floats every analog pin, then cuts the analog power. Every step runs
+    /// Refuses the use of the analog pins, floats every one, then cuts the
+    /// analog power; the refusal lasts until a power-on. Every step runs
     /// even after a failure. BadArgument for a null entry is returned first,
     /// then the first pin error, then a failure to cut the power.
     [[nodiscard]] PlatformStatus shutDown();
@@ -92,7 +100,8 @@ public:
     /// True while the analog domain is powered, settled or not.
     [[nodiscard]] bool analogEnabled() const noexcept;
 
-    /// True when the analog domain is on and settled.
+    /// True when the analog domain is on and settled, and the pins were not
+    /// floated since the latest power-on command.
     [[nodiscard]] bool mayUseAnalogPins(std::uint32_t nowMs) const noexcept;
 
     /// Times the domain went from off to on since boot. A driver that sees
@@ -101,8 +110,9 @@ public:
     [[nodiscard]] std::uint32_t powerCycles() const noexcept;
 
 private:
-    /// Floats every analog pin there is, going on past failures. Returns
-    /// BadArgument when an entry is null, else the first error.
+    /// Refuses the use of the pins, then floats every analog pin there is,
+    /// going on past failures. Returns BadArgument when an entry is null,
+    /// else the first error.
     [[nodiscard]] PlatformStatus releaseAnalogPins();
 
     /// Bookkeeping of a power-on that succeeded: newCycles is 1 when the
@@ -112,11 +122,13 @@ private:
     PowerRails& rails_;
     AnalogPins analogPins_;
     /// True while an OTA forbids power-on.
-    bool otaLocked_{false};
+    std::atomic<bool> otaLocked_{false};
     /// True when an OTA found the domain on, until it is powered again.
-    bool cutByOta_{false};
+    std::atomic<bool> cutByOta_{false};
     /// Off-to-on transitions since boot.
-    std::uint32_t powerCycles_{0};
+    std::atomic<std::uint32_t> powerCycles_{0};
+    /// True from the floating of the pins until the next power-on command.
+    std::atomic<bool> pinsWithdrawn_{false};
 };
 
 }  // namespace platform
