@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5284-9B7B-42E6-9D92
+// uses-cert: stamp-file GOLD CE0C-C2CE-6B63-D1A7
 /// @file
 /// Host tests of the radio delay: the tick arithmetic.
 
@@ -25,44 +25,46 @@ std::uint32_t ticksFor(std::uint32_t ms, std::uint32_t periodMs)
 
 }  // namespace
 
-/// A wait shorter than a tick still waits one tick.
-// uses-cert: stamp GOLD 2FCF-7F94-3017-705D
-TEST(RadioDelayTest, WaitsOneTickForAWaitShorterThanATick)
+/// A wait shorter than a tick spans two: the first may end at once.
+// uses-cert: stamp GOLD 42A6-1A75-029B-D42C
+TEST(RadioDelayTest, WaitsTwoTicksForAWaitShorterThanATick)
 {
-    EXPECT_EQ(ticksFor(kShortWaitMs, kSlowTickMs), 1U);
+    EXPECT_EQ(ticksFor(kShortWaitMs, kSlowTickMs), kShortSlowTicks);
 }
 
-/// A wait that ends inside a tick is rounded up.
-// uses-cert: stamp GOLD 2EBB-615F-AB2E-62FB
-TEST(RadioDelayTest, RoundsUpToWholeTicks)
+/// A wait that ends inside a tick is rounded up, plus the spare tick.
+// uses-cert: stamp GOLD 130C-F400-83E7-97CB
+TEST(RadioDelayTest, RoundsUpToWholeTicksPlusOne)
 {
     EXPECT_EQ(ticksFor(kUnevenWaitMs, kSlowTickMs), kUnevenSlowTicks);
 }
 
-/// A wait of whole ticks gets no extra tick.
-// uses-cert: stamp GOLD 7E79-7274-B489-F22F
-TEST(RadioDelayTest, KeepsAWholeNumberOfTicks)
+/// A wait of whole ticks gets the spare tick too.
+// uses-cert: stamp GOLD 0924-6DBA-8380-DA3C
+TEST(RadioDelayTest, AddsTheSpareTickToAWholeNumberOfTicks)
 {
     EXPECT_EQ(ticksFor(kEvenWaitMs, kSlowTickMs), kEvenSlowTicks);
 }
 
-/// At 1000 Hz a millisecond is a tick.
-// uses-cert: stamp GOLD 5337-43B8-0544-A1FD
-TEST(RadioDelayTest, CountsOneTickPerMillisecondAtAThousandHertz)
+/// At 1000 Hz a wait of n milliseconds asks for n + 1 ticks.
+// uses-cert: stamp GOLD 1CC4-F34C-F6FC-6BB7
+TEST(RadioDelayTest, AsksForOneSpareTickAtAThousandHertz)
 {
-    EXPECT_EQ(ticksFor(kShortWaitMs, kFastTickMs), kShortWaitMs);
+    EXPECT_EQ(ticksFor(kShortWaitMs, kFastTickMs), kShortFastTicks);
 }
 
-/// A wait of zero asks for no tick.
-// uses-cert: stamp GOLD E9F2-482C-CA9A-2F4C
+/// A wait of zero asks for no tick at either rate.
+// uses-cert: stamp GOLD 0B9C-257D-790B-B5E2
 TEST(RadioDelayTest, AsksForNoTickForAZeroWait)
 {
     EXPECT_EQ(ticksFor(0, kSlowTickMs), 0U);
+    EXPECT_EQ(ticksFor(0, kFastTickMs), 0U);
 }
 
-/// The rounding does not overflow at the longest wait.
-// uses-cert: stamp GOLD FB2B-3EE9-1064-65B4
-TEST(RadioDelayTest, RoundsTheLongestWaitWithoutOverflow)
+/// Neither the rounding nor the spare tick overflows at the longest wait.
+// uses-cert: stamp GOLD DD3E-5220-C2B0-F2C1
+TEST(RadioDelayTest, KeepsTheLongestWaitWithoutOverflow)
 {
     EXPECT_EQ(ticksFor(kLongestWaitMs, kSlowTickMs), kLongestSlowTicks);
+    EXPECT_EQ(ticksFor(kLongestWaitMs, kFastTickMs), kLongestFastTicks);
 }

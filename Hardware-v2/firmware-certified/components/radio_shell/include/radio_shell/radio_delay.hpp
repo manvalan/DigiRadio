@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 90D4-47DF-F911-A974
+// uses-cert: stamp-file GOLD 78BF-91B0-FEE4-0C7C
 /// @file
 /// Wait of the radio code, counted in whole RTOS ticks.
 #pragma once
@@ -11,13 +11,14 @@
 namespace radio_shell {
 
 /// Delay of the radio over the tick seam, which must outlive it.
-// uses-cert: stamp GOLD 4274-184B-3306-8E06
+// uses-cert: stamp GOLD 77F7-87F2-A79C-FA2B
 class RadioDelay final : public radio::IDelay {
 public:
     /// Waits through the given seam.
     explicit RadioDelay(IRtosTickApi& rtos) noexcept;
 
-    /// Waits ms rounded up to whole ticks: a non-zero wait is never 0 ticks.
+    /// Waits at least ms: ms rounded up to whole ticks plus one, because n
+    /// ticks of the RTOS last between n - 1 and n. Zero stays zero.
     void waitMs(std::uint32_t ms) override;
 
 private:
