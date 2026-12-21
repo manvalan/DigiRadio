@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2B1A-07C0-4216-6F96
+// uses-cert: stamp-file GOLD A1F7-89D3-E0D7-5387
 /// @file
 /// Tests of HttpServer on the fake HTTP seam: the three routes, the listening
 /// state, and the served-request rule behind isResponding().
@@ -15,6 +15,7 @@
 #include "boot_shell/idf_ota_sink.hpp"
 #include "fake_boot_parts.hpp"
 #include "board_rigs.hpp"
+#include "concurrent_reader.hpp"
 #include "fake_esp_http_api.hpp"
 #include "shell_fixture.hpp"
 #include "shell_test_constants.hpp"
@@ -238,4 +239,41 @@ TEST_F(HttpServerFixture, OtaRouteRefusesAnEmptyBodyWithoutWriting)
     EXPECT_EQ(*status, boot::kHttpStatusBadRequest);
     EXPECT_EQ(control_.selects, 0);
     EXPECT_EQ(control_.restarts, 0);
+}
+
+/// The health source asks from another task while the server task starts
+/// listening and answers: ThreadSanitizer must find no race.
+// uses-cert: stamp GOLD F59E-B626-3909-C66A
+TEST_F(HttpServerFixture, RespondingIsReadWhileARequestIsServed)
+{
+    auto reader = boot_shell_test::readUntilTrue(
+        [this] { return server_.isResponding(); });
+    startServer();
+    FakeHttpExchange exchange{std::string()};
+
+    const auto status =
+        http_.deliver(HttpMethod::Get, boot::kHealthPath, exchange);
+    reader.request_stop();
+    reader.join();
+
+    ASSERT_TRUE(status.has_value());
+    EXPECT_TRUE(server_.isResponding());
+}
+
+/// The same for the upload route, which has its own flag.
+// uses-cert: stamp GOLD D3A1-C20D-732B-8930
+TEST_F(HttpServerFixture, RespondingIsReadWhileAnUploadIsAnswered)
+{
+    startServer();
+    auto reader = boot_shell_test::readUntilTrue(
+        [this] { return server_.isResponding(); });
+    FakeHttpExchange exchange{std::string()};
+
+    const auto status =
+        http_.deliver(HttpMethod::Post, boot::kOtaPath, exchange);
+    reader.request_stop();
+    reader.join();
+
+    ASSERT_TRUE(status.has_value());
+    EXPECT_TRUE(server_.isResponding());
 }

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5D07-B3CF-0AEB-1EB0
+// uses-cert: stamp-file GOLD CD7A-FB73-5725-BBBD
 /// @file
 /// Host tests of the pin probe, run through a fake pin source.
 
@@ -184,9 +184,12 @@ TEST_F(PinProbeTest, FailedReleaseStaysHeldAndIsRetried)
     EXPECT_FALSE(probe_.busy());
 }
 
-// uses-cert: stamp GOLD 10F0-9FD8-7216-9C65
+// uses-cert: stamp GOLD FEF0-E0AB-E8C6-2D77
 TEST_F(PinProbeTest, DurationSurvivesTheClockWrap)
 {
+    // The domain is seen settled early on, as a polling task would see it;
+    // unseen for half the clock range, it would read as not yet powered.
+    ASSERT_TRUE(power_.gate.mayUseAnalogPins(kTestStartMs));
     ASSERT_TRUE(probe_.start(highFor1s("3"), kTestNearWrapMs).has_value());
     const auto end = kTestNearWrapMs + kTestMinMs;
     EXPECT_TRUE(probe_.tick(end - 1).has_value());
