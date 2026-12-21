@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E63A-4C42-F96A-DA2F
+// uses-cert: stamp-file GOLD 9C98-5ACC-945C-C86C
 /// @file
 /// A number that carries its unit in its type, and explicit conversions.
 #pragma once
@@ -13,7 +13,7 @@
 namespace core {
 
 /// A count of units; only quantities of the same unit combine.
-// uses-cert: stamp GOLD 8C1C-F411-9E86-E173
+// uses-cert: stamp GOLD 89CC-08BE-8327-D4D9
 template <Unit U>
 class Quantity {
 public:
@@ -23,6 +23,10 @@ public:
     /// Builds the quantity from a count of units.
     // uses-cert: stamp GOLD 1DE9-E3C5-2973-8EBE
     constexpr explicit Quantity(Rep count) noexcept : count_(count) {}
+
+    /// A fractional count would be truncated silently, so it is refused.
+    template <std::floating_point F>
+    explicit Quantity(F count) = delete;
 
     /// The count of units.
     // uses-cert: stamp GOLD C528-505A-8A3B-7C0B

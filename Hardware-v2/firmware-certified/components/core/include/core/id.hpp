@@ -1,14 +1,15 @@
-// uses-cert: stamp-file GOLD 9824-6F71-007C-4D7C
+// uses-cert: stamp-file GOLD E2A9-1277-CED3-85FB
 /// @file
 /// Identifiers: values that name something and take no arithmetic.
 #pragma once
 
 #include <compare>
+#include <concepts>
 
 namespace core {
 
 /// An identifier of the family named by Tag, stored as Tag::Rep.
-// uses-cert: stamp GOLD A98E-0CE3-F67F-1DAC
+// uses-cert: stamp GOLD 2E50-5C95-3B31-F089
 template <typename Tag>
 class Id {
 public:
@@ -18,6 +19,10 @@ public:
     /// Builds the identifier from its raw number.
     // uses-cert: stamp GOLD 1E07-B998-7974-29C3
     constexpr explicit Id(Rep raw) noexcept : raw_(raw) {}
+
+    /// An identifier is never fractional, so a floating value is refused.
+    template <std::floating_point F>
+    explicit Id(F raw) = delete;
 
     /// The raw number, for codecs and drivers.
     // uses-cert: stamp GOLD B3C8-CC2D-2ED8-F7FE

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 81E8-196D-F5F7-FFBA
+// uses-cert: stamp-file GOLD FAAF-8F77-A0FD-1063
 /// @file
 /// Host tests of the identifiers, the fixed byte values and the pin level.
 
@@ -50,6 +50,7 @@ static_assert(!EqualComparable<Address, RegisterAddress<OtherChip>>);
 static_assert(!EqualComparable<Address, RegisterValue<NarrowChip>>);
 static_assert(!EqualComparable<Eui64, MacAddress>);
 static_assert(!std::is_convertible_v<std::uint32_t, Crc32>);
+static_assert(!std::is_constructible_v<Crc32, double>);
 static_assert(!std::is_convertible_v<Crc32, std::uint32_t>);
 static_assert(sizeof(Address) == sizeof(std::uint8_t));
 static_assert(sizeof(RegisterValue<NarrowChip>) == sizeof(std::uint16_t));

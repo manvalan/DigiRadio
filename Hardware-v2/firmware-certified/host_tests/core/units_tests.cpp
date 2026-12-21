@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A873-CA8B-112B-40C6
+// uses-cert: stamp-file GOLD 876A-0D3E-FA02-A99D
 /// @file
 /// Host tests of the units and of the quantities.
 
@@ -65,6 +65,8 @@ static_assert(!ExactlyConvertible<s, ms>);
 static_assert(!std::is_convertible_v<std::int64_t, Delay<ms>>);
 static_assert(!std::is_convertible_v<Delay<ms>, std::int64_t>);
 static_assert(!std::is_convertible_v<Delay<s>, Delay<ms>>);
+static_assert(!std::is_constructible_v<Delay<ms>, double>);
+static_assert(!std::is_constructible_v<Frequency<kHz>, float>);
 static_assert(sizeof(Delay<ms>) == sizeof(std::int64_t));
 static_assert(sizeof(Frequency<kHz>) == sizeof(std::int32_t));
 static_assert(std::is_trivially_copyable_v<Delay<ms>>);
