@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4E14-D0E1-455B-4751
+// uses-cert: stamp-file GOLD EBC5-A797-04B2-624A
 /// @file
 /// Host tests of the wait for the clear-to-send flag of the Si4684.
 
@@ -6,6 +6,7 @@
 
 #include <gtest/gtest.h>
 
+#include "fake_gpio_pin.hpp"
 #include "fake_radio_spi.hpp"
 #include "radio/cts_waiter.hpp"
 #include "radio_test_constants.hpp"
@@ -19,6 +20,15 @@ struct Rig {
     radio_test::FakeRadioTime time;
     radio_test::FakeRadioSpi spi{time};
     radio::CtsWaiter waiter{spi, time, time, nullptr};
+};
+
+/// The same waiter with the INTB line wired.
+// uses-cert: stamp GOLD 590B-D8F8-7D7D-3433
+struct IntbRig {
+    radio_test::FakeRadioTime time;
+    radio_test::FakeRadioSpi spi{time};
+    platform_test::FakeGpioPin intb;
+    radio::CtsWaiter waiter{spi, time, time, &intb};
 };
 
 }  // namespace
@@ -130,4 +140,54 @@ TEST(CtsWaiter, BrokenBusIsBusError)
     ASSERT_FALSE(result.has_value());
     EXPECT_EQ(result.error(), radio::RadioError::Bus);
     EXPECT_EQ(rig.spi.transfers().size(), 1);
+}
+
+/// INTB low makes the next poll immediate, every other time.
+// uses-cert: stamp GOLD 7891-6A4B-5AB5-2A81
+TEST(CtsWaiter, IntbLowShortensTheWait)
+{
+    IntbRig rig;
+    rig.intb.setInputLevel(radio_test::kIntbLow);
+    rig.spi.addReply(radio_test::kBusyReply, radio_test::kBusyPolls);
+    rig.spi.addReply(radio_test::kReadyReply);
+    EXPECT_TRUE(rig.waiter.wait(radio::kCtsTimeoutMs).has_value());
+    EXPECT_EQ(rig.time.nowMs(), radio::kCtsPollPeriodMs);
+}
+
+/// INTB high keeps the normal period.
+// uses-cert: stamp GOLD CF49-25EB-4912-B3D4
+TEST(CtsWaiter, IntbHighKeepsThePeriod)
+{
+    IntbRig rig;
+    rig.intb.setInputLevel(radio_test::kIntbHigh);
+    rig.spi.addReply(radio_test::kBusyReply, radio_test::kBusyPolls);
+    rig.spi.addReply(radio_test::kReadyReply);
+    EXPECT_TRUE(rig.waiter.wait(radio::kCtsTimeoutMs).has_value());
+    EXPECT_EQ(rig.time.nowMs(),
+              radio_test::kBusyPolls * radio::kCtsPollPeriodMs);
+}
+
+/// A line stuck low cannot spin the loop: the limit still ends the wait.
+// uses-cert: stamp GOLD 4156-F1E8-6545-6AD6
+TEST(CtsWaiter, IntbStuckLowStillTimesOut)
+{
+    IntbRig rig;
+    rig.intb.setInputLevel(radio_test::kIntbLow);
+    rig.spi.addReply(radio_test::kBusyReply);
+    const auto result = rig.waiter.wait(radio_test::kOddTimeoutMs);
+    ASSERT_FALSE(result.has_value());
+    EXPECT_EQ(result.error(), radio::RadioError::Timeout);
+    EXPECT_EQ(rig.time.nowMs(), radio_test::kOddTimeoutMs);
+}
+
+/// INTB is only a hint: when it cannot be read the period applies.
+// uses-cert: stamp GOLD 7E7B-4C5A-3C1D-0D87
+TEST(CtsWaiter, UnreadableIntbKeepsThePeriod)
+{
+    IntbRig rig;
+    rig.intb.failNext(platform::PlatformError::Timeout);
+    rig.spi.addReply(radio_test::kBusyReply);
+    rig.spi.addReply(radio_test::kReadyReply);
+    EXPECT_TRUE(rig.waiter.wait(radio::kCtsTimeoutMs).has_value());
+    EXPECT_EQ(rig.time.nowMs(), radio::kCtsPollPeriodMs);
 }

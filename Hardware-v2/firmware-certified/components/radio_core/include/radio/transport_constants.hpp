@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BC2A-F181-6E3F-3DC5
+// uses-cert: stamp-file GOLD D234-90A5-7860-4306
 /// @file
 /// Times of the Si4684 transport. Nothing else in the transport holds a
 /// number.
@@ -19,6 +19,9 @@ constexpr std::uint64_t kBootTimeoutMs = 3000;
 
 /// Pause between two CTS polls.
 constexpr std::uint32_t kCtsPollPeriodMs = 2;
+
+/// Level of the INTB line when the chip asks for attention.
+constexpr std::uint8_t kIntbActiveLevel = 0;
 
 /// Reads of all ones in a row after which the chip counts as mute.
 constexpr std::size_t kMuteReadsLimit = 3;

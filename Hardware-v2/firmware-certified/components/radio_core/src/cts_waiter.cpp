@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7A0F-2525-0A35-69A3
+// uses-cert: stamp-file GOLD 7DBF-8F1C-B110-0B77
 /// @file
 /// Wait for the clear-to-send flag of the Si4684.
 
@@ -51,7 +51,7 @@ private:
 
 }  // namespace
 
-// uses-cert: stamp GOLD FA4A-DA08-7CF4-466F
+// uses-cert: stamp GOLD D14A-5E3F-7A3C-F021
 CtsWaiter::CtsWaiter(platform::ISpiDevice& bus,
                      const IClockMs& clock,
                      IDelay& delay,
@@ -60,10 +60,11 @@ CtsWaiter::CtsWaiter(platform::ISpiDevice& bus,
 {
 }
 
-// uses-cert: stamp GOLD 9752-9EA0-0428-D478
+// uses-cert: stamp GOLD E3B1-737D-A287-2EC4
 RadioStatus CtsWaiter::wait(std::uint64_t timeoutMs)
 {
     const std::uint64_t deadline = clock_.nowMs() + timeoutMs;
+    shortcutTaken_ = false;
     PollWatch watch;
     RadioStatus outcome = pollOnce();
     watch.record(outcome);
@@ -78,23 +79,26 @@ RadioStatus CtsWaiter::wait(std::uint64_t timeoutMs)
     return outcome;
 }
 
-// uses-cert: stamp GOLD 982B-BA18-92EA-6287
+// uses-cert: stamp GOLD 8052-4626-E9DC-3196
 RadioStatus CtsWaiter::pauseBeforePoll(std::uint64_t deadline)
 {
     const std::uint64_t now = clock_.nowMs();
     if (now >= deadline) {
         return std::unexpected(RadioError::Timeout);
     }
-    const std::uint64_t pause =
-        std::min<std::uint64_t>(kCtsPollPeriodMs, deadline - now);
-    delay_.waitMs(static_cast<std::uint32_t>(pause));
+    shortcutTaken_ = !shortcutTaken_ && isIntbAsserted();
+    if (!shortcutTaken_) {
+        const std::uint64_t pause =
+            std::min<std::uint64_t>(kCtsPollPeriodMs, deadline - now);
+        delay_.waitMs(static_cast<std::uint32_t>(pause));
+    }
     if (clock_.nowMs() > deadline) {
         return std::unexpected(RadioError::Timeout);
     }
     return {};
 }
 
-// uses-cert: stamp GOLD CC49-3120-D594-CD36
+// uses-cert: stamp GOLD 2686-C6CE-F716-DF72
 RadioStatus CtsWaiter::pollOnce()
 {
     const std::array<std::uint8_t, kCtsReplyBytes> zeros{};
@@ -104,6 +108,16 @@ RadioStatus CtsWaiter::pollOnce()
         return std::unexpected(parsed.error());
     }
     return parsed->accepted();
+}
+
+// uses-cert: stamp GOLD 33FD-A40B-C31C-69EA
+bool CtsWaiter::isIntbAsserted() const
+{
+    if (intb_ == nullptr) {
+        return false;
+    }
+    const auto level = intb_->readLevel();
+    return level && *level == kIntbActiveLevel;
 }
 
 }  // namespace radio
