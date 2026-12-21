@@ -511,3 +511,12 @@ execute_process(COMMAND uses-certifier cmake-module
                 COMMAND_ERROR_IS_FATAL ANY)
 include(${USES_CERTIFIER_MODULE})
 uses_certifier_check(PROJECT_DIR "${CMAKE_CURRENT_SOURCE_DIR}/..")
+
+add_library(bt1058
+  ../components/bt1058/src/bt_at_line.cpp
+  ../components/bt1058/src/bt_device_name.cpp)
+target_include_directories(bt1058 PUBLIC ../components/bt1058/include)
+
+add_executable(bt_at_line_tests bt1058/bt_at_line_tests.cpp)
+target_link_libraries(bt_at_line_tests PRIVATE bt1058 GTest::gtest_main)
+add_test(NAME bt_at_line_tests COMMAND bt_at_line_tests)
