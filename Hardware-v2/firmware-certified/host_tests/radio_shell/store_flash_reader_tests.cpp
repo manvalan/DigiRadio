@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4071-58DB-96E4-3424
+// uses-cert: stamp-file GOLD 5BF3-BAA8-9095-BFB2
 /// @file
 /// Host tests of the store reader: addresses, bounds and flash failure.
 
@@ -72,4 +72,16 @@ TEST(StoreFlashReaderTest, ReadsUpToTheStoreEnd)
     std::array<std::uint8_t, kSampleSize> out{};
     EXPECT_EQ(reader.read(radio::kStoreSize - kSampleSize, out), kSampleSize);
     EXPECT_EQ(chip.reads().size(), 1U);
+}
+
+/// A chip that fails the read is a bus error, not a read of bytes.
+// uses-cert: stamp GOLD 9829-4A65-5E11-A56B
+TEST(StoreFlashReaderTest, ReportsAFailedReadAsBusError)
+{
+    FakeFlashChipApi chip;
+    chip.failWith(boot_shell::kEspFail);
+    const radio_shell::StoreFlashReader reader(chip);
+    std::array<std::uint8_t, kSampleSize> out{};
+    EXPECT_EQ(reader.read(0, out),
+              std::unexpected(radio::RadioError::Bus));
 }

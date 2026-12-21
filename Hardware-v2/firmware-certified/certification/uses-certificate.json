@@ -28,7 +28,7 @@
       "gold": 547
     },
     "function": {
-      "gold": 2122
+      "gold": 2123
     }
   },
   "failures": {},
@@ -41986,7 +41986,7 @@
             17,
             30
           ],
-          "sha256": "ba9f657f1bd6f03829c60271bc32ff3ea5446213630c15f4ef8cf805ad4ab35a",
+          "sha256": "3244996f3e7c8489bbaa0ccdbceb00f81ed9b7595b1e0bce9663d7676fb036eb",
           "metrics": {
             "field_count": 1,
             "method_count": 2,
@@ -41994,13 +41994,13 @@
             "has_docstring": true,
             "is_public": true,
             "undocumented_public_members": 0,
-            "weighted_complexity": 4
+            "weighted_complexity": 5
           },
           "violations": [],
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "D79A-6A36-1624-0721",
+          "stamp": "2107-661A-D52A-882F",
           "children": []
         }
       ]
@@ -42246,11 +42246,11 @@
       "language": "cpp",
       "lines": [
         2,
-        31
+        34
       ],
-      "sha256": "7641bcf30e8117e1b33c1a2bf84967bd49a9554834b429578f5468640110d423",
+      "sha256": "b36d6fabeddd9c9c201139dda686e3c5f6b5a7153406fd56f5469e73aa57c63f",
       "metrics": {
-        "length_lines": 28,
+        "length_lines": 31,
         "max_line_width": 80,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -42261,7 +42261,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "03D8-7F3B-968C-2ECF",
+      "stamp": "C156-4000-CF39-4253",
       "children": [
         {
           "kind": "class",
@@ -42269,18 +42269,18 @@
           "path": "components/radio_shell/src/store_flash_reader.cpp",
           "language": "cpp",
           "lines": [
-            12,
-            29
+            13,
+            32
           ],
-          "sha256": "172c50b29b8b765b2aa65c8cd1c0931d1b3b13ddd17fdc1376fad47ebff0ced1",
+          "sha256": "729ff983ca632b4be39708fb770150523a08647d04084d4a223ca00b5fb39d14",
           "metrics": {
-            "length_lines": 17
+            "length_lines": 19
           },
           "violations": [],
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "9296-DE50-EF2B-B3B2",
+          "stamp": "22FB-2DA4-9C0E-FC3C",
           "children": [
             {
               "kind": "function",
@@ -42288,8 +42288,8 @@
               "path": "components/radio_shell/src/store_flash_reader.cpp",
               "language": "cpp",
               "lines": [
-                12,
-                15
+                13,
+                16
               ],
               "sha256": "b25b3faef8871c566f677f6747ded0a6cb06cc72c64f21e7cb6659584fc2429e",
               "metrics": {
@@ -42323,20 +42323,20 @@
               "path": "components/radio_shell/src/store_flash_reader.cpp",
               "language": "cpp",
               "lines": [
-                18,
-                29
+                19,
+                32
               ],
-              "sha256": "2bf1fdb3ef02954a8007151b3d3ee120aaa82c794c5aa2ec4c8700eba0ee4170",
+              "sha256": "365066ac062595a859bde7e4bb13f3bcdc1bb1d13069921a09f55d14b8a68b0a",
               "metrics": {
-                "cyclomatic_complexity": 3,
+                "cyclomatic_complexity": 4,
                 "parameter_count": 2,
-                "length_lines": 12,
+                "length_lines": 14,
                 "max_line_width": 80,
                 "generic_name": false,
                 "swallowed_errors": 0,
                 "magic_numbers": 0,
                 "max_nesting": 1,
-                "return_count": 2,
+                "return_count": 3,
                 "boolean_parameters": 0,
                 "activated_objects": 4,
                 "global_statements": 0,
@@ -42349,7 +42349,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "12B8-8AB6-F18D-4CCB",
+              "stamp": "7420-0A67-403C-4507",
               "children": []
             }
           ]
@@ -101004,11 +101004,11 @@
       "language": "cpp",
       "lines": [
         2,
-        75
+        87
       ],
-      "sha256": "0b7c36592fbdddaf4fc26ba01103cd11fc845b38242b714a70d037334b5d9b13",
+      "sha256": "3f710cbd28541180b1f3390ad15207bb49a4fb4afab92632b862963c2c63dc70",
       "metrics": {
-        "length_lines": 69,
+        "length_lines": 80,
         "max_line_width": 78,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -101019,7 +101019,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "4071-58DB-96E4-3424",
+      "stamp": "5BF3-BAA8-9095-BFB2",
       "children": [
         {
           "kind": "function",
@@ -101194,6 +101194,41 @@
           "level": "gold",
           "certified": true,
           "stamp": "1342-439A-A827-4CDE",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(StoreFlashReaderTest,ReportsAFailedReadAsBusError)",
+          "path": "host_tests/radio_shell/store_flash_reader_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            79,
+            87
+          ],
+          "sha256": "65376010b4508714e3f514d215c28c4e67705424cda03966b34c25c3054027e4",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 9,
+            "max_line_width": 56,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "9829-4A65-5E11-A56B",
           "children": []
         }
       ]
@@ -102865,5 +102900,5 @@
       ]
     }
   ],
-  "certificate_id": "0057-492E-9407-5CDB"
+  "certificate_id": "C3FD-56DD-3FA1-13FD"
 }
