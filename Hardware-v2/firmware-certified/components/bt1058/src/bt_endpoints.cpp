@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AA02-419C-4BB6-2917
+// uses-cert: stamp-file GOLD 8730-8417-CD17-C97D
 /// @file
 /// Endpoints of bt-status and bt-pair.
 
@@ -9,8 +9,8 @@
 #include <string_view>
 #include <utility>
 
+#include "boot/bt_status.hpp"
 #include "boot/endpoint_response.hpp"
-#include "boot/health_render.hpp"
 #include "boot/json_constants.hpp"
 #include "boot/json_writer.hpp"
 #include "bt1058/bt_command_constants.hpp"

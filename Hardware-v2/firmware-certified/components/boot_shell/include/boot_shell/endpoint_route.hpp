@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B3AA-8074-2B61-3AD4
+// uses-cert: stamp-file GOLD E98C-9419-2BE0-68AD
 /// @file
 /// Route of a boot endpoint: the request, with its text body when it has one,
 /// is answered by the endpoint's handle().
@@ -20,14 +20,15 @@ namespace boot_shell {
 
 /// Serves one path and method with an endpoint of the boot core, and keeps
 /// track of whether a request has been answered. A body longer than
-/// kMaxRequestBodyBytes is refused, and so is one that can not be read.
-// uses-cert: stamp GOLD E909-4B45-9425-6682
+/// the limit of the route is refused, and so is one that can not be read.
+// uses-cert: stamp GOLD 6585-D14A-2E0F-012E
 class EndpointRoute final : public IEspHttpHandler {
 public:
     /// Serves the endpoint on the path and method, which must outlive the
-    /// route.
+    /// route. Bodies longer than maxBodyBytes are refused.
     EndpointRoute(boot::IEndpoint& endpoint, boot::HttpMethod method,
-                  std::string_view path);
+                  std::string_view path,
+                  std::size_t maxBodyBytes = kMaxRequestBodyBytes);
 
     /// Reads the body, answers the request with the endpoint and sends the
     /// answer.
@@ -47,6 +48,7 @@ private:
     boot::IEndpoint& endpoint_;
     boot::HttpMethod method_;
     std::string path_;
+    std::size_t maxBodyBytes_;
     bool served_ = false;
     std::array<std::uint8_t, kRequestBodyBlockBytes> block_{};
 };

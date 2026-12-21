@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C0E0-2E27-54B0-5DC4
+// uses-cert: stamp-file GOLD B78B-84B1-2725-80C1
 /// @file
 /// Constants used only by the host tests of the boot core.
 #pragma once
@@ -41,5 +41,8 @@ constexpr std::uint32_t kConcurrentRounds = 20000;
 
 /// Confirm periods the cycle runs before the window, in the recheck test.
 constexpr std::size_t kRecheckedPeriods = 3;
+
+/// Delay the Architect set before a board with no way in leaves for safe.
+constexpr std::uint32_t kExpectedNoCredentialsDelayMs = 120000;
 
 }  // namespace boot_test

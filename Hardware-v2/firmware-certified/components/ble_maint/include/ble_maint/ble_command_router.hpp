@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5288-8130-2351-B8CC
+// uses-cert: stamp-file GOLD 6790-D371-D5CD-EF27
 /// @file
 /// Router of the commands that arrive over the maintenance BLE.
 #pragma once
@@ -21,12 +21,13 @@ struct BleBtEndpoints {
     boot::IEndpoint* pair = nullptr;
 };
 
-/// The handlers of the commands the BLE channel admits. They are the same
-/// endpoints the HTTP server runs, so that a command does one thing whatever
-/// the channel. Every one must outlive the router.
-// uses-cert: stamp GOLD CB79-ADD1-9AA8-FCD9
+/// The handlers of the commands the BLE channel admits. Those that change the
+/// device are the ones the HTTP server runs, so that a command does one thing
+/// whatever the channel; the status is the compact one, which fits in a BLE
+/// answer. Every one must outlive the router.
+// uses-cert: stamp GOLD A1BD-6052-32EB-49B6
 struct BleEndpoints {
-    /// Reports the state of the device (a GET).
+    /// Reports the state of the device in compact form (a GET).
     boot::IEndpoint& status;
     /// Stores new Wi-Fi credentials (a POST).
     boot::IEndpoint& wifiSet;
