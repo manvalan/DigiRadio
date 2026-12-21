@@ -528,7 +528,8 @@ add_library(radio_core
   ../components/radio_core/src/command_bytes.cpp
   ../components/radio_core/src/dab_command.cpp
   ../components/radio_core/src/reply_bytes.cpp
-  ../components/radio_core/src/dab_signal.cpp)
+  ../components/radio_core/src/dab_signal.cpp
+  ../components/radio_core/src/dab_service_list.cpp)
 target_include_directories(radio_core PUBLIC ../components/radio_core/include)
 
 add_executable(si_command_tests radio_core/si_command_tests.cpp)
@@ -560,3 +561,8 @@ add_executable(dab_signal_tests radio_core/dab_signal_tests.cpp)
 target_include_directories(dab_signal_tests PRIVATE radio_core)
 target_link_libraries(dab_signal_tests PRIVATE radio_core GTest::gtest_main)
 add_test(NAME dab_signal_tests COMMAND dab_signal_tests)
+
+add_executable(dab_service_list_tests radio_core/dab_service_list_tests.cpp)
+target_include_directories(dab_service_list_tests PRIVATE radio_core)
+target_link_libraries(dab_service_list_tests PRIVATE radio_core GTest::gtest_main)
+add_test(NAME dab_service_list_tests COMMAND dab_service_list_tests)

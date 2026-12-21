@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D002-5408-0697-E848
+// uses-cert: stamp-file GOLD B37E-4CCB-9524-5222
 /// @file
 /// Values that the DAB host tests expect, written from the legacy driver
 /// and the Band III plan, not from the code under test.
@@ -78,5 +78,26 @@ constexpr std::uint8_t kFicQuality = 90;
 constexpr std::uint8_t kCnr = 25;
 constexpr std::uint16_t kFibErrors = 0x0102;
 constexpr std::uint8_t kTunedIndex = 37;
+
+/// Service list payloads from RESP4: SIZE (of the whole payload), version,
+/// number of services, three padding bytes, then the services.
+constexpr std::array<std::uint8_t, 8> kEmptyList = {
+    0x08, 0x00, 0x01, 0x00, 0, 0, 0, 0};
+
+/// Fewer bytes than the header.
+constexpr std::array<std::uint8_t, 4> kCutHeader = {0x08, 0x00, 0x01, 0x00};
+
+/// SIZE says 9 bytes, 8 are there.
+constexpr std::array<std::uint8_t, 8> kSizeAboveBytes = {
+    0x09, 0x00, 0x01, 0x00, 0, 0, 0, 0};
+
+/// SIZE smaller than the header itself.
+constexpr std::array<std::uint8_t, 8> kSizeBelowHeader = {
+    0x07, 0x00, 0x01, 0x00, 0, 0, 0, 0};
+
+/// One byte more than the longest list: 8 + 32 * (24 + 15 * 4) = 2696.
+constexpr std::size_t kTooLongListBytes = 2697;
+constexpr std::array<std::uint8_t, 8> kTooLongListHeader = {
+    0x89, 0x0A, 0x01, 0x00, 0, 0, 0, 0};
 
 }  // namespace radio_test

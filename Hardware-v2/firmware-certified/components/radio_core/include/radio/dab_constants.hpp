@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3C88-AC06-43DF-C540
+// uses-cert: stamp-file GOLD 0058-F65A-5509-3CD3
 /// @file
 /// Numbers of the DAB side of the Si4684 (AN649) and the Band III plan.
 /// Nothing else in the DAB code holds a number.
@@ -76,5 +76,32 @@ constexpr std::size_t kDigradPayloadBytes = kDigradTuneIndexAt + 1;
 /// Flags of RESP5: ensemble acquired, FIC errors now.
 constexpr std::uint8_t kDigradAcquiredBit = 0x04;
 constexpr std::uint8_t kDigradFicErrorBit = 0x08;
+
+/// GET_DIGITAL_SERVICE_LIST reply, as indices into the payload (RESP4 on):
+/// SIZE (counting itself), version, number of services, padding.
+constexpr std::size_t kListSizeAt = 0;
+constexpr std::size_t kListCountAt = 4;
+constexpr std::size_t kListHeaderBytes = 8;
+
+/// One service: id, type, component count, two bytes, 16 label bytes;
+/// then four bytes per component, the first two its id.
+constexpr std::size_t kServiceTypeAt = 4;
+constexpr std::size_t kServiceComponentCountAt = 5;
+constexpr std::size_t kServiceLabelAt = 8;
+constexpr std::size_t kDabLabelBytes = 16;
+constexpr std::size_t kServiceFixedBytes = kServiceLabelAt + kDabLabelBytes;
+constexpr std::size_t kComponentBytes = 4;
+
+/// The component count is the low four bits of its byte.
+constexpr std::uint8_t kComponentCountMask = 0x0F;
+
+/// Limits of a list; more is refused. The components limit is the largest
+/// count the four bits can say.
+constexpr std::size_t kMaxDabServices = 32;
+constexpr std::size_t kMaxDabComponents = kComponentCountMask;
+constexpr std::size_t kMaxServiceListBytes =
+    kListHeaderBytes +
+    kMaxDabServices *
+        (kServiceFixedBytes + kMaxDabComponents * kComponentBytes);
 
 }  // namespace radio
