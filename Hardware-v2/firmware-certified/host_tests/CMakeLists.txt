@@ -813,7 +813,8 @@ add_test(NAME bt_channel_tests COMMAND bt_channel_tests)
 add_library(svc_alarms
   ../components/services/src/alarm.cpp
   ../components/services/src/alarm_schedule.cpp
-  ../components/services/src/alarm_schedule_codec.cpp)
+  ../components/services/src/alarm_schedule_codec.cpp
+  ../components/services/src/alarm_ramp.cpp)
 target_include_directories(svc_alarms PUBLIC ../components/services/include)
 target_link_libraries(svc_alarms PUBLIC svc_stations ble_maint)
 
@@ -831,3 +832,7 @@ add_executable(alarm_schedule_codec_tests
 target_link_libraries(alarm_schedule_codec_tests PRIVATE svc_alarms
   GTest::gtest_main)
 add_test(NAME alarm_schedule_codec_tests COMMAND alarm_schedule_codec_tests)
+
+add_executable(alarm_ramp_tests services/alarm_ramp_tests.cpp)
+target_link_libraries(alarm_ramp_tests PRIVATE svc_alarms GTest::gtest_main)
+add_test(NAME alarm_ramp_tests COMMAND alarm_ramp_tests)

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1AA7-68E8-D513-C332
+// uses-cert: stamp-file GOLD 091C-98A1-F17F-9AFB
 /// @file
 /// Values used by the tests of the alarms.
 #pragma once
@@ -65,5 +65,16 @@ inline constexpr std::size_t kSecondHourAt = 34;
 inline constexpr std::size_t kSecondDaysAt = 36;
 inline constexpr std::size_t kSecondBandAt = 38;
 inline constexpr std::size_t kSecondDabIndexAt = 39;
+
+/// A ramp from -45 dB to -15 dB in 30 s: 1 dB each second.
+inline constexpr int kTargetDb = -15;
+inline constexpr int kRampStartDb = -45;
+inline constexpr std::uint32_t kRampMs = 30000;
+inline constexpr std::uint32_t kHalfRampMs = 15000;
+inline constexpr int kHalfRampDb = -30;
+inline constexpr int kLastStepDb = -16;
+inline constexpr std::uint32_t kRampStepMs = 100;
+inline constexpr std::uint32_t kLongestMs = 0xFFFFFFFF;
+inline constexpr int kBelowStartDb = -60;
 
 }  // namespace alarm_test
