@@ -22,10 +22,10 @@
   "level": "gold",
   "summary": {
     "module": {
-      "gold": 927
+      "gold": 928
     },
     "class": {
-      "gold": 909
+      "gold": 910
     },
     "function": {
       "gold": 3946
@@ -70580,8 +70580,8 @@
       "path": "components/services/include/svc/last_station.hpp",
       "language": "cpp",
       "lines": [
-        1,
-        23
+        2,
+        25
       ],
       "sha256": "2149d67679df0aa53d7e880383ae0e717c43e8662a623a3c4f3c42f07207fc5b",
       "metrics": {
@@ -70604,8 +70604,8 @@
           "path": "components/services/include/svc/last_station.hpp",
           "language": "cpp",
           "lines": [
-            13,
-            21
+            15,
+            23
           ],
           "sha256": "91b80325110862351553b565cf24f59b918585d6db4e52d003d98b567dce8df5",
           "metrics": {
@@ -70632,8 +70632,8 @@
       "path": "components/services/include/svc/last_station_memory.hpp",
       "language": "cpp",
       "lines": [
-        1,
-        31
+        2,
+        33
       ],
       "sha256": "c689dc5b3e0e631c4f935902bb38d1ef849b85e012e2da4a90928522a2c263e3",
       "metrics": {
@@ -70656,8 +70656,8 @@
           "path": "components/services/include/svc/last_station_memory.hpp",
           "language": "cpp",
           "lines": [
-            16,
-            29
+            18,
+            31
           ],
           "sha256": "f849fb807805835921e704f1b4dc9bc03c4348a8377d98ffd2e9d8a63f3868d2",
           "metrics": {
@@ -70813,8 +70813,8 @@
       "path": "components/services/include/svc/millis_clock.hpp",
       "language": "cpp",
       "lines": [
-        1,
-        19
+        2,
+        21
       ],
       "sha256": "6b3ff2f185a048207ece572cb84fe8548fcc6042069f2e50732ad959af276144",
       "metrics": {
@@ -70837,8 +70837,8 @@
           "path": "components/services/include/svc/millis_clock.hpp",
           "language": "cpp",
           "lines": [
-            10,
-            17
+            12,
+            19
           ],
           "sha256": "9a180d2723f22a84b5ef597ef36a33982d96cbca02c7f381b7a405090db70a9c",
           "metrics": {
@@ -72044,6 +72044,58 @@
       "certified": true,
       "stamp": "F58E-8A49-9740-64B3",
       "children": []
+    },
+    {
+      "kind": "module",
+      "name": "components/services/include/svc/volume.hpp",
+      "path": "components/services/include/svc/volume.hpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        25
+      ],
+      "sha256": "84cf643148124055516b364ca5fd66630f429439bd47a7a82d08fc2ea588bd25",
+      "metrics": {
+        "length_lines": 25,
+        "max_line_width": 75,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "013B-700F-4B32-B8DC",
+      "children": [
+        {
+          "kind": "class",
+          "name": "svc::IVolume",
+          "path": "components/services/include/svc/volume.hpp",
+          "language": "cpp",
+          "lines": [
+            15,
+            23
+          ],
+          "sha256": "caaf49e4a0075d672a1125faff061ac650ffeac4d9a19fb225d870191c9197fc",
+          "metrics": {
+            "field_count": 0,
+            "method_count": 2,
+            "length_lines": 9,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "5AD7-D362-2388-64A9",
+          "children": []
+        }
+      ]
     },
     {
       "kind": "module",
@@ -73621,8 +73673,8 @@
       "path": "components/services/src/last_station_memory.cpp",
       "language": "cpp",
       "lines": [
-        1,
-        22
+        2,
+        25
       ],
       "sha256": "79b272db5ea102074489a1261254539b9243e3935c79873297b10dcf00bd2458",
       "metrics": {
@@ -73645,8 +73697,8 @@
           "path": "components/services/src/last_station_memory.cpp",
           "language": "cpp",
           "lines": [
-            10,
-            20
+            12,
+            23
           ],
           "sha256": "0597ec5aeb7e689ef8d45d61feee9311cc6bfd9ecfe6e474797190ffd5498b31",
           "metrics": {
@@ -73664,8 +73716,8 @@
               "path": "components/services/src/last_station_memory.cpp",
               "language": "cpp",
               "lines": [
-                10,
-                14
+                12,
+                16
               ],
               "sha256": "6b707390b6562eaa838b0171d4f58a7d2cfd0e1203f6c3e67d4c27eab87e8e03",
               "metrics": {
@@ -73699,8 +73751,8 @@
               "path": "components/services/src/last_station_memory.cpp",
               "language": "cpp",
               "lines": [
-                16,
-                20
+                19,
+                23
               ],
               "sha256": "52edaef3fb349fb129164ab4762ff581bbe74e31d79532976e80139b32863517",
               "metrics": {
@@ -175347,8 +175399,8 @@
       "path": "host_tests/services/fake_millis_clock.hpp",
       "language": "cpp",
       "lines": [
-        1,
-        24
+        2,
+        28
       ],
       "sha256": "4e488e21a96c63582cc883ceb61150c3099ff6ae525f55804d3d7e72b1ae2aac",
       "metrics": {
@@ -175371,8 +175423,8 @@
           "path": "host_tests/services/fake_millis_clock.hpp",
           "language": "cpp",
           "lines": [
-            12,
-            22
+            14,
+            26
           ],
           "sha256": "ea9f7dcff9340514766997643504ef890e5d8fbc0d37a4a526f656fc2f3047a5",
           "metrics": {
@@ -175396,8 +175448,8 @@
               "path": "host_tests/services/fake_millis_clock.hpp",
               "language": "cpp",
               "lines": [
-                15,
-                15
+                18,
+                18
               ],
               "sha256": "7d0268e19e0ab60256b47b711710049fe761af439fa8a10685e8c9090139d8cc",
               "metrics": {
@@ -175431,8 +175483,8 @@
               "path": "host_tests/services/fake_millis_clock.hpp",
               "language": "cpp",
               "lines": [
-                18,
-                18
+                22,
+                22
               ],
               "sha256": "a20eff5f35e2f1967018bc5231a3268cd5dc08f120d8d433b758ce9aa4323d8e",
               "metrics": {
@@ -175470,8 +175522,8 @@
       "path": "host_tests/services/last_station_memory_tests.cpp",
       "language": "cpp",
       "lines": [
-        1,
-        62
+        2,
+        66
       ],
       "sha256": "84afeaee79aad78ee8e29fd7bcc21bf87d2af00889c40975eaeda054dc79244e",
       "metrics": {
@@ -175494,8 +175546,8 @@
           "path": "host_tests/services/last_station_memory_tests.cpp",
           "language": "cpp",
           "lines": [
-            19,
-            32
+            21,
+            34
           ],
           "sha256": "d9693f3e71c8e708f11d4643a125ef09eeb9bccaee2ade9d28f78811b1b521b9",
           "metrics": {
@@ -175529,8 +175581,8 @@
           "path": "host_tests/services/last_station_memory_tests.cpp",
           "language": "cpp",
           "lines": [
-            34,
-            48
+            37,
+            51
           ],
           "sha256": "7195b07fd4c1600a45286b9733f53d3acd7367d39934d654b180ecd1e8d29f98",
           "metrics": {
@@ -175564,8 +175616,8 @@
           "path": "host_tests/services/last_station_memory_tests.cpp",
           "language": "cpp",
           "lines": [
-            50,
-            60
+            54,
+            64
           ],
           "sha256": "dbf0537f68ff1f7f61831d518889606a23d0d95e218517157aba906a2d73fbe2",
           "metrics": {
@@ -181166,7 +181218,7 @@
       "language": "cpp",
       "lines": [
         2,
-        96
+        98
       ],
       "sha256": "b262daa330e2516e1bd8216d6d075c42e9c9d01698b032a68477d6a1c6e57a50",
       "metrics": {
@@ -181329,8 +181381,8 @@
           "path": "host_tests/services_shell/locked_playback_memory_tests.cpp",
           "language": "cpp",
           "lines": [
-            66,
-            78
+            67,
+            79
           ],
           "sha256": "b91beddf26076d040961e3de96a3e90df4d5caa383a0272d458e9301ef2e4fb0",
           "metrics": {
@@ -181364,8 +181416,8 @@
           "path": "host_tests/services_shell/locked_playback_memory_tests.cpp",
           "language": "cpp",
           "lines": [
-            80,
-            94
+            82,
+            96
           ],
           "sha256": "6fd20b4e39b77c033ddca2a6ee3aec611f6e03f858b2fbe96beb4391da3a04bc",
           "metrics": {
@@ -185408,5 +185460,5 @@
       ]
     }
   ],
-  "certificate_id": "A23F-0710-147E-5339"
+  "certificate_id": "7713-B69A-FAC8-4D84"
 }
