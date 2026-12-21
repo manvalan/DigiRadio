@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8234-19AB-939C-2FC8
+// uses-cert: stamp-file GOLD 06A2-C6AD-C7B2-123C
 /// @file
 /// Tests of the stored form of the playback state.
 
@@ -66,6 +66,17 @@ TEST(PlaybackCodec, AnotherVersionIsUnknown)
     const auto decoded = svc::PlaybackCodec::decode(bytes);
     ASSERT_FALSE(decoded.has_value());
     EXPECT_EQ(decoded.error(), svc::PlaybackError::UnknownVersion);
+}
+
+// uses-cert: stamp GOLD D185-FBAA-0427-7907
+TEST(PlaybackCodec, AChangedByteFailsTheChecksum)
+{
+    std::vector<std::uint8_t> bytes =
+        svc::PlaybackCodec::encode(sampleState());
+    bytes.back() ^= 1;
+    const auto decoded = svc::PlaybackCodec::decode(bytes);
+    ASSERT_FALSE(decoded.has_value());
+    EXPECT_EQ(decoded.error(), svc::PlaybackError::Corrupt);
 }
 
 }  // namespace

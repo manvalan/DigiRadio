@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9DD6-D315-ADF3-8285
+// uses-cert: stamp-file GOLD 7F59-9816-3B96-6458
 /// @file
 /// Byte layout of the stored playback state.
 
@@ -38,8 +38,33 @@ std::optional<std::uint8_t> stationAt(std::span<const std::uint8_t> bytes)
     return bytes[kPlaybackStationOffset];
 }
 
+/// The little-endian number held by the bytes.
+// uses-cert: stamp GOLD B387-264F-7EE4-7FA8
+std::uint32_t readLittleEndian(std::span<const std::uint8_t> bytes)
+{
+    std::uint32_t value = 0;
+    for (std::size_t index = 0; index < bytes.size(); ++index) {
+        value |= static_cast<std::uint32_t>(bytes[index])
+                 << (index * kPlaybackByteBits);
+    }
+    return value;
+}
+
+/// Checks the CRC-32 stored after the fields.
+// uses-cert: stamp GOLD 8A33-88D7-55C4-E74C
+std::expected<void, PlaybackError> checkChecksum(
+    std::span<const std::uint8_t> bytes)
+{
+    const std::uint32_t stored =
+        readLittleEndian(bytes.subspan(kPlaybackChecksumOffset));
+    if (ble_maint::crc32(bytes.first(kPlaybackChecksumOffset)) != stored) {
+        return std::unexpected(PlaybackError::Corrupt);
+    }
+    return {};
+}
+
 /// Checks that there is something, of a known version and of the right size.
-// uses-cert: stamp GOLD E742-4AFD-C500-97A5
+// uses-cert: stamp GOLD 5D42-6072-5FE5-BC21
 std::expected<void, PlaybackError> checkFrame(
     std::span<const std::uint8_t> bytes)
 {
@@ -52,7 +77,7 @@ std::expected<void, PlaybackError> checkFrame(
     if (bytes.size() != kPlaybackStoredBytes) {
         return std::unexpected(PlaybackError::Corrupt);
     }
-    return {};
+    return checkChecksum(bytes);
 }
 
 }  // namespace
