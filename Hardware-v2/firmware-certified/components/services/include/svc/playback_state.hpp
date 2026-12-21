@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FC28-4D74-76DD-3973
+// uses-cert: stamp-file GOLD 147C-A73E-069D-9492
 /// @file
 /// What the radio was playing: last station, volume and source.
 #pragma once
@@ -24,7 +24,7 @@ enum class PlaybackError {
 };
 
 /// A playback state that is valid by construction.
-// uses-cert: stamp GOLD 8A86-B935-C2DB-0561
+// uses-cert: stamp GOLD 4FFC-B61F-965E-7137
 class PlaybackState {
 public:
     /// Checks the volume and keeps the values when it is in range.
@@ -34,6 +34,10 @@ public:
 
     /// No station, FM and the default volume.
     static PlaybackState defaults();
+
+    /// True when every field is equal.
+    friend bool operator==(const PlaybackState&,
+                           const PlaybackState&) = default;
 
     /// Index of the last station, if one was chosen.
     [[nodiscard]] std::optional<std::uint8_t> lastStation() const noexcept;

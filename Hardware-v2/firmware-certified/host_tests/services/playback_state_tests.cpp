@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1678-0181-58E9-136B
+// uses-cert: stamp-file GOLD 2522-D00A-2D2E-03D8
 /// @file
 /// Tests of the playback state value.
 
@@ -43,6 +43,17 @@ TEST(PlaybackState, DefaultsAreFmNoStationAndStartupVolume)
     EXPECT_FALSE(state.lastStation().has_value());
     EXPECT_EQ(state.source(), svc::AudioSource::Fm);
     EXPECT_EQ(state.volumeDb(), svc::kDefaultVolumeDb);
+}
+
+// uses-cert: stamp GOLD 998A-0E99-79A3-4F9F
+TEST(PlaybackState, EqualWhenEveryFieldIsEqual)
+{
+    const svc::PlaybackState first = svc::PlaybackState::defaults();
+    const auto other = svc::PlaybackState::create(
+        std::nullopt, svc_test::kQuietVolumeDb, svc::AudioSource::Fm);
+    ASSERT_TRUE(other.has_value());
+    EXPECT_TRUE(first == svc::PlaybackState::defaults());
+    EXPECT_FALSE(first == *other);
 }
 
 }  // namespace

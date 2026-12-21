@@ -12,7 +12,7 @@
 
 namespace svc {
 
-// uses-cert: stamp GOLD 3ACA-134F-5DF9-041E
+// uses-cert: stamp GOLD 918A-6D6F-8017-0037
 std::expected<PlaybackState, PlaybackError> PlaybackState::create(
     std::optional<std::uint8_t> lastStation, int volumeDb, AudioSource source)
 {
@@ -22,26 +22,26 @@ std::expected<PlaybackState, PlaybackError> PlaybackState::create(
     return PlaybackState(lastStation, volumeDb, source);
 }
 
-// uses-cert: stamp GOLD BD33-BBA4-0CD8-8EB9
+// uses-cert: stamp GOLD D80D-E7E3-D035-5CDA
 std::optional<std::uint8_t> PlaybackState::lastStation() const noexcept
 {
     return lastStation_;
 }
 
-// uses-cert: stamp GOLD F172-359B-9D95-ACC2
+// uses-cert: stamp GOLD 2506-2CFA-D9DD-2E35
 int PlaybackState::volumeDb() const noexcept { return volumeDb_; }
 
-// uses-cert: stamp GOLD 4CCA-0A85-F547-8041
+// uses-cert: stamp GOLD DD9C-8D72-9622-1F92
 AudioSource PlaybackState::source() const noexcept { return source_; }
 
-// uses-cert: stamp GOLD 106F-45E2-B185-FD9A
+// uses-cert: stamp GOLD D85D-AF96-DFB1-E655
 PlaybackState::PlaybackState(std::optional<std::uint8_t> lastStation,
                              int volumeDb, AudioSource source)
     : lastStation_(lastStation), volumeDb_(volumeDb), source_(source)
 {
 }
 
-// uses-cert: stamp GOLD BF1B-D6F1-6B79-8E63
+// uses-cert: stamp GOLD 4FBA-4BB5-DAB5-EF1D
 PlaybackState PlaybackState::defaults()
 {
     return PlaybackState(std::nullopt, kDefaultVolumeDb, AudioSource::Fm);
