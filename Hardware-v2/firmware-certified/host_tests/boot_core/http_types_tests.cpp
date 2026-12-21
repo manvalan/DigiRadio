@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 46A0-5A07-35B4-E2F2
+// uses-cert: stamp-file GOLD E2D8-BAAC-DCB5-D1EB
 /// @file
 /// Host tests of the HTTP value types and of the endpoint interface.
 
@@ -48,7 +48,7 @@ TEST(HttpTypes, EndpointThroughInterfaceAnswersTheRequest)
 }
 
 /// Each status keeps the code of the HTTP standard it names.
-// uses-cert: stamp GOLD 2CF1-D93B-739E-D558
+// uses-cert: stamp GOLD 1895-4F2F-8233-71C9
 TEST(HttpTypes, StatusesKeepTheHttpCodes)
 {
     EXPECT_EQ(static_cast<std::uint16_t>(boot::HttpStatus::Ok),
@@ -59,6 +59,10 @@ TEST(HttpTypes, StatusesKeepTheHttpCodes)
               boot::kHttpStatusNotFound);
     EXPECT_EQ(static_cast<std::uint16_t>(boot::HttpStatus::Conflict),
               boot::kHttpStatusConflict);
+    EXPECT_EQ(static_cast<std::uint16_t>(boot::HttpStatus::Forbidden),
+              boot::kHttpStatusForbidden);
+    EXPECT_EQ(static_cast<std::uint16_t>(boot::HttpStatus::TooManyRequests),
+              boot::kHttpStatusTooManyRequests);
     EXPECT_EQ(static_cast<std::uint16_t>(boot::HttpStatus::PayloadTooLarge),
               boot::kHttpStatusPayloadTooLarge);
     EXPECT_EQ(static_cast<std::uint16_t>(boot::HttpStatus::InternalError),

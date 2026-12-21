@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D3B5-D6E7-76B8-2F81
+// uses-cert: stamp-file GOLD D42C-0D3A-34BE-8A14
 /// @file
 /// Limits of the maintenance password approved by the Architect. They are
 /// written here on purpose, apart from the production constants, so that a
@@ -26,5 +26,8 @@ constexpr std::uint8_t kSrpVerifierFill = 0x33;
 
 /// Mask that inverts one bit of a byte.
 constexpr std::uint8_t kOneBitMask = 1;
+
+/// A uptime beyond what 32 bits of milliseconds can count (about 58 days).
+constexpr std::uint64_t kBeyond32BitUptimeMs = 5000000000ULL;
 
 }  // namespace ble_maint_test

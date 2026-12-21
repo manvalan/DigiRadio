@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 236D-1233-99DE-71F9
+// uses-cert: stamp-file GOLD 13F9-D3AD-0347-039E
 /// @file
 /// Wi-Fi settings request: flat JSON in, boot::WifiCredentials out.
 
@@ -37,20 +37,9 @@ bool onlyKnownKeys(const std::vector<JsonField>& fields)
     });
 }
 
-/// Value of the key, or nothing when the request has no such key.
-// uses-cert: stamp GOLD D1B4-4F16-6117-F1E1
-const std::string* valueOf(const std::vector<JsonField>& fields,
-                           std::string_view key)
-{
-    const auto found = std::find_if(
-        fields.begin(), fields.end(),
-        [key](const JsonField& field) { return field.key == key; });
-    return found == fields.end() ? nullptr : &found->value;
-}
-
 }  // namespace
 
-// uses-cert: stamp GOLD 7464-1FE9-95BD-6312
+// uses-cert: stamp GOLD 88E0-9832-0E2A-CE28
 std::expected<boot::WifiCredentials, WifiSetFailure> parseWifiSet(
     std::string_view json)
 {
@@ -58,8 +47,8 @@ std::expected<boot::WifiCredentials, WifiSetFailure> parseWifiSet(
     if (!fields || !onlyKnownKeys(*fields)) {
         return refusal(WifiSetError::Malformed);
     }
-    const std::string* ssid = valueOf(*fields, kSsidKey);
-    const std::string* password = valueOf(*fields, kPasswordKey);
+    const std::string* ssid = findValue(*fields, kSsidKey);
+    const std::string* password = findValue(*fields, kPasswordKey);
     if (ssid == nullptr) {
         return refusal(WifiSetError::MissingSsid);
     }

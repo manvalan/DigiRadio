@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 69AC-00AD-8BB7-DA0B
+// uses-cert: stamp-file GOLD 8E3F-8B21-83BD-3AA8
 /// @file
 /// Flat JSON object reader: one pass over the text, no allocation beyond the
 /// strings it returns.
@@ -167,6 +167,16 @@ std::expected<std::vector<JsonField>, JsonError> parseFlatObject(
         return std::unexpected(JsonError::Malformed);
     }
     return fields;
+}
+
+// uses-cert: stamp GOLD FD13-8C52-11FA-1629
+const std::string* findValue(const std::vector<JsonField>& fields,
+                             std::string_view key)
+{
+    const auto found = std::find_if(
+        fields.begin(), fields.end(),
+        [key](const JsonField& field) { return field.key == key; });
+    return found == fields.end() ? nullptr : &found->value;
 }
 
 }  // namespace ble_maint

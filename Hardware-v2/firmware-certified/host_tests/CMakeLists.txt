@@ -300,7 +300,11 @@ add_library(ble_maint
   ../components/ble_maint/src/flat_json.cpp
   ../components/ble_maint/src/constant_time.cpp
   ../components/ble_maint/src/hash_password_check.cpp
-  ../components/ble_maint/src/password_record_factory.cpp)
+  ../components/ble_maint/src/password_record_factory.cpp
+  ../components/ble_maint/src/password_request.cpp
+  ../components/ble_maint/src/password_answer.cpp
+  ../components/ble_maint/src/physical_presence.cpp
+  ../components/ble_maint/src/ble_password_endpoint.cpp)
 target_include_directories(ble_maint PUBLIC ../components/ble_maint/include)
 target_link_libraries(ble_maint PUBLIC commands boot_core)
 
@@ -327,6 +331,44 @@ target_link_libraries(password_record_factory_tests PRIVATE ble_maint
   GTest::gtest_main)
 add_test(NAME password_record_factory_tests
   COMMAND password_record_factory_tests)
+
+add_executable(password_request_tests
+  ble_maint/password_request_tests.cpp)
+target_link_libraries(password_request_tests PRIVATE ble_maint
+  GTest::gtest_main)
+add_test(NAME password_request_tests COMMAND password_request_tests)
+
+add_executable(password_endpoint_tests
+  ble_maint/password_endpoint_tests.cpp)
+target_include_directories(password_endpoint_tests PRIVATE ble_maint)
+target_link_libraries(password_endpoint_tests PRIVATE ble_maint
+  GTest::gtest_main)
+add_test(NAME password_endpoint_tests COMMAND password_endpoint_tests)
+
+add_executable(physical_presence_tests
+  ble_maint/physical_presence_tests.cpp)
+target_include_directories(physical_presence_tests PRIVATE ble_maint)
+target_link_libraries(physical_presence_tests PRIVATE ble_maint
+  GTest::gtest_main)
+add_test(NAME physical_presence_tests COMMAND physical_presence_tests)
+
+add_executable(flat_json_tests ble_maint/flat_json_tests.cpp)
+target_link_libraries(flat_json_tests PRIVATE ble_maint GTest::gtest_main)
+add_test(NAME flat_json_tests COMMAND flat_json_tests)
+
+add_library(ble_shell_logic
+  ../components/ble_shell/src/nvs_password_store.cpp)
+target_include_directories(ble_shell_logic PUBLIC
+  ../components/ble_shell/include)
+target_link_libraries(ble_shell_logic PUBLIC ble_maint boot_shell_logic)
+
+add_executable(nvs_password_store_tests
+  ble_shell/nvs_password_store_tests.cpp)
+target_include_directories(nvs_password_store_tests PRIVATE ble_maint
+  boot_shell)
+target_link_libraries(nvs_password_store_tests PRIVATE ble_shell_logic
+  boot_shell_fakes GTest::gtest_main)
+add_test(NAME nvs_password_store_tests COMMAND nvs_password_store_tests)
 
 add_executable(crc32_tests ble_maint/crc32_tests.cpp)
 target_link_libraries(crc32_tests PRIVATE ble_maint GTest::gtest_main)

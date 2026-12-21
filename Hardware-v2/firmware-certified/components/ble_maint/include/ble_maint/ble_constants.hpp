@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CF15-1710-4239-2906
+// uses-cert: stamp-file GOLD 9832-619A-8109-7E52
 /// @file
 /// Limits of the maintenance password accepted over BLE.
 #pragma once
@@ -66,6 +66,10 @@ constexpr std::size_t kRecordMinimumBytes = kRecordHeaderBytes + kSrpSaltBytes +
                                             kRecordHashBytes +
                                             kRecordChecksumBytes;
 
+/// Largest well-formed record: the smallest one with the longest verifier.
+constexpr std::size_t kRecordMaxBytes =
+    kRecordMinimumBytes + kSrpVerifierMaxBytes;
+
 /// Failed maintenance sessions tolerated before the channel starts to wait.
 constexpr std::uint32_t kBleFailuresBeforeWait = 5;
 
@@ -74,6 +78,10 @@ constexpr std::uint32_t kBleBaseWaitMs = 60000;
 
 /// Longest wait the channel imposes after repeated failures (60 min).
 constexpr std::uint32_t kBleMaxWaitMs = 3600000;
+
+/// Window after a power-on boot in which a corrupt password record may be
+/// replaced (2 min): the time to reach the board after plugging it in.
+constexpr std::uint32_t kRecoveryWindowMs = 120000;
 
 /// Advertising interval when the channel is off: it does not advertise.
 constexpr std::uint32_t kAdvOffIntervalMs = 0;
@@ -86,6 +94,9 @@ constexpr std::uint32_t kAdvSlowIntervalMs = 1000;
 /// device quickly. The value is to be confirmed in Verifica for the radio
 /// coexistence with Wi-Fi.
 constexpr std::uint32_t kAdvFastIntervalMs = 100;
+
+/// Microseconds in a millisecond.
+constexpr std::int64_t kMicrosPerMilli = 1000;
 
 /// Bits in one byte; the width of every shift that spells a byte.
 constexpr std::size_t kByteBits = 8;
