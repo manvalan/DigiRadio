@@ -22,7 +22,10 @@ add_library(boot_core
   ../components/boot_core/src/safe_image_scanner.cpp
   ../components/boot_core/src/slot_info.cpp
   ../components/boot_core/src/ota_target_selector.cpp
-  ../components/boot_core/src/ota_session.cpp)
+  ../components/boot_core/src/ota_session.cpp
+  ../components/boot_core/src/self_test_report.cpp
+  ../components/boot_core/src/boot_confirm_policy.cpp
+  ../components/boot_core/src/heartbeat_monitor.cpp)
 target_include_directories(boot_core PUBLIC ../components/boot_core/include)
 
 add_executable(safe_image_scanner_tests boot_core/safe_image_scanner_tests.cpp)
@@ -44,6 +47,18 @@ add_test(NAME ota_target_selector_tests COMMAND ota_target_selector_tests)
 add_executable(ota_session_tests boot_core/ota_session_tests.cpp)
 target_link_libraries(ota_session_tests PRIVATE boot_core GTest::gtest_main)
 add_test(NAME ota_session_tests COMMAND ota_session_tests)
+
+add_executable(self_test_report_tests boot_core/self_test_report_tests.cpp)
+target_link_libraries(self_test_report_tests PRIVATE boot_core GTest::gtest_main)
+add_test(NAME self_test_report_tests COMMAND self_test_report_tests)
+
+add_executable(boot_confirm_policy_tests boot_core/boot_confirm_policy_tests.cpp)
+target_link_libraries(boot_confirm_policy_tests PRIVATE boot_core GTest::gtest_main)
+add_test(NAME boot_confirm_policy_tests COMMAND boot_confirm_policy_tests)
+
+add_executable(heartbeat_monitor_tests boot_core/heartbeat_monitor_tests.cpp)
+target_link_libraries(heartbeat_monitor_tests PRIVATE boot_core GTest::gtest_main)
+add_test(NAME heartbeat_monitor_tests COMMAND heartbeat_monitor_tests)
 
 add_test(NAME partitions_match_firmware
   COMMAND ${CMAKE_COMMAND} -E compare_files

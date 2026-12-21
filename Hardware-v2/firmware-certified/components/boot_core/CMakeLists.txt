@@ -1,1 +1,1 @@
-idf_component_register(SRCS "src/safe_image_scanner.cpp" "src/slot_info.cpp" "src/ota_target_selector.cpp" "src/ota_session.cpp" INCLUDE_DIRS "include")
+idf_component_register(SRCS "src/safe_image_scanner.cpp" "src/slot_info.cpp" "src/ota_target_selector.cpp" "src/ota_session.cpp" "src/self_test_report.cpp" "src/boot_confirm_policy.cpp" "src/heartbeat_monitor.cpp" INCLUDE_DIRS "include")

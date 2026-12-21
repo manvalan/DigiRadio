@@ -1,8 +1,9 @@
-// uses-cert: stamp-file GOLD CA7F-73CC-485C-C77F
+// uses-cert: stamp-file GOLD 6CD2-317B-9139-4716
 /// @file
 /// Timing and policy values of the boot path.
 #pragma once
 
+#include <cstddef>
 #include <cstdint>
 
 namespace boot {
@@ -46,6 +47,13 @@ constexpr std::uint32_t kConfirmPollMs = 1000;
 /// Silence of a supervised task after which it counts as stuck.
 /// Proposed value, to be confirmed by the Architect.
 constexpr std::uint32_t kHeartbeatTimeoutMs = 5000;
+
+/// Number of self-test checks the boot path records, one per CheckId.
+constexpr std::size_t kCheckCount = 6;
+
+/// Number of boot tasks the heartbeat monitor can supervise at once.
+/// Proposed value, to be confirmed by the Architect.
+constexpr std::size_t kMaxSupervisedTasks = 4;
 
 /// Short pause between the reply to a restart request and the reboot.
 /// Proposed value, to be confirmed by the Architect.
