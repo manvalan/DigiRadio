@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A589-CF91-C92F-ACAF
+// uses-cert: stamp-file GOLD 5C84-C81E-7DA4-C84A
 /// @file
 /// Tests of NvsBlobStore and of the list of namespaces the production may
 /// write: the safe Wi-Fi namespace is readable, never writable.
@@ -64,6 +64,14 @@ TEST(NvsNamespaces, TheProductionNamespacesAreWritable)
     EXPECT_TRUE(boot_shell::isProductionNamespace("wifi_prod"));
     EXPECT_TRUE(boot_shell::isProductionNamespace("ble_maint"));
     EXPECT_TRUE(boot_shell::isProductionNamespace("boot_guard"));
+}
+
+// uses-cert: stamp GOLD A078-3E1D-90AA-AB16
+TEST(NvsNamespaces, TheServicesNamespaceIsWritableAndIsNotTheSafeOne)
+{
+    EXPECT_TRUE(boot_shell::isProductionNamespace("dr_svc"));
+    EXPECT_STREQ(boot_shell::kServicesNamespace, "dr_svc");
+    EXPECT_STRNE(boot_shell::kServicesNamespace, boot::kSafeWifiNamespace);
 }
 
 // uses-cert: stamp GOLD BD8E-3705-7143-7825

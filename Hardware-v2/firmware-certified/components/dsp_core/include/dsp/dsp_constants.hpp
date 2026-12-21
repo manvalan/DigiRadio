@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6E33-4677-4C0D-E09A
+// uses-cert: stamp-file GOLD 257E-B6AE-8FD1-330F
 /// @file
 /// Register addresses, memory zones and limits of the ADAU1452 (data sheet
 /// Rev. D). Values only: no function lives here.
@@ -95,6 +95,9 @@ constexpr std::uint8_t kReadBit = 1;
 
 /// Bytes of the header: chip address and R/W byte, then the 16-bit address.
 constexpr std::size_t kHeaderBytes = 3;
+
+/// Bytes of the longest transfer: the header and one largest block.
+constexpr std::size_t kFrameMaxBytes = kHeaderBytes + kBlockMaxBytes;
 
 /// Bits in a byte.
 constexpr unsigned kByteBits = 8;
