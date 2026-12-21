@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D777-D98D-3519-FEAE
+// uses-cert: stamp-file GOLD 3BC7-B7FF-8897-EDF4
 /// @file
 /// Reading of the DAB service list.
 
@@ -62,10 +62,13 @@ DabService serviceOf(Payload record) noexcept
 }
 
 /// Reads count records from rest.
-// uses-cert: stamp GOLD 5C1F-4271-BB77-3193
+// uses-cert: stamp GOLD D629-03E7-7E08-1DDA
 RadioResult<ServiceList> readServices(Payload rest,
                                       std::size_t count) noexcept
 {
+    if (count > kMaxDabServices) {
+        return std::unexpected(RadioError::BadReply);
+    }
     ServiceList list;
     for (std::size_t index = 0; index < count; ++index) {
         const auto record = nextRecord(rest);

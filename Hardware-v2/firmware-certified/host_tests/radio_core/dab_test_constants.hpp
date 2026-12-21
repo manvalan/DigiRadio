@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3A91-7726-6509-4062
+// uses-cert: stamp-file GOLD 9135-8F2C-50A2-F432
 /// @file
 /// Values that the DAB host tests expect, written from the legacy driver
 /// and the Band III plan, not from the code under test.
@@ -135,5 +135,15 @@ constexpr std::uint8_t kFirstServiceType = 1;
 constexpr std::string_view kFirstLabel = "Radio Uno";
 constexpr std::string_view kSecondLabel = "Sixteen chars ok";
 constexpr std::array<std::uint16_t, 2> kFirstComponents = {0x0005, 0x1234};
+
+/// Header of a list of `count` services without components, and the sizes
+/// that go with 32 and 33 of them (8 + count * 24).
+constexpr std::array<std::uint8_t, 8> kMostServicesHeader = {
+    0x08, 0x03, 0x01, 0x00, 32, 0, 0, 0};
+constexpr std::array<std::uint8_t, 8> kTooManyServicesHeader = {
+    0x20, 0x03, 0x01, 0x00, 33, 0, 0, 0};
+constexpr std::size_t kMostServices = 32;
+constexpr std::size_t kMostServicesBytes = 776;
+constexpr std::size_t kTooManyServicesBytes = 800;
 
 }  // namespace radio_test
