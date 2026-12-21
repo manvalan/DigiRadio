@@ -28,7 +28,7 @@
       "gold": 522
     },
     "function": {
-      "gold": 1997
+      "gold": 1999
     }
   },
   "failures": {},
@@ -39258,13 +39258,13 @@
       "path": "components/radio_core/src/store_inspector.cpp",
       "language": "cpp",
       "lines": [
-        1,
-        37
+        2,
+        58
       ],
-      "sha256": "8b6789bf64fd2cd88a77aa4b01f697bd15f594cf89e8094f39c1950d52b82a8f",
+      "sha256": "32e4ba6d31ee2b1d424596141f598cd590bcb753d1d0c9bce5f8ddc9e28ab1d4",
       "metrics": {
-        "length_lines": 37,
-        "max_line_width": 70,
+        "length_lines": 55,
+        "max_line_width": 76,
         "todo_count": 0,
         "magic_numbers": 0,
         "mutable_globals": 0,
@@ -39274,7 +39274,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "E4A3-62B6-1B7B-FCCF",
+      "stamp": "C206-E844-B14F-9008",
       "children": [
         {
           "kind": "function",
@@ -39282,8 +39282,8 @@
           "path": "components/radio_core/src/store_inspector.cpp",
           "language": "cpp",
           "lines": [
-            15,
-            23
+            19,
+            27
           ],
           "sha256": "f1e729ecb838bf364cfdbd74a4d66dc7e836ddc7ec459ba6922702d0438d04b4",
           "metrics": {
@@ -39313,26 +39313,61 @@
         },
         {
           "kind": "function",
+          "name": "radio::inspectImage",
+          "path": "components/radio_core/src/store_inspector.cpp",
+          "language": "cpp",
+          "lines": [
+            30,
+            37
+          ],
+          "sha256": "470babe92b51eb5994f786ed6a517141a86d9bfa04bee9f101de7a184fb9dce0",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 3,
+            "length_lines": 8,
+            "max_line_width": 75,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 4,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "7124-5147-E916-2C31",
+          "children": []
+        },
+        {
+          "kind": "function",
           "name": "radio::inspectStore",
           "path": "components/radio_core/src/store_inspector.cpp",
           "language": "cpp",
           "lines": [
-            27,
-            35
+            42,
+            56
           ],
-          "sha256": "282301c5363a6aeb7790e6a2fb3fbbff0dec5c5373a06a263675f2a09d61344c",
+          "sha256": "171e2f29823f1355009031db195291b6316ac552eebca7f91f55a1951b5905c1",
           "metrics": {
-            "cyclomatic_complexity": 2,
+            "cyclomatic_complexity": 3,
             "parameter_count": 2,
-            "length_lines": 9,
-            "max_line_width": 57,
+            "length_lines": 15,
+            "max_line_width": 70,
             "generic_name": false,
             "swallowed_errors": 0,
             "magic_numbers": 0,
             "max_nesting": 1,
-            "return_count": 1,
+            "return_count": 2,
             "boolean_parameters": 0,
-            "activated_objects": 3,
+            "activated_objects": 6,
             "global_statements": 0,
             "mixes_command_and_query": false,
             "has_docstring": false,
@@ -39343,7 +39378,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "A392-12FF-FC8B-A0ED",
+          "stamp": "C9CC-DDBE-5BC0-151D",
           "children": []
         }
       ]
@@ -94436,12 +94471,12 @@
       "language": "cpp",
       "lines": [
         2,
-        37
+        51
       ],
-      "sha256": "42596867c1395e8bb08ee83bfdec046ebd6d3ebf7d9c45d257fb912a4deb114f",
+      "sha256": "83cd4f5339a68448a30efcd65131d5c9023bcc08de1e4d06ecedfe1c53f63dd7",
       "metrics": {
-        "length_lines": 34,
-        "max_line_width": 68,
+        "length_lines": 47,
+        "max_line_width": 69,
         "todo_count": 0,
         "magic_numbers": 0,
         "mutable_globals": 0,
@@ -94451,7 +94486,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "AFC2-3D52-0729-50E2",
+      "stamp": "CAF8-1AFA-D9F1-8CF5",
       "children": [
         {
           "kind": "function",
@@ -94490,7 +94525,7 @@
         },
         {
           "kind": "function",
-          "name": "TEST",
+          "name": "TEST(StoreInspector,ReportsAnErasedStoreAsAbsent)",
           "path": "host_tests/radio_core/store_inspector_tests.cpp",
           "language": "cpp",
           "lines": [
@@ -94520,7 +94555,42 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "9FA5-45F8-37DD-39AA",
+          "stamp": "A288-BD4C-5AA6-E27F",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(StoreInspector,TellsTheIdentityOfEveryImage)",
+          "path": "host_tests/radio_core/store_inspector_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            41,
+            51
+          ],
+          "sha256": "cf1a91c51f9144341a93c124e90eb8482e634340ef7ced3d93c38f51c1d74db6",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 2,
+            "length_lines": 11,
+            "max_line_width": 69,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "1327-DB40-9AFC-6964",
           "children": []
         }
       ]
@@ -96811,5 +96881,5 @@
       ]
     }
   ],
-  "certificate_id": "2172-9D95-9CB3-32AD"
+  "certificate_id": "39E2-47A3-FD50-AE88"
 }
