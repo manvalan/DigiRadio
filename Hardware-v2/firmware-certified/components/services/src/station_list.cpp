@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6EF7-2E23-F797-C1B9
+// uses-cert: stamp-file GOLD 7F6E-ACE9-632A-BF77
 /// @file
 /// Rules of the list of saved stations.
 
@@ -14,13 +14,13 @@
 
 namespace svc {
 
-// uses-cert: stamp GOLD 0BDC-E5F1-AF02-C42E
+// uses-cert: stamp GOLD C122-FD74-1B5A-4039
 const std::vector<Station>& StationList::stations() const noexcept
 {
     return stations_;
 }
 
-// uses-cert: stamp GOLD 0048-3328-511A-560A
+// uses-cert: stamp GOLD E2EF-24AA-F763-20A8
 std::expected<void, StationListError> StationList::add(Station station)
 {
     if (stations_.size() >= kMaxStations) {
@@ -36,7 +36,7 @@ std::expected<void, StationListError> StationList::add(Station station)
     return {};
 }
 
-// uses-cert: stamp GOLD 8147-1F1C-B4B6-F5FA
+// uses-cert: stamp GOLD 78E2-FDC5-03BF-50DD
 bool StationList::holdsTarget(const Station& candidate) const
 {
     return std::ranges::any_of(stations_, [&](const Station& saved) {
@@ -44,7 +44,7 @@ bool StationList::holdsTarget(const Station& candidate) const
     });
 }
 
-// uses-cert: stamp GOLD 40F1-6889-81C4-FFE8
+// uses-cert: stamp GOLD 521D-690A-955F-C83D
 bool StationList::keyTaken(const Station& candidate) const
 {
     const auto key = candidate.presetSlot();
@@ -54,7 +54,7 @@ bool StationList::keyTaken(const Station& candidate) const
            });
 }
 
-// uses-cert: stamp GOLD BF68-9B71-7DAB-B18D
+// uses-cert: stamp GOLD F266-F78D-FBB3-9B33
 std::expected<void, StationListError> StationList::removeAt(std::size_t index)
 {
     if (index >= stations_.size()) {
@@ -64,10 +64,23 @@ std::expected<void, StationListError> StationList::removeAt(std::size_t index)
     return {};
 }
 
-// uses-cert: stamp GOLD 3C6E-0A91-FA30-1712
+// uses-cert: stamp GOLD 6EA7-752D-2899-980A
 std::vector<Station>::iterator StationList::position(std::size_t index)
 {
     return stations_.begin() + static_cast<std::ptrdiff_t>(index);
+}
+
+// uses-cert: stamp GOLD F183-AFD6-679A-E851
+std::expected<void, StationListError> StationList::reorder(std::size_t from,
+                                                           std::size_t to)
+{
+    if (from >= stations_.size() || to >= stations_.size()) {
+        return std::unexpected(StationListError::NotFound);
+    }
+    Station moved = std::move(stations_[from]);
+    stations_.erase(position(from));
+    stations_.insert(position(to), std::move(moved));
+    return {};
 }
 
 }  // namespace svc

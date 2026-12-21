@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CCF1-75C3-1771-D8A6
+// uses-cert: stamp-file GOLD 7536-1BA0-6ADC-552F
 /// @file
 /// The ordered list of saved stations.
 #pragma once
@@ -22,7 +22,7 @@ enum class StationListError : std::uint8_t {
 };
 
 /// Saved stations in the order chosen by the listener.
-// uses-cert: stamp GOLD EADE-B27B-183C-A13F
+// uses-cert: stamp GOLD AD78-0B33-EF23-ECEF
 class StationList {
 public:
     /// The stations, first to last.
@@ -34,6 +34,10 @@ public:
     /// Delete the station at this position, or NotFound.
     [[nodiscard]] std::expected<void, StationListError> removeAt(
         std::size_t index);
+
+    /// Move a station from one position to another, or NotFound.
+    [[nodiscard]] std::expected<void, StationListError> reorder(
+        std::size_t from, std::size_t to);
 
 private:
     [[nodiscard]] bool holdsTarget(const Station& candidate) const;

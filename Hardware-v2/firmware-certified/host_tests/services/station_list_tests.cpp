@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E46A-3276-D733-3768
+// uses-cert: stamp-file GOLD A8C5-3047-2C18-6734
 /// @file
 /// Tests of the ordered list of saved stations.
 #include <gtest/gtest.h>
@@ -134,4 +134,36 @@ TEST(StationListTest, RefusesToRemovePastTheEnd)
     EXPECT_EQ(list.removeAt(kFewStations).error(),
               StationListError::NotFound);
     EXPECT_EQ(list.stations().size(), kFewStations);
+}
+
+/// The station moves to its new position and the others close up.
+// uses-cert: stamp GOLD 18B8-3029-148C-D5F0
+TEST(StationListTest, ReordersToTheExactOrder)
+{
+    StationList list = fewStations();
+    ASSERT_TRUE(list.reorder(0, kThird).has_value());
+    EXPECT_EQ(order(list), orderOf(1U, kThird, 0U, kFourth));
+    ASSERT_TRUE(list.reorder(kThird, 0).has_value());
+    EXPECT_EQ(order(list), orderOf(0U, 1U, kThird, kFourth));
+}
+
+/// Moving a station onto itself changes nothing.
+// uses-cert: stamp GOLD 1E62-6A78-F727-39EA
+TEST(StationListTest, ReorderOntoItselfChangesNothing)
+{
+    StationList list = fewStations();
+    ASSERT_TRUE(list.reorder(1, 1).has_value());
+    EXPECT_EQ(order(list), orderOf(0U, 1U, kThird, kFourth));
+}
+
+/// Both positions must hold a station.
+// uses-cert: stamp GOLD CCF9-E104-F8EA-4753
+TEST(StationListTest, RefusesToReorderPastTheEnd)
+{
+    StationList list = fewStations();
+    EXPECT_EQ(list.reorder(kFewStations, 0).error(),
+              StationListError::NotFound);
+    EXPECT_EQ(list.reorder(0, kFewStations).error(),
+              StationListError::NotFound);
+    EXPECT_EQ(order(list), orderOf(0U, 1U, kThird, kFourth));
 }
