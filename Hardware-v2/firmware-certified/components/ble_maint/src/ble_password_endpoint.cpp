@@ -1,0 +1,129 @@
+// uses-cert: stamp-file GOLD 0B2D-BB26-389E-66F2
+/// @file
+/// Password endpoint: parse, ask the policy, build the record, save it.
+
+#include "ble_maint/ble_password_endpoint.hpp"
+
+#include <array>
+#include <cstddef>
+#include <cstdint>
+
+#include "boot/endpoint_response.hpp"
+
+namespace ble_maint {
+
+namespace {
+
+/// Answers of the errors of the request, in the order of
+/// PasswordRequestError.
+constexpr auto kRequestAnswers = std::to_array<PasswordAnswer>({
+    PasswordAnswer::BadRequest,
+    PasswordAnswer::PasswordMissing,
+    PasswordAnswer::PasswordInvalid,
+    PasswordAnswer::CurrentInvalid,
+});
+
+/// The stored record, or null when there is none.
+// uses-cert: stamp GOLD 9ECB-80D5-B376-EAB4
+const PasswordRecord* recordOf(const std::optional<PasswordRecord>& stored)
+{
+    return stored ? &*stored : nullptr;
+}
+
+/// The current password of the request, or null when it gave none.
+// uses-cert: stamp GOLD A2F8-39A5-E873-15BC
+const MaintenancePassword* currentOf(const PasswordRequest& request)
+{
+    return request.current ? &*request.current : nullptr;
+}
+
+/// True when the stored record is unreadable but is not a storage failure:
+/// it protects nothing, so the password may be set again.
+// uses-cert: stamp GOLD 8283-C230-4722-79FB
+bool isCorrupt(const std::expected<std::optional<PasswordRecord>,
+                                   StoreError>& loaded)
+{
+    return !loaded && loaded.error() == StoreError::Corrupt;
+}
+
+}  // namespace
+
+// uses-cert: stamp GOLD 9ECA-063C-F789-5EB5
+BlePasswordEndpoint::BlePasswordEndpoint(const PasswordEndpointParts& parts)
+    : parts_(parts), policy_(parts.check)
+{
+}
+
+// uses-cert: stamp GOLD 9AB1-5920-4B46-93B0
+boot::HttpResponse BlePasswordEndpoint::handle(
+    const boot::HttpRequest& request)
+{
+    if (request.method != boot::HttpMethod::Post) {
+        return boot::notServedResponse();
+    }
+    const auto parsed = parsePasswordRequest(request.body);
+    if (!parsed) {
+        const auto index = static_cast<std::size_t>(parsed.error());
+        return answerResponse(kRequestAnswers[index]);
+    }
+    return change(*parsed);
+}
+
+// uses-cert: stamp GOLD 8C32-B51E-6BD7-BEA4
+boot::HttpResponse BlePasswordEndpoint::change(const PasswordRequest& request)
+{
+    const auto loaded = parts_.store.load();
+    if (!loaded && !isCorrupt(loaded)) {
+        return answerResponse(PasswordAnswer::StoreReadFailed);
+    }
+    const std::optional<PasswordRecord> stored =
+        loaded ? *loaded : std::nullopt;
+    return decide(request, stored);
+}
+
+// uses-cert: stamp GOLD 631E-6AAB-61E6-A977
+boot::HttpResponse BlePasswordEndpoint::decide(
+    const PasswordRequest& request, const std::optional<PasswordRecord>& stored)
+{
+    const bool compares = stored && request.current;
+    const std::uint64_t wait =
+        compares ? parts_.guard.waitMs(parts_.clock.nowMs()) : 0;
+    if (wait > 0) {
+        return waitResponse(wait);
+    }
+    return verdict(request, stored);
+}
+
+// uses-cert: stamp GOLD CE11-E31C-9C62-B8E1
+boot::HttpResponse BlePasswordEndpoint::verdict(
+    const PasswordRequest& request, const std::optional<PasswordRecord>& stored)
+{
+    const SetRequest set{recordOf(stored), currentOf(request)};
+    switch (policy_.decide(set)) {
+    case SetDecision::Allowed:
+        return storePassword(request.password);
+    case SetDecision::RefusedAlreadySet:
+        return answerResponse(PasswordAnswer::AlreadySet);
+    case SetDecision::RefusedWrongCurrent:
+        break;
+    }
+    parts_.guard.recordFailure(parts_.clock.nowMs());
+    return answerResponse(PasswordAnswer::WrongCurrent);
+}
+
+// uses-cert: stamp GOLD DE6A-7344-7DBE-13B8
+boot::HttpResponse BlePasswordEndpoint::storePassword(
+    const MaintenancePassword& password)
+{
+    const auto record = parts_.factory.create(password);
+    if (!record) {
+        return answerResponse(PasswordAnswer::RecordFailed);
+    }
+    if (!parts_.store.save(*record)) {
+        return answerResponse(PasswordAnswer::StoreWriteFailed);
+    }
+    parts_.guard.recordSuccess();
+    return answerResponse(PasswordAnswer::Stored);
+}
+
+}  // namespace ble_maint
