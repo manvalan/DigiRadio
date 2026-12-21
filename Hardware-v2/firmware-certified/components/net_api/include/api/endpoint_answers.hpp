@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 14A6-F6EE-B8E6-FB23
+// uses-cert: stamp-file GOLD 48DD-5C55-F85A-2E74
 /// @file
 /// The HTTP answers the application endpoints share.
 #pragma once
@@ -15,7 +15,8 @@
 namespace api {
 
 /// Family of the port that failed; a time-out has its own status in each.
-enum class PortDomain { Tuner, Audio, Diagnostics };
+/// TunerStatus is the status query, which answers apart from the commands.
+enum class PortDomain { Tuner, Audio, Diagnostics, TunerStatus };
 
 /// How the legacy firmware names the refusal of a request body.
 enum class BodyRule {
@@ -55,15 +56,17 @@ struct Route {
 /// Status and reason of a failed port call, from one table (Diagnostics
 /// answers as audio does):
 ///
-///     failure      tuner  audio  reason
-///     Unavailable  503    503    unavailable
-///     AnalogOff    503    503    analog_off
-///     NotBooted    409    409    not_booted
-///     Timeout      409    500    timeout
-///     Rejected     409    409    rejected
-///     NotFound     404    404    not_found
-///     StoreFailed  500    500    store_failed
+///     failure      tuner  audio  tuner status  reason
+///     Unavailable  503    503    503           unavailable
+///     AnalogOff    503    503    503           analog_off
+///     NotBooted    409    409    500           not_booted
+///     Timeout      409    500    500           timeout
+///     Rejected     409    409    500           rejected
+///     NotFound     404    404    500           not_found
+///     StoreFailed  500    500    500           store_failed
 ///
+/// The tuner status column follows the legacy GET, which answers 500 with
+/// the reason to every failure of a tuner that is there.
 /// Unlike the legacy firmware, a 503 carries an error body, not an empty one.
 [[nodiscard]] boot::HttpResponse portFailureResponse(PortDomain domain,
                                                      PortFailure failure);

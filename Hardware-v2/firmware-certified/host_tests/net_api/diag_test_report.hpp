@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9D41-BB11-F303-EDE3
+// uses-cert: stamp-file GOLD 0265-F913-6C1D-1F27
 /// @file
 /// The diagnostic report the diag tests share.
 #pragma once
@@ -41,7 +41,7 @@ inline api::DiagSystem sampleSystem()
 /// member as the legacy firmware writes it.
 constexpr char kSampleDiagBody[] =
     R"({"ok":false,"passed":1,"failed":1,"skipped":1,)"
-    R"("serial":"0004000000000001",)"
+    R"("serial":"000000000001",)"
     R"("firmware":{"version":"2.0","idf":"v6.0",)"
     R"("built":"Dec 21 2026 10:00:00","reset_reason":1,"uptime_s":120,)"
     R"("heap_free":200000,"heap_min":150000,"psram_free":8000000},)"

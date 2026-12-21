@@ -666,8 +666,12 @@ add_test(NAME bt_at_line_tests COMMAND bt_at_line_tests)
 
 add_library(radio_core
   ../components/radio_core/src/si_command.cpp
-  ../components/radio_core/src/si_reply.cpp)
+  ../components/radio_core/src/si_reply.cpp
+  ../components/radio_core/src/si_read.cpp
+  ../components/radio_core/src/cts_waiter.cpp
+  ../components/radio_core/src/si_transport.cpp)
 target_include_directories(radio_core PUBLIC ../components/radio_core/include)
+target_link_libraries(radio_core PUBLIC platform_core)
 
 add_executable(si_command_tests radio_core/si_command_tests.cpp)
 target_include_directories(si_command_tests PRIVATE radio_core)
@@ -683,6 +687,16 @@ add_executable(si_reply_tests radio_core/si_reply_tests.cpp)
 target_include_directories(si_reply_tests PRIVATE radio_core)
 target_link_libraries(si_reply_tests PRIVATE radio_core GTest::gtest_main)
 add_test(NAME si_reply_tests COMMAND si_reply_tests)
+
+add_executable(cts_waiter_tests radio_core/cts_waiter_tests.cpp)
+target_include_directories(cts_waiter_tests PRIVATE radio_core platform_core)
+target_link_libraries(cts_waiter_tests PRIVATE radio_core GTest::gtest_main)
+add_test(NAME cts_waiter_tests COMMAND cts_waiter_tests)
+
+add_executable(si_transport_tests radio_core/si_transport_tests.cpp)
+target_include_directories(si_transport_tests PRIVATE radio_core)
+target_link_libraries(si_transport_tests PRIVATE radio_core GTest::gtest_main)
+add_test(NAME si_transport_tests COMMAND si_transport_tests)
 
 add_executable(bt_line_tests bt1058/bt_line_tests.cpp)
 target_link_libraries(bt_line_tests PRIVATE bt1058 GTest::gtest_main)
@@ -923,3 +937,11 @@ add_executable(nvs_services_store_tests
 target_link_libraries(nvs_services_store_tests PRIVATE svc_shell_lib
   boot_shell_fakes GTest::gtest_main)
 add_test(NAME nvs_services_store_tests COMMAND nvs_services_store_tests)
+
+target_sources(bt1058 PRIVATE
+  ../components/bt1058/src/bt_command_channel.cpp)
+
+add_executable(bt_channel_tests bt1058/bt_channel_tests.cpp)
+target_include_directories(bt_channel_tests PRIVATE bt1058)
+target_link_libraries(bt_channel_tests PRIVATE bt1058 GTest::gtest_main)
+add_test(NAME bt_channel_tests COMMAND bt_channel_tests)

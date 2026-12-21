@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD ECEF-F28D-155D-B6B1
+// uses-cert: stamp-file GOLD EF52-04E8-4AA1-75E0
 /// @file
 /// GET /api/tuner/status and GET /api/tuner/services.
 
@@ -58,14 +58,14 @@ TEST_F(TunerQueryEndpointTest, ServicesAnswersTheListOfThePort)
 }
 
 /// Every failure of the port has its row, for both queries.
-// uses-cert: stamp GOLD A325-6080-C23F-631E
+// uses-cert: stamp GOLD 8F8B-EEE2-31AE-8D16
 TEST_F(TunerQueryEndpointTest, EveryPortFailureIsAnswered)
 {
     for (const api::PortFailure failure : api_test::kAllFailures) {
         tuner.failure = failure;
 
         api_test::expectFailure(status.handle(requestOf(HttpMethod::Get)),
-                                api::PortDomain::Tuner, failure);
+                                api::PortDomain::TunerStatus, failure);
         api_test::expectFailure(services.handle(requestOf(HttpMethod::Get)),
                                 api::PortDomain::Tuner, failure);
     }

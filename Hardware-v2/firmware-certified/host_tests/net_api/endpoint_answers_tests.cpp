@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CC53-8808-3F98-DC2C
+// uses-cert: stamp-file GOLD B8D3-955B-43F7-7BB0
 /// @file
 /// Every row of the status and reason tables, and the command gate.
 
@@ -59,6 +59,39 @@ TEST(EndpointAnswersTest, EveryPortFailureRow)
         EXPECT_EQ(audio.status, row.audio) << row.body;
         EXPECT_EQ(tuner.body, row.body);
         EXPECT_EQ(audio.body, row.body);
+    }
+}
+
+/// What one failure must answer to the status query.
+// uses-cert: stamp GOLD B959-AE8B-9300-8261
+struct StatusRow {
+    PortFailure failure;
+    HttpStatus status;
+};
+
+constexpr auto kStatusRows = std::to_array<StatusRow>({
+    {PortFailure::Unavailable, HttpStatus::ServiceUnavailable},
+    {PortFailure::AnalogOff, HttpStatus::ServiceUnavailable},
+    {PortFailure::NotBooted, HttpStatus::InternalError},
+    {PortFailure::Timeout, HttpStatus::InternalError},
+    {PortFailure::Rejected, HttpStatus::InternalError},
+    {PortFailure::NotFound, HttpStatus::InternalError},
+    {PortFailure::StoreFailed, HttpStatus::InternalError},
+});
+
+/// The status query answers as the legacy firmware: 500 with the reason,
+/// 503 only for a missing tuner or analog supply.
+// uses-cert: stamp GOLD F40B-2C72-4070-7B83
+TEST(EndpointAnswersTest, EveryStatusQueryRow)
+{
+    for (const StatusRow &row : kStatusRows) {
+        const auto answer = api::portFailureResponse(
+            api::PortDomain::TunerStatus, row.failure);
+        const auto command =
+            api::portFailureResponse(api::PortDomain::Tuner, row.failure);
+
+        EXPECT_EQ(answer.status, row.status) << command.body;
+        EXPECT_EQ(answer.body, command.body);
     }
 }
 
