@@ -1,0 +1,14 @@
+# Services of the radio (chapter 10): stations, playback memory, source
+# selection. Pure C++; the NVS adapter lives in services_shell.
+set(srcs)
+
+# Stations and presets (10.1-10.4).
+list(APPEND srcs)
+
+# Playback memory (10.5-10.6).
+list(APPEND srcs)
+
+# Source selection (10.7).
+list(APPEND srcs)
+
+idf_component_register(SRCS ${srcs} INCLUDE_DIRS "include")

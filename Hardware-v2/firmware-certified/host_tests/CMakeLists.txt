@@ -533,3 +533,13 @@ add_executable(bt_power_tests bt1058/bt_power_tests.cpp)
 target_include_directories(bt_power_tests PRIVATE bt1058)
 target_link_libraries(bt_power_tests PRIVATE bt1058 GTest::gtest_main)
 add_test(NAME bt_power_tests COMMAND bt_power_tests)
+
+# ---- services (chapter 10) -------------------------------------------
+# Each part has its own library and tests, so that its writer edits only
+# its own block.
+
+# Stations and presets (10.1-10.4).
+
+# Playback memory (10.5-10.6).
+
+# Source selection (10.7).
