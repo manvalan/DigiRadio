@@ -508,6 +508,53 @@ add_executable(sta_join_settings_tests boot_core/sta_join_settings_tests.cpp)
 target_link_libraries(sta_join_settings_tests PRIVATE boot_core GTest::gtest_main)
 add_test(NAME sta_join_settings_tests COMMAND sta_join_settings_tests)
 
+add_library(platform_core
+  ../components/platform_core/src/platform_core.cpp)
+target_include_directories(platform_core PUBLIC
+  ../components/platform_core/include)
+
+add_executable(board_constants_tests platform_core/board_constants_tests.cpp)
+target_link_libraries(board_constants_tests PRIVATE platform_core
+  GTest::gtest_main)
+add_test(NAME board_constants_tests COMMAND board_constants_tests)
+
+add_executable(gpio_pin_tests platform_core/gpio_pin_tests.cpp)
+target_link_libraries(gpio_pin_tests PRIVATE platform_core GTest::gtest_main)
+add_test(NAME gpio_pin_tests COMMAND gpio_pin_tests)
+
+add_executable(i2c_bus_tests platform_core/i2c_bus_tests.cpp)
+target_link_libraries(i2c_bus_tests PRIVATE platform_core GTest::gtest_main)
+add_test(NAME i2c_bus_tests COMMAND i2c_bus_tests)
+
+add_executable(spi_device_tests platform_core/spi_device_tests.cpp)
+target_link_libraries(spi_device_tests PRIVATE platform_core GTest::gtest_main)
+add_test(NAME spi_device_tests COMMAND spi_device_tests)
+
+add_executable(uart_tests platform_core/uart_tests.cpp)
+target_link_libraries(uart_tests PRIVATE platform_core GTest::gtest_main)
+add_test(NAME uart_tests COMMAND uart_tests)
+
+# Analog power domain.
+target_sources(platform_core PRIVATE
+  ../components/platform_core/src/power_rails.cpp
+  ../components/platform_core/src/analog_gate.cpp)
+
+add_executable(explicit_command_tests
+  platform_core/explicit_command_tests.cpp)
+target_link_libraries(explicit_command_tests PRIVATE platform_core
+  GTest::gtest_main)
+add_test(NAME explicit_command_tests COMMAND explicit_command_tests)
+
+add_executable(power_rails_tests platform_core/power_rails_tests.cpp)
+target_link_libraries(power_rails_tests PRIVATE platform_core
+  GTest::gtest_main)
+add_test(NAME power_rails_tests COMMAND power_rails_tests)
+
+add_executable(analog_gate_tests platform_core/analog_gate_tests.cpp)
+target_link_libraries(analog_gate_tests PRIVATE platform_core
+  GTest::gtest_main)
+add_test(NAME analog_gate_tests COMMAND analog_gate_tests)
+
 include(../cmake/FetchRules.cmake)
 uses_rules_fetch("${CMAKE_CURRENT_SOURCE_DIR}/..")
 execute_process(COMMAND uses-certifier cmake-module
@@ -516,6 +563,25 @@ execute_process(COMMAND uses-certifier cmake-module
                 COMMAND_ERROR_IS_FATAL ANY)
 include(${USES_CERTIFIER_MODULE})
 uses_certifier_check(PROJECT_DIR "${CMAKE_CURRENT_SOURCE_DIR}/..")
+
+# Pin probe.
+target_sources(platform_core PRIVATE
+  ../components/platform_core/src/probe_request.cpp
+  ../components/platform_core/src/pin_probe.cpp)
+
+add_executable(probe_request_tests platform_core/probe_request_tests.cpp)
+target_link_libraries(probe_request_tests PRIVATE platform_core
+  GTest::gtest_main)
+add_test(NAME probe_request_tests COMMAND probe_request_tests)
+
+add_executable(pin_probe_tests platform_core/pin_probe_tests.cpp)
+target_link_libraries(pin_probe_tests PRIVATE platform_core GTest::gtest_main)
+add_test(NAME pin_probe_tests COMMAND pin_probe_tests)
+
+add_executable(probe_http_tests platform_core/probe_http_tests.cpp)
+target_link_libraries(probe_http_tests PRIVATE platform_core
+  GTest::gtest_main)
+add_test(NAME probe_http_tests COMMAND probe_http_tests)
 
 add_library(bt1058
   ../components/bt1058/src/bt_at_line.cpp
@@ -539,6 +605,15 @@ add_executable(bt_power_tests bt1058/bt_power_tests.cpp)
 target_include_directories(bt_power_tests PRIVATE bt1058)
 target_link_libraries(bt_power_tests PRIVATE bt1058 GTest::gtest_main)
 add_test(NAME bt_power_tests COMMAND bt_power_tests)
+
+target_sources(bt1058 PRIVATE
+  ../components/bt1058/src/bt_pairing_window.cpp
+  ../components/bt1058/src/a2dp_tracker.cpp)
+
+add_executable(bt_pairing_tests bt1058/bt_pairing_tests.cpp)
+target_include_directories(bt_pairing_tests PRIVATE bt1058)
+target_link_libraries(bt_pairing_tests PRIVATE bt1058 GTest::gtest_main)
+add_test(NAME bt_pairing_tests COMMAND bt_pairing_tests)
 
 add_executable(bt_settings_tests bt1058/bt_settings_tests.cpp)
 target_include_directories(bt_settings_tests PRIVATE bt1058)

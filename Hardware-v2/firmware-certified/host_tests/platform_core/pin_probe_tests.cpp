@@ -1,0 +1,230 @@
+// uses-cert: stamp-file GOLD 0DDC-29F6-4EC4-CF18
+/// @file
+/// Host tests of the pin probe, run through a fake pin source.
+
+#include <string>
+#include <string_view>
+#include <vector>
+
+#include <gtest/gtest.h>
+
+#include "fake_pin_source.hpp"
+#include "platform/analog_gate.hpp"
+#include "platform/board_constants.hpp"
+#include "platform/explicit_command.hpp"
+#include "platform/pin_probe.hpp"
+#include "platform/power_rails.hpp"
+#include "power_test_constants.hpp"
+#include "probe_test_constants.hpp"
+
+namespace {
+
+using platform::AnalogGate;
+using platform::CommandSource;
+using platform::ExplicitCommand;
+using platform::PinProbe;
+using platform::PlatformError;
+using platform::PowerRails;
+using platform::ProbeRequest;
+using platform_test::FakeGpioPin;
+using platform_test::FakePinSource;
+using platform_test::kExpectedSettleMs;
+using platform_test::kPowerOnMs;
+using platform_test::kRailsBootMs;
+using platform_test::kTestAnalogGpio;
+using platform_test::kTestDigitalGpio;
+using platform_test::kTestGpio;
+using platform_test::kTestMinMs;
+using platform_test::kTestNearWrapMs;
+using platform_test::kTestOtherGpio;
+using platform_test::kTestStartMs;
+
+/// A request to drive the GPIO high for one second.
+// uses-cert: stamp GOLD 3F68-C03F-47AA-C77F
+ProbeRequest highFor1s(std::string_view gpio)
+{
+    return ProbeRequest::parse({gpio, "1", "1"}).value();
+}
+
+/// A probe over a source with two pins, with the analog domain powered
+/// long enough ago to be settled.
+// uses-cert: stamp GOLD A386-9E30-A1C7-53E1
+class PinProbeTest : public ::testing::Test {
+protected:
+    // uses-cert: stamp GOLD 7B29-9D94-DA19-4011
+    void SetUp() override { powerAnalog(kRailsBootMs); }
+
+    // uses-cert: stamp GOLD 8F0F-1DBE-677F-85F2
+    void powerAnalog(std::uint32_t nowMs)
+    {
+        const ExplicitCommand command{CommandSource::Http};
+        ASSERT_TRUE(rails_.enableAnalog(command, nowMs).has_value());
+    }
+
+    FakePinSource source_;
+    FakeGpioPin& pin_ = source_.add(kTestGpio);
+    FakeGpioPin& other_ = source_.add(kTestOtherGpio);
+    FakeGpioPin enable_;
+    PowerRails rails_{enable_};
+    AnalogGate gate_{rails_, {}};
+    PinProbe probe_{source_, gate_};
+};
+
+/// The same probe with the analog domain off, and one of its pins.
+// uses-cert: stamp GOLD 21FE-58DD-CE25-3090
+class PinProbeAnalogOffTest : public PinProbeTest {
+protected:
+    // uses-cert: stamp GOLD DB92-40F1-5391-379E
+    void SetUp() override {}
+
+    FakeGpioPin& analog_ = source_.add(kTestAnalogGpio);
+};
+
+}  // namespace
+
+// uses-cert: stamp GOLD 8E20-CA62-9877-3F3C
+TEST_F(PinProbeTest, StartDrivesTheLevel)
+{
+    EXPECT_TRUE(probe_.start(highFor1s("3"), kTestStartMs).has_value());
+    EXPECT_TRUE(probe_.busy());
+    EXPECT_EQ(pin_.state(), FakeGpioPin::PinState::Output);
+    EXPECT_EQ(pin_.outputLevel(), 1);
+}
+
+// uses-cert: stamp GOLD 177B-340F-8F83-358E
+TEST_F(PinProbeTest, SecondStartIsBusyAndTouchesNoPin)
+{
+    ASSERT_TRUE(probe_.start(highFor1s("3"), kTestStartMs).has_value());
+    const auto second = probe_.start(highFor1s("7"), kTestStartMs);
+    ASSERT_FALSE(second.has_value());
+    EXPECT_EQ(second.error(), PlatformError::Busy);
+    EXPECT_TRUE(other_.calls().empty());
+    EXPECT_EQ(pin_.calls().size(), 1U);
+}
+
+// uses-cert: stamp GOLD 3924-EC0B-A05F-D101
+TEST_F(PinProbeTest, ForbiddenPinsAreNeverDriven)
+{
+    FakeGpioPin& enable = source_.add(platform::kPinEnableAnalog);
+    FakeGpioPin& boot = source_.add(platform::kPinBootButton);
+    EXPECT_FALSE(ProbeRequest::parse({"19", "1", "1"}).has_value());
+    EXPECT_FALSE(ProbeRequest::parse({"61", "1", "1"}).has_value());
+    EXPECT_TRUE(enable.calls().empty());
+    EXPECT_TRUE(boot.calls().empty());
+}
+
+// uses-cert: stamp GOLD EBA6-52B0-4258-B434
+TEST_F(PinProbeTest, PinTheSourceLacksIsRefused)
+{
+    const auto result = probe_.start(highFor1s("10"), kTestStartMs);
+    ASSERT_FALSE(result.has_value());
+    EXPECT_EQ(result.error(), PlatformError::BadArgument);
+    EXPECT_FALSE(probe_.busy());
+}
+
+// uses-cert: stamp GOLD 44B5-600C-0CFA-1428
+TEST_F(PinProbeTest, PinErrorOnStartHoldsNothing)
+{
+    pin_.failNext(PlatformError::Driver);
+    const auto result = probe_.start(highFor1s("3"), kTestStartMs);
+    ASSERT_FALSE(result.has_value());
+    EXPECT_EQ(result.error(), PlatformError::Driver);
+    EXPECT_FALSE(probe_.busy());
+}
+
+// uses-cert: stamp GOLD CE57-ED1C-5157-D1B6
+TEST_F(PinProbeTest, TickReleasesOnlyWhenTheTimeHasElapsed)
+{
+    ASSERT_TRUE(probe_.start(highFor1s("3"), kTestStartMs).has_value());
+    const auto end = kTestStartMs + kTestMinMs;
+    EXPECT_TRUE(probe_.tick(end - 1).has_value());
+    EXPECT_EQ(pin_.state(), FakeGpioPin::PinState::Output);
+    EXPECT_TRUE(probe_.tick(end).has_value());
+    EXPECT_EQ(pin_.state(), FakeGpioPin::PinState::HighZ);
+    EXPECT_FALSE(probe_.busy());
+}
+
+// uses-cert: stamp GOLD ADED-618D-F15D-A78B
+TEST_F(PinProbeTest, TickWithNothingHeldDoesNothing)
+{
+    EXPECT_TRUE(probe_.tick(kTestStartMs).has_value());
+    EXPECT_TRUE(pin_.calls().empty());
+}
+
+// uses-cert: stamp GOLD 04FC-6935-A9C6-6708
+TEST_F(PinProbeTest, FailedReleaseStaysHeldAndIsRetried)
+{
+    ASSERT_TRUE(probe_.start(highFor1s("3"), kTestStartMs).has_value());
+    const auto end = kTestStartMs + kTestMinMs;
+    pin_.failNext(PlatformError::Driver);
+    const auto failed = probe_.tick(end);
+    ASSERT_FALSE(failed.has_value());
+    EXPECT_EQ(failed.error(), PlatformError::Driver);
+    EXPECT_TRUE(probe_.busy());
+    EXPECT_TRUE(probe_.tick(end + 1).has_value());
+    EXPECT_EQ(pin_.state(), FakeGpioPin::PinState::HighZ);
+    EXPECT_FALSE(probe_.busy());
+}
+
+// uses-cert: stamp GOLD 10F0-9FD8-7216-9C65
+TEST_F(PinProbeTest, DurationSurvivesTheClockWrap)
+{
+    ASSERT_TRUE(probe_.start(highFor1s("3"), kTestNearWrapMs).has_value());
+    const auto end = kTestNearWrapMs + kTestMinMs;
+    EXPECT_TRUE(probe_.tick(end - 1).has_value());
+    EXPECT_TRUE(probe_.busy());
+    EXPECT_TRUE(probe_.tick(end).has_value());
+    EXPECT_FALSE(probe_.busy());
+}
+
+// uses-cert: stamp GOLD 7529-B3B5-09F5-BA68
+TEST_F(PinProbeTest, FailedDriveFloatsThePin)
+{
+    pin_.failNext(PlatformError::Driver);
+    const auto result = probe_.start(highFor1s("3"), kTestStartMs);
+    ASSERT_FALSE(result.has_value());
+    EXPECT_EQ(result.error(), PlatformError::Driver);
+    const std::vector<std::string> expected{
+        platform_test::kCallSetOutput, platform_test::kCallReleaseToHighZ};
+    EXPECT_EQ(pin_.calls(), expected);
+    EXPECT_FALSE(probe_.busy());
+}
+
+// uses-cert: stamp GOLD 5142-1E97-A62A-996A
+TEST_F(PinProbeAnalogOffTest, AnalogPinIsRefusedWhileTheDomainIsOff)
+{
+    const auto result = probe_.start(highFor1s("11"), kTestStartMs);
+    ASSERT_FALSE(result.has_value());
+    EXPECT_EQ(result.error(), PlatformError::NotPowered);
+    EXPECT_TRUE(analog_.calls().empty());
+    EXPECT_FALSE(probe_.busy());
+}
+
+// uses-cert: stamp GOLD 331F-2A10-2861-6DF7
+TEST_F(PinProbeAnalogOffTest, AnalogPinIsRefusedUntilTheDomainSettles)
+{
+    powerAnalog(kPowerOnMs);
+    const auto early = kPowerOnMs + kExpectedSettleMs - 1;
+    const auto result = probe_.start(highFor1s("11"), early);
+    ASSERT_FALSE(result.has_value());
+    EXPECT_EQ(result.error(), PlatformError::NotPowered);
+    EXPECT_TRUE(analog_.calls().empty());
+    EXPECT_FALSE(probe_.busy());
+}
+
+// uses-cert: stamp GOLD 7169-1321-E779-F9F0
+TEST_F(PinProbeAnalogOffTest, AnalogPinIsDrivenOnceTheDomainHasSettled)
+{
+    powerAnalog(kPowerOnMs);
+    const auto settled = kPowerOnMs + kExpectedSettleMs;
+    EXPECT_TRUE(probe_.start(highFor1s("11"), settled).has_value());
+    EXPECT_EQ(analog_.state(), FakeGpioPin::PinState::Output);
+}
+
+// uses-cert: stamp GOLD 66CD-E8B1-11B7-0B55
+TEST_F(PinProbeAnalogOffTest, PinOutsideTheDomainIsDrivenWhileItIsOff)
+{
+    FakeGpioPin& digital = source_.add(kTestDigitalGpio);
+    EXPECT_TRUE(probe_.start(highFor1s("37"), kTestStartMs).has_value());
+    EXPECT_EQ(digital.state(), FakeGpioPin::PinState::Output);
+}
