@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1558-7658-DB97-3E64
+// uses-cert: stamp-file GOLD FE40-0267-3707-CF92
 /// @file
 /// Contract tests of GET /api/tuner/status.
 
@@ -9,8 +9,11 @@
 #include "api/json_reader.hpp"
 #include "api/tuner_codec.hpp"
 #include "api_test_constants.hpp"
+#include "status_contract_checks.hpp"
 
 namespace {
+
+using api_test::expectRequiredMembers;
 
 /// The FM status of the legacy serialise test.
 // uses-cert: stamp GOLD 0063-CE1A-6741-78B6
@@ -30,16 +33,6 @@ api::TunerStatusView dabStatus()
     dab.programme.serviceId = api_test::kServiceId;
     dab.programme.componentId = api_test::kComponentId;
     return {true, api::TunerBand::Dab, true, api_test::kVolume, {}, dab};
-}
-
-/// The members the app cannot do without are present and typed.
-// uses-cert: stamp GOLD E893-C54F-27ED-03C8
-void expectRequiredMembers(const api::JsonObject &status)
-{
-    EXPECT_TRUE(status.boolean("booted").has_value());
-    EXPECT_TRUE(status.text("band").has_value());
-    EXPECT_TRUE(status.boolean("locked").has_value());
-    EXPECT_TRUE(status.integer("volume").has_value());
 }
 
 // uses-cert: stamp GOLD 60A8-2DED-DFA1-7D15
