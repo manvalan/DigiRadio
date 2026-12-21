@@ -7,5 +7,6 @@ idf_component_register(
          "src/fm_frequency.cpp" "src/fm_command.cpp" "src/fm_signal.cpp"
          "src/dab_channel.cpp" "src/dab_command.cpp" "src/dab_signal.cpp"
          "src/dab_service_list.cpp"
+         "src/radio_error_name.cpp"
     INCLUDE_DIRS "include"
     REQUIRES platform_core)

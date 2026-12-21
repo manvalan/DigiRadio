@@ -565,7 +565,8 @@ add_library(radio_core
   ../components/radio_core/src/image_crc32.cpp
   ../components/radio_core/src/si_read.cpp
   ../components/radio_core/src/cts_waiter.cpp
-  ../components/radio_core/src/si_transport.cpp)
+  ../components/radio_core/src/si_transport.cpp
+  ../components/radio_core/src/radio_error_name.cpp)
 target_include_directories(radio_core PUBLIC ../components/radio_core/include)
 target_link_libraries(radio_core PUBLIC platform_core)
 
@@ -656,3 +657,8 @@ add_executable(si_transport_tests radio_core/si_transport_tests.cpp)
 target_include_directories(si_transport_tests PRIVATE radio_core)
 target_link_libraries(si_transport_tests PRIVATE radio_core GTest::gtest_main)
 add_test(NAME si_transport_tests COMMAND si_transport_tests)
+
+add_executable(radio_error_name_tests radio_core/radio_error_name_tests.cpp)
+target_link_libraries(radio_error_name_tests PRIVATE radio_core
+  GTest::gtest_main)
+add_test(NAME radio_error_name_tests COMMAND radio_error_name_tests)
