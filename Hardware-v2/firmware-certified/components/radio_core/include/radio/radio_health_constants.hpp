@@ -1,10 +1,13 @@
-// uses-cert: stamp-file GOLD 49A8-DB5D-D7C9-D830
+// uses-cert: stamp-file GOLD 1148-39B0-4A64-B0B1
 /// @file
 /// Names used by the radio health.
 #pragma once
 
 #include <array>
 #include <string_view>
+#include <utility>
+
+#include "radio/radio_error.hpp"
 
 namespace radio {
 
@@ -24,5 +27,9 @@ constexpr auto kRadioErrorNames = std::to_array<std::string_view>({
     "gpio",
     "analog_off",
 });
+
+static_assert(kRadioErrorNames.size() ==
+                  std::to_underlying(kLastRadioError) + 1,
+              "every RadioError needs exactly one name");
 
 }  // namespace radio

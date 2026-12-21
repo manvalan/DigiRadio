@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C57E-575E-A2E7-5297
+// uses-cert: stamp-file GOLD AFE6-6377-85F5-39EE
 /// @file
 /// Errors of the Si4684 radio code, and the result type it returns.
 #pragma once
@@ -37,6 +37,9 @@ enum class RadioError : std::uint8_t {
     /// The analog section is off: the chip was not touched.
     AnalogOff,
 };
+
+/// The last value of RadioError: move it when a value is added after it.
+constexpr RadioError kLastRadioError = RadioError::AnalogOff;
 
 /// Value of a radio operation, or the reason it failed.
 template <typename T>
