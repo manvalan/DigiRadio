@@ -291,7 +291,7 @@ target_include_directories(commands INTERFACE ../components/commands/include)
 add_library(ble_maint
   ../components/ble_maint/src/maintenance_password.cpp
   ../components/ble_maint/src/crc32.cpp
-  ../components/ble_maint/src/srp_verifier_record.cpp
+  ../components/ble_maint/src/password_record.cpp
   ../components/ble_maint/src/password_set_policy.cpp
   ../components/ble_maint/src/brute_force_guard.cpp
   ../components/ble_maint/src/advertising_policy.cpp
@@ -316,10 +316,10 @@ add_executable(crc32_tests ble_maint/crc32_tests.cpp)
 target_link_libraries(crc32_tests PRIVATE ble_maint GTest::gtest_main)
 add_test(NAME crc32_tests COMMAND crc32_tests)
 
-add_executable(srp_verifier_record_tests ble_maint/srp_verifier_record_tests.cpp)
-target_link_libraries(srp_verifier_record_tests PRIVATE ble_maint
+add_executable(password_record_tests ble_maint/password_record_tests.cpp)
+target_link_libraries(password_record_tests PRIVATE ble_maint
   GTest::gtest_main)
-add_test(NAME srp_verifier_record_tests COMMAND srp_verifier_record_tests)
+add_test(NAME password_record_tests COMMAND password_record_tests)
 
 add_executable(password_set_policy_tests ble_maint/password_set_policy_tests.cpp)
 target_link_libraries(password_set_policy_tests PRIVATE ble_maint

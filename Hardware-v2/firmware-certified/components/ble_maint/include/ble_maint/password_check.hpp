@@ -1,10 +1,10 @@
-// uses-cert: stamp-file GOLD 67AA-81B3-F1B0-B9E7
+// uses-cert: stamp-file GOLD 34CB-413C-674A-8492
 /// @file
 /// Port of the password check: the only place where the SRP math is touched.
 #pragma once
 
 #include "ble_maint/maintenance_password.hpp"
-#include "ble_maint/srp_verifier_record.hpp"
+#include "ble_maint/password_record.hpp"
 
 namespace ble_maint {
 
@@ -19,7 +19,7 @@ enum class PasswordMatch {
 
 /// Compares a password with the stored SRP verifier. Implemented by the SRP
 /// adapter; the policies depend only on this interface.
-// uses-cert: stamp GOLD 7155-69F5-C130-057E
+// uses-cert: stamp GOLD 0575-63E3-F6A8-4A65
 class IPasswordCheck {
 public:
     /// Destroys the implementation through the interface.
@@ -27,7 +27,7 @@ public:
 
     /// Compares the password with the record. Asks no question of the device.
     virtual PasswordMatch matches(const MaintenancePassword& password,
-                                  const SrpVerifierRecord& record) const = 0;
+                                  const PasswordRecord& record) const = 0;
 };
 
 }  // namespace ble_maint

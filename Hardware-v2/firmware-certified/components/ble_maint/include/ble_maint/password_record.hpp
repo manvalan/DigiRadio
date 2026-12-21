@@ -1,6 +1,7 @@
-// uses-cert: stamp-file GOLD 3E76-3535-CB0E-AD5A
+// uses-cert: stamp-file GOLD 762A-0256-32A7-8C34
 /// @file
-/// SRP salt and verifier of the maintenance password, stored as one record.
+/// Record of the maintenance password: the SRP salt and verifier, stored as
+/// one record.
 #pragma once
 
 #include <array>
@@ -28,15 +29,15 @@ enum class RecordError {
 /// Salt and verifier of the maintenance password. It is valid by
 /// construction: the salt has its exact size and the verifier is never empty
 /// nor larger than kSrpVerifierMaxBytes.
-// uses-cert: stamp GOLD 9C73-E254-B6CD-5247
-class SrpVerifierRecord {
+// uses-cert: stamp GOLD 0E82-58F5-2D99-047E
+class PasswordRecord {
 public:
     /// Reads a stored record, refusing it when its layout or CRC is wrong.
-    static std::expected<SrpVerifierRecord, RecordError> parse(
+    static std::expected<PasswordRecord, RecordError> parse(
         std::span<const std::uint8_t> blob);
 
     /// Builds a record from a salt and a verifier of allowed length.
-    static std::expected<SrpVerifierRecord, RecordError> make(
+    static std::expected<PasswordRecord, RecordError> make(
         std::span<const std::uint8_t, kSrpSaltBytes> salt,
         std::span<const std::uint8_t> verifier);
 
@@ -50,7 +51,7 @@ public:
     std::span<const std::uint8_t> verifier() const;
 
 private:
-    SrpVerifierRecord(std::span<const std::uint8_t, kSrpSaltBytes> salt,
+    PasswordRecord(std::span<const std::uint8_t, kSrpSaltBytes> salt,
                       std::span<const std::uint8_t> verifier);
 
     std::array<std::uint8_t, kSrpSaltBytes> salt_;
