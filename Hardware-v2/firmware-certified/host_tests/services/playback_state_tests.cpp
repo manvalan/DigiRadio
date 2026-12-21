@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A924-990A-B83D-38A9
+// uses-cert: stamp-file GOLD 1678-0181-58E9-136B
 /// @file
 /// Tests of the playback state value.
 
@@ -34,6 +34,15 @@ TEST(PlaybackState, VolumeOutsideTheRangeIsRefused)
         ASSERT_FALSE(state.has_value());
         EXPECT_EQ(state.error(), svc::PlaybackError::OutOfRange);
     }
+}
+
+// uses-cert: stamp GOLD CE8B-8CEA-0664-A875
+TEST(PlaybackState, DefaultsAreFmNoStationAndStartupVolume)
+{
+    const svc::PlaybackState state = svc::PlaybackState::defaults();
+    EXPECT_FALSE(state.lastStation().has_value());
+    EXPECT_EQ(state.source(), svc::AudioSource::Fm);
+    EXPECT_EQ(state.volumeDb(), svc::kDefaultVolumeDb);
 }
 
 }  // namespace

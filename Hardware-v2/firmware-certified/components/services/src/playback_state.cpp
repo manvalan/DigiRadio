@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BB1C-A194-5C37-BEA8
+// uses-cert: stamp-file GOLD AC8D-63CF-FCCC-A12A
 /// @file
 /// Checks and accessors of the playback state.
 
@@ -12,7 +12,7 @@
 
 namespace svc {
 
-// uses-cert: stamp GOLD 62CB-ECFE-5741-324E
+// uses-cert: stamp GOLD 3ACA-134F-5DF9-041E
 std::expected<PlaybackState, PlaybackError> PlaybackState::create(
     std::optional<std::uint8_t> lastStation, int volumeDb, AudioSource source)
 {
@@ -22,23 +22,29 @@ std::expected<PlaybackState, PlaybackError> PlaybackState::create(
     return PlaybackState(lastStation, volumeDb, source);
 }
 
-// uses-cert: stamp GOLD BE54-90A8-3BF2-F8B5
+// uses-cert: stamp GOLD BD33-BBA4-0CD8-8EB9
 std::optional<std::uint8_t> PlaybackState::lastStation() const noexcept
 {
     return lastStation_;
 }
 
-// uses-cert: stamp GOLD C851-0424-4017-05D6
+// uses-cert: stamp GOLD F172-359B-9D95-ACC2
 int PlaybackState::volumeDb() const noexcept { return volumeDb_; }
 
-// uses-cert: stamp GOLD C6E9-9BC0-025F-EBD3
+// uses-cert: stamp GOLD 4CCA-0A85-F547-8041
 AudioSource PlaybackState::source() const noexcept { return source_; }
 
-// uses-cert: stamp GOLD FD95-0CE8-432A-61C4
+// uses-cert: stamp GOLD 106F-45E2-B185-FD9A
 PlaybackState::PlaybackState(std::optional<std::uint8_t> lastStation,
                              int volumeDb, AudioSource source)
     : lastStation_(lastStation), volumeDb_(volumeDb), source_(source)
 {
+}
+
+// uses-cert: stamp GOLD BF1B-D6F1-6B79-8E63
+PlaybackState PlaybackState::defaults()
+{
+    return PlaybackState(std::nullopt, kDefaultVolumeDb, AudioSource::Fm);
 }
 
 }  // namespace svc
