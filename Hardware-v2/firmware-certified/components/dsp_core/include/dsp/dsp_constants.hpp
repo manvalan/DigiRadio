@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2218-634F-A995-DE00
+// uses-cert: stamp-file GOLD FD89-B95B-FC84-3ADF
 /// @file
 /// Register addresses, memory zones and limits of the ADAU1452 (data sheet
 /// Rev. D). Values only: no function lives here.
@@ -54,6 +54,12 @@ constexpr std::uint16_t kSafeloadCount = 0x6006;
 
 /// Words one safeload can carry.
 constexpr std::size_t kSafeloadMaxWords = 5;
+
+/// Writes of the longest safeload: its words, the target and the count.
+constexpr std::size_t kSafeloadMaxWrites = kSafeloadMaxWords + 2;
+
+/// Bytes of one parameter cell.
+constexpr std::size_t kCellBytes = 4;
 
 /// Largest block of one SPI write: under the bus limit and a multiple of
 /// every word size (2, 4 and 5 bytes).

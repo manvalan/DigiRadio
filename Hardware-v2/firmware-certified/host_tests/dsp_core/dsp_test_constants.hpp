@@ -1,9 +1,10 @@
-// uses-cert: stamp-file GOLD 64B4-6CAE-96E3-3B2D
+// uses-cert: stamp-file GOLD DEEF-10C9-2917-EA42
 /// @file
 /// Expected values of the ADAU1452 host tests, kept here so that the test
 /// sources hold no number.
 #pragma once
 
+#include <array>
 #include <cstddef>
 #include <cstdint>
 
@@ -53,5 +54,21 @@ constexpr std::uint16_t kSilentLow = 0x0000;
 constexpr std::uint16_t kSilentHigh = 0xFFFF;
 constexpr std::uint16_t kNearLocked = 0x0061;
 constexpr std::uint16_t kOtherHealthy = 0x1234;
+
+
+/// Safeload inputs: a parameter address and words that tell slots apart.
+constexpr std::uint16_t kSafeloadParameter = 0x0123;
+constexpr std::array<std::int32_t, 6> kSafeloadWords6{11, -12, 13, -14, 15, 16};
+constexpr std::size_t kThreeWords = 3;
+
+/// Cell values and their big-endian bytes.
+constexpr std::int32_t kPositiveCell = 0x12345678;
+constexpr std::array<std::uint8_t, 4> kPositiveCellBytes{
+    0x12, 0x34, 0x56, 0x78};
+constexpr std::int32_t kMinusOneCell = -1;
+constexpr std::array<std::uint8_t, 4> kMinusOneCellBytes{
+    0xFF, 0xFF, 0xFF, 0xFF};
+constexpr std::int32_t kUnityCell = 0x01000000;
+constexpr std::array<std::uint8_t, 4> kUnityCellBytes{0x01, 0x00, 0x00, 0x00};
 
 }  // namespace dsp::test
