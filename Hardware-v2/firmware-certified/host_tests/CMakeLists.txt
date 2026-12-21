@@ -339,7 +339,9 @@ add_library(ble_maint
   ../components/ble_maint/src/error_response.cpp
   ../components/ble_maint/src/ble_service.cpp
   ../components/ble_maint/src/session_gate.cpp
-  ../components/ble_maint/src/ble_password_endpoint.cpp)
+  ../components/ble_maint/src/ble_password_endpoint.cpp
+  ../components/ble_maint/src/compact_status.cpp
+  ../components/ble_maint/src/compact_status_endpoint.cpp)
 target_include_directories(ble_maint PUBLIC ../components/ble_maint/include)
 target_link_libraries(ble_maint PUBLIC commands boot_core)
 
@@ -723,3 +725,9 @@ add_executable(bt_channel_tests bt1058/bt_channel_tests.cpp)
 target_include_directories(bt_channel_tests PRIVATE bt1058)
 target_link_libraries(bt_channel_tests PRIVATE bt1058 GTest::gtest_main)
 add_test(NAME bt_channel_tests COMMAND bt_channel_tests)
+
+add_executable(compact_status_tests ble_maint/compact_status_tests.cpp)
+target_include_directories(compact_status_tests PRIVATE ble_maint)
+target_link_libraries(compact_status_tests PRIVATE ble_maint
+  GTest::gtest_main)
+add_test(NAME compact_status_tests COMMAND compact_status_tests)
