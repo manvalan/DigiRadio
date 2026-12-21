@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A1AB-FEDF-90B3-D431
+// uses-cert: stamp-file GOLD CEB9-2A39-1608-BE7A
 /// @file
 /// Host tests of the battery declaration stored in NVS.
 
@@ -9,7 +9,11 @@
 #include "boot_shell/esp_constants.hpp"
 #include "command_key_for_tests.hpp"
 #include "fake_esp_nvs_api.hpp"
+#include "power/bq25896_registers.hpp"
+#include "power/charge_keeper.hpp"
+#include "power_core_test_constants.hpp"
 #include "power_shell/nvs_battery_fitment.hpp"
+#include "recording_i2c_bus.hpp"
 
 namespace {
 
@@ -128,4 +132,26 @@ TEST(NvsBatteryFitment, AFailedWriteIsReportedAndChangesNothing)
     }
     EXPECT_EQ(rig.store.fitted(), BatteryFitted::No);
     EXPECT_TRUE(rig.nvs.state.openSessions.empty());
+}
+
+// uses-cert: stamp GOLD A1F8-BF41-1381-D140
+TEST(NvsBatteryFitment, AStoredYesThatCannotBeReadLeavesChargingOff)
+{
+    StoreRig rig;
+    rig.nvs.state.stored[kStoredKey] = power_shell::kStoredBatteryFitted;
+    rig.nvs.state.faults.get = boot_shell::kEspFail;
+    power_test::RecordingI2cBus bus;
+    power::Bq25896 charger{bus};
+    ASSERT_TRUE(charger
+                    .configureSafeCharge(*power::ChargeLimit::fromMilliamps(
+                        power::kMaxChargeMa))
+                    .has_value());
+    ASSERT_FALSE(rig.store.load().has_value());
+    power::ChargeKeeper keeper{{charger, rig.store}};
+
+    EXPECT_TRUE(keeper.tick().has_value());
+
+    EXPECT_EQ(bus.byteAt(power::kRegPowerOnConfig)
+                  & power_test::kExpectedChargeEnableBit,
+              0);
 }

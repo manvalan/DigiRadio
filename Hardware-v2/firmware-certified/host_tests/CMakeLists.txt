@@ -1271,7 +1271,7 @@ add_test(NAME nvs_analog_preference_tests
 add_executable(nvs_battery_fitment_tests
   power_shell/nvs_battery_fitment_tests.cpp)
 target_include_directories(nvs_battery_fitment_tests PRIVATE platform_core
-  boot_shell)
+  boot_shell power_core)
 target_link_libraries(nvs_battery_fitment_tests PRIVATE power_shell_logic
   boot_shell_fakes GTest::gtest_main)
 add_test(NAME nvs_battery_fitment_tests
