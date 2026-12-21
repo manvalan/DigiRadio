@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9AF7-BB29-5AE7-0FFE
+// uses-cert: stamp-file GOLD 9F4A-6C85-4CEA-B430
 /// @file
 /// Tests of the station list kept in the key-value store.
 #include <gtest/gtest.h>
@@ -263,4 +263,20 @@ TEST(StationStoreTest, ChangesWaitForASuccessfulLoad)
     ASSERT_TRUE(store.load().has_value());
     EXPECT_TRUE(store.add(numbered(0)).has_value());
     EXPECT_EQ(flash.state().writes, 1);
+}
+
+/// The store says whether its list is the saved one, so the API can answer
+/// "not ready" instead of showing an empty list before the load.
+// uses-cert: stamp GOLD 7C93-5BB0-2A82-DCB0
+TEST(StationStoreTest, TellsWhetherTheSavedListIsLoaded)
+{
+    FakeKeyValueStore flash;
+    StationStore store(flash);
+    EXPECT_FALSE(store.loaded());
+    flash.state().readFailure = svc::StoreError::ReadFailed;
+    EXPECT_FALSE(store.load().has_value());
+    EXPECT_FALSE(store.loaded());
+    flash.state().readFailure.reset();
+    ASSERT_TRUE(store.load().has_value());
+    EXPECT_TRUE(store.loaded());
 }

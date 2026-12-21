@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1405-A415-DF89-74DE
+// uses-cert: stamp-file GOLD AB1C-72E0-D1DC-7E84
 /// @file
 /// Port to the saved stations, used by the parts that show and change them.
 #pragma once
@@ -12,11 +12,15 @@
 namespace svc {
 
 /// The saved stations. A change that returns success is durable.
-// uses-cert: stamp GOLD BEA1-B578-C71B-5B34
+// uses-cert: stamp GOLD 2CEF-B4EF-2A4D-E2E8
 class IStationStore {
 public:
     /// Lets the concrete store release its resources.
     virtual ~IStationStore() = default;
+
+    /// True once the saved list has been read. Until then list() is empty
+    /// and every change is refused.
+    [[nodiscard]] virtual bool loaded() const = 0;
 
     /// The stations, first to last.
     [[nodiscard]] virtual const std::vector<Station>& list() const = 0;

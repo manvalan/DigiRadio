@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7E94-4491-DF84-4862
+// uses-cert: stamp-file GOLD A7EB-29F4-8F0D-E683
 /// @file
 /// The station list, kept in the key-value store.
 #pragma once
@@ -21,7 +21,7 @@ enum class StationLoadError : std::uint8_t { ReadFailed, Corrupt };
 enum class StationListOrigin : std::uint8_t { NotLoaded, Loaded };
 
 /// Station list in RAM, backed by the stored blob.
-// uses-cert: stamp GOLD EEDF-6A45-51D6-683E
+// uses-cert: stamp GOLD 2F95-9063-A866-3F33
 class StationStore final : public IStationStore {
 public:
     /// Starts empty and refuses changes until load() succeeds, so a list it
@@ -31,6 +31,9 @@ public:
     /// Takes the saved list. On error the list is empty and the stored
     /// bytes are left as they are.
     [[nodiscard]] std::expected<void, StationLoadError> load();
+
+    /// True once a load() has succeeded.
+    [[nodiscard]] bool loaded() const override;
 
     /// The stations, first to last.
     [[nodiscard]] const std::vector<Station>& list() const override;

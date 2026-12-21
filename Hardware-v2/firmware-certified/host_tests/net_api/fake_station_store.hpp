@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5B84-22A5-5F2A-EC13
+// uses-cert: stamp-file GOLD 2091-4336-6362-0BC3
 /// @file
 /// Station store that records the calls and answers what the test scripted.
 #pragma once
@@ -26,15 +26,24 @@ struct StoreCalls {
 };
 
 /// A store over a plain vector; with a failure set, every change answers it.
-// uses-cert: stamp GOLD E54E-B505-11B1-01E7
+// uses-cert: stamp GOLD 0609-E51A-0832-3D41
 class FakeStationStore final : public svc::IStationStore {
 public:
     /// Failure every change answers, when set.
     std::optional<svc::StationListError> failure;
+    /// What loaded() answers: whether the saved list has been read.
+    bool isLoaded = true;
     /// Stations listed; add appends here.
     std::vector<svc::Station> stations;
     /// The calls made so far; the query is noted too.
     mutable StoreCalls calls;
+
+    /// The scripted state of the saved list.
+    // uses-cert: stamp GOLD DF7F-5DD6-00F9-96EC
+    [[nodiscard]] bool loaded() const override
+    {
+        return isLoaded;
+    }
 
     /// The scripted stations.
     // uses-cert: stamp GOLD 245D-8D0D-95F8-FAE6
