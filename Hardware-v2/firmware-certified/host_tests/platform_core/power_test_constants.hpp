@@ -1,10 +1,9 @@
-// uses-cert: stamp-file GOLD 6177-B69F-3417-5477
+// uses-cert: stamp-file GOLD DDC4-BE31-FA3A-6B4A
 /// @file
 /// Values that the power rail tests use. The tests name every number here,
 /// so that no literal other than 0, 1 and 2 appears in a test source.
 #pragma once
 
-#include <cstddef>
 #include <cstdint>
 #include <limits>
 
@@ -19,7 +18,5 @@ constexpr std::uint32_t kLaterEnableMs = 5080;
 /// Clock reading close to the wrap of the 32-bit millisecond counter.
 constexpr std::uint32_t kNearWrapMs =
     std::numeric_limits<std::uint32_t>::max() - 1;
-/// Number of analog pins that the gate tests use.
-constexpr std::size_t kGatePinCount = 3;
 
 }  // namespace platform_test
