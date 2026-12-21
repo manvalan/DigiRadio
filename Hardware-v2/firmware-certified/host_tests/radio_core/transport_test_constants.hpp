@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0035-396A-0AB9-913D
+// uses-cert: stamp-file GOLD BDA6-2434-A379-3DA6
 /// @file
 /// Values that the tests of the radio transport use. Expected values come
 /// from the datasheet and the task, not from the code under test.
@@ -35,5 +35,8 @@ constexpr std::size_t kExpectedMuteReads = 3;
 /// Levels of the INTB line: the chip pulls it low.
 constexpr std::uint8_t kIntbLow = 0;
 constexpr std::uint8_t kIntbHigh = 1;
+
+/// Transfers of a send to a chip busy once: the write and two polls.
+constexpr std::size_t kSendTransfers = 3;
 
 }  // namespace radio_test
