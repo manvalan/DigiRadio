@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FD60-E2A7-5DD0-4F0B
+// uses-cert: stamp-file GOLD 5928-B080-6CE6-582A
 /// @file
 /// Host tests of the explicit command control of the analog domain.
 
@@ -153,7 +153,7 @@ TEST(AnalogControl, AnAcceptedTurnOnForgetsTheRefusal)
     EXPECT_EQ(rig.refusal(), Refusal::None);
 }
 
-// uses-cert: stamp GOLD 304A-4ADD-2495-BDD2
+// uses-cert: stamp GOLD 1417-4AC8-7762-1E32
 TEST(AnalogControl, StateGoesFromOffToSettlingToOnAndBack)
 {
     ControlRig rig;
@@ -161,7 +161,8 @@ TEST(AnalogControl, StateGoesFromOffToSettlingToOnAndBack)
     EXPECT_EQ(rig.domain.enable.outputLevel(), 1);
     EXPECT_EQ(rig.stateNow(), AnalogState::Settling);
 
-    const auto later = kStartMs + platform::kAnalogSettleMs;
+    const auto later = static_cast<std::uint32_t>(
+        kStartMs + platform::kAnalogSettle.value());
     EXPECT_EQ(rig.control.state(later).state, AnalogState::On);
 
     ASSERT_TRUE(rig.control.turnOff(command()).has_value());

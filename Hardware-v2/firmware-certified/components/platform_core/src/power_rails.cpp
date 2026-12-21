@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5AF7-32C3-1B2D-F8F7
+// uses-cert: stamp-file GOLD 58DA-00DB-7B22-117F
 /// @file
 /// Switching of the analog power domain.
 #include "platform/power_rails.hpp"
@@ -18,7 +18,7 @@ bool isOnEpoch(std::uint32_t epoch) noexcept
 
 }  // namespace
 
-// uses-cert: stamp GOLD 2DB4-59D8-C5A7-76CD
+// uses-cert: stamp GOLD 20AD-0EE1-3AD4-0AF0
 PlatformStatus PowerRails::forceOff()
 {
     const PlatformStatus driven = enablePin_.setOutput(0);
@@ -28,7 +28,7 @@ PlatformStatus PowerRails::forceOff()
     return driven;
 }
 
-// uses-cert: stamp GOLD 4AF1-571C-3768-872A
+// uses-cert: stamp GOLD 90F8-E446-E117-DDC1
 PlatformStatus PowerRails::enableAnalog(
     const ExplicitCommand& /*proof*/, std::uint32_t nowMs)
 {
@@ -43,19 +43,19 @@ PlatformStatus PowerRails::enableAnalog(
     return driven;
 }
 
-// uses-cert: stamp GOLD FEE4-33CB-72C2-99BE
+// uses-cert: stamp GOLD 4150-9450-B1E3-2FA9
 PlatformStatus PowerRails::disableAnalog()
 {
     return forceOff();
 }
 
-// uses-cert: stamp GOLD 7302-AAAA-7E81-6DB4
+// uses-cert: stamp GOLD 433F-23F5-3577-DE2D
 bool PowerRails::analogEnabled() const noexcept
 {
     return isOnEpoch(epoch_.load(std::memory_order_acquire));
 }
 
-// uses-cert: stamp GOLD 34C1-EB1D-5E83-1374
+// uses-cert: stamp GOLD 7228-0AAA-82C3-36A3
 bool PowerRails::settled(std::uint32_t nowMs) const noexcept
 {
     const std::uint32_t epoch = epoch_.load(std::memory_order_acquire);
@@ -69,7 +69,7 @@ bool PowerRails::settled(std::uint32_t nowMs) const noexcept
     const std::uint32_t elapsed =
         nowMs - onSinceMs_.load(std::memory_order_acquire);
     const bool done =
-        elapsed >= kAnalogSettleMs && elapsed < kAnalogBeforePowerOnMs;
+        elapsed >= kAnalogSettle.value() && elapsed < kAnalogBeforePowerOnMs;
     if (done) {
         settledEpoch_.store(epoch, std::memory_order_release);
     }

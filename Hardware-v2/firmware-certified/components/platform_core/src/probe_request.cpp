@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7464-A68F-6ED1-3E94
+// uses-cert: stamp-file GOLD ED78-D02E-A48B-9E93
 /// @file
 /// Strict parsing of a probe request.
 #include "platform/probe_request.hpp"
@@ -64,12 +64,12 @@ std::optional<std::uint8_t> parseLevel(std::string_view text)
 }
 
 /// Milliseconds of a text that names a number of seconds in range.
-// uses-cert: stamp GOLD AE30-A0B0-3833-6F90
+// uses-cert: stamp GOLD 75CE-0D34-CF1A-6012
 std::optional<std::uint32_t> parseDurationMs(std::string_view text)
 {
     const auto seconds = parseDecimal(text);
-    if (!seconds || *seconds < kProbeMinSeconds
-        || *seconds > kProbeMaxSeconds) {
+    if (!seconds || *seconds < ProbeDurationRange::kMin.value()
+        || *seconds > ProbeDurationRange::kMax.value()) {
         return std::nullopt;
     }
     return *seconds * kMillisPerSecond;

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E041-8A15-677A-4B9F
+// uses-cert: stamp-file GOLD EF29-9254-294E-4BE0
 /// @file
 /// Times of the power chapter. This file holds values only, so that every
 /// number has one name.
@@ -6,6 +6,8 @@
 
 #include <cstdint>
 #include <limits>
+
+#include "core/quantity.hpp"
 
 namespace power {
 
@@ -15,9 +17,9 @@ constexpr std::uint32_t kAlertDebounceMs = 20;
 /// Milliseconds between two readings of the charger and the gauge.
 constexpr std::uint32_t kPowerPollMs = 1000;
 
-/// Milliseconds between the end of the boot and the first automatic
+/// Time between the end of the boot and the first automatic
 /// power-on of the analog domain.
-constexpr std::uint32_t kAnalogAutoDelayMs = 10000;
+constexpr core::Delay<core::ms> kAnalogAutoDelay{10000};
 
 /// Milliseconds a clock reading may be older than the mark it is compared
 /// with and still be recognised as older.

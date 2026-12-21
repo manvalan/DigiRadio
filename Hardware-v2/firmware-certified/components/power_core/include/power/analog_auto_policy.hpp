@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9F4B-03D4-5AE4-D5EC
+// uses-cert: stamp-file GOLD C851-0DE5-68C6-A1D1
 /// @file
 /// The conditions of the automatic power-on of the analog domain.
 #pragma once
@@ -39,10 +39,10 @@ struct AnalogAutoParts {
 };
 
 /// Allows the automatic power-on only when the preference is On, the boot
-/// finished at least kAnalogAutoDelayMs ago, the charging is safe, no OTA
+/// finished at least kAnalogAutoDelay ago, the charging is safe, no OTA
 /// locks the gate and the boot-loop guard is not in alarm. The boot preset
 /// also needs the latch armed; an alarm does not. It switches nothing.
-// uses-cert: stamp GOLD CDBB-B2FA-6CC9-C1F2
+// uses-cert: stamp GOLD BEE4-82B7-FF3B-7C51
 class AnalogAutoPolicy final : public IAnalogAutoPolicy {
 public:
     /// Takes what it reads, without touching it.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8064-B93F-1758-130D
+// uses-cert: stamp-file GOLD B770-AA7B-B893-40AC
 /// @file
 /// Rules of the automatic power-on of the analog domain.
 #include "power/analog_auto_policy.hpp"
@@ -34,14 +34,14 @@ bool AnalogAutoPolicy::mayAlarmEnable(std::uint32_t nowMs) const
         && parts_.guard == GuardState::Normal;
 }
 
-// uses-cert: stamp GOLD 0EF1-381B-003D-8D52
+// uses-cert: stamp GOLD 4284-EAC5-2B5E-5B1D
 bool AnalogAutoPolicy::delayElapsed(std::uint32_t nowMs) const noexcept
 {
     if (!marked_) {
         return false;
     }
     const std::uint32_t elapsed = nowMs - markMs_;
-    return elapsed >= kAnalogAutoDelayMs && elapsed <= kMaxElapsedMs;
+    return elapsed >= kAnalogAutoDelay.value() && elapsed <= kMaxElapsedMs;
 }
 
 }  // namespace power

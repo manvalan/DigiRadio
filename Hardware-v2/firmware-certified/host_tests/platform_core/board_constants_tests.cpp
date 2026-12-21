@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3558-558A-36FC-65A1
+// uses-cert: stamp-file GOLD A429-C404-7228-744A
 /// @file
 /// Host tests of the board pin and probe constants.
 
@@ -10,6 +10,7 @@
 #include <gtest/gtest.h>
 
 #include "platform/board_constants.hpp"
+#include "platform/probe_constants.hpp"
 
 namespace {
 
@@ -62,10 +63,11 @@ TEST(BoardConstants, NoTwoBoardPinsShareANumber)
     }
 }
 
-// uses-cert: stamp GOLD 71BF-C437-B4CB-F322
+// uses-cert: stamp GOLD 2B68-AC96-9755-AD44
 TEST(BoardConstants, ProbeWindowIsNotEmpty)
 {
-    EXPECT_LT(platform::kProbeMinSeconds, platform::kProbeMaxSeconds);
+    EXPECT_LT(platform::ProbeDurationRange::kMin,
+              platform::ProbeDurationRange::kMax);
 }
 
 // uses-cert: stamp GOLD 8F27-387F-521F-5C18

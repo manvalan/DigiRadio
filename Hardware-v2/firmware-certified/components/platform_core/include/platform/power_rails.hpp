@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4957-49F6-33CC-13EF
+// uses-cert: stamp-file GOLD 2542-661E-8E9E-70C3
 /// @file
 /// Switch of the analog power domain of the board.
 #pragma once
@@ -21,7 +21,7 @@ class AnalogGate;
 ///
 /// The gate switches it under its lock, one command at a time; any task may
 /// read the state meanwhile.
-// uses-cert: stamp GOLD 6341-CBE0-C069-155A
+// uses-cert: stamp GOLD 6FE2-DF3A-E68C-E01E
 class PowerRails {
 public:
     /// Takes the enable line without touching it; the state is off. Call
@@ -34,7 +34,7 @@ public:
     /// True while the analog domain is powered.
     [[nodiscard]] bool analogEnabled() const noexcept;
 
-    /// True once the domain has been on for kAnalogSettleMs. The clock may
+    /// True once the domain has been on for kAnalogSettle. The clock may
     /// wrap between the two readings. A reading taken before power-on is not
     /// settled. Once a query has seen the domain settled, it stays so until
     /// the power goes off, however far the clock goes; the query remembers

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A00D-6F72-B9B5-4BBC
+// uses-cert: stamp-file GOLD 3679-5681-BD5E-F1D9
 /// @file
 /// Pin numbers, bus addresses and probe limits of the DigiRadio v2 board.
 /// This file holds values only, so that every number has one name.
@@ -7,6 +7,8 @@
 #include <array>
 #include <cstddef>
 #include <cstdint>
+
+#include "core/quantity.hpp"
 
 namespace platform {
 
@@ -106,18 +108,11 @@ inline constexpr std::array<std::uint8_t, 26> kProbeAllowedPins{
     1,  2,  3,  7,  10, 11, 12, 13, 14, 15, 16, 17, 20, 21,
     22, 37, 42, 46, 47, 48, 50, 51, 52, 53, 54, 55};
 
-/// Shortest time, in seconds, that one probe may last.
-constexpr std::uint32_t kProbeMinSeconds = 1;
-
-/// Longest time, in seconds, that one probe may last.
-constexpr std::uint32_t kProbeMaxSeconds = 300;
-
 // Analog power domain: the pins wired to the chips it powers, and its
 // settle time.
 
-/// Milliseconds after ENABLE_ANALOG goes high before the analog pins may be
-/// driven.
-constexpr std::uint32_t kAnalogSettleMs = 100;
+/// Time after ENABLE_ANALOG goes high before the analog pins may be driven.
+constexpr core::Delay<core::ms> kAnalogSettle{100};
 
 /// Elapsed time, in milliseconds, from which a difference of two clock
 /// readings means the later one was taken before power-on: half the range

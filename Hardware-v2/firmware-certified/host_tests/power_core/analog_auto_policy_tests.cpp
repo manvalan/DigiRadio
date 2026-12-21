@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E5EE-416A-0D01-837D
+// uses-cert: stamp-file GOLD BDFB-4379-6EB0-5059
 /// @file
 /// Host tests of the automatic power-on: policy, preset token and control.
 
@@ -29,7 +29,9 @@ using power::PowerOrigin;
 /// Time the boot of these tests completes.
 constexpr std::uint32_t kBootMs = 1;
 /// First time the automatic power-on may happen.
-constexpr std::uint32_t kReadyMs = kBootMs + power::kAnalogAutoDelayMs;
+constexpr auto kDelayMs =
+    static_cast<std::uint32_t>(power::kAnalogAutoDelay.value());
+constexpr std::uint32_t kReadyMs = kBootMs + kDelayMs;
 
 /// Outcome of a start-up that configured the charger.
 const platform::PlatformResult<power::StartupReport> kBootOk{
@@ -131,7 +133,7 @@ TEST(AnalogAutoPolicy, AReadingOlderThanTheMarkIsRefused)
     EXPECT_FALSE(rig.policy.mayAutoEnable(kBootMs - 2));
 }
 
-// uses-cert: stamp GOLD 832E-55B7-6987-8510
+// uses-cert: stamp GOLD F9B0-6C2B-C0F5-F962
 TEST(AnalogAutoPolicy, TheDelayIsMeasuredAcrossTheClockWrap)
 {
     AutoRig rig;
@@ -139,7 +141,7 @@ TEST(AnalogAutoPolicy, TheDelayIsMeasuredAcrossTheClockWrap)
     ASSERT_TRUE(rig.policy.markBootComplete(late).has_value());
 
     EXPECT_FALSE(rig.policy.mayAutoEnable(0));
-    EXPECT_TRUE(rig.policy.mayAutoEnable(late + power::kAnalogAutoDelayMs));
+    EXPECT_TRUE(rig.policy.mayAutoEnable(late + kDelayMs));
 }
 
 // uses-cert: stamp GOLD 8AD4-BD19-5269-CAEE
