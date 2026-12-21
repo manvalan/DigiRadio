@@ -1,0 +1,115 @@
+// uses-cert: stamp-file GOLD 4F0A-E264-2C9F-A506
+/// @file
+/// The board the restore drives: it logs every call and fails on request.
+#pragma once
+
+#include <cstdint>
+#include <expected>
+#include <optional>
+#include <string>
+#include <variant>
+#include <vector>
+
+#include "svc/analog_cycle.hpp"
+#include "svc/source_resume.hpp"
+#include "svc/tune_target_port.hpp"
+#include "svc/volume.hpp"
+
+namespace svc_test {
+
+/// The state of the fake board, set and read by the test.
+// uses-cert: stamp GOLD B4B2-3D25-3515-E66B
+struct BoardScript {
+    bool analogOn{true};
+    std::uint32_t cycles{1};
+    std::optional<svc::VolumeError> volumeFailure;
+    std::optional<svc::SourceResumeError> syncFailure;
+    std::optional<svc::SourceResumeError> chosenFailure;
+    std::optional<svc::TuneError> tuneFailure;
+    std::vector<std::string> log;
+};
+
+/// Volume, source, tuner and analog supply in one.
+// uses-cert: stamp GOLD F5BA-70FE-1CD2-3AD0
+class FakeResumeBoard final : public svc::IVolume,
+                              public svc::ISourceResume,
+                              public svc::ITuneTarget,
+                              public svc::IAnalogCycle {
+public:
+    /// The script and the log, open to the test.
+    // uses-cert: stamp GOLD 81A6-F7B3-AC2D-DE0C
+    [[nodiscard]] BoardScript& script() const noexcept { return script_; }
+
+    /// Logs the volume.
+    // uses-cert: stamp GOLD 9527-1456-3B4A-EE66
+    std::expected<void, svc::VolumeError> setVolume(int volumeDb) override
+    {
+        script_.log.push_back("volume " + std::to_string(volumeDb));
+        if (script_.volumeFailure) {
+            return std::unexpected(*script_.volumeFailure);
+        }
+        return {};
+    }
+
+    /// Logs the call.
+    // uses-cert: stamp GOLD C1CC-B3A5-7B27-E4C3
+    std::expected<void, svc::SourceResumeError> sync() override
+    {
+        script_.log.emplace_back("sync");
+        if (script_.syncFailure) {
+            return std::unexpected(*script_.syncFailure);
+        }
+        return {};
+    }
+
+    /// Logs the source; the scripted failure hits the first selection only.
+    // uses-cert: stamp GOLD 8B55-AFF1-C7F5-00FE
+    std::expected<void, svc::SourceResumeError> select(
+        svc::AudioSource source) override
+    {
+        script_.log.push_back(
+            "select " + std::to_string(static_cast<int>(source)));
+        const auto failure = script_.chosenFailure;
+        script_.chosenFailure.reset();
+        if (failure) {
+            return std::unexpected(*failure);
+        }
+        return {};
+    }
+
+    /// DAB.
+    // uses-cert: stamp GOLD DB9F-288B-8C3D-45A6
+    [[nodiscard]] svc::AudioSource lastRadio() const override
+    {
+        return svc::AudioSource::Dab;
+    }
+
+    /// Logs the FM frequency.
+    // uses-cert: stamp GOLD 3098-A496-21B9-6503
+    std::expected<void, svc::TuneError> tune(
+        const svc::TuneTarget& target) override
+    {
+        script_.log.push_back(
+            "tune " + std::to_string(std::get<std::uint32_t>(target)));
+        if (script_.tuneFailure) {
+            return std::unexpected(*script_.tuneFailure);
+        }
+        return {};
+    }
+
+    /// As scripted.
+    // uses-cert: stamp GOLD A380-1FDB-8EB7-6956
+    [[nodiscard]] bool analogOn() const override { return script_.analogOn; }
+
+    /// As scripted.
+    // uses-cert: stamp GOLD 16C3-DA7F-3EE2-7D5E
+    [[nodiscard]] std::uint32_t powerCycles() const override
+    {
+        return script_.cycles;
+    }
+
+private:
+    mutable BoardScript script_;
+};
+
+}  // namespace svc_test
