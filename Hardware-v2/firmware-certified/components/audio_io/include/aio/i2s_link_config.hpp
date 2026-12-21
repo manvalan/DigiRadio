@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F149-6C98-5BFE-C242
+// uses-cert: stamp-file GOLD DE81-9A3C-2862-3D5C
 /// @file
 /// Validated pins and format of the I2S link.
 #pragma once
@@ -26,11 +26,13 @@ enum class I2sConfigError : std::uint8_t {
     DuplicatePin,
     /// A line is not among the pins of the analog domain.
     NotAnalogDomainPin,
+    /// The sample rate is not the one of the codec.
+    BadRate,
 };
 
 /// Pins and sample rate of a link that may be opened. Only the factories
 /// build one, so every instance is valid.
-// uses-cert: stamp GOLD C570-23EE-6D08-EAFF
+// uses-cert: stamp GOLD 8F26-1BBA-7C4C-B20F
 class I2sLinkConfig {
 public:
     /// Configuration of the DigiRadio v2 board.

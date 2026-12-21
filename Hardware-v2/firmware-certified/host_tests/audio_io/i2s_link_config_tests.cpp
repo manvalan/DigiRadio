@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F520-4519-B218-CE7A
+// uses-cert: stamp-file GOLD A7DC-D094-1480-C45C
 /// @file
 /// Host tests of the I2S link configuration.
 
@@ -70,4 +70,13 @@ TEST(I2sLinkConfig, CreateRefusesAPinOutsideTheAnalogDomain)
     const auto config = I2sLinkConfig::create(pins, aio::kI2sSampleRateHz);
     ASSERT_FALSE(config.has_value());
     EXPECT_EQ(config.error(), I2sConfigError::NotAnalogDomainPin);
+}
+
+// uses-cert: stamp GOLD B8DE-3EB9-2EB6-8420
+TEST(I2sLinkConfig, CreateRefusesAnotherSampleRate)
+{
+    const auto config =
+        I2sLinkConfig::create(boardPins(), aio_test::kCdRateHz);
+    ASSERT_FALSE(config.has_value());
+    EXPECT_EQ(config.error(), I2sConfigError::BadRate);
 }

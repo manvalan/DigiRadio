@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 39B1-900E-2B39-CC53
+// uses-cert: stamp-file GOLD BC91-4F42-81D6-494E
 /// @file
 /// Factories of the I2S link configuration.
 #include "aio/i2s_link_config.hpp"
@@ -47,7 +47,7 @@ I2sLinkConfig I2sLinkConfig::forBoard() noexcept
     return I2sLinkConfig{board, kI2sSampleRateHz};
 }
 
-// uses-cert: stamp GOLD CC38-06F4-1771-220D
+// uses-cert: stamp GOLD 40FB-13BC-BF73-18DA
 std::expected<I2sLinkConfig, I2sConfigError> I2sLinkConfig::create(
     const I2sGpioNumbers& pins, std::uint32_t rateHz) noexcept
 {
@@ -56,6 +56,9 @@ std::expected<I2sLinkConfig, I2sConfigError> I2sLinkConfig::create(
     }
     if (!allInAnalogDomain(pins)) {
         return std::unexpected(I2sConfigError::NotAnalogDomainPin);
+    }
+    if (rateHz != kI2sSampleRateHz) {
+        return std::unexpected(I2sConfigError::BadRate);
     }
     return I2sLinkConfig{pins, rateHz};
 }
