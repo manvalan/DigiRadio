@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1D92-B9E2-7989-0632
+// uses-cert: stamp-file GOLD 1931-F625-831F-0D85
 /// @file
 /// mDNS responder that keeps what it was asked, and fails when scripted.
 #pragma once
@@ -14,43 +14,59 @@
 namespace net_shell_test {
 
 /// Codes the calls answer, when not the success code.
-// uses-cert: stamp GOLD B04B-A4E7-3344-2F94
+// uses-cert: stamp GOLD 3BBF-81AD-1C47-0B32
 struct MdnsFaults {
+    /// Answer of init.
     boot_shell::EspCode init = boot_shell::kEspOk;
+    /// Answer of setHostname.
     boot_shell::EspCode hostname = boot_shell::kEspOk;
+    /// Answer of addService for a service not yet published.
     boot_shell::EspCode service = boot_shell::kEspOk;
 };
 
 /// A published service, copied out of the call.
-// uses-cert: stamp GOLD DE6B-DE3A-AC0C-DECD
+// uses-cert: stamp GOLD 0E8F-8E34-4DD4-9CEF
 struct PublishedService {
+    /// Instance name.
     std::string instance;
+    /// Service type.
     std::string type;
+    /// Protocol.
     std::string proto;
+    /// Port.
     std::uint16_t port = 0;
 };
 
 /// What the responder holds after the successful calls.
-// uses-cert: stamp GOLD 6EC0-D60C-7CD1-7A2E
+// uses-cert: stamp GOLD 8230-9F91-580D-AF81
 struct MdnsState {
+    /// Last hostname set.
     std::string hostname;
+    /// Last service published.
     PublishedService service;
+    /// Successful setHostname calls.
     int hostnameSets = 0;
+    /// Successful addService calls.
     int serviceAdds = 0;
 };
 
-// uses-cert: stamp GOLD E174-0676-9C8D-DB27
+/// Scripted responder that records what was published.
+// uses-cert: stamp GOLD 539D-3009-516F-A3B7
 class FakeMdnsApi final : public net_shell::IMdnsApi {
 public:
+    /// Scripted answers.
     MdnsFaults faults;
+    /// What was published.
     MdnsState state;
 
+    /// Answers the scripted code.
     // uses-cert: stamp GOLD FEED-A032-DBF8-03BE
     [[nodiscard]] boot_shell::EspResult<void> init() override
     {
         return statusOf(faults.init);
     }
 
+    /// Keeps the name, unless scripted to fail.
     // uses-cert: stamp GOLD AC8A-0167-01FB-E698
     [[nodiscard]] boot_shell::EspResult<void> setHostname(
         const std::string& hostname) override
@@ -62,6 +78,7 @@ public:
         return statusOf(faults.hostname);
     }
 
+    /// Keeps the service; refuses one published already.
     // uses-cert: stamp GOLD 8812-8FE4-3C59-4EA3
     [[nodiscard]] boot_shell::EspResult<void> addService(
         const net_shell::MdnsService& service) override
