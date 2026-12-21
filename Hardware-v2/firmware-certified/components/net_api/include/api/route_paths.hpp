@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7560-92E3-1D72-7935
+// uses-cert: stamp-file GOLD E06A-FEA1-D00A-BFD8
 /// @file
 /// Paths of the application API and the size of its route table.
 #pragma once
@@ -34,7 +34,10 @@ constexpr char kStationsRemovePath[] = "/api/stations/remove";
 /// Moving a saved station.
 constexpr char kStationsReorderPath[] = "/api/stations/reorder";
 
+/// Diagnostics report.
+constexpr char kDiagPath[] = "/api/diag";
+
 /// Rows of the route table.
-constexpr std::size_t kApiRouteCount = 11;
+constexpr std::size_t kApiRouteCount = 12;
 
 }  // namespace api

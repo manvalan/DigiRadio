@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FC48-9E8B-012C-5CE7
+// uses-cert: stamp-file GOLD 697B-390F-C0FD-1DEF
 /// @file
 /// The routes of the application API: path, method and the command each one
 /// needs. The static checks keep a GET from ever changing state.
@@ -26,9 +26,9 @@ struct ApiRoute {
     commands::CommandId command;
 };
 
-/// The routes, in the order they are registered. Still to come, each as a
-/// row here plus an endpoint in net_shell: POST /api/stations/tune
-/// (RadioControl) and GET /api/diag (Diag).
+/// The routes, in the order they are registered. Still to come, as a row
+/// here plus an endpoint in net_shell: POST /api/stations/tune
+/// (RadioControl).
 constexpr std::array<ApiRoute, kApiRouteCount> kApiRouteTable{{
     {kTunerStatusPath, boot::HttpMethod::Get, commands::CommandId::RadioRead},
     {kTunerServicesPath, boot::HttpMethod::Get,
@@ -51,6 +51,7 @@ constexpr std::array<ApiRoute, kApiRouteCount> kApiRouteTable{{
      commands::CommandId::StationsWrite},
     {kStationsReorderPath, boot::HttpMethod::Post,
      commands::CommandId::StationsWrite},
+    {kDiagPath, boot::HttpMethod::Get, commands::CommandId::Diag},
 }};
 
 /// True when every GET row has a command that changes nothing. A command
