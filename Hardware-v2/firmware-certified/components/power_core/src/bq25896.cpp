@@ -29,6 +29,19 @@ platform::PlatformResult<StartupReport> Bq25896::configureSafeCharge(
     return readStartupReport();
 }
 
+platform::PlatformResult<ChargerStatus> Bq25896::status()
+{
+    const auto state = readRegister(kRegStatus);
+    if (!state.has_value()) {
+        return std::unexpected(state.error());
+    }
+    const auto faults = readRegister(kRegFault);
+    if (!faults.has_value()) {
+        return std::unexpected(faults.error());
+    }
+    return decodeStatus(*state, *faults);
+}
+
 // uses-cert: stamp GOLD 6281-2B09-C4E3-9DAD
 platform::PlatformStatus Bq25896::applySafeSettings(const ChargeLimit& limit)
 {

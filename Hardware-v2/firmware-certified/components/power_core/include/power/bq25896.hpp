@@ -1,6 +1,6 @@
 // uses-cert: stamp-file GOLD 0361-5145-D992-7B7E
 /// @file
-/// Driver of the BQ25896 charger: the safe charge configuration.
+/// Driver of the BQ25896 charger: safe charge configuration and status.
 #pragma once
 
 #include <cstdint>
@@ -8,6 +8,7 @@
 #include "platform/i2c_bus.hpp"
 #include "platform/platform_error.hpp"
 #include "power/charge_limit.hpp"
+#include "power/charger_status.hpp"
 
 namespace power {
 
@@ -36,6 +37,12 @@ public:
     /// and is read back. Stops at the first failure.
     [[nodiscard]] platform::PlatformResult<StartupReport> configureSafeCharge(
         const ChargeLimit& limit);
+
+    /// Reads REG0B, then REG0C, on every call. REG0C answers with the
+    /// faults latched since its previous read (p.45), so a fault may be
+    /// reported once after it has cleared. A failed read is its error,
+    /// never a default status.
+    [[nodiscard]] platform::PlatformResult<ChargerStatus> status();
 
 private:
     /// New content of one field of a register.

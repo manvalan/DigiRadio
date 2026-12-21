@@ -581,7 +581,9 @@ add_test(NAME probe_http_tests COMMAND probe_http_tests)
 # Power management.
 add_library(power_core
   ../components/power_core/src/charge_limit.cpp
-  ../components/power_core/src/bq25896.cpp)
+  ../components/power_core/src/bq25896.cpp
+  ../components/power_core/src/charger_status.cpp
+  ../components/power_core/src/max17048.cpp)
 target_include_directories(power_core PUBLIC
   ../components/power_core/include
   ../components/platform_core/include)
@@ -600,3 +602,27 @@ add_executable(bq25896_tests power_core/bq25896_tests.cpp)
 target_include_directories(bq25896_tests PRIVATE platform_core)
 target_link_libraries(bq25896_tests PRIVATE power_core GTest::gtest_main)
 add_test(NAME bq25896_tests COMMAND bq25896_tests)
+
+add_executable(charger_status_tests power_core/charger_status_tests.cpp)
+target_include_directories(charger_status_tests PRIVATE platform_core)
+target_link_libraries(charger_status_tests PRIVATE power_core
+  GTest::gtest_main)
+add_test(NAME charger_status_tests COMMAND charger_status_tests)
+
+add_executable(max17048_tests power_core/max17048_tests.cpp)
+target_include_directories(max17048_tests PRIVATE platform_core)
+target_link_libraries(max17048_tests PRIVATE power_core GTest::gtest_main)
+add_test(NAME max17048_tests COMMAND max17048_tests)
+
+# ESP-IDF adapters of the board interfaces: only the part without ESP-IDF.
+add_library(platform_shell_host
+  ../components/platform_shell/src/error_mapping.cpp)
+target_include_directories(platform_shell_host PUBLIC
+  ../components/platform_shell/include
+  ../components/platform_core/include)
+
+add_executable(error_mapping_tests
+  platform_shell/error_mapping_tests.cpp)
+target_link_libraries(error_mapping_tests PRIVATE platform_shell_host
+  GTest::gtest_main)
+add_test(NAME error_mapping_tests COMMAND error_mapping_tests)

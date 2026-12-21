@@ -9,6 +9,7 @@
 #include <cstdint>
 #include <optional>
 #include <span>
+#include <utility>
 #include <vector>
 
 #include "fake_i2c_bus.hpp"
@@ -71,6 +72,13 @@ public:
         (void)inner_.writeRead(platform::I2cExchange{
             platform::kAddrBq25896, request, reply, {0}});
         return reply[0];
+    }
+
+    /// Sets the bytes of a register of any device, adding the device.
+    void setBytes(std::uint8_t address, std::uint8_t reg,
+                  std::vector<std::uint8_t> bytes)
+    {
+        inner_.setRegister(address, reg, std::move(bytes));
     }
 
     /// Selects the faults of the next calls.
