@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D83A-522A-F673-BA84
+// uses-cert: stamp-file GOLD 78E2-FC25-BC8E-F1BF
 /// @file
 /// Change of the audio source.
 
@@ -6,7 +6,7 @@
 
 namespace svc {
 
-// uses-cert: stamp GOLD ECF8-8343-4F7E-37AB
+// uses-cert: stamp GOLD E654-A28D-2630-8781
 SourceSelector::SourceSelector(ISourceRoute& route, IMute& mute,
                                const IAnalogStatus& analog,
                                AudioSource initial)
@@ -14,25 +14,26 @@ SourceSelector::SourceSelector(ISourceRoute& route, IMute& mute,
 {
 }
 
-// uses-cert: stamp GOLD 7E80-32B2-CD00-A0C8
+// uses-cert: stamp GOLD 78F6-4D16-B95B-286C
 std::expected<void, SourceError> SourceSelector::select(AudioSource source)
 {
     if (!analog_.analogOn()) {
         return std::unexpected(SourceError::AnalogOff);
     }
     if (source == current_) {
-        return {};
+        return unmuteIfLeftMuted();
     }
+    output_ = OutputSound::MaybeMuted;
     if (!mute_.mute()) {
         return std::unexpected(SourceError::MuteFailed);
     }
     return switchMuted(source);
 }
 
-// uses-cert: stamp GOLD 42CC-E95E-C070-30CD
+// uses-cert: stamp GOLD 89C1-D1A2-3F32-A5FB
 AudioSource SourceSelector::current() const noexcept { return current_; }
 
-// uses-cert: stamp GOLD FE8E-52BA-7851-D1F0
+// uses-cert: stamp GOLD D368-F00F-9534-72A5
 std::expected<void, SourceError> SourceSelector::switchMuted(
     AudioSource source)
 {
@@ -41,12 +42,28 @@ std::expected<void, SourceError> SourceSelector::switchMuted(
         current_ = source;
     }
     const auto unmuted = mute_.unmute();
+    if (unmuted) {
+        output_ = OutputSound::Audible;
+    }
     if (!routed) {
         return std::unexpected(SourceError::RouteFailed);
     }
     if (!unmuted) {
         return std::unexpected(SourceError::UnmuteFailed);
     }
+    return {};
+}
+
+// uses-cert: stamp GOLD BF40-2BE7-7B39-8FD0
+std::expected<void, SourceError> SourceSelector::unmuteIfLeftMuted()
+{
+    if (output_ == OutputSound::Audible) {
+        return {};
+    }
+    if (!mute_.unmute()) {
+        return std::unexpected(SourceError::UnmuteFailed);
+    }
+    output_ = OutputSound::Audible;
     return {};
 }
 
