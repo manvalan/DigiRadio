@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0100-F3ED-AC04-6841
+// uses-cert: stamp-file GOLD 9482-A015-3E61-DC18
 /// @file
 /// Audio control of the HTTP layer over the DSP task.
 #pragma once
@@ -10,20 +10,23 @@
 #include "dsp/audio_mailbox.hpp"
 #include "dsp/audio_settings.hpp"
 #include "dsp/audio_snapshot.hpp"
+#include "dsp_ports/sound_section.hpp"
 
 namespace dsp_ports {
 
-/// Reads the published status and commands the DSP task. It never touches
-/// the bus. A change of source is written with no mute around it and is not
-/// told to svc::SourceSelector.
-// uses-cert: stamp GOLD 3740-243B-E35E-4C03
+/// Reads the published status and commands the DSP task; equalizer and
+/// enhancements are the sound section's. It never touches the bus. A change of
+/// source is written with no mute around it and is not told to
+/// svc::SourceSelector.
+// uses-cert: stamp GOLD A5DF-C52C-2491-BB87
 class AudioControlAdapter final : public api::IAudioControl {
 public:
-    /// Both must outlive the adapter.
-    // uses-cert: stamp GOLD D813-B1D0-5CCD-1F6B
+    /// All three must outlive the adapter.
+    // uses-cert: stamp GOLD 4FE7-A922-8F53-43FA
     AudioControlAdapter(dsp::AudioMailbox& mailbox,
-                        const dsp::AudioSnapshot& snapshot) noexcept
-        : mailbox_(mailbox), snapshot_(snapshot) {}
+                        const dsp::AudioSnapshot& snapshot,
+                        ISoundSection& sound) noexcept
+        : mailbox_(mailbox), snapshot_(snapshot), sound_(sound) {}
 
     /// The status published last: AnalogOff without the supply, NotBooted
     /// while the chip does not run, Unavailable when its audio is unknown.
@@ -46,6 +49,7 @@ private:
 
     dsp::AudioMailbox& mailbox_;
     const dsp::AudioSnapshot& snapshot_;
+    ISoundSection& sound_;
 };
 
 }  // namespace dsp_ports

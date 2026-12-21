@@ -1162,6 +1162,7 @@ add_test(NAME compact_status_tests COMMAND compact_status_tests)
 add_library(dsp_ports
   ../components/dsp_ports/src/audio_control_adapter.cpp
   ../components/dsp_ports/src/command_call.cpp
+  ../components/dsp_ports/src/factory_sound.cpp
   ../components/dsp_ports/src/mute_adapter.cpp
   ../components/dsp_ports/src/profile_mapping.cpp
   ../components/dsp_ports/src/source_route_adapter.cpp)
@@ -1171,6 +1172,7 @@ target_link_libraries(dsp_ports PUBLIC dsp_core svc_source net_api)
 add_executable(dsp_ports_tests
   dsp_ports/audio_control_adapter_tests.cpp
   dsp_ports/end_to_end_tests.cpp
+  dsp_ports/factory_sound_tests.cpp
   dsp_ports/profile_mapping_tests.cpp
   dsp_ports/mute_adapter_tests.cpp
   dsp_ports/source_route_adapter_tests.cpp)

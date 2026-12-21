@@ -1,14 +1,11 @@
-// uses-cert: stamp-file GOLD 8B21-02A0-1E3B-EFD7
+// uses-cert: stamp-file GOLD 5A6D-DFE5-7574-510A
 /// @file
 /// Translation between the audio profile of the HTTP layer and the DSP
 /// values.
 
 #include "dsp_ports/profile_mapping.hpp"
 
-#include <algorithm>
-
 #include "dsp/audio_constants.hpp"
-#include "dsp_ports/dsp_ports_constants.hpp"
 
 namespace dsp_ports {
 
@@ -32,45 +29,27 @@ std::expected<api::AudioSource, api::PortFailure> sourceOf(
     return std::unexpected(api::PortFailure::Unavailable);
 }
 
-/// True when two bands sound the same; locked is only shown to the app.
-// uses-cert: stamp GOLD EC2D-1C1A-3920-F104
-bool sameSound(const api::EqBandView& left, const api::EqBandView& right)
-{
-    return left.gainDb == right.gainDb && left.centerHz == right.centerHz
-        && left.q == right.q;
-}
-
-/// True for the equalizer and enhancements the device has.
-// uses-cert: stamp GOLD 6713-11EA-FC52-26A0
-bool keepsFixedSound(const api::AudioProfileView& profile)
-{
-    return std::ranges::equal(profile.eq, kV5EqBands, sameSound)
-        && profile.enhancements.stereoLevel == kV5Enhancements.stereoLevel
-        && profile.enhancements.bassLevel == kV5Enhancements.bassLevel;
-}
-
 }  // namespace
 
-// uses-cert: stamp GOLD C3E2-D373-3C81-1722
+// uses-cert: stamp GOLD DCDE-DD3C-9C05-E228
 std::expected<api::AudioProfileView, api::PortFailure> profileOf(
-    const dsp::AudioSettings& settings)
+    const dsp::AudioSettings& settings, const SoundView& sound)
 {
     return sourceOf(settings.source)
-        .transform([&settings](api::AudioSource source) {
+        .transform([&settings, &sound](api::AudioSource source) {
             return api::AudioProfileView{
                 source,
                 {settings.volumeDb, settings.volumeDb},
-                kV5EqBands,
-                kV5Enhancements};
+                sound.eq,
+                sound.enhancements};
         });
 }
 
-// uses-cert: stamp GOLD 0BA2-C54B-828C-85B2
-bool canApply(const api::AudioProfileView& profile)
+// uses-cert: stamp GOLD 6F76-444F-795D-D071
+bool canApply(const api::MasterView& master)
 {
-    const api::MasterView& master = profile.master;
     return master.leftDb == master.rightDb
-        && master.leftDb <= dsp::kMaxVolumeDb && keepsFixedSound(profile);
+        && master.leftDb <= dsp::kMaxVolumeDb;
 }
 
 // uses-cert: stamp GOLD EA30-82F6-A974-5C87

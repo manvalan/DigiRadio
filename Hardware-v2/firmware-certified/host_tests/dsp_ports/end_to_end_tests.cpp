@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1003-8EB2-8112-0A36
+// uses-cert: stamp-file GOLD B442-949A-ED87-60E4
 /// @file
 /// The audio control against the real DSP task tick on a fake chip, each in
 /// its own thread. Also run under ThreadSanitizer.
@@ -10,6 +10,7 @@
 
 #include "audio_test_profile.hpp"
 #include "dsp_ports/audio_control_adapter.hpp"
+#include "dsp_ports/factory_sound.hpp"
 #include "dsp_ports_test_constants.hpp"
 #include "task_bench.hpp"
 
@@ -28,12 +29,14 @@ void runTask(const std::stop_token& stop, dsp::DspTaskTick& task)
 }  // namespace
 
 /// The applied source and volume reach the chip and show in the profile.
-// uses-cert: stamp GOLD F6E0-D5EB-FA49-AD89
+// uses-cert: stamp GOLD 6977-A0B7-758B-9445
 TEST(AudioControlEndToEnd, AppliesAProfileThroughTheTask)
 {
     dsp::test::TaskBench bench;
     bench.task.tick();
-    dsp_ports::AudioControlAdapter adapter{bench.mailbox, bench.snapshot};
+    dsp_ports::FactorySound sound;
+    dsp_ports::AudioControlAdapter adapter{
+        bench.mailbox, bench.snapshot, sound};
     api::AudioProfileView wanted = api_test::factoryProfile();
     wanted.source = api::AudioSource::Bluetooth;
     wanted.master = {
