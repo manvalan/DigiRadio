@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1926-592C-AE8F-666A
+// uses-cert: stamp-file GOLD B19D-9212-D934-99F8
 /// @file
 /// Tunes the DAB band and keeps what the chip says about the ensemble.
 #pragma once
@@ -27,7 +27,7 @@ namespace radio {
 /// never on a task stack. loadServiceList() and serviceList() move a
 /// ServiceList (about 2 KB) over the stack: give the calling task at least
 /// 8 KB.
-// uses-cert: stamp GOLD F18A-94DD-B3C0-DC84
+// uses-cert: stamp GOLD D5D5-2C95-27B5-7362
 class DabTuner {
 public:
     /// The collaborators must outlive the tuner.
@@ -60,9 +60,6 @@ public:
     [[nodiscard]] RadioStatus stopService(const DabServiceRef& service);
 
 private:
-    /// Clears the old STC, tunes and waits for the new one.
-    [[nodiscard]] RadioStatus startTune(DabChannel channel);
-
     /// Reads DAB_DIGRAD_STATUS, acknowledging STC, and keeps it.
     [[nodiscard]] RadioStatus measure();
 
