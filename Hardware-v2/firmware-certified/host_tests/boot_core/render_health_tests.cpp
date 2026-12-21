@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7037-828F-8AF0-C6AF
+// uses-cert: stamp-file GOLD A1F7-8063-C920-31D0
 /// @file
 /// Host tests of the JSON rendering of the health report.
 
@@ -123,7 +123,7 @@ boot::BuildInfo sampleBuild()
 }  // namespace
 
 /// Every field of the health card is present, in the card order.
-// uses-cert: stamp GOLD 428B-64A0-1A99-E7C7
+// uses-cert: stamp GOLD E219-4992-D118-4AE5
 TEST(HealthRender, RendersEveryFieldOfTheCard)
 {
     std::vector<std::string> members{
@@ -143,6 +143,7 @@ TEST(HealthRender, RendersEveryFieldOfTheCard)
         member(boot::kJsonAbnormalCountField, "0"),
     };
     appendIdleRadio(members);
+    members.push_back(member(boot::kJsonRadioField, R"({"analog":false})"));
     const std::string expected = object(members);
     EXPECT_EQ(boot::renderHealth(healthyReport(), sampleBuild()), expected);
 }
@@ -305,6 +306,17 @@ TEST(HealthRender, NamesARefusedMove)
     const std::string json = boot::renderHealth(report, sampleBuild());
     EXPECT_NE(json.find(member(boot::kJsonRoamErrorField,
                                quoted(boot::kJsonRoamFailed))),
+              std::string::npos);
+}
+
+/// The radio member is the object the radio side wrote, as it is.
+// uses-cert: stamp GOLD D569-5B28-6C94-780C
+TEST(HealthRender, PlacesTheRadioObjectAsItIs)
+{
+    boot::HealthReport report = healthyReport();
+    report.radio.tuner = R"({"analog":true})";
+    const std::string json = boot::renderHealth(report, sampleBuild());
+    EXPECT_NE(json.find(member(boot::kJsonRadioField, report.radio.tuner)),
               std::string::npos);
 }
 

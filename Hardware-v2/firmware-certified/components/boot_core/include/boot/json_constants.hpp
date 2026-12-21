@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FC78-C6EB-7FF6-ED6D
+// uses-cert: stamp-file GOLD 3FD2-766E-580B-01A6
 /// @file
 /// Syntax tokens, member names and value names of the JSON the device sends.
 #pragma once
@@ -222,6 +222,12 @@ constexpr char kJsonBleTransportFailed[] = "transport_failed";
 constexpr char kJsonBleRunning[] = "running";
 constexpr char kJsonBleLocked[] = "locked";
 constexpr char kJsonBleStopped[] = "stopped";
+
+/// Name of the member with the health of the radio, an object.
+constexpr char kJsonRadioField[] = "radio";
+
+/// The radio member while the analog side of the board is off.
+constexpr char kJsonRadioAnalogOff[] = "{\"analog\":false}";
 
 /// Digits of an address, in lower case.
 constexpr char kJsonHexDigits[] = "0123456789abcdef";

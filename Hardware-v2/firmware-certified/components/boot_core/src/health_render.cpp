@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CE6C-90CF-249D-B508
+// uses-cert: stamp-file GOLD 1E13-0141-6109-0051
 /// @file
 /// Fields of the health card, in the order the endpoint sends them.
 
@@ -184,7 +184,7 @@ void addRoaming(JsonObjectBuilder& json, const HealthReport& report)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 1E84-766B-101F-88BE
+// uses-cert: stamp GOLD B3CC-B8C1-5B46-EE5D
 std::string renderHealth(const HealthReport& report, const BuildInfo& build)
 {
     JsonObjectBuilder json;
@@ -194,6 +194,7 @@ std::string renderHealth(const HealthReport& report, const BuildInfo& build)
     addLink(json, report);
     addRoaming(json, report);
     json.addText(kJsonBleField, nameOf(kBleNames, report.radio.ble));
+    json.addLiteral(kJsonRadioField, report.radio.tuner);
     return json.str();
 }
 
