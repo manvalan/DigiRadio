@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 19EE-5A5E-F9A3-BC1D
+// uses-cert: stamp-file GOLD BCBF-9325-E056-D8C7
 /// @file
 /// Host tests of the service that reads the signal and moves the station.
 
@@ -185,4 +185,43 @@ TEST(RoamingService, TheLastScanServesTheNextReadings)
     tickEnough(service);
     EXPECT_EQ(log.scans, 1);
     EXPECT_EQ(log.moves.size(), 1U);
+}
+
+/// A strong signal makes the service forget the nodes, so that the next weak
+/// reading scans again at once, inside the scan interval.
+// uses-cert: stamp GOLD C62E-53B0-F14C-58EA
+TEST(RoamingService, AStrongSignalForgetsTheNodes)
+{
+    roam_test::StationLog log;
+    roam_test::FakeStation station(log, linkAt(roam_test::kWeak));
+    const roam_test::FakeOta ota;
+    boot::RoamingService service(station, ota);
+    service.tick(roam_test::kStart);
+    station.moveLinkTo(linkAt(roam_test::kStrong));
+    service.tick(roam_test::kStart + roam_test::kStep);
+    station.moveLinkTo(linkAt(roam_test::kWeak));
+
+    service.tick(roam_test::kStart + 2 * roam_test::kStep);
+
+    EXPECT_EQ(log.scans, 2);
+}
+
+/// After a good move the old nodes are forgotten: the next weak reading
+/// scans again at once.
+// uses-cert: stamp GOLD D7D2-B54F-251F-707E
+TEST(RoamingService, AGoodMoveForgetsTheNodes)
+{
+    roam_test::StationLog log;
+    roam_test::FakeStation station(log, linkAt(roam_test::kWeak));
+    station.seeNodes({bestNode()});
+    const roam_test::FakeOta ota;
+    boot::RoamingService service(station, ota);
+    tickEnough(service);
+    ASSERT_EQ(log.moves.size(), 1U);
+    ASSERT_EQ(log.scans, 1);
+
+    service.tick(roam_test::kStart + boot::kRoamWeakReadingsRequired
+                                         * roam_test::kStep);
+
+    EXPECT_EQ(log.scans, 2);
 }
