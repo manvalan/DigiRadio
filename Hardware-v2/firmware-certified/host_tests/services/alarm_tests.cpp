@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6AB4-BD8E-8907-E21A
+// uses-cert: stamp-file GOLD 05D0-5EC1-E9BB-124F
 /// @file
 /// Tests of one alarm and of its limits.
 #include <gtest/gtest.h>
@@ -8,11 +8,13 @@
 
 #include "typed_values.hpp"
 #include "alarm_test_constants.hpp"
+#include "local_time_values.hpp"
 #include "svc/alarm.hpp"
 
 namespace {
 
 using svc_test::channelOf;
+using svc_test::localAt;
 
 using namespace alarm_test;
 using svc::Alarm;
@@ -153,41 +155,46 @@ Alarm onDays(int daysMask)
     return *Alarm::create(at(kHour, kMinute, daysMask));
 }
 
-// uses-cert: stamp GOLD A69B-61C6-A2A1-1084
+// uses-cert: stamp GOLD 29CD-067C-2D05-4A0C
 TEST(Alarm, CountsNoMinuteAtItsOwnTime)
 {
-    EXPECT_EQ(onDays(kMondayOnly).minutesFrom({0, kHour, kMinute}), 0U);
+    EXPECT_EQ(onDays(kMondayOnly)
+                  .minutesFrom(localAt(svc::Weekday::Monday, kHour, kMinute)),
+              0U);
 }
 
-// uses-cert: stamp GOLD 1A9C-0C38-4366-4305
+// uses-cert: stamp GOLD 5242-4F02-251F-8E06
 TEST(Alarm, WaitsAWholeWeekAfterItsOnlyMinute)
 {
-    EXPECT_EQ(onDays(kMondayOnly).minutesFrom({0, kHour, kMinute + 1}),
-              kWeekMinutes - 1);
+    EXPECT_EQ(
+        onDays(kMondayOnly)
+            .minutesFrom(localAt(svc::Weekday::Monday, kHour, kMinute + 1)),
+        kWeekMinutes - 1);
 }
 
-// uses-cert: stamp GOLD F361-5C7F-1BC8-E797
+// uses-cert: stamp GOLD 8DB4-5DF3-80CD-E1A1
 TEST(Alarm, CountsAcrossTheEndOfSunday)
 {
-    EXPECT_EQ(onDays(kMondayOnly).minutesFrom({kSunday, kLastHour,
-                                               kLastMinute}),
+    EXPECT_EQ(onDays(kMondayOnly)
+                  .minutesFrom(localAt(kSunday, kLastHour, kLastMinute)),
               kMinutesFromSundayEnd);
 }
 
-// uses-cert: stamp GOLD 8468-545F-DE9E-2BCB
+// uses-cert: stamp GOLD 4882-3D74-A23C-4E7B
 TEST(Alarm, TakesTheNearestOfItsDays)
 {
-    EXPECT_EQ(onDays(kMondayAndSunday).minutesFrom({kSaturday, kHour,
-                                                    kMinute}),
+    EXPECT_EQ(onDays(kMondayAndSunday)
+                  .minutesFrom(localAt(kSaturday, kHour, kMinute)),
               kDayMinutes);
 }
 
-// uses-cert: stamp GOLD 2B16-DDBB-4A9A-19A1
+// uses-cert: stamp GOLD 880B-59EB-A0FB-67E3
 TEST(Alarm, NeverFiresWhenDisabled)
 {
     AlarmSpec spec = at(kHour, kMinute, kEveryDay);
     spec.state = svc::AlarmState::Disabled;
-    EXPECT_FALSE(Alarm::create(spec)->minutesFrom({0, kHour, kMinute}));
+    EXPECT_FALSE(Alarm::create(spec)->minutesFrom(
+        localAt(svc::Weekday::Monday, kHour, kMinute)));
 }
 
 }  // namespace

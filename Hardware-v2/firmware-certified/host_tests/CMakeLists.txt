@@ -1333,11 +1333,11 @@ target_link_libraries(alarm_ramp_tests PRIVATE svc_alarms GTest::gtest_main)
 add_test(NAME alarm_ramp_tests COMMAND alarm_ramp_tests)
 # Clock and sleep timer (10.10, 10.13).
 add_library(svc_clock
-  ../components/services/src/civil_calendar.cpp
   ../components/services/src/rome_time.cpp
   ../components/services/src/clock.cpp
   ../components/services/src/sleep_timer.cpp)
 target_include_directories(svc_clock PUBLIC ../components/services/include)
+target_link_libraries(svc_clock PUBLIC core)
 
 add_executable(civil_calendar_tests services/civil_calendar_tests.cpp)
 target_link_libraries(civil_calendar_tests PRIVATE svc_clock GTest::gtest_main)

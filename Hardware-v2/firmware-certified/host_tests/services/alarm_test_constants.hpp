@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BDAB-44D5-FFBE-8DE9
+// uses-cert: stamp-file GOLD 8B58-567F-9535-6D31
 /// @file
 /// Values used by the tests of the alarms.
 #pragma once
@@ -6,6 +6,8 @@
 #include "core/quantity.hpp"
 #include <cstddef>
 #include <cstdint>
+
+#include "svc/local_time.hpp"
 
 namespace alarm_test {
 
@@ -34,8 +36,8 @@ inline constexpr int kMinutesAboveRange = 721;
 inline constexpr int kLongestFadeSeconds = 300;
 inline constexpr int kFadeAboveRangeSeconds = 301;
 
-inline constexpr std::uint8_t kSaturday = 5;
-inline constexpr std::uint8_t kSunday = 6;
+inline constexpr svc::Weekday kSaturday = svc::Weekday::Saturday;
+inline constexpr svc::Weekday kSunday = svc::Weekday::Sunday;
 inline constexpr int kMondayAndSunday = 0x41;
 inline constexpr std::uint32_t kDayMinutes = 1440;
 inline constexpr std::uint32_t kWeekMinutes = 10080;

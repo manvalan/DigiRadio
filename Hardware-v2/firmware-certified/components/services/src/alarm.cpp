@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CA75-2B5F-4CE8-3822
+// uses-cert: stamp-file GOLD 9218-E46C-42D1-C64A
 /// @file
 /// Checks of an alarm.
 
@@ -98,14 +98,15 @@ std::expected<Alarm, AlarmError> Alarm::create(const AlarmSpec& spec)
 // uses-cert: stamp GOLD 2046-18D4-F4C9-7574
 const AlarmSpec& Alarm::spec() const noexcept { return spec_; }
 
-// uses-cert: stamp GOLD B481-B959-E30E-0422
+// uses-cert: stamp GOLD BF5F-06A3-2D0C-73DC
 std::optional<std::uint32_t> Alarm::minutesFrom(LocalTime now) const noexcept
 {
     if (spec_.state == AlarmState::Disabled) {
         return std::nullopt;
     }
     const std::uint32_t from =
-        minuteOfWeek(now.weekday, now.hour, now.minute) % kMinutesPerWeek;
+        minuteOfWeek(static_cast<std::uint32_t>(now.weekday),
+                     now.hour.value(), now.minute.value());
     std::uint32_t nearest = kMinutesPerWeek;
     for (std::uint32_t day = 0; day < kDaysPerWeek; ++day) {
         if ((static_cast<std::uint32_t>(spec_.time.daysMask) >> day) & 1U) {
