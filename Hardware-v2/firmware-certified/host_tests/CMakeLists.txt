@@ -169,6 +169,7 @@ add_library(boot_shell_logic
   ../components/boot_shell/src/nvs_blob_store.cpp
   ../components/boot_shell/src/nvs_wifi_prod_store.cpp
   ../components/boot_shell/src/wifi_station.cpp
+  ../components/boot_shell/src/esp_wifi_roaming.cpp
   ../components/boot_shell/src/endpoint_route.cpp
   ../components/boot_shell/src/upload_route.cpp
   ../components/boot_shell/src/exchange_body_reader.cpp
@@ -486,6 +487,12 @@ add_test(NAME periodic_compose_tests COMMAND periodic_compose_tests)
 add_executable(ota_activity_sink_tests boot_core/ota_activity_sink_tests.cpp)
 target_link_libraries(ota_activity_sink_tests PRIVATE boot_core GTest::gtest_main)
 add_test(NAME ota_activity_sink_tests COMMAND ota_activity_sink_tests)
+
+add_executable(esp_wifi_roaming_tests boot_shell/esp_wifi_roaming_tests.cpp)
+target_include_directories(esp_wifi_roaming_tests PRIVATE boot_core)
+target_link_libraries(esp_wifi_roaming_tests PRIVATE boot_shell_fakes
+  GTest::gtest_main)
+add_test(NAME esp_wifi_roaming_tests COMMAND esp_wifi_roaming_tests)
 
 include(../cmake/FetchRules.cmake)
 uses_rules_fetch("${CMAKE_CURRENT_SOURCE_DIR}/..")

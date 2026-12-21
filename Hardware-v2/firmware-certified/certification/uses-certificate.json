@@ -22,13 +22,13 @@
   "level": "gold",
   "summary": {
     "module": {
-      "gold": 371
+      "gold": 376
     },
     "class": {
-      "gold": 398
+      "gold": 403
     },
     "function": {
-      "gold": 1484
+      "gold": 1498
     }
   },
   "failures": {},
@@ -8530,8 +8530,8 @@
       "path": "components/boot_core/include/boot/ota_activity_sink.hpp",
       "language": "cpp",
       "lines": [
-        1,
-        45
+        2,
+        47
       ],
       "sha256": "7308a172b055d5493afdbc1113c0a72e1ce9598050afaf7fa341ddd0b8508464",
       "metrics": {
@@ -8554,8 +8554,8 @@
           "path": "components/boot_core/include/boot/ota_activity_sink.hpp",
           "language": "cpp",
           "lines": [
-            18,
-            43
+            20,
+            45
           ],
           "sha256": "87d24b8df0292ef9b1a9e43644a5429c762d1e86ff9afe2d46db9288f3b4a524",
           "metrics": {
@@ -12731,8 +12731,8 @@
       "path": "components/boot_core/src/ota_activity_sink.cpp",
       "language": "cpp",
       "lines": [
-        1,
-        44
+        2,
+        51
       ],
       "sha256": "e161ce9b155ac08767b8391764195142187b47aef524e1af686ed0c06f04c8ca",
       "metrics": {
@@ -12755,8 +12755,8 @@
           "path": "components/boot_core/src/ota_activity_sink.cpp",
           "language": "cpp",
           "lines": [
-            8,
-            42
+            10,
+            49
           ],
           "sha256": "24387db64d832484ef37979698b3f0cccbf9503e2d3a44cd90bf7a861b529aa6",
           "metrics": {
@@ -12774,8 +12774,8 @@
               "path": "components/boot_core/src/ota_activity_sink.cpp",
               "language": "cpp",
               "lines": [
-                8,
-                10
+                10,
+                12
               ],
               "sha256": "97ee2312a2a9b6a012346cb2e7f1e70b7b8f07ede2aea95e9ab59411992e6215",
               "metrics": {
@@ -12809,8 +12809,8 @@
               "path": "components/boot_core/src/ota_activity_sink.cpp",
               "language": "cpp",
               "lines": [
-                12,
-                18
+                15,
+                21
               ],
               "sha256": "0e91d15090e9aeb13ed0c200df8a7942a688dc8d93c24247cb268993383c1606",
               "metrics": {
@@ -12844,8 +12844,8 @@
               "path": "components/boot_core/src/ota_activity_sink.cpp",
               "language": "cpp",
               "lines": [
-                20,
-                24
+                24,
+                28
               ],
               "sha256": "4edc77bd1dbe2c9bf8611842556abfdcdfc43e06c11a256cf2cf7c05f1ac15ed",
               "metrics": {
@@ -12879,8 +12879,8 @@
               "path": "components/boot_core/src/ota_activity_sink.cpp",
               "language": "cpp",
               "lines": [
-                26,
-                31
+                31,
+                36
               ],
               "sha256": "24bc24debc35099c703d6b5dc1de58ef9d07c7a2d1c4476dc6b7aefec97809fd",
               "metrics": {
@@ -12914,8 +12914,8 @@
               "path": "components/boot_core/src/ota_activity_sink.cpp",
               "language": "cpp",
               "lines": [
-                33,
-                37
+                39,
+                43
               ],
               "sha256": "ca7d436d81e198016a41a1e0db133af4d214ca13f5c34b7fda154170172c2cc3",
               "metrics": {
@@ -12949,8 +12949,8 @@
               "path": "components/boot_core/src/ota_activity_sink.cpp",
               "language": "cpp",
               "lines": [
-                39,
-                42
+                46,
+                49
               ],
               "sha256": "7c8c7ab3257cb29060975984b1ac3d776c9f79ab8d7b6518a9c517343d375a2b",
               "metrics": {
@@ -18218,6 +18218,58 @@
     },
     {
       "kind": "module",
+      "name": "components/boot_shell/include/boot_shell/esp_roaming_api.hpp",
+      "path": "components/boot_shell/include/boot_shell/esp_roaming_api.hpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        31
+      ],
+      "sha256": "27a7420bd4956cd3a34dcd03c32e7d49b9ba627c8192b4318c30b10f18d2b116",
+      "metrics": {
+        "length_lines": 31,
+        "max_line_width": 77,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "777C-85B8-93D4-94E8",
+      "children": [
+        {
+          "kind": "class",
+          "name": "boot_shell::IEspRoamingApi",
+          "path": "components/boot_shell/include/boot_shell/esp_roaming_api.hpp",
+          "language": "cpp",
+          "lines": [
+            14,
+            29
+          ],
+          "sha256": "d1f7f772786a90611602aa9a7776515741dbb29bbb1cfd58618d10222dd3a2b3",
+          "metrics": {
+            "field_count": 0,
+            "method_count": 4,
+            "length_lines": 16,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "E358-4643-9FA0-8C5D",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "components/boot_shell/include/boot_shell/esp_task_api.hpp",
       "path": "components/boot_shell/include/boot_shell/esp_task_api.hpp",
       "language": "cpp",
@@ -18367,6 +18419,58 @@
           "level": "gold",
           "certified": true,
           "stamp": "6B7E-CFE9-944C-858B",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/boot_shell/include/boot_shell/esp_wifi_roaming.hpp",
+      "path": "components/boot_shell/include/boot_shell/esp_wifi_roaming.hpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        38
+      ],
+      "sha256": "2a69d249486c64b31b4fc18e978bb88721d38cf18b2bebcd3421373a244efb5d",
+      "metrics": {
+        "length_lines": 38,
+        "max_line_width": 74,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "B551-7FFC-A026-1BEA",
+      "children": [
+        {
+          "kind": "class",
+          "name": "boot_shell::EspWifiRoaming",
+          "path": "components/boot_shell/include/boot_shell/esp_wifi_roaming.hpp",
+          "language": "cpp",
+          "lines": [
+            17,
+            36
+          ],
+          "sha256": "90e34c3c7a70ff8f505f1b51f314ea61603b89530e3117f474ec24ac0c50d6a5",
+          "metrics": {
+            "field_count": 1,
+            "method_count": 4,
+            "length_lines": 20,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 6
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "76A0-6E02-41F9-F1B1",
           "children": []
         }
       ]
@@ -21288,6 +21392,193 @@
               "level": "gold",
               "certified": true,
               "stamp": "3691-9229-1C0D-B656",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/boot_shell/src/esp_wifi_roaming.cpp",
+      "path": "components/boot_shell/src/esp_wifi_roaming.cpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        38
+      ],
+      "sha256": "da4f5ebef8dd7b792525275367bdd1bb635c4871694a934aebcfcef88dd344dc",
+      "metrics": {
+        "length_lines": 38,
+        "max_line_width": 72,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "0D48-C303-9064-6551",
+      "children": [
+        {
+          "kind": "class",
+          "name": "boot_shell::EspWifiRoaming",
+          "path": "components/boot_shell/src/esp_wifi_roaming.cpp",
+          "language": "cpp",
+          "lines": [
+            10,
+            36
+          ],
+          "sha256": "5773ba62b207501933b467fc9f122f1297aa1e5d9bc500dcc4017596427d5627",
+          "metrics": {
+            "length_lines": 27
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "7EC7-D672-BB22-9CD7",
+          "children": [
+            {
+              "kind": "function",
+              "name": "boot_shell::EspWifiRoaming::EspWifiRoaming",
+              "path": "components/boot_shell/src/esp_wifi_roaming.cpp",
+              "language": "cpp",
+              "lines": [
+                10,
+                12
+              ],
+              "sha256": "2754e8f9be9da97a1f963d2269f3cf79ead099a89571ef69d504ee294d9216df",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 3,
+                "max_line_width": 72,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "D908-37CC-09AA-1168",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "boot_shell::EspWifiRoaming::linkInfo",
+              "path": "components/boot_shell/src/esp_wifi_roaming.cpp",
+              "language": "cpp",
+              "lines": [
+                14,
+                17
+              ],
+              "sha256": "4348de8ccc1d90b58209d641339abea7ed748fa2d644b4c777826e50481a1b30",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 4,
+                "max_line_width": 62,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "AF0F-ED00-846B-98A6",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "boot_shell::EspWifiRoaming::scan",
+              "path": "components/boot_shell/src/esp_wifi_roaming.cpp",
+              "language": "cpp",
+              "lines": [
+                20,
+                27
+              ],
+              "sha256": "d8993ef47d3808768df2a84a566d44c2a19c9db4d16b6b2d02d938d3ce7cd847",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 0,
+                "length_lines": 8,
+                "max_line_width": 60,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 2,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "FBF6-EEC4-DAFC-ACBA",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "boot_shell::EspWifiRoaming::connectTo",
+              "path": "components/boot_shell/src/esp_wifi_roaming.cpp",
+              "language": "cpp",
+              "lines": [
+                29,
+                36
+              ],
+              "sha256": "e74fefa8d38ec16d042db64e45410fbc10e7ee60b8121e323d1c21542975bbd8",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 1,
+                "length_lines": 8,
+                "max_line_width": 63,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 2,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "62B7-AE7E-31E9-3948",
               "children": []
             }
           ]
@@ -45942,8 +46233,8 @@
       "path": "host_tests/boot_core/ota_activity_sink_tests.cpp",
       "language": "cpp",
       "lines": [
-        1,
-        128
+        2,
+        142
       ],
       "sha256": "309d412cf254750c392c746c27ac614b3517b30d97fd3019b539dc3ad23aec71",
       "metrics": {
@@ -45966,8 +46257,8 @@
           "path": "host_tests/boot_core/ota_activity_sink_tests.cpp",
           "language": "cpp",
           "lines": [
-            17,
-            24
+            19,
+            26
           ],
           "sha256": "6352b1d25eab3a0f6603414cb364ac56fd89874be42c3cc74192f145d95f47ae",
           "metrics": {
@@ -45992,8 +46283,8 @@
           "path": "host_tests/boot_core/ota_activity_sink_tests.cpp",
           "language": "cpp",
           "lines": [
-            27,
-            66
+            30,
+            75
           ],
           "sha256": "ecfd746a4c5accfb1f1a71c7ab3f4ad9ccf1a4b2c5cccfe0f7bdc789d746a688",
           "metrics": {
@@ -46017,8 +46308,8 @@
               "path": "host_tests/boot_core/ota_activity_sink_tests.cpp",
               "language": "cpp",
               "lines": [
-                30,
-                30
+                34,
+                34
               ],
               "sha256": "3ee57e20217b60d5912c9ab9e379d33f3550c8606330f637d6198f9da9803558",
               "metrics": {
@@ -46052,8 +46343,8 @@
               "path": "host_tests/boot_core/ota_activity_sink_tests.cpp",
               "language": "cpp",
               "lines": [
-                33,
-                33
+                38,
+                38
               ],
               "sha256": "6b2e7d1c0bdcb2d23a77026866639fe7e447b50d517c8188022ca019cd64f143",
               "metrics": {
@@ -46087,8 +46378,8 @@
               "path": "host_tests/boot_core/ota_activity_sink_tests.cpp",
               "language": "cpp",
               "lines": [
-                36,
-                43
+                42,
+                49
               ],
               "sha256": "8f39222f13ef4fd4c03c84c17bf402959e80c0c11bd0df31e1581fb8607614de",
               "metrics": {
@@ -46122,8 +46413,8 @@
               "path": "host_tests/boot_core/ota_activity_sink_tests.cpp",
               "language": "cpp",
               "lines": [
-                46,
-                51
+                53,
+                58
               ],
               "sha256": "fc5e75b2cd0230d992386c84652f718589b2f57f1a5186293737d9d019f99103",
               "metrics": {
@@ -46157,8 +46448,8 @@
               "path": "host_tests/boot_core/ota_activity_sink_tests.cpp",
               "language": "cpp",
               "lines": [
-                54,
-                58
+                62,
+                66
               ],
               "sha256": "f9dd8c38b17d97b8b4b38060edfb14063f57940d06cbbb6de39cebb8439fa71a",
               "metrics": {
@@ -46192,8 +46483,8 @@
               "path": "host_tests/boot_core/ota_activity_sink_tests.cpp",
               "language": "cpp",
               "lines": [
-                61,
-                61
+                70,
+                70
               ],
               "sha256": "1b4886b56036f7a86774f2fac8626125e69ffcd82649bfd46fa47f8a9c9c5596",
               "metrics": {
@@ -46229,8 +46520,8 @@
           "path": "host_tests/boot_core/ota_activity_sink_tests.cpp",
           "language": "cpp",
           "lines": [
-            71,
-            77
+            81,
+            87
           ],
           "sha256": "e76e9b6e8ce98bdb4772297e47185ab716faff9937ff0733cc87b9df0620672e",
           "metrics": {
@@ -46264,8 +46555,8 @@
           "path": "host_tests/boot_core/ota_activity_sink_tests.cpp",
           "language": "cpp",
           "lines": [
-            80,
-            90
+            91,
+            101
           ],
           "sha256": "60c0265291094c514120c6baf9f155125d510c2e637b6e62f864a205e6fabc73",
           "metrics": {
@@ -46299,8 +46590,8 @@
           "path": "host_tests/boot_core/ota_activity_sink_tests.cpp",
           "language": "cpp",
           "lines": [
-            93,
-            102
+            105,
+            114
           ],
           "sha256": "b9c8eb606a85e7dbf23d7d0d4be1b0089c01368a507e862fb1e2e3bcfd10de60",
           "metrics": {
@@ -46334,8 +46625,8 @@
           "path": "host_tests/boot_core/ota_activity_sink_tests.cpp",
           "language": "cpp",
           "lines": [
-            105,
-            115
+            118,
+            128
           ],
           "sha256": "934af035e7ed7caa355a91f59fa2733c8f7b1daf4d585ab70b1d09b216b1c168",
           "metrics": {
@@ -46369,8 +46660,8 @@
           "path": "host_tests/boot_core/ota_activity_sink_tests.cpp",
           "language": "cpp",
           "lines": [
-            118,
-            128
+            132,
+            142
           ],
           "sha256": "3d91bd55fa20c5c1a32d12c0dcf66af9a0964a5620c41c157c97130c41fbb71d",
           "metrics": {
@@ -57103,6 +57394,277 @@
     },
     {
       "kind": "module",
+      "name": "host_tests/boot_shell/esp_wifi_roaming_tests.cpp",
+      "path": "host_tests/boot_shell/esp_wifi_roaming_tests.cpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        84
+      ],
+      "sha256": "fb4cf18f15b1f8f1769665268d210212b0f2dedd591eacd54f96556981824fa4",
+      "metrics": {
+        "length_lines": 84,
+        "max_line_width": 74,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "CEB6-CC8C-DE3A-62AB",
+      "children": [
+        {
+          "kind": "function",
+          "name": "sampleNode",
+          "path": "host_tests/boot_shell/esp_wifi_roaming_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            13,
+            17
+          ],
+          "sha256": "b27f33d4d1b26edfa6d148dd4afe1bbf1ba3115d0eee6bfa96eb6dbc6a097205",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 0,
+            "length_lines": 5,
+            "max_line_width": 65,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "29A4-60D9-E3F1-6657",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(EspWifiRoaming,PassesTheLinkOn)",
+          "path": "host_tests/boot_shell/esp_wifi_roaming_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            22,
+            32
+          ],
+          "sha256": "cfb6f9193dd8a845d110bae8581af83a56eeb294f1227b57774d6a854341b28b",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 11,
+            "max_line_width": 74,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "728B-2006-4805-7126",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(EspWifiRoaming,NoLinkWhenNotConnected)",
+          "path": "host_tests/boot_shell/esp_wifi_roaming_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            35,
+            40
+          ],
+          "sha256": "865f6a6a9c1c7193a8dd2c7845a43ea46a2d00c40aafe8dbf467a106ad3703dc",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 6,
+            "max_line_width": 50,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "FD66-26B6-5A9C-6A9D",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(EspWifiRoaming,PassesTheScanOn)",
+          "path": "host_tests/boot_shell/esp_wifi_roaming_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            43,
+            52
+          ],
+          "sha256": "e5f26e9100c793d30c6127b685a50ef78be25033278baef7379bab292075ae54",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 10,
+            "max_line_width": 55,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "79F0-EDCA-6AF0-F7A9",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(EspWifiRoaming,AFailedScanIsScanFailed)",
+          "path": "host_tests/boot_shell/esp_wifi_roaming_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            55,
+            63
+          ],
+          "sha256": "04127c972795e8c85559bc1545cdc410ecd28795228fa081a01b9a04a174977a",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 9,
+            "max_line_width": 58,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "4EAE-A5D3-EDA5-B261",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(EspWifiRoaming,AMoveReachesTheSeam)",
+          "path": "host_tests/boot_shell/esp_wifi_roaming_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            66,
+            73
+          ],
+          "sha256": "571d9d6e9c4bc2af677ee467fcde7a17cc928ec4724204d748d601b95b4e7002",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 8,
+            "max_line_width": 66,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "80EE-6B47-3B1B-2AD2",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(EspWifiRoaming,ARefusedMoveIsRoamFailed)",
+          "path": "host_tests/boot_shell/esp_wifi_roaming_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            76,
+            84
+          ],
+          "sha256": "c27a5eb6205755a789ca1b9ac1de6ea708b235856bb27925f5d379127a6439a4",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 9,
+            "max_line_width": 60,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "8AE2-4CE6-0CBB-2DF7",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "host_tests/boot_shell/exchange_body_reader_tests.cpp",
       "path": "host_tests/boot_shell/exchange_body_reader_tests.cpp",
       "language": "cpp",
@@ -59923,6 +60485,190 @@
           "certified": true,
           "stamp": "8628-BDD7-0437-2DBD",
           "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "host_tests/boot_shell/fake_esp_roaming_api.hpp",
+      "path": "host_tests/boot_shell/fake_esp_roaming_api.hpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        56
+      ],
+      "sha256": "1c2a3fdd842a3b9be36f906c0dcd1af73f58a9214c16203d2efe9bf552f09e8b",
+      "metrics": {
+        "length_lines": 56,
+        "max_line_width": 79,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "91C7-D8E4-B6E2-615E",
+      "children": [
+        {
+          "kind": "class",
+          "name": "boot_shell_test::RoamingState",
+          "path": "host_tests/boot_shell/fake_esp_roaming_api.hpp",
+          "language": "cpp",
+          "lines": [
+            15,
+            26
+          ],
+          "sha256": "faa64a99bee22e28ae82829fb5fac17102d4a649f914e38410af900863a6403e",
+          "metrics": {
+            "field_count": 5,
+            "method_count": 0,
+            "length_lines": 12,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "CDCA-8474-7BD1-050D",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "boot_shell_test::FakeEspRoamingApi",
+          "path": "host_tests/boot_shell/fake_esp_roaming_api.hpp",
+          "language": "cpp",
+          "lines": [
+            29,
+            54
+          ],
+          "sha256": "d68d4409f36546e20909dad15f2fe44fba32884bf9a3761999fd1f802c3b82cd",
+          "metrics": {
+            "field_count": 1,
+            "method_count": 3,
+            "length_lines": 26,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 3
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "562A-7CC7-2E54-168F",
+          "children": [
+            {
+              "kind": "function",
+              "name": "boot_shell_test::FakeEspRoamingApi::linkInfo",
+              "path": "host_tests/boot_shell/fake_esp_roaming_api.hpp",
+              "language": "cpp",
+              "lines": [
+                35,
+                38
+              ],
+              "sha256": "c1afc13f1250ab0bb5721d0376695539fc0b0dbd961c0f0d2389256848f2fe7c",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 4,
+                "max_line_width": 73,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "3C40-1EE8-89A4-B910",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "boot_shell_test::FakeEspRoamingApi::scanJoinedNetwork",
+              "path": "host_tests/boot_shell/fake_esp_roaming_api.hpp",
+              "language": "cpp",
+              "lines": [
+                42,
+                45
+              ],
+              "sha256": "fe8c897ef79152606d7e23cc31cce82f8ae8a22f54b52957f43d1e690b1fc2df",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 4,
+                "max_line_width": 64,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "BC14-469E-DB4A-B0B9",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "boot_shell_test::FakeEspRoamingApi::joinNode",
+              "path": "host_tests/boot_shell/fake_esp_roaming_api.hpp",
+              "language": "cpp",
+              "lines": [
+                48,
+                53
+              ],
+              "sha256": "3fb0de229e635f2b2ab293780b628b4459e168b8441d3b7616299306e2840789",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 6,
+                "max_line_width": 55,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "23E0-6F0E-E423-E724",
+              "children": []
+            }
+          ]
         }
       ]
     },
@@ -71572,5 +72318,5 @@
       ]
     }
   ],
-  "certificate_id": "5554-E82E-FE5F-6049"
+  "certificate_id": "0B22-3F05-D647-E35C"
 }

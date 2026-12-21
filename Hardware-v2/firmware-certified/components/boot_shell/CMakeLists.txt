@@ -21,6 +21,7 @@ idf_component_register(
         "src/nvs_blob_store.cpp"
         "src/nvs_wifi_prod_store.cpp"
         "src/wifi_station.cpp"
+        "src/esp_wifi_roaming.cpp"
         "src/endpoint_route.cpp"
         "src/upload_route.cpp"
         "src/exchange_body_reader.cpp"
