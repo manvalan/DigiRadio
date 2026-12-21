@@ -13,6 +13,7 @@ FetchContent_MakeAvailable(googletest)
 
 add_library(core
   ../components/core/src/identity.cpp
+  ../components/core/src/firmware_version.cpp
   ../components/core/src/crc32.cpp
   ../components/core/src/little_endian.cpp)
 target_include_directories(core PUBLIC ../components/core/include)
@@ -21,6 +22,25 @@ add_executable(core_tests core_tests.cpp)
 target_link_libraries(core_tests PRIVATE core GTest::gtest_main)
 add_test(NAME core_tests COMMAND core_tests)
 
+add_executable(units_tests core/units_tests.cpp)
+target_link_libraries(units_tests PRIVATE core GTest::gtest_main)
+add_test(NAME units_tests COMMAND units_tests)
+
+add_executable(point_tests core/point_tests.cpp)
+target_link_libraries(point_tests PRIVATE core GTest::gtest_main)
+add_test(NAME point_tests COMMAND point_tests)
+
+add_executable(bounded_tests core/bounded_tests.cpp)
+target_link_libraries(bounded_tests PRIVATE core GTest::gtest_main)
+add_test(NAME bounded_tests COMMAND bounded_tests)
+
+add_executable(ids_tests core/ids_tests.cpp)
+target_link_libraries(ids_tests PRIVATE core GTest::gtest_main)
+add_test(NAME ids_tests COMMAND ids_tests)
+
+add_executable(firmware_version_tests core/firmware_version_tests.cpp)
+target_link_libraries(firmware_version_tests PRIVATE core GTest::gtest_main)
+add_test(NAME firmware_version_tests COMMAND firmware_version_tests)
 add_executable(core_crc32_tests core_crc32_tests.cpp)
 target_link_libraries(core_crc32_tests PRIVATE core GTest::gtest_main)
 add_test(NAME core_crc32_tests COMMAND core_crc32_tests)
