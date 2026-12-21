@@ -28,7 +28,7 @@
       "gold": 607
     },
     "function": {
-      "gold": 2529
+      "gold": 2533
     }
   },
   "failures": {},
@@ -42673,13 +42673,13 @@
       "path": "components/services/include/svc/alarm_schedule.hpp",
       "language": "cpp",
       "lines": [
-        1,
-        31
+        2,
+        41
       ],
-      "sha256": "ae002079f245fc3f951b9210e1649f7e2c73fb06bb2a5771e21df4d4e10fdbde",
+      "sha256": "38f799cd4e881d7ea95478079d6cc2e1408414aea9021e1b0b76ba0a288762b9",
       "metrics": {
-        "length_lines": 31,
-        "max_line_width": 68,
+        "length_lines": 39,
+        "max_line_width": 72,
         "todo_count": 0,
         "magic_numbers": 0,
         "mutable_globals": 0,
@@ -42689,7 +42689,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "DFA6-E520-3037-7EE4",
+      "stamp": "F9C2-FA89-42C4-01A8",
       "children": [
         {
           "kind": "class",
@@ -42697,24 +42697,24 @@
           "path": "components/services/include/svc/alarm_schedule.hpp",
           "language": "cpp",
           "lines": [
-            18,
-            29
+            20,
+            39
           ],
-          "sha256": "4faca7e5724bb2b0130d4ac1982be7612186fd619a7ba063f228eab23652549a",
+          "sha256": "97101c77b895754ebdd7f61376ab88e5d96caa1c8c2a75e09dd4ad18f052dc28",
           "metrics": {
             "field_count": 1,
-            "method_count": 2,
-            "length_lines": 12,
+            "method_count": 4,
+            "length_lines": 20,
             "has_docstring": true,
             "is_public": true,
             "undocumented_public_members": 0,
-            "weighted_complexity": 3
+            "weighted_complexity": 7
           },
           "violations": [],
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "E5A9-1CE6-4B88-C8CD",
+          "stamp": "7252-30CB-1D58-971E",
           "children": []
         }
       ]
@@ -44144,12 +44144,12 @@
       "path": "components/services/src/alarm_schedule.cpp",
       "language": "cpp",
       "lines": [
-        1,
-        25
+        2,
+        49
       ],
-      "sha256": "42fa67e6521862f49c27ef6a1d1d73f47a751cc672ecc8c1c5c92e6a6f9094d4",
+      "sha256": "2e500eb3dd14c25f72de8cb1670dfcfaea15d098303f6174e2a0e64b9a13ba52",
       "metrics": {
-        "length_lines": 25,
+        "length_lines": 46,
         "max_line_width": 78,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -44160,7 +44160,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "C5AC-A917-9D86-E2AA",
+      "stamp": "C648-D583-9523-919C",
       "children": [
         {
           "kind": "class",
@@ -44168,18 +44168,18 @@
           "path": "components/services/src/alarm_schedule.cpp",
           "language": "cpp",
           "lines": [
-            11,
-            23
+            14,
+            47
           ],
-          "sha256": "2014f9698552a8d25d4199e4faebd57d5f54c665baf8f9e51c3dcdcff60fb94c",
+          "sha256": "8c4be3d3bd21b4f5c0f711dc298ee55889b968738a267932aa99327293a652d5",
           "metrics": {
-            "length_lines": 13
+            "length_lines": 33
           },
           "violations": [],
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "3D8B-33B9-B654-75BE",
+          "stamp": "0DE2-B8C9-218F-F157",
           "children": [
             {
               "kind": "function",
@@ -44187,10 +44187,10 @@
               "path": "components/services/src/alarm_schedule.cpp",
               "language": "cpp",
               "lines": [
-                11,
-                14
+                14,
+                17
               ],
-              "sha256": "813d32314bb11d13b505f045988f8e9ea8bcdad246ba8777509a2370f9d9fa81",
+              "sha256": "bd403f07359092fd43aa0ece98c29408c5ed1b3d27f85ad322ca55aa8d3128e6",
               "metrics": {
                 "cyclomatic_complexity": 1,
                 "parameter_count": 0,
@@ -44213,7 +44213,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "C482-83CE-7CBC-951A",
+              "stamp": "B622-9373-DD2C-1546",
               "children": []
             },
             {
@@ -44222,10 +44222,10 @@
               "path": "components/services/src/alarm_schedule.cpp",
               "language": "cpp",
               "lines": [
-                16,
-                23
+                20,
+                27
               ],
-              "sha256": "349186649cea4fb74395f3f989306242c834df98e5231439e7782ea93a54b99b",
+              "sha256": "8ef0170628f5acac675c949486eafcd5268d550464cbe80ad1c30229a516350a",
               "metrics": {
                 "cyclomatic_complexity": 2,
                 "parameter_count": 1,
@@ -44248,7 +44248,77 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "BBD0-A5E6-28B8-3254",
+              "stamp": "DDC2-BD53-4AB0-4D6C",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "svc::AlarmSchedule::removeAt",
+              "path": "components/services/src/alarm_schedule.cpp",
+              "language": "cpp",
+              "lines": [
+                29,
+                37
+              ],
+              "sha256": "4de1d460d4657e0754828973750783ba5ca27eab3f5c8775caf01d10e233d9a8",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 1,
+                "length_lines": 9,
+                "max_line_width": 72,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 2,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "9790-E1A7-8437-A98C",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "svc::AlarmSchedule::replaceAt",
+              "path": "components/services/src/alarm_schedule.cpp",
+              "language": "cpp",
+              "lines": [
+                39,
+                47
+              ],
+              "sha256": "a2ad52fcb9e9dc1cf3b8b8a9c6f48466217496745c0e4f741f834d8c55e65eb7",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 2,
+                "length_lines": 9,
+                "max_line_width": 65,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 2,
+                "boolean_parameters": 0,
+                "activated_objects": 3,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "3324-1428-269C-86D4",
               "children": []
             }
           ]
@@ -109672,12 +109742,12 @@
       "path": "host_tests/services/alarm_schedule_tests.cpp",
       "language": "cpp",
       "lines": [
-        1,
-        58
+        2,
+        81
       ],
-      "sha256": "cb4507d79da3078a124302b05a2b28c04c62952cbd4147158dffb2bf0acae58b",
+      "sha256": "52d4a651b7de0f5f4f7089cb1af4c52ef57835a4aeab1de2e95b94260bea6245",
       "metrics": {
-        "length_lines": 58,
+        "length_lines": 76,
         "max_line_width": 77,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -109688,7 +109758,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "54B5-7EBC-EF40-EB9C",
+      "stamp": "4314-E95A-E876-5CF4",
       "children": [
         {
           "kind": "function",
@@ -109696,8 +109766,8 @@
           "path": "host_tests/services/alarm_schedule_tests.cpp",
           "language": "cpp",
           "lines": [
-            18,
-            26
+            20,
+            28
           ],
           "sha256": "2da52c300c23c06091ef83f8ff99ce6339c049af1c31db8bb533d86374d82fe7",
           "metrics": {
@@ -109727,7 +109797,7 @@
               "value": 4,
               "threshold": 3,
               "operator": "<=",
-              "line": 18,
+              "line": 20,
               "suppressed": false
             }
           ],
@@ -109743,8 +109813,8 @@
           "path": "host_tests/services/alarm_schedule_tests.cpp",
           "language": "cpp",
           "lines": [
-            29,
-            36
+            32,
+            39
           ],
           "sha256": "27cc6db3ef96d6b1729dd8734e9f31f8806d0f3349ef90522c99ab4da5c8dbb4",
           "metrics": {
@@ -109778,8 +109848,8 @@
           "path": "host_tests/services/alarm_schedule_tests.cpp",
           "language": "cpp",
           "lines": [
-            39,
-            46
+            43,
+            50
           ],
           "sha256": "d63b502ab345f461f39d57da10c729169ff9e06f92bec1a32ca7fb0b5ed52ed9",
           "metrics": {
@@ -109809,12 +109879,12 @@
         },
         {
           "kind": "function",
-          "name": "TEST",
+          "name": "TEST(AlarmSchedule,AddsUpToEightAlarmsInOrder)",
           "path": "host_tests/services/alarm_schedule_tests.cpp",
           "language": "cpp",
           "lines": [
-            48,
-            56
+            53,
+            61
           ],
           "sha256": "b9eed40990f055a3a6147a1b7a5d8e1b9d45028f361ca0ebde4a246e30771a87",
           "metrics": {
@@ -109839,7 +109909,77 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "681A-9E5D-1023-8C29",
+          "stamp": "3935-5EEE-26F8-E00C",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(AlarmSchedule,RemovesTheAlarmAtAPosition)",
+          "path": "host_tests/services/alarm_schedule_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            63,
+            69
+          ],
+          "sha256": "84c0f34815649d9f6cf5af7ccc1ab63316a0bd1ff340546a1c98f46251f743b5",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 7,
+            "max_line_width": 74,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "DBF8-E552-EFEC-4C3F",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(AlarmSchedule,ReplacesTheAlarmAtAPosition)",
+          "path": "host_tests/services/alarm_schedule_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            71,
+            79
+          ],
+          "sha256": "7fe348459b2e8017a2d752ecdfcf54b7d4ebe8a4036765bc1b8f3f8929f8d6fc",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 9,
+            "max_line_width": 67,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "A076-BDD5-F32C-D748",
           "children": []
         }
       ]
@@ -119466,5 +119606,5 @@
       ]
     }
   ],
-  "certificate_id": "DE36-1DCF-C81B-59F0"
+  "certificate_id": "520F-9F68-7EC6-C353"
 }

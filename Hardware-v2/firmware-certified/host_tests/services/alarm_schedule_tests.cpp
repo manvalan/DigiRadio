@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 54B5-7EBC-EF40-EB9C
+// uses-cert: stamp-file GOLD 4314-E95A-E876-5CF4
 /// @file
 /// Tests of the table of alarms and of what fires when.
 #include <gtest/gtest.h>
@@ -49,7 +49,7 @@ AlarmSchedule three()
     return schedule;
 }
 
-// uses-cert: stamp GOLD 681A-9E5D-1023-8C29
+// uses-cert: stamp GOLD 3935-5EEE-26F8-E00C
 TEST(AlarmSchedule, AddsUpToEightAlarmsInOrder)
 {
     AlarmSchedule schedule;
@@ -58,6 +58,26 @@ TEST(AlarmSchedule, AddsUpToEightAlarmsInOrder)
     }
     EXPECT_EQ(schedule.add(alarmAt(0, 0)).error(), AlarmScheduleError::Full);
     EXPECT_EQ(schedule.alarms().size(), kCapacity);
+}
+
+// uses-cert: stamp GOLD DBF8-E552-EFEC-4C3F
+TEST(AlarmSchedule, RemovesTheAlarmAtAPosition)
+{
+    AlarmSchedule schedule = three();
+    EXPECT_TRUE(schedule.removeAt(1));
+    EXPECT_EQ(hours(schedule), (std::vector<int>{0, 2}));
+    EXPECT_EQ(schedule.removeAt(2).error(), AlarmScheduleError::NotFound);
+}
+
+// uses-cert: stamp GOLD A076-BDD5-F32C-D748
+TEST(AlarmSchedule, ReplacesTheAlarmAtAPosition)
+{
+    AlarmSchedule schedule = three();
+    EXPECT_TRUE(schedule.replaceAt(1, alarmAt(kHour, 0)));
+    EXPECT_EQ(hours(schedule), (std::vector<int>{0, kHour, 2}));
+    EXPECT_EQ(schedule.replaceAt(kCapacity, alarmAt(0, 0)).error(),
+              AlarmScheduleError::NotFound);
+    EXPECT_EQ(hours(schedule), (std::vector<int>{0, kHour, 2}));
 }
 
 }  // namespace
