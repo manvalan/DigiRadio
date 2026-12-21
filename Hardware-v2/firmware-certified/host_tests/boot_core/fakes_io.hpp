@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5EA8-2E7E-F213-39F0
+// uses-cert: stamp-file GOLD 5BF2-6014-9789-EB18
 /// @file
 /// In-memory fakes of the sinks, readers, controls and sources of the boot
 /// path, shared by the host tests.
@@ -12,6 +12,7 @@
 #include <string>
 #include <vector>
 
+#include "boot/network_stack.hpp"
 #include "boot/body_reader.hpp"
 #include "boot/boot_control.hpp"
 #include "boot/boot_error.hpp"
@@ -330,8 +331,36 @@ private:
     CallLog& log_;
 };
 
+/// Network stack that records each start.
+// uses-cert: stamp GOLD 8630-3921-6397-445D
+class FakeNetworkStack : public boot::INetworkStack {
+public:
+    /// Binds the stack to the shared call log.
+    // uses-cert: stamp GOLD 61A1-E671-A352-70A5
+    explicit FakeNetworkStack(CallLog& log) noexcept : log_(log) {}
+
+    /// Makes every later start fail.
+    // uses-cert: stamp GOLD C822-C5E0-AB9D-7250
+    void failStart() noexcept { failing_ = true; }
+
+    /// Records the start.
+    // uses-cert: stamp GOLD B679-5332-B8BB-8D5A
+    std::expected<void, boot::BootError> start() override
+    {
+        log_.record("stack.start");
+        if (failing_) {
+            return std::unexpected(boot::BootError::NetworkStackFailed);
+        }
+        return {};
+    }
+
+private:
+    CallLog& log_;
+    bool failing_ = false;
+};
+
 /// Source of the safe Wi-Fi credentials that records each read.
-// uses-cert: stamp GOLD 5E6A-2543-63F7-94F5
+// uses-cert: stamp GOLD E2FB-EFE7-5C43-33BA
 class FakeCredentialSource : public boot::IWifiCredentialSource {
 public:
     /// Binds the source to the shared call log.
@@ -339,17 +368,21 @@ public:
     explicit FakeCredentialSource(CallLog& log) noexcept : log_(log) {}
 
     /// Makes the source report that no credentials are stored.
-    // uses-cert: stamp GOLD F0FA-1D97-FB2D-9886
-    void setMissing() noexcept { missing_ = true; }
+    // uses-cert: stamp GOLD 80B6-0483-5465-6AB8
+    void setMissing() noexcept { failure_ = boot::CredError::SsidEmpty; }
+
+    /// Makes every read fail with the given error.
+    // uses-cert: stamp GOLD 8904-69B3-DE9B-13C1
+    void failWith(boot::CredError error) noexcept { failure_ = error; }
 
     /// Reads the stored credentials, which are logged.
     [[nodiscard]] std::expected<boot::WifiCredentials, boot::CredError>
-    // uses-cert: stamp GOLD 9FD9-E5B2-7771-5D74
+    // uses-cert: stamp GOLD 3CCE-0D94-1E41-3698
     read() const override
     {
         log_.record("credentials.read");
-        if (missing_) {
-            return std::unexpected(boot::CredError::SsidEmpty);
+        if (failure_) {
+            return std::unexpected(*failure_);
         }
         return boot::WifiCredentials::create("test-ssid",
                                              "fake-pass-for-tests");
@@ -357,7 +390,7 @@ public:
 
 private:
     CallLog& log_;
-    bool missing_ = false;
+    std::optional<boot::CredError> failure_;
 };
 
 /// HTTP listener that records when it starts.
