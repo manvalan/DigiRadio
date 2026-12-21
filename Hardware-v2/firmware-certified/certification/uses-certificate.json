@@ -22,13 +22,13 @@
   "level": "gold",
   "summary": {
     "module": {
-      "gold": 923
+      "gold": 927
     },
     "class": {
-      "gold": 940
+      "gold": 943
     },
     "function": {
-      "gold": 3895
+      "gold": 3905
     }
   },
   "failures": {},
@@ -38953,11 +38953,11 @@
       "language": "cpp",
       "lines": [
         2,
-        75
+        77
       ],
-      "sha256": "9aaff1bfd1fde59fd0c4118835acd88d8ee2bd9b9643ad753b4e6d2dc78c8840",
+      "sha256": "2b32bbb234da005ae19b6877b9aa3307b750fde1b9b06d4ae96722e5d83e04a6",
       "metrics": {
-        "length_lines": 69,
+        "length_lines": 71,
         "max_line_width": 75,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -38968,7 +38968,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "2057-115C-3F64-F01C",
+      "stamp": "852A-F4EE-A294-30FB",
       "children": [
         {
           "kind": "class",
@@ -38976,8 +38976,8 @@
           "path": "components/core/include/core/bounded.hpp",
           "language": "cpp",
           "lines": [
-            29,
-            73
+            31,
+            75
           ],
           "sha256": "3d3127b25bcde8659f73301db98dd39dd3b90120d04833e06e55e47ad37bf293",
           "metrics": {
@@ -39001,8 +39001,8 @@
               "path": "components/core/include/core/bounded.hpp",
               "language": "cpp",
               "lines": [
-                34,
-                44
+                36,
+                46
               ],
               "sha256": "a6d7cfee15ea88b3089f560b72c670bad78e5a4fa5e0cfbe7041655c7a47e25b",
               "metrics": {
@@ -39036,8 +39036,8 @@
               "path": "components/core/include/core/bounded.hpp",
               "language": "cpp",
               "lines": [
-                48,
-                54
+                50,
+                56
               ],
               "sha256": "a9b066097dcceed8e198f3910ec2988eb756c2381a601ff318e4d9a195155858",
               "metrics": {
@@ -39071,8 +39071,8 @@
               "path": "components/core/include/core/bounded.hpp",
               "language": "cpp",
               "lines": [
-                58,
-                58
+                60,
+                60
               ],
               "sha256": "6431ebf903db49d944f34480485ff6230c5dd9ecb05ebf02999a6bc5bdd74674",
               "metrics": {
@@ -39106,8 +39106,8 @@
               "path": "components/core/include/core/bounded.hpp",
               "language": "cpp",
               "lines": [
-                70,
-                70
+                72,
+                72
               ],
               "sha256": "90e5ddb6fde3b8995ee90d7ae51c274041b6e70621b11e10396fc527e407e795",
               "metrics": {
@@ -39508,6 +39508,224 @@
     },
     {
       "kind": "module",
+      "name": "components/core/include/core/gpio_number.hpp",
+      "path": "components/core/include/core/gpio_number.hpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        64
+      ],
+      "sha256": "c44704dbcc1cdb0cd9a89197af7e29ca2fd50dbf8ff327c7cb42b8062119ddb6",
+      "metrics": {
+        "length_lines": 64,
+        "max_line_width": 78,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "9C48-EA97-4BD9-F132",
+      "children": [
+        {
+          "kind": "class",
+          "name": "core::GpioNumber",
+          "path": "components/core/include/core/gpio_number.hpp",
+          "language": "cpp",
+          "lines": [
+            16,
+            62
+          ],
+          "sha256": "66cf54fffce8b47642ab0f148fbf8eb032db8b9827647904caf856a16ac011fb",
+          "metrics": {
+            "field_count": 1,
+            "method_count": 6,
+            "length_lines": 47,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 7
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "64E9-A880-C719-0538",
+          "children": [
+            {
+              "kind": "function",
+              "name": "core::GpioNumber::make",
+              "path": "components/core/include/core/gpio_number.hpp",
+              "language": "cpp",
+              "lines": [
+                19,
+                30
+              ],
+              "sha256": "05db0c93defe60bbc3e7d17e6289edf7cd951f9c50e40b17b20864609f7b3179",
+              "metrics": {
+                "cyclomatic_complexity": 3,
+                "parameter_count": 1,
+                "length_lines": 12,
+                "max_line_width": 78,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 3,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "4A80-4EA0-E6FE-E010",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "core::GpioNumber::fixed",
+              "path": "components/core/include/core/gpio_number.hpp",
+              "language": "cpp",
+              "lines": [
+                33,
+                39
+              ],
+              "sha256": "2e708818c2205681c6fad1a2e4aa809cd5cfacb6e20954ef4cefbfc9c87fa5e0",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 1,
+                "length_lines": 7,
+                "max_line_width": 72,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "4A66-20EE-7629-DCB6",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "core::GpioNumber::value",
+              "path": "components/core/include/core/gpio_number.hpp",
+              "language": "cpp",
+              "lines": [
+                42,
+                45
+              ],
+              "sha256": "3389493bf1573e9c2803125dc7f7d79c9a544312343df1e618ec430cf307c039",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 4,
+                "max_line_width": 63,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "523B-38FC-86EE-07D9",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "core::GpioNumber::GpioNumber",
+              "path": "components/core/include/core/gpio_number.hpp",
+              "language": "cpp",
+              "lines": [
+                56,
+                59
+              ],
+              "sha256": "42cf943a8694ea3821e4b4ca1713901e2a7e270ba62569c141265c2c7b5e9f39",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 4,
+                "max_line_width": 63,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "ED8B-E2EA-683E-7013",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/core/include/core/hardware_constants.hpp",
+      "path": "components/core/include/core/hardware_constants.hpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        28
+      ],
+      "sha256": "36784b9e8d3ab9b9a6035d5f0ef6a93303eab07fd84dbd3a02dc9a8e69bfcbb2",
+      "metrics": {
+        "length_lines": 28,
+        "max_line_width": 75,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "6AB7-8816-5A06-DFA4",
+      "children": []
+    },
+    {
+      "kind": "module",
       "name": "components/core/include/core/id.hpp",
       "path": "components/core/include/core/id.hpp",
       "language": "cpp",
@@ -39686,11 +39904,11 @@
       "language": "cpp",
       "lines": [
         2,
-        79
+        85
       ],
-      "sha256": "b340f6b0097e21289dc181b742e4e83bba0d879d6d64cbddd19fec9bab02674e",
+      "sha256": "0a1066e245518fe07e1e42cc62ce28ae3e8f93b6f53724e0cb570383dffaa0ef",
       "metrics": {
-        "length_lines": 72,
+        "length_lines": 78,
         "max_line_width": 63,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -39701,7 +39919,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "0AC9-F32E-DE04-083E",
+      "stamp": "1849-E158-B298-8F06",
       "children": [
         {
           "kind": "class",
@@ -39857,6 +40075,32 @@
           "level": "gold",
           "certified": true,
           "stamp": "529F-FC68-95A4-D90F",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "core::I2cAddressTag",
+          "path": "components/core/include/core/ids.hpp",
+          "language": "cpp",
+          "lines": [
+            71,
+            74
+          ],
+          "sha256": "1cc7fea3b8cc995da5224a6083ccec62a8d6265d32c0578a5c2c7a0072a24f9f",
+          "metrics": {
+            "field_count": 0,
+            "method_count": 0,
+            "length_lines": 4,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "B6AE-6834-309D-8186",
           "children": []
         }
       ]
@@ -40541,12 +40785,12 @@
       "language": "cpp",
       "lines": [
         2,
-        32
+        45
       ],
-      "sha256": "1b1925fcdcf621090d448ffb54e51d0aa6c65ccc4cd2cd6382aed70f64398361",
+      "sha256": "4c184ecf7af789c4fb8a098e017e3fe5ce72db25048d5233d2af337615d80d75",
       "metrics": {
-        "length_lines": 29,
-        "max_line_width": 58,
+        "length_lines": 42,
+        "max_line_width": 63,
         "todo_count": 0,
         "magic_numbers": 0,
         "mutable_globals": 0,
@@ -40556,7 +40800,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "77F3-7207-345A-ED4E",
+      "stamp": "4D85-1B39-7D07-C2CB",
       "children": [
         {
           "kind": "class",
@@ -40564,8 +40808,8 @@
           "path": "components/core/include/core/unit_ranges.hpp",
           "language": "cpp",
           "lines": [
-            13,
-            18
+            15,
+            20
           ],
           "sha256": "517aac06b49b1f592175494c44ba86060f08030af297904a2ac2452de73337e7",
           "metrics": {
@@ -40590,8 +40834,8 @@
           "path": "components/core/include/core/unit_ranges.hpp",
           "language": "cpp",
           "lines": [
-            22,
-            27
+            24,
+            29
           ],
           "sha256": "480bd762fcd7f377fae44744da4b521440805a6146a23d3ec24a97912a92fbbb",
           "metrics": {
@@ -40608,6 +40852,32 @@
           "level": "gold",
           "certified": true,
           "stamp": "F1B7-32A1-6E4C-4196",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "core::I2cAddressRange",
+          "path": "components/core/include/core/unit_ranges.hpp",
+          "language": "cpp",
+          "lines": [
+            32,
+            37
+          ],
+          "sha256": "0bc336d1e85326de52d601ca66658793922b1aacdacf4cbbc46a136fb0d98557",
+          "metrics": {
+            "field_count": 0,
+            "method_count": 0,
+            "length_lines": 6,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "D945-3466-A36F-D6D9",
           "children": []
         }
       ]
@@ -133983,6 +134253,259 @@
     },
     {
       "kind": "module",
+      "name": "host_tests/core/gpio_i2c_test_constants.hpp",
+      "path": "host_tests/core/gpio_i2c_test_constants.hpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        34
+      ],
+      "sha256": "5a7d128fe3cab59354b463fb11d9e7ab597e87b961a3215fd7695d45203381fb",
+      "metrics": {
+        "length_lines": 34,
+        "max_line_width": 74,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "511B-F53B-D3FA-04DC",
+      "children": []
+    },
+    {
+      "kind": "module",
+      "name": "host_tests/core/gpio_i2c_tests.cpp",
+      "path": "host_tests/core/gpio_i2c_tests.cpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        97
+      ],
+      "sha256": "a30994aa5d01fa4e474968587aac36d5aabc0fe349735901ee524fbb117d09e5",
+      "metrics": {
+        "length_lines": 97,
+        "max_line_width": 75,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "18D0-7205-36BC-43C6",
+      "children": [
+        {
+          "kind": "function",
+          "name": "requires",
+          "path": "host_tests/core/gpio_i2c_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            32,
+            32
+          ],
+          "sha256": "e0249df16f8dc76325fa9d6128aef483b7f81f4fc821952ce4d34d244ffbc710",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 1,
+            "max_line_width": 48,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "6771-CD72-BF89-28F6",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(GpioNumber,AcceptsTheEndsOfEveryRunOfPins)",
+          "path": "host_tests/core/gpio_i2c_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            53,
+            60
+          ],
+          "sha256": "315f9e53828991d154c1312a6d3017a4e7f7f5cc4d5488aee9d1dc6d1a701385",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 2,
+            "length_lines": 8,
+            "max_line_width": 52,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "CA67-DDCD-69FE-DCC0",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(GpioNumber,RefusesTheNumbersWithoutAPin)",
+          "path": "host_tests/core/gpio_i2c_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            62,
+            67
+          ],
+          "sha256": "22f136596e458c952027f7b54496cb28957533e07602e597aafbcf375f684441",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 6,
+            "max_line_width": 75,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "17EB-C88C-300A-124E",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(GpioNumber,BuildsConstantsAndComparesThem)",
+          "path": "host_tests/core/gpio_i2c_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            69,
+            77
+          ],
+          "sha256": "01f3e48232a89da69dae2b5a2131259eec22932909195c3904ac055547908d07",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 9,
+            "max_line_width": 67,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "B3C1-1DC1-5F11-D523",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(I2cAddress,AcceptsBothEndsOfTheRange)",
+          "path": "host_tests/core/gpio_i2c_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            79,
+            87
+          ],
+          "sha256": "8dceea42415ee79b32dda36e865204c36e9d42ac273a54dfc74593b2244a403d",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 9,
+            "max_line_width": 71,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "D798-1044-9129-99EE",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(I2cAddress,RefusesTheReservedAddresses)",
+          "path": "host_tests/core/gpio_i2c_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            89,
+            95
+          ],
+          "sha256": "ec081093dd87ce8ff8a0ac9f87cb1ac83cf3fb4897cf61339a00c5418eb29d22",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 7,
+            "max_line_width": 68,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "0B92-1C49-6CFB-A601",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "host_tests/core/ids_test_constants.hpp",
       "path": "host_tests/core/ids_test_constants.hpp",
       "language": "cpp",
@@ -184212,5 +184735,5 @@
       ]
     }
   ],
-  "certificate_id": "D09C-15EA-8034-4C4B"
+  "certificate_id": "96E2-2DE6-F76B-284A"
 }

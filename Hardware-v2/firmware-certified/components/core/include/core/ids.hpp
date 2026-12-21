@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0AC9-F32E-DE04-083E
+// uses-cert: stamp-file GOLD 1849-E158-B298-8F06
 /// @file
 /// Identifiers shared by the components.
 #pragma once
@@ -65,6 +65,13 @@ struct Eui64Tag {
 struct MacAddressTag {
     /// Bytes of an address.
     static constexpr std::size_t kLength = kMacAddressLength;
+};
+
+/// Family of the addresses of the devices on an I2C bus.
+// uses-cert: stamp GOLD B6AE-6834-309D-8186
+struct I2cAddressTag {
+    /// A 7 bit address, without the read/write bit.
+    using Rep = std::uint8_t;
 };
 
 /// A SHA-256 digest.
