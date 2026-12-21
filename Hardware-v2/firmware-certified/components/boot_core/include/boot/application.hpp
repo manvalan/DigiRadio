@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4F38-863F-EAAA-9A1B
+// uses-cert: stamp-file GOLD F294-90C2-BF08-A540
 /// @file
 /// Start order of the boot path: wiring of the collaborators, no decisions
 /// of its own beyond the order in which they are asked.
@@ -68,7 +68,7 @@ struct Services {
 
 /// Runs the start order: record the boot, sample the recovery button, apply
 /// the guard, connect, serve. Confirmation runs later, through confirmTick().
-// uses-cert: stamp GOLD 5262-AB1C-E9EC-1FB2
+// uses-cert: stamp GOLD 4487-9EE3-9BEA-0A1C
 class Application {
 public:
     /// Wires the application to its services.
@@ -86,6 +86,7 @@ private:
     [[nodiscard]] bool runRecoveryWindow();
     [[nodiscard]] std::expected<StartOutcome, BootError> goToSafe();
     [[nodiscard]] std::expected<StartOutcome, BootError> startNetwork();
+    [[nodiscard]] std::expected<StartOutcome, BootError> startNetworkOrSafe();
     void connectWifi();
 
     Services services_;

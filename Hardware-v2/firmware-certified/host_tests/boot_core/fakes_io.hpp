@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 443B-6FA7-C552-3CC2
+// uses-cert: stamp-file GOLD 5A9C-16D3-57AE-61FF
 /// @file
 /// In-memory fakes of the sinks, readers, controls and sources of the boot
 /// path, shared by the host tests.
@@ -360,23 +360,31 @@ private:
 };
 
 /// HTTP listener that records when it starts.
-// uses-cert: stamp GOLD 05A5-9E7B-0617-23F4
+// uses-cert: stamp GOLD C737-C4F9-E3E6-D127
 class FakeHttpListener : public boot::IHttpListener {
 public:
     /// Binds the listener to the shared call log.
     // uses-cert: stamp GOLD E64A-555B-8921-A819
     explicit FakeHttpListener(CallLog& log) noexcept : log_(log) {}
 
+    /// Makes every later start fail with ListenFailed.
+    // uses-cert: stamp GOLD C178-6DBC-B241-6AAE
+    void failStart() noexcept { failing_ = true; }
+
     /// Starts listening; the start is logged.
-    // uses-cert: stamp GOLD EA38-7493-63A7-1DE2
+    // uses-cert: stamp GOLD 0DE0-6062-0B57-563A
     std::expected<void, boot::BootError> start() override
     {
         log_.record("http.start");
+        if (failing_) {
+            return std::unexpected(boot::BootError::ListenFailed);
+        }
         return {};
     }
 
 private:
     CallLog& log_;
+    bool failing_ = false;
 };
 
 }  // namespace fakes

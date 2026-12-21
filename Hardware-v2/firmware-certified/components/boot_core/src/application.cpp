@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B116-CB68-2323-5B66
+// uses-cert: stamp-file GOLD 1817-DE52-3076-907D
 /// @file
 /// Start order of the boot path, in the order the boot must follow.
 
@@ -21,7 +21,7 @@ ConfirmSources confirmSourcesOf(const Services& services) noexcept
 
 }  // namespace
 
-// uses-cert: stamp GOLD C7E6-FA57-73F6-F84D
+// uses-cert: stamp GOLD D7C0-ABAC-3E85-786C
 Application::Application(Services services) noexcept
     : services_(services),
       timeline_(kRecoveryWindowMs, kRecoveryHoldMs),
@@ -29,7 +29,7 @@ Application::Application(Services services) noexcept
 {
 }
 
-// uses-cert: stamp GOLD D878-2FB1-74C0-1860
+// uses-cert: stamp GOLD 5F7D-2DC6-C08B-5E9C
 std::expected<StartOutcome, BootError> Application::startOrder()
 {
     services_.guard.recordBoot();
@@ -42,16 +42,16 @@ std::expected<StartOutcome, BootError> Application::startOrder()
             return outcome;
         }
     }
-    return startNetwork();
+    return startNetworkOrSafe();
 }
 
-// uses-cert: stamp GOLD 031B-45BB-8F50-D6DE
+// uses-cert: stamp GOLD 4493-26F2-4F7C-ED45
 std::expected<void, BootError> Application::confirmTick(std::uint32_t nowMs)
 {
     return confirm_.step(nowMs);
 }
 
-// uses-cert: stamp GOLD F20E-6629-2174-04B4
+// uses-cert: stamp GOLD 8274-9D31-E8FB-E12D
 bool Application::runRecoveryWindow()
 {
     for (std::uint32_t elapsed = 0; elapsed < kRecoveryWindowMs;
@@ -65,7 +65,7 @@ bool Application::runRecoveryWindow()
     return false;
 }
 
-// uses-cert: stamp GOLD 29E8-D495-7815-BE13
+// uses-cert: stamp GOLD FA3A-120B-9D7B-1261
 std::expected<StartOutcome, BootError> Application::goToSafe()
 {
     const auto safe = findRestorableSafeSlot(services_.recovery.slots);
@@ -83,7 +83,20 @@ std::expected<StartOutcome, BootError> Application::goToSafe()
     return StartOutcome::SafeRequested;
 }
 
-// uses-cert: stamp GOLD 34BB-71FE-8F09-3A7B
+/// A server that cannot start leaves the board unreachable, so the start asks
+/// for the safe image. Where there is none to go to, the boot goes on and the
+/// self-test of the server fails the image at its window.
+// uses-cert: stamp GOLD 7B67-F4B2-E636-0EC0
+std::expected<StartOutcome, BootError> Application::startNetworkOrSafe()
+{
+    const auto network = startNetwork();
+    if (network) {
+        return network;
+    }
+    return goToSafe();
+}
+
+// uses-cert: stamp GOLD 152B-7287-730F-C894
 std::expected<StartOutcome, BootError> Application::startNetwork()
 {
     connectWifi();
@@ -94,7 +107,7 @@ std::expected<StartOutcome, BootError> Application::startNetwork()
     return StartOutcome::Continued;
 }
 
-// uses-cert: stamp GOLD FB62-74C3-5589-2765
+// uses-cert: stamp GOLD CBD6-35E3-436C-A635
 void Application::connectWifi()
 {
     const auto credentials = services_.network.credentials.read();

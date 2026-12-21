@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 174B-95A1-1B6B-2F52
+// uses-cert: stamp-file GOLD B847-9C29-7FA5-9E22
 /// @file
 /// Host tests of the start order: record the boot first, read the recovery
 /// button, apply the guard, connect, serve, and confirm only after the window.
@@ -218,6 +218,32 @@ TEST_F(ApplicationTest, MissingCredentialsStillStartsHttp)
     static_cast<void>(app.startOrder());
     EXPECT_EQ(log_.countOf("wifi.connect"), 0U);
     EXPECT_EQ(log_.countOf("http.start"), 1U);
+}
+
+/// A server that cannot start leaves the board unreachable: the start asks
+/// for the safe image instead of going on without HTTP.
+// uses-cert: stamp GOLD 6615-33FE-2176-A1BC
+TEST_F(ApplicationTest, ServerThatCannotStartGoesToSafe)
+{
+    network_.http.failStart();
+    auto app = application();
+    const auto outcome = app.startOrder();
+    ASSERT_TRUE(outcome.has_value());
+    EXPECT_EQ(*outcome, boot::StartOutcome::SafeRequested);
+    EXPECT_EQ(log_.countOf("control.selectSlot.1"), 1U);
+    EXPECT_EQ(log_.countOf("control.restart"), 1U);
+}
+
+/// With the safe image already running, a server that cannot start asks for
+/// nothing: there is no other image to go to.
+// uses-cert: stamp GOLD 1B6D-2E26-B0C0-F139
+TEST_F(ApplicationTest, ServerThatCannotStartWhileSafeRunsBootsNothing)
+{
+    recovery_.slots.setRunning(kSecondSlot);
+    network_.http.failStart();
+    auto app = application();
+    static_cast<void>(app.startOrder());
+    EXPECT_EQ(log_.countOf("control.restart"), 0U);
 }
 
 /// No confirmation happens during the start order, nor before the stability
