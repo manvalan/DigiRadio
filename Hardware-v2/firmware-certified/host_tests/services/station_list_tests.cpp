@@ -1,10 +1,12 @@
-// uses-cert: stamp-file GOLD F8D9-C8A7-0E07-8D37
+// uses-cert: stamp-file GOLD E46A-3276-D733-3768
 /// @file
 /// Tests of the ordered list of saved stations.
 #include <gtest/gtest.h>
 
 #include <cstddef>
 #include <cstdint>
+#include <optional>
+#include <vector>
 
 #include "station_test_constants.hpp"
 #include "svc/station_list.hpp"
@@ -33,6 +35,36 @@ Station onKey(std::size_t number, int key)
     return *Station::fm(*numbered(number).fmKhz(),
                         *svc::StationName::create(kName),
                         *svc::PresetSlot::create(key));
+}
+
+/// A list with the stations 0, 1, 2 and 3.
+// uses-cert: stamp GOLD 4887-219F-1804-BEA4
+StationList fewStations()
+{
+    StationList list;
+    for (std::size_t number = 0; number < kFewStations; ++number) {
+        EXPECT_TRUE(list.add(numbered(number)).has_value());
+    }
+    return list;
+}
+
+/// The frequencies of the list, in its order.
+// uses-cert: stamp GOLD 2EEA-60BD-BFF9-CDD9
+std::vector<std::optional<std::uint32_t>> order(const StationList& list)
+{
+    std::vector<std::optional<std::uint32_t>> khz;
+    for (const auto& station : list.stations()) {
+        khz.push_back(station.fmKhz());
+    }
+    return khz;
+}
+
+/// The frequencies of the numbered stations, in the order given.
+template <typename... Numbers>
+// uses-cert: stamp GOLD 98FB-DD1C-C0FC-97EA
+std::vector<std::optional<std::uint32_t>> orderOf(Numbers... numbers)
+{
+    return {numbered(numbers).fmKhz()...};
 }
 
 }  // namespace
@@ -83,4 +115,23 @@ TEST(StationListTest, RefusesAKeyAlreadyTaken)
     EXPECT_EQ(list.add(onKey(kFourth, kLowestSlot)).error(),
               StationListError::SlotInUse);
     EXPECT_TRUE(list.add(onKey(kFourth, kHighestSlot)).has_value());
+}
+
+/// Removing a station keeps the others in order.
+// uses-cert: stamp GOLD B433-6E08-CB14-08E2
+TEST(StationListTest, RemovesByPosition)
+{
+    StationList list = fewStations();
+    ASSERT_TRUE(list.removeAt(1).has_value());
+    EXPECT_EQ(order(list), orderOf(0U, kThird, kFourth));
+}
+
+/// There is nothing to remove past the end.
+// uses-cert: stamp GOLD DDCD-EAE9-B1D5-BBDC
+TEST(StationListTest, RefusesToRemovePastTheEnd)
+{
+    StationList list = fewStations();
+    EXPECT_EQ(list.removeAt(kFewStations).error(),
+              StationListError::NotFound);
+    EXPECT_EQ(list.stations().size(), kFewStations);
 }

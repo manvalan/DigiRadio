@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 192E-BBA1-D71D-60A3
+// uses-cert: stamp-file GOLD 7747-6FFE-B0FA-C31D
 /// @file
 /// Values used by the tests of the stations and of the station list.
 #pragma once
@@ -36,5 +36,9 @@ inline constexpr std::size_t kListCapacity = 20;
 /// Spacing of the made-up FM stations of the list tests.
 inline constexpr std::uint32_t kListSpacingKhz = 100;
 inline constexpr std::size_t kFourth = 3;
+
+/// Size of the small lists used to check removal and order.
+inline constexpr std::size_t kFewStations = 4;
+inline constexpr std::size_t kThird = 2;
 
 }  // namespace station_test
