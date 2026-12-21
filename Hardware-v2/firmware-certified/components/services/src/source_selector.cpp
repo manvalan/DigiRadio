@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 505A-0922-3F71-F279
+// uses-cert: stamp-file GOLD F529-B9D8-32E9-07F2
 /// @file
 /// Change of the audio source.
 
@@ -6,7 +6,7 @@
 
 namespace svc {
 
-// uses-cert: stamp GOLD 8859-1F69-511B-C598
+// uses-cert: stamp GOLD D406-874B-46B2-2D65
 SourceSelector::SourceSelector(ISourceRoute& route, IMute& mute,
                                const IAnalogStatus& analog,
                                AudioSource initial)
@@ -14,7 +14,16 @@ SourceSelector::SourceSelector(ISourceRoute& route, IMute& mute,
 {
 }
 
-// uses-cert: stamp GOLD 469C-BDA9-3A0D-BD19
+// uses-cert: stamp GOLD 9CAD-6F23-F5DE-41B6
+std::expected<void, SourceError> SourceSelector::select(AudioSource source)
+{
+    if (!analog_.analogOn()) {
+        return std::unexpected(SourceError::AnalogOff);
+    }
+    return {};
+}
+
+// uses-cert: stamp GOLD 3AE3-74BC-7C28-58CF
 AudioSource SourceSelector::current() const noexcept { return current_; }
 
 }  // namespace svc
