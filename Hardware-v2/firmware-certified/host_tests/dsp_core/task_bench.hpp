@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B710-2BC4-9737-FDB9
+// uses-cert: stamp-file GOLD 3E9B-F76B-B6EB-C98D
 /// @file
 /// The DSP task on fake hardware, shared by the host tests of its tick and
 /// of the adapters that command it.
@@ -14,8 +14,9 @@
 namespace dsp::test {
 
 /// The service with its controls, mailbox, snapshot and tick.
-// uses-cert: stamp GOLD 708D-0B75-1648-8633
+// uses-cert: stamp GOLD BBBC-BB26-8F70-E79C
 struct TaskBench : dsp::test::Bench {
+    /// A chip holding the start volume, with the source not muted.
     // uses-cert: stamp GOLD 07C2-649D-CE6C-20B1
     TaskBench()
     {
