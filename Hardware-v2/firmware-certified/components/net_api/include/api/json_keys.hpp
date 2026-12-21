@@ -1,0 +1,172 @@
+// uses-cert: stamp-file GOLD D614-A520-DF6A-35A6
+/// @file
+/// Member names and tokens of the app contract, taken from the legacy
+/// firmware.
+#pragma once
+
+#include <string_view>
+
+namespace api::keys {
+
+constexpr std::string_view kStatus = "status";
+constexpr std::string_view kReason = "reason";
+
+/// Members of the tuner status.
+constexpr std::string_view kBooted = "booted";
+constexpr std::string_view kBand = "band";
+constexpr std::string_view kLocked = "locked";
+constexpr std::string_view kVolume = "volume";
+constexpr std::string_view kFm = "fm";
+constexpr std::string_view kDab = "dab";
+constexpr std::string_view kFrequencyKhz = "frequency_khz";
+constexpr std::string_view kRssiDbuv = "rssi_dbuv";
+constexpr std::string_view kSnrDb = "snr_db";
+constexpr std::string_view kFreqoffPpm = "freqoff_ppm";
+constexpr std::string_view kStereo = "stereo";
+constexpr std::string_view kStationName = "station_name";
+constexpr std::string_view kRadiotext = "radiotext";
+constexpr std::string_view kRtPlus = "rt_plus";
+constexpr std::string_view kTitle = "title";
+constexpr std::string_view kArtist = "artist";
+constexpr std::string_view kPi = "pi";
+constexpr std::string_view kAfKhz = "af_khz";
+constexpr std::string_view kFreqIndex = "freq_index";
+constexpr std::string_view kFicQuality = "fic_quality";
+constexpr std::string_view kCnrDb = "cnr_db";
+constexpr std::string_view kPlayingServiceId = "playing_service_id";
+constexpr std::string_view kPlayingComponentId = "playing_component_id";
+constexpr std::string_view kDynamicLabel = "dynamic_label";
+constexpr std::string_view kDlPlus = "dl_plus";
+constexpr std::string_view kSlideId = "slide_id";
+
+/// Members of the service list and of the tuner requests.
+constexpr std::string_view kServices = "services";
+constexpr std::string_view kServiceId = "service_id";
+constexpr std::string_view kComponentId = "component_id";
+constexpr std::string_view kLabel = "label";
+constexpr std::string_view kAntcap = "antcap";
+constexpr std::string_view kDirection = "direction";
+
+/// Members of the audio profile.
+constexpr std::string_view kActiveSource = "active_source";
+constexpr std::string_view kMaster = "master";
+constexpr std::string_view kLeftDb = "left_db";
+constexpr std::string_view kRightDb = "right_db";
+constexpr std::string_view kEq = "eq";
+constexpr std::string_view kGainDb = "gain_db";
+constexpr std::string_view kCenterHz = "center_hz";
+constexpr std::string_view kQ = "q";
+constexpr std::string_view kEnhancements = "enhancements";
+constexpr std::string_view kStereoLevel = "stereo_level";
+constexpr std::string_view kBassLevel = "bass_level";
+
+/// Members of the station list, of a station and of the list requests.
+constexpr std::string_view kStations = "stations";
+constexpr std::string_view kFmFrequencyKhz = "fm_frequency_khz";
+constexpr std::string_view kDabFreqIndex = "dab_freq_index";
+constexpr std::string_view kDabServiceId = "dab_service_id";
+constexpr std::string_view kDabComponentId = "dab_component_id";
+constexpr std::string_view kPresetSlot = "preset_slot";
+constexpr std::string_view kIndex = "index";
+constexpr std::string_view kFrom = "from";
+constexpr std::string_view kTo = "to";
+/// Member of the reset request.
+constexpr std::string_view kConfirm = "confirm";
+
+/// Members of the diagnostic report and of its checks.
+constexpr std::string_view kOk = "ok";
+constexpr std::string_view kPassed = "passed";
+constexpr std::string_view kFailed = "failed";
+constexpr std::string_view kSkipped = "skipped";
+constexpr std::string_view kSerial = "serial";
+constexpr std::string_view kFirmware = "firmware";
+constexpr std::string_view kChecks = "checks";
+constexpr std::string_view kSystem = "system";
+constexpr std::string_view kName = "name";
+constexpr std::string_view kDetail = "detail";
+
+/// Members of its "firmware" object; "system" shares some.
+constexpr std::string_view kVersion = "version";
+constexpr std::string_view kIdf = "idf";
+constexpr std::string_view kBuilt = "built";
+constexpr std::string_view kResetReason = "reset_reason";
+constexpr std::string_view kUptimeSeconds = "uptime_s";
+constexpr std::string_view kHeapFree = "heap_free";
+constexpr std::string_view kHeapMin = "heap_min";
+constexpr std::string_view kPsramFree = "psram_free";
+
+/// Members of its "system" object.
+constexpr std::string_view kHeapMinFree = "heap_min_free";
+constexpr std::string_view kHeapLargestBlock = "heap_largest_block";
+constexpr std::string_view kPartition = "partition";
+constexpr std::string_view kOtaPendingVerify = "ota_pending_verify";
+constexpr std::string_view kSi4684Store = "si4684_store";
+constexpr std::string_view kSi4684Embedded = "si4684_embedded";
+constexpr std::string_view kStackMinFree = "stack_min_free";
+constexpr std::string_view kPower = "power";
+constexpr std::string_view kValid = "valid";
+constexpr std::string_view kMillivolts = "mv";
+constexpr std::string_view kPercent = "percent";
+constexpr std::string_view kChargerStatus = "bq_status";
+constexpr std::string_view kChargerFault = "bq_fault";
+
+}  // namespace api::keys
+
+namespace api::tokens {
+
+/// Value of "status" in an answer that reports a failure.
+constexpr std::string_view kError = "error";
+/// Values of "status" in the answers of success.
+constexpr std::string_view kSaved = "saved";
+constexpr std::string_view kPlaying = "playing";
+constexpr std::string_view kRemoved = "removed";
+constexpr std::string_view kReordered = "reordered";
+constexpr std::string_view kTuned = "tuned";
+constexpr std::string_view kReset = "reset";
+
+/// Values of "band".
+constexpr std::string_view kBandFm = "fm";
+constexpr std::string_view kBandDab = "dab";
+/// Values of "direction".
+constexpr std::string_view kSeekUp = "up";
+constexpr std::string_view kSeekDown = "down";
+/// Values of "active_source".
+constexpr std::string_view kSourceRadio = "radio";
+constexpr std::string_view kSourceBluetooth = "bluetooth";
+constexpr std::string_view kSourceBeep = "beep";
+
+/// Values of "status" of a diagnostic check.
+constexpr std::string_view kCheckPass = "pass";
+constexpr std::string_view kCheckFail = "fail";
+constexpr std::string_view kCheckSkip = "skip";
+
+/// Reasons of a refused request.
+constexpr std::string_view kInvalidJson = "invalid_json";
+constexpr std::string_view kMissingField = "missing_field";
+/// Reasons of a tuner failure.
+constexpr std::string_view kNotBooted = "not_booted";
+constexpr std::string_view kWrongBand = "wrong_band";
+constexpr std::string_view kTuneFailed = "tune_failed";
+constexpr std::string_view kServiceListEmpty = "service_list_empty";
+constexpr std::string_view kInvalidInput = "invalid_input";
+constexpr std::string_view kHardwareFailed = "hardware_failed";
+constexpr std::string_view kTunerError = "tuner_error";
+/// Reasons of the other failures.
+constexpr std::string_view kStoreFailed = "store_failed";
+constexpr std::string_view kNotFound = "not_found";
+constexpr std::string_view kTimeout = "timeout";
+constexpr std::string_view kAnalogOff = "analog_off";
+constexpr std::string_view kForbidden = "forbidden";
+constexpr std::string_view kUnavailable = "unavailable";
+constexpr std::string_view kRejected = "rejected";
+/// Reasons of a refused change of the station list; with kNotFound.
+constexpr std::string_view kFull = "full";
+constexpr std::string_view kDuplicate = "duplicate";
+constexpr std::string_view kSlotInUse = "slot_in_use";
+constexpr std::string_view kPersistFailed = "persist_failed";
+constexpr std::string_view kNotConfirmed = "not_confirmed";
+constexpr std::string_view kNotUnreadable = "not_unreadable";
+/// Reason of a saved station list that cannot be read.
+constexpr std::string_view kStationsUnreadable = "stations_unreadable";
+
+}  // namespace api::tokens

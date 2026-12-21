@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 925E-B779-850C-C5A4
+// uses-cert: stamp-file GOLD 5BBE-20CE-1A28-366A
 /// @file
 /// Timing and policy values of the boot path.
 #pragma once
@@ -66,7 +66,41 @@ constexpr std::size_t kCheckCount = 6;
 /// Number of boot tasks the heartbeat monitor can supervise at once.
 constexpr std::size_t kMaxSupervisedTasks = 4;
 
+/// Uptime after which a board with no credentials and no BLE way in leaves
+/// for the safe image.
+constexpr std::uint32_t kNoCredentialsSafeDelayMs = 120000;
+
 /// Short pause between the reply to a restart request and the reboot.
 constexpr std::uint32_t kRestartDelayMs = 1000;
+
+/// Bytes of the factory identifier of the EEPROM U1, an EUI-64.
+constexpr std::size_t kEui64Bytes = 8;
+
+/// Bytes of the EUI-48 the legacy firmware reads at address 0xFA of the
+/// EEPROM: the last bytes of the EUI-64, which starts at 0xF8.
+constexpr std::size_t kEui48Bytes = 6;
+
+/// First byte of the EUI-64 that belongs to the legacy serial number.
+constexpr std::size_t kSerialEuiOffset = kEui64Bytes - kEui48Bytes;
+
+/// Serial number of an EEPROM that was not read, as the legacy firmware.
+constexpr char kSerialUnknown[] = "unknown";
+
+/// Bytes of the SHA-256 of the ELF file in the app descriptor.
+constexpr std::size_t kElfSha256Bytes = 32;
+
+/// Hexadecimal digits of the ELF SHA-256 shown in fw.
+constexpr std::size_t kFwShaDigits = 8;
+
+/// The fw member is "<version>+<first kFwShaDigits of the ELF SHA-256>",
+/// in lower case as ESP-IDF prints it. A piece that was not read is left
+/// out, the separator going with the SHA: "<version>", "+<sha>" or "".
+constexpr char kFwShaSeparator = '+';
+
+/// Value of every byte of an erased memory.
+constexpr std::uint8_t kErasedByte = 0xFF;
+
+/// Digits of the serial number and of the EUI-64, upper case as the legacy.
+constexpr char kSerialHexDigits[] = "0123456789ABCDEF";
 
 }  // namespace boot

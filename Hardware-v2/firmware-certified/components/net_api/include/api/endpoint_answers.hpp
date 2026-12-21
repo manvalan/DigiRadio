@@ -1,0 +1,80 @@
+// uses-cert: stamp-file GOLD 48DD-5C55-F85A-2E74
+/// @file
+/// The HTTP answers the application endpoints share.
+#pragma once
+
+#include <optional>
+#include <string>
+#include <string_view>
+
+#include "api/api_error.hpp"
+#include "api/command_gate.hpp"
+#include "api/port_failure.hpp"
+#include "boot/http_types.hpp"
+
+namespace api {
+
+/// Family of the port that failed; a time-out has its own status in each.
+/// TunerStatus is the status query, which answers apart from the commands.
+enum class PortDomain { Tuner, Audio, Diagnostics, TunerStatus };
+
+/// How the legacy firmware names the refusal of a request body.
+enum class BodyRule {
+    /// Tune and play: every refusal is invalid_json.
+    AlwaysInvalidJson,
+    /// Seek and audio: unreadable text is invalid_json; a member that is
+    /// absent, of another type or out of range is missing_field.
+    ByMember,
+    /// Stations: every refusal is missing_field.
+    AlwaysMissingField
+};
+
+/// The one method a path serves and the command it stands for.
+// uses-cert: stamp GOLD BE96-F59C-41C5-6017
+struct Route {
+    /// Method that is served.
+    boot::HttpMethod method;
+    /// Command asked to the gate.
+    commands::CommandId command;
+};
+
+/// The answer that stops a request before its body and its port: the boot
+/// not-served answer to another method, 403 to a refused command. Nothing
+/// when the request may go on.
+[[nodiscard]] std::optional<boot::HttpResponse> refusalOf(
+    const boot::HttpRequest &request, const Route &route,
+    const ICommandGate &gate);
+
+/// The reason token of a refused body.
+[[nodiscard]] std::string_view requestErrorToken(BodyRule rule,
+                                                 ApiError error);
+
+/// 400 with the reason of a refused body.
+[[nodiscard]] boot::HttpResponse requestErrorResponse(BodyRule rule,
+                                                      ApiError error);
+
+/// Status and reason of a failed port call, from one table (Diagnostics
+/// answers as audio does):
+///
+///     failure      tuner  audio  tuner status  reason
+///     Unavailable  503    503    503           unavailable
+///     AnalogOff    503    503    503           analog_off
+///     NotBooted    409    409    500           not_booted
+///     Timeout      409    500    500           timeout
+///     Rejected     409    409    500           rejected
+///     NotFound     404    404    500           not_found
+///     StoreFailed  500    500    500           store_failed
+///
+/// The tuner status column follows the legacy GET, which answers 500 with
+/// the reason to every failure of a tuner that is there.
+/// Unlike the legacy firmware, a 503 carries an error body, not an empty one.
+[[nodiscard]] boot::HttpResponse portFailureResponse(PortDomain domain,
+                                                     PortFailure failure);
+
+/// 403: the command registry refuses the command.
+[[nodiscard]] boot::HttpResponse forbiddenResponse();
+
+/// 200 with a JSON body.
+[[nodiscard]] boot::HttpResponse okResponse(std::string body);
+
+}  // namespace api

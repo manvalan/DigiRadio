@@ -1,0 +1,53 @@
+// uses-cert: stamp-file GOLD 5543-1826-082B-7713
+/// @file
+/// Numbers of the net_shell tests.
+#pragma once
+
+#include <array>
+#include <cstddef>
+#include <cstdint>
+
+#include "api/route_paths.hpp"
+#include "boot_shell/esp_values.hpp"
+#include "net_shell/mdns_constants.hpp"
+
+namespace net_shell_test {
+
+/// Position of the play endpoint among the fakes.
+constexpr std::size_t kPlayFake = 3;
+
+/// Position of the seek endpoint among the fakes.
+constexpr std::size_t kSeekFake = 4;
+
+/// Position of the audio profile endpoint among the fakes.
+constexpr std::size_t kProfileFake = 5;
+
+/// Positions of the station endpoints among the fakes.
+constexpr std::size_t kListFake = 6;
+constexpr std::size_t kRemoveFake = 7;
+constexpr std::size_t kReorderFake = 8;
+constexpr std::size_t kResetFake = 9;
+
+/// Position of the diagnostics endpoint among the fakes.
+constexpr std::size_t kDiagFake = 10;
+
+/// Rows that share their endpoint with the row before them.
+constexpr std::size_t kSharedRows = 2;
+
+/// The fake that each row of the route table must reach; the audio profile
+/// and the station list serve two rows each.
+constexpr std::array<std::size_t, api::kApiRouteCount> kFakeOfRow{
+    0, 1, 2, 3, 4, 5, 5, 6, 6, 7, 8, 9, 10};
+
+/// Address whose suffix the app writes as "cc4db4".
+constexpr net_shell::MacAddress kBoardMac{0x00, 0x04, 0xA3,
+                                          0xCC, 0x4D, 0xB4};
+
+/// Address whose suffix bytes need a leading zero.
+constexpr net_shell::MacAddress kPaddedMac{0x00, 0x04, 0xA3,
+                                           0x0A, 0x00, 0x01};
+
+/// Failure code of a scripted responder call.
+constexpr boot_shell::EspCode kMdnsFault = 0x103;
+
+}  // namespace net_shell_test
