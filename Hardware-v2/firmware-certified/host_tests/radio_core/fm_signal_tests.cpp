@@ -1,0 +1,74 @@
+// uses-cert: stamp-file GOLD D682-4236-8300-8D4F
+/// @file
+/// Host tests of the reading of the FM signal quality.
+
+#include <cstdint>
+#include <span>
+
+#include <gtest/gtest.h>
+
+#include "fm_test_constants.hpp"
+#include "radio/fm_signal.hpp"
+
+namespace {
+
+/// FM_RSQ_STATUS reading of the raw bytes of one reply.
+// uses-cert: stamp GOLD C6A9-60C4-422E-7CE4
+radio::RadioResult<radio::FmSignal> read(std::span<const std::uint8_t> raw)
+{
+    const auto reply = radio::SiReply::parse(raw);
+    if (!reply) {
+        return std::unexpected(reply.error());
+    }
+    return radio::parseFmRsq(*reply);
+}
+
+}  // namespace
+
+/// RSSI, SNR and the frequency offset keep their sign.
+// uses-cert: stamp GOLD B19D-C344-8090-035E
+TEST(FmSignal, ReadsSignedFields)
+{
+    const auto signal = read(radio_test::kRsqReply);
+    ASSERT_TRUE(signal.has_value());
+    EXPECT_EQ(signal->rssiDbuv, radio_test::kRsqRssi);
+    EXPECT_EQ(signal->snrDb, radio_test::kRsqSnr);
+    EXPECT_EQ(signal->freqOffsetPpm, radio_test::kRsqOffsetPpm);
+    EXPECT_EQ(signal->multipath, radio_test::kRsqMultipath);
+    EXPECT_EQ(signal->frequencyKhz, radio_test::kMidKhz);
+    EXPECT_TRUE(signal->valid);
+    EXPECT_FALSE(signal->afcRail);
+}
+
+/// The AFC rail flag is separate from valid; multipath may be absent.
+// uses-cert: stamp GOLD 0349-CF0B-2E7B-26EF
+TEST(FmSignal, ReadsFlagsWithoutMultipath)
+{
+    const auto signal = read(radio_test::kRsqRailReply);
+    ASSERT_TRUE(signal.has_value());
+    EXPECT_FALSE(signal->valid);
+    EXPECT_TRUE(signal->afcRail);
+    EXPECT_FALSE(signal->multipath.has_value());
+    EXPECT_EQ(signal->rssiDbuv, radio_test::kRailRssi);
+    EXPECT_EQ(signal->snrDb, radio_test::kRailSnr);
+    EXPECT_EQ(signal->freqOffsetPpm, radio_test::kRailOffsetPpm);
+    EXPECT_EQ(signal->frequencyKhz, radio_test::kLowKhz);
+}
+
+/// A reply that ends before SNR is refused.
+// uses-cert: stamp GOLD 69A5-3517-46AB-C930
+TEST(FmSignal, ShortReplyIsBad)
+{
+    const auto signal = read(radio_test::kRsqShortReply);
+    ASSERT_FALSE(signal.has_value());
+    EXPECT_EQ(signal.error(), radio::RadioError::BadReply);
+}
+
+/// Bytes read before CTS are not a measurement.
+// uses-cert: stamp GOLD F189-1CAC-6663-7391
+TEST(FmSignal, BusyReplyIsNotReady)
+{
+    const auto signal = read(radio_test::kRsqBusyReply);
+    ASSERT_FALSE(signal.has_value());
+    EXPECT_EQ(signal.error(), radio::RadioError::NotReady);
+}

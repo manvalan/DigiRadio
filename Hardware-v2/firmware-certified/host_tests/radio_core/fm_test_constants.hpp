@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 10EC-EFA6-AFF2-1CD1
+// uses-cert: stamp-file GOLD A5FE-EE63-24C7-99CA
 /// @file
 /// Values that the FM host tests expect, worked out from the datasheet
 /// (AN649) and the legacy driver, not from the code under test.
@@ -38,5 +38,39 @@ constexpr std::array<std::uint8_t, kTuneLength> kTuneHighBytes = {
 /// FM_RSQ_STATUS with and without STCACK (ARG1 bit 0).
 constexpr std::array<std::uint8_t, 2> kRsqKeepBytes = {0x32, 0x00};
 constexpr std::array<std::uint8_t, 2> kRsqClearBytes = {0x32, 0x01};
+
+/// Lead-in, four status bytes and RESP4 to RESP11.
+constexpr std::size_t kRsqReplyLength = 13;
+
+/// Weak channel, all signed fields negative: STATUS0 = CTS | STCINT, then
+/// RESP4, RESP5 = VALID, READFREQ 10000, FREQOFF -3, RSSI -5, SNR -2,
+/// MULT 17.
+constexpr std::array<std::uint8_t, kRsqReplyLength> kRsqReply = {
+    0x00, 0x81, 0x00, 0x00, 0x00, 0x00, 0x01,
+    0x10, 0x27, 0xFD, 0xFB, 0xFE, 0x11};
+
+/// Values carried by kRsqReply.
+constexpr std::int8_t kRsqRssi = -5;
+constexpr std::int8_t kRsqSnr = -2;
+constexpr std::int16_t kRsqOffsetPpm = -6;
+constexpr std::uint8_t kRsqMultipath = 17;
+
+/// Reply that ends at SNR, so without multipath: not VALID, AFCRL set,
+/// READFREQ 8750 (87.5 MHz), FREQOFF -128, RSSI 45, SNR 30.
+constexpr std::array<std::uint8_t, kRsqReplyLength - 1> kRsqRailReply = {
+    0x00, 0x80, 0x00, 0x00, 0x00, 0x00, 0x02,
+    0x2E, 0x22, 0x80, 0x2D, 0x1E};
+
+/// Values carried by kRsqRailReply.
+constexpr std::int8_t kRailRssi = 45;
+constexpr std::int8_t kRailSnr = 30;
+constexpr std::int16_t kRailOffsetPpm = -256;
+
+/// Reply cut before SNR.
+constexpr std::array<std::uint8_t, kRsqReplyLength - 2> kRsqShortReply = {
+    0x00, 0x80, 0x00, 0x00, 0x00, 0x00, 0x01, 0x10, 0x27, 0x00, 0x20};
+
+/// Full-length reply read before CTS rose.
+constexpr std::array<std::uint8_t, kRsqReplyLength> kRsqBusyReply = {};
 
 }  // namespace radio_test

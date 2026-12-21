@@ -526,7 +526,8 @@ add_library(radio_core
   ../components/radio_core/src/si_reply.cpp
   ../components/radio_core/src/command_bytes.cpp
   ../components/radio_core/src/fm_frequency.cpp
-  ../components/radio_core/src/fm_command.cpp)
+  ../components/radio_core/src/fm_command.cpp
+  ../components/radio_core/src/fm_signal.cpp)
 target_include_directories(radio_core PUBLIC ../components/radio_core/include)
 
 add_executable(si_command_tests radio_core/si_command_tests.cpp)
@@ -553,3 +554,8 @@ add_executable(fm_command_tests radio_core/fm_command_tests.cpp)
 target_include_directories(fm_command_tests PRIVATE radio_core)
 target_link_libraries(fm_command_tests PRIVATE radio_core GTest::gtest_main)
 add_test(NAME fm_command_tests COMMAND fm_command_tests)
+
+add_executable(fm_signal_tests radio_core/fm_signal_tests.cpp)
+target_include_directories(fm_signal_tests PRIVATE radio_core)
+target_link_libraries(fm_signal_tests PRIVATE radio_core GTest::gtest_main)
+add_test(NAME fm_signal_tests COMMAND fm_signal_tests)
