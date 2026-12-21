@@ -514,12 +514,17 @@ uses_certifier_check(PROJECT_DIR "${CMAKE_CURRENT_SOURCE_DIR}/..")
 
 add_library(dsp_core
   ../components/dsp_core/src/spi_frame.cpp
-  ../components/dsp_core/src/healthy_read.cpp)
+  ../components/dsp_core/src/healthy_read.cpp
+  ../components/dsp_core/src/adau_registers.cpp
+  ../components/dsp_core/src/adau_boot.cpp
+  ../components/dsp_core/src/dsp_run_state.cpp)
 target_include_directories(dsp_core PUBLIC ../components/dsp_core/include)
 
 add_executable(dsp_core_tests
   dsp_core/spi_frame_tests.cpp
   dsp_core/dsp_constants_tests.cpp
-  dsp_core/healthy_read_tests.cpp)
+  dsp_core/healthy_read_tests.cpp
+  dsp_core/adau_boot_tests.cpp
+  dsp_core/adau_registers_tests.cpp)
 target_link_libraries(dsp_core_tests PRIVATE dsp_core GTest::gtest_main)
 add_test(NAME dsp_core_tests COMMAND dsp_core_tests)

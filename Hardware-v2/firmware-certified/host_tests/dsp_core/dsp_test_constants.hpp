@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 64B4-6CAE-96E3-3B2D
+// uses-cert: stamp-file GOLD 2271-A095-7600-6C02
 /// @file
 /// Expected values of the ADAU1452 host tests, kept here so that the test
 /// sources hold no number.
@@ -53,5 +53,23 @@ constexpr std::uint16_t kSilentLow = 0x0000;
 constexpr std::uint16_t kSilentHigh = 0xFFFF;
 constexpr std::uint16_t kNearLocked = 0x0061;
 constexpr std::uint16_t kOtherHealthy = 0x1234;
+
+/// Waits of the SPI-mode boot, in milliseconds (Table 27: lock 10.666 ms).
+constexpr std::uint32_t kResetLowWaitMs = 10;
+constexpr std::uint32_t kLockWaitMs = 11;
+constexpr std::size_t kToggleWrites = 3;
+
+/// A 16-bit value with distinct bytes, to catch a swapped byte order.
+constexpr std::uint16_t kDistinctValue = 0xA55A;
+constexpr std::uint8_t kDistinctValueHigh = 0xA5;
+constexpr std::uint8_t kDistinctValueLow = 0x5A;
+
+/// Ordinals of the bus call that a test makes fail.
+constexpr std::size_t kFirstCall = 1;
+constexpr std::size_t kSecondCall = 2;
+constexpr std::size_t kThirdCall = 3;
+
+/// A core status that is neither silent nor "running".
+constexpr std::uint16_t kStoppedCore = 0x0002;
 
 }  // namespace dsp::test

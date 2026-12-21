@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2218-634F-A995-DE00
+// uses-cert: stamp-file GOLD 8DF2-B447-CF07-63C0
 /// @file
 /// Register addresses, memory zones and limits of the ADAU1452 (data sheet
 /// Rev. D). Values only: no function lives here.
@@ -86,5 +86,19 @@ constexpr unsigned kByteBits = 8;
 
 /// Mask of the low byte of a word.
 constexpr std::uint16_t kByteMask = 0xFF;
+
+/// Bytes of a 16-bit register.
+constexpr std::size_t kRegisterBytes = 2;
+
+/// Time the reset line is held low at the start.
+constexpr std::uint32_t kResetLowMs = 10;
+
+/// Wait after the reset is released, before the port is used: the PLL lock
+/// takes at most 10.666 ms (data sheet Table 27).
+constexpr std::uint32_t kPllLockWaitMs = 11;
+
+/// Dummy writes after reset. Each pulses the slave select once; three pulses
+/// put the slave port in SPI mode (data sheet, SPI slave port section).
+constexpr std::size_t kSpiToggleWrites = 3;
 
 }  // namespace dsp
