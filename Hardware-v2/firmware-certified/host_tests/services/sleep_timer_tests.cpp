@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AA68-4F18-46FE-FFC9
+// uses-cert: stamp-file GOLD A5DF-EB32-BACA-392E
 /// @file
 /// Tests of the sleep timer.
 #include <gtest/gtest.h>
@@ -9,10 +9,15 @@
 namespace {
 
 using namespace svc_test;
+using svc::SleepAction;
 using svc::SleepError;
+using svc::SleepStep;
 using svc::SleepTimer;
 
-// uses-cert: stamp GOLD 7014-B7F9-93F7-D7B5
+/// The step of a tick with nothing to do.
+constexpr SleepStep kNothing{SleepAction::Nothing, 0};
+
+// uses-cert: stamp GOLD 3508-17F2-4B97-2D2A
 TEST(SleepTimer, StartsOnlyWithinTheLimits)
 {
     SleepTimer timer;
@@ -23,6 +28,28 @@ TEST(SleepTimer, StartsOnlyWithinTheLimits)
     EXPECT_TRUE(timer.start(1, kStartMs).has_value());
     EXPECT_TRUE(timer.start(kLongestMinutes, kStartMs).has_value());
     EXPECT_TRUE(timer.active());
+}
+
+// uses-cert: stamp GOLD 23F9-9A06-4E9D-23A2
+TEST(SleepTimer, GoesToStandbyOnceWhenTheTimeIsUp)
+{
+    SleepTimer timer;
+    ASSERT_TRUE(timer.start(2, kStartMs).has_value());
+    EXPECT_EQ(timer.tick(kStartMs), kNothing);
+    EXPECT_EQ(timer.tick(kStartMs + kTwoMinutesMs),
+              (SleepStep{SleepAction::Standby, 0}));
+    EXPECT_FALSE(timer.active());
+    EXPECT_EQ(timer.tick(kStartMs + kTwoMinutesMs + 1), kNothing);
+}
+
+// uses-cert: stamp GOLD 83C1-1D31-4A42-4990
+TEST(SleepTimer, CountsAcrossTheWrapOfTheClock)
+{
+    SleepTimer timer;
+    ASSERT_TRUE(timer.start(2, kNearWrapMs).has_value());
+    EXPECT_EQ(timer.tick(kNearWrapMs + kFadeStartsAtMs - 1), kNothing);
+    EXPECT_EQ(timer.tick(kNearWrapMs + kTwoMinutesMs).action,
+              SleepAction::Standby);
 }
 
 }  // namespace
