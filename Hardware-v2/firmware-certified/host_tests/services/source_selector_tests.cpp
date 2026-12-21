@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E2F3-1969-B643-295B
+// uses-cert: stamp-file GOLD B5A9-792E-671A-D830
 /// @file
 /// Tests of the source selection on fake ports.
 #include <gtest/gtest.h>
@@ -89,14 +89,15 @@ public:
 };
 
 /// Fixture: a selector on FM over fake ports.
-// uses-cert: stamp GOLD 57F3-9A3E-4DB4-70C5
+// uses-cert: stamp GOLD 687C-37FA-5196-1253
 class SourceSelectorFixture : public ::testing::Test {
 protected:
     CallLog log_;
     FakeRoute route_{log_};
     FakeMute mute_{log_};
     FakeAnalog analog_;
-    svc::SourceSelector selector_{route_, mute_, analog_, AudioSource::Fm};
+    svc::SourceSelector selector_{{route_, mute_, analog_},
+                                  AudioSource::Fm};
 };
 
 // uses-cert: stamp GOLD BBD2-27D7-4F79-9BDB

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 78E2-FC25-BC8E-F1BF
+// uses-cert: stamp-file GOLD 8F0F-289D-E85D-A072
 /// @file
 /// Change of the audio source.
 
@@ -6,42 +6,40 @@
 
 namespace svc {
 
-// uses-cert: stamp GOLD E654-A28D-2630-8781
-SourceSelector::SourceSelector(ISourceRoute& route, IMute& mute,
-                               const IAnalogStatus& analog,
-                               AudioSource initial)
-    : route_(route), mute_(mute), analog_(analog), current_(initial)
+// uses-cert: stamp GOLD A2B6-2393-830B-B337
+SourceSelector::SourceSelector(SourcePorts ports, AudioSource initial)
+    : ports_(ports), current_(initial)
 {
 }
 
-// uses-cert: stamp GOLD 78F6-4D16-B95B-286C
+// uses-cert: stamp GOLD 05FF-DCC8-E3DA-CD8F
 std::expected<void, SourceError> SourceSelector::select(AudioSource source)
 {
-    if (!analog_.analogOn()) {
+    if (!ports_.analog.analogOn()) {
         return std::unexpected(SourceError::AnalogOff);
     }
     if (source == current_) {
         return unmuteIfLeftMuted();
     }
     output_ = OutputSound::MaybeMuted;
-    if (!mute_.mute()) {
+    if (!ports_.mute.mute()) {
         return std::unexpected(SourceError::MuteFailed);
     }
     return switchMuted(source);
 }
 
-// uses-cert: stamp GOLD 89C1-D1A2-3F32-A5FB
+// uses-cert: stamp GOLD 32DA-38F6-A46C-2CCD
 AudioSource SourceSelector::current() const noexcept { return current_; }
 
-// uses-cert: stamp GOLD D368-F00F-9534-72A5
+// uses-cert: stamp GOLD D526-FDE0-7B7B-CECF
 std::expected<void, SourceError> SourceSelector::switchMuted(
     AudioSource source)
 {
-    const auto routed = route_.route(source);
+    const auto routed = ports_.route.route(source);
     if (routed) {
         current_ = source;
     }
-    const auto unmuted = mute_.unmute();
+    const auto unmuted = ports_.mute.unmute();
     if (unmuted) {
         output_ = OutputSound::Audible;
     }
@@ -54,13 +52,13 @@ std::expected<void, SourceError> SourceSelector::switchMuted(
     return {};
 }
 
-// uses-cert: stamp GOLD BF40-2BE7-7B39-8FD0
+// uses-cert: stamp GOLD 2ED0-8142-6803-B6AE
 std::expected<void, SourceError> SourceSelector::unmuteIfLeftMuted()
 {
     if (output_ == OutputSound::Audible) {
         return {};
     }
-    if (!mute_.unmute()) {
+    if (!ports_.mute.unmute()) {
         return std::unexpected(SourceError::UnmuteFailed);
     }
     output_ = OutputSound::Audible;

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8AD8-577B-5299-0CAC
+// uses-cert: stamp-file GOLD 5F45-053B-301E-453D
 /// @file
 /// Change of the audio source, silent and only with the analog supply on.
 #pragma once
@@ -15,12 +15,11 @@ namespace svc {
 enum class OutputSound : std::uint8_t { Audible, MaybeMuted };
 
 /// Keeps the current source and changes it through the ports.
-// uses-cert: stamp GOLD 4D08-7396-CE47-5821
+// uses-cert: stamp GOLD 0FC1-B6FA-B225-E6DE
 class SourceSelector {
 public:
     /// Starts on the source already routed. The ports must outlive this.
-    SourceSelector(ISourceRoute& route, IMute& mute,
-                   const IAnalogStatus& analog, AudioSource initial);
+    SourceSelector(SourcePorts ports, AudioSource initial);
 
     /// Changes the source; refuses while the analog supply is off.
     [[nodiscard]] std::expected<void, SourceError> select(AudioSource source);
@@ -36,9 +35,7 @@ private:
     /// Unmutes an output left muted by an earlier failure.
     [[nodiscard]] std::expected<void, SourceError> unmuteIfLeftMuted();
 
-    ISourceRoute& route_;
-    IMute& mute_;
-    const IAnalogStatus& analog_;
+    SourcePorts ports_;
     AudioSource current_;
     OutputSound output_{OutputSound::Audible};
 };

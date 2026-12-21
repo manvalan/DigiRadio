@@ -1,8 +1,9 @@
-// uses-cert: stamp-file GOLD 280C-FAB3-539E-57DF
+// uses-cert: stamp-file GOLD F8BB-CBF8-8EC8-595C
 /// @file
 /// Ports the source selection drives, and the errors of a selection.
 #pragma once
 
+#include <cstdint>
 #include <expected>
 
 #include "svc/audio_source.hpp"
@@ -10,7 +11,12 @@
 namespace svc {
 
 /// Why a source selection did not fully succeed.
-enum class SourceError { AnalogOff, MuteFailed, RouteFailed, UnmuteFailed };
+enum class SourceError : std::uint8_t {
+    AnalogOff,
+    MuteFailed,
+    RouteFailed,
+    UnmuteFailed,
+};
 
 /// Connects one source to the audio output.
 // uses-cert: stamp GOLD E02D-8A9C-59B6-FB3D
@@ -47,6 +53,17 @@ public:
 
     /// True while the analog supply is on.
     [[nodiscard]] virtual bool analogOn() const = 0;
+};
+
+/// The ports the source selection drives; all must outlive the selector.
+// uses-cert: stamp GOLD 70CE-476E-A4FE-4207
+struct SourcePorts {
+    /// Connects the chosen source.
+    ISourceRoute& route;
+    /// Silences the output during a change.
+    IMute& mute;
+    /// Says whether the analog supply is on.
+    const IAnalogStatus& analog;
 };
 
 }  // namespace svc
