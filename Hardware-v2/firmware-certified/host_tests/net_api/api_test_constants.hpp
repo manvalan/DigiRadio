@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3611-412B-CD6D-4B6D
+// uses-cert: stamp-file GOLD 4A03-A277-B753-C9F1
 /// @file
 /// Values used only by the net_api host tests.
 #pragma once
@@ -37,5 +37,20 @@ constexpr std::size_t kListSize = 3;
 
 /// Last element of that list.
 constexpr std::int64_t kLastElement = 9;
+
+/// Numbers written by the builder tests.
+constexpr double kWholeLevel = -20;
+constexpr double kQuarter = 0.25;
+constexpr double kHundred = 100;
+constexpr double kNegativeZero = -0.0;
+constexpr double kTinyNegative = -0.001;
+constexpr double kThreeDecimals = 1.239;
+constexpr double kHugeWhole = 1e21;
+
+/// Largest unsigned number of 64 bits.
+constexpr std::uint64_t kLargestUnsigned = 18446744073709551615U;
+
+/// Smallest signed number of 64 bits.
+constexpr std::int64_t kSmallestWhole = -9223372036854775807 - 1;
 
 }  // namespace api_test

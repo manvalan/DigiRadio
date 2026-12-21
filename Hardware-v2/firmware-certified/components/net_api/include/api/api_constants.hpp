@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0A47-DDDF-263F-56B9
+// uses-cert: stamp-file GOLD E9CB-5944-8B2B-1C92
 /// @file
 /// Limits and tokens of the JSON exchanged with the app.
 #pragma once
@@ -93,5 +93,17 @@ constexpr unsigned kUtf8PayloadBits = 6;
 
 /// Mask of the payload of a UTF-8 continuation byte.
 constexpr unsigned kUtf8PayloadMask = 0x3F;
+
+/// Most decimals of a number that is written.
+constexpr int kMaxDecimals = 2;
+
+/// Room for the longest double written without exponent.
+constexpr std::size_t kDecimalBufferSize = 320;
+
+/// Start of the escape of a control character below 256.
+constexpr char kControlEscape[] = "\\u00";
+
+/// Digits of a hexadecimal number.
+constexpr char kHexDigits[] = "0123456789abcdef";
 
 }  // namespace api
