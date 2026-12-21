@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 717B-E266-8AD8-1645
+// uses-cert: stamp-file GOLD BB53-28A2-B87E-A933
 /// @file
 /// Names of the members and values of the "radio" object.
 #pragma once
@@ -44,5 +44,8 @@ constexpr char kFicErrorsField[] = "fic_err";
 
 /// Member with the name of the tuned DAB channel.
 constexpr char kChannelField[] = "channel";
+
+/// Member with the name of the last failure; absent when nothing failed.
+constexpr char kErrorField[] = "error";
 
 }  // namespace radio_health

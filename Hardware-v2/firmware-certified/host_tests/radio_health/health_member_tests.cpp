@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E662-ACA6-B54B-42DB
+// uses-cert: stamp-file GOLD 51F5-88CE-E386-79F2
 /// @file
 /// Exact text of the "radio" member of the health card.
 
@@ -106,6 +106,29 @@ TEST(RadioMember, leavesOutAChannelThatIsNotInThePlan)
               R"({"analog":true,"band":"dab","booted":true,"boot_ms":260,)"
               R"("rssi":41,"snr":-5,"cnr":14,"fic_quality":98,)"
               R"("fic_err":700})");
+}
+
+// uses-cert: stamp GOLD B5AB-CC8A-2C32-F88B
+TEST(RadioMember, addsTheErrorLastWhenThereIsOne)
+{
+    radio::RadioHealth health = bootedRadio(radio::RadioBand::Fm);
+    health.fm = sampleFm();
+    health.lastError = radio::RadioError::ChipMute;
+    EXPECT_EQ(renderRadioMember(health),
+              R"({"analog":true,"band":"fm","booted":true,"boot_ms":260,)"
+              R"("rssi":-3,"snr":-12,"freq_khz":104500,)"
+              R"("error":"chip_mute"})");
+}
+
+// uses-cert: stamp GOLD 78BB-9D05-1D45-82D0
+TEST(RadioMember, addsTheErrorAlsoWithoutAMeasure)
+{
+    radio::RadioHealth health{};
+    health.analog = true;
+    health.lastError = radio::RadioError::ImageMissing;
+    EXPECT_EQ(renderRadioMember(health),
+              R"({"analog":true,"band":"none","booted":false,"boot_ms":0,)"
+              R"("error":"image_missing"})");
 }
 
 }  // namespace

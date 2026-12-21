@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3838-A337-D9B9-F367
+// uses-cert: stamp-file GOLD 71A3-BE24-65D7-474B
 /// @file
 /// Fields of the "radio" object, in the order the card shows them.
 
@@ -10,6 +10,7 @@
 #include "boot/json_constants.hpp"
 #include "boot/json_writer.hpp"
 #include "radio/dab_channel.hpp"
+#include "radio/radio_error_name.hpp"
 #include "radio_health/health_member_constants.hpp"
 
 namespace radio_health {
@@ -78,9 +79,18 @@ void addMeasure(boot::JsonObjectBuilder& json,
     }
 }
 
+/// Writes the last failure by name, when there is one.
+// uses-cert: stamp GOLD EADB-AB10-2C2C-FE05
+void addError(boot::JsonObjectBuilder& json, const radio::RadioHealth& health)
+{
+    if (health.lastError.has_value()) {
+        json.addText(kErrorField, radio::radioErrorName(*health.lastError));
+    }
+}
+
 }  // namespace
 
-// uses-cert: stamp GOLD 67B4-2FB3-6802-F539
+// uses-cert: stamp GOLD 2B7B-2CFA-E32C-E0E2
 std::string renderRadioMember(const radio::RadioHealth& health)
 {
     boot::JsonObjectBuilder json;
@@ -89,6 +99,7 @@ std::string renderRadioMember(const radio::RadioHealth& health)
     if (health.analog) {
         addBoot(json, health.chip);
         addMeasure(json, health);
+        addError(json, health);
     }
     return json.str();
 }
