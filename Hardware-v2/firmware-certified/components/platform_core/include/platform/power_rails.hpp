@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E85A-73A6-3C61-4E06
+// uses-cert: stamp-file GOLD 1B47-16D3-93F2-ECC6
 /// @file
 /// Switch of the analog power domain of the board.
 #pragma once
@@ -15,9 +15,10 @@ namespace platform {
 class AnalogGate;
 
 /// Owner of the ENABLE_ANALOG line, which powers the Si4684, the ADAU1452
-/// and the BT1058. The domain goes on only on a person's command and goes
-/// off only through AnalogGate, which floats the analog pins in order.
-// uses-cert: stamp GOLD 0386-6AD5-B63A-B179
+/// and the BT1058. The domain goes on only on a person's command and is
+/// switched only through AnalogGate, which floats the analog pins in order
+/// and refuses to power on during an OTA.
+// uses-cert: stamp GOLD 601C-61E9-1F2E-E812
 class PowerRails {
 public:
     /// Takes the enable line without touching it; the state is off. Call
@@ -27,12 +28,6 @@ public:
     {
     }
 
-    /// Powers the analog domain on a person's command and remembers when.
-    /// While it is already on, does nothing and keeps the first time. On a
-    /// pin error the domain stays off.
-    [[nodiscard]] PlatformStatus enableAnalog(
-        const ExplicitCommand& command, std::uint32_t nowMs);
-
     /// True while the analog domain is powered.
     [[nodiscard]] bool analogEnabled() const noexcept;
 
@@ -41,8 +36,14 @@ public:
     [[nodiscard]] bool settled(std::uint32_t nowMs) const noexcept;
 
 private:
-    /// The only one that may cut the power: the pins must float first.
+    /// The only one that may switch the power.
     friend class AnalogGate;
+
+    /// Powers the analog domain on a person's command and remembers when.
+    /// While it is already on, does nothing and keeps the first time. On a
+    /// pin error the domain stays off.
+    [[nodiscard]] PlatformStatus enableAnalog(
+        const ExplicitCommand& command, std::uint32_t nowMs);
 
     /// Drives the line low and marks the domain off. On a pin error the
     /// state stays as it was.

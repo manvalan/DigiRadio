@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 732E-62B4-F4D7-DBEC
+// uses-cert: stamp-file GOLD C18F-5B5B-33E4-12FF
 /// @file
 /// Syntax tokens, member names and value names of the JSON the device sends.
 #pragma once
@@ -38,8 +38,23 @@ constexpr char kJsonSlotContentField[] = "slot_content";
 /// Member with the milliseconds since boot.
 constexpr char kJsonUptimeField[] = "uptime_ms";
 
-/// Member with the Wi-Fi state.
+/// Member that tells whether the station is connected.
 constexpr char kJsonWifiField[] = "wifi";
+
+/// Member with the name of the Wi-Fi state.
+constexpr char kJsonWifiStateField[] = "wifi_state";
+
+/// Wi-Fi state value of a station that has joined.
+constexpr char kJsonWifiStateConnected[] = "connected";
+
+/// Wi-Fi state value of a station that has not joined yet.
+constexpr char kJsonWifiStateConnecting[] = "connecting";
+
+/// Wi-Fi state value when there are no credentials to join with.
+constexpr char kJsonWifiStateNoCredentials[] = "no_credentials";
+
+/// Wi-Fi state value when the network stack did not start.
+constexpr char kJsonWifiStateStackError[] = "stack_error";
 
 /// Member with the HTTP state.
 constexpr char kJsonHttpField[] = "http";
