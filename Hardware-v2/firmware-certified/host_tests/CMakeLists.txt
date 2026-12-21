@@ -573,6 +573,8 @@ add_library(radio_core
   ../components/radio_core/src/boot_parts.cpp
   ../components/radio_core/src/boot_loader.cpp
   ../components/radio_core/src/boot_sequence.cpp
+  ../components/radio_core/src/fm_tuner.cpp
+  ../components/radio_core/src/tuner_io.cpp
   ../components/radio_core/src/stc_waiter.cpp
   ../components/radio_core/src/boot_status.cpp)
 target_include_directories(radio_core PUBLIC ../components/radio_core/include)
@@ -732,3 +734,8 @@ add_executable(stc_waiter_tests radio_core/stc_waiter_tests.cpp)
 target_include_directories(stc_waiter_tests PRIVATE radio_core)
 target_link_libraries(stc_waiter_tests PRIVATE radio_core GTest::gtest_main)
 add_test(NAME stc_waiter_tests COMMAND stc_waiter_tests)
+
+add_executable(fm_tuner_tests radio_core/fm_tuner_tests.cpp)
+target_include_directories(fm_tuner_tests PRIVATE radio_core)
+target_link_libraries(fm_tuner_tests PRIVATE radio_core GTest::gtest_main)
+add_test(NAME fm_tuner_tests COMMAND fm_tuner_tests)

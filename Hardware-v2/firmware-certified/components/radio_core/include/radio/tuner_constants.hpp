@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DD60-B003-41A1-1334
+// uses-cert: stamp-file GOLD 442D-2BE3-7EF1-098B
 /// @file
 /// Times and sizes of the FM and DAB tuners. Nothing else in the tuners
 /// holds a number.
@@ -7,6 +7,7 @@
 #include <cstddef>
 #include <cstdint>
 
+#include "radio/fm_constants.hpp"
 #include "radio/radio_constants.hpp"
 
 namespace radio {
@@ -24,5 +25,9 @@ constexpr std::uint64_t kDabStcTimeoutMs = 5000;
 
 /// Bytes read to poll STATUS0.
 constexpr std::size_t kStcReplyBytes = kReplyLeadInBytes + kStatusBytes;
+
+/// Bytes of a whole FM_RSQ_STATUS reply, up to MULT.
+constexpr std::size_t kFmRsqReplyBytes =
+    kStcReplyBytes + kFmRsqMultipathAt + 1;
 
 }  // namespace radio

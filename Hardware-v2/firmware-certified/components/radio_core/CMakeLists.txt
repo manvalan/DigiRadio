@@ -11,6 +11,8 @@ idf_component_register(
          "src/boot_parts.cpp" "src/boot_loader.cpp"
          "src/boot_sequence.cpp"
          "src/radio_error_name.cpp"
+         "src/fm_tuner.cpp"
+         "src/tuner_io.cpp"
          "src/stc_waiter.cpp"
          "src/boot_status.cpp"
     INCLUDE_DIRS "include"

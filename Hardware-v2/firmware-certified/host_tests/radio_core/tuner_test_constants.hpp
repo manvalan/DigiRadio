@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 66A0-A856-1AD6-9AE5
+// uses-cert: stamp-file GOLD 44BB-85BC-242C-A454
 /// @file
 /// Values that the tuner host tests use, from AN649 and the legacy driver.
 #pragma once
@@ -33,5 +33,8 @@ constexpr std::size_t kShortStcPolls = 3;
 /// 20 ms for DAB.
 constexpr std::uint64_t kExpectedFmStcMs = 500;
 constexpr std::uint64_t kExpectedDabStcMs = 5000;
+
+/// Pending replies enough to pass any STC limit.
+constexpr std::size_t kMoreThanOneTimeout = 1000;
 
 }  // namespace radio_test
