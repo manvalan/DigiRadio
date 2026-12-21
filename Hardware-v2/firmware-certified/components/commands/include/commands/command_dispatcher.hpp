@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A497-5741-65F7-5EAA
+// uses-cert: stamp-file GOLD BC2B-40A1-92A0-16C6
 /// @file
 /// Turns a person's command or stored preference into command tokens.
 #pragma once
@@ -16,7 +16,7 @@
 namespace commands {
 
 /// Why the composition asks to apply the stored preference.
-enum class PresetReason {
+enum class PresetReason : std::uint8_t {
     /// The boot finished and the delay elapsed.
     Boot,
     /// An alarm fired.
