@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2440-9639-C548-B812
+// uses-cert: stamp-file GOLD 9B26-AA65-08CB-0E3C
 /// @file
 /// Health endpoint: renders the read-only health report on each GET.
 
@@ -11,20 +11,38 @@
 
 namespace boot {
 
-// uses-cert: stamp GOLD 7AC6-AA48-057F-3830
+// uses-cert: stamp GOLD F181-B941-1493-8C10
 HealthEndpoint::HealthEndpoint(const IHealthSource& source, BuildInfo build)
     : source_(source), build_(std::move(build))
 {
 }
 
-// uses-cert: stamp GOLD E874-4FAB-BD40-5F62
+// uses-cert: stamp GOLD 6150-D8D6-A614-C649
 HealthEndpoint::HealthEndpoint(const IHealthSource& source, BuildInfo build,
                                const IAppIdentitySource& identity)
     : source_(source), build_(std::move(build)), identity_(&identity)
 {
 }
 
-// uses-cert: stamp GOLD 1607-9A64-2FAD-A88E
+// uses-cert: stamp GOLD FF58-46FE-3DBA-07A2
+HealthEndpoint::HealthEndpoint(const IHealthSource& source, BuildInfo build,
+                               HealthSections sections)
+    : source_(source), build_(std::move(build)), sections_(sections)
+{
+}
+
+// uses-cert: stamp GOLD 34F0-B601-0E8E-5998
+HealthEndpoint::HealthEndpoint(const IHealthSource& source, BuildInfo build,
+                               const IAppIdentitySource& identity,
+                               HealthSections sections)
+    : source_(source),
+      build_(std::move(build)),
+      identity_(&identity),
+      sections_(sections)
+{
+}
+
+// uses-cert: stamp GOLD 09C5-7FE6-DF11-A58F
 HttpResponse HealthEndpoint::handle(const HttpRequest& request)
 {
     if (request.method != HttpMethod::Get) {
@@ -33,13 +51,14 @@ HttpResponse HealthEndpoint::handle(const HttpRequest& request)
     return HttpResponse{HttpStatus::Ok, card()};
 }
 
-// uses-cert: stamp GOLD BB2D-4A8C-2941-CDEC
+// uses-cert: stamp GOLD E975-A51D-3608-E7B5
 std::string HealthEndpoint::card() const
 {
     if (identity_ == nullptr) {
-        return renderHealth(source_.report(), build_);
+        return renderHealth(source_.report(), build_, sections_);
     }
-    return renderHealth(source_.report(), build_, identity_->identity());
+    return renderHealth(source_.report(), build_, identity_->identity(),
+                        sections_);
 }
 
 }  // namespace boot

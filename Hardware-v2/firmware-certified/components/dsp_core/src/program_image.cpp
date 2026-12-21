@@ -1,10 +1,14 @@
-// uses-cert: stamp-file GOLD 848D-B8F1-4E29-1D58
+// uses-cert: stamp-file GOLD A9D4-99E7-194E-629F
 /// @file
 /// Checks and decoding of the DSP program image.
 
 #include "dsp/program_image.hpp"
 
 #include <algorithm>
+
+#include "dsp/big_endian.hpp"
+#include "dsp/dsp_constants.hpp"
+#include "dsp/zone_fit.hpp"
 
 namespace dsp {
 
@@ -13,26 +17,16 @@ namespace {
 using Bytes = std::span<const std::uint8_t>;
 using Records = std::vector<ImageRecord>;
 
-/// Reads the 16-bit number at the start of the bytes, high byte first.
-// uses-cert: stamp GOLD FFFD-01F6-86ED-3CF4
-std::uint16_t bigEndian(Bytes bytes)
+/// Reads the 16-bit number at the start of the bytes.
+// uses-cert: stamp GOLD 90D3-01E6-3679-2FCD
+std::uint16_t number16(Bytes bytes)
 {
-    return static_cast<std::uint16_t>((bytes[0] << kByteBits) | bytes[1]);
-}
-
-/// True when the whole write, in whole words, stays inside one zone.
-// uses-cert: stamp GOLD B646-FAF2-DB71-0C04
-bool insideZone(const ImageRecord& record)
-{
-    const std::size_t size = record.data.size();
-    return std::ranges::any_of(kImageZones, [&](const ImageZone& zone) {
-        return size % zone.wordBytes == 0 && record.address >= zone.first
-            && record.address + size / zone.wordBytes <= zone.end;
-    });
+    return static_cast<std::uint16_t>(
+        readBigEndian(bytes.first(kRegisterBytes)));
 }
 
 /// True when the record may be given to the chip. An unknown kind may not.
-// uses-cert: stamp GOLD 449D-DE3F-2135-29B5
+// uses-cert: stamp GOLD 34DB-9F9A-BDA0-2E70
 bool isAllowed(const ImageRecord& record)
 {
     if (record.data.empty()) {
@@ -42,22 +36,23 @@ bool isAllowed(const ImageRecord& record)
         return record.address == kDelayAddress
             && record.data.size() == kDelayBytes;
     }
-    return record.kind == RecordKind::Write && insideZone(record);
+    return record.kind == RecordKind::Write
+        && insideImageZone(record.address, record.data.size());
 }
 
 /// Decodes the record at the start of the bytes, if it is complete.
-// uses-cert: stamp GOLD 3C29-03CA-C400-1459
+// uses-cert: stamp GOLD 5471-C16B-A03A-0E24
 std::expected<ImageRecord, DspError> recordAt(Bytes bytes)
 {
     if (bytes.size() < kRecordHeaderBytes) {
         return std::unexpected(DspError::BadImage);
     }
-    const std::size_t length = bigEndian(bytes.subspan(kRecordLengthOffset));
+    const std::size_t length = number16(bytes.subspan(kRecordLengthOffset));
     if (bytes.size() - kRecordHeaderBytes < length) {
         return std::unexpected(DspError::BadImage);
     }
     return ImageRecord{static_cast<RecordKind>(bytes[0]),
-        bigEndian(bytes.subspan(kRecordAddressOffset)),
+        number16(bytes.subspan(kRecordAddressOffset)),
         bytes.subspan(kRecordHeaderBytes, length)};
 }
 
@@ -91,13 +86,13 @@ bool hasKnownHeader(Bytes bytes)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 873A-4A1C-0F5C-FF01
+// uses-cert: stamp GOLD 3904-6D32-A6C6-41CD
 std::expected<ProgramImage, DspError> ProgramImage::parse(Bytes bytes)
 {
     if (!hasKnownHeader(bytes)) {
         return std::unexpected(DspError::BadImage);
     }
-    const std::size_t count = bigEndian(bytes.subspan(kImageCountOffset));
+    const std::size_t count = number16(bytes.subspan(kImageCountOffset));
     auto records = recordsIn(bytes.subspan(kImageHeaderBytes), count);
     if (!records) {
         return std::unexpected(records.error());
