@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 29A3-E79C-754A-B95E
+// uses-cert: stamp-file GOLD 7DC9-D6A0-C71A-F4F9
 /// @file
 /// Rules that decide whether a register read proves anything.
 
@@ -39,10 +39,13 @@ RegisterRead healthyRead(const RegisterRead& raw)
     return raw;
 }
 
-// uses-cert: stamp GOLD AA67-5B57-76A5-4E9B
+// uses-cert: stamp GOLD 7DA5-1712-9F5A-C9F5
 std::expected<void, DspError> verifyPllLocked(const RegisterRead& raw)
 {
-    return expectValue(raw, kPllLockedValue, DspError::PllNoLock);
+    if (raw && *raw == kSilentLowValue) {
+        return std::unexpected(DspError::PllNoLock);
+    }
+    return expectValue(raw, kPllLockedFlag, DspError::Unhealthy);
 }
 
 // uses-cert: stamp GOLD FB46-EC4F-CAD0-59A3
