@@ -1,10 +1,12 @@
-// uses-cert: stamp-file GOLD 914F-5548-130D-5E9E
+// uses-cert: stamp-file GOLD 7A55-4C27-5FD8-6F8D
 /// @file
 /// A saved station and the small values it is made of.
 #pragma once
 
 #include <cstdint>
 #include <expected>
+#include <string>
+#include <string_view>
 
 namespace svc {
 
@@ -35,6 +37,23 @@ private:
     explicit PresetSlot(int number);
 
     int number_;
+};
+
+/// Name of a station: UTF-8 text that fits the display and the flash.
+// uses-cert: stamp GOLD FE0A-15E1-3B4A-D535
+class StationName {
+public:
+    /// The name, or EmptyName or NameTooLong.
+    [[nodiscard]] static std::expected<StationName, StationError> create(
+        std::string_view text);
+
+    /// The text of the name.
+    [[nodiscard]] std::string_view text() const noexcept;
+
+private:
+    explicit StationName(std::string_view text);
+
+    std::string text_;
 };
 
 }  // namespace svc
