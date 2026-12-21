@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 48C1-F17B-6F2C-366C
+// uses-cert: stamp-file GOLD 07C0-5591-4D26-61C2
 /// @file
 /// Host tests of the password endpoint: who may set or change the
 /// maintenance password over Wi-Fi, and what the board answers.
@@ -272,4 +272,17 @@ TEST(BlePasswordEndpoint, TheWaitHoldsBeyond32BitsOfUptime)
     rig.time.clock.setMs(ble_maint_test::kBeyond32BitUptimeMs +
                     ble_maint::kBleBaseWaitMs);
     EXPECT_EQ(rig.post(bothBody(kSecond, kFirst)).status, HttpStatus::Ok);
+}
+
+/// A PUT does not even read the stored record.
+// uses-cert: stamp GOLD 3129-C39A-B7D3-1C36
+TEST(BlePasswordEndpoint, PutIsNotServed)
+{
+    PasswordRig rig;
+
+    const auto response = rig.endpoint.handle(boot::HttpRequest{
+        boot::HttpMethod::Put, ble_maint::kBlePasswordPath, {}});
+
+    EXPECT_EQ(response.status, HttpStatus::NotFound);
+    EXPECT_EQ(rig.storeLog.loads, 0U);
 }
