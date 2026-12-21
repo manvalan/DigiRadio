@@ -22,13 +22,13 @@
   "level": "gold",
   "summary": {
     "module": {
-      "gold": 589
+      "gold": 594
     },
     "class": {
-      "gold": 599
+      "gold": 600
     },
     "function": {
-      "gold": 2493
+      "gold": 2498
     }
   },
   "failures": {},
@@ -42515,6 +42515,95 @@
     },
     {
       "kind": "module",
+      "name": "components/services/include/svc/civil_calendar.hpp",
+      "path": "components/services/include/svc/civil_calendar.hpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        19
+      ],
+      "sha256": "8a4b4186fe4a7340770b254fed96ca583c70a77f457f64d1ec492f77f46752d9",
+      "metrics": {
+        "length_lines": 19,
+        "max_line_width": 64,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "BDEB-39D2-4C3D-DADC",
+      "children": [
+        {
+          "kind": "class",
+          "name": "svc::CivilDate",
+          "path": "components/services/include/svc/civil_calendar.hpp",
+          "language": "cpp",
+          "lines": [
+            10,
+            14
+          ],
+          "sha256": "29a1cf8a84a6673aba6e13254db46e4070c0bda20e58e2762d50b5ef74457ad1",
+          "metrics": {
+            "field_count": 3,
+            "method_count": 0,
+            "length_lines": 5,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 3,
+            "weighted_complexity": 0
+          },
+          "violations": [
+            {
+              "rule_id": "CC-015",
+              "severity": "info",
+              "title": "Public members of a class are documented",
+              "metric": "undocumented_public_members",
+              "value": 3,
+              "threshold": 0,
+              "operator": "==",
+              "line": 10,
+              "suppressed": false
+            }
+          ],
+          "score": 98,
+          "level": "gold",
+          "certified": true,
+          "stamp": "5BB8-31D1-C645-7488",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/services/include/svc/clock_constants.hpp",
+      "path": "components/services/include/svc/clock_constants.hpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        62
+      ],
+      "sha256": "a4f97cdc4eff95a3a7d4a8c8da805b2a68c397188f5ca1b8b1c0e36017ac9be6",
+      "metrics": {
+        "length_lines": 62,
+        "max_line_width": 74,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "0C5A-9EFE-1091-81AB",
+      "children": []
+    },
+    {
+      "kind": "module",
       "name": "components/services/include/svc/key_value_store.hpp",
       "path": "components/services/include/svc/key_value_store.hpp",
       "language": "cpp",
@@ -43492,6 +43581,172 @@
       "certified": true,
       "stamp": "F58E-8A49-9740-64B3",
       "children": []
+    },
+    {
+      "kind": "module",
+      "name": "components/services/src/civil_calendar.cpp",
+      "path": "components/services/src/civil_calendar.cpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        45
+      ],
+      "sha256": "2f373ebe519b087328fa8899bc65a651fff34454847b0a4a10e568db364d78c4",
+      "metrics": {
+        "length_lines": 45,
+        "max_line_width": 75,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "616C-7B4E-3AB9-3246",
+      "children": [
+        {
+          "kind": "function",
+          "name": "svc::eraOfYear",
+          "path": "components/services/src/civil_calendar.cpp",
+          "language": "cpp",
+          "lines": [
+            14,
+            17
+          ],
+          "sha256": "f53718ecee0cf5239c8c0755dc216d83202d0f2b3a36233a6a419e28ae9140c7",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 1,
+            "length_lines": 4,
+            "max_line_width": 73,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "2782-CD69-1277-D4E3",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "svc::dayOfYear",
+          "path": "components/services/src/civil_calendar.cpp",
+          "language": "cpp",
+          "lines": [
+            20,
+            25
+          ],
+          "sha256": "dd1d96821cfad1ebd75c9380a3299b653853fec9b0ebb919705acf93921266c1",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 2,
+            "length_lines": 6,
+            "max_line_width": 72,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "960D-37CC-359A-6A9D",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "svc::dayOfEra",
+          "path": "components/services/src/civil_calendar.cpp",
+          "language": "cpp",
+          "lines": [
+            28,
+            32
+          ],
+          "sha256": "58c3eeb6e9417430b5739c48f7d0223c2d91e9b7d20513903c50f0b5caf91306",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 5,
+            "max_line_width": 67,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "F222-0701-FC5C-0691",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "svc::daysFromCivil",
+          "path": "components/services/src/civil_calendar.cpp",
+          "language": "cpp",
+          "lines": [
+            36,
+            43
+          ],
+          "sha256": "b886ca85781f08e7cad0022b0a6fb353f2368ba9dea2ebdbcf58db345ca535a8",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 1,
+            "length_lines": 8,
+            "max_line_width": 73,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 4,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "2CC9-64D3-D3F2-34BB",
+          "children": []
+        }
+      ]
     },
     {
       "kind": "module",
@@ -46266,7 +46521,7 @@
       "language": "cpp",
       "lines": [
         2,
-        130
+        131
       ],
       "sha256": "eb8c81dfe8345cdc9b83d8e6d2f17ac2994e05d76121a71d85833db9447985e0",
       "metrics": {
@@ -46325,7 +46580,7 @@
           "language": "cpp",
           "lines": [
             28,
-            128
+            129
           ],
           "sha256": "35fa2d9b76dff10470fe03268b3db3405c56008edd88a64354a588f0bd50f7ac",
           "metrics": {
@@ -46413,8 +46668,8 @@
               "path": "components/services/src/station_store.cpp",
               "language": "cpp",
               "lines": [
-                42,
-                62
+                43,
+                63
               ],
               "sha256": "2093cc80d8b7f82e859c0a9e75cfed51ce2349fd3a0a9157e09d7c4e252c753e",
               "metrics": {
@@ -46448,8 +46703,8 @@
               "path": "components/services/src/station_store.cpp",
               "language": "cpp",
               "lines": [
-                65,
-                65
+                66,
+                66
               ],
               "sha256": "f4848b874c22e0a37e07ec0e0d38d7f050a6f8f28e76b499539a151408075fa2",
               "metrics": {
@@ -46483,8 +46738,8 @@
               "path": "components/services/src/station_store.cpp",
               "language": "cpp",
               "lines": [
-                68,
-                71
+                69,
+                72
               ],
               "sha256": "1f8d1effdd33fed34a6e3a401ba0104687bebe007efc6c0e3dc6853cce5a2a97",
               "metrics": {
@@ -46518,8 +46773,8 @@
               "path": "components/services/src/station_store.cpp",
               "language": "cpp",
               "lines": [
-                74,
-                81
+                75,
+                82
               ],
               "sha256": "e47ad63a77de48318198a6010a018e215c5b0a22d6882654cfc835041facffa0",
               "metrics": {
@@ -46553,8 +46808,8 @@
               "path": "components/services/src/station_store.cpp",
               "language": "cpp",
               "lines": [
-                84,
-                91
+                85,
+                92
               ],
               "sha256": "533793e607e00876265f32f6ed95f2c5aceafb1e62ed9da596cb2181162bc910",
               "metrics": {
@@ -46588,8 +46843,8 @@
               "path": "components/services/src/station_store.cpp",
               "language": "cpp",
               "lines": [
-                94,
-                102
+                95,
+                103
               ],
               "sha256": "6dab7d36ac5f9ebe2accebb565604769340e0fa3c70cd30bd3595a65e646c96a",
               "metrics": {
@@ -46623,8 +46878,8 @@
               "path": "components/services/src/station_store.cpp",
               "language": "cpp",
               "lines": [
-                105,
-                117
+                106,
+                118
               ],
               "sha256": "f5afceefa4e59082758daa9749be1e9e24d509bb7cf3f112889ae111e8a96c24",
               "metrics": {
@@ -46658,8 +46913,8 @@
               "path": "components/services/src/station_store.cpp",
               "language": "cpp",
               "lines": [
-                120,
-                128
+                121,
+                129
               ],
               "sha256": "bbca84d41b6c1363878fececc01f50177144897586d0d878ff07434be20d869a",
               "metrics": {
@@ -108906,6 +109161,92 @@
     },
     {
       "kind": "module",
+      "name": "host_tests/services/civil_calendar_tests.cpp",
+      "path": "host_tests/services/civil_calendar_tests.cpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        19
+      ],
+      "sha256": "fdafaa0932d289ef706059e92ffc4f6022cb1f3f6196b9a2207f848a68ca0294",
+      "metrics": {
+        "length_lines": 19,
+        "max_line_width": 68,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "7AF2-117A-EA37-09D4",
+      "children": [
+        {
+          "kind": "function",
+          "name": "TEST",
+          "path": "host_tests/services/civil_calendar_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            12,
+            17
+          ],
+          "sha256": "77406b8a062caee22d2dc7e7a5aa9e6bb953af45219407aa6182ab508d5a7ee4",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 6,
+            "max_line_width": 68,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "D042-6472-AB2D-EE22",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "host_tests/services/clock_test_constants.hpp",
+      "path": "host_tests/services/clock_test_constants.hpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        20
+      ],
+      "sha256": "21140d5e38016a426ffe5ec78db87fd535860e3e158bdd5cad7b1ce321ccd4cd",
+      "metrics": {
+        "length_lines": 20,
+        "max_line_width": 48,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "A6F2-2D61-64D3-8D34",
+      "children": []
+    },
+    {
+      "kind": "module",
       "name": "host_tests/services/fake_key_value_store.hpp",
       "path": "host_tests/services/fake_key_value_store.hpp",
       "language": "cpp",
@@ -117740,5 +118081,5 @@
       ]
     }
   ],
-  "certificate_id": "261E-0460-3B59-650B"
+  "certificate_id": "2C33-BE25-732F-237E"
 }

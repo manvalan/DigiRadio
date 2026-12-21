@@ -808,3 +808,12 @@ add_executable(bt_channel_tests bt1058/bt_channel_tests.cpp)
 target_include_directories(bt_channel_tests PRIVATE bt1058)
 target_link_libraries(bt_channel_tests PRIVATE bt1058 GTest::gtest_main)
 add_test(NAME bt_channel_tests COMMAND bt_channel_tests)
+
+# Clock and sleep timer (10.10, 10.13).
+add_library(svc_clock
+  ../components/services/src/civil_calendar.cpp)
+target_include_directories(svc_clock PUBLIC ../components/services/include)
+
+add_executable(civil_calendar_tests services/civil_calendar_tests.cpp)
+target_link_libraries(civil_calendar_tests PRIVATE svc_clock GTest::gtest_main)
+add_test(NAME civil_calendar_tests COMMAND civil_calendar_tests)
