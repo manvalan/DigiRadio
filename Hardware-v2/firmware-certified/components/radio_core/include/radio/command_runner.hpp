@@ -1,25 +1,25 @@
-// uses-cert: stamp-file GOLD 3073-94CF-5C8F-4893
+// uses-cert: stamp-file GOLD 0114-C86F-A598-1112
 /// @file
 /// Carries out the radio commands on the chip.
 #pragma once
 
 #include "radio/band_switch.hpp"
+#include "radio/health_box.hpp"
 #include "radio/radio_command.hpp"
 #include "radio/radio_error.hpp"
 #include "radio/radio_health.hpp"
 #include "radio/radio_parts.hpp"
 #include "radio/radio_tuners.hpp"
-#include "radio/store_report.hpp"
 
 namespace radio {
 
 /// Does what a command says. It does not ask about the analog side: the
 /// service calls it only when the chip may be used.
-// uses-cert: stamp GOLD C5E8-2673-B0FE-111E
+// uses-cert: stamp GOLD 10DE-CE3E-5E66-9D90
 class CommandRunner {
 public:
     /// The collaborators must outlive the runner.
-    CommandRunner(const RadioParts& parts, const StoreReport& store) noexcept;
+    CommandRunner(const RadioParts& parts, HealthBox& box) noexcept;
 
     /// Carries out the command.
     [[nodiscard]] RadioStatus run(const RadioCommand& command);

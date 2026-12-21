@@ -23,5 +23,6 @@ idf_component_register(
          "src/radio_tuners.cpp"
 
          "src/radio_error_name.cpp" "src/store_inspector.cpp"
+         "src/radio_brief.cpp"
     INCLUDE_DIRS "include"
     REQUIRES platform_core)

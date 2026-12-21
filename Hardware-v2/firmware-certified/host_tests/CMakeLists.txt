@@ -758,7 +758,8 @@ add_library(radio_core
   ../components/radio_core/src/command_runner.cpp
   ../components/radio_core/src/band_switch.cpp
   ../components/radio_core/src/radio_tuners.cpp
-  ../components/radio_core/src/store_inspector.cpp)
+  ../components/radio_core/src/store_inspector.cpp
+  ../components/radio_core/src/radio_brief.cpp)
 target_include_directories(radio_core PUBLIC ../components/radio_core/include)
 target_link_libraries(radio_core PUBLIC platform_core)
 
@@ -1170,3 +1171,9 @@ add_executable(i2s_link_io_tests audio_io/i2s_link_io_tests.cpp)
 target_include_directories(i2s_link_io_tests PRIVATE platform_core)
 target_link_libraries(i2s_link_io_tests PRIVATE aio_lib GTest::gtest_main)
 add_test(NAME i2s_link_io_tests COMMAND i2s_link_io_tests)
+
+add_executable(radio_brief_tests radio_core/radio_brief_tests.cpp)
+target_include_directories(radio_brief_tests PRIVATE radio_core)
+target_link_libraries(radio_brief_tests PRIVATE radio_core GTest::gtest_main
+  Threads::Threads)
+add_test(NAME radio_brief_tests COMMAND radio_brief_tests)

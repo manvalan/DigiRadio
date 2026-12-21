@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0AE4-ECDB-F7B8-FA9A
+// uses-cert: stamp-file GOLD 8F29-6AFA-6234-F532
 /// @file
 /// The published health.
 
@@ -6,13 +6,13 @@
 
 namespace radio {
 
-// uses-cert: stamp GOLD 0F5B-15B8-936E-D8D9
+// uses-cert: stamp GOLD 2FBA-FB7A-CDD2-9A79
 HealthBox::HealthBox(const StoreReport& store) : store_(store)
 {
     published_.store = store;
 }
 
-// uses-cert: stamp GOLD 3ED7-8E15-F2B1-9A7C
+// uses-cert: stamp GOLD 8067-C1F3-09A0-69C7
 void HealthBox::record(const RadioStatus& outcome) noexcept
 {
     lastError_.reset();
@@ -21,7 +21,7 @@ void HealthBox::record(const RadioStatus& outcome) noexcept
     }
 }
 
-// uses-cert: stamp GOLD 3D5F-F8C8-3BB8-EE1F
+// uses-cert: stamp GOLD D89D-0F74-4E94-9337
 void HealthBox::noteFailure(const RadioStatus& outcome) noexcept
 {
     if (!outcome) {
@@ -29,23 +29,38 @@ void HealthBox::noteFailure(const RadioStatus& outcome) noexcept
     }
 }
 
-// uses-cert: stamp GOLD 5851-9C92-8BFB-2AE1
+// uses-cert: stamp GOLD E46F-EB4B-A692-23A5
 void HealthBox::publish(RadioHealth readings)
 {
     readings.store = store_;
     readings.lastError = lastError_;
     const std::lock_guard lock(mutex_);
     published_ = readings;
+    booting_ = false;
 }
 
-// uses-cert: stamp GOLD FD6B-31CB-0973-DD5C
+// uses-cert: stamp GOLD B59E-622A-2092-E8CC
+void HealthBox::noteBooting()
+{
+    const std::lock_guard lock(mutex_);
+    booting_ = true;
+}
+
+// uses-cert: stamp GOLD C150-4BE2-5D2D-99C3
+RadioBrief HealthBox::brief() const
+{
+    const std::lock_guard lock(mutex_);
+    return booting_ ? RadioBrief::Booting : briefOf(published_);
+}
+
+// uses-cert: stamp GOLD B946-5A7F-D468-6678
 RadioHealth HealthBox::health() const
 {
     const std::lock_guard lock(mutex_);
     return published_;
 }
 
-// uses-cert: stamp GOLD 5FFB-9FF8-552B-5595
+// uses-cert: stamp GOLD 63C2-7053-E528-2BC1
 const StoreReport& HealthBox::storeReport() const noexcept
 {
     return store_;

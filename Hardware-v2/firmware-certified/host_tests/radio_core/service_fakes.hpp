@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6435-B5A9-7659-E40A
+// uses-cert: stamp-file GOLD 0EF2-5635-EBD7-1C3C
 /// @file
 /// Test doubles of the radio service: a chip that boots either band and
 /// answers the tuners, the analog side and the watchdog.
@@ -7,7 +7,9 @@
 #include <algorithm>
 #include <cstddef>
 #include <cstdint>
+#include <functional>
 #include <span>
+#include <utility>
 
 #include "boot_fakes.hpp"
 #include "dab_test_constants.hpp"
@@ -21,7 +23,7 @@ namespace radio_test {
 
 /// The boot chip, made to run the application that was loaded and to answer
 /// the status and list queries of the tuners.
-// uses-cert: stamp GOLD A264-1ADD-46AE-CCEB
+// uses-cert: stamp GOLD 9C58-6463-3A66-0F4E
 class ServiceChip final : public platform::ISpiDevice {
 public:
     /// The inner chip must outlive this one.
@@ -36,13 +38,23 @@ public:
     // uses-cert: stamp GOLD 92CB-02E0-7C0A-2369
     void announceHugeList() noexcept { hugeList_ = true; }
 
+    /// Runs hook at every later transfer; an empty one stops.
+    // uses-cert: stamp GOLD 1D00-93D8-C97F-3F38
+    void duringTransfer(std::function<void()> hook)
+    {
+        hook_ = std::move(hook);
+    }
+
     /// Forwards the transfer, then adds what a tuner expects.
-    // uses-cert: stamp GOLD 432C-BCDF-4026-A626
+    // uses-cert: stamp GOLD 9846-E499-A572-1BE7
     [[nodiscard]] platform::PlatformResult<std::size_t> transfer(
         std::span<const std::uint8_t> out,
         std::span<std::uint8_t> in) override
     {
         watch(out, in.size());
+        if (hook_) {
+            hook_();
+        }
         auto done = inner_.transfer(out, in);
         if (!in.empty()) {
             dress(in);
@@ -106,6 +118,7 @@ private:
     std::size_t count_ = 0;
     std::uint8_t last_ = 0;
     bool hugeList_ = false;
+    std::function<void()> hook_;
 };
 
 /// Analog side that the test switches.

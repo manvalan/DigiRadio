@@ -1,26 +1,26 @@
-// uses-cert: stamp-file GOLD 0D3A-AE09-4957-AF4F
+// uses-cert: stamp-file GOLD 6E28-8B65-7964-A46A
 /// @file
 /// Keeps the chip on the band that a command needs.
 #pragma once
 
 #include "radio/band.hpp"
 #include "radio/boot_loader.hpp"
+#include "radio/health_box.hpp"
 #include "radio/radio_error.hpp"
 #include "radio/radio_health.hpp"
 #include "radio/radio_tuners.hpp"
-#include "radio/store_report.hpp"
 
 namespace radio {
 
 /// Boots and shuts down the chip, and remembers what it was asked.
-// uses-cert: stamp GOLD F37D-A4D3-0709-D684
+// uses-cert: stamp GOLD A2FE-D517-62FA-7746
 class BandSwitch {
 public:
-    /// The loader and the tuners must outlive the switch; store is what the
-    /// image store held when it was inspected.
+    /// All must outlive the switch. The box says what the image store held
+    /// when it was inspected, and is told when a boot starts.
     BandSwitch(BootLoader& loader,
                RadioTuners& tuners,
-               const StoreReport& store) noexcept;
+               HealthBox& box) noexcept;
 
     /// Ok once the band runs, booting it when it does not. Without touching
     /// the chip: ImageMissing when there is no store, ImageCorrupt when the
@@ -46,7 +46,7 @@ private:
 
     BootLoader& loader_;
     RadioTuners& tuners_;
-    StoreReport store_;
+    HealthBox& box_;
     RadioBand asked_ = RadioBand::None;
     bool planSent_ = false;
 };

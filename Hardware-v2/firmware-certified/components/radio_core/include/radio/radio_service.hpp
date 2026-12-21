@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0094-CC7F-ED20-609C
+// uses-cert: stamp-file GOLD 1FE5-5D23-0F97-C18D
 /// @file
 /// The radio: one owner of the chip that takes commands and publishes its
 /// health.
@@ -11,6 +11,7 @@
 #include "radio/analog_state.hpp"
 #include "radio/command_runner.hpp"
 #include "radio/health_box.hpp"
+#include "radio/radio_brief.hpp"
 #include "radio/radio_command.hpp"
 #include "radio/radio_error.hpp"
 #include "radio/radio_health.hpp"
@@ -29,10 +30,12 @@ struct CommandStatus {
 };
 
 /// Single owner of the transport and the tuners: construct it and call
-/// handle() on one task only; health() may be called from any task. About
-/// 7 KB with the tuners: keep it static. It never powers the analog side.
-// uses-cert: stamp GOLD C661-27CB-70BF-1DBE
-class RadioService final : public IRadioHealthSource {
+/// handle() on one task only; health() and brief() may be called from any
+/// task. About 7 KB with the tuners: keep it static. It never powers the
+/// analog side.
+// uses-cert: stamp GOLD BAA9-3AD2-1FC8-AECE
+class RadioService final
+    : public IRadioHealthSource, public IRadioBriefState {
 public:
     /// Reads the whole image store once (kStoreScratchBytes of stack) and
     /// publishes the first health. Uses neither the bus nor the lines.
@@ -51,6 +54,9 @@ public:
 
     /// The health as last published.
     [[nodiscard]] RadioHealth health() const override;
+
+    /// The radio in one letter, Booting while handle() boots the chip.
+    [[nodiscard]] RadioBrief brief() const override;
 
 private:
     /// Runs the command, unless the analog side forbids it.
