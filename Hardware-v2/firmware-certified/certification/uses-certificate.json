@@ -22,13 +22,13 @@
   "level": "gold",
   "summary": {
     "module": {
-      "gold": 360
+      "gold": 365
     },
     "class": {
-      "gold": 380
+      "gold": 388
     },
     "function": {
-      "gold": 1425
+      "gold": 1448
     }
   },
   "failures": {},
@@ -7393,11 +7393,11 @@
       "language": "cpp",
       "lines": [
         2,
-        22
+        24
       ],
-      "sha256": "798c4ccbc36c9e703f11a6aa52a45c4e4a17abc9997b519b06ff8f469831df64",
+      "sha256": "75ac0ae98e7a765ac3cc8d430029bbb6c1f93d91b504f0811dfc149d56a27b57",
       "metrics": {
-        "length_lines": 21,
+        "length_lines": 23,
         "max_line_width": 76,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -7408,7 +7408,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "1267-CCF3-79DF-865C",
+      "stamp": "3C22-B147-F9C3-2985",
       "children": []
     },
     {
@@ -9022,8 +9022,8 @@
       "path": "components/boot_core/include/boot/roam_policy.hpp",
       "language": "cpp",
       "lines": [
-        1,
-        54
+        2,
+        57
       ],
       "sha256": "c0cbc5d8a2fc62f8ac1c6019083d75fb1dd46671f7cc8d2cc73f150b05b0c544",
       "metrics": {
@@ -9046,8 +9046,8 @@
           "path": "components/boot_core/include/boot/roam_policy.hpp",
           "language": "cpp",
           "lines": [
-            14,
-            23
+            16,
+            25
           ],
           "sha256": "5704303d542812312c19d05df65b5edcf75f934e266d2b4c1afb33308289b2d7",
           "metrics": {
@@ -9072,8 +9072,8 @@
           "path": "components/boot_core/include/boot/roam_policy.hpp",
           "language": "cpp",
           "lines": [
-            27,
-            52
+            30,
+            55
           ],
           "sha256": "53d71137b34abb1e195822c3ff2cf4df6cbc33bf2e0f5783b2ab567989562760",
           "metrics": {
@@ -9100,8 +9100,8 @@
       "path": "components/boot_core/include/boot/roam_types.hpp",
       "language": "cpp",
       "lines": [
-        1,
-        33
+        2,
+        36
       ],
       "sha256": "064ba63bb4d7256467a70aab5dd832228530f3adc93be8ad67473c4976babc64",
       "metrics": {
@@ -9124,8 +9124,8 @@
           "path": "components/boot_core/include/boot/roam_types.hpp",
           "language": "cpp",
           "lines": [
-            14,
-            21
+            16,
+            23
           ],
           "sha256": "1eb3473e661594802a7e615f935a2020bda73a73fd1e0370834644142908711e",
           "metrics": {
@@ -9150,8 +9150,8 @@
           "path": "components/boot_core/include/boot/roam_types.hpp",
           "language": "cpp",
           "lines": [
-            24,
-            31
+            27,
+            34
           ],
           "sha256": "0f4ce85e6b2a94054af12fd0dd17166b9e1c3d7b859a10c9ffc78f5b33060a24",
           "metrics": {
@@ -9168,6 +9168,84 @@
           "level": "gold",
           "certified": true,
           "stamp": "CD53-51AB-FE15-1E9F",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/boot_core/include/boot/roaming_service.hpp",
+      "path": "components/boot_core/include/boot/roaming_service.hpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        52
+      ],
+      "sha256": "f46a3379f0f1a04ba35d5f4367dd2f64647e54f9a85cad51f63a8c84f79d692b",
+      "metrics": {
+        "length_lines": 52,
+        "max_line_width": 79,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "61B7-A8CD-CE7C-6961",
+      "children": [
+        {
+          "kind": "class",
+          "name": "boot::RoamStats",
+          "path": "components/boot_core/include/boot/roaming_service.hpp",
+          "language": "cpp",
+          "lines": [
+            17,
+            22
+          ],
+          "sha256": "ece27c893dc27d52838a59dffa3ae7248edb5cf358d507466710498c696c1da1",
+          "metrics": {
+            "field_count": 2,
+            "method_count": 0,
+            "length_lines": 6,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "995E-2EFA-F48E-4CE0",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "boot::RoamingService",
+          "path": "components/boot_core/include/boot/roaming_service.hpp",
+          "language": "cpp",
+          "lines": [
+            27,
+            50
+          ],
+          "sha256": "00deae35312f054072a610e2fde0339dcaf38c26b600efba6a02b53a2ceeb4dc",
+          "metrics": {
+            "field_count": 4,
+            "method_count": 5,
+            "length_lines": 24,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 11
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "030C-23DC-50AA-5A5A",
           "children": []
         }
       ]
@@ -9875,8 +9953,8 @@
       "path": "components/boot_core/include/boot/wifi_roam_constants.hpp",
       "language": "cpp",
       "lines": [
-        1,
-        31
+        2,
+        32
       ],
       "sha256": "c2833c28daf3d9d9392848edcc8f0616a74c801b9eae5d885c1b30d7920f9f8a",
       "metrics": {
@@ -9893,6 +9971,84 @@
       "certified": true,
       "stamp": "CBE2-72F7-DAA0-55E7",
       "children": []
+    },
+    {
+      "kind": "module",
+      "name": "components/boot_core/include/boot/wifi_roaming.hpp",
+      "path": "components/boot_core/include/boot/wifi_roaming.hpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        42
+      ],
+      "sha256": "ad936cc1d05c6335d885922f2b90a2bca344691162af488f2592a4ae0a505513",
+      "metrics": {
+        "length_lines": 42,
+        "max_line_width": 76,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "8BC3-058E-953E-EE58",
+      "children": [
+        {
+          "kind": "class",
+          "name": "boot::IWifiRoaming",
+          "path": "components/boot_core/include/boot/wifi_roaming.hpp",
+          "language": "cpp",
+          "lines": [
+            15,
+            30
+          ],
+          "sha256": "164eef10f7ce39cd6db116e970e60e0594185abc9c9fc61b2460662330eced49",
+          "metrics": {
+            "field_count": 0,
+            "method_count": 4,
+            "length_lines": 16,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "E807-179F-1A9E-3E9D",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "boot::IOtaState",
+          "path": "components/boot_core/include/boot/wifi_roaming.hpp",
+          "language": "cpp",
+          "lines": [
+            33,
+            40
+          ],
+          "sha256": "2ed7f109856f4060c799a97aba053024ecb6863178b770db9fe04af322bf8b19",
+          "metrics": {
+            "field_count": 0,
+            "method_count": 2,
+            "length_lines": 8,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "E382-04B3-A792-B937",
+          "children": []
+        }
+      ]
     },
     {
       "kind": "module",
@@ -14197,8 +14353,8 @@
       "path": "components/boot_core/src/roam_policy.cpp",
       "language": "cpp",
       "lines": [
-        1,
-        59
+        2,
+        65
       ],
       "sha256": "d3a90e782e6fd9f77f79682d962a3f32651d8eed34accf27c941ef9a1ae0f47f",
       "metrics": {
@@ -14221,8 +14377,8 @@
           "path": "components/boot_core/src/roam_policy.cpp",
           "language": "cpp",
           "lines": [
-            10,
-            57
+            12,
+            63
           ],
           "sha256": "72f01ba51df7d036814ad8aefdbe961b2ddeba6e26a08d7e2726a5ff1a71e0b5",
           "metrics": {
@@ -14240,8 +14396,8 @@
               "path": "components/boot_core/src/roam_policy.cpp",
               "language": "cpp",
               "lines": [
-                10,
-                24
+                12,
+                26
               ],
               "sha256": "c86f286b27d229deacf443638abb2a023a0c727be7b644b5d1c4318f1e802714",
               "metrics": {
@@ -14275,8 +14431,8 @@
               "path": "components/boot_core/src/roam_policy.cpp",
               "language": "cpp",
               "lines": [
-                26,
-                29
+                29,
+                32
               ],
               "sha256": "5db8e8133d939d25a1bfdb147911003147988f48e0cd5e58e4ed634a01704e98",
               "metrics": {
@@ -14310,8 +14466,8 @@
               "path": "components/boot_core/src/roam_policy.cpp",
               "language": "cpp",
               "lines": [
-                31,
-                38
+                35,
+                42
               ],
               "sha256": "a037d54befe0cb1908e2d7e841f0ce2b5e8b0524e71a3e67dfaa2ce309d35066",
               "metrics": {
@@ -14345,8 +14501,8 @@
               "path": "components/boot_core/src/roam_policy.cpp",
               "language": "cpp",
               "lines": [
-                40,
-                43
+                45,
+                48
               ],
               "sha256": "339846604701bfca792c5ffd0bb54e038e587e16b42f82228390c8f2db4ee21e",
               "metrics": {
@@ -14380,8 +14536,8 @@
               "path": "components/boot_core/src/roam_policy.cpp",
               "language": "cpp",
               "lines": [
-                45,
-                57
+                51,
+                63
               ],
               "sha256": "729343f7cb2407938736f5c6a91c8fb820c5609ccd4ab5c0f3f8384c6daf27db",
               "metrics": {
@@ -14407,6 +14563,228 @@
               "level": "gold",
               "certified": true,
               "stamp": "6226-3859-0D62-182A",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/boot_core/src/roaming_service.cpp",
+      "path": "components/boot_core/src/roaming_service.cpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        57
+      ],
+      "sha256": "2e4cd1b9e5025d3e1b7dc0b8c404c931a257222c0935dff44e7bff5105f2fed4",
+      "metrics": {
+        "length_lines": 57,
+        "max_line_width": 78,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "612F-090B-0289-332A",
+      "children": [
+        {
+          "kind": "class",
+          "name": "boot::RoamingService",
+          "path": "components/boot_core/src/roaming_service.cpp",
+          "language": "cpp",
+          "lines": [
+            10,
+            55
+          ],
+          "sha256": "ccfca380c5a9209026e2297ddef8282e1b4c2fd0ecb9b582c71e78412045c562",
+          "metrics": {
+            "length_lines": 46
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "D3AE-B226-3CB5-A574",
+          "children": [
+            {
+              "kind": "function",
+              "name": "boot::RoamingService::RoamingService",
+              "path": "components/boot_core/src/roaming_service.cpp",
+              "language": "cpp",
+              "lines": [
+                10,
+                14
+              ],
+              "sha256": "9f3c9f68a74005b82719b44ba8af4b001a73949e4d110ae817a063b12bfaa0c6",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 2,
+                "length_lines": 5,
+                "max_line_width": 61,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "7F0F-A511-E4E5-78BD",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "boot::RoamingService::tick",
+              "path": "components/boot_core/src/roaming_service.cpp",
+              "language": "cpp",
+              "lines": [
+                16,
+                27
+              ],
+              "sha256": "3ac0b5b22306afe9a30ef19329a6de3470737974a0462175b7d0e7986816a4eb",
+              "metrics": {
+                "cyclomatic_complexity": 3,
+                "parameter_count": 1,
+                "length_lines": 12,
+                "max_line_width": 71,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 7,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "DC92-1355-5C63-F176",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "boot::RoamingService::stats",
+              "path": "components/boot_core/src/roaming_service.cpp",
+              "language": "cpp",
+              "lines": [
+                29,
+                32
+              ],
+              "sha256": "381ed87a4bc6019cac267b83cf33a51f7021163a39f0f5009241f8e180dc2bc2",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 4,
+                "max_line_width": 48,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "FF09-4BCE-CD0A-47A5",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "boot::RoamingService::candidatesFor",
+              "path": "components/boot_core/src/roaming_service.cpp",
+              "language": "cpp",
+              "lines": [
+                34,
+                45
+              ],
+              "sha256": "ad358d0dbae93a5650fe05768bdb7084508c7fb1d82338b206dc0536ae24e6b7",
+              "metrics": {
+                "cyclomatic_complexity": 4,
+                "parameter_count": 1,
+                "length_lines": 12,
+                "max_line_width": 76,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 3,
+                "boolean_parameters": 0,
+                "activated_objects": 5,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "4633-E2E2-EECD-7CEB",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "boot::RoamingService::moveTo",
+              "path": "components/boot_core/src/roaming_service.cpp",
+              "language": "cpp",
+              "lines": [
+                47,
+                55
+              ],
+              "sha256": "8f6cd3071e4b5d610c297582fe788f8c6c5957a1f14f0fb79c051b5532ecd4fc",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 1,
+                "length_lines": 9,
+                "max_line_width": 47,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 4,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "87DD-64A6-F83A-75ED",
               "children": []
             }
           ]
@@ -49232,8 +49610,8 @@
       "path": "host_tests/boot_core/roam_policy_tests.cpp",
       "language": "cpp",
       "lines": [
-        1,
-        186
+        2,
+        201
       ],
       "sha256": "3592b50322c63f0fdef12c949eb0b6d5a2e9679310a4e864c30aabecf88f4bac",
       "metrics": {
@@ -49256,8 +49634,8 @@
           "path": "host_tests/boot_core/roam_policy_tests.cpp",
           "language": "cpp",
           "lines": [
-            19,
-            22
+            21,
+            24
           ],
           "sha256": "ee65d7584cf0cd1925ce86bdd5e93f4acd65d7cd902f2d797b2a6bf53e6d22a3",
           "metrics": {
@@ -49291,8 +49669,8 @@
           "path": "host_tests/boot_core/roam_policy_tests.cpp",
           "language": "cpp",
           "lines": [
-            25,
-            30
+            28,
+            33
           ],
           "sha256": "92aabbbce6c12372fac25e71435cdb72bd96f222954113a82243d309156facc2",
           "metrics": {
@@ -49326,8 +49704,8 @@
           "path": "host_tests/boot_core/roam_policy_tests.cpp",
           "language": "cpp",
           "lines": [
-            33,
-            38
+            37,
+            42
           ],
           "sha256": "990bc837e6fd350c6b41214655a3f5d50bd6a2382dde5626f68b0317b508be92",
           "metrics": {
@@ -49361,8 +49739,8 @@
           "path": "host_tests/boot_core/roam_policy_tests.cpp",
           "language": "cpp",
           "lines": [
-            43,
-            54
+            48,
+            59
           ],
           "sha256": "9f18a5ccb376f24e2645715f3eafb4cddb61e13c9107a12ffe2ea1ba89e9e014",
           "metrics": {
@@ -49396,8 +49774,8 @@
           "path": "host_tests/boot_core/roam_policy_tests.cpp",
           "language": "cpp",
           "lines": [
-            57,
-            65
+            63,
+            71
           ],
           "sha256": "75a67b2a9da3885c0aa42a3121bf768f536ecd3bf74057fa341d33d4d4d443d7",
           "metrics": {
@@ -49431,8 +49809,8 @@
           "path": "host_tests/boot_core/roam_policy_tests.cpp",
           "language": "cpp",
           "lines": [
-            68,
-            76
+            75,
+            83
           ],
           "sha256": "f6d29b851bdc47e94f92ac6c3995b3f217eaa98a23aaaea091dc6eeebd664084",
           "metrics": {
@@ -49466,8 +49844,8 @@
           "path": "host_tests/boot_core/roam_policy_tests.cpp",
           "language": "cpp",
           "lines": [
-            79,
-            86
+            87,
+            94
           ],
           "sha256": "dea0fccd022cfaf293ec77663c04c988bd1e8f03e56ea29b5a1b29efab45e454",
           "metrics": {
@@ -49501,8 +49879,8 @@
           "path": "host_tests/boot_core/roam_policy_tests.cpp",
           "language": "cpp",
           "lines": [
-            89,
-            96
+            98,
+            105
           ],
           "sha256": "9c4d6066b5291afd787912597c34d83b5d4ce33eee9ae331d9d292f157e97810",
           "metrics": {
@@ -49536,8 +49914,8 @@
           "path": "host_tests/boot_core/roam_policy_tests.cpp",
           "language": "cpp",
           "lines": [
-            99,
-            108
+            109,
+            118
           ],
           "sha256": "49751534f61c19a6ad98ad9504e378a4d124e7857573c078adb9f56424363d98",
           "metrics": {
@@ -49571,8 +49949,8 @@
           "path": "host_tests/boot_core/roam_policy_tests.cpp",
           "language": "cpp",
           "lines": [
-            111,
-            118
+            122,
+            129
           ],
           "sha256": "fe61d578e2ce7196d62f8c5dd917ff6dbd480000ac84c3d2297392e36ec1d2e2",
           "metrics": {
@@ -49606,8 +49984,8 @@
           "path": "host_tests/boot_core/roam_policy_tests.cpp",
           "language": "cpp",
           "lines": [
-            121,
-            133
+            133,
+            145
           ],
           "sha256": "d643b815018f13a28c784c4512af65889edde96837b8ddb3fc57879943b7c404",
           "metrics": {
@@ -49641,8 +50019,8 @@
           "path": "host_tests/boot_core/roam_policy_tests.cpp",
           "language": "cpp",
           "lines": [
-            136,
-            149
+            149,
+            162
           ],
           "sha256": "8d7ce6c028fe187dd55abb3d72d6ba93a589519f4a5d1b0fd4a07d0549c12d32",
           "metrics": {
@@ -49676,8 +50054,8 @@
           "path": "host_tests/boot_core/roam_policy_tests.cpp",
           "language": "cpp",
           "lines": [
-            152,
-            168
+            166,
+            182
           ],
           "sha256": "83b53ceca0276f9098bb1b624493df07a8eea5e24f69bb32506cfae4ac4ea4cd",
           "metrics": {
@@ -49711,8 +50089,8 @@
           "path": "host_tests/boot_core/roam_policy_tests.cpp",
           "language": "cpp",
           "lines": [
-            171,
-            186
+            186,
+            201
           ],
           "sha256": "77043c227cb3a0ed13b7ec214d79ffe5376439f8b54e272c068e57f467420133",
           "metrics": {
@@ -49748,8 +50126,8 @@
       "path": "host_tests/boot_core/roam_test_constants.hpp",
       "language": "cpp",
       "lines": [
-        1,
-        54
+        2,
+        55
       ],
       "sha256": "4b557e8ab87dfcb3e2f431d44232002156aa40186c1aed42678a78e927c57002",
       "metrics": {
@@ -49766,6 +50144,768 @@
       "certified": true,
       "stamp": "3D4C-B096-1097-BEB9",
       "children": []
+    },
+    {
+      "kind": "module",
+      "name": "host_tests/boot_core/roaming_fakes.hpp",
+      "path": "host_tests/boot_core/roaming_fakes.hpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        93
+      ],
+      "sha256": "04dcf74a85c1f69ae673e0f15367f415442d13f8b93616abb16f5044c7b020b6",
+      "metrics": {
+        "length_lines": 93,
+        "max_line_width": 77,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "C705-0E82-571A-8983",
+      "children": [
+        {
+          "kind": "class",
+          "name": "roam_test::StationLog",
+          "path": "host_tests/boot_core/roaming_fakes.hpp",
+          "language": "cpp",
+          "lines": [
+            15,
+            20
+          ],
+          "sha256": "fddaa21c70e74b0e5d3ff0f795ce713be08e5882fb13c34bf9f9356afb166cc6",
+          "metrics": {
+            "field_count": 2,
+            "method_count": 0,
+            "length_lines": 6,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "55B2-B10C-F0FD-B555",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "roam_test::FakeStation",
+          "path": "host_tests/boot_core/roaming_fakes.hpp",
+          "language": "cpp",
+          "lines": [
+            23,
+            78
+          ],
+          "sha256": "9d65332f1616a2bf9f9157a5e47d7489dab5b69f2864b23afe349785abcdce12",
+          "metrics": {
+            "field_count": 5,
+            "method_count": 7,
+            "length_lines": 56,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 9
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "E61E-D58A-4DDE-723A",
+          "children": [
+            {
+              "kind": "function",
+              "name": "roam_test::FakeStation::FakeStation",
+              "path": "host_tests/boot_core/roaming_fakes.hpp",
+              "language": "cpp",
+              "lines": [
+                26,
+                29
+              ],
+              "sha256": "7a3f4ad2244a807fd3943af986ec88a266f4bdde6099d0601cd598afca672f27",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 2,
+                "length_lines": 4,
+                "max_line_width": 77,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "56A8-CF76-24A1-A6D5",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "roam_test::FakeStation::seeNodes",
+              "path": "host_tests/boot_core/roaming_fakes.hpp",
+              "language": "cpp",
+              "lines": [
+                32,
+                35
+              ],
+              "sha256": "4bf31fbefbdd0238a8cce9a0c8b3b3d9608e8b8704dec8e493c215bd6b559d9b",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 4,
+                "max_line_width": 55,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "96FE-909E-7D8B-AFD6",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "roam_test::FakeStation::failScans",
+              "path": "host_tests/boot_core/roaming_fakes.hpp",
+              "language": "cpp",
+              "lines": [
+                38,
+                38
+              ],
+              "sha256": "188e098ddee155243d1b184381a9317b4af43b83d899638d28d2821f954e18f4",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 1,
+                "max_line_width": 65,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "29A9-BEAD-8095-EA3F",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "roam_test::FakeStation::failMoves",
+              "path": "host_tests/boot_core/roaming_fakes.hpp",
+              "language": "cpp",
+              "lines": [
+                41,
+                41
+              ],
+              "sha256": "d423b4f24fc4f7abe8e271eef38af51f6b5d8d1b0e3979bfb59c85f9ee113ce8",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 1,
+                "max_line_width": 65,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "DA85-C442-3B7E-DA56",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "roam_test::FakeStation::linkInfo",
+              "path": "host_tests/boot_core/roaming_fakes.hpp",
+              "language": "cpp",
+              "lines": [
+                44,
+                47
+              ],
+              "sha256": "c26d67c2b637b4f829fe45c5d921b38ed98cecba78cde1abf4a4612ad9aad313",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 4,
+                "max_line_width": 73,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "44C4-1BEC-EF65-5455",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "roam_test::FakeStation::scan",
+              "path": "host_tests/boot_core/roaming_fakes.hpp",
+              "language": "cpp",
+              "lines": [
+                52,
+                59
+              ],
+              "sha256": "46ad2dc8ed9bb6dc77d405897b5fe8a05849bdd06e2258f9f7ac217fe9a8e291",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 0,
+                "length_lines": 8,
+                "max_line_width": 48,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 2,
+                "boolean_parameters": 0,
+                "activated_objects": 3,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "3710-1792-93D2-BEDB",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "roam_test::FakeStation::connectTo",
+              "path": "host_tests/boot_core/roaming_fakes.hpp",
+              "language": "cpp",
+              "lines": [
+                62,
+                70
+              ],
+              "sha256": "83a8980ffc413079d860417dd8a56e3d5f9fb1aad8e62a566707cc3712d9ab3a",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 1,
+                "length_lines": 9,
+                "max_line_width": 65,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 2,
+                "boolean_parameters": 0,
+                "activated_objects": 3,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "492E-787A-FDB3-5C55",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "roam_test::FakeOta",
+          "path": "host_tests/boot_core/roaming_fakes.hpp",
+          "language": "cpp",
+          "lines": [
+            81,
+            91
+          ],
+          "sha256": "d6d5af48cb6255249ecd7fc79603dc9a650a5036664b526bce883f204d140404",
+          "metrics": {
+            "field_count": 1,
+            "method_count": 2,
+            "length_lines": 11,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 2
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "BEC8-D0DE-2832-F29C",
+          "children": [
+            {
+              "kind": "function",
+              "name": "roam_test::FakeOta::startUpdate",
+              "path": "host_tests/boot_core/roaming_fakes.hpp",
+              "language": "cpp",
+              "lines": [
+                84,
+                84
+              ],
+              "sha256": "bac46d0ce90a774f45194059b3aafe569814e6096ca4341dfe42295e65ae6c0e",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 1,
+                "max_line_width": 52,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "BA2D-692E-77FC-5064",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "roam_test::FakeOta::inProgress",
+              "path": "host_tests/boot_core/roaming_fakes.hpp",
+              "language": "cpp",
+              "lines": [
+                87,
+                87
+              ],
+              "sha256": "a1b31d75b3b209b5fd94f157e46bb082eb75252edca5e23b7b138809286943b5",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 1,
+                "max_line_width": 71,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "F36B-24F2-08FC-B181",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "host_tests/boot_core/roaming_service_tests.cpp",
+      "path": "host_tests/boot_core/roaming_service_tests.cpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        119
+      ],
+      "sha256": "12edba5a24e337c64037471abe950264d6eadd355d6f8cfd484c71004940e052",
+      "metrics": {
+        "length_lines": 119,
+        "max_line_width": 74,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "32D0-8BDC-876F-F605",
+      "children": [
+        {
+          "kind": "function",
+          "name": "linkAt",
+          "path": "host_tests/boot_core/roaming_service_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            19,
+            22
+          ],
+          "sha256": "1e4384043cd4ac44d19d98d449f26b18d219e41a0be30d4ed9c5ee30f10f03c7",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 1,
+            "length_lines": 4,
+            "max_line_width": 74,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "F6CE-B3A6-CDCC-FDF0",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "bestNode",
+          "path": "host_tests/boot_core/roaming_service_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            25,
+            29
+          ],
+          "sha256": "8505f490269f560b46d37039bbe6048bf88eb5bba497a875198bd1839e96d55d",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 0,
+            "length_lines": 5,
+            "max_line_width": 65,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "25B3-F498-83E2-8E9E",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "tickEnough",
+          "path": "host_tests/boot_core/roaming_service_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            32,
+            37
+          ],
+          "sha256": "8d4a50a38e11c65fc1e3c2e2328be3d72b0b0a095a0379c0af3e972b16b1df5c",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 1,
+            "length_lines": 6,
+            "max_line_width": 73,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "7050-9B9D-140A-AD03",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(RoamingService,NothingHappensWhileNotConnected)",
+          "path": "host_tests/boot_core/roaming_service_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            42,
+            51
+          ],
+          "sha256": "16a4c430ef1ce4561742aaeaf01e5b92541a150e4cb12b8872004a4fc9a8d6a3",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 10,
+            "max_line_width": 54,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 4,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "C902-9C38-B91C-C84D",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(RoamingService,AStrongSignalIsNeverScanned)",
+          "path": "host_tests/boot_core/roaming_service_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            54,
+            62
+          ],
+          "sha256": "b9719c1a6711f64bb0fdbf14dc606167d75e2ec342f125aaa3a75dc81c37e208",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 9,
+            "max_line_width": 68,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 4,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "22EA-6BEA-EFB8-3FB8",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(RoamingService,AWeakSignalMovesToTheBetterNode)",
+          "path": "host_tests/boot_core/roaming_service_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            65,
+            76
+          ],
+          "sha256": "7adff8402eae91b7efdc976d0b40e705603c4d29524f60b24e238946031ff171",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 12,
+            "max_line_width": 66,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 4,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "05C9-F518-573B-FD23",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(RoamingService,NothingHappensDuringAnUpdate)",
+          "path": "host_tests/boot_core/roaming_service_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            79,
+            90
+          ],
+          "sha256": "fe91cd8f80f64fd39865ac6fbe79a2b44fc362bc6f6e186850bb1e12e2c5af09",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 12,
+            "max_line_width": 66,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 4,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "A405-04EC-1B36-30CE",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(RoamingService,AFailedScanIsReported)",
+          "path": "host_tests/boot_core/roaming_service_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            93,
+            104
+          ],
+          "sha256": "85e591e74ee08a0b85b9d343308f30dad63c0fa7fa1aeaf5a7bc4eea5edc581b",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 12,
+            "max_line_width": 71,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 4,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "E293-0862-4733-99F9",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(RoamingService,AFailedMoveIsReported)",
+          "path": "host_tests/boot_core/roaming_service_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            107,
+            119
+          ],
+          "sha256": "8b1fc25d8fae522755cd82b3477b6314182f44a95d21108664b71d24d66eaf8e",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 13,
+            "max_line_width": 71,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 4,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "DC5D-5E7E-3FE9-D7E8",
+          "children": []
+        }
+      ]
     },
     {
       "kind": "module",
@@ -68769,5 +69909,5 @@
       ]
     }
   ],
-  "certificate_id": "260C-C2C5-C2D1-D9CA"
+  "certificate_id": "3491-1039-8B64-5B2E"
 }
