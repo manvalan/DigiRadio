@@ -18,7 +18,11 @@ add_executable(core_tests core_tests.cpp)
 target_link_libraries(core_tests PRIVATE core GTest::gtest_main)
 add_test(NAME core_tests COMMAND core_tests)
 
-add_library(boot_core ../components/boot_core/src/safe_image_scanner.cpp)
+add_library(boot_core
+  ../components/boot_core/src/safe_image_scanner.cpp
+  ../components/boot_core/src/slot_info.cpp
+  ../components/boot_core/src/ota_target_selector.cpp
+  ../components/boot_core/src/ota_session.cpp)
 target_include_directories(boot_core PUBLIC ../components/boot_core/include)
 
 add_executable(safe_image_scanner_tests boot_core/safe_image_scanner_tests.cpp)
@@ -28,6 +32,18 @@ add_test(NAME safe_image_scanner_tests COMMAND safe_image_scanner_tests)
 add_executable(boot_constants_tests boot_core/boot_constants_tests.cpp)
 target_link_libraries(boot_constants_tests PRIVATE boot_core GTest::gtest_main)
 add_test(NAME boot_constants_tests COMMAND boot_constants_tests)
+
+add_executable(slot_info_tests boot_core/slot_info_tests.cpp)
+target_link_libraries(slot_info_tests PRIVATE boot_core GTest::gtest_main)
+add_test(NAME slot_info_tests COMMAND slot_info_tests)
+
+add_executable(ota_target_selector_tests boot_core/ota_target_selector_tests.cpp)
+target_link_libraries(ota_target_selector_tests PRIVATE boot_core GTest::gtest_main)
+add_test(NAME ota_target_selector_tests COMMAND ota_target_selector_tests)
+
+add_executable(ota_session_tests boot_core/ota_session_tests.cpp)
+target_link_libraries(ota_session_tests PRIVATE boot_core GTest::gtest_main)
+add_test(NAME ota_session_tests COMMAND ota_session_tests)
 
 add_test(NAME partitions_match_firmware
   COMMAND ${CMAKE_COMMAND} -E compare_files
