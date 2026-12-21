@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5E9D-62E5-CF77-6EFA
+// uses-cert: stamp-file GOLD 2595-6BFB-680C-497E
 /// @file
 /// Reset cause and persistent abnormal-reset counter read by the boot guard.
 #pragma once
@@ -9,7 +9,17 @@
 namespace boot {
 
 /// Cause of the reset that started the current boot.
-enum class ResetKind { PowerOn, Software, Panic, Watchdog, Brownout, Other };
+/// External is the RESET button; DeepSleep is a wake-up. Both are normal.
+enum class ResetKind {
+    PowerOn,
+    Software,
+    External,
+    DeepSleep,
+    Panic,
+    Watchdog,
+    Brownout,
+    Other
+};
 
 /// Reasons why the reset history refuses to store a value.
 enum class HistoryError { WriteFailed };

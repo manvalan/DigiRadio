@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6E52-3822-04ED-4FD5
+// uses-cert: stamp-file GOLD A5A2-6670-4D7E-1F4C
 /// @file
 /// Host tests of the boot loop guard that counts abnormal resets in a row.
 
@@ -11,6 +11,7 @@
 #include "boot/boot_constants.hpp"
 #include "boot/boot_loop_guard.hpp"
 #include "boot/reset_history.hpp"
+#include "boot/reset_reason.hpp"
 
 namespace {
 
@@ -212,4 +213,29 @@ TEST_F(BootLoopGuardTest, FailedClearOnStableBootIsReported)
     guard.onStable();
     ASSERT_FALSE(guard.historyError().has_value());
     EXPECT_EQ(guard.historyError().error(), boot::HistoryError::WriteFailed);
+}
+
+/// Three presses of the RESET button in a row never send the device to the
+/// safe image: an external reset is a normal reset.
+// uses-cert: stamp GOLD FB04-62AD-DEE5-E689
+TEST_F(BootLoopGuardTest, ThreeResetPressesDoNotGoToSafe)
+{
+    const boot::ResetKind press =
+        boot::mapResetReason(boot::RawResetReason::External);
+    repeatBoots(history_, press, boot::kMaxAbnormalResets);
+    EXPECT_EQ(history_.abnormalCount(), 0);
+    EXPECT_EQ(bootAfter(history_, press).action(),
+              boot::GuardAction::ContinueBoot);
+}
+
+/// Three brownouts in a row do send the device to the safe image: a brownout
+/// is a fault that can repeat on every boot.
+// uses-cert: stamp GOLD 16B1-0041-9751-BA51
+TEST_F(BootLoopGuardTest, ThreeBrownoutsGoToSafe)
+{
+    const boot::ResetKind brownout =
+        boot::mapResetReason(boot::RawResetReason::Brownout);
+    repeatBoots(history_, brownout, kBootsBelowLimit);
+    EXPECT_EQ(bootAfter(history_, brownout).action(),
+              boot::GuardAction::GoToSafe);
 }

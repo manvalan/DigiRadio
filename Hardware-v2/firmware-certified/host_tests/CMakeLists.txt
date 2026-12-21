@@ -27,7 +27,13 @@ add_library(boot_core
   ../components/boot_core/src/boot_confirm_policy.cpp
   ../components/boot_core/src/heartbeat_monitor.cpp
   ../components/boot_core/src/boot_loop_guard.cpp
-  ../components/boot_core/src/recovery_button_timeline.cpp)
+  ../components/boot_core/src/recovery_button_timeline.cpp
+  ../components/boot_core/src/reset_reason.cpp
+  ../components/boot_core/src/secret.cpp
+  ../components/boot_core/src/wifi_credentials.cpp
+  ../components/boot_core/src/reconnect_policy.cpp
+  ../components/boot_core/src/health_render.cpp
+  ../components/boot_core/src/json_writer.cpp)
 target_include_directories(boot_core PUBLIC ../components/boot_core/include)
 
 add_executable(safe_image_scanner_tests boot_core/safe_image_scanner_tests.cpp)
@@ -72,6 +78,26 @@ target_link_libraries(recovery_button_timeline_tests PRIVATE boot_core
   GTest::gtest_main)
 add_test(NAME recovery_button_timeline_tests
   COMMAND recovery_button_timeline_tests)
+
+add_executable(reset_reason_tests boot_core/reset_reason_tests.cpp)
+target_link_libraries(reset_reason_tests PRIVATE boot_core GTest::gtest_main)
+add_test(NAME reset_reason_tests COMMAND reset_reason_tests)
+
+add_executable(wifi_credentials_tests boot_core/wifi_credentials_tests.cpp)
+target_link_libraries(wifi_credentials_tests PRIVATE boot_core GTest::gtest_main)
+add_test(NAME wifi_credentials_tests COMMAND wifi_credentials_tests)
+
+add_executable(reconnect_policy_tests boot_core/reconnect_policy_tests.cpp)
+target_link_libraries(reconnect_policy_tests PRIVATE boot_core GTest::gtest_main)
+add_test(NAME reconnect_policy_tests COMMAND reconnect_policy_tests)
+
+add_executable(render_health_tests boot_core/render_health_tests.cpp)
+target_link_libraries(render_health_tests PRIVATE boot_core GTest::gtest_main)
+add_test(NAME render_health_tests COMMAND render_health_tests)
+
+add_executable(http_types_tests boot_core/http_types_tests.cpp)
+target_link_libraries(http_types_tests PRIVATE boot_core GTest::gtest_main)
+add_test(NAME http_types_tests COMMAND http_types_tests)
 
 add_test(NAME partitions_match_firmware
   COMMAND ${CMAKE_COMMAND} -E compare_files

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0FB2-974A-A846-881D
+// uses-cert: stamp-file GOLD 9E59-56AA-8924-7982
 /// @file
 /// Decision of the boot loop guard on each boot and clearing on stability.
 
@@ -8,13 +8,14 @@ namespace boot {
 
 namespace {
 
-/// Only a power-on or a software reset is normal. Any other cause, including
-/// one the history does not name, is treated as a fault, so that a boot loop
-/// caused by it still reaches the safe image.
-// uses-cert: stamp GOLD C8D2-9A86-7C1C-A0F4
+/// Power-on, software, RESET-button and deep-sleep resets are normal. Any
+/// other cause, including one the history does not name, is treated as a
+/// fault, so that a boot loop caused by it still reaches the safe image.
+// uses-cert: stamp GOLD E396-403F-5A68-5396
 bool isAbnormal(ResetKind kind) noexcept
 {
-    return kind != ResetKind::PowerOn && kind != ResetKind::Software;
+    return kind != ResetKind::PowerOn && kind != ResetKind::Software &&
+           kind != ResetKind::External && kind != ResetKind::DeepSleep;
 }
 
 }  // namespace

@@ -1,9 +1,10 @@
-// uses-cert: stamp-file GOLD 3C0D-42B8-1285-BCCF
+// uses-cert: stamp-file GOLD DEAF-0F45-2873-BEAE
 /// @file
 /// Length limits of Wi-Fi credentials, from the IEEE 802.11 and WPA2 rules.
 #pragma once
 
 #include <cstddef>
+#include <cstdint>
 
 namespace boot {
 
@@ -15,5 +16,17 @@ constexpr std::size_t kWifiPassphraseMinBytes = 8;
 
 /// Longest WPA2 passphrase in bytes.
 constexpr std::size_t kWifiPassphraseMaxBytes = 63;
+
+/// First wait before a reconnection attempt, in milliseconds.
+constexpr std::uint32_t kReconnectBaseDelayMs = 1000;
+
+/// Longest wait between two reconnection attempts, in milliseconds.
+constexpr std::uint32_t kReconnectMaxDelayMs = 60000;
+
+/// Factor by which each failed attempt lengthens the next wait.
+constexpr std::uint32_t kReconnectGrowthFactor = 2;
+
+static_assert(kReconnectBaseDelayMs <= kReconnectMaxDelayMs,
+              "the first reconnection wait must not exceed the cap");
 
 }  // namespace boot

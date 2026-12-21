@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 458F-AD18-FF35-5BE7
+// uses-cert: stamp-file GOLD EB9F-65F9-8C3B-06FB
 /// @file
 /// Port and paths of the HTTP endpoints used by the boot path.
 #pragma once
@@ -18,5 +18,23 @@ constexpr char kOtaPath[] = "/api/ota";
 
 /// Endpoint that asks the device to start the safe image.
 constexpr char kRecoveryPath[] = "/api/recovery/safe";
+
+/// HTTP status code of a successful answer.
+constexpr std::uint16_t kHttpStatusOk = 200;
+
+/// HTTP status code of a request that is malformed or misses its length.
+constexpr std::uint16_t kHttpStatusBadRequest = 400;
+
+/// HTTP status code of a path that no endpoint serves.
+constexpr std::uint16_t kHttpStatusNotFound = 404;
+
+/// HTTP status code of a request that conflicts with the device state.
+constexpr std::uint16_t kHttpStatusConflict = 409;
+
+/// HTTP status code of a body larger than the slot it must fill.
+constexpr std::uint16_t kHttpStatusPayloadTooLarge = 413;
+
+/// HTTP status code of a failure inside the device.
+constexpr std::uint16_t kHttpStatusInternalError = 500;
 
 }  // namespace boot

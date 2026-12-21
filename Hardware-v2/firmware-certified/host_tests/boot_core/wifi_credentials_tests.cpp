@@ -1,0 +1,127 @@
+// uses-cert: stamp-file GOLD BC5E-C66F-9865-B8D5
+/// @file
+/// Host tests of the validated Wi-Fi credentials and of their secret password.
+
+#include <cstddef>
+#include <concepts>
+#include <sstream>
+#include <string>
+
+#include <gtest/gtest.h>
+
+#include "boot/wifi_constants.hpp"
+#include "boot/wifi_credentials.hpp"
+
+namespace {
+
+/// Network name used by the tests that do not check its length.
+constexpr char kHomeSsid[] = "casa";
+
+/// Passphrase used by the tests that do not check its length.
+constexpr char kHomePassphrase[] = "segreta123";
+
+/// Text of the given length, made of one repeated character.
+// uses-cert: stamp GOLD 759A-D696-3C5B-DADE
+std::string textOfLength(std::size_t length)
+{
+    return std::string(length, 'x');
+}
+
+/// True when a value of type T can be written to a stream.
+template <typename T>
+// uses-cert: stamp GOLD C1D2-A82E-6CFA-C047
+concept Printable = requires(std::ostringstream& out, const T& value) {
+    out << value;
+};
+
+}  // namespace
+
+/// A network name of one byte and one of the maximum length are accepted.
+// uses-cert: stamp GOLD 0CDE-FD78-ADC2-86B1
+TEST(WifiCredentials, AcceptsSsidOfOneAndMaximumBytes)
+{
+    EXPECT_TRUE(boot::WifiCredentials::create(textOfLength(1), "").has_value());
+    EXPECT_TRUE(boot::WifiCredentials::create(
+                    textOfLength(boot::kWifiSsidMaxBytes), "")
+                    .has_value());
+}
+
+/// A network name with no bytes is refused.
+// uses-cert: stamp GOLD 2C14-0C99-A755-48ED
+TEST(WifiCredentials, RejectsEmptySsid)
+{
+    const auto made = boot::WifiCredentials::create("", kHomePassphrase);
+    ASSERT_FALSE(made.has_value());
+    EXPECT_EQ(made.error(), boot::CredError::SsidEmpty);
+}
+
+/// A network name longer than the maximum is refused.
+// uses-cert: stamp GOLD 1D7A-6C97-D087-9C47
+TEST(WifiCredentials, RejectsSsidLongerThanTheMaximum)
+{
+    const auto made = boot::WifiCredentials::create(
+        textOfLength(boot::kWifiSsidMaxBytes + 1), kHomePassphrase);
+    ASSERT_FALSE(made.has_value());
+    EXPECT_EQ(made.error(), boot::CredError::SsidTooLong);
+}
+
+/// An open network has an empty password, which is accepted.
+// uses-cert: stamp GOLD F779-7E6E-D2ED-51D7
+TEST(WifiCredentials, AcceptsEmptyPasswordForOpenNetwork)
+{
+    const auto made = boot::WifiCredentials::create(kHomeSsid, "");
+    ASSERT_TRUE(made.has_value());
+    EXPECT_TRUE(made->password().reveal().empty());
+}
+
+/// Passphrases of the minimum and of the maximum length are accepted.
+// uses-cert: stamp GOLD A605-7A6B-0C1E-1359
+TEST(WifiCredentials, AcceptsPassphraseOfMinimumAndMaximumBytes)
+{
+    EXPECT_TRUE(boot::WifiCredentials::create(
+                    kHomeSsid,
+                    textOfLength(boot::kWifiPassphraseMinBytes))
+                    .has_value());
+    EXPECT_TRUE(boot::WifiCredentials::create(
+                    kHomeSsid,
+                    textOfLength(boot::kWifiPassphraseMaxBytes))
+                    .has_value());
+}
+
+/// A passphrase one byte shorter than the minimum is refused.
+// uses-cert: stamp GOLD FF32-A9F2-F766-C722
+TEST(WifiCredentials, RejectsPassphraseShorterThanTheMinimum)
+{
+    const auto made = boot::WifiCredentials::create(
+        kHomeSsid, textOfLength(boot::kWifiPassphraseMinBytes - 1));
+    ASSERT_FALSE(made.has_value());
+    EXPECT_EQ(made.error(), boot::CredError::PassphraseTooShort);
+}
+
+/// A passphrase one byte longer than the maximum is refused.
+// uses-cert: stamp GOLD 225D-487F-76AF-A14A
+TEST(WifiCredentials, RejectsPassphraseLongerThanTheMaximum)
+{
+    const auto made = boot::WifiCredentials::create(
+        kHomeSsid, textOfLength(boot::kWifiPassphraseMaxBytes + 1));
+    ASSERT_FALSE(made.has_value());
+    EXPECT_EQ(made.error(), boot::CredError::PassphraseTooLong);
+}
+
+/// The accepted values come back unchanged.
+// uses-cert: stamp GOLD 6293-933F-B90C-418E
+TEST(WifiCredentials, KeepsNetworkNameAndPassword)
+{
+    const auto made =
+        boot::WifiCredentials::create(kHomeSsid, kHomePassphrase);
+    ASSERT_TRUE(made.has_value());
+    EXPECT_EQ(made->ssid(), kHomeSsid);
+    EXPECT_EQ(made->password().reveal(), kHomePassphrase);
+}
+
+/// The password type has no text form, so it cannot reach a log by mistake.
+// uses-cert: stamp GOLD 3F7D-E926-6BD0-0895
+TEST(WifiCredentials, SecretPasswordCannotBeWrittenToAStream)
+{
+    EXPECT_FALSE(Printable<boot::Secret>);
+}
