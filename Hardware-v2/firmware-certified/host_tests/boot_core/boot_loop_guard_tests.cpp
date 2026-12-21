@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 655A-BCAB-B5C1-0CC3
+// uses-cert: stamp-file GOLD 6E52-3822-04ED-4FD5
 /// @file
 /// Host tests of the boot loop guard that counts abnormal resets in a row.
 
@@ -114,6 +114,16 @@ TEST_F(BootLoopGuardTest, AbnormalBootAtTheLimitGoesToSafe)
 {
     repeatBoots(history_, boot::ResetKind::Panic, kBootsBelowLimit);
     EXPECT_EQ(bootAfter(history_, boot::ResetKind::Panic).action(),
+              boot::GuardAction::GoToSafe);
+}
+
+/// A reset whose cause the history does not name is still a fault: if it
+/// were ignored, a boot loop caused by it would never reach the safe image.
+// uses-cert: stamp GOLD EBDE-4443-DE63-44AB
+TEST_F(BootLoopGuardTest, UnknownResetCountsAsAbnormal)
+{
+    repeatBoots(history_, boot::ResetKind::Other, kBootsBelowLimit);
+    EXPECT_EQ(bootAfter(history_, boot::ResetKind::Other).action(),
               boot::GuardAction::GoToSafe);
 }
 

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 30CB-E946-3F8C-E272
+// uses-cert: stamp-file GOLD 5167-4E67-6DC4-E218
 /// @file
 /// Host tests of the decision to confirm, wait or reject the running image.
 
@@ -11,6 +11,7 @@
 #include "boot/health_snapshot.hpp"
 #include "boot/self_test_report.hpp"
 #include "self_test_fixtures.hpp"
+#include "test_constants.hpp"
 
 namespace {
 
@@ -166,4 +167,19 @@ TEST(BootConfirmPolicy, AFailedCheckRejectsEvenWhenAnotherIsNotRun)
     EXPECT_EQ(productPolicy().evaluate(healthyAt(boot::kStabilityWindowMs),
                                        report),
               boot::ConfirmDecision::Reject);
+}
+
+/// A two-minute window from the earlier firmware is raised to the approved
+/// minimum, so a healthy boot at two minutes still waits.
+// uses-cert: stamp GOLD C966-5380-7192-D034
+TEST(BootConfirmPolicy, LegacyTwoMinuteWindowIsRaisedToTheMinimum)
+{
+    const boot::BootConfirmPolicy policy{boot_test::kLegacyStabilityWindowMs};
+    EXPECT_EQ(policy.evaluate(
+                  healthyAt(boot_test::kLegacyStabilityWindowMs),
+                  fixtures::passedReport()),
+              boot::ConfirmDecision::Wait);
+    EXPECT_EQ(policy.evaluate(healthyAt(boot::kMinimumStabilityWindowMs),
+                              fixtures::passedReport()),
+              boot::ConfirmDecision::Confirm);
 }

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D8B2-8BB8-2C28-E1CD
+// uses-cert: stamp-file GOLD 9849-B5B4-FEB8-C640
 /// @file
 /// Timing and policy values of the boot path.
 #pragma once
@@ -44,23 +44,22 @@ constexpr std::uint32_t kMinimumStabilityWindowMs = kApprovedStabilityWindowMs;
 
 static_assert(kStabilityWindowMs >= kMinimumStabilityWindowMs,
               "the stability window must not drop below the approved value");
+static_assert(kMinimumStabilityWindowMs >= 600000,
+              "the minimum stability window must be ten minutes");
 
 /// Period of the task that asks the boot policy whether to confirm the image.
 constexpr std::uint32_t kConfirmPollMs = 1000;
 
 /// Silence of a supervised task after which it counts as stuck.
-/// Proposed value, to be confirmed by the Architect.
 constexpr std::uint32_t kHeartbeatTimeoutMs = 5000;
 
 /// Number of self-test checks the boot path records, one per CheckId.
 constexpr std::size_t kCheckCount = 6;
 
 /// Number of boot tasks the heartbeat monitor can supervise at once.
-/// Proposed value, to be confirmed by the Architect.
 constexpr std::size_t kMaxSupervisedTasks = 4;
 
 /// Short pause between the reply to a restart request and the reboot.
-/// Proposed value, to be confirmed by the Architect.
 constexpr std::uint32_t kRestartDelayMs = 1000;
 
 }  // namespace boot
