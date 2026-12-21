@@ -22,13 +22,13 @@
   "level": "gold",
   "summary": {
     "module": {
-      "gold": 242
+      "gold": 245
     },
     "class": {
-      "gold": 270
+      "gold": 276
     },
     "function": {
-      "gold": 956
+      "gold": 973
     }
   },
   "failures": {},
@@ -1643,8 +1643,8 @@
       "path": "components/boot_core/include/boot/periodic.hpp",
       "language": "cpp",
       "lines": [
-        1,
-        20
+        2,
+        22
       ],
       "sha256": "cd38e316a2adab2610c9c5fd492fc46351253f7618f992f2da9a44accd76f916",
       "metrics": {
@@ -1667,8 +1667,8 @@
           "path": "components/boot_core/include/boot/periodic.hpp",
           "language": "cpp",
           "lines": [
-            11,
-            18
+            13,
+            20
           ],
           "sha256": "99d3eb696f9c8169d2276bb7406bca136730b742d2146173156a54bb5ca219c8",
           "metrics": {
@@ -10640,6 +10640,110 @@
     },
     {
       "kind": "module",
+      "name": "components/boot_shell/include/boot_shell/periodic_task.hpp",
+      "path": "components/boot_shell/include/boot_shell/periodic_task.hpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        77
+      ],
+      "sha256": "462f07da79e5eb4986b277763624f10f73c5a70c22c4da0fc2f1da802485dc72",
+      "metrics": {
+        "length_lines": 77,
+        "max_line_width": 77,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "CBE1-886A-01D4-3928",
+      "children": [
+        {
+          "kind": "class",
+          "name": "boot_shell::PeriodicParts",
+          "path": "components/boot_shell/include/boot_shell/periodic_task.hpp",
+          "language": "cpp",
+          "lines": [
+            21,
+            32
+          ],
+          "sha256": "dbed928d078e5a10b34380954983aace021363d6bf818a433eff476c3b51c8c8",
+          "metrics": {
+            "field_count": 5,
+            "method_count": 0,
+            "length_lines": 12,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "8969-F92A-B05F-5D74",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "boot_shell::PeriodicPlan",
+          "path": "components/boot_shell/include/boot_shell/periodic_task.hpp",
+          "language": "cpp",
+          "lines": [
+            35,
+            46
+          ],
+          "sha256": "cb42fcf746774cb528dd4c7afdc285b2f36bb58de7ad544d845d7968fefe1a51",
+          "metrics": {
+            "field_count": 5,
+            "method_count": 0,
+            "length_lines": 12,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "9611-845C-119D-4964",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "boot_shell::PeriodicTask",
+          "path": "components/boot_shell/include/boot_shell/periodic_task.hpp",
+          "language": "cpp",
+          "lines": [
+            50,
+            75
+          ],
+          "sha256": "ba3860b7aade6ae381d503b41feb320f355d3f9b7c467c446dd499ea06b62854",
+          "metrics": {
+            "field_count": 3,
+            "method_count": 6,
+            "length_lines": 26,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 9
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "3550-EB26-27A0-A9DA",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "components/boot_shell/include/boot_shell/permanent_run.hpp",
       "path": "components/boot_shell/include/boot_shell/permanent_run.hpp",
       "language": "cpp",
@@ -16758,6 +16862,263 @@
     },
     {
       "kind": "module",
+      "name": "components/boot_shell/src/periodic_task.cpp",
+      "path": "components/boot_shell/src/periodic_task.cpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        67
+      ],
+      "sha256": "93625a49acb025c428526c83bbdd58c2100a76e557c647c0d1f02c8cbf44b612",
+      "metrics": {
+        "length_lines": 67,
+        "max_line_width": 78,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "A838-6002-9E6E-1E39",
+      "children": [
+        {
+          "kind": "class",
+          "name": "boot_shell::PeriodicTask",
+          "path": "components/boot_shell/src/periodic_task.cpp",
+          "language": "cpp",
+          "lines": [
+            11,
+            65
+          ],
+          "sha256": "15b1406dd8f95b64e10a0d0057ea1a5e25b560777990329260d203361cc34ab7",
+          "metrics": {
+            "length_lines": 55
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "422D-9595-2279-3BDE",
+          "children": [
+            {
+              "kind": "function",
+              "name": "boot_shell::PeriodicTask::PeriodicTask",
+              "path": "components/boot_shell/src/periodic_task.cpp",
+              "language": "cpp",
+              "lines": [
+                11,
+                15
+              ],
+              "sha256": "4ef14c8fdfd7f49d8e971931262dcb39c3573dfd028e02bc059ea5e666a9403a",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 3,
+                "length_lines": 5,
+                "max_line_width": 67,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 3,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "BF51-D863-C332-088B",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "boot_shell::PeriodicTask::start",
+              "path": "components/boot_shell/src/periodic_task.cpp",
+              "language": "cpp",
+              "lines": [
+                19,
+                31
+              ],
+              "sha256": "a45fbbd54431c8b900845de99920e3813741bab1cb36adfdc8601beabbbf11bd",
+              "metrics": {
+                "cyclomatic_complexity": 3,
+                "parameter_count": 0,
+                "length_lines": 13,
+                "max_line_width": 68,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 3,
+                "boolean_parameters": 0,
+                "activated_objects": 5,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "7489-B2BF-F20D-558A",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "boot_shell::PeriodicTask::runPeriods",
+              "path": "components/boot_shell/src/periodic_task.cpp",
+              "language": "cpp",
+              "lines": [
+                34,
+                40
+              ],
+              "sha256": "9e9f908500eb172398c5212ce127e4265ffffe15a71350d4561bdb35d575f022",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 0,
+                "length_lines": 7,
+                "max_line_width": 44,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "DC6C-7875-94EA-C032",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "boot_shell::PeriodicTask::entry",
+              "path": "components/boot_shell/src/periodic_task.cpp",
+              "language": "cpp",
+              "lines": [
+                44,
+                49
+              ],
+              "sha256": "4a1ac2aab08b7ae7eb7ee91410a99667d203de6053ea8bf45e0269d3adf41992",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 6,
+                "max_line_width": 53,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "A67D-D267-C8AF-014C",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "boot_shell::PeriodicTask::tick",
+              "path": "components/boot_shell/src/periodic_task.cpp",
+              "language": "cpp",
+              "lines": [
+                53,
+                58
+              ],
+              "sha256": "14ea72651b3ef633e801f9b825afda33c21a25be68d74907c10b6fc49ffc237f",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 6,
+                "max_line_width": 60,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 3,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "585B-247C-395F-E056",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "boot_shell::PeriodicTask::spec",
+              "path": "components/boot_shell/src/periodic_task.cpp",
+              "language": "cpp",
+              "lines": [
+                61,
+                65
+              ],
+              "sha256": "1cc2e92657b1fd8f61735efb357068aa0d695cd4b1ff775c348a422966b997f0",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 5,
+                "max_line_width": 77,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "7B8B-50DA-743B-BA19",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "components/boot_shell/src/permanent_run.cpp",
       "path": "components/boot_shell/src/permanent_run.cpp",
       "language": "cpp",
@@ -17809,7 +18170,7 @@
       "language": "cpp",
       "lines": [
         2,
-        126
+        129
       ],
       "sha256": "c54c0d26570e0718e3530fac0ad6da5ef6c56615cb0975715aa7a6c4ff233ad0",
       "metrics": {
@@ -17868,7 +18229,7 @@
           "language": "cpp",
           "lines": [
             32,
-            124
+            127
           ],
           "sha256": "5c7279c14c14c34af38e12cf942fe5326b99eecef48b403a6faba3d78ecc9ad7",
           "metrics": {
@@ -18026,8 +18387,8 @@
               "path": "components/boot_shell/src/wifi_station.cpp",
               "language": "cpp",
               "lines": [
-                55,
-                70
+                56,
+                71
               ],
               "sha256": "c1f47129a0d5cbc0d40387e347dabc34b7d3ae305ff1c8296489ab0584665cff",
               "metrics": {
@@ -18061,8 +18422,8 @@
               "path": "components/boot_shell/src/wifi_station.cpp",
               "language": "cpp",
               "lines": [
-                73,
-                85
+                74,
+                86
               ],
               "sha256": "baf457d7f188bff2614adc66c529391f69a78780bdcaab1240f8b1455ff560c8",
               "metrics": {
@@ -18096,8 +18457,8 @@
               "path": "components/boot_shell/src/wifi_station.cpp",
               "language": "cpp",
               "lines": [
-                88,
-                94
+                89,
+                95
               ],
               "sha256": "c36442b2df6004ce8ad8af6512e429dd87c9b00d29608a9a52958e7d7f09ae9e",
               "metrics": {
@@ -18131,8 +18492,8 @@
               "path": "components/boot_shell/src/wifi_station.cpp",
               "language": "cpp",
               "lines": [
-                97,
-                103
+                98,
+                104
               ],
               "sha256": "72c9a355a081ae23f29a31d1b579abb6f3a7f38601272f2f5f22ae5e2f1a4fb3",
               "metrics": {
@@ -18166,8 +18527,8 @@
               "path": "components/boot_shell/src/wifi_station.cpp",
               "language": "cpp",
               "lines": [
-                106,
-                111
+                108,
+                113
               ],
               "sha256": "86dfb7bede3447361465d8bb882bb8de2853453ab5ddbf8d34b4e47698729e59",
               "metrics": {
@@ -18201,8 +18562,8 @@
               "path": "components/boot_shell/src/wifi_station.cpp",
               "language": "cpp",
               "lines": [
-                116,
-                124
+                119,
+                127
               ],
               "sha256": "08d2288e553dbd2258c4f279041d1ccf2a063ce4d417dc63f953894679ce2a3a",
               "metrics": {
@@ -36756,7 +37117,7 @@
       "language": "cpp",
       "lines": [
         2,
-        65
+        67
       ],
       "sha256": "cc46d8078f2927a72702b243496cface7745c491f7f859763676f109196bdc65",
       "metrics": {
@@ -36780,7 +37141,7 @@
           "language": "cpp",
           "lines": [
             17,
-            63
+            65
           ],
           "sha256": "705ad522a20121e6966bbaf6fe8f34208af7c4499cd5123179bc9330b30d04e9",
           "metrics": {
@@ -36973,8 +37334,8 @@
               "path": "host_tests/boot_shell/fake_esp_wifi_api.cpp",
               "language": "cpp",
               "lines": [
-                55,
-                58
+                56,
+                59
               ],
               "sha256": "15b436e60c14a8bcd87eae0068a69ee0efd7d2849245ba2a06d0c809f597eb94",
               "metrics": {
@@ -37008,8 +37369,8 @@
               "path": "host_tests/boot_shell/fake_esp_wifi_api.cpp",
               "language": "cpp",
               "lines": [
-                60,
-                63
+                62,
+                65
               ],
               "sha256": "11a9c705ea9f2e8bc2657703f4a319ce529a681945f6ba954da2b0acfb44881a",
               "metrics": {
@@ -42505,6 +42866,471 @@
     },
     {
       "kind": "module",
+      "name": "host_tests/boot_shell/periodic_task_tests.cpp",
+      "path": "host_tests/boot_shell/periodic_task_tests.cpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        151
+      ],
+      "sha256": "fdd2ad564cc9688d56127d8413a838f8bf723eb86ea3c13af087c8815992186c",
+      "metrics": {
+        "length_lines": 151,
+        "max_line_width": 79,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "6DFF-FCFA-37FC-6A37",
+      "children": [
+        {
+          "kind": "class",
+          "name": "RecordingWork",
+          "path": "host_tests/boot_shell/periodic_task_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            22,
+            35
+          ],
+          "sha256": "ed802a85906d4ece79b46bfc6ce71e2dd694b4c72a37ba3dc0d1f7c3d47eab0e",
+          "metrics": {
+            "field_count": 1,
+            "method_count": 2,
+            "length_lines": 14,
+            "has_docstring": true,
+            "is_public": false,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 2
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "019A-DFEF-C238-21A0",
+          "children": [
+            {
+              "kind": "function",
+              "name": "RecordingWork::tick",
+              "path": "host_tests/boot_shell/periodic_task_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                25,
+                25
+              ],
+              "sha256": "c59e8be5825386fe0bedd21a0252d10b03a27c0c3610af43712516b91d7111ef",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 1,
+                "max_line_width": 72,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "7A06-524E-8ED6-06C1",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "RecordingWork::ticks",
+              "path": "host_tests/boot_shell/periodic_task_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                28,
+                31
+              ],
+              "sha256": "0a20be97c77810b8d12e846588b1afc82a44405412453a4808837ffd8b7e36b7",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 4,
+                "max_line_width": 74,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "AE7A-F8C3-639A-9C83",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "function",
+          "name": "testPlan",
+          "path": "host_tests/boot_shell/periodic_task_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            38,
+            44
+          ],
+          "sha256": "a665b2c31d2cd6708c39cf8fe3796a7703daef5471c0d4d3a6f0c40c3b16fc20",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 0,
+            "length_lines": 7,
+            "max_line_width": 73,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "65CD-C37B-E3DF-6C55",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "PeriodicTaskFixture",
+          "path": "host_tests/boot_shell/periodic_task_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            49,
+            71
+          ],
+          "sha256": "81f156aa23aeed664189289466cac090a15967b70a7d9e7a92cb869e8dc361f7",
+          "metrics": {
+            "field_count": 4,
+            "method_count": 2,
+            "length_lines": 23,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 2
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "50FA-A09D-FBBC-9CA4",
+          "children": [
+            {
+              "kind": "function",
+              "name": "PeriodicTaskFixture::partsWith",
+              "path": "host_tests/boot_shell/periodic_task_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                52,
+                56
+              ],
+              "sha256": "7344db1a473ff8edd6eff546af66966b4cbf69d0e986f5236c3d75af927f469c",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 5,
+                "max_line_width": 71,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 4,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "BB62-1DF1-3D62-CAB9",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "PeriodicTaskFixture::afterTestPeriods",
+              "path": "host_tests/boot_shell/periodic_task_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                59,
+                65
+              ],
+              "sha256": "63d02cab7c0fca2010c3966480312b5b19eac833037b9e1428698e5dd920d61e",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 7,
+                "max_line_width": 60,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "DE4F-9644-D3F8-B771",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "function",
+          "name": "TEST_F(PeriodicTaskFixture,StartCreatesTheTaskOfThePlan)",
+          "path": "host_tests/boot_shell/periodic_task_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            75,
+            86
+          ],
+          "sha256": "6bb4463591de8b3e9daf1d2f7ad3b09a6d4948afe14aec8095c36f88a5ebe18a",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 12,
+            "max_line_width": 78,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "C096-C616-3C13-F43D",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST_F(PeriodicTaskFixture,RefusedTaskCreationIsReported)",
+          "path": "host_tests/boot_shell/periodic_task_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            89,
+            99
+          ],
+          "sha256": "08c7e3ecca35c3540567bdb2b9df5b465ac8b4bf19ae8aeda17af02c4a5b2886",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 11,
+            "max_line_width": 70,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "D704-B27A-5A77-32BC",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST_F(PeriodicTaskFixture,ATaskThatNeverRunsIsSeenAsStuck)",
+          "path": "host_tests/boot_shell/periodic_task_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            103,
+            110
+          ],
+          "sha256": "bc06994c2ed8e099b3df0a1563eaf4d7437ffbf716f8b48eef859aa98356dc46",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 8,
+            "max_line_width": 70,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "5A17-A3F3-C0EB-E6B1",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST_F(PeriodicTaskFixture,EachPeriodTicksTheWorkWithTheUptime)",
+          "path": "host_tests/boot_shell/periodic_task_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            113,
+            124
+          ],
+          "sha256": "96520f8de806ef9b83638fe630f923804b057820500c246d275add30d6672ac4",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 12,
+            "max_line_width": 70,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "F30A-850F-6296-0FE0",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST_F(PeriodicTaskFixture,EachPeriodBeatsTheHeartbeat)",
+          "path": "host_tests/boot_shell/periodic_task_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            128,
+            138
+          ],
+          "sha256": "7e1a7e96285cb722a5e54ebc3cf5b4234218ac01bfdaf114df5507b7f75f50cc",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 11,
+            "max_line_width": 79,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "A108-E139-9237-7715",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST_F(PeriodicTaskFixture,WhenTheLoopEndsTheTaskParksItself)",
+          "path": "host_tests/boot_shell/periodic_task_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            141,
+            151
+          ],
+          "sha256": "22fc9b8c776883535854a15d4ef8c13f143a5893f19ce79ae04082327509fbb9",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 11,
+            "max_line_width": 70,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "3D1F-EDE1-5976-0199",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "host_tests/boot_shell/permanent_run_tests.cpp",
       "path": "host_tests/boot_shell/permanent_run_tests.cpp",
       "language": "cpp",
@@ -44850,11 +45676,11 @@
       "language": "cpp",
       "lines": [
         2,
-        144
+        159
       ],
-      "sha256": "bd5c40712f4b53aac208948c7dc83d0d5281d4bd40162b322aecf55c61f72f1a",
+      "sha256": "6531dddb4fa07bf52b2b1fa657af141e212ea7c4ac38c9ca1cb22860d9d9659c",
       "metrics": {
-        "length_lines": 143,
+        "length_lines": 158,
         "max_line_width": 77,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -44865,7 +45691,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "4E89-FBBC-4892-38D6",
+      "stamp": "B6EA-7999-E154-AA79",
       "children": []
     },
     {
@@ -44875,7 +45701,7 @@
       "language": "cpp",
       "lines": [
         2,
-        255
+        262
       ],
       "sha256": "261082693face707c08e8ae74c71b2989cce1115324748b418714e2353ac2553",
       "metrics": {
@@ -45345,8 +46171,8 @@
           "path": "host_tests/boot_shell/wifi_station_tests.cpp",
           "language": "cpp",
           "lines": [
-            159,
-            165
+            160,
+            166
           ],
           "sha256": "0ff8df699628654b5414cf3ca9355d86694bc43fdbe1896359864fb93963f145",
           "metrics": {
@@ -45380,8 +46206,8 @@
           "path": "host_tests/boot_shell/wifi_station_tests.cpp",
           "language": "cpp",
           "lines": [
-            167,
-            176
+            169,
+            178
           ],
           "sha256": "859868b401e94c8d39ba4bed2bd46d103194f9a39f13fe66e9441ba7e272515e",
           "metrics": {
@@ -45415,8 +46241,8 @@
           "path": "host_tests/boot_shell/wifi_station_tests.cpp",
           "language": "cpp",
           "lines": [
-            178,
-            188
+            181,
+            191
           ],
           "sha256": "377e81199891cc8842de252bd0b228e2c1b053f6d3d0690d5a8607d28da9bd16",
           "metrics": {
@@ -45450,8 +46276,8 @@
           "path": "host_tests/boot_shell/wifi_station_tests.cpp",
           "language": "cpp",
           "lines": [
-            190,
-            207
+            194,
+            211
           ],
           "sha256": "16b4fd7430b83e69e2fec85c27379d2e07fc7652aad83e3a676c09106a587f67",
           "metrics": {
@@ -45485,8 +46311,8 @@
           "path": "host_tests/boot_shell/wifi_station_tests.cpp",
           "language": "cpp",
           "lines": [
-            209,
-            226
+            214,
+            231
           ],
           "sha256": "00d0683e919eec706f286f350697eb94001be3475c87eb0801c72651729129f5",
           "metrics": {
@@ -45520,8 +46346,8 @@
           "path": "host_tests/boot_shell/wifi_station_tests.cpp",
           "language": "cpp",
           "lines": [
-            228,
-            241
+            234,
+            247
           ],
           "sha256": "fb616e87076d8de6d61a27ab84d8da137fb2080d3ecc17e0e75f49ab3b9fe905",
           "metrics": {
@@ -45555,8 +46381,8 @@
           "path": "host_tests/boot_shell/wifi_station_tests.cpp",
           "language": "cpp",
           "lines": [
-            243,
-            255
+            250,
+            262
           ],
           "sha256": "a04846ae2447dfb4fb8512b8f1a2c5944e6cf3c3e498b44e81ba4385e3137a69",
           "metrics": {
@@ -46478,5 +47304,5 @@
       ]
     }
   ],
-  "certificate_id": "514B-FB37-54D6-4C48"
+  "certificate_id": "B581-B5A0-7A99-7575"
 }

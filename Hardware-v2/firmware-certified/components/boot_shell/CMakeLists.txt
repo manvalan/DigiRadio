@@ -32,6 +32,7 @@ idf_component_register(
         "src/board_health_source.cpp"
         "src/self_test_runner.cpp"
         "src/confirm_task.cpp"
+        "src/periodic_task.cpp"
         "src/health_bridge.cpp"
         "src/idf_clock_api.cpp"
         "src/idf_delay_api.cpp"

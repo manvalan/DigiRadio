@@ -159,6 +159,7 @@ add_library(boot_shell_logic
   ../components/boot_shell/src/board_health_source.cpp
   ../components/boot_shell/src/self_test_runner.cpp
   ../components/boot_shell/src/confirm_task.cpp
+  ../components/boot_shell/src/periodic_task.cpp
   ../components/boot_shell/src/health_bridge.cpp)
 target_include_directories(boot_shell_logic PUBLIC
   ../components/boot_shell/include)
@@ -270,6 +271,10 @@ add_executable(confirm_task_tests boot_shell/confirm_task_tests.cpp)
 target_link_libraries(confirm_task_tests PRIVATE boot_shell_fakes
   GTest::gtest_main)
 add_test(NAME confirm_task_tests COMMAND confirm_task_tests)
+add_executable(periodic_task_tests boot_shell/periodic_task_tests.cpp)
+target_link_libraries(periodic_task_tests PRIVATE boot_shell_fakes
+  GTest::gtest_main)
+add_test(NAME periodic_task_tests COMMAND periodic_task_tests)
 add_executable(health_bridge_tests boot_shell/health_bridge_tests.cpp)
 target_link_libraries(health_bridge_tests PRIVATE boot_shell_fakes
   GTest::gtest_main)

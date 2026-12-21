@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4E89-FBBC-4892-38D6
+// uses-cert: stamp-file GOLD B6EA-7999-E154-AA79
 /// @file
 /// Constants used only by the boot-shell host tests: byte patterns, image
 /// offsets and the ESP-IDF error codes the fakes return.
@@ -140,5 +140,20 @@ constexpr std::uint32_t kFarFutureMs = 1000000;
 
 /// Joins seen after the first one and two refused retries.
 constexpr std::size_t kJoinsAfterTwoRetries = 3;
+
+/// Period of the periodic task of the tests, in ms.
+constexpr std::uint32_t kTestPeriodMs = 1000;
+
+/// Periods the periodic task tests run.
+constexpr std::size_t kTestPeriods = 3;
+
+/// Stack of the periodic task of the tests, in words.
+constexpr std::uint32_t kTestStackWords = 2048;
+
+/// Priority of the periodic task of the tests.
+constexpr std::uint32_t kTestPriority = 4;
+
+/// Name of the periodic task of the tests.
+constexpr char kTestTaskName[] = "test_task";
 
 }  // namespace boot_shell_test
