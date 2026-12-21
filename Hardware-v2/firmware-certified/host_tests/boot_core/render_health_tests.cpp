@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7037-828F-8AF0-C6AF
+// uses-cert: stamp-file GOLD 5A60-65B6-FAE4-CC9A
 /// @file
 /// Host tests of the JSON rendering of the health report.
 
@@ -101,7 +101,7 @@ boot::RoamStats sampleRoam(boot::BootError error)
 }
 
 /// Adds the members of a station that is not connected and never moved.
-// uses-cert: stamp GOLD 400B-8A8D-FF49-0AD9
+// uses-cert: stamp GOLD 883D-43BB-0703-8F60
 void appendIdleRadio(std::vector<std::string>& members)
 {
     members.push_back(member(boot::kJsonRssiField, boot::kJsonNull));
@@ -111,6 +111,8 @@ void appendIdleRadio(std::vector<std::string>& members)
     members.push_back(member(boot::kJsonRoamErrorField, boot::kJsonNull));
     members.push_back(member(boot::kJsonBleField,
                              quoted(boot::kJsonBleNotStarted)));
+    members.push_back(member(boot::kJsonBtField,
+                             quoted(boot::kJsonBtNotStarted)));
 }
 
 /// Build information of the sample firmware.
@@ -332,4 +334,44 @@ TEST(HealthRender, ReportsEachBleStatusByName)
                   std::string::npos)
             << name;
     }
+}
+
+/// Each state of the Bluetooth module is reported by its name.
+// uses-cert: stamp GOLD 0E85-35BB-4183-B800
+TEST(HealthRender, ReportsEachBtStatusByName)
+{
+    using boot::BtStatus;
+    const auto expected = std::to_array<std::pair<BtStatus, const char*>>({
+        {BtStatus::NotStarted, boot::kJsonBtNotStarted},
+        {BtStatus::AnalogOff, boot::kJsonBtAnalogOff},
+        {BtStatus::Resetting, boot::kJsonBtResetting},
+        {BtStatus::WaitingModule, boot::kJsonBtWaitingModule},
+        {BtStatus::Configuring, boot::kJsonBtConfiguring},
+        {BtStatus::Ready, boot::kJsonBtReady},
+        {BtStatus::NoAnswer, boot::kJsonBtNoAnswer},
+        {BtStatus::SettingsNotPersisted, boot::kJsonBtSettingsNotPersisted},
+        {BtStatus::SettingsRefused, boot::kJsonBtSettingsRefused},
+        {BtStatus::Stopped, boot::kJsonBtStopped}});
+
+    for (const auto& [status, name] : expected) {
+        boot::HealthReport report = healthyReport();
+        report.radio.bt = status;
+        const std::string json = boot::renderHealth(report, sampleBuild());
+        EXPECT_NE(json.find(member(boot::kJsonBtField, quoted(name))),
+                  std::string::npos)
+            << name;
+    }
+}
+
+/// The Bluetooth module follows the BLE in the card.
+// uses-cert: stamp GOLD DA20-4A3D-9432-5AFA
+TEST(HealthRender, PutsBtAfterBle)
+{
+    const std::string json =
+        boot::renderHealth(healthyReport(), sampleBuild());
+    const std::size_t ble = json.find(quoted(boot::kJsonBleField));
+    const std::size_t bt = json.find(quoted(boot::kJsonBtField));
+    ASSERT_NE(ble, std::string::npos);
+    ASSERT_NE(bt, std::string::npos);
+    EXPECT_LT(ble, bt);
 }

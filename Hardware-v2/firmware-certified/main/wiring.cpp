@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8A6F-E0C0-C054-A446
+// uses-cert: stamp-file GOLD 5BD9-8FC3-7256-D129
 /// @file
 /// Construction of the boot path groups, in dependency order, and the start
 /// of the boot once every group exists.
@@ -24,13 +24,14 @@ boot_shell::PeriodicParts wifiParts(Link& link, Roaming& roaming,
 
 /// Live sources of the health: clock, station, server, heartbeats and the
 /// link and the roaming service.
-// uses-cert: stamp GOLD D60C-3129-04D6-2D83
+// uses-cert: stamp GOLD 322A-A8B7-1DEB-94AC
 boot_shell::LiveSources liveSources(const SupervisionParts& parts)
 {
     return boot_shell::LiveSources{
         parts.link.clock, parts.link.station, parts.web.server,
         parts.link.monitor, parts.roaming.radio, parts.roaming.service,
-        parts.maintenance.bleStatus};
+        boot_shell::RadioStatusCells{parts.maintenance.bleStatus,
+                                     parts.maintenance.btStatus}};
 }
 
 /// Identity, size and period of the Wi-Fi sampling task.
@@ -174,7 +175,7 @@ MaintenanceGuard::MaintenanceGuard(const boot::IResetHistory& resets)
 }
 
 /// The password route works over the stores, the crypto and the guard.
-// uses-cert: stamp GOLD 0A73-A8B2-E060-1744
+// uses-cert: stamp GOLD D21C-E0DB-95B9-5B98
 Maintenance::Maintenance(StorageSeams& storage, Persistence& persistence)
     : stores(storage, persistence.credentials),
       guarding(persistence.history),

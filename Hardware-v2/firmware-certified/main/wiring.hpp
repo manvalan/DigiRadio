@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9C2B-A701-AF43-1E4F
+// uses-cert: stamp-file GOLD 03B8-5B97-B4D9-1778
 /// @file
 /// Composition root of the boot path: the ESP-IDF seams, the boot classes and
 /// the order in which they are wired. Each group is built from the groups
@@ -24,6 +24,7 @@
 #include "boot/ble_status.hpp"
 #include "boot/fallback_credential_source.hpp"
 #include "boot/boot_loop_guard.hpp"
+#include "boot/bt_status.hpp"
 #include "boot/health_endpoint.hpp"
 #include "boot/heartbeat_monitor.hpp"
 #include "boot/ota_activity_sink.hpp"
@@ -220,7 +221,7 @@ struct MaintenanceGuard {
     ble_maint::PhysicalPresence presence;
 };
 
-// uses-cert: stamp GOLD 3C26-2557-44B1-D69D
+// uses-cert: stamp GOLD E798-E1D8-D827-79C2
 struct Maintenance {
     /// Builds the maintenance pieces over the storage and the persistence.
     Maintenance(StorageSeams& storage, Persistence& persistence);
@@ -235,6 +236,9 @@ struct Maintenance {
     ble_maint::BlePasswordEndpoint passwordEndpoint;
     /// Where the BLE is: written by its service, read by the health card.
     boot::BleStatusCell bleStatus;
+    /// Where the Bluetooth module is, read by the health card; its service
+    /// does not exist yet.
+    boot::BtStatusCell btStatus;
 };
 
 /// HTTP side: the bridge the health route reads through, the three endpoints
