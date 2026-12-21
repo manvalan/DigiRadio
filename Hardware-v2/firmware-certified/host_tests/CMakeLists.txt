@@ -716,7 +716,12 @@ add_test(NAME bt_at_line_tests COMMAND bt_at_line_tests)
 add_library(radio_core
   ../components/radio_core/src/si_command.cpp
   ../components/radio_core/src/si_reply.cpp
+  ../components/radio_core/src/dab_channel.cpp
   ../components/radio_core/src/command_bytes.cpp
+  ../components/radio_core/src/dab_command.cpp
+  ../components/radio_core/src/reply_bytes.cpp
+  ../components/radio_core/src/dab_signal.cpp
+  ../components/radio_core/src/dab_service_list.cpp
   ../components/radio_core/src/fm_frequency.cpp
   ../components/radio_core/src/fm_command.cpp
   ../components/radio_core/src/fm_signal.cpp
@@ -744,6 +749,26 @@ add_executable(si_reply_tests radio_core/si_reply_tests.cpp)
 target_include_directories(si_reply_tests PRIVATE radio_core)
 target_link_libraries(si_reply_tests PRIVATE radio_core GTest::gtest_main)
 add_test(NAME si_reply_tests COMMAND si_reply_tests)
+
+add_executable(dab_channel_tests radio_core/dab_channel_tests.cpp)
+target_include_directories(dab_channel_tests PRIVATE radio_core)
+target_link_libraries(dab_channel_tests PRIVATE radio_core GTest::gtest_main)
+add_test(NAME dab_channel_tests COMMAND dab_channel_tests)
+
+add_executable(dab_command_tests radio_core/dab_command_tests.cpp)
+target_include_directories(dab_command_tests PRIVATE radio_core)
+target_link_libraries(dab_command_tests PRIVATE radio_core GTest::gtest_main)
+add_test(NAME dab_command_tests COMMAND dab_command_tests)
+
+add_executable(dab_signal_tests radio_core/dab_signal_tests.cpp)
+target_include_directories(dab_signal_tests PRIVATE radio_core)
+target_link_libraries(dab_signal_tests PRIVATE radio_core GTest::gtest_main)
+add_test(NAME dab_signal_tests COMMAND dab_signal_tests)
+
+add_executable(dab_service_list_tests radio_core/dab_service_list_tests.cpp)
+target_include_directories(dab_service_list_tests PRIVATE radio_core)
+target_link_libraries(dab_service_list_tests PRIVATE radio_core GTest::gtest_main)
+add_test(NAME dab_service_list_tests COMMAND dab_service_list_tests)
 
 add_executable(fm_frequency_tests radio_core/fm_frequency_tests.cpp)
 target_include_directories(fm_frequency_tests PRIVATE radio_core)
