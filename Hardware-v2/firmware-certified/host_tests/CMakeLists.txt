@@ -520,3 +520,18 @@ target_include_directories(bt1058 PUBLIC ../components/bt1058/include)
 add_executable(bt_at_line_tests bt1058/bt_at_line_tests.cpp)
 target_link_libraries(bt_at_line_tests PRIVATE bt1058 GTest::gtest_main)
 add_test(NAME bt_at_line_tests COMMAND bt_at_line_tests)
+
+add_library(radio_core
+  ../components/radio_core/src/si_command.cpp
+  ../components/radio_core/src/si_reply.cpp)
+target_include_directories(radio_core PUBLIC ../components/radio_core/include)
+
+add_executable(si_command_tests radio_core/si_command_tests.cpp)
+target_include_directories(si_command_tests PRIVATE radio_core)
+target_link_libraries(si_command_tests PRIVATE radio_core GTest::gtest_main)
+add_test(NAME si_command_tests COMMAND si_command_tests)
+
+
+
+
+
