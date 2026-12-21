@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A6FE-EF20-1B9F-9D55
+// uses-cert: stamp-file GOLD 6FC2-C347-ECB8-23BE
 /// @file
 /// The sequence that brings a saved station back.
 #pragma once
@@ -15,7 +15,13 @@ namespace api {
 
 /// Why a saved station could not be recalled.
 enum class RecallFailure : std::uint8_t {
-    /// The tuner did not tune or play it.
+    /// The tuner is absent or not ready.
+    TunerUnavailable,
+    /// The analog supply is off.
+    AnalogOff,
+    /// The tuner chip has not started.
+    NotBooted,
+    /// The tuner did not tune or play it for any other reason.
     TuneFailed,
     /// The change could not be stored.
     StoreFailed

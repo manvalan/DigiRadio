@@ -1,6 +1,8 @@
-// uses-cert: stamp-file GOLD 8929-75AC-96E0-2CA0
+// uses-cert: stamp-file GOLD 054D-B35A-C9F5-C821
 /// @file
 /// The tuner sequence of a recall over a fake tuner.
+
+#include <array>
 
 #include <gtest/gtest.h>
 
@@ -31,13 +33,24 @@ protected:
     }
 };
 
-/// What a failure of the tuner is reported as.
-// uses-cert: stamp GOLD C082-4811-27B7-58B5
-RecallFailure reportedAs(PortFailure failure)
-{
-    return failure == PortFailure::StoreFailed ? RecallFailure::StoreFailed
-                                               : RecallFailure::TuneFailed;
-}
+/// One failure of the tuner with what the recall reports.
+// uses-cert: stamp GOLD DA20-5AE2-4795-E652
+struct ReportRow {
+    PortFailure failure;
+    RecallFailure reported;
+};
+
+constexpr auto kReportRows = std::to_array<ReportRow>({
+    {PortFailure::Unavailable, RecallFailure::TunerUnavailable},
+    {PortFailure::AnalogOff, RecallFailure::AnalogOff},
+    {PortFailure::NotBooted, RecallFailure::NotBooted},
+    {PortFailure::Timeout, RecallFailure::TuneFailed},
+    {PortFailure::Rejected, RecallFailure::TuneFailed},
+    {PortFailure::NotFound, RecallFailure::TuneFailed},
+    {PortFailure::StoreFailed, RecallFailure::StoreFailed},
+});
+
+static_assert(kReportRows.size() == api_test::kAllFailures.size());
 
 // uses-cert: stamp GOLD F0B7-BDAD-AFC3-5A3A
 TEST_F(StationRecallerTest, AnFmStationIsOneTune)
@@ -71,22 +84,22 @@ TEST_F(StationRecallerTest, ADabStationWithoutItsComponentIsOnlyTuned)
     EXPECT_FALSE(tuner.calls.play.has_value());
 }
 
-// uses-cert: stamp GOLD ACF4-F07E-65F8-5D59
+// uses-cert: stamp GOLD 186F-B594-72A1-C574
 TEST_F(StationRecallerTest, AFailedTunePlaysNothing)
 {
-    for (const PortFailure failure : api_test::kAllFailures) {
-        tuner.failure = failure;
-        EXPECT_EQ(failureOfBbc(), reportedAs(failure));
+    for (const ReportRow &row : kReportRows) {
+        tuner.failure = row.failure;
+        EXPECT_EQ(failureOfBbc(), row.reported);
     }
     EXPECT_FALSE(tuner.calls.play.has_value());
 }
 
-// uses-cert: stamp GOLD 4E6E-47C4-499D-4FFA
+// uses-cert: stamp GOLD 9A9F-92DC-E660-B49E
 TEST_F(StationRecallerTest, AFailedPlayIsReported)
 {
-    for (const PortFailure failure : api_test::kAllFailures) {
-        tuner.playFailure = failure;
-        EXPECT_EQ(failureOfBbc(), reportedAs(failure));
+    for (const ReportRow &row : kReportRows) {
+        tuner.playFailure = row.failure;
+        EXPECT_EQ(failureOfBbc(), row.reported);
     }
     EXPECT_TRUE(tuner.calls.play.has_value());
 }

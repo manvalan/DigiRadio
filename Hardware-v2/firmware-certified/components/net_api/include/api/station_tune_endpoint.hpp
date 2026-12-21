@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6DFB-A7A8-8524-4A0E
+// uses-cert: stamp-file GOLD 0FCA-1BA3-8315-B7D8
 /// @file
 /// The recall of a saved station.
 #pragma once
@@ -13,9 +13,9 @@
 namespace api {
 
 /// POST /api/stations/tune with {"index":N}: has the station at that
-/// position recalled by StationRecaller. 200
-/// {"status":"tuned"}; 400 for a bad body, 404 not_found past the end of the
-/// list, 503 while the list is not loaded, 500 when the tuner fails (see
+/// position recalled by StationRecaller. 200 {"status":"tuned"}; 400 for a
+/// bad body, 404 not_found past the end of the list, 503 while the list is
+/// not loaded or the tuner is not ready, 500 when the recall fails (see
 /// api/station_answers.hpp).
 ///
 /// Unlike the legacy firmware it applies no audio profile and does not

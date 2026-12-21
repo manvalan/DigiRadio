@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D63B-BC8B-4DBD-FED8
+// uses-cert: stamp-file GOLD 7FD0-B9C4-076A-AE72
 /// @file
 /// The recall of a saved station over a fake store and a fake tuner.
 
@@ -25,21 +25,23 @@ constexpr std::string_view kFirst = R"({"index":0})";
 constexpr std::string_view kSecond = R"({"index":1})";
 constexpr std::string_view kBeyond = R"({"index":2})";
 
-/// One failure of the tuner with the reason it is answered with.
-// uses-cert: stamp GOLD 0787-6CF5-2F87-FEC6
+/// One failure of the tuner with the answer it gets.
+// uses-cert: stamp GOLD C54A-C013-436B-0E2A
 struct RecallRow {
     PortFailure failure;
+    HttpStatus status;
     std::string_view reason;
 };
 
 constexpr auto kRecallRows = std::to_array<RecallRow>({
-    {PortFailure::Unavailable, "tune_failed"},
-    {PortFailure::AnalogOff, "tune_failed"},
-    {PortFailure::NotBooted, "tune_failed"},
-    {PortFailure::Timeout, "tune_failed"},
-    {PortFailure::Rejected, "tune_failed"},
-    {PortFailure::NotFound, "tune_failed"},
-    {PortFailure::StoreFailed, "store_failed"},
+    {PortFailure::Unavailable, HttpStatus::ServiceUnavailable,
+     "unavailable"},
+    {PortFailure::AnalogOff, HttpStatus::ServiceUnavailable, "analog_off"},
+    {PortFailure::NotBooted, HttpStatus::ServiceUnavailable, "not_booted"},
+    {PortFailure::Timeout, HttpStatus::InternalError, "tune_failed"},
+    {PortFailure::Rejected, HttpStatus::InternalError, "tune_failed"},
+    {PortFailure::NotFound, HttpStatus::InternalError, "tune_failed"},
+    {PortFailure::StoreFailed, HttpStatus::InternalError, "store_failed"},
 });
 
 static_assert(kRecallRows.size() == api_test::kAllFailures.size());
@@ -53,7 +55,7 @@ std::string errorBody(std::string_view reason)
 
 /// The fakes and the endpoint over them; the store holds an FM station and
 /// then a DAB one.
-// uses-cert: stamp GOLD E992-E110-BCED-21C0
+// uses-cert: stamp GOLD 82E3-849D-9E57-6B2E
 class StationTuneTest : public ::testing::Test {
 protected:
     api_test::FakeStationStore store;
@@ -87,12 +89,12 @@ protected:
     }
 
     /// A failed recall of a row, for the station of a body.
-    // uses-cert: stamp GOLD 8CF5-01AB-1165-90B2
+    // uses-cert: stamp GOLD 4053-0AF5-2B5A-1C28
     void expectRow(const RecallRow &row, std::string_view body)
     {
         const auto response = post(body);
 
-        EXPECT_EQ(response.status, HttpStatus::InternalError) << row.reason;
+        EXPECT_EQ(response.status, row.status) << row.reason;
         EXPECT_EQ(response.body, errorBody(row.reason));
     }
 };

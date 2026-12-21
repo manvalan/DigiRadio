@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 40E8-6E80-6D3C-6F1B
+// uses-cert: stamp-file GOLD 06E6-777E-6CB4-70C8
 /// @file
 /// The answers the station endpoints share. To a change of the saved
 /// stations that the store refused:
@@ -12,8 +12,17 @@
 ///     NotConfirmed   400  400     400      400    not_confirmed
 ///     NotUnreadable  409  409     409      409    not_unreadable
 ///
-/// To a failed recall, always 500, with the legacy reasons: tune_failed for
-/// TuneFailed and store_failed for StoreFailed.
+/// To a failed recall:
+///
+///     failure           status  reason
+///     TunerUnavailable  503     unavailable
+///     AnalogOff         503     analog_off
+///     NotBooted         503     not_booted
+///     TuneFailed        500     tune_failed
+///     StoreFailed       500     store_failed
+///
+/// The 503 reasons are those of the port failure table (see
+/// api/endpoint_answers.hpp). The last two reasons are the legacy ones.
 #pragma once
 
 #include <cstdint>

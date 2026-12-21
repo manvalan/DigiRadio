@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD ED7B-43AE-F24E-5587
+// uses-cert: stamp-file GOLD 8FEA-8E9B-FDE3-6C52
 /// @file
 /// The recall: tune, then play.
 
@@ -9,11 +9,21 @@ namespace api {
 namespace {
 
 /// What a failure of the tuner means for the recall.
-// uses-cert: stamp GOLD DC4D-97C6-73EA-3F87
+// uses-cert: stamp GOLD AC72-DE86-B4FA-7E9D
 RecallFailure recallFailureOf(PortFailure failure)
 {
-    return failure == PortFailure::StoreFailed ? RecallFailure::StoreFailed
-                                               : RecallFailure::TuneFailed;
+    switch (failure) {
+    case PortFailure::Unavailable:
+        return RecallFailure::TunerUnavailable;
+    case PortFailure::AnalogOff:
+        return RecallFailure::AnalogOff;
+    case PortFailure::NotBooted:
+        return RecallFailure::NotBooted;
+    case PortFailure::StoreFailed:
+        return RecallFailure::StoreFailed;
+    default:
+        return RecallFailure::TuneFailed;
+    }
 }
 
 }  // namespace
