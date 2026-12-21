@@ -1,8 +1,9 @@
-// uses-cert: stamp-file GOLD 3B99-4423-7DCE-BA03
+// uses-cert: stamp-file GOLD 7D16-E973-33F6-2541
 /// @file
 /// Values the radio shell tests use.
 #pragma once
 
+#include <cstddef>
 #include <cstdint>
 
 namespace radio_shell_test {
@@ -31,5 +32,9 @@ constexpr std::uint32_t kEvenSlowTicks = 2;
 /// The longest wait, and its length in slow ticks.
 constexpr std::uint32_t kLongestWaitMs = 4'294'967'295;
 constexpr std::uint32_t kLongestSlowTicks = 429'496'730;
+
+/// An offset inside the store, and a short read size.
+constexpr std::size_t kSampleOffset = 4096;
+constexpr std::size_t kSampleSize = 16;
 
 }  // namespace radio_shell_test

@@ -22,13 +22,13 @@
   "level": "gold",
   "summary": {
     "module": {
-      "gold": 560
+      "gold": 565
     },
     "class": {
-      "gold": 542
+      "gold": 547
     },
     "function": {
-      "gold": 2112
+      "gold": 2118
     }
   },
   "failures": {},
@@ -41747,6 +41747,58 @@
     },
     {
       "kind": "module",
+      "name": "components/radio_shell/include/radio_shell/flash_chip_api.hpp",
+      "path": "components/radio_shell/include/radio_shell/flash_chip_api.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        25
+      ],
+      "sha256": "426b8b80eb30816c25c40c6054d4a4e5bfa35d8d8b79681948258e2f2975edc8",
+      "metrics": {
+        "length_lines": 23,
+        "max_line_width": 77,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "E112-6917-1261-7B1F",
+      "children": [
+        {
+          "kind": "class",
+          "name": "radio_shell::IFlashChipApi",
+          "path": "components/radio_shell/include/radio_shell/flash_chip_api.hpp",
+          "language": "cpp",
+          "lines": [
+            15,
+            23
+          ],
+          "sha256": "99af1e5139f5027ffbb37c1b896a81cfed61c3b4e515a77746a1848591d301f6",
+          "metrics": {
+            "field_count": 0,
+            "method_count": 2,
+            "length_lines": 9,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "E197-AE38-F1FF-38AE",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "components/radio_shell/include/radio_shell/radio_clock.hpp",
       "path": "components/radio_shell/include/radio_shell/radio_clock.hpp",
       "language": "cpp",
@@ -41897,6 +41949,58 @@
           "level": "gold",
           "certified": true,
           "stamp": "1A25-3A9A-84E7-F9F7",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/radio_shell/include/radio_shell/store_flash_reader.hpp",
+      "path": "components/radio_shell/include/radio_shell/store_flash_reader.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        32
+      ],
+      "sha256": "eb291b8ddba59a6bc0baca6d4ff25abb1b111f6343a8bfef1a898f0ee9cec0b8",
+      "metrics": {
+        "length_lines": 30,
+        "max_line_width": 77,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "6CF1-12FC-045D-513F",
+      "children": [
+        {
+          "kind": "class",
+          "name": "radio_shell::StoreFlashReader",
+          "path": "components/radio_shell/include/radio_shell/store_flash_reader.hpp",
+          "language": "cpp",
+          "lines": [
+            17,
+            30
+          ],
+          "sha256": "6d18c80e48813210532d885acf95428f9db43e6514abe2700d326aa7a20c0d15",
+          "metrics": {
+            "field_count": 1,
+            "method_count": 2,
+            "length_lines": 14,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 2
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "6B4B-C451-19A5-1D41",
           "children": []
         }
       ]
@@ -42129,6 +42233,123 @@
               "level": "gold",
               "certified": true,
               "stamp": "4CE7-7475-B744-85B2",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/radio_shell/src/store_flash_reader.cpp",
+      "path": "components/radio_shell/src/store_flash_reader.cpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        27
+      ],
+      "sha256": "674ed78102da90db2abbed81c5ea20fcc0270552a7ed093429861260d12de623",
+      "metrics": {
+        "length_lines": 24,
+        "max_line_width": 70,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "178E-4FB6-5BEE-8DA0",
+      "children": [
+        {
+          "kind": "class",
+          "name": "radio_shell::StoreFlashReader",
+          "path": "components/radio_shell/src/store_flash_reader.cpp",
+          "language": "cpp",
+          "lines": [
+            12,
+            25
+          ],
+          "sha256": "61f3ccd972ae654367801c68aea9743dcc19db79f8f7ac68a1dbf361a9dbd1a3",
+          "metrics": {
+            "length_lines": 13
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "0F55-33FB-B307-81EB",
+          "children": [
+            {
+              "kind": "function",
+              "name": "radio_shell::StoreFlashReader::StoreFlashReader",
+              "path": "components/radio_shell/src/store_flash_reader.cpp",
+              "language": "cpp",
+              "lines": [
+                12,
+                15
+              ],
+              "sha256": "b25b3faef8871c566f677f6747ded0a6cb06cc72c64f21e7cb6659584fc2429e",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 4,
+                "max_line_width": 70,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "5610-0EC8-BD33-34D5",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "radio_shell::StoreFlashReader::read",
+              "path": "components/radio_shell/src/store_flash_reader.cpp",
+              "language": "cpp",
+              "lines": [
+                18,
+                25
+              ],
+              "sha256": "a6daee5ebbfa0932dc41763e6e3d429661244c88c053833669b45a7a578de98e",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 2,
+                "length_lines": 8,
+                "max_line_width": 70,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 4,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "B28C-99B0-1BB7-F663",
               "children": []
             }
           ]
@@ -100032,6 +100253,202 @@
     },
     {
       "kind": "module",
+      "name": "host_tests/radio_shell/fake_flash_chip_api.hpp",
+      "path": "host_tests/radio_shell/fake_flash_chip_api.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        53
+      ],
+      "sha256": "76a8a84bfcb36145b08b3024b90e41c8c035d1b721fafa043d54dfe37974aa66",
+      "metrics": {
+        "length_lines": 47,
+        "max_line_width": 74,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "74C1-84CA-D395-821B",
+      "children": [
+        {
+          "kind": "class",
+          "name": "radio_shell_test::FakeFlashChipApi",
+          "path": "host_tests/radio_shell/fake_flash_chip_api.hpp",
+          "language": "cpp",
+          "lines": [
+            18,
+            51
+          ],
+          "sha256": "62556af43cbec03f19e2fea43d057caba76065b72391adf7737066bc45637421",
+          "metrics": {
+            "field_count": 2,
+            "method_count": 3,
+            "length_lines": 30,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 3
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "DA94-7B86-966B-4C32",
+          "children": [
+            {
+              "kind": "function",
+              "name": "radio_shell_test::FakeFlashChipApi::readChip",
+              "path": "host_tests/radio_shell/fake_flash_chip_api.hpp",
+              "language": "cpp",
+              "lines": [
+                29,
+                35
+              ],
+              "sha256": "4e74388fd22106e9387ceb9ec52dc6b21897419562258412b26b38e515e3b185",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 2,
+                "length_lines": 7,
+                "max_line_width": 74,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 4,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "9352-2686-B939-4829",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "radio_shell_test::FakeFlashChipApi::failWith",
+              "path": "host_tests/radio_shell/fake_flash_chip_api.hpp",
+              "language": "cpp",
+              "lines": [
+                39,
+                39
+              ],
+              "sha256": "df11d72ca7f52827f42dac31f55a6a521f2e53e1bc7dbfc92d887cd3e9fcc7de",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 1,
+                "max_line_width": 70,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "D3AB-91C3-FCCD-2BFD",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "radio_shell_test::FakeFlashChipApi::reads",
+              "path": "host_tests/radio_shell/fake_flash_chip_api.hpp",
+              "language": "cpp",
+              "lines": [
+                43,
+                46
+              ],
+              "sha256": "9deb6e43479f233828addc9eb4a6e6b747c43bf63f079692459cce038447ebee",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 4,
+                "max_line_width": 65,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "33DE-3D06-7FB8-6950",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "radio_shell_test::FakeFlashChipApi::Read",
+          "path": "host_tests/radio_shell/fake_flash_chip_api.hpp",
+          "language": "cpp",
+          "lines": [
+            22,
+            25
+          ],
+          "sha256": "bf4f9866b59672abcbec2c667b61a4f541326e7c766b17bd1dc880021bced074",
+          "metrics": {
+            "field_count": 2,
+            "method_count": 0,
+            "length_lines": 4,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 2,
+            "weighted_complexity": 0
+          },
+          "violations": [
+            {
+              "rule_id": "CC-015",
+              "severity": "info",
+              "title": "Public members of a class are documented",
+              "metric": "undocumented_public_members",
+              "value": 2,
+              "threshold": 0,
+              "operator": "==",
+              "line": 22,
+              "suppressed": false
+            }
+          ],
+          "score": 98,
+          "level": "gold",
+          "certified": true,
+          "stamp": "E73F-ECFB-847A-7BB8",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "host_tests/radio_shell/fake_rtos_tick_api.hpp",
       "path": "host_tests/radio_shell/fake_rtos_tick_api.hpp",
       "language": "cpp",
@@ -100562,11 +100979,11 @@
       "language": "cpp",
       "lines": [
         2,
-        35
+        40
       ],
-      "sha256": "de6690b65fc3085aa9479f1aadb4ba168d70e07568a1e270d4ec531b894ea316",
+      "sha256": "5723d706c46ccb0e4bd16858d5080a974cb55f4f81bef28bc80055fc80f70079",
       "metrics": {
-        "length_lines": 34,
+        "length_lines": 39,
         "max_line_width": 70,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -100577,8 +100994,69 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "3B99-4423-7DCE-BA03",
+      "stamp": "7D16-E973-33F6-2541",
       "children": []
+    },
+    {
+      "kind": "module",
+      "name": "host_tests/radio_shell/store_flash_reader_tests.cpp",
+      "path": "host_tests/radio_shell/store_flash_reader_tests.cpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        29
+      ],
+      "sha256": "0b74bfd6234b34a0ece11477897eca897de62691c05746e58c71da9cfbd7ac2f",
+      "metrics": {
+        "length_lines": 27,
+        "max_line_width": 72,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "6E7E-BFE5-FC3A-DE12",
+      "children": [
+        {
+          "kind": "function",
+          "name": "TEST",
+          "path": "host_tests/radio_shell/store_flash_reader_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            18,
+            29
+          ],
+          "sha256": "83091af8695145ba81f366dcc51eebaf14c2749044dab76c151060be8e31d66a",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 12,
+            "max_line_width": 60,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "DC90-8852-2CB5-1E41",
+          "children": []
+        }
+      ]
     },
     {
       "kind": "module",
@@ -102247,5 +102725,5 @@
       ]
     }
   ],
-  "certificate_id": "EB9F-ACCE-5CF4-1E34"
+  "certificate_id": "3096-E381-82DB-6E2E"
 }
