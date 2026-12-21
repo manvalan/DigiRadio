@@ -1,0 +1,31 @@
+# uses-certifier configuration. See
+# https://github.com/manvalan/uses-certifier#project-configuration
+
+# Level required by the build and by agents.
+min_level: gold
+
+# strict: every source must be certified and match the certificate.
+# migration: existing program certified file by file. The build checks
+# strictly the files already at min_level ("migrated"); the others
+# ("legacy") build only when authorized (see authorizations below).
+# certify refuses to let a migrated file fall back. Switch to strict
+# when every file is migrated.
+mode: strict
+
+# Migration only: minimum share (percent) of migrated source files.
+# Raise it over time; never lower it.
+migration_min_coverage: 0
+
+# Paths excluded from certification (fnmatch syntax).
+exclude: []
+
+# Where the JSON certificate is written and read, relative to the project.
+certificate: certification/uses-certificate.json
+
+# Code a person allowed to build without a valid certificate, with the
+# reason (see `uses-certifier authorize`). Uncertified code that is not
+# listed there fails the build.
+authorizations: certification/authorizations.yaml
+
+# Rules folder, when USES_RULES_PATH is not set.
+rules_path: .uses-rules

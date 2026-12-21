@@ -1,0 +1,24 @@
+name: firmware-certified
+on:
+  pull_request:
+    paths: ["Hardware-v2/firmware-certified/**"]
+jobs:
+  certificate:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: Hardware-v2/firmware-certified
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install git+https://github.com/manvalan/uses-certifier
+      - run: uses-certifier fetch-rules --ref "$(cat RULES_REF)"
+        env:
+          USES_RULES_CACHE: ${{ github.workspace }}/Hardware-v2/firmware-certified/.uses-rules
+      - run: uses-certifier check
+      - run: |
+          cmake -S host_tests -B "$RUNNER_TEMP/host-build"
+          cmake --build "$RUNNER_TEMP/host-build"
+          ctest --test-dir "$RUNNER_TEMP/host-build" --output-on-failure
