@@ -31,6 +31,7 @@ add_library(boot_core
   ../components/boot_core/src/reset_reason.cpp
   ../components/boot_core/src/secret.cpp
   ../components/boot_core/src/wifi_credentials.cpp
+  ../components/boot_core/src/wifi_credential_record.cpp
   ../components/boot_core/src/reconnect_policy.cpp
   ../components/boot_core/src/health_render.cpp
   ../components/boot_core/src/json_writer.cpp
@@ -93,6 +94,13 @@ add_test(NAME reset_reason_tests COMMAND reset_reason_tests)
 add_executable(wifi_credentials_tests boot_core/wifi_credentials_tests.cpp)
 target_link_libraries(wifi_credentials_tests PRIVATE boot_core GTest::gtest_main)
 add_test(NAME wifi_credentials_tests COMMAND wifi_credentials_tests)
+
+add_executable(wifi_credential_record_tests
+  boot_core/wifi_credential_record_tests.cpp)
+target_link_libraries(wifi_credential_record_tests PRIVATE boot_core
+  GTest::gtest_main)
+add_test(NAME wifi_credential_record_tests
+  COMMAND wifi_credential_record_tests)
 
 add_executable(reconnect_policy_tests boot_core/reconnect_policy_tests.cpp)
 target_link_libraries(reconnect_policy_tests PRIVATE boot_core GTest::gtest_main)
