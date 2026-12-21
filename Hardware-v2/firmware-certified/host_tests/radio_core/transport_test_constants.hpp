@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD ECA9-16D7-6D02-5689
+// uses-cert: stamp-file GOLD FEE8-780C-AEFB-93AC
 /// @file
 /// Values that the tests of the radio transport use. Expected values come
 /// from the datasheet and the task, not from the code under test.
@@ -42,5 +42,8 @@ constexpr std::size_t kSendTransfers = 3;
 /// Host load of the two bytes AA BB: opcode 0x04, three zeros, payload.
 constexpr std::array<std::uint8_t, 6> kHostLoadTransfer = {
     0x04, 0x00, 0x00, 0x00, 0xAA, 0xBB};
+
+/// One byte more than the largest transfer: header 4 and payload 2044.
+constexpr std::size_t kTooBigReply = 2049;
 
 }  // namespace radio_test
