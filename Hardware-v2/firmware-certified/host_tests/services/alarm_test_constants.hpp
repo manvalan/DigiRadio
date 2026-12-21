@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 51FC-34DA-703F-8548
+// uses-cert: stamp-file GOLD 1AA7-68E8-D513-C332
 /// @file
 /// Values used by the tests of the alarms.
 #pragma once
@@ -51,5 +51,19 @@ inline constexpr std::uint32_t kServiceId = 0x5201;
 /// Header, two records of 30 bytes and the CRC-32.
 inline constexpr std::size_t kTwoAlarmBytes = 66;
 inline constexpr std::size_t kChecksumBytes = 4;
+
+inline constexpr std::size_t kRecordBytes = 30;
+
+/// Offsets in the blob of fields of the first record.
+inline constexpr std::size_t kActionAt = 2;
+inline constexpr std::size_t kStateAt = 3;
+inline constexpr std::size_t kHasStationAt = 7;
+inline constexpr std::size_t kSidFlagAt = 13;
+
+/// Offsets in the blob of fields of the second record, a DAB alarm.
+inline constexpr std::size_t kSecondHourAt = 34;
+inline constexpr std::size_t kSecondDaysAt = 36;
+inline constexpr std::size_t kSecondBandAt = 38;
+inline constexpr std::size_t kSecondDabIndexAt = 39;
 
 }  // namespace alarm_test
