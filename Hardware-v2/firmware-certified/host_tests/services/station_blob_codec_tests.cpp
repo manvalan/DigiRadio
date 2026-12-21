@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 18E6-AEE8-FBB7-3583
+// uses-cert: stamp-file GOLD 0008-471C-2DE4-97B6
 /// @file
 /// Tests of the stored form of the station list.
 #include <gtest/gtest.h>
@@ -49,6 +49,29 @@ std::vector<std::uint8_t> resealed(std::vector<std::uint8_t> bytes)
             crc >> (index * svc::kStationBlobByteBits));
     }
     return bytes;
+}
+
+/// Checks that two stations have the same band, target, name and key.
+// uses-cert: stamp GOLD 3DF1-1BC8-0620-9F65
+void expectSame(const svc::Station& left, const svc::Station& right)
+{
+    EXPECT_EQ(left.band(), right.band());
+    EXPECT_TRUE(left.sameTuneTarget(right));
+    EXPECT_EQ(left.name(), right.name());
+    EXPECT_EQ(left.presetSlot(), right.presetSlot());
+}
+
+/// Encodes the list, decodes the bytes and compares station by station.
+// uses-cert: stamp GOLD FDAC-98FC-D9AA-A934
+void expectRoundTrip(const StationList& list)
+{
+    const auto decoded =
+        StationBlobCodec::decode(StationBlobCodec::encode(list));
+    ASSERT_TRUE(decoded.has_value());
+    ASSERT_EQ(decoded->stations().size(), list.stations().size());
+    for (std::size_t index = 0; index < list.stations().size(); ++index) {
+        expectSame(decoded->stations()[index], list.stations()[index]);
+    }
 }
 
 }  // namespace
@@ -135,4 +158,13 @@ TEST(StationBlobCodecTest, RefusesACountAboveCapacity)
     bytes.resize(kEmptyBlobBytes + kCountAboveList * svc::kStationRecordBytes);
     EXPECT_EQ(StationBlobCodec::decode(resealed(bytes)).error(),
               StationBlobError::Corrupt);
+}
+
+/// An FM station comes back with its frequency, name and key.
+// uses-cert: stamp GOLD B419-5BA4-55A9-41AA
+TEST(StationBlobCodecTest, RoundTripsAnFmStation)
+{
+    StationList list;
+    ASSERT_TRUE(list.add(fmStation()).has_value());
+    expectRoundTrip(list);
 }

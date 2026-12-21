@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 98D6-553E-7A6F-61AF
+// uses-cert: stamp-file GOLD 9460-8F54-E9FB-3C0D
 /// @file
 /// Byte layout of the stored station list.
 
@@ -121,6 +121,51 @@ std::expected<void, StationBlobError> checkFrame(
     return {};
 }
 
+/// The preset key of the record, none, or why its number is refused.
+// uses-cert: stamp GOLD 2699-00D2-6DA9-FB14
+std::expected<std::optional<PresetSlot>, StationError> slotAt(
+    std::span<const std::uint8_t> record)
+{
+    if (record[kStationHasSlotOffset] == 0) {
+        return std::nullopt;
+    }
+    return PresetSlot::create(record[kStationSlotOffset]);
+}
+
+/// The station of the record, through the checks of the Station factories.
+// uses-cert: stamp GOLD A4FD-FA93-090C-8355
+std::expected<Station, StationError> stationAt(
+    std::span<const std::uint8_t> record)
+{
+    const auto name = StationName::create(
+        {reinterpret_cast<const char*>(&record[kStationNameOffset]),
+         record[kStationNameLengthOffset]});
+    const auto slot = slotAt(record);
+    if (!name || !slot) {
+        return std::unexpected(name ? slot.error() : name.error());
+    }
+    return Station::fm(readWord(record.subspan(kStationTargetOffset)), *name,
+                       *slot);
+}
+
+/// All the records of a checked frame, or Corrupt: never part of them.
+// uses-cert: stamp GOLD DCF4-8E76-41D4-DD9F
+std::expected<StationList, StationBlobError> readRecords(
+    std::span<const std::uint8_t> bytes)
+{
+    StationList list;
+    const std::size_t count = bytes[kStationBlobCountOffset];
+    for (std::size_t index = 0; index < count; ++index) {
+        const auto station = stationAt(bytes.subspan(
+            kStationBlobHeaderBytes + index * kStationRecordBytes,
+            kStationRecordBytes));
+        if (!station || !list.add(*station)) {
+            return std::unexpected(StationBlobError::Corrupt);
+        }
+    }
+    return list;
+}
+
 }  // namespace
 
 // uses-cert: stamp GOLD 004C-7BFE-FB27-F98F
@@ -136,14 +181,14 @@ std::vector<std::uint8_t> StationBlobCodec::encode(const StationList& list)
     return bytes;
 }
 
-// uses-cert: stamp GOLD 2F2E-66A9-1285-D2E8
+// uses-cert: stamp GOLD A21B-A37C-3993-35E7
 std::expected<StationList, StationBlobError> StationBlobCodec::decode(
     std::span<const std::uint8_t> bytes)
 {
     if (const auto frame = checkFrame(bytes); !frame) {
         return std::unexpected(frame.error());
     }
-    return StationList{};
+    return readRecords(bytes);
 }
 
 }  // namespace svc
