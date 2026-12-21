@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4684-D4C0-FC0B-8A63
+// uses-cert: stamp-file GOLD CC9F-E6E2-3CEB-AC67
 /// @file
 /// Exact text of the "radio" member of the health card.
 
@@ -10,7 +10,6 @@
 
 namespace {
 
-using radio_health::RadioDetail;
 using radio_health::renderRadioMember;
 
 /// The DAB measure of the sample ensemble.
@@ -153,40 +152,6 @@ TEST(RadioMember, addsTheStoreLastForAPoweredRadio)
     EXPECT_EQ(renderRadioMember(health),
               R"({"analog":true,"band":"none","booted":false,"boot_ms":0,)"
               R"("error":"image_missing","store":{"state":"absent"}})");
-}
-
-/// Over the BLE the analog side off says so, with the store state alone.
-// uses-cert: stamp GOLD B4B3-8086-08C7-0C5D
-TEST(BriefRadioMember, saysTheAnalogSideIsOffAndTheStoreState)
-{
-    radio::RadioHealth health{};
-    health.lastError = radio::RadioError::Bus;
-    health.store = radio::StoreReport{};
-    EXPECT_EQ(renderRadioMember(health, RadioDetail::Brief),
-              R"({"analog":false,"store":"absent"})");
-}
-
-/// A powered radio leaves out the analog flag, the measures and the images.
-// uses-cert: stamp GOLD CE5B-774F-42CD-0CAA
-TEST(BriefRadioMember, keepsBandBootErrorAndStoreState)
-{
-    radio::RadioHealth health = bootedRadio(radio::RadioBand::Fm);
-    health.fm = sampleFm();
-    health.lastError = radio::RadioError::ChipMute;
-    health.store = radio::StoreReport{radio::StoreState::CrcBad, {}};
-    EXPECT_EQ(renderRadioMember(health, RadioDetail::Brief),
-              R"({"band":"fm","booted":true,"error":"chip_mute",)"
-              R"("store":"crc_bad"})");
-}
-
-/// Without a failure and without an inspection only the boot shows.
-// uses-cert: stamp GOLD 864B-9172-4A60-9895
-TEST(BriefRadioMember, hasNoErrorOrStoreWhenThereIsNone)
-{
-    radio::RadioHealth health{};
-    health.analog = true;
-    EXPECT_EQ(renderRadioMember(health, RadioDetail::Brief),
-              R"({"band":"none","booted":false})");
 }
 
 }  // namespace

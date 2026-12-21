@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3A68-6EB1-0D25-DA76
+// uses-cert: stamp-file GOLD 2154-B09F-1A52-FDE0
 /// @file
 /// Completion of the board report with the radio member.
 
@@ -8,20 +8,19 @@
 
 namespace radio_health {
 
-// uses-cert: stamp GOLD EE13-C289-5B6C-66A8
+// uses-cert: stamp GOLD 7480-A0A4-EAC9-A93C
 HealthWithRadio::HealthWithRadio(
     const boot::IHealthSource& board,
-    const radio::IRadioHealthSource& radio,
-    RadioDetail detail) noexcept
-    : board_(board), radio_(radio), detail_(detail)
+    const radio::IRadioHealthSource& radio) noexcept
+    : board_(board), radio_(radio)
 {
 }
 
-// uses-cert: stamp GOLD 752A-4C94-F29F-D5DA
+// uses-cert: stamp GOLD 0658-8326-78F7-1051
 boot::HealthReport HealthWithRadio::report() const
 {
     boot::HealthReport report = board_.report();
-    report.radio.tuner = renderRadioMember(radio_.health(), detail_);
+    report.radio.tuner = renderRadioMember(radio_.health());
     return report;
 }
 

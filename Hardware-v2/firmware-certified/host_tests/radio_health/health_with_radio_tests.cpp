@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4A97-2F98-28AD-1D5B
+// uses-cert: stamp-file GOLD 84F5-10AE-6133-DBB6
 /// @file
 /// Host tests of the report completed with the radio.
 
@@ -23,14 +23,13 @@ public:
     }
 };
 
-// uses-cert: stamp GOLD 5EBD-F6A6-A0FF-59B7
+// uses-cert: stamp GOLD 7F87-C581-EF24-BB26
 TEST(HealthWithRadio, keepsTheBoardReportAndAddsTheRadio)
 {
     const FakeBoard board;
     radio_test::FakeRadioHealthSource radio;
     radio.value.analog = true;
-    const radio_health::HealthWithRadio source(
-        board, radio, radio_health::RadioDetail::Full);
+    const radio_health::HealthWithRadio source(board, radio);
     const boot::HealthReport report = source.report();
     EXPECT_TRUE(report.confirmed);
     EXPECT_EQ(report.radio.tuner,
@@ -39,28 +38,15 @@ TEST(HealthWithRadio, keepsTheBoardReportAndAddsTheRadio)
     EXPECT_NE(card.find(R"("radio":{"analog":true,)"), std::string::npos);
 }
 
-// uses-cert: stamp GOLD 5C83-2A98-4FCF-B5F4
+// uses-cert: stamp GOLD 99B5-8576-1707-0B5D
 TEST(HealthWithRadio, readsTheRadioAtEveryReport)
 {
     const FakeBoard board;
     radio_test::FakeRadioHealthSource radio;
-    const radio_health::HealthWithRadio source(
-        board, radio, radio_health::RadioDetail::Full);
+    const radio_health::HealthWithRadio source(board, radio);
     EXPECT_EQ(source.report().radio.tuner, R"({"analog":false})");
     radio.value.analog = true;
     EXPECT_NE(source.report().radio.tuner, R"({"analog":false})");
-}
-
-// uses-cert: stamp GOLD 7C13-451E-B0A8-2060
-TEST(HealthWithRadio, writesTheDetailItWasBuiltWith)
-{
-    const FakeBoard board;
-    radio_test::FakeRadioHealthSource radio;
-    radio.value.analog = true;
-    const radio_health::HealthWithRadio source(
-        board, radio, radio_health::RadioDetail::Brief);
-    EXPECT_EQ(source.report().radio.tuner,
-              R"({"band":"none","booted":false})");
 }
 
 }  // namespace

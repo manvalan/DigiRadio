@@ -880,13 +880,6 @@ target_link_libraries(health_with_radio_tests PRIVATE radio_health
   GTest::gtest_main)
 add_test(NAME health_with_radio_tests COMMAND health_with_radio_tests)
 
-add_executable(ble_status_size_tests
-  radio_health/ble_status_size_tests.cpp)
-target_include_directories(ble_status_size_tests PRIVATE radio_core ../main)
-target_link_libraries(ble_status_size_tests PRIVATE radio_health
-  GTest::gtest_main)
-add_test(NAME ble_status_size_tests COMMAND ble_status_size_tests)
-
 add_executable(store_inspector_tests radio_core/store_inspector_tests.cpp)
 target_link_libraries(store_inspector_tests PRIVATE radio_core
   GTest::gtest_main)

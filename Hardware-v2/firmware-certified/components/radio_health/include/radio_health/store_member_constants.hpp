@@ -1,7 +1,6 @@
-// uses-cert: stamp-file GOLD A203-3EA7-8BFF-D8AE
+// uses-cert: stamp-file GOLD E2B2-B4B2-F9BC-06DC
 /// @file
-/// Names of the members and values of the "store" object. They are short:
-/// the maintenance BLE sends the same text.
+/// Names of the members and values of the "store" object. They are short.
 #pragma once
 
 #include <array>
