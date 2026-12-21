@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1100-E2C9-0772-0CE2
+// uses-cert: stamp-file GOLD 8A53-F7F9-E57D-6E53
 /// @file
 /// Host tests of the DAB tuner: frequency list and tune.
 
@@ -153,4 +153,19 @@ TEST(DabTuner, MuteChipIsChipMute)
     const auto result = rig.tuner.tune(lastChannel());
     ASSERT_FALSE(result.has_value());
     EXPECT_EQ(result.error(), radio::RadioError::ChipMute);
+}
+
+/// Refresh reads the status again, keeping STC, without tuning.
+// uses-cert: stamp GOLD ECFD-05E4-976B-1407
+TEST(DabTuner, RefreshReadsTheSignalAgain)
+{
+    DabRig rig;
+    rig.chip.spi.addReply(radio_test::kStcPending);
+    rig.chip.spi.addReply(radio_test::kDigradReply);
+    ASSERT_TRUE(rig.tuner.refresh().has_value());
+    const std::vector<radio_test::Bytes> expected = {
+        radio_test::bytesOf(radio_test::kDigradKeepBytes)};
+    EXPECT_EQ(rig.chip.writes(), expected);
+    ASSERT_TRUE(rig.tuner.signal().has_value());
+    EXPECT_EQ(rig.tuner.signal()->levels.rssi, radio_test::kRssi);
 }
