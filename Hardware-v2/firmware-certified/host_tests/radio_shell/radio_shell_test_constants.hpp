@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1871-D5F9-7E0B-7A61
+// uses-cert: stamp-file GOLD 3B99-4423-7DCE-BA03
 /// @file
 /// Values the radio shell tests use.
 #pragma once
@@ -12,5 +12,24 @@ constexpr std::uint64_t kUptimePast32BitsMs = 5'000'000'000;
 
 /// Microseconds that do not fill a millisecond.
 constexpr std::uint64_t kPartialMilliMicros = 999;
+
+/// Tick periods at 100 Hz and at 1000 Hz.
+constexpr std::uint32_t kSlowTickMs = 10;
+constexpr std::uint32_t kFastTickMs = 1;
+
+/// The wait that the legacy firmware turned into no wait at 100 Hz.
+constexpr std::uint32_t kShortWaitMs = 2;
+
+/// A wait that ends inside a slow tick, and its length in slow ticks.
+constexpr std::uint32_t kUnevenWaitMs = 25;
+constexpr std::uint32_t kUnevenSlowTicks = 3;
+
+/// A wait of a whole number of slow ticks, and that number.
+constexpr std::uint32_t kEvenWaitMs = 20;
+constexpr std::uint32_t kEvenSlowTicks = 2;
+
+/// The longest wait, and its length in slow ticks.
+constexpr std::uint32_t kLongestWaitMs = 4'294'967'295;
+constexpr std::uint32_t kLongestSlowTicks = 429'496'730;
 
 }  // namespace radio_shell_test

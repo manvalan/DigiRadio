@@ -766,7 +766,8 @@ target_link_libraries(dab_tuner_list_tests PRIVATE radio_core
 add_test(NAME dab_tuner_list_tests COMMAND dab_tuner_list_tests)
 
 add_library(radio_shell_logic
-  ../components/radio_shell/src/radio_clock.cpp)
+  ../components/radio_shell/src/radio_clock.cpp
+  ../components/radio_shell/src/radio_delay.cpp)
 target_include_directories(radio_shell_logic PUBLIC
   ../components/radio_shell/include)
 target_link_libraries(radio_shell_logic PUBLIC radio_core boot_shell_logic)
@@ -775,3 +776,8 @@ add_executable(radio_clock_tests radio_shell/radio_clock_tests.cpp)
 target_link_libraries(radio_clock_tests PRIVATE radio_shell_logic
   boot_shell_fakes GTest::gtest_main)
 add_test(NAME radio_clock_tests COMMAND radio_clock_tests)
+
+add_executable(radio_delay_tests radio_shell/radio_delay_tests.cpp)
+target_link_libraries(radio_delay_tests PRIVATE radio_shell_logic
+  GTest::gtest_main)
+add_test(NAME radio_delay_tests COMMAND radio_delay_tests)
