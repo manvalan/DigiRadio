@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F3C0-0C1F-1158-2F09
+// uses-cert: stamp-file GOLD C7A8-38F5-FB6B-BBEC
 /// @file
 /// Change of the audio source.
 
@@ -14,11 +14,14 @@ SourceSelector::SourceSelector(ISourceRoute& route, IMute& mute,
 {
 }
 
-// uses-cert: stamp GOLD 14FD-9274-8612-2A0A
+// uses-cert: stamp GOLD 1360-2CA3-C72F-3F70
 std::expected<void, SourceError> SourceSelector::select(AudioSource source)
 {
     if (!analog_.analogOn()) {
         return std::unexpected(SourceError::AnalogOff);
+    }
+    if (source == current_) {
+        return {};
     }
     return switchMuted(source);
 }
