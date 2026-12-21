@@ -1,9 +1,12 @@
-// uses-cert: stamp-file GOLD B71F-ECE8-489F-594A
+// uses-cert: stamp-file GOLD E314-608D-7FCF-1D3C
 /// @file
 /// Tests of the table of alarms and of what fires when.
 #include <gtest/gtest.h>
 
 #include <cstddef>
+#include <cstdint>
+#include <utility>
+#include <vector>
 
 #include "alarm_test_constants.hpp"
 #include "svc/alarm_schedule.hpp"
@@ -114,6 +117,58 @@ TEST(AlarmSchedule, SkipsADisabledAlarmThatWouldBeDue)
     EXPECT_FALSE(schedule.due({0, kHour, 0}));
     EXPECT_TRUE(schedule.add(alarmAt(kHour, 0)));
     EXPECT_EQ(schedule.due({0, kHour, 0}), 1U);
+}
+
+/// Position and minutes of the next alarm, to compare them at once.
+// uses-cert: stamp GOLD C169-359B-936E-7030
+std::pair<std::size_t, std::uint32_t> nextAt(const AlarmSchedule& schedule,
+                                             svc::LocalTime now)
+{
+    const auto next = schedule.next(now);
+    EXPECT_TRUE(next);
+    const svc::NextAlarm found = next.value_or(svc::NextAlarm{});
+    return {found.index, found.minutesFromNow};
+}
+
+// uses-cert: stamp GOLD D930-706F-FBEB-5410
+TEST(AlarmSchedule, HasNoNextAlarmWhenNoneIsEnabled)
+{
+    AlarmSchedule schedule;
+    EXPECT_FALSE(schedule.next({0, 0, 0}));
+    EXPECT_TRUE(schedule.add(
+        alarmAt(kHour, 0, kEveryDay, svc::AlarmState::Disabled)));
+    EXPECT_FALSE(schedule.next({0, 0, 0}));
+}
+
+// uses-cert: stamp GOLD 58BD-6FCD-5BB6-D1D7
+TEST(AlarmSchedule, NamesTheSoonestAlarm)
+{
+    const AlarmSchedule schedule = three();
+    EXPECT_EQ(nextAt(schedule, {0, 1, 0}),
+              (std::pair<std::size_t, std::uint32_t>{1, 0}));
+    EXPECT_EQ(nextAt(schedule, {0, 1, 1}),
+              (std::pair<std::size_t, std::uint32_t>{2, kMinutesToNextHour}));
+}
+
+// uses-cert: stamp GOLD CB5B-07C3-134C-8FA9
+TEST(AlarmSchedule, LooksPastTheEndOfSunday)
+{
+    AlarmSchedule schedule;
+    EXPECT_TRUE(schedule.add(alarmAt(kHour, kMinute, kMondayOnly)));
+    EXPECT_TRUE(schedule.add(alarmAt(kHour, kMinute, kSundayOnly)));
+    EXPECT_EQ(nextAt(schedule, {kSunday, kLastHour, kLastMinute}),
+              (std::pair<std::size_t, std::uint32_t>{0,
+                                                     kMinutesFromSundayEnd}));
+}
+
+// uses-cert: stamp GOLD BC6D-E0A6-11E1-9782
+TEST(AlarmSchedule, PrefersTheFirstOfTwoAtTheSameTime)
+{
+    AlarmSchedule schedule;
+    EXPECT_TRUE(schedule.add(alarmAt(kHour, 0)));
+    EXPECT_TRUE(schedule.add(alarmAt(kHour, 0)));
+    EXPECT_EQ(nextAt(schedule, {0, kHour, 0}),
+              (std::pair<std::size_t, std::uint32_t>{0, 0}));
 }
 
 }  // namespace

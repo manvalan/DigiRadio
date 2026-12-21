@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B13E-57EF-A5A9-9A53
+// uses-cert: stamp-file GOLD 384F-907C-B159-798A
 /// @file
 /// Values used by the tests of the alarms.
 #pragma once
@@ -42,5 +42,9 @@ inline constexpr std::uint32_t kWeekMinutes = 10080;
 inline constexpr std::uint32_t kMinutesFromSundayEnd = 451;
 
 inline constexpr std::size_t kCapacity = 8;
+
+inline constexpr int kSundayOnly = 0x40;
+/// From 01:01 to 02:00.
+inline constexpr std::uint32_t kMinutesToNextHour = 59;
 
 }  // namespace alarm_test

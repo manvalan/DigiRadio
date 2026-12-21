@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D60E-DFC0-126D-755E
+// uses-cert: stamp-file GOLD F98A-0C41-A913-0B3B
 /// @file
 /// Changes of the alarm table and what fires when.
 
@@ -11,13 +11,13 @@
 
 namespace svc {
 
-// uses-cert: stamp GOLD 0DE9-996A-0656-194D
+// uses-cert: stamp GOLD 0890-861B-227A-AEEF
 const std::vector<Alarm>& AlarmSchedule::alarms() const noexcept
 {
     return alarms_;
 }
 
-// uses-cert: stamp GOLD 22DC-AB8A-B9AD-09EB
+// uses-cert: stamp GOLD 715F-1EA9-7DFA-1CEA
 std::expected<void, AlarmScheduleError> AlarmSchedule::add(const Alarm& alarm)
 {
     if (alarms_.size() >= kMaxAlarms) {
@@ -27,7 +27,7 @@ std::expected<void, AlarmScheduleError> AlarmSchedule::add(const Alarm& alarm)
     return {};
 }
 
-// uses-cert: stamp GOLD 8FC0-41D8-3EC0-D47E
+// uses-cert: stamp GOLD D983-84ED-2221-DB2B
 std::expected<void, AlarmScheduleError> AlarmSchedule::removeAt(
     std::size_t index)
 {
@@ -38,7 +38,7 @@ std::expected<void, AlarmScheduleError> AlarmSchedule::removeAt(
     return {};
 }
 
-// uses-cert: stamp GOLD E4A6-FE56-BC64-F80B
+// uses-cert: stamp GOLD 980B-CD4B-F5B1-3CD8
 std::expected<void, AlarmScheduleError> AlarmSchedule::replaceAt(
     std::size_t index, const Alarm& alarm)
 {
@@ -49,7 +49,7 @@ std::expected<void, AlarmScheduleError> AlarmSchedule::replaceAt(
     return {};
 }
 
-// uses-cert: stamp GOLD AADF-6819-A7A5-25F2
+// uses-cert: stamp GOLD FEEB-E5C2-08E2-084D
 std::optional<std::size_t> AlarmSchedule::due(LocalTime now) const
 {
     for (std::size_t index = 0; index < alarms_.size(); ++index) {
@@ -58,6 +58,19 @@ std::optional<std::size_t> AlarmSchedule::due(LocalTime now) const
         }
     }
     return std::nullopt;
+}
+
+// uses-cert: stamp GOLD 763B-81D4-0AC3-F0D7
+std::optional<NextAlarm> AlarmSchedule::next(LocalTime now) const
+{
+    std::optional<NextAlarm> soonest;
+    for (std::size_t index = 0; index < alarms_.size(); ++index) {
+        const auto minutes = alarms_[index].minutesFrom(now);
+        if (minutes && (!soonest || *minutes < soonest->minutesFromNow)) {
+            soonest = NextAlarm{index, *minutes};
+        }
+    }
+    return soonest;
 }
 
 }  // namespace svc
