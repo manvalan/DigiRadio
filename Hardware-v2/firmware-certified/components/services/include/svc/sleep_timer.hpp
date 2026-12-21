@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F177-77F2-3901-992A
+// uses-cert: stamp-file GOLD 74AF-B29C-9E0C-881E
 /// @file
 /// Countdown to standby, with a fade out at its end.
 #pragma once
@@ -26,13 +26,17 @@ struct SleepStep {
 };
 
 /// Counts down to standby on a millisecond clock that may wrap at 2^32.
-// uses-cert: stamp GOLD 3901-F7CC-2BD9-7291
+// uses-cert: stamp GOLD 40EA-1E17-310A-0101
 class SleepTimer {
 public:
     /// Starts, or restarts, a sleep of 1 to kMaxSleepMinutes minutes. A
     /// refused request leaves the timer as it was.
     [[nodiscard]] std::expected<void, SleepError> start(
         std::uint32_t minutes, std::uint32_t nowMs);
+
+    /// Stops the sleep, also during the fade out. Restoring the volume is
+    /// up to the caller.
+    void cancel() noexcept;
 
     /// What to do now. Standby is answered once, then the timer is stopped.
     [[nodiscard]] SleepStep tick(std::uint32_t nowMs);

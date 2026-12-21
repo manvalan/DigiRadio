@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FB48-C342-864B-59FE
+// uses-cert: stamp-file GOLD 96B8-020E-E973-780B
 /// @file
 /// The sleep countdown.
 
@@ -8,7 +8,7 @@
 
 namespace svc {
 
-// uses-cert: stamp GOLD 984D-AB08-B65D-B68F
+// uses-cert: stamp GOLD 0538-D2A5-CC97-1836
 std::expected<void, SleepError> SleepTimer::start(std::uint32_t minutes,
                                                   std::uint32_t nowMs)
 {
@@ -19,10 +19,10 @@ std::expected<void, SleepError> SleepTimer::start(std::uint32_t minutes,
     return {};
 }
 
-// uses-cert: stamp GOLD 43CB-5B3F-7E95-6109
+// uses-cert: stamp GOLD 29EF-F038-3A66-7D97
 bool SleepTimer::active() const noexcept { return countdown_.has_value(); }
 
-// uses-cert: stamp GOLD 6DA1-3CE6-A647-2B71
+// uses-cert: stamp GOLD 4907-8BDF-E5CB-C8FC
 SleepStep SleepTimer::tick(std::uint32_t nowMs)
 {
     if (!countdown_) {
@@ -36,7 +36,7 @@ SleepStep SleepTimer::tick(std::uint32_t nowMs)
     return {SleepAction::Standby, 0};
 }
 
-// uses-cert: stamp GOLD EA0A-802D-C112-E2BF
+// uses-cert: stamp GOLD ED19-741A-B8DA-6D73
 SleepStep SleepTimer::stepBeforeEnd(std::uint32_t remainingMs)
 {
     if (remainingMs > kSleepFadeOutMs) {
@@ -47,5 +47,8 @@ SleepStep SleepTimer::stepBeforeEnd(std::uint32_t remainingMs)
             fadedMs * kSleepFadeOutFloorDb /
                 static_cast<int>(kSleepFadeOutMs)};
 }
+
+// uses-cert: stamp GOLD 1339-0865-706C-3D62
+void SleepTimer::cancel() noexcept { countdown_.reset(); }
 
 }  // namespace svc
