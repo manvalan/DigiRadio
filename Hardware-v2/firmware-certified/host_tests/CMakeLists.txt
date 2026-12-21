@@ -514,12 +514,14 @@ uses_certifier_check(PROJECT_DIR "${CMAKE_CURRENT_SOURCE_DIR}/..")
 
 add_library(dsp_core
   ../components/dsp_core/src/spi_frame.cpp
-  ../components/dsp_core/src/healthy_read.cpp)
+  ../components/dsp_core/src/healthy_read.cpp
+  ../components/dsp_core/src/fixed_point.cpp)
 target_include_directories(dsp_core PUBLIC ../components/dsp_core/include)
 
 add_executable(dsp_core_tests
   dsp_core/spi_frame_tests.cpp
   dsp_core/dsp_constants_tests.cpp
-  dsp_core/healthy_read_tests.cpp)
+  dsp_core/healthy_read_tests.cpp
+  dsp_core/fixed_point_tests.cpp)
 target_link_libraries(dsp_core_tests PRIVATE dsp_core GTest::gtest_main)
 add_test(NAME dsp_core_tests COMMAND dsp_core_tests)

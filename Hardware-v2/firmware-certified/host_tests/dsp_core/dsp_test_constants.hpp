@@ -1,9 +1,10 @@
-// uses-cert: stamp-file GOLD 64B4-6CAE-96E3-3B2D
+// uses-cert: stamp-file GOLD 34D4-5117-5C60-6FB0
 /// @file
 /// Expected values of the ADAU1452 host tests, kept here so that the test
 /// sources hold no number.
 #pragma once
 
+#include <array>
 #include <cstddef>
 #include <cstdint>
 
@@ -53,5 +54,30 @@ constexpr std::uint16_t kSilentLow = 0x0000;
 constexpr std::uint16_t kSilentHigh = 0xFFFF;
 constexpr std::uint16_t kNearLocked = 0x0061;
 constexpr std::uint16_t kOtherHealthy = 0x1234;
+
+/// Signed 8.24 words of SigmaStudio cells, repeated on purpose.
+constexpr std::int32_t kOneFixed = 0x01000000;
+constexpr std::int32_t kMinusOneFixed =
+    static_cast<std::int32_t>(0xFF000000U);
+constexpr std::int32_t kHalfFixed = 0x00800000;
+
+/// Linear values and gains given to the conversions.
+constexpr double kUnity = 1.0;
+constexpr double kMinusUnity = -1.0;
+constexpr double kUnityGainDb = 0.0;
+constexpr double kHalfGainDb = -6.0206;
+constexpr double kFarAboveRange = 200.0;
+constexpr double kFarBelowRange = -200.0;
+constexpr double kMaxAcceptedGainDb = 12.0;
+constexpr double kAboveMaxGainDb = 12.01;
+constexpr double kVeryLowGainDb = -200.0;
+
+/// Values inside the range, for the round trip.
+constexpr std::array<double, 5> kRoundTripValues{
+    0.1, -0.3333, 3.981, 127.5, -128.0};
+
+/// Accepted error of a converted gain, in LSB, and of a round trip.
+constexpr std::int32_t kGainToleranceLsb = 4;
+constexpr double kOneLsb = 0x1p-24;
 
 }  // namespace dsp::test

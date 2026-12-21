@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2218-634F-A995-DE00
+// uses-cert: stamp-file GOLD 237F-D57C-248D-0248
 /// @file
 /// Register addresses, memory zones and limits of the ADAU1452 (data sheet
 /// Rev. D). Values only: no function lives here.
@@ -86,5 +86,18 @@ constexpr unsigned kByteBits = 8;
 
 /// Mask of the low byte of a word.
 constexpr std::uint16_t kByteMask = 0xFF;
+
+/// Fraction bits of the signed 8.24 format of the parameter cells
+/// (SIGMASTUDIOTYPE_8_24): 1.0 is 0x01000000.
+constexpr int kFixedFractionBits = 24;
+
+/// Base of the decibel to linear conversion.
+constexpr double kDbBase = 10.0;
+
+/// Decibels per decade of amplitude: linear = base^(dB / divisor).
+constexpr double kDbDivisor = 20.0;
+
+/// Highest gain accepted for a parameter cell, in dB.
+constexpr double kMaxGainDb = 12.0;
 
 }  // namespace dsp
