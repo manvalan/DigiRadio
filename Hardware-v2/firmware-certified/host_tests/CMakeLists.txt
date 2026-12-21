@@ -559,6 +559,73 @@ execute_process(COMMAND uses-certifier cmake-module
 include(${USES_CERTIFIER_MODULE})
 uses_certifier_check(PROJECT_DIR "${CMAKE_CURRENT_SOURCE_DIR}/..")
 
+add_library(dsp_core
+  ../components/dsp_core/src/adau_boot.cpp
+  ../components/dsp_core/src/adau_registers.cpp
+  ../components/dsp_core/src/audio_controls.cpp
+  ../components/dsp_core/src/dsp_run_state.cpp
+  ../components/dsp_core/src/fixed_point.cpp
+  ../components/dsp_core/src/healthy_read.cpp
+  ../components/dsp_core/src/i2s_option.cpp
+  ../components/dsp_core/src/program_image.cpp
+  ../components/dsp_core/src/program_loader.cpp
+  ../components/dsp_core/src/register_span.cpp
+  ../components/dsp_core/src/safeload.cpp
+  ../components/dsp_core/src/safeload_writer.cpp
+  ../components/dsp_core/src/spi_frame.cpp
+  ../components/dsp_core/src/volume_ramp.cpp)
+target_include_directories(dsp_core PUBLIC ../components/dsp_core/include)
+
+add_executable(dsp_core_tests
+  dsp_core/adau_boot_tests.cpp
+  dsp_core/adau_registers_tests.cpp
+  dsp_core/audio_controls_tests.cpp
+  dsp_core/dsp_constants_tests.cpp
+  dsp_core/fixed_point_tests.cpp
+  dsp_core/healthy_read_tests.cpp
+  dsp_core/i2s_option_tests.cpp
+  dsp_core/program_image_tests.cpp
+  dsp_core/program_loader_tests.cpp
+  dsp_core/safeload_tests.cpp
+  dsp_core/safeload_writer_tests.cpp
+  dsp_core/spi_frame_tests.cpp)
+target_link_libraries(dsp_core_tests PRIVATE dsp_core GTest::gtest_main)
+add_test(NAME dsp_core_tests COMMAND dsp_core_tests)
+
+# The committed DSP program image: the tests read it and check its digest,
+# and it must be what the converter makes from the committed export.
+set(DSP_PROGRAM_V5
+  ${CMAKE_CURRENT_SOURCE_DIR}/../components/dsp_core/data/dsp_program_v5.bin)
+set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS
+  ${DSP_PROGRAM_V5})
+file(SHA256 ${DSP_PROGRAM_V5} DSP_PROGRAM_V5_SHA256)
+target_compile_definitions(dsp_core_tests PRIVATE
+  DSP_PROGRAM_V5_PATH="${DSP_PROGRAM_V5}"
+  DSP_PROGRAM_V5_SHA256="${DSP_PROGRAM_V5_SHA256}")
+
+find_package(Python3 REQUIRED COMPONENTS Interpreter)
+set(DSP_IMAGE_TOOLS ${CMAKE_CURRENT_SOURCE_DIR}/../tools/dsp_image)
+add_test(NAME dsp_image_converter_tests
+  COMMAND ${Python3_EXECUTABLE} -I ${DSP_IMAGE_TOOLS}/test_make_dsp_image.py)
+add_test(NAME dsp_image_generate
+  COMMAND ${Python3_EXECUTABLE} -I ${DSP_IMAGE_TOOLS}/make_dsp_image.py
+          --output ${CMAKE_CURRENT_BINARY_DIR}/dsp_program_v5.bin)
+set_tests_properties(dsp_image_generate PROPERTIES FIXTURES_SETUP dsp_image)
+add_test(NAME dsp_image_reproducible
+  COMMAND ${CMAKE_COMMAND} -E compare_files
+          ${CMAKE_CURRENT_BINARY_DIR}/dsp_program_v5.bin ${DSP_PROGRAM_V5})
+set_tests_properties(dsp_image_reproducible PROPERTIES
+  FIXTURES_REQUIRED dsp_image)
+
+# The committed cell map must be what the generator makes from the export.
+set(DSP_CELL_MAP
+  ${CMAKE_CURRENT_SOURCE_DIR}/../components/dsp_core/include/dsp/cell_map_v5_constants.hpp)
+add_test(NAME dsp_cell_map_converter_tests
+  COMMAND ${Python3_EXECUTABLE} -I ${DSP_IMAGE_TOOLS}/test_make_cell_map.py)
+add_test(NAME dsp_cell_map_reproducible
+  COMMAND ${Python3_EXECUTABLE} -I ${DSP_IMAGE_TOOLS}/make_cell_map.py
+          --output ${CMAKE_CURRENT_BINARY_DIR}/cell_map_v5_constants.hpp
+          --compare ${DSP_CELL_MAP})
 # Pin probe.
 target_sources(platform_core PRIVATE
   ../components/platform_core/src/probe_request.cpp
