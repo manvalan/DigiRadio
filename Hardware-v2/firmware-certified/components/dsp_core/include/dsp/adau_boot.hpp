@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0345-9972-761D-3189
+// uses-cert: stamp-file GOLD EFB2-30B4-FD73-2859
 /// @file
 /// Start of the ADAU1452 with its slave port in SPI mode.
 #pragma once
@@ -26,7 +26,7 @@ struct BootPorts {
 };
 
 /// Resets the chip and selects SPI on its slave port.
-// uses-cert: stamp GOLD F385-BB09-EEEF-CC8A
+// uses-cert: stamp GOLD DD38-002A-3CD8-468D
 class AdauBoot {
 public:
     /// Uses the registers and ports, which must outlive this object.
@@ -34,10 +34,13 @@ public:
     AdauBoot(AdauRegisters& registers, BootPorts ports) noexcept
         : registers_(registers), ports_(ports) {}
 
-    /// Resets the chip with SELFBOOT low, waits for the PLL and toggles the
-    /// slave select. The port then stays in SPI mode until the next reset.
-    /// Refuses with NotPowered, touching nothing, while the analog supply is
-    /// off. The first failing step ends the sequence.
+    /// Resets the chip with SELFBOOT low, waits for the PLL, floats SELFBOOT
+    /// and toggles the slave select. The port then stays in SPI mode until
+    /// the next reset. Refuses with NotPowered, touching nothing, while the
+    /// analog supply is off. The first failing step ends the sequence.
+    ///
+    /// Success is never a diagnostic "pass": nothing is read from the chip.
+    /// The pass belongs to the loader, which reads PLL_LOCK and CORE_STATUS.
     std::expected<void, DspError> enterSpiMode();
 
 private:

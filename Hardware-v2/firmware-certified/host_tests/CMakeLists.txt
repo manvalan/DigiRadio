@@ -59,6 +59,9 @@ add_library(boot_core
   ../components/boot_core/src/safe_slot.cpp
   ../components/boot_core/src/confirm_cycle.cpp
   ../components/boot_core/src/application.cpp
+  ../components/boot_core/src/credential_presence.cpp
+  ../components/boot_core/src/network_stack_status.cpp
+  ../components/boot_core/src/no_credentials_policy.cpp
   ../components/boot_core/src/app_identity.cpp)
 target_include_directories(boot_core PUBLIC ../components/boot_core/include)
 
@@ -197,7 +200,8 @@ add_library(boot_shell_logic
   ../components/boot_shell/src/self_test_runner.cpp
   ../components/boot_shell/src/confirm_task.cpp
   ../components/boot_shell/src/periodic_task.cpp
-  ../components/boot_shell/src/health_bridge.cpp)
+  ../components/boot_shell/src/health_bridge.cpp
+  ../components/boot_shell/src/network_stack.cpp)
 target_include_directories(boot_shell_logic PUBLIC
   ../components/boot_shell/include)
 target_link_libraries(boot_shell_logic PUBLIC boot_core)
@@ -596,7 +600,8 @@ add_library(dsp_core
   ../components/dsp_core/src/safeload_writer.cpp
   ../components/dsp_core/src/spi_adau_bus.cpp
   ../components/dsp_core/src/spi_frame.cpp
-  ../components/dsp_core/src/volume_ramp.cpp)
+  ../components/dsp_core/src/volume_ramp.cpp
+  ../components/dsp_core/src/volume_readback.cpp)
 target_include_directories(dsp_core PUBLIC ../components/dsp_core/include)
 target_link_libraries(dsp_core PUBLIC platform_core)
 
@@ -1199,6 +1204,16 @@ target_include_directories(i2s_link_io_tests PRIVATE platform_core)
 target_link_libraries(i2s_link_io_tests PRIVATE aio_lib GTest::gtest_main)
 add_test(NAME i2s_link_io_tests COMMAND i2s_link_io_tests)
 
+add_executable(network_stack_tests boot_shell/network_stack_tests.cpp)
+target_link_libraries(network_stack_tests PRIVATE boot_shell_fakes
+  GTest::gtest_main)
+add_test(NAME network_stack_tests COMMAND network_stack_tests)
+
+add_executable(no_credentials_policy_tests
+  boot_core/no_credentials_policy_tests.cpp)
+target_link_libraries(no_credentials_policy_tests PRIVATE boot_core
+  GTest::gtest_main)
+add_test(NAME no_credentials_policy_tests COMMAND no_credentials_policy_tests)
 # ---- audio_shell (chapter 8.4) ----
 add_library(aio_shell_logic ../components/audio_shell/src/esp_i2s_link.cpp)
 target_include_directories(aio_shell_logic PUBLIC

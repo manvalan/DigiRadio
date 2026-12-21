@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 426D-C101-0166-1381
+// uses-cert: stamp-file GOLD 5ED6-5702-151D-7A61
 /// @file
 /// Volume, mute and source commands of the DSP program.
 
@@ -8,14 +8,17 @@
 
 namespace dsp {
 
-// uses-cert: stamp GOLD F973-1EB1-B6B1-4EBF
+// uses-cert: stamp GOLD 2B11-795C-8408-55D8
 std::expected<void, DspError> AudioControls::setVolume(double db)
 {
-    return requireRunning().and_then(
-        [this, db] { return ramp_.rampTo(db); });
+    return requireRunning()
+        .and_then([this] { return readMasterVolume(bus_); })
+        .and_then([this, db](const ChannelLevels& from) {
+            return ramp_.rampTo(from, db);
+        });
 }
 
-// uses-cert: stamp GOLD 79C9-2273-7ED5-0DF9
+// uses-cert: stamp GOLD 99F0-DEF4-C2A6-946C
 std::expected<void, DspError> AudioControls::mute()
 {
     return requireRunning().and_then([this] {
@@ -25,7 +28,7 @@ std::expected<void, DspError> AudioControls::mute()
     });
 }
 
-// uses-cert: stamp GOLD EDEC-16B9-1590-EF06
+// uses-cert: stamp GOLD E997-057B-C45D-106A
 std::expected<void, DspError> AudioControls::unmute()
 {
     return requireRunning()
@@ -35,14 +38,14 @@ std::expected<void, DspError> AudioControls::unmute()
         .transform([this] { muted_ = false; });
 }
 
-// uses-cert: stamp GOLD 4CE9-4F3F-5B54-E108
+// uses-cert: stamp GOLD 01C4-C4B8-0567-3468
 std::expected<void, DspError> AudioControls::selectSource(SourceIndex source)
 {
     return requireRunning().and_then(
         [this, source] { return switchMuted(source); });
 }
 
-// uses-cert: stamp GOLD 64A2-8BD6-A342-16F7
+// uses-cert: stamp GOLD 1A07-643D-5F97-0BD3
 std::expected<void, DspError> AudioControls::requireRunning() const
 {
     if (!runState_.running()) {
@@ -51,7 +54,7 @@ std::expected<void, DspError> AudioControls::requireRunning() const
     return {};
 }
 
-// uses-cert: stamp GOLD 47F2-FB69-7F59-8DDA
+// uses-cert: stamp GOLD 5C5D-603F-A950-315E
 std::expected<void, DspError> AudioControls::switchMuted(SourceIndex source)
 {
     const auto switched =
