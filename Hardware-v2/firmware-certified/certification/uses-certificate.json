@@ -22,13 +22,13 @@
   "level": "gold",
   "summary": {
     "module": {
-      "gold": 486
+      "gold": 491
     },
     "class": {
-      "gold": 514
+      "gold": 517
     },
     "function": {
-      "gold": 2051
+      "gold": 2068
     }
   },
   "failures": {},
@@ -20885,11 +20885,11 @@
       "language": "cpp",
       "lines": [
         2,
-        31
+        37
       ],
-      "sha256": "3c7d6c8fe44a65a9ec74ac2da5fbce828614752d60aa4924bf2cdef981e9f9e6",
+      "sha256": "db2da142e627529863977a28a75ee0164898226a7a01e99f8129a50b4ba8c718",
       "metrics": {
-        "length_lines": 29,
+        "length_lines": 35,
         "max_line_width": 74,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -20900,7 +20900,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "BD36-E245-5AE9-07CC",
+      "stamp": "584E-35A9-91E7-AFF8",
       "children": [
         {
           "kind": "function",
@@ -20908,12 +20908,12 @@
           "path": "components/boot_shell/include/boot_shell/nvs_namespaces.hpp",
           "language": "cpp",
           "lines": [
-            22,
-            26
+            25,
+            29
           ],
-          "sha256": "c2889372d20315282c836a434bd87268d6fb231d54bb677a8743c47c24fbcbfa",
+          "sha256": "c5795152bac5421d00db4451abbe3030d9c856abf2130637449ae46892a68fd3",
           "metrics": {
-            "cyclomatic_complexity": 3,
+            "cyclomatic_complexity": 4,
             "parameter_count": 1,
             "length_lines": 5,
             "max_line_width": 71,
@@ -20934,7 +20934,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "DC56-7101-41DB-50D0",
+          "stamp": "EEC5-105C-95EA-CA3D",
           "children": []
         }
       ]
@@ -36500,8 +36500,8 @@
       "path": "components/services/include/svc/station_store_port.hpp",
       "language": "cpp",
       "lines": [
-        1,
-        35
+        2,
+        37
       ],
       "sha256": "5a16f00cb74852dbc18d93d9a26f325c5c09f302123016675ece57555951b3c9",
       "metrics": {
@@ -36524,8 +36524,8 @@
           "path": "components/services/include/svc/station_store_port.hpp",
           "language": "cpp",
           "lines": [
-            14,
-            33
+            16,
+            35
           ],
           "sha256": "92595e90363e1d82708c2af9e6f4880e0cccdbb7b01a1bdcb02cc84d3e90d7d1",
           "metrics": {
@@ -39502,6 +39502,270 @@
               "level": "gold",
               "certified": true,
               "stamp": "76A0-EC5F-DE82-1078",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/services_shell/include/svc_shell/nvs_services_store.hpp",
+      "path": "components/services_shell/include/svc_shell/nvs_services_store.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        43
+      ],
+      "sha256": "52867418c076773b80d771cfc0fea59b892749432b5296bec0838e739c0d17f5",
+      "metrics": {
+        "length_lines": 41,
+        "max_line_width": 80,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "6B39-0A34-4B36-291C",
+      "children": [
+        {
+          "kind": "class",
+          "name": "svc_shell::NvsServicesStore",
+          "path": "components/services_shell/include/svc_shell/nvs_services_store.hpp",
+          "language": "cpp",
+          "lines": [
+            24,
+            41
+          ],
+          "sha256": "9555b634793b7031c8c947c1485f437dc82906d6a2a8591341c1a1d1bd72e503",
+          "metrics": {
+            "field_count": 1,
+            "method_count": 3,
+            "length_lines": 18,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 7
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "33A8-1976-92C1-ED0C",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/services_shell/include/svc_shell/services_shell_constants.hpp",
+      "path": "components/services_shell/include/svc_shell/services_shell_constants.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        13
+      ],
+      "sha256": "b85a94311459926c94f6dfd98a0169cbe97b22ea507d1b7204bc2f864f95c936",
+      "metrics": {
+        "length_lines": 12,
+        "max_line_width": 67,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "74E2-811B-4917-812D",
+      "children": []
+    },
+    {
+      "kind": "module",
+      "name": "components/services_shell/src/nvs_services_store.cpp",
+      "path": "components/services_shell/src/nvs_services_store.cpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        55
+      ],
+      "sha256": "27aaed4c9908bdabea7e436982f8ebce4989191edbb198603aaba3a69b1f5398",
+      "metrics": {
+        "length_lines": 50,
+        "max_line_width": 72,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "92E8-22E3-5387-F6B0",
+      "children": [
+        {
+          "kind": "function",
+          "name": "svc_shell::readErrorOf",
+          "path": "components/services_shell/src/nvs_services_store.cpp",
+          "language": "cpp",
+          "lines": [
+            13,
+            18
+          ],
+          "sha256": "c3d624d09202fe2d26c8481b932744bc54c1e62e3f4f80f9ec181a6b8a939f50",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 1,
+            "length_lines": 6,
+            "max_line_width": 65,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "298D-229C-A52C-1F3F",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "svc_shell::NvsServicesStore",
+          "path": "components/services_shell/src/nvs_services_store.cpp",
+          "language": "cpp",
+          "lines": [
+            21,
+            53
+          ],
+          "sha256": "f1411fc37b8f49c016350a29f3d86a661edc7b4ed551458370cb578841bc3b60",
+          "metrics": {
+            "length_lines": 31
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "DE91-AD2A-6640-F867",
+          "children": [
+            {
+              "kind": "function",
+              "name": "svc_shell::NvsServicesStore::NvsServicesStore",
+              "path": "components/services_shell/src/nvs_services_store.cpp",
+              "language": "cpp",
+              "lines": [
+                21,
+                24
+              ],
+              "sha256": "35c42c74e04bd9acaa775fe59cee9c0688caa0a780bde9d4351fd37e4dccb27d",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 4,
+                "max_line_width": 72,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "2DEA-9052-D4BF-E5C0",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "svc_shell::NvsServicesStore::read",
+              "path": "components/services_shell/src/nvs_services_store.cpp",
+              "language": "cpp",
+              "lines": [
+                28,
+                40
+              ],
+              "sha256": "eca2f35e0baf55eba94ea1d389fa2fc96cf477e1db3f2111f99867f1f332f795",
+              "metrics": {
+                "cyclomatic_complexity": 3,
+                "parameter_count": 1,
+                "length_lines": 13,
+                "max_line_width": 60,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 3,
+                "boolean_parameters": 0,
+                "activated_objects": 4,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "F932-EC8E-4844-938F",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "svc_shell::NvsServicesStore::write",
+              "path": "components/services_shell/src/nvs_services_store.cpp",
+              "language": "cpp",
+              "lines": [
+                43,
+                53
+              ],
+              "sha256": "4edd682354c3f2535651fd0b2d01a47522c5511b47b0481fbcf4d8ad05c7a523",
+              "metrics": {
+                "cyclomatic_complexity": 3,
+                "parameter_count": 2,
+                "length_lines": 11,
+                "max_line_width": 61,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 3,
+                "boolean_parameters": 0,
+                "activated_objects": 3,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "B82A-BF25-944A-2528",
               "children": []
             }
           ]
@@ -77531,11 +77795,11 @@
       "language": "cpp",
       "lines": [
         2,
-        228
+        236
       ],
-      "sha256": "3752557d971d15617f12ddb7b6166db80fdc65e3877648521bae956e7ca940d1",
+      "sha256": "b160fe5e7f1f5b8faadbbdffecd52d56bf1240a91cd9e067fce034292e28be64",
       "metrics": {
-        "length_lines": 209,
+        "length_lines": 216,
         "max_line_width": 80,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -77546,7 +77810,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "A589-CF91-C92F-ACAF",
+      "stamp": "5C84-C81E-7DA4-C84A",
       "children": [
         {
           "kind": "function",
@@ -77682,12 +77946,47 @@
         },
         {
           "kind": "function",
-          "name": "TEST(NvsNamespaces,TheSafeAndUnknownNamespacesAreNot)",
+          "name": "TEST(NvsNamespaces,TheServicesNamespaceIsWritableAndIsNotTheSafeOne)",
           "path": "host_tests/boot_shell/nvs_blob_store_tests.cpp",
           "language": "cpp",
           "lines": [
             70,
-            76
+            75
+          ],
+          "sha256": "fc275a56c6d83aab5a8b27dcd1a11b3efa6b274e6d2f4ec108b3e007eca67ddf",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 6,
+            "max_line_width": 75,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "A078-3E1D-90AA-AB16",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(NvsNamespaces,TheSafeAndUnknownNamespacesAreNot)",
+          "path": "host_tests/boot_shell/nvs_blob_store_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            78,
+            84
           ],
           "sha256": "277f1fc0440f60cc0fa51cf296e676a28aa94c9de4ea2705165a97badf441a50",
           "metrics": {
@@ -77721,8 +78020,8 @@
           "path": "host_tests/boot_shell/nvs_blob_store_tests.cpp",
           "language": "cpp",
           "lines": [
-            79,
-            85
+            87,
+            93
           ],
           "sha256": "a1f3aa631bb3a0e6bf33fb656dd3a92189d6c0b394d6eb8d9808842910e9b1aa",
           "metrics": {
@@ -77756,8 +78055,8 @@
           "path": "host_tests/boot_shell/nvs_blob_store_tests.cpp",
           "language": "cpp",
           "lines": [
-            88,
-            98
+            96,
+            106
           ],
           "sha256": "08a421fda6eb56a5339deeb5bbbfc7334aef910f411e4d7bcd28b0960312d578",
           "metrics": {
@@ -77791,8 +78090,8 @@
           "path": "host_tests/boot_shell/nvs_blob_store_tests.cpp",
           "language": "cpp",
           "lines": [
-            101,
-            107
+            109,
+            115
           ],
           "sha256": "83affaca56b3b84350390e51d84c4ddb8c99ae7649af4d142e90d4a865db81a3",
           "metrics": {
@@ -77826,8 +78125,8 @@
           "path": "host_tests/boot_shell/nvs_blob_store_tests.cpp",
           "language": "cpp",
           "lines": [
-            110,
-            118
+            118,
+            126
           ],
           "sha256": "7b97433689dfab22532ab7003ae1123225762777f78c3404ba232692a2177fd7",
           "metrics": {
@@ -77861,8 +78160,8 @@
           "path": "host_tests/boot_shell/nvs_blob_store_tests.cpp",
           "language": "cpp",
           "lines": [
-            121,
-            129
+            129,
+            137
           ],
           "sha256": "89e4abe17f47a5f01bd049cfee01b0da45e6f7d13d4369ebd9ab3cdb010041c8",
           "metrics": {
@@ -77896,8 +78195,8 @@
           "path": "host_tests/boot_shell/nvs_blob_store_tests.cpp",
           "language": "cpp",
           "lines": [
-            132,
-            141
+            140,
+            149
           ],
           "sha256": "8db7f121220400e6a6094a36703e1d3039acb65f7bbf9820997b8bd6e13fda52",
           "metrics": {
@@ -77931,8 +78230,8 @@
           "path": "host_tests/boot_shell/nvs_blob_store_tests.cpp",
           "language": "cpp",
           "lines": [
-            144,
-            154
+            152,
+            162
           ],
           "sha256": "69b3a2d9566071c4ebedbf743ef53047e6813200e2a135d7aec63018cf0af9fb",
           "metrics": {
@@ -77966,8 +78265,8 @@
           "path": "host_tests/boot_shell/nvs_blob_store_tests.cpp",
           "language": "cpp",
           "lines": [
-            157,
-            166
+            165,
+            174
           ],
           "sha256": "7ab682d4c8e4ed1883efdbcd0bdd2388c78f4f5627c84bad469e533a6e486e32",
           "metrics": {
@@ -78001,8 +78300,8 @@
           "path": "host_tests/boot_shell/nvs_blob_store_tests.cpp",
           "language": "cpp",
           "lines": [
-            169,
-            179
+            177,
+            187
           ],
           "sha256": "6235e3b7f50660f0eece167d374674993599d7b236543f142c4d401d1fb29def",
           "metrics": {
@@ -78036,8 +78335,8 @@
           "path": "host_tests/boot_shell/nvs_blob_store_tests.cpp",
           "language": "cpp",
           "lines": [
-            182,
-            185
+            190,
+            193
           ],
           "sha256": "340a3d89e7941ef243be94d1e1aaac94da8a21f559c98f5abdb48d5c092f4322",
           "metrics": {
@@ -78071,8 +78370,8 @@
           "path": "host_tests/boot_shell/nvs_blob_store_tests.cpp",
           "language": "cpp",
           "lines": [
-            188,
-            202
+            196,
+            210
           ],
           "sha256": "b17fabc174b722fb71aefa3eb6a8b06f743fa150e348d285a3618c6137ee58f3",
           "metrics": {
@@ -78106,8 +78405,8 @@
           "path": "host_tests/boot_shell/nvs_blob_store_tests.cpp",
           "language": "cpp",
           "lines": [
-            205,
-            217
+            213,
+            225
           ],
           "sha256": "cec22ad3d4028a88aed16b8fcfcd61dcfca6d8727c2eac3fb04cd47d78c64115",
           "metrics": {
@@ -78141,8 +78440,8 @@
           "path": "host_tests/boot_shell/nvs_blob_store_tests.cpp",
           "language": "cpp",
           "lines": [
-            220,
-            228
+            228,
+            236
           ],
           "sha256": "79602a38099d1ce2dfdb50b457a445bd81c85ab1e141744ff81d035bd2f9f4f5",
           "metrics": {
@@ -94887,7 +95186,7 @@
       "language": "cpp",
       "lines": [
         2,
-        223
+        224
       ],
       "sha256": "9edeb937bf5a1e8a6d107f7a4b42cbe83ff45db21573b6d521eaf0c29e24bdba",
       "metrics": {
@@ -95400,8 +95699,8 @@
           "path": "host_tests/services/station_store_tests.cpp",
           "language": "cpp",
           "lines": [
-            212,
-            223
+            213,
+            224
           ],
           "sha256": "01204e63bf809c0bcd95261b6e4d5b96c0390e611c349ab25439ddf6c64d57be",
           "metrics": {
@@ -95796,6 +96095,503 @@
           "children": []
         }
       ]
+    },
+    {
+      "kind": "module",
+      "name": "host_tests/services_shell/nvs_services_store_tests.cpp",
+      "path": "host_tests/services_shell/nvs_services_store_tests.cpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        169
+      ],
+      "sha256": "9e80409de85a4c252c898fd9c774712b19e6b113b59d2c539de8dc48f00a30d8",
+      "metrics": {
+        "length_lines": 155,
+        "max_line_width": 77,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "74D8-E6B1-4625-A783",
+      "children": [
+        {
+          "kind": "function",
+          "name": "TEST(ReadErrorOf,ABlobLongerThanTheBufferIsTooLarge)",
+          "path": "host_tests/services_shell/nvs_services_store_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            32,
+            36
+          ],
+          "sha256": "48ae45e4da140d222a7b518735e0233e2042bdf487e2cc4fa762aeb47920af84",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 5,
+            "max_line_width": 58,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "2904-418F-BE08-1795",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(ReadErrorOf,EveryOtherFailureIsAFailedRead)",
+          "path": "host_tests/services_shell/nvs_services_store_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            39,
+            47
+          ],
+          "sha256": "86dac7bcd84af0432a79f70613cccbe889bd2b00f2b28fc452bdc23a2e0e6f07",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 2,
+            "length_lines": 9,
+            "max_line_width": 73,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "8C60-ADB3-5E5B-2D62",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "NvsServicesStoreFixture",
+          "path": "host_tests/services_shell/nvs_services_store_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            51,
+            55
+          ],
+          "sha256": "ef3229364507dc3154d1b5f582607d8eeb9b2dd35d94aa50bec90924254fd84d",
+          "metrics": {
+            "field_count": 2,
+            "method_count": 0,
+            "length_lines": 5,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "595E-D44A-BFC1-90A4",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST_F(NvsServicesStoreFixture,ReadsOnlyInTheServicesNamespace)",
+          "path": "host_tests/services_shell/nvs_services_store_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            58,
+            65
+          ],
+          "sha256": "604c2cfe46aa2ac92cf39746a3f6b9cb7299c421a2479365b12cbb26334d9513",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 8,
+            "max_line_width": 64,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "B281-6470-F6B4-1401",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST_F(NvsServicesStoreFixture,AMissingKeyReadsAsNothing)",
+          "path": "host_tests/services_shell/nvs_services_store_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            68,
+            74
+          ],
+          "sha256": "871c0645420abcb2f0a44ced1e904278ee4ed4f80b45a40069dd1e964ca43d90",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 7,
+            "max_line_width": 58,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "6311-A05C-C328-74FC",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST_F(NvsServicesStoreFixture,ReadReturnsExactlyTheStoredBytes)",
+          "path": "host_tests/services_shell/nvs_services_store_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            77,
+            86
+          ],
+          "sha256": "461320f5769b7ff3301ab60c2ac22976cca031d06f7b99f98d93b816a79bb505",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 10,
+            "max_line_width": 65,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "98D1-A178-B832-920A",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST_F(NvsServicesStoreFixture,AReadFaultIsAFailedRead)",
+          "path": "host_tests/services_shell/nvs_services_store_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            89,
+            97
+          ],
+          "sha256": "0c8709229de8b9c63600bb3bbfd08e5258792734242432552dfc0f11469dde8f",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 9,
+            "max_line_width": 62,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "49E1-FB0A-D35D-8615",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST_F(NvsServicesStoreFixture,AStoredValueOverTheMaximumIsTooLarge)",
+          "path": "host_tests/services_shell/nvs_services_store_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            100,
+            109
+          ],
+          "sha256": "4fabf5e2a553263798edcc5c00618009d083f5d9869a92b36fa26b26dbd61424",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 10,
+            "max_line_width": 69,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "6DBE-72F4-F785-53FE",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST_F(NvsServicesStoreFixture,AWrittenValueIsCommittedInDrSvcAndReadBack)",
+          "path": "host_tests/services_shell/nvs_services_store_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            112,
+            124
+          ],
+          "sha256": "a1ae7ab3daf39b8d5ad36fd5036c0777544306bf74bf2231f925ad82f6e7bd2d",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 13,
+            "max_line_width": 75,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "8A27-6E5D-CFB2-B7E8",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST_F(NvsServicesStoreFixture,AValueOfTheMaximumLengthIsStored)",
+          "path": "host_tests/services_shell/nvs_services_store_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            127,
+            133
+          ],
+          "sha256": "1702909cee95d59889ec5940c283c40e316a6d17dd249695654867a59bd17930",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 7,
+            "max_line_width": 77,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "0BDE-8D3B-4152-2F6A",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST_F(NvsServicesStoreFixture,AValueOverTheMaximumIsRefusedUntouched)",
+          "path": "host_tests/services_shell/nvs_services_store_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            136,
+            147
+          ],
+          "sha256": "0d24e52a8df511df9ff59c918415ff5c51e90974042f279226142c7e8f29cb2a",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 12,
+            "max_line_width": 71,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "2B5F-3D43-C5C7-3BC9",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST_F(NvsServicesStoreFixture,AFailedStoreIsAFailedWrite)",
+          "path": "host_tests/services_shell/nvs_services_store_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            150,
+            158
+          ],
+          "sha256": "f1f0685d20866f743e8c78a29e4308949adabb2a4601976f9785a9beee5cb4f3",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 9,
+            "max_line_width": 62,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "9A37-FECC-6B64-C790",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST_F(NvsServicesStoreFixture,AFailedCommitIsAFailedWrite)",
+          "path": "host_tests/services_shell/nvs_services_store_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            161,
+            169
+          ],
+          "sha256": "707efd374e76c0d5ccdbd2881b5d90de5c6b6e23f27117db3f2c0fbbdfb9cf35",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 9,
+            "max_line_width": 65,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "1A0E-A6A8-A690-87D7",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "host_tests/services_shell/services_shell_test_constants.hpp",
+      "path": "host_tests/services_shell/services_shell_test_constants.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        17
+      ],
+      "sha256": "33aada0d623d3531d6d1392a33582fed34cf997d92a966a0b7c5f52329ed6a3b",
+      "metrics": {
+        "length_lines": 16,
+        "max_line_width": 60,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "829D-BBF6-C2FC-EC0B",
+      "children": []
     },
     {
       "kind": "module",
@@ -97464,5 +98260,5 @@
       ]
     }
   ],
-  "certificate_id": "C816-8A30-C50E-5AEC"
+  "certificate_id": "92AE-E6BF-CE9D-56A5"
 }
