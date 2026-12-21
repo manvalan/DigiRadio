@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 83BC-C7C2-85BD-42C2
+// uses-cert: stamp-file GOLD 226C-7C4E-8733-00B4
 /// @file
 /// Host tests of the bytes of the FM commands.
 
@@ -28,10 +28,22 @@ bool tunes(
 }  // namespace
 
 /// FM_TUNE_FREQ carries the frequency low byte first, antcap automatic.
-// uses-cert: stamp GOLD F182-7D36-2418-575F
+// uses-cert: stamp GOLD 7230-0260-9C18-9D60
 TEST(FmCommand, TuneHasTheLegacyBytes)
 {
     EXPECT_TRUE(tunes(radio_test::kLowKhz, radio_test::kTuneLowBytes));
     EXPECT_TRUE(tunes(radio_test::kMidKhz, radio_test::kTuneMidBytes));
     EXPECT_TRUE(tunes(radio_test::kHighKhz, radio_test::kTuneHighBytes));
+}
+
+/// FM_RSQ_STATUS has one argument, whose bit 0 clears the STC interrupt.
+// uses-cert: stamp GOLD 0168-3C5E-B475-BA21
+TEST(FmCommand, RsqStatusSendsStcAckOnlyWhenAsked)
+{
+    EXPECT_TRUE(std::ranges::equal(
+        radio::fmRsqStatus(radio::StcAck::Keep).bytes(),
+        radio_test::kRsqKeepBytes));
+    EXPECT_TRUE(std::ranges::equal(
+        radio::fmRsqStatus(radio::StcAck::Clear).bytes(),
+        radio_test::kRsqClearBytes));
 }

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3D29-96E8-81C0-D743
+// uses-cert: stamp-file GOLD 10EC-EFA6-AFF2-1CD1
 /// @file
 /// Values that the FM host tests expect, worked out from the datasheet
 /// (AN649) and the legacy driver, not from the code under test.
@@ -34,5 +34,9 @@ constexpr std::array<std::uint8_t, kTuneLength> kTuneMidBytes = {
     0x30, 0x00, 0x10, 0x27, 0x00, 0x00, 0x00};
 constexpr std::array<std::uint8_t, kTuneLength> kTuneHighBytes = {
     0x30, 0x00, 0x30, 0x2A, 0x00, 0x00, 0x00};
+
+/// FM_RSQ_STATUS with and without STCACK (ARG1 bit 0).
+constexpr std::array<std::uint8_t, 2> kRsqKeepBytes = {0x32, 0x00};
+constexpr std::array<std::uint8_t, 2> kRsqClearBytes = {0x32, 0x01};
 
 }  // namespace radio_test

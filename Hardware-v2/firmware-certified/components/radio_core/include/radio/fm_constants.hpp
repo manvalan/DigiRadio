@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 88A8-A680-BD8A-834F
+// uses-cert: stamp-file GOLD 989F-48AF-EB7D-A37C
 /// @file
 /// Numbers of the FM side of the Si4684 (Silicon Labs AN649).
 #pragma once
@@ -25,5 +25,11 @@ constexpr std::uint16_t kFmAntCapAuto = 0;
 
 /// PROG_ID of FM_TUNE_FREQ: no HD program selected.
 constexpr std::uint8_t kFmProgramId = 0;
+
+/// Opcode of FM_RSQ_STATUS.
+constexpr std::uint8_t kOpFmRsqStatus = 0x32;
+
+/// ARG1 bit of FM_RSQ_STATUS that clears the latched STC interrupt.
+constexpr std::uint8_t kFmRsqStcAckBit = 0x01;
 
 }  // namespace radio
