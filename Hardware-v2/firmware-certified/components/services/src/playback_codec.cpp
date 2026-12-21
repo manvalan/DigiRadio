@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FC2D-C358-C9F3-3444
+// uses-cert: stamp-file GOLD 9DD6-D315-ADF3-8285
 /// @file
 /// Byte layout of the stored playback state.
 
@@ -38,6 +38,23 @@ std::optional<std::uint8_t> stationAt(std::span<const std::uint8_t> bytes)
     return bytes[kPlaybackStationOffset];
 }
 
+/// Checks that there is something, of a known version and of the right size.
+// uses-cert: stamp GOLD E742-4AFD-C500-97A5
+std::expected<void, PlaybackError> checkFrame(
+    std::span<const std::uint8_t> bytes)
+{
+    if (bytes.empty()) {
+        return std::unexpected(PlaybackError::Corrupt);
+    }
+    if (bytes[kPlaybackVersionOffset] != kPlaybackFormatVersion) {
+        return std::unexpected(PlaybackError::UnknownVersion);
+    }
+    if (bytes.size() != kPlaybackStoredBytes) {
+        return std::unexpected(PlaybackError::Corrupt);
+    }
+    return {};
+}
+
 }  // namespace
 
 // uses-cert: stamp GOLD 797A-3D9F-BDE0-188F
@@ -53,12 +70,13 @@ std::vector<std::uint8_t> PlaybackCodec::encode(const PlaybackState& state)
     return bytes;
 }
 
-// uses-cert: stamp GOLD 6A0F-5371-D634-9402
+// uses-cert: stamp GOLD 712C-1B84-BEB8-F6D1
 std::expected<PlaybackState, PlaybackError> PlaybackCodec::decode(
     std::span<const std::uint8_t> bytes)
 {
-    if (bytes.size() != kPlaybackStoredBytes) {
-        return std::unexpected(PlaybackError::Corrupt);
+    const std::expected<void, PlaybackError> frame = checkFrame(bytes);
+    if (!frame) {
+        return std::unexpected(frame.error());
     }
     return PlaybackState::create(
         stationAt(bytes),
