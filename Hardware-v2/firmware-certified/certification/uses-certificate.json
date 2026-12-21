@@ -22,13 +22,13 @@
   "level": "gold",
   "summary": {
     "module": {
-      "gold": 337
+      "gold": 340
     },
     "class": {
-      "gold": 354
+      "gold": 358
     },
     "function": {
-      "gold": 1342
+      "gold": 1351
     }
   },
   "failures": {},
@@ -6737,6 +6737,58 @@
     },
     {
       "kind": "module",
+      "name": "components/boot_core/include/boot/fallback_credential_source.hpp",
+      "path": "components/boot_core/include/boot/fallback_credential_source.hpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        30
+      ],
+      "sha256": "f5622351266814416ca38c2d97c6ce576c493f2dd0ff68281ba8db2f8c609f55",
+      "metrics": {
+        "length_lines": 30,
+        "max_line_width": 75,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "6319-AADC-B171-30F3",
+      "children": [
+        {
+          "kind": "class",
+          "name": "boot::FallbackCredentialSource",
+          "path": "components/boot_core/include/boot/fallback_credential_source.hpp",
+          "language": "cpp",
+          "lines": [
+            15,
+            28
+          ],
+          "sha256": "8d7863a7d55b33bb3e8cfa2e8fa723271bf35675837cde8053ee88247569576d",
+          "metrics": {
+            "field_count": 2,
+            "method_count": 2,
+            "length_lines": 14,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 3
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "DFCF-4D12-8651-F597",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "components/boot_core/include/boot/health_endpoint.hpp",
       "path": "components/boot_core/include/boot/health_endpoint.hpp",
       "language": "cpp",
@@ -8395,8 +8447,8 @@
       "path": "components/boot_core/include/boot/wifi_credential_sink.hpp",
       "language": "cpp",
       "lines": [
-        1,
-        22
+        2,
+        24
       ],
       "sha256": "b5a9bc07ce364bed6299dde3152c39af373287d69846256c51db7e9cc7d8e369",
       "metrics": {
@@ -8419,8 +8471,8 @@
           "path": "components/boot_core/include/boot/wifi_credential_sink.hpp",
           "language": "cpp",
           "lines": [
-            12,
-            20
+            14,
+            22
           ],
           "sha256": "63c97fef1db891f3405b565abd26eda9023e0bf8a781c050c51b43a19da3cb45",
           "metrics": {
@@ -9962,6 +10014,123 @@
           "certified": true,
           "stamp": "857B-F98B-DA8A-7802",
           "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/boot_core/src/fallback_credential_source.cpp",
+      "path": "components/boot_core/src/fallback_credential_source.cpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        25
+      ],
+      "sha256": "42a52557edc6907c265e6b2fd5050bc01f4cb012b8d763063eb78bcd86f4f124",
+      "metrics": {
+        "length_lines": 25,
+        "max_line_width": 78,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "F3AF-E8A5-2A0C-74A4",
+      "children": [
+        {
+          "kind": "class",
+          "name": "boot::FallbackCredentialSource",
+          "path": "components/boot_core/src/fallback_credential_source.cpp",
+          "language": "cpp",
+          "lines": [
+            8,
+            23
+          ],
+          "sha256": "0bda2e838455f5a4231a0d219c2ad3b4398bd7dd399f0438e3623da4d833c470",
+          "metrics": {
+            "length_lines": 16
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "B9A6-7F7C-1DB1-69B8",
+          "children": [
+            {
+              "kind": "function",
+              "name": "boot::FallbackCredentialSource::FallbackCredentialSource",
+              "path": "components/boot_core/src/fallback_credential_source.cpp",
+              "language": "cpp",
+              "lines": [
+                8,
+                13
+              ],
+              "sha256": "66e3dfbfafcdf1f51862225c80614969e4d7c16b1fd61610357bd8be3ef23495",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 2,
+                "length_lines": 6,
+                "max_line_width": 51,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "F461-9558-B32F-F722",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "boot::FallbackCredentialSource::read",
+              "path": "components/boot_core/src/fallback_credential_source.cpp",
+              "language": "cpp",
+              "lines": [
+                15,
+                23
+              ],
+              "sha256": "5ace2516464b6ddc23d1e9a09869dc6bb8a6ee65ee5ce6718c9a6672cc07d03f",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 0,
+                "length_lines": 9,
+                "max_line_width": 74,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 2,
+                "boolean_parameters": 0,
+                "activated_objects": 3,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "FCAD-CC06-596B-B18A",
+              "children": []
+            }
+          ]
         }
       ]
     },
@@ -17021,8 +17190,8 @@
       "path": "components/boot_shell/include/boot_shell/nvs_wifi_prod_store.hpp",
       "language": "cpp",
       "lines": [
-        1,
-        39
+        2,
+        41
       ],
       "sha256": "989f43be7969c7003eca824dc2996da75e8213f730907d3fee9f0d4e5606d35f",
       "metrics": {
@@ -17045,8 +17214,8 @@
           "path": "components/boot_shell/include/boot_shell/nvs_wifi_prod_store.hpp",
           "language": "cpp",
           "lines": [
-            19,
-            37
+            21,
+            39
           ],
           "sha256": "c334bd47c410f1f62fa53233cf8cdd882c27618b82e866b1383e45a590f362ae",
           "metrics": {
@@ -23563,8 +23732,8 @@
       "path": "components/boot_shell/src/nvs_wifi_prod_store.cpp",
       "language": "cpp",
       "lines": [
-        1,
-        63
+        2,
+        69
       ],
       "sha256": "90c8b6d2d9b17f86fa399a87d731f4125f3fddfcdd3e30d00237f46ad9186d10",
       "metrics": {
@@ -23587,8 +23756,8 @@
           "path": "components/boot_shell/src/nvs_wifi_prod_store.cpp",
           "language": "cpp",
           "lines": [
-            20,
-            27
+            22,
+            30
           ],
           "sha256": "3f67405bb7c71ea1bcf0698b3168aaac56fe1222d773dddf3544acc2c4bf08ea",
           "metrics": {
@@ -23612,8 +23781,8 @@
               "path": "components/boot_shell/src/nvs_wifi_prod_store.cpp",
               "language": "cpp",
               "lines": [
-                23,
-                23
+                26,
+                26
               ],
               "sha256": "191cf75a81e5e276ae643f7f8ec97aebb5ee048659625c429d8fea56227f40b6",
               "metrics": {
@@ -23649,8 +23818,8 @@
           "path": "components/boot_shell/src/nvs_wifi_prod_store.cpp",
           "language": "cpp",
           "lines": [
-            31,
-            61
+            35,
+            67
           ],
           "sha256": "64a7ddacaac08839a48443244805b32be87b9db763e58fb0e032fb44594f9fef",
           "metrics": {
@@ -23668,8 +23837,8 @@
               "path": "components/boot_shell/src/nvs_wifi_prod_store.cpp",
               "language": "cpp",
               "lines": [
-                31,
-                34
+                35,
+                38
               ],
               "sha256": "12523ff2b64a3532a3844fb56a4e42bff86b551585683598b0ce4bec458aaf76",
               "metrics": {
@@ -23703,8 +23872,8 @@
               "path": "components/boot_shell/src/nvs_wifi_prod_store.cpp",
               "language": "cpp",
               "lines": [
-                37,
-                49
+                42,
+                54
               ],
               "sha256": "01c4b1e2f2b8821253472566723471dd2d9efb859b76bfdf9ab8dc79b110c6e0",
               "metrics": {
@@ -23738,8 +23907,8 @@
               "path": "components/boot_shell/src/nvs_wifi_prod_store.cpp",
               "language": "cpp",
               "lines": [
-                51,
-                61
+                57,
+                67
               ],
               "sha256": "fdb998f8912861c42f19c4568a523ceb52f10bb98b8139f559a581647dc719ed",
               "metrics": {
@@ -40120,6 +40289,330 @@
               "children": []
             }
           ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "host_tests/boot_core/fallback_credential_source_tests.cpp",
+      "path": "host_tests/boot_core/fallback_credential_source_tests.cpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        101
+      ],
+      "sha256": "dbb3995b596cd986b6ad253d3718e9ac8fcd2dddf9ca7d707c3dd920dbe7bf49",
+      "metrics": {
+        "length_lines": 101,
+        "max_line_width": 80,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "83C9-F203-506A-F7B0",
+      "children": [
+        {
+          "kind": "class",
+          "name": "AskLog",
+          "path": "host_tests/boot_core/fallback_credential_source_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            15,
+            20
+          ],
+          "sha256": "4187883e72a6e58fd576160ea1be1f2fc00ffffc1fbcceeaf8459d3f3c4fcfe9",
+          "metrics": {
+            "field_count": 2,
+            "method_count": 0,
+            "length_lines": 6,
+            "has_docstring": true,
+            "is_public": false,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "5F21-99ED-4DD7-C478",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "ScriptedSource",
+          "path": "host_tests/boot_core/fallback_credential_source_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            23,
+            43
+          ],
+          "sha256": "1d31a6d6dd289e79a00d90fc87025038fe357a4353551ade805d1bbe43f0410e",
+          "metrics": {
+            "field_count": 2,
+            "method_count": 2,
+            "length_lines": 21,
+            "has_docstring": true,
+            "is_public": false,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 2
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "8744-0AB6-A3A4-4A49",
+          "children": [
+            {
+              "kind": "function",
+              "name": "ScriptedSource::ScriptedSource",
+              "path": "host_tests/boot_core/fallback_credential_source_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                26,
+                30
+              ],
+              "sha256": "78fc8b112712b79fde73dd405d6e2a1b1a44b8877e66ccf5715ca87af7abfa2e",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 2,
+                "length_lines": 5,
+                "max_line_width": 80,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "531A-E865-E4C0-0264",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "ScriptedSource::read",
+              "path": "host_tests/boot_core/fallback_credential_source_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                33,
+                38
+              ],
+              "sha256": "ce1a427430bbc194a81c9b225e3fdf63648eb7cf7cc1ea163f2ce8b4c6989e86",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 6,
+                "max_line_width": 64,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "F20B-A5E8-207D-287C",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "function",
+          "name": "credentialsOf",
+          "path": "host_tests/boot_core/fallback_credential_source_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            46,
+            49
+          ],
+          "sha256": "8d9002ef0f7c0650eba811a0957d59a2fc22fedf7160b8a884b5632cf5fb9ee7",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 1,
+            "length_lines": 4,
+            "max_line_width": 78,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "C0C0-91CB-8605-DC29",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "none",
+          "path": "host_tests/boot_core/fallback_credential_source_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            52,
+            56
+          ],
+          "sha256": "6072d2de19833913d6814fb9f764a41883209f0f628b23bbb52ef8fab88b7baf",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 1,
+            "length_lines": 5,
+            "max_line_width": 59,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "DF02-41AE-3EDA-C911",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(FallbackCredentialSource,TheFirstSourceWinsWhenItHasCredentials)",
+          "path": "host_tests/boot_core/fallback_credential_source_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            61,
+            70
+          ],
+          "sha256": "2c972a2a5a2533f3729b344f5ebff8565c675a820772b3ec5c11a5488fc08b1c",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 10,
+            "max_line_width": 74,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 4,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "44FF-4CE3-1F83-DA11",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(FallbackCredentialSource,TheSecondSourceIsUsedWhenTheFirstFails)",
+          "path": "host_tests/boot_core/fallback_credential_source_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            74,
+            85
+          ],
+          "sha256": "4799722b58c51031e44fe0107d9db2961d42afb50ceaad8589271614fe78b2af",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 2,
+            "length_lines": 12,
+            "max_line_width": 78,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 5,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "E34E-AAE2-891D-0279",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(FallbackCredentialSource,BothFailingGivesTheLastError)",
+          "path": "host_tests/boot_core/fallback_credential_source_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            88,
+            101
+          ],
+          "sha256": "61c43e60f23d6c2ee9da7988e64c77b7015a636ec55856943b48d0110e9eb688",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 14,
+            "max_line_width": 74,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 5,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "39EC-485C-532A-5CC6",
+          "children": []
         }
       ]
     },
@@ -59244,8 +59737,8 @@
       "path": "host_tests/boot_shell/nvs_wifi_prod_store_tests.cpp",
       "language": "cpp",
       "lines": [
-        1,
-        121
+        2,
+        131
       ],
       "sha256": "a6aea70f27cb68c438f7bc06f1360a025ce2b2fb1b9cf37b6984fdc2afa8fe80",
       "metrics": {
@@ -59268,8 +59761,8 @@
           "path": "host_tests/boot_shell/nvs_wifi_prod_store_tests.cpp",
           "language": "cpp",
           "lines": [
-            28,
-            32
+            30,
+            34
           ],
           "sha256": "6c7ded8dfaee5ea7735ee45cde6c169f7cef967a50c394d8c8a650283e070ea2",
           "metrics": {
@@ -59303,8 +59796,8 @@
           "path": "host_tests/boot_shell/nvs_wifi_prod_store_tests.cpp",
           "language": "cpp",
           "lines": [
-            35,
-            38
+            38,
+            41
           ],
           "sha256": "6e3ead352dbc4e725a149605dd33c00f26eb96548625d633c1cacf89ac851493",
           "metrics": {
@@ -59338,8 +59831,8 @@
           "path": "host_tests/boot_shell/nvs_wifi_prod_store_tests.cpp",
           "language": "cpp",
           "lines": [
-            43,
-            48
+            47,
+            52
           ],
           "sha256": "a8023beb51ab05c5a34de7086b2634abee5e35fcbec20632f8a1514aba8b8701",
           "metrics": {
@@ -59364,8 +59857,8 @@
           "path": "host_tests/boot_shell/nvs_wifi_prod_store_tests.cpp",
           "language": "cpp",
           "lines": [
-            52,
-            58
+            57,
+            63
           ],
           "sha256": "426df4acbc05a96c60866d55135b9e193d65f9a40fdd7575cc5a128902cfe939",
           "metrics": {
@@ -59399,8 +59892,8 @@
           "path": "host_tests/boot_shell/nvs_wifi_prod_store_tests.cpp",
           "language": "cpp",
           "lines": [
-            61,
-            71
+            67,
+            77
           ],
           "sha256": "89c781c9040a232f49ba2d7e18adb59f4f4e2936527fbbb14278b073c71a85bb",
           "metrics": {
@@ -59434,8 +59927,8 @@
           "path": "host_tests/boot_shell/nvs_wifi_prod_store_tests.cpp",
           "language": "cpp",
           "lines": [
-            74,
-            82
+            81,
+            89
           ],
           "sha256": "bb0157196ad810b2dfbfee7cb2e76c1d0f23d3d25d996fc0be36caea8e11c04e",
           "metrics": {
@@ -59469,8 +59962,8 @@
           "path": "host_tests/boot_shell/nvs_wifi_prod_store_tests.cpp",
           "language": "cpp",
           "lines": [
-            85,
-            97
+            93,
+            105
           ],
           "sha256": "d3bae93deaee4b8dd65b8bea3aaafb6f375b86ee02629241c8b8ccd9c18bcfc4",
           "metrics": {
@@ -59504,8 +59997,8 @@
           "path": "host_tests/boot_shell/nvs_wifi_prod_store_tests.cpp",
           "language": "cpp",
           "lines": [
-            100,
-            110
+            109,
+            119
           ],
           "sha256": "a77ba1ce992f73cac9cb442fc8fee38d092414141837d4bde6041be51426b106",
           "metrics": {
@@ -59539,8 +60032,8 @@
           "path": "host_tests/boot_shell/nvs_wifi_prod_store_tests.cpp",
           "language": "cpp",
           "lines": [
-            113,
-            121
+            123,
+            131
           ],
           "sha256": "d6ca67bf5cd00b05e4efccafdd5cac214fca214f9cd7afa5b5925d35c60ea33e",
           "metrics": {
@@ -64613,5 +65106,5 @@
       ]
     }
   ],
-  "certificate_id": "A2C6-0B7E-C709-6E3D"
+  "certificate_id": "C8AB-0548-D4B4-9E21"
 }
