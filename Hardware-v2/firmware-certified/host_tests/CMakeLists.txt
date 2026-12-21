@@ -517,6 +517,18 @@ add_executable(gpio_pin_tests platform_core/gpio_pin_tests.cpp)
 target_link_libraries(gpio_pin_tests PRIVATE platform_core GTest::gtest_main)
 add_test(NAME gpio_pin_tests COMMAND gpio_pin_tests)
 
+add_executable(i2c_bus_tests platform_core/i2c_bus_tests.cpp)
+target_link_libraries(i2c_bus_tests PRIVATE platform_core GTest::gtest_main)
+add_test(NAME i2c_bus_tests COMMAND i2c_bus_tests)
+
+add_executable(spi_device_tests platform_core/spi_device_tests.cpp)
+target_link_libraries(spi_device_tests PRIVATE platform_core GTest::gtest_main)
+add_test(NAME spi_device_tests COMMAND spi_device_tests)
+
+add_executable(uart_tests platform_core/uart_tests.cpp)
+target_link_libraries(uart_tests PRIVATE platform_core GTest::gtest_main)
+add_test(NAME uart_tests COMMAND uart_tests)
+
 include(../cmake/FetchRules.cmake)
 uses_rules_fetch("${CMAKE_CURRENT_SOURCE_DIR}/..")
 execute_process(COMMAND uses-certifier cmake-module
