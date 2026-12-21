@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0E65-65C1-8FA2-97C7
+// uses-cert: stamp-file GOLD 3169-227C-4744-9F62
 /// @file
 /// State machine that opens and parks the ESP32 I2S link.
 #pragma once
@@ -16,11 +16,15 @@
 namespace aio {
 
 /// The four GPIO lines of the bus.
-// uses-cert: stamp GOLD 903D-CF85-E6E7-11C9
+// uses-cert: stamp GOLD 8602-7E70-1810-83B7
 struct I2sPins {
+    /// Bit clock.
     platform::IGpioPin& bclk;
+    /// Word select.
     platform::IGpioPin& ws;
+    /// Data toward the codec.
     platform::IGpioPin& dout;
+    /// Data from the codec.
     platform::IGpioPin& din;
 };
 

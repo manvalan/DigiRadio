@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DE81-9A3C-2862-3D5C
+// uses-cert: stamp-file GOLD 23DA-B0C8-3741-A8A0
 /// @file
 /// Validated pins and format of the I2S link.
 #pragma once
@@ -9,11 +9,15 @@
 namespace aio {
 
 /// GPIO numbers of the four lines of the bus.
-// uses-cert: stamp GOLD D997-3C47-CE21-7B34
+// uses-cert: stamp GOLD 6066-9FF7-CDC9-440B
 struct I2sGpioNumbers {
+    /// Bit clock.
     std::uint8_t bclk;
+    /// Word select.
     std::uint8_t ws;
+    /// Data toward the codec.
     std::uint8_t dout;
+    /// Data from the codec.
     std::uint8_t din;
 
     /// Same numbers on the same lines.
