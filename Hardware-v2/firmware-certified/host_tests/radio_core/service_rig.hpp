@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD EB3C-C279-9C9E-2CF7
+// uses-cert: stamp-file GOLD B395-F200-150F-2ECD
 /// @file
 /// A RadioService over the fakes.
 #pragma once
@@ -8,6 +8,7 @@
 #include "boot_fakes.hpp"
 #include "fake_flash_reader.hpp"
 #include "image_test_constants.hpp"
+#include "radio/post_boot_configurator.hpp"
 #include "radio/radio_service.hpp"
 #include "service_fakes.hpp"
 
@@ -63,16 +64,17 @@ struct ServiceSeams {
 };
 
 /// The lines of the chip, the transport and the STC wait.
-// uses-cert: stamp GOLD AFE8-67CA-4125-FABE
+// uses-cert: stamp GOLD 8A2C-3AF7-EE09-9810
 struct ServiceWires {
     /// Wires the chip of a bench.
-    // uses-cert: stamp GOLD 93E4-06D5-2305-15D2
+    // uses-cert: stamp GOLD 255B-8AC6-04C3-C995
     ServiceWires(Bench& bench, ServiceChip& chip) noexcept
         : pin(bench.journal),
           delay(bench.time, bench.journal),
           waiter(chip, bench.time, bench.time, nullptr),
           transport(chip, waiter),
-          stc(transport, bench.time, bench.time)
+          stc(transport, bench.time, bench.time),
+          setup(transport)
     {
     }
 
@@ -86,10 +88,12 @@ struct ServiceWires {
     radio::SiTransport transport;
     /// STC wait.
     radio::StcWaiter stc;
+    /// Configuration after BOOT.
+    radio::PostBootConfigurator setup;
 };
 
 /// The service and everything around it.
-// uses-cert: stamp GOLD AB0E-8AA2-9324-879C
+// uses-cert: stamp GOLD 465E-53BE-4D38-DFB3
 struct ServiceRig {
     /// A rig with this store.
     // uses-cert: stamp GOLD 7122-38AB-E928-187D
@@ -107,7 +111,8 @@ struct ServiceRig {
     Images images;
     /// Boot of the chip.
     radio::BootLoader loader{
-        {wires.transport, wires.pin, wires.delay, bench.time},
+        {wires.transport, wires.pin, wires.delay, bench.time,
+         wires.setup},
         {images.patch, images.fm, images.dab},
         {kBootIbias, kBootXtalHz, kBootCtun}};
     /// The unit under test.
