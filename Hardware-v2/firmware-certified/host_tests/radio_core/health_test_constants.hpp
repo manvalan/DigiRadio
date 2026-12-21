@@ -1,9 +1,10 @@
-// uses-cert: stamp-file GOLD 5F08-453A-DB1B-6820
+// uses-cert: stamp-file GOLD DD45-4EE2-B07C-4D9B
 /// @file
 /// Sample values of the radio health tests.
 #pragma once
 
 #include <array>
+#include <cstddef>
 #include <cstdint>
 #include <string_view>
 #include <utility>
@@ -29,6 +30,12 @@ constexpr auto kErrorNames =
         {radio::RadioError::Gpio, "gpio"},
         {radio::RadioError::AnalogOff, "analog_off"},
     });
+
+/// Longest value one BLE attribute carries, the tag that security 2 adds to
+/// the text, and so the longest BLE status answer in clear.
+constexpr std::size_t kBleAttributeBytes = 512;
+constexpr std::size_t kSec2TagBytes = 16;
+constexpr std::size_t kBleStatusMaxBytes = kBleAttributeBytes - kSec2TagBytes;
 
 /// Boot time of the sample chip, in milliseconds.
 constexpr std::uint32_t kSampleBootMs = 260;

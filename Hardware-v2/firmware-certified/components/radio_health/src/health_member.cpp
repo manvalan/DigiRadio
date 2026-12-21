@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CABE-FA27-4396-7273
+// uses-cert: stamp-file GOLD B7EC-96CF-0B3B-6932
 /// @file
 /// Fields of the "radio" object, in the order the card shows them.
 
@@ -19,14 +19,13 @@ namespace radio_health {
 
 namespace {
 
-/// Writes the band and the outcome of the last boot.
-// uses-cert: stamp GOLD 41BE-1AE0-0481-8B2E
-void addBoot(boot::JsonObjectBuilder& json, const radio::RadioBoot& chip)
+/// Writes the band and whether the chip runs its firmware.
+// uses-cert: stamp GOLD E81B-387E-7F5C-4CC2
+void addBand(boot::JsonObjectBuilder& json, const radio::RadioBoot& chip)
 {
     json.addText(kBandField, kBandNames[std::to_underlying(chip.band)]);
     json.addLiteral(kBootedField,
                     chip.booted ? boot::kJsonTrue : boot::kJsonFalse);
-    json.addNumber(kBootMsField, chip.durationMs);
 }
 
 /// Writes a number that may be negative.
@@ -99,21 +98,57 @@ void addStore(boot::JsonObjectBuilder& json, const radio::RadioHealth& health)
     }
 }
 
-}  // namespace
+/// Writes only the state of the store, when it was inspected.
+// uses-cert: stamp GOLD BB59-D1B1-C75B-59ED
+void addStoreState(boot::JsonObjectBuilder& json,
+                   const radio::RadioHealth& health)
+{
+    if (health.store.has_value()) {
+        json.addText(kStoreField, kStoreStateNames[std::to_underlying(
+                                      health.store->state)]);
+    }
+}
 
-// uses-cert: stamp GOLD CB1C-D48F-34B6-828B
-std::string renderRadioMember(const radio::RadioHealth& health)
+/// Every member, as the web health route shows them.
+// uses-cert: stamp GOLD CA5F-583A-3661-E418
+std::string renderFull(const radio::RadioHealth& health)
 {
     boot::JsonObjectBuilder json;
     json.addLiteral(kAnalogField,
                     health.analog ? boot::kJsonTrue : boot::kJsonFalse);
     if (health.analog) {
-        addBoot(json, health.chip);
+        addBand(json, health.chip);
+        json.addNumber(kBootMsField, health.chip.durationMs);
         addMeasure(json, health);
         addError(json, health);
     }
     addStore(json, health);
     return json.str();
+}
+
+/// The few members that fit the maintenance BLE.
+// uses-cert: stamp GOLD CFDA-4633-A5B5-9F4F
+std::string renderBrief(const radio::RadioHealth& health)
+{
+    boot::JsonObjectBuilder json;
+    if (health.analog) {
+        addBand(json, health.chip);
+        addError(json, health);
+    } else {
+        json.addLiteral(kAnalogField, boot::kJsonFalse);
+    }
+    addStoreState(json, health);
+    return json.str();
+}
+
+}  // namespace
+
+// uses-cert: stamp GOLD B47A-5E70-16D8-2790
+std::string renderRadioMember(const radio::RadioHealth& health,
+                              RadioDetail detail)
+{
+    return detail == RadioDetail::Full ? renderFull(health)
+                                       : renderBrief(health);
 }
 
 }  // namespace radio_health
