@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7ACC-4A2F-C61A-5C20
+// uses-cert: stamp-file GOLD 009C-A8EB-BBBE-8884
 /// @file
 /// ESP-IDF implementation of one GPIO pin.
 #pragma once
@@ -11,15 +11,16 @@
 namespace platform_shell {
 
 /// One GPIO of the ESP32. Compiled for the target only.
-// uses-cert: stamp GOLD 8A40-9836-5715-B7F6
+// uses-cert: stamp GOLD EFC5-6FB4-8B59-AAB1
 class IdfGpioPin final : public platform::IGpioPin {
 public:
     /// Names the GPIO without touching the hardware.
     // uses-cert: stamp GOLD 33B7-22B6-C62D-C24D
     explicit IdfGpioPin(std::uint8_t gpio) noexcept : gpio_{gpio} {}
 
-    /// Sets the level, then enables the output, so the line never shows a
-    /// level left by an earlier use. The input stays enabled, so that
+    /// Drops any pull, sets the level, then enables the output, so the
+    /// line never shows a pull or a level left by an earlier use. The
+    /// input stays enabled, so that
     /// readLevel reads the driven line.
     [[nodiscard]] platform::PlatformStatus setOutput(
         std::uint8_t level) override;

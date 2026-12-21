@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5FF9-8A4B-4A77-C433
+// uses-cert: stamp-file GOLD 2D6C-1931-7CE7-5A71
 /// @file
 /// Host tests of one tick of the DSP task: service step, one mailbox command
 /// and the published snapshot.
@@ -8,8 +8,11 @@
 #include <cstdint>
 #include <vector>
 
+#include "dsp/dsp_service_constants.hpp"
 #include "dsp/dsp_task_tick.hpp"
+#include "dsp/snapshot_run_state.hpp"
 #include "dsp_test_constants.hpp"
+#include "mailbox_test_constants.hpp"
 #include "safeload_log.hpp"
 #include "task_bench.hpp"
 
@@ -207,4 +210,53 @@ TEST(DspTaskTick, ForgetsTheAudioWhenTheSupplyGoes)
     EXPECT_EQ(seen.state, State::AnalogOff);
     ASSERT_FALSE(seen.audio);
     EXPECT_EQ(seen.audio.error(), dsp::DspError::NotPowered);
+}
+
+/// The status carries what is known of the core and when it was taken.
+// uses-cert: stamp GOLD DB10-73E8-DB52-9735
+TEST(DspTaskTick, PublishesTheCoreAndTheInstant)
+{
+    TaskBench bench;
+    bench.board.clock.advance(dsp::kSnapshotStale);
+    bench.task.tick();
+    const auto seen = bench.snapshot.latest();
+    EXPECT_EQ(seen.core.seen, dsp::CoreSeen::Running);
+    EXPECT_EQ(seen.takenAt, bench.board.clock.now());
+}
+
+/// While the core is suspect the commands are refused and the audio is not
+/// claimed; a good read brings both back.
+// uses-cert: stamp GOLD 6201-C831-B6C0-9A9B
+TEST(DspTaskTick, RefusesCommandsWhileTheCoreIsSuspect)
+{
+    TaskBench bench;
+    bench.task.tick();
+    bench.task.tick();
+    bench.serve(dsp::test::kCoreStatusAddress, dsp::test::kStoppedCore);
+    bench.board.clock.advance(dsp::kCoreCheckPeriod);
+    const auto writes = bench.board.bus.writes().size();
+    const auto ticket = bench.mailbox.submit(dsp::Mute{}).value();
+    bench.task.tick();
+    EXPECT_EQ(answerOf(bench, ticket).error(), dsp::DspError::Unhealthy);
+    EXPECT_EQ(bench.board.bus.writes().size(), writes);
+    EXPECT_EQ(bench.snapshot.latest().state, State::Running);
+    EXPECT_EQ(bench.snapshot.latest().core.seen, dsp::CoreSeen::Suspect);
+    EXPECT_FALSE(bench.snapshot.latest().audio);
+    bench.serve(dsp::test::kCoreStatusAddress, dsp::test::kCoreRunning);
+    bench.task.tick();
+    EXPECT_EQ(bench.snapshot.latest().core.seen, dsp::CoreSeen::Running);
+    EXPECT_TRUE(bench.snapshot.latest().audio);
+}
+
+/// The query of the other tasks is answered without touching the bus.
+// uses-cert: stamp GOLD CA76-1776-309B-7713
+TEST(DspTaskTick, RunStateQueryLeavesTheBusAlone)
+{
+    TaskBench bench;
+    bench.task.tick();
+    const dsp::SnapshotRunState state{
+        bench.snapshot, bench.board.power, bench.board.clock};
+    const auto actions = bench.board.log.size();
+    EXPECT_TRUE(state.running());
+    EXPECT_EQ(bench.board.log.size(), actions);
 }

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A558-CACF-643F-B003
+// uses-cert: stamp-file GOLD A7DD-CCCD-EC4D-7F9D
 /// @file
 /// Keeps the ESP32 pins wired to the analog domain floating while it is off.
 #pragma once
@@ -10,6 +10,7 @@
 #include <span>
 
 #include "platform/board_constants.hpp"
+#include "platform/explicit_command.hpp"
 #include "platform/gpio_pin.hpp"
 #include "platform/platform_error.hpp"
 #include "platform/power_rails.hpp"
@@ -43,7 +44,7 @@ static_assert(!containsPin(kAnalogDomainPins, kPinBootButton));
 
 /// Orders the power switch and the analog pins so that the ESP32 never
 /// powers the unpowered chips through its GPIOs.
-// uses-cert: stamp GOLD 559C-773F-B346-DC2B
+// uses-cert: stamp GOLD 1495-F161-1700-7ACF
 class AnalogGate {
 public:
     /// One pin for each entry of kAnalogDomainPins.
@@ -69,6 +70,25 @@ public:
     /// then the first pin error, then a failure to cut the power.
     [[nodiscard]] PlatformStatus shutDown();
 
+    /// The only way to power the analog domain: on a person's command, and
+    /// remembering when. While it is already on, does nothing and keeps the
+    /// first time. While locked for an OTA it fails with OtaInProgress and
+    /// leaves the pin alone. On a pin error the domain stays off.
+    [[nodiscard]] PlatformStatus enableAnalog(
+        const ExplicitCommand& command, std::uint32_t nowMs);
+
+    /// Refuses every power-on until unlockAfterOta. Call it before shutting
+    /// the domain down for an OTA.
+    void lockForOta() noexcept;
+
+    /// Accepts power-on commands again; switches nothing.
+    void unlockAfterOta() noexcept;
+
+    /// True while the domain is off and an OTA is the reason: the gate is
+    /// locked, or an OTA found the domain on and no command has powered it
+    /// since.
+    [[nodiscard]] bool analogOffByOta() const noexcept;
+
     /// True when the analog domain is on and settled.
     [[nodiscard]] bool mayUseAnalogPins(std::uint32_t nowMs) const noexcept;
 
@@ -79,6 +99,10 @@ private:
 
     PowerRails& rails_;
     AnalogPins analogPins_;
+    /// True while an OTA forbids power-on.
+    bool otaLocked_{false};
+    /// True when an OTA found the domain on, until it is powered again.
+    bool cutByOta_{false};
 };
 
 }  // namespace platform

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A755-33EB-890B-3A57
+// uses-cert: stamp-file GOLD 7D9B-B80F-D159-8784
 /// @file
 /// Host tests of the DSP ports over the platform interfaces, run through the
 /// platform fakes.
@@ -18,14 +18,17 @@
 #include "dsp/rails_analog_power.hpp"
 #include "dsp/spi_adau_bus.hpp"
 #include "dsp_test_constants.hpp"
+#include "fakes.hpp"
 #include "platform/explicit_command.hpp"
 #include "platform_core/command_key_for_tests.hpp"
 #include "platform_core/fake_gpio_pin.hpp"
+#include "platform_core/gate_rig.hpp"
 #include "platform_core/fake_spi_device.hpp"
 
 namespace {
 
 using dsp::DspError;
+using dsp::fakes::FakeDspClock;
 using dsp::GpioDspPins;
 using dsp::RailsAnalogPower;
 using dsp::SpiAdauBus;
@@ -66,22 +69,6 @@ public:
 private:
     FakeSpiDevice device_;
     std::vector<std::array<std::size_t, 2>> lengths_;
-};
-
-/// Clock that reads what the test set.
-// uses-cert: stamp GOLD 6BCC-FDB7-997A-1ED5
-class FakeDspClock final : public dsp::IDspClock {
-public:
-    /// Moves the clock to the given reading.
-    // uses-cert: stamp GOLD 9C8B-5BDE-C7CE-5CE1
-    void set(std::uint32_t nowMs) noexcept { nowMs_ = nowMs; }
-
-    /// The reading.
-    // uses-cert: stamp GOLD 88AA-7C49-CBBB-3267
-    [[nodiscard]] std::uint32_t nowMs() const override { return nowMs_; }
-
-private:
-    std::uint32_t nowMs_ = 0;
 };
 
 /// Bytes of the header of a transfer at kDistinctAddress, then the rest.
@@ -283,20 +270,20 @@ TEST(GpioDspPins, PinErrorsAreReported)
     EXPECT_EQ(low.error(), DspError::Spi);
 }
 
-// uses-cert: stamp GOLD 4A47-9A10-AC6F-5AA2
+// uses-cert: stamp GOLD E2E3-7DF7-E4B2-AC3E
 TEST(RailsAnalogPower, OnOnlyOnceTheSupplyHasSettled)
 {
-    FakeGpioPin enable;
-    platform::PowerRails rails{enable};
+    platform_test::FakePowerDomain domain;
     FakeDspClock clock;
-    const RailsAnalogPower power{rails, clock};
+    const RailsAnalogPower power{domain.rails, clock};
     clock.set(kAnalogOnMs);
     EXPECT_FALSE(power.analogOn());
     const platform::ExplicitCommand command =
         platform::CommandAuthority::fromCommand(
             platform_test::CommandKeyForTests::make(),
             platform::CommandSource::Http);
-    ASSERT_TRUE(rails.enableAnalog(command, kAnalogOnMs).has_value());
+    ASSERT_TRUE(
+        domain.gate.enableAnalog(command, kAnalogOnMs).has_value());
     clock.set(kAnalogOnMs + kAnalogSettleWaitMs - 1);
     EXPECT_FALSE(power.analogOn());
     clock.set(kAnalogOnMs + kAnalogSettleWaitMs);

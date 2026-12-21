@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CD08-7BD4-BE89-E80A
+// uses-cert: stamp-file GOLD 4083-07E5-8ED4-E1D5
 /// @file
 /// Volume, mute and source commands of the DSP program.
 #pragma once
@@ -8,9 +8,9 @@
 
 #include "dsp/adau_bus.hpp"
 #include "dsp/audio_settings.hpp"
+#include "dsp/core_probe_port.hpp"
 #include "dsp/dsp_delay.hpp"
 #include "dsp/dsp_error.hpp"
-#include "dsp/run_state.hpp"
 #include "dsp/safeload_writer.hpp"
 #include "dsp/volume_ramp.hpp"
 
@@ -18,27 +18,27 @@ namespace dsp {
 
 /// The ports of the audio controls. All of them must outlive the object that
 /// uses them.
-// uses-cert: stamp GOLD DA96-A79E-3E9E-F0D4
+// uses-cert: stamp GOLD 4774-7166-F77D-1621
 struct AudioPorts {
     /// Slave port of the chip.
     IAdauBus& bus;
     /// Waits for transfers and ramps.
     IDspDelay& delay;
-    /// Run state of the core, only asked.
-    const IDspRunState& runState;
+    /// Says before each command whether the core runs.
+    const ICoreProbe& probe;
 };
 
 /// Commands on the running program. Every command first asks whether the
 /// core runs; if not, it gives CoreNotRunning and writes nothing. Only
 /// setVolume can make the output louder than the user left it.
-// uses-cert: stamp GOLD 25A8-66FB-93D8-10FB
+// uses-cert: stamp GOLD F664-373A-7E8C-4AAB
 class AudioControls {
 public:
     /// Assumes a freshly downloaded program is not muted; the volume is
     /// never assumed, each ramp reads it from the chip.
-    // uses-cert: stamp GOLD A3D7-36E3-425A-B4E5
+    // uses-cert: stamp GOLD 1A59-E9B1-014D-9D1B
     explicit AudioControls(AudioPorts ports) noexcept
-        : runState_(ports.runState),
+        : probe_(ports.probe),
           bus_(ports.bus),
           delay_(ports.delay),
           writer_(ports.bus, ports.delay),
@@ -71,11 +71,10 @@ public:
     [[nodiscard]] double volumeDb() const noexcept { return ramp_.volumeDb(); }
 
 private:
-    [[nodiscard]] std::expected<void, DspError> requireRunning() const;
     std::expected<void, DspError> switchMuted(SourceIndex source);
     std::expected<void, DspError> writeIndex(SourceIndex source);
 
-    const IDspRunState& runState_;
+    const ICoreProbe& probe_;
     IAdauBus& bus_;
     IDspDelay& delay_;
     SafeloadWriter writer_;

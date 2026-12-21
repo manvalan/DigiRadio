@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9F4A-6C85-4CEA-B430
+// uses-cert: stamp-file GOLD A40B-328D-AC8A-F7A7
 /// @file
 /// Tests of the station list kept in the key-value store.
 #include <gtest/gtest.h>
@@ -6,6 +6,7 @@
 #include <cstddef>
 #include <cstdint>
 #include <optional>
+#include <type_traits>
 #include <vector>
 
 #include "fake_key_value_store.hpp"
@@ -17,6 +18,7 @@
 namespace {
 
 using namespace station_test;
+using svc::StationListCondition;
 using svc::StationListError;
 using svc::StationLoadError;
 using svc::StationStore;
@@ -278,5 +280,189 @@ TEST(StationStoreTest, TellsWhetherTheSavedListIsLoaded)
     EXPECT_FALSE(store.loaded());
     flash.state().readFailure.reset();
     ASSERT_TRUE(store.load().has_value());
+    EXPECT_TRUE(store.loaded());
+}
+
+/// A blob that cannot be understood makes the list unreadable.
+// uses-cert: stamp GOLD EBE3-7061-1786-F656
+TEST(StationStoreConditionTest, TellsAnUnreadableList)
+{
+    auto damaged = savedBlob();
+    damaged.back() ^= 1;
+    auto unknown = savedBlob();
+    unknown[svc::kStationBlobVersionOffset] = kOtherBlobVersion;
+    for (const auto& blob : {damaged, unknown}) {
+        FakeKeyValueStore flash;
+        flash.state().values[svc::kStationsKey] = blob;
+        StationStore store(flash);
+        const svc::IStationStore& port = store;
+        EXPECT_EQ(port.condition(), StationListCondition::NotLoaded);
+        EXPECT_FALSE(store.load().has_value());
+        EXPECT_EQ(port.condition(), StationListCondition::Unreadable);
+        EXPECT_FALSE(port.loaded());
+    }
+}
+
+/// A failed read is transient: the list is just not loaded, until a load
+/// succeeds.
+// uses-cert: stamp GOLD 5F2C-B34A-ECDE-90F9
+TEST(StationStoreConditionTest, AFailedReadLeavesTheListNotLoaded)
+{
+    FakeKeyValueStore flash;
+    flash.state().values[svc::kStationsKey] = savedBlob();
+    flash.state().readFailure = svc::StoreError::ReadFailed;
+    StationStore store(flash);
+    EXPECT_FALSE(store.load().has_value());
+    EXPECT_EQ(store.condition(), StationListCondition::NotLoaded);
+    flash.state().readFailure.reset();
+    ASSERT_TRUE(store.load().has_value());
+    EXPECT_EQ(store.condition(), StationListCondition::Loaded);
+    EXPECT_TRUE(store.loaded());
+}
+
+/// Only the exact confirmation text gives a confirmation.
+// uses-cert: stamp GOLD AB71-5F01-6EF9-BD51
+TEST(ResetConfirmationTest, IsBuiltOnlyFromTheExactText)
+{
+    static_assert(!std::is_default_constructible_v<svc::ResetConfirmation>);
+    EXPECT_TRUE(svc::ResetConfirmation::create(kConfirmation).has_value());
+    for (const char* text : {"", kShortConfirmation, kLongConfirmation}) {
+        EXPECT_EQ(svc::ResetConfirmation::create(text).error(),
+                  StationListError::NotConfirmed);
+    }
+}
+
+namespace {
+
+/// A flash whose station list cannot be understood.
+// uses-cert: stamp GOLD 0ADA-9BB3-7A4D-97A2
+FakeKeyValueStore damagedFlash()
+{
+    auto damaged = savedBlob();
+    damaged.back() ^= 1;
+    FakeKeyValueStore flash;
+    flash.state().values[svc::kStationsKey] = damaged;
+    return flash;
+}
+
+/// The confirmation the listener gives.
+// uses-cert: stamp GOLD EC7F-E98E-E351-9286
+svc::ResetConfirmation confirmed()
+{
+    return *svc::ResetConfirmation::create(kConfirmation);
+}
+
+}  // namespace
+
+/// The reset writes a valid empty list, and the store works again.
+// uses-cert: stamp GOLD F7FC-D42B-C756-04A3
+TEST(StationStoreResetTest, ReplacesAnUnreadableListWithAnEmptyOne)
+{
+    FakeKeyValueStore flash = damagedFlash();
+    StationStore store(flash);
+    ASSERT_FALSE(store.load().has_value());
+    ASSERT_TRUE(store.resetUnreadable(confirmed()).has_value());
+    EXPECT_EQ(store.condition(), StationListCondition::Loaded);
+    EXPECT_TRUE(store.list().empty());
+    EXPECT_EQ(flash.state().writes, 1);
+    EXPECT_EQ(flash.state().values[svc::kStationsKey],
+              svc::StationBlobCodec::encode(svc::StationList{}));
+    EXPECT_TRUE(store.add(numbered(1)).has_value());
+}
+
+/// A list that can be read is never reset, whatever it holds.
+// uses-cert: stamp GOLD E991-799D-68A1-5742
+TEST(StationStoreResetTest, NeverTouchesAReadableList)
+{
+    FakeKeyValueStore saved;
+    saved.state().values[svc::kStationsKey] = savedBlob();
+    FakeKeyValueStore nothing;
+    for (FakeKeyValueStore* flash : {&saved, &nothing}) {
+        StationStore store(*flash);
+        ASSERT_TRUE(store.load().has_value());
+        EXPECT_EQ(store.resetUnreadable(confirmed()).error(),
+                  StationListError::NotUnreadable);
+        EXPECT_EQ(flash->state().writes, 0);
+    }
+    EXPECT_EQ(saved.state().values[svc::kStationsKey], savedBlob());
+}
+
+/// Neither loading an unreadable list nor a wrong confirmation writes.
+// uses-cert: stamp GOLD 9215-8841-EB59-2EA1
+TEST(StationStoreResetTest, IsNeverDoneWithoutAConfirmation)
+{
+    FakeKeyValueStore flash = damagedFlash();
+    const auto before = flash.state().values;
+    StationStore store(flash);
+    ASSERT_FALSE(store.load().has_value());
+    EXPECT_EQ(svc::ResetConfirmation::create(kShortConfirmation).error(),
+              StationListError::NotConfirmed);
+    EXPECT_EQ(flash.state().writes, 0);
+    EXPECT_EQ(flash.state().values, before);
+}
+
+/// Before a load, or after a failed read, the reset is refused.
+// uses-cert: stamp GOLD 03DC-BA84-ABE2-DF4E
+TEST(StationStoreResetTest, IsRefusedWhileTheListIsNotLoaded)
+{
+    FakeKeyValueStore flash = damagedFlash();
+    StationStore store(flash);
+    EXPECT_EQ(store.resetUnreadable(confirmed()).error(),
+              StationListError::NotUnreadable);
+    flash.state().readFailure = svc::StoreError::ReadFailed;
+    ASSERT_FALSE(store.load().has_value());
+    EXPECT_EQ(store.condition(), StationListCondition::NotLoaded);
+    EXPECT_EQ(store.resetUnreadable(confirmed()).error(),
+              StationListError::NotUnreadable);
+    EXPECT_EQ(flash.state().writes, 0);
+}
+
+/// A reset that cannot be written leaves the old bytes, for this store and
+/// for the one of the next start: never a part of a list.
+// uses-cert: stamp GOLD 3551-32C3-DB0A-FA51
+TEST(StationStoreResetTest, AFailedWriteLeavesTheListUnreadable)
+{
+    FakeKeyValueStore flash = damagedFlash();
+    const auto before = flash.state().values;
+    StationStore store(flash);
+    ASSERT_FALSE(store.load().has_value());
+    flash.state().writeFailure = svc::StoreError::WriteFailed;
+    EXPECT_EQ(store.resetUnreadable(confirmed()).error(),
+              StationListError::PersistFailed);
+    EXPECT_EQ(store.condition(), StationListCondition::Unreadable);
+    EXPECT_EQ(flash.state().values, before);
+    StationStore restarted(flash);
+    ASSERT_FALSE(restarted.load().has_value());
+    EXPECT_EQ(restarted.condition(), StationListCondition::Unreadable);
+    EXPECT_TRUE(restarted.list().empty());
+}
+
+/// A saved value too long for the store never becomes readable by retrying,
+/// so it is Unreadable (and can be reset), not a transient read failure.
+// uses-cert: stamp GOLD 2AFC-3AD1-D8DB-0E67
+TEST(StationStoreTest, ATooLongValueIsUnreadable)
+{
+    FakeKeyValueStore flash;
+    flash.state().readFailure = svc::StoreError::TooLarge;
+    StationStore store(flash);
+    EXPECT_EQ(store.load().error(), StationLoadError::Corrupt);
+    EXPECT_EQ(store.condition(), svc::StationListCondition::Unreadable);
+}
+
+/// The reset is reachable through its own port, for the API.
+// uses-cert: stamp GOLD 3E68-B29E-F5A0-2993
+TEST(StationStoreTest, ResetsThroughItsPort)
+{
+    auto damaged = savedBlob();
+    damaged.back() ^= 1;
+    FakeKeyValueStore flash;
+    flash.state().values[svc::kStationsKey] = damaged;
+    StationStore store(flash);
+    EXPECT_FALSE(store.load().has_value());
+    svc::IStationReset& reset = store;
+    const auto confirmation =
+        svc::ResetConfirmation::create(svc::kStationsResetConfirmation);
+    ASSERT_TRUE(confirmation.has_value());
+    EXPECT_TRUE(reset.resetUnreadable(*confirmation).has_value());
     EXPECT_TRUE(store.loaded());
 }
