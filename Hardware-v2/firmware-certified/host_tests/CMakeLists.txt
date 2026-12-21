@@ -279,6 +279,60 @@ add_executable(health_bridge_tests boot_shell/health_bridge_tests.cpp)
 target_link_libraries(health_bridge_tests PRIVATE boot_shell_fakes
   GTest::gtest_main)
 add_test(NAME health_bridge_tests COMMAND health_bridge_tests)
+
+add_library(commands INTERFACE)
+target_include_directories(commands INTERFACE ../components/commands/include)
+
+add_library(ble_maint
+  ../components/ble_maint/src/maintenance_password.cpp
+  ../components/ble_maint/src/crc32.cpp
+  ../components/ble_maint/src/srp_verifier_record.cpp
+  ../components/ble_maint/src/password_set_policy.cpp
+  ../components/ble_maint/src/brute_force_guard.cpp
+  ../components/ble_maint/src/advertising_policy.cpp
+  ../components/ble_maint/src/ble_command_filter.cpp)
+target_include_directories(ble_maint PUBLIC ../components/ble_maint/include)
+target_link_libraries(ble_maint PUBLIC commands)
+
+add_executable(maintenance_password_tests
+  ble_maint/maintenance_password_tests.cpp)
+target_link_libraries(maintenance_password_tests PRIVATE ble_maint
+  GTest::gtest_main)
+add_test(NAME maintenance_password_tests COMMAND maintenance_password_tests)
+
+add_executable(crc32_tests ble_maint/crc32_tests.cpp)
+target_link_libraries(crc32_tests PRIVATE ble_maint GTest::gtest_main)
+add_test(NAME crc32_tests COMMAND crc32_tests)
+
+add_executable(srp_verifier_record_tests ble_maint/srp_verifier_record_tests.cpp)
+target_link_libraries(srp_verifier_record_tests PRIVATE ble_maint
+  GTest::gtest_main)
+add_test(NAME srp_verifier_record_tests COMMAND srp_verifier_record_tests)
+
+add_executable(password_set_policy_tests ble_maint/password_set_policy_tests.cpp)
+target_link_libraries(password_set_policy_tests PRIVATE ble_maint
+  GTest::gtest_main)
+add_test(NAME password_set_policy_tests COMMAND password_set_policy_tests)
+
+add_executable(brute_force_guard_tests ble_maint/brute_force_guard_tests.cpp)
+target_link_libraries(brute_force_guard_tests PRIVATE ble_maint
+  GTest::gtest_main)
+add_test(NAME brute_force_guard_tests COMMAND brute_force_guard_tests)
+
+add_executable(advertising_policy_tests ble_maint/advertising_policy_tests.cpp)
+target_link_libraries(advertising_policy_tests PRIVATE ble_maint
+  GTest::gtest_main)
+add_test(NAME advertising_policy_tests COMMAND advertising_policy_tests)
+
+add_executable(ble_command_filter_tests ble_maint/ble_command_filter_tests.cpp)
+target_link_libraries(ble_command_filter_tests PRIVATE ble_maint
+  GTest::gtest_main)
+add_test(NAME ble_command_filter_tests COMMAND ble_command_filter_tests)
+
+add_executable(command_rules_tests commands/command_rules_tests.cpp)
+target_link_libraries(command_rules_tests PRIVATE commands GTest::gtest_main)
+add_test(NAME command_rules_tests COMMAND command_rules_tests)
+
 add_test(NAME partitions_match_firmware
   COMMAND ${CMAKE_COMMAND} -E compare_files
           ${CMAKE_CURRENT_SOURCE_DIR}/../partitions.csv

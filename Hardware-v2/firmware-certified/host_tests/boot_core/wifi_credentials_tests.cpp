@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BC5E-C66F-9865-B8D5
+// uses-cert: stamp-file GOLD C327-5098-8B6E-D98B
 /// @file
 /// Host tests of the validated Wi-Fi credentials and of their secret password.
 
@@ -15,10 +15,10 @@
 namespace {
 
 /// Network name used by the tests that do not check its length.
-constexpr char kHomeSsid[] = "casa";
+constexpr char kHomeSsid[] = "test-network-ssid";
 
 /// Passphrase used by the tests that do not check its length.
-constexpr char kHomePassphrase[] = "segreta123";
+constexpr char kHomePassphrase[] = "fake-passphrase-for-tests";
 
 /// Text of the given length, made of one repeated character.
 // uses-cert: stamp GOLD 759A-D696-3C5B-DADE

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B6EA-7999-E154-AA79
+// uses-cert: stamp-file GOLD 3D99-B65C-B764-CEB9
 /// @file
 /// Constants used only by the boot-shell host tests: byte patterns, image
 /// offsets and the ESP-IDF error codes the fakes return.
@@ -88,10 +88,10 @@ constexpr std::int32_t kNegativeChipCode = -1;
 constexpr std::uint8_t kReleasedLevel = 1;
 
 /// Network name used by the Wi-Fi tests as a valid stored value.
-constexpr char kTestSsid[] = "home-net";
+constexpr char kTestSsid[] = "test-ssid";
 
 /// Passphrase used by the Wi-Fi tests as a valid stored value.
-constexpr char kTestPassphrase[] = "secret-pass";
+constexpr char kTestPassphrase[] = "fake-pass-for-tests";
 
 /// Address the station reports once it has joined, in the tests.
 constexpr char kTestAddress[] = "192.168.1.20";

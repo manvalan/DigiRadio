@@ -1,0 +1,179 @@
+// uses-cert: stamp-file GOLD 797B-F1C8-3F07-FEE0
+/// @file
+/// Command registry: which command may arrive over which channel.
+#pragma once
+
+#include <array>
+#include <cstddef>
+#include <cstdint>
+#include <optional>
+
+#include "commands/command_constants.hpp"
+
+namespace commands {
+
+/// Every command the device answers to, in the order of the rule table.
+enum class CommandId : std::uint8_t {
+    /// Reports the state of the device. Read-only.
+    Status,
+    /// Reports the diagnostics of the device. Read-only.
+    Diag,
+    /// Stores new Wi-Fi credentials.
+    WifiSet,
+    /// Restarts the device on the safe image.
+    SafeRestart,
+    /// Writes an update image to a slot.
+    Ota,
+    /// Confirms the image that is running.
+    ConfirmImage,
+    /// Writes a slot of the flash.
+    WriteSlot,
+    /// Erases the non-volatile storage.
+    EraseNvs,
+    /// Writes the EEPROM.
+    WriteEeprom,
+    /// Writes the external flash.
+    WriteExternalFlash,
+};
+
+/// The channels a command can arrive over.
+enum class Channel : std::uint8_t {
+    /// The HTTP interface, which admits every command.
+    Http,
+    /// The BLE maintenance interface, which admits a few commands only.
+    Ble,
+};
+
+/// Answer of the registry: the command is either run or refused.
+enum class Verdict {
+    /// The command may run on this channel.
+    Allowed,
+    /// The command is refused on this channel.
+    Denied,
+};
+
+/// What a command changes, documented per command in the rule table.
+enum class SideEffect : std::uint8_t {
+    /// Changes nothing.
+    ReadOnly,
+    /// Changes the stored configuration.
+    ConfigWrite,
+    /// Restarts the device.
+    Reboot,
+    /// Writes an image into a slot.
+    ImageWrite,
+    /// Marks the running image as good.
+    ImageConfirm,
+    /// Erases stored data.
+    Erase,
+    /// Writes a memory chip.
+    MemoryWrite,
+};
+
+/// One bit per channel, set when the channel admits the command.
+using ChannelMask = std::uint8_t;
+
+/// Bit of one channel inside a ChannelMask.
+// uses-cert: stamp GOLD 58B8-AB60-6597-2FDE
+constexpr ChannelMask bitOf(Channel channel)
+{
+    return static_cast<ChannelMask>(1U << static_cast<std::uint8_t>(channel));
+}
+
+/// Mask of the channels that admit every command.
+constexpr ChannelMask kBothChannels =
+    bitOf(Channel::Http) | bitOf(Channel::Ble);
+
+/// Mask of the channel that admits the command over HTTP only.
+constexpr ChannelMask kHttpOnly = bitOf(Channel::Http);
+
+/// One row of the rule table: a command and the channels that admit it.
+// uses-cert: stamp GOLD FFF3-3490-8E42-9659
+struct CommandRule {
+    /// The command this row decides.
+    CommandId id;
+    /// Channels that admit the command.
+    ChannelMask allowed;
+    /// What the command changes, for review of the table.
+    SideEffect sideEffect;
+};
+
+/// The rule table: one row per command, in CommandId order.
+constexpr std::array<CommandRule, kCommandCount> kCommandTable{{
+    {CommandId::Status, kBothChannels, SideEffect::ReadOnly},
+    {CommandId::Diag, kBothChannels, SideEffect::ReadOnly},
+    {CommandId::WifiSet, kBothChannels, SideEffect::ConfigWrite},
+    {CommandId::SafeRestart, kBothChannels, SideEffect::Reboot},
+    {CommandId::Ota, kHttpOnly, SideEffect::ImageWrite},
+    {CommandId::ConfirmImage, kHttpOnly, SideEffect::ImageConfirm},
+    {CommandId::WriteSlot, kHttpOnly, SideEffect::ImageWrite},
+    {CommandId::EraseNvs, kHttpOnly, SideEffect::Erase},
+    {CommandId::WriteEeprom, kHttpOnly, SideEffect::MemoryWrite},
+    {CommandId::WriteExternalFlash, kHttpOnly, SideEffect::MemoryWrite},
+}};
+
+/// The table row of a command, or nothing when the id is not in the table.
+// uses-cert: stamp GOLD 255C-4331-D8FD-8681
+constexpr std::optional<CommandRule> findRule(CommandId id)
+{
+    for (const CommandRule& rule : kCommandTable) {
+        if (rule.id == id) {
+            return rule;
+        }
+    }
+    return std::nullopt;
+}
+
+/// Decides whether the channel may run the command. An unknown command is
+/// refused on every channel, so a missing row can never open a channel.
+// uses-cert: stamp GOLD 6DE0-D06A-B2FF-D242
+constexpr Verdict allows(CommandId id, Channel channel)
+{
+    const std::optional<CommandRule> rule = findRule(id);
+    if (!rule || (rule->allowed & bitOf(channel)) == 0) {
+        return Verdict::Denied;
+    }
+    return Verdict::Allowed;
+}
+
+/// Number of commands the table admits on the channel.
+// uses-cert: stamp GOLD A5E9-8510-7159-9A78
+constexpr std::size_t countAllowedOn(Channel channel)
+{
+    std::size_t count = 0;
+    for (const CommandRule& rule : kCommandTable) {
+        if (allows(rule.id, channel) == Verdict::Allowed) {
+            ++count;
+        }
+    }
+    return count;
+}
+
+// The BLE channel is the least trusted one: the static checks below make the
+// build fail if a writing, confirming or erasing command ever reaches it, or
+// if the admitted set drifts from the four commands the product approved.
+static_assert(allows(CommandId::Ota, Channel::Ble) == Verdict::Denied,
+              "Ota must not be admitted over BLE");
+static_assert(allows(CommandId::ConfirmImage, Channel::Ble) == Verdict::Denied,
+              "ConfirmImage must not be admitted over BLE");
+static_assert(allows(CommandId::WriteSlot, Channel::Ble) == Verdict::Denied,
+              "WriteSlot must not be admitted over BLE");
+static_assert(allows(CommandId::EraseNvs, Channel::Ble) == Verdict::Denied,
+              "EraseNvs must not be admitted over BLE");
+static_assert(allows(CommandId::WriteEeprom, Channel::Ble) == Verdict::Denied,
+              "WriteEeprom must not be admitted over BLE");
+static_assert(allows(CommandId::WriteExternalFlash, Channel::Ble)
+                  == Verdict::Denied,
+              "WriteExternalFlash must not be admitted over BLE");
+static_assert(allows(CommandId::Status, Channel::Ble) == Verdict::Allowed,
+              "Status must be admitted over BLE");
+static_assert(allows(CommandId::Diag, Channel::Ble) == Verdict::Allowed,
+              "Diag must be admitted over BLE");
+static_assert(allows(CommandId::WifiSet, Channel::Ble) == Verdict::Allowed,
+              "WifiSet must be admitted over BLE");
+static_assert(allows(CommandId::SafeRestart, Channel::Ble) == Verdict::Allowed,
+              "SafeRestart must be admitted over BLE");
+static_assert(countAllowedOn(Channel::Ble) == kBleAllowedCount,
+              "BLE must admit exactly the approved commands");
+
+}  // namespace commands
