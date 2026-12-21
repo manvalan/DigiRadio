@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B719-561C-8AAE-64F1
+// uses-cert: stamp-file GOLD 97F9-B3F9-72DE-C154
 /// @file
 /// Host tests of the network stack start: order, idempotence and failures.
 
@@ -13,7 +13,7 @@
 namespace {
 
 /// Seam that records the calls and answers with the codes it is given.
-// uses-cert: stamp GOLD 6195-1F4E-787E-BC84
+// uses-cert: stamp GOLD 29EB-60FA-DA8B-1E48
 class FakeNetifApi final : public boot_shell::IEspNetifApi {
 public:
     /// Records the call and answers with the netif code.
@@ -38,13 +38,12 @@ public:
 
 private:
     /// The result that matches the code.
-    // uses-cert: stamp GOLD 9638-5F2F-7BC7-88C2
+    // uses-cert: stamp GOLD D70D-EE99-0353-C39A
     static boot_shell::EspResult<void> answer(boot_shell::EspCode code)
     {
-        if (code != boot_shell::kEspOk) {
-            return std::unexpected(code);
-        }
-        return {};
+        using Result = boot_shell::EspResult<void>;
+        return code == boot_shell::kEspOk ? Result{}
+                                          : Result{std::unexpected(code)};
     }
 };
 

@@ -1,9 +1,10 @@
-// uses-cert: stamp-file GOLD F98A-6019-2DA0-A249
+// uses-cert: stamp-file GOLD 7D00-B6D3-1D84-202C
 /// @file
 /// Route of an endpoint: reads the body, builds the request, sends the answer.
 
 #include "boot_shell/endpoint_route.hpp"
 
+#include <cstddef>
 #include <expected>
 #include <string>
 #include <utility>
@@ -18,14 +19,16 @@
 
 namespace boot_shell {
 
-// uses-cert: stamp GOLD 386A-3D72-43F1-7E63
+// uses-cert: stamp GOLD 2FC1-9F6C-667A-844C
 EndpointRoute::EndpointRoute(boot::IEndpoint& endpoint,
-                             boot::HttpMethod method, std::string_view path)
-    : endpoint_(endpoint), method_(method), path_(path)
+                             boot::HttpMethod method, std::string_view path,
+                             std::size_t maxBodyBytes)
+    : endpoint_(endpoint), method_(method), path_(path),
+      maxBodyBytes_(maxBodyBytes)
 {
 }
 
-// uses-cert: stamp GOLD 8256-45D1-A15B-0AA7
+// uses-cert: stamp GOLD 3262-63BD-65A2-1FFB
 void EndpointRoute::onRequest(IEspHttpExchange& exchange)
 {
     if (sendAnswer(exchange, answerFor(exchange))) {
@@ -33,7 +36,7 @@ void EndpointRoute::onRequest(IEspHttpExchange& exchange)
     }
 }
 
-// uses-cert: stamp GOLD CB4C-5427-CED5-12FF
+// uses-cert: stamp GOLD CFDE-3EDE-CE45-AEFF
 boot::HttpResponse EndpointRoute::answerFor(IEspHttpExchange& exchange)
 {
     auto body = readBody(exchange);
@@ -44,11 +47,11 @@ boot::HttpResponse EndpointRoute::answerFor(IEspHttpExchange& exchange)
         boot::HttpRequest{method_, path_, std::move(*body)});
 }
 
-// uses-cert: stamp GOLD 9EBB-66FB-453C-102D
+// uses-cert: stamp GOLD 6488-5A82-4BE8-00B0
 std::expected<std::string, boot::HttpResponse> EndpointRoute::readBody(
     IEspHttpExchange& exchange)
 {
-    if (exchange.contentLength() > kMaxRequestBodyBytes) {
+    if (exchange.contentLength() > maxBodyBytes_) {
         return std::unexpected(boot::HttpResponse{
             boot::HttpStatus::PayloadTooLarge, kBodyTooLargeAnswer});
     }
@@ -65,7 +68,7 @@ std::expected<std::string, boot::HttpResponse> EndpointRoute::readBody(
     return text;
 }
 
-// uses-cert: stamp GOLD 7E02-8BE2-5367-DA39
+// uses-cert: stamp GOLD 6A7D-C584-AD00-2136
 bool EndpointRoute::served() const noexcept
 {
     return served_;
