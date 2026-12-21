@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 84AD-DF9A-00D5-67AC
+// uses-cert: stamp-file GOLD CDF4-690D-D896-CD00
 /// @file
 /// Host tests of the reading of the image store header.
 
@@ -68,6 +68,29 @@ std::array<std::uint8_t, radio::kStoreHeaderSize> resealedWith(
     return bytes;
 }
 
+/// Position in the header of one field of one entry.
+// uses-cert: stamp GOLD FB8D-E4F6-8451-0AEC
+std::size_t fieldAt(radio::BlobId id, std::size_t field)
+{
+    return radio::kStoreEntriesAt +
+           static_cast<std::size_t>(id) * radio::kStoreEntryBytes + field;
+}
+
+/// Asserts that an entry with this offset is refused.
+// uses-cert: stamp GOLD 1597-C94B-E05B-B558
+void expectBadOffset(std::uint32_t offset)
+{
+    expectNoStore(
+        resealedWith(fieldAt(radio::BlobId::DabImage, 0), offset));
+}
+
+/// Asserts that an entry of this image with this size is refused.
+// uses-cert: stamp GOLD F562-7E3D-A345-3C30
+void expectBadSize(radio::BlobId id, std::uint32_t size)
+{
+    expectNoStore(resealedWith(fieldAt(id, radio::kEntrySizeAt), size));
+}
+
 }  // namespace
 
 /// Erased flash reads all ones: there is no store.
@@ -101,4 +124,22 @@ TEST(ImageStoreHeader, DamagedHeaderIsRefused)
 {
     expectNoStore(headerWith(radio::kStoreEntriesAt,
                              radio_test::kImageOffsets.back()));
+}
+
+/// An image must start after the header, on a sector, inside the store.
+// uses-cert: stamp GOLD A359-A3E6-83A2-A139
+TEST(ImageStoreHeader, BadOffsetIsRefused)
+{
+    expectBadOffset(radio_test::kOffsetInHeader);
+    expectBadOffset(radio_test::kUnalignedOffset);
+    expectBadOffset(radio_test::kOffsetPastStore);
+}
+
+/// An image must have bytes and end inside the store.
+// uses-cert: stamp GOLD 8077-88AD-C2D5-80CF
+TEST(ImageStoreHeader, BadSizeIsRefused)
+{
+    expectBadSize(radio::BlobId::DabImage, radio_test::kNoSize);
+    expectBadSize(radio::BlobId::DabImage, radio_test::kSizePastStore);
+    expectBadSize(radio::BlobId::DabImage, radio_test::kWrappingSize);
 }

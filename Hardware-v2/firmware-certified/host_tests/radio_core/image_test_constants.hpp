@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 67E7-9AB4-8E75-5C65
+// uses-cert: stamp-file GOLD E9D8-D4D8-B98D-E070
 /// @file
 /// Synthetic data of the image store host tests. No byte comes from a real
 /// Si4684 firmware image.
@@ -42,5 +42,20 @@ constexpr std::uint8_t kErasedByte = 0xFF;
 
 /// A format version the code does not read.
 constexpr std::uint32_t kUnknownVersion = 2;
+
+/// Offsets that an entry must not have: inside the header sector, not on a
+/// sector boundary, past the end of the store.
+constexpr std::uint32_t kOffsetInHeader = 0;
+constexpr std::uint32_t kUnalignedOffset = 8193;
+constexpr std::uint32_t kOffsetPastStore = 0x200000;
+
+/// Sizes that an entry must not have: none, one byte more than what is left
+/// of the store after 8192, and one that would wrap a 32-bit sum.
+constexpr std::uint32_t kNoSize = 0;
+constexpr std::uint32_t kSizePastStore = 0x200000 - 8192 + 1;
+constexpr std::uint32_t kWrappingSize = 0xFFFFFFFF;
+
+/// A size of the first image that runs into the second one.
+constexpr std::uint32_t kOverlappingSize = 4097;
 
 }  // namespace radio_test

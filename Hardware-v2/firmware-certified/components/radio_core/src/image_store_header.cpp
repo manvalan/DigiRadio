@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3027-9750-BF9C-3E69
+// uses-cert: stamp-file GOLD 3DB2-00C6-2531-1A79
 /// @file
 /// Reading of the header of the image store.
 
@@ -55,6 +55,15 @@ bool isStoreHeader(std::span<const std::uint8_t> bytes) noexcept
            hasValidCrc(bytes);
 }
 
+/// Whether an image lies on whole sectors after the header, in the store.
+// uses-cert: stamp GOLD 00E7-E572-13FF-B280
+bool fitsStore(const BlobEntry& entry) noexcept
+{
+    return entry.size > 0 && entry.offset >= kStoreSectorSize &&
+           entry.offset % kStoreSectorSize == 0 && entry.offset < kStoreSize &&
+           entry.size <= kStoreSize - entry.offset;
+}
+
 }  // namespace
 
 // uses-cert: stamp GOLD FD9B-9557-6F8A-02EE
@@ -68,7 +77,7 @@ BlobEntry StoreHeader::entry(BlobId id) const noexcept
     return entries_[static_cast<std::size_t>(id)];
 }
 
-// uses-cert: stamp GOLD 44EA-21CF-0D96-50CB
+// uses-cert: stamp GOLD F38C-DB15-73F5-372C
 RadioResult<StoreHeader> parseStoreHeader(
     std::span<const std::uint8_t> bytes) noexcept
 {
@@ -78,6 +87,9 @@ RadioResult<StoreHeader> parseStoreHeader(
     StoreHeader::Entries entries{};
     for (std::size_t i = 0; i < kStoreBlobCount; ++i) {
         entries[i] = entryAt(bytes, i);
+        if (!fitsStore(entries[i])) {
+            return std::unexpected(RadioError::ImageMissing);
+        }
     }
     return StoreHeader(entries);
 }
