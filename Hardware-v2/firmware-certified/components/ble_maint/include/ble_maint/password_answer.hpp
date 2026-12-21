@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BA05-6029-4009-3B42
+// uses-cert: stamp-file GOLD 80C0-CF73-B800-0A97
 /// @file
 /// Answers of the password endpoint: one status and one code each, with no
 /// text of the request in them.
@@ -7,6 +7,7 @@
 #include <cstdint>
 
 #include "boot/http_types.hpp"
+#include "core/quantity.hpp"
 
 namespace ble_maint {
 
@@ -29,6 +30,6 @@ enum class PasswordAnswer {
 [[nodiscard]] boot::HttpResponse answerResponse(PasswordAnswer answer);
 
 /// The answer of a client that must wait, with the milliseconds to wait.
-[[nodiscard]] boot::HttpResponse waitResponse(std::uint64_t waitMs);
+[[nodiscard]] boot::HttpResponse waitResponse(core::Delay<core::ms> wait);
 
 }  // namespace ble_maint
