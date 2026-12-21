@@ -707,9 +707,10 @@ add_library(net_api
   ../components/net_api/src/tuner_command_endpoints.cpp
   ../components/net_api/src/audio_endpoint.cpp
   ../components/net_api/src/diag_codec.cpp
-  ../components/net_api/src/diag_endpoint.cpp)
+  ../components/net_api/src/diag_endpoint.cpp
+  ../components/net_api/src/station_codec.cpp)
 target_include_directories(net_api PUBLIC ../components/net_api/include)
-target_link_libraries(net_api PUBLIC commands boot_core)
+target_link_libraries(net_api PUBLIC commands boot_core svc_stations)
 
 add_executable(json_reader_parse_tests net_api/json_reader_parse_tests.cpp)
 target_link_libraries(json_reader_parse_tests PRIVATE net_api GTest::gtest_main)
@@ -802,6 +803,10 @@ add_test(NAME endpoint_route_limit_tests COMMAND endpoint_route_limit_tests)
 add_executable(route_table_tests net_api/route_table_tests.cpp)
 target_link_libraries(route_table_tests PRIVATE net_api GTest::gtest_main)
 add_test(NAME route_table_tests COMMAND route_table_tests)
+
+add_executable(station_codec_tests net_api/station_codec_tests.cpp)
+target_link_libraries(station_codec_tests PRIVATE net_api GTest::gtest_main)
+add_test(NAME station_codec_tests COMMAND station_codec_tests)
 
 add_library(net_shell_logic
   ../components/net_shell/src/api_server.cpp
