@@ -1,11 +1,17 @@
-// uses-cert: stamp-file GOLD 92E8-22E3-5387-F6B0
+// uses-cert: stamp-file GOLD F91A-9F94-E6C0-8E55
 /// @file
 /// The services store: blob-store failures turned into port errors.
 
 #include "svc_shell/nvs_services_store.hpp"
 
 #include "boot_shell/nvs_namespaces.hpp"
+#include "svc/station_constants.hpp"
 #include "svc_shell/services_shell_constants.hpp"
+
+// A full station list must fit the store, or saving it fails only at run
+// time (Verifica PR 66, N1).
+static_assert(svc::kStationBlobMaxBytes <= svc_shell::kServicesBlobMaxBytes,
+              "a full station list must fit the services store");
 
 namespace svc_shell {
 
