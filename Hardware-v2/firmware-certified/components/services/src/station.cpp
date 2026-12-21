@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 751B-3678-1C0C-5D28
+// uses-cert: stamp-file GOLD F4B0-1E6D-0ECE-47FF
 /// @file
 /// Checks of a station and of its parts.
 
@@ -28,7 +28,38 @@ bool isOnFmRaster(std::uint32_t khz) noexcept
     return (khz - kFmMinKhz) % kFmStepKhz == 0;
 }
 
+// uses-cert: stamp GOLD 858D-3990-C77B-7A2D
+std::expected<void, StationError> checkFmKhz(std::uint32_t khz) noexcept
+{
+    if (!isInFmBand(khz)) {
+        return std::unexpected(StationError::OutOfRange);
+    }
+    if (!isOnFmRaster(khz)) {
+        return std::unexpected(StationError::BadStep);
+    }
+    return {};
+}
+
+// uses-cert: stamp GOLD ACD5-08D7-4A1E-A468
+std::expected<void, StationError> checkDabTarget(
+    const DabTarget& target) noexcept
+{
+    if (target.freqIndex > kDabMaxFreqIndex) {
+        return std::unexpected(StationError::OutOfRange);
+    }
+    return {};
+}
+
 }  // namespace
+
+// uses-cert: stamp GOLD 9800-B14D-E586-C953
+std::expected<void, StationError> checkTuneTarget(const TuneTarget& target)
+{
+    if (const auto* khz = std::get_if<std::uint32_t>(&target)) {
+        return checkFmKhz(*khz);
+    }
+    return checkDabTarget(std::get<DabTarget>(target));
+}
 
 // uses-cert: stamp GOLD 2562-3FE4-035D-4DD9
 std::expected<PresetSlot, StationError> PresetSlot::create(int number)
@@ -64,25 +95,22 @@ std::string_view StationName::text() const noexcept { return text_; }
 // uses-cert: stamp GOLD 14BB-3130-4F9C-F5CE
 StationName::StationName(std::string_view text) : text_(text) {}
 
-// uses-cert: stamp GOLD 6E81-D083-1F3A-ED5E
+// uses-cert: stamp GOLD BC88-451A-ACDD-A35E
 std::expected<Station, StationError> Station::fm(
     std::uint32_t khz, StationName name, std::optional<PresetSlot> slot)
 {
-    if (!isInFmBand(khz)) {
-        return std::unexpected(StationError::OutOfRange);
-    }
-    if (!isOnFmRaster(khz)) {
-        return std::unexpected(StationError::BadStep);
+    if (const auto checked = checkTuneTarget(khz); !checked) {
+        return std::unexpected(checked.error());
     }
     return Station(TuneTarget{khz}, std::move(name), slot);
 }
 
-// uses-cert: stamp GOLD AADC-7135-356C-B759
+// uses-cert: stamp GOLD C946-952C-462A-FD70
 std::expected<Station, StationError> Station::dab(
     DabTarget target, StationName name, std::optional<PresetSlot> slot)
 {
-    if (target.freqIndex > kDabMaxFreqIndex) {
-        return std::unexpected(StationError::OutOfRange);
+    if (const auto checked = checkTuneTarget(target); !checked) {
+        return std::unexpected(checked.error());
     }
     return Station(TuneTarget{target}, std::move(name), slot);
 }

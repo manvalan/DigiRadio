@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4A88-0E8C-7C85-15FD
+// uses-cert: stamp-file GOLD A87A-3E3A-199C-2F8E
 /// @file
 /// Tests of the station value and of its small parts.
 #include <gtest/gtest.h>
@@ -145,4 +145,20 @@ TEST(StationTuneTargetTest, TellsWhatToTune)
     const DabTarget target{kDabIndex, kServiceId, kComponentId};
     const auto dab = Station::dab(target, goodName());
     EXPECT_EQ(dab->tuneTarget(), svc::TuneTarget{target});
+}
+
+/// A tuning target is accepted only when a station could have it.
+// uses-cert: stamp GOLD 53B6-410C-9621-7B6B
+TEST(TuneTargetTest, IsCheckedByTheRulesOfAStation)
+{
+    using namespace station_test;
+    EXPECT_TRUE(svc::checkTuneTarget(kLowestFmKhz).has_value());
+    EXPECT_TRUE(svc::checkTuneTarget(DabTarget{kHighestDabIndex}).has_value());
+    EXPECT_EQ(svc::checkTuneTarget(kFmAboveBandKhz).error(),
+              StationError::OutOfRange);
+    EXPECT_EQ(svc::checkTuneTarget(kFmOffRasterKhz).error(),
+              StationError::BadStep);
+    EXPECT_EQ(
+        svc::checkTuneTarget(DabTarget{kDabIndexAboveRange}).error(),
+        StationError::OutOfRange);
 }

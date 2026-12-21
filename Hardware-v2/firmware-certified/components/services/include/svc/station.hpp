@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D820-F737-02EC-C0F7
+// uses-cert: stamp-file GOLD 546A-E654-F823-9E00
 /// @file
 /// A saved station and the small values it is made of.
 #pragma once
@@ -78,8 +78,12 @@ struct DabTarget {
 /// What to tune: an FM frequency in kHz, or a DAB target.
 using TuneTarget = std::variant<std::uint32_t, DabTarget>;
 
+/// The rules a target must meet: OutOfRange or BadStep when it does not.
+[[nodiscard]] std::expected<void, StationError> checkTuneTarget(
+    const TuneTarget& target);
+
 /// A saved station. It never changes and is always tunable.
-// uses-cert: stamp GOLD 5D30-DD5D-A533-30AF
+// uses-cert: stamp GOLD 5795-47EE-A335-E978
 class Station {
 public:
     /// An FM station, or OutOfRange or BadStep.
