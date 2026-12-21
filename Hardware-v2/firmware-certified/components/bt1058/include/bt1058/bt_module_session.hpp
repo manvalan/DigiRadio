@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4D69-C503-9194-2E65
+// uses-cert: stamp-file GOLD 8252-6D36-9190-2093
 /// @file
 /// The conversation with a powered BT1058, with no input or output.
 #pragma once
@@ -31,7 +31,7 @@ struct BtOutgoing {
 /// writes the ones of nextLine() and tells the phase of the power sequence.
 /// One command is in flight at a time: any in phase Ready, only the ping in
 /// phase WaitingModule. Off, ResetLow and NoAnswer drop the pairing window.
-// uses-cert: stamp GOLD B974-E6C6-28A1-A090
+// uses-cert: stamp GOLD C26E-85A6-D4A7-0051
 class BtModuleSession {
 public:
     /// Takes in one line of the module.
@@ -41,7 +41,9 @@ public:
     void tick(std::uint32_t nowMs, BtPhase phase);
 
     /// The line to write now, when there is one: settings first, then the
-    /// pairing window, then the ping.
+    /// pairing window, then the query of the A2DP state every
+    /// kBtA2dpPollPeriodMs while Ready with the settings done, then the
+    /// ping.
     [[nodiscard]] std::optional<BtOutgoing> nextLine(
         std::uint32_t nowMs) const;
 

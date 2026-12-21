@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2825-EB27-4933-1E48
+// uses-cert: stamp-file GOLD 6C4B-B88F-49A8-6C95
 /// @file
 /// Tests of the periodic service of the BT1058 on fake UART, pins and supply.
 #include <gtest/gtest.h>
@@ -25,6 +25,7 @@ using bt1058_test::Writes;
 constexpr char kModeGet[] = "AT+MODCFG\r\n";
 constexpr char kPing[] = "AT\r\n";
 constexpr char kReboot[] = "AT+REBOOT\r\n";
+constexpr char kPoll[] = "AT+A2DPSTAT\r\n";
 
 // uses-cert: stamp GOLD 8B42-42AC-5FFA-93D9
 TEST_F(ServiceFixture, AnalogOffMovesNoByteAndDrivesNoPin)
@@ -320,6 +321,20 @@ TEST_F(ServiceFixture, ShutDownReleasesTheLines)
     service_.shutDown();
     EXPECT_EQ(board_.log.lines.releases, 1);
     EXPECT_EQ(board_.log.lines.state, Lines::Released);
+}
+
+// uses-cert: stamp GOLD 265D-D204-4152-4D34
+TEST_F(ServiceFixture, TheQueriesStopWithTheSupply)
+{
+    ModuleModel model;
+    startWith(model, bt1058_test::kSettleSteps);
+    EXPECT_GT(count(kPoll), 1);
+    board_.analog.state = AnalogState::Off;
+    const std::size_t written = board_.log.written.size();
+    for (std::uint32_t done = 0; done < bt1058_test::kManySteps; ++done) {
+        step();
+    }
+    EXPECT_EQ(board_.log.written.size(), written);
 }
 
 }  // namespace

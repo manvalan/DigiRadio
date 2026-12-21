@@ -1,20 +1,17 @@
-// uses-cert: stamp-file GOLD C34B-1F9F-AF2E-4742
+// uses-cert: stamp-file GOLD FE35-5383-B0E1-4679
 /// @file
 /// Tests of the conversation with a powered BT1058.
 #include <gtest/gtest.h>
 
-#include <algorithm>
 #include <cstdint>
 #include <string>
 #include <string_view>
-#include <vector>
 
 #include "bt1058/bt_channel_constants.hpp"
 #include "bt1058/bt_constants.hpp"
 #include "bt1058/bt_module_session.hpp"
 #include "bt1058/bt_session_constants.hpp"
-#include "bt_module_model.hpp"
-#include "bt_test_constants.hpp"
+#include "bt_session_rig.hpp"
 
 namespace {
 
@@ -24,89 +21,12 @@ using bt1058::ModuleSignal;
 using bt1058_test::kStartMs;
 using bt1058_test::kStepMs;
 using bt1058_test::Memory;
+using bt1058_test::kModeGet;
+using bt1058_test::kPing;
+using bt1058_test::kPoll;
+using bt1058_test::kReboot;
 using bt1058_test::ModuleModel;
-
-constexpr std::string_view kModeGet = "AT+MODCFG\r\n";
-constexpr std::string_view kPing = "AT\r\n";
-constexpr std::string_view kReboot = "AT+REBOOT\r\n";
-
-/// Fixture: a session ticked by hand, and every line it wrote.
-// uses-cert: stamp GOLD CD39-C52F-DFDB-5DE6
-class SessionFixture : public ::testing::Test {
-protected:
-    bt1058::BtModuleSession session_;
-    std::vector<std::string> written_;
-    std::uint32_t nowMs_ = kStartMs;
-
-    // uses-cert: stamp GOLD 3A40-CE2C-8CEB-7639
-    void say(std::string_view line)
-    {
-        session_.onEvent(bt1058::parseBtLine(line), nowMs_);
-    }
-
-    // uses-cert: stamp GOLD B35D-16E7-E614-E117
-    void tickAt(std::uint32_t nowMs, BtPhase phase = BtPhase::Ready)
-    {
-        nowMs_ = nowMs;
-        session_.tick(nowMs_, phase);
-    }
-
-    /// Writes the pending line, if any, and returns it.
-    // uses-cert: stamp GOLD 0E77-FEDA-6BC0-CC64
-    std::string write()
-    {
-        const auto out = session_.nextLine(nowMs_);
-        if (!out) {
-            return {};
-        }
-        session_.markWritten(out->owner, nowMs_);
-        written_.emplace_back(out->line);
-        return written_.back();
-    }
-
-    /// Runs the given ticks with a module that answers at once.
-    // uses-cert: stamp GOLD 82FC-B1B1-D5D4-55D1
-    void converse(ModuleModel& model, std::uint32_t steps)
-    {
-        for (std::uint32_t step = 0; step < steps; ++step) {
-            tickAt(nowMs_ + kStepMs);
-            const std::string line = write();
-            if (!line.empty()) {
-                answer(model, line);
-            }
-        }
-    }
-
-    // uses-cert: stamp GOLD A8EB-815D-1188-ACE9
-    void answer(ModuleModel& model, std::string_view line)
-    {
-        bt1058_test::Replies replies;
-        model.take(line, replies);
-        for (const std::string& reply : replies) {
-            say(reply);
-        }
-    }
-
-    // uses-cert: stamp GOLD 18C4-31C8-DD7E-284E
-    auto count(std::string_view line) const
-    {
-        return std::ranges::count(written_, line);
-    }
-
-    // uses-cert: stamp GOLD 37FC-3D0D-D59D-E8A5
-    BtStatus status() const { return session_.status(BtPhase::Ready); }
-
-    /// Writes the lines of a model with wrong settings up to the reboot.
-    // uses-cert: stamp GOLD D684-280C-8D0A-CC60
-    void reachRestart(ModuleModel& model)
-    {
-        tickAt(kStartMs);
-        for (std::string line = write(); line != kReboot; line = write()) {
-            ASSERT_FALSE(line.empty());
-            answer(model, line);
-        }
-    }
-};
+using bt1058_test::SessionFixture;
 
 // uses-cert: stamp GOLD 985B-5BE0-09A4-BB19
 TEST_F(SessionFixture, StatusFollowsThePhase)
@@ -255,27 +175,8 @@ TEST_F(SessionFixture, ThePairingWindowClosesByItself)
     EXPECT_EQ(count("AT+PAIR=0\r\n"), 1);
 }
 
-// uses-cert: stamp GOLD DF32-8FE0-070A-E9A9
-TEST_F(SessionFixture, PingsStartLaterAndThenRepeat)
-{
-    ModuleModel model;
-    tickAt(kStartMs);
-    for (std::string line = write(); !line.empty(); line = write()) {
-        answer(model, line);
-    }
-    tickAt(kStartMs + bt1058::kBtFirstPingMs - 1);
-    EXPECT_EQ(write(), "");
-    tickAt(kStartMs + bt1058::kBtFirstPingMs);
-    EXPECT_EQ(write(), kPing);
-    say("OK");
-    tickAt(nowMs_ + bt1058::kBtPingPeriodMs - 1);
-    EXPECT_EQ(write(), "");
-    tickAt(nowMs_ + 1);
-    EXPECT_EQ(write(), kPing);
-}
-
-// uses-cert: stamp GOLD E1A6-89CD-A369-42A0
-TEST_F(SessionFixture, ThreeMissedPingsLoseTheModule)
+// uses-cert: stamp GOLD 0F91-03EA-AAB7-E10C
+TEST_F(SessionFixture, ThreeUnansweredQueriesLoseTheModule)
 {
     ModuleModel model;
     converse(model, bt1058_test::kSettleSteps);
@@ -284,7 +185,7 @@ TEST_F(SessionFixture, ThreeMissedPingsLoseTheModule)
          ++miss) {
         tickAt(nowMs_ + bt1058::kBtCommandTimeoutMs);
         EXPECT_EQ(session_.moduleSignal(), ModuleSignal::Silent);
-        EXPECT_EQ(write(), kPing);
+        EXPECT_EQ(write(), kPoll);
     }
     tickAt(nowMs_ + bt1058::kBtCommandTimeoutMs);
     EXPECT_EQ(session_.moduleSignal(), ModuleSignal::Lost);

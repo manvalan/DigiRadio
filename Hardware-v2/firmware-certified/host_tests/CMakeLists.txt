@@ -1455,3 +1455,9 @@ add_executable(bt_health_section_tests boot_core/bt_health_section_tests.cpp)
 target_link_libraries(bt_health_section_tests PRIVATE net_api
   GTest::gtest_main)
 add_test(NAME bt_health_section_tests COMMAND bt_health_section_tests)
+
+# 7.B.13: periodic query of the A2DP state of the BT1058.
+add_executable(bt_a2dp_poll_tests bt1058/bt_a2dp_poll_tests.cpp)
+target_include_directories(bt_a2dp_poll_tests PRIVATE bt1058)
+target_link_libraries(bt_a2dp_poll_tests PRIVATE bt1058 GTest::gtest_main)
+add_test(NAME bt_a2dp_poll_tests COMMAND bt_a2dp_poll_tests)
