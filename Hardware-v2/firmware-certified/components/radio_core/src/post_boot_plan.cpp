@@ -1,0 +1,112 @@
+// uses-cert: stamp-file GOLD 9A64-C5DD-09E8-2FDE
+/// @file
+/// Properties the running application of each band is given.
+
+#include "radio/post_boot_plan.hpp"
+
+#include <array>
+#include <cstddef>
+#include <utility>
+
+#include "radio/audio_properties.hpp"
+#include "radio/dab_properties.hpp"
+#include "radio/fm_properties.hpp"
+#include "radio/front_end_properties.hpp"
+#include "radio/interrupt_properties.hpp"
+#include "radio/post_boot_constants.hpp"
+
+namespace radio {
+
+namespace {
+
+/// The properties of first followed by those of second.
+template <std::size_t A, std::size_t B, std::size_t... I>
+// uses-cert: stamp GOLD 7595-A097-E2AE-3D3D
+constexpr std::array<Property, A + B> joined(
+    const std::array<Property, A>& first,
+    const std::array<Property, B>& second,
+    std::index_sequence<I...>) noexcept
+{
+    return {(I < A ? first[I] : second[I - A])...};
+}
+
+/// The three parts of the list of a band, in order.
+template <std::size_t A, std::size_t B, std::size_t C>
+// uses-cert: stamp GOLD BAE8-CC50-14DF-67A2
+constexpr auto assembled(const std::array<Property, A>& head,
+                         const std::array<Property, B>& band,
+                         const std::array<Property, C>& tail) noexcept
+{
+    const auto start =
+        joined(head, band, std::make_index_sequence<A + B>{});
+    return joined(start, tail, std::make_index_sequence<A + B + C>{});
+}
+
+/// Sent first for both bands: INTB on the end of a tune.
+constexpr std::array kInterrupts{
+    InterruptProperties::enable(InterruptSource::SeekTuneComplete),
+    InterruptProperties::repeat(InterruptSource::SeekTuneComplete),
+};
+
+/// FM front end, seek, RDS and validity.
+constexpr std::array kFmOnly{
+    FrontEndProperties::slope(FrontEndCalibration::fm()),
+    FrontEndProperties::intercept(FrontEndCalibration::fm()),
+    FrontEndProperties::enable(),
+    FmProperties::seekBottom(*FmSeekBand::make(kSeekBottom, kSeekTop)),
+    FmProperties::seekTop(*FmSeekBand::make(kSeekBottom, kSeekTop)),
+    FmProperties::seekSpacing(*FmSeekSpacing::make(kSeekStep)),
+    FmProperties::rdsConfig(RdsConfig::make(RdsBlockTolerance::UpToFive,
+                                            RdsBlockTolerance::UpToFive)),
+    FmProperties::rdsFifoDepth(*RdsFifoDepth::make(kRdsFifoGroups)),
+    FmProperties::deEmphasis(FmDeEmphasis::Us50),
+    FmProperties::validRssi({kValidRssiThreshold}),
+    FmProperties::validSnr({kValidSnrThreshold}),
+};
+
+/// DAB front end, reception settings and interrupts. The front end is
+/// switched on after the reception settings, as the legacy driver does.
+constexpr std::array kDabOnly{
+    FrontEndProperties::slope(FrontEndCalibration::dab()),
+    FrontEndProperties::intercept(FrontEndCalibration::dab()),
+    DabProperties::legacySetting(DabLegacySetting::P8101),
+    DabProperties::legacySetting(DabLegacySetting::PB200),
+    DabProperties::legacySetting(DabLegacySetting::PB201),
+    DabProperties::legacySetting(DabLegacySetting::PB301),
+    DabProperties::legacySetting(DabLegacySetting::PB302),
+    DabProperties::legacySetting(DabLegacySetting::PB303),
+    DabProperties::legacySetting(DabLegacySetting::PB401),
+    DabProperties::acf(DabAcf::None),
+    DabProperties::xpad(DabXpadSet::LegacySet),
+    FrontEndProperties::enable(),
+    DabProperties::serviceIntSource(DabServiceIntSource::DataReady),
+    DabProperties::eventIntSource(DabEventSource::ServiceList),
+};
+
+/// Sent last for both bands: the I2S port and the audio output.
+constexpr std::array kAudio{
+    DigitalAudioProperties::slavePort(),
+    DigitalAudioProperties::format(I2sFrameFormat::Philips24In32),
+    DigitalAudioProperties::sampleRate(
+        *AudioSampleRate::make({kBusSampleRateHz})),
+    DigitalAudioProperties::outputEnable(DigitalOutput::I2sWithIntb),
+    DigitalAudioProperties::mute(AudioMute::Unmuted),
+    DigitalAudioProperties::channels(AudioChannels::Stereo),
+    DigitalAudioProperties::volume(ChipVolume::maximum()),
+};
+
+constexpr auto kFmPlan = assembled(kInterrupts, kFmOnly, kAudio);
+constexpr auto kDabPlan = assembled(kInterrupts, kDabOnly, kAudio);
+
+}  // namespace
+
+// uses-cert: stamp GOLD 0A39-400F-1ECD-8557
+std::span<const Property> PostBootPlan::forBand(Band band) noexcept
+{
+    if (band == Band::Fm) {
+        return kFmPlan;
+    }
+    return kDabPlan;
+}
+
+}  // namespace radio

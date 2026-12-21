@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 73E3-F62B-6032-9CAD
+// uses-cert: stamp-file GOLD D4C5-76E2-3379-9B7E
 /// @file
 /// Seam over the ESP-IDF Wi-Fi station calls. Each method forwards one call
 /// (or a fixed pair of calls); the decisions live in the classes that use it.
@@ -13,13 +13,14 @@
 namespace boot_shell {
 
 /// The Wi-Fi station of the board. Only values of this project cross it.
-// uses-cert: stamp GOLD 6B7E-CFE9-944C-858B
+// uses-cert: stamp GOLD DAFA-7A64-2568-C22C
 class IEspWifiApi {
 public:
     /// Lets the concrete seam release its resources.
     virtual ~IEspWifiApi() = default;
 
-    /// Starts the network interface and the station mode. Called once.
+    /// Creates the station interface and starts the station mode. The network
+    /// stack must be up.
     [[nodiscard]] virtual EspResult<void> startStation() = 0;
 
     /// Sets the maximum transmit power, in quarter dBm units.

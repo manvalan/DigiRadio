@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B8FD-FC46-E57B-22CD
+// uses-cert: stamp-file GOLD A720-37EB-B68B-F268
 /// @file
 /// Fields of the health card, in the order the endpoint sends them.
 
@@ -7,12 +7,16 @@
 #include <array>
 #include <cstddef>
 #include <cstdint>
+#include <optional>
 #include <string>
 #include <string_view>
 #include <utility>
 
+#include "boot/health_section.hpp"
+#include "boot/health_section_constants.hpp"
 #include "boot/json_constants.hpp"
 #include "boot/json_writer.hpp"
+#include "boot/wifi_state.hpp"
 
 namespace boot {
 
@@ -61,6 +65,16 @@ constexpr auto kBleNames = std::to_array<std::string_view>({
     kJsonBleStopped,
 });
 
+/// Names of the Wi-Fi states, in the order of WifiState.
+constexpr auto kWifiStateNames = std::to_array<std::string_view>({
+    kJsonWifiStateConnected,
+    kJsonWifiStateConnecting,
+    kJsonWifiStateNoCredentials,
+    kJsonWifiStateStackError,
+});
+static_assert(kWifiStateNames.size() ==
+              std::to_underlying(WifiState::StackError) + 1);
+
 /// Looks up a name in a table indexed by the value of an enum class.
 template <typename Enum, std::size_t Count>
 // uses-cert: stamp GOLD 76A2-9414-69BB-268C
@@ -81,14 +95,38 @@ void addIdentity(JsonObjectBuilder& json, const HealthReport& report,
                  nameOf(kContentNames, report.slot.content));
 }
 
+/// The Wi-Fi state of the report. A stack that did not start hides the
+/// missing credentials, which hide the state of the link.
+// uses-cert: stamp GOLD 66D7-CC3B-E7AE-FEAE
+WifiState wifiStateOf(const HealthReport& report) noexcept
+{
+    if (report.radio.stack == NetworkStackStatus::Failed) {
+        return WifiState::StackError;
+    }
+    if (report.radio.credentials == CredentialPresence::Missing) {
+        return WifiState::NoCredentials;
+    }
+    return report.snapshot.wifiConnected ? WifiState::Connected
+                                         : WifiState::Connecting;
+}
+
+/// Writes whether the station is connected, then the name of the state.
+// uses-cert: stamp GOLD 0681-E161-CAD0-13FB
+void addWifi(JsonObjectBuilder& json, const HealthReport& report)
+{
+    json.addLiteral(kJsonWifiField,
+                    report.snapshot.wifiConnected ? kJsonTrue : kJsonFalse);
+    json.addText(kJsonWifiStateField,
+                 nameOf(kWifiStateNames, wifiStateOf(report)));
+}
+
 /// Writes the uptime and the state of the Wi-Fi and of the HTTP server.
-// uses-cert: stamp GOLD 5EF5-7DED-6F0B-B83B
+// uses-cert: stamp GOLD 8C1C-807F-6B55-7FF9
 void addConnectivity(JsonObjectBuilder& json, const HealthReport& report)
 {
     const HealthSnapshot& snapshot = report.snapshot;
     json.addNumber(kJsonUptimeField, snapshot.uptimeMs);
-    json.addLiteral(kJsonWifiField,
-                    snapshot.wifiConnected ? kJsonTrue : kJsonFalse);
+    addWifi(json, report);
     json.addLiteral(kJsonHttpField,
                     snapshot.httpResponding ? kJsonTrue : kJsonFalse);
 }
@@ -226,23 +264,80 @@ void addAppMembers(JsonObjectBuilder& json, const AppIdentity& identity)
     json.addLiteral(kJsonChipsField, chipsText(identity.chips));
 }
 
+/// The value of a section, or null when it cannot be written.
+// uses-cert: stamp GOLD D738-7CFB-213B-5C4A
+std::string sectionValue(const IHealthSection& section)
+{
+    std::optional<std::string> value = section.renderValue();
+    if (!value.has_value() || value->empty() ||
+        value->size() > kMaxHealthSectionBytes) {
+        return kJsonNull;
+    }
+    return std::move(*value);
+}
+
+/// Writes the member of one section, as null when its value would take the
+/// body past the limit once the reserved bytes are kept.
+// uses-cert: stamp GOLD CF81-9ADF-D552-B2E9
+void addSection(JsonObjectBuilder& json, const IHealthSection& section,
+                std::size_t reserved)
+{
+    const std::string_view name = section.name();
+    std::string value = sectionValue(section);
+    const std::size_t member = quoteJsonText(name).size() +
+                               sizeof(kJsonNameSeparator) - 1 +
+                               sizeof(kJsonFieldSeparator) - 1 + value.size();
+    if (json.size() + member + reserved > kMaxHealthBodyBytes) {
+        value = kJsonNull;
+    }
+    json.addLiteral(name, value);
+}
+
+/// Writes one member for each section, keeping room for the later ones.
+// uses-cert: stamp GOLD 5286-87E5-31EB-BB40
+void addSections(JsonObjectBuilder& json, const HealthSections& sections)
+{
+    std::size_t later = sections.list().size();
+    for (const IHealthSection* section : sections.list()) {
+        --later;
+        addSection(json, *section, later * kMaxHealthNullMemberBytes);
+    }
+}
+
 }  // namespace
 
-// uses-cert: stamp GOLD C904-7590-7885-98DA
+// uses-cert: stamp GOLD BB21-EEC0-CE8B-CEAC
 std::string renderHealth(const HealthReport& report, const BuildInfo& build)
+{
+    return renderHealth(report, build, HealthSections{});
+}
+
+// uses-cert: stamp GOLD 5425-10C0-4C6E-2E87
+std::string renderHealth(const HealthReport& report, const BuildInfo& build,
+                         const AppIdentity& identity)
+{
+    return renderHealth(report, build, identity, HealthSections{});
+}
+
+// uses-cert: stamp GOLD 684E-126E-CDA9-BD3D
+std::string renderHealth(const HealthReport& report, const BuildInfo& build,
+                         const HealthSections& sections)
 {
     JsonObjectBuilder json;
     addCard(json, report, build);
+    addSections(json, sections);
     return json.str();
 }
 
-// uses-cert: stamp GOLD 5551-C96E-8F27-5CE1
+// uses-cert: stamp GOLD C3AA-005A-5D69-79C4
 std::string renderHealth(const HealthReport& report, const BuildInfo& build,
-                         const AppIdentity& identity)
+                         const AppIdentity& identity,
+                         const HealthSections& sections)
 {
     JsonObjectBuilder json;
     addCard(json, report, build);
     addAppMembers(json, identity);
+    addSections(json, sections);
     return json.str();
 }
 

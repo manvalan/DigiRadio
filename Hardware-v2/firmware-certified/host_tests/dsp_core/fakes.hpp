@@ -1,10 +1,11 @@
-// uses-cert: stamp-file GOLD 1EF0-D60E-DDCA-F5F9
+// uses-cert: stamp-file GOLD 9090-39F4-059D-915B
 /// @file
 /// In-memory fakes of the ADAU1452 ports. Pins, delay and bus write into one
 /// shared log, so a test can check the order across all of them.
 #pragma once
 
 #include <algorithm>
+#include <array>
 #include <cstddef>
 #include <cstdint>
 #include <expected>
@@ -18,6 +19,7 @@
 #include "dsp/adau_bus.hpp"
 #include "dsp/analog_power.hpp"
 #include "dsp/board_options.hpp"
+#include "dsp/dsp_constants.hpp"
 #include "dsp/dsp_delay.hpp"
 #include "dsp/dsp_pins.hpp"
 #include "dsp/run_state.hpp"
@@ -37,8 +39,9 @@ struct BusWrite {
 };
 
 /// Bus that records writes and reads them back like a memory, keyed by the
-/// start address. It can force a value, corrupt a read or fail once.
-// uses-cert: stamp GOLD 28C8-C980-93AE-F72D
+/// start address. A safeload trigger moves the data slots to their cells. It
+/// can force a value, corrupt a read or fail once.
+// uses-cert: stamp GOLD 4EF0-38D5-43B1-8DDE
 class FakeAdauBus : public IAdauBus {
 public:
     /// Binds the bus to the shared call log.
@@ -61,15 +64,26 @@ public:
         served_[address] = std::move(bytes);
     }
 
+    /// Puts bytes in the memory, where a later safeload may replace them.
+    // uses-cert: stamp GOLD 2B1D-5235-CA14-3964
+    void preload(std::uint16_t address, std::vector<std::uint8_t> bytes)
+    {
+        memory_[address] = std::move(bytes);
+    }
+
     /// Records one write.
-    // uses-cert: stamp GOLD 896B-AD3D-BF9B-67BE
+    // uses-cert: stamp GOLD 9585-C4E6-6623-B230
     std::expected<void, DspError> write(
         std::uint16_t address, std::span<const std::uint8_t> data) override
     {
         log_.emplace_back("bus.write");
         writes_.push_back({address, {data.begin(), data.end()}});
         memory_[address] = writes_.back().data;
-        return outcome();
+        const auto done = outcome();
+        if (done && address == kSafeloadCount) {
+            latch();
+        }
+        return done;
     }
 
     /// Copies the bytes of the address into the buffer.
@@ -95,6 +109,30 @@ public:
     }
 
 private:
+    /// Value of the four bytes of a safeload register.
+    // uses-cert: stamp GOLD E2A0-0B60-8624-B9C7
+    std::uint32_t registerWord(std::uint16_t address)
+    {
+        std::uint32_t value = 0;
+        for (const std::uint8_t byte : memory_[address]) {
+            value = (value << kByteBits) | byte;
+        }
+        return value;
+    }
+
+    /// Carries out the safeload just triggered.
+    // uses-cert: stamp GOLD 3691-C6CD-8A08-70ED
+    void latch()
+    {
+        const auto target = registerWord(kSafeloadTarget);
+        const auto count = registerWord(kSafeloadCount);
+        for (std::uint32_t slot = 0; slot < count; ++slot) {
+            memory_[static_cast<std::uint16_t>(target + slot)] =
+                memory_[static_cast<std::uint16_t>(
+                    kSafeloadData + slot)];
+        }
+    }
+
     // uses-cert: stamp GOLD 6E0D-5F5A-2DFE-CE1A
     const std::vector<std::uint8_t>& contents(std::uint16_t address)
     {
@@ -121,7 +159,7 @@ private:
 };
 
 /// Reset and SELFBOOT pins that record the call order.
-// uses-cert: stamp GOLD 29A3-2384-0B01-0B3F
+// uses-cert: stamp GOLD 4199-D674-9AD4-9636
 class FakeDspPins : public IDspPins {
 public:
     /// Binds the pins to the shared call log.
@@ -144,6 +182,20 @@ public:
     std::expected<void, DspError> releaseReset() override
     {
         return act("pins.releaseReset");
+    }
+
+    /// Records SELFBOOT being released.
+    // uses-cert: stamp GOLD 45F9-34E2-7276-53F6
+    std::expected<void, DspError> releaseSelfBoot() override
+    {
+        return act("pins.releaseSelfBoot");
+    }
+
+    /// Records both lines being released.
+    // uses-cert: stamp GOLD 537A-0829-95A5-D724
+    std::expected<void, DspError> releaseAll() override
+    {
+        return act("pins.releaseAll");
     }
 
     /// Records SELFBOOT being held low.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2C30-C031-3709-0C58
+// uses-cert: stamp-file GOLD 8091-F186-DE8D-EF63
 /// @file
 /// Decodes the content of a JSON string.
 #pragma once
@@ -12,7 +12,8 @@
 namespace api {
 
 /// The text a string content stands for, in UTF-8. InvalidJson on a bad
-/// escape, a surrogate or a control character.
+/// escape, an escaped null character, a surrogate, a control character or
+/// bytes that are not well-formed UTF-8.
 [[nodiscard]] std::expected<std::string, ApiError> decodeJsonText(
     std::string_view raw);
 
