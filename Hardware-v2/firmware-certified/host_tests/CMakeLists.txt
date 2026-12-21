@@ -756,7 +756,8 @@ add_library(radio_core
   ../components/radio_core/src/image_streamer.cpp
   ../components/radio_core/src/boot_parts.cpp
   ../components/radio_core/src/boot_loader.cpp
-  ../components/radio_core/src/boot_sequence.cpp)
+  ../components/radio_core/src/boot_sequence.cpp
+  ../components/radio_core/src/running_application.cpp)
 target_include_directories(radio_core PUBLIC ../components/radio_core/include)
 target_link_libraries(radio_core PUBLIC platform_core)
 
@@ -856,6 +857,13 @@ add_executable(image_streamer_tests radio_core/image_streamer_tests.cpp)
 target_include_directories(image_streamer_tests PRIVATE radio_core)
 target_link_libraries(image_streamer_tests PRIVATE radio_core GTest::gtest_main)
 add_test(NAME image_streamer_tests COMMAND image_streamer_tests)
+
+add_executable(property_settings_tests
+  radio_core/property_settings_tests.cpp)
+target_include_directories(property_settings_tests PRIVATE radio_core)
+target_link_libraries(property_settings_tests
+  PRIVATE radio_core GTest::gtest_main)
+add_test(NAME property_settings_tests COMMAND property_settings_tests)
 
 add_executable(boot_image_tests radio_core/boot_image_tests.cpp)
 target_include_directories(boot_image_tests PRIVATE radio_core)

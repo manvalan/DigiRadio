@@ -19,7 +19,7 @@ class BootSequence;
 
 /// Brings the chip to the running application of one band. Any failure
 /// after the chip was touched leaves it held in reset.
-// uses-cert: stamp GOLD 8FF7-A56E-88D5-7E52
+// uses-cert: stamp GOLD A651-A5A0-1983-A54A
 class BootLoader {
 public:
     /// The collaborators must outlive the loader.

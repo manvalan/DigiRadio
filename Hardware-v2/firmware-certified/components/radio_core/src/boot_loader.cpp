@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7A83-4495-A8AB-CD6E
+// uses-cert: stamp-file GOLD 584B-F4C1-B4F4-3BEA
 /// @file
 /// Boot of the Si4684.
 
@@ -74,7 +74,7 @@ void BootLoader::conclude(Band band, const RadioStatus& outcome)
     state_ = BootState::failed(outcome.error());
 }
 
-// uses-cert: stamp GOLD DCD7-5BAA-DA88-0D2E
+// uses-cert: stamp GOLD 7CCD-88F9-AB27-7967
 RadioStatus BootLoader::run(Band band)
 {
     state_ = BootState::booting();
@@ -86,7 +86,10 @@ RadioStatus BootLoader::run(Band band)
             .and_then([&] { return steps.powerUp(params_); })
             .and_then([&] { return identify(steps); })
             .and_then([&] { return loadFirmware(steps, band); })
-            .and_then([&] { return steps.start(band); });
+            .and_then([&] {
+                return steps.start(band).transform(
+                    [](const RunningApplication&) {});
+            });
     report_.durationMs = deadline.elapsedMs();
     return outcome;
 }
