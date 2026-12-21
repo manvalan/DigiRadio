@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C2B8-0A59-4CB6-4E46
+// uses-cert: stamp-file GOLD 14A6-F6EE-B8E6-FB23
 /// @file
 /// The HTTP answers the application endpoints share.
 #pragma once
@@ -23,7 +23,9 @@ enum class BodyRule {
     AlwaysInvalidJson,
     /// Seek and audio: unreadable text is invalid_json; a member that is
     /// absent, of another type or out of range is missing_field.
-    ByMember
+    ByMember,
+    /// Stations: every refusal is missing_field.
+    AlwaysMissingField
 };
 
 /// The one method a path serves and the command it stands for.
