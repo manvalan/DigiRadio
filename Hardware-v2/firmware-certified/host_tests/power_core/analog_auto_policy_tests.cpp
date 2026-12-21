@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D668-2BA7-6E7E-BA4B
+// uses-cert: stamp-file GOLD E5EE-416A-0D01-837D
 /// @file
 /// Host tests of the automatic power-on: policy, preset token and control.
 
@@ -11,6 +11,7 @@
 #include "commands/command_dispatcher.hpp"
 #include "fake_analog_preference.hpp"
 #include "gate_rig.hpp"
+#include "person_command.hpp"
 #include "power/analog_auto_policy.hpp"
 #include "power/analog_control.hpp"
 #include "power/power_constants.hpp"
@@ -19,6 +20,7 @@ namespace {
 
 using commands::CommandDispatcher;
 using commands::PresetReason;
+using power_test::command;
 using platform::PlatformError;
 using power::AutoPreference;
 using power::GuardState;
@@ -37,14 +39,14 @@ const platform::PlatformResult<power::StartupReport> kBootFailed{
     std::unexpected(PlatformError::Nack)};
 
 /// A policy and a control over the fake domain, with the preference On.
-// uses-cert: stamp GOLD C0E1-57B2-17A3-DB34
+// uses-cert: stamp GOLD 2C5E-B28E-B9D3-5BB4
 struct AutoRig {
-    // uses-cert: stamp GOLD EE7E-A463-D9F9-71B6
+    // uses-cert: stamp GOLD D320-D100-D659-5A91
     explicit AutoRig(
         const platform::PlatformResult<power::StartupReport>& boot = kBootOk,
         GuardState guard = GuardState::Normal)
-        : policy{preference, power::ChargeSafety::fromBoot(boot),
-                 domain.gate, guard}
+        : policy{{preference, power::ChargeSafety::fromBoot(boot),
+                  domain.gate, guard, preset}}
     {
         preference.value = AutoPreference::On;
     }
@@ -58,9 +60,11 @@ struct AutoRig {
 
     platform_test::FakePowerDomain domain;
     power_test::FakeAnalogPreference preference;
+    power::BootPresetLatch preset;
     power::AnalogAutoPolicy policy;
     power::AnalogControl control{
-        domain.gate, power::ChargeSafety::fromBoot(kBootOk), preference};
+        domain.gate, power::ChargeSafety::fromBoot(kBootOk),
+        {preference, preset}};
 };
 
 /// Whether a control can be asked to power on without a token.
@@ -274,4 +278,77 @@ TEST(AnalogOrigin, StatusReportsThePreferenceAndTheNames)
     EXPECT_STREQ(power::textOf(PowerOrigin::Alarm), "alarm");
     EXPECT_STREQ(power::textOf(AutoPreference::Off), "off");
     EXPECT_STREQ(power::textOf(AutoPreference::On), "on");
+}
+
+// uses-cert: stamp GOLD 762B-8F4D-BC99-3E55
+TEST(BootPreset, APersonsOffDuringTheBootCancelsIt)
+{
+    AutoRig rig;
+    ASSERT_TRUE(rig.control.turnOff(command()).has_value());
+    rig.finishBoot();
+
+    EXPECT_FALSE(rig.policy.mayAutoEnable(kReadyMs));
+    EXPECT_FALSE(CommandDispatcher{}.presetToken(
+        rig.policy, PresetReason::Boot, kReadyMs));
+}
+
+// uses-cert: stamp GOLD 622A-78D9-3377-F9B7
+TEST(BootPreset, ATokenTakenBeforeTheOffIsRefused)
+{
+    AutoRig rig;
+    rig.finishBoot();
+    const auto token = CommandDispatcher{}.presetToken(
+        rig.policy, PresetReason::Boot, kReadyMs);
+    ASSERT_TRUE(token && rig.control.turnOff(command()));
+
+    const auto answer = rig.control.turnOn(*token, kReadyMs);
+
+    EXPECT_EQ(answer.error(), PlatformError::Denied);
+    EXPECT_EQ(rig.control.state(kReadyMs).lastRefusal,
+              power::Refusal::PresetSpent);
+    EXPECT_FALSE(rig.domain.rails.analogEnabled());
+}
+
+// uses-cert: stamp GOLD C1EA-02B8-68B8-DB17
+TEST(BootPreset, ActsOnlyOncePerBoot)
+{
+    AutoRig rig;
+    rig.finishBoot();
+    ASSERT_EQ(originAfter(rig, PresetReason::Boot), PowerOrigin::UserPreset);
+
+    EXPECT_FALSE(rig.policy.mayAutoEnable(kReadyMs));
+}
+
+// uses-cert: stamp GOLD 0880-E565-F36F-25DA
+TEST(BootPreset, AlarmsStillPowerOnAfterAPersonsOff)
+{
+    AutoRig rig;
+    rig.finishBoot();
+    ASSERT_TRUE(rig.control.turnOff(command()).has_value());
+
+    EXPECT_TRUE(rig.policy.mayAlarmEnable(kReadyMs));
+    EXPECT_EQ(originAfter(rig, PresetReason::Alarm), PowerOrigin::Alarm);
+}
+
+// uses-cert: stamp GOLD 862A-F2B2-B4DF-0CF2
+TEST(BootPreset, APersonMayStillPowerOnAfterTheOff)
+{
+    AutoRig rig;
+    ASSERT_TRUE(rig.control.turnOff(command()).has_value());
+
+    EXPECT_TRUE(rig.control.turnOn(command(), kReadyMs).has_value());
+}
+
+// uses-cert: stamp GOLD C878-34BE-0D22-04E8
+TEST(BootPreset, APresetThatFailsMayBeTriedAgain)
+{
+    AutoRig rig;
+    rig.finishBoot();
+    rig.domain.enable.failNext(PlatformError::Driver);
+    const auto token = CommandDispatcher{}.presetToken(
+        rig.policy, PresetReason::Boot, kReadyMs);
+    ASSERT_TRUE(token.has_value());
+    ASSERT_FALSE(rig.control.turnOn(*token, kReadyMs).has_value());
+
+    EXPECT_TRUE(rig.policy.mayAutoEnable(kReadyMs));
 }
