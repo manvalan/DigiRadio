@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E241-189E-5872-8D55
+// uses-cert: stamp-file GOLD D8DD-8383-F757-85CC
 /// @file
 /// Boot of the Si4684: reset, patch and application image.
 #pragma once
@@ -20,7 +20,7 @@ class BootSequence;
 
 /// Brings the chip to the running application of one band. Any failure
 /// after the chip was touched leaves it held in reset.
-// uses-cert: stamp GOLD 3A13-9A36-9000-1579
+// uses-cert: stamp GOLD C2F7-4503-AECF-5F89
 class BootLoader : public IBootStatus {
 public:
     /// The collaborators must outlive the loader.
@@ -35,6 +35,10 @@ public:
     /// state Failed: ChipMute, CommandRejected, Timeout, Gpio, Bus,
     /// BadReply, NotBooted (bootloader still running) or WrongBand.
     [[nodiscard]] RadioStatus boot(Band band);
+
+    /// Holds the chip in reset and forgets the boot: state Off. Uses no
+    /// bus. Gpio when the line cannot be driven; the state is Off anyway.
+    [[nodiscard]] RadioStatus shutdown();
 
     /// Where the boot stands.
     [[nodiscard]] BootState state() const noexcept override;
