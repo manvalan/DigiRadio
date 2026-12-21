@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AE4B-BE26-CB3C-7FCD
+// uses-cert: stamp-file GOLD B1DA-DABC-8DA2-E1C0
 /// @file
 /// The radio service.
 
@@ -25,7 +25,7 @@ StoreReport inspectOnce(const IFlashReader& flash)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 237F-5145-3A00-67AB
+// uses-cert: stamp GOLD A35D-8D1B-3412-D692
 RadioService::RadioService(const RadioParts& parts)
     : window_(parts.window),
       alive_(parts.alive),
@@ -35,7 +35,7 @@ RadioService::RadioService(const RadioParts& parts)
     publish();
 }
 
-// uses-cert: stamp GOLD 1480-3B2D-3C34-D879
+// uses-cert: stamp GOLD 7D26-E37F-77A4-8534
 CommandStatus RadioService::handle(const RadioCommand& command)
 {
     forgetAfterPowerCycle();
@@ -51,57 +51,60 @@ CommandStatus RadioService::handle(const RadioCommand& command)
     return {outcome, box_.health()};
 }
 
-// uses-cert: stamp GOLD B384-BFA7-5809-0A7B
+// uses-cert: stamp GOLD 45A4-6F8E-7E07-C670
 std::optional<ServiceList> RadioService::services() const noexcept
 {
     return runner_.services();
 }
 
-// uses-cert: stamp GOLD 5CCD-1772-0D10-C53C
+// uses-cert: stamp GOLD 9E89-51FB-2CE1-92FF
 RadioHealth RadioService::health() const
 {
     return box_.health();
 }
 
-// uses-cert: stamp GOLD 05C5-29FE-C367-8C7E
+// uses-cert: stamp GOLD B2EA-A7F8-AFAB-B8B1
 RadioBrief RadioService::brief() const
 {
     return box_.brief();
 }
 
-// uses-cert: stamp GOLD B422-B9BE-9C82-EA10
+// uses-cert: stamp GOLD 3641-31FF-0D6E-92AB
 RadioStatus RadioService::gated(const RadioCommand& command)
 {
     if (std::holds_alternative<command::Shutdown>(command)) {
         return runner_.run(command);
     }
-    if (!window_.isUsable()) {
-        // AnalogOff is the answer to give: a reset line that fails as well
-        // changes nothing for the caller.
-        static_cast<void>(runner_.run(command::Shutdown{}));
-        return std::unexpected(RadioError::AnalogOff);
+    if (window_.isUsable()) {
+        const RadioStatus outcome = runner_.run(command);
+        // Read again: a drop during the command leaves nothing to trust,
+        // not even a success.
+        if (window_.isUsable()) {
+            return outcome;
+        }
     }
-    const RadioStatus outcome = runner_.run(command);
-    // A refusal of the gates reads as a failed line or bus: say why.
-    if (!outcome && !window_.isUsable()) {
-        return std::unexpected(RadioError::AnalogOff);
-    }
-    return outcome;
+    forgetChip();
+    return std::unexpected(RadioError::AnalogOff);
 }
 
-// uses-cert: stamp GOLD 92E6-7B5E-CBC3-AA34
+// uses-cert: stamp GOLD A043-2750-26C0-F1B2
 void RadioService::forgetAfterPowerCycle()
 {
-    if (window_.isCurrent()) {
-        return;
+    if (!window_.isCurrent()) {
+        forgetChip();
     }
+}
+
+// uses-cert: stamp GOLD BA2F-963D-D7E4-F3AE
+void RadioService::forgetChip()
+{
     window_.open();
-    // The state is forgotten even when the reset line fails; the command
-    // that follows reports its own outcome.
+    // The state is forgotten even when the reset line fails: the caller
+    // gets the outcome of its own command.
     static_cast<void>(runner_.run(command::Shutdown{}));
 }
 
-// uses-cert: stamp GOLD 84CF-AA62-F563-E4B6
+// uses-cert: stamp GOLD D8DF-9B52-0D03-9747
 void RadioService::publish()
 {
     RadioHealth readings{.analog = window_.isOn()};

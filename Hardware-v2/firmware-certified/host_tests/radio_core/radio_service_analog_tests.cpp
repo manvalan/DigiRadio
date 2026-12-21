@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D1ED-480C-CB1E-31DC
+// uses-cert: stamp-file GOLD F283-BD56-7834-4595
 /// @file
 /// Host tests of the radio service when the analog side drops while a
 /// command runs.
@@ -25,6 +25,24 @@ void expectAnalogOff(const radio::CommandStatus& status)
     ASSERT_FALSE(status.outcome.has_value());
     EXPECT_EQ(status.outcome.error(), radio::RadioError::AnalogOff);
     EXPECT_FALSE(status.health.lastError.has_value());
+}
+
+/// The published health holds no chip and no measure.
+// uses-cert: stamp GOLD 510E-7617-FB3A-1926
+void expectForgotten(const radio::RadioHealth& health)
+{
+    EXPECT_FALSE(health.chip.booted);
+    EXPECT_EQ(health.chip.band, radio::RadioBand::None);
+    EXPECT_FALSE(health.fm.has_value());
+    EXPECT_FALSE(health.dab.has_value());
+}
+
+/// The FM command of the tests.
+// uses-cert: stamp GOLD A40E-4C8B-3BAD-9C59
+radio::RadioCommand tuneFm()
+{
+    return radio::command::TuneFm{
+        *radio::FmFrequency::fromKHz(radio_test::kMidKhz)};
 }
 
 /// Writes of the reset line that release it.
@@ -81,3 +99,39 @@ TEST(RadioServiceAnalog, ANewPowerOnMidBootStopsTheBus)
     expectAnalogOff(rig.service.handle(kBootFm));
     EXPECT_EQ(rig.chip.transfers(), 1);
 }
+
+/// The section drops during the last transfer of a tune that works: the
+/// health shows no chip and no measure, and the command is AnalogOff.
+// uses-cert: stamp GOLD 9349-1AC6-62A1-62EF
+TEST(RadioServiceAnalog, ADropAtTheLastTransferPublishesNoChip)
+{
+    ServiceRig probe;
+    ASSERT_TRUE(probe.service.handle(tuneFm()).outcome.has_value());
+    const std::size_t last = probe.chip.transfers();
+    ServiceRig rig;
+    rig.chip.duringTransfer([&] {
+        rig.seams.analog.on = rig.chip.transfers() < last;
+    });
+    const auto status = rig.service.handle(tuneFm());
+    expectAnalogOff(status);
+    EXPECT_FALSE(status.health.analog);
+    expectForgotten(status.health);
+    EXPECT_EQ(rig.chip.transfers(), last);
+}
+
+/// A power cycle inside a command loses the chip as well; the next command
+/// boots it again.
+// uses-cert: stamp GOLD B17E-EB10-D884-DAE7
+TEST(RadioServiceAnalog, APowerCycleDuringACommandForgetsTheChip)
+{
+    ServiceRig rig;
+    ASSERT_TRUE(rig.service.handle(tuneFm()).outcome.has_value());
+    rig.chip.duringTransfer([&] { rig.seams.analog.cycles = 2; });
+    const auto status = rig.service.handle(radio::command::Refresh{});
+    expectAnalogOff(status);
+    EXPECT_TRUE(status.health.analog);
+    expectForgotten(status.health);
+    rig.chip.duringTransfer({});
+    EXPECT_TRUE(rig.service.handle(tuneFm()).outcome.has_value());
+}
+
