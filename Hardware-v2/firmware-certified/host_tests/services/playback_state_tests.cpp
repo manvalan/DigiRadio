@@ -1,0 +1,39 @@
+// uses-cert: stamp-file GOLD A924-990A-B83D-38A9
+/// @file
+/// Tests of the playback state value.
+
+#include <gtest/gtest.h>
+
+#include <optional>
+
+#include "playback_test_constants.hpp"
+#include "svc/playback_constants.hpp"
+#include "svc/playback_state.hpp"
+
+namespace {
+
+// uses-cert: stamp GOLD 04F2-DE34-434D-776C
+TEST(PlaybackState, CreateKeepsTheFields)
+{
+    const auto state = svc::PlaybackState::create(
+        svc_test::kStationIndex, svc_test::kQuietVolumeDb,
+        svc::AudioSource::Dab);
+    ASSERT_TRUE(state.has_value());
+    EXPECT_EQ(state->lastStation(), svc_test::kStationIndex);
+    EXPECT_EQ(state->volumeDb(), svc_test::kQuietVolumeDb);
+    EXPECT_EQ(state->source(), svc::AudioSource::Dab);
+}
+
+// uses-cert: stamp GOLD 9154-2195-48CA-62C6
+TEST(PlaybackState, VolumeOutsideTheRangeIsRefused)
+{
+    for (const int volume :
+         {svc::kVolumeMinDb - 1, svc::kVolumeMaxDb + 1}) {
+        const auto state = svc::PlaybackState::create(
+            std::nullopt, volume, svc::AudioSource::Fm);
+        ASSERT_FALSE(state.has_value());
+        EXPECT_EQ(state.error(), svc::PlaybackError::OutOfRange);
+    }
+}
+
+}  // namespace

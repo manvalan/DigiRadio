@@ -541,5 +541,13 @@ add_test(NAME bt_power_tests COMMAND bt_power_tests)
 # Stations and presets (10.1-10.4).
 
 # Playback memory (10.5-10.6).
+add_library(svc_playback
+  ../components/services/src/playback_state.cpp)
+target_include_directories(svc_playback PUBLIC ../components/services/include)
+
+add_executable(playback_state_tests services/playback_state_tests.cpp)
+target_link_libraries(playback_state_tests PRIVATE svc_playback
+  GTest::gtest_main)
+add_test(NAME playback_state_tests COMMAND playback_state_tests)
 
 # Source selection (10.7).

@@ -6,7 +6,7 @@ set(srcs)
 list(APPEND srcs)
 
 # Playback memory (10.5-10.6).
-list(APPEND srcs)
+list(APPEND srcs "src/playback_state.cpp")
 
 # Source selection (10.7).
 list(APPEND srcs)
