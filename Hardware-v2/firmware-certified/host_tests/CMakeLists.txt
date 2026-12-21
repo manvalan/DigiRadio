@@ -619,3 +619,9 @@ add_test(NAME tuner_command_endpoint_tests COMMAND tuner_command_endpoint_tests)
 add_executable(audio_endpoint_tests net_api/audio_endpoint_tests.cpp)
 target_link_libraries(audio_endpoint_tests PRIVATE net_api GTest::gtest_main)
 add_test(NAME audio_endpoint_tests COMMAND audio_endpoint_tests)
+
+add_executable(endpoint_route_limit_tests
+  boot_shell/endpoint_route_limit_tests.cpp)
+target_link_libraries(endpoint_route_limit_tests PRIVATE boot_shell_fakes
+  GTest::gtest_main)
+add_test(NAME endpoint_route_limit_tests COMMAND endpoint_route_limit_tests)
