@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0EF2-5635-EBD7-1C3C
+// uses-cert: stamp-file GOLD 4828-5808-A07C-A35D
 /// @file
 /// Test doubles of the radio service: a chip that boots either band and
 /// answers the tuners, the analog side and the watchdog.
@@ -23,7 +23,7 @@ namespace radio_test {
 
 /// The boot chip, made to run the application that was loaded and to answer
 /// the status and list queries of the tuners.
-// uses-cert: stamp GOLD 9C58-6463-3A66-0F4E
+// uses-cert: stamp GOLD 08DB-AD9A-8720-A08B
 class ServiceChip final : public platform::ISpiDevice {
 public:
     /// The inner chip must outlive this one.
@@ -37,6 +37,10 @@ public:
     /// From now on the list says it is longer than one read can carry.
     // uses-cert: stamp GOLD 92CB-02E0-7C0A-2369
     void announceHugeList() noexcept { hugeList_ = true; }
+
+    /// From now on no tune ever ends: STCINT stays low.
+    // uses-cert: stamp GOLD 9C82-4B22-1118-8325
+    void withholdStc() noexcept { stc_ = 0; }
 
     /// Runs hook at every later transfer; an empty one stops.
     // uses-cert: stamp GOLD 1D00-93D8-C97F-3F38
@@ -79,10 +83,10 @@ private:
         }
     }
 
-    // uses-cert: stamp GOLD 5B58-BE09-4AE0-8483
+    // uses-cert: stamp GOLD 65F6-FB5B-9AE5-550A
     void dress(std::span<std::uint8_t> in) const
     {
-        in[1] |= kStcBit;
+        in[1] |= stc_;
         if (last_ == kSeenFmRsq) {
             copy(kRsqReply, in);
         }
@@ -117,6 +121,7 @@ private:
     BootChip& inner_;
     std::size_t count_ = 0;
     std::uint8_t last_ = 0;
+    std::uint8_t stc_ = kStcBit;
     bool hugeList_ = false;
     std::function<void()> hook_;
 };

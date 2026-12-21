@@ -815,6 +815,7 @@ add_library(radio_core
   ../components/radio_core/src/image_streamer.cpp
   ../components/radio_core/src/boot_parts.cpp
   ../components/radio_core/src/boot_loader.cpp
+  ../components/radio_core/src/beating_delay.cpp
   ../components/radio_core/src/boot_sequence.cpp
   ../components/radio_core/src/dab_tuner.cpp
   ../components/radio_core/src/fm_tuner.cpp
@@ -1509,3 +1510,10 @@ add_test(NAME station_reset_endpoint_tests
 add_executable(station_endpoint_tests net_api/station_endpoint_tests.cpp)
 target_link_libraries(station_endpoint_tests PRIVATE net_api GTest::gtest_main)
 add_test(NAME station_endpoint_tests COMMAND station_endpoint_tests)
+
+# ---- radio task (chapter 6.9) ----
+add_executable(beating_delay_tests radio_core/beating_delay_tests.cpp)
+target_include_directories(beating_delay_tests PRIVATE radio_core)
+target_link_libraries(beating_delay_tests PRIVATE radio_core boot_core
+  GTest::gtest_main)
+add_test(NAME beating_delay_tests COMMAND beating_delay_tests)
