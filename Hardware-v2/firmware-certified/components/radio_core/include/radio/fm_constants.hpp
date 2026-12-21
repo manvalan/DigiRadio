@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1C45-20AA-A65B-6BA3
+// uses-cert: stamp-file GOLD 88A8-A680-BD8A-834F
 /// @file
 /// Numbers of the FM side of the Si4684 (Silicon Labs AN649).
 #pragma once
@@ -16,5 +16,14 @@ constexpr std::uint32_t kFmStepKhz = 100;
 
 /// Unit of the frequency fields of the chip, in kHz.
 constexpr std::uint32_t kFmChipUnitKhz = 10;
+
+/// Opcode of FM_TUNE_FREQ.
+constexpr std::uint8_t kOpFmTuneFreq = 0x30;
+
+/// ANTCAP value that lets the chip choose the antenna capacitor.
+constexpr std::uint16_t kFmAntCapAuto = 0;
+
+/// PROG_ID of FM_TUNE_FREQ: no HD program selected.
+constexpr std::uint8_t kFmProgramId = 0;
 
 }  // namespace radio

@@ -1,9 +1,11 @@
-// uses-cert: stamp-file GOLD FFA1-9F90-EF40-77D7
+// uses-cert: stamp-file GOLD 3D29-96E8-81C0-D743
 /// @file
 /// Values that the FM host tests expect, worked out from the datasheet
 /// (AN649) and the legacy driver, not from the code under test.
 #pragma once
 
+#include <array>
+#include <cstddef>
 #include <cstdint>
 
 namespace radio_test {
@@ -20,5 +22,17 @@ constexpr std::uint32_t kAboveBandKhz = 108100;
 
 /// Inside the band but between two channels.
 constexpr std::uint32_t kOffGridKhz = 100050;
+
+/// Length of an FM_TUNE_FREQ command.
+constexpr std::size_t kTuneLength = 7;
+
+/// FM_TUNE_FREQ as the legacy driver sends it: opcode, ARG1, frequency low
+/// and high byte (10 kHz units), antcap auto (two bytes), program id.
+constexpr std::array<std::uint8_t, kTuneLength> kTuneLowBytes = {
+    0x30, 0x00, 0x2E, 0x22, 0x00, 0x00, 0x00};
+constexpr std::array<std::uint8_t, kTuneLength> kTuneMidBytes = {
+    0x30, 0x00, 0x10, 0x27, 0x00, 0x00, 0x00};
+constexpr std::array<std::uint8_t, kTuneLength> kTuneHighBytes = {
+    0x30, 0x00, 0x30, 0x2A, 0x00, 0x00, 0x00};
 
 }  // namespace radio_test
