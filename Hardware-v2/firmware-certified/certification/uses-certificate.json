@@ -22,13 +22,13 @@
   "level": "gold",
   "summary": {
     "module": {
-      "gold": 495
+      "gold": 498
     },
     "class": {
-      "gold": 491
+      "gold": 494
     },
     "function": {
-      "gold": 1890
+      "gold": 1895
     }
   },
   "failures": {},
@@ -37149,12 +37149,64 @@
     },
     {
       "kind": "module",
+      "name": "components/radio_health/include/radio_health/health_with_radio.hpp",
+      "path": "components/radio_health/include/radio_health/health_with_radio.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        28
+      ],
+      "sha256": "65e27b634a96a152ae893caebb6047b5d3becd5167d3ddf9969f9084c6461a40",
+      "metrics": {
+        "length_lines": 26,
+        "max_line_width": 72,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "50A9-B164-5D6B-B5D9",
+      "children": [
+        {
+          "kind": "class",
+          "name": "radio_health::HealthWithRadio",
+          "path": "components/radio_health/include/radio_health/health_with_radio.hpp",
+          "language": "cpp",
+          "lines": [
+            14,
+            26
+          ],
+          "sha256": "ea1dd3a1ba2c41e45e1e75e0ba78d84269b2dffb1fbbe873fe4c5f2ce3ab766b",
+          "metrics": {
+            "field_count": 2,
+            "method_count": 2,
+            "length_lines": 13,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 2
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "FE96-C7A8-E76B-4DBD",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "components/radio_health/src/health_member.cpp",
       "path": "components/radio_health/src/health_member.cpp",
       "language": "cpp",
       "lines": [
         2,
-        106
+        107
       ],
       "sha256": "7b0721af414be90856e6b90318892efae9659c7054edbbfab31574121db74058",
       "metrics": {
@@ -37387,8 +37439,8 @@
           "path": "components/radio_health/src/health_member.cpp",
           "language": "cpp",
           "lines": [
-            83,
-            88
+            84,
+            89
           ],
           "sha256": "405b49d653765e17236d8b032da1aac3e673be7e470a2f88f74343d08faa6430",
           "metrics": {
@@ -37422,8 +37474,8 @@
           "path": "components/radio_health/src/health_member.cpp",
           "language": "cpp",
           "lines": [
-            93,
-            104
+            94,
+            105
           ],
           "sha256": "25b913f8e7609d2e4d391e1b9ae0bb22e90654b291b060cb185908984df68382",
           "metrics": {
@@ -37450,6 +37502,123 @@
           "certified": true,
           "stamp": "2B7B-2CFA-E32C-E0E2",
           "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/radio_health/src/health_with_radio.cpp",
+      "path": "components/radio_health/src/health_with_radio.cpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        27
+      ],
+      "sha256": "2b63895c53176640dffe95af018a580ded0aac5c06b9e1cc367b3d1b7050eb1e",
+      "metrics": {
+        "length_lines": 24,
+        "max_line_width": 60,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "2154-B09F-1A52-FDE0",
+      "children": [
+        {
+          "kind": "class",
+          "name": "radio_health::HealthWithRadio",
+          "path": "components/radio_health/src/health_with_radio.cpp",
+          "language": "cpp",
+          "lines": [
+            12,
+            25
+          ],
+          "sha256": "3a733343abd90c850d6bbce3b433a6251509ae47bff097c5a43b1c97729c206a",
+          "metrics": {
+            "length_lines": 13
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "E043-BF63-522E-F6D2",
+          "children": [
+            {
+              "kind": "function",
+              "name": "radio_health::HealthWithRadio::HealthWithRadio",
+              "path": "components/radio_health/src/health_with_radio.cpp",
+              "language": "cpp",
+              "lines": [
+                12,
+                17
+              ],
+              "sha256": "8c02ae37c568a9be4483c4ae3ffbd2bc8fd0808eebdca17cd3259f7b1d9e64e3",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 2,
+                "length_lines": 6,
+                "max_line_width": 52,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "7480-A0A4-EAC9-A93C",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "radio_health::HealthWithRadio::report",
+              "path": "components/radio_health/src/health_with_radio.cpp",
+              "language": "cpp",
+              "lines": [
+                20,
+                25
+              ],
+              "sha256": "662a97f1706b23460881b7b7355081cf1c521b1506f0bd00336193510423ebd3",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 6,
+                "max_line_width": 60,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 3,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "0658-8326-78F7-1051",
+              "children": []
+            }
+          ]
         }
       ]
     },
@@ -89849,6 +90018,164 @@
     },
     {
       "kind": "module",
+      "name": "host_tests/radio_health/health_with_radio_tests.cpp",
+      "path": "host_tests/radio_health/health_with_radio_tests.cpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        52
+      ],
+      "sha256": "6373d68d804feae02ea1c0a2f4d3f185240c237f15d79c2c56b82c1af860e569",
+      "metrics": {
+        "length_lines": 47,
+        "max_line_width": 77,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "84F5-10AE-6133-DBB6",
+      "children": [
+        {
+          "kind": "class",
+          "name": "FakeBoard",
+          "path": "host_tests/radio_health/health_with_radio_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            15,
+            24
+          ],
+          "sha256": "fe3a5864efb777bdb4d5689f8ec5d99d4fed8ef41898490981f98c0c5736209e",
+          "metrics": {
+            "field_count": 0,
+            "method_count": 1,
+            "length_lines": 9,
+            "has_docstring": true,
+            "is_public": false,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 1
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "3C8D-14AB-2ED1-AA3A",
+          "children": [
+            {
+              "kind": "function",
+              "name": "FakeBoard::report",
+              "path": "host_tests/radio_health/health_with_radio_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                18,
+                23
+              ],
+              "sha256": "da4d79e4764f3282e6c1c42fdca6dcc6edcdcf948f9e9acb41b70cc1268cec0a",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 6,
+                "max_line_width": 60,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "8250-850F-5645-29F1",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "function",
+          "name": "TEST(HealthWithRadio,keepsTheBoardReportAndAddsTheRadio)",
+          "path": "host_tests/radio_health/health_with_radio_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            27,
+            39
+          ],
+          "sha256": "b621f0aac1123eb3ef869809822932ea335a8558c72e050da09b06f6b36100fa",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 13,
+            "max_line_width": 77,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 5,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "7F87-C581-EF24-BB26",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(HealthWithRadio,readsTheRadioAtEveryReport)",
+          "path": "host_tests/radio_health/health_with_radio_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            42,
+            50
+          ],
+          "sha256": "c18653e446c3dbf8b257cf1572868c8cb728ee7494a3a98c17db1c2f9838f04e",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 9,
+            "max_line_width": 66,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "99B5-8576-1707-0B5D",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "main/app_main.cpp",
       "path": "main/app_main.cpp",
       "language": "cpp",
@@ -91514,5 +91841,5 @@
       ]
     }
   ],
-  "certificate_id": "784D-60B3-502C-4C9A"
+  "certificate_id": "4D99-8C5E-A70E-A028"
 }
