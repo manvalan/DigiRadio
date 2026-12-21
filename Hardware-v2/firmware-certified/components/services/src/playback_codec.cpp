@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0411-5EB1-759F-53C3
+// uses-cert: stamp-file GOLD 48D0-5D1D-A89A-7995
 /// @file
 /// Byte layout of the stored playback state.
 
@@ -80,6 +80,15 @@ std::expected<void, PlaybackError> checkFrame(
     return checkChecksum(bytes);
 }
 
+/// True when the flag and the source are values that encode writes.
+// uses-cert: stamp GOLD B2F6-4071-0F57-7AE9
+bool hasKnownFields(std::span<const std::uint8_t> bytes)
+{
+    return bytes[kPlaybackHasStationOffset] <= 1 &&
+           bytes[kPlaybackSourceOffset] <=
+               static_cast<std::uint8_t>(AudioSource::Esp32);
+}
+
 }  // namespace
 
 // uses-cert: stamp GOLD 797A-3D9F-BDE0-188F
@@ -95,7 +104,7 @@ std::vector<std::uint8_t> PlaybackCodec::encode(const PlaybackState& state)
     return bytes;
 }
 
-// uses-cert: stamp GOLD 3F24-5DF0-8C10-6122
+// uses-cert: stamp GOLD 3292-5888-9B81-33F3
 std::expected<PlaybackState, PlaybackError> PlaybackCodec::decode(
     std::span<const std::uint8_t> bytes)
 {
@@ -103,8 +112,7 @@ std::expected<PlaybackState, PlaybackError> PlaybackCodec::decode(
     if (!frame) {
         return std::unexpected(frame.error());
     }
-    if (bytes[kPlaybackSourceOffset] >
-        static_cast<std::uint8_t>(AudioSource::Esp32)) {
+    if (!hasKnownFields(bytes)) {
         return std::unexpected(PlaybackError::Corrupt);
     }
     return PlaybackState::create(

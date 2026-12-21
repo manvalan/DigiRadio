@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9789-1B89-04D5-6740
+// uses-cert: stamp-file GOLD 8E59-2376-E6E2-0E7E
 /// @file
 /// Tests of the stored form of the playback state.
 
@@ -101,6 +101,15 @@ TEST(PlaybackCodec, ASourceOutsideTheEnumIsCorrupt)
 {
     const auto decoded = svc::PlaybackCodec::decode(sampleWith(
         svc::kPlaybackSourceOffset, svc_test::kUnknownSourceByte));
+    ASSERT_FALSE(decoded.has_value());
+    EXPECT_EQ(decoded.error(), svc::PlaybackError::Corrupt);
+}
+
+// uses-cert: stamp GOLD 2BA5-7DCD-A64C-0A85
+TEST(PlaybackCodec, AnUnknownStationFlagIsCorrupt)
+{
+    const auto decoded = svc::PlaybackCodec::decode(sampleWith(
+        svc::kPlaybackHasStationOffset, svc_test::kBadStationFlag));
     ASSERT_FALSE(decoded.has_value());
     EXPECT_EQ(decoded.error(), svc::PlaybackError::Corrupt);
 }
