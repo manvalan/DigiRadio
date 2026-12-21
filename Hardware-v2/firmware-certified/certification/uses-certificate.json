@@ -22,13 +22,13 @@
   "level": "gold",
   "summary": {
     "module": {
-      "gold": 324
+      "gold": 329
     },
     "class": {
-      "gold": 343
+      "gold": 349
     },
     "function": {
-      "gold": 1307
+      "gold": 1319
     }
   },
   "failures": {},
@@ -133,6 +133,84 @@
           "level": "gold",
           "certified": true,
           "stamp": "1377-70BB-8633-711F",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/ble_maint/include/ble_maint/ble_command_router.hpp",
+      "path": "components/ble_maint/include/ble_maint/ble_command_router.hpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        44
+      ],
+      "sha256": "dd4f43a9c28dcd2c46f0a36e895ab7aba06bbf6a6e6e067ed1d0c6121e9bdcbe",
+      "metrics": {
+        "length_lines": 44,
+        "max_line_width": 77,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "EA55-9696-EAA7-C806",
+      "children": [
+        {
+          "kind": "class",
+          "name": "ble_maint::BleEndpoints",
+          "path": "components/ble_maint/include/ble_maint/ble_command_router.hpp",
+          "language": "cpp",
+          "lines": [
+            16,
+            23
+          ],
+          "sha256": "ed11a8d6af987ae8c79c138101f0477058efd29c62aae8754c4c76946cb4964c",
+          "metrics": {
+            "field_count": 3,
+            "method_count": 0,
+            "length_lines": 8,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "997E-97AC-F7FD-5243",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "ble_maint::BleCommandRouter",
+          "path": "components/ble_maint/include/ble_maint/ble_command_router.hpp",
+          "language": "cpp",
+          "lines": [
+            27,
+            42
+          ],
+          "sha256": "1ff78698090f73af2cdb642da613110487fc6979f9edd162085bf0cd820cc806",
+          "metrics": {
+            "field_count": 2,
+            "method_count": 3,
+            "length_lines": 16,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 7
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "860D-E2EC-D03A-464A",
           "children": []
         }
       ]
@@ -1070,6 +1148,31 @@
     },
     {
       "kind": "module",
+      "name": "components/ble_maint/include/ble_maint/router_constants.hpp",
+      "path": "components/ble_maint/include/ble_maint/router_constants.hpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        13
+      ],
+      "sha256": "1fcc4bec38614e3dcc46d56dcc12f5d5c6cf0f97b3624cf16abcdff994f9d72e",
+      "metrics": {
+        "length_lines": 13,
+        "max_line_width": 73,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "FA6A-96AA-510A-D5CB",
+      "children": []
+    },
+    {
+      "kind": "module",
       "name": "components/ble_maint/include/ble_maint/srp_math.hpp",
       "path": "components/ble_maint/include/ble_maint/srp_math.hpp",
       "language": "cpp",
@@ -1443,6 +1546,228 @@
               "level": "gold",
               "certified": true,
               "stamp": "CDD0-A306-FB6D-9D2A",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/ble_maint/src/ble_command_router.cpp",
+      "path": "components/ble_maint/src/ble_command_router.cpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        64
+      ],
+      "sha256": "d87173687fa36c8793320ba1805671742a6c25998da796f5bfa1417df6e01bf5",
+      "metrics": {
+        "length_lines": 64,
+        "max_line_width": 75,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "56E4-EA58-B810-7DEA",
+      "children": [
+        {
+          "kind": "function",
+          "name": "ble_maint::refusal",
+          "path": "components/ble_maint/src/ble_command_router.cpp",
+          "language": "cpp",
+          "lines": [
+            17,
+            22
+          ],
+          "sha256": "e67f6624c3de6cf22fff591f2b07d560b96a779faeb7f02b3c06c2d6a9cd476b",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 6,
+            "max_line_width": 69,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "846F-E801-A47A-3969",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "ble_maint::requestOf",
+          "path": "components/ble_maint/src/ble_command_router.cpp",
+          "language": "cpp",
+          "lines": [
+            25,
+            28
+          ],
+          "sha256": "f8844f0a59e13cdeefc784fa5905589bcebe4ad12da8f59dfae21a999f9f0f4b",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 4,
+            "max_line_width": 75,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "F3EF-4ACA-2D40-3180",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "ble_maint::BleCommandRouter",
+          "path": "components/ble_maint/src/ble_command_router.cpp",
+          "language": "cpp",
+          "lines": [
+            32,
+            62
+          ],
+          "sha256": "0aafec138b44955feac078071f239076d1d5009ff4771e377f118489c9c0fa99",
+          "metrics": {
+            "length_lines": 31
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "B002-C20F-A001-2E7C",
+          "children": [
+            {
+              "kind": "function",
+              "name": "ble_maint::BleCommandRouter::BleCommandRouter",
+              "path": "components/ble_maint/src/ble_command_router.cpp",
+              "language": "cpp",
+              "lines": [
+                32,
+                35
+              ],
+              "sha256": "7e1ecfb930878a9795cb1101044f2b2fb418ed71f410bd62073d5d87ac3393c6",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 4,
+                "max_line_width": 74,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "2D91-C76B-78CA-8994",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "ble_maint::BleCommandRouter::run",
+              "path": "components/ble_maint/src/ble_command_router.cpp",
+              "language": "cpp",
+              "lines": [
+                37,
+                44
+              ],
+              "sha256": "e42bc87daffba1be3bc3595dd6091895d95bc002b620a88c26da0ade2d4b8ef1",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 2,
+                "length_lines": 8,
+                "max_line_width": 73,
+                "generic_name": true,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 2,
+                "boolean_parameters": 0,
+                "activated_objects": 3,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "D6CC-C375-6EE8-EA47",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "ble_maint::BleCommandRouter::dispatch",
+              "path": "components/ble_maint/src/ble_command_router.cpp",
+              "language": "cpp",
+              "lines": [
+                46,
+                62
+              ],
+              "sha256": "797693ab5961534bb6028d10fa8a31c7d49584549808267309247983a58dad45",
+              "metrics": {
+                "cyclomatic_complexity": 4,
+                "parameter_count": 2,
+                "length_lines": 17,
+                "max_line_width": 71,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 4,
+                "boolean_parameters": 0,
+                "activated_objects": 3,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "03AD-AB2A-0A99-E3CE",
               "children": []
             }
           ]
@@ -25545,6 +25870,356 @@
     },
     {
       "kind": "module",
+      "name": "host_tests/ble_maint/ble_command_router_tests.cpp",
+      "path": "host_tests/ble_maint/ble_command_router_tests.cpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        118
+      ],
+      "sha256": "600477704cbdf03ff1525f537eb0eeed8f04815a52c5e9b137353a7fb98bea08",
+      "metrics": {
+        "length_lines": 118,
+        "max_line_width": 79,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "0400-1C2D-E74F-BF55",
+      "children": [
+        {
+          "kind": "class",
+          "name": "EndpointLog",
+          "path": "host_tests/ble_maint/ble_command_router_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            22,
+            29
+          ],
+          "sha256": "6a1e1c3e357ac1614eaff8eda174c023d5f59f4603880bc620ab8593a781f478",
+          "metrics": {
+            "field_count": 3,
+            "method_count": 0,
+            "length_lines": 8,
+            "has_docstring": true,
+            "is_public": false,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "4584-BA15-2768-BE7A",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "NamedEndpoint",
+          "path": "host_tests/ble_maint/ble_command_router_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            32,
+            52
+          ],
+          "sha256": "aa33a95ce233415566078410f442dc7fa6717bf198b9f38b655e883798ffaa5e",
+          "metrics": {
+            "field_count": 2,
+            "method_count": 2,
+            "length_lines": 21,
+            "has_docstring": true,
+            "is_public": false,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 2
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "C301-55FF-E726-9E55",
+          "children": [
+            {
+              "kind": "function",
+              "name": "NamedEndpoint::NamedEndpoint",
+              "path": "host_tests/ble_maint/ble_command_router_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                35,
+                38
+              ],
+              "sha256": "beef9abef25b0a78a6cdd6e0383eb09dbcdc4f0aad2be30a587dd1d224a7bbe9",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 2,
+                "length_lines": 4,
+                "max_line_width": 53,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "EB9D-5C7A-4D84-E42E",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "NamedEndpoint::handle",
+              "path": "host_tests/ble_maint/ble_command_router_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                41,
+                47
+              ],
+              "sha256": "2e0b4cdac19019b80dfc209e77aba3ea2cd35a593ff010da3f45fcf94a1fbf88",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 7,
+                "max_line_width": 72,
+                "generic_name": true,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 3,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "071A-021B-95DA-EADB",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "RouterFixture",
+          "path": "host_tests/ble_maint/ble_command_router_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            62,
+            70
+          ],
+          "sha256": "4b69a6256e5f5cd159e5fce46167bc1e84654140cd3656e2118247397d4d2966",
+          "metrics": {
+            "field_count": 5,
+            "method_count": 0,
+            "length_lines": 9,
+            "has_docstring": true,
+            "is_public": false,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "4D84-07F3-8C30-518E",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST_F(RouterFixture,StatusIsAGetOnTheStatusEndpoint)",
+          "path": "host_tests/ble_maint/ble_command_router_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            75,
+            81
+          ],
+          "sha256": "c4cf178036b6a043ea6c63d2f58134f133fc5ad1744c88419f10dfde9b0d4357",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 7,
+            "max_line_width": 61,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "B82A-D3F9-A741-AE13",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST_F(RouterFixture,WifiSetAndSafeRestartArePosts)",
+          "path": "host_tests/ble_maint/ble_command_router_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            84,
+            91
+          ],
+          "sha256": "2b28601cf2d712a41c0eabe558d12ff48d68366f915505590c22438623fff798",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 8,
+            "max_line_width": 76,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "EFC7-3B19-A6AA-EB86",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST_F(RouterFixture,DeniedCommandsReachNoEndpoint)",
+          "path": "host_tests/ble_maint/ble_command_router_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            95,
+            101
+          ],
+          "sha256": "d09fbe44f2df3d6265039e8e3ec8ed3bf13651a79ad62e0e158e88fd3d9fc2d9",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 2,
+            "length_lines": 7,
+            "max_line_width": 76,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "57E6-4B1B-6512-F45C",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST_F(RouterFixture,UnknownCommandIsForbidden)",
+          "path": "host_tests/ble_maint/ble_command_router_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            104,
+            111
+          ],
+          "sha256": "314e0df39ac5dc51052463ea7d55c2097fb73b7d548a66a29d8238a49faefaa9",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 8,
+            "max_line_width": 70,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "341C-8A8A-B0F5-5A42",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST_F(RouterFixture,DiagIsNotAvailableYet)",
+          "path": "host_tests/ble_maint/ble_command_router_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            114,
+            118
+          ],
+          "sha256": "ace1e7c10bfc13c71724629f5aa65ed27f0044eed54984849d6c883a8ab613eb",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 5,
+            "max_line_width": 77,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "C877-542C-3E4E-2E0D",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "host_tests/ble_maint/brute_force_guard_tests.cpp",
       "path": "host_tests/ble_maint/brute_force_guard_tests.cpp",
       "language": "cpp",
@@ -31782,6 +32457,31 @@
           "children": []
         }
       ]
+    },
+    {
+      "kind": "module",
+      "name": "host_tests/ble_maint/router_test_constants.hpp",
+      "path": "host_tests/ble_maint/router_test_constants.hpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        12
+      ],
+      "sha256": "9e7163fee22d32d138341afbd17c6d1ffd2e4cae54e2a358628d11c88f315d12",
+      "metrics": {
+        "length_lines": 12,
+        "max_line_width": 49,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "62E0-FA76-9038-7492",
+      "children": []
     },
     {
       "kind": "module",
@@ -62776,5 +63476,5 @@
       ]
     }
   ],
-  "certificate_id": "C64D-630D-4DE3-228C"
+  "certificate_id": "F1A4-86D3-D638-0FCD"
 }
