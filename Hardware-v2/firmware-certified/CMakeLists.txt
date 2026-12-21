@@ -7,6 +7,7 @@ uses_rules_fetch("${CMAKE_SOURCE_DIR}")
 
 include($ENV{IDF_PATH}/tools/cmake/project.cmake)
 project(digiradio_certified)
+idf_build_set_property(CXX_COMPILE_OPTIONS "-std=gnu++23" APPEND)
 
 execute_process(COMMAND uses-certifier cmake-module
                 OUTPUT_VARIABLE USES_CERTIFIER_MODULE

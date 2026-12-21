@@ -21,6 +21,7 @@ function(uses_rules_fetch project_dir)
       "not '${ref}' (a floating branch is not accepted).")
   endif()
   find_program(USES_CERTIFIER uses-certifier REQUIRED)
+  _uses_certifier_require("${project_dir}" ${USES_CERTIFIER})
   set(rules "${project_dir}/.uses-rules")
   _uses_rules_current(${rules} current)
   if(NOT current MATCHES "^${ref}")
@@ -45,5 +46,20 @@ function(_uses_rules_download rules ref)
     message(FATAL_ERROR
       "Cannot fetch uses-rules ${ref} into ${rules}: ${detail}\n"
       "The build needs the pinned rules and a network the first time.")
+  endif()
+endfunction()
+
+# Stops when the installed uses-certifier is older than USES_CERTIFIER_MIN
+# (C++ analysis and fetch-rules by commit arrive with that version).
+function(_uses_certifier_require project_dir tool)
+  file(STRINGS "${project_dir}/USES_CERTIFIER_MIN" minimum LIMIT_COUNT 1)
+  execute_process(COMMAND ${tool} --version
+    OUTPUT_VARIABLE installed OUTPUT_STRIP_TRAILING_WHITESPACE)
+  string(REGEX MATCH "[0-9]+\\.[0-9]+\\.[0-9]+" installed "${installed}")
+  if(installed STREQUAL "" OR installed VERSION_LESS minimum)
+    message(FATAL_ERROR
+      "uses-certifier ${minimum} or newer is required, found "
+      "'${installed}'. Install it: pip install --upgrade "
+      "git+https://github.com/manvalan/uses-certifier")
   endif()
 endfunction()

@@ -18,6 +18,11 @@ add_executable(core_tests core_tests.cpp)
 target_link_libraries(core_tests PRIVATE core GTest::gtest_main)
 add_test(NAME core_tests COMMAND core_tests)
 
+add_test(NAME partitions_match_firmware
+  COMMAND ${CMAKE_COMMAND} -E compare_files
+          ${CMAKE_CURRENT_SOURCE_DIR}/../partitions.csv
+          ${CMAKE_CURRENT_SOURCE_DIR}/../../firmware/partitions.csv)
+
 include(../cmake/FetchRules.cmake)
 uses_rules_fetch("${CMAKE_CURRENT_SOURCE_DIR}/..")
 execute_process(COMMAND uses-certifier cmake-module

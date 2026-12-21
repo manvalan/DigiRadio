@@ -11,6 +11,17 @@ The skeleton does nothing on the hardware. It never touches the safe
 image: confirmation arrives in chapter 1, after the trial period and all
 the checks.
 
+## Requirements
+
+uses-certifier at least the version in `USES_CERTIFIER_MIN` (0.7.0, the
+one with C++ analysis and fetch-rules by commit). CMake stops with a clear
+message when the installed one is older.
+
+## Partition table
+
+`partitions.csv` is an exact copy of `../firmware/partitions.csv` (16 MB,
+dual OTA, rollback enabled); a host test compares them byte by byte.
+
 ## Rules version
 
 `RULES_REF` holds the commit SHA (or a `v...` tag) of uses-rules. A branch
