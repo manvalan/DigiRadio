@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 182A-BBB6-C024-4BEA
+// uses-cert: stamp-file GOLD 2629-BF40-D694-3AEE
 /// @file
 /// Health of the running board, gathered from the live sources and from the
 /// boot records. Reading it changes nothing.
@@ -12,11 +12,12 @@
 #include "boot/boot_error.hpp"
 #include "boot/boot_loop_guard.hpp"
 #include "boot/boot_state_query.hpp"
-#include "boot/bt_status.hpp"
 #include "boot/clock.hpp"
+#include "boot/credential_presence.hpp"
 #include "boot/health_report.hpp"
 #include "boot/health_source.hpp"
 #include "boot/heartbeat_monitor.hpp"
+#include "boot/network_stack_status.hpp"
 #include "boot/reset_history.hpp"
 #include "boot/slot_info.hpp"
 #include "boot/slot_table.hpp"
@@ -27,18 +28,9 @@
 
 namespace boot_shell {
 
-/// Cells where the radio services publish where they are.
-// uses-cert: stamp GOLD 951C-2AD8-F0DA-8DDE
-struct RadioStatusCells {
-    /// Where the maintenance BLE is.
-    const boot::BleStatusCell& ble;
-    /// Where the Bluetooth module is.
-    const boot::BtStatusCell& bt;
-};
-
 /// Sources read at every report: the clock, the station, the HTTP server and
 /// the heartbeats of the tasks.
-// uses-cert: stamp GOLD 39C5-AFA3-71D5-AE0F
+// uses-cert: stamp GOLD 4819-1BE7-51A5-37C6
 struct LiveSources {
     /// Uptime of the board.
     const boot::IClock& clock;
@@ -52,12 +44,12 @@ struct LiveSources {
     const boot::IWifiRoaming& radio;
     /// Roaming service, whose moves and failures are reported.
     const boot::RoamingService& roaming;
-    /// Status of the maintenance BLE and of the Bluetooth module.
-    RadioStatusCells cells;
+    /// Where the maintenance BLE is.
+    const boot::BleStatusCell& ble;
 };
 
 /// Records read at every report: the guard, the reset history and the slots.
-// uses-cert: stamp GOLD 5A7E-0ABC-C6D6-740A
+// uses-cert: stamp GOLD FDE0-B2B8-4562-C899
 struct RecordSources {
     /// Guard whose last counter write is reported.
     const boot::BootLoopGuard& guard;
@@ -67,6 +59,10 @@ struct RecordSources {
     boot::ISlotTable& slots;
     /// State of the running image, which gives the confirmed flag.
     const boot::IBootStateQuery& image;
+    /// Whether the start found Wi-Fi credentials.
+    const boot::CredentialPresenceCell& credentials;
+    /// Whether the network stack started.
+    const boot::NetworkStackStatusCell& stack;
 };
 
 /// What the slots held at the last refresh. The flash is scanned only at a
@@ -82,7 +78,7 @@ struct ShellSlotFacts {
 /// Reports the health of the board. The live values are read at each report;
 /// the slot facts are refreshed by a command, so that a health read never
 /// scans the flash.
-// uses-cert: stamp GOLD 4643-7374-A4BF-7392
+// uses-cert: stamp GOLD 64B8-01BF-6621-7381
 class BoardHealthSource final : public boot::IHealthSource {
 public:
     /// Reads the sources it is given, which must outlive the source.

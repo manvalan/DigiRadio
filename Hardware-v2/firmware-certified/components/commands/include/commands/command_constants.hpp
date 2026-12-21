@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CE3A-E69F-9D39-84B9
+// uses-cert: stamp-file GOLD D9FF-3761-BCF4-8128
 /// @file
 /// Sizes of the command registry, fixed by the command list.
 #pragma once
@@ -8,7 +8,7 @@
 namespace commands {
 
 /// Number of commands in CommandId, one row of the rule table each.
-constexpr std::size_t kCommandCount = 12;
+constexpr std::size_t kCommandCount = 18;
 
 /// Number of commands the BLE channel admits: Status, Diag, WifiSet,
 /// SafeRestart, BtStatus and BtPair. The static checks hold the table to

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 28EB-A4F0-3806-9910
+// uses-cert: stamp-file GOLD 7F8C-FB78-C1C3-071F
 /// @file
 /// Host tests of the board health source: every field of the report comes
 /// from its live or recorded source, and a read changes nothing.
@@ -41,18 +41,21 @@ using boot_shell_test::productionImage;
 
 }  // namespace
 
+/// The cells that other tasks write and the health card reads.
+// uses-cert: stamp GOLD 8C40-B335-E03B-8544
+struct StatusCells {
+    /// Where the maintenance BLE is.
+    boot::BleStatusCell ble;
+    /// Whether the start found credentials.
+    boot::CredentialPresenceCell presence;
+    boot::NetworkStackStatusCell stack;
+};
+
 /// Fixture: a board whose sources the tests drive. The slots are the real
 /// slot table over the fake flash, so the slot facts read the flash.
-// uses-cert: stamp GOLD D5FE-CE45-E47F-2CD9
+// uses-cert: stamp GOLD E485-7646-44F3-E0DA
 class BoardHealthFixture : public boot_shell_test::OtaFixture {
 protected:
-    /// The cells the radio services would write.
-    // uses-cert: stamp GOLD 5BC2-04FB-81E8-F3DC
-    struct PublishedStatus {
-        boot::BleStatusCell ble;
-        boot::BtStatusCell bt;
-    };
-
     /// Reads the health report of the board.
     // uses-cert: stamp GOLD 8D8C-EB98-AB8C-4EA9
     boot::HealthReport report() const { return health_.report(); }
@@ -91,15 +94,15 @@ protected:
     boot_shell_test::RuntimeRig runtime_;
     fakes::FakeBootStateQuery image_;
     boot_shell_test::RoamingRig roaming_;
-    PublishedStatus status_;
+    StatusCells cells_;
     boot_shell::BoardHealthSource health_{
         boot_shell::LiveSources{runtime_.clock, runtime_.station,
                                 rig_.server, runtime_.monitor,
                                 roaming_.radio, roaming_.service,
-                                boot_shell::RadioStatusCells{status_.ble,
-                                                             status_.bt}},
+                                cells_.ble},
         boot_shell::RecordSources{records_.guard, records_.history,
-                                  table_, image_}};
+                                  table_, image_, cells_.presence,
+                                  cells_.stack}};
 };
 
 
@@ -302,19 +305,26 @@ TEST_F(BoardHealthFixture, TheRoamingFailureIsReported)
 }
 
 /// The report carries the status the BLE service published.
-// uses-cert: stamp GOLD B679-34EA-9B35-7166
+// uses-cert: stamp GOLD 4B8E-A7C3-07EC-7C10
 TEST_F(BoardHealthFixture, BleStatusComesFromTheSharedCell)
 {
     EXPECT_EQ(report().radio.ble, boot::BleStatus::NotStarted);
-    status_.ble.set(boot::BleStatus::RecordCorrupt);
+    cells_.ble.set(boot::BleStatus::RecordCorrupt);
     EXPECT_EQ(report().radio.ble, boot::BleStatus::RecordCorrupt);
 }
 
-/// The report carries the status published for the Bluetooth module.
-// uses-cert: stamp GOLD 2028-DCDC-398A-47C5
-TEST_F(BoardHealthFixture, BtStatusComesFromTheSharedCell)
+/// The report shows what the start published about the credentials.
+// uses-cert: stamp GOLD C096-37F7-C5E0-41D5
+TEST_F(BoardHealthFixture, CredentialPresenceComesFromTheCell)
 {
-    EXPECT_EQ(report().radio.bt, boot::BtStatus::NotStarted);
-    status_.bt.set(boot::BtStatus::Ready);
-    EXPECT_EQ(report().radio.bt, boot::BtStatus::Ready);
+    cells_.presence.set(boot::CredentialPresence::Missing);
+    EXPECT_EQ(report().radio.credentials, boot::CredentialPresence::Missing);
+}
+
+/// The stack status on the card is the one the start published.
+// uses-cert: stamp GOLD BE88-32AC-7C9A-9098
+TEST_F(BoardHealthFixture, StackStatusComesFromTheCell)
+{
+    cells_.stack.set(boot::NetworkStackStatus::Failed);
+    EXPECT_EQ(report().radio.stack, boot::NetworkStackStatus::Failed);
 }
