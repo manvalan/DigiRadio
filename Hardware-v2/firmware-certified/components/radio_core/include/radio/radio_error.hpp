@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CED6-F045-6DE4-19B5
+// uses-cert: stamp-file GOLD C57E-575E-A2E7-5297
 /// @file
 /// Errors of the Si4684 radio code, and the result type it returns.
 #pragma once
@@ -34,6 +34,8 @@ enum class RadioError : std::uint8_t {
     Bus,
     /// A control line of the chip failed.
     Gpio,
+    /// The analog section is off: the chip was not touched.
+    AnalogOff,
 };
 
 /// Value of a radio operation, or the reason it failed.

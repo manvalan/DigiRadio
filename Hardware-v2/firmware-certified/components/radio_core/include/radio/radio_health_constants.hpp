@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 611F-B7E5-2F15-93C3
+// uses-cert: stamp-file GOLD 49A8-DB5D-D7C9-D830
 /// @file
 /// Names used by the radio health.
 #pragma once
@@ -22,6 +22,7 @@ constexpr auto kRadioErrorNames = std::to_array<std::string_view>({
     "wrong_band",
     "bus",
     "gpio",
+    "analog_off",
 });
 
 }  // namespace radio
