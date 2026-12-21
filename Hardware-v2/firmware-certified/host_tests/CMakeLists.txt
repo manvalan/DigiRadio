@@ -49,6 +49,10 @@ add_executable(core_functions_tests core/functions_tests.cpp)
 target_link_libraries(core_functions_tests PRIVATE core GTest::gtest_main)
 add_test(NAME core_functions_tests COMMAND core_functions_tests)
 
+add_executable(secret_tests core/secret_tests.cpp)
+target_link_libraries(secret_tests PRIVATE core GTest::gtest_main)
+add_test(NAME secret_tests COMMAND secret_tests)
+
 add_executable(firmware_version_tests core/firmware_version_tests.cpp)
 target_link_libraries(firmware_version_tests PRIVATE core GTest::gtest_main)
 add_test(NAME firmware_version_tests COMMAND firmware_version_tests)
