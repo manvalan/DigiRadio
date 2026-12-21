@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CFB9-2AF6-0BC8-2BAE
+// uses-cert: stamp-file GOLD D9FD-56F3-0B98-675D
 /// @file
 /// Member names and tokens of the app contract, taken from the legacy
 /// firmware.
@@ -60,6 +60,43 @@ constexpr std::string_view kEnhancements = "enhancements";
 constexpr std::string_view kStereoLevel = "stereo_level";
 constexpr std::string_view kBassLevel = "bass_level";
 
+/// Members of the diagnostic report and of its checks.
+constexpr std::string_view kOk = "ok";
+constexpr std::string_view kPassed = "passed";
+constexpr std::string_view kFailed = "failed";
+constexpr std::string_view kSkipped = "skipped";
+constexpr std::string_view kSerial = "serial";
+constexpr std::string_view kFirmware = "firmware";
+constexpr std::string_view kChecks = "checks";
+constexpr std::string_view kSystem = "system";
+constexpr std::string_view kName = "name";
+constexpr std::string_view kDetail = "detail";
+
+/// Members of its "firmware" object; "system" shares some.
+constexpr std::string_view kVersion = "version";
+constexpr std::string_view kIdf = "idf";
+constexpr std::string_view kBuilt = "built";
+constexpr std::string_view kResetReason = "reset_reason";
+constexpr std::string_view kUptimeSeconds = "uptime_s";
+constexpr std::string_view kHeapFree = "heap_free";
+constexpr std::string_view kHeapMin = "heap_min";
+constexpr std::string_view kPsramFree = "psram_free";
+
+/// Members of its "system" object.
+constexpr std::string_view kHeapMinFree = "heap_min_free";
+constexpr std::string_view kHeapLargestBlock = "heap_largest_block";
+constexpr std::string_view kPartition = "partition";
+constexpr std::string_view kOtaPendingVerify = "ota_pending_verify";
+constexpr std::string_view kSi4684Store = "si4684_store";
+constexpr std::string_view kSi4684Embedded = "si4684_embedded";
+constexpr std::string_view kStackMinFree = "stack_min_free";
+constexpr std::string_view kPower = "power";
+constexpr std::string_view kValid = "valid";
+constexpr std::string_view kMillivolts = "mv";
+constexpr std::string_view kPercent = "percent";
+constexpr std::string_view kChargerStatus = "bq_status";
+constexpr std::string_view kChargerFault = "bq_fault";
+
 }  // namespace api::keys
 
 namespace api::tokens {
@@ -83,6 +120,11 @@ constexpr std::string_view kSeekDown = "down";
 constexpr std::string_view kSourceRadio = "radio";
 constexpr std::string_view kSourceBluetooth = "bluetooth";
 constexpr std::string_view kSourceBeep = "beep";
+
+/// Values of "status" of a diagnostic check.
+constexpr std::string_view kCheckPass = "pass";
+constexpr std::string_view kCheckFail = "fail";
+constexpr std::string_view kCheckSkip = "skip";
 
 /// Reasons of a refused request.
 constexpr std::string_view kInvalidJson = "invalid_json";

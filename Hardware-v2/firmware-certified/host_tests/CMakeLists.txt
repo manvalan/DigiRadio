@@ -551,7 +551,8 @@ add_library(net_api
   ../components/net_api/src/endpoint_answers.cpp
   ../components/net_api/src/tuner_query_endpoints.cpp
   ../components/net_api/src/tuner_command_endpoints.cpp
-  ../components/net_api/src/audio_endpoint.cpp)
+  ../components/net_api/src/audio_endpoint.cpp
+  ../components/net_api/src/diag_codec.cpp)
 target_include_directories(net_api PUBLIC ../components/net_api/include)
 target_link_libraries(net_api PUBLIC commands boot_core)
 
@@ -628,3 +629,7 @@ add_test(NAME app_identity_tests COMMAND app_identity_tests)
 add_executable(health_identity_tests boot_core/health_identity_tests.cpp)
 target_link_libraries(health_identity_tests PRIVATE net_api GTest::gtest_main)
 add_test(NAME health_identity_tests COMMAND health_identity_tests)
+
+add_executable(diag_codec_tests net_api/diag_codec_tests.cpp)
+target_link_libraries(diag_codec_tests PRIVATE net_api GTest::gtest_main)
+add_test(NAME diag_codec_tests COMMAND diag_codec_tests)
