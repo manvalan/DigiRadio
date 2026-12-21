@@ -535,6 +535,15 @@ target_include_directories(bt_power_tests PRIVATE bt1058)
 target_link_libraries(bt_power_tests PRIVATE bt1058 GTest::gtest_main)
 add_test(NAME bt_power_tests COMMAND bt_power_tests)
 
+target_sources(bt1058 PRIVATE
+  ../components/bt1058/src/bt_pairing_window.cpp
+  ../components/bt1058/src/a2dp_tracker.cpp)
+
+add_executable(bt_pairing_tests bt1058/bt_pairing_tests.cpp)
+target_include_directories(bt_pairing_tests PRIVATE bt1058)
+target_link_libraries(bt_pairing_tests PRIVATE bt1058 GTest::gtest_main)
+add_test(NAME bt_pairing_tests COMMAND bt_pairing_tests)
+
 add_executable(bt_settings_tests bt1058/bt_settings_tests.cpp)
 target_include_directories(bt_settings_tests PRIVATE bt1058)
 target_link_libraries(bt_settings_tests PRIVATE bt1058 GTest::gtest_main)
