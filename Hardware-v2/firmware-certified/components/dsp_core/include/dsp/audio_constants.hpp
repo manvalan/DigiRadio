@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A30C-9D0A-6FB4-565A
+// uses-cert: stamp-file GOLD CBBA-0DE7-CD62-E417
 /// @file
 /// Levels, waits and cell pairs of the audio controls. Values only: no
 /// function lives here.
@@ -11,6 +11,10 @@
 #include "dsp/safeload_writer.hpp"
 
 namespace dsp {
+
+/// Steps per dB to which a volume read back is rounded, so that the 8.24
+/// word of a level gives that level again.
+constexpr double kReadStepsPerDb = 100.0;
 
 /// Volume of the program right after its download (export default).
 constexpr double kStartVolumeDb = -6.0;

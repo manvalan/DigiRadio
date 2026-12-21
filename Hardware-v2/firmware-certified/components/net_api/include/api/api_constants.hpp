@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FDA0-AFD1-42EE-9C32
+// uses-cert: stamp-file GOLD 988F-5C61-BEC2-6BCB
 /// @file
 /// Limits and tokens of the JSON exchanged with the app.
 #pragma once
@@ -130,6 +130,10 @@ constexpr IntegerRange kAntcapRange{0, 128};
 
 /// Identifiers of DAB services and components.
 constexpr IntegerRange kDabIdRange{0, UINT32_MAX};
+
+/// Whole numbers that fit 32 bits: frequencies, identifiers and positions
+/// of the station requests, which the station domain then checks.
+constexpr IntegerRange kWordRange{0, UINT32_MAX};
 
 /// Bounds of a decimal number of a request, both accepted.
 // uses-cert: stamp GOLD 5D7F-EE44-C8A5-791A
