@@ -1,10 +1,10 @@
-// uses-cert: stamp-file GOLD 2CA5-9DE1-528B-689E
+// uses-cert: stamp-file GOLD 65A7-5EFE-4542-AC13
 /// @file
 /// Host tests of the password set policy: who may set or change the password.
 
 #include <array>
+#include <cstddef>
 #include <cstdint>
-#include <stdexcept>
 #include <string_view>
 #include <vector>
 
@@ -30,39 +30,35 @@ using ble_maint::SrpVerifierRecord;
 /// A password with a distinctive text, sent by the client as current.
 constexpr std::string_view kCurrentText = "correct horse battery";
 
-/// Message of the failure raised when the policy asks a forbidden question.
-constexpr char kNeverAskedMessage[] = "the policy must not ask the check";
+/// Comparisons the policy must make when it asks the check nothing.
+constexpr std::size_t kNoComparison = 0;
 
-/// A check that must never be asked: asking it fails the test.
-// uses-cert: stamp GOLD E90F-CC20-1039-08DD
-class NeverAskedCheck : public IPasswordCheck {
+/// Comparisons the policy must make when it asks the check once.
+constexpr std::size_t kOneComparison = 1;
+
+/// A check that counts the comparisons it is asked for, in an outside
+/// counter, and answers one fixed outcome to every comparison.
+// uses-cert: stamp GOLD 1451-B8B5-51D2-4BE9
+class CountingCheck : public IPasswordCheck {
 public:
-    /// Fails: the policy is not allowed to compare in this case.
-    // uses-cert: stamp GOLD C896-3A42-219C-72EB
-    PasswordMatch matches(const MaintenancePassword&,
-                          const SrpVerifierRecord&) const override
+    /// Creates a check that counts into asked and answers the given outcome.
+        // uses-cert: stamp GOLD 85BC-3528-BBF0-5D98
+        CountingCheck(std::size_t& asked, PasswordMatch answer)
+        : asked_(asked), answer_(answer)
     {
-        throw std::logic_error(kNeverAskedMessage);
     }
-};
 
-/// A check that answers one fixed outcome to every comparison.
-// uses-cert: stamp GOLD FBD5-A643-F31D-7A25
-class AnsweringCheck : public IPasswordCheck {
-public:
-    /// Creates a check that answers the given outcome.
-    // uses-cert: stamp GOLD 0743-A54F-0C4D-ED5C
-    explicit AnsweringCheck(PasswordMatch answer) : answer_(answer) {}
-
-    /// Answers the fixed outcome, whatever the password.
-    // uses-cert: stamp GOLD 7A2E-E7AC-FB28-428A
-    PasswordMatch matches(const MaintenancePassword&,
+    /// Counts the comparison and answers the fixed outcome.
+        // uses-cert: stamp GOLD FED3-FFA0-EC6B-1E66
+        PasswordMatch matches(const MaintenancePassword&,
                           const SrpVerifierRecord&) const override
     {
+        ++asked_;
         return answer_;
     }
 
 private:
+    std::size_t& asked_;
     PasswordMatch answer_;
 };
 
@@ -93,45 +89,58 @@ SetDecision decideWith(const IPasswordCheck& check,
 
 }  // namespace
 
-// uses-cert: stamp GOLD 2FD7-D196-865A-7415
-TEST(PasswordSetPolicy, FirstSetIsAllowedWithoutAnyCheck)
+// uses-cert: stamp GOLD A7E2-6C92-259E-281E
+TEST(PasswordSetPolicy, FirstSetIsAllowedWithoutAnyComparison)
 {
-    EXPECT_EQ(decideWith(NeverAskedCheck(), SetRequest{nullptr, nullptr}),
+    std::size_t asked = 0;
+    const CountingCheck check(asked, PasswordMatch::Mismatch);
+    EXPECT_EQ(decideWith(check, SetRequest{nullptr, nullptr}),
               SetDecision::Allowed);
+    EXPECT_EQ(asked, kNoComparison);
 }
 
-// uses-cert: stamp GOLD 0893-A476-63A1-80B0
-TEST(PasswordSetPolicy, FirstSetIgnoresAnyCurrentPasswordWithoutCheck)
+// uses-cert: stamp GOLD DE27-4768-6DA5-B1A4
+TEST(PasswordSetPolicy, FirstSetIgnoresAnyCurrentPasswordWithoutComparison)
 {
+    std::size_t asked = 0;
+    const CountingCheck check(asked, PasswordMatch::Mismatch);
     const MaintenancePassword current = currentPassword();
-    EXPECT_EQ(decideWith(NeverAskedCheck(), SetRequest{nullptr, &current}),
+    EXPECT_EQ(decideWith(check, SetRequest{nullptr, &current}),
               SetDecision::Allowed);
+    EXPECT_EQ(asked, kNoComparison);
 }
 
-// uses-cert: stamp GOLD F068-8773-5638-DC25
+// uses-cert: stamp GOLD E4BE-2C45-5ED0-9CA5
 TEST(PasswordSetPolicy, StoredRecordWithoutCurrentIsAlreadySet)
 {
+    std::size_t asked = 0;
+    const CountingCheck check(asked, PasswordMatch::Mismatch);
     const SrpVerifierRecord record = storedRecord();
-    EXPECT_EQ(decideWith(NeverAskedCheck(), SetRequest{&record, nullptr}),
+    EXPECT_EQ(decideWith(check, SetRequest{&record, nullptr}),
               SetDecision::RefusedAlreadySet);
+    EXPECT_EQ(asked, kNoComparison);
 }
 
-// uses-cert: stamp GOLD 5D57-1495-6A8F-3FA9
+// uses-cert: stamp GOLD 284D-48EE-2453-55CB
 TEST(PasswordSetPolicy, MatchingCurrentPasswordIsAllowed)
 {
+    std::size_t asked = 0;
+    const CountingCheck check(asked, PasswordMatch::Match);
     const SrpVerifierRecord record = storedRecord();
     const MaintenancePassword current = currentPassword();
-    EXPECT_EQ(decideWith(AnsweringCheck(PasswordMatch::Match),
-                         SetRequest{&record, &current}),
+    EXPECT_EQ(decideWith(check, SetRequest{&record, &current}),
               SetDecision::Allowed);
+    EXPECT_EQ(asked, kOneComparison);
 }
 
-// uses-cert: stamp GOLD 19AB-EC46-93BB-6278
+// uses-cert: stamp GOLD 19DD-E2F9-B09E-1172
 TEST(PasswordSetPolicy, WrongCurrentPasswordIsRefused)
 {
+    std::size_t asked = 0;
+    const CountingCheck check(asked, PasswordMatch::Mismatch);
     const SrpVerifierRecord record = storedRecord();
     const MaintenancePassword current = currentPassword();
-    EXPECT_EQ(decideWith(AnsweringCheck(PasswordMatch::Mismatch),
-                         SetRequest{&record, &current}),
+    EXPECT_EQ(decideWith(check, SetRequest{&record, &current}),
               SetDecision::RefusedWrongCurrent);
+    EXPECT_EQ(asked, kOneComparison);
 }

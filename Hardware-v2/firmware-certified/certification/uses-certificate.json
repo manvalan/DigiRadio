@@ -22,17 +22,121 @@
   "level": "gold",
   "summary": {
     "module": {
-      "gold": 62
+      "gold": 72
     },
     "class": {
-      "gold": 42
+      "gold": 47
     },
     "function": {
-      "gold": 305
+      "gold": 334
     }
   },
   "failures": {},
   "files": [
+    {
+      "kind": "module",
+      "name": "components/ble_maint/include/ble_maint/advertising_policy.hpp",
+      "path": "components/ble_maint/include/ble_maint/advertising_policy.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        48
+      ],
+      "sha256": "e7e9e9cb8d8ec7f7d55a6f819b987a464ec93374f49a10ae56b16b8e8331ada6",
+      "metrics": {
+        "length_lines": 46,
+        "max_line_width": 78,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "E89F-5719-C49D-25ED",
+      "children": [
+        {
+          "kind": "class",
+          "name": "ble_maint::AdvertisingPolicy",
+          "path": "components/ble_maint/include/ble_maint/advertising_policy.hpp",
+          "language": "cpp",
+          "lines": [
+            38,
+            46
+          ],
+          "sha256": "809aa916010de46c364a0f56102c72b64a914713920160981377039b132d319c",
+          "metrics": {
+            "field_count": 0,
+            "method_count": 2,
+            "length_lines": 9,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 7
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "6543-5B51-0DF8-FDAD",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/ble_maint/include/ble_maint/ble_command_filter.hpp",
+      "path": "components/ble_maint/include/ble_maint/ble_command_filter.hpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        18
+      ],
+      "sha256": "82b448be435c3e6bc455ebd4da93074fe8ca5e6b7735b6fe565b7485d5a95d36",
+      "metrics": {
+        "length_lines": 18,
+        "max_line_width": 78,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "97CF-0DEC-B061-7234",
+      "children": [
+        {
+          "kind": "class",
+          "name": "ble_maint::BleCommandFilter",
+          "path": "components/ble_maint/include/ble_maint/ble_command_filter.hpp",
+          "language": "cpp",
+          "lines": [
+            12,
+            16
+          ],
+          "sha256": "852d1b63f73b1221fff28d5fc3d074161fe8b6053555a9bca7868549c977fd59",
+          "metrics": {
+            "field_count": 0,
+            "method_count": 1,
+            "length_lines": 5,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 1
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "1377-70BB-8633-711F",
+          "children": []
+        }
+      ]
+    },
     {
       "kind": "module",
       "name": "components/ble_maint/include/ble_maint/ble_constants.hpp",
@@ -40,11 +144,11 @@
       "language": "cpp",
       "lines": [
         2,
-        61
+        82
       ],
-      "sha256": "69ba0438d6a59a2c5fa814546fe242d16f34857b55912843c8fdd24ea0e59916",
+      "sha256": "142e8449873d9a968efcecd998b71aa3ef30c35fc9df09f90bcac05ad9d4aa36",
       "metrics": {
-        "length_lines": 60,
+        "length_lines": 81,
         "max_line_width": 77,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -55,8 +159,60 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "CEBD-0D2E-9F4B-12BF",
+      "stamp": "A9A8-282B-E338-502C",
       "children": []
+    },
+    {
+      "kind": "module",
+      "name": "components/ble_maint/include/ble_maint/brute_force_guard.hpp",
+      "path": "components/ble_maint/include/ble_maint/brute_force_guard.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        33
+      ],
+      "sha256": "e408dde331da668b1d5f8c82fe4096431b01e9d227490a6a003eb0cd6f9ca91a",
+      "metrics": {
+        "length_lines": 31,
+        "max_line_width": 75,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "F01D-C951-D415-DCB4",
+      "children": [
+        {
+          "kind": "class",
+          "name": "ble_maint::BruteForceGuard",
+          "path": "components/ble_maint/include/ble_maint/brute_force_guard.hpp",
+          "language": "cpp",
+          "lines": [
+            14,
+            31
+          ],
+          "sha256": "188f2ce0754d9a74139c341bfc0f0579fb1f76c24d461db0a36de17e00b6eccb",
+          "metrics": {
+            "field_count": 2,
+            "method_count": 3,
+            "length_lines": 18,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 5
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "FD02-1491-6B4D-2702",
+          "children": []
+        }
+      ]
     },
     {
       "kind": "module",
@@ -314,6 +470,427 @@
           "certified": true,
           "stamp": "9C73-E254-B6CD-5247",
           "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/ble_maint/src/advertising_policy.cpp",
+      "path": "components/ble_maint/src/advertising_policy.cpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        39
+      ],
+      "sha256": "bc65af34cc92ce5a1215734d29c5156480ec64d0f9ff103188528daa05d75ec5",
+      "metrics": {
+        "length_lines": 36,
+        "max_line_width": 75,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "E179-D69E-522A-0228",
+      "children": [
+        {
+          "kind": "class",
+          "name": "ble_maint::AdvertisingPolicy",
+          "path": "components/ble_maint/src/advertising_policy.cpp",
+          "language": "cpp",
+          "lines": [
+            13,
+            37
+          ],
+          "sha256": "2d14d2a190efe6f2bb350eab9adc11e25b5b3c748fbc60956c92748027eb346c",
+          "metrics": {
+            "length_lines": 24
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "93F7-367B-F225-3ABD",
+          "children": [
+            {
+              "kind": "function",
+              "name": "ble_maint::AdvertisingPolicy::modeFor",
+              "path": "components/ble_maint/src/advertising_policy.cpp",
+              "language": "cpp",
+              "lines": [
+                13,
+                23
+              ],
+              "sha256": "7c87609601b3903a60e613e0e8b8a36f1eb2c24786bea06bb33867543150cb11",
+              "metrics": {
+                "cyclomatic_complexity": 3,
+                "parameter_count": 2,
+                "length_lines": 11,
+                "max_line_width": 66,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 3,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "6430-6A26-7EBF-49F2",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "ble_maint::AdvertisingPolicy::intervalMs",
+              "path": "components/ble_maint/src/advertising_policy.cpp",
+              "language": "cpp",
+              "lines": [
+                26,
+                37
+              ],
+              "sha256": "58bef54fd37731fb22a38358f5c68ded2f5d66bc7a96597ac1b6f81eb205d413",
+              "metrics": {
+                "cyclomatic_complexity": 4,
+                "parameter_count": 1,
+                "length_lines": 12,
+                "max_line_width": 71,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 3,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "A4C0-145E-787D-E00A",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/ble_maint/src/ble_command_filter.cpp",
+      "path": "components/ble_maint/src/ble_command_filter.cpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        14
+      ],
+      "sha256": "ed0b40b0068e5bc5675b28cd17f2c789e8ab8395865e1752ae0b110a5a5aa4cf",
+      "metrics": {
+        "length_lines": 14,
+        "max_line_width": 73,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "AA10-329C-CDCA-D8BE",
+      "children": [
+        {
+          "kind": "class",
+          "name": "ble_maint::BleCommandFilter",
+          "path": "components/ble_maint/src/ble_command_filter.cpp",
+          "language": "cpp",
+          "lines": [
+            9,
+            12
+          ],
+          "sha256": "f38a5f8ddf43e841b8b32562b97dceed0d9a8ab21c9ecfcedd7172b08759db2d",
+          "metrics": {
+            "length_lines": 4
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "9B23-2E4A-51CE-1868",
+          "children": [
+            {
+              "kind": "function",
+              "name": "ble_maint::BleCommandFilter::check",
+              "path": "components/ble_maint/src/ble_command_filter.cpp",
+              "language": "cpp",
+              "lines": [
+                9,
+                12
+              ],
+              "sha256": "2c78077699d0b124cfa4a5a25075f8024cc753b6ca5eb7a3be13318803c8956e",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 4,
+                "max_line_width": 71,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "CDD0-A306-FB6D-9D2A",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/ble_maint/src/brute_force_guard.cpp",
+      "path": "components/ble_maint/src/brute_force_guard.cpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        72
+      ],
+      "sha256": "e8bb0a1adc8ac8a46cfff117b50d1b2bcfa6c6b6a3b05a23990bdaf8a03b486f",
+      "metrics": {
+        "length_lines": 66,
+        "max_line_width": 78,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "410F-08E4-5270-A51B",
+      "children": [
+        {
+          "kind": "function",
+          "name": "ble_maint::waitAfterFailures",
+          "path": "components/ble_maint/src/brute_force_guard.cpp",
+          "language": "cpp",
+          "lines": [
+            20,
+            31
+          ],
+          "sha256": "c3331f2c9b9bc83f2cb154bd5930e1d6cf6722b8c15d030fc9fbf303098acccc",
+          "metrics": {
+            "cyclomatic_complexity": 4,
+            "parameter_count": 1,
+            "length_lines": 12,
+            "max_line_width": 65,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 2,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "9D34-1E05-6627-08BE",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "ble_maint::remainingAt",
+          "path": "components/ble_maint/src/brute_force_guard.cpp",
+          "language": "cpp",
+          "lines": [
+            36,
+            43
+          ],
+          "sha256": "ae0941d477bb30a86a9c81bbe6b171669a48961c941d11c1ea93e8cf64413740",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 2,
+            "length_lines": 8,
+            "max_line_width": 72,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 2,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "3959-5B84-A9DE-3F8D",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "ble_maint::BruteForceGuard",
+          "path": "components/ble_maint/src/brute_force_guard.cpp",
+          "language": "cpp",
+          "lines": [
+            48,
+            70
+          ],
+          "sha256": "bd7b408b702bfcf594ac5e2ff912a43fe4180b1a186bba743333cd97f94e5fc8",
+          "metrics": {
+            "length_lines": 21
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "8BED-FF4D-2478-4759",
+          "children": [
+            {
+              "kind": "function",
+              "name": "ble_maint::BruteForceGuard::recordFailure",
+              "path": "components/ble_maint/src/brute_force_guard.cpp",
+              "language": "cpp",
+              "lines": [
+                48,
+                54
+              ],
+              "sha256": "d6a405775d2e660e8f697fcb9461b0e3febac58c5b171afaec11422e442c4101",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 1,
+                "length_lines": 7,
+                "max_line_width": 65,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 3,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "24B2-01E0-6B2A-3FBB",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "ble_maint::BruteForceGuard::recordSuccess",
+              "path": "components/ble_maint/src/brute_force_guard.cpp",
+              "language": "cpp",
+              "lines": [
+                57,
+                61
+              ],
+              "sha256": "c067a3657e5f296e2906d4a4c840a941ab35030c4fdd60ba7ebd9c4e6d6038ff",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 5,
+                "max_line_width": 37,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "16D5-6F61-83F4-956F",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "ble_maint::BruteForceGuard::waitMs",
+              "path": "components/ble_maint/src/brute_force_guard.cpp",
+              "language": "cpp",
+              "lines": [
+                64,
+                70
+              ],
+              "sha256": "28f77f83343242589c847b2dd0ad929fe39f22eee776a51b5d2445896c2a1a37",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 1,
+                "length_lines": 7,
+                "max_line_width": 64,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 2,
+                "boolean_parameters": 0,
+                "activated_objects": 3,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "D580-00BA-98B5-9D8D",
+              "children": []
+            }
+          ]
         }
       ]
     },
@@ -5292,6 +5869,879 @@
     },
     {
       "kind": "module",
+      "name": "host_tests/ble_maint/advertising_policy_tests.cpp",
+      "path": "host_tests/ble_maint/advertising_policy_tests.cpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        62
+      ],
+      "sha256": "6b088cb58d72dd85531d0c5d12175959311526aa61363d93ba46c39475090870",
+      "metrics": {
+        "length_lines": 56,
+        "max_line_width": 78,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "DEC8-9C30-49A3-C2BF",
+      "children": [
+        {
+          "kind": "function",
+          "name": "TEST(AdvertisingPolicy,AbsentPasswordNeverAdvertisesWhateverTheLink)",
+          "path": "host_tests/ble_maint/advertising_policy_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            23,
+            30
+          ],
+          "sha256": "51fc2fecb56d55d506a7d37a90eb086e20605730a832dc9b9a8320a8154a8259",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 8,
+            "max_line_width": 69,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "87A3-DBD6-A7D2-C7F9",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(AdvertisingPolicy,PresentPasswordWithWifiUpAdvertisesSlowly)",
+          "path": "host_tests/ble_maint/advertising_policy_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            33,
+            38
+          ],
+          "sha256": "af8ada091a2faec9af944633fec28ab94575222703815021ac45ec279b6d1be2",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 6,
+            "max_line_width": 68,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "1688-4C49-096E-DC6E",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(AdvertisingPolicy,PresentPasswordWithWifiDownAdvertisesFast)",
+          "path": "host_tests/ble_maint/advertising_policy_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            41,
+            46
+          ],
+          "sha256": "3443d62ef176490a737b8a9adab9e5a49c49eabef75824e22b447f053edc58a0",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 6,
+            "max_line_width": 70,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "CEB4-67B5-76F3-C521",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(AdvertisingPolicy,EachModeHasItsInterval)",
+          "path": "host_tests/ble_maint/advertising_policy_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            49,
+            55
+          ],
+          "sha256": "9d0443a8776b9ca0f0415c266e39c616c9219226e524c5c6acbd853a471f88fe",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 7,
+            "max_line_width": 76,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "6012-A1AB-A799-CCEC",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(AdvertisingPolicy,OffIsSilentAndFastIsFasterThanSlow)",
+          "path": "host_tests/ble_maint/advertising_policy_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            58,
+            62
+          ],
+          "sha256": "e76c666c2c957313f222b7ab3ceac1a42a514f3b36fd28c0f5f51e9cdbc49bd3",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 5,
+            "max_line_width": 59,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "F685-B7A9-7C90-0732",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "host_tests/ble_maint/ble_command_filter_tests.cpp",
+      "path": "host_tests/ble_maint/ble_command_filter_tests.cpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        85
+      ],
+      "sha256": "c811e2b80d259617e92eb6b3c5cf9490ca5f5a16a270218c8f7fbaeb06a50c7b",
+      "metrics": {
+        "length_lines": 85,
+        "max_line_width": 77,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "429A-EFC4-2B2C-D414",
+      "children": [
+        {
+          "kind": "function",
+          "name": "idOutsideTheEnumeration",
+          "path": "host_tests/ble_maint/ble_command_filter_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            42,
+            45
+          ],
+          "sha256": "db131d4e8d37dbd2199517c56015c4a5fb9c1a41550266d8fa84548930c67f70",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 0,
+            "length_lines": 4,
+            "max_line_width": 59,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "6B8E-F45A-B64D-7807",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(BleCommandFilter,EveryForbiddenCommandIsDeniedOverBle)",
+          "path": "host_tests/ble_maint/ble_command_filter_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            49,
+            55
+          ],
+          "sha256": "aa55e3bc39f70fd2100c189020fd245ce4744810c0bf365669acdd91816aad06",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 2,
+            "length_lines": 7,
+            "max_line_width": 60,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "EB57-EA91-7FD9-DA46",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(BleCommandFilter,EveryAdmittedCommandIsAllowedOverBle)",
+          "path": "host_tests/ble_maint/ble_command_filter_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            57,
+            63
+          ],
+          "sha256": "71f7443af556ce75ffd59cf28cb44d3b83fd2f2de1d2cd4ea8dd706873492f21",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 2,
+            "length_lines": 7,
+            "max_line_width": 60,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "1A37-4CA6-C0EC-9B84",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(BleCommandFilter,CommandOutsideTheEnumerationIsDenied)",
+          "path": "host_tests/ble_maint/ble_command_filter_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            65,
+            69
+          ],
+          "sha256": "d2bee4ace808833cd8c35698f472ec12e5dc769b7467e86bc364422b9aee3335",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 5,
+            "max_line_width": 72,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "416F-81E3-977F-3E21",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(BleCommandFilter,ForbiddenOverBleCommandsStayOnHttp)",
+          "path": "host_tests/ble_maint/ble_command_filter_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            71,
+            76
+          ],
+          "sha256": "bd15ae19a284496f37ff6b7272207116654eceec714366f751ecda4a657e54b2",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 2,
+            "length_lines": 6,
+            "max_line_width": 73,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "9A1B-5CCE-F5A2-3072",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(BleCommandFilter,FilterAgreesWithTheRegistryOnTheBleChannel)",
+          "path": "host_tests/ble_maint/ble_command_filter_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            78,
+            85
+          ],
+          "sha256": "23bff27909de5179d72dd62fcf4a3f9d35be345571f9f81961356c71532d01af",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 2,
+            "length_lines": 8,
+            "max_line_width": 75,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "FD1F-CF27-97AC-F0B5",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "host_tests/ble_maint/brute_force_guard_tests.cpp",
+      "path": "host_tests/ble_maint/brute_force_guard_tests.cpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        141
+      ],
+      "sha256": "fef382519482fb74c29ce6f36bb1f7125d5923cdccbc601765fb36ba600c5c19",
+      "metrics": {
+        "length_lines": 129,
+        "max_line_width": 80,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "CE78-BE0D-D9B3-F01E",
+      "children": [
+        {
+          "kind": "function",
+          "name": "recordFailures",
+          "path": "host_tests/ble_maint/brute_force_guard_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            33,
+            39
+          ],
+          "sha256": "fb4d822189f74f30bee27a3f12f82024c36bf2060ad33bac925c88d2ac440dd2",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 3,
+            "length_lines": 7,
+            "max_line_width": 64,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 4,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "4014-6033-77BA-79B8",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "expectedWaitAfter",
+          "path": "host_tests/ble_maint/brute_force_guard_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            44,
+            54
+          ],
+          "sha256": "36d52542f3b05c9eb1b25913d29ea550665c448381b7bd26879031d91ede6e66",
+          "metrics": {
+            "cyclomatic_complexity": 3,
+            "parameter_count": 1,
+            "length_lines": 11,
+            "max_line_width": 80,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 2,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "B4A4-9E2A-BFA0-E527",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(BruteForceGuard,NoWaitBeforeTheThreshold)",
+          "path": "host_tests/ble_maint/brute_force_guard_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            59,
+            64
+          ],
+          "sha256": "0d42ce03ae8255308615172ba641f409f0dc32e1307fdd707ba92826e7e9455e",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 6,
+            "max_line_width": 64,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "3F1C-6AC4-2067-D7DA",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(BruteForceGuard,ThresholdFailureWaitsOneMinute)",
+          "path": "host_tests/ble_maint/brute_force_guard_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            67,
+            72
+          ],
+          "sha256": "14a3d05e857a99a2bd3b27b5c71ccd034caedb50d3a3211a0f975524dc809378",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 6,
+            "max_line_width": 60,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "30EE-EB90-631A-4EEF",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(BruteForceGuard,FailureAfterTheThresholdDoublesTheWait)",
+          "path": "host_tests/ble_maint/brute_force_guard_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            75,
+            80
+          ],
+          "sha256": "c87740d559d89f8c6578998bed991f8d08f80cd4f48a655651c38e052ede1d5d",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 6,
+            "max_line_width": 64,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "EE70-53A1-EF33-F87B",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(BruteForceGuard,EachFailureMatchesTheDoublingUntilTheCap)",
+          "path": "host_tests/ble_maint/brute_force_guard_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            83,
+            91
+          ],
+          "sha256": "349c034f8d69b1b5a20c4173f1505a2acda50ef990c82abf5cd8105b67fa2b78",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 2,
+            "length_lines": 9,
+            "max_line_width": 79,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "F3A8-393D-80AA-34DA",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(BruteForceGuard,WaitStaysAtTheCapAfterManyFailures)",
+          "path": "host_tests/ble_maint/brute_force_guard_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            94,
+            99
+          ],
+          "sha256": "77cba8edcae54eb61f6ca8fefdbfa76618a1581d640ebf88b95d94c733b2cd49",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 6,
+            "max_line_width": 57,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "665E-0022-F810-6264",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(BruteForceGuard,WaitShrinksWithTimeAndReachesZero)",
+          "path": "host_tests/ble_maint/brute_force_guard_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            102,
+            109
+          ],
+          "sha256": "3cf8e34b234bcf9cc3dcc1deec22e01e29eaba090336f8a2643f74041fa2f350",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 8,
+            "max_line_width": 78,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "471D-817E-A968-2562",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(BruteForceGuard,SuccessClearsTheFailures)",
+          "path": "host_tests/ble_maint/brute_force_guard_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            112,
+            120
+          ],
+          "sha256": "02078856d2479d7c493da7df073408095591fee5b884fd16650c6b4d4d6177c2",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 9,
+            "max_line_width": 64,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "9C88-ABBE-7F00-AA67",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(BruteForceGuard,FailureAfterTheWaitStartsAWaitFromThatMoment)",
+          "path": "host_tests/ble_maint/brute_force_guard_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            123,
+            129
+          ],
+          "sha256": "b4aa9f06085773e1740faf8e0fb4a92e0362064f45bcdaf354fd6f94b9c8ef6f",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 7,
+            "max_line_width": 67,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "E7B1-3C2D-24A3-D975",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(BruteForceGuard,WaitIsRightAcrossTheMillisecondCounterWrap)",
+          "path": "host_tests/ble_maint/brute_force_guard_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            132,
+            141
+          ],
+          "sha256": "02bd2db7c4e6d6b76872976051c4c00ed38eea2da2499e76f6575c796975d8de",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 10,
+            "max_line_width": 65,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "ED8F-1CC4-F6A0-58C6",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "host_tests/ble_maint/brute_force_test_constants.hpp",
+      "path": "host_tests/ble_maint/brute_force_test_constants.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        20
+      ],
+      "sha256": "2f5f6023ccdacc54018ba2ab6beb4c39610bbc662797a06ae03cdd04e9aca491",
+      "metrics": {
+        "length_lines": 19,
+        "max_line_width": 77,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "5AB2-5A6C-2E03-9DF0",
+      "children": []
+    },
+    {
+      "kind": "module",
       "name": "host_tests/ble_maint/crc32_tests.cpp",
       "path": "host_tests/ble_maint/crc32_tests.cpp",
       "language": "cpp",
@@ -6075,12 +7525,12 @@
       "path": "host_tests/ble_maint/password_set_policy_tests.cpp",
       "language": "cpp",
       "lines": [
-        1,
-        123
+        2,
+        143
       ],
-      "sha256": "9217c37f1412b4694f726b70b7dbe5d02c2cefd458386f6405bdfd10ad847095",
+      "sha256": "e5e43367bef831de24797579b260c062f1cff45ae0a64ea4021e02fbf0f0b5ed",
       "metrics": {
-        "length_lines": 123,
+        "length_lines": 134,
         "max_line_width": 78,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -6091,84 +7541,22 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "2CA5-9DE1-528B-689E",
+      "stamp": "65A7-5EFE-4542-AC13",
       "children": [
         {
           "kind": "class",
-          "name": "NeverAskedCheck",
+          "name": "CountingCheck",
           "path": "host_tests/ble_maint/password_set_policy_tests.cpp",
           "language": "cpp",
           "lines": [
-            36,
-            44
+            41,
+            60
           ],
-          "sha256": "8032d23fc7a77c90dc839a31e434b6fd62457e1659920f36cd9830e2720330ac",
+          "sha256": "9c3215fd768fc73fb9f0ba9839323490728a396dcbf2e29d198fcb58635d24ab",
           "metrics": {
-            "field_count": 0,
-            "method_count": 1,
-            "length_lines": 9,
-            "has_docstring": true,
-            "is_public": false,
-            "undocumented_public_members": 0,
-            "weighted_complexity": 1
-          },
-          "violations": [],
-          "score": 100,
-          "level": "gold",
-          "certified": true,
-          "stamp": "E90F-CC20-1039-08DD",
-          "children": [
-            {
-              "kind": "function",
-              "name": "NeverAskedCheck::matches",
-              "path": "host_tests/ble_maint/password_set_policy_tests.cpp",
-              "language": "cpp",
-              "lines": [
-                39,
-                43
-              ],
-              "sha256": "6eda0a7b313d2fe6f256d93f03ffe6aaf4092ba52df5bf715be60de4d79ab750",
-              "metrics": {
-                "cyclomatic_complexity": 1,
-                "parameter_count": 0,
-                "length_lines": 5,
-                "max_line_width": 66,
-                "generic_name": false,
-                "swallowed_errors": 0,
-                "magic_numbers": 0,
-                "max_nesting": 0,
-                "return_count": 0,
-                "boolean_parameters": 0,
-                "activated_objects": 0,
-                "global_statements": 0,
-                "mixes_command_and_query": false,
-                "has_docstring": true,
-                "is_public": false,
-                "duplicate_count": 0
-              },
-              "violations": [],
-              "score": 100,
-              "level": "gold",
-              "certified": true,
-              "stamp": "C896-3A42-219C-72EB",
-              "children": []
-            }
-          ]
-        },
-        {
-          "kind": "class",
-          "name": "AnsweringCheck",
-          "path": "host_tests/ble_maint/password_set_policy_tests.cpp",
-          "language": "cpp",
-          "lines": [
-            47,
-            61
-          ],
-          "sha256": "8ccfe7316c7f93f72a5f0a71b9219826b8a5f9f259c78340dceffdfc5296ff55",
-          "metrics": {
-            "field_count": 1,
+            "field_count": 2,
             "method_count": 2,
-            "length_lines": 15,
+            "length_lines": 20,
             "has_docstring": true,
             "is_public": false,
             "undocumented_public_members": 0,
@@ -6178,30 +7566,30 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "FBD5-A643-F31D-7A25",
+          "stamp": "1451-B8B5-51D2-4BE9",
           "children": [
             {
               "kind": "function",
-              "name": "AnsweringCheck::AnsweringCheck",
+              "name": "CountingCheck::CountingCheck",
               "path": "host_tests/ble_maint/password_set_policy_tests.cpp",
               "language": "cpp",
               "lines": [
-                50,
-                50
+                44,
+                47
               ],
-              "sha256": "8a59bd41d2acea92312238b0bfde1e79404bcfb85a8d98a59a09133fe22b0e57",
+              "sha256": "ad8677f5bd9809c316ce503c2bd30515394ab1c3fe6ff3d6867f1c2ddb10310b",
               "metrics": {
                 "cyclomatic_complexity": 1,
-                "parameter_count": 1,
-                "length_lines": 1,
-                "max_line_width": 70,
+                "parameter_count": 2,
+                "length_lines": 4,
+                "max_line_width": 63,
                 "generic_name": false,
                 "swallowed_errors": 0,
                 "magic_numbers": 0,
                 "max_nesting": 0,
                 "return_count": 0,
                 "boolean_parameters": 0,
-                "activated_objects": 1,
+                "activated_objects": 2,
                 "global_statements": 0,
                 "mixes_command_and_query": false,
                 "has_docstring": true,
@@ -6212,23 +7600,23 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "0743-A54F-0C4D-ED5C",
+              "stamp": "85BC-3528-BBF0-5D98",
               "children": []
             },
             {
               "kind": "function",
-              "name": "AnsweringCheck::matches",
+              "name": "CountingCheck::matches",
               "path": "host_tests/ble_maint/password_set_policy_tests.cpp",
               "language": "cpp",
               "lines": [
-                53,
-                57
+                50,
+                55
               ],
-              "sha256": "2d2b301859fc06c0233f591eca78587d8f290e0b9de8720586726448d9b5d582",
+              "sha256": "fb9d6542942d6076af7fe0b89d5cc968b0cb2419cdc432498a9c8f7f8b0266ff",
               "metrics": {
                 "cyclomatic_complexity": 1,
                 "parameter_count": 0,
-                "length_lines": 5,
+                "length_lines": 6,
                 "max_line_width": 66,
                 "generic_name": false,
                 "swallowed_errors": 0,
@@ -6236,7 +7624,7 @@
                 "max_nesting": 0,
                 "return_count": 1,
                 "boolean_parameters": 0,
-                "activated_objects": 1,
+                "activated_objects": 2,
                 "global_statements": 0,
                 "mixes_command_and_query": false,
                 "has_docstring": true,
@@ -6247,7 +7635,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "7A2E-E7AC-FB28-428A",
+              "stamp": "FED3-FFA0-EC6B-1E66",
               "children": []
             }
           ]
@@ -6293,8 +7681,8 @@
           "path": "host_tests/ble_maint/password_set_policy_tests.cpp",
           "language": "cpp",
           "lines": [
-            73,
-            76
+            74,
+            77
           ],
           "sha256": "699065f075b27e7f40023e245723d05736d61335aa4b6c2285d0818c613f227d",
           "metrics": {
@@ -6328,8 +7716,8 @@
           "path": "host_tests/ble_maint/password_set_policy_tests.cpp",
           "language": "cpp",
           "lines": [
-            79,
-            83
+            81,
+            85
           ],
           "sha256": "9651435097f83fafea353acdc4f02f38f38fd5d338b33d6044532abde04491fa",
           "metrics": {
@@ -6359,119 +7747,14 @@
         },
         {
           "kind": "function",
-          "name": "TEST(PasswordSetPolicy,FirstSetIsAllowedWithoutAnyCheck)",
+          "name": "TEST(PasswordSetPolicy,FirstSetIsAllowedWithoutAnyComparison)",
           "path": "host_tests/ble_maint/password_set_policy_tests.cpp",
           "language": "cpp",
           "lines": [
-            87,
-            91
+            90,
+            97
           ],
-          "sha256": "a1fa9d64293bf17a29990201d080a89e91fafa169affea1dbcfb4f04cecd6d2c",
-          "metrics": {
-            "cyclomatic_complexity": 1,
-            "parameter_count": 2,
-            "length_lines": 5,
-            "max_line_width": 74,
-            "generic_name": false,
-            "swallowed_errors": 0,
-            "magic_numbers": 0,
-            "max_nesting": 0,
-            "return_count": 0,
-            "boolean_parameters": 0,
-            "activated_objects": 0,
-            "global_statements": 0,
-            "mixes_command_and_query": false,
-            "has_docstring": false,
-            "is_public": false,
-            "duplicate_count": 0
-          },
-          "violations": [],
-          "score": 100,
-          "level": "gold",
-          "certified": true,
-          "stamp": "2FD7-D196-865A-7415",
-          "children": []
-        },
-        {
-          "kind": "function",
-          "name": "TEST(PasswordSetPolicy,FirstSetIgnoresAnyCurrentPasswordWithoutCheck)",
-          "path": "host_tests/ble_maint/password_set_policy_tests.cpp",
-          "language": "cpp",
-          "lines": [
-            93,
-            98
-          ],
-          "sha256": "2815a02c0d01e3911a1d65c397d62ca056a00f57cc47924a4c167c1fac047045",
-          "metrics": {
-            "cyclomatic_complexity": 1,
-            "parameter_count": 2,
-            "length_lines": 6,
-            "max_line_width": 75,
-            "generic_name": false,
-            "swallowed_errors": 0,
-            "magic_numbers": 0,
-            "max_nesting": 0,
-            "return_count": 0,
-            "boolean_parameters": 0,
-            "activated_objects": 1,
-            "global_statements": 0,
-            "mixes_command_and_query": false,
-            "has_docstring": false,
-            "is_public": false,
-            "duplicate_count": 0
-          },
-          "violations": [],
-          "score": 100,
-          "level": "gold",
-          "certified": true,
-          "stamp": "0893-A476-63A1-80B0",
-          "children": []
-        },
-        {
-          "kind": "function",
-          "name": "TEST(PasswordSetPolicy,StoredRecordWithoutCurrentIsAlreadySet)",
-          "path": "host_tests/ble_maint/password_set_policy_tests.cpp",
-          "language": "cpp",
-          "lines": [
-            100,
-            105
-          ],
-          "sha256": "b05c5ce05bd89513a327b664e68ba015d6ad32a06b5b2fcd5623b3ac18724428",
-          "metrics": {
-            "cyclomatic_complexity": 1,
-            "parameter_count": 2,
-            "length_lines": 6,
-            "max_line_width": 74,
-            "generic_name": false,
-            "swallowed_errors": 0,
-            "magic_numbers": 0,
-            "max_nesting": 0,
-            "return_count": 0,
-            "boolean_parameters": 0,
-            "activated_objects": 1,
-            "global_statements": 0,
-            "mixes_command_and_query": false,
-            "has_docstring": false,
-            "is_public": false,
-            "duplicate_count": 0
-          },
-          "violations": [],
-          "score": 100,
-          "level": "gold",
-          "certified": true,
-          "stamp": "F068-8773-5638-DC25",
-          "children": []
-        },
-        {
-          "kind": "function",
-          "name": "TEST(PasswordSetPolicy,MatchingCurrentPasswordIsAllowed)",
-          "path": "host_tests/ble_maint/password_set_policy_tests.cpp",
-          "language": "cpp",
-          "lines": [
-            107,
-            114
-          ],
-          "sha256": "c984c8a9866b8c94394271e1cb0d22724955ab56f59058038268917116038de5",
+          "sha256": "6820fa7c6252814919b8fd58c9a60b5fba6b251bcb3c8781c6f5a1c5bcde6e13",
           "metrics": {
             "cyclomatic_complexity": 1,
             "parameter_count": 2,
@@ -6494,31 +7777,31 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "5D57-1495-6A8F-3FA9",
+          "stamp": "A7E2-6C92-259E-281E",
           "children": []
         },
         {
           "kind": "function",
-          "name": "TEST(PasswordSetPolicy,WrongCurrentPasswordIsRefused)",
+          "name": "TEST(PasswordSetPolicy,FirstSetIgnoresAnyCurrentPasswordWithoutComparison)",
           "path": "host_tests/ble_maint/password_set_policy_tests.cpp",
           "language": "cpp",
           "lines": [
-            116,
-            123
+            100,
+            108
           ],
-          "sha256": "60cb94b7476ae51034dd9b9a73ba8dc3131f8c789dbfd48c4be9dec25afa535b",
+          "sha256": "0d2d668429e0b8732f929e390c52a2fe1a15e345427964f85b57414cc7ec7bfb",
           "metrics": {
             "cyclomatic_complexity": 1,
             "parameter_count": 2,
-            "length_lines": 8,
-            "max_line_width": 65,
+            "length_lines": 9,
+            "max_line_width": 75,
             "generic_name": false,
             "swallowed_errors": 0,
             "magic_numbers": 0,
             "max_nesting": 0,
             "return_count": 0,
             "boolean_parameters": 0,
-            "activated_objects": 2,
+            "activated_objects": 3,
             "global_statements": 0,
             "mixes_command_and_query": false,
             "has_docstring": false,
@@ -6529,7 +7812,112 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "19AB-EC46-93BB-6278",
+          "stamp": "DE27-4768-6DA5-B1A4",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(PasswordSetPolicy,StoredRecordWithoutCurrentIsAlreadySet)",
+          "path": "host_tests/ble_maint/password_set_policy_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            111,
+            119
+          ],
+          "sha256": "35a3fa2db392e036ca071f908681505a50d011f4c281a2cfe5a6838b45da5256",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 9,
+            "max_line_width": 63,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "E4BE-2C45-5ED0-9CA5",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(PasswordSetPolicy,MatchingCurrentPasswordIsAllowed)",
+          "path": "host_tests/ble_maint/password_set_policy_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            122,
+            131
+          ],
+          "sha256": "29943e09294db66f4d4cea4f33d3472a9ff269748f4d7003b05e976a26b253d5",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 10,
+            "max_line_width": 63,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 4,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "284D-48EE-2453-55CB",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(PasswordSetPolicy,WrongCurrentPasswordIsRefused)",
+          "path": "host_tests/ble_maint/password_set_policy_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            134,
+            143
+          ],
+          "sha256": "912bb90bc036c29c25e51c7fae7c5173ee112f21ad587792dfacebaa6f09ed6d",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 10,
+            "max_line_width": 63,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 4,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "19DD-E2F9-B09E-1172",
           "children": []
         }
       ]
@@ -13350,5 +14738,5 @@
       ]
     }
   ],
-  "certificate_id": "E9AF-1727-90AB-3392"
+  "certificate_id": "4A8E-FC12-784E-6ABB"
 }
