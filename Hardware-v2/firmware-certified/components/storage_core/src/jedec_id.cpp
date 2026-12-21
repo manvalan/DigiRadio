@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E420-C49A-07A3-F656
+// uses-cert: stamp-file GOLD C8DB-99CF-7099-1A13
 /// @file
 /// Recognition of the flash parts by their JEDEC ID.
 #include "storage/jedec_id.hpp"
@@ -28,6 +28,20 @@ FlashReason reasonFor(FlashPart actual, FlashPart wanted) noexcept
         return FlashReason::UnknownPart;
     }
     return actual == wanted ? FlashReason::None : FlashReason::WrongPart;
+}
+
+/// Why the part found is not one of the accepted ones; None when it is.
+/// Absent and Unknown keep their own reason even if listed.
+// uses-cert: stamp GOLD E96E-AAD4-ABA1-5017
+FlashReason reasonAmong(FlashPart actual,
+                        std::span<const FlashPart> accepted) noexcept
+{
+    const FlashReason own = reasonFor(actual, actual);
+    if (own != FlashReason::None) {
+        return own;
+    }
+    return std::ranges::contains(accepted, actual) ? FlashReason::None
+                                                   : FlashReason::WrongPart;
 }
 
 }  // namespace
@@ -60,10 +74,11 @@ platform::PlatformResult<std::uint32_t> capacityBytes(FlashPart part)
     return found->bytes;
 }
 
-// uses-cert: stamp GOLD 08EA-774A-07F9-27EC
-FlashVerdict diagVerdict(const JedecId& read, FlashPart wanted) noexcept
+// uses-cert: stamp GOLD 16A4-76E3-4147-3648
+FlashVerdict diagVerdict(const JedecId& read,
+                         std::span<const FlashPart> accepted) noexcept
 {
-    const FlashReason reason = reasonFor(identify(read), wanted);
+    const FlashReason reason = reasonAmong(identify(read), accepted);
     if (reason == FlashReason::None) {
         return {Verdict::Pass, reason};
     }

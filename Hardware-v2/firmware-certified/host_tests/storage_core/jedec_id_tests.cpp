@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 268A-FE74-C17F-F47E
+// uses-cert: stamp-file GOLD 8D02-47BD-3F06-F418
 /// @file
 /// Host tests of the flash identity and of its diagnostic verdict.
 
@@ -6,6 +6,7 @@
 
 #include "storage/flash_ids.hpp"
 #include "storage/jedec_id.hpp"
+#include "spi_nor_test_constants.hpp"
 #include "storage_test_constants.hpp"
 
 namespace {
@@ -23,12 +24,12 @@ FlashPart partOf(const std::array<std::uint8_t, storage::kJedecIdBytes>& raw)
 }
 
 /// Expects the verdict of an answer where a GD25Q128 is wanted.
-// uses-cert: stamp GOLD A8F3-4DD2-5915-10F9
+// uses-cert: stamp GOLD 1213-66DC-C445-851D
 storage::FlashVerdict verdictOf(
     const std::array<std::uint8_t, storage::kJedecIdBytes>& raw)
 {
-    return storage::diagVerdict(
-        storage::parseJedecId(raw), FlashPart::Gd25q128);
+    const std::array wanted{FlashPart::Gd25q128};
+    return storage::diagVerdict(storage::parseJedecId(raw), wanted);
 }
 
 /// Expects a failed verdict for the reason that carries the bytes read.
@@ -166,6 +167,34 @@ TEST(FlashIds, TableHoldsExactlyTheThreeParts)
     for (const storage::FlashIdEntry& entry : storage::kFlashIds) {
         EXPECT_EQ(storage::identify(entry.id), entry.part);
     }
+}
+
+// uses-cert: stamp GOLD 28C3-9522-F1B8-D3ED
+TEST(FlashDiagVerdict, PassesTheAlternativePartOfU3)
+{
+    const storage::FlashVerdict got = storage::diagVerdict(
+        storage::parseJedecId(storage_test::kW25q128jvAnswer),
+        storage_test::kU3Parts);
+    EXPECT_EQ(got.verdict, Verdict::Pass);
+    EXPECT_EQ(got.reason, FlashReason::None);
+}
+
+// uses-cert: stamp GOLD 7132-87F0-4A69-24C0
+TEST(FlashDiagVerdict, FailsTheLowVoltagePartAmongTheU3Parts)
+{
+    const storage::FlashVerdict got = storage::diagVerdict(
+        storage::parseJedecId(storage_test::kW25q16jwAnswer),
+        storage_test::kU3Parts);
+    EXPECT_EQ(got.verdict, Verdict::Fail);
+    EXPECT_EQ(got.reason, FlashReason::WrongPart);
+}
+
+// uses-cert: stamp GOLD 068B-2426-2856-5F04
+TEST(FlashDiagVerdict, NoAcceptedPartNeverPasses)
+{
+    const storage::FlashVerdict got = storage::diagVerdict(
+        storage::parseJedecId(storage_test::kGd25q128Answer), {});
+    EXPECT_EQ(got.verdict, Verdict::Fail);
 }
 
 }  // namespace

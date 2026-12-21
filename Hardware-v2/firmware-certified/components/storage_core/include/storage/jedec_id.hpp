@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8B04-FA4B-71B0-9F76
+// uses-cert: stamp-file GOLD EFB3-EB98-B5A7-A61D
 /// @file
 /// Identity of a SPI flash as its JEDEC ID states it, and the diagnostic
 /// verdict that compares it with the part the board should carry.
@@ -94,9 +94,11 @@ struct FlashVerdict {
 [[nodiscard]] platform::PlatformResult<std::uint32_t> capacityBytes(
     FlashPart part);
 
-/// Verdict on the ID read where the wanted part should be.
-[[nodiscard]] FlashVerdict diagVerdict(const JedecId& read,
-                                       FlashPart wanted) noexcept;
+/// Verdict on the ID read where one of the accepted parts should be, as
+/// U3 accepts a GD25Q128 or a W25Q128JV. A known part that is not listed
+/// fails with WrongPart; Absent and Unknown fail with their own reason.
+[[nodiscard]] FlashVerdict diagVerdict(
+    const JedecId& read, std::span<const FlashPart> accepted) noexcept;
 
 /// Succeeds only when the verdict passes. An Absent part fails with Nack,
 /// an unknown or different one with BadArgument.
