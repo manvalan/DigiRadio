@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FC78-C6EB-7FF6-ED6D
+// uses-cert: stamp-file GOLD 1170-3C84-7719-02CB
 /// @file
 /// Syntax tokens, member names and value names of the JSON the device sends.
 #pragma once
@@ -118,6 +118,34 @@ constexpr char kJsonMessageField[] = "message";
 
 /// Member with the state of an accepted command.
 constexpr char kJsonStatusField[] = "status";
+
+/// Status of the health card: the API is answering. The verdicts on the
+/// board are in the other members; the app looks for this exact value.
+constexpr char kJsonStatusOk[] = "ok";
+
+/// Member of the app: name and version of the firmware.
+constexpr char kJsonFwField[] = "fw";
+
+/// Member of the app: serial number of the board.
+constexpr char kJsonSerialField[] = "serialNumber";
+
+/// Member of the app: the chips that have started.
+constexpr char kJsonChipsField[] = "chips";
+
+/// Chip flag of the radio receiver.
+constexpr char kJsonChipSi4684[] = "si4684";
+
+/// Chip flag of the audio processor.
+constexpr char kJsonChipAdau1452[] = "adau1452";
+
+/// Name the legacy app uses for the audio processor, an alias of adau1452.
+constexpr char kJsonChipAdau1701Alias[] = "adau1701";
+
+/// Chip flag of the Bluetooth module.
+constexpr char kJsonChipBt1058[] = "bt1058";
+
+/// Name the legacy app uses for the Bluetooth module, an alias of bt1058.
+constexpr char kJsonChipBt1035Alias[] = "bt1035";
 
 /// Status of an accepted image or recovery: the board restarts.
 constexpr char kJsonStatusRestarting[] = "restarting";

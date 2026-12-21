@@ -624,3 +624,7 @@ add_test(NAME audio_endpoint_tests COMMAND audio_endpoint_tests)
 add_executable(app_identity_tests boot_core/app_identity_tests.cpp)
 target_link_libraries(app_identity_tests PRIVATE boot_core GTest::gtest_main)
 add_test(NAME app_identity_tests COMMAND app_identity_tests)
+
+add_executable(health_identity_tests boot_core/health_identity_tests.cpp)
+target_link_libraries(health_identity_tests PRIVATE net_api GTest::gtest_main)
+add_test(NAME health_identity_tests COMMAND health_identity_tests)
