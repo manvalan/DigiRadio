@@ -745,3 +745,9 @@ add_executable(dab_tuner_tests radio_core/dab_tuner_tests.cpp)
 target_include_directories(dab_tuner_tests PRIVATE radio_core)
 target_link_libraries(dab_tuner_tests PRIVATE radio_core GTest::gtest_main)
 add_test(NAME dab_tuner_tests COMMAND dab_tuner_tests)
+
+add_executable(dab_tuner_list_tests radio_core/dab_tuner_list_tests.cpp)
+target_include_directories(dab_tuner_list_tests PRIVATE radio_core)
+target_link_libraries(dab_tuner_list_tests PRIVATE radio_core
+  GTest::gtest_main)
+add_test(NAME dab_tuner_list_tests COMMAND dab_tuner_list_tests)

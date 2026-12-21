@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4F05-58A8-4A31-F5DB
+// uses-cert: stamp-file GOLD 7A30-3736-D9C4-51C7
 /// @file
 /// Times and sizes of the FM and DAB tuners. Nothing else in the tuners
 /// holds a number.
@@ -34,5 +34,18 @@ constexpr std::size_t kFmRsqReplyBytes =
 /// Bytes of a whole DAB_DIGRAD_STATUS reply, up to TUNE_INDEX.
 constexpr std::size_t kDigradReplyBytes =
     kStcReplyBytes + kDigradPayloadBytes;
+
+/// Bytes read to see SIZE, the first field of the service list.
+constexpr std::size_t kListSizeFieldBytes = 2;
+constexpr std::size_t kListSizeReplyBytes =
+    kStcReplyBytes + kListSizeFieldBytes;
+
+/// Buffer of the service list reply: the most the transport reads in one
+/// transfer. A list whose SIZE does not fit is refused (BadReply); 32
+/// services with three components each need 1160 bytes.
+constexpr std::size_t kListReplyBytes =
+    kHostLoadHeaderBytes + kMaxHostLoadPayload;
+constexpr std::size_t kMaxReadableListBytes =
+    kListReplyBytes - kStcReplyBytes;
 
 }  // namespace radio

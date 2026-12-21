@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 44BB-85BC-242C-A454
+// uses-cert: stamp-file GOLD A594-08C9-F601-26F5
 /// @file
 /// Values that the tuner host tests use, from AN649 and the legacy driver.
 #pragma once
@@ -36,5 +36,18 @@ constexpr std::uint64_t kExpectedDabStcMs = 5000;
 
 /// Pending replies enough to pass any STC limit.
 constexpr std::size_t kMoreThanOneTimeout = 1000;
+
+/// Lead-in and STATUS0 to STATUS3 of a ready chip, before a payload.
+constexpr std::array<std::uint8_t, 5> kReplyHead = {0, 0x80, 0, 0, 0};
+
+/// Bytes asked for to see SIZE: the head and two bytes.
+constexpr std::size_t kSizeReadBytes = 7;
+
+/// SIZE 2044 (one more than a 2048-byte read can carry) and SIZE 7 (less
+/// than the list header).
+constexpr std::array<std::uint8_t, 7> kHugeListHead = {
+    0, 0x80, 0, 0, 0, 0xFC, 0x07};
+constexpr std::array<std::uint8_t, 7> kTinyListHead = {
+    0, 0x80, 0, 0, 0, 0x07, 0x00};
 
 }  // namespace radio_test
