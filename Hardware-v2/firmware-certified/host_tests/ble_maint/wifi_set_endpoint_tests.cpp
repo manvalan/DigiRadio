@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 511C-2BA2-080B-6F25
+// uses-cert: stamp-file GOLD F1A1-EEC7-95FA-D64D
 /// @file
 /// Host tests of the Wi-Fi settings endpoint: valid credentials are stored,
 /// anything else changes nothing, and no answer repeats what was sent.
@@ -145,4 +145,15 @@ TEST_F(WifiSetFixture, NoAnswerRepeatsTheValues)
     EXPECT_EQ(answers.find(kSsid), std::string::npos);
     EXPECT_EQ(answers.find(kPassphrase), std::string::npos);
     EXPECT_EQ(answers.find(kShortPassphrase), std::string::npos);
+}
+
+/// A PUT stores nothing.
+// uses-cert: stamp GOLD 9292-833E-436A-3747
+TEST_F(WifiSetFixture, PutIsNotServed)
+{
+    const auto response = endpoint_.handle(boot::HttpRequest{
+        boot::HttpMethod::Put, {}, bodyOf(kSsid, kPassphrase)});
+
+    EXPECT_EQ(response.status, HttpStatus::NotFound);
+    EXPECT_EQ(log_.saves, 0U);
 }
