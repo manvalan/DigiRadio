@@ -549,8 +549,11 @@ add_test(NAME bt_at_line_tests COMMAND bt_at_line_tests)
 
 add_library(radio_core
   ../components/radio_core/src/si_command.cpp
-  ../components/radio_core/src/si_reply.cpp)
+  ../components/radio_core/src/si_reply.cpp
+  ../components/radio_core/src/si_read.cpp
+  ../components/radio_core/src/cts_waiter.cpp)
 target_include_directories(radio_core PUBLIC ../components/radio_core/include)
+target_link_libraries(radio_core PUBLIC platform_core)
 
 add_executable(si_command_tests radio_core/si_command_tests.cpp)
 target_include_directories(si_command_tests PRIVATE radio_core)
@@ -566,3 +569,8 @@ add_executable(si_reply_tests radio_core/si_reply_tests.cpp)
 target_include_directories(si_reply_tests PRIVATE radio_core)
 target_link_libraries(si_reply_tests PRIVATE radio_core GTest::gtest_main)
 add_test(NAME si_reply_tests COMMAND si_reply_tests)
+
+add_executable(cts_waiter_tests radio_core/cts_waiter_tests.cpp)
+target_include_directories(cts_waiter_tests PRIVATE radio_core platform_core)
+target_link_libraries(cts_waiter_tests PRIVATE radio_core GTest::gtest_main)
+add_test(NAME cts_waiter_tests COMMAND cts_waiter_tests)

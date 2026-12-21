@@ -1,0 +1,23 @@
+// uses-cert: stamp-file GOLD 716B-DDA2-5CCB-9CB4
+/// @file
+/// Times of the Si4684 transport. Nothing else in the transport holds a
+/// number.
+#pragma once
+
+#include <cstddef>
+#include <cstdint>
+
+#include "radio/radio_constants.hpp"
+
+namespace radio {
+
+/// Longest wait for CTS after an ordinary command.
+constexpr std::uint64_t kCtsTimeoutMs = 500;
+
+/// Longest time the whole boot of the chip may take.
+constexpr std::uint64_t kBootTimeoutMs = 3000;
+
+/// Bytes read to see the status: the lead-in and STATUS0 to STATUS3.
+constexpr std::size_t kCtsReplyBytes = kReplyLeadInBytes + kStatusBytes;
+
+}  // namespace radio
