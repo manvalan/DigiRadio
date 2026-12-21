@@ -1,9 +1,10 @@
-// uses-cert: stamp-file GOLD C206-E844-B14F-9008
+// uses-cert: stamp-file GOLD 2E8B-7C31-6B76-E6D4
 /// @file
 /// Reading of the state of the image store.
 
 #include "radio/store_inspector.hpp"
 
+#include <algorithm>
 #include <array>
 
 #include "radio/image_store_header.hpp"
@@ -37,9 +38,17 @@ ImageReport inspectImage(const IFlashReader& flash, const BlobEntry& entry,
             .ok = ImageVerifier::verify(image, scratch).has_value()};
 }
 
+/// State of a store whose header is good.
+// uses-cert: stamp GOLD EC05-5F88-3F5C-AA9B
+StoreState stateOf(std::span<const ImageReport> images)
+{
+    const bool intact = std::ranges::all_of(images, &ImageReport::ok);
+    return intact ? StoreState::Valid : StoreState::CrcBad;
+}
+
 }  // namespace
 
-// uses-cert: stamp GOLD C9CC-DDBE-5BC0-151D
+// uses-cert: stamp GOLD 0912-2DAC-78B2-7210
 StoreReport inspectStore(const IFlashReader& flash,
                          std::span<std::uint8_t> scratch)
 {
@@ -48,11 +57,11 @@ StoreReport inspectStore(const IFlashReader& flash,
     if (!header) {
         return report;
     }
-    report.state = StoreState::Valid;
     for (std::size_t i = 0; i < kStoreBlobCount; ++i) {
         const BlobEntry entry = header->entry(static_cast<BlobId>(i));
         report.images[i] = inspectImage(flash, entry, scratch);
     }
+    report.state = stateOf(report.images);
     return report;
 }
 

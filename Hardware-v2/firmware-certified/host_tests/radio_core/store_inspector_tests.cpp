@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CAF8-1AFA-D9F1-8CF5
+// uses-cert: stamp-file GOLD 53FA-2091-FDF5-4D96
 /// @file
 /// Host tests of the reading of the image store state.
 
@@ -48,4 +48,28 @@ TEST(StoreInspector, TellsTheIdentityOfEveryImage)
         EXPECT_EQ(report.images[i].crc32, radio_test::kImageCrcs[i]);
         EXPECT_TRUE(report.images[i].ok);
     }
+}
+
+/// One changed byte makes the store crc_bad and marks that image only.
+// uses-cert: stamp GOLD 5A25-8DFA-0AAA-588B
+TEST(StoreInspector, MarksTheImageWhoseCrcDiffers)
+{
+    radio_test::FakeFlashReader flash;
+    flash.flip(radio_test::kMidSecondImage);
+    const radio::StoreReport report = inspect(flash);
+    EXPECT_EQ(report.state, radio::StoreState::CrcBad);
+    EXPECT_TRUE(report.images.front().ok);
+    EXPECT_FALSE(report.images[1].ok);
+    EXPECT_TRUE(report.images.back().ok);
+}
+
+/// An image that cannot be read to its end is not ok either.
+// uses-cert: stamp GOLD AEB7-79B6-7633-2AA8
+TEST(StoreInspector, MarksAnImageCutShort)
+{
+    radio_test::FakeFlashReader flash;
+    flash.cutAt(radio_test::kImageOffsets.back() + 1);
+    const radio::StoreReport report = inspect(flash);
+    EXPECT_EQ(report.state, radio::StoreState::CrcBad);
+    EXPECT_FALSE(report.images.back().ok);
 }
