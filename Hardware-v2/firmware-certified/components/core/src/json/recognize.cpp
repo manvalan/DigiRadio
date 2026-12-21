@@ -1,36 +1,15 @@
-// uses-cert: stamp-file GOLD 787C-84AB-BBC0-C800
+// uses-cert: stamp-file GOLD 9B1F-175F-6331-5754
 /// @file
 /// One value within its limits, and nothing after it.
 
 #include "core/json.hpp"
 
-#include "core/json_constants.hpp"
 #include "core/text_size.hpp"
-#include "scan.hpp"
+#include "value_scanner.hpp"
 
 namespace core::json {
 
-namespace {
-
-/// Moves past one value.
-// uses-cert: stamp GOLD DE29-B600-1DD0-77CF
-detail::Step scanValue(std::string_view &rest)
-{
-    if (rest.empty()) {
-        return detail::refusal(rest);
-    }
-    if (rest.front() == kQuote) {
-        return detail::scanString(rest).transform([](std::string_view) {});
-    }
-    if (rest.front() == '-' || kDecimalDigits.contains(rest.front())) {
-        return detail::scanNumber(rest);
-    }
-    return detail::scanWord(rest);
-}
-
-}  // namespace
-
-// uses-cert: stamp GOLD 5A1A-EC6E-74DD-7549
+// uses-cert: stamp GOLD 1390-6AA1-828E-82BB
 std::expected<void, SyntaxError> recognize(std::string_view text,
                                            const Limits &limits)
 {
@@ -38,9 +17,11 @@ std::expected<void, SyntaxError> recognize(std::string_view text,
         return std::unexpected(SyntaxError::TooLarge);
     }
     detail::skipWhitespace(text);
-    return scanValue(text).and_then([&text]() -> detail::Step {
-        detail::skipWhitespace(text);
-        if (!text.empty()) {
+    detail::ValueScanner scanner(text, limits);
+    return scanner.value().and_then([&scanner]() -> detail::Step {
+        std::string_view after = scanner.rest();
+        detail::skipWhitespace(after);
+        if (!after.empty()) {
             return std::unexpected(SyntaxError::Unexpected);
         }
         return {};

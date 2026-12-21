@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 572B-DA01-4F34-C652
+// uses-cert: stamp-file GOLD 75E1-D88D-CA68-6608
 /// @file
 /// Named values of the JSON recogniser (RFC 8259).
 #pragma once
@@ -28,6 +28,24 @@ constexpr std::array<std::string_view, 3> kWords{"true", "false", "null"};
 
 /// First byte value that may stand unescaped in a string.
 constexpr unsigned char kFirstPlainByte = 0x20;
+
+/// The token that opens an object.
+constexpr char kObjectOpen = '{';
+
+/// The token that closes an object.
+constexpr char kObjectClose = '}';
+
+/// The token that opens an array.
+constexpr char kArrayOpen = '[';
+
+/// The token that closes an array.
+constexpr char kArrayClose = ']';
+
+/// The token between two items of a container.
+constexpr char kItemSeparator = ',';
+
+/// The token between a member name and its value.
+constexpr char kNameSeparator = ':';
 
 /// The token that opens and closes a string.
 constexpr char kQuote = '"';
