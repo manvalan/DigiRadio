@@ -73,6 +73,22 @@ target_link_libraries(recovery_button_timeline_tests PRIVATE boot_core
 add_test(NAME recovery_button_timeline_tests
   COMMAND recovery_button_timeline_tests)
 
+add_library(ble_maint ../components/ble_maint/src/maintenance_password.cpp)
+target_include_directories(ble_maint PUBLIC ../components/ble_maint/include)
+
+add_executable(maintenance_password_tests
+  ble_maint/maintenance_password_tests.cpp)
+target_link_libraries(maintenance_password_tests PRIVATE ble_maint
+  GTest::gtest_main)
+add_test(NAME maintenance_password_tests COMMAND maintenance_password_tests)
+
+add_library(commands INTERFACE)
+target_include_directories(commands INTERFACE ../components/commands/include)
+
+add_executable(command_rules_tests commands/command_rules_tests.cpp)
+target_link_libraries(command_rules_tests PRIVATE commands GTest::gtest_main)
+add_test(NAME command_rules_tests COMMAND command_rules_tests)
+
 add_test(NAME partitions_match_firmware
   COMMAND ${CMAKE_COMMAND} -E compare_files
           ${CMAKE_CURRENT_SOURCE_DIR}/../partitions.csv
