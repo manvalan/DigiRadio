@@ -1,10 +1,11 @@
-// uses-cert: stamp-file GOLD 53B4-E549-A6B3-3A05
+// uses-cert: stamp-file GOLD 74D8-E6B1-4625-A783
 /// @file
 /// Tests of NvsServicesStore, over the fake NVS seam of the boot shell.
 
 #include <cstddef>
 #include <cstdint>
 #include <string>
+#include <type_traits>
 #include <vector>
 
 #include <gtest/gtest.h>
@@ -105,4 +106,64 @@ TEST_F(NvsServicesStoreFixture, AStoredValueOverTheMaximumIsTooLarge)
 
     ASSERT_FALSE(value.has_value());
     EXPECT_EQ(value.error(), StoreError::TooLarge);
+}
+
+// uses-cert: stamp GOLD 8A27-6E5D-CFB2-B7E8
+TEST_F(NvsServicesStoreFixture, AWrittenValueIsCommittedInDrSvcAndReadBack)
+{
+    ASSERT_TRUE(store_.write(kKey, kValue).has_value());
+
+    const auto value = store_.read(kKey);
+
+    EXPECT_EQ(nvs_.state.openedNamespaces,
+              (std::vector<std::string>{"dr_svc", "dr_svc"}));
+    EXPECT_EQ(nvs_.state.blobs.commits, 1);
+    ASSERT_TRUE(value.has_value());
+    ASSERT_TRUE(value->has_value());
+    EXPECT_EQ(**value, kValue);
+}
+
+// uses-cert: stamp GOLD 0BDE-8D3B-4152-2F6A
+TEST_F(NvsServicesStoreFixture, AValueOfTheMaximumLengthIsStored)
+{
+    const std::vector<std::uint8_t> longest(svc_shell::kServicesBlobMaxBytes,
+                                            kValueByte);
+
+    EXPECT_TRUE(store_.write(kKey, longest).has_value());
+}
+
+// uses-cert: stamp GOLD 2B5F-3D43-C5C7-3BC9
+TEST_F(NvsServicesStoreFixture, AValueOverTheMaximumIsRefusedUntouched)
+{
+    const std::vector<std::uint8_t> tooLong(
+        svc_shell::kServicesBlobMaxBytes + 1, kValueByte);
+
+    const auto written = store_.write(kKey, tooLong);
+
+    ASSERT_FALSE(written.has_value());
+    EXPECT_EQ(written.error(), StoreError::TooLarge);
+    EXPECT_EQ(nvs_.state.counts.writes, 0);
+    EXPECT_TRUE(nvs_.state.openedNamespaces.empty());
+}
+
+// uses-cert: stamp GOLD 9A37-FECC-6B64-C790
+TEST_F(NvsServicesStoreFixture, AFailedStoreIsAFailedWrite)
+{
+    nvs_.state.faults.set = boot_shell_test::kEspErrNvsFailed;
+
+    const auto written = store_.write(kKey, kValue);
+
+    ASSERT_FALSE(written.has_value());
+    EXPECT_EQ(written.error(), StoreError::WriteFailed);
+}
+
+// uses-cert: stamp GOLD 1A0E-A6A8-A690-87D7
+TEST_F(NvsServicesStoreFixture, AFailedCommitIsAFailedWrite)
+{
+    nvs_.state.faults.commit = boot_shell_test::kEspErrNvsFailed;
+
+    const auto written = store_.write(kKey, kValue);
+
+    ASSERT_FALSE(written.has_value());
+    EXPECT_EQ(written.error(), StoreError::WriteFailed);
 }
