@@ -1,6 +1,6 @@
-// uses-cert: stamp-file GOLD 410F-08E4-5270-A51B
+// uses-cert: stamp-file GOLD C089-6FC0-E5BA-F716
 /// @file
-/// Brute-force guard implementation: doubling wait, compared across the wrap.
+/// Brute-force guard implementation: doubling wait on a 64-bit clock.
 #include "ble_maint/brute_force_guard.hpp"
 
 #include <algorithm>
@@ -31,21 +31,17 @@ std::uint32_t waitAfterFailures(std::uint32_t failures)
 }
 
 /// Milliseconds from nowMs to the deadline, zero once it has passed. The
-/// signed difference keeps the answer right when the counter wraps.
-// uses-cert: stamp GOLD 3959-5B84-A9DE-3F8D
-std::uint32_t remainingAt(std::uint32_t deadlineMs, std::uint32_t nowMs)
+/// clock is 64 bits wide, so no subtraction can wrap and no sign is needed.
+// uses-cert: stamp GOLD E69C-47F0-BB65-3042
+std::uint64_t remainingAt(std::uint64_t deadlineMs, std::uint64_t nowMs)
 {
-    const auto ahead = static_cast<std::int32_t>(deadlineMs - nowMs);
-    if (ahead <= 0) {
-        return 0;
-    }
-    return static_cast<std::uint32_t>(ahead);
+    return deadlineMs > nowMs ? deadlineMs - nowMs : 0;
 }
 
 }  // namespace
 
-// uses-cert: stamp GOLD 24B2-01E0-6B2A-3FBB
-void BruteForceGuard::recordFailure(std::uint32_t nowMs)
+// uses-cert: stamp GOLD 49A3-E68E-D4C2-C1AD
+void BruteForceGuard::recordFailure(std::uint64_t nowMs)
 {
     if (failures_ != std::numeric_limits<std::uint32_t>::max()) {
         ++failures_;
@@ -53,15 +49,15 @@ void BruteForceGuard::recordFailure(std::uint32_t nowMs)
     blockedUntilMs_ = nowMs + waitAfterFailures(failures_);
 }
 
-// uses-cert: stamp GOLD 16D5-6F61-83F4-956F
+// uses-cert: stamp GOLD 5D60-71D1-87A0-D82D
 void BruteForceGuard::recordSuccess()
 {
     failures_ = 0;
     blockedUntilMs_ = 0;
 }
 
-// uses-cert: stamp GOLD D580-00BA-98B5-9D8D
-std::uint32_t BruteForceGuard::waitMs(std::uint32_t nowMs) const
+// uses-cert: stamp GOLD 4A79-190A-3F78-B8C2
+std::uint64_t BruteForceGuard::waitMs(std::uint64_t nowMs) const
 {
     if (failures_ < kBleFailuresBeforeWait) {
         return 0;

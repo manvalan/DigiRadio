@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7FE1-D021-0521-5797
+// uses-cert: stamp-file GOLD C207-03E4-CB3E-4DE9
 /// @file
 /// Host tests of the SRP verifier record: format, limits and corruption.
 
@@ -154,6 +154,23 @@ void expectRoundTrip(std::size_t verifierLength)
     EXPECT_TRUE(std::ranges::equal(parsed->verifier(), verifier));
 }
 
+/// A record whose header declares declaredLength while its body carries
+/// verifierBytes of verifier. The body is sized by the format and sealed with
+/// a valid checksum, so only the declared length can be at fault.
+// uses-cert: stamp GOLD 3344-22D1-D46E-3AB2
+Blob recordDeclaring(std::uint32_t declaredLength, std::size_t verifierBytes)
+{
+    Blob body(ble_maint::kRecordHeaderBytes, 0);
+    body.front() = ble_maint::kRecordVersion;
+    storeLittleEndian(body, kLengthOffset, declaredLength,
+                      ble_maint::kRecordLengthBytes);
+    const Salt salt = filledSalt();
+    body.insert(body.end(), salt.begin(), salt.end());
+    const Blob verifier = verifierOfLength(verifierBytes);
+    body.insert(body.end(), verifier.begin(), verifier.end());
+    return sealed(body);
+}
+
 /// Size of a record with the given verifier length, by the format.
 // uses-cert: stamp GOLD B1DB-CD6B-DC2F-C599
 std::size_t expectedBlobBytes(std::size_t verifierLength)
@@ -233,6 +250,23 @@ TEST(SrpVerifierRecord, DeclaredLengthOfZeroIsBadLength)
     const Blob blob =
         withDeclaredLength(blobWithVerifier(ble_maint::kSrpSaltBytes), 0);
     EXPECT_EQ(parseRefusal(blob), RecordError::BadLength);
+}
+
+/// Declared length of zero, with a body sized and sealed to match it.
+// uses-cert: stamp GOLD 69E8-FBF1-BCBB-6CB8
+TEST(SrpVerifierRecord, SealedRecordDeclaringZeroIsBadLength)
+{
+    EXPECT_EQ(parseRefusal(recordDeclaring(0, 0)), RecordError::BadLength);
+}
+
+/// Declared length one above the maximum, with a body sized and sealed to
+/// match it, so that only the range check can refuse the record.
+// uses-cert: stamp GOLD 9FFC-AA26-4E5D-E588
+TEST(SrpVerifierRecord, SealedRecordDeclaringAboveMaximumIsBadLength)
+{
+    const std::size_t aboveMaximum = ble_maint::kSrpVerifierMaxBytes + 1;
+    EXPECT_EQ(parseRefusal(recordDeclaring(aboveMaximum, aboveMaximum)),
+              RecordError::BadLength);
 }
 
 // uses-cert: stamp GOLD 6EEC-A906-1A30-D3C9

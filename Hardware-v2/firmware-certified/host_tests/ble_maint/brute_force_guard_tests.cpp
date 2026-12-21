@@ -1,10 +1,9 @@
-// uses-cert: stamp-file GOLD CE78-BE0D-D9B3-F01E
+// uses-cert: stamp-file GOLD 582D-8E10-65EA-65E4
 /// @file
 /// Host tests of the brute-force guard: the wait grows after each failure.
 
 #include <algorithm>
 #include <cstdint>
-#include <limits>
 
 #include <gtest/gtest.h>
 
@@ -18,20 +17,21 @@ using ble_maint::BruteForceGuard;
 using ble_maint::kBleBaseWaitMs;
 using ble_maint::kBleFailuresBeforeWait;
 using ble_maint::kBleMaxWaitMs;
-using ble_maint_test::kElapsedAcrossWrapMs;
+using ble_maint_test::kCounterWrapMs;
+using ble_maint_test::kElapsedInsideWaitMs;
 using ble_maint_test::kFailuresBeyondCap;
-using ble_maint_test::kNearWrapMs;
+using ble_maint_test::kFirstFailureMs;
+using ble_maint_test::kLongAbsenceMs;
+using ble_maint_test::kSignedRangeMs;
+using ble_maint_test::kThirtyDaysMs;
 
 /// The moment every run of failures starts from.
-constexpr std::uint32_t kStartMs = 0;
-
-/// Largest value of the millisecond counter, the one before it wraps.
-constexpr std::uint32_t kCounterMax = std::numeric_limits<std::uint32_t>::max();
+constexpr std::uint64_t kStartMs = 0;
 
 /// Records the given number of failed sessions, all at the same moment.
-// uses-cert: stamp GOLD 4014-6033-77BA-79B8
+// uses-cert: stamp GOLD CEBB-1B6D-D82A-4BF8
 void recordFailures(BruteForceGuard& guard, std::uint32_t count,
-                    std::uint32_t nowMs)
+                    std::uint64_t nowMs)
 {
     for (std::uint32_t index = 0; index < count; ++index) {
         guard.recordFailure(nowMs);
@@ -128,14 +128,46 @@ TEST(BruteForceGuard, FailureAfterTheWaitStartsAWaitFromThatMoment)
     EXPECT_EQ(guard.waitMs(kBleBaseWaitMs), kBleBaseWaitMs * 2);
 }
 
-// uses-cert: stamp GOLD ED8F-1CC4-F6A0-58C6
-TEST(BruteForceGuard, WaitIsRightAcrossTheMillisecondCounterWrap)
+/// Five failures at the first failure moment, then silence past the signed
+/// 32-bit range measured from the end of the wait: no wait must be left.
+// uses-cert: stamp GOLD 6BB5-A2F1-F8A7-C0E6
+TEST(BruteForceGuard, WaitIsZeroAfterMoreThanTwoToTheThirtyOneMs)
 {
-    const std::uint32_t startMs = kCounterMax - kNearWrapMs;
+    BruteForceGuard guard;
+    recordFailures(guard, kBleFailuresBeforeWait, kFirstFailureMs);
+    EXPECT_EQ(guard.waitMs(kFirstFailureMs + kBleBaseWaitMs + kLongAbsenceMs),
+              0U);
+}
+
+/// Thirty days without any attempt after a block: no wait is left.
+// uses-cert: stamp GOLD 4969-CFEA-4F7C-C53C
+TEST(BruteForceGuard, WaitIsZeroAfterThirtyDaysWithoutAttempts)
+{
+    BruteForceGuard guard;
+    recordFailures(guard, kBleFailuresBeforeWait, kFirstFailureMs);
+    EXPECT_EQ(guard.waitMs(kFirstFailureMs + kThirtyDaysMs), 0U);
+}
+
+/// A block that starts beyond the signed 32-bit range keeps its wait.
+// uses-cert: stamp GOLD 4D2F-F63F-EC4E-3CE9
+TEST(BruteForceGuard, WaitIsRightBeyondTheSignedRange)
+{
+    const std::uint64_t startMs = kSignedRangeMs;
+    BruteForceGuard guard;
+    recordFailures(guard, kBleFailuresBeforeWait, startMs);
+    EXPECT_EQ(guard.waitMs(startMs + kElapsedInsideWaitMs),
+              kBleBaseWaitMs - kElapsedInsideWaitMs);
+    EXPECT_EQ(guard.waitMs(startMs + kBleBaseWaitMs), 0U);
+}
+
+/// A block that starts beyond the 32-bit range keeps its wait exactly.
+// uses-cert: stamp GOLD 4AC9-9140-6CB2-74C6
+TEST(BruteForceGuard, WaitIsRightBeyondTheCounterWrap)
+{
+    const std::uint64_t startMs = kCounterWrapMs + kFirstFailureMs;
     BruteForceGuard guard;
     recordFailures(guard, kBleFailuresBeforeWait, startMs);
     EXPECT_EQ(guard.waitMs(startMs), kBleBaseWaitMs);
-    EXPECT_EQ(guard.waitMs(startMs + kElapsedAcrossWrapMs),
-              kBleBaseWaitMs - kElapsedAcrossWrapMs);
-    EXPECT_EQ(guard.waitMs(startMs + kBleBaseWaitMs), 0U);
+    EXPECT_EQ(guard.waitMs(startMs + kElapsedInsideWaitMs),
+              kBleBaseWaitMs - kElapsedInsideWaitMs);
 }

@@ -22,13 +22,13 @@
   "level": "gold",
   "summary": {
     "module": {
-      "gold": 72
+      "gold": 73
     },
     "class": {
       "gold": 47
     },
     "function": {
-      "gold": 334
+      "gold": 340
     }
   },
   "failures": {},
@@ -91,8 +91,8 @@
       "path": "components/ble_maint/include/ble_maint/ble_command_filter.hpp",
       "language": "cpp",
       "lines": [
-        1,
-        18
+        2,
+        20
       ],
       "sha256": "82b448be435c3e6bc455ebd4da93074fe8ca5e6b7735b6fe565b7485d5a95d36",
       "metrics": {
@@ -115,8 +115,8 @@
           "path": "components/ble_maint/include/ble_maint/ble_command_filter.hpp",
           "language": "cpp",
           "lines": [
-            12,
-            16
+            14,
+            18
           ],
           "sha256": "852d1b63f73b1221fff28d5fc3d074161fe8b6053555a9bca7868549c977fd59",
           "metrics": {
@@ -169,11 +169,11 @@
       "language": "cpp",
       "lines": [
         2,
-        33
+        34
       ],
-      "sha256": "e408dde331da668b1d5f8c82fe4096431b01e9d227490a6a003eb0cd6f9ca91a",
+      "sha256": "8e6e98f795b8b7cd83bca382224229cd266f914a4f84a5c3c549872ca8c3c34d",
       "metrics": {
-        "length_lines": 31,
+        "length_lines": 32,
         "max_line_width": 75,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -184,7 +184,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "F01D-C951-D415-DCB4",
+      "stamp": "2AA5-786F-D862-45ED",
       "children": [
         {
           "kind": "class",
@@ -193,13 +193,13 @@
           "language": "cpp",
           "lines": [
             14,
-            31
+            32
           ],
-          "sha256": "188f2ce0754d9a74139c341bfc0f0579fb1f76c24d461db0a36de17e00b6eccb",
+          "sha256": "dce438ced6cfd94d33d83080056383ce54a5940e1128dd8888161879a86cafc1",
           "metrics": {
             "field_count": 2,
             "method_count": 3,
-            "length_lines": 18,
+            "length_lines": 19,
             "has_docstring": true,
             "is_public": true,
             "undocumented_public_members": 0,
@@ -209,7 +209,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "FD02-1491-6B4D-2702",
+          "stamp": "E6F6-0D5D-76F8-0130",
           "children": []
         }
       ]
@@ -596,8 +596,8 @@
       "path": "components/ble_maint/src/ble_command_filter.cpp",
       "language": "cpp",
       "lines": [
-        1,
-        14
+        2,
+        16
       ],
       "sha256": "ed0b40b0068e5bc5675b28cd17f2c789e8ab8395865e1752ae0b110a5a5aa4cf",
       "metrics": {
@@ -620,8 +620,8 @@
           "path": "components/ble_maint/src/ble_command_filter.cpp",
           "language": "cpp",
           "lines": [
-            9,
-            12
+            11,
+            14
           ],
           "sha256": "f38a5f8ddf43e841b8b32562b97dceed0d9a8ab21c9ecfcedd7172b08759db2d",
           "metrics": {
@@ -639,8 +639,8 @@
               "path": "components/ble_maint/src/ble_command_filter.cpp",
               "language": "cpp",
               "lines": [
-                9,
-                12
+                11,
+                14
               ],
               "sha256": "2c78077699d0b124cfa4a5a25075f8024cc753b6ca5eb7a3be13318803c8956e",
               "metrics": {
@@ -679,12 +679,12 @@
       "language": "cpp",
       "lines": [
         2,
-        72
+        68
       ],
-      "sha256": "e8bb0a1adc8ac8a46cfff117b50d1b2bcfa6c6b6a3b05a23990bdaf8a03b486f",
+      "sha256": "66964605eafc949ee3bdc520b24272e8f3661b9f876ca64cf726945145d908f4",
       "metrics": {
-        "length_lines": 66,
-        "max_line_width": 78,
+        "length_lines": 62,
+        "max_line_width": 76,
         "todo_count": 0,
         "magic_numbers": 0,
         "mutable_globals": 0,
@@ -694,7 +694,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "410F-08E4-5270-A51B",
+      "stamp": "C089-6FC0-E5BA-F716",
       "children": [
         {
           "kind": "function",
@@ -738,21 +738,21 @@
           "language": "cpp",
           "lines": [
             36,
-            43
+            39
           ],
-          "sha256": "ae0941d477bb30a86a9c81bbe6b171669a48961c941d11c1ea93e8cf64413740",
+          "sha256": "257440a112e5a09fee9a6a0e7814e81f19451a45cbd69737f202941850f2c0f8",
           "metrics": {
             "cyclomatic_complexity": 2,
             "parameter_count": 2,
-            "length_lines": 8,
+            "length_lines": 4,
             "max_line_width": 72,
             "generic_name": false,
             "swallowed_errors": 0,
             "magic_numbers": 0,
-            "max_nesting": 1,
-            "return_count": 2,
+            "max_nesting": 0,
+            "return_count": 1,
             "boolean_parameters": 0,
-            "activated_objects": 3,
+            "activated_objects": 2,
             "global_statements": 0,
             "mixes_command_and_query": false,
             "has_docstring": true,
@@ -763,7 +763,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "3959-5B84-A9DE-3F8D",
+          "stamp": "E69C-47F0-BB65-3042",
           "children": []
         },
         {
@@ -772,10 +772,10 @@
           "path": "components/ble_maint/src/brute_force_guard.cpp",
           "language": "cpp",
           "lines": [
-            48,
-            70
+            44,
+            66
           ],
-          "sha256": "bd7b408b702bfcf594ac5e2ff912a43fe4180b1a186bba743333cd97f94e5fc8",
+          "sha256": "c071d177e86a3ffba97c490be1b730e9d544691f4fd3a7f9b96eaf2257a5d7eb",
           "metrics": {
             "length_lines": 21
           },
@@ -783,7 +783,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "8BED-FF4D-2478-4759",
+          "stamp": "A641-6303-B4A6-575F",
           "children": [
             {
               "kind": "function",
@@ -791,10 +791,10 @@
               "path": "components/ble_maint/src/brute_force_guard.cpp",
               "language": "cpp",
               "lines": [
-                48,
-                54
+                44,
+                50
               ],
-              "sha256": "d6a405775d2e660e8f697fcb9461b0e3febac58c5b171afaec11422e442c4101",
+              "sha256": "57f591855b7f6c91beac53a4adb1083c4c1f0466aa3325f9276fe2b2ebd352a6",
               "metrics": {
                 "cyclomatic_complexity": 2,
                 "parameter_count": 1,
@@ -817,7 +817,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "24B2-01E0-6B2A-3FBB",
+              "stamp": "49A3-E68E-D4C2-C1AD",
               "children": []
             },
             {
@@ -826,10 +826,10 @@
               "path": "components/ble_maint/src/brute_force_guard.cpp",
               "language": "cpp",
               "lines": [
-                57,
-                61
+                53,
+                57
               ],
-              "sha256": "c067a3657e5f296e2906d4a4c840a941ab35030c4fdd60ba7ebd9c4e6d6038ff",
+              "sha256": "33dadd035126f49f494685fece2f31d83d4dce27882d15955c1685c4e2497268",
               "metrics": {
                 "cyclomatic_complexity": 1,
                 "parameter_count": 0,
@@ -852,7 +852,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "16D5-6F61-83F4-956F",
+              "stamp": "5D60-71D1-87A0-D82D",
               "children": []
             },
             {
@@ -861,10 +861,10 @@
               "path": "components/ble_maint/src/brute_force_guard.cpp",
               "language": "cpp",
               "lines": [
-                64,
-                70
+                60,
+                66
               ],
-              "sha256": "28f77f83343242589c847b2dd0ad929fe39f22eee776a51b5d2445896c2a1a37",
+              "sha256": "c18f215c3a489e396a50837c5defbea2c628a4ab5ddf4e3309a80624cb0b64d7",
               "metrics": {
                 "cyclomatic_complexity": 2,
                 "parameter_count": 1,
@@ -887,7 +887,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "D580-00BA-98B5-9D8D",
+              "stamp": "4A79-190A-3F78-B8C2",
               "children": []
             }
           ]
@@ -6074,8 +6074,8 @@
       "path": "host_tests/ble_maint/ble_command_filter_tests.cpp",
       "language": "cpp",
       "lines": [
-        1,
-        85
+        2,
+        92
       ],
       "sha256": "c811e2b80d259617e92eb6b3c5cf9490ca5f5a16a270218c8f7fbaeb06a50c7b",
       "metrics": {
@@ -6098,8 +6098,8 @@
           "path": "host_tests/ble_maint/ble_command_filter_tests.cpp",
           "language": "cpp",
           "lines": [
-            42,
-            45
+            44,
+            47
           ],
           "sha256": "db131d4e8d37dbd2199517c56015c4a5fb9c1a41550266d8fa84548930c67f70",
           "metrics": {
@@ -6133,8 +6133,8 @@
           "path": "host_tests/ble_maint/ble_command_filter_tests.cpp",
           "language": "cpp",
           "lines": [
-            49,
-            55
+            52,
+            58
           ],
           "sha256": "aa55e3bc39f70fd2100c189020fd245ce4744810c0bf365669acdd91816aad06",
           "metrics": {
@@ -6168,8 +6168,8 @@
           "path": "host_tests/ble_maint/ble_command_filter_tests.cpp",
           "language": "cpp",
           "lines": [
-            57,
-            63
+            61,
+            67
           ],
           "sha256": "71f7443af556ce75ffd59cf28cb44d3b83fd2f2de1d2cd4ea8dd706873492f21",
           "metrics": {
@@ -6203,8 +6203,8 @@
           "path": "host_tests/ble_maint/ble_command_filter_tests.cpp",
           "language": "cpp",
           "lines": [
-            65,
-            69
+            70,
+            74
           ],
           "sha256": "d2bee4ace808833cd8c35698f472ec12e5dc769b7467e86bc364422b9aee3335",
           "metrics": {
@@ -6238,8 +6238,8 @@
           "path": "host_tests/ble_maint/ble_command_filter_tests.cpp",
           "language": "cpp",
           "lines": [
-            71,
-            76
+            77,
+            82
           ],
           "sha256": "bd15ae19a284496f37ff6b7272207116654eceec714366f751ecda4a657e54b2",
           "metrics": {
@@ -6273,8 +6273,8 @@
           "path": "host_tests/ble_maint/ble_command_filter_tests.cpp",
           "language": "cpp",
           "lines": [
-            78,
-            85
+            85,
+            92
           ],
           "sha256": "23bff27909de5179d72dd62fcf4a3f9d35be345571f9f81961356c71532d01af",
           "metrics": {
@@ -6311,11 +6311,11 @@
       "language": "cpp",
       "lines": [
         2,
-        141
+        169
       ],
-      "sha256": "fef382519482fb74c29ce6f36bb1f7125d5923cdccbc601765fb36ba600c5c19",
+      "sha256": "055a64f8b26d8650437d5423e5ee7b7e525bbbc6553c070c81c340b6d6be6633",
       "metrics": {
-        "length_lines": 129,
+        "length_lines": 158,
         "max_line_width": 80,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -6326,7 +6326,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "CE78-BE0D-D9B3-F01E",
+      "stamp": "582D-8E10-65EA-65E4",
       "children": [
         {
           "kind": "function",
@@ -6337,7 +6337,7 @@
             33,
             39
           ],
-          "sha256": "fb4d822189f74f30bee27a3f12f82024c36bf2060ad33bac925c88d2ac440dd2",
+          "sha256": "68a62d95b03da7320218fbbdca4ff2252e1fb9796ae6fd37bfb523a0bd8a4e8a",
           "metrics": {
             "cyclomatic_complexity": 2,
             "parameter_count": 3,
@@ -6360,7 +6360,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "4014-6033-77BA-79B8",
+          "stamp": "CEBB-1B6D-D82A-4BF8",
           "children": []
         },
         {
@@ -6680,19 +6680,89 @@
         },
         {
           "kind": "function",
-          "name": "TEST(BruteForceGuard,WaitIsRightAcrossTheMillisecondCounterWrap)",
+          "name": "TEST(BruteForceGuard,WaitIsZeroAfterMoreThanTwoToTheThirtyOneMs)",
           "path": "host_tests/ble_maint/brute_force_guard_tests.cpp",
           "language": "cpp",
           "lines": [
-            132,
-            141
+            133,
+            139
           ],
-          "sha256": "02bd2db7c4e6d6b76872976051c4c00ed38eea2da2499e76f6575c796975d8de",
+          "sha256": "46a9b080d071b26f7e14983fab205024cdcc3624b84b871fc8e6dd819cfab742",
           "metrics": {
             "cyclomatic_complexity": 1,
             "parameter_count": 2,
-            "length_lines": 10,
-            "max_line_width": 65,
+            "length_lines": 7,
+            "max_line_width": 78,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "6BB5-A2F1-F8A7-C0E6",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(BruteForceGuard,WaitIsZeroAfterThirtyDaysWithoutAttempts)",
+          "path": "host_tests/ble_maint/brute_force_guard_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            142,
+            147
+          ],
+          "sha256": "a8477dae1d8b4f27adebd3674a04333a5c4efd387d6ee8f37cde389447c26815",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 6,
+            "max_line_width": 67,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "4969-CFEA-4F7C-C53C",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(BruteForceGuard,WaitIsRightBeyondTheSignedRange)",
+          "path": "host_tests/ble_maint/brute_force_guard_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            150,
+            158
+          ],
+          "sha256": "ebc89ef0dafaeff01a285277bce1cb475c4609da957e2d621b7a31f5f097ab04",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 9,
+            "max_line_width": 59,
             "generic_name": false,
             "swallowed_errors": 0,
             "magic_numbers": 0,
@@ -6702,7 +6772,7 @@
             "activated_objects": 2,
             "global_statements": 0,
             "mixes_command_and_query": false,
-            "has_docstring": false,
+            "has_docstring": true,
             "is_public": false,
             "duplicate_count": 0
           },
@@ -6710,7 +6780,42 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "ED8F-1CC4-F6A0-58C6",
+          "stamp": "4D2F-F63F-EC4E-3CE9",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(BruteForceGuard,WaitIsRightBeyondTheCounterWrap)",
+          "path": "host_tests/ble_maint/brute_force_guard_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            161,
+            169
+          ],
+          "sha256": "a185f36cafc9a7e0d87ed74db268ac33c665cee380fd0053b6d731986efdd12e",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 9,
+            "max_line_width": 67,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "4AC9-9140-6CB2-74C6",
           "children": []
         }
       ]
@@ -6722,11 +6827,11 @@
       "language": "cpp",
       "lines": [
         2,
-        20
+        35
       ],
-      "sha256": "2f5f6023ccdacc54018ba2ab6beb4c39610bbc662797a06ae03cdd04e9aca491",
+      "sha256": "c9dfcb3b5621082126f4d86b7e6d4be3e831335e3ccf34e394b8e7671c32f360",
       "metrics": {
-        "length_lines": 19,
+        "length_lines": 34,
         "max_line_width": 77,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -6737,7 +6842,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "5AB2-5A6C-2E03-9DF0",
+      "stamp": "6086-A407-3381-1FF7",
       "children": []
     },
     {
@@ -6913,12 +7018,12 @@
       "language": "cpp",
       "lines": [
         2,
-        180
+        192
       ],
-      "sha256": "6754d00c4cd1878736b9a49c78313476a15064a0c72841b16f6bfb5ff1fce521",
+      "sha256": "305af8d3d396f80f066cb7407d35d4febc9627c9ce67a72db2156386e9f79b33",
       "metrics": {
-        "length_lines": 162,
-        "max_line_width": 78,
+        "length_lines": 174,
+        "max_line_width": 79,
         "todo_count": 0,
         "magic_numbers": 0,
         "mutable_globals": 0,
@@ -6928,7 +7033,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "56BB-D734-68B2-05D9",
+      "stamp": "0710-0C92-081D-15A2",
       "children": [
         {
           "kind": "function",
@@ -6936,8 +7041,8 @@
           "path": "host_tests/ble_maint/maintenance_password_tests.cpp",
           "language": "cpp",
           "lines": [
-            34,
-            37
+            35,
+            38
           ],
           "sha256": "91dd7d4265ce56f76eda22e01f14dc3cfc07cd6d60805004c34c5d06893b2461",
           "metrics": {
@@ -6971,8 +7076,8 @@
           "path": "host_tests/ble_maint/maintenance_password_tests.cpp",
           "language": "cpp",
           "lines": [
-            41,
-            44
+            42,
+            45
           ],
           "sha256": "162a6b2650907ca2765c48a8619f58c1cacfe83edd2f04ee91b9aebb6ab94bd8",
           "metrics": {
@@ -7006,8 +7111,8 @@
           "path": "host_tests/ble_maint/maintenance_password_tests.cpp",
           "language": "cpp",
           "lines": [
-            48,
-            55
+            49,
+            56
           ],
           "sha256": "47f15baa50e6f7a4b252685bf2916c79efb1612eb19da1575dfb9927ba576f57",
           "metrics": {
@@ -7041,8 +7146,8 @@
           "path": "host_tests/ble_maint/maintenance_password_tests.cpp",
           "language": "cpp",
           "lines": [
-            71,
-            73
+            79,
+            81
           ],
           "sha256": "ac0cd63ec0c230a1fdfc6eefafc651857b6047e7d7737b4332f677e1d715ac98",
           "metrics": {
@@ -7068,15 +7173,15 @@
           "path": "host_tests/ble_maint/maintenance_password_tests.cpp",
           "language": "cpp",
           "lines": [
-            80,
-            83
+            88,
+            92
           ],
-          "sha256": "4da3bbb3e238bab0aad9e3164a50509cbe3b4a12bb0619133ee67178f795a293",
+          "sha256": "45614a4f5954e52420ba301633d52f1390421ae4958cabd15bdaf35efb2b0a51",
           "metrics": {
             "cyclomatic_complexity": 1,
             "parameter_count": 2,
-            "length_lines": 4,
-            "max_line_width": 70,
+            "length_lines": 5,
+            "max_line_width": 75,
             "generic_name": false,
             "swallowed_errors": 0,
             "magic_numbers": 0,
@@ -7094,7 +7199,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "62C3-EA32-2D98-6900",
+          "stamp": "1D64-F76E-5EC2-9B22",
           "children": []
         },
         {
@@ -7103,22 +7208,22 @@
           "path": "host_tests/ble_maint/maintenance_password_tests.cpp",
           "language": "cpp",
           "lines": [
-            86,
-            90
+            95,
+            100
           ],
-          "sha256": "690879ca64fc3a073c2b08365a228783b9aefd67a0a32cba54fa2f688016403a",
+          "sha256": "681efe79c7d677fb706d2b0ab8e9e47b8a9150e6100a3b24cdeee643ee0dac22",
           "metrics": {
             "cyclomatic_complexity": 1,
             "parameter_count": 2,
-            "length_lines": 5,
-            "max_line_width": 72,
+            "length_lines": 6,
+            "max_line_width": 74,
             "generic_name": false,
             "swallowed_errors": 0,
             "magic_numbers": 0,
             "max_nesting": 0,
             "return_count": 0,
             "boolean_parameters": 0,
-            "activated_objects": 0,
+            "activated_objects": 1,
             "global_statements": 0,
             "mixes_command_and_query": false,
             "has_docstring": false,
@@ -7129,7 +7234,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "5721-168A-6C7E-85A1",
+          "stamp": "B9C9-17A4-8D7A-930E",
           "children": []
         },
         {
@@ -7138,8 +7243,8 @@
           "path": "host_tests/ble_maint/maintenance_password_tests.cpp",
           "language": "cpp",
           "lines": [
-            93,
-            96
+            103,
+            106
           ],
           "sha256": "efe28e7868c4cd7a87149d98b9761fcbd0ba95eea683628c4cda5e303e0120af",
           "metrics": {
@@ -7173,15 +7278,15 @@
           "path": "host_tests/ble_maint/maintenance_password_tests.cpp",
           "language": "cpp",
           "lines": [
-            99,
-            102
+            109,
+            113
           ],
-          "sha256": "a84089096aa69a555532d94aae17189710f690151ebe483b55cb21e2f9797908",
+          "sha256": "9a6ae69659b13e4308fe0b678ec119d93cd4ad45d23ea83cbf9a281212e6ba0d",
           "metrics": {
             "cyclomatic_complexity": 1,
             "parameter_count": 2,
-            "length_lines": 4,
-            "max_line_width": 70,
+            "length_lines": 5,
+            "max_line_width": 75,
             "generic_name": false,
             "swallowed_errors": 0,
             "magic_numbers": 0,
@@ -7199,7 +7304,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "250C-77EF-712A-282D",
+          "stamp": "D9B3-BCC7-35DB-6780",
           "children": []
         },
         {
@@ -7208,22 +7313,22 @@
           "path": "host_tests/ble_maint/maintenance_password_tests.cpp",
           "language": "cpp",
           "lines": [
-            105,
-            109
+            116,
+            121
           ],
-          "sha256": "61ef2aa1bd1363fca2f49db553f0e144c5a536f3b1692c5a3009a7b41f64127d",
+          "sha256": "6bf7fac521e58b5c542366923f3d1cc9892c6c6731bb3d60580cd987535b087e",
           "metrics": {
             "cyclomatic_complexity": 1,
             "parameter_count": 2,
-            "length_lines": 5,
-            "max_line_width": 72,
+            "length_lines": 6,
+            "max_line_width": 73,
             "generic_name": false,
             "swallowed_errors": 0,
             "magic_numbers": 0,
             "max_nesting": 0,
             "return_count": 0,
             "boolean_parameters": 0,
-            "activated_objects": 0,
+            "activated_objects": 1,
             "global_statements": 0,
             "mixes_command_and_query": false,
             "has_docstring": false,
@@ -7234,7 +7339,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "10C8-BB33-E9D1-EA86",
+          "stamp": "3F70-4210-2F90-009D",
           "children": []
         },
         {
@@ -7243,8 +7348,8 @@
           "path": "host_tests/ble_maint/maintenance_password_tests.cpp",
           "language": "cpp",
           "lines": [
-            112,
-            117
+            124,
+            129
           ],
           "sha256": "6447a0035b399ea6379867bd93ffb764601f8664e967695f30745a34eaf6d184",
           "metrics": {
@@ -7278,8 +7383,8 @@
           "path": "host_tests/ble_maint/maintenance_password_tests.cpp",
           "language": "cpp",
           "lines": [
-            120,
-            125
+            132,
+            137
           ],
           "sha256": "b02eacbeacb103890ff8869cee088cddfa1a3dd3a550dc748745eea08b38422e",
           "metrics": {
@@ -7313,8 +7418,8 @@
           "path": "host_tests/ble_maint/maintenance_password_tests.cpp",
           "language": "cpp",
           "lines": [
-            128,
-            132
+            140,
+            144
           ],
           "sha256": "d10b73c95c461ee2ac22ddbae865525ba7eaf207c782dd3420f481cff9581bdb",
           "metrics": {
@@ -7348,8 +7453,8 @@
           "path": "host_tests/ble_maint/maintenance_password_tests.cpp",
           "language": "cpp",
           "lines": [
-            135,
-            138
+            147,
+            150
           ],
           "sha256": "b5017cca7176ae3648b71ce7b98f1db7556bd3e6a287fc190604345128a82c7b",
           "metrics": {
@@ -7383,15 +7488,15 @@
           "path": "host_tests/ble_maint/maintenance_password_tests.cpp",
           "language": "cpp",
           "lines": [
-            141,
-            147
+            153,
+            159
           ],
-          "sha256": "15e6c30c85663b2f3602c771d5721b27550ff4210728638e778673e51d187575",
+          "sha256": "c661d44427c546a9110612bd50599c21002b0c033ea238d670358fbe74f2a684",
           "metrics": {
             "cyclomatic_complexity": 1,
             "parameter_count": 2,
             "length_lines": 7,
-            "max_line_width": 66,
+            "max_line_width": 79,
             "generic_name": false,
             "swallowed_errors": 0,
             "magic_numbers": 0,
@@ -7409,7 +7514,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "4743-897D-1E71-DA59",
+          "stamp": "B1C1-7FE3-CAD4-7E71",
           "children": []
         },
         {
@@ -7418,8 +7523,8 @@
           "path": "host_tests/ble_maint/maintenance_password_tests.cpp",
           "language": "cpp",
           "lines": [
-            150,
-            155
+            162,
+            167
           ],
           "sha256": "93442a7163152e47a14d86c4ac45fe95d824c121378346fa94cb7c269ac80f51",
           "metrics": {
@@ -7453,8 +7558,8 @@
           "path": "host_tests/ble_maint/maintenance_password_tests.cpp",
           "language": "cpp",
           "lines": [
-            158,
-            165
+            170,
+            177
           ],
           "sha256": "b821000b19ff342dc1bfb001e7f5fadc136f2aa21ccf71a762073436debbab6b",
           "metrics": {
@@ -7488,8 +7593,8 @@
           "path": "host_tests/ble_maint/maintenance_password_tests.cpp",
           "language": "cpp",
           "lines": [
-            168,
-            180
+            180,
+            192
           ],
           "sha256": "0da4c770c953ea92c5beff876be76d75384ddf9b9b2a2892b50fddd213415202",
           "metrics": {
@@ -7526,7 +7631,7 @@
       "language": "cpp",
       "lines": [
         2,
-        143
+        146
       ],
       "sha256": "e5e43367bef831de24797579b260c062f1cff45ae0a64ea4021e02fbf0f0b5ed",
       "metrics": {
@@ -7549,8 +7654,8 @@
           "path": "host_tests/ble_maint/password_set_policy_tests.cpp",
           "language": "cpp",
           "lines": [
-            41,
-            60
+            42,
+            63
           ],
           "sha256": "9c3215fd768fc73fb9f0ba9839323490728a396dcbf2e29d198fcb58635d24ab",
           "metrics": {
@@ -7574,8 +7679,8 @@
               "path": "host_tests/ble_maint/password_set_policy_tests.cpp",
               "language": "cpp",
               "lines": [
-                44,
-                47
+                46,
+                49
               ],
               "sha256": "ad8677f5bd9809c316ce503c2bd30515394ab1c3fe6ff3d6867f1c2ddb10310b",
               "metrics": {
@@ -7609,8 +7714,8 @@
               "path": "host_tests/ble_maint/password_set_policy_tests.cpp",
               "language": "cpp",
               "lines": [
-                50,
-                55
+                53,
+                58
               ],
               "sha256": "fb9d6542942d6076af7fe0b89d5cc968b0cb2419cdc432498a9c8f7f8b0266ff",
               "metrics": {
@@ -7646,8 +7751,8 @@
           "path": "host_tests/ble_maint/password_set_policy_tests.cpp",
           "language": "cpp",
           "lines": [
-            64,
-            70
+            67,
+            73
           ],
           "sha256": "6d122660876b1d9987745519672bedc2def4464657f82d08b03f6c87de64c73e",
           "metrics": {
@@ -7681,8 +7786,8 @@
           "path": "host_tests/ble_maint/password_set_policy_tests.cpp",
           "language": "cpp",
           "lines": [
-            74,
-            77
+            77,
+            80
           ],
           "sha256": "699065f075b27e7f40023e245723d05736d61335aa4b6c2285d0818c613f227d",
           "metrics": {
@@ -7716,8 +7821,8 @@
           "path": "host_tests/ble_maint/password_set_policy_tests.cpp",
           "language": "cpp",
           "lines": [
-            81,
-            85
+            84,
+            88
           ],
           "sha256": "9651435097f83fafea353acdc4f02f38f38fd5d338b33d6044532abde04491fa",
           "metrics": {
@@ -7751,8 +7856,8 @@
           "path": "host_tests/ble_maint/password_set_policy_tests.cpp",
           "language": "cpp",
           "lines": [
-            90,
-            97
+            93,
+            100
           ],
           "sha256": "6820fa7c6252814919b8fd58c9a60b5fba6b251bcb3c8781c6f5a1c5bcde6e13",
           "metrics": {
@@ -7786,8 +7891,8 @@
           "path": "host_tests/ble_maint/password_set_policy_tests.cpp",
           "language": "cpp",
           "lines": [
-            100,
-            108
+            103,
+            111
           ],
           "sha256": "0d2d668429e0b8732f929e390c52a2fe1a15e345427964f85b57414cc7ec7bfb",
           "metrics": {
@@ -7821,8 +7926,8 @@
           "path": "host_tests/ble_maint/password_set_policy_tests.cpp",
           "language": "cpp",
           "lines": [
-            111,
-            119
+            114,
+            122
           ],
           "sha256": "35a3fa2db392e036ca071f908681505a50d011f4c281a2cfe5a6838b45da5256",
           "metrics": {
@@ -7856,8 +7961,8 @@
           "path": "host_tests/ble_maint/password_set_policy_tests.cpp",
           "language": "cpp",
           "lines": [
-            122,
-            131
+            125,
+            134
           ],
           "sha256": "29943e09294db66f4d4cea4f33d3472a9ff269748f4d7003b05e976a26b253d5",
           "metrics": {
@@ -7891,8 +7996,8 @@
           "path": "host_tests/ble_maint/password_set_policy_tests.cpp",
           "language": "cpp",
           "lines": [
-            134,
-            143
+            137,
+            146
           ],
           "sha256": "912bb90bc036c29c25e51c7fae7c5173ee112f21ad587792dfacebaa6f09ed6d",
           "metrics": {
@@ -7921,6 +8026,31 @@
           "children": []
         }
       ]
+    },
+    {
+      "kind": "module",
+      "name": "host_tests/ble_maint/password_test_constants.hpp",
+      "path": "host_tests/ble_maint/password_test_constants.hpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        17
+      ],
+      "sha256": "a1e0006ddff6b7daaa855d4d06d88ea1774d2b2000198453e859b100607e52c3",
+      "metrics": {
+        "length_lines": 17,
+        "max_line_width": 75,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "C97B-CF55-8CFF-3375",
+      "children": []
     },
     {
       "kind": "module",
@@ -7954,11 +8084,11 @@
       "language": "cpp",
       "lines": [
         2,
-        287
+        318
       ],
-      "sha256": "c2b930ac951a687bd26bb39b19ba4d6e1724b5f0b9898507b6bf855787a32b94",
+      "sha256": "f14e56a80d627c202cd7d5e90502d539df0609aebbbf224f26e76e62bc56b3fe",
       "metrics": {
-        "length_lines": 257,
+        "length_lines": 288,
         "max_line_width": 79,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -7969,7 +8099,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "7FE1-D021-0521-5797",
+      "stamp": "C207-03E4-CB3E-4DE9",
       "children": [
         {
           "kind": "function",
@@ -8405,12 +8535,47 @@
         },
         {
           "kind": "function",
+          "name": "recordDeclaring",
+          "path": "host_tests/ble_maint/srp_verifier_record_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            160,
+            171
+          ],
+          "sha256": "c7c90ba882fa58c7e0a8c5f1024c2935f751d15e9ea916c9a0bc7d05595ffcbb",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 12,
+            "max_line_width": 77,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 5,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "3344-22D1-D46E-3AB2",
+          "children": []
+        },
+        {
+          "kind": "function",
           "name": "expectedBlobBytes",
           "path": "host_tests/ble_maint/srp_verifier_record_tests.cpp",
           "language": "cpp",
           "lines": [
-            159,
-            163
+            175,
+            179
           ],
           "sha256": "71c6d8ab6aaa98b7d00bea2fb8ba509e1b7594c492c4d290d90443d1d86429a1",
           "metrics": {
@@ -8444,8 +8609,8 @@
           "path": "host_tests/ble_maint/srp_verifier_record_tests.cpp",
           "language": "cpp",
           "lines": [
-            168,
-            172
+            184,
+            188
           ],
           "sha256": "54c3cf4b2c87d19924aa855346355df58468ad37d2846138d91ca46390acf275",
           "metrics": {
@@ -8479,8 +8644,8 @@
           "path": "host_tests/ble_maint/srp_verifier_record_tests.cpp",
           "language": "cpp",
           "lines": [
-            175,
-            178
+            191,
+            194
           ],
           "sha256": "2cf3501a3dae03fc5f6d7537bc7c066a7bbf309e0721f3524a0cb9e40f4eeda5",
           "metrics": {
@@ -8514,8 +8679,8 @@
           "path": "host_tests/ble_maint/srp_verifier_record_tests.cpp",
           "language": "cpp",
           "lines": [
-            181,
-            184
+            197,
+            200
           ],
           "sha256": "0ab40d6ff9cdef9377a8bb435cf7452f0ca67f71dec3713c2d3441d90491edc2",
           "metrics": {
@@ -8549,8 +8714,8 @@
           "path": "host_tests/ble_maint/srp_verifier_record_tests.cpp",
           "language": "cpp",
           "lines": [
-            187,
-            191
+            203,
+            207
           ],
           "sha256": "0f2e1e7abf32e505b32ebcb90384de73b2c32d7e7b9e339dab21701f91bd4078",
           "metrics": {
@@ -8584,8 +8749,8 @@
           "path": "host_tests/ble_maint/srp_verifier_record_tests.cpp",
           "language": "cpp",
           "lines": [
-            194,
-            197
+            210,
+            213
           ],
           "sha256": "8883268a0e1e4b4f8fe5f655b2f289938d9a0cf26bc650b5fc81e3abe396561b",
           "metrics": {
@@ -8619,8 +8784,8 @@
           "path": "host_tests/ble_maint/srp_verifier_record_tests.cpp",
           "language": "cpp",
           "lines": [
-            200,
-            205
+            216,
+            221
           ],
           "sha256": "d8478830068f2fff11bc160e110fd8281864841c11d489bf4e2287fa62bf72cc",
           "metrics": {
@@ -8654,8 +8819,8 @@
           "path": "host_tests/ble_maint/srp_verifier_record_tests.cpp",
           "language": "cpp",
           "lines": [
-            208,
-            213
+            224,
+            229
           ],
           "sha256": "d9489fd3cfd4976ee43df363bd9ae6369f6c95de7c22642aef3aba8d57c2d14c",
           "metrics": {
@@ -8689,8 +8854,8 @@
           "path": "host_tests/ble_maint/srp_verifier_record_tests.cpp",
           "language": "cpp",
           "lines": [
-            216,
-            221
+            232,
+            237
           ],
           "sha256": "9a5a244f606fb9da4c636d0bc26ae41dead371fb068c328d0297a64680acaca3",
           "metrics": {
@@ -8724,8 +8889,8 @@
           "path": "host_tests/ble_maint/srp_verifier_record_tests.cpp",
           "language": "cpp",
           "lines": [
-            224,
-            228
+            240,
+            244
           ],
           "sha256": "95c6cef6bfc5e6dfbf280c8e5f0ff2d2879cfcd2ffe3533cf9ba662e14fbee72",
           "metrics": {
@@ -8759,8 +8924,8 @@
           "path": "host_tests/ble_maint/srp_verifier_record_tests.cpp",
           "language": "cpp",
           "lines": [
-            231,
-            236
+            247,
+            252
           ],
           "sha256": "6741fb663e5e1391aed0e589a4b808532f1c9a29dd0440d1690dd3f52972b820",
           "metrics": {
@@ -8790,12 +8955,82 @@
         },
         {
           "kind": "function",
+          "name": "TEST(SrpVerifierRecord,SealedRecordDeclaringZeroIsBadLength)",
+          "path": "host_tests/ble_maint/srp_verifier_record_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            255,
+            258
+          ],
+          "sha256": "38d04cb19b49b3b77f0c2a039c2fd78f6792eb8b2278f18ad5c184684dcabfff",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 4,
+            "max_line_width": 75,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "69E8-FBF1-BCBB-6CB8",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(SrpVerifierRecord,SealedRecordDeclaringAboveMaximumIsBadLength)",
+          "path": "host_tests/ble_maint/srp_verifier_record_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            262,
+            267
+          ],
+          "sha256": "4a711beb6b10b2a80c19ae568d7200b2c7f08eec3199803377d8bf2857292a6c",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 6,
+            "max_line_width": 73,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "9FFC-AA26-4E5D-E588",
+          "children": []
+        },
+        {
+          "kind": "function",
           "name": "TEST(SrpVerifierRecord,DeclaredLengthAboveMaximumIsBadLength)",
           "path": "host_tests/ble_maint/srp_verifier_record_tests.cpp",
           "language": "cpp",
           "lines": [
-            239,
-            245
+            270,
+            276
           ],
           "sha256": "43ec50f82da8cfcdce0c6c7d0c44b82ff64cf949a5fffabf83d47e7b6d11b4a8",
           "metrics": {
@@ -8829,8 +9064,8 @@
           "path": "host_tests/ble_maint/srp_verifier_record_tests.cpp",
           "language": "cpp",
           "lines": [
-            248,
-            253
+            279,
+            284
           ],
           "sha256": "5d8c7efa081fb6359c7f29b0ed6134e01131240d5ffaa4c669808335e63d5b45",
           "metrics": {
@@ -8864,8 +9099,8 @@
           "path": "host_tests/ble_maint/srp_verifier_record_tests.cpp",
           "language": "cpp",
           "lines": [
-            256,
-            261
+            287,
+            292
           ],
           "sha256": "d9f4c59ced06cfce4ba8ca5e8491381797d23e9566c25829c91c33d1ff237fd9",
           "metrics": {
@@ -8899,8 +9134,8 @@
           "path": "host_tests/ble_maint/srp_verifier_record_tests.cpp",
           "language": "cpp",
           "lines": [
-            264,
-            269
+            295,
+            300
           ],
           "sha256": "0c6ce6420e298d53e5d7ced3263c68cde86dd856707d70a808b2eca394907280",
           "metrics": {
@@ -8934,8 +9169,8 @@
           "path": "host_tests/ble_maint/srp_verifier_record_tests.cpp",
           "language": "cpp",
           "lines": [
-            272,
-            277
+            303,
+            308
           ],
           "sha256": "626346aa82f3423607084c91aee8e819db35ea8833e7b1a7aa0520d92e5a7d22",
           "metrics": {
@@ -8969,8 +9204,8 @@
           "path": "host_tests/ble_maint/srp_verifier_record_tests.cpp",
           "language": "cpp",
           "lines": [
-            280,
-            287
+            311,
+            318
           ],
           "sha256": "c203e09ea004045ffa9a90f713c4843d684c29903a787a9a415732e9f733f50e",
           "metrics": {
@@ -14738,5 +14973,5 @@
       ]
     }
   ],
-  "certificate_id": "4A8E-FC12-784E-6ABB"
+  "certificate_id": "9F18-1CD2-C0B4-6F9F"
 }

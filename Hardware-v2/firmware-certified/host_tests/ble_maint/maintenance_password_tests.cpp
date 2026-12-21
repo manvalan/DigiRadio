@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 56BB-D734-68B2-05D9
+// uses-cert: stamp-file GOLD 0710-0C92-081D-15A2
 /// @file
 /// Host tests of the maintenance password: limits, alphabet and wiping.
 
@@ -20,6 +20,7 @@
 
 #include "ble_maint/ble_constants.hpp"
 #include "ble_maint/maintenance_password.hpp"
+#include "password_test_constants.hpp"
 
 namespace {
 
@@ -56,6 +57,13 @@ std::optional<PasswordError> refusalOf(std::string_view text)
 
 }  // namespace
 
+// The production limits must be the approved ones: lowering the minimum to
+// eight bytes, for instance, must stop the build.
+static_assert(ble_maint::kMinPasswordBytes ==
+              ble_maint_test::kApprovedMinPasswordBytes);
+static_assert(ble_maint::kMaxPasswordBytes ==
+              ble_maint_test::kApprovedMaxPasswordBytes);
+
 // Concepts that prove the password cannot be copied, converted or printed.
 static_assert(!std::is_copy_constructible_v<MaintenancePassword>);
 static_assert(!std::is_copy_assignable_v<MaintenancePassword>);
@@ -76,17 +84,19 @@ static_assert(!Streamable<MaintenancePassword>);
 
 }  // namespace
 
-// uses-cert: stamp GOLD 62C3-EA32-2D98-6900
+// uses-cert: stamp GOLD 1D64-F76E-5EC2-9B22
 TEST(MaintenancePassword, ShortestAcceptedLengthIsAccepted)
 {
-    EXPECT_TRUE(accepted(textOfLength(ble_maint::kMinPasswordBytes)));
+    EXPECT_TRUE(
+        accepted(textOfLength(ble_maint_test::kApprovedMinPasswordBytes)));
 }
 
-// uses-cert: stamp GOLD 5721-168A-6C7E-85A1
+// uses-cert: stamp GOLD B9C9-17A4-8D7A-930E
 TEST(MaintenancePassword, OneByteBelowTheMinimumIsTooShort)
 {
-    EXPECT_EQ(refusalOf(textOfLength(ble_maint::kMinPasswordBytes - 1)),
-              PasswordError::TooShort);
+    const std::size_t oneBelow =
+        ble_maint_test::kApprovedMinPasswordBytes - 1;
+    EXPECT_EQ(refusalOf(textOfLength(oneBelow)), PasswordError::TooShort);
 }
 
 // uses-cert: stamp GOLD EA47-32EE-23AE-1B97
@@ -95,17 +105,19 @@ TEST(MaintenancePassword, EmptyTextIsTooShort)
     EXPECT_EQ(refusalOf(""), PasswordError::TooShort);
 }
 
-// uses-cert: stamp GOLD 250C-77EF-712A-282D
+// uses-cert: stamp GOLD D9B3-BCC7-35DB-6780
 TEST(MaintenancePassword, LongestAcceptedLengthIsAccepted)
 {
-    EXPECT_TRUE(accepted(textOfLength(ble_maint::kMaxPasswordBytes)));
+    EXPECT_TRUE(
+        accepted(textOfLength(ble_maint_test::kApprovedMaxPasswordBytes)));
 }
 
-// uses-cert: stamp GOLD 10C8-BB33-E9D1-EA86
+// uses-cert: stamp GOLD 3F70-4210-2F90-009D
 TEST(MaintenancePassword, OneByteAboveTheMaximumIsTooLong)
 {
-    EXPECT_EQ(refusalOf(textOfLength(ble_maint::kMaxPasswordBytes + 1)),
-              PasswordError::TooLong);
+    const std::size_t oneAbove =
+        ble_maint_test::kApprovedMaxPasswordBytes + 1;
+    EXPECT_EQ(refusalOf(textOfLength(oneAbove)), PasswordError::TooLong);
 }
 
 // uses-cert: stamp GOLD 5A5D-0364-540F-530A
@@ -137,10 +149,10 @@ TEST(MaintenancePassword, SpaceIsAccepted)
     EXPECT_TRUE(accepted(kSecretText));
 }
 
-// uses-cert: stamp GOLD 4743-897D-1E71-DA59
+// uses-cert: stamp GOLD B1C1-7FE3-CAD4-7E71
 TEST(MaintenancePassword, FirstAndLastPrintableBytesAreAccepted)
 {
-    std::string text = textOfLength(ble_maint::kMinPasswordBytes);
+    std::string text = textOfLength(ble_maint_test::kApprovedMinPasswordBytes);
     text.front() = static_cast<char>(ble_maint::kFirstPrintable);
     text.back() = static_cast<char>(ble_maint::kLastPrintable);
     EXPECT_TRUE(accepted(text));
