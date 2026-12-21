@@ -1,8 +1,9 @@
-// uses-cert: stamp-file GOLD 8437-21CE-2B8A-EC15
+// uses-cert: stamp-file GOLD 6717-6D17-4815-B04C
 /// @file
 /// Announces the radio on the local network, so that the app finds it.
 #pragma once
 
+#include <cstdint>
 #include <expected>
 #include <string>
 
@@ -12,6 +13,17 @@
 namespace net_shell {
 
 /// Step of the announcement that failed.
+/// How far the announcement has gone. The responder is started once: a
+/// retry after a refused hostname or service starts from the next step.
+enum class MdnsStep : std::uint8_t {
+    /// Nothing done yet.
+    Idle,
+    /// The responder runs; hostname or service still to publish.
+    Started,
+    /// Hostname and service published.
+    Published,
+};
+
 enum class MdnsError {
     /// The responder did not start.
     InitFailed,
@@ -28,7 +40,7 @@ enum class MdnsError {
 /// the hostname as instance name. A failure leaves the radio working and
 /// reachable by address: the caller reports it (log, health) and goes on
 /// with the boot, never stopping or restarting it.
-// uses-cert: stamp GOLD 67E5-C37F-68EF-9B33
+// uses-cert: stamp GOLD 43D3-88A1-9D81-0239
 class MdnsAnnouncer {
 public:
     /// Announces the address through the seam, which must outlive this.
@@ -46,12 +58,13 @@ public:
     [[nodiscard]] const std::string& hostname() const noexcept;
 
 private:
+    [[nodiscard]] std::expected<void, MdnsError> start();
     [[nodiscard]] std::expected<void, MdnsError> applyHostname();
     [[nodiscard]] std::expected<void, MdnsError> publishService();
 
     IMdnsApi& api_;
     std::string hostname_;
-    bool published_ = false;
+    MdnsStep step_ = MdnsStep::Idle;
 };
 
 }  // namespace net_shell

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3D1A-3E52-C375-DAAC
+// uses-cert: stamp-file GOLD D9E4-BF9D-12BB-CC74
 /// @file
 /// MdnsAnnouncer over a fake responder.
 #include <gtest/gtest.h>
@@ -114,6 +114,43 @@ TEST_F(MdnsAnnouncerTest, ARetryAfterAFailurePublishesTheService)
     EXPECT_TRUE(announcer_.published());
     EXPECT_EQ(api_.state.serviceAdds, 1);
     EXPECT_EQ(api_.state.service.type, "_http");
+}
+
+// uses-cert: stamp GOLD 7AC7-BECB-107B-F88B
+TEST_F(MdnsAnnouncerTest, ARetryAfterARefusedHostnameStartsTheResponderOnce)
+{
+    api_.faults.hostname = net_shell_test::kMdnsFault;
+    ASSERT_FALSE(announcer_.announce().has_value());
+    api_.faults.hostname = boot_shell::kEspOk;
+
+    ASSERT_TRUE(announcer_.announce().has_value());
+
+    EXPECT_TRUE(announcer_.published());
+    EXPECT_EQ(api_.state.inits, 1);
+}
+
+// uses-cert: stamp GOLD 2AAF-3177-9098-8A35
+TEST_F(MdnsAnnouncerTest, ARetryAfterARefusedServiceStartsTheResponderOnce)
+{
+    api_.faults.service = net_shell_test::kMdnsFault;
+    ASSERT_FALSE(announcer_.announce().has_value());
+    api_.faults.service = boot_shell::kEspOk;
+
+    ASSERT_TRUE(announcer_.announce().has_value());
+
+    EXPECT_EQ(api_.state.inits, 1);
+}
+
+// uses-cert: stamp GOLD 16BD-D3B1-A946-5F67
+TEST(FakeMdnsApi, RefusesASecondStartAsAStrictResponder)
+{
+    FakeMdnsApi api;
+    ASSERT_TRUE(api.init().has_value());
+
+    const auto second = api.init();
+
+    ASSERT_FALSE(second.has_value());
+    EXPECT_EQ(second.error(), net_shell_test::kMdnsAlreadyStarted);
 }
 
 // uses-cert: stamp GOLD 2F35-C9D1-4F9E-2992

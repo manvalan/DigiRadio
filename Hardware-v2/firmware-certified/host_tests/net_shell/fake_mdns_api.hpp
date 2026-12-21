@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1931-F625-831F-0D85
+// uses-cert: stamp-file GOLD 0B7A-D01E-27C5-C71B
 /// @file
 /// mDNS responder that keeps what it was asked, and fails when scripted.
 #pragma once
@@ -38,8 +38,10 @@ struct PublishedService {
 };
 
 /// What the responder holds after the successful calls.
-// uses-cert: stamp GOLD 8230-9F91-580D-AF81
+// uses-cert: stamp GOLD 6596-2725-B610-0C1C
 struct MdnsState {
+    /// Successful init calls.
+    int inits = 0;
     /// Last hostname set.
     std::string hostname;
     /// Last service published.
@@ -51,7 +53,7 @@ struct MdnsState {
 };
 
 /// Scripted responder that records what was published.
-// uses-cert: stamp GOLD 539D-3009-516F-A3B7
+// uses-cert: stamp GOLD 140C-0B21-450D-B8DC
 class FakeMdnsApi final : public net_shell::IMdnsApi {
 public:
     /// Scripted answers.
@@ -59,10 +61,16 @@ public:
     /// What was published.
     MdnsState state;
 
-    /// Answers the scripted code.
-    // uses-cert: stamp GOLD FEED-A032-DBF8-03BE
+    /// Answers the scripted code; refuses to start a second time.
+    // uses-cert: stamp GOLD 2981-DACC-6A03-780B
     [[nodiscard]] boot_shell::EspResult<void> init() override
     {
+        if (state.inits > 0) {
+            return statusOf(kMdnsAlreadyStarted);
+        }
+        if (faults.init == boot_shell::kEspOk) {
+            ++state.inits;
+        }
         return statusOf(faults.init);
     }
 

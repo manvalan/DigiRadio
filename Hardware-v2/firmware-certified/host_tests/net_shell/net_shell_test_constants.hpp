@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5FC6-9113-8715-1370
+// uses-cert: stamp-file GOLD 1B17-8ACE-DA54-96C1
 /// @file
 /// Numbers of the net_shell tests.
 #pragma once
@@ -53,5 +53,9 @@ constexpr boot_shell::EspCode kMdnsFault = 0x103;
 /// ESP_ERR_INVALID_ARG, what mdns 1.16.1 answers to "Service already
 /// exists".
 constexpr boot_shell::EspCode kMdnsServiceExists = 0x102;
+
+/// ESP_ERR_INVALID_STATE: what the strict fake answers to a second init,
+/// so that an announcer starting the responder twice is caught.
+constexpr boot_shell::EspCode kMdnsAlreadyStarted = 0x103;
 
 }  // namespace net_shell_test

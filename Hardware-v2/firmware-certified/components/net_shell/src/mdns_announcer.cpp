@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4CE8-213A-7DE3-39CF
+// uses-cert: stamp-file GOLD 17E6-FFCA-05A1-ACD4
 /// @file
 /// Name of the radio and the steps of its announcement.
 
@@ -23,39 +23,51 @@ std::string mdnsHostname(const MacAddress& mac)
     return name;
 }
 
-// uses-cert: stamp GOLD 9C0C-0295-92A5-40D4
+// uses-cert: stamp GOLD BBD0-B55E-3993-4E9B
 MdnsAnnouncer::MdnsAnnouncer(IMdnsApi& api, const MacAddress& mac)
     : api_(api), hostname_(mdnsHostname(mac))
 {
 }
 
-// uses-cert: stamp GOLD 4D46-6FF9-D24A-5729
+// uses-cert: stamp GOLD B87F-BF7B-60CE-84BC
 std::expected<void, MdnsError> MdnsAnnouncer::announce()
 {
-    if (published_) {
+    if (step_ == MdnsStep::Published) {
+        return {};
+    }
+    return start()
+        .and_then([this] { return applyHostname(); })
+        .and_then([this] { return publishService(); })
+        .transform([this] { step_ = MdnsStep::Published; });
+}
+
+/// Starts the responder, only the first time.
+// uses-cert: stamp GOLD 2701-C0C3-AD96-1E91
+std::expected<void, MdnsError> MdnsAnnouncer::start()
+{
+    if (step_ != MdnsStep::Idle) {
         return {};
     }
     if (!api_.init()) {
         return std::unexpected(MdnsError::InitFailed);
     }
-    return applyHostname()
-        .and_then([this] { return publishService(); })
-        .transform([this] { published_ = true; });
+    step_ = MdnsStep::Started;
+    return {};
 }
 
-// uses-cert: stamp GOLD 4037-AA72-E30B-177C
+// uses-cert: stamp GOLD 1D14-E916-A690-087C
 bool MdnsAnnouncer::published() const noexcept
 {
-    return published_;
+    return step_ == MdnsStep::Published;
 }
 
-// uses-cert: stamp GOLD F47C-C2B9-0F70-EEDA
+// uses-cert: stamp GOLD 28FE-D696-2F0C-F056
 const std::string& MdnsAnnouncer::hostname() const noexcept
 {
     return hostname_;
 }
 
-// uses-cert: stamp GOLD F477-D0D7-16DC-D826
+// uses-cert: stamp GOLD 819A-C1A7-1D63-9CFE
 std::expected<void, MdnsError> MdnsAnnouncer::applyHostname()
 {
     if (!api_.setHostname(hostname_)) {
@@ -64,7 +76,7 @@ std::expected<void, MdnsError> MdnsAnnouncer::applyHostname()
     return {};
 }
 
-// uses-cert: stamp GOLD 8A68-F3C1-3543-88A2
+// uses-cert: stamp GOLD B2F2-859D-91CD-224E
 std::expected<void, MdnsError> MdnsAnnouncer::publishService()
 {
     const MdnsService service{hostname_.c_str(), kServiceType, kServiceProto,
