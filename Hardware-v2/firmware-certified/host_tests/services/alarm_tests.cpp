@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 510F-6D5E-9118-6D53
+// uses-cert: stamp-file GOLD 0C27-E41E-67C7-684C
 /// @file
 /// Tests of one alarm and of its limits.
 #include <gtest/gtest.h>
@@ -140,6 +140,50 @@ TEST(Alarm, KeepsTheCheckedValues)
     EXPECT_EQ(alarm->spec().sound.volumeDb, kLowestVolumeDb);
     EXPECT_EQ(alarm->spec().sound.durationMinutes, 1);
     EXPECT_EQ(alarm->spec().sound.fadeInSeconds, 2);
+}
+
+/// An enabled alarm at kHour:kMinute on those days.
+// uses-cert: stamp GOLD 3FA3-6B97-6DFA-8AEC
+Alarm onDays(int daysMask)
+{
+    return *Alarm::create(at(kHour, kMinute, daysMask));
+}
+
+// uses-cert: stamp GOLD A69B-61C6-A2A1-1084
+TEST(Alarm, CountsNoMinuteAtItsOwnTime)
+{
+    EXPECT_EQ(onDays(kMondayOnly).minutesFrom({0, kHour, kMinute}), 0U);
+}
+
+// uses-cert: stamp GOLD 1A9C-0C38-4366-4305
+TEST(Alarm, WaitsAWholeWeekAfterItsOnlyMinute)
+{
+    EXPECT_EQ(onDays(kMondayOnly).minutesFrom({0, kHour, kMinute + 1}),
+              kWeekMinutes - 1);
+}
+
+// uses-cert: stamp GOLD F361-5C7F-1BC8-E797
+TEST(Alarm, CountsAcrossTheEndOfSunday)
+{
+    EXPECT_EQ(onDays(kMondayOnly).minutesFrom({kSunday, kLastHour,
+                                               kLastMinute}),
+              kMinutesFromSundayEnd);
+}
+
+// uses-cert: stamp GOLD 8468-545F-DE9E-2BCB
+TEST(Alarm, TakesTheNearestOfItsDays)
+{
+    EXPECT_EQ(onDays(kMondayAndSunday).minutesFrom({kSaturday, kHour,
+                                                    kMinute}),
+              kDayMinutes);
+}
+
+// uses-cert: stamp GOLD 2B16-DDBB-4A9A-19A1
+TEST(Alarm, NeverFiresWhenDisabled)
+{
+    AlarmSpec spec = at(kHour, kMinute, kEveryDay);
+    spec.state = svc::AlarmState::Disabled;
+    EXPECT_FALSE(Alarm::create(spec)->minutesFrom({0, kHour, kMinute}));
 }
 
 }  // namespace

@@ -1,10 +1,13 @@
-// uses-cert: stamp-file GOLD E0D7-E950-3796-40F0
+// uses-cert: stamp-file GOLD CA75-2B5F-4CE8-3822
 /// @file
 /// Checks of an alarm.
 
 #include "svc/alarm.hpp"
 
+#include <algorithm>
+#include <cstdint>
 #include <expected>
+#include <optional>
 
 namespace svc {
 
@@ -65,9 +68,19 @@ std::expected<void, AlarmError> checkSound(const AlarmSound& sound) noexcept
     return {};
 }
 
+/// Minutes from the start of Monday to that time of that weekday.
+// uses-cert: stamp GOLD B9C1-B18F-47DC-C8E6
+std::uint32_t minuteOfWeek(std::uint32_t weekday, int hour,
+                           int minute) noexcept
+{
+    return weekday * kMinutesPerDay +
+           static_cast<std::uint32_t>(hour) * kMinutesPerHour +
+           static_cast<std::uint32_t>(minute);
+}
+
 }  // namespace
 
-// uses-cert: stamp GOLD A147-E3F9-95C5-637F
+// uses-cert: stamp GOLD DBC4-FA5A-64A2-59F1
 std::expected<Alarm, AlarmError> Alarm::create(const AlarmSpec& spec)
 {
     if (const auto time = checkTime(spec.time); !time) {
@@ -82,10 +95,30 @@ std::expected<Alarm, AlarmError> Alarm::create(const AlarmSpec& spec)
     return Alarm(spec);
 }
 
-// uses-cert: stamp GOLD 3EB4-5F07-F3DE-16AF
+// uses-cert: stamp GOLD 2046-18D4-F4C9-7574
 const AlarmSpec& Alarm::spec() const noexcept { return spec_; }
 
-// uses-cert: stamp GOLD A31C-3997-366E-D595
+// uses-cert: stamp GOLD B481-B959-E30E-0422
+std::optional<std::uint32_t> Alarm::minutesFrom(LocalTime now) const noexcept
+{
+    if (spec_.state == AlarmState::Disabled) {
+        return std::nullopt;
+    }
+    const std::uint32_t from =
+        minuteOfWeek(now.weekday, now.hour, now.minute) % kMinutesPerWeek;
+    std::uint32_t nearest = kMinutesPerWeek;
+    for (std::uint32_t day = 0; day < kDaysPerWeek; ++day) {
+        if ((static_cast<std::uint32_t>(spec_.time.daysMask) >> day) & 1U) {
+            const std::uint32_t at =
+                minuteOfWeek(day, spec_.time.hour, spec_.time.minute);
+            nearest = std::min(
+                nearest, (at + kMinutesPerWeek - from) % kMinutesPerWeek);
+        }
+    }
+    return nearest;
+}
+
+// uses-cert: stamp GOLD 20E5-4B2E-8D77-C540
 Alarm::Alarm(const AlarmSpec& spec) : spec_(spec) {}
 
 }  // namespace svc

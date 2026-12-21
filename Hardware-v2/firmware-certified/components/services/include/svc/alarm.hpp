@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0A1B-ED98-980D-746E
+// uses-cert: stamp-file GOLD 87C0-D6E0-6618-981A
 /// @file
 /// One alarm: what it does, when and how it sounds.
 #pragma once
@@ -8,6 +8,7 @@
 #include <optional>
 
 #include "svc/alarm_constants.hpp"
+#include "svc/local_time.hpp"
 #include "svc/playback_constants.hpp"
 #include "svc/station.hpp"
 
@@ -63,7 +64,7 @@ struct AlarmSpec {
 };
 
 /// An alarm that is valid by construction.
-// uses-cert: stamp GOLD 231F-5136-DCD2-D5F5
+// uses-cert: stamp GOLD 2884-F763-C59A-8D05
 class Alarm {
 public:
     /// The alarm, or the first value that is outside its limits.
@@ -72,6 +73,11 @@ public:
 
     /// The checked values.
     [[nodiscard]] const AlarmSpec& spec() const noexcept;
+
+    /// Minutes from now until it fires, 0 in its own minute; none when it
+    /// is disabled. Never a week or more.
+    [[nodiscard]] std::optional<std::uint32_t> minutesFrom(
+        LocalTime now) const noexcept;
 
 private:
     explicit Alarm(const AlarmSpec& spec);
