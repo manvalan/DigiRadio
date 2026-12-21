@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AE25-4D41-B988-D250
+// uses-cert: stamp-file GOLD 698D-EF5E-8BB3-E6FB
 /// @file
 /// Plan of one safeload of the ADAU1452: which cells are written, in which
 /// order (data sheet Rev. D, Table 62). Pure: it touches no bus.
@@ -54,5 +54,9 @@ private:
 /// The bytes of a cell as sent to the chip: big-endian, two's complement.
 [[nodiscard]] std::array<std::uint8_t, kCellBytes> cellBytes(
     std::int32_t value);
+
+/// The value of a cell read from the chip; the inverse of cellBytes.
+[[nodiscard]] std::int32_t cellValue(
+    const std::array<std::uint8_t, kCellBytes>& bytes);
 
 }  // namespace dsp

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F0C5-CD0B-24DF-D6E6
+// uses-cert: stamp-file GOLD 51DF-5D34-2B07-4519
 /// @file
 /// Expected values of the ADAU1452 host tests, kept here so that the test
 /// sources hold no number.
@@ -7,6 +7,7 @@
 #include <array>
 #include <cstddef>
 #include <cstdint>
+#include <limits>
 #include <string_view>
 
 namespace dsp::test {
@@ -237,6 +238,9 @@ constexpr double kStepLimitDb = 3.0;
 /// Ratio of one 3 dB step, with a margin for the rounding of the words.
 constexpr double kStepRatioLimit = 1.4126;
 
+/// The same near the floor, where a word has only a few thousand steps.
+constexpr double kFloorStepRatioLimit = 1.414;
+
 /// Words of the volume cells: 0 dB, the export default and silence.
 constexpr std::int32_t kStartWord = 0x00804DCE;
 constexpr std::int32_t kSilenceWord = 0;
@@ -331,5 +335,165 @@ constexpr std::string_view kFailedText = "failed";
 
 /// Status reads that end a successful bring-up: PLL, core and serial port.
 constexpr std::size_t kFinalStatusReads = 3;
+
+/// Release calls when the first two fail.
+constexpr std::size_t kReleaseAttempts = 3;
+
+/// Master volume found on the chip, away from the export default.
+constexpr double kChipDb = -20.0;
+
+/// Cell words no working chip holds: a floating MISO line and +42 dB.
+constexpr std::int32_t kFloatingWord = -1;
+constexpr std::int32_t kHugeWord = 0x7FFFFFFF;
+
+/// A word that is audible as nothing: -100 dB, under the floor.
+constexpr std::int32_t kUnderFloorWord = 0x000000A8;
+
+/// Bus reads before a volume ramp: left and right cell.
+constexpr std::size_t kVolumeReads = 2;
+
+/// Base cell of each EQ stage, from the export, repeated on purpose.
+constexpr std::array<std::uint16_t, 10> kEqBases{
+    919, 24766, 924, 24771, 929, 24776, 934, 24781, 939, 24786};
+
+/// Shipped words of every stage, in memory order (B2, B1, B0, A2, A1), as
+/// the export's FIXPT values give them.
+constexpr std::array<std::array<std::uint32_t, 5>, 10> kEqShipped{{
+    {0x00FF86CA, 0xFE00F26A, 0x00FF86CA, 0xFF00F232, 0x01FF0D5C},
+    {0x00FC8F84, 0xFE03AF7E, 0x00FFCCDE, 0xFF03A39E, 0x01FC5082},
+    {0x00F3EA68, 0xFE0C9410, 0x01001726, 0xFF0BFE72, 0x01F36BF0},
+    {0x00DCFBD4, 0xFE297644, 0x00FEBB0C, 0xFF244920, 0x01D689BC},
+    {0x00AA0356, 0xFE798920, 0x0100A4BA, 0xFF5557F0, 0x018676E0},
+    {0x00692618, 0xFF318564, 0x01045734, 0xFF9282B4, 0x00CE7A9C},
+    {0x00000000, 0x00000000, 0x01000000, 0x00000000, 0x00000000},
+    {0x00000000, 0x00000000, 0x01000000, 0x00000000, 0x00000000},
+    {0x00000000, 0x00000000, 0x01000000, 0x00000000, 0x00000000},
+    {0x00000000, 0x00000000, 0x01000000, 0x00000000, 0x00000000},
+}};
+
+/// Sample rate and the reference peaking filter: 1 kHz, Q 1, +6 dB.
+constexpr double kEqRateHz = 48000.0;
+constexpr double kRefCenterHz = 1000.0;
+constexpr double kRefQ = 1.0;
+constexpr double kRefGainDb = 6.0;
+
+/// That filter by the RBJ Audio EQ Cookbook "peakingEQ" formulas, computed
+/// once outside the firmware: A = 10^(dB/40), w0 = 2 pi f0/Fs, alpha =
+/// sin(w0)/(2 Q); b = {1 + alpha A, -2 cos w0, 1 - alpha A} / a0 and, in the
+/// sign convention of the program, a1 = +2 cos w0 / a0 and
+/// a2 = -(1 - alpha/A) / a0, with a0 = 1 + alpha/A.
+constexpr double kRefB0 = 1.043953086990335;
+constexpr double kRefB1 = -1.8953207239365961;
+constexpr double kRefB2 = 0.8677222847598566;
+constexpr double kRefA1 = 1.8953207239365961;
+constexpr double kRefA2 = -0.9116753717501915;
+constexpr double kEqTolerance = 1e-12;
+
+/// The same filter as 8.24 words, in memory order (B2, B1, B0, A2, A1).
+constexpr std::array<std::int32_t, 5> kRefWords{
+    14557964, -31798205, 17514626, -15295375, 31798205};
+
+/// Identity filter as 8.24 words, in memory order.
+constexpr std::array<std::int32_t, 5> kIdentityWords{0, 0, 0x01000000, 0, 0};
+
+/// A band given to EqBandSetting::make.
+// uses-cert: stamp GOLD 306F-A7CF-CCF4-3647
+struct BandCase {
+    /// Centre frequency.
+    double centerHz;
+    /// Quality factor.
+    double q;
+    /// Gain.
+    double gainDb;
+};
+
+/// Bands on the limits of every parameter.
+constexpr auto kGoodBands = std::to_array<BandCase>({
+    {20.0, 0.1, -12.0}, {20000.0, 10.0, 12.0}, {1000.0, 1.0, 0.0},
+});
+
+/// Not a number and infinity.
+constexpr double kNan = std::numeric_limits<double>::quiet_NaN();
+constexpr double kInf = std::numeric_limits<double>::infinity();
+
+/// Bands with one parameter just outside its range, or not finite.
+constexpr auto kBadBands = std::to_array<BandCase>({
+    {19.9, 1.0, 0.0},    {20000.1, 1.0, 0.0}, {24000.0, 1.0, 0.0},
+    {1000.0, 0.09, 0.0}, {1000.0, 10.1, 0.0}, {1000.0, 1.0, -12.1},
+    {1000.0, 1.0, 12.1}, {kNan, 1.0, 0.0},    {1000.0, kNan, 0.0},
+    {1000.0, 1.0, kNan}, {kInf, 1.0, 0.0},    {1000.0, kInf, 0.0},
+    {1000.0, 1.0, kInf}, {1000.0, 1.0, -kInf},
+});
+
+/// A coefficient that does not fit in 8.24, either way.
+constexpr double kTooBig = 200.0;
+
+/// EQ stages: the count, the first free one and the locked one.
+constexpr std::size_t kEqStages = 10;
+constexpr std::size_t kLockedStage = 0;
+constexpr std::size_t kFreeStage = 1;
+constexpr std::size_t kLastStage = 9;
+
+/// Bus writes of a five-word safeload: the words, the target and the count.
+constexpr std::size_t kEqWrites = 7;
+constexpr std::size_t kTargetWrite = 5;
+constexpr std::size_t kCountWrite = 6;
+constexpr std::int32_t kEqWordCount = 5;
+
+/// SigmaStudio+ frames in the legacy layout, spelled out byte by byte.
+/// Write of eight bytes to 0x0010.
+constexpr std::array<std::uint8_t, 22> kSigmaWriteFrame{0x09, 0x00, 0x00,
+    0x00, 0x00, 0x00, 0x16, 0x00, 0x00, 0x00, 0x00, 0x08, 0x00, 0x10,
+    0x11, 0x12, 0x13, 0x14, 0x15, 0x16, 0x17, 0x18};
+/// Payload of kSigmaWriteFrame.
+constexpr std::array<std::uint8_t, 8> kSigmaPayload{
+    0x11, 0x12, 0x13, 0x14, 0x15, 0x16, 0x17, 0x18};
+/// Read of four bytes at 0x0010.
+constexpr std::array<std::uint8_t, 14> kSigmaReadFrame{0x0A, 0x00, 0x00,
+    0x00, 0x0E, 0x00, 0x00, 0x00, 0x00, 0x04, 0x00, 0x10, 0x00, 0x00};
+/// Answer to kSigmaReadFrame holding the unity cell.
+constexpr std::array<std::uint8_t, 18> kSigmaReadAnswer{0x0B, 0x00, 0x00,
+    0x00, 0x12, 0x00, 0x00, 0x00, 0x00, 0x04, 0x00, 0x10, 0x00, 0x00,
+    0x01, 0x00, 0x00, 0x00};
+/// Answer to kSigmaReadFrame when the read is refused or fails.
+constexpr std::array<std::uint8_t, 18> kSigmaReadRefusal{0x0B, 0x00, 0x00,
+    0x00, 0x12, 0x00, 0x00, 0x00, 0x00, 0x04, 0x00, 0x10, 0x01, 0x00,
+    0x00, 0x00, 0x00, 0x00};
+
+/// Offsets of the fields a test changes in a frame.
+constexpr std::size_t kSigmaSafeloadAt = 1;
+constexpr std::size_t kSigmaWriteTotalAt = 3;
+constexpr std::size_t kSigmaWriteChipAt = 7;
+constexpr std::size_t kSigmaWriteLengthAt = 8;
+constexpr std::size_t kSigmaWriteAddressAt = 12;
+constexpr std::size_t kSigmaReadTotalAt = 1;
+constexpr std::size_t kSigmaReadLengthAt = 6;
+constexpr std::size_t kSigmaReadAddressAt = 10;
+constexpr std::size_t kSigmaHeaderSize = 14;
+
+/// A command byte the protocol does not have.
+constexpr std::uint8_t kSigmaUnknownCommand = 0x0C;
+/// A chip that is not the DSP.
+constexpr std::uint8_t kSigmaOtherChip = 0x50;
+/// Where one frame is cut to arrive in two chunks.
+constexpr std::size_t kSigmaSplitAt = 9;
+/// Data memory target of the safeload tests.
+constexpr std::uint16_t kSigmaDataAddress = 0x0010;
+/// Addresses no image zone holds.
+constexpr std::uint16_t kSigmaHoleAddress = 0x5000;
+constexpr std::uint16_t kSigmaBeyondProgram = 0xE000;
+/// Last word of DM0: two words from here leave the zone.
+constexpr std::uint16_t kSigmaLastDataWord = 0x4FFF;
+/// Sizes of writes: one word, five words, six words, not a whole word.
+constexpr std::size_t kSigmaOneWord = 4;
+constexpr std::size_t kSigmaFiveWords = 20;
+constexpr std::size_t kSigmaSixWords = 24;
+constexpr std::size_t kSigmaTornWord = 6;
+/// The largest block and one byte more.
+constexpr std::size_t kSigmaOversize = 4081;
+/// Enough bytes to overflow the parser in one chunk.
+constexpr std::size_t kSigmaFlood = 20000;
+/// Settle wait after a slow register, as logged by the fake delay.
+constexpr std::string_view kSigmaSlowWait = "delay.wait 100";
 
 }  // namespace dsp::test

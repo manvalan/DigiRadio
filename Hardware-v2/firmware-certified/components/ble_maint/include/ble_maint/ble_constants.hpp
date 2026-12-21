@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 346B-FE4B-D9B1-4675
+// uses-cert: stamp-file GOLD B74B-DECA-3D8C-042F
 /// @file
 /// Limits of the maintenance password accepted over BLE.
 #pragma once
@@ -6,6 +6,7 @@
 #include <cstddef>
 #include <cstdint>
 
+#include "core/constants.hpp"
 #include "core/quantity.hpp"
 
 namespace ble_maint {
@@ -105,16 +106,7 @@ constexpr core::Delay<core::ms> kAdvSlowInterval{1000};
 /// coexistence with Wi-Fi.
 constexpr core::Delay<core::ms> kAdvFastInterval{100};
 
-/// Bits in one byte; the width of every shift that spells a byte.
-constexpr std::size_t kByteBits = 8;
-
-/// Initial register of CRC-32, all bits set.
-constexpr std::uint32_t kCrcInitial = 0xFFFFFFFF;
-
-/// Mask applied to the CRC-32 register when it is read out.
-constexpr std::uint32_t kCrcXorOut = 0xFFFFFFFF;
-
-/// Reflected generator polynomial of CRC-32 (IEEE 802.3).
-constexpr std::uint32_t kCrcPolynomial = 0xEDB88320;
+/// Bits in one byte, shared with the core component.
+using core::kByteBits;
 
 }  // namespace ble_maint

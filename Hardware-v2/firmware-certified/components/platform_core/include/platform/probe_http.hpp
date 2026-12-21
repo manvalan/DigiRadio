@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A807-0245-BFDC-FAEB
+// uses-cert: stamp-file GOLD 0756-024A-8F0A-C52F
 /// @file
 /// HTTP answer of a pin probe request.
 #pragma once
@@ -9,7 +9,7 @@
 namespace platform {
 
 /// HTTP status that reports the outcome of a probe request.
-// uses-cert: stamp GOLD CBB3-9D0C-CE4A-F115
+// uses-cert: stamp GOLD 969E-0CB5-5310-6247
 [[nodiscard]] inline int probeHttpStatus(
     const PlatformStatus& status) noexcept
 {
@@ -20,7 +20,8 @@ namespace platform {
         return kHttpBadRequest;
     }
     const bool conflict = status.error() == PlatformError::Busy
-        || status.error() == PlatformError::NotPowered;
+        || status.error() == PlatformError::NotPowered
+        || status.error() == PlatformError::OtaInProgress;
     return conflict ? kHttpConflict : kHttpServerError;
 }
 

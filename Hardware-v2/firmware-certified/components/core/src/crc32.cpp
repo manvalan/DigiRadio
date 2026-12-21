@@ -1,20 +1,20 @@
-// uses-cert: stamp-file GOLD BB57-F8C0-1EEE-26AE
+// uses-cert: stamp-file GOLD F01B-46D3-C5B0-471B
 /// @file
 /// CRC-32 implementation: one register, updated bit by bit.
-#include "ble_maint/crc32.hpp"
+#include "core/crc32.hpp"
 
 #include <cstddef>
 #include <cstdint>
 #include <span>
 
-#include "ble_maint/ble_constants.hpp"
+#include "core/constants.hpp"
 
-namespace ble_maint {
+namespace core {
 
 namespace {
 
 /// Moves the register by one bit, folding in the polynomial when a 1 falls out.
-// uses-cert: stamp GOLD A4B2-45A4-427F-E0C9
+// uses-cert: stamp GOLD 19B1-F7EA-D718-F112
 std::uint32_t shiftBit(std::uint32_t crc)
 {
     const std::uint32_t shifted = crc >> 1;
@@ -25,7 +25,7 @@ std::uint32_t shiftBit(std::uint32_t crc)
 }
 
 /// Folds one byte into the register, one bit at a time.
-// uses-cert: stamp GOLD B9E5-4A33-BC65-B69F
+// uses-cert: stamp GOLD EE6E-FBF9-F158-AC7B
 std::uint32_t absorbByte(std::uint32_t crc, std::uint8_t byte)
 {
     std::uint32_t result = crc ^ byte;
@@ -37,7 +37,7 @@ std::uint32_t absorbByte(std::uint32_t crc, std::uint8_t byte)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 370D-FF3F-4F82-F61E
+// uses-cert: stamp GOLD 97E5-86EC-EDF3-9E1D
 std::uint32_t crc32(std::span<const std::uint8_t> bytes)
 {
     std::uint32_t crc = kCrcInitial;
@@ -47,4 +47,4 @@ std::uint32_t crc32(std::span<const std::uint8_t> bytes)
     return crc ^ kCrcXorOut;
 }
 
-}  // namespace ble_maint
+}  // namespace core

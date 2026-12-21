@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8CE4-FAB1-DE05-2E70
+// uses-cert: stamp-file GOLD 4E50-F9B5-1CBC-0BB0
 /// @file
 /// Host tests of the audio controls: volume ramp, mute and source.
 
@@ -14,6 +14,7 @@
 #include <gtest/gtest.h>
 
 #include "dsp/audio_controls.hpp"
+#include "dsp/safeload.hpp"
 #include "dsp/fixed_point.hpp"
 #include "dsp_test_constants.hpp"
 #include "fakes.hpp"
@@ -21,8 +22,8 @@
 
 namespace {
 
-/// The controls on fake ports.
-// uses-cert: stamp GOLD 7BA1-6C8B-CD08-4DC0
+/// The controls on fake ports, on a chip with the export volume.
+// uses-cert: stamp GOLD 8D59-DE1D-C8B1-8233
 struct Bench {
     /// Shared call log.
     dsp::fakes::CallLog log;
@@ -34,6 +35,26 @@ struct Bench {
     dsp::fakes::FakeRunState run;
     /// Controls under test.
     dsp::AudioControls controls{{bus, delay, run}};
+
+    /// Loads both volume cells with the export default.
+    // uses-cert: stamp GOLD 234E-A360-F05D-4030
+    Bench() { chipHolds(dsp::test::kStartWord, dsp::test::kStartWord); }
+
+    /// Puts words in the two master volume cells of the chip.
+    // uses-cert: stamp GOLD DF15-F3A7-D06D-AE33
+    void chipHolds(std::int32_t left, std::int32_t right)
+    {
+        preload(dsp::test::kMasterVolLeftCell, left);
+        preload(dsp::test::kMasterVolRightCell, right);
+    }
+
+    /// Puts one word in a cell.
+    // uses-cert: stamp GOLD 8299-98F1-88D3-3F3E
+    void preload(std::uint16_t cell, std::int32_t word)
+    {
+        const auto bytes = dsp::cellBytes(word);
+        bus.preload(cell, {bytes.begin(), bytes.end()});
+    }
 };
 
 /// Words the left volume cell received.
@@ -44,15 +65,15 @@ std::vector<std::int32_t> leftVolume(const Bench& bench)
 }
 
 /// Checks that no word differs from the one before by more than a step.
-// uses-cert: stamp GOLD 95C6-A8F8-E3A8-2E1F
+// uses-cert: stamp GOLD B8FA-7AD4-9DC5-3804
 void expectSmallSteps(std::int32_t from,
-                      const std::vector<std::int32_t>& words)
+                      const std::vector<std::int32_t>& words,
+                      double limit = dsp::test::kStepRatioLimit)
 {
     double last = from;
     for (const std::int32_t word : words) {
         const double next = word;
-        EXPECT_LE(std::max(next, last) / std::min(next, last),
-                  dsp::test::kStepRatioLimit);
+        EXPECT_LE(std::max(next, last) / std::min(next, last), limit);
         last = next;
     }
 }
@@ -190,11 +211,12 @@ TEST(AudioVolume, TheFloorIsNotSilence)
 }
 
 /// A bus error ends the ramp and only whole steps count.
-// uses-cert: stamp GOLD D3BA-E3D6-A709-D2E3
+// uses-cert: stamp GOLD AC64-689F-34AC-422C
 TEST(AudioVolume, BusErrorStopsTheRamp)
 {
     Bench bench;
-    bench.bus.failOnCall(dsp::test::kSecondStepRightTrigger);
+    bench.bus.failOnCall(dsp::test::kVolumeReads
+                         + dsp::test::kSecondStepRightTrigger);
     const auto done = bench.controls.setVolume(dsp::test::kMidDb);
     ASSERT_FALSE(done);
     EXPECT_EQ(done.error(), dsp::DspError::Spi);
@@ -204,11 +226,12 @@ TEST(AudioVolume, BusErrorStopsTheRamp)
 }
 
 /// After a half-written step no channel is raised to bring them together.
-// uses-cert: stamp GOLD 9DC9-6E2A-A5C8-D6DD
+// uses-cert: stamp GOLD FB9E-587B-2A47-FE1F
 TEST(AudioVolume, HalfWrittenStepIsRealignedDownwards)
 {
     Bench bench;
-    bench.bus.failOnCall(dsp::test::kSecondStepRightTrigger);
+    bench.bus.failOnCall(dsp::test::kVolumeReads
+                         + dsp::test::kSecondStepRightTrigger);
     ASSERT_FALSE(bench.controls.setVolume(dsp::test::kMidDb));
     const auto before = leftVolume(bench).size();
     ASSERT_TRUE(bench.controls.setVolume(dsp::test::kBetweenStepsDb));
@@ -216,6 +239,116 @@ TEST(AudioVolume, HalfWrittenStepIsRealignedDownwards)
     ASSERT_GT(left.size(), before);
     EXPECT_EQ(left[before], left[before - 1]);
     EXPECT_EQ(left.back(), wordFor(dsp::test::kBetweenStepsDb));
+}
+
+/// The ramp starts from the volume the chip holds, not from the default.
+// uses-cert: stamp GOLD D648-B2E1-E430-C0EA
+TEST(AudioReadback, RampStartsFromTheChipVolume)
+{
+    Bench bench;
+    const auto chip = wordFor(dsp::test::kChipDb);
+    bench.chipHolds(chip, chip);
+    ASSERT_TRUE(bench.controls.setVolume(dsp::test::kMidDb));
+    const auto words = leftVolume(bench);
+    ASSERT_FALSE(words.empty());
+    EXPECT_LT(words.front(), chip);
+    EXPECT_GE(words.front(),
+              wordFor(dsp::test::kChipDb - dsp::test::kStepLimitDb));
+    expectSmallSteps(chip, words);
+    EXPECT_EQ(words.back(), wordFor(dsp::test::kMidDb));
+}
+
+/// A silent chip is raised from the floor in small steps.
+// uses-cert: stamp GOLD 41D7-6E94-9B99-8FA0
+TEST(AudioReadback, SilentChipRampsUpFromTheFloor)
+{
+    Bench bench;
+    bench.chipHolds(dsp::test::kSilenceWord, dsp::test::kSilenceWord);
+    ASSERT_TRUE(bench.controls.setVolume(dsp::test::kMidDb));
+    const auto words = leftVolume(bench);
+    ASSERT_FALSE(words.empty());
+    EXPECT_LE(words.front(),
+              wordFor(dsp::test::kFloorDb + dsp::test::kStepLimitDb));
+    expectSmallSteps(words.front(), words,
+                     dsp::test::kFloorStepRatioLimit);
+    EXPECT_EQ(words.back(), wordFor(dsp::test::kMidDb));
+}
+
+/// A word under the audible range counts as silence.
+// uses-cert: stamp GOLD A1DC-D72F-8395-EF43
+TEST(AudioReadback, UnderTheFloorCountsAsSilence)
+{
+    Bench bench;
+    bench.chipHolds(dsp::test::kUnderFloorWord, dsp::test::kUnderFloorWord);
+    ASSERT_TRUE(bench.controls.setVolume(dsp::test::kFloorDb));
+    EXPECT_EQ(leftVolume(bench),
+              std::vector<std::int32_t>{wordFor(dsp::test::kFloorDb)});
+}
+
+/// Uneven channels are first brought to the lower one, even when that is
+/// already the target.
+// uses-cert: stamp GOLD 5370-1C83-6850-DE43
+TEST(AudioReadback, UnevenChannelsMeetAtTheLowerOne)
+{
+    const auto low = wordFor(dsp::test::kMidDb);
+    const auto high = wordFor(dsp::test::kChipDb);
+    for (const auto& [left, right] :
+         {std::pair{low, high}, std::pair{high, low}}) {
+        Bench bench;
+        bench.chipHolds(left, right);
+        ASSERT_TRUE(bench.controls.setVolume(dsp::test::kMidDb));
+        EXPECT_EQ(leftVolume(bench), std::vector<std::int32_t>{low});
+        EXPECT_EQ(dsp::test::wordsOf(bench.bus,
+                                     dsp::test::kMasterVolRightCell),
+                  std::vector<std::int32_t>{low});
+    }
+}
+
+/// Every ramp reads again, so a chip reloaded in between is not jumped.
+// uses-cert: stamp GOLD 7039-75C4-C93C-0D0B
+TEST(AudioReadback, EveryRampReadsTheChipAgain)
+{
+    Bench bench;
+    ASSERT_TRUE(bench.controls.setVolume(dsp::test::kMidDb));
+    const auto before = leftVolume(bench).size();
+    bench.chipHolds(dsp::test::kStartWord, dsp::test::kStartWord);
+    ASSERT_TRUE(bench.controls.setVolume(dsp::test::kMidDb));
+    ASSERT_GT(leftVolume(bench).size(), before);
+    EXPECT_GE(leftVolume(bench)[before],
+              wordFor(dsp::test::kStartDb - dsp::test::kStepLimitDb));
+}
+
+/// A failed read of either cell is returned and nothing is written.
+// uses-cert: stamp GOLD B5B7-6899-2D5F-6185
+TEST(AudioReadback, ReadErrorWritesNothing)
+{
+    for (const std::size_t call :
+         {dsp::test::kFirstCall, dsp::test::kSecondCall}) {
+        Bench bench;
+        bench.bus.failOnCall(call);
+        const auto done = bench.controls.setVolume(dsp::test::kMidDb);
+        ASSERT_FALSE(done) << call;
+        EXPECT_EQ(done.error(), dsp::DspError::Spi) << call;
+        EXPECT_TRUE(bench.bus.writes().empty()) << call;
+    }
+}
+
+/// A floating line or a volume above 0 dB proves a bad read: no write.
+// uses-cert: stamp GOLD 5521-50D8-E78B-04D3
+TEST(AudioReadback, ImplausibleReadWritesNothing)
+{
+    for (const std::int32_t word :
+         {dsp::test::kFloatingWord, dsp::test::kHugeWord}) {
+        for (const std::uint16_t cell : {dsp::test::kMasterVolLeftCell,
+                                         dsp::test::kMasterVolRightCell}) {
+            Bench bench;
+            bench.preload(cell, word);
+            const auto done = bench.controls.setVolume(dsp::test::kMidDb);
+            ASSERT_FALSE(done) << word;
+            EXPECT_EQ(done.error(), dsp::DspError::Unhealthy) << word;
+            EXPECT_TRUE(bench.bus.writes().empty()) << word;
+        }
+    }
 }
 
 /// Mute loads zero and unmute unity on both source cells.
