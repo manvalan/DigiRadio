@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5440-7A0F-B6F5-A5E0
+// uses-cert: stamp-file GOLD E32E-3563-204E-20F2
 /// @file
 /// Host tests of the confirm cycle: it confirms only after the stability
 /// window with every check passed, and rejects at once on a fault.
@@ -228,15 +228,18 @@ TEST_F(ConfirmCycleTest, FailedRejectIsReportedAndRetried)
     EXPECT_EQ(log_.countOf("control.reject"), 2U);
 }
 
-/// The checks are read again at every confirm period, not once at the start:
-/// a check that was NotRun before the window can change during it.
-// uses-cert: stamp GOLD F123-D2C2-CFBE-D69B
-TEST_F(ConfirmCycleTest, TheChecksAreRecheckedAtEachPeriod)
+/// The checks are read again once per recheck period, not at every confirm
+/// poll: a check that was NotRun before the window can change during it.
+// uses-cert: stamp GOLD 0591-DDA5-A48E-6184
+TEST_F(ConfirmCycleTest, TheChecksAreRecheckedOncePerRecheckPeriod)
 {
     setHealthy(0);
-    for (std::size_t period = 0; period < boot_test::kRecheckedPeriods;
-         ++period) {
-        stepAt(static_cast<std::uint32_t>(period) * boot::kConfirmPollMs);
+    const std::uint32_t horizonMs =
+        static_cast<std::uint32_t>(boot_test::kRecheckedPeriods)
+        * boot::kRecheckPeriodMs;
+    for (std::uint32_t nowMs = 0; nowMs < horizonMs;
+         nowMs += boot::kConfirmPollMs) {
+        stepAt(nowMs);
     }
     EXPECT_EQ(selfTest_.rechecks(), boot_test::kRecheckedPeriods);
 }

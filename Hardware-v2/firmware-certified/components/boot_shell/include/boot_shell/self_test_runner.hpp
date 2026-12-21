@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F483-29AA-D94E-38BC
+// uses-cert: stamp-file GOLD A5BF-DE30-089B-59F3
 /// @file
 /// Self-test of the board: runs each check on the real board and keeps the
 /// outcome for the confirm policy.
@@ -40,7 +40,7 @@ struct SelfTestInputs {
 /// again at each recheck; the live checks run at each recheck too. A check
 /// that cannot pass yet is NotRun, which waits; a check that finds a fault is
 /// Failed, which rejects and stays Failed.
-// uses-cert: stamp GOLD 199B-99B6-6381-9946
+// uses-cert: stamp GOLD D2DB-5941-206D-E0E6
 class SelfTestRunner final : public boot::ISelfTestSource {
 public:
     /// Runs the checks against the given inputs.
@@ -55,7 +55,7 @@ public:
     void runLiveChecks();
 
     /// Runs all six checks again at the uptime of the clock. Called at each
-    /// confirm period, so that a check that was NotRun can pass later.
+    /// recheck period, so that a check that was NotRun can pass later.
     void recheck() override;
 
     /// Outcome of every check as last recorded.
@@ -64,7 +64,7 @@ public:
 private:
     [[nodiscard]] boot::CheckResult nvsCheck();
     [[nodiscard]] boot::CheckResult guardWriteCheck() const;
-    [[nodiscard]] boot::CheckResult safeSlotCheck();
+    [[nodiscard]] boot::CheckResult safeSlotCheck() const;
     [[nodiscard]] boot::CheckResult wifiCheck() const;
     [[nodiscard]] boot::CheckResult httpCheck() const;
     [[nodiscard]] boot::CheckResult taskCheck() const;
@@ -73,6 +73,9 @@ private:
 
     SelfTestInputs inputs_;
     boot::SelfTestReport report_;
+    /// True once the safe-slot check is Passed or Failed, so the slot table
+    /// is no longer read.
+    bool safeSlotSettled_ = false;
 };
 
 }  // namespace boot_shell

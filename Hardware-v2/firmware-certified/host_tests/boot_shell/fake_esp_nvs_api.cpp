@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E5BA-FD56-38CB-D6BC
+// uses-cert: stamp-file GOLD 5CE2-EAA3-8A36-EEDA
 /// @file
 /// Implementation of the fake NVS seam of the boot-shell tests.
 #include "fake_esp_nvs_api.hpp"
@@ -21,11 +21,13 @@ boot_shell::EspResult<void> FakeEspNvsApi::initialize()
     return boot_shell::statusOf(state.faults.init);
 }
 
-// uses-cert: stamp GOLD 2177-B61F-CB12-18D1
+// uses-cert: stamp GOLD 258F-F5DF-D591-3BCF
 boot_shell::EspResult<boot_shell::NvsSessionId> FakeEspNvsApi::open(
     const char* name, boot_shell::NvsAccess access)
 {
-    static_cast<void>(access);
+    if (access == boot_shell::NvsAccess::ReadWrite) {
+        ++state.writes;
+    }
     if (state.faults.open != boot_shell::kEspOk) {
         return std::unexpected(state.faults.open);
     }

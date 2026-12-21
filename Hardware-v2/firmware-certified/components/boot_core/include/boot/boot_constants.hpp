@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9849-B5B4-FEB8-C640
+// uses-cert: stamp-file GOLD 925E-B779-850C-C5A4
 /// @file
 /// Timing and policy values of the boot path.
 #pragma once
@@ -49,6 +49,13 @@ static_assert(kMinimumStabilityWindowMs >= 600000,
 
 /// Period of the task that asks the boot policy whether to confirm the image.
 constexpr std::uint32_t kConfirmPollMs = 1000;
+
+/// Period of the self-test recheck. It is slower than the confirm poll so
+/// that the checks, which read the board, do not run at every poll.
+constexpr std::uint32_t kRecheckPeriodMs = 10000;
+
+static_assert(kRecheckPeriodMs >= kConfirmPollMs,
+              "the recheck must not run more often than the confirm poll");
 
 /// Silence of a supervised task after which it counts as stuck.
 constexpr std::uint32_t kHeartbeatTimeoutMs = 5000;

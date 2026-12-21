@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 79EE-9441-08A9-45AC
+// uses-cert: stamp-file GOLD B7A5-A15A-752E-2436
 /// @file
 /// Fake NVS seam of the boot-shell tests. Values live in maps, and every
 /// namespace opened and every failure is recorded in the fake's state.
@@ -35,7 +35,7 @@ struct NvsFaults {
 };
 
 /// Everything the tests set and read on the fake NVS seam.
-// uses-cert: stamp GOLD 23CA-81EA-AB58-BCDD
+// uses-cert: stamp GOLD 3450-0504-5AD3-8108
 struct NvsState {
     /// Failures of the calls.
     NvsFaults faults;
@@ -56,12 +56,13 @@ struct NvsState {
     /// Number of sessions closed so far.
     int closes = 0;
 
-    /// Number of calls that tried to store a value, failed or not.
+    /// Number of calls that could change storage, failed or not: stores,
+    /// commits, and opens in ReadWrite mode.
     int writes = 0;
 };
 
 /// NVS seam backed by maps. It has no erase: nothing can remove a value.
-// uses-cert: stamp GOLD 5287-ABC6-2912-001B
+// uses-cert: stamp GOLD 9193-26BA-3E8B-FE50
 class FakeEspNvsApi final : public boot_shell::IEspNvsApi {
 public:
     /// Everything the tests set and read on this fake.

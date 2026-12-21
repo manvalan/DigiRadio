@@ -1,10 +1,11 @@
-// uses-cert: stamp-file GOLD 1235-D660-F996-C048
+// uses-cert: stamp-file GOLD 67D0-EA3E-F470-8EFB
 /// @file
 /// Cycle that asks the confirm policy about the running image and acts on it.
 #pragma once
 
 #include <cstdint>
 #include <expected>
+#include <optional>
 
 #include "boot/boot_confirm_policy.hpp"
 #include "boot/boot_control.hpp"
@@ -32,7 +33,7 @@ struct ConfirmSources {
 /// Decides once per period whether the running image is confirmed or
 /// rejected. Once it has confirmed or rejected, it does nothing more: a fault
 /// after confirmation is left to the watchdog and to the boot guard.
-// uses-cert: stamp GOLD 1652-A4CE-7767-1C7D
+// uses-cert: stamp GOLD 36C0-524B-4D0B-596E
 class ConfirmCycle {
 public:
     /// Binds the cycle to its sources and to the stability window.
@@ -44,6 +45,7 @@ public:
     [[nodiscard]] std::expected<void, BootError> step(std::uint32_t nowMs);
 
 private:
+    void recheckIfDue(std::uint32_t nowMs);
     [[nodiscard]] HealthSnapshot snapshotAt(std::uint32_t nowMs) const;
     [[nodiscard]] std::expected<void, BootError> confirm();
     [[nodiscard]] std::expected<void, BootError> reject();
@@ -51,6 +53,8 @@ private:
     ConfirmSources sources_;
     BootConfirmPolicy policy_;
     bool settled_ = false;
+    /// Uptime of the last recheck; empty until the first one.
+    std::optional<std::uint32_t> lastRecheckMs_;
 };
 
 }  // namespace boot

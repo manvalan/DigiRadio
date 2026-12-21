@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2366-AFF1-DEBB-8DF5
+// uses-cert: stamp-file GOLD B662-8863-E99C-F232
 /// @file
 /// Host tests of the self-test runner: each of the six checks records the
 /// outcome the board really shows, and a check that did not run stays NotRun.
@@ -42,7 +42,7 @@ using boot_shell_test::FakeHttpExchange;
 
 /// Fixture: the runner over fake sources, with a real HTTP server, probe,
 /// monitor and slot table, so that every check reads a real condition.
-// uses-cert: stamp GOLD 3322-E969-A93D-82F9
+// uses-cert: stamp GOLD 3EB9-4530-FAEB-5061
 class SelfTestRunnerFixture : public boot_shell_test::OtaFixture {
 protected:
     /// Outcome the runner recorded for the check.
@@ -72,6 +72,19 @@ protected:
         installSlot(boot_shell_test::kOtherSlotIndex,
                     boot_shell_test::imageWithMarkerAt(
                         boot_shell_test::kMarkerMidOffset));
+    }
+
+    /// Expects that no NVS value was stored or namespace opened for writing,
+    /// and that no OTA write or board change reached the flash.
+    // uses-cert: stamp GOLD 6769-9595-26D4-5407
+    void expectNothingWritten() const
+    {
+        EXPECT_EQ(runtime_.nvs.state.writes, 0);
+        EXPECT_EQ(ota_.state.calls.begins, 0);
+        EXPECT_EQ(ota_.state.calls.ends, 0);
+        EXPECT_EQ(ota_.state.calls.setBoots, 0);
+        EXPECT_EQ(ota_.state.calls.markValids, 0);
+        EXPECT_EQ(ota_.state.calls.markInvalids, 0);
     }
 
     boot_shell_test::ServerRig rig_{ota_, table_};
@@ -337,4 +350,43 @@ TEST_F(SelfTestRunnerFixture, AFailedCheckNeverLetsTheImageBeConfirmed)
         .historyWrite = boot::HistoryHealth::Ok};
     EXPECT_EQ(policy.evaluate(mature, runner_.report()),
               boot::ConfirmDecision::Reject);
+}
+
+/// The boot checks open the guard's namespace read-only: the storage is
+/// proved without a value being written to it.
+// uses-cert: stamp GOLD 759B-2A2F-DE79-7233
+TEST_F(SelfTestRunnerFixture, BootChecksWriteNothingToNvs)
+{
+    installSafeSlot();
+    runner_.runBootChecks();
+    expectNothingWritten();
+}
+
+/// A recheck only reads: at every uptime, with or without a safe image, no
+/// NVS value is written and no flash partition is written or changed.
+// uses-cert: stamp GOLD A2D7-BB2B-610B-5978
+TEST_F(SelfTestRunnerFixture, RecheckNeverWritesNvsOrFlash)
+{
+    recordBootWithWrite();
+    runtime_.station.linkUp();
+    startServer();
+    runner_.runBootChecks();
+    runner_.recheck();
+    runtime_.clock.setNowMs(boot::kMinimumStabilityWindowMs);
+    runner_.recheck();
+    installSafeSlot();
+    runner_.recheck();
+    expectNothingWritten();
+}
+
+/// A safe image found once is kept: a later recheck does not need to read
+/// the flash again, so a flash read failure does not take the check back.
+// uses-cert: stamp GOLD 945A-B91B-4753-C1A2
+TEST_F(SelfTestRunnerFixture, AFoundSafeImageIsKeptWithoutRereadingTheFlash)
+{
+    installSafeSlot();
+    runner_.runBootChecks();
+    ota_.state.partitionFaults.describe = boot_shell_test::kEspErrFlashFailed;
+    runner_.recheck();
+    EXPECT_EQ(resultOf(CheckId::SafeSlotPresent), CheckResult::Passed);
 }
