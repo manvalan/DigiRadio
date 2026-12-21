@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D009-9A27-E49B-A15A
+// uses-cert: stamp-file GOLD AC25-F0CF-462C-9B9A
 /// @file
 /// Change of the audio source, silent and only with the analog supply on.
 #pragma once
@@ -9,13 +9,14 @@
 #include "svc/audio_source.hpp"
 #include "svc/output_gate.hpp"
 #include "svc/route_keeper.hpp"
+#include "svc/source_control.hpp"
 #include "svc/source_ports.hpp"
 
 namespace svc {
 
 /// Keeps the current source and changes it through the ports.
-// uses-cert: stamp GOLD 703B-8FC3-80B1-DFD1
-class SourceSelector {
+// uses-cert: stamp GOLD 1F66-1430-16E4-E27E
+class SourceSelector final : public IStandby {
 public:
     /// Nothing is routed until sync or select. The ports must outlive this.
     SourceSelector(SourcePorts ports, AudioSource initial);
@@ -32,6 +33,12 @@ public:
     /// start-up volume is set before the unmute.
     [[nodiscard]] std::expected<void, SourceError> reapply();
 
+    /// Shuts the output until leave; refuses while the analog supply is off.
+    [[nodiscard]] std::expected<void, SourceError> enter() override;
+
+    /// Reopens the output, routing first if something is left to write.
+    [[nodiscard]] std::expected<void, SourceError> leave() override;
+
     /// The chosen source.
     [[nodiscard]] AudioSource current() const noexcept;
 
@@ -39,7 +46,7 @@ public:
     [[nodiscard]] AudioSource lastRadio() const noexcept;
 
 private:
-    /// Forgets the route when the supply was switched on again.
+    /// Forgets route and standby when the supply was switched on again.
     void refreshPower();
 
     /// Mute, one wait, start-up volume if due, route, unmute.

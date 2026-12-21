@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD EDF5-C899-EBE3-51FF
+// uses-cert: stamp-file GOLD 1BB4-49A5-C388-756E
 /// @file
 /// Which source is really connected to the output.
 #pragma once
@@ -18,7 +18,7 @@ enum class RouteState : std::uint8_t { VolumeDue, Pending, Routed };
 
 /// The one owner of the route port: it keeps the chosen source and whether
 /// the DSP really has it.
-// uses-cert: stamp GOLD 5329-B689-FAB2-9CB6
+// uses-cert: stamp GOLD 3E42-927C-A3A7-315A
 class RouteKeeper {
 public:
     /// Nothing is routed yet. The route must outlive this.
@@ -42,6 +42,9 @@ public:
     /// Forgets route and volume: the DSP was powered again.
     // uses-cert: stamp GOLD B5B7-9A26-994F-0119
     void expire() noexcept { state_ = RouteState::VolumeDue; }
+
+    /// Forgets the route, so that it is written again.
+    void suspend() noexcept;
 
     /// The start-up volume is set; the route is still to write.
     // uses-cert: stamp GOLD 58AB-0B16-FBDD-5FCB

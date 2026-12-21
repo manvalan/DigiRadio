@@ -1,8 +1,9 @@
-// uses-cert: stamp-file GOLD 175D-66A7-F648-BEB0
+// uses-cert: stamp-file GOLD 41BA-24D5-3CFC-BDF3
 /// @file
 /// Tests of the source selection on fake ports.
 #include <gtest/gtest.h>
 
+#include <algorithm>
 #include <expected>
 #include <vector>
 
@@ -366,6 +367,121 @@ TEST_F(SourceSelectorFixture, ReapplyRefusesWhileAnalogIsOff)
 
     EXPECT_EQ(selector_.reapply(), std::unexpected(SourceError::AnalogOff));
     EXPECT_TRUE(log_.empty());
+}
+
+/// Standby mutes once, however many times it is asked.
+// uses-cert: stamp GOLD 9A9D-AEEE-F2E4-EB4D
+TEST_F(SourceSelectorFixture, EnteringStandbyTwiceMutesOnce)
+{
+    routeInitialSource();
+
+    EXPECT_TRUE(selector_.enter().has_value());
+    EXPECT_TRUE(selector_.enter().has_value());
+    EXPECT_EQ(log_, CallLog{Call::Mute});
+}
+
+/// In standby the route changes but the output stays shut until leave.
+// uses-cert: stamp GOLD D509-C140-5CCC-2B3E
+TEST_F(SourceSelectorFixture, NothingUnmutesInStandbyUntilLeave)
+{
+    routeInitialSource();
+    ASSERT_TRUE(selector_.enter().has_value());
+    log_.clear();
+
+    EXPECT_TRUE(selector_.select(AudioSource::Esp32).has_value());
+    EXPECT_TRUE(selector_.select(AudioSource::Esp32).has_value());
+    EXPECT_TRUE(selector_.sync().has_value());
+    EXPECT_TRUE(selector_.reapply().has_value());
+    EXPECT_EQ(std::ranges::count(log_, Call::Unmute), 0);
+    log_.clear();
+    EXPECT_TRUE(selector_.leave().has_value());
+    EXPECT_EQ(log_, CallLog{Call::Unmute});
+}
+
+/// A refused route in standby does not reopen the output either.
+// uses-cert: stamp GOLD 0F3F-D08F-BB08-C7B3
+TEST_F(SourceSelectorFixture, ARefusedRouteInStandbyStaysShut)
+{
+    routeInitialSource();
+    ASSERT_TRUE(selector_.enter().has_value());
+    route_.refused = {AudioSource::Fm, AudioSource::Dab};
+
+    EXPECT_FALSE(selector_.select(AudioSource::Dab).has_value());
+    EXPECT_EQ(std::ranges::count(log_, Call::Unmute), 0);
+    route_.refused.clear();
+    log_.clear();
+    EXPECT_TRUE(selector_.leave().has_value());
+    EXPECT_EQ(log_, kWholeSwitch);
+}
+
+/// Standby needs the analog supply.
+// uses-cert: stamp GOLD B3CD-D5A4-1284-2849
+TEST_F(SourceSelectorFixture, StandbyRefusesWhileAnalogIsOff)
+{
+    analog_.on = false;
+
+    EXPECT_EQ(selector_.enter(), std::unexpected(SourceError::AnalogOff));
+    EXPECT_TRUE(log_.empty());
+}
+
+/// A failed mute leaves the radio out of standby and audible.
+// uses-cert: stamp GOLD D61E-E02E-B836-789B
+TEST_F(SourceSelectorFixture, AFailedMuteDoesNotEnterStandby)
+{
+    routeInitialSource();
+    mute_.muteAnswer = std::unexpected(SourceError::MuteFailed);
+
+    EXPECT_EQ(selector_.enter(), std::unexpected(SourceError::MuteFailed));
+    EXPECT_EQ(log_, (CallLog{Call::Mute, Call::Unmute}));
+    log_.clear();
+    EXPECT_TRUE(selector_.leave().has_value());
+    EXPECT_TRUE(log_.empty());
+}
+
+/// An unmute that fails on leave is retried.
+// uses-cert: stamp GOLD 308B-EC63-222E-1CB3
+TEST_F(SourceSelectorFixture, LeaveReportsAFailedUnmuteAndSyncRetries)
+{
+    routeInitialSource();
+    ASSERT_TRUE(selector_.enter().has_value());
+    mute_.unmuteAnswer = std::unexpected(SourceError::UnmuteFailed);
+
+    EXPECT_EQ(selector_.leave(),
+              std::unexpected(SourceError::UnmuteFailed));
+    mute_.unmuteAnswer = Answer{};
+    log_.clear();
+    EXPECT_TRUE(selector_.sync().has_value());
+    EXPECT_EQ(log_, CallLog{Call::Unmute});
+}
+
+/// Leaving with the supply off calls nothing; the source is routed again
+/// when the supply is back.
+// uses-cert: stamp GOLD 3928-4AF5-363A-3203
+TEST_F(SourceSelectorFixture, LeaveWithAnalogOffRoutesAgainLater)
+{
+    routeInitialSource();
+    ASSERT_TRUE(selector_.enter().has_value());
+    analog_.on = false;
+    log_.clear();
+
+    EXPECT_TRUE(selector_.leave().has_value());
+    EXPECT_TRUE(log_.empty());
+    analog_.on = true;
+    EXPECT_TRUE(selector_.sync().has_value());
+    EXPECT_EQ(log_, kWholeSwitch);
+}
+
+/// A new power-on ends standby: the radio comes back audible.
+// uses-cert: stamp GOLD B4B5-98B7-294E-1785
+TEST_F(SourceSelectorFixture, ANewPowerOnEndsStandby)
+{
+    routeInitialSource();
+    ASSERT_TRUE(selector_.enter().has_value());
+    ++analog_.cycles;
+    log_.clear();
+
+    EXPECT_TRUE(selector_.sync().has_value());
+    EXPECT_EQ(log_, kPowerUpSwitch);
 }
 
 }  // namespace

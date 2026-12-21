@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E0FA-4C44-C251-DB06
+// uses-cert: stamp-file GOLD 3DD8-4217-870A-8622
 /// @file
 /// Which source is really connected to the output.
 
@@ -17,7 +17,7 @@ bool isRadio(AudioSource source)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 3354-D43D-FF87-F459
+// uses-cert: stamp GOLD 6992-4050-38C9-7ADE
 RouteKeeper::RouteKeeper(ISourceRoute& route, AudioSource initial)
     : route_(route),
       current_(initial),
@@ -25,7 +25,7 @@ RouteKeeper::RouteKeeper(ISourceRoute& route, AudioSource initial)
 {
 }
 
-// uses-cert: stamp GOLD C5FC-857F-A46F-F2B4
+// uses-cert: stamp GOLD 7EB3-56CD-29FE-82FC
 void RouteKeeper::accept(AudioSource source) noexcept
 {
     current_ = source;
@@ -35,13 +35,21 @@ void RouteKeeper::accept(AudioSource source) noexcept
     }
 }
 
-// uses-cert: stamp GOLD 9780-99B0-927D-9C74
+// uses-cert: stamp GOLD B853-3C9E-A6F1-D962
 bool RouteKeeper::holds(AudioSource source) const noexcept
 {
     return state_ == RouteState::Routed && source == current_;
 }
 
-// uses-cert: stamp GOLD A5B6-EF74-954C-333A
+// uses-cert: stamp GOLD 7F76-3431-11A4-416E
+void RouteKeeper::suspend() noexcept
+{
+    if (state_ == RouteState::Routed) {
+        state_ = RouteState::Pending;
+    }
+}
+
+// uses-cert: stamp GOLD EB0F-6DE0-09A3-8D50
 std::expected<void, SourceError> RouteKeeper::route(AudioSource target)
 {
     if (route_.route(target)) {

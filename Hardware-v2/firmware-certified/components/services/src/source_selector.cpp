@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C16C-3729-DF18-C1D1
+// uses-cert: stamp-file GOLD A0BA-B909-302A-A352
 /// @file
 /// Change of the audio source.
 
@@ -23,7 +23,7 @@ bool isSelectable(AudioSource source)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 96A2-3821-4E1D-8B37
+// uses-cert: stamp GOLD 656D-2A7B-748D-EEA6
 SourceSelector::SourceSelector(SourcePorts ports, AudioSource initial)
     : ports_(ports),
       gate_(ports.mute),
@@ -32,7 +32,7 @@ SourceSelector::SourceSelector(SourcePorts ports, AudioSource initial)
 {
 }
 
-// uses-cert: stamp GOLD 104E-05FF-71AD-6CC9
+// uses-cert: stamp GOLD D9C4-A499-17D8-35C6
 std::expected<void, SourceError> SourceSelector::select(AudioSource source)
 {
     if (!isSelectable(source)) {
@@ -48,7 +48,7 @@ std::expected<void, SourceError> SourceSelector::select(AudioSource source)
     return switchTo(source);
 }
 
-// uses-cert: stamp GOLD 8F4A-2A09-6050-FD21
+// uses-cert: stamp GOLD B405-DBA3-9E33-66CB
 std::expected<void, SourceError> SourceSelector::sync()
 {
     if (!ports_.analog.analogOn()) {
@@ -61,29 +61,30 @@ std::expected<void, SourceError> SourceSelector::sync()
     return gate_.openIfLeftMuted();
 }
 
-// uses-cert: stamp GOLD 6946-8977-84E4-DE4E
+// uses-cert: stamp GOLD FCFB-E469-83AF-D019
 AudioSource SourceSelector::current() const noexcept
 {
     return keeper_.current();
 }
 
-// uses-cert: stamp GOLD 96E6-50D9-EA0B-994C
+// uses-cert: stamp GOLD 428F-33BA-66E3-9ED5
 AudioSource SourceSelector::lastRadio() const noexcept
 {
     return keeper_.lastRadio();
 }
 
-// uses-cert: stamp GOLD E785-F440-0954-EA40
+// uses-cert: stamp GOLD 63A5-3B28-DDA7-B8C1
 void SourceSelector::refreshPower()
 {
     const std::uint32_t cycles = ports_.analog.powerCycles();
     if (cycles != powerCycle_) {
         powerCycle_ = cycles;
         keeper_.expire();
+        gate_.forgetStandby();
     }
 }
 
-// uses-cert: stamp GOLD C3AA-60B4-8027-E07D
+// uses-cert: stamp GOLD 5480-4EE9-15C7-53EC
 std::expected<void, SourceError> SourceSelector::switchTo(AudioSource target)
 {
     if (!gate_.close()) {
@@ -101,7 +102,7 @@ std::expected<void, SourceError> SourceSelector::switchTo(AudioSource target)
     return opened;
 }
 
-// uses-cert: stamp GOLD 4F50-4216-3DB2-3750
+// uses-cert: stamp GOLD 644E-555A-9CB8-E795
 std::expected<void, SourceError> SourceSelector::reapply()
 {
     if (!ports_.analog.analogOn()) {
@@ -112,7 +113,7 @@ std::expected<void, SourceError> SourceSelector::reapply()
     return switchTo(keeper_.current());
 }
 
-// uses-cert: stamp GOLD 18BB-2F50-200A-864F
+// uses-cert: stamp GOLD 8498-2C84-2A91-E1FF
 std::expected<void, SourceError> SourceSelector::abortSwitch()
 {
     // A DSP still without its start-up volume is not reopened. Otherwise the
@@ -124,7 +125,7 @@ std::expected<void, SourceError> SourceSelector::abortSwitch()
     return std::unexpected(SourceError::MuteFailed);
 }
 
-// uses-cert: stamp GOLD F484-E615-92E5-F85D
+// uses-cert: stamp GOLD 0D04-EF2D-FFC7-693D
 std::expected<void, SourceError> SourceSelector::applyDueVolume()
 {
     if (keeper_.state() != RouteState::VolumeDue) {
@@ -136,6 +137,42 @@ std::expected<void, SourceError> SourceSelector::applyDueVolume()
     }
     keeper_.volumeApplied();
     return {};
+}
+
+// uses-cert: stamp GOLD 797C-4A5E-9A23-8A3F
+std::expected<void, SourceError> SourceSelector::enter()
+{
+    if (!ports_.analog.analogOn()) {
+        return std::unexpected(SourceError::AnalogOff);
+    }
+    refreshPower();
+    if (gate_.inStandby()) {
+        return {};
+    }
+    if (!gate_.close()) {
+        return abortSwitch();
+    }
+    gate_.holdStandby();
+    return {};
+}
+
+// uses-cert: stamp GOLD AFF1-0D1F-32F3-DD54
+std::expected<void, SourceError> SourceSelector::leave()
+{
+    refreshPower();
+    if (!gate_.inStandby()) {
+        return {};
+    }
+    if (!ports_.analog.analogOn()) {
+        gate_.forgetStandby();
+        keeper_.suspend();
+        return {};
+    }
+    gate_.endStandby();
+    if (keeper_.state() != RouteState::Routed) {
+        return switchTo(keeper_.current());
+    }
+    return gate_.open();
 }
 
 }  // namespace svc
