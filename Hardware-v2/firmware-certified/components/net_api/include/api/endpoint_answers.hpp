@@ -1,12 +1,14 @@
-// uses-cert: stamp-file GOLD 9D07-2FFE-D27C-EF27
+// uses-cert: stamp-file GOLD D506-4D0A-CD6E-DACA
 /// @file
 /// The HTTP answers the application endpoints share.
 #pragma once
 
+#include <optional>
 #include <string>
 #include <string_view>
 
 #include "api/api_error.hpp"
+#include "api/command_gate.hpp"
 #include "api/port_failure.hpp"
 #include "boot/http_types.hpp"
 
@@ -23,6 +25,22 @@ enum class BodyRule {
     /// absent, of another type or out of range is missing_field.
     ByMember
 };
+
+/// The one method a path serves and the command it stands for.
+// uses-cert: stamp GOLD BE96-F59C-41C5-6017
+struct Route {
+    /// Method that is served.
+    boot::HttpMethod method;
+    /// Command asked to the gate.
+    commands::CommandId command;
+};
+
+/// The answer that stops a request before its body and its port: the boot
+/// not-served answer to another method, 403 to a refused command. Nothing
+/// when the request may go on.
+[[nodiscard]] std::optional<boot::HttpResponse> refusalOf(
+    const boot::HttpRequest &request, const Route &route,
+    const ICommandGate &gate);
 
 /// The reason token of a refused body.
 [[nodiscard]] std::string_view requestErrorToken(BodyRule rule,

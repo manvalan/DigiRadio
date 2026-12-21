@@ -547,7 +547,9 @@ add_library(net_api
   ../components/net_api/src/tuner_request_codec.cpp
   ../components/net_api/src/audio_serialize_codec.cpp
   ../components/net_api/src/audio_parse_codec.cpp
-  ../components/net_api/src/endpoint_answers.cpp)
+  ../components/net_api/src/endpoint_answers.cpp
+  ../components/net_api/src/tuner_query_endpoints.cpp
+  ../components/net_api/src/tuner_command_endpoints.cpp)
 target_include_directories(net_api PUBLIC ../components/net_api/include)
 target_link_libraries(net_api PUBLIC commands boot_core)
 
@@ -604,3 +606,11 @@ add_test(NAME http_unavailable_tests COMMAND http_unavailable_tests)
 add_executable(endpoint_answers_tests net_api/endpoint_answers_tests.cpp)
 target_link_libraries(endpoint_answers_tests PRIVATE net_api GTest::gtest_main)
 add_test(NAME endpoint_answers_tests COMMAND endpoint_answers_tests)
+
+add_executable(tuner_query_endpoint_tests net_api/tuner_query_endpoint_tests.cpp)
+target_link_libraries(tuner_query_endpoint_tests PRIVATE net_api GTest::gtest_main)
+add_test(NAME tuner_query_endpoint_tests COMMAND tuner_query_endpoint_tests)
+
+add_executable(tuner_command_endpoint_tests net_api/tuner_command_endpoint_tests.cpp)
+target_link_libraries(tuner_command_endpoint_tests PRIVATE net_api GTest::gtest_main)
+add_test(NAME tuner_command_endpoint_tests COMMAND tuner_command_endpoint_tests)

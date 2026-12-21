@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9F64-77A3-7FFD-6C57
+// uses-cert: stamp-file GOLD 90FA-D401-EDB1-863E
 /// @file
 /// The HTTP answers the application endpoints share.
 
@@ -10,6 +10,7 @@
 
 #include "api/json_keys.hpp"
 #include "api/status_answers.hpp"
+#include "boot/endpoint_response.hpp"
 
 namespace api {
 
@@ -47,6 +48,20 @@ boot::HttpResponse errorResponse(HttpStatus status, std::string_view reason)
 }
 
 }  // namespace
+
+// uses-cert: stamp GOLD 35FC-F975-1991-17F7
+std::optional<boot::HttpResponse> refusalOf(const boot::HttpRequest &request,
+                                            const Route &route,
+                                            const ICommandGate &gate)
+{
+    if (request.method != route.method) {
+        return boot::notServedResponse();
+    }
+    if (gate.verdict(route.command) != commands::Verdict::Allowed) {
+        return forbiddenResponse();
+    }
+    return std::nullopt;
+}
 
 // uses-cert: stamp GOLD 649A-8C2A-65B9-BF96
 std::string_view requestErrorToken(BodyRule rule, ApiError error)
