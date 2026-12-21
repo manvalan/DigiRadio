@@ -214,5 +214,56 @@ constexpr auto kDelayCount = std::to_array<std::uint8_t>({0x00, 0xFF});
 /// PLL values that must not pass: silent chip and a neighbour of the lock.
 constexpr auto kBadPllValues =
     std::to_array<std::uint16_t>({kSilentLow, kSilentHigh, kNearLocked});
+/// Cells of program v5 written by the audio controls, repeated on purpose.
+constexpr std::uint16_t kSourceSelectCell = 1348;
+constexpr std::uint16_t kSourceMuteLeftCell = 96;
+constexpr std::uint16_t kSourceMuteRightCell = 93;
+constexpr std::uint16_t kMasterVolLeftCell = 1198;
+constexpr std::uint16_t kMasterVolRightCell = 1170;
+constexpr std::uint16_t kLoudnessCell = 1210;
+
+/// Volumes in dB given to the controls, and the step limit between writes.
+constexpr double kStartDb = -6.0;
+constexpr double kMidDb = -30.0;
+constexpr double kFullDb = 0.0;
+constexpr double kAboveFullDb = 1.0;
+constexpr double kFloorDb = -80.0;
+constexpr double kBelowFloorDb = -100.0;
+constexpr double kBetweenStepsDb = -10.0;
+constexpr double kStepLimitDb = 3.0;
+
+/// Ratio of one 3 dB step, with a margin for the rounding of the words.
+constexpr double kStepRatioLimit = 1.4126;
+
+/// Words of the volume cells: 0 dB, the export default and silence.
+constexpr std::int32_t kStartWord = 0x00804DCE;
+constexpr std::int32_t kSilenceWord = 0;
+
+/// Waits of the controls, in milliseconds.
+constexpr std::uint32_t kSettleWaitMs = 1;
+constexpr std::uint32_t kStepWaitMs = 20;
+constexpr std::uint32_t kMuteWaitMs = 20;
+
+/// Bus writes of a one-word safeload, and safeloads of one volume step.
+constexpr std::size_t kWritesPerSafeload = 3;
+constexpr std::size_t kSafeloadsPerStep = 3;
+/// Steps from -6 dB to -30 dB.
+constexpr std::size_t kStepsToMid = 8;
+
+/// Index words of the sources, as README "Selection" gives them.
+constexpr std::int32_t kRadioIndex = 0;
+constexpr std::int32_t kBluetoothIndex = 1;
+constexpr std::int32_t kBeepIndex = 2;
+constexpr std::int32_t kEsp32Index = 3;
+
+/// Bus call inside the second volume step: the right channel's trigger.
+constexpr std::size_t kSecondStepRightTrigger = 15;
+
+/// Bits of one byte on the wire.
+constexpr unsigned kByteWidth = 8;
+
+/// Wire bytes of kSafeloadParameter and of a word count of one.
+constexpr std::array<std::uint8_t, 4> kParameterBytes{0x00, 0x00, 0x01, 0x23};
+constexpr std::array<std::uint8_t, 4> kOneWordBytes{0x00, 0x00, 0x00, 0x01};
 
 }  // namespace dsp::test

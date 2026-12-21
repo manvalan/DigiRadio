@@ -19,6 +19,7 @@
 #include "dsp/analog_power.hpp"
 #include "dsp/dsp_delay.hpp"
 #include "dsp/dsp_pins.hpp"
+#include "dsp/run_state.hpp"
 
 namespace dsp::fakes {
 
@@ -199,6 +200,22 @@ public:
 
 private:
     bool on_ = true;
+};
+
+/// Core that is running until a test stops it.
+// uses-cert: stamp GOLD 09BE-DD4A-2B48-7CD6
+class FakeRunState : public IDspRunState {
+public:
+    /// Models a stopped core.
+    // uses-cert: stamp GOLD AA07-9E41-207A-37A2
+    void stop() noexcept { running_ = false; }
+
+    /// Run state of the core.
+    // uses-cert: stamp GOLD 9F2F-CD59-AF34-CB30
+    [[nodiscard]] bool running() const override { return running_; }
+
+private:
+    bool running_ = true;
 };
 
 }  // namespace dsp::fakes
