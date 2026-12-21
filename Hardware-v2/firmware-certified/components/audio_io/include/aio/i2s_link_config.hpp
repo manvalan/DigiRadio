@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 93B0-B38A-F489-DCDE
+// uses-cert: stamp-file GOLD F149-6C98-5BFE-C242
 /// @file
 /// Validated pins and format of the I2S link.
 #pragma once
@@ -24,11 +24,13 @@ struct I2sGpioNumbers {
 enum class I2sConfigError : std::uint8_t {
     /// Two lines share one GPIO.
     DuplicatePin,
+    /// A line is not among the pins of the analog domain.
+    NotAnalogDomainPin,
 };
 
 /// Pins and sample rate of a link that may be opened. Only the factories
 /// build one, so every instance is valid.
-// uses-cert: stamp GOLD 8A52-9F1F-9BC5-A6C6
+// uses-cert: stamp GOLD C570-23EE-6D08-EAFF
 class I2sLinkConfig {
 public:
     /// Configuration of the DigiRadio v2 board.
