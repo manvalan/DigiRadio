@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4F27-AA92-79D7-2FE6
+// uses-cert: stamp-file GOLD D83A-522A-F673-BA84
 /// @file
 /// Change of the audio source.
 
@@ -32,7 +32,7 @@ std::expected<void, SourceError> SourceSelector::select(AudioSource source)
 // uses-cert: stamp GOLD 42CC-E95E-C070-30CD
 AudioSource SourceSelector::current() const noexcept { return current_; }
 
-// uses-cert: stamp GOLD 28D5-D9C5-D198-7CC0
+// uses-cert: stamp GOLD FE8E-52BA-7851-D1F0
 std::expected<void, SourceError> SourceSelector::switchMuted(
     AudioSource source)
 {
@@ -40,9 +40,12 @@ std::expected<void, SourceError> SourceSelector::switchMuted(
     if (routed) {
         current_ = source;
     }
-    static_cast<void>(mute_.unmute());
+    const auto unmuted = mute_.unmute();
     if (!routed) {
         return std::unexpected(SourceError::RouteFailed);
+    }
+    if (!unmuted) {
+        return std::unexpected(SourceError::UnmuteFailed);
     }
     return {};
 }
