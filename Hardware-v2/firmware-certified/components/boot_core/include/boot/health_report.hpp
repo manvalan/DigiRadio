@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C058-2ED6-C85D-29C5
+// uses-cert: stamp-file GOLD 7268-FDE2-F5CC-30D8
 /// @file
 /// Everything the health endpoint reports, gathered as plain values.
 #pragma once
@@ -13,7 +13,6 @@
 #include "boot/network_stack_status.hpp"
 #include "boot/reset_history.hpp"
 #include "boot/roam_types.hpp"
-#include "boot/safe_return_status.hpp"
 #include "boot/slot_info.hpp"
 
 namespace boot {
@@ -28,7 +27,7 @@ struct BuildInfo {
 /// Facts about the slots that the health card shows: the running slot and
 /// whether a safe image is present on the other one.
 /// A plain value, grouped so that the report keeps its field count small.
-// uses-cert: stamp GOLD 55FD-2BE4-9B5B-EC03
+// uses-cert: stamp GOLD DEDF-4C89-6D04-6F3E
 struct SlotFacts {
     /// Index of the slot the running firmware was started from.
     std::uint8_t index;
@@ -36,8 +35,6 @@ struct SlotFacts {
     SlotContent content;
     /// True when a safe image is present on the other slot.
     bool safeAvailable;
-    /// Whether a return to the safe image failed in this boot.
-    SafeReturnStatus safeReturn = SafeReturnStatus::NotFailed;
 };
 
 /// The radio side of the health card: the link, the roaming and the BLE.

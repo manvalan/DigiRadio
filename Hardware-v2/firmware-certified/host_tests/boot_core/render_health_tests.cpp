@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 46F1-ACA8-611A-87CA
+// uses-cert: stamp-file GOLD F99A-CF75-5A90-E0D7
 /// @file
 /// Host tests of the JSON rendering of the health report.
 
@@ -135,22 +135,6 @@ void appendIdleRadio(std::vector<std::string>& members)
                              quoted(boot::kJsonBleNotStarted)));
 }
 
-/// Adds the members of a board that has nothing to recover from.
-// uses-cert: stamp GOLD A90F-307C-5D9B-ED49
-void appendHealthyRecovery(std::vector<std::string>& members)
-{
-    members.push_back(member(boot::kJsonConfirmedField, boot::kJsonFalse));
-    members.push_back(member(boot::kJsonHistoryWriteField,
-                             quoted(boot::kJsonHistoryOk)));
-    members.push_back(member(boot::kJsonHistoryErrorField, boot::kJsonNull));
-    members.push_back(member(boot::kJsonSafeSlotField, boot::kJsonTrue));
-    members.push_back(member(boot::kJsonSafeReturnFailedField,
-                             boot::kJsonFalse));
-    members.push_back(member(boot::kJsonResetReasonField,
-                             quoted(boot::kJsonResetPowerOn)));
-    members.push_back(member(boot::kJsonAbnormalCountField, "0"));
-}
-
 /// Build information of the sample firmware.
 // uses-cert: stamp GOLD B8F7-7B1A-E0B2-7691
 boot::BuildInfo sampleBuild()
@@ -180,7 +164,7 @@ std::string wifiMembers(const char* wifi, const char* state)
 }  // namespace
 
 /// Every field of the health card is present, in the card order.
-// uses-cert: stamp GOLD 2E50-EBDF-FA44-4C63
+// uses-cert: stamp GOLD B8FE-2FB7-1A32-A6C8
 TEST(HealthRender, RendersEveryFieldOfTheCard)
 {
     std::vector<std::string> members{
@@ -193,8 +177,14 @@ TEST(HealthRender, RendersEveryFieldOfTheCard)
         member(boot::kJsonWifiStateField,
                quoted(boot::kJsonWifiStateConnected)),
         member(boot::kJsonHttpField, boot::kJsonTrue),
+        member(boot::kJsonConfirmedField, boot::kJsonFalse),
+        member(boot::kJsonHistoryWriteField, quoted(boot::kJsonHistoryOk)),
+        member(boot::kJsonHistoryErrorField, boot::kJsonNull),
+        member(boot::kJsonSafeSlotField, boot::kJsonTrue),
+        member(boot::kJsonResetReasonField,
+               quoted(boot::kJsonResetPowerOn)),
+        member(boot::kJsonAbnormalCountField, "0"),
     };
-    appendHealthyRecovery(members);
     appendIdleRadio(members);
     const std::string expected = object(members);
     EXPECT_EQ(boot::renderHealth(healthyReport(), sampleBuild()), expected);
@@ -429,16 +419,4 @@ TEST(HealthRender, RanksTheWifiStates)
             boot::renderHealth(wifiReport(conditions), sampleBuild());
         EXPECT_NE(json.find(expected), std::string::npos) << expected;
     }
-}
-
-/// A failed return to the safe image is shown as true.
-// uses-cert: stamp GOLD CD00-5E47-4737-D739
-TEST(HealthRender, ReportsFailedSafeReturn)
-{
-    boot::HealthReport report = healthyReport();
-    report.slot.safeReturn = boot::SafeReturnStatus::Failed;
-    const std::string json = boot::renderHealth(report, sampleBuild());
-    EXPECT_NE(json.find(member(boot::kJsonSafeReturnFailedField,
-                               boot::kJsonTrue)),
-              std::string::npos);
 }

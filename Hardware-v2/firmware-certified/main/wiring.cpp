@@ -1,9 +1,11 @@
-// uses-cert: stamp-file GOLD D2EB-6427-FC1F-3800
+// uses-cert: stamp-file GOLD 2ED6-7A34-B79A-AC02
 /// @file
 /// Construction of the boot path groups, in dependency order, and the start
 /// of the boot once every group exists.
 
 #include "wiring.hpp"
+
+#include <array>
 
 #include "boot/wifi_roam_constants.hpp"
 #include "firmware_constants.hpp"
@@ -35,7 +37,7 @@ boot_shell::LiveSources liveSources(const SupervisionParts& parts)
 
 /// Records of the health: guard, history, slots, image state and what the
 /// start published.
-// uses-cert: stamp GOLD 4230-FF01-9386-0A40
+// uses-cert: stamp GOLD B585-C796-8EF7-FB4A
 boot_shell::RecordSources recordSources(
     const SupervisionParts& parts, const boot::IBootStateQuery& image)
 {
@@ -43,8 +45,7 @@ boot_shell::RecordSources recordSources(
         parts.persistence.guard, parts.persistence.history,
         parts.persistence.table, image,
         parts.maintenance.start.wifiPresence,
-        parts.maintenance.start.stackStatus,
-        parts.maintenance.start.safeReturn};
+        parts.maintenance.start.stackStatus};
 }
 
 /// Collaborators of the network start: the stack, the stored credentials,
@@ -77,6 +78,16 @@ boot_shell::PeriodicPlan blePlan()
         boot_shell::kBleTaskId, boot_shell::kBleTaskName,
         boot_shell::kBleTaskStackWords, boot_shell::kBleTaskPriority,
         boot_shell::kBleSamplePeriodMs};
+}
+
+/// Sections of the health card. A refused list leaves the card without
+/// them: the health route must answer in any case.
+// uses-cert: stamp GOLD 7C63-9C4C-EA7E-95DD
+boot::HealthSections healthSections(const boot::IHealthSection& recovery)
+{
+    const std::array<const boot::IHealthSection*, 1> list{&recovery};
+    return boot::HealthSections::create(list).value_or(
+        boot::HealthSections{});
 }
 
 }  // namespace
@@ -122,10 +133,12 @@ Roaming::Roaming(RadioSeams& radio, boot_shell::WifiStation& station,
 
 /// The web side reads the health through the bridge, bound later by the
 /// supervision that builds the health source.
-// uses-cert: stamp GOLD 3DC0-86CC-75FA-A859
+// uses-cert: stamp GOLD 22AA-36DF-2F41-1255
 Web::Web(Persistence& persistence, RadioSeams& radio, Roaming& roaming,
          Maintenance& maintenance)
-    : healthEndpoint(bridge, boot::BuildInfo{kFirmwareName}),
+    : recoverySection(maintenance.start.safeReturn),
+      healthEndpoint(bridge, boot::BuildInfo{kFirmwareName},
+                     healthSections(recoverySection)),
       recoveryEndpoint(persistence.table, persistence.control),
       upload(persistence.table, roaming.update, persistence.control),
       server(radio.http,

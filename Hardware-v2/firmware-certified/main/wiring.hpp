@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AE3D-D086-E9EB-8C50
+// uses-cert: stamp-file GOLD 9ACC-5242-3440-A688
 /// @file
 /// Composition root of the boot path: the ESP-IDF seams, the boot classes and
 /// the order in which they are wired. Each group is built from the groups
@@ -33,6 +33,7 @@
 #include "boot/ota_endpoint.hpp"
 #include "boot/periodic_compose.hpp"
 #include "boot/recovery_endpoint.hpp"
+#include "boot/recovery_section.hpp"
 #include "boot/roaming_service.hpp"
 #include "boot_shell/board_health_source.hpp"
 #include "boot_shell/clock_adapter.hpp"
@@ -261,7 +262,7 @@ struct Maintenance {
 
 /// HTTP side: the bridge the health route reads through, the three endpoints
 /// and the server that serves them.
-// uses-cert: stamp GOLD B010-25D6-68CA-A4B8
+// uses-cert: stamp GOLD 3ACC-2AD9-A992-3CB8
 struct Web {
     /// Builds the endpoints and the server over the persistence, the radio,
     /// the roaming whose update state wraps the upload sink, and the
@@ -271,6 +272,8 @@ struct Web {
 
     /// Health source the route reads; bound once the health source exists.
     boot_shell::HealthBridge bridge;
+    /// "recovery" section of the health route, which holds it.
+    boot::RecoverySection recoverySection;
     /// Health route, read-only.
     boot::HealthEndpoint healthEndpoint;
     /// Recovery route.

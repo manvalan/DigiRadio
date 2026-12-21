@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5C74-15FC-3D6A-1A80
+// uses-cert: stamp-file GOLD DBD1-4E38-D803-1C3B
 /// @file
 /// Syntax tokens, member names and value names of the JSON the device sends.
 #pragma once
@@ -70,9 +70,6 @@ constexpr char kJsonHistoryErrorField[] = "history_error";
 
 /// Member that tells whether a safe image is present.
 constexpr char kJsonSafeSlotField[] = "safe_slot_available";
-
-/// Member that tells whether a return to the safe image failed.
-constexpr char kJsonSafeReturnFailedField[] = "safe_return_failed";
 
 /// Member with the cause of the last reset.
 constexpr char kJsonResetReasonField[] = "reset_reason";

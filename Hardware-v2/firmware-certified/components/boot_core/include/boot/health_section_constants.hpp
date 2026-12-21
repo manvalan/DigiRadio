@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 05E5-663A-EE98-5C0E
+// uses-cert: stamp-file GOLD 051A-5FD2-609C-F63B
 /// @file
 /// Limits of the health sections and the names they cannot take.
 #pragma once
@@ -29,7 +29,6 @@ constexpr auto kReservedHealthNames = std::to_array<std::string_view>({
     kJsonHistoryWriteField,
     kJsonHistoryErrorField,
     kJsonSafeSlotField,
-    kJsonSafeReturnFailedField,
     kJsonResetReasonField,
     kJsonAbnormalCountField,
     kJsonRssiField,
