@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 925E-B779-850C-C5A4
+// uses-cert: stamp-file GOLD 0605-1AD3-0720-92BE
 /// @file
 /// Timing and policy values of the boot path.
 #pragma once
@@ -68,5 +68,14 @@ constexpr std::size_t kMaxSupervisedTasks = 4;
 
 /// Short pause between the reply to a restart request and the reboot.
 constexpr std::uint32_t kRestartDelayMs = 1000;
+
+/// Bytes of the factory identifier of the EEPROM U1, an EUI-64.
+constexpr std::size_t kEui64Bytes = 8;
+
+/// Value of every byte of an erased memory.
+constexpr std::uint8_t kErasedByte = 0xFF;
+
+/// Digits of the serial number, in upper case as the legacy firmware.
+constexpr char kSerialHexDigits[] = "0123456789ABCDEF";
 
 }  // namespace boot

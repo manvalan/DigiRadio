@@ -47,7 +47,8 @@ add_library(boot_core
   ../components/boot_core/src/endpoint_response.cpp
   ../components/boot_core/src/safe_slot.cpp
   ../components/boot_core/src/confirm_cycle.cpp
-  ../components/boot_core/src/application.cpp)
+  ../components/boot_core/src/application.cpp
+  ../components/boot_core/src/app_identity.cpp)
 target_include_directories(boot_core PUBLIC ../components/boot_core/include)
 
 add_executable(safe_image_scanner_tests boot_core/safe_image_scanner_tests.cpp)
@@ -619,3 +620,7 @@ add_test(NAME tuner_command_endpoint_tests COMMAND tuner_command_endpoint_tests)
 add_executable(audio_endpoint_tests net_api/audio_endpoint_tests.cpp)
 target_link_libraries(audio_endpoint_tests PRIVATE net_api GTest::gtest_main)
 add_test(NAME audio_endpoint_tests COMMAND audio_endpoint_tests)
+
+add_executable(app_identity_tests boot_core/app_identity_tests.cpp)
+target_link_libraries(app_identity_tests PRIVATE boot_core GTest::gtest_main)
+add_test(NAME app_identity_tests COMMAND app_identity_tests)

@@ -22,13 +22,13 @@
   "level": "gold",
   "summary": {
     "module": {
-      "gold": 470
+      "gold": 474
     },
     "class": {
-      "gold": 505
+      "gold": 508
     },
     "function": {
-      "gold": 1984
+      "gold": 1990
     }
   },
   "failures": {},
@@ -7892,6 +7892,110 @@
     },
     {
       "kind": "module",
+      "name": "components/boot_core/include/boot/app_identity.hpp",
+      "path": "components/boot_core/include/boot/app_identity.hpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        60
+      ],
+      "sha256": "385bee2ba7668db47a4210834fe6e844d4a48ca6128e1c0264db6bd2cdd9fa7c",
+      "metrics": {
+        "length_lines": 60,
+        "max_line_width": 78,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "B45E-7736-A9A1-5A84",
+      "children": [
+        {
+          "kind": "class",
+          "name": "boot::ChipStates",
+          "path": "components/boot_core/include/boot/app_identity.hpp",
+          "language": "cpp",
+          "lines": [
+            27,
+            34
+          ],
+          "sha256": "1d32c662d42b32340686ba77eaa007192d51b9d38b78457ae9cae7944e29f2b2",
+          "metrics": {
+            "field_count": 3,
+            "method_count": 0,
+            "length_lines": 8,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "7925-7AD2-89BB-E715",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "boot::AppIdentity",
+          "path": "components/boot_core/include/boot/app_identity.hpp",
+          "language": "cpp",
+          "lines": [
+            37,
+            42
+          ],
+          "sha256": "4d9ff308197a0cc7f1443587150a5049f1dd3a3905020dd2f27efd9f99c3bdff",
+          "metrics": {
+            "field_count": 2,
+            "method_count": 0,
+            "length_lines": 6,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "AC6B-99E7-1A46-B019",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "boot::IAppIdentitySource",
+          "path": "components/boot_core/include/boot/app_identity.hpp",
+          "language": "cpp",
+          "lines": [
+            47,
+            54
+          ],
+          "sha256": "67fc0bca6ae7967b9f464307cf2b8deb7be2fbb9fc181410a46bef496f0bd72e",
+          "metrics": {
+            "field_count": 0,
+            "method_count": 2,
+            "length_lines": 8,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "3A4B-6E4D-2E0F-E7A1",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "components/boot_core/include/boot/application.hpp",
       "path": "components/boot_core/include/boot/application.hpp",
       "language": "cpp",
@@ -8183,11 +8287,11 @@
       "language": "cpp",
       "lines": [
         2,
-        72
+        81
       ],
-      "sha256": "a9b1ab9982d673dfd0260a92d80b8c4e27b99ba3ffebc9537206c069290ba53f",
+      "sha256": "6e10db8c22ee640b6ce0c11e1d1982f6bf9ee4efecf234e7ddd9da770da2f4ec",
       "metrics": {
-        "length_lines": 71,
+        "length_lines": 80,
         "max_line_width": 79,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -8198,7 +8302,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "925E-B779-850C-C5A4",
+      "stamp": "0605-1AD3-0720-92BE",
       "children": []
     },
     {
@@ -11095,6 +11199,137 @@
           "level": "gold",
           "certified": true,
           "stamp": "E382-04B3-A792-B937",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/boot_core/src/app_identity.cpp",
+      "path": "components/boot_core/src/app_identity.cpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        42
+      ],
+      "sha256": "b8a83c7030d83c29396ea2d19d23659fe8495a8bb421c73340e2b5eb33c1e488",
+      "metrics": {
+        "length_lines": 42,
+        "max_line_width": 78,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "383F-7FB5-0322-6321",
+      "children": [
+        {
+          "kind": "function",
+          "name": "boot::isFilledWith",
+          "path": "components/boot_core/src/app_identity.cpp",
+          "language": "cpp",
+          "lines": [
+            15,
+            19
+          ],
+          "sha256": "52ec1d65076114b517518fdaead09002670bf3ad8605af50b5d2e262acfdfd22",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 5,
+            "max_line_width": 69,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "70DD-3D53-88B4-92DD",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "boot::isBlank",
+          "path": "components/boot_core/src/app_identity.cpp",
+          "language": "cpp",
+          "lines": [
+            22,
+            25
+          ],
+          "sha256": "fb9fcb6093e446dca01e72094b7cf8fb4c2f92604c49dfebec0044bfb8d5477a",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 1,
+            "length_lines": 4,
+            "max_line_width": 70,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "5399-1DD1-1E96-4D04",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "boot::serialNumberText",
+          "path": "components/boot_core/src/app_identity.cpp",
+          "language": "cpp",
+          "lines": [
+            29,
+            40
+          ],
+          "sha256": "b67d1bc0d99934e8c3670933b594e224281e8c1ee30e85da1e199fff3837a403",
+          "metrics": {
+            "cyclomatic_complexity": 4,
+            "parameter_count": 1,
+            "length_lines": 12,
+            "max_line_width": 78,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 2,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "4DBE-B7A6-E8CF-7DE1",
           "children": []
         }
       ]
@@ -50018,6 +50253,137 @@
     },
     {
       "kind": "module",
+      "name": "host_tests/boot_core/app_identity_tests.cpp",
+      "path": "host_tests/boot_core/app_identity_tests.cpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        32
+      ],
+      "sha256": "4503295a44d691a4b39aa5279b8b7d24aedf3b32608750aecc0447b3e70393e1",
+      "metrics": {
+        "length_lines": 32,
+        "max_line_width": 75,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "D58E-9768-A898-27CF",
+      "children": [
+        {
+          "kind": "function",
+          "name": "TEST(SerialNumberTest,IsTheEuiInUpperCaseHexadecimal)",
+          "path": "host_tests/boot_core/app_identity_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            13,
+            17
+          ],
+          "sha256": "144dbf75855c28f76862a7aa4e720064bc830b016a8e5cd97ce2b3acbe11b2a6",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 5,
+            "max_line_width": 60,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "0960-95FF-BDF9-A532",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(SerialNumberTest,IsEmptyWhenNotRead)",
+          "path": "host_tests/boot_core/app_identity_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            20,
+            23
+          ],
+          "sha256": "807b2b1b9bfd40a5ea75f01ce254a1c38691bc9723e493b7335db8f39fab4401",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 4,
+            "max_line_width": 56,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "FD58-E05C-789D-46AC",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(SerialNumberTest,IsEmptyWhenBlank)",
+          "path": "host_tests/boot_core/app_identity_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            26,
+            30
+          ],
+          "sha256": "f7a0d740a7f523065101d6c9ba1fcc96f51ae57dc7a1c2b726c8b5c5c163a32c",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 5,
+            "max_line_width": 65,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "27CA-36EC-548E-02F5",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "host_tests/boot_core/application_tests.cpp",
       "path": "host_tests/boot_core/application_tests.cpp",
       "language": "cpp",
@@ -57657,6 +58023,31 @@
           "children": []
         }
       ]
+    },
+    {
+      "kind": "module",
+      "name": "host_tests/boot_core/identity_test_constants.hpp",
+      "path": "host_tests/boot_core/identity_test_constants.hpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        23
+      ],
+      "sha256": "33e41b93db8dfaf7bdfff968d59540ba8d1b77d8a17dd511f202b52354a588d5",
+      "metrics": {
+        "length_lines": 23,
+        "max_line_width": 62,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "B455-7630-21DF-5FFF",
+      "children": []
     },
     {
       "kind": "module",
@@ -94460,5 +94851,5 @@
       ]
     }
   ],
-  "certificate_id": "1681-9001-311B-0528"
+  "certificate_id": "5C1D-6023-4968-AE48"
 }
