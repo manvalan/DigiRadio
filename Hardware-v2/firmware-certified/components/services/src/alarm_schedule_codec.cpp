@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D147-5832-C6E0-0BBC
+// uses-cert: stamp-file GOLD 1E92-3F29-1631-D086
 /// @file
 /// Byte layout of the stored alarms.
 
@@ -54,14 +54,12 @@ std::expected<void, AlarmBlobError> checkLength(
 }
 
 /// Checks the version first, then the length and the CRC-32.
-// uses-cert: stamp GOLD 2288-6B57-3D14-4271
+// uses-cert: stamp GOLD 1D44-228B-6715-98D8
 std::expected<void, AlarmBlobError> checkFrame(
     std::span<const std::uint8_t> bytes)
 {
-    if (bytes.empty()) {
-        return std::unexpected(AlarmBlobError::Corrupt);
-    }
-    if (bytes[kAlarmBlobVersionOffset] != kAlarmBlobVersion) {
+    if (!bytes.empty() &&
+        bytes[kAlarmBlobVersionOffset] != kAlarmBlobVersion) {
         return std::unexpected(AlarmBlobError::UnknownVersion);
     }
     if (const auto length = checkLength(bytes); !length) {

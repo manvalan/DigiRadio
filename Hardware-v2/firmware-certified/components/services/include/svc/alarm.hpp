@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 87C0-D6E0-6618-981A
+// uses-cert: stamp-file GOLD 4683-EEC1-C8B0-B207
 /// @file
 /// One alarm: what it does, when and how it sounds.
 #pragma once
@@ -33,9 +33,11 @@ enum class AlarmAction : std::uint8_t { TurnOn, TurnOff };
 enum class AlarmState : std::uint8_t { Enabled, Disabled };
 
 /// When an alarm fires, in local time.
-// uses-cert: stamp GOLD 1916-4D1F-5448-925B
+// uses-cert: stamp GOLD 2E8F-2CEB-7922-CC56
 struct AlarmTime {
+    /// 0 to kMaxAlarmHour.
     int hour{0};
+    /// 0 to kMaxAlarmMinute.
     int minute{0};
     /// Weekdays: bit 0 is Monday, bit 6 is Sunday; at least one.
     int daysMask{kAllWeekdaysMask};
@@ -53,13 +55,17 @@ struct AlarmSound {
 };
 
 /// The values asked for an alarm, not yet checked.
-// uses-cert: stamp GOLD A51D-8012-7DE1-003E
+// uses-cert: stamp GOLD 9706-94F9-5840-269F
 struct AlarmSpec {
+    /// Turn the radio on or off.
     AlarmAction action{AlarmAction::TurnOn};
+    /// A disabled alarm never fires.
     AlarmState state{AlarmState::Enabled};
+    /// When it fires.
     AlarmTime time{};
     /// What to tune; TurnOn needs it.
     std::optional<TuneTarget> station{};
+    /// Volume, duration and fade-in.
     AlarmSound sound{};
 };
 

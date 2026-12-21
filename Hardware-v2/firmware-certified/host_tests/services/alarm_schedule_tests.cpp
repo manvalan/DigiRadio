@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E314-608D-7FCF-1D3C
+// uses-cert: stamp-file GOLD 3EF0-1F7D-31D4-87FC
 /// @file
 /// Tests of the table of alarms and of what fires when.
 #include <gtest/gtest.h>
@@ -19,14 +19,21 @@ using svc::AlarmSchedule;
 using svc::AlarmScheduleError;
 
 /// An alarm that turns the radio off at that hour and minute of those days.
-// uses-cert: stamp GOLD C523-5923-EA02-B0C8
-Alarm alarmAt(int hour, int minute, int days = kEveryDay,
-              svc::AlarmState state = svc::AlarmState::Enabled)
+// uses-cert: stamp GOLD CCD6-66A9-1D91-AD0C
+Alarm alarmAt(int hour, int minute, int days = kEveryDay)
 {
     svc::AlarmSpec spec;
     spec.action = svc::AlarmAction::TurnOff;
-    spec.state = state;
     spec.time = {hour, minute, days};
+    return *Alarm::create(spec);
+}
+
+/// A disabled alarm of every day at that hour.
+// uses-cert: stamp GOLD C675-8292-680D-0D5D
+Alarm disabledAt(int hour)
+{
+    svc::AlarmSpec spec = alarmAt(hour, 0).spec();
+    spec.state = svc::AlarmState::Disabled;
     return *Alarm::create(spec);
 }
 
@@ -108,12 +115,12 @@ TEST(AlarmSchedule, GivesTheFirstOfTheDueAlarms)
     EXPECT_EQ(schedule.due({0, 1, 0}), 1U);
 }
 
-// uses-cert: stamp GOLD 3A71-6909-AC41-7F29
+// uses-cert: stamp GOLD EE1B-9286-A93E-C367
 TEST(AlarmSchedule, SkipsADisabledAlarmThatWouldBeDue)
 {
     AlarmSchedule schedule;
     EXPECT_TRUE(schedule.add(
-        alarmAt(kHour, 0, kEveryDay, svc::AlarmState::Disabled)));
+        disabledAt(kHour)));
     EXPECT_FALSE(schedule.due({0, kHour, 0}));
     EXPECT_TRUE(schedule.add(alarmAt(kHour, 0)));
     EXPECT_EQ(schedule.due({0, kHour, 0}), 1U);
@@ -130,13 +137,13 @@ std::pair<std::size_t, std::uint32_t> nextAt(const AlarmSchedule& schedule,
     return {found.index, found.minutesFromNow};
 }
 
-// uses-cert: stamp GOLD D930-706F-FBEB-5410
+// uses-cert: stamp GOLD 735D-3AC4-D446-CF8D
 TEST(AlarmSchedule, HasNoNextAlarmWhenNoneIsEnabled)
 {
     AlarmSchedule schedule;
     EXPECT_FALSE(schedule.next({0, 0, 0}));
     EXPECT_TRUE(schedule.add(
-        alarmAt(kHour, 0, kEveryDay, svc::AlarmState::Disabled)));
+        disabledAt(kHour)));
     EXPECT_FALSE(schedule.next({0, 0, 0}));
 }
 
