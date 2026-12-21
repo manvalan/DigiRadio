@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3496-8743-8F6D-A166
+// uses-cert: stamp-file GOLD B67B-7600-0D06-A357
 /// @file
 /// Value types of the HTTP requests and answers the boot path handles.
 #pragma once
@@ -23,7 +23,8 @@ enum class HttpStatus : std::uint16_t {
     Conflict = kHttpStatusConflict,
     PayloadTooLarge = kHttpStatusPayloadTooLarge,
     TooManyRequests = kHttpStatusTooManyRequests,
-    InternalError = kHttpStatusInternalError
+    InternalError = kHttpStatusInternalError,
+    ServiceUnavailable = kHttpStatusServiceUnavailable
 };
 
 /// A request as an endpoint sees it. The body is text; a firmware image is

@@ -22,13 +22,13 @@
   "level": "gold",
   "summary": {
     "module": {
-      "gold": 455
+      "gold": 456
     },
     "class": {
       "gold": 483
     },
     "function": {
-      "gold": 1928
+      "gold": 1929
     }
   },
   "failures": {},
@@ -9141,11 +9141,11 @@
       "language": "cpp",
       "lines": [
         2,
-        50
+        53
       ],
-      "sha256": "b8b65efe411aa2aca0d297d9a7a5af3de49ebbccc6cc3976a4146106bb2c97bc",
+      "sha256": "75677143c8e6668a5dcf85b04cca7a7504df9d927de0e318ba86b3126ac444af",
       "metrics": {
-        "length_lines": 49,
+        "length_lines": 52,
         "max_line_width": 77,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -9156,7 +9156,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "61C1-78B6-F701-44D7",
+      "stamp": "9ACE-4D97-97E3-0391",
       "children": []
     },
     {
@@ -9218,11 +9218,11 @@
       "language": "cpp",
       "lines": [
         2,
-        50
+        51
       ],
-      "sha256": "454a611a467e644f9fb1eb8cc88338a594d85914edb87dcbf01a874fc2d2ac9e",
+      "sha256": "dd080f17e9a63bd5fd172fe9bb26eb633f7b2d5cb97e891d3f46348220c2e8e6",
       "metrics": {
-        "length_lines": 47,
+        "length_lines": 48,
         "max_line_width": 75,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -9233,7 +9233,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "3496-8743-8F6D-A166",
+      "stamp": "B67B-7600-0D06-A357",
       "children": [
         {
           "kind": "class",
@@ -9241,8 +9241,8 @@
           "path": "components/boot_core/include/boot/http_types.hpp",
           "language": "cpp",
           "lines": [
-            32,
-            39
+            33,
+            40
           ],
           "sha256": "7232baf3f1e25f55db5764b87760561c6e3fe3f625f5ef5905b865fe953bb116",
           "metrics": {
@@ -9267,8 +9267,8 @@
           "path": "components/boot_core/include/boot/http_types.hpp",
           "language": "cpp",
           "lines": [
-            43,
-            48
+            44,
+            49
           ],
           "sha256": "4ecf65c4812e0d34feea1f3a3d254941c53cfdeb4c77aa1c381b09726694d873",
           "metrics": {
@@ -19933,11 +19933,11 @@
       "language": "cpp",
       "lines": [
         2,
-        40
+        41
       ],
-      "sha256": "3e2059778f1e2b00740366f93015a7fb837fb7dafcdb2c68b691ba01436af59a",
+      "sha256": "9a4aa6a5d983869668157ca102143720a085a1309a3b2383164132ea82995e77",
       "metrics": {
-        "length_lines": 38,
+        "length_lines": 39,
         "max_line_width": 76,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -19948,7 +19948,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "3B24-FB7B-E96D-06BE",
+      "stamp": "9925-D8E0-21E6-2E69",
       "children": [
         {
           "kind": "class",
@@ -32520,8 +32520,8 @@
       "path": "components/net_api/include/api/audio_control.hpp",
       "language": "cpp",
       "lines": [
-        1,
-        31
+        2,
+        33
       ],
       "sha256": "72ca6e0f08dd5d86bf392e4c41ece9e52da96810fd8736d77b94a291511ee97d",
       "metrics": {
@@ -32544,8 +32544,8 @@
           "path": "components/net_api/include/api/audio_control.hpp",
           "language": "cpp",
           "lines": [
-            17,
-            29
+            19,
+            31
           ],
           "sha256": "220ea94ac62d0cac8d39b9602426e8f68636abae1274ee3ca56144bf0a65fe76",
           "metrics": {
@@ -33156,8 +33156,8 @@
       "path": "components/net_api/include/api/port_failure.hpp",
       "language": "cpp",
       "lines": [
-        1,
-        25
+        2,
+        26
       ],
       "sha256": "95f698426e942a48c2c9a1a3f87646e18fa2c18465981e36827d62aca5bc1cfe",
       "metrics": {
@@ -33231,8 +33231,8 @@
       "path": "components/net_api/include/api/tuner_control.hpp",
       "language": "cpp",
       "lines": [
-        1,
-        46
+        2,
+        48
       ],
       "sha256": "06d198deeedd5594e539cf89e420037ab901f9b960bdcd73f546b6fa19b49048",
       "metrics": {
@@ -33255,8 +33255,8 @@
           "path": "components/net_api/include/api/tuner_control.hpp",
           "language": "cpp",
           "lines": [
-            19,
-            44
+            21,
+            46
           ],
           "sha256": "9cafa9de779d298d988240167f8d9b4a3e41ff9ecc2e0d941fe4b75e883c4745",
           "metrics": {
@@ -74632,6 +74632,67 @@
     },
     {
       "kind": "module",
+      "name": "host_tests/boot_shell/http_unavailable_tests.cpp",
+      "path": "host_tests/boot_shell/http_unavailable_tests.cpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        23
+      ],
+      "sha256": "fd6da7b199ef6a436c8f58e8aa9557cc64957e7a21bb5305a1387dde56fc0513",
+      "metrics": {
+        "length_lines": 23,
+        "max_line_width": 73,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "0636-479C-2947-1D1D",
+      "children": [
+        {
+          "kind": "function",
+          "name": "TEST",
+          "path": "host_tests/boot_shell/http_unavailable_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            14,
+            21
+          ],
+          "sha256": "17eb4cf9034e6ff51dc8af5a34854848924cde32a0b6e3540dbd334c521b2951",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 8,
+            "max_line_width": 73,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "A90D-C1AC-6FE6-3D15",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "host_tests/boot_shell/idf_boot_button_tests.cpp",
       "path": "host_tests/boot_shell/idf_boot_button_tests.cpp",
       "language": "cpp",
@@ -85294,8 +85355,8 @@
       "path": "host_tests/net_api/fake_audio_control.hpp",
       "language": "cpp",
       "lines": [
-        1,
-        66
+        2,
+        73
       ],
       "sha256": "0c320c15d93e5691c59e262e76e337cd8cd5ac893b50fba3817ec6bdf7649f00",
       "metrics": {
@@ -85318,8 +85379,8 @@
           "path": "host_tests/net_api/fake_audio_control.hpp",
           "language": "cpp",
           "lines": [
-            13,
-            30
+            15,
+            34
           ],
           "sha256": "c4a5c7578a36e4ba2759d5602e7edb4f952afb0d90553e43dbf5d230f0f2b700",
           "metrics": {
@@ -85343,8 +85404,8 @@
               "path": "host_tests/net_api/fake_audio_control.hpp",
               "language": "cpp",
               "lines": [
-                22,
-                22
+                25,
+                25
               ],
               "sha256": "44343b9e0c08ae0c465d97356d43111cb9be6dd0f7e8fdfec61dd87a81a73c69",
               "metrics": {
@@ -85378,8 +85439,8 @@
               "path": "host_tests/net_api/fake_audio_control.hpp",
               "language": "cpp",
               "lines": [
-                25,
-                29
+                29,
+                33
               ],
               "sha256": "bcb58a0d8b74cc08e3b628589700b30b49f66bd2336527a57d6757e4e52e1c09",
               "metrics": {
@@ -85415,8 +85476,8 @@
           "path": "host_tests/net_api/fake_audio_control.hpp",
           "language": "cpp",
           "lines": [
-            34,
-            64
+            39,
+            71
           ],
           "sha256": "29ffb86c410e46d122a1c9d49d7229722927452d4bfbe49d77fa6f7d3dd979c6",
           "metrics": {
@@ -85440,8 +85501,8 @@
               "path": "host_tests/net_api/fake_audio_control.hpp",
               "language": "cpp",
               "lines": [
-                45,
-                52
+                51,
+                58
               ],
               "sha256": "d0bd6f36a1c301461abd86e748b5690191782b627e7cc91f53c0db641dbf8a6d",
               "metrics": {
@@ -85475,8 +85536,8 @@
               "path": "host_tests/net_api/fake_audio_control.hpp",
               "language": "cpp",
               "lines": [
-                55,
-                63
+                62,
+                70
               ],
               "sha256": "695f61aec43198bda5b2288db30999d82fc8c98273239c5c11cc3e930c65ebd2",
               "metrics": {
@@ -85514,8 +85575,8 @@
       "path": "host_tests/net_api/fake_tuner_control.hpp",
       "language": "cpp",
       "lines": [
-        1,
-        122
+        2,
+        135
       ],
       "sha256": "407b8005f9297af71cd6be45147ca0fb9a0c57eeda191b1cb74f427a0f7a2f06",
       "metrics": {
@@ -85538,8 +85599,8 @@
           "path": "host_tests/net_api/fake_tuner_control.hpp",
           "language": "cpp",
           "lines": [
-            14,
-            49
+            16,
+            55
           ],
           "sha256": "6eed3b86ba280b3f515a2560bf46fd2d898d2a1a82350c933bf68fb974d56858",
           "metrics": {
@@ -85563,8 +85624,8 @@
               "path": "host_tests/net_api/fake_tuner_control.hpp",
               "language": "cpp",
               "lines": [
-                27,
-                27
+                30,
+                30
               ],
               "sha256": "44343b9e0c08ae0c465d97356d43111cb9be6dd0f7e8fdfec61dd87a81a73c69",
               "metrics": {
@@ -85598,8 +85659,8 @@
               "path": "host_tests/net_api/fake_tuner_control.hpp",
               "language": "cpp",
               "lines": [
-                30,
-                34
+                34,
+                38
               ],
               "sha256": "47be00740241d6f9e9f044a3578292d0f744069800c91df673f9d04a5c12d5d3",
               "metrics": {
@@ -85633,8 +85694,8 @@
               "path": "host_tests/net_api/fake_tuner_control.hpp",
               "language": "cpp",
               "lines": [
-                37,
-                41
+                42,
+                46
               ],
               "sha256": "1810d68f74c523d6a6e9b509fc80b9964a2b2d2f86e55a90a676fb3acb6ac1b3",
               "metrics": {
@@ -85668,8 +85729,8 @@
               "path": "host_tests/net_api/fake_tuner_control.hpp",
               "language": "cpp",
               "lines": [
-                44,
-                48
+                50,
+                54
               ],
               "sha256": "c40f70c4a7bda206f2a1422a3f3ce04f82120b80df11d4fabfb73f69739a8689",
               "metrics": {
@@ -85705,8 +85766,8 @@
           "path": "host_tests/net_api/fake_tuner_control.hpp",
           "language": "cpp",
           "lines": [
-            53,
-            120
+            60,
+            133
           ],
           "sha256": "f5ca73782efeac356efdf44cf012c7c316345029db7a4fb24f544e10498255f2",
           "metrics": {
@@ -85730,8 +85791,8 @@
               "path": "host_tests/net_api/fake_tuner_control.hpp",
               "language": "cpp",
               "lines": [
-                68,
-                72
+                76,
+                80
               ],
               "sha256": "4ab39398680ae29d5716bfda1ffdc90431f0e6222e8d39e0b4bfb9ec770ad20a",
               "metrics": {
@@ -85765,8 +85826,8 @@
               "path": "host_tests/net_api/fake_tuner_control.hpp",
               "language": "cpp",
               "lines": [
-                75,
-                80
+                84,
+                89
               ],
               "sha256": "d41b6658ad81e6d92b3dcaa46e762d09d4967b91bf926caae8ce57de5d2fb819",
               "metrics": {
@@ -85800,8 +85861,8 @@
               "path": "host_tests/net_api/fake_tuner_control.hpp",
               "language": "cpp",
               "lines": [
-                83,
-                91
+                93,
+                101
               ],
               "sha256": "19ec062c96c01d909735b8bc0aa6e633d65bff09d29ff48272ee5aaf17edc25c",
               "metrics": {
@@ -85835,8 +85896,8 @@
               "path": "host_tests/net_api/fake_tuner_control.hpp",
               "language": "cpp",
               "lines": [
-                94,
-                99
+                105,
+                110
               ],
               "sha256": "244db1c428aa180e3dd434f9b734766623603e8eaeccdbab43b875de8c1f53f5",
               "metrics": {
@@ -85870,8 +85931,8 @@
               "path": "host_tests/net_api/fake_tuner_control.hpp",
               "language": "cpp",
               "lines": [
-                104,
-                108
+                116,
+                120
               ],
               "sha256": "e299e5eebc35ca50e7a99dd0e7dd6e16663802d5ec8d4d834cb6e3935f89b694",
               "metrics": {
@@ -85905,8 +85966,8 @@
               "path": "host_tests/net_api/fake_tuner_control.hpp",
               "language": "cpp",
               "lines": [
-                113,
-                119
+                126,
+                132
               ],
               "sha256": "d576ae81870833bda1803611e6dd2d39e84c5e48154e02b7afd3b127bd84def5",
               "metrics": {
@@ -88332,8 +88393,8 @@
       "path": "host_tests/net_api/port_fakes_tests.cpp",
       "language": "cpp",
       "lines": [
-        1,
-        34
+        2,
+        37
       ],
       "sha256": "5aa774dda952780e2af931a2be4587734f17e17a262c7432acc8b78e13551c50",
       "metrics": {
@@ -88356,8 +88417,8 @@
           "path": "host_tests/net_api/port_fakes_tests.cpp",
           "language": "cpp",
           "lines": [
-            12,
-            20
+            14,
+            22
           ],
           "sha256": "82739e103ac41f343e3881d5a2d9dee6f2dcf1b223ecc0a469bf1f3fcd2852df",
           "metrics": {
@@ -88391,8 +88452,8 @@
           "path": "host_tests/net_api/port_fakes_tests.cpp",
           "language": "cpp",
           "lines": [
-            23,
-            32
+            26,
+            35
           ],
           "sha256": "2feaac08e55c84f8ff6b65698c2347ee5399cc04d536c8dceda7292a210b44b8",
           "metrics": {
@@ -91558,5 +91619,5 @@
       ]
     }
   ],
-  "certificate_id": "FB04-4BC4-F1C7-09F4"
+  "certificate_id": "768A-31D6-D063-DD7B"
 }

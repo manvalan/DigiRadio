@@ -593,3 +593,8 @@ add_test(NAME bt_power_tests COMMAND bt_power_tests)
 add_executable(port_fakes_tests net_api/port_fakes_tests.cpp)
 target_link_libraries(port_fakes_tests PRIVATE net_api GTest::gtest_main)
 add_test(NAME port_fakes_tests COMMAND port_fakes_tests)
+
+add_executable(http_unavailable_tests boot_shell/http_unavailable_tests.cpp)
+target_link_libraries(http_unavailable_tests PRIVATE boot_shell_fakes
+  GTest::gtest_main)
+add_test(NAME http_unavailable_tests COMMAND http_unavailable_tests)
