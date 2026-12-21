@@ -1,10 +1,11 @@
-// uses-cert: stamp-file GOLD 0008-471C-2DE4-97B6
+// uses-cert: stamp-file GOLD 66E5-513D-F9C3-A15F
 /// @file
 /// Tests of the stored form of the station list.
 #include <gtest/gtest.h>
 
 #include <cstddef>
 #include <cstdint>
+#include <optional>
 #include <string_view>
 #include <vector>
 
@@ -72,6 +73,13 @@ void expectRoundTrip(const StationList& list)
     for (std::size_t index = 0; index < list.stations().size(); ++index) {
         expectSame(decoded->stations()[index], list.stations()[index]);
     }
+}
+
+/// A DAB station with that target and no preset key.
+// uses-cert: stamp GOLD 0B03-FDDF-41CB-B13B
+svc::Station dabStation(svc::DabTarget target)
+{
+    return *svc::Station::dab(target, *svc::StationName::create(kName));
 }
 
 }  // namespace
@@ -166,5 +174,30 @@ TEST(StationBlobCodecTest, RoundTripsAnFmStation)
 {
     StationList list;
     ASSERT_TRUE(list.add(fmStation()).has_value());
+    expectRoundTrip(list);
+}
+
+/// A DAB station comes back with service and component.
+// uses-cert: stamp GOLD 143B-B27E-9207-F719
+TEST(StationBlobCodecTest, RoundTripsADabStationWithServiceAndComponent)
+{
+    StationList list;
+    ASSERT_TRUE(
+        list.add(dabStation({kDabIndex, kServiceId, kComponentId}))
+            .has_value());
+    expectRoundTrip(list);
+}
+
+/// Missing service and component stay missing, together or one at a time.
+// uses-cert: stamp GOLD D66C-1304-E103-0CB5
+TEST(StationBlobCodecTest, RoundTripsDabStationsWithoutServiceOrComponent)
+{
+    StationList list;
+    ASSERT_TRUE(list.add(dabStation({kLowestDabIndex})).has_value());
+    ASSERT_TRUE(
+        list.add(dabStation({kHighestDabIndex, kServiceId})).has_value());
+    ASSERT_TRUE(
+        list.add(dabStation({kDabIndex, std::nullopt, kComponentId}))
+            .has_value());
     expectRoundTrip(list);
 }

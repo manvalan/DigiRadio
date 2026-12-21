@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9460-8F54-E9FB-3C0D
+// uses-cert: stamp-file GOLD 3689-1C82-9921-5283
 /// @file
 /// Byte layout of the stored station list.
 
@@ -10,6 +10,7 @@
 #include <optional>
 #include <span>
 #include <string_view>
+#include <utility>
 #include <vector>
 
 #include "ble_maint/crc32.hpp"
@@ -132,8 +133,37 @@ std::expected<std::optional<PresetSlot>, StationError> slotAt(
     return PresetSlot::create(record[kStationSlotOffset]);
 }
 
+/// The optional field whose flag is at that offset, followed by its value.
+// uses-cert: stamp GOLD 1843-E7A9-D31A-F41F
+std::optional<std::uint32_t> optionalWordAt(
+    std::span<const std::uint8_t> record, std::size_t flagOffset)
+{
+    if (record[flagOffset] == 0) {
+        return std::nullopt;
+    }
+    return readWord(record.subspan(flagOffset + 1));
+}
+
+/// The DAB station of the record; an index beyond a byte is refused before
+/// it could be shortened into a valid one.
+// uses-cert: stamp GOLD 8EFF-A49D-6FC8-5683
+std::expected<Station, StationError> dabAt(
+    std::span<const std::uint8_t> record, const StationName& name,
+    std::optional<PresetSlot> slot)
+{
+    const std::uint32_t index =
+        readWord(record.subspan(kStationTargetOffset));
+    if (!std::in_range<std::uint8_t>(index)) {
+        return std::unexpected(StationError::OutOfRange);
+    }
+    return Station::dab({static_cast<std::uint8_t>(index),
+                         optionalWordAt(record, kStationHasSidOffset),
+                         optionalWordAt(record, kStationHasCidOffset)},
+                        name, slot);
+}
+
 /// The station of the record, through the checks of the Station factories.
-// uses-cert: stamp GOLD A4FD-FA93-090C-8355
+// uses-cert: stamp GOLD 4D43-9C8A-D05F-BE57
 std::expected<Station, StationError> stationAt(
     std::span<const std::uint8_t> record)
 {
@@ -143,6 +173,9 @@ std::expected<Station, StationError> stationAt(
     const auto slot = slotAt(record);
     if (!name || !slot) {
         return std::unexpected(name ? slot.error() : name.error());
+    }
+    if (record[kStationBandOffset] == static_cast<std::uint8_t>(Band::Dab)) {
+        return dabAt(record, *name, *slot);
     }
     return Station::fm(readWord(record.subspan(kStationTargetOffset)), *name,
                        *slot);
