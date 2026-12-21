@@ -11,7 +11,7 @@ list(APPEND srcs "src/playback_state.cpp"
      "src/playback_memory.cpp")
 
 # Source selection (10.7).
-list(APPEND srcs)
+list(APPEND srcs src/source_selector.cpp)
 
 idf_component_register(SRCS ${srcs} INCLUDE_DIRS "include"
                        PRIV_REQUIRES ble_maint)

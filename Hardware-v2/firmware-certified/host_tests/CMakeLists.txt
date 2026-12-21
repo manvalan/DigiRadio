@@ -577,3 +577,11 @@ target_link_libraries(playback_memory_tests PRIVATE svc_playback
 add_test(NAME playback_memory_tests COMMAND playback_memory_tests)
 
 # Source selection (10.7).
+add_library(svc_source
+  ../components/services/src/source_selector.cpp)
+target_include_directories(svc_source PUBLIC ../components/services/include)
+
+add_executable(source_selector_tests services/source_selector_tests.cpp)
+target_link_libraries(source_selector_tests PRIVATE svc_source
+  GTest::gtest_main)
+add_test(NAME source_selector_tests COMMAND source_selector_tests)
