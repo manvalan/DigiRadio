@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F9C2-FA89-42C4-01A8
+// uses-cert: stamp-file GOLD 4DFA-9FB2-88BC-7B78
 /// @file
 /// The ordered table of alarms.
 #pragma once
@@ -6,6 +6,7 @@
 #include <cstddef>
 #include <cstdint>
 #include <expected>
+#include <optional>
 #include <vector>
 
 #include "svc/alarm.hpp"
@@ -16,7 +17,7 @@ namespace svc {
 enum class AlarmScheduleError : std::uint8_t { Full, NotFound };
 
 /// At most kMaxAlarms alarms, in the order they were added.
-// uses-cert: stamp GOLD 7252-30CB-1D58-971E
+// uses-cert: stamp GOLD A9C9-EB65-8602-5B63
 class AlarmSchedule {
 public:
     /// The alarms, first to last.
@@ -33,6 +34,10 @@ public:
     /// Puts an alarm in place of the one at this position, or NotFound.
     [[nodiscard]] std::expected<void, AlarmScheduleError> replaceAt(
         std::size_t index, const Alarm& alarm);
+
+    /// The first alarm that fires in this very minute. It answers the same
+    /// for the whole minute: the caller remembers what it already served.
+    [[nodiscard]] std::optional<std::size_t> due(LocalTime now) const;
 
 private:
     std::vector<Alarm> alarms_;

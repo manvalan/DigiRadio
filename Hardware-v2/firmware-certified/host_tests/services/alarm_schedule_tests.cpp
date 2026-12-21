@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4314-E95A-E876-5CF4
+// uses-cert: stamp-file GOLD B71F-ECE8-489F-594A
 /// @file
 /// Tests of the table of alarms and of what fires when.
 #include <gtest/gtest.h>
@@ -78,6 +78,42 @@ TEST(AlarmSchedule, ReplacesTheAlarmAtAPosition)
     EXPECT_EQ(schedule.replaceAt(kCapacity, alarmAt(0, 0)).error(),
               AlarmScheduleError::NotFound);
     EXPECT_EQ(hours(schedule), (std::vector<int>{0, kHour, 2}));
+}
+
+// uses-cert: stamp GOLD 55A9-7EFC-A89E-B590
+TEST(AlarmSchedule, HasNothingDueWhenEmpty)
+{
+    EXPECT_FALSE(AlarmSchedule{}.due({0, 0, 0}));
+}
+
+// uses-cert: stamp GOLD 7A98-36DB-5080-0A98
+TEST(AlarmSchedule, IsDueOnlyInTheExactMinute)
+{
+    AlarmSchedule schedule;
+    EXPECT_TRUE(schedule.add(alarmAt(kHour, kMinute, kMondayOnly)));
+    EXPECT_EQ(schedule.due({0, kHour, kMinute}), 0U);
+    EXPECT_FALSE(schedule.due({0, kHour, kMinute - 1}));
+    EXPECT_FALSE(schedule.due({0, kHour, kMinute + 1}));
+    EXPECT_FALSE(schedule.due({kSunday, kHour, kMinute}));
+}
+
+// uses-cert: stamp GOLD 9F34-4280-52CE-7039
+TEST(AlarmSchedule, GivesTheFirstOfTheDueAlarms)
+{
+    AlarmSchedule schedule = three();
+    EXPECT_TRUE(schedule.add(alarmAt(1, 0)));
+    EXPECT_EQ(schedule.due({0, 1, 0}), 1U);
+}
+
+// uses-cert: stamp GOLD 3A71-6909-AC41-7F29
+TEST(AlarmSchedule, SkipsADisabledAlarmThatWouldBeDue)
+{
+    AlarmSchedule schedule;
+    EXPECT_TRUE(schedule.add(
+        alarmAt(kHour, 0, kEveryDay, svc::AlarmState::Disabled)));
+    EXPECT_FALSE(schedule.due({0, kHour, 0}));
+    EXPECT_TRUE(schedule.add(alarmAt(kHour, 0)));
+    EXPECT_EQ(schedule.due({0, kHour, 0}), 1U);
 }
 
 }  // namespace
