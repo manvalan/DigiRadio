@@ -33,7 +33,14 @@ add_library(boot_core
   ../components/boot_core/src/wifi_credentials.cpp
   ../components/boot_core/src/reconnect_policy.cpp
   ../components/boot_core/src/health_render.cpp
-  ../components/boot_core/src/json_writer.cpp)
+  ../components/boot_core/src/json_writer.cpp
+  ../components/boot_core/src/ota_endpoint.cpp
+  ../components/boot_core/src/recovery_endpoint.cpp
+  ../components/boot_core/src/health_endpoint.cpp
+  ../components/boot_core/src/endpoint_response.cpp
+  ../components/boot_core/src/safe_slot.cpp
+  ../components/boot_core/src/confirm_cycle.cpp
+  ../components/boot_core/src/application.cpp)
 target_include_directories(boot_core PUBLIC ../components/boot_core/include)
 
 add_executable(safe_image_scanner_tests boot_core/safe_image_scanner_tests.cpp)
@@ -98,6 +105,34 @@ add_test(NAME render_health_tests COMMAND render_health_tests)
 add_executable(http_types_tests boot_core/http_types_tests.cpp)
 target_link_libraries(http_types_tests PRIVATE boot_core GTest::gtest_main)
 add_test(NAME http_types_tests COMMAND http_types_tests)
+
+add_executable(http_constants_tests boot_core/http_constants_tests.cpp)
+target_link_libraries(http_constants_tests PRIVATE boot_core GTest::gtest_main)
+add_test(NAME http_constants_tests COMMAND http_constants_tests)
+
+add_executable(ota_endpoint_tests boot_core/ota_endpoint_tests.cpp)
+target_link_libraries(ota_endpoint_tests PRIVATE boot_core GTest::gtest_main)
+add_test(NAME ota_endpoint_tests COMMAND ota_endpoint_tests)
+
+add_executable(recovery_endpoint_tests boot_core/recovery_endpoint_tests.cpp)
+target_link_libraries(recovery_endpoint_tests PRIVATE boot_core GTest::gtest_main)
+add_test(NAME recovery_endpoint_tests COMMAND recovery_endpoint_tests)
+
+add_executable(safe_slot_tests boot_core/safe_slot_tests.cpp)
+target_link_libraries(safe_slot_tests PRIVATE boot_core GTest::gtest_main)
+add_test(NAME safe_slot_tests COMMAND safe_slot_tests)
+
+add_executable(health_endpoint_tests boot_core/health_endpoint_tests.cpp)
+target_link_libraries(health_endpoint_tests PRIVATE boot_core GTest::gtest_main)
+add_test(NAME health_endpoint_tests COMMAND health_endpoint_tests)
+
+add_executable(confirm_cycle_tests boot_core/confirm_cycle_tests.cpp)
+target_link_libraries(confirm_cycle_tests PRIVATE boot_core GTest::gtest_main)
+add_test(NAME confirm_cycle_tests COMMAND confirm_cycle_tests)
+
+add_executable(application_tests boot_core/application_tests.cpp)
+target_link_libraries(application_tests PRIVATE boot_core GTest::gtest_main)
+add_test(NAME application_tests COMMAND application_tests)
 
 add_test(NAME partitions_match_firmware
   COMMAND ${CMAKE_COMMAND} -E compare_files

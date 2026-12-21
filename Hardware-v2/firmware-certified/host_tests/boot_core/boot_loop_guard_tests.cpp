@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A5A2-6670-4D7E-1F4C
+// uses-cert: stamp-file GOLD 3F96-6E16-1981-1207
 /// @file
 /// Host tests of the boot loop guard that counts abnormal resets in a row.
 
@@ -12,53 +12,16 @@
 #include "boot/boot_loop_guard.hpp"
 #include "boot/reset_history.hpp"
 #include "boot/reset_reason.hpp"
+#include "fakes.hpp"
 
 namespace {
 
 /// Abnormal boots in a row that still continue: one less than the limit.
 constexpr std::size_t kBootsBelowLimit = boot::kMaxAbnormalResets - 1;
 
-/// Reset history kept in memory, with switchable write failures.
-// uses-cert: stamp GOLD 4C88-F715-6378-0E5F
-class FakeResetHistory : public boot::IResetHistory {
-public:
-    /// Sets the cause of the reset that the next boot will see.
-    // uses-cert: stamp GOLD 8420-9964-204D-D0FA
-    void setLastReset(boot::ResetKind kind) noexcept { reset_ = kind; }
-
-    /// Makes every later write of the counter fail.
-    // uses-cert: stamp GOLD 414D-238D-9941-2AF3
-    void failWrites() noexcept { writesFail_ = true; }
-
-    /// Cause of the reset that started the current boot.
-    // uses-cert: stamp GOLD CB66-4EAF-1859-7482
-    boot::ResetKind lastReset() const noexcept override { return reset_; }
-
-    /// Abnormal resets in a row, as last stored.
-    // uses-cert: stamp GOLD 2496-91B1-0F04-4BAA
-    std::uint8_t abnormalCount() const noexcept override { return count_; }
-
-    /// Stores the counter unless writes were set to fail.
-    // uses-cert: stamp GOLD 4C3F-1DF1-FD8C-ED8E
-    std::expected<void, boot::HistoryError> storeAbnormalCount(
-        std::uint8_t count) noexcept override
-    {
-        if (writesFail_) {
-            return std::unexpected(boot::HistoryError::WriteFailed);
-        }
-        count_ = count;
-        return {};
-    }
-
-private:
-    boot::ResetKind reset_ = boot::ResetKind::PowerOn;
-    std::uint8_t count_ = 0;
-    bool writesFail_ = false;
-};
-
 /// Runs one boot after a reset of the given cause and returns its guard.
-// uses-cert: stamp GOLD 5D82-89F3-1D61-E269
-boot::BootLoopGuard bootAfter(FakeResetHistory& history,
+// uses-cert: stamp GOLD 07CB-F539-4AEF-54FB
+boot::BootLoopGuard bootAfter(fakes::FakeResetHistory& history,
                               boot::ResetKind kind)
 {
     history.setLastReset(kind);
@@ -68,8 +31,8 @@ boot::BootLoopGuard bootAfter(FakeResetHistory& history,
 }
 
 /// Runs the given number of boots after the same kind of reset.
-// uses-cert: stamp GOLD 273A-8C7A-58F1-3E73
-void repeatBoots(FakeResetHistory& history, boot::ResetKind kind,
+// uses-cert: stamp GOLD 4FAD-CB38-0376-DC00
+void repeatBoots(fakes::FakeResetHistory& history, boot::ResetKind kind,
                  std::size_t times)
 {
     for (std::size_t boot = 0; boot < times; ++boot) {
@@ -78,8 +41,8 @@ void repeatBoots(FakeResetHistory& history, boot::ResetKind kind,
 }
 
 /// Runs a boot that reaches the stability point and confirms itself.
-// uses-cert: stamp GOLD 9E26-01B5-7600-13F7
-void stableBoot(FakeResetHistory& history)
+// uses-cert: stamp GOLD B55E-EDF7-8425-E37D
+void stableBoot(fakes::FakeResetHistory& history)
 {
     boot::BootLoopGuard guard(history, boot::kMaxAbnormalResets);
     guard.onStable();
@@ -88,10 +51,11 @@ void stableBoot(FakeResetHistory& history)
 }  // namespace
 
 /// Fixture with an empty reset history.
-// uses-cert: stamp GOLD D9A1-15E3-50C2-095D
+// uses-cert: stamp GOLD C4DF-8580-DE78-A8F5
 class BootLoopGuardTest : public ::testing::Test {
 protected:
-    FakeResetHistory history_;
+    fakes::CallLog log_;
+    fakes::FakeResetHistory history_{log_};
 };
 
 // uses-cert: stamp GOLD 335F-7EBE-0ED8-7CB7

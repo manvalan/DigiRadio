@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD EB9F-65F9-8C3B-06FB
+// uses-cert: stamp-file GOLD 9C08-858D-5F92-BEB2
 /// @file
 /// Port and paths of the HTTP endpoints used by the boot path.
 #pragma once
@@ -13,8 +13,9 @@ constexpr std::uint16_t kHttpPort = 80;
 /// Endpoint that reports the state of the device.
 constexpr char kHealthPath[] = "/api/health";
 
-/// Endpoint that receives a new firmware image.
-constexpr char kOtaPath[] = "/api/ota";
+/// Endpoint that receives a new firmware image. Same path as the safe image,
+/// so one upload script serves both images.
+constexpr char kOtaPath[] = "/api/system/ota";
 
 /// Endpoint that asks the device to start the safe image.
 constexpr char kRecoveryPath[] = "/api/recovery/safe";

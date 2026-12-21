@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C049-0D82-1738-2C99
+// uses-cert: stamp-file GOLD 6986-670D-B6D5-845F
 /// @file
 /// Syntax tokens, member names and value names of the JSON the device sends.
 #pragma once
@@ -97,5 +97,84 @@ constexpr char kJsonResetBrownout[] = "brownout";
 
 /// Reset reason value of a cause the firmware does not know.
 constexpr char kJsonResetOther[] = "other";
+
+/// Member with the error code of a refused request.
+constexpr char kJsonErrorField[] = "error";
+
+/// Member with the human text of a refused request.
+constexpr char kJsonMessageField[] = "message";
+
+/// Member with the state of an accepted command.
+constexpr char kJsonStatusField[] = "status";
+
+/// Status of an accepted image or recovery: the board restarts.
+constexpr char kJsonStatusRestarting[] = "restarting";
+
+/// Error code: the production image runs and no safe image is reachable.
+constexpr char kErrorRebootIntoSafe[] = "reboot_into_safe_first";
+
+/// Text of the error code reboot_into_safe_first.
+constexpr char kMessageRebootIntoSafe[] = "riavvia nella build sicura";
+
+/// Error code: no safe image is on the flash to boot.
+constexpr char kErrorNoSafeImage[] = "no_safe_image";
+
+/// Text of the error code no_safe_image.
+constexpr char kMessageNoSafeImage[] = "nessuna immagine sicura da avviare";
+
+/// Error code: the upload declares no length.
+constexpr char kErrorSizeMissing[] = "size_missing";
+
+/// Text of the error code size_missing.
+constexpr char kMessageSizeMissing[] =
+    "dimensione immagine assente o zero";
+
+/// Error code: the image is larger than the slot.
+constexpr char kErrorSizeTooLarge[] = "size_too_large";
+
+/// Text of the error code size_too_large.
+constexpr char kMessageSizeTooLarge[] = "immagine oltre la capacita dello slot";
+
+/// Error code: the target slot changed between the choice and the write.
+constexpr char kErrorTargetChanged[] = "target_changed";
+
+/// Text of the error code target_changed.
+constexpr char kMessageTargetChanged[] = "slot di destinazione cambiato";
+
+/// Error code: a slot of the flash could not be read.
+constexpr char kErrorSlotTableFailed[] = "slot_table_failed";
+
+/// Text of the error code slot_table_failed.
+constexpr char kMessageSlotTableFailed[] = "lettura della tabella degli slot";
+
+/// Error code: the slot table describes an impossible layout.
+constexpr char kErrorSlotTableInvalid[] = "slot_table_invalid";
+
+/// Text of the error code slot_table_invalid.
+constexpr char kMessageSlotTableInvalid[] = "tabella degli slot non valida";
+
+/// Error code: the image could not be stored.
+constexpr char kErrorWriteFailed[] = "write_failed";
+
+/// Text of the error code write_failed.
+constexpr char kMessageWriteFailed[] = "scrittura del firmware fallita";
+
+/// Error code: the chosen slot could not be selected for the next boot.
+constexpr char kErrorActivationFailed[] = "activation_failed";
+
+/// Text of the error code activation_failed.
+constexpr char kMessageActivationFailed[] = "impossibile scegliere lo slot";
+
+/// Error code: the body stopped before the declared length.
+constexpr char kErrorBodyIncomplete[] = "body_incomplete";
+
+/// Text of the error code body_incomplete.
+constexpr char kMessageBodyIncomplete[] = "corpo della richiesta incompleto";
+
+/// Error code: the body is longer than its declared length.
+constexpr char kErrorBodyOverrun[] = "body_overrun";
+
+/// Text of the error code body_overrun.
+constexpr char kMessageBodyOverrun[] = "corpo oltre la dimensione dichiarata";
 
 }  // namespace boot
