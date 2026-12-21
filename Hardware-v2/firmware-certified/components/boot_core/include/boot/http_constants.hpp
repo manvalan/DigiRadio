@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5F3A-C02C-130E-1B3B
+// uses-cert: stamp-file GOLD 61C1-78B6-F701-44D7
 /// @file
 /// Port and paths of the HTTP endpoints used by the boot path.
 #pragma once
@@ -28,6 +28,12 @@ constexpr std::uint16_t kHttpStatusOk = 200;
 
 /// HTTP status code of a request that is malformed or misses its length.
 constexpr std::uint16_t kHttpStatusBadRequest = 400;
+
+/// HTTP status code of a request whose credentials are known and wrong.
+constexpr std::uint16_t kHttpStatusForbidden = 403;
+
+/// HTTP status code of a client that must wait before it tries again.
+constexpr std::uint16_t kHttpStatusTooManyRequests = 429;
 
 /// HTTP status code of a path that no endpoint serves.
 constexpr std::uint16_t kHttpStatusNotFound = 404;
