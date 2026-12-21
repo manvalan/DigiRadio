@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DDC1-E6F2-662B-BBF6
+// uses-cert: stamp-file GOLD 7464-A68F-6ED1-3E94
 /// @file
 /// Strict parsing of a probe request.
 #include "platform/probe_request.hpp"
@@ -15,11 +15,19 @@ namespace platform {
 
 namespace {
 
-/// Value of a text made only of one to kProbeMaxDigits decimal digits.
-// uses-cert: stamp GOLD 233F-559A-3A13-17A4
+/// False for an empty text and for a number written with a leading zero.
+// uses-cert: stamp GOLD 74FF-2D19-FF6F-BFF0
+bool hasCanonicalStart(std::string_view text)
+{
+    return !text.empty() && (text.size() == 1 || text.front() != '0');
+}
+
+/// Value of a canonical decimal text: one to kProbeMaxDigits digits, with
+/// no leading zero unless the text is just "0".
+// uses-cert: stamp GOLD B020-2B98-B91A-C04C
 std::optional<std::uint32_t> parseDecimal(std::string_view text)
 {
-    if (text.empty() || text.size() > kProbeMaxDigits) {
+    if (text.size() > kProbeMaxDigits || !hasCanonicalStart(text)) {
         return std::nullopt;
     }
     std::uint32_t value = 0;
@@ -43,12 +51,12 @@ std::optional<std::uint8_t> parseGpio(std::string_view text)
     return static_cast<std::uint8_t>(*value);
 }
 
-/// The level named by a text of exactly one digit, low or high.
-// uses-cert: stamp GOLD 0839-61E1-D146-0B94
+/// The level named by the text, low or high.
+// uses-cert: stamp GOLD BDD3-18D2-C59C-A918
 std::optional<std::uint8_t> parseLevel(std::string_view text)
 {
     const auto value = parseDecimal(text);
-    if (text.size() != 1 || !value
+    if (!value
         || (*value != kProbeLevelLow && *value != kProbeLevelHigh)) {
         return std::nullopt;
     }

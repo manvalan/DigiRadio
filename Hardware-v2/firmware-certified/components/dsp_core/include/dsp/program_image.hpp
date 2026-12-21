@@ -35,7 +35,7 @@ struct ImageRecord {
 /// A valid image (format in dsp_image_constants.hpp). It only exists when
 /// every record passed the checks; it refers to the parsed bytes, which
 /// must outlive it.
-// uses-cert: stamp GOLD 3DDD-AFB0-748B-345B
+// uses-cert: stamp GOLD 07E2-BCD8-D4F7-EBE0
 class ProgramImage {
 public:
     /// Checks magic, version, count, sizes and target zones of the whole

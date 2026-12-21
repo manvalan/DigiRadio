@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0643-2087-C957-1A56
+// uses-cert: stamp-file GOLD 8A77-2E5D-C950-8B98
 /// @file
 /// Where the Bluetooth module (BT1058) is, shared between the service that
 /// drives it and the health card that shows it.
@@ -6,6 +6,7 @@
 
 #include <atomic>
 #include <cstdint>
+#include <string_view>
 
 namespace boot {
 
@@ -33,6 +34,9 @@ enum class BtStatus : std::uint8_t {
     /// The service was shut down.
     Stopped,
 };
+
+/// The name of the state, as the device sends it in JSON.
+[[nodiscard]] std::string_view btStatusName(BtStatus status) noexcept;
 
 /// The status of the Bluetooth module, written by its task and read by the
 /// HTTP task. A single atomic value, so that neither side waits for the other.

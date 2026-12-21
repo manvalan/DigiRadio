@@ -1,0 +1,52 @@
+// uses-cert: stamp-file GOLD 9479-5BAD-F1AE-761A
+/// @file
+/// Compact status of the device for the maintenance BLE: fixed members, no
+/// lists and no free text, so its length is bounded by construction.
+#pragma once
+
+#include <cstddef>
+#include <string>
+#include <string_view>
+
+#include "boot/health_report.hpp"
+
+namespace ble_maint {
+
+/// What the status says of one subsystem, as one letter: "-" Absent, "N"
+/// NotRun, "P" Passed, "F" Failed.
+enum class SubsystemState { Absent, NotRun, Passed, Failed };
+
+/// State of each subsystem. Absent until the build reports it.
+// uses-cert: stamp GOLD F397-3544-A6F8-39AA
+struct SubsystemStates {
+    /// Analog section.
+    SubsystemState analog = SubsystemState::Absent;
+    /// Audio DSP.
+    SubsystemState dsp = SubsystemState::Absent;
+    /// Radio receiver.
+    SubsystemState radio = SubsystemState::Absent;
+    /// Bluetooth module.
+    SubsystemState bt = SubsystemState::Absent;
+    /// Battery charger.
+    SubsystemState charge = SubsystemState::Absent;
+};
+
+/// What the status shows that the health report does not hold.
+// uses-cert: stamp GOLD 9EE2-E394-802B-C3AF
+struct CompactExtras {
+    /// Name or version of the firmware; only its start is shown.
+    std::string_view firmware;
+    /// State of the subsystems.
+    SubsystemStates subsystems{};
+};
+
+/// One flat JSON object of at most kBleStatusMaxBytes bytes. Pure: the same
+/// input always gives the same text.
+[[nodiscard]] std::string renderCompactStatus(const boot::HealthReport& report,
+                                              const CompactExtras& extras);
+
+/// Length of the longest status renderCompactStatus can give, computed from
+/// the longest value of every member.
+[[nodiscard]] std::size_t compactStatusWorstBytes() noexcept;
+
+}  // namespace ble_maint

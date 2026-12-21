@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B8A2-A09E-CA4E-6847
+// uses-cert: stamp-file GOLD 7096-8C3C-6639-8134
 /// @file
 /// ESP-IDF forwarders of the HTTP server seam: start, register, loopback GET.
 
@@ -15,6 +15,7 @@
 #include "boot_shell/esp_http_handler.hpp"
 #include "boot_shell/esp_result.hpp"
 #include "boot_shell/esp_values.hpp"
+#include "boot_shell/http_method_map.hpp"
 #include "boot_shell/idf_http_exchange.hpp"
 #include "boot_shell/shell_constants.hpp"
 #include "esp_http_client.h"
@@ -44,23 +45,25 @@ std::string loopbackUrl(std::uint16_t port, std::string_view path)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 42C5-5DA7-668C-7ADD
+// uses-cert: stamp GOLD 7605-BC2A-429C-E81B
 EspResult<void> IdfHttpApi::start(std::uint16_t port)
 {
     httpd_config_t config = HTTPD_DEFAULT_CONFIG();
     config.server_port = port;
     config.stack_size = kHttpServerStackBytes;
+    config.max_uri_handlers = kMaxUriHandlers;
     return statusOf(httpd_start(&server_, &config));
 }
 
-// uses-cert: stamp GOLD F1EB-81B9-48C9-4CE7
+// uses-cert: stamp GOLD A01B-0222-765B-E635
 EspResult<void> IdfHttpApi::registerRoute(std::string_view path,
                                           boot::HttpMethod method,
                                           IEspHttpHandler& handler)
 {
     httpd_uri_t uri{};
     uri.uri = path.data();
-    uri.method = method == boot::HttpMethod::Get ? HTTP_GET : HTTP_POST;
+    uri.method = methodValue<httpd_method_t>(method,
+                                             {HTTP_GET, HTTP_POST, HTTP_PUT});
     uri.handler = dispatchRequest;
     uri.user_ctx = &handler;
     return statusOf(httpd_register_uri_handler(server_, &uri));

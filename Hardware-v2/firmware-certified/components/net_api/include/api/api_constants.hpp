@@ -1,0 +1,174 @@
+// uses-cert: stamp-file GOLD A9AA-9CB7-8DBF-1580
+/// @file
+/// Limits and tokens of the JSON exchanged with the app.
+#pragma once
+
+#include <cstddef>
+#include <cstdint>
+
+namespace api {
+
+/// Bytes of the largest request body that is read.
+constexpr std::size_t kMaxBodyBytes = 2048;
+
+/// Deepest nesting of objects and arrays, the outer object included.
+constexpr std::size_t kMaxDepth = 4;
+
+/// Most members of one object.
+constexpr std::size_t kMaxMembers = 32;
+
+/// Token that opens a JSON object.
+constexpr char kObjectOpen = '{';
+
+/// Token that closes a JSON object.
+constexpr char kObjectClose = '}';
+
+/// Token that opens a JSON array.
+constexpr char kArrayOpen = '[';
+
+/// Token that closes a JSON array.
+constexpr char kArrayClose = ']';
+
+/// Token between two members or elements.
+constexpr char kItemSeparator = ',';
+
+/// Token between a member name and its value.
+constexpr char kNameSeparator = ':';
+
+/// Quote that opens and closes a JSON string.
+constexpr char kQuote = '"';
+
+/// Character that starts an escape inside a string.
+constexpr char kEscape = '\\';
+
+/// Letter of the escape written with a code point.
+constexpr char kUnicodeEscape = 'u';
+
+/// JSON literal of a true flag.
+constexpr char kTrueLiteral[] = "true";
+
+/// JSON literal of a false flag.
+constexpr char kFalseLiteral[] = "false";
+
+/// JSON literal of an absent value.
+constexpr char kNullLiteral[] = "null";
+
+/// Characters JSON allows between tokens.
+constexpr char kSpaces[] = " \t\r\n";
+
+/// Decimal digits of a number.
+constexpr char kDigits[] = "0123456789";
+
+/// First character a string may hold without an escape.
+constexpr unsigned char kFirstPlainCharacter = 0x20;
+
+/// Hexadecimal digits of a code point.
+constexpr std::size_t kCodePointDigits = 4;
+
+/// Base of the digits of a code point.
+constexpr int kHexBase = 16;
+
+/// First code point of the surrogates, which are refused.
+constexpr unsigned kSurrogateFirst = 0xD800;
+
+/// Last code point of the surrogates.
+constexpr unsigned kSurrogateLast = 0xDFFF;
+
+/// First code point that needs two UTF-8 bytes.
+constexpr unsigned kUtf8TwoByteFirst = 0x80;
+
+/// First code point that needs three UTF-8 bytes.
+constexpr unsigned kUtf8ThreeByteFirst = 0x800;
+
+/// Marker of the first byte of a two-byte UTF-8 sequence.
+constexpr unsigned kUtf8TwoByteLead = 0xC0;
+
+/// Marker of the first byte of a three-byte UTF-8 sequence.
+constexpr unsigned kUtf8ThreeByteLead = 0xE0;
+
+/// Marker of a UTF-8 continuation byte.
+constexpr unsigned kUtf8Continuation = 0x80;
+
+/// Payload bits of a UTF-8 continuation byte.
+constexpr unsigned kUtf8PayloadBits = 6;
+
+/// Mask of the payload of a UTF-8 continuation byte.
+constexpr unsigned kUtf8PayloadMask = 0x3F;
+
+/// Most decimals of a number that is written.
+constexpr int kMaxDecimals = 2;
+
+/// Most decimals of a number written finely, such as the Q of a filter.
+constexpr int kFineDecimals = 3;
+
+/// Room for the longest double written without exponent.
+constexpr std::size_t kDecimalBufferSize = 320;
+
+/// Start of the escape of a control character below 256.
+constexpr char kControlEscape[] = "\\u00";
+
+/// Digits of a hexadecimal number.
+constexpr char kHexDigits[] = "0123456789abcdef";
+
+/// Bounds of a whole number of a request, both accepted.
+// uses-cert: stamp GOLD 4F96-3A74-03D3-AD4F
+struct IntegerRange {
+    /// Smallest accepted value.
+    std::int64_t min;
+    /// Largest accepted value.
+    std::int64_t max;
+};
+
+/// Frequencies of a tune request, in kHz, as the legacy firmware.
+constexpr IntegerRange kFmKhzRange{64000, 108000};
+
+/// Indexes of the Band III ensembles.
+constexpr IntegerRange kDabIndexRange{0, 37};
+
+/// Values of the antenna capacitor override.
+constexpr IntegerRange kAntcapRange{0, 128};
+
+/// Identifiers of DAB services and components.
+constexpr IntegerRange kDabIdRange{0, UINT32_MAX};
+
+/// Whole numbers that fit 32 bits: frequencies, identifiers and positions
+/// of the station requests, which the station domain then checks.
+constexpr IntegerRange kWordRange{0, UINT32_MAX};
+
+/// Bounds of a decimal number of a request, both accepted.
+// uses-cert: stamp GOLD 5D7F-EE44-C8A5-791A
+struct DecimalRange {
+    /// Smallest accepted value.
+    double min;
+    /// Largest accepted value.
+    double max;
+};
+
+/// Gains and master volume, in dB, as the legacy firmware.
+constexpr DecimalRange kGainDbRange{-96, 12};
+
+/// Centre frequencies of the bands, in whole Hz.
+constexpr DecimalRange kEqCenterHzRange{20, 20000};
+
+/// Quality factors of the bands.
+constexpr DecimalRange kEqQRange{0.2, 10};
+
+/// Levels of the enhancements.
+constexpr IntegerRange kEnhanceLevelRange{0, 100};
+
+/// Bands of the equalizer.
+constexpr std::size_t kEqBandCount = 6;
+
+/// Longest time, in milliseconds, a port of the HTTP layer may take to
+/// answer. Implementers must respect it and answer Timeout past it, since a
+/// handler waits for its port calls only: one, or two for the station recall
+/// (see api/station_tune_endpoint.hpp).
+constexpr std::uint32_t kPortReplyTimeoutMs = 2000;
+
+/// Most checks of a diagnostic report.
+constexpr std::size_t kMaxDiagChecks = 32;
+
+/// Most task stacks of a diagnostic report.
+constexpr std::size_t kMaxDiagTasks = 16;
+
+}  // namespace api

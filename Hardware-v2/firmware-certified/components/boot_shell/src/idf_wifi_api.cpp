@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3AA1-2AB8-88D7-CBAA
+// uses-cert: stamp-file GOLD 5966-00D4-7584-E2A1
 /// @file
 /// ESP-IDF forwarders of the Wi-Fi station seam. Each method is a short run
 /// of ESP-IDF calls; no event handler is registered.
@@ -18,7 +18,6 @@
 #include "boot_shell/esp_values.hpp"
 #include "boot_shell/esp_wifi_api.hpp"
 #include "boot_shell/idf_station_pin.hpp"
-#include "esp_event.h"
 #include "esp_netif.h"
 #include "esp_netif_ip_addr.h"
 #include "esp_wifi.h"
@@ -40,16 +39,13 @@ void copyInto(std::uint8_t (&field)[Size], std::string_view text) noexcept
     field[count] = 0;
 }
 
-/// Brings up the network interface, the event loop and the station netif.
-// uses-cert: stamp GOLD B11A-2268-2273-838E
-EspResult<void> startNetworking()
+/// Creates the station netif, once: a second creation aborts in ESP-IDF. The
+/// TCP/IP stack and the event loop are already up (NetworkStack).
+// uses-cert: stamp GOLD FF1C-05FD-BE09-6E98
+EspResult<void> createStationInterface()
 {
-    if (const EspCode code = esp_netif_init(); code != kEspOk) {
-        return std::unexpected(code);
-    }
-    if (const EspCode code = esp_event_loop_create_default();
-        code != kEspOk) {
-        return std::unexpected(code);
+    if (esp_netif_get_handle_from_ifkey(kStationInterfaceKey) != nullptr) {
+        return {};
     }
     if (esp_netif_create_default_wifi_sta() == nullptr) {
         return std::unexpected(kEspFail);
@@ -91,19 +87,19 @@ void applyJoinSettings(wifi_sta_config_t& sta)
 
 }  // namespace
 
-// uses-cert: stamp GOLD C79A-6DB6-7E38-F649
+// uses-cert: stamp GOLD FFD7-B302-7FBF-6B8B
 EspResult<void> IdfWifiApi::startStation()
 {
-    return startNetworking().and_then([] { return startRadio(); });
+    return createStationInterface().and_then([] { return startRadio(); });
 }
 
-// uses-cert: stamp GOLD 6B1A-CBBE-8531-7FDF
+// uses-cert: stamp GOLD C726-0223-D44F-01BD
 EspResult<void> IdfWifiApi::setTxPowerQuarterDbm(std::int8_t quarterDbm)
 {
     return statusOf(esp_wifi_set_max_tx_power(quarterDbm));
 }
 
-// uses-cert: stamp GOLD 1D17-2F6C-DD87-501D
+// uses-cert: stamp GOLD 514F-8F47-613F-D0BA
 EspResult<void> IdfWifiApi::configure(std::string_view ssid,
                                       std::string_view password)
 {
@@ -117,7 +113,7 @@ EspResult<void> IdfWifiApi::configure(std::string_view ssid,
     return statusOf(esp_wifi_set_config(WIFI_IF_STA, &config));
 }
 
-// uses-cert: stamp GOLD 94A7-A107-F035-7459
+// uses-cert: stamp GOLD 6EB8-D400-D7AF-C22E
 EspResult<void> IdfWifiApi::join()
 {
     if (const auto freed = clearPinnedNode(); !freed) {
@@ -126,7 +122,7 @@ EspResult<void> IdfWifiApi::join()
     return statusOf(esp_wifi_connect());
 }
 
-// uses-cert: stamp GOLD 8CEA-1D6A-2AC1-ED25
+// uses-cert: stamp GOLD 4642-054C-BAB9-0471
 std::string IdfWifiApi::ipAddress() const
 {
     esp_netif_t* netif = esp_netif_get_handle_from_ifkey(

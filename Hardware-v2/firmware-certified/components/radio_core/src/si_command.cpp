@@ -1,49 +1,14 @@
-// uses-cert: stamp-file GOLD 05F4-FFC0-5029-0C9C
+// uses-cert: stamp-file GOLD 6CE2-CC16-7A30-2BDA
 /// @file
 /// Bytes of the Si4684 commands.
 
 #include "radio/si_command.hpp"
 
+#include <utility>
+
+#include "command_bytes.hpp"
+
 namespace radio {
-
-namespace {
-
-/// Command that is the opcode and a zero ARG1.
-// uses-cert: stamp GOLD 66AE-E25E-1279-42E8
-SiCommand withoutArguments(std::uint8_t opcode) noexcept
-{
-    SiCommand command;
-    command.append(opcode);
-    command.append(kNoArgument);
-    return command;
-}
-
-/// Adds a 16-bit number, low byte first.
-// uses-cert: stamp GOLD 3486-A8C1-3E21-7602
-void appendLe16(SiCommand& command, std::uint16_t value) noexcept
-{
-    command.append(static_cast<std::uint8_t>(value & kByteMask));
-    command.append(static_cast<std::uint8_t>(value >> kBitsPerByte));
-}
-
-/// Adds a 32-bit number, low byte first.
-// uses-cert: stamp GOLD 3CA8-7C65-94CC-C5F8
-void appendLe32(SiCommand& command, std::uint32_t value) noexcept
-{
-    appendLe16(command, static_cast<std::uint16_t>(value & kHalfMask));
-    appendLe16(command, static_cast<std::uint16_t>(value >> kBitsPerHalf));
-}
-
-/// Adds count zero bytes.
-// uses-cert: stamp GOLD 41BD-28DA-A766-1B98
-void appendZeros(SiCommand& command, std::size_t count) noexcept
-{
-    for (std::size_t index = 0; index < count; ++index) {
-        command.append(0);
-    }
-}
-
-}  // namespace
 
 // uses-cert: stamp GOLD 6EFC-4708-6006-B550
 std::span<const std::uint8_t> SiCommand::bytes() const noexcept
@@ -99,12 +64,13 @@ SiCommand getSysState() noexcept
     return withoutArguments(kOpGetSysState);
 }
 
-// uses-cert: stamp GOLD B517-84D4-7202-4F5C
-SiCommand setProperty(std::uint16_t id, std::uint16_t value) noexcept
+// uses-cert: stamp GOLD 098B-E795-3E97-0975
+SiCommand setProperty(const Property& property) noexcept
 {
     SiCommand command = withoutArguments(kOpSetProperty);
-    appendLe16(command, id);
-    appendLe16(command, value);
+    appendLe16(command, std::to_underlying(property.id()));
+    command.append(std::to_integer<std::uint8_t>(property.value().low()));
+    command.append(std::to_integer<std::uint8_t>(property.value().high()));
     return command;
 }
 
