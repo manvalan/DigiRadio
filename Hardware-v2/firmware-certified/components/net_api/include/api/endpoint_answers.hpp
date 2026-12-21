@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D506-4D0A-CD6E-DACA
+// uses-cert: stamp-file GOLD C2B8-0A59-4CB6-4E46
 /// @file
 /// The HTTP answers the application endpoints share.
 #pragma once
@@ -15,7 +15,7 @@
 namespace api {
 
 /// Family of the port that failed; a time-out has its own status in each.
-enum class PortDomain { Tuner, Audio };
+enum class PortDomain { Tuner, Audio, Diagnostics };
 
 /// How the legacy firmware names the refusal of a request body.
 enum class BodyRule {
@@ -50,7 +50,8 @@ struct Route {
 [[nodiscard]] boot::HttpResponse requestErrorResponse(BodyRule rule,
                                                       ApiError error);
 
-/// Status and reason of a failed port call, from one table:
+/// Status and reason of a failed port call, from one table (Diagnostics
+/// answers as audio does):
 ///
 ///     failure      tuner  audio  reason
 ///     Unavailable  503    503    unavailable

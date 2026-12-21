@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AC8C-6249-503A-97D2
+// uses-cert: stamp-file GOLD FDA0-AFD1-42EE-9C32
 /// @file
 /// Limits and tokens of the JSON exchanged with the app.
 #pragma once
@@ -159,5 +159,11 @@ constexpr std::size_t kEqBandCount = 6;
 /// answer. Implementers must respect it and answer Timeout past it, since a
 /// handler calls its port once and waits for nothing else.
 constexpr std::uint32_t kPortReplyTimeoutMs = 2000;
+
+/// Most checks of a diagnostic report.
+constexpr std::size_t kMaxDiagChecks = 32;
+
+/// Most task stacks of a diagnostic report.
+constexpr std::size_t kMaxDiagTasks = 16;
 
 }  // namespace api
