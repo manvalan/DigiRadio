@@ -531,9 +531,14 @@ target_include_directories(bt_line_tests PRIVATE bt1058)
 add_library(net_api
   ../components/net_api/src/json_reader.cpp
   ../components/net_api/src/json_scan.cpp
-  ../components/net_api/src/json_text.cpp)
+  ../components/net_api/src/json_text.cpp
+  ../components/net_api/src/json_value.cpp)
 target_include_directories(net_api PUBLIC ../components/net_api/include)
 
 add_executable(json_reader_parse_tests net_api/json_reader_parse_tests.cpp)
 target_link_libraries(json_reader_parse_tests PRIVATE net_api GTest::gtest_main)
 add_test(NAME json_reader_parse_tests COMMAND json_reader_parse_tests)
+
+add_executable(json_object_tests net_api/json_object_tests.cpp)
+target_link_libraries(json_object_tests PRIVATE net_api GTest::gtest_main)
+add_test(NAME json_object_tests COMMAND json_object_tests)

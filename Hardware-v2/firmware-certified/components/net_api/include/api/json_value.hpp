@@ -1,36 +1,55 @@
-// uses-cert: stamp-file GOLD 2ED9-E6A2-DF39-B825
+// uses-cert: stamp-file GOLD 8434-A741-6E17-A655
 /// @file
 /// The values of a JSON body, seen as views on its text.
 #pragma once
 
+#include <cstddef>
+#include <cstdint>
+#include <expected>
 #include <string>
 #include <string_view>
 #include <utility>
 #include <vector>
+
+#include "api/api_error.hpp"
 
 namespace api {
 
 /// What a JSON value is.
 enum class JsonKind { Text, Number, True, False, Null, Object, Array };
 
+class JsonObject;
+class JsonArray;
+
 /// One value of a body. It views the text of the body, so it lives no
 /// longer than that text.
-// uses-cert: stamp GOLD E27B-E94D-82F7-F02A
+// uses-cert: stamp GOLD 9EA5-78C0-528A-AF63
 class JsonValue {
 public:
     /// Value of a kind; for a text the view excludes the quotes.
-    // uses-cert: stamp GOLD 8D6F-4715-44AC-0DCC
-    JsonValue(JsonKind kind, std::string_view raw) : kind_(kind), raw_(raw)
+        // uses-cert: stamp GOLD 8C63-7341-3D34-E327
+        JsonValue(JsonKind kind, std::string_view raw) : kind_(kind), raw_(raw)
     {
     }
 
-    /// What the value is.
-    // uses-cert: stamp GOLD B209-6EE7-D92C-1737
-    [[nodiscard]] JsonKind kind() const { return kind_; }
+    /// The decoded text. WrongType for another kind.
+    [[nodiscard]] std::expected<std::string, ApiError> asText() const;
 
-    /// The text of the value inside the body.
-    // uses-cert: stamp GOLD CE01-A973-10E5-0AC2
-    [[nodiscard]] std::string_view raw() const { return raw_; }
+    /// The whole number. WrongType for another kind or a number written
+    /// with a fraction or exponent; OutOfRange beyond 64 bits.
+    [[nodiscard]] std::expected<std::int64_t, ApiError> asInteger() const;
+
+    /// The number. WrongType for another kind; OutOfRange beyond double.
+    [[nodiscard]] std::expected<double, ApiError> asDecimal() const;
+
+    /// The flag. WrongType for another kind.
+    [[nodiscard]] std::expected<bool, ApiError> asBoolean() const;
+
+    /// The nested object. WrongType for another kind.
+    [[nodiscard]] std::expected<JsonObject, ApiError> asObject() const;
+
+    /// The list. WrongType for another kind.
+    [[nodiscard]] std::expected<JsonArray, ApiError> asArray() const;
 
 private:
     JsonKind kind_;
@@ -47,18 +66,77 @@ struct JsonMember {
 };
 
 /// An object of a body: its members, whose names are all different.
-// uses-cert: stamp GOLD 1254-E7B4-7C9C-924D
+// uses-cert: stamp GOLD C435-5989-8309-3427
 class JsonObject {
 public:
     /// Object with the members that were read.
-    // uses-cert: stamp GOLD BDD9-CB12-0CC7-0337
-    explicit JsonObject(std::vector<JsonMember> members)
+        // uses-cert: stamp GOLD E597-CBCC-2B8F-39B1
+        explicit JsonObject(std::vector<JsonMember> members)
         : members_(std::move(members))
     {
     }
 
+    /// The decoded text of a member. MissingField when it is absent.
+    [[nodiscard]] std::expected<std::string, ApiError> text(
+        std::string_view name) const;
+
+    /// The whole number of a member; see JsonValue::asInteger.
+    [[nodiscard]] std::expected<std::int64_t, ApiError> integer(
+        std::string_view name) const;
+
+    /// The number of a member; see JsonValue::asDecimal.
+    [[nodiscard]] std::expected<double, ApiError> decimal(
+        std::string_view name) const;
+
+    /// The flag of a member.
+    [[nodiscard]] std::expected<bool, ApiError> boolean(
+        std::string_view name) const;
+
+    /// The object nested in a member.
+    [[nodiscard]] std::expected<JsonObject, ApiError> object(
+        std::string_view name) const;
+
+    /// The list of a member.
+    [[nodiscard]] std::expected<JsonArray, ApiError> array(
+        std::string_view name) const;
+
 private:
+    /// The value of a member, or MissingField.
+    [[nodiscard]] std::expected<JsonValue, ApiError> find(
+        std::string_view name) const;
+
     std::vector<JsonMember> members_;
+};
+
+/// A list of a body. It views the text of the body, like its values.
+// uses-cert: stamp GOLD E5A2-B38C-F332-D864
+class JsonArray {
+public:
+    /// List with the elements that were read.
+    // uses-cert: stamp GOLD 6F70-15A3-EB23-7070
+    explicit JsonArray(std::vector<JsonValue> elements)
+        : elements_(std::move(elements))
+    {
+    }
+
+    /// How many elements the list has.
+    // uses-cert: stamp GOLD A8A4-33DA-17AD-33B6
+    [[nodiscard]] std::size_t size() const { return elements_.size(); }
+
+    /// The whole number at a position. MissingField past the end.
+    [[nodiscard]] std::expected<std::int64_t, ApiError> integer(
+        std::size_t index) const;
+
+    /// The object at a position. MissingField past the end.
+    [[nodiscard]] std::expected<JsonObject, ApiError> object(
+        std::size_t index) const;
+
+private:
+    /// The element at a position, or MissingField.
+    [[nodiscard]] std::expected<JsonValue, ApiError> at(
+        std::size_t index) const;
+
+    std::vector<JsonValue> elements_;
 };
 
 }  // namespace api
