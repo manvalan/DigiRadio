@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7257-9B9B-5E21-0D8E
+// uses-cert: stamp-file GOLD 1DD7-2A8A-DE1F-8727
 /// @file
 /// Contract of the health card with the app: HealthResponse of the iOS
 /// client, decoded with a JSON reader.
@@ -135,16 +135,16 @@ TEST_F(HealthIdentityTest, UnreadIdentityIsNeverMadeUp)
     EXPECT_EQ(decoded.text("fw"), "");
 }
 
-/// A blank EEPROM keeps the legacy serial and gives no eui64.
-// uses-cert: stamp GOLD 9826-2A7F-DFFF-7662
-TEST_F(HealthIdentityTest, BlankEuiKeepsTheLegacySerial)
+/// A blank EEPROM gives the legacy unknown serial and no eui64.
+// uses-cert: stamp GOLD 784F-9F1C-98DD-E87A
+TEST_F(HealthIdentityTest, BlankEuiGivesUnknownSerial)
 {
     identity.current.eui64 = boot_test::kErasedEui;
 
     const std::string body = answer();
 
     const auto decoded = decode(body);
-    EXPECT_EQ(decoded.text("serialNumber"), boot_test::kErasedSerial);
+    EXPECT_EQ(decoded.text("serialNumber"), boot_test::kUnreadSerial);
     EXPECT_EQ(decoded.text("eui64"), "");
 }
 
