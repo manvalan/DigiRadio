@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4212-1B50-6A95-DA9C
+// uses-cert: stamp-file GOLD 59CA-AD1C-257D-CDBA
 /// @file
 /// Bytes of the DAB commands.
 
@@ -9,6 +9,18 @@
 namespace radio {
 
 namespace {
+
+/// Writes a 32-bit number, low byte first, and returns where it ends.
+// uses-cert: stamp GOLD 5697-0903-D550-E42B
+DabFreqListCommand::iterator writeLe32(DabFreqListCommand::iterator out,
+                                       std::uint32_t value) noexcept
+{
+    for (std::size_t index = 0; index < kFreqBytes; ++index) {
+        *out++ = static_cast<std::uint8_t>(value & kByteMask);
+        value >>= kBitsPerByte;
+    }
+    return out;
+}
 
 /// START and STOP share the argument layout.
 // uses-cert: stamp GOLD 3972-A156-2A73-B43C
@@ -58,6 +70,18 @@ SiCommand startDigitalService(const DabServiceRef& service) noexcept
 SiCommand stopDigitalService(const DabServiceRef& service) noexcept
 {
     return serviceCommand(kOpStopDigitalService, service);
+}
+
+// uses-cert: stamp GOLD A196-EA53-192A-B92E
+DabFreqListCommand dabSetFreqList() noexcept
+{
+    DabFreqListCommand command{kOpDabSetFreqList,
+                               static_cast<std::uint8_t>(kDabChannelCount)};
+    auto out = command.begin() + kFreqListHeaderBytes;
+    for (const std::uint32_t khz : kDabChannelKhz) {
+        out = writeLe32(out, khz);
+    }
+    return command;
 }
 
 }  // namespace radio

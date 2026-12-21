@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 511A-9483-E447-B806
+// uses-cert: stamp-file GOLD F8D2-C9CC-E9D5-31F0
 /// @file
 /// Host tests of the bytes of the DAB commands.
 
@@ -49,6 +49,20 @@ TEST(DabCommand, startsAndStopsAService)
                                    radio_test::kStartBytes));
     EXPECT_TRUE(std::ranges::equal(radio::stopDigitalService(service).bytes(),
                                    radio_test::kStopBytes));
+}
+
+// uses-cert: stamp GOLD 2245-BB02-A915-9FC8
+TEST(DabCommand, installsTheWholeBandPlan)
+{
+    const auto command = radio::dabSetFreqList();
+    const std::span<const std::uint8_t> bytes(command);
+    ASSERT_EQ(bytes.size(), radio_test::kFreqListSize);
+    EXPECT_TRUE(std::ranges::equal(
+        bytes.first(radio_test::kFreqListStart.size()),
+        radio_test::kFreqListStart));
+    EXPECT_TRUE(std::ranges::equal(
+        bytes.last(radio_test::kFreqListEnd.size()),
+        radio_test::kFreqListEnd));
 }
 
 }  // namespace

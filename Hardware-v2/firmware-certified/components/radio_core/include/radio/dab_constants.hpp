@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E586-7709-3988-EAE8
+// uses-cert: stamp-file GOLD BCEB-2398-E230-4D37
 /// @file
 /// Numbers of the DAB side of the Si4684 (AN649) and the Band III plan.
 /// Nothing else in the DAB code holds a number.
@@ -51,5 +51,15 @@ constexpr std::uint8_t kDabServiceTypeAudio = 0;
 
 /// Zero bytes between SERTYPE and the service id.
 constexpr std::size_t kServicePadBytes = 2;
+
+constexpr std::uint8_t kOpDabSetFreqList = 0xB8;
+
+/// Header of DAB_SET_FREQ_LIST (opcode, count, two zeros), size of one
+/// frequency, and size of the command with the whole plan. It is larger
+/// than a SiCommand, so it has its own buffer type.
+constexpr std::size_t kFreqListHeaderBytes = 4;
+constexpr std::size_t kFreqBytes = 4;
+constexpr std::size_t kDabFreqListBytes =
+    kFreqListHeaderBytes + kDabChannelCount * kFreqBytes;
 
 }  // namespace radio

@@ -1,7 +1,10 @@
-// uses-cert: stamp-file GOLD A65E-1AB0-25C1-A940
+// uses-cert: stamp-file GOLD 5937-439B-C7EF-80FB
 /// @file
 /// Bytes of the DAB commands of the Si4684, as the legacy driver sends them.
 #pragma once
+
+#include <array>
+#include <cstdint>
 
 #include "radio/dab_channel.hpp"
 #include "radio/si_command.hpp"
@@ -36,5 +39,12 @@ struct DabServiceRef {
 /// STOP_DIGITAL_SERVICE of an audio component.
 [[nodiscard]] SiCommand stopDigitalService(
     const DabServiceRef& service) noexcept;
+
+/// Bytes of DAB_SET_FREQ_LIST, too long for a SiCommand.
+using DabFreqListCommand = std::array<std::uint8_t, kDabFreqListBytes>;
+
+/// DAB_SET_FREQ_LIST with the whole plan, in channel order, so that a
+/// DabChannel index is the chip's FREQ_INDEX.
+[[nodiscard]] DabFreqListCommand dabSetFreqList() noexcept;
 
 }  // namespace radio

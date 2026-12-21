@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD EFEA-C843-B329-6365
+// uses-cert: stamp-file GOLD B105-9D00-98AB-A0D5
 /// @file
 /// Values that the DAB host tests expect, written from the legacy driver
 /// and the Band III plan, not from the code under test.
@@ -42,5 +42,16 @@ constexpr std::array<std::uint8_t, 12> kStartBytes = {
     0x81, 0x00, 0x00, 0x00, 0x78, 0x56, 0x34, 0x12, 0xCD, 0xAB, 0x00, 0x00};
 constexpr std::array<std::uint8_t, 12> kStopBytes = {
     0x82, 0x00, 0x00, 0x00, 0x78, 0x56, 0x34, 0x12, 0xCD, 0xAB, 0x00, 0x00};
+
+/// DAB_SET_FREQ_LIST: 38 channels of 4 bytes after a 4-byte header.
+constexpr std::size_t kFreqListSize = 156;
+
+/// Header (0xB8, count, 0, 0) and the first frequency, 174928 kHz.
+constexpr std::array<std::uint8_t, 8> kFreqListStart = {
+    0xB8, 38, 0x00, 0x00, 0x50, 0xAB, 0x02, 0x00};
+
+/// Last frequency, 239200 kHz.
+constexpr std::array<std::uint8_t, 4> kFreqListEnd = {
+    0x60, 0xA6, 0x03, 0x00};
 
 }  // namespace radio_test
