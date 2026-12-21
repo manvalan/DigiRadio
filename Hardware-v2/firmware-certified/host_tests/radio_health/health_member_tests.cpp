@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 51F5-88CE-E386-79F2
+// uses-cert: stamp-file GOLD CC9F-E6E2-3CEB-AC67
 /// @file
 /// Exact text of the "radio" member of the health card.
 
@@ -129,6 +129,29 @@ TEST(RadioMember, addsTheErrorAlsoWithoutAMeasure)
     EXPECT_EQ(renderRadioMember(health),
               R"({"analog":true,"band":"none","booted":false,"boot_ms":0,)"
               R"("error":"image_missing"})");
+}
+
+/// The store is in the ESP32 flash: it shows with the analog side off.
+// uses-cert: stamp GOLD C846-A584-0878-1397
+TEST(RadioMember, showsTheStoreAlsoWithTheAnalogSideOff)
+{
+    radio::RadioHealth health{};
+    health.store = radio::StoreReport{};
+    EXPECT_EQ(renderRadioMember(health),
+              R"({"analog":false,"store":{"state":"absent"}})");
+}
+
+/// With a powered radio the store closes the object.
+// uses-cert: stamp GOLD 4437-1E9A-D43C-C817
+TEST(RadioMember, addsTheStoreLastForAPoweredRadio)
+{
+    radio::RadioHealth health{};
+    health.analog = true;
+    health.lastError = radio::RadioError::ImageMissing;
+    health.store = radio::StoreReport{};
+    EXPECT_EQ(renderRadioMember(health),
+              R"({"analog":true,"band":"none","booted":false,"boot_ms":0,)"
+              R"("error":"image_missing","store":{"state":"absent"}})");
 }
 
 }  // namespace

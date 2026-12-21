@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 71A3-BE24-65D7-474B
+// uses-cert: stamp-file GOLD CABE-FA27-4396-7273
 /// @file
 /// Fields of the "radio" object, in the order the card shows them.
 
@@ -12,6 +12,8 @@
 #include "radio/dab_channel.hpp"
 #include "radio/radio_error_name.hpp"
 #include "radio_health/health_member_constants.hpp"
+#include "radio_health/store_member.hpp"
+#include "radio_health/store_member_constants.hpp"
 
 namespace radio_health {
 
@@ -88,9 +90,18 @@ void addError(boot::JsonObjectBuilder& json, const radio::RadioHealth& health)
     }
 }
 
+/// Writes the store, when it was inspected.
+// uses-cert: stamp GOLD 6696-9291-7790-82C6
+void addStore(boot::JsonObjectBuilder& json, const radio::RadioHealth& health)
+{
+    if (health.store.has_value()) {
+        json.addLiteral(kStoreField, renderStoreMember(*health.store));
+    }
+}
+
 }  // namespace
 
-// uses-cert: stamp GOLD 2B7B-2CFA-E32C-E0E2
+// uses-cert: stamp GOLD CB1C-D48F-34B6-828B
 std::string renderRadioMember(const radio::RadioHealth& health)
 {
     boot::JsonObjectBuilder json;
@@ -101,6 +112,7 @@ std::string renderRadioMember(const radio::RadioHealth& health)
         addMeasure(json, health);
         addError(json, health);
     }
+    addStore(json, health);
     return json.str();
 }
 
