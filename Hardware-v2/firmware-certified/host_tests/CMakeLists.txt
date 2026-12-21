@@ -515,22 +515,27 @@ uses_certifier_check(PROJECT_DIR "${CMAKE_CURRENT_SOURCE_DIR}/..")
 add_library(dsp_core
   ../components/dsp_core/src/adau_boot.cpp
   ../components/dsp_core/src/adau_registers.cpp
+  ../components/dsp_core/src/audio_controls.cpp
   ../components/dsp_core/src/dsp_run_state.cpp
   ../components/dsp_core/src/fixed_point.cpp
   ../components/dsp_core/src/healthy_read.cpp
   ../components/dsp_core/src/program_image.cpp
   ../components/dsp_core/src/safeload.cpp
-  ../components/dsp_core/src/spi_frame.cpp)
+  ../components/dsp_core/src/safeload_writer.cpp
+  ../components/dsp_core/src/spi_frame.cpp
+  ../components/dsp_core/src/volume_ramp.cpp)
 target_include_directories(dsp_core PUBLIC ../components/dsp_core/include)
 
 add_executable(dsp_core_tests
   dsp_core/adau_boot_tests.cpp
   dsp_core/adau_registers_tests.cpp
+  dsp_core/audio_controls_tests.cpp
   dsp_core/dsp_constants_tests.cpp
   dsp_core/fixed_point_tests.cpp
   dsp_core/healthy_read_tests.cpp
   dsp_core/program_image_tests.cpp
   dsp_core/safeload_tests.cpp
+  dsp_core/safeload_writer_tests.cpp
   dsp_core/spi_frame_tests.cpp)
 target_link_libraries(dsp_core_tests PRIVATE dsp_core GTest::gtest_main)
 add_test(NAME dsp_core_tests COMMAND dsp_core_tests)
@@ -559,3 +564,13 @@ add_test(NAME dsp_image_reproducible
           ${CMAKE_CURRENT_BINARY_DIR}/dsp_program_v5.bin ${DSP_PROGRAM_V5})
 set_tests_properties(dsp_image_reproducible PROPERTIES
   FIXTURES_REQUIRED dsp_image)
+
+# The committed cell map must be what the generator makes from the export.
+set(DSP_CELL_MAP
+  ${CMAKE_CURRENT_SOURCE_DIR}/../components/dsp_core/include/dsp/cell_map_v5_constants.hpp)
+add_test(NAME dsp_cell_map_converter_tests
+  COMMAND ${Python3_EXECUTABLE} -I ${DSP_IMAGE_TOOLS}/test_make_cell_map.py)
+add_test(NAME dsp_cell_map_reproducible
+  COMMAND ${Python3_EXECUTABLE} -I ${DSP_IMAGE_TOOLS}/make_cell_map.py
+          --output ${CMAKE_CURRENT_BINARY_DIR}/cell_map_v5_constants.hpp
+          --compare ${DSP_CELL_MAP})
