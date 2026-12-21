@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9E49-D52A-A130-7141
+// uses-cert: stamp-file GOLD 8030-B723-FD21-25BB
 /// @file
 /// Tests of the stored form of the alarms.
 #include <gtest/gtest.h>
@@ -23,14 +23,16 @@ using svc::AlarmSchedule;
 using svc::AlarmScheduleCodec;
 
 /// An alarm with no value left at its default.
-// uses-cert: stamp GOLD DDAE-7172-145D-20C0
+// uses-cert: stamp GOLD E192-2DC3-9B23-60C4
 svc::Alarm radioAlarm(svc::TuneTarget station)
 {
     svc::AlarmSpec spec;
     spec.state = svc::AlarmState::Disabled;
-    spec.time = {kLastHour, kLastMinute, kMondayAndSunday};
+    spec.time =
+        *svc::AlarmTime::make(kLastHour, kLastMinute, kMondayAndSunday);
     spec.station = station;
-    spec.sound = {kLowestVolumeDb, kLongestMinutes, kLongestFadeSeconds};
+    spec.sound = *svc::AlarmSound::make(kLowestVolumeDb, kLongestMinutes,
+                                       kLongestFadeSeconds);
     return *svc::Alarm::create(spec);
 }
 
@@ -110,7 +112,7 @@ TEST(AlarmScheduleCodec, ReadsBackNoneOneAndEightAlarms)
     }
 }
 
-// uses-cert: stamp GOLD 4761-9AC7-A58B-FA42
+// uses-cert: stamp GOLD 7E68-AC2B-166B-FD43
 TEST(AlarmScheduleCodec, ReadsBackEveryValue)
 {
     const auto read = AlarmScheduleCodec::decode(
@@ -118,13 +120,14 @@ TEST(AlarmScheduleCodec, ReadsBackEveryValue)
     ASSERT_TRUE(read);
     const svc::AlarmSpec& spec = read->alarms().back().spec();
     EXPECT_EQ(spec.state, svc::AlarmState::Disabled);
-    EXPECT_EQ(spec.time.daysMask, kMondayAndSunday);
+    EXPECT_EQ(spec.time.days.value(), kMondayAndSunday);
     EXPECT_EQ(spec.station,
               (svc::TuneTarget{
                   svc::DabTarget{channelOf(kDabIndex), kServiceId}}));
-    EXPECT_EQ(spec.sound.volumeDb, kLowestVolumeDb);
-    EXPECT_EQ(spec.sound.durationMinutes, kLongestMinutes);
-    EXPECT_EQ(spec.sound.fadeInSeconds, kLongestFadeSeconds);
+    EXPECT_EQ(spec.sound.volume.value(),
+              core::convertTo<core::ddB>(kLowestVolumeDb));
+    EXPECT_EQ(spec.sound.duration.value(), kLongestMinutes);
+    EXPECT_EQ(spec.sound.fadeIn.value(), kLongestFadeSeconds);
 }
 
 // uses-cert: stamp GOLD F2D0-2727-C53B-E6B0

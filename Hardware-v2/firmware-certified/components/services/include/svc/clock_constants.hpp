@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D9BC-0BAA-CB3B-0116
+// uses-cert: stamp-file GOLD F79D-CD39-AB07-5215
 /// @file
 /// Values of the local clock: the fields of a local time and the time of
 /// Rome.
@@ -10,6 +10,9 @@
 #include "core/units.hpp"
 
 namespace svc {
+
+/// Seconds in a minute.
+inline constexpr int kSecondsPerMinute = 60;
 
 /// Latest hour of a day and latest minute of an hour; the earliest are 0.
 inline constexpr int kLastHourOfDay = 23;

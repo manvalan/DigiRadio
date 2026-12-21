@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F92D-BD6C-ABDE-0D8D
+// uses-cert: stamp-file GOLD 6DEE-A6AA-DBAF-61E2
 /// @file
 /// Limits of the alarms and of the wake-up fade-in.
 #pragma once
@@ -6,6 +6,10 @@
 #include <cstddef>
 #include <cstdint>
 
+#include "core/quantity.hpp"
+#include "core/units.hpp"
+#include "core/unit_ranges.hpp"
+#include "svc/minute_unit.hpp"
 #include "svc/tune_target_constants.hpp"
 
 namespace svc {
@@ -13,28 +17,25 @@ namespace svc {
 /// Most alarms the radio keeps.
 inline constexpr std::size_t kMaxAlarms = 8;
 
-/// Latest hour and minute of an alarm; the earliest are 0.
-inline constexpr int kMaxAlarmHour = 23;
-inline constexpr int kMaxAlarmMinute = 59;
-
 /// Weekday mask of every day: bit 0 is Monday, bit 6 is Sunday.
-inline constexpr std::uint8_t kAllWeekdaysMask = 0x7F;
+inline constexpr int kAllWeekdaysMask = 0x7F;
 
-/// Longest and default wake-up fade-in, in seconds.
-inline constexpr int kMaxAlarmFadeInSeconds = 300;
-inline constexpr int kDefaultAlarmFadeInSeconds = 30;
+/// Longest and default wake-up fade-in.
+inline constexpr core::Delay<core::s> kMaxAlarmFadeIn{300};
+inline constexpr core::Delay<core::s> kDefaultAlarmFadeIn{30};
 
-/// Longest time an alarm keeps the radio on, in minutes; 0 keeps it on.
-inline constexpr int kMaxAlarmDurationMinutes = 720;
+/// Longest time an alarm keeps the radio on; 0 keeps it on.
+inline constexpr core::Delay<minute> kMaxAlarmDuration{720};
 
-/// Volume the wake-up fade-in starts from, in dB.
-inline constexpr int kAlarmRampStartDb = -45;
+/// Volume the wake-up fade-in starts from.
+inline constexpr core::VolumeLevel kAlarmRampStart =
+    core::VolumeLevel::fixed(core::Level<core::ddB>{-450});
 
-/// Minutes of the clock units.
-inline constexpr std::uint32_t kMinutesPerHour = 60;
-inline constexpr std::uint32_t kMinutesPerDay = 1440;
-inline constexpr std::uint32_t kDaysPerWeek = 7;
-inline constexpr std::uint32_t kMinutesPerWeek = kDaysPerWeek * kMinutesPerDay;
+/// Days of a week, and the length of an hour, a day and a week.
+inline constexpr int kDaysPerWeek = 7;
+inline constexpr core::Delay<minute> kOneHour{60};
+inline constexpr core::Delay<minute> kOneDay{1440};
+inline constexpr core::Delay<minute> kOneWeek{kOneDay * kDaysPerWeek};
 
 /// Version written as the first byte of the stored alarms.
 inline constexpr std::uint8_t kAlarmBlobVersion = 1;

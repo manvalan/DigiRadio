@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9CF0-03E6-7CED-597E
+// uses-cert: stamp-file GOLD BD83-FFE4-9343-99FF
 /// @file
 /// Byte layout of the stored alarms.
 
@@ -19,13 +19,26 @@ namespace svc {
 
 namespace {
 
+/// Appends the volume, the duration and the fade-in of the record.
+// uses-cert: stamp GOLD 516E-E3AF-E549-2EEF
+void appendSound(std::vector<std::uint8_t>& out, const AlarmSound& sound)
+{
+    const auto volume = core::truncateTo<core::dB>(sound.volume.value());
+    out.push_back(static_cast<std::uint8_t>(volume.value()));
+    core::appendU32Le(out, static_cast<std::uint32_t>(
+                               sound.duration.value().value()));
+    core::appendU32Le(out, static_cast<std::uint32_t>(
+                               sound.fadeIn.value().value()));
+}
+
 /// Appends the fixed-length record of the alarm.
-// uses-cert: stamp GOLD 8C36-EBC3-F8F2-E16D
+// uses-cert: stamp GOLD BABC-BB56-CF8D-891B
 void appendRecord(std::vector<std::uint8_t>& out, const AlarmSpec& spec)
 {
     for (const int field :
          {static_cast<int>(spec.action), static_cast<int>(spec.state),
-          spec.time.hour, spec.time.minute, spec.time.daysMask,
+          spec.time.hour.value(), spec.time.minute.value(),
+          spec.time.days.value(),
           static_cast<int>(spec.station.has_value())}) {
         out.push_back(static_cast<std::uint8_t>(field));
     }
@@ -34,11 +47,7 @@ void appendRecord(std::vector<std::uint8_t>& out, const AlarmSpec& spec)
     } else {
         TuneTargetCodec::appendAbsent(out);
     }
-    out.push_back(static_cast<std::uint8_t>(spec.sound.volumeDb));
-    core::appendU32Le(out,
-               static_cast<std::uint32_t>(spec.sound.durationMinutes));
-    core::appendU32Le(out,
-                      static_cast<std::uint32_t>(spec.sound.fadeInSeconds));
+    appendSound(out, spec.sound);
 }
 
 /// Checks that the count is possible and the length is the one it implies.
@@ -113,31 +122,35 @@ std::expected<std::optional<TuneTarget>, AlarmBlobError> stationAt(
     return *target;
 }
 
-/// The sound as it is written, before the limits are applied.
-// uses-cert: stamp GOLD 239C-F811-FDBF-DD54
-AlarmSound soundAt(std::span<const std::uint8_t> record)
+/// The sound of the record, or the first value outside its limits.
+// uses-cert: stamp GOLD 1C38-859C-3A1A-F4D0
+std::expected<AlarmSound, AlarmError> soundAt(
+    std::span<const std::uint8_t> record)
 {
-    return {static_cast<std::int8_t>(record[kAlarmVolumeOffset]),
-            static_cast<int>(
-                core::readU32Le(record, kAlarmDurationOffset)),
-            static_cast<int>(core::readU32Le(record, kAlarmFadeInOffset))};
+    return AlarmSound::make(
+        core::Level<core::dB>{
+            static_cast<std::int8_t>(record[kAlarmVolumeOffset])},
+        core::Delay<minute>{core::readU32Le(record, kAlarmDurationOffset)},
+        core::Delay<core::s>{core::readU32Le(record, kAlarmFadeInOffset)});
 }
 
 /// The alarm of the record, through the checks of Alarm::create.
-// uses-cert: stamp GOLD EE60-21AB-AD32-0F37
+// uses-cert: stamp GOLD 5B55-EA04-854F-2E7D
 std::expected<Alarm, AlarmBlobError> alarmAt(
     std::span<const std::uint8_t> record)
 {
     const auto station = stationAt(record);
-    if (!hasKnownFields(record) || !station) {
+    const auto time = AlarmTime::make(record[kAlarmHourOffset],
+                                      record[kAlarmMinuteOffset],
+                                      record[kAlarmDaysOffset]);
+    const auto sound = soundAt(record);
+    if (!hasKnownFields(record) || !station || !time || !sound) {
         return std::unexpected(AlarmBlobError::Corrupt);
     }
     const auto alarm = Alarm::create(
         {static_cast<AlarmAction>(record[kAlarmActionOffset]),
-         static_cast<AlarmState>(record[kAlarmStateOffset]),
-         {record[kAlarmHourOffset], record[kAlarmMinuteOffset],
-          record[kAlarmDaysOffset]},
-         *station, soundAt(record)});
+         static_cast<AlarmState>(record[kAlarmStateOffset]), *time, *station,
+         *sound});
     if (!alarm) {
         return std::unexpected(AlarmBlobError::Corrupt);
     }
