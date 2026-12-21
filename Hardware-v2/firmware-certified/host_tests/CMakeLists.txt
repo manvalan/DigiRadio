@@ -625,3 +625,7 @@ add_executable(endpoint_route_limit_tests
 target_link_libraries(endpoint_route_limit_tests PRIVATE boot_shell_fakes
   GTest::gtest_main)
 add_test(NAME endpoint_route_limit_tests COMMAND endpoint_route_limit_tests)
+
+add_executable(route_table_tests net_api/route_table_tests.cpp)
+target_link_libraries(route_table_tests PRIVATE net_api GTest::gtest_main)
+add_test(NAME route_table_tests COMMAND route_table_tests)
