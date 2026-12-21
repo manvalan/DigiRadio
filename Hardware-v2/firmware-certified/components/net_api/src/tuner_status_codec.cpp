@@ -1,0 +1,149 @@
+// uses-cert: stamp-file GOLD 5D49-4971-1567-C6C5
+/// @file
+/// The JSON of the tuner status, member by member in the legacy order.
+
+#include "api/tuner_codec.hpp"
+
+#include "api/json_builder.hpp"
+#include "api/json_keys.hpp"
+#include "json_optional.hpp"
+
+namespace api {
+
+namespace {
+
+/// Adds the tags as a nested object when there is at least one.
+// uses-cert: stamp GOLD 3D68-CB52-D88A-3D63
+void addTags(JsonBuilder &object, std::string_view name,
+             const ItemTagsView &tags)
+{
+    if (tags.title.empty() && tags.artist.empty()) {
+        return;
+    }
+    JsonBuilder nested;
+    addFilled(nested, keys::kTitle, tags.title);
+    addFilled(nested, keys::kArtist, tags.artist);
+    object.addObject(name, nested);
+}
+
+/// Adds the measures of the FM signal.
+// uses-cert: stamp GOLD EEF0-9331-3E65-2D56
+void addFmSignal(JsonBuilder &fm, const FmSignalView &signal)
+{
+    fm.addUnsigned(keys::kFrequencyKhz, signal.frequencyKhz);
+    addKnown(fm, keys::kRssiDbuv, signal.rssiDbuv);
+    addKnown(fm, keys::kSnrDb, signal.snrDb);
+    addKnown(fm, keys::kFreqoffPpm, signal.freqOffPpm);
+    if (signal.stereo) {
+        fm.addBool(keys::kStereo, JsonBool{*signal.stereo});
+    }
+}
+
+/// Adds the list of alternate frequencies when there is one.
+// uses-cert: stamp GOLD C91F-BE5C-A9D7-DA04
+void addAlternates(JsonBuilder &fm, const std::vector<std::uint32_t> &khz)
+{
+    if (khz.empty()) {
+        return;
+    }
+    JsonArrayBuilder list;
+    for (const std::uint32_t frequency : khz) {
+        list.addSigned(frequency);
+    }
+    fm.addArray(keys::kAfKhz, list);
+}
+
+/// Adds what the RDS says.
+// uses-cert: stamp GOLD 8B05-0DD2-77BC-387A
+void addFmRds(JsonBuilder &fm, const FmRdsView &rds)
+{
+    addFilled(fm, keys::kStationName, rds.stationName);
+    addFilled(fm, keys::kRadiotext, rds.radiotext);
+    addTags(fm, keys::kRtPlus, rds.rtPlus);
+    addKnown(fm, keys::kPi, rds.programId);
+    addAlternates(fm, rds.alternateKhz);
+}
+
+/// Adds the measures of the DAB signal.
+// uses-cert: stamp GOLD 441C-E471-5D82-DC23
+void addDabSignal(JsonBuilder &dab, const DabSignalView &signal)
+{
+    dab.addUnsigned(keys::kFreqIndex, signal.freqIndex);
+    addKnown(dab, keys::kFicQuality, signal.ficQuality);
+    addKnown(dab, keys::kCnrDb, signal.cnrDb);
+    addKnown(dab, keys::kRssiDbuv, signal.rssiDbuv);
+}
+
+/// Adds the programme on air.
+// uses-cert: stamp GOLD E86D-CD7F-EA0C-AD3A
+void addDabProgramme(JsonBuilder &dab, const DabProgrammeView &programme)
+{
+    addKnown(dab, keys::kPlayingServiceId, programme.serviceId);
+    addKnown(dab, keys::kPlayingComponentId, programme.componentId);
+    addFilled(dab, keys::kDynamicLabel, programme.dynamicLabel);
+    addTags(dab, keys::kDlPlus, programme.dlPlus);
+    addKnown(dab, keys::kSlideId, programme.slideId);
+}
+
+/// The FM object of a part that is known.
+// uses-cert: stamp GOLD 9E47-D4B8-D2E7-C74C
+JsonBuilder partObject(const FmPartView &part)
+{
+    JsonBuilder fm;
+    addFmSignal(fm, part.signal);
+    addFmRds(fm, part.rds);
+    return fm;
+}
+
+/// The DAB object of a part that is known.
+// uses-cert: stamp GOLD 0AC5-EA17-F902-07D3
+JsonBuilder partObject(const DabPartView &part)
+{
+    JsonBuilder dab;
+    addDabSignal(dab, part.signal);
+    addDabProgramme(dab, part.programme);
+    return dab;
+}
+
+/// Adds the object of a part, or null.
+template <typename Part>
+// uses-cert: stamp GOLD D4CA-897E-40D9-A7E4
+void addPart(JsonBuilder &body, std::string_view name,
+             const std::optional<Part> &part)
+{
+    if (part) {
+        body.addObject(name, partObject(*part));
+    } else {
+        body.addNull(name);
+    }
+}
+
+/// Adds the part of the active band, then null for the other one.
+// uses-cert: stamp GOLD 6EC4-8519-D7FC-6AFA
+void addParts(JsonBuilder &body, const TunerStatusView &status)
+{
+    if (status.band == TunerBand::Dab) {
+        addPart(body, keys::kDab, status.dab);
+        body.addNull(keys::kFm);
+    } else {
+        addPart(body, keys::kFm, status.fm);
+        body.addNull(keys::kDab);
+    }
+}
+
+}  // namespace
+
+// uses-cert: stamp GOLD 2227-3956-C57E-4658
+std::string serializeTunerStatus(const TunerStatusView &status)
+{
+    const bool dab = status.band == TunerBand::Dab;
+    JsonBuilder body;
+    body.addBool(keys::kBooted, JsonBool{status.booted});
+    body.addText(keys::kBand, dab ? tokens::kBandDab : tokens::kBandFm);
+    body.addBool(keys::kLocked, JsonBool{status.locked});
+    body.addUnsigned(keys::kVolume, status.volume);
+    addParts(body, status);
+    return body.str();
+}
+
+}  // namespace api
