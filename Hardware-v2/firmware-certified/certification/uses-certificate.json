@@ -28,7 +28,7 @@
       "gold": 293
     },
     "function": {
-      "gold": 1115
+      "gold": 1119
     }
   },
   "failures": {},
@@ -21445,11 +21445,11 @@
       "language": "cpp",
       "lines": [
         2,
-        173
+        185
       ],
-      "sha256": "055a64f8b26d8650437d5423e5ee7b7e525bbbc6553c070c81c340b6d6be6633",
+      "sha256": "3364a3b8c857aaf475af6ec30042ac93f4d81778c502b7adf744b47acefb9a2b",
       "metrics": {
-        "length_lines": 158,
+        "length_lines": 170,
         "max_line_width": 80,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -21460,7 +21460,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "582D-8E10-65EA-65E4",
+      "stamp": "DDDA-8F16-64C4-8025",
       "children": [
         {
           "kind": "function",
@@ -21951,6 +21951,41 @@
           "certified": true,
           "stamp": "4AC9-9140-6CB2-74C6",
           "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(BruteForceGuard,WaitThatCrossesTheCounterWrapIsWhole)",
+          "path": "host_tests/ble_maint/brute_force_guard_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            176,
+            185
+          ],
+          "sha256": "3174629d1c12bd4ed31040c9e7dc97bf29dd3aff21d406f87907887d79e14d90",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 10,
+            "max_line_width": 67,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "F855-4654-4323-3A98",
+          "children": []
         }
       ]
     },
@@ -22152,11 +22187,11 @@
       "language": "cpp",
       "lines": [
         2,
-        192
+        233
       ],
-      "sha256": "305af8d3d396f80f066cb7407d35d4febc9627c9ce67a72db2156386e9f79b33",
+      "sha256": "94d72c9ceac1d94a246329e9df279f83ed4f08fed796c62ebe16c57f910b6147",
       "metrics": {
-        "length_lines": 174,
+        "length_lines": 215,
         "max_line_width": 79,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -22167,7 +22202,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "0710-0C92-081D-15A2",
+      "stamp": "E8FB-6965-0649-EDF3",
       "children": [
         {
           "kind": "function",
@@ -22754,6 +22789,111 @@
           "level": "gold",
           "certified": true,
           "stamp": "2359-01DF-6B5C-3DD7",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "longestPasswordWithDistinctHalves",
+          "path": "host_tests/ble_maint/maintenance_password_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            198,
+            202
+          ],
+          "sha256": "71d71743a8136d40250d6c1770fb9d7a31ccbf680e7bf40dc6aea8be22445dc5",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 0,
+            "length_lines": 5,
+            "max_line_width": 75,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "892D-937B-8EB7-3AC3",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(MaintenancePassword,DestructionErasesTheWholeBufferOfTheLongestPassword)",
+          "path": "host_tests/ble_maint/maintenance_password_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            206,
+            221
+          ],
+          "sha256": "b2a57ba902d2cc54d1fa39b38a80ab6571436dd7573f90809c90a08ca39cb53b",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 16,
+            "max_line_width": 78,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 5,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "4A50-E632-2A5A-B850",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(MaintenancePassword,MoveAssignmentErasesTheSource)",
+          "path": "host_tests/ble_maint/maintenance_password_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            223,
+            233
+          ],
+          "sha256": "1ca8c408e6436d92337250d48452cb968aca22fad8a8aba5828678168c04595d",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 11,
+            "max_line_width": 59,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "85EA-B1BF-B2EE-89FC",
           "children": []
         }
       ]
@@ -53439,5 +53579,5 @@
       ]
     }
   ],
-  "certificate_id": "AB1A-4E96-75B8-CABB"
+  "certificate_id": "F5AC-1A9C-8B4E-8BD1"
 }
