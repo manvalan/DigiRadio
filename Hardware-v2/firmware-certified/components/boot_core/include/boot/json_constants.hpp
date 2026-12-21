@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F98A-55EA-C21B-5EDE
+// uses-cert: stamp-file GOLD FC78-C6EB-7FF6-ED6D
 /// @file
 /// Syntax tokens, member names and value names of the JSON the device sends.
 #pragma once
@@ -209,6 +209,19 @@ constexpr char kJsonScanFailed[] = "scan_failed";
 
 /// Name of a refused move to another node.
 constexpr char kJsonRoamFailed[] = "roam_failed";
+
+/// Name of the member with the state of the maintenance BLE.
+constexpr char kJsonBleField[] = "ble";
+
+/// Names of the states of the maintenance BLE, in the order of BleStatus.
+constexpr char kJsonBleNotStarted[] = "not_started";
+constexpr char kJsonBleNoPassword[] = "no_password";
+constexpr char kJsonBleRecordCorrupt[] = "record_corrupt";
+constexpr char kJsonBleStoreUnreadable[] = "store_unreadable";
+constexpr char kJsonBleTransportFailed[] = "transport_failed";
+constexpr char kJsonBleRunning[] = "running";
+constexpr char kJsonBleLocked[] = "locked";
+constexpr char kJsonBleStopped[] = "stopped";
 
 /// Digits of an address, in lower case.
 constexpr char kJsonHexDigits[] = "0123456789abcdef";

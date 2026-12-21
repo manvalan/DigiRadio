@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 300D-4184-4B41-B229
+// uses-cert: stamp-file GOLD 70BC-7E11-0EF2-92E2
 /// @file
 /// Service of the maintenance BLE: starts the link when a password is stored
 /// and follows the Wi-Fi link with the advertising.
@@ -13,13 +13,14 @@
 #include "ble_maint/ble_transport.hpp"
 #include "ble_maint/password_store.hpp"
 #include "ble_maint/session_gate.hpp"
+#include "boot/ble_status.hpp"
 #include "boot/periodic.hpp"
 #include "boot/wifi.hpp"
 
 namespace ble_maint {
 
 /// What the service works with. Every member must outlive the service.
-// uses-cert: stamp GOLD D750-53E1-0368-A6A8
+// uses-cert: stamp GOLD A026-F993-6806-3F9B
 struct BleServiceParts {
     /// Where the password record is kept.
     const IPasswordStore& store;
@@ -29,32 +30,19 @@ struct BleServiceParts {
     const boot::IWifi& link;
     /// Tells whether new sessions are admitted.
     const SessionGate& gate;
+    /// Where the service publishes its state, for the health card.
+    boot::BleStatusCell& status;
 };
 
 /// Where the service is. Everything but Running means the BLE is closed.
-enum class BleState {
-    /// The first check of the record has not happened yet.
-    NotStarted,
-    /// No password was ever set.
-    NoPassword,
-    /// The stored record is corrupt.
-    RecordCorrupt,
-    /// The record could not be read.
-    StoreUnreadable,
-    /// The transport could not start.
-    TransportFailed,
-    /// The link is up and advertising.
-    Running,
-    /// The service was shut down.
-    Stopped,
-};
+using BleState = boot::BleStatus;
 
 /// Driven once per period by the BLE task. While the BLE is closed it looks
 /// again for a password every kBleRecheckMs, so that setting the password
 /// over Wi-Fi opens it without a restart; while it runs, the same check
 /// restarts the transport when the record has changed. The advertising is off
 /// while the session gate makes the clients wait.
-// uses-cert: stamp GOLD 6784-B058-5AEB-6E2C
+// uses-cert: stamp GOLD 2EA9-C526-BA18-C2B3
 class BleService final : public boot::IPeriodic {
 public:
     /// Works with the given parts.
@@ -77,6 +65,7 @@ private:
     void followRecord(const std::expected<std::optional<PasswordRecord>,
                                           StoreError>& loaded);
     void noteMiss(BleState reason);
+    void setState(BleState state);
     void refreshAdvertising();
     [[nodiscard]] AdvertisingMode wantedMode() const;
 

@@ -1,11 +1,13 @@
-// uses-cert: stamp-file GOLD F9E5-D6CE-8ED6-27A8
+// uses-cert: stamp-file GOLD 7037-828F-8AF0-C6AF
 /// @file
 /// Host tests of the JSON rendering of the health report.
 
+#include <array>
 #include <cstddef>
 #include <cstdint>
 #include <optional>
 #include <string>
+#include <utility>
 #include <vector>
 
 #include <gtest/gtest.h>
@@ -99,7 +101,7 @@ boot::RoamStats sampleRoam(boot::BootError error)
 }
 
 /// Adds the members of a station that is not connected and never moved.
-// uses-cert: stamp GOLD 830F-544B-EEC2-4FF4
+// uses-cert: stamp GOLD 400B-8A8D-FF49-0AD9
 void appendIdleRadio(std::vector<std::string>& members)
 {
     members.push_back(member(boot::kJsonRssiField, boot::kJsonNull));
@@ -107,6 +109,8 @@ void appendIdleRadio(std::vector<std::string>& members)
     members.push_back(member(boot::kJsonChannelField, boot::kJsonNull));
     members.push_back(member(boot::kJsonRoamMovesField, "0"));
     members.push_back(member(boot::kJsonRoamErrorField, boot::kJsonNull));
+    members.push_back(member(boot::kJsonBleField,
+                             quoted(boot::kJsonBleNotStarted)));
 }
 
 /// Build information of the sample firmware.
@@ -302,4 +306,30 @@ TEST(HealthRender, NamesARefusedMove)
     EXPECT_NE(json.find(member(boot::kJsonRoamErrorField,
                                quoted(boot::kJsonRoamFailed))),
               std::string::npos);
+}
+
+/// Each state of the BLE is reported by its name, so that a client can tell
+/// why the BLE is closed.
+// uses-cert: stamp GOLD 83D3-3D35-0AD2-D30C
+TEST(HealthRender, ReportsEachBleStatusByName)
+{
+    using boot::BleStatus;
+    const auto expected = std::to_array<std::pair<BleStatus, const char*>>({
+        {BleStatus::NotStarted, boot::kJsonBleNotStarted},
+        {BleStatus::NoPassword, boot::kJsonBleNoPassword},
+        {BleStatus::RecordCorrupt, boot::kJsonBleRecordCorrupt},
+        {BleStatus::StoreUnreadable, boot::kJsonBleStoreUnreadable},
+        {BleStatus::TransportFailed, boot::kJsonBleTransportFailed},
+        {BleStatus::Running, boot::kJsonBleRunning},
+        {BleStatus::Locked, boot::kJsonBleLocked},
+        {BleStatus::Stopped, boot::kJsonBleStopped}});
+
+    for (const auto& [status, name] : expected) {
+        boot::HealthReport report = healthyReport();
+        report.radio.ble = status;
+        const std::string json = boot::renderHealth(report, sampleBuild());
+        EXPECT_NE(json.find(member(boot::kJsonBleField, quoted(name))),
+                  std::string::npos)
+            << name;
+    }
 }

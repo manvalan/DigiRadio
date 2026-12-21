@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BBD2-BE8F-8D8A-D136
+// uses-cert: stamp-file GOLD 6186-1D30-6075-21D0
 /// @file
 /// Everything the health endpoint reports, gathered as plain values.
 #pragma once
@@ -7,6 +7,7 @@
 #include <optional>
 #include <string>
 
+#include "boot/ble_status.hpp"
 #include "boot/health_snapshot.hpp"
 #include "boot/reset_history.hpp"
 #include "boot/roam_types.hpp"
@@ -34,13 +35,15 @@ struct SlotFacts {
     bool safeAvailable;
 };
 
-/// The radio side of the health card: the link and the roaming.
-// uses-cert: stamp GOLD 42C4-6910-8B81-05FA
+/// The radio side of the health card: the link, the roaming and the BLE.
+// uses-cert: stamp GOLD 2B63-02F8-52B0-1C87
 struct RadioHealth {
     /// The node the station is joined to, empty when not connected.
     std::optional<LinkInfo> link;
     /// What the roaming did so far.
     RoamStats roam;
+    /// Where the maintenance BLE is.
+    BleStatus ble = BleStatus::NotStarted;
 };
 
 /// Health of the board together with the boot facts the health card shows.

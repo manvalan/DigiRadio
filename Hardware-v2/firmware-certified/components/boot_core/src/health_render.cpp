@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E27A-68B0-0474-8176
+// uses-cert: stamp-file GOLD CE6C-90CF-249D-B508
 /// @file
 /// Fields of the health card, in the order the endpoint sends them.
 
@@ -47,6 +47,18 @@ constexpr auto kResetNames = std::to_array<std::string_view>({
     kJsonResetWatchdog,
     kJsonResetBrownout,
     kJsonResetOther,
+});
+
+/// Names of the states of the BLE, in the order of BleStatus.
+constexpr auto kBleNames = std::to_array<std::string_view>({
+    kJsonBleNotStarted,
+    kJsonBleNoPassword,
+    kJsonBleRecordCorrupt,
+    kJsonBleStoreUnreadable,
+    kJsonBleTransportFailed,
+    kJsonBleRunning,
+    kJsonBleLocked,
+    kJsonBleStopped,
 });
 
 /// Looks up a name in a table indexed by the value of an enum class.
@@ -172,7 +184,7 @@ void addRoaming(JsonObjectBuilder& json, const HealthReport& report)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 8541-1350-D369-FC92
+// uses-cert: stamp GOLD 1E84-766B-101F-88BE
 std::string renderHealth(const HealthReport& report, const BuildInfo& build)
 {
     JsonObjectBuilder json;
@@ -181,6 +193,7 @@ std::string renderHealth(const HealthReport& report, const BuildInfo& build)
     addRecovery(json, report);
     addLink(json, report);
     addRoaming(json, report);
+    json.addText(kJsonBleField, nameOf(kBleNames, report.radio.ble));
     return json.str();
 }
 

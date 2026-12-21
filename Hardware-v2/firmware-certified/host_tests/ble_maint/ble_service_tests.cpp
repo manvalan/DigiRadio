@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 53E2-27A2-1B9A-003E
+// uses-cert: stamp-file GOLD 7052-949E-CA09-53FF
 /// @file
 /// Host tests of the maintenance service: whether the BLE runs depends on the
 /// stored password, the advertising follows the Wi-Fi link, and failed
@@ -25,9 +25,20 @@ using ble_maint_test::PasswordRig;
 /// A valid, plainly fake password.
 constexpr char kPassword[] = "fake-first-password";
 
+/// What the tests watch besides the transport: how many checks of the record
+/// ran, and the state the service published.
+// uses-cert: stamp GOLD B278-FDF8-4D3D-3895
+struct Observed {
+    /// Checks of the record the test has made due so far.
+    std::uint32_t checks = 0;
+
+    /// State the service publishes for the health card.
+    boot::BleStatusCell status;
+};
+
 /// Fixture: a service over a store that the test fills, a fake transport and
 /// a fake link.
-// uses-cert: stamp GOLD 6691-FEB5-AFC7-42F7
+// uses-cert: stamp GOLD 4B80-9E94-FA1B-E130
 class ServiceFixture : public ::testing::Test {
 protected:
     PasswordRig rig_;
@@ -36,12 +47,15 @@ protected:
     ble_maint_test::FakeLink link_;
     ble_maint::SessionGate gate_{rig_.guard, rig_.time.clock};
     ble_maint::BleService service_{ble_maint::BleServiceParts{
-        rig_.store, transport_, link_, gate_}};
-    std::uint32_t checks_ = 0;
+        rig_.store, transport_, link_, gate_, observed_.status}};
+    Observed observed_;
 
     /// Ticks at the time of the next check of the record.
-    // uses-cert: stamp GOLD A10A-050C-9F05-F2C3
-    void nextCheck() { service_.tick(++checks_ * ble_maint::kBleRecheckMs); }
+    // uses-cert: stamp GOLD 8945-BAB1-C464-FC47
+    void nextCheck()
+    {
+        service_.tick(++observed_.checks * ble_maint::kBleRecheckMs);
+    }
 };
 
 }  // namespace
@@ -171,7 +185,7 @@ TEST_F(ServiceFixture, ChangingThePasswordRestartsTheTransport)
 
 /// While a wait is running the advertising is switched off, so that no new
 /// session can be started; it comes back when the wait is over.
-// uses-cert: stamp GOLD 5D4E-78BC-D7D4-99EE
+// uses-cert: stamp GOLD E72F-282C-90A4-C1B4
 TEST_F(ServiceFixture, TheAdvertisingStopsWhileAWaitRuns)
 {
     rig_.installPassword(kPassword);
@@ -184,10 +198,12 @@ TEST_F(ServiceFixture, TheAdvertisingStopsWhileAWaitRuns)
 
     service_.tick(1);
     EXPECT_EQ(transportLog_.advertised.back().mode, AdvertisingMode::Off);
+    EXPECT_EQ(observed_.status.get(), boot::BleStatus::Locked);
     rig_.time.clock.setMs(ble_maint::kBleBaseWaitMs);
     service_.tick(2);
 
     EXPECT_EQ(transportLog_.advertised.back().mode, AdvertisingMode::Slow);
+    EXPECT_EQ(observed_.status.get(), boot::BleStatus::Running);
 }
 
 /// A closed BLE looks for a password again after the approved interval, not
@@ -337,4 +353,20 @@ TEST_F(ServiceFixture, AReopenedBleNeedsTwoMissesToCloseAgain)
     nextCheck();
 
     EXPECT_EQ(service_.state(), BleState::Running);
+}
+
+/// The state of the service is published, so that the health card tells why
+/// the BLE is closed and when it runs.
+// uses-cert: stamp GOLD F00C-EF44-94DC-5B8C
+TEST_F(ServiceFixture, PublishesItsStateForTheHealthCard)
+{
+    service_.tick(0);
+    EXPECT_EQ(observed_.status.get(), boot::BleStatus::NoPassword);
+
+    rig_.store.failLoadWith(ble_maint::StoreError::Corrupt);
+    service_.tick(ble_maint::kBleRecheckMs);
+    EXPECT_EQ(observed_.status.get(), boot::BleStatus::RecordCorrupt);
+
+    service_.shutdown();
+    EXPECT_EQ(observed_.status.get(), boot::BleStatus::Stopped);
 }

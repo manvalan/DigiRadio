@@ -38,6 +38,7 @@ add_library(boot_core
   ../components/boot_core/src/roaming_service.cpp
   ../components/boot_core/src/periodic_compose.cpp
   ../components/boot_core/src/ota_activity_sink.cpp
+  ../components/boot_core/src/ble_status.cpp
   ../components/boot_core/src/health_render.cpp
   ../components/boot_core/src/json_writer.cpp
   ../components/boot_core/src/ota_endpoint.cpp
@@ -468,6 +469,10 @@ add_test(NAME partitions_match_firmware
   COMMAND ${CMAKE_COMMAND} -E compare_files
           ${CMAKE_CURRENT_SOURCE_DIR}/../partitions.csv
           ${CMAKE_CURRENT_SOURCE_DIR}/../../firmware/partitions.csv)
+
+add_executable(ble_status_tests boot_core/ble_status_tests.cpp)
+target_link_libraries(ble_status_tests PRIVATE boot_core GTest::gtest_main)
+add_test(NAME ble_status_tests COMMAND ble_status_tests)
 
 add_executable(roam_policy_tests boot_core/roam_policy_tests.cpp)
 target_include_directories(roam_policy_tests PRIVATE boot_core)
