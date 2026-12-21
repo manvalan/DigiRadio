@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C851-E6D9-932E-AE1E
+// uses-cert: stamp-file GOLD 7F8C-FB78-C1C3-071F
 /// @file
 /// Host tests of the board health source: every field of the report comes
 /// from its live or recorded source, and a read changes nothing.
@@ -42,17 +42,18 @@ using boot_shell_test::productionImage;
 }  // namespace
 
 /// The cells that other tasks write and the health card reads.
-// uses-cert: stamp GOLD D549-FA1D-1B87-AED8
+// uses-cert: stamp GOLD 8C40-B335-E03B-8544
 struct StatusCells {
     /// Where the maintenance BLE is.
     boot::BleStatusCell ble;
     /// Whether the start found credentials.
     boot::CredentialPresenceCell presence;
+    boot::NetworkStackStatusCell stack;
 };
 
 /// Fixture: a board whose sources the tests drive. The slots are the real
 /// slot table over the fake flash, so the slot facts read the flash.
-// uses-cert: stamp GOLD 4ADB-1D7A-0E0F-733C
+// uses-cert: stamp GOLD E485-7646-44F3-E0DA
 class BoardHealthFixture : public boot_shell_test::OtaFixture {
 protected:
     /// Reads the health report of the board.
@@ -100,7 +101,8 @@ protected:
                                 roaming_.radio, roaming_.service,
                                 cells_.ble},
         boot_shell::RecordSources{records_.guard, records_.history,
-                                  table_, image_, cells_.presence}};
+                                  table_, image_, cells_.presence,
+                                  cells_.stack}};
 };
 
 
@@ -317,4 +319,12 @@ TEST_F(BoardHealthFixture, CredentialPresenceComesFromTheCell)
 {
     cells_.presence.set(boot::CredentialPresence::Missing);
     EXPECT_EQ(report().radio.credentials, boot::CredentialPresence::Missing);
+}
+
+/// The stack status on the card is the one the start published.
+// uses-cert: stamp GOLD BE88-32AC-7C9A-9098
+TEST_F(BoardHealthFixture, StackStatusComesFromTheCell)
+{
+    cells_.stack.set(boot::NetworkStackStatus::Failed);
+    EXPECT_EQ(report().radio.stack, boot::NetworkStackStatus::Failed);
 }

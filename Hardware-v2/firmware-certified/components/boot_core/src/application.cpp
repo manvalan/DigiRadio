@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5220-879D-0836-93A0
+// uses-cert: stamp-file GOLD D02A-FB5B-60FF-E6C0
 /// @file
 /// Start order of the boot path, in the order the boot must follow.
 
@@ -98,11 +98,12 @@ std::expected<StartOutcome, BootError> Application::startNetworkOrSafe()
     return goToSafe();
 }
 
-// uses-cert: stamp GOLD 7598-5EDA-37BE-021F
+// uses-cert: stamp GOLD 9EB4-9381-6EDB-B72E
 std::expected<StartOutcome, BootError> Application::startNetwork()
 {
     const auto stack = services_.network.stack.start();
     if (!stack) {
+        services_.network.stackStatus.set(NetworkStackStatus::Failed);
         return std::unexpected(stack.error());
     }
     connectWifi();

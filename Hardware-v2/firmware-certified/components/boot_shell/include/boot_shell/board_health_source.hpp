@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2B02-541E-F745-C8C5
+// uses-cert: stamp-file GOLD 2629-BF40-D694-3AEE
 /// @file
 /// Health of the running board, gathered from the live sources and from the
 /// boot records. Reading it changes nothing.
@@ -17,6 +17,7 @@
 #include "boot/health_report.hpp"
 #include "boot/health_source.hpp"
 #include "boot/heartbeat_monitor.hpp"
+#include "boot/network_stack_status.hpp"
 #include "boot/reset_history.hpp"
 #include "boot/slot_info.hpp"
 #include "boot/slot_table.hpp"
@@ -48,7 +49,7 @@ struct LiveSources {
 };
 
 /// Records read at every report: the guard, the reset history and the slots.
-// uses-cert: stamp GOLD F1E3-E29E-0054-0C90
+// uses-cert: stamp GOLD FDE0-B2B8-4562-C899
 struct RecordSources {
     /// Guard whose last counter write is reported.
     const boot::BootLoopGuard& guard;
@@ -60,6 +61,8 @@ struct RecordSources {
     const boot::IBootStateQuery& image;
     /// Whether the start found Wi-Fi credentials.
     const boot::CredentialPresenceCell& credentials;
+    /// Whether the network stack started.
+    const boot::NetworkStackStatusCell& stack;
 };
 
 /// What the slots held at the last refresh. The flash is scanned only at a
@@ -75,7 +78,7 @@ struct ShellSlotFacts {
 /// Reports the health of the board. The live values are read at each report;
 /// the slot facts are refreshed by a command, so that a health read never
 /// scans the flash.
-// uses-cert: stamp GOLD 6AA3-5031-EFB0-964E
+// uses-cert: stamp GOLD 64B8-01BF-6621-7381
 class BoardHealthSource final : public boot::IHealthSource {
 public:
     /// Reads the sources it is given, which must outlive the source.

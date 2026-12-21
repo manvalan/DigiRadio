@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8C5C-5956-F4CF-39B2
+// uses-cert: stamp-file GOLD 6AE8-C1F8-0749-7840
 /// @file
 /// Fields of the health card, in the order the endpoint sends them.
 
@@ -13,6 +13,7 @@
 
 #include "boot/json_constants.hpp"
 #include "boot/json_writer.hpp"
+#include "boot/wifi_state.hpp"
 
 namespace boot {
 
@@ -61,6 +62,16 @@ constexpr auto kBleNames = std::to_array<std::string_view>({
     kJsonBleStopped,
 });
 
+/// Names of the Wi-Fi states, in the order of WifiState.
+constexpr auto kWifiStateNames = std::to_array<std::string_view>({
+    kJsonWifiStateConnected,
+    kJsonWifiStateConnecting,
+    kJsonWifiStateNoCredentials,
+    kJsonWifiStateStackError,
+});
+static_assert(kWifiStateNames.size() ==
+              std::to_underlying(WifiState::StackError) + 1);
+
 /// Looks up a name in a table indexed by the value of an enum class.
 template <typename Enum, std::size_t Count>
 // uses-cert: stamp GOLD 76A2-9414-69BB-268C
@@ -81,16 +92,29 @@ void addIdentity(JsonObjectBuilder& json, const HealthReport& report,
                  nameOf(kContentNames, report.slot.content));
 }
 
-/// Writes whether the station is connected, or names the missing credentials.
-// uses-cert: stamp GOLD A43F-699C-B946-B19E
+/// The Wi-Fi state of the report. A stack that did not start hides the
+/// missing credentials, which hide the state of the link.
+// uses-cert: stamp GOLD 66D7-CC3B-E7AE-FEAE
+WifiState wifiStateOf(const HealthReport& report) noexcept
+{
+    if (report.radio.stack == NetworkStackStatus::Failed) {
+        return WifiState::StackError;
+    }
+    if (report.radio.credentials == CredentialPresence::Missing) {
+        return WifiState::NoCredentials;
+    }
+    return report.snapshot.wifiConnected ? WifiState::Connected
+                                         : WifiState::Connecting;
+}
+
+/// Writes whether the station is connected, then the name of the state.
+// uses-cert: stamp GOLD 0681-E161-CAD0-13FB
 void addWifi(JsonObjectBuilder& json, const HealthReport& report)
 {
-    if (report.radio.credentials == CredentialPresence::Missing) {
-        json.addText(kJsonWifiField, kJsonWifiNoCredentials);
-        return;
-    }
     json.addLiteral(kJsonWifiField,
                     report.snapshot.wifiConnected ? kJsonTrue : kJsonFalse);
+    json.addText(kJsonWifiStateField,
+                 nameOf(kWifiStateNames, wifiStateOf(report)));
 }
 
 /// Writes the uptime and the state of the Wi-Fi and of the HTTP server.

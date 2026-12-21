@@ -49,6 +49,7 @@ add_library(boot_core
   ../components/boot_core/src/confirm_cycle.cpp
   ../components/boot_core/src/application.cpp
   ../components/boot_core/src/credential_presence.cpp
+  ../components/boot_core/src/network_stack_status.cpp
   ../components/boot_core/src/no_credentials_policy.cpp)
 target_include_directories(boot_core PUBLIC ../components/boot_core/include)
 

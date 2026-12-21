@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D980-00A3-E824-493D
+// uses-cert: stamp-file GOLD 89FF-B371-E9DA-A194
 /// @file
 /// Start order of the boot path: wiring of the collaborators, no decisions
 /// of its own beyond the order in which they are asked.
@@ -17,6 +17,7 @@
 #include "boot/health_source.hpp"
 #include "boot/http_listener.hpp"
 #include "boot/network_stack.hpp"
+#include "boot/network_stack_status.hpp"
 #include "boot/no_credentials_policy.hpp"
 #include "boot/recovery_button_timeline.hpp"
 #include "boot/self_test_source.hpp"
@@ -44,7 +45,7 @@ struct RecoveryServices {
 };
 
 /// Collaborators of the network start.
-// uses-cert: stamp GOLD 6C0C-8A75-1F51-61E1
+// uses-cert: stamp GOLD E25A-A419-288B-EB2A
 struct NetworkServices {
     /// TCP/IP stack, started before anything that opens a socket.
     INetworkStack& stack;
@@ -56,6 +57,8 @@ struct NetworkServices {
     IHttpListener& http;
     /// Where the start publishes whether it found credentials.
     CredentialPresenceCell& presence;
+    /// Where the start publishes a stack that did not start.
+    NetworkStackStatusCell& stackStatus;
 };
 
 /// Every collaborator of the boot path, passed as one object.
@@ -76,7 +79,7 @@ struct Services {
 /// Runs the start order: record the boot, sample the recovery button, apply
 /// the guard, start the stack, connect, serve. Confirmation runs later, through
 /// confirmTick().
-// uses-cert: stamp GOLD 25CE-E61E-000D-06CB
+// uses-cert: stamp GOLD 46C4-5566-7D12-2EAB
 class Application {
 public:
     /// Wires the application to its services.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B3E0-12AC-A50A-927F
+// uses-cert: stamp-file GOLD 1784-8303-F497-4053
 /// @file
 /// Host tests of the start order: record the boot first, read the recovery
 /// button, apply the guard, connect, serve, and confirm only after the window.
@@ -66,7 +66,7 @@ public:
 };
 
 /// Fakes of the network start: the credentials, the station and the server.
-// uses-cert: stamp GOLD 890B-6D57-F7F4-76D2
+// uses-cert: stamp GOLD 6A72-7C0B-6738-6D43
 class NetworkFakes {
 public:
     /// Binds the fakes to the shared log.
@@ -77,10 +77,11 @@ public:
     }
 
     /// Collaborators of the network start, as the application takes them.
-    // uses-cert: stamp GOLD A7C3-10B5-E872-609B
+    // uses-cert: stamp GOLD 360E-BA9C-0E00-2B8E
     [[nodiscard]] boot::NetworkServices services()
     {
-        return boot::NetworkServices{stack, credentials, wifi, http, presence};
+        return boot::NetworkServices{stack, credentials, wifi, http, presence,
+                                     stackStatus};
     }
 
     fakes::FakeNetworkStack stack;
@@ -88,6 +89,7 @@ public:
     fakes::FakeWifi wifi;
     fakes::FakeHttpListener http;
     boot::CredentialPresenceCell presence;
+    boot::NetworkStackStatusCell stackStatus;
 };
 
 }  // namespace
@@ -295,6 +297,25 @@ TEST_F(ApplicationTest, StackThatFailsNeverStartsHttp)
     EXPECT_EQ(*outcome, boot::StartOutcome::SafeRequested);
     EXPECT_EQ(log_.countOf("http.start"), 0U);
     EXPECT_EQ(log_.countOf("wifi.connect"), 0U);
+}
+
+/// A stack that fails is published for the health card.
+// uses-cert: stamp GOLD DD17-F08F-6E4C-7D09
+TEST_F(ApplicationTest, StackThatFailsIsPublished)
+{
+    network_.stack.failStart();
+    auto app = application();
+    static_cast<void>(app.startOrder());
+    EXPECT_EQ(network_.stackStatus.get(), boot::NetworkStackStatus::Failed);
+}
+
+/// A stack that starts leaves the status as it was.
+// uses-cert: stamp GOLD 8CB4-3919-8F1B-FC20
+TEST_F(ApplicationTest, StackThatStartsIsNotAnError)
+{
+    auto app = application();
+    static_cast<void>(app.startOrder());
+    EXPECT_EQ(network_.stackStatus.get(), boot::NetworkStackStatus::Started);
 }
 
 /// With the safe image running there is nowhere to go, and still no server.
