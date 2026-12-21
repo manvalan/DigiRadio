@@ -716,3 +716,7 @@ add_executable(boot_failure_tests radio_core/boot_failure_tests.cpp)
 target_include_directories(boot_failure_tests PRIVATE radio_core)
 target_link_libraries(boot_failure_tests PRIVATE radio_core GTest::gtest_main)
 add_test(NAME boot_failure_tests COMMAND boot_failure_tests)
+
+add_executable(stc_ack_tests radio_core/stc_ack_tests.cpp)
+target_link_libraries(stc_ack_tests PRIVATE radio_core GTest::gtest_main)
+add_test(NAME stc_ack_tests COMMAND stc_ack_tests)
