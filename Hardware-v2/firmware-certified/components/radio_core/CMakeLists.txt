@@ -10,6 +10,6 @@ idf_component_register(
          "src/boot_deadline.cpp" "src/image_streamer.cpp"
          "src/boot_parts.cpp" "src/boot_loader.cpp"
          "src/boot_sequence.cpp"
-         "src/radio_error_name.cpp"
+         "src/radio_error_name.cpp" "src/store_inspector.cpp"
     INCLUDE_DIRS "include"
     REQUIRES platform_core)
