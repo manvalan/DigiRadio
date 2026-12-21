@@ -22,13 +22,13 @@
   "level": "gold",
   "summary": {
     "module": {
-      "gold": 419
+      "gold": 422
     },
     "class": {
-      "gold": 447
+      "gold": 449
     },
     "function": {
-      "gold": 1665
+      "gold": 1670
     }
   },
   "failures": {},
@@ -31403,6 +31403,58 @@
     },
     {
       "kind": "module",
+      "name": "components/radio_core/include/radio/image_verifier.hpp",
+      "path": "components/radio_core/include/radio/image_verifier.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        26
+      ],
+      "sha256": "c1fcefe948d951f0f983fc1e2b733de66dd118eabf2fd213d3cbc215490e147f",
+      "metrics": {
+        "length_lines": 24,
+        "max_line_width": 77,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "087E-F681-6B4D-AB26",
+      "children": [
+        {
+          "kind": "class",
+          "name": "radio::ImageVerifier",
+          "path": "components/radio_core/include/radio/image_verifier.hpp",
+          "language": "cpp",
+          "lines": [
+            16,
+            24
+          ],
+          "sha256": "ac649081181a072daf985395939e1ba99e66afe74cae9fb49f7185e46e93a194",
+          "metrics": {
+            "field_count": 0,
+            "method_count": 1,
+            "length_lines": 9,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 3
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "AF2A-4BCE-52EA-AD08",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "components/radio_core/include/radio/radio_constants.hpp",
       "path": "components/radio_core/include/radio/radio_constants.hpp",
       "language": "cpp",
@@ -32191,6 +32243,123 @@
           "certified": true,
           "stamp": "35E0-62B6-993A-D09F",
           "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/radio_core/src/image_verifier.cpp",
+      "path": "components/radio_core/src/image_verifier.cpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        46
+      ],
+      "sha256": "c96c044ab2bab58f51f7a94110e22da0755bf40e25b5fc071c9e8f9f795a2e30",
+      "metrics": {
+        "length_lines": 43,
+        "max_line_width": 68,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "FC34-E2F5-13A8-AD60",
+      "children": [
+        {
+          "kind": "function",
+          "name": "radio::checksum",
+          "path": "components/radio_core/src/image_verifier.cpp",
+          "language": "cpp",
+          "lines": [
+            15,
+            28
+          ],
+          "sha256": "d263381786ba260304fd35141acb94c2e25755050c304434f976022d2620ca09",
+          "metrics": {
+            "cyclomatic_complexity": 3,
+            "parameter_count": 2,
+            "length_lines": 14,
+            "max_line_width": 68,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 2,
+            "return_count": 2,
+            "boolean_parameters": 0,
+            "activated_objects": 5,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "BD42-08EF-E785-5FD1",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "radio::ImageVerifier",
+          "path": "components/radio_core/src/image_verifier.cpp",
+          "language": "cpp",
+          "lines": [
+            33,
+            44
+          ],
+          "sha256": "21670c4bc11aed0c7a110ecc858b48042e47b37f1faa6d25a169da4f1ab4c921",
+          "metrics": {
+            "length_lines": 12
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "3C86-D8D2-7B15-3795",
+          "children": [
+            {
+              "kind": "function",
+              "name": "radio::ImageVerifier::verify",
+              "path": "components/radio_core/src/image_verifier.cpp",
+              "language": "cpp",
+              "lines": [
+                33,
+                44
+              ],
+              "sha256": "ce900aece438785fa37d5e76b1281ffa6de580b3e90afef443ffca51a4265a02",
+              "metrics": {
+                "cyclomatic_complexity": 3,
+                "parameter_count": 2,
+                "length_lines": 12,
+                "max_line_width": 66,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 3,
+                "boolean_parameters": 0,
+                "activated_objects": 3,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "1A04-06C1-5E42-06B3",
+              "children": []
+            }
+          ]
         }
       ]
     },
@@ -78251,11 +78420,11 @@
       "language": "cpp",
       "lines": [
         2,
-        73
+        76
       ],
-      "sha256": "352f4149ef62c7cca58a7ac3278e681d48617af74811e501985c3046b3080062",
+      "sha256": "793a928bc8a813b3d1fb569c46b89abc0a1c64c28cc483143543c221ee6b9e56",
       "metrics": {
-        "length_lines": 72,
+        "length_lines": 75,
         "max_line_width": 76,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -78266,8 +78435,139 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "975A-336E-2611-5EA9",
+      "stamp": "BB7B-F878-0426-F5BA",
       "children": []
+    },
+    {
+      "kind": "module",
+      "name": "host_tests/radio_core/image_verifier_tests.cpp",
+      "path": "host_tests/radio_core/image_verifier_tests.cpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        51
+      ],
+      "sha256": "e4f742e66080cb7d847a77d78a25d8fb4935a3f1340c2deaf910b35c715fc58a",
+      "metrics": {
+        "length_lines": 47,
+        "max_line_width": 75,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "19DB-267C-55F6-EAB2",
+      "children": [
+        {
+          "kind": "function",
+          "name": "verifyImage",
+          "path": "host_tests/radio_core/image_verifier_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            21,
+            28
+          ],
+          "sha256": "030f58a7cfcfcb660814c7ae05d4a1f6a9cce4917859b1aea114396dbb0dd0e0",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 8,
+            "max_line_width": 75,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 5,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "FD09-18D7-D2D2-1BFE",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(ImageVerifier,AcceptsTheStoredImages)",
+          "path": "host_tests/radio_core/image_verifier_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            34,
+            40
+          ],
+          "sha256": "cad866cd5fbc1e21f0eb22eeb6594db8e656667e198718b0e881da991310e771",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 7,
+            "max_line_width": 73,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "6BB3-CAF3-9100-7531",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(ImageVerifier,RefusesAChangedImage)",
+          "path": "host_tests/radio_core/image_verifier_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            44,
+            51
+          ],
+          "sha256": "245b856357e5138fcfff2e571b957316bba4b2c3264c9f0bce8ad7809f1f0223",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 8,
+            "max_line_width": 68,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "A02D-8BFF-E314-F9C4",
+          "children": []
+        }
+      ]
     },
     {
       "kind": "module",
@@ -80529,5 +80829,5 @@
       ]
     }
   ],
-  "certificate_id": "4E43-B647-D5E3-09C2"
+  "certificate_id": "6C77-69A2-914A-1E03"
 }

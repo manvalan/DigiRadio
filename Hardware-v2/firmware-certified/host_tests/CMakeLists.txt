@@ -524,6 +524,7 @@ add_test(NAME bt_at_line_tests COMMAND bt_at_line_tests)
 add_library(radio_core
   ../components/radio_core/src/si_command.cpp
   ../components/radio_core/src/si_reply.cpp
+  ../components/radio_core/src/image_verifier.cpp
   ../components/radio_core/src/store_image_source.cpp
   ../components/radio_core/src/image_store_header.cpp
   ../components/radio_core/src/image_crc32.cpp)
@@ -566,3 +567,8 @@ add_executable(store_image_source_tests radio_core/store_image_source_tests.cpp)
 target_include_directories(store_image_source_tests PRIVATE radio_core)
 target_link_libraries(store_image_source_tests PRIVATE radio_core GTest::gtest_main)
 add_test(NAME store_image_source_tests COMMAND store_image_source_tests)
+
+add_executable(image_verifier_tests radio_core/image_verifier_tests.cpp)
+target_include_directories(image_verifier_tests PRIVATE radio_core)
+target_link_libraries(image_verifier_tests PRIVATE radio_core GTest::gtest_main)
+add_test(NAME image_verifier_tests COMMAND image_verifier_tests)
