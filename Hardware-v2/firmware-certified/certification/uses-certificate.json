@@ -22,13 +22,13 @@
   "level": "gold",
   "summary": {
     "module": {
-      "gold": 365
+      "gold": 368
     },
     "class": {
-      "gold": 389
+      "gold": 394
     },
     "function": {
-      "gold": 1457
+      "gold": 1467
     }
   },
   "failures": {},
@@ -8811,6 +8811,84 @@
     },
     {
       "kind": "module",
+      "name": "components/boot_core/include/boot/periodic_compose.hpp",
+      "path": "components/boot_core/include/boot/periodic_compose.hpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        42
+      ],
+      "sha256": "2572f219098a9ca6f4be3228543140d1b6f5d2898c2cc4f6b48ef48a9092de44",
+      "metrics": {
+        "length_lines": 42,
+        "max_line_width": 74,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "DCE3-8BBB-8895-5605",
+      "children": [
+        {
+          "kind": "class",
+          "name": "boot::PeriodicPair",
+          "path": "components/boot_core/include/boot/periodic_compose.hpp",
+          "language": "cpp",
+          "lines": [
+            12,
+            23
+          ],
+          "sha256": "b24c0109be066a0a70f9865b632fae93efab3e59c06b1d57276853d9b577c238",
+          "metrics": {
+            "field_count": 2,
+            "method_count": 2,
+            "length_lines": 12,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 2
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "6FD2-DA5D-59EB-F4EF",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "boot::ThrottledPeriodic",
+          "path": "components/boot_core/include/boot/periodic_compose.hpp",
+          "language": "cpp",
+          "lines": [
+            27,
+            40
+          ],
+          "sha256": "756e9fc4827366ad294fa8e0be202695b678747cb7aa7a0ff60ab0e42c7a0a74",
+          "metrics": {
+            "field_count": 4,
+            "method_count": 2,
+            "length_lines": 14,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 4
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "AFC7-59EA-0154-898B",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "components/boot_core/include/boot/reconnect_policy.hpp",
       "path": "components/boot_core/include/boot/reconnect_policy.hpp",
       "language": "cpp",
@@ -11712,7 +11790,7 @@
       "language": "cpp",
       "lines": [
         2,
-        184
+        187
       ],
       "sha256": "f65f4e3985702eae3bd27c2eeb359d7117fc764271ce6d6b41ff8155d9836aa9",
       "metrics": {
@@ -11945,8 +12023,8 @@
           "path": "components/boot_core/src/health_render.cpp",
           "language": "cpp",
           "lines": [
-            126,
-            137
+            127,
+            138
           ],
           "sha256": "f114a75f68d7e482979bf4aabbba98efe38640d5bc4c68caf8d1cec934f820f9",
           "metrics": {
@@ -11980,8 +12058,8 @@
           "path": "components/boot_core/src/health_render.cpp",
           "language": "cpp",
           "lines": [
-            141,
-            153
+            143,
+            155
           ],
           "sha256": "514cc8507477cf7e62645e6b081b845dcf12b5412a43180c049a117b1209a1c2",
           "metrics": {
@@ -12015,8 +12093,8 @@
           "path": "components/boot_core/src/health_render.cpp",
           "language": "cpp",
           "lines": [
-            157,
-            168
+            160,
+            171
           ],
           "sha256": "5802939182ec65115a918ea1685bbfc208f4ee2c3e038eaf613770e537cc03d1",
           "metrics": {
@@ -12050,8 +12128,8 @@
           "path": "components/boot_core/src/health_render.cpp",
           "language": "cpp",
           "lines": [
-            173,
-            182
+            176,
+            185
           ],
           "sha256": "f15efd17b87266d90821dea17b0e78a7618f862d2e65cbfa4d2b149685c5ede8",
           "metrics": {
@@ -13640,6 +13718,214 @@
               "level": "gold",
               "certified": true,
               "stamp": "4B0F-1DE6-F51E-0559",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/boot_core/src/periodic_compose.cpp",
+      "path": "components/boot_core/src/periodic_compose.cpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        35
+      ],
+      "sha256": "79d82c2164db4e50066e1c503a92b1fc09d00c1845d847b0826860b5809e3d56",
+      "metrics": {
+        "length_lines": 35,
+        "max_line_width": 72,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "4233-AD92-BB9D-FD4D",
+      "children": [
+        {
+          "kind": "class",
+          "name": "boot::PeriodicPair",
+          "path": "components/boot_core/src/periodic_compose.cpp",
+          "language": "cpp",
+          "lines": [
+            8,
+            17
+          ],
+          "sha256": "e7e40e76c4920700229bc6992e060122c981d4ee264aedcb4972bf8688be01b2",
+          "metrics": {
+            "length_lines": 10
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "2ED4-0623-2117-249D",
+          "children": [
+            {
+              "kind": "function",
+              "name": "boot::PeriodicPair::PeriodicPair",
+              "path": "components/boot_core/src/periodic_compose.cpp",
+              "language": "cpp",
+              "lines": [
+                8,
+                11
+              ],
+              "sha256": "41d1b8dbcef883bfd3d665978cc87e45418cd4723bac17f75b18bc196347d2dc",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 2,
+                "length_lines": 4,
+                "max_line_width": 72,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "50D3-638B-ECBC-9470",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "boot::PeriodicPair::tick",
+              "path": "components/boot_core/src/periodic_compose.cpp",
+              "language": "cpp",
+              "lines": [
+                13,
+                17
+              ],
+              "sha256": "4561942903726b0078d4b6c6ce1f823ca7c51f1cb0e870c70956a8396a4f53ca",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 5,
+                "max_line_width": 44,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 3,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "6614-BAE7-9143-40A3",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "boot::ThrottledPeriodic",
+          "path": "components/boot_core/src/periodic_compose.cpp",
+          "language": "cpp",
+          "lines": [
+            19,
+            33
+          ],
+          "sha256": "ad10fd203203fde5f4b8866cfa32ed3e57d7d73a0e332723d20e4c721b394da1",
+          "metrics": {
+            "length_lines": 15
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "E29F-138F-4B4F-5063",
+          "children": [
+            {
+              "kind": "function",
+              "name": "boot::ThrottledPeriodic::ThrottledPeriodic",
+              "path": "components/boot_core/src/periodic_compose.cpp",
+              "language": "cpp",
+              "lines": [
+                19,
+                23
+              ],
+              "sha256": "7b9707ee69fb4752854e64c66991cc0f8f0cd49fa2fb655ea03ab7874910dd15",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 2,
+                "length_lines": 5,
+                "max_line_width": 69,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "50B4-E79F-DC7D-D340",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "boot::ThrottledPeriodic::tick",
+              "path": "components/boot_core/src/periodic_compose.cpp",
+              "language": "cpp",
+              "lines": [
+                25,
+                33
+              ],
+              "sha256": "de9c6a37768f6d2ca4705d360cd8bb24e57b8ad84984a99e1c56e2b1ed8ee347",
+              "metrics": {
+                "cyclomatic_complexity": 3,
+                "parameter_count": 1,
+                "length_lines": 9,
+                "max_line_width": 52,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 5,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "A38D-2F54-3204-CD20",
               "children": []
             }
           ]
@@ -47847,6 +48133,269 @@
     },
     {
       "kind": "module",
+      "name": "host_tests/boot_core/periodic_compose_tests.cpp",
+      "path": "host_tests/boot_core/periodic_compose_tests.cpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        81
+      ],
+      "sha256": "48f16ae9aee6b411340bd99000aa83b5d4f00e990af3e636f5cb08e0845c9fd6",
+      "metrics": {
+        "length_lines": 81,
+        "max_line_width": 75,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "5964-FFDF-CF58-A242",
+      "children": [
+        {
+          "kind": "class",
+          "name": "LoggedWork",
+          "path": "host_tests/boot_core/periodic_compose_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            16,
+            33
+          ],
+          "sha256": "ad1e5b071ea6c20d5999de1bda8ea85ee46e8217ad2abf28d3667e9bb988eca6",
+          "metrics": {
+            "field_count": 2,
+            "method_count": 2,
+            "length_lines": 18,
+            "has_docstring": true,
+            "is_public": false,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 2
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "B525-0A8B-E4D8-9579",
+          "children": [
+            {
+              "kind": "function",
+              "name": "LoggedWork::LoggedWork",
+              "path": "host_tests/boot_core/periodic_compose_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                19,
+                22
+              ],
+              "sha256": "73838f22f798282be8a98b080745d07ecfe5f5b5e7b738ac7c3a41d2c0147f51",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 2,
+                "length_lines": 4,
+                "max_line_width": 63,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "DD58-E22C-53E5-2E26",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "LoggedWork::tick",
+              "path": "host_tests/boot_core/periodic_compose_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                25,
+                28
+              ],
+              "sha256": "0d0e249830147e4e9154aad1061ddf14577124405d00fdecd0fc30df4f45ab6d",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 4,
+                "max_line_width": 60,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 3,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "5929-70A7-6220-1755",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "function",
+          "name": "TEST(PeriodicPair,TicksTheFirstThenTheSecond)",
+          "path": "host_tests/boot_core/periodic_compose_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            38,
+            47
+          ],
+          "sha256": "8533279db6ce594050f9f7b45614a43344c440208701df8736a5a32833f1b7c5",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 10,
+            "max_line_width": 68,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 5,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "A848-7937-DBCD-A5C1",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(ThrottledPeriodic,TheFirstTickGoesThrough)",
+          "path": "host_tests/boot_core/periodic_compose_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            50,
+            57
+          ],
+          "sha256": "36a5d0ab226d8e4c53639bfa230b3ac60ac97a2710fcdf5af1bb511fed568b20",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 8,
+            "max_line_width": 62,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "25CC-4894-EE75-1242",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(ThrottledPeriodic,TicksInsideThePeriodAreDropped)",
+          "path": "host_tests/boot_core/periodic_compose_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            60,
+            70
+          ],
+          "sha256": "e1938d221e71e5f33ddafbdce0768a292536798bb64d8446601540f0d8881274",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 11,
+            "max_line_width": 62,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "75A0-7E5A-A040-4082",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(ThrottledPeriodic,TheWrapOfTheCounterIsTolerated)",
+          "path": "host_tests/boot_core/periodic_compose_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            73,
+            81
+          ],
+          "sha256": "837fb4607a96ffd2aa8ffdef42dec3b7488775a40d59c338279a301a740d5ea5",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 9,
+            "max_line_width": 72,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "B80E-D3A1-CF99-617E",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "host_tests/boot_core/reconnect_policy_tests.cpp",
       "path": "host_tests/boot_core/reconnect_policy_tests.cpp",
       "language": "cpp",
@@ -70250,5 +70799,5 @@
       ]
     }
   ],
-  "certificate_id": "56E0-91A9-1616-5895"
+  "certificate_id": "6024-50FC-AB76-60C7"
 }

@@ -36,6 +36,7 @@ add_library(boot_core
   ../components/boot_core/src/reconnect_policy.cpp
   ../components/boot_core/src/roam_policy.cpp
   ../components/boot_core/src/roaming_service.cpp
+  ../components/boot_core/src/periodic_compose.cpp
   ../components/boot_core/src/health_render.cpp
   ../components/boot_core/src/json_writer.cpp
   ../components/boot_core/src/ota_endpoint.cpp
@@ -475,6 +476,11 @@ add_executable(roaming_service_tests boot_core/roaming_service_tests.cpp)
 target_include_directories(roaming_service_tests PRIVATE boot_core)
 target_link_libraries(roaming_service_tests PRIVATE boot_core GTest::gtest_main)
 add_test(NAME roaming_service_tests COMMAND roaming_service_tests)
+
+add_executable(periodic_compose_tests boot_core/periodic_compose_tests.cpp)
+target_include_directories(periodic_compose_tests PRIVATE boot_core)
+target_link_libraries(periodic_compose_tests PRIVATE boot_core GTest::gtest_main)
+add_test(NAME periodic_compose_tests COMMAND periodic_compose_tests)
 
 include(../cmake/FetchRules.cmake)
 uses_rules_fetch("${CMAKE_CURRENT_SOURCE_DIR}/..")
