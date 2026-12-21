@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8111-3E06-7CD2-A038
+// uses-cert: stamp-file GOLD B8FD-FC46-E57B-22CD
 /// @file
 /// Fields of the health card, in the order the endpoint sends them.
 
@@ -216,13 +216,13 @@ void addCard(JsonObjectBuilder& json, const HealthReport& report,
 }
 
 /// Writes the members the app requires.
-// uses-cert: stamp GOLD B904-90C6-B02E-AD90
-void addAppMembers(JsonObjectBuilder& json, const BuildInfo& build,
-                   const AppIdentity& identity)
+// uses-cert: stamp GOLD 9CD7-558F-5CD0-3906
+void addAppMembers(JsonObjectBuilder& json, const AppIdentity& identity)
 {
     json.addText(kJsonStatusField, kJsonStatusOk);
-    json.addText(kJsonFwField, build.firmware);
+    json.addText(kJsonFwField, firmwareText(identity.image));
     json.addText(kJsonSerialField, serialNumberText(identity.eui64));
+    json.addText(kJsonEui64Field, eui64Text(identity.eui64));
     json.addLiteral(kJsonChipsField, chipsText(identity.chips));
 }
 
@@ -236,13 +236,13 @@ std::string renderHealth(const HealthReport& report, const BuildInfo& build)
     return json.str();
 }
 
-// uses-cert: stamp GOLD E3AB-8EA5-7638-2D5C
+// uses-cert: stamp GOLD 5551-C96E-8F27-5CE1
 std::string renderHealth(const HealthReport& report, const BuildInfo& build,
                          const AppIdentity& identity)
 {
     JsonObjectBuilder json;
     addCard(json, report, build);
-    addAppMembers(json, build, identity);
+    addAppMembers(json, identity);
     return json.str();
 }
 

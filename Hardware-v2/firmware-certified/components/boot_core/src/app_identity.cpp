@@ -1,10 +1,12 @@
-// uses-cert: stamp-file GOLD 383F-7FB5-0322-6321
+// uses-cert: stamp-file GOLD 4078-9E64-936F-160E
 /// @file
-/// The serial number of the board, from its EUI-64.
+/// The texts that identify the board and its image.
 
 #include "boot/app_identity.hpp"
 
 #include <algorithm>
+#include <span>
+#include <string_view>
 
 #include "boot/json_constants.hpp"
 
@@ -27,18 +29,48 @@ bool isBlank(const Eui64 &eui64)
     return isFilledWith(eui64, 0) || isFilledWith(eui64, kErasedByte);
 }
 
+/// Two hexadecimal digits for each byte, from the given alphabet.
+// uses-cert: stamp GOLD 1C52-F15B-AE57-7343
+std::string hexText(std::span<const std::uint8_t> bytes,
+                    std::string_view digits)
+{
+    std::string text;
+    for (const std::uint8_t byte : bytes) {
+        text += digits[(byte >> kJsonNibbleBits) & kJsonNibbleMask];
+        text += digits[byte & kJsonNibbleMask];
+    }
+    return text;
+}
+
 }  // namespace
 
-// uses-cert: stamp GOLD 4DBE-B7A6-E8CF-7DE1
+// uses-cert: stamp GOLD 34B2-38EC-A89D-139B
 std::string serialNumberText(const std::optional<Eui64> &eui64)
+{
+    if (!eui64.has_value()) {
+        return kSerialUnknown;
+    }
+    return hexText(std::span(*eui64).subspan<kSerialEuiOffset>(),
+                   kSerialHexDigits);
+}
+
+// uses-cert: stamp GOLD C044-79D7-28D6-8CCB
+std::string eui64Text(const std::optional<Eui64> &eui64)
 {
     if (!eui64.has_value() || isBlank(*eui64)) {
         return {};
     }
-    std::string text;
-    for (const std::uint8_t byte : *eui64) {
-        text += kSerialHexDigits[(byte >> kJsonNibbleBits) & kJsonNibbleMask];
-        text += kSerialHexDigits[byte & kJsonNibbleMask];
+    return hexText(*eui64, kSerialHexDigits);
+}
+
+// uses-cert: stamp GOLD CCB8-DF38-1216-6355
+std::string firmwareText(const ImageIdentity &image)
+{
+    std::string text = image.version;
+    if (image.elfSha.has_value()) {
+        text += kFwShaSeparator;
+        text += hexText(std::span(*image.elfSha).first<kFwShaDigits / 2>(),
+                        kJsonHexDigits);
     }
     return text;
 }

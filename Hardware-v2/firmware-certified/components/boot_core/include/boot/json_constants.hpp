@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1170-3C84-7719-02CB
+// uses-cert: stamp-file GOLD 2243-849B-64E9-D5CE
 /// @file
 /// Syntax tokens, member names and value names of the JSON the device sends.
 #pragma once
@@ -119,8 +119,9 @@ constexpr char kJsonMessageField[] = "message";
 /// Member with the state of an accepted command.
 constexpr char kJsonStatusField[] = "status";
 
-/// Status of the health card: the API is answering. The verdicts on the
-/// board are in the other members; the app looks for this exact value.
+/// "status" of the health card. It means "the HTTP service is alive" and
+/// nothing else: the probe of the iOS app requires this exact value. It is
+/// NOT a verdict on the board, and the confirm decision never reads it.
 constexpr char kJsonStatusOk[] = "ok";
 
 /// Member of the app: name and version of the firmware.
@@ -128,6 +129,9 @@ constexpr char kJsonFwField[] = "fw";
 
 /// Member of the app: serial number of the board.
 constexpr char kJsonSerialField[] = "serialNumber";
+
+/// Member of the app: the whole EUI-64 of the board.
+constexpr char kJsonEui64Field[] = "eui64";
 
 /// Member of the app: the chips that have started.
 constexpr char kJsonChipsField[] = "chips";

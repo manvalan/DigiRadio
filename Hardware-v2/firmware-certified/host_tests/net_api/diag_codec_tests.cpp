@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1FAA-8A79-78BC-FA13
+// uses-cert: stamp-file GOLD A796-9B0E-6A8D-F628
 /// @file
 /// The exact body of GET /api/diag.
 
@@ -98,12 +98,13 @@ TEST(DiagCodecTest, WritesTheLegacyBody)
 }
 
 /// Figures that were not read are not made up.
-// uses-cert: stamp GOLD 9DED-78A4-9ACC-94D3
+// uses-cert: stamp GOLD FEAC-8BE2-0AC1-7AA4
 TEST(DiagCodecTest, UnreadFiguresAreLeftOut)
 {
     EXPECT_EQ(api::serializeDiag(reportOf({})),
               R"({"ok":false,"passed":0,"failed":0,"skipped":0,)"
-              R"("serial":"","firmware":{},"checks":[],"system":{}})");
+              R"("serial":"unknown",)"
+              R"("firmware":{},"checks":[],"system":{}})");
 }
 
 /// A detail with quotes and control characters stays valid JSON.

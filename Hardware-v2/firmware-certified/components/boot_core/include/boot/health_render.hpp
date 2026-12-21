@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 283B-8B51-193F-7382
+// uses-cert: stamp-file GOLD C442-170A-0FEF-952E
 /// @file
 /// JSON rendering of the health report, as the health endpoint sends it.
 #pragma once
@@ -16,7 +16,7 @@ namespace boot {
                                        const BuildInfo& build);
 
 /// The same card with the members the app requires added after it: status,
-/// fw, serialNumber and chips. No member of the card changes.
+/// fw, serialNumber, eui64 and chips. No member of the card changes.
 [[nodiscard]] std::string renderHealth(const HealthReport& report,
                                        const BuildInfo& build,
                                        const AppIdentity& identity);

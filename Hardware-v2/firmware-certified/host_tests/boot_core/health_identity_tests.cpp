@@ -1,20 +1,34 @@
-// uses-cert: stamp-file GOLD 1B1B-D461-639D-1E32
+// uses-cert: stamp-file GOLD 6429-A93B-AEAD-C9D2
 /// @file
 /// Contract of the health card with the app: HealthResponse of the iOS
 /// client, decoded with a JSON reader.
 
 #include <string>
+#include <type_traits>
 
 #include <gtest/gtest.h>
 
 #include "api/json_reader.hpp"
+#include "boot/boot_confirm_policy.hpp"
+#include "boot/boot_constants.hpp"
 #include "boot/health_endpoint.hpp"
 #include "boot/health_render.hpp"
 #include "fakes.hpp"
 #include "fakes_io.hpp"
 #include "identity_test_constants.hpp"
+#include "self_test_fixtures.hpp"
+#include "test_constants.hpp"
 
 namespace {
+
+/// The confirm decision takes the health values and the self-test and
+/// nothing else: the health card and its status are not among its inputs. A
+/// pointer to member has no default arguments, so the list is the whole one.
+static_assert(std::is_invocable_r_v<
+              boot::ConfirmDecision,
+              decltype(&boot::BootConfirmPolicy::evaluate),
+              const boot::BootConfirmPolicy &, const boot::HealthSnapshot &,
+              const boot::SelfTestReport &>);
 
 /// Firmware name of the sample build.
 constexpr char kSampleFirmware[] = "digiradio-v2";
@@ -88,27 +102,65 @@ protected:
 
 /// Every member HealthResponse requires is there with its type, and the
 /// app's probe accepts the status.
-// uses-cert: stamp GOLD 7788-1687-7FF1-6740
+// uses-cert: stamp GOLD 4F33-6C39-5AA1-AD35
 TEST_F(HealthIdentityTest, HasEveryMemberTheAppRequires)
 {
     identity.current.eui64 = boot_test::kSampleEui;
+    identity.current.image = {boot_test::kSampleVersion,
+                              boot_test::kSampleSha};
 
     const std::string body = answer();
     const auto decoded = decode(body);
 
     EXPECT_EQ(decoded.text("status"), "ok");
-    EXPECT_EQ(decoded.text("fw"), kSampleFirmware);
+    EXPECT_EQ(decoded.text("fw"), boot_test::kSampleFw);
     EXPECT_EQ(decoded.text("serialNumber"), boot_test::kSampleSerial);
+    EXPECT_EQ(decoded.text("eui64"), boot_test::kSampleEuiText);
     EXPECT_TRUE(decoded.object("chips").has_value());
 }
 
-/// An identifier that was not read gives an empty serial number.
-// uses-cert: stamp GOLD DD35-108E-532B-9E46
-TEST_F(HealthIdentityTest, UnreadSerialIsEmpty)
+/// An identity that was not read gives the legacy serial word and empty
+/// eui64 and fw: nothing is made up.
+// uses-cert: stamp GOLD 33BD-C335-5C18-E0F5
+TEST_F(HealthIdentityTest, UnreadIdentityIsNeverMadeUp)
 {
     const std::string body = answer();
 
-    EXPECT_EQ(decode(body).text("serialNumber"), "");
+    const auto decoded = decode(body);
+    EXPECT_EQ(decoded.text("serialNumber"), boot_test::kUnreadSerial);
+    EXPECT_EQ(decoded.text("eui64"), "");
+    EXPECT_EQ(decoded.text("fw"), "");
+}
+
+/// A blank EEPROM keeps the legacy serial and gives no eui64.
+// uses-cert: stamp GOLD 9826-2A7F-DFFF-7662
+TEST_F(HealthIdentityTest, BlankEuiKeepsTheLegacySerial)
+{
+    identity.current.eui64 = boot_test::kErasedEui;
+
+    const std::string body = answer();
+
+    const auto decoded = decode(body);
+    EXPECT_EQ(decoded.text("serialNumber"), boot_test::kErasedSerial);
+    EXPECT_EQ(decoded.text("eui64"), "");
+}
+
+/// "status":"ok" says that HTTP answers, not that the board is well: the
+/// card of a board the policy rejects says it too.
+// uses-cert: stamp GOLD 943A-E822-1965-BD68
+TEST_F(HealthIdentityTest, StatusOkIsNotABoardVerdict)
+{
+    boot::HealthReport report{};
+    report.snapshot = {boot::kStabilityWindowMs, true, true, true,
+                       boot::HistoryHealth::Ok};
+    health.setReport(report);
+    const boot::BootConfirmPolicy policy{boot::kStabilityWindowMs};
+
+    const std::string body = answer();
+
+    EXPECT_EQ(decode(body).text("status"), "ok");
+    EXPECT_EQ(policy.evaluate(report.snapshot, fixtures::passedReport()),
+              boot::ConfirmDecision::Reject);
 }
 
 /// No chip is reported as started until its service verified it.
