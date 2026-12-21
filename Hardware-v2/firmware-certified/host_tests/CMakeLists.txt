@@ -1266,6 +1266,7 @@ add_library(svc_migration
   ../components/services/src/legacy_stations_codec.cpp
   ../components/services/src/legacy_station_reader.cpp
   ../components/services/src/legacy_list_split.cpp
+  ../components/services/src/station_migration.cpp
   ../components/services/src/utf8_text.cpp)
 target_include_directories(svc_migration PUBLIC ../components/services/include)
 target_link_libraries(svc_migration PUBLIC svc_stations)
@@ -1285,3 +1286,7 @@ add_test(NAME legacy_station_json_tests COMMAND legacy_station_json_tests)
 add_executable(legacy_stations_codec_tests services/legacy_stations_codec_tests.cpp)
 target_link_libraries(legacy_stations_codec_tests PRIVATE svc_migration GTest::gtest_main)
 add_test(NAME legacy_stations_codec_tests COMMAND legacy_stations_codec_tests)
+
+add_executable(station_migration_tests services/station_migration_tests.cpp)
+target_link_libraries(station_migration_tests PRIVATE svc_migration GTest::gtest_main)
+add_test(NAME station_migration_tests COMMAND station_migration_tests)
