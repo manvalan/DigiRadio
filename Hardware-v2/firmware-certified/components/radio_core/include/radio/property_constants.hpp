@@ -1,7 +1,8 @@
-// uses-cert: stamp-file GOLD C8FE-6963-FA6B-61C7
+// uses-cert: stamp-file GOLD 5588-4CD0-0CCA-9757
 /// @file
 /// Identifiers and values of the Si4684 properties. The values come from
-/// the legacy driver (Si4684Driver.cpp, function configureAfterBoot).
+/// the legacy driver (Si4684Driver.cpp, function configureAfterBoot),
+/// except where a comment gives a chip default.
 /// Names and page numbers are those of AN649 Rev. 2.0 (PDF pages) and
 /// AN851 Rev. 0.2, as quoted by the research notes; a comment says where
 /// a source does not cover an identifier.
@@ -151,9 +152,17 @@ constexpr std::array<PropertyId, 7> kDabSettingIds = {
     PropertyId::DabMinFreqInfoPeriod,
     PropertyId::DabDrcOption};
 
-/// Legacy value of each DabSetting, in its order.
+/// Value of each DabSetting, in its order. All but the last are the chip
+/// defaults; DRC keeps the legacy value.
 constexpr std::array<std::uint16_t, 7> kDabSettingValues = {
-    0x0064, 0x0000, 0x0080, 0x0000, 0x0000, 0x0000, 0x0002};
+    0x00C8,  // restart delay 200 ms, AN649 pp. 116-117 and 230
+    0x001E,  // RSSI time 30 ms, AN649 pp. 232-233
+    0x000C,  // RSSI threshold 12 dBuV, AN649 p. 233
+    0x000A,  // service list period 10 x 100 ms, AN649 pp. 236-237
+    0x000A,  // same after a reconfiguration, AN649 pp. 237-238
+    0x0005,  // frequency information period, AN649 p. 238
+    0x0002,  // DRC full (legacy; the default is off), AN649 p. 240
+};
 
 /// Varactor network codes of AN851, FM row and DAB row.
 constexpr std::uint16_t kFmFrontEndSlope = 0xEDB5;
