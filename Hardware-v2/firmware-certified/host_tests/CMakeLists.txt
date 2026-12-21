@@ -566,7 +566,9 @@ add_library(radio_core
   ../components/radio_core/src/si_read.cpp
   ../components/radio_core/src/cts_waiter.cpp
   ../components/radio_core/src/si_transport.cpp
-  ../components/radio_core/src/boot_state.cpp)
+  ../components/radio_core/src/boot_state.cpp
+  ../components/radio_core/src/boot_deadline.cpp
+  ../components/radio_core/src/image_streamer.cpp)
 target_include_directories(radio_core PUBLIC ../components/radio_core/include)
 target_link_libraries(radio_core PUBLIC platform_core)
 
@@ -661,3 +663,8 @@ add_test(NAME si_transport_tests COMMAND si_transport_tests)
 add_executable(boot_state_tests radio_core/boot_state_tests.cpp)
 target_link_libraries(boot_state_tests PRIVATE radio_core GTest::gtest_main)
 add_test(NAME boot_state_tests COMMAND boot_state_tests)
+
+add_executable(image_streamer_tests radio_core/image_streamer_tests.cpp)
+target_include_directories(image_streamer_tests PRIVATE radio_core)
+target_link_libraries(image_streamer_tests PRIVATE radio_core GTest::gtest_main)
+add_test(NAME image_streamer_tests COMMAND image_streamer_tests)
