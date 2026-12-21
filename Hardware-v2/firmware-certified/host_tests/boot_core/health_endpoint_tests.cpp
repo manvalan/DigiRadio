@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 948B-6015-A930-5929
+// uses-cert: stamp-file GOLD 7A6E-0D44-03FA-2B3D
 /// @file
 /// Host tests of the health endpoint: a pure query that never changes the
 /// confirmation of the running image.
@@ -101,5 +101,14 @@ TEST_F(HealthEndpointTest, PostIsNotServed)
 {
     const boot::HttpResponse response =
         endpoint_.handle(healthRequest(boot::HttpMethod::Post));
+    EXPECT_EQ(response.status, boot::HttpStatus::NotFound);
+}
+
+/// A PUT is not a health query and gets no health card.
+// uses-cert: stamp GOLD 3BC1-5D00-22B0-E581
+TEST_F(HealthEndpointTest, PutIsNotServed)
+{
+    const boot::HttpResponse response =
+        endpoint_.handle(healthRequest(boot::HttpMethod::Put));
     EXPECT_EQ(response.status, boot::HttpStatus::NotFound);
 }

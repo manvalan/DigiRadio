@@ -1,0 +1,84 @@
+# uses-cert: stamp-file GOLD 1906-026C-904B-B910
+"""Converts the SigmaStudio+ export of the DSP program into a binary image.
+
+Format, version 1, all numbers big-endian:
+    "ADSP" (4 bytes), version (u8), record count (u16),
+    then per record: kind (u8: 1 write, 2 delay), address (u16),
+    length (u16), data (length bytes).
+A delay record keeps the export's form: address 0 and the 2-byte delay
+count as data. The same export always gives the same bytes.
+
+Usage: make_dsp_image.py [--export FOLDER] [--output FILE]
+Exit status is non-zero, with a message, when the export is malformed.
+"""
+
+import argparse
+import sys
+from pathlib import Path
+
+sys.dont_write_bytecode = True
+HERE = Path(__file__).resolve().parent
+# Isolated mode (python3 -I) does not put the script's folder on the path.
+sys.path.insert(0, str(HERE))
+
+import export_reader  # noqa: E402
+import image_constants as const  # noqa: E402
+
+
+# uses-cert: stamp GOLD 2BDD-F4EB-2469-7ECD
+def _u16(value):
+    """Encodes a number that must fit in 16 bits."""
+    if not 0 <= value <= const.U16_MAX:
+        raise export_reader.ExportError(f"{value} does not fit in 16 bits")
+    return value.to_bytes(const.U16_BYTES, const.BYTE_ORDER)
+
+
+# uses-cert: stamp GOLD C0BF-8B7B-1C17-C8DC
+def _record(step):
+    """Encodes one step, refusing a shape the format does not allow."""
+    if not step.data:
+        raise export_reader.ExportError("a step has no data")
+    delay_shape = (const.DELAY_ADDRESS, const.DELAY_BYTES)
+    if step.kind == const.KIND_DELAY:
+        if (step.address, len(step.data)) != delay_shape:
+            raise export_reader.ExportError("a delay step has a wrong shape")
+    kind = step.kind.to_bytes(const.KIND_BYTES, const.BYTE_ORDER)
+    return kind + _u16(step.address) + _u16(len(step.data)) + step.data
+
+
+# uses-cert: stamp GOLD 9B84-6124-6F57-788C
+def build_image(steps):
+    """Returns the image bytes of the given download steps."""
+    if not steps:
+        raise export_reader.ExportError("the export has no step")
+    version = const.VERSION.to_bytes(const.KIND_BYTES, const.BYTE_ORDER)
+    head = const.MAGIC + version + _u16(len(steps))
+    return head + b"".join(_record(step) for step in steps)
+
+
+# uses-cert: stamp GOLD 490E-0FF8-FB06-933C
+def _arguments(argv):
+    """Reads the command line."""
+    parser = argparse.ArgumentParser(description="Build the DSP image.")
+    parser.add_argument(
+        "--export", type=Path, default=HERE / const.DEFAULT_EXPORT)
+    parser.add_argument(
+        "--output", type=Path, default=HERE / const.DEFAULT_OUTPUT)
+    return parser.parse_args(argv)
+
+
+# uses-cert: stamp GOLD 7013-B180-FEB2-96C4
+def main(argv=None):
+    """Writes the image; returns 1, writing nothing, on a bad export."""
+    options = _arguments(argv)
+    try:
+        image = build_image(export_reader.read_export(options.export))
+        options.output.write_bytes(image)
+    except (export_reader.ExportError, OSError, UnicodeError) as error:
+        print(f"make_dsp_image: {error}", file=sys.stderr)
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
