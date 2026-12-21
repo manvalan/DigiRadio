@@ -22,13 +22,13 @@
   "level": "gold",
   "summary": {
     "module": {
-      "gold": 1113
+      "gold": 1116
     },
     "class": {
-      "gold": 1056
+      "gold": 1059
     },
     "function": {
-      "gold": 4696
+      "gold": 4701
     }
   },
   "failures": {},
@@ -80838,6 +80838,58 @@
     },
     {
       "kind": "module",
+      "name": "components/radio_shell/include/radio_shell/heartbeat_alive.hpp",
+      "path": "components/radio_shell/include/radio_shell/heartbeat_alive.hpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        30
+      ],
+      "sha256": "b242514c95d9fedbca3283678ef8acd919ae25bbdb22a5b14b042f74d76525fb",
+      "metrics": {
+        "length_lines": 30,
+        "max_line_width": 73,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "7015-2B85-C853-6B62",
+      "children": [
+        {
+          "kind": "class",
+          "name": "radio_shell::HeartbeatAlive",
+          "path": "components/radio_shell/include/radio_shell/heartbeat_alive.hpp",
+          "language": "cpp",
+          "lines": [
+            13,
+            28
+          ],
+          "sha256": "6855e122947fd5fb4037c2e684a5a3a7df654bb97375060e29bc6aed5d5243b8",
+          "metrics": {
+            "field_count": 3,
+            "method_count": 2,
+            "length_lines": 16,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 2
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "534D-08D1-A236-B9EB",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "components/radio_shell/include/radio_shell/idf_flash_chip_api.hpp",
       "path": "components/radio_shell/include/radio_shell/idf_flash_chip_api.hpp",
       "language": "cpp",
@@ -81145,6 +81197,123 @@
           "certified": true,
           "stamp": "2107-661A-D52A-882F",
           "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/radio_shell/src/heartbeat_alive.cpp",
+      "path": "components/radio_shell/src/heartbeat_alive.cpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        20
+      ],
+      "sha256": "8478cda4d7608706b634be4dfb8f6c42d00853b24637e6b02947be00a2cdc098",
+      "metrics": {
+        "length_lines": 20,
+        "max_line_width": 66,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "798A-D92B-A48B-F777",
+      "children": [
+        {
+          "kind": "class",
+          "name": "radio_shell::HeartbeatAlive",
+          "path": "components/radio_shell/src/heartbeat_alive.cpp",
+          "language": "cpp",
+          "lines": [
+            8,
+            18
+          ],
+          "sha256": "6eb06b79807334a728de7c2eaf5602770c62eaca53dd3940885c524be95b8e4f",
+          "metrics": {
+            "length_lines": 11
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "58A5-D60B-0164-C2FB",
+          "children": [
+            {
+              "kind": "function",
+              "name": "radio_shell::HeartbeatAlive::HeartbeatAlive",
+              "path": "components/radio_shell/src/heartbeat_alive.cpp",
+              "language": "cpp",
+              "lines": [
+                8,
+                13
+              ],
+              "sha256": "86f8fb2e201661528f073cc1c7d0347f110befb3110779e403615bca4f5aea02",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 3,
+                "length_lines": 6,
+                "max_line_width": 66,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 3,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "A0B3-6E3B-7A5C-7B94",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "radio_shell::HeartbeatAlive::beat",
+              "path": "components/radio_shell/src/heartbeat_alive.cpp",
+              "language": "cpp",
+              "lines": [
+                15,
+                18
+              ],
+              "sha256": "29fe82552ba29f6a9bef900cfef70d96c0d056b63eef5b42273106e5e59b2353",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 4,
+                "max_line_width": 60,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 3,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "2756-8FFF-43EF-7671",
+              "children": []
+            }
+          ]
         }
       ]
     },
@@ -200617,6 +200786,164 @@
     },
     {
       "kind": "module",
+      "name": "host_tests/radio_shell/heartbeat_alive_tests.cpp",
+      "path": "host_tests/radio_shell/heartbeat_alive_tests.cpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        44
+      ],
+      "sha256": "5d04ac7dbe29408e3e5727d315865e907975bb52b4553740a8ad2608e033a7fb",
+      "metrics": {
+        "length_lines": 44,
+        "max_line_width": 70,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "066F-C258-08BB-6F80",
+      "children": [
+        {
+          "kind": "class",
+          "name": "SetClock",
+          "path": "host_tests/radio_shell/heartbeat_alive_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            15,
+            20
+          ],
+          "sha256": "7b93d50d8c62fa29edea4639d21a6cf6bae442501188ee6a05dcb91b86b94266",
+          "metrics": {
+            "field_count": 1,
+            "method_count": 1,
+            "length_lines": 6,
+            "has_docstring": true,
+            "is_public": false,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 1
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "2049-3885-7570-9842",
+          "children": [
+            {
+              "kind": "function",
+              "name": "SetClock::nowMs",
+              "path": "host_tests/radio_shell/heartbeat_alive_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                17,
+                17
+              ],
+              "sha256": "cb87247ebf27cc3f08dd632ebce382e746296e73ad60d85668b03bc496ede5cd",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 1,
+                "max_line_width": 70,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "2503-B1E8-1FA8-B364",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "function",
+          "name": "TEST(HeartbeatAlive,KeepsTheRegisteredTaskFromBeingStuck)",
+          "path": "host_tests/radio_shell/heartbeat_alive_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            22,
+            33
+          ],
+          "sha256": "b67c5164c0c1cd5998534a8d4e34f6387c0ff51d598a82d83d5d7647a8f9d008",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 12,
+            "max_line_width": 69,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "6956-E3A3-2332-6B49",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(HeartbeatAlive,BeatsOfATaskNotRegisteredChangeNothing)",
+          "path": "host_tests/radio_shell/heartbeat_alive_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            35,
+            42
+          ],
+          "sha256": "f0a2c9b8b14f933391457c0cd6420a11be79a726741f1bfb0dbe3327feb34320",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 8,
+            "max_line_width": 66,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "51BA-D241-475A-BCEC",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "host_tests/radio_shell/radio_clock_tests.cpp",
       "path": "host_tests/radio_shell/radio_clock_tests.cpp",
       "language": "cpp",
@@ -220225,5 +220552,5 @@
       ]
     }
   ],
-  "certificate_id": "2CA6-B6ED-0E61-BB20"
+  "certificate_id": "7627-EEBA-B643-CD3E"
 }

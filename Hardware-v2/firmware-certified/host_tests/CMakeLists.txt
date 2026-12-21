@@ -1025,12 +1025,14 @@ target_link_libraries(radio_service_dab_tests PRIVATE radio_core
 add_test(NAME radio_service_dab_tests COMMAND radio_service_dab_tests)
 
 add_library(radio_shell_logic
+  ../components/radio_shell/src/heartbeat_alive.cpp
   ../components/radio_shell/src/radio_clock.cpp
   ../components/radio_shell/src/radio_delay.cpp
   ../components/radio_shell/src/store_flash_reader.cpp)
 target_include_directories(radio_shell_logic PUBLIC
   ../components/radio_shell/include)
-target_link_libraries(radio_shell_logic PUBLIC radio_core boot_shell_logic)
+target_link_libraries(radio_shell_logic PUBLIC radio_core boot_core
+  boot_shell_logic)
 
 add_executable(radio_clock_tests radio_shell/radio_clock_tests.cpp)
 target_link_libraries(radio_clock_tests PRIVATE radio_shell_logic
@@ -1517,3 +1519,8 @@ target_include_directories(beating_delay_tests PRIVATE radio_core)
 target_link_libraries(beating_delay_tests PRIVATE radio_core boot_core
   GTest::gtest_main)
 add_test(NAME beating_delay_tests COMMAND beating_delay_tests)
+
+add_executable(heartbeat_alive_tests radio_shell/heartbeat_alive_tests.cpp)
+target_link_libraries(heartbeat_alive_tests PRIVATE radio_shell_logic
+  GTest::gtest_main)
+add_test(NAME heartbeat_alive_tests COMMAND heartbeat_alive_tests)
