@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D1DF-FEDB-67FD-455B
+// uses-cert: stamp-file GOLD 802B-3721-34CB-BC01
 /// @file
 /// Life cycle and transfers of the ESP-IDF I2S link.
 #include "audio_shell/esp_i2s_link.hpp"
@@ -21,7 +21,7 @@ aio::I2sResult<std::size_t> samplesOf(
 
 }  // namespace
 
-// uses-cert: stamp GOLD F95A-775A-0458-82F5
+// uses-cert: stamp GOLD F1B6-BC07-279C-93E4
 aio::I2sStatus EspI2sLink::open(const aio::I2sLinkConfig& config)
 {
     if (open_ || !api_.newSlaveChannel()) {
@@ -35,7 +35,7 @@ aio::I2sStatus EspI2sLink::open(const aio::I2sLinkConfig& config)
     return {};
 }
 
-// uses-cert: stamp GOLD 3B73-B6BB-0D8A-9F82
+// uses-cert: stamp GOLD 0B4A-C3D2-C4EE-433A
 EspResult<void> EspI2sLink::setUp(const aio::I2sLinkConfig& config)
 {
     return api_.initStd(I2sDirection::Transmit, config)
@@ -45,7 +45,7 @@ EspResult<void> EspI2sLink::setUp(const aio::I2sLinkConfig& config)
         .and_then([this] { return enableBoth(); });
 }
 
-// uses-cert: stamp GOLD D526-715F-DA81-81C2
+// uses-cert: stamp GOLD A22C-F7A4-E89C-7398
 EspResult<void> EspI2sLink::enableBoth()
 {
     const auto transmitting = api_.enable(I2sDirection::Transmit);
@@ -59,7 +59,7 @@ EspResult<void> EspI2sLink::enableBoth()
     return receiving;
 }
 
-// uses-cert: stamp GOLD D215-A6BB-E978-B37D
+// uses-cert: stamp GOLD 5FA9-D854-D05F-1BC4
 void EspI2sLink::close()
 {
     if (!open_) {
@@ -71,31 +71,31 @@ void EspI2sLink::close()
     open_ = false;
 }
 
-// uses-cert: stamp GOLD 718A-1D70-3EED-3F63
+// uses-cert: stamp GOLD BA4C-C83F-88AF-8FE1
 void EspI2sLink::deleteBoth()
 {
     api_.deleteChannel(I2sDirection::Transmit);
     api_.deleteChannel(I2sDirection::Receive);
 }
 
-// uses-cert: stamp GOLD D630-30D6-30B7-F560
+// uses-cert: stamp GOLD 5BBD-58B3-1766-1CC6
 aio::I2sResult<std::size_t> EspI2sLink::write(
-    std::span<const std::int32_t> samples, std::uint32_t timeoutMs)
+    std::span<const std::int32_t> samples, core::Delay<core::ms> timeout)
 {
     if (!open_) {
         return std::unexpected(aio::I2sError::NotOpen);
     }
-    return samplesOf(api_.write(samples, timeoutMs));
+    return samplesOf(api_.write(samples, timeout));
 }
 
-// uses-cert: stamp GOLD F811-C320-C35E-2BAE
+// uses-cert: stamp GOLD 5670-1A52-CB70-F2A3
 aio::I2sResult<std::size_t> EspI2sLink::read(
-    std::span<std::int32_t> buffer, std::uint32_t timeoutMs)
+    std::span<std::int32_t> buffer, core::Delay<core::ms> timeout)
 {
     if (!open_) {
         return std::unexpected(aio::I2sError::NotOpen);
     }
-    return samplesOf(api_.read(buffer, timeoutMs));
+    return samplesOf(api_.read(buffer, timeout));
 }
 
 }  // namespace aio_shell

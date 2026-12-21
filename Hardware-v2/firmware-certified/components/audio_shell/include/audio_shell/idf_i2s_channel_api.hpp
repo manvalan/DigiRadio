@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8B29-8FF9-4F42-0A4F
+// uses-cert: stamp-file GOLD C0FA-6D4E-28E6-BEBF
 /// @file
 /// ESP-IDF implementation of the I2S channel seam. Compiled for the target
 /// only.
@@ -9,13 +9,14 @@
 #include <span>
 
 #include "audio_shell/esp_i2s_channel_api.hpp"
+#include "core/quantity.hpp"
 #include "driver/i2s_types.h"
 
 namespace aio_shell {
 
 /// Forwards the calls to the ESP-IDF standard mode driver of I2S port 0 and
 /// keeps the two handles it creates.
-// uses-cert: stamp GOLD 6FF1-95BF-F2A7-2AE5
+// uses-cert: stamp GOLD 1B12-5E33-02F2-EDCD
 class IdfI2sChannelApi final : public IEspI2sChannelApi {
 public:
     /// Creates both channels at once, as slaves of the bus.
@@ -36,12 +37,12 @@ public:
 
     /// Receives, waiting at most the timeout. Returns the bytes received.
     [[nodiscard]] EspResult<std::size_t> read(
-        std::span<std::int32_t> buffer, std::uint32_t timeoutMs) override;
+        std::span<std::int32_t> buffer, core::Delay<core::ms> timeout) override;
 
     /// Sends, waiting at most the timeout. Returns the bytes sent.
     [[nodiscard]] EspResult<std::size_t> write(
         std::span<const std::int32_t> samples,
-        std::uint32_t timeoutMs) override;
+        core::Delay<core::ms> timeout) override;
 
 private:
     /// The handle of one half of the pair.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DA5D-ED6C-E677-1005
+// uses-cert: stamp-file GOLD 6F24-464F-C17F-B2C9
 /// @file
 /// Values that the audio_shell tests use, so that no literal other than 0, 1
 /// and 2 appears in a test source.
@@ -6,6 +6,8 @@
 
 #include <cstddef>
 #include <cstdint>
+
+#include "core/quantity.hpp"
 
 namespace aio_shell_test {
 
@@ -20,7 +22,7 @@ constexpr std::int32_t kIdfInvalidStateCode = 0x103;
 constexpr std::size_t kBufferSamples = 8;
 /// Samples that the fake seam reports as moved.
 constexpr std::size_t kMovedSamples = 6;
-/// Timeout, in milliseconds, that the transfer tests pass.
-constexpr std::uint32_t kTimeoutMs = 25;
+/// Timeout that the transfer tests pass.
+constexpr core::Delay<core::ms> kTimeout{25};
 
 }  // namespace aio_shell_test

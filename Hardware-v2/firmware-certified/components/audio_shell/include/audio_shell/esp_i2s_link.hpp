@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9635-7D36-3299-6F2B
+// uses-cert: stamp-file GOLD 37C2-6D1A-EAA4-8286
 /// @file
 /// The I2S driver of the audio link, built on the ESP-IDF channel seam.
 #pragma once
@@ -9,11 +9,12 @@
 
 #include "aio/i2s_api.hpp"
 #include "audio_shell/esp_i2s_channel_api.hpp"
+#include "core/quantity.hpp"
 
 namespace aio_shell {
 
 /// Owns the slave channel pair: it exists and runs as a whole, or not at all.
-// uses-cert: stamp GOLD 282E-642A-7B5D-CAC7
+// uses-cert: stamp GOLD 0526-01A0-A35A-8046
 class EspI2sLink final : public aio::II2sApi {
 public:
     /// The seam must outlive the link.
@@ -30,11 +31,11 @@ public:
     /// Sends samples, waiting at most the timeout. Returns how many left.
     [[nodiscard]] aio::I2sResult<std::size_t> write(
         std::span<const std::int32_t> samples,
-        std::uint32_t timeoutMs) override;
+        core::Delay<core::ms> timeout) override;
 
     /// Receives samples, waiting at most the timeout. Returns how many came.
     [[nodiscard]] aio::I2sResult<std::size_t> read(
-        std::span<std::int32_t> buffer, std::uint32_t timeoutMs) override;
+        std::span<std::int32_t> buffer, core::Delay<core::ms> timeout) override;
 
 private:
     /// Sets up both created channels and starts them.

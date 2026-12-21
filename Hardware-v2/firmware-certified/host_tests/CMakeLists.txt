@@ -1329,7 +1329,7 @@ add_library(aio_lib
   ../components/audio_io/src/i2s_link.cpp)
 
 target_include_directories(aio_lib PUBLIC ../components/audio_io/include)
-target_link_libraries(aio_lib PUBLIC platform_core)
+target_link_libraries(aio_lib PUBLIC platform_core core)
 
 add_executable(i2s_link_config_tests audio_io/i2s_link_config_tests.cpp)
 target_link_libraries(i2s_link_config_tests PRIVATE aio_lib GTest::gtest_main)

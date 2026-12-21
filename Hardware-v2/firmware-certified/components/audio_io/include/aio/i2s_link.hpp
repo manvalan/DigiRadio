@@ -40,7 +40,7 @@ enum class I2sLinkState : std::uint8_t {
 
 /// The ESP32 side of the audio bus. It never powers the analog section: it
 /// only opens the channel once others have brought the DSP up.
-// uses-cert: stamp GOLD 5CD5-9243-AE68-4AFC
+// uses-cert: stamp GOLD E6EB-5D5B-2559-482A
 class I2sLink {
 public:
     /// The driver, the conditions and the pins outlive the link.

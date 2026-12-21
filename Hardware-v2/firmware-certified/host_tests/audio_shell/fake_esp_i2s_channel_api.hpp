@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3CA3-F9CF-50DA-633D
+// uses-cert: stamp-file GOLD 0F03-1C19-A96B-5594
 /// @file
 /// Test double of the I2S channel seam.
 #pragma once
@@ -12,11 +12,12 @@
 #include <vector>
 
 #include "audio_shell/esp_i2s_channel_api.hpp"
+#include "core/quantity.hpp"
 
 namespace aio_shell_test {
 
 /// Logs the calls and fails the steps that a test names.
-// uses-cert: stamp GOLD 5466-3C83-06CD-D465
+// uses-cert: stamp GOLD F5C0-2C49-4129-3D9C
 class FakeEspI2sChannelApi final : public aio_shell::IEspI2sChannelApi {
 public:
     /// Names of the calls, oldest first.
@@ -26,7 +27,7 @@ public:
     /// Configuration of the last channel set up.
     std::optional<aio::I2sLinkConfig> config;
     /// Timeout of the last transfer.
-    std::uint32_t lastTimeoutMs = 0;
+    core::Delay<core::ms> lastTimeout{0};
     /// Bytes that a transfer reports as moved.
     std::size_t movedBytes = 0;
 
@@ -70,20 +71,20 @@ public:
     }
 
     /// Records the timeout and answers as scripted.
-    // uses-cert: stamp GOLD 0088-1EC7-1D63-D886
+    // uses-cert: stamp GOLD B59A-C326-6D3F-5B21
     [[nodiscard]] aio_shell::EspResult<std::size_t> read(
-        std::span<std::int32_t>, std::uint32_t timeoutMs) override
+        std::span<std::int32_t>, core::Delay<core::ms> timeout) override
     {
-        noteTimeout(timeoutMs);
+        noteTimeout(timeout);
         return transfer("read");
     }
 
     /// Records the timeout and answers as scripted.
-    // uses-cert: stamp GOLD 9B92-9B82-9D63-07C7
+    // uses-cert: stamp GOLD DBD5-74C1-2E56-E284
     [[nodiscard]] aio_shell::EspResult<std::size_t> write(
-        std::span<const std::int32_t>, std::uint32_t timeoutMs) override
+        std::span<const std::int32_t>, core::Delay<core::ms> timeout) override
     {
-        noteTimeout(timeoutMs);
+        noteTimeout(timeout);
         return transfer("write");
     }
 
@@ -111,8 +112,8 @@ private:
     void keep(const aio::I2sLinkConfig& wanted) { config = wanted; }
 
     /// Keeps the timeout of a transfer.
-    // uses-cert: stamp GOLD 0423-0BA1-FE69-C345
-    void noteTimeout(std::uint32_t timeoutMs) { lastTimeoutMs = timeoutMs; }
+    // uses-cert: stamp GOLD ED90-5403-AC46-C76C
+    void noteTimeout(core::Delay<core::ms> timeout) { lastTimeout = timeout; }
 
     /// Logs one transfer and answers as scripted.
     // uses-cert: stamp GOLD F0F6-7281-EC6E-7DAF

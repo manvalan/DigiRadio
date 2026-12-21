@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DEF6-6639-8929-975D
+// uses-cert: stamp-file GOLD 03F1-82A9-6744-6447
 /// @file
 /// Host tests of the reads and writes of the I2S link.
 
@@ -30,7 +30,7 @@ TEST(I2sLinkTransfer, WriteWhileNotOpenNeverReachesTheDriver)
     EXPECT_TRUE(rig.api.calls.empty());
 }
 
-// uses-cert: stamp GOLD 252B-B2ED-CC4B-1DEB
+// uses-cert: stamp GOLD AC8C-D62D-BF9B-6F8F
 TEST(I2sLinkTransfer, WriteUsesTheConstantTimeout)
 {
     LinkRig rig;
@@ -39,7 +39,7 @@ TEST(I2sLinkTransfer, WriteUsesTheConstantTimeout)
     const Samples samples{};
     const auto written = rig.link.write(samples);
     EXPECT_EQ(written, aio_test::kMovedSamples);
-    EXPECT_EQ(rig.api.lastTimeoutMs, aio_test::kExpectedTimeoutMs);
+    EXPECT_EQ(rig.api.lastTimeout, aio_test::kExpectedTimeout);
 }
 
 // uses-cert: stamp GOLD 90FA-9DB1-AA2B-2366
@@ -68,7 +68,7 @@ TEST(I2sLinkTransfer, ReadWhileNotOpenNeverReachesTheDriver)
     EXPECT_TRUE(rig.api.calls.empty());
 }
 
-// uses-cert: stamp GOLD 61C3-77AA-16A2-108E
+// uses-cert: stamp GOLD 86A9-A55F-67AA-CC1A
 TEST(I2sLinkTransfer, ReadUsesTheConstantTimeout)
 {
     LinkRig rig;
@@ -77,7 +77,7 @@ TEST(I2sLinkTransfer, ReadUsesTheConstantTimeout)
     Samples buffer{};
     const auto received = rig.link.read(buffer);
     EXPECT_EQ(received, aio_test::kMovedSamples);
-    EXPECT_EQ(rig.api.lastTimeoutMs, aio_test::kExpectedTimeoutMs);
+    EXPECT_EQ(rig.api.lastTimeout, aio_test::kExpectedTimeout);
 }
 
 // uses-cert: stamp GOLD 2B5F-368A-A2EE-8C87

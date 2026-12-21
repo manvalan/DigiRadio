@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2C36-A508-C553-9480
+// uses-cert: stamp-file GOLD 8469-EAF6-B974-A165
 /// @file
 /// The I2S link state machine.
 #include "aio/i2s_link.hpp"
@@ -76,22 +76,22 @@ I2sStatus I2sLink::stop()
     return parkPins();
 }
 
-// uses-cert: stamp GOLD 07A1-2360-BB54-1772
+// uses-cert: stamp GOLD 9ED1-5E70-CFD4-884C
 I2sResult<std::size_t> I2sLink::write(std::span<const std::int32_t> samples)
 {
     if (state_ != I2sLinkState::Open) {
         return std::unexpected(I2sError::NotOpen);
     }
-    return api_.write(samples, kI2sIoTimeoutMs);
+    return api_.write(samples, kI2sIoTimeout);
 }
 
-// uses-cert: stamp GOLD 1982-0DFB-4ADD-CC7B
+// uses-cert: stamp GOLD 4FBD-F701-C7C5-3E18
 I2sResult<std::size_t> I2sLink::read(std::span<std::int32_t> buffer)
 {
     if (state_ != I2sLinkState::Open) {
         return std::unexpected(I2sError::NotOpen);
     }
-    return api_.read(buffer, kI2sIoTimeoutMs);
+    return api_.read(buffer, kI2sIoTimeout);
 }
 
 }  // namespace aio

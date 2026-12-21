@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CAAF-C382-FA10-90BF
+// uses-cert: stamp-file GOLD B2EE-E585-2716-7135
 /// @file
 /// Seam toward the I2S driver of the chip.
 #pragma once
@@ -9,11 +9,12 @@
 
 #include "aio/i2s_error.hpp"
 #include "aio/i2s_link_config.hpp"
+#include "core/quantity.hpp"
 
 namespace aio {
 
 /// The I2S driver as the link uses it: one slave channel pair.
-// uses-cert: stamp GOLD D0E7-D435-BD04-8735
+// uses-cert: stamp GOLD A66D-FD85-0890-8923
 class II2sApi {
 public:
     /// Lets the concrete driver release its resources.
@@ -27,11 +28,12 @@ public:
 
     /// Sends samples, waiting at most the timeout. Returns how many left.
     [[nodiscard]] virtual I2sResult<std::size_t> write(
-        std::span<const std::int32_t> samples, std::uint32_t timeoutMs) = 0;
+        std::span<const std::int32_t> samples,
+        core::Delay<core::ms> timeout) = 0;
 
     /// Receives samples, waiting at most the timeout. Returns how many came.
     [[nodiscard]] virtual I2sResult<std::size_t> read(
-        std::span<std::int32_t> buffer, std::uint32_t timeoutMs) = 0;
+        std::span<std::int32_t> buffer, core::Delay<core::ms> timeout) = 0;
 
 protected:
     /// Only concrete drivers are built; copying would share the channels.

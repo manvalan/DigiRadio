@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 374D-AF0A-CC0B-C054
+// uses-cert: stamp-file GOLD 6F97-BC76-AA89-5C70
 /// @file
 /// Host tests of the transfers of the ESP-IDF I2S link.
 
@@ -15,7 +15,7 @@ namespace {
 using aio_shell_test::FakeEspI2sChannelApi;
 using aio_shell_test::kBufferSamples;
 using aio_shell_test::kMovedSamples;
-using aio_shell_test::kTimeoutMs;
+using aio_shell_test::kTimeout;
 using Samples = std::array<std::int32_t, kBufferSamples>;
 
 /// A link already open on a fake seam.
@@ -40,46 +40,46 @@ protected:
 
 }  // namespace
 
-// uses-cert: stamp GOLD 24FF-0572-6CC1-EA5C
+// uses-cert: stamp GOLD 458D-2E29-439A-5651
 TEST_F(EspI2sLinkIo, WritePassesTheTimeoutAndCountsSamples)
 {
-    EXPECT_EQ(link.write(samples, kTimeoutMs), kMovedSamples);
-    EXPECT_EQ(api.lastTimeoutMs, kTimeoutMs);
+    EXPECT_EQ(link.write(samples, kTimeout), kMovedSamples);
+    EXPECT_EQ(api.lastTimeout, kTimeout);
     EXPECT_EQ(api.calls.back(), "write");
 }
 
-// uses-cert: stamp GOLD FD20-A485-8641-28FC
+// uses-cert: stamp GOLD 95EC-2EEF-62B4-2588
 TEST_F(EspI2sLinkIo, ReadPassesTheTimeoutAndCountsSamples)
 {
-    EXPECT_EQ(link.read(samples, kTimeoutMs), kMovedSamples);
-    EXPECT_EQ(api.lastTimeoutMs, kTimeoutMs);
+    EXPECT_EQ(link.read(samples, kTimeout), kMovedSamples);
+    EXPECT_EQ(api.lastTimeout, kTimeout);
     EXPECT_EQ(api.calls.back(), "read");
 }
 
-// uses-cert: stamp GOLD FFB4-4DAC-86E6-1A50
+// uses-cert: stamp GOLD EF79-9A7C-AF80-48DF
 TEST_F(EspI2sLinkIo, AWriteThatWaitsTooLongIsATimeout)
 {
     api.failures["write"] = aio_shell_test::kIdfTimeoutCode;
-    const auto written = link.write(samples, kTimeoutMs);
+    const auto written = link.write(samples, kTimeout);
     ASSERT_FALSE(written.has_value());
     EXPECT_EQ(written.error(), aio::I2sError::Timeout);
 }
 
-// uses-cert: stamp GOLD 26FA-1D5A-6044-D756
+// uses-cert: stamp GOLD 7847-645A-4A49-D788
 TEST_F(EspI2sLinkIo, AFailedReadIsAnIoFailure)
 {
     api.failures["read"] = aio_shell_test::kIdfFailCode;
-    const auto received = link.read(samples, kTimeoutMs);
+    const auto received = link.read(samples, kTimeout);
     ASSERT_FALSE(received.has_value());
     EXPECT_EQ(received.error(), aio::I2sError::IoFailed);
 }
 
-// uses-cert: stamp GOLD 9839-BF58-9300-AAEF
+// uses-cert: stamp GOLD 387A-EE5B-7340-B7EA
 TEST_F(EspI2sLinkIo, AClosedLinkMovesNothing)
 {
     link.close();
     api.calls.clear();
-    EXPECT_EQ(link.write(samples, kTimeoutMs).error(), aio::I2sError::NotOpen);
-    EXPECT_EQ(link.read(samples, kTimeoutMs).error(), aio::I2sError::NotOpen);
+    EXPECT_EQ(link.write(samples, kTimeout).error(), aio::I2sError::NotOpen);
+    EXPECT_EQ(link.read(samples, kTimeout).error(), aio::I2sError::NotOpen);
     EXPECT_TRUE(api.calls.empty());
 }

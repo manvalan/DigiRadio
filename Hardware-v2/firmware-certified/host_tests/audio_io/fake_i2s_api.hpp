@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9E73-750B-963A-733D
+// uses-cert: stamp-file GOLD 4D42-61A7-D467-BD88
 /// @file
 /// Test doubles of the I2S driver and of the start conditions.
 #pragma once
@@ -13,11 +13,12 @@
 
 #include "aio/i2s_api.hpp"
 #include "aio/i2s_preconditions.hpp"
+#include "core/quantity.hpp"
 
 namespace aio_test {
 
 /// I2S driver fake: it logs the calls and returns what the test scripted.
-// uses-cert: stamp GOLD B94B-A536-88AC-86A0
+// uses-cert: stamp GOLD 61F1-DB35-24A6-3615
 class FakeI2sApi final : public aio::II2sApi {
 public:
     /// Names of the calls, oldest first.
@@ -29,7 +30,7 @@ public:
     /// Hook that runs inside close.
     std::function<void()> onClose;
     /// Timeout of the last transfer.
-    std::uint32_t lastTimeoutMs = 0;
+    core::Delay<core::ms> lastTimeout{0};
     /// Samples that a transfer reports as moved.
     std::size_t transferred = 0;
 
@@ -57,30 +58,30 @@ public:
     }
 
     /// Records the timeout and answers as scripted.
-    // uses-cert: stamp GOLD E229-B9E4-2C2F-B057
+    // uses-cert: stamp GOLD 67AD-2D9C-7EBC-0E1C
     [[nodiscard]] aio::I2sResult<std::size_t> write(
-        std::span<const std::int32_t>, std::uint32_t timeoutMs) override
+        std::span<const std::int32_t>, core::Delay<core::ms> timeout) override
     {
-        record("write", timeoutMs);
+        record("write", timeout);
         return answer();
     }
 
     /// Records the timeout and answers as scripted.
-    // uses-cert: stamp GOLD DCC3-C685-A059-F0FC
+    // uses-cert: stamp GOLD 2139-ACEF-3F7E-CD8C
     [[nodiscard]] aio::I2sResult<std::size_t> read(
-        std::span<std::int32_t>, std::uint32_t timeoutMs) override
+        std::span<std::int32_t>, core::Delay<core::ms> timeout) override
     {
-        record("read", timeoutMs);
+        record("read", timeout);
         return answer();
     }
 
 private:
     /// Logs one transfer.
-    // uses-cert: stamp GOLD 0FF3-F036-894E-B9AD
-    void record(const std::string& name, std::uint32_t timeoutMs)
+    // uses-cert: stamp GOLD 674B-0798-396B-66C7
+    void record(const std::string& name, core::Delay<core::ms> timeout)
     {
         calls.push_back(name);
-        lastTimeoutMs = timeoutMs;
+        lastTimeout = timeout;
     }
 
     /// Outcome of a transfer as scripted.
