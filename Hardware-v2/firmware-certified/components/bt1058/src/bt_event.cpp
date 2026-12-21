@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD EC06-ABE6-49DD-DA54
+// uses-cert: stamp-file GOLD 6EB0-4DEA-641E-8CBD
 /// @file
 /// Reading of one line of the BT1058.
 
@@ -70,9 +70,24 @@ BtEvent classify(std::string_view key, std::string_view text)
     return BtEvent{BtEventKind::Value, std::string(key), std::string(text), 0};
 }
 
+// uses-cert: stamp GOLD A45C-73FD-3256-805F
+BtEvent parseValueLine(std::string_view line)
+{
+    const std::size_t equals = line.find(kReplyEquals);
+    if (line.empty() || line.front() != kReplyPlus ||
+        equals == std::string_view::npos) {
+        return kUnknownEvent;
+    }
+    const std::string_view key = trimmed(line.substr(1, equals - 1));
+    if (key.empty()) {
+        return kUnknownEvent;
+    }
+    return classify(key, trimmed(line.substr(equals + 1)));
+}
+
 }  // namespace
 
-// uses-cert: stamp GOLD 25FC-0FD1-B433-536E
+// uses-cert: stamp GOLD 9BDA-8B47-2174-3928
 BtEvent parseBtLine(std::string_view raw)
 {
     const std::string_view line = trimmed(raw);
@@ -82,12 +97,7 @@ BtEvent parseBtLine(std::string_view raw)
     if (line.starts_with(kReplyError)) {
         return BtEvent{BtEventKind::Error, {}, {}, 0};
     }
-    const std::size_t equals = line.find(kReplyEquals);
-    if (line.empty() || line.front() != kReplyPlus ||
-        equals == std::string_view::npos || equals < 2) {
-        return kUnknownEvent;
-    }
-    return classify(line.substr(1, equals - 1), line.substr(equals + 1));
+    return parseValueLine(line);
 }
 
 }  // namespace bt1058

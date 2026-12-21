@@ -516,7 +516,8 @@ add_library(bt1058
   ../components/bt1058/src/bt_at_line.cpp
   ../components/bt1058/src/bt_device_name.cpp
   ../components/bt1058/src/bt_event.cpp
-  ../components/bt1058/src/bt_line_assembler.cpp)
+  ../components/bt1058/src/bt_line_assembler.cpp
+  ../components/bt1058/src/bt_power_sequencer.cpp)
 target_include_directories(bt1058 PUBLIC ../components/bt1058/include)
 
 add_executable(bt_at_line_tests bt1058/bt_at_line_tests.cpp)
@@ -548,3 +549,8 @@ add_test(NAME json_object_tests COMMAND json_object_tests)
 add_executable(json_builder_tests net_api/json_builder_tests.cpp)
 target_link_libraries(json_builder_tests PRIVATE net_api GTest::gtest_main)
 add_test(NAME json_builder_tests COMMAND json_builder_tests)
+
+add_executable(bt_power_tests bt1058/bt_power_tests.cpp)
+target_include_directories(bt_power_tests PRIVATE bt1058)
+target_link_libraries(bt_power_tests PRIVATE bt1058 GTest::gtest_main)
+add_test(NAME bt_power_tests COMMAND bt_power_tests)
