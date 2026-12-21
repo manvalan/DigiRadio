@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F0C5-CD0B-24DF-D6E6
+// uses-cert: stamp-file GOLD 0871-932B-A896-DF67
 /// @file
 /// Expected values of the ADAU1452 host tests, kept here so that the test
 /// sources hold no number.
@@ -7,6 +7,7 @@
 #include <array>
 #include <cstddef>
 #include <cstdint>
+#include <limits>
 #include <string_view>
 
 namespace dsp::test {
@@ -237,6 +238,9 @@ constexpr double kStepLimitDb = 3.0;
 /// Ratio of one 3 dB step, with a margin for the rounding of the words.
 constexpr double kStepRatioLimit = 1.4126;
 
+/// The same near the floor, where a word has only a few thousand steps.
+constexpr double kFloorStepRatioLimit = 1.414;
+
 /// Words of the volume cells: 0 dB, the export default and silence.
 constexpr std::int32_t kStartWord = 0x00804DCE;
 constexpr std::int32_t kSilenceWord = 0;
@@ -331,5 +335,109 @@ constexpr std::string_view kFailedText = "failed";
 
 /// Status reads that end a successful bring-up: PLL, core and serial port.
 constexpr std::size_t kFinalStatusReads = 3;
+
+/// Release calls when the first two fail.
+constexpr std::size_t kReleaseAttempts = 3;
+
+/// Master volume found on the chip, away from the export default.
+constexpr double kChipDb = -20.0;
+
+/// Cell words no working chip holds: a floating MISO line and +42 dB.
+constexpr std::int32_t kFloatingWord = -1;
+constexpr std::int32_t kHugeWord = 0x7FFFFFFF;
+
+/// A word that is audible as nothing: -100 dB, under the floor.
+constexpr std::int32_t kUnderFloorWord = 0x000000A8;
+
+/// Bus reads before a volume ramp: left and right cell.
+constexpr std::size_t kVolumeReads = 2;
+
+/// Base cell of each EQ stage, from the export, repeated on purpose.
+constexpr std::array<std::uint16_t, 10> kEqBases{
+    919, 24766, 924, 24771, 929, 24776, 934, 24781, 939, 24786};
+
+/// Shipped words of every stage, in memory order (B2, B1, B0, A2, A1), as
+/// the export's FIXPT values give them.
+constexpr std::array<std::array<std::uint32_t, 5>, 10> kEqShipped{{
+    {0x00FF86CA, 0xFE00F26A, 0x00FF86CA, 0xFF00F232, 0x01FF0D5C},
+    {0x00FC8F84, 0xFE03AF7E, 0x00FFCCDE, 0xFF03A39E, 0x01FC5082},
+    {0x00F3EA68, 0xFE0C9410, 0x01001726, 0xFF0BFE72, 0x01F36BF0},
+    {0x00DCFBD4, 0xFE297644, 0x00FEBB0C, 0xFF244920, 0x01D689BC},
+    {0x00AA0356, 0xFE798920, 0x0100A4BA, 0xFF5557F0, 0x018676E0},
+    {0x00692618, 0xFF318564, 0x01045734, 0xFF9282B4, 0x00CE7A9C},
+    {0x00000000, 0x00000000, 0x01000000, 0x00000000, 0x00000000},
+    {0x00000000, 0x00000000, 0x01000000, 0x00000000, 0x00000000},
+    {0x00000000, 0x00000000, 0x01000000, 0x00000000, 0x00000000},
+    {0x00000000, 0x00000000, 0x01000000, 0x00000000, 0x00000000},
+}};
+
+/// Sample rate and the reference peaking filter: 1 kHz, Q 1, +6 dB.
+constexpr double kEqRateHz = 48000.0;
+constexpr double kRefCenterHz = 1000.0;
+constexpr double kRefQ = 1.0;
+constexpr double kRefGainDb = 6.0;
+
+/// That filter by the RBJ Audio EQ Cookbook "peakingEQ" formulas, computed
+/// once outside the firmware: A = 10^(dB/40), w0 = 2 pi f0/Fs, alpha =
+/// sin(w0)/(2 Q); b = {1 + alpha A, -2 cos w0, 1 - alpha A} / a0 and, in the
+/// sign convention of the program, a1 = +2 cos w0 / a0 and
+/// a2 = -(1 - alpha/A) / a0, with a0 = 1 + alpha/A.
+constexpr double kRefB0 = 1.043953086990335;
+constexpr double kRefB1 = -1.8953207239365961;
+constexpr double kRefB2 = 0.8677222847598566;
+constexpr double kRefA1 = 1.8953207239365961;
+constexpr double kRefA2 = -0.9116753717501915;
+constexpr double kEqTolerance = 1e-12;
+
+/// The same filter as 8.24 words, in memory order (B2, B1, B0, A2, A1).
+constexpr std::array<std::int32_t, 5> kRefWords{
+    14557964, -31798205, 17514626, -15295375, 31798205};
+
+/// Identity filter as 8.24 words, in memory order.
+constexpr std::array<std::int32_t, 5> kIdentityWords{0, 0, 0x01000000, 0, 0};
+
+/// A band given to EqBandSetting::make.
+// uses-cert: stamp GOLD 306F-A7CF-CCF4-3647
+struct BandCase {
+    /// Centre frequency.
+    double centerHz;
+    /// Quality factor.
+    double q;
+    /// Gain.
+    double gainDb;
+};
+
+/// Bands on the limits of every parameter.
+constexpr auto kGoodBands = std::to_array<BandCase>({
+    {20.0, 0.1, -12.0}, {20000.0, 10.0, 12.0}, {1000.0, 1.0, 0.0},
+});
+
+/// Not a number and infinity.
+constexpr double kNan = std::numeric_limits<double>::quiet_NaN();
+constexpr double kInf = std::numeric_limits<double>::infinity();
+
+/// Bands with one parameter just outside its range, or not finite.
+constexpr auto kBadBands = std::to_array<BandCase>({
+    {19.9, 1.0, 0.0},    {20000.1, 1.0, 0.0}, {24000.0, 1.0, 0.0},
+    {1000.0, 0.09, 0.0}, {1000.0, 10.1, 0.0}, {1000.0, 1.0, -12.1},
+    {1000.0, 1.0, 12.1}, {kNan, 1.0, 0.0},    {1000.0, kNan, 0.0},
+    {1000.0, 1.0, kNan}, {kInf, 1.0, 0.0},    {1000.0, kInf, 0.0},
+    {1000.0, 1.0, kInf}, {1000.0, 1.0, -kInf},
+});
+
+/// A coefficient that does not fit in 8.24, either way.
+constexpr double kTooBig = 200.0;
+
+/// EQ stages: the count, the first free one and the locked one.
+constexpr std::size_t kEqStages = 10;
+constexpr std::size_t kLockedStage = 0;
+constexpr std::size_t kFreeStage = 1;
+constexpr std::size_t kLastStage = 9;
+
+/// Bus writes of a five-word safeload: the words, the target and the count.
+constexpr std::size_t kEqWrites = 7;
+constexpr std::size_t kTargetWrite = 5;
+constexpr std::size_t kCountWrite = 6;
+constexpr std::int32_t kEqWordCount = 5;
 
 }  // namespace dsp::test
