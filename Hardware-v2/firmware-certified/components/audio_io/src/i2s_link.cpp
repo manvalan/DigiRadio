@@ -1,11 +1,11 @@
-// uses-cert: stamp-file GOLD 6A1C-2512-1C8E-FB73
+// uses-cert: stamp-file GOLD F6D1-73C1-167E-B76C
 /// @file
 /// The I2S link state machine.
 #include "aio/i2s_link.hpp"
 
 namespace aio {
 
-// uses-cert: stamp GOLD 23AF-E408-9BF5-67A9
+// uses-cert: stamp GOLD 0041-EF39-0AF5-DA68
 I2sStatus I2sLink::start()
 {
     if (!conditions_.optionEnabled()) {
@@ -13,6 +13,9 @@ I2sStatus I2sLink::start()
     }
     if (!conditions_.dspRunning()) {
         return std::unexpected(I2sError::NotReady);
+    }
+    if (state_ == I2sLinkState::Open) {
+        return {};
     }
     return openChannel();
 }

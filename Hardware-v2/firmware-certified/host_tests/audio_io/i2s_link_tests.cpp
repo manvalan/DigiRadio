@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 145C-4DB6-9254-FC27
+// uses-cert: stamp-file GOLD 8E32-820C-501B-EF29
 /// @file
 /// Host tests of the I2S link state machine.
 
@@ -97,4 +97,13 @@ TEST(I2sLink, StartWithoutARunningDspTouchesNothing)
     EXPECT_EQ(rig.link.state(), I2sLinkState::Parked);
     EXPECT_TRUE(rig.api.calls.empty());
     expectPinCalls(rig, {});
+}
+
+// uses-cert: stamp GOLD 2A16-AC6F-408D-2E3B
+TEST(I2sLink, StartTwiceOpensOnce)
+{
+    LinkRig rig;
+    ASSERT_TRUE(rig.link.start().has_value());
+    EXPECT_TRUE(rig.link.start().has_value());
+    EXPECT_EQ(rig.api.calls, Calls{"open"});
 }
