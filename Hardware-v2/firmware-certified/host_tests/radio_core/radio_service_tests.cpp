@@ -1,0 +1,118 @@
+// uses-cert: stamp-file GOLD 1312-E0CF-90C4-7465
+/// @file
+/// Host tests of the radio service: boot, analog side and store.
+
+#include <gtest/gtest.h>
+
+#include "service_rig.hpp"
+
+namespace {
+
+using radio_test::ServiceRig;
+using radio_test::StoreSetup;
+
+/// The command that boots FM.
+const radio::RadioCommand kBootFm = radio::command::Boot{radio::Band::Fm};
+
+/// The command failed for this reason.
+// uses-cert: stamp GOLD 5819-A490-7B7C-ED35
+void expectError(const radio::CommandStatus& status, radio::RadioError error)
+{
+    ASSERT_FALSE(status.outcome.has_value());
+    EXPECT_EQ(status.outcome.error(), error);
+}
+
+}  // namespace
+
+/// Before any command: analog as read, store inspected, nothing booted.
+// uses-cert: stamp GOLD 32A5-F12B-37FB-02AF
+TEST(RadioService, PublishesTheStoreAtConstruction)
+{
+    const ServiceRig rig;
+    const radio::RadioHealth health = rig.service.health();
+    EXPECT_TRUE(health.analog);
+    EXPECT_FALSE(health.chip.booted);
+    ASSERT_TRUE(health.store.has_value());
+    EXPECT_EQ(health.store->state, radio::StoreState::Valid);
+    EXPECT_EQ(rig.chip.transfers(), 0);
+}
+
+/// Boot runs the firmware and the health shows band and time.
+// uses-cert: stamp GOLD F78E-9705-1C0F-4FDA
+TEST(RadioService, BootShowsInTheHealth)
+{
+    ServiceRig rig;
+    const auto status = rig.service.handle(kBootFm);
+    ASSERT_TRUE(status.outcome.has_value());
+    EXPECT_EQ(status.health.chip.band, radio::RadioBand::Fm);
+    EXPECT_TRUE(status.health.chip.booted);
+    EXPECT_GT(status.health.chip.durationMs, 0);
+    EXPECT_EQ(rig.service.health().chip.booted, true);
+    EXPECT_EQ(rig.seams.alive.beats, 1);
+}
+
+/// With the analog side off the chip is never touched.
+// uses-cert: stamp GOLD 9891-7C87-926E-64A5
+TEST(RadioService, AnalogOffUsesNoBus)
+{
+    ServiceRig rig;
+    rig.seams.analog.on = false;
+    const auto status = rig.service.handle(kBootFm);
+    expectError(status, radio::RadioError::AnalogOff);
+    EXPECT_FALSE(status.health.analog);
+    EXPECT_FALSE(status.health.lastError.has_value());
+    EXPECT_EQ(rig.chip.transfers(), 0);
+    EXPECT_EQ(rig.seams.alive.beats, 1);
+}
+
+/// Losing the analog side holds the chip and forgets the boot.
+// uses-cert: stamp GOLD 3065-18A6-460D-8C09
+TEST(RadioService, AnalogDroppingInvalidatesTheBoot)
+{
+    ServiceRig rig;
+    ASSERT_TRUE(rig.service.handle(kBootFm).outcome.has_value());
+    const std::size_t before = rig.chip.transfers();
+    rig.seams.analog.on = false;
+    const auto status = rig.service.handle(kBootFm);
+    expectError(status, radio::RadioError::AnalogOff);
+    EXPECT_FALSE(status.health.chip.booted);
+    EXPECT_EQ(status.health.chip.band, radio::RadioBand::None);
+    EXPECT_EQ(rig.bench.journal.back(),
+              (radio_test::Event{radio_test::Step::Rstb, 0}));
+    EXPECT_EQ(rig.chip.transfers(), before);
+    EXPECT_EQ(rig.loader.state().phase(), radio::BootPhase::Off);
+}
+
+/// Shutdown works with the analog side off too.
+// uses-cert: stamp GOLD D305-8CF7-EA0F-7610
+TEST(RadioService, ShutdownHoldsTheChip)
+{
+    ServiceRig rig;
+    ASSERT_TRUE(rig.service.handle(kBootFm).outcome.has_value());
+    rig.seams.analog.on = false;
+    const auto status = rig.service.handle(radio::command::Shutdown{});
+    EXPECT_TRUE(status.outcome.has_value());
+    EXPECT_FALSE(status.health.chip.booted);
+}
+
+/// An erased store: ImageMissing, the chip and RSTB left alone.
+// uses-cert: stamp GOLD 935C-F9E6-2E16-46C3
+TEST(RadioService, AbsentStoreIsImageMissing)
+{
+    ServiceRig rig{StoreSetup::Erased};
+    const auto status = rig.service.handle(kBootFm);
+    expectError(status, radio::RadioError::ImageMissing);
+    EXPECT_EQ(status.health.lastError, radio::RadioError::ImageMissing);
+    EXPECT_TRUE(rig.bench.journal.empty());
+    EXPECT_EQ(rig.chip.transfers(), 0);
+}
+
+/// A damaged image: ImageCorrupt, the chip and RSTB left alone.
+// uses-cert: stamp GOLD C2A1-9640-EB00-277C
+TEST(RadioService, CorruptStoreIsImageCorrupt)
+{
+    ServiceRig rig{StoreSetup::Corrupt};
+    const auto status = rig.service.handle(kBootFm);
+    expectError(status, radio::RadioError::ImageCorrupt);
+    EXPECT_TRUE(rig.bench.journal.empty());
+}

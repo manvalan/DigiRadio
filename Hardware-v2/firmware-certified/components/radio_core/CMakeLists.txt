@@ -17,6 +17,10 @@ idf_component_register(
          "src/stc_waiter.cpp"
          "src/boot_status.cpp"
          "src/health_box.cpp"
+         "src/radio_service.cpp"
+         "src/command_runner.cpp"
+         "src/band_switch.cpp"
+         "src/radio_tuners.cpp"
 
          "src/radio_error_name.cpp" "src/store_inspector.cpp"
     INCLUDE_DIRS "include"

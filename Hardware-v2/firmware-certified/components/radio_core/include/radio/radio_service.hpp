@@ -1,0 +1,59 @@
+// uses-cert: stamp-file GOLD 4C87-14A8-EBFD-3313
+/// @file
+/// The radio: one owner of the chip that takes commands and publishes its
+/// health.
+#pragma once
+
+#include "radio/alive.hpp"
+#include "radio/analog_state.hpp"
+#include "radio/command_runner.hpp"
+#include "radio/health_box.hpp"
+#include "radio/radio_command.hpp"
+#include "radio/radio_error.hpp"
+#include "radio/radio_health.hpp"
+#include "radio/radio_health_source.hpp"
+#include "radio/radio_parts.hpp"
+
+namespace radio {
+
+/// How a command went, with the health right after it.
+// uses-cert: stamp GOLD E894-4E3A-F75A-CF5E
+struct CommandStatus {
+    /// Ok, or why the command failed.
+    RadioStatus outcome;
+    /// The health published after the command.
+    RadioHealth health;
+};
+
+/// Single owner of the transport and the tuners: construct it and call
+/// handle() on one task only; health() may be called from any task. About
+/// 7 KB with the tuners: keep it static. It never powers the analog side.
+// uses-cert: stamp GOLD 0865-7D9D-D596-A985
+class RadioService final : public IRadioHealthSource {
+public:
+    /// Reads the whole image store once (kStoreScratchBytes of stack) and
+    /// publishes the first health. Uses neither the bus nor the lines.
+    explicit RadioService(const RadioParts& parts);
+
+    /// Carries out one command, publishes the health and beats. AnalogOff,
+    /// without using the bus, for every command but Shutdown while the
+    /// analog side is off; the chip is then held in reset and forgotten.
+    [[nodiscard]] CommandStatus handle(const RadioCommand& command);
+
+    /// The health as last published.
+    [[nodiscard]] RadioHealth health() const override;
+
+private:
+    /// Runs the command, unless the analog side forbids it.
+    [[nodiscard]] RadioStatus gated(const RadioCommand& command);
+
+    /// Publishes what is known now.
+    void publish();
+
+    const IAnalogState& analog_;
+    IAlive& alive_;
+    HealthBox box_;
+    CommandRunner runner_;
+};
+
+}  // namespace radio

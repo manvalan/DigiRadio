@@ -1,0 +1,108 @@
+// uses-cert: stamp-file GOLD 6DEC-99FD-45E5-2745
+/// @file
+/// A RadioService over the fakes.
+#pragma once
+
+#include <vector>
+
+#include "boot_fakes.hpp"
+#include "fake_flash_reader.hpp"
+#include "image_test_constants.hpp"
+#include "radio/radio_service.hpp"
+#include "service_fakes.hpp"
+
+namespace radio_test {
+
+/// What the image store of a rig holds.
+enum class StoreSetup : std::uint8_t { Good, Erased, Corrupt };
+
+/// Flash, analog side and watchdog.
+// uses-cert: stamp GOLD F093-701D-AE27-2C32
+struct ServiceSeams {
+    /// Prepares the store.
+    // uses-cert: stamp GOLD 677A-964D-D7F0-F72C
+    explicit ServiceSeams(StoreSetup setup)
+    {
+        if (setup == StoreSetup::Erased) {
+            flash.erase();
+        }
+        if (setup == StoreSetup::Corrupt) {
+            flash.flip(kMidSecondImage);
+        }
+    }
+
+    /// Image store.
+    FakeFlashReader flash;
+    /// Analog section.
+    FakeAnalog analog;
+    /// Watchdog.
+    FakeAlive alive;
+};
+
+/// The lines of the chip, the transport and the STC wait.
+// uses-cert: stamp GOLD AFE8-67CA-4125-FABE
+struct ServiceWires {
+    /// Wires the chip of a bench.
+    // uses-cert: stamp GOLD 93E4-06D5-2305-15D2
+    ServiceWires(Bench& bench, ServiceChip& chip) noexcept
+        : pin(bench.journal),
+          delay(bench.time, bench.journal),
+          waiter(chip, bench.time, bench.time, nullptr),
+          transport(chip, waiter),
+          stc(transport, bench.time, bench.time)
+    {
+    }
+
+    /// RSTB.
+    JournalPin pin;
+    /// Delay of the boot.
+    JournalDelay delay;
+    /// CTS wait.
+    radio::CtsWaiter waiter;
+    /// Commands.
+    radio::SiTransport transport;
+    /// STC wait.
+    radio::StcWaiter stc;
+};
+
+/// The service and everything around it.
+// uses-cert: stamp GOLD AB0E-8AA2-9324-879C
+struct ServiceRig {
+    /// A rig with this store.
+    // uses-cert: stamp GOLD 7122-38AB-E928-187D
+    explicit ServiceRig(StoreSetup setup = StoreSetup::Good) : seams(setup) {}
+
+    /// Clock, journal and boot chip.
+    Bench bench;
+    /// Chip the service talks to.
+    ServiceChip chip{bench.chip};
+    /// Lines and transport.
+    ServiceWires wires{bench, chip};
+    /// Store, analog side and watchdog.
+    ServiceSeams seams;
+    /// Synthetic images of the boot.
+    Images images;
+    /// Boot of the chip.
+    radio::BootLoader loader{
+        {wires.transport, wires.pin, wires.delay, bench.time},
+        {images.patch, images.fm, images.dab},
+        {kBootIbias, kBootXtalHz, kBootCtun}};
+    /// The unit under test.
+    radio::RadioService service{{loader, wires.transport, wires.stc,
+                                 seams.flash, seams.analog, seams.alive}};
+
+    /// The opcodes written to the chip, oldest first.
+    // uses-cert: stamp GOLD D0C2-3DF8-61DD-8BD7
+    [[nodiscard]] std::vector<std::uint32_t> opcodes() const
+    {
+        std::vector<std::uint32_t> sent;
+        for (const Event& each : bench.journal) {
+            if (each.step == Step::Command) {
+                sent.push_back(each.value);
+            }
+        }
+        return sent;
+    }
+};
+
+}  // namespace radio_test

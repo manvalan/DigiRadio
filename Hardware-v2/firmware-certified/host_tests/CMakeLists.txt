@@ -579,6 +579,10 @@ add_library(radio_core
   ../components/radio_core/src/stc_waiter.cpp
   ../components/radio_core/src/boot_status.cpp
   ../components/radio_core/src/health_box.cpp
+  ../components/radio_core/src/radio_service.cpp
+  ../components/radio_core/src/command_runner.cpp
+  ../components/radio_core/src/band_switch.cpp
+  ../components/radio_core/src/radio_tuners.cpp
   ../components/radio_core/src/store_inspector.cpp)
 target_include_directories(radio_core PUBLIC ../components/radio_core/include)
 target_link_libraries(radio_core PUBLIC platform_core)
@@ -769,3 +773,8 @@ add_test(NAME dab_tuner_list_tests COMMAND dab_tuner_list_tests)
 add_executable(health_box_tests radio_core/health_box_tests.cpp)
 target_link_libraries(health_box_tests PRIVATE radio_core GTest::gtest_main)
 add_test(NAME health_box_tests COMMAND health_box_tests)
+
+add_executable(radio_service_tests radio_core/radio_service_tests.cpp)
+target_include_directories(radio_service_tests PRIVATE radio_core)
+target_link_libraries(radio_service_tests PRIVATE radio_core GTest::gtest_main)
+add_test(NAME radio_service_tests COMMAND radio_service_tests)
