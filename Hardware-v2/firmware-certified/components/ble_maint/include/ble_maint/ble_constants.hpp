@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4BDC-5511-C74B-0F5D
+// uses-cert: stamp-file GOLD BF88-A8DB-C361-1DF6
 /// @file
 /// Limits of the maintenance password accepted over BLE.
 #pragma once
@@ -86,6 +86,10 @@ constexpr std::uint32_t kRecoveryWindowMs = 120000;
 /// How often a closed BLE looks again for a password (10 s), so that setting
 /// the password over Wi-Fi opens it without a restart.
 constexpr std::uint32_t kBleRecheckMs = 10000;
+
+/// Checks in a row that find the record gone or corrupt before a BLE that is
+/// running is closed. One miss may be a passing fault.
+constexpr std::uint32_t kBleMissesBeforeClose = 2;
 
 /// Advertising interval when the channel is off: it does not advertise.
 constexpr std::uint32_t kAdvOffIntervalMs = 0;

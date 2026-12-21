@@ -1,10 +1,11 @@
-// uses-cert: stamp-file GOLD A747-BE68-69B6-BBA1
+// uses-cert: stamp-file GOLD 191D-F367-24D3-B3AF
 /// @file
 /// Host tests of the maintenance service: whether the BLE runs depends on the
 /// stored password, the advertising follows the Wi-Fi link, and failed
 /// sessions make the next ones wait.
 
 #include <cstddef>
+#include <cstdint>
 
 #include <gtest/gtest.h>
 
@@ -26,7 +27,7 @@ constexpr char kPassword[] = "fake-first-password";
 
 /// Fixture: a service over a store that the test fills, a fake transport and
 /// a fake link.
-// uses-cert: stamp GOLD 6199-DF2C-EF1E-59C0
+// uses-cert: stamp GOLD 6691-FEB5-AFC7-42F7
 class ServiceFixture : public ::testing::Test {
 protected:
     PasswordRig rig_;
@@ -36,6 +37,11 @@ protected:
     ble_maint::SessionGate gate_{rig_.guard, rig_.time.clock};
     ble_maint::BleService service_{ble_maint::BleServiceParts{
         rig_.store, transport_, link_, gate_}};
+    std::uint32_t checks_ = 0;
+
+    /// Ticks at the time of the next check of the record.
+    // uses-cert: stamp GOLD A10A-050C-9F05-F2C3
+    void nextCheck() { service_.tick(++checks_ * ble_maint::kBleRecheckMs); }
 };
 
 }  // namespace
@@ -199,4 +205,96 @@ TEST_F(ServiceFixture, TheRecheckIntervalIsTheApprovedOne)
 
     service_.tick(ble_maint_test::kApprovedRecheckMs);
     EXPECT_EQ(service_.state(), BleState::Running);
+}
+
+/// A record that is gone while the BLE runs closes it, but only at the
+/// second check in a row: one miss may be a passing fault.
+// uses-cert: stamp GOLD 8A43-1874-4323-42A7
+TEST_F(ServiceFixture, ALostRecordClosesTheBleAtTheSecondCheck)
+{
+    rig_.installPassword(kPassword);
+    service_.tick(0);
+    rig_.store.forget();
+
+    nextCheck();
+    EXPECT_EQ(service_.state(), BleState::Running);
+    EXPECT_EQ(transportLog_.stops, 0U);
+
+    nextCheck();
+    EXPECT_EQ(service_.state(), BleState::NoPassword);
+    EXPECT_EQ(transportLog_.stops, 1U);
+}
+
+/// A corrupt record closes the BLE the same way, with its own reason.
+// uses-cert: stamp GOLD E349-7566-28A1-2551
+TEST_F(ServiceFixture, ACorruptRecordClosesTheBleAtTheSecondCheck)
+{
+    rig_.installPassword(kPassword);
+    service_.tick(0);
+    rig_.store.failLoadWith(ble_maint::StoreError::Corrupt);
+
+    nextCheck();
+    EXPECT_EQ(service_.state(), BleState::Running);
+
+    nextCheck();
+    EXPECT_EQ(service_.state(), BleState::RecordCorrupt);
+    EXPECT_EQ(transportLog_.stops, 1U);
+}
+
+/// A good read between two misses starts the count again.
+// uses-cert: stamp GOLD A37F-D3C2-5A0E-F2EA
+TEST_F(ServiceFixture, AGoodReadRestartsTheCountOfMisses)
+{
+    rig_.installPassword(kPassword);
+    service_.tick(0);
+    const auto saved = rig_.store.held();
+    ASSERT_TRUE(saved.has_value());
+    rig_.store.forget();
+    nextCheck();
+    rig_.store.hold(*saved);
+    nextCheck();
+    rig_.store.forget();
+
+    nextCheck();
+
+    EXPECT_EQ(service_.state(), BleState::Running);
+    EXPECT_EQ(transportLog_.stops, 0U);
+}
+
+/// A store that cannot be read never closes the BLE, and it breaks the row
+/// of misses: it says nothing about the record.
+// uses-cert: stamp GOLD E827-6611-50C3-8A39
+TEST_F(ServiceFixture, AnUnreadableStoreNeverClosesTheBle)
+{
+    rig_.installPassword(kPassword);
+    service_.tick(0);
+    rig_.store.failLoadWith(ble_maint::StoreError::ReadFailed);
+    nextCheck();
+    nextCheck();
+    nextCheck();
+    EXPECT_EQ(service_.state(), BleState::Running);
+
+    rig_.store.loadWorks();
+    rig_.store.forget();
+    nextCheck();
+    EXPECT_EQ(service_.state(), BleState::Running);
+    EXPECT_EQ(transportLog_.stops, 0U);
+}
+
+/// After it closed, a new password opens the BLE again.
+// uses-cert: stamp GOLD 4F1B-7C93-A2E7-07FA
+TEST_F(ServiceFixture, ANewPasswordOpensTheBleAgainAfterItClosed)
+{
+    rig_.installPassword(kPassword);
+    service_.tick(0);
+    rig_.store.forget();
+    nextCheck();
+    nextCheck();
+    ASSERT_EQ(service_.state(), BleState::NoPassword);
+
+    rig_.installPassword("fake-second-password");
+    nextCheck();
+
+    EXPECT_EQ(service_.state(), BleState::Running);
+    EXPECT_EQ(transportLog_.starts, 2U);
 }
