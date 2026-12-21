@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9ED0-5482-561A-EDA7
+// uses-cert: stamp-file GOLD F612-1EA7-E392-B6A3
 /// @file
 /// The composition step of the ADAU1452.
 
@@ -62,11 +62,11 @@ void DspService::bringUp()
 }
 
 /// Loads the program as this board needs it and checks the serial port.
-// uses-cert: stamp GOLD 63E9-121D-F23E-C46B
+// uses-cert: stamp GOLD 6CB2-B8D6-B1B0-295A
 std::expected<void, DspError> DspService::download(Esp32I2s option)
 {
     state_ = DspState::Loading;
-    return ports_.loader.load(ports_.image, i2sOverrideFor(option))
+    return ports_.loader.load(ports_.image, {i2sOverrideFor(option)})
         .and_then([this, option] {
             return verifyI2sApplied(ports_.registers, option);
         });

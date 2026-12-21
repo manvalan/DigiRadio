@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F6B7-39ED-7716-1405
+// uses-cert: stamp-file GOLD C4D2-9FFD-023E-37E8
 /// @file
 /// Host tests of the DSP program download: synthetic images and the real one.
 
@@ -100,7 +100,7 @@ Buffer committedImage()
 }
 
 /// A loader on fakes whose chip reports a locked PLL and a running core.
-// uses-cert: stamp GOLD EFE6-CCB6-64E4-5D6A
+// uses-cert: stamp GOLD 7CA9-9E06-777F-B36E
 class ProgramLoaderTest : public ::testing::Test {
 protected:
     // uses-cert: stamp GOLD 8880-39F9-AF7E-0E26
@@ -118,7 +118,7 @@ protected:
     }
 
     /// Parses the bytes and downloads them.
-    // uses-cert: stamp GOLD 395C-582F-E3E3-501A
+    // uses-cert: stamp GOLD 26A6-D015-CCBF-2308
     Outcome load(const Buffer& bytes, Override replacement = std::nullopt)
     {
         const auto image = dsp::ProgramImage::parse(bytes);
@@ -126,7 +126,7 @@ protected:
             return std::unexpected(image.error());
         }
         dsp::ProgramLoader loader{bus_, delay_};
-        return loader.load(*image, replacement);
+        return loader.load(*image, {replacement});
     }
 
     /// Checks address and data of one write.
