@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 10F2-AD52-6CF5-23B9
+// uses-cert: stamp-file GOLD 9165-840E-3079-5B51
 /// @file
 /// The endpoints of the saved stations over a fake store.
 
@@ -56,7 +56,7 @@ std::string errorBody(std::string_view reason)
 }
 
 /// The fakes and the three endpoints over them.
-// uses-cert: stamp GOLD 16BA-20D3-5909-D8AD
+// uses-cert: stamp GOLD 37F3-094B-8690-17CA
 class StationEndpointTest : public ::testing::Test {
 protected:
     api_test::FakeStationStore store;
@@ -72,6 +72,16 @@ protected:
     {
         const std::string text(body);
         return endpoint.handle(requestOf(HttpMethod::Post, text));
+    }
+
+    /// 503 unavailable, with no other call of the store.
+    // uses-cert: stamp GOLD 760B-1F31-559D-D585
+    void expectNotLoaded(const boot::HttpResponse &response) const
+    {
+        EXPECT_EQ(response.status, HttpStatus::ServiceUnavailable);
+        EXPECT_EQ(response.body, errorBody("unavailable"));
+        EXPECT_EQ(store.calls.reads, 0U);
+        EXPECT_EQ(store.calls.mutations, 0U);
     }
 
     /// The three changes answer the row of an error.
@@ -185,6 +195,38 @@ TEST_F(StationEndpointTest, DeniedCommandsDoNotReachTheStore)
     api_test::expectForbidden(post(reorder, kMoveBody));
     EXPECT_EQ(store.calls.reads, 0U);
     EXPECT_EQ(store.calls.mutations, 0U);
+}
+
+// uses-cert: stamp GOLD BAC8-A2E1-7BFC-F6E7
+TEST_F(StationEndpointTest, ListIsUnavailableUntilLoaded)
+{
+    store.isLoaded = false;
+
+    expectNotLoaded(stations.handle(requestOf(HttpMethod::Get)));
+}
+
+// uses-cert: stamp GOLD BCB5-3164-69E9-2501
+TEST_F(StationEndpointTest, AddIsUnavailableUntilLoaded)
+{
+    store.isLoaded = false;
+
+    expectNotLoaded(post(stations, kStationBody));
+}
+
+// uses-cert: stamp GOLD 44E2-C78E-A52B-E895
+TEST_F(StationEndpointTest, RemoveIsUnavailableUntilLoaded)
+{
+    store.isLoaded = false;
+
+    expectNotLoaded(post(removal, kIndexBody));
+}
+
+// uses-cert: stamp GOLD 5951-E09F-06B0-C4EC
+TEST_F(StationEndpointTest, ReorderIsUnavailableUntilLoaded)
+{
+    store.isLoaded = false;
+
+    expectNotLoaded(post(reorder, kMoveBody));
 }
 
 }  // namespace

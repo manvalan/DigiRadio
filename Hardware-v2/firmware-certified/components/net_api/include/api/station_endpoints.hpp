@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DD06-8114-1076-3D61
+// uses-cert: stamp-file GOLD A3CC-B2FB-175B-24F7
 /// @file
 /// The endpoints of the saved stations. Errors of the store, as the legacy
 /// firmware answers them unless noted:
@@ -9,6 +9,9 @@
 ///     SlotInUse      409  409     409      slot_in_use
 ///     NotFound       404  404     409      not_found
 ///     PersistFailed  409  409     409      persist_failed
+///
+/// While the saved list is not read, every endpoint answers 503 with
+/// unavailable to a request the gate lets through.
 ///
 /// The legacy remove answered 404 to every error; here only NotFound is 404.
 /// POST /api/stations/tune is not here yet: it needs the preset recall of the
@@ -22,7 +25,7 @@
 namespace api {
 
 /// GET /api/stations lists and changes nothing; POST saves one station.
-// uses-cert: stamp GOLD 99A5-B839-466C-07D4
+// uses-cert: stamp GOLD 1E6F-59A5-E82F-BC4C
 class StationsEndpoint final : public boot::IEndpoint {
 public:
     /// Uses the port and the gate, which must outlive the endpoint.
@@ -47,7 +50,7 @@ private:
 };
 
 /// POST /api/stations/remove: deletes the station at a position.
-// uses-cert: stamp GOLD A951-7D15-6BD9-41D0
+// uses-cert: stamp GOLD E3E1-2300-B5BD-2605
 class StationRemoveEndpoint final : public boot::IEndpoint {
 public:
     /// Uses the port and the gate, which must outlive the endpoint.
@@ -68,7 +71,7 @@ private:
 };
 
 /// POST /api/stations/reorder: moves a station to another position.
-// uses-cert: stamp GOLD 05C3-8D24-EFA1-E836
+// uses-cert: stamp GOLD BCA0-A030-E40F-3196
 class StationReorderEndpoint final : public boot::IEndpoint {
 public:
     /// Uses the port and the gate, which must outlive the endpoint.

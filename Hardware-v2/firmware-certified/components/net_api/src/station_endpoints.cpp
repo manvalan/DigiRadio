@@ -1,11 +1,12 @@
-// uses-cert: stamp-file GOLD C5BC-E8CF-33B8-ECCF
+// uses-cert: stamp-file GOLD 4729-F2C2-7E81-A53E
 /// @file
-/// The saved stations: gate, body, one call of the store, answer.
+/// The saved stations: gate, loaded list, body, one call of the store, answer.
 
 #include "api/station_endpoints.hpp"
 
 #include <array>
 #include <cstddef>
+#include <optional>
 #include <string_view>
 #include <utility>
 
@@ -50,6 +51,23 @@ boot::HttpStatus statusOf(svc::StationListError error)
                : boot::HttpStatus::Conflict;
 }
 
+/// The answer that stops a request before its body: the shared refusals,
+/// then 503 while the saved list is not read.
+// uses-cert: stamp GOLD 9573-2DBB-EF3E-0AF8
+std::optional<boot::HttpResponse> stopOf(const boot::HttpRequest &request,
+    const Route &route, const ICommandGate &gate,
+    const svc::IStationStore &stations)
+{
+    if (auto refusal = refusalOf(request, route, gate)) {
+        return refusal;
+    }
+    if (!stations.loaded()) {
+        return portFailureResponse(PortDomain::Tuner,
+                                   PortFailure::Unavailable);
+    }
+    return std::nullopt;
+}
+
 }  // namespace
 
 // uses-cert: stamp GOLD 472D-4F7A-9074-3043
@@ -61,21 +79,23 @@ boot::HttpResponse StationsEndpoint::handle(const boot::HttpRequest &request)
     return read(request);
 }
 
-// uses-cert: stamp GOLD 5253-2437-A8F3-9938
+// uses-cert: stamp GOLD 46E6-D8C5-6FD6-D2A5
 boot::HttpResponse StationsEndpoint::read(
     const boot::HttpRequest &request) const
 {
-    if (const auto refusal = refusalOf(request, kListRoute, gate_)) {
-        return *refusal;
+    if (const auto stop =
+            stopOf(request, kListRoute, gate_, stations_)) {
+        return *stop;
     }
     return okResponse(serializeStations(stations_.list()));
 }
 
-// uses-cert: stamp GOLD 3C61-6709-A4A7-7D6B
+// uses-cert: stamp GOLD 0CC7-AA8F-C6E3-C84D
 boot::HttpResponse StationsEndpoint::save(const boot::HttpRequest &request)
 {
-    if (const auto refusal = refusalOf(request, kChangeRoute, gate_)) {
-        return *refusal;
+    if (const auto stop =
+            stopOf(request, kChangeRoute, gate_, stations_)) {
+        return *stop;
     }
     auto station = parseStation(request.body);
     if (!station) {
@@ -89,12 +109,13 @@ boot::HttpResponse StationsEndpoint::save(const boot::HttpRequest &request)
     return okResponse(statusAnswer(tokens::kSaved));
 }
 
-// uses-cert: stamp GOLD 3181-80EF-22E7-2263
+// uses-cert: stamp GOLD D061-FE6F-A6E6-0F33
 boot::HttpResponse StationRemoveEndpoint::handle(
     const boot::HttpRequest &request)
 {
-    if (const auto refusal = refusalOf(request, kChangeRoute, gate_)) {
-        return *refusal;
+    if (const auto stop =
+            stopOf(request, kChangeRoute, gate_, stations_)) {
+        return *stop;
     }
     const auto index = parseStationIndex(request.body);
     if (!index) {
@@ -108,12 +129,13 @@ boot::HttpResponse StationRemoveEndpoint::handle(
     return okResponse(statusAnswer(tokens::kRemoved));
 }
 
-// uses-cert: stamp GOLD 4218-71D2-9BE6-2926
+// uses-cert: stamp GOLD 37D1-445B-93F1-35EE
 boot::HttpResponse StationReorderEndpoint::handle(
     const boot::HttpRequest &request)
 {
-    if (const auto refusal = refusalOf(request, kChangeRoute, gate_)) {
-        return *refusal;
+    if (const auto stop =
+            stopOf(request, kChangeRoute, gate_, stations_)) {
+        return *stop;
     }
     const auto move = parseStationMove(request.body);
     if (!move) {
