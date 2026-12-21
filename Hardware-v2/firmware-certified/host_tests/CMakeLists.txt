@@ -573,16 +573,21 @@ add_library(dsp_core
   ../components/dsp_core/src/audio_controls.cpp
   ../components/dsp_core/src/dsp_run_state.cpp
   ../components/dsp_core/src/fixed_point.cpp
+  ../components/dsp_core/src/gpio_dsp_pins.cpp
   ../components/dsp_core/src/healthy_read.cpp
   ../components/dsp_core/src/i2s_option.cpp
   ../components/dsp_core/src/program_image.cpp
+  ../components/dsp_core/src/platform_errors.cpp
   ../components/dsp_core/src/program_loader.cpp
+  ../components/dsp_core/src/rails_analog_power.cpp
   ../components/dsp_core/src/register_span.cpp
   ../components/dsp_core/src/safeload.cpp
   ../components/dsp_core/src/safeload_writer.cpp
+  ../components/dsp_core/src/spi_adau_bus.cpp
   ../components/dsp_core/src/spi_frame.cpp
   ../components/dsp_core/src/volume_ramp.cpp)
 target_include_directories(dsp_core PUBLIC ../components/dsp_core/include)
+target_link_libraries(dsp_core PUBLIC platform_core)
 
 add_executable(dsp_core_tests
   dsp_core/adau_boot_tests.cpp
@@ -592,12 +597,16 @@ add_executable(dsp_core_tests
   dsp_core/fixed_point_tests.cpp
   dsp_core/healthy_read_tests.cpp
   dsp_core/i2s_option_tests.cpp
+  dsp_core/platform_adapters_tests.cpp
   dsp_core/program_image_tests.cpp
   dsp_core/program_loader_tests.cpp
   dsp_core/safeload_tests.cpp
   dsp_core/safeload_writer_tests.cpp
   dsp_core/spi_frame_tests.cpp)
-target_link_libraries(dsp_core_tests PRIVATE dsp_core GTest::gtest_main)
+target_include_directories(dsp_core_tests PRIVATE
+  ${CMAKE_CURRENT_SOURCE_DIR})
+target_link_libraries(dsp_core_tests PRIVATE dsp_core platform_core
+  GTest::gtest_main)
 add_test(NAME dsp_core_tests COMMAND dsp_core_tests)
 
 # The committed DSP program image: the tests read it and check its digest,
@@ -733,7 +742,13 @@ add_library(radio_core
   ../components/radio_core/src/image_crc32.cpp
   ../components/radio_core/src/si_read.cpp
   ../components/radio_core/src/cts_waiter.cpp
-  ../components/radio_core/src/si_transport.cpp)
+  ../components/radio_core/src/si_transport.cpp
+  ../components/radio_core/src/boot_state.cpp
+  ../components/radio_core/src/boot_deadline.cpp
+  ../components/radio_core/src/image_streamer.cpp
+  ../components/radio_core/src/boot_parts.cpp
+  ../components/radio_core/src/boot_loader.cpp
+  ../components/radio_core/src/boot_sequence.cpp)
 target_include_directories(radio_core PUBLIC ../components/radio_core/include)
 target_link_libraries(radio_core PUBLIC platform_core)
 
@@ -825,6 +840,29 @@ target_include_directories(si_transport_tests PRIVATE radio_core)
 target_link_libraries(si_transport_tests PRIVATE radio_core GTest::gtest_main)
 add_test(NAME si_transport_tests COMMAND si_transport_tests)
 
+add_executable(boot_state_tests radio_core/boot_state_tests.cpp)
+target_link_libraries(boot_state_tests PRIVATE radio_core GTest::gtest_main)
+add_test(NAME boot_state_tests COMMAND boot_state_tests)
+
+add_executable(image_streamer_tests radio_core/image_streamer_tests.cpp)
+target_include_directories(image_streamer_tests PRIVATE radio_core)
+target_link_libraries(image_streamer_tests PRIVATE radio_core GTest::gtest_main)
+add_test(NAME image_streamer_tests COMMAND image_streamer_tests)
+
+add_executable(boot_image_tests radio_core/boot_image_tests.cpp)
+target_include_directories(boot_image_tests PRIVATE radio_core)
+target_link_libraries(boot_image_tests PRIVATE radio_core GTest::gtest_main)
+add_test(NAME boot_image_tests COMMAND boot_image_tests)
+
+add_executable(boot_sequence_tests radio_core/boot_sequence_tests.cpp)
+target_include_directories(boot_sequence_tests PRIVATE radio_core)
+target_link_libraries(boot_sequence_tests PRIVATE radio_core GTest::gtest_main)
+add_test(NAME boot_sequence_tests COMMAND boot_sequence_tests)
+
+add_executable(boot_failure_tests radio_core/boot_failure_tests.cpp)
+target_include_directories(boot_failure_tests PRIVATE radio_core)
+target_link_libraries(boot_failure_tests PRIVATE radio_core GTest::gtest_main)
+add_test(NAME boot_failure_tests COMMAND boot_failure_tests)
 add_executable(bt_line_tests bt1058/bt_line_tests.cpp)
 target_link_libraries(bt_line_tests PRIVATE bt1058 GTest::gtest_main)
 add_test(NAME bt_line_tests COMMAND bt_line_tests)
