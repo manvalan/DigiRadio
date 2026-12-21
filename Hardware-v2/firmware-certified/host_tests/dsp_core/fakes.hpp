@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 01D0-BC8B-D970-713E
+// uses-cert: stamp-file GOLD AE6A-1189-1C4F-791A
 /// @file
 /// In-memory fakes of the ADAU1452 ports. Pins, delay and bus write into one
 /// shared log, so a test can check the order across all of them.
@@ -17,6 +17,7 @@
 
 #include "dsp/adau_bus.hpp"
 #include "dsp/analog_power.hpp"
+#include "dsp/board_options.hpp"
 #include "dsp/dsp_delay.hpp"
 #include "dsp/dsp_pins.hpp"
 #include "dsp/run_state.hpp"
@@ -216,6 +217,26 @@ public:
 
 private:
     bool running_ = true;
+};
+
+/// Board options that answer what a test put there. Untouched, the option
+/// is On.
+// uses-cert: stamp GOLD 44DA-0A39-D476-57E4
+class FakeBoardOptions : public IBoardOptions {
+public:
+    /// Sets the answer: a value, or the error of an unreadable option.
+    // uses-cert: stamp GOLD 8550-37C9-CA4D-FCF7
+    void answer(std::expected<Esp32I2s, DspError> option) { option_ = option; }
+
+    /// The stored answer.
+    // uses-cert: stamp GOLD 9979-C744-D41A-8D86
+    [[nodiscard]] std::expected<Esp32I2s, DspError> espI2s() const override
+    {
+        return option_;
+    }
+
+private:
+    std::expected<Esp32I2s, DspError> option_{Esp32I2s::On};
 };
 
 }  // namespace dsp::fakes

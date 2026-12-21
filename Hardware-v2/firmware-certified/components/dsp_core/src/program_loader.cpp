@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A57C-614E-FCDB-5E9E
+// uses-cert: stamp-file GOLD E959-EFEA-7E9A-93BF
 /// @file
 /// Download of the DSP program image.
 
@@ -11,6 +11,7 @@
 #include "dsp/adau_registers.hpp"
 #include "dsp/dsp_constants.hpp"
 #include "dsp/healthy_read.hpp"
+#include "dsp/register_span.hpp"
 
 namespace dsp {
 
@@ -33,20 +34,19 @@ std::size_t wordBytesAt(std::uint16_t address)
 }
 
 /// Puts the board value into the block if the block writes that register.
-// uses-cert: stamp GOLD 6908-F183-53E7-8F90
+// uses-cert: stamp GOLD 0374-9CCF-BFC7-1514
 void applyOverride(Block& block, std::uint16_t address,
     const std::optional<RegisterOverride>& replacement)
 {
-    if (!isRegister(address) || !replacement
-        || replacement->address < address) {
+    if (!replacement) {
         return;
     }
-    const std::size_t offset =
-        (replacement->address - address) * kRegisterBytes;
-    if (offset < block.size()) {
-        block[offset] =
+    const auto offset =
+        registerOffset(address, block, replacement->address);
+    if (offset) {
+        block[*offset] =
             static_cast<std::uint8_t>(replacement->value >> kByteBits);
-        block[offset + 1] =
+        block[*offset + 1] =
             static_cast<std::uint8_t>(replacement->value & kByteMask);
     }
 }

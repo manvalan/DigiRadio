@@ -519,8 +519,10 @@ add_library(dsp_core
   ../components/dsp_core/src/dsp_run_state.cpp
   ../components/dsp_core/src/fixed_point.cpp
   ../components/dsp_core/src/healthy_read.cpp
+  ../components/dsp_core/src/i2s_option.cpp
   ../components/dsp_core/src/program_image.cpp
   ../components/dsp_core/src/program_loader.cpp
+  ../components/dsp_core/src/register_span.cpp
   ../components/dsp_core/src/safeload.cpp
   ../components/dsp_core/src/safeload_writer.cpp
   ../components/dsp_core/src/spi_frame.cpp
@@ -534,6 +536,7 @@ add_executable(dsp_core_tests
   dsp_core/dsp_constants_tests.cpp
   dsp_core/fixed_point_tests.cpp
   dsp_core/healthy_read_tests.cpp
+  dsp_core/i2s_option_tests.cpp
   dsp_core/program_image_tests.cpp
   dsp_core/program_loader_tests.cpp
   dsp_core/safeload_tests.cpp

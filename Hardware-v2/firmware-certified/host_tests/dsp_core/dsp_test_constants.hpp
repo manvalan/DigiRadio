@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 502C-B7B1-8AC5-1927
+// uses-cert: stamp-file GOLD 5CF8-A337-D2DF-2D8F
 /// @file
 /// Expected values of the ADAU1452 host tests, kept here so that the test
 /// sources hold no number.
@@ -7,6 +7,7 @@
 #include <array>
 #include <cstddef>
 #include <cstdint>
+#include <string_view>
 
 namespace dsp::test {
 
@@ -266,5 +267,31 @@ constexpr unsigned kByteWidth = 8;
 /// Wire bytes of kSafeloadParameter and of a word count of one.
 constexpr std::array<std::uint8_t, 4> kParameterBytes{0x00, 0x00, 0x01, 0x23};
 constexpr std::array<std::uint8_t, 4> kOneWordBytes{0x00, 0x00, 0x00, 0x01};
+
+/// NVS names of the per-board option, as the legacy firmware wrote them.
+constexpr std::string_view kBoardNamespaceName = "board";
+constexpr std::string_view kEspI2sOffKeyName = "esp_i2s_off";
+constexpr std::size_t kNvsNameLimit = 15;
+
+/// Registers just after SERIAL_BYTE_5_0, and bytes of a long memory write.
+constexpr std::uint16_t kAfterSerialByte = 0xF215;
+constexpr std::size_t kHugeWriteBytes = 0xFFFF;
+
+/// Offset of SERIAL_BYTE_5_0 in a write that starts one register before.
+constexpr std::size_t kSecondRegisterOffset = 2;
+
+/// Images with one write of two registers or one, around 0xF214.
+constexpr auto kImageCoveringSerialByte = std::to_array<std::uint8_t>({
+    'A',  'D',  'S',  'P',  0x01, 0x00, 0x01,
+    0x01, 0xF2, 0x13, 0x00, 0x04, 0x11, 0x22, 0x90, 0x00,
+});
+constexpr auto kImageBeforeSerialByte = std::to_array<std::uint8_t>({
+    'A',  'D',  'S',  'P',  0x01, 0x00, 0x01,
+    0x01, 0xF2, 0x13, 0x00, 0x02, 0x90, 0x00,
+});
+constexpr auto kImageAfterSerialByte = std::to_array<std::uint8_t>({
+    'A',  'D',  'S',  'P',  0x01, 0x00, 0x01,
+    0x01, 0xF2, 0x15, 0x00, 0x02, 0x90, 0x00,
+});
 
 }  // namespace dsp::test
