@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 06A2-C6AD-C7B2-123C
+// uses-cert: stamp-file GOLD 9789-1B89-04D5-6740
 /// @file
 /// Tests of the stored form of the playback state.
 
@@ -7,6 +7,7 @@
 #include <cstdint>
 #include <vector>
 
+#include "ble_maint/crc32.hpp"
 #include "playback_test_constants.hpp"
 #include "svc/playback_codec.hpp"
 #include "svc/playback_constants.hpp"
@@ -20,6 +21,22 @@ svc::PlaybackState sampleState()
     return *svc::PlaybackState::create(svc_test::kStationIndex,
                                        svc_test::kQuietVolumeDb,
                                        svc::AudioSource::Bluetooth);
+}
+
+/// The bytes of the sample with one field replaced and the CRC redone.
+// uses-cert: stamp GOLD 9840-37B1-F03D-A2A7
+std::vector<std::uint8_t> sampleWith(std::size_t offset, std::uint8_t value)
+{
+    std::vector<std::uint8_t> bytes =
+        svc::PlaybackCodec::encode(sampleState());
+    bytes.resize(svc::kPlaybackChecksumOffset);
+    bytes[offset] = value;
+    std::uint32_t crc = ble_maint::crc32(bytes);
+    for (std::size_t i = 0; i < svc::kPlaybackChecksumBytes; ++i) {
+        bytes.push_back(static_cast<std::uint8_t>(crc));
+        crc >>= svc::kPlaybackByteBits;
+    }
+    return bytes;
 }
 
 // uses-cert: stamp GOLD C608-E0B1-F86A-1C22
@@ -75,6 +92,15 @@ TEST(PlaybackCodec, AChangedByteFailsTheChecksum)
         svc::PlaybackCodec::encode(sampleState());
     bytes.back() ^= 1;
     const auto decoded = svc::PlaybackCodec::decode(bytes);
+    ASSERT_FALSE(decoded.has_value());
+    EXPECT_EQ(decoded.error(), svc::PlaybackError::Corrupt);
+}
+
+// uses-cert: stamp GOLD A74A-CF6F-0E98-B3DE
+TEST(PlaybackCodec, ASourceOutsideTheEnumIsCorrupt)
+{
+    const auto decoded = svc::PlaybackCodec::decode(sampleWith(
+        svc::kPlaybackSourceOffset, svc_test::kUnknownSourceByte));
     ASSERT_FALSE(decoded.has_value());
     EXPECT_EQ(decoded.error(), svc::PlaybackError::Corrupt);
 }

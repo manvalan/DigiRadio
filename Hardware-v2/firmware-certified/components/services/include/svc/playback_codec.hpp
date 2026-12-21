@@ -13,7 +13,7 @@
 namespace svc {
 
 /// Turns a playback state into the bytes that are stored.
-// uses-cert: stamp GOLD DC8F-FBC9-5DC6-8D0B
+// uses-cert: stamp GOLD 7F23-1186-CA6C-DC57
 class PlaybackCodec {
 public:
     /// The bytes of the state.
