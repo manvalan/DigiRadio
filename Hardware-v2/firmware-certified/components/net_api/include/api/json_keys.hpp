@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D9FD-56F3-0B98-675D
+// uses-cert: stamp-file GOLD 8D5F-23A0-8C4F-3DC7
 /// @file
 /// Member names and tokens of the app contract, taken from the legacy
 /// firmware.
@@ -109,6 +109,9 @@ constexpr std::string_view kPlaying = "playing";
 constexpr std::string_view kRemoved = "removed";
 constexpr std::string_view kReordered = "reordered";
 constexpr std::string_view kTuned = "tuned";
+/// Values of "status" of the analog domain routes.
+constexpr std::string_view kOn = "on";
+constexpr std::string_view kOff = "off";
 
 /// Values of "band".
 constexpr std::string_view kBandFm = "fm";
@@ -145,5 +148,9 @@ constexpr std::string_view kAnalogOff = "analog_off";
 constexpr std::string_view kForbidden = "forbidden";
 constexpr std::string_view kUnavailable = "unavailable";
 constexpr std::string_view kRejected = "rejected";
+/// Reasons of a refused or failed analog command.
+constexpr std::string_view kOtaInProgress = "ota_in_progress";
+constexpr std::string_view kChargeNotSafe = "charge_not_safe";
+constexpr std::string_view kPinError = "pin_error";
 
 }  // namespace api::tokens

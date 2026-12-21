@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DCA0-9B6A-C252-7032
+// uses-cert: stamp-file GOLD 936A-4A85-051D-6770
 /// @file
 /// Values used only by the net_api host tests.
 #pragma once
@@ -79,5 +79,8 @@ constexpr std::uint32_t kLargestId = 4294967295U;
 
 /// Q of the first band of the factory profile.
 constexpr double kFineQ = 1.414;
+
+/// Clock reading at which a power command arrives.
+constexpr std::uint32_t kCommandAtMs = 12345;
 
 }  // namespace api_test
