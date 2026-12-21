@@ -34,7 +34,7 @@ struct DabService {
 };
 
 /// The services of one ensemble, at most kMaxDabServices.
-// uses-cert: stamp GOLD AD14-39CF-1BD6-04B6
+// uses-cert: stamp GOLD 6C09-1C33-B7C9-88CD
 class ServiceList {
 public:
     /// Services in the order of the chip.
