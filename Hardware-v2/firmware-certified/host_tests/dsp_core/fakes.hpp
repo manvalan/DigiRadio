@@ -1,10 +1,11 @@
-// uses-cert: stamp-file GOLD AE6A-1189-1C4F-791A
+// uses-cert: stamp-file GOLD 9090-39F4-059D-915B
 /// @file
 /// In-memory fakes of the ADAU1452 ports. Pins, delay and bus write into one
 /// shared log, so a test can check the order across all of them.
 #pragma once
 
 #include <algorithm>
+#include <array>
 #include <cstddef>
 #include <cstdint>
 #include <expected>
@@ -18,6 +19,7 @@
 #include "dsp/adau_bus.hpp"
 #include "dsp/analog_power.hpp"
 #include "dsp/board_options.hpp"
+#include "dsp/dsp_constants.hpp"
 #include "dsp/dsp_delay.hpp"
 #include "dsp/dsp_pins.hpp"
 #include "dsp/run_state.hpp"
@@ -37,8 +39,9 @@ struct BusWrite {
 };
 
 /// Bus that records writes and reads them back like a memory, keyed by the
-/// start address. It can force a value, corrupt a read or fail once.
-// uses-cert: stamp GOLD 28C8-C980-93AE-F72D
+/// start address. A safeload trigger moves the data slots to their cells. It
+/// can force a value, corrupt a read or fail once.
+// uses-cert: stamp GOLD 4EF0-38D5-43B1-8DDE
 class FakeAdauBus : public IAdauBus {
 public:
     /// Binds the bus to the shared call log.
@@ -61,15 +64,26 @@ public:
         served_[address] = std::move(bytes);
     }
 
+    /// Puts bytes in the memory, where a later safeload may replace them.
+    // uses-cert: stamp GOLD 2B1D-5235-CA14-3964
+    void preload(std::uint16_t address, std::vector<std::uint8_t> bytes)
+    {
+        memory_[address] = std::move(bytes);
+    }
+
     /// Records one write.
-    // uses-cert: stamp GOLD 896B-AD3D-BF9B-67BE
+    // uses-cert: stamp GOLD 9585-C4E6-6623-B230
     std::expected<void, DspError> write(
         std::uint16_t address, std::span<const std::uint8_t> data) override
     {
         log_.emplace_back("bus.write");
         writes_.push_back({address, {data.begin(), data.end()}});
         memory_[address] = writes_.back().data;
-        return outcome();
+        const auto done = outcome();
+        if (done && address == kSafeloadCount) {
+            latch();
+        }
+        return done;
     }
 
     /// Copies the bytes of the address into the buffer.
@@ -95,6 +109,30 @@ public:
     }
 
 private:
+    /// Value of the four bytes of a safeload register.
+    // uses-cert: stamp GOLD E2A0-0B60-8624-B9C7
+    std::uint32_t registerWord(std::uint16_t address)
+    {
+        std::uint32_t value = 0;
+        for (const std::uint8_t byte : memory_[address]) {
+            value = (value << kByteBits) | byte;
+        }
+        return value;
+    }
+
+    /// Carries out the safeload just triggered.
+    // uses-cert: stamp GOLD 3691-C6CD-8A08-70ED
+    void latch()
+    {
+        const auto target = registerWord(kSafeloadTarget);
+        const auto count = registerWord(kSafeloadCount);
+        for (std::uint32_t slot = 0; slot < count; ++slot) {
+            memory_[static_cast<std::uint16_t>(target + slot)] =
+                memory_[static_cast<std::uint16_t>(
+                    kSafeloadData + slot)];
+        }
+    }
+
     // uses-cert: stamp GOLD 6E0D-5F5A-2DFE-CE1A
     const std::vector<std::uint8_t>& contents(std::uint16_t address)
     {
@@ -121,7 +159,7 @@ private:
 };
 
 /// Reset and SELFBOOT pins that record the call order.
-// uses-cert: stamp GOLD 29A3-2384-0B01-0B3F
+// uses-cert: stamp GOLD 4199-D674-9AD4-9636
 class FakeDspPins : public IDspPins {
 public:
     /// Binds the pins to the shared call log.
@@ -144,6 +182,20 @@ public:
     std::expected<void, DspError> releaseReset() override
     {
         return act("pins.releaseReset");
+    }
+
+    /// Records SELFBOOT being released.
+    // uses-cert: stamp GOLD 45F9-34E2-7276-53F6
+    std::expected<void, DspError> releaseSelfBoot() override
+    {
+        return act("pins.releaseSelfBoot");
+    }
+
+    /// Records both lines being released.
+    // uses-cert: stamp GOLD 537A-0829-95A5-D724
+    std::expected<void, DspError> releaseAll() override
+    {
+        return act("pins.releaseAll");
     }
 
     /// Records SELFBOOT being held low.
@@ -188,12 +240,16 @@ private:
 };
 
 /// Analog supply that is on until a test switches it off.
-// uses-cert: stamp GOLD 3E0E-3DA6-1E2E-2E73
+// uses-cert: stamp GOLD 54A5-C2C7-0E7D-5568
 class FakeAnalogPower : public IAnalogPower {
 public:
     /// Models a board whose analog supply is off.
     // uses-cert: stamp GOLD C659-56D1-03EF-8108
     void switchOff() noexcept { on_ = false; }
+
+    /// Models the supply coming on.
+    // uses-cert: stamp GOLD 4170-741B-EC23-74E3
+    void switchOn() noexcept { on_ = true; }
 
     /// State of the supply.
     // uses-cert: stamp GOLD 50A5-AF94-DB56-783B
@@ -220,23 +276,23 @@ private:
 };
 
 /// Board options that answer what a test put there. Untouched, the option
-/// is On.
-// uses-cert: stamp GOLD 44DA-0A39-D476-57E4
+/// is stored On.
+// uses-cert: stamp GOLD 7321-2F43-EEB7-0123
 class FakeBoardOptions : public IBoardOptions {
 public:
-    /// Sets the answer: a value, or the error of an unreadable option.
-    // uses-cert: stamp GOLD 8550-37C9-CA4D-FCF7
-    void answer(std::expected<Esp32I2s, DspError> option) { option_ = option; }
+    /// Sets the answer: a value, no key, or the error of a failed read.
+    // uses-cert: stamp GOLD 57F4-8C1C-20B0-2021
+    void answer(StoredEspI2s option) { option_ = option; }
 
     /// The stored answer.
-    // uses-cert: stamp GOLD 9979-C744-D41A-8D86
-    [[nodiscard]] std::expected<Esp32I2s, DspError> espI2s() const override
+    // uses-cert: stamp GOLD 8A6A-614D-2628-0A5B
+    [[nodiscard]] StoredEspI2s espI2s() const override
     {
         return option_;
     }
 
 private:
-    std::expected<Esp32I2s, DspError> option_{Esp32I2s::On};
+    StoredEspI2s option_{Esp32I2s::On};
 };
 
 }  // namespace dsp::fakes

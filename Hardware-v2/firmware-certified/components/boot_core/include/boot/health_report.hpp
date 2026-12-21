@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BFC5-437E-9F02-E078
+// uses-cert: stamp-file GOLD 7268-FDE2-F5CC-30D8
 /// @file
 /// Everything the health endpoint reports, gathered as plain values.
 #pragma once
@@ -8,8 +8,9 @@
 #include <string>
 
 #include "boot/ble_status.hpp"
+#include "boot/credential_presence.hpp"
 #include "boot/health_snapshot.hpp"
-#include "boot/json_constants.hpp"
+#include "boot/network_stack_status.hpp"
 #include "boot/reset_history.hpp"
 #include "boot/roam_types.hpp"
 #include "boot/slot_info.hpp"
@@ -36,8 +37,8 @@ struct SlotFacts {
     bool safeAvailable;
 };
 
-/// The radio side of the health card: link, roaming, BLE and tuner.
-// uses-cert: stamp GOLD 7489-156B-7E1B-5F46
+/// The radio side of the health card: the link, the roaming and the BLE.
+// uses-cert: stamp GOLD 9083-EC5D-5758-6BBD
 struct RadioHealth {
     /// The node the station is joined to, empty when not connected.
     std::optional<LinkInfo> link;
@@ -45,9 +46,10 @@ struct RadioHealth {
     RoamStats roam;
     /// Where the maintenance BLE is.
     BleStatus ble = BleStatus::NotStarted;
-    /// The radio receiver, already written as a JSON object by the code that
-    /// knows it: boot_core does not depend on the radio.
-    std::string tuner{kJsonRadioAnalogOff};
+    /// Whether the start found Wi-Fi credentials.
+    CredentialPresence credentials = CredentialPresence::Present;
+    /// Whether the network stack started.
+    NetworkStackStatus stack = NetworkStackStatus::Started;
 };
 
 /// Health of the board together with the boot facts the health card shows.

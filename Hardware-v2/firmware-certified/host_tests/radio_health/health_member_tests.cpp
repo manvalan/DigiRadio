@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CC9F-E6E2-3CEB-AC67
+// uses-cert: stamp-file GOLD D4B9-0B75-4011-FC3A
 /// @file
 /// Exact text of the "radio" member of the health card.
 
@@ -43,14 +43,14 @@ radio::FmSignal sampleFm()
                            .frequencyKhz = radio_test::kSampleFmKhz};
 }
 
-// uses-cert: stamp GOLD 82D6-C8E0-3388-FF98
+// uses-cert: stamp GOLD 2F6E-005F-9FE6-7AFE
 TEST(RadioMember, saysOnlyThatTheAnalogSideIsOff)
 {
     radio::RadioHealth health{};
     health.chip.booted = true;
     health.lastError = radio::RadioError::Bus;
     EXPECT_EQ(renderRadioMember(health), R"({"analog":false})");
-    EXPECT_EQ(renderRadioMember(health), boot::kJsonRadioAnalogOff);
+    EXPECT_EQ(renderRadioMember(health), R"({"analog":false})");
 }
 
 // uses-cert: stamp GOLD 8010-F007-786B-D215

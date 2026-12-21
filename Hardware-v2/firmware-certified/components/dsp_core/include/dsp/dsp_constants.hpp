@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 257E-B6AE-8FD1-330F
+// uses-cert: stamp-file GOLD FBEF-CD29-1867-32AD
 /// @file
 /// Register addresses, memory zones and limits of the ADAU1452 (data sheet
 /// Rev. D). Values only: no function lives here.
@@ -83,6 +83,9 @@ constexpr std::uint16_t kSilentLowValue = 0x0000;
 
 /// Value of a 16-bit read from a floating MISO line.
 constexpr std::uint16_t kSilentHighValue = 0xFFFF;
+
+/// Value of a parameter cell read from a floating MISO line: all bits set.
+constexpr std::int32_t kFloatingCellWord = -1;
 
 /// Core status value while the core runs.
 constexpr std::uint16_t kCoreRunningValue = 0x0001;

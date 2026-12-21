@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3377-23E2-F869-523B
+// uses-cert: stamp-file GOLD 3A34-BCC6-2561-6F3F
 /// @file
 /// Values of the per-board option "ESP32 I2S off". Values only: no function
 /// lives here.
@@ -22,5 +22,15 @@ constexpr std::string_view kBoardNvsNamespace = "board";
 
 /// NVS key (u8, 1 = off) of the option "ESP32 I2S off".
 constexpr std::string_view kEspI2sOffKey = "esp_i2s_off";
+
+/// Names of the value in health and diag: the tokens of the safe image
+/// endpoint /api/board/esp-i2s.
+constexpr std::string_view kEspI2sOnName = "on";
+constexpr std::string_view kEspI2sOffName = "off";
+
+/// Names of the origin of the value in health and diag.
+constexpr std::string_view kOriginReadName = "read";
+constexpr std::string_view kOriginAbsentName = "absent";
+constexpr std::string_view kOriginReadErrorName = "read_error";
 
 }  // namespace dsp
