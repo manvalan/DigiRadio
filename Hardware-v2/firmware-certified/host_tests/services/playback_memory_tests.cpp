@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 252C-6603-7805-BCC7
+// uses-cert: stamp-file GOLD A78B-F194-5C9D-8F81
 /// @file
 /// Tests of the delayed saving of the playback state.
 
@@ -8,6 +8,7 @@
 #include <expected>
 #include <optional>
 #include <span>
+#include <utility>
 #include <vector>
 
 #include "playback_test_constants.hpp"
@@ -133,6 +134,38 @@ TEST(PlaybackMemory, AFailedWriteIsRetriedAfterAnotherWholeDelay)
     memory.tick(due + svc::kPlaybackWriteDelayMs);
     EXPECT_EQ(sink.attempts, 2);
     EXPECT_TRUE(sink.saved.has_value());
+}
+
+// uses-cert: stamp GOLD CE97-98CB-7548-4826
+TEST(PlaybackMemory, ResetBeforeTheWriteKeepsTheLastSavedState)
+{
+    RecordingSink sink;
+    svc::PlaybackMemory memory(sink);
+    memory.change(stateAt(svc_test::kQuietVolumeDb), svc_test::kFirstChangeMs);
+    const std::uint32_t due =
+        svc_test::kFirstChangeMs + svc::kPlaybackWriteDelayMs;
+    memory.tick(due);
+    memory.change(stateAt(svc_test::kOtherVolumeDb), due);
+    svc::PlaybackMemory rebooted(sink);
+    rebooted.restore(sink.saved);
+    EXPECT_TRUE(rebooted.current() == stateAt(svc_test::kQuietVolumeDb));
+}
+
+// uses-cert: stamp GOLD 8A3E-8A5F-E974-61EC
+TEST(PlaybackMemory, RestoreWithoutUsableBytesGivesTheDefaults)
+{
+    RecordingSink sink;
+    svc::PlaybackMemory memory(sink);
+    for (const auto& stored :
+         {std::optional<std::vector<std::uint8_t>>{},
+          std::optional<std::vector<std::uint8_t>>{std::in_place}}) {
+        memory.change(stateAt(svc_test::kOtherVolumeDb),
+                      svc_test::kFirstChangeMs);
+        memory.restore(stored);
+        EXPECT_TRUE(memory.current() == svc::PlaybackState::defaults());
+    }
+    memory.tick(svc_test::kFirstChangeMs + svc::kPlaybackWriteDelayMs);
+    EXPECT_EQ(sink.attempts, 0);
 }
 
 }  // namespace

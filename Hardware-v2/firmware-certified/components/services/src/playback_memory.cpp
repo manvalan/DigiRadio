@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E9AA-22E2-DCAD-7C1C
+// uses-cert: stamp-file GOLD 0EAA-DA53-A23C-0418
 /// @file
 /// Delayed writing of the playback state.
 
@@ -6,6 +6,7 @@
 
 #include <cstdint>
 #include <optional>
+#include <vector>
 
 #include "svc/playback_codec.hpp"
 #include "svc/playback_constants.hpp"
@@ -13,13 +14,35 @@
 
 namespace svc {
 
-// uses-cert: stamp GOLD D17D-DE3B-1B67-8BCB
+namespace {
+
+/// The state held by the stored bytes, or the defaults.
+// uses-cert: stamp GOLD 0C66-92EE-86AA-6158
+PlaybackState stateFrom(const std::optional<std::vector<std::uint8_t>>& stored)
+{
+    if (!stored) {
+        return PlaybackState::defaults();
+    }
+    return PlaybackCodec::decode(*stored).value_or(PlaybackState::defaults());
+}
+
+}  // namespace
+
+// uses-cert: stamp GOLD DC0E-3783-5A76-1362
 PlaybackMemory::PlaybackMemory(IPlaybackSink& sink)
     : sink_(sink), current_(PlaybackState::defaults())
 {
 }
 
-// uses-cert: stamp GOLD CA07-82A7-FE04-3C99
+// uses-cert: stamp GOLD 749A-F957-2987-8200
+void PlaybackMemory::restore(
+    const std::optional<std::vector<std::uint8_t>>& stored)
+{
+    current_ = stateFrom(stored);
+    unsavedSinceMs_.reset();
+}
+
+// uses-cert: stamp GOLD 521A-1295-CEFF-F700
 void PlaybackMemory::change(const PlaybackState& state, std::uint32_t nowMs)
 {
     if (state == current_) {
@@ -29,7 +52,7 @@ void PlaybackMemory::change(const PlaybackState& state, std::uint32_t nowMs)
     unsavedSinceMs_ = nowMs;
 }
 
-// uses-cert: stamp GOLD 20AD-DC82-2BB6-6567
+// uses-cert: stamp GOLD ADB6-521F-0B0C-E7DC
 void PlaybackMemory::tick(std::uint32_t nowMs)
 {
     // Unsigned subtraction stays right when the counter wraps.
@@ -44,7 +67,7 @@ void PlaybackMemory::tick(std::uint32_t nowMs)
     unsavedSinceMs_.reset();
 }
 
-// uses-cert: stamp GOLD F981-A7B1-6517-DED4
+// uses-cert: stamp GOLD A792-502B-5C8F-E1EC
 const PlaybackState& PlaybackMemory::current() const noexcept
 {
     return current_;

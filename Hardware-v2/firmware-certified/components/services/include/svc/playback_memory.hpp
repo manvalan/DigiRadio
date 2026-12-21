@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0569-886C-D2BC-702E
+// uses-cert: stamp-file GOLD C9B0-4243-E484-4F8A
 /// @file
 /// The playback state in RAM, written to storage only after a quiet time.
 #pragma once
@@ -7,6 +7,7 @@
 #include <expected>
 #include <optional>
 #include <span>
+#include <vector>
 
 #include "svc/playback_state.hpp"
 
@@ -24,11 +25,14 @@ public:
 };
 
 /// Remembers what is playing without wearing the flash.
-// uses-cert: stamp GOLD 4ED8-17F0-C0FC-6833
+// uses-cert: stamp GOLD 945F-DD8D-DEC0-03E0
 class PlaybackMemory {
 public:
     /// Starts from the default state.
     explicit PlaybackMemory(IPlaybackSink& sink);
+
+    /// Takes the stored state, or the defaults when there is no usable one.
+    void restore(const std::optional<std::vector<std::uint8_t>>& stored);
 
     /// Takes the new state at once; it is written later.
     void change(const PlaybackState& state, std::uint32_t nowMs);
