@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BDA6-2434-A379-3DA6
+// uses-cert: stamp-file GOLD ECA9-16D7-6D02-5689
 /// @file
 /// Values that the tests of the radio transport use. Expected values come
 /// from the datasheet and the task, not from the code under test.
@@ -38,5 +38,9 @@ constexpr std::uint8_t kIntbHigh = 1;
 
 /// Transfers of a send to a chip busy once: the write and two polls.
 constexpr std::size_t kSendTransfers = 3;
+
+/// Host load of the two bytes AA BB: opcode 0x04, three zeros, payload.
+constexpr std::array<std::uint8_t, 6> kHostLoadTransfer = {
+    0x04, 0x00, 0x00, 0x00, 0xAA, 0xBB};
 
 }  // namespace radio_test
