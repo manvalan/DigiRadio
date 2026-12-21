@@ -1,55 +1,44 @@
-// uses-cert: stamp-file GOLD CA72-CFCA-4D0D-229B
+// uses-cert: stamp-file GOLD 1B1C-BDE9-9602-9927
 /// @file
 /// Power rules of an OTA.
 #include "power/ota_power_guard.hpp"
 
-#include <utility>
-
 namespace power {
 
-// uses-cert: stamp GOLD 1A2D-FFA4-816E-B3CA
-platform::PlatformStatus OtaPowerGuard::begin(
-    std::optional<platform::ExplicitCommand> analogCommand)
+// uses-cert: stamp GOLD FBBD-EE55-BAEB-643D
+platform::PlatformStatus OtaPowerGuard::begin()
 {
     if (active_) {
         return std::unexpected(platform::PlatformError::BadArgument);
     }
     active_ = true;
-    if (parts_.rails.analogEnabled()) {
-        restore_ = analogCommand;
-    }
+    parts_.gate.lockForOta();
     const platform::PlatformStatus radio = parts_.radio.setReducedTx();
     const platform::PlatformStatus off = parts_.gate.shutDown();
     return radio.has_value() ? off : radio;
 }
 
-// uses-cert: stamp GOLD 8CE1-5948-B62E-8768
+// uses-cert: stamp GOLD 022D-7426-92C8-EE55
 void OtaPowerGuard::succeeded() noexcept
 {
     active_ = false;
-    restore_.reset();
 }
 
-// uses-cert: stamp GOLD 6BAD-BA08-05BF-7E52
-platform::PlatformStatus OtaPowerGuard::failed(std::uint32_t nowMs)
+// uses-cert: stamp GOLD 932A-821B-387F-0C45
+platform::PlatformStatus OtaPowerGuard::failed(std::uint32_t /*nowMs*/)
 {
     if (!active_) {
         return std::unexpected(platform::PlatformError::BadArgument);
     }
     active_ = false;
-    const platform::PlatformStatus radio = parts_.radio.setNormalTx();
-    const platform::PlatformStatus analog = restoreAnalog(nowMs);
-    return radio.has_value() ? analog : radio;
+    parts_.gate.unlockAfterOta();
+    return parts_.radio.setNormalTx();
 }
 
-// uses-cert: stamp GOLD C25A-A8C8-46E8-2D40
-platform::PlatformStatus OtaPowerGuard::restoreAnalog(std::uint32_t nowMs)
+// uses-cert: stamp GOLD E7B9-53EA-47D7-E096
+bool OtaPowerGuard::analogOffByOta() const noexcept
 {
-    const auto command = std::exchange(restore_, std::nullopt);
-    if (!command.has_value()) {
-        return {};
-    }
-    return parts_.rails.enableAnalog(*command, nowMs);
+    return parts_.gate.analogOffByOta();
 }
 
 }  // namespace power

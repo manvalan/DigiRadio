@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BB7F-F128-5CAA-C2BF
+// uses-cert: stamp-file GOLD C147-F1BA-2D3A-69F6
 /// @file
 /// Host tests of the HTTP status of a probe outcome.
 
@@ -53,4 +53,11 @@ TEST(ProbeHttp, AnyOtherFailureIsServerError)
           PlatformError::Driver}) {
         EXPECT_EQ(statusOf(error), platform::kHttpServerError);
     }
+}
+
+// uses-cert: stamp GOLD A9B0-D6B2-9526-11EA
+TEST(ProbeHttp, OtaInProgressIsConflict)
+{
+    EXPECT_EQ(statusOf(PlatformError::OtaInProgress),
+              platform::kHttpConflict);
 }

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E553-EF82-9249-0FDB
+// uses-cert: stamp-file GOLD 4F28-C7BF-3E80-DA17
 /// @file
 /// Host tests of the power rails, run through the GPIO pin fake.
 
@@ -39,7 +39,16 @@ template <typename T>
 // uses-cert: stamp GOLD EA26-E10D-CD2A-B2F6
 concept CanForceOffDirectly = requires(T& rails) { rails.forceOff(); };
 
-// Only the gate may cut the power: it floats the analog pins first.
+/// Whether code outside the gate can call enableAnalog().
+template <typename T>
+// uses-cert: stamp GOLD 297F-4BC8-F82D-1DC0
+concept CanEnableDirectly = requires(T& rails) {
+    rails.enableAnalog(kCommand, kPowerOnMs);
+};
+
+// Only the gate may switch the domain: it floats the analog pins before
+// cutting the power and refuses to power on during an OTA.
+static_assert(!CanEnableDirectly<PowerRails>);
 static_assert(!CanDisableDirectly<PowerRails>);
 static_assert(!CanForceOffDirectly<PowerRails>);
 
@@ -67,81 +76,91 @@ TEST(PowerRails, ForceOffDrivesTheLineLow)
     EXPECT_FALSE(rails.analogEnabled());
 }
 
-// uses-cert: stamp GOLD 2C54-163F-6E25-488D
+// uses-cert: stamp GOLD E7D4-F7CF-B56F-37F2
 TEST(PowerRails, EnableDrivesTheLineHigh)
 {
     FakeGpioPin pin;
     PowerRails rails{pin};
-    EXPECT_TRUE(rails.enableAnalog(kCommand, kPowerOnMs).has_value());
+    FakeAnalogPins analog;
+    AnalogGate gate{rails, analog.list};
+    EXPECT_TRUE(gate.enableAnalog(kCommand, kPowerOnMs).has_value());
     EXPECT_EQ(pin.outputLevel(), 1);
     EXPECT_TRUE(rails.analogEnabled());
 }
 
-// uses-cert: stamp GOLD 1C07-3559-A6C1-389F
+// uses-cert: stamp GOLD E939-0E9A-C5CA-3D9E
 TEST(PowerRails, FailedEnableLeavesTheDomainOff)
 {
     FakeGpioPin pin;
     PowerRails rails{pin};
+    FakeAnalogPins analog;
+    AnalogGate gate{rails, analog.list};
     pin.failNext(PlatformError::Driver);
-    const auto result = rails.enableAnalog(kCommand, kPowerOnMs);
+    const auto result = gate.enableAnalog(kCommand, kPowerOnMs);
     ASSERT_FALSE(result.has_value());
     EXPECT_EQ(result.error(), PlatformError::Driver);
     EXPECT_FALSE(rails.analogEnabled());
 }
 
-// uses-cert: stamp GOLD 1435-C6C4-8DA7-E4BB
+// uses-cert: stamp GOLD C520-EE05-1359-5425
 TEST(PowerRails, SettledOnlyAfterTheSettleTime)
 {
     FakeGpioPin pin;
     PowerRails rails{pin};
+    FakeAnalogPins analog;
+    AnalogGate gate{rails, analog.list};
     EXPECT_FALSE(rails.settled(kPowerOnMs));
-    EXPECT_TRUE(rails.enableAnalog(kCommand, kPowerOnMs).has_value());
+    EXPECT_TRUE(gate.enableAnalog(kCommand, kPowerOnMs).has_value());
     EXPECT_FALSE(rails.settled(kPowerOnMs + kExpectedSettleMs - 1));
     EXPECT_TRUE(rails.settled(kPowerOnMs + kExpectedSettleMs));
 }
 
-// uses-cert: stamp GOLD A613-5B13-E787-C7ED
+// uses-cert: stamp GOLD E05B-F32D-601B-8749
 TEST(PowerRails, SettleTimeSurvivesTheClockWrap)
 {
     FakeGpioPin pin;
     PowerRails rails{pin};
-    EXPECT_TRUE(rails.enableAnalog(kCommand, kNearWrapMs).has_value());
+    FakeAnalogPins analog;
+    AnalogGate gate{rails, analog.list};
+    EXPECT_TRUE(gate.enableAnalog(kCommand, kNearWrapMs).has_value());
     EXPECT_FALSE(rails.settled(kNearWrapMs + kExpectedSettleMs - 1));
     EXPECT_TRUE(rails.settled(kNearWrapMs + kExpectedSettleMs));
 }
 
-// uses-cert: stamp GOLD 5CA8-97D0-F454-4806
+// uses-cert: stamp GOLD A8B6-2D6E-4992-2C2A
 TEST(PowerRails, SecondEnableKeepsTheFirstTime)
 {
     FakeGpioPin pin;
     PowerRails rails{pin};
-    EXPECT_TRUE(rails.enableAnalog(kCommand, kPowerOnMs).has_value());
-    EXPECT_TRUE(rails.enableAnalog(kCommand, kLaterEnableMs).has_value());
+    FakeAnalogPins analog;
+    AnalogGate gate{rails, analog.list};
+    EXPECT_TRUE(gate.enableAnalog(kCommand, kPowerOnMs).has_value());
+    EXPECT_TRUE(gate.enableAnalog(kCommand, kLaterEnableMs).has_value());
     EXPECT_TRUE(rails.settled(kPowerOnMs + kExpectedSettleMs));
 }
 
-// uses-cert: stamp GOLD ED6E-F3EA-4D25-E18D
+// uses-cert: stamp GOLD F1E1-665B-75C0-30B1
 TEST(PowerRails, DisableDrivesTheLineLow)
 {
     FakeGpioPin pin;
     PowerRails rails{pin};
-    EXPECT_TRUE(rails.enableAnalog(kCommand, kPowerOnMs).has_value());
     FakeAnalogPins analog;
     AnalogGate gate{rails, analog.list};
+    EXPECT_TRUE(gate.enableAnalog(kCommand, kPowerOnMs).has_value());
     EXPECT_TRUE(gate.shutDown().has_value());
     EXPECT_EQ(pin.outputLevel(), 0);
     EXPECT_FALSE(rails.analogEnabled());
 }
 
-// uses-cert: stamp GOLD EE34-CD03-1FAC-E8D8
+// uses-cert: stamp GOLD 9F2A-8008-EDF5-ED15
 TEST(PowerRails, FailedDisableKeepsTheDomainOn)
 {
     FakeGpioPin pin;
     PowerRails rails{pin};
-    EXPECT_TRUE(rails.enableAnalog(kCommand, kPowerOnMs).has_value());
-    pin.failNext(PlatformError::Driver);
     FakeAnalogPins analog;
     AnalogGate gate{rails, analog.list};
+    EXPECT_TRUE(gate.enableAnalog(kCommand, kPowerOnMs).has_value());
+    pin.failNext(PlatformError::Driver);
     EXPECT_FALSE(gate.shutDown().has_value());
     EXPECT_TRUE(rails.analogEnabled());
 }

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FD95-7505-EC96-A619
+// uses-cert: stamp-file GOLD BC4B-4570-62B5-6FD1
 /// @file
 /// Periodic status of the charger, the gauge and the alert line.
 #pragma once
@@ -15,9 +15,10 @@ namespace power {
 
 /// What is known of the charger.
 enum class ChargerHealth : std::uint8_t {
-    /// Its status was read and holds no fault.
+    /// Its status was read and holds no present fault; a fault that was
+    /// only latched does not count.
     Ok,
-    /// Its status was read and holds a fault.
+    /// Its status was read and holds a present fault.
     Fault,
     /// It was not read.
     Unknown,
@@ -35,7 +36,7 @@ enum class GaugeHealth : std::uint8_t {
 
 /// State of the power parts at the last poll. Before the first one,
 /// everything is Unknown.
-// uses-cert: stamp GOLD 46C4-01C0-5B42-ECB8
+// uses-cert: stamp GOLD CE81-7287-F1CA-9623
 struct PowerStatus {
     /// Health of the charger.
     ChargerHealth charger{ChargerHealth::Unknown};
@@ -45,12 +46,15 @@ struct PowerStatus {
     BatteryLevel level{};
     /// State of PWR_ALERT.
     AlertState alert{AlertState::Unknown};
+    /// Latched and present fault bytes of the charger; both zero while it
+    /// is Unknown.
+    FaultReading chargerFaults{};
 };
 
 /// Keeps the last PowerStatus. The chips are read at most once per
 /// kPowerPollMs; the alert line is sampled on every poll, because its
 /// debounce needs samples much closer than that.
-// uses-cert: stamp GOLD F8B6-4DB0-F6C8-F45E
+// uses-cert: stamp GOLD 110B-EBAE-AD63-A81A
 class PowerMonitor {
 public:
     /// Watches the three parts without reading them yet.

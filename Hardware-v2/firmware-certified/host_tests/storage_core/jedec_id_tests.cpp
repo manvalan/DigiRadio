@@ -1,9 +1,10 @@
-// uses-cert: stamp-file GOLD D8E4-9FE2-62DB-EA18
+// uses-cert: stamp-file GOLD 268A-FE74-C17F-F47E
 /// @file
 /// Host tests of the flash identity and of its diagnostic verdict.
 
 #include <gtest/gtest.h>
 
+#include "storage/flash_ids.hpp"
 #include "storage/jedec_id.hpp"
 #include "storage_test_constants.hpp"
 
@@ -21,14 +22,25 @@ FlashPart partOf(const std::array<std::uint8_t, storage::kJedecIdBytes>& raw)
     return storage::identify(storage::parseJedecId(raw));
 }
 
-/// Expects the verdict of a part where a GD25Q128 is wanted.
-// uses-cert: stamp GOLD DF27-8CF0-DCDB-25DA
-void expectVerdict(FlashPart actual, Verdict verdict, FlashReason reason)
+/// Expects the verdict of an answer where a GD25Q128 is wanted.
+// uses-cert: stamp GOLD A8F3-4DD2-5915-10F9
+storage::FlashVerdict verdictOf(
+    const std::array<std::uint8_t, storage::kJedecIdBytes>& raw)
 {
-    const storage::FlashVerdict got =
-        storage::diagVerdict(actual, FlashPart::Gd25q128);
-    EXPECT_EQ(got.verdict, verdict);
+    return storage::diagVerdict(
+        storage::parseJedecId(raw), FlashPart::Gd25q128);
+}
+
+/// Expects a failed verdict for the reason that carries the bytes read.
+// uses-cert: stamp GOLD A1D1-E271-01A9-BF2B
+void expectFailWithBytes(
+    const std::array<std::uint8_t, storage::kJedecIdBytes>& raw,
+    FlashReason reason)
+{
+    const storage::FlashVerdict got = verdictOf(raw);
+    EXPECT_EQ(got.verdict, Verdict::Fail);
     EXPECT_EQ(got.reason, reason);
+    EXPECT_EQ(got.readId, storage::parseJedecId(raw));
 }
 
 // uses-cert: stamp GOLD 39D1-A97F-F0C1-6794
@@ -113,22 +125,47 @@ TEST(ExpectPart, NeverAcceptsAPartThatWasNotRead)
                                      FlashPart::Unknown));
 }
 
-// uses-cert: stamp GOLD 32B5-842D-C5CC-6B3F
+// uses-cert: stamp GOLD 5975-12A1-AF52-A620
 TEST(FlashVerdict, PassesOnlyTheWantedPart)
 {
-    expectVerdict(FlashPart::Gd25q128, Verdict::Pass, FlashReason::None);
+    const auto got = verdictOf(storage_test::kGd25q128Answer);
+    EXPECT_EQ(got.verdict, Verdict::Pass);
+    EXPECT_EQ(got.reason, FlashReason::None);
 }
 
-// uses-cert: stamp GOLD FDA2-77CB-0D9C-9CB3
+// uses-cert: stamp GOLD 2A7F-AE0A-61A9-BC47
 TEST(FlashVerdict, NamesWhyItFails)
 {
-    expectVerdict(FlashPart::Absent, Verdict::Fail, FlashReason::Absent);
-    expectVerdict(FlashPart::Unknown, Verdict::Fail,
-                  FlashReason::UnknownPart);
-    expectVerdict(FlashPart::W25q16jw, Verdict::Fail,
-                  FlashReason::WrongPart);
-    expectVerdict(FlashPart::W25q128jv, Verdict::Fail,
-                  FlashReason::WrongPart);
+    const auto silent = verdictOf(storage_test::kHighAnswer);
+    EXPECT_EQ(silent.verdict, Verdict::Fail);
+    EXPECT_EQ(silent.reason, FlashReason::Absent);
+}
+
+// uses-cert: stamp GOLD 285D-F169-AD08-6B45
+TEST(FlashVerdict, CarriesTheBytesOfAnUnknownId)
+{
+    expectFailWithBytes(
+        storage_test::kStrangerAnswer, FlashReason::UnknownPart);
+    expectFailWithBytes(
+        storage_test::kW25q16jwImAnswer, FlashReason::UnknownPart);
+}
+
+// uses-cert: stamp GOLD 6460-B20E-4894-0DB6
+TEST(FlashVerdict, TellsASwappedPartApartAndCarriesItsBytes)
+{
+    expectFailWithBytes(
+        storage_test::kW25q16jwAnswer, FlashReason::WrongPart);
+    expectFailWithBytes(
+        storage_test::kW25q128jvAnswer, FlashReason::WrongPart);
+}
+
+// uses-cert: stamp GOLD 2E3A-7E20-C300-438A
+TEST(FlashIds, TableHoldsExactlyTheThreeParts)
+{
+    ASSERT_EQ(storage::kFlashIds.size(), storage_test::kKnownPartCount);
+    for (const storage::FlashIdEntry& entry : storage::kFlashIds) {
+        EXPECT_EQ(storage::identify(entry.id), entry.part);
+    }
 }
 
 }  // namespace

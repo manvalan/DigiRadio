@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2E06-C0BA-EB09-A2C3
+// uses-cert: stamp-file GOLD 7148-628F-D211-8A65
 /// @file
 /// Host tests of the pin probe, run through a fake pin source.
 
@@ -48,19 +48,19 @@ ProbeRequest highFor1s(std::string_view gpio)
 
 /// A probe over a source with two pins, with the analog domain powered
 /// long enough ago to be settled.
-// uses-cert: stamp GOLD ECE8-D18A-3F11-C842
+// uses-cert: stamp GOLD 6D81-A7EF-5544-0667
 class PinProbeTest : public ::testing::Test {
 protected:
     // uses-cert: stamp GOLD 7B29-9D94-DA19-4011
     void SetUp() override { powerAnalog(kRailsBootMs); }
 
-    // uses-cert: stamp GOLD 9E6D-B0B4-BA8E-E3A9
+    // uses-cert: stamp GOLD 39BB-F9AC-ECB3-722F
     void powerAnalog(std::uint32_t nowMs)
     {
         const auto command =
             CommandAuthority::fromCommand(CommandSource::Http);
         ASSERT_TRUE(
-            power_.rails.enableAnalog(command, nowMs).has_value());
+            power_.gate.enableAnalog(command, nowMs).has_value());
     }
 
     FakePinSource source_;

@@ -1,10 +1,11 @@
-// uses-cert: stamp-file GOLD 4A57-3454-0A06-FC02
+// uses-cert: stamp-file GOLD E2D5-EAF9-582E-60DE
 /// @file
 /// Values that the storage identity tests use. The tests name every number
 /// here, so that no literal other than 0, 1 and 2 appears in a test source.
 #pragma once
 
 #include <array>
+#include <cstddef>
 #include <cstdint>
 
 namespace storage_test {
@@ -21,6 +22,11 @@ constexpr std::array<std::uint8_t, 3> kHighAnswer{0xFF, 0xFF, 0xFF};
 constexpr std::array<std::uint8_t, 3> kLowAnswer{0x00, 0x00, 0x00};
 /// Answer of a part that the boards do not carry.
 constexpr std::array<std::uint8_t, 3> kStrangerAnswer{0xC2, 0x20, 0x18};
+
+/// Answer of the -IM variant of W25Q16JW, which the boards do not carry.
+constexpr std::array<std::uint8_t, 3> kW25q16jwImAnswer{0xEF, 0x70, 0x15};
+/// Parts in the table of known IDs.
+constexpr std::size_t kKnownPartCount = 3;
 
 /// Size of a 128 Mbit part.
 constexpr std::uint32_t kSize16Mib = 16777216;

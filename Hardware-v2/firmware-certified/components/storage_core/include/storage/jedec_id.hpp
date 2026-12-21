@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C3BA-E096-690E-69EB
+// uses-cert: stamp-file GOLD 8B04-FA4B-71B0-9F76
 /// @file
 /// Identity of a SPI flash as its JEDEC ID states it, and the diagnostic
 /// verdict that compares it with the part the board should carry.
@@ -41,6 +41,17 @@ enum class FlashPart : std::uint8_t {
     Unknown,
 };
 
+/// One known part: the ID it answers, its name and its size.
+// uses-cert: stamp GOLD A228-BBDB-42CF-D3DB
+struct FlashIdEntry {
+    /// Its JEDEC ID.
+    JedecId id;
+    /// Its name.
+    FlashPart part;
+    /// Its size in bytes.
+    std::uint32_t bytes;
+};
+
 /// Result of the flash diagnostic.
 enum class Verdict : std::uint8_t {
     /// The wanted part answered.
@@ -62,12 +73,14 @@ enum class FlashReason : std::uint8_t {
 };
 
 /// Verdict of the diagnostic and its reason.
-// uses-cert: stamp GOLD 1CAB-A6B0-2BE4-D19A
+// uses-cert: stamp GOLD 09FF-99CA-02BF-BFAB
 struct FlashVerdict {
     /// Pass only for the wanted part.
     Verdict verdict;
     /// None when the verdict is Pass.
     FlashReason reason;
+    /// The bytes read, for UnknownPart and WrongPart; zero otherwise.
+    JedecId readId{};
 };
 
 /// The ID held by the answer, in the order the flash sends it.
@@ -81,8 +94,8 @@ struct FlashVerdict {
 [[nodiscard]] platform::PlatformResult<std::uint32_t> capacityBytes(
     FlashPart part);
 
-/// Verdict on the part found where the wanted one should be.
-[[nodiscard]] FlashVerdict diagVerdict(FlashPart actual,
+/// Verdict on the ID read where the wanted part should be.
+[[nodiscard]] FlashVerdict diagVerdict(const JedecId& read,
                                        FlashPart wanted) noexcept;
 
 /// Succeeds only when the verdict passes. An Absent part fails with Nack,

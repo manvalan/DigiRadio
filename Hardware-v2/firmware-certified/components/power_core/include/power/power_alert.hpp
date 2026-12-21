@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3158-DE8A-E8EA-4010
+// uses-cert: stamp-file GOLD 4DAC-5211-9CAF-F440
 /// @file
 /// Debounced reading of the PWR_ALERT line of the power devices.
 #pragma once
@@ -23,6 +23,8 @@ enum class AlertState : std::uint8_t {
 /// PWR_ALERT (GPIO7): open-drain, active low, pulled up by R11 and shared
 /// by the MAX17048 ALRT and the BQ25896 INT outputs. A low shorter than
 /// kAlertDebounceMs is ignored.
+/// Deferred until after Thursday, per the Architect: edge capture of the
+/// BQ25896 INT pulse (about 256 us), which level sampling can miss.
 // uses-cert: stamp GOLD B846-426C-BE86-18FB
 class PowerAlert {
 public:

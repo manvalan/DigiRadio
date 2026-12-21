@@ -1,6 +1,8 @@
-// uses-cert: stamp-file GOLD 02F3-7157-F875-7EDA
+// uses-cert: stamp-file GOLD CA83-82BD-AEE8-66A9
 /// @file
 /// Host tests of the periodic power status.
+
+#include <algorithm>
 
 #include <gtest/gtest.h>
 
@@ -84,7 +86,7 @@ TEST(PowerMonitor, ReportsAHealthyBoard)
     EXPECT_EQ(rig.monitor.last().alert, AlertState::Idle);
 }
 
-// uses-cert: stamp GOLD 4E6A-DBB2-297F-9A21
+// uses-cert: stamp GOLD 434C-79AF-9F89-7251
 TEST(PowerMonitor, ReportsAChargerFault)
 {
     MonitorRig rig;
@@ -92,6 +94,8 @@ TEST(PowerMonitor, ReportsAChargerFault)
     rig.bus.setByte(power::kRegFault, power_test::kBatteryFaultByte);
     ASSERT_TRUE(rig.monitor.poll(kStartMs).has_value());
     EXPECT_EQ(rig.monitor.last().charger, ChargerHealth::Fault);
+    EXPECT_EQ(rig.monitor.last().chargerFaults.current,
+              power_test::kBatteryFaultByte);
 }
 
 // uses-cert: stamp GOLD 80A0-B493-B99C-F3C0
@@ -162,4 +166,39 @@ TEST(PowerMonitor, DebouncesTheAlertOnEveryPoll)
     ASSERT_TRUE(rig.monitor.poll(
         kStartMs + 1 + power::kAlertDebounceMs).has_value());
     EXPECT_EQ(rig.monitor.last().alert, AlertState::Active);
+}
+
+// uses-cert: stamp GOLD 22B8-17A3-306C-24C1
+TEST(PowerMonitor, ReportsALatchedOnlyFaultWithoutCallingItAFault)
+{
+    MonitorRig rig;
+    rig.bus.inject({.latchedFault = power_test::kBatteryFaultByte});
+    ASSERT_TRUE(rig.monitor.poll(kStartMs).has_value());
+    EXPECT_EQ(rig.monitor.last().charger, ChargerHealth::Ok);
+    EXPECT_EQ(rig.monitor.last().chargerFaults.latched,
+              power_test::kBatteryFaultByte);
+    EXPECT_EQ(rig.monitor.last().chargerFaults.current, 0);
+}
+
+// uses-cert: stamp GOLD A6EB-E0C1-A435-0C09
+TEST(PowerMonitor, ReadsTheFaultRegisterTwiceOnEveryRealPoll)
+{
+    MonitorRig rig;
+    ASSERT_TRUE(rig.monitor.poll(kStartMs).has_value());
+    ASSERT_TRUE(rig.monitor.poll(kStartMs + 1).has_value());
+    ASSERT_TRUE(rig.monitor.poll(kStartMs + kExpectedPollMs).has_value());
+    const auto faultReads =
+        std::ranges::count(rig.bus.reads(), power::kRegFault);
+    EXPECT_EQ(faultReads, 2 + 2);
+}
+
+// uses-cert: stamp GOLD 9283-A15C-9A23-09A4
+TEST(PowerMonitor, ForgetsTheFaultBytesOfAChargerThatCannotBeRead)
+{
+    MonitorRig rig;
+    rig.bus.setByte(power::kRegFault, power_test::kBatteryFaultByte);
+    ASSERT_TRUE(rig.monitor.poll(kStartMs).has_value());
+    rig.bus.inject({.refusedRead = power::kRegFault});
+    EXPECT_FALSE(rig.monitor.poll(kStartMs + kExpectedPollMs));
+    EXPECT_EQ(rig.monitor.last().chargerFaults.current, 0);
 }
