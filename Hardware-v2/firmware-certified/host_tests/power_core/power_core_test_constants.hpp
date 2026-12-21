@@ -1,0 +1,86 @@
+// uses-cert: stamp-file GOLD 64F5-2441-D8F2-4FDC
+/// @file
+/// Values that the power tests use. The tests name every number here, so
+/// that no literal other than 0, 1 and 2 appears in a test source.
+#pragma once
+
+#include <cstddef>
+#include <cstdint>
+
+namespace power_test {
+
+/// ICHG code of 1024 mA, the highest the board allows.
+constexpr std::uint8_t kExpectedMaxChargeCode = 16;
+/// SYS_MIN code of 3.7 V.
+constexpr std::uint8_t kExpectedSysMinCode = 7;
+/// Highest charge current the board allows, in mA.
+constexpr std::uint32_t kExpectedMaxChargeMa = 1024;
+/// One mA more than the board allows.
+constexpr std::uint32_t kAboveMaxChargeMa = 1025;
+/// The chip default charge current, in mA.
+constexpr std::uint32_t kChipDefaultChargeMa = 2048;
+/// One charge step, in mA.
+constexpr std::uint32_t kOneStepMa = 64;
+/// One mA less than a charge step.
+constexpr std::uint32_t kBelowOneStepMa = 63;
+/// REG04 byte after chip reset: 2048 mA.
+constexpr std::uint8_t kResetChargeByte = 0x20;
+/// REG07 byte after chip reset: watchdog 40 s.
+constexpr std::uint8_t kResetTimerByte = 0x9D;
+/// REG03 byte after chip reset: SYS_MIN 3.5 V.
+constexpr std::uint8_t kResetConfigByte = 0x1A;
+/// REG04 byte with EN_PUMPX set and the reset current.
+constexpr std::uint8_t kPumpxChargeByte = 0xA0;
+/// REG04 byte expected from the chip reset value: 1024 mA.
+constexpr std::uint8_t kSafeChargeByte = 0x10;
+/// REG04 byte expected with EN_PUMPX kept: 1024 mA.
+constexpr std::uint8_t kSafePumpxChargeByte = 0x90;
+/// REG07 byte expected: watchdog off, other bits as after reset.
+constexpr std::uint8_t kSafeTimerByte = 0x8D;
+/// REG03 byte expected: SYS_MIN 3.7 V, other bits as after reset.
+constexpr std::uint8_t kSafeConfigByte = 0x1E;
+/// REG0C byte of an expired watchdog.
+constexpr std::uint8_t kWatchdogFaultByte = 0x80;
+/// REG0C byte of a battery fault without watchdog expiry.
+constexpr std::uint8_t kBatteryFaultByte = 0x08;
+/// Writes of a complete safe configuration.
+constexpr std::size_t kSafeWriteCount = 3;
+
+/// REG0B CHRG_STAT 00, every other bit clear: not charging.
+constexpr std::uint8_t kStatusNotCharging = 0x00;
+/// REG0B CHRG_STAT 01: pre-charge.
+constexpr std::uint8_t kStatusPreCharge = 0x08;
+/// REG0B CHRG_STAT 10: fast charging.
+constexpr std::uint8_t kStatusFastCharge = 0x10;
+/// REG0B CHRG_STAT 11: charge termination done.
+constexpr std::uint8_t kStatusDone = 0x18;
+/// REG0B with fast charging and PG_STAT set.
+constexpr std::uint8_t kStatusFastPowerGood = 0x14;
+/// REG0B with every bit set except CHRG_STAT and PG_STAT.
+constexpr std::uint8_t kStatusOtherBits = 0xE3;
+/// REG0C byte with a fault in several fields.
+constexpr std::uint8_t kMixedFaultByte = 0x5B;
+/// VCELL raw value of 4000 mV (51200 steps of 78.125 uV).
+constexpr std::uint8_t kVcellHighByte = 0xC8;
+/// Low byte of the VCELL raw value of 4000 mV.
+constexpr std::uint8_t kVcellLowByte = 0x00;
+/// Cell voltage of the VCELL bytes above, in mV.
+constexpr std::uint32_t kExpectedCellMv = 4000;
+/// Highest VCELL byte, to check that the conversion does not overflow.
+constexpr std::uint8_t kVcellFullByte = 0xFF;
+/// 65535 steps of 78.125 uV, truncated to mV.
+constexpr std::uint32_t kExpectedFullScaleMv = 5119;
+/// SOC high byte: 50 whole percent.
+constexpr std::uint8_t kSocHighByte = 0x32;
+/// SOC low byte: 128/256 percent.
+constexpr std::uint8_t kSocLowByte = 0x80;
+/// 50.5 percent in 1/256 percent.
+constexpr std::uint32_t kExpectedPercentTimes256 = 12928;
+/// VERSION high byte of a MAX17048 (0x001x).
+constexpr std::uint8_t kVersionHighByte = 0x00;
+/// VERSION low byte of a MAX17048, revision 2.
+constexpr std::uint8_t kVersionLowByte = 0x12;
+/// VERSION low byte of another family (0x002x).
+constexpr std::uint8_t kOtherVersionLowByte = 0x22;
+
+}  // namespace power_test

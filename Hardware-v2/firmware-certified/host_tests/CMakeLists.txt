@@ -651,6 +651,55 @@ target_link_libraries(probe_http_tests PRIVATE platform_core
   GTest::gtest_main)
 add_test(NAME probe_http_tests COMMAND probe_http_tests)
 
+# Power management.
+add_library(power_core
+  ../components/power_core/src/charge_limit.cpp
+  ../components/power_core/src/bq25896.cpp
+  ../components/power_core/src/charger_status.cpp
+  ../components/power_core/src/max17048.cpp)
+target_include_directories(power_core PUBLIC
+  ../components/power_core/include
+  ../components/platform_core/include)
+
+add_executable(bq25896_registers_tests
+  power_core/bq25896_registers_tests.cpp)
+target_link_libraries(bq25896_registers_tests PRIVATE power_core
+  GTest::gtest_main)
+add_test(NAME bq25896_registers_tests COMMAND bq25896_registers_tests)
+
+add_executable(charge_limit_tests power_core/charge_limit_tests.cpp)
+target_link_libraries(charge_limit_tests PRIVATE power_core GTest::gtest_main)
+add_test(NAME charge_limit_tests COMMAND charge_limit_tests)
+
+add_executable(bq25896_tests power_core/bq25896_tests.cpp)
+target_include_directories(bq25896_tests PRIVATE platform_core)
+target_link_libraries(bq25896_tests PRIVATE power_core GTest::gtest_main)
+add_test(NAME bq25896_tests COMMAND bq25896_tests)
+
+add_executable(charger_status_tests power_core/charger_status_tests.cpp)
+target_include_directories(charger_status_tests PRIVATE platform_core)
+target_link_libraries(charger_status_tests PRIVATE power_core
+  GTest::gtest_main)
+add_test(NAME charger_status_tests COMMAND charger_status_tests)
+
+add_executable(max17048_tests power_core/max17048_tests.cpp)
+target_include_directories(max17048_tests PRIVATE platform_core)
+target_link_libraries(max17048_tests PRIVATE power_core GTest::gtest_main)
+add_test(NAME max17048_tests COMMAND max17048_tests)
+
+# ESP-IDF adapters of the board interfaces: only the part without ESP-IDF.
+add_library(platform_shell_host
+  ../components/platform_shell/src/error_mapping.cpp)
+target_include_directories(platform_shell_host PUBLIC
+  ../components/platform_shell/include
+  ../components/platform_core/include)
+
+add_executable(error_mapping_tests
+  platform_shell/error_mapping_tests.cpp)
+target_link_libraries(error_mapping_tests PRIVATE platform_shell_host
+  GTest::gtest_main)
+add_test(NAME error_mapping_tests COMMAND error_mapping_tests)
+
 add_library(bt1058
   ../components/bt1058/src/bt_at_line.cpp
   ../components/bt1058/src/bt_device_name.cpp
@@ -938,6 +987,11 @@ target_link_libraries(nvs_services_store_tests PRIVATE svc_shell_lib
   boot_shell_fakes GTest::gtest_main)
 add_test(NAME nvs_services_store_tests COMMAND nvs_services_store_tests)
 
+
+# Only the command layer may ask for a command token.
+add_test(NAME command_authority_callers COMMAND ${CMAKE_COMMAND}
+  -DROOT=${CMAKE_CURRENT_SOURCE_DIR}/..
+  -P ${CMAKE_CURRENT_SOURCE_DIR}/check_command_callers.cmake)
 target_sources(bt1058 PRIVATE
   ../components/bt1058/src/bt_command_channel.cpp)
 
@@ -951,3 +1005,25 @@ target_compile_definitions(no_whole_erase_tests PRIVATE
   DIGIRADIO_COMPONENTS_DIR="${CMAKE_CURRENT_SOURCE_DIR}/../components")
 target_link_libraries(no_whole_erase_tests PRIVATE GTest::gtest_main)
 add_test(NAME no_whole_erase_tests COMMAND no_whole_erase_tests)
+
+# ---- audio_io (chapter 8) ----
+add_library(aio_lib
+  ../components/audio_io/src/i2s_link_config.cpp
+  ../components/audio_io/src/i2s_link.cpp)
+
+target_include_directories(aio_lib PUBLIC ../components/audio_io/include)
+target_link_libraries(aio_lib PUBLIC platform_core)
+
+add_executable(i2s_link_config_tests audio_io/i2s_link_config_tests.cpp)
+target_link_libraries(i2s_link_config_tests PRIVATE aio_lib GTest::gtest_main)
+add_test(NAME i2s_link_config_tests COMMAND i2s_link_config_tests)
+
+add_executable(i2s_link_tests audio_io/i2s_link_tests.cpp)
+target_include_directories(i2s_link_tests PRIVATE platform_core)
+target_link_libraries(i2s_link_tests PRIVATE aio_lib GTest::gtest_main)
+add_test(NAME i2s_link_tests COMMAND i2s_link_tests)
+
+add_executable(i2s_link_io_tests audio_io/i2s_link_io_tests.cpp)
+target_include_directories(i2s_link_io_tests PRIVATE platform_core)
+target_link_libraries(i2s_link_io_tests PRIVATE aio_lib GTest::gtest_main)
+add_test(NAME i2s_link_io_tests COMMAND i2s_link_io_tests)
