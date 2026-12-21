@@ -1,4 +1,4 @@
-# uses-cert: stamp-file GOLD EF54-82CD-F6C6-4883
+# uses-cert: stamp-file GOLD 8FDA-2B69-A0D7-86EB
 """Writes the C++ header of the DSP parameter cells from the PARAM header of
 the SigmaStudio+ export.
 
@@ -35,7 +35,75 @@ def _address(defines, name):
     return address
 
 
-# uses-cert: stamp GOLD E327-6BD7-E0B7-874C
+# uses-cert: stamp GOLD AACD-5E8B-1D88-371A
+def _fixed_word(tokens, name):
+    """Returns the shipped 8.24 word of a cell as a signed 32-bit number."""
+    if tokens.get(cells.TYPE_DEFINE.format(name=name)) != cells.FIXPT_TYPE:
+        raise export_reader.ExportError(f"{name} is not an 8.24 cell")
+    token = tokens.get(cells.FIXPT_DEFINE.format(name=name), "")
+    if not re.fullmatch(cells.FIXPT_PATTERN, token):
+        raise export_reader.ExportError(f"{name} has no 32-bit FIXPT word")
+    raw = bytes.fromhex(token[2:])
+    return int.from_bytes(raw, const.BYTE_ORDER, signed=True)
+
+
+# uses-cert: stamp GOLD FB35-3CAA-7110-F090
+def _stage_layout(defines, stage):
+    """Returns the first address of a stage and its coefficients in memory
+    order; its cells must be consecutive."""
+    found = {}
+    for coefficient in cells.EQ_COEFFICIENTS:
+        name = cells.EQ_CELL.format(stage=stage, coefficient=coefficient)
+        found[_address(defines, name)] = coefficient
+    addresses = sorted(found)
+    first = addresses[0]
+    if addresses != list(range(first, first + len(cells.EQ_COEFFICIENTS))):
+        raise export_reader.ExportError(
+            f"EQ stage {stage} is not {len(cells.EQ_COEFFICIENTS)} "
+            "consecutive cells")
+    return first, tuple(found[address] for address in addresses)
+
+
+# uses-cert: stamp GOLD 7D3D-77A6-B251-175A
+def _eq_layout(defines):
+    """Returns the base of every stage and the one order they all share."""
+    layouts = [
+        _stage_layout(defines, stage)
+        for stage in range(cells.EQ_STAGE_COUNT)]
+    orders = {order for _, order in layouts}
+    if len(orders) != 1:
+        raise export_reader.ExportError(
+            "the EQ stages do not share one coefficient order")
+    return [base for base, _ in layouts], orders.pop()
+
+
+# uses-cert: stamp GOLD 4750-F9F2-0637-78B5
+def _eq_row(tokens, stage, order):
+    """Returns the line of the shipped words of one stage."""
+    names = [
+        cells.EQ_CELL.format(stage=stage, coefficient=coefficient)
+        for coefficient in order]
+    words = ", ".join(str(_fixed_word(tokens, name)) for name in names)
+    return cells.EQ_ROW_TEMPLATE.format(words=words)
+
+
+# uses-cert: stamp GOLD 3A97-E57D-7BFA-75DA
+def _eq_section(defines, tokens):
+    """Returns the C++ constants of the parametric EQ."""
+    bases, order = _eq_layout(defines)
+    head = cells.EQ_COUNTS_TEMPLATE.format(
+        stages=len(bases), coefficients=len(order))
+    head += "".join(
+        cells.EQ_SLOT_TEMPLATE.format(name=name, slot=slot)
+        for slot, name in enumerate(order))
+    rows = "".join(
+        _eq_row(tokens, stage, order) for stage in range(len(bases)))
+    tables = cells.EQ_TABLES_TEMPLATE.format(
+        bases=", ".join(str(base) for base in bases), rows=rows)
+    return head + tables
+
+
+# uses-cert: stamp GOLD E628-FC7E-8EC6-8A28
 def build_header(text):
     """Returns the C++ header made from the text of the PARAM header."""
     defines = dict(re.findall(const.DEFINE_PATTERN, text, flags=re.M))
@@ -43,6 +111,8 @@ def build_header(text):
         cells.CELL_TEMPLATE.format(
             doc=doc, cpp_name=cpp_name, address=_address(defines, name))
         for name, cpp_name, doc in cells.CELLS)
+    tokens = dict(re.findall(cells.TOKEN_PATTERN, text, flags=re.M))
+    body += _eq_section(defines, tokens)
     return cells.HEADER_HEAD + body + cells.HEADER_TAIL
 
 
