@@ -1,9 +1,12 @@
-// uses-cert: stamp-file GOLD 77B0-52EB-0FBC-E8A7
+// uses-cert: stamp-file GOLD 3027-9750-BF9C-3E69
 /// @file
 /// Reading of the header of the image store.
 
 #include "radio/image_store_header.hpp"
 
+#include <algorithm>
+
+#include "radio/image_crc32.hpp"
 #include "radio/radio_constants.hpp"
 
 namespace radio {
@@ -33,6 +36,25 @@ BlobEntry entryAt(std::span<const std::uint8_t> bytes,
             .crc32 = wordAt(bytes, at + kEntryCrcAt)};
 }
 
+/// Whether the CRC written in the header matches its bytes.
+// uses-cert: stamp GOLD F9D3-F18D-4671-BDD2
+bool hasValidCrc(std::span<const std::uint8_t> bytes) noexcept
+{
+    Crc32 crc;
+    crc.update(bytes.first(kStoreHeaderCrcAt));
+    return crc.value() == wordAt(bytes, kStoreHeaderCrcAt);
+}
+
+/// Whether the bytes are an undamaged header of this format.
+// uses-cert: stamp GOLD 4B97-19CB-55EE-52C3
+bool isStoreHeader(std::span<const std::uint8_t> bytes) noexcept
+{
+    return bytes.size() >= kStoreHeaderSize &&
+           std::ranges::equal(bytes.first(kStoreMagic.size()), kStoreMagic) &&
+           wordAt(bytes, kStoreVersionAt) == kStoreFormatVersion &&
+           hasValidCrc(bytes);
+}
+
 }  // namespace
 
 // uses-cert: stamp GOLD FD9B-9557-6F8A-02EE
@@ -46,10 +68,13 @@ BlobEntry StoreHeader::entry(BlobId id) const noexcept
     return entries_[static_cast<std::size_t>(id)];
 }
 
-// uses-cert: stamp GOLD 5395-F42A-5CCE-A126
+// uses-cert: stamp GOLD 44EA-21CF-0D96-50CB
 RadioResult<StoreHeader> parseStoreHeader(
     std::span<const std::uint8_t> bytes) noexcept
 {
+    if (!isStoreHeader(bytes)) {
+        return std::unexpected(RadioError::ImageMissing);
+    }
     StoreHeader::Entries entries{};
     for (std::size_t i = 0; i < kStoreBlobCount; ++i) {
         entries[i] = entryAt(bytes, i);

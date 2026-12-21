@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3764-EFCF-46B4-1F11
+// uses-cert: stamp-file GOLD 67E7-9AB4-8E75-5C65
 /// @file
 /// Synthetic data of the image store host tests. No byte comes from a real
 /// Si4684 firmware image.
@@ -36,5 +36,11 @@ constexpr std::array<std::uint32_t, 3> kImageOffsets = {4096, 8192, 16384};
 constexpr std::array<std::uint32_t, 3> kImageSizes = {100, 5000, 10};
 constexpr std::array<std::uint32_t, 3> kImageCrcs = {
     0x821D3E85, 0xA9B24858, 0x4D58BAD4};
+
+/// Value of every byte of erased flash.
+constexpr std::uint8_t kErasedByte = 0xFF;
+
+/// A format version the code does not read.
+constexpr std::uint32_t kUnknownVersion = 2;
 
 }  // namespace radio_test
