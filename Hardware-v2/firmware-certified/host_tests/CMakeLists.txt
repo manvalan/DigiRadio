@@ -651,6 +651,16 @@ target_link_libraries(error_mapping_tests PRIVATE platform_shell_host
   GTest::gtest_main)
 add_test(NAME error_mapping_tests COMMAND error_mapping_tests)
 
+add_library(storage_shell_host
+  ../components/storage_shell/src/delay_ticks.cpp)
+target_include_directories(storage_shell_host PUBLIC
+  ../components/storage_shell/include)
+
+add_executable(delay_ticks_tests storage_shell/delay_ticks_tests.cpp)
+target_link_libraries(delay_ticks_tests PRIVATE storage_shell_host
+  GTest::gtest_main)
+add_test(NAME delay_ticks_tests COMMAND delay_ticks_tests)
+
 add_library(bt1058
   ../components/bt1058/src/bt_at_line.cpp
   ../components/bt1058/src/bt_device_name.cpp

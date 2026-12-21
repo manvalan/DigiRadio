@@ -22,13 +22,13 @@
   "level": "gold",
   "summary": {
     "module": {
-      "gold": 543
+      "gold": 552
     },
     "class": {
-      "gold": 571
+      "gold": 575
     },
     "function": {
-      "gold": 2354
+      "gold": 2364
     }
   },
   "failures": {},
@@ -43644,6 +43644,385 @@
           "certified": true,
           "stamp": "94C0-BA4B-5010-C473",
           "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/storage_shell/include/storage_shell/delay_ticks.hpp",
+      "path": "components/storage_shell/include/storage_shell/delay_ticks.hpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        16
+      ],
+      "sha256": "c1e816e401c32a9b5cafb4647b9391905572621cc380c560ebab74895853d8f9",
+      "metrics": {
+        "length_lines": 16,
+        "max_line_width": 76,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "3A76-3337-151E-CFFA",
+      "children": []
+    },
+    {
+      "kind": "module",
+      "name": "components/storage_shell/include/storage_shell/idf_clock.hpp",
+      "path": "components/storage_shell/include/storage_shell/idf_clock.hpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        18
+      ],
+      "sha256": "152d966bf16db189fb2acd344ff8f33b24b393e4e9858d1105232c4a6f71416c",
+      "metrics": {
+        "length_lines": 18,
+        "max_line_width": 75,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "4B77-DF45-4F75-518B",
+      "children": [
+        {
+          "kind": "class",
+          "name": "storage_shell::IdfClock",
+          "path": "components/storage_shell/include/storage_shell/idf_clock.hpp",
+          "language": "cpp",
+          "lines": [
+            12,
+            16
+          ],
+          "sha256": "159cf98bccd486e53ad9c2e0cae43acaa56790cc936bf1eee7e60265c745e86a",
+          "metrics": {
+            "field_count": 0,
+            "method_count": 1,
+            "length_lines": 5,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 1
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "92C2-5FD4-57B0-0B88",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/storage_shell/include/storage_shell/idf_yield.hpp",
+      "path": "components/storage_shell/include/storage_shell/idf_yield.hpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        18
+      ],
+      "sha256": "82f79d693adfb7bb6c4c52e72c244dab71c8669b58e21487b95cb34acca304c4",
+      "metrics": {
+        "length_lines": 18,
+        "max_line_width": 76,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "8A7A-288B-606C-E1F5",
+      "children": [
+        {
+          "kind": "class",
+          "name": "storage_shell::IdfYield",
+          "path": "components/storage_shell/include/storage_shell/idf_yield.hpp",
+          "language": "cpp",
+          "lines": [
+            12,
+            16
+          ],
+          "sha256": "7747cb2ff6bc7dff7d066da5ec691f6abb7b59b6a5578f040b2606944eaf5a17",
+          "metrics": {
+            "field_count": 0,
+            "method_count": 1,
+            "length_lines": 5,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 1
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "3742-B0C5-346B-7E9E",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/storage_shell/include/storage_shell/storage_shell_constants.hpp",
+      "path": "components/storage_shell/include/storage_shell/storage_shell_constants.hpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        15
+      ],
+      "sha256": "fb0962c59f4e385109c14ff618779947eaf946ea53c7aeb0f685bdc51f04a737",
+      "metrics": {
+        "length_lines": 15,
+        "max_line_width": 55,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "9E8E-84EA-5BBF-1B7E",
+      "children": []
+    },
+    {
+      "kind": "module",
+      "name": "components/storage_shell/src/delay_ticks.cpp",
+      "path": "components/storage_shell/src/delay_ticks.cpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        23
+      ],
+      "sha256": "01afeb553a172669473260cb4b6d5f50f553e1577e200641a585a4bd3c017fdb",
+      "metrics": {
+        "length_lines": 23,
+        "max_line_width": 77,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "2BBE-7017-757F-C2A5",
+      "children": [
+        {
+          "kind": "function",
+          "name": "storage_shell::delayTicks",
+          "path": "components/storage_shell/src/delay_ticks.cpp",
+          "language": "cpp",
+          "lines": [
+            13,
+            21
+          ],
+          "sha256": "a99d1e2e820a04ff6ee427ede7723d342d930bdacc549586067357b2a5e8922b",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 9,
+            "max_line_width": 77,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 5,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "8AD5-8944-76BE-CA15",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/storage_shell/src/idf_clock.cpp",
+      "path": "components/storage_shell/src/idf_clock.cpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        17
+      ],
+      "sha256": "84ea7ae638c90338af332a45f312b75058c788ed60f50ee2c8310808d8eea36c",
+      "metrics": {
+        "length_lines": 17,
+        "max_line_width": 64,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "D13C-18B3-A087-E98D",
+      "children": [
+        {
+          "kind": "class",
+          "name": "storage_shell::IdfClock",
+          "path": "components/storage_shell/src/idf_clock.cpp",
+          "language": "cpp",
+          "lines": [
+            11,
+            15
+          ],
+          "sha256": "809069cdeb385b8a0f7c2368eb42343452d7c60c34c6e44911e01a92092ac987",
+          "metrics": {
+            "length_lines": 5
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "BE4D-DBA3-6086-FF20",
+          "children": [
+            {
+              "kind": "function",
+              "name": "storage_shell::IdfClock::nowMs",
+              "path": "components/storage_shell/src/idf_clock.cpp",
+              "language": "cpp",
+              "lines": [
+                11,
+                15
+              ],
+              "sha256": "ac014ac84e0398ae6760b462877019d3efd19c29f6f08342ad3fbfe874435baa",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 5,
+                "max_line_width": 64,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "B378-C020-69E5-DCF6",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/storage_shell/src/idf_yield.cpp",
+      "path": "components/storage_shell/src/idf_yield.cpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        17
+      ],
+      "sha256": "efb55ad739d7a0bb9311adf32b344370bb1bfa35c39c0d355aaa784a55b8d18a",
+      "metrics": {
+        "length_lines": 17,
+        "max_line_width": 51,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "D263-688E-8A54-E56C",
+      "children": [
+        {
+          "kind": "class",
+          "name": "storage_shell::IdfYield",
+          "path": "components/storage_shell/src/idf_yield.cpp",
+          "language": "cpp",
+          "lines": [
+            12,
+            15
+          ],
+          "sha256": "b6b8e8cfdee14560aee8957fe653ceffbcb5e83d85573c1ca361c5f204bef56b",
+          "metrics": {
+            "length_lines": 4
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "3B0E-6BE3-84C4-5BAA",
+          "children": [
+            {
+              "kind": "function",
+              "name": "storage_shell::IdfYield::yieldFor",
+              "path": "components/storage_shell/src/idf_yield.cpp",
+              "language": "cpp",
+              "lines": [
+                12,
+                15
+              ],
+              "sha256": "f3c863aca914c3c1098f82f89718607d6ca050d0e8f8a1919a73d73a97fba229",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 4,
+                "max_line_width": 51,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "0E78-1D49-8253-BC32",
+              "children": []
+            }
+          ]
         }
       ]
     },
@@ -109259,6 +109638,302 @@
     },
     {
       "kind": "module",
+      "name": "host_tests/storage_shell/delay_ticks_test_constants.hpp",
+      "path": "host_tests/storage_shell/delay_ticks_test_constants.hpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        29
+      ],
+      "sha256": "f78ad2a7c16f40fe2256bd85cc307a2e21ef081bc218238d441c5f443777fda7",
+      "metrics": {
+        "length_lines": 29,
+        "max_line_width": 60,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "62B4-6990-BD98-6D36",
+      "children": []
+    },
+    {
+      "kind": "module",
+      "name": "host_tests/storage_shell/delay_ticks_tests.cpp",
+      "path": "host_tests/storage_shell/delay_ticks_tests.cpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        53
+      ],
+      "sha256": "35b9174316f4c522befa7e34fed7a5691e56c4e892b05bc0d0d3b6dd02f9f5f8",
+      "metrics": {
+        "length_lines": 53,
+        "max_line_width": 69,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "A566-9C39-7602-3CBF",
+      "children": [
+        {
+          "kind": "function",
+          "name": "TEST(DelayTicks,ZeroWaitStillSleepsOneTick)",
+          "path": "host_tests/storage_shell/delay_ticks_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            18,
+            21
+          ],
+          "sha256": "54bc1daef9a87a2bd982d869be77ff1b6072e0c45101703cffa9b60d193e91a6",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 4,
+            "max_line_width": 44,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "6388-8154-B51F-6615",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(DelayTicks,WaitShorterThanATickRoundsUpToOne)",
+          "path": "host_tests/storage_shell/delay_ticks_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            23,
+            26
+          ],
+          "sha256": "147f44e1ced872355b92ab4e436067a1760c3c7b49d9ca59b02706df8c4cb9af",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 4,
+            "max_line_width": 51,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "4DEF-648D-A734-9732",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(DelayTicks,ExactTickIsNotRoundedUp)",
+          "path": "host_tests/storage_shell/delay_ticks_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            28,
+            31
+          ],
+          "sha256": "abb051790cdea9a8d542808a017096185edd323b2b7aa34b1e14488f8304faa9",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 4,
+            "max_line_width": 60,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "5A6E-BB67-1FCF-AB52",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(DelayTicks,PartOfASecondTickRoundsUp)",
+          "path": "host_tests/storage_shell/delay_ticks_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            33,
+            36
+          ],
+          "sha256": "4bc76d1492d74b26baed22506376d4b3c88829ae6feb9b6607b34e4e37ac5320",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 4,
+            "max_line_width": 61,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "8FCD-30A7-CDDE-970C",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(DelayTicks,OneTickPerMillisecondAtTheFastRate)",
+          "path": "host_tests/storage_shell/delay_ticks_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            38,
+            41
+          ],
+          "sha256": "7386be22255544f9f190310ef0f4cfcea59112f0d1f4364ef34559be611d2989",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 4,
+            "max_line_width": 65,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "A8D0-7D8A-5EC4-B2D1",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(DelayTicks,LargestWaitDoesNotOverflow)",
+          "path": "host_tests/storage_shell/delay_ticks_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            43,
+            46
+          ],
+          "sha256": "c9e2a7070cf1716ac61d42a64c9c102aed362ef993d4d49840701ead872dbb9c",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 4,
+            "max_line_width": 57,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "2CA2-2235-A849-6EED",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(DelayTicks,CountThatDoesNotFitIsHeldAtTheLargest)",
+          "path": "host_tests/storage_shell/delay_ticks_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            48,
+            51
+          ],
+          "sha256": "a4af2c2d7f31f669963b6243156de4d2c0838274ad14b925108dba19e6a8e395",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 4,
+            "max_line_width": 69,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "7BE4-00F1-3E54-D18E",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "main/app_main.cpp",
       "path": "main/app_main.cpp",
       "language": "cpp",
@@ -110924,5 +111599,5 @@
       ]
     }
   ],
-  "certificate_id": "8136-D566-7F76-610F"
+  "certificate_id": "BE69-CFED-A271-ED15"
 }
