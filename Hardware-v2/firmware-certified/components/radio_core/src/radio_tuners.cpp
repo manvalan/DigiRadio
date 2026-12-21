@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A408-C3C4-D2F2-683E
+// uses-cert: stamp-file GOLD A26E-EC93-EDA6-CB36
 /// @file
 /// The tuners of the service.
 
@@ -6,7 +6,7 @@
 
 namespace radio {
 
-// uses-cert: stamp GOLD D8C0-2454-F02A-789F
+// uses-cert: stamp GOLD DD83-310D-72B5-EF42
 RadioTuners::RadioTuners(SiTransport& transport,
                          const IBootStatus& boot,
                          StcWaiter& stc) noexcept
@@ -15,26 +15,59 @@ RadioTuners::RadioTuners(SiTransport& transport,
     forget();
 }
 
-// uses-cert: stamp GOLD 151B-34C8-1F77-15E2
+// uses-cert: stamp GOLD 8DFE-303E-1024-8C85
 void RadioTuners::forget() noexcept
 {
     fm_.emplace(transport_, boot_, stc_);
     dab_.emplace(transport_, boot_, stc_);
+    playing_.reset();
 }
 
-// uses-cert: stamp GOLD 38AD-3706-C984-7307
+// uses-cert: stamp GOLD 20D0-B66A-6AF0-06C8
 FmTuner& RadioTuners::fm() noexcept
 {
     return *fm_;
 }
 
-// uses-cert: stamp GOLD B730-E1B3-C9F1-B5D2
+// uses-cert: stamp GOLD 9D19-EDFF-9872-2390
 DabTuner& RadioTuners::dab() noexcept
 {
     return *dab_;
 }
 
-// uses-cert: stamp GOLD A845-F0DE-A15B-AF6D
+// uses-cert: stamp GOLD 5E1B-5629-BC53-4ACB
+RadioStatus RadioTuners::tuneDab(DabChannel channel)
+{
+    playing_.reset();
+    return dab_->tune(channel);
+}
+
+// uses-cert: stamp GOLD 68FC-B270-8864-DA93
+RadioStatus RadioTuners::startService(const DabServiceRef& service)
+{
+    if (!dab_->serviceList()) {
+        return std::unexpected(RadioError::NotReady);
+    }
+    return dab_->startService(service).transform(
+        [&] { playing_ = service; });
+}
+
+// uses-cert: stamp GOLD 2F43-7EFA-0E81-0C23
+RadioStatus RadioTuners::stopService()
+{
+    if (!playing_) {
+        return {};
+    }
+    return dab_->stopService(*playing_).transform([&] { playing_.reset(); });
+}
+
+// uses-cert: stamp GOLD 42C7-8F36-5449-CE67
+std::optional<ServiceList> RadioTuners::services() const noexcept
+{
+    return dab_->serviceList();
+}
+
+// uses-cert: stamp GOLD 6C8A-8D61-8502-BB1A
 void RadioTuners::addReadings(RadioHealth& readings) const noexcept
 {
     readings.fm = fm_->signal();

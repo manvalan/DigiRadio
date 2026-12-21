@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8813-D727-D2A9-216D
+// uses-cert: stamp-file GOLD CC14-A675-064C-026A
 /// @file
 /// What the radio task can be asked to do.
 #pragma once
@@ -7,6 +7,7 @@
 
 #include "radio/band.hpp"
 #include "radio/dab_channel.hpp"
+#include "radio/dab_command.hpp"
 #include "radio/fm_frequency.hpp"
 
 namespace radio {
@@ -34,6 +35,21 @@ struct TuneDab {
     DabChannel channel;
 };
 
+/// Read the services of the tuned DAB ensemble.
+// uses-cert: stamp GOLD C781-75F7-A092-A6F3
+struct LoadServices {};
+
+/// Play a service of the loaded list.
+// uses-cert: stamp GOLD 5311-0370-8576-1F8F
+struct StartService {
+    /// The service and its component.
+    DabServiceRef service;
+};
+
+/// Stop the service that plays, if any.
+// uses-cert: stamp GOLD 9A99-4CB5-E197-AD77
+struct StopService {};
+
 /// Hold the chip in reset. Works with the analog side off too.
 // uses-cert: stamp GOLD BE49-1C2F-5337-200D
 struct Shutdown {};
@@ -42,6 +58,8 @@ struct Shutdown {};
 
 /// One command of the radio task.
 using RadioCommand = std::variant<command::Boot, command::TuneFm,
-                                   command::TuneDab, command::Shutdown>;
+                                   command::TuneDab, command::LoadServices,
+                                   command::StartService,
+                                   command::StopService, command::Shutdown>;
 
 }  // namespace radio

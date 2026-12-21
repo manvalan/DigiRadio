@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BAB2-9063-65F1-B7EC
+// uses-cert: stamp-file GOLD 88E1-B3AE-B9CF-5294
 /// @file
 /// Carries out the radio commands on the chip.
 #pragma once
@@ -15,7 +15,7 @@ namespace radio {
 
 /// Does what a command says. It does not ask about the analog side: the
 /// service calls it only when the chip may be used.
-// uses-cert: stamp GOLD BE55-E292-3EC2-FB6D
+// uses-cert: stamp GOLD 8E39-9499-3D4C-ED43
 class CommandRunner {
 public:
     /// The collaborators must outlive the runner.
@@ -23,6 +23,9 @@ public:
 
     /// Carries out the command.
     [[nodiscard]] RadioStatus run(const RadioCommand& command);
+
+    /// The loaded DAB services.
+    [[nodiscard]] std::optional<ServiceList> services() const noexcept;
 
     /// Adds band, boot and measures to the readings.
     void addReadings(RadioHealth& readings) const noexcept;
@@ -36,6 +39,15 @@ private:
 
     /// Boots DAB and sends the plan when needed, then tunes.
     [[nodiscard]] RadioStatus apply(const command::TuneDab& tune);
+
+    /// Reads the services of the ensemble.
+    [[nodiscard]] RadioStatus apply(const command::LoadServices& load);
+
+    /// Starts a service of the list.
+    [[nodiscard]] RadioStatus apply(const command::StartService& start);
+
+    /// Stops the service that plays.
+    [[nodiscard]] RadioStatus apply(const command::StopService& stop);
 
     /// Holds the chip in reset.
     [[nodiscard]] RadioStatus apply(const command::Shutdown& shutdown);

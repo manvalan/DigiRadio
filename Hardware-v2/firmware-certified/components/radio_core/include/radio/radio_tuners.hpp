@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 405C-5A80-364D-9601
+// uses-cert: stamp-file GOLD A313-F296-91AF-9E73
 /// @file
 /// The two tuners of the service, forgotten whenever the chip restarts.
 #pragma once
@@ -15,7 +15,7 @@
 namespace radio {
 
 /// Owner of the FM and DAB tuners. About 4 KB: keep it static.
-// uses-cert: stamp GOLD 299F-68AD-09E4-4A4F
+// uses-cert: stamp GOLD AE45-2F65-B900-4A10
 class RadioTuners {
 public:
     /// The references must outlive the tuners.
@@ -32,6 +32,19 @@ public:
     /// The DAB side.
     [[nodiscard]] DabTuner& dab() noexcept;
 
+    /// Tunes DAB; the service that played is gone with the old ensemble.
+    [[nodiscard]] RadioStatus tuneDab(DabChannel channel);
+
+    /// Starts a service and remembers it. NotReady, without using the bus,
+    /// when no list is loaded.
+    [[nodiscard]] RadioStatus startService(const DabServiceRef& service);
+
+    /// Stops what was started; Ok when nothing plays.
+    [[nodiscard]] RadioStatus stopService();
+
+    /// The services loaded since the last tune. Copies about 2 KB.
+    [[nodiscard]] std::optional<ServiceList> services() const noexcept;
+
     /// Adds the measures of the tuned channels to the readings.
     void addReadings(RadioHealth& readings) const noexcept;
 
@@ -41,6 +54,7 @@ private:
     StcWaiter& stc_;
     std::optional<FmTuner> fm_;
     std::optional<DabTuner> dab_;
+    std::optional<DabServiceRef> playing_;
 };
 
 }  // namespace radio

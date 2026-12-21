@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 84C6-FA37-9CD4-9189
+// uses-cert: stamp-file GOLD 291E-7085-E188-9A26
 /// @file
 /// The radio service.
 
@@ -25,7 +25,7 @@ StoreReport inspectOnce(const IFlashReader& flash)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 2619-3EB8-6048-23AC
+// uses-cert: stamp GOLD 529E-5D26-515C-6B86
 RadioService::RadioService(const RadioParts& parts)
     : analog_(parts.analog),
       alive_(parts.alive),
@@ -35,7 +35,7 @@ RadioService::RadioService(const RadioParts& parts)
     publish();
 }
 
-// uses-cert: stamp GOLD 413F-4242-8CE6-0428
+// uses-cert: stamp GOLD AFD7-DD07-7A88-4C65
 CommandStatus RadioService::handle(const RadioCommand& command)
 {
     const RadioStatus outcome = gated(command);
@@ -45,13 +45,19 @@ CommandStatus RadioService::handle(const RadioCommand& command)
     return {outcome, box_.health()};
 }
 
-// uses-cert: stamp GOLD 24DB-DD85-2D9F-BFFC
+// uses-cert: stamp GOLD A062-B47B-739A-9502
+std::optional<ServiceList> RadioService::services() const noexcept
+{
+    return runner_.services();
+}
+
+// uses-cert: stamp GOLD ECB1-8585-92CD-29A1
 RadioHealth RadioService::health() const
 {
     return box_.health();
 }
 
-// uses-cert: stamp GOLD 9D0E-F8F9-933F-B440
+// uses-cert: stamp GOLD 7947-944E-8612-2FA0
 RadioStatus RadioService::gated(const RadioCommand& command)
 {
     if (analog_.analogOn() ||
@@ -64,7 +70,7 @@ RadioStatus RadioService::gated(const RadioCommand& command)
     return std::unexpected(RadioError::AnalogOff);
 }
 
-// uses-cert: stamp GOLD E6FB-7EE2-3FE0-47B9
+// uses-cert: stamp GOLD A499-A7B9-83F4-8886
 void RadioService::publish()
 {
     RadioHealth readings{.analog = analog_.analogOn()};
