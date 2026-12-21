@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FC78-C6EB-7FF6-ED6D
+// uses-cert: stamp-file GOLD DBD1-4E38-D803-1C3B
 /// @file
 /// Syntax tokens, member names and value names of the JSON the device sends.
 #pragma once
@@ -38,8 +38,23 @@ constexpr char kJsonSlotContentField[] = "slot_content";
 /// Member with the milliseconds since boot.
 constexpr char kJsonUptimeField[] = "uptime_ms";
 
-/// Member with the Wi-Fi state.
+/// Member that tells whether the station is connected.
 constexpr char kJsonWifiField[] = "wifi";
+
+/// Member with the name of the Wi-Fi state.
+constexpr char kJsonWifiStateField[] = "wifi_state";
+
+/// Wi-Fi state value of a station that has joined.
+constexpr char kJsonWifiStateConnected[] = "connected";
+
+/// Wi-Fi state value of a station that has not joined yet.
+constexpr char kJsonWifiStateConnecting[] = "connecting";
+
+/// Wi-Fi state value when there are no credentials to join with.
+constexpr char kJsonWifiStateNoCredentials[] = "no_credentials";
+
+/// Wi-Fi state value when the network stack did not start.
+constexpr char kJsonWifiStateStackError[] = "stack_error";
 
 /// Member with the HTTP state.
 constexpr char kJsonHttpField[] = "http";
@@ -118,6 +133,38 @@ constexpr char kJsonMessageField[] = "message";
 
 /// Member with the state of an accepted command.
 constexpr char kJsonStatusField[] = "status";
+
+/// "status" of the health card. It means "the HTTP service is alive" and
+/// nothing else: the probe of the iOS app requires this exact value. It is
+/// NOT a verdict on the board, and the confirm decision never reads it.
+constexpr char kJsonStatusOk[] = "ok";
+
+/// Member of the app: name and version of the firmware.
+constexpr char kJsonFwField[] = "fw";
+
+/// Member of the app: serial number of the board.
+constexpr char kJsonSerialField[] = "serialNumber";
+
+/// Member of the app: the whole EUI-64 of the board.
+constexpr char kJsonEui64Field[] = "eui64";
+
+/// Member of the app: the chips that have started.
+constexpr char kJsonChipsField[] = "chips";
+
+/// Chip flag of the radio receiver.
+constexpr char kJsonChipSi4684[] = "si4684";
+
+/// Chip flag of the audio processor.
+constexpr char kJsonChipAdau1452[] = "adau1452";
+
+/// Name the legacy app uses for the audio processor, an alias of adau1452.
+constexpr char kJsonChipAdau1701Alias[] = "adau1701";
+
+/// Chip flag of the Bluetooth module.
+constexpr char kJsonChipBt1058[] = "bt1058";
+
+/// Name the legacy app uses for the Bluetooth module, an alias of bt1058.
+constexpr char kJsonChipBt1035Alias[] = "bt1035";
 
 /// Status of an accepted image or recovery: the board restarts.
 constexpr char kJsonStatusRestarting[] = "restarting";

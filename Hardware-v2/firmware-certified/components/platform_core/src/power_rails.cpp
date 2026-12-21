@@ -7,7 +7,7 @@
 
 namespace platform {
 
-// uses-cert: stamp GOLD 5DEA-55B9-FD35-53C4
+// uses-cert: stamp GOLD E4FD-2D3D-4304-CD81
 PlatformStatus PowerRails::forceOff()
 {
     const PlatformStatus driven = enablePin_.setOutput(0);
@@ -17,7 +17,7 @@ PlatformStatus PowerRails::forceOff()
     return driven;
 }
 
-// uses-cert: stamp GOLD F8D6-B17B-2154-7601
+// uses-cert: stamp GOLD 793F-ED97-B845-BFA8
 PlatformStatus PowerRails::enableAnalog(
     const ExplicitCommand& /*proof*/, std::uint32_t nowMs)
 {
@@ -31,19 +31,19 @@ PlatformStatus PowerRails::enableAnalog(
     return driven;
 }
 
-// uses-cert: stamp GOLD EEA8-2B87-35E4-6ED5
+// uses-cert: stamp GOLD 9F78-F66B-299F-2C59
 PlatformStatus PowerRails::disableAnalog()
 {
     return forceOff();
 }
 
-// uses-cert: stamp GOLD E1B1-FE1F-8B71-A7EF
+// uses-cert: stamp GOLD 22A9-B306-247E-4576
 bool PowerRails::analogEnabled() const noexcept
 {
     return onSinceMs_.has_value();
 }
 
-// uses-cert: stamp GOLD 6A54-E354-94DF-2628
+// uses-cert: stamp GOLD 1391-36DE-9E1D-3245
 bool PowerRails::settled(std::uint32_t nowMs) const noexcept
 {
     // Unsigned subtraction gives the elapsed time across a clock wrap.
