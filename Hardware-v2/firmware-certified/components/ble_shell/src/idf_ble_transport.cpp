@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8D67-6F99-544C-A68F
+// uses-cert: stamp-file GOLD BB73-A3CA-FB81-DF5D
 /// @file
 /// BLE transport on protocomm and NimBLE: the secure session, the three
 /// command endpoints, and the session events that feed the gate.
@@ -55,8 +55,9 @@ boot::HttpResponse runBound(void* priv, std::string_view body)
 /// Called by protocomm for a command endpoint, after the secure session.
 /// Six parameters: the signature is fixed by protocomm_req_handler_t, and
 /// Michele waived CTF-006 for this one function (card of 21/12, 08:05 UTC).
-// uses-cert: stamp GOLD C0D3-9907-8F3D-422E
-esp_err_t runCommand(  // uses-cert: ignore[CTF-006] IDF fixes 6 params
+// uses-cert: stamp GOLD FF2A-023B-6D15-0BFD
+// uses-cert: ignore[CTF-006] IDF fixes the 6 params of protocomm handlers
+esp_err_t runCommand(
     uint32_t, const uint8_t* in, ssize_t inlen, uint8_t** out,
     ssize_t* outlen, void* priv)
 {
