@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5683-0070-3B93-ACEF
+// uses-cert: stamp-file GOLD FDAD-F539-CC2B-C1CD
 /// @file
 /// Expected values of the ADAU1452 host tests, kept here so that the test
 /// sources hold no number.
@@ -170,5 +170,49 @@ constexpr auto kRefusedWrites = std::to_array<WriteCase>({
 /// Content of the program v5 export: steps, and how many are delays.
 constexpr std::size_t kV5Records = 61;
 constexpr std::size_t kV5Delays = 4;
+
+/// Wait the loader puts in place of the delay count of the export.
+constexpr std::uint32_t kExportDelayMs = 11;
+
+/// Block split: a memory write of two full blocks and two words, at DM1.
+constexpr std::uint16_t kDm1Address = 0x6000;
+constexpr std::size_t kLongMemoryBytes = 8168;
+constexpr std::size_t kTailBytes = 8;
+/// DM1 addresses of the second and third block (1020 words each).
+constexpr std::uint16_t kSecondMemoryBlock = 0x63FC;
+constexpr std::uint16_t kThirdMemoryBlock = 0x67F8;
+
+/// A register write of one block and two registers, from 0xF000.
+constexpr std::size_t kLongRegisterBytes = 4084;
+constexpr std::size_t kRegisterTailBytes = 4;
+/// Address of the second register block (2040 registers on).
+constexpr std::uint16_t kSecondRegisterBlock = 0xF7F8;
+
+/// Period of the byte pattern, prime to the block size.
+constexpr std::size_t kPatternPeriod = 251;
+
+/// The per-board replacement of micro-step 5.8 and the value it replaces.
+constexpr std::uint16_t kExportSerialByte = 0x9000;
+constexpr std::uint16_t kBoardSerialByte = 0x2400;
+
+/// Register before kSerialByte50Address, to start a longer write there.
+constexpr std::uint16_t kBeforeSerialByte = 0xF213;
+/// Bytes of that write, three registers: before, replaced, after.
+constexpr auto kThreeRegisters =
+    std::to_array<std::uint8_t>({0x11, 0x22, 0x90, 0x00, 0x33, 0x44});
+constexpr auto kPatchedRegisters =
+    std::to_array<std::uint8_t>({0x11, 0x22, 0x24, 0x00, 0x33, 0x44});
+
+/// One word of memory and one register value of an image.
+constexpr auto kMemoryWord =
+    std::to_array<std::uint8_t>({0x01, 0x02, 0x03, 0x04});
+constexpr auto kExportSerialBytes =
+    std::to_array<std::uint8_t>({0x90, 0x00});
+constexpr auto kBoardSerialBytes = std::to_array<std::uint8_t>({0x24, 0x00});
+constexpr auto kDelayCount = std::to_array<std::uint8_t>({0x00, 0xFF});
+
+/// PLL values that must not pass: silent chip and a neighbour of the lock.
+constexpr auto kBadPllValues =
+    std::to_array<std::uint16_t>({kSilentLow, kSilentHigh, kNearLocked});
 
 }  // namespace dsp::test

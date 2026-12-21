@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD EEDC-2EF3-D600-4578
+// uses-cert: stamp-file GOLD 59C0-3C09-4283-3ABC
 /// @file
 /// In-memory fakes of the ADAU1452 ports. Pins, delay and bus write into one
 /// shared log, so a test can check the order across all of them.
@@ -9,6 +9,7 @@
 #include <cstdint>
 #include <expected>
 #include <map>
+#include <optional>
 #include <span>
 #include <string>
 #include <string_view>
@@ -33,8 +34,9 @@ struct BusWrite {
     std::vector<std::uint8_t> data;
 };
 
-/// Bus that records writes, serves reads from a map and can fail once.
-// uses-cert: stamp GOLD D698-079B-0BA4-3037
+/// Bus that records writes and reads them back like a memory, keyed by the
+/// start address. It can force a value, corrupt a read or fail once.
+// uses-cert: stamp GOLD 28C8-C980-93AE-F72D
 class FakeAdauBus : public IAdauBus {
 public:
     /// Binds the bus to the shared call log.
@@ -45,32 +47,41 @@ public:
     // uses-cert: stamp GOLD 278C-910A-0374-CD44
     void failOnCall(std::size_t ordinal) noexcept { failAt_ = ordinal; }
 
-    /// Sets the bytes a read of the address returns; others read as zero.
-    // uses-cert: stamp GOLD 1FFE-0D2C-64A8-88C5
+    /// Makes reads of the address differ from what the memory holds.
+    // uses-cert: stamp GOLD D7E4-306D-D8D8-35FE
+    void corrupt(std::uint16_t address) noexcept { corrupted_ = address; }
+
+    /// Forces the bytes a read of the address returns, whatever is written
+    /// there. Addresses neither served nor written read as zero.
+    // uses-cert: stamp GOLD 825D-B256-BD29-65D4
     void serve(std::uint16_t address, std::vector<std::uint8_t> bytes)
     {
-        memory_[address] = std::move(bytes);
+        served_[address] = std::move(bytes);
     }
 
     /// Records one write.
-    // uses-cert: stamp GOLD 12EE-D6A0-B871-3DBC
+    // uses-cert: stamp GOLD 896B-AD3D-BF9B-67BE
     std::expected<void, DspError> write(
         std::uint16_t address, std::span<const std::uint8_t> data) override
     {
         log_.emplace_back("bus.write");
         writes_.push_back({address, {data.begin(), data.end()}});
+        memory_[address] = writes_.back().data;
         return outcome();
     }
 
-    /// Copies the served bytes of the address into the buffer.
-    // uses-cert: stamp GOLD 0BC4-B699-964B-1F87
+    /// Copies the bytes of the address into the buffer.
+    // uses-cert: stamp GOLD B79A-6CA1-2AC8-FFAD
     std::expected<void, DspError> read(
         std::uint16_t address, std::span<std::uint8_t> out) override
     {
         log_.emplace_back("bus.read");
-        const auto& bytes = memory_[address];
+        const auto& bytes = contents(address);
         std::copy_n(bytes.begin(), std::min(bytes.size(), out.size()),
                     out.begin());
+        if (address == corrupted_ && !out.empty()) {
+            out.front() = static_cast<std::uint8_t>(~out.front());
+        }
         return outcome();
     }
 
@@ -82,6 +93,13 @@ public:
     }
 
 private:
+    // uses-cert: stamp GOLD 6E0D-5F5A-2DFE-CE1A
+    const std::vector<std::uint8_t>& contents(std::uint16_t address)
+    {
+        const auto forced = served_.find(address);
+        return forced != served_.end() ? forced->second : memory_[address];
+    }
+
     // uses-cert: stamp GOLD EFB5-9E1F-68CB-1EFA
     std::expected<void, DspError> outcome()
     {
@@ -94,6 +112,8 @@ private:
     CallLog& log_;
     std::vector<BusWrite> writes_;
     std::map<std::uint16_t, std::vector<std::uint8_t>> memory_;
+    std::map<std::uint16_t, std::vector<std::uint8_t>> served_;
+    std::optional<std::uint16_t> corrupted_;
     std::size_t calls_ = 0;
     std::size_t failAt_ = 0;
 };

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 420F-F983-D285-63D2
+// uses-cert: stamp-file GOLD 08C9-8BCC-36A5-9ED0
 /// @file
 /// Register addresses, memory zones and limits of the ADAU1452 (data sheet
 /// Rev. D). Values only: no function lives here.
@@ -127,5 +127,17 @@ constexpr std::uint32_t kPllLockWaitMs = 11;
 /// Dummy writes after reset. Each pulses the slave select once; three pulses
 /// put the slave port in SPI mode (data sheet, SPI slave port section).
 constexpr std::size_t kSpiToggleWrites = 3;
+
+
+/// First address of the register space; below it lies the memory.
+constexpr std::uint16_t kRegisterSpaceFirst = 0xF000;
+
+/// Bytes of one word of data or program memory.
+constexpr std::size_t kMemoryWordBytes = 4;
+
+/// Wait put in place of every delay of the program export, whose count has no
+/// documented unit. Chosen on the safe side: it covers the longest PLL lock,
+/// 10.666 ms (data sheet Table 27).
+constexpr std::uint32_t kExportDelayWaitMs = 11;
 
 }  // namespace dsp
