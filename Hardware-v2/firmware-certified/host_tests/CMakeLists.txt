@@ -543,3 +543,11 @@ add_test(NAME bt_power_tests COMMAND bt_power_tests)
 # Playback memory (10.5-10.6).
 
 # Source selection (10.7).
+add_library(svc_source
+  ../components/services/src/source_selector.cpp)
+target_include_directories(svc_source PUBLIC ../components/services/include)
+
+add_executable(source_selector_tests services/source_selector_tests.cpp)
+target_link_libraries(source_selector_tests PRIVATE svc_source
+  GTest::gtest_main)
+add_test(NAME source_selector_tests COMMAND source_selector_tests)

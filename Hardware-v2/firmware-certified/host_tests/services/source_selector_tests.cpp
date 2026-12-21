@@ -1,0 +1,109 @@
+// uses-cert: stamp-file GOLD 91C3-C59D-B44D-993E
+/// @file
+/// Tests of the source selection on fake ports.
+#include <gtest/gtest.h>
+
+#include <expected>
+#include <vector>
+
+#include "svc/source_selector.hpp"
+
+namespace {
+
+using svc::AudioSource;
+using svc::SourceError;
+
+/// One call a fake port received.
+enum class Call { Mute, Route, Unmute };
+
+/// Every call the selector made, in order.
+using CallLog = std::vector<Call>;
+
+/// What a fake port answers.
+using Answer = std::expected<void, SourceError>;
+
+/// Route that writes down each call and answers as told.
+// uses-cert: stamp GOLD BABE-0C97-B9EC-E2A8
+class FakeRoute final : public svc::ISourceRoute {
+public:
+    /// Writes into the log the test reads.
+    // uses-cert: stamp GOLD C5B3-1E80-5E02-3AE4
+    explicit FakeRoute(CallLog& log) : log_(log) {}
+
+    /// Records the call and the routed source.
+    // uses-cert: stamp GOLD C287-D309-259A-4151
+    Answer route(AudioSource source) override
+    {
+        log_.push_back(Call::Route);
+        routed.push_back(source);
+        return answer;
+    }
+
+    Answer answer{};
+    std::vector<AudioSource> routed;
+
+private:
+    CallLog& log_;
+};
+
+/// Mute that writes down each call and answers as told.
+// uses-cert: stamp GOLD F9C2-45FE-B52B-401B
+class FakeMute final : public svc::IMute {
+public:
+    /// Writes into the log the test reads.
+    // uses-cert: stamp GOLD 3F0D-4C04-7311-807F
+    explicit FakeMute(CallLog& log) : log_(log) {}
+
+    /// Records the call.
+    // uses-cert: stamp GOLD 2382-8CD9-967E-841F
+    Answer mute() override
+    {
+        log_.push_back(Call::Mute);
+        return muteAnswer;
+    }
+
+    /// Records the call.
+    // uses-cert: stamp GOLD 858A-17B2-25AD-BC3A
+    Answer unmute() override
+    {
+        log_.push_back(Call::Unmute);
+        return unmuteAnswer;
+    }
+
+    Answer muteAnswer{};
+    Answer unmuteAnswer{};
+
+private:
+    CallLog& log_;
+};
+
+/// Analog supply in the state the test sets.
+// uses-cert: stamp GOLD 1D78-B70C-C418-D219
+class FakeAnalog final : public svc::IAnalogStatus {
+public:
+    /// The state the test set.
+    // uses-cert: stamp GOLD 7B08-897E-64BD-9AE0
+    bool analogOn() const override { return on; }
+
+    bool on = true;
+};
+
+/// Fixture: a selector on FM over fake ports.
+// uses-cert: stamp GOLD 57F3-9A3E-4DB4-70C5
+class SourceSelectorFixture : public ::testing::Test {
+protected:
+    CallLog log_;
+    FakeRoute route_{log_};
+    FakeMute mute_{log_};
+    FakeAnalog analog_;
+    svc::SourceSelector selector_{route_, mute_, analog_, AudioSource::Fm};
+};
+
+// uses-cert: stamp GOLD 12B9-6DF4-A7B8-9545
+TEST_F(SourceSelectorFixture, StartsOnTheInitialSourceWithoutCalls)
+{
+    EXPECT_EQ(selector_.current(), AudioSource::Fm);
+    EXPECT_TRUE(log_.empty());
+}
+
+}  // namespace
