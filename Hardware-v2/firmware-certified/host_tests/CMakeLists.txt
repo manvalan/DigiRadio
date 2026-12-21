@@ -1159,6 +1159,7 @@ target_link_libraries(dsp_ports PUBLIC dsp_core svc_source net_api)
 
 add_executable(dsp_ports_tests
   dsp_ports/audio_control_adapter_tests.cpp
+  dsp_ports/end_to_end_tests.cpp
   dsp_ports/profile_mapping_tests.cpp
   dsp_ports/mute_adapter_tests.cpp
   dsp_ports/source_route_adapter_tests.cpp)
