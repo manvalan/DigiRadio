@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 08F0-737E-6CB7-AFE6
+// uses-cert: stamp-file GOLD 3948-17E2-A415-B8DC
 /// @file
 /// Values of the ESP-IDF interface the boot shell depends on: result codes,
 /// partition subtypes and the reset-cause table size.
@@ -26,6 +26,13 @@ constexpr std::size_t kIdfSsidFieldBytes = 32;
 /// Bytes of the passphrase field of the ESP-IDF station configuration,
 /// terminator included (its array holds 64 bytes).
 constexpr std::size_t kIdfPasswordFieldBytes = 64;
+
+/// Image state code of an image awaiting its first confirm
+/// (ESP_OTA_IMG_PENDING_VERIFY).
+constexpr std::int32_t kEspOtaImgPendingVerify = 1;
+
+/// Image state code of an image that has been confirmed (ESP_OTA_IMG_VALID).
+constexpr std::int32_t kEspOtaImgValid = 2;
 
 /// Result code of a generic failure (ESP_FAIL).
 constexpr std::int32_t kEspFail = -1;

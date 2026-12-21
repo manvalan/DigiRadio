@@ -136,6 +136,7 @@ add_test(NAME application_tests COMMAND application_tests)
 
 add_library(boot_shell_logic
   ../components/boot_shell/src/ota_subtypes.cpp
+  ../components/boot_shell/src/idf_boot_state_query.cpp
   ../components/boot_shell/src/reset_cause.cpp
   ../components/boot_shell/src/idf_slot_table.cpp
   ../components/boot_shell/src/idf_ota_sink.cpp
@@ -183,6 +184,11 @@ add_test(NAME ota_subtypes_tests COMMAND ota_subtypes_tests)
 add_executable(reset_cause_tests boot_shell/reset_cause_tests.cpp)
 target_link_libraries(reset_cause_tests PRIVATE boot_shell_fakes GTest::gtest_main)
 add_test(NAME reset_cause_tests COMMAND reset_cause_tests)
+
+add_executable(idf_boot_state_query_tests boot_shell/idf_boot_state_query_tests.cpp)
+target_link_libraries(idf_boot_state_query_tests PRIVATE boot_shell_fakes
+  GTest::gtest_main)
+add_test(NAME idf_boot_state_query_tests COMMAND idf_boot_state_query_tests)
 
 add_executable(idf_slot_table_tests boot_shell/idf_slot_table_tests.cpp)
 target_link_libraries(idf_slot_table_tests PRIVATE boot_shell_fakes GTest::gtest_main)

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7F8F-C1E8-8442-3BFC
+// uses-cert: stamp-file GOLD 1840-5626-4A58-352C
 /// @file
 /// Host tests of the confirm task: it starts one task, beats, checks and asks
 /// the application at each period, and never confirms before the window.
@@ -57,7 +57,7 @@ boot::HealthReport healthyReport()
 
 /// Fixture: a real self-test runner and application over fakes, so that the
 /// confirm task decides from the same checks the board would run.
-// uses-cert: stamp GOLD 0225-888C-B185-0DB4
+// uses-cert: stamp GOLD A3C4-8307-3517-FC22
 class ConfirmTaskFixture : public boot_shell_test::OtaFixture {
 protected:
     /// Parts of the task over the fixture, with the given stop condition.
@@ -86,7 +86,9 @@ protected:
     }
 
     /// Board whose every check passes, with the link up and the server on.
-    // uses-cert: stamp GOLD 805B-7CD6-9A37-72DC
+    /// The start order records the boot before any check, so the board does
+    /// the same: without that record the guard check has no proof and waits.
+    // uses-cert: stamp GOLD 9D99-ABB9-E3B0-F914
     void arrangeHealthyBoard()
     {
         runtime_.station.linkUp();
@@ -94,6 +96,7 @@ protected:
                     boot_shell_test::imageWithMarkerAt(
                         boot_shell_test::kMarkerMidOffset));
         ASSERT_TRUE(rig_.server.start().has_value());
+        records_.guard.recordBoot();
         runner_.runBootChecks();
         app_.health.setReport(healthyReport());
     }

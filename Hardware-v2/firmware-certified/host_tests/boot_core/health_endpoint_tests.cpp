@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3E9D-30AE-92DE-8F65
+// uses-cert: stamp-file GOLD FC98-F21A-F6DE-A53E
 /// @file
 /// Host tests of the health endpoint: a pure query that never changes the
 /// confirmation of the running image.
@@ -83,7 +83,7 @@ TEST_F(HealthEndpointTest, AnswersTheRenderedHealthCard)
 
 /// Reading the health a thousand times, past the stability window, never
 /// confirms, rejects, selects or restarts anything, and leaves the counter.
-// uses-cert: stamp GOLD 55F4-DE7C-C611-7EB5
+// uses-cert: stamp GOLD 70A7-B8B6-DB2B-6B94
 TEST_F(HealthEndpointTest, RepeatedReadsNeverChangeTheBootState)
 {
     for (std::size_t read = 0; read < boot_test::kRepeatedHealthReads;
@@ -92,7 +92,7 @@ TEST_F(HealthEndpointTest, RepeatedReadsNeverChangeTheBootState)
             endpoint_.handle(healthRequest(boot::HttpMethod::Get)));
     }
     EXPECT_TRUE(log_.calls().empty());
-    EXPECT_EQ(history_.abnormalCount(), 2U);
+    EXPECT_EQ(history_.abnormalCount().value(), 2U);
 }
 
 /// A POST is not a health query and gets no health card.

@@ -8,6 +8,7 @@ idf_component_register(
         "src/nvs_reset_history.cpp"
         "src/idf_boot_button.cpp"
         "src/idf_ota_api.cpp"
+        "src/idf_boot_state_query.cpp"
         "src/idf_nvs_api.cpp"
         "src/idf_reset_api.cpp"
         "src/idf_gpio_api.cpp"

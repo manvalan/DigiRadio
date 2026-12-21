@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6A2A-AAA1-5FAA-F29C
+// uses-cert: stamp-file GOLD 7A35-7A8C-8ED4-C836
 /// @file
 /// Host tests of the board health source: every field of the report comes
 /// from its live or recorded source, and a read changes nothing.
@@ -10,6 +10,7 @@
 #include <gtest/gtest.h>
 
 #include "../boot_core/fakes.hpp"
+#include "../boot_core/fake_boot_state_query.hpp"
 #include "../boot_core/fakes_io.hpp"
 #include "boot/boot_constants.hpp"
 #include "boot/boot_loop_guard.hpp"
@@ -39,7 +40,7 @@ using boot_shell_test::productionImage;
 
 /// Fixture: a board whose sources the tests drive. The slots are the real
 /// slot table over the fake flash, so the slot facts read the flash.
-// uses-cert: stamp GOLD F640-2638-038F-1989
+// uses-cert: stamp GOLD 5A61-FA98-19EE-8EB9
 class BoardHealthFixture : public boot_shell_test::OtaFixture {
 protected:
     /// Reads the health report of the board.
@@ -78,11 +79,12 @@ protected:
     boot_shell_test::ServerRig rig_{ota_, table_};
     boot_shell_test::RecordRig records_;
     boot_shell_test::RuntimeRig runtime_;
+    fakes::FakeBootStateQuery image_;
     boot_shell::BoardHealthSource health_{
         boot_shell::LiveSources{runtime_.clock, runtime_.station,
                                 rig_.server, runtime_.monitor},
         boot_shell::RecordSources{records_.guard, records_.history,
-                                  table_}};
+                                  table_, image_}};
 };
 
 
@@ -191,11 +193,37 @@ TEST_F(BoardHealthFixture, ReportIsAReadThatChangesNothing)
     EXPECT_FALSE(report().confirmed);
 }
 
-/// Once the guard is marked stable, the report says the image is confirmed.
-// uses-cert: stamp GOLD C982-3CD7-A559-37FE
-TEST_F(BoardHealthFixture, ConfirmedComesFromTheStableMark)
+/// The report says the image is confirmed exactly when its boot state is
+/// Valid.
+// uses-cert: stamp GOLD E062-38F8-4A80-8D60
+TEST_F(BoardHealthFixture, ConfirmedComesFromTheValidImageState)
 {
-    EXPECT_FALSE(report().confirmed);
-    records_.guard.onStable();
+    image_.setState(boot::BootImageState::Valid);
     EXPECT_TRUE(report().confirmed);
+}
+
+/// An image awaiting its first confirm is not confirmed.
+// uses-cert: stamp GOLD BB71-9DFC-A0F2-6107
+TEST_F(BoardHealthFixture, PendingVerifyIsNotConfirmed)
+{
+    image_.setState(boot::BootImageState::PendingVerify);
+    EXPECT_FALSE(report().confirmed);
+}
+
+/// Any other state is not confirmed.
+// uses-cert: stamp GOLD A2B8-6C76-F197-C0A3
+TEST_F(BoardHealthFixture, OtherStateIsNotConfirmed)
+{
+    image_.setState(boot::BootImageState::Other);
+    EXPECT_FALSE(report().confirmed);
+}
+
+/// The guard's stable mark does not confirm the image: only the Valid state
+/// does, so a stable mark alone leaves the report unconfirmed.
+// uses-cert: stamp GOLD F9B4-F5FB-55DC-4CB0
+TEST_F(BoardHealthFixture, StableMarkAloneDoesNotConfirm)
+{
+    image_.setState(boot::BootImageState::PendingVerify);
+    records_.guard.onStable();
+    EXPECT_FALSE(report().confirmed);
 }

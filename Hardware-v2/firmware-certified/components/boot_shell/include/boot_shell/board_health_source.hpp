@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3A04-9265-A065-4D0E
+// uses-cert: stamp-file GOLD 5528-C3A1-5633-A2EA
 /// @file
 /// Health of the running board, gathered from the live sources and from the
 /// boot records. Reading it changes nothing.
@@ -8,6 +8,7 @@
 
 #include "boot/boot_error.hpp"
 #include "boot/boot_loop_guard.hpp"
+#include "boot/boot_state_query.hpp"
 #include "boot/clock.hpp"
 #include "boot/health_report.hpp"
 #include "boot/health_source.hpp"
@@ -35,15 +36,16 @@ struct LiveSources {
 };
 
 /// Records read at every report: the guard, the reset history and the slots.
-// uses-cert: stamp GOLD 943C-FB6F-E12A-46CE
+// uses-cert: stamp GOLD 5A7E-0ABC-C6D6-740A
 struct RecordSources {
-    /// Guard whose last counter write is reported, and whose stable mark is
-    /// the confirmed flag.
+    /// Guard whose last counter write is reported.
     const boot::BootLoopGuard& guard;
     /// Reset cause and abnormal-reset counter.
     const boot::IResetHistory& history;
     /// Slot table: the running index is read, the slots are refreshed.
     boot::ISlotTable& slots;
+    /// State of the running image, which gives the confirmed flag.
+    const boot::IBootStateQuery& image;
 };
 
 /// What the slots held at the last refresh. The flash is scanned only at a
@@ -59,7 +61,7 @@ struct SlotFacts {
 /// Reports the health of the board. The live values are read at each report;
 /// the slot facts are refreshed by a command, so that a health read never
 /// scans the flash.
-// uses-cert: stamp GOLD 6FE7-DA22-DE13-3CB3
+// uses-cert: stamp GOLD E3BE-7E9A-AFC7-88D3
 class BoardHealthSource final : public boot::IHealthSource {
 public:
     /// Reads the sources it is given, which must outlive the source.
@@ -74,6 +76,8 @@ public:
 private:
     [[nodiscard]] boot::HealthSnapshot snapshot() const;
     [[nodiscard]] boot::HistoryHealth historyHealth() const;
+    [[nodiscard]] std::uint8_t abnormalCountShown() const;
+    [[nodiscard]] bool isConfirmed() const;
 
     LiveSources live_;
     RecordSources records_;

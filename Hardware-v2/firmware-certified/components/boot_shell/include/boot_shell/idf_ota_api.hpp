@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4970-35D8-12CE-40DD
+// uses-cert: stamp-file GOLD A875-0C57-8F23-38AC
 /// @file
 /// ESP-IDF implementation of the OTA seam. Each method forwards one call.
 #pragma once
@@ -7,14 +7,15 @@
 #include <cstdint>
 #include <span>
 
+#include "boot_shell/esp_image_state_api.hpp"
 #include "boot_shell/esp_ota_api.hpp"
 
 namespace boot_shell {
 
 /// Forwards every OTA and partition call to ESP-IDF. Compiled for the target
 /// only.
-// uses-cert: stamp GOLD C1F7-3CCC-0CAC-0A0E
-class IdfOtaApi final : public IEspOtaApi {
+// uses-cert: stamp GOLD D9EA-F116-13A4-1B74
+class IdfOtaApi final : public IEspOtaApi, public IEspImageStateApi {
 public:
     /// Partition of the application subtype given, or kNoPartitionRef.
     [[nodiscard]] PartitionRef findOtaPartition(
@@ -55,6 +56,9 @@ public:
 
     /// Marks the running image invalid, rolls back and reboots.
     [[nodiscard]] EspResult<void> markRunningInvalidAndReboot() override;
+
+    /// Image state code of the running firmware, read without any change.
+    [[nodiscard]] EspResult<EspCode> runningImageState() const override;
 };
 
 }  // namespace boot_shell

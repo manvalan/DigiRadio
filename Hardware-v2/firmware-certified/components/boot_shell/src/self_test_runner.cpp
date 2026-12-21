@@ -1,9 +1,10 @@
-// uses-cert: stamp-file GOLD CF43-DC2B-F19F-6096
+// uses-cert: stamp-file GOLD F9E4-7505-978F-A4B3
 /// @file
 /// The six self-test checks, each reading one real condition of the board.
 
 #include "boot_shell/self_test_runner.hpp"
 
+#include "boot/boot_constants.hpp"
 #include "boot/safe_slot.hpp"
 #include "boot_shell/shell_constants.hpp"
 
@@ -56,24 +57,31 @@ boot::CheckResult SelfTestRunner::nvsCheck()
     return boot::CheckResult::Passed;
 }
 
-/// The last counter write of the guard succeeded. A guard that has not
-/// written yet has no failure to report.
-// uses-cert: stamp GOLD 848C-4BDD-2854-5EC0
+/// The guard wrote the counter in this boot: proof. A boot that has not
+/// recorded yet has no proof, so the check waits. A failed access is a fault.
+// uses-cert: stamp GOLD B7A1-8767-CF25-05B6
 boot::CheckResult SelfTestRunner::guardWriteCheck() const
 {
-    if (inputs_.guard.historyError().has_value()) {
+    if (inputs_.guard.bootWasRecorded()) {
         return boot::CheckResult::Passed;
+    }
+    if (inputs_.guard.historyError().has_value()) {
+        return boot::CheckResult::NotRun;
     }
     return boot::CheckResult::Failed;
 }
 
-/// A safe image is on the slot that is not running.
-// uses-cert: stamp GOLD DC95-A812-1C34-5B27
+/// A safe image is on the slot that is not running. Before the minimum
+/// stability window the image may still be placed there, so the check waits.
+// uses-cert: stamp GOLD D745-9F64-2CC1-266B
 boot::CheckResult SelfTestRunner::safeSlotCheck()
 {
     const auto safe = boot::findRestorableSafeSlot(inputs_.slots);
     if (safe && safe->has_value()) {
         return boot::CheckResult::Passed;
+    }
+    if (inputs_.clock.nowMs() < boot::kMinimumStabilityWindowMs) {
+        return boot::CheckResult::NotRun;
     }
     return boot::CheckResult::Failed;
 }

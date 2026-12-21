@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3E6D-B7BE-2BF2-D404
+// uses-cert: stamp-file GOLD 18D6-E618-9E06-105E
 /// @file
 /// Construction of the boot path groups, in dependency order, and the start
 /// of the boot once every group exists.
@@ -59,13 +59,14 @@ Diagnostics::Diagnostics(StorageSeams& storage, Persistence& persistence,
 
 /// The health source is bound to the bridge of the web side, so that the
 /// health route answers from the same source the confirm policy reads.
-// uses-cert: stamp GOLD 1A9F-D43A-6A69-2DF9
+// uses-cert: stamp GOLD 2574-E664-BB07-28A5
 Supervision::Supervision(SupervisionParts parts)
-    : health(boot_shell::LiveSources{parts.link.clock, parts.link.station,
+    : image(parts.storage.ota),
+      health(boot_shell::LiveSources{parts.link.clock, parts.link.station,
                                      parts.web.server, parts.link.monitor},
              boot_shell::RecordSources{parts.persistence.guard,
                                        parts.persistence.history,
-                                       parts.persistence.table}),
+                                       parts.persistence.table, image}),
       app(boot::Services{
           parts.persistence.guard,
           boot::RecoveryServices{parts.persistence.button, parts.link.delay,
@@ -84,13 +85,14 @@ Supervision::Supervision(SupervisionParts parts)
 }
 
 /// Builds the groups in the order they depend on each other.
-// uses-cert: stamp GOLD BD0E-F80F-E381-BE00
+// uses-cert: stamp GOLD F79A-B71C-4EBF-796C
 Board::Board()
     : persistence(seams.storage, seams.radio),
       link(seams.radio, seams.time),
       web(persistence, seams.radio),
       diagnostics(seams.storage, persistence, link),
-      supervision(SupervisionParts{persistence, link, web, diagnostics})
+      supervision(SupervisionParts{seams.storage, persistence, link, web,
+                                   diagnostics})
 {
 }
 

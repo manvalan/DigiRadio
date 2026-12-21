@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2693-C8D1-7839-8651
+// uses-cert: stamp-file GOLD 35C6-5598-2350-EEAA
 /// @file
 /// Heartbeat monitor that detects a boot task that has stopped running.
 #pragma once
@@ -7,6 +7,7 @@
 #include <cstddef>
 #include <cstdint>
 #include <expected>
+#include <mutex>
 #include <optional>
 
 #include "boot/boot_constants.hpp"
@@ -20,8 +21,10 @@ enum class TaskId : std::uint8_t {};
 enum class MonitorError { TableFull, AlreadyRegistered, UnknownTask };
 
 /// Watches a fixed number of tasks. A task that stops beating for longer
-/// than kHeartbeatTimeoutMs is stuck. The table never allocates memory.
-// uses-cert: stamp GOLD 4D63-574A-F75B-994A
+/// than kHeartbeatTimeoutMs is stuck. The table never allocates memory. One
+/// monitor is shared by the tasks that beat and the task that watches, so
+/// every public call holds the mutex while it reads or writes the table.
+// uses-cert: stamp GOLD 57F6-5221-1F84-E1B5
 class HeartbeatMonitor {
 public:
     /// Starts supervising a task; its timeout counts from nowMs.
@@ -48,6 +51,8 @@ private:
     [[nodiscard]] std::optional<std::size_t> findEntry(
         TaskId task) const noexcept;
 
+    /// Guards the table, which the beating and the watching tasks share.
+    mutable std::mutex mutex_;
     std::array<Entry, kMaxSupervisedTasks> entries_{};
     std::size_t count_ = 0;
 };

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 43BB-8571-8338-FAB4
+// uses-cert: stamp-file GOLD B01F-5388-ED25-1FBC
 /// @file
 /// Host tests of the boot loop guard that counts abnormal resets in a row.
 
@@ -118,21 +118,21 @@ TEST_F(BootLoopGuardTest, PowerOnResetDoesNotCountNorClear)
               boot::GuardAction::GoToSafe);
 }
 
-// uses-cert: stamp GOLD 5263-F44A-EAB5-311F
+// uses-cert: stamp GOLD 3BC1-5FF4-6FA8-53CA
 TEST_F(BootLoopGuardTest, StableBootClearsTheCount)
 {
     repeatBoots(history_, boot::ResetKind::Panic, kBootsBelowLimit);
     stableBoot(history_);
-    EXPECT_EQ(history_.abnormalCount(), 0);
+    EXPECT_EQ(history_.abnormalCount().value(), 0);
     EXPECT_EQ(bootAfter(history_, boot::ResetKind::Panic).action(),
               boot::GuardAction::ContinueBoot);
 }
 
-// uses-cert: stamp GOLD 340F-FA42-76CC-39B7
+// uses-cert: stamp GOLD F6D5-91D4-F12D-F647
 TEST_F(BootLoopGuardTest, CounterStartsOverAfterGoingToSafe)
 {
     repeatBoots(history_, boot::ResetKind::Panic, boot::kMaxAbnormalResets);
-    EXPECT_EQ(history_.abnormalCount(), 0);
+    EXPECT_EQ(history_.abnormalCount().value(), 0);
     EXPECT_EQ(bootAfter(history_, boot::ResetKind::Panic).action(),
               boot::GuardAction::ContinueBoot);
 }
@@ -181,13 +181,13 @@ TEST_F(BootLoopGuardTest, FailedClearOnStableBootIsReported)
 
 /// Three presses of the RESET button in a row never send the device to the
 /// safe image: an external reset is a normal reset.
-// uses-cert: stamp GOLD FB04-62AD-DEE5-E689
+// uses-cert: stamp GOLD 5053-DC58-0782-32E0
 TEST_F(BootLoopGuardTest, ThreeResetPressesDoNotGoToSafe)
 {
     const boot::ResetKind press =
         boot::mapResetReason(boot::RawResetReason::External);
     repeatBoots(history_, press, boot::kMaxAbnormalResets);
-    EXPECT_EQ(history_.abnormalCount(), 0);
+    EXPECT_EQ(history_.abnormalCount().value(), 0);
     EXPECT_EQ(bootAfter(history_, press).action(),
               boot::GuardAction::ContinueBoot);
 }
@@ -204,19 +204,49 @@ TEST_F(BootLoopGuardTest, ThreeBrownoutsGoToSafe)
               boot::GuardAction::GoToSafe);
 }
 
-/// A guard that has not seen an onStable() is not stable.
-// uses-cert: stamp GOLD C142-00C9-ED2E-9EDA
-TEST_F(BootLoopGuardTest, AFreshGuardIsNotStable)
+/// A read of the counter that fails counts as being at the limit: the boot
+/// goes to the safe image, and the failed read is reported, never hidden.
+// uses-cert: stamp GOLD 80AA-0138-759B-6E84
+TEST_F(BootLoopGuardTest, FailedReadGoesToSafeAndIsReported)
 {
-    boot::BootLoopGuard guard(history_, boot::kMaxAbnormalResets);
-    EXPECT_FALSE(guard.hasBeenStable());
+    history_.failReads();
+    const boot::BootLoopGuard guard =
+        bootAfter(history_, boot::ResetKind::Panic);
+    EXPECT_EQ(guard.action(), boot::GuardAction::GoToSafe);
+    ASSERT_FALSE(guard.historyError().has_value());
+    EXPECT_EQ(guard.historyError().error(), boot::HistoryError::ReadFailed);
 }
 
-/// onStable() marks the boot stable, even when there is no counter to clear.
-// uses-cert: stamp GOLD D52A-3872-4275-92FF
-TEST_F(BootLoopGuardTest, OnStableMarksTheBootStable)
+/// A fresh guard has written nothing in its boot, so nothing is recorded.
+// uses-cert: stamp GOLD 9B13-EC61-13AC-824C
+TEST_F(BootLoopGuardTest, FreshGuardHasRecordedNothing)
 {
     boot::BootLoopGuard guard(history_, boot::kMaxAbnormalResets);
-    guard.onStable();
-    EXPECT_TRUE(guard.hasBeenStable());
+    EXPECT_FALSE(guard.bootWasRecorded());
+}
+
+/// A counter write that succeeds in this boot is the proof that it recorded.
+// uses-cert: stamp GOLD 6613-32D8-F393-EC72
+TEST_F(BootLoopGuardTest, SuccessfulWriteRecordsTheBoot)
+{
+    EXPECT_TRUE(bootAfter(history_, boot::ResetKind::Panic).bootWasRecorded());
+}
+
+/// A counter write that fails leaves the boot unrecorded.
+// uses-cert: stamp GOLD 0F7E-DE92-A1FC-546E
+TEST_F(BootLoopGuardTest, FailedWriteLeavesTheBootUnrecorded)
+{
+    history_.failWrites();
+    EXPECT_FALSE(
+        bootAfter(history_, boot::ResetKind::Panic).bootWasRecorded());
+}
+
+/// A boot after a normal reset still stores the unchanged counter, so it is
+/// recorded. Updated by the Architect's decision that every boot writes the
+/// counter; the earlier version expected no write after a normal reset.
+// uses-cert: stamp GOLD 2E01-8EC5-882F-5065
+TEST_F(BootLoopGuardTest, NormalBootRewritesTheCounterAndIsRecorded)
+{
+    EXPECT_TRUE(
+        bootAfter(history_, boot::ResetKind::Software).bootWasRecorded());
 }

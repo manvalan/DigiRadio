@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 269B-9AA1-FF61-D516
+// uses-cert: stamp-file GOLD D484-EFDA-D95A-C3E7
 /// @file
 /// Constants used only by the boot-shell host tests: byte patterns, image
 /// offsets and the ESP-IDF error codes the fakes return.
@@ -59,6 +59,24 @@ constexpr std::uint8_t kOtherSlotIndex = 1;
 
 /// A count value that differs from the defaults, read back in the tests.
 constexpr std::uint8_t kStoredCount = 3;
+
+/// Image state the OTA API reports for a new, never booted image.
+constexpr std::int32_t kEspOtaImgNew = 0;
+
+/// Image state the OTA API reports for an image awaiting its first confirm.
+constexpr std::int32_t kEspOtaImgPendingVerify = 1;
+
+/// Image state the OTA API reports for an image that has been confirmed.
+constexpr std::int32_t kEspOtaImgValid = 2;
+
+/// Image state the OTA API reports for an image that was marked invalid.
+constexpr std::int32_t kEspOtaImgInvalid = 3;
+
+/// Image state the OTA API reports for an image whose boot was aborted.
+constexpr std::int32_t kEspOtaImgAborted = 4;
+
+/// Image state the OTA API reports when the state is undefined (0xFFFFFFFF).
+constexpr std::int32_t kEspOtaImgUndefined = -1;
 
 /// Chip reset code that the table does not define.
 constexpr std::int32_t kUnknownChipCode = 42;

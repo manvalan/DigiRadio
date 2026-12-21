@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 097B-1ECD-5E4B-651D
+// uses-cert: stamp-file GOLD D811-5009-CD0C-5124
 /// @file
 /// Composition root of the boot path: the ESP-IDF seams, the boot classes and
 /// the order in which they are wired. Each group is built from the groups
@@ -20,6 +20,7 @@
 #include "boot_shell/http_server.hpp"
 #include "boot_shell/idf_boot_button.hpp"
 #include "boot_shell/idf_boot_control.hpp"
+#include "boot_shell/idf_boot_state_query.hpp"
 #include "boot_shell/idf_clock_api.hpp"
 #include "boot_shell/idf_delay_api.hpp"
 #include "boot_shell/idf_gpio_api.hpp"
@@ -149,8 +150,10 @@ struct Diagnostics {
 };
 
 /// Groups the decisions of the boot are built over, passed as one object.
-// uses-cert: stamp GOLD B312-1BF5-4EEE-3D16
+// uses-cert: stamp GOLD 9E0A-445B-9773-62F0
 struct SupervisionParts {
+    /// ESP-IDF seams of the storage, which the image state is read through.
+    StorageSeams& storage;
     /// Flash-backed state of the boot.
     Persistence& persistence;
     /// Station and loopback pieces.
@@ -163,11 +166,13 @@ struct SupervisionParts {
 
 /// Decisions of the boot: the health source, the application, the stop
 /// condition of the confirm loop and the confirm task.
-// uses-cert: stamp GOLD 61D1-01C8-9F7B-03F2
+// uses-cert: stamp GOLD DBDE-4182-D07D-8A71
 struct Supervision {
     /// Builds the decisions over the parts they are given.
     explicit Supervision(SupervisionParts parts);
 
+    /// Read-only state of the running image, which gives the confirmed flag.
+    boot_shell::IdfBootStateQuery image;
     /// Health of the board, read by the health route and the confirm policy.
     boot_shell::BoardHealthSource health;
     /// Application that runs the start order and decides on the image.
@@ -192,7 +197,7 @@ struct Seams {
 
 /// The whole board, built in dependency order. It lives in the frame of the
 /// entry point, which parks instead of returning.
-// uses-cert: stamp GOLD F581-9C9C-9083-BB25
+// uses-cert: stamp GOLD 2518-483C-AA99-2D31
 struct Board {
     /// Builds every group over the seams it holds.
     Board();

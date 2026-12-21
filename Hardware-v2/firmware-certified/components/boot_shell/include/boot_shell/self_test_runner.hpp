@@ -39,7 +39,7 @@ struct SelfTestInputs {
 /// Runs the six self-test checks. The boot checks run once at the start; the
 /// live checks run at each confirm period. A check that cannot pass yet is
 /// NotRun, which waits; a check that finds a fault is Failed, which rejects.
-// uses-cert: stamp GOLD 7A8C-D2CA-3F62-FF7B
+// uses-cert: stamp GOLD A0B9-B11F-51D3-4DD3
 class SelfTestRunner final : public boot::ISelfTestSource {
 public:
     /// Runs the checks against the given inputs.

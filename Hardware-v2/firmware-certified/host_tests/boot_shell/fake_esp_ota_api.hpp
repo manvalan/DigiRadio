@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 44BB-0CA8-CF36-DB91
+// uses-cert: stamp-file GOLD E0DD-0073-AA28-8CF8
 /// @file
 /// Fake OTA seam of the boot-shell tests. It answers from a FakeFlash, and
 /// every failure and every call is recorded in fields the tests set or read.
@@ -8,20 +8,25 @@
 #include <cstdint>
 #include <span>
 
+#include "boot_shell/esp_image_state_api.hpp"
 #include "boot_shell/esp_ota_api.hpp"
 #include "boot_shell/esp_values.hpp"
 #include "fake_flash.hpp"
+#include "shell_test_constants.hpp"
 
 namespace boot_shell_test {
 
 /// Failures the fake returns for the calls that read the partitions.
-// uses-cert: stamp GOLD 29F9-EAD1-D645-C514
+// uses-cert: stamp GOLD 28D7-F28D-B0CF-5C19
 struct PartitionFaults {
     /// Code returned by describePartition.
     boot_shell::EspCode describe = boot_shell::kEspOk;
 
     /// Code returned by readPartition.
     boot_shell::EspCode read = boot_shell::kEspOk;
+
+    /// Code returned by runningImageState.
+    boot_shell::EspCode imageState = boot_shell::kEspOk;
 };
 
 /// Failures the fake returns for the calls that write or change the board.
@@ -69,7 +74,7 @@ struct OtaCalls {
 };
 
 /// Everything the tests set and read on the fake OTA seam.
-// uses-cert: stamp GOLD 2378-F115-2B74-2C3C
+// uses-cert: stamp GOLD BA1E-4C53-5D3F-C9C0
 struct OtaState {
     /// Failures of the partition reads.
     PartitionFaults partitionFaults;
@@ -82,12 +87,32 @@ struct OtaState {
 
     /// Partition given to the last setBootPartition.
     boot_shell::PartitionRef lastBootTarget = boot_shell::kNoPartitionRef;
+
+    /// Image state code that runningImageState returns when it succeeds.
+    boot_shell::EspCode runningImage = kEspOtaImgValid;
+};
+
+/// Image state of the running firmware, read from the OTA state the fake
+/// owns. It is a base of the fake, so that the fake keeps within its size.
+// uses-cert: stamp GOLD 311A-0A3C-4AD9-F820
+class FakeImageState : public boot_shell::IEspImageStateApi {
+public:
+    /// Reads the state the owner keeps; the owner outlives the reads.
+    explicit FakeImageState(const OtaState& state) noexcept;
+
+    /// Image state code the owner set, or the read failure it set.
+    [[nodiscard]] boot_shell::EspResult<boot_shell::EspCode>
+    runningImageState() const override;
+
+private:
+    const OtaState& state_;
 };
 
 /// OTA seam backed by a FakeFlash. Writes go into the flash bytes, so a test
 /// can see every byte that reached a partition.
-// uses-cert: stamp GOLD 2992-B0C9-5895-0A55
-class FakeEspOtaApi final : public boot_shell::IEspOtaApi {
+// uses-cert: stamp GOLD 8628-BDD7-0437-2DBD
+class FakeEspOtaApi final : public boot_shell::IEspOtaApi,
+                            public FakeImageState {
 public:
     /// Answers from the flash, with the given running subtype.
     FakeEspOtaApi(FakeFlash& flash, std::uint8_t running) noexcept;

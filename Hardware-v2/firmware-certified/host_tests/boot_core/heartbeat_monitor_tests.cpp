@@ -1,14 +1,18 @@
-// uses-cert: stamp-file GOLD 49CE-9AEC-8F3A-A9CD
+// uses-cert: stamp-file GOLD 1637-9AE8-5E85-933F
 /// @file
 /// Host tests of the heartbeat monitor that watches the boot tasks.
 
 #include <cstddef>
+#include <atomic>
+#include <cstddef>
 #include <cstdint>
+#include <thread>
 
 #include <gtest/gtest.h>
 
 #include "boot/boot_constants.hpp"
 #include "boot/heartbeat_monitor.hpp"
+#include "test_constants.hpp"
 
 namespace {
 
@@ -122,4 +126,76 @@ TEST_F(HeartbeatMonitorTest, RegistersUpToTheLimitThenRefuses)
         monitor_.registerTask(taskAt(boot::kMaxSupervisedTasks), 0);
     ASSERT_FALSE(refused.has_value());
     EXPECT_EQ(refused.error(), boot::MonitorError::TableFull);
+}
+
+/// Publishes one beat per round: the beat is recorded first, then the round
+/// number is published to the watching thread.
+// uses-cert: stamp GOLD 1A2C-86B1-D607-A4D7
+void beatRounds(boot::HeartbeatMonitor& monitor,
+                std::atomic<std::uint32_t>& published)
+{
+    for (std::uint32_t nowMs = 1; nowMs <= boot_test::kConcurrentRounds;
+         ++nowMs) {
+        EXPECT_TRUE(monitor.beat(taskAt(0), nowMs).has_value());
+        published.store(nowMs, std::memory_order_release);
+    }
+}
+
+/// Queries the stuck state at each published round, and notes any answer
+/// that reports a stuck task.
+// uses-cert: stamp GOLD 25C9-0732-D34C-47C7
+void watchPublished(const boot::HeartbeatMonitor& monitor,
+                    const std::atomic<std::uint32_t>& published,
+                    std::atomic<bool>& stuckSeen)
+{
+    for (std::uint32_t round = 0; round < boot_test::kConcurrentRounds;
+         ++round) {
+        const std::uint32_t nowMs =
+            published.load(std::memory_order_acquire);
+        if (monitor.anyStuck(nowMs)) {
+            stuckSeen.store(true);
+        }
+    }
+}
+
+/// The monitor is shared by the task that beats and the task that watches:
+/// every stuck query made while beats are published sees a coherent table,
+/// and a task that beats at each published time is never reported stuck.
+// uses-cert: stamp GOLD C60F-40DE-0A69-B24A
+TEST_F(HeartbeatMonitorTest, BeatsAndStuckQueriesAgreeAcrossThreads)
+{
+    ASSERT_TRUE(monitor_.registerTask(taskAt(0), 0).has_value());
+    std::atomic<std::uint32_t> published{0};
+    std::atomic<bool> stuckSeen{false};
+    std::thread beater([this, &published] {
+        beatRounds(monitor_, published);
+    });
+    std::thread watcher([this, &published, &stuckSeen] {
+        watchPublished(monitor_, published, stuckSeen);
+    });
+    beater.join();
+    watcher.join();
+    EXPECT_FALSE(stuckSeen.load());
+}
+
+/// Tasks registered on one thread while another thread queries the stuck
+/// state: every query sees the tasks registered so far, all beating at zero,
+/// so no query reports a stuck task.
+// uses-cert: stamp GOLD F73B-3606-2644-9E52
+TEST_F(HeartbeatMonitorTest, RegistrationAndStuckQueriesAgreeAcrossThreads)
+{
+    std::thread registrar([this] {
+        for (std::size_t position = 0; position < boot::kMaxSupervisedTasks;
+             ++position) {
+            EXPECT_TRUE(monitor_.registerTask(taskAt(position), 0).has_value());
+        }
+    });
+    std::thread watcher([this] {
+        for (std::uint32_t round = 0; round < boot_test::kConcurrentRounds;
+             ++round) {
+            EXPECT_FALSE(monitor_.anyStuck(0));
+        }
+    });
+    registrar.join();
+    watcher.join();
 }

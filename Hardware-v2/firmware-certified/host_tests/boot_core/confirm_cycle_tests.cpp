@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3A66-2AC7-0343-427F
+// uses-cert: stamp-file GOLD CA5E-4B3F-4A3C-1BAE
 /// @file
 /// Host tests of the confirm cycle: it confirms only after the stability
 /// window with every check passed, and rejects at once on a fault.
@@ -104,7 +104,7 @@ TEST_F(ConfirmCycleTest, BeforeTheWindowNothingHappens)
 
 /// At the window, with every check passed and the board healthy, the image
 /// is confirmed and the guard counter is cleared.
-// uses-cert: stamp GOLD 20CE-A073-DBDF-88F7
+// uses-cert: stamp GOLD 3E1F-58A1-0B0F-79AC
 TEST_F(ConfirmCycleTest, HealthyBoardIsConfirmedAtTheWindow)
 {
     setHealthy(boot::kStabilityWindowMs);
@@ -112,7 +112,7 @@ TEST_F(ConfirmCycleTest, HealthyBoardIsConfirmedAtTheWindow)
     history_.setAbnormalCount(2);
     stepAt(boot::kStabilityWindowMs);
     EXPECT_EQ(log_.countOf("control.confirm"), 1U);
-    EXPECT_EQ(history_.abnormalCount(), 0U);
+    EXPECT_EQ(history_.abnormalCount().value(), 0U);
 }
 
 /// A window shorter than the approved one is raised to it: the legacy
@@ -200,7 +200,7 @@ TEST_F(ConfirmCycleTest, ConfirmIsSentOnlyOnce)
 }
 
 /// A failed confirmation keeps the counter and is retried on the next step.
-// uses-cert: stamp GOLD 99D3-BE4C-AEAC-6425
+// uses-cert: stamp GOLD 4A82-4740-8C0A-92AA
 TEST_F(ConfirmCycleTest, FailedConfirmIsRetriedAndKeepsTheCounter)
 {
     selfTest_.setReport(fixtures::passedReport());
@@ -209,7 +209,7 @@ TEST_F(ConfirmCycleTest, FailedConfirmIsRetriedAndKeepsTheCounter)
     control_.failConfirm();
     const auto first = cycle().step(boot::kStabilityWindowMs);
     EXPECT_FALSE(first.has_value());
-    EXPECT_EQ(history_.abnormalCount(), 2U);
+    EXPECT_EQ(history_.abnormalCount().value(), 2U);
     stepAt(boot::kStabilityWindowMs + 1);
     EXPECT_EQ(log_.countOf("control.confirm"), 2U);
 }

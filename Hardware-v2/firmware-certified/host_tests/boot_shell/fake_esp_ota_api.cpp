@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0DAD-F5AC-E043-2793
+// uses-cert: stamp-file GOLD 16AC-A2F7-31ED-FFD7
 /// @file
 /// Implementation of the fake OTA seam of the boot-shell tests.
 #include "fake_esp_ota_api.hpp"
@@ -15,20 +15,27 @@
 
 namespace boot_shell_test {
 
-// uses-cert: stamp GOLD FC9C-A74D-D0C8-9093
+// uses-cert: stamp GOLD 3A41-89F1-6560-B60B
 FakeEspOtaApi::FakeEspOtaApi(FakeFlash& flash, std::uint8_t running) noexcept
-    : state{}, flash_(flash), running_(running)
+    : FakeImageState(state), state{}, flash_(flash), running_(running)
 {
 }
 
-// uses-cert: stamp GOLD 308D-5015-5F03-4E19
+/// Keeps a reference to the state the owner holds; reads happen later.
+// uses-cert: stamp GOLD 7A2A-8B7C-53B4-34C1
+FakeImageState::FakeImageState(const OtaState& state) noexcept
+    : state_(state)
+{
+}
+
+// uses-cert: stamp GOLD F31A-AE06-3672-A45C
 boot_shell::PartitionRef FakeEspOtaApi::findOtaPartition(
     std::uint8_t subtype) const
 {
     return flash_.find(subtype);
 }
 
-// uses-cert: stamp GOLD DDEE-D0D7-6F7B-1333
+// uses-cert: stamp GOLD DE52-B638-84D3-FE41
 boot_shell::EspCode FakeEspOtaApi::describePartition(
     boot_shell::PartitionRef partition) const
 {
@@ -42,7 +49,7 @@ boot_shell::EspCode FakeEspOtaApi::describePartition(
     return boot_shell::kEspOk;
 }
 
-// uses-cert: stamp GOLD B81B-EAB9-AD98-9A2D
+// uses-cert: stamp GOLD D929-F209-03C2-D01A
 boot_shell::EspCode FakeEspOtaApi::readPartition(
     boot_shell::PartitionRef partition, std::size_t offset,
     std::span<std::uint8_t> out) const
@@ -56,14 +63,14 @@ boot_shell::EspCode FakeEspOtaApi::readPartition(
     return boot_shell::kEspOk;
 }
 
-// uses-cert: stamp GOLD BB0F-3827-A042-BF1A
+// uses-cert: stamp GOLD 481C-4900-3A09-77D4
 std::uint8_t FakeEspOtaApi::runningSubtype() const
 {
     return running_;
 }
 
 boot_shell::EspResult<boot_shell::OtaSessionId>
-// uses-cert: stamp GOLD 85C8-EB8F-9011-4885
+// uses-cert: stamp GOLD A592-899C-3A13-9B97
 FakeEspOtaApi::beginSequentialWrite(boot_shell::PartitionRef partition)
 {
     ++state.calls.begins;
@@ -71,7 +78,7 @@ FakeEspOtaApi::beginSequentialWrite(boot_shell::PartitionRef partition)
     return boot_shell::valueOf(state.writeFaults.begin, session);
 }
 
-// uses-cert: stamp GOLD FBF3-BA0F-1154-A551
+// uses-cert: stamp GOLD E261-815B-64B0-30FE
 boot_shell::EspResult<void> FakeEspOtaApi::writeBlock(
     boot_shell::OtaSessionId session, std::span<const std::uint8_t> block)
 {
@@ -82,7 +89,7 @@ boot_shell::EspResult<void> FakeEspOtaApi::writeBlock(
     return boot_shell::statusOf(boot_shell::kEspOk);
 }
 
-// uses-cert: stamp GOLD 403E-1AF7-BE56-577A
+// uses-cert: stamp GOLD 551D-5D9C-DE68-E035
 boot_shell::EspResult<void> FakeEspOtaApi::endWrite(
     boot_shell::OtaSessionId session)
 {
@@ -91,14 +98,14 @@ boot_shell::EspResult<void> FakeEspOtaApi::endWrite(
     return boot_shell::statusOf(state.writeFaults.end);
 }
 
-// uses-cert: stamp GOLD AB82-C287-7309-62F9
+// uses-cert: stamp GOLD C6CA-06B5-EC02-686E
 void FakeEspOtaApi::abortWrite(boot_shell::OtaSessionId session)
 {
     static_cast<void>(session);
     ++state.calls.aborts;
 }
 
-// uses-cert: stamp GOLD AF6F-AC9D-BF35-1E39
+// uses-cert: stamp GOLD 671F-3D10-8102-287C
 boot_shell::EspResult<void> FakeEspOtaApi::setBootPartition(
     boot_shell::PartitionRef partition)
 {
@@ -107,18 +114,26 @@ boot_shell::EspResult<void> FakeEspOtaApi::setBootPartition(
     return boot_shell::statusOf(state.writeFaults.setBoot);
 }
 
-// uses-cert: stamp GOLD 1C92-49CF-F88B-7F3C
+// uses-cert: stamp GOLD BAF8-7EC2-D598-832E
 boot_shell::EspResult<void> FakeEspOtaApi::markRunningValid()
 {
     ++state.calls.markValids;
     return boot_shell::statusOf(state.writeFaults.markValid);
 }
 
-// uses-cert: stamp GOLD FCBB-8A06-55A9-721D
+// uses-cert: stamp GOLD F723-E2E9-4C78-41A7
 boot_shell::EspResult<void> FakeEspOtaApi::markRunningInvalidAndReboot()
 {
     ++state.calls.markInvalids;
     return boot_shell::statusOf(state.writeFaults.markInvalid);
+}
+
+// uses-cert: stamp GOLD BA5D-322A-164A-EC84
+boot_shell::EspResult<boot_shell::EspCode> FakeImageState::runningImageState()
+    const
+{
+    return boot_shell::valueOf(state_.partitionFaults.imageState,
+                               state_.runningImage);
 }
 
 }  // namespace boot_shell_test

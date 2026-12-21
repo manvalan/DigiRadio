@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4C99-1194-89BB-B3DF
+// uses-cert: stamp-file GOLD 7EBB-33D7-E86D-59DA
 /// @file
 /// Decision of the boot loop guard on each boot and clearing on stability.
 
@@ -20,68 +20,96 @@ bool isAbnormal(ResetKind kind) noexcept
 
 }  // namespace
 
-// uses-cert: stamp GOLD 7EB3-FA79-56BC-B7D8
+// uses-cert: stamp GOLD FE24-7C58-B3D3-A73A
 BootLoopGuard::BootLoopGuard(IResetHistory& history,
                              std::uint8_t maxAbnormal) noexcept
     : history_(history), maxAbnormal_(maxAbnormal)
 {
 }
 
-// uses-cert: stamp GOLD 82BE-3BF6-5143-04DB
+/// Every boot stores the counter, even unchanged, so that a stored write is
+/// the proof of this boot. A counter that cannot be read leaves the boot at
+/// the limit, with no write.
+// uses-cert: stamp GOLD 927F-01A3-4FDD-42F1
 void BootLoopGuard::recordBoot() noexcept
 {
-    lastWrite_ = {};
+    historyError_ = {};
     action_ = GuardAction::ContinueBoot;
-    if (isAbnormal(history_.lastReset())) {
-        decideAbnormalBoot();
+    recorded_ = false;
+    const auto counted = history_.abnormalCount();
+    if (!counted.has_value()) {
+        recordFailure(counted.error());
+        action_ = GuardAction::GoToSafe;
+        return;
     }
+    if (isAbnormal(history_.lastReset())) {
+        decideAbnormalBoot(counted.value());
+    } else {
+        storeCount(counted.value());
+    }
+    recorded_ = historyError_.has_value();
 }
 
-// uses-cert: stamp GOLD 0983-DD1F-DADC-4794
+/// The count is cleared only when it holds something to clear.
+// uses-cert: stamp GOLD 2311-78FD-FD72-B209
 void BootLoopGuard::onStable() noexcept
 {
-    stable_ = true;
-    if (history_.abnormalCount() != 0) {
+    const auto counted = history_.abnormalCount();
+    if (!counted.has_value()) {
+        recordFailure(counted.error());
+    } else if (counted.value() != 0) {
         storeCount(0);
     }
 }
 
-/// Whether this boot has been marked stable.
-// uses-cert: stamp GOLD B29A-D4F8-2F75-1316
-bool BootLoopGuard::hasBeenStable() const noexcept
+/// Whether the counter write of this boot succeeded.
+// uses-cert: stamp GOLD AFAF-22EF-040E-020D
+bool BootLoopGuard::bootWasRecorded() const noexcept
 {
-    return stable_;
+    return recorded_;
 }
 
-// uses-cert: stamp GOLD 6FCE-2BEE-E77B-C157
+// uses-cert: stamp GOLD 5DD4-1647-9858-CE54
 GuardAction BootLoopGuard::action() const noexcept
 {
     return action_;
 }
 
-// uses-cert: stamp GOLD A77A-11AE-2E55-BB61
+// uses-cert: stamp GOLD 3A59-D405-066A-E9C6
 std::expected<void, HistoryError> BootLoopGuard::historyError() const noexcept
 {
-    return lastWrite_;
+    return historyError_;
 }
 
-// uses-cert: stamp GOLD 51DD-30A9-677F-2C27
-void BootLoopGuard::decideAbnormalBoot() noexcept
+/// Reaching the limit sends the boot to the safe image and starts the count
+/// over; any other abnormal boot adds one to the count.
+// uses-cert: stamp GOLD 95FD-32A2-AFC6-A5C4
+void BootLoopGuard::decideAbnormalBoot(std::uint8_t count) noexcept
 {
-    const std::uint8_t count = history_.abnormalCount();
     const bool reachesLimit = count + 1 >= maxAbnormal_;
     action_ = reachesLimit ? GuardAction::GoToSafe : GuardAction::ContinueBoot;
-    if (reachesLimit) {
-        storeCount(0);
-    } else {
-        storeCount(static_cast<std::uint8_t>(count + 1));
+    const std::uint8_t next = reachesLimit
+                                  ? std::uint8_t{0}
+                                  : static_cast<std::uint8_t>(count + 1);
+    storeCount(next);
+}
+
+// uses-cert: stamp GOLD 46C0-82D3-AF87-0164
+void BootLoopGuard::storeCount(std::uint8_t count) noexcept
+{
+    const auto written = history_.storeAbnormalCount(count);
+    if (!written.has_value()) {
+        recordFailure(written.error());
     }
 }
 
-// uses-cert: stamp GOLD 9864-3032-CE82-883A
-void BootLoopGuard::storeCount(std::uint8_t count) noexcept
+/// Keeps the first failure of the boot: a later success never hides it.
+// uses-cert: stamp GOLD 256D-7E31-F1DA-5980
+void BootLoopGuard::recordFailure(HistoryError error) noexcept
 {
-    lastWrite_ = history_.storeAbnormalCount(count);
+    if (historyError_.has_value()) {
+        historyError_ = std::unexpected(error);
+    }
 }
 
 }  // namespace boot

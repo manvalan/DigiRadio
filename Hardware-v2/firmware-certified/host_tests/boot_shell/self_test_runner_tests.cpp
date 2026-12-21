@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A05B-53FA-E47E-6DF6
+// uses-cert: stamp-file GOLD 9883-DE65-1CC0-6385
 /// @file
 /// Host tests of the self-test runner: each of the six checks records the
 /// outcome the board really shows, and a check that did not run stays NotRun.
@@ -9,6 +9,7 @@
 #include <gtest/gtest.h>
 
 #include "boot/boot_constants.hpp"
+#include "boot/boot_confirm_policy.hpp"
 #include "boot/boot_loop_guard.hpp"
 #include "boot/heartbeat_monitor.hpp"
 #include "boot/self_test_report.hpp"
@@ -41,7 +42,7 @@ using boot_shell_test::FakeHttpExchange;
 
 /// Fixture: the runner over fake sources, with a real HTTP server, probe,
 /// monitor and slot table, so that every check reads a real condition.
-// uses-cert: stamp GOLD D3F4-F5D8-1F40-70F2
+// uses-cert: stamp GOLD 3322-E969-A93D-82F9
 class SelfTestRunnerFixture : public boot_shell_test::OtaFixture {
 protected:
     /// Outcome the runner recorded for the check.
@@ -54,6 +55,15 @@ protected:
     /// Starts the HTTP server and expects success.
     // uses-cert: stamp GOLD 7D40-6510-DD9B-CEFF
     void startServer() { ASSERT_TRUE(rig_.server.start().has_value()); }
+
+    /// Runs this boot's guard decision with a counter write that succeeds,
+    /// as the start order does before the boot checks.
+    // uses-cert: stamp GOLD C50F-1355-AAA1-DD3D
+    void recordBootWithWrite()
+    {
+        records_.history.setLastReset(boot::ResetKind::Panic);
+        records_.guard.recordBoot();
+    }
 
     /// Installs a safe image on the other slot, as the safe build leaves it.
     // uses-cert: stamp GOLD 1E39-FF24-36AE-96FA
@@ -83,10 +93,11 @@ TEST_F(SelfTestRunnerFixture, EveryCheckIsNotRunBeforeARun)
 }
 
 /// On a healthy board the boot checks pass.
-// uses-cert: stamp GOLD E17C-30CE-953A-64C0
+// uses-cert: stamp GOLD 3C2E-7474-D936-80D4
 TEST_F(SelfTestRunnerFixture, HealthyBoardPassesTheBootChecks)
 {
     installSafeSlot();
+    recordBootWithWrite();
     runner_.runBootChecks();
     EXPECT_EQ(resultOf(CheckId::Nvs), CheckResult::Passed);
     EXPECT_EQ(resultOf(CheckId::GuardWrite), CheckResult::Passed);
@@ -124,12 +135,77 @@ TEST_F(SelfTestRunnerFixture, FailedCounterWriteFailsTheGuardCheck)
     EXPECT_EQ(resultOf(CheckId::GuardWrite), CheckResult::Failed);
 }
 
-/// Without a safe image on the other slot, the safe-slot check fails.
-// uses-cert: stamp GOLD 0C10-3B77-E99B-B722
-TEST_F(SelfTestRunnerFixture, MissingSafeSlotFailsItsCheck)
+/// Without a boot record, the guard check has no proof of a write yet.
+// uses-cert: stamp GOLD 1183-5983-AE4A-0E6F
+TEST_F(SelfTestRunnerFixture, GuardWriteIsNotRunWithoutABootRecord)
 {
+    installSafeSlot();
+    runner_.runBootChecks();
+    EXPECT_EQ(resultOf(CheckId::GuardWrite), CheckResult::NotRun);
+}
+
+/// A boot after a normal reset still stores the unchanged counter, so the
+/// guard check passes. Updated by the Architect's decision that every boot
+/// writes the counter; the earlier version expected NotRun here.
+// uses-cert: stamp GOLD 6C8E-B556-A9F8-4028
+TEST_F(SelfTestRunnerFixture, NormalBootRewritesTheCounterPassesGuardWrite)
+{
+    installSafeSlot();
+    records_.history.setLastReset(boot::ResetKind::Software);
+    records_.guard.recordBoot();
+    runner_.runBootChecks();
+    EXPECT_EQ(resultOf(CheckId::GuardWrite), CheckResult::Passed);
+}
+
+/// Without a safe image, the safe-slot check waits during the stability
+/// window: the image may still be placed there.
+// uses-cert: stamp GOLD 90A9-8E1D-708A-F578
+TEST_F(SelfTestRunnerFixture, MissingSafeSlotIsNotRunInsideTheWindow)
+{
+    runtime_.clock.setNowMs(boot::kMinimumStabilityWindowMs - 1);
+    runner_.runBootChecks();
+    EXPECT_EQ(resultOf(CheckId::SafeSlotPresent), CheckResult::NotRun);
+}
+
+/// Without a safe image once the window has passed, the check fails.
+// uses-cert: stamp GOLD 3643-9AC9-4DBD-EDE7
+TEST_F(SelfTestRunnerFixture, MissingSafeSlotFailsAfterTheWindow)
+{
+    runtime_.clock.setNowMs(boot::kMinimumStabilityWindowMs);
     runner_.runBootChecks();
     EXPECT_EQ(resultOf(CheckId::SafeSlotPresent), CheckResult::Failed);
+}
+
+/// A safe image present passes the check whatever the uptime.
+// uses-cert: stamp GOLD 34F2-A8AA-8617-71C5
+TEST_F(SelfTestRunnerFixture, SafeSlotPassesAfterTheWindowWhenPresent)
+{
+    installSafeSlot();
+    runtime_.clock.setNowMs(boot::kMinimumStabilityWindowMs + 1);
+    runner_.runBootChecks();
+    EXPECT_EQ(resultOf(CheckId::SafeSlotPresent), CheckResult::Passed);
+}
+
+/// A NotRun check keeps a mature, healthy image from being confirmed: only
+/// the other checks are passed here, the safe slot is still NotRun.
+// uses-cert: stamp GOLD E71F-EA23-36A9-815B
+TEST_F(SelfTestRunnerFixture, NotRunSafeSlotKeepsTheImageUnconfirmed)
+{
+    recordBootWithWrite();
+    runtime_.station.linkUp();
+    startServer();
+    runtime_.clock.setNowMs(boot::kMinimumStabilityWindowMs - 1);
+    runner_.runBootChecks();
+    runner_.runLiveChecks();
+    const boot::BootConfirmPolicy policy{boot::kStabilityWindowMs};
+    const boot::HealthSnapshot mature{
+        .uptimeMs = boot::kStabilityWindowMs,
+        .wifiConnected = true,
+        .httpResponding = true,
+        .taskStuck = false,
+        .historyWrite = boot::HistoryHealth::Ok};
+    EXPECT_EQ(policy.evaluate(mature, runner_.report()),
+              boot::ConfirmDecision::Wait);
 }
 
 /// With the link up and the server answering, the live checks pass.

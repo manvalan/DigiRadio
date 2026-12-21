@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7342-B199-EFB1-875E
+// uses-cert: stamp-file GOLD 846D-F55B-7084-6D0E
 /// @file
 /// In-memory fakes of the boot-path interfaces, shared by the host tests.
 #pragma once
@@ -65,7 +65,7 @@ private:
 };
 
 /// Reset history kept in memory, with switchable write failures.
-// uses-cert: stamp GOLD 1A24-B488-1E00-096F
+// uses-cert: stamp GOLD 9FE6-4324-71D8-2ACF
 class FakeResetHistory : public boot::IResetHistory {
 public:
     /// Binds the history to the shared call log.
@@ -92,10 +92,18 @@ public:
         return reset_;
     }
 
-    /// Abnormal resets in a row, as last stored.
-    // uses-cert: stamp GOLD 1D69-CCF8-14A7-57F7
-    [[nodiscard]] std::uint8_t abnormalCount() const noexcept override
+    /// Makes every later read of the counter fail.
+    // uses-cert: stamp GOLD 2A39-E797-27A1-7F89
+    void failReads() noexcept { readsFail_ = true; }
+
+    /// Abnormal resets in a row, as last stored, or a read failure.
+    [[nodiscard]] std::expected<std::uint8_t, boot::HistoryError>
+    // uses-cert: stamp GOLD 7293-17B3-6326-FFF4
+    abnormalCount() const noexcept override
     {
+        if (readsFail_) {
+            return std::unexpected(boot::HistoryError::ReadFailed);
+        }
         return count_;
     }
 
@@ -116,6 +124,7 @@ private:
     boot::ResetKind reset_ = boot::ResetKind::PowerOn;
     std::uint8_t count_ = 0;
     bool writesFail_ = false;
+    bool readsFail_ = false;
 };
 
 /// BOOT button that always reads the same level.

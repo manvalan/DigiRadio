@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9FA9-13D9-9CC4-C894
+// uses-cert: stamp-file GOLD D804-8742-E18C-8BD6
 /// @file
 /// Constants used only by the host tests of the boot core.
 #pragma once
@@ -35,5 +35,8 @@ constexpr std::uint32_t kSampleUptimeMs = 700000;
 
 /// Length of the safe image on the sample board.
 constexpr std::size_t kSafeSlotSample = 1;
+
+/// Rounds of beats and queries the cross-thread heartbeat tests run.
+constexpr std::uint32_t kConcurrentRounds = 20000;
 
 }  // namespace boot_test

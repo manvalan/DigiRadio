@@ -1,8 +1,10 @@
-// uses-cert: stamp-file GOLD 2204-40CE-B048-652B
+// uses-cert: stamp-file GOLD 8366-540A-C2F6-4E8E
 /// @file
 /// Registration, heartbeats and stuck-task query of the heartbeat monitor.
 
 #include "boot/heartbeat_monitor.hpp"
+
+#include <mutex>
 
 namespace boot {
 
@@ -18,10 +20,11 @@ std::uint32_t silenceMs(std::uint32_t nowMs, std::uint32_t lastBeatMs) noexcept
 
 }  // namespace
 
-// uses-cert: stamp GOLD 7E41-49A6-CB4E-CE56
+// uses-cert: stamp GOLD A3C9-52A5-44EF-E930
 std::expected<void, MonitorError> HeartbeatMonitor::registerTask(
     TaskId task, std::uint32_t nowMs) noexcept
 {
+    const std::lock_guard<std::mutex> lock(mutex_);
     if (findEntry(task).has_value()) {
         return std::unexpected(MonitorError::AlreadyRegistered);
     }
@@ -33,10 +36,11 @@ std::expected<void, MonitorError> HeartbeatMonitor::registerTask(
     return {};
 }
 
-// uses-cert: stamp GOLD C88F-E43D-EA27-88C6
+// uses-cert: stamp GOLD 6974-A39E-C79C-15ED
 std::expected<void, MonitorError> HeartbeatMonitor::beat(
     TaskId task, std::uint32_t nowMs) noexcept
 {
+    const std::lock_guard<std::mutex> lock(mutex_);
     const std::optional<std::size_t> position = findEntry(task);
     if (!position.has_value()) {
         return std::unexpected(MonitorError::UnknownTask);
@@ -45,9 +49,10 @@ std::expected<void, MonitorError> HeartbeatMonitor::beat(
     return {};
 }
 
-// uses-cert: stamp GOLD E7DF-57DE-5B0F-50F1
+// uses-cert: stamp GOLD 8FBF-006C-F611-62C3
 bool HeartbeatMonitor::anyStuck(std::uint32_t nowMs) const noexcept
 {
+    const std::lock_guard<std::mutex> lock(mutex_);
     for (std::size_t position = 0; position < count_; ++position) {
         if (silenceMs(nowMs, entries_[position].lastBeatMs)
             > kHeartbeatTimeoutMs) {
@@ -57,7 +62,7 @@ bool HeartbeatMonitor::anyStuck(std::uint32_t nowMs) const noexcept
     return false;
 }
 
-// uses-cert: stamp GOLD F3AA-4B2A-0DF1-B873
+// uses-cert: stamp GOLD BD00-1340-397D-64CA
 std::optional<std::size_t> HeartbeatMonitor::findEntry(
     TaskId task) const noexcept
 {

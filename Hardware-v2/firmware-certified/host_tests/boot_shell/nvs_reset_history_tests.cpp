@@ -1,8 +1,9 @@
-// uses-cert: stamp-file GOLD CE19-A423-4BBD-E143
+// uses-cert: stamp-file GOLD 9DD0-1D50-A424-A0F5
 /// @file
 /// Tests of the reset history: the reset kind from the chip code, and the
 /// abnormal-reset counter in the boot guard's NVS namespace only.
 #include <cstdint>
+#include <expected>
 #include <string>
 
 #include <gtest/gtest.h>
@@ -22,7 +23,7 @@ using boot::HistoryError;
 using boot::ResetKind;
 
 /// Test fixture: a history over the fake reset and NVS seams.
-// uses-cert: stamp GOLD 99A3-2B51-092E-F7F8
+// uses-cert: stamp GOLD 11A8-6E64-FA33-5214
 class HistoryTest : public ::testing::Test {
 public:
     /// Reset seam, set by the test to the chip code it wants.
@@ -35,8 +36,8 @@ public:
     boot_shell::NvsResetHistory history_{reset_, nvs_};
 
     /// Reads the counter back through the history.
-    // uses-cert: stamp GOLD 2CA7-51E1-86EF-F60E
-    [[nodiscard]] std::uint8_t storedCount()
+    // uses-cert: stamp GOLD CADA-6E4B-D995-39E3
+    [[nodiscard]] std::expected<std::uint8_t, HistoryError> storedCount()
     {
         return history_.abnormalCount();
     }
@@ -65,33 +66,56 @@ TEST_F(HistoryTest, PowerOnChipCodeIsPowerOn)
     EXPECT_EQ(history_.lastReset(), ResetKind::PowerOn);
 }
 
-// uses-cert: stamp GOLD FABD-8C48-BA1F-8B0D
+// uses-cert: stamp GOLD 6BB0-1CBF-7849-3386
 TEST_F(HistoryTest, AbnormalCountIsZeroWhenNothingIsStored)
 {
-    EXPECT_EQ(storedCount(), boot_shell::kNoStoredCount);
+    EXPECT_EQ(storedCount().value(), boot_shell::kNoStoredCount);
 }
 
-// uses-cert: stamp GOLD A5B8-8342-9600-98C3
+// uses-cert: stamp GOLD 87BF-F0B6-DB6F-5935
 TEST_F(HistoryTest, StoredCountIsReadBack)
 {
     EXPECT_TRUE(storeKnownCount().has_value());
-    EXPECT_EQ(storedCount(), boot_shell_test::kStoredCount);
+    EXPECT_EQ(storedCount().value(), boot_shell_test::kStoredCount);
 }
 
-// uses-cert: stamp GOLD C114-B110-54B2-E51A
-TEST_F(HistoryTest, FailedOpenReadsAsZero)
+/// A namespace that does not exist yet means no counter has been stored.
+// uses-cert: stamp GOLD 9D06-1232-7B5E-0A75
+TEST_F(HistoryTest, MissingNamespaceReadsAsZero)
+{
+    nvs_.state.faults.open = boot_shell::kEspErrNotFound;
+    EXPECT_EQ(storedCount().value(), boot_shell::kNoStoredCount);
+}
+
+/// A namespace that fails to open is a read failure, never a zero count.
+// uses-cert: stamp GOLD FB60-E28A-A2CA-EE92
+TEST_F(HistoryTest, FailedOpenIsReadFailed)
 {
     static_cast<void>(storeKnownCount());
     nvs_.state.faults.open = boot_shell_test::kEspErrNvsFailed;
-    EXPECT_EQ(storedCount(), boot_shell::kNoStoredCount);
+    const auto counted = storedCount();
+    ASSERT_FALSE(counted.has_value());
+    EXPECT_EQ(counted.error(), HistoryError::ReadFailed);
 }
 
-// uses-cert: stamp GOLD E50B-D82B-BF34-113B
-TEST_F(HistoryTest, FailedReadReadsAsZero)
+/// A value that fails to read is a read failure, never a zero count.
+// uses-cert: stamp GOLD 4A20-C9C7-6BA7-E6D7
+TEST_F(HistoryTest, FailedReadIsReadFailed)
 {
     static_cast<void>(storeKnownCount());
     nvs_.state.faults.get = boot_shell_test::kEspErrNvsFailed;
-    EXPECT_EQ(storedCount(), boot_shell::kNoStoredCount);
+    const auto counted = storedCount();
+    ASSERT_FALSE(counted.has_value());
+    EXPECT_EQ(counted.error(), HistoryError::ReadFailed);
+}
+
+/// A key that was never written reads as zero: the storage works, the value
+/// is simply absent.
+// uses-cert: stamp GOLD C256-30D3-EA5A-53D8
+TEST_F(HistoryTest, MissingKeyReadsAsZero)
+{
+    nvs_.state.faults.get = boot_shell::kEspErrNotFound;
+    EXPECT_EQ(storedCount().value(), boot_shell::kNoStoredCount);
 }
 
 // uses-cert: stamp GOLD 7395-2E3E-762C-249E
