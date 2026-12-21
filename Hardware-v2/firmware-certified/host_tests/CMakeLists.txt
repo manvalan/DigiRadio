@@ -14,7 +14,10 @@ FetchContent_MakeAvailable(googletest)
 add_library(core
   ../components/core/src/identity.cpp
   ../components/core/src/firmware_version.cpp
-  ../components/core/src/crc32.cpp)
+  ../components/core/src/crc32.cpp
+  ../components/core/src/json/token.cpp
+  ../components/core/src/json/number.cpp
+  ../components/core/src/json/recognize.cpp)
 target_include_directories(core PUBLIC ../components/core/include)
 
 add_executable(core_tests core_tests.cpp)
@@ -56,6 +59,10 @@ add_test(NAME secret_tests COMMAND secret_tests)
 add_executable(firmware_version_tests core/firmware_version_tests.cpp)
 target_link_libraries(firmware_version_tests PRIVATE core GTest::gtest_main)
 add_test(NAME firmware_version_tests COMMAND firmware_version_tests)
+
+add_executable(json_tests core/json_scalar_tests.cpp)
+target_link_libraries(json_tests PRIVATE core GTest::gtest_main)
+add_test(NAME json_tests COMMAND json_tests)
 
 add_library(boot_core
   ../components/boot_core/src/safe_image_scanner.cpp
