@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FE4E-5AD7-3CC2-1CA8
+// uses-cert: stamp-file GOLD 76C5-FE6B-3850-A1BF
 /// @file
 /// Host tests of the power rails, run through the GPIO pin fake.
 
@@ -34,19 +34,14 @@ const ExplicitCommand kCommand =
     CommandAuthority::fromCommand(
         CommandKeyForTests::make(), CommandSource::Http);
 
-/// Whether code outside the gate can call disableAnalog().
-template <typename T>
-// uses-cert: stamp GOLD F288-F4D1-F951-CF93
-concept CanDisableDirectly = requires(T& rails) { rails.disableAnalog(); };
-
 /// Whether code outside the gate can call forceOff().
 template <typename T>
-// uses-cert: stamp GOLD EA26-E10D-CD2A-B2F6
+// uses-cert: stamp GOLD 4EE9-888A-0B0E-33BF
 concept CanForceOffDirectly = requires(T& rails) { rails.forceOff(); };
 
 /// Whether code outside the gate can call enableAnalog().
 template <typename T>
-// uses-cert: stamp GOLD 297F-4BC8-F82D-1DC0
+// uses-cert: stamp GOLD B043-E69C-8E7F-551F
 concept CanEnableDirectly = requires(T& rails) {
     rails.enableAnalog(kCommand, kPowerOnMs);
 };
@@ -54,7 +49,6 @@ concept CanEnableDirectly = requires(T& rails) {
 // Only the gate may switch the domain: it floats the analog pins before
 // cutting the power and refuses to power on during an OTA.
 static_assert(!CanEnableDirectly<PowerRails>);
-static_assert(!CanDisableDirectly<PowerRails>);
 static_assert(!CanForceOffDirectly<PowerRails>);
 
 }  // namespace

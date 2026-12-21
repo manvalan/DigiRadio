@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2D3D-69A6-10BB-B32B
+// uses-cert: stamp-file GOLD F66B-348A-A0D9-AB5A
 /// @file
 /// Ordering of the analog power switch and the pins wired to the domain.
 #include "platform/analog_gate.hpp"
@@ -43,13 +43,13 @@ PlatformStatus AnalogGate::bootSafe()
     return off.has_value() ? released : off;
 }
 
-// uses-cert: stamp GOLD DCFB-53F8-A4E2-8D51
+// uses-cert: stamp GOLD 71D3-A52B-B4F5-23A8
 PlatformStatus AnalogGate::shutDown()
 {
     const std::lock_guard held{writer_};
     record_.withdrawPins();
     const PlatformStatus released = releaseAll(analogPins_);
-    const PlatformStatus off = rails_.disableAnalog();
+    const PlatformStatus off = rails_.forceOff();
     return released.has_value() ? off : released;
 }
 

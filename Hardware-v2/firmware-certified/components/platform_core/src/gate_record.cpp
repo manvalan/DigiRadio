@@ -1,58 +1,60 @@
-// uses-cert: stamp-file GOLD DE22-5F00-5782-348F
+// uses-cert: stamp-file GOLD E205-8605-C61E-99E4
 /// @file
 /// Bookkeeping of the analog gate.
 #include "platform/gate_record.hpp"
 
 namespace platform {
 
-// uses-cert: stamp GOLD 7147-7A60-AD8F-0020
+// uses-cert: stamp GOLD 5FDC-48BB-77E8-61DC
 void GateRecord::withdrawPins() noexcept
 {
-    pinsWithdrawn_ = true;
+    grant_ = PinGrant::Withdrawn;
 }
 
-// uses-cert: stamp GOLD AD42-6083-3190-DA84
+// uses-cert: stamp GOLD 1088-2193-F50E-544F
 bool GateRecord::pinsWithdrawn() const noexcept
 {
-    return pinsWithdrawn_;
+    return grant_ == PinGrant::Withdrawn;
 }
 
-// uses-cert: stamp GOLD 64B0-8F3E-C0C5-2B62
+// uses-cert: stamp GOLD 44A4-EDEB-0BF9-90FA
 void GateRecord::notePoweredOn(PowerChange change) noexcept
 {
-    cutByOta_ = false;
+    cut_ = OtaCut::None;
     if (change == PowerChange::PoweredOn) {
         ++powerCycles_;
     }
-    pinsWithdrawn_ = false;
+    grant_ = PinGrant::Granted;
 }
 
-// uses-cert: stamp GOLD CB2D-716C-8C24-D19E
+// uses-cert: stamp GOLD 454D-13FF-B4BB-6DEE
 void GateRecord::lockForOta(const PowerRails& rails) noexcept
 {
-    otaLocked_ = true;
-    cutByOta_ = cutByOta_ || rails.analogEnabled();
+    ota_ = OtaLock::Locked;
+    if (rails.analogEnabled()) {
+        cut_ = OtaCut::Cut;
+    }
 }
 
-// uses-cert: stamp GOLD 9C67-4108-CDE3-9820
+// uses-cert: stamp GOLD 8B42-64C0-4002-7111
 void GateRecord::unlockAfterOta() noexcept
 {
-    otaLocked_ = false;
+    ota_ = OtaLock::Open;
 }
 
-// uses-cert: stamp GOLD 3C92-CE7E-8FD7-9BA9
+// uses-cert: stamp GOLD 203E-68E4-BA85-CDD8
 bool GateRecord::otaLocked() const noexcept
 {
-    return otaLocked_;
+    return ota_ == OtaLock::Locked;
 }
 
-// uses-cert: stamp GOLD 4526-7CEF-CFD9-BBF0
+// uses-cert: stamp GOLD C228-BC6D-BD25-8497
 bool GateRecord::heldOffByOta() const noexcept
 {
-    return otaLocked_ || cutByOta_;
+    return ota_ == OtaLock::Locked || cut_ == OtaCut::Cut;
 }
 
-// uses-cert: stamp GOLD CE42-B4C0-943F-0643
+// uses-cert: stamp GOLD 4C57-1FA8-7A3B-0085
 std::uint32_t GateRecord::powerCycles() const noexcept
 {
     return powerCycles_;

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0105-60C5-68BE-9DBD
+// uses-cert: stamp-file GOLD BA55-B0A0-2CD8-EEC2
 /// @file
 /// What the analog gate remembers beside the state of the power switch.
 #pragma once
@@ -18,9 +18,33 @@ enum class PowerChange : std::uint8_t {
     PoweredOn,
 };
 
+/// Whether the analog pins may be used, as far as the gate knows.
+enum class PinGrant : std::uint8_t {
+    /// The pins were floated; no one may drive them until a power-on.
+    Withdrawn,
+    /// The pins were not floated since the latest power-on command.
+    Granted,
+};
+
+/// Whether an OTA forbids powering the domain on.
+enum class OtaLock : std::uint8_t {
+    /// Power-on commands are accepted.
+    Open,
+    /// Power-on commands are refused.
+    Locked,
+};
+
+/// Whether an OTA took the domain off.
+enum class OtaCut : std::uint8_t {
+    /// No OTA found the domain on since it was last powered.
+    None,
+    /// An OTA found the domain on, and nothing powered it since.
+    Cut,
+};
+
 /// The OTA lock, the grant on the pins and the count of power-ons. Only the
 /// gate writes it; any task may read it meanwhile.
-// uses-cert: stamp GOLD 9DA1-0C49-928E-C49E
+// uses-cert: stamp GOLD C0B2-3FFA-B303-055E
 class GateRecord {
 public:
     /// Refuses the use of the analog pins until a power-on.
@@ -50,14 +74,14 @@ public:
     [[nodiscard]] std::uint32_t powerCycles() const noexcept;
 
 private:
-    /// True while an OTA forbids power-on.
-    std::atomic<bool> otaLocked_{false};
-    /// True when an OTA found the domain on, until it is powered again.
-    std::atomic<bool> cutByOta_{false};
+    /// Locked while an OTA forbids power-on.
+    std::atomic<OtaLock> ota_{OtaLock::Open};
+    /// Cut when an OTA found the domain on, until it is powered again.
+    std::atomic<OtaCut> cut_{OtaCut::None};
     /// Off-to-on transitions since boot.
     std::atomic<std::uint32_t> powerCycles_{0};
-    /// True from the floating of the pins until the next power-on command.
-    std::atomic<bool> pinsWithdrawn_{false};
+    /// Withdrawn from the floating of the pins to the next power-on.
+    std::atomic<PinGrant> grant_{PinGrant::Granted};
 };
 
 }  // namespace platform
