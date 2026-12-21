@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 42D0-F6D0-1C92-89CC
+// uses-cert: stamp-file GOLD C2A9-4500-9A23-D722
 /// @file
 /// Fields of the health card, in the order the endpoint sends them.
 
@@ -60,6 +60,8 @@ constexpr auto kBleNames = std::to_array<std::string_view>({
     kJsonBleLocked,
     kJsonBleStopped,
 });
+static_assert(kBleNames.size()
+              == std::to_underlying(BleStatus::Stopped) + 1U);
 
 /// Names of the states of the Bluetooth module, in the order of BtStatus.
 constexpr auto kBtNames = std::to_array<std::string_view>({
@@ -74,6 +76,7 @@ constexpr auto kBtNames = std::to_array<std::string_view>({
     kJsonBtSettingsRefused,
     kJsonBtStopped,
 });
+static_assert(kBtNames.size() == std::to_underlying(BtStatus::Stopped) + 1U);
 
 /// Looks up a name in a table indexed by the value of an enum class.
 template <typename Enum, std::size_t Count>
