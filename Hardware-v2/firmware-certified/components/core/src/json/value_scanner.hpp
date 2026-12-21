@@ -45,7 +45,7 @@ private:
 
 /// Reads values from the front of a text. The recursion is as deep as the
 /// containers that are open, which the depth limit bounds.
-// uses-cert: stamp GOLD C4DF-9A6D-C5A3-149A
+// uses-cert: stamp GOLD 837D-1745-E74B-ECD4
 class ValueScanner {
 public:
     /// Scanner at the start of a text; the limits must outlive it.

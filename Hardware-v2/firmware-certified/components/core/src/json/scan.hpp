@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C8C3-BCD9-CEB6-2D11
+// uses-cert: stamp-file GOLD C289-BCCD-B86D-0286
 /// @file
 /// Steps of the recogniser. A step reads from the front of the text still
 /// to be read and moves it forward.
@@ -44,5 +44,10 @@ using Character = std::expected<char32_t, SyntaxError>;
 /// Reads a whole string and returns its content, still escaped.
 [[nodiscard]] std::expected<std::string_view, SyntaxError> scanString(
     std::string_view &rest);
+
+/// Whether one of the members, an accepted text that starts at the first
+/// name of an object, is called like the given string content.
+[[nodiscard]] bool isNameUsed(std::string_view members,
+                              std::string_view name);
 
 }  // namespace core::json::detail

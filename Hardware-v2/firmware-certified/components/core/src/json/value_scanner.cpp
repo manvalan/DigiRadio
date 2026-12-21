@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9179-154C-96F3-0DC8
+// uses-cert: stamp-file GOLD 9F5A-1FE1-6DB3-E08C
 /// @file
 /// Objects, arrays and the choice of what a value is.
 
@@ -79,12 +79,17 @@ Step ValueScanner::item(char close, std::string_view written)
     return close == kObjectClose ? member(written) : value();
 }
 
-// uses-cert: stamp GOLD 38EE-E74F-24C6-D5CE
+// uses-cert: stamp GOLD 8135-2F8F-13EB-DCE0
 Step ValueScanner::member(std::string_view written)
 {
+    const std::string_view before =
+        written.substr(0, written.size() - rest_.size());
     const auto name = scanString(rest_);
     if (!name) {
         return std::unexpected(name.error());
+    }
+    if (isNameUsed(before, *name)) {
+        return std::unexpected(SyntaxError::DuplicateKey);
     }
     skipWhitespace(rest_);
     return expectToken(rest_, kNameSeparator).and_then([this] {
