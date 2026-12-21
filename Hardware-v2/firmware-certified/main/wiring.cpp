@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AEA0-40D8-3E26-41BC
+// uses-cert: stamp-file GOLD 7E4F-4496-5D95-AA48
 /// @file
 /// Construction of the boot path groups, in dependency order, and the start
 /// of the boot once every group exists.
@@ -8,6 +8,30 @@
 #include "firmware_constants.hpp"
 
 namespace firmware {
+
+namespace {
+
+/// Collaborators of the Wi-Fi sampling task: the station is its work, and
+/// it beats in the monitor of the link.
+// uses-cert: stamp GOLD 0F40-99ED-B273-8D9E
+boot_shell::PeriodicParts wifiParts(Link& link,
+                                    const boot::IRunCondition& run)
+{
+    return boot_shell::PeriodicParts{link.station, link.monitor, link.clock,
+                                     link.delay, run};
+}
+
+/// Identity, size and period of the Wi-Fi sampling task.
+// uses-cert: stamp GOLD 9F11-01EF-0378-DAF9
+boot_shell::PeriodicPlan wifiPlan()
+{
+    return boot_shell::PeriodicPlan{
+        boot_shell::kWifiTaskId, boot_shell::kWifiTaskName,
+        boot_shell::kWifiTaskStackWords, boot_shell::kWifiTaskPriority,
+        boot_shell::kWifiSamplePeriodMs};
+}
+
+}  // namespace
 
 /// The state is built from the seams it reads and writes through.
 // uses-cert: stamp GOLD 0F81-8B87-0692-0F18
@@ -59,7 +83,7 @@ Diagnostics::Diagnostics(StorageSeams& storage, Persistence& persistence,
 
 /// The health source is bound to the bridge of the web side, so that the
 /// health route answers from the same source the confirm policy reads.
-// uses-cert: stamp GOLD 012D-9BA6-823B-BD54
+// uses-cert: stamp GOLD C76C-28F6-E8C2-05B4
 Supervision::Supervision(SupervisionParts parts)
     : image(parts.storage.ota),
       health(boot_shell::LiveSources{parts.link.clock, parts.link.station,
@@ -79,7 +103,8 @@ Supervision::Supervision(SupervisionParts parts)
       confirm(parts.link.tasks,
               boot_shell::ConfirmTaskParts{
                   app, parts.link.monitor, parts.link.clock,
-                  parts.link.delay, run})
+                  parts.link.delay, run}),
+      wifiTask(parts.link.tasks, wifiParts(parts.link, run), wifiPlan())
 {
     parts.web.bridge.bind(health);
 }
@@ -105,9 +130,9 @@ void initStorage(StorageSeams& storage)
 }
 
 /// Runs the start order, then reads the slots once, runs the boot checks and
-/// starts the confirm task. The confirm task starts only when the boot
+/// starts the Wi-Fi and confirm tasks. They start only when the boot
 /// continued in this image.
-// uses-cert: stamp GOLD 93FB-EC5B-8F96-B72F
+// uses-cert: stamp GOLD 5E4B-71A8-EE66-F7A2
 void runBoot(Board& board)
 {
     initStorage(board.seams.storage);
@@ -115,6 +140,7 @@ void runBoot(Board& board)
     if (!outcome || *outcome == boot::StartOutcome::SafeRequested) {
         return;
     }
+    static_cast<void>(board.supervision.wifiTask.start());
     static_cast<void>(board.supervision.health.refreshSlotFacts());
     board.diagnostics.checks.runBootChecks();
     static_cast<void>(board.supervision.confirm.start());

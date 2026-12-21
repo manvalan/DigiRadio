@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D811-5009-CD0C-5124
+// uses-cert: stamp-file GOLD 05B3-B204-75CE-3B69
 /// @file
 /// Composition root of the boot path: the ESP-IDF seams, the boot classes and
 /// the order in which they are wired. Each group is built from the groups
@@ -34,7 +34,9 @@
 #include "boot_shell/idf_task_api.hpp"
 #include "boot_shell/idf_wifi_api.hpp"
 #include "boot_shell/nvs_reset_history.hpp"
+#include "boot_shell/periodic_task.hpp"
 #include "boot_shell/permanent_run.hpp"
+#include "boot_shell/task_constants.hpp"
 #include "boot_shell/safe_wifi_credentials.hpp"
 #include "boot_shell/self_test_runner.hpp"
 #include "boot_shell/wifi_station.hpp"
@@ -165,8 +167,8 @@ struct SupervisionParts {
 };
 
 /// Decisions of the boot: the health source, the application, the stop
-/// condition of the confirm loop and the confirm task.
-// uses-cert: stamp GOLD 4A76-D2EB-1085-D92D
+/// condition of the loops, the confirm task and the Wi-Fi sampling task.
+// uses-cert: stamp GOLD 1FF3-E344-BBB3-A858
 struct Supervision {
     /// Builds the decisions over the parts they are given.
     explicit Supervision(SupervisionParts parts);
@@ -181,6 +183,9 @@ struct Supervision {
     boot_shell::PermanentRun run;
     /// Confirm loop, started as a task of the system.
     boot_shell::ConfirmTask confirm;
+    /// Wi-Fi sampling loop, its own supervised task: it joins again a lost
+    /// link, whatever the confirm task is doing.
+    boot_shell::PeriodicTask wifiTask;
 };
 
 /// The three groups of ESP-IDF seams, built first and kept for the whole
