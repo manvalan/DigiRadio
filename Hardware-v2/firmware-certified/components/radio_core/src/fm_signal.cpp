@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D3AA-73D3-52ED-A81C
+// uses-cert: stamp-file GOLD 42B3-A57B-32A3-59E3
 /// @file
 /// Reading of the FM_RSQ_STATUS reply.
 
@@ -57,6 +57,12 @@ FmSignal readFields(std::span<const std::uint8_t> payload) noexcept
 }
 
 }  // namespace
+
+// uses-cert: stamp GOLD 0E91-3301-2296-1B48
+bool stcReached(const SiReply& reply) noexcept
+{
+    return (reply.status().front() & kStatusStcInt) != 0;
+}
 
 // uses-cert: stamp GOLD D4C8-CF7C-992F-05A0
 RadioResult<FmSignal> parseFmRsq(const SiReply& reply) noexcept

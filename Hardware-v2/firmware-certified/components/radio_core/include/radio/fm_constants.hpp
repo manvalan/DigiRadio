@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 38A9-5E9F-7BE3-FB75
+// uses-cert: stamp-file GOLD C71E-3CBB-A843-F686
 /// @file
 /// Numbers of the FM side of the Si4684 (Silicon Labs AN649).
 #pragma once
@@ -53,5 +53,8 @@ constexpr std::uint8_t kFmRsqAfcRailBit = 0x02;
 
 /// Unit of FREQOFF, in ppm.
 constexpr int kFmFreqOffPpm = 2;
+
+/// STATUS0 bit that says a tune or seek is complete (STCINT).
+constexpr std::uint8_t kStatusStcInt = 0x01;
 
 }  // namespace radio

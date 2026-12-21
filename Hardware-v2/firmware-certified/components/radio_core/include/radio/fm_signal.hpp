@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8F51-8E24-42AE-75B9
+// uses-cert: stamp-file GOLD 84EA-54B6-93AC-897E
 /// @file
 /// Signal quality of the tuned FM channel, read from the chip reply.
 #pragma once
@@ -33,5 +33,8 @@ struct FmSignal {
 /// Reads a FM_RSQ_STATUS reply. NotReady or CommandRejected as the status
 /// says; BadReply when the payload ends before SNR.
 [[nodiscard]] RadioResult<FmSignal> parseFmRsq(const SiReply& reply) noexcept;
+
+/// True when STCINT is set: the last tune or seek has finished.
+[[nodiscard]] bool stcReached(const SiReply& reply) noexcept;
 
 }  // namespace radio

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D682-4236-8300-8D4F
+// uses-cert: stamp-file GOLD 6859-6958-4473-990A
 /// @file
 /// Host tests of the reading of the FM signal quality.
 
@@ -71,4 +71,16 @@ TEST(FmSignal, BusyReplyIsNotReady)
     const auto signal = read(radio_test::kRsqBusyReply);
     ASSERT_FALSE(signal.has_value());
     EXPECT_EQ(signal.error(), radio::RadioError::NotReady);
+}
+
+/// STCINT is bit 0 of STATUS0.
+// uses-cert: stamp GOLD F40A-3171-F5FC-B5D9
+TEST(FmSignal, StcReachedFollowsStatus0)
+{
+    const auto done = radio::SiReply::parse(radio_test::kRsqReply);
+    const auto pending = radio::SiReply::parse(radio_test::kRsqRailReply);
+    ASSERT_TRUE(done.has_value());
+    ASSERT_TRUE(pending.has_value());
+    EXPECT_TRUE(radio::stcReached(*done));
+    EXPECT_FALSE(radio::stcReached(*pending));
 }
