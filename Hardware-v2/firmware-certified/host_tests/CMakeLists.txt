@@ -1177,3 +1177,29 @@ target_include_directories(radio_brief_tests PRIVATE radio_core)
 target_link_libraries(radio_brief_tests PRIVATE radio_core GTest::gtest_main
   Threads::Threads)
 add_test(NAME radio_brief_tests COMMAND radio_brief_tests)
+
+add_library(radio_api
+  ../components/radio_api/src/port_failure_map.cpp
+  ../components/radio_api/src/tuner_view_map.cpp
+  ../components/radio_api/src/tuner_control_adapter.cpp)
+target_include_directories(radio_api PUBLIC
+  ../components/radio_api/include)
+target_link_libraries(radio_api PUBLIC radio_core net_api)
+
+add_executable(port_failure_map_tests radio_api/port_failure_map_tests.cpp)
+target_link_libraries(port_failure_map_tests PRIVATE radio_api
+  GTest::gtest_main)
+add_test(NAME port_failure_map_tests COMMAND port_failure_map_tests)
+
+add_executable(tuner_view_map_tests radio_api/tuner_view_map_tests.cpp)
+target_link_libraries(tuner_view_map_tests PRIVATE radio_api
+  GTest::gtest_main)
+add_test(NAME tuner_view_map_tests COMMAND tuner_view_map_tests)
+
+add_executable(tuner_control_adapter_tests
+  radio_api/tuner_control_adapter_tests.cpp)
+target_include_directories(tuner_control_adapter_tests PRIVATE radio_core)
+target_link_libraries(tuner_control_adapter_tests PRIVATE radio_api
+  GTest::gtest_main)
+add_test(NAME tuner_control_adapter_tests
+  COMMAND tuner_control_adapter_tests)
