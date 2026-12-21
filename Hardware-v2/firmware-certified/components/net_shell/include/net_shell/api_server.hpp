@@ -1,9 +1,9 @@
-// uses-cert: stamp-file GOLD CED0-2C2F-CB42-99F5
+// uses-cert: stamp-file GOLD F21E-D6DF-55D5-6115
 /// @file
 /// Registers the application API on the HTTP server of the boot path.
 ///
 /// Composition, in the composition root: build the ports, the command gate
-/// (api::HttpCommandGate) and the ten endpoints of net_api, pass them in an
+/// (api::HttpCommandGate) and the eleven endpoints of net_api, pass them in an
 /// ApiEndpoints to an ApiServer over the same IEspHttpApi as the boot
 /// HttpServer, and call start() only after the boot HttpServer has started:
 /// this class never starts the server, it only adds routes to it. Everything
@@ -41,7 +41,7 @@ struct TunerApiEndpoints {
 };
 
 /// The endpoints of the saved stations.
-// uses-cert: stamp GOLD 04CF-537F-9119-FE41
+// uses-cert: stamp GOLD 675B-F065-677B-E0E1
 struct StationApiEndpoints {
     /// GET the list and POST a station.
     boot::IEndpoint& list;
@@ -49,6 +49,8 @@ struct StationApiEndpoints {
     boot::IEndpoint& remove;
     /// POST a move.
     boot::IEndpoint& reorder;
+    /// POST the reset of an unreadable list.
+    boot::IEndpoint& reset;
 };
 
 /// The endpoints of the application API, grouped by topic.

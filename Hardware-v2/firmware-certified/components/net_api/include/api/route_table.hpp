@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 697B-390F-C0FD-1DEF
+// uses-cert: stamp-file GOLD FBB6-66A5-C586-3C06
 /// @file
 /// The routes of the application API: path, method and the command each one
 /// needs. The static checks keep a GET from ever changing state.
@@ -50,6 +50,8 @@ constexpr std::array<ApiRoute, kApiRouteCount> kApiRouteTable{{
     {kStationsRemovePath, boot::HttpMethod::Post,
      commands::CommandId::StationsWrite},
     {kStationsReorderPath, boot::HttpMethod::Post,
+     commands::CommandId::StationsWrite},
+    {kStationsResetPath, boot::HttpMethod::Post,
      commands::CommandId::StationsWrite},
     {kDiagPath, boot::HttpMethod::Get, commands::CommandId::Diag},
 }};

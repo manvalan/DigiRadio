@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6A8E-97E4-C378-64BD
+// uses-cert: stamp-file GOLD 5830-ACA9-2A57-629D
 /// @file
 /// ApiServer over the fake HTTP seam.
 #include <gtest/gtest.h>
@@ -13,6 +13,7 @@
 #include "api/diag_endpoint.hpp"
 #include "api/route_table.hpp"
 #include "api/station_endpoints.hpp"
+#include "api/station_reset_endpoint.hpp"
 #include "api/tuner_command_endpoints.hpp"
 #include "api/tuner_query_endpoints.hpp"
 #include "audio_test_profile.hpp"
@@ -22,6 +23,7 @@
 #include "fake_boot_parts.hpp"
 #include "fake_diag_source.hpp"
 #include "fake_esp_http_api.hpp"
+#include "fake_station_reset.hpp"
 #include "fake_station_store.hpp"
 #include "fake_tuner_control.hpp"
 #include "net_shell/api_server.hpp"
@@ -39,16 +41,18 @@ using net_shell_test::kFakeOfRow;
 using net_shell_test::kListFake;
 using net_shell_test::kRemoveFake;
 using net_shell_test::kReorderFake;
+using net_shell_test::kResetFake;
 using net_shell_test::kPlayFake;
 using net_shell_test::kProfileFake;
 using net_shell_test::kSeekFake;
 
 /// The fake ports and gate under the real endpoints.
-// uses-cert: stamp GOLD D76B-E69F-1365-8B4F
+// uses-cert: stamp GOLD 7B87-ECB4-EF99-9227
 struct Ports {
     api_test::FakeTunerControl tuner;
     api_test::FakeAudioControl audio;
     api_test::FakeStationStore stations;
+    api_test::FakeStationReset reset;
     api_test::FakeDiagSource diag;
     api_test::FakeCommandGate gate;
 };
@@ -74,23 +78,25 @@ struct TunerSide {
 };
 
 /// The real station endpoints of net_api.
-// uses-cert: stamp GOLD F8ED-F3D7-B635-7F2B
+// uses-cert: stamp GOLD A416-B334-19BB-59DD
 struct StationSide {
-    // uses-cert: stamp GOLD DB97-700E-6329-52DD
+    // uses-cert: stamp GOLD D72B-50B6-6C22-31C4
     explicit StationSide(Ports& ports)
         : list(ports.stations, ports.gate),
           remove(ports.stations, ports.gate),
-          reorder(ports.stations, ports.gate)
+          reorder(ports.stations, ports.gate),
+          reset(ports.reset, ports.gate)
     {
     }
 
     api::StationsEndpoint list;
     api::StationRemoveEndpoint remove;
     api::StationReorderEndpoint reorder;
+    api::StationsResetEndpoint reset;
 };
 
 /// Every real endpoint over its fake port.
-// uses-cert: stamp GOLD 4D24-B9A5-C13A-DA51
+// uses-cert: stamp GOLD BBFB-58E0-A85D-2FFA
 struct RealEndpoints {
     Ports ports;
     TunerSide tuner{ports};
@@ -99,13 +105,14 @@ struct RealEndpoints {
     api::DiagEndpoint diag{ports.diag, ports.gate};
 
     /// The references the server takes.
-    // uses-cert: stamp GOLD 08E5-20F0-6CB8-3C17
+    // uses-cert: stamp GOLD CFA9-7506-4703-7A92
     net_shell::ApiEndpoints all()
     {
         return {{tuner.status, tuner.services, tuner.tune, tuner.play,
                  tuner.seek},
                 profile,
-                {stations.list, stations.remove, stations.reorder},
+                {stations.list, stations.remove, stations.reorder,
+                 stations.reset},
                 diag};
     }
 };
@@ -129,7 +136,7 @@ protected:
 };
 
 /// The server over one fake endpoint per endpoint reference.
-// uses-cert: stamp GOLD 8D2D-57E3-F40C-0DD8
+// uses-cert: stamp GOLD ED3E-9032-3D51-F600
 struct MappingRig {
     FakeEspHttpApi http;
     std::array<FakeEndpoint,
@@ -140,7 +147,7 @@ struct MappingRig {
                 fakes[kSeekFake]},
                fakes[kProfileFake],
                {fakes[kListFake], fakes[kRemoveFake],
-                fakes[kReorderFake]},
+                fakes[kReorderFake], fakes[kResetFake]},
                fakes[kDiagFake]}};
 
     /// True when a request of the row reaches the endpoint it belongs to.
@@ -293,4 +300,18 @@ TEST(ApiServerMapping, EachRowReachesItsOwnEndpoint)
         EXPECT_TRUE(rig.reachesItsEndpoint(row))
             << api::kApiRouteTable[row].path;
     }
+}
+
+// uses-cert: stamp GOLD 65B4-3FB2-0C2B-82A0
+TEST_F(ApiServerTest, TheResetIsRegisteredForPost)
+{
+    ASSERT_TRUE(server_.start().has_value());
+
+    FakeHttpExchange exchange{std::string(R"({"confirm":"erase-stations"})")};
+    const auto status = http_.deliver(HttpMethod::Post,
+                                      api::kStationsResetPath, exchange);
+
+    ASSERT_TRUE(status.has_value());
+    EXPECT_EQ(*status, boot::kHttpStatusOk);
+    EXPECT_EQ(endpoints_.ports.reset.resets, 1U);
 }
