@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3E3C-11F0-6266-1B85
+// uses-cert: stamp-file GOLD 6D54-811E-E6CA-0707
 /// @file
 /// SRP6a salt and verifier forwarder. The buffers of the library are copied
 /// and freed here, the verifier copy is the only one that outlives the call.
@@ -18,41 +18,41 @@ namespace ble_shell {
 
 namespace {
 
-/// What esp_srp_gen_salt_verifier gives: two buffers it allocated and their
-/// lengths.
-// uses-cert: stamp GOLD AB66-F611-A014-444B
+/// What esp_srp_gen_salt_verifier gives: two buffers it allocated, the salt of
+/// the size asked for and the verifier with its length.
+// uses-cert: stamp GOLD 66A9-E484-9FE8-6A99
 struct RawSrp {
     /// Salt allocated by the library.
     char* salt = nullptr;
     /// Verifier allocated by the library.
     char* verifier = nullptr;
-    /// Bytes of the salt.
-    int saltLength = 0;
     /// Bytes of the verifier.
     int verifierLength = 0;
 };
 
 /// Calls the library for the password; true when it succeeded.
-// uses-cert: stamp GOLD 116D-A14C-BDB6-25CB
+// uses-cert: stamp GOLD CEC4-805C-7E45-3543
 bool generateRaw(std::string_view password, RawSrp& raw)
 {
     const int code = esp_srp_gen_salt_verifier(
         ble_maint::kSrpUsername, static_cast<int>(
             std::strlen(ble_maint::kSrpUsername)),
         password.data(), static_cast<int>(password.size()), &raw.salt,
-        &raw.saltLength, &raw.verifier, &raw.verifierLength);
+        static_cast<int>(ble_maint::kSrpSaltBytes), &raw.verifier,
+        &raw.verifierLength);
     return code == 0;
 }
 
-/// Copies the buffers into the material, when the salt has the exact size.
-// uses-cert: stamp GOLD 39DB-1D0E-90CB-929A
+/// Copies the buffers into the material, when the library gave both.
+// uses-cert: stamp GOLD 3E5B-C770-FFDC-5387
 std::optional<ble_maint::SrpMaterial> copyOf(const RawSrp& raw)
 {
-    if (static_cast<std::size_t>(raw.saltLength) != ble_maint::kSrpSaltBytes) {
+    if (raw.salt == nullptr || raw.verifier == nullptr ||
+        raw.verifierLength <= 0) {
         return std::nullopt;
     }
     ble_maint::SrpMaterial material{};
-    std::copy_n(raw.salt, raw.saltLength, material.salt.begin());
+    std::copy_n(raw.salt, ble_maint::kSrpSaltBytes, material.salt.begin());
     material.verifier.assign(raw.verifier, raw.verifier + raw.verifierLength);
     return material;
 }
