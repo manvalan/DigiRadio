@@ -1,0 +1,81 @@
+// uses-cert: stamp-file GOLD A5BF-DE30-089B-59F3
+/// @file
+/// Self-test of the board: runs each check on the real board and keeps the
+/// outcome for the confirm policy.
+#pragma once
+
+#include "boot/boot_loop_guard.hpp"
+#include "boot/clock.hpp"
+#include "boot/heartbeat_monitor.hpp"
+#include "boot/self_test_report.hpp"
+#include "boot/self_test_source.hpp"
+#include "boot/slot_table.hpp"
+#include "boot/wifi.hpp"
+#include "boot_shell/esp_nvs_api.hpp"
+#include "boot_shell/health_probe.hpp"
+
+namespace boot_shell {
+
+/// Everything the self-test checks read, as references that must outlive
+/// the runner.
+// uses-cert: stamp GOLD CD11-3A1C-0E7F-6AE0
+struct SelfTestInputs {
+    /// Storage the NVS check opens.
+    IEspNvsApi& nvs;
+    /// Station the Wi-Fi check reads.
+    const boot::IWifi& wifi;
+    /// Loopback probe of the HTTP server.
+    const HealthProbe& probe;
+    /// Heartbeat monitor the task check reads.
+    const boot::HeartbeatMonitor& tasks;
+    /// Clock the task check measures the silence with.
+    const boot::IClock& clock;
+    /// Guard whose last counter write the guard check reads.
+    const boot::BootLoopGuard& guard;
+    /// Slot table the safe-slot check reads.
+    boot::ISlotTable& slots;
+};
+
+/// Runs the six self-test checks. The boot checks run once at the start and
+/// again at each recheck; the live checks run at each recheck too. A check
+/// that cannot pass yet is NotRun, which waits; a check that finds a fault is
+/// Failed, which rejects and stays Failed.
+// uses-cert: stamp GOLD D2DB-5941-206D-E0E6
+class SelfTestRunner final : public boot::ISelfTestSource {
+public:
+    /// Runs the checks against the given inputs.
+    explicit SelfTestRunner(SelfTestInputs inputs) noexcept;
+
+    /// Runs the checks that describe the boot: NVS, the guard write and the
+    /// presence of the safe image. Run once, before the start order.
+    void runBootChecks();
+
+    /// Runs the checks that describe the running board: Wi-Fi, the loopback
+    /// probe and the heartbeats.
+    void runLiveChecks();
+
+    /// Runs all six checks again at the uptime of the clock. Called at each
+    /// recheck period, so that a check that was NotRun can pass later.
+    void recheck() override;
+
+    /// Outcome of every check as last recorded.
+    [[nodiscard]] boot::SelfTestReport report() const override;
+
+private:
+    [[nodiscard]] boot::CheckResult nvsCheck();
+    [[nodiscard]] boot::CheckResult guardWriteCheck() const;
+    [[nodiscard]] boot::CheckResult safeSlotCheck() const;
+    [[nodiscard]] boot::CheckResult wifiCheck() const;
+    [[nodiscard]] boot::CheckResult httpCheck() const;
+    [[nodiscard]] boot::CheckResult taskCheck() const;
+    /// Stores an outcome, except that a Failed check is never replaced.
+    void record(boot::CheckId check, boot::CheckResult outcome);
+
+    SelfTestInputs inputs_;
+    boot::SelfTestReport report_;
+    /// True once the safe-slot check is Passed or Failed, so the slot table
+    /// is no longer read.
+    bool safeSlotSettled_ = false;
+};
+
+}  // namespace boot_shell

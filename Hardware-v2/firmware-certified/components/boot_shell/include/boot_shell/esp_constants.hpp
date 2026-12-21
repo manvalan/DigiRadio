@@ -1,0 +1,69 @@
+// uses-cert: stamp-file GOLD 0A3C-516A-8792-FFB7
+/// @file
+/// Values of the ESP-IDF interface the boot shell depends on: result codes,
+/// partition subtypes and the reset-cause table size.
+#pragma once
+
+#include <cstddef>
+#include <cstdint>
+
+namespace boot_shell {
+
+/// Result code of a successful ESP-IDF call (ESP_OK).
+constexpr std::int32_t kEspOk = 0;
+
+/// Result code of a lookup that finds nothing (ESP_ERR_NOT_FOUND).
+constexpr std::int32_t kEspErrNotFound = 0x105;
+
+/// Result code of an NVS lookup that finds nothing: a namespace or a key that
+/// was never written (ESP_ERR_NVS_NOT_FOUND, ESP_ERR_NVS_BASE + 2). NVS has
+/// its own code, so it is never compared with kEspErrNotFound.
+constexpr std::int32_t kEspErrNvsNotFound = 0x1102;
+
+/// Result code of an NVS read whose buffer is too small for the stored value
+/// (ESP_ERR_NVS_INVALID_LENGTH). It is how an over-long stored text shows.
+constexpr std::int32_t kEspErrNvsInvalidLength = 0x110B;
+
+/// Bytes of the SSID field of the ESP-IDF station configuration, terminator
+/// included (its array holds 32 bytes).
+constexpr std::size_t kIdfSsidFieldBytes = 32;
+
+/// Bytes of the passphrase field of the ESP-IDF station configuration,
+/// terminator included (its array holds 64 bytes).
+constexpr std::size_t kIdfPasswordFieldBytes = 64;
+
+/// Image state code of an image awaiting its first confirm
+/// (ESP_OTA_IMG_PENDING_VERIFY).
+constexpr std::int32_t kEspOtaImgPendingVerify = 1;
+
+/// Image state code of an image that has been confirmed (ESP_OTA_IMG_VALID).
+constexpr std::int32_t kEspOtaImgValid = 2;
+
+/// Result code of a generic failure (ESP_FAIL).
+constexpr std::int32_t kEspFail = -1;
+
+/// Result code of a FreeRTOS call that started what it was asked (pdPASS).
+constexpr std::int32_t kFreeRtosPass = 1;
+
+/// Host of the loopback probe: the board probes its own HTTP server.
+constexpr char kLoopbackHost[] = "127.0.0.1";
+
+/// Bytes of the text of an IPv4 address, terminator included.
+constexpr std::size_t kIpv4TextBytes = 16;
+
+/// Microseconds in one millisecond, to convert the delays of the boot path
+/// into the units of the ESP-IDF timers.
+constexpr std::uint64_t kMicrosPerMilli = 1000;
+
+/// Partition reference that means "no partition" (a null partition pointer).
+constexpr std::uintptr_t kNoPartitionRef = 0;
+
+/// Partition subtype of the first OTA application slot (ota_0). Slot i has
+/// the subtype kFirstOtaSubtype plus i.
+constexpr std::uint8_t kFirstOtaSubtype = 0x10;
+
+/// Number of raw reset codes the chip can report, from 0 to the last one
+/// (ESP_RST_SDIO included).
+constexpr std::int32_t kChipResetCodeCount = 11;
+
+}  // namespace boot_shell

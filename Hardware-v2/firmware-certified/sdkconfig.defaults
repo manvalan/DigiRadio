@@ -8,3 +8,7 @@ CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="partitions.csv"
 CONFIG_PARTITION_TABLE_FILENAME="partitions.csv"
 CONFIG_ESPTOOLPY_FLASHSIZE_16MB=y
 CONFIG_BOOTLOADER_APP_ROLLBACK_ENABLE=y
+# The Board lives in the frame of app_main, which parks its task instead of
+# returning (about 8.8 KB at 0x2280). The default main task stack is too
+# small for it, so the stack is enlarged to leave room for the frame.
+CONFIG_ESP_MAIN_TASK_STACK_SIZE=16384

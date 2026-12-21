@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0876-D762-2C9C-5C63
+// uses-cert: stamp-file GOLD 2CEE-61C6-82B9-7CFE
 /// @file
 /// Timeline that reads the BOOT button in the recovery window and decides
 /// whether the user asked for the safe image.
@@ -6,10 +6,9 @@
 
 #include <cstdint>
 
-namespace boot {
+#include "boot/button.hpp"
 
-/// Level read on the BOOT pin at one sample.
-enum class ButtonLevel { Released, Pressed };
+namespace boot {
 
 /// What the boot path does about the recovery button at this moment.
 enum class ButtonAction { None, Waiting, GoToSafe };

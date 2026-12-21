@@ -1,0 +1,48 @@
+// uses-cert: stamp-file GOLD 544C-541F-CE84-4F8A
+/// @file
+/// Construction of the test rigs: each one wires its members in order.
+
+#include "board_rigs.hpp"
+
+#include "boot/application.hpp"
+
+namespace boot_shell_test {
+
+/// The upload path writes through the sink and boots through the control.
+// uses-cert: stamp GOLD 8DFB-8864-472C-CA1F
+ServerRig::ServerRig(boot_shell::IEspOtaApi& ota, boot::ISlotTable& table)
+    : sink(ota, table),
+      upload(table, sink, control),
+      server(http, boot_shell::ServerEndpoints{healthEndpoint,
+                                               recoveryEndpoint, upload})
+{
+}
+
+/// The history logs every call; the guard decides over it.
+// uses-cert: stamp GOLD 051C-EB1E-FF36-A890
+RecordRig::RecordRig()
+    : history(log), guard(history, boot::kMaxAbnormalResets)
+{
+}
+
+/// Nothing set: the link is down and the clock reads zero.
+RuntimeRig::RuntimeRig() = default;
+
+/// The application over the fakes, the guard and the real server control.
+// uses-cert: stamp GOLD C9FC-A58F-51AD-34B3
+AppRig::AppRig(AppWiring wiring)
+    : button(wiring.records.log, boot::ButtonLevel::Released),
+      recoveryDelay(wiring.records.log),
+      credentials(wiring.records.log),
+      wifi(wiring.records.log),
+      listener(wiring.records.log),
+      application(boot::Services{
+          wiring.records.guard,
+          boot::RecoveryServices{button, recoveryDelay, wiring.table,
+                                 wiring.server.control},
+          boot::NetworkServices{credentials, wifi, listener}, health,
+          wiring.selfTest})
+{
+}
+
+}  // namespace boot_shell_test

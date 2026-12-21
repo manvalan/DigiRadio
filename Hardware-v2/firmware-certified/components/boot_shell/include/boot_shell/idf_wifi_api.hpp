@@ -1,0 +1,38 @@
+// uses-cert: stamp-file GOLD 8C7B-7F3E-44EC-73C9
+/// @file
+/// ESP-IDF implementation of the Wi-Fi station seam. Compiled for the target
+/// only.
+#pragma once
+
+#include <cstdint>
+#include <string>
+#include <string_view>
+
+#include "boot_shell/esp_wifi_api.hpp"
+
+namespace boot_shell {
+
+/// Drives the ESP-IDF Wi-Fi station. It registers no event handler: the
+/// link is read by the caller, through the address.
+// uses-cert: stamp GOLD 0353-B951-84CF-0567
+class IdfWifiApi final : public IEspWifiApi {
+public:
+    /// Starts the network interface and the station mode.
+    [[nodiscard]] EspResult<void> startStation() override;
+
+    /// Sets the maximum transmit power, in quarter dBm units.
+    [[nodiscard]] EspResult<void> setTxPowerQuarterDbm(
+        std::int8_t quarterDbm) override;
+
+    /// Stores the network name and the passphrase for the next join.
+    [[nodiscard]] EspResult<void> configure(
+        std::string_view ssid, std::string_view password) override;
+
+    /// Starts a join with the stored settings, now.
+    [[nodiscard]] EspResult<void> join() override;
+
+    /// Dotted IPv4 address of the station; empty when it has none.
+    [[nodiscard]] std::string ipAddress() const override;
+};
+
+}  // namespace boot_shell

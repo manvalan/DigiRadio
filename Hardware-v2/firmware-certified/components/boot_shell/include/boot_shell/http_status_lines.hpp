@@ -1,0 +1,38 @@
+// uses-cert: stamp-file GOLD E2C4-6122-613D-90A5
+/// @file
+/// Status lines of the boot path, one per status code it uses. The table is
+/// data only: the lookup lives in http_status_line.cpp.
+#pragma once
+
+#include <array>
+#include <cstdint>
+#include <string_view>
+
+#include "boot/http_constants.hpp"
+
+namespace boot_shell {
+
+/// A status code with the line the server sends for it.
+// uses-cert: stamp GOLD B802-4295-AB12-071F
+struct StatusLineEntry {
+    /// Numeric status code.
+    std::uint16_t code;
+
+    /// Status line, such as "409 Conflict".
+    std::string_view line;
+};
+
+/// Lines of the status codes the boot path answers with.
+constexpr std::array<StatusLineEntry, 6> kStatusLines{{
+    {boot::kHttpStatusOk, "200 OK"},
+    {boot::kHttpStatusBadRequest, "400 Bad Request"},
+    {boot::kHttpStatusNotFound, "404 Not Found"},
+    {boot::kHttpStatusConflict, "409 Conflict"},
+    {boot::kHttpStatusPayloadTooLarge, "413 Payload Too Large"},
+    {boot::kHttpStatusInternalError, "500 Internal Server Error"},
+}};
+
+/// Line sent for any status code the table does not hold.
+constexpr std::string_view kUnknownStatusLine = "500 Internal Server Error";
+
+}  // namespace boot_shell

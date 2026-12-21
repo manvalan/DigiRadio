@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C257-476D-DC41-31A7
+// uses-cert: stamp-file GOLD 1FCF-557C-5C92-19E4
 /// @file
 /// Description of one OTA slot as the boot path sees it.
 #pragma once
@@ -15,7 +15,7 @@ enum class SlotContent { Empty, Production, Safe };
 enum class RunningState { Running, NotRunning };
 
 /// Reasons why a slot description cannot be built.
-enum class SlotError { IndexOutOfRange };
+enum class SlotError { IndexOutOfRange, ReadFailed };
 
 /// Immutable description of one OTA slot.
 ///

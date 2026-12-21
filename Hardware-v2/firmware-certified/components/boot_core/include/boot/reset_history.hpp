@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5E9D-62E5-CF77-6EFA
+// uses-cert: stamp-file GOLD 0BC9-408A-E396-C6D0
 /// @file
 /// Reset cause and persistent abnormal-reset counter read by the boot guard.
 #pragma once
@@ -9,14 +9,24 @@
 namespace boot {
 
 /// Cause of the reset that started the current boot.
-enum class ResetKind { PowerOn, Software, Panic, Watchdog, Brownout, Other };
+/// External is the RESET button; DeepSleep is a wake-up. Both are normal.
+enum class ResetKind {
+    PowerOn,
+    Software,
+    External,
+    DeepSleep,
+    Panic,
+    Watchdog,
+    Brownout,
+    Other
+};
 
-/// Reasons why the reset history refuses to store a value.
-enum class HistoryError { WriteFailed };
+/// Reasons why the reset history cannot read or store the counter.
+enum class HistoryError { ReadFailed, WriteFailed };
 
 /// Access to the reset cause and to the abnormal-reset counter kept across
 /// resets. The reads change nothing; storeAbnormalCount is the only writer.
-// uses-cert: stamp GOLD 1C59-CE96-B989-7933
+// uses-cert: stamp GOLD 9F00-F7A0-0C2A-36F2
 class IResetHistory {
 public:
     /// Lets the concrete history release its resources.
@@ -25,8 +35,10 @@ public:
     /// Cause of the reset that started the current boot.
     [[nodiscard]] virtual ResetKind lastReset() const noexcept = 0;
 
-    /// Abnormal resets in a row, as last stored.
-    [[nodiscard]] virtual std::uint8_t abnormalCount() const noexcept = 0;
+    /// Abnormal resets in a row, as last stored, or the reason the stored
+    /// counter could not be read.
+    [[nodiscard]] virtual std::expected<std::uint8_t, HistoryError>
+    abnormalCount() const noexcept = 0;
 
     /// Stores the abnormal-reset counter.
     [[nodiscard]] virtual std::expected<void, HistoryError>

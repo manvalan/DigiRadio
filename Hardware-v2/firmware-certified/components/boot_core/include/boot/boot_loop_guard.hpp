@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D7B2-EB5F-F588-0E6F
+// uses-cert: stamp-file GOLD 455D-7C68-0775-A0A8
 /// @file
 /// Guard that sends a boot looping on faults to the safe image.
 #pragma once
@@ -15,39 +15,52 @@ enum class GuardAction { ContinueBoot, GoToSafe };
 
 /// Counts abnormal resets in a row and decides whether this boot must go to
 /// the safe image. recordBoot() runs once per boot, before any other
-/// initialisation. The count is cleared only by onStable(), so a boot that
-/// resets by software or power-on neither adds to it nor clears it.
-// uses-cert: stamp GOLD 1D2D-3CAE-D5E8-DBE8
+/// initialisation, and stores the counter on every boot: a boot whose write
+/// succeeded is the proof that the history works. The count is cleared only
+/// by onStable(), so a boot that resets by software or power-on neither adds
+/// to it nor clears it.
+// uses-cert: stamp GOLD A566-D205-5552-50B6
 class BootLoopGuard {
 public:
     /// Binds the guard to the history and to the abnormal resets allowed in
     /// a row before the safe image is forced.
     BootLoopGuard(IResetHistory& history, std::uint8_t maxAbnormal) noexcept;
 
-    /// Reads the reset cause, updates the counter and takes the decision.
+    /// Reads the reset cause and the counter, stores the counter that
+    /// follows, and takes the decision. An unreadable counter is at the
+    /// limit: the boot goes to the safe image.
     void recordBoot() noexcept;
 
-    /// Clears the counter: the running boot has proven stable.
+    /// Clears the counter: the running boot has proven stable. The confirm
+    /// cycle calls it only after the running image was confirmed.
     void onStable() noexcept;
+
+    /// True when the counter write of recordBoot() succeeded in this boot.
+    [[nodiscard]] bool bootWasRecorded() const noexcept;
 
     /// Decision taken by recordBoot() for this boot.
     [[nodiscard]] GuardAction action() const noexcept;
 
-    /// Outcome of the last write of the counter; no error when none failed.
+    /// Outcome of the counter accesses of this boot: no error when none
+    /// failed, otherwise the first failure, which is never hidden.
     [[nodiscard]] std::expected<void, HistoryError> historyError()
         const noexcept;
 
 private:
     /// Decides an abnormal boot and stores the counter that follows from it.
-    void decideAbnormalBoot() noexcept;
+    void decideAbnormalBoot(std::uint8_t count) noexcept;
 
-    /// Stores the counter and remembers the outcome of the write.
+    /// Stores the counter, and records the failure if the write fails.
     void storeCount(std::uint8_t count) noexcept;
+
+    /// Keeps the failure as this boot's outcome.
+    void recordFailure(HistoryError error) noexcept;
 
     IResetHistory& history_;
     std::uint8_t maxAbnormal_;
     GuardAction action_ = GuardAction::ContinueBoot;
-    std::expected<void, HistoryError> lastWrite_{};
+    bool recorded_ = false;
+    std::expected<void, HistoryError> historyError_{};
 };
 
 }  // namespace boot

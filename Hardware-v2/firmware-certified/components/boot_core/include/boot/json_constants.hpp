@@ -1,0 +1,192 @@
+// uses-cert: stamp-file GOLD 9DAA-E255-0CE9-E97A
+/// @file
+/// Syntax tokens, member names and value names of the JSON the device sends.
+#pragma once
+
+namespace boot {
+
+/// Quote that opens and closes every JSON string.
+constexpr char kJsonQuote[] = "\"";
+
+/// Token that opens a JSON object.
+constexpr char kJsonObjectOpen[] = "{";
+
+/// Token that closes a JSON object.
+constexpr char kJsonObjectClose[] = "}";
+
+/// Token between two members of an object.
+constexpr char kJsonFieldSeparator[] = ",";
+
+/// Token between a member name and its value.
+constexpr char kJsonNameSeparator[] = ":";
+
+/// JSON literal of a true flag.
+constexpr char kJsonTrue[] = "true";
+
+/// JSON literal of a false flag.
+constexpr char kJsonFalse[] = "false";
+
+/// Member with the firmware name and version.
+constexpr char kJsonFirmwareField[] = "firmware";
+
+/// Member with the index of the running slot.
+constexpr char kJsonSlotField[] = "slot";
+
+/// Member with the content of the running slot.
+constexpr char kJsonSlotContentField[] = "slot_content";
+
+/// Member with the milliseconds since boot.
+constexpr char kJsonUptimeField[] = "uptime_ms";
+
+/// Member with the Wi-Fi state.
+constexpr char kJsonWifiField[] = "wifi";
+
+/// Member with the HTTP state.
+constexpr char kJsonHttpField[] = "http";
+
+/// Member that tells whether the running image is confirmed.
+constexpr char kJsonConfirmedField[] = "confirmed";
+
+/// Member with the outcome of the last write of the boot history.
+constexpr char kJsonHistoryWriteField[] = "history_write";
+
+/// Member with the failure of the boot history, or null when none failed.
+constexpr char kJsonHistoryErrorField[] = "history_error";
+
+/// Member that tells whether a safe image is present.
+constexpr char kJsonSafeSlotField[] = "safe_slot_available";
+
+/// Member with the cause of the last reset.
+constexpr char kJsonResetReasonField[] = "reset_reason";
+
+/// Member with the abnormal resets in a row.
+constexpr char kJsonAbnormalCountField[] = "abnormal_count";
+
+/// Slot content value of a production image.
+constexpr char kJsonContentProduction[] = "production";
+
+/// Slot content value of the safe image.
+constexpr char kJsonContentSafe[] = "safe";
+
+/// Slot content value of a slot with no image.
+constexpr char kJsonContentEmpty[] = "empty";
+
+/// History write value when the last write succeeded.
+constexpr char kJsonHistoryOk[] = "ok";
+
+/// History write value when the last write failed.
+constexpr char kJsonHistoryFailed[] = "failed";
+
+/// JSON literal of a value that is absent, such as an unreadable count.
+constexpr char kJsonNull[] = "null";
+
+/// History error value when the counter could not be read.
+constexpr char kJsonHistoryReadFailed[] = "read_failed";
+
+/// History error value when the counter could not be written.
+constexpr char kJsonHistoryWriteFailed[] = "write_failed";
+
+/// Reset reason value of a power-on reset.
+constexpr char kJsonResetPowerOn[] = "power_on";
+
+/// Reset reason value of a software reset.
+constexpr char kJsonResetSoftware[] = "software";
+
+/// Reset reason value of the RESET button.
+constexpr char kJsonResetExternal[] = "external";
+
+/// Reset reason value of a wake-up from deep sleep.
+constexpr char kJsonResetDeepSleep[] = "deep_sleep";
+
+/// Reset reason value of a panic.
+constexpr char kJsonResetPanic[] = "panic";
+
+/// Reset reason value of a watchdog.
+constexpr char kJsonResetWatchdog[] = "watchdog";
+
+/// Reset reason value of a brownout.
+constexpr char kJsonResetBrownout[] = "brownout";
+
+/// Reset reason value of a cause the firmware does not know.
+constexpr char kJsonResetOther[] = "other";
+
+/// Member with the error code of a refused request.
+constexpr char kJsonErrorField[] = "error";
+
+/// Member with the human text of a refused request.
+constexpr char kJsonMessageField[] = "message";
+
+/// Member with the state of an accepted command.
+constexpr char kJsonStatusField[] = "status";
+
+/// Status of an accepted image or recovery: the board restarts.
+constexpr char kJsonStatusRestarting[] = "restarting";
+
+/// Error code: the production image runs and no safe image is reachable.
+constexpr char kErrorRebootIntoSafe[] = "reboot_into_safe_first";
+
+/// Text of the error code reboot_into_safe_first.
+constexpr char kMessageRebootIntoSafe[] = "riavvia nella build sicura";
+
+/// Error code: no safe image is on the flash to boot.
+constexpr char kErrorNoSafeImage[] = "no_safe_image";
+
+/// Text of the error code no_safe_image.
+constexpr char kMessageNoSafeImage[] = "nessuna immagine sicura da avviare";
+
+/// Error code: the upload declares no length.
+constexpr char kErrorSizeMissing[] = "size_missing";
+
+/// Text of the error code size_missing.
+constexpr char kMessageSizeMissing[] =
+    "dimensione immagine assente o zero";
+
+/// Error code: the image is larger than the slot.
+constexpr char kErrorSizeTooLarge[] = "size_too_large";
+
+/// Text of the error code size_too_large.
+constexpr char kMessageSizeTooLarge[] = "immagine oltre la capacita dello slot";
+
+/// Error code: the target slot changed between the choice and the write.
+constexpr char kErrorTargetChanged[] = "target_changed";
+
+/// Text of the error code target_changed.
+constexpr char kMessageTargetChanged[] = "slot di destinazione cambiato";
+
+/// Error code: a slot of the flash could not be read.
+constexpr char kErrorSlotTableFailed[] = "slot_table_failed";
+
+/// Text of the error code slot_table_failed.
+constexpr char kMessageSlotTableFailed[] = "lettura della tabella degli slot";
+
+/// Error code: the slot table describes an impossible layout.
+constexpr char kErrorSlotTableInvalid[] = "slot_table_invalid";
+
+/// Text of the error code slot_table_invalid.
+constexpr char kMessageSlotTableInvalid[] = "tabella degli slot non valida";
+
+/// Error code: the image could not be stored.
+constexpr char kErrorWriteFailed[] = "write_failed";
+
+/// Text of the error code write_failed.
+constexpr char kMessageWriteFailed[] = "scrittura del firmware fallita";
+
+/// Error code: the chosen slot could not be selected for the next boot.
+constexpr char kErrorActivationFailed[] = "activation_failed";
+
+/// Text of the error code activation_failed.
+constexpr char kMessageActivationFailed[] = "impossibile scegliere lo slot";
+
+/// Error code: the body stopped before the declared length.
+constexpr char kErrorBodyIncomplete[] = "body_incomplete";
+
+/// Text of the error code body_incomplete.
+constexpr char kMessageBodyIncomplete[] = "corpo della richiesta incompleto";
+
+/// Error code: the body is longer than its declared length.
+constexpr char kErrorBodyOverrun[] = "body_overrun";
+
+/// Text of the error code body_overrun.
+constexpr char kMessageBodyOverrun[] = "corpo oltre la dimensione dichiarata";
+
+}  // namespace boot

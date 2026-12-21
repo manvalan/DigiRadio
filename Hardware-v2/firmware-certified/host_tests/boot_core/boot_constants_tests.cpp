@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B7F9-FED0-2FE9-0FEF
+// uses-cert: stamp-file GOLD 3BE5-5104-F6F8-8F0A
 /// @file
 /// Host tests of the relations between the boot constants.
 
@@ -61,4 +61,10 @@ TEST(HttpConstants, EndpointPathsAreAbsolute)
     EXPECT_EQ(boot::kHealthPath[0], '/');
     EXPECT_EQ(boot::kOtaPath[0], '/');
     EXPECT_EQ(boot::kRecoveryPath[0], '/');
+}
+
+// uses-cert: stamp GOLD B344-90BB-70A7-DC02
+TEST(BootConstants, RecheckIsSlowerThanTheConfirmPoll)
+{
+    EXPECT_GE(boot::kRecheckPeriodMs, boot::kConfirmPollMs);
 }

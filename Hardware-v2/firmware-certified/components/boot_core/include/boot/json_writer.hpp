@@ -1,0 +1,39 @@
+// uses-cert: stamp-file GOLD 78E4-836F-DA09-A078
+/// @file
+/// Builds one flat JSON object member by member.
+#pragma once
+
+#include <cstdint>
+#include <string>
+#include <string_view>
+
+namespace boot {
+
+/// Builds a JSON object whose members are added in order. Text values are
+/// quoted and escaped; numbers and literals are written as they are.
+// uses-cert: stamp GOLD EB63-1228-8CF8-05A3
+class JsonObjectBuilder {
+public:
+    /// Adds a member whose value is a text.
+    void addText(std::string_view name, std::string_view text);
+
+    /// Adds a member whose value is an unsigned number.
+    void addNumber(std::string_view name, std::uint32_t value);
+
+    /// Adds a member whose value is a JSON literal such as true.
+    void addLiteral(std::string_view name, std::string_view literal);
+
+    /// The object as JSON text, with every member added so far.
+    [[nodiscard]] std::string str() const;
+
+private:
+    /// Appends one member whose value is already written as JSON.
+    void addMember(std::string_view name, std::string_view valueText);
+
+    std::string members_;
+};
+
+/// Quotes a text as a JSON string, escaping the quote and the backslash.
+[[nodiscard]] std::string quoteJsonText(std::string_view text);
+
+}  // namespace boot

@@ -27,7 +27,20 @@ add_library(boot_core
   ../components/boot_core/src/boot_confirm_policy.cpp
   ../components/boot_core/src/heartbeat_monitor.cpp
   ../components/boot_core/src/boot_loop_guard.cpp
-  ../components/boot_core/src/recovery_button_timeline.cpp)
+  ../components/boot_core/src/recovery_button_timeline.cpp
+  ../components/boot_core/src/reset_reason.cpp
+  ../components/boot_core/src/secret.cpp
+  ../components/boot_core/src/wifi_credentials.cpp
+  ../components/boot_core/src/reconnect_policy.cpp
+  ../components/boot_core/src/health_render.cpp
+  ../components/boot_core/src/json_writer.cpp
+  ../components/boot_core/src/ota_endpoint.cpp
+  ../components/boot_core/src/recovery_endpoint.cpp
+  ../components/boot_core/src/health_endpoint.cpp
+  ../components/boot_core/src/endpoint_response.cpp
+  ../components/boot_core/src/safe_slot.cpp
+  ../components/boot_core/src/confirm_cycle.cpp
+  ../components/boot_core/src/application.cpp)
 target_include_directories(boot_core PUBLIC ../components/boot_core/include)
 
 add_executable(safe_image_scanner_tests boot_core/safe_image_scanner_tests.cpp)
@@ -72,6 +85,200 @@ target_link_libraries(recovery_button_timeline_tests PRIVATE boot_core
   GTest::gtest_main)
 add_test(NAME recovery_button_timeline_tests
   COMMAND recovery_button_timeline_tests)
+
+add_executable(reset_reason_tests boot_core/reset_reason_tests.cpp)
+target_link_libraries(reset_reason_tests PRIVATE boot_core GTest::gtest_main)
+add_test(NAME reset_reason_tests COMMAND reset_reason_tests)
+
+add_executable(wifi_credentials_tests boot_core/wifi_credentials_tests.cpp)
+target_link_libraries(wifi_credentials_tests PRIVATE boot_core GTest::gtest_main)
+add_test(NAME wifi_credentials_tests COMMAND wifi_credentials_tests)
+
+add_executable(reconnect_policy_tests boot_core/reconnect_policy_tests.cpp)
+target_link_libraries(reconnect_policy_tests PRIVATE boot_core GTest::gtest_main)
+add_test(NAME reconnect_policy_tests COMMAND reconnect_policy_tests)
+
+add_executable(render_health_tests boot_core/render_health_tests.cpp)
+target_link_libraries(render_health_tests PRIVATE boot_core GTest::gtest_main)
+add_test(NAME render_health_tests COMMAND render_health_tests)
+
+add_executable(http_types_tests boot_core/http_types_tests.cpp)
+target_link_libraries(http_types_tests PRIVATE boot_core GTest::gtest_main)
+add_test(NAME http_types_tests COMMAND http_types_tests)
+
+add_executable(http_constants_tests boot_core/http_constants_tests.cpp)
+target_link_libraries(http_constants_tests PRIVATE boot_core GTest::gtest_main)
+add_test(NAME http_constants_tests COMMAND http_constants_tests)
+
+add_executable(ota_endpoint_tests boot_core/ota_endpoint_tests.cpp)
+target_link_libraries(ota_endpoint_tests PRIVATE boot_core GTest::gtest_main)
+add_test(NAME ota_endpoint_tests COMMAND ota_endpoint_tests)
+
+add_executable(recovery_endpoint_tests boot_core/recovery_endpoint_tests.cpp)
+target_link_libraries(recovery_endpoint_tests PRIVATE boot_core GTest::gtest_main)
+add_test(NAME recovery_endpoint_tests COMMAND recovery_endpoint_tests)
+
+add_executable(safe_slot_tests boot_core/safe_slot_tests.cpp)
+target_link_libraries(safe_slot_tests PRIVATE boot_core GTest::gtest_main)
+add_test(NAME safe_slot_tests COMMAND safe_slot_tests)
+
+add_executable(health_endpoint_tests boot_core/health_endpoint_tests.cpp)
+target_link_libraries(health_endpoint_tests PRIVATE boot_core GTest::gtest_main)
+add_test(NAME health_endpoint_tests COMMAND health_endpoint_tests)
+
+add_executable(confirm_cycle_tests boot_core/confirm_cycle_tests.cpp)
+target_link_libraries(confirm_cycle_tests PRIVATE boot_core GTest::gtest_main)
+add_test(NAME confirm_cycle_tests COMMAND confirm_cycle_tests)
+
+add_executable(application_tests boot_core/application_tests.cpp)
+target_link_libraries(application_tests PRIVATE boot_core GTest::gtest_main)
+add_test(NAME application_tests COMMAND application_tests)
+
+add_library(boot_shell_logic
+  ../components/boot_shell/src/ota_subtypes.cpp
+  ../components/boot_shell/src/idf_boot_state_query.cpp
+  ../components/boot_shell/src/reset_cause.cpp
+  ../components/boot_shell/src/idf_slot_table.cpp
+  ../components/boot_shell/src/idf_ota_sink.cpp
+  ../components/boot_shell/src/idf_boot_control.cpp
+  ../components/boot_shell/src/nvs_reset_history.cpp
+  ../components/boot_shell/src/idf_boot_button.cpp
+  ../components/boot_shell/src/nvs_read_only_session.cpp
+  ../components/boot_shell/src/safe_wifi_credentials.cpp
+  ../components/boot_shell/src/wifi_station.cpp
+  ../components/boot_shell/src/endpoint_route.cpp
+  ../components/boot_shell/src/upload_route.cpp
+  ../components/boot_shell/src/exchange_body_reader.cpp
+  ../components/boot_shell/src/http_server.cpp
+  ../components/boot_shell/src/health_probe.cpp
+  ../components/boot_shell/src/http_answer.cpp
+  ../components/boot_shell/src/http_status_line.cpp
+  ../components/boot_shell/src/clock_adapter.cpp
+  ../components/boot_shell/src/delay_adapter.cpp
+  ../components/boot_shell/src/permanent_run.cpp
+  ../components/boot_shell/src/board_health_source.cpp
+  ../components/boot_shell/src/self_test_runner.cpp
+  ../components/boot_shell/src/confirm_task.cpp
+  ../components/boot_shell/src/periodic_task.cpp
+  ../components/boot_shell/src/health_bridge.cpp)
+target_include_directories(boot_shell_logic PUBLIC
+  ../components/boot_shell/include)
+target_link_libraries(boot_shell_logic PUBLIC boot_core)
+
+add_library(boot_shell_fakes
+  boot_shell/fake_flash.cpp
+  boot_shell/fake_esp_ota_api.cpp
+  boot_shell/fake_esp_nvs_api.cpp
+  boot_shell/fake_esp_board.cpp
+  boot_shell/fake_esp_wifi_api.cpp
+  boot_shell/fake_esp_http_api.cpp
+  boot_shell/scripted_slot_table.cpp
+  boot_shell/fake_timing_apis.cpp
+  boot_shell/board_rigs.cpp)
+target_include_directories(boot_shell_fakes PUBLIC boot_shell)
+target_link_libraries(boot_shell_fakes PUBLIC boot_shell_logic GTest::gtest)
+
+add_executable(ota_subtypes_tests boot_shell/ota_subtypes_tests.cpp)
+target_link_libraries(ota_subtypes_tests PRIVATE boot_shell_fakes GTest::gtest_main)
+add_test(NAME ota_subtypes_tests COMMAND ota_subtypes_tests)
+
+add_executable(reset_cause_tests boot_shell/reset_cause_tests.cpp)
+target_link_libraries(reset_cause_tests PRIVATE boot_shell_fakes GTest::gtest_main)
+add_test(NAME reset_cause_tests COMMAND reset_cause_tests)
+
+add_executable(idf_boot_state_query_tests boot_shell/idf_boot_state_query_tests.cpp)
+target_link_libraries(idf_boot_state_query_tests PRIVATE boot_shell_fakes
+  GTest::gtest_main)
+add_test(NAME idf_boot_state_query_tests COMMAND idf_boot_state_query_tests)
+
+add_executable(idf_slot_table_tests boot_shell/idf_slot_table_tests.cpp)
+target_link_libraries(idf_slot_table_tests PRIVATE boot_shell_fakes GTest::gtest_main)
+add_test(NAME idf_slot_table_tests COMMAND idf_slot_table_tests)
+
+add_executable(idf_ota_sink_tests boot_shell/idf_ota_sink_tests.cpp)
+target_link_libraries(idf_ota_sink_tests PRIVATE boot_shell_fakes GTest::gtest_main)
+add_test(NAME idf_ota_sink_tests COMMAND idf_ota_sink_tests)
+
+add_executable(idf_boot_control_tests boot_shell/idf_boot_control_tests.cpp)
+target_link_libraries(idf_boot_control_tests PRIVATE boot_shell_fakes GTest::gtest_main)
+add_test(NAME idf_boot_control_tests COMMAND idf_boot_control_tests)
+
+add_executable(nvs_reset_history_tests boot_shell/nvs_reset_history_tests.cpp)
+target_link_libraries(nvs_reset_history_tests PRIVATE boot_shell_fakes GTest::gtest_main)
+add_test(NAME nvs_reset_history_tests COMMAND nvs_reset_history_tests)
+
+add_executable(idf_boot_button_tests boot_shell/idf_boot_button_tests.cpp)
+target_link_libraries(idf_boot_button_tests PRIVATE boot_shell_fakes GTest::gtest_main)
+add_test(NAME idf_boot_button_tests COMMAND idf_boot_button_tests)
+
+add_executable(esp_result_tests boot_shell/esp_result_tests.cpp)
+target_link_libraries(esp_result_tests PRIVATE boot_shell_fakes GTest::gtest_main)
+add_test(NAME esp_result_tests COMMAND esp_result_tests)
+
+add_executable(safe_wifi_credentials_tests
+  boot_shell/safe_wifi_credentials_tests.cpp)
+target_link_libraries(safe_wifi_credentials_tests PRIVATE boot_shell_fakes
+  GTest::gtest_main)
+add_test(NAME safe_wifi_credentials_tests COMMAND safe_wifi_credentials_tests)
+
+add_executable(wifi_station_tests boot_shell/wifi_station_tests.cpp)
+target_link_libraries(wifi_station_tests PRIVATE boot_shell_fakes
+  GTest::gtest_main)
+add_test(NAME wifi_station_tests COMMAND wifi_station_tests)
+
+add_executable(http_server_tests boot_shell/http_server_tests.cpp)
+target_link_libraries(http_server_tests PRIVATE boot_shell_fakes
+  GTest::gtest_main)
+add_test(NAME http_server_tests COMMAND http_server_tests)
+
+add_executable(exchange_body_reader_tests
+  boot_shell/exchange_body_reader_tests.cpp)
+target_link_libraries(exchange_body_reader_tests PRIVATE boot_shell_fakes
+  GTest::gtest_main)
+add_test(NAME exchange_body_reader_tests COMMAND exchange_body_reader_tests)
+
+add_executable(health_probe_tests boot_shell/health_probe_tests.cpp)
+target_link_libraries(health_probe_tests PRIVATE boot_shell_fakes
+  GTest::gtest_main)
+add_test(NAME health_probe_tests COMMAND health_probe_tests)
+
+add_executable(http_status_line_tests boot_shell/http_status_line_tests.cpp)
+target_link_libraries(http_status_line_tests PRIVATE boot_shell_fakes
+  GTest::gtest_main)
+add_test(NAME http_status_line_tests COMMAND http_status_line_tests)
+
+add_executable(clock_adapter_tests boot_shell/clock_adapter_tests.cpp)
+target_link_libraries(clock_adapter_tests PRIVATE boot_shell_fakes
+  GTest::gtest_main)
+add_test(NAME clock_adapter_tests COMMAND clock_adapter_tests)
+add_executable(delay_adapter_tests boot_shell/delay_adapter_tests.cpp)
+target_link_libraries(delay_adapter_tests PRIVATE boot_shell_fakes
+  GTest::gtest_main)
+add_test(NAME delay_adapter_tests COMMAND delay_adapter_tests)
+add_executable(permanent_run_tests boot_shell/permanent_run_tests.cpp)
+target_link_libraries(permanent_run_tests PRIVATE boot_shell_fakes
+  GTest::gtest_main)
+add_test(NAME permanent_run_tests COMMAND permanent_run_tests)
+add_executable(board_health_source_tests boot_shell/board_health_source_tests.cpp)
+target_link_libraries(board_health_source_tests PRIVATE boot_shell_fakes
+  GTest::gtest_main)
+add_test(NAME board_health_source_tests COMMAND board_health_source_tests)
+add_executable(self_test_runner_tests boot_shell/self_test_runner_tests.cpp)
+target_link_libraries(self_test_runner_tests PRIVATE boot_shell_fakes
+  GTest::gtest_main)
+add_test(NAME self_test_runner_tests COMMAND self_test_runner_tests)
+add_executable(confirm_task_tests boot_shell/confirm_task_tests.cpp)
+target_link_libraries(confirm_task_tests PRIVATE boot_shell_fakes
+  GTest::gtest_main)
+add_test(NAME confirm_task_tests COMMAND confirm_task_tests)
+add_executable(periodic_task_tests boot_shell/periodic_task_tests.cpp)
+target_link_libraries(periodic_task_tests PRIVATE boot_shell_fakes
+  GTest::gtest_main)
+add_test(NAME periodic_task_tests COMMAND periodic_task_tests)
+add_executable(health_bridge_tests boot_shell/health_bridge_tests.cpp)
+target_link_libraries(health_bridge_tests PRIVATE boot_shell_fakes
+  GTest::gtest_main)
+add_test(NAME health_bridge_tests COMMAND health_bridge_tests)
 
 add_library(commands INTERFACE)
 target_include_directories(commands INTERFACE ../components/commands/include)
