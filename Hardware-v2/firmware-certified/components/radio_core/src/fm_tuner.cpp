@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CBC4-B958-D470-19D5
+// uses-cert: stamp-file GOLD F159-BB8C-84B9-D8BC
 /// @file
 /// The FM tuner.
 
@@ -7,55 +7,54 @@
 #include <array>
 
 #include "radio/tuner_constants.hpp"
-#include "tuner_io.hpp"
 
 namespace radio {
 
-// uses-cert: stamp GOLD 6B79-9885-0671-B9D9
+// uses-cert: stamp GOLD 7D6E-9FB8-8008-17A3
 FmTuner::FmTuner(SiTransport& transport,
                  const IBootStatus& boot,
                  StcWaiter& stc) noexcept
-    : transport_(transport), boot_(boot), stc_(stc)
+    : link_(transport, boot, stc, Band::Fm)
 {
 }
 
-// uses-cert: stamp GOLD BF0F-2A99-DF1F-C959
+// uses-cert: stamp GOLD E791-BA60-662F-DF24
 RadioStatus FmTuner::tune(const FmFrequency& frequency)
 {
     signal_.reset();
-    return requireBooted(boot_, Band::Fm)
+    return link_.requireBand()
         .and_then([&] { return startTune(frequency); })
         .and_then([&] { return measure(StcAck::Clear); });
 }
 
-// uses-cert: stamp GOLD 6DF4-BB9C-0E81-8D3F
+// uses-cert: stamp GOLD 9A14-B817-2CCF-511F
 RadioStatus FmTuner::refresh()
 {
     signal_.reset();
-    return requireBooted(boot_, Band::Fm).and_then([&] {
+    return link_.requireBand().and_then([&] {
         return measure(StcAck::Keep);
     });
 }
 
-// uses-cert: stamp GOLD B37F-ACB1-F76F-BE97
+// uses-cert: stamp GOLD D4A9-B9F5-D806-649D
 std::optional<FmSignal> FmTuner::signal() const noexcept
 {
     return signal_;
 }
 
-// uses-cert: stamp GOLD EBDB-B7E4-3945-C0D7
+// uses-cert: stamp GOLD 33C1-B815-4D1B-8A6C
 RadioStatus FmTuner::startTune(const FmFrequency& frequency)
 {
-    return transport_.send(fmRsqStatus(StcAck::Clear))
-        .and_then([&] { return transport_.send(fmTuneFreq(frequency)); })
-        .and_then([&] { return stc_.wait(kFmStcTimeoutMs); });
+    return link_.send(fmRsqStatus(StcAck::Clear))
+        .and_then([&] { return link_.send(fmTuneFreq(frequency)); })
+        .and_then([&] { return link_.waitStc(kFmStcTimeoutMs); });
 }
 
-// uses-cert: stamp GOLD 95DC-59EF-29D2-E481
+// uses-cert: stamp GOLD 57F7-1D2A-FFA9-5213
 RadioStatus FmTuner::measure(StcAck ack)
 {
     std::array<std::uint8_t, kFmRsqReplyBytes> buffer{};
-    return querySi(transport_, fmRsqStatus(ack), buffer)
+    return link_.query(fmRsqStatus(ack), buffer)
         .and_then(parseFmRsq)
         .transform([&](const FmSignal& read) { signal_ = read; });
 }

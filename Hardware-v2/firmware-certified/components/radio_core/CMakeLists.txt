@@ -12,7 +12,7 @@ idf_component_register(
          "src/boot_sequence.cpp"
          "src/radio_error_name.cpp"
          "src/fm_tuner.cpp"
-         "src/tuner_io.cpp"
+         "src/tuner_link.cpp"
          "src/stc_waiter.cpp"
          "src/boot_status.cpp"
     INCLUDE_DIRS "include"

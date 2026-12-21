@@ -574,7 +574,7 @@ add_library(radio_core
   ../components/radio_core/src/boot_loader.cpp
   ../components/radio_core/src/boot_sequence.cpp
   ../components/radio_core/src/fm_tuner.cpp
-  ../components/radio_core/src/tuner_io.cpp
+  ../components/radio_core/src/tuner_link.cpp
   ../components/radio_core/src/stc_waiter.cpp
   ../components/radio_core/src/boot_status.cpp)
 target_include_directories(radio_core PUBLIC ../components/radio_core/include)
