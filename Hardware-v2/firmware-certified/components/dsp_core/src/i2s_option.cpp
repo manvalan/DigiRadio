@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7D7E-643D-CE73-C58A
+// uses-cert: stamp-file GOLD B446-1DC5-BD9B-4651
 /// @file
 /// Per-board option "ESP32 I2S off".
 
@@ -34,10 +34,36 @@ bool setsSerialByte50(const ImageRecord& record)
 
 }  // namespace
 
-// uses-cert: stamp GOLD BCDF-4CD9-A77F-0138
-Esp32I2s resolveEspI2s(std::expected<Esp32I2s, DspError> stored)
+// uses-cert: stamp GOLD 428D-A1B7-A41D-7B80
+EspI2sSetting resolveEspI2sSetting(const StoredEspI2s& stored)
 {
-    return stored.value_or(Esp32I2s::Off);
+    if (!stored) {
+        return {Esp32I2s::Off, OptionOrigin::ReadError};
+    }
+    if (!*stored) {
+        return {Esp32I2s::Off, OptionOrigin::Absent};
+    }
+    return {**stored, OptionOrigin::Read};
+}
+
+// uses-cert: stamp GOLD E4AD-C2CC-60D4-C537
+std::string_view toText(Esp32I2s value)
+{
+    return value == Esp32I2s::On ? kEspI2sOnName : kEspI2sOffName;
+}
+
+// uses-cert: stamp GOLD 9379-D406-2653-9033
+std::string_view toText(OptionOrigin origin)
+{
+    switch (origin) {
+    case OptionOrigin::Read:
+        return kOriginReadName;
+    case OptionOrigin::Absent:
+        return kOriginAbsentName;
+    case OptionOrigin::ReadError:
+        break;
+    }
+    return kOriginReadErrorName;
 }
 
 // uses-cert: stamp GOLD AB51-71F8-22B1-36CA
@@ -74,10 +100,10 @@ std::expected<void, DspError> verifyI2sApplied(
     return {};
 }
 
-// uses-cert: stamp GOLD 274C-FC17-202A-B83F
+// uses-cert: stamp GOLD AF3F-4764-5866-999A
 bool EspI2sOptionView::enabled() const
 {
-    return resolveEspI2s(options_.espI2s()) == Esp32I2s::On;
+    return setting_.value == Esp32I2s::On;
 }
 
 }  // namespace dsp

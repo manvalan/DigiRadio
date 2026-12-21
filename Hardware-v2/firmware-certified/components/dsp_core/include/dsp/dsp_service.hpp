@@ -55,7 +55,7 @@ struct DspServicePorts {
 /// One attempt for each time the analog supply comes on. step() and
 /// running() use the SPI bus, so they belong to the task that owns it;
 /// state(), lastError() and heartbeat() may be asked from any task.
-// uses-cert: stamp GOLD 8971-1C39-153C-B164
+// uses-cert: stamp GOLD 59D5-AB0D-CB3A-7777
 class DspService final : public IDspRunState {
 public:
     /// Starts in AnalogOff and touches nothing.

@@ -569,8 +569,8 @@ add_library(dsp_core
   ../components/dsp_core/src/gpio_dsp_pins.cpp
   ../components/dsp_core/src/healthy_read.cpp
   ../components/dsp_core/src/i2s_option.cpp
-  ../components/dsp_core/src/program_image.cpp
   ../components/dsp_core/src/platform_errors.cpp
+  ../components/dsp_core/src/program_image.cpp
   ../components/dsp_core/src/program_loader.cpp
   ../components/dsp_core/src/rails_analog_power.cpp
   ../components/dsp_core/src/register_span.cpp

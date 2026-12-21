@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8B14-2884-0FE3-6671
+// uses-cert: stamp-file GOLD 3BB0-1E5D-0AFA-8C53
 /// @file
 /// The composition step of the ADAU1452.
 
@@ -38,12 +38,13 @@ bool DspService::running() const
 }
 
 /// Checks the image, puts the chip in SPI mode and downloads the program.
-// uses-cert: stamp GOLD 2016-B7F4-5A00-A1DA
+// uses-cert: stamp GOLD F64A-839C-35BB-FD1D
 void DspService::bringUp()
 {
     lastError_ = std::nullopt;
     state_ = DspState::Booting;
-    const Esp32I2s option = resolveEspI2s(ports_.options.espI2s());
+    const Esp32I2s option =
+        resolveEspI2sSetting(ports_.options.espI2s()).value;
     conclude(checkImageSetsSerialByte50(ports_.image)
                  .and_then([this] { return ports_.boot.enterSpiMode(); })
                  .and_then([this, option] { return download(option); }));
