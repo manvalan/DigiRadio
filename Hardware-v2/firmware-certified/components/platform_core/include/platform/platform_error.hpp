@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F133-5057-D313-3AF9
+// uses-cert: stamp-file GOLD A27B-37C8-53D1-9251
 /// @file
 /// Errors that the board drivers report, and the result type they return.
 #pragma once
@@ -26,6 +26,8 @@ enum class PlatformError : std::uint8_t {
     OtaInProgress,
     /// A device answered, but it is not the one the driver expects.
     WrongDevice,
+    /// The device did not enable writing, so nothing was written.
+    WriteProtected,
 };
 
 /// Value of a driver call, or the reason it failed.
