@@ -1,4 +1,4 @@
-# uses-cert: stamp-file GOLD EF54-82CD-F6C6-4883
+# uses-cert: stamp-file GOLD 1FE7-5593-AF94-90E2
 """Writes the C++ header of the DSP parameter cells from the PARAM header of
 the SigmaStudio+ export.
 
@@ -20,6 +20,7 @@ sys.path.insert(0, str(HERE))
 
 import cell_map_constants as cells  # noqa: E402
 import export_reader  # noqa: E402
+import generated_file  # noqa: E402
 import image_constants as const  # noqa: E402
 
 
@@ -46,22 +47,6 @@ def build_header(text):
     return cells.HEADER_HEAD + body + cells.HEADER_TAIL
 
 
-# uses-cert: stamp GOLD C7B7-2C55-170A-5B68
-def _without_stamps(text):
-    """Drops the certification stamp lines."""
-    lines = text.splitlines()
-    return [line for line in lines if cells.STAMP_MARK not in line]
-
-
-# uses-cert: stamp GOLD 8CFC-F6E3-600D-E977
-def _require_equal(generated, committed):
-    """Refuses a committed header that the export no longer gives."""
-    found = committed.read_text(encoding="utf-8")
-    if _without_stamps(generated) != _without_stamps(found):
-        raise export_reader.ExportError(
-            f"{committed} differs from the export; generate it again")
-
-
 # uses-cert: stamp GOLD B3BA-B754-5603-5434
 def _options(argv):
     """Reads the command line."""
@@ -74,7 +59,7 @@ def _options(argv):
     return parser.parse_args(argv)
 
 
-# uses-cert: stamp GOLD 1F00-2EDE-B343-06EC
+# uses-cert: stamp GOLD 0574-174F-6C29-130F
 def main(argv=None):
     """Writes the header; returns 1 on a bad export or a difference."""
     options = _options(argv)
@@ -83,7 +68,7 @@ def main(argv=None):
         header = build_header(source.read_text(encoding="utf-8"))
         options.output.write_text(header, encoding="utf-8", newline="\n")
         if options.compare:
-            _require_equal(header, options.compare)
+            generated_file.require_equal(header, options.compare)
     except (export_reader.ExportError, OSError, UnicodeError) as error:
         print(f"make_cell_map: {error}", file=sys.stderr)
         return 1
