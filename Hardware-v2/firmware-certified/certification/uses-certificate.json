@@ -22,17 +22,187 @@
   "level": "gold",
   "summary": {
     "module": {
-      "gold": 910
-    },
-    "class": {
       "gold": 913
     },
+    "class": {
+      "gold": 917
+    },
     "function": {
-      "gold": 3938
+      "gold": 3947
     }
   },
   "failures": {},
   "files": [
+    {
+      "kind": "module",
+      "name": "components/analog_views/include/analog_views/analog_gate_view.hpp",
+      "path": "components/analog_views/include/analog_views/analog_gate_view.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        37
+      ],
+      "sha256": "94ec2899df11bb6bb52468052db475e493a6a0755c0a452f4acf387e919e837b",
+      "metrics": {
+        "length_lines": 34,
+        "max_line_width": 77,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "30E6-40C3-8B7B-2C4F",
+      "children": [
+        {
+          "kind": "class",
+          "name": "analog_views::AnalogGateView",
+          "path": "components/analog_views/include/analog_views/analog_gate_view.hpp",
+          "language": "cpp",
+          "lines": [
+            18,
+            35
+          ],
+          "sha256": "0caa3a9553b863648346a858f6b153ef095ce13da461ba1f132c3818bf07abc5",
+          "metrics": {
+            "field_count": 2,
+            "method_count": 2,
+            "length_lines": 17,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 2
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "34F6-0A9C-98AF-16D2",
+          "children": [
+            {
+              "kind": "function",
+              "name": "analog_views::AnalogGateView::AnalogGateView",
+              "path": "components/analog_views/include/analog_views/analog_gate_view.hpp",
+              "language": "cpp",
+              "lines": [
+                23,
+                27
+              ],
+              "sha256": "80024987370e412e92cd64cbc83523359034a0553156a41e5752c211dfc6e16f",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 2,
+                "length_lines": 5,
+                "max_line_width": 54,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "4303-C014-65F4-51D3",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/analog_views/src/analog_gate_view.cpp",
+      "path": "components/analog_views/src/analog_gate_view.cpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        14
+      ],
+      "sha256": "0c736e4a231f79fbe88456b460440fb06e6c8ec69c8ec045df875e5dbde5e689",
+      "metrics": {
+        "length_lines": 12,
+        "max_line_width": 50,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "5B4B-4876-5105-FFC5",
+      "children": [
+        {
+          "kind": "class",
+          "name": "analog_views::AnalogGateView",
+          "path": "components/analog_views/src/analog_gate_view.cpp",
+          "language": "cpp",
+          "lines": [
+            9,
+            12
+          ],
+          "sha256": "0ee1d4ec1aa7b5426de3711722487c1dbb75881782867af8bf63f087d7004de3",
+          "metrics": {
+            "length_lines": 4
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "4BFF-3651-62AD-7EF9",
+          "children": [
+            {
+              "kind": "function",
+              "name": "analog_views::AnalogGateView::analogOn",
+              "path": "components/analog_views/src/analog_gate_view.cpp",
+              "language": "cpp",
+              "lines": [
+                9,
+                12
+              ],
+              "sha256": "57870e24393f56c801dd4447c0ca231adee1648ca6a7c1b00e15b82fdf0b08c0",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 4,
+                "max_line_width": 50,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "3FC6-7A23-E09C-BB5C",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
     {
       "kind": "module",
       "name": "components/audio_io/include/aio/audio_constants.hpp",
@@ -76823,6 +76993,331 @@
               "children": []
             }
           ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "host_tests/analog_views/analog_gate_view_tests.cpp",
+      "path": "host_tests/analog_views/analog_gate_view_tests.cpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        101
+      ],
+      "sha256": "ce620f53489ea31ac6f7e616ca7d36fa3cd8a91315d5fddd71f6ab5e7902acea",
+      "metrics": {
+        "length_lines": 93,
+        "max_line_width": 78,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "FD94-B59B-C153-E76E",
+      "children": [
+        {
+          "kind": "class",
+          "name": "FakeClock",
+          "path": "host_tests/analog_views/analog_gate_view_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            21,
+            27
+          ],
+          "sha256": "9b6585e8e12e0d6fcebc3127b0a9b8be0f3a2cef03e843483b00d28ae59a25b9",
+          "metrics": {
+            "field_count": 1,
+            "method_count": 1,
+            "length_lines": 6,
+            "has_docstring": true,
+            "is_public": false,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 1
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "718D-9CAA-EB3C-D1E2",
+          "children": [
+            {
+              "kind": "function",
+              "name": "FakeClock::nowMs",
+              "path": "host_tests/analog_views/analog_gate_view_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                24,
+                24
+              ],
+              "sha256": "cb87247ebf27cc3f08dd632ebce382e746296e73ad60d85668b03bc496ede5cd",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 1,
+                "max_line_width": 70,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "181D-73B5-4287-DB84",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "ViewRig",
+          "path": "host_tests/analog_views/analog_gate_view_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            31,
+            59
+          ],
+          "sha256": "ecb5c44c9f1d9fdacac1c5ae3b3e097d6d5a8f97208656ca8969d96e77d20e5e",
+          "metrics": {
+            "field_count": 3,
+            "method_count": 3,
+            "length_lines": 28,
+            "has_docstring": true,
+            "is_public": false,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 3
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "1F60-A501-64EF-59FC",
+          "children": [
+            {
+              "kind": "function",
+              "name": "ViewRig::powerOn",
+              "path": "host_tests/analog_views/analog_gate_view_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                34,
+                40
+              ],
+              "sha256": "b224d6f447544523a1619f4b5b20cffafd3625d73fa6a62f598bee1c0340f143",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 7,
+                "max_line_width": 78,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 3,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "D149-9203-849B-F504",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "ViewRig::services",
+              "path": "host_tests/analog_views/analog_gate_view_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                43,
+                47
+              ],
+              "sha256": "4b2b3857d7e4704df88ed2d6884d9434b311bb1c4d5aaaad95fe214bc0516064",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 5,
+                "max_line_width": 46,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "7893-1246-C172-4C4A",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "ViewRig::processor",
+              "path": "host_tests/analog_views/analog_gate_view_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                50,
+                54
+              ],
+              "sha256": "122bc18fcac6e75c79e8cfaf5aa1db56b4f0a31cbc471d82a8eb7c2a3a9c94ba",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 5,
+                "max_line_width": 45,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "5F84-A197-DD87-A831",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "function",
+          "name": "TEST(AnalogGateView,IsOffBeforeAnyCommandAndSwitchesNothing)",
+          "path": "host_tests/analog_views/analog_gate_view_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            64,
+            71
+          ],
+          "sha256": "c5483fabec6e245ca0d667863e1cc9068e409a7dff6d48d2ed84097edd15f6cc",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 8,
+            "max_line_width": 61,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "5337-C445-4587-5812",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(AnalogGateView,IsOnOnlyOnceTheDomainHasSettled)",
+          "path": "host_tests/analog_views/analog_gate_view_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            74,
+            85
+          ],
+          "sha256": "0ac4948ed19c2fa1f909660070e7e25777ce0e148d63fc64e024206f17eefd7b",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 12,
+            "max_line_width": 53,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "3363-0FDA-F0AE-43D2",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(AnalogGateView,IsOffAsSoonAsThePinsAreWithdrawn)",
+          "path": "host_tests/analog_views/analog_gate_view_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            89,
+            101
+          ],
+          "sha256": "606b6a6c6c6ff270f67eaab41389144244cd627dfd0ae038e84bc8004404f1ba",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 13,
+            "max_line_width": 64,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "ED84-B501-0FD4-634F",
+          "children": []
         }
       ]
     },
@@ -184726,5 +185221,5 @@
       ]
     }
   ],
-  "certificate_id": "9FED-3012-48D9-777B"
+  "certificate_id": "09CD-C116-51EF-5867"
 }

@@ -1265,3 +1265,17 @@ target_include_directories(compact_status_tests PRIVATE ble_maint)
 target_link_libraries(compact_status_tests PRIVATE ble_maint
   GTest::gtest_main)
 add_test(NAME compact_status_tests COMMAND compact_status_tests)
+
+# Analog ports of the other chapters, answered from the gate.
+add_library(analog_views ../components/analog_views/src/analog_gate_view.cpp)
+target_include_directories(analog_views PUBLIC
+  ../components/analog_views/include)
+target_link_libraries(analog_views PUBLIC platform_core boot_core dsp_core
+  svc_source)
+
+add_executable(analog_gate_view_tests
+  analog_views/analog_gate_view_tests.cpp)
+target_include_directories(analog_gate_view_tests PRIVATE platform_core)
+target_link_libraries(analog_gate_view_tests PRIVATE analog_views
+  GTest::gtest_main)
+add_test(NAME analog_gate_view_tests COMMAND analog_gate_view_tests)
