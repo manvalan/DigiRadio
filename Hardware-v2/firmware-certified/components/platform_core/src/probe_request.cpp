@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8C71-AC36-1130-E30B
+// uses-cert: stamp-file GOLD 8604-05FE-58CF-4CBA
 /// @file
 /// Strict parsing of a probe request.
 #include "platform/probe_request.hpp"
@@ -41,14 +41,20 @@ std::optional<std::uint32_t> parseDecimal(std::string_view text)
 }
 
 /// The GPIO named by the text, when a probe may drive it.
-// uses-cert: stamp GOLD 82E0-B44E-2523-D0ED
-std::optional<std::uint8_t> parseGpio(std::string_view text)
+// uses-cert: stamp GOLD C3BB-630A-5935-0C09
+std::optional<core::GpioNumber> parseGpio(std::string_view text)
 {
     const auto value = parseDecimal(text);
-    if (!value || !isProbeGpio(*value)) {
+    // Checked before narrowing, which would wrap a larger number.
+    if (!value || *value > core::kMaxGpioNumber) {
         return std::nullopt;
     }
-    return static_cast<std::uint8_t>(*value);
+    const auto gpio =
+        core::GpioNumber::make(static_cast<std::uint8_t>(*value));
+    if (!gpio || !isProbeGpio(*gpio)) {
+        return std::nullopt;
+    }
+    return *gpio;
 }
 
 /// The level named by the text, low or high.
@@ -82,15 +88,15 @@ std::optional<ProbeDuration> parseDuration(std::string_view text)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 0BBF-D18F-0F4B-0192
-bool isProbeGpio(std::uint32_t gpio) noexcept
+// uses-cert: stamp GOLD EE15-1E49-86B8-E287
+bool isProbeGpio(core::GpioNumber gpio) noexcept
 {
     return gpio != kPinEnableAnalog && gpio != kPinBootButton
         && std::ranges::find(kProbeAllowedPins, gpio)
         != kProbeAllowedPins.end();
 }
 
-// uses-cert: stamp GOLD C22E-633E-67A2-BE94
+// uses-cert: stamp GOLD 2567-137F-72EF-B909
 PlatformResult<ProbeRequest> ProbeRequest::parse(const ProbeFields& fields)
 {
     const auto gpio = parseGpio(fields.gpio);

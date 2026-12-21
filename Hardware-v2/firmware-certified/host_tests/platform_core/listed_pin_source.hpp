@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6E23-0137-C618-8535
+// uses-cert: stamp-file GOLD 5619-F7E3-C9B3-9C03
 /// @file
 /// Pin source over a list of pins in the order of the analog domain.
 #pragma once
@@ -19,7 +19,7 @@ using AnalogPinList = std::array<
 
 /// Hands out the listed pins by the GPIO of their slot. The list outlives
 /// the source and may change until the pins are taken from it.
-// uses-cert: stamp GOLD C91E-D2CE-A75A-A950
+// uses-cert: stamp GOLD 390F-C9A4-71BE-B7BB
 class ListedPinSource final : public platform::IPinSource {
 public:
     /// Reads the list on every lookup.
@@ -30,8 +30,8 @@ public:
     }
 
     /// The pin listed for the GPIO, or nullptr outside the analog domain.
-    // uses-cert: stamp GOLD 87FE-1FFB-BD43-4120
-    [[nodiscard]] platform::IGpioPin* pin(std::uint8_t gpio) override
+    // uses-cert: stamp GOLD C40D-4960-46BA-CEAE
+    [[nodiscard]] platform::IGpioPin* pin(core::GpioNumber gpio) override
     {
         const auto found =
             std::ranges::find(platform::kAnalogDomainPins, gpio);

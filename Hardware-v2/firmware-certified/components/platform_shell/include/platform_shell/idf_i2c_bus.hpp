@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 859A-A455-53C7-E732
+// uses-cert: stamp-file GOLD CEDF-12EE-94ED-25DB
 /// @file
 /// ESP-IDF implementation of the board I2C bus.
 #pragma once
@@ -15,12 +15,12 @@
 namespace platform_shell {
 
 /// The two lines of the I2C bus; by default those of the board.
-// uses-cert: stamp GOLD 3673-BA43-B175-2C26
+// uses-cert: stamp GOLD D27E-38B3-E5D7-2C20
 struct I2cBusPins {
     /// GPIO of the data line.
-    std::uint8_t sda = platform::kPinI2cSda;
+    std::uint8_t sda = platform::kPinI2cSda.value();
     /// GPIO of the clock line.
-    std::uint8_t scl = platform::kPinI2cScl;
+    std::uint8_t scl = platform::kPinI2cScl.value();
 };
 
 /// The I2C bus on controller 0, driven by the ESP-IDF master driver.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD EA94-1512-DF71-7E0B
+// uses-cert: stamp-file GOLD BA25-BE2A-638E-CF6D
 /// @file
 /// Drives one pin at a time for a limited time, then lets it float.
 #pragma once
@@ -6,6 +6,7 @@
 #include <cstdint>
 #include <optional>
 
+#include "core/gpio_number.hpp"
 #include "core/quantity.hpp"
 #include "platform/analog_gate.hpp"
 #include "platform/gpio_pin.hpp"
@@ -17,7 +18,7 @@ namespace platform {
 
 /// The pin probe. At most one pin is held; the caller passes the time in
 /// and calls tick often enough to end the probe.
-// uses-cert: stamp GOLD E1F2-A582-4F9C-F152
+// uses-cert: stamp GOLD 6CED-27C7-FC95-045F
 class PinProbe {
 public:
     /// Probes the pins of the source and asks the gate before driving a
@@ -46,12 +47,12 @@ public:
 
 private:
     /// The pin that is driven, since when and for how long.
-    // uses-cert: stamp GOLD 216C-BFAB-0DCF-FE4C
+    // uses-cert: stamp GOLD EC07-EF71-EE66-9AB6
     struct HeldPin {
         /// The driven pin.
         IGpioPin& pin;
         /// Its GPIO number.
-        std::uint8_t gpio;
+        core::GpioNumber gpio;
         /// Clock reading of the start, in milliseconds.
         std::uint32_t startedMs;
         /// Time to hold the pin.
@@ -61,7 +62,7 @@ private:
     /// False for a pin of the analog domain that the gate does not yet
     /// allow: driving it would power an unpowered chip.
     [[nodiscard]] bool mayDrive(
-        std::uint8_t gpio, std::uint32_t nowMs) const noexcept;
+        core::GpioNumber gpio, std::uint32_t nowMs) const noexcept;
 
     /// True while the held pin is within its window and may stay driven.
     [[nodiscard]] bool mayStayHeld(std::uint32_t nowMs) const noexcept;

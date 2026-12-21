@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 705D-751F-15B7-EFF0
+// uses-cert: stamp-file GOLD 33F6-8F38-92DB-84C9
 /// @file
 /// The pin probe: one held pin, released when its time is up.
 #include "platform/pin_probe.hpp"
@@ -18,7 +18,7 @@ std::uint8_t wireLevel(core::PinLevel level) noexcept
 
 }  // namespace
 
-// uses-cert: stamp GOLD 3A98-32ED-9868-E736
+// uses-cert: stamp GOLD 86AC-DF94-34DA-6BC4
 PlatformStatus PinProbe::start(
     const ProbeRequest& request, std::uint32_t nowMs)
 {
@@ -44,7 +44,7 @@ PlatformStatus PinProbe::start(
     return driven;
 }
 
-// uses-cert: stamp GOLD DC9C-A3AB-71ED-0D19
+// uses-cert: stamp GOLD 7A44-077C-A45B-49EB
 PlatformStatus PinProbe::tick(std::uint32_t nowMs)
 {
     if (!busy() || mayStayHeld(nowMs)) {
@@ -57,14 +57,14 @@ PlatformStatus PinProbe::tick(std::uint32_t nowMs)
     return released;
 }
 
-// uses-cert: stamp GOLD 7D3E-825A-38B9-ADAC
+// uses-cert: stamp GOLD 6E5F-C88B-1898-52A0
 bool PinProbe::mayDrive(
-    std::uint8_t gpio, std::uint32_t nowMs) const noexcept
+    core::GpioNumber gpio, std::uint32_t nowMs) const noexcept
 {
     return !isAnalogDomainPin(gpio) || analog_.mayUseAnalogPins(nowMs);
 }
 
-// uses-cert: stamp GOLD E2AD-F116-6E7A-44BB
+// uses-cert: stamp GOLD 1F85-F6CF-6A8A-61D0
 bool PinProbe::mayStayHeld(std::uint32_t nowMs) const noexcept
 {
     // Unsigned subtraction gives the elapsed time across a clock wrap.
@@ -72,7 +72,7 @@ bool PinProbe::mayStayHeld(std::uint32_t nowMs) const noexcept
         && mayDrive(held_->gpio, nowMs);
 }
 
-// uses-cert: stamp GOLD 6405-6C79-67D9-13F2
+// uses-cert: stamp GOLD BBC1-4B62-7853-0E16
 void PinProbe::floatPin(IGpioPin& pin)
 {
     std::ignore = pin.releaseToHighZ();

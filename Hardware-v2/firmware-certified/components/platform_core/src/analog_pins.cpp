@@ -1,20 +1,19 @@
-// uses-cert: stamp-file GOLD 69AB-A1F1-F586-8577
+// uses-cert: stamp-file GOLD 0C63-3743-7ADD-79C4
 /// @file
 /// Release of the analog pins.
 #include "platform/analog_pins.hpp"
 
 #include <algorithm>
-#include <cstdint>
 
 namespace platform {
 
-// uses-cert: stamp GOLD 9662-BB59-2A88-7B74
+// uses-cert: stamp GOLD 321C-8484-FEB5-A4E1
 AnalogPins AnalogPins::fromSource(IPinSource& source) noexcept
 {
     AnalogPins pins;
     std::ranges::transform(
         kAnalogDomainPins, pins.pins_.begin(),
-        [&source](std::uint8_t gpio) { return source.pin(gpio); });
+        [&source](core::GpioNumber gpio) { return source.pin(gpio); });
     return pins;
 }
 

@@ -13,7 +13,7 @@
 namespace platform {
 
 /// One pin for each entry of kAnalogDomainPins, in that order.
-// uses-cert: stamp GOLD B6BB-217D-ADF8-5BEC
+// uses-cert: stamp GOLD EF90-CBE6-D7D1-9BDB
 class AnalogPins {
 public:
     /// Takes from the source the pin of every GPIO of kAnalogDomainPins, so

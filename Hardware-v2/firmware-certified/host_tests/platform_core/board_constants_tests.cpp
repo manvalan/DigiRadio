@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A429-C404-7228-744A
+// uses-cert: stamp-file GOLD 99DB-3732-E9F8-CDA7
 /// @file
 /// Host tests of the board pin and probe constants.
 
@@ -43,10 +43,10 @@ TEST(BoardConstants, ProbeListIsStrictlyAscending)
     }
 }
 
-// uses-cert: stamp GOLD 6488-9FC7-4B8B-5CCA
+// uses-cert: stamp GOLD 51AB-5E86-BB4F-AC4A
 TEST(BoardConstants, ProbeListSkipsEnableAnalogAndBootButton)
 {
-    for (const std::uint8_t pin : platform::kProbeAllowedPins) {
+    for (const core::GpioNumber pin : platform::kProbeAllowedPins) {
         EXPECT_NE(pin, platform::kPinEnableAnalog);
         EXPECT_NE(pin, platform::kPinBootButton);
     }
@@ -70,21 +70,21 @@ TEST(BoardConstants, ProbeWindowIsNotEmpty)
               platform::ProbeDurationRange::kMax);
 }
 
-// uses-cert: stamp GOLD 8F27-387F-521F-5C18
+// uses-cert: stamp GOLD 5988-56BD-AB67-A77A
 TEST(BoardConstants, AnalogDomainListsTheFourBluetoothPins)
 {
     const auto& pins = platform::kAnalogDomainPins;
-    for (const std::uint8_t pin :
+    for (const core::GpioNumber pin :
          {platform::kPinBtUartRx, platform::kPinBtUartTx,
           platform::kPinBtSysCtrl, platform::kPinBtReset}) {
         EXPECT_NE(std::ranges::find(pins, pin), pins.end());
     }
 }
 
-// uses-cert: stamp GOLD D99B-0D20-28C9-FA53
+// uses-cert: stamp GOLD B2A9-E088-4D82-A7A2
 TEST(BoardConstants, AnalogDomainSkipsEnableAnalogAndBootButton)
 {
-    for (const std::uint8_t pin : platform::kAnalogDomainPins) {
+    for (const core::GpioNumber pin : platform::kAnalogDomainPins) {
         EXPECT_NE(pin, platform::kPinEnableAnalog);
         EXPECT_NE(pin, platform::kPinBootButton);
     }

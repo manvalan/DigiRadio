@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0609-677E-5D56-2F46
+// uses-cert: stamp-file GOLD 05B5-3A5F-3F01-B938
 /// @file
 /// Keeps the ESP32 pins wired to the analog domain floating while it is off.
 #pragma once
@@ -9,6 +9,7 @@
 #include <cstdint>
 #include <mutex>
 
+#include "core/gpio_number.hpp"
 #include "core/power_epoch.hpp"
 #include "platform/analog_pins.hpp"
 #include "platform/board_constants.hpp"
@@ -22,9 +23,10 @@ namespace platform {
 
 /// True when the list names the GPIO.
 template <std::size_t Count>
-// uses-cert: stamp GOLD 1D04-6DB6-4746-B8A4
+// uses-cert: stamp GOLD 4181-B4C5-1263-FE2C
 [[nodiscard]] constexpr bool containsPin(
-    const std::array<std::uint8_t, Count>& pins, std::uint8_t gpio) noexcept
+    const std::array<core::GpioNumber, Count>& pins,
+    core::GpioNumber gpio) noexcept
 {
     return std::ranges::find(pins, gpio) != pins.end();
 }
@@ -39,8 +41,9 @@ static_assert(!containsPin(kAnalogDomainPins, kPinEnableAnalog));
 static_assert(!containsPin(kAnalogDomainPins, kPinBootButton));
 
 /// True when the GPIO is wired to the analog domain.
-// uses-cert: stamp GOLD BD27-FF9D-B3C5-E540
-[[nodiscard]] inline bool isAnalogDomainPin(std::uint8_t gpio) noexcept
+// uses-cert: stamp GOLD 328E-F73A-AEAA-060C
+[[nodiscard]] inline bool isAnalogDomainPin(
+    core::GpioNumber gpio) noexcept
 {
     return containsPin(kAnalogDomainPins, gpio);
 }

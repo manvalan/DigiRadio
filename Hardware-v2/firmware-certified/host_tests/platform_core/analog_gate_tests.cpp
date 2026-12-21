@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AD58-F667-0139-5697
+// uses-cert: stamp-file GOLD D988-9930-1AC4-1194
 /// @file
 /// Host tests of the analog gate, run through GPIO pin fakes that share one
 /// log, so that the order of the calls across pins shows.
@@ -142,18 +142,18 @@ struct GateRig {
 };
 
 /// Index of an analog domain GPIO in the list the gate takes.
-// uses-cert: stamp GOLD 88BC-E4B6-97B2-3983
-std::size_t slotOf(std::uint8_t gpio)
+// uses-cert: stamp GOLD 8DF5-9FB6-F780-59DC
+std::size_t slotOf(core::GpioNumber gpio)
 {
     const auto found = std::ranges::find(kAnalogDomainPins, gpio);
     return static_cast<std::size_t>(found - kAnalogDomainPins.begin());
 }
 
 /// A request to drive the BT UART transmit line high for one second.
-// uses-cert: stamp GOLD F70C-48E2-7FF7-A204
+// uses-cert: stamp GOLD BA00-AEA5-8889-F13E
 platform::ProbeRequest driveUartTxHigh()
 {
-    const std::string gpio = std::to_string(platform::kPinBtUartTx);
+    const std::string gpio = std::to_string(platform::kPinBtUartTx.value());
     return platform::ProbeRequest::parse({gpio, "1", "1"}).value();
 }
 
@@ -165,14 +165,14 @@ CallLog releaseOfEveryPin()
 }
 
 /// Pin source that knows one pin, under the GPIO of the BT UART transmit.
-// uses-cert: stamp GOLD 6989-2D1B-955D-0E2F
+// uses-cert: stamp GOLD 1293-F18A-6513-A597
 class OnePinSource final : public platform::IPinSource {
 public:
     // uses-cert: stamp GOLD 79E6-32C7-9B35-E90A
     explicit OnePinSource(IGpioPin& pin) : pin_{pin} {}
 
-    // uses-cert: stamp GOLD 2FBB-3E5B-C44F-4D75
-    [[nodiscard]] IGpioPin* pin(std::uint8_t gpio) noexcept override
+    // uses-cert: stamp GOLD 672D-D2DB-E9FF-6E34
+    [[nodiscard]] IGpioPin* pin(core::GpioNumber gpio) noexcept override
     {
         return gpio == platform::kPinBtUartTx ? &pin_ : nullptr;
     }
