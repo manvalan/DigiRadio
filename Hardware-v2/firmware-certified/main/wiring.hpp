@@ -354,7 +354,7 @@ struct BleSideParts {
     Supervision& supervision;
 };
 
-// uses-cert: stamp GOLD 2662-A8FF-DAC4-7656
+// uses-cert: stamp GOLD 426C-B87F-E3E3-0FBF
 struct BleSide {
     /// Builds the BLE maintenance over the parts it is given.
     explicit BleSide(const BleSideParts& parts);
