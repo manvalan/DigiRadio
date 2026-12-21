@@ -1,7 +1,9 @@
 name: firmware-certified
 on:
   pull_request:
-    paths: ["Hardware-v2/firmware-certified/**"]
+    paths:
+      - "Hardware-v2/firmware-certified/**"
+      - ".github/workflows/firmware-certified.yml"
 jobs:
   certificate:
     runs-on: ubuntu-latest
@@ -22,3 +24,29 @@ jobs:
           cmake -S host_tests -B "$RUNNER_TEMP/host-build"
           cmake --build "$RUNNER_TEMP/host-build"
           ctest --test-dir "$RUNNER_TEMP/host-build" --output-on-failure
+  tsan:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: Hardware-v2/firmware-certified
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install git+https://github.com/manvalan/uses-certifier
+      - run: uses-certifier fetch-rules --ref "$(cat RULES_REF)"
+        env:
+          USES_RULES_CACHE: ${{ github.workspace }}/Hardware-v2/firmware-certified/.uses-rules
+      # ThreadSanitizer stops with "unexpected memory mapping" on the runner
+      # kernels that use 32 random bits for mmap (runner-images#9491).
+      - run: sudo sysctl vm.mmap_rnd_bits=28
+        working-directory: .
+      # Host tests again with ThreadSanitizer: a data race (for example in
+      # BruteForceGuard, shared by two tasks) fails the job.
+      - run: |
+          cmake -S host_tests -B "$RUNNER_TEMP/tsan-build" \
+            -DCMAKE_CXX_FLAGS="-fsanitize=thread -g" \
+            -DCMAKE_EXE_LINKER_FLAGS="-fsanitize=thread"
+          cmake --build "$RUNNER_TEMP/tsan-build"
+          ctest --test-dir "$RUNNER_TEMP/tsan-build" --output-on-failure
