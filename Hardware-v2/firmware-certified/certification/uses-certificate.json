@@ -28,7 +28,7 @@
       "gold": 507
     },
     "function": {
-      "gold": 1987
+      "gold": 1988
     }
   },
   "failures": {},
@@ -20885,11 +20885,11 @@
       "language": "cpp",
       "lines": [
         2,
-        31
+        37
       ],
-      "sha256": "3c7d6c8fe44a65a9ec74ac2da5fbce828614752d60aa4924bf2cdef981e9f9e6",
+      "sha256": "db2da142e627529863977a28a75ee0164898226a7a01e99f8129a50b4ba8c718",
       "metrics": {
-        "length_lines": 29,
+        "length_lines": 35,
         "max_line_width": 74,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -20900,7 +20900,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "BD36-E245-5AE9-07CC",
+      "stamp": "584E-35A9-91E7-AFF8",
       "children": [
         {
           "kind": "function",
@@ -20908,12 +20908,12 @@
           "path": "components/boot_shell/include/boot_shell/nvs_namespaces.hpp",
           "language": "cpp",
           "lines": [
-            22,
-            26
+            25,
+            29
           ],
-          "sha256": "c2889372d20315282c836a434bd87268d6fb231d54bb677a8743c47c24fbcbfa",
+          "sha256": "c5795152bac5421d00db4451abbe3030d9c856abf2130637449ae46892a68fd3",
           "metrics": {
-            "cyclomatic_complexity": 3,
+            "cyclomatic_complexity": 4,
             "parameter_count": 1,
             "length_lines": 5,
             "max_line_width": 71,
@@ -20934,7 +20934,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "DC56-7101-41DB-50D0",
+          "stamp": "EEC5-105C-95EA-CA3D",
           "children": []
         }
       ]
@@ -35762,8 +35762,8 @@
       "path": "components/services/include/svc/key_value_store.hpp",
       "language": "cpp",
       "lines": [
-        1,
-        41
+        2,
+        43
       ],
       "sha256": "4967086bfb55ccd62712141b8c6b6ca47a49777e124d9da99725d68e104c4af4",
       "metrics": {
@@ -35786,8 +35786,8 @@
           "path": "components/services/include/svc/key_value_store.hpp",
           "language": "cpp",
           "lines": [
-            26,
-            39
+            28,
+            41
           ],
           "sha256": "f60ed7dddf9a7fadb9e46bca478061ee3e5139e91b132ed928145c6b6bdc7224",
           "metrics": {
@@ -76464,11 +76464,11 @@
       "language": "cpp",
       "lines": [
         2,
-        228
+        235
       ],
-      "sha256": "3752557d971d15617f12ddb7b6166db80fdc65e3877648521bae956e7ca940d1",
+      "sha256": "b160fe5e7f1f5b8faadbbdffecd52d56bf1240a91cd9e067fce034292e28be64",
       "metrics": {
-        "length_lines": 209,
+        "length_lines": 216,
         "max_line_width": 80,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -76479,7 +76479,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "A589-CF91-C92F-ACAF",
+      "stamp": "5C84-C81E-7DA4-C84A",
       "children": [
         {
           "kind": "function",
@@ -76615,12 +76615,47 @@
         },
         {
           "kind": "function",
+          "name": "TEST(NvsNamespaces,TheServicesNamespaceIsWritableAndIsNotTheSafeOne)",
+          "path": "host_tests/boot_shell/nvs_blob_store_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            69,
+            74
+          ],
+          "sha256": "fc275a56c6d83aab5a8b27dcd1a11b3efa6b274e6d2f4ec108b3e007eca67ddf",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 6,
+            "max_line_width": 75,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "A078-3E1D-90AA-AB16",
+          "children": []
+        },
+        {
+          "kind": "function",
           "name": "TEST(NvsNamespaces,TheSafeAndUnknownNamespacesAreNot)",
           "path": "host_tests/boot_shell/nvs_blob_store_tests.cpp",
           "language": "cpp",
           "lines": [
-            70,
-            76
+            77,
+            83
           ],
           "sha256": "277f1fc0440f60cc0fa51cf296e676a28aa94c9de4ea2705165a97badf441a50",
           "metrics": {
@@ -76654,8 +76689,8 @@
           "path": "host_tests/boot_shell/nvs_blob_store_tests.cpp",
           "language": "cpp",
           "lines": [
-            79,
-            85
+            86,
+            92
           ],
           "sha256": "a1f3aa631bb3a0e6bf33fb656dd3a92189d6c0b394d6eb8d9808842910e9b1aa",
           "metrics": {
@@ -76689,8 +76724,8 @@
           "path": "host_tests/boot_shell/nvs_blob_store_tests.cpp",
           "language": "cpp",
           "lines": [
-            88,
-            98
+            95,
+            105
           ],
           "sha256": "08a421fda6eb56a5339deeb5bbbfc7334aef910f411e4d7bcd28b0960312d578",
           "metrics": {
@@ -76724,8 +76759,8 @@
           "path": "host_tests/boot_shell/nvs_blob_store_tests.cpp",
           "language": "cpp",
           "lines": [
-            101,
-            107
+            108,
+            114
           ],
           "sha256": "83affaca56b3b84350390e51d84c4ddb8c99ae7649af4d142e90d4a865db81a3",
           "metrics": {
@@ -76759,8 +76794,8 @@
           "path": "host_tests/boot_shell/nvs_blob_store_tests.cpp",
           "language": "cpp",
           "lines": [
-            110,
-            118
+            117,
+            125
           ],
           "sha256": "7b97433689dfab22532ab7003ae1123225762777f78c3404ba232692a2177fd7",
           "metrics": {
@@ -76794,8 +76829,8 @@
           "path": "host_tests/boot_shell/nvs_blob_store_tests.cpp",
           "language": "cpp",
           "lines": [
-            121,
-            129
+            128,
+            136
           ],
           "sha256": "89e4abe17f47a5f01bd049cfee01b0da45e6f7d13d4369ebd9ab3cdb010041c8",
           "metrics": {
@@ -76829,8 +76864,8 @@
           "path": "host_tests/boot_shell/nvs_blob_store_tests.cpp",
           "language": "cpp",
           "lines": [
-            132,
-            141
+            139,
+            148
           ],
           "sha256": "8db7f121220400e6a6094a36703e1d3039acb65f7bbf9820997b8bd6e13fda52",
           "metrics": {
@@ -76864,8 +76899,8 @@
           "path": "host_tests/boot_shell/nvs_blob_store_tests.cpp",
           "language": "cpp",
           "lines": [
-            144,
-            154
+            151,
+            161
           ],
           "sha256": "69b3a2d9566071c4ebedbf743ef53047e6813200e2a135d7aec63018cf0af9fb",
           "metrics": {
@@ -76899,8 +76934,8 @@
           "path": "host_tests/boot_shell/nvs_blob_store_tests.cpp",
           "language": "cpp",
           "lines": [
-            157,
-            166
+            164,
+            173
           ],
           "sha256": "7ab682d4c8e4ed1883efdbcd0bdd2388c78f4f5627c84bad469e533a6e486e32",
           "metrics": {
@@ -76934,8 +76969,8 @@
           "path": "host_tests/boot_shell/nvs_blob_store_tests.cpp",
           "language": "cpp",
           "lines": [
-            169,
-            179
+            176,
+            186
           ],
           "sha256": "6235e3b7f50660f0eece167d374674993599d7b236543f142c4d401d1fb29def",
           "metrics": {
@@ -76969,8 +77004,8 @@
           "path": "host_tests/boot_shell/nvs_blob_store_tests.cpp",
           "language": "cpp",
           "lines": [
-            182,
-            185
+            189,
+            192
           ],
           "sha256": "340a3d89e7941ef243be94d1e1aaac94da8a21f559c98f5abdb48d5c092f4322",
           "metrics": {
@@ -77004,8 +77039,8 @@
           "path": "host_tests/boot_shell/nvs_blob_store_tests.cpp",
           "language": "cpp",
           "lines": [
-            188,
-            202
+            195,
+            209
           ],
           "sha256": "b17fabc174b722fb71aefa3eb6a8b06f743fa150e348d285a3618c6137ee58f3",
           "metrics": {
@@ -77039,8 +77074,8 @@
           "path": "host_tests/boot_shell/nvs_blob_store_tests.cpp",
           "language": "cpp",
           "lines": [
-            205,
-            217
+            212,
+            224
           ],
           "sha256": "cec22ad3d4028a88aed16b8fcfcd61dcfca6d8727c2eac3fb04cd47d78c64115",
           "metrics": {
@@ -77074,8 +77109,8 @@
           "path": "host_tests/boot_shell/nvs_blob_store_tests.cpp",
           "language": "cpp",
           "lines": [
-            220,
-            228
+            227,
+            235
           ],
           "sha256": "79602a38099d1ce2dfdb50b457a445bd81c85ab1e141744ff81d035bd2f9f4f5",
           "metrics": {
@@ -94819,5 +94854,5 @@
       ]
     }
   ],
-  "certificate_id": "6D7D-8D24-4F49-42DD"
+  "certificate_id": "8195-B734-C3FC-1168"
 }
