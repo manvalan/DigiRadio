@@ -262,6 +262,11 @@ target_link_libraries(http_server_tests PRIVATE boot_shell_fakes
   GTest::gtest_main)
 add_test(NAME http_server_tests COMMAND http_server_tests)
 
+add_executable(http_method_map_tests boot_shell/http_method_map_tests.cpp)
+target_link_libraries(http_method_map_tests PRIVATE boot_shell_fakes
+  GTest::gtest_main)
+add_test(NAME http_method_map_tests COMMAND http_method_map_tests)
+
 add_executable(exchange_body_reader_tests
   boot_shell/exchange_body_reader_tests.cpp)
 target_link_libraries(exchange_body_reader_tests PRIVATE boot_shell_fakes
