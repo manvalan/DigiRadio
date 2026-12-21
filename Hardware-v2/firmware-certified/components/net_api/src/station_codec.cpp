@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FB8E-2667-107F-409E
+// uses-cert: stamp-file GOLD 119A-B9A2-55B4-3C8B
 /// @file
 /// Stations to JSON and requests of the station endpoints from JSON.
 
@@ -200,6 +200,13 @@ std::expected<StationMove, ApiError> moveOf(const JsonObject &body)
     return StationMove{*from, *to};
 }
 
+/// The confirmation word of a reset request.
+// uses-cert: stamp GOLD A5A8-CFD3-B1E4-E414
+std::expected<std::string, ApiError> wordOf(const JsonObject &body)
+{
+    return body.text(keys::kConfirm).value_or(std::string());
+}
+
 }  // namespace
 
 // uses-cert: stamp GOLD 437C-A496-8C06-F55B
@@ -230,6 +237,12 @@ std::expected<std::size_t, ApiError> parseStationIndex(std::string_view body)
 std::expected<StationMove, ApiError> parseStationMove(std::string_view body)
 {
     return JsonReader::parse(body).and_then(moveOf);
+}
+
+// uses-cert: stamp GOLD 0455-5FE7-CB3B-E305
+std::expected<std::string, ApiError> parseResetWord(std::string_view body)
+{
+    return JsonReader::parse(body).and_then(wordOf);
 }
 
 }  // namespace api

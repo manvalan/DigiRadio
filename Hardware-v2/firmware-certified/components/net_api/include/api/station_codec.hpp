@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C1F5-CD1C-9772-90A1
+// uses-cert: stamp-file GOLD 22A3-4398-A869-EC1C
 /// @file
 /// JSON of the station endpoints, as the legacy firmware writes and reads it.
 ///
@@ -49,6 +49,12 @@ struct StationMove {
 
 /// Body of POST /api/stations/reorder.
 [[nodiscard]] std::expected<StationMove, ApiError> parseStationMove(
+    std::string_view body);
+
+/// The confirmation word of a reset request, empty when the member is
+/// missing or is not a text. InvalidJson or TooLarge for a body that is not
+/// one object.
+[[nodiscard]] std::expected<std::string, ApiError> parseResetWord(
     std::string_view body);
 
 }  // namespace api

@@ -773,7 +773,8 @@ add_library(net_api
   ../components/net_api/src/diag_endpoint.cpp
   ../components/net_api/src/station_codec.cpp
   ../components/net_api/src/station_endpoints.cpp
-  ../components/net_api/src/station_answers.cpp)
+  ../components/net_api/src/station_answers.cpp
+  ../components/net_api/src/station_reset_endpoint.cpp)
 target_include_directories(net_api PUBLIC ../components/net_api/include)
 target_link_libraries(net_api PUBLIC commands boot_core svc_stations)
 
@@ -872,6 +873,13 @@ add_test(NAME route_table_tests COMMAND route_table_tests)
 add_executable(station_codec_tests net_api/station_codec_tests.cpp)
 target_link_libraries(station_codec_tests PRIVATE net_api GTest::gtest_main)
 add_test(NAME station_codec_tests COMMAND station_codec_tests)
+
+add_executable(station_reset_endpoint_tests
+  net_api/station_reset_endpoint_tests.cpp)
+target_link_libraries(station_reset_endpoint_tests PRIVATE net_api
+  GTest::gtest_main)
+add_test(NAME station_reset_endpoint_tests
+  COMMAND station_reset_endpoint_tests)
 
 add_executable(station_endpoint_tests net_api/station_endpoint_tests.cpp)
 target_link_libraries(station_endpoint_tests PRIVATE net_api GTest::gtest_main)
