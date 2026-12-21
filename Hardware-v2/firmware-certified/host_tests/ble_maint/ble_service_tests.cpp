@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F358-FEF8-2EF2-FC84
+// uses-cert: stamp-file GOLD C7ED-1BD9-E4F2-18C4
 /// @file
 /// Host tests of the maintenance service: whether the BLE runs depends on the
 /// stored password, the advertising follows the Wi-Fi link, and failed
@@ -25,15 +25,16 @@ constexpr char kPassword[] = "fake-first-password";
 
 /// Fixture: a service over a store that the test fills, a fake transport and
 /// a fake link.
-// uses-cert: stamp GOLD B41A-5CEC-1CFE-644F
+// uses-cert: stamp GOLD 6199-DF2C-EF1E-59C0
 class ServiceFixture : public ::testing::Test {
 protected:
     PasswordRig rig_;
     ble_maint_test::TransportLog transportLog_;
     ble_maint_test::FakeTransport transport_{transportLog_};
     ble_maint_test::FakeLink link_;
+    ble_maint::SessionGate gate_{rig_.guard, rig_.time.clock};
     ble_maint::BleService service_{ble_maint::BleServiceParts{
-        rig_.store, transport_, link_, rig_.guard, rig_.time.clock}};
+        rig_.store, transport_, link_, gate_}};
 };
 
 }  // namespace
@@ -130,41 +131,6 @@ TEST_F(ServiceFixture, ShutdownStopsTheTransport)
     EXPECT_EQ(transportLog_.advertised.size(), 1U);
 }
 
-/// Sessions are admitted while the guard says the channel is free.
-// uses-cert: stamp GOLD 1896-A310-0154-E192
-TEST_F(ServiceFixture, SessionsAreAdmittedWhileTheChannelIsFree)
-{
-    EXPECT_EQ(service_.admitSession(), ble_maint::SessionVerdict::Admit);
-}
-
-/// After the tolerated failed sessions the next ones are told to wait, and
-/// admitted again once the wait is over.
-// uses-cert: stamp GOLD 571A-A38A-A1CC-F6FA
-TEST_F(ServiceFixture, FailedSessionsMakeTheNextOnesWait)
-{
-    for (std::size_t index = 0; index < ble_maint::kBleFailuresBeforeWait;
-         ++index) {
-        service_.sessionFailed();
-    }
-
-    EXPECT_EQ(service_.admitSession(), ble_maint::SessionVerdict::Wait);
-    rig_.time.clock.setMs(ble_maint::kBleBaseWaitMs);
-    EXPECT_EQ(service_.admitSession(), ble_maint::SessionVerdict::Admit);
-}
-
-/// A session that succeeds forgets the failures.
-// uses-cert: stamp GOLD 8468-AC95-ED06-DBF6
-TEST_F(ServiceFixture, ASuccessfulSessionClearsTheFailures)
-{
-    for (std::size_t index = 0; index < ble_maint::kBleFailuresBeforeWait;
-         ++index) {
-        service_.sessionFailed();
-    }
-    service_.sessionSucceeded();
-
-    EXPECT_EQ(service_.admitSession(), ble_maint::SessionVerdict::Admit);
-}
-
 /// Setting the password while the BLE is closed opens it at the next check,
 /// without a restart.
 // uses-cert: stamp GOLD CF9B-D97F-0B34-C724
@@ -194,4 +160,25 @@ TEST_F(ServiceFixture, ChangingThePasswordRestartsTheTransport)
     EXPECT_EQ(transportLog_.starts, 2U);
     EXPECT_EQ(transportLog_.stops, 1U);
     EXPECT_EQ(service_.state(), BleState::Running);
+}
+
+/// While a wait is running the advertising is switched off, so that no new
+/// session can be started; it comes back when the wait is over.
+// uses-cert: stamp GOLD 5D4E-78BC-D7D4-99EE
+TEST_F(ServiceFixture, TheAdvertisingStopsWhileAWaitRuns)
+{
+    rig_.installPassword(kPassword);
+    link_.bringUp();
+    service_.tick(0);
+    for (std::size_t index = 0; index < ble_maint::kBleFailuresBeforeWait;
+         ++index) {
+        gate_.failed();
+    }
+
+    service_.tick(1);
+    EXPECT_EQ(transportLog_.advertised.back().mode, AdvertisingMode::Off);
+    rig_.time.clock.setMs(ble_maint::kBleBaseWaitMs);
+    service_.tick(2);
+
+    EXPECT_EQ(transportLog_.advertised.back().mode, AdvertisingMode::Slow);
 }

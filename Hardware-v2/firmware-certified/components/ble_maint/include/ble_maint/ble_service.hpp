@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6962-B8CA-F003-DFF0
+// uses-cert: stamp-file GOLD 30C8-68BD-86CC-08D4
 /// @file
 /// Service of the maintenance BLE: starts the link when a password is stored
 /// and follows the Wi-Fi link with the advertising.
@@ -11,16 +11,15 @@
 
 #include "ble_maint/advertising_policy.hpp"
 #include "ble_maint/ble_transport.hpp"
-#include "ble_maint/brute_force_guard.hpp"
 #include "ble_maint/password_store.hpp"
-#include "ble_maint/wide_clock.hpp"
+#include "ble_maint/session_gate.hpp"
 #include "boot/periodic.hpp"
 #include "boot/wifi.hpp"
 
 namespace ble_maint {
 
 /// What the service works with. Every member must outlive the service.
-// uses-cert: stamp GOLD 5A33-7451-210F-EE3B
+// uses-cert: stamp GOLD D750-53E1-0368-A6A8
 struct BleServiceParts {
     /// Where the password record is kept.
     const IPasswordStore& store;
@@ -28,10 +27,8 @@ struct BleServiceParts {
     IBleTransport& transport;
     /// The Wi-Fi link, to choose the advertising.
     const boot::IWifi& link;
-    /// Counts the failed sessions.
-    BruteForceGuard& guard;
-    /// Uptime on 64 bits, for the guard.
-    const IWideClock& clock;
+    /// Tells whether new sessions are admitted.
+    const SessionGate& gate;
 };
 
 /// Where the service is. Everything but Running means the BLE is closed.
@@ -52,20 +49,12 @@ enum class BleState {
     Stopped,
 };
 
-/// Whether a new session may start now.
-enum class SessionVerdict {
-    /// The channel is free.
-    Admit,
-    /// Too many failed sessions: the client must wait.
-    Wait,
-};
-
 /// Driven once per period by the BLE task. While the BLE is closed it looks
 /// again for a password every kBleRecheckMs, so that setting the password
 /// over Wi-Fi opens it without a restart; while it runs, the same check
-/// restarts the transport when the record has changed. Failed sessions feed
-/// the brute-force guard.
-// uses-cert: stamp GOLD 2590-77C0-87A3-4C00
+/// restarts the transport when the record has changed. The advertising is off
+/// while the session gate makes the clients wait.
+// uses-cert: stamp GOLD 7323-2F3B-5681-281A
 class BleService final : public boot::IPeriodic {
 public:
     /// Works with the given parts.
@@ -81,15 +70,6 @@ public:
     /// Stops the transport; the service does nothing after this.
     void shutdown();
 
-    /// Whether a session that begins now may go on. Changes nothing.
-    [[nodiscard]] SessionVerdict admitSession() const;
-
-    /// A session ended with a wrong password: the guard counts it.
-    void sessionFailed();
-
-    /// A session ended well: the guard forgets the failures.
-    void sessionSucceeded();
-
 private:
     [[nodiscard]] bool isCheckDue(std::uint32_t nowMs) const noexcept;
     void checkRecord(std::uint32_t nowMs);
@@ -97,6 +77,7 @@ private:
     void followRecord(const std::expected<std::optional<PasswordRecord>,
                                           StoreError>& loaded);
     void refreshAdvertising();
+    [[nodiscard]] AdvertisingMode wantedMode() const;
 
     BleServiceParts parts_;
     AdvertisingPolicy policy_;
