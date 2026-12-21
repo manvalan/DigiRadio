@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5459-1B9F-EF43-4C0C
+// uses-cert: stamp-file GOLD 79E0-11FC-4980-0A36
 /// @file
 /// Names of the NVS storage the boot shell uses for the abnormal-reset
 /// counter, and the buffer sizes of the safe Wi-Fi values it reads.
@@ -42,5 +42,10 @@ constexpr char kBodyTooLargeAnswer[] = "{\"error\":\"body_too_large\"}";
 
 /// Answer body of a request whose body could not be read.
 constexpr char kBodyUnreadableAnswer[] = "{\"error\":\"body_unreadable\"}";
+
+/// Stack of the HTTP server task, in bytes. The default 4 KB is too small
+/// for the password endpoint, which derives a PBKDF2 key and an SRP verifier
+/// on this task; 16 KB ran the whole scenario in the emulator.
+constexpr std::size_t kHttpServerStackBytes = 16384;
 
 }  // namespace boot_shell

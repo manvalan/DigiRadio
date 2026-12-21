@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2992-6572-252E-5A1D
+// uses-cert: stamp-file GOLD B8A2-A09E-CA4E-6847
 /// @file
 /// ESP-IDF forwarders of the HTTP server seam: start, register, loopback GET.
 
@@ -16,6 +16,7 @@
 #include "boot_shell/esp_result.hpp"
 #include "boot_shell/esp_values.hpp"
 #include "boot_shell/idf_http_exchange.hpp"
+#include "boot_shell/shell_constants.hpp"
 #include "esp_http_client.h"
 #include "esp_http_server.h"
 
@@ -43,11 +44,12 @@ std::string loopbackUrl(std::uint16_t port, std::string_view path)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 360C-D20E-4670-010A
+// uses-cert: stamp GOLD 42C5-5DA7-668C-7ADD
 EspResult<void> IdfHttpApi::start(std::uint16_t port)
 {
     httpd_config_t config = HTTPD_DEFAULT_CONFIG();
     config.server_port = port;
+    config.stack_size = kHttpServerStackBytes;
     return statusOf(httpd_start(&server_, &config));
 }
 

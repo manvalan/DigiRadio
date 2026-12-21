@@ -13,7 +13,7 @@
 namespace boot_shell {
 
 /// Starts the ESP-IDF HTTP server and registers its routes.
-// uses-cert: stamp GOLD E1C9-B632-EECC-96F5
+// uses-cert: stamp GOLD 1DFE-0E60-B717-DD1C
 class IdfHttpApi final : public IEspHttpApi {
 public:
     /// Starts the server on the port.
