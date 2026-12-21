@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 248B-951A-2237-0D6D
+// uses-cert: stamp-file GOLD 4504-E4F1-DC11-50F0
 /// @file
 /// Driver of one SPI NOR flash that is used only after its JEDEC ID has
 /// been read and accepted.
@@ -17,13 +17,22 @@
 
 namespace storage {
 
+/// What the driver knows of the device it talks to.
+// uses-cert: stamp GOLD 5084-30DF-7B45-9159
+struct FlashIdentity {
+    /// The accepted part; nothing while the device is unidentified.
+    std::optional<FlashPart> part;
+    /// ID bytes of the last answer; nothing when none came.
+    std::optional<JedecId> readId;
+};
+
 /// SPI NOR flash on a full duplex SPI device: the reply byte at a position
 /// is clocked in while the command byte at that position is clocked out.
 /// Read, program and erase fail with BadArgument, without any SPI traffic,
 /// until identify has accepted the part, and for addresses beyond its
 /// size. A program or erase that fails on the bus or times out leaves the
 /// device unidentified, because the flash may still be busy.
-// uses-cert: stamp GOLD A8D2-A9CB-44F7-3FFF
+// uses-cert: stamp GOLD E47C-97BD-2EC2-ADDF
 class SpiNorFlash {
 public:
     /// What the driver works with. All must outlive the driver.
@@ -50,11 +59,14 @@ public:
     [[nodiscard]] platform::PlatformStatus identify(
         std::span<const FlashPart> accepted);
 
-    /// The accepted part, or nothing while the device is unidentified.
-    // uses-cert: stamp GOLD A5F9-5D58-ADEE-5D0F
-    [[nodiscard]] std::optional<FlashPart> part() const noexcept
+    /// What the last identify found: the accepted part, or nothing while
+    /// the device is unidentified, and the ID bytes of the last answer,
+    /// accepted or not, for the diagnostic. No ID before the first answer
+    /// or after a failed exchange, so a missing read never looks real.
+    // uses-cert: stamp GOLD BA49-EF41-F8A1-9C4C
+    [[nodiscard]] FlashIdentity identity() const noexcept
     {
-        return part_;
+        return {.part = part_, .readId = lastReadId_};
     }
 
     /// Fills out from address on and returns the number of bytes read.
@@ -99,6 +111,7 @@ private:
     IYield& yield_;
     IClock& clock_;
     std::optional<FlashPart> part_;
+    std::optional<JedecId> lastReadId_;
 };
 
 }  // namespace storage

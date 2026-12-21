@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 410C-6F25-8952-630D
+// uses-cert: stamp-file GOLD 3CDF-BEEC-C63B-AECF
 /// @file
 /// Host tests of the SPI NOR flash driver.
 
@@ -64,10 +64,10 @@ Frame frameOf(std::span<const std::uint8_t> bytes)
 }
 
 /// Expects that read, program and erase are refused without traffic.
-// uses-cert: stamp GOLD B4F6-3D63-0D1D-129C
+// uses-cert: stamp GOLD C924-07C5-EDF8-059A
 void expectUnusable(Rig& rig)
 {
-    EXPECT_FALSE(rig.flash.part().has_value());
+    EXPECT_FALSE(rig.flash.identity().part.has_value());
     const auto before = rig.spi.frames().size();
     Frame out(1);
     expectError(rig.flash.read(0, out), PlatformError::BadArgument);
@@ -88,30 +88,30 @@ std::size_t countOf(const Rig& rig, std::uint8_t opcode)
 
 }  // namespace
 
-// uses-cert: stamp GOLD ED5F-C395-A180-F217
+// uses-cert: stamp GOLD 4849-156D-1620-6DB2
 TEST(SpiNorFlash, IdentifiesAnAcceptedPart)
 {
     Rig rig;
     ASSERT_TRUE(rig.flash.identify(storage_test::kU3Parts));
-    EXPECT_EQ(rig.flash.part(), FlashPart::Gd25q128);
+    EXPECT_EQ(rig.flash.identity().part, FlashPart::Gd25q128);
     EXPECT_EQ(rig.spi.frames(),
               std::vector<Frame>{frameOf(storage_test::kIdFrame)});
 }
 
-// uses-cert: stamp GOLD B605-AED9-3D26-4A99
+// uses-cert: stamp GOLD D40B-7ABB-F4FC-D02F
 TEST(SpiNorFlash, IdentifiesTheAlternativePartOfU3)
 {
     Rig rig{storage_test::kW25q128jvAnswer};
     ASSERT_TRUE(rig.flash.identify(storage_test::kU3Parts));
-    EXPECT_EQ(rig.flash.part(), FlashPart::W25q128jv);
+    EXPECT_EQ(rig.flash.identity().part, FlashPart::W25q128jv);
 }
 
-// uses-cert: stamp GOLD 03BC-2575-1707-FC07
+// uses-cert: stamp GOLD 30A8-0BAA-5A29-B476
 TEST(SpiNorFlash, IdentifiesThePartOfU7)
 {
     Rig rig{storage_test::kW25q16jwAnswer};
     ASSERT_TRUE(rig.flash.identify(storage_test::kU7Parts));
-    EXPECT_EQ(rig.flash.part(), FlashPart::W25q16jw);
+    EXPECT_EQ(rig.flash.identity().part, FlashPart::W25q16jw);
 }
 
 // uses-cert: stamp GOLD A62D-794D-29C0-37A0
@@ -159,6 +159,34 @@ TEST(SpiNorFlash, ABusErrorInIdentifyIsReported)
     expectError(rig.flash.identify(storage_test::kU3Parts),
                 PlatformError::Driver);
     expectUnusable(rig);
+}
+
+// uses-cert: stamp GOLD 198F-93F5-C16F-571A
+TEST(SpiNorFlash, HasNoReadIdBeforeIdentify)
+{
+    const Rig rig;
+    EXPECT_FALSE(rig.flash.identity().readId.has_value());
+}
+
+// uses-cert: stamp GOLD 5D4C-63DA-9A53-03AE
+TEST(SpiNorFlash, KeepsTheIdOfARefusedPartForTheDiagnostic)
+{
+    Rig rig{storage_test::kW25q16jwAnswer};
+    expectError(rig.flash.identify(storage_test::kU3Parts),
+                PlatformError::BadArgument);
+    EXPECT_EQ(rig.flash.identity().readId,
+              storage::parseJedecId(storage_test::kW25q16jwAnswer));
+}
+
+// uses-cert: stamp GOLD 0BEB-B06A-ED80-BCC1
+TEST(SpiNorFlash, ABusErrorForgetsTheReadId)
+{
+    Rig rig;
+    identifyU3(rig);
+    rig.spi.failOn(storage::kOpReadJedecId);
+    expectError(rig.flash.identify(storage_test::kU3Parts),
+                PlatformError::Driver);
+    EXPECT_FALSE(rig.flash.identity().readId.has_value());
 }
 
 // uses-cert: stamp GOLD DB06-EC8A-DF45-6A92

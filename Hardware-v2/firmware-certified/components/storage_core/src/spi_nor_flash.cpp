@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0552-268F-CB8E-6B52
+// uses-cert: stamp-file GOLD 184B-EED9-8C62-B56D
 /// @file
 /// SPI NOR flash driver: identity gate, commands and cooperative wait.
 #include "storage/spi_nor_flash.hpp"
@@ -33,18 +33,19 @@ std::unexpected<platform::PlatformError> refused() noexcept
 
 }  // namespace
 
-// uses-cert: stamp GOLD 1938-FB1D-FAB8-47C2
+// uses-cert: stamp GOLD 9F2D-C7F5-57E5-4A0E
 platform::PlatformStatus SpiNorFlash::identify(
     std::span<const FlashPart> accepted)
 {
     part_.reset();
+    lastReadId_.reset();
     const std::array<std::uint8_t, 1 + kJedecIdBytes> out{kOpReadJedecId};
     std::array<std::uint8_t, 1 + kJedecIdBytes> in{};
     if (const auto sent = exchange(out, in); !sent) {
         return sent;
     }
-    const FlashPart found = storage::identify(
-        parseJedecId(std::span{in}.last<kJedecIdBytes>()));
+    lastReadId_ = parseJedecId(std::span{in}.last<kJedecIdBytes>());
+    const FlashPart found = storage::identify(*lastReadId_);
     if (found == FlashPart::Absent) {
         return std::unexpected{platform::PlatformError::Nack};
     }
@@ -55,7 +56,7 @@ platform::PlatformStatus SpiNorFlash::identify(
     return {};
 }
 
-// uses-cert: stamp GOLD 9AF5-3311-E88B-A5FF
+// uses-cert: stamp GOLD 7A11-B5EF-4745-37DD
 platform::PlatformResult<std::size_t> SpiNorFlash::read(
     std::uint32_t address, std::span<std::uint8_t> out)
 {
@@ -75,7 +76,7 @@ platform::PlatformResult<std::size_t> SpiNorFlash::read(
     return out.size();
 }
 
-// uses-cert: stamp GOLD 050F-73F5-938A-9FF3
+// uses-cert: stamp GOLD DD47-AEA2-CEAE-2112
 platform::PlatformStatus SpiNorFlash::programPage(
     std::uint32_t address, std::span<const std::uint8_t> data)
 {
@@ -91,7 +92,7 @@ platform::PlatformStatus SpiNorFlash::programPage(
                     kPageProgramTimeoutMs);
 }
 
-// uses-cert: stamp GOLD B650-91F8-DCA4-0336
+// uses-cert: stamp GOLD 94F9-60B9-F633-9A08
 platform::PlatformStatus SpiNorFlash::eraseSector(std::uint32_t address)
 {
     if (address % kSectorBytes != 0 || !holds(address, kSectorBytes)) {
@@ -101,7 +102,7 @@ platform::PlatformStatus SpiNorFlash::eraseSector(std::uint32_t address)
                     kSectorEraseTimeoutMs);
 }
 
-// uses-cert: stamp GOLD 8520-F53A-8592-51C8
+// uses-cert: stamp GOLD A244-4EE5-C63C-C1A2
 bool SpiNorFlash::holds(std::uint32_t address, std::size_t length) const
 {
     if (!part_) {
@@ -111,7 +112,7 @@ bool SpiNorFlash::holds(std::uint32_t address, std::size_t length) const
     return address <= size && length <= size - address;
 }
 
-// uses-cert: stamp GOLD 0974-6D70-B10C-B457
+// uses-cert: stamp GOLD 344E-A0D9-C48B-0DCC
 platform::PlatformStatus SpiNorFlash::exchange(
     std::span<const std::uint8_t> out, std::span<std::uint8_t> in)
 {
@@ -125,7 +126,7 @@ platform::PlatformStatus SpiNorFlash::exchange(
     return {};
 }
 
-// uses-cert: stamp GOLD E200-98DF-D47A-9E61
+// uses-cert: stamp GOLD 95CD-01FC-8514-5939
 platform::PlatformStatus SpiNorFlash::readChunk(
     std::uint32_t address, std::span<std::uint8_t> out)
 {
@@ -142,7 +143,7 @@ platform::PlatformStatus SpiNorFlash::readChunk(
     return sent;
 }
 
-// uses-cert: stamp GOLD 3B43-3EA2-387E-CB6A
+// uses-cert: stamp GOLD 1C78-9A0C-7760-9A0C
 platform::PlatformStatus SpiNorFlash::runWrite(
     std::span<const std::uint8_t> command, std::uint32_t timeoutMs)
 {
@@ -156,7 +157,7 @@ platform::PlatformStatus SpiNorFlash::runWrite(
     return done;
 }
 
-// uses-cert: stamp GOLD 3AF7-4EA9-7C12-5B26
+// uses-cert: stamp GOLD B501-4DA4-B82F-412C
 platform::PlatformStatus SpiNorFlash::waitReady(std::uint32_t timeoutMs)
 {
     const std::uint32_t start = clock_.nowMs();
@@ -175,7 +176,7 @@ platform::PlatformStatus SpiNorFlash::waitReady(std::uint32_t timeoutMs)
     }
 }
 
-// uses-cert: stamp GOLD 238B-308C-9F55-72DB
+// uses-cert: stamp GOLD A82E-6D3B-9B6C-75D3
 platform::PlatformResult<std::uint8_t> SpiNorFlash::readStatus()
 {
     const std::array<std::uint8_t, 2> out{kOpReadStatus, kDummyByte};
