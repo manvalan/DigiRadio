@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BFA3-827F-C3EE-0AEA
+// uses-cert: stamp-file GOLD A39B-9B58-473F-8D12
 /// @file
 /// Bytes of the Si4684 commands, built without touching any bus.
 #pragma once
@@ -8,6 +8,7 @@
 #include <cstdint>
 #include <span>
 
+#include "radio/property.hpp"
 #include "radio/radio_constants.hpp"
 #include "radio/radio_error.hpp"
 
@@ -59,8 +60,7 @@ struct PowerUpParams {
 [[nodiscard]] SiCommand getSysState() noexcept;
 
 /// SET_PROPERTY: sets one property of the running firmware.
-[[nodiscard]] SiCommand setProperty(std::uint16_t id,
-                                    std::uint16_t value) noexcept;
+[[nodiscard]] SiCommand setProperty(const Property& property) noexcept;
 
 /// Header of a host load that carries payloadBytes of firmware. The
 /// payload follows the header in the same transfer. Refuses an empty
