@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2772-B1E3-B87A-7561
+// uses-cert: stamp-file GOLD 5C3F-EB9B-E15D-BB2C
 /// @file
 /// Values that the boot host tests expect. Every image byte is synthetic.
 #pragma once
@@ -16,6 +16,11 @@ constexpr std::uint8_t kSeenLoadInit = 0x06;
 constexpr std::uint8_t kSeenBoot = 0x07;
 constexpr std::uint8_t kSeenPartInfo = 0x08;
 constexpr std::uint8_t kSeenSysState = 0x09;
+constexpr std::uint8_t kSeenSetProperty = 0x13;
+
+/// Properties the plan sends for FM and for DAB.
+constexpr std::size_t kFmProperties = 20;
+constexpr std::size_t kDabProperties = 23;
 
 /// Waits of the legacy sequence.
 constexpr std::uint32_t kSeenResetLowMs = 5;

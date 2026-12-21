@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4240-3D20-BBCA-D37F
+// uses-cert: stamp-file GOLD 2C22-CB51-05BD-5608
 /// @file
 /// Member-by-member construction of a flat JSON object.
 
@@ -24,32 +24,39 @@ void appendEscaped(std::string& out, char symbol) noexcept
 
 }  // namespace
 
-// uses-cert: stamp GOLD 2E95-3CC2-2662-07FD
+// uses-cert: stamp GOLD 5F91-DDE2-004F-A0A7
 void JsonObjectBuilder::addText(std::string_view name, std::string_view text)
 {
     addMember(name, quoteJsonText(text));
 }
 
-// uses-cert: stamp GOLD C467-BD44-4A30-5DE8
+// uses-cert: stamp GOLD C04F-CE35-1BD9-8583
 void JsonObjectBuilder::addNumber(std::string_view name, std::uint64_t value)
 {
     addMember(name, std::to_string(value));
 }
 
-// uses-cert: stamp GOLD 30AF-8D60-078F-E064
+// uses-cert: stamp GOLD 611A-C5A5-471B-F8D9
 void JsonObjectBuilder::addLiteral(std::string_view name,
                                    std::string_view literal)
 {
     addMember(name, literal);
 }
 
-// uses-cert: stamp GOLD 7531-C635-52A5-866D
+// uses-cert: stamp GOLD E61C-2FFB-5A53-B358
 std::string JsonObjectBuilder::str() const
 {
     return kJsonObjectOpen + members_ + kJsonObjectClose;
 }
 
-// uses-cert: stamp GOLD E7B8-CF39-8069-CF96
+// uses-cert: stamp GOLD C532-96F4-358A-6E21
+std::size_t JsonObjectBuilder::size() const
+{
+    return members_.size() + sizeof(kJsonObjectOpen) - 1 +
+           sizeof(kJsonObjectClose) - 1;
+}
+
+// uses-cert: stamp GOLD 5E83-3E8B-D098-209B
 void JsonObjectBuilder::addMember(std::string_view name,
                                   std::string_view valueText)
 {
