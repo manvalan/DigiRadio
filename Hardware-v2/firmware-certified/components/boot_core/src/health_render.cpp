@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B8FD-FC46-E57B-22CD
+// uses-cert: stamp-file GOLD AC9C-DFF4-FA55-EA24
 /// @file
 /// Fields of the health card, in the order the endpoint sends them.
 
@@ -220,7 +220,7 @@ std::string chipsText(const ChipStates& chips)
 }
 
 /// Writes every member of the health card.
-// uses-cert: stamp GOLD B1E9-1C38-D91A-257B
+// uses-cert: stamp GOLD 49A0-40BB-5CBF-347A
 void addCard(JsonObjectBuilder& json, const HealthReport& report,
              const BuildInfo& build)
 {

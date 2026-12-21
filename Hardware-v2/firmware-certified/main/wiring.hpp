@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 03B8-5B97-B4D9-1778
+// uses-cert: stamp-file GOLD 8754-C695-D92B-6931
 /// @file
 /// Composition root of the boot path: the ESP-IDF seams, the boot classes and
 /// the order in which they are wired. Each group is built from the groups
