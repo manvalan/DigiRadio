@@ -723,3 +723,14 @@ add_executable(i2s_link_io_tests audio_io/i2s_link_io_tests.cpp)
 target_include_directories(i2s_link_io_tests PRIVATE platform_core)
 target_link_libraries(i2s_link_io_tests PRIVATE aio_lib GTest::gtest_main)
 add_test(NAME i2s_link_io_tests COMMAND i2s_link_io_tests)
+
+# ---- audio_shell (chapter 8.4) ----
+add_library(aio_shell_logic INTERFACE)
+target_include_directories(aio_shell_logic INTERFACE
+  ../components/audio_shell/include)
+target_link_libraries(aio_shell_logic INTERFACE aio_lib)
+
+add_executable(esp_i2s_error_tests audio_shell/esp_i2s_error_tests.cpp)
+target_link_libraries(esp_i2s_error_tests PRIVATE aio_shell_logic
+  GTest::gtest_main)
+add_test(NAME esp_i2s_error_tests COMMAND esp_i2s_error_tests)
