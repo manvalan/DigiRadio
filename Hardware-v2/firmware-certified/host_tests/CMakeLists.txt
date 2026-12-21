@@ -563,8 +563,12 @@ add_library(dsp_core
   ../components/dsp_core/src/adau_boot.cpp
   ../components/dsp_core/src/adau_registers.cpp
   ../components/dsp_core/src/audio_controls.cpp
+  ../components/dsp_core/src/biquad.cpp
   ../components/dsp_core/src/dsp_run_state.cpp
   ../components/dsp_core/src/dsp_service.cpp
+  ../components/dsp_core/src/eq_settings.cpp
+  ../components/dsp_core/src/eq_words.cpp
+  ../components/dsp_core/src/eq_writer.cpp
   ../components/dsp_core/src/fixed_point.cpp
   ../components/dsp_core/src/gpio_dsp_pins.cpp
   ../components/dsp_core/src/healthy_read.cpp
@@ -589,6 +593,8 @@ add_executable(dsp_core_tests
   dsp_core/audio_controls_tests.cpp
   dsp_core/dsp_constants_tests.cpp
   dsp_core/dsp_service_tests.cpp
+  dsp_core/eq_design_tests.cpp
+  dsp_core/eq_writer_tests.cpp
   dsp_core/fixed_point_tests.cpp
   dsp_core/healthy_read_tests.cpp
   dsp_core/i2s_option_tests.cpp
