@@ -117,6 +117,7 @@ target_link_libraries(reconnect_policy_tests PRIVATE boot_core GTest::gtest_main
 add_test(NAME reconnect_policy_tests COMMAND reconnect_policy_tests)
 
 add_executable(render_health_tests boot_core/render_health_tests.cpp)
+target_include_directories(render_health_tests PRIVATE boot_core)
 target_link_libraries(render_health_tests PRIVATE boot_core GTest::gtest_main)
 add_test(NAME render_health_tests COMMAND render_health_tests)
 

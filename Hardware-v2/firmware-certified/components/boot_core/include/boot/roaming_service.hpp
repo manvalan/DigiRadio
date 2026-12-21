@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 61B7-A8CD-CE7C-6961
+// uses-cert: stamp-file GOLD 659B-51F9-5EB7-43C8
 /// @file
 /// Periodic look at the Wi-Fi signal that moves the station to a better node.
 #pragma once
@@ -13,15 +13,6 @@
 #include "boot/wifi_roaming.hpp"
 
 namespace boot {
-
-/// What the roaming did so far, for the health card.
-// uses-cert: stamp GOLD 995E-2EFA-F48E-4CE0
-struct RoamStats {
-    /// Moves to another node that were requested.
-    std::uint32_t moves;
-    /// Last failure of a scan or of a move, empty when none failed.
-    std::optional<BootError> lastError;
-};
 
 /// Reads the link, scans only when the signal is weak, and reconnects to the
 /// node the policy chooses. Reconnection after a lost link stays with the

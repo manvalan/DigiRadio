@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3D4C-B096-1097-BEB9
+// uses-cert: stamp-file GOLD A382-A493-49B2-3F01
 /// @file
 /// Constants used only by the host tests of the roaming policy.
 #pragma once
@@ -51,5 +51,17 @@ constexpr boot::Bssid kFirst{0xAA, 0, 0, 0, 0, 2};
 
 /// Address of a second candidate.
 constexpr boot::Bssid kSecond{0xAA, 0, 0, 0, 0, 0xFF};
+
+/// Signal of the sample node of the health card, in dBm.
+constexpr std::int8_t kSampleRssi = -62;
+
+/// Radio channel of the sample node of the health card.
+constexpr std::uint8_t kSampleChannel = 11;
+
+/// Moves made by the sample board of the health card.
+constexpr std::uint32_t kSampleMoves = 3;
+
+/// Address of the sample node, with every nibble different.
+constexpr boot::Bssid kSampleBssid{0xA0, 0x0B, 0xC0, 0xD0, 0x1E, 0xFF};
 
 }  // namespace roam_test

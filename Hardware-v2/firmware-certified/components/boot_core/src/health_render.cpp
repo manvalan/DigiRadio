@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B45C-FDDE-CE3F-445C
+// uses-cert: stamp-file GOLD E27A-68B0-0474-8176
 /// @file
 /// Fields of the health card, in the order the endpoint sends them.
 
@@ -6,6 +6,8 @@
 
 #include <array>
 #include <cstddef>
+#include <cstdint>
+#include <string>
 #include <string_view>
 #include <utility>
 
@@ -120,15 +122,65 @@ void addRecovery(JsonObjectBuilder& json, const HealthReport& report)
     addAbnormalCount(json, report);
 }
 
+/// The address as lower-case hexadecimal bytes separated by colons.
+// uses-cert: stamp GOLD CE87-CFE6-5E37-9529
+std::string addressText(const Bssid& bssid)
+{
+    std::string text;
+    for (const std::uint8_t byte : bssid) {
+        if (!text.empty()) {
+            text += kJsonAddressSeparator;
+        }
+        text += kJsonHexDigits[(byte >> kJsonNibbleBits) & kJsonNibbleMask];
+        text += kJsonHexDigits[byte & kJsonNibbleMask];
+    }
+    return text;
+}
+
+/// Writes the signal, address and channel of the joined node, or null for
+/// each when the station is not connected.
+// uses-cert: stamp GOLD 6535-8789-F4AF-3994
+void addLink(JsonObjectBuilder& json, const HealthReport& report)
+{
+    if (!report.radio.link.has_value()) {
+        json.addLiteral(kJsonRssiField, kJsonNull);
+        json.addLiteral(kJsonBssidField, kJsonNull);
+        json.addLiteral(kJsonChannelField, kJsonNull);
+        return;
+    }
+    const LinkInfo& link = *report.radio.link;
+    json.addLiteral(kJsonRssiField, std::to_string(link.rssi));
+    json.addText(kJsonBssidField, addressText(link.bssid));
+    json.addNumber(kJsonChannelField, link.channel);
+}
+
+/// Writes the moves made by the roaming and its last failure by name, or
+/// null when nothing failed.
+// uses-cert: stamp GOLD CF29-C42E-CEB1-E5CB
+void addRoaming(JsonObjectBuilder& json, const HealthReport& report)
+{
+    const RoamStats& roam = report.radio.roam;
+    json.addNumber(kJsonRoamMovesField, roam.moves);
+    if (!roam.lastError.has_value()) {
+        json.addLiteral(kJsonRoamErrorField, kJsonNull);
+        return;
+    }
+    const bool scan = *roam.lastError == BootError::ScanFailed;
+    json.addText(kJsonRoamErrorField,
+                 scan ? kJsonScanFailed : kJsonRoamFailed);
+}
+
 }  // namespace
 
-// uses-cert: stamp GOLD 57F0-83DB-F69E-21C2
+// uses-cert: stamp GOLD 8541-1350-D369-FC92
 std::string renderHealth(const HealthReport& report, const BuildInfo& build)
 {
     JsonObjectBuilder json;
     addIdentity(json, report, build);
     addConnectivity(json, report);
     addRecovery(json, report);
+    addLink(json, report);
+    addRoaming(json, report);
     return json.str();
 }
 
