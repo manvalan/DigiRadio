@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BCEB-2398-E230-4D37
+// uses-cert: stamp-file GOLD 3C88-AC06-43DF-C540
 /// @file
 /// Numbers of the DAB side of the Si4684 (AN649) and the Band III plan.
 /// Nothing else in the DAB code holds a number.
@@ -61,5 +61,20 @@ constexpr std::size_t kFreqListHeaderBytes = 4;
 constexpr std::size_t kFreqBytes = 4;
 constexpr std::size_t kDabFreqListBytes =
     kFreqListHeaderBytes + kDabChannelCount * kFreqBytes;
+
+/// DAB_DIGRAD_STATUS reply, as indices into the payload, which starts at
+/// RESP4. TUNE_INDEX (RESP16) is from AN649, the legacy does not read it.
+constexpr std::size_t kDigradFlagsAt = 1;
+constexpr std::size_t kDigradRssiAt = 2;
+constexpr std::size_t kDigradSnrAt = 3;
+constexpr std::size_t kDigradFicQualityAt = 4;
+constexpr std::size_t kDigradCnrAt = 5;
+constexpr std::size_t kDigradFibErrorsAt = 6;
+constexpr std::size_t kDigradTuneIndexAt = 12;
+constexpr std::size_t kDigradPayloadBytes = kDigradTuneIndexAt + 1;
+
+/// Flags of RESP5: ensemble acquired, FIC errors now.
+constexpr std::uint8_t kDigradAcquiredBit = 0x04;
+constexpr std::uint8_t kDigradFicErrorBit = 0x08;
 
 }  // namespace radio

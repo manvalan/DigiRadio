@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B105-9D00-98AB-A0D5
+// uses-cert: stamp-file GOLD D002-5408-0697-E848
 /// @file
 /// Values that the DAB host tests expect, written from the legacy driver
 /// and the Band III plan, not from the code under test.
@@ -53,5 +53,30 @@ constexpr std::array<std::uint8_t, 8> kFreqListStart = {
 /// Last frequency, 239200 kHz.
 constexpr std::array<std::uint8_t, 4> kFreqListEnd = {
     0x60, 0xA6, 0x03, 0x00};
+
+/// DIGRAD replies as read over SPI: lead-in, STATUS0-3, then from RESP4:
+/// flags (FICERR bit 3, ACQ bit 2), RSSI -20, SNR -3, FIC quality 90,
+/// CNR 25, FIB errors 0x0102, tuned frequency, tuned index 37.
+constexpr std::array<std::uint8_t, 18> kDigradReply = {
+    0x00, 0x80, 0x00, 0x00, 0x00, 0x00, 0x0C, 0xEC, 0xFD,
+    90,   25,   0x02, 0x01, 0x60, 0xA6, 0x03, 0x00, 37};
+
+/// The same without any signal: flags and FIC quality zero.
+constexpr std::array<std::uint8_t, 18> kDigradNoSignalReply = {
+    0x00, 0x80, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+    0,    0,    0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0};
+
+/// The first reply cut before the tuned index.
+constexpr std::array<std::uint8_t, 17> kShortDigradReply = {
+    0x00, 0x80, 0x00, 0x00, 0x00, 0x00, 0x0C, 0xEC, 0xFD,
+    90,   25,   0x02, 0x01, 0x60, 0xA6, 0x03, 0x00};
+
+/// Values written in kDigradReply.
+constexpr std::int8_t kRssi = -20;
+constexpr std::int8_t kSnr = -3;
+constexpr std::uint8_t kFicQuality = 90;
+constexpr std::uint8_t kCnr = 25;
+constexpr std::uint16_t kFibErrors = 0x0102;
+constexpr std::uint8_t kTunedIndex = 37;
 
 }  // namespace radio_test
