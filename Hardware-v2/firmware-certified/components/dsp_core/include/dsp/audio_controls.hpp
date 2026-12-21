@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 89CB-8D4A-6D43-C796
+// uses-cert: stamp-file GOLD 4083-07E5-8ED4-E1D5
 /// @file
 /// Volume, mute and source commands of the DSP program.
 #pragma once
@@ -31,7 +31,7 @@ struct AudioPorts {
 /// Commands on the running program. Every command first asks whether the
 /// core runs; if not, it gives CoreNotRunning and writes nothing. Only
 /// setVolume can make the output louder than the user left it.
-// uses-cert: stamp GOLD 9AC1-C4BE-69C8-A9D7
+// uses-cert: stamp GOLD F664-373A-7E8C-4AAB
 class AudioControls {
 public:
     /// Assumes a freshly downloaded program is not muted; the volume is
@@ -71,7 +71,6 @@ public:
     [[nodiscard]] double volumeDb() const noexcept { return ramp_.volumeDb(); }
 
 private:
-    [[nodiscard]] std::expected<void, DspError> requireRunning() const;
     std::expected<void, DspError> switchMuted(SourceIndex source);
     std::expected<void, DspError> writeIndex(SourceIndex source);
 

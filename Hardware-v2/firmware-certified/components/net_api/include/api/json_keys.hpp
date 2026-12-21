@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D9FD-56F3-0B98-675D
+// uses-cert: stamp-file GOLD D614-A520-DF6A-35A6
 /// @file
 /// Member names and tokens of the app contract, taken from the legacy
 /// firmware.
@@ -60,6 +60,19 @@ constexpr std::string_view kEnhancements = "enhancements";
 constexpr std::string_view kStereoLevel = "stereo_level";
 constexpr std::string_view kBassLevel = "bass_level";
 
+/// Members of the station list, of a station and of the list requests.
+constexpr std::string_view kStations = "stations";
+constexpr std::string_view kFmFrequencyKhz = "fm_frequency_khz";
+constexpr std::string_view kDabFreqIndex = "dab_freq_index";
+constexpr std::string_view kDabServiceId = "dab_service_id";
+constexpr std::string_view kDabComponentId = "dab_component_id";
+constexpr std::string_view kPresetSlot = "preset_slot";
+constexpr std::string_view kIndex = "index";
+constexpr std::string_view kFrom = "from";
+constexpr std::string_view kTo = "to";
+/// Member of the reset request.
+constexpr std::string_view kConfirm = "confirm";
+
 /// Members of the diagnostic report and of its checks.
 constexpr std::string_view kOk = "ok";
 constexpr std::string_view kPassed = "passed";
@@ -109,6 +122,7 @@ constexpr std::string_view kPlaying = "playing";
 constexpr std::string_view kRemoved = "removed";
 constexpr std::string_view kReordered = "reordered";
 constexpr std::string_view kTuned = "tuned";
+constexpr std::string_view kReset = "reset";
 
 /// Values of "band".
 constexpr std::string_view kBandFm = "fm";
@@ -145,5 +159,14 @@ constexpr std::string_view kAnalogOff = "analog_off";
 constexpr std::string_view kForbidden = "forbidden";
 constexpr std::string_view kUnavailable = "unavailable";
 constexpr std::string_view kRejected = "rejected";
+/// Reasons of a refused change of the station list; with kNotFound.
+constexpr std::string_view kFull = "full";
+constexpr std::string_view kDuplicate = "duplicate";
+constexpr std::string_view kSlotInUse = "slot_in_use";
+constexpr std::string_view kPersistFailed = "persist_failed";
+constexpr std::string_view kNotConfirmed = "not_confirmed";
+constexpr std::string_view kNotUnreadable = "not_unreadable";
+/// Reason of a saved station list that cannot be read.
+constexpr std::string_view kStationsUnreadable = "stations_unreadable";
 
 }  // namespace api::tokens

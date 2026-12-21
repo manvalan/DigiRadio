@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD EE25-4CC2-0025-2C66
+// uses-cert: stamp-file GOLD 1DF2-D5DB-0411-6F35
 /// @file
 /// Host tests of the bytes of the Si4684 commands.
 
@@ -9,6 +9,7 @@
 
 #include <gtest/gtest.h>
 
+#include "radio/front_end_properties.hpp"
 #include "radio/si_command.hpp"
 #include "radio_test_constants.hpp"
 
@@ -47,11 +48,11 @@ TEST(SiCommand, CommandsWithoutArgumentsAreTwoBytes)
 }
 
 /// SET_PROPERTY sends the id and the value low byte first.
-// uses-cert: stamp GOLD 2CF4-AD4B-1248-CF6A
+// uses-cert: stamp GOLD 9145-877A-C044-3BDD
 TEST(SiCommand, SetPropertySendsLittleEndianFields)
 {
-    const auto command = radio::setProperty(radio_test::kPropertyId,
-                                            radio_test::kPropertyValue);
+    const auto command = radio::setProperty(radio::FrontEndProperties::slope(
+        radio::FrontEndCalibration::fm()));
     EXPECT_TRUE(holds(command, radio_test::kSetPropertyBytes));
 }
 

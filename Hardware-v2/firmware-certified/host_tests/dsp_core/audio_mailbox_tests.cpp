@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 03EE-3149-BB93-C9DD
+// uses-cert: stamp-file GOLD F245-5EFB-F572-BD4E
 /// @file
 /// Host tests of the audio mailbox: order, capacity, timeouts and the hand
 /// over between two threads.
@@ -14,6 +14,7 @@
 
 #include "dsp/audio_mailbox.hpp"
 #include "dsp_test_constants.hpp"
+#include "mailbox_test_constants.hpp"
 
 namespace {
 

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8F63-3B34-B7DB-D5D3
+// uses-cert: stamp-file GOLD 9A03-8D63-8B00-99BD
 /// @file
 /// Port that reads from the chip whether the DSP core runs.
 #pragma once
@@ -27,5 +27,16 @@ public:
     [[nodiscard]] virtual std::expected<CoreStatusWord, DspError>
     check() const = 0;
 };
+
+/// The guard of every command: CoreNotRunning unless the core runs.
+// uses-cert: stamp GOLD 84F2-B856-3E67-26A4
+[[nodiscard]] inline std::expected<void, DspError> requireRunning(
+    const ICoreProbe& probe)
+{
+    if (!probe.check()) {
+        return std::unexpected(DspError::CoreNotRunning);
+    }
+    return {};
+}
 
 }  // namespace dsp

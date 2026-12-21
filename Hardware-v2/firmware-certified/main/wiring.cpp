@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5CBE-6CC7-9CC6-9319
+// uses-cert: stamp-file GOLD 40AE-9838-C284-B946
 /// @file
 /// Construction of the boot path groups, in dependency order, and the start
 /// of the boot once every group exists.
@@ -31,6 +31,29 @@ boot_shell::LiveSources liveSources(const SupervisionParts& parts)
         parts.link.clock, parts.link.station, parts.web.server,
         parts.link.monitor, parts.roaming.radio, parts.roaming.service,
         parts.maintenance.bleStatus};
+}
+
+/// Records of the health: guard, history, slots, image state and what the
+/// start published.
+// uses-cert: stamp GOLD B017-377A-7BA1-1F8B
+boot_shell::RecordSources recordSources(
+    const SupervisionParts& parts, const boot::IBootStateQuery& image)
+{
+    return boot_shell::RecordSources{
+        parts.persistence.guard, parts.persistence.history,
+        parts.persistence.table, image, parts.maintenance.wifiPresence,
+        parts.maintenance.stackStatus};
+}
+
+/// Collaborators of the network start: the stack, the stored credentials,
+/// the station and the server.
+// uses-cert: stamp GOLD 4B48-9A33-3663-A3A5
+boot::NetworkServices networkServices(const SupervisionParts& parts)
+{
+    return boot::NetworkServices{
+        parts.link.network, parts.maintenance.stores.credentials,
+        parts.link.station, parts.web.server,
+        parts.maintenance.wifiPresence, parts.maintenance.stackStatus};
 }
 
 /// Identity, size and period of the Wi-Fi sampling task.
@@ -70,9 +93,10 @@ Persistence::Persistence(StorageSeams& storage, RadioSeams& radio)
 
 /// The link is built over the radio and time seams; the confirm loop starts
 /// its task through the same task seam.
-// uses-cert: stamp GOLD 733A-CFB7-382D-EE6A
+// uses-cert: stamp GOLD 17C8-AEC3-7793-D50A
 Link::Link(RadioSeams& radio, TimeSeams& time)
     : station(radio.wifi),
+      network(radio.netif),
       probe(radio.http),
       clock(time.clock),
       delay(time.delay),
@@ -120,20 +144,17 @@ Diagnostics::Diagnostics(StorageSeams& storage, Persistence& persistence,
 
 /// The health source is bound to the bridge of the web side, so that the
 /// health route answers from the same source the confirm policy reads.
-// uses-cert: stamp GOLD A026-C175-D2E0-C67C
+// uses-cert: stamp GOLD ED44-9A1A-08DD-4906
 Supervision::Supervision(SupervisionParts parts)
     : image(parts.storage.ota),
       health(liveSources(parts),
-             boot_shell::RecordSources{parts.persistence.guard,
-                                       parts.persistence.history,
-                                       parts.persistence.table, image}),
+             recordSources(parts, image)),
       app(boot::Services{
           parts.persistence.guard,
           boot::RecoveryServices{parts.persistence.button, parts.link.delay,
                                  parts.persistence.table,
                                  parts.persistence.control},
-          boot::NetworkServices{parts.maintenance.stores.credentials,
-                                parts.link.station, parts.web.server},
+          networkServices(parts),
           health, parts.diagnostics.checks}),
       run(),
       confirm(parts.link.tasks,
@@ -174,7 +195,7 @@ MaintenanceGuard::MaintenanceGuard(const boot::IResetHistory& resets)
 }
 
 /// The password route works over the stores, the crypto and the guard.
-// uses-cert: stamp GOLD 0A73-A8B2-E060-1744
+// uses-cert: stamp GOLD D606-5CCD-59A8-3AF1
 Maintenance::Maintenance(StorageSeams& storage, Persistence& persistence)
     : stores(storage, persistence.credentials),
       guarding(persistence.history),
