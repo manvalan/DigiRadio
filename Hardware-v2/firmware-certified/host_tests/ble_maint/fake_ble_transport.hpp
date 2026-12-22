@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3CFA-26E3-D59F-4770
+// uses-cert: stamp-file GOLD D6C0-1E6B-18F9-0622
 /// @file
 /// Fakes of the BLE transport and of the Wi-Fi link, for the tests of the
 /// maintenance service.
@@ -16,12 +16,12 @@
 namespace ble_maint_test {
 
 /// One call to advertise: the mode and the interval.
-// uses-cert: stamp GOLD AE42-DDF6-963D-95B7
+// uses-cert: stamp GOLD 6D49-7FA0-BBA6-5343
 struct Advertised {
     /// Mode asked for.
     ble_maint::AdvertisingMode mode;
-    /// Interval asked for, in milliseconds.
-    std::uint32_t intervalMs;
+    /// Interval asked for.
+    core::Delay<core::ms> interval;
 };
 
 /// What the fake transport saw.
@@ -36,7 +36,7 @@ struct TransportLog {
 };
 
 /// Transport that logs its calls and can fail to start.
-// uses-cert: stamp GOLD E4A4-6F01-4854-24D9
+// uses-cert: stamp GOLD CC2B-FDBE-8D64-2358
 class FakeTransport final : public ble_maint::IBleTransport {
 public:
     /// Writes what it saw in the log, which must outlive the fake.
@@ -61,11 +61,11 @@ public:
     }
 
     /// Logs the call.
-    // uses-cert: stamp GOLD 0F7F-D3BD-4B40-B0F1
+    // uses-cert: stamp GOLD BFC2-CA06-3C61-8DCB
     void advertise(ble_maint::AdvertisingMode mode,
-                   std::uint32_t intervalMs) override
+                   core::Delay<core::ms> interval) override
     {
-        log_.advertised.push_back(Advertised{mode, intervalMs});
+        log_.advertised.push_back(Advertised{mode, interval});
     }
 
     /// Logs the call.

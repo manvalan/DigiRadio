@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3B57-09F5-D5DE-E344
+// uses-cert: stamp-file GOLD B391-0FAF-0F0A-DF74
 /// @file
 /// Host tests of the relations between the boot constants.
 
@@ -11,37 +11,37 @@
 #include "boot/partition_constants.hpp"
 #include "boot/safe_marker_constants.hpp"
 
-static_assert(boot::kRecoveryHoldMs < boot::kRecoveryWindowMs,
+static_assert(boot::kRecoveryHold < boot::kRecoveryWindow,
               "the hold must fit inside the recovery window");
-static_assert(boot::kButtonPollMs < boot::kRecoveryHoldMs,
+static_assert(boot::kButtonPoll < boot::kRecoveryHold,
               "the button must be sampled more than once during the hold");
 static_assert(boot::kScanChunkBytes > boot::kSafeMarkerLength,
               "a block must be able to hold a whole marker");
 static_assert(boot::kScanLimitBytes > boot::kScanChunkBytes,
               "the scan limit must span several blocks");
-static_assert(boot::kConfirmPollMs < boot::kStabilityWindowMs,
+static_assert(boot::kConfirmPoll < boot::kStabilityWindow,
               "the confirm task must look more than once per window");
-static_assert(boot::kHeartbeatTimeoutMs > boot::kConfirmPollMs,
+static_assert(boot::kHeartbeatTimeout > boot::kConfirmPoll,
               "a heartbeat must be allowed to miss one confirm poll");
 
-// uses-cert: stamp GOLD 1630-7ADC-0201-406F
+// uses-cert: stamp GOLD 9322-6B56-E6E5-317C
 TEST(BootConstants, RecoveryHoldFitsInsideItsWindow)
 {
-    EXPECT_LT(boot::kRecoveryHoldMs, boot::kRecoveryWindowMs);
+    EXPECT_LT(boot::kRecoveryHold, boot::kRecoveryWindow);
 }
 
-// uses-cert: stamp GOLD 3D1C-5356-EB60-6F72
+// uses-cert: stamp GOLD 9A48-575A-A840-877E
 TEST(BootConstants, StabilityWindowIsNotBelowTheApprovedValue)
 {
-    EXPECT_GE(boot::kStabilityWindowMs, boot::kMinimumStabilityWindowMs);
+    EXPECT_GE(boot::kStabilityWindow, boot::kMinimumStabilityWindow);
 }
 
-// uses-cert: stamp GOLD 2FD2-3351-69A4-A7B6
+// uses-cert: stamp GOLD BA04-4D4A-1DC9-05A1
 TEST(BootConstants, StabilityWindowsAreTheApprovedTenMinutes)
 {
-    EXPECT_EQ(boot::kStabilityWindowMs, boot::kApprovedStabilityWindowMs);
-    EXPECT_EQ(boot::kMinimumStabilityWindowMs,
-              boot::kApprovedStabilityWindowMs);
+    EXPECT_EQ(boot::kStabilityWindow, boot::kApprovedStabilityWindow);
+    EXPECT_EQ(boot::kMinimumStabilityWindow,
+              boot::kApprovedStabilityWindow);
 }
 
 // uses-cert: stamp GOLD 65E3-4165-B969-77B3
@@ -70,8 +70,8 @@ TEST(HttpConstants, EndpointPathsAreAbsolute)
     EXPECT_EQ(boot::kRecoveryPath[0], '/');
 }
 
-// uses-cert: stamp GOLD B344-90BB-70A7-DC02
+// uses-cert: stamp GOLD E163-D1E0-469D-F9C2
 TEST(BootConstants, RecheckIsSlowerThanTheConfirmPoll)
 {
-    EXPECT_GE(boot::kRecheckPeriodMs, boot::kConfirmPollMs);
+    EXPECT_GE(boot::kRecheckPeriod, boot::kConfirmPoll);
 }
