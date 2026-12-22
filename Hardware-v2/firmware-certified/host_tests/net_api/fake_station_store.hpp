@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 276A-40BA-69F6-7582
+// uses-cert: stamp-file GOLD 643C-F359-E5B7-A9D5
 /// @file
 /// Station store that records the calls and answers what the test scripted.
 #pragma once
@@ -26,7 +26,7 @@ struct StoreCalls {
 };
 
 /// A store over a plain vector; with a failure set, every change answers it.
-// uses-cert: stamp GOLD 65CD-B4B2-2BDC-E591
+// uses-cert: stamp GOLD 2925-15EA-966D-1B05
 class FakeStationStore final : public svc::IStationStore {
 public:
     /// Failure every change answers, when set.
@@ -46,8 +46,8 @@ public:
     }
 
     /// The scripted stations.
-    // uses-cert: stamp GOLD 245D-8D0D-95F8-FAE6
-    [[nodiscard]] const std::vector<svc::Station> &list() const override
+    // uses-cert: stamp GOLD 60FA-1A02-18EA-26E4
+    [[nodiscard]] std::vector<svc::Station> list() const override
     {
         ++calls.reads;
         return stations;
@@ -65,21 +65,21 @@ public:
     }
 
     /// Records the position.
-    // uses-cert: stamp GOLD 573B-9BBB-F5A2-7CC3
+    // uses-cert: stamp GOLD DD9A-92AA-A6DF-6EC6
     [[nodiscard]] std::expected<void, svc::StationListError> removeAt(
-        std::size_t index) override
+        svc::PresetIndex index) override
     {
-        calls.position = index;
+        calls.position = index.value();
         return changed();
     }
 
     /// Records the two positions.
-    // uses-cert: stamp GOLD 0D54-6999-AC88-E574
+    // uses-cert: stamp GOLD 79F4-F875-CCD0-DE98
     [[nodiscard]] std::expected<void, svc::StationListError> reorder(
-        std::size_t from, std::size_t to) override
+        svc::PresetIndex from, svc::PresetIndex to) override
     {
-        calls.position = from;
-        calls.destination = to;
+        calls.position = from.value();
+        calls.destination = to.value();
         return changed();
     }
 

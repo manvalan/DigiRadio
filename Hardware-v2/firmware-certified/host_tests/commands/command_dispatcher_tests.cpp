@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2CC7-5E85-AC13-40D2
+// uses-cert: stamp-file GOLD 10B4-52AF-F5BA-0550
 /// @file
 /// Host tests of the command dispatcher.
 
@@ -6,6 +6,8 @@
 #include <cstdint>
 
 #include <gtest/gtest.h>
+
+#include "fake_battery_fitment.hpp"
 
 #include "../power_core/fake_analog_preference.hpp"
 #include "commands/command_dispatcher.hpp"
@@ -137,14 +139,15 @@ TEST(CommandDispatcher, AnotherCommandIsABadArgumentWithNoCall)
     EXPECT_EQ(control.ons + control.offs + control.reads, 0);
 }
 
-// uses-cert: stamp GOLD 058F-3FE3-21DD-BCD5
+// uses-cert: stamp GOLD B7C2-D037-8253-0038
 TEST(CommandDispatcher, OnlyAnalogOnPowersTheRealDomain)
 {
     platform_test::FakePowerDomain domain;
     const power_test::FakeAnalogPreference preference;
+    power::BootPresetLatch preset;
     power::AnalogControl control{
         domain.gate, power::ChargeSafety::fromBoot(power::StartupReport{}),
-        preference};
+        {preference, preset}};
     const CommandDispatcher dispatcher;
 
     ASSERT_TRUE(dispatcher.handleAnalog(
@@ -204,4 +207,44 @@ TEST(CommandDispatcher, AnotherCommandNeverTouchesThePreference)
 
     EXPECT_EQ(answer.error(), PlatformError::BadArgument);
     EXPECT_EQ(preference.writes, 0);
+}
+
+// uses-cert: stamp GOLD F20D-5BE8-B961-823B
+TEST(CommandDispatcher, BatteryFittedOverHttpReachesThePreference)
+{
+    power_test::FakeBatteryFitment fitment;
+
+    const auto answer = CommandDispatcher{}.handleBatteryFitted(
+        CommandId::BatteryFittedSet, Channel::Http, fitment,
+        power::BatteryFitted::Yes);
+
+    EXPECT_TRUE(answer.has_value());
+    EXPECT_EQ(fitment.value, power::BatteryFitted::Yes);
+    EXPECT_EQ(fitment.source, platform::CommandSource::Http);
+}
+
+// uses-cert: stamp GOLD 24D8-8E8C-FD9F-088F
+TEST(CommandDispatcher, BatteryFittedOverBleIsDeniedWithNoCall)
+{
+    power_test::FakeBatteryFitment fitment;
+
+    const auto answer = CommandDispatcher{}.handleBatteryFitted(
+        CommandId::BatteryFittedSet, Channel::Ble, fitment,
+        power::BatteryFitted::Yes);
+
+    EXPECT_EQ(answer.error(), PlatformError::Denied);
+    EXPECT_EQ(fitment.writes, 0);
+}
+
+// uses-cert: stamp GOLD 7575-CED6-205F-CB98
+TEST(CommandDispatcher, AnotherCommandNeverTouchesTheBatteryFitted)
+{
+    power_test::FakeBatteryFitment fitment;
+
+    const auto answer = CommandDispatcher{}.handleBatteryFitted(
+        CommandId::AnalogOn, Channel::Http, fitment,
+        power::BatteryFitted::Yes);
+
+    EXPECT_EQ(answer.error(), PlatformError::BadArgument);
+    EXPECT_EQ(fitment.writes, 0);
 }

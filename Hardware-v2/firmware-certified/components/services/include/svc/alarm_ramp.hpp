@@ -1,18 +1,20 @@
-// uses-cert: stamp-file GOLD DA44-8CA8-19ED-8B58
+// uses-cert: stamp-file GOLD A8DC-B907-9D96-2C5B
 /// @file
 /// Volume of the wake-up fade-in.
 #pragma once
 
-#include <cstdint>
+#include "core/unit_ranges.hpp"
+#include "core/units.hpp"
+#include "svc/alarm_types.hpp"
 
 namespace svc {
 
-/// The volume in whole dB after elapsedMs of a fade-in of rampMs: linear
-/// from kAlarmRampStartDb to targetDb, never above it, rounded down (the
-/// audio controls step in dB). The target at once when rampMs is 0 or the
-/// target is not above the start. The caller takes elapsedMs as the
-/// unsigned difference of two clock readings, so a wrap does no harm.
-[[nodiscard]] int rampDb(int targetDb, std::uint32_t elapsedMs,
-                         std::uint32_t rampMs) noexcept;
+/// The volume after elapsed time of a fade-in: linear from kAlarmRampStart
+/// to the target, never above it, rounded down to whole dB (the audio
+/// controls step in dB). The target at once when the fade is 0 or the
+/// target is not above the start.
+[[nodiscard]] core::VolumeLevel rampLevel(core::VolumeLevel target,
+                                          core::Delay<core::ms> elapsed,
+                                          FadeIn fade) noexcept;
 
 }  // namespace svc

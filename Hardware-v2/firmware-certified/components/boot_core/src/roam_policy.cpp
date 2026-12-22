@@ -1,14 +1,15 @@
-// uses-cert: stamp-file GOLD E26A-CD2E-754D-1D17
+// uses-cert: stamp-file GOLD DA34-AE88-62F3-7EB5
 /// @file
 /// Decision to move to a stronger node of the same network.
 
 #include "boot/roam_policy.hpp"
 
 #include "boot/wifi_roam_constants.hpp"
+#include "core/levels.hpp"
 
 namespace boot {
 
-// uses-cert: stamp GOLD B013-7770-979A-CD4A
+// uses-cert: stamp GOLD 6014-1BBD-7660-C197
 void RoamPolicy::observe(const RoamInput& input)
 {
     countWeak(input.link.rssi);
@@ -24,14 +25,14 @@ void RoamPolicy::observe(const RoamInput& input)
     }
 }
 
-// uses-cert: stamp GOLD E3DA-94BA-856E-D287
+// uses-cert: stamp GOLD 6785-3156-534A-335A
 std::optional<Bssid> RoamPolicy::decision() const noexcept
 {
     return decision_;
 }
 
-// uses-cert: stamp GOLD 1CDA-E015-7450-4FBA
-void RoamPolicy::countWeak(std::int8_t rssi) noexcept
+// uses-cert: stamp GOLD A42E-01F4-DA17-C2E2
+void RoamPolicy::countWeak(core::Level<core::dBm> rssi) noexcept
 {
     if (rssi >= kRoamThresholdDbm) {
         weakReadings_ = 0;
@@ -40,20 +41,23 @@ void RoamPolicy::countWeak(std::int8_t rssi) noexcept
     }
 }
 
-// uses-cert: stamp GOLD 9801-65AE-DB8C-8BD1
+// uses-cert: stamp GOLD 6AB8-8878-0CC9-BDDD
 bool RoamPolicy::pauseElapsed(core::Instant<core::ms> now) const noexcept
 {
     return !lastMove_ || now - *lastMove_ >= kRoamMinInterval;
 }
 
-// uses-cert: stamp GOLD FA16-31DE-5A37-A1B0
+// uses-cert: stamp GOLD F9FC-8300-B1DD-BEEA
 std::optional<Bssid> RoamPolicy::bestNode(const RoamInput& input) const
 {
-    const int needed = input.link.rssi + kRoamHysteresisDb;
+    const core::Level<core::dBm> needed =
+        core::shifted(input.link.rssi, kRoamHysteresisDb);
     std::optional<Bssid> best;
-    int bestRssi = needed - 1;
+    core::Level<core::dBm> bestRssi = needed;
     for (const ApCandidate& node : input.candidates) {
-        if (node.bssid != input.link.bssid && node.rssi > bestRssi) {
+        const bool beats =
+            best ? node.rssi > bestRssi : node.rssi >= needed;
+        if (node.bssid != input.link.bssid && beats) {
             best = node.bssid;
             bestRssi = node.rssi;
         }

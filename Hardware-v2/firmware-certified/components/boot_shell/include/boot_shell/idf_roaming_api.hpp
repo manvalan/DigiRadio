@@ -12,7 +12,7 @@
 namespace boot_shell {
 
 /// Reads the link and scans and moves the station through ESP-IDF.
-// uses-cert: stamp GOLD 315E-8E83-E595-A893
+// uses-cert: stamp GOLD 7704-B38C-20F7-6BD7
 class IdfRoamingApi final : public IEspRoamingApi {
 public:
     /// The node the station is joined to, empty when not connected.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0463-C09E-5025-17FB
+// uses-cert: stamp-file GOLD 7237-0785-150F-07BB
 /// @file
 /// Sink of the firmware image that tells whether an update is running.
 
@@ -6,28 +6,28 @@
 
 namespace boot {
 
-// uses-cert: stamp GOLD 0FDA-54F2-6598-9962
+// uses-cert: stamp GOLD ABF1-F50A-838E-9EFD
 OtaActivitySink::OtaActivitySink(IOtaSink& inner) noexcept : inner_(inner)
 {
 }
 
-// uses-cert: stamp GOLD B18E-3CAC-2D3E-89C8
-std::expected<void, SinkError> OtaActivitySink::begin(std::uint8_t slot,
-                                                      std::size_t size)
+// uses-cert: stamp GOLD 9F55-19D3-9759-E513
+std::expected<void, SinkError> OtaActivitySink::begin(
+    SlotNumber slot, core::Size<core::bytes> size)
 {
     const auto began = inner_.begin(slot, size);
     running_.store(began.has_value());
     return began;
 }
 
-// uses-cert: stamp GOLD A07B-517F-4F84-0EB5
+// uses-cert: stamp GOLD 5751-648E-0EA7-113E
 std::expected<void, SinkError> OtaActivitySink::write(
     std::span<const std::uint8_t> block)
 {
     return inner_.write(block);
 }
 
-// uses-cert: stamp GOLD 5472-1DD5-E2A7-A036
+// uses-cert: stamp GOLD 951E-5369-E6E2-22DB
 std::expected<void, SinkError> OtaActivitySink::finish()
 {
     const auto finished = inner_.finish();
@@ -35,14 +35,14 @@ std::expected<void, SinkError> OtaActivitySink::finish()
     return finished;
 }
 
-// uses-cert: stamp GOLD 96AF-2704-E2E2-BD44
+// uses-cert: stamp GOLD 7A6F-74AC-56AF-30C2
 void OtaActivitySink::abort() noexcept
 {
     running_.store(false);
     inner_.abort();
 }
 
-// uses-cert: stamp GOLD DEE5-7C53-D6C7-1240
+// uses-cert: stamp GOLD A456-100D-7AED-58CC
 bool OtaActivitySink::inProgress() const
 {
     return running_.load();
