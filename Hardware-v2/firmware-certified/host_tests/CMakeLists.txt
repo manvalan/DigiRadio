@@ -967,6 +967,8 @@ add_library(radio_core
   ../components/radio_core/src/radio_brief.cpp
   ../components/radio_core/src/analog_window.cpp
   ../components/radio_core/src/gated_reset_pin.cpp
+  ../components/radio_core/src/smode_reset_pin.cpp
+  ../components/radio_core/src/store_images.cpp
   ../components/radio_core/src/gated_spi_device.cpp
   ../components/radio_core/src/running_application.cpp
   ../components/radio_core/src/post_boot_plan.cpp
@@ -1073,8 +1075,9 @@ add_test(NAME radio_health_tests COMMAND radio_health_tests)
 
 add_library(radio_health
   ../components/radio_health/src/health_member.cpp
+  ../components/radio_health/src/store_member.cpp
   ../components/radio_health/src/radio_health_section.cpp
-  ../components/radio_health/src/store_member.cpp)
+  ../components/radio_health/src/radio_health_bridge.cpp)
 target_include_directories(radio_health PUBLIC
   ../components/radio_health/include)
 target_link_libraries(radio_health PUBLIC boot_core radio_core)
@@ -1215,11 +1218,14 @@ add_library(radio_shell_logic
   ../components/radio_shell/src/radio_task.cpp
   ../components/radio_shell/src/radio_clock.cpp
   ../components/radio_shell/src/radio_delay.cpp
-  ../components/radio_shell/src/store_flash_reader.cpp)
+  ../components/radio_shell/src/store_flash_reader.cpp
+  ../components/radio_shell/src/epoch_spi_device.cpp
+  ../components/radio_shell/src/radio_parts_board.cpp
+  ../components/radio_shell/src/radio_stack.cpp)
 target_include_directories(radio_shell_logic PUBLIC
   ../components/radio_shell/include)
 target_link_libraries(radio_shell_logic PUBLIC radio_core radio_api
-  boot_core boot_shell_logic)
+  boot_core boot_shell_logic platform_core)
 
 add_executable(radio_clock_tests radio_shell/radio_clock_tests.cpp)
 target_link_libraries(radio_clock_tests PRIVATE radio_shell_logic
@@ -1931,6 +1937,7 @@ target_link_libraries(radio_task_tests PRIVATE radio_shell_logic
   GTest::gtest_main Threads::Threads)
 add_test(NAME radio_task_tests COMMAND radio_task_tests)
 
+
 # ---- legacy station migration (10.8-P1) -------------------------------
 add_library(svc_migration
   ../components/services/src/legacy_text.cpp
@@ -2003,6 +2010,37 @@ target_link_libraries(station_tune_endpoint_tests PRIVATE net_api
   GTest::gtest_main)
 add_test(NAME station_tune_endpoint_tests COMMAND station_tune_endpoint_tests)
 
+# ---- radio composition (chapter 6.9) ----
+add_executable(analog_pin_bank_tests platform_core/analog_pin_bank_tests.cpp)
+target_link_libraries(analog_pin_bank_tests PRIVATE platform_core
+  GTest::gtest_main)
+add_test(NAME analog_pin_bank_tests COMMAND analog_pin_bank_tests)
+
+add_executable(smode_reset_pin_tests radio_core/smode_reset_pin_tests.cpp)
+target_link_libraries(smode_reset_pin_tests PRIVATE radio_core platform_core
+  GTest::gtest_main)
+add_test(NAME smode_reset_pin_tests COMMAND smode_reset_pin_tests)
+
+add_executable(store_images_tests radio_core/store_images_tests.cpp)
+target_include_directories(store_images_tests PRIVATE radio_core)
+target_link_libraries(store_images_tests PRIVATE radio_core GTest::gtest_main)
+add_test(NAME store_images_tests COMMAND store_images_tests)
+
+add_executable(radio_health_bridge_tests
+  radio_health/radio_health_bridge_tests.cpp)
+target_include_directories(radio_health_bridge_tests PRIVATE radio_core)
+target_link_libraries(radio_health_bridge_tests PRIVATE radio_health
+  GTest::gtest_main)
+add_test(NAME radio_health_bridge_tests COMMAND radio_health_bridge_tests)
+
+foreach(radio_piece epoch_spi_device radio_stack)
+  add_executable(${radio_piece}_tests radio_shell/${radio_piece}_tests.cpp)
+  target_include_directories(${radio_piece}_tests PRIVATE radio_core
+    platform_core boot_shell)
+  target_link_libraries(${radio_piece}_tests PRIVATE radio_shell_logic
+    boot_shell_fakes GTest::gtest_main Threads::Threads)
+  add_test(NAME ${radio_piece}_tests COMMAND ${radio_piece}_tests)
+endforeach()
 # ---- sigma_shell: sockets of the SigmaStudio+ bridge ----
 add_library(sigma_shell
   ../components/sigma_shell/src/lwip_sigma_connection.cpp
