@@ -1,9 +1,10 @@
-// uses-cert: stamp-file GOLD 19A0-E361-09C4-A27F
+// uses-cert: stamp-file GOLD 20CE-E890-4911-1153
 /// @file
 /// Answers of the boot endpoints: one error per failure, and the restart.
 #pragma once
 
 #include "boot/http_types.hpp"
+#include "core/quantity.hpp"
 
 namespace boot {
 
@@ -34,6 +35,14 @@ enum class EndpointFailure {
 
 /// Answer of an accepted image or recovery: the board restarts after it.
 [[nodiscard]] HttpResponse restartingResponse();
+
+/// The legacy answer of an image written by the upload:
+/// {"status":"stored","reboot_sec":seconds}.
+[[nodiscard]] HttpResponse otaStoredResponse(core::Delay<core::s> after);
+
+/// The legacy answer of a failed upload: the status of the failure and
+/// {"error":code}.
+[[nodiscard]] HttpResponse otaFailureResponse(EndpointFailure failure);
 
 /// Answer to a method that the endpoint does not serve.
 [[nodiscard]] HttpResponse notServedResponse();

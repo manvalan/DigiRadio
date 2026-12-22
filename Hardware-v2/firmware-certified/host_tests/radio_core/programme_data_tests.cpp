@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F572-2F42-C5CD-C90E
+// uses-cert: stamp-file GOLD BBF4-78BC-7E5F-B017
 /// @file
 /// Host tests of the programme data and of its periodic read.
 
@@ -9,6 +9,7 @@
 
 #include "dab_test_constants.hpp"
 #include "dls_values.hpp"
+#include "fake_slide_parts.hpp"
 #include "radio/radio_activities.hpp"
 #include "radio/service_data_job.hpp"
 #include "service_data_values.hpp"
@@ -37,7 +38,7 @@ radio::ServiceDataBlock labelBlock(const DlsPayload& payload)
 }
 
 /// Data that follows the service on air.
-// uses-cert: stamp GOLD 81DA-3FB9-2C21-B95F
+// uses-cert: stamp GOLD CCE9-CC29-3752-6795
 struct DataRig {
     // uses-cert: stamp GOLD 8466-835E-DD2B-798A
     DataRig()
@@ -54,7 +55,8 @@ struct DataRig {
     }
 
     radio::MetadataBox box;
-    radio::ProgrammeData data{box};
+    FakeSlideIntake slides;
+    radio::ProgrammeData data{box, slides};
     DlsPayload hello = messageOf("Hello");
 };
 
@@ -106,6 +108,30 @@ TEST(ProgrammeData, AnotherServiceOrNoneClearsTheLabel)
     EXPECT_EQ(rig.shown(), "");
 }
 
+// uses-cert: stamp GOLD DE20-2AF9-36A5-2AD5
+TEST(ProgrammeData, GivesTheMotBlocksToTheSlideshow)
+{
+    DataRig rig;
+    auto block = labelBlock(rig.hello);
+    block.source = radio::DataSource::PadData;
+    rig.data.accept(block);
+    EXPECT_TRUE(rig.slides.groups.empty());
+    block.dscty = radio::DataServiceType::Mot;
+    rig.data.accept(block);
+    ASSERT_EQ(rig.slides.groups.size(), 1U);
+    EXPECT_EQ(rig.slides.groups.front(), rig.hello);
+}
+
+// uses-cert: stamp GOLD A02E-447C-1E60-1A04
+TEST(ProgrammeData, AServiceChangeResetsTheSlideshowOnce)
+{
+    DataRig rig;
+    const int before = rig.slides.resets;
+    rig.data.follow(radio::Listening{});
+    rig.data.follow(radio::Listening{});
+    EXPECT_EQ(rig.slides.resets, before + 1);
+}
+
 // uses-cert: stamp GOLD 0476-3A50-A1C0-CA07
 TEST(ProgrammeData, IsReadFromAnotherTaskWhileWritten)
 {
@@ -123,7 +149,7 @@ TEST(ProgrammeData, IsReadFromAnotherTaskWhileWritten)
 }
 
 /// The whole read over a service that plays.
-// uses-cert: stamp GOLD 2DE0-5056-BAC7-F343
+// uses-cert: stamp GOLD 45AF-0DE8-A56B-2E70
 struct JobRig {
     // uses-cert: stamp GOLD 6396-F4B2-749E-5BFE
     JobRig()
@@ -142,7 +168,8 @@ struct JobRig {
     ServiceRig radio;
     radio::ServiceBlockBuffer buffer;
     radio::MetadataBox box;
-    radio::ProgrammeData data{box};
+    FakeSlideIntake slides;
+    radio::ProgrammeData data{box, slides};
     radio::ServiceDataJob job{buffer, data};
 };
 

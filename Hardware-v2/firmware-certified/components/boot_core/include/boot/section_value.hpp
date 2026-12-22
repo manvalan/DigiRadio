@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D165-0F31-B39D-2D22
+// uses-cert: stamp-file GOLD 6899-0411-AC89-EE48
 /// @file
 /// The value of a member a chapter adds to the health card.
 #pragma once
@@ -17,10 +17,9 @@ namespace boot {
 /// Why a text is not the value of a section.
 enum class SectionValueError : std::uint8_t { Empty, TooLarge, NotJson };
 
-/// A value a section can write: not empty and at most
-/// kMaxHealthSectionBytes long. Its JSON syntax is proven by the tests of
-/// the section that builds it.
-// uses-cert: stamp GOLD D0E8-7BF5-9B05-593E
+/// A value a section can write: one JSON value (RFC 8259), at most
+/// kMaxHealthSectionBytes long and kMaxSectionValueDepth containers deep.
+// uses-cert: stamp GOLD C91C-45F5-A650-F005
 class SectionValue {
 public:
     /// The value, or why the text cannot be one. Pure.

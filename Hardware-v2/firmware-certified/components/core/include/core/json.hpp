@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AC9C-D948-E756-5248
+// uses-cert: stamp-file GOLD F772-0EF6-E68D-C006
 /// @file
 /// Recogniser of one JSON value (RFC 8259): no allocation, no I/O.
 #pragma once
@@ -29,8 +29,7 @@ enum class SyntaxError : std::uint8_t {
     Truncated,
     /// A character that the grammar does not allow where it stands.
     Unexpected,
-    /// An unknown or malformed escape, a null character or half of a
-    /// surrogate pair.
+    /// An unknown or malformed escape, or half of a surrogate pair.
     BadEscape,
     /// Bytes of a string that are not well-formed UTF-8.
     BadUtf8,
