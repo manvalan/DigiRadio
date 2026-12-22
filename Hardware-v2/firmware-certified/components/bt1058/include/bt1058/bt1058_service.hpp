@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2520-F10E-F14B-3C62
+// uses-cert: stamp-file GOLD 02B8-AC55-274F-D45B
 /// @file
 /// Periodic service of the BT1058: the UART, the pins and the status around
 /// the power sequencer and the module session.
@@ -12,7 +12,7 @@
 #include "bt1058/bt_pins.hpp"
 #include "bt1058/bt_power_sequencer.hpp"
 #include "boot/bt_status.hpp"
-#include "boot/periodic.hpp"
+#include "core/periodic.hpp"
 #include "platform/uart_port.hpp"
 
 namespace bt1058 {
@@ -32,15 +32,15 @@ struct Bt1058ServiceParts {
 
 /// Driven once per period by its task. With the analog supply off it moves no
 /// byte on the UART and leaves both pins released.
-// uses-cert: stamp GOLD 81CF-44E6-F875-FABB
-class Bt1058Service final : public boot::IPeriodic {
+// uses-cert: stamp GOLD 4811-00FD-5566-316F
+class Bt1058Service final : public core::IPeriodic {
 public:
     /// Works with the given parts.
     explicit Bt1058Service(const Bt1058ServiceParts& parts) noexcept;
 
     /// Reads the module, moves the power sequence and the session on, writes
     /// at most one line and publishes the status.
-    void tick(std::uint32_t nowMs) override;
+    void tick(core::Instant<core::ms> now) override;
 
     /// Releases both pins and publishes Stopped; the service does nothing
     /// after this.
@@ -50,6 +50,7 @@ private:
     /// Whether the service still works.
     enum class Run { Active, Stopped };
 
+    void advance(std::uint32_t nowMs);
     void readModule(std::uint32_t nowMs);
     void takeLines(std::uint32_t nowMs);
     void writeNextLine(std::uint32_t nowMs);

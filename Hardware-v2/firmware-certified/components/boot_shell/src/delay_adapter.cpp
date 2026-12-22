@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F210-4561-A7BB-7BB4
+// uses-cert: stamp-file GOLD EEBD-7F8F-8873-3D3C
 /// @file
 /// Forwarding of the boot path waits to the delay seam.
 
@@ -7,14 +7,14 @@
 namespace boot_shell {
 
 /// Keeps the seam to wait through.
-// uses-cert: stamp GOLD 5E10-2B51-5363-5D9A
+// uses-cert: stamp GOLD 229A-AE34-07EE-ECF8
 DelayAdapter::DelayAdapter(IEspDelayApi& seam) noexcept : seam_(seam) {}
 
 /// Waits through the seam, unchanged: the caller chooses the period.
-// uses-cert: stamp GOLD 0643-2689-FB77-C325
-void DelayAdapter::waitMs(std::uint32_t milliseconds)
+// uses-cert: stamp GOLD 2EDB-A6B1-2711-76EF
+void DelayAdapter::wait(core::Delay<core::ms> duration)
 {
-    seam_.delayMs(milliseconds);
+    seam_.delay(duration);
 }
 
 }  // namespace boot_shell
