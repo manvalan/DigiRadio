@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5892-529B-9708-FD30
+// uses-cert: stamp-file GOLD F245-5EFB-F572-BD4E
 /// @file
 /// Host tests of the audio mailbox: order, capacity, timeouts and the hand
 /// over between two threads.
@@ -98,6 +98,25 @@ std::vector<Ticket> serveUntil(dsp::AudioMailbox& mailbox,
         }
     }
     return taken;
+}
+
+/// Submits commands and waits long for each; counts the answers that say
+/// the chip is unpowered, then raises done.
+// uses-cert: stamp GOLD A169-9356-E146-5D36
+void waitForRefusals(dsp::AudioMailbox& mailbox, std::size_t& refused,
+                     std::atomic<bool>& done)
+{
+    for (std::size_t i = 0; i < dsp::test::kProducedCommands; ++i) {
+        const auto ticket = mailbox.submit(dsp::Mute{});
+        if (!ticket) {
+            continue;
+        }
+        const auto told = mailbox.awaitResult(*ticket, kLongWait);
+        if (!told && told.error() == dsp::DspError::NotPowered) {
+            ++refused;
+        }
+    }
+    done = true;
 }
 
 /// True when what the waiter was told agrees with what the DSP side did.
@@ -246,19 +265,33 @@ TEST(AudioMailbox, AnswersTheRightTicket)
     EXPECT_TRUE(mailbox.awaitResult(first, kNoWait));
 }
 
-/// Answers nobody collects do not fill the mailbox for ever.
-// uses-cert: stamp GOLD B79D-CF2C-0569-605B
-TEST(AudioMailbox, UncollectedAnswersMakeRoomOldestFirst)
+/// An answer nobody has collected is never evicted: with every slot holding
+/// one the mailbox is Busy, and each waiter still gets its own answer.
+// uses-cert: stamp GOLD A00B-2677-EDA1-8991
+TEST(AudioMailbox, UncollectedAnswersAreNeverEvicted)
 {
     dsp::AudioMailbox mailbox;
     const auto tickets = fill(mailbox);
     for (std::size_t slot = 0; slot < tickets.size(); ++slot) {
         answer(mailbox);
     }
-    ASSERT_TRUE(mailbox.submit(dsp::Mute{}));
-    EXPECT_EQ(mailbox.awaitResult(tickets.front(), kNoWait).error(),
+    EXPECT_EQ(mailbox.submit(dsp::Mute{}).error(), dsp::DspError::Busy);
+    for (const Ticket ticket : tickets) {
+        EXPECT_TRUE(mailbox.awaitResult(ticket, kNoWait));
+    }
+    EXPECT_TRUE(mailbox.submit(dsp::Mute{}));
+}
+
+/// A ticket no longer held is never reported as a success.
+// uses-cert: stamp GOLD 254A-980D-8660-5D3A
+TEST(AudioMailbox, CollectedTicketIsUnknown)
+{
+    dsp::AudioMailbox mailbox;
+    const auto ticket = mailbox.submit(dsp::Mute{}).value();
+    answer(mailbox);
+    ASSERT_TRUE(mailbox.awaitResult(ticket, kNoWait));
+    EXPECT_EQ(mailbox.awaitResult(ticket, kNoWait).error(),
               dsp::DspError::OutcomeUnknown);
-    EXPECT_TRUE(mailbox.awaitResult(tickets.back(), kNoWait));
 }
 
 /// One thread produces, this one plays the DSP task; every command is
@@ -296,4 +329,71 @@ TEST(AudioMailbox, TimeoutRacingTakeStaysTruthful)
     for (const Raced& one : raced) {
         EXPECT_TRUE(truthful(one, taken));
     }
+}
+
+/// Queued and taken commands are both answered with the given cause.
+// uses-cert: stamp GOLD 6AE7-F365-5274-A373
+TEST(AudioMailbox, AbandoningAnswersQueuedAndTakenCommands)
+{
+    dsp::AudioMailbox mailbox;
+    const auto taken = mailbox.submit(dsp::Mute{}).value();
+    const auto queued = mailbox.submit(dsp::Unmute{}).value();
+    ASSERT_TRUE(mailbox.takeNext());
+    mailbox.abandonInFlight(dsp::DspError::Unhealthy);
+    EXPECT_FALSE(mailbox.takeNext());
+    EXPECT_EQ(mailbox.awaitResult(taken, kNoWait).error(),
+              dsp::DspError::Unhealthy);
+    EXPECT_EQ(mailbox.awaitResult(queued, kNoWait).error(),
+              dsp::DspError::Unhealthy);
+}
+
+/// A late completion changes neither the answer given at abandoning nor an
+/// answer already given.
+// uses-cert: stamp GOLD 3958-33CB-CF36-427C
+TEST(AudioMailbox, AbandoningKeepsAnswersAlreadyGiven)
+{
+    dsp::AudioMailbox mailbox;
+    const auto done = mailbox.submit(dsp::Mute{}).value();
+    answer(mailbox);
+    const auto late = mailbox.submit(dsp::Unmute{}).value();
+    const auto next = mailbox.takeNext();
+    ASSERT_TRUE(next);
+    mailbox.abandonInFlight(dsp::DspError::NotPowered);
+    mailbox.complete(next->ticket, {});
+    EXPECT_TRUE(mailbox.awaitResult(done, kNoWait));
+    EXPECT_EQ(mailbox.awaitResult(late, kNoWait).error(),
+              dsp::DspError::NotPowered);
+}
+
+/// A slot whose waiter gave up is free after abandoning.
+// uses-cert: stamp GOLD 63F2-C337-03BB-1388
+TEST(AudioMailbox, AbandoningFreesTheSlotsNobodyWaitsOn)
+{
+    dsp::AudioMailbox mailbox;
+    const auto tickets = fill(mailbox);
+    ASSERT_TRUE(mailbox.takeNext());
+    ASSERT_FALSE(mailbox.awaitResult(tickets.front(), kNoWait));
+    mailbox.abandonInFlight(dsp::DspError::NotPowered);
+    EXPECT_TRUE(mailbox.submit(dsp::Mute{}));
+    EXPECT_EQ(mailbox.submit(dsp::Mute{}).error(), dsp::DspError::Busy);
+}
+
+/// A waiter in another thread is woken by abandoning, with the DSP side
+/// taking some commands and never completing them. Also run under
+/// ThreadSanitizer.
+// uses-cert: stamp GOLD 0D09-2E5C-215C-D774
+TEST(AudioMailbox, AbandoningWakesAWaiterOfAnotherThread)
+{
+    dsp::AudioMailbox mailbox;
+    std::size_t refused = 0;
+    std::atomic<bool> done = false;
+    std::thread waiter{waitForRefusals, std::ref(mailbox), std::ref(refused),
+                       std::ref(done)};
+    while (!done) {
+        static_cast<void>(mailbox.takeNext());
+        std::this_thread::yield();
+        mailbox.abandonInFlight(dsp::DspError::NotPowered);
+    }
+    waiter.join();
+    EXPECT_EQ(refused, dsp::test::kProducedCommands);
 }
