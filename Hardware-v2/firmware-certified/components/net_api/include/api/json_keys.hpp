@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E505-C333-C8CF-3C20
+// uses-cert: stamp-file GOLD 2F58-4EAF-350C-8E27
 /// @file
 /// Member names and tokens of the app contract, taken from the legacy
 /// firmware.
@@ -134,6 +134,15 @@ constexpr std::string_view kTimeValid = "time_valid";
 constexpr std::string_view kLocalTime = "local_time";
 constexpr std::string_view kAlarms = "alarms";
 
+/// Members of the clock report.
+constexpr std::string_view kSource = "source";
+constexpr std::string_view kAgeSeconds = "age_s";
+constexpr std::string_view kUtc = "utc";
+constexpr std::string_view kLocal = "local";
+constexpr std::string_view kWeekday = "weekday";
+constexpr std::string_view kHour = "hour";
+constexpr std::string_view kMinute = "minute";
+
 }  // namespace api::keys
 
 namespace api::tokens {
@@ -228,5 +237,11 @@ constexpr std::string_view kInvalidMinutes = "invalid_minutes";
 
 /// Reason of an operation this release does not offer.
 constexpr std::string_view kNotAvailable = "not_available";
+
+/// Reason of a time refused because a better source is setting it.
+constexpr std::string_view kBetterSource = "better_source";
+
+/// Status of a time the clock took.
+constexpr std::string_view kOk = "ok";
 
 }  // namespace api::tokens

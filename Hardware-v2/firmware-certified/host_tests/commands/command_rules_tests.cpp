@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6628-8E94-D14C-8BA6
+// uses-cert: stamp-file GOLD A6A6-69DD-E53D-F5DD
 /// @file
 /// Host tests of the command registry: every command on every channel.
 
@@ -68,6 +68,8 @@ constexpr std::array<ExpectedVerdicts, commands::kCommandCount> kExpected{{
     {CommandId::DspWrite, Verdict::Allowed, Verdict::Denied},
     {CommandId::BluetoothRead, Verdict::Allowed, Verdict::Denied},
     {CommandId::BluetoothControl, Verdict::Allowed, Verdict::Denied},
+    {CommandId::ClockRead, Verdict::Allowed, Verdict::Denied},
+    {CommandId::ClockWrite, Verdict::Allowed, Verdict::Denied},
 }};
 
 /// True when the side effect writes, erases or confirms an image or a memory,
@@ -270,7 +272,9 @@ constexpr std::array kRouteCommands{
     ExpectedEffect{CommandId::DspRead, SideEffect::ReadOnly},
     ExpectedEffect{CommandId::DspWrite, SideEffect::AudioControl},
     ExpectedEffect{CommandId::BluetoothRead, SideEffect::ReadOnly},
-    ExpectedEffect{CommandId::BluetoothControl, SideEffect::ConfigWrite}};
+    ExpectedEffect{CommandId::BluetoothControl, SideEffect::ConfigWrite},
+    ExpectedEffect{CommandId::ClockRead, SideEffect::ReadOnly},
+    ExpectedEffect{CommandId::ClockWrite, SideEffect::ConfigWrite}};
 
 }  // namespace
 

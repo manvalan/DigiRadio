@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 375E-8096-744D-29D1
+// uses-cert: stamp-file GOLD 028B-DC85-835E-1A78
 /// @file
 /// Values used only by the net_api host tests.
 #pragma once
@@ -129,5 +129,9 @@ constexpr std::int64_t kNewYearUtc = 1798759800;
 /// Longest web address of a legacy alarm, and alarms of a full table.
 constexpr std::size_t kLegacyUrlBytes = 200;
 constexpr std::size_t kLegacyAlarmCount = 8;
+
+/// Age of the last time sample, and the reading of the monotonic clock.
+constexpr core::Delay<core::s> kClockAge{12};
+constexpr std::uint32_t kUptimeMs = 5000;
 
 }  // namespace api_test

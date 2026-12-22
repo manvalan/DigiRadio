@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5E1E-52E4-F9B5-BB30
+// uses-cert: stamp-file GOLD 4529-0017-E95C-66AD
 /// @file
 /// The routes of the application API: path, method and the command each one
 /// needs. The static checks keep a GET from ever changing state.
@@ -113,6 +113,8 @@ constexpr std::array<ApiRoute, kTimerRouteCount> kTimerRoutes{{
     {kAlarmsPath, boot::HttpMethod::Get, commands::CommandId::TimerRead},
     {kAlarmsPath, boot::HttpMethod::Put, commands::CommandId::TimerWrite,
      kAlarmBodyBytes},
+    {kClockPath, boot::HttpMethod::Get, commands::CommandId::ClockRead},
+    {kClockPath, boot::HttpMethod::Post, commands::CommandId::ClockWrite},
 }};
 
 /// The routes completed by the long worker.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD ECA6-A56C-16F7-E47F
+// uses-cert: stamp-file GOLD A400-2311-3280-364C
 /// @file
 /// Every real endpoint of net_api over its fake port, as the ApiServer tests
 /// compose them.
@@ -8,6 +8,7 @@
 #include "api/analog_endpoints.hpp"
 #include "api/audio_endpoint.hpp"
 #include "api/battery_endpoint.hpp"
+#include "api/clock_endpoint.hpp"
 #include "api/diag_endpoint.hpp"
 #include "api/legacy_recovery_answer.hpp"
 #include "api/power_endpoint.hpp"
@@ -22,6 +23,7 @@
 #include "fake_analog_ports.hpp"
 #include "fake_audio_control.hpp"
 #include "fake_clock_view.hpp"
+#include "fake_time_sink.hpp"
 #include "fake_battery_fitment.hpp"
 #include "fake_diag_source.hpp"
 #include "fake_esp_http_api.hpp"
@@ -179,20 +181,32 @@ struct BatterySide {
     api::BatteryFittedEndpoint no{ports_, power::BatteryFitted::No};
 };
 
+/// The real clock endpoint over its fake view and sink.
+// uses-cert: stamp GOLD E287-A866-7A9E-8A40
+struct ClockSide {
+    // uses-cert: stamp GOLD C437-713E-B6A9-A4C8
+    explicit ClockSide(Ports& ports) : api(view, sink, uptime, ports.gate) {}
+
+    api_test::FakeClockView view;
+    api_test::FakeTimeSink sink;
+    api_test::FakeClock uptime;
+    api::ClockEndpoint api;
+};
+
 /// The real timer endpoints over fakes.
-// uses-cert: stamp GOLD AAEB-A7CA-C7AB-9B52
+// uses-cert: stamp GOLD 101D-15CB-D3D1-D89A
 struct TimerSide {
-    // uses-cert: stamp GOLD D768-A65A-0AEB-EC0A
+    // uses-cert: stamp GOLD EF76-46A5-695C-915D
     explicit TimerSide(Ports& ports)
-        : sleepTimer(sleep, ports.gate), alarms(clock, uptime, ports.gate),
+        : sleepTimer(sleep, ports.gate), clock(ports),
+          alarms(clock.view, clock.uptime, ports.gate),
           alarmRefusal(ports.gate)
     {
     }
 
     api_test::FakeSleepMailbox sleep;
     api::SleepTimerEndpoint sleepTimer;
-    api_test::FakeClockView clock;
-    api_test::FakeClock uptime;
+    ClockSide clock;
     api::AlarmsPlaceholderEndpoint alarms;
     api::AlarmsRefusalEndpoint alarmRefusal;
 };
@@ -226,7 +240,7 @@ struct LongSide {
 };
 
 /// Every real endpoint over its fake port.
-// uses-cert: stamp GOLD 4E92-B2EF-F654-A7E3
+// uses-cert: stamp GOLD 30DA-5829-8EEC-6731
 struct RealEndpoints {
     Ports ports;
     TunerSide tuner{ports};
@@ -237,7 +251,7 @@ struct RealEndpoints {
     ExtendedSide extended{ports};
 
     /// The references the server takes.
-    // uses-cert: stamp GOLD 461D-FF96-9EA0-5665
+    // uses-cert: stamp GOLD 6D8B-6FB4-D304-438F
     net_shell::ApiEndpoints all()
     {
         return {{tuner.status, tuner.services, tuner.tune, tuner.play,
@@ -252,7 +266,7 @@ struct RealEndpoints {
                  extended.system.safe, extended.system.power,
                  extended.battery.yes, extended.battery.no},
                 {extended.timer.sleepTimer, extended.timer.alarms,
-                 extended.timer.alarmRefusal}};
+                 extended.timer.alarmRefusal, extended.timer.clock.api}};
     }
 };
 

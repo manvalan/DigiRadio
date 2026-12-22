@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E2F7-6657-3B18-95F1
+// uses-cert: stamp-file GOLD F448-37EB-E6C7-B15D
 /// @file
 /// Command registry: which command may arrive over which channel.
 #pragma once
@@ -91,6 +91,10 @@ enum class CommandId : std::uint8_t {
     BluetoothRead,
     /// Drives the Bluetooth module and its saved settings.
     BluetoothControl,
+    /// Reports the clock of the device. Read-only.
+    ClockRead,
+    /// Gives the clock the time of the app.
+    ClockWrite,
 };
 
 /// The channels a command can arrive over.
@@ -202,6 +206,8 @@ constexpr std::array<CommandRule, kCommandCount> kCommandTable{{
     {CommandId::DspWrite, kHttpOnly, SideEffect::AudioControl},
     {CommandId::BluetoothRead, kHttpOnly, SideEffect::ReadOnly},
     {CommandId::BluetoothControl, kHttpOnly, SideEffect::ConfigWrite},
+    {CommandId::ClockRead, kHttpOnly, SideEffect::ReadOnly},
+    {CommandId::ClockWrite, kHttpOnly, SideEffect::ConfigWrite},
 }};
 
 /// The table row of a command, or nothing when the id is not in the table.

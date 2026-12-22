@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 55FE-2797-8988-5222
+// uses-cert: stamp-file GOLD FD21-9DA8-00C5-3170
 /// @file
 /// Registers the application API on the HTTP server of the boot path.
 ///
@@ -90,7 +90,7 @@ struct SystemApiEndpoints {
 };
 
 /// The endpoints of the timers and the clock.
-// uses-cert: stamp GOLD 0DE8-A5D3-C946-74E7
+// uses-cert: stamp GOLD FF8A-E3DD-DA7E-7EA8
 struct TimerApiEndpoints {
     /// GET and POST the sleep timer.
     boot::IEndpoint& sleep;
@@ -98,6 +98,8 @@ struct TimerApiEndpoints {
     boot::IEndpoint& alarms;
     /// PUT the alarm table, refused in this release.
     boot::IEndpoint& alarmRefusal;
+    /// GET and POST the clock.
+    boot::IEndpoint& clock;
 };
 
 /// The endpoints of the application API, grouped by topic.
