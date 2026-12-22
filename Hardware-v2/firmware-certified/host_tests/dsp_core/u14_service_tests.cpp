@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CADD-4760-488C-0E5F
+// uses-cert: stamp-file GOLD 3A0A-68BF-C4DB-5A37
 /// @file
 /// Host tests of the read-only check of U14 in the DSP task.
 
@@ -187,7 +187,7 @@ TEST(U14Service, AWriterThatDoesNotStartReadsNothing)
 }
 
 /// Other tasks may ask and look while the DSP task reads.
-// uses-cert: stamp GOLD 3F57-6E39-4474-036E
+// uses-cert: stamp GOLD 0170-52CA-8B7D-6B8F
 TEST(U14Service, IsAskedFromAnotherThreadWhileItWorks)
 {
     Running bench;
@@ -203,5 +203,6 @@ TEST(U14Service, IsAskedFromAnotherThreadWhileItWorks)
     }
     other.request_stop();
     other.join();
-    EXPECT_NE(bench.u14.report().phase, dsp::U14Phase::Preparing);
+    bench.finish();
+    EXPECT_EQ(bench.u14.report().state, U14State::Same);
 }

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 28DA-274F-2277-4205
+// uses-cert: stamp-file GOLD DA3E-B6E3-BDD0-7AFC
 /// @file
 /// Command registry: which command may arrive over which channel.
 #pragma once
@@ -54,6 +54,9 @@ enum class CommandId : std::uint8_t {
     AnalogAutoOn,
     /// Stores that only a command powers the analog domain on.
     AnalogAutoOff,
+    /// Reads and compares the self boot EEPROM of the DSP; it writes nothing
+    /// there, but the audio stops while it runs.
+    DspEepromRead,
 };
 
 /// The channels a command can arrive over.
@@ -145,6 +148,7 @@ constexpr std::array<CommandRule, kCommandCount> kCommandTable{{
     {CommandId::AnalogOff, kBothChannels, SideEffect::AnalogPower},
     {CommandId::AnalogAutoOn, kHttpOnly, SideEffect::ConfigWrite},
     {CommandId::AnalogAutoOff, kBothChannels, SideEffect::ConfigWrite},
+    {CommandId::DspEepromRead, kHttpOnly, SideEffect::AudioControl},
 }};
 
 /// The table row of a command, or nothing when the id is not in the table.
@@ -200,6 +204,9 @@ static_assert(allows(CommandId::WriteEeprom, Channel::Ble) == Verdict::Denied,
 static_assert(allows(CommandId::WriteExternalFlash, Channel::Ble)
                   == Verdict::Denied,
               "WriteExternalFlash must not be admitted over BLE");
+static_assert(allows(CommandId::DspEepromRead, Channel::Ble)
+                  == Verdict::Denied,
+              "DspEepromRead must not be admitted over BLE");
 static_assert(allows(CommandId::RadioRead, Channel::Ble) == Verdict::Denied,
               "RadioRead must not be admitted over BLE");
 static_assert(allows(CommandId::RadioControl, Channel::Ble)
