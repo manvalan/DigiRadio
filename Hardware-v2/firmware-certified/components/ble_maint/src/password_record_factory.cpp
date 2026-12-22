@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 460D-2902-2F31-A77B
+// uses-cert: stamp-file GOLD D95F-04A7-3AF1-0E4A
 /// @file
 /// Record factory: random salt first, then the hash, then the SRP material.
 
@@ -6,17 +6,17 @@
 
 namespace ble_maint {
 
-// uses-cert: stamp GOLD CD4D-0737-A14E-7342
+// uses-cert: stamp GOLD 7519-D700-F865-0D61
 PasswordRecordFactory::PasswordRecordFactory(
     const ISrpMath& math, const IPasswordHasher& hasher,
-    IRandomSource& random) noexcept
-    : math_(math), hasher_(hasher), random_(random)
+    IRandomSource& random, Pbkdf2Iterations iterations) noexcept
+    : math_(math), hasher_(hasher), random_(random), iterations_(iterations)
 {
 }
 
 /// The hash comes first: a failure of the random source or of the hasher
 /// stops before the SRP generation, which is the costly step.
-// uses-cert: stamp GOLD E018-2804-1203-F407
+// uses-cert: stamp GOLD 509C-F4A7-B40A-F8A8
 std::expected<PasswordRecord, FactoryError> PasswordRecordFactory::create(
     const MaintenancePassword& password) const
 {
@@ -35,15 +35,15 @@ std::expected<PasswordRecord, FactoryError> PasswordRecordFactory::create(
     return *record;
 }
 
-// uses-cert: stamp GOLD C20F-3EF6-33C9-03B5
+// uses-cert: stamp GOLD 1D88-6F7C-1C2A-C10E
 std::expected<PasswordHash, FactoryError> PasswordRecordFactory::hashOf(
     const MaintenancePassword& password) const
 {
-    PasswordHash hash{};
+    PasswordHash hash{{}, {}, iterations_};
     if (!random_.fill(hash.salt)) {
         return std::unexpected(FactoryError::RandomFailed);
     }
-    const auto derived = hasher_.derive(password, hash.salt);
+    const auto derived = hasher_.derive(password, hash.salt, hash.iterations);
     if (!derived) {
         return std::unexpected(FactoryError::HashFailed);
     }
