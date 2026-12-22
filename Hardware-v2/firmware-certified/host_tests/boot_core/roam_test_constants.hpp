@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A382-A493-49B2-3F01
+// uses-cert: stamp-file GOLD 13D5-1FCE-587E-A2EE
 /// @file
 /// Constants used only by the host tests of the roaming policy.
 #pragma once
@@ -7,6 +7,8 @@
 #include <cstdint>
 
 #include "boot/roam_types.hpp"
+
+#include "core/quantity.hpp"
 
 namespace roam_test {
 
@@ -29,16 +31,16 @@ constexpr std::int8_t kGood = -55;
 constexpr std::int8_t kBest = -45;
 
 /// Uptime of the first reading.
-constexpr std::uint32_t kStart = 100000;
+constexpr core::Delay<core::ms> kStart{100000};
 
 /// Time between two readings.
-constexpr std::uint32_t kStep = 5000;
+constexpr core::Delay<core::ms> kStep{5000};
 
 /// One millisecond short of the pause between two moves.
-constexpr std::uint32_t kJustUnderPause = 59999;
+constexpr core::Delay<core::ms> kJustUnderPause{59999};
 
 /// Uptime just before the 32-bit counter wraps.
-constexpr std::uint32_t kBeforeWrap = 4294950000;
+constexpr core::Delay<core::ms> kBeforeWrap{4294950000};
 
 /// Radio channel of the sample nodes.
 constexpr std::uint8_t kChannel = 6;
@@ -63,5 +65,8 @@ constexpr std::uint32_t kSampleMoves = 3;
 
 /// Address of the sample node, with every nibble different.
 constexpr boot::Bssid kSampleBssid{0xA0, 0x0B, 0xC0, 0xD0, 0x1E, 0xFF};
+
+/// Milliseconds a 32-bit uptime can count before it wraps (2^32).
+constexpr std::int64_t kThirtyTwoBitRange = 4294967296;
 
 }  // namespace roam_test

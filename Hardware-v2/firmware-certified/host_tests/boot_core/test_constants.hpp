@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B78B-84B1-2725-80C1
+// uses-cert: stamp-file GOLD E1DA-5C58-6D03-6E6E
 /// @file
 /// Constants used only by the host tests of the boot core.
 #pragma once
@@ -6,11 +6,13 @@
 #include <cstddef>
 #include <cstdint>
 
+#include "core/quantity.hpp"
+
 namespace boot_test {
 
 /// Two-minute window of the earlier firmware. The product raises any window
 /// below the approved minimum, so tests use it to prove that the raise holds.
-constexpr std::uint32_t kLegacyStabilityWindowMs = 120000;
+constexpr core::Delay<core::ms> kLegacyStabilityWindow{120000};
 
 /// Bytes of the sample firmware body sent in an OTA upload.
 constexpr std::size_t kSampleBodyBytes = 8;
@@ -31,7 +33,7 @@ constexpr std::size_t kBodyFailsAfterBytes = 3;
 constexpr std::size_t kRepeatedHealthReads = 1000;
 
 /// Uptime of the sample board in the health and confirmation tests.
-constexpr std::uint32_t kSampleUptimeMs = 700000;
+constexpr core::Delay<core::ms> kSampleUptime{700000};
 
 /// Length of the safe image on the sample board.
 constexpr std::size_t kSafeSlotSample = 1;
@@ -43,6 +45,6 @@ constexpr std::uint32_t kConcurrentRounds = 20000;
 constexpr std::size_t kRecheckedPeriods = 3;
 
 /// Delay the Architect set before a board with no way in leaves for safe.
-constexpr std::uint32_t kExpectedNoCredentialsDelayMs = 120000;
+constexpr core::Delay<core::ms> kExpectedNoCredentialsDelay{120000};
 
 }  // namespace boot_test
