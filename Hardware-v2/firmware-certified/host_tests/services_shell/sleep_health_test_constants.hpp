@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3A73-738A-847E-F4D5
+// uses-cert: stamp-file GOLD C088-8667-8772-69B7
 /// @file
 /// Values used by the tests of the health part of the sleep.
 #pragma once
@@ -7,13 +7,17 @@
 #include <cstddef>
 #include <string_view>
 
+#include "boot/health_group_constants.hpp"
 #include "svc/sleep_messages.hpp"
 
 namespace svc_shell_test {
 
-/// Share of the value of the part: the quota of "sleep", 50 bytes, less its
-/// quoted name and the colon.
-constexpr std::size_t kSleepValueRoom = 42;
+/// The member of the part ahead of its value: quoted name and colon.
+constexpr std::string_view kSleepMember = R"("sleep":)";
+
+/// Share of the value of the part: its boot quota less that member.
+constexpr std::size_t kSleepValueRoom =
+    boot::kSleepPartBytes - kSleepMember.size();
 
 /// A status in the middle of a fade out, and how it is written.
 constexpr svc::SleepStatus kFading{
