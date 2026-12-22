@@ -2171,7 +2171,8 @@ add_library(radio_api
   ../components/radio_api/src/calibration_map.cpp
   ../components/radio_api/src/calibration_control_adapter.cpp
   ../components/radio_api/src/crystal_proposal_memory.cpp
-  ../components/radio_api/src/af_follow_adapter.cpp)
+  ../components/radio_api/src/af_follow_adapter.cpp
+  ../components/radio_api/src/signal_meter_adapter.cpp)
 target_include_directories(radio_api PUBLIC
   ../components/radio_api/include)
 target_link_libraries(radio_api PUBLIC radio_core net_api)
@@ -2645,6 +2646,13 @@ target_link_libraries(calibration_control_adapter_tests
   PRIVATE radio_api GTest::gtest_main)
 add_test(NAME calibration_control_adapter_tests
   COMMAND calibration_control_adapter_tests)
+add_executable(signal_meter_adapter_tests
+  radio_api/signal_meter_adapter_tests.cpp)
+target_include_directories(signal_meter_adapter_tests PRIVATE radio_core)
+target_link_libraries(signal_meter_adapter_tests
+  PRIVATE radio_api GTest::gtest_main)
+add_test(NAME signal_meter_adapter_tests
+  COMMAND signal_meter_adapter_tests)
 add_executable(calibration_confirmation_tests
   radio_api/calibration_confirmation_tests.cpp)
 target_include_directories(calibration_confirmation_tests PRIVATE radio_core)

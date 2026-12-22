@@ -22,13 +22,13 @@
   "level": "gold",
   "summary": {
     "module": {
-      "gold": 2500
+      "gold": 2505
     },
     "class": {
-      "gold": 2749
+      "gold": 2756
     },
     "function": {
-      "gold": 10250
+      "gold": 10268
     }
   },
   "failures": {},
@@ -140153,6 +140153,136 @@
     },
     {
       "kind": "module",
+      "name": "components/radio_api/include/radio_api/signal_meter_adapter.hpp",
+      "path": "components/radio_api/include/radio_api/signal_meter_adapter.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        33
+      ],
+      "sha256": "5e39ba0c3763edbb96fd95efc98ba9e010681ec798179fbeee2b23cd0543140f",
+      "metrics": {
+        "length_lines": 31,
+        "max_line_width": 74,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "056B-5166-8DFB-EE30",
+      "children": [
+        {
+          "kind": "class",
+          "name": "radio_api::SignalMeterAdapter",
+          "path": "components/radio_api/include/radio_api/signal_meter_adapter.hpp",
+          "language": "cpp",
+          "lines": [
+            17,
+            31
+          ],
+          "sha256": "9aeb1bfc5e75a55ea1240ef28e9b20d79c643fffee9eba712443fbc2d30c06fd",
+          "metrics": {
+            "field_count": 2,
+            "method_count": 2,
+            "length_lines": 15,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 8
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "3E31-0C38-977F-EB31",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/radio_api/include/radio_api/signal_score_constants.hpp",
+      "path": "components/radio_api/include/radio_api/signal_score_constants.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        57
+      ],
+      "sha256": "a5c993231d726968ca8f89aa65724d882b43189926ae5c0a6a13f8c39fc70c62",
+      "metrics": {
+        "length_lines": 54,
+        "max_line_width": 66,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "44F8-82EB-1D77-D087",
+      "children": [
+        {
+          "kind": "class",
+          "name": "radio_api::ScoreRange",
+          "path": "components/radio_api/include/radio_api/signal_score_constants.hpp",
+          "language": "cpp",
+          "lines": [
+            12,
+            17
+          ],
+          "sha256": "91379c014bdc2277f99b40ca3df3671d4c1c67f91ee9557db2b9cb688ce2d465",
+          "metrics": {
+            "field_count": 2,
+            "method_count": 0,
+            "length_lines": 6,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "7934-7B6A-F6E6-E072",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "radio_api::GradeFloor",
+          "path": "components/radio_api/include/radio_api/signal_score_constants.hpp",
+          "language": "cpp",
+          "lines": [
+            42,
+            47
+          ],
+          "sha256": "b89c2312f06f015fd9cf2197620bcef92418c060dcd9ff7e22429fdc5e55b1f7",
+          "metrics": {
+            "field_count": 2,
+            "method_count": 0,
+            "length_lines": 6,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "E2E6-5D41-19E1-F27C",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "components/radio_api/include/radio_api/tuner_control_adapter.hpp",
       "path": "components/radio_api/include/radio_api/tuner_control_adapter.hpp",
       "language": "cpp",
@@ -142586,6 +142716,380 @@
           "certified": true,
           "stamp": "BA21-DD49-71C6-8921",
           "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/radio_api/src/signal_meter_adapter.cpp",
+      "path": "components/radio_api/src/signal_meter_adapter.cpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        124
+      ],
+      "sha256": "fedd448f1193982112268de2396d828492932527ec23aa85817e9b02030efaa4",
+      "metrics": {
+        "length_lines": 114,
+        "max_line_width": 78,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "DEAB-A5A3-0273-D11B",
+      "children": [
+        {
+          "kind": "function",
+          "name": "radio_api::scaled",
+          "path": "components/radio_api/src/signal_meter_adapter.cpp",
+          "language": "cpp",
+          "lines": [
+            14,
+            19
+          ],
+          "sha256": "069f0015c0167907fe3905cf68267f56db8c2088e849d61b8aa96bf1201cca71",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 6,
+            "max_line_width": 68,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "D530-4D4D-AAC5-6041",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "radio_api::blended",
+          "path": "components/radio_api/src/signal_meter_adapter.cpp",
+          "language": "cpp",
+          "lines": [
+            23,
+            27
+          ],
+          "sha256": "08c3670f74f0c7f4b6fe24e274cae1dd64266a755aa46a9b5b02dc343cc53c1f",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 3,
+            "length_lines": 5,
+            "max_line_width": 70,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "2C62-4AB0-C6CC-84FA",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "radio_api::gradeOf",
+          "path": "components/radio_api/src/signal_meter_adapter.cpp",
+          "language": "cpp",
+          "lines": [
+            30,
+            38
+          ],
+          "sha256": "ea2b38df0cb862c6ba6bb66130f5a6a2368baf75fe05ff592f6b436202ec9986",
+          "metrics": {
+            "cyclomatic_complexity": 3,
+            "parameter_count": 1,
+            "length_lines": 9,
+            "max_line_width": 50,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 2,
+            "return_count": 2,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "4718-94EA-DB93-BF8F",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "radio_api::scoredView",
+          "path": "components/radio_api/src/signal_meter_adapter.cpp",
+          "language": "cpp",
+          "lines": [
+            41,
+            47
+          ],
+          "sha256": "b2a30d6e22970a5f77026a983b629457e7e68634fd7c69e0ce674aac03b9a335",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 7,
+            "max_line_width": 62,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "717C-9C14-1EA7-CC29",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "radio_api::fmView",
+          "path": "components/radio_api/src/signal_meter_adapter.cpp",
+          "language": "cpp",
+          "lines": [
+            50,
+            63
+          ],
+          "sha256": "13867179d5b0f168e52f7a343ebbbf698b443817ab7ef609655c04026a7c02ae",
+          "metrics": {
+            "cyclomatic_complexity": 3,
+            "parameter_count": 1,
+            "length_lines": 14,
+            "max_line_width": 78,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 5,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "F6C1-4ED9-387A-475C",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "radio_api::dabScore",
+          "path": "components/radio_api/src/signal_meter_adapter.cpp",
+          "language": "cpp",
+          "lines": [
+            66,
+            75
+          ],
+          "sha256": "f1bce0c27678425440c0ec1faa6863ef9b5671a05d5cbed2c9fe0cd8ab87ca1b",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 1,
+            "length_lines": 10,
+            "max_line_width": 69,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 2,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "D2BA-88F9-E676-C57B",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "radio_api::dabView",
+          "path": "components/radio_api/src/signal_meter_adapter.cpp",
+          "language": "cpp",
+          "lines": [
+            78,
+            92
+          ],
+          "sha256": "04d7301ee77af9a34398bfb5050b2eda170e6a13bd458c052596779a2a4ed15c",
+          "metrics": {
+            "cyclomatic_complexity": 3,
+            "parameter_count": 1,
+            "length_lines": 15,
+            "max_line_width": 77,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "D56F-8C7C-4985-C12C",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "radio_api::SignalMeterAdapter",
+          "path": "components/radio_api/src/signal_meter_adapter.cpp",
+          "language": "cpp",
+          "lines": [
+            97,
+            122
+          ],
+          "sha256": "ba5660653537cf23e4ca9006ccdf2271ef9dcab1eda19bd4dc70b873144c485c",
+          "metrics": {
+            "length_lines": 25
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "F01F-68A9-802A-B600",
+          "children": [
+            {
+              "kind": "function",
+              "name": "radio_api::SignalMeterAdapter::SignalMeterAdapter",
+              "path": "components/radio_api/src/signal_meter_adapter.cpp",
+              "language": "cpp",
+              "lines": [
+                97,
+                102
+              ],
+              "sha256": "9016fb2ed98a533e471ae4d92a6f80918217df5c29ac7023347cbab706f2c758",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 2,
+                "length_lines": 6,
+                "max_line_width": 47,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "77C6-05AA-7056-2FF0",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "radio_api::SignalMeterAdapter::quality",
+              "path": "components/radio_api/src/signal_meter_adapter.cpp",
+              "language": "cpp",
+              "lines": [
+                106,
+                122
+              ],
+              "sha256": "70ecc9f1656f1ab2d0a5bd71e9eaf49d637dd3097c0a764bf583770ed1f23654",
+              "metrics": {
+                "cyclomatic_complexity": 7,
+                "parameter_count": 0,
+                "length_lines": 17,
+                "max_line_width": 61,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 5,
+                "boolean_parameters": 0,
+                "activated_objects": 3,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [
+                {
+                  "rule_id": "CC-006",
+                  "severity": "info",
+                  "title": "At most 4 returns per function",
+                  "metric": "return_count",
+                  "value": 5,
+                  "threshold": 4,
+                  "operator": "<=",
+                  "line": 106,
+                  "suppressed": false
+                }
+              ],
+              "score": 98,
+              "level": "gold",
+              "certified": true,
+              "stamp": "93D3-0188-2EFE-F461",
+              "children": []
+            }
+          ]
         }
       ]
     },
@@ -405024,6 +405528,476 @@
     },
     {
       "kind": "module",
+      "name": "host_tests/radio_api/signal_meter_adapter_tests.cpp",
+      "path": "host_tests/radio_api/signal_meter_adapter_tests.cpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        130
+      ],
+      "sha256": "a5bd6c2b6710c467efb79044b4a284088aa349b2d1c3dd91cb3e8b74a3affcc6",
+      "metrics": {
+        "length_lines": 119,
+        "max_line_width": 76,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "7DE8-2645-3EB3-598B",
+      "children": [
+        {
+          "kind": "class",
+          "name": "Rig",
+          "path": "host_tests/radio_api/signal_meter_adapter_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            15,
+            46
+          ],
+          "sha256": "bc6c8b0f7f6b6e4f04ac6c00834e021515321363742011205817fcfe324d298c",
+          "metrics": {
+            "field_count": 3,
+            "method_count": 3,
+            "length_lines": 29,
+            "has_docstring": false,
+            "is_public": false,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 3
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "CA8E-9285-0EC4-FEF5",
+          "children": [
+            {
+              "kind": "function",
+              "name": "Rig::Rig",
+              "path": "host_tests/radio_api/signal_meter_adapter_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                21,
+                21
+              ],
+              "sha256": "6bcaa6b6dd50bcab2e0b9e7e8759220cfe2392be7e3868ab78d03fee0a474665",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 1,
+                "max_line_width": 61,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "EDCC-99DE-85C5-5E91",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "Rig::onFm",
+              "path": "host_tests/radio_api/signal_meter_adapter_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                25,
+                33
+              ],
+              "sha256": "cb1e242c298d9d65da66879052bab8ed60157363ac8526fd03228df4c7e43337",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 3,
+                "length_lines": 9,
+                "max_line_width": 76,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 4,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "1464-76B2-1133-D4CF",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "Rig::onDab",
+              "path": "host_tests/radio_api/signal_meter_adapter_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                37,
+                45
+              ],
+              "sha256": "8172af4e87cdf2db2875550b50f65c9f02a64e1084e49ac2004dcc8d97d51e78",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 9,
+                "max_line_width": 74,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "2A17-929E-8EA8-EE25",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "function",
+          "name": "TEST(SignalMeterAdapter,ScoresTheEndsOfTheRangesOfFm)",
+          "path": "host_tests/radio_api/signal_meter_adapter_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            49,
+            61
+          ],
+          "sha256": "9871fdaca6dd4b1927e18b6bc360e56ade12b48b3ab9beb599a70bb119303b69",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 2,
+            "length_lines": 13,
+            "max_line_width": 57,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "8E42-362D-9A3D-6042",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(SignalMeterAdapter,CapsAnFmStationNotLocked)",
+          "path": "host_tests/radio_api/signal_meter_adapter_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            64,
+            77
+          ],
+          "sha256": "70a4fa0ff87abc94d076ec0d1b039cb2ea21ce293047975d89361058ba38d2b1",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 14,
+            "max_line_width": 65,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "02D1-426B-2012-5688",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(SignalMeterAdapter,GradesDabAtEveryFloor)",
+          "path": "host_tests/radio_api/signal_meter_adapter_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            80,
+            92
+          ],
+          "sha256": "f4f7483ef08b247205a4be9aa95e0d7cd97b7117e1216a6f3e33366dff17742c",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 2,
+            "length_lines": 13,
+            "max_line_width": 58,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "F336-9141-D7B5-2AD9",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(SignalMeterAdapter,ScoresNothingForDabNotAcquired)",
+          "path": "host_tests/radio_api/signal_meter_adapter_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            95,
+            109
+          ],
+          "sha256": "51226a787c7fd37813e710155707da43f8e660c46dff05ab563736ec38fa6f34",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 15,
+            "max_line_width": 75,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "1216-0576-11DD-173B",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(SignalMeterAdapter,SaysAnalogOff)",
+          "path": "host_tests/radio_api/signal_meter_adapter_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            112,
+            118
+          ],
+          "sha256": "5b312f1c580af20d55dae97bf8053d844dad18626b7363b36b544c9ac409ed90",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 7,
+            "max_line_width": 74,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "8F5A-8410-25F5-7803",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(SignalMeterAdapter,SaysNotBootedAndNoMeasure)",
+          "path": "host_tests/radio_api/signal_meter_adapter_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            121,
+            128
+          ],
+          "sha256": "d5f7f110047d1a69388a0033b871e6757273798fbb5fd50a6d2865fdc45b8794",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 8,
+            "max_line_width": 76,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "E717-0703-4922-68FB",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "host_tests/radio_api/signal_meter_values.hpp",
+      "path": "host_tests/radio_api/signal_meter_values.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        57
+      ],
+      "sha256": "acc57f3e9921cfac2fd4b2b14cf7eec7e35f51b644d175cfbb78876b5d76ab65",
+      "metrics": {
+        "length_lines": 54,
+        "max_line_width": 65,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "C54F-1DE5-7A8D-0791",
+      "children": [
+        {
+          "kind": "class",
+          "name": "radio_test::DabScoreCase",
+          "path": "host_tests/radio_api/signal_meter_values.hpp",
+          "language": "cpp",
+          "lines": [
+            14,
+            19
+          ],
+          "sha256": "369349e7d7249a3b879ffe31ff850c2b111bc33d75ca4a7b26ef06661dc084f1",
+          "metrics": {
+            "field_count": 4,
+            "method_count": 0,
+            "length_lines": 6,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 4,
+            "weighted_complexity": 0
+          },
+          "violations": [
+            {
+              "rule_id": "CC-015",
+              "severity": "info",
+              "title": "Public members of a class are documented",
+              "metric": "undocumented_public_members",
+              "value": 4,
+              "threshold": 0,
+              "operator": "==",
+              "line": 14,
+              "suppressed": false
+            }
+          ],
+          "score": 98,
+          "level": "gold",
+          "certified": true,
+          "stamp": "6EDD-9BBA-AA09-FCC5",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "radio_test::FmScoreCase",
+          "path": "host_tests/radio_api/signal_meter_values.hpp",
+          "language": "cpp",
+          "lines": [
+            35,
+            39
+          ],
+          "sha256": "2d3f9be4fe22383e0d44656aad397956cf4908f123a8c73bc69d364bcddbabd2",
+          "metrics": {
+            "field_count": 3,
+            "method_count": 0,
+            "length_lines": 5,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 3,
+            "weighted_complexity": 0
+          },
+          "violations": [
+            {
+              "rule_id": "CC-015",
+              "severity": "info",
+              "title": "Public members of a class are documented",
+              "metric": "undocumented_public_members",
+              "value": 3,
+              "threshold": 0,
+              "operator": "==",
+              "line": 35,
+              "suppressed": false
+            }
+          ],
+          "score": 98,
+          "level": "gold",
+          "certified": true,
+          "stamp": "4FED-DA5D-2766-DA3A",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "host_tests/radio_api/tuner_control_adapter_tests.cpp",
       "path": "host_tests/radio_api/tuner_control_adapter_tests.cpp",
       "language": "cpp",
@@ -453139,7 +454113,7 @@
       "language": "cpp",
       "lines": [
         2,
-        130
+        131
       ],
       "sha256": "71fcb680e66a3a6063e2ead64266705cf53a863723dd5bfbd56a6507baa05b4b",
       "metrics": {
@@ -453276,8 +454250,8 @@
           "path": "host_tests/radio_shell/radio_stack_rig.hpp",
           "language": "cpp",
           "lines": [
-            75,
-            80
+            76,
+            81
           ],
           "sha256": "1b83450534456eb18e795252620b1f30b6ef56fe81ee59c39c61048e9d306d68",
           "metrics": {
@@ -453302,8 +454276,8 @@
           "path": "host_tests/radio_shell/radio_stack_rig.hpp",
           "language": "cpp",
           "lines": [
-            84,
-            128
+            85,
+            129
           ],
           "sha256": "7e44b3bd24b4fb5baab7d2985a091c534663ac029d0ba8c06eccf7835651d00c",
           "metrics": {
@@ -453327,8 +454301,8 @@
               "path": "host_tests/radio_shell/radio_stack_rig.hpp",
               "language": "cpp",
               "lines": [
-                99,
-                108
+                100,
+                109
               ],
               "sha256": "b70a2ad51f681cf097be5f9448422aad78d9d0359b68eecccdb391773e39570f",
               "metrics": {
@@ -453362,8 +454336,8 @@
               "path": "host_tests/radio_shell/radio_stack_rig.hpp",
               "language": "cpp",
               "lines": [
-                112,
-                116
+                113,
+                117
               ],
               "sha256": "0184d0740797c1e032bba79cba0e0dcc2b6e0b137b6bb4b6182afce6acbead65",
               "metrics": {
@@ -453397,8 +454371,8 @@
               "path": "host_tests/radio_shell/radio_stack_rig.hpp",
               "language": "cpp",
               "lines": [
-                123,
-                127
+                124,
+                128
               ],
               "sha256": "65ce509577ca5fc359b818826ba0f48e6420478a11e1a96500b05d92d79bb944",
               "metrics": {
@@ -495898,5 +496872,5 @@
       ]
     }
   ],
-  "certificate_id": "CFE1-8551-6525-3DB5"
+  "certificate_id": "80A3-178C-9102-3D55"
 }
