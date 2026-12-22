@@ -1523,7 +1523,8 @@ add_test(NAME time_sync_tests COMMAND time_sync_tests)
 
 add_library(svc_clock_shell
   ../components/services_shell/src/sntp_time_source.cpp
-  ../components/services_shell/src/sntp_delivery.cpp)
+  ../components/services_shell/src/sntp_delivery.cpp
+  ../components/services_shell/src/clock_health_part.cpp)
 target_include_directories(svc_clock_shell PUBLIC
   ../components/services_shell/include)
 target_link_libraries(svc_clock_shell PUBLIC svc_clock boot_core)
@@ -1538,3 +1539,9 @@ add_executable(sntp_delivery_tests services_shell/sntp_delivery_tests.cpp)
 target_link_libraries(sntp_delivery_tests PRIVATE svc_clock_shell
   GTest::gtest_main)
 add_test(NAME sntp_delivery_tests COMMAND sntp_delivery_tests)
+
+add_executable(clock_health_part_tests
+  services_shell/clock_health_part_tests.cpp)
+target_link_libraries(clock_health_part_tests PRIVATE svc_clock_shell
+  GTest::gtest_main)
+add_test(NAME clock_health_part_tests COMMAND clock_health_part_tests)

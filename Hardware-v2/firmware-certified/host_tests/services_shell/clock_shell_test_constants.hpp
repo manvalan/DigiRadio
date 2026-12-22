@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD ABA3-78A6-D721-7DB9
+// uses-cert: stamp-file GOLD 6634-FA68-28B8-BE8B
 /// @file
 /// Values used by the tests of the shell of the clock.
 #pragma once
@@ -16,6 +16,17 @@ constexpr std::int64_t kReadAtMs = 5000;
 
 /// 2099-12-31 23:59:59 UTC, the last second the radio accepts.
 constexpr std::int64_t kLastUtcSecond = 4102444799;
+
+/// Bytes the value of the part "clock" may take: its share of 70 bytes less
+/// the quoted name and the colon.
+constexpr std::size_t kClockPartValueBytes = 62;
+
+/// An age and a count of invalid times beyond what the card shows.
+constexpr std::int64_t kHugeAgeSeconds = 100000000;
+constexpr int kManyInvalidTimes = 1000;
+
+/// The age of the example of the card.
+constexpr std::int64_t kShownAgeSeconds = 12;
 
 /// Rounds of the concurrency tests.
 constexpr int kConcurrentRounds = 2000;

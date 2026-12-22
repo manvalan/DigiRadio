@@ -7,6 +7,7 @@ idf_component_register(SRCS "src/nvs_services_store.cpp"
                             "src/sntp_time_source.cpp"
                             "src/sntp_delivery.cpp"
                             "src/idf_sntp_api.cpp"
+                            "src/clock_health_part.cpp"
                        INCLUDE_DIRS "include"
                        REQUIRES services boot_core boot_shell core
                        PRIV_REQUIRES esp_netif lwip)
