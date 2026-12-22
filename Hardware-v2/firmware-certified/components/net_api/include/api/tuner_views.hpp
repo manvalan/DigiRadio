@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8E4C-95D0-8416-D538
+// uses-cert: stamp-file GOLD A681-6905-3D42-1467
 /// @file
 /// The tuner as the HTTP layer sees it. The owners of the domain map their
 /// state into these values when the application is composed.
@@ -8,6 +8,8 @@
 #include <optional>
 #include <string>
 #include <vector>
+
+#include "core/quantity.hpp"
 
 namespace api {
 
@@ -24,7 +26,7 @@ struct ItemTagsView {
 };
 
 /// What the tuner measures on the FM frequency.
-// uses-cert: stamp GOLD 0A5B-6E9D-4D34-E8FF
+// uses-cert: stamp GOLD B9DE-B468-7AA0-9DB4
 struct FmSignalView {
     /// Tuned frequency in kHz. The app requires it.
     std::uint32_t frequencyKhz = 0;
@@ -32,8 +34,8 @@ struct FmSignalView {
     std::optional<std::int32_t> rssiDbuv;
     /// Signal to noise ratio in dB.
     std::optional<std::int32_t> snrDb;
-    /// Carrier offset in ppm, already scaled from the chip units.
-    std::optional<std::int32_t> freqOffPpm;
+    /// Carrier offset, already scaled from the chip units.
+    std::optional<core::Deviation<core::ppm>> freqOff;
     /// Stereo pilot detected.
     std::optional<bool> stereo;
 };
@@ -100,7 +102,7 @@ struct DabPartView {
 };
 
 /// Snapshot of the tuner. Only the part of its band is sent.
-// uses-cert: stamp GOLD 415F-58DA-E91A-081A
+// uses-cert: stamp GOLD 66FE-3142-BBDD-838D
 struct TunerStatusView {
     /// The tuner chip has started.
     bool booted = false;
@@ -108,7 +110,7 @@ struct TunerStatusView {
     TunerBand band = TunerBand::Fm;
     /// A valid signal is received.
     bool locked = false;
-    /// Volume, 0 to 100.
+    /// Level of the Si4684 attenuator, 0 to 63, as the legacy firmware.
     std::uint8_t volume = 0;
     /// FM values, absent while nothing is known.
     std::optional<FmPartView> fm;
@@ -128,7 +130,7 @@ struct DabServiceView {
 };
 
 /// Body of a tune request; only the field of its band is meaningful.
-// uses-cert: stamp GOLD CC8D-5C32-FC59-6012
+// uses-cert: stamp GOLD 0D82-6909-F5C2-D6C8
 struct TuneRequest {
     /// Band to tune.
     TunerBand band = TunerBand::Fm;
@@ -136,8 +138,8 @@ struct TuneRequest {
     std::uint32_t frequencyKhz = 0;
     /// DAB ensemble index.
     std::uint8_t freqIndex = 0;
-    /// Antenna capacitor override; absent uses the calibration.
-    std::optional<std::uint8_t> antCap;
+    /// Antenna capacitor override; absent lets the chip choose.
+    std::optional<std::uint8_t> antCap{};
 };
 
 /// Body of a play request.

@@ -1,11 +1,15 @@
-// uses-cert: stamp-file GOLD 1E66-3F45-3A6D-BF26
+// uses-cert: stamp-file GOLD 2CE3-5EF7-BF98-AA44
 /// @file
 /// Host tests of the DAB services and of the refresh of the radio service.
 
+#include <algorithm>
 #include <thread>
 
 #include <gtest/gtest.h>
 
+#include "fm_test_values.hpp"
+#include "dab_test_constants.hpp"
+#include "fm_test_constants.hpp"
 #include "service_rig.hpp"
 
 namespace {
@@ -239,14 +243,15 @@ TEST(RadioServiceRefresh, AnalogOffUsesNoBus)
 }
 
 /// health() is read by other tasks while the radio task works.
-// uses-cert: stamp GOLD 28E5-7117-04CB-742E
+// uses-cert: stamp GOLD 2A64-09D9-2CD0-2A87
 TEST(RadioServiceThreads, HealthIsReadWhileCommandsRun)
 {
     ServiceRig rig;
     std::size_t seen = 0;
     std::thread reader([&] {
         for (std::size_t i = 0; i < radio_test::kConcurrentReads; ++i) {
-            seen += rig.service.health().analog ? 1 : 0;
+            const auto supply = rig.service.health().analog;
+            seen += supply == radio::AnalogSupply::On ? 1 : 0;
         }
     });
     prepare(rig);
@@ -254,4 +259,47 @@ TEST(RadioServiceThreads, HealthIsReadWhileCommandsRun)
                     .outcome.has_value());
     reader.join();
     EXPECT_EQ(seen, radio_test::kConcurrentReads);
+}
+
+/// The capacitor of a command reaches the tune bytes of the chip.
+// uses-cert: stamp GOLD 74F3-D56E-A1DC-FF11
+TEST(RadioServiceDab, ATuneCommandCarriesTheAntennaCapacitor)
+{
+    ServiceRig rig;
+    const auto dab =
+        radio::AntennaCapacitor::make(radio_test::kDabForcedAntCap);
+    const auto fm =
+        radio::AntennaCapacitor::make(radio_test::kForcedAntCap);
+    const radio::RadioCommand tuneDab = radio::command::TuneDab{
+        *radio::DabChannel::fromIndex(radio_test::kLastIndex), *dab};
+    ASSERT_TRUE(rig.service.handle(tuneDab).outcome.has_value());
+    EXPECT_TRUE(std::ranges::equal(rig.chip.tune(),
+                                   radio_test::kTuneLastForcedBytes));
+    const radio::RadioCommand tuneFm = radio::command::TuneFm{
+        *radio_test::fmAt(radio_test::kMidKhz), *fm};
+    ASSERT_TRUE(rig.service.handle(tuneFm).outcome.has_value());
+    EXPECT_TRUE(std::ranges::equal(rig.chip.tune(),
+                                   radio_test::kTuneMidForcedBytes));
+}
+
+/// Booted on DAB and never asked for the services, a tune still gives the
+/// chip the frequency list before DAB_TUNE_FREQ.
+// uses-cert: stamp GOLD F205-3065-15F1-7565
+TEST(RadioServiceDab, ATuneAfterABootAloneSendsThePlanFirst)
+{
+    ServiceRig rig;
+    ASSERT_TRUE(rig.service.handle(radio::command::Boot{radio::Band::Dab})
+                    .outcome.has_value());
+    const auto booted = rig.opcodes();
+    EXPECT_EQ(std::ranges::count(booted, radio_test::kSeenFreqList), 0);
+    rig.bench.journal.clear();
+    ASSERT_TRUE(rig.service
+                    .handle(radio::command::TuneDab{
+                        *radio::DabChannel::fromIndex(radio_test::kLastIndex)})
+                    .outcome.has_value());
+    const auto sent = rig.opcodes();
+    const auto plan = std::ranges::find(sent, radio_test::kSeenFreqList);
+    const auto tune = std::ranges::find(sent, radio_test::kSeenDabTune);
+    ASSERT_NE(tune, sent.end());
+    EXPECT_LT(plan, tune);
 }

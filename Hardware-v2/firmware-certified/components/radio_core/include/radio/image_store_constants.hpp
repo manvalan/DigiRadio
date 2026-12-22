@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 47B1-1C03-5E3B-7CE4
+// uses-cert: stamp-file GOLD 0884-27F8-C1E3-E0BC
 /// @file
 /// Place and format of the Si4684 image store: the legacy BlobStore layout
 /// in flash that the partition table leaves unused. Format numbers are
@@ -10,12 +10,6 @@
 #include <cstdint>
 
 namespace radio {
-
-/// Start of the store on the ESP32 flash, right after the dsp partition.
-constexpr std::uint32_t kStoreFlashOffset = 0x860000;
-
-/// Size of the store: 2 MB.
-constexpr std::uint32_t kStoreSize = 0x200000;
 
 /// Flash erase unit. The header owns the first one and every image starts
 /// on a multiple of it.

@@ -11,6 +11,10 @@ FetchContent_Declare(googletest
   GIT_TAG 52eb8108c5bdec04579160ae17225d66034bd723)
 FetchContent_MakeAvailable(googletest)
 
+# The IDF build fails on omitted members; fail here too (googletest is above,
+# so it keeps its own flags).
+add_compile_options(-Wextra -Werror=missing-field-initializers)
+
 add_library(core
   ../components/core/src/identity.cpp
   ../components/core/src/firmware_version.cpp
@@ -927,6 +931,10 @@ add_test(NAME bt_at_line_tests COMMAND bt_at_line_tests)
 
 add_library(radio_core
   ../components/radio_core/src/si_command.cpp
+  ../components/radio_core/src/xtal_record.cpp
+  ../components/radio_core/src/crystal_resolver.cpp
+  ../components/radio_core/src/crystal_settings.cpp
+  ../components/radio_core/src/crystal_math.cpp
   ../components/radio_core/src/si_reply.cpp
   ../components/radio_core/src/dab_channel.cpp
   ../components/radio_core/src/command_bytes.cpp
@@ -962,17 +970,25 @@ add_library(radio_core
   ../components/radio_core/src/radio_service.cpp
   ../components/radio_core/src/command_runner.cpp
   ../components/radio_core/src/band_switch.cpp
+  ../components/radio_core/src/radio_hardware.cpp
+  ../components/radio_core/src/radio_desk.cpp
+  ../components/radio_core/src/offset_sampler.cpp
+  ../components/radio_core/src/crystal_measurement.cpp
+  ../components/radio_core/src/crystal_apply.cpp
+  ../components/radio_core/src/crystal_calibrator.cpp
   ../components/radio_core/src/radio_tuners.cpp
   ../components/radio_core/src/store_inspector.cpp
   ../components/radio_core/src/radio_brief.cpp
   ../components/radio_core/src/analog_window.cpp
   ../components/radio_core/src/gated_reset_pin.cpp
+  ../components/radio_core/src/smode_reset_pin.cpp
+  ../components/radio_core/src/store_images.cpp
   ../components/radio_core/src/gated_spi_device.cpp
   ../components/radio_core/src/running_application.cpp
   ../components/radio_core/src/post_boot_plan.cpp
   ../components/radio_core/src/post_boot_configurator.cpp)
 target_include_directories(radio_core PUBLIC ../components/radio_core/include)
-target_link_libraries(radio_core PUBLIC platform_core)
+target_link_libraries(radio_core PUBLIC platform_core core)
 
 add_executable(si_command_tests radio_core/si_command_tests.cpp)
 target_include_directories(si_command_tests PRIVATE radio_core)
@@ -1024,14 +1040,6 @@ target_include_directories(fm_signal_tests PRIVATE radio_core)
 target_link_libraries(fm_signal_tests PRIVATE radio_core GTest::gtest_main)
 add_test(NAME fm_signal_tests COMMAND fm_signal_tests)
 
-add_executable(image_store_layout_tests radio_core/image_store_layout_tests.cpp)
-target_include_directories(image_store_layout_tests PRIVATE radio_core)
-target_link_libraries(image_store_layout_tests PRIVATE radio_core
-  GTest::gtest_main)
-target_compile_definitions(image_store_layout_tests PRIVATE
-  PARTITIONS_CSV="${CMAKE_CURRENT_SOURCE_DIR}/../partitions.csv")
-add_test(NAME image_store_layout_tests COMMAND image_store_layout_tests)
-
 add_executable(image_crc32_tests radio_core/image_crc32_tests.cpp)
 target_include_directories(image_crc32_tests PRIVATE radio_core)
 target_link_libraries(image_crc32_tests PRIVATE radio_core GTest::gtest_main)
@@ -1073,8 +1081,10 @@ add_test(NAME radio_health_tests COMMAND radio_health_tests)
 
 add_library(radio_health
   ../components/radio_health/src/health_member.cpp
+  ../components/radio_health/src/store_member.cpp
+  ../components/radio_health/src/xtal_member.cpp
   ../components/radio_health/src/radio_health_section.cpp
-  ../components/radio_health/src/store_member.cpp)
+  ../components/radio_health/src/radio_health_bridge.cpp)
 target_include_directories(radio_health PUBLIC
   ../components/radio_health/include)
 target_link_libraries(radio_health PUBLIC boot_core radio_core)
@@ -1213,18 +1223,17 @@ add_library(radio_shell_logic
   ../components/radio_shell/src/mailbox_slots.cpp
   ../components/radio_shell/src/radio_mailbox.cpp
   ../components/radio_shell/src/radio_task.cpp
-  ../components/radio_shell/src/radio_clock.cpp
   ../components/radio_shell/src/radio_delay.cpp
-  ../components/radio_shell/src/store_flash_reader.cpp)
+  ../components/radio_shell/src/store_flash_reader.cpp
+  ../components/radio_shell/src/epoch_spi_device.cpp
+  ../components/radio_shell/src/radio_parts_board.cpp
+  ../components/radio_shell/src/radio_stack.cpp
+  ../components/radio_shell/src/nvs_xtal_store.cpp
+  ../components/radio_shell/src/eeprom_xtal_record.cpp)
 target_include_directories(radio_shell_logic PUBLIC
   ../components/radio_shell/include)
 target_link_libraries(radio_shell_logic PUBLIC radio_core radio_api
-  boot_core boot_shell_logic)
-
-add_executable(radio_clock_tests radio_shell/radio_clock_tests.cpp)
-target_link_libraries(radio_clock_tests PRIVATE radio_shell_logic
-  boot_shell_fakes GTest::gtest_main)
-add_test(NAME radio_clock_tests COMMAND radio_clock_tests)
+  boot_core boot_shell_logic platform_core boot_shell_logic storage_core)
 
 add_executable(radio_delay_tests radio_shell/radio_delay_tests.cpp)
 target_link_libraries(radio_delay_tests PRIVATE radio_shell_logic
@@ -1269,7 +1278,7 @@ add_library(net_api
   ../components/net_api/src/station_tune_endpoint.cpp
   ../components/net_api/src/station_recaller.cpp)
 target_include_directories(net_api PUBLIC ../components/net_api/include)
-target_link_libraries(net_api PUBLIC commands boot_core svc_stations)
+target_link_libraries(net_api PUBLIC commands boot_core svc_stations core)
 
 add_executable(json_reader_parse_tests net_api/json_reader_parse_tests.cpp)
 target_link_libraries(json_reader_parse_tests PRIVATE net_api GTest::gtest_main)
@@ -1709,7 +1718,10 @@ add_test(NAME radio_brief_tests COMMAND radio_brief_tests)
 add_library(radio_api
   ../components/radio_api/src/port_failure_map.cpp
   ../components/radio_api/src/tuner_view_map.cpp
-  ../components/radio_api/src/tuner_control_adapter.cpp)
+  ../components/radio_api/src/tuner_control_adapter.cpp
+  ../components/radio_api/src/xtal_diag.cpp
+  ../components/radio_api/src/calibration_map.cpp
+  ../components/radio_api/src/calibration_control_adapter.cpp)
 target_include_directories(radio_api PUBLIC
   ../components/radio_api/include)
 target_link_libraries(radio_api PUBLIC radio_core net_api)
@@ -1931,6 +1943,7 @@ target_link_libraries(radio_task_tests PRIVATE radio_shell_logic
   GTest::gtest_main Threads::Threads)
 add_test(NAME radio_task_tests COMMAND radio_task_tests)
 
+
 # ---- legacy station migration (10.8-P1) -------------------------------
 add_library(svc_migration
   ../components/services/src/legacy_text.cpp
@@ -2023,6 +2036,83 @@ target_include_directories(sigma_shell_tests PRIVATE
 target_link_libraries(sigma_shell_tests PRIVATE sigma_shell boot_shell_fakes
   GTest::gtest_main)
 add_test(NAME sigma_shell_tests COMMAND sigma_shell_tests)
+
+# ---- radio composition (chapter 6.9) ----
+add_executable(analog_pin_bank_tests platform_core/analog_pin_bank_tests.cpp)
+target_link_libraries(analog_pin_bank_tests PRIVATE platform_core
+  GTest::gtest_main)
+add_test(NAME analog_pin_bank_tests COMMAND analog_pin_bank_tests)
+
+add_executable(smode_reset_pin_tests radio_core/smode_reset_pin_tests.cpp)
+target_link_libraries(smode_reset_pin_tests PRIVATE radio_core platform_core
+  GTest::gtest_main)
+add_test(NAME smode_reset_pin_tests COMMAND smode_reset_pin_tests)
+
+add_executable(store_images_tests radio_core/store_images_tests.cpp)
+target_include_directories(store_images_tests PRIVATE radio_core)
+target_link_libraries(store_images_tests PRIVATE radio_core GTest::gtest_main)
+add_test(NAME store_images_tests COMMAND store_images_tests)
+
+add_executable(radio_health_bridge_tests
+  radio_health/radio_health_bridge_tests.cpp)
+target_include_directories(radio_health_bridge_tests PRIVATE radio_core)
+target_link_libraries(radio_health_bridge_tests PRIVATE radio_health
+  GTest::gtest_main)
+add_test(NAME radio_health_bridge_tests COMMAND radio_health_bridge_tests)
+
+foreach(radio_piece epoch_spi_device radio_stack)
+  add_executable(${radio_piece}_tests radio_shell/${radio_piece}_tests.cpp)
+  target_include_directories(${radio_piece}_tests PRIVATE radio_core
+    platform_core boot_shell)
+  target_link_libraries(${radio_piece}_tests PRIVATE radio_shell_logic
+    boot_shell_fakes GTest::gtest_main Threads::Threads)
+  add_test(NAME ${radio_piece}_tests COMMAND ${radio_piece}_tests)
+endforeach()
+
+# ---- crystal calibration (chapter 6.8) ----
+add_executable(xtal_record_tests radio_core/xtal_record_tests.cpp)
+target_link_libraries(xtal_record_tests PRIVATE radio_core GTest::gtest_main)
+add_test(NAME xtal_record_tests COMMAND xtal_record_tests)
+add_executable(crystal_resolver_tests
+  radio_core/crystal_resolver_tests.cpp)
+target_link_libraries(crystal_resolver_tests
+  PRIVATE radio_core GTest::gtest_main)
+add_test(NAME crystal_resolver_tests COMMAND crystal_resolver_tests)
+add_executable(crystal_adapters_tests
+  radio_shell/crystal_adapters_tests.cpp)
+target_include_directories(crystal_adapters_tests PRIVATE radio_core
+  boot_shell storage_core platform_core)
+target_link_libraries(crystal_adapters_tests
+  PRIVATE radio_shell_logic boot_shell_fakes GTest::gtest_main)
+add_test(NAME crystal_adapters_tests COMMAND crystal_adapters_tests)
+add_executable(xtal_member_tests radio_health/xtal_member_tests.cpp)
+target_include_directories(xtal_member_tests PRIVATE radio_core)
+target_link_libraries(xtal_member_tests
+  PRIVATE radio_health GTest::gtest_main)
+add_test(NAME xtal_member_tests COMMAND xtal_member_tests)
+
+add_executable(xtal_diag_tests radio_api/xtal_diag_tests.cpp)
+target_include_directories(xtal_diag_tests PRIVATE radio_core)
+target_link_libraries(xtal_diag_tests PRIVATE radio_api GTest::gtest_main)
+add_test(NAME xtal_diag_tests COMMAND xtal_diag_tests)
+add_executable(crystal_math_tests radio_core/crystal_math_tests.cpp)
+target_link_libraries(crystal_math_tests
+  PRIVATE radio_core GTest::gtest_main)
+add_test(NAME crystal_math_tests COMMAND crystal_math_tests)
+add_executable(crystal_measure_tests radio_core/crystal_measure_tests.cpp)
+target_include_directories(crystal_measure_tests PRIVATE radio_core)
+target_link_libraries(crystal_measure_tests PRIVATE radio_core GTest::gtest_main)
+add_test(NAME crystal_measure_tests COMMAND crystal_measure_tests)
+add_executable(crystal_apply_tests radio_core/crystal_apply_tests.cpp)
+target_include_directories(crystal_apply_tests PRIVATE radio_core)
+target_link_libraries(crystal_apply_tests PRIVATE radio_core GTest::gtest_main)
+add_test(NAME crystal_apply_tests COMMAND crystal_apply_tests)
+add_executable(calibration_control_adapter_tests
+  radio_api/calibration_control_adapter_tests.cpp)
+target_link_libraries(calibration_control_adapter_tests
+  PRIVATE radio_api GTest::gtest_main)
+add_test(NAME calibration_control_adapter_tests
+  COMMAND calibration_control_adapter_tests)
 
 # ---- composition of the services (10.9) -------------------------------
 add_library(compose_lib

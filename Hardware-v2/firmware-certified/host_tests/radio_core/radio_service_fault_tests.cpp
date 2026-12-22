@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AF59-F00D-E5F2-C3BF
+// uses-cert: stamp-file GOLD FA63-2410-78AF-F16B
 /// @file
 /// Host tests of the radio service when the chip can no longer be talked
 /// to.
@@ -7,6 +7,7 @@
 
 #include <gtest/gtest.h>
 
+#include "fm_test_values.hpp"
 #include "service_rig.hpp"
 
 namespace {
@@ -14,22 +15,22 @@ namespace {
 using radio_test::ServiceRig;
 
 /// The FM command of the tests.
-// uses-cert: stamp GOLD 3F71-687A-0578-A6C3
+// uses-cert: stamp GOLD 8C50-D94C-5082-C5A8
 radio::RadioCommand tuneFm()
 {
     return radio::command::TuneFm{
-        *radio::FmFrequency::fromKHz(radio_test::kMidKhz)};
+        *radio_test::fmAt(radio_test::kMidKhz)};
 }
 
 /// The command failed for this reason and left no booted chip behind.
-// uses-cert: stamp GOLD 927F-5932-0CA6-C0E2
+// uses-cert: stamp GOLD 675C-1CF1-81AA-1CE3
 void expectForgotten(const radio::CommandStatus& status,
                      radio::RadioError error)
 {
     ASSERT_FALSE(status.outcome.has_value());
     EXPECT_EQ(status.outcome.error(), error);
     EXPECT_EQ(status.health.lastError, error);
-    EXPECT_FALSE(status.health.chip.booted);
+    EXPECT_EQ(status.health.chip.run, radio::ChipRun::NotBooted);
     EXPECT_FALSE(status.health.fm.has_value());
 }
 

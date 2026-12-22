@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A1D8-2725-C2C3-B8D0
+// uses-cert: stamp-file GOLD 1ECC-B83B-7917-D009
 /// @file
 /// The beating pause.
 
@@ -6,16 +6,16 @@
 
 namespace radio {
 
-// uses-cert: stamp GOLD 837F-A245-080F-AD73
+// uses-cert: stamp GOLD 5DCB-F98F-9976-7A38
 BeatingDelay::BeatingDelay(IDelay& inner, IAlive& alive) noexcept
     : inner_(inner), alive_(alive)
 {
 }
 
-// uses-cert: stamp GOLD 54D7-8356-A546-6089
-void BeatingDelay::waitMs(std::uint32_t ms)
+// uses-cert: stamp GOLD 0D28-F2DF-939F-26BF
+void BeatingDelay::wait(core::Delay<core::ms> duration)
 {
-    inner_.waitMs(ms);
+    inner_.wait(duration);
     alive_.beat();
 }
 

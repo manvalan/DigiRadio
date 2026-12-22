@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9064-359C-1EA4-4EF7
+// uses-cert: stamp-file GOLD 9814-B76D-8705-1EF3
 /// @file
 /// Host tests of the Band III channel value.
 
@@ -19,15 +19,16 @@ TEST(DabChannel, refusesAnIndexPastThePlan)
     EXPECT_EQ(channel.error(), radio::RadioError::BadArgument);
 }
 
-// uses-cert: stamp GOLD FD3B-7AB3-63FB-A692
+// uses-cert: stamp GOLD 4EAA-1CAA-3492-747F
 TEST(DabChannel, keepsAnIndexOfThePlan)
 {
     const auto channel = DabChannel::fromIndex(radio_test::kLastIndex);
     ASSERT_TRUE(channel.has_value());
-    EXPECT_EQ(channel->index(), radio_test::kLastIndex);
+    EXPECT_EQ(channel->index(),
+              radio::DabChannelIndex{radio_test::kLastIndex});
 }
 
-// uses-cert: stamp GOLD 54FF-7F99-8CF2-B3F8
+// uses-cert: stamp GOLD 8AB4-58A4-89D9-530C
 TEST(DabChannel, knowsItsNameAndFrequency)
 {
     const auto first = DabChannel::fromIndex(radio_test::kFirstIndex);
@@ -35,9 +36,19 @@ TEST(DabChannel, knowsItsNameAndFrequency)
     ASSERT_TRUE(first.has_value());
     ASSERT_TRUE(last.has_value());
     EXPECT_EQ(first->name(), radio_test::kFirstName);
-    EXPECT_EQ(first->kilohertz(), radio_test::kFirstKhz);
+    EXPECT_EQ(first->frequency(), radio_test::kFirstKhz);
     EXPECT_EQ(last->name(), radio_test::kLastName);
-    EXPECT_EQ(last->kilohertz(), radio_test::kLastKhz);
+    EXPECT_EQ(last->frequency(), radio_test::kLastKhz);
 }
 
 }  // namespace
+
+/// Two channels are equal when they are the same position.
+// uses-cert: stamp GOLD E355-79AF-A390-EAE7
+TEST(DabChannel, ComparesByPosition)
+{
+    const auto first = DabChannel::fromIndex(radio_test::kFirstIndex);
+    const auto last = DabChannel::fromIndex(radio_test::kLastIndex);
+    EXPECT_EQ(*first, *DabChannel::fromIndex(radio_test::kFirstIndex));
+    EXPECT_NE(*first, *last);
+}

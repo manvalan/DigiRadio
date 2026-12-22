@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BCCF-6A6B-60F2-101E
+// uses-cert: stamp-file GOLD 32A9-E24A-FAC1-077B
 /// @file
 /// Host tests of the radio behind the tuner port.
 
@@ -56,20 +56,21 @@ constexpr api::PlayRequest kPlay{radio_api_test::kServiceId,
                                  radio_api_test::kComponentId};
 
 /// Every request had the deadline of this budget, from time zero.
-// uses-cert: stamp GOLD AB20-F8F0-A726-B4E4
+// uses-cert: stamp GOLD C8FA-CAFC-A3F3-6D03
 void expectDeadlines(const Rig& rig, std::size_t requests,
-                     radio::WaitMs budget)
+                     core::Delay<core::ms> budget)
 {
     EXPECT_EQ(rig.queue.deadlines,
-              std::vector<std::uint64_t>(requests, budget.count));
+              std::vector<std::uint64_t>(requests, static_cast<std::uint64_t>(
+                  budget.value())));
 }
 
-// uses-cert: stamp GOLD 3F90-B694-DA96-9055
+// uses-cert: stamp GOLD 8C74-BAB8-246C-A60D
 TEST(TunerControlAdapter, readsTheStatusWithoutTheQueue)
 {
     Rig rig;
-    rig.health.value.analog = true;
-    rig.health.value.chip = {radio::RadioBand::Dab, true, 0};
+    rig.health.value.analog = radio::AnalogSupply::On;
+    rig.health.value.chip = {radio::Band::Dab, radio::ChipRun::Booted};
     const api::ITunerControl& port = rig.adapter;
     const auto status = port.status();
     ASSERT_TRUE(status.has_value());
@@ -78,30 +79,58 @@ TEST(TunerControlAdapter, readsTheStatusWithoutTheQueue)
     EXPECT_TRUE(rig.queue.commands.empty());
 }
 
-// uses-cert: stamp GOLD 97D5-75DF-B35F-51FB
+// uses-cert: stamp GOLD DC72-307A-9C2C-B3F9
 TEST(TunerControlAdapter, tunesFmAndAnswersTheStateAfterIt)
 {
     Rig rig;
     radio::RadioHealth after{};
-    after.analog = true;
-    after.chip = {radio::RadioBand::Fm, true, 0};
+    after.analog = radio::AnalogSupply::On;
+    after.chip = {radio::Band::Fm, radio::ChipRun::Booted};
     rig.queue.answers = {radio::CommandStatus{{}, after}};
     const auto status = rig.adapter.tune(fmRequest());
     ASSERT_TRUE(status.has_value());
     EXPECT_TRUE(status->booted);
     const auto& sent = std::get<command::TuneFm>(rig.queue.commands.at(0));
-    EXPECT_EQ(sent.frequency.kHz(), radio_api_test::kFmKhz);
+    EXPECT_EQ(sent.frequency.frequency().value(), radio_api_test::kFmKhz);
+    EXPECT_EQ(sent.capacitor.chipValue(), 0);
     expectDeadlines(rig, 1, radio_api::kTuneReplyBudget);
 }
 
-// uses-cert: stamp GOLD A02B-8D33-D672-86D4
+// uses-cert: stamp GOLD 4432-A6E0-5F00-DBFE
 TEST(TunerControlAdapter, tunesDab)
 {
     Rig rig;
     ASSERT_TRUE(rig.adapter.tune(dabRequest()).has_value());
     const auto& sent = std::get<command::TuneDab>(rig.queue.commands.at(0));
-    EXPECT_EQ(sent.channel.index(), radio_api_test::kDabIndex);
+    EXPECT_EQ(sent.channel.index(),
+              radio::DabChannelIndex{radio_api_test::kDabIndex});
     expectDeadlines(rig, 1, radio_api::kTuneReplyBudget);
+}
+
+/// The capacitor of the request reaches the command of both bands.
+// uses-cert: stamp GOLD 1A2C-9322-4D76-B779
+TEST(TunerControlAdapter, carriesTheAntennaCapacitor)
+{
+    Rig rig;
+    api::TuneRequest fm = fmRequest();
+    api::TuneRequest dab = dabRequest();
+    fm.antCap = dab.antCap = radio_api_test::kAntCap;
+    ASSERT_TRUE(rig.adapter.tune(fm) && rig.adapter.tune(dab));
+    const auto& first = std::get<command::TuneFm>(rig.queue.commands.at(0));
+    const auto& second = std::get<command::TuneDab>(rig.queue.commands.at(1));
+    EXPECT_EQ(first.capacitor.chipValue(), radio_api_test::kAntCap);
+    EXPECT_EQ(second.capacitor.chipValue(), radio_api_test::kAntCap);
+}
+
+/// A capacitor past the chip sends nothing.
+// uses-cert: stamp GOLD B231-D97A-DB25-260F
+TEST(TunerControlAdapter, rejectsACapacitorPastTheChip)
+{
+    Rig rig;
+    api::TuneRequest request = fmRequest();
+    request.antCap = radio_api_test::kBadAntCap;
+    EXPECT_EQ(rig.adapter.tune(request).error(), PortFailure::Rejected);
+    EXPECT_TRUE(rig.queue.commands.empty());
 }
 
 // uses-cert: stamp GOLD 902A-45F4-FA9E-806B
@@ -129,7 +158,7 @@ TEST(TunerControlAdapter, answersTheFailureOfATune)
               PortFailure::Unavailable);
 }
 
-// uses-cert: stamp GOLD B1DE-244C-5387-B537
+// uses-cert: stamp GOLD 94F2-EEFF-0C6E-C9D0
 TEST(TunerControlAdapter, playsFromThePublishedList)
 {
     Rig rig;
@@ -138,8 +167,10 @@ TEST(TunerControlAdapter, playsFromThePublishedList)
     ASSERT_EQ(rig.queue.commands.size(), 1);
     const auto& sent =
         std::get<command::StartService>(rig.queue.commands[0]);
-    EXPECT_EQ(sent.service.serviceId, radio_api_test::kServiceId);
-    EXPECT_EQ(sent.service.componentId, radio_api_test::kComponentId);
+    EXPECT_EQ(sent.service.serviceId,
+              radio::DabServiceId{radio_api_test::kServiceId});
+    EXPECT_EQ(sent.service.componentId,
+              radio::DabComponentId{radio_api_test::kComponentId});
     expectDeadlines(rig, 1, radio_api::kPlayReplyBudget);
 }
 

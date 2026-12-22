@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7AA2-6884-B0C9-61BC
+// uses-cert: stamp-file GOLD AB98-22E0-BAE1-71E7
 /// @file
 /// Identifiers and values of the Si4684 properties. The source of every
 /// value is the legacy driver (Si4684Driver.cpp, function
@@ -146,9 +146,10 @@ constexpr std::uint16_t kDabFrontEndIntercept = 0x01C6;
 constexpr std::uint16_t kFrontEndOn = 0x0001;
 
 /// The only sample rate of the audio bus: the DSP drives it at 48 kHz.
-constexpr std::uint32_t kBusSampleRateHz = 48000;
+constexpr std::int32_t kBusSampleRateHz = 48000;
 
-/// Loudest and silent step of the chip volume.
+/// Loudest and silent step of the chip volume (AN649, property 0x0300
+/// AUDIO_ANALOG_VOLUME, 0 to 63).
 constexpr std::uint16_t kChipVolumeMax = 63;
 constexpr std::uint16_t kChipVolumeMuted = 0;
 
@@ -158,6 +159,6 @@ constexpr unsigned kRdsToleranceBShift = 6;
 constexpr unsigned kRdsToleranceCdShift = 4;
 
 /// Seek spacings the chip accepts, in kHz (to be confirmed on AN649).
-constexpr std::array<std::uint32_t, 3> kFmSeekSpacingsKhz = {50, 100, 200};
+constexpr std::array<std::int32_t, 3> kFmSeekSpacingsKhz = {50, 100, 200};
 
 }  // namespace radio

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1081-AE32-CEA0-329D
+// uses-cert: stamp-file GOLD 0D45-163C-2F77-3516
 /// @file
 /// Reading of the state of the image store. It only reads the flash.
 #pragma once
@@ -7,9 +7,14 @@
 #include <span>
 
 #include "radio/flash_reader.hpp"
+#include "radio/image_store_header.hpp"
 #include "radio/store_report.hpp"
 
 namespace radio {
+
+/// The header at the start of the store; an error when there is none.
+[[nodiscard]] RadioResult<StoreHeader> readStoreHeader(
+    const IFlashReader& flash);
 
 /// Reads the header of the store and checks every image against its CRC.
 /// The images are read in pieces into scratch, its size being the only RAM
