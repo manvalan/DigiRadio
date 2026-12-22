@@ -14,7 +14,7 @@ namespace boot_shell {
 
 /// Drives the ESP-IDF Wi-Fi station. It registers no event handler: the
 /// link is read by the caller, through the address.
-// uses-cert: stamp GOLD 653D-D797-3799-31CD
+// uses-cert: stamp GOLD 8F87-E417-8E54-F1F6
 class IdfWifiApi final : public IEspWifiApi {
 public:
     /// Creates the station interface and starts the station mode.

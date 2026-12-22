@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4AD1-3FC1-95A2-EAEF
+// uses-cert: stamp-file GOLD 0511-529D-ED85-5014
 /// @file
 /// Names of the NVS storage the boot shell uses for the abnormal-reset
 /// counter, and the buffer sizes of the safe Wi-Fi values it reads.
@@ -18,6 +18,10 @@ constexpr char kBootGuardNamespace[] = "boot_guard";
 /// NVS key of the abnormal-reset counter, an unsigned 8-bit value.
 constexpr char kAbnormalCountKey[] = "abn";
 
+/// NVS key of the image the counter belongs to: the SHA-256 of its ELF
+/// file, a blob.
+constexpr char kAbnormalImageKey[] = "abn_img";
+
 /// Counter value reported when nothing usable is stored.
 constexpr std::uint8_t kNoStoredCount = 0;
 
@@ -30,8 +34,9 @@ constexpr std::size_t kSafeWifiSsidBufferBytes = boot::kWifiSsidMaxBytes + 1;
 constexpr std::size_t kSafeWifiPassBufferBytes =
     boot::kWifiPassphraseMaxBytes + 1;
 
-/// Routes of the boot server: health, upload, recovery and maintenance.
-constexpr std::size_t kBootRouteCount = 4;
+/// Routes of the boot server: health, upload, recovery, maintenance and the
+/// consent to confirm.
+constexpr std::size_t kBootRouteCount = 5;
 
 /// Routes left to the application API on the same server, 18: seven of the
 /// tuner and audio, six of the stations, one of the diagnostics and four of

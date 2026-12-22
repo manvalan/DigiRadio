@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6C5F-EBB0-492A-A439
+// uses-cert: stamp-file GOLD 7710-5BBA-9654-778A
 /// @file
 /// Tests of the shared status of the maintenance BLE.
 #include <gtest/gtest.h>
@@ -24,4 +24,20 @@ TEST(BleStatusCellTest, GivesBackTheLastStatus)
     EXPECT_EQ(cell.get(), boot::BleStatus::Running);
     cell.set(boot::BleStatus::RecordCorrupt);
     EXPECT_EQ(cell.get(), boot::BleStatus::RecordCorrupt);
+}
+
+/// Failures add up until the stack works again, whatever the status does.
+// uses-cert: stamp GOLD F3CF-B413-649E-A361
+TEST(BleStatusCellTest, CountsTheFailuresInARow)
+{
+    boot::BleStatusCell cell;
+    EXPECT_EQ(cell.stackFailuresInARow(), 0U);
+
+    cell.countStackFailure();
+    cell.set(boot::BleStatus::Running);
+    cell.countStackFailure();
+    EXPECT_EQ(cell.stackFailuresInARow(), 2U);
+
+    cell.clearStackFailures();
+    EXPECT_EQ(cell.stackFailuresInARow(), 0U);
 }

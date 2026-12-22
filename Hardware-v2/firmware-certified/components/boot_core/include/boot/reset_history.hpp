@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0BC9-408A-E396-C6D0
+// uses-cert: stamp-file GOLD 2DB6-0357-4B1B-EE30
 /// @file
 /// Reset cause and persistent abnormal-reset counter read by the boot guard.
 #pragma once
@@ -25,7 +25,9 @@ enum class ResetKind {
 enum class HistoryError { ReadFailed, WriteFailed };
 
 /// Access to the reset cause and to the abnormal-reset counter kept across
-/// resets. The reads change nothing; storeAbnormalCount is the only writer.
+/// resets. The counter belongs to the running image: the count of another
+/// image reads as zero. The reads change nothing; storeAbnormalCount is the
+/// only writer.
 // uses-cert: stamp GOLD 9F00-F7A0-0C2A-36F2
 class IResetHistory {
 public:

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 24E1-5955-6E52-B9DF
+// uses-cert: stamp-file GOLD F213-AA26-249B-0894
 /// @file
 /// Host tests of the board health source: every field of the report comes
 /// from its live or recorded source, and a read changes nothing.
@@ -56,7 +56,7 @@ struct StatusCells {
 
 /// Fixture: a board whose sources the tests drive. The slots are the real
 /// slot table over the fake flash, so the slot facts read the flash.
-// uses-cert: stamp GOLD E485-7646-44F3-E0DA
+// uses-cert: stamp GOLD 6B94-C01A-C05B-F3DB
 class BoardHealthFixture : public boot_shell_test::OtaFixture {
 protected:
     /// Reads the health report of the board.
@@ -101,7 +101,7 @@ protected:
     boot_shell::BoardHealthSource health_{
         boot_shell::LiveSources{runtime_.clock, runtime_.station,
                                 rig_.server, runtime_.monitor,
-                                roaming_.radio, roaming_.service,
+                                roaming_.radio, roaming_.status,
                                 cells_.ble},
         boot_shell::RecordSources{records_.guard, records_.history,
                                   table_, image_, cells_.presence,
@@ -310,13 +310,25 @@ TEST_F(BoardHealthFixture, TheRoamingFailureIsReported)
     EXPECT_EQ(*report().radio.roam.lastError, boot::BootError::ScanFailed);
 }
 
+/// The roaming part of the report is what the cell holds.
+// uses-cert: stamp GOLD 7FDF-FD2C-B4C3-A1F7
+TEST_F(BoardHealthFixture, RoamingStatsComeFromTheStatusCell)
+{
+    roaming_.status.publishRoaming(
+        boot::RoamStats{2, boot::BootError::RoamFailed});
+    EXPECT_EQ(report().radio.roam.moves, 2U);
+    EXPECT_EQ(report().radio.roam.lastError, boot::BootError::RoamFailed);
+}
+
 /// The report carries the status the BLE service published.
-// uses-cert: stamp GOLD 4B8E-A7C3-07EC-7C10
+// uses-cert: stamp GOLD EBE1-2D17-21EB-C6DF
 TEST_F(BoardHealthFixture, BleStatusComesFromTheSharedCell)
 {
     EXPECT_EQ(report().radio.ble, boot::BleStatus::NotStarted);
     cells_.ble.set(boot::BleStatus::RecordCorrupt);
     EXPECT_EQ(report().radio.ble, boot::BleStatus::RecordCorrupt);
+    cells_.ble.countStackFailure();
+    EXPECT_EQ(report().radio.bleFailuresInARow, 1U);
 }
 
 /// The report shows what the start published about the credentials.

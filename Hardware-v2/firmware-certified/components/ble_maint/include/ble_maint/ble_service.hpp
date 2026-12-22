@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F30E-1D74-E834-4F43
+// uses-cert: stamp-file GOLD CBF0-E393-3EF9-61C9
 /// @file
 /// Service of the maintenance BLE: starts the link when a password is stored
 /// and follows the Wi-Fi link with the advertising.
@@ -11,7 +11,9 @@
 
 #include "ble_maint/advertising_policy.hpp"
 #include "ble_maint/ble_transport.hpp"
+#include "ble_maint/check_schedule.hpp"
 #include "ble_maint/password_store.hpp"
+#include "ble_maint/record_health_section.hpp"
 #include "ble_maint/session_gate.hpp"
 #include "boot/ble_status.hpp"
 #include "boot/wifi.hpp"
@@ -20,7 +22,7 @@
 namespace ble_maint {
 
 /// What the service works with. Every member must outlive the service.
-// uses-cert: stamp GOLD A026-F993-6806-3F9B
+// uses-cert: stamp GOLD A1DC-F5E8-7855-B242
 struct BleServiceParts {
     /// Where the password record is kept.
     const IPasswordStore& store;
@@ -32,6 +34,8 @@ struct BleServiceParts {
     const SessionGate& gate;
     /// Where the service publishes its state, for the health card.
     boot::BleStatusCell& status;
+    /// Where the service notes a record of a newer version, for health.
+    RecordHealthSection& recordHealth;
 };
 
 /// Where the service is. Everything but Running means the BLE is closed.
@@ -41,8 +45,11 @@ using BleState = boot::BleStatus;
 /// again for a password every kBleRecheck, so that setting the password
 /// over Wi-Fi opens it without a restart; while it runs, the same check
 /// restarts the transport when the record has changed. The advertising is off
-/// while the session gate makes the clients wait.
-// uses-cert: stamp GOLD 99F4-FCB8-7F5F-1F57
+/// while the session gate makes the clients wait. A stack that fails to start
+/// or to advertise is published as TransportFailed, stopped, and tried again
+/// after a growing wait. The failures in a row are counted in the status cell,
+/// until the stack advertises again.
+// uses-cert: stamp GOLD CBE3-816F-927C-6BF5
 class BleService final : public core::IPeriodic {
 public:
     /// Works with the given parts.
@@ -59,20 +66,22 @@ public:
     void shutdown();
 
 private:
-    [[nodiscard]] bool isCheckDue(core::Instant<core::ms> now) const noexcept;
     void checkRecord(core::Instant<core::ms> now);
-    void startTransport(const PasswordRecord& record);
+    void startTransport(const PasswordRecord& record,
+                        core::Instant<core::ms> now);
     void followRecord(const std::expected<std::optional<PasswordRecord>,
-                                          StoreError>& loaded);
+                                          StoreError>& loaded,
+                      core::Instant<core::ms> now);
+    void failStack(core::Instant<core::ms> now);
     void noteMiss(BleState reason);
     void setState(BleState state);
-    void refreshAdvertising();
+    void refreshAdvertising(core::Instant<core::ms> now);
     [[nodiscard]] AdvertisingMode wantedMode() const;
 
     BleServiceParts parts_;
     AdvertisingPolicy policy_;
     BleState state_ = BleState::NotStarted;
-    core::Instant<core::ms> lastCheck_{core::Delay<core::ms>{0}};
+    CheckSchedule schedule_;
     std::optional<AdvertisingMode> lastMode_;
     std::vector<std::uint8_t> startedRecord_;
     std::uint32_t misses_ = 0;

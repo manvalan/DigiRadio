@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 517D-3419-373D-1C91
+// uses-cert: stamp-file GOLD 3DB0-5297-2F57-8811
 /// @file
 /// Host tests of the analog ports answered from the gate.
 
@@ -111,6 +111,19 @@ TEST(AnalogGateView, IsOffAsSoonAsThePinsAreWithdrawn)
     EXPECT_TRUE(rig.domain.gate.analogEnabled());
     EXPECT_FALSE(rig.services());
     EXPECT_FALSE(rig.processor());
+}
+
+/// The boot confirmation reads the same gate.
+// uses-cert: stamp GOLD B32E-ACB1-E704-16AA
+TEST(AnalogGateView, AnswersTheBootConfirmationToo)
+{
+    ViewRig rig;
+    const boot::IAnalogView& port = rig.view;
+    rig.powerOn();
+    rig.clock.uptime = kPowerOn + kExpectedSettle;
+
+    EXPECT_TRUE(port.analogOn());
+    EXPECT_EQ(port.powerEpoch(), core::PowerEpoch::first().next());
 }
 
 // uses-cert: stamp GOLD 2E9B-5223-EDA0-B0AE

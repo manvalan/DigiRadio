@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D6C0-1E6B-18F9-0622
+// uses-cert: stamp-file GOLD 722E-777A-44C8-81E8
 /// @file
 /// Fakes of the BLE transport and of the Wi-Fi link, for the tests of the
 /// maintenance service.
@@ -25,18 +25,20 @@ struct Advertised {
 };
 
 /// What the fake transport saw.
-// uses-cert: stamp GOLD 90E2-29DE-8363-3B03
+// uses-cert: stamp GOLD 4AD1-6446-7070-CBAF
 struct TransportLog {
-    /// Starts that were asked for.
+    /// Starts that succeeded.
     std::size_t starts = 0;
+    /// Starts that were asked for, failed ones included.
+    std::size_t startAttempts = 0;
     /// Stops that were asked for.
     std::size_t stops = 0;
     /// Every advertise call, in order.
     std::vector<Advertised> advertised;
 };
 
-/// Transport that logs its calls and can fail to start.
-// uses-cert: stamp GOLD CC2B-FDBE-8D64-2358
+/// Transport that logs its calls and can fail to start or to advertise.
+// uses-cert: stamp GOLD 3EF5-F09D-37DC-F549
 class FakeTransport final : public ble_maint::IBleTransport {
 public:
     /// Writes what it saw in the log, which must outlive the fake.
@@ -47,12 +49,25 @@ public:
     // uses-cert: stamp GOLD CF64-278D-701D-A4E0
     void failToStart() { failing_ = true; }
 
+    /// Makes later starts succeed again.
+    // uses-cert: stamp GOLD B7AB-4338-190C-E6B1
+    void startWorks() { failing_ = false; }
+
+    /// Makes every later advertise that is not Off fail.
+    // uses-cert: stamp GOLD 376D-4652-C4FE-EAE3
+    void failToAdvertise() { deaf_ = true; }
+
+    /// Makes later advertise calls succeed again.
+    // uses-cert: stamp GOLD 2714-BA7C-5C5B-4AD5
+    void advertiseWorks() { deaf_ = false; }
+
     /// Logs the start, or fails.
-    // uses-cert: stamp GOLD 630E-7D87-DBC6-2F70
+    // uses-cert: stamp GOLD 79C1-5677-16AF-9D16
     std::expected<void, ble_maint::TransportError> start(
         const ble_maint::PasswordRecord& record) override
     {
         static_cast<void>(record);
+        ++log_.startAttempts;
         if (failing_) {
             return std::unexpected(ble_maint::TransportError::StartFailed);
         }
@@ -61,11 +76,16 @@ public:
     }
 
     /// Logs the call.
-    // uses-cert: stamp GOLD BFC2-CA06-3C61-8DCB
-    void advertise(ble_maint::AdvertisingMode mode,
-                   core::Delay<core::ms> interval) override
+    // uses-cert: stamp GOLD 6821-0328-89E5-4A81
+    std::expected<void, ble_maint::TransportError> advertise(
+        ble_maint::AdvertisingMode mode,
+        core::Delay<core::ms> interval) override
     {
         log_.advertised.push_back(Advertised{mode, interval});
+        if (deaf_ && mode != ble_maint::AdvertisingMode::Off) {
+            return std::unexpected(ble_maint::TransportError::StartFailed);
+        }
+        return {};
     }
 
     /// Logs the call.
@@ -75,6 +95,7 @@ public:
 private:
     TransportLog& log_;
     bool failing_ = false;
+    bool deaf_ = false;
 };
 
 /// Wi-Fi link whose state the test sets; it never joins anything.

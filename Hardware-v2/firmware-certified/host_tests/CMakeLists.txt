@@ -109,6 +109,7 @@ add_library(boot_core
   ../components/boot_core/src/reconnect_policy.cpp
   ../components/boot_core/src/roam_policy.cpp
   ../components/boot_core/src/roaming_service.cpp
+  ../components/boot_core/src/wifi_status.cpp
   ../components/boot_core/src/periodic_compose.cpp
   ../components/boot_core/src/ota_activity_sink.cpp
   ../components/boot_core/src/ble_status.cpp
@@ -125,9 +126,16 @@ add_library(boot_core
   ../components/boot_core/src/endpoint_response.cpp
   ../components/boot_core/src/safe_slot.cpp
   ../components/boot_core/src/confirm_cycle.cpp
+  ../components/boot_core/src/analog_on_window.cpp
+  ../components/boot_core/src/confirm_consent.cpp
+  ../components/boot_core/src/consent_endpoint.cpp
+  ../components/boot_core/src/confirm_progress.cpp
+  ../components/boot_core/src/confirm_section.cpp
   ../components/boot_core/src/application.cpp
   ../components/boot_core/src/credential_presence.cpp
   ../components/boot_core/src/network_stack_status.cpp
+  ../components/boot_core/src/safe_return_status.cpp
+  ../components/boot_core/src/recovery_section.cpp
   ../components/boot_core/src/no_credentials_policy.cpp
   ../components/boot_core/src/app_identity.cpp)
 target_include_directories(boot_core PUBLIC ../components/boot_core/include)
@@ -198,6 +206,10 @@ target_link_libraries(fallback_credential_source_tests PRIVATE boot_core
 add_test(NAME fallback_credential_source_tests
   COMMAND fallback_credential_source_tests)
 
+add_executable(wifi_status_tests boot_core/wifi_status_tests.cpp)
+target_link_libraries(wifi_status_tests PRIVATE boot_core GTest::gtest_main)
+add_test(NAME wifi_status_tests COMMAND wifi_status_tests)
+
 add_executable(reconnect_policy_tests boot_core/reconnect_policy_tests.cpp)
 target_link_libraries(reconnect_policy_tests PRIVATE boot_core GTest::gtest_main)
 add_test(NAME reconnect_policy_tests COMMAND reconnect_policy_tests)
@@ -243,6 +255,19 @@ add_executable(application_tests boot_core/application_tests.cpp)
 target_link_libraries(application_tests PRIVATE boot_core GTest::gtest_main)
 add_test(NAME application_tests COMMAND application_tests)
 
+add_executable(application_recovery_tests
+  boot_core/application_recovery_tests.cpp)
+target_link_libraries(application_recovery_tests
+  PRIVATE boot_core GTest::gtest_main)
+add_test(NAME application_recovery_tests COMMAND application_recovery_tests)
+
+add_executable(application_minimal_mode_tests
+  boot_core/application_minimal_mode_tests.cpp)
+target_link_libraries(application_minimal_mode_tests
+  PRIVATE boot_core GTest::gtest_main)
+add_test(NAME application_minimal_mode_tests
+  COMMAND application_minimal_mode_tests)
+
 add_library(boot_shell_logic
   ../components/boot_shell/src/ota_subtypes.cpp
   ../components/boot_shell/src/idf_boot_state_query.cpp
@@ -257,6 +282,7 @@ add_library(boot_shell_logic
   ../components/boot_shell/src/nvs_blob_store.cpp
   ../components/boot_shell/src/nvs_wifi_prod_store.cpp
   ../components/boot_shell/src/wifi_station.cpp
+  ../components/boot_shell/src/wifi_config_field.cpp
   ../components/boot_shell/src/esp_wifi_roaming.cpp
   ../components/boot_shell/src/endpoint_route.cpp
   ../components/boot_shell/src/upload_route.cpp
@@ -271,6 +297,7 @@ add_library(boot_shell_logic
   ../components/boot_shell/src/board_health_source.cpp
   ../components/boot_shell/src/self_test_runner.cpp
   ../components/boot_shell/src/confirm_task.cpp
+  ../components/boot_shell/src/nvs_confirm_consent.cpp
   ../components/boot_shell/src/periodic_task.cpp
   ../components/boot_shell/src/health_bridge.cpp
   ../components/boot_shell/src/network_stack.cpp
@@ -347,6 +374,12 @@ add_executable(safe_wifi_credentials_tests
 target_link_libraries(safe_wifi_credentials_tests PRIVATE boot_shell_fakes
   GTest::gtest_main)
 add_test(NAME safe_wifi_credentials_tests COMMAND safe_wifi_credentials_tests)
+
+add_executable(wifi_config_field_tests
+  boot_shell/wifi_config_field_tests.cpp)
+target_link_libraries(wifi_config_field_tests PRIVATE boot_shell_fakes
+  GTest::gtest_main)
+add_test(NAME wifi_config_field_tests COMMAND wifi_config_field_tests)
 
 add_executable(wifi_station_tests boot_shell/wifi_station_tests.cpp)
 target_link_libraries(wifi_station_tests PRIVATE boot_shell_fakes
@@ -444,10 +477,12 @@ add_library(ble_maint
   ../components/ble_maint/src/wifi_set_endpoint.cpp
   ../components/ble_maint/src/error_response.cpp
   ../components/ble_maint/src/ble_service.cpp
+  ../components/ble_maint/src/check_schedule.cpp
   ../components/ble_maint/src/session_gate.cpp
   ../components/ble_maint/src/ble_password_endpoint.cpp
   ../components/ble_maint/src/compact_status.cpp
-  ../components/ble_maint/src/compact_status_endpoint.cpp)
+  ../components/ble_maint/src/compact_status_endpoint.cpp
+  ../components/ble_maint/src/record_health_section.cpp)
 target_include_directories(ble_maint PUBLIC ../components/ble_maint/include)
 target_link_libraries(ble_maint PUBLIC commands boot_core core)
 
@@ -1726,6 +1761,22 @@ target_include_directories(i2s_link_io_tests PRIVATE platform_core)
 target_link_libraries(i2s_link_io_tests PRIVATE aio_lib GTest::gtest_main)
 add_test(NAME i2s_link_io_tests COMMAND i2s_link_io_tests)
 
+target_sources(bt1058 PRIVATE
+  ../components/bt1058/src/bt_link_watch.cpp
+  ../components/bt1058/src/bt_settings_supervisor.cpp
+  ../components/bt1058/src/bt_module_session.cpp
+  ../components/bt1058/src/bt1058_service.cpp)
+target_link_libraries(bt1058 PUBLIC boot_core platform_core)
+
+add_executable(bt_session_tests bt1058/bt_session_tests.cpp)
+target_include_directories(bt_session_tests PRIVATE bt1058)
+target_link_libraries(bt_session_tests PRIVATE bt1058 GTest::gtest_main)
+add_test(NAME bt_session_tests COMMAND bt_session_tests)
+
+add_executable(bt_service_tests bt1058/bt_service_tests.cpp)
+target_include_directories(bt_service_tests PRIVATE bt1058)
+target_link_libraries(bt_service_tests PRIVATE bt1058 GTest::gtest_main)
+add_test(NAME bt_service_tests COMMAND bt_service_tests)
 add_executable(radio_brief_tests radio_core/radio_brief_tests.cpp)
 target_include_directories(radio_brief_tests PRIVATE radio_core)
 target_link_libraries(radio_brief_tests PRIVATE radio_core GTest::gtest_main
@@ -1901,7 +1952,8 @@ add_library(dsp_ports
   ../components/dsp_ports/src/ota_update_activity.cpp
   ../components/dsp_ports/src/profile_mapping.cpp
   ../components/dsp_ports/src/routed_source_adapter.cpp
-  ../components/dsp_ports/src/source_route_adapter.cpp)
+  ../components/dsp_ports/src/source_route_adapter.cpp
+  ../components/dsp_ports/src/volume_adapter.cpp)
 target_include_directories(dsp_ports PUBLIC ../components/dsp_ports/include)
 target_link_libraries(dsp_ports PUBLIC dsp_core svc_source net_api)
 
@@ -1914,7 +1966,9 @@ add_executable(dsp_ports_tests
   dsp_ports/mute_adapter_tests.cpp
   dsp_ports/ota_update_activity_tests.cpp
   dsp_ports/routed_source_adapter_tests.cpp
-  dsp_ports/source_route_adapter_tests.cpp)
+  dsp_ports/source_route_adapter_tests.cpp
+  dsp_ports/volume_adapter_tests.cpp
+  dsp_ports/volume_end_to_end_tests.cpp)
 target_include_directories(dsp_ports_tests PRIVATE
   ${CMAKE_CURRENT_SOURCE_DIR}
   ${CMAKE_CURRENT_SOURCE_DIR}/dsp_core
@@ -1928,7 +1982,7 @@ add_library(analog_views ../components/analog_views/src/analog_gate_view.cpp)
 target_include_directories(analog_views PUBLIC
   ../components/analog_views/include)
 target_link_libraries(analog_views PUBLIC platform_core core dsp_core
-  svc_source)
+  svc_source boot_core)
 
 add_executable(analog_gate_view_tests
   analog_views/analog_gate_view_tests.cpp)
@@ -1947,6 +2001,10 @@ target_link_libraries(health_section_names_tests PRIVATE net_api
   GTest::gtest_main)
 add_test(NAME health_section_names_tests
   COMMAND health_section_names_tests)
+
+add_executable(recovery_section_tests boot_core/recovery_section_tests.cpp)
+target_link_libraries(recovery_section_tests PRIVATE net_api GTest::gtest_main)
+add_test(NAME recovery_section_tests COMMAND recovery_section_tests)
 
 add_executable(station_codec_tests net_api/station_codec_tests.cpp)
 target_link_libraries(station_codec_tests PRIVATE net_api GTest::gtest_main)
@@ -2170,6 +2228,22 @@ add_executable(periodic_list_tests boot_core/periodic_list_tests.cpp)
 target_link_libraries(periodic_list_tests PRIVATE boot_core
   GTest::gtest_main)
 add_test(NAME periodic_list_tests COMMAND periodic_list_tests)
+
+add_executable(analog_on_window_tests boot_core/analog_on_window_tests.cpp)
+target_link_libraries(analog_on_window_tests PRIVATE boot_core GTest::gtest_main)
+add_test(NAME analog_on_window_tests COMMAND analog_on_window_tests)
+
+add_executable(consent_endpoint_tests boot_core/consent_endpoint_tests.cpp)
+target_link_libraries(consent_endpoint_tests PRIVATE boot_core GTest::gtest_main)
+add_test(NAME consent_endpoint_tests COMMAND consent_endpoint_tests)
+
+add_executable(confirm_section_tests boot_core/confirm_section_tests.cpp)
+target_link_libraries(confirm_section_tests PRIVATE boot_core GTest::gtest_main)
+add_test(NAME confirm_section_tests COMMAND confirm_section_tests)
+
+add_executable(nvs_confirm_consent_tests boot_shell/nvs_confirm_consent_tests.cpp)
+target_link_libraries(nvs_confirm_consent_tests PRIVATE boot_shell_fakes GTest::gtest_main)
+add_test(NAME nvs_confirm_consent_tests COMMAND nvs_confirm_consent_tests)
 
 # ---- services_shell: station list shared by two tasks (10.9) ----
 add_executable(locked_station_store_tests

@@ -18,7 +18,7 @@ namespace dsp_ports {
 /// enhancements are the sound section's. It never touches the bus. A change of
 /// source is written with no mute around it and is not told to
 /// svc::SourceSelector.
-// uses-cert: stamp GOLD A5DF-C52C-2491-BB87
+// uses-cert: stamp GOLD DBDF-08DE-C82F-D0D1
 class AudioControlAdapter final : public api::IAudioControl {
 public:
     /// All three must outlive the adapter.
