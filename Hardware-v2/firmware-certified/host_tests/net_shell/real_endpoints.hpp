@@ -1,0 +1,204 @@
+// uses-cert: stamp-file GOLD 9D06-4A03-30F8-C8DE
+/// @file
+/// Every real endpoint of net_api over its fake port, as the ApiServer tests
+/// compose them.
+#pragma once
+
+#include "api/analog_endpoints.hpp"
+#include "api/audio_endpoint.hpp"
+#include "api/diag_endpoint.hpp"
+#include "api/legacy_recovery_answer.hpp"
+#include "api/station_endpoints.hpp"
+#include "api/station_reset_endpoint.hpp"
+#include "api/station_tune_endpoint.hpp"
+#include "api/tuner_command_endpoints.hpp"
+#include "api/tuner_query_endpoints.hpp"
+#include "api/wifi_endpoints.hpp"
+#include "endpoint_test_support.hpp"
+#include "fake_analog_ports.hpp"
+#include "fake_audio_control.hpp"
+#include "fake_diag_source.hpp"
+#include "fake_esp_http_api.hpp"
+#include "fake_last_station.hpp"
+#include "fake_long_parts.hpp"
+#include "fake_station_reset.hpp"
+#include "fake_station_store.hpp"
+#include "fake_stored_audio_profile.hpp"
+#include "fake_tuner_control.hpp"
+#include "fake_wifi_ports.hpp"
+#include "net_shell/api_server.hpp"
+
+namespace net_shell_test {
+
+using boot_shell_test::FakeEndpoint;
+
+/// The two ports only the station recall uses.
+// uses-cert: stamp GOLD 3015-E2FB-31D5-E9BF
+struct RecallPorts {
+    api_test::FakeStoredAudioProfile profile;
+    api_test::FakeLastStation last;
+};
+
+/// The fake ports and gate under the real endpoints.
+// uses-cert: stamp GOLD 7526-6B9F-DC70-FE9F
+struct Ports {
+    api_test::FakeTunerControl tuner;
+    api_test::FakeAudioControl audio;
+    api_test::FakeStationStore stations;
+    api_test::FakeStationReset reset;
+    api_test::FakeDiagSource diag;
+    api_test::FakeCommandGate gate;
+    RecallPorts recall;
+};
+
+/// The real tuner endpoints of net_api.
+// uses-cert: stamp GOLD 0A13-3DA7-8707-0172
+struct TunerSide {
+    // uses-cert: stamp GOLD E5AD-7849-0E07-5601
+    explicit TunerSide(Ports& ports)
+        : status(ports.tuner, ports.gate),
+          services(ports.tuner, ports.gate),
+          tune(ports.tuner, ports.gate),
+          play(ports.tuner, ports.gate),
+          seek(ports.tuner, ports.gate)
+    {
+    }
+
+    api::TunerStatusEndpoint status;
+    api::TunerServicesEndpoint services;
+    api::TunerTuneEndpoint tune;
+    api::TunerPlayEndpoint play;
+    api::TunerSeekEndpoint seek;
+};
+
+/// The real station endpoints of net_api.
+// uses-cert: stamp GOLD B1E0-D86E-838C-D881
+struct StationSide {
+    // uses-cert: stamp GOLD 8ACF-F07E-9D7F-0DC0
+    explicit StationSide(Ports& ports)
+        : list(ports.stations, ports.gate),
+          remove(ports.stations, ports.gate),
+          reorder(ports.stations, ports.gate),
+          reset(ports.reset, ports.gate),
+          recaller(ports.tuner, ports.recall.profile, ports.recall.last),
+          tune(ports.stations, recaller, ports.gate)
+    {
+    }
+
+    api::StationsEndpoint list;
+    api::StationRemoveEndpoint remove;
+    api::StationReorderEndpoint reorder;
+    api::StationsResetEndpoint reset;
+    api::StationRecaller recaller;
+    api::StationTuneEndpoint tune;
+};
+
+/// The fakes behind the analog endpoints.
+// uses-cert: stamp GOLD A47E-EBD5-EDF9-FE17
+struct AnalogFakes {
+    commands::CommandDispatcher dispatcher;
+    api_test::FakeAnalogSwitch control;
+    api_test::FakeAutoStore store;
+    api_test::FakeClock clock;
+};
+
+/// The real analog endpoints of net_api.
+// uses-cert: stamp GOLD 88C2-42F7-F1D5-6836
+struct AnalogSide {
+    // uses-cert: stamp GOLD 0B30-EAA6-E256-EA25
+    explicit AnalogSide(Ports& ports)
+        : power{fakes.dispatcher, fakes.control, fakes.clock, ports.gate},
+          autos{fakes.dispatcher, fakes.store, ports.gate}
+    {
+    }
+
+    AnalogFakes fakes;
+    api::AnalogPowerPorts power;
+    api::AnalogAutoPorts autos;
+    api::AnalogPowerEndpoint on{power, api::AnalogSwitch::On};
+    api::AnalogPowerEndpoint off{power, api::AnalogSwitch::Off};
+    api::AnalogAutoEndpoint autoOn{autos, api::AnalogSwitch::On};
+    api::AnalogAutoEndpoint autoOff{autos, api::AnalogSwitch::Off};
+};
+
+/// The real Wi-Fi endpoints of net_api and their fake ports.
+// uses-cert: stamp GOLD ABEA-0B03-03E9-2FCB
+struct WifiSide {
+    // uses-cert: stamp GOLD B8F6-6834-136B-6DDC
+    explicit WifiSide(Ports& ports)
+        : provision(setup, restart, ports.gate),
+          reset(setup, restart, ports.gate),
+          scan(scanner, ports.gate)
+    {
+    }
+
+    api_test::FakeWifiSetup setup;
+    api_test::FakeWifiScan scanner;
+    api_test::FakeRestartScheduler restart;
+    api::WifiProvisionEndpoint provision;
+    api::WifiResetEndpoint reset;
+    api::WifiScanEndpoint scan;
+};
+
+/// The real alias of the recovery over a fake recovery.
+// uses-cert: stamp GOLD F2BA-DC4E-C18D-4BC4
+struct SystemSide {
+    // uses-cert: stamp GOLD 552C-7C48-F2D3-97B4
+    explicit SystemSide(Ports& ports) : safe(recovery, ports.gate) {}
+
+    FakeEndpoint recovery;
+    api::LegacyRecoveryAnswer safe;
+};
+
+/// The sides of the extended routes.
+// uses-cert: stamp GOLD A047-BDE8-4C6C-E858
+struct ExtendedSide {
+    // uses-cert: stamp GOLD 9204-4422-1BE5-528C
+    explicit ExtendedSide(Ports& ports) : wifi(ports), system(ports) {}
+
+    WifiSide wifi;
+    SystemSide system;
+};
+
+/// The worker and the holding seam behind the long routes.
+// uses-cert: stamp GOLD 9D6B-E076-7411-A475
+struct LongSide {
+    net_shell_test::InlineWorker worker;
+    net_shell_test::FakeDeferringApi deferring;
+
+    // uses-cert: stamp GOLD 68BE-739C-BE47-E0E5
+    net_shell::LongApiParts parts(api::ILongEndpoint& wifiScan)
+    {
+        return {worker, deferring, wifiScan};
+    }
+};
+
+/// Every real endpoint over its fake port.
+// uses-cert: stamp GOLD C167-6F2A-DADD-B0C0
+struct RealEndpoints {
+    Ports ports;
+    TunerSide tuner{ports};
+    api::AudioProfileEndpoint profile{ports.audio, ports.gate};
+    StationSide stations{ports};
+    api::DiagEndpoint diag{ports.diag, ports.gate};
+    AnalogSide analog{ports};
+    ExtendedSide extended{ports};
+
+    /// The references the server takes.
+    // uses-cert: stamp GOLD 40C8-42E9-8A9E-8DDB
+    net_shell::ApiEndpoints all()
+    {
+        return {{tuner.status, tuner.services, tuner.tune, tuner.play,
+                 tuner.seek},
+                profile,
+                {stations.list, stations.remove, stations.reorder,
+                 stations.reset, stations.tune},
+                diag,
+                {analog.on, analog.off, analog.autoOn,
+                 analog.autoOff},
+                {extended.wifi.provision, extended.wifi.reset,
+                 extended.system.safe}};
+    }
+};
+
+}  // namespace net_shell_test

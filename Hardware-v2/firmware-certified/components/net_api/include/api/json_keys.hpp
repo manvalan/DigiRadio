@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9AFF-FCA5-C6BB-3F7E
+// uses-cert: stamp-file GOLD B0E5-00A6-B1CB-3C88
 /// @file
 /// Member names and tokens of the app contract, taken from the legacy
 /// firmware.
@@ -193,5 +193,11 @@ constexpr std::string_view kPinError = "pin_error";
 constexpr std::string_view kInvalidSsid = "invalid_ssid";
 constexpr std::string_view kInvalidPassword = "invalid_password";
 constexpr std::string_view kScanFailed = "scan_failed";
+
+/// Answers of the legacy firmware to the recovery.
+constexpr std::string_view kRestartingIntoSafe =
+    "restarting into the safe image";
+constexpr std::string_view kNoSafeImageInOtherSlot =
+    "no safe image in the other slot";
 
 }  // namespace api::tokens

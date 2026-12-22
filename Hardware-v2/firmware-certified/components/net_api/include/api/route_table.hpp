@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CB1B-4D47-1048-8DDA
+// uses-cert: stamp-file GOLD D852-0F3D-CD56-8EE0
 /// @file
 /// The routes of the application API: path, method and the command each one
 /// needs. The static checks keep a GET from ever changing state.
@@ -92,6 +92,8 @@ constexpr std::array<ApiRoute, kSystemRouteCount> kSystemRoutes{{
     {kWifiPath, boot::HttpMethod::Post, commands::CommandId::WifiSet},
     {kWifiResetPath, boot::HttpMethod::Post,
      commands::CommandId::WifiForget},
+    {kSystemSafePath, boot::HttpMethod::Post,
+     commands::CommandId::SafeRestart},
 }};
 
 /// The routes completed by the long worker.
