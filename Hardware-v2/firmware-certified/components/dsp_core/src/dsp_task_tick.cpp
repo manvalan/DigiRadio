@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 643D-AE72-D43E-D571
+// uses-cert: stamp-file GOLD 130D-55BB-545E-9434
 /// @file
 /// One period of the DSP task.
 
@@ -14,7 +14,7 @@ namespace dsp {
 namespace {
 
 /// Carries out each kind of command on the controls.
-// uses-cert: stamp GOLD 2C3D-520A-78C0-B7C5
+// uses-cert: stamp GOLD 46F0-241B-B037-CF30
 struct CommandRunner {
     /// The controls of the running program.
     AudioControls& controls;
@@ -69,6 +69,23 @@ struct CommandRunner {
     std::expected<void, DspError> operator()(const ChangeFeature& wanted) const
     {
         return sounds.features.change(wanted.change);
+    }
+
+    /// Makes an input sound its own way, one owner after the other.
+    // uses-cert: stamp GOLD 00AE-5A4F-4B31-C5AA
+    std::expected<void, DspError> operator()(
+        const ApplySourceSound& wanted) const
+    {
+        return sounds.features.change(wanted.eq)
+            .and_then([this, &wanted] {
+                return sounds.paths.run(wanted.trim);
+            })
+            .and_then([this, &wanted] {
+                return sounds.sound.run(wanted.loudness);
+            })
+            .and_then([this, &wanted] {
+                return sounds.sound.run(wanted.bass);
+            });
     }
 };
 

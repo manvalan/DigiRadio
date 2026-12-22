@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FD07-9084-5D20-8019
+// uses-cert: stamp-file GOLD 8AF8-F60E-2BC4-3130
 /// @file
 /// Keeps the wanted sound and writes it on the running program.
 
@@ -29,6 +29,14 @@ void merge(SoundSettings& sound, const ProfileBands& bands)
 void merge(SoundSettings& sound, const FreeBands& bands)
 {
     std::ranges::copy(bands.stages, sound.eq.begin() + kEqFirstFreeStage);
+}
+
+/// Puts both groups of bands in their stages.
+// uses-cert: stamp GOLD CB35-B098-DFB0-2EC6
+void merge(SoundSettings& sound, const EqBands& bands)
+{
+    merge(sound, bands.profile);
+    merge(sound, bands.free);
 }
 
 }  // namespace

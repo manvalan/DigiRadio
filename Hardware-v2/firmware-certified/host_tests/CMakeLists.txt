@@ -736,6 +736,7 @@ add_executable(dsp_core_tests
   dsp_core/compressor_command_tests.cpp
   dsp_core/compressor_startup_tests.cpp
   dsp_core/sound_command_tests.cpp
+  dsp_core/source_sound_tests.cpp
   dsp_core/startup_order_tests.cpp
   dsp_core/program_image_tests.cpp
   dsp_core/program_loader_tests.cpp
