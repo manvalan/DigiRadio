@@ -1420,6 +1420,21 @@ target_link_libraries(fs_format_endpoint_tests PRIVATE net_api
   GTest::gtest_main)
 add_test(NAME fs_format_endpoint_tests COMMAND fs_format_endpoint_tests)
 
+# Filesystem in health, diag and the HTTP and update ports.
+add_library(storage_health
+  ../components/storage_health/src/fs_health_section.cpp
+  ../components/storage_health/src/fs_diag_check.cpp
+  ../components/storage_health/src/fs_control.cpp)
+target_include_directories(storage_health PUBLIC
+  ../components/storage_health/include)
+target_link_libraries(storage_health PUBLIC storage_core boot_core net_api)
+
+add_executable(fs_health_tests storage_health/fs_health_tests.cpp)
+target_include_directories(fs_health_tests PRIVATE storage_core platform_core)
+target_link_libraries(fs_health_tests PRIVATE storage_health
+  GTest::gtest_main)
+add_test(NAME fs_health_tests COMMAND fs_health_tests)
+
 # Services NVS adapter (10.8).
 add_library(svc_shell_lib
   ../components/services_shell/src/nvs_services_store.cpp)
