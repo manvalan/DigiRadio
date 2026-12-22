@@ -3199,4 +3199,6 @@ add_test(NAME slide_collector_tests COMMAND slide_collector_tests)
 add_executable(site_consent_hook_tests boot_core/site_consent_hook_tests.cpp)
 target_link_libraries(site_consent_hook_tests
   PRIVATE boot_core GTest::gtest_main Threads::Threads)
+target_include_directories(site_consent_hook_tests PRIVATE
+  ../components/boot_shell/include)
 add_test(NAME site_consent_hook_tests COMMAND site_consent_hook_tests)

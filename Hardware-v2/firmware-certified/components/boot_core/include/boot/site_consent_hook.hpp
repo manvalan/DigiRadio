@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3677-806A-ED61-D461
+// uses-cert: stamp-file GOLD 5B6D-FC7A-CD8F-C837
 /// @file
 /// The consent that comes from the release site.
 #pragma once
@@ -10,7 +10,7 @@
 #include "boot/confirm_consent.hpp"
 #include "boot/confirm_progress.hpp"
 #include "boot/image_approval.hpp"
-#include "core/ids.hpp"
+#include "boot/running_image.hpp"
 
 namespace boot {
 
@@ -18,7 +18,7 @@ namespace boot {
 enum class SiteAnswer : std::uint8_t { NotAsked, Approved, Withheld };
 
 /// Collaborators of the hook, which must outlive it.
-// uses-cert: stamp GOLD 3107-1AA3-3B6F-6E6D
+// uses-cert: stamp GOLD FD88-373E-5E2E-213E
 struct SiteConsentParts {
     /// Where the approval of the running image is read.
     const IImageApproval& approval;
@@ -26,18 +26,20 @@ struct SiteConsentParts {
     IConfirmConsent& consent;
     /// Stage of the confirmation.
     ConfirmProgress& progress;
+    /// Digest of the running image, the one the site is asked about.
+    const IRunningImage& image;
 };
 
 /// Asks the site once per boot whether it approves the running image, and
 /// gives the consent when it does. It asks only at the Ready stage: the image
 /// is still on trial, the hour is matured, the checks are passed and the
-/// network is up. It confirms nothing. The confirm task runs it.
-// uses-cert: stamp GOLD 64B3-9DCB-110A-DBE1
+/// network is up. A digest that cannot be read is Withheld, with no second
+/// try in this boot. It confirms nothing. The confirm task runs it.
+// uses-cert: stamp GOLD A40A-647B-B5B0-F6CC
 class SiteConsentHook {
 public:
-    /// Binds the hook to its collaborators and to the running image.
-    SiteConsentHook(SiteConsentParts parts,
-                    const core::Sha256Digest& image) noexcept;
+    /// Binds the hook to its collaborators.
+    explicit SiteConsentHook(SiteConsentParts parts) noexcept;
 
     /// Asks the site when this boot has not asked yet and the stage is Ready.
     void askOnceWhenReady();
@@ -49,7 +51,6 @@ private:
     void keep(ApprovalVerdict verdict);
 
     SiteConsentParts parts_;
-    core::Sha256Digest image_;
     std::atomic<SiteAnswer> answer_ = SiteAnswer::NotAsked;
 };
 

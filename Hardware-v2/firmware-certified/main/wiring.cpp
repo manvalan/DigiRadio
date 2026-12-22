@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7917-DB07-E21C-C642
+// uses-cert: stamp-file GOLD 0673-1354-78D7-A6C4
 /// @file
 /// Construction of the boot path groups, in dependency order, and the start
 /// of the boot once every group exists.
@@ -244,12 +244,12 @@ Maintenance::Maintenance(StorageSeams& storage, Persistence& persistence,
 
 /// The consent is in RAM and starts Withheld at every boot; the route and
 /// the release site give it, the health member reads it.
-// uses-cert: stamp GOLD 6BD6-47F2-38C6-7F7D
+// uses-cert: stamp GOLD 90F9-EE30-7E16-EF36
 Confirmation::Confirmation(StorageSeams& storage,
                            const core::IMonotonicClock& clock)
     : gate{boot_shell::IdfBootStateQuery{storage.ota}},
-      siteHook(boot::SiteConsentParts{gate.approval, consent, gate.progress},
-               storage.app.runningImageDigest()),
+      siteHook(boot::SiteConsentParts{gate.approval, consent, gate.progress,
+                                      gate.digest}),
       section(boot::ConfirmReadings{window, consent, gate.stability, siteHook},
               clock),
       endpoint(consent, gate.progress)

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 44F0-F373-AACA-3AB7
+// uses-cert: stamp-file GOLD CAF8-4599-6767-0C56
 /// @file
 /// Composition root of the boot path: the ESP-IDF seams, the boot classes and
 /// the order in which they are wired. Each group is built from the groups
@@ -55,6 +55,7 @@
 #include "boot_shell/health_probe.hpp"
 #include "boot_shell/http_server.hpp"
 #include "boot_shell/idf_app_api.hpp"
+#include "boot_shell/idf_image_digest.hpp"
 #include "boot_shell/idf_boot_button.hpp"
 #include "boot_shell/idf_boot_control.hpp"
 #include "boot_shell/idf_boot_state_query.hpp"
@@ -300,7 +301,7 @@ struct Bluetooth {
 /// State of the running image, the progress of its confirmation and the
 /// stable boot write, which the confirm task shares with the consent route
 /// and the health card.
-// uses-cert: stamp GOLD BC49-7049-3269-248A
+// uses-cert: stamp GOLD AD5A-FF5A-3997-57C8
 struct ConsentGate {
     /// Read-only state of the running image.
     boot_shell::IdfBootStateQuery image;
@@ -310,12 +311,14 @@ struct ConsentGate {
     boot::StabilityRecord stability{};
     /// Approval of the release site: nothing until the board reads it.
     boot::NoImageApproval approval{};
+    /// Digest appended to the running image, what the site is asked about.
+    boot_shell::IdfImageDigest digest{};
 };
 
 /// What the confirmation of the image waits for, and how it is shown and
 /// given: the analog-on window, the consent, its route, the site and the health
 /// member.
-// uses-cert: stamp GOLD 7C21-6DA6-321A-D3DD
+// uses-cert: stamp GOLD 301A-B765-674D-7860
 struct Confirmation {
     /// Builds the confirmation over the storage seams and the board clock.
     Confirmation(StorageSeams& storage, const core::IMonotonicClock& clock);

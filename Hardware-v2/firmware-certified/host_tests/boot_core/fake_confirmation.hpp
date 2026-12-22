@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6BD7-2417-21C2-0858
+// uses-cert: stamp-file GOLD 1C52-5BCC-8FB7-4DF0
 /// @file
 /// Fakes of what the confirmation waits for and of the guard, shared by the
 /// host tests of the confirm cycle and of the start order.
@@ -14,6 +14,7 @@
 #include "boot/confirm_cycle.hpp"
 #include "boot/confirm_progress.hpp"
 #include "boot/image_approval.hpp"
+#include "boot/running_image.hpp"
 #include "boot/site_consent_hook.hpp"
 #include "fake_boot_state_query.hpp"
 #include "fakes.hpp"
@@ -111,6 +112,33 @@ private:
     return core::Sha256Digest{raw};
 }
 
+/// Running image whose appended digest is runningImage(), unless unreadable.
+// uses-cert: stamp GOLD 4CFC-4FFA-78C3-A731
+class FakeRunningImage final : public boot::IRunningImage {
+public:
+    /// Makes every later read fail.
+    // uses-cert: stamp GOLD 008A-CF30-DC1F-3B6F
+    void failRead() noexcept { failing_ = true; }
+
+    /// Makes every later read succeed again.
+    // uses-cert: stamp GOLD 8889-824A-450B-9080
+    void healRead() noexcept { failing_ = false; }
+
+    /// The digest, or the failure.
+    [[nodiscard]] std::expected<core::Sha256Digest, boot::BootError>
+    // uses-cert: stamp GOLD A04F-F503-3D86-21AC
+    appendedDigest() const override
+    {
+        if (failing_) {
+            return std::unexpected(boot::BootError::SlotReadFailed);
+        }
+        return runningImage();
+    }
+
+private:
+    bool failing_ = false;
+};
+
 /// Approval source that answers what the test sets, and counts the reads.
 // uses-cert: stamp GOLD 8EC7-B4F5-DED3-EEDB
 class FakeImageApproval final : public boot::IImageApproval {
@@ -148,18 +176,19 @@ private:
 };
 
 /// The site of one board: its fake approval and the real hook over it.
-// uses-cert: stamp GOLD D0E4-3D26-ACF9-1306
+// uses-cert: stamp GOLD 24F5-3DFB-E6C7-FC57
 struct FakeSite {
     /// Hook over the consent and the progress of the board.
-    // uses-cert: stamp GOLD AEBB-9BED-3E77-76EA
+    // uses-cert: stamp GOLD 9D26-2847-70C5-1B69
     FakeSite(boot::IConfirmConsent& consent, boot::ConfirmProgress& progress)
-        : hook(boot::SiteConsentParts{approval, consent, progress},
-               runningImage())
+        : hook(boot::SiteConsentParts{approval, consent, progress, image})
     {
     }
 
     /// Fake approval source.
     FakeImageApproval approval;
+    /// Fake running image.
+    FakeRunningImage image;
     /// Real hook over it.
     boot::SiteConsentHook hook;
 };
