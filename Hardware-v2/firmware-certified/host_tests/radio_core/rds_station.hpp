@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F550-3F9A-1FF3-A7DB
+// uses-cert: stamp-file GOLD 2E59-3CF4-3ABF-8842
 /// @file
 /// The groups a station sends, for the tests of the text decoders.
 #pragma once
@@ -13,13 +13,13 @@
 namespace radio_test {
 
 /// Two characters in a block, the first one high.
-// uses-cert: stamp GOLD 2537-9D98-38A2-0137
+// uses-cert: stamp GOLD 57CE-2146-055B-8633
 [[nodiscard]] inline std::uint16_t pairOf(std::string_view text,
                                           std::size_t at) noexcept
 {
     const auto high = static_cast<std::uint8_t>(text[at]);
     const auto low = static_cast<std::uint8_t>(text[at + 1]);
-    return static_cast<std::uint16_t>((high << kByteBits) | low);
+    return static_cast<std::uint16_t>((high << kRdsByteWidth) | low);
 }
 
 /// The 0B group of one segment of an eight-character name.

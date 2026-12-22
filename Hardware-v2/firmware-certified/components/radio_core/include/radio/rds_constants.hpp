@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3ED2-D65C-014F-8C4E
+// uses-cert: stamp-file GOLD DE45-23FE-E2B5-4C10
 /// @file
 /// Numbers of the RDS element. Nothing else in it holds a number.
 #pragma once
@@ -205,5 +205,12 @@ namespace radio {
 /// Bytes of a whole FM_RDS_STATUS reply.
 inline constexpr std::size_t kFmRdsReplyBytes =
     kReplyLeadInBytes + kStatusBytes + kFmRdsPayload;
+
+}  // namespace radio
+
+namespace radio {
+
+/// Static memory of the element: session and box.
+inline constexpr std::size_t kRdsMemoryBytes = 2048;
 
 }  // namespace radio

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 209E-65B9-9A4A-1912
+// uses-cert: stamp-file GOLD 8DB9-7B9A-9F69-D2E8
 /// @file
 /// The FM side of the radio: the tuner and the RDS of its station.
 #pragma once
@@ -19,7 +19,7 @@
 namespace radio {
 
 /// Forgets the RDS of a station before it leaves it.
-// uses-cert: stamp GOLD CAE6-4F97-1FC5-DE96
+// uses-cert: stamp GOLD 227E-EF56-C9A2-3132
 class FmReceiver {
 public:
     /// The collaborators must outlive the receiver.
@@ -33,8 +33,12 @@ public:
         const FmFrequency& frequency,
         AntennaCapacitor capacitor = AntennaCapacitor::automatic());
 
-    /// Measures the tuned channel again.
+    /// Measures the tuned channel again, then reads the RDS groups waiting.
+    /// An RDS failure keeps the measure and the texts.
     [[nodiscard]] RadioStatus refresh();
+
+    /// Measures the tuned channel only, as a calibration does.
+    [[nodiscard]] RadioStatus refreshSignal();
 
     /// The last measure.
     [[nodiscard]] std::optional<FmSignal> signal() const noexcept;

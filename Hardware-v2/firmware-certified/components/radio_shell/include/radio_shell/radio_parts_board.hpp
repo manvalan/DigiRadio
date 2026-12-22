@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2859-998E-1C9B-33D6
+// uses-cert: stamp-file GOLD 43CA-10FA-47AC-DB17
 /// @file
 /// The groups a RadioStack is made of.
 #pragma once
@@ -21,6 +21,7 @@
 #include "radio/post_boot_configurator.hpp"
 #include "radio/radio_parts.hpp"
 #include "radio/radio_service.hpp"
+#include "radio/rds_box.hpp"
 #include "radio/service_list_box.hpp"
 #include "radio/si_transport.hpp"
 #include "radio/smode_reset_pin.hpp"
@@ -149,7 +150,7 @@ struct RadioChip {
 };
 
 /// What the other tasks reach the radio through, and its own loop.
-// uses-cert: stamp GOLD FD5E-C0DA-9389-A82E
+// uses-cert: stamp GOLD 6A86-CF88-5E38-365F
 struct RadioFront {
     /// Over the service.
     RadioFront(radio::RadioService& service, RadioPace& pace,
@@ -157,6 +158,8 @@ struct RadioFront {
 
     /// Published DAB services.
     radio::ServiceListBox lists;
+    /// Published RDS.
+    radio::RdsBox programmes;
     /// Command queue.
     RadioMailbox mailbox;
     /// Tuner port of the HTTP layer.

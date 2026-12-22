@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2CE3-5EF7-BF98-AA44
+// uses-cert: stamp-file GOLD CC4F-B339-E469-7563
 /// @file
 /// Host tests of the DAB services and of the refresh of the radio service.
 
@@ -51,12 +51,12 @@ void expectError(const radio::CommandStatus& status, radio::RadioError error)
 }  // namespace
 
 /// The list read is what services() hands out.
-// uses-cert: stamp GOLD AD9C-78B7-C75C-BB98
+// uses-cert: stamp GOLD 0FB9-070C-60B6-25E5
 TEST(RadioServiceDab, LoadServicesKeepsTheList)
 {
     ServiceRig rig;
     prepare(rig);
-    const auto list = rig.service.services();
+    const auto list = rig.service.publications().services;
     ASSERT_TRUE(list.has_value());
     ASSERT_EQ(list->services().size(), 2);
     EXPECT_EQ(list->services()[0].name(), radio_test::kFirstLabel);
@@ -64,7 +64,7 @@ TEST(RadioServiceDab, LoadServicesKeepsTheList)
 
 /// An ensemble whose list does not fit one read shows as a failure in the
 /// health, not as an empty list.
-// uses-cert: stamp GOLD A90B-5FAF-749D-3D37
+// uses-cert: stamp GOLD 074F-1E94-997E-AB2D
 TEST(RadioServiceDab, AListBeyondTheReadLimitIsAnError)
 {
     ServiceRig rig;
@@ -73,7 +73,7 @@ TEST(RadioServiceDab, AListBeyondTheReadLimitIsAnError)
     const auto status = rig.service.handle(radio::command::LoadServices{});
     expectError(status, radio::RadioError::BadReply);
     EXPECT_EQ(rig.service.health().lastError, radio::RadioError::BadReply);
-    EXPECT_FALSE(rig.service.services().has_value());
+    EXPECT_FALSE(rig.service.publications().services.has_value());
 }
 
 /// Without a loaded list no service starts and no byte goes out.
@@ -155,7 +155,7 @@ TEST(RadioServiceDab, RetuningForgetsTheService)
 }
 
 /// Losing the analog side drops the list.
-// uses-cert: stamp GOLD 6560-F108-C0A6-C340
+// uses-cert: stamp GOLD DFA2-151E-B08D-5F8E
 TEST(RadioServiceDab, AnalogDroppingDropsTheList)
 {
     ServiceRig rig;
@@ -164,12 +164,12 @@ TEST(RadioServiceDab, AnalogDroppingDropsTheList)
     const auto status =
         rig.service.handle(radio::command::StartService{kService});
     expectError(status, radio::RadioError::AnalogOff);
-    EXPECT_FALSE(rig.service.services().has_value());
+    EXPECT_FALSE(rig.service.publications().services.has_value());
     EXPECT_FALSE(status.health.dab.has_value());
 }
 
 /// The list is read by the refresh that finds it ready, not before.
-// uses-cert: stamp GOLD A550-D4A0-354F-196F
+// uses-cert: stamp GOLD 1877-A113-4A3D-0FA1
 TEST(RadioServiceRefresh, ReadsTheListOnceTheChipHasIt)
 {
     ServiceRig rig;
@@ -179,16 +179,16 @@ TEST(RadioServiceRefresh, ReadsTheListOnceTheChipHasIt)
                     .outcome.has_value());
     ASSERT_TRUE(rig.service.handle(radio::command::Refresh{})
                     .outcome.has_value());
-    EXPECT_FALSE(rig.service.services().has_value());
+    EXPECT_FALSE(rig.service.publications().services.has_value());
     rig.chip.replies().announceList();
     ASSERT_TRUE(rig.service.handle(radio::command::Refresh{})
                     .outcome.has_value());
-    ASSERT_TRUE(rig.service.services().has_value());
-    EXPECT_EQ(rig.service.services()->services().size(), 2);
+    ASSERT_TRUE(rig.service.publications().services.has_value());
+    EXPECT_EQ(rig.service.publications().services->services().size(), 2);
 }
 
 /// Refresh reads the signal of the running band again, and nothing else.
-// uses-cert: stamp GOLD F894-F192-4E72-18B8
+// uses-cert: stamp GOLD 45CF-784B-12BE-7105
 TEST(RadioServiceRefresh, ReadsTheSignalOfTheBand)
 {
     ServiceRig rig;
@@ -199,11 +199,11 @@ TEST(RadioServiceRefresh, ReadsTheSignalOfTheBand)
                                                  radio_test::kSeenEvents};
     EXPECT_EQ(rig.opcodes(), expected);
     EXPECT_TRUE(status.health.dab.has_value());
-    EXPECT_TRUE(rig.service.services().has_value());
+    EXPECT_TRUE(rig.service.publications().services.has_value());
 }
 
 /// The same on FM.
-// uses-cert: stamp GOLD FB7B-9D4F-9A12-A649
+// uses-cert: stamp GOLD 7878-13A2-1282-742A
 TEST(RadioServiceRefresh, ReadsTheFmSignal)
 {
     ServiceRig rig;
@@ -211,7 +211,8 @@ TEST(RadioServiceRefresh, ReadsTheFmSignal)
                     .outcome.has_value());
     rig.bench.journal.clear();
     const auto status = rig.service.handle(radio::command::Refresh{});
-    const std::vector<std::uint32_t> expected = {radio_test::kSeenFmRsq};
+    const std::vector<std::uint32_t> expected = {radio_test::kSeenFmRsq,
+                                                 radio_test::kSeenFmRds};
     EXPECT_EQ(rig.opcodes(), expected);
     EXPECT_TRUE(status.health.fm.has_value());
 }

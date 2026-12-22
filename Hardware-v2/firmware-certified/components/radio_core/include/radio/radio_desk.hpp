@@ -15,7 +15,7 @@
 namespace radio {
 
 /// The tuning steps of a calibration, on the radio task only.
-// uses-cert: stamp GOLD 164C-DFC4-FA1F-16F5
+// uses-cert: stamp GOLD E777-0E7A-F1D5-DA93
 class RadioDesk {
 public:
     /// Both must outlive the desk.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0730-6426-4486-4AFE
+// uses-cert: stamp-file GOLD 5BFB-C4DA-9E07-F709
 /// @file
 /// RDS groups and FM_RDS_STATUS replies made for the tests.
 #pragma once
@@ -23,7 +23,7 @@ struct RdsFrame {
 };
 
 /// The group bytes as RESP11 to RESP19 carry them.
-// uses-cert: stamp GOLD C169-2FD5-7F9C-E19B
+// uses-cert: stamp GOLD D0DF-3C01-C4F2-6485
 [[nodiscard]] inline std::array<std::byte, radio::kRdsGroupBytes> rawOf(
     const RdsFrame& frame) noexcept
 {
@@ -32,7 +32,7 @@ struct RdsFrame {
     std::size_t at = 1;
     for (const std::uint16_t block : frame.blocks) {
         raw[at] = static_cast<std::byte>(block);
-        raw[at + 1] = static_cast<std::byte>(block >> kByteBits);
+        raw[at + 1] = static_cast<std::byte>(block >> kRdsByteWidth);
         at += 2;
     }
     return raw;

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD EE47-EED8-6E4D-AD5C
+// uses-cert: stamp-file GOLD 5388-656D-F18C-CBD5
 /// @file
 /// Numbers of the RDS tests.
 #pragma once
@@ -16,7 +16,7 @@ namespace radio_test {
 inline constexpr std::size_t kBlocks = 4;
 
 /// Bits of a byte.
-inline constexpr unsigned kByteBits = 8;
+inline constexpr unsigned kRdsByteWidth = 8;
 
 /// Bytes of a whole FM_RDS_STATUS reply: lead-in, status, RESP4 to 19.
 inline constexpr std::size_t kRdsReplyLength = 21;
@@ -209,5 +209,12 @@ namespace radio_test {
 
 /// Groups that confirm a name: its four segments twice.
 inline constexpr std::size_t kNameGroups = 8;
+
+}  // namespace radio_test
+
+namespace radio_test {
+
+/// Turns of the race between the radio task and a reader.
+inline constexpr std::size_t kPublications = 1000;
 
 }  // namespace radio_test

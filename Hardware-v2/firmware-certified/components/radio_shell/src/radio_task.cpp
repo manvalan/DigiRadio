@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FEA8-57F1-A216-D3B7
+// uses-cert: stamp-file GOLD BB3E-DF04-F103-E080
 /// @file
 /// The loop of the radio task.
 
@@ -10,12 +10,12 @@
 
 namespace radio_shell {
 
-// uses-cert: stamp GOLD F08B-1935-3DB8-1EF4
+// uses-cert: stamp GOLD 53DD-E05A-D17F-90F2
 RadioTask::RadioTask(const RadioTaskParts& parts) noexcept : parts_(parts)
 {
 }
 
-// uses-cert: stamp GOLD AD6E-FF40-BC1F-7096
+// uses-cert: stamp GOLD 2A33-9516-4723-DF89
 void RadioTask::step()
 {
     const core::Instant<core::ms> now = parts_.clock.now();
@@ -29,7 +29,7 @@ void RadioTask::step()
     }
 }
 
-// uses-cert: stamp GOLD AC13-6341-0AB3-23EA
+// uses-cert: stamp GOLD C3D9-D0E7-4E70-ED09
 void RadioTask::run(const boot::IRunCondition& condition)
 {
     while (condition.keepRunning()) {
@@ -37,7 +37,7 @@ void RadioTask::run(const boot::IRunCondition& condition)
     }
 }
 
-// uses-cert: stamp GOLD EBF3-CBB6-541F-6C3F
+// uses-cert: stamp GOLD AB7F-1687-8AF3-303D
 void RadioTask::refresh()
 {
     // The health carries the outcome: there is no caller to answer.
@@ -48,11 +48,13 @@ void RadioTask::refresh()
                                 core::Delay<core::ms>{1});
 }
 
-// uses-cert: stamp GOLD B16B-2133-2411-E25B
+// uses-cert: stamp GOLD 29A6-B652-1048-C006
 radio::CommandStatus RadioTask::execute(const radio::RadioCommand& command)
 {
     const radio::CommandStatus status = parts_.service.handle(command);
-    parts_.lists.publish(parts_.service.services());
+    const radio::RadioPublications read = parts_.service.publications();
+    parts_.lists.publish(read.services);
+    parts_.programmes.publish(read.programme);
     return status;
 }
 

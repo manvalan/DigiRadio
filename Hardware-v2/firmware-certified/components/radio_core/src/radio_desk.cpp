@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2DE4-2D69-E7F6-4DFF
+// uses-cert: stamp-file GOLD 93C2-EFD7-0FF5-7249
 /// @file
 /// The radio desk.
 
@@ -30,10 +30,10 @@ RadioStatus RadioDesk::tune(const FmFrequency& frequency)
         [&] { return radio_.tuners.fm().tune(frequency); });
 }
 
-// uses-cert: stamp GOLD 9243-318C-8E43-4B6A
+// uses-cert: stamp GOLD 5DCA-5885-9173-6BAB
 RadioResult<FmSignal> RadioDesk::measure()
 {
-    const RadioStatus measured = radio_.tuners.fm().refresh();
+    const RadioStatus measured = radio_.tuners.fm().refreshSignal();
     const auto signal = radio_.tuners.fm().signal();
     if (!measured) {
         return std::unexpected(measured.error());

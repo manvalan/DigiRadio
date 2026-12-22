@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8A27-326D-151C-A095
+// uses-cert: stamp-file GOLD 2D09-EF23-7A6E-E212
 /// @file
 /// Test doubles of the radio service: a chip that boots either band and
 /// answers the tuners, the analog side and the watchdog.
@@ -12,6 +12,7 @@
 #include <optional>
 #include <span>
 #include <utility>
+#include <vector>
 
 #include "boot_fakes.hpp"
 #include "dab_test_constants.hpp"
@@ -24,7 +25,7 @@
 namespace radio_test {
 
 /// What the chip adds to a reply for the tuners.
-// uses-cert: stamp GOLD 4938-B3AE-D398-C57B
+// uses-cert: stamp GOLD E307-08D9-EB7C-73E4
 class ChipReplies {
 public:
     /// From now on the list says it is longer than one read can carry.
@@ -58,13 +59,23 @@ public:
         }
     }
 
+    /// From now on FM_RDS_STATUS answers this.
+    // uses-cert: stamp GOLD BBD4-1AB6-A757-8930
+    void hearRds(std::span<const std::uint8_t> reply)
+    {
+        rds_.assign(reply.begin(), reply.end());
+    }
+
     /// Adds to a reply what a tuner expects after this command.
-    // uses-cert: stamp GOLD E4D2-B92B-5AA8-AF61
+    // uses-cert: stamp GOLD F708-36DD-3161-5B2E
     void dress(std::uint8_t last, std::span<std::uint8_t> in)
     {
         in[1] |= stc_;
         if (last == kSeenFmRsq) {
             tellSignal(in);
+        }
+        if (last == kSeenFmRds && !rds_.empty()) {
+            copy(rds_, in);
         }
         if (last == kSeenDigrad) {
             copy(kDigradReply, in);
@@ -124,6 +135,7 @@ private:
         copy(kTwoServices, in.subspan(std::min(kReplyHead.size(), in.size())));
     }
 
+    std::vector<std::uint8_t> rds_;
     std::uint8_t stc_ = kStcBit;
     bool hugeList_ = false;
     bool listNews_ = false;

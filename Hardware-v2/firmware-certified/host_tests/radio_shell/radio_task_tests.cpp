@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AF53-6C7B-8995-1902
+// uses-cert: stamp-file GOLD 2AFE-E294-8E7F-4E10
 /// @file
 /// Host tests of the loop of the radio task, without FreeRTOS.
 
@@ -11,6 +11,7 @@
 #include "radio_shell/radio_task.hpp"
 #include "radio_shell/task_period_constants.hpp"
 #include "service_rig.hpp"
+#include "service_test_constants.hpp"
 
 namespace {
 
@@ -60,14 +61,15 @@ private:
 };
 
 /// The task over a service on the bench.
-// uses-cert: stamp GOLD BFF6-C4CC-23EE-4BD6
+// uses-cert: stamp GOLD DA10-CA47-EFC1-D8EA
 struct Rig {
     radio_test::ServiceRig radio;
     BenchSignals signals{radio.bench.time};
     radio_shell::RadioMailbox mailbox{signals, radio.bench.time};
     radio::ServiceListBox lists;
+    radio::RdsBox programmes;
     radio_shell::RadioTask task{
-        {radio.service, mailbox, lists, radio.bench.time}};
+        {radio.service, mailbox, lists, radio.bench.time, programmes}};
 
     /// Submits, with the task stepping while the caller waits: twice at
     /// most, as the first turn may be a refresh.
@@ -122,7 +124,7 @@ TEST(RadioTask, RefreshesOncePerPeriod)
     EXPECT_EQ(rig.radio.seams.alive.beats, first + 1);
 }
 
-// uses-cert: stamp GOLD A812-C4BE-C201-EABA
+// uses-cert: stamp GOLD D585-B8E5-2E94-7ED4
 TEST(RadioTask, RefreshesUnderAStreamOfCommands)
 {
     Rig rig;
@@ -131,7 +133,8 @@ TEST(RadioTask, RefreshesUnderAStreamOfCommands)
     rig.radio.bench.time.wait(kRefreshPeriod);
     rig.radio.bench.journal.clear();
     rig.task.step();
-    const std::vector<std::uint32_t> refresh = {radio_test::kSeenFmRsq};
+    const std::vector<std::uint32_t> refresh = {radio_test::kSeenFmRsq,
+                                                radio_test::kSeenFmRds};
     EXPECT_EQ(rig.radio.opcodes(), refresh);
 }
 
@@ -184,3 +187,17 @@ TEST(RadioTask, RefreshWithTheAnalogSideOffTouchesNothing)
 }
 
 }  // namespace
+
+/// The RDS read at a refresh is published for the other tasks.
+// uses-cert: stamp GOLD 0BCF-F16B-ED94-6783
+TEST(RadioTask, PublishesTheRds)
+{
+    Rig rig;
+    rig.radio.chip.replies().hearRds(radio_test::kRdsNamedPi);
+    ASSERT_TRUE(rig.call(command::Boot{radio::Band::Fm}));
+    for (int turn = 0; turn < 2; ++turn) {
+        rig.radio.bench.time.wait(kRefreshPeriod);
+        rig.task.step();
+    }
+    EXPECT_TRUE(rig.programmes.snapshot().station.programId.has_value());
+}

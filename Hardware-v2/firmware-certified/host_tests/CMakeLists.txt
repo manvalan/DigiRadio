@@ -961,6 +961,7 @@ add_library(radio_core
   ../components/radio_core/src/rds_reader.cpp
   ../components/radio_core/src/rds_session.cpp
   ../components/radio_core/src/fm_receiver.cpp
+  ../components/radio_core/src/rds_box.cpp
   ../components/radio_core/src/post_boot_configurator.cpp)
 target_include_directories(radio_core PUBLIC ../components/radio_core/include)
 target_link_libraries(radio_core PUBLIC platform_core core)
@@ -2190,3 +2191,14 @@ add_executable(fm_receiver_tests radio_core/fm_receiver_tests.cpp)
 target_include_directories(fm_receiver_tests PRIVATE radio_core)
 target_link_libraries(fm_receiver_tests PRIVATE radio_core GTest::gtest_main)
 add_test(NAME fm_receiver_tests COMMAND fm_receiver_tests)
+
+add_executable(rds_box_tests radio_core/rds_box_tests.cpp)
+target_include_directories(rds_box_tests PRIVATE radio_core)
+target_link_libraries(rds_box_tests PRIVATE radio_core
+  GTest::gtest_main Threads::Threads)
+add_test(NAME rds_box_tests COMMAND rds_box_tests)
+
+add_executable(radio_service_rds_tests radio_core/radio_service_rds_tests.cpp)
+target_include_directories(radio_service_rds_tests PRIVATE radio_core)
+target_link_libraries(radio_service_rds_tests PRIVATE radio_core GTest::gtest_main)
+add_test(NAME radio_service_rds_tests COMMAND radio_service_rds_tests)
