@@ -1,24 +1,21 @@
-// uses-cert: stamp-file GOLD A9DE-A162-2FE7-E8D5
+// uses-cert: stamp-file GOLD 07DB-39BE-3511-951F
 /// @file
 /// The manifest of a release, good and broken member by member.
 #include <gtest/gtest.h>
 
-#include <map>
 #include <string>
 
 #include "api/release_manifest.hpp"
+#include "manifest_text.hpp"
 #include "release_test_constants.hpp"
 
 namespace {
 
 using api::ManifestError;
-using Members = std::map<std::string, std::string>;
-
-// uses-cert: stamp GOLD 5DAB-E425-5286-9175
-std::string jsonText(std::string_view text)
-{
-    return "\"" + std::string(text) + "\"";
-}
+using api_test::bodyOf;
+using api_test::goodMembers;
+using api_test::jsonText;
+using api_test::Members;
 
 /// A list of the given number of copies of one digest.
 // uses-cert: stamp GOLD 54C4-3CE8-3F69-FE8F
@@ -29,31 +26,6 @@ std::string listOf(std::size_t count)
         list += (entry == 0 ? "" : ",") + jsonText(api_test::kDigestHex);
     }
     return list + "]";
-}
-
-/// The members of a good manifest, as JSON text.
-// uses-cert: stamp GOLD 7F9E-426F-A6C3-ED42
-Members goodMembers()
-{
-    return {{"schema", "1"},
-            {"board", jsonText("digiradio-v2")},
-            {"project", jsonText("digiradio_certified")},
-            {"version", jsonText("1.2.0")},
-            {"size", std::to_string(api_test::kImageSize)},
-            {"sha256", jsonText(api_test::kDigestHex)},
-            {"url", jsonText(api_test::kImageUrl)},
-            {"notes", jsonText("Più stabile")},
-            {"approved", "[" + jsonText(api_test::kOtherDigestHex) + "]"}};
-}
-
-// uses-cert: stamp GOLD 4594-D8C4-9950-8481
-std::string bodyOf(const Members& members)
-{
-    std::string body = "{";
-    for (const auto& [name, value] : members) {
-        body += (body.size() == 1 ? "" : ",") + jsonText(name) + ":" + value;
-    }
-    return body + "}";
 }
 
 /// The error of the good manifest with one member replaced.

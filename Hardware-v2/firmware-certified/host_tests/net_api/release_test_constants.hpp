@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9A89-906D-81DD-00BC
+// uses-cert: stamp-file GOLD 63E4-F22B-5A3A-A664
 /// @file
 /// Values of the release tests.
 #pragma once
@@ -38,6 +38,9 @@ constexpr std::size_t kFarTooManyApproved = 65;
 /// Longest name, and one character more.
 constexpr std::size_t kLongestReleaseName = 31;
 constexpr std::size_t kNameTooLong = 32;
+
+/// Bytes of the buffer a manifest is read into.
+constexpr std::size_t kManifestBufferBytes = 4097;
 
 /// The address of the station of the version tests, and its text.
 constexpr std::array<std::uint8_t, 4> kStationBytes{192, 168, 1, 20};

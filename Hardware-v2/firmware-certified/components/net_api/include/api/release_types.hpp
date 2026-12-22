@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9170-4278-E652-50FB
+// uses-cert: stamp-file GOLD 1D67-87FA-6FA2-D381
 /// @file
 /// The checked values that describe a release: each one can only be built
 /// from text or bytes that pass its rules.
@@ -17,7 +17,7 @@
 namespace api {
 
 /// The SHA-256 of a whole image file.
-// uses-cert: stamp GOLD 6F7B-B50F-F8CF-3C9D
+// uses-cert: stamp GOLD 438F-972C-5D99-ED8E
 class ImageDigest {
 public:
     /// The digest of these 32 bytes.
@@ -33,6 +33,13 @@ public:
 
     /// The 64 lowercase hexadecimal digits.
     [[nodiscard]] std::string hex() const;
+
+    /// The 32 bytes.
+    // uses-cert: stamp GOLD FBF6-1DB6-92FC-B6FE
+    [[nodiscard]] const core::Sha256Digest& digest() const noexcept
+    {
+        return digest_;
+    }
 
     /// Same bytes.
     [[nodiscard]] bool operator==(const ImageDigest&) const = default;
@@ -107,7 +114,7 @@ enum class BoardModel : std::uint8_t { DigiRadioV2 };
 
 /// An HTTPS URL of the project site. No other host, scheme, user or port
 /// can be built, nor a path that climbs out of its folder.
-// uses-cert: stamp GOLD 52C4-FBB1-AB35-EC68
+// uses-cert: stamp GOLD 9C6C-47BB-BE63-53C9
 class SiteUrl {
 public:
     /// Any path of the site.
@@ -116,6 +123,9 @@ public:
     /// A file of the release folder.
     [[nodiscard]] static std::optional<SiteUrl> ofRelease(
         std::string_view text);
+
+    /// Where the release manifest is published.
+    [[nodiscard]] static SiteUrl manifest();
 
     /// The whole URL.
     // uses-cert: stamp GOLD EFEB-5B52-7529-1263

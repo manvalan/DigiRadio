@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7A08-7D71-B989-CB08
+// uses-cert: stamp-file GOLD 8D6F-375F-704C-7EA4
 /// @file
 /// The rules of the values of a release.
 
@@ -60,7 +60,7 @@ bool isSitePath(std::string_view path)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 1A77-E044-BD42-178A
+// uses-cert: stamp GOLD F555-6C17-1CF6-2EED
 std::optional<ImageDigest> ImageDigest::fromHex(std::string_view text)
 {
     std::array<std::uint8_t, core::Sha256Tag::kLength> raw{};
@@ -78,7 +78,7 @@ std::optional<ImageDigest> ImageDigest::fromHex(std::string_view text)
     return ImageDigest{core::Sha256Digest{raw}};
 }
 
-// uses-cert: stamp GOLD 46F2-1594-3349-133E
+// uses-cert: stamp GOLD A509-A94A-D343-5720
 std::string ImageDigest::hex() const
 {
     std::string text;
@@ -114,7 +114,7 @@ std::optional<BoardModel> boardOfName(std::string_view name)
     return BoardModel::DigiRadioV2;
 }
 
-// uses-cert: stamp GOLD C6CB-34DC-89F5-EC95
+// uses-cert: stamp GOLD B054-710E-3498-7BC3
 std::optional<SiteUrl> SiteUrl::make(std::string_view text)
 {
     if (!text.starts_with(kSiteOrigin) ||
@@ -124,7 +124,7 @@ std::optional<SiteUrl> SiteUrl::make(std::string_view text)
     return SiteUrl(std::string(text));
 }
 
-// uses-cert: stamp GOLD 2075-FEDC-3769-FF51
+// uses-cert: stamp GOLD 5CA6-2ACD-3E7E-2885
 std::optional<SiteUrl> SiteUrl::ofRelease(std::string_view text)
 {
     const std::size_t folder = kSiteOrigin.size() - 1;
@@ -134,6 +134,12 @@ std::optional<SiteUrl> SiteUrl::ofRelease(std::string_view text)
         return std::nullopt;
     }
     return make(text);
+}
+
+// uses-cert: stamp GOLD 7252-C369-B038-A7A1
+SiteUrl SiteUrl::manifest()
+{
+    return SiteUrl(std::string(kManifestUrl));
 }
 
 }  // namespace api

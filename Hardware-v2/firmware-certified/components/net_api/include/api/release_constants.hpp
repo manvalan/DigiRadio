@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D5AE-EF52-137D-550E
+// uses-cert: stamp-file GOLD FF95-175E-BC27-5E1A
 /// @file
 /// Where releases are published and the limits of what is published there.
 #pragma once
@@ -21,6 +21,14 @@ constexpr std::string_view kReleaseFolder = "/firmware/v2/";
 
 /// Path of the release manifest on the site.
 constexpr std::string_view kManifestPath = "/firmware/v2/manifest.json";
+
+/// Whole URL of the manifest: the origin and the path above.
+constexpr std::string_view kManifestUrl =
+    "https://digiradio.michelebigi.it/firmware/v2/manifest.json";
+
+/// Project of this firmware, as the project() call of its CMakeLists.txt
+/// names it.
+constexpr std::string_view kReleaseProjectName = "digiradio_certified";
 
 /// Longest manifest accepted.
 constexpr core::Size<core::bytes> kManifestMaxBytes{4096};

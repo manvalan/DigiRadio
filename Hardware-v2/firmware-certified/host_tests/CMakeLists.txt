@@ -1598,6 +1598,7 @@ add_library(net_api
   ../components/net_api/src/bluetooth_long_endpoints.cpp
   ../components/net_api/src/release_types.cpp
   ../components/net_api/src/release_manifest.cpp
+  ../components/net_api/src/site_approval.cpp
   ../components/net_api/src/route_features.cpp
   ../components/net_api/src/safe_ap_name.cpp
   ../components/net_api/src/version_codec.cpp
@@ -1613,6 +1614,10 @@ add_test(NAME release_types_tests COMMAND release_types_tests)
 add_executable(release_manifest_tests net_api/release_manifest_tests.cpp)
 target_link_libraries(release_manifest_tests PRIVATE net_api GTest::gtest_main)
 add_test(NAME release_manifest_tests COMMAND release_manifest_tests)
+
+add_executable(site_approval_tests net_api/site_approval_tests.cpp)
+target_link_libraries(site_approval_tests PRIVATE net_api GTest::gtest_main)
+add_test(NAME site_approval_tests COMMAND site_approval_tests)
 
 add_executable(route_features_tests net_api/route_features_tests.cpp)
 target_link_libraries(route_features_tests PRIVATE net_api GTest::gtest_main)
