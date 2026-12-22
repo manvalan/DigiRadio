@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F679-3CD8-DF2B-4F77
+// uses-cert: stamp-file GOLD 4DBC-D92B-59D5-1EFE
 /// @file
 /// Session that streams one firmware image into an OTA slot.
 #pragma once
@@ -30,15 +30,15 @@ enum class OtaSessionError {
 /// Any error that ends the transfer aborts the sink and leaves the session
 /// Aborted: no further bytes reach the sink. A session is used once; a new
 /// transfer needs a new session.
-// uses-cert: stamp GOLD F159-E7CF-7E5F-6CF2
+// uses-cert: stamp GOLD 0F72-4596-FFAD-3246
 class OtaSession {
 public:
     /// Binds the session to the sink and to the size of the target slot.
-    OtaSession(IOtaSink& sink, std::size_t slotCapacity) noexcept;
+    OtaSession(IOtaSink& sink, core::Size<core::bytes> slotCapacity) noexcept;
 
-    /// Starts a transfer of declaredSize bytes into the given slot.
+    /// Starts a transfer of declaredSize into the given slot.
     [[nodiscard]] std::expected<void, OtaSessionError> start(
-        std::uint8_t slot, std::size_t declaredSize);
+        SlotNumber slot, core::Size<core::bytes> declaredSize);
 
     /// Stores the next block; it must not go past the declared size.
     [[nodiscard]] std::expected<void, OtaSessionError> push(
@@ -54,20 +54,20 @@ public:
     [[nodiscard]] OtaState state() const noexcept;
 
     /// Bytes pushed so far.
-    [[nodiscard]] std::size_t received() const noexcept;
+    [[nodiscard]] core::Size<core::bytes> received() const noexcept;
 
 private:
     [[nodiscard]] std::expected<void, OtaSessionError> checkDeclaredSize(
-        std::size_t declaredSize) const noexcept;
+        core::Size<core::bytes> declaredSize) const noexcept;
     [[nodiscard]] std::expected<void, OtaSessionError> abortWith(
         OtaSessionError reason) noexcept;
     void abortTransfer() noexcept;
 
     IOtaSink& sink_;
-    std::size_t capacity_;
+    core::Size<core::bytes> capacity_;
     OtaState state_;
-    std::size_t declared_;
-    std::size_t received_;
+    core::Size<core::bytes> declared_;
+    core::Size<core::bytes> received_;
 };
 
 }  // namespace boot
