@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 40EA-E458-EA9A-5B09
+// uses-cert: stamp-file GOLD 3B64-BD5B-E45A-7EA0
 /// @file
 /// The one AT command of the BT1058 that is waiting for its answer.
 #pragma once
@@ -7,6 +7,7 @@
 #include <optional>
 
 #include "bt1058/bt_event.hpp"
+#include "core/point.hpp"
 
 namespace bt1058 {
 
@@ -20,6 +21,8 @@ enum class BtCommandOwner {
     Pairing,
     /// The request of audio.
     Audio,
+    /// The periodic query of the A2DP state.
+    Poll,
 };
 
 /// How a command ended.
@@ -44,22 +47,22 @@ struct BtCommandAnswer {
 /// Register of the single AT command in flight: the module does not say
 /// which command an OK or ERROR answers, so only one may wait at a time.
 /// It does no I/O: the caller writes the line on the UART and records it
-/// here, on a monotonic time in 32-bit milliseconds, with wrap. The caller
+/// here, on a monotonic instant. The caller
 /// reads and consumes the answer after every onEvent() and tick(): a later
 /// answer replaces one not consumed.
-// uses-cert: stamp GOLD 7244-2305-EEDE-C5FE
+// uses-cert: stamp GOLD BA6E-3B6D-73BF-6388
 class BtCommandChannel {
 public:
     /// Records that a line of the owner was just written. With a command
     /// already in flight it is not recorded, and counts in rejected().
-    void submit(BtCommandOwner owner, std::uint32_t nowMs) noexcept;
+    void submit(BtCommandOwner owner, core::Instant<core::ms> now) noexcept;
 
     /// Ok and Error end the command in flight; with none in flight they
     /// count in unexpected(). Other lines end nothing.
     void onEvent(const BtEvent& event) noexcept;
 
     /// Ends the command in flight when kBtCommandTimeoutMs have passed.
-    void tick(std::uint32_t nowMs) noexcept;
+    void tick(core::Instant<core::ms> now) noexcept;
 
     /// The answer was taken: forgets it.
     void consumeAnswer() noexcept;
@@ -82,12 +85,12 @@ public:
 
 private:
     /// The command waiting for its answer.
-    // uses-cert: stamp GOLD 8BE0-3516-F461-4D17
+    // uses-cert: stamp GOLD B26F-7944-8694-040D
     struct InFlight {
         /// Who wrote it.
         BtCommandOwner owner;
-        /// When it was written, in ms.
-        std::uint32_t sentMs;
+        /// When it was written.
+        core::Instant<core::ms> sent;
     };
 
     void finish(BtAnswerOutcome outcome) noexcept;
