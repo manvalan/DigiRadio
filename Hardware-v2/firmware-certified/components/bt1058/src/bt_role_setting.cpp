@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 48C7-662C-8E63-B750
+// uses-cert: stamp-file GOLD 6A53-4221-5C23-945A
 /// @file
 /// The command of the role of the BT1058.
 
@@ -16,26 +16,12 @@ namespace {
 /// The settings of the role, in the order of RoleCommand.
 constexpr auto kRoleSettings = std::to_array<BtSetting>({
     {kKeyModeSetting, kModeSource, BtAtCommand::ModeGet,
-     BtAtCommand::ModeSetSource, SettingRestart::ByReboot},
+     BtAtCommand::ModeSetSource},
     {kKeyProfileSetting, kAtProfileReadSource, BtAtCommand::ProfileGet,
-     BtAtCommand::ProfileSetSource,
-     SettingRestart::ByReboot},
+     BtAtCommand::ProfileSetSource},
 });
 
 }  // namespace
-
-// uses-cert: stamp GOLD 399D-EEED-9FFC-1C2F
-void BtRestartBudget::spend(SettingRestart restart) noexcept
-{
-    (restart == SettingRestart::ByItself ? self_ : reboot_) =
-        RestartUse::Spent;
-}
-
-// uses-cert: stamp GOLD 8849-3919-D9DA-135B
-RestartUse BtRestartBudget::use(SettingRestart restart) const noexcept
-{
-    return restart == SettingRestart::ByItself ? self_ : reboot_;
-}
 
 // uses-cert: stamp GOLD 5615-0199-1DF6-267A
 void BtRoleSetting::plan(const ModuleFirmware& firmware) noexcept

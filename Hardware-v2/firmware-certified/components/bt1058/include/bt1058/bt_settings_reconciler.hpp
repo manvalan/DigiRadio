@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6463-376A-FE8D-3BA6
+// uses-cert: stamp-file GOLD D536-0529-A1B7-27DA
 /// @file
 /// Brings the BT1058 to the settings the board needs: asks first, writes
 /// only what differs, reboots at most once for each power-up.
@@ -45,7 +45,7 @@ enum class ReconcileFailure {
 /// Pure state machine over the three settings: no input or output and no
 /// time. The caller writes the lines and tells it what came back. The first
 /// setting is the role, with the command of the firmware given to begin().
-// uses-cert: stamp GOLD 0BEC-ACA6-2EDF-A1A1
+// uses-cert: stamp GOLD BC26-F9BF-B907-200C
 class BtSettingsReconciler {
 public:
     /// Starts, or starts again, from the first setting. The reboot already
@@ -104,7 +104,9 @@ private:
     Round round_;
     ReconcileAction action_ = ReconcileAction::AwaitRestart;
     ReconcileFailure failure_ = ReconcileFailure::None;
-    BtRestartBudget budget_;
+    /// One AT+REBOOT for each power-up, so that a value that does not
+    /// persist is never written in a loop.
+    RestartUse reboot_ = RestartUse::Available;
     BtRoleSetting role_;
 };
 

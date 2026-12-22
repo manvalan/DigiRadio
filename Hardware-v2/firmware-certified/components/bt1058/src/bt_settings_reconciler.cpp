@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1CF9-6C85-D96C-031C
+// uses-cert: stamp-file GOLD 00F8-5681-DEB9-0FD7
 /// @file
 /// Reconciliation of the settings of the BT1058.
 
@@ -16,10 +16,9 @@ namespace {
 
 /// The settings after the role, in the order they are checked.
 constexpr auto kSettings = std::to_array<BtSetting>({
-    {kKeyAuxSetting, kAuxI2s, BtAtCommand::AuxGet, BtAtCommand::AuxSetI2s,
-     SettingRestart::ByReboot},
+    {kKeyAuxSetting, kAuxI2s, BtAtCommand::AuxGet, BtAtCommand::AuxSetI2s},
     {kKeyI2sSetting, kI2sSlave48k, BtAtCommand::I2sGet,
-     BtAtCommand::I2sSetSlave48k, SettingRestart::ByReboot},
+     BtAtCommand::I2sSetSlave48k},
 });
 
 /// The role and the others.
@@ -54,7 +53,7 @@ bool confirms(const BtEvent& event, const BtSetting& setting) noexcept
 
 }  // namespace
 
-// uses-cert: stamp GOLD F943-1081-4E17-0B32
+// uses-cert: stamp GOLD D802-CE68-F941-2D47
 void BtSettingsReconciler::begin(const ModuleFirmware& firmware) noexcept
 {
     role_.plan(firmware);
@@ -65,7 +64,7 @@ void BtSettingsReconciler::begin(const ModuleFirmware& firmware) noexcept
     failure_ = ReconcileFailure::None;
 }
 
-// uses-cert: stamp GOLD DFEF-44C8-519D-CCAB
+// uses-cert: stamp GOLD 941F-A819-6AD2-193D
 void BtSettingsReconciler::markSent() noexcept
 {
     if (action_ != ReconcileAction::Send) {
@@ -74,21 +73,16 @@ void BtSettingsReconciler::markSent() noexcept
     // From here an OK answers this line: a query OK never came.
     round_.queryOk = QueryOk::NotDue;
     action_ = ReconcileAction::AwaitReply;
-    if (round_.step == Step::Reboot) {
-        budget_.spend(SettingRestart::ByReboot);
-    } else if (round_.step == Step::Write &&
-               settingAt(round_.setting, role_).restart ==
-                   SettingRestart::ByItself) {
-        budget_.spend(SettingRestart::ByItself);
-    } else {
+    if (round_.step != Step::Reboot) {
         return;
     }
+    reboot_ = RestartUse::Spent;
     // The restart applies everything written so far.
     round_.changes = Changes::None;
     action_ = ReconcileAction::AwaitRestart;
 }
 
-// uses-cert: stamp GOLD 7154-F533-AFCD-443D
+// uses-cert: stamp GOLD F65D-123F-D09B-0339
 void BtSettingsReconciler::onEvent(const BtEvent& event)
 {
     if (event.kind == BtEventKind::Ok && round_.queryOk == QueryOk::Due) {
@@ -100,7 +94,7 @@ void BtSettingsReconciler::onEvent(const BtEvent& event)
     }
 }
 
-// uses-cert: stamp GOLD 9061-7D3E-B4B0-BA1E
+// uses-cert: stamp GOLD E3BB-FC25-1FA6-2A6E
 void BtSettingsReconciler::onTimeout() noexcept
 {
     if (isWaiting(action_)) {
@@ -112,19 +106,19 @@ void BtSettingsReconciler::onTimeout() noexcept
     }
 }
 
-// uses-cert: stamp GOLD BBC2-B980-B316-BA5E
+// uses-cert: stamp GOLD B426-78C6-EFAC-2742
 void BtSettingsReconciler::newPowerUp() noexcept
 {
     *this = BtSettingsReconciler{};
 }
 
-// uses-cert: stamp GOLD 8CE1-4596-EF46-A0B7
+// uses-cert: stamp GOLD 4C35-0DD7-B1BC-A8AF
 ReconcileAction BtSettingsReconciler::action() const noexcept
 {
     return action_;
 }
 
-// uses-cert: stamp GOLD C1B7-A7ED-AF69-8C00
+// uses-cert: stamp GOLD 3240-9322-1D7E-006F
 std::string_view BtSettingsReconciler::lineToSend() const noexcept
 {
     if (action_ != ReconcileAction::Send) {
@@ -137,13 +131,13 @@ std::string_view BtSettingsReconciler::lineToSend() const noexcept
     return atLine(round_.step == Step::Query ? setting.get : setting.set);
 }
 
-// uses-cert: stamp GOLD 8838-2622-24F0-073B
+// uses-cert: stamp GOLD 517B-2E0C-1AF9-CF67
 ReconcileFailure BtSettingsReconciler::failure() const noexcept
 {
     return failure_;
 }
 
-// uses-cert: stamp GOLD 4F6C-DB0B-46E6-31D4
+// uses-cert: stamp GOLD CA1A-F4BF-675F-871E
 void BtSettingsReconciler::takeReply(const BtEvent& event)
 {
     const BtSetting& setting = settingAt(round_.setting, role_);
@@ -160,7 +154,7 @@ void BtSettingsReconciler::takeReply(const BtEvent& event)
     round_.queryOk = QueryOk::Due;
     if (event.text == setting.expected) {
         advance();
-    } else if (budget_.use(setting.restart) == RestartUse::Spent) {
+    } else if (reboot_ == RestartUse::Spent) {
         fail(ReconcileFailure::NotPersisted);
     } else {
         round_.step = Step::Write;
@@ -168,7 +162,7 @@ void BtSettingsReconciler::takeReply(const BtEvent& event)
     }
 }
 
-// uses-cert: stamp GOLD E81E-DDC2-C543-DDEB
+// uses-cert: stamp GOLD 0D1C-03A1-E382-5D7A
 void BtSettingsReconciler::takeRefusal() noexcept
 {
     // Only the role has another command to try.
@@ -184,7 +178,7 @@ void BtSettingsReconciler::takeRefusal() noexcept
     }
 }
 
-// uses-cert: stamp GOLD 54B1-0CE7-2157-B541
+// uses-cert: stamp GOLD AE78-D373-3CE1-F39F
 void BtSettingsReconciler::advance() noexcept
 {
     ++round_.setting;
@@ -202,7 +196,7 @@ void BtSettingsReconciler::advance() noexcept
     }
 }
 
-// uses-cert: stamp GOLD 41DC-383A-A6BC-2D1B
+// uses-cert: stamp GOLD FFF2-F825-218B-BBFB
 void BtSettingsReconciler::fail(ReconcileFailure reason) noexcept
 {
     action_ = ReconcileAction::Failed;
