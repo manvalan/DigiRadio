@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 072F-56B7-F6A5-396B
+// uses-cert: stamp-file GOLD 9CA1-57CD-5C7B-0AAA
 /// @file
 /// Host tests of the read-only check of U14 in the DSP task.
 
@@ -95,7 +95,7 @@ TEST(U14Service, AudioCommandsAreBusyWhileReading)
 }
 
 /// One read at a time; an update or the bridge refuse without any traffic.
-// uses-cert: stamp GOLD 5CDB-1B48-EBB1-2F0F
+// uses-cert: stamp GOLD 08A3-EFF8-B572-3CCB
 TEST(U14Service, ARequestIsRefusedWithoutTraffic)
 {
     Running bench;
@@ -103,6 +103,8 @@ TEST(U14Service, ARequestIsRefusedWithoutTraffic)
     EXPECT_EQ(bench.request().error(), U14Refusal::UpdateRunning);
     bench.others.ota.receiving = false;
     bench.others.bridge.now = dsp::BridgeState::Listening;
+    EXPECT_EQ(bench.request().error(), U14Refusal::BridgeActive);
+    bench.others.bridge.now = dsp::BridgeState::Connected;
     EXPECT_EQ(bench.request().error(), U14Refusal::BridgeActive);
     bench.others.bridge.now = dsp::BridgeState::Closed;
     bench.dsp.board.power.switchOff();
