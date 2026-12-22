@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 81E2-3FC7-11FE-01A1
+// uses-cert: stamp-file GOLD D702-F092-1893-D158
 /// @file
 /// Fields of the health card, in the order the endpoint sends them.
 
@@ -7,7 +7,6 @@
 #include <array>
 #include <cstddef>
 #include <cstdint>
-#include <optional>
 #include <string>
 #include <string_view>
 #include <utility>
@@ -265,26 +264,14 @@ void addAppMembers(JsonObjectBuilder& json, const AppIdentity& identity)
     json.addLiteral(kJsonChipsField, chipsText(identity.chips));
 }
 
-/// The value of a section, or null when it cannot be written.
-// uses-cert: stamp GOLD D738-7CFB-213B-5C4A
-std::string sectionValue(const IHealthSection& section)
-{
-    std::optional<std::string> value = section.renderValue();
-    if (!value.has_value() || value->empty() ||
-        value->size() > kMaxHealthSectionBytes) {
-        return kJsonNull;
-    }
-    return std::move(*value);
-}
-
 /// Writes the member of one section, as null when its value would take the
 /// body past the limit once the reserved bytes are kept.
-// uses-cert: stamp GOLD CF81-9ADF-D552-B2E9
+// uses-cert: stamp GOLD 1F44-4EC2-1AA1-BB36
 void addSection(JsonObjectBuilder& json, const IHealthSection& section,
                 std::size_t reserved)
 {
     const std::string_view name = section.name();
-    std::string value = sectionValue(section);
+    std::string value = healthValueOrNull(section, kMaxHealthSectionBytes);
     const std::size_t member = quoteJsonText(name).size() +
                                sizeof(kJsonNameSeparator) - 1 +
                                sizeof(kJsonFieldSeparator) - 1 + value.size();
