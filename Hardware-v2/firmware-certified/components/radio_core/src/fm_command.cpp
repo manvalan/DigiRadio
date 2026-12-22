@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7F80-CC27-A014-9783
+// uses-cert: stamp-file GOLD D408-F55C-1B6E-42A2
 /// @file
 /// Bytes of the FM commands.
 
@@ -8,12 +8,13 @@
 
 namespace radio {
 
-// uses-cert: stamp GOLD 4982-5BDE-82CD-3B94
-SiCommand fmTuneFreq(const FmFrequency& frequency) noexcept
+// uses-cert: stamp GOLD 36DC-4CCF-76FC-B314
+SiCommand fmTuneFreq(const FmFrequency& frequency,
+                     AntennaCapacitor capacitor) noexcept
 {
     SiCommand command = withArg1(kOpFmTuneFreq, kNoArgument);
     appendLe16(command, frequency.chipUnits());
-    appendLe16(command, kFmAntCapAuto);
+    appendLe16(command, capacitor.chipValue());
     command.append(kFmProgramId);
     return command;
 }

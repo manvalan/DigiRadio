@@ -1,5 +1,6 @@
 idf_component_register(
-    SRCS "src/si_command.cpp" "src/si_reply.cpp" "src/si_read.cpp"
+    SRCS "src/si_command.cpp" "src/xtal_record.cpp" "src/crystal_resolver.cpp"
+         "src/crystal_settings.cpp" "src/crystal_math.cpp" "src/si_reply.cpp" "src/si_read.cpp"
          "src/cts_waiter.cpp" "src/si_transport.cpp"
          "src/image_verifier.cpp" "src/store_image_source.cpp"
          "src/image_store_header.cpp" "src/image_crc32.cpp"
@@ -19,7 +20,9 @@ idf_component_register(
          "src/health_box.cpp"
          "src/radio_service.cpp"
          "src/command_runner.cpp"
-         "src/band_switch.cpp"
+         "src/band_switch.cpp" "src/radio_hardware.cpp"
+         "src/radio_desk.cpp" "src/offset_sampler.cpp" "src/crystal_measurement.cpp"
+         "src/crystal_apply.cpp" "src/crystal_calibrator.cpp"
          "src/radio_tuners.cpp"
          "src/store_inspector.cpp"
          "src/radio_brief.cpp" "src/beating_delay.cpp"

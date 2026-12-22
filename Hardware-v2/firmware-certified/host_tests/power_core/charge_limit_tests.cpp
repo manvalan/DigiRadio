@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1422-CB99-21E4-9274
+// uses-cert: stamp-file GOLD EDBE-8965-6F76-E807
 /// @file
 /// Host tests of the charge current limit.
 
@@ -76,4 +76,10 @@ TEST(ChargeLimit, OneAboveTheMaximumIsRefused)
 TEST(ChargeLimit, ChipDefaultCurrentIsRefused)
 {
     expectRefused(power_test::kChipDefaultChargeMa);
+}
+
+// uses-cert: stamp GOLD 4F8D-2757-B692-8B84
+TEST(ChargeLimit, ANegativeRequestIsRefused)
+{
+    expectRefused(-power_test::kOneStepMa);
 }

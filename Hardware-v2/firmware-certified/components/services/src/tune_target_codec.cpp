@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9BE9-F0C6-31B2-D497
+// uses-cert: stamp-file GOLD DCF6-3CB1-4B28-05C0
 /// @file
 /// Byte layout of a stored tuning target.
 
@@ -30,11 +30,11 @@ void appendOptionalWord(std::vector<std::uint8_t>& out,
 }
 
 /// Appends the band, the value and the two optional DAB fields.
-// uses-cert: stamp GOLD C63B-302C-7940-B891
+// uses-cert: stamp GOLD 1853-030D-040F-BB21
 void appendDab(std::vector<std::uint8_t>& out, const DabTarget& target)
 {
     out.push_back(static_cast<std::uint8_t>(radio::Band::Dab));
-    core::appendU32Le(out, target.channel.index());
+    core::appendU32Le(out, target.channel.index().value());
     appendOptionalWord(out, target.serviceId);
     appendOptionalWord(out, target.componentId);
 }

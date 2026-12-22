@@ -1,17 +1,18 @@
-// uses-cert: stamp-file GOLD 3BE7-BE2D-7045-3A1E
+// uses-cert: stamp-file GOLD 3261-9CB3-46E6-F30B
 /// @file
 /// Properties of the FM firmware.
 #pragma once
 
 #include <utility>
 
+#include "radio/property_units.hpp"
 #include "radio/fm_settings.hpp"
 #include "radio/property.hpp"
 
 namespace radio {
 
 /// Makes the properties of the FM firmware.
-// uses-cert: stamp GOLD F43B-F7BF-BC27-263C
+// uses-cert: stamp GOLD 94E1-8EC7-7936-5F81
 class FmProperties {
 public:
     /// Lower limit of the seek, in the units of the chip.
@@ -73,20 +74,22 @@ public:
     }
 
     /// Valid station SNR.
-    // uses-cert: stamp GOLD 8F75-378D-53A0-A70E
+    // uses-cert: stamp GOLD 0C02-03BB-DEEB-7321
     [[nodiscard]] static constexpr Property validSnr(FmValidSnr snr) noexcept
     {
-        return {PropertyId::FmValidSnr, PropertyValue{snr.threshold.count}};
+        const auto level =
+            static_cast<std::uint16_t>(snr.threshold.value());
+        return {PropertyId::FmValidSnr, PropertyValue{level}};
     }
 
 private:
     /// A frequency in the 10 kHz units of the chip.
-    // uses-cert: stamp GOLD 429E-A832-57BB-ADC4
+    // uses-cert: stamp GOLD 1A0B-3206-98EA-A039
     [[nodiscard]] static constexpr PropertyValue chipUnits(
         KiloHertz frequency) noexcept
     {
-        return PropertyValue{static_cast<std::uint16_t>(frequency.count /
-                                                        kFmChipUnitKhz)};
+        return PropertyValue{static_cast<std::uint16_t>(frequency.value() /
+                                          kFmChipUnitKhz)};
     }
 };
 

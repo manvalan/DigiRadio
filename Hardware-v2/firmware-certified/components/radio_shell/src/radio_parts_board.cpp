@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9E63-2156-0B87-C22B
+// uses-cert: stamp-file GOLD CC75-4019-FFA4-307A
 /// @file
 /// The groups a RadioStack is made of.
 
@@ -19,7 +19,7 @@ RadioLines::RadioLines(const RadioBoardSeams& board)
 {
 }
 
-// uses-cert: stamp GOLD 7B08-4A62-8254-3FCF
+// uses-cert: stamp GOLD BE17-D922-C1A7-1F6F
 RadioPace::RadioPace(const RadioSystemSeams& system)
     : clock(system.timer),
       delay(system.ticks),
@@ -28,9 +28,9 @@ RadioPace::RadioPace(const RadioSystemSeams& system)
 {
 }
 
-// uses-cert: stamp GOLD F9F1-8327-5445-6A3B
+// uses-cert: stamp GOLD 3A77-2FEF-B4D8-3340
 RadioChip::RadioChip(const RadioBoardSeams& board, RadioLines& lines,
-                     RadioPace& pace)
+                     RadioPace& pace, const radio::CrystalSettings& crystal)
     : flash(board.flash),
       images(flash),
       cts(lines.spi, pace.clock, pace.beating, &board.intb),
@@ -39,15 +39,16 @@ RadioChip::RadioChip(const RadioBoardSeams& board, RadioLines& lines,
       setup(transport),
       loader({transport, lines.rstb, pace.beating, pace.clock, setup},
              images.images(),
-             {kXtalIbias, kXtalHz, kXtalCtun})
+             crystal)
 {
 }
 
-// uses-cert: stamp GOLD F54B-D1D5-CB35-4120
+// uses-cert: stamp GOLD EEC0-2997-4EF8-2307
 RadioFront::RadioFront(radio::RadioService& service, RadioPace& pace,
                        IRadioSignals& signals)
     : mailbox(signals, pace.clock),
       tuner({mailbox, service, lists, pace.clock}),
+      calibration(mailbox, pace.clock),
       task({service, mailbox, lists, pace.clock})
 {
 }

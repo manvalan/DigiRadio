@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD ED8B-964F-3D35-0370
+// uses-cert: stamp-file GOLD 5D72-C3C2-F925-1720
 /// @file
 /// Host tests of the periodic power status.
 
@@ -112,6 +112,31 @@ public:
         gauge.push_back(reading);
         atMs = nowMs;
     }
+};
+
+/// Notes REG01 as it is when the monitor hands over a charger reading.
+// uses-cert: stamp GOLD 2B81-F6AA-85DA-895F
+class ChargeConfigWitness final : public power::IChargerObserver {
+public:
+    /// What REG01 held at the latest notification.
+    std::optional<std::uint8_t> seen;
+
+    /// Looks at the registers behind the bus.
+    // uses-cert: stamp GOLD E19F-D9E6-8423-4195
+    explicit ChargeConfigWitness(power_test::RecordingI2cBus& bus) noexcept
+        : bus_{bus}
+    {
+    }
+
+    // uses-cert: stamp GOLD 6600-7470-EAF0-30E2
+    void onStatus(const platform::PlatformResult<power::ChargerStatus>&,
+                  std::uint32_t) override
+    {
+        seen = bus_.byteAt(power::kRegPowerOnConfig);
+    }
+
+private:
+    power_test::RecordingI2cBus& bus_;
 };
 
 }  // namespace
@@ -323,4 +348,17 @@ TEST(PowerMonitorObservers, AreToldWhyAReadingFailed)
     EXPECT_EQ(recorder.charger.at(0).error(), PlatformError::Nack);
     ASSERT_FALSE(recorder.gauge.at(0).has_value());
     EXPECT_EQ(recorder.gauge.at(0).error(), PlatformError::WrongDevice);
+}
+
+// uses-cert: stamp GOLD 2651-26D2-3315-6ABC
+TEST(PowerMonitorObservers, AreToldAfterTheChargeHasBeenSet)
+{
+    MonitorRig rig;
+    ASSERT_TRUE(rig.charger.configureSafeCharge(
+        *power::ChargeLimit::make(power::kMaxCharge)));
+    rig.fitment.value = power::BatteryFitted::Yes;
+    ChargeConfigWitness witness{rig.bus};
+    rig.monitor.observe({&witness, nullptr});
+    ASSERT_TRUE(rig.monitor.poll(kStartMs).has_value());
+    EXPECT_EQ(witness.seen, power_test::kChargingConfigByte);
 }

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1344-C175-307D-680D
+// uses-cert: stamp-file GOLD 76A0-AE1E-D2D6-6B12
 /// @file
 /// Callers that submit and time out while a radio thread executes; run under
 /// ThreadSanitizer too.
@@ -21,7 +21,7 @@ using std::chrono::milliseconds;
 namespace values = radio_shell_test;
 
 /// A binary signal.
-// uses-cert: stamp GOLD E3AA-6E5E-77A1-B026
+// uses-cert: stamp GOLD 5A54-E712-9484-0C08
 class Flag {
 public:
     // uses-cert: stamp GOLD 3FFA-2532-F2D1-4FB2
@@ -32,11 +32,11 @@ public:
         changed_.notify_all();
     }
 
-    // uses-cert: stamp GOLD 6DEA-1E35-E591-AA95
-    void wait(radio::WaitMs most)
+    // uses-cert: stamp GOLD 80E0-0349-2381-DD23
+    void wait(core::Delay<core::ms> most)
     {
         std::unique_lock lock(mutex_);
-        changed_.wait_for(lock, milliseconds(most.count),
+        changed_.wait_for(lock, milliseconds(most.value()),
                           [this] { return raised_; });
         raised_ = false;
     }
@@ -48,15 +48,15 @@ private:
 };
 
 /// Signals and clock of the build machine.
-// uses-cert: stamp GOLD 51E4-ADCC-E287-9D71
+// uses-cert: stamp GOLD CB7B-398E-D9C8-6DE7
 class ThreadSignals final : public radio_shell::IRadioSignals,
-                            public radio::IClockMs {
+                            public core::IMonotonicClock {
 public:
     // uses-cert: stamp GOLD 404B-EFE0-35E1-895B
     void raiseWork() override { work_.raise(); }
 
-    // uses-cert: stamp GOLD 5E69-7ECF-6828-5E62
-    void waitWork(radio::WaitMs most) override { work_.wait(most); }
+    // uses-cert: stamp GOLD 3F36-EA8D-DA7B-B6FB
+    void waitWork(core::Delay<core::ms> most) override { work_.wait(most); }
 
     // uses-cert: stamp GOLD 9AF2-421A-4430-826E
     void raiseReply(radio_shell::ReplySlot slot) override
@@ -64,18 +64,19 @@ public:
         replies_[static_cast<std::size_t>(slot)].raise();
     }
 
-    // uses-cert: stamp GOLD 3C6F-31AB-F3EE-DA5D
-    void waitReply(radio_shell::ReplySlot slot, radio::WaitMs most) override
+    // uses-cert: stamp GOLD 0DA8-A9A7-C16C-9D1B
+    void waitReply(radio_shell::ReplySlot slot,
+                   core::Delay<core::ms> most) override
     {
         replies_[static_cast<std::size_t>(slot)].wait(most);
     }
 
-    // uses-cert: stamp GOLD 6EE5-0A0F-7E59-947C
-    [[nodiscard]] std::uint64_t nowMs() const override
+    // uses-cert: stamp GOLD AD0B-DF4F-A0AD-41D1
+    [[nodiscard]] core::Instant<core::ms> now() const override
     {
         const auto since = std::chrono::steady_clock::now() - start_;
-        return static_cast<std::uint64_t>(
-            std::chrono::duration_cast<milliseconds>(since).count());
+        return core::Instant<core::ms>{core::fromChrono<core::ms>(
+            std::chrono::duration_cast<milliseconds>(since))};
     }
 
 private:
@@ -86,7 +87,7 @@ private:
 };
 
 /// The mailbox shared by the threads, and what they counted.
-// uses-cert: stamp GOLD 2F40-6892-5385-8489
+// uses-cert: stamp GOLD 5A63-5AAD-7286-2302
 struct Race {
     ThreadSignals signals;
     radio_shell::RadioMailbox mailbox{signals, signals};
@@ -95,11 +96,12 @@ struct Race {
     std::atomic<bool> done = false;
 
     /// The radio task: some commands are slow.
-    // uses-cert: stamp GOLD 3F37-D027-ED1C-2F2E
+    // uses-cert: stamp GOLD ED5D-CB75-D1E8-2153
     void serve()
     {
         while (!done) {
-            const auto taken = mailbox.take({values::kTakeWaitMs});
+            const auto taken = mailbox.take(
+                core::Delay<core::ms>{values::kTakeWaitMs});
             if (!taken) {
                 continue;
             }
@@ -112,12 +114,13 @@ struct Race {
     }
 
     /// A caller with this patience.
-    // uses-cert: stamp GOLD F277-A803-F456-C5FB
+    // uses-cert: stamp GOLD 89D9-6DCE-84AC-3175
     void call(std::uint32_t patienceMs)
     {
         for (std::size_t sent = 0; sent < values::kRequestsEach; ++sent) {
             const auto reply = mailbox.submit(
-                radio::command::Refresh{}, {signals.nowMs() + patienceMs});
+                radio::command::Refresh{},
+                signals.now() + core::Delay<core::ms>{patienceMs});
             answered += reply.has_value() ? 1 : 0;
         }
     }

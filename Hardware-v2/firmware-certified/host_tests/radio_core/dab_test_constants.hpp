@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9135-8F2C-50A2-F432
+// uses-cert: stamp-file GOLD 329F-3974-9C1E-4774
 /// @file
 /// Values that the DAB host tests expect, written from the legacy driver
 /// and the Band III plan, not from the code under test.
@@ -9,6 +9,9 @@
 #include <cstdint>
 #include <string_view>
 
+#include "core/quantity.hpp"
+#include "radio/dab_channel.hpp"
+#include "radio/dab_service_list.hpp"
 namespace radio_test {
 
 /// First and last channel of the Band III plan.
@@ -17,13 +20,18 @@ constexpr std::size_t kLastIndex = 37;
 constexpr std::size_t kPastLastIndex = 38;
 constexpr std::string_view kFirstName = "5A";
 constexpr std::string_view kLastName = "13F";
-constexpr std::uint32_t kFirstKhz = 174928;
-constexpr std::uint32_t kLastKhz = 239200;
+constexpr core::Frequency<core::kHz> kFirstKhz{174928};
+constexpr core::Frequency<core::kHz> kLastKhz{239200};
 
 /// DAB_TUNE_FREQ of the last channel: opcode, injection 0, index 37, 0,
 /// antenna capacitor 0 (automatic) as 16 bits.
 constexpr std::array<std::uint8_t, 6> kTuneLastBytes = {
     0xB0, 0x00, 37, 0x00, 0x00, 0x00};
+
+/// The same with ANTCAP 100 in its two bytes, low first.
+constexpr std::uint16_t kDabForcedAntCap = 100;
+constexpr std::array<std::uint8_t, 6> kTuneLastForcedBytes = {
+    0xB0, 0x00, 37, 0x00, 100, 0x00};
 
 /// DAB_DIGRAD_STATUS with STC_ACK (bit 0) and without it.
 constexpr std::array<std::uint8_t, 2> kDigradAckBytes = {0xB2, 0x01};
@@ -33,8 +41,8 @@ constexpr std::array<std::uint8_t, 2> kDigradKeepBytes = {0xB2, 0x00};
 constexpr std::array<std::uint8_t, 2> kServiceListBytes = {0x80, 0x00};
 
 /// A service and one of its components.
-constexpr std::uint32_t kServiceId = 0x12345678;
-constexpr std::uint32_t kComponentId = 0x0000ABCD;
+constexpr radio::DabServiceId kServiceId{0x12345678};
+constexpr radio::DabComponentId kComponentId{0x0000ABCD};
 
 /// START (0x81) and STOP (0x82) of that audio service: SERTYPE 0, two zero
 /// bytes, service id and component id, little-endian.
@@ -73,11 +81,11 @@ constexpr std::array<std::uint8_t, 17> kShortDigradReply = {
 
 /// Values written in kDigradReply.
 constexpr std::int8_t kRssi = -20;
-constexpr std::int8_t kSnr = -3;
-constexpr std::uint8_t kFicQuality = 90;
-constexpr std::uint8_t kCnr = 25;
+constexpr core::Level<core::dB> kSnr{-3};
+constexpr core::Ratio<core::percent> kFicQuality{90};
+constexpr core::Level<core::dB> kCnr{25};
 constexpr std::uint16_t kFibErrors = 0x0102;
-constexpr std::uint8_t kTunedIndex = 37;
+constexpr radio::DabChannelIndex kTunedIndex{37};
 
 /// Service list payloads from RESP4: SIZE (of the whole payload), version,
 /// number of services, three padding bytes, then the services.
@@ -129,12 +137,13 @@ constexpr std::array<std::uint8_t, 36> kCutComponents = {
     0x05, 0x00, 0x00, 0x00};
 
 /// What kTwoServices holds.
-constexpr std::uint32_t kFirstServiceId = 0xD2201234;
-constexpr std::uint32_t kSecondServiceId = 0x00005678;
-constexpr std::uint8_t kFirstServiceType = 1;
+constexpr radio::DabServiceId kFirstServiceId{0xD2201234};
+constexpr radio::DabServiceId kSecondServiceId{0x00005678};
+constexpr radio::DabServiceType kFirstServiceType{1};
 constexpr std::string_view kFirstLabel = "Radio Uno";
 constexpr std::string_view kSecondLabel = "Sixteen chars ok";
-constexpr std::array<std::uint16_t, 2> kFirstComponents = {0x0005, 0x1234};
+constexpr std::array<radio::DabComponentId, 2> kFirstComponents = {
+    radio::DabComponentId{0x0005}, radio::DabComponentId{0x1234}};
 
 /// Header of a list of `count` services without components, and the sizes
 /// that go with 32 and 33 of them (8 + count * 24).

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DEE1-18EF-4926-3C8D
+// uses-cert: stamp-file GOLD EC97-222E-40A2-9CA8
 /// @file
 /// A flash chip that holds the fake image store where the board keeps it.
 #pragma once
@@ -8,22 +8,24 @@
 
 #include "../radio_core/fake_flash_reader.hpp"
 #include "boot_shell/esp_constants.hpp"
-#include "radio/image_store_constants.hpp"
+#include "core/flash_map.hpp"
 #include "radio_shell/flash_chip_api.hpp"
 
 namespace radio_shell_test {
 
 /// Serves the store of the legacy firmware at its flash address.
-// uses-cert: stamp GOLD 5A43-5E55-07A1-381D
+// uses-cert: stamp GOLD E32C-0AD3-9DF3-45EF
 class StoreChipApi final : public radio_shell::IFlashChipApi {
 public:
     /// Reads of the store, by absolute address.
-    // uses-cert: stamp GOLD CDA6-C485-6360-3F82
+    // uses-cert: stamp GOLD 0344-C091-1DED-64AC
     [[nodiscard]] boot_shell::EspCode readChip(
-        std::uint32_t address, std::span<std::uint8_t> out) const override
+        core::FlashOffset address,
+        std::span<std::uint8_t> out) const override
     {
-        const auto got =
-            store.read(address - radio::kStoreFlashOffset, out);
+        const auto got = store.read(
+            radio::StoreOffset{address - core::kImageStoreRegion.start()},
+            out);
         return got ? boot_shell::kEspOk : boot_shell::kEspOk + 1;
     }
 

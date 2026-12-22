@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8C2F-7CFC-AE30-16EC
+// uses-cert: stamp-file GOLD 3723-1B29-0A3F-8AA4
 /// @file
 /// Properties of the audio output of the chip.
 #pragma once
@@ -6,22 +6,23 @@
 #include <expected>
 #include <utility>
 
-#include "radio/property.hpp"
 #include "radio/property_units.hpp"
+#include "radio/property.hpp"
+#include "core/quantity.hpp"
 #include "radio/radio_error.hpp"
 
 namespace radio {
 
 /// A sample rate the audio bus runs at.
-// uses-cert: stamp GOLD D221-2D64-668C-A0A3
+// uses-cert: stamp GOLD 47C8-2835-0B1D-38BA
 class AudioSampleRate {
 public:
     /// Accepts the rate of the DSP bus only; BadArgument otherwise.
-    // uses-cert: stamp GOLD 6F52-A349-BFB3-11DF
+    // uses-cert: stamp GOLD E26F-6D3B-0417-0AA7
     [[nodiscard]] static constexpr RadioResult<AudioSampleRate> make(
         Hertz rate) noexcept
     {
-        if (rate.count != kBusSampleRateHz) {
+        if (rate.value() != kBusSampleRateHz) {
             return std::unexpected(RadioError::BadArgument);
         }
         return AudioSampleRate{rate};
@@ -74,7 +75,7 @@ private:
 };
 
 /// Makes the properties of the digital and audio output.
-// uses-cert: stamp GOLD 578A-2C02-268A-F8EF
+// uses-cert: stamp GOLD ADA5-0BF8-85BF-C4D7
 class DigitalAudioProperties {
 public:
     /// The chip is I2S slave: the DSP drives the clocks.
@@ -94,13 +95,13 @@ public:
     }
 
     /// Sample rate of the I2S port.
-    // uses-cert: stamp GOLD AFD1-E6AD-D616-C008
+    // uses-cert: stamp GOLD 4219-7D1C-FE16-F401
     [[nodiscard]] static constexpr Property sampleRate(
         AudioSampleRate rate) noexcept
     {
         return {PropertyId::DigitalOutputSampleRate,
                 PropertyValue{
-                    static_cast<std::uint16_t>(rate.hertz().count)}};
+                    static_cast<std::uint16_t>(rate.hertz().value())}};
     }
 
     /// Pins that are switched on.

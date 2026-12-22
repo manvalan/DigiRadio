@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6D96-0FFE-F8A0-6944
+// uses-cert: stamp-file GOLD 14A2-BB97-3F2C-FC91
 /// @file
 /// Time limit of one boot.
 #pragma once
@@ -11,21 +11,21 @@
 namespace radio {
 
 /// Starts when it is built and says when the boot has lasted too long.
-// uses-cert: stamp GOLD 8BBA-8AAC-A421-7952
+// uses-cert: stamp GOLD FD6C-A2AD-BFCB-C55A
 class BootDeadline {
 public:
     /// The clock must outlive the deadline.
-    explicit BootDeadline(const IClockMs& clock) noexcept;
+    explicit BootDeadline(const core::IMonotonicClock& clock) noexcept;
 
     /// Milliseconds since it was built.
-    [[nodiscard]] std::uint64_t elapsedMs() const;
+    [[nodiscard]] core::Delay<core::ms> elapsed() const;
 
-    /// Timeout once more than kBootTimeoutMs have passed.
+    /// Timeout once more than kBootTimeout has passed.
     [[nodiscard]] RadioStatus inTime() const;
 
 private:
-    const IClockMs& clock_;
-    std::uint64_t startMs_;
+    const core::IMonotonicClock& clock_;
+    core::Instant<core::ms> start_;
 };
 
 }  // namespace radio

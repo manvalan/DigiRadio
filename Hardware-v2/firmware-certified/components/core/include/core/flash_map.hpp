@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E06E-FDD1-DFBC-57D4
+// uses-cert: stamp-file GOLD E16D-5AA7-EA51-7C87
 /// @file
 /// Every region of the flash that the firmware addresses, in address order.
 /// The asserts at the end keep them apart and inside the flash.
@@ -39,8 +39,8 @@ constexpr FlashRegion kOta1Region = FlashRegion::make(
 constexpr FlashRegion kDspRegion = FlashRegion::make(
     FlashOffset{Size<bytes>{0x820000}}, Size<bytes>{0x40000}).value();
 
-/// Si4684 image store, outside the partition table. Source:
-/// radio::kStoreFlashOffset and radio::kStoreSize.
+/// Si4684 image store, outside the partition table. Source: the legacy
+/// firmware.
 constexpr FlashRegion kImageStoreRegion = FlashRegion::make(
     FlashOffset{Size<bytes>{0x860000}}, Size<bytes>{0x200000}).value();
 

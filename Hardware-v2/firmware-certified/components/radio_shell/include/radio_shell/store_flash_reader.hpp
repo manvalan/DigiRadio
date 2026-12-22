@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6CF1-12FC-045D-513F
+// uses-cert: stamp-file GOLD 5DFF-193B-CA05-8C94
 /// @file
 /// Reading of the image store region of the flash.
 #pragma once
@@ -13,7 +13,7 @@
 namespace radio_shell {
 
 /// The image store over the flash seam, which must outlive it. Read-only.
-// uses-cert: stamp GOLD 2107-661A-D52A-882F
+// uses-cert: stamp GOLD 41F3-D878-8E35-0188
 class StoreFlashReader final : public radio::IFlashReader {
 public:
     /// Reads the chip through the given seam.
@@ -23,7 +23,7 @@ public:
     /// BadArgument when the read would cross the store end: nothing is read.
     /// Bus when the flash fails.
     [[nodiscard]] radio::RadioResult<std::size_t> read(
-        std::size_t offset, std::span<std::uint8_t> out) const override;
+        radio::StoreOffset offset, std::span<std::uint8_t> out) const override;
 
 private:
     const IFlashChipApi& chip_;

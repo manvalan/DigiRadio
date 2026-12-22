@@ -1,10 +1,13 @@
-// uses-cert: stamp-file GOLD B23F-6348-FC4D-B0C5
+// uses-cert: stamp-file GOLD 7342-F5AD-800E-1A26
 /// @file
 /// Host tests of the whole radio over fakes of the board.
 
 #include <gtest/gtest.h>
 
+#include <memory>
+
 #include "../boot_shell/fake_timing_apis.hpp"
+#include "../radio_core/xtal_record_values.hpp"
 #include "radio_stack_rig.hpp"
 
 namespace {
@@ -15,13 +18,13 @@ using radio_shell_test::RadioStackRig;
 /// A DAB channel of the plan.
 constexpr std::uint8_t kAnyChannel = 1;
 
-/// The instant the board starts from.
-constexpr core::Instant<core::ms> kBootInstant{core::Delay<core::ms>{0}};
+/// The instant of the boot.
+constexpr core::Instant<core::ms> kBoot{core::Delay<core::ms>{0}};
 
 }  // namespace
 
 /// With the analog side off a turn of the task uses no line and no bus.
-// uses-cert: stamp GOLD 009E-8F0A-1491-F658
+// uses-cert: stamp GOLD D63A-2978-8128-B398
 TEST(RadioStack, AnalogOffTouchesNothing)
 {
     RadioStackRig rig;
@@ -30,7 +33,7 @@ TEST(RadioStack, AnalogOffTouchesNothing)
     EXPECT_TRUE(rig.board.smode.calls().empty());
     EXPECT_EQ(rig.board.spi.reopened, 0);
     EXPECT_EQ(rig.board.spi.transfers, 0);
-    EXPECT_FALSE(rig.stack.health().health().analog);
+    EXPECT_EQ(rig.stack.health().health().analog, radio::AnalogSupply::Off);
 }
 
 /// Powered by a person, a boot selects SPI, opens the bus and drives the
@@ -52,7 +55,7 @@ TEST(RadioStack, BootsThroughTheGatedLines)
 }
 
 /// The task is supervised before it exists.
-// uses-cert: stamp GOLD 01E0-C9C9-F5AE-5E7A
+// uses-cert: stamp GOLD EA75-442B-B0F7-FF6D
 TEST(RadioStack, StartRegistersTheHeartbeatAndCreatesTheTask)
 {
     RadioStackRig rig;
@@ -61,8 +64,7 @@ TEST(RadioStack, StartRegistersTheHeartbeatAndCreatesTheTask)
     EXPECT_EQ(rig.system.tasks.started()->stackWords,
               radio_shell::kRadioTaskStackBytes);
     EXPECT_TRUE(
-        rig.system.monitor.beat(radio_shell::kRadioTaskId, kBootInstant)
-                    .has_value());
+        rig.system.monitor.beat(radio_shell::kRadioTaskId, kBoot).has_value());
 }
 
 /// A task the system refuses is reported.
@@ -75,14 +77,13 @@ TEST(RadioStack, StartReportsARefusedTask)
 }
 
 /// A heartbeat slot already taken is reported, and no task is made.
-// uses-cert: stamp GOLD 8713-29BA-26D0-71FD
+// uses-cert: stamp GOLD C7FC-8674-DBC2-69D7
 TEST(RadioStack, StartNeedsItsHeartbeatSlot)
 {
     RadioStackRig rig;
     auto& monitor = rig.system.monitor;
     ASSERT_TRUE(
-        monitor.registerTask(radio_shell::kRadioTaskId, kBootInstant)
-            .has_value());
+        monitor.registerTask(radio_shell::kRadioTaskId, kBoot).has_value());
     EXPECT_FALSE(rig.stack.start().has_value());
     EXPECT_FALSE(rig.system.tasks.started().has_value());
 }
@@ -97,4 +98,18 @@ TEST(RadioStack, TheTaskEntryParksWhenTheLoopEnds)
     const auto spec = *rig.system.tasks.started();
     spec.entry(spec.context);
     EXPECT_TRUE(rig.system.tasks.suspended());
+}
+
+/// The stack resolves the crystal from the records it is given.
+// uses-cert: stamp GOLD F4DC-934B-2F36-189B
+TEST(RadioStack, StartsFromTheLegacyRecordItIsGiven)
+{
+    RadioStackRig rig;
+    rig.legacy.held = radio::RecordRead::valid(radio_test::kRecordParams);
+    const auto stack = std::make_unique<radio_shell::RadioStack>(
+        rig.boardSeams(), rig.systemSeams());
+    const auto crystal = stack->health().health().crystal;
+    ASSERT_TRUE(crystal.has_value());
+    EXPECT_EQ(crystal->origin, radio::CrystalOrigin::Eeprom);
+    EXPECT_EQ(crystal->params, radio_test::kRecordParams);
 }

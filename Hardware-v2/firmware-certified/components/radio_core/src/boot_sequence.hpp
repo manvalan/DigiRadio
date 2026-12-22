@@ -15,7 +15,7 @@
 namespace radio {
 
 /// One attempt to boot: every step is checked against the boot limit.
-// uses-cert: stamp GOLD 50E4-16C8-6A54-050E
+// uses-cert: stamp GOLD 64D2-1B0F-3C03-C439
 class BootSequence {
 public:
     /// Both must outlive the sequence.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD EA94-C39F-8502-3775
+// uses-cert: stamp-file GOLD F0E9-5446-38B9-1A51
 /// @file
 /// The two tuners of the service, forgotten whenever the chip restarts.
 #pragma once
@@ -8,6 +8,7 @@
 #include "radio/boot_status.hpp"
 #include "radio/dab_tuner.hpp"
 #include "radio/fm_tuner.hpp"
+#include "radio/listening.hpp"
 #include "radio/radio_health.hpp"
 #include "radio/si_transport.hpp"
 #include "radio/stc_waiter.hpp"
@@ -15,7 +16,7 @@
 namespace radio {
 
 /// Owner of the FM and DAB tuners. About 4 KB: keep it static.
-// uses-cert: stamp GOLD A952-433A-D31A-F534
+// uses-cert: stamp GOLD 2E60-BCC8-AA81-55C2
 class RadioTuners {
 public:
     /// The references must outlive the tuners.
@@ -33,7 +34,9 @@ public:
     [[nodiscard]] DabTuner& dab() noexcept;
 
     /// Tunes DAB; the service that played is gone with the old ensemble.
-    [[nodiscard]] RadioStatus tuneDab(DabChannel channel);
+    [[nodiscard]] RadioStatus tuneDab(
+        DabChannel channel,
+        AntennaCapacitor capacitor = AntennaCapacitor::automatic());
 
     /// Starts a service and remembers it, after stopping the one that
     /// plays. Without using the bus: NotReady when no list is loaded,
@@ -46,10 +49,19 @@ public:
     /// The services loaded since the last tune. Copies about 2 KB.
     [[nodiscard]] std::optional<ServiceList> services() const noexcept;
 
+    /// What is tuned and plays now.
+    [[nodiscard]] Listening listening() const noexcept;
+
     /// Adds the measures of the tuned channels to the readings.
     void addReadings(RadioHealth& readings) const noexcept;
 
 private:
+    /// Adds the tuned FM frequency.
+    void addFm(Listening& now) const noexcept;
+
+    /// Adds the tuned DAB channel and service.
+    void addDab(Listening& now) const noexcept;
+
     SiTransport& transport_;
     const IBootStatus& boot_;
     StcWaiter& stc_;

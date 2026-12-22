@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2B9B-4438-B90D-C4F0
+// uses-cert: stamp-file GOLD 31CB-86B8-D88E-8D5F
 /// @file
 /// Host tests of the command registry: every command on every channel.
 
@@ -58,6 +58,8 @@ constexpr std::array<ExpectedVerdicts, commands::kCommandCount> kExpected{{
     {CommandId::BridgeOpenProgram, Verdict::Allowed, Verdict::Denied},
     {CommandId::BridgeClose, Verdict::Allowed, Verdict::Denied},
     {CommandId::GrantConfirmConsent, Verdict::Allowed, Verdict::Denied},
+    {CommandId::BtStatus, Verdict::Allowed, Verdict::Allowed},
+    {CommandId::BtPair, Verdict::Allowed, Verdict::Allowed},
 }};
 
 /// True when the side effect writes, erases or confirms an image or a memory,
@@ -127,6 +129,20 @@ TEST(CommandRules, TableHasOneRowPerCommandInOrder)
     }
 }
 
+// The Bluetooth has these two commands and no other: none hands text to the
+// module.
+// uses-cert: stamp GOLD 558C-32F5-8A81-C2A8
+TEST(CommandRules, TheBluetoothHasNoPassthroughCommand)
+{
+    const auto first = static_cast<std::size_t>(CommandId::BtStatus);
+    const auto second = static_cast<std::size_t>(CommandId::BtPair);
+    ASSERT_EQ(second + 1, commands::kCommandCount);
+    ASSERT_EQ(first + 1, second);
+    EXPECT_EQ(commands::kCommandTable[first].sideEffect, SideEffect::ReadOnly);
+    EXPECT_EQ(commands::kCommandTable[second].sideEffect,
+              SideEffect::RadioVisibility);
+}
+
 namespace {
 
 /// The radio, stations and audio commands, all served over HTTP only.
@@ -136,11 +152,10 @@ constexpr std::array kWebCommands{
     CommandId::AudioRead,     CommandId::AudioWrite};
 
 /// The commands the product admits over BLE.
-constexpr std::array kBleCommands{CommandId::Status, CommandId::Diag,
-                                  CommandId::WifiSet,
-                                  CommandId::SafeRestart,
-                                  CommandId::AnalogOff,
-                                  CommandId::AnalogAutoOff};
+constexpr std::array kBleCommands{
+    CommandId::Status,      CommandId::Diag,      CommandId::WifiSet,
+    CommandId::SafeRestart, CommandId::AnalogOff, CommandId::AnalogAutoOff,
+    CommandId::BtStatus,    CommandId::BtPair};
 
 /// The side effect the table records for the command.
 // uses-cert: stamp GOLD 3FBC-1F49-C1CD-19C4

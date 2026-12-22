@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9D89-9058-8323-C170
+// uses-cert: stamp-file GOLD 94E6-D5EF-FFA3-9DF1
 /// @file
 /// Names of the NVS storage the boot shell uses for the abnormal-reset
 /// counter, and the buffer sizes of the safe Wi-Fi values it reads.
@@ -34,9 +34,9 @@ constexpr std::size_t kSafeWifiSsidBufferBytes = boot::kWifiSsidMaxBytes + 1;
 constexpr std::size_t kSafeWifiPassBufferBytes =
     boot::kWifiPassphraseMaxBytes + 1;
 
-/// Routes of the boot server: health, upload, recovery, maintenance and the
-/// consent to confirm.
-constexpr std::size_t kBootRouteCount = 5;
+/// Routes of the boot server: health, upload, recovery, maintenance, the
+/// consent to confirm and the two Bluetooth commands.
+constexpr std::size_t kBootRouteCount = 7;
 
 /// Routes left to the application API on the same server, 20: seven of the
 /// tuner and audio, six of the stations, one of the diagnostics, four of the
