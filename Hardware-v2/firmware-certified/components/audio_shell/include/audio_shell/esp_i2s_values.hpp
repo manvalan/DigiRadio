@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 836F-4434-D667-2C62
+// uses-cert: stamp-file GOLD 55E6-82EF-0102-0CE2
 /// @file
 /// Value types of the I2S seam. No ESP-IDF type appears here.
 #pragma once
@@ -6,10 +6,9 @@
 #include <cstdint>
 #include <expected>
 
-namespace aio_shell {
+#include "audio_shell/esp_i2s_constants.hpp"
 
-/// Result code as ESP-IDF returns it.
-using EspCode = std::int32_t;
+namespace aio_shell {
 
 /// Value of an ESP-IDF call, or the code it returned.
 template <typename Payload>

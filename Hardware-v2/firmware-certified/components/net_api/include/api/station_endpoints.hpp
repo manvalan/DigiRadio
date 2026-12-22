@@ -43,7 +43,7 @@ private:
 };
 
 /// POST /api/stations/remove: deletes the station at a position.
-// uses-cert: stamp GOLD BAD5-4E7C-D24B-51E3
+// uses-cert: stamp GOLD 4847-6425-F7B4-F9EB
 class StationRemoveEndpoint final : public boot::IEndpoint {
 public:
     /// Uses the port and the gate, which must outlive the endpoint.
@@ -64,7 +64,7 @@ private:
 };
 
 /// POST /api/stations/reorder: moves a station to another position.
-// uses-cert: stamp GOLD 4559-61D3-6382-C512
+// uses-cert: stamp GOLD 04C8-1B7D-BC8D-E301
 class StationReorderEndpoint final : public boot::IEndpoint {
 public:
     /// Uses the port and the gate, which must outlive the endpoint.

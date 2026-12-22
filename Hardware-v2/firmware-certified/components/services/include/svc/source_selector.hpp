@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0F77-2B74-D147-DA97
+// uses-cert: stamp-file GOLD 1065-82CA-B0C9-2031
 /// @file
 /// Change of the audio source, silent and only with the analog supply on.
 #pragma once
@@ -7,10 +7,12 @@
 #include <expected>
 #include <mutex>
 
+#include "core/power_epoch.hpp"
 #include "svc/audio_source.hpp"
 #include "svc/output_gate.hpp"
 #include "svc/route_keeper.hpp"
 #include "svc/source_control.hpp"
+#include "svc/source_hold.hpp"
 #include "svc/source_ports.hpp"
 
 namespace svc {
@@ -18,8 +20,10 @@ namespace svc {
 /// Keeps the current source and changes it through the ports. Any task may
 /// call it: what changes the sound takes the mutex, what reads the source
 /// does not wait.
-// uses-cert: stamp GOLD F34E-CCA0-5DCD-C609
-class SourceSelector final : public ISourceSelect, public IStandby {
+// uses-cert: stamp GOLD 519A-E110-7DEE-294A
+class SourceSelector final : public ISourceSelect,
+                             public IStandby,
+                             public ISourceHold {
 public:
     /// Nothing is routed until sync or select. The ports must outlive this.
     SourceSelector(SourcePorts ports, AudioSource initial);
@@ -43,6 +47,9 @@ public:
     /// Reopens the output, routing first if something is left to write.
     [[nodiscard]] std::expected<void, SourceError> leave() override;
 
+    /// Holds the mutex, so that no change runs while the result lives.
+    [[nodiscard]] SourceHold hold() override;
+
     /// The chosen source.
     [[nodiscard]] AudioSource current() const noexcept override;
 
@@ -53,20 +60,17 @@ private:
     /// Forgets route and standby when the supply was switched on again.
     void refreshPower();
 
-    /// Mute, one wait, start-up volume if due, route, unmute.
+    /// Mute, one wait, start-up volume if due, route, profile, unmute.
     [[nodiscard]] std::expected<void, SourceError> switchTo(
         AudioSource target);
 
     /// Gives up a change whose mute failed.
     [[nodiscard]] std::expected<void, SourceError> abortSwitch();
 
-    /// Sets the start-up volume of a DSP just powered.
-    [[nodiscard]] std::expected<void, SourceError> applyDueVolume();
-
     SourcePorts ports_;
     OutputGate gate_;
     RouteKeeper keeper_;
-    std::uint32_t powerCycle_{0};
+    core::PowerEpoch powerEpoch_{core::PowerEpoch::first()};
     std::mutex mutex_;
 };
 

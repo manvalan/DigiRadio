@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 402A-6F6A-859B-7186
+// uses-cert: stamp-file GOLD 3EEC-0369-1B68-FFBF
 /// @file
 /// In-memory fakes of the sinks, readers, controls and sources of the boot
 /// path, shared by the host tests.
@@ -12,6 +12,7 @@
 #include <string>
 #include <vector>
 
+#include "boot/byte_size.hpp"
 #include "boot/network_stack.hpp"
 #include "boot/body_reader.hpp"
 #include "boot/boot_control.hpp"
@@ -30,7 +31,7 @@
 namespace fakes {
 
 /// Firmware image sink that stores nothing and can fail at a chosen step.
-// uses-cert: stamp GOLD 5B47-9BF8-72B3-1144
+// uses-cert: stamp GOLD F765-9AC3-0E64-0147
 class FakeOtaSink : public boot::IOtaSink {
 public:
     /// Steps of a transfer at which the sink can be made to fail.
@@ -67,16 +68,16 @@ public:
     [[nodiscard]] bool aborted() const noexcept { return aborted_; }
 
     /// Prepares the slot; fails when the sink is set to fail at begin.
-    // uses-cert: stamp GOLD 4148-0A17-C1F6-227B
-    std::expected<void, boot::SinkError> begin(std::uint8_t slot,
-                                               std::size_t size) override
+    // uses-cert: stamp GOLD B447-3EE1-4F91-6256
+    std::expected<void, boot::SinkError> begin(
+        boot::SlotNumber slot, core::Size<core::bytes> size) override
     {
         static_cast<void>(size);
         log_.record("sink.begin");
         if (failAt_ == FailAt::Begin) {
             return std::unexpected(boot::SinkError::StorageFailed);
         }
-        begunSlot_ = slot;
+        begunSlot_ = slot.value();
         return {};
     }
 
@@ -123,7 +124,7 @@ private:
 };
 
 /// Request body with a declared length, served in fixed-size blocks.
-// uses-cert: stamp GOLD 3370-EA31-6645-C15F
+// uses-cert: stamp GOLD BE94-CF62-4F61-F555
 class FakeBodyReader : public boot::IBodyReader {
 public:
     /// Declares a body of the given length, carrying the given bytes.
@@ -139,10 +140,10 @@ public:
     void failAfter(std::size_t bytes) noexcept { failAfter_ = bytes; }
 
     /// Declared length of the body in bytes.
-    // uses-cert: stamp GOLD 4961-ED04-2D3A-24CC
-    [[nodiscard]] std::size_t contentLength() const override
+    // uses-cert: stamp GOLD 4656-2D64-BDAB-2EF3
+    [[nodiscard]] core::Size<core::bytes> contentLength() const override
     {
-        return declared_;
+        return boot::byteSize(declared_);
     }
 
     /// Reads the next block of the body.
@@ -185,7 +186,7 @@ private:
 };
 
 /// Boot control that records each command and can refuse some of them.
-// uses-cert: stamp GOLD EFCF-BAF6-9C30-85C3
+// uses-cert: stamp GOLD 3782-0D15-C562-3427
 class FakeBootControl : public boot::IBootControl {
 public:
     /// Binds the control to the shared call log.
@@ -205,10 +206,11 @@ public:
     void failReject() noexcept { rejectFails_ = true; }
 
     /// Makes the slot with the given index the one booted next.
-    // uses-cert: stamp GOLD 90E8-4552-1558-1463
-    std::expected<void, boot::BootError> selectSlot(std::uint8_t index) override
+    // uses-cert: stamp GOLD 3BA0-25F5-1804-EB40
+    std::expected<void, boot::BootError> selectSlot(
+        boot::SlotNumber number) override
     {
-        log_.record("control.selectSlot." + std::to_string(index));
+        log_.record("control.selectSlot." + std::to_string(number.value()));
         if (selectFails_) {
             return std::unexpected(boot::BootError::ActivationFailed);
         }

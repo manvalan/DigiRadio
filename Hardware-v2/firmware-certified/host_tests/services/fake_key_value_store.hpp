@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8CBB-30BD-05B5-95D7
+// uses-cert: stamp-file GOLD 4A21-4559-1998-3B15
 /// @file
 /// Key-value store in RAM that counts its calls and can be told to fail.
 #pragma once
@@ -17,9 +17,9 @@
 namespace station_test {
 
 /// What the fake holds and what happened to it.
-// uses-cert: stamp GOLD 2031-D40D-5E59-27D2
+// uses-cert: stamp GOLD 3CC9-D1BC-F9B0-973F
 struct FakeStoreState {
-    std::map<std::string, std::vector<std::uint8_t>> values;
+    std::map<svc::StoreKey, std::vector<std::uint8_t>> values;
     std::size_t reads{0};
     std::size_t writes{0};
     std::optional<svc::StoreError> readFailure;
@@ -27,7 +27,7 @@ struct FakeStoreState {
 };
 
 /// Stands for the NVS adapter; a failed write keeps the old value.
-// uses-cert: stamp GOLD DCD1-316D-C021-4D12
+// uses-cert: stamp GOLD 8CD6-2F1C-80B1-0A84
 class FakeKeyValueStore final : public svc::IKeyValueStore {
 public:
     /// The content and the counters, open to the test.
@@ -36,8 +36,8 @@ public:
 
     /// Counts the call and answers from the map.
     std::expected<std::optional<std::vector<std::uint8_t>>, svc::StoreError>
-    // uses-cert: stamp GOLD 9E5B-847B-F7CC-3AAF
-    read(const char* key) const override
+    // uses-cert: stamp GOLD 2B14-D2C5-0E50-D300
+    read(svc::StoreKey key) const override
     {
         ++state_.reads;
         if (state_.readFailure) {
@@ -50,9 +50,9 @@ public:
     }
 
     /// Counts the call and keeps the bytes unless told to fail.
-    // uses-cert: stamp GOLD 8B67-68FA-CA06-8666
+    // uses-cert: stamp GOLD 436C-60A9-22D2-6F40
     std::expected<void, svc::StoreError> write(
-        const char* key, std::span<const std::uint8_t> bytes) override
+        svc::StoreKey key, std::span<const std::uint8_t> bytes) override
     {
         ++state_.writes;
         if (state_.writeFailure) {

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 06FB-0500-D346-FE4D
+// uses-cert: stamp-file GOLD 60EE-B504-C5DB-16F6
 /// @file
 /// The reset: gate, confirmation word, one call of the port, answer.
 
@@ -20,7 +20,7 @@ constexpr Route kResetRoute{boot::HttpMethod::Post,
 
 }  // namespace
 
-// uses-cert: stamp GOLD 4C72-867A-930E-209F
+// uses-cert: stamp GOLD 7414-2CDF-1265-D8AE
 boot::HttpResponse StationsResetEndpoint::handle(
     const boot::HttpRequest &request)
 {
@@ -32,7 +32,7 @@ boot::HttpResponse StationsResetEndpoint::handle(
         return requestErrorResponse(BodyRule::AlwaysInvalidJson,
                                     word.error());
     }
-    const auto confirmation = svc::ResetConfirmation::create(*word);
+    const auto confirmation = svc::ResetConfirmation::make(*word);
     if (!confirmation) {
         return stationRefusal(StationChange::Edit, confirmation.error());
     }

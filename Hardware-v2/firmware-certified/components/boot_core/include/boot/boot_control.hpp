@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A5AF-A435-4136-EB5A
+// uses-cert: stamp-file GOLD B8BC-4A9D-5E3D-7F11
 /// @file
 /// Interface that chooses which image the board boots and confirms it.
 #pragma once
@@ -8,20 +8,21 @@
 
 #include "boot/boot_error.hpp"
 #include "boot/restart_state.hpp"
+#include "boot/slot_info.hpp"
 
 namespace boot {
 
 /// Commands that decide the next boot and the fate of the running image.
 /// The safe slot is never erased or written through this interface.
-// uses-cert: stamp GOLD F5BD-3222-B9C2-12D0
+// uses-cert: stamp GOLD 37EA-6F66-4265-F34E
 class IBootControl {
 public:
     /// Lets the concrete control release its resources.
     virtual ~IBootControl() = default;
 
-    /// Makes the slot with the given index the one booted next.
+    /// Makes the slot with the given number the one booted next.
     [[nodiscard]] virtual std::expected<void, BootError> selectSlot(
-        std::uint8_t index) = 0;
+        SlotNumber number) = 0;
 
     /// Marks the running image as good, so that it is not rolled back.
     [[nodiscard]] virtual std::expected<void, BootError>

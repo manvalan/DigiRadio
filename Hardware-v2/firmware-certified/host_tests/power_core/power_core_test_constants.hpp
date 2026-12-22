@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 64F5-2441-D8F2-4FDC
+// uses-cert: stamp-file GOLD F8DB-3A05-54B2-CBA2
 /// @file
 /// Values that the power tests use. The tests name every number here, so
 /// that no literal other than 0, 1 and 2 appears in a test source.
@@ -11,6 +11,8 @@ namespace power_test {
 
 /// ICHG code of 1024 mA, the highest the board allows.
 constexpr std::uint8_t kExpectedMaxChargeCode = 16;
+/// ICHG code of 1088 mA, one step above the highest allowed.
+constexpr std::uint8_t kAboveMaxChargeCode = 17;
 /// SYS_MIN code of 3.7 V.
 constexpr std::uint8_t kExpectedSysMinCode = 7;
 /// Highest charge current the board allows, in mA.
@@ -37,14 +39,24 @@ constexpr std::uint8_t kSafeChargeByte = 0x10;
 constexpr std::uint8_t kSafePumpxChargeByte = 0x90;
 /// REG07 byte expected: watchdog off, other bits as after reset.
 constexpr std::uint8_t kSafeTimerByte = 0x8D;
-/// REG03 byte expected: SYS_MIN 3.7 V, other bits as after reset.
-constexpr std::uint8_t kSafeConfigByte = 0x1E;
+/// REG03 byte expected: charge off, SYS_MIN 3.7 V, the rest as after reset.
+constexpr std::uint8_t kSafeConfigByte = 0x0E;
+/// REG03 byte expected once a fitted battery is charged.
+constexpr std::uint8_t kChargingConfigByte = 0x1E;
+/// REG03 byte with the reset values and the charge already off.
+constexpr std::uint8_t kResetChargeOffConfigByte = 0x0A;
+/// CHG_CONFIG of REG03, bit 4.
+constexpr std::uint8_t kExpectedChargeEnableBit = 0x10;
 /// REG0C byte of an expired watchdog.
 constexpr std::uint8_t kWatchdogFaultByte = 0x80;
 /// REG0C byte of a battery fault without watchdog expiry.
 constexpr std::uint8_t kBatteryFaultByte = 0x08;
 /// Writes of a complete safe configuration.
-constexpr std::size_t kSafeWriteCount = 3;
+constexpr std::size_t kSafeWriteCount = 4;
+/// Writes up to the charge disable, the second one.
+constexpr std::size_t kWritesUpToChargeOff = 2;
+/// Writes up to the watchdog, the third one.
+constexpr std::size_t kWritesUpToWatchdog = 3;
 
 /// REG0B CHRG_STAT 00, every other bit clear: not charging.
 constexpr std::uint8_t kStatusNotCharging = 0x00;

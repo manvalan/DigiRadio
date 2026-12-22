@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CBC6-3DE0-82BC-2762
+// uses-cert: stamp-file GOLD 7CDD-3D9D-B5F6-D4DE
 /// @file
 /// Host tests of the per-board option "ESP32 I2S off".
 
@@ -210,7 +210,7 @@ TEST(SerialByteImageCheck, AcceptsTheCommittedProgram)
 }
 
 /// Loaded with the Off override, the master value never reaches the chip.
-// uses-cert: stamp GOLD DD06-DE59-0964-06B9
+// uses-cert: stamp GOLD AFE0-1048-8344-B49A
 TEST_F(VerifyI2sTest, CommittedProgramNeverSendsTheMasterValueWhenOff)
 {
     bus_.serve(dsp::test::kPllLockAddress,
@@ -223,7 +223,7 @@ TEST_F(VerifyI2sTest, CommittedProgramNeverSendsTheMasterValueWhenOff)
     dsp::fakes::FakeDelay delay{log_};
     dsp::ProgramLoader loader{bus_, delay};
     ASSERT_TRUE(
-        loader.load(*image, dsp::i2sOverrideFor(dsp::Esp32I2s::Off)));
+        loader.load(*image, {dsp::i2sOverrideFor(dsp::Esp32I2s::Off)}));
     const auto sent = serialByteWrites(bus_);
     ASSERT_FALSE(sent.empty());
     EXPECT_TRUE(std::ranges::all_of(sent, [](const Buffer& value) {

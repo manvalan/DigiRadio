@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E45F-5381-E38F-13FC
+// uses-cert: stamp-file GOLD B6E0-1B68-BA4E-2764
 /// @file
 /// Host tests of the OTA endpoint: slot choice, streaming, error answers and
 /// the rule that the safe image is never written.
@@ -32,7 +32,8 @@ constexpr std::uint8_t kSecondSlot = 1;
 constexpr std::size_t kEmptyLength = 0;
 
 /// Length of the upload that the slot cannot hold.
-constexpr std::size_t kTooLargeLength = boot::kOtaSlotCapacityBytes + 1;
+constexpr auto kTooLargeLength =
+    static_cast<std::size_t>(boot::kOtaSlotCapacityBytes.value() + 1);
 
 /// Body of a refusal because the production image runs.
 constexpr char kRebootIntoSafeBody[] =
