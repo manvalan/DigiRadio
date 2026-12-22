@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 89E6-8E22-ACBE-BCB4
+// uses-cert: stamp-file GOLD 2BE1-B772-1B76-D04D
 /// @file
 /// Tests of SafeWifiCredentials: read-only access to the safe Wi-Fi keys.
 #include <gtest/gtest.h>
@@ -76,6 +76,20 @@ TEST_F(SafeWifiFixture, ValidValuesBecomeCredentials)
               boot_shell_test::kTestPassphrase);
 }
 
+/// A stored hex key of 64 digits is read whole.
+// uses-cert: stamp GOLD 2965-1148-A03E-DDF0
+TEST_F(SafeWifiFixture, AStoredHexKeyIsReadWhole)
+{
+    const std::string key(boot::kWifiPskHexDigits, 'a');
+    storeSsid(boot_shell_test::kTestSsid);
+    storePassphrase(key);
+
+    const auto credentials = source_.read();
+
+    ASSERT_TRUE(credentials.has_value());
+    EXPECT_EQ(credentials->password().reveal(), key);
+}
+
 // uses-cert: stamp GOLD 65E9-9F76-DF52-07BC
 TEST_F(SafeWifiFixture, EmptyPassphraseIsAnOpenNetwork)
 {
@@ -122,11 +136,11 @@ TEST_F(SafeWifiFixture, OverlongSsidIsRefused)
     EXPECT_EQ(credentials.error(), CredError::SsidTooLong);
 }
 
-// uses-cert: stamp GOLD 7B3C-0566-DBCD-F086
+// uses-cert: stamp GOLD 3799-C87C-D501-9415
 TEST_F(SafeWifiFixture, OverlongPassphraseIsRefused)
 {
     storeSsid(boot_shell_test::kTestSsid);
-    storePassphrase(textOfLength(boot::kWifiPassphraseMaxBytes + 1));
+    storePassphrase(textOfLength(boot::kWifiPskHexDigits + 1));
 
     const auto credentials = source_.read();
 
