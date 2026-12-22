@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CD8E-5496-2AB0-718B
+// uses-cert: stamp-file GOLD E89B-5CE5-EA63-5382
 /// @file
 /// Times of the Si4684 transport. Nothing else in the transport holds a
 /// number.
@@ -7,6 +7,7 @@
 #include <cstddef>
 #include <cstdint>
 
+#include "core/pin_level.hpp"
 #include "core/quantity.hpp"
 #include "radio/radio_constants.hpp"
 
@@ -22,7 +23,7 @@ constexpr core::Delay<core::ms> kBootTimeout{3000};
 constexpr core::Delay<core::ms> kCtsPollPeriod{2};
 
 /// Level of the INTB line when the chip asks for attention.
-constexpr std::uint8_t kIntbActiveLevel = 0;
+constexpr core::PinLevel kIntbActiveLevel = core::PinLevel::Low;
 
 /// Reads of all ones in a row after which the chip counts as mute.
 constexpr std::size_t kMuteReadsLimit = 3;

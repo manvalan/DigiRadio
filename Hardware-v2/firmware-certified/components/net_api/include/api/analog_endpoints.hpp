@@ -49,7 +49,7 @@ struct AnalogAutoPorts {
 /// {"status":"on"} or "off"; a failure of the command answers 403
 /// forbidden (Denied), 409 ota_in_progress, 409 charge_not_safe
 /// (NotPowered) or 500 pin_error (any other).
-// uses-cert: stamp GOLD 841F-841E-3BD7-329B
+// uses-cert: stamp GOLD 2E29-7C8D-83E6-5061
 class AnalogPowerEndpoint final : public boot::IEndpoint {
 public:
     /// Serves the route of one direction over the ports.

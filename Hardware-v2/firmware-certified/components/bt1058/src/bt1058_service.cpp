@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E8FC-8131-9F53-12F3
+// uses-cert: stamp-file GOLD 7688-B58E-3799-28D3
 /// @file
 /// Periodic service of the BT1058.
 
@@ -20,12 +20,12 @@ namespace {
 
 /// Whether the whole line went on the UART. A part of it does not count, so
 /// that the line is written again.
-// uses-cert: stamp GOLD 70F3-DE60-09FA-226D
+// uses-cert: stamp GOLD 44B6-D932-D4E6-DD8D
 bool wroteLine(platform::IUart& uart, std::string_view line)
 {
     const auto* bytes = reinterpret_cast<const std::uint8_t*>(line.data());
     const auto written = uart.write(std::span(bytes, line.size()));
-    return written.has_value() && *written == line.size();
+    return written.has_value() && written->value() == line.size();
 }
 
 }  // namespace
@@ -111,16 +111,17 @@ void Bt1058Service::publish()
     parts_.link.set(features.a2dp(), features.pairing().state());
 }
 
-// uses-cert: stamp GOLD D09E-2357-290D-3222
+// uses-cert: stamp GOLD E472-FD8B-88A3-C3E2
 void Bt1058Service::readModule(core::Instant<core::ms> now)
 {
     std::array<std::uint8_t, kBtReadChunkBytes> buffer{};
     for (std::size_t chunk = 0; chunk < kBtReadChunksPerTick; ++chunk) {
-        const auto received = parts_.uart.read(buffer, 0);
+        const auto received = parts_.uart.read(
+            buffer, platform::RxTimeout::fixed(core::Delay<core::ms>{0}));
         if (!received) {
             return;
         }
-        lines_.feed(std::span(buffer).first(*received));
+        lines_.feed(std::span(buffer).first(received->value()));
         takeLines(now);
     }
 }

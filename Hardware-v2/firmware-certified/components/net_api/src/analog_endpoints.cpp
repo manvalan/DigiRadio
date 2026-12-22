@@ -1,9 +1,11 @@
-// uses-cert: stamp-file GOLD D2CC-22DB-4413-DBF5
+// uses-cert: stamp-file GOLD 4103-8D04-785C-29F0
 /// @file
 /// The analog routes: gate, one command through the dispatcher, answer.
 
 #include "api/analog_endpoints.hpp"
 
+#include <algorithm>
+#include <array>
 #include <cstdint>
 #include <string_view>
 
@@ -41,17 +43,9 @@ CommandId autoCommand(AnalogSwitch wanted)
                                       : CommandId::AnalogAutoOff;
 }
 
-/// The uptime in the 32 bits the analog control counts in; it wraps as the
-/// control expects.
-// uses-cert: stamp GOLD 8846-78D9-5AE0-5AD3
-std::uint32_t uptimeMsOf(const core::IMonotonicClock& clock)
-{
-    return static_cast<std::uint32_t>(clock.now().fromOrigin().value());
-}
-
 }  // namespace
 
-// uses-cert: stamp GOLD 1CD8-D0A5-AE0F-93B8
+// uses-cert: stamp GOLD 5E5C-CF8E-7DCB-3B15
 boot::HttpResponse AnalogPowerEndpoint::handle(
     const boot::HttpRequest& request)
 {
@@ -61,7 +55,7 @@ boot::HttpResponse AnalogPowerEndpoint::handle(
     }
     const auto done = ports_.dispatcher.handleAnalog(
         route.command, commands::Channel::Http, ports_.control,
-        uptimeMsOf(ports_.clock));
+        ports_.clock.now());
     if (!done) {
         return platformFailureResponse(done.error());
     }

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 39E7-4C83-9290-1B04
+// uses-cert: stamp-file GOLD B0DA-296A-597A-D96C
 /// @file
 /// Host tests of the GPIO pin interface, run through its fake.
 
@@ -24,71 +24,71 @@ TEST(GpioPin, StartsFloating)
     EXPECT_EQ(pin.state(), FakeGpioPin::PinState::HighZ);
 }
 
-// uses-cert: stamp GOLD C33E-3B35-513C-3B97
+// uses-cert: stamp GOLD 15FB-A2A4-425A-2EF9
 TEST(GpioPin, SetOutputDrivesTheGivenLevel)
 {
     FakeGpioPin pin;
-    EXPECT_TRUE(pin.setOutput(1).has_value());
+    EXPECT_TRUE(pin.setOutput(core::PinLevel::High).has_value());
     EXPECT_EQ(pin.state(), FakeGpioPin::PinState::Output);
-    EXPECT_EQ(pin.outputLevel(), 1);
+    EXPECT_EQ(pin.outputLevel(), core::PinLevel::High);
 }
 
-// uses-cert: stamp GOLD 0AAF-5CBC-2ECF-B145
+// uses-cert: stamp GOLD 215C-AC24-9692-2A21
 TEST(GpioPin, ReleaseReturnsPinToHighZ)
 {
     FakeGpioPin pin;
-    EXPECT_TRUE(pin.setOutput(1).has_value());
+    EXPECT_TRUE(pin.setOutput(core::PinLevel::High).has_value());
     EXPECT_TRUE(pin.releaseToHighZ().has_value());
     EXPECT_EQ(pin.state(), FakeGpioPin::PinState::HighZ);
 }
 
-// uses-cert: stamp GOLD 7342-0671-3ABF-03BE
+// uses-cert: stamp GOLD 0E39-83AE-D9F8-17D0
 TEST(GpioPin, ReadLevelOfInputReturnsConfiguredLevel)
 {
     FakeGpioPin pin;
-    pin.setInputLevel(1);
+    pin.setInputLevel(core::PinLevel::High);
     const auto level = pin.readLevel();
     ASSERT_TRUE(level.has_value());
-    EXPECT_EQ(*level, 1);
+    EXPECT_EQ(*level, core::PinLevel::High);
 }
 
-// uses-cert: stamp GOLD 8CE0-77DE-9CE8-0C3D
+// uses-cert: stamp GOLD A4EC-FA44-B198-CED6
 TEST(GpioPin, ReadLevelOfOutputReturnsDrivenLevel)
 {
     FakeGpioPin pin;
-    EXPECT_TRUE(pin.setOutput(1).has_value());
+    EXPECT_TRUE(pin.setOutput(core::PinLevel::High).has_value());
     const auto level = pin.readLevel();
     ASSERT_TRUE(level.has_value());
-    EXPECT_EQ(*level, 1);
+    EXPECT_EQ(*level, core::PinLevel::High);
 }
 
-// uses-cert: stamp GOLD 98E7-DE52-8737-E242
+// uses-cert: stamp GOLD AEEA-A49D-3D57-F372
 TEST(GpioPin, ForcedErrorIsReturnedAndLeavesStateUnchanged)
 {
     FakeGpioPin pin;
     pin.failNext(PlatformError::Busy);
-    const auto result = pin.setOutput(1);
+    const auto result = pin.setOutput(core::PinLevel::High);
     ASSERT_FALSE(result.has_value());
     EXPECT_EQ(result.error(), PlatformError::Busy);
     EXPECT_EQ(pin.state(), FakeGpioPin::PinState::HighZ);
-    EXPECT_EQ(pin.outputLevel(), 0);
+    EXPECT_EQ(pin.outputLevel(), core::PinLevel::Low);
 }
 
-// uses-cert: stamp GOLD D14F-C111-1092-5DC7
+// uses-cert: stamp GOLD CC09-A5BA-1791-E94D
 TEST(GpioPin, ForcedErrorAffectsOnlyTheNextCall)
 {
     FakeGpioPin pin;
     pin.failNext(PlatformError::Timeout);
     EXPECT_FALSE(pin.releaseToHighZ().has_value());
-    EXPECT_TRUE(pin.setOutput(1).has_value());
+    EXPECT_TRUE(pin.setOutput(core::PinLevel::High).has_value());
     EXPECT_EQ(pin.state(), FakeGpioPin::PinState::Output);
 }
 
-// uses-cert: stamp GOLD 643D-7248-BBC5-027E
+// uses-cert: stamp GOLD 2777-A30A-4234-6798
 TEST(GpioPin, CallsAreRecordedInOrder)
 {
     FakeGpioPin pin;
-    EXPECT_TRUE(pin.setOutput(1).has_value());
+    EXPECT_TRUE(pin.setOutput(core::PinLevel::High).has_value());
     EXPECT_TRUE(pin.readLevel().has_value());
     EXPECT_TRUE(pin.releaseToHighZ().has_value());
     const std::vector<std::string> expected{

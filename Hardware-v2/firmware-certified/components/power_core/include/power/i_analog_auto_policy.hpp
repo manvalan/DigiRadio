@@ -1,14 +1,14 @@
-// uses-cert: stamp-file GOLD F67D-5DCF-749A-CCA0
+// uses-cert: stamp-file GOLD EE87-8E77-48BC-E1F0
 /// @file
 /// Port that decides whether the analog domain may power on by itself.
 #pragma once
 
-#include <cstdint>
+#include "core/point.hpp"
 
 namespace power {
 
 /// Rule of the automatic power-on of the analog domain.
-// uses-cert: stamp GOLD B508-390C-C104-A5ED
+// uses-cert: stamp GOLD 8581-5ACA-721E-78EC
 class IAnalogAutoPolicy {
 public:
     /// Lets the concrete policy release its resources.
@@ -18,11 +18,13 @@ public:
     /// boot preset to power the domain on without a new command. False for
     /// the rest of the boot once the preset is used or cancelled. Changes
     /// nothing.
-    [[nodiscard]] virtual bool mayAutoEnable(std::uint32_t nowMs) const = 0;
+    [[nodiscard]] virtual bool mayAutoEnable(
+        core::Instant<core::ms> now) const = 0;
 
     /// The same for an alarm, which the end of the boot preset does not
     /// stop. Changes nothing.
-    [[nodiscard]] virtual bool mayAlarmEnable(std::uint32_t nowMs) const = 0;
+    [[nodiscard]] virtual bool mayAlarmEnable(
+        core::Instant<core::ms> now) const = 0;
 
 protected:
     /// Only concrete policies are built; a policy is not copied.

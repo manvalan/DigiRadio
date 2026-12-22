@@ -1,69 +1,86 @@
-// uses-cert: stamp-file GOLD ED49-CA9E-8418-D932
+// uses-cert: stamp-file GOLD EA93-9343-12D4-2082
 /// @file
 /// Host tests of the pins of the analog domain.
 
-#include <cstdint>
-
 #include <gtest/gtest.h>
 
+#include "core/gpio_number.hpp"
+#include "core/pin_level.hpp"
 #include "platform/analog_pin_bank.hpp"
 #include "platform/board_constants.hpp"
 
 namespace {
 
-/// A pin that only remembers its GPIO.
-// uses-cert: stamp GOLD 303D-1639-BDA2-DDEB
+/// A pin that remembers its GPIO and whether it was floated.
+// uses-cert: stamp GOLD 11F0-4476-1487-E185
 class NumberedPin final : public platform::IGpioPin {
 public:
-    // uses-cert: stamp GOLD 295D-C609-7D98-881C
-    explicit NumberedPin(std::uint8_t gpio) noexcept : gpio_(gpio) {}
+    // uses-cert: stamp GOLD 49F5-0A8E-079C-D16D
+    explicit NumberedPin(core::GpioNumber gpio) noexcept : gpio_(gpio) {}
 
-    // uses-cert: stamp GOLD FF71-1CBB-65B2-5188
-    [[nodiscard]] std::uint8_t gpio() const noexcept { return gpio_; }
+    // uses-cert: stamp GOLD 1C6E-D0E5-B295-2C7F
+    [[nodiscard]] core::GpioNumber gpio() const noexcept { return gpio_; }
 
-    // uses-cert: stamp GOLD E347-4153-2868-791A
-    [[nodiscard]] platform::PlatformStatus setOutput(std::uint8_t) override
+    // uses-cert: stamp GOLD 6FFB-10CF-0C76-D2AC
+    [[nodiscard]] platform::PlatformStatus setOutput(core::PinLevel) override
     {
         return {};
     }
 
-    // uses-cert: stamp GOLD CC52-16BA-C4BD-756A
-    [[nodiscard]] platform::PlatformResult<std::uint8_t> readLevel()
+    // uses-cert: stamp GOLD BBE6-EA81-C9A9-7711
+    [[nodiscard]] platform::PlatformResult<core::PinLevel> readLevel()
         const override
     {
-        return 0;
+        return core::PinLevel::Low;
     }
 
-    // uses-cert: stamp GOLD 1278-C837-DBE8-B16B
+    // uses-cert: stamp GOLD 0847-C62A-1013-D5AA
     [[nodiscard]] platform::PlatformStatus releaseToHighZ() override
     {
+        floated_ = true;
         return {};
     }
 
+    // uses-cert: stamp GOLD 0F45-118E-9AD4-3309
+    [[nodiscard]] bool floated() const noexcept { return floated_; }
+
 private:
-    std::uint8_t gpio_;
+    core::GpioNumber gpio_;
+    bool floated_ = false;
 };
 
 }  // namespace
 
-/// Entry i of the list is the pin of kAnalogDomainPins[i].
-// uses-cert: stamp GOLD 2F36-CCA5-6E77-8110
+/// The source gives for each GPIO of the domain the pin built from it.
+// uses-cert: stamp GOLD 0A3E-6649-D055-4FB1
 TEST(AnalogPinBank, TheListFollowsTheBoard)
 {
     platform::AnalogPinBank<NumberedPin> bank;
-    const auto list = bank.pins();
-    for (std::size_t i = 0; i < list.size(); ++i) {
-        const auto* pin = static_cast<NumberedPin*>(list[i]);
-        EXPECT_EQ(pin->gpio(), platform::kAnalogDomainPins[i]);
+    for (const auto gpio : platform::kAnalogDomainPins) {
+        const auto* pin = static_cast<NumberedPin*>(bank.pin(gpio));
+        ASSERT_NE(pin, nullptr);
+        EXPECT_EQ(pin->gpio(), gpio);
+    }
+    EXPECT_EQ(bank.pin(platform::kPinEnableAnalog), nullptr);
+}
+
+/// The list the gate takes floats every pin of the bank.
+// uses-cert: stamp GOLD EE95-06A3-C0CD-19EF
+TEST(AnalogPinBank, TheGateListHoldsEveryPinOfTheBank)
+{
+    platform::AnalogPinBank<NumberedPin> bank;
+    ASSERT_TRUE(bank.pins().release().has_value());
+    for (const auto gpio : platform::kAnalogDomainPins) {
+        EXPECT_TRUE(static_cast<NumberedPin*>(bank.pin(gpio))->floated());
     }
 }
 
-/// The pin a driver asks for is the one the gate holds.
-// uses-cert: stamp GOLD BDC7-B02B-6E0D-5C6F
+/// The pin a driver asks for is the one the gate takes.
+// uses-cert: stamp GOLD 3B43-264C-542C-9EB8
 TEST(AnalogPinBank, ADriverGetsThePinOfTheList)
 {
     platform::AnalogPinBank<NumberedPin> bank;
-    NumberedPin& rstb = bank.at<platform::kPinSi4684Rstb>();
+    NumberedPin& rstb = bank.at<platform::kPinSi4684Rstb.value()>();
     EXPECT_EQ(rstb.gpio(), platform::kPinSi4684Rstb);
-    EXPECT_NE(std::ranges::find(bank.pins(), &rstb), bank.pins().end());
+    EXPECT_EQ(bank.pin(platform::kPinSi4684Rstb), &rstb);
 }

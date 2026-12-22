@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2984-3BA2-53A4-364F
+// uses-cert: stamp-file GOLD D47A-AE7A-55DD-8E62
 /// @file
 /// Host tests of the DSP ports over the platform interfaces, run through the
 /// platform fakes.
@@ -12,6 +12,8 @@
 
 #include <gtest/gtest.h>
 
+#include "../instant_at.hpp"
+
 #include "dsp/dsp_clock.hpp"
 #include "dsp/gpio_dsp_pins.hpp"
 #include "dsp/platform_errors.hpp"
@@ -19,6 +21,7 @@
 #include "dsp/spi_adau_bus.hpp"
 #include "dsp_test_constants.hpp"
 #include "fakes.hpp"
+#include "platform/byte_count.hpp"
 #include "platform/explicit_command.hpp"
 #include "platform_core/command_key_for_tests.hpp"
 #include "platform_core/fake_gpio_pin.hpp"
@@ -35,13 +38,17 @@ using dsp::SpiAdauBus;
 using platform::PlatformError;
 using platform_test::FakeGpioPin;
 using platform_test::FakeSpiDevice;
+
 using namespace dsp::test;
+
+constexpr auto kAnalogOnAt =
+    test_time::at(core::Delay<core::ms>{kAnalogOnMs});
 
 /// Bytes on the wire.
 using Bytes = std::vector<std::uint8_t>;
 
 /// Fake SPI device that also records the two lengths of every transfer.
-// uses-cert: stamp GOLD 4A91-BF4A-F557-5C3F
+// uses-cert: stamp GOLD 3960-AAE2-588F-7202
 class CountingSpi final : public platform::ISpiDevice {
 public:
     /// The device that records the bytes and answers.
@@ -57,8 +64,8 @@ public:
     }
 
     /// Records the lengths and passes the transfer to the fake device.
-    // uses-cert: stamp GOLD 8A99-FF3A-211B-D989
-    [[nodiscard]] platform::PlatformResult<std::size_t> transfer(
+    // uses-cert: stamp GOLD EFF5-2681-AD1E-7D93
+    [[nodiscard]] platform::PlatformResult<core::Size<core::bytes>> transfer(
         std::span<const std::uint8_t> out,
         std::span<std::uint8_t> in) override
     {
@@ -191,7 +198,7 @@ TEST(PlatformErrors, MapToTheDspCauses)
     EXPECT_EQ(dsp::toDspError(PlatformError::Driver), DspError::Spi);
 }
 
-// uses-cert: stamp GOLD 09FE-7878-DA91-5AF4
+// uses-cert: stamp GOLD 61A2-8E6E-DDAE-6622
 TEST(GpioDspPins, DriveTheirOwnLineToTheRightLevel)
 {
     FakeGpioPin reset;
@@ -199,13 +206,13 @@ TEST(GpioDspPins, DriveTheirOwnLineToTheRightLevel)
     GpioDspPins pins{reset, selfBoot};
     ASSERT_TRUE(pins.holdSelfBootLow().has_value());
     EXPECT_EQ(selfBoot.state(), FakeGpioPin::PinState::Output);
-    EXPECT_EQ(selfBoot.outputLevel(), 0);
+    EXPECT_EQ(selfBoot.outputLevel(), core::PinLevel::Low);
     EXPECT_TRUE(reset.calls().empty());
     ASSERT_TRUE(pins.holdReset().has_value());
     EXPECT_EQ(reset.state(), FakeGpioPin::PinState::Output);
-    EXPECT_EQ(reset.outputLevel(), 0);
+    EXPECT_EQ(reset.outputLevel(), core::PinLevel::Low);
     ASSERT_TRUE(pins.releaseReset().has_value());
-    EXPECT_EQ(reset.outputLevel(), 1);
+    EXPECT_EQ(reset.outputLevel(), core::PinLevel::High);
     EXPECT_EQ(selfBoot.calls().size(), 1U);
 }
 
@@ -271,7 +278,7 @@ TEST(GpioDspPins, PinErrorsAreReported)
     EXPECT_EQ(low.error(), DspError::Spi);
 }
 
-// uses-cert: stamp GOLD E2E3-7DF7-E4B2-AC3E
+// uses-cert: stamp GOLD E5AB-7A91-F4ED-EDA7
 TEST(RailsAnalogPower, OnOnlyOnceTheSupplyHasSettled)
 {
     platform_test::FakePowerDomain domain;
@@ -284,7 +291,7 @@ TEST(RailsAnalogPower, OnOnlyOnceTheSupplyHasSettled)
             platform_test::CommandKeyForTests::make(),
             platform::CommandSource::Http);
     ASSERT_TRUE(
-        domain.gate.enableAnalog(command, kAnalogOnMs).has_value());
+        domain.gate.enableAnalog(command, kAnalogOnAt).has_value());
     clock.set(kAnalogOnMs + kAnalogSettleWaitMs - 1);
     EXPECT_FALSE(power.analogOn());
     clock.set(kAnalogOnMs + kAnalogSettleWaitMs);

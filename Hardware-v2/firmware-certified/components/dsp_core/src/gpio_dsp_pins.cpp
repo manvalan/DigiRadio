@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E559-F17B-B483-E90C
+// uses-cert: stamp-file GOLD C40F-C864-997B-E185
 /// @file
 /// Levels of the ADAU1452 start pins.
 
@@ -15,22 +15,22 @@ GpioDspPins::GpioDspPins(platform::IGpioPin& reset,
 {
 }
 
-// uses-cert: stamp GOLD 4343-01BA-791B-7CEA
+// uses-cert: stamp GOLD C985-4D42-306E-0594
 std::expected<void, DspError> GpioDspPins::holdReset()
 {
-    return toDspStatus(reset_.setOutput(0));
+    return toDspStatus(reset_.setOutput(core::PinLevel::Low));
 }
 
-// uses-cert: stamp GOLD B3E2-03D9-10BE-8F44
+// uses-cert: stamp GOLD DEC7-7708-B529-0EFD
 std::expected<void, DspError> GpioDspPins::releaseReset()
 {
-    return toDspStatus(reset_.setOutput(1));
+    return toDspStatus(reset_.setOutput(core::PinLevel::High));
 }
 
-// uses-cert: stamp GOLD EB41-1D20-0B20-FB11
+// uses-cert: stamp GOLD FBF3-59D2-2729-0666
 std::expected<void, DspError> GpioDspPins::holdSelfBootLow()
 {
-    return toDspStatus(selfBoot_.setOutput(0));
+    return toDspStatus(selfBoot_.setOutput(core::PinLevel::Low));
 }
 
 // uses-cert: stamp GOLD 13D9-4A1B-F195-3C0D

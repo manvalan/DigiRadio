@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F7C2-B6D4-6B54-29DA
+// uses-cert: stamp-file GOLD 6440-2EE6-FA34-EEF6
 /// @file
 /// Errors that the board drivers report, and the result type they return.
 #pragma once
@@ -29,6 +29,7 @@ enum class PlatformError : std::uint8_t {
     /// The device did not enable writing, so nothing was written.
     WriteProtected,
     /// The command is refused for the channel or source it comes from.
+    /// It must stay the last enumerator: tables are sized on it.
     Denied,
 };
 
