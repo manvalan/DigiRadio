@@ -1,10 +1,12 @@
-// uses-cert: stamp-file GOLD B6ED-0A6D-8829-3D72
+// uses-cert: stamp-file GOLD 5768-C64E-B0FB-721F
 /// @file
 /// The views of the radio values.
 
 #include "radio_api/tuner_view_map.hpp"
 
 #include <string>
+
+#include "radio/audio_properties.hpp"
 
 namespace radio_api {
 
@@ -34,6 +36,16 @@ api::DabPartView dabPart(const radio::DabSignal& dab)
     return part;
 }
 
+/// The level of the chip attenuator, which every boot sets to its loudest
+/// step; 0 while no application runs.
+// uses-cert: stamp GOLD C916-9659-88F5-C79F
+std::uint8_t attenuatorLevel(const radio::RadioBoot& chip)
+{
+    const radio::ChipVolume level = chip.booted ? radio::ChipVolume::maximum()
+                                                : radio::ChipVolume::muted();
+    return static_cast<std::uint8_t>(level.step());
+}
+
 /// Adds the measure of the band of the view, and whether it is locked.
 // uses-cert: stamp GOLD 3848-A901-ABB0-EF39
 void addMeasure(api::TunerStatusView& view, const radio::RadioHealth& health)
@@ -50,7 +62,7 @@ void addMeasure(api::TunerStatusView& view, const radio::RadioHealth& health)
 
 }  // namespace
 
-// uses-cert: stamp GOLD FBEE-F4F1-B0F0-D100
+// uses-cert: stamp GOLD DE11-97B8-2752-E7CF
 api::TunerStatusView statusViewOf(const radio::RadioHealth& health)
 {
     api::TunerStatusView view{};
@@ -58,6 +70,7 @@ api::TunerStatusView statusViewOf(const radio::RadioHealth& health)
     view.band = health.chip.band == radio::RadioBand::Dab
                     ? api::TunerBand::Dab
                     : api::TunerBand::Fm;
+    view.volume = attenuatorLevel(health.chip);
     addMeasure(view, health);
     return view;
 }

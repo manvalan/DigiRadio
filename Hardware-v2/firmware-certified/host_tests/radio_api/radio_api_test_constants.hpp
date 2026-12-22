@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B872-DE0F-FCEB-B5E5
+// uses-cert: stamp-file GOLD E1A1-741F-2549-F7AC
 /// @file
 /// Sample values of the radio adapter tests. Every value is synthetic.
 #pragma once
@@ -29,6 +29,9 @@ constexpr char kLabel[] = "Uno";
 constexpr std::int8_t kRssi = -3;
 constexpr std::int8_t kSnr = -12;
 constexpr std::int16_t kFreqOffPpm = -4;
+
+/// Attenuator level of a booted chip: the loudest step.
+constexpr std::uint8_t kBootedVolume = 63;
 
 /// DAB measure.
 constexpr std::uint8_t kCnr = 14;

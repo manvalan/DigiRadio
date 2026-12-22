@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6558-6BD0-22FC-E15A
+// uses-cert: stamp-file GOLD 5CB3-D348-3132-86A1
 /// @file
 /// The tuner as the HTTP layer sees it. The owners of the domain map their
 /// state into these values when the application is composed.
@@ -102,7 +102,7 @@ struct DabPartView {
 };
 
 /// Snapshot of the tuner. Only the part of its band is sent.
-// uses-cert: stamp GOLD 415F-58DA-E91A-081A
+// uses-cert: stamp GOLD 66FE-3142-BBDD-838D
 struct TunerStatusView {
     /// The tuner chip has started.
     bool booted = false;
@@ -110,7 +110,7 @@ struct TunerStatusView {
     TunerBand band = TunerBand::Fm;
     /// A valid signal is received.
     bool locked = false;
-    /// Volume, 0 to 100.
+    /// Level of the Si4684 attenuator, 0 to 63, as the legacy firmware.
     std::uint8_t volume = 0;
     /// FM values, absent while nothing is known.
     std::optional<FmPartView> fm;

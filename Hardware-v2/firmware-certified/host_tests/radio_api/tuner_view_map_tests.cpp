@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9162-35F2-4DD8-92EE
+// uses-cert: stamp-file GOLD C42F-7D08-C9E4-C327
 /// @file
 /// Host tests of the views of the radio values.
 
@@ -55,12 +55,13 @@ TEST(TunerViewMap, showsNothingBootedWithTheAnalogSideOff)
     EXPECT_FALSE(view.dab.has_value());
 }
 
-// uses-cert: stamp GOLD 3FEB-46CD-7DD8-A68B
+// uses-cert: stamp GOLD B2F6-655B-7E25-1C40
 TEST(TunerViewMap, showsTheFmMeasure)
 {
     const api::TunerStatusView view = statusViewOf(fmHealth());
     EXPECT_TRUE(view.booted);
     EXPECT_TRUE(view.locked);
+    EXPECT_EQ(view.volume, radio_api_test::kBootedVolume);
     EXPECT_FALSE(view.dab.has_value());
     ASSERT_TRUE(view.fm.has_value());
     EXPECT_EQ(view.fm->signal.frequencyKhz, radio_api_test::kFmKhz);
@@ -71,12 +72,13 @@ TEST(TunerViewMap, showsTheFmMeasure)
     EXPECT_TRUE(view.fm->rds.stationName.empty());
 }
 
-// uses-cert: stamp GOLD 50AD-6893-4EB9-ABFF
+// uses-cert: stamp GOLD 2362-4B06-9753-59ED
 TEST(TunerViewMap, showsTheDabMeasure)
 {
     const api::TunerStatusView view = statusViewOf(dabHealth());
     EXPECT_EQ(view.band, api::TunerBand::Dab);
     EXPECT_TRUE(view.locked);
+    EXPECT_EQ(view.volume, radio_api_test::kBootedVolume);
     EXPECT_FALSE(view.fm.has_value());
     ASSERT_TRUE(view.dab.has_value());
     EXPECT_EQ(view.dab->signal.freqIndex, radio_api_test::kDabIndex);

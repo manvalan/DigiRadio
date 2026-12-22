@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7AA2-6884-B0C9-61BC
+// uses-cert: stamp-file GOLD 8FD3-B0D9-4CA5-2E6F
 /// @file
 /// Identifiers and values of the Si4684 properties. The source of every
 /// value is the legacy driver (Si4684Driver.cpp, function
@@ -148,7 +148,8 @@ constexpr std::uint16_t kFrontEndOn = 0x0001;
 /// The only sample rate of the audio bus: the DSP drives it at 48 kHz.
 constexpr std::uint32_t kBusSampleRateHz = 48000;
 
-/// Loudest and silent step of the chip volume.
+/// Loudest and silent step of the chip volume (AN649, property 0x0300
+/// AUDIO_ANALOG_VOLUME, 0 to 63).
 constexpr std::uint16_t kChipVolumeMax = 63;
 constexpr std::uint16_t kChipVolumeMuted = 0;
 
