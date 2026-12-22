@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 210E-7882-DB88-F93A
+// uses-cert: stamp-file GOLD BA58-28CA-1D5E-D6A2
 /// @file
 /// Shared status of the Bluetooth module.
 
@@ -24,6 +24,7 @@ constexpr auto kBtNames = std::to_array<std::string_view>({
     kJsonBtNoAnswer,
     kJsonBtSettingsNotPersisted,
     kJsonBtSettingsRefused,
+    kJsonBtRoleUnsupported,
     kJsonBtStopped,
 });
 static_assert(kBtNames.size() == std::to_underlying(BtStatus::Stopped) + 1U);

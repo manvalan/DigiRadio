@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9A8F-AA59-E2CA-6A51
+// uses-cert: stamp-file GOLD E7A3-176E-C1DD-657D
 /// @file
 /// Tests of the health section of the Bluetooth module.
 #include <array>
@@ -54,7 +54,7 @@ TEST(BtHealthSectionTest, IsNamedBt)
 }
 
 /// Each state is written as an object with its name.
-// uses-cert: stamp GOLD EA5C-D4F1-0E74-1AC7
+// uses-cert: stamp GOLD 3AA4-EA45-4408-5300
 TEST(BtHealthSectionTest, WritesEachStatusByName)
 {
     using boot::BtStatus;
@@ -69,6 +69,7 @@ TEST(BtHealthSectionTest, WritesEachStatusByName)
         {BtStatus::SettingsNotPersisted,
          R"({"status":"settings_not_persisted"})"},
         {BtStatus::SettingsRefused, R"({"status":"settings_refused"})"},
+        {BtStatus::RoleUnsupported, R"({"status":"role_unsupported"})"},
         {BtStatus::Stopped, R"({"status":"stopped"})"}});
     boot::BtStatusCell cell;
     const boot::BtHealthSection section{cell};

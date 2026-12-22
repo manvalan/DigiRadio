@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B909-9756-442D-6F9D
+// uses-cert: stamp-file GOLD 4A76-9B45-A5C1-9EB7
 /// @file
 /// Syntax tokens, member names and value names of the JSON the device sends.
 #pragma once
@@ -295,6 +295,7 @@ constexpr char kJsonBtReady[] = "ready";
 constexpr char kJsonBtNoAnswer[] = "no_answer";
 constexpr char kJsonBtSettingsNotPersisted[] = "settings_not_persisted";
 constexpr char kJsonBtSettingsRefused[] = "settings_refused";
+constexpr char kJsonBtRoleUnsupported[] = "role_unsupported";
 constexpr char kJsonBtStopped[] = "stopped";
 
 /// Name of the health member about the confirmation of the image.

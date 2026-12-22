@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8A77-2E5D-C950-8B98
+// uses-cert: stamp-file GOLD 61AB-E6FC-837D-A832
 /// @file
 /// Where the Bluetooth module (BT1058) is, shared between the service that
 /// drives it and the health card that shows it.
@@ -31,6 +31,8 @@ enum class BtStatus : std::uint8_t {
     SettingsNotPersisted,
     /// The module refused the settings.
     SettingsRefused,
+    /// The module refused every command that sets the role "source".
+    RoleUnsupported,
     /// The service was shut down.
     Stopped,
 };
