@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E61C-8E77-6713-6C46
+// uses-cert: stamp-file GOLD 4408-A216-7827-289C
 /// @file
 /// Fields of the "radio" object, in the order the card shows them.
 
@@ -50,23 +50,26 @@ void addFm(boot::JsonObjectBuilder& json, const radio::FmSignal& fm)
 }
 
 /// Writes the name of the tuned channel, when the plan has that index.
-// uses-cert: stamp GOLD 9E04-AD74-8BC7-BA00
+// uses-cert: stamp GOLD 62EE-3794-4C54-1491
 void addChannel(boot::JsonObjectBuilder& json, const radio::DabLock& lock)
 {
-    const auto channel = radio::DabChannel::fromIndex(lock.tunedIndex);
+    const auto channel = radio::DabChannel::fromIndex(lock.tunedIndex.value());
     if (channel.has_value()) {
         json.addText(kChannelField, channel->name());
     }
 }
 
 /// Writes the DAB measure.
-// uses-cert: stamp GOLD 90DD-D384-D815-152D
+// uses-cert: stamp GOLD 6B35-265A-A1CA-E178
 void addDab(boot::JsonObjectBuilder& json, const radio::DabSignal& dab)
 {
     addSigned(json, kRssiField, dab.levels.rssi);
-    addSigned(json, kSnrField, dab.levels.snr);
-    json.addNumber(kCnrField, dab.levels.cnr);
-    json.addNumber(kFicQualityField, dab.fic.quality);
+    addSigned(json, kSnrField,
+              static_cast<std::int8_t>(dab.levels.snr.value()));
+    json.addNumber(kCnrField,
+                   static_cast<std::uint64_t>(dab.levels.cnr.value()));
+    json.addNumber(kFicQualityField,
+                   static_cast<std::uint64_t>(dab.fic.quality.value()));
     json.addNumber(kFicErrorsField, dab.fic.errorCount);
     addChannel(json, dab.lock);
 }

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E2CE-65AD-875C-285E
+// uses-cert: stamp-file GOLD 1867-747C-A2F1-0F6D
 /// @file
 /// Bytes of the DAB commands of the Si4684, as the legacy driver sends them.
 #pragma once
@@ -8,6 +8,7 @@
 
 #include "radio/antenna_capacitor.hpp"
 #include "radio/dab_channel.hpp"
+#include "radio/dab_ids.hpp"
 #include "radio/si_command.hpp"
 #include "radio/stc_ack.hpp"
 
@@ -29,12 +30,12 @@ namespace radio {
 [[nodiscard]] SiCommand getDigitalServiceList() noexcept;
 
 /// The service and component that START and STOP name.
-// uses-cert: stamp GOLD B23B-CFD7-AD90-F592
+// uses-cert: stamp GOLD D334-A3E6-C917-99EB
 struct DabServiceRef {
     /// DAB service identifier.
-    std::uint32_t serviceId;
+    DabServiceId serviceId{0};
     /// Component identifier inside the service.
-    std::uint32_t componentId;
+    DabComponentId componentId{0};
 };
 
 /// START_DIGITAL_SERVICE of an audio component.

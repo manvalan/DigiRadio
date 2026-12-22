@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E851-45B4-CFB5-A7DB
+// uses-cert: stamp-file GOLD E69F-6353-BCC7-8901
 /// @file
 /// Bytes of the DAB commands.
 
@@ -23,25 +23,25 @@ DabFreqListCommand::iterator writeLe32(DabFreqListCommand::iterator out,
 }
 
 /// START and STOP share the argument layout.
-// uses-cert: stamp GOLD 3972-A156-2A73-B43C
+// uses-cert: stamp GOLD B944-4699-BA00-3502
 SiCommand serviceCommand(std::uint8_t opcode,
                          const DabServiceRef& service) noexcept
 {
     SiCommand command = withArg1(opcode, kDabServiceTypeAudio);
     appendZeros(command, kServicePadBytes);
-    appendLe32(command, service.serviceId);
-    appendLe32(command, service.componentId);
+    appendLe32(command, service.serviceId.value());
+    appendLe32(command, service.componentId.value());
     return command;
 }
 
 }  // namespace
 
-// uses-cert: stamp GOLD 2272-B327-FA23-E792
+// uses-cert: stamp GOLD 0897-6466-24E2-586D
 SiCommand dabTuneFreq(DabChannel channel,
                       AntennaCapacitor capacitor) noexcept
 {
     SiCommand command = withoutArguments(kOpDabTuneFreq);
-    command.append(channel.index());
+    command.append(channel.index().value());
     command.append(0);
     appendLe16(command, capacitor.chipValue());
     return command;

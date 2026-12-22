@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4E69-852A-6C41-37E8
+// uses-cert: stamp-file GOLD A7B7-FC12-5C83-FD27
 /// @file
 /// The tuners of the service.
 
@@ -117,13 +117,14 @@ void RadioTuners::addFm(Listening& now) const noexcept
     }
 }
 
-// uses-cert: stamp GOLD A43D-713A-DE03-F2DC
+// uses-cert: stamp GOLD A567-5897-5656-B772
 void RadioTuners::addDab(Listening& now) const noexcept
 {
     now.band = RadioBand::Dab;
     now.service = playing_;
     if (const auto signal = dab_->signal()) {
-        const auto tuned = DabChannel::fromIndex(signal->lock.tunedIndex);
+        const auto tuned =
+            DabChannel::fromIndex(signal->lock.tunedIndex.value());
         if (tuned) {
             now.dab = *tuned;
         }

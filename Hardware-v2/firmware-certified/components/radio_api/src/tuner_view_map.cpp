@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CD4D-8013-E91D-6446
+// uses-cert: stamp-file GOLD BCA1-4B05-CC6F-B598
 /// @file
 /// The views of the radio values.
 
@@ -26,13 +26,14 @@ api::FmPartView fmPart(const radio::FmSignal& fm)
 }
 
 /// The DAB part of a measure.
-// uses-cert: stamp GOLD D570-EF37-E508-0662
+// uses-cert: stamp GOLD 28B0-AE08-119E-E350
 api::DabPartView dabPart(const radio::DabSignal& dab)
 {
     api::DabPartView part{};
-    part.signal.freqIndex = dab.lock.tunedIndex;
-    part.signal.ficQuality = dab.fic.quality;
-    part.signal.cnrDb = dab.levels.cnr;
+    part.signal.freqIndex = dab.lock.tunedIndex.value();
+    part.signal.ficQuality =
+        static_cast<std::uint8_t>(dab.fic.quality.value());
+    part.signal.cnrDb = dab.levels.cnr.value();
     part.signal.rssiDbuv = dab.levels.rssi;
     return part;
 }
@@ -76,14 +77,15 @@ api::TunerStatusView statusViewOf(const radio::RadioHealth& health)
     return view;
 }
 
-// uses-cert: stamp GOLD 64E6-8542-B9CB-45CF
+// uses-cert: stamp GOLD 8851-83E3-B495-10BB
 std::vector<api::DabServiceView> serviceViewsOf(
     const radio::ServiceList& list)
 {
     std::vector<api::DabServiceView> views;
     for (const radio::DabService& service : list.services()) {
         if (service.componentCount != 0) {
-            views.push_back({service.serviceId, service.componentIds.front(),
+            views.push_back({service.serviceId.value(),
+                             service.componentIds.front().value(),
                              std::string(service.name())});
         }
     }

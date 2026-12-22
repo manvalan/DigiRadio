@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 70F3-E9AA-9449-304C
+// uses-cert: stamp-file GOLD C73D-3CBB-EA35-169D
 /// @file
 /// Host tests of the radio behind the tuner port.
 
@@ -96,13 +96,14 @@ TEST(TunerControlAdapter, tunesFmAndAnswersTheStateAfterIt)
     expectDeadlines(rig, 1, radio_api::kTuneReplyBudget);
 }
 
-// uses-cert: stamp GOLD A02B-8D33-D672-86D4
+// uses-cert: stamp GOLD 4432-A6E0-5F00-DBFE
 TEST(TunerControlAdapter, tunesDab)
 {
     Rig rig;
     ASSERT_TRUE(rig.adapter.tune(dabRequest()).has_value());
     const auto& sent = std::get<command::TuneDab>(rig.queue.commands.at(0));
-    EXPECT_EQ(sent.channel.index(), radio_api_test::kDabIndex);
+    EXPECT_EQ(sent.channel.index(),
+              radio::DabChannelIndex{radio_api_test::kDabIndex});
     expectDeadlines(rig, 1, radio_api::kTuneReplyBudget);
 }
 
@@ -157,7 +158,7 @@ TEST(TunerControlAdapter, answersTheFailureOfATune)
               PortFailure::Unavailable);
 }
 
-// uses-cert: stamp GOLD B1DE-244C-5387-B537
+// uses-cert: stamp GOLD 94F2-EEFF-0C6E-C9D0
 TEST(TunerControlAdapter, playsFromThePublishedList)
 {
     Rig rig;
@@ -166,8 +167,10 @@ TEST(TunerControlAdapter, playsFromThePublishedList)
     ASSERT_EQ(rig.queue.commands.size(), 1);
     const auto& sent =
         std::get<command::StartService>(rig.queue.commands[0]);
-    EXPECT_EQ(sent.service.serviceId, radio_api_test::kServiceId);
-    EXPECT_EQ(sent.service.componentId, radio_api_test::kComponentId);
+    EXPECT_EQ(sent.service.serviceId,
+              radio::DabServiceId{radio_api_test::kServiceId});
+    EXPECT_EQ(sent.service.componentId,
+              radio::DabComponentId{radio_api_test::kComponentId});
     expectDeadlines(rig, 1, radio_api::kPlayReplyBudget);
 }
 

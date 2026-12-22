@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C711-B1A1-9DB5-0944
+// uses-cert: stamp-file GOLD 0BBD-158F-4AF9-1225
 /// @file
 /// Host tests of the views of the radio values.
 
@@ -30,17 +30,20 @@ radio::RadioHealth fmHealth()
 }
 
 /// A booted radio on DAB with an acquired ensemble.
-// uses-cert: stamp GOLD A9FF-4785-2EA8-30BC
+// uses-cert: stamp GOLD 2597-FDBE-F1D2-D585
 radio::RadioHealth dabHealth()
 {
     radio::RadioHealth health{};
     health.analog = true;
     health.chip = {radio::RadioBand::Dab, true};
     health.dab = radio::DabSignal{
-        .levels = {radio_api_test::kRssi, radio_api_test::kSnr,
-                   radio_api_test::kCnr},
-        .fic = {radio_api_test::kFicQuality, 0, false},
-        .lock = {true, true, radio_api_test::kDabIndex}};
+        .levels = {radio_api_test::kRssi,
+                   core::Level<core::dB>{radio_api_test::kSnr},
+                   core::Level<core::dB>{radio_api_test::kCnr}},
+        .fic = {core::Ratio<core::percent>{radio_api_test::kFicQuality}, 0,
+                false},
+        .lock = {true, true,
+                 radio::DabChannelIndex{radio_api_test::kDabIndex}}};
     return health;
 }
 
@@ -102,12 +105,13 @@ TEST(TunerViewMap, isNotLockedWithoutAValidMeasure)
     EXPECT_FALSE(statusViewOf(dab).locked);
 }
 
-// uses-cert: stamp GOLD 4443-99D9-C745-D171
+// uses-cert: stamp GOLD 8660-3A1C-EFAE-493B
 TEST(TunerViewMap, listsTheFirstComponentOfEachService)
 {
     radio::ServiceList list = radio_api_test::sampleList();
     radio::DabService silent{};
-    silent.serviceId = radio_api_test::kEmptyServiceId;
+    silent.serviceId =
+        radio::DabServiceId{radio_api_test::kEmptyServiceId};
     list.append(silent);
     const auto views = serviceViewsOf(list);
     ASSERT_EQ(views.size(), 1);

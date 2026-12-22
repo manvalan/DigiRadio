@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7F8F-CB84-D0D1-BF8F
+// uses-cert: stamp-file GOLD 03CF-B8DE-EF29-2D07
 /// @file
 /// The tuner port over the queue of the radio task.
 
@@ -83,13 +83,14 @@ TunerControlAdapter::tune(const api::TuneRequest& request)
         .transform(statusViewOf);
 }
 
-// uses-cert: stamp GOLD ADCF-C4E0-72FC-504D
+// uses-cert: stamp GOLD F3D5-77B8-0CEB-4016
 std::expected<void, api::PortFailure> TunerControlAdapter::play(
     const api::PlayRequest& request)
 {
     const core::Instant<core::ms> deadline = deadlineAfter(kPlayReplyBudget);
     const radio::command::StartService start{
-        {request.serviceId, request.componentId}};
+        {radio::DabServiceId{request.serviceId},
+         radio::DabComponentId{request.componentId}}};
     return ensureList(deadline)
         .and_then([&] { return run(start, deadline); })
         .transform([](const radio::RadioHealth&) {});

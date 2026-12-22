@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1E8B-4DE7-BADC-4577
+// uses-cert: stamp-file GOLD 0B7F-0926-7280-BFDC
 /// @file
 /// Services of a DAB ensemble, read from GET_DIGITAL_SERVICE_LIST. The
 /// storage is fixed: a longer list is refused, never grown into.
@@ -11,22 +11,28 @@
 #include <string_view>
 
 #include "radio/dab_constants.hpp"
+#include "radio/dab_ids.hpp"
 #include "radio/radio_error.hpp"
 #include "radio/si_reply.hpp"
 
 namespace radio {
 
+/// The byte that says what a service carries. Opaque until its values are
+/// read from the programming guide.
+enum class DabServiceType : std::uint8_t {};
+
 /// One service of the ensemble.
-// uses-cert: stamp GOLD 7F3B-8310-5614-BE99
+// uses-cert: stamp GOLD 89F0-0EEB-4F94-B508
 struct DabService {
     /// DAB service identifier.
-    std::uint32_t serviceId;
+    DabServiceId serviceId{0};
     /// Service type byte of the list.
-    std::uint8_t type;
+    DabServiceType type{};
     /// How many entries of componentIds count.
     std::uint8_t componentCount;
     /// Component identifiers.
-    std::array<std::uint16_t, kMaxDabComponents> componentIds;
+    DabComponentIds componentIds = blankComponents(
+        std::make_index_sequence<kMaxDabComponents>{});
     /// Label without trailing padding, ended by a zero.
     std::array<char, kDabLabelBytes + 1> label;
 
