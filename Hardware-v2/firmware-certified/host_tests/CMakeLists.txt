@@ -1788,6 +1788,7 @@ target_link_libraries(dsp_ports PUBLIC core dsp_core svc_source
 add_executable(dsp_ports_tests
   dsp_ports/audio_control_adapter_tests.cpp
   dsp_ports/bridge_health_section_tests.cpp
+  dsp_ports/command_call_tests.cpp
   dsp_ports/dsp_sound_tests.cpp
   dsp_ports/end_to_end_tests.cpp
   dsp_ports/factory_sound_tests.cpp

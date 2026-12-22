@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C83D-DED3-E001-8B42
+// uses-cert: stamp-file GOLD C3E2-0B3C-12BC-751E
 /// @file
 /// Values of the adapter tests, kept here so that the test sources hold no
 /// number.
@@ -118,5 +118,11 @@ constexpr std::uint16_t kTrimEsp32LeftCell = 1343;
 
 /// Reapplications raced against changes of source.
 constexpr std::size_t kConcurrentReapplies = 20;
+
+/// Wait of one command whose answer comes late, the delay of an answer
+/// inside it, and how much past it the call may return on a loaded host.
+constexpr std::chrono::milliseconds kReplyWait{200};
+constexpr std::chrono::milliseconds kReplyDelay{60};
+constexpr std::chrono::milliseconds kReplySlack{300};
 
 }  // namespace dsp_ports::test
