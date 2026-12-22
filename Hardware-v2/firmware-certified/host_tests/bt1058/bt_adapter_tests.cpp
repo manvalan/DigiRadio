@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8765-D54A-15F6-C4A2
+// uses-cert: stamp-file GOLD 4B3F-8EC9-85CF-4756
 /// @file
 /// Host tests of the adapters that join the BT1058 to the board layer: its
 /// control pins over GPIO and its view of the analog supply.
@@ -55,7 +55,7 @@ public:
 };
 
 /// A view that answers as told and notes when it was looked at.
-// uses-cert: stamp GOLD E1F0-5181-7B3C-D556
+// uses-cert: stamp GOLD 9546-EACB-C86C-F744
 class CountingView final : public bt1058::IBtAnalogView {
 public:
     /// What the next reads answer.
@@ -67,6 +67,13 @@ public:
     {
         reads_.push_back(nowMs);
         return state;
+    }
+
+    /// Always the first power-up.
+    // uses-cert: stamp GOLD 9161-A27C-E9AC-D91C
+    [[nodiscard]] core::PowerEpoch powerEpoch() const override
+    {
+        return core::PowerEpoch::first();
     }
 
     /// Times of the reads so far, in order.
@@ -308,6 +315,22 @@ TEST(GateAnalogView, IsOffAgainAfterTheSupplyIsCut)
     EXPECT_EQ(rig.view.analog(kSettledMs), AnalogState::On);
     ASSERT_TRUE(rig.gate.shutDown().has_value());
     EXPECT_EQ(rig.view.analog(kSettledMs), AnalogState::Off);
+}
+
+// uses-cert: stamp GOLD BEC2-CD49-C3C9-D6F5
+TEST(GateAnalogView, CountsEachRaiseOfTheSupply)
+{
+    ViewRig rig;
+    const core::PowerEpoch never = rig.view.powerEpoch();
+    ASSERT_TRUE(rig.gate.enableAnalog(kCommand, kStartMs).has_value());
+    const core::PowerEpoch raised = rig.view.powerEpoch();
+    EXPECT_NE(raised, never);
+    ASSERT_TRUE(rig.gate.enableAnalog(kCommand, kSettledMs).has_value());
+    EXPECT_EQ(rig.view.powerEpoch(), raised);
+    ASSERT_TRUE(rig.gate.shutDown().has_value());
+    EXPECT_EQ(rig.view.powerEpoch(), raised);
+    ASSERT_TRUE(rig.gate.enableAnalog(kCommand, kSettledMs).has_value());
+    EXPECT_NE(rig.view.powerEpoch(), raised);
 }
 
 // uses-cert: stamp GOLD A55E-9E36-35AA-86E4

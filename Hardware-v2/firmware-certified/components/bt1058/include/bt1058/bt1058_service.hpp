@@ -1,10 +1,11 @@
-// uses-cert: stamp-file GOLD DFA6-650A-EA19-F9B9
+// uses-cert: stamp-file GOLD 34CF-6EF6-4ED7-21D6
 /// @file
 /// Periodic service of the BT1058: the UART, the pins and the status around
 /// the power sequencer and the module session.
 #pragma once
 
 #include <cstdint>
+#include <optional>
 
 #include "bt1058/bt_analog_view.hpp"
 #include "bt1058/bt_line_assembler.hpp"
@@ -15,6 +16,7 @@
 #include "bt1058/bt_serial_hookup.hpp"
 #include "boot/bt_status.hpp"
 #include "core/periodic.hpp"
+#include "core/power_epoch.hpp"
 #include "platform/uart_lines.hpp"
 #include "platform/uart_port.hpp"
 
@@ -42,7 +44,9 @@ struct Bt1058ServiceParts {
 /// Driven once per period by its task. With the analog supply off it moves no
 /// byte on the UART and leaves its lines and both pins released. It moves
 /// bytes only while the lines are connected.
-// uses-cert: stamp GOLD 3FD6-E58C-656F-AB36
+/// A supply cut and raised between two ticks is taken as an Off and then an
+/// On in the same tick: lines, reset and session start over.
+// uses-cert: stamp GOLD A5F3-89D3-1B1C-F642
 class Bt1058Service final : public core::IPeriodic {
 public:
     /// Works with the given parts.
@@ -65,6 +69,7 @@ private:
 
     void listen(AnalogState analog, std::uint32_t nowMs);
     void advance(std::uint32_t nowMs);
+    void stepWith(AnalogState analog, std::uint32_t nowMs);
     void readModule(std::uint32_t nowMs);
     void takeLines(std::uint32_t nowMs);
     void writeNextLine(std::uint32_t nowMs);
@@ -76,6 +81,8 @@ private:
     BtModuleSession session_;
     BtSerialHookup serial_;
     Run run_ = Run::Active;
+    /// The power-up of the last tick, when that tick saw the supply On.
+    std::optional<core::PowerEpoch> seenOn_;
 };
 
 }  // namespace bt1058

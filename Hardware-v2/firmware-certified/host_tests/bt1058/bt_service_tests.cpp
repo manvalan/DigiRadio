@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6C4B-B88F-49A8-6C95
+// uses-cert: stamp-file GOLD D7B8-0F80-0C60-8B6A
 /// @file
 /// Tests of the periodic service of the BT1058 on fake UART, pins and supply.
 #include <gtest/gtest.h>
@@ -12,7 +12,9 @@
 namespace {
 
 using boot::BtStatus;
+using bt1058::A2dpState;
 using bt1058::AnalogState;
+using bt1058::BtPairingState;
 using bt1058::BtPinMode;
 using bt1058_test::kStepMs;
 using bt1058_test::LineCalls;
@@ -335,6 +337,98 @@ TEST_F(ServiceFixture, TheQueriesStopWithTheSupply)
         step();
     }
     EXPECT_EQ(board_.log.written.size(), written);
+}
+
+// uses-cert: stamp GOLD FC79-6489-9F11-351C
+TEST_F(ServiceFixture, AMissedPowerCycleRedoesTheLinesAndTheReset)
+{
+    ModuleModel model;
+    startWith(model, bt1058_test::kSettleSteps);
+    board_.analog.epoch = board_.analog.epoch.next();
+    step();
+    EXPECT_EQ(board_.log.lines.releases, 1);
+    EXPECT_EQ(board_.log.lines.connects, 2);
+    EXPECT_EQ(board_.log.lines.state, Lines::Connected);
+    EXPECT_EQ(board_.pins.reset, BtPinMode::Low);
+    EXPECT_EQ(board_.pins.sysCtrl, BtPinMode::Low);
+    EXPECT_EQ(status(), BtStatus::Resetting);
+    EXPECT_EQ(board_.link.a2dp(), A2dpState::Unknown);
+    step();
+    EXPECT_EQ(status(), BtStatus::WaitingModule);
+    EXPECT_EQ(board_.log.lines.connects, 2);
+}
+
+// uses-cert: stamp GOLD 8002-E341-EE05-4D02
+TEST_F(ServiceFixture, AfterAMissedCycleTheSessionStartsOver)
+{
+    ModuleModel model;
+    startWith(model, bt1058_test::kSettleSteps);
+    board_.pairRequest.requestOpen();
+    converse(model, bt1058_test::kSettleSteps);
+    ASSERT_EQ(board_.link.pairing(), BtPairingState::Open);
+    const auto asked = count(kModeGet);
+    board_.analog.epoch = board_.analog.epoch.next();
+    step();
+    EXPECT_EQ(board_.link.pairing(), BtPairingState::Closed);
+    startWith(model, bt1058_test::kSettleSteps);
+    EXPECT_EQ(count(kModeGet), asked + 1);
+    EXPECT_EQ(status(), BtStatus::Ready);
+    EXPECT_EQ(board_.log.lines.strayUses, 0);
+}
+
+// uses-cert: stamp GOLD 9AA6-04A8-AE07-9761
+TEST_F(ServiceFixture, AMissedCycleGivesTheSettingsTheirRebootAgain)
+{
+    ModuleModel model(bt1058_test::wrongSettings(), Memory::Forgets);
+    startWith(model, bt1058_test::kManySteps);
+    ASSERT_EQ(status(), BtStatus::SettingsNotPersisted);
+    board_.analog.epoch = board_.analog.epoch.next();
+    step();
+    startWith(model, bt1058_test::kManySteps);
+    EXPECT_EQ(count(kReboot), 2);
+}
+
+// uses-cert: stamp GOLD B8CC-CB00-51E9-DBE0
+TEST_F(ServiceFixture, AMissedCycleDropsTheHalfLine)
+{
+    reachWaiting();
+    board_.log.incoming = "+VE";
+    step();
+    board_.analog.epoch = board_.analog.epoch.next();
+    reachWaiting();
+    board_.log.incoming = "R=1\r\n";
+    step();
+    EXPECT_EQ(status(), BtStatus::WaitingModule);
+}
+
+// uses-cert: stamp GOLD A88B-2DEB-BF16-566F
+TEST_F(ServiceFixture, TheSamePowerUpLeavesTheModuleAlone)
+{
+    board_.analog.epoch = board_.analog.epoch.next();
+    ModuleModel model;
+    startWith(model, bt1058_test::kSettleSteps);
+    converse(model, bt1058_test::kSettleSteps);
+    EXPECT_EQ(board_.log.lines.connects, 1);
+    EXPECT_EQ(board_.log.lines.releases, 0);
+    EXPECT_EQ(board_.pins.reset, BtPinMode::High);
+    EXPECT_EQ(status(), BtStatus::Ready);
+}
+
+// uses-cert: stamp GOLD 45C1-A5E9-F173-5301
+TEST_F(ServiceFixture, ACycleSeenAsOffRestartsOnlyOnce)
+{
+    ModuleModel model;
+    startWith(model, bt1058_test::kSettleSteps);
+    board_.analog.state = AnalogState::Off;
+    board_.analog.epoch = board_.analog.epoch.next();
+    step();
+    board_.analog.state = AnalogState::On;
+    step();
+    EXPECT_EQ(status(), BtStatus::Resetting);
+    step();
+    EXPECT_EQ(status(), BtStatus::WaitingModule);
+    EXPECT_EQ(board_.log.lines.releases, 1);
+    EXPECT_EQ(board_.log.lines.connects, 2);
 }
 
 }  // namespace

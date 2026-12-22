@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7D33-134A-90DE-F0F4
+// uses-cert: stamp-file GOLD C5F0-A3E6-EF99-E2DD
 /// @file
 /// Fakes of the seams of the BT1058 service, and the rig that ties them.
 #pragma once
@@ -170,7 +170,7 @@ public:
 };
 
 /// Analog supply the test switches.
-// uses-cert: stamp GOLD 7AFC-9410-903C-228A
+// uses-cert: stamp GOLD 425C-CC7C-200B-EEA8
 class FakeAnalog final : public bt1058::IBtAnalogView {
 public:
     /// Reports the state the test set.
@@ -180,8 +180,14 @@ public:
         return state;
     }
 
+    /// Reports the power-up the test set.
+    // uses-cert: stamp GOLD 3DE9-E1F3-9D31-4F55
+    core::PowerEpoch powerEpoch() const override { return epoch; }
+
     /// State it reports.
     bt1058::AnalogState state = bt1058::AnalogState::On;
+    /// Power-up it reports.
+    core::PowerEpoch epoch = core::PowerEpoch::first();
 };
 
 /// Fixture: the service over the fakes.
