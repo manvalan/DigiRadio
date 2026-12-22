@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3F93-D694-612D-57D7
+// uses-cert: stamp-file GOLD 4961-6A24-DF43-1A56
 /// @file
 /// Host tests of the radio service when the analog side drops while a
 /// command runs.
@@ -92,11 +92,13 @@ TEST(RadioServiceAnalog, ADropMidBootStopsBusAndLine)
 }
 
 /// An off and on unseen but for the epoch stops the bus too.
-// uses-cert: stamp GOLD FD0C-40BF-219B-3263
+// uses-cert: stamp GOLD 19AB-A8B3-C189-81A1
 TEST(RadioServiceAnalog, ANewPowerOnMidBootStopsTheBus)
 {
     ServiceRig rig;
-    rig.chip.duringTransfer([&] { ++rig.seams.analog.cycles; });
+    rig.chip.duringTransfer([&] {
+        rig.seams.analog.cycles = rig.seams.analog.cycles.next();
+    });
     expectAnalogOff(rig.service.handle(kBootFm));
     EXPECT_EQ(rig.chip.transfers(), 1);
 }
@@ -122,12 +124,13 @@ TEST(RadioServiceAnalog, ADropAtTheLastTransferPublishesNoChip)
 
 /// A power cycle inside a command loses the chip as well; the next command
 /// boots it again.
-// uses-cert: stamp GOLD B17E-EB10-D884-DAE7
+// uses-cert: stamp GOLD F631-34D6-D351-A428
 TEST(RadioServiceAnalog, APowerCycleDuringACommandForgetsTheChip)
 {
     ServiceRig rig;
     ASSERT_TRUE(rig.service.handle(tuneFm()).outcome.has_value());
-    rig.chip.duringTransfer([&] { rig.seams.analog.cycles = 2; });
+    rig.chip.duringTransfer([&] { rig.seams.analog.cycles =
+            rig.seams.analog.cycles.next(); });
     const auto status = rig.service.handle(radio::command::Refresh{});
     expectAnalogOff(status);
     EXPECT_TRUE(status.health.analog);

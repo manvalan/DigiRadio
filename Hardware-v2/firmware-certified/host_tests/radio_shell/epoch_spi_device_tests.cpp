@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1DA7-25BF-C1E4-27BB
+// uses-cert: stamp-file GOLD 7A8C-EC3D-6977-C610
 /// @file
 /// Host tests of the SPI device that follows the power-ons.
 
@@ -10,10 +10,14 @@
 
 namespace {
 
-// uses-cert: stamp GOLD 6EAA-1D31-857A-79D9
+// uses-cert: stamp GOLD 4F4A-A2D8-BCC7-152D
 struct Rig {
-    // uses-cert: stamp GOLD BC6A-C5AC-4415-051E
-    Rig() { analog.on = true; analog.cycles = 1; }
+    // uses-cert: stamp GOLD 4835-4A8A-DBB0-ABB8
+    Rig()
+    {
+        analog.on = true;
+        analog.cycles = core::PowerEpoch::first().next();
+    }
 
     radio_shell_test::FakeReopenableSpi bus;
     radio_shell_test::SetAnalog analog;
@@ -42,12 +46,12 @@ TEST(EpochSpiDevice, OpensAtTheFirstTransferOnly)
 }
 
 /// A new power-on found the pins floated.
-// uses-cert: stamp GOLD C47D-30C7-658B-C80F
+// uses-cert: stamp GOLD F848-7B54-C3FB-3D32
 TEST(EpochSpiDevice, ReopensAfterANewPowerOn)
 {
     Rig rig;
     EXPECT_TRUE(rig.send());
-    ++rig.analog.cycles;
+    rig.analog.cycles = rig.analog.cycles.next();
     EXPECT_TRUE(rig.send());
     EXPECT_EQ(rig.bus.reopened, 2);
 }

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 72B3-48AC-6868-933E
+// uses-cert: stamp-file GOLD 33C1-A746-FE77-4CAB
 /// @file
 /// A RadioStack over fakes of the board.
 #pragma once
@@ -69,7 +69,7 @@ struct RigSystem {
 };
 
 /// Every seam of the radio, and the radio over them.
-// uses-cert: stamp GOLD BEFB-7FC6-C502-4771
+// uses-cert: stamp GOLD C478-28B4-29C9-F224
 struct RadioStackRig {
     /// The board.
     RigBoard board;
@@ -99,11 +99,11 @@ struct RadioStackRig {
     radio_shell::RadioStack stack{boardSeams(), systemSeams()};
 
     /// Turns the analog side on, as its owner would after a command.
-    // uses-cert: stamp GOLD 8DCC-FEE9-C94C-7EF2
+    // uses-cert: stamp GOLD DB0B-AF17-6976-9866
     void powerOn()
     {
         board.analog.on = true;
-        ++board.analog.cycles;
+        board.analog.cycles = board.analog.cycles.next();
     }
 };
 

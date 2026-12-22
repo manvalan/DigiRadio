@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 85CF-7C85-E19E-0BA6
+// uses-cert: stamp-file GOLD 93BB-7421-1246-E9D8
 /// @file
 /// Host tests of the radio service: boot, analog side and store.
 
@@ -134,12 +134,12 @@ TEST(RadioService, AnalogDroppingInvalidatesTheBoot)
 
 /// A power cycle that no command saw still loses the chip: it is held in
 /// reset and forgotten before the next command runs.
-// uses-cert: stamp GOLD B059-0877-ADB9-8290
+// uses-cert: stamp GOLD C66C-554A-A737-4667
 TEST(RadioService, APowerCycleBetweenCommandsForgetsTheBoot)
 {
     ServiceRig rig;
     ASSERT_TRUE(rig.service.handle(tuneDab()).outcome.has_value());
-    ++rig.seams.analog.cycles;
+    rig.seams.analog.cycles = rig.seams.analog.cycles.next();
     rig.bench.journal.clear();
     const auto status = rig.service.handle(radio::command::Refresh{});
     EXPECT_TRUE(status.outcome.has_value());
@@ -150,12 +150,12 @@ TEST(RadioService, APowerCycleBetweenCommandsForgetsTheBoot)
 }
 
 /// The next tune after a power cycle boots again and sends the plan.
-// uses-cert: stamp GOLD 2602-F443-49F0-1FD5
+// uses-cert: stamp GOLD E989-8547-A046-E480
 TEST(RadioService, APowerCycleMakesTheNextTuneBootAgain)
 {
     ServiceRig rig;
     ASSERT_TRUE(rig.service.handle(tuneDab()).outcome.has_value());
-    ++rig.seams.analog.cycles;
+    rig.seams.analog.cycles = rig.seams.analog.cycles.next();
     rig.bench.journal.clear();
     ASSERT_TRUE(rig.service.handle(tuneDab()).outcome.has_value());
     EXPECT_EQ(std::ranges::count(rig.opcodes(), radio_test::kSeenPowerUp),
