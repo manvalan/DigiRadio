@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 806A-F3B6-D9D9-13B7
+// uses-cert: stamp-file GOLD D357-9CDD-B8D1-4843
 /// @file
 /// Values of the scan tests.
 #pragma once
@@ -6,6 +6,7 @@
 #include <array>
 #include <cstddef>
 #include <cstdint>
+#include <string_view>
 
 #include "fake_radio_spi.hpp"
 
@@ -32,6 +33,10 @@ constexpr std::array<std::uint8_t, 13> kSeekFoundReply = {
 constexpr std::array<std::uint8_t, 13> kSeekLimitReply = {
     0x00, 0x81, 0x00, 0x00, 0x00, 0x00, 0x80,
     0x1C, 0x2A, 0x00, 0x05, 0x02, 0x00};
+
+/// A name one byte too long.
+constexpr std::string_view kTooLongName =
+    "0123456789012345678901234567890123456789012345678";
 
 /// Frequency of kSeekFoundReply.
 constexpr std::int32_t kSeekFoundKhz = 98000;
