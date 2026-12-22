@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 552A-319F-4A11-96C3
+// uses-cert: stamp-file GOLD 035F-4A6B-CBFE-F33C
 /// @file
 /// Limits of the roaming between the nodes of a mesh with one network name.
 #pragma once
@@ -10,14 +10,14 @@
 
 namespace boot {
 
-/// Signal below which the station looks for a better node, in dBm.
-constexpr std::int8_t kRoamThresholdDbm = -70;
+/// Signal below which the station looks for a better node.
+constexpr core::Level<core::dBm> kRoamThresholdDbm{-70};
 
-/// How much stronger, in dB, another node must be to be worth the move.
-constexpr std::int8_t kRoamHysteresisDb = 8;
+/// How much stronger another node must be to be worth the move.
+constexpr core::Level<core::dB> kRoamHysteresisDb{8};
 
-/// Weakest signal at which the station accepts to join a node, in dBm.
-constexpr std::int8_t kWifiMinJoinRssiDbm = -85;
+/// Weakest signal at which the station accepts to join a node.
+constexpr core::Level<core::dBm> kWifiMinJoinRssiDbm{-85};
 
 /// Shortest time between two roamings.
 constexpr core::Delay<core::ms> kRoamMinInterval{60000};
@@ -39,7 +39,8 @@ constexpr core::Delay<core::ms> kRoamScanInterval{30000};
 constexpr StaJoinSettings kStaJoinSettings{true, true, kWifiMinJoinRssiDbm,
                                            true, true, true};
 
-static_assert(kRoamHysteresisDb > 0, "the hysteresis must be positive");
+static_assert(kRoamHysteresisDb > core::Level<core::dB>{0},
+              "the hysteresis must be positive");
 static_assert(kWifiMinJoinRssiDbm < kRoamThresholdDbm,
               "a node may be joined below the threshold that triggers a move");
 

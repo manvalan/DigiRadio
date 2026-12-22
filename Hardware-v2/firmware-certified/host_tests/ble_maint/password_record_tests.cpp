@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3919-B835-2777-01FE
+// uses-cert: stamp-file GOLD AD75-C309-1DCC-DA16
 /// @file
 /// Host tests of the SRP verifier record: format, limits and corruption.
 
@@ -16,6 +16,7 @@
 #include "ble_maint/ble_constants.hpp"
 #include "ble_maint/crc32.hpp"
 #include "ble_maint/password_record.hpp"
+#include "iteration_test_constants.hpp"
 #include "srp_record_test_constants.hpp"
 
 namespace {
@@ -45,10 +46,11 @@ Salt filledSalt()
 }
 
 /// The hash that checks the current password, with repeated byte values.
-// uses-cert: stamp GOLD 0D3E-35D2-0697-6D08
+// uses-cert: stamp GOLD E898-8C31-CEDF-6EF4
 ble_maint::PasswordHash filledHash()
 {
-    ble_maint::PasswordHash hash{};
+    ble_maint::PasswordHash hash{{}, {},
+                                 ble_maint::kDefaultPbkdf2Iterations};
     hash.salt.fill(ble_maint_test::kHashSaltFill);
     hash.hash.fill(ble_maint_test::kHashFill);
     return hash;
@@ -172,7 +174,7 @@ void expectRoundTrip(std::size_t verifierLength)
 /// A record whose header declares declaredLength while its body carries
 /// verifierBytes of verifier. The body is sized by the format and sealed with
 /// a valid checksum, so only the declared length can be at fault.
-// uses-cert: stamp GOLD B54F-7BD8-15C2-C11C
+// uses-cert: stamp GOLD 21DE-1911-B310-6A6D
 Blob recordDeclaring(std::uint32_t declaredLength, std::size_t verifierBytes)
 {
     Blob body(ble_maint::kRecordHeaderBytes, 0);
@@ -186,16 +188,48 @@ Blob recordDeclaring(std::uint32_t declaredLength, std::size_t verifierBytes)
     const ble_maint::PasswordHash hash = filledHash();
     body.insert(body.end(), hash.salt.begin(), hash.salt.end());
     body.insert(body.end(), hash.hash.begin(), hash.hash.end());
+    body.resize(body.size() + ble_maint::kRecordIterationsBytes);
+    storeLittleEndian(
+        body, body.size() - ble_maint::kRecordIterationsBytes,
+        hash.iterations.value().value(), ble_maint::kRecordIterationsBytes);
     return sealed(body);
 }
 
 /// Size of a record with the given verifier length, by the format.
-// uses-cert: stamp GOLD D87F-71F5-B2B1-FD12
+// uses-cert: stamp GOLD 5E72-09A7-908D-C516
 std::size_t expectedBlobBytes(std::size_t verifierLength)
 {
     return ble_maint::kRecordHeaderBytes + ble_maint::kSrpSaltBytes +
            verifierLength + ble_maint::kHashSaltBytes +
-           ble_maint::kPasswordHashBytes + ble_maint::kRecordChecksumBytes;
+           ble_maint::kPasswordHashBytes + ble_maint::kRecordIterationsBytes +
+           ble_maint::kRecordChecksumBytes;
+}
+
+/// The iteration count of the given number.
+// uses-cert: stamp GOLD 0128-CEB3-578E-83CD
+std::expected<ble_maint::Pbkdf2Iterations, core::RangeError> iterationsOf(
+    std::uint32_t count)
+{
+    return ble_maint::Pbkdf2Iterations::make(
+        core::Id<ble_maint::IterationsTag>{count});
+}
+
+/// The sealed blob with its stored iterations replaced.
+// uses-cert: stamp GOLD A250-E386-A5B5-D924
+Blob withIterations(const Blob& blob, std::uint32_t count)
+{
+    Blob body = bodyOf(blob);
+    storeLittleEndian(body, body.size() - ble_maint::kRecordIterationsBytes,
+                      count, ble_maint::kRecordIterationsBytes);
+    return sealed(body);
+}
+
+/// The version 2 record stored by the former firmware.
+// uses-cert: stamp GOLD F318-3377-2818-575B
+Blob legacyBlob()
+{
+    return Blob(ble_maint_test::kLegacyRecord.begin(),
+                ble_maint_test::kLegacyRecord.end());
 }
 
 }  // namespace
@@ -363,4 +397,74 @@ TEST(PasswordRecord, BitFlipInChecksumIsBadChecksum)
                                        ble_maint::kRecordChecksumBytes;
     blob = withBitFlipped(blob, checksumOffset);
     EXPECT_EQ(parseRefusal(blob), RecordError::BadChecksum);
+}
+
+// uses-cert: stamp GOLD C1DC-8B0B-332E-627D
+TEST(PasswordRecord, ALegacyRecordIsReadWithTenThousandIterations)
+{
+    const auto parsed = PasswordRecord::parse(legacyBlob());
+    ASSERT_TRUE(parsed.has_value());
+    EXPECT_EQ(parsed->hash().iterations.value().value(),
+              ble_maint_test::kApprovedLegacyIterations);
+    EXPECT_EQ(parsed->verifier().size(), ble_maint::kSrpSaltBytes);
+}
+
+// uses-cert: stamp GOLD 6D53-3C71-7349-A570
+TEST(PasswordRecord, ALegacyRecordIsWrittenBackAsVersionThree)
+{
+    const auto legacy = PasswordRecord::parse(legacyBlob());
+    ASSERT_TRUE(legacy.has_value());
+    const Blob written = legacy->serialize();
+    EXPECT_EQ(written.front(), ble_maint::kRecordVersion);
+    EXPECT_EQ(written.size(),
+              legacyBlob().size() + ble_maint::kRecordIterationsBytes);
+    const auto again = PasswordRecord::parse(written);
+    ASSERT_TRUE(again.has_value());
+    EXPECT_EQ(again->hash().hash, legacy->hash().hash);
+    EXPECT_EQ(again->hash().iterations, legacy->hash().iterations);
+}
+
+// uses-cert: stamp GOLD 4845-747F-3AA5-F687
+TEST(PasswordRecord, TheIterationsRoundTrip)
+{
+    ble_maint::PasswordHash hash = filledHash();
+    hash.iterations =
+        iterationsOf(ble_maint_test::kOtherIterations).value();
+    const auto made = PasswordRecord::make(
+        filledSalt(), verifierOfLength(ble_maint::kSrpSaltBytes), hash);
+    ASSERT_TRUE(made.has_value());
+    const auto parsed = PasswordRecord::parse(made->serialize());
+    ASSERT_TRUE(parsed.has_value());
+    EXPECT_EQ(parsed->hash().iterations, hash.iterations);
+}
+
+// uses-cert: stamp GOLD B699-3673-7B72-D5C9
+TEST(PasswordRecord, IterationsOutOfRangeAreACorruptRecord)
+{
+    const Blob blob = blobWithVerifier(ble_maint::kSrpSaltBytes);
+    for (const std::uint32_t count : ble_maint_test::kRefusedIterations) {
+        EXPECT_EQ(parseRefusal(withIterations(blob, count)),
+                  RecordError::BadChecksum)
+            << count;
+    }
+}
+
+// uses-cert: stamp GOLD D18D-DCE2-10CB-F116
+TEST(PasswordRecord, TheBoundsOfTheIterationsAreAccepted)
+{
+    const Blob blob = blobWithVerifier(ble_maint::kSrpSaltBytes);
+    EXPECT_FALSE(parseRefusal(withIterations(
+                     blob, ble_maint_test::kApprovedMinIterations)));
+    EXPECT_FALSE(parseRefusal(withIterations(
+                     blob, ble_maint_test::kApprovedMaxIterations)));
+}
+
+// uses-cert: stamp GOLD 9060-3105-46C3-B538
+TEST(Pbkdf2Iterations, OnlyTheApprovedRangeCanBeMade)
+{
+    EXPECT_TRUE(iterationsOf(ble_maint_test::kApprovedMinIterations));
+    EXPECT_TRUE(iterationsOf(ble_maint_test::kApprovedMaxIterations));
+    for (const std::uint32_t count : ble_maint_test::kRefusedIterations) {
+        EXPECT_FALSE(iterationsOf(count)) << count;
+    }
 }
