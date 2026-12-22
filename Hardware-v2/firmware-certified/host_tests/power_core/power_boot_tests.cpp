@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0C35-ACEC-FF88-4630
+// uses-cert: stamp-file GOLD DB63-78F5-4D30-47E4
 /// @file
 /// Host tests of the start-up order of the power chapter.
 
@@ -70,31 +70,31 @@ private:
 };
 
 /// Charger bus that writes its register writes into the shared log.
-// uses-cert: stamp GOLD EFB9-28F4-A51A-12B6
+// uses-cert: stamp GOLD 5789-194C-C94F-D734
 class LoggingBus final : public platform::II2cBus {
 public:
     // uses-cert: stamp GOLD 650D-4E36-0B91-79CC
     explicit LoggingBus(Log& log) : log_{log} {}
 
-    // uses-cert: stamp GOLD 2DAB-7B9F-415B-00FA
+    // uses-cert: stamp GOLD 9AF8-9555-888A-F231
     [[nodiscard]] platform::PlatformStatus probe(
-        std::uint8_t address, platform::I2cTiming timing) override
+        core::I2cAddress address, platform::I2cTiming timing) override
     {
         return inner.probe(address, timing);
     }
 
-    // uses-cert: stamp GOLD 504E-C9B5-B818-F4DF
+    // uses-cert: stamp GOLD 41CA-8E96-DECC-A00E
     [[nodiscard]] platform::PlatformStatus write(
-        std::uint8_t address, std::span<const std::uint8_t> data,
+        core::I2cAddress address, std::span<const std::uint8_t> data,
         platform::I2cTiming timing) override
     {
         log_.push_back(writeEntry(data.front()));
         return inner.write(address, data, timing);
     }
 
-    // uses-cert: stamp GOLD 575F-72D6-EECF-557F
+    // uses-cert: stamp GOLD 71E2-8C09-A861-AFEC
     [[nodiscard]] platform::PlatformResult<std::size_t> read(
-        std::uint8_t address, std::span<std::uint8_t> buffer,
+        core::I2cAddress address, std::span<std::uint8_t> buffer,
         platform::I2cTiming timing) override
     {
         return inner.read(address, buffer, timing);

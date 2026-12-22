@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C1B8-3652-DFC0-8940
+// uses-cert: stamp-file GOLD FC65-E8E9-E32F-C001
 /// @file
 /// Pin numbers, bus addresses and probe limits of the DigiRadio v2 board.
 /// This file holds values only, so that every number has one name.
@@ -10,6 +10,7 @@
 
 #include "core/gpio_number.hpp"
 #include "core/quantity.hpp"
+#include "core/unit_ranges.hpp"
 
 namespace platform {
 
@@ -94,11 +95,14 @@ constexpr core::GpioNumber kPinBootButton = core::GpioNumber::fixed(61);
 // I2C device addresses on the board.
 
 /// 7-bit I2C address of the EEPROM.
-constexpr std::uint8_t kAddrEeprom = 0x50;
+constexpr core::I2cAddress kAddrEeprom =
+    core::I2cAddress::fixed(core::Id<core::I2cAddressTag>{0x50});
 /// 7-bit I2C address of the MAX17048 fuel gauge.
-constexpr std::uint8_t kAddrMax17048 = 0x36;
+constexpr core::I2cAddress kAddrMax17048 =
+    core::I2cAddress::fixed(core::Id<core::I2cAddressTag>{0x36});
 /// 7-bit I2C address of the BQ25896 charger.
-constexpr std::uint8_t kAddrBq25896 = 0x6B;
+constexpr core::I2cAddress kAddrBq25896 =
+    core::I2cAddress::fixed(core::Id<core::I2cAddressTag>{0x6B});
 
 // Pin probe: the pins a maintenance probe may drive, and its time limits.
 // The enable and BOOT pins are left out so that a probe cannot cut the

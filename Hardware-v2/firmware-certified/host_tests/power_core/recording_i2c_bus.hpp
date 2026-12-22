@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3FDC-FFE7-2BC6-7B88
+// uses-cert: stamp-file GOLD 81C1-80E4-1D13-68B7
 /// @file
 /// Test double that records the register writes and injects the faults of a
 /// charger: a refused write, a write that does not stick, a refused read and
@@ -49,7 +49,7 @@ struct BusFaults {
 };
 
 /// Charger on a fake bus, holding its reset registers.
-// uses-cert: stamp GOLD 1635-8885-3EEA-2252
+// uses-cert: stamp GOLD A4E4-30BC-4366-5F31
 class RecordingI2cBus final : public platform::II2cBus {
 public:
     /// Adds a charger with its reset values.
@@ -80,8 +80,8 @@ public:
     }
 
     /// Sets the bytes of a register of any device, adding the device.
-    // uses-cert: stamp GOLD BCC5-B772-7CD5-85CC
-    void setBytes(std::uint8_t address, std::uint8_t reg,
+    // uses-cert: stamp GOLD 6699-76C1-B295-6E67
+    void setBytes(core::I2cAddress address, std::uint8_t reg,
                   std::vector<std::uint8_t> bytes)
     {
         inner_.setRegister(address, reg, std::move(bytes));
@@ -106,17 +106,17 @@ public:
     }
 
     /// Passes the probe to the fake.
-    // uses-cert: stamp GOLD 628C-94B0-7159-4637
+    // uses-cert: stamp GOLD DFBA-711D-AC3E-AE91
     [[nodiscard]] platform::PlatformStatus probe(
-        std::uint8_t address, platform::I2cTiming timing) override
+        core::I2cAddress address, platform::I2cTiming timing) override
     {
         return inner_.probe(address, timing);
     }
 
     /// Records a two-byte register write and applies the faults.
-    // uses-cert: stamp GOLD 8551-B3DD-D4C6-521A
+    // uses-cert: stamp GOLD 7FDC-E566-D448-B629
     [[nodiscard]] platform::PlatformStatus write(
-        std::uint8_t address, std::span<const std::uint8_t> data,
+        core::I2cAddress address, std::span<const std::uint8_t> data,
         platform::I2cTiming timing) override
     {
         writes_.push_back({data.front(), data.back()});
@@ -130,9 +130,9 @@ public:
     }
 
     /// Passes the read to the fake.
-    // uses-cert: stamp GOLD D8CB-D64D-320B-7821
+    // uses-cert: stamp GOLD 8DAA-6EB4-2B4E-4863
     [[nodiscard]] platform::PlatformResult<std::size_t> read(
-        std::uint8_t address, std::span<std::uint8_t> buffer,
+        core::I2cAddress address, std::span<std::uint8_t> buffer,
         platform::I2cTiming timing) override
     {
         return inner_.read(address, buffer, timing);
@@ -159,10 +159,10 @@ public:
 
 private:
     /// Arguments of a write that reaches the charger.
-    // uses-cert: stamp GOLD FE50-BE4C-50B9-5CD9
+    // uses-cert: stamp GOLD D702-02C3-AD67-0D0E
     struct Frame {
         /// Address of the device.
-        std::uint8_t address;
+        core::I2cAddress address;
         /// Register number and byte.
         std::span<const std::uint8_t> data;
         /// Time limit of the transfer.
