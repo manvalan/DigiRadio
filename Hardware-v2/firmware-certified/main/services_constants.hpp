@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A576-99DC-21CB-250F
+// uses-cert: stamp-file GOLD E902-BB3D-64ED-6651
 /// @file
 /// Identity, size and period of the services task. Values only.
 #pragma once
@@ -29,5 +29,8 @@ constexpr core::Delay<core::ms> kServicesPeriod{100};
 /// Wait between two attempts of the announcement on the local network: the
 /// first comes at once, the others while the network is not up yet.
 constexpr core::Delay<core::ms> kMdnsRetryPeriod{5000};
+
+/// Detail of the DSP check when the embedded program does not parse.
+constexpr char kDspBadProgramDetail[] = "bad_program";
 
 }  // namespace firmware

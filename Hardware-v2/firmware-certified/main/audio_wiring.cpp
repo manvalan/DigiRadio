@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0ECD-6905-A694-10CF
+// uses-cert: stamp-file GOLD EB55-4464-EEFE-343B
 /// @file
 /// The audio side of the board: SPI2 shared by the tuner and the DSP, and
 /// the DSP with its own task.
@@ -14,6 +14,7 @@
 #include "radio_shell/radio_board_constants.hpp"
 
 #include "radio_wiring.hpp"
+#include "services_constants.hpp"
 #include "wiring.hpp"
 
 namespace firmware {
@@ -149,12 +150,30 @@ AudioSide::AudioSide(PlatformSide& side,
 {
 }
 
-// uses-cert: stamp GOLD 5376-1051-8462-38B6
+namespace {
+
+/// Fails the DSP check with the reason, so that /api/diag tells it and the
+/// image is never confirmed.
+// uses-cert: stamp GOLD 2D64-1B2C-0651-3E77
+void reportBadProgram(Board& board)
+{
+    Diagnostics& diagnostics = board.diagnostics;
+    diagnostics.dspProgram.publish(diag::makeReading(
+        diag::Outcome::Failed, kDspBadProgramDetail,
+        board.base.platform.memory.clock.nowMs()));
+    static_cast<void>(diagnostics.peripherals.add(diag::PeripheralCheck::Dsp,
+                                                  diagnostics.dspProgram));
+}
+
+}  // namespace
+
+// uses-cert: stamp GOLD 9FF9-1F17-9F5C-041E
 void startDsp(Board& board)
 {
     Services& services = board.services;
     DspSide& dsp = services.audio.dsp;
     if (!dsp.program.image) {
+        reportBadProgram(board);
         return;
     }
     const analog_views::AnalogGateView& analog =

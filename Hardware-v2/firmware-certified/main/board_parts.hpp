@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 439F-3C70-FA54-9EA1
+// uses-cert: stamp-file GOLD CB45-A996-D8FB-02B2
 /// @file
 /// Parts of the board that the start steps feed: the members of the health
 /// route the web side owns, and the self-test with the platform steps.
@@ -48,6 +48,7 @@
 #include "boot_shell/idf_deferring_api.hpp"
 #include "net_shell/idf_mdns_api.hpp"
 #include "api/audio_endpoint.hpp"
+#include "diag/reading_cell.hpp"
 #include "diag_board/battery_check.hpp"
 #include "diag_board/charger_check.hpp"
 #include "diag_board/charger_observers.hpp"
@@ -113,7 +114,7 @@ struct PowerChecks {
 };
 
 /// Self-test of the board and the platform steps of the start.
-// uses-cert: stamp GOLD FA68-341D-0065-2820
+// uses-cert: stamp GOLD 8758-4268-A43B-CB4E
 struct Diagnostics {
     /// Builds the self-test, the peripherals and the platform steps.
     explicit Diagnostics(const DiagnosticsParts& parts);
@@ -133,6 +134,9 @@ struct Diagnostics {
     diag::AnalogGateCheck analogGate;
     /// The power checks, from the reading of the declared battery on.
     std::optional<PowerChecks> power;
+    /// The DSP program: registered only when it did not parse, so that a
+    /// board that cannot load its program says so and is never confirmed.
+    diag::ReadingCell dspProgram;
 };
 
 /// The power stores and the power side: the declared battery, the stored
