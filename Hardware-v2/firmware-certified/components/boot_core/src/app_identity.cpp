@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4078-9E64-936F-160E
+// uses-cert: stamp-file GOLD B912-AC3A-CB76-12BA
 /// @file
 /// The texts that identify the board and its image.
 
@@ -44,10 +44,10 @@ std::string hexText(std::span<const std::uint8_t> bytes,
 
 }  // namespace
 
-// uses-cert: stamp GOLD 34B2-38EC-A89D-139B
+// uses-cert: stamp GOLD F8F3-C579-3B8B-1022
 std::string serialNumberText(const std::optional<Eui64> &eui64)
 {
-    if (!eui64.has_value()) {
+    if (!eui64.has_value() || isBlank(*eui64)) {
         return kSerialUnknown;
     }
     return hexText(std::span(*eui64).subspan<kSerialEuiOffset>(),

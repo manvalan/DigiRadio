@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B8F8-F53E-10AF-24EF
+// uses-cert: stamp-file GOLD CD7A-FB73-5725-BBBD
 /// @file
 /// Host tests of the pin probe, run through a fake pin source.
 
@@ -50,19 +50,19 @@ ProbeRequest highFor1s(std::string_view gpio)
 
 /// A probe over a source with two pins, with the analog domain powered
 /// long enough ago to be settled.
-// uses-cert: stamp GOLD ABC7-E3E7-E708-4502
+// uses-cert: stamp GOLD B28A-FB50-524E-1D6D
 class PinProbeTest : public ::testing::Test {
 protected:
     // uses-cert: stamp GOLD 7B29-9D94-DA19-4011
     void SetUp() override { powerAnalog(kRailsBootMs); }
 
-    // uses-cert: stamp GOLD 921F-04C8-2FD0-0955
+    // uses-cert: stamp GOLD A615-AB60-1D40-CAE3
     void powerAnalog(std::uint32_t nowMs)
     {
         const auto command = CommandAuthority::fromCommand(
             CommandKeyForTests::make(), CommandSource::Http);
         ASSERT_TRUE(
-            power_.rails.enableAnalog(command, nowMs).has_value());
+            power_.gate.enableAnalog(command, nowMs).has_value());
     }
 
     FakePinSource source_;
@@ -184,9 +184,12 @@ TEST_F(PinProbeTest, FailedReleaseStaysHeldAndIsRetried)
     EXPECT_FALSE(probe_.busy());
 }
 
-// uses-cert: stamp GOLD 10F0-9FD8-7216-9C65
+// uses-cert: stamp GOLD FEF0-E0AB-E8C6-2D77
 TEST_F(PinProbeTest, DurationSurvivesTheClockWrap)
 {
+    // The domain is seen settled early on, as a polling task would see it;
+    // unseen for half the clock range, it would read as not yet powered.
+    ASSERT_TRUE(power_.gate.mayUseAnalogPins(kTestStartMs));
     ASSERT_TRUE(probe_.start(highFor1s("3"), kTestNearWrapMs).has_value());
     const auto end = kTestNearWrapMs + kTestMinMs;
     EXPECT_TRUE(probe_.tick(end - 1).has_value());

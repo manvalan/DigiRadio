@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5530-F19F-E5E2-9CD7
+// uses-cert: stamp-file GOLD 2AD5-F02C-EBC9-5DBC
 /// @file
 /// Start order of the boot path: wiring of the collaborators, no decisions
 /// of its own beyond the order in which they are asked.
@@ -82,7 +82,7 @@ struct Services {
 /// Runs the start order: record the boot, sample the recovery button, apply
 /// the guard, start the stack, connect, serve. Confirmation runs later, through
 /// confirmTick().
-// uses-cert: stamp GOLD 9872-0ED0-475C-7B5C
+// uses-cert: stamp GOLD D5D1-7209-49E8-D1AF
 class Application {
 public:
     /// Wires the application to its services.
@@ -93,9 +93,9 @@ public:
     [[nodiscard]] std::expected<StartOutcome, BootError> startOrder();
 
     /// Gives the confirm cycle and the rule of the missing credentials the
-    /// uptime of the board, once per period.
+    /// instant of the clock, once per period.
     [[nodiscard]] std::expected<void, BootError> confirmTick(
-        std::uint32_t nowMs);
+        core::Instant<core::ms> now);
 
 private:
     [[nodiscard]] bool runRecoveryWindow();
@@ -104,12 +104,13 @@ private:
     [[nodiscard]] std::expected<StartOutcome, BootError> startNetworkOrSafe();
     void connectWifi();
     [[nodiscard]] std::expected<void, BootError> superviseCredentials(
-        std::uint32_t nowMs);
+        core::Instant<core::ms> now);
 
     Services services_;
     RecoveryButtonTimeline timeline_;
     ConfirmCycle confirm_;
-    NoCredentialsPolicy noCredentials_{0};
+    NoCredentialsPolicy noCredentials_{
+        core::Instant<core::ms>{core::Delay<core::ms>{0}}};
     bool leftForSafe_ = false;
 };
 

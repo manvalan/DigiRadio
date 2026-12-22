@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E140-F3F5-679C-A154
+// uses-cert: stamp-file GOLD 724A-4D4B-4B86-505C
 /// @file
 /// Fakes of one whole board and the fixture that wires the application over
 /// them, shared by the host tests of the start order.
@@ -14,6 +14,7 @@
 #include "boot/boot_loop_guard.hpp"
 #include "boot/button.hpp"
 #include "boot/health_report.hpp"
+#include "../instant_at.hpp"
 #include "fakes.hpp"
 #include "fakes_io.hpp"
 #include "self_test_fixtures.hpp"
@@ -26,14 +27,15 @@ inline constexpr std::uint8_t kSecondSlot = 1;
 
 /// Samples taken with no press: the window, and the one that closes it.
 inline constexpr std::size_t kWindowSamples =
-    boot::kRecoveryWindowMs / boot::kButtonPollMs + 1;
+    boot::kRecoveryWindow.value() / boot::kButtonPoll.value() + 1;
 
 /// Health of a board that is working, with the given uptime.
-// uses-cert: stamp GOLD 8A36-C404-2182-3E52
-inline boot::HealthReport healthAt(std::uint32_t uptimeMs)
+// uses-cert: stamp GOLD 2365-B3CA-CE95-B28F
+inline boot::HealthReport healthAt(core::Delay<core::ms> uptime)
 {
     boot::HealthReport report{};
-    report.snapshot = boot::HealthSnapshot{uptimeMs, true, true, false,
+    report.snapshot = boot::HealthSnapshot{test_time::at(uptime), true, true,
+                                           false,
                                            boot::HistoryHealth::Ok};
     report.reset = boot::ResetKind::PowerOn;
     return report;
@@ -94,17 +96,17 @@ public:
 };
 
 /// Every fake of one board, with the application built over them.
-// uses-cert: stamp GOLD 069D-BE9C-B439-E672
+// uses-cert: stamp GOLD 3E23-82A6-0514-03C5
 class ApplicationTest : public ::testing::Test {
 protected:
     /// Board whose recovery button reads the given level.
-    // uses-cert: stamp GOLD C1E2-067B-B7AC-654E
+    // uses-cert: stamp GOLD 1FAB-9E7D-235B-28A8
     explicit ApplicationTest(
         boot::ButtonLevel level = boot::ButtonLevel::Released)
         : recovery_(log_, level)
     {
         fakes::arrangeProductionRunningBesideSafe(recovery_.slots);
-        health_.setReport(healthAt(boot::kStabilityWindowMs));
+        health_.setReport(healthAt(boot::kStabilityWindow));
         selfTest_.setReport(fixtures::passedReport());
     }
 

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3DD2-DB52-8372-3896
+// uses-cert: stamp-file GOLD 7B8A-FC59-10D6-DF3E
 /// @file
 /// Host tests of the start order: record the boot first, read the recovery
 /// button, apply the guard, connect, serve, and confirm only after the window.
@@ -9,6 +9,9 @@
 #include <gtest/gtest.h>
 
 #include "application_fixtures.hpp"
+#include "../instant_at.hpp"
+
+using test_time::at;
 
 /// A board whose BOOT button is held for the whole window.
 // uses-cert: stamp GOLD 78DC-4A6F-4D79-C5CD
@@ -129,15 +132,16 @@ TEST_F(ApplicationTest, ServerThatCannotStartWhileSafeRunsBootsNothing)
 
 /// No confirmation happens during the start order, nor before the stability
 /// window; at the window a healthy board is confirmed once.
-// uses-cert: stamp GOLD D77A-9DCC-F428-26F9
+// uses-cert: stamp GOLD C529-A270-E399-A58F
 TEST_F(ApplicationTest, NothingIsConfirmedBeforeTheWindow)
 {
     auto app = application();
     static_cast<void>(app.startOrder());
     EXPECT_EQ(log_.countOf("control.confirm"), 0U);
-    static_cast<void>(app.confirmTick(boot::kStabilityWindowMs - 1));
+    static_cast<void>(app.confirmTick(
+        at(boot::kStabilityWindow - core::Delay<core::ms>{1})));
     EXPECT_EQ(log_.countOf("control.confirm"), 0U);
-    static_cast<void>(app.confirmTick(boot::kStabilityWindowMs));
+    static_cast<void>(app.confirmTick(at(boot::kStabilityWindow)));
     EXPECT_EQ(log_.countOf("control.confirm"), 1U);
 }
 
@@ -218,15 +222,15 @@ TEST_F(ApplicationTest, StackStartsOnceBeforeTheStation)
 }
 
 /// A board without credentials, whose BLE is in the given state.
-// uses-cert: stamp GOLD 785C-1398-11FF-3629
+// uses-cert: stamp GOLD 8B91-F4FC-B342-8824
 class NoCredentialsBootTest : public ApplicationTest {
 protected:
     /// Removes the credentials and shows the BLE state on the health card.
-    // uses-cert: stamp GOLD 2AE5-D289-405D-03C9
+    // uses-cert: stamp GOLD 3679-058B-32C0-401B
     void arrange(boot::BleStatus ble)
     {
         network_.credentials.setMissing();
-        boot::HealthReport report = healthAt(0);
+        boot::HealthReport report = healthAt(core::Delay<core::ms>{0});
         report.radio.ble = ble;
         health_.setReport(report);
     }
@@ -243,40 +247,41 @@ TEST_F(NoCredentialsBootTest, MissingCredentialsArePublished)
 }
 
 /// With no way in, the board leaves for safe at the delay, and only once.
-// uses-cert: stamp GOLD 7CDC-2F51-502E-0DF3
+// uses-cert: stamp GOLD 0E52-9C72-F59D-99F9
 TEST_F(NoCredentialsBootTest, NoWayInLeavesForSafeOnce)
 {
     arrange(boot::BleStatus::NoPassword);
     auto app = application();
     static_cast<void>(app.startOrder());
-    static_cast<void>(app.confirmTick(boot::kNoCredentialsSafeDelayMs - 1));
+    static_cast<void>(app.confirmTick(
+        at(boot::kNoCredentialsSafeDelay - core::Delay<core::ms>{1})));
     EXPECT_EQ(log_.countOf("control.restart"), 0U);
-    static_cast<void>(app.confirmTick(boot::kNoCredentialsSafeDelayMs));
-    static_cast<void>(app.confirmTick(boot::kStabilityWindowMs));
+    static_cast<void>(app.confirmTick(at(boot::kNoCredentialsSafeDelay)));
+    static_cast<void>(app.confirmTick(at(boot::kStabilityWindow)));
     EXPECT_EQ(log_.countOf("control.selectSlot.1"), 1U);
     EXPECT_EQ(log_.countOf("control.restart"), 1U);
 }
 
 /// A running BLE keeps the board in this image.
-// uses-cert: stamp GOLD B29D-2071-FE20-A774
+// uses-cert: stamp GOLD 720A-E5E4-66C8-EFA6
 TEST_F(NoCredentialsBootTest, RunningBleKeepsTheBoard)
 {
     arrange(boot::BleStatus::Running);
     auto app = application();
     static_cast<void>(app.startOrder());
-    static_cast<void>(app.confirmTick(boot::kNoCredentialsSafeDelayMs));
+    static_cast<void>(app.confirmTick(at(boot::kNoCredentialsSafeDelay)));
     EXPECT_EQ(log_.countOf("control.restart"), 0U);
 }
 
 /// With the safe image running there is nowhere to go.
-// uses-cert: stamp GOLD F75A-FCDB-0458-D7AB
+// uses-cert: stamp GOLD 9042-E82D-253C-23DC
 TEST_F(NoCredentialsBootTest, NoSafeImageDoesNothing)
 {
     arrange(boot::BleStatus::NoPassword);
     recovery_.slots.setRunning(kSecondSlot);
     auto app = application();
     static_cast<void>(app.startOrder());
-    static_cast<void>(app.confirmTick(boot::kNoCredentialsSafeDelayMs));
+    static_cast<void>(app.confirmTick(at(boot::kNoCredentialsSafeDelay)));
     EXPECT_EQ(log_.countOf("control.selectSlot.1"), 0U);
     EXPECT_EQ(log_.countOf("control.restart"), 0U);
 }
