@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DE96-BFD9-1E8E-3A41
+// uses-cert: stamp-file GOLD 1417-FA58-B0DD-3B2D
 /// @file
 /// Host tests of the compressor curve command.
 
@@ -34,13 +34,13 @@ TEST(CompressorCommand, LoadsEveryBandOfBothChannels)
 }
 
 /// A failure halfway reports it and leaves the source muted.
-// uses-cert: stamp GOLD 0885-0698-DAE4-32B6
+// uses-cert: stamp GOLD 9468-3DE7-FEF6-E2E8
 TEST(CompressorCommand, FailureHalfwayLeavesTheSourceMuted)
 {
     TaskBench bench;
     bench.task.tick();
     bench.board.bus.failOnCall(
-        bench.board.log.size() + dsp::test::kCallsIntoTheCurves);
+        dsp::test::busCalls(bench) + dsp::test::kCallsIntoTheCurves);
     const auto outcome = bench.served(
         dsp::LoadCompressor{dsp::CompressorProfile::Factory});
     EXPECT_EQ(outcome.error(), dsp::DspError::Spi);

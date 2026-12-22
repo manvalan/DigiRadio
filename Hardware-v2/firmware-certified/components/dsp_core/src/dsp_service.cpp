@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DC42-8F2A-34BA-8218
+// uses-cert: stamp-file GOLD C0C6-90C9-D0EA-E062
 /// @file
 /// The composition step of the ADAU1452.
 
@@ -18,7 +18,7 @@ std::string_view stateToken(DspState state) noexcept
     return kStateTokens[static_cast<std::size_t>(state)];
 }
 
-// uses-cert: stamp GOLD C3E9-9098-0970-972F
+// uses-cert: stamp GOLD 5139-4790-DC2E-96A6
 void DspService::step(BootInstant now)
 {
     ++heartbeat_;
@@ -36,7 +36,7 @@ void DspService::step(BootInstant now)
 /// Nothing may drive 3.3 V into the unpowered chip: the pins float. The SPI
 /// lines are the shared bus and the analog gate of the board (chapter 2), so
 /// they are left alone here.
-// uses-cert: stamp GOLD 20A4-FE51-2A7B-B303
+// uses-cert: stamp GOLD 1238-5E2A-71FB-430E
 void DspService::goOff()
 {
     state_ = DspState::AnalogOff;
@@ -47,7 +47,7 @@ void DspService::goOff()
 }
 
 /// Checks the image, puts the chip in SPI mode and downloads the program.
-// uses-cert: stamp GOLD 507C-D95A-D6E0-D6F8
+// uses-cert: stamp GOLD 35C9-F884-1A1E-F533
 void DspService::bringUp()
 {
     // From here on the pins may be driven again.
@@ -66,8 +66,9 @@ void DspService::bringUp()
                  .and_then([this, option] { return download(option); }));
 }
 
-/// Loads the program as this board needs it and checks the serial port.
-// uses-cert: stamp GOLD C24B-86FD-6010-2762
+/// Loads the program as this board needs it, checks the serial port and then
+/// completes the program.
+// uses-cert: stamp GOLD FC6B-48FB-4483-ECBF
 std::expected<void, DspError> DspService::download(Esp32I2s option)
 {
     state_ = DspState::Loading;
@@ -75,11 +76,12 @@ std::expected<void, DspError> DspService::download(Esp32I2s option)
     return ports_.loader.load(ports_.image, patch)
         .and_then([this, option] {
             return verifyI2sApplied(ports_.registers, option);
-        });
+        })
+        .and_then([this] { return setup_.apply(); });
 }
 
 /// A core lost while running is a failure like one at the start.
-// uses-cert: stamp GOLD D13B-8F71-111B-6C58
+// uses-cert: stamp GOLD 2623-A1D2-C4F1-EE56
 void DspService::supervise(BootInstant now)
 {
     watch_.observe(now);
@@ -91,7 +93,7 @@ void DspService::supervise(BootInstant now)
 /// Publishes the result of an attempt; the cause goes out before Failed. A
 /// supply lost meanwhile is no failure of the chip, whatever the attempt
 /// says: the service is off and lets go of the pins at once.
-// uses-cert: stamp GOLD B261-CFEA-5510-E34F
+// uses-cert: stamp GOLD 17AD-414C-08DA-5562
 void DspService::conclude(const std::expected<void, DspError>& outcome)
 {
     if (!ports_.power.analogOn()) {

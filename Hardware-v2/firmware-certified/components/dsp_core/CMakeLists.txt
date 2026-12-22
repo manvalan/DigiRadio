@@ -1,6 +1,7 @@
 idf_component_register(SRCS
     "src/adau_boot.cpp"
     "src/compressor.cpp"
+    "src/compressor_setup.cpp"
     "src/toslink_delay_control.cpp"
     "src/test_signal_control.cpp"
     "src/source_trims.cpp"

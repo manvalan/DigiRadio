@@ -585,6 +585,7 @@ uses_certifier_check(PROJECT_DIR "${CMAKE_CURRENT_SOURCE_DIR}/..")
 add_library(dsp_core
   ../components/dsp_core/src/adau_boot.cpp
   ../components/dsp_core/src/compressor.cpp
+  ../components/dsp_core/src/compressor_setup.cpp
   ../components/dsp_core/src/toslink_delay_control.cpp
   ../components/dsp_core/src/test_signal_control.cpp
   ../components/dsp_core/src/source_trims.cpp
@@ -662,6 +663,7 @@ add_executable(dsp_core_tests
   dsp_core/enhancement_command_tests.cpp
   dsp_core/path_command_tests.cpp
   dsp_core/compressor_command_tests.cpp
+  dsp_core/compressor_startup_tests.cpp
   dsp_core/sound_command_tests.cpp
   dsp_core/program_image_tests.cpp
   dsp_core/program_loader_tests.cpp

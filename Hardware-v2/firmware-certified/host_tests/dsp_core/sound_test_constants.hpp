@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D588-6C51-9181-EAA3
+// uses-cert: stamp-file GOLD A98E-FC46-19FE-8D14
 /// @file
 /// Expected cells and words of the sound and path commands, repeated as
 /// literals on purpose.
@@ -47,7 +47,7 @@ constexpr int kLevelUnder = -1;
 constexpr int kIntensityDouble = 200;
 constexpr int kIntensityOver = 201;
 
-/// Calls on the log after which the next bus call is inside the table.
+/// Transfers after the first tick that fall inside the bass table.
 constexpr std::size_t kWritesBeforeTable = 40;
 
 /// Matrix cells: LL, LR, RL, RR.
@@ -102,6 +102,9 @@ struct CurveProbe {
 /// The v1 curve (its 5.23 words doubled) and the flat tables of the export.
 constexpr CurveProbe kFactoryProbe{0x0100CC36, 0x003FD12E, 0x00B504F3};
 constexpr CurveProbe kBypassProbe{0x01000000, 0x01000000, 0x00B504F3};
+
+/// Transfers before the end of a start-up that fall inside the curves.
+constexpr std::size_t kCallsBeforeStartupEnd = 400;
 
 /// Calls after the first tick that fall inside the curves.
 constexpr std::size_t kCallsIntoTheCurves = 200;

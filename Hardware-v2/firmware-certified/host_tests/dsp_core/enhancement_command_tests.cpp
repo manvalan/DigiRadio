@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2FC2-4571-65F3-FB27
+// uses-cert: stamp-file GOLD 9AB6-D061-6145-5EA2
 /// @file
 /// Host tests of the bass enhancer, bass boost and spread commands.
 
@@ -7,6 +7,7 @@
 #include <cstdint>
 #include <vector>
 
+#include "compressor_probe.hpp"
 #include "dsp/cell_read.hpp"
 #include "dsp/dsp_task_tick.hpp"
 #include "dsp_test_constants.hpp"
@@ -69,17 +70,19 @@ TEST(EnhancementCommand, BassBoostGoesBetweenFlatAndCompiled)
 
 /// The bass boost is written with the source muted and lets it through
 /// afterwards.
-// uses-cert: stamp GOLD 1512-0762-14F4-53F7
+// uses-cert: stamp GOLD E50A-D964-08DB-E478
 TEST(EnhancementCommand, BassBoostMutesAroundTheTable)
 {
     TaskBench bench;
+    bench.task.tick();
+    const auto started = dsp::test::loadedCells(bench.board.bus).size();
     ASSERT_TRUE(bench.served(dsp::SetBassBoost{level(0)}));
     const std::vector<std::int32_t> closedOpen{0, dsp::test::kUnityCell};
     EXPECT_EQ(dsp::test::wordsOf(
                   bench.board.bus, dsp::test::kSourceMuteLeftCell),
               closedOpen);
     const auto cells = dsp::test::loadedCells(bench.board.bus);
-    EXPECT_EQ(cells.front().cell, dsp::test::kSourceMuteLeftCell);
+    EXPECT_EQ(cells.at(started).cell, dsp::test::kSourceMuteLeftCell);
     EXPECT_EQ(cells.back().cell, dsp::test::kSourceMuteRightCell);
 }
 
@@ -94,13 +97,13 @@ TEST(EnhancementCommand, BassBoostKeepsTheUsersMute)
 }
 
 /// A failed write leaves the source muted and reports the failure.
-// uses-cert: stamp GOLD E493-F336-70EB-ED4F
+// uses-cert: stamp GOLD C148-270A-AB23-70EB
 TEST(EnhancementCommand, BassBoostFailureLeavesTheSourceMuted)
 {
     TaskBench bench;
     bench.task.tick();
     bench.board.bus.failOnCall(
-        bench.board.log.size() + dsp::test::kWritesBeforeTable);
+        dsp::test::busCalls(bench) + dsp::test::kWritesBeforeTable);
     EXPECT_EQ(bench.served(dsp::SetBassBoost{level(0)}).error(),
               dsp::DspError::Spi);
     EXPECT_EQ(held(bench, dsp::test::kSourceMuteLeftCell), 0);

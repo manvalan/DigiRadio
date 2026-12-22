@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E453-C5DD-7E3F-AFC8
+// uses-cert: stamp-file GOLD F074-DCC1-E5C3-BC05
 /// @file
 /// The DSP service on fake hardware, shared by the host tests of the
 /// service and of its task tick.
@@ -11,6 +11,7 @@
 #include <utility>
 #include <vector>
 
+#include "dsp/compressor_setup.hpp"
 #include "dsp/core_probe.hpp"
 #include "dsp/dsp_service.hpp"
 #include "dsp/gated_adau_bus.hpp"
@@ -107,7 +108,7 @@ struct Parts {
 };
 
 /// The service with the real boot and loader, over an image.
-// uses-cert: stamp GOLD 1670-A57F-B6A7-C645
+// uses-cert: stamp GOLD 3598-83C1-A75F-44BF
 struct Bench {
     /// A chip that answers as a healthy one.
     // uses-cert: stamp GOLD 7136-2068-852D-810C
@@ -150,10 +151,12 @@ struct Bench {
     dsp::ProgramImage image{*dsp::ProgramImage::parse(bytes)};
     /// Start, download and probe.
     Parts parts{board};
+    /// What completes the downloaded program.
+    dsp::CompressorSetup setup{parts.bus, board.delay};
     /// The service under test.
     dsp::DspService service{{board.power, parts.boot, parts.loader, image,
                              options, parts.registers, parts.pins},
-                            parts.probe};
+                            parts.probe, setup};
 };
 
 }  // namespace dsp::test
