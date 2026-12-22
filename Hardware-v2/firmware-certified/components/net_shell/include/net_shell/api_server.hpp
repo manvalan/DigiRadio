@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 309B-D837-31AB-64C4
+// uses-cert: stamp-file GOLD 1269-E375-3BFB-4058
 /// @file
 /// Registers the application API on the HTTP server of the boot path.
 ///
@@ -22,6 +22,7 @@
 #include "boot_shell/esp_http_api.hpp"
 #include "boot_shell/shell_constants.hpp"
 #include "net_shell/long_route.hpp"
+#include "net_shell/slide_route.hpp"
 #include "net_shell/long_worker.hpp"
 
 namespace net_shell {
@@ -29,8 +30,17 @@ namespace net_shell {
 static_assert(api::kApiRouteCount <= boot_shell::kApplicationRouteSlots,
               "the HTTP server has no room for the API route table");
 
+/// What the slide route is built of.
+// uses-cert: stamp GOLD F090-D96C-EBAB-6B41
+struct SlideParts {
+    /// The slide received.
+    const api::ISlideStore& store;
+    /// Decides whether the read is admitted.
+    const api::ICommandGate& gate;
+};
+
 /// The endpoints of the extended radio rows.
-// uses-cert: stamp GOLD 8FD2-6EE9-DE43-B71C
+// uses-cert: stamp GOLD 99CA-6314-ABBE-6CBD
 struct RadioApiEndpoints {
     /// GET and POST of the alternate frequency following.
     boot::IEndpoint& follow;
@@ -38,6 +48,8 @@ struct RadioApiEndpoints {
     boot::IEndpoint& signal;
     /// GET and POST of the band sweep.
     boot::IEndpoint& spectrum;
+    /// GET the slide.
+    SlideParts slide;
 };
 
 /// The endpoints of the tuner.
@@ -157,7 +169,7 @@ struct LongApiParts {
 };
 
 /// Serves every row of api::kApiRouteTable with its endpoint.
-// uses-cert: stamp GOLD EBD9-A1B8-0AD4-5181
+// uses-cert: stamp GOLD B2BA-F11E-7880-5B5B
 class ApiServer {
 public:
     /// Uses the seam, the endpoints and the long parts, which must outlive
@@ -177,6 +189,7 @@ private:
 
     boot_shell::IEspHttpApi& http_;
     std::array<boot_shell::EndpointRoute, api::kEndpointRouteCount> routes_;
+    SlideRoute slide_;
     std::array<LongRoute, api::kLongRouteCount> longRoutes_;
 };
 

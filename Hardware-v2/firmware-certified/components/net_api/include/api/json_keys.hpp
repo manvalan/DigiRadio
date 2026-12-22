@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B747-75D6-346B-4F44
+// uses-cert: stamp-file GOLD 9431-53B0-4146-E317
 /// @file
 /// Member names and tokens of the app contract, taken from the legacy
 /// firmware.
@@ -295,5 +295,7 @@ constexpr std::string_view kSweepFailed = "failed";
 constexpr std::string_view kStarted = "started";
 /// Reason of a sweep that could not be started.
 constexpr std::string_view kNoResource = "no_resource";
+/// Reason of a slide that is not there.
+constexpr std::string_view kNoSlide = "no_slide";
 
 }  // namespace api::tokens

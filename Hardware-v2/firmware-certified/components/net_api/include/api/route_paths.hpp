@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4F80-5721-5F8F-5804
+// uses-cert: stamp-file GOLD 4F28-FE2D-0B3D-AA0B
 /// @file
 /// Paths of the application API and the sizes of its route tables.
 #pragma once
@@ -100,6 +100,9 @@ constexpr char kTunerSignalPath[] = "/api/tuner/signal";
 /// Band sweep, started and read.
 constexpr char kTunerSpectrumPath[] = "/api/tuner/spectrum";
 
+/// Picture of the playing DAB service.
+constexpr char kTunerSlidePath[] = "/api/tuner/slide";
+
 /// Rows of the tuner routes answered on the server task.
 constexpr std::size_t kTunerRouteCount = 4;
 
@@ -124,6 +127,9 @@ constexpr std::size_t kTimerRouteCount = 6;
 /// Rows of the extended radio routes answered on the server task.
 constexpr std::size_t kRadioRouteCount = 5;
 
+/// Rows of the routes that send a binary body in blocks.
+constexpr std::size_t kSlideRouteCount = 1;
+
 /// Rows of the routes completed by the long worker.
 constexpr std::size_t kLongRouteCount = 4;
 
@@ -134,6 +140,7 @@ constexpr std::size_t kEndpointRouteCount =
     kTimerRouteCount + kRadioRouteCount;
 
 /// Rows of all the route tables. The HTTP server keeps one slot for each.
-constexpr std::size_t kApiRouteCount = kEndpointRouteCount + kLongRouteCount;
+constexpr std::size_t kApiRouteCount =
+    kEndpointRouteCount + kSlideRouteCount + kLongRouteCount;
 
 }  // namespace api

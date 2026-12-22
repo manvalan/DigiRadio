@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9F61-4C60-F47C-E909
+// uses-cert: stamp-file GOLD CD47-A205-1E90-B62D
 /// @file
 /// Every real endpoint of net_api over its fake port, as the ApiServer tests
 /// compose them.
@@ -35,6 +35,7 @@
 #include "fake_long_parts.hpp"
 #include "fake_radio_scan.hpp"
 #include "fake_sleep_control.hpp"
+#include "fake_slide_store.hpp"
 #include "fake_spectrum.hpp"
 #include "fake_standby_control.hpp"
 #include "fake_station_reset.hpp"
@@ -232,7 +233,7 @@ struct RadioSide {
 };
 
 /// The real follow, signal and sweep endpoints over their fake ports.
-// uses-cert: stamp GOLD 3285-D837-E9E8-8080
+// uses-cert: stamp GOLD 19C3-E2C4-FE90-B8FE
 struct MeterSide {
     // uses-cert: stamp GOLD F57B-DAFD-E95B-60A6
     explicit MeterSide(Ports& ports)
@@ -244,6 +245,7 @@ struct MeterSide {
     api_test::FakeAfFollow follow;
     api_test::FakeSignalMeter meter;
     api_test::FakeSpectrum sweeper;
+    net_shell_test::FakeSlideStore slides;
     api::AfFollowEndpoint af;
     api::SignalEndpoint signal;
     api::SpectrumEndpoint spectrum;
@@ -283,7 +285,7 @@ struct LongSide {
 };
 
 /// Every real endpoint over its fake port.
-// uses-cert: stamp GOLD D675-B9E5-20C5-15A5
+// uses-cert: stamp GOLD 5376-0674-3D5D-2F23
 struct RealEndpoints {
     Ports ports;
     TunerSide tuner{ports};
@@ -302,12 +304,13 @@ struct RealEndpoints {
     }
 
     /// The references the server takes.
-    // uses-cert: stamp GOLD 1637-1255-4042-6C32
+    // uses-cert: stamp GOLD 87B0-A6CE-AF4F-C08C
     net_shell::ApiEndpoints all()
     {
         return {{tuner.status, tuner.services, tuner.tune, tuner.play,
                  {extended.meters.af, extended.meters.signal,
-                  extended.meters.spectrum}},
+                  extended.meters.spectrum,
+                  {extended.meters.slides, ports.gate}}},
                 profile,
                 {stations.list, stations.remove, stations.reorder,
                  stations.reset, stations.tune},

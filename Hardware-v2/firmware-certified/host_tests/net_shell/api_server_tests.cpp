@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 17A4-D41D-5F39-E586
+// uses-cert: stamp-file GOLD D3B5-52AD-D7E7-541A
 /// @file
 /// ApiServer over the fake HTTP seam.
 #include <gtest/gtest.h>
@@ -84,7 +84,7 @@ using net_shell_test::kTuneFake;
 using net_shell_test::kWifiProvisionFake;
 using net_shell_test::kWifiResetFake;
 
-// uses-cert: stamp GOLD 3B30-175E-C992-8505
+// uses-cert: stamp GOLD A62B-7611-19A5-BA7F
 class ApiServerTest : public ::testing::Test {
 protected:
     FakeEspHttpApi http_;
@@ -95,28 +95,36 @@ protected:
         long_.parts(endpoints_.extended.wifi.scan, endpoints_.radioLong())};
 
     /// Sends one request and returns the status answered, zero for none.
-    // uses-cert: stamp GOLD 418F-E98F-F489-A9F2
+    // uses-cert: stamp GOLD 1181-10AC-55A2-DFE4
     std::uint16_t send(const api::ApiRoute& route, const std::string& body)
     {
         FakeHttpExchange exchange{body};
         static_cast<void>(
             http_.deliver(route.method, route.path, exchange));
+        const auto& calls = exchange.stream.calls;
+        // A chunked answer that ended whole is a 200.
+        if (!calls.empty() && calls.back() == "end") {
+            return boot::kHttpStatusOk;
+        }
         return exchange.state.replyStatus;
     }
 };
 
 /// The server over one fake endpoint per endpoint reference.
-// uses-cert: stamp GOLD BCEA-08D0-D950-645A
+// uses-cert: stamp GOLD D42B-1640-1638-0EFC
 struct MappingRig {
     FakeEspHttpApi http;
     std::array<FakeEndpoint, kFakeCount> fakes;
+    net_shell_test::FakeSlideStore slides;
+    api_test::FakeCommandGate slideGate;
     /// The long endpoints, in the order of the long rows.
     std::array<net_shell_test::FakeLongEndpoint, api::kLongRouteCount> longs;
     LongSide longSide;
     net_shell::ApiServer server{
         http, {{fakes[0], fakes[1], fakes[2], fakes[kPlayFake],
                 {fakes[kAfFake], fakes[kSignalFake],
-                 fakes[kSpectrumFake]}},
+                 fakes[kSpectrumFake],
+                 {slides, slideGate}}},
                fakes[kProfileFake],
                {fakes[kListFake], fakes[kRemoveFake],
                 fakes[kReorderFake], fakes[kResetFake], fakes[kTuneFake]},

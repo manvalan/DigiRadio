@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BDC4-EDFC-9287-4596
+// uses-cert: stamp-file GOLD 252C-9A79-1827-0D2E
 /// @file
 /// One endpoint route per table row, registered in table order.
 
@@ -122,7 +122,7 @@ std::array<LongRoute, api::kLongRouteCount> makeLongRoutes(
 
 }  // namespace
 
-// uses-cert: stamp GOLD AD6F-BD4E-7B3A-FB5E
+// uses-cert: stamp GOLD 8D51-4D4D-7457-85B6
 ApiServer::ApiServer(boot_shell::IEspHttpApi& http,
                      const ApiEndpoints& endpoints,
                      const LongApiParts& parts)
@@ -130,12 +130,14 @@ ApiServer::ApiServer(boot_shell::IEspHttpApi& http,
       routes_(makeRoutes(
           inRowOrder(endpoints),
           std::make_index_sequence<api::kEndpointRouteCount>{})),
+      slide_(endpoints.tuner.radio.slide.store,
+             endpoints.tuner.radio.slide.gate),
       longRoutes_(makeLongRoutes(
           parts, std::make_index_sequence<api::kLongRouteCount>{}))
 {
 }
 
-// uses-cert: stamp GOLD 02FA-F209-0758-23DF
+// uses-cert: stamp GOLD 3617-ED98-AE91-344A
 std::expected<void, boot::BootError> ApiServer::start()
 {
     for (std::size_t row = 0; row < api::kApiRouteTable.size(); ++row) {
@@ -147,20 +149,24 @@ std::expected<void, boot::BootError> ApiServer::start()
     return {};
 }
 
-// uses-cert: stamp GOLD 4693-78CB-B972-608D
+// uses-cert: stamp GOLD E978-728F-FFB4-CF2E
 bool ApiServer::isServing() const noexcept
 {
-    return std::ranges::any_of(routes_, &boot_shell::EndpointRoute::served) ||
+    return slide_.served() ||
+           std::ranges::any_of(routes_, &boot_shell::EndpointRoute::served) ||
            std::ranges::any_of(longRoutes_, &LongRoute::served);
 }
 
-// uses-cert: stamp GOLD 7E8A-A4AE-CA63-FB25
+// uses-cert: stamp GOLD 1B74-CEAC-D10F-D12E
 boot_shell::IEspHttpHandler& ApiServer::handlerOf(std::size_t row)
 {
     if (row < routes_.size()) {
         return routes_[row];
     }
-    return longRoutes_[row - routes_.size()];
+    if (row < routes_.size() + api::kSlideRouteCount) {
+        return slide_;
+    }
+    return longRoutes_[row - routes_.size() - api::kSlideRouteCount];
 }
 
 }  // namespace net_shell
