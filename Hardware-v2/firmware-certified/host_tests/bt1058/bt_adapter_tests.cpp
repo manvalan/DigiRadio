@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FE00-5461-6842-732E
+// uses-cert: stamp-file GOLD 8765-D54A-15F6-C4A2
 /// @file
 /// Host tests of the adapters that join the BT1058 to the board layer: its
 /// control pins over GPIO and its view of the analog supply.
@@ -121,6 +121,17 @@ struct ViewRig {
     return std::ranges::all_of(analog.pins, [](const FakeGpioPin& pin) {
         return pin.calls().empty();
     });
+}
+
+/// Calls that reached the analog pins so far, all pins together.
+// uses-cert: stamp GOLD 336A-EAB1-3833-15DA
+[[nodiscard]] std::size_t callCount(const platform_test::FakeAnalogPins& analog)
+{
+    std::size_t count = 0;
+    for (const FakeGpioPin& pin : analog.pins) {
+        count += pin.calls().size();
+    }
+    return count;
 }
 
 // uses-cert: stamp GOLD B0D3-8578-18FD-8149
@@ -299,7 +310,7 @@ TEST(GateAnalogView, IsOffAgainAfterTheSupplyIsCut)
     EXPECT_EQ(rig.view.analog(kSettledMs), AnalogState::Off);
 }
 
-// uses-cert: stamp GOLD 6C22-7C21-BD86-F254
+// uses-cert: stamp GOLD A55E-9E36-35AA-86E4
 TEST(GateAnalogView, LookingSwitchesAndDrivesNothing)
 {
     ViewRig rig;
@@ -308,8 +319,10 @@ TEST(GateAnalogView, LookingSwitchesAndDrivesNothing)
     EXPECT_TRUE(untouched(rig.analog));
     EXPECT_FALSE(rig.rails.analogEnabled());
     ASSERT_TRUE(rig.gate.enableAnalog(kCommand, kStartMs).has_value());
+    // The gate releases the analog pins at power on; looking adds no call.
+    const std::size_t madeByGate = callCount(rig.analog);
     EXPECT_EQ(rig.view.analog(kSettledMs), AnalogState::On);
     EXPECT_EQ(rig.enable.calls(), Calls{kCallSetOutput});
-    EXPECT_TRUE(untouched(rig.analog));
+    EXPECT_EQ(callCount(rig.analog), madeByGate);
     EXPECT_TRUE(rig.rails.analogEnabled());
 }

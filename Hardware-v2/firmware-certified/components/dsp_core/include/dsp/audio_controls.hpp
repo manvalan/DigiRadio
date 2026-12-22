@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 79C8-4ACD-2D9D-63F7
+// uses-cert: stamp-file GOLD F709-4BDE-BE79-AFBF
 /// @file
 /// Volume, mute and source commands of the DSP program.
 #pragma once
@@ -7,6 +7,7 @@
 #include <expected>
 
 #include "dsp/adau_bus.hpp"
+#include "dsp/audio_settings.hpp"
 #include "dsp/dsp_delay.hpp"
 #include "dsp/dsp_error.hpp"
 #include "dsp/run_state.hpp"
@@ -14,9 +15,6 @@
 #include "dsp/volume_ramp.hpp"
 
 namespace dsp {
-
-/// Inputs of the source selector, in the order of its index.
-enum class SourceIndex : std::uint8_t { Radio, Bluetooth, Beep, Esp32 };
 
 /// The ports of the audio controls. All of them must outlive the object that
 /// uses them.
@@ -33,7 +31,7 @@ struct AudioPorts {
 /// Commands on the running program. Every command first asks whether the
 /// core runs; if not, it gives CoreNotRunning and writes nothing. Only
 /// setVolume can make the output louder than the user left it.
-// uses-cert: stamp GOLD DB28-DB7C-0B30-F62D
+// uses-cert: stamp GOLD E341-3E81-3666-3D83
 class AudioControls {
 public:
     /// Assumes a freshly downloaded program is not muted; the volume is
@@ -61,12 +59,20 @@ public:
     /// asked with mute() is kept. After a bus error the source stays muted.
     std::expected<void, DspError> selectSource(SourceIndex source);
 
+    /// Writes the selector index and nothing else: the caller mutes around
+    /// it. selectSource is the command that mutes by itself.
+    std::expected<void, DspError> routeTo(SourceIndex source);
+
+    /// What the chip holds now; see readAudioSettings. It writes nothing.
+    [[nodiscard]] std::expected<AudioSettings, DspError> settings() const;
+
     /// Volume of the last ramp; see VolumeRamp::volumeDb.
     // uses-cert: stamp GOLD 9B07-275E-3D0C-B753
     [[nodiscard]] double volumeDb() const noexcept { return ramp_.volumeDb(); }
 
 private:
     std::expected<void, DspError> switchMuted(SourceIndex source);
+    std::expected<void, DspError> writeIndex(SourceIndex source);
 
     const IDspRunState& runState_;
     IAdauBus& bus_;

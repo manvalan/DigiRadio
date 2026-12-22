@@ -1,9 +1,8 @@
-// uses-cert: stamp-file GOLD 3169-227C-4744-9F62
+// uses-cert: stamp-file GOLD 0001-E327-A5F1-59BA
 /// @file
 /// State machine that opens and parks the ESP32 I2S link.
 #pragma once
 
-#include <cstddef>
 #include <cstdint>
 #include <span>
 
@@ -11,6 +10,7 @@
 #include "aio/i2s_error.hpp"
 #include "aio/i2s_link_config.hpp"
 #include "aio/i2s_preconditions.hpp"
+#include "aio/pcm_frame.hpp"
 #include "platform/gpio_pin.hpp"
 
 namespace aio {
@@ -40,7 +40,7 @@ enum class I2sLinkState : std::uint8_t {
 
 /// The ESP32 side of the audio bus. It never powers the analog section: it
 /// only opens the channel once others have brought the DSP up.
-// uses-cert: stamp GOLD 5CD5-9243-AE68-4AFC
+// uses-cert: stamp GOLD A9AC-0F39-BF06-34A4
 class I2sLink {
 public:
     /// The driver, the conditions and the pins outlive the link.
@@ -59,13 +59,12 @@ public:
     /// Closes the channel, if any, and floats the four pins.
     [[nodiscard]] I2sStatus stop();
 
-    /// Sends samples on an open link, never waiting without end.
-    [[nodiscard]] I2sResult<std::size_t> write(
-        std::span<const std::int32_t> samples);
+    /// Sends frames on an open link, never waiting without end.
+    [[nodiscard]] I2sResult<FrameCount> write(
+        std::span<const PcmFrame> frames);
 
-    /// Receives samples on an open link, never waiting without end.
-    [[nodiscard]] I2sResult<std::size_t> read(
-        std::span<std::int32_t> buffer);
+    /// Receives frames on an open link, never waiting without end.
+    [[nodiscard]] I2sResult<FrameCount> read(std::span<PcmFrame> buffer);
 
     /// Where the link is now.
     // uses-cert: stamp GOLD 00F8-3CEA-8C29-3C72

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2D93-8657-42D4-6D78
+// uses-cert: stamp-file GOLD D03D-0B96-390F-375C
 /// @file
 /// Host tests of the factory that builds the record of a new password from
 /// the SRP math, the random source and the hasher.
@@ -124,4 +124,28 @@ TEST_F(FactoryFixture, AVerifierOfAnImpossibleLengthIsRefused)
 
     math_.giveVerifierOfLength(ble_maint::kSrpVerifierMaxBytes + 1);
     EXPECT_EQ(create().error(), FactoryError::RecordRefused);
+}
+
+// uses-cert: stamp GOLD B30C-F415-1607-4CC3
+TEST_F(FactoryFixture, TheDefaultIterationsAreHashedAndStored)
+{
+    const auto record = create();
+
+    ASSERT_TRUE(record.has_value());
+    EXPECT_EQ(record->hash().iterations, ble_maint::kDefaultPbkdf2Iterations);
+    EXPECT_EQ(log_.lastIterations, ble_maint::kDefaultPbkdf2Iterations);
+}
+
+// uses-cert: stamp GOLD D1DA-0CA9-4E22-65E3
+TEST_F(FactoryFixture, TheInjectedIterationsAreHashedAndStored)
+{
+    const PasswordRecordFactory factory{math_, hasher_, random_,
+                                        ble_maint_test::otherIterations()};
+    const auto password = MaintenancePassword::create(kText).value();
+
+    const auto record = factory.create(password);
+
+    ASSERT_TRUE(record.has_value());
+    EXPECT_EQ(record->hash().iterations, ble_maint_test::otherIterations());
+    EXPECT_EQ(log_.lastIterations, ble_maint_test::otherIterations());
 }

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 32A4-241D-F505-F020
+// uses-cert: stamp-file GOLD 1AE1-670F-B751-F530
 /// @file
 /// Tests of the boot control: each command reaches the OTA seam once, only
 /// confirmRunning marks the image valid, and no command writes a slot.
@@ -41,40 +41,40 @@ public:
     boot_shell::IdfBootControl control_{ota_, restart_};
 };
 
-// uses-cert: stamp GOLD 8098-311A-A99A-C749
+// uses-cert: stamp GOLD 556B-A7A9-E817-7F9E
 TEST_F(BootControlTest, SelectSlotSetsTheBootPartitionOfTheSlot)
 {
     installBoard();
-    EXPECT_TRUE(control_.selectSlot(kOtherSlotIndex).has_value());
+    EXPECT_TRUE(control_.selectSlot(boot_shell_test::kOtherSlot).has_value());
     EXPECT_EQ(ota_.state.lastBootTarget, slotRef(kOtherSlotIndex));
     EXPECT_EQ(ota_.state.calls.setBoots, 1);
 }
 
-// uses-cert: stamp GOLD 791A-DFB7-9081-E260
+// uses-cert: stamp GOLD B6AD-C47F-A958-4034
 TEST_F(BootControlTest, SelectSlotRejectsIndexOutOfRange)
 {
     installBoard();
-    const auto selected = control_.selectSlot(boot_shell_test::kOutOfRangeSlot);
+    const auto selected = control_.selectSlot(boot_shell_test::kMissingSlot);
     ASSERT_FALSE(selected.has_value());
     EXPECT_EQ(selected.error(), BootError::InvalidSlot);
     EXPECT_EQ(ota_.state.calls.setBoots, 0);
 }
 
-// uses-cert: stamp GOLD BD91-2606-5379-8504
+// uses-cert: stamp GOLD 2AC6-88AB-2756-F498
 TEST_F(BootControlTest, SelectSlotWithoutPartitionIsInvalid)
 {
     installSlot(kRunningSlotIndex, boot_shell_test::productionImage());
-    const auto selected = control_.selectSlot(kOtherSlotIndex);
+    const auto selected = control_.selectSlot(boot_shell_test::kOtherSlot);
     ASSERT_FALSE(selected.has_value());
     EXPECT_EQ(selected.error(), BootError::InvalidSlot);
 }
 
-// uses-cert: stamp GOLD BDDD-77E8-878E-2AB6
+// uses-cert: stamp GOLD D3AE-5DCB-3C70-E57A
 TEST_F(BootControlTest, SelectSlotFailureIsActivationFailed)
 {
     installBoard();
     ota_.state.writeFaults.setBoot = boot_shell_test::kEspErrInvalidState;
-    const auto selected = control_.selectSlot(kOtherSlotIndex);
+    const auto selected = control_.selectSlot(boot_shell_test::kOtherSlot);
     ASSERT_FALSE(selected.has_value());
     EXPECT_EQ(selected.error(), BootError::ActivationFailed);
 }
@@ -111,11 +111,11 @@ TEST_F(BootControlTest, RejectFailureIsRejectFailed)
     EXPECT_EQ(rejected.error(), BootError::RejectFailed);
 }
 
-// uses-cert: stamp GOLD 7C9F-6DBD-E574-19B9
+// uses-cert: stamp GOLD 35DF-F55E-108F-7CF1
 TEST_F(BootControlTest, OnlyConfirmRunningMarksValid)
 {
     installBoard();
-    static_cast<void>(control_.selectSlot(kOtherSlotIndex));
+    static_cast<void>(control_.selectSlot(boot_shell_test::kOtherSlot));
     static_cast<void>(control_.rejectRunning());
     control_.restart();
     EXPECT_EQ(ota_.state.calls.markValids, 0);
@@ -129,11 +129,11 @@ TEST_F(BootControlTest, RestartAsksForTheApprovedDelay)
     EXPECT_EQ(restart_.delays().front(), boot::kRestartDelay);
 }
 
-// uses-cert: stamp GOLD E6D9-F718-B429-5C2F
+// uses-cert: stamp GOLD 6E75-E260-2C56-7D5C
 TEST_F(BootControlTest, NoCommandWritesAnySlot)
 {
     installBoard();
-    static_cast<void>(control_.selectSlot(kOtherSlotIndex));
+    static_cast<void>(control_.selectSlot(boot_shell_test::kOtherSlot));
     static_cast<void>(control_.confirmRunning());
     static_cast<void>(control_.rejectRunning());
     EXPECT_EQ(flash_.writtenTo(slotRef(kRunningSlotIndex)), 0U);

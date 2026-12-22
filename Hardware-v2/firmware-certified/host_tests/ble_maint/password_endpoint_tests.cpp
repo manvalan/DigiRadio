@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8592-3429-DFEE-ABB9
+// uses-cert: stamp-file GOLD 2E15-86EF-A798-C52B
 /// @file
 /// Host tests of the password endpoint: who may set or change the
 /// maintenance password over Wi-Fi, and what the board answers.
@@ -288,4 +288,27 @@ TEST(BlePasswordEndpoint, PutIsNotServed)
 
     EXPECT_EQ(response.status, HttpStatus::NotFound);
     EXPECT_EQ(rig.storeLog.loads, 0U);
+}
+
+/// Changing the password of a version 2 record stores a version 3 one.
+// uses-cert: stamp GOLD 2677-1C75-40F3-3AAA
+TEST(BlePasswordEndpoint, ChangingALegacyPasswordWritesVersionThree)
+{
+    PasswordRig rig;
+    rig.store.hold(ble_maint::PasswordRecord::parse(
+                       ble_maint_test::kLegacyRecord)
+                       .value());
+
+    const auto response = rig.post(bothBody(
+        kSecond, ble_maint_test::kLegacyPassword));
+
+    EXPECT_EQ(response.status, boot::HttpStatus::Ok);
+    const auto stored = rig.store.load();
+    ASSERT_TRUE(stored.has_value() && stored->has_value());
+    EXPECT_EQ((*stored)->serialize().front(), ble_maint::kRecordVersion);
+    EXPECT_NE((*stored)->hash().salt,
+              ble_maint::PasswordRecord::parse(ble_maint_test::kLegacyRecord)
+                  .value()
+                  .hash()
+                  .salt);
 }

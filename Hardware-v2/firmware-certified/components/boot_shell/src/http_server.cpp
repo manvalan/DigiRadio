@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2FE1-8AAD-68F4-4A9D
+// uses-cert: stamp-file GOLD 0B96-8FDF-7E8F-186C
 /// @file
 /// HTTP server of the boot path: listen, then register the routes.
 
@@ -39,10 +39,10 @@ HttpServer::HttpServer(IEspHttpApi& http, ServerEndpoints endpoints) noexcept
 {
 }
 
-// uses-cert: stamp GOLD EE3C-89FC-1B5F-187D
+// uses-cert: stamp GOLD 5A97-F6DD-DD18-186A
 std::expected<void, boot::BootError> HttpServer::start()
 {
-    return http_.start(boot::kHttpPort)
+    return http_.start(boot::kHttpPort.value().value())
         .transform_error(listenFailed)
         .and_then([this] { return registerRoutes(); })
         .transform([this] {
