@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1A44-24B1-ABCA-922C
+// uses-cert: stamp-file GOLD E729-13E2-05B1-0863
 /// @file
 /// Host tests of the peripherals added to the boot self-test, judged by the
 /// real confirm policy.
@@ -75,7 +75,7 @@ TEST(SelfTestWithPeripherals, OneMissingCheckIsNotConfirmed)
     EXPECT_EQ(decisionFor(filled.registry), boot::ConfirmDecision::Wait);
 }
 
-/// Pending the Architect: a failed peripheral waits and does not reject.
+/// A failed peripheral waits and does not reject.
 // uses-cert: stamp GOLD FA2B-7272-76AB-0400
 TEST(SelfTestWithPeripherals, AFailedPeripheralHoldsTheConfirm)
 {
@@ -91,15 +91,27 @@ TEST(SelfTestWithPeripherals, AllPassedIsConfirmed)
     EXPECT_EQ(decisionFor(filled.registry), boot::ConfirmDecision::Confirm);
 }
 
-// uses-cert: stamp GOLD CDD3-3D7E-5524-2615
+// uses-cert: stamp GOLD C2CF-77DC-A521-2F28
 TEST(SelfTestWithPeripherals, OutcomesMapToConfirmResults)
 {
-    EXPECT_EQ(diag::confirmResultOf(Outcome::Passed),
+    constexpr auto kAll = diag::Registrations::AllAccepted;
+    EXPECT_EQ(diag::confirmResultOf(Outcome::Passed, kAll),
               boot::CheckResult::Passed);
-    EXPECT_EQ(diag::confirmResultOf(Outcome::NotRun),
+    EXPECT_EQ(diag::confirmResultOf(Outcome::NotRun, kAll),
               boot::CheckResult::NotRun);
-    EXPECT_EQ(diag::confirmResultOf(Outcome::Failed),
+    EXPECT_EQ(diag::confirmResultOf(Outcome::Failed, kAll),
               boot::CheckResult::NotRun);
+}
+
+// uses-cert: stamp GOLD 03AF-5363-BB13-7522
+TEST(SelfTestWithPeripherals, ARefusedRegistrationIsToldAsFailed)
+{
+    for (const auto outcome :
+         {Outcome::Passed, Outcome::NotRun, Outcome::Failed}) {
+        EXPECT_EQ(diag::confirmResultOf(outcome,
+                                        diag::Registrations::Refused),
+                  boot::CheckResult::Failed);
+    }
 }
 
 // uses-cert: stamp GOLD B5A0-19A4-8BED-C106
@@ -126,11 +138,11 @@ TEST(SelfTestWithPeripherals, RecheckGoesToTheInnerSource)
     EXPECT_EQ(inner.rechecks, 1);
 }
 
-// uses-cert: stamp GOLD 9084-4639-EAD3-BF5D
-TEST(SelfTestWithPeripherals, ARefusedRegistrationIsNotConfirmed)
+// uses-cert: stamp GOLD C1DB-8B84-68AD-E421
+TEST(SelfTestWithPeripherals, ARefusedRegistrationRejectsTheImage)
 {
     diag_test::FilledRegistry filled;
     const diag_test::FakeCheck other;
     ASSERT_FALSE(filled.registry.add(diag::PeripheralCheck::Dsp, other));
-    EXPECT_EQ(decisionFor(filled.registry), boot::ConfirmDecision::Wait);
+    EXPECT_EQ(decisionFor(filled.registry), boot::ConfirmDecision::Reject);
 }

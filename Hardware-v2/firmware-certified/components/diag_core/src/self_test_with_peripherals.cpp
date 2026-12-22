@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1A67-836F-F03E-70C7
+// uses-cert: stamp-file GOLD 35F3-99A9-909D-AB0D
 /// @file
 /// Decorator of the boot self-test with the peripheral summary.
 
@@ -6,19 +6,17 @@
 
 namespace diag {
 
-/// The one place that says what a failed peripheral means for the confirm.
-// uses-cert: stamp GOLD 2E04-6F78-58E3-AD1B
-boot::CheckResult confirmResultOf(Outcome outcome) noexcept
+/// The one place that says what the registry means for the confirm. Only a
+/// pass is a pass; a refused registration wins over every outcome.
+// uses-cert: stamp GOLD 36A2-F74D-606F-269E
+boot::CheckResult confirmResultOf(Outcome outcome,
+                                  Registrations registrations) noexcept
 {
-    switch (outcome) {
-    case Outcome::Passed:
-        return boot::CheckResult::Passed;
-    case Outcome::Failed:
-        return boot::CheckResult::NotRun;  // pending Architect decision
-    case Outcome::NotRun:
-        break;
+    if (registrations == Registrations::Refused) {
+        return boot::CheckResult::Failed;
     }
-    return boot::CheckResult::NotRun;
+    return outcome == Outcome::Passed ? boot::CheckResult::Passed
+                                      : boot::CheckResult::NotRun;
 }
 
 // uses-cert: stamp GOLD 7A66-31CE-EA46-6EBC
@@ -29,12 +27,13 @@ SelfTestWithPeripherals::SelfTestWithPeripherals(
 }
 
 /// The inner report is a copy, so recording in it changes no source.
-// uses-cert: stamp GOLD E7C0-75D2-919A-5825
+// uses-cert: stamp GOLD 1991-0564-BCFA-9B87
 boot::SelfTestReport SelfTestWithPeripherals::report() const
 {
     boot::SelfTestReport report = inner_.report();
     report.record(boot::CheckId::Peripherals,
-                  confirmResultOf(registry_.summary()));
+                  confirmResultOf(registry_.summary(),
+                                  registry_.registrations()));
     return report;
 }
 
