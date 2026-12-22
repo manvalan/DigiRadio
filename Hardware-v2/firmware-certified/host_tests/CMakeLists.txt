@@ -3233,3 +3233,17 @@ target_include_directories(ap_controller_tests PRIVATE
 target_link_libraries(ap_controller_tests PRIVATE setup_ap_policy
   GTest::gtest_main)
 add_test(NAME ap_controller_tests COMMAND ap_controller_tests)
+
+# Setup access point, the shell (AP-N6). The IDF seam is compiled for the
+# target only.
+add_library(setup_ap_shell_logic
+  ../components/setup_ap_shell/src/soft_access_point.cpp)
+target_include_directories(setup_ap_shell_logic PUBLIC
+  ../components/setup_ap_shell/include ../components/boot_shell/include)
+target_link_libraries(setup_ap_shell_logic PUBLIC setup_ap_policy)
+
+add_executable(soft_access_point_tests
+  setup_ap_shell/soft_access_point_tests.cpp)
+target_link_libraries(soft_access_point_tests PRIVATE setup_ap_shell_logic
+  GTest::gtest_main)
+add_test(NAME soft_access_point_tests COMMAND soft_access_point_tests)

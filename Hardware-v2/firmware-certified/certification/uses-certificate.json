@@ -22,13 +22,13 @@
   "level": "gold",
   "summary": {
     "module": {
-      "gold": 2580
+      "gold": 2587
     },
     "class": {
-      "gold": 2830
+      "gold": 2838
     },
     "function": {
-      "gold": 10535
+      "gold": 10555
     }
   },
   "failures": {},
@@ -235026,12 +235026,64 @@
     },
     {
       "kind": "module",
+      "name": "components/setup_ap/include/setup_ap/station_radio.hpp",
+      "path": "components/setup_ap/include/setup_ap/station_radio.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        24
+      ],
+      "sha256": "bd02e858b3e1da7c4b5cc8ecedf8f1b8d5fcfb53241e1f2645b253732bf9feec",
+      "metrics": {
+        "length_lines": 22,
+        "max_line_width": 75,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "6B6C-D250-CF4C-29EC",
+      "children": [
+        {
+          "kind": "class",
+          "name": "setup_ap::IStationRadio",
+          "path": "components/setup_ap/include/setup_ap/station_radio.hpp",
+          "language": "cpp",
+          "lines": [
+            14,
+            22
+          ],
+          "sha256": "23fd72fda1d8b1225438e3033ca287a16d82971aa1a525dac9e2ad60afcb3f7e",
+          "metrics": {
+            "field_count": 0,
+            "method_count": 2,
+            "length_lines": 9,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "CA6B-1D9D-A435-45BE",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "components/setup_ap/src/access_point_controller.cpp",
       "path": "components/setup_ap/src/access_point_controller.cpp",
       "language": "cpp",
       "lines": [
         2,
-        71
+        75
       ],
       "sha256": "1c62c7870a19772724c473f3b1f390987c17b7a72dc9cb2afa6df163baa6ed22",
       "metrics": {
@@ -235055,7 +235107,7 @@
           "language": "cpp",
           "lines": [
             10,
-            69
+            73
           ],
           "sha256": "fbd6a4790499024bffe2b760b8a115f1514689ab37a6d665a844289c812e7628",
           "metrics": {
@@ -235143,8 +235195,8 @@
               "path": "components/setup_ap/src/access_point_controller.cpp",
               "language": "cpp",
               "lines": [
-                32,
-                41
+                33,
+                42
               ],
               "sha256": "2016bc7b12509b552d1a87672c9583e4bd31750fdff94fd790275d729560d18a",
               "metrics": {
@@ -235178,8 +235230,8 @@
               "path": "components/setup_ap/src/access_point_controller.cpp",
               "language": "cpp",
               "lines": [
-                43,
-                55
+                45,
+                57
               ],
               "sha256": "1a80040265da5f62c22c927d6108f0606d515315a21c11a4d8afc0a6f00b89a4",
               "metrics": {
@@ -235213,8 +235265,8 @@
               "path": "components/setup_ap/src/access_point_controller.cpp",
               "language": "cpp",
               "lines": [
-                57,
-                63
+                60,
+                66
               ],
               "sha256": "7bc2d1684745eb7532a1ed94c6c22bea6492209075aa3af6cd1169667dd0af4a",
               "metrics": {
@@ -235248,8 +235300,8 @@
               "path": "components/setup_ap/src/access_point_controller.cpp",
               "language": "cpp",
               "lines": [
-                65,
-                69
+                69,
+                73
               ],
               "sha256": "3f890df6aad39690b403a125f21fa35e63e93e219716502bb307f890ed0c3fe3",
               "metrics": {
@@ -236140,6 +236192,297 @@
               "level": "gold",
               "certified": true,
               "stamp": "3072-9313-6A1B-E5A9",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/setup_ap_shell/include/setup_ap_shell/esp_soft_ap_api.hpp",
+      "path": "components/setup_ap_shell/include/setup_ap_shell/esp_soft_ap_api.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        34
+      ],
+      "sha256": "37a9d3f54d780350ef8e01488664624fdfd32a4851c0c91c7e8fc119c6d9c0b0",
+      "metrics": {
+        "length_lines": 32,
+        "max_line_width": 77,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "DB20-1525-3940-4708",
+      "children": [
+        {
+          "kind": "class",
+          "name": "setup_ap_shell::IEspSoftApApi",
+          "path": "components/setup_ap_shell/include/setup_ap_shell/esp_soft_ap_api.hpp",
+          "language": "cpp",
+          "lines": [
+            14,
+            32
+          ],
+          "sha256": "2823d70da337ad90b27923651b069f64030119f59789f10475fd2293919d6712",
+          "metrics": {
+            "field_count": 0,
+            "method_count": 5,
+            "length_lines": 19,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "B369-53A7-56E2-79ED",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/setup_ap_shell/include/setup_ap_shell/soft_access_point.hpp",
+      "path": "components/setup_ap_shell/include/setup_ap_shell/soft_access_point.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        39
+      ],
+      "sha256": "9ea983c727991f8d8928876fad216a9050b50c56c255a28dd4aa7cc4b269284e",
+      "metrics": {
+        "length_lines": 37,
+        "max_line_width": 76,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "D02B-26BC-8AC3-D5CF",
+      "children": [
+        {
+          "kind": "class",
+          "name": "setup_ap_shell::SoftAccessPoint",
+          "path": "components/setup_ap_shell/include/setup_ap_shell/soft_access_point.hpp",
+          "language": "cpp",
+          "lines": [
+            17,
+            37
+          ],
+          "sha256": "c24d920cd610f7f02d041226e8857e3af45e6a130f5bf0434caf45449907b055",
+          "metrics": {
+            "field_count": 2,
+            "method_count": 4,
+            "length_lines": 21,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 9
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "CF8A-241D-0CFF-181C",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/setup_ap_shell/src/soft_access_point.cpp",
+      "path": "components/setup_ap_shell/src/soft_access_point.cpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        47
+      ],
+      "sha256": "b335d66f2b98227194de7db3ac83bae2e3eefd7173aa9b346b36f80c998a132a",
+      "metrics": {
+        "length_lines": 44,
+        "max_line_width": 76,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "69AC-A050-278E-6C4A",
+      "children": [
+        {
+          "kind": "class",
+          "name": "setup_ap_shell::SoftAccessPoint",
+          "path": "components/setup_ap_shell/src/soft_access_point.cpp",
+          "language": "cpp",
+          "lines": [
+            10,
+            45
+          ],
+          "sha256": "a283494a3aa8a5b792a559b930be1a0e9cb452483fa64e183df34f81bf830d5c",
+          "metrics": {
+            "length_lines": 35
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "1782-DA73-B62B-1325",
+          "children": [
+            {
+              "kind": "function",
+              "name": "setup_ap_shell::SoftAccessPoint::SoftAccessPoint",
+              "path": "components/setup_ap_shell/src/soft_access_point.cpp",
+              "language": "cpp",
+              "lines": [
+                10,
+                14
+              ],
+              "sha256": "e058d18702fb7cb5aa62bc28b860e5bc0b713b231b913c8aeed502cbf78785d8",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 2,
+                "length_lines": 5,
+                "max_line_width": 64,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "E90C-8567-4737-352D",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "setup_ap_shell::SoftAccessPoint::start",
+              "path": "components/setup_ap_shell/src/soft_access_point.cpp",
+              "language": "cpp",
+              "lines": [
+                17,
+                25
+              ],
+              "sha256": "d8af6baa2adb6f7aba581f07bc017a01ef8e54c7a726ea08fd4e6f41c541c590",
+              "metrics": {
+                "cyclomatic_complexity": 4,
+                "parameter_count": 1,
+                "length_lines": 9,
+                "max_line_width": 62,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 2,
+                "boolean_parameters": 0,
+                "activated_objects": 3,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "C2C7-714E-A329-24C2",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "setup_ap_shell::SoftAccessPoint::addAccessPoint",
+              "path": "components/setup_ap_shell/src/soft_access_point.cpp",
+              "language": "cpp",
+              "lines": [
+                27,
+                37
+              ],
+              "sha256": "ad4481081375c6ddecca77c8f0fb1102ff60fef23dcdda3af4cef0a074db5090",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 1,
+                "length_lines": 11,
+                "max_line_width": 76,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 2,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "3022-0DB6-4413-5066",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "setup_ap_shell::SoftAccessPoint::stop",
+              "path": "components/setup_ap_shell/src/soft_access_point.cpp",
+              "language": "cpp",
+              "lines": [
+                39,
+                45
+              ],
+              "sha256": "e07be3a9e303b9f059e3f8e909fc2097f971a2a52847b2feebe21a3e1b78c15a",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 0,
+                "length_lines": 7,
+                "max_line_width": 62,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 2,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "6E71-4724-04CC-B60D",
               "children": []
             }
           ]
@@ -495840,6 +496183,750 @@
     },
     {
       "kind": "module",
+      "name": "host_tests/setup_ap_shell/fake_soft_ap.hpp",
+      "path": "host_tests/setup_ap_shell/fake_soft_ap.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        104
+      ],
+      "sha256": "aa9a7c645bda47d8d25cfb1864d2af1fed21ebd4c3c720c58902428bae29f36b",
+      "metrics": {
+        "length_lines": 91,
+        "max_line_width": 70,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "055F-06B2-DE72-9B69",
+      "children": [
+        {
+          "kind": "class",
+          "name": "setup_ap_test::CallLog",
+          "path": "host_tests/setup_ap_shell/fake_soft_ap.hpp",
+          "language": "cpp",
+          "lines": [
+            17,
+            30
+          ],
+          "sha256": "915bb9c98caf7913220edfe41cb16916165b958c1ab899ebd2ca0a2b95e17b4b",
+          "metrics": {
+            "field_count": 2,
+            "method_count": 1,
+            "length_lines": 13,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 1
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "FE37-0D02-077C-B573",
+          "children": [
+            {
+              "kind": "function",
+              "name": "setup_ap_test::CallLog::record",
+              "path": "host_tests/setup_ap_shell/fake_soft_ap.hpp",
+              "language": "cpp",
+              "lines": [
+                25,
+                29
+              ],
+              "sha256": "379991b8cf5a35ac81ac2ca168888bc8e3d8c847828385c150f90fa96117a68f",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 5,
+                "max_line_width": 40,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 3,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "5C01-2BF7-44B8-9B9E",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "setup_ap_test::FakeStationRadio",
+          "path": "host_tests/setup_ap_shell/fake_soft_ap.hpp",
+          "language": "cpp",
+          "lines": [
+            34,
+            52
+          ],
+          "sha256": "6f904d09f1389ce996c7af11daa59add8298634bd9eef8ad844d9a7291a28c8e",
+          "metrics": {
+            "field_count": 1,
+            "method_count": 2,
+            "length_lines": 17,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 3
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "1278-D143-26D5-40DB",
+          "children": [
+            {
+              "kind": "function",
+              "name": "setup_ap_test::FakeStationRadio::FakeStationRadio",
+              "path": "host_tests/setup_ap_shell/fake_soft_ap.hpp",
+              "language": "cpp",
+              "lines": [
+                38,
+                38
+              ],
+              "sha256": "c8c2d79af1fa51d6c386e95e86df4f583195714fcec2e4568f557e4fad262f22",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 1,
+                "max_line_width": 58,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "CBBB-9343-C3F8-4EA1",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "setup_ap_test::FakeStationRadio::ensureStarted",
+              "path": "host_tests/setup_ap_shell/fake_soft_ap.hpp",
+              "language": "cpp",
+              "lines": [
+                42,
+                48
+              ],
+              "sha256": "c2ba0a2d2046fc18a6da3d3f74dc59df038d34c24bb5c98e5e081d2091187a78",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 0,
+                "length_lines": 7,
+                "max_line_width": 67,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 2,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "D3E4-D042-600E-2247",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "setup_ap_test::FakeSoftApApi",
+          "path": "host_tests/setup_ap_shell/fake_soft_ap.hpp",
+          "language": "cpp",
+          "lines": [
+            56,
+            102
+          ],
+          "sha256": "fdfb8160f9a857ddbf39503a5196d3eeed2d0cb22aebd4564c9790221c4389fd",
+          "metrics": {
+            "field_count": 1,
+            "method_count": 6,
+            "length_lines": 41,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 7
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "42DF-EC45-4435-D121",
+          "children": [
+            {
+              "kind": "function",
+              "name": "setup_ap_test::FakeSoftApApi::FakeSoftApApi",
+              "path": "host_tests/setup_ap_shell/fake_soft_ap.hpp",
+              "language": "cpp",
+              "lines": [
+                60,
+                60
+              ],
+              "sha256": "f452d2d8fcf9aaaab1494741e1517762927600afa737c8e297328078d479e217",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 1,
+                "max_line_width": 55,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "77B4-34AB-1BC1-7818",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "setup_ap_test::FakeSoftApApi::createInterface",
+              "path": "host_tests/setup_ap_shell/fake_soft_ap.hpp",
+              "language": "cpp",
+              "lines": [
+                64,
+                67
+              ],
+              "sha256": "057ef1379b914f39f1d1fcd836e07bbb9ba3e9e7ece8974d3f3a68a5b128a7ba",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 4,
+                "max_line_width": 58,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "A61F-E8A8-644B-4FCC",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "setup_ap_test::FakeSoftApApi::enterAccessPointAndStation",
+              "path": "host_tests/setup_ap_shell/fake_soft_ap.hpp",
+              "language": "cpp",
+              "lines": [
+                71,
+                74
+              ],
+              "sha256": "b0bad94b1008625cdf2a7b78ec623e0713930423f4e55b4cc263707dddce95ff",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 4,
+                "max_line_width": 69,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "4C0A-B6B7-D28E-302E",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "setup_ap_test::FakeSoftApApi::configure",
+              "path": "host_tests/setup_ap_shell/fake_soft_ap.hpp",
+              "language": "cpp",
+              "lines": [
+                78,
+                82
+              ],
+              "sha256": "f0f665f19b8c9f767d59e31cec6727c95a23d6e6381139ba628274848a86dd95",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 5,
+                "max_line_width": 70,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "4BA6-AEAC-2CAA-4D0E",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "setup_ap_test::FakeSoftApApi::leaveAccessPoint",
+              "path": "host_tests/setup_ap_shell/fake_soft_ap.hpp",
+              "language": "cpp",
+              "lines": [
+                86,
+                89
+              ],
+              "sha256": "cf90e280bd7e2e735f976a4efabafb33fc8a822e0ccea6ca73ed23a23de7f8af",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 4,
+                "max_line_width": 59,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "796D-480E-19A7-0C9B",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "setup_ap_test::FakeSoftApApi::answer",
+              "path": "host_tests/setup_ap_shell/fake_soft_ap.hpp",
+              "language": "cpp",
+              "lines": [
+                93,
+                99
+              ],
+              "sha256": "bcd0569a7cd921e4510958deff070845930af23fb8bdca6c7cad22fa56cab303",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 1,
+                "length_lines": 7,
+                "max_line_width": 63,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 2,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "C1D2-5923-E465-C3E3",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "host_tests/setup_ap_shell/soft_access_point_tests.cpp",
+      "path": "host_tests/setup_ap_shell/soft_access_point_tests.cpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        97
+      ],
+      "sha256": "dcf1641140918bdb80a5298a130eba44cc393ba5b51a4ac5ae21bbcb7a70704d",
+      "metrics": {
+        "length_lines": 88,
+        "max_line_width": 76,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "09DC-99C3-CA0F-E240",
+      "children": [
+        {
+          "kind": "function",
+          "name": "testConfig",
+          "path": "host_tests/setup_ap_shell/soft_access_point_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            23,
+            28
+          ],
+          "sha256": "0cc5b7d4e380509b2d0d37ac997b733896fc4b54d7f3ced07ffc6120ed531425",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 0,
+            "length_lines": 6,
+            "max_line_width": 72,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "EEBE-4AF4-FC1A-8141",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "SoftApRig",
+          "path": "host_tests/setup_ap_shell/soft_access_point_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            32,
+            37
+          ],
+          "sha256": "1fd4f3360030d7152da792924eaf835c351082351607d97ebbd25e1704498465",
+          "metrics": {
+            "field_count": 4,
+            "method_count": 0,
+            "length_lines": 6,
+            "has_docstring": true,
+            "is_public": false,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "2E5D-AB75-80ED-7252",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "callsWhenFailing",
+          "path": "host_tests/setup_ap_shell/soft_access_point_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            41,
+            49
+          ],
+          "sha256": "710b1351cbb01eb931accab65d3407c717c600862ddd63e5b4d3266c2c47d06e",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 1,
+            "length_lines": 9,
+            "max_line_width": 67,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "25E3-8381-9231-978D",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(SoftAccessPointTest,StartsTheStationBeforeTheAccessPoint)",
+          "path": "host_tests/setup_ap_shell/soft_access_point_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            54,
+            60
+          ],
+          "sha256": "2a78a2e9b21e45497a32f6cff114d04c7e3a3d21c857667a8672fea96dd52cf9",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 7,
+            "max_line_width": 67,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "38A5-35C2-05EC-3DBB",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(SoftAccessPointTest,StopsAtTheFirstRefusedStep)",
+          "path": "host_tests/setup_ap_shell/soft_access_point_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            63,
+            70
+          ],
+          "sha256": "fb8331683faf45d98adaaababc3f1f621dc15008938aa9aa3cdd23fe1113b1a3",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 8,
+            "max_line_width": 63,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "13E9-4512-E1DF-5EA7",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(SoftAccessPointTest,ClosesAgainWhenTheConfigurationIsRefused)",
+          "path": "host_tests/setup_ap_shell/soft_access_point_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            73,
+            77
+          ],
+          "sha256": "c0ab44d5be70104bd79cbcadd6270ebbfd816fa162000d98f4522c6764be5a36",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 5,
+            "max_line_width": 76,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "073D-C758-C225-032A",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(SoftAccessPointTest,ClosesByLeavingTheAccessPoint)",
+          "path": "host_tests/setup_ap_shell/soft_access_point_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            80,
+            85
+          ],
+          "sha256": "8c8f6073878f97daa2f9a1186003c4e1790e21bbad4b82d49285becc33abe1e7",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 6,
+            "max_line_width": 56,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "746E-04E3-3CD6-6A21",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(SoftAccessPointTest,ReportsARefusedClose)",
+          "path": "host_tests/setup_ap_shell/soft_access_point_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            88,
+            95
+          ],
+          "sha256": "a2e817baf4897ed1466768de0826ddb78e78071f078fa1fd7da7b3a658d05e04",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 8,
+            "max_line_width": 48,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "FD5F-BBC8-870D-8629",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "host_tests/setup_ap_shell/soft_ap_test_constants.hpp",
+      "path": "host_tests/setup_ap_shell/soft_ap_test_constants.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        20
+      ],
+      "sha256": "2c97477ee1232b74b2c1953a064c43f42fbea1b867af1abb9822ae30e7bc81d7",
+      "metrics": {
+        "length_lines": 19,
+        "max_line_width": 74,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "7D12-CD3A-3D8A-1C15",
+      "children": []
+    },
+    {
+      "kind": "module",
       "name": "host_tests/sigma_shell/loopback_client.hpp",
       "path": "host_tests/sigma_shell/loopback_client.hpp",
       "language": "cpp",
@@ -510058,5 +511145,5 @@
       ]
     }
   ],
-  "certificate_id": "3DC7-82D1-3270-F73C"
+  "certificate_id": "C15A-E071-D4E7-5871"
 }
