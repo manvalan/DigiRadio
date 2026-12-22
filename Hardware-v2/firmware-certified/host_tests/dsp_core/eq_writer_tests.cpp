@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7A41-CACD-DFDC-9DA2
+// uses-cert: stamp-file GOLD 8D2A-3463-08F6-97E9
 /// @file
 /// Host tests of the EQ writer: one safeload per band, locked stage, restore.
 
@@ -17,7 +17,7 @@
 namespace {
 
 /// The writer on fake ports.
-// uses-cert: stamp GOLD 93F5-F8CF-8A21-22BD
+// uses-cert: stamp GOLD 77E6-7286-E847-2AC5
 struct Bench {
     /// Shared call log.
     dsp::fakes::CallLog log;
@@ -30,7 +30,7 @@ struct Bench {
     /// Safeload over the bus.
     dsp::SafeloadWriter safeload{bus, delay};
     /// Loads the stages.
-    dsp::VerifiedStageWriter stages{safeload, probe};
+    dsp::VerifiedStageWriter stages{safeload, bus, probe};
     /// Writer under test.
     dsp::EqWriter writer{stages};
 };
@@ -171,4 +171,31 @@ TEST(EqWriter, BusErrorIsPassedOn)
     ASSERT_FALSE(done);
     EXPECT_EQ(done.error(), dsp::DspError::Spi);
     EXPECT_EQ(bench.bus.writes().size(), dsp::test::kSecondCall);
+}
+
+/// A cell that does not read back as written fails the command: the last
+/// word of the stage counts as much as the first.
+// uses-cert: stamp GOLD 356E-E633-7F93-E10A
+TEST(EqWriter, ADifferentReadBackIsAMismatch)
+{
+    for (std::size_t slot = 0; slot < dsp::kEqCoefficientCount; ++slot) {
+        Bench bench;
+        bench.bus.corrupt(static_cast<std::uint16_t>(
+            dsp::test::kEqBases[dsp::test::kFreeStage] + slot));
+        const auto done = bench.writer.setBand(
+            stage(dsp::test::kFreeStage), referenceBand());
+        ASSERT_FALSE(done) << slot;
+        EXPECT_EQ(done.error(), dsp::DspError::ReadbackMismatch);
+    }
+}
+
+/// A failed read back is no success either.
+// uses-cert: stamp GOLD 2C23-ADDE-A047-03CD
+TEST(EqWriter, AFailedReadBackIsPassedOn)
+{
+    Bench bench;
+    bench.bus.failOnCall(dsp::test::kEqWrites + 1);
+    const auto done = bench.writer.restoreBand(stage(dsp::test::kFreeStage));
+    ASSERT_FALSE(done);
+    EXPECT_EQ(done.error(), dsp::DspError::Spi);
 }

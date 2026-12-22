@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0FC1-1922-6CAC-12A9
+// uses-cert: stamp-file GOLD 83B2-858F-71C0-D8D7
 /// @file
 /// Failure causes of the ADAU1452 code.
 #pragma once
@@ -26,6 +26,8 @@ enum class DspError : std::uint8_t {
     OutcomeUnknown,
     /// The filter would be unstable once rounded to the cells' words.
     Unstable,
+    /// The cells do not hold what was just written to them.
+    ReadbackMismatch,
 };
 
 }  // namespace dsp

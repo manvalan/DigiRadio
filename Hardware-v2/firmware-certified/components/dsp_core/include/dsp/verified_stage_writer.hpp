@@ -1,10 +1,11 @@
-// uses-cert: stamp-file GOLD 78B7-35EC-98C5-E0CC
+// uses-cert: stamp-file GOLD 7E7B-905E-6D70-319D
 /// @file
 /// Loads the five words of one EQ stage into the running program.
 #pragma once
 
 #include <expected>
 
+#include "dsp/adau_bus.hpp"
 #include "dsp/cell_map_v5_constants.hpp"
 #include "dsp/core_probe_port.hpp"
 #include "dsp/dsp_error.hpp"
@@ -14,22 +15,29 @@
 namespace dsp {
 
 /// The only writer of the EQ cells. The five words go in one safeload, so
-/// they change in the same frame. With the core stopped it gives
-/// CoreNotRunning and writes nothing.
-// uses-cert: stamp GOLD 3E60-67FD-7E12-B9C8
+/// they change in the same frame, and are then read back. With the core
+/// stopped it gives CoreNotRunning and writes nothing.
+// uses-cert: stamp GOLD 7414-42DE-5CCD-ACAF
 class VerifiedStageWriter {
 public:
-    /// Uses the writer and the core probe, which must outlive this object.
-    // uses-cert: stamp GOLD 8E78-E03A-FDF3-32DA
-    VerifiedStageWriter(
-        SafeloadWriter& writer, const ICoreProbe& probe) noexcept
-        : writer_(writer), probe_(probe) {}
+    /// Uses the writer, the bus it writes on and the core probe, which must
+    /// outlive this object.
+    // uses-cert: stamp GOLD 863D-C8B7-A983-989B
+    VerifiedStageWriter(SafeloadWriter& writer, IAdauBus& bus,
+                        const ICoreProbe& probe) noexcept
+        : writer_(writer), bus_(bus), probe_(probe) {}
 
-    /// Puts the words in the cells of the stage.
+    /// Puts the words in the cells of the stage. A cell that does not read
+    /// back as written is DspError::ReadbackMismatch; a bus error is passed
+    /// on.
     std::expected<void, DspError> write(EqStage stage, const EqWords& words);
 
 private:
+    [[nodiscard]] std::expected<void, DspError> verify(
+        EqStage stage, const EqWords& words);
+
     SafeloadWriter& writer_;
+    IAdauBus& bus_;
     const ICoreProbe& probe_;
 };
 
