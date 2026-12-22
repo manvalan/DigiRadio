@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DDCE-0470-90DC-DA2A
+// uses-cert: stamp-file GOLD 5F22-3572-7BED-0B61
 /// @file
 /// The radio plugged in again resumes by itself the last station and volume.
 
@@ -18,6 +18,46 @@ using glue_test::Log;
 using glue_test::playLine;
 using glue_test::powerAgain;
 using glue_test::Radio;
+
+/// The last line of the log that is one of those two; empty if none is.
+// uses-cert: stamp GOLD BEF1-98A4-A131-AF99
+std::string lastOf(const Log& log, const std::string& one,
+                   const std::string& other)
+{
+    for (auto at = log.rbegin(); at != log.rend(); ++at) {
+        if (at->starts_with(one) || at->starts_with(other)) {
+            return *at;
+        }
+    }
+    return {};
+}
+
+/// The output is open, at the start-up volume.
+// uses-cert: stamp GOLD B3CD-180C-40BC-3E54
+void expectOpenAtTheCeiling(const Log& log)
+{
+    EXPECT_EQ(lastOf(log, "mute", "unmute"), "unmute");
+    EXPECT_EQ(lastOf(log, "volume ", "volume "),
+              "volume " + glue_test::levelText(glue_test::kCeiling));
+}
+
+/// The listener tunes the FM station through the port of the routes, after
+/// a restore that was given up.
+// uses-cert: stamp GOLD 6C77-C8ED-6B3D-5C6C
+void tuneFmAfterAFailedResume(Board& board)
+{
+    Radio radio(board);
+    radio.run(glue_test::kManyRounds);
+    ASSERT_EQ(radio.side.jobs.resumeJob.stage(), svc::ResumeStage::Failed);
+    expectOpenAtTheCeiling(board.log);
+    api::TuneRequest tune{.band = api::TunerBand::Fm};
+    tune.frequencyKhz = glue_test::kFmKhz;
+    ASSERT_TRUE(radio.ports.tuner.tune(tune));
+    radio.run(glue_test::kManyRounds);
+    EXPECT_EQ(radio.count("tune fm " + std::to_string(glue_test::kFmKhz)),
+              1);
+    expectOpenAtTheCeiling(board.log);
+}
 
 // uses-cert: stamp GOLD 3808-AE5D-4273-5C3D
 TEST(ResumeAfterPower, WaitsForSupplyDspAndTunerThenVolumeRouteStation)
@@ -92,6 +132,50 @@ TEST(ResumeAfterPower, AnFmChoiceAndAQuietVolumeComeBackAsTheyWere)
                           glue_test::levelText(glue_test::kQuietLevel)), 0);
     EXPECT_EQ(radio.count("tune fm " +
                           std::to_string(glue_test::kFmKhz)), 1);
+}
+
+/// The composition of Radio takes no Bluetooth port: the BT1058 has its own
+/// task, and no speaker is there for the restore to wait for.
+// uses-cert: stamp GOLD BCDA-AF78-D6A8-9D4B
+TEST(ResumeAfterPower, ASpeakerThatConnectsLaterNeitherDelaysNorFailsTheResume)
+{
+    Board board;
+    chooseDab(board);
+    powerAgain(board);
+    board.dsp.on = true;
+    Radio radio(board);
+    radio.run(glue_test::kManyRounds);
+    const std::string route =
+        "route " + std::to_string(static_cast<int>(svc::AudioSource::Dab));
+    const std::string volume =
+        "volume " + glue_test::levelText(glue_test::kCeiling);
+    const Log restored{volume,   "mute",         volume,    route,
+                       "unmute", ensembleLine(), playLine()};
+    EXPECT_EQ(board.log, restored);
+    EXPECT_EQ(radio.side.jobs.resumeJob.stage(), svc::ResumeStage::Done);
+    // However late the speaker comes, nothing is done again.
+    radio.run(glue_test::kRoundsToGiveUp);
+    EXPECT_EQ(board.log, restored);
+    EXPECT_EQ(radio.side.jobs.resumeJob.stage(), svc::ResumeStage::Done);
+}
+
+// uses-cert: stamp GOLD E9D3-9C57-346A-567D
+TEST(ResumeAfterPower, AfterAFailedResumeTheSourceIsOpenAndTheUserCanTune)
+{
+    Board board;
+    chooseDab(board);
+    powerAgain(board);
+    board.tuner.script.playFailure = api::PortFailure::NotFound;
+    board.dsp.on = true;
+    tuneFmAfterAFailedResume(board);
+    powerAgain(board);
+    board.dsp.on = true;
+    Radio radio(board);
+    radio.run(glue_test::kManyRounds);
+    EXPECT_EQ(radio.count("tune fm " + std::to_string(glue_test::kFmKhz)),
+              1);
+    EXPECT_EQ(radio.count(ensembleLine()), 0);
+    EXPECT_EQ(radio.side.jobs.resumeJob.stage(), svc::ResumeStage::Done);
 }
 
 }  // namespace
