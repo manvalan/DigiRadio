@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4403-DFCE-EC5A-8070
+// uses-cert: stamp-file GOLD 930C-5E06-653E-FD8C
 /// @file
 /// Commands and replies of the Si4684 over SPI.
 #pragma once
@@ -17,7 +17,7 @@
 namespace radio {
 
 /// Sends commands to the chip and returns once it has taken them.
-// uses-cert: stamp GOLD B361-AC47-AC69-9F54
+// uses-cert: stamp GOLD B4F7-2EB8-1D24-976D
 class SiTransport {
 public:
     /// Both must outlive the transport; the waiter polls the same chip.
@@ -27,6 +27,12 @@ public:
     /// commands pass their own limit.
     [[nodiscard]] RadioStatus send(const SiCommand& command,
                                    std::uint64_t timeoutMs = kCtsTimeoutMs);
+
+    /// Like send, for a command longer than a SiCommand. BadArgument,
+    /// without using the bus, when empty or longer than one transfer.
+    [[nodiscard]] RadioStatus sendBytes(
+        std::span<const std::uint8_t> bytes,
+        std::uint64_t timeoutMs = kCtsTimeoutMs);
 
     /// Writes the host load header and the firmware piece in one transfer,
     /// then waits for CTS. BadArgument, without using the bus, when header

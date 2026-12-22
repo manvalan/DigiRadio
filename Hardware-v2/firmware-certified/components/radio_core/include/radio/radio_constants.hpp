@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 220D-3D45-E723-263B
+// uses-cert: stamp-file GOLD A7DF-7289-5A8B-BCDA
 /// @file
 /// Opcodes, status bits, sizes and values of the Si4684 command protocol
 /// (Silicon Labs AN649). Nothing else in the radio code holds a number.
@@ -60,6 +60,19 @@ constexpr std::size_t kPowerUpPadBytes = 3;
 
 /// Zero bytes after the tail argument.
 constexpr std::size_t kPowerUpEndPadBytes = 2;
+
+/// Single-byte fields of POWER_UP: opcode, ARG1, clock mode, bias, trim,
+/// the fixed argument and the tail argument.
+constexpr std::size_t kPowerUpSingleBytes = 7;
+
+/// Bytes of the whole POWER_UP, with the crystal frequency word.
+constexpr std::size_t kPowerUpBytes = kPowerUpSingleBytes +
+                                      sizeof(std::uint32_t) +
+                                      kPowerUpPadBytes + kPowerUpEndPadBytes;
+
+/// POWER_UP is the longest command: SiCommand::append() drops what does not
+/// fit, so its buffer must hold all of it.
+static_assert(kPowerUpBytes == kMaxCommandBytes);
 
 /// Bits in a byte, for splitting a number into bytes.
 constexpr unsigned kBitsPerByte = 8;
