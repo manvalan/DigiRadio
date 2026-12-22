@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 90AA-0919-BE4D-DCD1
+// uses-cert: stamp-file GOLD 26A3-9E3E-49F4-BA8A
 /// @file
 /// Verdict of the battery faults.
 
@@ -12,11 +12,14 @@ namespace diag {
 namespace {
 
 /// The words of a failed reading of the charger.
-// uses-cert: stamp GOLD CB88-6D20-8F5D-C2ED
+// uses-cert: stamp GOLD 8AA4-6C5F-CC57-49E7
 const char* errorDetailOf(platform::PlatformError error) noexcept
 {
     if (error == platform::PlatformError::Nack) {
         return kNackDetail;
+    }
+    if (error == platform::PlatformError::WrongDevice) {
+        return kWrongDeviceDetail;
     }
     return error == platform::PlatformError::Timeout ? kTimeoutDetail
                                                      : kBusErrorDetail;

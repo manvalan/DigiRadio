@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8D9E-CD0E-4D95-7116
+// uses-cert: stamp-file GOLD 476A-97EC-9CDA-C219
 /// @file
 /// Register transfers of the BQ25896.
 #include "power/bq25896_io.hpp"
@@ -19,7 +19,7 @@ constexpr platform::I2cTimeout kTimeout = platform::kI2cDefaultTimeout;
 
 }  // namespace
 
-// uses-cert: stamp GOLD DBE0-EBE3-0641-F1A1
+// uses-cert: stamp GOLD E99A-0F14-EFC6-B0D6
 platform::PlatformResult<ChargerByte> Bq25896Io::read(ChargerRegister reg)
 {
     const std::array<std::uint8_t, 1> request{reg.value()};
@@ -35,15 +35,36 @@ platform::PlatformResult<ChargerByte> Bq25896Io::read(ChargerRegister reg)
     return ChargerByte{reply.front()};
 }
 
-// uses-cert: stamp GOLD 02A1-8C62-2AFD-E697
+// uses-cert: stamp GOLD 443B-E3DF-F6C7-B439
+platform::PlatformStatus Bq25896Io::confirmIdentity()
+{
+    if (!part_.has_value()) {
+        const auto info = read(kRegPartInfo);
+        if (!info.has_value()) {
+            return std::unexpected(info.error());
+        }
+        part_ = static_cast<PartNumber>(
+            (info->value() & kPartNumberMask.value()) >> kPartNumberShift);
+    }
+    if (*part_ != PartNumber::Bq25896) {
+        return std::unexpected(platform::PlatformError::WrongDevice);
+    }
+    return {};
+}
+
+// uses-cert: stamp GOLD B9A5-7168-F86A-32F9
 platform::PlatformStatus Bq25896Io::write(
     ChargerRegister reg, ChargerByte value)
 {
+    const platform::PlatformStatus known = confirmIdentity();
+    if (!known.has_value()) {
+        return known;
+    }
     const std::array<std::uint8_t, 2> data{reg.value(), value.value()};
     return bus_.write(platform::kAddrBq25896, data, kTimeout);
 }
 
-// uses-cert: stamp GOLD 3DC9-ECA2-80EB-F8A1
+// uses-cert: stamp GOLD 0B0B-02A1-BCF4-BE83
 platform::PlatformStatus Bq25896Io::update(const FieldWrite& field)
 {
     const auto old = read(field.reg());
@@ -60,7 +81,7 @@ platform::PlatformStatus Bq25896Io::update(const FieldWrite& field)
     return verify(field);
 }
 
-// uses-cert: stamp GOLD 533E-5D4F-25B5-4E9B
+// uses-cert: stamp GOLD 9808-9A9E-A20E-F696
 platform::PlatformStatus Bq25896Io::verify(const FieldWrite& field)
 {
     const auto actual = read(field.reg());
