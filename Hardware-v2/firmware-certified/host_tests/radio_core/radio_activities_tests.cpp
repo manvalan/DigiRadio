@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 41AD-DE34-3713-1AC5
+// uses-cert: stamp-file GOLD 11CA-1AD5-CBB1-3251
 /// @file
 /// Host tests of the periodic jobs of the radio task.
 
@@ -6,6 +6,7 @@
 
 #include "fake_following_work.hpp"
 #include "radio/activity_constants.hpp"
+#include "radio/follow_constants.hpp"
 #include "radio/radio_activities.hpp"
 #include "service_rig.hpp"
 
@@ -14,7 +15,7 @@ namespace {
 using radio::kDataPollPeriod;
 
 /// Activities over a booted service.
-// uses-cert: stamp GOLD 35DE-14C2-BA26-3F17
+// uses-cert: stamp GOLD E669-5B1C-46AC-D916
 struct Rig {
     // uses-cert: stamp GOLD 36B0-9461-3420-48CD
     Rig()
@@ -27,29 +28,38 @@ struct Rig {
     radio_test::ServiceRig radio;
     radio_test::FakeFollowingWork data;
     radio_test::FakeFollowingWork rds;
-    radio::RadioActivities activities{{data, rds}, radio.bench.time};
+    radio_test::FakeFollowingWork follow;
+    radio::RadioActivities activities{{data, rds, follow},
+                                      radio.bench.time};
+
+    /// Gives every job that is due its turn.
+    // uses-cert: stamp GOLD 561C-7245-24FB-6AEC
+    void runAllDue()
+    {
+        for (std::size_t job = 0; job < radio::kPeriodicJobs; ++job) {
+            activities.runDue(radio.service);
+        }
+    }
 };
 
-// uses-cert: stamp GOLD AE04-2E1C-F64E-E27D
+// uses-cert: stamp GOLD 5051-A5C8-2946-DAA0
 TEST(RadioActivities, ReadsOncePerPeriod)
 {
     Rig rig;
-    rig.activities.runDue(rig.radio.service);
-    rig.activities.runDue(rig.radio.service);
+    rig.runAllDue();
     EXPECT_EQ(rig.data.runs, 1);
     EXPECT_GT(rig.activities.nextDue(), rig.radio.bench.time.now());
     rig.radio.bench.time.wait(kDataPollPeriod);
-    rig.activities.runDue(rig.radio.service);
+    rig.runAllDue();
     EXPECT_EQ(rig.data.runs, 2);
 }
 
-// uses-cert: stamp GOLD 408A-B9FE-AAFC-A1B5
+// uses-cert: stamp GOLD 8208-7685-5D9D-985D
 TEST(RadioActivities, OwesNoPeriodAfterALongPause)
 {
     Rig rig;
     rig.radio.bench.time.wait(kDataPollPeriod * 2);
-    rig.activities.runDue(rig.radio.service);
-    rig.activities.runDue(rig.radio.service);
+    rig.runAllDue();
     EXPECT_GT(rig.activities.nextDue(), rig.radio.bench.time.now());
 }
 
@@ -74,18 +84,43 @@ TEST(RadioActivities, WithTheAnalogSideOffNothingPlays)
 }
 
 /// The RDS job has its own period and does not follow the commands.
-// uses-cert: stamp GOLD 311F-3D2F-DC17-70EF
+// uses-cert: stamp GOLD 86B4-74C0-0F39-04DB
 TEST(RadioActivities, ReadsTheRdsOncePerItsPeriod)
 {
     Rig rig;
-    rig.activities.runDue(rig.radio.service);
-    rig.activities.runDue(rig.radio.service);
+    rig.runAllDue();
     rig.activities.afterCommand(rig.radio.service);
     EXPECT_EQ(rig.rds.runs, 1);
     rig.radio.bench.time.wait(radio::kRdsPollPeriod);
-    rig.activities.runDue(rig.radio.service);
-    rig.activities.runDue(rig.radio.service);
+    rig.runAllDue();
     EXPECT_EQ(rig.rds.runs, 2);
+}
+
+/// An idle follower gets no turn before a command, a busy one does, and
+/// both are told of it.
+// uses-cert: stamp GOLD 3A5E-0DE5-32A0-9119
+TEST(RadioActivities, OnlyABusyFollowerGetsATurnBeforeACommand)
+{
+    Rig rig;
+    const radio::RadioCommand command{radio::command::Refresh{}};
+    rig.activities.beforeCommand(rig.radio.service, command);
+    EXPECT_EQ(rig.follow.runs, 0);
+    rig.follow.busy = true;
+    rig.activities.beforeCommand(rig.radio.service, command);
+    EXPECT_EQ(rig.follow.runs, 1);
+    EXPECT_EQ(rig.follow.prepared, 2);
+}
+
+/// The follower says how soon it wants its next turn.
+// uses-cert: stamp GOLD 23DF-E759-0D39-B29A
+TEST(RadioActivities, AHurriedFollowerRunsSooner)
+{
+    Rig rig;
+    rig.follow.hurry = radio::kFollowStepPeriod;
+    rig.runAllDue();
+    rig.radio.bench.time.wait(radio::kFollowStepPeriod);
+    rig.runAllDue();
+    EXPECT_EQ(rig.follow.runs, 2);
 }
 
 }  // namespace

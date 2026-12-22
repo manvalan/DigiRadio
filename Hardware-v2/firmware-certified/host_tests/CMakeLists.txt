@@ -973,6 +973,7 @@ add_library(radio_core
   ../components/radio_core/src/dab_hunt.cpp
   ../components/radio_core/src/dab_following.cpp
   ../components/radio_core/src/af_control_box.cpp
+  ../components/radio_core/src/follow_controller.cpp
   ../components/radio_core/src/fm_frequency.cpp
   ../components/radio_core/src/fm_command.cpp
   ../components/radio_core/src/fm_signal.cpp
@@ -2580,3 +2581,10 @@ add_test(NAME scan_health_tests COMMAND scan_health_tests)
 add_executable(json_writer_tests boot_core/json_writer_tests.cpp)
 target_link_libraries(json_writer_tests PRIVATE boot_core GTest::gtest_main)
 add_test(NAME json_writer_tests COMMAND json_writer_tests)
+
+add_executable(follow_controller_tests
+  radio_core/follow_controller_tests.cpp)
+target_include_directories(follow_controller_tests PRIVATE radio_core)
+target_link_libraries(follow_controller_tests
+  PRIVATE radio_core GTest::gtest_main)
+add_test(NAME follow_controller_tests COMMAND follow_controller_tests)

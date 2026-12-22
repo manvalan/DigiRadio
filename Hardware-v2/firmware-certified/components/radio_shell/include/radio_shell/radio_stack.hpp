@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9529-5C7F-FC82-AC81
+// uses-cert: stamp-file GOLD FA1E-ADE8-86AA-EE0C
 /// @file
 /// The whole radio over the seams of the board.
 #pragma once
@@ -28,7 +28,7 @@ namespace radio_shell {
 /// crystal records once (the NVS must be initialised, and no other task may
 /// be using the bus of the EEPROM); no line and no bus of the chip is
 /// touched until a command finds the analog side on.
-// uses-cert: stamp GOLD 2A0F-827A-1747-88D3
+// uses-cert: stamp GOLD 42DD-30C5-B82A-C981
 class RadioStack final {
 public:
     /// The seams must outlive the stack.
@@ -66,9 +66,6 @@ public:
     [[nodiscard]] RadioTask& task() noexcept;
 
 private:
-    /// Entry of the radio task: runs the loop, then parks.
-    static void entry(void* context);
-
     RadioSystemSeams system_;
     RadioLines lines_;
     RadioPace pace_;
