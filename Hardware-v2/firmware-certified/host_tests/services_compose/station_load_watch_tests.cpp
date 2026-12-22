@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 893A-CAEC-1F71-544D
+// uses-cert: stamp-file GOLD C069-541C-5A10-7625
 /// @file
 /// Tests of the watch that says when the list may be read by another task.
 #include <gtest/gtest.h>
@@ -17,11 +17,11 @@ using svc::StationListCondition;
 }  // namespace
 
 /// Nothing is settled while every load fails; the first good one settles.
-// uses-cert: stamp GOLD 0381-E5CC-2908-B06A
+// uses-cert: stamp GOLD B5BA-B4E6-2B10-B15C
 TEST(StationLoadWatch, SettlesOnlyWhenTheListIsNoLongerNotLoaded)
 {
     compose_test::StoreRig rig;
-    rig.kv.broken.insert(svc::kStationsKey);
+    rig.kv.broken.insert(svc::StoreKey::Stations);
     EXPECT_FALSE(rig.watch.load());
     EXPECT_FALSE(rig.watch.settled());
 
@@ -32,11 +32,11 @@ TEST(StationLoadWatch, SettlesOnlyWhenTheListIsNoLongerNotLoaded)
 }
 
 /// A damaged list settles too: the reloader never touches it again.
-// uses-cert: stamp GOLD 4099-C99C-7A76-A378
+// uses-cert: stamp GOLD 3C52-7432-B677-9FDD
 TEST(StationLoadWatch, SettlesOnAnUnreadableList)
 {
     compose_test::StoreRig rig;
-    rig.kv.values.state().values[svc::kStationsKey] = {1};
+    rig.kv.values.state().values[svc::StoreKey::Stations] = {1};
 
     EXPECT_FALSE(rig.watch.load());
     EXPECT_TRUE(rig.watch.settled());

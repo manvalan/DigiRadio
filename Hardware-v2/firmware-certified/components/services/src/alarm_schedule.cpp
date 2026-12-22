@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F98A-0C41-A913-0B3B
+// uses-cert: stamp-file GOLD 7161-CFC3-740C-9D22
 /// @file
 /// Changes of the alarm table and what fires when.
 
@@ -11,13 +11,13 @@
 
 namespace svc {
 
-// uses-cert: stamp GOLD 0890-861B-227A-AEEF
+// uses-cert: stamp GOLD D7A7-4726-3313-DA40
 const std::vector<Alarm>& AlarmSchedule::alarms() const noexcept
 {
     return alarms_;
 }
 
-// uses-cert: stamp GOLD 715F-1EA9-7DFA-1CEA
+// uses-cert: stamp GOLD F639-F246-1E1B-78D3
 std::expected<void, AlarmScheduleError> AlarmSchedule::add(const Alarm& alarm)
 {
     if (alarms_.size() >= kMaxAlarms) {
@@ -27,47 +27,49 @@ std::expected<void, AlarmScheduleError> AlarmSchedule::add(const Alarm& alarm)
     return {};
 }
 
-// uses-cert: stamp GOLD D983-84ED-2221-DB2B
+// uses-cert: stamp GOLD 2542-1E77-51CB-A1C1
 std::expected<void, AlarmScheduleError> AlarmSchedule::removeAt(
-    std::size_t index)
+    AlarmPosition position)
 {
-    if (index >= alarms_.size()) {
+    if (position.value() >= alarms_.size()) {
         return std::unexpected(AlarmScheduleError::NotFound);
     }
-    alarms_.erase(alarms_.begin() + static_cast<std::ptrdiff_t>(index));
+    alarms_.erase(alarms_.begin() +
+                  static_cast<std::ptrdiff_t>(position.value()));
     return {};
 }
 
-// uses-cert: stamp GOLD 980B-CD4B-F5B1-3CD8
+// uses-cert: stamp GOLD D8E9-9433-E337-5322
 std::expected<void, AlarmScheduleError> AlarmSchedule::replaceAt(
-    std::size_t index, const Alarm& alarm)
+    AlarmPosition position, const Alarm& alarm)
 {
-    if (index >= alarms_.size()) {
+    if (position.value() >= alarms_.size()) {
         return std::unexpected(AlarmScheduleError::NotFound);
     }
-    alarms_[index] = alarm;
+    alarms_[position.value()] = alarm;
     return {};
 }
 
-// uses-cert: stamp GOLD FEEB-E5C2-08E2-084D
-std::optional<std::size_t> AlarmSchedule::due(LocalTime now) const
+// uses-cert: stamp GOLD 041E-0F40-B6D2-1D6D
+std::optional<AlarmPosition> AlarmSchedule::due(LocalTime now) const
 {
     for (std::size_t index = 0; index < alarms_.size(); ++index) {
-        if (alarms_[index].minutesFrom(now) == 0U) {
-            return index;
+        if (alarms_[index].timeUntil(now) == core::Delay<core::s>{0}) {
+            // The table holds at most kMaxAlarms: the position is valid.
+            return *AlarmPosition::make(index);
         }
     }
     return std::nullopt;
 }
 
-// uses-cert: stamp GOLD 763B-81D4-0AC3-F0D7
+// uses-cert: stamp GOLD A41A-13C0-CCAF-590C
 std::optional<NextAlarm> AlarmSchedule::next(LocalTime now) const
 {
     std::optional<NextAlarm> soonest;
     for (std::size_t index = 0; index < alarms_.size(); ++index) {
-        const auto minutes = alarms_[index].minutesFrom(now);
-        if (minutes && (!soonest || *minutes < soonest->minutesFromNow)) {
-            soonest = NextAlarm{index, *minutes};
+        const auto until = alarms_[index].timeUntil(now);
+        if (until && (!soonest || *until < soonest->fromNow)) {
+            soonest = NextAlarm{*AlarmPosition::make(index), *until};
         }
     }
     return soonest;

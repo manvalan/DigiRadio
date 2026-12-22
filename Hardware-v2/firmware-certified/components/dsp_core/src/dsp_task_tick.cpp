@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 70EA-F9ED-CD2F-2299
+// uses-cert: stamp-file GOLD CDD3-E587-656C-B290
 /// @file
 /// One period of the DSP task.
 
@@ -51,14 +51,14 @@ struct CommandRunner {
 
 }  // namespace
 
-// uses-cert: stamp GOLD CF38-1908-8487-C025
+// uses-cert: stamp GOLD 651F-EAA7-4B7D-3AC1
 void DspTaskTick::tick()
 {
-    ports_.service.step();
+    ports_.service.step(ports_.clock.now());
     const DspState state = ports_.service.state();
-    if (state != DspState::Running) {
-        refuseAll(state == DspState::AnalogOff ? DspError::NotPowered
-                                               : DspError::CoreNotRunning);
+    if (state != DspState::Running
+        || ports_.service.core().seen != CoreSeen::Running) {
+        refuseAll(state);
         return;
     }
     if (!audio_) {
@@ -71,7 +71,7 @@ void DspTaskTick::tick()
 }
 
 /// Carries out the oldest command, reads the chip again and answers.
-// uses-cert: stamp GOLD 92C6-60E3-F9CC-DC32
+// uses-cert: stamp GOLD 303B-1806-8099-AC84
 void DspTaskTick::serveOne()
 {
     const auto next = ports_.mailbox.takeNext();
@@ -85,27 +85,26 @@ void DspTaskTick::serveOne()
     ports_.mailbox.complete(next->ticket, outcome);
 }
 
-/// Forgets the audio and answers what waits, at most a full mailbox, so that
-/// a busy producer cannot hold the tick.
-// uses-cert: stamp GOLD 4817-54ED-7620-F7B4
-void DspTaskTick::refuseAll(DspError cause)
+/// Forgets the audio and answers what waits or was taken. It does so in one
+/// pass, so that a busy producer cannot hold the tick.
+// uses-cert: stamp GOLD CACF-0AE0-C73F-A294
+void DspTaskTick::refuseAll(DspState state)
 {
-    audio_ = std::unexpected(cause);
+    const bool unpowered = state == DspState::AnalogOff;
+    audio_ = std::unexpected(
+        unpowered ? DspError::NotPowered : DspError::CoreNotRunning);
     publish();
-    for (std::size_t done = 0; done < kAudioMailboxCapacity; ++done) {
-        const auto next = ports_.mailbox.takeNext();
-        if (!next) {
-            return;
-        }
-        ports_.mailbox.complete(next->ticket, std::unexpected(cause));
-    }
+    ports_.mailbox.abandonInFlight(
+        unpowered ? DspError::NotPowered : DspError::Unhealthy);
 }
 
-// uses-cert: stamp GOLD 8DD3-9367-B95D-36E2
+// uses-cert: stamp GOLD 03A6-9747-9A5E-4AE9
 void DspTaskTick::publish()
 {
-    ports_.snapshot.publish(
-        {ports_.service.state(), ports_.service.lastError(), audio_});
+    // Timed here: a start or a command may have taken long.
+    ports_.snapshot.publish({ports_.service.state(),
+        ports_.service.lastError(), audio_, ports_.service.core(),
+        ports_.clock.now()});
 }
 
 }  // namespace dsp
