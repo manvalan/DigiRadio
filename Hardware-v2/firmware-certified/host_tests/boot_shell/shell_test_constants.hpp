@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 880A-BC08-33C6-DE77
+// uses-cert: stamp-file GOLD 8FF5-F3A2-3F1F-7749
 /// @file
 /// Constants used only by the boot-shell host tests: byte patterns, image
 /// offsets and the ESP-IDF error codes the fakes return.
@@ -211,5 +211,12 @@ constexpr int kReaderRounds = 20;
 /// Longest the reader of the safe slot waits for the other reader, in ms.
 /// A table that lets one reader in at a time makes it wait all of it.
 constexpr std::uint32_t kInterleaveWaitMs = 2000;
+
+/// Bytes of the SSID and passphrase fields of the driver settings.
+constexpr std::size_t kSsidFieldBytes = 32;
+constexpr std::size_t kPassphraseFieldBytes = 64;
+
+/// Value of a field byte that no copy has written.
+constexpr std::uint8_t kUnwrittenByte = 170;
 
 }  // namespace boot_shell_test
