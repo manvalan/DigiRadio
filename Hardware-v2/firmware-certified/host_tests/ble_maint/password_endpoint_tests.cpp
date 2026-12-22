@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2E15-86EF-A798-C52B
+// uses-cert: stamp-file GOLD 9F9D-6F0E-2112-0D18
 /// @file
 /// Host tests of the password endpoint: who may set or change the
 /// maintenance password over Wi-Fi, and what the board answers.
@@ -11,6 +11,7 @@
 #include "ble_maint/ble_constants.hpp"
 #include "password_body.hpp"
 #include "password_test_constants.hpp"
+#include "ble_maint/password_endpoint_constants.hpp"
 #include "password_endpoint_rig.hpp"
 #include "../instant_at.hpp"
 
@@ -225,6 +226,36 @@ TEST(BlePasswordEndpoint, CorruptRecordIsRefusedWithNobodyAtTheBoard)
     rig.time.resets.setKind(boot::ResetKind::Software);
     EXPECT_EQ(rig.post(newOnlyBody(kFirst)).status, HttpStatus::Conflict);
     EXPECT_EQ(rig.storeLog.saves, 0U);
+}
+
+/// A newer record is not overwritten on a mere request: the answer names it.
+// uses-cert: stamp GOLD 0124-1E8C-1670-A113
+TEST(BlePasswordEndpoint, NewerRecordIsRefusedWithNobodyAtTheBoard)
+{
+    PasswordRig rig;
+    rig.store.failLoadWith(ble_maint::StoreError::NewerVersion);
+    rig.time.resets.setKind(boot::ResetKind::Software);
+
+    const auto response = rig.post(newOnlyBody(kFirst));
+
+    EXPECT_EQ(response.status, HttpStatus::Conflict);
+    EXPECT_NE(response.body.find(ble_maint::kErrorRecordNewer),
+              std::string::npos);
+    EXPECT_EQ(rig.storeLog.saves, 0U);
+}
+
+/// The explicit path that replaces a corrupt record replaces a newer one too:
+/// a request with someone at the board.
+// uses-cert: stamp GOLD 2459-B910-218D-5C01
+TEST(BlePasswordEndpoint, NewerRecordIsReplacedOnRequestAfterPowerOn)
+{
+    PasswordRig rig;
+    rig.store.failLoadWith(ble_maint::StoreError::NewerVersion);
+
+    const auto response = rig.post(newOnlyBody(kFirst));
+
+    EXPECT_EQ(response.status, HttpStatus::Ok);
+    EXPECT_EQ(rig.storeLog.saves, 1U);
 }
 
 /// A record that cannot be built is an internal error, and nothing is saved.

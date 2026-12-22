@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 88EF-37E3-2938-D90B
+// uses-cert: stamp-file GOLD DE70-2956-4241-9853
 /// @file
 /// Implementation of the fake NVS seam of the boot-shell tests.
 #include "fake_esp_nvs_api.hpp"
@@ -112,7 +112,7 @@ boot_shell::EspResult<std::size_t> FakeEspNvsApi::getBlob(
     return found->second.size();
 }
 
-// uses-cert: stamp GOLD 3A1E-2C78-F953-4EA5
+// uses-cert: stamp GOLD 65B5-976E-0DA7-B0AF
 boot_shell::EspResult<void> FakeEspNvsApi::setBlob(
     boot_shell::NvsSessionId session, const char* key,
     std::span<const std::uint8_t> bytes)
@@ -120,6 +120,9 @@ boot_shell::EspResult<void> FakeEspNvsApi::setBlob(
     ++state.counts.writes;
     if (state.faults.set != boot_shell::kEspOk) {
         return std::unexpected(state.faults.set);
+    }
+    if (state.faults.setBlob != boot_shell::kEspOk) {
+        return std::unexpected(state.faults.setBlob);
     }
     state.blobs.values[keyOf(session, key)].assign(bytes.begin(), bytes.end());
     return {};

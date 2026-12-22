@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9479-5BAD-F1AE-761A
+// uses-cert: stamp-file GOLD D4A7-9BE5-69D8-54A5
 /// @file
 /// Compact status of the device for the maintenance BLE: fixed members, no
 /// lists and no free text, so its length is bounded by construction.
@@ -9,6 +9,7 @@
 #include <string_view>
 
 #include "boot/health_report.hpp"
+#include "boot/safe_return_status.hpp"
 
 namespace ble_maint {
 
@@ -32,12 +33,14 @@ struct SubsystemStates {
 };
 
 /// What the status shows that the health report does not hold.
-// uses-cert: stamp GOLD 9EE2-E394-802B-C3AF
+// uses-cert: stamp GOLD BFDB-169B-E2EA-0224
 struct CompactExtras {
     /// Name or version of the firmware; only its start is shown.
     std::string_view firmware;
     /// State of the subsystems.
     SubsystemStates subsystems{};
+    /// What the return to the safe image gave; shown only when it failed.
+    boot::SafeReturnStatus safeReturn = boot::SafeReturnStatus::NotFailed;
 };
 
 /// One flat JSON object of at most kBleStatusMaxBytes bytes. Pure: the same
