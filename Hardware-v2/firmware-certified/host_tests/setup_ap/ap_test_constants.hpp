@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8934-3F77-B450-6C8B
+// uses-cert: stamp-file GOLD 5E7C-2AA3-16F7-581A
 /// @file
 /// Values of the tests of the access point.
 #pragma once
@@ -56,5 +56,23 @@ constexpr core::Delay<core::ms> kSecondDue{181000};
 
 /// A long time.
 constexpr core::Delay<core::ms> kOneHour{3600000};
+
+/// One millisecond before the linger ends.
+constexpr core::Delay<core::ms> kJustBeforeClose{29999};
+
+/// The linger ends.
+constexpr core::Delay<core::ms> kCloseDue{30000};
+
+/// The network is lost inside the linger.
+constexpr core::Delay<core::ms> kLossInLinger{20000};
+
+/// The network comes back inside the linger.
+constexpr core::Delay<core::ms> kBackInLinger{21000};
+
+/// One millisecond before the retry.
+constexpr core::Delay<core::ms> kJustBeforeRetry{29999};
+
+/// The retry is due.
+constexpr core::Delay<core::ms> kRetryDue{30000};
 
 }  // namespace setup_ap_test

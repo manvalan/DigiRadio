@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C0DE-0B35-101C-33F7
+// uses-cert: stamp-file GOLD 2EB9-FF19-FAC5-E1CA
 /// @file
 /// Delays before opening and closing the access point.
 
@@ -6,33 +6,50 @@
 
 namespace setup_ap {
 
-// uses-cert: stamp GOLD 7E7D-5B0E-34E8-493D
+// uses-cert: stamp GOLD 5BD4-2FE8-7100-8773
 AccessPointPolicy::AccessPointPolicy(const ApTiming& timing) noexcept
     : timing_(timing)
 {
 }
 
-// uses-cert: stamp GOLD 8983-F9C5-08C5-28F9
+// uses-cert: stamp GOLD 24D2-93F1-8BF8-4D12
 ApCommand AccessPointPolicy::decide(const NetworkObservation& network,
                                     ApState state,
                                     core::Instant<core::ms> now) noexcept
 {
     trackLink(network.link, now);
+    if (network.update == UpdateActivity::Running) {
+        return ApCommand::Keep;
+    }
+    if (state == ApState::On) {
+        return decideOpen(now);
+    }
+    if (state == ApState::Failed) {
+        return decideFailed(network, now);
+    }
     return decideClosed(network, now);
 }
 
-// uses-cert: stamp GOLD D5D8-51A6-0A92-C65D
+// uses-cert: stamp GOLD 3CCB-7812-DC7D-50EA
+void AccessPointPolicy::onFailure(core::Instant<core::ms> now) noexcept
+{
+    failedAt_ = now;
+}
+
+// uses-cert: stamp GOLD 9D17-EDC6-7B16-D205
 void AccessPointPolicy::trackLink(core::LinkState link,
                                   core::Instant<core::ms> now) noexcept
 {
     if (link == core::LinkState::Up) {
         downSince_.reset();
-    } else if (!downSince_) {
-        downSince_ = now;
+        upSince_ = upSince_.value_or(now);
+    } else {
+        upSince_.reset();
+        downSince_ = downSince_.value_or(now);
     }
 }
 
-// uses-cert: stamp GOLD F966-8528-1C8A-3122
+// uses-cert: stamp GOLD 81C7-D5CA-299E-C688
 ApCommand AccessPointPolicy::decideClosed(
     const NetworkObservation& network,
     core::Instant<core::ms> now) const noexcept
@@ -45,6 +62,27 @@ ApCommand AccessPointPolicy::decideClosed(
         return ApCommand::Open;
     }
     return ApCommand::Keep;
+}
+
+// uses-cert: stamp GOLD 498C-3BBF-A09F-D4D7
+ApCommand AccessPointPolicy::decideOpen(
+    core::Instant<core::ms> now) const noexcept
+{
+    if (upSince_ && now - *upSince_ >= timing_.linger) {
+        return ApCommand::Close;
+    }
+    return ApCommand::Keep;
+}
+
+// uses-cert: stamp GOLD 4D27-C45C-830C-60F6
+ApCommand AccessPointPolicy::decideFailed(
+    const NetworkObservation& network,
+    core::Instant<core::ms> now) const noexcept
+{
+    if (failedAt_ && now - *failedAt_ < timing_.retryAfter) {
+        return ApCommand::Keep;
+    }
+    return decideClosed(network, now);
 }
 
 }  // namespace setup_ap

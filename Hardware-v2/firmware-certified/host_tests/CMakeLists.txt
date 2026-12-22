@@ -3209,7 +3209,8 @@ target_link_libraries(ap_values_tests PRIVATE setup_ap_policy
   GTest::gtest_main)
 add_test(NAME ap_values_tests COMMAND ap_values_tests)
 
-add_executable(ap_policy_tests setup_ap/ap_opening_tests.cpp)
+add_executable(ap_policy_tests setup_ap/ap_opening_tests.cpp
+  setup_ap/ap_closing_tests.cpp)
 target_include_directories(ap_policy_tests PRIVATE
   ${CMAKE_CURRENT_SOURCE_DIR})
 target_link_libraries(ap_policy_tests PRIVATE setup_ap_policy

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FFB1-2295-621F-B249
+// uses-cert: stamp-file GOLD 1544-E30B-9BCA-4A09
 /// @file
 /// When the access point opens and closes.
 #pragma once
@@ -40,7 +40,7 @@ constexpr ApTiming kDefaultApTiming{kApOpenAfter, kApLinger, kApRetryAfter};
 
 /// Decides whether to open or close the access point. It knows nothing of
 /// the radio: it is given what the station does and the instant.
-// uses-cert: stamp GOLD DC82-A17E-06BF-AA3F
+// uses-cert: stamp GOLD B4AC-7A0D-42C4-8390
 class AccessPointPolicy {
 public:
     /// Decides with these delays.
@@ -51,15 +51,25 @@ public:
                                    ApState state,
                                    core::Instant<core::ms> now) noexcept;
 
+    /// Records that an opening asked at this instant failed.
+    void onFailure(core::Instant<core::ms> now) noexcept;
+
 private:
     void trackLink(core::LinkState link,
                    core::Instant<core::ms> now) noexcept;
     [[nodiscard]] ApCommand decideClosed(
         const NetworkObservation& network,
         core::Instant<core::ms> now) const noexcept;
+    [[nodiscard]] ApCommand decideOpen(
+        core::Instant<core::ms> now) const noexcept;
+    [[nodiscard]] ApCommand decideFailed(
+        const NetworkObservation& network,
+        core::Instant<core::ms> now) const noexcept;
 
     ApTiming timing_;
     std::optional<core::Instant<core::ms>> downSince_;
+    std::optional<core::Instant<core::ms>> upSince_;
+    std::optional<core::Instant<core::ms>> failedAt_;
 };
 
 }  // namespace setup_ap
