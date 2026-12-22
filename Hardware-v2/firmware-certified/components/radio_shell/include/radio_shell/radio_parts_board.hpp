@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A833-1E3A-2642-CB9F
+// uses-cert: stamp-file GOLD 093A-C2E9-5238-B079
 /// @file
 /// The groups a RadioStack is made of.
 #pragma once
@@ -16,6 +16,11 @@
 #include "radio/boot_loader.hpp"
 #include "radio/crystal_settings.hpp"
 #include "radio/cts_waiter.hpp"
+#include "radio/af_control_box.hpp"
+#include "radio/dab_following.hpp"
+#include "radio/fm_following.hpp"
+#include "radio/follow_controller.hpp"
+#include "radio/fm_station_identity.hpp"
 #include "radio/gated_reset_pin.hpp"
 #include "radio/gated_spi_device.hpp"
 #include "radio/metadata_box.hpp"
@@ -33,6 +38,7 @@
 #include "radio/stc_waiter.hpp"
 #include "radio/store_images.hpp"
 #include "radio/xtal_stores.hpp"
+#include "radio_api/af_follow_adapter.hpp"
 #include "radio_api/calibration_control_adapter.hpp"
 #include "radio_api/radio_scan_adapter.hpp"
 #include "radio_api/tuner_control_adapter.hpp"
@@ -58,10 +64,29 @@ struct CrystalSeams {
     const radio::ILegacyXtalRecord& legacy;
 };
 
+/// The records kept across restarts. All must outlive the stack.
+// uses-cert: stamp GOLD BC01-5A66-4EA8-6477
+struct RadioRecords {
+    /// Records of the crystal.
+    CrystalSeams crystal;
+    /// Record of the settings of following.
+    radio::IAfSettingsStore& following;
+};
+
+/// How the task of the radio is made and stopped. Both must outlive the
+/// stack.
+// uses-cert: stamp GOLD 9A90-862F-0479-A6CD
+struct RadioTasking {
+    /// Creation of the task.
+    boot_shell::IEspTaskApi& tasks;
+    /// Stop condition of the task; the board's never stops it.
+    const boot::IRunCondition& run;
+};
+
 /// What the stack takes from the board: the lines of the chip, the state of
-/// the analog side that gates them, the image store and the crystal records.
+/// the analog side that gates them, the image store and the records.
 /// The stack creates none of them; all must outlive it.
-// uses-cert: stamp GOLD 3781-B6C7-7E88-422A
+// uses-cert: stamp GOLD B12A-A965-1B56-F2F7
 struct RadioBoardSeams {
     /// Analog side: on only while the lines below may be used.
     const radio::IAnalogState& analog;
@@ -75,12 +100,12 @@ struct RadioBoardSeams {
     IReopenableSpi& spi;
     /// Main flash, which holds the image store.
     const IFlashChipApi& flash;
-    /// Records of the crystal.
-    CrystalSeams crystal;
+    /// Records of the crystal and of following.
+    RadioRecords records;
 };
 
 /// Time and tasks. All must outlive the stack.
-// uses-cert: stamp GOLD 7E8E-995A-3948-1D5F
+// uses-cert: stamp GOLD E994-B2EC-DA02-BAB2
 struct RadioSystemSeams {
     /// Timer of the uptime, on 64 bits.
     const boot_shell::IEspClockApi& timer;
@@ -92,10 +117,10 @@ struct RadioSystemSeams {
     IRadioSignals& signals;
     /// Heartbeat monitor of the board.
     boot::HeartbeatMonitor& monitor;
-    /// Creation of the task.
-    boot_shell::IEspTaskApi& tasks;
-    /// Stop condition of the task; the board's never stops it.
-    const boot::IRunCondition& run;
+    /// The task of the radio.
+    RadioTasking tasking;
+    /// Whether the radio is what the user listens to.
+    const radio::IRadioUse& use;
 };
 
 /// RSTB and SPI behind the analog side.
@@ -164,11 +189,31 @@ struct RadioChip {
     radio::BootLoader loader;
 };
 
+/// Service following: its settings and its periodic job.
+// uses-cert: stamp GOLD 97C3-9BFF-A7EC-7548
+struct RadioFollowing {
+    /// Over the stored settings and the pauses of the radio.
+    RadioFollowing(radio::IAfSettingsStore& store,
+                   const radio::IRadioUse& use, RadioPace& pace);
+
+    /// Settings and counters.
+    radio::AfControlBox box;
+    /// PI of the FM station.
+    radio::FmStationReader station;
+    /// Following on FM.
+    radio::FmFollowing fm;
+    /// Following on DAB.
+    radio::DabFollowing dab;
+    /// The job of the task.
+    radio::FollowController controller;
+};
+
 /// The data of the programme on air and the jobs of the task.
-// uses-cert: stamp GOLD 6FC5-80CE-9F7C-4993
+// uses-cert: stamp GOLD E373-0EF3-E818-87DF
 struct RadioProgramme {
-    /// Over the clock of the pauses.
-    explicit RadioProgramme(const core::IMonotonicClock& clock);
+    /// Over the clock of the pauses; following must outlive it.
+    RadioProgramme(const core::IMonotonicClock& clock,
+                   radio::IFollowingWork& follow);
 
     /// Raw bytes of a data block.
     radio::ServiceBlockBuffer buffer;
@@ -198,25 +243,36 @@ struct RadioScanFront {
     radio_api::RadioScanAdapter ports;
 };
 
+/// The ports of the HTTP layer besides the scans.
+// uses-cert: stamp GOLD 1670-5AC5-27ED-BD3A
+struct RadioPorts {
+    /// Tuner port.
+    radio_api::TunerControlAdapter tuner;
+    /// Calibration port.
+    radio_api::CalibrationControlAdapter calibration;
+    /// Service following port.
+    radio_api::AfFollowAdapter follow;
+};
+
 /// What the other tasks reach the radio through, and its own loop.
-// uses-cert: stamp GOLD 5DCE-2F0A-4513-A271
+// uses-cert: stamp GOLD 8076-E703-DA9A-7334
 struct RadioFront {
     /// Over the service.
     RadioFront(radio::RadioService& service, RadioPace& pace,
-               IRadioSignals& signals, const radio::IAnalogState& analog);
+               const RadioSystemSeams& system, const RadioBoardSeams& board);
 
     /// Published DAB services.
     radio::ServiceListBox lists;
     /// Command queue.
     RadioMailbox mailbox;
+    /// Service following.
+    RadioFollowing following;
     /// Programme on air.
     RadioProgramme programme;
     /// Scans of the HTTP layer.
     RadioScanFront scan;
-    /// Tuner port of the HTTP layer.
-    radio_api::TunerControlAdapter tuner;
-    /// Calibration port of the HTTP layer.
-    radio_api::CalibrationControlAdapter calibration;
+    /// Tuner, calibration and following ports of the HTTP layer.
+    RadioPorts ports;
     /// Loop of the task.
     RadioTask task;
 };

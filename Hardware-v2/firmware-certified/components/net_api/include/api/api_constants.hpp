@@ -1,9 +1,10 @@
-// uses-cert: stamp-file GOLD 54D8-AF04-793E-95B0
+// uses-cert: stamp-file GOLD 4377-CB74-39E7-E65E
 /// @file
 /// Limits and tokens of the JSON exchanged with the app.
 #pragma once
 
 #include "core/quantity.hpp"
+#include "radio/follow_constants.hpp"
 
 #include <cstddef>
 #include <cstdint>
@@ -120,6 +121,10 @@ struct IntegerRange {
     /// Largest accepted value.
     std::int64_t max;
 };
+
+/// Minutes between the tries to return to DAB a request may set.
+constexpr IntegerRange kDabReturnMinutesRange{
+    0, radio::kDabReturnMaxMinutes};
 
 /// Frequencies of a tune request, in kHz, as the legacy firmware.
 constexpr IntegerRange kFmKhzRange{64000, 108000};

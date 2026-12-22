@@ -1,12 +1,16 @@
-// uses-cert: stamp-file GOLD 728F-3AAE-151A-8F5E
+// uses-cert: stamp-file GOLD ED61-D1BF-0909-69F7
 /// @file
 /// Host tests of the property values that refuse what the chip cannot use.
 
 #include <gtest/gtest.h>
 
+#include <algorithm>
+
 #include "property_test_constants.hpp"
 #include "radio/audio_properties.hpp"
+#include "radio/dab_properties.hpp"
 #include "radio/fm_settings.hpp"
+#include "radio/post_boot_plan.hpp"
 #include "radio/running_application.hpp"
 
 namespace {
@@ -19,6 +23,22 @@ template <typename T>
 bool isRefused(const radio::RadioResult<T>& made)
 {
     return !made && made.error() == RadioError::BadArgument;
+}
+
+/// Following asks for more events; the values after BOOT do not move.
+// uses-cert: stamp GOLD 946F-1668-4955-8FDE
+TEST(PropertySettings, FollowingAsksMoreEventsThanTheBootPlan)
+{
+    const auto plan = radio::PostBootPlan::forBand(radio::Band::Dab);
+    const auto boot = std::ranges::find(
+        plan, radio::PropertyId::DabEventIntSource, &radio::Property::id);
+    ASSERT_NE(boot, plan.end());
+    EXPECT_EQ(boot->value().low(),
+              std::byte{radio_test::kEventSourceAfterBoot});
+    const auto following = radio::DabProperties::eventIntSource(
+        radio::DabEventSource::Following);
+    EXPECT_EQ(following.value().low(),
+              std::byte{radio_test::kEventSourceFollowing});
 }
 
 }  // namespace

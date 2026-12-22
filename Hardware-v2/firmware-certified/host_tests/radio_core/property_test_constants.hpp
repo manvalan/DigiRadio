@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4865-EF6F-C559-5DF3
+// uses-cert: stamp-file GOLD D8FA-B825-631B-743D
 /// @file
 /// Values that the property tests expect, written by hand.
 #pragma once
@@ -27,5 +27,9 @@ constexpr std::array<core::Frequency<core::kHz>, 3> kBadSeek = {
 /// A spacing of the chip and one it does not have.
 constexpr core::Frequency<core::kHz> kGoodSpacing{50};
 constexpr core::Frequency<core::kHz> kBadSpacing{150};
+
+/// DAB_EVENT_INTERRUPT_SOURCE after BOOT and while following.
+constexpr std::uint8_t kEventSourceAfterBoot = 0x0001;
+constexpr std::uint8_t kEventSourceFollowing = 0x000F;
 
 }  // namespace radio_test

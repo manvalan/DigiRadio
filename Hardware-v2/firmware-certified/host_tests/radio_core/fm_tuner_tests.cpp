@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C721-314C-D93A-A38D
+// uses-cert: stamp-file GOLD BD82-8F61-2773-36DC
 /// @file
 /// Host tests of the FM tuner.
 
@@ -61,7 +61,7 @@ TEST(FmTuner, TuneSendsTheCommandsInOrder)
 }
 
 /// The measure of the tune is what signal() answers.
-// uses-cert: stamp GOLD D0EC-51F7-4365-046B
+// uses-cert: stamp GOLD DA87-EB06-5401-A904
 TEST(FmTuner, TuneStoresTheSignal)
 {
     Rig rig;
@@ -69,13 +69,13 @@ TEST(FmTuner, TuneStoresTheSignal)
     ASSERT_TRUE(rig.tuner.tune(midChannel()).has_value());
     const auto signal = rig.tuner.signal();
     ASSERT_TRUE(signal.has_value());
-    EXPECT_EQ(signal->rssiDbuv, radio_test::kRsqRssi);
+    EXPECT_EQ(signal->rssi.dbuv, radio_test::kRsqRssi);
     EXPECT_EQ(signal->snr.value(), radio_test::kRsqSnr);
     EXPECT_EQ(signal->freqOffset.value(), radio_test::kRsqOffsetPpm);
     EXPECT_EQ(signal->multipath, radio_test::kRsqMultipath);
     EXPECT_EQ(signal->frequency,
               radio_test::kiloHertz(radio_test::kMidKhz));
-    EXPECT_TRUE(signal->valid);
+    EXPECT_EQ(signal->validity, radio::SignalValidity::Valid);
 }
 
 /// No STC: Timeout and no measure, not even the one of before.
@@ -143,7 +143,7 @@ TEST(FmTuner, MuteChipIsChipMute)
 }
 
 /// refresh() reads again without acknowledging or tuning.
-// uses-cert: stamp GOLD 0840-C116-8CAB-27A6
+// uses-cert: stamp GOLD 5160-4648-5274-B9B5
 TEST(FmTuner, RefreshReadsWithoutTuning)
 {
     Rig rig;
@@ -154,7 +154,7 @@ TEST(FmTuner, RefreshReadsWithoutTuning)
         radio_test::bytesOf(radio_test::kRsqKeepBytes)};
     EXPECT_EQ(rig.chip.writes(), expected);
     ASSERT_TRUE(rig.tuner.signal().has_value());
-    EXPECT_EQ(rig.tuner.signal()->rssiDbuv, radio_test::kRsqRssi);
+    EXPECT_EQ(rig.tuner.signal()->rssi.dbuv, radio_test::kRsqRssi);
 }
 
 /// A refresh that fails leaves no stale measure.

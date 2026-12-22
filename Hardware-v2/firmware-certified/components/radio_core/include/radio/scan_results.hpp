@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3C92-C2B8-CAFE-A7A6
+// uses-cert: stamp-file GOLD 4DBA-9FAF-7791-1D24
 /// @file
 /// What a scan finds.
 #pragma once
@@ -11,16 +11,10 @@
 #include "radio/dab_ids.hpp"
 #include "radio/fm_frequency.hpp"
 #include "radio/rds_values.hpp"
+#include "radio/signal_types.hpp"
 #include "radio/station_text.hpp"
 
 namespace radio {
-
-/// Strength of a received signal.
-// uses-cert: stamp GOLD 42D7-A084-F123-B74B
-struct SignalStrength {
-    /// In dBuV.
-    std::int8_t dbuv{0};
-};
 
 /// One FM station of the list.
 // uses-cert: stamp GOLD BE48-9F23-787F-6843
