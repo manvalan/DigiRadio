@@ -1,3 +1,4 @@
+// uses-cert: stamp-file GOLD D1BC-C2B8-D56E-538A
 /// @file
 /// Host tests of the one look at U3 of a boot and of the hand-over that
 /// follows it, over fakes of the SPI3 host, of the flash and of esp_flash.
@@ -22,31 +23,37 @@ using storage::ProbeStatus;
 using Calls = std::vector<std::string>;
 
 /// SPI3 with a flash behind the raw device.
+// uses-cert: stamp GOLD F257-0CB9-C689-313E
 class U3Host final : public platform::ISpiHostApi {
 public:
+    // uses-cert: stamp GOLD 585B-369A-64CA-AD10
     [[nodiscard]] platform::PlatformStatus initialize(
         const platform::SpiBusSetup& setup) override
     {
         return wires.initialize(setup);
     }
 
+    // uses-cert: stamp GOLD 6729-9FE0-BFF1-A2EA
     [[nodiscard]] platform::PlatformStatus release() override
     {
         return wires.release();
     }
 
+    // uses-cert: stamp GOLD 6AFD-E1D1-D2F4-47A1
     [[nodiscard]] platform::PlatformResult<platform::SpiHandleId> addDevice(
         const platform::SpiDeviceConfig& config) override
     {
         return wires.addDevice(config);
     }
 
+    // uses-cert: stamp GOLD 822D-DE41-FFD8-6A98
     [[nodiscard]] platform::PlatformStatus removeDevice(
         platform::SpiHandleId device) override
     {
         return wires.removeDevice(device);
     }
 
+    // uses-cert: stamp GOLD DEB0-D21B-EAA7-D251
     [[nodiscard]] platform::PlatformResult<core::Size<core::bytes>> transfer(
         platform::SpiHandleId device, const platform::SpiFrame& frame) override
     {
@@ -65,10 +72,13 @@ public:
 };
 
 /// Pads that note whether the bus was up when they were released.
+// uses-cert: stamp GOLD D036-AB17-13FD-043E
 class FakePads final : public storage::IU3Pads {
 public:
+    // uses-cert: stamp GOLD 8160-951D-EEE5-66E7
     explicit FakePads(const U3Host& host) : host_{host} {}
 
+    // uses-cert: stamp GOLD CDB9-6597-472D-7CFA
     [[nodiscard]] platform::PlatformStatus release() override
     {
         busUp.push_back(host_.wires.up);
@@ -83,10 +93,13 @@ private:
 };
 
 /// esp_flash that notes what is on SPI3 when it takes U3.
+// uses-cert: stamp GOLD 72CB-160A-5731-1B09
 class FakeEspFlash final : public storage_shell::IEspFlashApi {
 public:
+    // uses-cert: stamp GOLD DB95-CA00-38CE-359E
     explicit FakeEspFlash(const U3Host& host) : host_{host} {}
 
+    // uses-cert: stamp GOLD 5EEE-A098-6599-CD99
     [[nodiscard]] platform::PlatformStatus add(
         core::Frequency<core::Hz> /*clock*/) override
     {
@@ -95,20 +108,24 @@ public:
         return {};
     }
 
+    // uses-cert: stamp GOLD 7EB2-1D66-B214-AEB3
     [[nodiscard]] platform::PlatformStatus init() override { return {}; }
 
+    // uses-cert: stamp GOLD 76E2-7612-7872-2F80
     [[nodiscard]] platform::PlatformResult<storage::JedecId> readId() override
     {
         return storage_test::kProbed;
     }
 
     [[nodiscard]] platform::PlatformResult<storage::PartitionHandle>
+    // uses-cert: stamp GOLD 6C3D-9207-F8BD-A60C
     registerPartition(const core::FlashRegion& /*region*/,
                       const storage::PartitionLabel& /*label*/) override
     {
         return storage::PartitionHandle::make(&storage_test::kProbed);
     }
 
+    // uses-cert: stamp GOLD 698D-FC45-4421-0AEA
     void remove() override {}
 
     std::vector<std::size_t> rawDevices;
@@ -119,6 +136,7 @@ private:
 };
 
 /// The look over fakes.
+// uses-cert: stamp GOLD 8A63-7DFB-9CDC-F37B
 struct Rig {
     U3Host host;
     FakePads pads{host};
@@ -127,6 +145,7 @@ struct Rig {
 };
 
 /// Expects a look that nothing may be attached after.
+// uses-cert: stamp GOLD E905-946F-3611-4FCE
 void expectUnread(const storage::U3Look& look, PlatformError error)
 {
     EXPECT_EQ(look.probe.status(), ProbeStatus::ReadFailed);
@@ -135,6 +154,7 @@ void expectUnread(const storage::U3Look& look, PlatformError error)
     EXPECT_EQ(look.outcome.error(), error);
 }
 
+// uses-cert: stamp GOLD 8316-0AFE-8C5F-A664
 TEST(U3BootLook, OpensSpi3OnTheBoardPins)
 {
     Rig rig;
@@ -146,6 +166,7 @@ TEST(U3BootLook, OpensSpi3OnTheBoardPins)
     EXPECT_EQ(pins.miso, platform::kPinExtFlashMiso);
 }
 
+// uses-cert: stamp GOLD 6400-4772-2A8A-E870
 TEST(U3BootLook, ReleasesThePadsBeforeTheBus)
 {
     Rig rig;
@@ -153,6 +174,7 @@ TEST(U3BootLook, ReleasesThePadsBeforeTheBus)
     EXPECT_EQ(rig.pads.busUp, std::vector<bool>{false});
 }
 
+// uses-cert: stamp GOLD 43B1-E84E-B9B3-7374
 TEST(U3BootLook, ReadsTheIdentityAndRemovesTheRawDevice)
 {
     Rig rig;
@@ -167,6 +189,7 @@ TEST(U3BootLook, ReadsTheIdentityAndRemovesTheRawDevice)
     EXPECT_TRUE(rig.host.wires.up);
 }
 
+// uses-cert: stamp GOLD 76B8-24CC-6A6E-91CB
 TEST(U3BootLook, TheRawDeviceIsGoneWhenEspFlashTakesU3)
 {
     Rig rig;
@@ -179,6 +202,7 @@ TEST(U3BootLook, TheRawDeviceIsGoneWhenEspFlashTakesU3)
     EXPECT_TRUE(esp.busUp);
 }
 
+// uses-cert: stamp GOLD EE39-F9C3-2C45-BCA7
 TEST(U3BootLook, LooksOnlyOnce)
 {
     Rig rig;
@@ -191,6 +215,7 @@ TEST(U3BootLook, LooksOnlyOnce)
     EXPECT_EQ(rig.pads.busUp.size(), 1U);
 }
 
+// uses-cert: stamp GOLD 7636-D95F-B6F0-7FBA
 TEST(U3BootLook, ABusThatDoesNotOpenIsNotPowered)
 {
     Rig rig;
@@ -199,6 +224,7 @@ TEST(U3BootLook, ABusThatDoesNotOpenIsNotPowered)
     EXPECT_EQ(rig.host.wires.calls, Calls{"init"});
 }
 
+// uses-cert: stamp GOLD 9824-A8F6-84C0-F9FD
 TEST(U3BootLook, PadsThatDoNotReleaseLeaveTheBusClosed)
 {
     Rig rig;
@@ -207,6 +233,7 @@ TEST(U3BootLook, PadsThatDoNotReleaseLeaveTheBusClosed)
     EXPECT_TRUE(rig.host.wires.calls.empty());
 }
 
+// uses-cert: stamp GOLD 56B1-F7CF-4559-9462
 TEST(U3BootLook, ADeviceThatIsNotAddedReadsNothing)
 {
     Rig rig;
@@ -216,6 +243,7 @@ TEST(U3BootLook, ADeviceThatIsNotAddedReadsNothing)
     EXPECT_TRUE(rig.host.flash.frames().empty());
 }
 
+// uses-cert: stamp GOLD 2034-3A2B-78D4-CF55
 TEST(U3BootLook, ADeviceThatStaysOnTheBusAllowsNoHandOver)
 {
     Rig rig;
@@ -223,6 +251,7 @@ TEST(U3BootLook, ADeviceThatStaysOnTheBusAllowsNoHandOver)
     expectUnread(rig.boot.look(), PlatformError::Driver);
 }
 
+// uses-cert: stamp GOLD B914-D983-B6AC-AFC4
 TEST(U3BootLook, APartThatFailsAfterItsIdDoesNotPass)
 {
     Rig rig;

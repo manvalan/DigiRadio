@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3D20-9443-AB1A-6EE0
+// uses-cert: stamp-file GOLD 75DC-2C40-1AB1-19E2
 /// @file
 /// Values of the host tests of the checks of the board.
 #pragma once

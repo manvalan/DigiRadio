@@ -1,26 +1,18 @@
-// uses-cert: stamp-file GOLD 24B1-C1B1-C2CC-EDFA
+// uses-cert: stamp-file GOLD 2945-98D0-1D99-95B0
 /// @file
 /// No source asks the filesystem to format when a mount fails, and only the
 /// volume adapter may call a format of the library.
 
 #include <filesystem>
-#include <fstream>
-#include <sstream>
 #include <string>
 
 #include <gtest/gtest.h>
 
+#include "source_text.hpp"
+
 namespace {
 
-/// The whole text of the file.
-// uses-cert: stamp GOLD 00D9-0CDB-D9D2-F95D
-std::string textOf(const std::filesystem::path& path)
-{
-    std::ifstream file(path);
-    std::ostringstream all;
-    all << file.rdbuf();
-    return all.str();
-}
+using storage_test::textOf;
 
 /// Expects the file to hold no format that a person did not ask for.
 // uses-cert: stamp GOLD 9453-CFD9-9761-17D0

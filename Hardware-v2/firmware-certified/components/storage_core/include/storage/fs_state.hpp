@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 59A9-EAFE-04F6-21FF
+// uses-cert: stamp-file GOLD 8541-BB53-3178-3337
 /// @file
 /// What the filesystem service publishes and answers.
 #pragma once
@@ -23,8 +23,16 @@ enum class FsState : std::uint8_t {
     Formatting,
 };
 
+/// Whether a file or room call of this boot failed on the volume.
+enum class VolumeIo : std::uint8_t {
+    /// None did.
+    Sound,
+    /// One did; it stays so until the next boot.
+    Failed,
+};
+
 /// The last published state.
-// uses-cert: stamp GOLD D3DB-23A7-408F-36E5
+// uses-cert: stamp GOLD 396E-4BB9-A054-823A
 struct FsSnapshot {
     /// The phase.
     FsState state{FsState::Starting};
@@ -32,6 +40,8 @@ struct FsSnapshot {
     FsDiag diag{Verdict::Fail, FsReason::NotRun, FsTarget::None, {}};
     /// Room of the volume, while it is mounted.
     std::optional<FsUsage> usage;
+    /// Failures of the volume seen since the boot.
+    VolumeIo io{VolumeIo::Sound};
 };
 
 /// Why a format request is refused.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0DA5-85EA-900E-2D44
+// uses-cert: stamp-file GOLD 815B-4EC5-1A39-3904
 /// @file
 /// Host tests of the filesystem service: what runs on a step, what a
 /// format request gets and how files behave meanwhile, also between tasks.
@@ -385,6 +385,7 @@ TEST(FsService, StandsConcurrentTasks)
     client.join();
 }
 
+// uses-cert: stamp GOLD 9BEB-EEFB-7BB3-16B3
 TEST(FsService, AFailedWriteMarksTheVolumeForTheRestOfTheBoot)
 {
     Rig rig;
@@ -401,6 +402,7 @@ TEST(FsService, AFailedWriteMarksTheVolumeForTheRestOfTheBoot)
     EXPECT_EQ(rig.service.snapshot().io, storage::VolumeIo::Failed);
 }
 
+// uses-cert: stamp GOLD 7EF8-B098-953D-1B85
 TEST(FsService, AMissingFileIsNotAFailureOfTheVolume)
 {
     Rig rig;
