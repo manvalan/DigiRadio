@@ -42,7 +42,9 @@
 #include <cmath>
 #include <cstdio>
 #include <cstring>
+#include <mutex>
 #include <string>
+#include <vector>
 
 namespace i2s_line_test {
 
@@ -78,6 +80,12 @@ constexpr EventBits_t kConnected = 1U << 0;
 constexpr EventBits_t kDisconnected = 1U << 1;
 constexpr EventBits_t kStarted = 1U << 2;
 constexpr EventBits_t kSrcReady = 1U << 3;
+constexpr EventBits_t kInquiryDone = 1U << 4;
+
+/** ESP32 inquiry: 10 x 1.28 s, the Bluetooth maximum is 48. */
+constexpr int kInquiryUnits = 10;
+constexpr int kInquiryWaitMs = 16000;
+constexpr int kBtScanMs = 20000;
 
 // --------------------------------------------------------------- BT1058
 
@@ -89,6 +97,8 @@ public:
     [[nodiscard]] std::string query(const char* cmd, const char* key);
     /** Sends cmd and waits for OK. */
     [[nodiscard]] bool command(const std::string& cmd, int waitMs = kAnswerMs);
+    /** Sends cmd, keeps reading until endTag or waitMs; returns all. */
+    [[nodiscard]] std::string collect(const std::string& cmd, const char* endTag, int waitMs);
     /** AT+REBOOT, then AT until OK. */
     [[nodiscard]] bool reboot();
     [[nodiscard]] const std::string& log() const { return log_; }
@@ -164,6 +174,25 @@ std::string Bt1058At::exchange(const std::string& cmd, int waitMs)
     return rx;
 }
 
+std::string Bt1058At::collect(const std::string& cmd, const char* endTag, int waitMs)
+{
+    log_ += ">> " + cmd + "\n";
+    (void)uart_write_bytes(kUart, cmd.data(), cmd.size());
+    (void)uart_write_bytes(kUart, "\r\n", 2);
+    std::string rx;
+    std::array<char, 128> buf = {};
+    const TickType_t end = xTaskGetTickCount() + pdMS_TO_TICKS(waitMs);
+    while (xTaskGetTickCount() < end && rx.find(endTag) == std::string::npos
+           && rx.find("ERR") == std::string::npos) {
+        const int n = uart_read_bytes(kUart, buf.data(), buf.size(), pdMS_TO_TICKS(50));
+        if (n > 0) {
+            rx.append(buf.data(), static_cast<std::size_t>(n));
+        }
+    }
+    log_ += rx + "\n";
+    return rx;
+}
+
 bool Bt1058At::command(const std::string& cmd, int waitMs)
 {
     return exchange(cmd, waitMs).find("OK") != std::string::npos;
@@ -236,9 +265,67 @@ std::atomic<std::uint32_t> gSinkRate{44100};
 std::atomic<bool> gSrcTone{false};
 double gSrcPhase = 0.0;
 
+/** One device seen by the ESP32 inquiry. */
+struct SeenDevice {
+    std::string mac;
+    std::string name;
+    int rssi = 0;
+    std::uint32_t cod = 0;
+};
+
+std::mutex gSeenLock;
+std::vector<SeenDevice> gSeen;
+
+[[nodiscard]] std::string eirName(std::uint8_t* eir)
+{
+    std::uint8_t len = 0;
+    std::uint8_t* n = esp_bt_gap_resolve_eir_data(eir, ESP_BT_EIR_TYPE_CMPL_LOCAL_NAME, &len);
+    if (n == nullptr) {
+        n = esp_bt_gap_resolve_eir_data(eir, ESP_BT_EIR_TYPE_SHORT_LOCAL_NAME, &len);
+    }
+    return n != nullptr ? std::string(reinterpret_cast<char*>(n), len) : std::string();
+}
+
+/** Merges one inquiry result into gSeen (same address: update). */
+void noteDevice(const esp_bt_gap_cb_param_t::disc_res_param& r)
+{
+    SeenDevice d;
+    char mac[18];
+    std::snprintf(mac, sizeof(mac), "%02X:%02X:%02X:%02X:%02X:%02X", r.bda[0], r.bda[1],
+                  r.bda[2], r.bda[3], r.bda[4], r.bda[5]);
+    d.mac = mac;
+    for (int i = 0; i < r.num_prop; ++i) {
+        const esp_bt_gap_dev_prop_t& p = r.prop[i];
+        if (p.type == ESP_BT_GAP_DEV_PROP_BDNAME) {
+            d.name.assign(static_cast<char*>(p.val), static_cast<std::size_t>(p.len));
+        } else if (p.type == ESP_BT_GAP_DEV_PROP_RSSI) {
+            d.rssi = *static_cast<std::int8_t*>(p.val);
+        } else if (p.type == ESP_BT_GAP_DEV_PROP_COD) {
+            d.cod = *static_cast<std::uint32_t*>(p.val);
+        } else if (p.type == ESP_BT_GAP_DEV_PROP_EIR && d.name.empty()) {
+            d.name = eirName(static_cast<std::uint8_t*>(p.val));
+        }
+    }
+    const std::lock_guard<std::mutex> lock(gSeenLock);
+    for (auto& old : gSeen) {
+        if (old.mac == d.mac) {
+            old.rssi = d.rssi != 0 ? d.rssi : old.rssi;
+            old.name = d.name.empty() ? old.name : d.name;
+            return;
+        }
+    }
+    gSeen.push_back(d);
+}
+
 void gapCallback(esp_bt_gap_cb_event_t event, esp_bt_gap_cb_param_t* param)
 {
-    if (event == ESP_BT_GAP_CFM_REQ_EVT) {
+    if (event == ESP_BT_GAP_DISC_RES_EVT) {
+        noteDevice(param->disc_res);
+    } else if (event == ESP_BT_GAP_DISC_STATE_CHANGED_EVT) {
+        if (param->disc_st_chg.state == ESP_BT_GAP_DISCOVERY_STOPPED) {
+            xEventGroupSetBits(gEvents, kInquiryDone);
+        }
+    } else if (event == ESP_BT_GAP_CFM_REQ_EVT) {
         (void)esp_bt_gap_ssp_confirm_reply(param->cfm_req.bda, true);
     } else if (event == ESP_BT_GAP_PIN_REQ_EVT) {
         esp_bt_pin_code_t pin = {'0', '0', '0', '0'};
@@ -554,6 +641,8 @@ void btLines(std::vector<LineVerdict>& out)
         return;
     }
     at.note("ESP32 BT " + espMac + ", BT1058 " + btHex + "\n");
+    out.push_back({"Dispositivi Bluetooth vicini (solo informativo)", LineResult::Skip,
+                   espInquiry(at) + bt1058Scan(at)});
     if (setRole(at, "1")) {
         lineDspToBt(at, espMac, bt, out);
     } else {
@@ -571,20 +660,128 @@ void btLines(std::vector<LineVerdict>& out)
     out.back().detail += "\nregistro AT del BT1058:\n" + at.log();
 }
 
+// -------------------------------------------------------------- scan
+
+/** ESP32 Classic inquiry; no connection, no pairing. */
+[[nodiscard]] std::string espInquiry(Bt1058At& log)
+{
+    {
+        const std::lock_guard<std::mutex> lock(gSeenLock);
+        gSeen.clear();
+    }
+    xEventGroupClearBits(gEvents, kInquiryDone);
+    if (esp_bt_gap_start_discovery(ESP_BT_INQ_MODE_GENERAL_INQUIRY, kInquiryUnits, 0) != ESP_OK) {
+        return "ricerca ESP32: non parte\n" + log.log();
+    }
+    (void)waitBits(kInquiryDone, kInquiryWaitMs);
+    (void)esp_bt_gap_cancel_discovery();
+    const std::lock_guard<std::mutex> lock(gSeenLock);
+    std::string text = "ricerca ESP32 (Bluetooth classico): " + std::to_string(gSeen.size())
+                       + " dispositivi\n";
+    for (const auto& d : gSeen) {
+        char line[160];
+        std::snprintf(line, sizeof(line), "  %s  %-28s  RSSI %4d dBm  classe 0x%06lx\n",
+                      d.mac.c_str(), d.name.empty() ? "(senza nome)" : d.name.c_str(), d.rssi,
+                      static_cast<unsigned long>(d.cod));
+        text += line;
+    }
+    return text;
+}
+
+/** BT1058 AT+SCAN: the raw +SCAN lines (format of the module). */
+[[nodiscard]] std::string bt1058Scan(Bt1058At& at)
+{
+    std::string rx = at.collect("AT+SCAN=1", "+SCAN=E", kBtScanMs);
+    if (rx.find("ERR") != std::string::npos) {
+        rx = at.collect("AT+SCAN", "+SCAN=E", kBtScanMs);
+    }
+    std::string text = "ricerca BT1058 (AT+SCAN):\n";
+    std::size_t pos = 0;
+    int n = 0;
+    while ((pos = rx.find("+SCAN=", pos)) != std::string::npos) {
+        const auto end = rx.find_first_of("\r\n", pos);
+        const std::string line = rx.substr(pos, end == std::string::npos ? std::string::npos : end - pos);
+        if (line != "+SCAN=E") {
+            text += "  " + line + "\n";
+            ++n;
+        }
+        pos += 6;
+    }
+    text += "  " + std::to_string(n) + " righe\n";
+    return text;
+}
+
 // -------------------------------------------------------------- line 6
 
+// ADAU1452 Rev D registers (2-ricerca.md R4).
+constexpr std::uint16_t kRegPowerEnable1 = 0xF051U;  ///< bit 2 TX_PWR (p.118)
+constexpr std::uint16_t kTxPwrBit = 1U << 2;
+constexpr std::uint16_t kRegSpdifTxInput = 0xF1C0U;  ///< 01 = from the DSP (p.123)
+constexpr std::uint16_t kRegSpdifTxEn = 0xF690U;     ///< 1 = enabled (p.167)
+constexpr int kVuLineL = 8;
+constexpr int kVuLineR = 9;
+constexpr int kBlinks = 10;
+constexpr int kBlinkMs = 500;
+
 /**
- * The S/PDIF output has no way back: SPDIFIN (pad 4) is not connected and
- * the PLT237 has no status pin. What the DSP side shows is reported; the
- * light itself needs an eye or an optical receiver.
+ * The S/PDIF output has no way back (SPDIFIN, pad 4, not connected; the
+ * PLT237 has no status pin): what the DSP side shows is checked, then the
+ * transmitter is switched off and on 10 times (TX_PWR off holds the pin low,
+ * p.118), so the red light in J5 blinks for whoever looks at it.
  */
 void lineToslink(std::vector<LineVerdict>& out)
 {
-    out.push_back({"6 DSP SPDIFOUT -> TOSLINK J5", LineResult::NotTestable,
-                   "nessun ritorno: SPDIFIN (pad 4) scollegato, PLT237 senza pin di stato"});
+    auto& dsp = board_v2::dsp();
+    const auto pwr = dsp.readRegister(kRegPowerEnable1);
+    const auto src = dsp.readRegister(kRegSpdifTxInput);
+    const auto en = dsp.readRegister(kRegSpdifTxEn);
+    (void)dsp.setTestSignal(adau1452::TestSignal::Tone);
+    vTaskDelay(pdMS_TO_TICKS(kSettleMs));
+    const auto vu = dsp.readVu();
+    const bool regsOk = pwr && src && en && (*pwr & kTxPwrBit) != 0U
+                        && (*src & 0x3U) == 1U && (*en & 1U) == 1U;
+    const bool feedOk = vu && (*vu)[kVuLineL] > kOnDb && (*vu)[kVuLineR] > kOnDb;
+    char d[220];
+    std::snprintf(d, sizeof(d),
+                  "POWER_ENABLE1 0x%04x (TX_PWR %s), SPDIFTX_INPUT 0x%04x (1 = DSP), "
+                  "SPDIF_TX_EN 0x%04x; tono DSP verso la linea: VU L %.0f R %.0f dB\n",
+                  pwr ? *pwr : 0xFFFFU, pwr && (*pwr & kTxPwrBit) != 0U ? "acceso" : "SPENTO",
+                  src ? *src : 0xFFFFU, en ? *en : 0xFFFFU,
+                  vu ? (*vu)[kVuLineL] : -200.0F, vu ? (*vu)[kVuLineR] : -200.0F);
+    std::string detail = d;
+    if (pwr) {
+        for (int i = 0; i < kBlinks; ++i) {
+            (void)dsp.writeRegister(kRegPowerEnable1, static_cast<std::uint16_t>(*pwr & ~kTxPwrBit));
+            vTaskDelay(pdMS_TO_TICKS(kBlinkMs));
+            (void)dsp.writeRegister(kRegPowerEnable1, *pwr);
+            vTaskDelay(pdMS_TO_TICKS(kBlinkMs));
+        }
+        detail += "luce di J5 fatta lampeggiare 10 volte (1 s) con il tono acceso\n";
+    }
+    (void)dsp.setTestSignal(adau1452::TestSignal::Off);
+    detail += regsOk && feedOk ? "lato DSP giusto; la luce si vede solo a occhio o con un ricevitore ottico"
+                               : "lato DSP NON pronto: il TOSLINK non può trasmettere";
+    out.push_back({"6 DSP SPDIFOUT -> TOSLINK J5",
+                   regsOk && feedOk ? LineResult::NotTestable : LineResult::Fail, detail});
 }
 
 } // namespace
+
+std::string scanNearby(bool viaBt1058)
+{
+    Bt1058At at;
+    std::string text;
+    if (btUp(at)) {
+        text += espInquiry(at);
+        btDown();
+    } else {
+        text += at.log();
+    }
+    if (viaBt1058) {
+        text += at.powerUp() ? bt1058Scan(at) : "BT1058 non risponde agli AT\n";
+    }
+    return text;
+}
 
 void lineBtAndToslink(std::vector<LineVerdict>& out)
 {

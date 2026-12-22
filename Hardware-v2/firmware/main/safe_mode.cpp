@@ -23,6 +23,7 @@
 #include "board_pins.hpp"
 #include "board_v2.hpp"
 #include "i2s_line_test.hpp"
+#include "i2s_line_test_bt.hpp"
 #include "power_monitor.hpp"
 
 #include "driver/gpio.h"
@@ -1288,6 +1289,45 @@ esp_err_t handleI2sRun(httpd_req_t* req)
 }
 
 esp_err_t handleI2sResult(httpd_req_t* req) { return handleText(req, gI2sLog); }
+
+std::string gScanLog = "not run";
+bool gScanBt1058 = false;
+
+void scanTask(void* /*arg*/)
+{
+    gScanLog = "running (about 15 s, 35 s with the BT1058)\n";
+    gScanLog = i2s_line_test::scanNearby(gScanBt1058);
+    ESP_LOGI(kTag, "BT scan:\n%s", gScanLog.c_str());
+    gLongBusy = false;
+    vTaskDelete(nullptr);
+}
+
+/**
+ * GET /api/bt/scan[?bt1058=1] — Bluetooth devices nearby, no connection,
+ * no pairing: the ESP32's own Classic inquiry (analog side not needed);
+ * with bt1058=1 also the BT1058's AT+SCAN (analog side already on).
+ * GET /api/bt/scan/result returns the list.
+ */
+esp_err_t handleBtScan(httpd_req_t* req)
+{
+    if (gLongBusy || gBtBusy || gI2sRunning) {
+        return httpd_resp_sendstr(req, "busy");
+    }
+    char query[16] = {};
+    char value[4] = {};
+    gScanBt1058 = httpd_req_get_url_query_str(req, query, sizeof(query)) == ESP_OK
+                  && httpd_query_key_value(query, "bt1058", value, sizeof(value)) == ESP_OK
+                  && value[0] == '1';
+    if (gScanBt1058 && !gAnalogOn) {
+        return httpd_resp_send_err(req, HTTPD_400_BAD_REQUEST,
+                                   "bt1058=1 needs the analog side on");
+    }
+    gLongBusy = true;
+    (void)xTaskCreate(scanTask, "bt_scan", 8192, nullptr, 4, nullptr);
+    return httpd_resp_sendstr(req, "started, read /api/bt/scan/result");
+}
+
+esp_err_t handleBtScanResult(httpd_req_t* req) { return handleText(req, gScanLog); }
 #endif
 #endif
 
@@ -1896,6 +1936,8 @@ void startServer()
 #if CONFIG_DIGIRADIO_I2S_TEST
         {.uri = "/api/i2s/run", .method = HTTP_GET, .handler = &handleI2sRun, .user_ctx = nullptr},
         {.uri = "/api/i2s/result", .method = HTTP_GET, .handler = &handleI2sResult, .user_ctx = nullptr},
+        {.uri = "/api/bt/scan", .method = HTTP_GET, .handler = &handleBtScan, .user_ctx = nullptr},
+        {.uri = "/api/bt/scan/result", .method = HTTP_GET, .handler = &handleBtScanResult, .user_ctx = nullptr},
 #endif
     };
     for (const auto& u : pinExtra) {

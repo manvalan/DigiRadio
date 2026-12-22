@@ -23,4 +23,14 @@ namespace i2s_line_test {
  */
 void lineBtAndToslink(std::vector<LineVerdict>& out);
 
+/**
+ * Bluetooth devices nearby, without connecting or pairing: ESP32 Classic
+ * inquiry (about 13 s, no analog side needed), and with viaBt1058 also the
+ * BT1058's own AT+SCAN (needs the analog side already on).
+ *
+ * @return  One line per device: address, name, RSSI, class; then the raw
+ *          BT1058 lines.
+ */
+[[nodiscard]] std::string scanNearby(bool viaBt1058);
+
 } // namespace i2s_line_test
