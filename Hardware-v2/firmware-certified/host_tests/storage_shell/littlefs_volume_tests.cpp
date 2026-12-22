@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D897-DACD-2CF1-ADF6
+// uses-cert: stamp-file GOLD 0F57-8047-003F-9707
 /// @file
 /// Host tests of the volume over fakes of the attach and of the library.
 
@@ -121,6 +121,44 @@ TEST(LittleFsVolumeMount, RefusesASecondMount)
               PlatformError::Busy);
 }
 
+// uses-cert: stamp GOLD 307D-4B05-2908-194F
+TEST(LittleFsVolumeContent, AnErasedPartIsBlankAndOnlyRead)
+{
+    Rig rig;
+    EXPECT_EQ(rig.volume.content(FsTarget::ExternalFlash),
+              storage::FsContent::Blank);
+    EXPECT_EQ(rig.attach.ids, std::vector<storage::JedecId>{kProbed});
+    EXPECT_FALSE(rig.library.reading.offsets.empty());
+    EXPECT_EQ(rig.library.log, Log{});
+}
+
+// uses-cert: stamp GOLD 4DB5-E33E-340C-B9D6
+TEST(LittleFsVolumeContent, StoredBytesAreContent)
+{
+    Rig rig;
+    rig.library.reading.fill = 0;
+    EXPECT_EQ(rig.volume.content(FsTarget::ExternalFlash),
+              storage::FsContent::Written);
+}
+
+// uses-cert: stamp GOLD DEFB-033E-01DE-A041
+TEST(LittleFsVolumeContent, ReportsAFailedRead)
+{
+    Rig rig;
+    rig.library.reading.result = std::unexpected{PlatformError::Timeout};
+    EXPECT_EQ(rig.volume.content(FsTarget::ExternalFlash).error(),
+              PlatformError::Timeout);
+}
+
+// uses-cert: stamp GOLD C31E-C314-15F7-3D85
+TEST(LittleFsVolumeContent, ReadsNothingWithoutAnAttachedPart)
+{
+    Rig rig{U3Probe::failed()};
+    EXPECT_EQ(rig.volume.content(FsTarget::ExternalFlash).error(),
+              PlatformError::NotPowered);
+    EXPECT_TRUE(rig.library.reading.offsets.empty());
+}
+
 // uses-cert: stamp GOLD 5F4E-DD1C-B4FB-719C
 TEST(LittleFsVolumeUsage, FailsUntilMounted)
 {
@@ -131,14 +169,14 @@ TEST(LittleFsVolumeUsage, FailsUntilMounted)
     EXPECT_EQ(rig.volume.usage()->used(), storage_test::kUsedBytes);
 }
 
-// uses-cert: stamp GOLD 647B-0297-F443-87EC
+// uses-cert: stamp GOLD E898-E221-EC56-2488
 TEST(LittleFsVolumeFormat, YieldsAfterEveryBlockThenFormats)
 {
     Rig rig;
     EXPECT_TRUE(rig.volume.format(FsTarget::ExternalFlash));
     EXPECT_EQ(rig.library.log, formatLog(storage_test::kBlocksOfU3));
     EXPECT_GT(rig.yield.shortest, 0U);
-    expectWholeRegion(rig.library.erased);
+    expectWholeRegion(rig.library.erases.blocks);
 }
 
 // uses-cert: stamp GOLD 83C5-E73B-9183-0AE4
@@ -182,25 +220,27 @@ TEST(LittleFsVolumeFormat, IsRefusedDuringAnUpdate)
     EXPECT_TRUE(rig.attach.ids.empty());
 }
 
-// uses-cert: stamp GOLD AB5F-D03C-3DAB-B025
+// uses-cert: stamp GOLD 7103-FE9B-9600-EC49
 TEST(LittleFsVolumeFormat, StopsWhenAnUpdateStarts)
 {
     Rig rig;
-    rig.library.afterErase = [&rig] {
+    rig.library.erases.after = [&rig] {
         rig.ota.running =
-            rig.library.erased.size() == storage_test::kBlocksBeforeUpdate;
+            rig.library.erases.blocks.size() ==
+            storage_test::kBlocksBeforeUpdate;
     };
     EXPECT_EQ(rig.volume.format(FsTarget::ExternalFlash).error(),
               PlatformError::OtaInProgress);
-    EXPECT_EQ(rig.library.erased.size(), storage_test::kBlocksBeforeUpdate);
+    EXPECT_EQ(rig.library.erases.blocks.size(),
+              storage_test::kBlocksBeforeUpdate);
     EXPECT_EQ(rig.library.log.back(), "yield");
 }
 
-// uses-cert: stamp GOLD 03B5-92DA-C282-ED0B
+// uses-cert: stamp GOLD B09E-8F6D-C794-080B
 TEST(LittleFsVolumeFormat, StopsAtAFailedErase)
 {
     Rig rig;
-    rig.library.eraseResult = std::unexpected{PlatformError::Driver};
+    rig.library.erases.result = std::unexpected{PlatformError::Driver};
     EXPECT_EQ(rig.volume.format(FsTarget::ExternalFlash).error(),
               PlatformError::Driver);
     EXPECT_EQ(rig.library.log, Log{"erase"});

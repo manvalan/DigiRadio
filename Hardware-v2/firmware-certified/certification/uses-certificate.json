@@ -25,10 +25,10 @@
       "gold": 1334
     },
     "class": {
-      "gold": 1318
+      "gold": 1322
     },
     "function": {
-      "gold": 5625
+      "gold": 5635
     }
   },
   "failures": {},
@@ -107790,11 +107790,11 @@
       "language": "cpp",
       "lines": [
         2,
-        104
+        109
       ],
-      "sha256": "7b45e85beece64d25f4913de0a246d038cac412952d00d8857bb2fab5dbdf81b",
+      "sha256": "93c231f5a449e6d1bfead76fd135d0b61b5fd82cd92b64048a7c9cd3cdd96fb6",
       "metrics": {
-        "length_lines": 96,
+        "length_lines": 101,
         "max_line_width": 78,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -107805,7 +107805,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "7C93-8000-E80B-CB9D",
+      "stamp": "7639-68A7-112A-727D",
       "children": [
         {
           "kind": "class",
@@ -108016,13 +108016,13 @@
           "language": "cpp",
           "lines": [
             83,
-            102
+            107
           ],
-          "sha256": "552e5826a3717df61ee551769409a089e382a1a858aaa0e24ca6882f6a06eeea",
+          "sha256": "796ac9e8fccdeec3cc54c18018890aea99d80f5615e17f928da9e4337ac41bbb",
           "metrics": {
             "field_count": 0,
-            "method_count": 4,
-            "length_lines": 20,
+            "method_count": 5,
+            "length_lines": 25,
             "has_docstring": true,
             "is_public": true,
             "undocumented_public_members": 0,
@@ -108032,7 +108032,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "CAD4-77B4-F66C-4E3E",
+          "stamp": "1448-E694-C33F-1EB1",
           "children": []
         }
       ]
@@ -114587,11 +114587,11 @@
       "language": "cpp",
       "lines": [
         2,
-        35
+        39
       ],
-      "sha256": "eec4f7501d92d80ffefd32088bc4d313f8615d1462a7cc4b6fb32e472827686b",
+      "sha256": "891643a0840738b49594491ca2293945a92ff2b7a7e189f7971991128662b9e7",
       "metrics": {
-        "length_lines": 33,
+        "length_lines": 37,
         "max_line_width": 73,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -114602,7 +114602,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "5AD0-F808-8E4C-B095",
+      "stamp": "2000-6D9F-C288-47EB",
       "children": [
         {
           "kind": "class",
@@ -114611,17 +114611,17 @@
           "language": "cpp",
           "lines": [
             13,
-            33
+            37
           ],
-          "sha256": "1ebd403de35c4dc911b662a37228bc5284a5c005c110f7e655079c48bb6cf90e",
+          "sha256": "18e53660e0a8a54c0e84d4e0bfdf7ab6a96f6c903ffa3be863417f2d3e5396d1",
           "metrics": {
             "field_count": 0,
-            "method_count": 6,
-            "length_lines": 21,
+            "method_count": 7,
+            "length_lines": 25,
             "has_docstring": true,
             "is_public": true,
-            "undocumented_public_members": 6,
-            "weighted_complexity": 10
+            "undocumented_public_members": 7,
+            "weighted_complexity": 12
           },
           "violations": [
             {
@@ -114629,7 +114629,7 @@
               "severity": "info",
               "title": "Public members of a class are documented",
               "metric": "undocumented_public_members",
-              "value": 6,
+              "value": 7,
               "threshold": 0,
               "operator": "==",
               "line": 13,
@@ -114639,7 +114639,7 @@
           "score": 98,
           "level": "gold",
           "certified": true,
-          "stamp": "A74D-CE63-88C2-D25F",
+          "stamp": "7C8E-490C-A059-8982",
           "children": []
         }
       ]
@@ -114825,11 +114825,11 @@
       "language": "cpp",
       "lines": [
         2,
-        47
+        55
       ],
-      "sha256": "31a2ded707cbcc855e5a3a3ebe4da8912ac64ab6add0bd34b43012d4e2617147",
+      "sha256": "e1ae0a2db54ba48f9764b5bd282f8a4a12e396a2986e7310725534c05f8f3432",
       "metrics": {
-        "length_lines": 45,
+        "length_lines": 53,
         "max_line_width": 77,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -114840,7 +114840,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "6665-1F44-1B6E-DE00",
+      "stamp": "33D4-7A16-58C9-0EBE",
       "children": [
         {
           "kind": "class",
@@ -114848,14 +114848,14 @@
           "path": "components/storage_shell/include/storage_shell/littlefs_api.hpp",
           "language": "cpp",
           "lines": [
-            15,
-            45
+            18,
+            53
           ],
-          "sha256": "c59dea7aaf55b4e068622d2996ae6cb338e010859b57f39c737075a4855c8d97",
+          "sha256": "e8bd7c89c2b3ea5a104d2ebbdf0305354767ee95aad958c8366949c125c6acbc",
           "metrics": {
             "field_count": 0,
-            "method_count": 7,
-            "length_lines": 31,
+            "method_count": 8,
+            "length_lines": 36,
             "has_docstring": true,
             "is_public": true,
             "undocumented_public_members": 0,
@@ -114865,7 +114865,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "4635-00D9-5588-1E4B",
+          "stamp": "76B8-7518-B785-68D0",
           "children": []
         }
       ]
@@ -114877,11 +114877,11 @@
       "language": "cpp",
       "lines": [
         2,
-        75
+        79
       ],
-      "sha256": "37400d77a0150d9d013cb1d47434038a4314313ca243f18ea4e108efbfc2abfe",
+      "sha256": "41bd7431fc5a02b8aa19cebc07da63b8e158860ffe774391e421458027e03ee1",
       "metrics": {
-        "length_lines": 72,
+        "length_lines": 76,
         "max_line_width": 74,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -114892,7 +114892,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "7CF0-6D68-E3E5-3805",
+      "stamp": "5466-6062-E60D-4B3F",
       "children": [
         {
           "kind": "class",
@@ -114927,17 +114927,17 @@
           "language": "cpp",
           "lines": [
             33,
-            73
+            77
           ],
-          "sha256": "d29ac28c73bf3d7a5e9fc1f6e64c03fc7a986b8426ad4ef6105a23e6d369023b",
+          "sha256": "57a6e992b545af0526fb89ff89d08a8548c103c17966a2f741675fbc46169658",
           "metrics": {
             "field_count": 3,
-            "method_count": 9,
-            "length_lines": 41,
+            "method_count": 10,
+            "length_lines": 45,
             "has_docstring": true,
             "is_public": true,
             "undocumented_public_members": 2,
-            "weighted_complexity": 28
+            "weighted_complexity": 30
           },
           "violations": [
             {
@@ -114955,7 +114955,7 @@
           "score": 98,
           "level": "gold",
           "certified": true,
-          "stamp": "E5E1-B8CC-746F-2BA6",
+          "stamp": "0A6C-F9A3-23FB-D731",
           "children": []
         }
       ]
@@ -115669,11 +115669,11 @@
       "language": "cpp",
       "lines": [
         2,
-        102
+        117
       ],
-      "sha256": "aba205f572fc204bdd11282fc7b6209aca00cc6466dc9a8d27d2adc54f12c332",
+      "sha256": "aceac3ab521a36aedc907b295c9f5fefc92f66703d35b9dee337156e6766a1ad",
       "metrics": {
-        "length_lines": 95,
+        "length_lines": 109,
         "max_line_width": 78,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -115684,7 +115684,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "DA44-EF01-36B9-E685",
+      "stamp": "F032-16A0-C546-BA52",
       "children": [
         {
           "kind": "function",
@@ -115728,17 +115728,17 @@
           "language": "cpp",
           "lines": [
             34,
-            100
+            115
           ],
-          "sha256": "9be65abe69372554c581f640ff439b3bf68e6439471f90f21d0b138f6f749ae6",
+          "sha256": "b79c31eb11a56845140d18fc57c23bf49acb1ae1a9192b6c93f212bcfdcb9d8f",
           "metrics": {
-            "length_lines": 63
+            "length_lines": 77
           },
           "violations": [],
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "F3BB-19B4-0E83-124A",
+          "stamp": "0E13-3426-ED1A-1DFC",
           "children": [
             {
               "kind": "function",
@@ -115749,7 +115749,7 @@
                 34,
                 48
               ],
-              "sha256": "b73ad8fa51a92d3dc2c09beb0cc23b821ef601d82eed2c6c2d64cdbd05fa1d0a",
+              "sha256": "eec6b0ab0eebe2f9c0c391ae3b20f812eedb1e7b03813aa77af7de4d3177c3df",
               "metrics": {
                 "cyclomatic_complexity": 3,
                 "parameter_count": 1,
@@ -115772,7 +115772,42 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "E02D-927D-4313-0102",
+              "stamp": "2486-15BA-57AE-7583",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "storage_shell::IdfLittleFsApi::read",
+              "path": "components/storage_shell/src/idf_littlefs_api.cpp",
+              "language": "cpp",
+              "lines": [
+                51,
+                63
+              ],
+              "sha256": "2ba4591be1402d856a5a5de6e92b43f0bf184d2b229ed1c02c9a80b2555040d9",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 3,
+                "length_lines": 13,
+                "max_line_width": 68,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 2,
+                "boolean_parameters": 0,
+                "activated_objects": 4,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "300A-7547-4BEF-3F4F",
               "children": []
             },
             {
@@ -115781,10 +115816,10 @@
               "path": "components/storage_shell/src/idf_littlefs_api.cpp",
               "language": "cpp",
               "lines": [
-                51,
-                62
+                66,
+                77
               ],
-              "sha256": "fc399c5ba3bf8a27ce2deacd4757f811e8a1ffabc0c4b681d4c4f06c91402ccf",
+              "sha256": "26c6ff060a56e208621a647d65ec00030d2af0e27a1b4f8eda1d0ff5718428df",
               "metrics": {
                 "cyclomatic_complexity": 2,
                 "parameter_count": 2,
@@ -115807,7 +115842,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "0EB8-08B1-D6C8-73FB",
+              "stamp": "3E92-6D66-C872-0192",
               "children": []
             },
             {
@@ -115816,10 +115851,10 @@
               "path": "components/storage_shell/src/idf_littlefs_api.cpp",
               "language": "cpp",
               "lines": [
-                65,
-                73
+                80,
+                88
               ],
-              "sha256": "0203b57dca0a90f9ad2b8da36df00e739bd2e23eae21b11431edb963eeffbd43",
+              "sha256": "ed5b1b1503b93adad67c648a9028413be81e51571ec1e39f4d062fb31e31b753",
               "metrics": {
                 "cyclomatic_complexity": 1,
                 "parameter_count": 1,
@@ -115842,7 +115877,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "BABC-9AC7-1E54-3F4F",
+              "stamp": "1BB5-C465-04E8-34A8",
               "children": []
             },
             {
@@ -115851,10 +115886,10 @@
               "path": "components/storage_shell/src/idf_littlefs_api.cpp",
               "language": "cpp",
               "lines": [
-                76,
-                81
+                91,
+                96
               ],
-              "sha256": "a682098eeb2dc62d2eafcc006fe1f8c51c0278604decd6b0e1abd6341028d01d",
+              "sha256": "f454f959db5ca81c6f485434e88aaf71b522d2f90ebadd650f153732a9d27b7a",
               "metrics": {
                 "cyclomatic_complexity": 1,
                 "parameter_count": 1,
@@ -115877,7 +115912,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "0CA7-D476-5498-DCF8",
+              "stamp": "CABE-041B-5F91-3348",
               "children": []
             },
             {
@@ -115886,10 +115921,10 @@
               "path": "components/storage_shell/src/idf_littlefs_api.cpp",
               "language": "cpp",
               "lines": [
-                84,
-                100
+                99,
+                115
               ],
-              "sha256": "cc469b67ae0c24eca5b3579c360a5017bcdcbab1f794198292ffb964439f4bd9",
+              "sha256": "20bf9323e40b5c59ba5fa3540ee4a5a35c6d62ee3250df70bccabdb2aa7d7adb",
               "metrics": {
                 "cyclomatic_complexity": 3,
                 "parameter_count": 1,
@@ -115912,7 +115947,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "20CF-E615-5BD8-13D8",
+              "stamp": "F15B-E1B2-E33C-B85C",
               "children": []
             }
           ]
@@ -116008,11 +116043,11 @@
       "language": "cpp",
       "lines": [
         2,
-        181
+        228
       ],
-      "sha256": "670fdd6307d7453d013c9a77905237c6a81aa1e0a608c2480bdeaaad4db9dfbe",
+      "sha256": "a5951cbff65a389f44f209833629a409222a78618c4d9b73bb9888e804de0b49",
       "metrics": {
-        "length_lines": 168,
+        "length_lines": 211,
         "max_line_width": 77,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -116023,7 +116058,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "E123-AB11-337F-8E07",
+      "stamp": "E924-A83D-2E03-C211",
       "children": [
         {
           "kind": "function",
@@ -116031,8 +116066,8 @@
           "path": "components/storage_shell/src/littlefs_volume.cpp",
           "language": "cpp",
           "lines": [
-            31,
-            35
+            36,
+            40
           ],
           "sha256": "db7c6317bf3f6619644d9e3ad762677fb67b51f9d104a622a56e21fd904f091e",
           "metrics": {
@@ -116066,8 +116101,8 @@
           "path": "components/storage_shell/src/littlefs_volume.cpp",
           "language": "cpp",
           "lines": [
-            39,
-            44
+            44,
+            49
           ],
           "sha256": "6ae2d1df3032e22f92541f09c6dec0adb1b1c3c3d1b51acf9a44532fc9da72b7",
           "metrics": {
@@ -116097,22 +116132,119 @@
         },
         {
           "kind": "class",
-          "name": "storage_shell::LittleFsVolume",
+          "name": "storage_shell::PartitionReader",
           "path": "components/storage_shell/src/littlefs_volume.cpp",
           "language": "cpp",
           "lines": [
-            49,
-            169
+            53,
+            79
           ],
-          "sha256": "6194bc6783f2aec5d4b9432ecb3a52501b73de57b54cd6f0f0d06cbac5d4fa3c",
+          "sha256": "af1ef9c0e24f5582642bef28d5b67b440c149aba2ac909e54615cd14dd5a2439",
           "metrics": {
-            "length_lines": 113
+            "field_count": 2,
+            "method_count": 2,
+            "length_lines": 25,
+            "has_docstring": true,
+            "is_public": false,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 3
           },
           "violations": [],
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "3725-97F9-533A-76AB",
+          "stamp": "DDCA-E85E-3A86-B425",
+          "children": [
+            {
+              "kind": "function",
+              "name": "storage_shell::PartitionReader::PartitionReader",
+              "path": "components/storage_shell/src/littlefs_volume.cpp",
+              "language": "cpp",
+              "lines": [
+                57,
+                61
+              ],
+              "sha256": "8b92b9d9b48ff18e03f8c68fa85b7a7cc510b9b8417d1eb88b75983740a5caa0",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 2,
+                "length_lines": 5,
+                "max_line_width": 71,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "EEF4-2E28-E32D-C5B6",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "storage_shell::PartitionReader::read",
+              "path": "components/storage_shell/src/littlefs_volume.cpp",
+              "language": "cpp",
+              "lines": [
+                65,
+                74
+              ],
+              "sha256": "bb897fde97e46aeac543ac838bc52c23ec32d2e75d1f52b811b74711be6940eb",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 2,
+                "length_lines": 10,
+                "max_line_width": 70,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 2,
+                "boolean_parameters": 0,
+                "activated_objects": 6,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "D498-3806-7BDC-CC57",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "storage_shell::LittleFsVolume",
+          "path": "components/storage_shell/src/littlefs_volume.cpp",
+          "language": "cpp",
+          "lines": [
+            84,
+            216
+          ],
+          "sha256": "6a142a2419e82bc0595a77747ab6e4f1f201ac8dbf860c5156f1ecf661f8d019",
+          "metrics": {
+            "length_lines": 124
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "CFAD-21A1-D68B-4586",
           "children": [
             {
               "kind": "function",
@@ -116120,10 +116252,10 @@
               "path": "components/storage_shell/src/littlefs_volume.cpp",
               "language": "cpp",
               "lines": [
-                49,
-                56
+                84,
+                91
               ],
-              "sha256": "829d931ecc593d2c5135532c02bfc0cb553e264d5140f45c22d664819acf6c70",
+              "sha256": "a1ed07053c436be7f6d7404d1575fea1d787f2c2394f738171c5d4b927328cc9",
               "metrics": {
                 "cyclomatic_complexity": 2,
                 "parameter_count": 2,
@@ -116146,7 +116278,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "C0D1-34E4-FD1A-767C",
+              "stamp": "CEE5-A2F9-1BD5-88DA",
               "children": []
             },
             {
@@ -116155,10 +116287,10 @@
               "path": "components/storage_shell/src/littlefs_volume.cpp",
               "language": "cpp",
               "lines": [
-                59,
-                73
+                94,
+                108
               ],
-              "sha256": "a81aac6666f17b82f82ac8e2335c229dfc4dee54c1a00d93046d3160be2ff3b4",
+              "sha256": "eea4d30d35a3b4484a2d7334b6ab8132a24999e9e5cc65e75e829e4d15e3eaf9",
               "metrics": {
                 "cyclomatic_complexity": 4,
                 "parameter_count": 1,
@@ -116181,7 +116313,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "056D-0C46-8B6F-5030",
+              "stamp": "29B1-E1D1-C2A7-F5A2",
               "children": []
             },
             {
@@ -116190,10 +116322,10 @@
               "path": "components/storage_shell/src/littlefs_volume.cpp",
               "language": "cpp",
               "lines": [
-                76,
-                92
+                111,
+                127
               ],
-              "sha256": "dbdf076059d09ed2439fb7b84f9e032e5d7d33b93689a9de70265ed41e6e8adb",
+              "sha256": "66eb8e9773546ba8e8c547c15fb65f961dca53d8f7ce768019a40ad496fc799b",
               "metrics": {
                 "cyclomatic_complexity": 5,
                 "parameter_count": 1,
@@ -116221,14 +116353,49 @@
                   "value": 5,
                   "threshold": 4,
                   "operator": "<=",
-                  "line": 76,
+                  "line": 111,
                   "suppressed": false
                 }
               ],
               "score": 98,
               "level": "gold",
               "certified": true,
-              "stamp": "28B2-991D-C235-0BAA",
+              "stamp": "624D-BEE7-86B2-9B3B",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "storage_shell::LittleFsVolume::content",
+              "path": "components/storage_shell/src/littlefs_volume.cpp",
+              "language": "cpp",
+              "lines": [
+                130,
+                139
+              ],
+              "sha256": "220d5d5831eba9938516afbb6813334a4195056860b7411d245bbfe4895e3147",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 1,
+                "length_lines": 10,
+                "max_line_width": 69,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 2,
+                "boolean_parameters": 0,
+                "activated_objects": 4,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "A1EF-FFCF-EBA8-6EC0",
               "children": []
             },
             {
@@ -116237,10 +116404,10 @@
               "path": "components/storage_shell/src/littlefs_volume.cpp",
               "language": "cpp",
               "lines": [
-                95,
-                101
+                142,
+                148
               ],
-              "sha256": "d341b47f1c0a4a3f080ccd7e84c24e9c8f299bb01aa78f067eea94ccd4e4879f",
+              "sha256": "c29069c9b18a0086967f5761d526f8445aaa5213e48accaf6919dcd9b95bc8c8",
               "metrics": {
                 "cyclomatic_complexity": 2,
                 "parameter_count": 0,
@@ -116263,7 +116430,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "8C57-3E9D-5D60-0814",
+              "stamp": "3B9A-2AA8-A20C-5234",
               "children": []
             },
             {
@@ -116272,10 +116439,10 @@
               "path": "components/storage_shell/src/littlefs_volume.cpp",
               "language": "cpp",
               "lines": [
-                105,
-                114
+                152,
+                161
               ],
-              "sha256": "5db593d4d683a4799736d3bb344a92c8010eeabeb20f74a972fa600f4e1f300c",
+              "sha256": "bc61570ebd30bbf05c5bac3a3921e09051a7e1755634c4b4fac2554ea75f0a29",
               "metrics": {
                 "cyclomatic_complexity": 3,
                 "parameter_count": 1,
@@ -116298,7 +116465,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "B542-E664-1C78-91E6",
+              "stamp": "FC6B-26F5-77DA-EF66",
               "children": []
             },
             {
@@ -116307,10 +116474,10 @@
               "path": "components/storage_shell/src/littlefs_volume.cpp",
               "language": "cpp",
               "lines": [
-                117,
-                123
+                164,
+                170
               ],
-              "sha256": "e726e9727493895c3481075b2ff475b99c2d0e835d59c1984deb9b459382c950",
+              "sha256": "c5be95f2de279e7a4752a69108c19944c9346b23e5196d11bfaa7ca0f38ec81a",
               "metrics": {
                 "cyclomatic_complexity": 2,
                 "parameter_count": 0,
@@ -116333,7 +116500,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "AECD-BDE5-1AC8-58EC",
+              "stamp": "D8A7-9696-7368-A470",
               "children": []
             },
             {
@@ -116342,10 +116509,10 @@
               "path": "components/storage_shell/src/littlefs_volume.cpp",
               "language": "cpp",
               "lines": [
-                126,
-                136
+                173,
+                183
               ],
-              "sha256": "d17c25a75f97f0d63f3caa8612a18bc2f8405dc8bac2fc78333b36232affb4ee",
+              "sha256": "58b530bfc3b4d2e343b74ddc1f040dfba8795dd0eb5f91276e69f349eb96968b",
               "metrics": {
                 "cyclomatic_complexity": 3,
                 "parameter_count": 0,
@@ -116368,7 +116535,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "A782-A474-F9DD-FD59",
+              "stamp": "B5B7-D498-898F-D487",
               "children": []
             },
             {
@@ -116377,10 +116544,10 @@
               "path": "components/storage_shell/src/littlefs_volume.cpp",
               "language": "cpp",
               "lines": [
-                139,
-                150
+                186,
+                197
               ],
-              "sha256": "d265eac553ae87759d85a49cd7efb8c17604ed28007c0d7291b7fd1a810237cc",
+              "sha256": "fa7afa9871cbd7e96346cd92f280291e66478ebea6d4bdaf76950e4cce9eb30b",
               "metrics": {
                 "cyclomatic_complexity": 3,
                 "parameter_count": 1,
@@ -116403,7 +116570,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "C676-5419-0B51-F3F6",
+              "stamp": "8ADC-6C92-40BE-4BCB",
               "children": []
             },
             {
@@ -116412,10 +116579,10 @@
               "path": "components/storage_shell/src/littlefs_volume.cpp",
               "language": "cpp",
               "lines": [
-                153,
-                169
+                200,
+                216
               ],
-              "sha256": "1e36f87af2c82d4ef60bae15e32714dab3286550d93e1c28e79dbc43565807d8",
+              "sha256": "1dc482497b3473df7c10cfd264d616bb041af51437d0b5e92fbf71903c0758ea",
               "metrics": {
                 "cyclomatic_complexity": 4,
                 "parameter_count": 2,
@@ -116438,7 +116605,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "0FD6-3ECA-17D3-F1A6",
+              "stamp": "4CB3-F6EF-28EC-A663",
               "children": []
             }
           ]
@@ -116449,8 +116616,8 @@
           "path": "components/storage_shell/src/littlefs_volume.cpp",
           "language": "cpp",
           "lines": [
-            173,
-            178
+            220,
+            225
           ],
           "sha256": "7e994707a5417d6e5ac38b115d29d4a45f001bb9d849b3f116ec3ae40243b94c",
           "metrics": {
@@ -251063,8 +251230,8 @@
       "path": "host_tests/storage_core/fake_erased_reader.hpp",
       "language": "cpp",
       "lines": [
-        1,
-        44
+        2,
+        47
       ],
       "sha256": "19e9a33d1ea719723e35882d077ca140d27182c4807efc687bc5297f830702f1",
       "metrics": {
@@ -251087,8 +251254,8 @@
           "path": "host_tests/storage_core/fake_erased_reader.hpp",
           "language": "cpp",
           "lines": [
-            16,
-            42
+            18,
+            45
           ],
           "sha256": "d1ffbeb11f823ca4e9891a77a2f6b2a4e68493f51bcc45b2244873063522d93e",
           "metrics": {
@@ -251109,7 +251276,7 @@
               "value": 1,
               "threshold": 0,
               "operator": "==",
-              "line": 16,
+              "line": 18,
               "suppressed": false
             }
           ],
@@ -251124,8 +251291,8 @@
               "path": "host_tests/storage_core/fake_erased_reader.hpp",
               "language": "cpp",
               "lines": [
-                18,
-                32
+                21,
+                35
               ],
               "sha256": "e5fe24a9df25ef29c0a37ba42790219a39fb43202b5a9cc47621a35fe7eb4bc9",
               "metrics": {
@@ -251155,7 +251322,7 @@
                   "value": false,
                   "threshold": true,
                   "operator": "==",
-                  "line": 18,
+                  "line": 21,
                   "suppressed": false
                 }
               ],
@@ -251570,11 +251737,11 @@
       "language": "cpp",
       "lines": [
         2,
-        77
+        103
       ],
-      "sha256": "6bfec48d3854f3c6d5913441e2847af6ad1d7f0064740229c909a3fac0bc9fd4",
+      "sha256": "680ca0a5f72e8e0129fecac23b0ffe401354da3bfe3e8474a227bad1391d1e24",
       "metrics": {
-        "length_lines": 71,
+        "length_lines": 95,
         "max_line_width": 76,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -251585,7 +251752,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "2A19-FC9A-BF07-B850",
+      "stamp": "776A-EB1B-FA16-94B6",
       "children": [
         {
           "kind": "class",
@@ -251615,28 +251782,54 @@
         },
         {
           "kind": "class",
-          "name": "storage_test::FakeFsVolume",
+          "name": "storage_test::FsLook",
           "path": "host_tests/storage_core/fake_fs_volume.hpp",
           "language": "cpp",
           "lines": [
             33,
-            75
+            41
           ],
-          "sha256": "ecc62690b133fe957bd3c1321746470d6349971d91161cab9a5982a02abe1f56",
+          "sha256": "e58a1b00c41861fbdbb4bfa3ad31ff1a8c0822d029b88bcfa69f38753e64d775",
           "metrics": {
-            "field_count": 5,
-            "method_count": 3,
-            "length_lines": 40,
+            "field_count": 3,
+            "method_count": 0,
+            "length_lines": 9,
             "has_docstring": true,
             "is_public": true,
             "undocumented_public_members": 0,
-            "weighted_complexity": 4
+            "weighted_complexity": 0
           },
           "violations": [],
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "A636-0045-C06E-83A2",
+          "stamp": "A5BE-6253-BB53-1376",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "storage_test::FakeFsVolume",
+          "path": "host_tests/storage_core/fake_fs_volume.hpp",
+          "language": "cpp",
+          "lines": [
+            45,
+            101
+          ],
+          "sha256": "70f9be70ef15c33fd02103ea545a88541cb24dd6318977d9a6e50dd1c77cb817",
+          "metrics": {
+            "field_count": 6,
+            "method_count": 4,
+            "length_lines": 53,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 6
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "BECE-AA8E-7A8F-3C3D",
           "children": [
             {
               "kind": "function",
@@ -251644,8 +251837,8 @@
               "path": "host_tests/storage_core/fake_fs_volume.hpp",
               "language": "cpp",
               "lines": [
-                37,
-                42
+                49,
+                54
               ],
               "sha256": "921a0dde8b785567209586a9707bc897f14ae0e8d84d0071bf914ff680cb8718",
               "metrics": {
@@ -251679,8 +251872,8 @@
               "path": "host_tests/storage_core/fake_fs_volume.hpp",
               "language": "cpp",
               "lines": [
-                46,
-                54
+                58,
+                66
               ],
               "sha256": "c8e92962c3eadcae8e0eda580a5d3e56cd1aa300d31946f8af5923bda8553f99",
               "metrics": {
@@ -251710,12 +251903,47 @@
             },
             {
               "kind": "function",
+              "name": "storage_test::FakeFsVolume::content",
+              "path": "host_tests/storage_core/fake_fs_volume.hpp",
+              "language": "cpp",
+              "lines": [
+                70,
+                78
+              ],
+              "sha256": "60382f02ca4ecf731eabbdb87909214009ebfe8798cd947f8aa039f7cebb3be4",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 1,
+                "length_lines": 9,
+                "max_line_width": 71,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "82F0-0D8B-8E3A-CFD6",
+              "children": []
+            },
+            {
+              "kind": "function",
               "name": "storage_test::FakeFsVolume::usage",
               "path": "host_tests/storage_core/fake_fs_volume.hpp",
               "language": "cpp",
               "lines": [
-                58,
-                62
+                82,
+                86
               ],
               "sha256": "67f6f3fe9e16941cdd11cb6bf499cb93a8bded5e35afd531300b4fa7b7d4f4ca",
               "metrics": {
@@ -260277,11 +260505,11 @@
       "language": "cpp",
       "lines": [
         2,
-        118
+        151
       ],
-      "sha256": "74a38d549c21819a0a71e8fa677cd2525906a830deb2a8d56e6f1294c0689692",
+      "sha256": "671e22babcb3c4ea8922829de8ebb610266fcd5b0e46bca7090040ca4fde0398",
       "metrics": {
-        "length_lines": 105,
+        "length_lines": 135,
         "max_line_width": 77,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -260292,7 +260520,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "2D15-DB6B-EDDA-DAA5",
+      "stamp": "E45D-AA9E-DEB1-1354",
       "children": [
         {
           "kind": "class",
@@ -260300,8 +260528,8 @@
           "path": "host_tests/storage_shell/fake_littlefs_api.hpp",
           "language": "cpp",
           "lines": [
-            19,
-            32
+            21,
+            34
           ],
           "sha256": "5311065a4d76fa717cacc8aea7eb4793ac0b4d10e1c400bd1d4804ade2f3057b",
           "metrics": {
@@ -260322,7 +260550,7 @@
               "value": 3,
               "threshold": 0,
               "operator": "==",
-              "line": 19,
+              "line": 21,
               "suppressed": false
             }
           ],
@@ -260337,8 +260565,8 @@
               "path": "host_tests/storage_shell/fake_littlefs_api.hpp",
               "language": "cpp",
               "lines": [
-                22,
-                27
+                24,
+                29
               ],
               "sha256": "1148ec025e1889a188bf1016b33b3a78bdefb7152e26d456fd1865cea283d10c",
               "metrics": {
@@ -260368,7 +260596,7 @@
                   "value": false,
                   "threshold": true,
                   "operator": "==",
-                  "line": 22,
+                  "line": 24,
                   "suppressed": false
                 }
               ],
@@ -260382,22 +260610,74 @@
         },
         {
           "kind": "class",
+          "name": "storage_test::Reading",
+          "path": "host_tests/storage_shell/fake_littlefs_api.hpp",
+          "language": "cpp",
+          "lines": [
+            38,
+            45
+          ],
+          "sha256": "61cb5278601ca0e2384e12ac056eec0bbce8818a2c1fabb680245e54c28a50cc",
+          "metrics": {
+            "field_count": 3,
+            "method_count": 0,
+            "length_lines": 8,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "1F63-7981-1992-0E7C",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "storage_test::Erases",
+          "path": "host_tests/storage_shell/fake_littlefs_api.hpp",
+          "language": "cpp",
+          "lines": [
+            49,
+            56
+          ],
+          "sha256": "bbf0aeb9dbc204b3a94d84eae63c4d6f3db28e40d40f7ffaaa834f895d2167a2",
+          "metrics": {
+            "field_count": 3,
+            "method_count": 0,
+            "length_lines": 8,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "6ED7-A2D4-58BF-5854",
+          "children": []
+        },
+        {
+          "kind": "class",
           "name": "storage_test::FakeLittleFs",
           "path": "host_tests/storage_shell/fake_littlefs_api.hpp",
           "language": "cpp",
           "lines": [
-            36,
-            96
+            60,
+            129
           ],
-          "sha256": "52512f021df1d7bc5cb8ae947ab6fdbfb8fa7dd2ee0de3597cc769f034f423af",
+          "sha256": "a208b71d7257785c22bbc36152dd70f0542d25f101f01bab8a46caa7495710b8",
           "metrics": {
-            "field_count": 7,
-            "method_count": 6,
-            "length_lines": 55,
+            "field_count": 6,
+            "method_count": 7,
+            "length_lines": 63,
             "has_docstring": true,
             "is_public": true,
             "undocumented_public_members": 13,
-            "weighted_complexity": 7
+            "weighted_complexity": 8
           },
           "violations": [
             {
@@ -260408,14 +260688,14 @@
               "value": 13,
               "threshold": 0,
               "operator": "==",
-              "line": 36,
+              "line": 60,
               "suppressed": false
             }
           ],
           "score": 98,
           "level": "gold",
           "certified": true,
-          "stamp": "5476-CD1E-F45C-BA4A",
+          "stamp": "4C41-2CB6-ED0A-37E7",
           "children": [
             {
               "kind": "function",
@@ -260423,8 +260703,8 @@
               "path": "host_tests/storage_shell/fake_littlefs_api.hpp",
               "language": "cpp",
               "lines": [
-                39,
-                43
+                63,
+                67
               ],
               "sha256": "a3169b40365de90bb1bb32fd01def69f0af9dbdbe3f8e2d2bd92bf7a25c0b3ee",
               "metrics": {
@@ -260454,7 +260734,7 @@
                   "value": false,
                   "threshold": true,
                   "operator": "==",
-                  "line": 39,
+                  "line": 63,
                   "suppressed": false
                 }
               ],
@@ -260466,26 +260746,26 @@
             },
             {
               "kind": "function",
-              "name": "storage_test::FakeLittleFs::erase",
+              "name": "storage_test::FakeLittleFs::read",
               "path": "host_tests/storage_shell/fake_littlefs_api.hpp",
               "language": "cpp",
               "lines": [
-                46,
-                56
+                70,
+                77
               ],
-              "sha256": "3b2344e2f0b95a402847adf693c69303086f3b274b24dd56e50250e28532ff5e",
+              "sha256": "751c71b394931f226f761b46b05adc67dd36bc1d1e79c27c738ac88825f7e264",
               "metrics": {
-                "cyclomatic_complexity": 2,
-                "parameter_count": 2,
-                "length_lines": 11,
-                "max_line_width": 49,
+                "cyclomatic_complexity": 1,
+                "parameter_count": 3,
+                "length_lines": 8,
+                "max_line_width": 62,
                 "generic_name": false,
                 "swallowed_errors": 0,
                 "magic_numbers": 0,
-                "max_nesting": 1,
+                "max_nesting": 0,
                 "return_count": 1,
                 "boolean_parameters": 0,
-                "activated_objects": 5,
+                "activated_objects": 3,
                 "global_statements": 0,
                 "mixes_command_and_query": false,
                 "has_docstring": false,
@@ -260501,14 +260781,61 @@
                   "value": false,
                   "threshold": true,
                   "operator": "==",
-                  "line": 46,
+                  "line": 70,
                   "suppressed": false
                 }
               ],
               "score": 98,
               "level": "gold",
               "certified": true,
-              "stamp": "E1B4-CCB5-C180-D60D",
+              "stamp": "A3A6-91A3-BF67-5150",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "storage_test::FakeLittleFs::erase",
+              "path": "host_tests/storage_shell/fake_littlefs_api.hpp",
+              "language": "cpp",
+              "lines": [
+                80,
+                90
+              ],
+              "sha256": "444003bf6462d1740ef5ef27ee77b97124d792525cd60fe0d0c825b33ad1744b",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 2,
+                "length_lines": 11,
+                "max_line_width": 49,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 3,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [
+                {
+                  "rule_id": "CC-003",
+                  "severity": "info",
+                  "title": "Public functions have a docstring",
+                  "metric": "has_docstring",
+                  "value": false,
+                  "threshold": true,
+                  "operator": "==",
+                  "line": 80,
+                  "suppressed": false
+                }
+              ],
+              "score": 98,
+              "level": "gold",
+              "certified": true,
+              "stamp": "302E-BA6C-A9B8-F7FD",
               "children": []
             },
             {
@@ -260517,8 +260844,8 @@
               "path": "host_tests/storage_shell/fake_littlefs_api.hpp",
               "language": "cpp",
               "lines": [
-                59,
-                64
+                93,
+                98
               ],
               "sha256": "20e8253de4a35eea870fc96035840031477f97cf41643aea4875425481d800ed",
               "metrics": {
@@ -260548,7 +260875,7 @@
                   "value": false,
                   "threshold": true,
                   "operator": "==",
-                  "line": 59,
+                  "line": 93,
                   "suppressed": false
                 }
               ],
@@ -260564,8 +260891,8 @@
               "path": "host_tests/storage_shell/fake_littlefs_api.hpp",
               "language": "cpp",
               "lines": [
-                67,
-                72
+                101,
+                106
               ],
               "sha256": "2a6158ee714a62d4a3d0aa2d9f6d4e80b05518441a6718ac12bc7f63bc8113f4",
               "metrics": {
@@ -260595,7 +260922,7 @@
                   "value": false,
                   "threshold": true,
                   "operator": "==",
-                  "line": 67,
+                  "line": 101,
                   "suppressed": false
                 }
               ],
@@ -260611,8 +260938,8 @@
               "path": "host_tests/storage_shell/fake_littlefs_api.hpp",
               "language": "cpp",
               "lines": [
-                75,
-                80
+                109,
+                114
               ],
               "sha256": "df913c2c69dbadf067bc8d31b67a5e5aab9bcd63d44ddf61cf687de3fbf70f76",
               "metrics": {
@@ -260642,7 +260969,7 @@
                   "value": false,
                   "threshold": true,
                   "operator": "==",
-                  "line": 75,
+                  "line": 109,
                   "suppressed": false
                 }
               ],
@@ -260658,8 +260985,8 @@
               "path": "host_tests/storage_shell/fake_littlefs_api.hpp",
               "language": "cpp",
               "lines": [
-                83,
-                87
+                117,
+                121
               ],
               "sha256": "e9f813ad312cd267372ddc8a48c0f0c1a68d550890797fb734aac0e39517716a",
               "metrics": {
@@ -260689,7 +261016,7 @@
                   "value": false,
                   "threshold": true,
                   "operator": "==",
-                  "line": 83,
+                  "line": 117,
                   "suppressed": false
                 }
               ],
@@ -260707,8 +261034,8 @@
           "path": "host_tests/storage_shell/fake_littlefs_api.hpp",
           "language": "cpp",
           "lines": [
-            100,
-            116
+            133,
+            149
           ],
           "sha256": "6b02d31cbcaeec937d5b0293194666ad9d674a37f1128478b213cfe05e5c115c",
           "metrics": {
@@ -260729,7 +261056,7 @@
               "value": 3,
               "threshold": 0,
               "operator": "==",
-              "line": 100,
+              "line": 133,
               "suppressed": false
             }
           ],
@@ -260744,8 +261071,8 @@
               "path": "host_tests/storage_shell/fake_littlefs_api.hpp",
               "language": "cpp",
               "lines": [
-                103,
-                103
+                136,
+                136
               ],
               "sha256": "a4f0b55d1b3ab83d80153a8bcb15cef0b0767d17283eef832e687fc5e8727830",
               "metrics": {
@@ -260775,7 +261102,7 @@
                   "value": false,
                   "threshold": true,
                   "operator": "==",
-                  "line": 103,
+                  "line": 136,
                   "suppressed": false
                 }
               ],
@@ -260791,8 +261118,8 @@
               "path": "host_tests/storage_shell/fake_littlefs_api.hpp",
               "language": "cpp",
               "lines": [
-                106,
-                110
+                139,
+                143
               ],
               "sha256": "56a81e8b2b2c11141ff530133e9438bcbb9ffd266f85acfc7b667bc99656f87f",
               "metrics": {
@@ -260822,7 +261149,7 @@
                   "value": false,
                   "threshold": true,
                   "operator": "==",
-                  "line": 106,
+                  "line": 139,
                   "suppressed": false
                 }
               ],
@@ -260868,12 +261195,12 @@
       "language": "cpp",
       "lines": [
         2,
-        218
+        258
       ],
-      "sha256": "52466a991707ae95351f679d47c5c24bbe888173dd018dd74d5fad0cb6e18c8b",
+      "sha256": "38b3fd11199dae4b6fe0691df6489306ac928e58db3ef9b56077727d99241469",
       "metrics": {
-        "length_lines": 198,
-        "max_line_width": 76,
+        "length_lines": 234,
+        "max_line_width": 73,
         "todo_count": 0,
         "magic_numbers": 0,
         "mutable_globals": 0,
@@ -260883,7 +261210,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "D897-DACD-2CF1-ADF6",
+      "stamp": "0F57-8047-003F-9707",
       "children": [
         {
           "kind": "class",
@@ -261229,12 +261556,152 @@
         },
         {
           "kind": "function",
-          "name": "TEST(LittleFsVolumeUsage,FailsUntilMounted)",
+          "name": "TEST(LittleFsVolumeContent,AnErasedPartIsBlankAndOnlyRead)",
           "path": "host_tests/storage_shell/littlefs_volume_tests.cpp",
           "language": "cpp",
           "lines": [
             125,
-            132
+            133
+          ],
+          "sha256": "d9b0914d7115445132557f7a7bf2181aa43fad2e6ede44a18169b36bb135a1da",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 9,
+            "max_line_width": 70,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "307D-4B05-2908-194F",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(LittleFsVolumeContent,StoredBytesAreContent)",
+          "path": "host_tests/storage_shell/littlefs_volume_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            136,
+            142
+          ],
+          "sha256": "0095f8924b5beaa19d56ea4a48b7e0328ea14664872b188afdc73fe2e3ff6115",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 7,
+            "max_line_width": 58,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "4DB5-E33E-340C-B9D6",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(LittleFsVolumeContent,ReportsAFailedRead)",
+          "path": "host_tests/storage_shell/littlefs_volume_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            145,
+            151
+          ],
+          "sha256": "74f192c3fe4a5bb7b20517d0d605b0bd656e320aad964f4d1f423c4b6ca9f936",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 7,
+            "max_line_width": 73,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "DEFB-033E-01DE-A041",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(LittleFsVolumeContent,ReadsNothingWithoutAnAttachedPart)",
+          "path": "host_tests/storage_shell/littlefs_volume_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            154,
+            160
+          ],
+          "sha256": "c0b0c5ca0c065191571f13098904e706f3b78ce72e07d704913dfefdae41fac9",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 7,
+            "max_line_width": 66,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "C31E-C314-15F7-3D85",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(LittleFsVolumeUsage,FailsUntilMounted)",
+          "path": "host_tests/storage_shell/littlefs_volume_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            163,
+            170
           ],
           "sha256": "a3f782fffc178be93efa10f4ab0ed2be3fd8e1e302120bd8ab8dfa7eb756b09f",
           "metrics": {
@@ -261268,10 +261735,10 @@
           "path": "host_tests/storage_shell/littlefs_volume_tests.cpp",
           "language": "cpp",
           "lines": [
-            135,
-            142
+            173,
+            180
           ],
-          "sha256": "2d2976ca41ce53b077ed6b65c64e5131f910e4309bbfdbef7f367e9ab50be001",
+          "sha256": "171073f2b2d15231246bca3d92cf2b091017dc67cc4ac55e6831f9a813b20da4",
           "metrics": {
             "cyclomatic_complexity": 1,
             "parameter_count": 2,
@@ -261294,7 +261761,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "647B-0297-F443-87EC",
+          "stamp": "E898-E221-EC56-2488",
           "children": []
         },
         {
@@ -261303,8 +261770,8 @@
           "path": "host_tests/storage_shell/littlefs_volume_tests.cpp",
           "language": "cpp",
           "lines": [
-            145,
-            152
+            183,
+            190
           ],
           "sha256": "fe2263e202d49b4f97002a0ce55c775a1fc5a085907defc14a7a2ad8ec9732d7",
           "metrics": {
@@ -261338,8 +261805,8 @@
           "path": "host_tests/storage_shell/littlefs_volume_tests.cpp",
           "language": "cpp",
           "lines": [
-            155,
-            162
+            193,
+            200
           ],
           "sha256": "c7ac16cf8152feb7c1682486f82db7edda54e3a8ae0480717e124e5031c23773",
           "metrics": {
@@ -261373,8 +261840,8 @@
           "path": "host_tests/storage_shell/littlefs_volume_tests.cpp",
           "language": "cpp",
           "lines": [
-            165,
-            172
+            203,
+            210
           ],
           "sha256": "dea0ffa0aead4b721c8ed3a92af87d9660fc6dad64619930a0aa15688e681729",
           "metrics": {
@@ -261408,8 +261875,8 @@
           "path": "host_tests/storage_shell/littlefs_volume_tests.cpp",
           "language": "cpp",
           "lines": [
-            175,
-            183
+            213,
+            221
           ],
           "sha256": "01424414957cefa7261aa03c004ae14933a2184173a314cc14004eea84d76bae",
           "metrics": {
@@ -261443,15 +261910,15 @@
           "path": "host_tests/storage_shell/littlefs_volume_tests.cpp",
           "language": "cpp",
           "lines": [
-            186,
-            197
+            224,
+            237
           ],
-          "sha256": "bd7d8075b35d0ce53f24516ab1391e80d859dfa5e168799960fc341ec0ccbc81",
+          "sha256": "e185019cc767faa40f0dd2521661279e1664a86a028e2cf26952fe066ef65fcb",
           "metrics": {
             "cyclomatic_complexity": 1,
             "parameter_count": 2,
-            "length_lines": 12,
-            "max_line_width": 76,
+            "length_lines": 14,
+            "max_line_width": 65,
             "generic_name": false,
             "swallowed_errors": 0,
             "magic_numbers": 0,
@@ -261469,7 +261936,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "AB5F-D03C-3DAB-B025",
+          "stamp": "7103-FE9B-9600-EC49",
           "children": []
         },
         {
@@ -261478,15 +261945,15 @@
           "path": "host_tests/storage_shell/littlefs_volume_tests.cpp",
           "language": "cpp",
           "lines": [
-            200,
-            207
+            240,
+            247
           ],
-          "sha256": "7127741ce11dba3ff7ae37a8941b7c603bda97751ebff73bfdedca261142c433",
+          "sha256": "9af7e6b606c37d4b424a9e7d184bcf6e8925af37f4612549eb9339d37e008a80",
           "metrics": {
             "cyclomatic_complexity": 1,
             "parameter_count": 2,
             "length_lines": 8,
-            "max_line_width": 69,
+            "max_line_width": 71,
             "generic_name": false,
             "swallowed_errors": 0,
             "magic_numbers": 0,
@@ -261504,7 +261971,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "03B5-92DA-C282-ED0B",
+          "stamp": "B09E-8F6D-C794-080B",
           "children": []
         },
         {
@@ -261513,8 +261980,8 @@
           "path": "host_tests/storage_shell/littlefs_volume_tests.cpp",
           "language": "cpp",
           "lines": [
-            210,
-            216
+            250,
+            256
           ],
           "sha256": "e790c097979b9b49f0f84af740238c381cce2539bfc4bef4ad144fcbb2a73b34",
           "metrics": {
@@ -265591,5 +266058,5 @@
       ]
     }
   ],
-  "certificate_id": "2293-6F5C-A20A-9BF5"
+  "certificate_id": "CBDF-23E3-5FF1-0373"
 }

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2A19-FC9A-BF07-B850
+// uses-cert: stamp-file GOLD 776A-EB1B-FA16-94B6
 /// @file
 /// Stand-in for the filesystem volume: it records the calls and can be told
 /// to fail them.
@@ -28,8 +28,20 @@ struct FsCall {
     bool operator==(const FsCall&) const = default;
 };
 
+/// What the looks at the content saw and answer.
+// uses-cert: stamp GOLD A5BE-6253-BB53-1376
+struct FsLook {
+    /// Targets looked at, in order.
+    std::vector<storage::FsTarget> seen;
+    /// Runs inside content, when set.
+    std::function<void()> during;
+    /// What content answers: written, unless a test says blank.
+    platform::PlatformResult<storage::FsContent> result{
+        storage::FsContent::Written};
+};
+
 /// Volume that records each call and fails the ones it is told to.
-// uses-cert: stamp GOLD A636-0045-C06E-83A2
+// uses-cert: stamp GOLD BECE-AA8E-7A8F-3C3D
 class FakeFsVolume final : public storage::IFsVolume {
 public:
     /// Records the mount and answers mountResult.
@@ -53,6 +65,18 @@ public:
         return formatResult;
     }
 
+    /// Records the look and answers look.result.
+    // uses-cert: stamp GOLD 82F0-0D8B-8E3A-CFD6
+    [[nodiscard]] platform::PlatformResult<storage::FsContent> content(
+        storage::FsTarget target) override
+    {
+        look.seen.push_back(target);
+        if (look.during) {
+            look.during();
+        }
+        return look.result;
+    }
+
     /// Answers usageResult.
     // uses-cert: stamp GOLD 779C-97BE-16C0-3EE2
     [[nodiscard]] platform::PlatformResult<storage::FsUsage> usage()
@@ -61,6 +85,8 @@ public:
         return usageResult;
     }
 
+    /// The looks at the content.
+    FsLook look;
     /// The calls, in order.
     std::vector<FsCall> calls;
     /// What the next mounts answer.

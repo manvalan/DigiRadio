@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DA44-EF01-36B9-E685
+// uses-cert: stamp-file GOLD F032-16A0-C546-BA52
 /// @file
 /// The esp_littlefs and esp_flash calls of the volume.
 ///
@@ -30,7 +30,7 @@ bool onExternalChip(const esp_partition_t* partition) noexcept
 
 }  // namespace
 
-// uses-cert: stamp GOLD E02D-927D-4313-0102
+// uses-cert: stamp GOLD 2486-15BA-57AE-7583
 platform::PlatformResult<core::FlashRegion> IdfLittleFsApi::extent(
     const storage::PartitionHandle& partition) const
 {
@@ -47,7 +47,22 @@ platform::PlatformResult<core::FlashRegion> IdfLittleFsApi::extent(
     return *region;
 }
 
-// uses-cert: stamp GOLD 0EB8-08B1-D6C8-73FB
+// uses-cert: stamp GOLD 300A-7547-4BEF-3F4F
+platform::PlatformStatus IdfLittleFsApi::read(
+    const storage::PartitionHandle& partition, core::FlashOffset at,
+    std::span<std::uint8_t> out) const
+{
+    const esp_partition_t* part = idfPartition(partition);
+    if (!onExternalChip(part)) {
+        return std::unexpected{platform::PlatformError::Denied};
+    }
+    return idfStatus(esp_flash_read(
+        part->flash_chip, out.data(),
+        static_cast<std::uint32_t>(at.fromOrigin().value()),
+        static_cast<std::uint32_t>(out.size())));
+}
+
+// uses-cert: stamp GOLD 3E92-6D66-C872-0192
 platform::PlatformStatus IdfLittleFsApi::erase(
     const storage::PartitionHandle& partition, const core::FlashRegion& block)
 {
@@ -61,7 +76,7 @@ platform::PlatformStatus IdfLittleFsApi::erase(
         static_cast<std::uint32_t>(block.length().value())));
 }
 
-// uses-cert: stamp GOLD BABC-9AC7-1E54-3F4F
+// uses-cert: stamp GOLD 1BB5-C465-04E8-34A8
 platform::PlatformStatus IdfLittleFsApi::mount(
     const storage::PartitionHandle& partition)
 {
@@ -72,7 +87,7 @@ platform::PlatformStatus IdfLittleFsApi::mount(
     return idfStatus(esp_vfs_littlefs_register(&config));
 }
 
-// uses-cert: stamp GOLD 0CA7-D476-5498-DCF8
+// uses-cert: stamp GOLD CABE-041B-5F91-3348
 platform::PlatformStatus IdfLittleFsApi::unmount(
     const storage::PartitionHandle& partition)
 {
@@ -80,7 +95,7 @@ platform::PlatformStatus IdfLittleFsApi::unmount(
         esp_vfs_littlefs_unregister_partition(idfPartition(partition)));
 }
 
-// uses-cert: stamp GOLD 20CF-E615-5BD8-13D8
+// uses-cert: stamp GOLD F15B-E1B2-E33C-B85C
 platform::PlatformResult<storage::FsUsage> IdfLittleFsApi::usage(
     const storage::PartitionHandle& partition) const
 {

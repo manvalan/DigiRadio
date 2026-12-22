@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7C93-8000-E80B-CB9D
+// uses-cert: stamp-file GOLD 7639-68A7-112A-727D
 /// @file
 /// Seam to the board filesystem: where it can live and what can be done
 /// with it. The shell over the real filesystem implements it.
@@ -79,7 +79,7 @@ private:
 };
 
 /// Filesystem volume on one of the targets.
-// uses-cert: stamp GOLD CAD4-77B4-F66C-4E3E
+// uses-cert: stamp GOLD 1448-E694-C33F-1EB1
 class IFsVolume {
 public:
     /// Implementations are released through this interface.
@@ -94,6 +94,11 @@ public:
     /// block at a time and yielding between blocks. It leaves the target
     /// unmounted, also when it was mounted or when it fails.
     [[nodiscard]] virtual platform::PlatformStatus format(
+        FsTarget target) = 0;
+
+    /// Looks at the sampled zones of the target. It reads and never
+    /// writes; a target that cannot be read is an error.
+    [[nodiscard]] virtual platform::PlatformResult<FsContent> content(
         FsTarget target) = 0;
 
     /// Room of the mounted volume; fails while nothing is mounted.

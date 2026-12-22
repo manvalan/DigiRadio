@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7CF0-6D68-E3E5-3805
+// uses-cert: stamp-file GOLD 5466-6062-E60D-4B3F
 /// @file
 /// The volume of the filesystem over esp_littlefs on U3.
 #pragma once
@@ -29,7 +29,7 @@ struct LittleFsParts {
 
 /// IFsVolume on U3. Calls are serialised by the caller (FsService). It
 /// never formats on its own.
-// uses-cert: stamp GOLD E5E1-B8CC-746F-2BA6
+// uses-cert: stamp GOLD 0A6C-F9A3-23FB-D731
 class LittleFsVolume final : public storage::IFsVolume {
 public:
     /// Build it after the probe: only an ID read from an idle U3 is kept,
@@ -44,6 +44,10 @@ public:
     /// then writes an empty filesystem. An update stops it with
     /// OtaInProgress, also between two blocks.
     [[nodiscard]] platform::PlatformStatus format(
+        storage::FsTarget target) override;
+
+    /// Samples U3 as storage::sampledContent says.
+    [[nodiscard]] platform::PlatformResult<storage::FsContent> content(
         storage::FsTarget target) override;
 
     [[nodiscard]] platform::PlatformResult<storage::FsUsage> usage()

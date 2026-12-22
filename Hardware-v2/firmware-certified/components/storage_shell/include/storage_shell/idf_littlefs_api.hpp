@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5AD0-F808-8E4C-B095
+// uses-cert: stamp-file GOLD 2000-6D9F-C288-47EB
 /// @file
 /// ILittleFsApi over esp_littlefs and esp_flash. Compiled for the target
 /// only; formatEmpty is in littlefs_volume.cpp.
@@ -9,11 +9,15 @@
 namespace storage_shell {
 
 /// The calls as ESP-IDF and esp_littlefs offer them.
-// uses-cert: stamp GOLD A74D-CE63-88C2-D25F
+// uses-cert: stamp GOLD 7C8E-490C-A059-8982
 class IdfLittleFsApi final : public ILittleFsApi {
 public:
     [[nodiscard]] platform::PlatformResult<core::FlashRegion> extent(
         const storage::PartitionHandle& partition) const override;
+
+    [[nodiscard]] platform::PlatformStatus read(
+        const storage::PartitionHandle& partition, core::FlashOffset at,
+        std::span<std::uint8_t> out) const override;
 
     [[nodiscard]] platform::PlatformStatus erase(
         const storage::PartitionHandle& partition,
