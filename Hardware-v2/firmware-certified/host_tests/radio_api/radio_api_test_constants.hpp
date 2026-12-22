@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7CEE-ABCA-1672-EC3B
+// uses-cert: stamp-file GOLD B872-DE0F-FCEB-B5E5
 /// @file
 /// Sample values of the radio adapter tests. Every value is synthetic.
 #pragma once
@@ -33,9 +33,5 @@ constexpr std::int16_t kFreqOffPpm = -4;
 /// DAB measure.
 constexpr std::uint8_t kCnr = 14;
 constexpr std::uint8_t kFicQuality = 98;
-
-/// Requests of a list that had to be loaded first, and of a play after it.
-constexpr std::size_t kLoadedListRequests = 3;
-constexpr std::size_t kPlayAfterLoadRequests = 4;
 
 }  // namespace radio_api_test
