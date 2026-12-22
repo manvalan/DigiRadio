@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 960A-1240-1367-180B
+// uses-cert: stamp-file GOLD 5616-656C-8142-A398
 /// @file
 /// The whole radio over the seams of the board.
 #pragma once
@@ -26,7 +26,7 @@ namespace radio_shell {
 /// crystal records once (the NVS must be initialised, and no other task may
 /// be using the bus of the EEPROM); no line and no bus of the chip is
 /// touched until a command finds the analog side on.
-// uses-cert: stamp GOLD 6D4C-1187-7A89-A3A4
+// uses-cert: stamp GOLD 7A72-2AEA-FE4B-89E3
 class RadioStack final {
 public:
     /// The seams must outlive the stack.
@@ -50,6 +50,9 @@ public:
 
     /// The spectrum port of the HTTP layer.
     [[nodiscard]] api::ISpectrum& spectrum() noexcept;
+
+    /// The published scan data, for the health section of the scans.
+    [[nodiscard]] const radio::IScanSource& scans() const noexcept;
 
     /// The loop of the radio task, for start() and for the host tests.
     [[nodiscard]] RadioTask& task() noexcept;

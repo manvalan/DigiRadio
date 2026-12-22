@@ -3,6 +3,6 @@ idf_component_register(
     SRCS "src/health_member.cpp" "src/store_member.cpp"
          "src/xtal_member.cpp"
          "src/radio_health_section.cpp"
-         "src/radio_health_bridge.cpp"
+         "src/radio_health_bridge.cpp" "src/scan_health_section.cpp"
     INCLUDE_DIRS "include"
     REQUIRES boot_core radio_core)
