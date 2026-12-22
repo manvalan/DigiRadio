@@ -13,7 +13,7 @@
 namespace platform_shell {
 
 /// One GPIO of the ESP32. Compiled for the target only.
-// uses-cert: stamp GOLD 1BCE-97DF-FF6E-06BA
+// uses-cert: stamp GOLD 7232-C8E9-B01B-DA54
 class IdfGpioPin final : public platform::IGpioPin {
 public:
     /// Names the GPIO without touching the hardware.

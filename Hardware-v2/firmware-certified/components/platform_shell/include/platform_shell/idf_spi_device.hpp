@@ -16,7 +16,7 @@ namespace platform_shell {
 
 /// One device on an SPI bus, driven by the ESP-IDF master driver in full
 /// duplex. Compiled for the target only.
-// uses-cert: stamp GOLD ED2B-38E9-7780-F7AD
+// uses-cert: stamp GOLD D887-9E85-EF20-1866
 class IdfSpiDevice final : public platform::ISpiDevice {
 public:
     /// Uses a device already added to its bus. The caller keeps the

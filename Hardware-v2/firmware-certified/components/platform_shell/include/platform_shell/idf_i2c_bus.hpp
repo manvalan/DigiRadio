@@ -29,7 +29,7 @@ struct I2cBusPins {
 /// The I2C bus on controller 0, driven by the ESP-IDF master driver.
 /// Each transfer adds its device to the bus and removes it afterwards.
 /// Compiled for the target only.
-// uses-cert: stamp GOLD 8CB4-A411-FF05-1815
+// uses-cert: stamp GOLD 263F-F2D2-CAC2-0F01
 class IdfI2cBus final : public platform::II2cBus {
 public:
     /// Creates the bus on the pins, without internal pull-ups because the

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8246-7EB3-2155-979E
+// uses-cert: stamp-file GOLD 136B-C510-C736-4593
 /// @file
 /// ESP-IDF forwarder of one SPI device.
 
@@ -18,7 +18,7 @@
 
 namespace platform_shell {
 
-// uses-cert: stamp GOLD B238-66D2-E7FF-2659
+// uses-cert: stamp GOLD B3DC-DF59-ACC6-C210
 platform::PlatformResult<core::Size<core::bytes>> IdfSpiDevice::transfer(
     std::span<const std::uint8_t> out, std::span<std::uint8_t> in)
 {
@@ -30,7 +30,9 @@ platform::PlatformResult<core::Size<core::bytes>> IdfSpiDevice::transfer(
     // A null buffer, not a zero rxlength, is what tells ESP-IDF to store
     // nothing: it reads a zero rxlength as "as long as length".
     transaction.rx_buffer = in.empty() ? nullptr : in.data();
-    return statusOf(spi_device_polling_transmit(device_, &transaction))
+    const esp_err_t code =
+        spi_device_polling_transmit(device_, &transaction);
+    return statusOf(espCodeOf(code))
         .transform(
             [received] { return platform::byteCount(received); });
 }

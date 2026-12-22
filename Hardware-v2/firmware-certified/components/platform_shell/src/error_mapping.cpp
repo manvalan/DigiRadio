@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 845A-3A25-FEFD-623D
+// uses-cert: stamp-file GOLD 999F-3DAB-5C30-F5FE
 /// @file
 /// Translation of ESP-IDF results into the board results.
 
@@ -13,21 +13,21 @@
 
 namespace platform_shell {
 
-// uses-cert: stamp GOLD 34D6-42B9-D15A-6F31
-platform::PlatformError toPlatformError(int espCode) noexcept
+// uses-cert: stamp GOLD 13B4-AF57-8473-9A90
+platform::PlatformError toPlatformError(EspCode espCode) noexcept
 {
     auto error = platform::PlatformError::Driver;
     switch (espCode) {
-    case kEspCodeTimeout:
+    case EspCode::Timeout:
         error = platform::PlatformError::Timeout;
         break;
-    case kEspCodeNotFound:
+    case EspCode::NotFound:
         error = platform::PlatformError::Nack;
         break;
-    case kEspCodeInvalidArg:
+    case EspCode::InvalidArg:
         error = platform::PlatformError::BadArgument;
         break;
-    case kEspCodeInvalidState:
+    case EspCode::InvalidState:
         error = platform::PlatformError::Busy;
         break;
     default:
@@ -36,31 +36,31 @@ platform::PlatformError toPlatformError(int espCode) noexcept
     return error;
 }
 
-// uses-cert: stamp GOLD A785-4B34-B2F7-72DF
+// uses-cert: stamp GOLD 5229-3E9C-0FE9-2EF0
 platform::PlatformError classifyFailedTransfer(
-    int transferCode, int probeCode) noexcept
+    EspCode transferCode, EspCode probeCode) noexcept
 {
-    if (transferCode != kEspCodeInvalidResponse) {
+    if (transferCode != EspCode::InvalidResponse) {
         return toPlatformError(transferCode);
     }
-    if (probeCode == kEspCodeOk) {
+    if (probeCode == EspCode::Ok) {
         return platform::PlatformError::Driver;
     }
     return toPlatformError(probeCode);
 }
 
-// uses-cert: stamp GOLD 61C9-8846-63F2-E9DC
-platform::PlatformStatus statusOf(int espCode) noexcept
+// uses-cert: stamp GOLD 96FB-B849-FDBA-8D63
+platform::PlatformStatus statusOf(EspCode espCode) noexcept
 {
-    if (espCode != kEspCodeOk) {
+    if (espCode != EspCode::Ok) {
         return std::unexpected(toPlatformError(espCode));
     }
     return {};
 }
 
-// uses-cert: stamp GOLD 32FD-2073-C4E8-BBBF
+// uses-cert: stamp GOLD 045B-6B0C-8E9D-CCDF
 platform::PlatformResult<core::Size<core::bytes>> sentBytes(
-    int count) noexcept
+    std::int32_t count) noexcept
 {
     if (count < 0) {
         return std::unexpected(platform::PlatformError::Driver);
@@ -68,9 +68,9 @@ platform::PlatformResult<core::Size<core::bytes>> sentBytes(
     return core::Size<core::bytes>(count);
 }
 
-// uses-cert: stamp GOLD 22A4-C3BB-5400-4B18
+// uses-cert: stamp GOLD 2902-8D40-51B9-48B9
 platform::PlatformResult<core::Size<core::bytes>> receivedBytes(
-    int count) noexcept
+    std::int32_t count) noexcept
 {
     if (count == 0) {
         return std::unexpected(platform::PlatformError::Timeout);

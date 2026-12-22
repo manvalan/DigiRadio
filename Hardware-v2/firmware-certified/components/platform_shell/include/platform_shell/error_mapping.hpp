@@ -1,20 +1,29 @@
-// uses-cert: stamp-file GOLD 8827-A9DF-1895-4267
+// uses-cert: stamp-file GOLD 593E-70D0-653A-9689
 /// @file
 /// Turns the raw results of ESP-IDF calls into the results of the board
 /// interfaces. No ESP-IDF header is needed, so it is tested on the host.
 #pragma once
 
 #include <cstddef>
+#include <cstdint>
 
 #include "core/quantity.hpp"
 #include "platform/platform_error.hpp"
+#include "platform_shell/esp_code_constants.hpp"
 
 namespace platform_shell {
+
+/// The code of an ESP-IDF call, typed where it enters the firmware.
+// uses-cert: stamp GOLD 3CB5-256A-76D9-D6BF
+[[nodiscard]] constexpr EspCode espCodeOf(std::int32_t raw) noexcept
+{
+    return static_cast<EspCode>(raw);
+}
 
 /// Error that stands for a failed ESP-IDF code. A code with no meaning of
 /// its own, ESP_FAIL included, is a Driver error. So is
 /// ESP_ERR_INVALID_RESPONSE: alone it does not say what went wrong.
-[[nodiscard]] platform::PlatformError toPlatformError(int espCode) noexcept;
+[[nodiscard]] platform::PlatformError toPlatformError(EspCode espCode) noexcept;
 
 /// Error of a failed I2C transfer. A transfer that ended with
 /// ESP_ERR_INVALID_RESPONSE is told apart by the code of a probe of the
@@ -23,19 +32,19 @@ namespace platform_shell {
 /// other transfer code maps through toPlatformError and the probe code is
 /// ignored.
 [[nodiscard]] platform::PlatformError classifyFailedTransfer(
-    int transferCode, int probeCode) noexcept;
+    EspCode transferCode, EspCode probeCode) noexcept;
 
 /// Outcome of a command that returned the ESP-IDF code.
-[[nodiscard]] platform::PlatformStatus statusOf(int espCode) noexcept;
+[[nodiscard]] platform::PlatformStatus statusOf(EspCode espCode) noexcept;
 
 /// Bytes sent, from the count a UART write returned: a negative count is a
 /// Driver error.
 [[nodiscard]] platform::PlatformResult<core::Size<core::bytes>> sentBytes(
-    int count) noexcept;
+    std::int32_t count) noexcept;
 
 /// Bytes received, from the count a UART read returned: no byte is a
 /// Timeout and a negative count is a Driver error.
 [[nodiscard]] platform::PlatformResult<core::Size<core::bytes>> receivedBytes(
-    int count) noexcept;
+    std::int32_t count) noexcept;
 
 }  // namespace platform_shell

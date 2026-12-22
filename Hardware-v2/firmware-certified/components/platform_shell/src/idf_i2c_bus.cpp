@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3A5A-9F69-2D30-3760
+// uses-cert: stamp-file GOLD 71C8-E46C-6A26-6D5D
 /// @file
 /// ESP-IDF forwarders of the I2C bus.
 
@@ -22,12 +22,14 @@
 namespace platform_shell {
 
 // The host build repeats the ESP-IDF codes; the target build checks them.
-static_assert(kEspCodeOk == ESP_OK && kEspCodeFail == ESP_FAIL);
-static_assert(kEspCodeInvalidArg == ESP_ERR_INVALID_ARG);
-static_assert(kEspCodeInvalidState == ESP_ERR_INVALID_STATE);
-static_assert(kEspCodeNotFound == ESP_ERR_NOT_FOUND);
-static_assert(kEspCodeTimeout == ESP_ERR_TIMEOUT);
-static_assert(kEspCodeInvalidResponse == ESP_ERR_INVALID_RESPONSE);
+static_assert(EspCode::Ok == espCodeOf(ESP_OK));
+static_assert(EspCode::Fail == espCodeOf(ESP_FAIL));
+static_assert(EspCode::InvalidArg == espCodeOf(ESP_ERR_INVALID_ARG));
+static_assert(EspCode::InvalidState == espCodeOf(ESP_ERR_INVALID_STATE));
+static_assert(EspCode::NotFound == espCodeOf(ESP_ERR_NOT_FOUND));
+static_assert(EspCode::Timeout == espCodeOf(ESP_ERR_TIMEOUT));
+static_assert(
+    EspCode::InvalidResponse == espCodeOf(ESP_ERR_INVALID_RESPONSE));
 
 namespace {
 
@@ -100,12 +102,13 @@ platform::PlatformResult<core::Size<core::bytes>> bytesRead(
 
 }  // namespace
 
-// uses-cert: stamp GOLD 1B15-261B-2562-14FE
+// uses-cert: stamp GOLD 8C81-F097-D01E-B972
 platform::PlatformResult<IdfI2cBus> IdfI2cBus::open(const I2cBusPins& pins)
 {
     const i2c_master_bus_config_t config = busConfig(pins);
     i2c_master_bus_handle_t bus = nullptr;
-    const auto created = statusOf(i2c_new_master_bus(&config, &bus));
+    const auto created = statusOf(
+        espCodeOf(i2c_new_master_bus(&config, &bus)));
     if (!created) {
         return std::unexpected(created.error());
     }
@@ -119,12 +122,12 @@ IdfI2cBus::~IdfI2cBus()
     static_cast<void>(i2c_del_master_bus(bus_));
 }
 
-// uses-cert: stamp GOLD 4069-5FC6-EBF6-8E0A
+// uses-cert: stamp GOLD DB28-DEFA-3093-874E
 platform::PlatformStatus IdfI2cBus::probe(
     core::I2cAddress address, platform::I2cTimeout timeout)
 {
-    return statusOf(i2c_master_probe(
-        bus_, address.value().value(), millisecondsOf(timeout)));
+    return statusOf(espCodeOf(i2c_master_probe(
+        bus_, address.value().value(), millisecondsOf(timeout))));
 }
 
 // uses-cert: stamp GOLD 20EB-FBA0-D4C4-8800
@@ -168,7 +171,7 @@ platform::PlatformResult<core::Size<core::bytes>> IdfI2cBus::writeRead(
         exchange.reply.size());
 }
 
-// uses-cert: stamp GOLD 0546-25CE-D0E7-C655
+// uses-cert: stamp GOLD 65DF-92BC-B0B9-F2E9
 platform::PlatformStatus IdfI2cBus::transferStatus(
     esp_err_t code, core::I2cAddress address, platform::I2cTimeout timeout)
 {
@@ -180,7 +183,8 @@ platform::PlatformStatus IdfI2cBus::transferStatus(
         probed = i2c_master_probe(
             bus_, address.value().value(), millisecondsOf(timeout));
     }
-    return std::unexpected(classifyFailedTransfer(code, probed));
+    return std::unexpected(classifyFailedTransfer(
+        espCodeOf(code), espCodeOf(probed)));
 }
 
 }  // namespace platform_shell
