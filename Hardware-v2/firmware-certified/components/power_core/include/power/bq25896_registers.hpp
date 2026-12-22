@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 31CB-5834-7E73-0A04
+// uses-cert: stamp-file GOLD E84E-BDE7-4D72-93AD
 /// @file
 /// Register addresses, fields and safe values of the BQ25896 charger, from
 /// TI datasheet SLUSC76. This file holds values only, so that every number
@@ -8,6 +8,7 @@
 #include <cstdint>
 
 #include "core/ids.hpp"
+#include "core/quantity.hpp"
 
 namespace power {
 
@@ -38,15 +39,15 @@ constexpr ChargerByte kSysMinMask{0x0E};
 constexpr ChargerByte kMinVbatMask{0x01};
 /// Charge, boost, watchdog-reset and load bits of REG03 (p.36).
 constexpr ChargerByte kChargeConfigMask{0xF0};
-/// SYS_MIN voltage of code 0, in mV (p.36).
-constexpr std::uint32_t kSysMinBaseMv = 3000;
-/// SYS_MIN voltage of one code step, in mV (p.36).
-constexpr std::uint32_t kSysMinStepMv = 100;
-/// Lowest system voltage the board is set to, in mV.
-constexpr std::uint32_t kSafeSysMinMv = 3700;
-/// SYS_MIN code of kSafeSysMinMv.
-constexpr std::uint8_t kSafeSysMinCode =
-    (kSafeSysMinMv - kSysMinBaseMv) / kSysMinStepMv;
+/// SYS_MIN voltage of code 0, (p.36).
+constexpr core::Voltage<core::mV> kSysMinBase{3000};
+/// SYS_MIN voltage of one code step, (p.36).
+constexpr core::Voltage<core::mV> kSysMinStep{100};
+/// Lowest system voltage the board is set to.
+constexpr core::Voltage<core::mV> kSafeSysMin{3700};
+/// SYS_MIN code of kSafeSysMin.
+constexpr std::uint8_t kSafeSysMinCode = static_cast<std::uint8_t>(
+    (kSafeSysMin - kSysMinBase).value() / kSysMinStep.value());
 
 // REG04, p.37: fast charge current.
 
@@ -56,10 +57,10 @@ constexpr ChargerRegister kRegChargeCurrent{0x04};
 constexpr ChargerByte kIchgMask{0x7F};
 /// EN_PUMPX bit of REG04, to be left as it is (p.37).
 constexpr ChargerByte kEnPumpxMask{0x80};
-/// Charge current of one ICHG step, in mA (p.37).
-constexpr std::uint32_t kIchgStepMa = 64;
-/// Highest charge current the board allows, in mA.
-constexpr std::uint32_t kMaxChargeMa = 1024;
+/// Charge current of one ICHG step, (p.37).
+constexpr core::Current<core::mA> kIchgStep{64};
+/// Highest charge current the board allows.
+constexpr core::Current<core::mA> kMaxCharge{1024};
 
 // REG07, p.40: charge timer and watchdog.
 

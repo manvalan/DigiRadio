@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AA8A-D69F-355A-DA07
+// uses-cert: stamp-file GOLD FC70-7D88-32C6-3AC5
 /// @file
 /// Host tests of the start-up order of the power chapter.
 
@@ -127,14 +127,14 @@ struct LoggedDomain {
 };
 
 /// A boot over the logged domain and a logged charger.
-// uses-cert: stamp GOLD DCFC-1168-21A0-E248
+// uses-cert: stamp GOLD 6013-7295-841C-9DA6
 struct BootRig {
     LoggedDomain domain;
     LoggingBus bus{domain.log};
     power::Bq25896 charger{bus};
     power::PowerBoot boot{
         {domain.gate, charger,
-         *power::ChargeLimit::fromMilliamps(power::kMaxChargeMa)}};
+         *power::ChargeLimit::make(power::kMaxCharge)}};
 };
 
 }  // namespace

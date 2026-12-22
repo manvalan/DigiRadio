@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 64F5-2441-D8F2-4FDC
+// uses-cert: stamp-file GOLD 89B6-EAD5-46C1-E307
 /// @file
 /// Values that the power tests use. The tests name every number here, so
 /// that no literal other than 0, 1 and 2 appears in a test source.
@@ -14,15 +14,15 @@ constexpr std::uint8_t kExpectedMaxChargeCode = 16;
 /// SYS_MIN code of 3.7 V.
 constexpr std::uint8_t kExpectedSysMinCode = 7;
 /// Highest charge current the board allows, in mA.
-constexpr std::uint32_t kExpectedMaxChargeMa = 1024;
+constexpr std::int32_t kExpectedMaxChargeMa = 1024;
 /// One mA more than the board allows.
-constexpr std::uint32_t kAboveMaxChargeMa = 1025;
+constexpr std::int32_t kAboveMaxChargeMa = 1025;
 /// The chip default charge current, in mA.
-constexpr std::uint32_t kChipDefaultChargeMa = 2048;
+constexpr std::int32_t kChipDefaultChargeMa = 2048;
 /// One charge step, in mA.
-constexpr std::uint32_t kOneStepMa = 64;
+constexpr std::int32_t kOneStepMa = 64;
 /// One mA less than a charge step.
-constexpr std::uint32_t kBelowOneStepMa = 63;
+constexpr std::int32_t kBelowOneStepMa = 63;
 /// REG04 byte after chip reset: 2048 mA.
 constexpr std::uint8_t kResetChargeByte = 0x20;
 /// REG07 byte after chip reset: watchdog 40 s.

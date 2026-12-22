@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9236-CD4E-CC28-6E36
+// uses-cert: stamp-file GOLD DC15-4B0B-E5C6-518C
 /// @file
 /// Host tests of the BQ25896 register values.
 
@@ -7,18 +7,18 @@
 #include "power/bq25896_registers.hpp"
 #include "power_core_test_constants.hpp"
 
-// uses-cert: stamp GOLD 2C29-38ED-2540-FB31
+// uses-cert: stamp GOLD C356-FB08-4F5D-CEC2
 TEST(Bq25896Registers, MaxChargeIsSixteenSteps)
 {
-    EXPECT_EQ(power::kMaxChargeMa / power::kIchgStepMa,
+    EXPECT_EQ(power::kMaxCharge.value() / power::kIchgStep.value(),
               power_test::kExpectedMaxChargeCode);
 }
 
-// uses-cert: stamp GOLD 198E-EDED-E6F2-8410
+// uses-cert: stamp GOLD 470A-5DB4-799F-F799
 TEST(Bq25896Registers, SafeSysMinIsCodeSeven)
 {
-    EXPECT_EQ((power::kSafeSysMinMv - power::kSysMinBaseMv) /
-                  power::kSysMinStepMv,
+    EXPECT_EQ((power::kSafeSysMin - power::kSysMinBase).value() /
+                  power::kSysMinStep.value(),
               power_test::kExpectedSysMinCode);
     EXPECT_EQ(power::kSafeSysMinCode, power_test::kExpectedSysMinCode);
 }

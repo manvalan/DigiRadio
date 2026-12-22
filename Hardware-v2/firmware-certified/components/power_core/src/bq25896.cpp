@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D3EE-E2F2-EE3E-953D
+// uses-cert: stamp-file GOLD 3207-24F3-398C-2F0D
 /// @file
 /// Safe charge configuration of the BQ25896.
 #include "power/bq25896.hpp"
@@ -58,11 +58,11 @@ platform::PlatformResult<FaultReading> Bq25896::readFaults()
     return FaultReading{latched->value(), current->value()};
 }
 
-// uses-cert: stamp GOLD 1A1E-27C7-3BA1-B6F6
+// uses-cert: stamp GOLD 4EAF-5321-AD18-9676
 platform::PlatformStatus Bq25896::applySafeSettings(const ChargeLimit& limit)
 {
     const FieldWrite current = FieldWrite::within(
-        kRegChargeCurrent, kIchgMask, ChargerByte{limit.ichgCode()});
+        kRegChargeCurrent, kIchgMask, limit.ichgCode());
     platform::PlatformStatus status = updateField(current);
     if (status.has_value()) {
         status = updateField(FieldWrite::within(

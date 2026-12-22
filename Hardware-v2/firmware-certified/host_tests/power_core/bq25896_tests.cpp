@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DA8F-2156-942B-C7D3
+// uses-cert: stamp-file GOLD 7FF6-E058-131E-A678
 /// @file
 /// Host tests of the safe charge configuration of the BQ25896.
 
@@ -19,12 +19,12 @@ using power_test::BusFaults;
 using power_test::RecordingI2cBus;
 
 /// Runs the safe configuration with the highest current the board allows.
-// uses-cert: stamp GOLD 7666-86CB-832F-B828
+// uses-cert: stamp GOLD 72B5-28D5-675F-7925
 platform::PlatformResult<power::StartupReport> configure(
     platform::II2cBus& bus)
 {
     const auto limit =
-        power::ChargeLimit::fromMilliamps(power::kMaxChargeMa);
+        power::ChargeLimit::make(power::kMaxCharge);
     power::Bq25896 charger{bus};
     return charger.configureSafeCharge(*limit);
 }
