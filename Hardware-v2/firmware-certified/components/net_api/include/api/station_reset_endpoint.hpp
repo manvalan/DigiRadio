@@ -12,7 +12,7 @@ namespace api {
 /// POST /api/stations/reset with {"confirm":"erase-stations"}: replaces an
 /// unreadable list with an empty one. 400 invalid_json or not_confirmed
 /// before the port is asked; the port's refusals as api/station_answers.hpp.
-// uses-cert: stamp GOLD 06D8-BA7E-7836-5216
+// uses-cert: stamp GOLD 7F0A-0C72-15C2-CA0A
 class StationsResetEndpoint final : public boot::IEndpoint {
 public:
     /// Uses the port and the gate, which must outlive the endpoint.

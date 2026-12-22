@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 58CE-4F14-E467-9449
+// uses-cert: stamp-file GOLD 2BC6-5F9A-27FA-9806
 /// @file
 /// Host tests of the audio controls: volume ramp, mute and source.
 
@@ -23,7 +23,7 @@
 namespace {
 
 /// The controls on fake ports, on a chip with the export volume.
-// uses-cert: stamp GOLD 8D59-DE1D-C8B1-8233
+// uses-cert: stamp GOLD 1F7C-3551-5922-A12B
 struct Bench {
     /// Shared call log.
     dsp::fakes::CallLog log;
@@ -32,7 +32,7 @@ struct Bench {
     /// Recording delay.
     dsp::fakes::FakeDelay delay{log};
     /// Core that runs until stopped.
-    dsp::fakes::FakeRunState run;
+    dsp::fakes::FakeCoreProbe run;
     /// Controls under test.
     dsp::AudioControls controls{{bus, delay, run}};
 
@@ -164,11 +164,11 @@ TEST(AudioVolume, RampUpReachesZeroDb)
 }
 
 /// Above 0 dB and NaN are refused without a write.
-// uses-cert: stamp GOLD EF0B-873D-DEC5-434A
-TEST(AudioVolume, AboveZeroAndNanAreRefused)
+// uses-cert: stamp GOLD 4475-91E3-59D0-C07F
+TEST(AudioVolume, AboveTheTopAndNanAreRefused)
 {
     Bench bench;
-    for (const double db : {dsp::test::kAboveFullDb,
+    for (const double db : {dsp::test::kAboveTopDb,
                             std::numeric_limits<double>::quiet_NaN(),
                             std::numeric_limits<double>::infinity()}) {
         const auto done = bench.controls.setVolume(db);
@@ -456,4 +456,16 @@ TEST(AudioSource, RouteNeedsARunningCore)
     ASSERT_FALSE(done);
     EXPECT_EQ(done.error(), dsp::DspError::CoreNotRunning);
     EXPECT_TRUE(bench.log.empty());
+}
+
+/// +12 dB, the top of the app's range, is written and read back.
+// uses-cert: stamp GOLD 72A8-7BF2-EA6A-31CF
+TEST(AudioVolume, TheTopIsTwelveDb)
+{
+    Bench bench;
+    ASSERT_TRUE(bench.controls.setVolume(dsp::test::kTopDb));
+    EXPECT_EQ(leftVolume(bench).back(), wordFor(dsp::test::kTopDb));
+    const auto held = bench.controls.settings();
+    ASSERT_TRUE(held);
+    EXPECT_EQ(held->volumeDb, dsp::test::kTopDb);
 }
