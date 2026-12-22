@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 410C-4F66-2A39-E94E
+// uses-cert: stamp-file GOLD F259-07E9-44D5-9B9C
 /// @file
 /// Composition root of the boot path: the ESP-IDF seams, the boot classes and
 /// the order in which they are wired. Each group is built from the groups
@@ -34,6 +34,7 @@
 #include "boot/ota_endpoint.hpp"
 #include "boot/periodic_compose.hpp"
 #include "boot/recovery_endpoint.hpp"
+#include "boot/recovery_section.hpp"
 #include "boot/roaming_service.hpp"
 #include "boot_shell/board_health_source.hpp"
 #include "boot_shell/clock_adapter.hpp"
@@ -44,6 +45,7 @@
 #include "boot_shell/health_bridge.hpp"
 #include "boot_shell/health_probe.hpp"
 #include "boot_shell/http_server.hpp"
+#include "boot_shell/idf_app_api.hpp"
 #include "boot_shell/idf_boot_button.hpp"
 #include "boot_shell/idf_boot_control.hpp"
 #include "boot_shell/idf_boot_state_query.hpp"
@@ -78,8 +80,9 @@ namespace firmware {
 
 struct Foundations;
 
-/// ESP-IDF seams of the storage: OTA partitions, NVS, reset cause, restart.
-// uses-cert: stamp GOLD CCD8-CB67-D439-7863
+/// ESP-IDF seams of the storage: OTA partitions, NVS, reset cause, restart,
+/// running app.
+// uses-cert: stamp GOLD 0858-628B-F021-105D
 struct StorageSeams {
     /// OTA partition calls.
     boot_shell::IdfOtaApi ota;
@@ -87,6 +90,8 @@ struct StorageSeams {
     boot_shell::IdfNvsApi nvs;
     /// Reset cause of the chip.
     boot_shell::IdfResetApi reset;
+    /// Description of the running app.
+    boot_shell::IdfAppApi app;
     /// Blocking restart of the chip.
     boot_shell::IdfRestartApi chipRestart;
     /// Task creation of the restart task.
@@ -123,7 +128,7 @@ struct TimeSeams {
 
 /// Flash-backed state of the boot: slots, boot control, OTA sink, reset
 /// history with its guard, safe credentials and the BOOT button.
-// uses-cert: stamp GOLD FED8-B136-7641-0039
+// uses-cert: stamp GOLD DFCE-93F6-9E26-6180
 struct Persistence {
     /// Builds the state over the storage and radio seams.
     Persistence(StorageSeams& storage, RadioSeams& radio);
@@ -225,6 +230,17 @@ struct MaintenanceCrypto {
     ble_maint::HashPasswordCheck check;
 };
 
+/// What the start publishes for the health card.
+// uses-cert: stamp GOLD 99C5-FB36-3B64-C401
+struct StartStatus {
+    /// Whether the start found Wi-Fi credentials.
+    boot::CredentialPresenceCell wifiPresence;
+    /// Whether the network stack started.
+    boot::NetworkStackStatusCell stackStatus;
+    /// Whether a return to the safe image failed.
+    boot::SafeReturnStatusCell safeReturn;
+};
+
 // uses-cert: stamp GOLD 0281-4DBB-00DE-648E
 struct MaintenanceGuard {
     /// Builds the guard and the presence it reads, over the board clock.
@@ -239,7 +255,7 @@ struct MaintenanceGuard {
     ble_maint::PhysicalPresence presence;
 };
 
-// uses-cert: stamp GOLD 1AD6-1415-541D-E7EF
+// uses-cert: stamp GOLD FE42-803E-B218-79A1
 struct Maintenance {
     /// Builds the maintenance pieces over the storage, the persistence and
     /// the board clock.
@@ -256,10 +272,8 @@ struct Maintenance {
     ble_maint::BlePasswordEndpoint passwordEndpoint;
     /// Where the BLE is: written by its service, read by the health card.
     boot::BleStatusCell bleStatus;
-    /// Whether the start found Wi-Fi credentials: read by the health card.
-    boot::CredentialPresenceCell wifiPresence;
-    /// Whether the network stack started: read by the health card.
-    boot::NetworkStackStatusCell stackStatus;
+    /// What the start found and published: read by the health card.
+    StartStatus start;
 };
 
 /// The Bluetooth module as the rest of the board sees it: where it is, and
@@ -274,7 +288,7 @@ struct Bluetooth {
 
 /// HTTP side: the bridge the health route reads through, the three endpoints
 /// and the server that serves them.
-// uses-cert: stamp GOLD FA3A-E506-7020-4C1B
+// uses-cert: stamp GOLD 79D0-8F0C-C187-1EC4
 struct Web {
     /// Builds the endpoints and the server over the radio seams and the
     /// foundations: persistence, the roaming whose update state wraps the
@@ -283,6 +297,8 @@ struct Web {
 
     /// Health source the route reads; bound once the health source exists.
     boot_shell::HealthBridge bridge;
+    /// "recovery" section of the health route, which holds it.
+    boot::RecoverySection recoverySection;
     /// Health route, read-only.
     boot::HealthEndpoint healthEndpoint;
     /// Recovery route.
@@ -324,7 +340,7 @@ struct SupervisionParts {
 
 /// Decisions of the boot: the health source, the application, the stop
 /// condition of the loops, the confirm task and the Wi-Fi sampling task.
-// uses-cert: stamp GOLD 5B9E-062B-2E17-D5EC
+// uses-cert: stamp GOLD A931-0D37-A591-01C9
 struct Supervision {
     /// Builds the decisions over the parts they are given.
     explicit Supervision(SupervisionParts parts);
@@ -387,7 +403,7 @@ struct BleSideParts {
     Supervision& supervision;
 };
 
-// uses-cert: stamp GOLD F348-EC22-346F-441E
+// uses-cert: stamp GOLD A2B3-DD0B-1BDF-DFFD
 struct BleSide {
     /// Builds the BLE maintenance over the parts it is given.
     explicit BleSide(const BleSideParts& parts);
@@ -431,7 +447,8 @@ struct Board {
 
 /// Runs the boot: NVS first (never erased), then the start order, which
 /// records the boot before anything else, then the boot checks and the
-/// confirm task, unless the boot went to the safe image.
+/// confirm task, unless the boot went to the safe image; in minimal mode the
+/// checks and the confirm task are left out.
 void runBoot(Board& board);
 
 }  // namespace firmware

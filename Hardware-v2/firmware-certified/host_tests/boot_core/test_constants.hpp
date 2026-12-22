@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5358-EE35-C5B9-A549
+// uses-cert: stamp-file GOLD 5C4A-2488-1E5D-6E73
 /// @file
 /// Constants used only by the host tests of the boot core.
 #pragma once
@@ -67,5 +67,20 @@ constexpr auto kExpectedTaskPlaces =
     std::to_array<std::size_t>({kConfirmPlace, kWifiPlace, kBlePlace,
                                 kRadioPlace, kDspPlace, kBtPlace,
                                 kOutputPlace, kServicesPlace});
+
+/// A press that starts too late to complete inside the recovery window.
+constexpr core::Delay<core::ms> kLatePress{2500};
+
+/// Last sample of the recovery window, one poll before it closes.
+constexpr core::Delay<core::ms> kLastSamplePress{4980};
+
+/// Release of a late press, after the window has closed.
+constexpr core::Delay<core::ms> kReleaseAfterWindow{5500};
+
+/// Wait after which that release is confirmed by the debounce.
+constexpr core::Delay<core::ms> kReleaseSeen{5520};
+
+/// Longest the sampling of the button may last: window plus hold.
+constexpr core::Delay<core::ms> kExpectedSamplingLimit{8000};
 
 }  // namespace boot_test

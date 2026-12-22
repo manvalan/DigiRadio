@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E266-BC90-90B4-BEB5
+// uses-cert: stamp-file GOLD 346A-2E02-45C5-2EF0
 /// @file
 /// Start order of the boot path: wiring of the collaborators, no decisions
 /// of its own beyond the order in which they are asked.
@@ -20,6 +20,7 @@
 #include "boot/network_stack_status.hpp"
 #include "boot/no_credentials_policy.hpp"
 #include "boot/recovery_button_timeline.hpp"
+#include "boot/safe_return_status.hpp"
 #include "boot/self_test_source.hpp"
 #include "boot/slot_table.hpp"
 #include "boot/wifi.hpp"
@@ -27,12 +28,13 @@
 
 namespace boot {
 
-/// What the start order ended with: the normal boot, or a restart into the
-/// safe image that has already been requested.
-enum class StartOutcome { Continued, SafeRequested };
+/// What the start order ended with: the normal boot, a restart into the safe
+/// image that has already been requested, or the minimal mode, in which the
+/// board stays up without confirming the image and never restarts by itself.
+enum class StartOutcome { Continued, SafeRequested, MinimalMode };
 
 /// Collaborators of the recovery window and of the boot decision to safe.
-// uses-cert: stamp GOLD ACDF-C443-3496-AF7B
+// uses-cert: stamp GOLD B8E8-B883-5C9F-1DDD
 struct RecoveryServices {
     /// BOOT button sampled during the window.
     IButton& button;
@@ -42,6 +44,8 @@ struct RecoveryServices {
     ISlotTable& slots;
     /// Control that selects the slot and restarts the board.
     IBootControl& control;
+    /// Where a failed return to the safe image is published.
+    SafeReturnStatusCell& safeReturn;
 };
 
 /// Collaborators of the network start.
@@ -79,18 +83,20 @@ struct Services {
 /// Runs the start order: record the boot, sample the recovery button, apply
 /// the guard, start the stack, connect, serve. Confirmation runs later, through
 /// confirmTick().
-// uses-cert: stamp GOLD 8905-C553-E3E3-C312
+// uses-cert: stamp GOLD 7FBB-BDC3-2A28-04A0
 class Application {
 public:
     /// Wires the application to its services.
     explicit Application(Services services) noexcept;
 
     /// Runs the start order once. Returns SafeRequested when a restart into
-    /// the safe image was asked, which ends the start.
+    /// the safe image was asked, which ends the start. When neither the
+    /// network nor the safe image can be had, a counted restart is asked and
+    /// the error is returned; at the limit of the guard, MinimalMode.
     [[nodiscard]] std::expected<StartOutcome, BootError> startOrder();
 
     /// Gives the confirm cycle and the rule of the missing credentials the
-    /// instant of the clock, once per period.
+    /// instant of the clock, once per period. In minimal mode it does nothing.
     [[nodiscard]] std::expected<void, BootError> confirmTick(
         core::Instant<core::ms> now);
 
@@ -99,6 +105,9 @@ private:
     [[nodiscard]] std::expected<StartOutcome, BootError> goToSafe();
     [[nodiscard]] std::expected<StartOutcome, BootError> startNetwork();
     [[nodiscard]] std::expected<StartOutcome, BootError> startNetworkOrSafe();
+    [[nodiscard]] std::expected<StartOutcome, BootError> restartOrStay(
+        BootError cause);
+    void enterMinimalMode();
     void connectWifi();
     [[nodiscard]] std::expected<void, BootError> superviseCredentials(
         core::Instant<core::ms> now);
@@ -109,6 +118,7 @@ private:
     NoCredentialsPolicy noCredentials_{
         core::Instant<core::ms>{core::Delay<core::ms>{0}}};
     bool leftForSafe_ = false;
+    StartOutcome outcome_ = StartOutcome::Continued;
 };
 
 }  // namespace boot

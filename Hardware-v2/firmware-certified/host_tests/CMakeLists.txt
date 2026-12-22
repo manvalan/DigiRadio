@@ -127,6 +127,8 @@ add_library(boot_core
   ../components/boot_core/src/application.cpp
   ../components/boot_core/src/credential_presence.cpp
   ../components/boot_core/src/network_stack_status.cpp
+  ../components/boot_core/src/safe_return_status.cpp
+  ../components/boot_core/src/recovery_section.cpp
   ../components/boot_core/src/no_credentials_policy.cpp
   ../components/boot_core/src/app_identity.cpp)
 target_include_directories(boot_core PUBLIC ../components/boot_core/include)
@@ -237,6 +239,19 @@ add_test(NAME confirm_cycle_tests COMMAND confirm_cycle_tests)
 add_executable(application_tests boot_core/application_tests.cpp)
 target_link_libraries(application_tests PRIVATE boot_core GTest::gtest_main)
 add_test(NAME application_tests COMMAND application_tests)
+
+add_executable(application_recovery_tests
+  boot_core/application_recovery_tests.cpp)
+target_link_libraries(application_recovery_tests
+  PRIVATE boot_core GTest::gtest_main)
+add_test(NAME application_recovery_tests COMMAND application_recovery_tests)
+
+add_executable(application_minimal_mode_tests
+  boot_core/application_minimal_mode_tests.cpp)
+target_link_libraries(application_minimal_mode_tests
+  PRIVATE boot_core GTest::gtest_main)
+add_test(NAME application_minimal_mode_tests
+  COMMAND application_minimal_mode_tests)
 
 add_library(boot_shell_logic
   ../components/boot_shell/src/ota_subtypes.cpp
@@ -1880,6 +1895,10 @@ target_link_libraries(health_section_names_tests PRIVATE net_api
   GTest::gtest_main)
 add_test(NAME health_section_names_tests
   COMMAND health_section_names_tests)
+
+add_executable(recovery_section_tests boot_core/recovery_section_tests.cpp)
+target_link_libraries(recovery_section_tests PRIVATE net_api GTest::gtest_main)
+add_test(NAME recovery_section_tests COMMAND recovery_section_tests)
 
 add_executable(station_codec_tests net_api/station_codec_tests.cpp)
 target_link_libraries(station_codec_tests PRIVATE net_api GTest::gtest_main)

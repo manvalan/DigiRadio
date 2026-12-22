@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 45ED-07C5-0077-4041
+// uses-cert: stamp-file GOLD E5BE-AF92-FE8A-5592
 /// @file
 /// Groups of fakes and real boot-shell classes that the host tests of the
 /// board wire together. Each group keeps its members in dependency order.
@@ -124,7 +124,7 @@ struct NetworkRig {
 
 /// Application over the rigs: the services of the boot path, with fake
 /// button, delay, credentials, station and listener on the shared log.
-// uses-cert: stamp GOLD 5DF1-5C29-909E-BA10
+// uses-cert: stamp GOLD D90B-C4F8-8383-9415
 class AppRig {
 public:
     /// Builds the application over the wiring it is given.
@@ -136,6 +136,8 @@ public:
     fakes::FakeButton button;
     /// Fake delay of the recovery window.
     fakes::FakeDelay recoveryDelay;
+    /// Where the start publishes a failed return to the safe image.
+    boot::SafeReturnStatusCell safeReturn;
     /// Fakes of the network start.
     NetworkRig network;
     /// Real application over the fakes and the real guard and server.

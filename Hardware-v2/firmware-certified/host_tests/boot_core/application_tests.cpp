@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 161F-FB77-A659-A444
+// uses-cert: stamp-file GOLD 259D-1BF6-5DC8-8E44
 /// @file
 /// Host tests of the start order: record the boot first, read the recovery
 /// button, apply the guard, connect, serve, and confirm only after the window.
@@ -8,133 +8,10 @@
 
 #include <gtest/gtest.h>
 
-#include "boot/application.hpp"
-#include "boot/boot_constants.hpp"
-#include "boot/boot_loop_guard.hpp"
-#include "boot/button.hpp"
-#include "boot/health_report.hpp"
-#include "fakes.hpp"
-#include "fakes_io.hpp"
-#include "self_test_fixtures.hpp"
+#include "application_fixtures.hpp"
 #include "../instant_at.hpp"
 
-namespace {
-
 using test_time::at;
-
-/// Index of the first OTA slot.
-constexpr std::uint8_t kFirstSlot = 0;
-
-/// Index of the second OTA slot, where the safe image lives.
-constexpr std::uint8_t kSecondSlot = 1;
-
-/// Samples taken during the recovery window.
-constexpr std::size_t kWindowSamples =
-    boot::kRecoveryWindow.value() / boot::kButtonPoll.value();
-
-/// Health of a board that is working, with the given uptime.
-// uses-cert: stamp GOLD 1523-F101-762F-6A19
-boot::HealthReport healthAt(core::Delay<core::ms> uptime)
-{
-    boot::HealthReport report{};
-    report.snapshot = boot::HealthSnapshot{at(uptime), true, true, false,
-                                           boot::HistoryHealth::Ok};
-    report.reset = boot::ResetKind::PowerOn;
-    return report;
-}
-
-/// Fakes of the recovery window: the button, the wait, the slots and the
-/// boot control.
-// uses-cert: stamp GOLD 7B28-F467-3F60-E0CC
-class RecoveryFakes {
-public:
-    /// Binds the fakes to the log, with a button that reads the given level.
-    // uses-cert: stamp GOLD 2408-02B8-C725-70AC
-    RecoveryFakes(fakes::CallLog& log, boot::ButtonLevel level)
-        : button(log, level), delay(log), slots(log), control(log)
-    {
-    }
-
-    /// Collaborators of the recovery window, as the application takes them.
-    // uses-cert: stamp GOLD FC48-F7E0-DD2D-42AC
-    [[nodiscard]] boot::RecoveryServices services()
-    {
-        return boot::RecoveryServices{button, delay, slots, control};
-    }
-
-    fakes::FakeButton button;
-    fakes::FakeDelay delay;
-    fakes::FakeSlotTable slots;
-    fakes::FakeBootControl control;
-};
-
-/// Fakes of the network start: the credentials, the station and the server.
-// uses-cert: stamp GOLD 6A72-7C0B-6738-6D43
-class NetworkFakes {
-public:
-    /// Binds the fakes to the shared log.
-    // uses-cert: stamp GOLD C477-C951-B03D-174C
-    explicit NetworkFakes(fakes::CallLog& log)
-        : stack(log), credentials(log), wifi(log), http(log)
-    {
-    }
-
-    /// Collaborators of the network start, as the application takes them.
-    // uses-cert: stamp GOLD 360E-BA9C-0E00-2B8E
-    [[nodiscard]] boot::NetworkServices services()
-    {
-        return boot::NetworkServices{stack, credentials, wifi, http, presence,
-                                     stackStatus};
-    }
-
-    fakes::FakeNetworkStack stack;
-    fakes::FakeCredentialSource credentials;
-    fakes::FakeWifi wifi;
-    fakes::FakeHttpListener http;
-    boot::CredentialPresenceCell presence;
-    boot::NetworkStackStatusCell stackStatus;
-};
-
-}  // namespace
-
-/// Every fake of one board, with the application built over them.
-// uses-cert: stamp GOLD FBE0-93FC-7618-129C
-class ApplicationTest : public ::testing::Test {
-protected:
-    /// Board whose recovery button reads the given level.
-    // uses-cert: stamp GOLD EE16-01CD-6EA9-2B5D
-    explicit ApplicationTest(
-        boot::ButtonLevel level = boot::ButtonLevel::Released)
-        : recovery_(log_, level)
-    {
-        fakes::arrangeProductionRunningBesideSafe(recovery_.slots);
-        health_.setReport(healthAt(boot::kStabilityWindow));
-        selfTest_.setReport(fixtures::passedReport());
-    }
-
-    /// Application over the board's fakes.
-    // uses-cert: stamp GOLD C0D5-D62E-37B4-FC96
-    boot::Application application()
-    {
-        return boot::Application(services());
-    }
-
-    /// Services that wire the fakes of this board.
-    // uses-cert: stamp GOLD DD9E-D5B6-C619-6AAA
-    boot::Services services()
-    {
-        return boot::Services{guard_, recovery_.services(),
-                              network_.services(), health_, selfTest_};
-    }
-
-    fakes::CallLog log_;
-    fakes::FakeResetHistory history_{log_};
-    boot::BootLoopGuard guard_{history_, boot::kMaxAbnormalResets};
-    RecoveryFakes recovery_;
-    NetworkFakes network_{log_};
-    fakes::FakeHealthSource health_;
-    fakes::FakeSelfTestSource selfTest_;
-};
 
 /// A board whose BOOT button is held for the whole window.
 // uses-cert: stamp GOLD 78DC-4A6F-4D79-C5CD
@@ -202,7 +79,7 @@ TEST_F(ApplicationTest, GuardGoToSafeStopsTheStart)
 }
 
 /// With the safe image already running, a request to go to safe boots nothing.
-// uses-cert: stamp GOLD 476C-E088-7A51-0362
+// uses-cert: stamp GOLD 9675-E300-5836-E688
 TEST_F(ApplicationTest, GoToSafeWhileSafeRunsBootsNothing)
 {
     recovery_.slots.setRunning(kSecondSlot);
@@ -211,7 +88,7 @@ TEST_F(ApplicationTest, GoToSafeWhileSafeRunsBootsNothing)
     auto app = application();
     const auto outcome = app.startOrder();
     ASSERT_TRUE(outcome.has_value());
-    EXPECT_EQ(*outcome, boot::StartOutcome::Continued);
+    EXPECT_EQ(*outcome, boot::StartOutcome::MinimalMode);
     EXPECT_EQ(log_.countOf("control.restart"), 0U);
 }
 

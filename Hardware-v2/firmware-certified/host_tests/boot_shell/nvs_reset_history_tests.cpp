@@ -1,7 +1,8 @@
-// uses-cert: stamp-file GOLD 0408-93A4-4718-83C8
+// uses-cert: stamp-file GOLD 0CF2-E710-0950-18DB
 /// @file
 /// Tests of the reset history: the reset kind from the chip code, and the
-/// abnormal-reset counter in the boot guard's NVS namespace only.
+/// abnormal-reset counter, bound to the running image, in the boot guard's
+/// NVS namespace only.
 #include <cstdint>
 #include <expected>
 #include <string>
@@ -12,6 +13,7 @@
 #include "boot/boot_loop_guard.hpp"
 #include "boot/partition_constants.hpp"
 #include "boot/reset_history.hpp"
+#include "core/ids.hpp"
 #include "boot_shell/esp_constants.hpp"
 #include "boot_shell/nvs_reset_history.hpp"
 #include "boot_shell/shell_constants.hpp"
@@ -25,7 +27,7 @@ using boot::HistoryError;
 using boot::ResetKind;
 
 /// Test fixture: a history over the fake reset and NVS seams.
-// uses-cert: stamp GOLD 11A8-6E64-FA33-5214
+// uses-cert: stamp GOLD 65DE-D260-724A-8303
 class HistoryTest : public ::testing::Test {
 public:
     /// Reset seam, set by the test to the chip code it wants.
@@ -34,8 +36,11 @@ public:
     /// NVS seam, which records the namespaces opened.
     boot_shell_test::FakeEspNvsApi nvs_;
 
+    /// App seam, whose digest a test changes to stand for an update.
+    boot_shell_test::FakeEspAppApi app_;
+
     /// History under test.
-    boot_shell::NvsResetHistory history_{reset_, nvs_};
+    boot_shell::NvsResetHistory history_{reset_, nvs_, app_};
 
     /// Reads the counter back through the history.
     // uses-cert: stamp GOLD CADA-6E4B-D995-39E3
@@ -189,6 +194,113 @@ TEST_F(HistoryTest, CommitFailureIsWriteFailed)
     const auto stored = storeKnownCount();
     ASSERT_FALSE(stored.has_value());
     EXPECT_EQ(stored.error(), HistoryError::WriteFailed);
+}
+
+/// Fixture with a counter at the limit, stored by the running image.
+// uses-cert: stamp GOLD 6802-289A-8A8B-0E60
+class HeldCountTest : public HistoryTest {
+public:
+    /// Stores the count that holds the image off.
+    // uses-cert: stamp GOLD 9762-25CF-AF15-9F2B
+    void SetUp() override
+    {
+        ASSERT_TRUE(history_.storeAbnormalCount(boot::kMaxAbnormalResets)
+                        .has_value());
+    }
+
+    /// Runs one boot after a reset of the given chip code.
+    // uses-cert: stamp GOLD F18A-C526-AE10-98F9
+    [[nodiscard]] boot::GuardAction bootAfter(boot_shell::EspCode code)
+    {
+        reset_.setCauseCode(code);
+        boot::BootLoopGuard guard(history_, boot::kMaxAbnormalResets);
+        guard.recordBoot();
+        return guard.action();
+    }
+};
+
+// uses-cert: stamp GOLD 2680-CE3D-1529-8E7E
+TEST_F(HistoryTest, CounterOfAnotherImageReadsAsZero)
+{
+    static_cast<void>(storeKnownCount());
+    app_.setImageDigest(boot_shell_test::kNewImageDigest);
+    EXPECT_EQ(storedCount().value(), boot_shell::kNoStoredCount);
+}
+
+/// An update whose restart finds the count at the limit is tried in full.
+// uses-cert: stamp GOLD 1D3E-2657-25F9-D529
+TEST_F(HeldCountTest, NewImageGetsAFullTrial)
+{
+    app_.setImageDigest(boot_shell_test::kNewImageDigest);
+    EXPECT_EQ(bootAfter(boot_shell_test::kChipSoftwareReset),
+              boot::GuardAction::ContinueBoot);
+    EXPECT_EQ(storedCount().value(), boot_shell::kNoStoredCount);
+    for (int left = 1; left < boot::kMaxAbnormalResets; ++left) {
+        EXPECT_EQ(bootAfter(boot_shell_test::kChipPanicReset),
+                  boot::GuardAction::ContinueBoot);
+    }
+    EXPECT_EQ(bootAfter(boot_shell_test::kChipPanicReset),
+              boot::GuardAction::GoToSafe);
+}
+
+/// A command or esp_restart does not free the image that was held.
+// uses-cert: stamp GOLD D823-B197-9D88-1747
+TEST_F(HeldCountTest, SoftwareRestartOfTheSameImageIsCounted)
+{
+    EXPECT_EQ(bootAfter(boot_shell_test::kChipSoftwareReset),
+              boot::GuardAction::GoToSafe);
+    EXPECT_EQ(storedCount().value(), boot::kMaxAbnormalResets);
+}
+
+/// The record of the earlier format has no image: it is nobody's count, and
+/// the boot that finds it binds the counter, so the limit is still reached.
+// uses-cert: stamp GOLD 4276-D1F2-29AF-B7BE
+TEST_F(HistoryTest, RecordWithoutImageIsAnotherImage)
+{
+    nvs_.state.stored[boot_shell_test::kStoredCountEntry] =
+        boot::kMaxAbnormalResets;
+    EXPECT_EQ(storedCount().value(), boot_shell::kNoStoredCount);
+    static_cast<void>(history_.storeAbnormalCount(1));
+    EXPECT_EQ(storedCount().value(), 1);
+    EXPECT_TRUE(nvs_.state.blobs.values.contains(
+        boot_shell_test::kStoredImageEntry));
+}
+
+// uses-cert: stamp GOLD 06A1-1A73-09A5-FCAA
+TEST_F(HistoryTest, TruncatedImageRecordIsAnotherImage)
+{
+    static_cast<void>(storeKnownCount());
+    nvs_.state.blobs.values[boot_shell_test::kStoredImageEntry].resize(1);
+    EXPECT_EQ(storedCount().value(), boot_shell::kNoStoredCount);
+}
+
+// uses-cert: stamp GOLD BBC7-ACD6-FB1E-4D08
+TEST_F(HistoryTest, ImageRecordTooLongIsAnotherImage)
+{
+    static_cast<void>(storeKnownCount());
+    nvs_.state.blobs.values[boot_shell_test::kStoredImageEntry].resize(
+        core::Sha256Tag::kLength + 1);
+    EXPECT_EQ(storedCount().value(), boot_shell::kNoStoredCount);
+}
+
+// uses-cert: stamp GOLD 93F1-5B60-39F9-2054
+TEST_F(HistoryTest, ImageIsWrittenOnlyWhenItChanges)
+{
+    static_cast<void>(storeKnownCount());
+    const int first = nvs_.state.counts.writes;
+    static_cast<void>(storeKnownCount());
+    EXPECT_LT(nvs_.state.counts.writes - first, first);
+}
+
+/// A counter that cannot be bound to its image was not stored.
+// uses-cert: stamp GOLD 751B-918B-163C-EE4E
+TEST_F(HistoryTest, ImageWriteFailureIsWriteFailed)
+{
+    nvs_.state.faults.setBlob = boot_shell_test::kEspErrNvsFailed;
+    const auto stored = storeKnownCount();
+    ASSERT_FALSE(stored.has_value());
+    EXPECT_EQ(stored.error(), HistoryError::WriteFailed);
+    EXPECT_EQ(nvs_.state.counts.closes, 1);
 }
 
 }  // namespace
