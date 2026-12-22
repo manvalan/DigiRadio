@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9529-5C7F-FC82-AC81
+// uses-cert: stamp-file GOLD 2190-2985-2CD9-A89C
 /// @file
 /// The whole radio over the seams of the board.
 #pragma once
@@ -18,6 +18,7 @@
 #include "radio/radio_health_source.hpp"
 #include "radio/rds_source.hpp"
 #include "radio/radio_service.hpp"
+#include "radio/slide_shelf.hpp"
 #include "radio_shell/radio_parts_board.hpp"
 #include "radio_shell/radio_task.hpp"
 
@@ -28,11 +29,14 @@ namespace radio_shell {
 /// crystal records once (the NVS must be initialised, and no other task may
 /// be using the bus of the EEPROM); no line and no bus of the chip is
 /// touched until a command finds the analog side on.
-// uses-cert: stamp GOLD 2A0F-827A-1747-88D3
+// uses-cert: stamp GOLD 9275-75CC-E2F4-D8D7
 class RadioStack final {
 public:
-    /// The seams must outlive the stack.
-    RadioStack(const RadioBoardSeams& board, const RadioSystemSeams& system);
+    /// The seams must outlive the stack. The composition owns the shelf of
+    /// the slideshow, which the other tasks read; without one there is no
+    /// slideshow.
+    RadioStack(const RadioBoardSeams& board, const RadioSystemSeams& system,
+               radio::SlideShelf* slides = nullptr);
 
     /// Registers the heartbeat, then creates the radio task.
     /// TaskStartFailed when either step fails.

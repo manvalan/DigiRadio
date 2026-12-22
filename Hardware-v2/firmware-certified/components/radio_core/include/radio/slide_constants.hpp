@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F2B4-C0B9-40E7-44A4
+// uses-cert: stamp-file GOLD A7A2-2454-CDD0-9DD6
 /// @file
 /// Layout of the MSC data groups that carry MOT objects (ETSI EN 300 401
 /// 5.3.3) and limits of the slideshow (ETSI TS 101 499).
@@ -7,6 +7,8 @@
 #include <array>
 #include <cstddef>
 #include <cstdint>
+
+#include "radio/rds_constants.hpp"
 
 namespace radio {
 
@@ -84,6 +86,11 @@ constexpr std::uint8_t kMotImageType = 2;
 constexpr std::uint16_t kMotJfifSubtype = 1;
 constexpr std::uint16_t kMotPngSubtype = 3;
 
+/// A header update carries no picture, only new parameters of one already
+/// sent (ContentType "MOT transport", subtype "Header update").
+constexpr std::uint8_t kMotTransportType = 5;
+constexpr std::uint16_t kMotUpdateSubtype = 0;
+
 /// Header extension: PLI and ParamId, then the length of the data.
 constexpr unsigned kMotPliShift = 6;
 constexpr std::uint8_t kMotParamIdMask = 0x3F;
@@ -114,11 +121,4 @@ constexpr unsigned kMotHourShift = 6;
 constexpr std::uint32_t kMotHourMask = 0x1F;
 constexpr std::uint32_t kMotMinuteMask = 0x3F;
 constexpr unsigned kMotSecondShift = 2;
-constexpr std::int64_t kHoursPerDay = 24;
-constexpr std::int64_t kMinutesPerHour = 60;
-constexpr std::int64_t kSecondsPerMinute = 60;
-constexpr std::int64_t kSecondsPerDay = 86400;
-/// Modified Julian Day of 1970-01-01.
-constexpr std::int64_t kUnixEpochMjd = 40587;
-
 }  // namespace radio

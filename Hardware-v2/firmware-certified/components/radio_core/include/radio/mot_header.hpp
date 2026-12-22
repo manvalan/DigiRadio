@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8403-3612-E369-CE6A
+// uses-cert: stamp-file GOLD AF8B-6488-4772-2D6E
 /// @file
 /// The MOT header of a picture of the slideshow (ETSI EN 301 234 and ETSI
 /// TS 101 499, MOT header mode).
@@ -20,6 +20,9 @@ namespace radio {
 
 /// Format of a picture.
 enum class ImageType : std::uint8_t { Jpeg, Png };
+
+/// A header of a picture, or a new header for one already sent.
+enum class HeaderKind : std::uint8_t { Picture, Update };
 
 /// The ContentName of an object: what tells one picture from another. The
 /// first byte is its character set.
@@ -62,9 +65,11 @@ using TriggerTime =
     std::variant<TriggerNow, core::Delay<core::s>, TriggerAbsent>;
 
 /// What the header of a picture says.
-// uses-cert: stamp GOLD C861-F375-5231-AC34
+// uses-cert: stamp GOLD 4AB6-B95C-F977-581A
 struct MotHeader {
-    /// Bytes of the picture.
+    /// What it describes.
+    HeaderKind kind{HeaderKind::Picture};
+    /// Bytes of the picture, none for an update.
     core::Size<core::bytes> body{0};
     /// Its format.
     ImageType image{ImageType::Jpeg};
@@ -75,9 +80,9 @@ struct MotHeader {
 };
 
 /// The header of these bytes, which are one whole header. BadReply when
-/// HeaderSize does not match, the body is empty or larger than a slot, it
-/// is not a JPEG or PNG picture, there is no ContentName or a parameter is
-/// broken.
+/// HeaderSize does not match, the body of a picture is empty or larger
+/// than a slot, it is neither a JPEG or PNG picture nor an update, there
+/// is no ContentName or a parameter is broken.
 [[nodiscard]] RadioResult<MotHeader> parseMotHeader(
     std::span<const std::byte> bytes) noexcept;
 

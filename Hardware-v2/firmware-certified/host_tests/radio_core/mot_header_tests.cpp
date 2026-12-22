@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8C6D-25A6-AFC0-660C
+// uses-cert: stamp-file GOLD 8D95-3008-A540-E9B6
 /// @file
 /// Host tests of the MOT header.
 
@@ -57,6 +57,15 @@ TEST(MotHeader, TakesOnlyJpegAndPng)
     EXPECT_FALSE(isRefused(namedWith({}, {.subtype = kJfif})));
     EXPECT_TRUE(isRefused(namedWith({}, {.subtype = kBmp})));
     EXPECT_TRUE(isRefused(namedWith({}, {.type = kText})));
+}
+
+// uses-cert: stamp GOLD 046A-1324-FD41-5645
+TEST(MotHeader, TakesAHeaderUpdateWithoutBody)
+{
+    const auto update = radio::parseMotHeader(namedWith(
+        {}, {.body = 0, .type = kTransportType, .subtype = 0}));
+    ASSERT_TRUE(update);
+    EXPECT_EQ(update->kind, radio::HeaderKind::Update);
 }
 
 // uses-cert: stamp GOLD 143F-B819-CE1D-5E38

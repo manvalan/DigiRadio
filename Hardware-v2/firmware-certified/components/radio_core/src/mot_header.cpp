@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD EDAF-786E-4EA4-ECE5
+// uses-cert: stamp-file GOLD 9624-6D95-466B-B935
 /// @file
 /// Reading of the MOT header of a picture.
 
@@ -49,33 +49,47 @@ std::size_t headerSizeOf(std::span<const std::byte> core) noexcept
            (byteAt(core, kMotTypeAt) >> kMotHeaderLowShift);
 }
 
-// uses-cert: stamp GOLD BDDD-BD6F-48D8-24BD
-std::optional<ImageType> imageOf(std::span<const std::byte> core) noexcept
+// uses-cert: stamp GOLD 5B07-BF8E-3ABE-9342
+std::uint32_t contentTypeOf(std::span<const std::byte> core) noexcept
 {
-    const std::uint32_t type =
-        (byteAt(core, kMotTypeAt) >> kMotTypeShift) & kMotTypeMask;
-    const std::uint32_t subtype =
-        ((byteAt(core, kMotTypeAt) & 1U) << kMscByteBits) |
-        byteAt(core, kMotSubtypeAt);
-    if (type != kMotImageType) {
-        return std::nullopt;
-    }
-    if (subtype == kMotJfifSubtype) {
-        return ImageType::Jpeg;
-    }
-    return subtype == kMotPngSubtype ? std::optional(ImageType::Png)
-                                     : std::nullopt;
+    return (byteAt(core, kMotTypeAt) >> kMotTypeShift) & kMotTypeMask;
 }
 
-/// The header of the core alone, without name or time.
-// uses-cert: stamp GOLD CD5E-7A51-E170-2D69
-RadioResult<MotHeader> coreOf(std::span<const std::byte> bytes) noexcept
+// uses-cert: stamp GOLD 9A99-4D5E-19D0-5994
+std::uint32_t subtypeOf(std::span<const std::byte> core) noexcept
 {
-    if (bytes.size() < kMotCoreBytes || headerSizeOf(bytes) != bytes.size()) {
-        return std::unexpected(RadioError::BadReply);
+    return ((byteAt(core, kMotTypeAt) & 1U) << kMscByteBits) |
+           byteAt(core, kMotSubtypeAt);
+}
+
+// uses-cert: stamp GOLD 0E07-FB43-C30E-C0CF
+std::optional<ImageType> imageOf(std::span<const std::byte> core) noexcept
+{
+    if (contentTypeOf(core) != kMotImageType) {
+        return std::nullopt;
     }
-    const std::size_t body = bodySizeOf(bytes);
-    const auto image = imageOf(bytes);
+    if (subtypeOf(core) == kMotJfifSubtype) {
+        return ImageType::Jpeg;
+    }
+    return subtypeOf(core) == kMotPngSubtype
+               ? std::optional(ImageType::Png)
+               : std::nullopt;
+}
+
+// uses-cert: stamp GOLD 14BF-602E-47C0-1681
+bool isUpdate(std::span<const std::byte> core) noexcept
+{
+    return contentTypeOf(core) == kMotTransportType &&
+           subtypeOf(core) == kMotUpdateSubtype;
+}
+
+/// The header of a picture, without name or time.
+// uses-cert: stamp GOLD 9D3A-AC5B-D612-0331
+RadioResult<MotHeader> pictureOf(
+    std::span<const std::byte> core) noexcept
+{
+    const std::size_t body = bodySizeOf(core);
+    const auto image = imageOf(core);
     if (body == 0 || body > kSlideMaxBytes || !image) {
         return std::unexpected(RadioError::BadReply);
     }
@@ -83,6 +97,21 @@ RadioResult<MotHeader> coreOf(std::span<const std::byte> bytes) noexcept
     header.body = core::Size<core::bytes>(
         static_cast<std::int64_t>(body));
     header.image = *image;
+    return header;
+}
+
+/// The header of the core alone.
+// uses-cert: stamp GOLD 2B5D-6F6C-7B7B-E7DE
+RadioResult<MotHeader> coreOf(std::span<const std::byte> bytes) noexcept
+{
+    if (bytes.size() < kMotCoreBytes || headerSizeOf(bytes) != bytes.size()) {
+        return std::unexpected(RadioError::BadReply);
+    }
+    if (!isUpdate(bytes)) {
+        return pictureOf(bytes);
+    }
+    MotHeader header;
+    header.kind = HeaderKind::Update;
     return header;
 }
 
@@ -148,7 +177,7 @@ std::optional<Param> paramAt(std::span<const std::byte> rest) noexcept
 }
 
 /// Seconds from 1970 of the time of day and day of a TriggerTime.
-// uses-cert: stamp GOLD 91D1-54BD-B348-7664
+// uses-cert: stamp GOLD 01F8-55B4-9EC7-CEC1
 std::optional<std::int64_t> secondsOf(
     std::span<const std::byte> data) noexcept
 {
@@ -159,13 +188,13 @@ std::optional<std::int64_t> secondsOf(
         data.size() == kMotLongTimeBytes
             ? byteAt(data, kMotShortTimeBytes) >> kMotSecondShift
             : 0;
-    if (hour >= kHoursPerDay || minute >= kMinutesPerHour ||
+    if (hour >= kCtHours || minute >= kCtMinutes ||
         second >= kSecondsPerMinute) {
         return std::nullopt;
     }
     const std::int64_t day = (word >> kMotDayShift) & kMotDayMask;
-    return (day - kUnixEpochMjd) * kSecondsPerDay +
-           (hour * kMinutesPerHour + minute) * kSecondsPerMinute + second;
+    return (day - kCtMjdUnixOrigin) * kSecondsPerDay +
+           hour * kSecondsPerHour + minute * kSecondsPerMinute + second;
 }
 
 /// Whether the parameter is as long as its UTC flag says.

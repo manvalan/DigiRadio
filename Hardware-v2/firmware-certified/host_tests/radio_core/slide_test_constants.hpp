@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 06E4-C904-5714-00B2
+// uses-cert: stamp-file GOLD 6BA6-86BD-C452-48B9
 /// @file
 /// Numbers of the host tests of the slideshow.
 #pragma once
@@ -107,5 +107,11 @@ constexpr std::uint16_t kLastNumber = 2;
 constexpr std::uint16_t kBeyondNumber = 3;
 /// Filler of a picture behind its signature.
 constexpr std::uint8_t kFiller = 0x30;
+
+/// DAB time of the tests, a picture due ten seconds later.
+constexpr std::int64_t kNowEpoch = 1677328440;
+constexpr std::int64_t kLaterSeconds = 10;
+constexpr std::int64_t kAlmostMs = 9999;
+constexpr std::uint8_t kTransportType = 5;
 
 }  // namespace radio_test

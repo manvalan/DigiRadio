@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A063-AFFE-CCD3-8F7C
+// uses-cert: stamp-file GOLD EDF5-6586-DBB2-D77A
 /// @file
 /// The groups a RadioStack is made of.
 
@@ -44,10 +44,30 @@ RadioChip::RadioChip(const RadioBoardSeams& board, RadioLines& lines,
 {
 }
 
-// uses-cert: stamp GOLD 31E7-248D-ED2A-FAB8
-RadioProgramme::RadioProgramme(const core::IMonotonicClock& clock)
-    : data(box), job(buffer, data), rdsJob(rdsBox),
-      activities({job, rdsJob}, clock)
+// uses-cert: stamp GOLD 3F4C-E9CA-AED4-A03B
+RadioSlides::RadioSlides(radio::SlideShelf* outer,
+                         const core::IMonotonicClock& clock)
+    : shelf(outer != nullptr ? *outer : none),
+      presenter(shelf, time, clock),
+      collector(shelf, presenter, counters)
+{
+}
+
+// uses-cert: stamp GOLD 1F85-48A9-8CCA-6605
+RadioLabel::RadioLabel(radio::SlideIntake& slides)
+    : data(box, slides), job(buffer, data)
+{
+}
+
+// uses-cert: stamp GOLD 9409-053F-CCB2-0DFC
+RadioRds::RadioRds() : job(box) {}
+
+// uses-cert: stamp GOLD 762D-429F-1A71-F004
+RadioProgramme::RadioProgramme(radio::SlideShelf* shelf,
+                               const core::IMonotonicClock& clock)
+    : slides(shelf, clock),
+      dab(slides.collector),
+      activities({dab.job, fm.job, slides.presenter}, clock)
 {
 }
 
@@ -57,18 +77,18 @@ RadioScanFront::RadioScanFront(RadioMailbox& mailbox, RadioPace& pace)
 {
 }
 
-// uses-cert: stamp GOLD 6A13-6F2D-BC84-7FCD
+// uses-cert: stamp GOLD 0E9C-74BF-0E88-D24E
 RadioFront::RadioFront(radio::RadioService& service, RadioPace& pace,
                        IRadioSignals& signals,
-                       const radio::IAnalogState& analog)
+                       const FrontSeams& seams)
     : mailbox(signals, pace.clock),
-      programme(pace.clock),
+      programme(seams.slides, pace.clock),
       scan(mailbox, pace),
-      tuner({mailbox, service, lists, pace.clock, programme.box,
-             programme.rdsBox, scan.call}),
-      calibration(mailbox, pace.clock, analog),
+      tuner({mailbox, service, lists, pace.clock, programme.dab.box,
+             programme.fm.box, scan.call}),
+      calibration(mailbox, pace.clock, seams.analog),
       task({service, mailbox, lists, pace.clock, programme.activities,
-            programme.rdsBox})
+            programme.fm.box})
 {
 }
 

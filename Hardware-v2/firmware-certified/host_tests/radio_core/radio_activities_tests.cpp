@@ -1,10 +1,11 @@
-// uses-cert: stamp-file GOLD 41AD-DE34-3713-1AC5
+// uses-cert: stamp-file GOLD D23C-D084-FCC8-60C7
 /// @file
 /// Host tests of the periodic jobs of the radio task.
 
 #include <gtest/gtest.h>
 
 #include "fake_following_work.hpp"
+#include "fake_slide_parts.hpp"
 #include "radio/activity_constants.hpp"
 #include "radio/radio_activities.hpp"
 #include "service_rig.hpp"
@@ -14,7 +15,7 @@ namespace {
 using radio::kDataPollPeriod;
 
 /// Activities over a booted service.
-// uses-cert: stamp GOLD 35DE-14C2-BA26-3F17
+// uses-cert: stamp GOLD 726F-FF33-38A3-E30C
 struct Rig {
     // uses-cert: stamp GOLD 36B0-9461-3420-48CD
     Rig()
@@ -27,7 +28,8 @@ struct Rig {
     radio_test::ServiceRig radio;
     radio_test::FakeFollowingWork data;
     radio_test::FakeFollowingWork rds;
-    radio::RadioActivities activities{{data, rds}, radio.bench.time};
+    radio_test::FakeTicker slides;
+    radio::RadioActivities activities{{data, rds, slides}, radio.bench.time};
 };
 
 // uses-cert: stamp GOLD AE04-2E1C-F64E-E27D
@@ -86,6 +88,15 @@ TEST(RadioActivities, ReadsTheRdsOncePerItsPeriod)
     rig.activities.runDue(rig.radio.service);
     rig.activities.runDue(rig.radio.service);
     EXPECT_EQ(rig.rds.runs, 2);
+}
+
+// uses-cert: stamp GOLD 0296-D0B1-BCB5-8387
+TEST(RadioActivities, TicksAtEveryWake)
+{
+    Rig rig;
+    rig.activities.runDue(rig.radio.service);
+    rig.activities.runDue(rig.radio.service);
+    EXPECT_EQ(rig.slides.ticks, 2);
 }
 
 }  // namespace
