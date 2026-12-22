@@ -1,8 +1,9 @@
-// uses-cert: stamp-file GOLD 3A65-1DCE-DE3D-7F25
+// uses-cert: stamp-file GOLD 1B6A-CD5A-925E-2EB6
 /// @file
 /// Values used by the tests of the stations and of the station list.
 #pragma once
 
+#include "core/quantity.hpp"
 #include <cstddef>
 #include <cstdint>
 
@@ -17,11 +18,11 @@ inline constexpr char kName[] = "Rai Radio 3";
 inline constexpr char kLongestName[] = "abcdefghijklmnopqrstuvwxyz012345";
 inline constexpr char kTooLongName[] = "abcdefghijklmnopqrstuvwxyz0123456";
 
-inline constexpr std::uint32_t kLowestFmKhz = 87500;
-inline constexpr std::uint32_t kHighestFmKhz = 108000;
-inline constexpr std::uint32_t kFmBelowBandKhz = 87450;
-inline constexpr std::uint32_t kFmAboveBandKhz = 108050;
-inline constexpr std::uint32_t kFmOffRasterKhz = 87525;
+inline constexpr core::Frequency<core::kHz> kLowestFmKhz{87500};
+inline constexpr core::Frequency<core::kHz> kHighestFmKhz{108000};
+inline constexpr core::Frequency<core::kHz> kFmBelowBandKhz{87450};
+inline constexpr core::Frequency<core::kHz> kFmAboveBandKhz{108050};
+inline constexpr core::Frequency<core::kHz> kFmOffRasterKhz{87525};
 
 inline constexpr std::uint8_t kLowestDabIndex = 0;
 inline constexpr std::uint8_t kHighestDabIndex = 37;
@@ -34,7 +35,7 @@ inline constexpr std::uint32_t kOtherComponentId = 8;
 
 inline constexpr std::size_t kListCapacity = 20;
 /// Spacing of the made-up FM stations of the list tests.
-inline constexpr std::uint32_t kListSpacingKhz = 100;
+inline constexpr core::Frequency<core::kHz> kListSpacingKhz{100};
 inline constexpr std::size_t kFourth = 3;
 
 /// Size of the small lists used to check removal and order.

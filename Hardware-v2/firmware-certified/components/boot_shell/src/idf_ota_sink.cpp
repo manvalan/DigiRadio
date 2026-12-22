@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DBA1-8585-A1C4-E75C
+// uses-cert: stamp-file GOLD DC95-0EA0-5E23-0B76
 /// @file
 /// Destination of a firmware image: one OTA slot, written through the OTA
 /// seam after a second check of the slot.
@@ -17,20 +17,20 @@
 
 namespace boot_shell {
 
-// uses-cert: stamp GOLD 97BF-52B3-2FED-A3A9
+// uses-cert: stamp GOLD CE16-EAE1-1D81-77DD
 IdfOtaSink::IdfOtaSink(IEspOtaApi& ota, boot::ISlotTable& slots) noexcept
     : ota_(ota), slots_(slots), session_(0), phase_(Phase::Idle)
 {
 }
 
-// uses-cert: stamp GOLD 3A4C-A817-6305-4E3D
-std::expected<void, boot::SinkError> IdfOtaSink::begin(std::uint8_t slot,
-                                                       std::size_t size)
+// uses-cert: stamp GOLD 073B-5515-EDFB-D968
+std::expected<void, boot::SinkError> IdfOtaSink::begin(
+    boot::SlotNumber slot, core::Size<core::bytes> size)
 {
     if (phase_ != Phase::Idle || !isSizeAccepted(size)) {
         return std::unexpected(boot::SinkError::Rejected);
     }
-    const auto target = checkedTarget(slot);
+    const auto target = checkedTarget(slot.value());
     if (!target) {
         return std::unexpected(target.error());
     }
@@ -43,7 +43,7 @@ std::expected<void, boot::SinkError> IdfOtaSink::begin(std::uint8_t slot,
     return {};
 }
 
-// uses-cert: stamp GOLD 8A72-0D35-1057-785D
+// uses-cert: stamp GOLD 1C17-13C1-00BA-70F4
 std::expected<void, boot::SinkError> IdfOtaSink::write(
     std::span<const std::uint8_t> block)
 {
@@ -56,7 +56,7 @@ std::expected<void, boot::SinkError> IdfOtaSink::write(
     return {};
 }
 
-// uses-cert: stamp GOLD BCAD-C643-2BD4-1EA2
+// uses-cert: stamp GOLD 1B6C-9AC5-816A-D3CB
 std::expected<void, boot::SinkError> IdfOtaSink::finish()
 {
     if (phase_ != Phase::Writing) {
@@ -70,7 +70,7 @@ std::expected<void, boot::SinkError> IdfOtaSink::finish()
     return {};
 }
 
-// uses-cert: stamp GOLD BE6B-3BCC-86F1-ECB0
+// uses-cert: stamp GOLD A6EC-29AF-1F45-D20F
 void IdfOtaSink::abort() noexcept
 {
     if (phase_ == Phase::Writing) {
@@ -79,7 +79,7 @@ void IdfOtaSink::abort() noexcept
     phase_ = Phase::Idle;
 }
 
-// uses-cert: stamp GOLD 8DC5-9F26-BE91-9B9C
+// uses-cert: stamp GOLD 9BA2-0B53-1524-9C29
 std::expected<PartitionRef, boot::SinkError> IdfOtaSink::checkedTarget(
     std::uint8_t slot)
 {
@@ -94,13 +94,13 @@ std::expected<PartitionRef, boot::SinkError> IdfOtaSink::checkedTarget(
     return partition;
 }
 
-// uses-cert: stamp GOLD B192-EEDA-D463-2E50
+// uses-cert: stamp GOLD F4C6-3F07-1457-0B27
 bool IdfOtaSink::isWritableSlot(std::uint8_t slot)
 {
     if (slot >= boot::kOtaSlotCount) {
         return false;
     }
-    const auto described = slots_.describe(slot);
+    const auto described = slots_.describe(boot::SlotNumber{slot});
     if (!described) {
         return false;
     }
@@ -108,10 +108,11 @@ bool IdfOtaSink::isWritableSlot(std::uint8_t slot)
            !described->isRunning();
 }
 
-// uses-cert: stamp GOLD BD40-E5B0-9FC2-0936
-bool IdfOtaSink::isSizeAccepted(std::size_t size) noexcept
+// uses-cert: stamp GOLD 7550-DD16-9C4F-C600
+bool IdfOtaSink::isSizeAccepted(core::Size<core::bytes> size) noexcept
 {
-    return size > 0 && size <= boot::kOtaSlotCapacityBytes;
+    return size > core::Size<core::bytes>{0} &&
+           size <= boot::kOtaSlotCapacityBytes;
 }
 
 }  // namespace boot_shell

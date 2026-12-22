@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FF52-0C7C-20C8-FD3A
+// uses-cert: stamp-file GOLD BAFB-72FD-5993-7F2E
 /// @file
 /// The recall of a saved station over a fake store and a fake tuner.
 
@@ -126,12 +126,13 @@ TEST_F(StationTuneTest, ADabStationIsTunedThenPlayed)
     EXPECT_EQ(tuner.calls.mutations, 2U);
 }
 
-// uses-cert: stamp GOLD 7343-860E-D7BC-5819
+// uses-cert: stamp GOLD D4FC-C24A-C07D-F99F
 TEST_F(StationTuneTest, ADabStationWithoutItsServiceIsOnlyTuned)
 {
     store.stations = {*svc::Station::dab(
-        {api_test::kBbcIndex, std::nullopt, std::nullopt},
-        *svc::StationName::create("Mux"))};
+        {api_test::channelOf(api_test::kBbcIndex), std::nullopt,
+         std::nullopt},
+        *svc::StationName::make("Mux"))};
 
     const auto response = post(kFirst);
 

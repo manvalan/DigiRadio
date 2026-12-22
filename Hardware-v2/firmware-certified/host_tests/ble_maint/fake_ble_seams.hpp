@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E541-7D38-6FA8-5992
+// uses-cert: stamp-file GOLD 9934-49CE-970C-9144
 /// @file
 /// Fakes of the crypto and random seams of the maintenance link, shared by
 /// the tests. Each keeps its state in an external log or in its own fields.
@@ -17,8 +17,10 @@
 #include "ble_maint/ble_constants.hpp"
 #include "ble_maint/maintenance_password.hpp"
 #include "ble_maint/password_hasher.hpp"
+#include "ble_maint/pbkdf2_iterations.hpp"
 #include "ble_maint/random_source.hpp"
 #include "ble_maint/srp_math.hpp"
+#include "iteration_test_constants.hpp"
 #include "password_test_constants.hpp"
 
 namespace ble_maint_test {
@@ -28,19 +30,31 @@ using ble_maint::MaintenancePassword;
 using Salt = std::array<std::uint8_t, ble_maint::kHashSaltBytes>;
 using Digest = std::array<std::uint8_t, ble_maint::kPasswordHashBytes>;
 
-/// What the fake hasher saw: how many calls and the salt of the last one. It
+/// An accepted iteration count that is not the default.
+// uses-cert: stamp GOLD B271-ACDB-944F-3BB8
+inline ble_maint::Pbkdf2Iterations otherIterations()
+{
+    return ble_maint::Pbkdf2Iterations::make(
+               core::Id<ble_maint::IterationsTag>{kOtherIterations})
+        .value();
+}
+
+/// What the fake hasher saw: how many calls, and the salt and iterations of
+/// the last one. It
 /// lives outside the fake so that the fake's query has no state of its own.
-// uses-cert: stamp GOLD 29F6-E52E-E5C6-D396
+// uses-cert: stamp GOLD 550E-8E2C-D709-2608
 struct HasherLog {
     /// Number of calls so far.
     std::size_t calls = 0;
     /// Salt of the last call.
     Salt lastSalt{};
+    /// Iterations of the last call, if any.
+    std::optional<ble_maint::Pbkdf2Iterations> lastIterations;
 };
 
-/// Hasher that mixes the password and the salt in a way that differs for
-/// every pair, remembers the salt it got and can fail on demand.
-// uses-cert: stamp GOLD 880B-2066-4083-36CD
+/// Hasher that mixes password, salt and iterations in a way that tells them
+/// apart, remembers what it got and can fail on demand.
+// uses-cert: stamp GOLD 5D89-66A1-59F5-48DB
 class FakeHasher final : public ble_maint::IPasswordHasher {
 public:
     /// Writes what it saw in the given log, which must outlive the fake.
@@ -51,32 +65,35 @@ public:
         // uses-cert: stamp GOLD F3BE-3091-46FF-2FB4
         void failWith(HashError error) { failure_ = error; }
 
-        // uses-cert: stamp GOLD 012C-1159-113D-13AB
+        // uses-cert: stamp GOLD FBC6-8649-4FC0-D45A
         std::expected<Digest, HashError> derive(
         const MaintenancePassword& password,
-        std::span<const std::uint8_t, ble_maint::kHashSaltBytes> salt)
-        const override
+        std::span<const std::uint8_t, ble_maint::kHashSaltBytes> salt,
+        ble_maint::Pbkdf2Iterations iterations) const override
     {
         ++log_.calls;
         std::copy(salt.begin(), salt.end(), log_.lastSalt.begin());
+        log_.lastIterations = iterations;
         if (failure_) {
             return std::unexpected(*failure_);
         }
-        return mixed(password, salt);
+        return mixed(password, salt, iterations);
     }
 
-    /// The digest the fake gives for the password and the salt.
-        // uses-cert: stamp GOLD 1ECD-1D8E-423A-67E8
+    /// The digest the fake gives for the password, salt and iterations.
+        // uses-cert: stamp GOLD 0EAD-5B0B-D7AF-4841
         static Digest mixed(
         const MaintenancePassword& password,
-        std::span<const std::uint8_t, ble_maint::kHashSaltBytes> salt)
+        std::span<const std::uint8_t, ble_maint::kHashSaltBytes> salt,
+        ble_maint::Pbkdf2Iterations iterations =
+            ble_maint::kDefaultPbkdf2Iterations)
     {
         Digest digest{};
         const std::string_view text = password.reveal();
         for (std::size_t index = 0; index < digest.size(); ++index) {
             digest[index] = static_cast<std::uint8_t>(
                 text[index % text.size()] + salt[index % salt.size()] +
-                index);
+                index + iterations.value().value());
         }
         return digest;
     }
