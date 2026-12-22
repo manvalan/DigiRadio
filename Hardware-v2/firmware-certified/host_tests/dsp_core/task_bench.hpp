@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DE2F-90BF-0D28-966C
+// uses-cert: stamp-file GOLD EC98-975D-20CA-2402
 /// @file
 /// The DSP task on fake hardware, shared by the host tests of its tick and
 /// of the adapters that command it.
@@ -18,8 +18,16 @@
 
 namespace dsp::test {
 
+/// A task with no long work.
+// uses-cert: stamp GOLD 205C-B450-B89C-9B7F
+class NoJob : public dsp::IDspJob {
+public:
+    // uses-cert: stamp GOLD D099-6274-A320-0363
+    void step(dsp::BootInstant /*now*/) override {}
+};
+
 /// The service with its controls, mailbox, snapshot and tick.
-// uses-cert: stamp GOLD D057-0FAE-4DBF-312B
+// uses-cert: stamp GOLD A7FE-9BC5-BD63-3F48
 struct TaskBench : dsp::test::Bench {
     /// A chip holding the start volume, with the source not muted.
     // uses-cert: stamp GOLD AA09-17BF-6087-F67A
@@ -62,9 +70,11 @@ struct TaskBench : dsp::test::Bench {
                                controls};
     /// Path commands.
     dsp::PathControls paths{{parts.bus, board.delay, parts.probe}, controls};
+    /// Long work of the task: none.
+    NoJob job;
     /// The tick under test.
     dsp::DspTaskTick task{{service, controls, mailbox, snapshot, board.clock,
-                           {effects, paths, sound.features}, origin}};
+                           {effects, paths, sound.features}, {origin, job}}};
 };
 
 }  // namespace dsp::test

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1DEF-4149-E49A-36D6
+// uses-cert: stamp-file GOLD D414-29B0-DC86-0F40
 /// @file
 /// Volume, mute and source commands of the DSP program.
 #pragma once
@@ -31,7 +31,7 @@ struct AudioPorts {
 /// Commands on the running program. Every command first asks whether the
 /// core runs; if not, it gives CoreNotRunning and writes nothing. Only
 /// setVolume can make the output louder than the user left it.
-// uses-cert: stamp GOLD CDEB-1568-463F-4BDD
+// uses-cert: stamp GOLD 4F04-826D-BB4E-E7FB
 class AudioControls {
 public:
     /// Assumes a freshly downloaded program is not muted; the volume is
@@ -54,6 +54,10 @@ public:
 
     /// Mutes the source. The mute stays until unmute().
     std::expected<void, DspError> mute();
+
+    /// Closes the source and waits for its slew, without recording a mute:
+    /// for a reset that would be heard, after which nothing is kept.
+    std::expected<void, DspError> silence();
 
     /// Lets the source through again.
     std::expected<void, DspError> unmute();
@@ -82,7 +86,6 @@ public:
 
 private:
     std::expected<void, DspError> switchMuted(SourceIndex source);
-    std::expected<void, DspError> writeIndex(SourceIndex source);
 
     const ICoreProbe& probe_;
     IAdauBus& bus_;

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E5CA-42C0-F958-8B8A
+// uses-cert: stamp-file GOLD 1853-43FC-C28E-A772
 /// @file
 /// ApiServer over the fake HTTP seam.
 #include <gtest/gtest.h>
@@ -11,6 +11,7 @@
 #include "api/audio_codec.hpp"
 #include "api/audio_endpoint.hpp"
 #include "api/diag_endpoint.hpp"
+#include "api/dsp_eeprom_endpoint.hpp"
 #include "api/route_table.hpp"
 #include "api/station_endpoints.hpp"
 #include "api/station_reset_endpoint.hpp"
@@ -24,6 +25,7 @@
 #include "fake_audio_control.hpp"
 #include "fake_boot_parts.hpp"
 #include "fake_diag_source.hpp"
+#include "fake_u14_control.hpp"
 #include "fake_esp_http_api.hpp"
 #include "fake_station_reset.hpp"
 #include "fake_station_store.hpp"
@@ -40,6 +42,7 @@ using boot_shell_test::FakeEndpoint;
 using boot_shell_test::FakeEspHttpApi;
 using boot_shell_test::FakeHttpExchange;
 using net_shell_test::kDiagFake;
+using net_shell_test::kEepromFake;
 using net_shell_test::kFakeOfRow;
 using net_shell_test::kListFake;
 using net_shell_test::kRemoveFake;
@@ -51,13 +54,14 @@ using net_shell_test::kSeekFake;
 using net_shell_test::kTuneFake;
 
 /// The fake ports and gate under the real endpoints.
-// uses-cert: stamp GOLD 7B87-ECB4-EF99-9227
+// uses-cert: stamp GOLD F22E-AC51-75A8-52D8
 struct Ports {
     api_test::FakeTunerControl tuner;
     api_test::FakeAudioControl audio;
     api_test::FakeStationStore stations;
     api_test::FakeStationReset reset;
     api_test::FakeDiagSource diag;
+    api_test::FakeU14Control eeprom;
     api_test::FakeCommandGate gate;
 };
 
@@ -104,16 +108,18 @@ struct StationSide {
 };
 
 /// Every real endpoint over its fake port.
-// uses-cert: stamp GOLD 63C8-B75D-207B-E63F
+// uses-cert: stamp GOLD 5933-4E41-ED0E-0D50
 struct RealEndpoints {
     Ports ports;
     TunerSide tuner{ports};
     api::AudioProfileEndpoint profile{ports.audio, ports.gate};
     StationSide stations{ports};
     api::DiagEndpoint diag{ports.diag, ports.gate};
+    commands::CommandDispatcher dispatcher;
+    api::DspEepromEndpoint eeprom{ports.eeprom, ports.gate, dispatcher};
 
     /// The references the server takes.
-    // uses-cert: stamp GOLD DB8F-991B-BFF1-5CD0
+    // uses-cert: stamp GOLD E444-3514-4599-8AEE
     net_shell::ApiEndpoints all()
     {
         return {{tuner.status, tuner.services, tuner.tune, tuner.play,
@@ -121,7 +127,8 @@ struct RealEndpoints {
                 profile,
                 {stations.list, stations.remove, stations.reorder,
                  stations.reset, stations.tune},
-                diag};
+                diag,
+                eeprom};
     }
 };
 
@@ -144,7 +151,7 @@ protected:
 };
 
 /// The server over one fake endpoint per endpoint reference.
-// uses-cert: stamp GOLD 68B9-482F-0157-28ED
+// uses-cert: stamp GOLD DA0F-C938-FF7E-7691
 struct MappingRig {
     FakeEspHttpApi http;
     std::array<FakeEndpoint,
@@ -156,7 +163,8 @@ struct MappingRig {
                fakes[kProfileFake],
                {fakes[kListFake], fakes[kRemoveFake],
                 fakes[kReorderFake], fakes[kResetFake], fakes[kTuneFake]},
-               fakes[kDiagFake]}};
+               fakes[kDiagFake],
+               fakes[kEepromFake]}};
 
     /// True when a request of the row reaches the endpoint it belongs to.
     // uses-cert: stamp GOLD 0308-59D7-7601-5861

@@ -691,10 +691,18 @@ add_library(dsp_core
   ../components/dsp_core/src/audio_snapshot.cpp
   ../components/dsp_core/src/cell_override.cpp
   ../components/dsp_core/src/cell_read.cpp
+  ../components/dsp_core/src/muted_maintenance.cpp
+  ../components/dsp_core/src/u14_gate.cpp
+  ../components/dsp_core/src/u14_writer_session.cpp
+  ../components/dsp_core/src/u14_service.cpp
+  ../components/dsp_core/src/u14_classify.cpp
+  ../components/dsp_core/src/u14_read_job.cpp
+  ../components/dsp_core/src/cell_spi_link.cpp
   ../components/dsp_core/src/core_probe.cpp
   ../components/dsp_core/src/core_watch.cpp
   ../components/dsp_core/src/dsp_service.cpp
   ../components/dsp_core/src/dsp_task_tick.cpp
+  ../components/dsp_core/src/eeprom_25aa1024.cpp
   ../components/dsp_core/src/big_endian.cpp
   ../components/dsp_core/src/sigma_server.cpp
   ../components/dsp_core/src/sigma_connection_loop.cpp
@@ -725,6 +733,7 @@ add_library(dsp_core
   ../components/dsp_core/src/register_span.cpp
   ../components/dsp_core/src/safeload.cpp
   ../components/dsp_core/src/safeload_writer.cpp
+  ../components/dsp_core/src/selfboot_image.cpp
   ../components/dsp_core/src/snapshot_run_state.cpp
   ../components/dsp_core/src/sigma_blocks.cpp
   ../components/dsp_core/src/sigma_bridge_core.cpp
@@ -738,7 +747,7 @@ add_library(dsp_core
   ../components/dsp_core/src/volume_readback.cpp
   ../components/dsp_core/src/zone_fit.cpp)
 target_include_directories(dsp_core PUBLIC ../components/dsp_core/include)
-target_link_libraries(dsp_core PUBLIC platform_core)
+target_link_libraries(dsp_core PUBLIC core platform_core boot_core)
 
 add_executable(dsp_core_tests
   dsp_core/adau_boot_tests.cpp
@@ -753,8 +762,13 @@ add_executable(dsp_core_tests
   dsp_core/core_watch_tests.cpp
   dsp_core/dsp_constants_tests.cpp
   dsp_core/dsp_service_tests.cpp
+  dsp_core/dsp_maintenance_tests.cpp
   dsp_core/dsp_task_tick_sound_tests.cpp
   dsp_core/dsp_task_tick_tests.cpp
+  dsp_core/u14_read_tests.cpp
+  dsp_core/u14_service_tests.cpp
+  dsp_core/cell_spi_link_tests.cpp
+  dsp_core/eeprom_25aa1024_tests.cpp
   dsp_core/eq_design_tests.cpp
   dsp_core/eq_writer_tests.cpp
   dsp_core/feature_applier_tests.cpp
@@ -775,6 +789,7 @@ add_executable(dsp_core_tests
   dsp_core/program_loader_tests.cpp
   dsp_core/safeload_tests.cpp
   dsp_core/safeload_writer_tests.cpp
+  dsp_core/selfboot_image_tests.cpp
   dsp_core/snapshot_run_state_tests.cpp
   dsp_core/sigma_blocks_tests.cpp
   dsp_core/sigma_bridge_tests.cpp
@@ -798,6 +813,22 @@ target_compile_definitions(dsp_core_tests PRIVATE
   DSP_PROGRAM_V5_PATH="${DSP_PROGRAM_V5}"
   DSP_PROGRAM_V5_SHA256="${DSP_PROGRAM_V5_SHA256}")
 
+# The data of the U14 operation, checked the same way.
+foreach(U14_DATA SELFBOOT_V5:selfboot_v5 EEPROM_WRITER:eeprom_writer)
+  string(REPLACE ":" ";" U14_DATA ${U14_DATA})
+  list(GET U14_DATA 0 U14_NAME)
+  list(GET U14_DATA 1 U14_FILE)
+  set(U14_PATH
+    ${CMAKE_CURRENT_SOURCE_DIR}/../components/dsp_core/data/${U14_FILE}.bin)
+  set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS ${U14_PATH})
+  file(SHA256 ${U14_PATH} U14_SHA256)
+  target_compile_definitions(dsp_core_tests PRIVATE
+    ${U14_NAME}_PATH="${U14_PATH}" ${U14_NAME}_SHA256="${U14_SHA256}")
+endforeach()
+
+target_compile_definitions(dsp_core_tests PRIVATE
+  EEPROM_WRITER_PARAM_PATH="${CMAKE_CURRENT_SOURCE_DIR}/../../firmware/dsp/sigmastudio/eeprom_writer/export/DigiRadio_EepromWriter_ADAU145xSchematic_0_PARAM.h")
+
 find_package(Python3 REQUIRED COMPONENTS Interpreter)
 set(DSP_IMAGE_TOOLS ${CMAKE_CURRENT_SOURCE_DIR}/../tools/dsp_image)
 add_test(NAME dsp_image_converter_tests
@@ -811,6 +842,29 @@ add_test(NAME dsp_image_reproducible
           ${CMAKE_CURRENT_BINARY_DIR}/dsp_program_v5.bin ${DSP_PROGRAM_V5})
 set_tests_properties(dsp_image_reproducible PROPERTIES
   FIXTURES_REQUIRED dsp_image)
+
+# The EEPROM writer program must be what the converter makes from the export
+# of its own SigmaStudio+ project; the self boot image is the one that project
+# folder of the DSP holds.
+set(DSP_DATA ${CMAKE_CURRENT_SOURCE_DIR}/../components/dsp_core/data)
+set(DSP_WRITER_EXPORT
+  ${CMAKE_CURRENT_SOURCE_DIR}/../../firmware/dsp/sigmastudio/eeprom_writer/export)
+add_test(NAME dsp_writer_generate
+  COMMAND ${Python3_EXECUTABLE} -I ${DSP_IMAGE_TOOLS}/make_dsp_image.py
+          --export ${DSP_WRITER_EXPORT}
+          --stem DigiRadio_EepromWriter_ADAU145xSchematic_0
+          --output ${CMAKE_CURRENT_BINARY_DIR}/eeprom_writer.bin)
+set_tests_properties(dsp_writer_generate PROPERTIES FIXTURES_SETUP dsp_writer)
+add_test(NAME dsp_writer_reproducible
+  COMMAND ${CMAKE_COMMAND} -E compare_files
+          ${CMAKE_CURRENT_BINARY_DIR}/eeprom_writer.bin
+          ${DSP_DATA}/eeprom_writer.bin)
+set_tests_properties(dsp_writer_reproducible PROPERTIES
+  FIXTURES_REQUIRED dsp_writer)
+add_test(NAME dsp_selfboot_image_is_current
+  COMMAND ${CMAKE_COMMAND} -E compare_files
+          ${DSP_DATA}/selfboot_v5.bin
+          ${CMAKE_CURRENT_SOURCE_DIR}/../../dsp/selfboot/adau1452_selfboot_v5.bin)
 
 # The committed cell map must be what the generator makes from the export.
 set(DSP_CELL_MAP
@@ -1176,6 +1230,7 @@ add_library(net_api
   ../components/net_api/src/tuner_query_endpoints.cpp
   ../components/net_api/src/tuner_command_endpoints.cpp
   ../components/net_api/src/audio_endpoint.cpp
+  ../components/net_api/src/dsp_eeprom_endpoint.cpp
   ../components/net_api/src/diag_codec.cpp
   ../components/net_api/src/diag_endpoint.cpp
   ../components/net_api/src/station_codec.cpp
@@ -1723,6 +1778,7 @@ add_library(dsp_ports
   ../components/dsp_ports/src/sound_profile_sink_adapter.cpp
   ../components/dsp_ports/src/source_route_adapter.cpp
   ../components/dsp_ports/src/source_sound_mapping.cpp
+  ../components/dsp_ports/src/u14_control_adapter.cpp
   ../components/dsp_ports/src/volume_adapter.cpp)
 target_include_directories(dsp_ports PUBLIC ../components/dsp_ports/include)
 target_link_libraries(dsp_ports PUBLIC core dsp_core svc_source net_api)
@@ -1741,6 +1797,7 @@ add_executable(dsp_ports_tests
   dsp_ports/source_route_adapter_tests.cpp
   dsp_ports/source_sound_mapping_tests.cpp
   dsp_ports/sound_profile_sink_adapter_tests.cpp
+  dsp_ports/u14_control_adapter_tests.cpp
   dsp_ports/volume_adapter_tests.cpp
   dsp_ports/volume_end_to_end_tests.cpp)
 target_include_directories(dsp_ports_tests PRIVATE
@@ -1748,7 +1805,9 @@ target_include_directories(dsp_ports_tests PRIVATE
   ${CMAKE_CURRENT_SOURCE_DIR}/dsp_core
   ${CMAKE_CURRENT_SOURCE_DIR}/net_api)
 target_compile_definitions(dsp_ports_tests PRIVATE
-  DSP_PROGRAM_V5_PATH="${DSP_PROGRAM_V5}")
+  DSP_PROGRAM_V5_PATH="${DSP_PROGRAM_V5}"
+  SELFBOOT_V5_PATH="${DSP_DATA}/selfboot_v5.bin"
+  EEPROM_WRITER_PATH="${DSP_DATA}/eeprom_writer.bin")
 target_link_libraries(dsp_ports_tests PRIVATE dsp_ports GTest::gtest_main)
 add_test(NAME dsp_ports_tests COMMAND dsp_ports_tests)
 # Analog ports of the other chapters, answered from the gate.
@@ -1768,6 +1827,11 @@ add_test(NAME analog_gate_view_tests COMMAND analog_gate_view_tests)
 add_executable(health_sections_tests boot_core/health_sections_tests.cpp)
 target_link_libraries(health_sections_tests PRIVATE net_api GTest::gtest_main)
 add_test(NAME health_sections_tests COMMAND health_sections_tests)
+add_executable(dsp_eeprom_endpoint_tests
+  net_api/dsp_eeprom_endpoint_tests.cpp)
+target_link_libraries(dsp_eeprom_endpoint_tests PRIVATE net_api
+  GTest::gtest_main)
+add_test(NAME dsp_eeprom_endpoint_tests COMMAND dsp_eeprom_endpoint_tests)
 add_executable(station_codec_tests net_api/station_codec_tests.cpp)
 target_link_libraries(station_codec_tests PRIVATE net_api GTest::gtest_main)
 add_test(NAME station_codec_tests COMMAND station_codec_tests)

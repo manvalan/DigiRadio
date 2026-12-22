@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FC5B-DA66-EF1F-D13D
+// uses-cert: stamp-file GOLD C871-5DC4-BD87-0990
 /// @file
 /// The composition step of the ADAU1452: brings the chip up once when the
 /// analog supply is on. It never switches that supply, never writes an
@@ -34,6 +34,8 @@ enum class DspState : std::uint8_t {
     Loading,
     Running,
     Failed,
+    /// The chip runs another program for a while: see beginMaintenance.
+    Maintenance,
 };
 
 /// Stable text of the state for health.
@@ -71,7 +73,7 @@ struct ProgramHooks {
 /// One attempt for each time the analog supply comes on, then watch over
 /// the running core. step() and core() belong to the task that owns the SPI
 /// bus; state(), lastError() and heartbeat() may be asked from any task.
-// uses-cert: stamp GOLD 27DD-312E-30FD-38BB
+// uses-cert: stamp GOLD DC6A-0631-633F-14E9
 class DspService final {
 public:
     /// Starts in AnalogOff and touches nothing. The ports, the probe and the
@@ -93,6 +95,15 @@ public:
     /// bring-up ends it in AnalogOff, not Failed, within the same tick; the
     /// gated ports make sure that nothing is driven after it is gone.
     void step(BootInstant now);
+
+    /// Lends the chip to another program: no watch and no reload until
+    /// endMaintenance. NotPowered while the service is off. Only the task
+    /// that steps the service may call it.
+    [[nodiscard]] std::expected<void, DspError> beginMaintenance();
+
+    /// Takes the chip back: the next step resets it and downloads the program
+    /// as after a power-on. Nothing changes unless the chip was lent.
+    void endMaintenance();
 
     /// What is known of the core.
     // uses-cert: stamp GOLD 9349-119D-1BF3-CD7E
@@ -120,7 +131,6 @@ private:
     void goOff();
     void bringUp();
     void supervise(BootInstant now);
-    std::expected<void, DspError> download(Esp32I2s option);
     void conclude(const std::expected<void, DspError>& outcome);
 
     DspServicePorts ports_;

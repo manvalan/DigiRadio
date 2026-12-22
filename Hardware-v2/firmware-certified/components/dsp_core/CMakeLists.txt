@@ -22,10 +22,18 @@ idf_component_register(SRCS
     "src/audio_snapshot.cpp"
     "src/cell_override.cpp"
     "src/cell_read.cpp"
+    "src/muted_maintenance.cpp"
+    "src/u14_gate.cpp"
+    "src/u14_writer_session.cpp"
+    "src/u14_service.cpp"
+    "src/u14_classify.cpp"
+    "src/u14_read_job.cpp"
+    "src/cell_spi_link.cpp"
     "src/core_probe.cpp"
     "src/core_watch.cpp"
     "src/dsp_service.cpp"
     "src/dsp_task_tick.cpp"
+    "src/eeprom_25aa1024.cpp"
     "src/big_endian.cpp"
     "src/sigma_server.cpp"
     "src/sigma_connection_loop.cpp"
@@ -55,6 +63,7 @@ idf_component_register(SRCS
     "src/register_span.cpp"
     "src/safeload.cpp"
     "src/safeload_writer.cpp"
+    "src/selfboot_image.cpp"
     "src/sigma_blocks.cpp"
     "src/sigma_bridge_core.cpp"
     "src/sigma_parser.cpp"
@@ -69,4 +78,5 @@ idf_component_register(SRCS
     "src/volume_readback.cpp"
     "src/zone_fit.cpp"
     INCLUDE_DIRS "include"
-    REQUIRES platform_core)
+    REQUIRES core platform_core boot_core
+    EMBED_FILES "data/selfboot_v5.bin" "data/eeprom_writer.bin")
