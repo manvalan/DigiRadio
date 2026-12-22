@@ -935,6 +935,8 @@ add_library(radio_core
   ../components/radio_core/src/name_order.cpp
   ../components/radio_core/src/fm_name_job.cpp
   ../components/radio_core/src/fm_scan_job.cpp
+  ../components/radio_core/src/dab_ensemble_reader.cpp
+  ../components/radio_core/src/dab_sweep_job.cpp
   ../components/radio_core/src/tuner_link.cpp
   ../components/radio_core/src/stc_waiter.cpp
   ../components/radio_core/src/boot_status.cpp
@@ -2165,3 +2167,8 @@ add_executable(scan_fm_tests radio_core/scan_fm_tests.cpp)
 target_include_directories(scan_fm_tests PRIVATE radio_core)
 target_link_libraries(scan_fm_tests PRIVATE radio_core GTest::gtest_main)
 add_test(NAME scan_fm_tests COMMAND scan_fm_tests)
+
+add_executable(scan_dab_tests radio_core/scan_dab_tests.cpp)
+target_include_directories(scan_dab_tests PRIVATE radio_core)
+target_link_libraries(scan_dab_tests PRIVATE radio_core GTest::gtest_main)
+add_test(NAME scan_dab_tests COMMAND scan_dab_tests)

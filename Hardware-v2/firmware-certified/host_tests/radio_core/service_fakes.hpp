@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A664-37B6-7A21-31A4
+// uses-cert: stamp-file GOLD A47A-2100-71AF-A5D3
 /// @file
 /// Test doubles of the radio service: a chip that boots either band and
 /// answers the tuners, the analog side and the watchdog.
@@ -15,7 +15,7 @@
 
 #include "boot_fakes.hpp"
 #include "dab_test_constants.hpp"
-#include "fake_band.hpp"
+#include "fake_air.hpp"
 #include "fm_test_constants.hpp"
 #include "radio/alive.hpp"
 #include "radio/analog_state.hpp"
@@ -25,7 +25,7 @@
 namespace radio_test {
 
 /// What the chip adds to a reply for the tuners.
-// uses-cert: stamp GOLD 3CA7-AB16-DD75-E578
+// uses-cert: stamp GOLD AA36-4632-B5C5-640C
 class ChipReplies {
 public:
     /// From now on the list says it is longer than one read can carry.
@@ -48,13 +48,9 @@ public:
         stations_[units] = steps;
     }
 
-    /// From now on this band answers the FM commands.
-    // uses-cert: stamp GOLD F460-A52F-FE33-C77B
-    void useBand(FakeBand& band) noexcept { band_ = &band; }
-
-    /// The band in use, null without one.
-    // uses-cert: stamp GOLD 12CC-4C01-DF3D-77D3
-    [[nodiscard]] FakeBand* band() noexcept { return band_; }
+    /// The programmed bands, when a test sets them.
+    // uses-cert: stamp GOLD AB59-A75E-AA52-40D1
+    [[nodiscard]] FakeAir& air() noexcept { return air_; }
 
     /// Notes which channel was tuned.
     // uses-cert: stamp GOLD 670E-B5D0-4DBA-76B9
@@ -68,12 +64,11 @@ public:
     }
 
     /// Adds to a reply what a tuner expects after this command.
-    // uses-cert: stamp GOLD 9379-2F48-9770-DF6C
+    // uses-cert: stamp GOLD 55A1-0294-A715-CB6D
     void dress(std::uint8_t last, std::span<std::uint8_t> in)
     {
         in[1] |= stc_;
-        if (last == kSeenFmRsq && band_ != nullptr) {
-            band_->answer(in);
+        if (air_.answer(last, in)) {
             return;
         }
         if (last == kSeenFmRsq) {
@@ -137,7 +132,7 @@ private:
         copy(kTwoServices, in.subspan(std::min(kReplyHead.size(), in.size())));
     }
 
-    FakeBand* band_ = nullptr;
+    FakeAir air_;
     std::uint8_t stc_ = kStcBit;
     bool hugeList_ = false;
     bool listNews_ = false;
@@ -147,7 +142,7 @@ private:
 
 /// The boot chip, made to run the application that was loaded and to answer
 /// the status and list queries of the tuners.
-// uses-cert: stamp GOLD 01DF-CAF7-2E8F-8E7C
+// uses-cert: stamp GOLD AAF7-6C77-616C-2DAE
 class ServiceChip final : public platform::ISpiDevice {
 public:
     /// The inner chip must outlive this one.
@@ -214,13 +209,11 @@ private:
     }
 
     /// Keeps the command written, and which image was loaded.
-    // uses-cert: stamp GOLD F6EC-B668-42CD-02EE
+    // uses-cert: stamp GOLD E75C-2002-81A4-C074
     void note(std::span<const std::uint8_t> out)
     {
         last_ = out.front();
-        if (auto* band = replies_.band()) {
-            band->note(out);
-        }
+        replies_.air().note(out);
         if (last_ == kSeenFmTune || last_ == kSeenDabTune) {
             tune_.assign(out.begin(), out.end());
         }

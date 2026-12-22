@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1867-747C-A2F1-0F6D
+// uses-cert: stamp-file GOLD 1D95-66CC-7FBB-71E8
 /// @file
 /// Bytes of the DAB commands of the Si4684, as the legacy driver sends them.
 #pragma once
@@ -28,6 +28,9 @@ namespace radio {
 
 /// GET_DIGITAL_SERVICE_LIST: asks for the services of the ensemble.
 [[nodiscard]] SiCommand getDigitalServiceList() noexcept;
+
+/// DAB_GET_ENSEMBLE_INFO: asks for the identity of the ensemble.
+[[nodiscard]] SiCommand dabGetEnsembleInfo() noexcept;
 
 /// The service and component that START and STOP name.
 // uses-cert: stamp GOLD D334-A3E6-C917-99EB

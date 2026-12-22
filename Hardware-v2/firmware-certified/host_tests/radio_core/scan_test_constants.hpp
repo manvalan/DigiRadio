@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 598A-8D09-420D-3777
+// uses-cert: stamp-file GOLD B575-A748-D372-21D3
 /// @file
 /// Values of the scan tests.
 #pragma once
@@ -97,6 +97,45 @@ constexpr std::size_t kApartUnits = 20;
 /// A seek that needs more looks than its short budget allows.
 constexpr std::size_t kSlowLooks = 100;
 constexpr core::Delay<core::ms> kShortBudget{200};
+
+/// The fake Band III: its ensembles, opcodes and reply layouts.
+constexpr std::uint8_t kGoodFic = 90;
+constexpr std::uint8_t kPoorFic = 20;
+constexpr std::size_t kFewServices = 2;
+constexpr std::size_t kFullServices = 32;
+constexpr std::uint8_t kBandDabTuneOp = 0xB0;
+constexpr std::uint8_t kBandDigradOp = 0xB2;
+constexpr std::uint8_t kBandEventsOp = 0xB3;
+constexpr std::uint8_t kBandListOp = 0x80;
+constexpr std::uint8_t kBandEnsembleOp = 0xB4;
+constexpr std::size_t kBandDabChannelAt = 2;
+constexpr std::size_t kBandHeadBytes = 5;
+constexpr std::size_t kBandDigradBytes = 13;
+constexpr std::size_t kBandDigradFlagsAt = 1;
+constexpr std::size_t kBandDigradRssiAt = 2;
+constexpr std::size_t kBandDigradFicAt = 4;
+constexpr std::size_t kBandDigradIndexAt = 12;
+constexpr std::uint8_t kBandAcquired = 0x04;
+constexpr std::size_t kBandListHead = 8;
+constexpr std::size_t kBandListCountAt = 4;
+constexpr std::size_t kBandServiceBytes = 28;
+constexpr std::size_t kBandServiceCountAt = 5;
+constexpr std::size_t kBandServiceLabelAt = 8;
+constexpr std::size_t kBandServiceFixed = 24;
+constexpr std::size_t kBandLabelBytes = 16;
+
+/// EId 0x5001 and a label of blanks.
+constexpr std::array<std::uint8_t, 18> kBandEnsembleId = {0x01, 0x50};
+
+/// Channels of the sweep tests, looks before a late list, and ensembles
+/// that overfill the list of services.
+constexpr std::uint8_t kFirstChannel = 3;
+constexpr std::uint8_t kSecondChannel = 20;
+constexpr std::size_t kLateList = 5;
+constexpr std::uint8_t kManyEnsembles = 9;
+
+/// The label of the services of kSecondChannel starts with its letter.
+constexpr std::string_view kSecondEnsembleName = "UUUU";
 
 /// A name one byte too long.
 constexpr std::string_view kTooLongName =
