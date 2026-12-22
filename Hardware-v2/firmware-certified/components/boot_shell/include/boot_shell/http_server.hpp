@@ -38,7 +38,7 @@ struct ServerEndpoints {
 };
 
 /// Serves the health, upload and recovery routes on the boot port.
-// uses-cert: stamp GOLD A148-D220-77B3-73B4
+// uses-cert: stamp GOLD C2A2-6C0D-5477-C336
 class HttpServer final : public boot::IHttpListener {
 public:
     /// Serves the endpoints through the HTTP seam, which must outlive the

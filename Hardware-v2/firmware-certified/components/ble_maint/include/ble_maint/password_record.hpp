@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F611-D7D0-808F-439F
+// uses-cert: stamp-file GOLD 1494-7706-44DD-ECBF
 /// @file
 /// Record of the maintenance password: the SRP salt and verifier, stored as
 /// one record.
@@ -12,6 +12,7 @@
 #include <vector>
 
 #include "ble_maint/ble_constants.hpp"
+#include "ble_maint/pbkdf2_iterations.hpp"
 
 namespace ble_maint {
 
@@ -20,30 +21,34 @@ enum class RecordError {
     /// The size does not fit the format, or the declared verifier length
     /// does not match the bytes that are there.
     BadLength,
-    /// The version byte is not the one this firmware writes.
+    /// The version byte is not one this firmware reads.
     BadVersion,
-    /// The CRC-32 does not match the bytes: the record is corrupt.
+    /// The CRC-32 does not match the bytes, or the stored iterations are out
+    /// of range: the record is corrupt.
     BadChecksum,
 };
 
 /// Salted hash of the maintenance password, used only to check the current
 /// password when it is changed. It is PBKDF2-HMAC-SHA256 with a random salt.
-// uses-cert: stamp GOLD 4A7C-765B-0BB1-0E1C
+// uses-cert: stamp GOLD 50AF-A51C-598C-7443
 struct PasswordHash {
     /// Random salt of the hash, never reused.
     std::array<std::uint8_t, kHashSaltBytes> salt;
     /// The hash of the password with that salt.
     std::array<std::uint8_t, kPasswordHashBytes> hash;
+    /// Iterations the hash was derived with.
+    Pbkdf2Iterations iterations;
 };
 
 /// What the board keeps of the maintenance password: the SRP salt and
 /// verifier for the Bluetooth link, and the salted hash that checks the
 /// current password. It is valid by construction: the salt has its exact size
 /// and the verifier is never empty nor larger than kSrpVerifierMaxBytes.
-// uses-cert: stamp GOLD 7A55-54A5-9B21-0239
+// uses-cert: stamp GOLD 21E9-C5D8-8A22-0E3A
 class PasswordRecord {
 public:
-    /// Reads a stored record, refusing it when its layout or CRC is wrong.
+    /// Reads a stored record of version 3 or 2, refusing it when its layout,
+    /// CRC or iterations are wrong.
     static std::expected<PasswordRecord, RecordError> parse(
         std::span<const std::uint8_t> blob);
 
@@ -53,8 +58,8 @@ public:
         std::span<const std::uint8_t, kSrpSaltBytes> salt,
         std::span<const std::uint8_t> verifier, const PasswordHash& hash);
 
-    /// The exact bytes to store: version, length, salt, verifier, hash salt,
-    /// hash, CRC-32.
+    /// The exact bytes to store, always version 3: version, length, salt,
+    /// verifier, hash salt, hash, iterations, CRC-32.
     std::vector<std::uint8_t> serialize() const;
 
     /// The salt, always kSrpSaltBytes long.

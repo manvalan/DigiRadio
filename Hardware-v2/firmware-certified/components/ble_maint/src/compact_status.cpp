@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0951-BCD1-65A2-19DF
+// uses-cert: stamp-file GOLD 56C2-412E-B777-9B7E
 /// @file
 /// Members of the compact status, and the length of the longest one.
 
@@ -175,7 +175,7 @@ std::string shortFirmware(std::string_view firmware)
 }
 
 /// Writes what runs: firmware, uptime, slot, confirmation and last reset.
-// uses-cert: stamp GOLD 2F5D-CCEB-DED1-065F
+// uses-cert: stamp GOLD D2FC-C16E-694E-B0C8
 void addIdentity(boot::JsonObjectBuilder& json,
                  const boot::HealthReport& report, std::string_view firmware)
 {
@@ -183,14 +183,14 @@ void addIdentity(boot::JsonObjectBuilder& json,
     const auto up = core::truncateTo<core::s>(
         report.snapshot.uptime.fromOrigin());
     json.addNumber(kBleStatusUptimeKey, up.value());
-    json.addNumber(kBleStatusSlotKey, report.slot.index);
+    json.addNumber(kBleStatusSlotKey, report.slot.index.value());
     json.addLiteral(kBleStatusConfirmedKey,
                     report.confirmed ? boot::kJsonTrue : boot::kJsonFalse);
     json.addText(kBleStatusResetKey, nameOf(kResetNames, report.reset));
 }
 
 /// Writes the Wi-Fi state, the signal and the state of the BLE.
-// uses-cert: stamp GOLD 863C-97E0-720D-E145
+// uses-cert: stamp GOLD 92D0-4BE2-7A42-E931
 void addLinks(boot::JsonObjectBuilder& json, const boot::HealthReport& report)
 {
     json.addText(kBleStatusWifiKey, report.snapshot.wifiConnected
@@ -198,7 +198,7 @@ void addLinks(boot::JsonObjectBuilder& json, const boot::HealthReport& report)
                                         : kBleStatusWifiOff);
     const auto& link = report.radio.link;
     json.addLiteral(kBleStatusRssiKey,
-                    link ? std::to_string(link->rssi)
+                    link ? std::to_string(link->rssi.value())
                          : std::string(boot::kJsonNull));
     json.addText(kBleStatusBleKey, nameOf(kBleNames, report.radio.ble));
 }
