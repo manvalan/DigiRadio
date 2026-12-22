@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B4A1-9278-9402-8626
+// uses-cert: stamp-file GOLD B482-B76D-7018-ACEE
 /// @file
 /// Outcome of the boot self-test checks, kept by check.
 #pragma once
@@ -17,7 +17,12 @@ enum class CheckId {
     HttpLoopback,
     TaskHeartbeat,
     GuardWrite,
-    SafeSlotPresent
+    SafeSlotPresent,
+    /// Never recorded: it stays NotRun until main composes every check the
+    /// confirmation needs (peripheral registry, chapter 2-4 steps). Until
+    /// then no image of the integration branch can confirm itself. It is
+    /// removed by the change that wires the peripheral registry.
+    CompositionComplete
 };
 
 /// Outcome of one check. NotRun is the first value and counts as failed.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C845-DC68-FCCB-B904
+// uses-cert: stamp-file GOLD B4FB-8C4D-3967-5E19
 /// @file
 /// Host tests of the decision to confirm, wait or reject the running image.
 
@@ -188,4 +188,16 @@ TEST(BootConfirmPolicy, LegacyTwoMinuteWindowIsRaisedToTheMinimum)
     EXPECT_EQ(policy.evaluate(healthyAt(boot::kMinimumStabilityWindow),
                               fixtures::passedReport()),
               boot::ConfirmDecision::Confirm);
+}
+
+/// Until main composes every check, CompositionComplete stays NotRun: a
+/// healthy image keeps waiting for hours and is never confirmed.
+// uses-cert: stamp GOLD 9F32-96B9-026B-F4DE
+TEST(BootConfirmPolicy, UncomposedChecksWaitForHours)
+{
+    EXPECT_EQ(productPolicy().evaluate(
+                  healthyAt(boot_test::kHoursOfUptime),
+                  reportWith(boot::CheckId::CompositionComplete,
+                             boot::CheckResult::NotRun)),
+              boot::ConfirmDecision::Wait);
 }

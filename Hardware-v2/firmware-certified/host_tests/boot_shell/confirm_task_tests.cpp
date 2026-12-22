@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5E79-BAB4-7496-16AC
+// uses-cert: stamp-file GOLD 55F9-8F78-7A82-5605
 /// @file
 /// Host tests of the confirm task: it starts one task, beats, checks and asks
 /// the application at each period, and never confirms before the window.
@@ -92,9 +92,53 @@ boot::HealthReport healthyReport()
 
 }  // namespace
 
+/// Self-test source of a fully composed main: the runner of chapter 1 plus
+/// the CompositionComplete check that the composition will record.
+// uses-cert: stamp GOLD 6A91-F9BD-9D55-14D4
+class ComposedSource final : public boot::ISelfTestSource {
+public:
+    /// Wraps the runner; composed is the outcome main records for the check.
+    // uses-cert: stamp GOLD 6F09-8389-009A-DAC8
+    ComposedSource(boot::ISelfTestSource& inner, boot::CheckResult composed)
+        : inner_(inner), composed_(composed)
+    {
+    }
+
+    /// Report of the runner with the composition check set.
+    // uses-cert: stamp GOLD DFB0-DE8C-AEE9-794A
+    [[nodiscard]] boot::SelfTestReport report() const override
+    {
+        boot::SelfTestReport report = inner_.report();
+        report.record(boot::CheckId::CompositionComplete, composed_);
+        return report;
+    }
+
+    /// Runs the checks of the runner again.
+    // uses-cert: stamp GOLD 2FFA-7EA8-752F-DA7F
+    void recheck() override { inner_.recheck(); }
+
+private:
+    boot::ISelfTestSource& inner_;
+    boot::CheckResult composed_;
+};
+
+/// The runner of chapter 1 and the source of a fully composed main over it.
+// uses-cert: stamp GOLD 2955-8D39-2E7B-4BBF
+struct CheckRig {
+    /// Builds the runner over the inputs and wraps it as composed.
+    // uses-cert: stamp GOLD F154-1D1E-4AFD-14D5
+    explicit CheckRig(boot_shell::SelfTestInputs inputs)
+        : runner(inputs), composed(runner, boot::CheckResult::Passed)
+    {
+    }
+
+    boot_shell::SelfTestRunner runner;
+    ComposedSource composed;
+};
+
 /// Fixture: a real self-test runner and application over fakes, so that the
 /// confirm task decides from the same checks the board would run.
-// uses-cert: stamp GOLD 956F-63B4-B746-CDE5
+// uses-cert: stamp GOLD 8732-3F31-466B-23E9
 class ConfirmTaskFixture : public boot_shell_test::OtaFixture {
 protected:
     /// Parts of the task over the fixture, with the given stop condition.
@@ -137,13 +181,13 @@ protected:
 
     /// Board as the start leaves it when no safe image is on the other slot:
     /// the link is up, the server answers, the boot is recorded and checked.
-    // uses-cert: stamp GOLD 14F1-C71B-3C68-958A
+    // uses-cert: stamp GOLD 4F6D-F4B3-B25A-AFA8
     void arrangeBoardWithoutSafeSlot()
     {
         runtime_.station.linkUp();
         ASSERT_TRUE(rig_.server.start().has_value());
         records_.guard.recordBoot();
-        runner_.runBootChecks();
+        checks_.runner.runBootChecks();
         app_.health.setReport(healthyReport());
     }
 
@@ -165,11 +209,11 @@ protected:
     boot_shell_test::RecordRig records_;
     boot_shell_test::RuntimeRig runtime_;
     boot_shell::HealthProbe probe_{rig_.http};
-    boot_shell::SelfTestRunner runner_{boot_shell::SelfTestInputs{
+    CheckRig checks_{boot_shell::SelfTestInputs{
         runtime_.nvs, runtime_.station, probe_, runtime_.monitor,
         runtime_.clock, records_.guard, table_}};
     boot_shell_test::AppRig app_{
-        boot_shell_test::AppWiring{records_, rig_, table_, runner_}};
+        boot_shell_test::AppWiring{records_, rig_, table_, checks_.composed}};
     boot_shell_test::FakeEspTaskApi tasks_;
 };
 

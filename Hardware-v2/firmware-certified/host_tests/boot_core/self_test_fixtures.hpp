@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CF1B-4BA5-8AAB-12FD
+// uses-cert: stamp-file GOLD 5A3C-136D-AD09-2C38
 /// @file
 /// Shared fixtures of the self-test and boot policy host tests.
 #pragma once
@@ -14,7 +14,8 @@ namespace fixtures {
 inline constexpr std::array<boot::CheckId, boot::kCheckCount> kAllChecks = {
     boot::CheckId::Nvs,          boot::CheckId::Wifi,
     boot::CheckId::HttpLoopback, boot::CheckId::TaskHeartbeat,
-    boot::CheckId::GuardWrite,   boot::CheckId::SafeSlotPresent};
+    boot::CheckId::GuardWrite,   boot::CheckId::SafeSlotPresent,
+    boot::CheckId::CompositionComplete};
 
 /// A report in which every check has passed.
 // uses-cert: stamp GOLD 3067-D320-A2F0-35D8

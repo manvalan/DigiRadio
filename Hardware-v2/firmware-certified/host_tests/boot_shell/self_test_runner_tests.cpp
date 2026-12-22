@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7BFD-93EF-F167-F984
+// uses-cert: stamp-file GOLD 7848-967C-CB49-9535
 /// @file
 /// Host tests of the self-test runner: each of the six checks records the
 /// outcome the board really shows, and a check that did not run stays NotRun.
@@ -397,4 +397,20 @@ TEST_F(SelfTestRunnerFixture, AFoundSafeImageIsKeptWithoutRereadingTheFlash)
     ota_.state.partitionFaults.describe = boot_shell_test::kEspErrFlashFailed;
     runner_.recheck();
     EXPECT_EQ(resultOf(CheckId::SafeSlotPresent), CheckResult::Passed);
+}
+
+/// No run of the cap 1 checks records CompositionComplete: it stays NotRun,
+/// so the report never passes as a whole on the integration branch.
+// uses-cert: stamp GOLD 15D5-2878-EDB1-65E4
+TEST_F(SelfTestRunnerFixture, CompositionCompleteIsNeverRecorded)
+{
+    installSafeSlot();
+    recordBootWithWrite();
+    runtime_.station.linkUp();
+    startServer();
+    runner_.runBootChecks();
+    runner_.runLiveChecks();
+    runner_.recheck();
+    EXPECT_EQ(resultOf(CheckId::CompositionComplete), CheckResult::NotRun);
+    EXPECT_FALSE(runner_.report().allPassed());
 }

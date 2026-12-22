@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E1DA-5C58-6D03-6E6E
+// uses-cert: stamp-file GOLD E25D-992C-11D5-FDDB
 /// @file
 /// Constants used only by the host tests of the boot core.
 #pragma once
@@ -34,6 +34,9 @@ constexpr std::size_t kRepeatedHealthReads = 1000;
 
 /// Uptime of the sample board in the health and confirmation tests.
 constexpr core::Delay<core::ms> kSampleUptime{700000};
+
+/// Uptime of a board that has run for hours (two hours) without a fault.
+constexpr core::Delay<core::ms> kHoursOfUptime{7200000};
 
 /// Length of the safe image on the sample board.
 constexpr std::size_t kSafeSlotSample = 1;
