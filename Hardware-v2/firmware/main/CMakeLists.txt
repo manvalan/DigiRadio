@@ -12,6 +12,7 @@ idf_component_register(
         "safe_mode.cpp"
         "i2s_line_test.cpp"
         "chip_temp.cpp"
+        "i2s_journal.cpp"
         "i2s_line_test_bt.cpp"
         "sigma_bridge.cpp"
         "dsp_features.cpp"

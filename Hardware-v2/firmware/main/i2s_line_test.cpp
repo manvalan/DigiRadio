@@ -17,6 +17,7 @@
 #include "board_pins.hpp"
 #include "board_v2.hpp"
 #include "chip_temp.hpp"
+#include "i2s_journal.hpp"
 #include "i2s_line_test_bt.hpp"
 
 #include "core/FrequencyKHz.hpp"
@@ -297,6 +298,9 @@ void EspI2sDuplex::writerTask(void* self)
             me->timeouts_.fetch_add(1);
             me->lastErr_.store(err);
             me->lastWritten_.store(static_cast<unsigned>(written));
+            // A write that fails at once must not spin at priority 5: the
+            // idle task of this core would starve into the task watchdog.
+            vTaskDelay(1);
         }
     }
     me->stopped_ = true;
@@ -606,6 +610,8 @@ void lineSiToDsp(std::vector<LineVerdict>& out, bool sweep)
     }
     out.push_back({"3 Si4684 DOUT -> DSP IN0", res, d});
     if (sweep && toneSet) {
+        i2s_journal::partial(report(out));
+        i2s_journal::step("scansione Si4684");
         siSweep(si, out);
     }
     gpio_set_level(static_cast<gpio_num_t>(board::pins::Si4684Rstb), 0);
@@ -778,8 +784,10 @@ void runLines(const RunOptions& options, std::vector<LineVerdict>& out, std::str
     const auto rst = static_cast<gpio_num_t>(board::pins::Si4684Rstb);
     gpio_set_level(rst, 0);
     gpio_set_direction(rst, GPIO_MODE_OUTPUT);
+    i2s_journal::step("avvio DSP");
     const DspStart dsp = startDsp(out);
     temps += chip_temp::snapshot("DSP avviato");
+    i2s_journal::partial(report(out));
     if (!dsp.running) {
         return;
     }
@@ -792,17 +800,29 @@ void runLines(const RunOptions& options, std::vector<LineVerdict>& out, std::str
         if (!io->open()) {
             out.push_back({"2 ESP32 GPIO48 -> DSP IN2", LineResult::Fail, "I2S1 non si apre"});
         } else {
+            i2s_journal::step("linea 2");
             lineEspToDsp(*io, out);
-            if (options.sweep) {
+            if (options.sweepEsp) {
+                i2s_journal::partial(report(out));
+                i2s_journal::step("scansione ESP32");
                 espSweep(*io, out);
+            }
+            if (options.sweepDsp) {
+                i2s_journal::partial(report(out));
+                i2s_journal::step("scansione DSP");
                 dspSweep(*io, out);
             }
         }
     }
     temps += chip_temp::snapshot("dopo linee 1-2");
-    lineSiToDsp(out, options.sweep);
+    i2s_journal::partial(report(out));
+    i2s_journal::step("linea 3");
+    lineSiToDsp(out, options.sweepRadio);
     temps += chip_temp::snapshot("dopo linea 3");
+    i2s_journal::partial(report(out) + temps);
     lineBtAndToslink(out);
+    i2s_journal::partial(report(out) + temps);
+    i2s_journal::step("spegnimento analogica");
 }
 
 } // namespace
@@ -810,6 +830,11 @@ void runLines(const RunOptions& options, std::vector<LineVerdict>& out, std::str
 std::vector<LineVerdict> run(const RunOptions& options)
 {
     std::vector<LineVerdict> out;
+    // A run that a reset stopped left its journal: show it, then start anew.
+    if (const std::string prev = i2s_journal::previousRun(); !prev.empty()) {
+        out.push_back({"Prova precedente (solo informativo)", LineResult::Info, prev});
+    }
+    i2s_journal::begin();
     board_v2::ignoreEspI2sOption(options.forceEspI2s);
     if (board_v2::espI2sDisabled()) {
         out.push_back({"Opzione 'I2S ESP32 spento' della scheda", LineResult::Skip,
@@ -823,6 +848,7 @@ std::vector<LineVerdict> run(const RunOptions& options)
     runLines(options, out, temps);
     temps += chip_temp::snapshot("fine, analogica spenta");
     out.push_back({"Temperature (solo informativo)", LineResult::Info, temps});
+    i2s_journal::end();
     return out;
 }
 

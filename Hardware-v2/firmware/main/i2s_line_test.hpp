@@ -27,8 +27,13 @@ struct RunOptions {
     /** Lines 1 and 2 even with the board's "I2S ESP32 spento" option stored
      *  (only where the OUT1 bridge is known to be fixed). */
     bool forceEspI2s = false;
-    /** Frequency and amplitude sweeps (4-scansione-frequenze.md). */
-    bool sweep = false;
+    /** Sweeps (4-scansione-frequenze.md), each on its own; the base run
+     *  does none. Si4684 wake tone amplitude and frequency: */
+    bool sweepRadio = false;
+    /** ESP32 sine 100 Hz-20 kHz on IN2: */
+    bool sweepEsp = false;
+    /** DSP test tone at each frequency, captured from OUT1: */
+    bool sweepDsp = false;
 };
 
 /** One line of the report: name, outcome and the numbers measured. */

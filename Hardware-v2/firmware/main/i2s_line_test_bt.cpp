@@ -36,6 +36,7 @@
 #include "freertos/event_groups.h"
 #include "freertos/task.h"
 #include "nvs.h"
+#include "i2s_journal.hpp"
 
 #include <array>
 #include <atomic>
@@ -799,13 +800,16 @@ void btLines(std::vector<LineVerdict>& out)
         return;
     }
     at.note("ESP32 BT " + espMac + ", BT1058 " + btHex + "\n");
+    i2s_journal::step("ricerca dispositivi Bluetooth");
     out.push_back({"Dispositivi Bluetooth vicini (solo informativo)", LineResult::Skip,
                    espInquiry(at) + bt1058Scan(at)});
+    i2s_journal::step("linea 4");
     if (setRole(at, "1")) {
         lineDspToBt(at, espMac, bt, out);
     } else {
         out.push_back({"4 DSP OUT0 -> BT1058 I2S in", LineResult::Fail, "BT1058 non va in modo source"});
     }
+    i2s_journal::step("linea 5");
     if (setRole(at, "0") && at.command("AT+PAIR=1")) {
         lineBtToDsp(at, bt, espMac, out);
     } else {
@@ -815,6 +819,7 @@ void btLines(std::vector<LineVerdict>& out)
     at.note("abbinamenti rimasti sull'ESP32: " + std::to_string(esp_bt_gap_get_bond_device_num())
             + "\n");
     btDown();
+    i2s_journal::step("ripristino BT1058");
     if (restore(at, was, espMac)) {
         clearStart();
     }
@@ -959,6 +964,7 @@ std::string scanNearby(bool viaBt1058)
 void lineBtAndToslink(std::vector<LineVerdict>& out)
 {
     btLines(out);
+    i2s_journal::step("linea 6 TOSLINK");
     lineToslink(out);
 }
 

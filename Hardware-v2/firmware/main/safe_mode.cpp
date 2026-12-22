@@ -23,6 +23,7 @@
 #include "board_pins.hpp"
 #include "board_v2.hpp"
 #include "chip_temp.hpp"
+#include "i2s_journal.hpp"
 #include "i2s_line_test.hpp"
 #include "i2s_line_test_bt.hpp"
 #include "power_monitor.hpp"
@@ -1266,7 +1267,7 @@ void i2sTask(void* /*arg*/)
 }
 
 /**
- * GET /api/i2s/run[?forza_esp_i2s=1][&scansione=1] — every digital audio line, by itself, in one analog
+ * GET /api/i2s/run[?forza_esp_i2s=1][&scansione=radio,esp,dsp|1] — every digital audio line, by itself, in one analog
  * cycle that also ends in 3V3_AUDIO off. Once per boot, and only on a boot
  * where the analog side was never switched on. Writes nothing to U3, U7,
  * U14 or the firmware slots. GET /api/i2s/result returns the report.
@@ -1283,7 +1284,7 @@ esp_err_t handleI2sRun(httpd_req_t* req)
     if (gLongBusy || gBtBusy || gPinBusy) {
         return httpd_resp_sendstr(req, "busy");
     }
-    char query[48] = {};
+    char query[64] = {};
     const bool hasQuery = httpd_req_get_url_query_str(req, query, sizeof(query)) == ESP_OK;
     auto flag = [&](const char* key) {
         char value[4] = {};
@@ -1292,8 +1293,15 @@ esp_err_t handleI2sRun(httpd_req_t* req)
     };
     // forza_esp_i2s=1: lines 1 and 2 even with the board's "I2S ESP32
     // spento" option (only where the OUT1 bridge is known to be fixed).
-    // scansione=1: frequency and amplitude sweeps, about 2 more minutes.
-    gI2sOptions = {flag("forza_esp_i2s"), flag("scansione")};
+    // scansione=radio|esp|dsp (one, or several with commas; 1 = all):
+    // the sweeps, one at a time if wanted. Without it, the base run only.
+    char sweep[24] = {};
+    const bool hasSweep = hasQuery
+                          && httpd_query_key_value(query, "scansione", sweep, sizeof(sweep)) == ESP_OK;
+    auto wants = [&](const char* name) {
+        return hasSweep && (std::strcmp(sweep, "1") == 0 || std::strstr(sweep, name) != nullptr);
+    };
+    gI2sOptions = {flag("forza_esp_i2s"), wants("radio"), wants("esp"), wants("dsp")};
     gI2sRan = true;
     gI2sRunning = true;
     gLongBusy = true;
@@ -1309,7 +1317,8 @@ esp_err_t handleI2sResult(httpd_req_t* req)
     if (gI2sRunning.load()) {
         return handleText(req, std::string(i2s_line_test::btSettingsFound()) + "\n" + gI2sLog);
     }
-    return handleText(req, gI2sLog);
+    // Before a run: what a reset left of the last one (journal in NVS).
+    return handleText(req, gI2sRan ? gI2sLog : gI2sLog + "\n" + i2s_journal::previousRun());
 }
 
 std::string gScanLog = "not run";
