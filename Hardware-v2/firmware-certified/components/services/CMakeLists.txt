@@ -38,7 +38,8 @@ list(APPEND srcs "src/utf8_text.cpp" "src/legacy_text.cpp" "src/legacy_station_j
 # Sound profiles (10.14).
 list(APPEND srcs "src/profiled_source.cpp"
      "src/profile_set.cpp"
-     "src/profile_codec.cpp")
+     "src/profile_codec.cpp"
+     "src/profile_book.cpp")
 
 idf_component_register(SRCS ${srcs} INCLUDE_DIRS "include"
                        REQUIRES core radio_core)

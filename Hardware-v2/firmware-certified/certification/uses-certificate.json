@@ -22,13 +22,13 @@
   "level": "gold",
   "summary": {
     "module": {
-      "gold": 1139
+      "gold": 1144
     },
     "class": {
-      "gold": 1138
+      "gold": 1144
     },
     "function": {
-      "gold": 4840
+      "gold": 4874
     }
   },
   "failures": {},
@@ -82141,6 +82141,58 @@
     },
     {
       "kind": "module",
+      "name": "components/services/include/svc/profile_book.hpp",
+      "path": "components/services/include/svc/profile_book.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        74
+      ],
+      "sha256": "c9f6dd5c2e127d85d355de8d77794fe19e468bbb3d01cdb16dd0d63906909eb2",
+      "metrics": {
+        "length_lines": 72,
+        "max_line_width": 77,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "B3E1-411A-0BF6-81A9",
+      "children": [
+        {
+          "kind": "class",
+          "name": "svc::ProfileBook",
+          "path": "components/services/include/svc/profile_book.hpp",
+          "language": "cpp",
+          "lines": [
+            22,
+            72
+          ],
+          "sha256": "af2aabd5bec020a37cdc83ed17f17e87d466fa947cada420d306357643d15dba",
+          "metrics": {
+            "field_count": 7,
+            "method_count": 11,
+            "length_lines": 51,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 22
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "2081-314B-A3C6-6838",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "components/services/include/svc/profile_codec.hpp",
       "path": "components/services/include/svc/profile_codec.hpp",
       "language": "cpp",
@@ -82301,6 +82353,58 @@
               "children": []
             }
           ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/services/include/svc/profile_status.hpp",
+      "path": "components/services/include/svc/profile_status.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        42
+      ],
+      "sha256": "f52aeb585ae6525b11fdfc994b9ddb59890ac08b0608564b9fad4df3c13cfd0f",
+      "metrics": {
+        "length_lines": 40,
+        "max_line_width": 65,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "A0FD-F13C-F6B6-CBD1",
+      "children": [
+        {
+          "kind": "class",
+          "name": "svc::ProfileStatus",
+          "path": "components/services/include/svc/profile_status.hpp",
+          "language": "cpp",
+          "lines": [
+            25,
+            30
+          ],
+          "sha256": "f4d1767da92ff65c6aa3847a04174b61ba6e2d11b764ebcb2add90570427b05f",
+          "metrics": {
+            "field_count": 2,
+            "method_count": 0,
+            "length_lines": 6,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "B2E7-7891-D93E-DF6B",
+          "children": []
         }
       ]
     },
@@ -88523,12 +88627,610 @@
     },
     {
       "kind": "module",
+      "name": "components/services/src/profile_book.cpp",
+      "path": "components/services/src/profile_book.cpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        206
+      ],
+      "sha256": "bd217d18eae5cde98aaff540974d15fc75cfc753fd05dde3348096bb7fed5c8e",
+      "metrics": {
+        "length_lines": 190,
+        "max_line_width": 77,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "C742-5DAA-8AB0-1478",
+      "children": [
+        {
+          "kind": "class",
+          "name": "svc::Loaded",
+          "path": "components/services/src/profile_book.cpp",
+          "language": "cpp",
+          "lines": [
+            20,
+            25
+          ],
+          "sha256": "c94eed90b28f2000ae6cdf40a4de1146577d40daf874da7fabf4ca0e7d82bed5",
+          "metrics": {
+            "field_count": 2,
+            "method_count": 0,
+            "length_lines": 6,
+            "has_docstring": true,
+            "is_public": false,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "C7E1-D90B-0E39-E84E",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "svc::takenFrom",
+          "path": "components/services/src/profile_book.cpp",
+          "language": "cpp",
+          "lines": [
+            29,
+            38
+          ],
+          "sha256": "a6c55f38d3d4e81f54785912be732cd946a1bdfc1af050b6ceef9acac1413769",
+          "metrics": {
+            "cyclomatic_complexity": 3,
+            "parameter_count": 1,
+            "length_lines": 10,
+            "max_line_width": 77,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 2,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "7169-8F31-174A-9DCA",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "svc::readFrom",
+          "path": "components/services/src/profile_book.cpp",
+          "language": "cpp",
+          "lines": [
+            42,
+            56
+          ],
+          "sha256": "76c675b5119a67f74e835cae18fde26937802705806f0cd2749990779f7ead62",
+          "metrics": {
+            "cyclomatic_complexity": 4,
+            "parameter_count": 1,
+            "length_lines": 15,
+            "max_line_width": 77,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 3,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "32E2-4124-C406-F7C2",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "svc::reportOf",
+          "path": "components/services/src/profile_book.cpp",
+          "language": "cpp",
+          "lines": [
+            60,
+            75
+          ],
+          "sha256": "d9e532512459667499c2c27e30409146432807abe81d538669d86b4f70dde4ac",
+          "metrics": {
+            "cyclomatic_complexity": 7,
+            "parameter_count": 1,
+            "length_lines": 16,
+            "max_line_width": 65,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 4,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "DC40-9370-1DDA-4EE7",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "svc::mayBeWrittenOver",
+          "path": "components/services/src/profile_book.cpp",
+          "language": "cpp",
+          "lines": [
+            79,
+            83
+          ],
+          "sha256": "6320e68edf02a70a77cb935ecd33dc36cf24a6ac1da7d621c09df917f7e92303",
+          "metrics": {
+            "cyclomatic_complexity": 3,
+            "parameter_count": 1,
+            "length_lines": 5,
+            "max_line_width": 71,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "751A-1093-695A-6A85",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "svc::ProfileBook",
+          "path": "components/services/src/profile_book.cpp",
+          "language": "cpp",
+          "lines": [
+            88,
+            204
+          ],
+          "sha256": "285f88b9e438258cd28d6116483d774fe55cb926642ef712b7ad1899a4924533",
+          "metrics": {
+            "length_lines": 108
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "49C0-B2A2-E90B-C6C1",
+          "children": [
+            {
+              "kind": "function",
+              "name": "svc::ProfileBook::ProfileBook",
+              "path": "components/services/src/profile_book.cpp",
+              "language": "cpp",
+              "lines": [
+                88,
+                91
+              ],
+              "sha256": "6ee1b86537093be5642abef25f023fc6f9c21245fdecdee80b3508da68392525",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 4,
+                "max_line_width": 48,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "1D13-760D-AF9A-4E52",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "svc::ProfileBook::load",
+              "path": "components/services/src/profile_book.cpp",
+              "language": "cpp",
+              "lines": [
+                94,
+                106
+              ],
+              "sha256": "9397980fedd706a8daac6029989ea77652d220d6edc24d4e1cc5ee6cec3c4cb7",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 0,
+                "length_lines": 13,
+                "max_line_width": 68,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 7,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "637A-1175-FF55-9075",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "svc::ProfileBook::profileOf",
+              "path": "components/services/src/profile_book.cpp",
+              "language": "cpp",
+              "lines": [
+                109,
+                113
+              ],
+              "sha256": "b6cfedb8f19f2d1e8cec9a06f8c3a8eca02f95e50b98de102abfc6f3d945d09c",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 5,
+                "max_line_width": 70,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 3,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "8C4E-89E6-8408-31B6",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "svc::ProfileBook::put",
+              "path": "components/services/src/profile_book.cpp",
+              "language": "cpp",
+              "lines": [
+                116,
+                129
+              ],
+              "sha256": "70e8972d76b34b4851bcb9dc09885781490782ccf2788682a3eef6af3487e154",
+              "metrics": {
+                "cyclomatic_complexity": 3,
+                "parameter_count": 3,
+                "length_lines": 14,
+                "max_line_width": 61,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 2,
+                "boolean_parameters": 0,
+                "activated_objects": 7,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "41EC-CAD6-953B-D916",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "svc::ProfileBook::tick",
+              "path": "components/services/src/profile_book.cpp",
+              "language": "cpp",
+              "lines": [
+                132,
+                145
+              ],
+              "sha256": "7d1fb8de822bcb90f6eba6e476588a6d66b90eaf714b77da89625da0442cdf0c",
+              "metrics": {
+                "cyclomatic_complexity": 3,
+                "parameter_count": 1,
+                "length_lines": 14,
+                "max_line_width": 57,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 2,
+                "boolean_parameters": 0,
+                "activated_objects": 3,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "BD80-5C5A-B02A-C650",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "svc::ProfileBook::status",
+              "path": "components/services/src/profile_book.cpp",
+              "language": "cpp",
+              "lines": [
+                148,
+                152
+              ],
+              "sha256": "c4e928b951816c120015f52555ea89dff21d1df18af028a247ed27a1cbb7b19e",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 5,
+                "max_line_width": 41,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "2250-ED86-B4BE-AF68",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "svc::ProfileBook::writable",
+              "path": "components/services/src/profile_book.cpp",
+              "language": "cpp",
+              "lines": [
+                155,
+                158
+              ],
+              "sha256": "b45830640cb1285501effa037b4c366af541eeb4618ae42bf59cc334dd5bddc9",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 4,
+                "max_line_width": 43,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "9470-9843-F100-B336",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "svc::ProfileBook::reloadIfFailed",
+              "path": "components/services/src/profile_book.cpp",
+              "language": "cpp",
+              "lines": [
+                161,
+                170
+              ],
+              "sha256": "fb269424190afca8908c2b4a09451b918a8447e96a2723dfbe0553d4f5992236",
+              "metrics": {
+                "cyclomatic_complexity": 3,
+                "parameter_count": 1,
+                "length_lines": 10,
+                "max_line_width": 64,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "0D07-91B8-FFAF-0560",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "svc::ProfileBook::dueSnapshot",
+              "path": "components/services/src/profile_book.cpp",
+              "language": "cpp",
+              "lines": [
+                173,
+                185
+              ],
+              "sha256": "8ecda1a5f36294609627793ee0419b965af161099fe94c866fc12822d9a75ab2",
+              "metrics": {
+                "cyclomatic_complexity": 4,
+                "parameter_count": 1,
+                "length_lines": 13,
+                "max_line_width": 66,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 3,
+                "boolean_parameters": 0,
+                "activated_objects": 5,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "0CD9-C764-08F2-8C2C",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "svc::ProfileBook::retryLater",
+              "path": "components/services/src/profile_book.cpp",
+              "language": "cpp",
+              "lines": [
+                188,
+                193
+              ],
+              "sha256": "8450f1ed07165e09c21f67e780df25ac3420359a9a6740efb8752f29ec5bf4e9",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 6,
+                "max_line_width": 57,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 4,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "3DC5-0574-6892-E59C",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "svc::ProfileBook::settle",
+              "path": "components/services/src/profile_book.cpp",
+              "language": "cpp",
+              "lines": [
+                195,
+                204
+              ],
+              "sha256": "ba213dd5109ad99d12bf3afde353575d03ead88b0d0559a2ddf5458d701b00a2",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 1,
+                "length_lines": 10,
+                "max_line_width": 61,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 6,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "99D2-7791-4C9C-5B91",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "components/services/src/profile_codec.cpp",
       "path": "components/services/src/profile_codec.cpp",
       "language": "cpp",
       "lines": [
         2,
-        234
+        236
       ],
       "sha256": "37df1f1bdce6afff8603a21f61e0f32f46ad5f53e49b8840d39b8fe6efa6982e",
       "metrics": {
@@ -88971,8 +89673,8 @@
           "path": "components/services/src/profile_codec.cpp",
           "language": "cpp",
           "lines": [
-            183,
-            196
+            184,
+            197
           ],
           "sha256": "2ade8b0d3c458941fc1d1970eb698742269d1607c0f2248f1a9a8dab6dea3119",
           "metrics": {
@@ -89006,8 +89708,8 @@
           "path": "components/services/src/profile_codec.cpp",
           "language": "cpp",
           "lines": [
-            199,
-            212
+            201,
+            214
           ],
           "sha256": "ccb3eed3a65c0bf01ed3a31f817cac47d6d29da03580e423687bf3bb9216e710",
           "metrics": {
@@ -89041,8 +89743,8 @@
           "path": "components/services/src/profile_codec.cpp",
           "language": "cpp",
           "lines": [
-            217,
-            232
+            219,
+            234
           ],
           "sha256": "312da3f3ff9d4b40a740b1a38d8586a1a1c4cc8b552ee96da1b5978f233ab72e",
           "metrics": {
@@ -89060,8 +89762,8 @@
               "path": "components/services/src/profile_codec.cpp",
               "language": "cpp",
               "lines": [
-                217,
-                225
+                219,
+                227
               ],
               "sha256": "4aad476dd5606df7e50c9e27e20d72ee785be25eb21d96f45316bb0aea9bfe4f",
               "metrics": {
@@ -89095,8 +89797,8 @@
               "path": "components/services/src/profile_codec.cpp",
               "language": "cpp",
               "lines": [
-                228,
-                232
+                230,
+                234
               ],
               "sha256": "4c4e921da355f08638dcb6c016c8e7f4d29d61b6b3369aa911c32735bb55ccb6",
               "metrics": {
@@ -205327,6 +206029,141 @@
     },
     {
       "kind": "module",
+      "name": "host_tests/services/hooked_store.hpp",
+      "path": "host_tests/services/hooked_store.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        45
+      ],
+      "sha256": "3dd95eb773c3425e224ce7567ceb5f95b48795302af993fa3a17651fde8dc15d",
+      "metrics": {
+        "length_lines": 41,
+        "max_line_width": 76,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "75ED-6303-82ED-63BC",
+      "children": [
+        {
+          "kind": "class",
+          "name": "svc_test::HookedStore",
+          "path": "host_tests/services/hooked_store.hpp",
+          "language": "cpp",
+          "lines": [
+            20,
+            43
+          ],
+          "sha256": "f817b168b68faf05c4b0ac943b052ba585e73321f84ac283c3cbaf953139223b",
+          "metrics": {
+            "field_count": 2,
+            "method_count": 2,
+            "length_lines": 22,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 2,
+            "weighted_complexity": 3
+          },
+          "violations": [
+            {
+              "rule_id": "CC-015",
+              "severity": "info",
+              "title": "Public members of a class are documented",
+              "metric": "undocumented_public_members",
+              "value": 2,
+              "threshold": 0,
+              "operator": "==",
+              "line": 20,
+              "suppressed": false
+            }
+          ],
+          "score": 98,
+          "level": "gold",
+          "certified": true,
+          "stamp": "0AF0-FC85-CB5F-778F",
+          "children": [
+            {
+              "kind": "function",
+              "name": "svc_test::HookedStore::read",
+              "path": "host_tests/services/hooked_store.hpp",
+              "language": "cpp",
+              "lines": [
+                25,
+                28
+              ],
+              "sha256": "ff729f47fc0856eb4e3303fd25db0b14ed96a9dbeac8849e6bbd5ba7bc91c63b",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 4,
+                "max_line_width": 42,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "B40E-63BE-D628-FDB4",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "svc_test::HookedStore::write",
+              "path": "host_tests/services/hooked_store.hpp",
+              "language": "cpp",
+              "lines": [
+                32,
+                39
+              ],
+              "sha256": "56888f15865a134930f8556fa027257707c7e9e65293a2463e221df827c58f75",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 2,
+                "length_lines": 8,
+                "max_line_width": 72,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 4,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "F6EA-A6B3-9B01-9EA5",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "host_tests/services/last_station_memory_tests.cpp",
       "path": "host_tests/services/last_station_memory_tests.cpp",
       "language": "cpp",
@@ -208686,6 +209523,619 @@
     },
     {
       "kind": "module",
+      "name": "host_tests/services/profile_book_tests.cpp",
+      "path": "host_tests/services/profile_book_tests.cpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        247
+      ],
+      "sha256": "cae538a1c4193069522dde433cd117f284b7474a7f17725518ac7d8444b0fa9b",
+      "metrics": {
+        "length_lines": 229,
+        "max_line_width": 75,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "B8C4-E8C8-5FE5-1B93",
+      "children": [
+        {
+          "kind": "class",
+          "name": "ProfileBookFixture",
+          "path": "host_tests/services/profile_book_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            33,
+            56
+          ],
+          "sha256": "77d27e44215bf19be7122f3e28d509be20da689ddb5e76864e5e4c466edfc44d",
+          "metrics": {
+            "field_count": 2,
+            "method_count": 3,
+            "length_lines": 21,
+            "has_docstring": true,
+            "is_public": false,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 3
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "051A-704D-10A7-BECE",
+          "children": [
+            {
+              "kind": "function",
+              "name": "ProfileBookFixture::stored",
+              "path": "host_tests/services/profile_book_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                40,
+                40
+              ],
+              "sha256": "e913a87e8b4b85b60abb7e46e0cdc0ca3e49cfd3a4840d990ee208a6eced747d",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 1,
+                "max_line_width": 75,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "6828-F475-D10D-E2C4",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "ProfileBookFixture::keep",
+              "path": "host_tests/services/profile_book_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                44,
+                47
+              ],
+              "sha256": "3787de9d7bca0281e19b602e655e5e0819bf9ad38ed2c5a66a43b723193f1b1d",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 4,
+                "max_line_width": 57,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "2E65-CF08-93AD-D606",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "ProfileBookFixture::shapeDab",
+              "path": "host_tests/services/profile_book_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                51,
+                55
+              ],
+              "sha256": "4f0c3a35b649a7455424952901808362edc16e1a170006fa5096d9a84e53e77f",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 5,
+                "max_line_width": 71,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "FA82-8829-83DE-A436",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "function",
+          "name": "TEST_F(ProfileBookFixture,RefusesChangesBeforeTheLoad)",
+          "path": "host_tests/services/profile_book_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            59,
+            66
+          ],
+          "sha256": "bbd99264e3ef26a13ae3e86211e108bdf18de1a7a8c6be3d58258884f1decabf",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 8,
+            "max_line_width": 74,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "F4AB-99FF-6E86-9CFD",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST_F(ProfileBookFixture,AnAbsentKeyGivesTheFactoryProfiles)",
+          "path": "host_tests/services/profile_book_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            69,
+            78
+          ],
+          "sha256": "4a44c986db8a4005fa5cd412494b76464f69e64791280b8b5fc588b1b12ce965",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 10,
+            "max_line_width": 62,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "71A1-944B-C845-0245",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST_F(ProfileBookFixture,TakesTheStoredProfiles)",
+          "path": "host_tests/services/profile_book_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            81,
+            90
+          ],
+          "sha256": "d341e21341b06f5c43dca483fded13cf57c8d87e35299b4939bc34e53bce0145",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 10,
+            "max_line_width": 69,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "A077-095D-02FA-370F",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST_F(ProfileBookFixture,ACorruptBlobIsReplacedByTheNextChange)",
+          "path": "host_tests/services/profile_book_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            93,
+            103
+          ],
+          "sha256": "9ca9cd75666723bbccb32a5eca7301faa1408393296087bda586323210dba643",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 11,
+            "max_line_width": 72,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "82F9-7C40-05E7-5D56",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST_F(ProfileBookFixture,AValueTooLongIsCorrupt)",
+          "path": "host_tests/services/profile_book_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            106,
+            112
+          ],
+          "sha256": "7b2060db1f8ef2ffe7d3d1aba158d50392a7704d3671bccda6fc2b127ce0d81a",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 7,
+            "max_line_width": 72,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "8E89-C15E-7B75-D3A1",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST_F(ProfileBookFixture,ANewerVersionIsNeverWrittenOver)",
+          "path": "host_tests/services/profile_book_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            115,
+            128
+          ],
+          "sha256": "7b289e37896ab96f5f9b3efd27958bff38ccc002e307920c98dc86c9b986931e",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 14,
+            "max_line_width": 74,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "C231-A94D-094F-E9CB",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST_F(ProfileBookFixture,AFailedReadIsTriedAgainOncePerDelay)",
+          "path": "host_tests/services/profile_book_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            131,
+            145
+          ],
+          "sha256": "bde342e4631da1e34357fbfbf5bb224485feb344ede17d9d3bab1683fd0b27f8",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 15,
+            "max_line_width": 75,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "193D-1228-DADA-370C",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST_F(ProfileBookFixture,WritesOnlyAfterTheQuietTime)",
+          "path": "host_tests/services/profile_book_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            148,
+            162
+          ],
+          "sha256": "a28eef0aa99a0484ce33a818378d8e4be4c4b33fb308c4e0dd21af3038f23cd3",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 15,
+            "max_line_width": 69,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "5D56-099D-521B-0938",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST_F(ProfileBookFixture,AChangeUndoneInTimeWritesNothing)",
+          "path": "host_tests/services/profile_book_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            165,
+            174
+          ],
+          "sha256": "5ee957874877310ca3f442ff6a12884b2b8512c99e863a71b7f1dea904820dd6",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 10,
+            "max_line_width": 69,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "A7DF-B3DD-151F-C67E",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST_F(ProfileBookFixture,AFailedWriteIsReportedAndTriedAgain)",
+          "path": "host_tests/services/profile_book_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            177,
+            191
+          ],
+          "sha256": "8cea7fe251ab3410e991b46a2145b844e2bbe1eed894e7babb0b12dc7287aa38",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 15,
+            "max_line_width": 63,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "DFF2-C733-9051-378C",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST_F(ProfileBookFixture,AChangeMadeWhileWritingIsWrittenToo)",
+          "path": "host_tests/services/profile_book_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            194,
+            208
+          ],
+          "sha256": "782287c5bf4c39e395c9eaa837913326f4dc13cc345bc34e4406636a86e6aa61",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 15,
+            "max_line_width": 66,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "1F2B-B4AA-EAB4-3103",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST_F(ProfileBookFixture,CountsTimeBeyondThirtyTwoBits)",
+          "path": "host_tests/services/profile_book_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            211,
+            220
+          ],
+          "sha256": "1b29471b45ec2e84dc6c6dc51976ea4e7a3b6e477164c1b22729aef5607dae86",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 10,
+            "max_line_width": 57,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "D2FA-072D-D19E-93C7",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST_F(ProfileBookFixture,ChangesReadsAndWritesMayRunTogether)",
+          "path": "host_tests/services/profile_book_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            223,
+            245
+          ],
+          "sha256": "b52a6c2200247296f98e8b6a6a6f84c78ec972c1a65d8592b9921c644e7fd000",
+          "metrics": {
+            "cyclomatic_complexity": 5,
+            "parameter_count": 2,
+            "length_lines": 23,
+            "max_line_width": 73,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "69AE-DAF1-5B22-97A2",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "host_tests/services/profile_codec_tests.cpp",
       "path": "host_tests/services/profile_codec_tests.cpp",
       "language": "cpp",
@@ -209067,11 +210517,11 @@
       "language": "cpp",
       "lines": [
         2,
-        51
+        73
       ],
-      "sha256": "09c2e48bd8c7f9532481f898b6459a43c69303c4d3c29d1841c213a97dd5cef9",
+      "sha256": "1c994759525afe1a2c4e5201dc4e5f6ac3bcc4b544eae6bf9cfd691fae0fd8dc",
       "metrics": {
-        "length_lines": 50,
+        "length_lines": 72,
         "max_line_width": 74,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -209082,7 +210532,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "7B09-A60B-7F6E-0D54",
+      "stamp": "4297-46E4-0F3E-5431",
       "children": []
     },
     {
@@ -209092,12 +210542,12 @@
       "language": "cpp",
       "lines": [
         2,
-        39
+        51
       ],
-      "sha256": "bdf37763a3412798777b817f4382d7de7905857efef64758e86a966e0a98a1a4",
+      "sha256": "0c5ea49e4b5e26c6e9a3d7d4dac2a57c852e3008205862624699c72de5680871",
       "metrics": {
-        "length_lines": 35,
-        "max_line_width": 60,
+        "length_lines": 46,
+        "max_line_width": 61,
         "todo_count": 0,
         "magic_numbers": 0,
         "mutable_globals": 0,
@@ -209107,7 +210557,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "8118-168A-7C87-86BC",
+      "stamp": "006C-5FD0-B033-66B7",
       "children": [
         {
           "kind": "function",
@@ -209115,8 +210565,8 @@
           "path": "host_tests/services/profile_values.hpp",
           "language": "cpp",
           "lines": [
-            15,
-            18
+            16,
+            19
           ],
           "sha256": "a56d68fdb00f06f38a4d6f06c0e9ff86e7bef374078f0809cab87f1503bbfe96",
           "metrics": {
@@ -209150,8 +210600,8 @@
           "path": "host_tests/services/profile_values.hpp",
           "language": "cpp",
           "lines": [
-            22,
-            27
+            23,
+            28
           ],
           "sha256": "dda36b6116e883acfd92795ee604250ec1da3a1edb4c0bf4997631f99d6c7966",
           "metrics": {
@@ -209185,8 +210635,8 @@
           "path": "host_tests/services/profile_values.hpp",
           "language": "cpp",
           "lines": [
-            31,
-            37
+            32,
+            38
           ],
           "sha256": "1292b1c1b6c6b49a2f7601ca7098bb5422b54aafc190a46f156dc12b07202957",
           "metrics": {
@@ -209212,6 +210662,41 @@
           "level": "gold",
           "certified": true,
           "stamp": "2FF5-26E2-06C8-0840",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "svc_test::at",
+          "path": "host_tests/services/profile_values.hpp",
+          "language": "cpp",
+          "lines": [
+            46,
+            49
+          ],
+          "sha256": "4416e7a2d6d6422e15c1e7b3eb02732ffc52e01ae24547210f51dbb11f6fd0a4",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 1,
+            "length_lines": 4,
+            "max_line_width": 61,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": true,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "C1BC-6D39-4805-A417",
           "children": []
         }
       ]
@@ -228075,5 +229560,5 @@
       ]
     }
   ],
-  "certificate_id": "630A-F1C7-D3DB-348C"
+  "certificate_id": "2E18-CB98-6A2A-8388"
 }

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7B09-A60B-7F6E-0D54
+// uses-cert: stamp-file GOLD 4297-46E4-0F3E-5431
 /// @file
 /// Values used by the tests of the sound profiles of the services.
 #pragma once
@@ -47,5 +47,27 @@ constexpr std::uint8_t kUnknownMode = 2;
 constexpr std::uint8_t kTooMuchIntensity = 201;
 constexpr std::uint8_t kTooHighLevelByte = 121;
 constexpr std::uint8_t kJunk = 7;
+
+}  // namespace svc_test
+
+namespace svc_test {
+
+/// Instants around the write delay, counted from the change at zero.
+constexpr core::Delay<core::ms> kStart{0};
+constexpr core::Delay<core::ms> kJustBeforeWrite{9999};
+constexpr core::Delay<core::ms> kWriteDue{10000};
+constexpr core::Delay<core::ms> kMidway{4000};
+constexpr core::Delay<core::ms> kRetryDue{20000};
+
+/// Instants around the reload delay.
+constexpr core::Delay<core::ms> kFirstReload{1000};
+constexpr core::Delay<core::ms> kTooSoonToReload{1999};
+constexpr core::Delay<core::ms> kSecondReload{2000};
+
+/// An instant past what 32 bits of milliseconds hold.
+constexpr core::Delay<core::ms> kPast32Bits{5000000000};
+
+/// Rounds of each thread in the concurrency tests.
+constexpr int kConcurrentRounds = 1000;
 
 }  // namespace svc_test

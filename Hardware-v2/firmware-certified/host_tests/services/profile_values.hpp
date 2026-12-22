@@ -1,10 +1,11 @@
-// uses-cert: stamp-file GOLD 8118-168A-7C87-86BC
+// uses-cert: stamp-file GOLD 006C-5FD0-B033-66B7
 /// @file
 /// Profiles the tests of the services share.
 #pragma once
 
 #include <variant>
 
+#include "core/point.hpp"
 #include "core/sound_profile.hpp"
 #include "profile_test_constants.hpp"
 
@@ -34,6 +35,17 @@ inline core::SoundProfile shapedProfile()
         .withStage(changedStage(), testBand())
         .value()
         .withLevel(core::TrimGain::make(kDabLevel).value());
+}
+
+}  // namespace svc_test
+
+namespace svc_test {
+
+/// The instant at that distance from the start of the board.
+// uses-cert: stamp GOLD C1BC-6D39-4805-A417
+inline core::Instant<core::ms> at(core::Delay<core::ms> time)
+{
+    return core::Instant<core::ms>(time);
 }
 
 }  // namespace svc_test

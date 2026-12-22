@@ -1514,7 +1514,8 @@ add_test(NAME sound_profile_tests COMMAND sound_profile_tests)
 add_library(svc_profiles
   ../components/services/src/profiled_source.cpp
   ../components/services/src/profile_set.cpp
-  ../components/services/src/profile_codec.cpp)
+  ../components/services/src/profile_codec.cpp
+  ../components/services/src/profile_book.cpp)
 target_include_directories(svc_profiles PUBLIC ../components/services/include)
 target_link_libraries(svc_profiles PUBLIC core)
 
@@ -1522,3 +1523,8 @@ add_executable(profile_codec_tests services/profile_codec_tests.cpp)
 target_link_libraries(profile_codec_tests PRIVATE svc_profiles
   GTest::gtest_main)
 add_test(NAME profile_codec_tests COMMAND profile_codec_tests)
+
+add_executable(profile_book_tests services/profile_book_tests.cpp)
+target_link_libraries(profile_book_tests PRIVATE svc_profiles
+  GTest::gtest_main)
+add_test(NAME profile_book_tests COMMAND profile_book_tests)
