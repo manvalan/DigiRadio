@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2954-868B-C164-E4D1
+// uses-cert: stamp-file GOLD 5EF4-6579-288A-78CE
 /// @file
 /// Endpoint that receives a firmware image and boots it from the other slot.
 #pragma once
@@ -22,7 +22,7 @@ namespace boot {
 /// neither running nor safe. The write is checked twice, once when the slot
 /// is chosen and once right before the first byte, so a changed table can
 /// never send bytes into the safe image.
-// uses-cert: stamp GOLD 03DB-C317-AA32-6F6B
+// uses-cert: stamp GOLD CCD2-8514-8444-8565
 class OtaEndpoint {
 public:
     /// Binds the endpoint to the slot table, the sink and the boot control.
@@ -34,16 +34,17 @@ public:
 
 private:
     [[nodiscard]] std::expected<void, EndpointFailure> transfer(
-        IBodyReader& body, std::size_t length);
-    [[nodiscard]] std::expected<std::uint8_t, EndpointFailure> chooseTarget();
-    [[nodiscard]] std::expected<std::uint8_t, EndpointFailure> confirmTarget(
-        std::uint8_t target);
+        IBodyReader& body, core::Size<core::bytes> length);
+    [[nodiscard]] std::expected<core::SlotIndex, EndpointFailure>
+    chooseTarget();
+    [[nodiscard]] std::expected<core::SlotIndex, EndpointFailure> confirmTarget(
+        core::SlotIndex target);
     [[nodiscard]] std::expected<SlotInfo, EndpointFailure> describeSlot(
-        std::uint8_t index);
+        SlotNumber number);
     [[nodiscard]] std::expected<void, EndpointFailure> streamBody(
         IBodyReader& body, OtaSession& session);
     [[nodiscard]] std::expected<void, EndpointFailure> commit(
-        OtaSession& session, std::uint8_t target);
+        OtaSession& session, core::SlotIndex target);
 
     ISlotTable& slots_;
     IOtaSink& sink_;

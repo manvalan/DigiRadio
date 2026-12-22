@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7D9B-B80F-D159-8784
+// uses-cert: stamp-file GOLD 2984-3BA2-53A4-364F
 /// @file
 /// Host tests of the DSP ports over the platform interfaces, run through the
 /// platform fakes.
@@ -178,10 +178,11 @@ TEST(SpiAdauBus, TimeoutStaysTimeout)
     EXPECT_EQ(read.error(), DspError::Timeout);
 }
 
-// uses-cert: stamp GOLD 1C6B-14E2-E906-F8EC
+// uses-cert: stamp GOLD C98B-A424-FF2D-AF59
 TEST(PlatformErrors, MapToTheDspCauses)
 {
     EXPECT_EQ(dsp::toDspError(PlatformError::Timeout), DspError::Timeout);
+    EXPECT_EQ(dsp::toDspError(PlatformError::WriteProtected), DspError::Spi);
     EXPECT_EQ(dsp::toDspError(PlatformError::NotPowered),
               DspError::NotPowered);
     EXPECT_EQ(dsp::toDspError(PlatformError::Nack), DspError::Spi);

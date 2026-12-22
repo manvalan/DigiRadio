@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5775-7C44-CDA4-846F
+// uses-cert: stamp-file GOLD A08B-CC64-4F27-E612
 /// @file
 /// Decision to move to a stronger node of the same network.
 #pragma once
@@ -8,25 +8,27 @@
 #include <span>
 
 #include "boot/roam_types.hpp"
+#include "core/point.hpp"
+#include "core/quantity.hpp"
 
 namespace boot {
 
 /// What the policy looks at on each reading.
-// uses-cert: stamp GOLD 4D1D-2796-87B3-598D
+// uses-cert: stamp GOLD ACC0-FE38-7571-9619
 struct RoamInput {
     /// The node the station is joined to.
     LinkInfo link;
     /// Nodes of the same network seen by the last scan.
     std::span<const ApCandidate> candidates;
-    /// Uptime in milliseconds; a wrap of the counter is tolerated.
-    std::uint32_t nowMs;
+    /// Instant of the reading.
+    core::Instant<core::ms> now;
     /// True while a firmware update is being received.
     bool otaActive;
 };
 
 /// Pure rule of the roaming: weak signal for several readings, a node that
 /// is better by the hysteresis, a pause between moves, never during an update.
-// uses-cert: stamp GOLD D06B-4256-A9A4-F4F6
+// uses-cert: stamp GOLD C634-C4CB-808F-8C01
 class RoamPolicy {
 public:
     /// Starts with no weak reading and no earlier move.
@@ -40,17 +42,17 @@ public:
 
 private:
     /// Counts the weak readings in a row.
-    void countWeak(std::int8_t rssi) noexcept;
+    void countWeak(core::Level<core::dBm> rssi) noexcept;
 
     /// True when the pause since the last move has passed.
-    [[nodiscard]] bool pauseElapsed(std::uint32_t nowMs) const noexcept;
+    [[nodiscard]] bool pauseElapsed(core::Instant<core::ms> now) const noexcept;
 
     /// The strongest node that is better by the hysteresis.
     [[nodiscard]] std::optional<Bssid> bestNode(const RoamInput& input) const;
 
     std::uint32_t weakReadings_{0};
-    std::uint32_t lastMoveMs_{0};
-    bool hasMoved_{false};
+    /// Instant of the last move; empty until the first one.
+    std::optional<core::Instant<core::ms>> lastMove_{};
     std::optional<Bssid> decision_{};
 };
 

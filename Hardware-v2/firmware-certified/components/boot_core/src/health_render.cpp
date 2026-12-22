@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 77D1-809A-7B1E-6413
+// uses-cert: stamp-file GOLD 5F30-B136-14A2-8052
 /// @file
 /// Fields of the health card, in the order the endpoint sends them.
 
@@ -7,7 +7,6 @@
 #include <array>
 #include <cstddef>
 #include <cstdint>
-#include <optional>
 #include <string>
 #include <string_view>
 #include <utility>
@@ -85,12 +84,12 @@ std::string_view nameOf(const std::array<std::string_view, Count>& names,
 }
 
 /// Writes the identity of the firmware and of the running slot.
-// uses-cert: stamp GOLD 4F72-6715-13FE-8A2C
+// uses-cert: stamp GOLD C5B9-3D52-A35B-B25E
 void addIdentity(JsonObjectBuilder& json, const HealthReport& report,
                  const BuildInfo& build)
 {
     json.addText(kJsonFirmwareField, build.firmware);
-    json.addNumber(kJsonSlotField, report.slot.index);
+    json.addNumber(kJsonSlotField, report.slot.index.value());
     json.addText(kJsonSlotContentField,
                  nameOf(kContentNames, report.slot.content));
 }
@@ -121,11 +120,12 @@ void addWifi(JsonObjectBuilder& json, const HealthReport& report)
 }
 
 /// Writes the uptime and the state of the Wi-Fi and of the HTTP server.
-// uses-cert: stamp GOLD 8C1C-807F-6B55-7FF9
+// uses-cert: stamp GOLD CA6B-1C5E-CD04-792A
 void addConnectivity(JsonObjectBuilder& json, const HealthReport& report)
 {
     const HealthSnapshot& snapshot = report.snapshot;
-    json.addNumber(kJsonUptimeField, snapshot.uptimeMs);
+    json.addNumber(kJsonUptimeField,
+                   snapshot.uptime.fromOrigin().value());
     addWifi(json, report);
     json.addLiteral(kJsonHttpField,
                     snapshot.httpResponding ? kJsonTrue : kJsonFalse);
@@ -189,7 +189,7 @@ std::string addressText(const Bssid& bssid)
 
 /// Writes the signal, address and channel of the joined node, or null for
 /// each when the station is not connected.
-// uses-cert: stamp GOLD 6535-8789-F4AF-3994
+// uses-cert: stamp GOLD 04E3-0036-0D41-9563
 void addLink(JsonObjectBuilder& json, const HealthReport& report)
 {
     if (!report.radio.link.has_value()) {
@@ -199,7 +199,7 @@ void addLink(JsonObjectBuilder& json, const HealthReport& report)
         return;
     }
     const LinkInfo& link = *report.radio.link;
-    json.addLiteral(kJsonRssiField, std::to_string(link.rssi));
+    json.addLiteral(kJsonRssiField, std::to_string(link.rssi.value()));
     json.addText(kJsonBssidField, addressText(link.bssid));
     json.addNumber(kJsonChannelField, link.channel);
 }
@@ -264,24 +264,31 @@ void addAppMembers(JsonObjectBuilder& json, const AppIdentity& identity)
     json.addLiteral(kJsonChipsField, chipsText(identity.chips));
 }
 
-/// The value of a section, or null when it cannot be written.
-// uses-cert: stamp GOLD D738-7CFB-213B-5C4A
-std::string sectionValue(const IHealthSection& section)
+/// Writes the member of one section, as null when its value would take the
+/// body past the limit once the reserved bytes are kept.
+// uses-cert: stamp GOLD 1F44-4EC2-1AA1-BB36
+void addSection(JsonObjectBuilder& json, const IHealthSection& section,
+                std::size_t reserved)
 {
-    std::optional<std::string> value = section.renderValue();
-    if (!value.has_value() || value->empty() ||
-        value->size() > kMaxHealthSectionBytes) {
-        return kJsonNull;
+    const std::string_view name = section.name();
+    std::string value = healthValueOrNull(section, kMaxHealthSectionBytes);
+    const std::size_t member = quoteJsonText(name).size() +
+                               sizeof(kJsonNameSeparator) - 1 +
+                               sizeof(kJsonFieldSeparator) - 1 + value.size();
+    if (json.size() + member + reserved > kMaxHealthBodyBytes) {
+        value = kJsonNull;
     }
-    return std::move(*value);
+    json.addLiteral(name, value);
 }
 
-/// Writes one member for each section.
-// uses-cert: stamp GOLD 503F-7366-2BE5-98D2
+/// Writes one member for each section, keeping room for the later ones.
+// uses-cert: stamp GOLD 5286-87E5-31EB-BB40
 void addSections(JsonObjectBuilder& json, const HealthSections& sections)
 {
+    std::size_t later = sections.list().size();
     for (const IHealthSection* section : sections.list()) {
-        json.addLiteral(section->name(), sectionValue(*section));
+        --later;
+        addSection(json, *section, later * kMaxHealthNullMemberBytes);
     }
 }
 

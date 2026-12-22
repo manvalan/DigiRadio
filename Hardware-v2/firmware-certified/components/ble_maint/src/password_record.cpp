@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 50FA-6A3C-441A-A6FB
+// uses-cert: stamp-file GOLD D3BA-C0FF-49DA-1539
 /// @file
 /// SRP verifier record implementation: layout checked first, CRC-32 after.
 #include "ble_maint/password_record.hpp"
@@ -13,6 +13,7 @@
 
 #include "ble_maint/ble_constants.hpp"
 #include "ble_maint/crc32.hpp"
+#include "core/little_endian.hpp"
 
 namespace ble_maint {
 
@@ -40,12 +41,21 @@ void appendLittleEndian(std::vector<std::uint8_t>& out, std::uint32_t value,
     }
 }
 
-/// Number of bytes of a record whose verifier has the given length.
-// uses-cert: stamp GOLD 963F-D8DD-12CD-C956
-std::size_t recordBytesFor(std::size_t verifierLength)
+/// Bytes of the iterations field in a record of the version.
+// uses-cert: stamp GOLD C6A1-F6BC-C447-9FE4
+std::size_t iterationsBytesOf(std::uint8_t version)
+{
+    return version == kLegacyRecordVersion ? 0 : kRecordIterationsBytes;
+}
+
+/// Number of bytes of a record of the version whose verifier has the given
+/// length.
+// uses-cert: stamp GOLD 4062-36A3-07F2-C380
+std::size_t recordBytesFor(std::uint8_t version, std::size_t verifierLength)
 {
     return kRecordHeaderBytes + kSrpSaltBytes + verifierLength +
-           kRecordHashBytes + kRecordChecksumBytes;
+           kRecordHashBytes + iterationsBytesOf(version) +
+           kRecordChecksumBytes;
 }
 
 /// The verifier length the record declares in its header.
@@ -57,7 +67,7 @@ std::size_t declaredLengthOf(std::span<const std::uint8_t> blob)
 }
 
 /// Refuses a declared length that is out of range or not the blob size.
-// uses-cert: stamp GOLD DB45-65C5-F66F-7187
+// uses-cert: stamp GOLD C15D-3FE7-32B7-A8E7
 std::expected<void, RecordError> checkDeclaredLength(
     std::span<const std::uint8_t> blob)
 {
@@ -65,21 +75,21 @@ std::expected<void, RecordError> checkDeclaredLength(
     if (declared == 0 || declared > kSrpVerifierMaxBytes) {
         return std::unexpected(RecordError::BadLength);
     }
-    if (blob.size() != recordBytesFor(declared)) {
+    if (blob.size() != recordBytesFor(blob[0], declared)) {
         return std::unexpected(RecordError::BadLength);
     }
     return {};
 }
 
 /// Checks the size, the version and the declared length, in that order.
-// uses-cert: stamp GOLD B9C3-CE43-23D8-D064
+// uses-cert: stamp GOLD DAF3-FC90-580E-F28E
 std::expected<void, RecordError> checkLayout(
     std::span<const std::uint8_t> blob)
 {
     if (blob.size() < kRecordMinimumBytes) {
         return std::unexpected(RecordError::BadLength);
     }
-    if (blob[0] != kRecordVersion) {
+    if (blob[0] != kLegacyRecordVersion && blob[0] != kRecordVersion) {
         return std::unexpected(RecordError::BadVersion);
     }
     return checkDeclaredLength(blob);
@@ -99,11 +109,44 @@ std::expected<void, RecordError> checkChecksum(
     return {};
 }
 
-/// The salt and the hash, read from the hash part of a blob.
-// uses-cert: stamp GOLD 1D1E-2716-A705-0DFA
-PasswordHash hashAt(std::span<const std::uint8_t> part)
+/// Checks the layout first and the CRC-32 after it.
+// uses-cert: stamp GOLD 8419-82DD-F303-A3A5
+std::expected<void, RecordError> checkIntegrity(
+    std::span<const std::uint8_t> blob)
 {
-    PasswordHash hash{};
+    const std::expected<void, RecordError> layout = checkLayout(blob);
+    if (!layout) {
+        return layout;
+    }
+    return checkChecksum(blob);
+}
+
+/// The iterations of an intact blob: stored before the CRC-32 from version 3,
+/// fixed before it. A count out of range makes the record corrupt.
+// uses-cert: stamp GOLD 8F32-C120-9254-21DE
+std::expected<Pbkdf2Iterations, RecordError> iterationsOf(
+    std::span<const std::uint8_t> blob)
+{
+    if (blob[0] == kLegacyRecordVersion) {
+        return kLegacyRecordIterations;
+    }
+    const std::size_t offset =
+        blob.size() - kRecordChecksumBytes - kRecordIterationsBytes;
+    const auto iterations = Pbkdf2Iterations::make(
+        core::Id<IterationsTag>{core::readU32Le(blob, offset)});
+    if (!iterations) {
+        return std::unexpected(RecordError::BadChecksum);
+    }
+    return *iterations;
+}
+
+/// The salt and the hash, read from the hash part of a blob, with the
+/// iterations of the record.
+// uses-cert: stamp GOLD DFC6-5B86-F5F2-69F4
+PasswordHash hashAt(std::span<const std::uint8_t> part,
+                    Pbkdf2Iterations iterations)
+{
+    PasswordHash hash{{}, {}, iterations};
     std::copy_n(part.begin(), kHashSaltBytes, hash.salt.begin());
     std::copy_n(part.begin() + kHashSaltBytes, kPasswordHashBytes,
                 hash.hash.begin());
@@ -112,17 +155,17 @@ PasswordHash hashAt(std::span<const std::uint8_t> part)
 
 }  // namespace
 
-// uses-cert: stamp GOLD EFAB-9D1A-2207-20A7
+// uses-cert: stamp GOLD BC4F-121D-0F60-705B
 std::expected<PasswordRecord, RecordError> PasswordRecord::parse(
     std::span<const std::uint8_t> blob)
 {
-    const std::expected<void, RecordError> layout = checkLayout(blob);
-    if (!layout) {
-        return std::unexpected(layout.error());
+    const std::expected<void, RecordError> intact = checkIntegrity(blob);
+    if (!intact) {
+        return std::unexpected(intact.error());
     }
-    const std::expected<void, RecordError> checksum = checkChecksum(blob);
-    if (!checksum) {
-        return std::unexpected(checksum.error());
+    const auto iterations = iterationsOf(blob);
+    if (!iterations) {
+        return std::unexpected(iterations.error());
     }
     const std::size_t verifierLength = declaredLengthOf(blob);
     return PasswordRecord(
@@ -130,10 +173,11 @@ std::expected<PasswordRecord, RecordError> PasswordRecord::parse(
         blob.subspan(kRecordHeaderBytes + kSrpSaltBytes, verifierLength),
         hashAt(blob.subspan(kRecordHeaderBytes + kSrpSaltBytes +
                                 verifierLength,
-                            kRecordHashBytes)));
+                            kRecordHashBytes),
+               *iterations));
 }
 
-// uses-cert: stamp GOLD 6182-B145-4225-D9D2
+// uses-cert: stamp GOLD 3F56-9426-B9E8-6531
 std::expected<PasswordRecord, RecordError> PasswordRecord::make(
     std::span<const std::uint8_t, kSrpSaltBytes> salt,
     std::span<const std::uint8_t> verifier, const PasswordHash& hash)
@@ -144,11 +188,11 @@ std::expected<PasswordRecord, RecordError> PasswordRecord::make(
     return PasswordRecord(salt, verifier, hash);
 }
 
-// uses-cert: stamp GOLD FEDB-8E41-DA93-541B
+// uses-cert: stamp GOLD A0E8-83B9-41D5-5DFC
 std::vector<std::uint8_t> PasswordRecord::serialize() const
 {
     std::vector<std::uint8_t> blob;
-    blob.reserve(recordBytesFor(verifierLength_));
+    blob.reserve(recordBytesFor(kRecordVersion, verifierLength_));
     blob.push_back(kRecordVersion);
     appendLittleEndian(blob, static_cast<std::uint32_t>(verifierLength_),
                        kRecordLengthBytes);
@@ -157,23 +201,24 @@ std::vector<std::uint8_t> PasswordRecord::serialize() const
     blob.insert(blob.end(), verifierBytes.begin(), verifierBytes.end());
     blob.insert(blob.end(), hash_.salt.begin(), hash_.salt.end());
     blob.insert(blob.end(), hash_.hash.begin(), hash_.hash.end());
+    core::appendU32Le(blob, hash_.iterations.value().value());
     appendLittleEndian(blob, crc32(blob), kRecordChecksumBytes);
     return blob;
 }
 
-// uses-cert: stamp GOLD 0A9D-F346-787A-D1F1
+// uses-cert: stamp GOLD CA0C-81B5-B29F-CAF9
 std::span<const std::uint8_t> PasswordRecord::salt() const
 {
     return std::span<const std::uint8_t>(salt_);
 }
 
-// uses-cert: stamp GOLD 40B0-8625-5362-ECEE
+// uses-cert: stamp GOLD 96F5-1D66-9E1E-20A7
 std::span<const std::uint8_t> PasswordRecord::verifier() const
 {
     return std::span<const std::uint8_t>(verifier_).first(verifierLength_);
 }
 
-// uses-cert: stamp GOLD 6F4D-E868-67F7-9FE5
+// uses-cert: stamp GOLD 1F77-0A92-F415-30B7
 PasswordRecord::PasswordRecord(
     std::span<const std::uint8_t, kSrpSaltBytes> salt,
     std::span<const std::uint8_t> verifier, const PasswordHash& hash)
@@ -183,7 +228,7 @@ PasswordRecord::PasswordRecord(
     std::copy(verifier.begin(), verifier.end(), verifier_.begin());
 }
 
-// uses-cert: stamp GOLD D05E-5EAA-D714-D967
+// uses-cert: stamp GOLD 37B2-106F-5E94-3F4B
 const PasswordHash& PasswordRecord::hash() const
 {
     return hash_;
