@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4EB1-5FFE-2DD0-715A
+// uses-cert: stamp-file GOLD 09A6-38BC-D689-1F43
 /// @file
 /// ApiServer over the fake HTTP seam.
 #include <gtest/gtest.h>
@@ -294,11 +294,11 @@ TEST_F(ApiServerTest, TheDiagnosticsAreNotRegisteredForPost)
     EXPECT_EQ(endpoints_.ports.diag.runs.count, 0U);
 }
 
-// uses-cert: stamp GOLD 8F8A-72A1-E186-DB73
+// uses-cert: stamp GOLD CA44-5832-75DA-559C
 TEST_F(ApiServerTest, AProfileLongerThanTheBootLimitIsStillApplied)
 {
     ASSERT_TRUE(server_.start().has_value());
-    const std::string padding(boot_shell::kMaxRequestBodyBytes, ' ');
+    const std::string padding(boot_shell::kMaxRequestBodyBytes.value(), ' ');
     const std::string body =
         api::serializeAudioProfile(api_test::factoryProfile()) + padding;
 
@@ -311,12 +311,12 @@ TEST_F(ApiServerTest, AProfileLongerThanTheBootLimitIsStillApplied)
     EXPECT_EQ(endpoints_.ports.audio.calls.mutations, 1U);
 }
 
-// uses-cert: stamp GOLD 463A-E385-3993-7ADD
+// uses-cert: stamp GOLD E479-B71B-202D-57BC
 TEST_F(ApiServerTest, ABodyOverTheApiLimitIsRefused)
 {
     ASSERT_TRUE(server_.start().has_value());
 
-    FakeHttpExchange exchange{std::string(api::kMaxBodyBytes + 1, ' ')};
+    FakeHttpExchange exchange{std::string(api::kMaxBodyBytes.value() + 1, ' ')};
     const auto status = http_.deliver(HttpMethod::Put,
                                       api::kAudioProfilePath, exchange);
 

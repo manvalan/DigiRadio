@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F680-686D-D0E2-DE92
+// uses-cert: stamp-file GOLD D48E-3658-4422-8798
 /// @file
 /// The request bodies the iOS app sends, through the endpoints that read
 /// them.
@@ -8,6 +8,7 @@
 
 #include <gtest/gtest.h>
 
+#include "boot/byte_size.hpp"
 #include "api/api_constants.hpp"
 #include "api/audio_endpoint.hpp"
 #include "api/tuner_command_endpoints.hpp"
@@ -149,11 +150,13 @@ TEST_F(AppProfileRequestTest, FaderEndsAnyOrderAndAnExtraMember)
     EXPECT_EQ(profile.enhancements.bassLevel, api_test::kAppBass);
 }
 
-// uses-cert: stamp GOLD 5152-99BE-8957-707B
+// uses-cert: stamp GOLD 4184-EC55-0159-BBC6
 TEST(AppProfileBody, FitsTheLargestAcceptedBody)
 {
-    EXPECT_LE(api_test::kAppProfile.size(), api::kMaxBodyBytes);
-    EXPECT_LE(api_test::kAppProfileEnds.size(), api::kMaxBodyBytes);
+    EXPECT_LE(boot::byteSize(api_test::kAppProfile.size()),
+              api::kMaxBodyBytes);
+    EXPECT_LE(boot::byteSize(api_test::kAppProfileEnds.size()),
+              api::kMaxBodyBytes);
 }
 
 }  // namespace

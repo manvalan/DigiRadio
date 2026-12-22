@@ -14,7 +14,7 @@
 namespace api {
 
 /// Turns a request body into an object, or says why it cannot.
-// uses-cert: stamp GOLD 391B-0ADB-9407-973D
+// uses-cert: stamp GOLD 1B51-EDEF-FBE2-4684
 class JsonReader {
 public:
     /// The object of the body. It views the text, which must outlive it.

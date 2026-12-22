@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5CB1-E3A9-2A7C-9A3B
+// uses-cert: stamp-file GOLD 49D7-CBFB-305D-356E
 /// @file
 /// Fake HTTP server seam of the boot-shell tests. Routes are kept in a list;
 /// a request delivered by a test reaches the handler of its route, as the
@@ -45,7 +45,7 @@ struct ExchangeState {
 };
 
 /// One request as the fake server holds it.
-// uses-cert: stamp GOLD 26CA-E711-35C1-8BA7
+// uses-cert: stamp GOLD 183B-8AE7-CF14-6375
 class FakeHttpExchange final : public boot_shell::IEspHttpExchange {
 public:
     /// Starts a request whose body is the given text.
@@ -66,7 +66,7 @@ public:
 
     /// Records the answer, unless the reply fault is set.
     [[nodiscard]] boot_shell::EspResult<void> reply(
-        std::uint16_t statusCode, std::string_view body) override;
+        boot::HttpStatus status, std::string_view body) override;
 };
 
 /// Failures the fake server returns for each call.

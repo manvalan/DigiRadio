@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4AD1-3FC1-95A2-EAEF
+// uses-cert: stamp-file GOLD 8378-224A-FA13-9DFB
 /// @file
 /// Names of the NVS storage the boot shell uses for the abnormal-reset
 /// counter, and the buffer sizes of the safe Wi-Fi values it reads.
@@ -45,7 +45,7 @@ constexpr std::size_t kMaxUriHandlers =
 
 /// Longest request body a route that reads one accepts by default,
 /// in bytes. Longer bodies are refused before any byte is kept.
-constexpr std::size_t kMaxRequestBodyBytes = 512;
+constexpr core::Size<core::bytes> kMaxRequestBodyBytes{512};
 
 /// Bytes read at a time from a request body into the route's block.
 constexpr std::size_t kRequestBodyBlockBytes = 128;

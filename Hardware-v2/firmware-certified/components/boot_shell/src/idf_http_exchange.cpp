@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3B3A-2910-3002-5A56
+// uses-cert: stamp-file GOLD 6CC9-2F98-8689-08EE
 /// @file
 /// ESP-IDF forwarders of one HTTP exchange. The reply uses the status line
 /// table of the boot shell; the reads and the send are single ESP-IDF calls.
@@ -20,19 +20,19 @@
 
 namespace boot_shell {
 
-// uses-cert: stamp GOLD 4B16-CE41-3B0B-B6E0
+// uses-cert: stamp GOLD 3BA3-C4B6-E708-8F10
 IdfHttpExchange::IdfHttpExchange(httpd_req* request) noexcept
     : request_(request)
 {
 }
 
-// uses-cert: stamp GOLD 4C39-9B61-0F50-E122
+// uses-cert: stamp GOLD D937-C660-C6AD-1316
 std::size_t IdfHttpExchange::contentLength() const
 {
     return request_->content_len;
 }
 
-// uses-cert: stamp GOLD 56FF-27D1-2634-02CF
+// uses-cert: stamp GOLD 5B06-767E-4533-C667
 EspResult<void> IdfHttpExchange::readBody(std::span<std::uint8_t> buffer)
 {
     const int received = httpd_req_recv(
@@ -45,20 +45,21 @@ EspResult<void> IdfHttpExchange::readBody(std::span<std::uint8_t> buffer)
     return {};
 }
 
-// uses-cert: stamp GOLD 7746-A1B8-6A2D-32BA
+// uses-cert: stamp GOLD 8861-19DF-4F9B-FF99
 std::size_t IdfHttpExchange::bytesRead() const
 {
     return tally_.bytes;
 }
 
-// uses-cert: stamp GOLD 28D7-7ED5-A907-8FFD
-EspResult<void> IdfHttpExchange::reply(std::uint16_t statusCode,
+// uses-cert: stamp GOLD 195A-60A7-F14A-720D
+EspResult<void> IdfHttpExchange::reply(boot::HttpStatus status,
                                        std::string_view body)
 {
-    const std::string line(statusLineOf(statusCode));
-    const EspCode status = httpd_resp_set_status(request_, line.c_str());
-    if (status != kEspOk) {
-        return std::unexpected(status);
+    const auto code = static_cast<std::uint16_t>(status);
+    const std::string line(statusLineOf(code));
+    const EspCode set = httpd_resp_set_status(request_, line.c_str());
+    if (set != kEspOk) {
+        return std::unexpected(set);
     }
     return statusOf(httpd_resp_send(request_, body.data(),
                                     static_cast<ssize_t>(body.size())));

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A1F7-89D3-E0D7-5387
+// uses-cert: stamp-file GOLD 92B2-8E6B-21C6-D5B9
 /// @file
 /// Tests of HttpServer on the fake HTTP seam: the three routes, the listening
 /// state, and the served-request rule behind isResponding().
@@ -108,12 +108,12 @@ TEST_F(HttpServerFixture, MaintenanceRouteDeliversTheRequestBody)
 }
 
 /// A body longer than the limit is refused and never reaches the endpoint.
-// uses-cert: stamp GOLD 4DDC-AE30-D4E6-ABA5
+// uses-cert: stamp GOLD 7B70-392F-8E67-94E7
 TEST_F(HttpServerFixture, MaintenanceRouteRefusesAnOversizedBody)
 {
     startServer();
     FakeHttpExchange exchange{
-        std::string(boot_shell::kMaxRequestBodyBytes + 1, 'x')};
+        std::string(boot_shell::kMaxRequestBodyBytes.value() + 1, 'x')};
 
     const auto status = http_.deliver(
         HttpMethod::Post, boot_shell_test::kMaintenancePath, exchange);

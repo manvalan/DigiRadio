@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6DFF-A7ED-FF15-664B
+// uses-cert: stamp-file GOLD 32FF-53E8-7F07-750F
 /// @file
 /// Limits and tokens of the JSON exchanged with the app.
 #pragma once
@@ -6,10 +6,12 @@
 #include <cstddef>
 #include <cstdint>
 
+#include "core/quantity.hpp"
+
 namespace api {
 
 /// Bytes of the largest request body that is read.
-constexpr std::size_t kMaxBodyBytes = 2048;
+constexpr core::Size<core::bytes> kMaxBodyBytes{2048};
 
 /// Deepest nesting of objects and arrays, the outer object included.
 constexpr std::size_t kMaxDepth = 4;
