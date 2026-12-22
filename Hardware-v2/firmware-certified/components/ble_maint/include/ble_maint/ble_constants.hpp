@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5D8C-7D6C-08EE-953E
+// uses-cert: stamp-file GOLD 6850-7DB5-822E-49EB
 /// @file
 /// Limits of the maintenance password accepted over BLE.
 #pragma once
@@ -7,6 +7,7 @@
 #include <cstdint>
 
 #include "core/constants.hpp"
+#include "core/quantity.hpp"
 
 namespace ble_maint {
 
@@ -29,7 +30,10 @@ constexpr std::size_t kSrpSaltBytes = 16;
 constexpr std::size_t kSrpVerifierMaxBytes = 384;
 
 /// Version written as the first byte of every SRP verifier record.
-constexpr std::uint8_t kRecordVersion = 2;
+constexpr std::uint8_t kRecordVersion = 3;
+
+/// Former record version, still read: it has no iterations field.
+constexpr std::uint8_t kLegacyRecordVersion = 2;
 
 /// Bytes of the random salt of the hash that checks the current password.
 constexpr std::size_t kHashSaltBytes = 16;
@@ -37,10 +41,20 @@ constexpr std::size_t kHashSaltBytes = 16;
 /// Bytes of the PBKDF2-HMAC-SHA256 hash of the password (the SHA-256 size).
 constexpr std::size_t kPasswordHashBytes = 32;
 
-/// PBKDF2 iterations of the hash that checks the current password. The
-/// highest value that keeps the derivation under about a second on the S31;
-/// Verifica measures it in the emulator and on the board.
+/// PBKDF2 iterations of the hash of a new record. The highest value that
+/// keeps the derivation under about a second on the S31; Verifica measures it
+/// in the emulator and on the board.
 constexpr std::uint32_t kPbkdf2Iterations = 10000;
+
+/// PBKDF2 iterations of every version 2 record. It describes records already
+/// stored: it must never change.
+constexpr std::uint32_t kLegacyPbkdf2Iterations = 10000;
+
+/// Fewest PBKDF2 iterations a record may declare.
+constexpr std::uint32_t kMinPbkdf2Iterations = 10000;
+
+/// Most PBKDF2 iterations a record may declare.
+constexpr std::uint32_t kMaxPbkdf2Iterations = 100000;
 
 /// User name of the SRP exchange of the maintenance link. It is not a secret:
 /// the phone application is told the same name.
@@ -52,6 +66,9 @@ constexpr std::size_t kRecordVersionBytes = 1;
 /// Bytes of the record field that declares the verifier length.
 constexpr std::size_t kRecordLengthBytes = 2;
 
+/// Bytes of the record field that holds the PBKDF2 iterations (version 3).
+constexpr std::size_t kRecordIterationsBytes = 4;
+
 /// Bytes of the record CRC-32 field at the end of the record.
 constexpr std::size_t kRecordChecksumBytes = 4;
 
@@ -62,51 +79,48 @@ constexpr std::size_t kRecordHeaderBytes =
 /// Bytes of the hash part of the record: its salt and the hash.
 constexpr std::size_t kRecordHashBytes = kHashSaltBytes + kPasswordHashBytes;
 
-/// Smallest well-formed record: header, salt, hash part and checksum, no
-/// verifier byte.
+/// Smallest well-formed record: a version 2 one with no verifier byte, made
+/// of header, salt, hash part and checksum.
 constexpr std::size_t kRecordMinimumBytes = kRecordHeaderBytes + kSrpSaltBytes +
                                             kRecordHashBytes +
                                             kRecordChecksumBytes;
 
-/// Largest well-formed record: the smallest one with the longest verifier.
+/// Largest well-formed record: a version 3 one with the longest verifier.
 constexpr std::size_t kRecordMaxBytes =
-    kRecordMinimumBytes + kSrpVerifierMaxBytes;
+    kRecordMinimumBytes + kRecordIterationsBytes + kSrpVerifierMaxBytes;
 
 /// Failed maintenance sessions tolerated before the channel starts to wait.
 constexpr std::uint32_t kBleFailuresBeforeWait = 5;
 
-/// Wait after the first failure past the tolerance, in milliseconds (1 min).
-constexpr std::uint32_t kBleBaseWaitMs = 60000;
+/// Wait after the first failure past the tolerance (1 min).
+constexpr core::Delay<core::ms> kBleBaseWait{60000};
 
 /// Longest wait the channel imposes after repeated failures (60 min).
-constexpr std::uint32_t kBleMaxWaitMs = 3600000;
+constexpr core::Delay<core::ms> kBleMaxWait{3600000};
 
 /// Window after a power-on boot in which a corrupt password record may be
 /// replaced (2 min): the time to reach the board after plugging it in.
-constexpr std::uint32_t kRecoveryWindowMs = 120000;
+constexpr core::Delay<core::ms> kRecoveryWindow{120000};
 
 /// How often a closed BLE looks again for a password (10 s), so that setting
 /// the password over Wi-Fi opens it without a restart.
-constexpr std::uint32_t kBleRecheckMs = 10000;
+constexpr core::Delay<core::ms> kBleRecheck{10000};
 
 /// Checks in a row that find the record gone or corrupt before a BLE that is
 /// running is closed. One miss may be a passing fault.
 constexpr std::uint32_t kBleMissesBeforeClose = 2;
 
 /// Advertising interval when the channel is off: it does not advertise.
-constexpr std::uint32_t kAdvOffIntervalMs = 0;
+constexpr core::Delay<core::ms> kAdvOffInterval{0};
 
 /// Advertising interval while Wi-Fi is up. The value is to be confirmed in
 /// Verifica for the radio coexistence with Wi-Fi.
-constexpr std::uint32_t kAdvSlowIntervalMs = 1000;
+constexpr core::Delay<core::ms> kAdvSlowInterval{1000};
 
 /// Advertising interval while Wi-Fi is down, so that a phone finds the
 /// device quickly. The value is to be confirmed in Verifica for the radio
 /// coexistence with Wi-Fi.
-constexpr std::uint32_t kAdvFastIntervalMs = 100;
-
-/// Microseconds in a millisecond.
-constexpr std::int64_t kMicrosPerMilli = 1000;
+constexpr core::Delay<core::ms> kAdvFastInterval{100};
 
 /// Bits in one byte, shared with the core component.
 using core::kByteBits;

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2A02-D506-CEE4-4BAF
+// uses-cert: stamp-file GOLD 104B-4F69-9657-7783
 /// @file
 /// Host tests of the sections the chapters add to the health card.
 
@@ -163,11 +163,12 @@ std::string quotes(std::size_t length)
 }
 
 /// The radio facts with the longest texts and numbers.
-// uses-cert: stamp GOLD 1EC4-A61C-3A41-A119
+// uses-cert: stamp GOLD E3CC-3D50-F1D8-79A0
 boot::RadioHealth longestRadio()
 {
     boot::LinkInfo link{};
-    link.rssi = std::numeric_limits<std::int8_t>::min();
+    link.rssi = core::Level<core::dBm>{
+        std::numeric_limits<std::int8_t>::min()};
     link.channel = std::numeric_limits<std::uint8_t>::max();
     const boot::RoamStats roam{std::numeric_limits<std::uint32_t>::max(),
                                boot::BootError::ScanFailed};
@@ -175,16 +176,18 @@ boot::RadioHealth longestRadio()
 }
 
 /// The report whose card is the longest.
-// uses-cert: stamp GOLD F016-7A9A-8FD4-1834
+// uses-cert: stamp GOLD 5EB1-86B0-41EE-9709
 boot::HealthReport longestReport()
 {
     boot::HealthReport report{};
-    report.snapshot.uptimeMs = std::numeric_limits<std::uint32_t>::max();
+    report.snapshot.uptime = core::Instant<core::ms>{core::Delay<core::ms>{
+        std::numeric_limits<std::int64_t>::max()}};
     report.snapshot.historyWrite = boot::HistoryHealth::WriteFailed;
     report.reset = boot::ResetKind::DeepSleep;
     report.abnormalCount = std::numeric_limits<std::uint8_t>::max();
     report.historyError = boot::HistoryError::WriteFailed;
-    report.slot.index = std::numeric_limits<std::uint8_t>::max();
+    report.slot.index =
+        boot::SlotNumber{std::numeric_limits<std::uint8_t>::max()};
     report.slot.content = boot::SlotContent::Production;
     report.radio = longestRadio();
     return report;

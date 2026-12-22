@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1784-8303-F497-4053
+// uses-cert: stamp-file GOLD 161F-FB77-A659-A444
 /// @file
 /// Host tests of the start order: record the boot first, read the recovery
 /// button, apply the guard, connect, serve, and confirm only after the window.
@@ -16,8 +16,11 @@
 #include "fakes.hpp"
 #include "fakes_io.hpp"
 #include "self_test_fixtures.hpp"
+#include "../instant_at.hpp"
 
 namespace {
+
+using test_time::at;
 
 /// Index of the first OTA slot.
 constexpr std::uint8_t kFirstSlot = 0;
@@ -27,14 +30,14 @@ constexpr std::uint8_t kSecondSlot = 1;
 
 /// Samples taken during the recovery window.
 constexpr std::size_t kWindowSamples =
-    boot::kRecoveryWindowMs / boot::kButtonPollMs;
+    boot::kRecoveryWindow.value() / boot::kButtonPoll.value();
 
 /// Health of a board that is working, with the given uptime.
-// uses-cert: stamp GOLD 58F7-ED9C-5C76-4B9B
-boot::HealthReport healthAt(std::uint32_t uptimeMs)
+// uses-cert: stamp GOLD 1523-F101-762F-6A19
+boot::HealthReport healthAt(core::Delay<core::ms> uptime)
 {
     boot::HealthReport report{};
-    report.snapshot = boot::HealthSnapshot{uptimeMs, true, true, false,
+    report.snapshot = boot::HealthSnapshot{at(uptime), true, true, false,
                                            boot::HistoryHealth::Ok};
     report.reset = boot::ResetKind::PowerOn;
     return report;
@@ -95,17 +98,17 @@ public:
 }  // namespace
 
 /// Every fake of one board, with the application built over them.
-// uses-cert: stamp GOLD 750A-5D45-6FC0-61F5
+// uses-cert: stamp GOLD FBE0-93FC-7618-129C
 class ApplicationTest : public ::testing::Test {
 protected:
     /// Board whose recovery button reads the given level.
-    // uses-cert: stamp GOLD 7A0D-7794-EE0F-B3EB
+    // uses-cert: stamp GOLD EE16-01CD-6EA9-2B5D
     explicit ApplicationTest(
         boot::ButtonLevel level = boot::ButtonLevel::Released)
         : recovery_(log_, level)
     {
         fakes::arrangeProductionRunningBesideSafe(recovery_.slots);
-        health_.setReport(healthAt(boot::kStabilityWindowMs));
+        health_.setReport(healthAt(boot::kStabilityWindow));
         selfTest_.setReport(fixtures::passedReport());
     }
 
@@ -252,15 +255,16 @@ TEST_F(ApplicationTest, ServerThatCannotStartWhileSafeRunsBootsNothing)
 
 /// No confirmation happens during the start order, nor before the stability
 /// window; at the window a healthy board is confirmed once.
-// uses-cert: stamp GOLD D77A-9DCC-F428-26F9
+// uses-cert: stamp GOLD C529-A270-E399-A58F
 TEST_F(ApplicationTest, NothingIsConfirmedBeforeTheWindow)
 {
     auto app = application();
     static_cast<void>(app.startOrder());
     EXPECT_EQ(log_.countOf("control.confirm"), 0U);
-    static_cast<void>(app.confirmTick(boot::kStabilityWindowMs - 1));
+    static_cast<void>(app.confirmTick(
+        at(boot::kStabilityWindow - core::Delay<core::ms>{1})));
     EXPECT_EQ(log_.countOf("control.confirm"), 0U);
-    static_cast<void>(app.confirmTick(boot::kStabilityWindowMs));
+    static_cast<void>(app.confirmTick(at(boot::kStabilityWindow)));
     EXPECT_EQ(log_.countOf("control.confirm"), 1U);
 }
 
@@ -341,15 +345,15 @@ TEST_F(ApplicationTest, StackStartsOnceBeforeTheStation)
 }
 
 /// A board without credentials, whose BLE is in the given state.
-// uses-cert: stamp GOLD 785C-1398-11FF-3629
+// uses-cert: stamp GOLD 8B91-F4FC-B342-8824
 class NoCredentialsBootTest : public ApplicationTest {
 protected:
     /// Removes the credentials and shows the BLE state on the health card.
-    // uses-cert: stamp GOLD 2AE5-D289-405D-03C9
+    // uses-cert: stamp GOLD 3679-058B-32C0-401B
     void arrange(boot::BleStatus ble)
     {
         network_.credentials.setMissing();
-        boot::HealthReport report = healthAt(0);
+        boot::HealthReport report = healthAt(core::Delay<core::ms>{0});
         report.radio.ble = ble;
         health_.setReport(report);
     }
@@ -366,40 +370,41 @@ TEST_F(NoCredentialsBootTest, MissingCredentialsArePublished)
 }
 
 /// With no way in, the board leaves for safe at the delay, and only once.
-// uses-cert: stamp GOLD 7CDC-2F51-502E-0DF3
+// uses-cert: stamp GOLD 0E52-9C72-F59D-99F9
 TEST_F(NoCredentialsBootTest, NoWayInLeavesForSafeOnce)
 {
     arrange(boot::BleStatus::NoPassword);
     auto app = application();
     static_cast<void>(app.startOrder());
-    static_cast<void>(app.confirmTick(boot::kNoCredentialsSafeDelayMs - 1));
+    static_cast<void>(app.confirmTick(
+        at(boot::kNoCredentialsSafeDelay - core::Delay<core::ms>{1})));
     EXPECT_EQ(log_.countOf("control.restart"), 0U);
-    static_cast<void>(app.confirmTick(boot::kNoCredentialsSafeDelayMs));
-    static_cast<void>(app.confirmTick(boot::kStabilityWindowMs));
+    static_cast<void>(app.confirmTick(at(boot::kNoCredentialsSafeDelay)));
+    static_cast<void>(app.confirmTick(at(boot::kStabilityWindow)));
     EXPECT_EQ(log_.countOf("control.selectSlot.1"), 1U);
     EXPECT_EQ(log_.countOf("control.restart"), 1U);
 }
 
 /// A running BLE keeps the board in this image.
-// uses-cert: stamp GOLD B29D-2071-FE20-A774
+// uses-cert: stamp GOLD 720A-E5E4-66C8-EFA6
 TEST_F(NoCredentialsBootTest, RunningBleKeepsTheBoard)
 {
     arrange(boot::BleStatus::Running);
     auto app = application();
     static_cast<void>(app.startOrder());
-    static_cast<void>(app.confirmTick(boot::kNoCredentialsSafeDelayMs));
+    static_cast<void>(app.confirmTick(at(boot::kNoCredentialsSafeDelay)));
     EXPECT_EQ(log_.countOf("control.restart"), 0U);
 }
 
 /// With the safe image running there is nowhere to go.
-// uses-cert: stamp GOLD F75A-FCDB-0458-D7AB
+// uses-cert: stamp GOLD 9042-E82D-253C-23DC
 TEST_F(NoCredentialsBootTest, NoSafeImageDoesNothing)
 {
     arrange(boot::BleStatus::NoPassword);
     recovery_.slots.setRunning(kSecondSlot);
     auto app = application();
     static_cast<void>(app.startOrder());
-    static_cast<void>(app.confirmTick(boot::kNoCredentialsSafeDelayMs));
+    static_cast<void>(app.confirmTick(at(boot::kNoCredentialsSafeDelay)));
     EXPECT_EQ(log_.countOf("control.selectSlot.1"), 0U);
     EXPECT_EQ(log_.countOf("control.restart"), 0U);
 }

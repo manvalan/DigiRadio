@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E94C-463D-0F91-5892
+// uses-cert: stamp-file GOLD CBC5-C32B-465E-5B49
 /// @file
 /// Marker that identifies a safe image and the bounds of its search.
 #pragma once
@@ -6,6 +6,8 @@
 #include <array>
 #include <cstddef>
 #include <cstdint>
+
+#include "boot/partition_constants.hpp"
 
 namespace boot {
 
@@ -25,8 +27,10 @@ constexpr std::size_t kSafeMarkerLength = kSafeMarkerXor.size();
 /// Bytes kept between two blocks so a marker split across them is found.
 constexpr std::size_t kSafeMarkerTailLength = kSafeMarkerLength - 1;
 
-/// Only the first bytes of an image are searched; app images stay below it.
-constexpr std::size_t kScanLimitBytes = 0x300000;
+/// The whole OTA slot is searched: a marker missed anywhere in it would make
+/// a safe slot look like a production one, which may be written.
+constexpr std::size_t kScanLimitBytes =
+    static_cast<std::size_t>(kOtaSlotCapacityBytes.value());
 
 /// Size of the blocks in which the image partition is read.
 constexpr std::size_t kScanChunkBytes = 4096;
