@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D944-18C2-41AB-CF8C
+// uses-cert: stamp-file GOLD FD15-ACC2-A1F0-1B46
 /// @file
 /// Route of an endpoint: reads the body, builds the request, sends the answer.
 
@@ -20,7 +20,7 @@
 
 namespace boot_shell {
 
-// uses-cert: stamp GOLD 4B8C-04C0-1826-29D5
+// uses-cert: stamp GOLD EE45-28CD-8AC8-91B1
 EndpointRoute::EndpointRoute(boot::IEndpoint& endpoint,
                              boot::HttpMethod method, std::string_view path,
                              std::size_t maxBodyBytes)
@@ -29,7 +29,7 @@ EndpointRoute::EndpointRoute(boot::IEndpoint& endpoint,
 {
 }
 
-// uses-cert: stamp GOLD 319C-297C-7D91-5CCA
+// uses-cert: stamp GOLD 4B53-ABA3-6865-5A08
 void EndpointRoute::onRequest(IEspHttpExchange& exchange)
 {
     if (sendAnswer(exchange, answerFor(exchange))) {
@@ -37,7 +37,7 @@ void EndpointRoute::onRequest(IEspHttpExchange& exchange)
     }
 }
 
-// uses-cert: stamp GOLD 5539-4F84-216C-E340
+// uses-cert: stamp GOLD 0EF7-68F2-B957-59CD
 boot::HttpResponse EndpointRoute::answerFor(IEspHttpExchange& exchange)
 {
     auto body = readBody(exchange);
@@ -48,7 +48,7 @@ boot::HttpResponse EndpointRoute::answerFor(IEspHttpExchange& exchange)
         boot::HttpRequest{method_, path_, std::move(*body)});
 }
 
-// uses-cert: stamp GOLD 628C-1859-6563-F69C
+// uses-cert: stamp GOLD 92DA-E1E8-7065-6486
 std::expected<std::string, boot::HttpResponse> EndpointRoute::readBody(
     IEspHttpExchange& exchange)
 {
@@ -69,7 +69,13 @@ std::expected<std::string, boot::HttpResponse> EndpointRoute::readBody(
     return text;
 }
 
-// uses-cert: stamp GOLD 1A2D-2203-939C-98B6
+// uses-cert: stamp GOLD B27A-764B-669C-FFB5
+std::string_view EndpointRoute::path() const noexcept
+{
+    return path_;
+}
+
+// uses-cert: stamp GOLD 054C-12FF-00E2-8F03
 bool EndpointRoute::served() const noexcept
 {
     return served_.load(std::memory_order_relaxed);

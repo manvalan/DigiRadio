@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 56C2-412E-B777-9B7E
+// uses-cert: stamp-file GOLD 1199-F03B-69A9-CE49
 /// @file
 /// Members of the compact status, and the length of the longest one.
 
@@ -136,6 +136,10 @@ constexpr auto kMembers = std::to_array<Member>({
     {kBleStatusRadioKey, kLetterBytes},
     {kBleStatusBtKey, kLetterBytes},
     {kBleStatusChargeKey, kLetterBytes},
+    {kBleStatusRecoveryKey,
+     quotedBytes(std::max(
+         std::string_view(kBleStatusRecoveryFailed).size(),
+         std::string_view(kBleStatusRecoveryMinimal).size()))},
 });
 
 /// The braces, then for each member its name, colon, value and comma; the
@@ -215,9 +219,23 @@ void addSubsystems(boot::JsonObjectBuilder& json,
     json.addText(kBleStatusChargeKey, nameOf(kLetters, states.charge));
 }
 
+/// Writes the recovery member, only when a return to the safe image failed.
+// uses-cert: stamp GOLD 7125-02E4-8707-8938
+void addRecovery(boot::JsonObjectBuilder& json,
+                 boot::SafeReturnStatus status)
+{
+    if (status == boot::SafeReturnStatus::NotFailed) {
+        return;
+    }
+    json.addText(kBleStatusRecoveryKey,
+                 status == boot::SafeReturnStatus::MinimalMode
+                     ? kBleStatusRecoveryMinimal
+                     : kBleStatusRecoveryFailed);
+}
+
 }  // namespace
 
-// uses-cert: stamp GOLD A586-3A08-8386-59EA
+// uses-cert: stamp GOLD 5CF5-873D-1775-04A3
 std::string renderCompactStatus(const boot::HealthReport& report,
                                 const CompactExtras& extras)
 {
@@ -225,6 +243,7 @@ std::string renderCompactStatus(const boot::HealthReport& report,
     addIdentity(json, report, extras.firmware);
     addLinks(json, report);
     addSubsystems(json, extras.subsystems);
+    addRecovery(json, extras.safeReturn);
     return json.str();
 }
 

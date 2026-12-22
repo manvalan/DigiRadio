@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6E74-7526-6A85-4485
+// uses-cert: stamp-file GOLD A4FE-77A9-85DA-C5BE
 /// @file
 /// Limits, member names and letters of the compact BLE status.
 #pragma once
@@ -73,6 +73,15 @@ constexpr char kBleStatusBtKey[] = "b";
 
 /// Member with the letter of the battery charger.
 constexpr char kBleStatusChargeKey[] = "c";
+
+/// Member that tells a failed return to the safe image; absent otherwise.
+constexpr char kBleStatusRecoveryKey[] = "rec";
+
+/// Recovery value after a failed return to the safe image.
+constexpr char kBleStatusRecoveryFailed[] = "failed";
+
+/// Recovery value while the board is in minimal mode.
+constexpr char kBleStatusRecoveryMinimal[] = "minimal";
 
 /// Letter of a subsystem that this build does not report.
 constexpr char kBleStatusLetterAbsent[] = "-";

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D316-1B71-24A4-3487
+// uses-cert: stamp-file GOLD 3A79-1235-4408-60B4
 /// @file
 /// Periodic look at the Wi-Fi signal that moves the station to a better node.
 
@@ -10,15 +10,23 @@
 
 namespace boot {
 
-// uses-cert: stamp GOLD AE01-CBC6-47EC-9747
+// uses-cert: stamp GOLD 3E10-BBDC-5539-2160
 RoamingService::RoamingService(IWifiRoaming& wifi,
-                               const IOtaState& ota) noexcept
-    : wifi_(wifi), ota_(ota)
+                               const IOtaState& ota,
+                               WifiStatusCell& status) noexcept
+    : wifi_(wifi), ota_(ota), status_(status)
 {
 }
 
-// uses-cert: stamp GOLD 1035-F996-0695-96EC
+// uses-cert: stamp GOLD 810F-83E9-D4C6-66F8
 void RoamingService::tick(core::Instant<core::ms> now)
+{
+    observeLink(now);
+    status_.publishRoaming(stats_);
+}
+
+// uses-cert: stamp GOLD 6D4D-14E9-467B-9844
+void RoamingService::observeLink(core::Instant<core::ms> now)
 {
     const std::optional<LinkInfo> link = wifi_.linkInfo();
     if (!link) {
@@ -31,13 +39,7 @@ void RoamingService::tick(core::Instant<core::ms> now)
     }
 }
 
-// uses-cert: stamp GOLD 7517-EA6A-EEC8-28D9
-RoamStats RoamingService::stats() const noexcept
-{
-    return stats_;
-}
-
-// uses-cert: stamp GOLD 2A8A-08A9-BCE9-F539
+// uses-cert: stamp GOLD 0EAF-681F-DD0C-7D18
 void RoamingService::refreshNodes(const LinkInfo& link,
                                   core::Instant<core::ms> now)
 {
@@ -51,7 +53,7 @@ void RoamingService::refreshNodes(const LinkInfo& link,
     }
 }
 
-// uses-cert: stamp GOLD 9A9D-B15A-8077-6FDA
+// uses-cert: stamp GOLD 1879-55A4-F08E-C900
 void RoamingService::rescan(core::Instant<core::ms> now)
 {
     lastScan_ = now;
@@ -64,14 +66,14 @@ void RoamingService::rescan(core::Instant<core::ms> now)
     nodes_ = *std::move(found);
 }
 
-// uses-cert: stamp GOLD 6D3A-F842-F2D7-5BEF
+// uses-cert: stamp GOLD 3B51-77EE-AD37-455E
 void RoamingService::forgetNodes() noexcept
 {
     nodes_.clear();
     lastScan_.reset();
 }
 
-// uses-cert: stamp GOLD 5CFA-BC5C-77E1-19D2
+// uses-cert: stamp GOLD 3431-70A1-CC42-C940
 void RoamingService::moveTo(const Bssid& bssid)
 {
     const auto moved = wifi_.connectTo(bssid);

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D3BA-C0FF-49DA-1539
+// uses-cert: stamp-file GOLD 5026-7AAE-559D-AA96
 /// @file
 /// SRP verifier record implementation: layout checked first, CRC-32 after.
 #include "ble_maint/password_record.hpp"
@@ -81,6 +81,18 @@ std::expected<void, RecordError> checkDeclaredLength(
     return {};
 }
 
+/// Refuses the version of a newer firmware before anything else is read: its
+/// layout is not known here.
+// uses-cert: stamp GOLD 182D-D5C7-DF8D-85CE
+std::expected<void, RecordError> checkNotNewer(
+    std::span<const std::uint8_t> blob)
+{
+    if (!blob.empty() && blob[0] > kRecordVersion) {
+        return std::unexpected(RecordError::NewerVersion);
+    }
+    return {};
+}
+
 /// Checks the size, the version and the declared length, in that order.
 // uses-cert: stamp GOLD DAF3-FC90-580E-F28E
 std::expected<void, RecordError> checkLayout(
@@ -109,11 +121,15 @@ std::expected<void, RecordError> checkChecksum(
     return {};
 }
 
-/// Checks the layout first and the CRC-32 after it.
-// uses-cert: stamp GOLD 8419-82DD-F303-A3A5
+/// Checks the version is not newer, the layout and then the CRC-32.
+// uses-cert: stamp GOLD F597-8913-EEF1-7C07
 std::expected<void, RecordError> checkIntegrity(
     std::span<const std::uint8_t> blob)
 {
+    const std::expected<void, RecordError> known = checkNotNewer(blob);
+    if (!known) {
+        return known;
+    }
     const std::expected<void, RecordError> layout = checkLayout(blob);
     if (!layout) {
         return layout;
@@ -155,7 +171,7 @@ PasswordHash hashAt(std::span<const std::uint8_t> part,
 
 }  // namespace
 
-// uses-cert: stamp GOLD BC4F-121D-0F60-705B
+// uses-cert: stamp GOLD 2A87-ACA9-4700-BB87
 std::expected<PasswordRecord, RecordError> PasswordRecord::parse(
     std::span<const std::uint8_t> blob)
 {
@@ -177,7 +193,7 @@ std::expected<PasswordRecord, RecordError> PasswordRecord::parse(
                *iterations));
 }
 
-// uses-cert: stamp GOLD 3F56-9426-B9E8-6531
+// uses-cert: stamp GOLD DB98-32C0-2DF2-3912
 std::expected<PasswordRecord, RecordError> PasswordRecord::make(
     std::span<const std::uint8_t, kSrpSaltBytes> salt,
     std::span<const std::uint8_t> verifier, const PasswordHash& hash)
@@ -188,7 +204,7 @@ std::expected<PasswordRecord, RecordError> PasswordRecord::make(
     return PasswordRecord(salt, verifier, hash);
 }
 
-// uses-cert: stamp GOLD A0E8-83B9-41D5-5DFC
+// uses-cert: stamp GOLD 003D-7F8C-3764-5936
 std::vector<std::uint8_t> PasswordRecord::serialize() const
 {
     std::vector<std::uint8_t> blob;
@@ -206,19 +222,19 @@ std::vector<std::uint8_t> PasswordRecord::serialize() const
     return blob;
 }
 
-// uses-cert: stamp GOLD CA0C-81B5-B29F-CAF9
+// uses-cert: stamp GOLD 4D85-544A-EF4E-19F5
 std::span<const std::uint8_t> PasswordRecord::salt() const
 {
     return std::span<const std::uint8_t>(salt_);
 }
 
-// uses-cert: stamp GOLD 96F5-1D66-9E1E-20A7
+// uses-cert: stamp GOLD 6102-90AE-FDB0-4A75
 std::span<const std::uint8_t> PasswordRecord::verifier() const
 {
     return std::span<const std::uint8_t>(verifier_).first(verifierLength_);
 }
 
-// uses-cert: stamp GOLD 1F77-0A92-F415-30B7
+// uses-cert: stamp GOLD 1274-AA17-58BF-8A93
 PasswordRecord::PasswordRecord(
     std::span<const std::uint8_t, kSrpSaltBytes> salt,
     std::span<const std::uint8_t> verifier, const PasswordHash& hash)
@@ -228,7 +244,7 @@ PasswordRecord::PasswordRecord(
     std::copy(verifier.begin(), verifier.end(), verifier_.begin());
 }
 
-// uses-cert: stamp GOLD 37B2-106F-5E94-3F4B
+// uses-cert: stamp GOLD E461-BE42-C44B-A891
 const PasswordHash& PasswordRecord::hash() const
 {
     return hash_;
