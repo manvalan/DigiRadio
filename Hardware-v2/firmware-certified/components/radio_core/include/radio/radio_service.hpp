@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D43D-2B6D-3586-B861
+// uses-cert: stamp-file GOLD 2305-D36A-A3AE-54E3
 /// @file
 /// The radio: one owner of the chip that takes commands and publishes its
 /// health.
@@ -9,6 +9,7 @@
 #include "radio/alive.hpp"
 #include "radio/analog_window.hpp"
 #include "radio/calibration_outcome.hpp"
+#include "radio/chip_work.hpp"
 #include "radio/command_runner.hpp"
 #include "radio/crystal_calibrator.hpp"
 #include "radio/health_box.hpp"
@@ -37,7 +38,7 @@ struct CommandStatus {
 /// handle() on one task only; health() and brief() may be called from any
 /// task. About 7 KB with the tuners: keep it static. It never powers the
 /// analog side.
-// uses-cert: stamp GOLD 947A-C24D-E9D7-26C5
+// uses-cert: stamp GOLD 2095-9A93-B75D-FC9F
 class RadioService final
     : public IRadioHealthSource, public IRadioBriefState {
 public:
@@ -54,6 +55,13 @@ public:
     /// ChipMute or Bus a booted chip is held in reset and forgotten, so the
     /// next command that needs it boots it again.
     [[nodiscard]] CommandStatus handle(const RadioCommand& command);
+
+    /// Lends the chip to a periodic job, only for the task that calls
+    /// handle(). AnalogOff, without running it, while the analog side is off
+    /// or was powered again since the last command; the chip is then held in
+    /// reset and forgotten. So it is after a job during which the section
+    /// dropped. The outcome of the job is not the last error of the health.
+    [[nodiscard]] RadioStatus poll(IChipWork& work);
 
     /// The DAB services read since the last tune, a copy of about 2 KB.
     /// Only for the task that calls handle().

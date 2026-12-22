@@ -2142,3 +2142,7 @@ add_test(NAME service_data_tests COMMAND service_data_tests)
 add_executable(dls_tests radio_core/dls_tests.cpp)
 target_link_libraries(dls_tests PRIVATE radio_core GTest::gtest_main)
 add_test(NAME dls_tests COMMAND dls_tests)
+
+add_executable(radio_service_poll_tests radio_core/radio_service_poll_tests.cpp)
+target_link_libraries(radio_service_poll_tests PRIVATE radio_core GTest::gtest_main)
+add_test(NAME radio_service_poll_tests COMMAND radio_service_poll_tests)
