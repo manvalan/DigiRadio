@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 877A-2FED-95AA-B0E5
+// uses-cert: stamp-file GOLD 8829-7A59-9296-D01D
 /// @file
 /// Values that the power tests use. The tests name every number here, so
 /// that no literal other than 0, 1 and 2 appears in a test source.
@@ -67,8 +67,12 @@ constexpr std::uint8_t kStatusFastCharge = 0x10;
 /// REG0B CHRG_STAT 11: charge termination done.
 constexpr std::uint8_t kStatusDone = 0x18;
 /// REG0B with fast charging and PG_STAT set.
-constexpr std::uint8_t kStatusFastPowerGood = 0x14;
+constexpr std::uint8_t kStatusFastPowerGood = 0x16;
 /// REG0B with every bit set except CHRG_STAT and PG_STAT.
+/// REG0B of an idle charger without input: only the bit that reads 1.
+constexpr std::uint8_t kStatusIdleByte = 0x02;
+/// REG0B as a bus stuck low gives it.
+constexpr std::uint8_t kStatusStuckLowByte = 0x00;
 constexpr std::uint8_t kStatusOtherBits = 0xE3;
 /// REG0C byte with a fault in several fields.
 constexpr std::uint8_t kMixedFaultByte = 0x5B;

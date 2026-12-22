@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5521-1B96-16BA-573A
+// uses-cert: stamp-file GOLD E8DD-8061-1484-3080
 /// @file
 /// Register addresses, fields and safe values of the BQ25896 charger, from
 /// TI datasheet SLUSC76. This file holds values only, so that every number
@@ -90,6 +90,8 @@ constexpr ChargerRegister kRegStatus{0x0B};
 constexpr std::uint8_t kChargeStatusShift = 3;
 /// Bits of CHRG_STAT[1:0] in REG0B (p.44).
 constexpr ChargerByte kChargeStatusMask{0x18};
+/// Bit of REG0B that always reads 1 (p.44).
+constexpr ChargerByte kStatusFixedOneBit{0x02};
 /// PG_STAT bit of REG0B: the input source is good (p.44).
 constexpr ChargerByte kPowerGoodBit{0x04};
 

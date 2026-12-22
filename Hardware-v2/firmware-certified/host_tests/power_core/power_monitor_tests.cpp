@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BBD0-8F2E-6CA4-D506
+// uses-cert: stamp-file GOLD 0FAB-FAD7-B448-07A9
 /// @file
 /// Host tests of the periodic power status.
 
@@ -15,6 +15,7 @@
 #include "power/max17048_registers.hpp"
 #include "power/power_constants.hpp"
 #include "power/power_monitor.hpp"
+#include "power/power_observers.hpp"
 #include "power_chapter_test_constants.hpp"
 #include "power_core_test_constants.hpp"
 #include "recording_i2c_bus.hpp"
@@ -79,6 +80,37 @@ std::uint8_t byteOf(power::FaultSet faults)
 {
     return faults.raw().value();
 }
+
+/// Keeps every reading the monitor hands to its observers.
+// uses-cert: stamp GOLD 440B-E2CB-B954-7F09
+class ReadingRecorder final : public power::IChargerObserver,
+                              public power::IGaugeObserver {
+public:
+    /// Charger readings, oldest first.
+    std::vector<platform::PlatformResult<power::ChargerStatus>> charger;
+    /// Gauge readings, oldest first.
+    std::vector<platform::PlatformResult<power::GaugeReading>> gauge;
+    /// Clock reading of the latest one.
+    std::uint32_t atMs = 0;
+
+    // uses-cert: stamp GOLD 5450-5E13-9CE5-C5CF
+    void onStatus(
+        const platform::PlatformResult<power::ChargerStatus>& status,
+        std::uint32_t nowMs) override
+    {
+        charger.push_back(status);
+        atMs = nowMs;
+    }
+
+    // uses-cert: stamp GOLD 9F36-7656-A2F5-B34E
+    void onReading(
+        const platform::PlatformResult<power::GaugeReading>& reading,
+        std::uint32_t nowMs) override
+    {
+        gauge.push_back(reading);
+        atMs = nowMs;
+    }
+};
 
 }  // namespace
 
@@ -256,4 +288,37 @@ TEST(PowerMonitor, ReportsAChargeThatCannotBeSet)
     ASSERT_FALSE(status.has_value());
     EXPECT_EQ(status.error(), PlatformError::Driver);
     EXPECT_EQ(rig.monitor.last().charger, ChargerHealth::Ok);
+}
+
+// uses-cert: stamp GOLD 93CB-3297-7A29-41E3
+TEST(PowerMonitorObservers, AreToldEveryRealReadingAndNeverTheCache)
+{
+    MonitorRig rig;
+    rig.addGauge();
+    ReadingRecorder recorder;
+    rig.monitor.observe({&recorder, &recorder});
+    ASSERT_TRUE(rig.monitor.poll(kStartMs).has_value());
+    ASSERT_TRUE(rig.monitor.poll(kStartMs + 1).has_value());
+    ASSERT_EQ(recorder.charger.size(), 1U);
+    ASSERT_EQ(recorder.gauge.size(), 1U);
+    EXPECT_EQ(recorder.atMs, kStartMs);
+    ASSERT_TRUE(rig.monitor.poll(kStartMs + kExpectedPollMs).has_value());
+    EXPECT_EQ(recorder.charger.size(), 2U);
+    EXPECT_EQ(recorder.atMs, kStartMs + kExpectedPollMs);
+}
+
+// uses-cert: stamp GOLD 652D-6EBC-714A-8AA8
+TEST(PowerMonitorObservers, AreToldWhyAReadingFailed)
+{
+    MonitorRig rig;
+    rig.addGauge();
+    rig.gaugeWord(power::kRegVersion, {0, 0});
+    rig.bus.inject({.refusedRead = power::kRegStatus});
+    ReadingRecorder recorder;
+    rig.monitor.observe({&recorder, &recorder});
+    EXPECT_FALSE(rig.monitor.poll(kStartMs));
+    ASSERT_FALSE(recorder.charger.at(0).has_value());
+    EXPECT_EQ(recorder.charger.at(0).error(), PlatformError::Nack);
+    ASSERT_FALSE(recorder.gauge.at(0).has_value());
+    EXPECT_EQ(recorder.gauge.at(0).error(), PlatformError::WrongDevice);
 }

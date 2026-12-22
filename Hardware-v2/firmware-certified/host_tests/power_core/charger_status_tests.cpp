@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0C74-4CC3-179D-922A
+// uses-cert: stamp-file GOLD 7CCC-A381-C2E3-4333
 /// @file
 /// Host tests of the status and fault registers of the BQ25896.
 
@@ -162,4 +162,16 @@ TEST(Bq25896Status, ReadsTheLatchedThenTheCurrentFaults)
     EXPECT_EQ(bus.reads(),
               (std::vector<power::ChargerRegister>{
                   power::kRegStatus, power::kRegFault, power::kRegFault}));
+}
+
+/// REG0B bit 1 always reads 1 (p.44): a byte without it is not a BQ25896.
+// uses-cert: stamp GOLD 7FDA-1056-5523-43DB
+TEST(Bq25896Status, AStatusByteWithoutItsFixedBitIsNeverAStatus)
+{
+    RecordingI2cBus bus;
+    bus.setByte(power::kRegStatus, power_test::kStatusStuckLowByte);
+    power::Bq25896 charger{bus};
+    const auto status = charger.status();
+    ASSERT_FALSE(status.has_value());
+    EXPECT_EQ(status.error(), PlatformError::Driver);
 }

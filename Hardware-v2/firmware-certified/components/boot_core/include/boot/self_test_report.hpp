@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B4A1-9278-9402-8626
+// uses-cert: stamp-file GOLD 86A0-A195-E2F6-B463
 /// @file
 /// Outcome of the boot self-test checks, kept by check.
 #pragma once
@@ -11,13 +11,16 @@
 namespace boot {
 
 /// Checks the boot self-test can record; one per part of the build.
+/// Peripherals is the summary of the peripheral registry (component
+/// diag_core): a source that does not add it leaves it NotRun.
 enum class CheckId {
     Nvs,
     Wifi,
     HttpLoopback,
     TaskHeartbeat,
     GuardWrite,
-    SafeSlotPresent
+    SafeSlotPresent,
+    Peripherals
 };
 
 /// Outcome of one check. NotRun is the first value and counts as failed.
