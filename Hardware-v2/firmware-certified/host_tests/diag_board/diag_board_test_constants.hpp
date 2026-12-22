@@ -1,8 +1,9 @@
-// uses-cert: stamp-file GOLD F61B-8EAC-5637-F1CE
+// uses-cert: stamp-file GOLD 3D20-9443-AB1A-6EE0
 /// @file
 /// Values of the host tests of the checks of the board.
 #pragma once
 
+#include <cstddef>
 #include <cstdint>
 
 #include "core/quantity.hpp"
@@ -51,5 +52,17 @@ inline constexpr storage::JedecId kStrangerId{0xC2, 0x20, 0x18};
 inline constexpr storage::JedecId kHighId{0xFF, 0xFF, 0xFF};
 /// Answer with every bit low.
 inline constexpr storage::JedecId kLowId{0x00, 0x00, 0x00};
+
+
+/// Last instant before the second read of the identity is due.
+inline constexpr core::Delay<core::ms> kBeforeRefresh{64999};
+/// The instant the second read is due, a minute after the first.
+inline constexpr core::Delay<core::ms> kAtRefresh{65000};
+/// The same instant as a reading keeps it.
+inline constexpr std::uint32_t kAtRefreshMs = 65000;
+/// The last instant before a third read is due.
+inline constexpr core::Delay<core::ms> kBeforeThird{124999};
+/// Bytes of the fake flash; the probe reads only its ID.
+inline constexpr std::size_t kProbeFlashBytes = 4096;
 
 }  // namespace diag_test

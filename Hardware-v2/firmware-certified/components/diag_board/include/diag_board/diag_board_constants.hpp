@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4FB5-F0D6-4C76-3937
+// uses-cert: stamp-file GOLD 295C-06FA-A501-E9A0
 /// @file
 /// Words of the checks of the board. This file holds values only.
 #pragma once
@@ -96,5 +96,10 @@ inline constexpr char kShortReadDetail[] = "short_read";
 
 /// Detail of an identifier that reads all FF or all 00.
 inline constexpr char kBlankEuiDetail[] = "blank";
+
+
+/// Time between two reads of the identity of U3 and of the EEPROM. Three of
+/// them fit in the longest age the registry gives these passes.
+inline constexpr core::Delay<core::ms> kIdentityRefresh{60000};
 
 }  // namespace diag

@@ -2718,7 +2718,8 @@ add_library(diag_board
   ../components/diag_board/src/charger_check.cpp
   ../components/diag_board/src/gauge_check.cpp
   ../components/diag_board/src/flash_u3_check.cpp
-  ../components/diag_board/src/eui64_check.cpp)
+  ../components/diag_board/src/eui64_check.cpp
+  ../components/diag_board/src/identity_probe.cpp)
 target_include_directories(diag_board PUBLIC
   ../components/diag_board/include)
 target_link_libraries(diag_board PUBLIC diag_core power_core storage_core)
@@ -2746,6 +2747,13 @@ target_include_directories(eui64_check_tests PRIVATE diag_core storage_core
 target_link_libraries(eui64_check_tests PRIVATE diag_board
   GTest::gtest_main)
 add_test(NAME eui64_check_tests COMMAND eui64_check_tests)
+
+add_executable(identity_probe_tests diag_board/identity_probe_tests.cpp)
+target_include_directories(identity_probe_tests PRIVATE diag_core
+  storage_core platform_core)
+target_link_libraries(identity_probe_tests PRIVATE diag_board
+  GTest::gtest_main)
+add_test(NAME identity_probe_tests COMMAND identity_probe_tests)
 
 add_executable(reading_cell_tests diag_core/reading_cell_tests.cpp)
 target_link_libraries(reading_cell_tests PRIVATE diag_core GTest::gtest_main)
