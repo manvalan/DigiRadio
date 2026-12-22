@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6089-13DE-80FF-ADFF
+// uses-cert: stamp-file GOLD BF31-0F5C-952C-D476
 /// @file
 /// Host tests of the beating pause: the longest silence of a cold tune.
 
@@ -22,6 +22,11 @@ using radio_test::FakeRadioTime;
 /// The watchdog timeout in the unit of the fake clock.
 constexpr auto kWatchdogMs =
     static_cast<std::uint64_t>(boot::kHeartbeatTimeout.value());
+
+/// Longest silence a task may keep: the longest block plus one period
+/// must stay under half the watchdog timeout (Architetto 22/12 20:18 UTC).
+/// An operation longer than this budget must therefore beat inside it.
+constexpr auto kSilenceBudgetMs = kWatchdogMs / 2;
 
 /// Watchdog that keeps the longest silence.
 // uses-cert: stamp GOLD 0089-814F-967B-DB8C
@@ -148,8 +153,8 @@ TEST(BeatingDelay, WaitsThenBeats)
     EXPECT_EQ(alive.longestMs(), radio_test::kPauseMs);
 }
 
-// uses-cert: stamp GOLD DDA2-2CDD-27BE-D252
-TEST(BeatingDelay, AColdDabTuneNeverStaysSilentForTheTimeout)
+// uses-cert: stamp GOLD 966B-CAE9-B9C6-A7D4
+TEST(BeatingDelay, AColdDabTuneNeverStaysSilentForHalfTheTimeout)
 {
     ColdTune rig;
     rig.chip.replies().withholdStc();
@@ -157,11 +162,11 @@ TEST(BeatingDelay, AColdDabTuneNeverStaysSilentForTheTimeout)
         *radio::DabChannel::fromIndex(radio_test::kLastIndex)});
     ASSERT_FALSE(status.outcome.has_value());
     EXPECT_EQ(status.outcome.error(), radio::RadioError::Timeout);
-    EXPECT_GT(rig.bench.time.nowMs(), kWatchdogMs);
-    EXPECT_LT(rig.wires.pause.alive.longestMs(), kWatchdogMs);
+    EXPECT_GT(rig.bench.time.nowMs(), kSilenceBudgetMs);
+    EXPECT_LT(rig.wires.pause.alive.longestMs(), kSilenceBudgetMs);
 }
 
-// uses-cert: stamp GOLD 35D7-A5A9-78BA-986B
+// uses-cert: stamp GOLD 8646-277C-003A-49B5
 TEST(BeatingDelay, ACrystalMeasureBeatsDuringItsWaits)
 {
     ColdTune rig;
@@ -172,8 +177,8 @@ TEST(BeatingDelay, ACrystalMeasureBeatsDuringItsWaits)
             *radio_test::fmAt(radio_test::kFirstStationKhz),
             std::nullopt, radio::ListeningPolicy::Keep}});
     ASSERT_TRUE(status.calibration && status.calibration->has_value());
-    EXPECT_GT(rig.bench.time.nowMs(), kWatchdogMs);
-    EXPECT_LT(rig.wires.pause.alive.longestMs(), kWatchdogMs);
+    EXPECT_GT(rig.bench.time.nowMs(), kSilenceBudgetMs);
+    EXPECT_LT(rig.wires.pause.alive.longestMs(), kSilenceBudgetMs);
 }
 
 }  // namespace
