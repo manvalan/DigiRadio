@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2B16-2516-335A-8F19
+// uses-cert: stamp-file GOLD 02A3-8342-EE89-6143
 /// @file
 /// Composition root of the boot path: the ESP-IDF seams, the boot classes and
 /// the order in which they are wired. Each group is built from the groups
@@ -70,6 +70,7 @@
 #include "boot_shell/safe_wifi_credentials.hpp"
 #include "boot_shell/self_test_runner.hpp"
 #include "boot_shell/wifi_station.hpp"
+#include "radio_side.hpp"
 
 namespace firmware {
 
@@ -250,15 +251,16 @@ struct Maintenance {
     boot::NetworkStackStatusCell stackStatus;
 };
 
+struct Foundations;
+
 /// HTTP side: the bridge the health route reads through, the three endpoints
 /// and the server that serves them.
-// uses-cert: stamp GOLD B010-25D6-68CA-A4B8
+// uses-cert: stamp GOLD 37B0-6428-45D5-5463
 struct Web {
-    /// Builds the endpoints and the server over the persistence, the radio,
-    /// the roaming whose update state wraps the upload sink, and the
-    /// maintenance route.
-    Web(Persistence& persistence, RadioSeams& radio, Roaming& roaming,
-        Maintenance& maintenance);
+    /// Builds the endpoints and the server over the groups below the web
+    /// side, the radio seams and the sections of the health card.
+    Web(Foundations& base, RadioSeams& radio,
+        const boot::IHealthSection& tuner);
 
     /// Health source the route reads; bound once the health source exists.
     boot_shell::HealthBridge bridge;
@@ -385,7 +387,7 @@ struct BleSide {
 
 /// The whole board, built in dependency order. It lives in the frame of the
 /// entry point, which parks instead of returning.
-// uses-cert: stamp GOLD 89F2-2D27-CCF3-3C7C
+// uses-cert: stamp GOLD FA5E-316A-D11B-2FA9
 struct Board {
     /// Builds every group over the seams it holds.
     Board();
@@ -394,6 +396,8 @@ struct Board {
     Seams seams;
     /// Persistence, link, roaming and maintenance.
     Foundations base;
+    /// Analog gate and the Si4684 radio.
+    RadioSide tuner;
     /// HTTP side.
     Web web;
     /// Self-test of the board.
