@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7AA2-6884-B0C9-61BC
+// uses-cert: stamp-file GOLD E8C7-E5F2-74C0-CD03
 /// @file
 /// Identifiers and values of the Si4684 properties. The source of every
 /// value is the legacy driver (Si4684Driver.cpp, function
@@ -132,9 +132,11 @@ constexpr std::array<PropertyId, 7> kDabLegacyIds = {
     PropertyId::DabB301, PropertyId::DabB302, PropertyId::DabB303,
     PropertyId::DabB401};
 
-/// Legacy value of each DabLegacySetting, in its order.
+/// Legacy value of each DabLegacySetting, in its order, except PB401:
+/// DAB_DRC_OPTION (AN649 p. 240) is 0, DRC off, the chip default, instead
+/// of the legacy 2. Michele's choice of 21/12/2026.
 constexpr std::array<std::uint16_t, 7> kDabLegacyValues = {
-    0x0064, 0x0000, 0x0080, 0x0000, 0x0000, 0x0000, 0x0002};
+    0x0064, 0x0000, 0x0080, 0x0000, 0x0000, 0x0000, 0x0000};
 
 /// Varactor network codes of AN851, FM row and DAB row.
 constexpr std::uint16_t kFmFrontEndSlope = 0xEDB5;
