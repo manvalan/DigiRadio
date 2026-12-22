@@ -1,22 +1,36 @@
-// uses-cert: stamp-file GOLD 6DC9-287C-10DC-E848
+// uses-cert: stamp-file GOLD 8EF6-2F54-0388-ED83
 // The elements of the page. Every text from the site or the radio goes in
 // as textContent.
 "use strict";
 {
   const DR = globalThis.DR || (globalThis.DR = {});
 
-  const warningText = "Non chiudere questa pagina e tieni lo schermo " +
+  const consentText = "Dopo l'aggiornamento serve un'ora di ascolto " +
+    "senza staccare la spina; comincia quando puoi.\nDurante " +
+    "l'aggiornamento il telefono dovrà collegarsi per un minuto alla rete " +
+    "Wi-Fi della radio.";
+
+  const keepOpenText = "Non chiudere questa pagina e tieni lo schermo " +
     "acceso fino alla fine. Non togliere la corrente alla radio.\n" +
     "Su iPhone: Impostazioni, Schermo e luminosità, Blocco automatico, Mai.";
 
-  // uses-cert: stamp GOLD E874-C589-D2F7-B5A7
-  const rescueText = (address) =>
+  // uses-cert: stamp GOLD 663B-D4FD-71FF-606C
+  const rescueText = (network) =>
     "Se la pagina si chiude o la radio non si riprende:\n" +
-    `1. Apri nel browser ${"http://" + address}/\n` +
-    "2. Se non si apre, collega il telefono alla rete Wi-Fi che comincia " +
-    "con DigiRadio-SAFE (password: digiradio) e apri " +
-    `${"http://" + DR.config.safeApAddress}/\n` +
+    `1. Collega il telefono al${DR.messages.network(network)}.\n` +
+    `2. Apri nel browser http://${DR.config.safeApAddress}/\n` +
     "3. Sotto «Firmware OTA» scegli il file salvato e premi «Upload».";
+
+  const buttons = ["accept", "download", "install", "resume"];
+
+  // Which buttons and boxes each result of a delivery leaves on screen.
+  const shownAfter = {
+    joinAp: ["resume", "warning", "rescue"],
+    fallback: ["resume", "rescue"],
+    failed: ["install", "rescue"],
+    refused: ["rescue"],
+    updated: [],
+  };
 
   class View {
     // uses-cert: stamp GOLD EDA6-1849-D352-8C05
@@ -39,13 +53,15 @@
       this.at(id).hidden = !visible;
     }
 
-    // uses-cert: stamp GOLD AE6A-5DF5-88E6-2493
+    // uses-cert: stamp GOLD D1EE-39F3-7849-75AC
     lock(locked) {
-      this.at("download").disabled = locked;
-      this.at("install").disabled = locked;
+      // uses-cert: stamp GOLD F440-ACE8-AE9B-A3D6
+      buttons.forEach((id) => {
+        this.at(id).disabled = locked;
+      });
     }
 
-    // uses-cert: stamp GOLD 9714-5FA4-6FA1-3F0A
+    // uses-cert: stamp GOLD B02B-3EB8-92CF-E4DC
     offer(result) {
       this.at("running").textContent =
         `Versione nella radio: ${result.running.version}`;
@@ -54,34 +70,45 @@
       this.at("notes").textContent = result.manifest.notes;
       const available = result.status === "available";
       this.say(available ? "C'è una versione nuova." : result.message);
-      this.show("download", available);
+      this.at("warning").textContent = consentText;
+      this.show("warning", available);
+      this.show("accept", available);
     }
 
-    // uses-cert: stamp GOLD 4B1B-12D5-3626-D3DB
-    downloaded(address) {
+    // uses-cert: stamp GOLD B5B2-CA08-06DB-5C70
+    accepted() {
+      this.show("warning", false);
+      this.show("accept", false);
+      this.show("download");
+    }
+
+    // uses-cert: stamp GOLD 4E60-0D6A-8DE3-2D56
+    downloaded(network) {
       this.show("download", false);
       this.show("save");
       this.show("install");
-      this.at("rescue").textContent = rescueText(address);
+      this.at("rescue").textContent = rescueText(network);
       this.show("rescue");
       this.say("File controllato. Premi «Salva il file» per tenerne una " +
         "copia, poi «Aggiorna».");
     }
 
-    // uses-cert: stamp GOLD 22D7-5916-6AA1-677C
-    installing() {
-      this.at("warning").textContent = warningText;
+    // uses-cert: stamp GOLD 4CF4-C60F-4487-501B
+    working() {
+      this.at("warning").textContent = keepOpenText;
       this.show("warning");
       this.show("install", false);
+      this.show("resume", false);
     }
 
-    // uses-cert: stamp GOLD D6CA-6E84-86E2-95AA
-    installed(result) {
-      const done = result.status === "updated";
-      this.at("install").textContent = "Riprova";
-      this.show("install", !done && result.retry);
-      this.show("warning", !done && result.retry);
-      this.show("rescue", !done);
+    // uses-cert: stamp GOLD DBB2-2604-9408-B147
+    result(result) {
+      this.say(result.message);
+      const refused = result.status === "failed" && !result.retry;
+      const shown = shownAfter[refused ? "refused" : result.status];
+      ["install", "resume", "warning", "rescue"].forEach(
+        // uses-cert: stamp GOLD 32D8-9FDF-7EE6-4D89
+        (id) => this.show(id, shown.includes(id)));
     }
   }
 

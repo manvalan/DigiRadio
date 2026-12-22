@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6C0C-5C46-E900-1779
+// uses-cert: stamp-file GOLD F5A7-BFB5-AD14-F0AB
 // The steps of an update, without the screen. Every dependency is given to
 // the constructor: fetch, sleep(ms) and now().
 "use strict";
@@ -25,45 +25,69 @@
       "installata: non la installo." : null;
   }
 
+  // The radio's origin on the home network, "" when it has no address.
+  // uses-cert: stamp GOLD E138-FC98-1A01-3372
+  function homeOrigin(running, port) {
+    const address = String(running.ip);
+    const suffix = port ? `:${port}` : "";
+    return isAddress(address) ? `http://${address}${suffix}` : "";
+  }
+
+  // What to say when there is nothing to install.
+  // uses-cert: stamp GOLD 070B-F353-0800-1465
+  function stopMessage(reason, manifest, running) {
+    const onTrial = running.trial && manifest.version === running.version;
+    return onTrial ? `${reason} ${DR.messages.trialText(running)}` : reason;
+  }
+
   class UpdateFlow {
-    // uses-cert: stamp GOLD C0FD-1541-E6A0-A17C
+    // uses-cert: stamp GOLD 80EB-AC82-536A-FCA7
     constructor({ fetch: fetchImpl, sleep, now }) {
       this.site = new DR.Site(fetchImpl);
-      this.radio = new DR.Radio(fetchImpl);
-      this.delivery = new DR.Delivery(this.radio, { sleep, now });
+      this.delivery = new DR.Delivery(fetchImpl, { sleep, now });
+      this.port = "";
       this.offer = null;
+      this.accepted = false;
       this.image = null;
+      this.release = null;
     }
 
     // { status: "redirect", url }, { status: "stop", message, ... } or
     // { status: "available", running, manifest }.
-    // uses-cert: stamp GOLD D1BE-1D17-8B6B-0A84
+    // uses-cert: stamp GOLD 05F9-40D6-2072-2CB9
     async start({ hostname, port }) {
-      const state = await this.radio.probe();
-      if (state.kind !== "production") {
-        throw new DR.UpdateError(DR.silentRadio);
+      const running = await this.delivery.radio.version();
+      if (!running) {
+        throw new DR.UpdateError(DR.messages.silentRadio);
       }
-      const running = state.info;
-      if (!isAddress(hostname) && isAddress(String(running.ip))) {
-        const at = running.ip + (port ? `:${port}` : "");
-        return { status: "redirect", url: `http://${at}/update` };
+      this.port = port;
+      const origin = homeOrigin(running, port);
+      if (!isAddress(hostname) && origin) {
+        return { status: "redirect", url: `${origin}/update` };
       }
       return this.consider(running, await this.site.manifest());
     }
 
-    // uses-cert: stamp GOLD B2BC-4F74-AF94-C25E
+    // uses-cert: stamp GOLD 92C0-16A9-D6BF-56D5
     consider(running, manifest) {
-      const message = reasonToStop(manifest, running);
-      this.offer = message ? null : { running, manifest };
-      return message ? { status: "stop", message, running, manifest } :
+      const reason = reasonToStop(manifest, running);
+      this.offer = reason ? null : { running, manifest };
+      return reason ? { status: "stop", running, manifest,
+        message: stopMessage(reason, manifest, running) } :
         { status: "available", running, manifest };
     }
 
+    // The person's yes to the trial hour and the change of network.
+    // uses-cert: stamp GOLD 7043-3047-0D97-1C6E
+    accept() {
+      this.accepted = true;
+    }
+
     // Keeps the image only when every check passes.
-    // uses-cert: stamp GOLD C833-DF4C-434A-94B4
+    // uses-cert: stamp GOLD D186-6CAE-EBD8-6B24
     // uses-cert: stamp GOLD 2044-B761-E9A1-8830
     async download(onProgress = () => {}) {
-      if (!this.offer) {
+      if (!this.offer || !this.accepted) {
         throw new DR.UpdateError("Non c'è nulla da scaricare.");
       }
       const { manifest, running } = this.offer;
@@ -73,15 +97,30 @@
       return bytes;
     }
 
-    // Also the retry: it first looks at where the radio is.
-    // uses-cert: stamp GOLD F3A4-5DCB-469F-822D
-    // uses-cert: stamp GOLD A1E9-9DD2-0B6F-635D
-    async install(onStep = () => {}) {
+    // Sends the radio to the safe image: see Delivery.leave.
+    // uses-cert: stamp GOLD BD30-89ED-22CD-785C
+    async install() {
       if (!this.image) {
         throw new DR.UpdateError("Prima scarica l'aggiornamento.");
       }
-      return this.delivery.carry(
-        { version: this.offer.manifest.version, image: this.image }, onStep);
+      const { manifest, running } = this.offer;
+      this.release = {
+        version: manifest.version,
+        image: this.image,
+        network: running.safe_ap || DR.config.safeApPrefix,
+        origin: homeOrigin(running, this.port),
+      };
+      return this.delivery.leave(this.release);
+    }
+
+    // The person's "Continua", on the radio's network.
+    // uses-cert: stamp GOLD 4169-2489-7C5E-1E66
+    // uses-cert: stamp GOLD 4C16-4C66-2050-E835
+    async resume(onStep = () => {}) {
+      if (!this.release) {
+        throw new DR.UpdateError("Prima scarica l'aggiornamento.");
+      }
+      return this.delivery.carry(this.release, onStep);
     }
   }
 

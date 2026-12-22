@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DC53-293E-D30D-49BE
+// uses-cert: stamp-file GOLD 0485-709D-E7E3-506E
 // The screen: what each button does. `win` is the browser's window.
 "use strict";
 {
@@ -26,12 +26,14 @@
   }
 
   class Page {
-    // uses-cert: stamp GOLD 4781-68B8-53C2-E7EB
+    // uses-cert: stamp GOLD E2D7-73A1-D804-DF82
     constructor(win) {
       this.win = win;
       this.view = new DR.View(win.document);
       this.flow = new DR.UpdateFlow(browserDeps(win));
       this.busy = false;
+      // True from "Aggiorna" until the radio is back.
+      this.away = false;
     }
 
     // One action at a time; an UpdateError becomes the status line.
@@ -65,7 +67,13 @@
       this.view.offer(result);
     }
 
-    // uses-cert: stamp GOLD D75B-DBBD-7BAC-1844
+    // uses-cert: stamp GOLD 837B-9E21-1A59-AF78
+    accept() {
+      this.flow.accept();
+      this.view.accepted();
+    }
+
+    // uses-cert: stamp GOLD 66DC-C7C5-1AF5-5EE4
     async download() {
       this.view.say("Scarico l'aggiornamento…");
       this.view.show("progress");
@@ -73,7 +81,8 @@
       await this.flow.download((done, total) => {
         this.view.at("progress").value = done / total;
       });
-      this.view.downloaded(this.flow.offer.running.ip);
+      this.view.downloaded(this.flow.offer.running.safe_ap ||
+        DR.config.safeApPrefix);
     }
 
     // uses-cert: stamp GOLD 8989-8D6E-616A-EFCD
@@ -86,44 +95,60 @@
       link.click();
     }
 
-    // uses-cert: stamp GOLD 43F1-5771-28CB-E616
-    async install() {
-      this.view.installing();
+    // Runs a step of the delivery with the screen kept on.
+    // uses-cert: stamp GOLD DC99-638E-7F6B-C432
+    async deliver(step) {
+      this.away = true;
+      this.view.working();
       const lock = await keepAwake(this.win);
-      let result = { retry: true };
       try {
-        // uses-cert: stamp GOLD 4BA4-B9AB-52B4-453D
-        result = await this.flow.install((text) => this.view.say(text));
-        this.view.say(result.message);
+        const result = await step();
+        this.away = result.status !== "updated";
+        this.view.result(result);
       } finally {
         if (lock) {
           lock.release();
         }
-        this.view.installed(result);
       }
     }
 
+    // uses-cert: stamp GOLD C9A9-5821-6358-55F6
+    install() {
+      // uses-cert: stamp GOLD 41FE-7AAB-F53B-760A
+      return this.deliver(() => this.flow.install());
+    }
+
+    // uses-cert: stamp GOLD 636B-DE6A-0AB4-EFCA
+    resume() {
+      return this.deliver(
+        // uses-cert: stamp GOLD F10A-7508-7D3E-3ED9
+        // uses-cert: stamp GOLD 9DC7-EE07-FF4E-98B1
+        () => this.flow.resume((text) => this.view.say(text)));
+    }
+
     // Asks before leaving while the radio may be waiting for the file.
-    // uses-cert: stamp GOLD D477-2A0E-A630-A86B
+    // uses-cert: stamp GOLD 9B8A-8AD1-1312-3383
     guard(event) {
-      if (this.busy && this.flow.image) {
+      if (this.away) {
         event.preventDefault();
       }
     }
 
-    // uses-cert: stamp GOLD 0730-2825-BBBD-8123
+    // uses-cert: stamp GOLD 04E5-DBEF-3F6F-BBC3
     wire() {
       // uses-cert: stamp GOLD A3A2-AE1C-7057-51A7
       const on = (id, action) => this.view.at(id)
         .addEventListener("click", action);
-      // uses-cert: stamp GOLD 8C60-0E44-E215-E8EB
-      on("download", () => this.oneAtATime(this.download));
-      // uses-cert: stamp GOLD 7961-9261-7206-DABF
+      // uses-cert: stamp GOLD FE1B-3788-453E-6DBF
+      on("accept", () => this.accept());
+      // uses-cert: stamp GOLD 548C-F08B-BA16-EA53
       on("save", () => this.save());
-      // uses-cert: stamp GOLD 4065-2ACE-8AFD-9C06
-      on("install", () => this.oneAtATime(this.install));
+      // uses-cert: stamp GOLD B6F7-D881-F016-32E2
+      ["download", "install", "resume"].forEach((name) =>
+        // uses-cert: stamp GOLD DA5F-5C88-006B-6FCC
+        on(name, () => this.oneAtATime(this[name])));
       this.win.addEventListener("beforeunload",
-        // uses-cert: stamp GOLD FB4A-FACB-D910-C918
+        // uses-cert: stamp GOLD B75A-360A-D603-AEF8
         (event) => this.guard(event));
       return this.oneAtATime(this.open);
     }

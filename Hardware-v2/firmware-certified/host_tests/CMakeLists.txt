@@ -3242,7 +3242,7 @@ add_test(NAME slide_collector_tests COMMAND slide_collector_tests)
 # The update page (net_shell/www) is JavaScript: node runs its tests. A
 # missing node stops the configuration, so they are never skipped.
 find_program(NODE_EXECUTABLE node REQUIRED)
-foreach(page_test sha256 version manifest image_check flow page)
+foreach(page_test sha256 version manifest image_check flow delivery page)
   add_test(NAME update_page_${page_test}_tests COMMAND ${NODE_EXECUTABLE}
     --test ${CMAKE_CURRENT_SOURCE_DIR}/js/${page_test}.test.js)
 endforeach()

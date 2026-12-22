@@ -1,33 +1,39 @@
-// uses-cert: stamp-file GOLD 4575-02E0-4957-88F5
-// A fake radio and site behind one fetch, on a fake clock.
+// uses-cert: stamp-file GOLD 0E50-DF7A-D8F8-FFD9
+// A fake radio, site and phone behind one fetch, on a fake clock. The
+// phone is on one network at a time: "home" or the safe image's "safeAp".
 "use strict";
 const { sha, makeImage, makeManifest } = require("./fixtures.js");
 
 const site = "https://digiradio.michelebigi.it/firmware/v2/";
+const home = "http://192.168.1.20";
+const safeAp = "http://192.168.4.1";
+const safeName = "DigiRadio-SAFE-A1B2";
 // uses-cert: stamp GOLD BEFA-E13C-ACD7-373C
 const json = (value, status = 200) =>
   new Response(JSON.stringify(value), { status });
+// uses-cert: stamp GOLD 946C-9841-5F89-E98F
+const opaque = () => ({ type: "opaque", status: 0, body: null });
+// uses-cert: stamp GOLD E08D-BA2E-807A-E118
+const unreachable = () => new TypeError("network error");
 
 class FakeWorld {
-  // uses-cert: stamp GOLD E110-A239-D80D-7278
+  // uses-cert: stamp GOLD 7771-8D1E-A9CA-53A6
   constructor({ image = makeImage(), manifest, running = "v1.2.0" } = {}) {
-    this.image = image;
+    Object.assign(this, { image, version: running, mode: "production",
+      phone: "home", time: 0, pending: [], log: [] });
     this.manifest = manifest || makeManifest(image);
-    this.version = running;
-    this.mode = "production";
-    this.time = 0;
-    this.pending = [];
-    this.log = [];
     // uses-cert: stamp GOLD 7E60-18FD-4717-A36A
     this.safeAnswer = () => {
       this.reboot("safe");
       return json({});
     };
-    // uses-cert: stamp GOLD C999-0E3B-EF7F-9A18
+    // uses-cert: stamp GOLD ECD1-E88C-EB79-1337
     this.otaAnswer = () => {
       this.reboot("production", this.manifest.version);
-      return json({ status: "stored", reboot_sec: 2 });
+      return opaque();
     };
+    this.trial = { trial: true, trial_audio_s: 300,
+      trial_required_s: 3600, checks_pending: ["tuner"] };
     this.fetch = this.fetch.bind(this);
     this.sleep = this.sleep.bind(this);
   }
@@ -55,57 +61,56 @@ class FakeWorld {
     }
   }
 
-  // uses-cert: stamp GOLD E728-5FA0-4821-FF46
+  // uses-cert: stamp GOLD DA6A-CFD6-A899-26DA
   async fetch(url, options = {}) {
     const method = options.method || "GET";
-    this.log.push({ method, url, options, mode: this.mode });
+    this.log.push({ method, url, options, phone: this.phone,
+      mode: this.mode });
     if (url.startsWith(site)) {
       return url.endsWith("manifest.json")
         ? json(this.manifest) : new Response(this.image);
     }
-    return this.radio(method, url, options);
+    return url.startsWith(safeAp)
+      ? this.safe(method, url.slice(safeAp.length), options)
+      : this.production(method, url.replace(home, ""));
   }
 
-  // uses-cert: stamp GOLD FA71-BC60-940A-17C1
-  radio(method, url, options) {
-    if (this.mode === "down") {
-      throw new TypeError("network error");
+  // uses-cert: stamp GOLD 7611-788A-E834-718C
+  production(method, path) {
+    if (this.phone !== "home" || this.mode !== "production") {
+      throw unreachable();
     }
-    if (this.mode === "production") {
-      return this.production(method, url);
-    }
-    return this.safe(method, url, options);
-  }
-
-  // uses-cert: stamp GOLD 27A5-266B-073D-5DD1
-  production(method, url) {
-    if (method === "POST" && url === "/api/recovery/safe") {
+    if (method === "POST" && path === "/api/recovery/safe") {
       return this.safeAnswer();
     }
-    if (method === "GET" && url === "/api/system/version") {
-      return json({ board: "digiradio-v2", project: "digiradio_certified",
-        version: this.version, sha256: sha(new Uint8Array(1)),
-        slot: "ota_0", trial: true, ip: "192.168.1.20" });
+    if (method === "GET" && path === "/api/system/version") {
+      return json(this.info());
     }
-    return new Response("<title>DigiRadio</title>", { status: 200 });
+    return new Response("Nothing matches the given URI", { status: 404 });
   }
 
-  // uses-cert: stamp GOLD 342D-0198-1C40-898F
-  safe(method, url, options) {
-    if (method === "POST" && url === "/api/system/ota") {
-      return this.otaAnswer(options);
-    }
-    return url === "/"
-      ? new Response("<title>DigiRadio TEST</title><h2>DigiRadio v2 </h2>")
-      : new Response("Nothing matches the given URI", { status: 404 });
+  // uses-cert: stamp GOLD B42E-73CA-8028-85C8
+  info() {
+    return { board: "digiradio-v2", project: "digiradio_certified",
+      version: this.version, sha256: sha(new Uint8Array(1)),
+      slot: "ota_0", ip: "192.168.1.20", safe_ap: safeName, ...this.trial };
   }
 
-  // uses-cert: stamp GOLD 7D8C-79B0-BF3F-DFF2
+  // uses-cert: stamp GOLD 4354-CEF6-DCA1-BFE2
+  safe(method, path, options) {
+    if (this.phone !== "safeAp" || this.mode !== "safe") {
+      throw unreachable();
+    }
+    return method === "POST" && path === "/api/system/ota"
+      ? this.otaAnswer(options) : opaque();
+  }
+
+  // uses-cert: stamp GOLD AC95-D78A-899E-0CB3
   posts(path) {
     return this.log.filter(
-      // uses-cert: stamp GOLD 49B3-73E3-2C80-6E3C
-      (entry) => entry.method === "POST" && entry.url === path);
+      // uses-cert: stamp GOLD 3C75-DD87-8EAD-56A2
+      (entry) => entry.method === "POST" && entry.url.endsWith(path));
   }
 }
 
-module.exports = { FakeWorld, json, site };
+module.exports = { FakeWorld, json, opaque, site, home, safeAp, safeName };

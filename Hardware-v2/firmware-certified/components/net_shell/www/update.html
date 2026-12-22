@@ -32,9 +32,11 @@
 <p id="status" role="status" aria-live="polite">Un momento…</p>
 <progress id="progress" max="1" value="0" hidden></progress>
 <p id="warning" class="box" hidden></p>
+<button id="accept" type="button" hidden>Sì, cominciamo</button>
 <button id="download" type="button" hidden>Scarica</button>
 <button id="save" type="button" hidden>Salva il file</button>
 <button id="install" type="button" hidden>Aggiorna</button>
+<button id="resume" type="button" hidden>Continua</button>
 <p id="rescue" class="box" hidden></p>
 <noscript><p>Per aggiornare la radio serve JavaScript.</p></noscript>
 <script>
@@ -50,9 +52,12 @@
     manifestName: "manifest.json",
     board: "digiradio-v2",
     project: "digiradio_certified",
-    safeMarker: "DigiRadio v2",
-    // Where the safe image answers on its own access point.
+    // The safe image's access point: safe_mode.cpp logs the address and
+    // sets the password.
     safeApAddress: "192.168.4.1",
+    safeApPassword: "digiradio",
+    // What the network is called when the radio did not say its name.
+    safeApPrefix: "DigiRadio-SAFE",
   });
 
   DR.limits = Object.freeze({
@@ -70,17 +75,14 @@
     stallTimeoutMs: 30000,
     deliveryTimeoutMs: 180000,
     pollMs: 2000,
-    safeWaitMs: 120000,
-    productionWaitMs: 180000,
-    safeSettleMs: 30000,
+    // How long the page looks for the radio back on the home network.
+    returnWaitMs: 180000,
+    secondsPerMinute: 60,
   });
 
   DR.http = Object.freeze({
     ok: 200,
-    badRequest: 400,
-    notFound: 404,
     conflict: 409,
-    serverError: 500,
   });
 
   // ESP-IDF v6.1, components/esp_app_format/include/esp_app_desc.h and
@@ -501,6 +503,21 @@
     return { signal: abort.signal, alive, stop };
   }
 
+  // True when the request got an answer, even one the page cannot read
+  // (mode no-cors).
+  DR.reach = async (fetchImpl, request) => {
+    const guard = watchdog(request.timeoutMs);
+    try {
+      await fetchImpl(request.url,
+        { ...request.options, signal: guard.signal });
+      return true;
+    } catch (error) {
+      return false;
+    } finally {
+      guard.stop();
+    }
+  };
+
   // Resolves to { status, bytes }. `request` holds url, options, limit,
   // timeoutMs and, optionally, onProgress(bytesSoFar).
   DR.exchange = async (fetchImpl, request) => {
@@ -518,57 +535,35 @@
     }
   };
 }
-// The radio, as the page sees it from its own origin.
+// The production image, as the page sees it on the home network.
 "use strict";
 {
   const DR = globalThis.DR || (globalThis.DR = {});
-
-  // What the safe image's answer to the image means.
-  function verdict(status, body) {
-    if (status === DR.http.ok && body.status === "stored") {
-      return { kind: "stored" };
-    }
-    const refused = status === DR.http.badRequest ||
-      status === DR.http.serverError;
-    return refused ?
-      { kind: "rejected", reason: String(body.error || status) } :
-      { kind: "lost" };
-  }
 
   class Radio {
     constructor(fetchImpl) {
       this.fetch = fetchImpl;
     }
 
-    send(url, options, timeoutMs = DR.times.requestTimeoutMs) {
+    send(url, options) {
       return DR.exchange(this.fetch, {
-        url, timeoutMs, limit: DR.limits.replyBytes,
+        url, timeoutMs: DR.times.requestTimeoutMs,
+        limit: DR.limits.replyBytes,
         options: { cache: "no-store", ...options },
       });
     }
 
-    // { kind: "production", info }, { kind: "safe" } or { kind: "none" }.
-    // Only GETs: it changes nothing.
-    async probe() {
+    // What /api/system/version says, or null when no production image of
+    // this radio answers. `origin` is "" for the page's own one.
+    async version(origin = "") {
       try {
-        const reply = await this.send("/api/system/version", {});
+        const reply = await this.send(`${origin}/api/system/version`, {});
         const info = reply.status === DR.http.ok &&
           DR.parseJson(reply.bytes);
-        if (info && info.board === DR.config.board) {
-          return { kind: "production", info };
-        }
-        return reply.status === DR.http.notFound ?
-          await this.probeSafe() : { kind: "none" };
+        return info && info.board === DR.config.board ? info : null;
       } catch (error) {
-        return { kind: "none" };
+        return null;
       }
-    }
-
-    async probeSafe() {
-      const page = await this.send("/", {});
-      const safe = page.status === DR.http.ok &&
-        new TextDecoder().decode(page.bytes).includes(DR.config.safeMarker);
-      return { kind: safe ? "safe" : "none" };
     }
 
     // "ok", "refused" (409), "error" or "lost" (no answer).
@@ -587,23 +582,48 @@
         return "lost";
       }
     }
-
-    // { kind: "stored" }, { kind: "rejected", reason } or { kind: "lost" }.
-    async deliver(image) {
-      try {
-        const reply = await this.send("/api/system/ota", {
-          method: "POST",
-          headers: { "Content-Type": "application/octet-stream" },
-          body: image.slice().buffer,
-        }, DR.times.deliveryTimeoutMs);
-        return verdict(reply.status, DR.parseJson(reply.bytes) || {});
-      } catch (error) {
-        return { kind: "lost" };
-      }
-    }
   }
 
   DR.Radio = Radio;
+}
+// The safe image on its own access point. It sends no CORS headers, so
+// every request is a "simple" no-cors one and its answer is opaque.
+"use strict";
+{
+  const DR = globalThis.DR || (globalThis.DR = {});
+
+  const simple = (options) => ({
+    mode: "no-cors",
+    cache: "no-store",
+    headers: { "Content-Type": "text/plain" },
+    ...options,
+  });
+
+  class SafeAccessPoint {
+    constructor(fetchImpl) {
+      this.fetch = fetchImpl;
+    }
+
+    reach(path, options, timeoutMs) {
+      return DR.reach(this.fetch, { timeoutMs, options: simple(options),
+        url: `http://${DR.config.safeApAddress}${path}` });
+    }
+
+    // True when the phone is on the radio's network.
+    answers() {
+      return this.reach("/", {}, DR.times.requestTimeoutMs);
+    }
+
+    // False when the request broke off. True says only that the safe
+    // image answered: not whether it stored the image.
+    send(image) {
+      return this.reach("/api/system/ota",
+        { method: "POST", body: image.slice().buffer },
+        DR.times.deliveryTimeoutMs);
+    }
+  }
+
+  DR.SafeAccessPoint = SafeAccessPoint;
 }
 // The project's site: the manifest and the image, over https with CORS.
 "use strict";
@@ -654,136 +674,126 @@
 
   DR.Site = Site;
 }
-// The way of an image into the radio: to the safe image, then into the
-// other slot, then back to production.
+// What the page says to the person about a delivery, and the results that
+// carry it.
 "use strict";
 {
   const DR = globalThis.DR || (globalThis.DR = {});
 
-  const failed = (message, retry = true) =>
+  const network = (name) => `la rete Wi-Fi ${name} (password ` +
+    `${DR.config.safeApPassword})`;
+
+  const joinAp = (message) => ({ status: "joinAp", message });
+
+  const fallback = (message) => ({ status: "fallback",
+    message: `${message} Segui le istruzioni di emergenza qui sotto. Se ` +
+      "il telefono non era ancora sulla rete di casa, ricollegalo e " +
+      "ricarica questa pagina." });
+
+  const failed = (message, retry) =>
     ({ status: "failed", message, retry });
 
-  const silentRadio = "La radio non risponde. Controlla che sia accesa e " +
-    "che il telefono sia sulla stessa rete Wi-Fi.";
+  // The countdown of the trial hour and the checks still waited for.
+  function trialText(info) {
+    const minute = DR.times.secondsPerMinute;
+    const { trial_audio_s: done, trial_required_s: required } = info;
+    const parts = ["Ora è in prova: ascoltala senza staccare la spina."];
+    if (Number.isInteger(done) && Number.isInteger(required)) {
+      const left = Math.ceil(Math.max(required - done, 0) / minute);
+      parts.push(`Mancano ${left} minuti di ascolto ` +
+        `(${Math.floor(done / minute)} su ${required / minute}).`);
+    }
+    const pending = info.checks_pending || [];
+    if (pending.length > 0) {
+      parts.push(`Controlli in attesa: ${pending.join(", ")}.`);
+    }
+    return parts.join(" ");
+  }
 
-  const updated = (info) => ({
-    status: "updated",
-    message: `Aggiornata alla versione ${info.version}.` +
-      (info.trial ? " Resta in prova finché non è confermata." : ""),
+  DR.messages = Object.freeze({
+    network,
+    trialText,
+    silentRadio: "La radio non risponde. Controlla che sia accesa e che " +
+      "il telefono sia sulla stessa rete Wi-Fi.",
+    join: (name) => joinAp(`Collega il telefono al${network(name)}, ` +
+      "poi torna qui e premi Continua."),
+    joinUnsure: (name) => joinAp("Non so se la radio si è preparata. " +
+      `Collega il telefono al${network(name)}, poi torna qui e premi ` +
+      "Continua. Se la rete non compare, ricollegati alla rete di casa e " +
+      "ricarica la pagina."),
+    notFound: (name) => joinAp("Non trovo la radio. Controlla che il " +
+      `telefono sia collegato al${network(name)}, poi premi Continua.`),
+    refused: () => failed("La radio non può aggiornarsi adesso. Non è " +
+      "cambiato nulla. Spegnila, riaccendila e riapri questa pagina.",
+      false),
+    error: () => failed("La radio ha risposto con un errore. Riprova.",
+      true),
+    sent: "Fatto. Ricollega il telefono alla rete di casa.",
+    interrupted: "L'invio si è interrotto: controllo se la radio l'ha " +
+      "ricevuto. Ricollega il telefono alla rete di casa.",
+    updated: (info) => ({ status: "updated",
+      message: `Aggiornata alla versione ${info.version}.` +
+        (info.trial ? ` ${trialText(info)}` : "") }),
+    oldVersion: (info) => fallback("La radio è ripartita con la versione " +
+      `${info.version}: l'aggiornamento non è riuscito.`),
+    gone: () => fallback("La radio non è tornata sulla rete di casa."),
   });
+}
+// The way of an image into the radio: to the safe image, through its
+// access point into the other slot, then back to the home network.
+"use strict";
+{
+  const DR = globalThis.DR || (globalThis.DR = {});
 
-  const refusedByRadio = () => failed("La radio non può aggiornarsi " +
-    "adesso. Non è cambiato nulla. Spegnila, riaccendila e riapri questa " +
-    "pagina.", false);
-
-  const safeNeverCame = (state) => failed(state.kind === "production" ?
-    "La radio è rimasta com'era. Riprova." :
-    "La radio non risponde in modalità di aggiornamento. Segui le " +
-    "istruzioni di emergenza qui sotto, oppure riprova.");
-
-  const stillSafe = (lost) => failed((lost ?
-    "La radio non ha ricevuto il file." : "La versione nuova non è partita.") +
-    " La radio aspetta ancora: premi Riprova.");
-
+  // A release holds version, image, network (the safe access point's
+  // name) and origin (of the radio on the home network).
   class Delivery {
-    constructor(radio, { sleep, now }) {
-      this.radio = radio;
+    constructor(fetchImpl, { sleep, now }) {
+      this.radio = new DR.Radio(fetchImpl);
+      this.safeAp = new DR.SafeAccessPoint(fetchImpl);
       this.clock = { sleep, now };
     }
 
-    // `release` holds version and image; also the retry.
-    async carry(release, onStep) {
-      const state = await this.radio.probe();
-      if (state.kind === "none") {
-        return failed(silentRadio);
-      }
-      if (state.kind === "production") {
-        const stopped = await this.leaveProduction(state.info,
-          release.version, onStep);
-        if (stopped) {
-          return stopped;
-        }
-      }
-      return await this.waitForSafe(onStep) || this.deliver(release, onStep);
-    }
-
-    async leaveProduction(info, version, onStep) {
-      if (info.version === version) {
-        return updated(info);
-      }
-      onStep("Preparo la radio…");
+    // Sends the radio to the safe image.
+    async leave(release) {
       const answer = await this.radio.enterSafe();
       if (answer === "refused") {
-        return refusedByRadio();
+        return DR.messages.refused();
       }
-      return answer === "error" ?
-        failed("La radio ha risposto con un errore. Riprova.") : null;
+      if (answer === "error") {
+        return DR.messages.error();
+      }
+      return answer === "ok" ? DR.messages.join(release.network) :
+        DR.messages.joinUnsure(release.network);
     }
 
-    // Probes every pollMs until `decide` returns a value or time is up.
-    async poll(limitMs, decide) {
-      const deadline = this.clock.now() + limitMs;
-      let state;
-      do {
-        await this.clock.sleep(DR.times.pollMs);
-        state = await this.radio.probe();
-        const result = decide(state);
-        if (result !== undefined) {
-          return { result, state };
-        }
-      } while (this.clock.now() < deadline);
-      return { result: undefined, state };
-    }
-
-    // null when the safe image answers.
-    async waitForSafe(onStep) {
-      onStep("Aspetto che la radio sia pronta…");
-      const { result, state } = await this.poll(DR.times.safeWaitMs,
-        (seen) => (seen.kind === "safe" ? null : undefined));
-      return result === null ? null : safeNeverCame(state);
-    }
-
-    async deliver(release, onStep) {
-      const fresh = await this.radio.probe();
-      if (fresh.kind !== "safe") {
-        return failed("La radio non risponde. Riprova.");
+    // One POST of the image for each call, never more.
+    async carry(release, onStep) {
+      if (!await this.safeAp.answers()) {
+        return DR.messages.notFound(release.network);
       }
       onStep("Invio l'aggiornamento alla radio…");
-      const answer = await this.radio.deliver(release.image);
-      if (answer.kind === "rejected") {
-        return failed(`La radio ha rifiutato il file (${answer.reason}). ` +
-          "Riprova.");
-      }
-      onStep("Aspetto che la radio si riavvii…");
-      return this.waitForProduction(release.version, answer.kind === "lost");
+      const answered = await this.safeAp.send(release.image);
+      onStep(answered ? DR.messages.sent : DR.messages.interrupted);
+      return this.comeBack(release);
     }
 
-    // A safe image that stays safeSettleMs did not take the new version.
-    async waitForProduction(version, lost) {
-      let safeSince = null;
-      const { result } = await this.poll(DR.times.productionWaitMs,
-        (state) => {
-          if (state.kind === "production") {
-            return this.verdictOn(state.info, version);
-          }
-          safeSince = state.kind === "safe" ?
-            (safeSince ?? this.clock.now()) : null;
-          return safeSince !== null && this.clock.now() - safeSince >=
-            DR.times.safeSettleMs ? stillSafe(lost) : undefined;
-        });
-      return result || failed("La radio non è tornata. Aspetta qualche " +
-        "minuto, poi premi Riprova o segui le istruzioni di emergenza.");
-    }
-
-    verdictOn(info, version) {
-      return info.version === version ? updated(info) :
-        failed(`La radio è ripartita con la versione ${info.version}: ` +
-          "l'aggiornamento non è riuscito. Puoi riprovare.");
+    // Looks for the radio on the home network until time is up.
+    async comeBack(release) {
+      const deadline = this.clock.now() + DR.times.returnWaitMs;
+      do {
+        await this.clock.sleep(DR.times.pollMs);
+        const info = await this.radio.version(release.origin);
+        if (info) {
+          return info.version === release.version ?
+            DR.messages.updated(info) : DR.messages.oldVersion(info);
+        }
+      } while (this.clock.now() < deadline);
+      return DR.messages.gone();
     }
   }
 
   DR.Delivery = Delivery;
-  DR.silentRadio = silentRadio;
 }
 // The steps of an update, without the screen. Every dependency is given to
 // the constructor: fetch, sleep(ms) and now().
@@ -809,40 +819,61 @@
       "installata: non la installo." : null;
   }
 
+  // The radio's origin on the home network, "" when it has no address.
+  function homeOrigin(running, port) {
+    const address = String(running.ip);
+    const suffix = port ? `:${port}` : "";
+    return isAddress(address) ? `http://${address}${suffix}` : "";
+  }
+
+  // What to say when there is nothing to install.
+  function stopMessage(reason, manifest, running) {
+    const onTrial = running.trial && manifest.version === running.version;
+    return onTrial ? `${reason} ${DR.messages.trialText(running)}` : reason;
+  }
+
   class UpdateFlow {
     constructor({ fetch: fetchImpl, sleep, now }) {
       this.site = new DR.Site(fetchImpl);
-      this.radio = new DR.Radio(fetchImpl);
-      this.delivery = new DR.Delivery(this.radio, { sleep, now });
+      this.delivery = new DR.Delivery(fetchImpl, { sleep, now });
+      this.port = "";
       this.offer = null;
+      this.accepted = false;
       this.image = null;
+      this.release = null;
     }
 
     // { status: "redirect", url }, { status: "stop", message, ... } or
     // { status: "available", running, manifest }.
     async start({ hostname, port }) {
-      const state = await this.radio.probe();
-      if (state.kind !== "production") {
-        throw new DR.UpdateError(DR.silentRadio);
+      const running = await this.delivery.radio.version();
+      if (!running) {
+        throw new DR.UpdateError(DR.messages.silentRadio);
       }
-      const running = state.info;
-      if (!isAddress(hostname) && isAddress(String(running.ip))) {
-        const at = running.ip + (port ? `:${port}` : "");
-        return { status: "redirect", url: `http://${at}/update` };
+      this.port = port;
+      const origin = homeOrigin(running, port);
+      if (!isAddress(hostname) && origin) {
+        return { status: "redirect", url: `${origin}/update` };
       }
       return this.consider(running, await this.site.manifest());
     }
 
     consider(running, manifest) {
-      const message = reasonToStop(manifest, running);
-      this.offer = message ? null : { running, manifest };
-      return message ? { status: "stop", message, running, manifest } :
+      const reason = reasonToStop(manifest, running);
+      this.offer = reason ? null : { running, manifest };
+      return reason ? { status: "stop", running, manifest,
+        message: stopMessage(reason, manifest, running) } :
         { status: "available", running, manifest };
+    }
+
+    // The person's yes to the trial hour and the change of network.
+    accept() {
+      this.accepted = true;
     }
 
     // Keeps the image only when every check passes.
     async download(onProgress = () => {}) {
-      if (!this.offer) {
+      if (!this.offer || !this.accepted) {
         throw new DR.UpdateError("Non c'è nulla da scaricare.");
       }
       const { manifest, running } = this.offer;
@@ -852,13 +883,27 @@
       return bytes;
     }
 
-    // Also the retry: it first looks at where the radio is.
-    async install(onStep = () => {}) {
+    // Sends the radio to the safe image: see Delivery.leave.
+    async install() {
       if (!this.image) {
         throw new DR.UpdateError("Prima scarica l'aggiornamento.");
       }
-      return this.delivery.carry(
-        { version: this.offer.manifest.version, image: this.image }, onStep);
+      const { manifest, running } = this.offer;
+      this.release = {
+        version: manifest.version,
+        image: this.image,
+        network: running.safe_ap || DR.config.safeApPrefix,
+        origin: homeOrigin(running, this.port),
+      };
+      return this.delivery.leave(this.release);
+    }
+
+    // The person's "Continua", on the radio's network.
+    async resume(onStep = () => {}) {
+      if (!this.release) {
+        throw new DR.UpdateError("Prima scarica l'aggiornamento.");
+      }
+      return this.delivery.carry(this.release, onStep);
     }
   }
 
@@ -870,17 +915,31 @@
 {
   const DR = globalThis.DR || (globalThis.DR = {});
 
-  const warningText = "Non chiudere questa pagina e tieni lo schermo " +
+  const consentText = "Dopo l'aggiornamento serve un'ora di ascolto " +
+    "senza staccare la spina; comincia quando puoi.\nDurante " +
+    "l'aggiornamento il telefono dovrà collegarsi per un minuto alla rete " +
+    "Wi-Fi della radio.";
+
+  const keepOpenText = "Non chiudere questa pagina e tieni lo schermo " +
     "acceso fino alla fine. Non togliere la corrente alla radio.\n" +
     "Su iPhone: Impostazioni, Schermo e luminosità, Blocco automatico, Mai.";
 
-  const rescueText = (address) =>
+  const rescueText = (network) =>
     "Se la pagina si chiude o la radio non si riprende:\n" +
-    `1. Apri nel browser ${"http://" + address}/\n` +
-    "2. Se non si apre, collega il telefono alla rete Wi-Fi che comincia " +
-    "con DigiRadio-SAFE (password: digiradio) e apri " +
-    `${"http://" + DR.config.safeApAddress}/\n` +
+    `1. Collega il telefono al${DR.messages.network(network)}.\n` +
+    `2. Apri nel browser http://${DR.config.safeApAddress}/\n` +
     "3. Sotto «Firmware OTA» scegli il file salvato e premi «Upload».";
+
+  const buttons = ["accept", "download", "install", "resume"];
+
+  // Which buttons and boxes each result of a delivery leaves on screen.
+  const shownAfter = {
+    joinAp: ["resume", "warning", "rescue"],
+    fallback: ["resume", "rescue"],
+    failed: ["install", "rescue"],
+    refused: ["rescue"],
+    updated: [],
+  };
 
   class View {
     constructor(document) {
@@ -900,8 +959,9 @@
     }
 
     lock(locked) {
-      this.at("download").disabled = locked;
-      this.at("install").disabled = locked;
+      buttons.forEach((id) => {
+        this.at(id).disabled = locked;
+      });
     }
 
     offer(result) {
@@ -912,31 +972,40 @@
       this.at("notes").textContent = result.manifest.notes;
       const available = result.status === "available";
       this.say(available ? "C'è una versione nuova." : result.message);
-      this.show("download", available);
+      this.at("warning").textContent = consentText;
+      this.show("warning", available);
+      this.show("accept", available);
     }
 
-    downloaded(address) {
+    accepted() {
+      this.show("warning", false);
+      this.show("accept", false);
+      this.show("download");
+    }
+
+    downloaded(network) {
       this.show("download", false);
       this.show("save");
       this.show("install");
-      this.at("rescue").textContent = rescueText(address);
+      this.at("rescue").textContent = rescueText(network);
       this.show("rescue");
       this.say("File controllato. Premi «Salva il file» per tenerne una " +
         "copia, poi «Aggiorna».");
     }
 
-    installing() {
-      this.at("warning").textContent = warningText;
+    working() {
+      this.at("warning").textContent = keepOpenText;
       this.show("warning");
       this.show("install", false);
+      this.show("resume", false);
     }
 
-    installed(result) {
-      const done = result.status === "updated";
-      this.at("install").textContent = "Riprova";
-      this.show("install", !done && result.retry);
-      this.show("warning", !done && result.retry);
-      this.show("rescue", !done);
+    result(result) {
+      this.say(result.message);
+      const refused = result.status === "failed" && !result.retry;
+      const shown = shownAfter[refused ? "refused" : result.status];
+      ["install", "resume", "warning", "rescue"].forEach(
+        (id) => this.show(id, shown.includes(id)));
     }
   }
 
@@ -968,6 +1037,8 @@
       this.view = new DR.View(win.document);
       this.flow = new DR.UpdateFlow(browserDeps(win));
       this.busy = false;
+      // True from "Aggiorna" until the radio is back.
+      this.away = false;
     }
 
     // One action at a time; an UpdateError becomes the status line.
@@ -999,13 +1070,19 @@
       this.view.offer(result);
     }
 
+    accept() {
+      this.flow.accept();
+      this.view.accepted();
+    }
+
     async download() {
       this.view.say("Scarico l'aggiornamento…");
       this.view.show("progress");
       await this.flow.download((done, total) => {
         this.view.at("progress").value = done / total;
       });
-      this.view.downloaded(this.flow.offer.running.ip);
+      this.view.downloaded(this.flow.offer.running.safe_ap ||
+        DR.config.safeApPrefix);
     }
 
     save() {
@@ -1017,24 +1094,34 @@
       link.click();
     }
 
-    async install() {
-      this.view.installing();
+    // Runs a step of the delivery with the screen kept on.
+    async deliver(step) {
+      this.away = true;
+      this.view.working();
       const lock = await keepAwake(this.win);
-      let result = { retry: true };
       try {
-        result = await this.flow.install((text) => this.view.say(text));
-        this.view.say(result.message);
+        const result = await step();
+        this.away = result.status !== "updated";
+        this.view.result(result);
       } finally {
         if (lock) {
           lock.release();
         }
-        this.view.installed(result);
       }
+    }
+
+    install() {
+      return this.deliver(() => this.flow.install());
+    }
+
+    resume() {
+      return this.deliver(
+        () => this.flow.resume((text) => this.view.say(text)));
     }
 
     // Asks before leaving while the radio may be waiting for the file.
     guard(event) {
-      if (this.busy && this.flow.image) {
+      if (this.away) {
         event.preventDefault();
       }
     }
@@ -1042,9 +1129,10 @@
     wire() {
       const on = (id, action) => this.view.at(id)
         .addEventListener("click", action);
-      on("download", () => this.oneAtATime(this.download));
+      on("accept", () => this.accept());
       on("save", () => this.save());
-      on("install", () => this.oneAtATime(this.install));
+      ["download", "install", "resume"].forEach((name) =>
+        on(name, () => this.oneAtATime(this[name])));
       this.win.addEventListener("beforeunload",
         (event) => this.guard(event));
       return this.oneAtATime(this.open);

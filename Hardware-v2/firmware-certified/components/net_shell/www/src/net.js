@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5E7E-39D8-225A-B174
+// uses-cert: stamp-file GOLD F9FC-4BBC-CD93-F246
 // Requests that always end: a silence longer than the timeout aborts them.
 "use strict";
 {
@@ -60,6 +60,22 @@
     alive();
     return { signal: abort.signal, alive, stop };
   }
+
+  // True when the request got an answer, even one the page cannot read
+  // (mode no-cors).
+  // uses-cert: stamp GOLD 444F-FA6F-2932-9345
+  DR.reach = async (fetchImpl, request) => {
+    const guard = watchdog(request.timeoutMs);
+    try {
+      await fetchImpl(request.url,
+        { ...request.options, signal: guard.signal });
+      return true;
+    } catch (error) {
+      return false;
+    } finally {
+      guard.stop();
+    }
+  };
 
   // Resolves to { status, bytes }. `request` holds url, options, limit,
   // timeoutMs and, optionally, onProgress(bytesSoFar).

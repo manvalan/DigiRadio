@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8747-87A7-CC57-4DC1
+// uses-cert: stamp-file GOLD 35CA-CA45-9C1D-3009
 // Every address, limit, time and offset of the update page: no code here.
 "use strict";
 {
@@ -11,9 +11,12 @@
     manifestName: "manifest.json",
     board: "digiradio-v2",
     project: "digiradio_certified",
-    safeMarker: "DigiRadio v2",
-    // Where the safe image answers on its own access point.
+    // The safe image's access point: safe_mode.cpp logs the address and
+    // sets the password.
     safeApAddress: "192.168.4.1",
+    safeApPassword: "digiradio",
+    // What the network is called when the radio did not say its name.
+    safeApPrefix: "DigiRadio-SAFE",
   });
 
   DR.limits = Object.freeze({
@@ -31,17 +34,14 @@
     stallTimeoutMs: 30000,
     deliveryTimeoutMs: 180000,
     pollMs: 2000,
-    safeWaitMs: 120000,
-    productionWaitMs: 180000,
-    safeSettleMs: 30000,
+    // How long the page looks for the radio back on the home network.
+    returnWaitMs: 180000,
+    secondsPerMinute: 60,
   });
 
   DR.http = Object.freeze({
     ok: 200,
-    badRequest: 400,
-    notFound: 404,
     conflict: 409,
-    serverError: 500,
   });
 
   // ESP-IDF v6.1, components/esp_app_format/include/esp_app_desc.h and

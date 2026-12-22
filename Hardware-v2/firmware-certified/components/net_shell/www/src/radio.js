@@ -1,21 +1,8 @@
-// uses-cert: stamp-file GOLD EA19-6F97-CE2F-D7C5
-// The radio, as the page sees it from its own origin.
+// uses-cert: stamp-file GOLD CDDD-EE37-F5A0-1C2A
+// The production image, as the page sees it on the home network.
 "use strict";
 {
   const DR = globalThis.DR || (globalThis.DR = {});
-
-  // What the safe image's answer to the image means.
-  // uses-cert: stamp GOLD 188B-28AB-5EB7-22A5
-  function verdict(status, body) {
-    if (status === DR.http.ok && body.status === "stored") {
-      return { kind: "stored" };
-    }
-    const refused = status === DR.http.badRequest ||
-      status === DR.http.serverError;
-    return refused ?
-      { kind: "rejected", reason: String(body.error || status) } :
-      { kind: "lost" };
-  }
 
   class Radio {
     // uses-cert: stamp GOLD 3EA7-8752-256D-0598
@@ -23,38 +10,27 @@
       this.fetch = fetchImpl;
     }
 
-    // uses-cert: stamp GOLD 42DD-07DF-EBCD-91FA
-    send(url, options, timeoutMs = DR.times.requestTimeoutMs) {
+    // uses-cert: stamp GOLD 682B-AE0E-A4F7-4430
+    send(url, options) {
       return DR.exchange(this.fetch, {
-        url, timeoutMs, limit: DR.limits.replyBytes,
+        url, timeoutMs: DR.times.requestTimeoutMs,
+        limit: DR.limits.replyBytes,
         options: { cache: "no-store", ...options },
       });
     }
 
-    // { kind: "production", info }, { kind: "safe" } or { kind: "none" }.
-    // Only GETs: it changes nothing.
-    // uses-cert: stamp GOLD 24F8-EBE6-3E61-6998
-    async probe() {
+    // What /api/system/version says, or null when no production image of
+    // this radio answers. `origin` is "" for the page's own one.
+    // uses-cert: stamp GOLD F13F-4794-9699-A752
+    async version(origin = "") {
       try {
-        const reply = await this.send("/api/system/version", {});
+        const reply = await this.send(`${origin}/api/system/version`, {});
         const info = reply.status === DR.http.ok &&
           DR.parseJson(reply.bytes);
-        if (info && info.board === DR.config.board) {
-          return { kind: "production", info };
-        }
-        return reply.status === DR.http.notFound ?
-          await this.probeSafe() : { kind: "none" };
+        return info && info.board === DR.config.board ? info : null;
       } catch (error) {
-        return { kind: "none" };
+        return null;
       }
-    }
-
-    // uses-cert: stamp GOLD A2AD-9390-131A-08CC
-    async probeSafe() {
-      const page = await this.send("/", {});
-      const safe = page.status === DR.http.ok &&
-        new TextDecoder().decode(page.bytes).includes(DR.config.safeMarker);
-      return { kind: safe ? "safe" : "none" };
     }
 
     // "ok", "refused" (409), "error" or "lost" (no answer).
@@ -72,21 +48,6 @@
         return status === DR.http.conflict ? "refused" : "error";
       } catch (error) {
         return "lost";
-      }
-    }
-
-    // { kind: "stored" }, { kind: "rejected", reason } or { kind: "lost" }.
-    // uses-cert: stamp GOLD 6508-F84D-812D-827A
-    async deliver(image) {
-      try {
-        const reply = await this.send("/api/system/ota", {
-          method: "POST",
-          headers: { "Content-Type": "application/octet-stream" },
-          body: image.slice().buffer,
-        }, DR.times.deliveryTimeoutMs);
-        return verdict(reply.status, DR.parseJson(reply.bytes) || {});
-      } catch (error) {
-        return { kind: "lost" };
       }
     }
   }

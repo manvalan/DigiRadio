@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B133-FC30-CFB7-DA24
+// uses-cert: stamp-file GOLD F461-09C2-8894-1B69
 // Writes update.html: src/page.html with every script inlined. Run it after
 // any change under src/; page.test.js fails when update.html is stale.
 "use strict";
@@ -8,7 +8,8 @@ const path = require("node:path");
 // In the order the page inlines them: each uses the ones before it.
 const scripts = ["config.js", "sha_constants.js", "text.js", "sha256.js",
   "version.js", "manifest.js", "image_check.js", "net.js", "radio.js",
-  "site.js", "delivery.js", "flow.js", "view.js", "page.js"];
+  "safe_ap.js", "site.js", "messages.js", "delivery.js", "flow.js",
+  "view.js", "page.js"];
 const mark = "/* SCRIPTS */\n";
 
 // uses-cert: stamp GOLD 231F-97A8-9E67-3E92
