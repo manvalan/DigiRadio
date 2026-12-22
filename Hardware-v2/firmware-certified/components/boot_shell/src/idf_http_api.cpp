@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7096-8C3C-6639-8134
+// uses-cert: stamp-file GOLD 456B-A6FB-803D-13E7
 /// @file
 /// ESP-IDF forwarders of the HTTP server seam: start, register, loopback GET.
 
@@ -55,15 +55,15 @@ EspResult<void> IdfHttpApi::start(std::uint16_t port)
     return statusOf(httpd_start(&server_, &config));
 }
 
-// uses-cert: stamp GOLD A01B-0222-765B-E635
+// uses-cert: stamp GOLD D6CB-623B-E5C3-15E5
 EspResult<void> IdfHttpApi::registerRoute(std::string_view path,
                                           boot::HttpMethod method,
                                           IEspHttpHandler& handler)
 {
     httpd_uri_t uri{};
     uri.uri = path.data();
-    uri.method = methodValue<httpd_method_t>(method,
-                                             {HTTP_GET, HTTP_POST, HTTP_PUT});
+    uri.method = methodValue<httpd_method_t>(
+        method, {HTTP_GET, HTTP_POST, HTTP_PUT, HTTP_DELETE});
     uri.handler = dispatchRequest;
     uri.user_ctx = &handler;
     return statusOf(httpd_register_uri_handler(server_, &uri));

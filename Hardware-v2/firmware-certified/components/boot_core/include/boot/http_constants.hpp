@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0EA8-7425-031F-D26D
+// uses-cert: stamp-file GOLD DD37-C930-D656-2D65
 /// @file
 /// Port and paths of the HTTP endpoints used by the boot path.
 #pragma once
@@ -28,6 +28,9 @@ constexpr std::size_t kOtaChunkBytes = 4096;
 
 /// HTTP status code of a successful answer.
 constexpr std::uint16_t kHttpStatusOk = 200;
+
+/// HTTP status code of a request taken in and not finished yet.
+constexpr std::uint16_t kHttpStatusAccepted = 202;
 
 /// HTTP status code of a request that is malformed or misses its length.
 constexpr std::uint16_t kHttpStatusBadRequest = 400;

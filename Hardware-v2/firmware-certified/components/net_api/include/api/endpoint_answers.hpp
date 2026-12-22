@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 48DD-5C55-F85A-2E74
+// uses-cert: stamp-file GOLD C3BB-E549-9E05-C83F
 /// @file
 /// The HTTP answers the application endpoints share.
 #pragma once
@@ -64,9 +64,11 @@ struct Route {
 ///     Rejected     409    409    500           rejected
 ///     NotFound     404    404    500           not_found
 ///     StoreFailed  500    500    500           store_failed
+///     Busy         409    409    409           busy
 ///
 /// The tuner status column follows the legacy GET, which answers 500 with
-/// the reason to every failure of a tuner that is there.
+/// the reason to every failure of a tuner that is there. Busy is new and
+/// answers 409 in every family.
 /// Unlike the legacy firmware, a 503 carries an error body, not an empty one.
 [[nodiscard]] boot::HttpResponse portFailureResponse(PortDomain domain,
                                                      PortFailure failure);

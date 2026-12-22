@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 35FB-2C10-1707-904B
+// uses-cert: stamp-file GOLD 8D77-3A0A-BAA9-2209
 /// @file
 /// Tests of the status lines the server sends for the boot-path codes.
 #include <gtest/gtest.h>
@@ -54,4 +54,12 @@ TEST(HttpStatusLineTest, EveryHttpStatusHasItsOwnLine)
         const std::string_view line = boot_shell::statusLineOf(code);
         EXPECT_TRUE(line.starts_with(std::to_string(code))) << line;
     }
+}
+
+// uses-cert: stamp GOLD 8DA3-2649-6130-2AEA
+TEST(HttpStatusLineTest, AcceptedHasItsOwnLine)
+{
+    const auto code = static_cast<std::uint16_t>(boot::HttpStatus::Accepted);
+
+    EXPECT_EQ(boot_shell::statusLineOf(code), "202 Accepted");
 }

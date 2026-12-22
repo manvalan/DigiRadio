@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5E71-7E5E-B7F5-B4DD
+// uses-cert: stamp-file GOLD 4CDD-1B80-5648-F226
 /// @file
 /// The checks of the route table, on tables that break them.
 #include <gtest/gtest.h>
@@ -80,3 +80,14 @@ TEST(RouteTable, TheAnalogCommandsArePostRoutes)
     }
 }
 
+
+// uses-cert: stamp GOLD 70A9-F87A-4000-F418
+TEST(RouteTable, ADeleteThatChangesStateIsAcceptedAsAWrite)
+{
+    constexpr std::array<ApiRoute, 2> routes{
+        {{"/api/x", HttpMethod::Get, CommandId::AudioRead},
+         {"/api/x", HttpMethod::Delete, CommandId::AudioWrite}}};
+
+    EXPECT_TRUE(api::getRoutesReadOnly(routes));
+    EXPECT_TRUE(api::routesUnique(routes));
+}
