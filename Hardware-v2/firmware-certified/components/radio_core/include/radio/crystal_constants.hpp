@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A559-F1BF-25E9-D57A
+// uses-cert: stamp-file GOLD F609-953E-13DA-6672
 /// @file
 /// Limits and factory values of the crystal of the Si4684. This file holds
 /// values only.
@@ -60,5 +60,40 @@ constexpr std::size_t kLegacyXtalBytes = 6;
 
 /// The frequency that an erased EEPROM reads as.
 constexpr std::uint32_t kErasedWord = 0xFFFFFFFF;
+
+/// Readings of one station and the pause between two (legacy v1 script).
+constexpr std::size_t kOffsetSamples = 20;
+constexpr core::Delay<core::ms> kSamplePeriod{300};
+
+/// Time the chip is left to settle after the tune (legacy v1 script).
+constexpr core::Delay<core::ms> kSettleTime{1000};
+
+/// Good readings needed, and how many are dropped at each end.
+constexpr std::size_t kMinGoodSamples = 16;
+constexpr std::size_t kTrimmedPerSide = 4;
+
+/// Widest spread of the readings that are kept (noise seen on v1).
+constexpr core::Deviation<core::ppm> kMaxSpread{40};
+
+/// Signal a reading needs. Working values without a source, to be tried on
+/// board 1: RSSI in dBuV and SNR in dB.
+constexpr std::int8_t kMinRssiDbuv = 30;
+constexpr std::int8_t kMinSnrDb = 20;
+
+/// The two ends of the FREQOFF field: a reading there is out of range.
+constexpr core::Deviation<core::ppm> kOffsetBottom{-256};
+constexpr core::Deviation<core::ppm> kOffsetTop{254};
+
+/// Share of the measured error that one proposal corrects (legacy v1).
+constexpr core::Ratio<core::percent> kDamping{60};
+
+/// Largest measured error that is believed.
+constexpr core::Deviation<core::ppm> kMaxMeasured{150};
+
+/// Errors up to this leave the value as it is (one step of FREQOFF).
+constexpr core::Deviation<core::ppm> kUnchangedBand{2};
+
+/// Largest difference between two stations that agree (Architect, 21/12).
+constexpr core::Deviation<core::ppm> kStationAgreement{4};
 
 }  // namespace radio

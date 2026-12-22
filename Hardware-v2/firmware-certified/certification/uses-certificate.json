@@ -22,13 +22,13 @@
   "level": "gold",
   "summary": {
     "module": {
-      "gold": 1289
+      "gold": 1293
     },
     "class": {
-      "gold": 1263
+      "gold": 1264
     },
     "function": {
-      "gold": 5336
+      "gold": 5361
     }
   },
   "failures": {},
@@ -74504,11 +74504,11 @@
       "language": "cpp",
       "lines": [
         2,
-        64
+        99
       ],
-      "sha256": "fe7fa882d454bfa46c46d3b602519307643362f1f4f9d438773a383eb19453dd",
+      "sha256": "df37df25de963dbaced89ca429f2babe12a015ed10be9aeeec28112e45ff11f9",
       "metrics": {
-        "length_lines": 63,
+        "length_lines": 98,
         "max_line_width": 75,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -74519,7 +74519,32 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "A559-F1BF-25E9-D57A",
+      "stamp": "F609-953E-13DA-6672",
+      "children": []
+    },
+    {
+      "kind": "module",
+      "name": "components/radio_core/include/radio/crystal_math.hpp",
+      "path": "components/radio_core/include/radio/crystal_math.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        39
+      ],
+      "sha256": "0fe8302d6f275402138e22dc166bd447ca13530fe1a44f7c0a081e21878c9af6",
+      "metrics": {
+        "length_lines": 38,
+        "max_line_width": 75,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "0332-925F-CA05-7E1C",
       "children": []
     },
     {
@@ -83189,6 +83214,338 @@
               "children": []
             }
           ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/radio_core/src/crystal_math.cpp",
+      "path": "components/radio_core/src/crystal_math.cpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        138
+      ],
+      "sha256": "0cf957dfc56279050b27cb3b6406acc1c39e20c1a7aaf491a687d974e73cf43e",
+      "metrics": {
+        "length_lines": 128,
+        "max_line_width": 76,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "68E8-6517-3065-5582",
+      "children": [
+        {
+          "kind": "class",
+          "name": "radio::Offsets",
+          "path": "components/radio_core/src/crystal_math.cpp",
+          "language": "cpp",
+          "lines": [
+            22,
+            27
+          ],
+          "sha256": "1d7a1a822460cbacdb7c207f7c45c49ede63897a9755c93251e3fc3453a02f5b",
+          "metrics": {
+            "field_count": 2,
+            "method_count": 0,
+            "length_lines": 6,
+            "has_docstring": true,
+            "is_public": false,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "C10A-003C-57E2-8456",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "radio::isGood",
+          "path": "components/radio_core/src/crystal_math.cpp",
+          "language": "cpp",
+          "lines": [
+            31,
+            37
+          ],
+          "sha256": "f62a3131b9c243d3320f65110e2f527a5ecd768541378934b5ce9b67c329e9c5",
+          "metrics": {
+            "cyclomatic_complexity": 6,
+            "parameter_count": 1,
+            "length_lines": 7,
+            "max_line_width": 74,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "91C7-6FBD-3DD0-8B67",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "radio::sortedGood",
+          "path": "components/radio_core/src/crystal_math.cpp",
+          "language": "cpp",
+          "lines": [
+            41,
+            52
+          ],
+          "sha256": "70589556cd82c2708e0d4708514c78f64a7bf5918a411db144addbcab01e68ff",
+          "metrics": {
+            "cyclomatic_complexity": 3,
+            "parameter_count": 1,
+            "length_lines": 12,
+            "max_line_width": 69,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 2,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "8240-4F18-4C23-93FE",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "radio::roundedQuotient",
+          "path": "components/radio_core/src/crystal_math.cpp",
+          "language": "cpp",
+          "lines": [
+            56,
+            61
+          ],
+          "sha256": "e0bf0048c3f68c7402b12262b3e29a94f9eb4d713e3f137905925047efd9de7b",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 2,
+            "length_lines": 6,
+            "max_line_width": 74,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "A5C8-897D-D50A-5711",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "radio::meanOf",
+          "path": "components/radio_core/src/crystal_math.cpp",
+          "language": "cpp",
+          "lines": [
+            65,
+            75
+          ],
+          "sha256": "d116b550ca2afce96ee3b98824014294dbec88e3a8f981bb895d2f0907ffb149",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 1,
+            "length_lines": 11,
+            "max_line_width": 71,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 2,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "F8DC-5DE4-F9B0-2DD9",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "radio::correctedHertz",
+          "path": "components/radio_core/src/crystal_math.cpp",
+          "language": "cpp",
+          "lines": [
+            79,
+            88
+          ],
+          "sha256": "93ab9d1d4ad47f3a25d6f0288d0af22492f91774923f3cc12daff1f7d0e725c6",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 10,
+            "max_line_width": 76,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 5,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "D559-F09E-B94E-3C9C",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "radio::estimateOffset",
+          "path": "components/radio_core/src/crystal_math.cpp",
+          "language": "cpp",
+          "lines": [
+            93,
+            102
+          ],
+          "sha256": "0eae5dc082f2eb81aec134390671bc780764a91562b2869a2214dec18efb834c",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 1,
+            "length_lines": 10,
+            "max_line_width": 72,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 2,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "251C-8400-52D0-9AD6",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "radio::combineStations",
+          "path": "components/radio_core/src/crystal_math.cpp",
+          "language": "cpp",
+          "lines": [
+            105,
+            115
+          ],
+          "sha256": "0cedf6cf2d4a1c65412fcaed3dad9f9f906909241104ac8fae5d336a412ec949",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 2,
+            "length_lines": 11,
+            "max_line_width": 74,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 2,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "DFA2-DCFD-85F1-DD84",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "radio::proposeCrystal",
+          "path": "components/radio_core/src/crystal_math.cpp",
+          "language": "cpp",
+          "lines": [
+            118,
+            136
+          ],
+          "sha256": "387e09726879f61b7ee0727d3ae4c3680c4926d317a00f97d5d89bb8b07c7c4e",
+          "metrics": {
+            "cyclomatic_complexity": 4,
+            "parameter_count": 2,
+            "length_lines": 19,
+            "max_line_width": 71,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 4,
+            "boolean_parameters": 0,
+            "activated_objects": 4,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "B2E3-D520-B15F-7332",
+          "children": []
         }
       ]
     },
@@ -213266,6 +213623,652 @@
     },
     {
       "kind": "module",
+      "name": "host_tests/radio_core/crystal_math_tests.cpp",
+      "path": "host_tests/radio_core/crystal_math_tests.cpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        192
+      ],
+      "sha256": "75a057d06c33f975aaee5d42259e5139313921eab83dc270051d2e6a3f2dbe80",
+      "metrics": {
+        "length_lines": 175,
+        "max_line_width": 75,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "54E5-C51D-C86D-0F04",
+      "children": [
+        {
+          "kind": "function",
+          "name": "reading",
+          "path": "host_tests/radio_core/crystal_math_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            20,
+            26
+          ],
+          "sha256": "7a7b7328d65947eefbcf03e211d2114d983b31cb9b6d445b518371dafc1f0d20",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 1,
+            "length_lines": 7,
+            "max_line_width": 73,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "D351-41A5-9FFE-E2C7",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "steady",
+          "path": "host_tests/radio_core/crystal_math_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            30,
+            33
+          ],
+          "sha256": "7facb2855bc32dae05228dbc501facba268491b324aa590ce14384c9d55582f6",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 0,
+            "length_lines": 4,
+            "max_line_width": 51,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "9866-DD41-1811-C452",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "estimated",
+          "path": "host_tests/radio_core/crystal_math_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            37,
+            42
+          ],
+          "sha256": "f1f91c4e7760c120f21b0bc3a4773bba3894e1120ee4d8a5f2f03ef10f54343d",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 1,
+            "length_lines": 6,
+            "max_line_width": 68,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "1039-1186-E326-9DA8",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "refused",
+          "path": "host_tests/radio_core/crystal_math_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            46,
+            51
+          ],
+          "sha256": "6345f1abdbf5f8f6b5880122ddef379a4bc4dc7827ccfc7b03ac2cfe37557e20",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 1,
+            "length_lines": 6,
+            "max_line_width": 70,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "5C23-3AC5-2AFC-0965",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "onlyGood",
+          "path": "host_tests/radio_core/crystal_math_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            55,
+            62
+          ],
+          "sha256": "23d3b4b4413c32b1fd0f29e66ec8ec3795d69f5a81be995b5d544bf07ddbaedb",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 1,
+            "length_lines": 8,
+            "max_line_width": 59,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "5391-E447-08F5-937E",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "proposed",
+          "path": "host_tests/radio_core/crystal_math_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            66,
+            72
+          ],
+          "sha256": "7498538eb1fcfe286658db6910faa43df396e659d1aa2604c1cc362b43ba461f",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 1,
+            "length_lines": 7,
+            "max_line_width": 68,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "6C04-89C9-6DC4-3117",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(EstimateOffset,DropsTheHighestAndTheLowest)",
+          "path": "host_tests/radio_core/crystal_math_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            77,
+            85
+          ],
+          "sha256": "b80fa31121650d08e95d79b9135669a426ec18ec4410050ef893ee348c6e6972",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 2,
+            "length_lines": 9,
+            "max_line_width": 75,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "E99D-9C51-1785-D2E3",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(EstimateOffset,NeedsEnoughGoodReadings)",
+          "path": "host_tests/radio_core/crystal_math_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            88,
+            93
+          ],
+          "sha256": "b88886947d8cc908b159428f6871c94f4e982f1c497ea6afa57337f247fbeb72",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 6,
+            "max_line_width": 67,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "A7FC-8A18-6EC1-E23F",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(EstimateOffset,IgnoresReadingsThatCannotBeTrusted)",
+          "path": "host_tests/radio_core/crystal_math_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            96,
+            104
+          ],
+          "sha256": "2cb2dadffb474d44bb5bfc6d56aa799286942116950dfb8df7ba92365a726958",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 9,
+            "max_line_width": 63,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "074D-06B8-35DD-C402",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(EstimateOffset,IgnoresTheAfcRailAndTheFullScale)",
+          "path": "host_tests/radio_core/crystal_math_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            107,
+            114
+          ],
+          "sha256": "5eeb1fc3251b896ba3e71c71bac8a7b452d10f4adc3e974d6521d2c419f03579",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 8,
+            "max_line_width": 63,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "D34B-8F8D-D4F9-6E1B",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(EstimateOffset,RefusesReadingsThatSpreadTooMuch)",
+          "path": "host_tests/radio_core/crystal_math_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            117,
+            129
+          ],
+          "sha256": "3f3910d51edb0564030262a1ed1019677a495f1519609e6e7dd8d849122f11ae",
+          "metrics": {
+            "cyclomatic_complexity": 3,
+            "parameter_count": 2,
+            "length_lines": 13,
+            "max_line_width": 66,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "1D97-EAD0-0B23-4AD4",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(CombineStations,TakesTheMeanOfTwoThatAgree)",
+          "path": "host_tests/radio_core/crystal_math_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            132,
+            139
+          ],
+          "sha256": "376d079d050f50293e52abc93c4dcfe0e755563026cd8b36644a9b08b637c955",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 8,
+            "max_line_width": 64,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "4309-FC70-71B4-4ED2",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(CombineStations,RefusesTwoThatDisagree)",
+          "path": "host_tests/radio_core/crystal_math_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            142,
+            149
+          ],
+          "sha256": "9abff2a0d4c5924517b657bd85398c2b30b307f8e4c37e8bf6bf07442eee25a1",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 8,
+            "max_line_width": 64,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "E9DE-1344-0A42-4B8B",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(ProposeCrystal,MovesAgainstTheMeasuredError)",
+          "path": "host_tests/radio_core/crystal_math_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            152,
+            159
+          ],
+          "sha256": "ffaedddd9d4e7a0a4f6a0b802415da16922633b7d920d7f3c8e16f44c8aa528b",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 8,
+            "max_line_width": 71,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "3AF7-87A5-D1C9-0E40",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(ProposeCrystal,LeavesASmallErrorAsItIs)",
+          "path": "host_tests/radio_core/crystal_math_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            162,
+            165
+          ],
+          "sha256": "378e92c50328838e2029ef2ccc0c348f1520eb399f2a06000a6c40c4e715fb99",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 4,
+            "max_line_width": 74,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "4B9E-684E-F554-DA1E",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(ProposeCrystal,KeepsBiasAndTrim)",
+          "path": "host_tests/radio_core/crystal_math_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            168,
+            176
+          ],
+          "sha256": "2055df1f551cf710a7cc8260bee989edec19dab853d532d2804c5f26c779bf0a",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 9,
+            "max_line_width": 59,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "ACFB-D128-511E-B40C",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(ProposeCrystal,RefusesAnImplausibleMeasureOrFrequency)",
+          "path": "host_tests/radio_core/crystal_math_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            178,
+            192
+          ],
+          "sha256": "6fdabc55c3eb37b9c37e43cdf252e3c2ae774989df025f4801cb5996c5291053",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 15,
+            "max_line_width": 71,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "967B-8B1E-914B-FBFA",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "host_tests/radio_core/crystal_math_values.hpp",
+      "path": "host_tests/radio_core/crystal_math_values.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        57
+      ],
+      "sha256": "785ba04c9fee9f53d23b5f11786448bc532501e83b96f4ffebe1898b043fef33",
+      "metrics": {
+        "length_lines": 56,
+        "max_line_width": 76,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "CA99-A531-A319-4691",
+      "children": []
+    },
+    {
+      "kind": "module",
       "name": "host_tests/radio_core/crystal_resolver_tests.cpp",
       "path": "host_tests/radio_core/crystal_resolver_tests.cpp",
       "language": "cpp",
@@ -252479,5 +253482,5 @@
       ]
     }
   ],
-  "certificate_id": "9B06-8B61-A66D-9ADA"
+  "certificate_id": "39F9-B159-A728-46EE"
 }

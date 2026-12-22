@@ -818,6 +818,7 @@ add_library(radio_core
   ../components/radio_core/src/xtal_record.cpp
   ../components/radio_core/src/crystal_resolver.cpp
   ../components/radio_core/src/crystal_settings.cpp
+  ../components/radio_core/src/crystal_math.cpp
   ../components/radio_core/src/si_reply.cpp
   ../components/radio_core/src/dab_channel.cpp
   ../components/radio_core/src/command_bytes.cpp
@@ -1750,3 +1751,7 @@ add_executable(xtal_diag_tests radio_api/xtal_diag_tests.cpp)
 target_include_directories(xtal_diag_tests PRIVATE radio_core)
 target_link_libraries(xtal_diag_tests PRIVATE radio_api GTest::gtest_main)
 add_test(NAME xtal_diag_tests COMMAND xtal_diag_tests)
+add_executable(crystal_math_tests radio_core/crystal_math_tests.cpp)
+target_link_libraries(crystal_math_tests
+  PRIVATE radio_core GTest::gtest_main)
+add_test(NAME crystal_math_tests COMMAND crystal_math_tests)
