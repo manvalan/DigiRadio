@@ -1716,6 +1716,14 @@ add_test(NAME analog_gate_view_tests COMMAND analog_gate_view_tests)
 add_executable(health_sections_tests boot_core/health_sections_tests.cpp)
 target_link_libraries(health_sections_tests PRIVATE net_api GTest::gtest_main)
 add_test(NAME health_sections_tests COMMAND health_sections_tests)
+
+add_executable(health_section_names_tests
+  boot_core/health_section_names_tests.cpp)
+target_link_libraries(health_section_names_tests PRIVATE net_api
+  GTest::gtest_main)
+add_test(NAME health_section_names_tests
+  COMMAND health_section_names_tests)
+
 add_executable(station_codec_tests net_api/station_codec_tests.cpp)
 target_link_libraries(station_codec_tests PRIVATE net_api GTest::gtest_main)
 add_test(NAME station_codec_tests COMMAND station_codec_tests)
