@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 69F6-6650-64B9-730A
+// uses-cert: stamp-file GOLD 0113-B1D0-7984-D857
 /// @file
 /// Decision of the boot loop guard on each boot and clearing on stability.
 
@@ -20,7 +20,7 @@ bool isAbnormal(ResetKind kind) noexcept
 
 }  // namespace
 
-// uses-cert: stamp GOLD 6107-D566-8378-91B7
+// uses-cert: stamp GOLD 1FA9-0255-0FCC-7CFA
 BootLoopGuard::BootLoopGuard(IResetHistory& history,
                              std::uint8_t maxAbnormal) noexcept
     : history_(history), maxAbnormal_(maxAbnormal)
@@ -30,7 +30,7 @@ BootLoopGuard::BootLoopGuard(IResetHistory& history,
 /// Every boot stores the counter, even unchanged, so that a stored write is
 /// the proof of this boot. A counter that cannot be read leaves the boot at
 /// the limit, with no write.
-// uses-cert: stamp GOLD E5AA-DC6B-2EE2-8336
+// uses-cert: stamp GOLD 061F-8A52-30ED-2395
 void BootLoopGuard::recordBoot() noexcept
 {
     historyError_ = {};
@@ -52,20 +52,23 @@ void BootLoopGuard::recordBoot() noexcept
     recorded_ = historyError_.has_value();
 }
 
-/// The count is cleared only when it holds something to clear.
-// uses-cert: stamp GOLD 649C-98A5-F156-A43C
-void BootLoopGuard::onStable() noexcept
+/// The count is cleared only when it holds something to clear. A failure is
+/// not kept: historyError() would make it a fault that rejects the image.
+// uses-cert: stamp GOLD 5B60-921E-DD9E-4D7D
+std::expected<void, HistoryError> BootLoopGuard::onStable() noexcept
 {
     const auto counted = history_.abnormalCount();
     if (!counted.has_value()) {
-        recordFailure(counted.error());
-    } else if (counted.value() != 0) {
-        storeCount(0);
+        return std::unexpected(counted.error());
     }
+    if (counted.value() == 0) {
+        return {};
+    }
+    return history_.storeAbnormalCount(0);
 }
 
 /// A history that failed in this boot is left alone.
-// uses-cert: stamp GOLD 766A-9240-5089-7881
+// uses-cert: stamp GOLD 8B98-9330-46C0-007B
 void BootLoopGuard::holdAtLimit() noexcept
 {
     if (historyError_.has_value()) {
@@ -75,7 +78,7 @@ void BootLoopGuard::holdAtLimit() noexcept
 
 /// The count never passes the limit. A boot whose history failed cannot be
 /// counted, so it must not be restarted: that would have no end.
-// uses-cert: stamp GOLD BCF3-CD54-085F-84BA
+// uses-cert: stamp GOLD BFD4-0EAD-F2A2-4385
 void BootLoopGuard::recordFailedBoot() noexcept
 {
     const auto counted = history_.abnormalCount();
@@ -95,7 +98,7 @@ void BootLoopGuard::recordFailedBoot() noexcept
 /// The safe image was needed and could not be had: it is asked for again,
 /// whatever the reset. The count stays until a stable boot clears it, or
 /// until another image runs, which the history counts from zero.
-// uses-cert: stamp GOLD 1D3C-ED7F-AA9E-BDC6
+// uses-cert: stamp GOLD 3EE1-D337-01D5-BB94
 void BootLoopGuard::decideHeldBoot(std::uint8_t count) noexcept
 {
     action_ = GuardAction::GoToSafe;
@@ -103,19 +106,19 @@ void BootLoopGuard::decideHeldBoot(std::uint8_t count) noexcept
 }
 
 /// Whether the counter write of this boot succeeded.
-// uses-cert: stamp GOLD B33D-764B-1E5A-F53E
+// uses-cert: stamp GOLD 6859-537D-B0ED-C310
 bool BootLoopGuard::bootWasRecorded() const noexcept
 {
     return recorded_;
 }
 
-// uses-cert: stamp GOLD 10BD-1CA8-36E0-737E
+// uses-cert: stamp GOLD 91C3-7171-9A72-7764
 GuardAction BootLoopGuard::action() const noexcept
 {
     return action_;
 }
 
-// uses-cert: stamp GOLD C609-A312-59E6-99C0
+// uses-cert: stamp GOLD 1FF2-DE75-158D-04AF
 std::expected<void, HistoryError> BootLoopGuard::historyError() const noexcept
 {
     return historyError_;
@@ -123,7 +126,7 @@ std::expected<void, HistoryError> BootLoopGuard::historyError() const noexcept
 
 /// Reaching the limit sends the boot to the safe image and starts the count
 /// over; any other abnormal boot adds one to the count.
-// uses-cert: stamp GOLD 2869-1445-9AF4-ECAF
+// uses-cert: stamp GOLD F3CD-5255-9B03-33CE
 void BootLoopGuard::decideAbnormalBoot(std::uint8_t count) noexcept
 {
     const bool reachesLimit = count + 1 >= maxAbnormal_;
@@ -134,7 +137,7 @@ void BootLoopGuard::decideAbnormalBoot(std::uint8_t count) noexcept
     storeCount(next);
 }
 
-// uses-cert: stamp GOLD 5376-AAA3-61AC-F47A
+// uses-cert: stamp GOLD 037D-90BB-76E4-5587
 void BootLoopGuard::storeCount(std::uint8_t count) noexcept
 {
     const auto written = history_.storeAbnormalCount(count);
@@ -144,7 +147,7 @@ void BootLoopGuard::storeCount(std::uint8_t count) noexcept
 }
 
 /// Keeps the first failure of the boot: a later success never hides it.
-// uses-cert: stamp GOLD 1BC5-2CFF-2E15-4AEA
+// uses-cert: stamp GOLD AE82-2802-DF92-24C1
 void BootLoopGuard::recordFailure(HistoryError error) noexcept
 {
     if (historyError_.has_value()) {

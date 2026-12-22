@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AD6D-9B05-6C6A-C207
+// uses-cert: stamp-file GOLD 0175-ABCB-2455-6857
 /// @file
 /// Guard that sends a boot looping on faults to the safe image.
 #pragma once
@@ -22,7 +22,7 @@ enum class GuardAction { ContinueBoot, GoToSafe };
 /// proof that the history works. The count is cleared only by onStable(), so
 /// a boot that resets by software or power-on neither adds to it nor clears
 /// it.
-// uses-cert: stamp GOLD 08B2-4646-9F52-5A20
+// uses-cert: stamp GOLD 0222-843C-F857-6FC0
 class BootLoopGuard {
 public:
     /// Binds the guard to the history and to the abnormal resets allowed in
@@ -35,9 +35,10 @@ public:
     void recordBoot() noexcept;
 
     /// Clears the counter: the running boot has proven stable. The
-    /// application calls it once the stable uptime is reached, whether or
-    /// not the image is confirmed.
-    void onStable() noexcept;
+    /// application calls it from the stable uptime on, whether or not the
+    /// image is confirmed, until it succeeds. A failure is returned to be
+    /// tried again: it is not a failure of this boot's history.
+    [[nodiscard]] std::expected<void, HistoryError> onStable() noexcept;
 
     /// Stores the counter at the limit, so that later boots know that the
     /// safe image was needed and could not be had. Writes nothing when a
@@ -56,8 +57,9 @@ public:
     /// Decision taken by recordBoot() for this boot.
     [[nodiscard]] GuardAction action() const noexcept;
 
-    /// Outcome of the counter accesses of this boot: no error when none
-    /// failed, otherwise the first failure, which is never hidden.
+    /// Outcome of the counter accesses of this boot, apart from those of
+    /// onStable(): no error when none failed, otherwise the first failure,
+    /// which is never hidden.
     [[nodiscard]] std::expected<void, HistoryError> historyError()
         const noexcept;
 

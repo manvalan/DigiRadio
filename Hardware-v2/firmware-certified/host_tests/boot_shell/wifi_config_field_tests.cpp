@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F819-F3DD-C2C7-660B
+// uses-cert: stamp-file GOLD 2BB4-2DD1-95BD-D1E1
 /// @file
 /// Host tests of the copy of SSID and passphrase into the driver fields.
 
@@ -37,6 +37,32 @@ Field unwritten()
 std::string textOf(std::span<const std::uint8_t> bytes)
 {
     return std::string(bytes.begin(), bytes.end());
+}
+
+/// A pre-shared key of 64 hex digits.
+constexpr char kHexKey[] =
+    "0123456789abcdef0123456789ABCDEF0123456789abcdef0123456789ABCDEF";
+
+/// The two driver fields after the copy of the given credentials.
+// uses-cert: stamp GOLD 59D6-C7BD-FC64-82AD
+struct Fields {
+    SsidField ssid = unwritten<SsidField>();
+    PassField password = unwritten<PassField>();
+};
+
+/// Fields filled from credentials that the rules accept.
+// uses-cert: stamp GOLD 0AF5-9C72-8319-3606
+Fields filledWith(const std::string& ssid, const std::string& password)
+{
+    const auto made = boot::WifiCredentials::create(ssid, password);
+    EXPECT_TRUE(made.has_value());
+    Fields fields;
+    if (made) {
+        boot_shell::fillCredentialFields(fields.ssid, fields.password,
+                                         made->ssid(),
+                                         made->password().reveal());
+    }
+    return fields;
 }
 
 /// True when every byte is zero.
@@ -93,24 +119,36 @@ TEST(WifiConfigField, ALongerTextStopsAtTheEndOfTheField)
     EXPECT_EQ(field[half.size()], boot_shell_test::kUnwrittenByte);
 }
 
+/// A key of 64 hex digits fills the password field, with no byte lost.
+// uses-cert: stamp GOLD B60A-F471-FD9C-80EB
+TEST(WifiConfigField, AHexKeyFillsThePasswordField)
+{
+    const Fields fields = filledWith("net", kHexKey);
+
+    EXPECT_EQ(textOf(fields.password), kHexKey);
+}
+
 /// The longest passphrase arrives whole and ends with its terminator.
-// uses-cert: stamp GOLD 2635-65B4-7A64-7B38
+// uses-cert: stamp GOLD 390B-7B0D-7F2B-923F
 TEST(WifiConfigField, ThePassphraseKeepsItsTerminator)
 {
     const std::string pass(boot::kWifiPassphraseMaxBytes, 'p');
-    auto field = unwritten<PassField>();
-    boot_shell::fillTerminatedField(field, pass);
-    EXPECT_EQ(textOf(std::span(field).first(pass.size())), pass);
-    EXPECT_EQ(field.back(), 0);
+
+    const Fields fields = filledWith("net", pass);
+
+    EXPECT_EQ(textOf(std::span(fields.password).first(pass.size())), pass);
+    EXPECT_EQ(fields.password.back(), 0);
 }
 
-/// A text as long as a terminated field loses its last byte, not the end.
-// uses-cert: stamp GOLD 0AFB-5990-2B32-5435
-TEST(WifiConfigField, ATerminatedFieldNeverLosesItsTerminator)
+/// An SSID of maximum bytes and an open network's empty password: each text
+/// lands in its own field.
+// uses-cert: stamp GOLD 33BF-C5B3-760F-616E
+TEST(WifiConfigField, EachTextLandsInItsOwnField)
 {
-    auto field = unwritten<PassField>();
-    boot_shell::fillTerminatedField(field, std::string(field.size(), 'p'));
-    EXPECT_EQ(textOf(std::span(field).first(field.size() - 1)),
-              std::string(field.size() - 1, 'p'));
-    EXPECT_EQ(field.back(), 0);
+    const std::string ssid(boot::kWifiSsidMaxBytes, 's');
+
+    const Fields fields = filledWith(ssid, "");
+
+    EXPECT_EQ(textOf(fields.ssid), ssid);
+    EXPECT_TRUE(allZero(fields.password));
 }
