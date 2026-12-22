@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 377C-9FD8-5B1A-DF6F
+// uses-cert: stamp-file GOLD A815-6017-D46F-6DFC
 /// @file
 /// The whole radio over the seams of the board.
 #pragma once
@@ -8,7 +8,6 @@
 #include "api/calibration_control.hpp"
 #include "api/tuner_control.hpp"
 #include "boot/boot_error.hpp"
-#include "boot/clock.hpp"
 #include "boot/heartbeat_monitor.hpp"
 #include "boot/run_condition.hpp"
 #include "boot_shell/esp_clock_api.hpp"
@@ -25,7 +24,7 @@ namespace radio_shell {
 /// crystal records once (the NVS must be initialised, and no other task may
 /// be using the bus of the EEPROM); no line and no bus of the chip is
 /// touched until a command finds the analog side on.
-// uses-cert: stamp GOLD 614A-6CB4-65B8-391A
+// uses-cert: stamp GOLD B38C-E871-0898-7B0B
 class RadioStack final {
 public:
     /// The seams must outlive the stack.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5D72-90F7-F842-44F6
+// uses-cert: stamp-file GOLD FA24-81B3-2158-16A9
 /// @file
 /// ESP-IDF forwarder of the delay seam.
 
@@ -9,10 +9,10 @@
 
 namespace boot_shell {
 
-// uses-cert: stamp GOLD 7E35-C79F-241F-9213
-void IdfDelayApi::delayMs(std::uint32_t milliseconds)
+// uses-cert: stamp GOLD DCEA-8464-F2A0-39CB
+void IdfDelayApi::delay(core::Delay<core::ms> duration)
 {
-    vTaskDelay(pdMS_TO_TICKS(milliseconds));
+    vTaskDelay(pdMS_TO_TICKS(duration.value()));
 }
 
 }  // namespace boot_shell

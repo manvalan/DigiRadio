@@ -1,9 +1,10 @@
-// uses-cert: stamp-file GOLD BF50-1F67-34F9-2135
+// uses-cert: stamp-file GOLD AE47-4BE5-B223-C98A
 /// @file
 /// Values of the alert, monitor, OTA guard and boot tests. Every number of
 /// those tests has a name here.
 #pragma once
 
+#include <chrono>
 #include <cstdint>
 #include <limits>
 
@@ -18,5 +19,8 @@ constexpr std::uint32_t kExpectedPollMs = 1000;
 /// Clock reading close to the wrap of the 32-bit millisecond counter.
 constexpr std::uint32_t kBeforeWrapMs =
     std::numeric_limits<std::uint32_t>::max() - 1;
+
+/// Time a second task is given to slip inside a gate command.
+constexpr std::chrono::milliseconds kSlipWindow{50};
 
 }  // namespace power_test

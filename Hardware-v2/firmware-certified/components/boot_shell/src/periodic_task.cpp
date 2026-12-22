@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A838-6002-9E6E-1E39
+// uses-cert: stamp-file GOLD E9DE-B375-350C-F634
 /// @file
 /// The periodic loop: the stop condition is asked before each period.
 
@@ -18,11 +18,11 @@ PeriodicTask::PeriodicTask(IEspTaskApi& tasks, PeriodicParts parts,
 
 /// Registers the heartbeat first, so the task is never seen as missing, then
 /// creates the task. A failure of either step is reported as a start failure.
-// uses-cert: stamp GOLD 7489-B2BF-F20D-558A
+// uses-cert: stamp GOLD 656C-D6C2-FC57-6C5E
 std::expected<void, boot::BootError> PeriodicTask::start()
 {
     const auto registered =
-        parts_.monitor.registerTask(plan_.id, parts_.clock.nowMs());
+        parts_.monitor.registerTask(plan_.id, parts_.clock.now());
     if (!registered) {
         return std::unexpected(boot::BootError::TaskStartFailed);
     }
@@ -34,12 +34,12 @@ std::expected<void, boot::BootError> PeriodicTask::start()
 }
 
 /// Asks the stop condition before each period, then waits the period.
-// uses-cert: stamp GOLD DC6C-7875-94EA-C032
+// uses-cert: stamp GOLD 492A-C0B4-AB53-3DE5
 void PeriodicTask::runPeriods()
 {
     while (parts_.run.keepRunning()) {
         tick();
-        parts_.delay.waitMs(plan_.periodMs);
+        parts_.delay.wait(plan_.period);
     }
 }
 
@@ -54,13 +54,13 @@ void PeriodicTask::entry(void* context)
 }
 
 /// The heartbeat is beaten first, so that a slow piece of work cannot look
-/// like a stuck task; then the work is ticked with the same uptime.
-// uses-cert: stamp GOLD 585B-247C-395F-E056
+/// like a stuck task; then the work is ticked with the same instant.
+// uses-cert: stamp GOLD 344F-751F-80E6-0F9D
 void PeriodicTask::tick()
 {
-    const std::uint32_t nowMs = parts_.clock.nowMs();
-    static_cast<void>(parts_.monitor.beat(plan_.id, nowMs));
-    parts_.work.tick(nowMs);
+    const core::Instant<core::ms> now = parts_.clock.now();
+    static_cast<void>(parts_.monitor.beat(plan_.id, now));
+    parts_.work.tick(now);
 }
 
 /// The task runs the entry with this object as its context.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7FE8-8B7C-C0E4-DBE9
+// uses-cert: stamp-file GOLD 49A8-3558-5F5C-D89F
 /// @file
 /// Slot table of the sink tests: it answers describe() with the content the
 /// test scripted, and counts the calls, so a test can see the double check.
@@ -16,7 +16,7 @@
 namespace boot_shell_test {
 
 /// Slot table whose contents the test scripts slot by slot.
-// uses-cert: stamp GOLD 709A-7B45-1A1A-7DD7
+// uses-cert: stamp GOLD F1A0-E3FE-A8D4-2A25
 class ScriptedSlotTable final : public boot::ISlotTable {
 public:
     /// Every slot starts empty, with the running index given.
@@ -30,10 +30,10 @@ public:
 
     /// Describes the scripted slot.
     [[nodiscard]] std::expected<boot::SlotInfo, boot::SlotError> describe(
-        std::uint8_t index) override;
+        boot::SlotNumber number) override;
 
     /// Index of the slot the running firmware was started from.
-    [[nodiscard]] std::uint8_t runningIndex() const override;
+    [[nodiscard]] boot::SlotNumber runningIndex() const override;
 
 private:
     std::array<boot::SlotContent, boot::kOtaSlotCount> contents_;

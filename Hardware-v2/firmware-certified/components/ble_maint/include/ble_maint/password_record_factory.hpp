@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9B2F-3BC8-1884-3E2F
+// uses-cert: stamp-file GOLD 1DEF-D42D-15FD-4387
 /// @file
 /// Builds the record of a new maintenance password.
 #pragma once
@@ -28,12 +28,15 @@ enum class FactoryError {
 
 /// Joins the SRP material, a fresh hash salt and the hash of the password in
 /// one record. It stores nothing and keeps no copy of the password.
-// uses-cert: stamp GOLD 0775-CE24-5A49-B786
+// uses-cert: stamp GOLD D472-6092-4B3B-3B3E
 class PasswordRecordFactory final {
 public:
-    /// Works through the three seams, which must outlive the factory.
-    PasswordRecordFactory(const ISrpMath& math, const IPasswordHasher& hasher,
-                          IRandomSource& random) noexcept;
+    /// Works through the three seams, which must outlive the factory, and
+    /// creates every record with the given iterations.
+    PasswordRecordFactory(
+        const ISrpMath& math, const IPasswordHasher& hasher,
+        IRandomSource& random,
+        Pbkdf2Iterations iterations = kDefaultPbkdf2Iterations) noexcept;
 
     /// The record of the password, with a new random hash salt each time.
     [[nodiscard]] std::expected<PasswordRecord, FactoryError> create(
@@ -46,6 +49,7 @@ private:
     const ISrpMath& math_;
     const IPasswordHasher& hasher_;
     IRandomSource& random_;
+    Pbkdf2Iterations iterations_;
 };
 
 }  // namespace ble_maint

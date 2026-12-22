@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9AAA-CFDC-33C3-AAD0
+// uses-cert: stamp-file GOLD 9B85-6BB4-2A4D-25FF
 /// @file
 /// Host tests of the beating pause: the longest silence of a cold tune.
 
@@ -132,7 +132,7 @@ TEST(BeatingDelay, WaitsThenBeats)
     EXPECT_EQ(alive.longestMs(), radio_test::kPauseMs);
 }
 
-// uses-cert: stamp GOLD 2227-5477-9818-32AE
+// uses-cert: stamp GOLD 00D7-F2AB-8A87-4B93
 TEST(BeatingDelay, AColdDabTuneNeverStaysSilentForTheTimeout)
 {
     ColdTune rig;
@@ -141,11 +141,13 @@ TEST(BeatingDelay, AColdDabTuneNeverStaysSilentForTheTimeout)
         *radio::DabChannel::fromIndex(radio_test::kLastIndex)});
     ASSERT_FALSE(status.outcome.has_value());
     EXPECT_EQ(status.outcome.error(), radio::RadioError::Timeout);
-    EXPECT_GT(rig.bench.time.nowMs(), boot::kHeartbeatTimeoutMs);
-    EXPECT_LT(rig.wires.pause.alive.longestMs(), boot::kHeartbeatTimeoutMs);
+    const auto timeoutMs =
+        static_cast<std::uint64_t>(boot::kHeartbeatTimeout.value());
+    EXPECT_GT(rig.bench.time.nowMs(), timeoutMs);
+    EXPECT_LT(rig.wires.pause.alive.longestMs(), timeoutMs);
 }
 
-// uses-cert: stamp GOLD BAB2-8683-CF85-1EF5
+// uses-cert: stamp GOLD 5EA2-C70A-66BD-00B4
 TEST(BeatingDelay, ACrystalMeasureBeatsDuringItsWaits)
 {
     ColdTune rig;
@@ -156,8 +158,10 @@ TEST(BeatingDelay, ACrystalMeasureBeatsDuringItsWaits)
             *radio::FmFrequency::fromKHz(radio_test::kFirstStationKhz),
             std::nullopt, radio::ListeningPolicy::Keep}});
     ASSERT_TRUE(status.calibration && status.calibration->has_value());
-    EXPECT_GT(rig.bench.time.nowMs(), boot::kHeartbeatTimeoutMs);
-    EXPECT_LT(rig.wires.pause.alive.longestMs(), boot::kHeartbeatTimeoutMs);
+    const auto timeoutMs =
+        static_cast<std::uint64_t>(boot::kHeartbeatTimeout.value());
+    EXPECT_GT(rig.bench.time.nowMs(), timeoutMs);
+    EXPECT_LT(rig.wires.pause.alive.longestMs(), timeoutMs);
 }
 
 }  // namespace
