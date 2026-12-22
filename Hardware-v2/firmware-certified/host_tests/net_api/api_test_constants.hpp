@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 969E-CFA2-F7CB-DFFB
+// uses-cert: stamp-file GOLD E6B4-D7D3-C596-E814
 /// @file
 /// Values used only by the net_api host tests.
 #pragma once
@@ -6,6 +6,8 @@
 #include <cstddef>
 #include <cstdint>
 #include <string_view>
+
+#include "core/quantity.hpp"
 
 namespace api_test {
 
@@ -17,6 +19,12 @@ constexpr std::size_t kMostMembers = 32;
 
 /// Bytes of the largest body that is still accepted.
 constexpr std::size_t kLargestBody = 2048;
+
+/// A route limit above the largest body of the reader's default.
+constexpr std::size_t kLargeBodyLimit = 4096;
+
+/// A route limit below the reader's default.
+constexpr std::size_t kSmallBodyLimit = 512;
 
 /// A whole negative number.
 constexpr std::int64_t kNegativeWhole = -42;
@@ -95,6 +103,36 @@ constexpr std::string_view kAppSeekUp = R"({"direction":"up"})";
 constexpr std::string_view kAppSeekDown = R"({"direction":"down"})";
 /// Clock reading at which a power command arrives.
 constexpr std::uint32_t kCommandAtMs = 12345;
+
+/// Signal of a network seen by a scan, in dBm.
+constexpr int kRssiDbm = -48;
+
+/// Channel of a network seen by a scan.
+constexpr std::uint8_t kWifiChannel = 6;
+
+/// Time the Wi-Fi changes leave before the restart, of the contract.
+constexpr core::Delay<core::s> kRestartDelay{3};
+
+/// Time a fading sleep still has.
+constexpr core::Delay<core::s> kSecondsLeft{25};
+
+/// Length of a sleep asked, and the longest one of the contract.
+constexpr int kSleepMinutes = 30;
+constexpr int kLongestSleepMinutes = 720;
+
+/// 2026-12-23 12:00 UTC, 2026-07-01 10:05 UTC and 2026-12-31 23:30 UTC, in
+/// seconds from 1970.
+constexpr std::int64_t kWinterNoonUtc = 1798027200;
+constexpr std::int64_t kSummerMorningUtc = 1782900300;
+constexpr std::int64_t kNewYearUtc = 1798759800;
+
+/// Longest web address of a legacy alarm, and alarms of a full table.
+constexpr std::size_t kLegacyUrlBytes = 200;
+constexpr std::size_t kLegacyAlarmCount = 8;
+
+/// Age of the last time sample, and the reading of the monotonic clock.
+constexpr core::Delay<core::s> kClockAge{12};
+constexpr std::uint32_t kUptimeMs = 5000;
 
 /// PTY and clock time of the RDS test.
 constexpr std::uint8_t kProgrammeType = 10;

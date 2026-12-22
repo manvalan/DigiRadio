@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CB7F-DD56-BFA3-C528
+// uses-cert: stamp-file GOLD 9FE6-532E-60F2-1039
 /// @file
 /// The port failure of each calibration error.
 #pragma once
@@ -6,7 +6,7 @@
 #include <array>
 #include <utility>
 
-#include "api/calibration_control.hpp"
+#include "api/calibration_failure.hpp"
 #include "radio/xtal_error.hpp"
 
 namespace radio_api {

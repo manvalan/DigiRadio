@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD EEC1-B796-A16A-EA10
+// uses-cert: stamp-file GOLD 3C53-4A77-8900-1E7C
 /// @file
 /// Dimension tags, unit tags and the concepts that bind them.
 #pragma once
@@ -23,6 +23,15 @@ struct Gain {};
 /// Absolute power level.
 // uses-cert: stamp GOLD C398-AE78-AA8C-A88F
 struct PowerLevel {};
+/// Absolute level of a signal at an antenna, referred to a voltage.
+// uses-cert: stamp GOLD AC68-78B7-A61B-1C88
+struct VoltageLevel {};
+/// Level of a digital audio signal, referred to its full scale.
+// uses-cert: stamp GOLD 9632-3072-261C-E497
+struct DigitalLevel {};
+/// Temperature on the Celsius scale.
+// uses-cert: stamp GOLD 34FB-5C43-623F-26A1
+struct Temperature {};
 /// Electric current.
 // uses-cert: stamp GOLD 4642-24E4-39A4-7409
 struct Current {};
@@ -128,6 +137,61 @@ struct dBm {
     using Dimension = dim::PowerLevel;
     /// Size of one unit, relative to the dBm.
     using Scale = std::ratio<1>;
+    /// Integer that holds the count.
+    using Rep = std::int32_t;
+};
+
+/// Decibels referred to one microvolt: the signal strength of the tuner.
+// uses-cert: stamp GOLD 8D40-3B85-E29F-5195
+struct dBuV {
+    /// What the unit measures.
+    using Dimension = dim::VoltageLevel;
+    /// Size of one unit, relative to the dBuV.
+    using Scale = std::ratio<1>;
+    /// Integer that holds the count.
+    using Rep = std::int32_t;
+};
+
+/// Decibels referred to the full scale of a digital audio signal.
+// uses-cert: stamp GOLD 745B-4DE3-E53B-2694
+struct dBFS {
+    /// What the unit measures.
+    using Dimension = dim::DigitalLevel;
+    /// Size of one unit, relative to the dBFS.
+    using Scale = std::ratio<1>;
+    /// Integer that holds the count.
+    using Rep = std::int32_t;
+};
+
+/// Tenths of a decibel referred to the full scale of a digital signal.
+// uses-cert: stamp GOLD 8483-6490-CB53-B13E
+struct ddBFS {
+    /// What the unit measures.
+    using Dimension = dim::DigitalLevel;
+    /// Size of one unit, relative to the dBFS.
+    using Scale = std::deci;
+    /// Integer that holds the count.
+    using Rep = std::int32_t;
+};
+
+/// Degrees Celsius.
+// uses-cert: stamp GOLD D440-C18E-17A6-A0FC
+struct degC {
+    /// What the unit measures.
+    using Dimension = dim::Temperature;
+    /// Size of one unit, relative to the degree Celsius.
+    using Scale = std::ratio<1>;
+    /// Integer that holds the count.
+    using Rep = std::int32_t;
+};
+
+/// Tenths of a degree Celsius.
+// uses-cert: stamp GOLD 6ECE-53C3-B0AD-4FCA
+struct ddegC {
+    /// What the unit measures.
+    using Dimension = dim::Temperature;
+    /// Size of one unit, relative to the degree Celsius.
+    using Scale = std::deci;
     /// Integer that holds the count.
     using Rep = std::int32_t;
 };

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 809B-0038-6B95-A0BC
+// uses-cert: stamp-file GOLD B04C-B646-D73A-F544
 /// @file
 /// Builds the JSON bodies of the answers, member by member.
 #pragma once
@@ -16,11 +16,30 @@ struct JsonBool {
     bool value;
 };
 
+/// How a number is printed, to match the legacy firmware.
+enum class NumberStyle {
+    /// As a C++ stream prints it: six significant digits.
+    General,
+    /// One decimal, always written.
+    OneDecimal,
+    /// Two decimals, always written.
+    TwoDecimals
+};
+
+/// A number and how to print it.
+// uses-cert: stamp GOLD 497D-3FC6-FCDA-B877
+struct FormattedNumber {
+    /// The number; infinity and NaN are written as null.
+    double value;
+    /// How it is printed.
+    NumberStyle style;
+};
+
 class JsonArrayBuilder;
 
 /// Builds an object whose members are written in the order they are added.
 /// The names are written as given: the caller keeps them different.
-// uses-cert: stamp GOLD C04C-FCDC-B580-C0FE
+// uses-cert: stamp GOLD A348-BDA3-1C12-92AB
 class JsonBuilder {
 public:
     /// Adds a text, quoted and escaped.
@@ -38,6 +57,9 @@ public:
 
     /// Like addDecimal, with at most three decimals.
     void addFineDecimal(std::string_view name, double number);
+
+    /// Adds a number printed in a style of the legacy firmware.
+    void addNumber(std::string_view name, FormattedNumber number);
 
     /// Adds true or false.
     void addBool(std::string_view name, JsonBool flag);
@@ -62,14 +84,20 @@ private:
 };
 
 /// Builds a list whose elements are written in the order they are added.
-// uses-cert: stamp GOLD 7375-9BF2-3F50-DEFD
+// uses-cert: stamp GOLD CEEB-72A2-C6FE-73D8
 class JsonArrayBuilder {
 public:
     /// Adds an object.
     void addObject(const JsonBuilder &object);
 
+    /// Adds a null element.
+    void addNull();
+
     /// Adds a signed whole number.
     void addSigned(std::int64_t number);
+
+    /// Adds a number printed in a style of the legacy firmware.
+    void addNumber(FormattedNumber number);
 
     /// The list as JSON text, with every element added so far.
     [[nodiscard]] std::string str() const;

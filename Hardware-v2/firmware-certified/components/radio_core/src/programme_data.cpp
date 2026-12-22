@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 074C-341C-9C18-A0F8
+// uses-cert: stamp-file GOLD 7104-52B3-41AC-7E0B
 /// @file
 /// The data of the programme on air.
 
@@ -8,10 +8,13 @@
 
 namespace radio {
 
-// uses-cert: stamp GOLD 2A8A-1FAF-1DDA-2354
-ProgrammeData::ProgrammeData(MetadataBox& box) noexcept : box_(box) {}
+// uses-cert: stamp GOLD EF48-C815-AB3E-8F4C
+ProgrammeData::ProgrammeData(MetadataBox& box, SlideIntake& slides) noexcept
+    : box_(box), slides_(slides)
+{
+}
 
-// uses-cert: stamp GOLD 8329-7F4E-BF45-6DF5
+// uses-cert: stamp GOLD EAEA-B9BC-8AD7-9C4B
 void ProgrammeData::follow(const Listening& now)
 {
     if (now.service == onAir_) {
@@ -19,10 +22,11 @@ void ProgrammeData::follow(const Listening& now)
     }
     onAir_ = now.service;
     label_.clear();
+    slides_.reset();
     publish();
 }
 
-// uses-cert: stamp GOLD 71E7-D048-8E53-9CCD
+// uses-cert: stamp GOLD C135-D2F5-DDED-D67B
 void ProgrammeData::accept(const ServiceDataBlock& block)
 {
     if (!isWanted(block)) {
@@ -30,13 +34,11 @@ void ProgrammeData::accept(const ServiceDataBlock& block)
         return;
     }
     ++counters_.read;
-    if (block.source == DataSource::PadLabel) {
-        takeLabel(block.payload);
-    }
+    take(block);
     publish();
 }
 
-// uses-cert: stamp GOLD 1324-2AD1-750A-B620
+// uses-cert: stamp GOLD EA45-AD2B-A838-52D5
 void ProgrammeData::note(DataLoss loss)
 {
     if (loss == DataLoss::Overflow) {
@@ -47,14 +49,25 @@ void ProgrammeData::note(DataLoss loss)
     publish();
 }
 
-// uses-cert: stamp GOLD 1685-204D-21A2-AE3B
+// uses-cert: stamp GOLD 9675-3166-91BE-3C8F
 bool ProgrammeData::isWanted(const ServiceDataBlock& block) const
 {
     return onAir_ == block.from && block.state != ServiceState::Errored &&
            block.part.total.value() <= 1;
 }
 
-// uses-cert: stamp GOLD 21D6-F8DF-B5E5-06A1
+// uses-cert: stamp GOLD 612F-72AE-EF2C-8334
+void ProgrammeData::take(const ServiceDataBlock& block)
+{
+    if (block.source == DataSource::PadLabel) {
+        takeLabel(block.payload);
+    } else if (block.source == DataSource::PadData &&
+               block.dscty == DataServiceType::Mot) {
+        slides_.accept(block.payload);
+    }
+}
+
+// uses-cert: stamp GOLD B7D6-6715-E19C-858D
 void ProgrammeData::takeLabel(std::span<const std::byte> payload)
 {
     const auto parsed = parseDlsBlock(payload);
@@ -65,7 +78,7 @@ void ProgrammeData::takeLabel(std::span<const std::byte> payload)
     }
 }
 
-// uses-cert: stamp GOLD 0910-D2E8-76D6-179C
+// uses-cert: stamp GOLD 6273-F9A3-9C7E-5D54
 void ProgrammeData::publish()
 {
     box_.publish({label_.view(), counters_});

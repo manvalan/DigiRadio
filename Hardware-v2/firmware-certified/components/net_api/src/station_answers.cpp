@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0BEF-AF7F-F0F6-E91E
+// uses-cert: stamp-file GOLD 6EC3-FB7D-9A82-F390
 /// @file
 /// The tables of the station errors: reason and statuses.
 
@@ -63,10 +63,10 @@ boot::HttpResponse failedResponse(std::string_view reason)
     return boot::HttpResponse{HttpStatus::InternalError, errorAnswer(reason)};
 }
 
-/// A tune or a play that failed. A tuner that cannot be used yet answers as
+/// A tune or a play that failed. A tuner that cannot be used now answers as
 /// the tuner commands do: 503 unavailable or analog_off, 409 not_booted
-/// (the app shows "radio not ready" for that pair).
-// uses-cert: stamp GOLD A400-A123-A6C3-D7D3
+/// (the app shows "radio not ready" for that pair) or busy.
+// uses-cert: stamp GOLD 8E0A-57AE-1802-74ED
 boot::HttpResponse tunerStepResponse(PortFailure failure,
                                      std::string_view reason)
 {
@@ -74,6 +74,7 @@ boot::HttpResponse tunerStepResponse(PortFailure failure,
     case PortFailure::Unavailable:
     case PortFailure::AnalogOff:
     case PortFailure::NotBooted:
+    case PortFailure::Busy:
         return portFailureResponse(PortDomain::Tuner, failure);
     case PortFailure::StoreFailed:
         return failedResponse(tokens::kStoreFailed);

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4AE4-327E-3CE7-C0EB
+// uses-cert: stamp-file GOLD 6836-955C-4F8F-4467
 /// @file
 /// How long each scan route may wait, and the time its job may take.
 #pragma once
@@ -8,6 +8,7 @@
 #include "core/quantity.hpp"
 
 namespace radio_api {
+
 
 /// Limit of a route and budget of the job, which ends first and answers
 /// what it has.
@@ -19,17 +20,17 @@ struct ScanLimits {
     core::Delay<core::ms> budget;
 };
 
-/// POST /api/tuner/scan.
-constexpr ScanLimits kFindFmLimits{core::Delay<core::ms>{14000},
-                                   core::Delay<core::ms>{13000}};
-constexpr ScanLimits kFindDabLimits{core::Delay<core::ms>{85000},
-                                    core::Delay<core::ms>{80000}};
+/// Longest route of a find in FM: the app gives up at 15 s.
+constexpr core::Delay<core::ms> kFindFmRoute{14000};
 
-/// POST /api/tuner/scan/full.
-constexpr ScanLimits kFullFmLimits{core::Delay<core::ms>{110000},
-                                   core::Delay<core::ms>{100000}};
-constexpr ScanLimits kFullDabLimits{core::Delay<core::ms>{115000},
-                                    core::Delay<core::ms>{110000}};
+/// Time of the route of a find in FM left to restore the listening.
+constexpr core::Delay<core::ms> kFindFmMargin{1000};
+
+/// Time of the route of a find in DAB left to restore the listening.
+constexpr core::Delay<core::ms> kFindDabMargin{5000};
+
+/// Time of the route of a band scan left to restore the listening.
+constexpr core::Delay<core::ms> kFullScanMargin{10000};
 
 /// POST /api/tuner/spectrum: the reply to the start, and the sweep.
 constexpr ScanLimits kSpectrumLimits{core::Delay<core::ms>{1000},

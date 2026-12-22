@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD EECA-EC7C-6D41-05E3
+// uses-cert: stamp-file GOLD 65C4-D2B5-8B88-BAFB
 /// @file
 /// Positions on a scale with an origin: instants and addresses.
 #pragma once
@@ -73,6 +73,15 @@ struct FlashOrigin {};
 /// Origin of the positions in a partition: its first byte.
 // uses-cert: stamp GOLD 7592-0665-1FE5-4319
 struct PartitionOrigin {};
+
+/// Origin of the Celsius scale: the freezing point of water.
+// uses-cert: stamp GOLD DB06-2851-16E9-44A5
+struct CelsiusOrigin {};
+
+/// A temperature reading on the Celsius scale. Two readings differ by a
+/// TemperatureInterval; they never add up.
+template <UnitOf<dim::Temperature> U>
+using Temperature = Point<U, CelsiusOrigin>;
 
 /// A reading of the monotonic clock.
 template <UnitOf<dim::Time> U>

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2F95-DBEA-0808-1F1E
+// uses-cert: stamp-file GOLD DBAC-9C15-55D8-6DFC
 /// @file
 /// Host tests of the method mapping: each method picks its own server value.
 
@@ -10,11 +10,12 @@
 namespace {
 
 /// Stand-ins for the server's method values, all different.
-enum class ServerMethod { Get, Post, Put };
+enum class ServerMethod { Get, Post, Put, Delete };
 
 /// The stand-in values in the order the mapping takes them.
 constexpr boot_shell::HttpMethodValues<ServerMethod> kValues{
-    ServerMethod::Get, ServerMethod::Post, ServerMethod::Put};
+    ServerMethod::Get, ServerMethod::Post, ServerMethod::Put,
+    ServerMethod::Delete};
 
 }  // namespace
 
@@ -37,4 +38,11 @@ TEST(HttpMethodMap, PutPicksThePutValue)
 {
     EXPECT_EQ(boot_shell::methodValue(boot::HttpMethod::Put, kValues),
               ServerMethod::Put);
+}
+
+// uses-cert: stamp GOLD 4C85-C560-B0C6-006F
+TEST(HttpMethodMap, DeletePicksTheDeleteValue)
+{
+    EXPECT_EQ(boot_shell::methodValue(boot::HttpMethod::Delete, kValues),
+              ServerMethod::Delete);
 }
