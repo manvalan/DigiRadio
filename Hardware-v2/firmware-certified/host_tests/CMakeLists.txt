@@ -1076,7 +1076,8 @@ add_library(net_api
   ../components/net_api/src/station_answers.cpp
   ../components/net_api/src/station_reset_endpoint.cpp
   ../components/net_api/src/station_recall.cpp
-  ../components/net_api/src/station_tune_endpoint.cpp)
+  ../components/net_api/src/station_tune_endpoint.cpp
+  ../components/net_api/src/station_recaller.cpp)
 target_include_directories(net_api PUBLIC ../components/net_api/include)
 target_link_libraries(net_api PUBLIC commands boot_core svc_stations)
 
@@ -1567,6 +1568,10 @@ endforeach()
 add_executable(station_recall_tests net_api/station_recall_tests.cpp)
 target_link_libraries(station_recall_tests PRIVATE net_api GTest::gtest_main)
 add_test(NAME station_recall_tests COMMAND station_recall_tests)
+
+add_executable(station_recaller_tests net_api/station_recaller_tests.cpp)
+target_link_libraries(station_recaller_tests PRIVATE net_api GTest::gtest_main)
+add_test(NAME station_recaller_tests COMMAND station_recaller_tests)
 
 add_executable(station_tune_endpoint_tests
   net_api/station_tune_endpoint_tests.cpp)
