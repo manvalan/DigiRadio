@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6DCC-6BE5-02EF-5A63
+// uses-cert: stamp-file GOLD 60F5-6D67-6BE9-9207
 /// @file
 /// The Wi-Fi station of the board: joins the home network and retries with
 /// the backoff of ReconnectPolicy, driven by the link events.
@@ -9,6 +9,7 @@
 
 #include "boot/boot_error.hpp"
 #include "boot/reconnect_policy.hpp"
+#include "boot/station_radio.hpp"
 #include "boot/wifi.hpp"
 #include "boot/wifi_credentials.hpp"
 #include "boot_shell/esp_wifi_api.hpp"
@@ -19,8 +20,10 @@ namespace boot_shell {
 /// Connects the station through the Wi-Fi seam. The link is sampled by tick:
 /// a lost link is joined again after the backoff delay of ReconnectPolicy.
 /// No event handler of the driver is involved.
-// uses-cert: stamp GOLD 724E-9AB3-B983-5818
-class WifiStation final : public boot::IWifi, public core::IPeriodic {
+// uses-cert: stamp GOLD 7505-6622-B0D7-A198
+class WifiStation final : public boot::IWifi,
+                          public boot::IStationRadio,
+                          public core::IPeriodic {
 public:
     /// Drives the station through the seam, which must outlive the station.
     explicit WifiStation(IEspWifiApi& api) noexcept;
@@ -28,6 +31,10 @@ public:
     /// Starts the station once, then joins the network with the credentials.
     [[nodiscard]] std::expected<void, boot::BootError> connect(
         const boot::WifiCredentials& credentials) override;
+
+    /// Starts the radio in station mode once, keeping an access point on.
+    [[nodiscard]] std::expected<void, boot::BootError> ensureStarted()
+        override;
 
     /// True while the station holds an address on the network.
     [[nodiscard]] bool isConnected() const override;
@@ -51,7 +58,6 @@ private:
         Waiting      ///< a retry is armed for nextJoin_
     };
 
-    [[nodiscard]] std::expected<void, boot::BootError> ensureStarted();
     [[nodiscard]] std::expected<void, boot::BootError> applyCredentials(
         const boot::WifiCredentials& credentials);
     [[nodiscard]] std::expected<void, boot::BootError> joinNetwork();

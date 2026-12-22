@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3035-1C8B-7464-A901
+// uses-cert: stamp-file GOLD 23DB-918A-095F-9504
 /// @file
 /// Constants used only by the host tests of the boot core.
 #pragma once
@@ -125,5 +125,9 @@ constexpr core::Delay<core::ms> kQuarterOfAnHour{900000};
 
 /// A BLE stack that has failed far too often to count as retried.
 constexpr std::uint32_t kManyBleFailures = 100;
+
+/// Shortest and longest passphrase of the access point of the board.
+constexpr std::size_t kExpectedApSecretMinBytes = 12;
+constexpr std::size_t kExpectedApSecretMaxBytes = 63;
 
 }  // namespace boot_test

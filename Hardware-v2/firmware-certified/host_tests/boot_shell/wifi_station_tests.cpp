@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7B6B-A967-E2BF-386D
+// uses-cert: stamp-file GOLD BB14-D303-89C6-9B9D
 /// @file
 /// Tests of WifiStation on the fake Wi-Fi seam: start, join, and the
 /// reconnection sampled at each tick with the delays of ReconnectPolicy.
@@ -98,6 +98,31 @@ TEST_F(WifiStationFixture, ConnectPassesCredentialsAndTransmitPower)
     EXPECT_EQ(api_.state.configuredPassword,
               boot_shell_test::kTestPassphrase);
     EXPECT_EQ(api_.state.txQuarterDbm, boot::kWifiTxPowerQuarterDbm);
+}
+
+// uses-cert: stamp GOLD E3AC-6C47-56C4-A458
+TEST_F(WifiStationFixture, TheRadioPortStartsWithoutJoining)
+{
+    boot::IStationRadio& radio = station_;
+
+    ASSERT_TRUE(radio.ensureStarted().has_value());
+
+    const std::vector<std::string> expected{
+        "start",
+        "power:" + std::to_string(boot::kWifiTxPowerQuarterDbm)};
+    EXPECT_EQ(api_.state.calls, expected);
+}
+
+/// The join that follows finds the radio started: no second start.
+// uses-cert: stamp GOLD 9DE4-2711-6C4D-EBC3
+TEST_F(WifiStationFixture, AJoinAfterTheRadioPortDoesNotStartAgain)
+{
+    boot::IStationRadio& radio = station_;
+    ASSERT_TRUE(radio.ensureStarted().has_value());
+
+    connectValid();
+
+    EXPECT_EQ(countCalls(api_.state.calls, "start"), 1U);
 }
 
 // uses-cert: stamp GOLD 0052-E07F-D770-90F2

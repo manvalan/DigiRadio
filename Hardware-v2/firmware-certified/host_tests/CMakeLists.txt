@@ -145,7 +145,8 @@ add_library(boot_core
   ../components/boot_core/src/network_stack_status.cpp
   ../components/boot_core/src/safe_return_status.cpp
   ../components/boot_core/src/recovery_section.cpp
-  ../components/boot_core/src/app_identity.cpp)
+  ../components/boot_core/src/app_identity.cpp
+  ../components/boot_core/src/board_ap_secret.cpp)
 target_include_directories(boot_core PUBLIC ../components/boot_core/include)
 target_link_libraries(boot_core PUBLIC core)
 
@@ -156,6 +157,12 @@ add_test(NAME safe_image_scanner_tests COMMAND safe_image_scanner_tests)
 add_executable(boot_constants_tests boot_core/boot_constants_tests.cpp)
 target_link_libraries(boot_constants_tests PRIVATE boot_core GTest::gtest_main)
 add_test(NAME boot_constants_tests COMMAND boot_constants_tests)
+
+add_executable(board_ap_secret_tests
+  boot_core/board_ap_secret_tests.cpp)
+target_link_libraries(board_ap_secret_tests PRIVATE boot_core
+  GTest::gtest_main)
+add_test(NAME board_ap_secret_tests COMMAND board_ap_secret_tests)
 
 add_executable(slot_info_tests boot_core/slot_info_tests.cpp)
 target_link_libraries(slot_info_tests PRIVATE boot_core GTest::gtest_main)
