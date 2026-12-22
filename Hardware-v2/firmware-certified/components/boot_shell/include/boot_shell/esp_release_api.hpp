@@ -1,11 +1,10 @@
-// uses-cert: stamp-file GOLD 7D47-57C1-FB62-3603
+// uses-cert: stamp-file GOLD 29DC-C81C-AE21-1A54
 /// @file
-/// Seam over the ESP-IDF calls that name the running image and hash it.
+/// Seam over the ESP-IDF calls that name the running image.
 #pragma once
 
 #include <string>
 
-#include "boot_shell/esp_values.hpp"
 #include "core/ids.hpp"
 
 namespace boot_shell {
@@ -20,7 +19,7 @@ struct EspAppNames {
 };
 
 /// Reads of the running image that a release is compared with.
-// uses-cert: stamp GOLD 3126-4383-0106-5342
+// uses-cert: stamp GOLD 4E93-0383-5377-5F3F
 class IEspReleaseApi {
 public:
     /// Lets the concrete seam release its resources.
@@ -31,11 +30,6 @@ public:
 
     /// The ELF digest the app descriptor carries.
     [[nodiscard]] virtual core::Sha256Digest runningElfSha256() const = 0;
-
-    /// SHA-256 of the whole image in the running partition: the same bytes
-    /// as the .bin file it was written from.
-    [[nodiscard]] virtual EspResult<core::Sha256Digest> runningImageSha256()
-        const = 0;
 };
 
 }  // namespace boot_shell

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A198-37D9-A320-7174
+// uses-cert: stamp-file GOLD ED85-675B-B25F-A61D
 /// @file
 /// Fake of the release seam of the boot shell.
 #pragma once
@@ -10,7 +10,7 @@
 
 namespace boot_shell_test {
 
-/// How often the digest was computed.
+/// How often the digest was read.
 // uses-cert: stamp GOLD 3B96-A79A-D52D-BA5D
 struct DigestCalls {
     /// Calls so far.
@@ -22,16 +22,11 @@ struct DigestCalls {
 };
 
 /// Answers what the test chose.
-// uses-cert: stamp GOLD 5730-5245-5ED5-62AE
+// uses-cert: stamp GOLD E7A8-7309-1A10-D6E2
 class FakeEspReleaseApi final : public boot_shell::IEspReleaseApi {
 public:
     /// Names answered.
     boot_shell::EspAppNames names{"digiradio_certified", "1.2.0"};
-    /// Digest answered, or the failure.
-    boot_shell::EspResult<core::Sha256Digest> digest = core::Sha256Digest{
-        std::array<std::uint8_t, core::Sha256Tag::kLength>{1, 2}};
-    /// The computations asked.
-    mutable DigestCalls digests;
     /// The ELF digest of the descriptor.
     core::Sha256Digest elf{
         std::array<std::uint8_t, core::Sha256Tag::kLength>{2, 1}};
@@ -48,15 +43,6 @@ public:
     [[nodiscard]] boot_shell::EspAppNames runningNames() const override
     {
         return names;
-    }
-
-    /// The scripted digest.
-    [[nodiscard]] boot_shell::EspResult<core::Sha256Digest>
-    // uses-cert: stamp GOLD D5C9-8247-28EE-C0D7
-    runningImageSha256() const override
-    {
-        digests.note();
-        return digest;
     }
 };
 

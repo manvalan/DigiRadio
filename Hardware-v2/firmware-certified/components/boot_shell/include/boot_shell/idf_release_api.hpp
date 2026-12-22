@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6430-50E6-01AB-DD71
+// uses-cert: stamp-file GOLD E45B-D01A-DCAA-2A41
 /// @file
 /// ESP-IDF implementation of the release seam. Compiled for the target only.
 #pragma once
@@ -7,8 +7,8 @@
 
 namespace boot_shell {
 
-/// Forwards to the app descriptor and to the partition of the running image.
-// uses-cert: stamp GOLD BB16-9321-F520-87EC
+/// Forwards to the app descriptor of the running image.
+// uses-cert: stamp GOLD 6553-58FA-4987-DB91
 class IdfReleaseApi final : public IEspReleaseApi {
 public:
     /// The names in the app descriptor.
@@ -16,10 +16,6 @@ public:
 
     /// The ELF digest in the app descriptor.
     [[nodiscard]] core::Sha256Digest runningElfSha256() const override;
-
-    /// SHA-256 of the whole image in the running partition.
-    [[nodiscard]] EspResult<core::Sha256Digest> runningImageSha256()
-        const override;
 };
 
 }  // namespace boot_shell

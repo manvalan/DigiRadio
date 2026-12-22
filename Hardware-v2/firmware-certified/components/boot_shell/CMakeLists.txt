@@ -62,6 +62,6 @@ idf_component_register(
     INCLUDE_DIRS "include"
     REQUIRES core boot_core net_api esp_partition app_update nvs_flash
              esp_driver_gpio
-             esp_app_format esp_system esp_hw_support bootloader_support
+             esp_app_format esp_system esp_hw_support
              freertos esp_wifi esp_netif esp_event esp_http_server
              esp_http_client esp-tls mbedtls esp_timer)
