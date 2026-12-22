@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 48AA-9BF5-08A9-FBE9
+// uses-cert: stamp-file GOLD 3C56-F5F8-DAB2-D68B
 /// @file
 /// Seam over the place where the password record is kept.
 #pragma once
@@ -18,6 +18,8 @@ enum class StoreError {
     ReadFailed,
     /// The record could not be written or made durable; the old one stays.
     WriteFailed,
+    /// The record was written by a newer firmware. It is left as it is.
+    NewerVersion,
 };
 
 /// Keeps the password record across restarts.

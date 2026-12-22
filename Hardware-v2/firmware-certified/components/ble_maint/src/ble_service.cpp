@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E589-8E17-7BF3-472C
+// uses-cert: stamp-file GOLD EFC2-7AC4-4AE3-81CE
 /// @file
 /// Maintenance service: record, transport and advertising.
 
@@ -65,11 +65,12 @@ bool BleService::isCheckDue(std::uint32_t nowMs) const noexcept
     return nowMs - lastCheckMs_ >= kBleRecheckMs;
 }
 
-// uses-cert: stamp GOLD 74D0-1C9B-88EF-DC98
+// uses-cert: stamp GOLD 1217-0004-CF56-E641
 void BleService::checkRecord(std::uint32_t nowMs)
 {
     lastCheckMs_ = nowMs;
     const auto loaded = parts_.store.load();
+    parts_.recordHealth.note(loaded);
     if (state_ == BleState::Running) {
         followRecord(loaded);
     } else if (!loaded) {
@@ -93,15 +94,15 @@ void BleService::startTransport(const PasswordRecord& record)
     startedRecord_ = record.serialize();
 }
 
-// uses-cert: stamp GOLD 9937-7EB2-7F49-F28D
+// uses-cert: stamp GOLD B94E-FB06-E815-933F
 void BleService::followRecord(
     const std::expected<std::optional<PasswordRecord>, StoreError>& loaded)
 {
     if (!loaded) {
-        if (loaded.error() == StoreError::Corrupt) {
-            noteMiss(BleState::RecordCorrupt);
-        } else {
+        if (loaded.error() == StoreError::ReadFailed) {
             misses_ = 0;
+        } else {
+            noteMiss(stateAfterLoadFailure(loaded.error()));
         }
         return;
     }

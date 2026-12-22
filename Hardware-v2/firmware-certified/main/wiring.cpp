@@ -1,9 +1,11 @@
-// uses-cert: stamp-file GOLD 40AE-9838-C284-B946
+// uses-cert: stamp-file GOLD 384A-1E10-19A8-3B7B
 /// @file
 /// Construction of the boot path groups, in dependency order, and the start
 /// of the boot once every group exists.
 
 #include "wiring.hpp"
+
+#include <array>
 
 #include "boot/wifi_roam_constants.hpp"
 #include "firmware_constants.hpp"
@@ -20,6 +22,15 @@ boot_shell::PeriodicParts wifiParts(Link& link, Roaming& roaming,
 {
     return boot_shell::PeriodicParts{roaming.loop, link.monitor, link.clock,
                                      link.delay, run};
+}
+
+/// The sections of the health card. A list of one named section is always
+/// accepted.
+// uses-cert: stamp GOLD E07C-DC6F-A717-324C
+boot::HealthSections healthSections(const boot::IHealthSection& record)
+{
+    const auto list = std::to_array<const boot::IHealthSection*>({&record});
+    return boot::HealthSections::create(list).value_or(boot::HealthSections{});
 }
 
 /// Live sources of the health: clock, station, server, heartbeats and the
@@ -119,10 +130,11 @@ Roaming::Roaming(RadioSeams& radio, boot_shell::WifiStation& station,
 
 /// The web side reads the health through the bridge, bound later by the
 /// supervision that builds the health source.
-// uses-cert: stamp GOLD 3DC0-86CC-75FA-A859
+// uses-cert: stamp GOLD DF1A-B55A-86EA-A78A
 Web::Web(Persistence& persistence, RadioSeams& radio, Roaming& roaming,
          Maintenance& maintenance)
-    : healthEndpoint(bridge, boot::BuildInfo{kFirmwareName}),
+    : healthEndpoint(bridge, boot::BuildInfo{kFirmwareName},
+                     healthSections(recordHealth)),
       recoveryEndpoint(persistence.table, persistence.control),
       upload(persistence.table, roaming.update, persistence.control),
       server(radio.http,
@@ -217,7 +229,7 @@ Foundations::Foundations(Seams& seams)
 
 /// The BLE status reads the health source of the web side; the safe restart is
 /// its recovery endpoint; new credentials go to the production namespace.
-// uses-cert: stamp GOLD 4928-C1FF-C74B-D323
+// uses-cert: stamp GOLD C348-FC77-0684-AA41
 BleSide::BleSide(const BleSideParts& parts)
     : wifiSet(parts.maintenance.stores.wifi),
       status(parts.web.bridge, boot::BuildInfo{kFirmwareName}),
@@ -228,8 +240,8 @@ BleSide::BleSide(const BleSideParts& parts)
       transport(router, gate),
       service(ble_maint::BleServiceParts{parts.maintenance.stores.passwords,
                                          transport, parts.link.station,
-                                         gate,
-                                         parts.maintenance.bleStatus}),
+                                         gate, parts.maintenance.bleStatus,
+                                         parts.web.recordHealth}),
       task(parts.link.tasks,
            boot_shell::PeriodicParts{service, parts.link.monitor,
                                      parts.link.clock, parts.link.delay,

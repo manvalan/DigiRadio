@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 70BC-7E11-0EF2-92E2
+// uses-cert: stamp-file GOLD AB43-9D82-93D6-9E17
 /// @file
 /// Service of the maintenance BLE: starts the link when a password is stored
 /// and follows the Wi-Fi link with the advertising.
@@ -12,6 +12,7 @@
 #include "ble_maint/advertising_policy.hpp"
 #include "ble_maint/ble_transport.hpp"
 #include "ble_maint/password_store.hpp"
+#include "ble_maint/record_health_section.hpp"
 #include "ble_maint/session_gate.hpp"
 #include "boot/ble_status.hpp"
 #include "boot/periodic.hpp"
@@ -20,7 +21,7 @@
 namespace ble_maint {
 
 /// What the service works with. Every member must outlive the service.
-// uses-cert: stamp GOLD A026-F993-6806-3F9B
+// uses-cert: stamp GOLD A1DC-F5E8-7855-B242
 struct BleServiceParts {
     /// Where the password record is kept.
     const IPasswordStore& store;
@@ -32,6 +33,8 @@ struct BleServiceParts {
     const SessionGate& gate;
     /// Where the service publishes its state, for the health card.
     boot::BleStatusCell& status;
+    /// Where the service notes a record of a newer version, for health.
+    RecordHealthSection& recordHealth;
 };
 
 /// Where the service is. Everything but Running means the BLE is closed.
@@ -42,7 +45,7 @@ using BleState = boot::BleStatus;
 /// over Wi-Fi opens it without a restart; while it runs, the same check
 /// restarts the transport when the record has changed. The advertising is off
 /// while the session gate makes the clients wait.
-// uses-cert: stamp GOLD 2EA9-C526-BA18-C2B3
+// uses-cert: stamp GOLD 0154-9D37-7427-7699
 class BleService final : public boot::IPeriodic {
 public:
     /// Works with the given parts.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F40C-6B65-FE64-3C28
+// uses-cert: stamp-file GOLD 0A45-E162-B16D-D30D
 /// @file
 /// Host tests of the password record store over the fake NVS: a missing record
 /// is nothing, a corrupt one is an error and is never touched, a failed save
@@ -106,6 +106,34 @@ TEST_F(PasswordStoreFixture, ABlobLargerThanAnyRecordIsCorrupt)
 
     ASSERT_FALSE(loaded.has_value());
     EXPECT_EQ(loaded.error(), StoreError::Corrupt);
+}
+
+// uses-cert: stamp GOLD 43D8-6441-50EA-89AD
+TEST_F(PasswordStoreFixture, ARecordOfALaterVersionIsNewerAndNeverTouched)
+{
+    auto blob = recordFilledWith(ble_maint_test::kSrpVerifierFill).serialize();
+    blob.front() = ble_maint::kRecordVersion + 1;
+    nvs_.state.blobs.values[recordKey()] = blob;
+    const int writesBefore = nvs_.state.counts.writes;
+
+    const auto loaded = store_.load();
+
+    ASSERT_FALSE(loaded.has_value());
+    EXPECT_EQ(loaded.error(), StoreError::NewerVersion);
+    EXPECT_EQ(nvs_.state.counts.writes, writesBefore);
+    EXPECT_EQ(nvs_.state.blobs.values[recordKey()], blob);
+}
+
+// uses-cert: stamp GOLD DF33-9E6D-C308-D24B
+TEST_F(PasswordStoreFixture, ALongerRecordOfALaterVersionIsNewer)
+{
+    nvs_.state.blobs.values[recordKey()] = std::vector<std::uint8_t>(
+        ble_maint::kRecordMaxBytes + 1, ble_maint::kRecordVersion + 1);
+
+    const auto loaded = store_.load();
+
+    ASSERT_FALSE(loaded.has_value());
+    EXPECT_EQ(loaded.error(), StoreError::NewerVersion);
 }
 
 // uses-cert: stamp GOLD C8AA-B552-F8C9-8415
