@@ -296,6 +296,7 @@ bool EspI2sDuplex::initPins(i2s_chan_handle_t ch, int dout, int din)
         .on_recv_q_ovf = &EspI2sDuplex::onRecvOvf,
         .on_sent = &EspI2sDuplex::onSent,
         .on_send_q_ovf = &EspI2sDuplex::onSendOvf,
+        .on_tx_sync_evt = nullptr,
     };
     return i2s_channel_init_std_mode(ch, &cfg) == ESP_OK
            && i2s_channel_register_event_callback(ch, &cbs, this) == ESP_OK;
