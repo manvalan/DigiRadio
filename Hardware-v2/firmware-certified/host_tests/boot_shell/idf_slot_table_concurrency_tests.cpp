@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E384-38A1-431F-533E
+// uses-cert: stamp-file GOLD 7EB1-B01C-53BF-0B62
 /// @file
 /// Tests of the slot table with two readers at once: the safe slot is never
 /// taken for a production slot, which would make it writable.
@@ -23,7 +23,7 @@ using boot_shell_test::kRunningSlotIndex;
 
 /// Fixture with a production image in the running slot and the safe image
 /// in the other one.
-// uses-cert: stamp GOLD D565-7014-3151-6C74
+// uses-cert: stamp GOLD 15D1-F548-64E7-AA3D
 class ConcurrentSlotTableTest : public boot_shell_test::OtaFixture {
 public:
     /// Installs the two images.
@@ -36,12 +36,12 @@ public:
 
     /// Describes the slot again and again and counts the answers that are
     /// not the expected content.
-    // uses-cert: stamp GOLD 97B0-11C8-F68B-1812
+    // uses-cert: stamp GOLD D811-F1FA-085E-DA56
     int wrongAnswers(std::uint8_t index, SlotContent expected)
     {
         int wrong = 0;
         for (int round = 0; round < boot_shell_test::kReaderRounds; ++round) {
-            const auto slot = table_.describe(index);
+            const auto slot = table_.describe(boot::SlotNumber{index});
             wrong += slot && slot->content() == expected ? 0 : 1;
         }
         return wrong;
@@ -68,7 +68,7 @@ TEST_F(ConcurrentSlotTableTest, TwoReadersInParallelAgreeOnEverySlot)
 
 /// Lets a second reader in right after the block that holds the marker has
 /// been read and before the first reader has searched it.
-// uses-cert: stamp GOLD AC23-24B3-9E50-BE22
+// uses-cert: stamp GOLD 996B-E437-6784-60C8
 class SecondReader {
 public:
     /// Reads through the table of the fixture, which must outlive it.
@@ -93,7 +93,7 @@ public:
     }
 
 private:
-    // uses-cert: stamp GOLD 53B7-121A-C5E8-A4C8
+    // uses-cert: stamp GOLD 96FC-5671-AE82-519B
     void startAtMarker(boot_shell::PartitionRef partition, std::size_t offset)
     {
         const bool holdsMarker =
@@ -104,7 +104,7 @@ private:
             return;
         }
         other_ = std::async(std::launch::async, [this] {
-            return board_.table_.describe(kRunningSlotIndex);
+            return board_.table_.describe(boot::SlotNumber{kRunningSlotIndex});
         });
         static_cast<void>(other_.wait_for(std::chrono::milliseconds(
             boot_shell_test::kInterleaveWaitMs)));
@@ -114,11 +114,11 @@ private:
     std::future<std::expected<boot::SlotInfo, boot::SlotError>> other_;
 };
 
-// uses-cert: stamp GOLD 3D6C-192F-7B4B-4D45
+// uses-cert: stamp GOLD FBFB-C073-B074-CF14
 TEST_F(ConcurrentSlotTableTest, ReaderArrivingMidScanDoesNotHideTheMarker)
 {
     SecondReader second(*this);
-    const auto safe = table_.describe(kOtherSlotIndex);
+    const auto safe = table_.describe(boot::SlotNumber{kOtherSlotIndex});
     ASSERT_TRUE(safe.has_value());
     EXPECT_EQ(safe->content(), SlotContent::Safe);
     EXPECT_TRUE(second.sawProduction());

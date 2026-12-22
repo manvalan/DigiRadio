@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6C05-358F-B530-F3F7
+// uses-cert: stamp-file GOLD 7EA2-2786-7834-993C
 /// @file
 /// Implementation of the in-memory flash of the boot-shell tests.
 #include "fake_flash.hpp"
@@ -18,6 +18,13 @@ namespace {
 std::size_t positionOf(boot_shell::PartitionRef partition) noexcept
 {
     return static_cast<std::size_t>(partition) - 1;
+}
+
+/// Bytes of a whole slot, as a container counts them.
+// uses-cert: stamp GOLD B425-660E-B3A0-3B18
+std::size_t slotBytes() noexcept
+{
+    return static_cast<std::size_t>(boot::kOtaSlotCapacityBytes.value());
 }
 
 }  // namespace
@@ -91,16 +98,16 @@ FakePartition& FakeFlash::mutableAt(boot_shell::PartitionRef partition)
     return partitions_[positionOf(partition)];
 }
 
-// uses-cert: stamp GOLD 4C02-0A52-208A-ADE2
+// uses-cert: stamp GOLD 3ABA-2523-5C14-878E
 std::vector<std::uint8_t> blankImage()
 {
-    return std::vector<std::uint8_t>(boot::kOtaSlotCapacityBytes, kBlankByte);
+    return std::vector<std::uint8_t>(slotBytes(), kBlankByte);
 }
 
-// uses-cert: stamp GOLD 0D82-14B6-2A0A-5A9F
+// uses-cert: stamp GOLD BCA2-334D-CEF2-E564
 std::vector<std::uint8_t> productionImage()
 {
-    std::vector<std::uint8_t> image(boot::kOtaSlotCapacityBytes, kFillByte);
+    std::vector<std::uint8_t> image(slotBytes(), kFillByte);
     image[0] = kDescriptionByte;
     return image;
 }

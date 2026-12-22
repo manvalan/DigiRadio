@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 00B1-4239-F5AD-6D4F
+// uses-cert: stamp-file GOLD 2859-998E-1C9B-33D6
 /// @file
 /// The groups a RadioStack is made of.
 #pragma once
@@ -8,6 +8,7 @@
 #include "boot/run_condition.hpp"
 #include "boot_shell/esp_clock_api.hpp"
 #include "boot_shell/esp_task_api.hpp"
+#include "core/monotonic_clock.hpp"
 #include "platform/gpio_pin.hpp"
 #include "radio/analog_state.hpp"
 #include "radio/analog_window.hpp"

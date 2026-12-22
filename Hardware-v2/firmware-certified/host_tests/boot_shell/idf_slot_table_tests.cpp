@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9BF9-2304-69A3-BA06
+// uses-cert: stamp-file GOLD 8066-B28D-2DB5-08F8
 /// @file
 /// Tests of the slot table: what each slot holds, what the flash reads show,
 /// and that describing a slot never changes it.
@@ -28,10 +28,10 @@ using boot_shell_test::productionImage;
 using boot_shell_test::safeImage;
 
 /// Content of the slot with the given index, after describing it.
-// uses-cert: stamp GOLD 22B8-8F57-BE4A-4D20
+// uses-cert: stamp GOLD 0A98-817A-053E-49CB
 SlotContent contentOf(boot_shell::IdfSlotTable& table, std::uint8_t index)
 {
-    const auto slot = table.describe(index);
+    const auto slot = table.describe(boot::SlotNumber{index});
     EXPECT_TRUE(slot.has_value());
     return slot->content();
 }
@@ -98,68 +98,69 @@ TEST_F(SlotTableTest, MarkerPastThreeMegabytesMakesSafe)
               SlotContent::Safe);
 }
 
-// uses-cert: stamp GOLD CCC7-2284-145E-24FA
+// uses-cert: stamp GOLD 9556-4A1A-9A23-B3E6
 TEST_F(SlotTableTest, MarkerAtTheEndOfTheSlotMakesSafe)
 {
-    installPair(*this, imageWithMarkerAt(boot::kOtaSlotCapacityBytes
+    installPair(*this, imageWithMarkerAt(boot::kScanLimitBytes
                                          - boot::kSafeMarkerLength));
     EXPECT_EQ(contentOf(table_, boot_shell_test::kOtherSlotIndex),
               SlotContent::Safe);
 }
 
-// uses-cert: stamp GOLD D556-A81E-4D6B-F543
+// uses-cert: stamp GOLD 2315-1D29-96D7-8013
 TEST_F(SlotTableTest, RejectsIndexOutOfRange)
 {
-    const auto slot = table_.describe(boot_shell_test::kOutOfRangeSlot);
+    const auto slot = table_.describe(boot_shell_test::kMissingSlot);
     ASSERT_FALSE(slot.has_value());
     EXPECT_EQ(slot.error(), SlotError::IndexOutOfRange);
 }
 
-// uses-cert: stamp GOLD A397-AF05-C1EA-5C87
+// uses-cert: stamp GOLD A54B-284C-8986-2899
 TEST_F(SlotTableTest, ReadFailureIsReadFailed)
 {
     installPair(*this, safeImage());
     ota_.state.partitionFaults.read = boot_shell_test::kEspErrInvalidState;
-    const auto slot = table_.describe(boot_shell_test::kOtherSlotIndex);
+    const auto slot = table_.describe(boot_shell_test::kOtherSlot);
     ASSERT_FALSE(slot.has_value());
     EXPECT_EQ(slot.error(), SlotError::ReadFailed);
 }
 
-// uses-cert: stamp GOLD 15FF-3D0A-D8EA-933D
+// uses-cert: stamp GOLD 6F64-AA38-F882-D9DA
 TEST_F(SlotTableTest, DescriptionFailureOtherThanNotFoundIsReadFailed)
 {
     installPair(*this, productionImage());
     ota_.state.partitionFaults.describe =
         boot_shell_test::kEspErrInvalidState;
-    const auto slot = table_.describe(boot_shell_test::kOtherSlotIndex);
+    const auto slot = table_.describe(boot_shell_test::kOtherSlot);
     ASSERT_FALSE(slot.has_value());
     EXPECT_EQ(slot.error(), SlotError::ReadFailed);
 }
 
-// uses-cert: stamp GOLD 87A2-3548-F001-0B59
+// uses-cert: stamp GOLD 3F32-E8AB-3662-ACE7
 TEST_F(SlotTableTest, MarksTheRunningSlot)
 {
     installPair(*this, productionImage());
-    const auto running = table_.describe(boot_shell_test::kRunningSlotIndex);
-    const auto other = table_.describe(boot_shell_test::kOtherSlotIndex);
+    const auto running = table_.describe(boot_shell_test::kRunningSlot);
+    const auto other = table_.describe(boot_shell_test::kOtherSlot);
     ASSERT_TRUE(running.has_value());
     ASSERT_TRUE(other.has_value());
     EXPECT_TRUE(running->isRunning());
     EXPECT_FALSE(other->isRunning());
 }
 
-// uses-cert: stamp GOLD 1863-4551-EB99-2B04
+// uses-cert: stamp GOLD 9611-0FF8-DC1C-28A3
 TEST_F(SlotTableTest, ReportsTheRunningIndex)
 {
-    EXPECT_EQ(table_.runningIndex(), boot_shell_test::kRunningSlotIndex);
+    EXPECT_EQ(table_.runningIndex(),
+              boot_shell_test::kRunningSlot);
 }
 
-// uses-cert: stamp GOLD 936C-B7DB-6FED-4CE7
+// uses-cert: stamp GOLD 598E-AA60-324E-4825
 TEST_F(SlotTableTest, DescribingNeverWritesAnySlot)
 {
     installPair(*this, safeImage());
-    static_cast<void>(table_.describe(boot_shell_test::kRunningSlotIndex));
-    static_cast<void>(table_.describe(boot_shell_test::kOtherSlotIndex));
+    static_cast<void>(table_.describe(boot_shell_test::kRunningSlot));
+    static_cast<void>(table_.describe(boot_shell_test::kOtherSlot));
     EXPECT_EQ(flash_.writtenTo(slotRef(boot_shell_test::kRunningSlotIndex)),
               0);
     EXPECT_EQ(flash_.writtenTo(slotRef(boot_shell_test::kOtherSlotIndex)), 0U);
