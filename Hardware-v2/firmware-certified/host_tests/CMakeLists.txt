@@ -1349,6 +1349,15 @@ target_link_libraries(spi_nor_flash_tests PRIVATE storage_core
   GTest::gtest_main)
 add_test(NAME spi_nor_flash_tests COMMAND spi_nor_flash_tests)
 
+# Bring-up and probe of U3 (filesystem).
+target_sources(storage_core PRIVATE
+  ../components/storage_core/src/flash_bring_up.cpp
+  ../components/storage_core/src/u3_prober.cpp)
+
+add_executable(u3_prober_tests storage_core/u3_prober_tests.cpp)
+target_link_libraries(u3_prober_tests PRIVATE storage_core GTest::gtest_main)
+add_test(NAME u3_prober_tests COMMAND u3_prober_tests)
+
 # Services NVS adapter (10.8).
 add_library(svc_shell_lib
   ../components/services_shell/src/nvs_services_store.cpp)
