@@ -238,6 +238,7 @@ add_library(boot_shell_logic
   ../components/boot_shell/src/nvs_blob_store.cpp
   ../components/boot_shell/src/nvs_wifi_prod_store.cpp
   ../components/boot_shell/src/wifi_station.cpp
+  ../components/boot_shell/src/wifi_config_field.cpp
   ../components/boot_shell/src/esp_wifi_roaming.cpp
   ../components/boot_shell/src/endpoint_route.cpp
   ../components/boot_shell/src/upload_route.cpp
@@ -327,6 +328,12 @@ add_executable(safe_wifi_credentials_tests
 target_link_libraries(safe_wifi_credentials_tests PRIVATE boot_shell_fakes
   GTest::gtest_main)
 add_test(NAME safe_wifi_credentials_tests COMMAND safe_wifi_credentials_tests)
+
+add_executable(wifi_config_field_tests
+  boot_shell/wifi_config_field_tests.cpp)
+target_link_libraries(wifi_config_field_tests PRIVATE boot_shell_fakes
+  GTest::gtest_main)
+add_test(NAME wifi_config_field_tests COMMAND wifi_config_field_tests)
 
 add_executable(wifi_station_tests boot_shell/wifi_station_tests.cpp)
 target_link_libraries(wifi_station_tests PRIVATE boot_shell_fakes
