@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D6D2-E723-44CF-6B78
+// uses-cert: stamp-file GOLD 5D0C-6675-C4AD-CFB2
 /// @file
 /// Tests of HttpServer on the fake HTTP seam: the routes, the listening
 /// state, and the served-request rule behind isResponding().
@@ -31,7 +31,7 @@ using boot_shell_test::FakeHttpExchange;
 
 /// Fixture: the server over the fake HTTP seam, with the OTA endpoint built
 /// on the real slot table and sink over the fake OTA flash.
-// uses-cert: stamp GOLD FF55-A316-CB2F-C026
+// uses-cert: stamp GOLD D185-25A1-5385-9BC0
 class HttpServerFixture : public boot_shell_test::OtaFixture {
 protected:
     /// Starts the server and expects success.
@@ -49,12 +49,12 @@ protected:
     boot_shell::HttpServer server_{
         http_, boot_shell::ServerEndpoints{
             routes_.health, routes_.recovery, upload_, routes_.maintenance,
-            boot_shell_test::kMaintenancePath}};
+            boot_shell_test::kMaintenancePath, routes_.consent}};
 };
 
 }  // namespace
 
-// uses-cert: stamp GOLD F983-4759-A831-F36C
+// uses-cert: stamp GOLD 2847-CF25-67DF-A085
 TEST_F(HttpServerFixture, StartRegistersEveryRoute)
 {
     startServer();
@@ -72,6 +72,10 @@ TEST_F(HttpServerFixture, StartRegistersEveryRoute)
         http_.state.routes[boot_shell_test::kMaintenanceRouteIndex];
     EXPECT_EQ(extra.path, boot_shell_test::kMaintenancePath);
     EXPECT_EQ(extra.method, HttpMethod::Post);
+    const auto& consent =
+        http_.state.routes[boot_shell_test::kConsentRouteIndex];
+    EXPECT_EQ(consent.path, boot::kConfirmConsentPath);
+    EXPECT_EQ(consent.method, HttpMethod::Post);
 }
 
 /// The maintenance route answers with the status of its endpoint.
@@ -272,13 +276,13 @@ TEST_F(HttpServerFixture, BluetoothRoutesNotComposedAreNotServed)
 }
 
 /// Composed, the routes answer with their endpoints and count as served.
-// uses-cert: stamp GOLD 22F8-6633-5F02-71D9
+// uses-cert: stamp GOLD 152E-69CA-5003-A289
 TEST_F(HttpServerFixture, BluetoothRoutesAnswerWithTheirEndpoints)
 {
     boot_shell::HttpServer server{
         http_, boot_shell::ServerEndpoints{
             routes_.health, routes_.recovery, upload_, routes_.maintenance,
-            boot_shell_test::kMaintenancePath,
+            boot_shell_test::kMaintenancePath, routes_.consent,
             {&routes_.health, &routes_.maintenance}}};
     ASSERT_TRUE(server.start().has_value());
     routes_.maintenance.status = boot::HttpStatus::Accepted;

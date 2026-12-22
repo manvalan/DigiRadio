@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B4D5-5099-289A-EA9C
+// uses-cert: stamp-file GOLD D5E2-D66B-2BD6-5C63
 /// @file
 /// Where the maintenance BLE is, shared between the BLE service that sets it
 /// and the health card that shows it.
@@ -17,7 +17,8 @@ enum class BleStatus : std::uint8_t {
     NoPassword,
     /// The stored record is corrupt.
     RecordCorrupt,
-    /// The record could not be read.
+    /// The record could not be read, or a newer firmware wrote it: health then
+    /// says so in the member of the record.
     StoreUnreadable,
     /// The BLE stack could not start.
     TransportFailed,
@@ -30,9 +31,14 @@ enum class BleStatus : std::uint8_t {
     Stopped,
 };
 
-/// The status of the BLE, written by its task and read by the HTTP task. A
-/// single atomic value, so that neither side waits for the other.
-// uses-cert: stamp GOLD 8BBB-8B85-904C-5C1B
+/// How many attempts in a row to bring up the BLE stack have failed.
+using BleFailureCount = std::uint32_t;
+
+/// The status of the BLE, written by its task and read by other tasks: a
+/// status and a count of failures, both atomic, so that neither side waits for
+/// the other. A reader that takes the status first sees a count at least as
+/// recent as that status.
+// uses-cert: stamp GOLD 3210-ED2E-FDA3-58C6
 class BleStatusCell {
 public:
     /// Starts at NotStarted.
@@ -44,8 +50,18 @@ public:
     /// The status last published.
     [[nodiscard]] BleStatus get() const noexcept;
 
+    /// Records one more failed attempt to bring up the stack.
+    void countStackFailure() noexcept;
+
+    /// Records that the stack works: no failure in a row any more.
+    void clearStackFailures() noexcept;
+
+    /// The failed attempts since the stack last worked.
+    [[nodiscard]] BleFailureCount stackFailuresInARow() const noexcept;
+
 private:
     std::atomic<BleStatus> status_{BleStatus::NotStarted};
+    std::atomic<BleFailureCount> failures_{0};
 };
 
 }  // namespace boot

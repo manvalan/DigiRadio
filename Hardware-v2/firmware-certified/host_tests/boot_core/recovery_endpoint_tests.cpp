@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 237B-84DD-A5FD-DCDD
+// uses-cert: stamp-file GOLD 102F-882B-E835-2E39
 /// @file
 /// Host tests of the recovery endpoint that boots the safe image on request.
 
@@ -138,4 +138,17 @@ TEST_F(RecoveryEndpointTest, PutIsNotServed)
     EXPECT_EQ(response.status, boot::HttpStatus::NotFound);
     EXPECT_EQ(log_.countOf("control.selectSlot.1"), 0U);
     EXPECT_EQ(log_.countOf("control.restart"), 0U);
+}
+
+/// With a restart pending, the safe image is not selected and no second
+/// restart is asked.
+// uses-cert: stamp GOLD FD09-41E1-D402-DC20
+TEST_F(RecoveryEndpointTest, PendingRestartIsConflict)
+{
+    setUpSafeIdle();
+    control_.setRestartState(boot::RestartState::Scheduled);
+    const boot::HttpResponse response = post();
+    EXPECT_EQ(response.status, boot::HttpStatus::Conflict);
+    EXPECT_NE(response.body.find("restart_pending"), std::string::npos);
+    EXPECT_TRUE(log_.calls().empty());
 }

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD EAB3-BD5E-C793-3356
+// uses-cert: stamp-file GOLD 5ADE-430F-E5B8-1615
 /// @file
 /// Host tests of the relations between the boot constants.
 
@@ -7,6 +7,7 @@
 #include <gtest/gtest.h>
 
 #include "boot/boot_constants.hpp"
+#include "test_constants.hpp"
 #include "boot/http_constants.hpp"
 #include "boot/partition_constants.hpp"
 #include "boot/safe_marker_constants.hpp"
@@ -19,7 +20,7 @@ static_assert(boot::kScanChunkBytes > boot::kSafeMarkerLength,
               "a block must be able to hold a whole marker");
 static_assert(boot::kScanLimitBytes > boot::kScanChunkBytes,
               "the scan limit must span several blocks");
-static_assert(boot::kConfirmPoll < boot::kStabilityWindow,
+static_assert(boot::kConfirmPoll < boot::kSafeSlotGrace,
               "the confirm task must look more than once per window");
 static_assert(boot::kHeartbeatTimeout > boot::kConfirmPoll,
               "a heartbeat must be allowed to miss one confirm poll");
@@ -30,18 +31,16 @@ TEST(BootConstants, RecoveryHoldFitsInsideItsWindow)
     EXPECT_LT(boot::kRecoveryHold, boot::kRecoveryWindow);
 }
 
-// uses-cert: stamp GOLD 9A48-575A-A840-877E
-TEST(BootConstants, StabilityWindowIsNotBelowTheApprovedValue)
+// uses-cert: stamp GOLD 3E53-2662-02EF-03DD
+TEST(BootConstants, TheConfirmWindowIsOneHour)
 {
-    EXPECT_GE(boot::kStabilityWindow, boot::kMinimumStabilityWindow);
+    EXPECT_EQ(boot::kConfirmAnalogWindow, boot_test::kOneHour);
 }
 
-// uses-cert: stamp GOLD BA04-4D4A-1DC9-05A1
-TEST(BootConstants, StabilityWindowsAreTheApprovedTenMinutes)
+// uses-cert: stamp GOLD EA32-4A6F-41ED-A1B0
+TEST(BootConstants, TheSafeSlotKeepsItsTenMinutes)
 {
-    EXPECT_EQ(boot::kStabilityWindow, boot::kApprovedStabilityWindow);
-    EXPECT_EQ(boot::kMinimumStabilityWindow,
-              boot::kApprovedStabilityWindow);
+    EXPECT_EQ(boot::kSafeSlotGrace, boot_test::kTenMinutesMs);
 }
 
 // uses-cert: stamp GOLD 1DDA-DC38-1A2C-FDB5

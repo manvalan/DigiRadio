@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0A0B-016F-B6B5-7F58
+// uses-cert: stamp-file GOLD 793A-6A62-C4EA-84CE
 /// @file
 /// Port and paths of the HTTP endpoints used by the boot path.
 #pragma once
@@ -22,6 +22,10 @@ constexpr char kOtaPath[] = "/api/system/ota";
 
 /// Endpoint that asks the device to start the safe image.
 constexpr char kRecoveryPath[] = "/api/recovery/safe";
+
+/// Endpoint that records the consent to confirm the running image. It
+/// confirms nothing by itself.
+constexpr char kConfirmConsentPath[] = "/api/system/confirm-consent";
 
 /// Endpoint that reports the state of the Bluetooth module.
 constexpr char kBtStatusPath[] = "/api/bt/status";

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C67B-0BB5-B8AB-3486
+// uses-cert: stamp-file GOLD C638-A04B-E675-C3B1
 /// @file
 /// Compact status endpoint: renders the compact status on each GET.
 
@@ -44,15 +44,17 @@ SubsystemState btStateOf(boot::BtStatus status) noexcept
 
 }  // namespace
 
-// uses-cert: stamp GOLD 4D7C-44D3-DAF6-9B48
+// uses-cert: stamp GOLD 63D6-B542-1E5F-3D5F
 CompactStatusEndpoint::CompactStatusEndpoint(
     const boot::IHealthSource& source, boot::BuildInfo build,
-    const boot::BtStatusCell& bt)
-    : source_(source), build_(std::move(build)), bt_(bt)
+    const boot::BtStatusCell& bt,
+    const boot::SafeReturnStatusCell& safeReturn)
+    : source_(source), build_(std::move(build)), bt_(bt),
+      safeReturn_(safeReturn)
 {
 }
 
-// uses-cert: stamp GOLD 29B7-3A29-A35C-EDB3
+// uses-cert: stamp GOLD 6DFD-3AB4-DDD3-66CA
 boot::HttpResponse CompactStatusEndpoint::handle(
     const boot::HttpRequest& request)
 {
@@ -63,7 +65,8 @@ boot::HttpResponse CompactStatusEndpoint::handle(
     return boot::HttpResponse{
         boot::HttpStatus::Ok,
         renderCompactStatus(source_.report(),
-                            CompactExtras{build_.firmware, subsystems})};
+                            CompactExtras{build_.firmware, subsystems,
+                                          safeReturn_.get()})};
 }
 
 }  // namespace ble_maint

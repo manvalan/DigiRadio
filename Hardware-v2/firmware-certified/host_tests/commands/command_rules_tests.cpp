@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E975-0365-6EFD-4345
+// uses-cert: stamp-file GOLD 31CB-86B8-D88E-8D5F
 /// @file
 /// Host tests of the command registry: every command on every channel.
 
@@ -57,6 +57,7 @@ constexpr std::array<ExpectedVerdicts, commands::kCommandCount> kExpected{{
     {CommandId::BridgeOpen, Verdict::Allowed, Verdict::Denied},
     {CommandId::BridgeOpenProgram, Verdict::Allowed, Verdict::Denied},
     {CommandId::BridgeClose, Verdict::Allowed, Verdict::Denied},
+    {CommandId::GrantConfirmConsent, Verdict::Allowed, Verdict::Denied},
     {CommandId::BtStatus, Verdict::Allowed, Verdict::Allowed},
     {CommandId::BtPair, Verdict::Allowed, Verdict::Allowed},
 }};

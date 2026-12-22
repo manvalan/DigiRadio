@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 96C0-360D-BF2B-AE07
+// uses-cert: stamp-file GOLD F6AE-FE8C-D97E-D605
 /// @file
 /// Command registry: which command may arrive over which channel.
 #pragma once
@@ -69,6 +69,8 @@ enum class CommandId : std::uint8_t {
     BridgeOpenProgram,
     /// Closes the DSP bridge.
     BridgeClose,
+    /// Gives the consent to confirm the running image; confirms nothing.
+    GrantConfirmConsent,
     /// Reports the state of the Bluetooth module. Read-only.
     BtStatus,
     /// Opens the Bluetooth pairing window.
@@ -175,6 +177,7 @@ constexpr std::array<CommandRule, kCommandCount> kCommandTable{{
     {CommandId::BridgeOpen, kHttpOnly, SideEffect::DspDebug},
     {CommandId::BridgeOpenProgram, kHttpOnly, SideEffect::DspDebug},
     {CommandId::BridgeClose, kHttpOnly, SideEffect::DspDebug},
+    {CommandId::GrantConfirmConsent, kHttpOnly, SideEffect::ConfigWrite},
     {CommandId::BtStatus, kBothChannels, SideEffect::ReadOnly},
     {CommandId::BtPair, kBothChannels, SideEffect::RadioVisibility},
 }};
@@ -276,6 +279,9 @@ static_assert(allows(CommandId::AnalogAutoOff, Channel::Ble)
 static_assert(allows(CommandId::BatteryFittedSet, Channel::Ble)
                   == Verdict::Denied,
               "BatteryFittedSet must not be admitted over BLE");
+static_assert(allows(CommandId::GrantConfirmConsent, Channel::Ble)
+                  == Verdict::Denied,
+              "GrantConfirmConsent must not be admitted over BLE");
 static_assert(allows(CommandId::Status, Channel::Ble) == Verdict::Allowed,
               "Status must be admitted over BLE");
 static_assert(allows(CommandId::Diag, Channel::Ble) == Verdict::Allowed,

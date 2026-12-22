@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AB74-74C6-929E-0DEF
+// uses-cert: stamp-file GOLD 01D4-D700-0A2C-EEBC
 /// @file
 /// Host tests of the command router of the maintenance BLE: the filter decides
 /// which command reaches which endpoint, and a denied command reaches none.
@@ -61,7 +61,7 @@ constexpr std::array kDenied = {
     CommandId::Ota,         CommandId::ConfirmImage,
     CommandId::WriteSlot,   CommandId::EraseNvs,
     CommandId::WriteEeprom, CommandId::WriteExternalFlash,
-    CommandId::AnalogOn,
+    CommandId::AnalogOn,     CommandId::GrantConfirmConsent,
 };
 
 /// Fixture: a router over five named endpoints.
