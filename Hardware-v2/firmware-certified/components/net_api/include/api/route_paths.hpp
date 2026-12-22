@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4F28-FE2D-0B3D-AA0B
+// uses-cert: stamp-file GOLD CD2C-17DA-BF59-D1F9
 /// @file
 /// Paths of the application API and the sizes of its route tables.
 #pragma once
@@ -103,6 +103,9 @@ constexpr char kTunerSpectrumPath[] = "/api/tuner/spectrum";
 /// Picture of the playing DAB service.
 constexpr char kTunerSlidePath[] = "/api/tuner/slide";
 
+/// Stores the antenna capacitor of a band.
+constexpr char kTunerAntennaPath[] = "/api/tuner/calibrate-antenna";
+
 /// Rows of the tuner routes answered on the server task.
 constexpr std::size_t kTunerRouteCount = 4;
 
@@ -125,7 +128,7 @@ constexpr std::size_t kSystemRouteCount = 7;
 constexpr std::size_t kTimerRouteCount = 6;
 
 /// Rows of the extended radio routes answered on the server task.
-constexpr std::size_t kRadioRouteCount = 5;
+constexpr std::size_t kRadioRouteCount = 6;
 
 /// Rows of the routes that send a binary body in blocks.
 constexpr std::size_t kSlideRouteCount = 1;

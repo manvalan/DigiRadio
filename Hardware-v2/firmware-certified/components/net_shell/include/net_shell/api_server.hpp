@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1269-E375-3BFB-4058
+// uses-cert: stamp-file GOLD 5F71-6442-7954-7DF8
 /// @file
 /// Registers the application API on the HTTP server of the boot path.
 ///
@@ -40,7 +40,7 @@ struct SlideParts {
 };
 
 /// The endpoints of the extended radio rows.
-// uses-cert: stamp GOLD 99CA-6314-ABBE-6CBD
+// uses-cert: stamp GOLD DF4C-576D-9F8E-AAED
 struct RadioApiEndpoints {
     /// GET and POST of the alternate frequency following.
     boot::IEndpoint& follow;
@@ -50,6 +50,8 @@ struct RadioApiEndpoints {
     boot::IEndpoint& spectrum;
     /// GET the slide.
     SlideParts slide;
+    /// POST the antenna calibration.
+    boot::IEndpoint& antenna;
 };
 
 /// The endpoints of the tuner.

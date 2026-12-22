@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 704E-31B7-FFFF-CFBE
+// uses-cert: stamp-file GOLD 745B-91D6-119E-407E
 /// @file
 /// Numbers of the tests of the radio routes.
 #pragma once
@@ -59,5 +59,9 @@ constexpr std::uint32_t kFibErrors = 6;
 /// Part of a sweep done and a carrier to noise ratio.
 constexpr std::int32_t kProgress = 40;
 constexpr std::int32_t kCnr = 12;
+
+/// An antenna setting and the largest one.
+constexpr std::uint8_t kCap = 37;
+constexpr std::uint8_t kLargestCap = 128;
 
 }  // namespace api_test

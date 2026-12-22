@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D1D4-69EC-41A2-8A06
+// uses-cert: stamp-file GOLD 1349-3F65-C0D0-D58A
 /// @file
 /// The checks of the route table, on tables that break them.
 #include <gtest/gtest.h>
@@ -164,6 +164,7 @@ constexpr std::array<Registration, api::kApiRouteCount> kRegistrationOrder{{
     {api::kTunerSignalPath, HttpMethod::Get},
     {api::kTunerSpectrumPath, HttpMethod::Get},
     {api::kTunerSpectrumPath, HttpMethod::Post},
+    {api::kTunerAntennaPath, HttpMethod::Post},
     {api::kTunerSlidePath, HttpMethod::Get},
     {api::kWifiScanPath, HttpMethod::Post},
     {api::kTunerSeekPath, HttpMethod::Post},

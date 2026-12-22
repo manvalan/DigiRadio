@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D3B5-52AD-D7E7-541A
+// uses-cert: stamp-file GOLD 63B3-C38F-8D58-90C5
 /// @file
 /// ApiServer over the fake HTTP seam.
 #include <gtest/gtest.h>
@@ -68,6 +68,7 @@ using net_shell_test::kClockFake;
 using net_shell_test::kDiagFake;
 using net_shell_test::kFakeCount;
 using net_shell_test::kAfFake;
+using net_shell_test::kAntennaFake;
 using net_shell_test::kFakeOfRow;
 using net_shell_test::kSignalFake;
 using net_shell_test::kSpectrumFake;
@@ -111,7 +112,7 @@ protected:
 };
 
 /// The server over one fake endpoint per endpoint reference.
-// uses-cert: stamp GOLD D42B-1640-1638-0EFC
+// uses-cert: stamp GOLD 0088-B1C2-2A87-D1DA
 struct MappingRig {
     FakeEspHttpApi http;
     std::array<FakeEndpoint, kFakeCount> fakes;
@@ -124,7 +125,8 @@ struct MappingRig {
         http, {{fakes[0], fakes[1], fakes[2], fakes[kPlayFake],
                 {fakes[kAfFake], fakes[kSignalFake],
                  fakes[kSpectrumFake],
-                 {slides, slideGate}}},
+                 {slides, slideGate},
+                 fakes[kAntennaFake]}},
                fakes[kProfileFake],
                {fakes[kListFake], fakes[kRemoveFake],
                 fakes[kReorderFake], fakes[kResetFake], fakes[kTuneFake]},

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 43E8-3FFB-7A37-3975
+// uses-cert: stamp-file GOLD F7E1-3E72-D5C4-CED4
 /// @file
 /// The routes of the application API: path, method and the command each one
 /// needs. The static checks keep a GET from ever changing state.
@@ -126,6 +126,8 @@ constexpr std::array<ApiRoute, kRadioRouteCount> kRadioRoutes{{
      commands::CommandId::RadioRead},
     {kTunerSpectrumPath, boot::HttpMethod::Post,
      commands::CommandId::RadioControl},
+    {kTunerAntennaPath, boot::HttpMethod::Post,
+     commands::CommandId::RadioCalibrate},
 }};
 
 /// The route that sends a binary body in blocks; its own handler serves it.

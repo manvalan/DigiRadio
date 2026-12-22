@@ -1306,7 +1306,9 @@ add_library(net_api
   ../components/net_api/src/follow_codec.cpp
   ../components/net_api/src/follow_endpoints.cpp
   ../components/net_api/src/spectrum_codec.cpp
-  ../components/net_api/src/spectrum_endpoint.cpp)
+  ../components/net_api/src/spectrum_endpoint.cpp
+  ../components/net_api/src/calibration_codec.cpp
+  ../components/net_api/src/calibration_endpoints.cpp)
 target_include_directories(net_api PUBLIC ../components/net_api/include)
 target_link_libraries(net_api PUBLIC commands core boot_core svc_stations svc_clock
   power_core)
@@ -2362,3 +2364,9 @@ target_include_directories(slide_route_tests PRIVATE net_api boot_shell)
 target_link_libraries(slide_route_tests PRIVATE net_shell_logic
   boot_shell_fakes GTest::gtest_main)
 add_test(NAME slide_route_tests COMMAND slide_route_tests)
+
+add_executable(antenna_calibration_tests
+  net_api/antenna_calibration_tests.cpp)
+target_link_libraries(antenna_calibration_tests PRIVATE net_api
+  GTest::gtest_main)
+add_test(NAME antenna_calibration_tests COMMAND antenna_calibration_tests)

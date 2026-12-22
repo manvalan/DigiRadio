@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CD47-A205-1E90-B62D
+// uses-cert: stamp-file GOLD 049D-2B42-628F-5E49
 /// @file
 /// Every real endpoint of net_api over its fake port, as the ApiServer tests
 /// compose them.
@@ -8,6 +8,7 @@
 #include "api/analog_endpoints.hpp"
 #include "api/audio_endpoint.hpp"
 #include "api/battery_endpoint.hpp"
+#include "api/calibration_endpoints.hpp"
 #include "api/clock_endpoint.hpp"
 #include "api/diag_endpoint.hpp"
 #include "api/follow_endpoints.hpp"
@@ -33,6 +34,7 @@
 #include "fake_follow_ports.hpp"
 #include "fake_last_station.hpp"
 #include "fake_long_parts.hpp"
+#include "fake_radio_calibration.hpp"
 #include "fake_radio_scan.hpp"
 #include "fake_sleep_control.hpp"
 #include "fake_slide_store.hpp"
@@ -251,13 +253,23 @@ struct MeterSide {
     api::SpectrumEndpoint spectrum;
 };
 
+/// The real calibration endpoints over their fake port.
+// uses-cert: stamp GOLD 6A2D-5180-32EA-F188
+struct CalibrationSide {
+    // uses-cert: stamp GOLD EF1C-C2CC-F334-9B54
+    explicit CalibrationSide(Ports& ports) : antenna(port, ports.gate) {}
+
+    api_test::FakeRadioCalibration port;
+    api::AntennaCalibrationEndpoint antenna;
+};
+
 /// The sides of the extended routes.
-// uses-cert: stamp GOLD 45C2-5A5F-B7A4-4986
+// uses-cert: stamp GOLD 9695-DF42-1013-A66B
 struct ExtendedSide {
-    // uses-cert: stamp GOLD 0657-9AEA-7BF6-84A1
+    // uses-cert: stamp GOLD 5A95-4DFA-F14B-1F97
     explicit ExtendedSide(Ports& ports)
         : wifi(ports), system(ports), battery(ports), timer(ports),
-          radio(ports), meters(ports)
+          radio(ports), meters(ports), calibration(ports)
     {
     }
 
@@ -267,6 +279,7 @@ struct ExtendedSide {
     TimerSide timer;
     RadioSide radio;
     MeterSide meters;
+    CalibrationSide calibration;
 };
 
 /// The worker and the holding seam behind the long routes.
@@ -285,7 +298,7 @@ struct LongSide {
 };
 
 /// Every real endpoint over its fake port.
-// uses-cert: stamp GOLD 5376-0674-3D5D-2F23
+// uses-cert: stamp GOLD 9B49-3C37-8D3B-841E
 struct RealEndpoints {
     Ports ports;
     TunerSide tuner{ports};
@@ -304,13 +317,14 @@ struct RealEndpoints {
     }
 
     /// The references the server takes.
-    // uses-cert: stamp GOLD 87B0-A6CE-AF4F-C08C
+    // uses-cert: stamp GOLD BBE6-7C62-AA48-B0A3
     net_shell::ApiEndpoints all()
     {
         return {{tuner.status, tuner.services, tuner.tune, tuner.play,
                  {extended.meters.af, extended.meters.signal,
                   extended.meters.spectrum,
-                  {extended.meters.slides, ports.gate}}},
+                  {extended.meters.slides, ports.gate},
+                  extended.calibration.antenna}},
                 profile,
                 {stations.list, stations.remove, stations.reorder,
                  stations.reset, stations.tune},
