@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D181-9B1C-CDFA-0CD9
+// uses-cert: stamp-file GOLD C7AA-47B9-9826-7CF2
 /// @file
 /// The groups a RadioStack is made of.
 #pragma once
@@ -34,6 +34,10 @@
 #include "radio/service_data_job.hpp"
 #include "radio/service_list_box.hpp"
 #include "radio/si_transport.hpp"
+#include "radio/slide_collector.hpp"
+#include "radio/slide_presenter.hpp"
+#include "radio/slide_shelf.hpp"
+#include "radio/unknown_dab_time.hpp"
 #include "radio/smode_reset_pin.hpp"
 #include "radio/stc_waiter.hpp"
 #include "radio/store_images.hpp"
@@ -208,12 +212,32 @@ struct RadioFollowing {
     radio::FollowController controller;
 };
 
-/// The data of the programme on air and the jobs of the task.
-// uses-cert: stamp GOLD E373-0EF3-E818-87DF
-struct RadioProgramme {
-    /// Over the clock of the pauses; following must outlive it.
-    RadioProgramme(const core::IMonotonicClock& clock,
-                   radio::IFollowingWork& follow);
+/// The slideshow: what fills the shelf.
+// uses-cert: stamp GOLD 7FCA-FE49-64DA-D93C
+struct RadioSlides {
+    /// Over the shelf of the composition, which may be none, and the clock
+    /// of the pauses.
+    RadioSlides(radio::SlideShelf* outer, const core::IMonotonicClock& clock);
+
+    /// Stands in without a shelf: no buffer, so no slideshow.
+    radio::SlideShelf none{radio::SlideMemory{}};
+    /// Where the pictures go.
+    radio::SlideShelf& shelf;
+    /// The DAB time, which nothing reads yet.
+    radio::UnknownDabTime time;
+    /// TriggerTime of the pictures.
+    radio::SlidePresenter presenter;
+    /// What the data became.
+    radio::SlideCounters counters{};
+    /// Assembly of the data groups.
+    radio::SlideCollector collector;
+};
+
+/// The data of the DAB service on air.
+// uses-cert: stamp GOLD 22C1-C475-2A35-391F
+struct RadioLabel {
+    /// Over the intake of the slideshow.
+    explicit RadioLabel(radio::SlideIntake& slides);
 
     /// Raw bytes of a data block.
     radio::ServiceBlockBuffer buffer;
@@ -223,10 +247,35 @@ struct RadioProgramme {
     radio::ProgrammeData data;
     /// Read of the data queue.
     radio::ServiceDataJob job;
+};
+
+/// The data of the FM station.
+// uses-cert: stamp GOLD CD62-2BB3-D439-43AF
+struct RadioRds {
+    /// The read over the published box.
+    RadioRds();
+
     /// Published RDS.
-    radio::RdsBox rdsBox;
+    radio::RdsBox box;
     /// Read of the RDS FIFO.
-    radio::RdsJob rdsJob;
+    radio::RdsJob job;
+};
+
+/// The data of the programme on air and the jobs of the task.
+// uses-cert: stamp GOLD F929-2952-1DAB-1F6B
+struct RadioProgramme {
+    /// Over the shelf of the slideshow and the clock of the pauses;
+    /// following must outlive it.
+    RadioProgramme(radio::SlideShelf* shelf,
+                   const core::IMonotonicClock& clock,
+                   radio::IFollowingWork& follow);
+
+    /// Slideshow.
+    RadioSlides slides;
+    /// DAB data.
+    RadioLabel dab;
+    /// FM data.
+    RadioRds fm;
     /// Jobs of the task besides the commands.
     radio::RadioActivities activities;
 };
@@ -255,12 +304,23 @@ struct RadioPorts {
     radio_api::AfFollowAdapter follow;
 };
 
+/// What the front takes from the composition.
+// uses-cert: stamp GOLD 4952-7FEF-1EAA-830E
+struct FrontSeams {
+    /// The board.
+    const RadioBoardSeams& board;
+    /// The system.
+    const RadioSystemSeams& system;
+    /// Shelf of the slideshow, none without one.
+    radio::SlideShelf* slides;
+};
+
 /// What the other tasks reach the radio through, and its own loop.
-// uses-cert: stamp GOLD AE5A-6710-B352-46B3
+// uses-cert: stamp GOLD D3F1-41DA-290D-C8C0
 struct RadioFront {
-    /// Over the service.
+    /// Over the service and the seams of the board.
     RadioFront(radio::RadioService& service, RadioPace& pace,
-               const RadioSystemSeams& system, const RadioBoardSeams& board);
+               const FrontSeams& seams);
 
     /// Published DAB services.
     radio::ServiceListBox lists;

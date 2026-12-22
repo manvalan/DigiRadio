@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F2A6-3F2A-C6CB-6384
+// uses-cert: stamp-file GOLD 3CB8-C400-1431-C2F2
 /// @file
 /// The groups a RadioStack is made of.
 
@@ -54,11 +54,31 @@ RadioFollowing::RadioFollowing(radio::IAfSettingsStore& store,
 {
 }
 
-// uses-cert: stamp GOLD 816E-C45F-1E25-0574
-RadioProgramme::RadioProgramme(const core::IMonotonicClock& clock,
+// uses-cert: stamp GOLD 3F4C-E9CA-AED4-A03B
+RadioSlides::RadioSlides(radio::SlideShelf* outer,
+                         const core::IMonotonicClock& clock)
+    : shelf(outer != nullptr ? *outer : none),
+      presenter(shelf, time, clock),
+      collector(shelf, presenter, counters)
+{
+}
+
+// uses-cert: stamp GOLD 1F85-48A9-8CCA-6605
+RadioLabel::RadioLabel(radio::SlideIntake& slides)
+    : data(box, slides), job(buffer, data)
+{
+}
+
+// uses-cert: stamp GOLD 9409-053F-CCB2-0DFC
+RadioRds::RadioRds() : job(box) {}
+
+// uses-cert: stamp GOLD AB45-43A3-EDEB-3667
+RadioProgramme::RadioProgramme(radio::SlideShelf* shelf,
+                               const core::IMonotonicClock& clock,
                                radio::IFollowingWork& follow)
-    : data(box), job(buffer, data), rdsJob(rdsBox),
-      activities({job, rdsJob, follow}, clock)
+    : slides(shelf, clock),
+      dab(slides.collector),
+      activities({dab.job, fm.job, follow, slides.presenter}, clock)
 {
 }
 
@@ -70,22 +90,21 @@ RadioScanFront::RadioScanFront(RadioMailbox& mailbox, RadioPace& pace,
 {
 }
 
-// uses-cert: stamp GOLD 5B2E-67DC-62BC-DA41
+// uses-cert: stamp GOLD 07D4-D323-643E-5A38
 RadioFront::RadioFront(radio::RadioService& service, RadioPace& pace,
-                       const RadioSystemSeams& system,
-                       const RadioBoardSeams& board)
-    : mailbox(system.signals, pace.clock),
-      following(board.records.following, system.use, pace),
-      programme(pace.clock, following.controller),
-      scan(mailbox, pace, board.analog),
+                       const FrontSeams& seams)
+    : mailbox(seams.system.signals, pace.clock),
+      following(seams.board.records.following, seams.system.use, pace),
+      programme(seams.slides, pace.clock, following.controller),
+      scan(mailbox, pace, seams.board.analog),
       ports{radio_api::TunerControlAdapter{
-                {mailbox, service, lists, pace.clock, programme.box,
-                 programme.rdsBox, scan.call}},
+                {mailbox, service, lists, pace.clock, programme.dab.box,
+                 programme.fm.box, scan.call}},
             radio_api::CalibrationControlAdapter{mailbox, pace.clock,
-                                                 board.analog},
-            radio_api::AfFollowAdapter{following.box, board.analog}},
+                                                 seams.board.analog},
+            radio_api::AfFollowAdapter{following.box, seams.board.analog}},
       task({service, mailbox, lists, pace.clock, programme.activities,
-            programme.rdsBox})
+            programme.fm.box})
 {
 }
 
