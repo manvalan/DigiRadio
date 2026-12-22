@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2649-F1EA-533C-3B82
+// uses-cert: stamp-file GOLD 71E1-B2C6-8289-A829
 /// @file
 /// Composition root of the boot path: the ESP-IDF seams, the boot classes and
 /// the order in which they are wired. Each group is built from the groups
@@ -298,14 +298,14 @@ struct Bluetooth {
 /// State of the running image, the progress of its confirmation and the
 /// stable boot write, which the confirm task shares with the consent route
 /// and the health card.
-// uses-cert: stamp GOLD 0D4F-5548-CF37-CF14
+// uses-cert: stamp GOLD 3AF0-CEF6-9388-823B
 struct ConsentGate {
     /// Read-only state of the running image.
     boot_shell::IdfBootStateQuery image;
     /// Readiness published by the confirm task.
     boot::ConfirmProgress progress{image};
     /// Write that marks the boot as stable.
-    boot::StabilityRecord stability;
+    boot::StabilityRecord stability{};
 };
 
 /// What the confirmation of the image waits for, and how it is shown and
