@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BFAB-A690-A32C-2C2D
+// uses-cert: stamp-file GOLD AE55-39AE-CD0A-7A4F
 /// @file
 /// Key-value store that also writes down which keys were read, in order.
 #pragma once
@@ -17,7 +17,7 @@ namespace compose_test {
 
 /// The fake store, with the order of the reads and a read that fails on one
 /// key only.
-// uses-cert: stamp GOLD 02B8-1337-D79B-ADD6
+// uses-cert: stamp GOLD 8611-3782-1CB5-D1E7
 class RecordingStore final : public svc::IKeyValueStore {
 public:
     /// Writes the key down and answers from the fake.
@@ -47,7 +47,9 @@ public:
         return keys_;
     }
 
+    /// The values and the counters.
     station_test::FakeKeyValueStore values;
+    /// Keys whose read fails.
     std::set<std::string> broken;
 
 private:

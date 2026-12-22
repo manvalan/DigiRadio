@@ -6,5 +6,9 @@ set(srcs)
 # Start-up loads (10.9-N2).
 list(APPEND srcs "src/station_load_watch.cpp" "src/services_boot.cpp")
 
+# Adapters between the ports of the services (10.9-N3).
+list(APPEND srcs "src/analog_cycle_view.cpp" "src/chosen_volume_view.cpp"
+     "src/selector_resume.cpp" "src/standby_ledger.cpp")
+
 idf_component_register(SRCS ${srcs} INCLUDE_DIRS "include"
                        REQUIRES services services_shell core boot_core)

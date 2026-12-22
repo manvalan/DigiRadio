@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AED6-C70E-2216-D24D
+// uses-cert: stamp-file GOLD 8476-AC1D-A1D0-02DB
 /// @file
 /// The start-up loads of the services, each one on its own.
 #pragma once
@@ -23,9 +23,11 @@ struct BootStores {
 enum class LoadOutcome : std::uint8_t { Ready, Failed };
 
 /// How every load of the boot went.
-// uses-cert: stamp GOLD 5FED-B4CC-9FC7-07C9
+// uses-cert: stamp GOLD 0649-06EE-66E3-9A12
 struct BootReport {
+    /// The station list, migration included.
     LoadOutcome stations;
+    /// The playback state.
     LoadOutcome playback;
 };
 

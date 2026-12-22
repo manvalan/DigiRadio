@@ -1606,13 +1606,18 @@ add_test(NAME station_tune_endpoint_tests COMMAND station_tune_endpoint_tests)
 add_library(compose_lib
   ../components/services_shell/src/locked_playback_memory.cpp
   ../components/services_compose/src/station_load_watch.cpp
-  ../components/services_compose/src/services_boot.cpp)
+  ../components/services_compose/src/services_boot.cpp
+  ../components/services_compose/src/analog_cycle_view.cpp
+  ../components/services_compose/src/chosen_volume_view.cpp
+  ../components/services_compose/src/selector_resume.cpp
+  ../components/services_compose/src/standby_ledger.cpp)
 target_include_directories(compose_lib PUBLIC
   ../components/services_compose/include)
 target_link_libraries(compose_lib PUBLIC svc_migration_shell svc_playback
   svc_source boot_core)
 
-foreach(compose_test services_boot station_load_watch)
+foreach(compose_test services_boot station_load_watch
+    listening_adapters)
   add_executable(${compose_test}_tests
     services_compose/${compose_test}_tests.cpp)
   target_include_directories(${compose_test}_tests PRIVATE
