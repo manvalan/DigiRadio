@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4AB1-ED1B-59FD-94BD
+// uses-cert: stamp-file GOLD CCEB-F8FE-E808-4A20
 /// @file
 /// Assembly of the health report from its live and recorded sources.
 
@@ -54,13 +54,13 @@ std::expected<void, boot::BootError> BoardHealthSource::refreshSlotFacts()
 
 /// Uptime from the clock, the link and the server, the stuck flag from the
 /// heartbeats and the history flag from the guard.
-// uses-cert: stamp GOLD 912D-8A25-E8EC-F1ED
+// uses-cert: stamp GOLD 72EC-9A19-FCAC-52FD
 boot::HealthSnapshot BoardHealthSource::snapshot() const
 {
-    const std::uint32_t nowMs = live_.clock.nowMs();
-    return boot::HealthSnapshot{nowMs, live_.wifi.isConnected(),
+    const core::Instant<core::ms> now = live_.clock.now();
+    return boot::HealthSnapshot{now, live_.wifi.isConnected(),
                                 live_.http.isResponding(),
-                                live_.tasks.anyStuck(nowMs),
+                                live_.tasks.anyStuck(now),
                                 historyHealth()};
 }
 
