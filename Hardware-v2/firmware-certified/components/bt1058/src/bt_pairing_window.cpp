@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D4AB-B19E-B6D5-AF16
+// uses-cert: stamp-file GOLD 51F0-C900-9F4B-143F
 /// @file
 /// Pairing window of the BT1058.
 
@@ -11,14 +11,14 @@
 
 namespace bt1058 {
 
-// uses-cert: stamp GOLD 0142-9F9B-DED6-212A
+// uses-cert: stamp GOLD 08B2-CC06-3802-C0DE
 void BtPairingWindow::open(std::uint32_t nowMs) noexcept
 {
     openedMs_ = nowMs;
     pending_ = BtAtCommand::PairOn;
 }
 
-// uses-cert: stamp GOLD F784-6846-2A7C-605E
+// uses-cert: stamp GOLD 2600-522B-CAF2-72D8
 void BtPairingWindow::close() noexcept
 {
     if (!isOpen()) {
@@ -28,7 +28,7 @@ void BtPairingWindow::close() noexcept
     pending_ = BtAtCommand::PairOff;
 }
 
-// uses-cert: stamp GOLD 0074-C9D0-99E9-4DA7
+// uses-cert: stamp GOLD 5056-4103-B094-4CFE
 void BtPairingWindow::tick(std::uint32_t nowMs) noexcept
 {
     if (isOpen() && nowMs - *openedMs_ >= kBtPairWindowMs) {
@@ -36,16 +36,23 @@ void BtPairingWindow::tick(std::uint32_t nowMs) noexcept
     }
 }
 
-// uses-cert: stamp GOLD 3F17-1CD7-E7E8-8A3D
+// uses-cert: stamp GOLD 2454-FCB7-673E-8AEA
+void BtPairingWindow::forget() noexcept
+{
+    openedMs_.reset();
+    pending_.reset();
+}
+
+// uses-cert: stamp GOLD AC9E-CFEE-EF9D-C3D4
 void BtPairingWindow::markSent() noexcept { pending_.reset(); }
 
-// uses-cert: stamp GOLD AE2E-D10D-01BB-7AA6
+// uses-cert: stamp GOLD 267E-AEA7-E946-12C1
 bool BtPairingWindow::isOpen() const noexcept
 {
     return openedMs_.has_value();
 }
 
-// uses-cert: stamp GOLD AD56-CC59-543C-B8D8
+// uses-cert: stamp GOLD 0075-C3E0-C849-D2DE
 std::optional<BtAtCommand> BtPairingWindow::pending() const noexcept
 {
     return pending_;
