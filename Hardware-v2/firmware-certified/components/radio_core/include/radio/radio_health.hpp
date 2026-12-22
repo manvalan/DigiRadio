@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BDDD-07FD-22C3-961C
+// uses-cert: stamp-file GOLD 09BF-4DA9-3F75-B98E
 /// @file
 /// Health of the radio at one instant, as plain values.
 #pragma once
@@ -9,6 +9,7 @@
 #include "radio/dab_signal.hpp"
 #include "radio/fm_signal.hpp"
 #include "radio/radio_error.hpp"
+#include "radio/store_report.hpp"
 
 namespace radio {
 
@@ -33,9 +34,10 @@ struct RadioBoot {
     std::uint32_t durationMs = 0;
 };
 
-/// Health of the radio. With the analog side off the other members mean
-/// nothing: no one may touch the bus to fill them.
-// uses-cert: stamp GOLD 34A6-0A43-D948-2928
+/// Health of the radio. With the analog side off only the store means
+/// something: it is read from the ESP32 flash, while no one may touch the
+/// bus to fill the other members.
+// uses-cert: stamp GOLD CCD8-FC05-65F4-DEDC
 struct RadioHealth {
     /// The analog side of the board is powered.
     bool analog = false;
@@ -47,6 +49,8 @@ struct RadioHealth {
     std::optional<FmSignal> fm{};
     /// Last DAB measure, when one was taken.
     std::optional<DabSignal> dab{};
+    /// State of the image store, when it was inspected.
+    std::optional<StoreReport> store{};
 };
 
 }  // namespace radio
