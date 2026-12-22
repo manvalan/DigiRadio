@@ -653,7 +653,8 @@ add_library(dsp_core
   ../components/dsp_core/src/audio_settings.cpp
   ../components/dsp_core/src/audio_snapshot.cpp
   ../components/dsp_core/src/cell_read.cpp
-  ../components/dsp_core/src/dsp_run_state.cpp
+  ../components/dsp_core/src/core_probe.cpp
+  ../components/dsp_core/src/core_watch.cpp
   ../components/dsp_core/src/dsp_service.cpp
   ../components/dsp_core/src/dsp_task_tick.cpp
   ../components/dsp_core/src/big_endian.cpp
@@ -662,6 +663,8 @@ add_library(dsp_core
   ../components/dsp_core/src/eq_words.cpp
   ../components/dsp_core/src/eq_writer.cpp
   ../components/dsp_core/src/fixed_point.cpp
+  ../components/dsp_core/src/gated_adau_bus.cpp
+  ../components/dsp_core/src/gated_dsp_pins.cpp
   ../components/dsp_core/src/gpio_dsp_pins.cpp
   ../components/dsp_core/src/healthy_read.cpp
   ../components/dsp_core/src/i2s_option.cpp
@@ -672,6 +675,7 @@ add_library(dsp_core
   ../components/dsp_core/src/register_span.cpp
   ../components/dsp_core/src/safeload.cpp
   ../components/dsp_core/src/safeload_writer.cpp
+  ../components/dsp_core/src/snapshot_run_state.cpp
   ../components/dsp_core/src/sigma_bridge_core.cpp
   ../components/dsp_core/src/sigma_parser.cpp
   ../components/dsp_core/src/sigma_policy.cpp
@@ -689,12 +693,14 @@ add_executable(dsp_core_tests
   dsp_core/adau_registers_tests.cpp
   dsp_core/audio_controls_tests.cpp
   dsp_core/audio_mailbox_tests.cpp
+  dsp_core/core_watch_tests.cpp
   dsp_core/dsp_constants_tests.cpp
   dsp_core/dsp_service_tests.cpp
   dsp_core/dsp_task_tick_tests.cpp
   dsp_core/eq_design_tests.cpp
   dsp_core/eq_writer_tests.cpp
   dsp_core/fixed_point_tests.cpp
+  dsp_core/gated_ports_tests.cpp
   dsp_core/healthy_read_tests.cpp
   dsp_core/i2s_option_tests.cpp
   dsp_core/platform_adapters_tests.cpp
@@ -702,6 +708,7 @@ add_executable(dsp_core_tests
   dsp_core/program_loader_tests.cpp
   dsp_core/safeload_tests.cpp
   dsp_core/safeload_writer_tests.cpp
+  dsp_core/snapshot_run_state_tests.cpp
   dsp_core/sigma_bridge_tests.cpp
   dsp_core/sigma_parser_tests.cpp
   dsp_core/spi_frame_tests.cpp)

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 58CE-4F14-E467-9449
+// uses-cert: stamp-file GOLD D5D8-5970-F8F6-7EFD
 /// @file
 /// Host tests of the audio controls: volume ramp, mute and source.
 
@@ -23,7 +23,7 @@
 namespace {
 
 /// The controls on fake ports, on a chip with the export volume.
-// uses-cert: stamp GOLD 8D59-DE1D-C8B1-8233
+// uses-cert: stamp GOLD 1F7C-3551-5922-A12B
 struct Bench {
     /// Shared call log.
     dsp::fakes::CallLog log;
@@ -32,7 +32,7 @@ struct Bench {
     /// Recording delay.
     dsp::fakes::FakeDelay delay{log};
     /// Core that runs until stopped.
-    dsp::fakes::FakeRunState run;
+    dsp::fakes::FakeCoreProbe run;
     /// Controls under test.
     dsp::AudioControls controls{{bus, delay, run}};
 
