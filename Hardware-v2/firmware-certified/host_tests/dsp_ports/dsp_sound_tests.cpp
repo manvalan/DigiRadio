@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AD4F-85F3-EE45-59F7
+// uses-cert: stamp-file GOLD CC13-C5B6-A1E7-E0B7
 /// @file
 /// Host tests of the writable sound section, against a published status and
 /// against the real DSP task.
@@ -19,6 +19,7 @@
 #include "eq_test_constants.hpp"
 #include "scripted_dsp.hpp"
 #include "shown_profile.hpp"
+#include "sound_test_constants.hpp"
 #include "task_bench.hpp"
 #include "task_thread.hpp"
 
@@ -204,4 +205,20 @@ TEST(DspSoundEndToEnd, SendsNothingWithoutSupply)
     profile.eq.at(kChangedBand).gainDb = dsp_ports::test::kOtherGainDb;
     EXPECT_EQ(bench.adapter.apply(profile).error(), PortFailure::AnalogOff);
     EXPECT_FALSE(bench.mailbox.takeNext());
+}
+
+/// The levels shown are those of the chip: with them a band can be changed,
+/// and another level is refused.
+// uses-cert: stamp GOLD 01FA-FFC9-7823-D328
+TEST(DspSoundEndToEnd, ChangesABandUnderTheLevelsOfTheChip)
+{
+    LiveBench bench;
+    bench.preload(dsp::test::kSpreadCell, dsp::test::kSpreadHalfWord);
+    bench.task.tick();
+    auto wanted = changedProfile(bench);
+    EXPECT_EQ(wanted.enhancements.stereoLevel, dsp::test::kLevelHalf);
+    ASSERT_TRUE(appliedLive(bench, wanted));
+    EXPECT_TRUE(bench.sound.features.desired().eq.at(kChangedBand));
+    wanted.enhancements.stereoLevel = dsp::test::kLevelFull;
+    EXPECT_EQ(bench.adapter.apply(wanted).error(), PortFailure::Rejected);
 }
