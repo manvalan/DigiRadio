@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 74D8-E6B1-4625-A783
+// uses-cert: stamp-file GOLD F673-74ED-5EDB-91A7
 /// @file
 /// Tests of NvsServicesStore, over the fake NVS seam of the boot shell.
 
@@ -22,6 +22,13 @@ namespace {
 using boot_shell::BlobError;
 using svc::StoreError;
 using namespace services_shell_test;
+
+/// The key the tests read and write.
+constexpr svc::StoreKey kKey = svc::StoreKey::Stations;
+
+/// Longest value the store accepts, as a count of bytes.
+constexpr auto kLongestValueBytes = static_cast<std::size_t>(
+    svc_shell::kServicesBlobMaxBytes.value());
 
 /// Bytes of the test value.
 const std::vector<std::uint8_t> kValue(kValueBytes, kValueByte);
@@ -53,6 +60,16 @@ protected:
     boot_shell_test::FakeEspNvsApi nvs_;
     svc_shell::NvsServicesStore store_{nvs_};
 };
+
+// uses-cert: stamp GOLD 22B2-3745-5019-3499
+TEST(NvsKeyOf, NamesEveryKeyAsStored)
+{
+    EXPECT_STREQ(svc_shell::nvsKeyOf(svc::StoreKey::Stations), "stations");
+    EXPECT_STREQ(svc_shell::nvsKeyOf(svc::StoreKey::Playback), "playback");
+    EXPECT_STREQ(svc_shell::nvsKeyOf(svc::StoreKey::Alarms), "alarms");
+    EXPECT_STREQ(svc_shell::nvsKeyOf(svc::StoreKey::AudioProfiles),
+                 "profiles");
+}
 
 // uses-cert: stamp GOLD B281-6470-F6B4-1401
 TEST_F(NvsServicesStoreFixture, ReadsOnlyInTheServicesNamespace)
@@ -96,11 +113,11 @@ TEST_F(NvsServicesStoreFixture, AReadFaultIsAFailedRead)
     EXPECT_EQ(value.error(), StoreError::ReadFailed);
 }
 
-// uses-cert: stamp GOLD 6DBE-72F4-F785-53FE
+// uses-cert: stamp GOLD ACAC-98CF-23EC-AE7A
 TEST_F(NvsServicesStoreFixture, AStoredValueOverTheMaximumIsTooLarge)
 {
     nvs_.state.blobs.values[kStoredKey].assign(
-        svc_shell::kServicesBlobMaxBytes + 1, kValueByte);
+        kLongestValueBytes + 1, kValueByte);
 
     const auto value = store_.read(kKey);
 
@@ -123,20 +140,20 @@ TEST_F(NvsServicesStoreFixture, AWrittenValueIsCommittedInDrSvcAndReadBack)
     EXPECT_EQ(**value, kValue);
 }
 
-// uses-cert: stamp GOLD 0BDE-8D3B-4152-2F6A
+// uses-cert: stamp GOLD 982A-201E-4FCC-3EEB
 TEST_F(NvsServicesStoreFixture, AValueOfTheMaximumLengthIsStored)
 {
-    const std::vector<std::uint8_t> longest(svc_shell::kServicesBlobMaxBytes,
+    const std::vector<std::uint8_t> longest(kLongestValueBytes,
                                             kValueByte);
 
     EXPECT_TRUE(store_.write(kKey, longest).has_value());
 }
 
-// uses-cert: stamp GOLD 2B5F-3D43-C5C7-3BC9
+// uses-cert: stamp GOLD AF86-1915-3276-74D4
 TEST_F(NvsServicesStoreFixture, AValueOverTheMaximumIsRefusedUntouched)
 {
     const std::vector<std::uint8_t> tooLong(
-        svc_shell::kServicesBlobMaxBytes + 1, kValueByte);
+        kLongestValueBytes + 1, kValueByte);
 
     const auto written = store_.write(kKey, tooLong);
 

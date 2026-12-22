@@ -1,15 +1,17 @@
-// uses-cert: stamp-file GOLD C956-1CD3-AD54-28F5
+// uses-cert: stamp-file GOLD 3728-E607-5D6E-1E01
 /// @file
 /// Values of the source selection.
 #pragma once
 
 #include <cstdint>
 
+#include "core/quantity.hpp"
+
 namespace svc {
 
 /// Time the output is left to settle after the mute and before the route
-/// changes, in ms: the slew of the DSP program v5. To be confirmed by ear.
-constexpr std::uint32_t kSourceMuteSettleMs = 20;
+/// changes: the slew of the DSP program v5. To be confirmed by ear.
+constexpr core::Delay<core::ms> kSourceMuteSettle{20};
 
 /// What the BT1058 does: send the radio's sound to a speaker, or receive
 /// sound to play.

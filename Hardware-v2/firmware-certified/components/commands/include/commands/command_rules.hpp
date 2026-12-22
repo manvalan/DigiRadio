@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BA8F-0A20-CF8A-81B3
+// uses-cert: stamp-file GOLD 97AC-4531-7584-F489
 /// @file
 /// Command registry: which command may arrive over which channel.
 #pragma once
@@ -54,6 +54,8 @@ enum class CommandId : std::uint8_t {
     AnalogAutoOn,
     /// Stores that only a command powers the analog domain on.
     AnalogAutoOff,
+    /// Stores whether a battery is fitted.
+    BatteryFittedSet,
     /// Reads and compares the self boot EEPROM of the DSP; it writes nothing
     /// there, but the audio stops while it runs.
     DspEepromRead,
@@ -160,6 +162,7 @@ constexpr std::array<CommandRule, kCommandCount> kCommandTable{{
     {CommandId::AnalogOff, kBothChannels, SideEffect::AnalogPower},
     {CommandId::AnalogAutoOn, kHttpOnly, SideEffect::ConfigWrite},
     {CommandId::AnalogAutoOff, kBothChannels, SideEffect::ConfigWrite},
+    {CommandId::BatteryFittedSet, kHttpOnly, SideEffect::ConfigWrite},
     {CommandId::DspEepromRead, kHttpOnly, SideEffect::AudioControl},
     {CommandId::BoardOptionWrite, kHttpOnly, SideEffect::ConfigWrite},
     {CommandId::DspEepromWrite, kHttpOnly, SideEffect::MemoryWrite},
@@ -262,6 +265,9 @@ static_assert(allows(CommandId::AnalogAutoOn, Channel::Ble)
 static_assert(allows(CommandId::AnalogAutoOff, Channel::Ble)
                   == Verdict::Allowed,
               "AnalogAutoOff must be admitted over BLE");
+static_assert(allows(CommandId::BatteryFittedSet, Channel::Ble)
+                  == Verdict::Denied,
+              "BatteryFittedSet must not be admitted over BLE");
 static_assert(allows(CommandId::Status, Channel::Ble) == Verdict::Allowed,
               "Status must be admitted over BLE");
 static_assert(allows(CommandId::Diag, Channel::Ble) == Verdict::Allowed,

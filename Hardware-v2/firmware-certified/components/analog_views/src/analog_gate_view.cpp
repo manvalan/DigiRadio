@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FD7D-4DC3-33EF-D8CA
+// uses-cert: stamp-file GOLD 55B1-ADF5-984E-6278
 /// @file
 /// The analog gate as the other chapters see it.
 #include "analog_views/analog_gate_view.hpp"
@@ -7,7 +7,7 @@
 
 namespace analog_views {
 
-// uses-cert: stamp GOLD 42CE-85AA-2F1D-36E9
+// uses-cert: stamp GOLD 317C-DE42-CB9D-2562
 bool AnalogGateView::analogOn() const
 {
     // The gate counts in 32 bits and compares by difference, so it may wrap.
@@ -15,10 +15,10 @@ bool AnalogGateView::analogOn() const
     return gate_.mayUseAnalogPins(static_cast<std::uint32_t>(uptime));
 }
 
-// uses-cert: stamp GOLD 77F0-E959-AD86-23A3
-std::uint32_t AnalogGateView::powerCycles() const
+// uses-cert: stamp GOLD BBF3-A0CF-F9A7-0F46
+core::PowerEpoch AnalogGateView::powerEpoch() const
 {
-    return gate_.powerCycles();
+    return core::PowerEpoch::ofPowerUps(gate_.powerCycles());
 }
 
 }  // namespace analog_views

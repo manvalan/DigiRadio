@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 503D-B28E-7CD1-EAAA
+// uses-cert: stamp-file GOLD 6AB4-1AD9-50FE-AE71
 /// @file
 /// Host tests of the command registry: every command on every channel.
 
@@ -50,6 +50,7 @@ constexpr std::array<ExpectedVerdicts, commands::kCommandCount> kExpected{{
     {CommandId::AudioWrite, Verdict::Allowed, Verdict::Denied},
     {CommandId::AnalogAutoOn, Verdict::Allowed, Verdict::Denied},
     {CommandId::AnalogAutoOff, Verdict::Allowed, Verdict::Allowed},
+    {CommandId::BatteryFittedSet, Verdict::Allowed, Verdict::Denied},
     {CommandId::DspEepromRead, Verdict::Allowed, Verdict::Denied},
     {CommandId::BoardOptionWrite, Verdict::Allowed, Verdict::Denied},
     {CommandId::DspEepromWrite, Verdict::Allowed, Verdict::Denied},
@@ -213,6 +214,14 @@ TEST(CommandRules, AnalogAutoRowsStoreConfiguration)
               Verdict::Allowed);
     EXPECT_EQ(effectOf(CommandId::AnalogAutoOn), SideEffect::ConfigWrite);
     EXPECT_EQ(effectOf(CommandId::AnalogAutoOff), SideEffect::ConfigWrite);
+}
+
+// uses-cert: stamp GOLD 3B0B-530E-9001-3B23
+TEST(CommandRules, BatteryFittedIsAStoredSettingSetOverHttpOnly)
+{
+    EXPECT_EQ(commands::allows(CommandId::BatteryFittedSet, Channel::Ble),
+              Verdict::Denied);
+    EXPECT_EQ(effectOf(CommandId::BatteryFittedSet), SideEffect::ConfigWrite);
 }
 
 // The chapter 5 commands change the board, U14 or the DSP: HTTP only.
