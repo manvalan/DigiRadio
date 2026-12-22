@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F5CA-3D7E-3511-9A68
+// uses-cert: stamp-file GOLD 6707-CA6D-E326-4F0D
 /// @file
 /// Tunes the DAB band and keeps what the chip says about the ensemble.
 #pragma once
@@ -27,7 +27,7 @@ namespace radio {
 /// never on a task stack. loadServiceList() and serviceList() move a
 /// ServiceList (about 2 KB) over the stack: give the calling task at least
 /// 8 KB.
-// uses-cert: stamp GOLD 0BAA-31CC-D128-19EF
+// uses-cert: stamp GOLD A5A7-2A6C-A552-0CC5
 class DabTuner {
 public:
     /// The collaborators must outlive the tuner.
@@ -54,6 +54,10 @@ public:
     /// does not fit the buffer or is malformed; a failure leaves no list.
     [[nodiscard]] RadioStatus loadServiceList();
 
+    /// Asks whether the chip has a new service list and reads it when it
+    /// has. Ok, with the list unchanged, when there is nothing new.
+    [[nodiscard]] RadioStatus refreshServiceList();
+
     /// A copy of the services read since the last tune.
     [[nodiscard]] std::optional<ServiceList> serviceList() const noexcept;
 
@@ -66,9 +70,6 @@ public:
 private:
     /// Reads DAB_DIGRAD_STATUS and keeps what it says.
     [[nodiscard]] RadioStatus measure(StcAck ack);
-
-    /// Asks for the list and reads its SIZE, checked against the buffer.
-    [[nodiscard]] RadioResult<std::size_t> readListSize();
 
     /// Reads size bytes of list and keeps the services.
     [[nodiscard]] RadioStatus readList(std::size_t size);
