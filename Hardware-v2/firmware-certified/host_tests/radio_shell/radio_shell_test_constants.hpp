@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BD02-F2A9-CAF2-8C00
+// uses-cert: stamp-file GOLD D89A-7788-A8AF-7914
 /// @file
 /// Values the radio shell tests use.
 #pragma once
@@ -10,6 +10,9 @@ namespace radio_shell_test {
 
 /// An uptime past the range of a 32-bit millisecond counter.
 constexpr std::uint64_t kUptimePast32BitsMs = 5'000'000'000;
+
+/// Microseconds in one millisecond.
+constexpr std::uint64_t kMicrosPerMs = 1000;
 
 /// Microseconds that do not fill a millisecond.
 constexpr std::uint64_t kPartialMilliMicros = 999;

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4260-2828-7C3C-57B3
+// uses-cert: stamp-file GOLD BCAA-81E6-B920-5D2D
 /// @file
 /// Seam over the BLE stack of the maintenance link.
 #pragma once
@@ -8,6 +8,7 @@
 
 #include "ble_maint/advertising_policy.hpp"
 #include "ble_maint/password_record.hpp"
+#include "core/quantity.hpp"
 
 namespace ble_maint {
 
@@ -20,7 +21,7 @@ enum class TransportError {
 /// The BLE stack, as the service needs it: secure link set up with the SRP
 /// verifier of the record, advertising on and off. The adapter that talks to
 /// NimBLE and protocomm implements it, for the target only.
-// uses-cert: stamp GOLD AC72-EB42-3D9B-4A9B
+// uses-cert: stamp GOLD 0B0D-2DC9-8C9E-FB75
 class IBleTransport {
 public:
     /// Lets the concrete transport release its resources.
@@ -30,8 +31,9 @@ public:
     [[nodiscard]] virtual std::expected<void, TransportError> start(
         const PasswordRecord& record) = 0;
 
-    /// Advertises in the mode, every intervalMs; Off stops advertising.
-    virtual void advertise(AdvertisingMode mode, std::uint32_t intervalMs) = 0;
+    /// Advertises in the mode, once per interval; Off stops advertising.
+    virtual void advertise(AdvertisingMode mode,
+                           core::Delay<core::ms> interval) = 0;
 
     /// Stops the link and the advertising.
     virtual void stop() = 0;

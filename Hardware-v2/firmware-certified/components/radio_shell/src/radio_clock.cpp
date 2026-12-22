@@ -1,10 +1,12 @@
-// uses-cert: stamp-file GOLD BEB6-824B-292F-FCD9
+// uses-cert: stamp-file GOLD 7689-2B9E-BE72-EEA3
 /// @file
 /// Conversion of the timer reading into the uptime of the radio code.
 
 #include "radio_shell/radio_clock.hpp"
 
-#include "boot_shell/esp_constants.hpp"
+#include <cstdint>
+
+#include "core/quantity.hpp"
 
 namespace radio_shell {
 
@@ -14,10 +16,13 @@ RadioClock::RadioClock(const boot_shell::IEspClockApi& timer) noexcept
 {
 }
 
-// uses-cert: stamp GOLD BAB3-E58E-6E55-A030
+// uses-cert: stamp GOLD A53F-C4C9-57B2-907A
 std::uint64_t RadioClock::nowMs() const
 {
-    return timer_.microsSinceBoot() / boot_shell::kMicrosPerMilli;
+    const core::Delay<core::us> elapsed{
+        static_cast<std::int64_t>(timer_.microsSinceBoot())};
+    return static_cast<std::uint64_t>(
+        core::truncateTo<core::ms>(elapsed).value());
 }
 
 }  // namespace radio_shell

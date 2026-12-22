@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 46D4-8970-1A9C-BF84
+// uses-cert: stamp-file GOLD AA4B-FC73-9EC5-AF5D
 /// @file
 /// The whole radio over the seams of the board.
 
@@ -25,11 +25,11 @@ RadioStack::RadioStack(const RadioBoardSeams& board,
 {
 }
 
-// uses-cert: stamp GOLD 69D5-615E-AD49-C141
+// uses-cert: stamp GOLD BA22-4137-7CC4-76B0
 std::expected<void, boot::BootError> RadioStack::start()
 {
     const auto registered =
-        system_.monitor.registerTask(kRadioTaskId, system_.uptime.nowMs());
+        system_.monitor.registerTask(kRadioTaskId, system_.uptime.now());
     if (!registered) {
         return std::unexpected(boot::BootError::TaskStartFailed);
     }

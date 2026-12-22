@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9AAA-CFDC-33C3-AAD0
+// uses-cert: stamp-file GOLD FDFF-B1D5-0349-1E8A
 /// @file
 /// Host tests of the beating pause: the longest silence of a cold tune.
 
@@ -17,6 +17,10 @@
 namespace {
 
 using radio_test::FakeRadioTime;
+
+/// The watchdog timeout in the unit of the fake clock.
+constexpr auto kWatchdogMs =
+    static_cast<std::uint64_t>(boot::kHeartbeatTimeout.value());
 
 /// Watchdog that keeps the longest silence.
 // uses-cert: stamp GOLD 6890-A365-DD03-77F2
@@ -132,7 +136,7 @@ TEST(BeatingDelay, WaitsThenBeats)
     EXPECT_EQ(alive.longestMs(), radio_test::kPauseMs);
 }
 
-// uses-cert: stamp GOLD 2227-5477-9818-32AE
+// uses-cert: stamp GOLD DDA2-2CDD-27BE-D252
 TEST(BeatingDelay, AColdDabTuneNeverStaysSilentForTheTimeout)
 {
     ColdTune rig;
@@ -141,11 +145,11 @@ TEST(BeatingDelay, AColdDabTuneNeverStaysSilentForTheTimeout)
         *radio::DabChannel::fromIndex(radio_test::kLastIndex)});
     ASSERT_FALSE(status.outcome.has_value());
     EXPECT_EQ(status.outcome.error(), radio::RadioError::Timeout);
-    EXPECT_GT(rig.bench.time.nowMs(), boot::kHeartbeatTimeoutMs);
-    EXPECT_LT(rig.wires.pause.alive.longestMs(), boot::kHeartbeatTimeoutMs);
+    EXPECT_GT(rig.bench.time.nowMs(), kWatchdogMs);
+    EXPECT_LT(rig.wires.pause.alive.longestMs(), kWatchdogMs);
 }
 
-// uses-cert: stamp GOLD BAB2-8683-CF85-1EF5
+// uses-cert: stamp GOLD EA6C-52F4-08E2-D121
 TEST(BeatingDelay, ACrystalMeasureBeatsDuringItsWaits)
 {
     ColdTune rig;
@@ -156,8 +160,8 @@ TEST(BeatingDelay, ACrystalMeasureBeatsDuringItsWaits)
             *radio::FmFrequency::fromKHz(radio_test::kFirstStationKhz),
             std::nullopt, radio::ListeningPolicy::Keep}});
     ASSERT_TRUE(status.calibration && status.calibration->has_value());
-    EXPECT_GT(rig.bench.time.nowMs(), boot::kHeartbeatTimeoutMs);
-    EXPECT_LT(rig.wires.pause.alive.longestMs(), boot::kHeartbeatTimeoutMs);
+    EXPECT_GT(rig.bench.time.nowMs(), kWatchdogMs);
+    EXPECT_LT(rig.wires.pause.alive.longestMs(), kWatchdogMs);
 }
 
 }  // namespace

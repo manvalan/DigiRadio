@@ -1,10 +1,12 @@
-// uses-cert: stamp-file GOLD 758D-A827-6B67-FC91
+// uses-cert: stamp-file GOLD 882B-933D-BEEE-2F38
 /// @file
 /// Length limits of Wi-Fi credentials, from the IEEE 802.11 and WPA2 rules.
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+
+#include "core/quantity.hpp"
 
 namespace boot {
 
@@ -17,29 +19,29 @@ constexpr std::size_t kWifiPassphraseMinBytes = 8;
 /// Longest WPA2 passphrase in bytes.
 constexpr std::size_t kWifiPassphraseMaxBytes = 63;
 
-/// Longest time a Wi-Fi scan takes, in milliseconds, as seen in the emulator
-/// (about 2.4 s); to be confirmed on the board.
-constexpr std::uint32_t kWifiScanDurationMs = 2500;
+/// Longest time a Wi-Fi scan takes, as seen in the emulator (about 2.4 s); to
+/// be confirmed on the board.
+constexpr core::Delay<core::ms> kWifiScanDuration{2500};
 
-/// First wait before a reconnection attempt, in milliseconds. Longer than a
+/// First wait before a reconnection attempt. Longer than a
 /// scan, so that a retry never restarts a scan that is still running.
-constexpr std::uint32_t kReconnectBaseDelayMs = 5000;
+constexpr core::Delay<core::ms> kReconnectBaseDelay{5000};
 
-/// Longest wait between two reconnection attempts, in milliseconds.
-constexpr std::uint32_t kReconnectMaxDelayMs = 60000;
+/// Longest wait between two reconnection attempts.
+constexpr core::Delay<core::ms> kReconnectMaxDelay{60000};
 
 /// Factor by which each failed attempt lengthens the next wait.
 constexpr std::uint32_t kReconnectGrowthFactor = 2;
 
-/// Grace after the first join, in milliseconds: the first sample that finds
+/// Grace after the first join: the first sample that finds
 /// no address does not count as a failed attempt before it ends, because
 /// the association and the DHCP lease of a first join take a few seconds.
-constexpr std::uint32_t kWifiFirstJoinGraceMs = 15000;
+constexpr core::Delay<core::ms> kWifiFirstJoinGrace{15000};
 
 /// Transmit power of the station, in quarter dBm units: 68 is 17 dBm.
 constexpr std::int8_t kWifiTxPowerQuarterDbm = 68;
 
-static_assert(kReconnectBaseDelayMs <= kReconnectMaxDelayMs,
+static_assert(kReconnectBaseDelay <= kReconnectMaxDelay,
               "the first reconnection wait must not exceed the cap");
 
 }  // namespace boot

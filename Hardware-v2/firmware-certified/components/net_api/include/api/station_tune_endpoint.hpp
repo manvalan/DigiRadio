@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 114D-080C-B62B-3FB4
+// uses-cert: stamp-file GOLD 6DFB-A7A8-8524-4A0E
 /// @file
 /// The recall of a saved station.
 #pragma once
@@ -6,32 +6,29 @@
 #include <cstddef>
 
 #include "api/command_gate.hpp"
-#include "api/station_recall.hpp"
-#include "api/tuner_control.hpp"
+#include "api/station_recaller.hpp"
 #include "boot/endpoint.hpp"
 #include "svc/station_store_port.hpp"
 
 namespace api {
 
-/// POST /api/stations/tune with {"index":N}: tunes the station at that
-/// position and, for a DAB station that names its programme, plays it. 200
+/// POST /api/stations/tune with {"index":N}: has the station at that
+/// position recalled by StationRecaller. 200
 /// {"status":"tuned"}; 400 for a bad body, 404 not_found past the end of the
 /// list, 503 while the list is not loaded, 500 when the tuner fails (see
-/// api/station_answers.hpp). A failed play leaves the tuner on the ensemble.
-///
-/// The one handler that calls its port twice, tune then play, each bounded
-/// by kPortReplyTimeoutMs: at worst it takes twice that.
+/// api/station_answers.hpp).
 ///
 /// Unlike the legacy firmware it applies no audio profile and does not
 /// remember the position as the last one recalled.
-// uses-cert: stamp GOLD 7470-D756-27B0-66E9
+// uses-cert: stamp GOLD 54F5-9CD8-0352-A19C
 class StationTuneEndpoint final : public boot::IEndpoint {
 public:
-    /// Uses the ports and the gate, which must outlive the endpoint.
-    // uses-cert: stamp GOLD 7D86-25A8-D73B-22BD
-    StationTuneEndpoint(svc::IStationStore &stations, ITunerControl &tuner,
-        const ICommandGate &gate) noexcept
-        : stations_(stations), tuner_(tuner), gate_(gate)
+    /// Uses the port, the recaller and the gate, which must outlive the
+    /// endpoint.
+    // uses-cert: stamp GOLD F770-9CCF-B0C5-9F48
+    StationTuneEndpoint(svc::IStationStore &stations,
+        StationRecaller &recaller, const ICommandGate &gate) noexcept
+        : stations_(stations), recaller_(recaller), gate_(gate)
     {
     }
 
@@ -41,11 +38,9 @@ public:
 
 private:
     [[nodiscard]] boot::HttpResponse recall(std::size_t index);
-    [[nodiscard]] std::expected<void, PortFailure> perform(
-        const StationRecall &recall);
 
     svc::IStationStore &stations_;
-    ITunerControl &tuner_;
+    StationRecaller &recaller_;
     const ICommandGate &gate_;
 };
 

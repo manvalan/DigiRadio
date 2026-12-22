@@ -1,9 +1,9 @@
-// uses-cert: stamp-file GOLD 6CA0-44FB-D280-A7B8
+// uses-cert: stamp-file GOLD 3A39-7875-49B4-C3B6
 /// @file
 /// The groups a RadioStack is made of.
 #pragma once
 
-#include "boot/clock.hpp"
+#include "core/monotonic_clock.hpp"
 #include "boot/heartbeat_monitor.hpp"
 #include "boot/run_condition.hpp"
 #include "boot_shell/esp_clock_api.hpp"
@@ -72,12 +72,12 @@ struct RadioBoardSeams {
 };
 
 /// Time and tasks. All must outlive the stack.
-// uses-cert: stamp GOLD 3AD2-672B-9D36-C429
+// uses-cert: stamp GOLD 7E8E-995A-3948-1D5F
 struct RadioSystemSeams {
     /// Timer of the uptime, on 64 bits.
     const boot_shell::IEspClockApi& timer;
     /// Uptime of the board, the one the analog side was powered on.
-    const boot::IClock& uptime;
+    const core::IMonotonicClock& uptime;
     /// Ticks of the RTOS.
     IRtosTickApi& ticks;
     /// Signals of the mailbox.
