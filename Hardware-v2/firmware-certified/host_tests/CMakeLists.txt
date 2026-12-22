@@ -734,6 +734,7 @@ add_library(dsp_core
   ../components/dsp_core/src/meter_level.cpp
   ../components/dsp_core/src/level_meter.cpp
   ../components/dsp_core/src/meter_probe_job.cpp
+  ../components/dsp_core/src/spdif_probe_job.cpp
   ../components/dsp_core/src/compressor.cpp
   ../components/dsp_core/src/compressor_setup.cpp
   ../components/dsp_core/src/toslink_delay_control.cpp
@@ -845,6 +846,7 @@ add_executable(dsp_core_tests
   dsp_core/level_meter_tests.cpp
   dsp_core/request_slot_tests.cpp
   dsp_core/meter_probe_job_tests.cpp
+  dsp_core/spdif_probe_job_tests.cpp
   dsp_core/path_state_tests.cpp
   dsp_core/i2s_option_tests.cpp
   dsp_core/net_address_tests.cpp
@@ -3238,7 +3240,8 @@ add_library(audio_test
   ../components/audio_test/src/verdict.cpp
   ../components/audio_test/src/radio_line.cpp
   ../components/audio_test/src/bt_line.cpp
-  ../components/audio_test/src/esp32_lines.cpp)
+  ../components/audio_test/src/esp32_lines.cpp
+  ../components/audio_test/src/toslink_line.cpp)
 target_include_directories(audio_test PUBLIC
   ../components/audio_test/include ../components/radio_api/include
   ../components/bt1058/include ../components/audio_io/include
@@ -3248,7 +3251,8 @@ target_link_libraries(audio_test PUBLIC core dsp_core)
 add_executable(audio_test_tests
   audio_test/radio_line_tests.cpp
   audio_test/bt_line_tests.cpp
-  audio_test/esp32_line_tests.cpp)
+  audio_test/esp32_line_tests.cpp
+  audio_test/toslink_line_tests.cpp)
 target_include_directories(audio_test_tests PRIVATE
   ${CMAKE_CURRENT_SOURCE_DIR}/audio_test)
 target_link_libraries(audio_test_tests PRIVATE audio_test GTest::gtest_main)

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 35EA-4F91-545D-7EB2
+// uses-cert: stamp-file GOLD E068-4D31-8965-9E82
 /// @file
 /// The line probe over the DSP task.
 #pragma once
@@ -20,15 +20,24 @@ struct DspLink {
     const dsp::AudioSnapshot& snapshot;
 };
 
-/// Measures go through the slot of the MeterProbeJob, commands through the
+/// The slots of the two probe jobs. Both must outlive the probe.
+// uses-cert: stamp GOLD F25B-40D5-EFB5-7914
+struct ProbeSlots {
+    /// Of the MeterProbeJob.
+    dsp::ProbeSlot& meter;
+    /// Of the SpdifProbeJob.
+    dsp::SpdifSlot& spdif;
+};
+
+/// Measures go through the slots of the probe jobs, commands through the
 /// mailbox. It never touches the bus.
-// uses-cert: stamp GOLD 1888-30EA-83EF-8928
+// uses-cert: stamp GOLD 97E0-E689-275C-FF7B
 class DspLineProbe final : public dsp::IDspLineProbe {
 public:
-    /// The link and the slot must outlive the probe.
-    // uses-cert: stamp GOLD 69BA-45E5-D3CD-6F97
-    DspLineProbe(DspLink link, dsp::ProbeSlot& slot) noexcept
-        : link_(link), slot_(slot) {}
+    /// The link and the slots must outlive the probe.
+    // uses-cert: stamp GOLD 64CF-C9AE-6D59-F3FA
+    DspLineProbe(DspLink link, ProbeSlots slots) noexcept
+        : link_(link), slots_(slots) {}
 
     /// From the status published last.
     [[nodiscard]] std::expected<dsp::DspRestorePoint, dsp::DspBlocked>
@@ -43,6 +52,10 @@ public:
         dsp::ProbeSlot::Ticket ticket,
         core::Delay<core::ms> timeout) override;
 
+    /// Posts the check in the other slot and waits for it.
+    [[nodiscard]] std::expected<dsp::SpdifState, dsp::ProbeError> checkSpdif(
+        core::Delay<core::ms> timeout) override;
+
     /// Sends the SelectTestSignal path command.
     [[nodiscard]] std::expected<void, dsp::ProbeError> setTestSignal(
         dsp::TestSignal signal) override;
@@ -55,7 +68,7 @@ private:
     std::expected<void, dsp::ProbeError> send(const dsp::PathCommand& wanted);
 
     DspLink link_;
-    dsp::ProbeSlot& slot_;
+    ProbeSlots slots_;
 };
 
 }  // namespace dsp_ports

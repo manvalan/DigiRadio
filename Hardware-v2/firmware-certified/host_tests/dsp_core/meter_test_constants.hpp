@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9FF1-F852-CEEC-629C
+// uses-cert: stamp-file GOLD 880D-5D49-A0A0-56CD
 /// @file
 /// Words and levels of the meter tests. Values only.
 #pragma once
@@ -53,5 +53,17 @@ namespace dsp::meter_test {
 constexpr std::chrono::milliseconds kStart{1000};
 constexpr std::chrono::milliseconds kAfter{600};
 constexpr std::chrono::milliseconds kAlmost{599};
+
+}  // namespace dsp::meter_test
+
+namespace dsp::meter_test {
+
+/// The S/PDIF transmitter registers and what the export v5 writes in them.
+constexpr std::uint16_t kPowerEnable1 = 0xF051;
+constexpr std::uint16_t kSpdifTxInput = 0xF1C0;
+constexpr std::uint16_t kSpdifTxEnable = 0xF690;
+constexpr std::uint16_t kTxPowered = 0x0004;
+constexpr std::uint16_t kTxFromDsp = 0x0001;
+constexpr std::uint16_t kTxOn = 0x0001;
 
 }  // namespace dsp::meter_test

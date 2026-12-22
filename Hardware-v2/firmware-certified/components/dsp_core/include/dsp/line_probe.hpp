@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5075-C481-1CF9-9DA1
+// uses-cert: stamp-file GOLD 45CA-4EFE-CE5F-98F9
 /// @file
 /// What a test of the audio lines asks of the DSP, from outside its task.
 #pragma once
@@ -10,6 +10,7 @@
 #include "core/unit_ranges.hpp"
 #include "dsp/meter_probe.hpp"
 #include "dsp/sound_modes.hpp"
+#include "dsp/spdif_probe.hpp"
 
 namespace dsp {
 
@@ -37,7 +38,7 @@ struct DspRestorePoint {
 
 /// Port to the meters and the test signals of the running program. No
 /// method may be called from the DSP task.
-// uses-cert: stamp GOLD 7388-09C0-7148-CEE0
+// uses-cert: stamp GOLD A855-A3BB-D5A0-4514
 class IDspLineProbe {
 public:
     /// Lets the concrete probe release its resources.
@@ -55,6 +56,10 @@ public:
     /// Waits for an armed measure.
     [[nodiscard]] virtual std::expected<StereoLevel, ProbeError> collect(
         ProbeSlot::Ticket ticket, core::Delay<core::ms> timeout) = 0;
+
+    /// Asks the DSP task for the state of the S/PDIF transmitter.
+    [[nodiscard]] virtual std::expected<SpdifState, ProbeError> checkSpdif(
+        core::Delay<core::ms> timeout) = 0;
 
     /// Plays the programme or a test signal.
     [[nodiscard]] virtual std::expected<void, ProbeError> setTestSignal(

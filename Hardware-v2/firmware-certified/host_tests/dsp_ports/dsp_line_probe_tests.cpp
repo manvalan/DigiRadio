@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A09F-A01A-6952-7CB6
+// uses-cert: stamp-file GOLD D1B6-6EF3-7186-E447
 /// @file
 /// The line probe over the DSP task: slot, mailbox and status.
 
@@ -25,7 +25,7 @@ dsp::ProbeRequest request()
         core::Delay<core::ms>{0}};
 }
 
-// uses-cert: stamp GOLD 4671-3177-41F8-4C84
+// uses-cert: stamp GOLD 5027-90EB-1318-51FC
 class DspLineProbeTest : public ::testing::Test {
 protected:
     /// Publishes a running chip with this volume.
@@ -50,7 +50,8 @@ protected:
     dsp::AudioMailbox mailbox_;
     dsp::AudioSnapshot snapshot_;
     dsp::ProbeSlot slot_;
-    dsp_ports::DspLineProbe probe_{{mailbox_, snapshot_}, slot_};
+    dsp::SpdifSlot spdif_;
+    dsp_ports::DspLineProbe probe_{{mailbox_, snapshot_}, {slot_, spdif_}};
 };
 
 // uses-cert: stamp GOLD 7AF2-1B81-14C7-0738
@@ -135,6 +136,20 @@ TEST_F(DspLineProbeTest, CollectTellsATimeoutFromAChipError)
     const auto pending = slot_.take();
     slot_.answer(pending->ticket, std::unexpected(dsp::DspError::Spi));
     EXPECT_EQ(probe_.collect(*broken, kLongWait).error(), ProbeError::Dsp);
+}
+
+// uses-cert: stamp GOLD AF0E-C8A4-9BB1-C796
+TEST_F(DspLineProbeTest, AsksTheDspTaskForTheTransmitterRegisters)
+{
+    std::jthread task([this](const std::stop_token& stop) {
+        while (!stop.stop_requested()) {
+            if (const auto pending = spdif_.take()) {
+                spdif_.answer(pending->ticket, dsp::SpdifState::Different);
+            }
+            std::this_thread::yield();
+        }
+    });
+    EXPECT_EQ(probe_.checkSpdif(kLongWait), dsp::SpdifState::Different);
 }
 
 }  // namespace

@@ -55,6 +55,7 @@ idf_component_register(SRCS
     "src/meter_level.cpp"
     "src/level_meter.cpp"
     "src/meter_probe_job.cpp"
+    "src/spdif_probe_job.cpp"
     "src/i2s_option.cpp"
     "src/output_mute.cpp"
     "src/path_controls.cpp"

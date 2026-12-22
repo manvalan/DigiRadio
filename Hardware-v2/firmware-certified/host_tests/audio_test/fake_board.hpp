@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 21D8-16DE-DDE6-0598
+// uses-cert: stamp-file GOLD F215-F8A5-4CAC-A2A7
 /// @file
 /// A radio made of fakes of every port of the audio test. The meters read
 /// what the fake sources really play, so a test checks the order of the
@@ -107,12 +107,14 @@ private:
 };
 
 /// What a test makes the DSP do.
-// uses-cert: stamp GOLD 2A0A-1E61-D919-239E
+// uses-cert: stamp GOLD D8E0-50CD-F231-1E29
 struct ProbeScript {
     /// Set to refuse the restore point.
     std::optional<dsp::DspBlocked> blocked;
     /// Set to fail every measure.
     std::optional<dsp::ProbeError> measureError;
+    /// What the transmitter registers hold.
+    dsp::SpdifState spdif = dsp::SpdifState::AsProgrammed;
     /// Set to fail every command that changes the sound.
     std::optional<dsp::ProbeError> commandError;
     /// Level of a meter whose source plays.
@@ -124,7 +126,7 @@ struct ProbeScript {
 };
 
 /// The DSP: its meters follow the sound.
-// uses-cert: stamp GOLD 1036-9640-AE3E-D1F8
+// uses-cert: stamp GOLD 0ADF-06A0-676D-1288
 class FakeLineProbe final : public dsp::IDspLineProbe {
 public:
     /// Listens to the sound.
@@ -169,6 +171,17 @@ public:
         const auto level =
             heard(asked.back().meter.left) ? script.loud : script.quiet;
         return dsp::StereoLevel{level, level};
+    }
+
+    /// The registers, unless measures are failing.
+    // uses-cert: stamp GOLD 9634-0589-E9A6-64DE
+    std::expected<dsp::SpdifState, dsp::ProbeError> checkSpdif(
+        core::Delay<core::ms>) override
+    {
+        if (script.measureError) {
+            return std::unexpected(*script.measureError);
+        }
+        return script.spdif;
     }
 
     /// Changes what plays.
