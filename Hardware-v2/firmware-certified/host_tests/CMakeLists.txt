@@ -11,6 +11,10 @@ FetchContent_Declare(googletest
   GIT_TAG 52eb8108c5bdec04579160ae17225d66034bd723)
 FetchContent_MakeAvailable(googletest)
 
+# The IDF build fails on omitted members; fail here too (googletest is above,
+# so it keeps its own flags).
+add_compile_options(-Wextra -Werror=missing-field-initializers)
+
 add_library(core
   ../components/core/src/identity.cpp
   ../components/core/src/firmware_version.cpp
