@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 820B-7496-7F32-E96B
+// uses-cert: stamp-file GOLD 32AA-4550-9D79-E677
 /// @file
 /// Host tests of the order of the DSP start-up: download, compressor curve,
 /// wanted equalizer, Running, and only then volume and unmute.
@@ -11,6 +11,7 @@
 #include <span>
 #include <vector>
 
+#include "dsp/cell_read.hpp"
 #include "dsp_test_constants.hpp"
 #include "eq_test_constants.hpp"
 #include "safeload_log.hpp"
@@ -93,6 +94,28 @@ TEST(StartupOrder, CurveThenEqualizerThenRunningThenVolume)
     const auto after = dsp::test::loadedCells(bench.board.bus);
     EXPECT_TRUE(std::any_of(
         after.begin() + starting.size(), after.end(), isVolume));
+}
+
+/// A new download overwrites the bands the chip held: they are written
+/// again, although no tick saw the chip away and marked them.
+// uses-cert: stamp GOLD E5E0-6FF2-3147-AAB6
+TEST(StartupOrder, ANewDownloadGetsTheAppliedBandsAgain)
+{
+    TaskBench bench;
+    wantOneBand(bench);
+    const auto cell =
+        dsp::test::kEqBases.at(dsp::test::kFirstProfileStage);
+    ASSERT_EQ(dsp::readCellWord(bench.board.bus, cell).value(),
+              dsp::test::kRefWords.front());
+    bench.board.power.switchOff();
+    bench.step();
+    // Stands for the factory word, which the fake's download leaves out.
+    bench.preload(cell, 0);
+    bench.board.power.switchOn();
+    bench.step();
+    ASSERT_EQ(bench.service.state(), dsp::DspState::Running);
+    EXPECT_EQ(dsp::readCellWord(bench.board.bus, cell).value(),
+              dsp::test::kRefWords.front());
 }
 
 /// A band that cannot be written leaves the start-up good.

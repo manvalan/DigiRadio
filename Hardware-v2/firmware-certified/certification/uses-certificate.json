@@ -28,7 +28,7 @@
       "gold": 1836
     },
     "function": {
-      "gold": 7361
+      "gold": 7362
     }
   },
   "failures": {},
@@ -247263,11 +247263,11 @@
       "language": "cpp",
       "lines": [
         2,
-        107
+        131
       ],
-      "sha256": "4630317829c440d10ad69821671e8c1598939870f6089a614614f862e1d287ea",
+      "sha256": "3c14fa29afa443853ae95db803a38aaa481e6d1f27c04b1d12cd12f6013e7b6c",
       "metrics": {
-        "length_lines": 101,
+        "length_lines": 123,
         "max_line_width": 77,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -247278,7 +247278,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "820B-7496-7F32-E96B",
+      "stamp": "32AA-4550-9D79-E677",
       "children": [
         {
           "kind": "function",
@@ -247286,8 +247286,8 @@
           "path": "host_tests/dsp_core/startup_order_tests.cpp",
           "language": "cpp",
           "lines": [
-            27,
-            31
+            28,
+            32
           ],
           "sha256": "9733ae8c4435e91be4fdcb7b864c4503d7c859df901080d9604e1db0096f7be4",
           "metrics": {
@@ -247321,8 +247321,8 @@
           "path": "host_tests/dsp_core/startup_order_tests.cpp",
           "language": "cpp",
           "lines": [
-            35,
-            39
+            36,
+            40
           ],
           "sha256": "0639076b6477f329bfa95a8b25efed5259f891ce627fc5c3bce71c898f902dd4",
           "metrics": {
@@ -247356,8 +247356,8 @@
           "path": "host_tests/dsp_core/startup_order_tests.cpp",
           "language": "cpp",
           "lines": [
-            43,
-            47
+            44,
+            48
           ],
           "sha256": "34bd2dd62049bd9608c50c8bc6c4f796a649ce752772f306602ee2f33ee88e2f",
           "metrics": {
@@ -247391,8 +247391,8 @@
           "path": "host_tests/dsp_core/startup_order_tests.cpp",
           "language": "cpp",
           "lines": [
-            50,
-            59
+            52,
+            61
           ],
           "sha256": "daeb113ec60ec10d3d9cb0108012db1028cea4041eb1751fb8c63de32889c40e",
           "metrics": {
@@ -247426,8 +247426,8 @@
           "path": "host_tests/dsp_core/startup_order_tests.cpp",
           "language": "cpp",
           "lines": [
-            62,
-            67
+            65,
+            70
           ],
           "sha256": "c6f1ca38c6e199cd072ca6f24a4d5adf4a9dca4a1354dd1754ba44d0398edd45",
           "metrics": {
@@ -247461,8 +247461,8 @@
           "path": "host_tests/dsp_core/startup_order_tests.cpp",
           "language": "cpp",
           "lines": [
-            74,
-            94
+            77,
+            97
           ],
           "sha256": "74b8297f64229b16c4001687143d3f28fc64274f4ff4f031bf737e28896cc3ee",
           "metrics": {
@@ -247492,12 +247492,47 @@
         },
         {
           "kind": "function",
+          "name": "TEST(StartupOrder,ANewDownloadGetsTheAppliedBandsAgain)",
+          "path": "host_tests/dsp_core/startup_order_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            101,
+            118
+          ],
+          "sha256": "c0b0d342cf0187e519069f14afb4ac33c83fc6c230204fee9e6d26213b8dd9da",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 18,
+            "max_line_width": 73,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "E5E0-6FF2-3147-AAB6",
+          "children": []
+        },
+        {
+          "kind": "function",
           "name": "TEST(StartupOrder,AFailedBandDoesNotFailTheStart)",
           "path": "host_tests/dsp_core/startup_order_tests.cpp",
           "language": "cpp",
           "lines": [
-            98,
-            107
+            122,
+            131
           ],
           "sha256": "3fcb150a391ad0037cd4022872cb55a5e1aba3fefe2eedfb75950a66b3a0c758",
           "metrics": {
@@ -352403,5 +352438,5 @@
       ]
     }
   ],
-  "certificate_id": "6A65-780C-C359-6974"
+  "certificate_id": "47F5-AF94-0ACB-3AA6"
 }
