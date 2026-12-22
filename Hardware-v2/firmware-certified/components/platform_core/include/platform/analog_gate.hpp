@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3B4A-33EC-8B94-481F
+// uses-cert: stamp-file GOLD C6FB-DA41-16B6-F3C9
 /// @file
 /// Keeps the ESP32 pins wired to the analog domain floating while it is off.
 #pragma once
@@ -6,10 +6,10 @@
 #include <algorithm>
 #include <array>
 #include <cstddef>
-#include <cstdint>
 #include <mutex>
 
 #include "core/gpio_number.hpp"
+#include "core/point.hpp"
 #include "core/power_epoch.hpp"
 #include "platform/analog_pins.hpp"
 #include "platform/board_constants.hpp"
@@ -56,7 +56,7 @@ static_assert(!containsPin(kAnalogDomainPins, kPinBootButton));
 /// const queries meanwhile; they do not wait. The grant of mayUseAnalogPins
 /// is withdrawn before the first pin floats, but a task already between
 /// asking and driving a pin is not waited for.
-// uses-cert: stamp GOLD 3207-860E-C6AF-BBD5
+// uses-cert: stamp GOLD 0B2F-E7C4-7D28-6B5A
 class AnalogGate {
 public:
     /// Takes the power switch and the analog pins. The pins and the switch
@@ -88,7 +88,7 @@ public:
     /// off.
     /// A success says whether this call powered the domain on.
     [[nodiscard]] PlatformResult<PowerChange> enableAnalog(
-        const ExplicitCommand& command, std::uint32_t nowMs);
+        const ExplicitCommand& command, core::Instant<core::ms> now);
 
     /// Refuses every power-on until unlockAfterOta. Call it before shutting
     /// the domain down for an OTA.
@@ -110,7 +110,8 @@ public:
 
     /// True when the analog domain is on and settled, and the pins were not
     /// floated since the latest power-on command.
-    [[nodiscard]] bool mayUseAnalogPins(std::uint32_t nowMs) const noexcept;
+    [[nodiscard]] bool mayUseAnalogPins(
+        core::Instant<core::ms> now) const noexcept;
 
     /// The epoch of the analog supply: a new one at every change from off
     /// to on. A driver that sees it change knows its chip lost power and
@@ -121,7 +122,7 @@ private:
     /// Floats every analog pin before a power-on from off, then asks the
     /// switch. An already powered domain keeps its pins.
     [[nodiscard]] PlatformResult<PowerChange> raise(
-        const ExplicitCommand& command, std::uint32_t nowMs);
+        const ExplicitCommand& command, core::Instant<core::ms> now);
 
     PowerRails& rails_;
     AnalogPins analogPins_;

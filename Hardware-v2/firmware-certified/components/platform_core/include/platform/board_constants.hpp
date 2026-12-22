@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C1B8-3652-DFC0-8940
+// uses-cert: stamp-file GOLD 7924-CC35-254B-E1EA
 /// @file
 /// Pin numbers, bus addresses and probe limits of the DigiRadio v2 board.
 /// This file holds values only, so that every number has one name.
@@ -118,11 +118,6 @@ inline constexpr std::array<core::GpioNumber, 26> kProbeAllowedPins{
 
 /// Time after ENABLE_ANALOG goes high before the analog pins may be driven.
 constexpr core::Delay<core::ms> kAnalogSettle{100};
-
-/// Elapsed time, in milliseconds, from which a difference of two clock
-/// readings means the later one was taken before power-on: half the range
-/// of the 32-bit clock.
-constexpr std::uint32_t kAnalogBeforePowerOnMs = 0x80000000U;
 
 /// Number of ESP32 pins the schematic wires to the analog domain.
 constexpr std::size_t kAnalogDomainPinCount = 18;

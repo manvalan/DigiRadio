@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0D89-073B-7343-204A
+// uses-cert: stamp-file GOLD 553E-CC05-C9DA-68DD
 /// @file
 /// Host tests of the automatic power-on: policy, preset token and control.
 
@@ -11,6 +11,7 @@
 #include "commands/command_dispatcher.hpp"
 #include "fake_analog_preference.hpp"
 #include "gate_rig.hpp"
+#include "../instant_at.hpp"
 #include "person_command.hpp"
 #include "power/analog_auto_policy.hpp"
 #include "power/analog_control.hpp"
@@ -32,6 +33,8 @@ constexpr std::uint32_t kBootMs = 1;
 constexpr auto kDelayMs =
     static_cast<std::uint32_t>(power::kAnalogAutoDelay.value());
 constexpr std::uint32_t kReadyMs = kBootMs + kDelayMs;
+/// The same time, as the control reads it.
+constexpr auto kReady = test_time::at(core::Delay<core::ms>{kReadyMs});
 
 /// Outcome of a start-up that configured the charger.
 const platform::PlatformResult<power::StartupReport> kBootOk{
@@ -72,21 +75,23 @@ struct AutoRig {
 /// Whether a control can be asked to power on without a token.
 template <typename T>
 concept PowersWithoutToken =
-    // uses-cert: stamp GOLD D0FB-C736-C8C3-B7C5
-    requires(T control, std::uint32_t nowMs) { control.turnOn(nowMs); }
-    // uses-cert: stamp GOLD 5A78-4A06-29A4-D04E
-    || requires(T control, std::uint32_t nowMs) { control.turnOn({}, nowMs); };
+    // uses-cert: stamp GOLD 6354-F176-5B14-AF48
+    requires(T control, core::Instant<core::ms> now) { control.turnOn(now); }
+    // uses-cert: stamp GOLD F6AA-6CF3-C450-03A1
+    || requires(T control, core::Instant<core::ms> now) {
+        control.turnOn({}, now);
+    };
 
 static_assert(!PowersWithoutToken<power::AnalogControl>);
 
 /// Applies the preference for the reason and powers on with the token.
-// uses-cert: stamp GOLD A75A-6D3D-0E53-A755
+// uses-cert: stamp GOLD DB0C-6F4D-871A-C116
 PowerOrigin originAfter(AutoRig& rig, PresetReason reason)
 {
     const auto token =
         CommandDispatcher{}.presetToken(rig.policy, reason, kReadyMs);
-    EXPECT_TRUE(token && rig.control.turnOn(*token, kReadyMs));
-    return rig.control.state(kReadyMs).lastOrigin;
+    EXPECT_TRUE(token && rig.control.turnOn(*token, kReady));
+    return rig.control.state(kReady).lastOrigin;
 }
 
 }  // namespace
@@ -215,7 +220,7 @@ TEST(PresetToken, NamesItsReason)
               platform::CommandSource::Alarm);
 }
 
-// uses-cert: stamp GOLD FD55-681A-E4B0-38F8
+// uses-cert: stamp GOLD C544-8639-E127-4BEC
 TEST(PresetToken, AskingPowersNothing)
 {
     AutoRig rig;
@@ -224,7 +229,7 @@ TEST(PresetToken, AskingPowersNothing)
     EXPECT_TRUE(rig.policy.mayAutoEnable(kReadyMs));
     EXPECT_TRUE(CommandDispatcher{}.presetToken(
         rig.policy, PresetReason::Boot, kReadyMs));
-    EXPECT_EQ(rig.control.state(kReadyMs).state, power::AnalogState::Off);
+    EXPECT_EQ(rig.control.state(kReady).state, power::AnalogState::Off);
 
     EXPECT_TRUE(rig.domain.enable.calls().empty());
 }
@@ -247,7 +252,7 @@ TEST(AnalogOrigin, IsAlarmForAnAlarm)
     EXPECT_EQ(originAfter(rig, PresetReason::Alarm), PowerOrigin::Alarm);
 }
 
-// uses-cert: stamp GOLD 5C1C-9CD6-74E5-7D3C
+// uses-cert: stamp GOLD 6E08-26F7-309E-BE4A
 TEST(AnalogOrigin, IsKeptByACommandThatPowersNothingNew)
 {
     AutoRig rig;
@@ -257,20 +262,20 @@ TEST(AnalogOrigin, IsKeptByACommandThatPowersNothingNew)
         platform_test::CommandKeyForTests::make(),
         platform::CommandSource::Http);
 
-    ASSERT_TRUE(rig.control.turnOn(person, kReadyMs).has_value());
-    EXPECT_EQ(rig.control.state(kReadyMs).lastOrigin, PowerOrigin::Alarm);
+    ASSERT_TRUE(rig.control.turnOn(person, kReady).has_value());
+    EXPECT_EQ(rig.control.state(kReady).lastOrigin, PowerOrigin::Alarm);
     ASSERT_TRUE(rig.control.turnOff(person).has_value());
-    ASSERT_TRUE(rig.control.turnOn(person, kReadyMs).has_value());
+    ASSERT_TRUE(rig.control.turnOn(person, kReady).has_value());
 
-    EXPECT_EQ(rig.control.state(kReadyMs).lastOrigin, PowerOrigin::Command);
+    EXPECT_EQ(rig.control.state(kReady).lastOrigin, PowerOrigin::Command);
 }
 
-// uses-cert: stamp GOLD 8820-5248-2ED2-E7A5
+// uses-cert: stamp GOLD CA8B-ED1D-6161-FE3D
 TEST(AnalogOrigin, StatusReportsThePreferenceAndTheNames)
 {
     const AutoRig rig;
 
-    const auto status = rig.control.state(kReadyMs);
+    const auto status = rig.control.state(kReady);
 
     EXPECT_EQ(status.lastOrigin, PowerOrigin::None);
     EXPECT_EQ(status.autoPreference, AutoPreference::On);
@@ -294,7 +299,7 @@ TEST(BootPreset, APersonsOffDuringTheBootCancelsIt)
         rig.policy, PresetReason::Boot, kReadyMs));
 }
 
-// uses-cert: stamp GOLD 622A-78D9-3377-F9B7
+// uses-cert: stamp GOLD 18FE-F6E6-10AB-DE68
 TEST(BootPreset, ATokenTakenBeforeTheOffIsRefused)
 {
     AutoRig rig;
@@ -303,10 +308,10 @@ TEST(BootPreset, ATokenTakenBeforeTheOffIsRefused)
         rig.policy, PresetReason::Boot, kReadyMs);
     ASSERT_TRUE(token && rig.control.turnOff(command()));
 
-    const auto answer = rig.control.turnOn(*token, kReadyMs);
+    const auto answer = rig.control.turnOn(*token, kReady);
 
     EXPECT_EQ(answer.error(), PlatformError::Denied);
-    EXPECT_EQ(rig.control.state(kReadyMs).lastRefusal,
+    EXPECT_EQ(rig.control.state(kReady).lastRefusal,
               power::Refusal::PresetSpent);
     EXPECT_FALSE(rig.domain.rails.analogEnabled());
 }
@@ -332,16 +337,16 @@ TEST(BootPreset, AlarmsStillPowerOnAfterAPersonsOff)
     EXPECT_EQ(originAfter(rig, PresetReason::Alarm), PowerOrigin::Alarm);
 }
 
-// uses-cert: stamp GOLD 862A-F2B2-B4DF-0CF2
+// uses-cert: stamp GOLD 4207-8086-4C3B-4ED1
 TEST(BootPreset, APersonMayStillPowerOnAfterTheOff)
 {
     AutoRig rig;
     ASSERT_TRUE(rig.control.turnOff(command()).has_value());
 
-    EXPECT_TRUE(rig.control.turnOn(command(), kReadyMs).has_value());
+    EXPECT_TRUE(rig.control.turnOn(command(), kReady).has_value());
 }
 
-// uses-cert: stamp GOLD C878-34BE-0D22-04E8
+// uses-cert: stamp GOLD 124B-4049-8523-4AD7
 TEST(BootPreset, APresetThatFailsMayBeTriedAgain)
 {
     AutoRig rig;
@@ -350,7 +355,7 @@ TEST(BootPreset, APresetThatFailsMayBeTriedAgain)
     const auto token = CommandDispatcher{}.presetToken(
         rig.policy, PresetReason::Boot, kReadyMs);
     ASSERT_TRUE(token.has_value());
-    ASSERT_FALSE(rig.control.turnOn(*token, kReadyMs).has_value());
+    ASSERT_FALSE(rig.control.turnOn(*token, kReady).has_value());
 
     EXPECT_TRUE(rig.policy.mayAutoEnable(kReadyMs));
 }

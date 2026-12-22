@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0F2A-6FA7-8B0C-6152
+// uses-cert: stamp-file GOLD D434-6EA7-D062-2BF9
 /// @file
 /// Numbers used by the pin probe tests. Values only.
 #pragma once
@@ -6,7 +6,9 @@
 #include <cstdint>
 
 #include "core/gpio_number.hpp"
+#include "core/point.hpp"
 #include "core/quantity.hpp"
+#include "../instant_at.hpp"
 
 namespace platform_test {
 
@@ -23,7 +25,7 @@ constexpr core::GpioNumber kTestAnalogGpio =
 constexpr core::GpioNumber kTestDigitalGpio =
     core::GpioNumber::fixed(37);
 /// Time the fixture powers the analog domain, settled by any test start.
-constexpr std::uint32_t kRailsBootMs = 0;
+constexpr auto kRailsBoot = test_time::at(core::Delay<core::ms>{0});
 /// An allowed GPIO that no fake pin source knows.
 constexpr core::GpioNumber kTestUnknownGpio =
     core::GpioNumber::fixed(10);
@@ -31,14 +33,15 @@ constexpr core::GpioNumber kTestUnknownGpio =
 constexpr core::GpioNumber kTestForbiddenGpio =
     core::GpioNumber::fixed(4);
 /// Shortest accepted duration, in milliseconds.
-constexpr std::uint32_t kTestMinMs = 1000;
+constexpr core::Delay<core::ms> kTestMinTime{1000};
 /// Shortest accepted duration.
 constexpr core::Delay<core::s> kTestMin{1};
 /// Longest accepted duration.
 constexpr core::Delay<core::s> kTestMax{300};
 /// Time at which a probe starts.
-constexpr std::uint32_t kTestStartMs = 5000;
-/// Time just before the clock wraps to zero.
-constexpr std::uint32_t kTestNearWrapMs = 0xFFFFFF00;
+constexpr auto kTestStart = test_time::at(core::Delay<core::ms>{5000});
+/// A start far beyond the turn of a 32-bit count of milliseconds.
+constexpr auto kTestLateStart =
+    test_time::at(core::Delay<core::ms>{std::int64_t{0x1FFFFFF00}});
 
 }  // namespace platform_test

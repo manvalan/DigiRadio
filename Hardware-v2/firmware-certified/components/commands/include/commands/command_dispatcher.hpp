@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BC2B-40A1-92A0-16C6
+// uses-cert: stamp-file GOLD 86CB-D60B-82B0-4A98
 /// @file
 /// Turns a person's command or stored preference into command tokens.
 #pragma once
@@ -6,6 +6,7 @@
 #include <cstdint>
 #include <optional>
 
+#include "core/point.hpp"
 #include "commands/command_rules.hpp"
 #include "platform/explicit_command.hpp"
 #include "platform/platform_error.hpp"
@@ -27,7 +28,7 @@ enum class PresetReason : std::uint8_t {
 /// and BLE front ends ask for a person's commands; the composition and the
 /// alarms ask for the stored preference, which the policy must allow. It
 /// keeps no state.
-// uses-cert: stamp GOLD 0F3C-DF2F-8C7D-4F37
+// uses-cert: stamp GOLD 3C33-624D-8AAD-1517
 class CommandDispatcher {
 public:
     /// The token of a command that arrived on the channel, or nothing when
@@ -40,7 +41,7 @@ public:
     /// touches the control. Otherwise the answer of the control is returned.
     [[nodiscard]] platform::PlatformStatus handleAnalog(
         CommandId id, Channel channel, power::IAnalogControl& control,
-        std::uint32_t nowMs) const;
+        core::Instant<core::ms> now) const;
 
     /// Runs AnalogAutoOn or AnalogAutoOff on the preference. Any other
     /// command is BadArgument, and one the channel does not allow is Denied;

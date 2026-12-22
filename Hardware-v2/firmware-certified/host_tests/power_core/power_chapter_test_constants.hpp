@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AE47-4BE5-B223-C98A
+// uses-cert: stamp-file GOLD 5589-C48E-3B4A-3BCA
 /// @file
 /// Values of the alert, monitor, OTA guard and boot tests. Every number of
 /// those tests has a name here.
@@ -8,10 +8,15 @@
 #include <cstdint>
 #include <limits>
 
+#include "../instant_at.hpp"
+
 namespace power_test {
 
 /// Clock reading of the first sample.
 constexpr std::uint32_t kStartMs = 5000;
+/// The same reading, as the analog gate takes it.
+constexpr auto kStart =
+    test_time::at(core::Delay<core::ms>{kStartMs});
 /// Debounce time that the tests expect.
 constexpr std::uint32_t kExpectedDebounceMs = 20;
 /// Poll period that the tests expect.

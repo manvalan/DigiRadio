@@ -15,7 +15,7 @@ namespace analog_views {
 /// that there is one rule: on means that the pins may be used now. Off while
 /// the domain settles and from the moment a shutdown withdraws the pins. It
 /// switches nothing.
-// uses-cert: stamp GOLD 27D5-98B2-EF2B-840A
+// uses-cert: stamp GOLD 55B1-7BCE-7C60-F977
 class AnalogGateView final : public svc::IAnalogStatus,
                              public dsp::IAnalogPower {
 public:

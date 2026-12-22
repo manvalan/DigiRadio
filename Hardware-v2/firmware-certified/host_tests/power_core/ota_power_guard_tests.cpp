@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C57D-FC83-B8A1-5A08
+// uses-cert: stamp-file GOLD E0E4-6E54-26A8-F1DE
 /// @file
 /// Host tests of the power rules of an OTA.
 
@@ -24,7 +24,7 @@ namespace {
 
 using platform::PlatformError;
 using platform_test::FakeGpioPin;
-using power_test::kStartMs;
+using power_test::kStart;
 using Calls = std::vector<std::string>;
 
 /// Radio fake that records the power asked and can refuse the next call.
@@ -68,17 +68,17 @@ private:
 };
 
 /// A guard over the fake radio and the fake power domain.
-// uses-cert: stamp GOLD A3F5-E60A-D289-9BA6
+// uses-cert: stamp GOLD 167F-5F9E-F123-B7A7
 struct GuardRig {
     /// Asks the gate to switch the analog domain on, as a person's command
     /// would.
-    // uses-cert: stamp GOLD E0C6-A9F5-1497-E68E
+    // uses-cert: stamp GOLD 035F-8210-098A-AD92
     platform::PlatformStatus switchOn()
     {
         const auto command = platform::CommandAuthority::fromCommand(
             platform_test::CommandKeyForTests::make(),
             platform::CommandSource::Http);
-        return domain.gate.enableAnalog(command, kStartMs)
+        return domain.gate.enableAnalog(command, kStart)
             .transform([](platform::PowerChange /*change*/) {});
     }
 
@@ -297,14 +297,14 @@ TEST(OtaPowerGuard, RefusesASecondBegin)
     EXPECT_EQ(rig.radio.calls(), Calls{"reduced"});
 }
 
-// uses-cert: stamp GOLD A574-B453-7BE1-628A
+// uses-cert: stamp GOLD 63C8-1C28-F017-0C0E
 TEST(OtaPowerGuard, BeginCannotSlipInsideAPowerOn)
 {
     HookedRig rig;
     SlippingOta ota{rig};
 
     EXPECT_TRUE(rig.gate
-                    .enableAnalog(power_test::command(), kStartMs)
+                    .enableAnalog(power_test::command(), kStart)
                     .has_value());
     ota.task.join();
 

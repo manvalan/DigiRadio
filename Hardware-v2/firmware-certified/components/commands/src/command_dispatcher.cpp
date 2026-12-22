@@ -1,11 +1,11 @@
-// uses-cert: stamp-file GOLD 5C30-516B-8EDE-2693
+// uses-cert: stamp-file GOLD 29D3-D2E8-D9F5-12E4
 /// @file
 /// Dispatch of the commands that need a token.
 #include "commands/command_dispatcher.hpp"
 
 namespace commands {
 
-// uses-cert: stamp GOLD F6E3-2BFD-A5C3-3A0C
+// uses-cert: stamp GOLD 7827-B9F6-AAFB-A49D
 std::optional<platform::ExplicitCommand> CommandDispatcher::token(
     CommandId id, Channel channel) const noexcept
 {
@@ -19,10 +19,10 @@ std::optional<platform::ExplicitCommand> CommandDispatcher::token(
         platform::CommandLayerKey{}, source);
 }
 
-// uses-cert: stamp GOLD FD32-53C9-086C-5131
+// uses-cert: stamp GOLD 98D2-C509-D687-673E
 platform::PlatformStatus CommandDispatcher::handleAnalog(
     CommandId id, Channel channel, power::IAnalogControl& control,
-    std::uint32_t nowMs) const
+    core::Instant<core::ms> now) const
 {
     if (id != CommandId::AnalogOn && id != CommandId::AnalogOff) {
         return std::unexpected(platform::PlatformError::BadArgument);
@@ -32,12 +32,12 @@ platform::PlatformStatus CommandDispatcher::handleAnalog(
         return std::unexpected(platform::PlatformError::Denied);
     }
     if (id == CommandId::AnalogOn) {
-        return control.turnOn(*command, nowMs);
+        return control.turnOn(*command, now);
     }
     return control.turnOff(*command);
 }
 
-// uses-cert: stamp GOLD 58E7-4B5A-C7E7-3FA6
+// uses-cert: stamp GOLD 1618-D4D5-720A-8E7E
 platform::PlatformStatus CommandDispatcher::handleAnalogAuto(
     CommandId id, Channel channel,
     power::IAnalogPreference& preference) const
@@ -54,7 +54,7 @@ platform::PlatformStatus CommandDispatcher::handleAnalogAuto(
                                         : power::AutoPreference::Off);
 }
 
-// uses-cert: stamp GOLD 77A2-D997-FC23-1AC8
+// uses-cert: stamp GOLD 19DF-4B45-2E54-7052
 std::optional<platform::ExplicitCommand> CommandDispatcher::presetToken(
     const power::IAnalogAutoPolicy& policy, PresetReason reason,
     std::uint32_t nowMs) const

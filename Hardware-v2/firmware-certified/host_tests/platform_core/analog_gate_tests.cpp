@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CCCE-C53C-72B4-32B9
+// uses-cert: stamp-file GOLD 963B-2333-465D-32B7
 /// @file
 /// Host tests of the analog gate, run through GPIO pin fakes that share one
 /// log, so that the order of the calls across pins shows.
@@ -43,8 +43,9 @@ using platform::PowerRails;
 using platform_test::FakeGpioPin;
 using platform_test::kConcurrentPolls;
 using platform_test::kConcurrentCycles;
-using platform_test::kExpectedSettleMs;
-using platform_test::kPowerOnMs;
+using platform_test::kExpectedSettle;
+using platform_test::kOneMs;
+using platform_test::kPowerOn;
 
 using CallLog = std::vector<std::string>;
 
@@ -199,24 +200,24 @@ void expectAnalogPinsFloating(const GateRig& rig)
 }
 
 /// Makes every analog pin append the grant it sees to the list.
-// uses-cert: stamp GOLD 5486-363E-D7CA-3964
+// uses-cert: stamp GOLD CD9D-9E4D-8B7C-74AF
 void recordGrantAtRelease(
-    GateRig& rig, std::vector<bool>& seen, std::uint32_t nowMs)
+    GateRig& rig, std::vector<bool>& seen, core::Instant<core::ms> now)
 {
     for (LoggedPin& analog : rig.analog) {
-        analog.onRelease = [&rig, &seen, nowMs] {
-            seen.push_back(rig.gate.mayUseAnalogPins(nowMs));
+        analog.onRelease = [&rig, &seen, now] {
+            seen.push_back(rig.gate.mayUseAnalogPins(now));
         };
     }
 }
 
 /// Reads everything another task may read, many times over.
-// uses-cert: stamp GOLD 7BAC-AADC-C60F-6166
+// uses-cert: stamp GOLD DC93-1B0B-F73A-52E2
 void pollGate(const GateRig& rig)
 {
     for (std::uint32_t i = 0; i < kConcurrentPolls; ++i) {
-        const std::uint32_t nowMs = kPowerOnMs + i;
-        (void)rig.gate.mayUseAnalogPins(nowMs);
+        const auto now = kPowerOn + core::Delay<core::ms>{i};
+        (void)rig.gate.mayUseAnalogPins(now);
         (void)rig.gate.analogEnabled();
         (void)rig.gate.powerEpoch();
         (void)rig.gate.analogOffByOta();
@@ -246,11 +247,11 @@ TEST(AnalogGate, BootSafeDrivesEnableBeforeReleasingAnyPin)
     EXPECT_EQ(rig.log, expected);
 }
 
-// uses-cert: stamp GOLD 0AA0-E25B-C1B6-5EA9
+// uses-cert: stamp GOLD 229C-3BA9-BF6A-E67F
 TEST(AnalogGate, ShutDownReleasesThePinsBeforeCuttingPower)
 {
     GateRig rig;
-    EXPECT_TRUE(rig.gate.enableAnalog(kCommand, kPowerOnMs).has_value());
+    EXPECT_TRUE(rig.gate.enableAnalog(kCommand, kPowerOn).has_value());
     driveAnalogPins(rig);
     rig.log.clear();
     EXPECT_TRUE(rig.gate.shutDown().has_value());
@@ -261,11 +262,11 @@ TEST(AnalogGate, ShutDownReleasesThePinsBeforeCuttingPower)
     expectAnalogPinsFloating(rig);
 }
 
-// uses-cert: stamp GOLD 6874-599B-E268-B4A0
+// uses-cert: stamp GOLD D6DD-17A6-021F-3398
 TEST(AnalogGate, PinErrorStillReleasesTheOthersAndCutsPower)
 {
     GateRig rig;
-    EXPECT_TRUE(rig.gate.enableAnalog(kCommand, kPowerOnMs).has_value());
+    EXPECT_TRUE(rig.gate.enableAnalog(kCommand, kPowerOn).has_value());
     driveAnalogPins(rig);
     rig.analog[0].pin.failNext(PlatformError::Busy);
     const auto result = rig.gate.shutDown();
@@ -290,36 +291,36 @@ TEST(AnalogGate, BootSafeReportsTheEnableErrorAndStillReleases)
     EXPECT_EQ(rig.analog[2].pin.state(), FakeGpioPin::PinState::HighZ);
 }
 
-// uses-cert: stamp GOLD 7283-07B4-3865-BA20
+// uses-cert: stamp GOLD AA23-A63C-55AB-BF15
 TEST(AnalogGate, AnalogPinsAreUsableOnlyOnceTheDomainHasSettled)
 {
     GateRig rig;
-    const std::uint32_t settledMs = kPowerOnMs + kExpectedSettleMs;
-    EXPECT_FALSE(rig.gate.mayUseAnalogPins(settledMs));
-    EXPECT_TRUE(rig.gate.enableAnalog(kCommand, kPowerOnMs).has_value());
-    EXPECT_FALSE(rig.gate.mayUseAnalogPins(kPowerOnMs));
-    EXPECT_TRUE(rig.gate.mayUseAnalogPins(settledMs));
+    const auto settled = kPowerOn + kExpectedSettle;
+    EXPECT_FALSE(rig.gate.mayUseAnalogPins(settled));
+    EXPECT_TRUE(rig.gate.enableAnalog(kCommand, kPowerOn).has_value());
+    EXPECT_FALSE(rig.gate.mayUseAnalogPins(kPowerOn));
+    EXPECT_TRUE(rig.gate.mayUseAnalogPins(settled));
     EXPECT_TRUE(rig.gate.shutDown().has_value());
-    EXPECT_FALSE(rig.gate.mayUseAnalogPins(settledMs));
+    EXPECT_FALSE(rig.gate.mayUseAnalogPins(settled));
 }
 
-// uses-cert: stamp GOLD 9931-8ECD-6B80-0052
+// uses-cert: stamp GOLD 5D32-1E5F-5E24-D765
 TEST(AnalogGate, ShutDownFloatsAProbedPinBeforeCuttingPower)
 {
     GateRig rig;
     LoggedPin& uartTx = rig.analog[slotOf(platform::kPinBtUartTx)];
     OnePinSource source{uartTx};
     platform::PinProbe probe{source, rig.gate};
-    const std::uint32_t settledMs = kPowerOnMs + kExpectedSettleMs;
-    ASSERT_TRUE(rig.gate.enableAnalog(kCommand, kPowerOnMs).has_value());
-    ASSERT_TRUE(probe.start(driveUartTxHigh(), settledMs).has_value());
+    const auto settled = kPowerOn + kExpectedSettle;
+    ASSERT_TRUE(rig.gate.enableAnalog(kCommand, kPowerOn).has_value());
+    ASSERT_TRUE(probe.start(driveUartTxHigh(), settled).has_value());
     rig.log.clear();
     ASSERT_TRUE(rig.gate.shutDown().has_value());
     CallLog expected = releaseOfEveryPin();
     expected.emplace_back(kDrive);
     EXPECT_EQ(rig.log, expected);
     EXPECT_EQ(uartTx.pin.state(), FakeGpioPin::PinState::HighZ);
-    EXPECT_TRUE(probe.tick(settledMs + 1).has_value());
+    EXPECT_TRUE(probe.tick(settled + kOneMs).has_value());
     EXPECT_FALSE(probe.busy());
 }
 
@@ -340,11 +341,11 @@ TEST(AnalogGate, BootSafeWithAMissingPinCutsPowerAndRefuses)
     EXPECT_EQ(rig.analog.back().pin.state(), FakeGpioPin::PinState::HighZ);
 }
 
-// uses-cert: stamp GOLD 8884-EE86-1E26-8EF6
+// uses-cert: stamp GOLD E8D0-F5C6-8FB4-6E53
 TEST(AnalogGate, ShutDownWithAMissingPinStillEndsOffAndRefuses)
 {
     GateRig rig;
-    EXPECT_TRUE(rig.gate.enableAnalog(kCommand, kPowerOnMs).has_value());
+    EXPECT_TRUE(rig.gate.enableAnalog(kCommand, kPowerOn).has_value());
     driveAnalogPins(rig);
     rig.analog.front().pin.failNext(PlatformError::Busy);
     rig.analogPins[1] = nullptr;
@@ -357,123 +358,123 @@ TEST(AnalogGate, ShutDownWithAMissingPinStillEndsOffAndRefuses)
     EXPECT_FALSE(rig.rails.analogEnabled());
 }
 
-// uses-cert: stamp GOLD D933-8744-1C40-DF83
+// uses-cert: stamp GOLD BAD8-219D-6296-0BBC
 TEST(AnalogGate, RefusesToPowerOnWhileLockedForAnOta)
 {
     GateRig rig;
     rig.gate.lockForOta();
-    const auto result = rig.gate.enableAnalog(kCommand, kPowerOnMs);
+    const auto result = rig.gate.enableAnalog(kCommand, kPowerOn);
     ASSERT_FALSE(result.has_value());
     EXPECT_EQ(result.error(), PlatformError::OtaInProgress);
     EXPECT_TRUE(rig.log.empty());
     EXPECT_FALSE(rig.rails.analogEnabled());
 }
 
-// uses-cert: stamp GOLD C831-C1B0-6331-B88B
+// uses-cert: stamp GOLD 7962-7701-CB10-F0DF
 TEST(AnalogGate, PowersOnAgainOnceUnlocked)
 {
     GateRig rig;
     rig.gate.lockForOta();
     rig.gate.unlockAfterOta();
-    EXPECT_TRUE(rig.gate.enableAnalog(kCommand, kPowerOnMs).has_value());
+    EXPECT_TRUE(rig.gate.enableAnalog(kCommand, kPowerOn).has_value());
     EXPECT_EQ(rig.enable.pin.outputLevel(), core::PinLevel::High);
 }
 
-// uses-cert: stamp GOLD A3CD-1476-5EF0-EDC6
+// uses-cert: stamp GOLD 89FD-8277-8871-9951
 TEST(AnalogGate, CountsOnlyOffToOnTransitions)
 {
     GateRig rig;
     EXPECT_EQ(rig.gate.powerEpoch(), kFirstEpoch);
-    EXPECT_TRUE(rig.gate.enableAnalog(kCommand, kPowerOnMs).has_value());
-    EXPECT_TRUE(rig.gate.enableAnalog(kCommand, kPowerOnMs).has_value());
+    EXPECT_TRUE(rig.gate.enableAnalog(kCommand, kPowerOn).has_value());
+    EXPECT_TRUE(rig.gate.enableAnalog(kCommand, kPowerOn).has_value());
     EXPECT_EQ(rig.gate.powerEpoch(), kFirstEpoch.next());
     EXPECT_TRUE(rig.gate.shutDown().has_value());
-    EXPECT_TRUE(rig.gate.enableAnalog(kCommand, kPowerOnMs).has_value());
+    EXPECT_TRUE(rig.gate.enableAnalog(kCommand, kPowerOn).has_value());
     EXPECT_EQ(rig.gate.powerEpoch(), kFirstEpoch.next().next());
 }
 
-// uses-cert: stamp GOLD 0B6B-24A2-AB5D-4AA4
+// uses-cert: stamp GOLD 47A5-CAC2-D902-1C6D
 TEST(AnalogGate, ARefusedPowerOnIsNotCounted)
 {
     GateRig rig;
     rig.gate.lockForOta();
-    EXPECT_FALSE(rig.gate.enableAnalog(kCommand, kPowerOnMs).has_value());
+    EXPECT_FALSE(rig.gate.enableAnalog(kCommand, kPowerOn).has_value());
     EXPECT_EQ(rig.gate.powerEpoch(), kFirstEpoch);
 }
 
-// uses-cert: stamp GOLD 9EED-AD73-C506-F5EE
+// uses-cert: stamp GOLD 654D-562A-3AA2-FD42
 TEST(AnalogGate, WithdrawsThePinsBeforeReleasingTheFirstOne)
 {
     GateRig rig;
-    const std::uint32_t settledMs = kPowerOnMs + kExpectedSettleMs;
-    ASSERT_TRUE(rig.gate.enableAnalog(kCommand, kPowerOnMs).has_value());
-    ASSERT_TRUE(rig.gate.mayUseAnalogPins(settledMs));
+    const auto settled = kPowerOn + kExpectedSettle;
+    ASSERT_TRUE(rig.gate.enableAnalog(kCommand, kPowerOn).has_value());
+    ASSERT_TRUE(rig.gate.mayUseAnalogPins(settled));
     std::vector<bool> seen;
-    recordGrantAtRelease(rig, seen, settledMs);
+    recordGrantAtRelease(rig, seen, settled);
     EXPECT_TRUE(rig.gate.shutDown().has_value());
     EXPECT_EQ(seen, std::vector<bool>(kPinCount, false));
 }
 
-// uses-cert: stamp GOLD C8C2-423D-2FC1-657B
+// uses-cert: stamp GOLD 140D-465F-7B82-998F
 TEST(AnalogGate, BootSafeWithdrawsThePinsEvenIfThePowerStaysOn)
 {
     GateRig rig;
-    const std::uint32_t settledMs = kPowerOnMs + kExpectedSettleMs;
-    ASSERT_TRUE(rig.gate.enableAnalog(kCommand, kPowerOnMs).has_value());
+    const auto settled = kPowerOn + kExpectedSettle;
+    ASSERT_TRUE(rig.gate.enableAnalog(kCommand, kPowerOn).has_value());
     std::vector<bool> seen;
-    recordGrantAtRelease(rig, seen, settledMs);
+    recordGrantAtRelease(rig, seen, settled);
     rig.enable.pin.failNext(PlatformError::Driver);
     EXPECT_FALSE(rig.gate.bootSafe().has_value());
     EXPECT_EQ(seen, std::vector<bool>(kPinCount, false));
-    EXPECT_FALSE(rig.gate.mayUseAnalogPins(settledMs));
+    EXPECT_FALSE(rig.gate.mayUseAnalogPins(settled));
 }
 
-// uses-cert: stamp GOLD 239E-9AFA-1F2A-AD58
+// uses-cert: stamp GOLD 5D87-D3D6-656F-189C
 TEST(AnalogGate, AFailedCutKeepsThePinsWithdrawnUntilAPowerOnCommand)
 {
     GateRig rig;
-    const std::uint32_t settledMs = kPowerOnMs + kExpectedSettleMs;
-    ASSERT_TRUE(rig.gate.enableAnalog(kCommand, kPowerOnMs).has_value());
+    const auto settled = kPowerOn + kExpectedSettle;
+    ASSERT_TRUE(rig.gate.enableAnalog(kCommand, kPowerOn).has_value());
     rig.enable.pin.failNext(PlatformError::Driver);
     EXPECT_FALSE(rig.gate.shutDown().has_value());
     EXPECT_TRUE(rig.gate.analogEnabled());
-    EXPECT_FALSE(rig.gate.mayUseAnalogPins(settledMs));
-    EXPECT_TRUE(rig.gate.enableAnalog(kCommand, settledMs).has_value());
-    EXPECT_TRUE(rig.gate.mayUseAnalogPins(settledMs));
+    EXPECT_FALSE(rig.gate.mayUseAnalogPins(settled));
+    EXPECT_TRUE(rig.gate.enableAnalog(kCommand, settled).has_value());
+    EXPECT_TRUE(rig.gate.mayUseAnalogPins(settled));
 }
 
-// uses-cert: stamp GOLD 9A45-853B-DE14-A9ED
+// uses-cert: stamp GOLD 8962-520E-395A-E88F
 TEST(AnalogGate, ARefusedPowerOnKeepsThePinsWithdrawn)
 {
     GateRig rig;
-    const std::uint32_t settledMs = kPowerOnMs + kExpectedSettleMs;
-    ASSERT_TRUE(rig.gate.enableAnalog(kCommand, kPowerOnMs).has_value());
+    const auto settled = kPowerOn + kExpectedSettle;
+    ASSERT_TRUE(rig.gate.enableAnalog(kCommand, kPowerOn).has_value());
     rig.gate.lockForOta();
     rig.enable.pin.failNext(PlatformError::Driver);
     EXPECT_FALSE(rig.gate.shutDown().has_value());
-    EXPECT_FALSE(rig.gate.enableAnalog(kCommand, settledMs).has_value());
-    EXPECT_FALSE(rig.gate.mayUseAnalogPins(settledMs));
+    EXPECT_FALSE(rig.gate.enableAnalog(kCommand, settled).has_value());
+    EXPECT_FALSE(rig.gate.mayUseAnalogPins(settled));
 }
 
-// uses-cert: stamp GOLD 435A-DD3B-1782-61AB
+// uses-cert: stamp GOLD 1AE0-81D2-347F-1455
 TEST(AnalogGate, PowersOnOnlyAfterReleasingEveryAnalogPin)
 {
     GateRig rig;
     driveAnalogPins(rig);
-    EXPECT_TRUE(rig.gate.enableAnalog(kCommand, kPowerOnMs).has_value());
+    EXPECT_TRUE(rig.gate.enableAnalog(kCommand, kPowerOn).has_value());
     CallLog expected = releaseOfEveryPin();
     expected.emplace_back(kDrive);
     EXPECT_EQ(rig.log, expected);
     expectAnalogPinsFloating(rig);
 }
 
-// uses-cert: stamp GOLD 4E8A-507B-D8FF-068D
+// uses-cert: stamp GOLD 1E31-F33B-B450-1F04
 TEST(AnalogGate, APinThatCannotBeReleasedKeepsThePowerOff)
 {
     for (std::size_t failing = 0; failing < kPinCount; ++failing) {
         GateRig rig;
         rig.analog[failing].pin.failNext(PlatformError::Busy);
-        const auto result = rig.gate.enableAnalog(kCommand, kPowerOnMs);
+        const auto result = rig.gate.enableAnalog(kCommand, kPowerOn);
         ASSERT_FALSE(result.has_value());
         EXPECT_EQ(result.error(), PlatformError::Busy);
         EXPECT_EQ(rig.log, releaseOfEveryPin());
@@ -481,28 +482,28 @@ TEST(AnalogGate, APinThatCannotBeReleasedKeepsThePowerOff)
     }
 }
 
-// uses-cert: stamp GOLD 552C-F79B-4471-A61F
+// uses-cert: stamp GOLD 1D7D-0322-7B27-E849
 TEST(AnalogGate, ACommandWhileOnTouchesNoPin)
 {
     GateRig rig;
-    ASSERT_TRUE(rig.gate.enableAnalog(kCommand, kPowerOnMs).has_value());
+    ASSERT_TRUE(rig.gate.enableAnalog(kCommand, kPowerOn).has_value());
     rig.log.clear();
-    EXPECT_TRUE(rig.gate.enableAnalog(kCommand, kPowerOnMs).has_value());
+    EXPECT_TRUE(rig.gate.enableAnalog(kCommand, kPowerOn).has_value());
     EXPECT_TRUE(rig.log.empty());
 }
 
-// uses-cert: stamp GOLD 5A70-C9DD-B3BD-D564
+// uses-cert: stamp GOLD C296-082C-FC78-A2F0
 TEST(AnalogGate, SaysWhetherTheCallPoweredTheDomain)
 {
     GateRig rig;
-    EXPECT_EQ(rig.gate.enableAnalog(kCommand, kPowerOnMs),
+    EXPECT_EQ(rig.gate.enableAnalog(kCommand, kPowerOn),
               platform::PowerChange::PoweredOn);
-    EXPECT_EQ(rig.gate.enableAnalog(kCommand, kPowerOnMs),
+    EXPECT_EQ(rig.gate.enableAnalog(kCommand, kPowerOn),
               platform::PowerChange::Unchanged);
 }
 
 // The thread sanitizer build turns a data race here into a failure.
-// uses-cert: stamp GOLD BA78-82C8-A6C6-A013
+// uses-cert: stamp GOLD 2DC8-9E0E-3D05-A63E
 TEST(AnalogGate, OtherTasksMayReadWhileTheDomainSwitches)
 {
     GateRig rig;
@@ -510,7 +511,8 @@ TEST(AnalogGate, OtherTasksMayReadWhileTheDomainSwitches)
     for (std::uint32_t i = 0; i < kConcurrentCycles; ++i) {
         rig.gate.lockForOta();
         rig.gate.unlockAfterOta();
-        EXPECT_TRUE(rig.gate.enableAnalog(kCommand, i).has_value());
+        EXPECT_TRUE(rig.gate.enableAnalog(
+            kCommand, kPowerOn + core::Delay<core::ms>{i}).has_value());
         EXPECT_TRUE(rig.gate.shutDown().has_value());
     }
     reader.join();

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 25AA-AD76-EBBC-35E1
+// uses-cert: stamp-file GOLD 41F9-23D4-356B-BAD9
 /// @file
 /// Host tests of the DSP ports over the platform interfaces, run through the
 /// platform fakes.
@@ -11,6 +11,8 @@
 #include <vector>
 
 #include <gtest/gtest.h>
+
+#include "../instant_at.hpp"
 
 #include "dsp/dsp_clock.hpp"
 #include "dsp/gpio_dsp_pins.hpp"
@@ -35,7 +37,11 @@ using dsp::SpiAdauBus;
 using platform::PlatformError;
 using platform_test::FakeGpioPin;
 using platform_test::FakeSpiDevice;
+
 using namespace dsp::test;
+
+constexpr auto kAnalogOnAt =
+    test_time::at(core::Delay<core::ms>{kAnalogOnMs});
 
 /// Bytes on the wire.
 using Bytes = std::vector<std::uint8_t>;
@@ -271,7 +277,7 @@ TEST(GpioDspPins, PinErrorsAreReported)
     EXPECT_EQ(low.error(), DspError::Spi);
 }
 
-// uses-cert: stamp GOLD E2E3-7DF7-E4B2-AC3E
+// uses-cert: stamp GOLD E5AB-7A91-F4ED-EDA7
 TEST(RailsAnalogPower, OnOnlyOnceTheSupplyHasSettled)
 {
     platform_test::FakePowerDomain domain;
@@ -284,7 +290,7 @@ TEST(RailsAnalogPower, OnOnlyOnceTheSupplyHasSettled)
             platform_test::CommandKeyForTests::make(),
             platform::CommandSource::Http);
     ASSERT_TRUE(
-        domain.gate.enableAnalog(command, kAnalogOnMs).has_value());
+        domain.gate.enableAnalog(command, kAnalogOnAt).has_value());
     clock.set(kAnalogOnMs + kAnalogSettleWaitMs - 1);
     EXPECT_FALSE(power.analogOn());
     clock.set(kAnalogOnMs + kAnalogSettleWaitMs);
