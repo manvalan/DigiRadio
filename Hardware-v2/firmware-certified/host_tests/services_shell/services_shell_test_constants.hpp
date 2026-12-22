@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9AC6-AD86-4819-043C
+// uses-cert: stamp-file GOLD B6A6-AE1E-1005-5077
 /// @file
 /// Values used by the tests of the services shell.
 #pragma once
@@ -25,6 +25,9 @@ inline constexpr std::array<std::string_view, 3> kWholeEraseCalls{
 /// Endings of the files that hold firmware source.
 inline constexpr std::array<std::string_view, 2> kSourceEndings{".cpp",
                                                                 ".hpp"};
+
+/// Rounds each task of the concurrency test of the station store makes.
+inline constexpr std::size_t kConcurrentRounds = 500;
 
 /// Uptimes around the retry period, and one close to the 32-bit wrap.
 

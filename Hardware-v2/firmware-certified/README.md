@@ -56,6 +56,27 @@ no `managed_components/` in the certified tree. See `../third_party/README.md`.
 Build outside the source tree: the dependencies downloaded into a build
 folder inside the project would be seen as uncertified sources.
 
+## SigmaStudio+ bridge (port 8086)
+
+Closed by default; nothing opens it at boot or from stored settings.
+
+- Command layer: call `dsp::ISigmaBridge` (`dsp/sigma_bridge.hpp`,
+  implemented by `dsp::BridgeController`). `BridgeOpen` opens with
+  `BridgeScope::Parameters`, `BridgeOpenProgram` with
+  `BridgeScope::Program`; both HTTP POST only, no password. The body names
+  the peer, read with `dsp::parseIpv4`. It closes after 15 minutes without
+  an admitted request, on a restart, with the analog supply off and when a
+  firmware update starts; opening is refused then and while U14 is busy.
+- DSP task: after each `DspTaskTick::tick()`, call
+  `BridgeTick::serveFor(dsp::kDspServicePeriod)` instead of sleeping. It is
+  the only way a bridge request reaches the bus.
+- Network task: `sigma_shell::startSigmaTask` runs `dsp::SigmaServer`.
+- Still to provide at composition: `dsp::IU14Activity` and `dsp::IU14Trust`
+  (self-boot element), and one `dsp::ProgramOriginTracker` shared by the
+  DSP service, the task tick, the run state and the bridge.
+- In Program scope the firmware cannot stop a downloaded program from
+  writing U14 through the DSP's own master port.
+
 ## Known limits
 
 - `constexpr const char *` is reported by AD-005 as a mutable global;
