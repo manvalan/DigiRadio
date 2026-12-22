@@ -656,6 +656,7 @@ add_library(dsp_core
   ../components/dsp_core/src/core_watch.cpp
   ../components/dsp_core/src/dsp_service.cpp
   ../components/dsp_core/src/dsp_task_tick.cpp
+  ../components/dsp_core/src/eeprom_25aa1024.cpp
   ../components/dsp_core/src/big_endian.cpp
   ../components/dsp_core/src/biquad.cpp
   ../components/dsp_core/src/eq_settings.cpp
@@ -697,6 +698,7 @@ add_executable(dsp_core_tests
   dsp_core/dsp_constants_tests.cpp
   dsp_core/dsp_service_tests.cpp
   dsp_core/dsp_task_tick_tests.cpp
+  dsp_core/eeprom_25aa1024_tests.cpp
   dsp_core/eq_design_tests.cpp
   dsp_core/eq_writer_tests.cpp
   dsp_core/fixed_point_tests.cpp
