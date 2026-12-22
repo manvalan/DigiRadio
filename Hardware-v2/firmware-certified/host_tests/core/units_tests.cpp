@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4F66-BF40-99C8-736D
+// uses-cert: stamp-file GOLD 0A9C-2294-FCCE-B3AF
 /// @file
 /// Host tests of the units and of the quantities.
 
@@ -68,6 +68,14 @@ static_assert(!ExactlyConvertible<ddB, ddBFS>);
 static_assert(!EqualComparable<Level<dBFS>, Level<dB>>);
 static_assert(!Addable<Level<ddBFS>, Level<ddB>>);
 static_assert(!Addable<Level<ddBFS>, Level<dBm>>);
+static_assert(!Truncatable<ddB, ddBFS> && !Truncatable<dBFS, dB>);
+static_assert(!std::is_convertible_v<Level<ddBFS>, Level<ddB>>);
+static_assert(!Subtractable<Level<dBFS>, Level<dBFS>>);
+static_assert(!Subtractable<Level<ddBFS>, Level<ddBFS>>);
+static_assert(Subtractable<Level<ddB>, Level<ddB>>);
+static_assert(std::is_same_v<decltype(gainBetween(Level<ddBFS>{0},
+                                                  Level<ddBFS>{0})),
+                             Level<ddB>>);
 static_assert(!ExactlyConvertible<s, ms>);
 static_assert(!std::is_convertible_v<std::int64_t, Delay<ms>>);
 static_assert(!std::is_convertible_v<Delay<ms>, std::int64_t>);
@@ -110,6 +118,15 @@ TEST(Quantity, ConvertsExactlyToAFinerUnit)
               kStationHz);
     EXPECT_EQ(convertTo<ddB>(Level<dB>{kGainDb}).value(), kGainDdb);
     EXPECT_EQ(convertTo<ddBFS>(Level<dBFS>{kGainDb}).value(), kGainDdb);
+}
+
+// uses-cert: stamp GOLD E9DC-A1D6-AC01-2E4A
+TEST(Quantity, DigitalLevelsDifferByAGain)
+{
+    const Level<dBFS> fullScale{0};
+    EXPECT_EQ(gainBetween(fullScale, Level<dBFS>{kGainDb}), Level<dB>{kGainDb});
+    const Level<ddBFS> quiet{kGainDdb};
+    EXPECT_EQ(gainBetween(quiet, Level<ddBFS>{0}), Level<ddB>{-kGainDdb});
 }
 
 // uses-cert: stamp GOLD 5665-BC2E-BAF3-9F02

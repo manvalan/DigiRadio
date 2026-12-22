@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FEE4-E0B8-3A2C-E481
+// uses-cert: stamp-file GOLD E957-261F-30F2-FFF3
 /// @file
 /// A number that carries its unit in its type, and explicit conversions.
 #pragma once
@@ -13,7 +13,7 @@
 namespace core {
 
 /// A count of units; only quantities of the same unit combine.
-// uses-cert: stamp GOLD 89CC-08BE-8327-D4D9
+// uses-cert: stamp GOLD D96C-DB3B-2794-DAFE
 template <Unit U>
 class Quantity {
 public:
@@ -47,9 +47,11 @@ public:
         return Quantity(count_ + other.count_);
     }
 
-    /// Difference; the result must fit the representation.
-    // uses-cert: stamp GOLD 0AE8-CC89-39EA-5425
+    /// Difference; the result must fit the representation. Two digital
+    /// levels differ by a gain, not by a level: use gainBetween for them.
+    // uses-cert: stamp GOLD 4366-38DF-D2F9-FCB8
     [[nodiscard]] constexpr Quantity operator-(Quantity other) const noexcept
+        requires(!UnitOf<U, dim::DigitalLevel>)
     {
         return Quantity(count_ - other.count_);
     }
@@ -83,6 +85,23 @@ concept LevelUnit = UnitOf<U, dim::Gain> || UnitOf<U, dim::PowerLevel> ||
 /// digital audio level in dBFS or ddBFS.
 template <LevelUnit U>
 using Level = Quantity<U>;
+
+/// Gain that takes one digital level to another, in dB: a gain, not a
+/// level, so it never reads as a dBFS value.
+// uses-cert: stamp GOLD F03F-AF1E-1C41-4973
+[[nodiscard]] constexpr Level<dB> gainBetween(
+    Level<dBFS> from, Level<dBFS> to) noexcept
+{
+    return Level<dB>(to.value() - from.value());
+}
+
+/// Gain that takes one digital level to another, in tenths of a dB.
+// uses-cert: stamp GOLD FF2B-31F9-D65F-6AE6
+[[nodiscard]] constexpr Level<ddB> gainBetween(
+    Level<ddBFS> from, Level<ddBFS> to) noexcept
+{
+    return Level<ddB>(to.value() - from.value());
+}
 
 /// An electric current.
 template <UnitOf<dim::Current> U>
