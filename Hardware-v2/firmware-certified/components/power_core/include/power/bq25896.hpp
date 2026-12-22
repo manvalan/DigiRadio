@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1169-DDC2-45C5-534F
+// uses-cert: stamp-file GOLD 4338-C088-6838-83D8
 /// @file
 /// Driver of the BQ25896 charger: safe charge configuration and status.
 #pragma once
@@ -7,9 +7,9 @@
 
 #include "platform/i2c_bus.hpp"
 #include "platform/platform_error.hpp"
+#include "power/bq25896_io.hpp"
 #include "power/charge_limit.hpp"
 #include "power/charger_status.hpp"
-#include "power/field_write.hpp"
 
 namespace power {
 
@@ -33,12 +33,12 @@ struct StartupReport {
 /// The BQ25896 on the board bus. A bus failure keeps its own error; a
 /// register that does not read back as written fails with Driver, because
 /// the chip did not do what the driver asked.
-// uses-cert: stamp GOLD D3EA-3FAB-5418-EE42
+// uses-cert: stamp GOLD A9A6-9D79-4B64-894A
 class Bq25896 {
 public:
     /// Uses the bus without talking to the charger yet.
-    // uses-cert: stamp GOLD 8640-0D06-5BEE-AABD
-    explicit Bq25896(platform::II2cBus& bus) noexcept : bus_{bus} {}
+    // uses-cert: stamp GOLD 0F45-F28B-CF13-B194
+    explicit Bq25896(platform::II2cBus& bus) noexcept : io_{bus} {}
 
     /// Sets the charge current first, then disables the watchdog, checks
     /// the current again (an expiry in between restores 2048 mA), sets
@@ -58,29 +58,13 @@ private:
     [[nodiscard]] platform::PlatformStatus applySafeSettings(
         const ChargeLimit& limit);
 
-    /// Reads, changes the field, writes and reads back.
-    [[nodiscard]] platform::PlatformStatus updateField(
-        const FieldWrite& field);
-
-    /// Ok when the register holds the field content.
-    [[nodiscard]] platform::PlatformStatus verifyField(
-        const FieldWrite& field);
-
-    /// Byte of the register.
-    [[nodiscard]] platform::PlatformResult<ChargerByte> readRegister(
-        ChargerRegister reg);
-
-    /// Sends one byte to the register.
-    [[nodiscard]] platform::PlatformStatus writeRegister(
-        ChargerRegister reg, ChargerByte value);
-
     /// Reads REG0C twice: the latched faults, then the present ones.
     [[nodiscard]] platform::PlatformResult<FaultReading> readFaults();
 
     /// Reads REG0C once and describes it.
     [[nodiscard]] platform::PlatformResult<StartupReport> readStartupReport();
 
-    platform::II2cBus& bus_;
+    Bq25896Io io_;
 };
 
 }  // namespace power
