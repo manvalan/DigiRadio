@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 64CB-3D5B-2EC9-4DEC
+// uses-cert: stamp-file GOLD 1B79-7854-AE9C-5C66
 /// @file
 /// Construction of the boot path groups, in dependency order, and the start
 /// of the boot once every group exists.
@@ -350,23 +350,25 @@ Maintenance::Maintenance(StorageSeams& storage, Persistence& persistence,
 
 /// The consent is in RAM and starts Withheld at every boot; the route and
 /// the health member read it.
-// uses-cert: stamp GOLD 8741-7772-5720-600F
+// uses-cert: stamp GOLD FAE1-0F6C-23BF-EDD1
 Confirmation::Confirmation(StorageSeams& storage,
-                           const core::IMonotonicClock& clock)
-    : gate{boot_shell::IdfBootStateQuery{storage.ota}},
+                           const core::IMonotonicClock& clock,
+                           const platform::AnalogGate& analogGate)
+    : analog(analogGate, clock),
+      gate{boot_shell::IdfBootStateQuery{storage.ota}},
       section(window, consent, clock, gate.stability),
       endpoint(consent, gate.progress)
 {
 }
 
 /// The groups every other group stands on, in dependency order.
-// uses-cert: stamp GOLD 6F33-7258-06AE-CDB2
+// uses-cert: stamp GOLD AAD3-EB4A-2DEB-99FA
 Foundations::Foundations(Seams& seams)
     : persistence(seams.storage, seams.radio),
       link(seams.radio, seams.time),
       roaming(seams.radio, link.station, persistence.sink),
       maintenance(seams.storage, persistence, link.clock),
-      confirmation(seams.storage, link.clock)
+      confirmation(seams.storage, link.clock, platform.gate)
 {
 }
 

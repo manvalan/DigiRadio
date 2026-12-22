@@ -1,10 +1,11 @@
-// uses-cert: stamp-file GOLD F81A-7063-62E1-6DEC
+// uses-cert: stamp-file GOLD 9E75-B118-B518-3F39
 /// @file
 /// Composition root of the boot path: the ESP-IDF seams, the boot classes and
 /// the order in which they are wired. Each group is built from the groups
 /// before it, so every reference outlives the object that holds it.
 #pragma once
 
+#include "analog_views/analog_gate_view.hpp"
 #include "ble_maint/ble_command_router.hpp"
 #include "ble_maint/ble_password_endpoint.hpp"
 #include "ble_maint/ble_service.hpp"
@@ -309,16 +310,17 @@ struct ConsentGate {
 
 /// What the confirmation of the image waits for, and how it is shown and
 /// given: the analog-on window, the consent, its route and its health member.
-// uses-cert: stamp GOLD 2212-786F-077F-F38F
+// uses-cert: stamp GOLD CC37-55E4-C7C3-2F5D
 struct Confirmation {
-    /// Builds the confirmation over the storage seams and the board clock.
-    Confirmation(StorageSeams& storage, const core::IMonotonicClock& clock);
+    /// Builds the confirmation over the storage seams, the board clock and
+    /// the analog gate.
+    Confirmation(StorageSeams& storage, const core::IMonotonicClock& clock,
+                 const platform::AnalogGate& analogGate);
 
     /// Consent of this boot, kept in RAM only.
     boot::RamConfirmConsent consent;
-    /// Analog view: the domain is not composed yet, so it is always off and
-    /// nothing is confirmed until the gate's view replaces it.
-    boot::NoAnalogView analog;
+    /// Analog view of the gate: on only while the analog pins may be used.
+    analog_views::AnalogGateView analog;
     /// Continuous analog-on time of this boot.
     boot::AnalogOnWindow window;
     /// Image state and progress of the confirmation.
@@ -408,7 +410,7 @@ struct Seams {
 
 /// The groups every other group stands on: persistence, link, roaming,
 /// maintenance, Bluetooth, platform and confirmation.
-// uses-cert: stamp GOLD C72F-7D1C-4CB5-3811
+// uses-cert: stamp GOLD 11FF-38EE-2C78-82ED
 struct Foundations {
     /// Builds the groups every other group stands on, over the seams.
     explicit Foundations(Seams& seams);
