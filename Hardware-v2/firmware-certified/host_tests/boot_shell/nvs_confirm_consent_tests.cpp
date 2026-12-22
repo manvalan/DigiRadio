@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 071C-998A-4502-CF3F
+// uses-cert: stamp-file GOLD 67DB-D9F5-3496-D033
 /// @file
 /// Host tests of the consent in NVS, tied to the fingerprint of the image.
 
@@ -162,12 +162,12 @@ namespace {
 
 /// A second boot of an image on trial, after a consent given in the first:
 /// the real keeper under the real cycle and route.
-// uses-cert: stamp GOLD 7641-C770-B033-DD6D
+// uses-cert: stamp GOLD 1B2B-A3E9-81F6-6E78
 class SecondBootTest : public NvsConfirmConsentTest {
 protected:
     /// Gives the consent in the first boot, restarts, and matures the hour
     /// with every check passed.
-    // uses-cert: stamp GOLD 2DC9-2695-FB18-9FE8
+    // uses-cert: stamp GOLD E313-D2CC-66A0-F799
     SecondBootTest()
     {
         static_cast<void>(consent_.grant());
@@ -178,6 +178,7 @@ protected:
             boot::HistoryHealth::Ok};
         health_.setReport(report);
         selfTest_.setReport(fixtures::passedReport());
+        board_.stability.record(boot::StableWrite::Recorded);
         board_.analog.powerOn();
         board_.window.observe(boot::sampleOf(board_.analog),
                               test_time::at(core::Delay<core::ms>{0}));
@@ -201,7 +202,7 @@ protected:
         boot::ConfirmSources{
             health_, selfTest_, control_,
             boot::ConfirmConditions{board_.analog, board_.window, rebooted_,
-                                    board_.progress}},
+                                    board_.progress, board_.stability}},
         boot::kConfirmAnalogWindow};
 };
 

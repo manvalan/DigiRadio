@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 590F-2141-DC11-C105
+// uses-cert: stamp-file GOLD 0F50-8661-6AE1-83AF
 /// @file
 /// Host tests of the decision to confirm, wait or reject the running image.
 
@@ -30,10 +30,11 @@ boot::HealthSnapshot healthyAt(core::Delay<core::ms> uptime)
 }
 
 /// Evidence with the consent given and the given analog-on time.
-// uses-cert: stamp GOLD 95C1-5302-727A-F4D7
+// uses-cert: stamp GOLD B0F1-B50E-A4FE-B68A
 boot::ConfirmEvidence evidenceAfter(core::Delay<core::s> analogOn)
 {
-    return boot::ConfirmEvidence{analogOn, boot::ConfirmConsent::Granted};
+    return boot::ConfirmEvidence{analogOn, boot::ConfirmConsent::Granted,
+                                 boot::StableWrite::Recorded};
 }
 
 /// Policy built with the confirm window of the product.
@@ -74,14 +75,15 @@ TEST(BootConfirmPolicy, ConfirmsTheInstantTheWindowEnds)
               boot::ConfirmDecision::Confirm);
 }
 
-// uses-cert: stamp GOLD 85DC-5DCC-6961-F272
+// uses-cert: stamp GOLD 9D3C-8929-9923-4CE8
 TEST(BootConfirmPolicy, WaitsWithoutConsentHoweverMature)
 {
     EXPECT_EQ(productPolicy().evaluate(
                   healthyAt(boot_test::kOneHourMs), fixtures::passedReport(),
                   boot::ConfirmEvidence{
                       boot::kConfirmAnalogWindow * boot_test::kManyHours,
-                      boot::ConfirmConsent::Withheld}),
+                      boot::ConfirmConsent::Withheld,
+                      boot::StableWrite::Recorded}),
               boot::ConfirmDecision::Wait);
 }
 
@@ -181,3 +183,23 @@ TEST(BootConfirmPolicy, AFailedCheckRejectsEvenWhenAnotherIsNotRun)
                   evidenceAfter(boot::kConfirmAnalogWindow)),
               boot::ConfirmDecision::Reject);
 }
+
+/// Until the stable boot is written the image only waits, and nothing is
+/// ready for the consent.
+// uses-cert: stamp GOLD 7162-5C95-D6EC-8AC1
+TEST(BootConfirmPolicy, WaitsUntilTheStableBootIsWritten)
+{
+    for (const auto write :
+         {boot::StableWrite::Pending, boot::StableWrite::Failed}) {
+        boot::ConfirmEvidence evidence =
+            evidenceAfter(boot::kConfirmAnalogWindow);
+        evidence.stableWrite = write;
+        const boot::HealthSnapshot health = healthyAt(boot_test::kOneHourMs);
+        EXPECT_FALSE(productPolicy().isReady(
+            health, fixtures::passedReport(), evidence));
+        EXPECT_EQ(productPolicy().evaluate(
+                      health, fixtures::passedReport(), evidence),
+                  boot::ConfirmDecision::Wait);
+    }
+}
+

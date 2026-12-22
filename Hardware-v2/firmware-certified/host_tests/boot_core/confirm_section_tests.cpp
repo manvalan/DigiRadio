@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4088-FBCF-4674-D380
+// uses-cert: stamp-file GOLD 1D33-445F-1D35-7CFF
 /// @file
 /// Host tests of the "confirm" member of the health card.
 
@@ -34,14 +34,15 @@ private:
 };
 
 /// Fixture: the section over a window, a consent and a clock.
-// uses-cert: stamp GOLD B44D-F71B-9F91-6A0B
+// uses-cert: stamp GOLD FCE6-1EA9-D6F3-37F7
 class ConfirmSectionTest : public ::testing::Test {
 protected:
     fakes::FakeAnalogView analog_;
     boot::AnalogOnWindow window_;
     fakes::FakeConfirmConsent consent_;
     SetClock clock_;
-    boot::ConfirmSection section_{window_, consent_, clock_};
+    boot::StabilityRecord stability_;
+    boot::ConfirmSection section_{window_, consent_, clock_, stability_};
 };
 
 }  // namespace
@@ -55,20 +56,33 @@ TEST_F(ConfirmSectionTest, ItsNameIsAccepted)
     EXPECT_TRUE(boot::HealthSections::create(list).has_value());
 }
 
-// uses-cert: stamp GOLD F7E4-7751-8F99-1D5F
+// uses-cert: stamp GOLD 4D1F-424A-7550-20EC
 TEST_F(ConfirmSectionTest, AtTheStartNothingIsMaturedNorGiven)
 {
     EXPECT_EQ(section_.renderValue().value().text(),
-              "{\"confirm_window_s\":0,\"confirm_consent\":\"withheld\"}");
+              "{\"confirm_window_s\":0,\"confirm_consent\":\"withheld\","
+              "\"confirm_stable_write\":\"pending\"}");
 }
 
-// uses-cert: stamp GOLD E8CA-73FB-D188-E37B
+// uses-cert: stamp GOLD D581-DA5F-0406-4BA7
 TEST_F(ConfirmSectionTest, ShowsTheMaturedSecondsAndTheConsent)
 {
     analog_.powerOn();
     window_.observe(boot::sampleOf(analog_), at(core::Delay<core::ms>{0}));
     static_cast<void>(consent_.grant());
     clock_.set(boot_test::kOneHourMs);
+    stability_.record(boot::StableWrite::Recorded);
     EXPECT_EQ(section_.renderValue().value().text(),
-              "{\"confirm_window_s\":3600,\"confirm_consent\":\"granted\"}");
+              "{\"confirm_window_s\":3600,\"confirm_consent\":\"granted\","
+              "\"confirm_stable_write\":\"recorded\"}");
 }
+
+// uses-cert: stamp GOLD 01CD-1538-0D5C-5A5A
+TEST_F(ConfirmSectionTest, ShowsAStableWriteThatFails)
+{
+    stability_.record(boot::StableWrite::Failed);
+    EXPECT_NE(section_.renderValue().value().text().find(
+                  "\"confirm_stable_write\":\"failed\""),
+              std::string_view::npos);
+}
+

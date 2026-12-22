@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D064-CEFE-2966-EE40
+// uses-cert: stamp-file GOLD 7182-1DF6-8248-E5EA
 /// @file
 /// Host tests of the start order: record the boot first, read the recovery
 /// button, apply the guard, connect, serve, and confirm only after the window.
@@ -305,7 +305,7 @@ TEST_F(NoCredentialsBootTest, NoSafeImageDoesNothing)
 }
 
 /// Fixture: boots of one board, each ended by a fault reset.
-// uses-cert: stamp GOLD 0E83-81D2-E116-4B6E
+// uses-cert: stamp GOLD F9A5-FF2C-D8D9-42E0
 class GuardStabilityTest : public ApplicationTest {
 protected:
     /// Every boot of the board was started by a panic.
@@ -317,9 +317,11 @@ protected:
 
     /// Boots and runs one confirm tick at the uptime; returns the outcome
     /// of the start.
-    // uses-cert: stamp GOLD A56C-C1E2-A9E0-10E5
+    // uses-cert: stamp GOLD B5B7-7D7C-0D88-07C0
     boot::StartOutcome bootAndRunUntil(core::Delay<core::ms> uptime)
     {
+        // The record lives in RAM: every boot starts with a new one.
+        conditions_.stability.record(boot::StableWrite::Pending);
         auto app = application();
         const auto outcome = app.startOrder();
         static_cast<void>(app.confirmTick(at(uptime)));

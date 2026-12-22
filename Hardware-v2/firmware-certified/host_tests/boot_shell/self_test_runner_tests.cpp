@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 957C-8DBD-AFFC-5CE3
+// uses-cert: stamp-file GOLD 0003-E782-F76C-AB45
 /// @file
 /// Host tests of the self-test runner: each of the six checks records the
 /// outcome the board really shows, and a check that did not run stays NotRun.
@@ -46,7 +46,8 @@ using boot_shell_test::FakeHttpExchange;
 
 /// The hour matured and the consent given: only the checks can hold back.
 constexpr boot::ConfirmEvidence kAllGiven{boot::kConfirmAnalogWindow,
-                                          boot::ConfirmConsent::Granted};
+                                          boot::ConfirmConsent::Granted,
+                                          boot::StableWrite::Recorded};
 
 }  // namespace
 

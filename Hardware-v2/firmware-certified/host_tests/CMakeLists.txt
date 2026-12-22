@@ -131,6 +131,7 @@ add_library(boot_core
   ../components/boot_core/src/consent_endpoint.cpp
   ../components/boot_core/src/confirm_progress.cpp
   ../components/boot_core/src/confirm_section.cpp
+  ../components/boot_core/src/stability_record.cpp
   ../components/boot_core/src/application.cpp
   ../components/boot_core/src/credential_presence.cpp
   ../components/boot_core/src/network_stack_status.cpp
@@ -254,6 +255,13 @@ add_test(NAME confirm_cycle_tests COMMAND confirm_cycle_tests)
 add_executable(application_tests boot_core/application_tests.cpp)
 target_link_libraries(application_tests PRIVATE boot_core GTest::gtest_main)
 add_test(NAME application_tests COMMAND application_tests)
+
+add_executable(application_stability_tests
+  boot_core/application_stability_tests.cpp)
+target_link_libraries(application_stability_tests
+  PRIVATE boot_core GTest::gtest_main)
+add_test(NAME application_stability_tests
+  COMMAND application_stability_tests)
 
 add_executable(application_recovery_tests
   boot_core/application_recovery_tests.cpp)

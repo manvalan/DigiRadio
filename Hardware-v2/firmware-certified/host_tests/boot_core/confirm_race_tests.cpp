@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 36F6-3E63-68EB-9E07
+// uses-cert: stamp-file GOLD 22D8-2E5F-3DC8-E79E
 /// @file
 /// Host test of the confirm cycle against the consent route on two threads:
 /// the image is never confirmed unless the consent read Granted still holds.
@@ -70,11 +70,11 @@ private:
 };
 
 /// One matured board: its cycle on this thread, its consent route on another.
-// uses-cert: stamp GOLD 7AA9-D790-AC2A-31E5
+// uses-cert: stamp GOLD 9562-87A5-8178-CACB
 class RacedBoard {
 public:
     /// Every check passed and the analog domain on since the boot.
-    // uses-cert: stamp GOLD 177D-0BAB-FF8F-C62A
+    // uses-cert: stamp GOLD 3380-663A-F3A1-45EA
     RacedBoard()
     {
         boot::HealthReport report{};
@@ -83,6 +83,7 @@ public:
                                  boot::HistoryHealth::Ok};
         health_.setReport(report);
         selfTest_.setReport(fixtures::passedReport());
+        conditions_.stability.record(boot::StableWrite::Recorded);
         conditions_.analog.powerOn();
         conditions_.window.observe(boot::sampleOf(conditions_.analog),
                                    at(core::Delay<core::ms>{0}));

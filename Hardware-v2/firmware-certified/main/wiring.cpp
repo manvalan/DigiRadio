@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0F5C-A816-305A-1A70
+// uses-cert: stamp-file GOLD 7DF2-DFC9-B056-6B53
 /// @file
 /// Construction of the boot path groups, in dependency order, and the start
 /// of the boot once every group exists.
@@ -82,12 +82,13 @@ boot_shell::PeriodicPlan blePlan()
 }
 
 /// What the confirm cycle reads of the confirmation of the image.
-// uses-cert: stamp GOLD B277-8A0C-8455-3B1F
+// uses-cert: stamp GOLD E341-A748-3911-ED19
 boot::ConfirmConditions conditionsOf(Confirmation& confirmation)
 {
     return boot::ConfirmConditions{confirmation.analog, confirmation.window,
                                    confirmation.consent,
-                                   confirmation.gate.progress};
+                                   confirmation.gate.progress,
+                                   confirmation.gate.stability};
 }
 
 /// Members the components add to the health card. The list cannot be
@@ -242,13 +243,13 @@ Maintenance::Maintenance(StorageSeams& storage, Persistence& persistence,
 
 /// The consent is kept with the other preferences of the platform; the route
 /// and the health member read it.
-// uses-cert: stamp GOLD C2ED-5D0C-D032-33B1
+// uses-cert: stamp GOLD B933-93FD-30EF-7FD2
 Confirmation::Confirmation(StorageSeams& storage,
                            const core::IMonotonicClock& clock)
     : blobs(storage.nvs, boot_shell::kPlatformNamespace),
       consent(storage.app, blobs),
-      section(window, consent, clock),
       gate{boot_shell::IdfBootStateQuery{storage.ota}},
+      section(window, consent, clock, gate.stability),
       endpoint(consent, gate.progress)
 {
 }
