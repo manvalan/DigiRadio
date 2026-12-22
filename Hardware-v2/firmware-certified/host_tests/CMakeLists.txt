@@ -476,7 +476,8 @@ add_library(ble_maint
   ../components/ble_maint/src/session_gate.cpp
   ../components/ble_maint/src/ble_password_endpoint.cpp
   ../components/ble_maint/src/compact_status.cpp
-  ../components/ble_maint/src/compact_status_endpoint.cpp)
+  ../components/ble_maint/src/compact_status_endpoint.cpp
+  ../components/ble_maint/src/record_health_section.cpp)
 target_include_directories(ble_maint PUBLIC ../components/ble_maint/include)
 target_link_libraries(ble_maint PUBLIC commands boot_core core)
 

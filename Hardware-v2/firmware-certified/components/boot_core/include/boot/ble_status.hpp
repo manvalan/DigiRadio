@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FAA5-31F5-A21B-6C37
+// uses-cert: stamp-file GOLD D5E2-D66B-2BD6-5C63
 /// @file
 /// Where the maintenance BLE is, shared between the BLE service that sets it
 /// and the health card that shows it.
@@ -17,7 +17,8 @@ enum class BleStatus : std::uint8_t {
     NoPassword,
     /// The stored record is corrupt.
     RecordCorrupt,
-    /// The record could not be read.
+    /// The record could not be read, or a newer firmware wrote it: health then
+    /// says so in the member of the record.
     StoreUnreadable,
     /// The BLE stack could not start.
     TransportFailed,

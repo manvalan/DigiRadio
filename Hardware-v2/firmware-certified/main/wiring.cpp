@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7B36-CF17-076B-7E74
+// uses-cert: stamp-file GOLD 6EA5-CC77-171E-73D1
 /// @file
 /// Construction of the boot path groups, in dependency order, and the start
 /// of the boot once every group exists.
@@ -92,12 +92,14 @@ boot::ConfirmConditions conditionsOf(Confirmation& confirmation)
 
 /// Members the components add to the health card. The list cannot be
 /// refused: each section has its own name, not one of the card's.
-// uses-cert: stamp GOLD 0F3F-F9D6-47A5-C9D1
+// uses-cert: stamp GOLD AD99-5960-98FD-C6ED
 boot::HealthSections healthSections(const Foundations& base,
-                                    const boot::IHealthSection& recovery)
+                                    const boot::IHealthSection& recovery,
+                                    const boot::IHealthSection& record)
 {
     const auto list = std::to_array<const boot::IHealthSection*>(
-        {&base.bluetooth.section, &base.confirmation.section, &recovery});
+        {&base.bluetooth.section, &base.confirmation.section, &recovery,
+         &record});
     return boot::HealthSections::create(list).value_or(
         boot::HealthSections{});
 }
@@ -145,11 +147,11 @@ Roaming::Roaming(RadioSeams& radio, boot_shell::WifiStation& station,
 
 /// The web side reads the health through the bridge, bound later by the
 /// supervision that builds the health source.
-// uses-cert: stamp GOLD 1B90-E15E-FA37-DA65
+// uses-cert: stamp GOLD AAF5-74D1-BC3D-F2D0
 Web::Web(Foundations& base, RadioSeams& radio)
     : recoverySection(base.maintenance.start.safeReturn),
       healthEndpoint(bridge, boot::BuildInfo{kFirmwareName},
-                     healthSections(base, recoverySection)),
+                     healthSections(base, recoverySection, recordHealth)),
       recoveryEndpoint(base.persistence.table, base.persistence.control),
       upload(base.persistence.table, base.roaming.update,
              base.persistence.control),
@@ -264,7 +266,7 @@ Foundations::Foundations(Seams& seams)
 
 /// The BLE status reads the health source of the web side; the safe restart is
 /// its recovery endpoint; new credentials go to the production namespace.
-// uses-cert: stamp GOLD 3886-BC23-7A65-39BF
+// uses-cert: stamp GOLD E17B-3C82-0D50-5D4A
 BleSide::BleSide(const BleSideParts& parts)
     : wifiSet(parts.maintenance.stores.wifi),
       status(parts.web.bridge, boot::BuildInfo{kFirmwareName},
@@ -276,8 +278,8 @@ BleSide::BleSide(const BleSideParts& parts)
       transport(router, gate),
       service(ble_maint::BleServiceParts{parts.maintenance.stores.passwords,
                                          transport, parts.link.station,
-                                         gate,
-                                         parts.maintenance.bleStatus}),
+                                         gate, parts.maintenance.bleStatus,
+                                         parts.web.recordHealth}),
       task(parts.link.tasks,
            boot_shell::PeriodicParts{service, parts.link.monitor,
                                      parts.link.clock, parts.link.delay,

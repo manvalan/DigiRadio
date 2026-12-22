@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4674-5137-E034-F4F8
+// uses-cert: stamp-file GOLD B42E-BDB3-2590-2DDF
 /// @file
 /// Composition root of the boot path: the ESP-IDF seams, the boot classes and
 /// the order in which they are wired. Each group is built from the groups
@@ -13,6 +13,7 @@
 #include "ble_maint/hash_password_check.hpp"
 #include "ble_maint/password_record_factory.hpp"
 #include "ble_maint/physical_presence.hpp"
+#include "ble_maint/record_health_section.hpp"
 #include "ble_maint/session_gate.hpp"
 #include "ble_maint/wifi_set_endpoint.hpp"
 #include "ble_shell/idf_ble_transport.hpp"
@@ -329,7 +330,7 @@ struct Confirmation {
 
 /// HTTP side: the bridge the health route reads through, the three endpoints
 /// and the server that serves them.
-// uses-cert: stamp GOLD 31A6-8357-550B-4317
+// uses-cert: stamp GOLD D49B-14ED-14E4-5904
 struct Web {
     /// Builds the endpoints and the server over the radio seams and the
     /// foundations: persistence, the roaming whose update state wraps the
@@ -340,6 +341,8 @@ struct Web {
     boot_shell::HealthBridge bridge;
     /// "recovery" section of the health route, which holds it.
     boot::RecoverySection recoverySection;
+    /// Health member of the password record, written by the BLE service.
+    ble_maint::RecordHealthSection recordHealth;
     /// Health route, read-only.
     boot::HealthEndpoint healthEndpoint;
     /// Recovery route.
@@ -447,7 +450,7 @@ struct BleSideParts {
     Supervision& supervision;
 };
 
-// uses-cert: stamp GOLD A2B3-DD0B-1BDF-DFFD
+// uses-cert: stamp GOLD A2FF-51EB-9E8F-9701
 struct BleSide {
     /// Builds the BLE maintenance over the parts it is given.
     explicit BleSide(const BleSideParts& parts);

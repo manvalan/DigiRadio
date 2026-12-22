@@ -1,92 +1,15 @@
-// uses-cert: stamp-file GOLD 4D59-7BDD-693C-B63B
+// uses-cert: stamp-file GOLD 59AE-1B71-9FAB-DC38
 /// @file
 /// Host tests of the maintenance service: whether the BLE runs depends on the
 /// stored password, the advertising follows the Wi-Fi link, and failed
 /// sessions make the next ones wait.
 
 #include <cstddef>
-#include <cstdint>
+#include <string>
 
 #include <gtest/gtest.h>
 
-#include "ble_maint/ble_constants.hpp"
-#include "ble_maint/ble_service.hpp"
-#include "fake_ble_transport.hpp"
-#include "fake_password_store.hpp"
-#include "password_endpoint_rig.hpp"
-#include "password_test_constants.hpp"
-#include "../instant_at.hpp"
-
-namespace {
-
-using test_time::at;
-
-/// A duration of the service.
-using Delay = core::Delay<core::ms>;
-
-using ble_maint::AdvertisingMode;
-using ble_maint::BleState;
-using ble_maint_test::PasswordRig;
-
-/// A valid, plainly fake password.
-constexpr char kPassword[] = "fake-first-password";
-
-/// What the tests watch besides the transport: how many checks of the record
-/// ran, and the state the service published.
-// uses-cert: stamp GOLD B278-FDF8-4D3D-3895
-struct Observed {
-    /// Checks of the record the test has made due so far.
-    std::uint32_t checks = 0;
-
-    /// State the service publishes for the health card.
-    boot::BleStatusCell status;
-};
-
-/// Fixture: a service over a store that the test fills, a fake transport and
-/// a fake link.
-// uses-cert: stamp GOLD B598-00C0-B7E9-DF9B
-class ServiceFixture : public ::testing::Test {
-protected:
-    PasswordRig rig_;
-    ble_maint_test::TransportLog transportLog_;
-    ble_maint_test::FakeTransport transport_{transportLog_};
-    ble_maint_test::FakeLink link_;
-    ble_maint::SessionGate gate_{rig_.guard, rig_.time.clock};
-    ble_maint::BleService service_{ble_maint::BleServiceParts{
-        rig_.store, transport_, link_, gate_, observed_.status}};
-    Observed observed_;
-
-    /// Ticks at the time of the next check of the record.
-    // uses-cert: stamp GOLD B9E4-0E40-90B7-4613
-    void nextCheck()
-    {
-        service_.tick(at(ble_maint::kBleRecheck * ++observed_.checks));
-    }
-
-    /// Wrong passwords enough to make the next sessions wait.
-    // uses-cert: stamp GOLD AC9D-55B3-38EF-06AC
-    void startAWait()
-    {
-        for (std::size_t index = 0;
-             index < ble_maint::kBleFailuresBeforeWait; ++index) {
-            gate_.failed();
-        }
-    }
-
-    /// Ticks just before the wait is over, when nothing may be asked of the
-    /// transport, then at its end, when one new start must be.
-    // uses-cert: stamp GOLD 9ED5-E33A-FD33-5D6B
-    void expectAttemptAfter(Delay from, Delay wait)
-    {
-        const std::size_t before = transportLog_.startAttempts;
-        service_.tick(at(from + wait - Delay{1}));
-        EXPECT_EQ(transportLog_.startAttempts, before) << wait.value();
-        service_.tick(at(from + wait));
-        EXPECT_EQ(transportLog_.startAttempts, before + 1) << wait.value();
-    }
-};
-
-}  // namespace
+#include "ble_service_fixture.hpp"
 
 /// With no password stored, the BLE stays off and the transport is not asked
 /// to do anything.
@@ -508,4 +431,56 @@ TEST_F(ServiceFixture, ARecoveredBleStartsFromTheFirstWaitAgain)
 
     ASSERT_EQ(service_.state(), BleState::TransportFailed);
     expectAttemptAfter(lost, first);
+}
+
+/// A record of a newer version keeps the BLE off, is shown in health, and is
+/// not written over.
+// uses-cert: stamp GOLD 8EBF-D780-5CA6-F101
+TEST_F(ServiceFixture, ANewerRecordKeepsTheBleOffAndIsReported)
+{
+    rig_.store.failLoadWith(ble_maint::StoreError::NewerVersion);
+    service_.tick(at(Delay{0}));
+    nextCheck();
+    nextCheck();
+
+    EXPECT_EQ(service_.state(), BleState::StoreUnreadable);
+    EXPECT_NE(card().find(kNewerRecordNews), std::string::npos);
+    EXPECT_EQ(transportLog_.starts, 0U);
+    EXPECT_EQ(rig_.storeLog.saves, 0U);
+}
+
+/// A newer record found while the BLE runs closes it at the second check.
+// uses-cert: stamp GOLD DE4B-5031-DCD2-A56F
+TEST_F(ServiceFixture, ANewerRecordClosesTheBleAtTheSecondCheck)
+{
+    rig_.installPassword(kPassword);
+    service_.tick(at(Delay{0}));
+    EXPECT_NE(card().find(kNoRecordNews), std::string::npos);
+    rig_.store.failLoadWith(ble_maint::StoreError::NewerVersion);
+
+    nextCheck();
+    EXPECT_EQ(service_.state(), BleState::Running);
+
+    nextCheck();
+    EXPECT_EQ(service_.state(), BleState::StoreUnreadable);
+    EXPECT_EQ(transportLog_.stops, 1U);
+    EXPECT_NE(card().find(kNewerRecordNews), std::string::npos);
+}
+
+/// A failed read says nothing about the record; a good one clears the news.
+// uses-cert: stamp GOLD EBC9-18C3-0D65-7841
+TEST_F(ServiceFixture, TheNewsOfANewerRecordLastsUntilTheRecordIsRead)
+{
+    rig_.store.failLoadWith(ble_maint::StoreError::NewerVersion);
+    service_.tick(at(Delay{0}));
+    rig_.store.failLoadWith(ble_maint::StoreError::ReadFailed);
+    nextCheck();
+    EXPECT_NE(card().find(kNewerRecordNews), std::string::npos);
+
+    rig_.store.loadWorks();
+    rig_.installPassword(kPassword);
+    nextCheck();
+
+    EXPECT_NE(card().find(kNoRecordNews), std::string::npos);
+    EXPECT_EQ(service_.state(), BleState::Running);
 }
