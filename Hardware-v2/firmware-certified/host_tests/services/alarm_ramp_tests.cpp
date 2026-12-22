@@ -1,9 +1,7 @@
-// uses-cert: stamp-file GOLD 68A2-A34E-F94F-073E
+// uses-cert: stamp-file GOLD 33F4-F7E1-A986-608D
 /// @file
 /// Tests of the volume of the wake-up fade-in.
 #include <gtest/gtest.h>
-
-#include <cstdint>
 
 #include "alarm_test_constants.hpp"
 #include "svc/alarm_ramp.hpp"
@@ -11,52 +9,57 @@
 namespace {
 
 using namespace alarm_test;
-using svc::rampDb;
+using svc::rampLevel;
 
-// uses-cert: stamp GOLD 62AA-3DF9-B4FD-3AD3
+// uses-cert: stamp GOLD E148-AB41-669C-3D7C
 TEST(AlarmRamp, GoesLinearlyFromTheStartToTheTarget)
 {
-    EXPECT_EQ(rampDb(kTargetDb, 0, kRampMs), kRampStartDb);
-    EXPECT_EQ(rampDb(kTargetDb, kHalfRampMs, kRampMs), kHalfRampDb);
-    EXPECT_EQ(rampDb(kTargetDb, kRampMs - 1, kRampMs), kLastStepDb);
-    EXPECT_EQ(rampDb(kTargetDb, kRampMs, kRampMs), kTargetDb);
+    EXPECT_EQ(rampLevel(kTargetDb, core::Delay<core::ms>{0}, kRamp),
+              kRampStartDb);
+    EXPECT_EQ(rampLevel(kTargetDb, kHalfRampMs, kRamp), kHalfRampDb);
+    EXPECT_EQ(rampLevel(kTargetDb, kRampMs - core::Delay<core::ms>{1}, kRamp),
+              kLastStepDb);
+    EXPECT_EQ(rampLevel(kTargetDb, kRampMs, kRamp), kTargetDb);
 }
 
-// uses-cert: stamp GOLD BA69-A81D-D768-D959
+// uses-cert: stamp GOLD CE6F-C66A-CF6A-E0B3
 TEST(AlarmRamp, StaysAtTheTargetAfterTheEnd)
 {
-    EXPECT_EQ(rampDb(kTargetDb, kLongestMs, kRampMs), kTargetDb);
+    EXPECT_EQ(rampLevel(kTargetDb, kLongestMs, kRamp), kTargetDb);
 }
 
-// uses-cert: stamp GOLD 528B-96C6-D13C-E39A
+// uses-cert: stamp GOLD 4594-0D90-ADED-3A51
 TEST(AlarmRamp, NeverGoesDownNorAboveTheTarget)
 {
-    int previous = kRampStartDb;
-    for (std::uint32_t ms = 0; ms <= kRampMs; ms += kRampStepMs) {
-        const int now = rampDb(0, ms, kRampMs);
+    core::VolumeLevel previous = kRampStartDb;
+    for (core::Delay<core::ms> at{0}; at <= kRampMs; at = at + kRampStepMs) {
+        const core::VolumeLevel now = rampLevel(kFullVolume, at, kRamp);
         EXPECT_GE(now, previous);
-        EXPECT_LE(now, 0);
+        EXPECT_LE(now, kFullVolume);
         previous = now;
     }
 }
 
-// uses-cert: stamp GOLD 343D-4D2D-E5A8-B878
+// uses-cert: stamp GOLD FBDF-17FB-AE5E-5B34
 TEST(AlarmRamp, IsAtTheTargetAtOnceWithoutARamp)
 {
-    EXPECT_EQ(rampDb(kTargetDb, 0, 0), kTargetDb);
+    EXPECT_EQ(rampLevel(kTargetDb, core::Delay<core::ms>{0}, kNoRamp),
+              kTargetDb);
 }
 
-// uses-cert: stamp GOLD 8C86-94F8-E93A-E972
+// uses-cert: stamp GOLD C276-5B81-FC76-5EE6
 TEST(AlarmRamp, IsAtTheTargetAtOnceWhenItIsBelowTheStart)
 {
-    EXPECT_EQ(rampDb(kBelowStartDb, 0, kRampMs), kBelowStartDb);
-    EXPECT_EQ(rampDb(kRampStartDb, 0, kRampMs), kRampStartDb);
+    const core::Delay<core::ms> start{0};
+    EXPECT_EQ(rampLevel(kBelowStartDb, start, kRamp), kBelowStartDb);
+    EXPECT_EQ(rampLevel(kRampStartDb, start, kRamp), kRampStartDb);
 }
 
-// uses-cert: stamp GOLD FC59-D1C8-E4FE-0172
+// uses-cert: stamp GOLD 4A03-4595-8A5E-CEF3
 TEST(AlarmRamp, DoesNotOverflowOnTheLongestRamp)
 {
-    EXPECT_EQ(rampDb(0, kLongestMs - 1, kLongestMs), -1);
+    EXPECT_EQ(rampLevel(kFullVolume, kLongestRampLastMs, kLongestRamp),
+              kOneBelowFull);
 }
 
 }  // namespace

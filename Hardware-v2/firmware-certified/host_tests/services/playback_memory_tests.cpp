@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BDDE-AE3E-120C-98D3
+// uses-cert: stamp-file GOLD C60D-733D-9F2C-4DF4
 /// @file
 /// Tests of the delayed saving of the playback state.
 
@@ -25,45 +25,44 @@ using station_test::FakeKeyValueStore;
 using Bytes = std::vector<std::uint8_t>;
 
 /// Time at which the first change is due.
-constexpr std::uint32_t kDueMs =
-    svc_test::kFirstChangeMs + svc::kPlaybackWriteDelayMs;
+constexpr auto kDueMs =
+    svc_test::kFirstChangeMs + svc::kPlaybackWriteDelay;
 
-// uses-cert: stamp GOLD DD4D-17FF-B9E2-94A1
-svc::PlaybackState stateAt(int volumeDb)
+// uses-cert: stamp GOLD 530C-9D54-2B1F-BCE4
+svc::PlaybackState stateAt(core::VolumeLevel volumeDb)
 {
     return *svc::PlaybackState::create(svc_test::kStationKhz, volumeDb,
                                        svc::AudioSource::Dab);
 }
 
 /// The listener chooses the station, the source and the volume of stateAt.
-// uses-cert: stamp GOLD 0C46-6B85-E2BC-1932
-void choose(svc::PlaybackMemory& memory, int volumeDb, std::uint32_t nowMs)
-{
+// uses-cert: stamp GOLD 6ECE-A192-6129-F52F
+void choose(svc::PlaybackMemory& memory, core::VolumeLevel volumeDb,
+            core::Instant<core::ms> nowMs) {
     EXPECT_TRUE(memory.chooseStation(svc_test::kStationKhz, nowMs));
     EXPECT_TRUE(memory.chooseSource(svc::AudioSource::Dab, nowMs));
     EXPECT_TRUE(memory.chooseVolume(volumeDb, nowMs));
 }
 
 /// Puts the bytes under the playback key.
-// uses-cert: stamp GOLD 28EC-1218-C375-D9BB
+// uses-cert: stamp GOLD 1279-ABDC-9CDB-74FD
 void keep(const FakeKeyValueStore& store, const Bytes& bytes)
 {
-    store.state().values[svc::kPlaybackKey] = bytes;
+    store.state().values[svc::StoreKey::Playback] = bytes;
 }
 
 /// What the store holds under the playback key.
-// uses-cert: stamp GOLD 29D9-C208-00F6-76C2
+// uses-cert: stamp GOLD 5327-C190-00EC-0511
 Bytes kept(const FakeKeyValueStore& store)
 {
-    return store.state().values[svc::kPlaybackKey];
+    return store.state().values[svc::StoreKey::Playback];
 }
 
 /// Ticks and expects no failure and that many writes so far.
-// uses-cert: stamp GOLD CDA3-2244-FBC7-49B5
+// uses-cert: stamp GOLD 9657-0269-FEA7-DC84
 void tickExpectingWrites(svc::PlaybackMemory& memory,
-                         const FakeKeyValueStore& store, std::uint32_t nowMs,
-                         std::size_t writes)
-{
+                         const FakeKeyValueStore& store,
+                         core::Instant<core::ms> nowMs, std::size_t writes) {
     EXPECT_TRUE(memory.tick(nowMs).has_value());
     EXPECT_EQ(store.state().writes, writes);
 }
@@ -94,61 +93,61 @@ TEST(PlaybackMemory, AChangeIsSeenAtOnceAndNotWritten)
     EXPECT_EQ(store.state().writes, 0U);
 }
 
-// uses-cert: stamp GOLD 56A0-4757-3189-6F21
+// uses-cert: stamp GOLD 4E19-C851-59B7-1FF0
 TEST(PlaybackMemory, WritesOnlyAfterTheDelayAndOnlyOnce)
 {
     FakeKeyValueStore store;
     svc::PlaybackMemory memory(store);
     choose(memory, svc_test::kQuietVolumeDb, svc_test::kFirstChangeMs);
-    tickExpectingWrites(memory, store, kDueMs - 1, 0);
+    tickExpectingWrites(memory, store, kDueMs - svc_test::kOneMs, 0);
     tickExpectingWrites(memory, store, kDueMs, 1);
-    tickExpectingWrites(memory, store, kDueMs + svc::kPlaybackWriteDelayMs, 1);
+    tickExpectingWrites(memory, store, kDueMs + svc::kPlaybackWriteDelay, 1);
     EXPECT_EQ(memory.status().write, svc::PlaybackWrite::Written);
     EXPECT_EQ(kept(store), svc::PlaybackCodec::encode(
                                stateAt(svc_test::kQuietVolumeDb)));
 }
 
-// uses-cert: stamp GOLD ACD7-4425-9F63-5FB4
+// uses-cert: stamp GOLD 4899-B83B-7F6A-79D4
 TEST(PlaybackMemory, CloseChangesGiveOneWriteAfterTheLast)
 {
     FakeKeyValueStore store;
     svc::PlaybackMemory memory(store);
-    const std::uint32_t last =
+    const auto last =
         svc_test::kFirstChangeMs + svc_test::kShortGapMs;
     choose(memory, svc_test::kQuietVolumeDb, svc_test::kFirstChangeMs);
     choose(memory, svc_test::kOtherVolumeDb, last);
     tickExpectingWrites(memory, store, kDueMs, 0);
-    tickExpectingWrites(memory, store, last + svc::kPlaybackWriteDelayMs, 1);
+    tickExpectingWrites(memory, store, last + svc::kPlaybackWriteDelay, 1);
     EXPECT_EQ(kept(store), svc::PlaybackCodec::encode(
                                stateAt(svc_test::kOtherVolumeDb)));
 }
 
-// uses-cert: stamp GOLD 220F-ABAA-34A3-FA89
+// uses-cert: stamp GOLD D454-A3F9-41C7-8FC2
 TEST(PlaybackMemory, TheDelayHoldsAcrossTheCounterWrap)
 {
     FakeKeyValueStore store;
     svc::PlaybackMemory memory(store);
     choose(memory, svc_test::kQuietVolumeDb, svc_test::kNearWrapMs);
-    const std::uint32_t due =
-        svc_test::kNearWrapMs + svc::kPlaybackWriteDelayMs;
-    ASSERT_LT(due, svc_test::kNearWrapMs);
-    tickExpectingWrites(memory, store, due - 1, 0);
+    const auto due =
+        svc_test::kNearWrapMs + svc::kPlaybackWriteDelay;
+    ASSERT_GT(due, svc_test::kNearWrapMs);
+    tickExpectingWrites(memory, store, due - svc_test::kOneMs, 0);
     tickExpectingWrites(memory, store, due, 1);
 }
 
-// uses-cert: stamp GOLD 679F-454D-5369-D182
+// uses-cert: stamp GOLD E96F-F7C8-4F6C-A1D1
 TEST(PlaybackMemory, AnEqualStateIsNotAChange)
 {
     FakeKeyValueStore store;
     svc::PlaybackMemory memory(store);
-    EXPECT_TRUE(memory.chooseVolume(svc::kDefaultVolumeDb,
+    EXPECT_TRUE(memory.chooseVolume(svc::kDefaultVolume,
                                     svc_test::kFirstChangeMs));
     EXPECT_TRUE(memory.chooseSource(svc::AudioSource::Fm,
                                     svc_test::kFirstChangeMs));
     tickExpectingWrites(memory, store, kDueMs, 0);
 }
 
-// uses-cert: stamp GOLD D757-97C3-BBA0-F253
+// uses-cert: stamp GOLD B1F3-5C79-14A6-0A9C
 TEST(PlaybackMemory, AFailedWriteIsRetriedAfterAnotherWholeDelay)
 {
     FakeKeyValueStore store;
@@ -160,9 +159,9 @@ TEST(PlaybackMemory, AFailedWriteIsRetriedAfterAnotherWholeDelay)
     EXPECT_EQ(failed.error(), svc::StoreError::WriteFailed);
     EXPECT_EQ(memory.status().write, svc::PlaybackWrite::Failed);
     store.state().writeFailure.reset();
-    tickExpectingWrites(memory, store,
-                        kDueMs + svc::kPlaybackWriteDelayMs - 1, 1);
-    tickExpectingWrites(memory, store, kDueMs + svc::kPlaybackWriteDelayMs, 2);
+    tickExpectingWrites(
+        memory, store, kDueMs + svc::kPlaybackWriteDelay - svc_test::kOneMs, 1);
+    tickExpectingWrites(memory, store, kDueMs + svc::kPlaybackWriteDelay, 2);
     EXPECT_EQ(memory.status().write, svc::PlaybackWrite::Written);
 }
 
@@ -220,18 +219,18 @@ TEST(PlaybackMemory, UnusableBytesAreReported)
                   svc::PlaybackLoad::UnknownVersion);
 }
 
-// uses-cert: stamp GOLD 566D-ECB8-A9BA-0A75
+// uses-cert: stamp GOLD E9C1-2646-D2DD-C9B6
 TEST(PlaybackMemory, LoadLimitsALoudVolumeAndDoesNotWrite)
 {
     FakeKeyValueStore store;
     keep(store, svc::PlaybackCodec::encode(stateAt(svc_test::kLoudVolumeDb)));
     svc::PlaybackMemory memory(store);
     EXPECT_TRUE(memory.load().has_value());
-    EXPECT_TRUE(memory.current() == stateAt(svc::kStartupVolumeMaxDb));
+    EXPECT_TRUE(memory.current() == stateAt(svc::kStartupVolumeMax));
     tickExpectingWrites(memory, store, kDueMs, 0);
 }
 
-// uses-cert: stamp GOLD 0124-08D1-5BAF-DBC5
+// uses-cert: stamp GOLD 7B34-886A-FF27-CFE8
 TEST(PlaybackMemory, TheStateIsKeptUnderThePlaybackKey)
 {
     FakeKeyValueStore store;
@@ -240,14 +239,14 @@ TEST(PlaybackMemory, TheStateIsKeptUnderThePlaybackKey)
     tickExpectingWrites(memory, store, kDueMs, 1);
     ASSERT_EQ(store.state().values.size(), 1U);
     EXPECT_EQ(store.state().values.begin()->first,
-              std::string("playback"));
+              svc::StoreKey::Playback);
 }
 
 // Who only reads cannot record a choice (C12).
 static_assert(!std::is_convertible_v<svc::IPlaybackView*,
                                      svc::IListenerChoice*>);
 
-// uses-cert: stamp GOLD 9640-B066-E75B-AAFE
+// uses-cert: stamp GOLD EA91-6CCB-0227-147B
 TEST(PlaybackMemory, AChoiceIsSeenThroughTheView)
 {
     FakeKeyValueStore store;
@@ -255,7 +254,7 @@ TEST(PlaybackMemory, AChoiceIsSeenThroughTheView)
     const svc::IPlaybackView& view = memory;
     EXPECT_TRUE(memory.chooseVolume(svc_test::kQuietVolumeDb,
                                     svc_test::kFirstChangeMs));
-    EXPECT_EQ(view.current().volumeDb(), svc_test::kQuietVolumeDb);
+    EXPECT_EQ(view.current().volume(), svc_test::kQuietVolumeDb);
     EXPECT_EQ(view.status(), svc::PlaybackStatus{});
 }
 
@@ -267,13 +266,13 @@ void expectOutOfRange(const std::expected<void, svc::PlaybackError>& choice)
     EXPECT_EQ(choice.error(), svc::PlaybackError::OutOfRange);
 }
 
-// uses-cert: stamp GOLD AEA4-6AAE-963F-B7BF
+// uses-cert: stamp GOLD 942E-E8D6-D0C8-FDFF
 TEST(PlaybackMemory, AChoiceOutsideTheLimitsChangesNothing)
 {
     FakeKeyValueStore store;
     svc::PlaybackMemory memory(store);
-    const std::uint32_t now = svc_test::kFirstChangeMs;
-    expectOutOfRange(memory.chooseVolume(svc::kVolumeMaxDb + 1, now));
+    const auto now = svc_test::kFirstChangeMs;
+    expectOutOfRange(memory.chooseVolume(svc_test::kAboveZeroVolume, now));
     expectOutOfRange(memory.chooseStation(svc_test::kBadStationKhz, now));
     expectOutOfRange(memory.chooseSource(
         static_cast<svc::AudioSource>(svc_test::kUnknownSourceByte), now));

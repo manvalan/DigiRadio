@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 98DA-C47E-30B0-147D
+// uses-cert: stamp-file GOLD F5B4-18E3-858B-39DA
 /// @file
 /// Tests of the adapters between the ports of the services.
 #include <gtest/gtest.h>
@@ -6,14 +6,17 @@
 #include <vector>
 
 #include "compose/standby_ledger.hpp"
+#include "instant_at.hpp"
 #include "services_compose/compose_test_constants.hpp"
 #include "services_compose/listening_rig.hpp"
 
 namespace {
 
-using compose_test::kChosenVolumeDb;
+using compose_test::kAtBoot;
+using compose_test::kChosenVolume;
 using svc::AudioSource;
 using svc::SourceResumeError;
+using test_time::at;
 
 /// The adapters over the wired rig.
 // uses-cert: stamp GOLD FA59-BE7D-A8A0-D97A
@@ -26,23 +29,23 @@ protected:
 }  // namespace
 
 /// The selector reads the volume the listener chose.
-// uses-cert: stamp GOLD EEB1-6691-F1B9-15EE
+// uses-cert: stamp GOLD DCE8-7F62-98ED-5E8C
 TEST_F(AdaptersFixture, ChosenVolumeIsTheRememberedOne)
 {
-    ASSERT_TRUE(rig_.memory.chooseVolume(kChosenVolumeDb, 0));
+    ASSERT_TRUE(rig_.memory.chooseVolume(kChosenVolume, at(kAtBoot)));
 
-    EXPECT_EQ(rig_.chosen.volumeDb(), kChosenVolumeDb);
+    EXPECT_EQ(rig_.chosen.volume(), kChosenVolume);
 }
 
 /// The restore and the selector see the same supply.
-// uses-cert: stamp GOLD 1C40-70B4-F7FE-8E36
+// uses-cert: stamp GOLD A9C4-ED55-AE0B-B2DA
 TEST_F(AdaptersFixture, CycleViewFollowsTheStatus)
 {
     EXPECT_FALSE(rig_.cycle.analogOn());
     rig_.board.analog_.on = true;
 
     EXPECT_TRUE(rig_.cycle.analogOn());
-    EXPECT_EQ(rig_.cycle.powerCycles(), rig_.board.analog_.cycles);
+    EXPECT_TRUE(rig_.cycle.powerEpoch() == rig_.board.analog_.epoch);
 }
 
 /// A source with no hardware role stays Unavailable, so another is taken.
@@ -77,11 +80,11 @@ TEST_F(AdaptersFixture, SyncRoutesTheRememberedSource)
 }
 
 /// It never routes a source the listener did not leave: select follows.
-// uses-cert: stamp GOLD BFD5-ADDE-98A0-020C
+// uses-cert: stamp GOLD 1AE4-3D11-C074-40E9
 TEST_F(AdaptersFixture, SyncLeavesAnotherSourceToSelect)
 {
     rig_.board.analog_.on = true;
-    ASSERT_TRUE(rig_.memory.chooseSource(AudioSource::Dab, 0));
+    ASSERT_TRUE(rig_.memory.chooseSource(AudioSource::Dab, at(kAtBoot)));
 
     EXPECT_TRUE(rig_.source.sync());
     EXPECT_TRUE(rig_.board.route_.routed.empty());
@@ -111,13 +114,13 @@ TEST_F(AdaptersFixture, LedgerIgnoresARefusedStandby)
 }
 
 /// A new power-on of the DSP has undone the standby.
-// uses-cert: stamp GOLD A3C9-48E0-4D8A-896D
+// uses-cert: stamp GOLD F3BA-FAC6-5936-B223
 TEST_F(AdaptersFixture, LedgerForgetsAtANewPowerCycle)
 {
     rig_.board.analog_.on = true;
     ASSERT_TRUE(ledger_.enter());
 
-    ++rig_.board.analog_.cycles;
+    rig_.board.analog_.epoch = rig_.board.analog_.epoch.next();
 
     EXPECT_FALSE(ledger_.held());
 }

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0C27-E41E-67C7-684C
+// uses-cert: stamp-file GOLD DAAC-D94D-3E39-512C
 /// @file
 /// Tests of one alarm and of its limits.
 #include <gtest/gtest.h>
@@ -6,10 +6,15 @@
 #include <cstdint>
 #include <optional>
 
+#include "typed_values.hpp"
 #include "alarm_test_constants.hpp"
+#include "local_time_values.hpp"
 #include "svc/alarm.hpp"
 
 namespace {
+
+using svc_test::channelOf;
+using svc_test::localAt;
 
 using namespace alarm_test;
 using svc::Alarm;
@@ -25,13 +30,21 @@ std::optional<AlarmError> refusal(const AlarmSpec& spec)
 }
 
 /// A spec with that time and every other value accepted.
-// uses-cert: stamp GOLD 63C8-E7B9-E0B2-DFEE
+// uses-cert: stamp GOLD 45C5-0CBF-7F23-287B
 AlarmSpec at(int hour, int minute, int days)
 {
     AlarmSpec spec;
     spec.action = svc::AlarmAction::TurnOff;
-    spec.time = {hour, minute, days};
+    spec.time = *svc::AlarmTime::make(hour, minute, days);
     return spec;
+}
+
+/// Why the time is refused, or nothing when it is accepted.
+// uses-cert: stamp GOLD 4819-6FB1-9CCC-A5BE
+std::optional<AlarmError> timeRefusal(int hour, int minute, int days)
+{
+    const auto time = svc::AlarmTime::make(hour, minute, days);
+    return time ? std::nullopt : std::optional(time.error());
 }
 
 // uses-cert: stamp GOLD CAEB-0289-E8A5-FFBA
@@ -41,28 +54,28 @@ TEST(Alarm, AcceptsTheEdgesOfTheTime)
     EXPECT_FALSE(refusal(at(kLastHour, kLastMinute, kEveryDay)));
 }
 
-// uses-cert: stamp GOLD 302A-476D-99DE-8600
+// uses-cert: stamp GOLD 8CE9-2007-0EA3-F132
 TEST(Alarm, RefusesAnHourOutOfRange)
 {
-    EXPECT_EQ(refusal(at(kBelowZero, 0, kEveryDay)), AlarmError::BadHour);
-    EXPECT_EQ(refusal(at(kHourAboveRange, 0, kEveryDay)),
+    EXPECT_EQ(timeRefusal(kBelowZero, 0, kEveryDay), AlarmError::BadHour);
+    EXPECT_EQ(timeRefusal(kHourAboveRange, 0, kEveryDay),
               AlarmError::BadHour);
 }
 
-// uses-cert: stamp GOLD 984D-3CBD-3584-66EF
+// uses-cert: stamp GOLD 3A87-8F27-3678-F006
 TEST(Alarm, RefusesAMinuteOutOfRange)
 {
-    EXPECT_EQ(refusal(at(0, kBelowZero, kEveryDay)), AlarmError::BadMinute);
-    EXPECT_EQ(refusal(at(0, kMinuteAboveRange, kEveryDay)),
+    EXPECT_EQ(timeRefusal(0, kBelowZero, kEveryDay), AlarmError::BadMinute);
+    EXPECT_EQ(timeRefusal(0, kMinuteAboveRange, kEveryDay),
               AlarmError::BadMinute);
 }
 
-// uses-cert: stamp GOLD 79ED-C2EF-46DF-8468
+// uses-cert: stamp GOLD CA3F-B5C5-F292-71B5
 TEST(Alarm, RefusesNoDayAndUnknownDays)
 {
-    EXPECT_EQ(refusal(at(0, 0, kNoDay)), AlarmError::BadDays);
-    EXPECT_EQ(refusal(at(0, 0, kDaysAboveRange)), AlarmError::BadDays);
-    EXPECT_EQ(refusal(at(0, 0, kBelowZero)), AlarmError::BadDays);
+    EXPECT_EQ(timeRefusal(0, 0, kNoDay), AlarmError::BadDays);
+    EXPECT_EQ(timeRefusal(0, 0, kDaysAboveRange), AlarmError::BadDays);
+    EXPECT_EQ(timeRefusal(0, 0, kBelowZero), AlarmError::BadDays);
 }
 
 /// A spec that turns the radio on with that station.
@@ -74,72 +87,108 @@ AlarmSpec turnOn(std::optional<svc::TuneTarget> station)
     return spec;
 }
 
-// uses-cert: stamp GOLD B731-2258-1B7F-C8A6
+// uses-cert: stamp GOLD 4A44-165B-CB16-B939
 TEST(Alarm, NeedsAStationToTurnOn)
 {
     EXPECT_EQ(refusal(turnOn(std::nullopt)), AlarmError::MissingStation);
     EXPECT_FALSE(refusal(turnOn(svc::TuneTarget{kFmKhz})));
-    EXPECT_FALSE(refusal(turnOn(svc::DabTarget{kDabIndex})));
+    EXPECT_FALSE(
+        refusal(turnOn(svc::DabTarget{channelOf(kDabIndex)})));
 }
 
-// uses-cert: stamp GOLD 854F-2B03-18EC-05FE
+// uses-cert: stamp GOLD BC03-B8E2-CE89-7E7B
 TEST(Alarm, RefusesAStationThatCannotBeTuned)
 {
     EXPECT_EQ(refusal(turnOn(svc::TuneTarget{kFmOffRasterKhz})),
               AlarmError::BadStation);
-    AlarmSpec off = turnOn(svc::DabTarget{kDabIndexAboveRange});
+    AlarmSpec off = turnOn(svc::TuneTarget{kFmOffRasterKhz});
     off.action = svc::AlarmAction::TurnOff;
     EXPECT_EQ(refusal(off), AlarmError::BadStation);
 }
 
 /// A spec with that sound and every other value accepted.
-// uses-cert: stamp GOLD 1EAF-C298-19E2-57CD
-AlarmSpec sounding(int volumeDb, int durationMinutes, int fadeInSeconds)
+// uses-cert: stamp GOLD 46F7-433E-789A-579D
+AlarmSpec sounding(core::Level<core::dB> volume,
+                   core::Delay<svc::minute> duration,
+                   core::Delay<core::s> fadeIn)
 {
     AlarmSpec spec = turnOn(svc::TuneTarget{kFmKhz});
-    spec.sound = {volumeDb, durationMinutes, fadeInSeconds};
+    spec.sound = *svc::AlarmSound::make(volume, duration, fadeIn);
     return spec;
 }
 
-// uses-cert: stamp GOLD 35EA-35A0-FC46-6E13
+/// Why the sound is refused, or nothing when it is accepted.
+// uses-cert: stamp GOLD D431-E971-A8D3-BF6B
+std::optional<AlarmError> soundRefusal(core::Level<core::dB> volume,
+                                       core::Delay<svc::minute> duration,
+                                       core::Delay<core::s> fadeIn)
+{
+    const auto sound = svc::AlarmSound::make(volume, duration, fadeIn);
+    return sound ? std::nullopt : std::optional(sound.error());
+}
+
+/// A spec with that volume, built without the factory of the sound.
+// uses-cert: stamp GOLD 44C0-4601-16F2-F6D8
+AlarmSpec atLevel(core::Level<core::ddB> level)
+{
+    AlarmSpec spec = turnOn(svc::TuneTarget{kFmKhz});
+    spec.sound.volume = *core::VolumeLevel::make(level);
+    return spec;
+}
+
+// uses-cert: stamp GOLD 074E-387A-4A3A-94D2
 TEST(Alarm, AcceptsTheEdgesOfTheSound)
 {
-    EXPECT_FALSE(refusal(sounding(kLowestVolumeDb, 0, 0)));
-    EXPECT_FALSE(refusal(sounding(0, kLongestMinutes, kLongestFadeSeconds)));
+    EXPECT_FALSE(refusal(sounding(kLowestVolumeDb, kNoDuration, kNoFade)));
+    EXPECT_FALSE(refusal(sounding(kLoudestVolumeDb, kLongestMinutes,
+                                  kLongestFadeSeconds)));
 }
 
-// uses-cert: stamp GOLD 21F9-9281-3189-70DF
+// uses-cert: stamp GOLD 5F26-A99E-15ED-17F6
 TEST(Alarm, RefusesAVolumeOutOfRange)
 {
-    EXPECT_EQ(refusal(sounding(kVolumeBelowRangeDb, 0, 0)),
+    EXPECT_EQ(soundRefusal(kVolumeBelowRangeDb, kNoDuration, kNoFade),
               AlarmError::BadVolume);
-    EXPECT_EQ(refusal(sounding(1, 0, 0)), AlarmError::BadVolume);
+    EXPECT_EQ(soundRefusal(kAboveZeroVolumeDb, kNoDuration, kNoFade),
+              AlarmError::BadVolume);
 }
 
-// uses-cert: stamp GOLD 46FA-15DF-7ED3-A9AB
+// uses-cert: stamp GOLD 5E4F-4FA5-0233-DED8
+TEST(Alarm, RefusesAVolumeTheRadioCannotPlay)
+{
+    EXPECT_EQ(refusal(atLevel(kAboveZeroVolume)), AlarmError::BadVolume);
+    EXPECT_EQ(refusal(atLevel(kFractionalVolume)), AlarmError::BadVolume);
+}
+
+// uses-cert: stamp GOLD FE5B-C321-207C-A650
 TEST(Alarm, RefusesADurationOutOfRange)
 {
-    EXPECT_EQ(refusal(sounding(0, kBelowZero, 0)), AlarmError::BadDuration);
-    EXPECT_EQ(refusal(sounding(0, kMinutesAboveRange, 0)),
+    EXPECT_EQ(soundRefusal(kLoudestVolumeDb, kNegativeDuration, kNoFade),
+              AlarmError::BadDuration);
+    EXPECT_EQ(soundRefusal(kLoudestVolumeDb, kMinutesAboveRange, kNoFade),
               AlarmError::BadDuration);
 }
 
-// uses-cert: stamp GOLD DF5A-D18E-33A8-3A83
+// uses-cert: stamp GOLD 25CE-126C-0925-FBFE
 TEST(Alarm, RefusesAFadeInOutOfRange)
 {
-    EXPECT_EQ(refusal(sounding(0, 0, kBelowZero)), AlarmError::BadFadeIn);
-    EXPECT_EQ(refusal(sounding(0, 0, kFadeAboveRangeSeconds)),
+    EXPECT_EQ(soundRefusal(kLoudestVolumeDb, kNoDuration, kNegativeFade),
               AlarmError::BadFadeIn);
+    EXPECT_EQ(
+        soundRefusal(kLoudestVolumeDb, kNoDuration, kFadeAboveRangeSeconds),
+        AlarmError::BadFadeIn);
 }
 
-// uses-cert: stamp GOLD 15CF-14F3-6004-4B9A
+// uses-cert: stamp GOLD 3E40-AAD0-9831-291A
 TEST(Alarm, KeepsTheCheckedValues)
 {
-    const auto alarm = Alarm::create(sounding(kLowestVolumeDb, 1, 2));
+    const auto alarm =
+        Alarm::create(sounding(kLowestVolumeDb, kOneMinute, kTwoSeconds));
     ASSERT_TRUE(alarm);
-    EXPECT_EQ(alarm->spec().sound.volumeDb, kLowestVolumeDb);
-    EXPECT_EQ(alarm->spec().sound.durationMinutes, 1);
-    EXPECT_EQ(alarm->spec().sound.fadeInSeconds, 2);
+    EXPECT_EQ(alarm->spec().sound.volume.value(),
+              core::convertTo<core::ddB>(kLowestVolumeDb));
+    EXPECT_EQ(alarm->spec().sound.duration.value(), kOneMinute);
+    EXPECT_EQ(alarm->spec().sound.fadeIn.value(), kTwoSeconds);
 }
 
 /// An enabled alarm at kHour:kMinute on those days.
@@ -149,41 +198,46 @@ Alarm onDays(int daysMask)
     return *Alarm::create(at(kHour, kMinute, daysMask));
 }
 
-// uses-cert: stamp GOLD A69B-61C6-A2A1-1084
+// uses-cert: stamp GOLD 0E16-25CF-EE62-AE16
 TEST(Alarm, CountsNoMinuteAtItsOwnTime)
 {
-    EXPECT_EQ(onDays(kMondayOnly).minutesFrom({0, kHour, kMinute}), 0U);
+    EXPECT_EQ(onDays(kMondayOnly)
+                  .timeUntil(localAt(svc::Weekday::Monday, kHour, kMinute)),
+              core::Delay<core::s>{0});
 }
 
-// uses-cert: stamp GOLD 1A9C-0C38-4366-4305
+// uses-cert: stamp GOLD 470C-C038-D811-6277
 TEST(Alarm, WaitsAWholeWeekAfterItsOnlyMinute)
 {
-    EXPECT_EQ(onDays(kMondayOnly).minutesFrom({0, kHour, kMinute + 1}),
-              kWeekMinutes - 1);
+    EXPECT_EQ(
+        onDays(kMondayOnly)
+            .timeUntil(localAt(svc::Weekday::Monday, kHour, kMinute + 1)),
+        core::convertTo<core::s>(kWeekMinutes - kOneMinute));
 }
 
-// uses-cert: stamp GOLD F361-5C7F-1BC8-E797
+// uses-cert: stamp GOLD 29A5-A80F-2484-FD2A
 TEST(Alarm, CountsAcrossTheEndOfSunday)
 {
-    EXPECT_EQ(onDays(kMondayOnly).minutesFrom({kSunday, kLastHour,
-                                               kLastMinute}),
-              kMinutesFromSundayEnd);
+    EXPECT_EQ(onDays(kMondayOnly)
+                  .timeUntil(localAt(kSunday, kLastHour, kLastMinute)),
+              core::convertTo<core::s>(kMinutesFromSundayEnd));
 }
 
-// uses-cert: stamp GOLD 8468-545F-DE9E-2BCB
+// uses-cert: stamp GOLD 2D91-3CA5-E66D-B519
 TEST(Alarm, TakesTheNearestOfItsDays)
 {
-    EXPECT_EQ(onDays(kMondayAndSunday).minutesFrom({kSaturday, kHour,
-                                                    kMinute}),
-              kDayMinutes);
+    EXPECT_EQ(onDays(kMondayAndSunday)
+                  .timeUntil(localAt(kSaturday, kHour, kMinute)),
+              core::convertTo<core::s>(kDayMinutes));
 }
 
-// uses-cert: stamp GOLD 2B16-DDBB-4A9A-19A1
+// uses-cert: stamp GOLD AACF-F841-7A9D-81CB
 TEST(Alarm, NeverFiresWhenDisabled)
 {
     AlarmSpec spec = at(kHour, kMinute, kEveryDay);
     spec.state = svc::AlarmState::Disabled;
-    EXPECT_FALSE(Alarm::create(spec)->minutesFrom({0, kHour, kMinute}));
+    EXPECT_FALSE(Alarm::create(spec)->timeUntil(
+        localAt(svc::Weekday::Monday, kHour, kMinute)));
 }
 
 }  // namespace
