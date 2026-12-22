@@ -22,10 +22,10 @@
   "level": "gold",
   "summary": {
     "module": {
-      "gold": 1654
+      "gold": 1655
     },
     "class": {
-      "gold": 1648
+      "gold": 1650
     },
     "function": {
       "gold": 6748
@@ -89420,6 +89420,84 @@
           "level": "gold",
           "certified": true,
           "stamp": "0056-241B-9A9B-E067",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/radio_core/include/radio/dab_time_source.hpp",
+      "path": "components/radio_core/include/radio/dab_time_source.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        34
+      ],
+      "sha256": "9f22de270bac631cc799b284eb29af1554544f46b968133f56bdaeb9508e1fe5",
+      "metrics": {
+        "length_lines": 31,
+        "max_line_width": 79,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "B77D-0CB4-A069-3C33",
+      "children": [
+        {
+          "kind": "class",
+          "name": "radio::DabTimeReading",
+          "path": "components/radio_core/include/radio/dab_time_source.hpp",
+          "language": "cpp",
+          "lines": [
+            15,
+            20
+          ],
+          "sha256": "20dacdd1a07a3ff13eab3b98dd94ba7a8ac2f807a25f76ffbdcdeebe0194aa37",
+          "metrics": {
+            "field_count": 2,
+            "method_count": 0,
+            "length_lines": 6,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "F4A8-750A-1D7F-432D",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "radio::IDabTimeSource",
+          "path": "components/radio_core/include/radio/dab_time_source.hpp",
+          "language": "cpp",
+          "lines": [
+            24,
+            32
+          ],
+          "sha256": "68018d76a083b73eb44e10150e01f35db892af64fe5e6358f202117de1bff9bd",
+          "metrics": {
+            "field_count": 0,
+            "method_count": 2,
+            "length_lines": 9,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "A639-DF09-4FC4-9ACA",
           "children": []
         }
       ]
@@ -321751,5 +321829,5 @@
       ]
     }
   ],
-  "certificate_id": "A577-B67D-0EC3-84F6"
+  "certificate_id": "73C9-D814-4C38-E253"
 }
