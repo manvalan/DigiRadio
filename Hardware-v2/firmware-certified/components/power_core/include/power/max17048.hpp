@@ -1,6 +1,6 @@
-// uses-cert: stamp-file GOLD 5CC0-DB19-9A53-B5A7
+// uses-cert: stamp-file GOLD F896-89D0-EBD5-C4D0
 /// @file
-/// Driver of the MAX17048 fuel gauge and its diagnostic verdict.
+/// Driver of the MAX17048 fuel gauge and its diagnostic.
 #pragma once
 
 #include <cstdint>
@@ -33,8 +33,10 @@ struct BatteryLevel {
     StateOfCharge charge;
 };
 
-/// Whether a gauge answers on the bus.
-enum class GaugeState : std::uint8_t {
+/// What is known of the gauge chip.
+enum class GaugePresence : std::uint8_t {
+    /// It was not read.
+    Unknown,
     /// A MAX17048 answered and was read.
     Present,
     /// Nothing acknowledged the address.
@@ -42,25 +44,17 @@ enum class GaugeState : std::uint8_t {
 };
 
 /// One reading of the gauge.
-// uses-cert: stamp GOLD 690E-625A-CFA6-40D2
+// uses-cert: stamp GOLD 5D32-7123-B78E-6B68
 struct GaugeReading {
-    /// Whether there is a gauge.
-    GaugeState state;
-    /// Measured level; there is none when the state is Absent.
+    /// Whether there is a gauge: Present or Absent.
+    GaugePresence presence;
+    /// Measured level; there is none when the gauge is Absent.
     std::optional<BatteryLevel> level;
 };
 
-/// Result of the gauge diagnostic.
-enum class Verdict : std::uint8_t {
-    /// A gauge was read.
-    Pass,
-    /// No reading; see the reason.
-    Fail,
-};
-
 /// Why the gauge diagnostic failed.
-enum class GaugeReason : std::uint8_t {
-    /// It did not fail.
+enum class GaugeFault : std::uint8_t {
+    /// It did not fail: a gauge was read.
     None,
     /// Nothing answers at the gauge address.
     Absent,
@@ -70,17 +64,8 @@ enum class GaugeReason : std::uint8_t {
     NotAGauge,
 };
 
-/// Verdict of the diagnostic and its reason.
-// uses-cert: stamp GOLD B432-E34A-BA28-9F93
-struct GaugeVerdict {
-    /// Pass only for a Present reading.
-    Verdict verdict;
-    /// None when the verdict is Pass.
-    GaugeReason reason;
-};
-
 /// The MAX17048 on the board bus.
-// uses-cert: stamp GOLD 9FD8-3A43-059B-4F64
+// uses-cert: stamp GOLD DE18-5A1E-24A1-7A9D
 class Max17048 {
 public:
     /// Uses the bus without talking to the gauge yet.
@@ -88,8 +73,8 @@ public:
     explicit Max17048(platform::II2cBus& bus) noexcept : io_{bus} {}
 
     /// Probes the address, then reads VERSION, VCELL and SOC. A NACK of
-    /// the probe is a successful reading with state Absent. Any other bus
-    /// error is returned as it is. A short answer fails with Driver. A
+    /// the probe is a successful reading with presence Absent. Any other
+    /// bus error is returned as it is. A short answer fails with Driver. A
     /// VERSION outside 0x001x fails with WrongDevice: a device that
     /// answers but is not a MAX17048 is not believed. The first SOC is
     /// valid about 1 s after power-on (p.10); an earlier call is not
@@ -106,9 +91,9 @@ private:
     Max17048RegisterIo io_;
 };
 
-/// Diagnostic verdict of a reading. A WrongDevice error means NotAGauge,
-/// every other error BusError, and an Absent reading fails with Absent.
-[[nodiscard]] GaugeVerdict diagVerdict(
+/// Diagnostic of a reading. A WrongDevice error means NotAGauge, every
+/// other error BusError, and an Absent reading is Absent.
+[[nodiscard]] GaugeFault diagFault(
     const platform::PlatformResult<GaugeReading>& reading) noexcept;
 
 }  // namespace power

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6CC3-575F-59E4-C602
+// uses-cert: stamp-file GOLD 69DD-9742-C5D4-FC76
 /// @file
 /// Host tests of the periodic power status.
 
@@ -22,7 +22,7 @@ namespace {
 using platform::PlatformError;
 using power::AlertState;
 using power::ChargerHealth;
-using power::GaugeHealth;
+using power::GaugePresence;
 using power_test::kExpectedPollMs;
 using power_test::kStartMs;
 
@@ -70,24 +70,24 @@ std::uint8_t byteOf(power::FaultSet faults)
 
 }  // namespace
 
-// uses-cert: stamp GOLD A3DF-FEB2-3677-978F
+// uses-cert: stamp GOLD 614E-C684-D899-7EFC
 TEST(PowerMonitor, KnowsNothingBeforeTheFirstPoll)
 {
     MonitorRig rig;
     EXPECT_EQ(rig.monitor.last().charger, ChargerHealth::Unknown);
-    EXPECT_EQ(rig.monitor.last().gauge, GaugeHealth::Unknown);
+    EXPECT_EQ(rig.monitor.last().gauge, GaugePresence::Unknown);
     EXPECT_EQ(rig.monitor.last().alert, AlertState::Unknown);
     EXPECT_EQ(power::kPowerPoll.value(), kExpectedPollMs);
 }
 
-// uses-cert: stamp GOLD 2C09-9D3F-B6BE-FC1C
+// uses-cert: stamp GOLD EFC7-8745-D53A-8919
 TEST(PowerMonitor, ReportsAHealthyBoard)
 {
     MonitorRig rig;
     rig.addGauge();
     ASSERT_TRUE(rig.monitor.poll(kStartMs).has_value());
     EXPECT_EQ(rig.monitor.last().charger, ChargerHealth::Ok);
-    EXPECT_EQ(rig.monitor.last().gauge, GaugeHealth::Present);
+    EXPECT_EQ(rig.monitor.last().gauge, GaugePresence::Present);
     EXPECT_EQ(rig.monitor.last().level->voltage.value(),
               power_test::kExpectedCellMv);
     EXPECT_EQ(rig.monitor.last().alert, AlertState::Idle);
@@ -105,7 +105,7 @@ TEST(PowerMonitor, ReportsAChargerFault)
               power_test::kBatteryFaultByte);
 }
 
-// uses-cert: stamp GOLD 80A0-B493-B99C-F3C0
+// uses-cert: stamp GOLD 1B89-FDA4-A5FF-98E6
 TEST(PowerMonitor, DoesNotKnowAChargerThatCannotBeRead)
 {
     MonitorRig rig;
@@ -115,18 +115,18 @@ TEST(PowerMonitor, DoesNotKnowAChargerThatCannotBeRead)
     ASSERT_FALSE(status.has_value());
     EXPECT_EQ(status.error(), PlatformError::Nack);
     EXPECT_EQ(rig.monitor.last().charger, ChargerHealth::Unknown);
-    EXPECT_EQ(rig.monitor.last().gauge, GaugeHealth::Present);
+    EXPECT_EQ(rig.monitor.last().gauge, GaugePresence::Present);
 }
 
-// uses-cert: stamp GOLD CA22-B04A-941C-40C4
+// uses-cert: stamp GOLD 0C64-CB1A-47C0-2DD1
 TEST(PowerMonitor, ReportsAnAbsentGauge)
 {
     MonitorRig rig;
     ASSERT_TRUE(rig.monitor.poll(kStartMs).has_value());
-    EXPECT_EQ(rig.monitor.last().gauge, GaugeHealth::Absent);
+    EXPECT_EQ(rig.monitor.last().gauge, GaugePresence::Absent);
 }
 
-// uses-cert: stamp GOLD 7C12-B6B9-7940-3724
+// uses-cert: stamp GOLD FAA7-C58E-CA5F-86CE
 TEST(PowerMonitor, DoesNotKnowAGaugeThatTimesOut)
 {
     MonitorRig rig;
@@ -136,7 +136,7 @@ TEST(PowerMonitor, DoesNotKnowAGaugeThatTimesOut)
     const auto status = rig.monitor.poll(kStartMs + kExpectedPollMs);
     ASSERT_FALSE(status.has_value());
     EXPECT_EQ(status.error(), PlatformError::Timeout);
-    EXPECT_EQ(rig.monitor.last().gauge, GaugeHealth::Unknown);
+    EXPECT_EQ(rig.monitor.last().gauge, GaugePresence::Unknown);
     EXPECT_FALSE(rig.monitor.last().level.has_value());
 }
 

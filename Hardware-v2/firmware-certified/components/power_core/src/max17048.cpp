@@ -1,6 +1,6 @@
-// uses-cert: stamp-file GOLD 959D-F56F-D14A-0606
+// uses-cert: stamp-file GOLD 11FF-7816-6CD3-F2AB
 /// @file
-/// Reading of the MAX17048 fuel gauge and its diagnostic verdict.
+/// Reading of the MAX17048 fuel gauge and its diagnostic.
 #include "power/max17048.hpp"
 
 #include "power/max17048_registers.hpp"
@@ -20,7 +20,7 @@ core::Voltage<core::mV> cellVoltage(std::uint16_t raw) noexcept
 
 }  // namespace
 
-// uses-cert: stamp GOLD 88B0-09EA-CD0E-18F5
+// uses-cert: stamp GOLD 0826-26B8-8867-0DFE
 platform::PlatformResult<GaugeReading> Max17048::read()
 {
     const auto answer = io_.probe();
@@ -28,12 +28,12 @@ platform::PlatformResult<GaugeReading> Max17048::read()
         return readPresent();
     }
     if (answer.error() == platform::PlatformError::Nack) {
-        return GaugeReading{GaugeState::Absent, std::nullopt};
+        return GaugeReading{GaugePresence::Absent, std::nullopt};
     }
     return std::unexpected(answer.error());
 }
 
-// uses-cert: stamp GOLD 1053-B4D0-F236-5D10
+// uses-cert: stamp GOLD 790F-2A2E-F249-CD6F
 platform::PlatformResult<GaugeReading> Max17048::readPresent()
 {
     const auto version = io_.read(kRegVersion);
@@ -47,7 +47,7 @@ platform::PlatformResult<GaugeReading> Max17048::readPresent()
     return readLevel();
 }
 
-// uses-cert: stamp GOLD 0A40-3CC2-7141-67EF
+// uses-cert: stamp GOLD 0B65-9E11-1557-A184
 platform::PlatformResult<GaugeReading> Max17048::readLevel()
 {
     const auto cell = io_.read(kRegVcell);
@@ -60,23 +60,20 @@ platform::PlatformResult<GaugeReading> Max17048::readLevel()
     }
     const BatteryLevel level{cellVoltage(cell->value()),
                              StateOfCharge{charge->value()}};
-    return GaugeReading{GaugeState::Present, level};
+    return GaugeReading{GaugePresence::Present, level};
 }
 
-// uses-cert: stamp GOLD 5FF5-EAEF-24A1-00AC
-GaugeVerdict diagVerdict(
+// uses-cert: stamp GOLD 86E6-0F22-4AA5-B9AD
+GaugeFault diagFault(
     const platform::PlatformResult<GaugeReading>& reading) noexcept
 {
     if (!reading.has_value()) {
-        const bool stranger =
-            reading.error() == platform::PlatformError::WrongDevice;
-        return {Verdict::Fail,
-                stranger ? GaugeReason::NotAGauge : GaugeReason::BusError};
+        return reading.error() == platform::PlatformError::WrongDevice
+            ? GaugeFault::NotAGauge
+            : GaugeFault::BusError;
     }
-    if (reading->state == GaugeState::Absent) {
-        return {Verdict::Fail, GaugeReason::Absent};
-    }
-    return {Verdict::Pass, GaugeReason::None};
+    return reading->presence == GaugePresence::Absent ? GaugeFault::Absent
+                                                      : GaugeFault::None;
 }
 
 }  // namespace power

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8E47-6D21-9AE0-F0BF
+// uses-cert: stamp-file GOLD D8AD-B04D-F0C6-85F5
 /// @file
 /// Collection of the power status.
 #include "power/power_monitor.hpp"
@@ -55,19 +55,19 @@ platform::PlatformStatus PowerMonitor::readCharger()
     return {};
 }
 
-// uses-cert: stamp GOLD 9327-7EEE-285B-D6F5
+// uses-cert: stamp GOLD D2DD-13FB-EEE8-4595
 platform::PlatformStatus PowerMonitor::readGauge()
 {
     const auto reading = gauge_.read();
     status_.level.reset();
     if (!reading.has_value()) {
-        status_.gauge = GaugeHealth::Unknown;
+        status_.gauge = GaugePresence::Unknown;
         return std::unexpected(reading.error());
     }
-    if (reading->state == GaugeState::Absent) {
-        status_.gauge = GaugeHealth::Absent;
+    if (reading->presence == GaugePresence::Absent) {
+        status_.gauge = GaugePresence::Absent;
     } else {
-        status_.gauge = GaugeHealth::Present;
+        status_.gauge = GaugePresence::Present;
         status_.level = reading->level;
     }
     return {};
