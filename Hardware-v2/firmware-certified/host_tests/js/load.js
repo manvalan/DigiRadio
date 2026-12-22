@@ -1,14 +1,14 @@
-// uses-cert: stamp-file GOLD BBB5-3DFE-391B-C356
+// uses-cert: stamp-file GOLD 6353-1006-75AE-4A11
 // Loads the page modules into globalThis.DR, in the order the page inlines
 // them.
 "use strict";
 const path = require("node:path");
 const www = path.join(__dirname, "../../components/net_shell/www");
-const { scripts } = require(path.join(www, "build_page.js"));
+const { pages } = require(path.join(www, "build_page.js"));
 
-// uses-cert: stamp GOLD 7D13-5918-1961-A0C9
+// uses-cert: stamp GOLD 5A30-8005-75E8-6E20
 module.exports = function load() {
-  // uses-cert: stamp GOLD 7E63-B527-5A39-184A
-  scripts.forEach((name) => require(path.join(www, "src", name)));
+  // uses-cert: stamp GOLD 41A9-1288-DF8E-F7C6
+  pages.update.scripts.forEach((name) => require(path.join(www, "src", name)));
   return globalThis.DR;
 };

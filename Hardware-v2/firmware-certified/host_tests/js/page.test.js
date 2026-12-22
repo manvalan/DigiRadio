@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7042-6DE6-D92C-D505
+// uses-cert: stamp-file GOLD 2BC0-8E9F-D745-7AE9
 // The served file: built from its sources, self-contained.
 "use strict";
 const test = require("node:test");
@@ -14,10 +14,10 @@ const www = path.join(__dirname, "../../components/net_shell/www");
 const read = (name) => fs.readFileSync(path.join(www, name), "utf8");
 const site = "https://digiradio.michelebigi.it";
 
-// uses-cert: stamp GOLD 871C-0BAF-EDFB-A61F
+// uses-cert: stamp GOLD A606-7672-E093-EE09
 test("update.html is what build_page.js makes from the sources", () => {
   const { build } = require(path.join(www, "build_page.js"));
-  assert.strictEqual(read("update.html"), build(),
+  assert.strictEqual(read("update.html"), build("update"),
     "run: node components/net_shell/www/build_page.js");
 });
 

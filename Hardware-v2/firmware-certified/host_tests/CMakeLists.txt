@@ -1644,12 +1644,14 @@ target_link_libraries(wifi_station_address_tests PRIVATE boot_shell_release
   GTest::gtest_main)
 add_test(NAME wifi_station_address_tests COMMAND wifi_station_address_tests)
 
-add_test(NAME update_page_gzip_is_reproducible
-  COMMAND ${CMAKE_COMMAND}
-    -DPACK=${CMAKE_CURRENT_SOURCE_DIR}/../components/net_shell/gzip_page.cmake
-    -DPAGE=${CMAKE_CURRENT_SOURCE_DIR}/../components/net_shell/www/update.html
-    -DWORK=${CMAKE_CURRENT_BINARY_DIR}/gzip_check
-    -P ${CMAKE_CURRENT_SOURCE_DIR}/net_shell/check_gzip_reproducible.cmake)
+foreach(page update setup)
+  add_test(NAME ${page}_page_gzip_is_reproducible
+    COMMAND ${CMAKE_COMMAND}
+      -DPACK=${CMAKE_CURRENT_SOURCE_DIR}/../components/net_shell/gzip_page.cmake
+      -DPAGE=${CMAKE_CURRENT_SOURCE_DIR}/../components/net_shell/www/${page}.html
+      -DWORK=${CMAKE_CURRENT_BINARY_DIR}/gzip_check_${page}
+      -P ${CMAKE_CURRENT_SOURCE_DIR}/net_shell/check_gzip_reproducible.cmake)
+endforeach()
 
 add_executable(json_reader_parse_tests net_api/json_reader_parse_tests.cpp)
 target_link_libraries(json_reader_parse_tests PRIVATE net_api GTest::gtest_main)
@@ -3259,3 +3261,5 @@ foreach(page_test sha256 version manifest image_check flow delivery page)
   add_test(NAME update_page_${page_test}_tests COMMAND ${NODE_EXECUTABLE}
     --test ${CMAKE_CURRENT_SOURCE_DIR}/js/${page_test}.test.js)
 endforeach()
+add_test(NAME setup_page_tests COMMAND ${NODE_EXECUTABLE}
+  --test ${CMAKE_CURRENT_SOURCE_DIR}/js/setup_page.test.js)

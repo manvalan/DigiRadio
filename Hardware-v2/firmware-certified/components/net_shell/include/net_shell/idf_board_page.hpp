@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6961-D62C-9C6B-BA14
+// uses-cert: stamp-file GOLD F0B7-DE98-2D45-0A82
 /// @file
 /// The pages of the radio, as the ESP-IDF build embeds them in flash.
 #pragma once
@@ -15,5 +15,9 @@ namespace net_shell {
 /// The bytes of update.html.gz, built from www/update.html; in flash as
 /// boardPage().
 [[nodiscard]] std::span<const std::byte> updatePage() noexcept;
+
+/// The bytes of setup.html.gz, built from www/setup.html; in flash as
+/// boardPage().
+[[nodiscard]] std::span<const std::byte> setupPage() noexcept;
 
 }  // namespace net_shell
