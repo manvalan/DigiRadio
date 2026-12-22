@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2C28-045C-3FA0-0096
+// uses-cert: stamp-file GOLD 5195-E813-B83B-7E06
 /// @file
 /// Every real endpoint of net_api over its fake port, as the ApiServer tests
 /// compose them.
@@ -46,6 +46,7 @@
 #include "fake_tuner_control.hpp"
 #include "fake_wifi_ports.hpp"
 #include "net_shell/api_server.hpp"
+#include "roaming_fakes.hpp"
 
 namespace net_shell_test {
 
@@ -254,17 +255,20 @@ struct MeterSide {
 };
 
 /// The real calibration endpoints over their fake port.
-// uses-cert: stamp GOLD 0083-9F4B-FA0F-F13C
+// uses-cert: stamp GOLD 378D-AC9A-52A1-B921
 struct CalibrationSide {
-    // uses-cert: stamp GOLD 8E2F-1624-0248-4BF4
+    // uses-cert: stamp GOLD 7FB4-C6FB-ACFE-6069
     explicit CalibrationSide(Ports& ports)
-        : antenna(port, ports.gate), measure(port, ports.gate)
+        : antenna(port, ports.gate), measure(port, ports.gate),
+          apply(port, ports.gate, update)
     {
     }
 
     api_test::FakeRadioCalibration port;
     api::AntennaCalibrationEndpoint antenna;
     api::CrystalMeasureEndpoint measure;
+    roam_test::FakeOta update;
+    api::CrystalCalibrationEndpoint apply;
 };
 
 /// The sides of the extended routes.
@@ -302,7 +306,7 @@ struct LongSide {
 };
 
 /// Every real endpoint over its fake port.
-// uses-cert: stamp GOLD 12E1-BB64-0148-8278
+// uses-cert: stamp GOLD 18AD-C375-5AC8-DFE3
 struct RealEndpoints {
     Ports ports;
     TunerSide tuner{ports};
@@ -313,12 +317,13 @@ struct RealEndpoints {
     ExtendedSide extended{ports};
 
     /// The long radio endpoints the server takes.
-    // uses-cert: stamp GOLD 0F01-41C4-CE1F-F15B
+    // uses-cert: stamp GOLD 048C-94F8-032F-1C53
     net_shell::RadioLongEndpoints radioLong()
     {
         return {tuner.seek, extended.radio.stationScan,
                 extended.radio.bandScan,
-                extended.calibration.measure};
+                extended.calibration.measure,
+                extended.calibration.apply};
     }
 
     /// The references the server takes.

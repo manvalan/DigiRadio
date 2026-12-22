@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6C89-C3A5-97F5-AE46
+// uses-cert: stamp-file GOLD 02BD-A386-5CC2-41D4
 /// @file
 /// The calibration bodies of the app contract.
 
@@ -7,6 +7,7 @@
 #include <array>
 #include <cstddef>
 #include <cstdint>
+#include <type_traits>
 
 #include "api/json_builder.hpp"
 #include "api/json_keys.hpp"
@@ -136,6 +137,38 @@ void addChange(JsonBuilder& body, const CrystalChange& change)
     body.addSigned(keys::kXtalFreqHz, change.frequency.value().value());
 }
 
+/// The setting of a member; OutOfRange outside what the setting takes.
+template <typename Range>
+// uses-cert: stamp GOLD 2DAE-3E1B-519E-2C14
+auto settingOf(const JsonObject& body, std::string_view name)
+{
+    using Value = std::remove_cv_t<decltype(Range::kMin)>;
+    using Setting = core::Bounded<Value, Range>;
+    const IntegerRange range{Range::kMin.value(), Range::kMax.value()};
+    return integerWithin(body, name, range)
+        .and_then([](std::int64_t number) -> std::expected<Setting, ApiError> {
+            return Setting::make(
+                       Value{static_cast<typename Value::Rep>(number)})
+                .transform_error(
+                    [](core::RangeError) { return ApiError::OutOfRange; });
+        });
+}
+
+/// The three values of a body that must hold them all.
+// uses-cert: stamp GOLD E16E-608A-2CDF-CB18
+std::expected<CrystalChange, ApiError> changeOf(const JsonObject& body)
+{
+    const auto frequency =
+        settingOf<CrystalFrequencySettingRange>(body, keys::kXtalFreqHz);
+    const auto bias =
+        settingOf<CrystalBiasSettingRange>(body, keys::kIbias);
+    const auto trim = settingOf<CrystalTrimSettingRange>(body, keys::kCtun);
+    if (!frequency || !bias || !trim) {
+        return std::unexpected(ApiError::OutOfRange);
+    }
+    return CrystalChange{*frequency, *bias, *trim};
+}
+
 }  // namespace
 
 // uses-cert: stamp GOLD EBBF-31C9-D19B-4E0A
@@ -175,6 +208,24 @@ std::string serializeCrystalProposal(const CrystalProposalView& proposal)
     body.addText(keys::kRestore, kRestoreWords.at(static_cast<std::size_t>(
                                      proposal.restore)));
     addChange(body, proposal.proposed);
+    return body.str();
+}
+
+// uses-cert: stamp GOLD 7305-45D8-FEC4-5C58
+std::expected<CrystalChange, ApiError> parseCrystalChange(
+    std::string_view body)
+{
+    return JsonReader::parse(body).and_then(changeOf);
+}
+
+// uses-cert: stamp GOLD 5786-A31C-3820-D5A7
+std::string serializeCrystalApplied(const CrystalAppliedView& applied)
+{
+    JsonBuilder body;
+    body.addText(keys::kStatus, tokens::kRecalibrated);
+    addChange(body, applied.applied);
+    body.addBool(keys::kPersisted, JsonBool{applied.persisted ==
+                                            PersistOutcome::Persisted});
     return body.str();
 }
 

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B905-B507-4B3D-3632
+// uses-cert: stamp-file GOLD E880-7D46-6DEF-99AE
 /// @file
 /// Fake of the calibration port.
 #pragma once
@@ -32,8 +32,17 @@ struct MeasureCalls {
     std::vector<core::Delay<core::ms>> deadlines;
 };
 
+/// What the applies asked.
+// uses-cert: stamp GOLD 80DD-E4D2-07A7-5C1E
+struct ApplyCalls {
+    /// Every change.
+    std::vector<api::CrystalChange> changes;
+    /// The time each one was given.
+    std::vector<core::Delay<core::ms>> deadlines;
+};
+
 /// A calibration that records what it was asked.
-// uses-cert: stamp GOLD 1863-9AB7-194A-BCA6
+// uses-cert: stamp GOLD A1D2-487B-EBC6-9190
 class FakeRadioCalibration final : public api::IRadioCalibration {
 public:
     /// Failure the save answers, when set.
@@ -46,6 +55,10 @@ public:
     api::CrystalProposalView proposal{.proposed = proposedChange()};
     /// The measures asked.
     MeasureCalls measures;
+    /// Whether the apply could save the values.
+    api::PersistOutcome persisted = api::PersistOutcome::Persisted;
+    /// The applies asked.
+    ApplyCalls applies;
 
     /// Records the setting.
     // uses-cert: stamp GOLD FCA0-EB3A-469B-811D
@@ -72,6 +85,21 @@ public:
             return std::unexpected(*crystalFailure);
         }
         return proposal;
+    }
+
+    /// Records the change.
+    [[nodiscard]] std::expected<api::CrystalAppliedView,
+                                api::CalibrationFailure>
+    // uses-cert: stamp GOLD 7D42-95B7-2B07-DDD7
+    applyCrystal(const api::CrystalChange& change,
+                 core::Delay<core::ms> within) override
+    {
+        applies.changes.push_back(change);
+        applies.deadlines.push_back(within);
+        if (crystalFailure) {
+            return std::unexpected(*crystalFailure);
+        }
+        return api::CrystalAppliedView{change, persisted};
     }
 };
 

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 388E-DD1A-2553-8871
+// uses-cert: stamp-file GOLD 44B3-6BB6-9E49-8397
 /// @file
 /// JSON of the radio calibrations.
 #pragma once
@@ -32,5 +32,14 @@ parseCrystalMeasure(std::string_view body);
 /// Answer to a measure.
 [[nodiscard]] std::string serializeCrystalProposal(
     const CrystalProposalView& proposal);
+
+/// Body of POST /api/tuner/xtal-calibrate: "xtal_freq_hz", "ibias" and
+/// "ctun", all three, repeating the proposal that is confirmed.
+[[nodiscard]] std::expected<CrystalChange, ApiError> parseCrystalChange(
+    std::string_view body);
+
+/// Answer to a calibration applied.
+[[nodiscard]] std::string serializeCrystalApplied(
+    const CrystalAppliedView& applied);
 
 }  // namespace api

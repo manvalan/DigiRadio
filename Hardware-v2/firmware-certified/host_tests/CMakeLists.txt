@@ -1564,7 +1564,7 @@ target_link_libraries(net_shell_logic PUBLIC net_api boot_shell_logic)
 
 add_executable(api_server_tests net_shell/api_server_tests.cpp)
 target_include_directories(api_server_tests PRIVATE net_api boot_shell
-  power_core)
+  power_core boot_core)
 target_link_libraries(api_server_tests PRIVATE net_shell_logic
   boot_shell_fakes GTest::gtest_main)
 add_test(NAME api_server_tests COMMAND api_server_tests)
@@ -2375,3 +2375,8 @@ add_test(NAME antenna_calibration_tests COMMAND antenna_calibration_tests)
 add_executable(crystal_measure_tests net_api/crystal_measure_tests.cpp)
 target_link_libraries(crystal_measure_tests PRIVATE net_api GTest::gtest_main)
 add_test(NAME crystal_measure_tests COMMAND crystal_measure_tests)
+
+add_executable(crystal_apply_tests net_api/crystal_apply_tests.cpp)
+target_include_directories(crystal_apply_tests PRIVATE boot_core)
+target_link_libraries(crystal_apply_tests PRIVATE net_api GTest::gtest_main)
+add_test(NAME crystal_apply_tests COMMAND crystal_apply_tests)

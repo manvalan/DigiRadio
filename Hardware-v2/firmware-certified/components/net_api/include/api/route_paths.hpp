@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1D62-B8C4-B90F-1042
+// uses-cert: stamp-file GOLD 8D5D-93FA-CB2D-A0B5
 /// @file
 /// Paths of the application API and the sizes of its route tables.
 #pragma once
@@ -109,6 +109,9 @@ constexpr char kTunerAntennaPath[] = "/api/tuner/calibrate-antenna";
 /// Measures the crystal against stations.
 constexpr char kTunerXtalMeasurePath[] = "/api/tuner/xtal-measure";
 
+/// Applies and saves a measured crystal calibration.
+constexpr char kTunerXtalCalibratePath[] = "/api/tuner/xtal-calibrate";
+
 /// Rows of the tuner routes answered on the server task.
 constexpr std::size_t kTunerRouteCount = 4;
 
@@ -137,7 +140,7 @@ constexpr std::size_t kRadioRouteCount = 6;
 constexpr std::size_t kSlideRouteCount = 1;
 
 /// Rows of the routes completed by the long worker.
-constexpr std::size_t kLongRouteCount = 5;
+constexpr std::size_t kLongRouteCount = 6;
 
 /// Rows answered on the server task.
 constexpr std::size_t kEndpointRouteCount =

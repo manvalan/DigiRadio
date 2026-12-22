@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2D14-BCC1-DA13-E377
+// uses-cert: stamp-file GOLD E853-5296-8892-2864
 /// @file
 /// The crystal calibration as the HTTP layer sees it.
 #pragma once
@@ -113,6 +113,18 @@ struct CrystalProposalView {
     RestoreOutcome restore = RestoreOutcome::Nothing;
     /// The values proposed.
     CrystalChange proposed;
+};
+
+/// Whether the values applied were also saved.
+enum class PersistOutcome : std::uint8_t { Persisted, NotPersisted };
+
+/// A crystal calibration the radio runs with now.
+// uses-cert: stamp GOLD B3CE-66BD-FEA9-D70C
+struct CrystalAppliedView {
+    /// The values in use.
+    CrystalChange applied;
+    /// Whether they are kept over a restart.
+    PersistOutcome persisted = PersistOutcome::NotPersisted;
 };
 
 }  // namespace api

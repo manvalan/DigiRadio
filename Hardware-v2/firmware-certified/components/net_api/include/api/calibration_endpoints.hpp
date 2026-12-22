@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FCAD-7EE4-9D4F-0B14
+// uses-cert: stamp-file GOLD 4CBF-1189-D7FC-DEE6
 /// @file
 /// The calibration routes of the tuner.
 #pragma once
@@ -7,6 +7,7 @@
 #include "api/radio_calibration.hpp"
 #include "api/long_endpoint.hpp"
 #include "boot/endpoint.hpp"
+#include "boot/wifi_roaming.hpp"
 
 namespace api {
 
@@ -57,6 +58,37 @@ private:
 
     IRadioCalibration& port_;
     const ICommandGate& gate_;
+};
+
+/// POST /api/tuner/xtal-calibrate, completed by the long worker. It is
+/// refused with "busy" while a firmware update is being received.
+// uses-cert: stamp GOLD 8C20-DC95-FC17-5A5C
+class CrystalCalibrationEndpoint final : public ILongEndpoint {
+public:
+    /// Serves the route over the port; all three must outlive the endpoint.
+    // uses-cert: stamp GOLD DDFB-DA8F-B752-89B3
+    CrystalCalibrationEndpoint(IRadioCalibration& port,
+                               const ICommandGate& gate,
+                               const boot::IOtaState& update) noexcept
+        : port_(port), gate_(gate), update_(update)
+    {
+    }
+
+    /// The refusal of the method, the command, the update or the body.
+    [[nodiscard]] std::optional<boot::HttpResponse> refusal(
+        const boot::HttpRequest& request) const override;
+
+    /// Applies the values and answers what is in use.
+    [[nodiscard]] boot::HttpResponse complete(
+        const boot::HttpRequest& request) override;
+
+private:
+    [[nodiscard]] std::expected<CrystalChange, boot::HttpResponse>
+    changeOf(const boot::HttpRequest& request) const;
+
+    IRadioCalibration& port_;
+    const ICommandGate& gate_;
+    const boot::IOtaState& update_;
 };
 
 }  // namespace api

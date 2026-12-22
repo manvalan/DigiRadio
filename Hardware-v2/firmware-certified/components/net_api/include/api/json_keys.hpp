@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FF76-DC02-9D1C-1539
+// uses-cert: stamp-file GOLD 492C-C96C-8417-BFD8
 /// @file
 /// Member names and tokens of the app contract, taken from the legacy
 /// firmware.
@@ -180,6 +180,7 @@ constexpr std::string_view kRestore = "restore";
 constexpr std::string_view kIbias = "ibias";
 constexpr std::string_view kCtun = "ctun";
 constexpr std::string_view kXtalFreqHz = "xtal_freq_hz";
+constexpr std::string_view kPersisted = "persisted";
 
 }  // namespace api::keys
 
@@ -309,6 +310,8 @@ constexpr std::string_view kNoSlide = "no_slide";
 
 /// Value of "status" of a measure and words of its "restore".
 constexpr std::string_view kMeasured = "measured";
+/// Value of "status" of a calibration applied.
+constexpr std::string_view kRecalibrated = "recalibrated";
 constexpr std::string_view kRestoreOk = "ok";
 constexpr std::string_view kRestoreFailed = "failed";
 constexpr std::string_view kRestoreNone = "none";

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AB31-9426-8FF1-766E
+// uses-cert: stamp-file GOLD 4902-0FAC-0B87-29D1
 /// @file
 /// Registers the application API on the HTTP server of the boot path.
 ///
@@ -147,7 +147,7 @@ struct ApiEndpoints {
 };
 
 /// The long endpoints of the radio, all POST.
-// uses-cert: stamp GOLD 9505-C3DD-C111-4C36
+// uses-cert: stamp GOLD 03C8-0827-C47D-42AB
 struct RadioLongEndpoints {
     /// The seek.
     api::ILongEndpoint& seek;
@@ -157,6 +157,8 @@ struct RadioLongEndpoints {
     api::ILongEndpoint& bandScan;
     /// The measure of the crystal.
     api::ILongEndpoint& xtalMeasure;
+    /// The confirmation of the crystal.
+    api::ILongEndpoint& xtalCalibrate;
 };
 
 /// What the long routes are built of; everything outlives the server.

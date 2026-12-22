@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7CC0-7D21-8BC0-755D
+// uses-cert: stamp-file GOLD EC46-E124-5F4A-CCD1
 /// @file
 /// Port to the radio calibrations, given by the owner of the radio.
 #pragma once
@@ -15,7 +15,7 @@ namespace api {
 
 /// Stores the calibrations of the board. It writes the NVS only, never an
 /// EEPROM, and never powers the analog section.
-// uses-cert: stamp GOLD F7BB-B074-5EB9-EB48
+// uses-cert: stamp GOLD DC7F-0E35-6A47-2F16
 class IRadioCalibration {
 public:
     /// Lets the concrete port release its resources.
@@ -35,6 +35,16 @@ public:
                                         CalibrationFailure>
     measureCrystal(const CrystalMeasureRequest& request,
                    core::Delay<core::ms> within) = 0;
+
+    /// Restarts the radio with the values, within the time given, and saves
+    /// them in the NVS namespace dr_radio. Only the values of the last
+    /// measure are taken: NotMeasured, with nothing written, when there is
+    /// none, a restart dropped it or the values differ. The record in the
+    /// EEPROM U1 is never written. BootFailed leaves the values before.
+    [[nodiscard]] virtual std::expected<CrystalAppliedView,
+                                        CalibrationFailure>
+    applyCrystal(const CrystalChange& change,
+                 core::Delay<core::ms> within) = 0;
 };
 
 }  // namespace api
