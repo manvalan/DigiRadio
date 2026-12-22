@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5409-F8BB-037B-5990
+// uses-cert: stamp-file GOLD F6A5-B177-6249-D1C7
 /// @file
 /// In-memory fakes of the timing seams and of the timeline shared by the
 /// clock, the delay and the confirm task. Each fake keeps its state in its
@@ -14,7 +14,6 @@
 #include <string>
 
 #include "boot/boot_error.hpp"
-#include "boot/clock.hpp"
 #include "boot/delay.hpp"
 #include "boot/run_condition.hpp"
 #include "boot/wifi.hpp"
@@ -23,6 +22,8 @@
 #include "boot_shell/esp_delay_api.hpp"
 #include "boot_shell/esp_task_api.hpp"
 #include "boot_shell/esp_values.hpp"
+#include "core/monotonic_clock.hpp"
+#include "../instant_at.hpp"
 
 namespace boot_shell_test {
 
@@ -46,25 +47,26 @@ private:
 };
 
 /// Delay seam that records every delay asked for.
-// uses-cert: stamp GOLD BE20-836F-D8AD-D876
+// uses-cert: stamp GOLD BC20-0D15-CBA0-CC93
 class FakeEspDelayApi final : public boot_shell::IEspDelayApi {
 public:
     /// Every delay asked for, in order.
-    // uses-cert: stamp GOLD BF77-E877-7D6B-1006
-    [[nodiscard]] const std::vector<std::uint32_t>& delays() const noexcept
+    // uses-cert: stamp GOLD 9465-DCC3-530F-3AFD
+    [[nodiscard]] const std::vector<core::Delay<core::ms>>& delays()
+        const noexcept
     {
         return delays_;
     }
 
     /// Records the delay.
-    // uses-cert: stamp GOLD C47F-1379-98DD-44A3
-    void delayMs(std::uint32_t milliseconds) override
+    // uses-cert: stamp GOLD 3474-B960-226E-8F36
+    void delay(core::Delay<core::ms> duration) override
     {
-        delays_.push_back(milliseconds);
+        delays_.push_back(duration);
     }
 
 private:
-    std::vector<std::uint32_t> delays_;
+    std::vector<core::Delay<core::ms>> delays_;
 };
 
 /// Task seam that records the spec of the last task and can fail to start.
@@ -110,29 +112,33 @@ private:
 };
 
 /// One clock for the boot path: the time moves only when a delay passes.
-// uses-cert: stamp GOLD B11D-E647-E2DB-E30A
-class FakeTimeline final : public boot::IClock, public boot::IDelay {
+// uses-cert: stamp GOLD 8B2D-C5E1-E6E7-9285
+class FakeTimeline final : public core::IMonotonicClock,
+                           public boot::IDelay {
 public:
-    /// Sets the uptime now, in milliseconds.
-    // uses-cert: stamp GOLD 9C4C-0B32-23A3-CC2E
-    void setNowMs(std::uint32_t milliseconds) noexcept
+    /// Sets the uptime now.
+    // uses-cert: stamp GOLD D391-6B82-858B-D924
+    void setUptime(core::Delay<core::ms> uptime) noexcept
     {
-        nowMs_ = milliseconds;
+        uptime_ = uptime;
     }
 
-    /// Uptime now, in milliseconds.
-    // uses-cert: stamp GOLD 7BFA-0851-41FA-A8AA
-    [[nodiscard]] std::uint32_t nowMs() const override { return nowMs_; }
+    /// The instant now.
+    // uses-cert: stamp GOLD C04A-ACF5-441A-C877
+    [[nodiscard]] core::Instant<core::ms> now() const override
+    {
+        return test_time::at(uptime_);
+    }
 
     /// Moves the time forward by the delay.
-    // uses-cert: stamp GOLD FE2A-B8EB-0738-BBB9
-    void waitMs(std::uint32_t milliseconds) override
+    // uses-cert: stamp GOLD 9022-21EA-9034-7FE4
+    void wait(core::Delay<core::ms> duration) override
     {
-        nowMs_ += milliseconds;
+        uptime_ = uptime_ + duration;
     }
 
 private:
-    std::uint32_t nowMs_ = 0;
+    core::Delay<core::ms> uptime_{0};
 };
 
 /// Wi-Fi station that the tests bring up and down.
@@ -173,24 +179,25 @@ private:
 
 /// Stop condition that lets a loop run until the fake clock reaches a time.
 /// It only reads the clock, so the number of periods follows from the time.
-// uses-cert: stamp GOLD 0B32-CAEB-F963-3508
+// uses-cert: stamp GOLD 2CB9-3368-81B6-5A08
 class RunUntil final : public boot::IRunCondition {
 public:
     /// Lets the loop run while the clock reads less than the limit.
-    // uses-cert: stamp GOLD 63C3-2129-CA2F-2145
-    RunUntil(const boot::IClock& clock, std::uint32_t limitMs) noexcept
-        : clock_(clock), limitMs_(limitMs) {}
+    // uses-cert: stamp GOLD CE19-B100-71B8-9271
+    RunUntil(const core::IMonotonicClock& clock,
+             core::Delay<core::ms> limit) noexcept
+        : clock_(clock), limit_(limit) {}
 
     /// True while the clock has not reached the limit.
-    // uses-cert: stamp GOLD 17D3-11EC-1467-E44F
+    // uses-cert: stamp GOLD 3713-3C4F-15AF-3363
     [[nodiscard]] bool keepRunning() const override
     {
-        return clock_.nowMs() < limitMs_;
+        return clock_.now().fromOrigin() < limit_;
     }
 
 private:
-    const boot::IClock& clock_;
-    std::uint32_t limitMs_;
+    const core::IMonotonicClock& clock_;
+    core::Delay<core::ms> limit_;
 };
 
 }  // namespace boot_shell_test

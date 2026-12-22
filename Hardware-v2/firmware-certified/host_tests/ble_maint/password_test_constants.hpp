@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CA45-05E1-7AD2-C0AA
+// uses-cert: stamp-file GOLD E3EA-5ECA-9008-A71F
 /// @file
 /// Limits of the maintenance password approved by the Architect. They are
 /// written here on purpose, apart from the production constants, so that a
@@ -7,6 +7,8 @@
 
 #include <cstddef>
 #include <cstdint>
+
+#include "core/quantity.hpp"
 
 namespace ble_maint_test {
 
@@ -28,9 +30,9 @@ constexpr std::uint8_t kSrpVerifierFill = 0x33;
 constexpr std::uint8_t kOneBitMask = 1;
 
 /// A uptime beyond what 32 bits of milliseconds can count (about 58 days).
-constexpr std::uint64_t kBeyond32BitUptimeMs = 5000000000ULL;
+constexpr core::Delay<core::ms> kBeyond32BitUptime{5000000000LL};
 
 /// How often a closed BLE looks for a password again, as approved (10 s).
-constexpr std::uint32_t kApprovedRecheckMs = 10000;
+constexpr core::Delay<core::ms> kApprovedRecheck{10000};
 
 }  // namespace ble_maint_test

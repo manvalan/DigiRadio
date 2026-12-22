@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A89A-1725-35D0-322A
+// uses-cert: stamp-file GOLD C07B-A6F3-BA8E-8B43
 /// @file
 /// Host tests of the rule that moves the station to a stronger node.
 
@@ -10,8 +10,11 @@
 #include "boot/roam_policy.hpp"
 #include "boot/wifi_roam_constants.hpp"
 #include "roam_test_constants.hpp"
+#include "../instant_at.hpp"
 
 namespace {
+
+using test_time::at;
 
 using boot::ApCandidate;
 using boot::RoamInput;
@@ -24,27 +27,28 @@ ApCandidate node(const boot::Bssid& bssid, std::int8_t rssi)
 }
 
 /// The reading of the weak link at the given time with the given nodes.
-// uses-cert: stamp GOLD 0DC2-3B70-81C9-DD88
-RoamInput weakAt(std::uint32_t nowMs, const std::vector<ApCandidate>& nodes)
+// uses-cert: stamp GOLD CC48-F699-DEB3-78A5
+RoamInput weakAt(core::Delay<core::ms> now,
+                 const std::vector<ApCandidate>& nodes)
 {
     const boot::LinkInfo link{roam_test::kWeak, roam_test::kCurrent,
                               roam_test::kChannel};
-    return RoamInput{link, nodes, nowMs, false};
+    return RoamInput{link, nodes, at(now), false};
 }
 
 /// Feeds the policy as many weak readings as are required, five seconds apart.
-// uses-cert: stamp GOLD 10CB-4CFD-B29D-2A18
+// uses-cert: stamp GOLD D7DB-A35B-0BD7-5D09
 void feedRequired(boot::RoamPolicy& policy, const std::vector<ApCandidate>& n)
 {
     for (std::uint32_t i = 0; i < boot::kRoamWeakReadingsRequired; ++i) {
-        policy.observe(weakAt(roam_test::kStart + i * roam_test::kStep, n));
+        policy.observe(weakAt(roam_test::kStart + roam_test::kStep * i, n));
     }
 }
 
 }  // namespace
 
 /// A strong signal never asks for a move.
-// uses-cert: stamp GOLD 003A-CE0B-1D6D-4990
+// uses-cert: stamp GOLD 8FD2-4C7A-CE47-5C98
 TEST(RoamPolicy, AStrongSignalStays)
 {
     boot::RoamPolicy policy;
@@ -53,7 +57,7 @@ TEST(RoamPolicy, AStrongSignalStays)
     const boot::LinkInfo link{roam_test::kStrong, roam_test::kCurrent,
                               roam_test::kChannel};
     for (std::uint32_t i = 0; i < boot::kRoamWeakReadingsRequired; ++i) {
-        policy.observe(RoamInput{link, nodes, roam_test::kStart, false});
+        policy.observe(RoamInput{link, nodes, at(roam_test::kStart), false});
     }
     EXPECT_FALSE(policy.decision().has_value());
 }
@@ -129,7 +133,7 @@ TEST(RoamPolicy, TheCurrentNodeIsNeverATarget)
 }
 
 /// A strong reading in the middle restarts the count of weak readings.
-// uses-cert: stamp GOLD 1387-FC8D-9287-D1D4
+// uses-cert: stamp GOLD 4C7E-7C4B-9135-F578
 TEST(RoamPolicy, AStrongReadingRestartsTheCount)
 {
     boot::RoamPolicy policy;
@@ -139,7 +143,7 @@ TEST(RoamPolicy, AStrongReadingRestartsTheCount)
     policy.observe(weakAt(roam_test::kStart, nodes));
     const boot::LinkInfo strong{roam_test::kStrong, roam_test::kCurrent,
                                 roam_test::kChannel};
-    policy.observe(RoamInput{strong, nodes, roam_test::kStart, false});
+    policy.observe(RoamInput{strong, nodes, at(roam_test::kStart), false});
     policy.observe(weakAt(roam_test::kStart, nodes));
     EXPECT_FALSE(policy.decision().has_value());
 }
@@ -162,7 +166,7 @@ TEST(RoamPolicy, NoMoveDuringAnUpdateAndTheCountIsKept)
 }
 
 /// After a move the next one waits for the pause, then goes ahead.
-// uses-cert: stamp GOLD 4BAD-4F01-69A7-D483
+// uses-cert: stamp GOLD 15B6-39A8-242E-372B
 TEST(RoamPolicy, TheNextMoveWaitsForThePause)
 {
     boot::RoamPolicy policy;
@@ -174,16 +178,16 @@ TEST(RoamPolicy, TheNextMoveWaitsForThePause)
         policy.observe(weakAt(movedAt + roam_test::kJustUnderPause, nodes));
     }
     EXPECT_FALSE(policy.decision().has_value());
-    policy.observe(weakAt(movedAt + boot::kRoamMinIntervalMs
-                              + boot::kRoamWeakReadingsRequired
-                                    * roam_test::kStep,
+    policy.observe(weakAt(movedAt + boot::kRoamMinInterval
+                              + roam_test::kStep
+                                    * boot::kRoamWeakReadingsRequired,
                           nodes));
     EXPECT_TRUE(policy.decision().has_value());
 }
 
-/// The pause is measured correctly when the 32-bit counter wraps.
-// uses-cert: stamp GOLD 32AD-AB0E-CB82-6882
-TEST(RoamPolicy, ThePauseSurvivesTheWrapOfTheCounter)
+/// The pause is measured across 2^32 ms, where a 32-bit uptime would wrap.
+// uses-cert: stamp GOLD 7BF5-1FD5-393F-10AC
+TEST(RoamPolicy, ThePauseHoldsPastThirtyTwoBits)
 {
     boot::RoamPolicy policy;
     const std::vector<ApCandidate> nodes{node(roam_test::kFirst,
@@ -192,8 +196,9 @@ TEST(RoamPolicy, ThePauseSurvivesTheWrapOfTheCounter)
         policy.observe(weakAt(roam_test::kBeforeWrap, nodes));
     }
     ASSERT_TRUE(policy.decision().has_value());
-    const std::uint32_t wrapped =
+    const core::Delay<core::ms> wrapped =
         roam_test::kBeforeWrap + roam_test::kJustUnderPause;
+    ASSERT_GT(wrapped.value(), roam_test::kThirtyTwoBitRange);
     for (std::uint32_t i = 0; i < boot::kRoamWeakReadingsRequired; ++i) {
         policy.observe(weakAt(wrapped, nodes));
     }

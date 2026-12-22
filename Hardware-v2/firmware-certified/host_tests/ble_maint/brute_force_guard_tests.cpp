@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2B57-F2DF-5031-192C
+// uses-cert: stamp-file GOLD 905F-5DA9-6746-6FA4
 /// @file
 /// Host tests of the brute-force guard: the wait grows after each failure.
 
@@ -11,196 +11,205 @@
 #include "ble_maint/ble_constants.hpp"
 #include "ble_maint/brute_force_guard.hpp"
 #include "brute_force_test_constants.hpp"
+#include "../instant_at.hpp"
 
 namespace {
 
+using test_time::at;
+
+/// A duration of the tests.
+using Delay = core::Delay<core::ms>;
+
 using ble_maint::BruteForceGuard;
-using ble_maint::kBleBaseWaitMs;
+using ble_maint::kBleBaseWait;
 using ble_maint::kBleFailuresBeforeWait;
-using ble_maint::kBleMaxWaitMs;
-using ble_maint_test::kCounterWrapMs;
-using ble_maint_test::kElapsedInsideWaitMs;
+using ble_maint::kBleMaxWait;
+using ble_maint_test::kCounterWrap;
+using ble_maint_test::kElapsedInsideWait;
 using ble_maint_test::kFailuresBeyondCap;
-using ble_maint_test::kFirstFailureMs;
-using ble_maint_test::kLongAbsenceMs;
-using ble_maint_test::kSignedRangeMs;
-using ble_maint_test::kThirtyDaysMs;
+using ble_maint_test::kFirstFailure;
+using ble_maint_test::kLongAbsence;
+using ble_maint_test::kSignedRange;
+using ble_maint_test::kThirtyDays;
 
 /// The moment every run of failures starts from.
-constexpr std::uint64_t kStartMs = 0;
+constexpr Delay kStart{0};
 
 /// Records the given number of failed sessions, all at the same moment.
-// uses-cert: stamp GOLD CEBB-1B6D-D82A-4BF8
+// uses-cert: stamp GOLD D0DC-15EC-8E19-E56B
 void recordFailures(BruteForceGuard& guard, std::uint32_t count,
-                    std::uint64_t nowMs)
+                    Delay now)
 {
     for (std::uint32_t index = 0; index < count; ++index) {
-        guard.recordFailure(nowMs);
+        guard.recordFailure(at(now));
     }
 }
 
 /// Wait the guard must report after the given number of failures: none before
 /// the threshold, then the base wait doubled at each further failure, capped.
-// uses-cert: stamp GOLD B4A4-9E2A-BFA0-E527
-std::uint32_t expectedWaitAfter(std::uint32_t failures)
+// uses-cert: stamp GOLD 0BC6-CD42-BACC-108B
+Delay expectedWaitAfter(std::uint32_t failures)
 {
     if (failures < kBleFailuresBeforeWait) {
-        return 0U;
+        return Delay{0};
     }
-    std::uint32_t wait = kBleBaseWaitMs;
+    Delay wait = kBleBaseWait;
     for (std::uint32_t step = kBleFailuresBeforeWait; step < failures; ++step) {
-        wait = std::min(wait * 2, kBleMaxWaitMs);
+        wait = std::min(wait * 2, kBleMaxWait);
     }
     return wait;
 }
 
 }  // namespace
 
-// uses-cert: stamp GOLD 3F1C-6AC4-2067-D7DA
+// uses-cert: stamp GOLD 818B-51A3-371A-A857
 TEST(BruteForceGuard, NoWaitBeforeTheThreshold)
 {
     BruteForceGuard guard;
-    recordFailures(guard, kBleFailuresBeforeWait - 1, kStartMs);
-    EXPECT_EQ(guard.waitMs(kStartMs), 0U);
+    recordFailures(guard, kBleFailuresBeforeWait - 1, kStart);
+    EXPECT_EQ(guard.remainingWait(at(kStart)), Delay{0});
 }
 
-// uses-cert: stamp GOLD 30EE-EB90-631A-4EEF
+// uses-cert: stamp GOLD 8258-9BB4-E8AA-B14A
 TEST(BruteForceGuard, ThresholdFailureWaitsOneMinute)
 {
     BruteForceGuard guard;
-    recordFailures(guard, kBleFailuresBeforeWait, kStartMs);
-    EXPECT_EQ(guard.waitMs(kStartMs), kBleBaseWaitMs);
+    recordFailures(guard, kBleFailuresBeforeWait, kStart);
+    EXPECT_EQ(guard.remainingWait(at(kStart)), kBleBaseWait);
 }
 
-// uses-cert: stamp GOLD EE70-53A1-EF33-F87B
+// uses-cert: stamp GOLD 1774-124D-C1EF-D400
 TEST(BruteForceGuard, FailureAfterTheThresholdDoublesTheWait)
 {
     BruteForceGuard guard;
-    recordFailures(guard, kBleFailuresBeforeWait + 1, kStartMs);
-    EXPECT_EQ(guard.waitMs(kStartMs), kBleBaseWaitMs * 2);
+    recordFailures(guard, kBleFailuresBeforeWait + 1, kStart);
+    EXPECT_EQ(guard.remainingWait(at(kStart)), kBleBaseWait * 2);
 }
 
-// uses-cert: stamp GOLD F3A8-393D-80AA-34DA
+// uses-cert: stamp GOLD 1635-D937-41C4-8F36
 TEST(BruteForceGuard, EachFailureMatchesTheDoublingUntilTheCap)
 {
     BruteForceGuard guard;
     for (std::uint32_t failure = 1; failure <= kFailuresBeyondCap; ++failure) {
-        guard.recordFailure(kStartMs);
-        EXPECT_EQ(guard.waitMs(kStartMs), expectedWaitAfter(failure))
+        guard.recordFailure(at(kStart));
+        EXPECT_EQ(guard.remainingWait(at(kStart)), expectedWaitAfter(failure))
             << "after failure " << failure;
     }
 }
 
-// uses-cert: stamp GOLD 665E-0022-F810-6264
+// uses-cert: stamp GOLD 8EF6-E1F4-314E-C302
 TEST(BruteForceGuard, WaitStaysAtTheCapAfterManyFailures)
 {
     BruteForceGuard guard;
-    recordFailures(guard, kFailuresBeyondCap, kStartMs);
-    EXPECT_EQ(guard.waitMs(kStartMs), kBleMaxWaitMs);
+    recordFailures(guard, kFailuresBeyondCap, kStart);
+    EXPECT_EQ(guard.remainingWait(at(kStart)), kBleMaxWait);
 }
 
-// uses-cert: stamp GOLD 471D-817E-A968-2562
+// uses-cert: stamp GOLD 906B-B3AA-7D12-8930
 TEST(BruteForceGuard, WaitShrinksWithTimeAndReachesZero)
 {
-    const std::uint32_t halfWayMs = kBleBaseWaitMs / 2;
+    const Delay halfWay{kBleBaseWait.value() / 2};
     BruteForceGuard guard;
-    recordFailures(guard, kBleFailuresBeforeWait, kStartMs);
-    EXPECT_EQ(guard.waitMs(kStartMs + halfWayMs), kBleBaseWaitMs - halfWayMs);
-    EXPECT_EQ(guard.waitMs(kStartMs + kBleBaseWaitMs), 0U);
+    recordFailures(guard, kBleFailuresBeforeWait, kStart);
+    EXPECT_EQ(guard.remainingWait(at(kStart + halfWay)),
+              kBleBaseWait - halfWay);
+    EXPECT_EQ(guard.remainingWait(at(kStart + kBleBaseWait)), Delay{0});
 }
 
-// uses-cert: stamp GOLD 9C88-ABBE-7F00-AA67
+// uses-cert: stamp GOLD 12DA-3B86-E0DC-C369
 TEST(BruteForceGuard, SuccessClearsTheFailures)
 {
     BruteForceGuard guard;
-    recordFailures(guard, kBleFailuresBeforeWait, kStartMs);
+    recordFailures(guard, kBleFailuresBeforeWait, kStart);
     guard.recordSuccess();
-    EXPECT_EQ(guard.waitMs(kStartMs), 0U);
-    recordFailures(guard, kBleFailuresBeforeWait - 1, kStartMs);
-    EXPECT_EQ(guard.waitMs(kStartMs), 0U);
+    EXPECT_EQ(guard.remainingWait(at(kStart)), Delay{0});
+    recordFailures(guard, kBleFailuresBeforeWait - 1, kStart);
+    EXPECT_EQ(guard.remainingWait(at(kStart)), Delay{0});
 }
 
-// uses-cert: stamp GOLD E7B1-3C2D-24A3-D975
+// uses-cert: stamp GOLD EFB1-1F7D-A03B-1E3F
 TEST(BruteForceGuard, FailureAfterTheWaitStartsAWaitFromThatMoment)
 {
     BruteForceGuard guard;
-    recordFailures(guard, kBleFailuresBeforeWait, kStartMs);
-    guard.recordFailure(kBleBaseWaitMs);
-    EXPECT_EQ(guard.waitMs(kBleBaseWaitMs), kBleBaseWaitMs * 2);
+    recordFailures(guard, kBleFailuresBeforeWait, kStart);
+    guard.recordFailure(at(kBleBaseWait));
+    EXPECT_EQ(guard.remainingWait(at(kBleBaseWait)), kBleBaseWait * 2);
 }
 
 /// Five failures at the first failure moment, then silence past the signed
 /// 32-bit range measured from the end of the wait: no wait must be left.
-// uses-cert: stamp GOLD 6BB5-A2F1-F8A7-C0E6
+// uses-cert: stamp GOLD 5956-1C0F-26BC-E192
 TEST(BruteForceGuard, WaitIsZeroAfterMoreThanTwoToTheThirtyOneMs)
 {
     BruteForceGuard guard;
-    recordFailures(guard, kBleFailuresBeforeWait, kFirstFailureMs);
-    EXPECT_EQ(guard.waitMs(kFirstFailureMs + kBleBaseWaitMs + kLongAbsenceMs),
-              0U);
+    recordFailures(guard, kBleFailuresBeforeWait, kFirstFailure);
+    EXPECT_EQ(guard.remainingWait(
+                  at(kFirstFailure + kBleBaseWait + kLongAbsence)),
+              Delay{0});
 }
 
 /// Thirty days without any attempt after a block: no wait is left.
-// uses-cert: stamp GOLD 4969-CFEA-4F7C-C53C
+// uses-cert: stamp GOLD 44EF-2D6C-E455-151C
 TEST(BruteForceGuard, WaitIsZeroAfterThirtyDaysWithoutAttempts)
 {
     BruteForceGuard guard;
-    recordFailures(guard, kBleFailuresBeforeWait, kFirstFailureMs);
-    EXPECT_EQ(guard.waitMs(kFirstFailureMs + kThirtyDaysMs), 0U);
+    recordFailures(guard, kBleFailuresBeforeWait, kFirstFailure);
+    EXPECT_EQ(guard.remainingWait(at(kFirstFailure + kThirtyDays)), Delay{0});
 }
 
 /// A block that starts beyond the signed 32-bit range keeps its wait.
-// uses-cert: stamp GOLD 4D2F-F63F-EC4E-3CE9
+// uses-cert: stamp GOLD AE97-C1A2-1846-8F1E
 TEST(BruteForceGuard, WaitIsRightBeyondTheSignedRange)
 {
-    const std::uint64_t startMs = kSignedRangeMs;
+    const Delay start = kSignedRange;
     BruteForceGuard guard;
-    recordFailures(guard, kBleFailuresBeforeWait, startMs);
-    EXPECT_EQ(guard.waitMs(startMs + kElapsedInsideWaitMs),
-              kBleBaseWaitMs - kElapsedInsideWaitMs);
-    EXPECT_EQ(guard.waitMs(startMs + kBleBaseWaitMs), 0U);
+    recordFailures(guard, kBleFailuresBeforeWait, start);
+    EXPECT_EQ(guard.remainingWait(at(start + kElapsedInsideWait)),
+              kBleBaseWait - kElapsedInsideWait);
+    EXPECT_EQ(guard.remainingWait(at(start + kBleBaseWait)), Delay{0});
 }
 
 /// A block that starts beyond the 32-bit range keeps its wait exactly.
-// uses-cert: stamp GOLD 4AC9-9140-6CB2-74C6
+// uses-cert: stamp GOLD C00E-A0D4-ED4E-45C6
 TEST(BruteForceGuard, WaitIsRightBeyondTheCounterWrap)
 {
-    const std::uint64_t startMs = kCounterWrapMs + kFirstFailureMs;
+    const Delay start = kCounterWrap + kFirstFailure;
     BruteForceGuard guard;
-    recordFailures(guard, kBleFailuresBeforeWait, startMs);
-    EXPECT_EQ(guard.waitMs(startMs), kBleBaseWaitMs);
-    EXPECT_EQ(guard.waitMs(startMs + kElapsedInsideWaitMs),
-              kBleBaseWaitMs - kElapsedInsideWaitMs);
+    recordFailures(guard, kBleFailuresBeforeWait, start);
+    EXPECT_EQ(guard.remainingWait(at(start)), kBleBaseWait);
+    EXPECT_EQ(guard.remainingWait(at(start + kElapsedInsideWait)),
+              kBleBaseWait - kElapsedInsideWait);
 }
 
 /// A wait that starts below 2^32 ms and ends above it is still the whole wait.
-// uses-cert: stamp GOLD F855-4654-4323-3A98
+// uses-cert: stamp GOLD C626-6E61-6ED0-9CC4
 TEST(BruteForceGuard, WaitThatCrossesTheCounterWrapIsWhole)
 {
-    const std::uint64_t startMs = kCounterWrapMs - kFirstFailureMs;
+    const Delay start = kCounterWrap - kFirstFailure;
     BruteForceGuard guard;
-    recordFailures(guard, kBleFailuresBeforeWait, startMs);
-    EXPECT_EQ(guard.waitMs(startMs), kBleBaseWaitMs);
-    EXPECT_EQ(guard.waitMs(startMs + kElapsedInsideWaitMs),
-              kBleBaseWaitMs - kElapsedInsideWaitMs);
-    EXPECT_EQ(guard.waitMs(startMs + kBleBaseWaitMs), 0U);
+    recordFailures(guard, kBleFailuresBeforeWait, start);
+    EXPECT_EQ(guard.remainingWait(at(start)), kBleBaseWait);
+    EXPECT_EQ(guard.remainingWait(at(start + kElapsedInsideWait)),
+              kBleBaseWait - kElapsedInsideWait);
+    EXPECT_EQ(guard.remainingWait(at(start + kBleBaseWait)), Delay{0});
 }
 
 /// Two tasks use the guard at once, as the endpoint and the service do: the
 /// failures of both are counted and the wait is the one of all of them.
-// uses-cert: stamp GOLD 7D4A-2087-004F-1254
+// uses-cert: stamp GOLD E9FE-08A1-BA1D-C965
 TEST(BruteForceGuard, TwoThreadsCountEveryFailure)
 {
     BruteForceGuard guard;
     std::thread other([&guard] {
-        recordFailures(guard, kBleFailuresBeforeWait, kStartMs);
+        recordFailures(guard, kBleFailuresBeforeWait, kStart);
     });
 
-    recordFailures(guard, kBleFailuresBeforeWait, kStartMs);
+    recordFailures(guard, kBleFailuresBeforeWait, kStart);
     other.join();
 
     const std::uint32_t both = 2 * kBleFailuresBeforeWait;
     BruteForceGuard serial;
-    recordFailures(serial, both, kStartMs);
-    EXPECT_EQ(guard.waitMs(kStartMs), serial.waitMs(kStartMs));
+    recordFailures(serial, both, kStart);
+    EXPECT_EQ(guard.remainingWait(at(kStart)),
+              serial.remainingWait(at(kStart)));
 }

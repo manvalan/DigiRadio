@@ -1,45 +1,46 @@
-// uses-cert: stamp-file GOLD DCE3-8BBB-8895-5605
+// uses-cert: stamp-file GOLD 5EF0-709D-5E41-72F7
 /// @file
 /// Ways to run several periodic works from one task.
 #pragma once
 
-#include <cstdint>
+#include <optional>
 
-#include "boot/periodic.hpp"
+#include "core/periodic.hpp"
 
 namespace boot {
 
 /// Runs two works one after the other on every tick, the first one first.
-// uses-cert: stamp GOLD 6FD2-DA5D-59EB-F4EF
-class PeriodicPair final : public IPeriodic {
+// uses-cert: stamp GOLD 7773-99E8-11AC-A4A3
+class PeriodicPair final : public core::IPeriodic {
 public:
     /// Uses the two works, which the caller keeps alive.
-    PeriodicPair(IPeriodic& first, IPeriodic& second) noexcept;
+    PeriodicPair(core::IPeriodic& first, core::IPeriodic& second) noexcept;
 
     /// Ticks the first work, then the second.
-    void tick(std::uint32_t nowMs) override;
+    void tick(core::Instant<core::ms> now) override;
 
 private:
-    IPeriodic& first_;
-    IPeriodic& second_;
+    core::IPeriodic& first_;
+    core::IPeriodic& second_;
 };
 
 /// Passes a tick to its work at most once in every period. The first tick
-/// always goes through; the difference of times tolerates a counter wrap.
-// uses-cert: stamp GOLD AFC7-59EA-0154-898B
-class ThrottledPeriodic final : public IPeriodic {
+/// always goes through.
+// uses-cert: stamp GOLD C04F-168B-79E6-81A4
+class ThrottledPeriodic final : public core::IPeriodic {
 public:
     /// Uses the work, which the caller keeps alive, at the given period.
-    ThrottledPeriodic(IPeriodic& work, std::uint32_t periodMs) noexcept;
+    ThrottledPeriodic(core::IPeriodic& work,
+                      core::Delay<core::ms> period) noexcept;
 
     /// Ticks the work when the period has passed since its last tick.
-    void tick(std::uint32_t nowMs) override;
+    void tick(core::Instant<core::ms> now) override;
 
 private:
-    IPeriodic& work_;
-    std::uint32_t periodMs_;
-    std::uint32_t lastMs_{0};
-    bool hasTicked_{false};
+    core::IPeriodic& work_;
+    core::Delay<core::ms> period_;
+    /// Instant of the last tick passed on; empty until the first one.
+    std::optional<core::Instant<core::ms>> last_{};
 };
 
 }  // namespace boot

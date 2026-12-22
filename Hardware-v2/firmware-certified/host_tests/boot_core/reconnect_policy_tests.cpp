@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4675-51BA-FE30-60C2
+// uses-cert: stamp-file GOLD 4EAA-240F-02E2-6692
 /// @file
 /// Host tests of the growing and capped delay between Wi-Fi reconnections.
 
@@ -17,55 +17,56 @@ namespace {
 /// failure at least doubles the wait, so as many failures as the cap has
 /// bits are always enough.
 constexpr std::size_t kLongOutageFailures =
-    static_cast<std::size_t>(std::bit_width(boot::kReconnectMaxDelayMs));
+    static_cast<std::size_t>(std::bit_width(static_cast<std::uint64_t>(
+        boot::kReconnectMaxDelay.value())));
 
 }  // namespace
 
 /// The first attempt waits the base delay.
-// uses-cert: stamp GOLD 823B-D6D5-407D-2C05
+// uses-cert: stamp GOLD 9279-147D-2BB7-7EB9
 TEST(ReconnectPolicy, FirstDelayIsTheBaseDelay)
 {
     const boot::ReconnectPolicy policy;
-    EXPECT_EQ(policy.nextDelayMs(), boot::kReconnectBaseDelayMs);
+    EXPECT_EQ(policy.nextDelay(), boot::kReconnectBaseDelay);
 }
 
 /// One failure makes the next wait grow by the growth factor.
-// uses-cert: stamp GOLD 416C-E378-1921-89C9
+// uses-cert: stamp GOLD 5FBA-A208-F9D3-8C20
 TEST(ReconnectPolicy, OneFailureGrowsTheDelayByTheFactor)
 {
     boot::ReconnectPolicy policy;
     policy.recordFailure();
-    EXPECT_EQ(policy.nextDelayMs(),
-              boot::kReconnectBaseDelayMs * boot::kReconnectGrowthFactor);
+    EXPECT_EQ(policy.nextDelay(),
+              boot::kReconnectBaseDelay * boot::kReconnectGrowthFactor);
 }
 
 /// Asking for the delay changes nothing: the next wait is the same.
-// uses-cert: stamp GOLD 6BEC-A0A8-1465-045C
+// uses-cert: stamp GOLD C6BF-E18A-BEA4-3CF4
 TEST(ReconnectPolicy, QueryingTheDelayDoesNotChangeIt)
 {
     boot::ReconnectPolicy policy;
     policy.recordFailure();
-    const std::uint32_t first = policy.nextDelayMs();
-    EXPECT_EQ(policy.nextDelayMs(), first);
+    const core::Delay<core::ms> first = policy.nextDelay();
+    EXPECT_EQ(policy.nextDelay(), first);
 }
 
 /// Waits never shrink while the failures continue, and stop at the cap.
-// uses-cert: stamp GOLD CA06-4F5E-F9ED-648F
+// uses-cert: stamp GOLD C00A-0812-38FF-2819
 TEST(ReconnectPolicy, DelayGrowsMonotonicallyAndStopsAtTheCap)
 {
     boot::ReconnectPolicy policy;
-    std::uint32_t previous = policy.nextDelayMs();
+    core::Delay<core::ms> previous = policy.nextDelay();
     for (std::size_t failure = 0; failure < kLongOutageFailures; ++failure) {
         policy.recordFailure();
-        EXPECT_GE(policy.nextDelayMs(), previous);
-        EXPECT_LE(policy.nextDelayMs(), boot::kReconnectMaxDelayMs);
-        previous = policy.nextDelayMs();
+        EXPECT_GE(policy.nextDelay(), previous);
+        EXPECT_LE(policy.nextDelay(), boot::kReconnectMaxDelay);
+        previous = policy.nextDelay();
     }
-    EXPECT_EQ(policy.nextDelayMs(), boot::kReconnectMaxDelayMs);
+    EXPECT_EQ(policy.nextDelay(), boot::kReconnectMaxDelay);
 }
 
 /// A successful connection restarts the waits from the base delay.
-// uses-cert: stamp GOLD B417-B75C-7456-D78A
+// uses-cert: stamp GOLD F314-EBA7-748E-0D66
 TEST(ReconnectPolicy, SuccessRestartsFromTheBaseDelay)
 {
     boot::ReconnectPolicy policy;
@@ -73,22 +74,22 @@ TEST(ReconnectPolicy, SuccessRestartsFromTheBaseDelay)
         policy.recordFailure();
     }
     policy.recordSuccess();
-    EXPECT_EQ(policy.nextDelayMs(), boot::kReconnectBaseDelayMs);
+    EXPECT_EQ(policy.nextDelay(), boot::kReconnectBaseDelay);
 }
 
 /// A success before any failure changes nothing.
-// uses-cert: stamp GOLD 2527-9FE9-8549-A6EB
+// uses-cert: stamp GOLD 1CE1-1769-D26C-2E8A
 TEST(ReconnectPolicy, SuccessWithoutFailureKeepsTheBaseDelay)
 {
     boot::ReconnectPolicy policy;
     policy.recordSuccess();
-    EXPECT_EQ(policy.nextDelayMs(), boot::kReconnectBaseDelayMs);
+    EXPECT_EQ(policy.nextDelay(), boot::kReconnectBaseDelay);
 }
 
 /// The first retry waits longer than a Wi-Fi scan lasts, so that a retry never
 /// restarts a scan that is still running.
-// uses-cert: stamp GOLD 320F-368A-2B7D-C630
+// uses-cert: stamp GOLD F59A-94D9-918C-8E86
 TEST(ReconnectPolicy, BaseDelayOutlastsAScan)
 {
-    EXPECT_GT(boot::kReconnectBaseDelayMs, boot::kWifiScanDurationMs);
+    EXPECT_GT(boot::kReconnectBaseDelay, boot::kWifiScanDuration);
 }

@@ -1,0 +1,70 @@
+// uses-cert: stamp-file GOLD 9C48-EA97-4BD9-F132
+/// @file
+/// The number of a pin that exists on the chip.
+#pragma once
+
+#include <algorithm>
+#include <compare>
+#include <cstdint>
+#include <expected>
+
+#include "core/bounded.hpp"
+#include "core/hardware_constants.hpp"
+
+namespace core {
+
+/// A GPIO of the ESP32-S31: it always names a pin of the chip.
+// uses-cert: stamp GOLD 64E9-A880-C719-0538
+class GpioNumber {
+public:
+    /// The checked pin, or why the number names none.
+    // uses-cert: stamp GOLD 4A80-4EA0-E6FE-E010
+    [[nodiscard]] static constexpr std::expected<GpioNumber, RangeError> make(
+        std::uint8_t number) noexcept
+    {
+        if (number > kMaxGpioNumber) {
+            return std::unexpected(RangeError::AboveMax);
+        }
+        if (std::ranges::find(kAbsentGpioNumbers, number) !=
+            kAbsentGpioNumbers.end()) {
+            return std::unexpected(RangeError::Gap);
+        }
+        return GpioNumber(number);
+    }
+
+    /// A constant: a number without a pin is a compile error.
+    // uses-cert: stamp GOLD 4A66-20EE-7629-DCB6
+    [[nodiscard]] static consteval GpioNumber fixed(std::uint8_t number)
+    {
+        if (!make(number)) {
+            detail::fixedValueIsOutOfRange();
+        }
+        return GpioNumber(number);
+    }
+
+    /// The number, for the drivers.
+    // uses-cert: stamp GOLD 523B-38FC-86EE-07D9
+    [[nodiscard]] constexpr std::uint8_t value() const noexcept
+    {
+        return number_;
+    }
+
+    /// Same pin.
+    [[nodiscard]] constexpr bool operator==(
+        const GpioNumber &) const noexcept = default;
+
+    /// Order of the numbers.
+    [[nodiscard]] constexpr auto operator<=>(
+        const GpioNumber &) const noexcept = default;
+
+private:
+    // uses-cert: stamp GOLD ED8B-E2EA-683E-7013
+    constexpr explicit GpioNumber(std::uint8_t number) noexcept
+        : number_(number)
+    {
+    }
+
+    std::uint8_t number_;
+};
+
+}  // namespace core
