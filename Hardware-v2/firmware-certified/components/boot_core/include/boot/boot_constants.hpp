@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FBED-8DC0-639F-763E
+// uses-cert: stamp-file GOLD D827-A966-8E93-CC29
 /// @file
 /// Timing and policy values of the boot path.
 #pragma once
@@ -66,7 +66,7 @@ static_assert(kRecheckPeriod >= kConfirmPoll,
               "the recheck must not run more often than the confirm poll");
 
 /// Silence of a supervised task after which it counts as stuck.
-constexpr core::Delay<core::ms> kHeartbeatTimeout{5000};
+constexpr core::Delay<core::ms> kHeartbeatTimeout{10000};
 
 /// Number of self-test checks the boot path records, one per CheckId.
 constexpr std::size_t kCheckCount = 7;

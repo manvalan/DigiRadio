@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6089-13DE-80FF-ADFF
+// uses-cert: stamp-file GOLD 119C-223C-A2EC-4EEE
 /// @file
 /// Host tests of the beating pause: the longest silence of a cold tune.
 
@@ -19,9 +19,10 @@ namespace {
 
 using radio_test::FakeRadioTime;
 
-/// The watchdog timeout in the unit of the fake clock.
+/// Half of the watchdog timeout, the margin a supervised task keeps, in the
+/// unit of the fake clock.
 constexpr auto kWatchdogMs =
-    static_cast<std::uint64_t>(boot::kHeartbeatTimeout.value());
+    static_cast<std::uint64_t>(boot::kHeartbeatTimeout.value()) / 2;
 
 /// Watchdog that keeps the longest silence.
 // uses-cert: stamp GOLD 0089-814F-967B-DB8C

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0277-4DD3-F1BD-7D2C
+// uses-cert: stamp-file GOLD 2E39-C451-472F-EDCE
 /// @file
 /// Keeps the verdict of U3 true after the boot, by reading its ID again.
 /// It is in diag_board because it feeds a check: storage must not depend on
@@ -28,9 +28,9 @@ namespace diag {
 /// storage_shell::kSectorEraseWorstMs (600 ms) behind a sector erase, so it
 /// must never run on the DSP, radio, BT or HTTP tasks. With the period of
 /// the loop (svc_shell::kServicesPeriod, 100 ms) a beat of the Services
-/// task is at most 700 ms after the one before, against the
-/// boot::kHeartbeatTimeout of 5000 ms: 4300 ms of margin for the other
-/// works of the loop. A static_assert of the host tests holds it.
+/// task is at most 700 ms after the one before, under half of the
+/// boot::kHeartbeatTimeout of 10000 ms. A static_assert of the host tests
+/// holds it.
 // uses-cert: stamp GOLD 54B0-6C0B-36A6-1DA2
 class U3Watch {
 public:

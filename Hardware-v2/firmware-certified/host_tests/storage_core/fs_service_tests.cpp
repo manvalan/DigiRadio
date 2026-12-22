@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 815B-4EC5-1A39-3904
+// uses-cert: stamp-file GOLD 606D-68F8-FDEF-9447
 /// @file
 /// Host tests of the filesystem service: what runs on a step, what a
 /// format request gets and how files behave meanwhile, also between tasks.
@@ -10,10 +10,12 @@
 
 #include "command_key_for_tests.hpp"
 #include "fake_file_io.hpp"
+#include "fake_fs_job_queue.hpp"
 #include "fake_fs_volume.hpp"
 #include "fake_ota_state.hpp"
 #include "file_store_test_constants.hpp"
 #include "storage/fs_service.hpp"
+#include "storage/fs_worker.hpp"
 #include "storage_test_constants.hpp"
 
 namespace {
@@ -44,7 +46,7 @@ U3Probe bomProbe()
 }
 
 /// The service over fakes.
-// uses-cert: stamp GOLD E3F5-AA48-9BDB-8F8F
+// uses-cert: stamp GOLD 65C1-38A6-B0EE-CFAC
 struct Rig {
     // uses-cert: stamp GOLD B8B4-8E6D-5E2B-BB5F
     Rig()
@@ -58,8 +60,27 @@ struct Rig {
     storage_test::FakeOtaState ota;
     storage::FsMount mount{volume};
     storage::FileStore files{io, volume};
+    storage_test::FakeFsJobQueue jobs;
     storage::FsService service{{.mount = mount, .files = files,
-                                .volume = volume, .io = io, .ota = ota}};
+                                .volume = volume, .io = io, .ota = ota,
+                                .jobs = jobs}};
+
+    /// One round of the fs task.
+    // uses-cert: stamp GOLD 559C-0CC0-BA71-4706
+    void work()
+    {
+        storage::FsWorker{jobs, service}.tick(
+            core::Instant<core::ms>{core::Delay<core::ms>{0}});
+    }
+
+    /// One step of the services loop, then one round of the fs task.
+    // uses-cert: stamp GOLD 8527-B3C9-95A5-37BA
+    platform::PlatformStatus turn()
+    {
+        const auto stepped = service.step();
+        work();
+        return stepped;
+    }
 };
 
 /// Starts a service whose volume does not mount.
@@ -122,14 +143,14 @@ TEST(FsService, NothingMountsDuringAnOta)
     EXPECT_EQ(rig.service.snapshot().state, FsState::Mounted);
 }
 
-// uses-cert: stamp GOLD 7227-1C0E-04EF-9CCD
+// uses-cert: stamp GOLD BCDC-930A-13A8-49E1
 TEST(FsService, APersonsRequestFormatsOnTheNextStep)
 {
     Rig rig;
     startMissing(rig);
     EXPECT_TRUE(rig.service.requestFormat(kPerson));
     EXPECT_TRUE(rig.volume.calls.empty());
-    EXPECT_TRUE(rig.service.step());
+    EXPECT_TRUE(rig.turn());
     ASSERT_EQ(rig.volume.calls.size(), 2U);
     EXPECT_EQ(rig.volume.calls.front().op, FsOp::Format);
     EXPECT_EQ(rig.service.snapshot().state, FsState::Mounted);
@@ -183,7 +204,7 @@ TEST(FsService, RefusesASecondRequest)
               FsRequestError::AlreadyRunning);
 }
 
-// uses-cert: stamp GOLD 6CCD-322D-6E05-40A0
+// uses-cert: stamp GOLD 69C0-28B6-00CD-B770
 TEST(FsService, AnOtaRefusesTheRequestAndHoldsAnAcceptedOne)
 {
     Rig rig;
@@ -192,10 +213,10 @@ TEST(FsService, AnOtaRefusesTheRequestAndHoldsAnAcceptedOne)
     rig.ota.running = true;
     EXPECT_EQ(rig.service.requestFormat(kPerson).error(),
               FsRequestError::OtaInProgress);
-    EXPECT_TRUE(rig.service.step());
+    EXPECT_TRUE(rig.turn());
     EXPECT_TRUE(rig.volume.calls.empty());
     rig.ota.running = false;
-    EXPECT_TRUE(rig.service.step());
+    EXPECT_TRUE(rig.turn());
     EXPECT_FALSE(rig.volume.calls.empty());
 }
 
@@ -255,14 +276,14 @@ void expectBusyFormatting(Rig& rig)
               FsRequestError::AlreadyRunning);
 }
 
-// uses-cert: stamp GOLD 3758-A835-26B7-09B0
+// uses-cert: stamp GOLD FE95-EEA4-9A81-FD39
 TEST(FsServiceBlank, TheFirstStepFormatsABlankPartOnceAndMounts)
 {
     Rig rig;
     startBlank(rig);
     EXPECT_TRUE(rig.volume.calls.empty());
-    EXPECT_TRUE(rig.service.step());
-    EXPECT_TRUE(rig.service.step());
+    EXPECT_TRUE(rig.turn());
+    EXPECT_TRUE(rig.turn());
     expectOwnFormat(rig);
     EXPECT_EQ(rig.service.snapshot().state, FsState::Mounted);
     EXPECT_EQ(rig.io.cleanups, 1);
@@ -296,24 +317,24 @@ TEST(FsServiceBlank, NothingIsAskedOfAnAbsentOrUnknownPart)
     }
 }
 
-// uses-cert: stamp GOLD 9B7A-A83C-B070-A104
+// uses-cert: stamp GOLD 8FB2-5286-D80E-7595
 TEST(FsServiceBlank, AnUpdateThatStartsMeanwhileMakesItWait)
 {
     Rig rig;
     startBlank(rig);
     rig.volume.look.during = [&rig] { rig.ota.running = true; };
-    EXPECT_TRUE(rig.service.step());
-    EXPECT_TRUE(rig.service.step());
+    EXPECT_TRUE(rig.turn());
+    EXPECT_TRUE(rig.turn());
     EXPECT_EQ(rig.volume.calls.size(), 1U);
     EXPECT_EQ(rig.service.snapshot().state, FsState::Starting);
     rig.ota.running = false;
     rig.volume.look.during = nullptr;
     rig.volume.calls.clear();
-    EXPECT_TRUE(rig.service.step());
+    EXPECT_TRUE(rig.turn());
     expectOwnFormat(rig);
 }
 
-// uses-cert: stamp GOLD 85EA-E0F9-D077-C69A
+// uses-cert: stamp GOLD FD50-F2D9-37C9-2DA7
 TEST(FsServiceBlank, SaysFormattingAndRefusesFilesMeanwhile)
 {
     Rig rig;
@@ -322,18 +343,19 @@ TEST(FsServiceBlank, SaysFormattingAndRefusesFilesMeanwhile)
         rig.volume.mountResult = {};
         expectBusyFormatting(rig);
     };
-    EXPECT_TRUE(rig.service.step());
+    EXPECT_TRUE(rig.turn());
     EXPECT_EQ(rig.service.snapshot().state, FsState::Mounted);
 }
 
-// uses-cert: stamp GOLD 8A2A-3B5A-48B4-A0A0
+// uses-cert: stamp GOLD 3F06-47BA-B62B-1923
 TEST(FsServiceBlank, AFailedFormatIsNotTriedAgainButAPersonMay)
 {
     Rig rig;
     startBlank(rig);
     rig.volume.formatResult =
         std::unexpected{platform::PlatformError::Driver};
-    EXPECT_FALSE(rig.service.step());
+    EXPECT_TRUE(rig.turn());
+    EXPECT_EQ(rig.service.snapshot().state, FsState::Unavailable);
     rig.volume.calls.clear();
     EXPECT_TRUE(rig.service.step());
     EXPECT_TRUE(rig.volume.calls.empty());
@@ -341,12 +363,12 @@ TEST(FsServiceBlank, AFailedFormatIsNotTriedAgainButAPersonMay)
               storage::FsReason::FormatFailed);
     rig.volume.formatResult = {};
     EXPECT_TRUE(rig.service.requestFormat(kPerson));
-    EXPECT_TRUE(rig.service.step());
+    EXPECT_TRUE(rig.turn());
     EXPECT_EQ(rig.service.snapshot().state, FsState::Mounted);
 }
 
 /// A volume that lets the test look at the service while it formats.
-// uses-cert: stamp GOLD F16B-5781-5C48-7B0E
+// uses-cert: stamp GOLD AD48-3C11-4F66-1CCE
 TEST(FsService, SaysFormattingAndRefusesFilesMeanwhile)
 {
     Rig rig;
@@ -359,10 +381,10 @@ TEST(FsService, SaysFormattingAndRefusesFilesMeanwhile)
         EXPECT_EQ(rig.service.requestFormat(kPerson).error(),
                   FsRequestError::AlreadyRunning);
     };
-    EXPECT_TRUE(rig.service.step());
+    EXPECT_TRUE(rig.turn());
 }
 
-// uses-cert: stamp GOLD 62C7-E2E1-650C-E7A8
+// uses-cert: stamp GOLD 9E10-7B34-7EC8-D02C
 TEST(FsService, StandsConcurrentTasks)
 {
     Rig rig;
@@ -379,7 +401,7 @@ TEST(FsService, StandsConcurrentTasks)
         }
     }};
     while (rig.service.snapshot().state != FsState::Mounted) {
-        (void)rig.service.step();
+        (void)rig.turn();
     }
     stop = true;
     client.join();

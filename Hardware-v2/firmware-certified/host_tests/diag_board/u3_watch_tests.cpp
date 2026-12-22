@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD EE78-0E59-CEBA-62DD
+// uses-cert: stamp-file GOLD 8810-5B45-8FD6-A65C
 /// @file
 /// Host tests of the verdict of U3 after the boot, over the real filesystem
 /// service on a fake volume.
@@ -17,11 +17,14 @@
 #include "diag_board_test_constants.hpp"
 #include "expect_reading.hpp"
 #include "fake_file_io.hpp"
+#include "fake_fs_job_queue.hpp"
 #include "fake_fs_volume.hpp"
 #include "fake_ota_state.hpp"
 #include "file_store_test_constants.hpp"
 #include "storage/external_flash_identity.hpp"
 #include "storage/fs_service.hpp"
+#include "storage/fs_task_constants.hpp"
+#include "storage/fs_worker.hpp"
 #include "storage_shell/storage_shell_constants.hpp"
 #include "svc_shell/services_shell_constants.hpp"
 
@@ -73,15 +76,16 @@ public:
 };
 
 /// What the filesystem service works on.
-// uses-cert: stamp GOLD B501-FA53-528C-E227
+// uses-cert: stamp GOLD 4B74-015D-6603-E560
 struct FakeStorage {
     storage_test::FakeFsVolume volume;
     storage_test::FakeFileIo io;
     storage_test::FakeOtaState ota;
+    storage_test::FakeFsJobQueue jobs;
 };
 
 /// The watch over a service whose volume is a fake.
-// uses-cert: stamp GOLD 3B72-096B-F5E6-1423
+// uses-cert: stamp GOLD CB67-48D5-688F-B195
 struct Rig {
     // uses-cert: stamp GOLD 786D-534E-997F-C2F5
     Rig()
@@ -110,12 +114,21 @@ struct Rig {
         fakes.io.writeResult = {};
     }
 
+    /// One round of the fs task.
+    // uses-cert: stamp GOLD 16EB-08D2-4A0E-12AB
+    void work()
+    {
+        storage::FsWorker{fakes.jobs, service}.tick(
+            core::Instant<core::ms>{core::Delay<core::ms>{0}});
+    }
+
     FakeStorage fakes;
     storage::FsMount mount{fakes.volume};
     storage::FileStore files{fakes.io, fakes.volume};
     storage::FsService service{{.mount = mount, .files = files,
                                 .volume = fakes.volume,
-                                .io = fakes.io, .ota = fakes.ota}};
+                                .io = fakes.io, .ota = fakes.ota,
+                                .jobs = fakes.jobs}};
     diag::FlashU3Check flash;
     FakeIdentity identity;
     diag::U3Watch watch{flash, service, identity};
@@ -199,7 +212,7 @@ TEST(U3Watch, FailsAMountedVolumeThatDoesNotTellItsRoom)
     expectReading(rig.flash, Outcome::Failed, "volume_io");
 }
 
-// uses-cert: stamp GOLD 4C86-9591-E4FC-6DD4
+// uses-cert: stamp GOLD 19ED-57B6-5992-DD0F
 TEST(U3Watch, PassesAgainOnceACommandedFormatMounts)
 {
     Rig rig;
@@ -213,6 +226,7 @@ TEST(U3Watch, PassesAgainOnceACommandedFormatMounts)
             platform_test::CommandKeyForTests::make(),
             platform::CommandSource::Ble)));
     EXPECT_TRUE(rig.service.step());
+    rig.work();
     rig.watch.tick(at(diag_test::kAtRefresh));
     expectPassAt(rig, diag_test::kAtRefreshMs);
 }
@@ -346,7 +360,7 @@ TEST(U3Watch, LetsThePassGoStaleWhenBusyLastsTooLong)
     expectPassAt(rig, diag_test::kFirstReadMs);
 }
 
-// uses-cert: stamp GOLD 2CD0-35A9-D09C-D67C
+// uses-cert: stamp GOLD 3019-D006-9D1B-B627
 TEST(U3Watch, DoesNotReadWhileAFormatRuns)
 {
     Rig rig;
@@ -363,6 +377,7 @@ TEST(U3Watch, DoesNotReadWhileAFormatRuns)
             platform_test::CommandKeyForTests::make(),
             platform::CommandSource::Ble)));
     EXPECT_TRUE(rig.service.step());
+    rig.work();
     EXPECT_EQ(rig.identity.count.reads, 0);
     EXPECT_EQ(rig.flash.read().takenAtMs, diag_test::kBeforeRefreshMs);
 }
@@ -397,10 +412,18 @@ static_assert(diag::kIdentityRefresh.value() +
               diag::kIdentityMaxAgeMs);
 
 /// A read of the ID that waits for a sector erase, plus one period of the
-/// services loop, stays inside the silence the heartbeat monitor allows the
-/// Services task: 600 + 100 ms against 5000 ms.
+/// services loop, stays inside half of the silence the heartbeat monitor
+/// allows the Services task.
 static_assert(storage_shell::kSectorEraseWorstMs +
                   svc_shell::kServicesPeriod.value() <
-              boot::kHeartbeatTimeout.value());
+              boot::kHeartbeatTimeout.value() / 2);
+
+/// The same for the fs task: one formatting block at its worst, the pause
+/// after it, the wait on the queue and the pause between two rounds.
+static_assert(storage_shell::kBlockEraseWorstMs +
+                  storage_shell::kFormatYieldMs +
+                  storage::kFsQueueWait.value() +
+                  storage::kFsRoundPause.value() <
+              boot::kHeartbeatTimeout.value() / 2);
 
 }  // namespace
