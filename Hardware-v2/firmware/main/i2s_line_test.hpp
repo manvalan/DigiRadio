@@ -23,6 +23,9 @@ namespace i2s_line_test {
 enum class LineResult { Pass, Fail, Skip, NotTestable, Info };
 
 /** What a run does besides the six lines. */
+/** parte= of /api/i2s/run. */
+enum class RunPart : int { All = 0, Lines13 = 1, Bt = 2 };
+
 struct RunOptions {
     /** Lines 1 and 2 even with the board's "I2S ESP32 spento" option stored
      *  (only where the OUT1 bridge is known to be fixed). */
@@ -39,6 +42,8 @@ struct RunOptions {
     int phoneSeconds = 0;
     /** Above 0: AT+PROFILE value tried first for the BT1058 source role. */
     int sourceProfile = 0;
+    /** All lines, only lines 1-3, or only the BT1058 lines (with line 1). */
+    RunPart part = RunPart::All;
     /** Not empty: only line 4, to this Bluetooth speaker (12 hex digits). */
     std::string speakerMac;
 };

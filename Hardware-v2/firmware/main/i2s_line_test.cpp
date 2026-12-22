@@ -18,6 +18,7 @@
 #include "board_v2.hpp"
 #include "chip_temp.hpp"
 #include "i2s_journal.hpp"
+#include "power_trace.hpp"
 #include "i2s_line_test_bt.hpp"
 
 #include "core/FrequencyKHz.hpp"
@@ -803,35 +804,43 @@ void runLines(const RunOptions& options, std::vector<LineVerdict>& out, std::str
         temps += chip_temp::snapshot("dopo la prova col telefono");
         return;
     }
-    if (board_v2::espI2sLinkOff()) {
-        out.push_back({"2 ESP32 GPIO48 -> DSP IN2", LineResult::Skip,
-                       "opzione 'I2S ESP32 spento': nessun clock su GPIO46/47"});
-    } else {
-        // On the heap: four tone buffers do not fit the task stack.
-        auto io = std::make_unique<EspI2sDuplex>();
-        if (!io->open()) {
-            out.push_back({"2 ESP32 GPIO48 -> DSP IN2", LineResult::Fail, "I2S1 non si apre"});
+    // parte=bt: only the BT1058 lines after the DSP (line 1); parte=linee:
+    // only lines 1-3. To see which load takes a weak supply down.
+    if (options.part != RunPart::Bt) {
+        if (board_v2::espI2sLinkOff()) {
+            out.push_back({"2 ESP32 GPIO48 -> DSP IN2", LineResult::Skip,
+                           "opzione 'I2S ESP32 spento': nessun clock su GPIO46/47"});
         } else {
-            i2s_journal::step("linea 2");
-            lineEspToDsp(*io, out);
-            if (options.sweepEsp) {
-                i2s_journal::partial(report(out));
-                i2s_journal::step("scansione ESP32");
-                espSweep(*io, out);
-            }
-            if (options.sweepDsp) {
-                i2s_journal::partial(report(out));
-                i2s_journal::step("scansione DSP");
-                dspSweep(*io, out);
+            // On the heap: four tone buffers do not fit the task stack.
+            auto io = std::make_unique<EspI2sDuplex>();
+            if (!io->open()) {
+                out.push_back({"2 ESP32 GPIO48 -> DSP IN2", LineResult::Fail, "I2S1 non si apre"});
+            } else {
+                i2s_journal::step("linea 2");
+                lineEspToDsp(*io, out);
+                if (options.sweepEsp) {
+                    i2s_journal::partial(report(out));
+                    i2s_journal::step("scansione ESP32");
+                    espSweep(*io, out);
+                }
+                if (options.sweepDsp) {
+                    i2s_journal::partial(report(out));
+                    i2s_journal::step("scansione DSP");
+                    dspSweep(*io, out);
+                }
             }
         }
+        temps += chip_temp::snapshot("dopo linee 1-2");
+        i2s_journal::partial(report(out));
+        i2s_journal::step("linea 3");
+        lineSiToDsp(out, options.sweepRadio);
+        temps += chip_temp::snapshot("dopo linea 3");
+        i2s_journal::partial(report(out) + temps);
     }
-    temps += chip_temp::snapshot("dopo linee 1-2");
-    i2s_journal::partial(report(out));
-    i2s_journal::step("linea 3");
-    lineSiToDsp(out, options.sweepRadio);
-    temps += chip_temp::snapshot("dopo linea 3");
-    i2s_journal::partial(report(out) + temps);
+    if (options.part == RunPart::Lines13) {
+        i2s_journal::step("spegnimento analogica");
+        return;
+    }
     lineBtAndToslink(out);
     i2s_journal::partial(report(out) + temps);
     i2s_journal::step("spegnimento analogica");
@@ -847,6 +856,7 @@ std::vector<LineVerdict> run(const RunOptions& options)
         out.push_back({"Prova precedente (solo informativo)", LineResult::Info, prev});
     }
     i2s_journal::begin();
+    power_trace::begin();
     chooseSourceProfile(options.sourceProfile);
     board_v2::ignoreEspI2sOption(options.forceEspI2s);
     if (board_v2::espI2sDisabled()) {
@@ -861,6 +871,8 @@ std::vector<LineVerdict> run(const RunOptions& options)
     runLines(options, out, temps);
     temps += chip_temp::snapshot("fine, analogica spenta");
     out.push_back({"Temperature (solo informativo)", LineResult::Info, temps});
+    out.push_back({"Alimentazione durante la prova (solo informativo)", LineResult::Info,
+                   power_trace::end()});
     i2s_journal::end();
     return out;
 }

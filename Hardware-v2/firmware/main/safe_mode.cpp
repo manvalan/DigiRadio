@@ -25,6 +25,7 @@
 #include "chip_temp.hpp"
 #include "crash_record.hpp"
 #include "i2s_journal.hpp"
+#include "power_trace.hpp"
 #include "i2s_line_test.hpp"
 #include "i2s_line_test_bt.hpp"
 #include "power_monitor.hpp"
@@ -1338,8 +1339,20 @@ esp_err_t handleI2sRun(httpd_req_t* req)
     if (sp != ESP_OK) {
         speaker[0] = '\0';
     }
+    // parte=linee: lines 1-3 only; parte=bt: line 1 and the BT1058 only.
+    char partArg[8] = {};
+    auto part = i2s_line_test::RunPart::All;
+    if (hasQuery && httpd_query_key_value(query, "parte", partArg, sizeof(partArg)) == ESP_OK) {
+        if (std::strcmp(partArg, "linee") == 0) {
+            part = i2s_line_test::RunPart::Lines13;
+        } else if (std::strcmp(partArg, "bt") == 0) {
+            part = i2s_line_test::RunPart::Bt;
+        } else {
+            return httpd_resp_send_err(req, HTTPD_400_BAD_REQUEST, "parte: linee or bt");
+        }
+    }
     gI2sOptions = {flag("forza_esp_i2s"), wants("radio"), wants("esp"), wants("dsp"), phoneS,
-                   profileN, speaker};
+                   profileN, part, speaker};
     gI2sRan = true;
     gI2sRunning = true;
     gLongBusy = true;
@@ -1433,6 +1446,13 @@ esp_err_t handleBtRestore(httpd_req_t* req)
 esp_err_t handleTemp(httpd_req_t* req)
 {
     const std::string line = chip_temp::snapshot("ora");
+    return httpd_resp_sendstr(req, line.c_str());
+}
+
+/** BQ25896 now: VBUS, VSYS, VBAT, status and faults (one ADC shot). */
+esp_err_t handlePower(httpd_req_t* req)
+{
+    const std::string line = power_trace::now();
     return httpd_resp_sendstr(req, line.c_str());
 }
 #endif
@@ -2047,6 +2067,7 @@ void startServer()
         {.uri = "/api/bt/scan/result", .method = HTTP_GET, .handler = &handleBtScanResult, .user_ctx = nullptr},
         {.uri = "/api/bt/restore", .method = HTTP_GET, .handler = &handleBtRestore, .user_ctx = nullptr},
         {.uri = "/api/temp", .method = HTTP_GET, .handler = &handleTemp, .user_ctx = nullptr},
+        {.uri = "/api/power", .method = HTTP_GET, .handler = &handlePower, .user_ctx = nullptr},
 #endif
     };
     for (const auto& u : pinExtra) {

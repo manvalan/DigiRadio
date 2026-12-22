@@ -13,6 +13,7 @@ idf_component_register(
         "i2s_line_test.cpp"
         "chip_temp.cpp"
         "i2s_journal.cpp"
+        "power_trace.cpp"
         "crash_record.cpp"
         "i2s_line_test_bt.cpp"
         "sigma_bridge.cpp"

@@ -9,6 +9,7 @@
 #include "i2s_journal.hpp"
 
 #include "crash_record.hpp"
+#include "power_trace.hpp"
 
 #include "esp_heap_caps.h"
 #include "esp_system.h"
@@ -65,6 +66,7 @@ void begin()
 void step(const char* name)
 {
     crash_record::step(name);
+    power_trace::step(name);
     nvs_handle_t h = 0;
     if (!openRw(h)) {
         return;
@@ -124,7 +126,9 @@ std::string previousRun()
         : "MISURATO: nessun registro RTC del guasto.\nDEDOTTO: alimentazione mancata del "
           "tutto (la memoria RTC si perde) oppure registro riscritto dalla sicura; la causa "
           "non si può stabilire.\n";
+    const std::string power = power_trace::previous();
     return "PROVA PRECEDENTE INTERROTTA. Ultimo passo iniziato (NVS): " + last + "\n" + cause
+           + (power.empty() ? "alimentazione: nessun campione salvato\n" : power)
            + "Risultati registrati fino a lì:\n" + (part.empty() ? "(nessuno)\n" : part);
 }
 
