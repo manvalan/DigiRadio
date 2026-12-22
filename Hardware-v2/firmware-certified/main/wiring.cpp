@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7DF2-DFC9-B056-6B53
+// uses-cert: stamp-file GOLD 6D07-8BC9-00EE-0ECF
 /// @file
 /// Construction of the boot path groups, in dependency order, and the start
 /// of the boot once every group exists.
@@ -241,14 +241,12 @@ Maintenance::Maintenance(StorageSeams& storage, Persistence& persistence,
 {
 }
 
-/// The consent is kept with the other preferences of the platform; the route
-/// and the health member read it.
-// uses-cert: stamp GOLD B933-93FD-30EF-7FD2
+/// The consent is in RAM and starts Withheld at every boot; the route and
+/// the health member read it.
+// uses-cert: stamp GOLD 8741-7772-5720-600F
 Confirmation::Confirmation(StorageSeams& storage,
                            const core::IMonotonicClock& clock)
-    : blobs(storage.nvs, boot_shell::kPlatformNamespace),
-      consent(storage.app, blobs),
-      gate{boot_shell::IdfBootStateQuery{storage.ota}},
+    : gate{boot_shell::IdfBootStateQuery{storage.ota}},
       section(window, consent, clock, gate.stability),
       endpoint(consent, gate.progress)
 {
@@ -316,12 +314,10 @@ void initStorage(StorageSeams& storage)
 /// starts the Wi-Fi, BLE and confirm tasks. They start only when the boot
 /// stays in this image; in minimal mode there are no checks and no confirm
 /// task.
-// uses-cert: stamp GOLD C08A-682C-9293-504A
+// uses-cert: stamp GOLD 0875-D131-ECAD-13FC
 void runBoot(Board& board)
 {
     initStorage(board.seams.storage);
-    Confirmation& confirmation = board.base.confirmation;
-    confirmation.consent.load(confirmation.gate.image.runningState());
     const auto outcome = board.supervision.app.startOrder();
     if (!outcome || *outcome == boot::StartOutcome::SafeRequested) {
         return;

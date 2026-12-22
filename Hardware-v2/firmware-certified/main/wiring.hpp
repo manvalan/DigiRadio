@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BF56-8D06-C049-2853
+// uses-cert: stamp-file GOLD 2649-F1EA-533C-3B82
 /// @file
 /// Composition root of the boot path: the ESP-IDF seams, the boot classes and
 /// the order in which they are wired. Each group is built from the groups
@@ -30,6 +30,7 @@
 #include "boot/confirm_progress.hpp"
 #include "boot/confirm_section.hpp"
 #include "boot/consent_endpoint.hpp"
+#include "boot/ram_confirm_consent.hpp"
 #include "boot/bt_health_section.hpp"
 #include "boot/bt_status.hpp"
 #include "boot/health_endpoint.hpp"
@@ -71,7 +72,6 @@
 #include "boot_shell/idf_wifi_api.hpp"
 #include "boot_shell/network_stack.hpp"
 #include "boot_shell/nvs_blob_store.hpp"
-#include "boot_shell/nvs_confirm_consent.hpp"
 #include "boot_shell/nvs_namespaces.hpp"
 #include "boot_shell/nvs_reset_history.hpp"
 #include "boot_shell/nvs_wifi_prod_store.hpp"
@@ -310,15 +310,13 @@ struct ConsentGate {
 
 /// What the confirmation of the image waits for, and how it is shown and
 /// given: the analog-on window, the consent, its route and its health member.
-// uses-cert: stamp GOLD 8136-4E01-757F-3B59
+// uses-cert: stamp GOLD 2212-786F-077F-F38F
 struct Confirmation {
     /// Builds the confirmation over the storage seams and the board clock.
     Confirmation(StorageSeams& storage, const core::IMonotonicClock& clock);
 
-    /// Blobs of the platform namespace, where the consent is kept.
-    boot_shell::NvsBlobStore blobs;
-    /// Consent for the running image.
-    boot_shell::NvsConfirmConsent consent;
+    /// Consent of this boot, kept in RAM only.
+    boot::RamConfirmConsent consent;
     /// Analog view: the domain is not composed yet, so it is always off and
     /// nothing is confirmed until the gate's view replaces it.
     boot::NoAnalogView analog;

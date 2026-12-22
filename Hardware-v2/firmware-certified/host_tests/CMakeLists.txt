@@ -129,6 +129,7 @@ add_library(boot_core
   ../components/boot_core/src/analog_on_window.cpp
   ../components/boot_core/src/confirm_consent.cpp
   ../components/boot_core/src/consent_endpoint.cpp
+  ../components/boot_core/src/ram_confirm_consent.cpp
   ../components/boot_core/src/confirm_progress.cpp
   ../components/boot_core/src/confirm_section.cpp
   ../components/boot_core/src/stability_record.cpp
@@ -305,7 +306,6 @@ add_library(boot_shell_logic
   ../components/boot_shell/src/board_health_source.cpp
   ../components/boot_shell/src/self_test_runner.cpp
   ../components/boot_shell/src/confirm_task.cpp
-  ../components/boot_shell/src/nvs_confirm_consent.cpp
   ../components/boot_shell/src/periodic_task.cpp
   ../components/boot_shell/src/health_bridge.cpp
   ../components/boot_shell/src/network_stack.cpp
@@ -2198,10 +2198,6 @@ add_executable(confirm_section_tests boot_core/confirm_section_tests.cpp)
 target_link_libraries(confirm_section_tests PRIVATE boot_core GTest::gtest_main)
 add_test(NAME confirm_section_tests COMMAND confirm_section_tests)
 
-add_executable(nvs_confirm_consent_tests boot_shell/nvs_confirm_consent_tests.cpp)
-target_link_libraries(nvs_confirm_consent_tests PRIVATE boot_shell_fakes GTest::gtest_main)
-add_test(NAME nvs_confirm_consent_tests COMMAND nvs_confirm_consent_tests)
-
 # ---- services_shell: station list shared by two tasks (10.9) ----
 add_executable(locked_station_store_tests
   services_shell/locked_station_store_tests.cpp
@@ -2333,3 +2329,8 @@ add_executable(confirm_race_tests boot_core/confirm_race_tests.cpp)
 target_link_libraries(confirm_race_tests
   PRIVATE boot_core GTest::gtest_main Threads::Threads)
 add_test(NAME confirm_race_tests COMMAND confirm_race_tests)
+
+add_executable(ram_confirm_consent_tests boot_core/ram_confirm_consent_tests.cpp)
+target_link_libraries(ram_confirm_consent_tests
+  PRIVATE boot_core GTest::gtest_main)
+add_test(NAME ram_confirm_consent_tests COMMAND ram_confirm_consent_tests)
