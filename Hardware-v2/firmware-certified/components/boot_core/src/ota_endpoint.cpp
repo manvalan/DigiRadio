@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 453D-E8F1-0116-6ACC
+// uses-cert: stamp-file GOLD AA97-0E6A-40C5-6781
 /// @file
 /// Upload of a firmware image: slot choice, streaming, commit and answers.
 
@@ -72,18 +72,18 @@ OtaEndpoint::OtaEndpoint(ISlotTable& slots, IOtaSink& sink,
 {
 }
 
-// uses-cert: stamp GOLD 2DEB-AB71-A48F-CF15
+// uses-cert: stamp GOLD 12EC-EECE-111F-35B3
 HttpResponse OtaEndpoint::upload(IBodyReader& body)
 {
     const core::Size<core::bytes> length = body.contentLength();
     if (length == kNoLength) {
-        return failureResponse(EndpointFailure::SizeMissing);
+        return otaFailureResponse(EndpointFailure::SizeMissing);
     }
     const auto result = transfer(body, length);
     if (!result) {
-        return failureResponse(result.error());
+        return otaFailureResponse(result.error());
     }
-    return restartingResponse();
+    return otaStoredResponse(kOtaReportedRebootDelay);
 }
 
 // uses-cert: stamp GOLD 91A3-D075-B352-5A2C

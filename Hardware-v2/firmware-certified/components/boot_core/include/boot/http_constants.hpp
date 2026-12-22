@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DD37-C930-D656-2D65
+// uses-cert: stamp-file GOLD 01BB-0598-83BA-6AB7
 /// @file
 /// Port and paths of the HTTP endpoints used by the boot path.
 #pragma once
@@ -6,6 +6,7 @@
 #include <cstdint>
 
 #include "core/id_ranges.hpp"
+#include "core/quantity.hpp"
 
 namespace boot {
 
@@ -25,6 +26,10 @@ constexpr char kRecoveryPath[] = "/api/recovery/safe";
 
 /// Size in bytes of the blocks in which a firmware image is streamed.
 constexpr std::size_t kOtaChunkBytes = 4096;
+
+/// Seconds an accepted upload tells the client to wait, as the legacy
+/// firmware. The restart itself follows kRestartDelay.
+constexpr core::Delay<core::s> kOtaReportedRebootDelay{3};
 
 /// HTTP status code of a successful answer.
 constexpr std::uint16_t kHttpStatusOk = 200;

@@ -22,7 +22,7 @@ namespace boot {
 /// neither running nor safe. The write is checked twice, once when the slot
 /// is chosen and once right before the first byte, so a changed table can
 /// never send bytes into the safe image.
-// uses-cert: stamp GOLD CCD2-8514-8444-8565
+// uses-cert: stamp GOLD EE97-8F9E-9BF6-1972
 class OtaEndpoint {
 public:
     /// Binds the endpoint to the slot table, the sink and the boot control.
