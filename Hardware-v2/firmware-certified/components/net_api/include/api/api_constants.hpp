@@ -1,19 +1,31 @@
-// uses-cert: stamp-file GOLD D62C-C976-879F-8084
+// uses-cert: stamp-file GOLD B52B-D39E-B48C-10E9
 /// @file
 /// Limits and tokens of the JSON exchanged with the app.
 #pragma once
-
-#include "core/quantity.hpp"
-#include "radio/follow_constants.hpp"
 
 #include <cstddef>
 #include <string_view>
 #include <cstdint>
 
+#include "core/quantity.hpp"
+
 namespace api {
 
-/// Bytes of the largest request body that is read.
-constexpr std::size_t kMaxBodyBytes = 2048;
+/// Bytes of the largest body of the routes that declare no limit of their
+/// own purpose, and the limit of a parse that is given none.
+constexpr core::Size<core::bytes> kMaxBodyBytes{2048};
+
+/// Body limit of a route that states none.
+constexpr core::Size<core::bytes> kDefaultBodyBytes{512};
+
+/// Body limit of the audio profile routes.
+constexpr core::Size<core::bytes> kProfileBodyBytes{2048};
+
+/// Body limit of the alarm table routes.
+constexpr core::Size<core::bytes> kAlarmBodyBytes{4096};
+
+/// Body limit of the DSP features routes.
+constexpr core::Size<core::bytes> kDspFeaturesBodyBytes{1024};
 
 /// Deepest nesting of objects and arrays, the outer object included.
 constexpr std::size_t kMaxDepth = 4;
@@ -105,6 +117,9 @@ constexpr int kMaxDecimals = 2;
 /// Most decimals of a number written finely, such as the Q of a filter.
 constexpr int kFineDecimals = 3;
 
+/// Significant digits a C++ stream prints by default.
+constexpr int kGeneralDigits = 6;
+
 /// Room for the longest double written without exponent.
 constexpr std::size_t kDecimalBufferSize = 320;
 
@@ -122,10 +137,6 @@ struct IntegerRange {
     /// Largest accepted value.
     std::int64_t max;
 };
-
-/// Minutes between the tries to return to DAB a request may set.
-constexpr IntegerRange kDabReturnMinutesRange{
-    0, radio::kDabReturnMaxMinutes};
 
 /// Frequencies of a tune request, in kHz, as the legacy firmware.
 constexpr IntegerRange kFmKhzRange{64000, 108000};
@@ -178,9 +189,6 @@ constexpr std::size_t kMaxDiagChecks = 32;
 
 /// Most task stacks of a diagnostic report.
 constexpr std::size_t kMaxDiagTasks = 16;
-
-/// Time a seek may take: the app gives up at 15 s.
-constexpr core::Delay<core::ms> kSeekDeadline{14000};
 
 /// Text the caller sends to confirm the format of the filesystem.
 constexpr std::string_view kFsFormatConfirmation = "erase-filesystem";

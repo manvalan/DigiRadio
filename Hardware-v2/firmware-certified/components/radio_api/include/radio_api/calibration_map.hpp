@@ -1,12 +1,12 @@
-// uses-cert: stamp-file GOLD 2E57-5CA1-A534-9268
+// uses-cert: stamp-file GOLD 5BB2-AECA-380D-42DD
 /// @file
 /// Between the calibration views of the HTTP layer and the radio values.
 #pragma once
 
 #include <expected>
 
-#include "api/calibration_control.hpp"
-#include "api/calibration_views.hpp"
+#include "api/calibration_failure.hpp"
+#include "api/crystal_views.hpp"
 #include "radio/calibration_command.hpp"
 #include "radio/calibration_outcome.hpp"
 

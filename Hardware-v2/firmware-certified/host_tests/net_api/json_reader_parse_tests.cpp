@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D5FF-D21D-12F2-C460
+// uses-cert: stamp-file GOLD 13A8-856A-E603-4AE1
 /// @file
 /// What JsonReader::parse accepts and refuses.
 
@@ -11,6 +11,7 @@
 
 #include "api/json_reader.hpp"
 #include "api_test_constants.hpp"
+#include "boot/byte_size.hpp"
 
 namespace {
 
@@ -265,3 +266,37 @@ TEST(JsonReaderParse, RefusesALargerBody)
 }
 
 }  // namespace
+
+namespace {
+
+/// True when a body of the size is read under the limit; a refusal must be
+/// TooLarge.
+// uses-cert: stamp GOLD 652D-B0E1-B2D3-92AD
+bool readsUnder(std::size_t size, std::size_t limit)
+{
+    const std::string text = bodyOfSize(size);
+    const auto parsed =
+        JsonReader::parse(std::string_view(text), boot::byteSize(limit));
+    EXPECT_TRUE(parsed.has_value() || parsed.error() == ApiError::TooLarge);
+    return parsed.has_value();
+}
+
+}  // namespace
+
+// uses-cert: stamp GOLD 66F6-C272-60B6-6ECC
+TEST(JsonReaderParse, AcceptsABodyExactlyAtTheGivenLimit)
+{
+    EXPECT_TRUE(readsUnder(api_test::kSmallBodyLimit,
+                           api_test::kSmallBodyLimit));
+    EXPECT_TRUE(readsUnder(api_test::kLargeBodyLimit,
+                           api_test::kLargeBodyLimit));
+}
+
+// uses-cert: stamp GOLD 0EF9-0057-603E-4ECC
+TEST(JsonReaderParse, RefusesABodyOneByteOverTheGivenLimit)
+{
+    EXPECT_FALSE(readsUnder(api_test::kSmallBodyLimit + 1,
+                            api_test::kSmallBodyLimit));
+    EXPECT_FALSE(readsUnder(api_test::kLargeBodyLimit + 1,
+                            api_test::kLargeBodyLimit));
+}

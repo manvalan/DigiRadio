@@ -1,10 +1,12 @@
-// uses-cert: stamp-file GOLD 934B-231E-AD39-5BFC
+// uses-cert: stamp-file GOLD 75D4-A741-0C0C-33E1
 /// @file
 /// Writes single values as JSON text.
 #pragma once
 
 #include <string>
 #include <string_view>
+
+#include "api/json_builder.hpp"
 
 namespace api {
 
@@ -13,5 +15,8 @@ namespace api {
 
 /// The number with at most that many decimals and no exponent, or null.
 [[nodiscard]] std::string decimalText(double number, int decimals);
+
+/// The number in its style, or null.
+[[nodiscard]] std::string styledText(FormattedNumber number);
 
 }  // namespace api

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0BE0-AEBA-D639-B077
+// uses-cert: stamp-file GOLD A866-9965-5F73-7F4A
 /// @file
 /// A scan asked of the radio task, and the wait for its end.
 #pragma once
@@ -28,7 +28,7 @@ struct ScanCallPorts {
 
 /// Runs one scan for a caller that waits for it. It reads only the
 /// published data while it waits.
-// uses-cert: stamp GOLD A002-1781-F67F-42F1
+// uses-cert: stamp GOLD 4A5B-3CDD-6FBA-DC50
 class ScanCall {
 public:
     /// The collaborators must outlive the call.
@@ -38,6 +38,12 @@ public:
     /// later. Past the limit the scan is cancelled: Timeout.
     [[nodiscard]] std::expected<radio::ScanReport, api::PortFailure> run(
         const radio::ScanRequest& request, core::Delay<core::ms> limit);
+
+    /// Like run(), but a job that has not ended within the limit is stopped
+    /// and answers what it found, as incomplete.
+    [[nodiscard]] std::expected<radio::ScanReport, api::PortFailure>
+    runKeepingPartial(const radio::ScanRequest& request,
+                      core::Delay<core::ms> limit);
 
     /// Starts the scan and returns once the radio has taken it, at most
     /// limit later.

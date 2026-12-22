@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 965F-28BD-BE5A-E595
+// uses-cert: stamp-file GOLD 39DC-F3FB-D999-4314
 /// @file
 /// Command registry: which command may arrive over which channel.
 #pragma once
@@ -69,6 +69,32 @@ enum class CommandId : std::uint8_t {
     BridgeOpenProgram,
     /// Closes the DSP bridge.
     BridgeClose,
+    /// Reports the network and the networks seen. Read-only.
+    NetworkRead,
+    /// Forgets the stored Wi-Fi credentials.
+    WifiForget,
+    /// Reports the state of the system, such as standby. Read-only.
+    SystemRead,
+    /// Puts the device in standby or wakes it.
+    PowerControl,
+    /// Reports the timers. Read-only.
+    TimerRead,
+    /// Changes the timers.
+    TimerWrite,
+    /// Measures and stores the radio calibration.
+    RadioCalibrate,
+    /// Reports the DSP levels and parameters. Read-only.
+    DspRead,
+    /// Changes DSP parameters and functions.
+    DspWrite,
+    /// Reports the Bluetooth module and its devices. Read-only.
+    BluetoothRead,
+    /// Drives the Bluetooth module and its saved settings.
+    BluetoothControl,
+    /// Reports the clock of the device. Read-only.
+    ClockRead,
+    /// Gives the clock the time of the app.
+    ClockWrite,
     /// Gives the consent to confirm the running image; confirms nothing.
     GrantConfirmConsent,
     /// Reports the state of the Bluetooth module. Read-only.
@@ -209,6 +235,19 @@ constexpr std::array<CommandRule, kCommandCount> kCommandTable{{
     {CommandId::BridgeOpen, kHttpOnly, SideEffect::DspDebug},
     {CommandId::BridgeOpenProgram, kHttpOnly, SideEffect::DspDebug},
     {CommandId::BridgeClose, kHttpOnly, SideEffect::DspDebug},
+    {CommandId::NetworkRead, kHttpOnly, SideEffect::ReadOnly},
+    {CommandId::WifiForget, kHttpOnly, SideEffect::ConfigWrite},
+    {CommandId::SystemRead, kHttpOnly, SideEffect::ReadOnly},
+    {CommandId::PowerControl, kHttpOnly, SideEffect::AnalogPower},
+    {CommandId::TimerRead, kHttpOnly, SideEffect::ReadOnly},
+    {CommandId::TimerWrite, kHttpOnly, SideEffect::ConfigWrite},
+    {CommandId::RadioCalibrate, kHttpOnly, SideEffect::ConfigWrite},
+    {CommandId::DspRead, kHttpOnly, SideEffect::ReadOnly},
+    {CommandId::DspWrite, kHttpOnly, SideEffect::AudioControl},
+    {CommandId::BluetoothRead, kHttpOnly, SideEffect::ReadOnly},
+    {CommandId::BluetoothControl, kHttpOnly, SideEffect::ConfigWrite},
+    {CommandId::ClockRead, kHttpOnly, SideEffect::ReadOnly},
+    {CommandId::ClockWrite, kHttpOnly, SideEffect::ConfigWrite},
     {CommandId::GrantConfirmConsent, kHttpOnly, SideEffect::ConfigWrite},
     {CommandId::BtStatus, kBothChannels, SideEffect::ReadOnly},
     {CommandId::BtPair, kBothChannels, SideEffect::RadioVisibility},
