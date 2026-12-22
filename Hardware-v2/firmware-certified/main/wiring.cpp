@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 042C-08ED-4A3F-F468
+// uses-cert: stamp-file GOLD 764A-547D-0381-8151
 /// @file
 /// Construction of the boot path groups, in dependency order, and the start
 /// of the boot once every group exists.
@@ -15,6 +15,7 @@
 #include "boot/wifi_roam_constants.hpp"
 #include "boot_shell/nvs_namespaces.hpp"
 #include "firmware_constants.hpp"
+#include "services_constants.hpp"
 
 namespace firmware {
 
@@ -222,6 +223,37 @@ Supervision::Supervision(SupervisionParts parts, Confirmation& confirmation)
     parts.web.bridge.bind(health);
 }
 
+/// The stores read and write through the NVS seam; the side is built over
+/// the platform drivers and touches nothing until the start.
+// uses-cert: stamp GOLD 0286-9EE6-8570-604B
+PowerStores::PowerStores(PlatformSide& platform, boot_shell::IEspNvsApi& nvs)
+    : fitment(nvs),
+      preference(nvs),
+      dispatcher(),
+      side(composition::PowerParts{.charger = platform.charge.charger,
+                                   .gauge = platform.charge.gauge,
+                                   .alert = platform.charge.alert,
+                                   .fitment = fitment,
+                                   .gate = platform.gate,
+                                   .preference = preference},
+           dispatcher)
+{
+}
+
+/// The task beats in the link monitor and ticks the power side.
+// uses-cert: stamp GOLD 9B76-ACBA-B5D1-C39D
+Services::Services(const ServicesParts& parts)
+    : power(parts.platform, parts.storage.nvs),
+      task(parts.link.tasks,
+           boot_shell::PeriodicParts{power.side, parts.link.monitor,
+                                     parts.link.clock, parts.link.delay,
+                                     parts.run},
+           boot_shell::PeriodicPlan{kServicesTaskId, kServicesTaskName,
+                                    kServicesTaskStackWords,
+                                    kServicesTaskPriority, kServicesPeriod})
+{
+}
+
 /// The stores read and write through the NVS seam, in the namespaces of the
 /// production firmware; the safe credentials come after the production ones.
 // uses-cert: stamp GOLD 3131-B0D0-0542-356F
@@ -309,7 +341,7 @@ BleSide::BleSide(const BleSideParts& parts)
 }
 
 /// Builds the groups in the order they depend on each other.
-// uses-cert: stamp GOLD B453-65C4-B473-120F
+// uses-cert: stamp GOLD 30BE-12E4-E6B0-225B
 Board::Board()
     : base(seams),
       web(base, seams.radio),
@@ -318,6 +350,8 @@ Board::Board()
                                    web, diagnostics, base.roaming,
                                    base.maintenance},
                   base.confirmation),
+      services(ServicesParts{base.platform, seams.storage, base.link,
+                             supervision.run}),
       ble(BleSideParts{base.maintenance, base.bluetooth, web, base.link,
                      supervision})
 {
@@ -358,13 +392,28 @@ void runPlatformSteps(Board& board)
         diag::PeripheralCheck::Eui64, diagnostics.platformChecks.eui64));
 }
 
+/// Builds the power side from the outcome of the charger start-up, then
+/// starts the services task that ticks it. The guard let the boot continue.
+/// The alert line is made an input first: R11 pulls it up.
+// uses-cert: stamp GOLD F692-FF35-1D23-D878
+void startServices(Board& board)
+{
+    static_cast<void>(board.base.platform.charge.alertPin.releaseToHighZ());
+    Services& services = board.services;
+    services.power.side.start(composition::StartFacts{
+        .charge = power::ChargeSafety::fromBoot(
+            board.diagnostics.platformSteps.startup()),
+        .guard = boot::GuardAction::ContinueBoot});
+    static_cast<void>(services.task.start());
+}
+
 }  // namespace
 
 /// Runs the start order, then reads the slots once, runs the boot checks and
-/// starts the Wi-Fi, BLE and confirm tasks. They start only when the boot
-/// stays in this image; in minimal mode there are no checks and no confirm
-/// task.
-// uses-cert: stamp GOLD A6A8-7CE6-407F-F008
+/// starts the Wi-Fi, BLE, services and confirm tasks. They start only when
+/// the boot stays in this image; in minimal mode there are no checks, no
+/// services, so the charge stays off, and no confirm task.
+// uses-cert: stamp GOLD A0AC-334E-7C6A-A65F
 void runBoot(Board& board)
 {
     static_cast<void>(board.base.platform.gate.bootSafe());
@@ -381,7 +430,10 @@ void runBoot(Board& board)
         return;
     }
     board.diagnostics.checks.runBootChecks();
+    startServices(board);
     static_cast<void>(board.supervision.confirm.start());
+    static_cast<void>(board.services.power.side.markBootComplete(
+        board.base.link.clock.now()));
 }
 
 }  // namespace firmware

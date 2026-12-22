@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4F27-44ED-40D1-71C4
+// uses-cert: stamp-file GOLD F81A-7063-62E1-6DEC
 /// @file
 /// Composition root of the boot path: the ESP-IDF seams, the boot classes and
 /// the order in which they are wired. Each group is built from the groups
@@ -468,7 +468,7 @@ struct BleSide {
 
 /// The whole board, built in dependency order. It lives in the frame of the
 /// entry point, which parks instead of returning.
-// uses-cert: stamp GOLD 18ED-0976-6B24-FEB4
+// uses-cert: stamp GOLD C214-6C74-1D54-071F
 struct Board {
     /// Builds every group over the seams it holds.
     Board();
@@ -483,6 +483,8 @@ struct Board {
     Diagnostics diagnostics;
     /// Decisions of the boot and the confirm task.
     Supervision supervision;
+    /// Services task: charge keeper, power monitor and analog preset.
+    Services services;
     /// BLE maintenance access.
     BleSide ble;
 };

@@ -4,4 +4,4 @@ idf_component_register(
         "wiring.cpp"
         "platform_side.cpp"
     INCLUDE_DIRS "."
-    REQUIRES core boot_core boot_shell ble_maint ble_shell commands diag_core composition platform_core platform_shell power_core storage_core storage_shell)
+    REQUIRES core boot_core boot_shell ble_maint ble_shell commands diag_core composition platform_core platform_shell power_core power_shell storage_core storage_shell)

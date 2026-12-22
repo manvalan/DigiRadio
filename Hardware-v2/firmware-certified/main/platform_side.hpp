@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8E1C-4F9D-415C-C3B1
+// uses-cert: stamp-file GOLD D2D0-EECB-57A3-72F0
 /// @file
 /// The platform groups of the board: the analog power switch and pins, the
 /// gate over them, the I2C bus, the charger and the EEPROM.
@@ -16,6 +16,8 @@
 #include "power/bq25896.hpp"
 #include "power/bq25896_registers.hpp"
 #include "power/charge_limit.hpp"
+#include "power/max17048.hpp"
+#include "power/power_alert.hpp"
 #include "power/power_boot.hpp"
 #include "storage/eeprom24.hpp"
 #include "storage_shell/idf_clock.hpp"
@@ -57,8 +59,8 @@ struct BusSide {
 };
 
 /// The charger and the power boot that leaves the analog domain off and
-/// the charge configured and off.
-// uses-cert: stamp GOLD 5361-BD71-8D0F-A9EA
+/// the charge configured and off, with the gauge and the alert line.
+// uses-cert: stamp GOLD CB47-0846-1034-9AE8
 struct ChargeSide {
     /// Builds the charger over the bus and the boot over the gate.
     ChargeSide(platform::AnalogGate& gate, platform::II2cBus& bus);
@@ -66,6 +68,12 @@ struct ChargeSide {
     power::Bq25896 charger;
     /// Safe state of the power parts.
     power::PowerBoot boot;
+    /// PWR_ALERT, an input pulled up by R11.
+    platform_shell::IdfGpioPin alertPin;
+    /// The fuel gauge.
+    power::Max17048 gauge;
+    /// The alert line of the charger and the gauge.
+    power::PowerAlert alert;
 };
 
 /// The EEPROM of the identifier, with the time it waits with.

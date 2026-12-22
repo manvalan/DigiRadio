@@ -2713,6 +2713,28 @@ target_include_directories(platform_steps_tests PRIVATE storage_core
 target_link_libraries(platform_steps_tests PRIVATE composition
   GTest::gtest_main)
 add_test(NAME platform_steps_tests COMMAND platform_steps_tests)
+
+target_sources(composition PRIVATE
+  ../components/composition/src/late_analog_control.cpp)
+
+add_executable(late_analog_control_tests
+  composition/late_analog_control_tests.cpp)
+target_include_directories(late_analog_control_tests PRIVATE power_core
+  platform_core)
+target_link_libraries(late_analog_control_tests PRIVATE composition
+  GTest::gtest_main)
+add_test(NAME late_analog_control_tests COMMAND late_analog_control_tests)
+
+target_sources(composition PRIVATE
+  ../components/composition/src/power_side.cpp)
+target_link_libraries(composition PUBLIC commands)
+
+add_executable(power_side_tests composition/power_side_tests.cpp)
+target_include_directories(power_side_tests PRIVATE power_core
+  platform_core)
+target_link_libraries(power_side_tests PRIVATE composition
+  GTest::gtest_main)
+add_test(NAME power_side_tests COMMAND power_side_tests)
 add_executable(dab_text_tests radio_core/dab_text_tests.cpp)
 target_link_libraries(dab_text_tests PRIVATE radio_core GTest::gtest_main)
 add_test(NAME dab_text_tests COMMAND dab_text_tests)

@@ -1,20 +1,29 @@
-// uses-cert: stamp-file GOLD E019-A13A-EBBC-7093
+// uses-cert: stamp-file GOLD B7D2-EAD0-0BE8-BCD9
 /// @file
 /// Parts of the board that the start steps feed: the members of the health
 /// route the web side owns, and the self-test with the platform steps.
 #pragma once
 
 #include "ble_maint/record_health_section.hpp"
+#include "boot/run_condition.hpp"
 #include "boot/recovery_section.hpp"
+#include "boot_shell/idf_nvs_api.hpp"
+#include "boot_shell/periodic_task.hpp"
 #include "boot_shell/self_test_runner.hpp"
+#include "commands/command_dispatcher.hpp"
 #include "composition/app_identity_cache.hpp"
 #include "composition/platform_steps.hpp"
+#include "composition/power_side.hpp"
 #include "diag/diag_registry.hpp"
 #include "diag/self_test_with_peripherals.hpp"
+#include "platform_side.hpp"
+#include "power_shell/nvs_analog_preference.hpp"
+#include "power_shell/nvs_battery_fitment.hpp"
 
 namespace firmware {
 
 struct Foundations;
+struct Link;
 struct StorageSeams;
 
 /// Members of the health route that the web side owns: the identity the
@@ -62,6 +71,48 @@ struct Diagnostics {
     composition::PlatformChecks platformChecks;
     /// The platform steps of the start.
     composition::PlatformSteps platformSteps;
+};
+
+/// The power stores and the power side: the declared battery, the stored
+/// preference, the dispatcher of the preset token and the side itself.
+// uses-cert: stamp GOLD 1ECB-55B3-5C5C-C038
+struct PowerStores {
+    /// Builds the stores over the NVS seam and the side over the platform.
+    PowerStores(PlatformSide& platform, boot_shell::IEspNvsApi& nvs);
+
+    /// The declared battery, in NVS.
+    power_shell::NvsBatteryFitment fitment;
+    /// The automatic power-on preference, in NVS.
+    power_shell::NvsAnalogPreference preference;
+    /// Gives the token of the boot preset when the policy allows it.
+    commands::CommandDispatcher dispatcher;
+    /// Charge keeper, power monitor and analog control.
+    composition::PowerSide side;
+};
+
+/// What the services task is built over.
+// uses-cert: stamp GOLD A3FB-AAC3-69F5-EEC2
+struct ServicesParts {
+    /// The platform: charger, gauge, alert line and gate.
+    PlatformSide& platform;
+    /// NVS seam of the power stores.
+    StorageSeams& storage;
+    /// Heartbeats, clock, delay and task seam of the task.
+    Link& link;
+    /// Stop condition of the loop; the board never stops it.
+    const boot::IRunCondition& run;
+};
+
+/// The services task and the power side it ticks.
+// uses-cert: stamp GOLD 6E8E-9A45-60D1-F170
+struct Services {
+    /// Builds the power side and the task; starts nothing.
+    explicit Services(const ServicesParts& parts);
+
+    /// The power side.
+    PowerStores power;
+    /// The services loop, its own supervised task.
+    boot_shell::PeriodicTask task;
 };
 
 }  // namespace firmware
