@@ -205,8 +205,10 @@ enum class ToneSide : int { Left = 0, Right = 1, None = 2, Sweep = 3 };
 /** How the ESP32 side of lines 1/2 is opened. Duplex: TX and RX on one
  *  controller (I2S1), as until 22/12. Split: TX alone on I2S0 with the DMA
  *  of the radio's esp32_i2s_sink (12 x 480 frames), RX alone on I2S1, as
- *  captureEsp32Tap; both slaves of the same BCLK/LRCLK pins. */
-enum class I2sWiring : int { Duplex = 0, Split = 1 };
+ *  captureEsp32Tap; both slaves of the same BCLK/LRCLK pins. DuplexI2s0:
+ *  the certified audio_shell driver (Director F): TX and RX together on
+ *  I2S0, DMA 6 x 240, auto clear. */
+enum class I2sWiring : int { Duplex = 0, Split = 1, DuplexI2s0 = 2 };
 
 class EspI2sDuplex {
 public:
@@ -304,8 +306,9 @@ bool EspI2sDuplex::initPins(i2s_chan_handle_t ch, int dout, int din)
 
 bool EspI2sDuplex::openChannels()
 {
-    if (wiring_ == I2sWiring::Duplex) {
-        i2s_chan_config_t chan = I2S_CHANNEL_DEFAULT_CONFIG(I2S_NUM_1, I2S_ROLE_SLAVE);
+    if (wiring_ != I2sWiring::Split) {
+        const i2s_port_t port = wiring_ == I2sWiring::Duplex ? I2S_NUM_1 : I2S_NUM_0;
+        i2s_chan_config_t chan = I2S_CHANNEL_DEFAULT_CONFIG(port, I2S_ROLE_SLAVE);
         chan.auto_clear = true;
         return i2s_new_channel(&chan, &tx_, &rx_) == ESP_OK
                && initPins(tx_, board::pins::I2sDout, board::pins::I2sDin)
@@ -386,8 +389,9 @@ std::string EspI2sDuplex::counters() const
                   "%s: scritture TX riuscite %u, scadute %u (la prima a %u ms "
                   "dall'apertura); interruzioni DMA: TX inviati %u, TX vuoto %u, "
                   "RX ricevuti %u, RX pieno %u\n",
-                  wiring_ == I2sWiring::Duplex ? "I2S1 TX+RX insieme"
-                                               : "TX su I2S0, RX su I2S1",
+                  wiring_ == I2sWiring::Split    ? "TX su I2S0, RX su I2S1"
+                  : wiring_ == I2sWiring::Duplex ? "I2S1 TX+RX insieme"
+                                                 : "I2S0 TX+RX insieme",
                   writesOk_.load(), timeouts_.load(), firstTimeoutMs_.load(),
                   sent_.load(), sendOvf_.load(), recv_.load(), recvOvf_.load());
     return d;
@@ -886,21 +890,28 @@ void dspSweep(EspI2sDuplex& io, std::vector<LineVerdict>& out)
     auto io = std::make_unique<EspI2sDuplex>(wiring);
     if (!io->open()) {
         out.push_back({title, LineResult::Fail,
-                       wiring == I2sWiring::Duplex ? "I2S1 non si apre"
-                                                   : "I2S0 (TX) o I2S1 (RX) non si aprono"});
+                       wiring == I2sWiring::Split ? "I2S0 (TX) o I2S1 (RX) non si aprono"
+                                                  : "il controller non si apre"});
         return nullptr;
     }
     lineEspToDsp(*io, title, out);
     return io;
 }
 
-/** Line 2 twice: TX and RX on one controller, then on two (the radio's
- *  layout); the sweeps on the second. 22/12 board 3: 366 TX writes timed
+/** Line 2 three times: TX and RX on I2S1, on I2S0 (the certified
+ *  driver), then on two controllers (the radio's sink); the sweeps on the
+ *  last. 22/12 board 3: 366 TX writes timed
  *  out with 0 bytes and the loop RX stuck on one value. */
 void espLines(const RunOptions& options, std::vector<LineVerdict>& out)
 {
     i2s_journal::step("linea 2");
     if (auto io = espLine(I2sWiring::Duplex, "2 ESP32 GPIO48 -> DSP IN2", out)) {
+        io->close();
+    }
+    i2s_journal::partial(report(out));
+    i2s_journal::step("linea 2, driver certificato");
+    if (auto io = espLine(I2sWiring::DuplexI2s0,
+                          "2c ESP32 GPIO48 -> DSP IN2, I2S0 TX+RX (driver certificato)", out)) {
         io->close();
     }
     i2s_journal::partial(report(out));
