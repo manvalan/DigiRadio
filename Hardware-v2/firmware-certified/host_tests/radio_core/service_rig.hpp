@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 895B-FA13-243C-8217
+// uses-cert: stamp-file GOLD B100-AC6A-1140-0393
 /// @file
 /// A RadioService over the fakes.
 #pragma once
@@ -28,7 +28,7 @@ enum class StoreSetup : std::uint8_t {
 };
 
 /// Flash, analog side and watchdog.
-// uses-cert: stamp GOLD 5F02-0629-3C49-C3EE
+// uses-cert: stamp GOLD 9B31-C800-533E-2848
 struct ServiceSeams {
     /// Prepares the store.
     // uses-cert: stamp GOLD 5EAD-08AB-FD4F-AFCB
@@ -64,6 +64,8 @@ struct ServiceSeams {
     FakeAnalog analog;
     /// Watchdog.
     FakeAlive alive;
+    /// Crystal values of the boot.
+    FixedPowerUp source;
 };
 
 /// The analog window and the gates of the chip.
@@ -121,7 +123,7 @@ struct ServiceWires {
 };
 
 /// The service and everything around it.
-// uses-cert: stamp GOLD F17A-C188-B89B-157A
+// uses-cert: stamp GOLD F955-557A-45D1-0234
 struct ServiceRig {
     /// A rig with this store.
     // uses-cert: stamp GOLD 7122-38AB-E928-187D
@@ -142,7 +144,7 @@ struct ServiceRig {
         {wires.transport, wires.gates.rstb, wires.delay, bench.time,
          wires.setup},
         {images.patch, images.fm, images.dab},
-        kBootParams};
+        seams.source};
     /// The unit under test.
     radio::RadioService service{{loader, wires.transport, wires.stc,
                                  seams.flash, wires.gates.window,

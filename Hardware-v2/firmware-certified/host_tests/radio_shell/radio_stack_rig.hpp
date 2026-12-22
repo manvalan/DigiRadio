@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3BB7-ACA7-CBAF-9651
+// uses-cert: stamp-file GOLD D7FE-64A8-7F84-EEB8
 /// @file
 /// A RadioStack over fakes of the board.
 #pragma once
@@ -11,6 +11,7 @@
 #include "fake_rtos_tick_api.hpp"
 #include "platform/board_constants.hpp"
 #include "radio/boot_constants.hpp"
+#include "radio/crystal_settings.hpp"
 #include "radio_shell/radio_stack.hpp"
 #include "radio_shell/radio_task_constants.hpp"
 #include "store_chip_api.hpp"
@@ -68,17 +69,24 @@ struct RigSystem {
     SetRun run;
 };
 
+/// A board with no crystal record.
+constexpr radio::ResolvedCrystal kFactoryCrystal{
+    radio::kDefaultPowerUp, radio::CrystalOrigin::Default,
+    radio::RecordState::Absent, radio::RecordState::Absent};
+
 /// Every seam of the radio, and the radio over them.
-// uses-cert: stamp GOLD 1FBC-CECE-C156-58D1
+// uses-cert: stamp GOLD 9DD2-97EB-BC9A-A651
 struct RadioStackRig {
     /// The board.
     RigBoard board;
     /// Time and tasks.
     RigSystem system;
+    /// Crystal values of the boot.
+    radio::CrystalSettings crystal{kFactoryCrystal};
     /// The unit under test.
     radio_shell::RadioStack stack{
         {board.domain.gate, board.rstb, board.smode, board.intb, board.spi,
-         board.flash},
+         board.flash, crystal},
         {system.timer, system.uptime, system.ticks, system.signals,
          system.monitor, system.tasks, system.run}};
 

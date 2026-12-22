@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7D69-41CA-F671-F707
+// uses-cert: stamp-file GOLD 1060-1DA6-D236-5C24
 /// @file
 /// Host tests of the order of the boot: reset, commands, waits.
 
@@ -7,6 +7,7 @@
 #include <gtest/gtest.h>
 
 #include "boot_rig.hpp"
+#include "xtal_record_values.hpp"
 
 namespace {
 
@@ -74,6 +75,18 @@ TEST(BootSequence, PowersUpWithTheBoardCrystal)
     ASSERT_TRUE(rig.loader.boot(radio::Band::Fm).has_value());
     EXPECT_TRUE(std::ranges::equal(rig.bench.chip.powerUpSent(),
                                    radio_test::kBootPowerUpBytes));
+}
+
+/// A value that changes reaches the chip at the next boot.
+// uses-cert: stamp GOLD 4657-D949-1915-CCC0
+TEST(BootSequence, AsksTheSourceAtEveryBoot)
+{
+    radio_test::LoaderRig rig;
+    rig.bench.chip.script().image = radio_test::kRunsDab;
+    rig.source.params = radio_test::kRecordParams;
+    ASSERT_TRUE(rig.loader.boot(radio::Band::Dab).has_value());
+    EXPECT_TRUE(std::ranges::equal(rig.bench.chip.powerUpSent(),
+                                   radio_test::kRecalibratedBytes));
 }
 
 /// Patch first, then the application of the band.

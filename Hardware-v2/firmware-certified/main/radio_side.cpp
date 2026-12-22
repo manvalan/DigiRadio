@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 45FC-668B-CF8B-40AF
+// uses-cert: stamp-file GOLD D023-603D-1B69-238E
 /// @file
 /// The ESP-IDF seams of the radio and its static construction.
 
@@ -6,6 +6,7 @@
 
 #include <new>
 
+#include "radio/crystal_settings.hpp"
 #include "radio_shell/idf_flash_chip_api.hpp"
 #include "radio_shell/idf_radio_signals.hpp"
 #include "radio_shell/idf_radio_spi.hpp"
@@ -15,8 +16,13 @@ namespace firmware {
 
 namespace {
 
+/// The values of a board with no record.
+constexpr radio::ResolvedCrystal kFactoryCrystal{
+    radio::kDefaultPowerUp, radio::CrystalOrigin::Default,
+    radio::RecordState::Absent, radio::RecordState::Absent};
+
 /// ESP-IDF seams only the radio uses.
-// uses-cert: stamp GOLD E3F8-B1D5-15E2-CEB0
+// uses-cert: stamp GOLD CED5-C8D3-0A87-922B
 struct RadioHardware {
     /// Main flash, read only.
     radio_shell::IdfFlashChipApi flash;
@@ -26,10 +32,12 @@ struct RadioHardware {
     radio_shell::IdfRtosTickApi ticks;
     /// Semaphores of the mailbox.
     radio_shell::IdfRadioSignals signals;
+    /// Crystal values: the factory ones.
+    radio::CrystalSettings crystal{kFactoryCrystal};
 };
 
 /// The lines of the tuner, the same pins the gate floats.
-// uses-cert: stamp GOLD 143E-C445-56CD-0FF7
+// uses-cert: stamp GOLD CA80-64A9-E99F-AA78
 radio_shell::RadioBoardSeams boardSeams(AnalogDomain& analog,
                                         RadioHardware& hardware)
 {
@@ -38,7 +46,8 @@ radio_shell::RadioBoardSeams boardSeams(AnalogDomain& analog,
             analog.pins.at<platform::kPinSi4684Smode>(),
             analog.pins.at<platform::kPinSi4684Intb>(),
             hardware.spi,
-            hardware.flash};
+            hardware.flash,
+            hardware.crystal};
 }
 
 /// Time and tasks of the radio.

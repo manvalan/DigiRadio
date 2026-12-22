@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C311-2F68-6B02-DB96
+// uses-cert: stamp-file GOLD A4C5-2D39-4043-9A78
 /// @file
 /// The groups a RadioStack is made of.
 #pragma once
@@ -40,7 +40,7 @@
 namespace radio_shell {
 
 /// The lines of the chip and what gates them. All must outlive the stack.
-// uses-cert: stamp GOLD A12C-1B4D-1846-7ACF
+// uses-cert: stamp GOLD C703-E51D-3D71-995D
 struct RadioBoardSeams {
     /// Analog gate, which also floats the lines below.
     const platform::AnalogGate& gate;
@@ -54,6 +54,8 @@ struct RadioBoardSeams {
     IReopenableSpi& spi;
     /// Main flash, which holds the image store.
     const IFlashChipApi& flash;
+    /// Crystal values of the next boot.
+    const radio::IPowerUpSource& crystal;
 };
 
 /// Time and tasks. All must outlive the stack.
@@ -112,7 +114,7 @@ struct RadioPace {
 };
 
 /// The image store and the boot of the chip.
-// uses-cert: stamp GOLD D6C4-5D74-F52B-C330
+// uses-cert: stamp GOLD 4A3B-315D-84D1-7ED5
 struct RadioChip {
     /// Over the gated lines.
     RadioChip(const RadioBoardSeams& board, RadioLines& lines,

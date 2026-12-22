@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8E0C-536E-3735-3DC6
+// uses-cert: stamp-file GOLD 4F70-1767-DA21-3016
 /// @file
 /// The groups a RadioStack is made of.
 
@@ -30,7 +30,7 @@ RadioPace::RadioPace(const RadioSystemSeams& system)
 {
 }
 
-// uses-cert: stamp GOLD 1E8E-E91B-2541-0F27
+// uses-cert: stamp GOLD DFFE-F592-4949-D122
 RadioChip::RadioChip(const RadioBoardSeams& board, RadioLines& lines,
                      RadioPace& pace)
     : flash(board.flash),
@@ -41,7 +41,7 @@ RadioChip::RadioChip(const RadioBoardSeams& board, RadioLines& lines,
       setup(transport),
       loader({transport, lines.rstb, pace.beating, pace.clock, setup},
              images.images(),
-             radio::kDefaultPowerUp)
+             board.crystal)
 {
 }
 
