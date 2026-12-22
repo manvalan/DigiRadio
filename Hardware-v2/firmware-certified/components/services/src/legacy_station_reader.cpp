@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2388-3978-8A8B-8390
+// uses-cert: stamp-file GOLD F211-822B-9C02-D4D5
 /// @file
 /// The rules of this firmware applied to one legacy station.
 
@@ -19,19 +19,19 @@ namespace svc {
 
 namespace {
 
-// uses-cert: stamp GOLD 0969-CA4C-4F35-06A4
+// uses-cert: stamp GOLD 7FFE-8CBB-4851-BE51
 std::optional<StationName> nameOf(const LegacyStationJson& json)
 {
     const auto text = json.text(kLegacyNameField);
     if (!text || !isPrintableUtf8(*text)) {
         return std::nullopt;
     }
-    const auto name = StationName::create(*text);
+    const auto name = StationName::make(*text);
     return name ? std::optional(*name) : std::nullopt;
 }
 
 /// The preset key, if any; an error when the number is no key.
-// uses-cert: stamp GOLD 2984-17E3-CD35-B2B4
+// uses-cert: stamp GOLD 0A7E-3B2F-999B-DE71
 std::expected<std::optional<PresetSlot>, StationError> slotOf(
     const LegacyStationJson& json)
 {
@@ -39,14 +39,15 @@ std::expected<std::optional<PresetSlot>, StationError> slotOf(
     if (!number) {
         return std::nullopt;
     }
-    return PresetSlot::create(static_cast<int>(*number));
+    return PresetSlot::make(static_cast<int>(*number));
 }
 
 /// The service of a DAB station and its component, when both are usable.
-// uses-cert: stamp GOLD 9EB6-ADD8-57A9-6491
-DabTarget targetOf(const LegacyStationJson& json, std::uint8_t index)
+// uses-cert: stamp GOLD 82F9-B050-CADD-826B
+DabTarget targetOf(const LegacyStationJson& json,
+                   radio::DabChannel channel)
 {
-    DabTarget target{index, json.number(kLegacyServiceField)};
+    DabTarget target{channel, json.number(kLegacyServiceField)};
     const auto component = json.number(kLegacyComponentField);
     if (target.serviceId && component &&
         *component <= kLegacyMaxComponentId) {
@@ -55,22 +56,25 @@ DabTarget targetOf(const LegacyStationJson& json, std::uint8_t index)
     return target;
 }
 
-// uses-cert: stamp GOLD 31F7-13E8-6502-FCC7
+// uses-cert: stamp GOLD F8DD-616A-7467-D89F
 std::optional<Station> dabStation(const LegacyStationJson& json,
                                   StationName name,
                                   std::optional<PresetSlot> slot)
 {
     const auto index = json.number(kLegacyDabIndexField);
-    if (!index || *index > kDabMaxFreqIndex) {
+    if (!index) {
         return std::nullopt;
     }
-    const auto station =
-        Station::dab(targetOf(json, static_cast<std::uint8_t>(*index)),
-                     std::move(name), slot);
+    const auto channel = radio::DabChannel::fromIndex(*index);
+    if (!channel) {
+        return std::nullopt;
+    }
+    const auto station = Station::dab(targetOf(json, *channel),
+                                      std::move(name), slot);
     return station ? std::optional(*station) : std::nullopt;
 }
 
-// uses-cert: stamp GOLD FC6F-06E5-C1F9-D712
+// uses-cert: stamp GOLD 4192-8583-EB3B-5E11
 std::optional<Station> fmStation(const LegacyStationJson& json,
                                  StationName name,
                                  std::optional<PresetSlot> slot)
@@ -79,7 +83,9 @@ std::optional<Station> fmStation(const LegacyStationJson& json,
     if (!khz) {
         return std::nullopt;
     }
-    const auto station = Station::fm(*khz, std::move(name), slot);
+    const core::Frequency<core::kHz> frequency{
+        static_cast<std::int32_t>(*khz)};
+    const auto station = Station::fm(frequency, std::move(name), slot);
     return station ? std::optional(*station) : std::nullopt;
 }
 

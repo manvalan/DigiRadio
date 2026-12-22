@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 28DA-274F-2277-4205
+// uses-cert: stamp-file GOLD CF81-EB65-5CDA-3F42
 /// @file
 /// Command registry: which command may arrive over which channel.
 #pragma once
@@ -54,6 +54,8 @@ enum class CommandId : std::uint8_t {
     AnalogAutoOn,
     /// Stores that only a command powers the analog domain on.
     AnalogAutoOff,
+    /// Stores whether a battery is fitted.
+    BatteryFittedSet,
 };
 
 /// The channels a command can arrive over.
@@ -145,6 +147,7 @@ constexpr std::array<CommandRule, kCommandCount> kCommandTable{{
     {CommandId::AnalogOff, kBothChannels, SideEffect::AnalogPower},
     {CommandId::AnalogAutoOn, kHttpOnly, SideEffect::ConfigWrite},
     {CommandId::AnalogAutoOff, kBothChannels, SideEffect::ConfigWrite},
+    {CommandId::BatteryFittedSet, kHttpOnly, SideEffect::ConfigWrite},
 }};
 
 /// The table row of a command, or nothing when the id is not in the table.
@@ -225,6 +228,9 @@ static_assert(allows(CommandId::AnalogAutoOn, Channel::Ble)
 static_assert(allows(CommandId::AnalogAutoOff, Channel::Ble)
                   == Verdict::Allowed,
               "AnalogAutoOff must be admitted over BLE");
+static_assert(allows(CommandId::BatteryFittedSet, Channel::Ble)
+                  == Verdict::Denied,
+              "BatteryFittedSet must not be admitted over BLE");
 static_assert(allows(CommandId::Status, Channel::Ble) == Verdict::Allowed,
               "Status must be admitted over BLE");
 static_assert(allows(CommandId::Diag, Channel::Ble) == Verdict::Allowed,

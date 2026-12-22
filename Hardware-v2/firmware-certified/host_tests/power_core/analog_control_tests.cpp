@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CBE1-BE69-8284-A1EF
+// uses-cert: stamp-file GOLD D776-714A-ADD1-D388
 /// @file
 /// Host tests of the explicit command control of the analog domain.
 
@@ -7,6 +7,7 @@
 #include "command_key_for_tests.hpp"
 #include "fake_analog_preference.hpp"
 #include "gate_rig.hpp"
+#include "person_command.hpp"
 #include "platform/board_constants.hpp"
 #include "power/analog_control.hpp"
 #include "power_chapter_test_constants.hpp"
@@ -17,6 +18,7 @@ using platform::PlatformError;
 using platform_test::FakeGpioPin;
 using power::AnalogState;
 using power::Refusal;
+using power_test::command;
 using power_test::kStartMs;
 
 /// Outcome of a start-up that configured the charger.
@@ -26,23 +28,14 @@ const platform::PlatformResult<power::StartupReport> kBootOk{
 const platform::PlatformResult<power::StartupReport> kBootFailed{
     std::unexpected(PlatformError::Nack)};
 
-/// A command as a person would send it.
-// uses-cert: stamp GOLD B4A0-B3F1-03E4-853A
-platform::ExplicitCommand command()
-{
-    return platform::CommandAuthority::fromCommand(
-        platform_test::CommandKeyForTests::make(),
-        platform::CommandSource::Http);
-}
-
 /// A control over the fake power domain, after a good or a bad start-up.
-// uses-cert: stamp GOLD 6635-764C-206B-8632
+// uses-cert: stamp GOLD 398F-7811-37DD-DB2A
 struct ControlRig {
-    // uses-cert: stamp GOLD 84D8-F8A2-866D-0BC7
+    // uses-cert: stamp GOLD 5F80-BDC2-A060-E83E
     explicit ControlRig(
         const platform::PlatformResult<power::StartupReport>& boot = kBootOk)
         : control{domain.gate, power::ChargeSafety::fromBoot(boot),
-                  preference}
+                  {preference, preset}}
     {
     }
 
@@ -68,6 +61,7 @@ struct ControlRig {
 
     platform_test::FakePowerDomain domain;
     power_test::FakeAnalogPreference preference;
+    power::BootPresetLatch preset;
     power::AnalogControl control;
 };
 
@@ -215,7 +209,7 @@ TEST(AnalogControl, StateGoesFromOffToSettlingToOnAndBack)
     EXPECT_TRUE(rig.stayedOff());
 }
 
-// uses-cert: stamp GOLD A35A-C9F6-4533-EB13
+// uses-cert: stamp GOLD A817-5266-5A90-5F77
 TEST(AnalogControl, StatesAndRefusalsHaveTheirHealthNames)
 {
     EXPECT_STREQ(power::textOf(AnalogState::Off), "off");
@@ -225,4 +219,5 @@ TEST(AnalogControl, StatesAndRefusalsHaveTheirHealthNames)
     EXPECT_STREQ(power::textOf(Refusal::ChargeNotSafe), "charge_not_safe");
     EXPECT_STREQ(power::textOf(Refusal::Ota), "ota");
     EXPECT_STREQ(power::textOf(Refusal::PinError), "pin_error");
+    EXPECT_STREQ(power::textOf(Refusal::PresetSpent), "preset_spent");
 }
