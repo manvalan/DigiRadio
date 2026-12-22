@@ -14,5 +14,9 @@ list(APPEND srcs "src/analog_cycle_view.cpp" "src/chosen_volume_view.cpp"
 list(APPEND srcs "src/playback_write_job.cpp" "src/resume_job.cpp"
      "src/source_sync_job.cpp")
 
+# Parts of the "services" health section (10.9-N14 puts them together).
+list(APPEND srcs "src/stations_health.cpp" "src/playback_health.cpp"
+     "src/source_health.cpp")
+
 idf_component_register(SRCS ${srcs} INCLUDE_DIRS "include"
                        REQUIRES services services_shell core boot_core)

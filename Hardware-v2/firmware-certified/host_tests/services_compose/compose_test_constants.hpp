@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6642-432F-B9A2-81C7
+// uses-cert: stamp-file GOLD FDAA-ADFF-E319-CE4E
 /// @file
 /// Values used by the tests of the composition of the services.
 #pragma once
@@ -25,5 +25,29 @@ inline constexpr int kChosenVolumeDb = -42;
 
 /// The FM frequency of the last station, in kHz.
 inline constexpr std::uint32_t kStationKhz = 101500;
+
+/// Bytes each part may take in the "services" health section, name, quotes
+/// and colon included.
+inline constexpr std::size_t kStationsQuotaBytes = 70;
+inline constexpr std::size_t kPlaybackQuotaBytes = 80;
+inline constexpr std::size_t kSourceQuotaBytes = 70;
+
+/// Bytes around a name in the member: two quotes and the colon.
+inline constexpr std::size_t kMemberMarkBytes = 2 + 1;
+
+/// Skipped legacy stations at their longest.
+inline constexpr std::uint8_t kMostSkipped = 255;
+
+/// Stations added by the test of the count.
+inline constexpr std::size_t kSavedStations = 2;
+
+/// Stations in a full list.
+inline constexpr std::size_t kFullList = 20;
+
+/// The second FM frequency, in kHz.
+inline constexpr std::uint32_t kOtherStationKhz = 90000;
+
+/// FM raster step, in kHz.
+inline constexpr std::uint32_t kRasterKhz = 50;
 
 }  // namespace compose_test
