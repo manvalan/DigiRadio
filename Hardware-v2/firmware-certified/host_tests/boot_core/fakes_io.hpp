@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3E00-A93F-6314-816A
+// uses-cert: stamp-file GOLD AFAF-C7F8-0BEA-8BAA
 /// @file
 /// In-memory fakes of the sinks, readers, controls and sources of the boot
 /// path, shared by the host tests.
@@ -20,6 +20,7 @@
 #include "boot/network_stack.hpp"
 #include "boot/body_reader.hpp"
 #include "boot/boot_control.hpp"
+#include "boot/boot_loop_guard.hpp"
 #include "boot/boot_error.hpp"
 #include "boot/health_report.hpp"
 #include "boot/health_source.hpp"

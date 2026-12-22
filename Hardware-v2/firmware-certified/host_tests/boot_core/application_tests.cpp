@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8D5A-BD9C-A9E2-B232
+// uses-cert: stamp-file GOLD FBC6-D506-1257-5106
 /// @file
 /// Host tests of the start order: record the boot first, read the recovery
 /// button, apply the guard, connect, serve, and confirm only after the window.
@@ -411,4 +411,64 @@ TEST_F(NoCredentialsBootTest, NoSafeImageDoesNothing)
     static_cast<void>(app.confirmTick(at(boot::kNoCredentialsSafeDelay)));
     EXPECT_EQ(log_.countOf("control.selectSlot.1"), 0U);
     EXPECT_EQ(log_.countOf("control.restart"), 0U);
+}
+
+/// Fixture: boots of one board, each ended by a fault reset.
+// uses-cert: stamp GOLD 0E83-81D2-E116-4B6E
+class GuardStabilityTest : public ApplicationTest {
+protected:
+    /// Every boot of the board was started by a panic.
+    // uses-cert: stamp GOLD 285C-E268-8757-50A4
+    GuardStabilityTest()
+    {
+        guarding_.history.setLastReset(boot::ResetKind::Panic);
+    }
+
+    /// Boots and runs one confirm tick at the uptime; returns the outcome
+    /// of the start.
+    // uses-cert: stamp GOLD A56C-C1E2-A9E0-10E5
+    boot::StartOutcome bootAndRunUntil(core::Delay<core::ms> uptime)
+    {
+        auto app = application();
+        const auto outcome = app.startOrder();
+        static_cast<void>(app.confirmTick(at(uptime)));
+        return outcome.value_or(boot::StartOutcome::SafeRequested);
+    }
+};
+
+/// A confirmed image whose fault resets are each hours apart never leaves.
+// uses-cert: stamp GOLD E03D-9F28-E409-CE73
+TEST_F(GuardStabilityTest, SeparatedFaultResetsNeverGoToSafe)
+{
+    conditions_.image.setState(boot::BootImageState::Valid);
+    for (std::size_t boot = 0; boot < boot_test::kManyBoots; ++boot) {
+        EXPECT_EQ(bootAndRunUntil(boot_test::kPastStableMs),
+                  boot::StartOutcome::Continued);
+    }
+    EXPECT_EQ(log_.countOf("control.selectSlot.1"), 0U);
+}
+
+/// Fault resets before the stable uptime still add up to the limit.
+// uses-cert: stamp GOLD 8E55-5420-152A-AB37
+TEST_F(GuardStabilityTest, FaultResetsInARowStillGoToSafe)
+{
+    for (std::size_t boot = 1; boot < boot::kMaxAbnormalResets; ++boot) {
+        EXPECT_EQ(bootAndRunUntil(boot_test::kJustUnderStableMs),
+                  boot::StartOutcome::Continued);
+    }
+    EXPECT_EQ(bootAndRunUntil(boot_test::kJustUnderStableMs),
+              boot::StartOutcome::SafeRequested);
+}
+
+/// The stable uptime clears the count, with nothing confirmed.
+// uses-cert: stamp GOLD 3DE8-9B93-4B81-1844
+TEST_F(GuardStabilityTest, TheCountIsClearedAtTheStableUptime)
+{
+    auto app = application();
+    static_cast<void>(app.startOrder());
+    static_cast<void>(app.confirmTick(at(boot_test::kJustUnderStableMs)));
+    EXPECT_EQ(guarding_.history.abnormalCount().value(), 1U);
+    static_cast<void>(app.confirmTick(at(boot_test::kStableMs)));
+    EXPECT_EQ(guarding_.history.abnormalCount().value(), 0U);
+    EXPECT_EQ(log_.countOf("control.confirm"), 0U);
 }

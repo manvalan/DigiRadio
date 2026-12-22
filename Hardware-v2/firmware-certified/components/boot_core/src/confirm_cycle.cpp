@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 568D-F513-EF2D-9357
+// uses-cert: stamp-file GOLD 5AA4-01C8-D09D-61AF
 /// @file
 /// Confirm cycle: builds the snapshot, asks the policy, applies the answer.
 
@@ -94,14 +94,13 @@ HealthSnapshot ConfirmCycle::snapshotAt(core::Instant<core::ms> now) const
                           current.historyWrite};
 }
 
-// uses-cert: stamp GOLD F62C-0326-3866-4F7A
+// uses-cert: stamp GOLD 99F6-F2ED-4AA3-DA2A
 std::expected<void, BootError> ConfirmCycle::confirm()
 {
     const auto outcome = sources_.control.confirmRunning();
     if (!outcome) {
         return std::unexpected(outcome.error());
     }
-    sources_.guard.onStable();
     settled_ = true;
     return {};
 }

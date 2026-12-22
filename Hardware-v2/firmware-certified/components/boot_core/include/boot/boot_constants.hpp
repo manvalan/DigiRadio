@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BAF4-2BB1-D331-6044
+// uses-cert: stamp-file GOLD B407-AFAE-1CC1-2F2B
 /// @file
 /// Timing and policy values of the boot path.
 #pragma once
@@ -34,6 +34,10 @@ constexpr core::GpioNumber kBootButtonGpio = core::GpioNumber::fixed(61);
 
 /// Abnormal resets in a row that send the device to the safe image.
 constexpr std::uint8_t kMaxAbnormalResets = 3;
+
+/// Uptime without a reset after which the boot counts as stable and the
+/// abnormal resets counted before it are forgotten, confirmed or not.
+constexpr core::Delay<core::s> kGuardStableUptime{600};
 
 /// Continuous time with the analog domain on, in the current boot, before the
 /// running image may be confirmed: one hour (Michele, 22/12).

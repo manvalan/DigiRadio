@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DE03-0A88-7FCD-5671
+// uses-cert: stamp-file GOLD 5560-9D6E-FD59-AA2B
 /// @file
 /// Host tests of the confirm cycle: it confirms only after one hour with the
 /// analog domain on, every check passed and the consent given; it rejects at
@@ -13,7 +13,6 @@
 #include <gtest/gtest.h>
 
 #include "boot/boot_constants.hpp"
-#include "boot/boot_loop_guard.hpp"
 #include "boot/confirm_cycle.hpp"
 #include "boot/consent_endpoint.hpp"
 #include "boot/health_report.hpp"
@@ -44,7 +43,7 @@ boot::HealthReport healthAt(core::Delay<core::ms> uptime)
 }  // namespace
 
 /// Fixture with every source of the cycle, and a healthy board.
-// uses-cert: stamp GOLD C8D2-4335-F303-2023
+// uses-cert: stamp GOLD 9B16-010A-567A-291B
 class ConfirmCycleTest : public ::testing::Test {
 protected:
     /// The analog domain is on since the boot and the consent is given.
@@ -97,11 +96,10 @@ protected:
     fakes::FakeHealthSource health_;
     fakes::FakeSelfTestSource selfTest_;
     fakes::FakeBootControl control_{log_};
-    fakes::FakeGuarding guarding_{log_};
     fakes::FakeConfirmation conditions_;
     std::optional<boot::ConfirmCycle> cycle_{
         std::in_place,
-        boot::ConfirmSources{health_, selfTest_, control_, guarding_.guard,
+        boot::ConfirmSources{health_, selfTest_, control_,
                              conditions_.conditions()},
         boot::kConfirmAnalogWindow};
 };
@@ -117,24 +115,22 @@ TEST_F(ConfirmCycleTest, BeforeTheWindowNothingHappens)
 }
 
 /// At the window, with every check passed and the board healthy, the image
-/// is confirmed and the guard counter is cleared.
-// uses-cert: stamp GOLD 300E-E77C-9EFB-CBE1
+/// is confirmed.
+// uses-cert: stamp GOLD D869-D38E-9AB5-2AFE
 TEST_F(ConfirmCycleTest, HealthyBoardIsConfirmedAtTheWindow)
 {
     setHealthy(boot_test::kOneHourMs);
     selfTest_.setReport(fixtures::passedReport());
-    guarding_.history.setAbnormalCount(2);
     stepAt(boot_test::kOneHourMs);
     EXPECT_EQ(log_.countOf("control.confirm"), 1U);
-    EXPECT_EQ(guarding_.history.abnormalCount().value(), 0U);
 }
 
 /// A window shorter than the approved one is raised to it.
-// uses-cert: stamp GOLD 6A19-73A2-FC29-D7B6
+// uses-cert: stamp GOLD ACEF-31D2-4AD2-F791
 TEST_F(ConfirmCycleTest, AShorterWindowIsRaisedToTheApprovedOne)
 {
     cycle_.emplace(
-        boot::ConfirmSources{health_, selfTest_, control_, guarding_.guard,
+        boot::ConfirmSources{health_, selfTest_, control_,
                              conditions_.conditions()},
         core::Delay<core::s>{1});
     setHealthy(boot_test::kJustUnderOneHourMs);
@@ -216,17 +212,15 @@ TEST_F(ConfirmCycleTest, ConfirmIsSentOnlyOnce)
     EXPECT_EQ(log_.countOf("control.confirm"), 1U);
 }
 
-/// A failed confirmation keeps the counter and is retried on the next step.
-// uses-cert: stamp GOLD C6B3-C914-1435-CE14
-TEST_F(ConfirmCycleTest, FailedConfirmIsRetriedAndKeepsTheCounter)
+/// A failed confirmation is reported and retried on the next step.
+// uses-cert: stamp GOLD D116-392D-8CEE-C76B
+TEST_F(ConfirmCycleTest, FailedConfirmIsReportedAndRetried)
 {
     selfTest_.setReport(fixtures::passedReport());
     setHealthy(boot_test::kOneHourMs);
-    guarding_.history.setAbnormalCount(2);
     control_.failConfirm();
     const auto first = cycle().step(at(boot_test::kOneHourMs));
     EXPECT_FALSE(first.has_value());
-    EXPECT_EQ(guarding_.history.abnormalCount().value(), 2U);
     stepAt(boot_test::kOneHourMs + core::Delay<core::ms>{1});
     EXPECT_EQ(log_.countOf("control.confirm"), 2U);
 }
@@ -261,7 +255,7 @@ TEST_F(ConfirmCycleTest, TheChecksAreRecheckedOncePerRecheckPeriod)
 }
 
 /// Fixture of the three conditions: a healthy board with nothing given yet.
-// uses-cert: stamp GOLD 0BF4-0A7A-A907-F80D
+// uses-cert: stamp GOLD 195F-08E7-DDB7-1B9F
 class ThreeConditionsTest : public ::testing::Test {
 protected:
     /// Every check passed and the board healthy.
@@ -304,10 +298,9 @@ protected:
     fakes::FakeHealthSource health_;
     fakes::FakeSelfTestSource selfTest_;
     fakes::FakeBootControl control_{log_};
-    fakes::FakeGuarding guarding_{log_};
     fakes::FakeConfirmation conditions_;
     boot::ConfirmCycle cycle_{
-        boot::ConfirmSources{health_, selfTest_, control_, guarding_.guard,
+        boot::ConfirmSources{health_, selfTest_, control_,
                              conditions_.conditions()},
         boot::kConfirmAnalogWindow};
 };

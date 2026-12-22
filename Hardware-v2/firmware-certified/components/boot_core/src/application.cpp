@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AB75-7B02-6D02-D159
+// uses-cert: stamp-file GOLD 2713-40F9-E6EC-991D
 /// @file
 /// Start order of the boot path, in the order the boot must follow.
 
@@ -12,17 +12,16 @@ namespace boot {
 namespace {
 
 /// Collaborators the confirm cycle needs, taken from the application's.
-// uses-cert: stamp GOLD 2FA6-48B1-474F-D712
+// uses-cert: stamp GOLD 5A2D-DEE0-2387-32D7
 ConfirmSources confirmSourcesOf(const Services& services) noexcept
 {
     return ConfirmSources{services.health, services.selfTest,
-                          services.recovery.control, services.guard,
-                          services.conditions};
+                          services.recovery.control, services.conditions};
 }
 
 }  // namespace
 
-// uses-cert: stamp GOLD 212B-EC00-1201-2754
+// uses-cert: stamp GOLD E9EA-7E5F-ABCE-5996
 Application::Application(Services services) noexcept
     : services_(services),
       timeline_(kRecoveryWindow, kRecoveryHold),
@@ -30,7 +29,7 @@ Application::Application(Services services) noexcept
 {
 }
 
-// uses-cert: stamp GOLD 64D2-B05E-7809-CC5C
+// uses-cert: stamp GOLD 5F94-6F1B-646A-46EE
 std::expected<StartOutcome, BootError> Application::startOrder()
 {
     services_.guard.recordBoot();
@@ -46,16 +45,30 @@ std::expected<StartOutcome, BootError> Application::startOrder()
     return startNetworkOrSafe();
 }
 
-// uses-cert: stamp GOLD 70E7-7DBE-0DF3-0105
+// uses-cert: stamp GOLD D7D0-EDE7-D2CD-CB59
 std::expected<void, BootError> Application::confirmTick(
     core::Instant<core::ms> now)
 {
+    markStability(now);
     const auto stepped = confirm_.step(now);
     const auto supervised = superviseCredentials(now);
     return stepped ? supervised : stepped;
 }
 
-// uses-cert: stamp GOLD 51B7-A119-2C52-3811
+/// The guard measures that the boot holds, not that the image is good: the
+/// count is cleared once per boot, whatever the confirmation does.
+// uses-cert: stamp GOLD 46C7-A0CC-07E2-24C0
+void Application::markStability(core::Instant<core::ms> now)
+{
+    if (stable_ || now.fromOrigin()
+                       < core::convertTo<core::ms>(kGuardStableUptime)) {
+        return;
+    }
+    services_.guard.onStable();
+    stable_ = true;
+}
+
+// uses-cert: stamp GOLD 5FCC-B880-AFD3-0258
 bool Application::runRecoveryWindow()
 {
     for (core::Delay<core::ms> elapsed{0}; elapsed < kRecoveryWindow;
@@ -69,7 +82,7 @@ bool Application::runRecoveryWindow()
     return false;
 }
 
-// uses-cert: stamp GOLD DE1F-9423-B3CD-867A
+// uses-cert: stamp GOLD 135C-BCCA-9B23-1B13
 std::expected<StartOutcome, BootError> Application::goToSafe()
 {
     const auto safe = findRestorableSafeSlot(services_.recovery.slots);
@@ -90,7 +103,7 @@ std::expected<StartOutcome, BootError> Application::goToSafe()
 /// A server that cannot start leaves the board unreachable, so the start asks
 /// for the safe image. Where there is none to go to, the boot goes on and the
 /// self-test of the server fails the image at its window.
-// uses-cert: stamp GOLD 3F40-E8EC-749B-D911
+// uses-cert: stamp GOLD DBB5-3FE1-897A-BE4E
 std::expected<StartOutcome, BootError> Application::startNetworkOrSafe()
 {
     const auto network = startNetwork();
@@ -100,7 +113,7 @@ std::expected<StartOutcome, BootError> Application::startNetworkOrSafe()
     return goToSafe();
 }
 
-// uses-cert: stamp GOLD 0244-F7D5-3B91-C9C2
+// uses-cert: stamp GOLD F6C7-B9B8-B13F-4A97
 std::expected<StartOutcome, BootError> Application::startNetwork()
 {
     const auto stack = services_.network.stack.start();
@@ -116,7 +129,7 @@ std::expected<StartOutcome, BootError> Application::startNetwork()
     return StartOutcome::Continued;
 }
 
-// uses-cert: stamp GOLD 6571-04F1-F8E9-AEF6
+// uses-cert: stamp GOLD 30CF-F0C3-C57D-0D6A
 void Application::connectWifi()
 {
     const auto credentials = services_.network.credentials.read();
@@ -130,7 +143,7 @@ void Application::connectWifi()
 /// Without credentials the rule looks at the BLE; its verdict is acted on
 /// until the safe slot has been asked for, or found missing, once. A failure
 /// is tried again at the next period.
-// uses-cert: stamp GOLD CD4D-0F3F-AE0E-EDEA
+// uses-cert: stamp GOLD 3801-3048-7A54-B7BC
 std::expected<void, BootError> Application::superviseCredentials(
     core::Instant<core::ms> now)
 {

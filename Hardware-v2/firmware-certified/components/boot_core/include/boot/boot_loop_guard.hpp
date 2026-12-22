@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 455D-7C68-0775-A0A8
+// uses-cert: stamp-file GOLD 7DB4-091F-000C-22D7
 /// @file
 /// Guard that sends a boot looping on faults to the safe image.
 #pragma once
@@ -19,7 +19,7 @@ enum class GuardAction { ContinueBoot, GoToSafe };
 /// succeeded is the proof that the history works. The count is cleared only
 /// by onStable(), so a boot that resets by software or power-on neither adds
 /// to it nor clears it.
-// uses-cert: stamp GOLD A566-D205-5552-50B6
+// uses-cert: stamp GOLD 50E8-DB48-8148-DC66
 class BootLoopGuard {
 public:
     /// Binds the guard to the history and to the abnormal resets allowed in
@@ -31,8 +31,9 @@ public:
     /// limit: the boot goes to the safe image.
     void recordBoot() noexcept;
 
-    /// Clears the counter: the running boot has proven stable. The confirm
-    /// cycle calls it only after the running image was confirmed.
+    /// Clears the counter: the running boot has proven stable. The
+    /// application calls it once the stable uptime is reached, whether or
+    /// not the image is confirmed.
     void onStable() noexcept;
 
     /// True when the counter write of recordBoot() succeeded in this boot.

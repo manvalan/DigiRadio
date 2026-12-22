@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CA5E-5082-E11B-3613
+// uses-cert: stamp-file GOLD 5599-0022-0ED1-9AA0
 /// @file
 /// Start order of the boot path: wiring of the collaborators, no decisions
 /// of its own beyond the order in which they are asked.
@@ -81,7 +81,7 @@ struct Services {
 /// Runs the start order: record the boot, sample the recovery button, apply
 /// the guard, start the stack, connect, serve. Confirmation runs later, through
 /// confirmTick().
-// uses-cert: stamp GOLD 331B-EB17-3070-7630
+// uses-cert: stamp GOLD E2D7-6EA9-115E-2AA0
 class Application {
 public:
     /// Wires the application to its services.
@@ -91,12 +91,13 @@ public:
     /// the safe image was asked, which ends the start.
     [[nodiscard]] std::expected<StartOutcome, BootError> startOrder();
 
-    /// Gives the confirm cycle and the rule of the missing credentials the
-    /// instant of the clock, once per period.
+    /// Gives the guard, the confirm cycle and the rule of the missing
+    /// credentials the instant of the clock, once per period.
     [[nodiscard]] std::expected<void, BootError> confirmTick(
         core::Instant<core::ms> now);
 
 private:
+    void markStability(core::Instant<core::ms> now);
     [[nodiscard]] bool runRecoveryWindow();
     [[nodiscard]] std::expected<StartOutcome, BootError> goToSafe();
     [[nodiscard]] std::expected<StartOutcome, BootError> startNetwork();
@@ -111,6 +112,8 @@ private:
     NoCredentialsPolicy noCredentials_{
         core::Instant<core::ms>{core::Delay<core::ms>{0}}};
     bool leftForSafe_ = false;
+    /// True once the guard has been told that this boot is stable.
+    bool stable_ = false;
 };
 
 }  // namespace boot

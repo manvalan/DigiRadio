@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 46D3-87DA-B9B5-007B
+// uses-cert: stamp-file GOLD BB85-9781-14F0-F650
 /// @file
 /// Constants used only by the host tests of the boot core.
 #pragma once
@@ -58,6 +58,15 @@ constexpr core::Delay<core::ms> kAnalogBackMs{3001000};
 
 /// Instant at which a count restarted at kAnalogBackMs completes its hour.
 constexpr core::Delay<core::ms> kRestartedHourMs{6601000};
+
+/// One millisecond short of the stable uptime of the guard, the stable
+/// uptime, and an instant past it.
+constexpr core::Delay<core::ms> kJustUnderStableMs{599999};
+constexpr core::Delay<core::ms> kStableMs{600000};
+constexpr core::Delay<core::ms> kPastStableMs{601000};
+
+/// Boots in a row the guard tests run through: twice the abnormal limit.
+constexpr std::size_t kManyBoots = 6;
 
 /// Time the safe image has to be placed on the flash.
 constexpr core::Delay<core::ms> kTenMinutesMs{600000};
