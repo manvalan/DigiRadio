@@ -1367,6 +1367,18 @@ add_executable(file_store_tests storage_core/file_store_tests.cpp)
 target_link_libraries(file_store_tests PRIVATE storage_core GTest::gtest_main)
 add_test(NAME file_store_tests COMMAND file_store_tests)
 
+# Filesystem service: one task mounts and formats, any task uses files.
+target_sources(storage_core PRIVATE
+  ../components/storage_core/src/format_slot.cpp
+  ../components/storage_core/src/fs_service.cpp)
+
+add_executable(fs_service_tests storage_core/fs_service_tests.cpp)
+target_include_directories(fs_service_tests PRIVATE platform_core)
+find_package(Threads REQUIRED)
+target_link_libraries(fs_service_tests PRIVATE storage_core
+  GTest::gtest_main Threads::Threads)
+add_test(NAME fs_service_tests COMMAND fs_service_tests)
+
 # Services NVS adapter (10.8).
 add_library(svc_shell_lib
   ../components/services_shell/src/nvs_services_store.cpp)

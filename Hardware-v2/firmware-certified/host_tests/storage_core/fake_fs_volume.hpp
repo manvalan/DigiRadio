@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BED4-5A2E-E5C4-4451
+// uses-cert: stamp-file GOLD 2A19-FC9A-BF07-B850
 /// @file
 /// Stand-in for the filesystem volume: it records the calls and can be told
 /// to fail them.
@@ -6,6 +6,7 @@
 
 #include <cstdint>
 #include <expected>
+#include <functional>
 #include <vector>
 
 #include "storage/fs_volume.hpp"
@@ -28,7 +29,7 @@ struct FsCall {
 };
 
 /// Volume that records each call and fails the ones it is told to.
-// uses-cert: stamp GOLD E151-81D2-6668-241E
+// uses-cert: stamp GOLD A636-0045-C06E-83A2
 class FakeFsVolume final : public storage::IFsVolume {
 public:
     /// Records the mount and answers mountResult.
@@ -41,11 +42,14 @@ public:
     }
 
     /// Records the format and answers formatResult.
-    // uses-cert: stamp GOLD 1045-A338-F992-C63C
+    // uses-cert: stamp GOLD EA19-BA25-D8B2-09C2
     [[nodiscard]] platform::PlatformStatus format(
         storage::FsTarget target) override
     {
         calls.push_back({FsOp::Format, target});
+        if (duringFormat) {
+            duringFormat();
+        }
         return formatResult;
     }
 
@@ -61,6 +65,8 @@ public:
     std::vector<FsCall> calls;
     /// What the next mounts answer.
     platform::PlatformStatus mountResult{};
+    /// Runs inside format, when set.
+    std::function<void()> duringFormat;
     /// What the next formats answer.
     platform::PlatformStatus formatResult{};
     /// What usage answers; a failure stands for "not mounted".
