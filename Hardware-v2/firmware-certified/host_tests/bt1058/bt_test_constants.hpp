@@ -1,8 +1,9 @@
-// uses-cert: stamp-file GOLD 0CC1-10DF-BF61-989F
+// uses-cert: stamp-file GOLD C178-93DB-8635-9D57
 /// @file
 /// Values the BT1058 tests use.
 #pragma once
 
+#include <cstddef>
 #include <cstdint>
 
 namespace bt1058_test {
@@ -21,5 +22,21 @@ constexpr std::uint32_t kWrapMarginMs = 50;
 
 /// A number above every A2DP state of the module.
 constexpr std::uint32_t kBeyondA2dpState = 6;
+
+}  // namespace bt1058_test
+
+namespace bt1058_test {
+
+/// Period of the ticks of the session and service tests, in ms.
+constexpr std::uint32_t kStepMs = 100;
+
+/// Ticks enough for a whole reconciliation with its restart (20 s).
+constexpr std::uint32_t kSettleSteps = 200;
+
+/// Ticks far beyond every wait of the module (200 s).
+constexpr std::uint32_t kManySteps = 2000;
+
+/// Bytes of noise larger than what one tick may read.
+constexpr std::size_t kFloodBytes = 700;
 
 }  // namespace bt1058_test
