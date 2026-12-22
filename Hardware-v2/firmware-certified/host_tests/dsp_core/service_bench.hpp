@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E453-C5DD-7E3F-AFC8
+// uses-cert: stamp-file GOLD 799E-7877-3A6E-307C
 /// @file
 /// The DSP service on fake hardware, shared by the host tests of the
 /// service and of its task tick.
@@ -107,7 +107,7 @@ struct Parts {
 };
 
 /// The service with the real boot and loader, over an image.
-// uses-cert: stamp GOLD 1670-A57F-B6A7-C645
+// uses-cert: stamp GOLD DD97-61F6-B0F3-1184
 struct Bench {
     /// A chip that answers as a healthy one.
     // uses-cert: stamp GOLD 7136-2068-852D-810C
@@ -150,10 +150,12 @@ struct Bench {
     dsp::ProgramImage image{*dsp::ProgramImage::parse(bytes)};
     /// Start, download and probe.
     Parts parts{board};
+    /// Origin of the program on the chip.
+    dsp::ProgramOriginTracker origin;
     /// The service under test.
     dsp::DspService service{{board.power, parts.boot, parts.loader, image,
                              options, parts.registers, parts.pins},
-                            parts.probe};
+                            parts.probe, origin};
 };
 
 }  // namespace dsp::test

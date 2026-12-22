@@ -14,14 +14,14 @@
 
 namespace boot_shell {
 
-// uses-cert: stamp GOLD 9108-60CC-4504-475B
+// uses-cert: stamp GOLD 31FA-4519-0A05-5A09
 IdfBootControl::IdfBootControl(IEspOtaApi& ota,
                                IEspRestartApi& restart) noexcept
     : ota_(ota), restart_(restart)
 {
 }
 
-// uses-cert: stamp GOLD 08FE-2891-64B4-1AF4
+// uses-cert: stamp GOLD BDE4-3B94-E307-0638
 std::expected<void, boot::BootError> IdfBootControl::selectSlot(
     boot::SlotNumber number)
 {
@@ -40,7 +40,7 @@ std::expected<void, boot::BootError> IdfBootControl::selectSlot(
     return {};
 }
 
-// uses-cert: stamp GOLD B07B-6312-234E-FFFA
+// uses-cert: stamp GOLD 832D-1F55-EB3D-C941
 std::expected<void, boot::BootError> IdfBootControl::confirmRunning()
 {
     if (!ota_.markRunningValid()) {
@@ -49,7 +49,7 @@ std::expected<void, boot::BootError> IdfBootControl::confirmRunning()
     return {};
 }
 
-// uses-cert: stamp GOLD E6FD-9C58-EF1A-A6BF
+// uses-cert: stamp GOLD D37C-3555-7A20-A036
 std::expected<void, boot::BootError> IdfBootControl::rejectRunning()
 {
     if (!ota_.markRunningInvalidAndReboot()) {
@@ -58,7 +58,7 @@ std::expected<void, boot::BootError> IdfBootControl::rejectRunning()
     return {};
 }
 
-// uses-cert: stamp GOLD D9DA-E1B6-01E2-6F34
+// uses-cert: stamp GOLD 0FF8-A801-5CB7-CC0A
 void IdfBootControl::restart()
 {
     restart_.restartAfter(boot::kRestartDelay);
