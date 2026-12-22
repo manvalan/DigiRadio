@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BFC7-3BBC-2B58-6F46
+// uses-cert: stamp-file GOLD 28D3-B046-D5F0-DF94
 /// @file
 /// Host tests of the validated Wi-Fi credentials and of their secret password.
 
@@ -133,29 +133,6 @@ TEST(WifiCredentials, RejectsAKeyLongTextThatIsNotHex)
         const auto made = boot::WifiCredentials::create(kHomeSsid, text);
         ASSERT_FALSE(made.has_value()) << wrong;
         EXPECT_EQ(made.error(), boot::CredError::PassphraseNotHex);
-    }
-}
-
-/// A passphrase may use every printable ASCII character, space and tilde
-/// included.
-// uses-cert: stamp GOLD DF75-D920-8B4E-C7CD
-TEST(WifiCredentials, AcceptsTheEndsOfPrintableAscii)
-{
-    EXPECT_TRUE(
-        boot::WifiCredentials::create(kHomeSsid, " ~ ~ ~ ~").has_value());
-}
-
-/// A control byte, DEL or a byte outside ASCII is refused.
-// uses-cert: stamp GOLD F540-EBCE-E259-7B26
-TEST(WifiCredentials, RejectsAPassphraseThatIsNotPrintableAscii)
-{
-    for (const char wrong : std::string("\x1f\x7f\x80\t")) {
-        const std::string text = textOfLength(
-                                     boot::kWifiPassphraseMinBytes) +
-                                 wrong;
-        const auto made = boot::WifiCredentials::create(kHomeSsid, text);
-        ASSERT_FALSE(made.has_value());
-        EXPECT_EQ(made.error(), boot::CredError::PassphraseNotPrintable);
     }
 }
 

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A904-4765-A2AD-DD9F
+// uses-cert: stamp-file GOLD 6F74-A88D-C332-847C
 /// @file
 /// Rules of the Wi-Fi network name and password.
 
@@ -26,13 +26,6 @@ std::expected<void, CredError> checkSsid(std::string_view ssid) noexcept
     return {};
 }
 
-/// True for the characters a passphrase may use: space to tilde.
-// uses-cert: stamp GOLD 864F-1509-DABC-AFF0
-bool isPrintableAscii(char character) noexcept
-{
-    return character >= ' ' && character <= '~';
-}
-
 /// True for a hexadecimal digit, in either case.
 // uses-cert: stamp GOLD 0636-41BB-377E-8DB2
 bool isHexDigit(char character) noexcept
@@ -50,8 +43,8 @@ std::expected<void, CredError> checkHexKey(std::string_view key) noexcept
     return {};
 }
 
-/// Checks a WPA2 passphrase: its length and its characters.
-// uses-cert: stamp GOLD B7EB-1ED0-A84B-3419
+/// Checks a WPA2 passphrase: only its length, as any byte is allowed.
+// uses-cert: stamp GOLD 704F-C3C4-1D5F-6C31
 std::expected<void, CredError> checkPassphrase(
     std::string_view passphrase) noexcept
 {
@@ -60,9 +53,6 @@ std::expected<void, CredError> checkPassphrase(
     }
     if (passphrase.size() > kWifiPassphraseMaxBytes) {
         return std::unexpected(CredError::PassphraseTooLong);
-    }
-    if (!std::ranges::all_of(passphrase, isPrintableAscii)) {
-        return std::unexpected(CredError::PassphraseNotPrintable);
     }
     return {};
 }
@@ -84,7 +74,7 @@ std::expected<void, CredError> checkPassword(
 
 }  // namespace
 
-// uses-cert: stamp GOLD 00C8-91BF-AE33-24F5
+// uses-cert: stamp GOLD E079-F48A-06CE-072B
 std::expected<WifiCredentials, CredError> WifiCredentials::create(
     std::string_view ssid, std::string_view password)
 {
@@ -97,19 +87,19 @@ std::expected<WifiCredentials, CredError> WifiCredentials::create(
     return WifiCredentials(std::string(ssid), Secret(std::string(password)));
 }
 
-// uses-cert: stamp GOLD 0B1D-79D9-13FE-C7C8
+// uses-cert: stamp GOLD 361D-1276-D261-6CE2
 std::string_view WifiCredentials::ssid() const noexcept
 {
     return ssid_;
 }
 
-// uses-cert: stamp GOLD F22A-E6BC-B148-63C2
+// uses-cert: stamp GOLD 63BF-A33A-E6F0-4EC8
 const Secret& WifiCredentials::password() const noexcept
 {
     return password_;
 }
 
-// uses-cert: stamp GOLD D57E-04EF-B276-678B
+// uses-cert: stamp GOLD 1444-8A6E-5167-56D1
 WifiCredentials::WifiCredentials(std::string ssid, Secret password) noexcept
     : ssid_(std::move(ssid)), password_(std::move(password))
 {

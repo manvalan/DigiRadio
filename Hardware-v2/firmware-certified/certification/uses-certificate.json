@@ -28,7 +28,7 @@
       "gold": 1978
     },
     "function": {
-      "gold": 7966
+      "gold": 7964
     }
   },
   "failures": {},
@@ -16752,11 +16752,11 @@
       "language": "cpp",
       "lines": [
         2,
-        52
+        51
       ],
-      "sha256": "92831f62177ce76bd682ea4d4aaef57cafb756fe6e43b231a3df1cc4386bff90",
+      "sha256": "2e9824d0a6782c131ebd5fbf323422fac07cfb232807f7cf6f2f0b970c121971",
       "metrics": {
-        "length_lines": 50,
+        "length_lines": 49,
         "max_line_width": 76,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -16767,7 +16767,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "E82B-9123-6C35-FA67",
+      "stamp": "0133-125D-D079-1730",
       "children": [
         {
           "kind": "class",
@@ -16775,10 +16775,10 @@
           "path": "components/boot_core/include/boot/wifi_credentials.hpp",
           "language": "cpp",
           "lines": [
-            30,
-            50
+            29,
+            49
           ],
-          "sha256": "5133ac0c4fb7847e77944b76532b0a0a3fe6152af33189da1c6b43821c339050",
+          "sha256": "549b5f49b4af64f8eefbc4492986f2817605baf9cad20a4651c2d4484906f7ce",
           "metrics": {
             "field_count": 2,
             "method_count": 4,
@@ -16792,7 +16792,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "9277-476A-0687-4007",
+          "stamp": "BD74-07BE-98DE-673B",
           "children": []
         }
       ]
@@ -28287,11 +28287,11 @@
       "language": "cpp",
       "lines": [
         2,
-        118
+        108
       ],
-      "sha256": "5fa0b883c4b28a2469df67b058e5d039031cdb486ac0322faed5d656d16d4c9c",
+      "sha256": "fae864136e88011fbe0fb59e431db28f102b083ded6590e6e39c82b6f8e8e6b8",
       "metrics": {
-        "length_lines": 107,
+        "length_lines": 98,
         "max_line_width": 77,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -28302,7 +28302,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "A904-4765-A2AD-DD9F",
+      "stamp": "6F74-A88D-C332-847C",
       "children": [
         {
           "kind": "function",
@@ -28341,47 +28341,12 @@
         },
         {
           "kind": "function",
-          "name": "boot::isPrintableAscii",
+          "name": "boot::isHexDigit",
           "path": "components/boot_core/src/wifi_credentials.cpp",
           "language": "cpp",
           "lines": [
             31,
             34
-          ],
-          "sha256": "0dfa6e451072e2357aac75a54ffdea12f44378e2c529e6e835daed14a29f49a8",
-          "metrics": {
-            "cyclomatic_complexity": 2,
-            "parameter_count": 1,
-            "length_lines": 4,
-            "max_line_width": 48,
-            "generic_name": false,
-            "swallowed_errors": 0,
-            "magic_numbers": 0,
-            "max_nesting": 0,
-            "return_count": 1,
-            "boolean_parameters": 0,
-            "activated_objects": 1,
-            "global_statements": 0,
-            "mixes_command_and_query": false,
-            "has_docstring": true,
-            "is_public": false,
-            "duplicate_count": 0
-          },
-          "violations": [],
-          "score": 100,
-          "level": "gold",
-          "certified": true,
-          "stamp": "864F-1509-DABC-AFF0",
-          "children": []
-        },
-        {
-          "kind": "function",
-          "name": "boot::isHexDigit",
-          "path": "components/boot_core/src/wifi_credentials.cpp",
-          "language": "cpp",
-          "lines": [
-            38,
-            41
           ],
           "sha256": "ef4a752248ee5d1d4d4102de8dbcaec3d051b181d8d528d24bedb2215f4c8bbc",
           "metrics": {
@@ -28415,8 +28380,8 @@
           "path": "components/boot_core/src/wifi_credentials.cpp",
           "language": "cpp",
           "lines": [
-            45,
-            51
+            38,
+            44
           ],
           "sha256": "4790f2c477acb4cde1a19abd09170eb68992d5815dfab52cf2491bffc309a245",
           "metrics": {
@@ -28450,20 +28415,20 @@
           "path": "components/boot_core/src/wifi_credentials.cpp",
           "language": "cpp",
           "lines": [
-            55,
-            68
+            48,
+            58
           ],
-          "sha256": "2800fc9505f98f89f9771987da87f07cc1841815c75e5e719ac3bf5b159c49c6",
+          "sha256": "7949f96cf8978b12390df42f2ba8cfd0f700a02c13f4f5479927cb404ac7920c",
           "metrics": {
-            "cyclomatic_complexity": 4,
+            "cyclomatic_complexity": 3,
             "parameter_count": 1,
-            "length_lines": 14,
-            "max_line_width": 66,
+            "length_lines": 11,
+            "max_line_width": 62,
             "generic_name": false,
             "swallowed_errors": 0,
             "magic_numbers": 0,
             "max_nesting": 1,
-            "return_count": 4,
+            "return_count": 3,
             "boolean_parameters": 0,
             "activated_objects": 1,
             "global_statements": 0,
@@ -28476,7 +28441,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "B7EB-1ED0-A84B-3419",
+          "stamp": "704F-C3C4-1D5F-6C31",
           "children": []
         },
         {
@@ -28485,8 +28450,8 @@
           "path": "components/boot_core/src/wifi_credentials.cpp",
           "language": "cpp",
           "lines": [
-            73,
-            83
+            63,
+            73
           ],
           "sha256": "10a06286b3c00f6d9168a05a0d5f79a06ab4b9df41b362942acee17f8bb2b0ee",
           "metrics": {
@@ -28520,10 +28485,10 @@
           "path": "components/boot_core/src/wifi_credentials.cpp",
           "language": "cpp",
           "lines": [
-            88,
-            116
+            78,
+            106
           ],
-          "sha256": "3a5e4e8a493e92aaa10e397faa4af7aa7ee4b41eab37fefa0fb2638d077fc5b4",
+          "sha256": "bd88c94684a0fa6fc09e1cb7ce36e791826fdd44c572eaad36dd8eb3aa9edbc9",
           "metrics": {
             "length_lines": 26
           },
@@ -28531,7 +28496,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "B928-12DB-5C70-8C70",
+          "stamp": "C643-9D44-5AF0-3FB9",
           "children": [
             {
               "kind": "function",
@@ -28539,10 +28504,10 @@
               "path": "components/boot_core/src/wifi_credentials.cpp",
               "language": "cpp",
               "lines": [
-                88,
-                98
+                78,
+                88
               ],
-              "sha256": "5edda328f451db29d726ee8f579155fd89b93e4cf10d77d72872ba667dffa100",
+              "sha256": "759e78dbfe23ada7165d3881a726427dd49c757375173de399b0f8e05d80574f",
               "metrics": {
                 "cyclomatic_complexity": 3,
                 "parameter_count": 2,
@@ -28565,7 +28530,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "00C8-91BF-AE33-24F5",
+              "stamp": "E079-F48A-06CE-072B",
               "children": []
             },
             {
@@ -28574,10 +28539,10 @@
               "path": "components/boot_core/src/wifi_credentials.cpp",
               "language": "cpp",
               "lines": [
-                101,
-                104
+                91,
+                94
               ],
-              "sha256": "8075b11a51806f86d4caa657041d0461297480daa010f76b84f9df011b7f7b27",
+              "sha256": "7294f6a62b66f1e076af3599d89cb07ac8f0aad006c888dd6a7920ca7a1c2aa5",
               "metrics": {
                 "cyclomatic_complexity": 1,
                 "parameter_count": 0,
@@ -28600,7 +28565,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "0B1D-79D9-13FE-C7C8",
+              "stamp": "361D-1276-D261-6CE2",
               "children": []
             },
             {
@@ -28609,10 +28574,10 @@
               "path": "components/boot_core/src/wifi_credentials.cpp",
               "language": "cpp",
               "lines": [
-                107,
-                110
+                97,
+                100
               ],
-              "sha256": "3d21e1964d1c3760d30e052ab6f1e31eb356b72fbf4af111d61131b9d59c53fd",
+              "sha256": "3781f1224c9b68dc14940a899fb0d08b93f88e64b244f5c6d643e177a50323f4",
               "metrics": {
                 "cyclomatic_complexity": 1,
                 "parameter_count": 0,
@@ -28635,7 +28600,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "F22A-E6BC-B148-63C2",
+              "stamp": "63BF-A33A-E6F0-4EC8",
               "children": []
             },
             {
@@ -28644,10 +28609,10 @@
               "path": "components/boot_core/src/wifi_credentials.cpp",
               "language": "cpp",
               "lines": [
-                113,
-                116
+                103,
+                106
               ],
-              "sha256": "afbc2b6937c516a08f9553c86f08c05ccf8434f888acf51d0bb974d1987d8706",
+              "sha256": "bceb727af87178ed8ffa0c4667dafe00d464b2a795f9dac9ae56a713ed0f9162",
               "metrics": {
                 "cyclomatic_complexity": 1,
                 "parameter_count": 2,
@@ -28670,7 +28635,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "D57E-04EF-B276-678B",
+              "stamp": "1444-8A6E-5167-56D1",
               "children": []
             }
           ]
@@ -214400,11 +214365,11 @@
       "language": "cpp",
       "lines": [
         2,
-        178
+        155
       ],
-      "sha256": "1943eb005bf05bae3200d22daadc33c38d0dc0b7e95113a14a9b67c5eae5251e",
+      "sha256": "7ba55ac37d65d36aac60ebac7147400f86b633dfef59d86ff13b118e074367f3",
       "metrics": {
-        "length_lines": 162,
+        "length_lines": 141,
         "max_line_width": 80,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -214415,7 +214380,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "BFC7-3BBC-2B58-6F46",
+      "stamp": "28D3-B046-D5F0-DF94",
       "children": [
         {
           "kind": "function",
@@ -214796,82 +214761,12 @@
         },
         {
           "kind": "function",
-          "name": "TEST(WifiCredentials,AcceptsTheEndsOfPrintableAscii)",
-          "path": "host_tests/boot_core/wifi_credentials_tests.cpp",
-          "language": "cpp",
-          "lines": [
-            142,
-            146
-          ],
-          "sha256": "154f1b7cd3e87aab82d8356b5c94a2b1722ec429cc5d99155d3eef5e7e96b3be",
-          "metrics": {
-            "cyclomatic_complexity": 1,
-            "parameter_count": 2,
-            "length_lines": 5,
-            "max_line_width": 74,
-            "generic_name": false,
-            "swallowed_errors": 0,
-            "magic_numbers": 0,
-            "max_nesting": 0,
-            "return_count": 0,
-            "boolean_parameters": 0,
-            "activated_objects": 0,
-            "global_statements": 0,
-            "mixes_command_and_query": false,
-            "has_docstring": true,
-            "is_public": false,
-            "duplicate_count": 0
-          },
-          "violations": [],
-          "score": 100,
-          "level": "gold",
-          "certified": true,
-          "stamp": "DF75-D920-8B4E-C7CD",
-          "children": []
-        },
-        {
-          "kind": "function",
-          "name": "TEST(WifiCredentials,RejectsAPassphraseThatIsNotPrintableAscii)",
-          "path": "host_tests/boot_core/wifi_credentials_tests.cpp",
-          "language": "cpp",
-          "lines": [
-            150,
-            160
-          ],
-          "sha256": "5f849ee652351d655f2af8979f8f7da0f0290ea5c9fe4963ceb0986499458e69",
-          "metrics": {
-            "cyclomatic_complexity": 2,
-            "parameter_count": 2,
-            "length_lines": 11,
-            "max_line_width": 73,
-            "generic_name": false,
-            "swallowed_errors": 0,
-            "magic_numbers": 0,
-            "max_nesting": 1,
-            "return_count": 0,
-            "boolean_parameters": 0,
-            "activated_objects": 3,
-            "global_statements": 0,
-            "mixes_command_and_query": false,
-            "has_docstring": true,
-            "is_public": false,
-            "duplicate_count": 0
-          },
-          "violations": [],
-          "score": 100,
-          "level": "gold",
-          "certified": true,
-          "stamp": "F540-EBCE-E259-7B26",
-          "children": []
-        },
-        {
-          "kind": "function",
           "name": "TEST(WifiCredentials,KeepsNetworkNameAndPassword)",
           "path": "host_tests/boot_core/wifi_credentials_tests.cpp",
           "language": "cpp",
           "lines": [
-            164,
-            171
+            141,
+            148
           ],
           "sha256": "7d9d1a75f9a6d79fb806a6c7db3b34c3ca5512ff4d83421f0a6bbf12729a1220",
           "metrics": {
@@ -214905,8 +214800,8 @@
           "path": "host_tests/boot_core/wifi_credentials_tests.cpp",
           "language": "cpp",
           "lines": [
-            175,
-            178
+            152,
+            155
           ],
           "sha256": "922026592713c84b663c072af8989f93b1d60eb42be7183635f84c5df21c7010",
           "metrics": {
@@ -230238,12 +230133,12 @@
       "language": "cpp",
       "lines": [
         2,
-        149
+        168
       ],
-      "sha256": "19e21d5d2ab358b37331f8ef42666101c0287bb7a4d2bea5eb8f17c9d528d22d",
+      "sha256": "3b7973ec1c6060bb44fb429ac737457324d186c6d2a966ad34035065bf163dda",
       "metrics": {
-        "length_lines": 138,
-        "max_line_width": 76,
+        "length_lines": 156,
+        "max_line_width": 78,
         "todo_count": 0,
         "magic_numbers": 0,
         "mutable_globals": 0,
@@ -230253,7 +230148,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "57BB-AFEA-9C37-CF39",
+      "stamp": "67CD-5293-CE87-C589",
       "children": [
         {
           "kind": "function",
@@ -230261,8 +230156,8 @@
           "path": "host_tests/boot_shell/nvs_wifi_prod_store_tests.cpp",
           "language": "cpp",
           "lines": [
-            31,
-            35
+            35,
+            39
           ],
           "sha256": "6c7ded8dfaee5ea7735ee45cde6c169f7cef967a50c394d8c8a650283e070ea2",
           "metrics": {
@@ -230296,8 +230191,8 @@
           "path": "host_tests/boot_shell/nvs_wifi_prod_store_tests.cpp",
           "language": "cpp",
           "lines": [
-            39,
-            42
+            43,
+            46
           ],
           "sha256": "6e3ead352dbc4e725a149605dd33c00f26eb96548625d633c1cacf89ac851493",
           "metrics": {
@@ -230331,8 +230226,8 @@
           "path": "host_tests/boot_shell/nvs_wifi_prod_store_tests.cpp",
           "language": "cpp",
           "lines": [
-            48,
-            53
+            52,
+            57
           ],
           "sha256": "a8023beb51ab05c5a34de7086b2634abee5e35fcbec20632f8a1514aba8b8701",
           "metrics": {
@@ -230357,8 +230252,8 @@
           "path": "host_tests/boot_shell/nvs_wifi_prod_store_tests.cpp",
           "language": "cpp",
           "lines": [
-            58,
-            64
+            62,
+            68
           ],
           "sha256": "426df4acbc05a96c60866d55135b9e193d65f9a40fdd7575cc5a128902cfe939",
           "metrics": {
@@ -230392,8 +230287,8 @@
           "path": "host_tests/boot_shell/nvs_wifi_prod_store_tests.cpp",
           "language": "cpp",
           "lines": [
-            68,
-            78
+            72,
+            82
           ],
           "sha256": "89c781c9040a232f49ba2d7e18adb59f4f4e2936527fbbb14278b073c71a85bb",
           "metrics": {
@@ -230423,12 +230318,47 @@
         },
         {
           "kind": "function",
+          "name": "TEST_F(WifiProdFixture,APassphraseWithAByteOutsideAsciiReadsBackWhole)",
+          "path": "host_tests/boot_shell/nvs_wifi_prod_store_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            86,
+            97
+          ],
+          "sha256": "43fb3651b09a3c9127770dd48432896e5fe6b8f6e137368a29e332b2131d614a",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 12,
+            "max_line_width": 71,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "178A-6018-43F3-AC1B",
+          "children": []
+        },
+        {
+          "kind": "function",
           "name": "TEST_F(WifiProdFixture,TheLongestRecordReadsBack)",
           "path": "host_tests/boot_shell/nvs_wifi_prod_store_tests.cpp",
           "language": "cpp",
           "lines": [
-            82,
-            95
+            101,
+            114
           ],
           "sha256": "9aa2ed5cc0bd4adc78f52d69d673a34069cf00e80f0cfa844b46ab89025ceb05",
           "metrics": {
@@ -230462,8 +230392,8 @@
           "path": "host_tests/boot_shell/nvs_wifi_prod_store_tests.cpp",
           "language": "cpp",
           "lines": [
-            99,
-            107
+            118,
+            126
           ],
           "sha256": "bb0157196ad810b2dfbfee7cb2e76c1d0f23d3d25d996fc0be36caea8e11c04e",
           "metrics": {
@@ -230497,8 +230427,8 @@
           "path": "host_tests/boot_shell/nvs_wifi_prod_store_tests.cpp",
           "language": "cpp",
           "lines": [
-            111,
-            123
+            130,
+            142
           ],
           "sha256": "d3bae93deaee4b8dd65b8bea3aaafb6f375b86ee02629241c8b8ccd9c18bcfc4",
           "metrics": {
@@ -230532,8 +230462,8 @@
           "path": "host_tests/boot_shell/nvs_wifi_prod_store_tests.cpp",
           "language": "cpp",
           "lines": [
-            127,
-            137
+            146,
+            156
           ],
           "sha256": "a77ba1ce992f73cac9cb442fc8fee38d092414141837d4bde6041be51426b106",
           "metrics": {
@@ -230567,8 +230497,8 @@
           "path": "host_tests/boot_shell/nvs_wifi_prod_store_tests.cpp",
           "language": "cpp",
           "lines": [
-            141,
-            149
+            160,
+            168
           ],
           "sha256": "d6ca67bf5cd00b05e4efccafdd5cac214fca214f9cd7afa5b5925d35c60ea33e",
           "metrics": {
@@ -380575,5 +380505,5 @@
       ]
     }
   ],
-  "certificate_id": "9A8A-AAAC-9A0E-978D"
+  "certificate_id": "C1BB-FCA6-9566-68EF"
 }

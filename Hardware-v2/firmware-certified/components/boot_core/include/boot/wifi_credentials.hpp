@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E82B-9123-6C35-FA67
+// uses-cert: stamp-file GOLD 0133-125D-D079-1730
 /// @file
 /// Wi-Fi network name and passphrase, checked once when they are built.
 #pragma once
@@ -17,7 +17,6 @@ enum class CredError {
     SsidTooLong,
     PassphraseTooShort,
     PassphraseTooLong,
-    PassphraseNotPrintable,
     PassphraseNotHex,
     SsidMissing,
     PassphraseMissing,
@@ -26,12 +25,12 @@ enum class CredError {
 
 /// Valid Wi-Fi credentials. An object exists only when both values passed
 /// the rules, so every later user can rely on them.
-// uses-cert: stamp GOLD 9277-476A-0687-4007
+// uses-cert: stamp GOLD BD74-07BE-98DE-673B
 class WifiCredentials {
 public:
     /// Checks the network name and the password. An empty password means an
-    /// open network. Otherwise it is a passphrase of printable ASCII within
-    /// the WPA2 lengths, or a key of exactly kWifiPskHexDigits hex digits.
+    /// open network. Otherwise it is a passphrase of any bytes within the
+    /// WPA2 lengths, or a key of exactly kWifiPskHexDigits hex digits.
     [[nodiscard]] static std::expected<WifiCredentials, CredError> create(
         std::string_view ssid, std::string_view password);
 
