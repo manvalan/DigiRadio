@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 48C4-2140-AA9F-4ACE
+// uses-cert: stamp-file GOLD BC43-A94C-4A39-6DE0
 /// @file
 /// The audio side of the board: SPI2 shared by the tuner and the DSP, and
 /// the DSP with its own task.
@@ -104,7 +104,7 @@ DspCore::DspCore(const DspCoreParts& parts) noexcept
 }
 
 /// The port reads and writes only through the mailbox and the snapshot.
-// uses-cert: stamp GOLD 8ADC-0EF8-2A0F-A5FB
+// uses-cert: stamp GOLD FC0F-0E4F-B999-780F
 DspExchange::DspExchange() noexcept
     : sound(mailbox, snapshot),
       control(mailbox, snapshot, sound),
@@ -145,12 +145,13 @@ DspSide::DspSide(platform::ISpiDevice& device, PlatformSide& side,
 {
 }
 
-/// The DSP device is the one of the shared host.
-// uses-cert: stamp GOLD 936A-7EFD-4763-9A16
+/// The DSP device is the one of the shared host; the Bluetooth has its own
+/// UART.
+// uses-cert: stamp GOLD 89A9-D349-FB07-66B2
 AudioSide::AudioSide(PlatformSide& side,
                      const analog_views::AnalogGateView& analog,
                      const core::IMonotonicClock& uptime)
-    : spi(analog), dsp(spi.dsp, side, analog, uptime)
+    : spi(analog), dsp(spi.dsp, side, analog, uptime), bt(side, uptime)
 {
 }
 
@@ -189,11 +190,12 @@ void startDsp(Board& board)
     static_cast<void>(dsp.task->task.start());
 }
 
-// uses-cert: stamp GOLD B0C1-E134-7D6C-26C0
+// uses-cert: stamp GOLD 205D-06FC-8CC0-1639
 void startAudio(Board& board)
 {
     startRadio(board);
     startDsp(board);
+    startBluetooth(board);
 }
 
 }  // namespace firmware

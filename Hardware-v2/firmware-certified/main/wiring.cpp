@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2E4F-1647-B17A-166B
+// uses-cert: stamp-file GOLD BA67-8521-DF23-4309
 /// @file
 /// Construction of the boot path groups, in dependency order, and the start
 /// of the boot once every group exists.
@@ -162,9 +162,16 @@ HealthMembers::HealthMembers(const Foundations& base)
 {
 }
 
+/// The routes read and write the same cells as the service of the module.
+// uses-cert: stamp GOLD E9ED-8EB5-E01C-65E0
+Bluetooth::Bluetooth() noexcept
+    : statusEndpoint({status, link}), pairEndpoint({pairRequest, status})
+{
+}
+
 /// The web side reads the health through the bridge, bound later by the
 /// supervision that builds the health source.
-// uses-cert: stamp GOLD BA0E-2CA1-0D1C-1EB1
+// uses-cert: stamp GOLD 10AA-8B82-B3CA-570A
 Web::Web(Foundations& base, RadioSeams& radio)
     : members(base),
       healthEndpoint(bridge, boot::BuildInfo{kFirmwareName}, members.identity,
@@ -176,7 +183,9 @@ Web::Web(Foundations& base, RadioSeams& radio)
              boot_shell::ServerEndpoints{
                  healthEndpoint, recoveryEndpoint, upload,
                  base.maintenance.passwordEndpoint,
-                 ble_maint::kBlePasswordPath, base.confirmation.endpoint})
+                 ble_maint::kBlePasswordPath, base.confirmation.endpoint,
+                 {&base.bluetooth.statusEndpoint,
+                  &base.bluetooth.pairEndpoint}})
 {
 }
 

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E214-258A-1ABD-824E
+// uses-cert: stamp-file GOLD A59E-AC5B-F009-E3A1
 /// @file
 /// The audio side of the board: the single owner of SPI2, shared by the
 /// tuner and the DSP, and the DSP with its own supervised task.
@@ -47,6 +47,7 @@
 #include "radio_shell/idf_rtos_tick_api.hpp"
 
 #include "boot_shell/periodic_task.hpp"
+#include "bt_wiring.hpp"
 #include "platform_side.hpp"
 
 namespace firmware {
@@ -166,19 +167,22 @@ struct DspCore {
     dsp::PathControls paths;
 };
 
-/// What the other tasks exchange with the DSP task, and the ports over it.
-// uses-cert: stamp GOLD F003-1713-41EB-4F04
+/// What the other tasks exchange with the DSP task: commands in, status
+/// out, and the port of the HTTP layer over them. Built with the board, so
+/// that the routes exist before the task; without the task a command waits
+/// for its reply time and answers Timeout.
+// uses-cert: stamp GOLD 641D-BECC-8AE7-B408
 struct DspExchange {
-    /// Builds the ports over an empty mailbox; sends nothing.
+    /// Builds the port over the mailbox and the snapshot.
     DspExchange() noexcept;
 
-    /// Commands towards the DSP task.
+    /// Commands of the other tasks.
     dsp::AudioMailbox mailbox;
-    /// Status the DSP task publishes.
+    /// Status for the other tasks.
     dsp::AudioSnapshot snapshot;
-    /// The sound section of the audio profile.
+    /// The sound section, over the same mailbox.
     dsp_ports::DspSound sound;
-    /// The audio port of the HTTP routes.
+    /// The port of the HTTP layer: sound, source and volume.
     dsp_ports::AudioControlAdapter control;
     /// Volume of the services.
     dsp_ports::VolumeAdapter volume;
@@ -249,7 +253,7 @@ struct DspSide {
 };
 
 /// SPI2 and the DSP.
-// uses-cert: stamp GOLD 5B1D-0E70-453A-A377
+// uses-cert: stamp GOLD 857B-EEB8-6000-429D
 struct AudioSide {
     /// Builds the shared host and the DSP; starts nothing.
     AudioSide(PlatformSide& side, const analog_views::AnalogGateView& analog,
@@ -259,13 +263,16 @@ struct AudioSide {
     AudioSpi spi;
     /// The DSP.
     DspSide dsp;
+    /// The Bluetooth output.
+    BtSide bt;
 };
 
 /// Builds the service and the task of the DSP and starts the task. A program
 /// that did not parse leaves the DSP off; the start goes on.
 void startDsp(Board& board);
 
-/// Starts the radio, then the DSP: the two chips of SPI2.
+/// Starts the radio and the DSP, the two chips of SPI2, then the Bluetooth
+/// output.
 void startAudio(Board& board);
 
 }  // namespace firmware

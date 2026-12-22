@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2E41-A7E2-8742-FD7F
+// uses-cert: stamp-file GOLD 6D03-8D93-9B5D-6080
 /// @file
 /// Composition root of the boot path: the ESP-IDF seams, the boot classes and
 /// the order in which they are wired. Each group is built from the groups
@@ -9,6 +9,8 @@
 #include "ble_maint/ble_command_router.hpp"
 #include "ble_maint/ble_password_endpoint.hpp"
 #include "ble_maint/ble_service.hpp"
+#include "bt1058/bt_endpoints.hpp"
+#include "bt1058/bt_remote_cells.hpp"
 #include "ble_maint/brute_force_guard.hpp"
 #include "ble_maint/compact_status_endpoint.hpp"
 #include "ble_maint/hash_password_check.hpp"
@@ -292,14 +294,25 @@ struct Maintenance {
     boot::SavedCredentialsJoin rejoin;
 };
 
-/// The Bluetooth module as the rest of the board sees it: where it is, and
-/// the member of the health card that shows it.
-// uses-cert: stamp GOLD 0FEE-C191-90E4-C1C2
+/// The Bluetooth module as the rest of the board sees it: where it is, the
+/// member of the health card that shows it, and its two routes.
+// uses-cert: stamp GOLD 98BF-A177-0886-4458
 struct Bluetooth {
-    /// Where the module is; its service does not exist yet.
+    /// Builds the routes over the cells.
+    Bluetooth() noexcept;
+
+    /// Where the module is, written by its service.
     boot::BtStatusCell status;
     /// The "bt" member of the health card.
     boot::BtHealthSection section{status};
+    /// Where bt-pair leaves the request for the task of the module.
+    bt1058::BtPairRequestCell pairRequest;
+    /// The A2DP state and the pairing window, written by the service.
+    bt1058::BtLinkStateCell link;
+    /// GET /api/bt/status.
+    bt1058::BtStatusEndpoint statusEndpoint;
+    /// POST /api/bt/pair.
+    bt1058::BtPairEndpoint pairEndpoint;
 };
 
 /// State of the running image, the progress of its confirmation and the
@@ -340,7 +353,7 @@ struct Confirmation {
 
 /// HTTP side: the bridge the health route reads through, the three endpoints
 /// and the server that serves them.
-// uses-cert: stamp GOLD E58D-EEBB-4BB4-E56A
+// uses-cert: stamp GOLD 94BC-8DD0-0A8B-16F6
 struct Web {
     /// Builds the endpoints and the server over the radio seams and the
     /// foundations: persistence, the roaming whose update state wraps the
