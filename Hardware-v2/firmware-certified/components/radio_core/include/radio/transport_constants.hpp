@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 94B8-2356-89A5-6456
+// uses-cert: stamp-file GOLD E89B-5CE5-EA63-5382
 /// @file
 /// Times of the Si4684 transport. Nothing else in the transport holds a
 /// number.
@@ -8,18 +8,19 @@
 #include <cstdint>
 
 #include "core/pin_level.hpp"
+#include "core/quantity.hpp"
 #include "radio/radio_constants.hpp"
 
 namespace radio {
 
 /// Longest wait for CTS after an ordinary command.
-constexpr std::uint64_t kCtsTimeoutMs = 500;
+constexpr core::Delay<core::ms> kCtsTimeout{500};
 
 /// Longest time the whole boot of the chip may take.
-constexpr std::uint64_t kBootTimeoutMs = 3000;
+constexpr core::Delay<core::ms> kBootTimeout{3000};
 
 /// Pause between two CTS polls.
-constexpr std::uint32_t kCtsPollPeriodMs = 2;
+constexpr core::Delay<core::ms> kCtsPollPeriod{2};
 
 /// Level of the INTB line when the chip asks for attention.
 constexpr core::PinLevel kIntbActiveLevel = core::PinLevel::Low;

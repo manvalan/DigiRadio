@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BCB7-6341-AA0C-9017
+// uses-cert: stamp-file GOLD 6986-84AD-6316-2181
 /// @file
 /// Fakes of the seams of the BT1058 service, and the rig that ties them.
 #pragma once
@@ -16,6 +16,7 @@
 
 #include "bt1058/bt1058_service.hpp"
 #include "bt_module_model.hpp"
+#include "bt_instants.hpp"
 #include "bt_test_constants.hpp"
 #include "platform/byte_count.hpp"
 
@@ -24,8 +25,29 @@ namespace bt1058_test {
 /// Whether the fake UART takes what is written.
 enum class Writes { Succeed, Fail };
 
+/// Where the fake UART lines are.
+enum class Lines { Released, Connected };
+
+/// Whether the fake UART lines do what is asked.
+enum class LineCalls { Succeed, Fail };
+
+/// What happened on the fake UART lines.
+// uses-cert: stamp GOLD 99BD-BD75-E6EC-33C3
+struct LinesLog {
+    /// Where the lines are.
+    Lines state = Lines::Released;
+    /// Whether the calls work.
+    LineCalls calls = LineCalls::Succeed;
+    /// Connections asked.
+    std::size_t connects = 0;
+    /// Releases asked.
+    std::size_t releases = 0;
+    /// Reads and writes asked while the lines were released.
+    std::size_t strayUses = 0;
+};
+
 /// What passed on the fake UART.
-// uses-cert: stamp GOLD EFC9-C574-67D8-6D25
+// uses-cert: stamp GOLD 4DBB-C565-77A4-E101
 struct UartLog {
     /// Lines written with success.
     std::vector<std::string> written;
@@ -35,10 +57,12 @@ struct UartLog {
     std::size_t reads = 0;
     /// Whether writes work.
     Writes writes = Writes::Succeed;
+    /// The lines of the port.
+    LinesLog lines;
 };
 
 /// UART that writes into the log and reads from it.
-// uses-cert: stamp GOLD 22C6-36E6-5BBA-8BA0
+// uses-cert: stamp GOLD 3D64-01C2-7CF2-4470
 class FakeUart final : public platform::IUart {
 public:
     /// Works on the log.
@@ -46,10 +70,11 @@ public:
     explicit FakeUart(UartLog& log) : log_(log) {}
 
     /// Keeps the line, unless writes fail.
-    // uses-cert: stamp GOLD 2D68-08C8-2D8F-8168
+    // uses-cert: stamp GOLD C4F4-12E2-8163-6752
     platform::PlatformResult<core::Size<core::bytes>> write(
         std::span<const std::uint8_t> data) override
     {
+        log_.lines.strayUses += log_.lines.state == Lines::Released ? 1 : 0;
         if (log_.writes == Writes::Fail) {
             return std::unexpected(platform::PlatformError::Driver);
         }
@@ -58,11 +83,12 @@ public:
     }
 
     /// Gives the waiting bytes, or Timeout.
-    // uses-cert: stamp GOLD 1FD4-B056-1000-B4F9
+    // uses-cert: stamp GOLD 1959-E325-DA5E-EB28
     platform::PlatformResult<core::Size<core::bytes>> read(
         std::span<std::uint8_t> buffer, platform::RxTimeout) override
     {
         ++log_.reads;
+        log_.lines.strayUses += log_.lines.state == Lines::Released ? 1 : 0;
         if (log_.incoming.empty()) {
             return std::unexpected(platform::PlatformError::Timeout);
         }
@@ -75,6 +101,57 @@ public:
 
 private:
     UartLog& log_;
+};
+
+/// UART lines that keep where they are and count the calls.
+// uses-cert: stamp GOLD A023-4B2C-3227-FF1F
+class FakeLines final : public platform::IUartLines {
+public:
+    /// Works on the log.
+    // uses-cert: stamp GOLD D7B4-8934-253E-91A6
+    explicit FakeLines(LinesLog& log) : log_(log) {}
+
+    /// Connects, unless the calls fail.
+    // uses-cert: stamp GOLD D2BB-6455-4B2A-FAF9
+    platform::PlatformStatus connect() override
+    {
+        ++log_.connects;
+        return moveTo(Lines::Connected);
+    }
+
+    /// Releases, unless the calls fail.
+    // uses-cert: stamp GOLD 2BDC-73E0-310B-1587
+    platform::PlatformStatus release() override
+    {
+        ++log_.releases;
+        return moveTo(Lines::Released);
+    }
+
+private:
+    // uses-cert: stamp GOLD 3424-F449-D787-C752
+    platform::PlatformStatus moveTo(Lines state)
+    {
+        if (log_.calls == LineCalls::Fail) {
+            return std::unexpected(platform::PlatformError::Driver);
+        }
+        log_.state = state;
+        return {};
+    }
+
+    LinesLog& log_;
+};
+
+/// The UART of the module and its lines, on one log.
+// uses-cert: stamp GOLD B662-AF75-D3BD-881C
+struct FakePort {
+    /// Works on the log.
+    // uses-cert: stamp GOLD 6D1F-8181-5B6E-68C6
+    explicit FakePort(UartLog& log) : uart(log), lines(log.lines) {}
+
+    /// The UART.
+    FakeUart uart;
+    /// Its lines.
+    FakeLines lines;
 };
 
 /// Pins that keep the last mode of each, Float when never touched.
@@ -95,53 +172,63 @@ public:
 };
 
 /// Analog supply the test switches.
-// uses-cert: stamp GOLD 7AFC-9410-903C-228A
+// uses-cert: stamp GOLD ECB3-CB15-6E6E-F2BE
 class FakeAnalog final : public bt1058::IBtAnalogView {
 public:
     /// Reports the state the test set.
-    // uses-cert: stamp GOLD 650C-E076-1860-4C46
-    bt1058::AnalogState analog(std::uint32_t) const override
+    // uses-cert: stamp GOLD A47A-AFC5-A0E3-2FC2
+    bt1058::AnalogState analog(core::Instant<core::ms>) const override
     {
         return state;
     }
 
+    /// Reports the power-up the test set.
+    // uses-cert: stamp GOLD 3DE9-E1F3-9D31-4F55
+    core::PowerEpoch powerEpoch() const override { return epoch; }
+
     /// State it reports.
     bt1058::AnalogState state = bt1058::AnalogState::On;
+    /// Power-up it reports.
+    core::PowerEpoch epoch = core::PowerEpoch::first();
 };
 
 /// Fixture: the service over the fakes.
-// uses-cert: stamp GOLD 6307-43C9-BCE4-92A6
+// uses-cert: stamp GOLD 3A4F-1DED-A319-365B
 class ServiceFixture : public ::testing::Test {
 protected:
     /// The fakes the service works with.
-    // uses-cert: stamp GOLD B381-E9C1-E0C4-1CD5
+    // uses-cert: stamp GOLD 2851-971C-6C2A-F68A
     struct Board {
         /// What passed on the UART.
         UartLog log;
-        /// The UART.
-        FakeUart uart{log};
+        /// The UART and its lines.
+        FakePort port{log};
         /// The pins.
         FakePins pins;
         /// The supply.
         FakeAnalog analog;
         /// Where the status is published.
         boot::BtStatusCell cell;
+        /// Where a command asks for pairing.
+        bt1058::BtPairRequestCell pairRequest;
+        /// Where the A2DP state and the window are published.
+        bt1058::BtLinkStateCell link;
     };
 
     Board board_;
     bt1058::Bt1058Service service_{
-        {board_.uart, board_.pins, board_.analog, board_.cell}};
+        {board_.port.uart, board_.port.lines, board_.pins, board_.analog,
+         board_.cell, board_.pairRequest, board_.link}};
     std::uint32_t nowMs_ = kStartMs;
 
     // uses-cert: stamp GOLD 633B-4B26-10D9-EAEB
     boot::BtStatus status() const { return board_.cell.get(); }
 
-    // uses-cert: stamp GOLD E0B5-CF69-FDF8-2B7E
+    // uses-cert: stamp GOLD 8DA0-5C2F-8D28-D23F
     void step()
     {
         nowMs_ += kStepMs;
-        service_.tick(core::Instant<core::ms>{
-            core::Delay<core::ms>{nowMs_}});
+        service_.tick(at(nowMs_));
     }
 
     /// Ticks until the module is waited for.

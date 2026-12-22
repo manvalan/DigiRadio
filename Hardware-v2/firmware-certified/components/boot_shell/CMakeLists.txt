@@ -30,6 +30,7 @@ idf_component_register(
         "src/idf_roaming_api.cpp"
         "src/idf_station_pin.cpp"
         "src/endpoint_route.cpp"
+        "src/bt_routes.cpp"
         "src/upload_route.cpp"
         "src/exchange_body_reader.cpp"
         "src/http_answer.cpp"

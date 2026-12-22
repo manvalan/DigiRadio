@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F8D2-C9CC-E9D5-31F0
+// uses-cert: stamp-file GOLD 0653-444E-56C0-9B95
 /// @file
 /// Host tests of the bytes of the DAB commands.
 
@@ -20,6 +20,19 @@ TEST(DabCommand, tunesAChannelByItsIndex)
     ASSERT_TRUE(channel.has_value());
     EXPECT_TRUE(std::ranges::equal(radio::dabTuneFreq(*channel).bytes(),
                                    radio_test::kTuneLastBytes));
+}
+
+/// A forced capacitor travels in the ANTCAP bytes.
+// uses-cert: stamp GOLD 26C0-1CA2-49D0-F379
+TEST(DabCommand, tunesWithAnAntennaCapacitor)
+{
+    const auto channel = DabChannel::fromIndex(radio_test::kLastIndex);
+    const auto capacitor =
+        radio::AntennaCapacitor::make(radio_test::kDabForcedAntCap);
+    ASSERT_TRUE(channel.has_value() && capacitor.has_value());
+    EXPECT_TRUE(
+        std::ranges::equal(radio::dabTuneFreq(*channel, *capacitor).bytes(),
+                           radio_test::kTuneLastForcedBytes));
 }
 
 // uses-cert: stamp GOLD 4342-2C34-7052-8DDF

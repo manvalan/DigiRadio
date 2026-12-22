@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A9C3-8227-549D-5523
+// uses-cert: stamp-file GOLD 0494-E094-C224-83B1
 /// @file
 /// Host tests of the wait for the tune-complete flag.
 
@@ -24,31 +24,32 @@ struct Rig {
 }  // namespace
 
 /// The limits are the ones of the card and of the legacy driver.
-// uses-cert: stamp GOLD C561-A635-739C-0A42
+// uses-cert: stamp GOLD BDF6-C711-3DD8-E0F0
 TEST(StcWaiter, LimitsAreDocumented)
 {
-    EXPECT_EQ(radio::kFmStcTimeoutMs, radio_test::kExpectedFmStcMs);
-    EXPECT_EQ(radio::kDabStcTimeoutMs, radio_test::kExpectedDabStcMs);
+    EXPECT_EQ(radio::kFmStcTimeout.value(), radio_test::kExpectedFmStcMs);
+    EXPECT_EQ(radio::kDabStcTimeout.value(), radio_test::kExpectedDabStcMs);
 }
 
 /// It polls until STCINT is set.
-// uses-cert: stamp GOLD D72E-A046-BB4D-9ABF
+// uses-cert: stamp GOLD 0A34-0CCE-58C5-FD21
 TEST(StcWaiter, ReturnsOnceStcIsSet)
 {
     Rig rig;
     rig.spi.addReply(radio_test::kStcPending, radio_test::kPendingPolls);
     rig.spi.addReply(radio_test::kStcDone);
-    EXPECT_TRUE(rig.stc.wait(radio::kFmStcTimeoutMs).has_value());
+    EXPECT_TRUE(rig.stc.wait(radio::kFmStcTimeout).has_value());
     EXPECT_EQ(rig.spi.transfers().size(), radio_test::kPendingPolls + 1);
 }
 
 /// No poll starts after the limit.
-// uses-cert: stamp GOLD A3BE-1F6A-AFE8-D0F0
+// uses-cert: stamp GOLD 9C30-0547-711F-8F22
 TEST(StcWaiter, NeverSetIsTimeout)
 {
     Rig rig;
     rig.spi.addReply(radio_test::kStcPending);
-    const auto result = rig.stc.wait(radio_test::kShortStcMs);
+    const auto result = rig.stc.wait(
+        core::Delay<core::ms>{radio_test::kShortStcMs});
     ASSERT_FALSE(result.has_value());
     EXPECT_EQ(result.error(), radio::RadioError::Timeout);
     EXPECT_EQ(rig.spi.transfers().size(), radio_test::kShortStcPolls);
@@ -56,23 +57,23 @@ TEST(StcWaiter, NeverSetIsTimeout)
 }
 
 /// All ones has the STC bit set but is never a success.
-// uses-cert: stamp GOLD 0FC1-189F-45E1-F16A
+// uses-cert: stamp GOLD 0180-FB31-A59A-D06F
 TEST(StcWaiter, MuteChipIsNotADoneTune)
 {
     Rig rig;
     rig.spi.addReply(radio_test::kSilent);
-    const auto result = rig.stc.wait(radio::kFmStcTimeoutMs);
+    const auto result = rig.stc.wait(radio::kFmStcTimeout);
     ASSERT_FALSE(result.has_value());
     EXPECT_EQ(result.error(), radio::RadioError::ChipMute);
 }
 
 /// A failed transfer ends the wait.
-// uses-cert: stamp GOLD 0B7B-C337-7B08-B538
+// uses-cert: stamp GOLD EDE4-BDCC-55DF-2E58
 TEST(StcWaiter, BrokenBusIsBusError)
 {
     Rig rig;
     rig.spi.breakBus();
-    const auto result = rig.stc.wait(radio::kFmStcTimeoutMs);
+    const auto result = rig.stc.wait(radio::kFmStcTimeout);
     ASSERT_FALSE(result.has_value());
     EXPECT_EQ(result.error(), radio::RadioError::Bus);
 }

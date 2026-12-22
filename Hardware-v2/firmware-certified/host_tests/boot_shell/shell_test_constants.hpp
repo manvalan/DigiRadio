@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8FF5-F3A2-3F1F-7749
+// uses-cert: stamp-file GOLD 2DA5-1574-FB99-4FD4
 /// @file
 /// Constants used only by the boot-shell host tests: byte patterns, image
 /// offsets and the ESP-IDF error codes the fakes return.
@@ -125,8 +125,13 @@ constexpr char kTestPassphrase[] = "fake-pass-for-tests";
 /// Address the station reports once it has joined, in the tests.
 constexpr char kTestAddress[] = "192.168.1.20";
 
-/// Number of routes the HTTP server registers: health, upload and recovery.
-constexpr std::size_t kBootRouteCount = 5;
+/// Number of routes the HTTP server registers: health, upload, recovery,
+/// maintenance, consent and the two Bluetooth commands.
+constexpr std::size_t kBootRouteCount = 7;
+
+/// Positions of the Bluetooth routes among the registered routes.
+constexpr std::size_t kBtStatusRouteIndex = 5;
+constexpr std::size_t kBtPairRouteIndex = 6;
 
 /// Position of the maintenance route among the registered routes.
 constexpr std::size_t kMaintenanceRouteIndex = 3;

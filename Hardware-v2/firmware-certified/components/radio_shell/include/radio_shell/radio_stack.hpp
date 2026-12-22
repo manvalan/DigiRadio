@@ -1,12 +1,14 @@
-// uses-cert: stamp-file GOLD FAE8-6A6F-143C-97B9
+// uses-cert: stamp-file GOLD 6D73-DD2E-9332-1D40
 /// @file
 /// The whole radio over the seams of the board.
 #pragma once
 
 #include <expected>
 
+#include "api/calibration_control.hpp"
 #include "api/tuner_control.hpp"
 #include "boot/boot_error.hpp"
+#include "core/monotonic_clock.hpp"
 #include "boot/heartbeat_monitor.hpp"
 #include "boot/run_condition.hpp"
 #include "boot_shell/esp_clock_api.hpp"
@@ -19,9 +21,11 @@
 namespace radio_shell {
 
 /// The radio from the chip lines to the tuner port. It is large (service,
-/// mailbox): keep it static. Building it reads the image store once; no
-/// line and no bus is touched until a command finds the analog side on.
-// uses-cert: stamp GOLD CE67-0BDE-5639-12A3
+/// mailbox): keep it static. Building it reads the image store and the
+/// crystal records once (the NVS must be initialised, and no other task may
+/// be using the bus of the EEPROM); no line and no bus of the chip is
+/// touched until a command finds the analog side on.
+// uses-cert: stamp GOLD B38C-E871-0898-7B0B
 class RadioStack final {
 public:
     /// The seams must outlive the stack.
@@ -37,6 +41,9 @@ public:
     /// The tuner port of the HTTP layer.
     [[nodiscard]] api::ITunerControl& tuner() noexcept;
 
+    /// The calibration port of the HTTP layer.
+    [[nodiscard]] api::IRadioCalibration& calibration() noexcept;
+
     /// The loop of the radio task, for start() and for the host tests.
     [[nodiscard]] RadioTask& task() noexcept;
 
@@ -47,6 +54,7 @@ private:
     RadioSystemSeams system_;
     RadioLines lines_;
     RadioPace pace_;
+    radio::CrystalSettings crystal_;
     RadioChip chip_;
     radio::RadioService service_;
     RadioFront front_;

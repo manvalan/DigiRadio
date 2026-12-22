@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AE90-C554-AC54-2BE6
+// uses-cert: stamp-file GOLD 6FBE-1A6A-FA2B-2293
 /// @file
 /// Values that the bus tests use. The tests name every number here, so that
 /// no literal other than 0, 1 and 2 appears in a test source.
@@ -8,6 +8,7 @@
 #include <cstdint>
 
 #include "core/unit_ranges.hpp"
+#include "platform/uart_lines.hpp"
 
 namespace platform_test {
 
@@ -51,5 +52,15 @@ constexpr std::uint8_t kUartByteB = 0x42;
 constexpr std::uint8_t kUartByteC = 0x43;
 /// Size of a buffer that is larger than the bytes queued in the UART.
 constexpr std::size_t kLargeBufferLength = 4;
+
+
+/// GPIO of the transmit line of the test UART link.
+constexpr platform::GpioNumber kLinkTx{11};
+/// GPIO of the receive line of the test UART link.
+constexpr platform::GpioNumber kLinkRx{10};
+/// Speed of the test UART link.
+constexpr platform::BaudRate kLinkBaud{115200};
+/// Receive buffer of the test UART link.
+constexpr platform::ByteCount kLinkRxBuffer{4096};
 
 }  // namespace platform_test

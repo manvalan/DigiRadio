@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8ECC-33A6-18FF-A1D2
+// uses-cert: stamp-file GOLD C6B4-7169-9A91-EDF1
 /// @file
 /// Stations to JSON and requests of the station endpoints from JSON.
 
@@ -38,10 +38,10 @@ std::expected<Value, ApiError> asRequest(
 }
 
 /// Writes where a DAB station is.
-// uses-cert: stamp GOLD 1C58-5929-0C00-D30C
+// uses-cert: stamp GOLD F76C-46BA-A383-58A0
 void addDab(JsonBuilder &object, const svc::DabTarget &target)
 {
-    object.addUnsigned(keys::kDabFreqIndex, target.channel.index());
+    object.addUnsigned(keys::kDabFreqIndex, target.channel.index().value());
     addKnown(object, keys::kDabServiceId, target.serviceId);
     addKnown(object, keys::kDabComponentId, target.componentId);
 }

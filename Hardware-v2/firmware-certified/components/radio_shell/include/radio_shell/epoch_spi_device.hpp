@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B6DC-C64F-C5D3-0BCB
+// uses-cert: stamp-file GOLD 9448-24D5-D323-1C21
 /// @file
 /// The SPI device of the chip, opened again after every power-on.
 #pragma once
@@ -24,7 +24,7 @@ public:
 /// The analog gate floats the SPI pins when it cuts the power, so the bus is
 /// set up again before the first transfer of each power-on. It does not ask
 /// whether the power is on: put it behind a GatedSpiDevice.
-// uses-cert: stamp GOLD 203D-3CBF-5E61-7564
+// uses-cert: stamp GOLD 6B4E-BE81-18F7-2209
 class EpochSpiDevice final : public platform::ISpiDevice {
 public:
     /// Both must outlive this one. No pin is touched before a transfer.
@@ -42,7 +42,7 @@ private:
 
     IReopenableSpi& bus_;
     const radio::IAnalogState& analog_;
-    std::optional<std::uint32_t> opened_;
+    std::optional<core::PowerEpoch> opened_;
 };
 
 }  // namespace radio_shell

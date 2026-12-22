@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD ED90-B020-1AC3-DAFC
+// uses-cert: stamp-file GOLD 1559-4190-CCE7-D584
 /// @file
 /// Power-up sequence of the BT1058: pins, waits and the sign of life.
 #pragma once
@@ -6,6 +6,7 @@
 #include <cstdint>
 
 #include "bt1058/bt_pins.hpp"
+#include "core/point.hpp"
 
 namespace bt1058 {
 
@@ -40,34 +41,35 @@ struct BtSignals {
     ModuleSignal module;
 };
 
-/// Drives the module through reset and power-up, on the time it is given
-/// (32-bit milliseconds, with wrap). With the analog supply off it drives
-/// nothing: both pins are released, from the very first step.
-// uses-cert: stamp GOLD 830D-52B1-031E-1FC9
+/// Drives the module through reset and power-up, on the instant it is
+/// given. With the analog supply off it drives nothing: both pins are
+/// released, from the very first step.
+// uses-cert: stamp GOLD 457E-83C3-CDAB-A16D
 class BtPowerSequencer {
 public:
     /// Works on the pins, which must outlive it.
     explicit BtPowerSequencer(IBtPins& pins) noexcept;
 
     /// Moves the sequence on to the time and the signals.
-    void tick(std::uint32_t nowMs, const BtSignals& signals);
+    void tick(core::Instant<core::ms> now, const BtSignals& seen);
 
     /// Where the sequence is.
     [[nodiscard]] BtPhase phase() const noexcept;
 
-    /// Milliseconds since the pins went high; zero outside WaitingModule
+    /// Time since the pins went high; zero outside WaitingModule
     /// and Ready.
-    [[nodiscard]] std::uint32_t sinceHighMs(std::uint32_t nowMs) const noexcept;
+    [[nodiscard]] core::Delay<core::ms> sinceHighMs(
+        core::Instant<core::ms> now) const noexcept;
 
 private:
     void powerDown();
-    void startReset(std::uint32_t nowMs);
-    void finishReset(std::uint32_t nowMs);
-    void waitForModule(std::uint32_t nowMs, ModuleSignal module);
-    void waitToRetry(std::uint32_t nowMs);
-    void watchReady(std::uint32_t nowMs, ModuleSignal module);
-    void giveUp(std::uint32_t nowMs);
-    [[nodiscard]] std::uint32_t resetLowMs() const noexcept;
+    void startReset(core::Instant<core::ms> now);
+    void finishReset(core::Instant<core::ms> now);
+    void waitForModule(core::Instant<core::ms> now, ModuleSignal module);
+    void waitToRetry(core::Instant<core::ms> now);
+    void watchReady(core::Instant<core::ms> now, ModuleSignal module);
+    void giveUp(core::Instant<core::ms> now);
+    [[nodiscard]] core::Delay<core::ms> resetLowMs() const noexcept;
 
     /// Whether the pins have been released since the last power-down.
     enum class PinsReleased { No, Yes };
@@ -75,7 +77,7 @@ private:
     IBtPins& pins_;
     BtPhase phase_ = BtPhase::Off;
     PinsReleased released_ = PinsReleased::No;
-    std::uint32_t phaseStartMs_ = 0;
+    core::Instant<core::ms> phaseStart_{core::Delay<core::ms>{0}};
     bool afterFailure_ = false;
 };
 

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DC93-F169-7A2B-9280
+// uses-cert: stamp-file GOLD B3B4-58C3-0BFE-657E
 /// @file
 /// The loop of the radio task.
 #pragma once
@@ -9,13 +9,13 @@
 #include "radio/radio_command.hpp"
 #include "radio/radio_service.hpp"
 #include "radio/service_list_box.hpp"
-#include "radio/time_seams.hpp"
+#include "core/monotonic_clock.hpp"
 #include "radio_shell/radio_mailbox.hpp"
 
 namespace radio_shell {
 
 /// What the task works with. All must outlive it.
-// uses-cert: stamp GOLD 3CD3-5988-67EC-4F64
+// uses-cert: stamp GOLD E0F0-704E-83E5-7FD9
 struct RadioTaskParts {
     /// The radio; only this task calls it after this.
     radio::RadioService& service;
@@ -24,7 +24,7 @@ struct RadioTaskParts {
     /// Where the DAB services are published.
     radio::ServiceListBox& lists;
     /// The clock of the refresh.
-    const radio::IClockMs& clock;
+    const core::IMonotonicClock& clock;
 };
 
 /// Carries out one command at a time and a Refresh every kRefreshPeriod,
@@ -32,7 +32,7 @@ struct RadioTaskParts {
 /// services, before the caller of a command has its reply. The composition
 /// registers the heartbeat and starts run() on a task of its own, with at
 /// least 8 KB of stack.
-// uses-cert: stamp GOLD 05E6-23B0-D945-0F75
+// uses-cert: stamp GOLD B255-107F-5C9F-0DEC
 class RadioTask {
 public:
     /// The first step refreshes.
@@ -54,7 +54,8 @@ private:
         const radio::RadioCommand& command);
 
     RadioTaskParts parts_;
-    std::uint64_t nextRefreshMs_ = 0;
+    core::Instant<core::ms> nextRefresh_{
+        core::Delay<core::ms>{0}};
 };
 
 }  // namespace radio_shell

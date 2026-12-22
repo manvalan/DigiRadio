@@ -1,11 +1,13 @@
-// uses-cert: stamp-file GOLD 0A3D-20E9-CEB5-F646
+// uses-cert: stamp-file GOLD 63AB-FFD0-B6F4-B252
 /// @file
 /// What the radio task can be asked to do.
 #pragma once
 
 #include <variant>
 
+#include "radio/antenna_capacitor.hpp"
 #include "radio/band.hpp"
+#include "radio/calibration_command.hpp"
 #include "radio/dab_channel.hpp"
 #include "radio/dab_command.hpp"
 #include "radio/fm_frequency.hpp"
@@ -22,17 +24,21 @@ struct Boot {
 };
 
 /// Tune an FM channel, booting FM when needed.
-// uses-cert: stamp GOLD E691-F78E-C06B-F087
+// uses-cert: stamp GOLD A19B-BC19-7BA7-F917
 struct TuneFm {
     /// The channel.
     FmFrequency frequency;
+    /// The antenna capacitor.
+    AntennaCapacitor capacitor = AntennaCapacitor::automatic();
 };
 
 /// Tune a DAB channel, booting DAB and giving it the plan when needed.
-// uses-cert: stamp GOLD 3778-453C-1850-B0E4
+// uses-cert: stamp GOLD 5239-AD24-7C46-42A8
 struct TuneDab {
     /// The channel.
     DabChannel channel;
+    /// The antenna capacitor.
+    AntennaCapacitor capacitor = AntennaCapacitor::automatic();
 };
 
 /// Read the services of the tuned DAB ensemble.
@@ -67,6 +73,7 @@ using RadioCommand = std::variant<command::Boot, command::TuneFm,
                                    command::TuneDab, command::LoadServices,
                                    command::StartService,
                                    command::StopService, command::Refresh,
-                                   command::Shutdown>;
+                                   command::Shutdown,
+                                   command::Calibration>;
 
 }  // namespace radio

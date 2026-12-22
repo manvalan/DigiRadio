@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8ACF-4DCF-72FA-19B4
+// uses-cert: stamp-file GOLD 8D5B-C1C0-8BBF-3A6B
 /// @file
 /// The values of the radio as the HTTP layer shows them.
 #pragma once
@@ -11,8 +11,9 @@
 
 namespace radio_api {
 
-/// The tuner status of a health. The volume is 0: the radio has none. RDS,
-/// stereo and the programme on air are left empty: the health has none.
+/// The tuner status of a health. The volume is the step of the chip
+/// attenuator (0 to 63), 0 while nothing is booted. RDS, stereo and the
+/// programme on air are left empty: the health has none.
 [[nodiscard]] api::TunerStatusView statusViewOf(
     const radio::RadioHealth& health);
 

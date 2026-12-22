@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 84FA-F0E3-AC7A-6F1F
+// uses-cert: stamp-file GOLD DAB9-C115-497E-4A80
 /// @file
 /// The steps of one boot.
 
@@ -14,7 +14,7 @@ namespace radio {
 namespace {
 
 /// Fields of the payload of GET_PART_INFO.
-// uses-cert: stamp GOLD D8E4-4F6F-5D19-86CE
+// uses-cert: stamp GOLD 7E6C-C2DF-2F5B-7932
 RadioResult<PartInfo> partInfoOf(
     std::span<const std::uint8_t> payload) noexcept
 {
@@ -23,10 +23,10 @@ RadioResult<PartInfo> partInfoOf(
     }
     const unsigned high = payload[kPartInfoPartAt + 1];
     return PartInfo{
-        .chipRevision = payload[kPartInfoRevisionAt],
-        .romId = payload[kPartInfoRomIdAt],
-        .part = static_cast<std::uint16_t>(payload[kPartInfoPartAt] |
-                                           (high << kBitsPerByte))};
+        .chipRevision = ChipRevision{payload[kPartInfoRevisionAt]},
+        .romId = RomId{payload[kPartInfoRomIdAt]},
+        .part = PartNumber{static_cast<std::uint16_t>(
+            payload[kPartInfoPartAt] | (high << kBitsPerByte))}};
 }
 
 }  // namespace
@@ -38,23 +38,23 @@ BootSequence::BootSequence(const BootPorts& ports,
 {
 }
 
-// uses-cert: stamp GOLD 6BA2-087B-36DF-77B9
+// uses-cert: stamp GOLD AE13-1226-EA02-2010
 RadioStatus BootSequence::reset()
 {
     return driveRstb(kRstbAsserted).and_then([this] {
-        ports_.delay.waitMs(kResetLowMs);
+        ports_.delay.wait(kResetLow);
         return driveRstb(kRstbReleased).and_then([this] {
-            ports_.delay.waitMs(kResetSettleMs);
+            ports_.delay.wait(kResetSettle);
             return deadline_.inTime();
         });
     });
 }
 
-// uses-cert: stamp GOLD 166A-8340-CBE2-97BB
+// uses-cert: stamp GOLD 705C-200F-A8AE-D924
 RadioStatus BootSequence::powerUp(const PowerUpParams& params)
 {
     return command(radio::powerUp(params)).and_then([this] {
-        ports_.delay.waitMs(kPowerUpSettleMs);
+        ports_.delay.wait(kPowerUpSettle);
         return deadline_.inTime();
     });
 }
@@ -79,10 +79,10 @@ RadioStatus BootSequence::load(const IImageSource& image,
     });
 }
 
-// uses-cert: stamp GOLD FCF6-DD5C-EE98-F703
+// uses-cert: stamp GOLD 61AC-51DA-DDAA-D51D
 void BootSequence::settlePatch()
 {
-    ports_.delay.waitMs(kPatchSettleMs);
+    ports_.delay.wait(kPatchSettle);
 }
 
 // uses-cert: stamp GOLD B823-149A-D8B1-3DAF

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1F52-8475-8D3D-D938
+// uses-cert: stamp-file GOLD 056C-F22B-F488-18BB
 /// @file
 /// The requests of the mailbox.
 
@@ -19,7 +19,7 @@ bool isOlder(std::uint32_t a, std::uint32_t b) noexcept
 
 }  // namespace
 
-// uses-cert: stamp GOLD C911-3B96-4643-33EB
+// uses-cert: stamp GOLD B72A-8A46-F3F8-FDB5
 std::optional<CommandTicket> MailboxSlots::nextTicket() const noexcept
 {
     for (std::size_t index = 0; index < slots_.size(); ++index) {
@@ -30,17 +30,17 @@ std::optional<CommandTicket> MailboxSlots::nextTicket() const noexcept
     return std::nullopt;
 }
 
-// uses-cert: stamp GOLD E6DA-E599-4FCB-BB79
+// uses-cert: stamp GOLD 0404-F5E0-2227-07A9
 void MailboxSlots::post(const CommandTicket& ticket,
                         const radio::RadioCommand& command,
-                        radio::Deadline deadline)
+                        core::Instant<core::ms> deadline)
 {
     at(ticket.slot) = {SlotState::Queued, ticket.serial, deadline, command};
     nextSerial_ = ticket.serial + 1;
 }
 
-// uses-cert: stamp GOLD 3DFD-33B4-6E96-233D
-std::optional<TakenCommand> MailboxSlots::claim(radio::Deadline now)
+// uses-cert: stamp GOLD 4EBE-9F95-DA63-605D
+std::optional<TakenCommand> MailboxSlots::claim(core::Instant<core::ms> now)
 {
     Slot* const next = oldest(now);
     if (next == nullptr) {
@@ -51,7 +51,7 @@ std::optional<TakenCommand> MailboxSlots::claim(radio::Deadline now)
     return TakenCommand{{index, next->serial}, next->command};
 }
 
-// uses-cert: stamp GOLD 8A5F-17AD-089C-2C91
+// uses-cert: stamp GOLD 8B19-7CEC-92C8-39A2
 bool MailboxSlots::finish(ReplySlot slot, const radio::CommandStatus& status)
 {
     Slot& held = at(slot);
@@ -64,7 +64,7 @@ bool MailboxSlots::finish(ReplySlot slot, const radio::CommandStatus& status)
     return true;
 }
 
-// uses-cert: stamp GOLD C0AE-2938-0ADE-2253
+// uses-cert: stamp GOLD 5CD2-3BE8-0AD0-28B1
 std::optional<radio::CommandStatus> MailboxSlots::collect(ReplySlot slot)
 {
     Slot& held = at(slot);
@@ -75,7 +75,7 @@ std::optional<radio::CommandStatus> MailboxSlots::collect(ReplySlot slot)
     return std::exchange(held.reply, std::nullopt);
 }
 
-// uses-cert: stamp GOLD 159C-01F4-0C80-4BC8
+// uses-cert: stamp GOLD 9103-BC5A-983D-D9D0
 std::optional<radio::CommandStatus> MailboxSlots::abandon(ReplySlot slot)
 {
     if (at(slot).state == SlotState::Running) {
@@ -87,19 +87,19 @@ std::optional<radio::CommandStatus> MailboxSlots::abandon(ReplySlot slot)
     return reply;
 }
 
-// uses-cert: stamp GOLD 0214-D36F-F40E-D997
+// uses-cert: stamp GOLD 7558-DC75-2119-0105
 MailboxSlots::Slot& MailboxSlots::at(ReplySlot slot) noexcept
 {
     return slots_[std::to_underlying(slot)];
 }
 
-// uses-cert: stamp GOLD 9CAE-0264-DB95-56C1
-MailboxSlots::Slot* MailboxSlots::oldest(radio::Deadline now) noexcept
+// uses-cert: stamp GOLD A58A-D012-A9E7-940A
+MailboxSlots::Slot* MailboxSlots::oldest(core::Instant<core::ms> now) noexcept
 {
     Slot* found = nullptr;
     for (Slot& each : slots_) {
         const bool waits = each.state == SlotState::Queued &&
-                           now.atMs < each.deadline.atMs;
+                           now < each.deadline;
         if (waits && (!found || isOlder(each.serial, found->serial))) {
             found = &each;
         }

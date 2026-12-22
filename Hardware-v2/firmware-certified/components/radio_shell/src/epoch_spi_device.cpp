@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A4E0-6DA0-C31B-B444
+// uses-cert: stamp-file GOLD 7192-27D8-3510-29A8
 /// @file
 /// The SPI device of the chip, opened again after every power-on.
 
@@ -6,7 +6,7 @@
 
 namespace radio_shell {
 
-// uses-cert: stamp GOLD 4FDC-12C6-3D42-3C62
+// uses-cert: stamp GOLD AB9C-9C86-258E-3379
 EpochSpiDevice::EpochSpiDevice(IReopenableSpi& bus,
                                const radio::IAnalogState& analog) noexcept
     : bus_(bus), analog_(analog)
@@ -14,7 +14,7 @@ EpochSpiDevice::EpochSpiDevice(IReopenableSpi& bus,
 }
 
 platform::PlatformResult<core::Size<core::bytes>>
-// uses-cert: stamp GOLD E18B-9F4C-967A-2336
+// uses-cert: stamp GOLD CE87-5A00-7E30-25F5
 EpochSpiDevice::transfer(
     std::span<const std::uint8_t> out, std::span<std::uint8_t> in)
 {
@@ -25,10 +25,10 @@ EpochSpiDevice::transfer(
     return bus_.transfer(out, in);
 }
 
-// uses-cert: stamp GOLD 751E-5CA9-642D-48D8
+// uses-cert: stamp GOLD 5FC0-CE62-BAB3-F987
 platform::PlatformStatus EpochSpiDevice::follow()
 {
-    const std::uint32_t now = analog_.powerCycles();
+    const core::PowerEpoch now = analog_.powerCycles();
     if (opened_ == now) {
         return {};
     }
