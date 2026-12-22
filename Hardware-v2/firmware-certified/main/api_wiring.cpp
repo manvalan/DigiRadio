@@ -1,10 +1,8 @@
-// uses-cert: stamp-file GOLD D534-8FFF-216C-E5D4
+// uses-cert: stamp-file GOLD A810-AAC9-A6F0-05A2
 /// @file
 /// Composition of the application API: its routes, the stand-ins of the
 /// parts not composed yet and the worker of the long routes.
 #include "wiring.hpp"
-
-#include "net_shell/idf_board_page.hpp"
 
 namespace firmware {
 namespace {
@@ -70,23 +68,27 @@ net_shell::AudioApiEndpoints audioRoutesOf(ApiSide& api)
         .bluetooth = bluetoothRoutesOf(none)};
 }
 
-/// The Wi-Fi and system routes, not composed in this image, and the board
-/// page served at GET /.
-// uses-cert: stamp GOLD 8D51-A8D2-668C-BF51
-net_shell::SystemApiEndpoints systemRoutesOf(boot::IEndpoint& none)
+/// The version, the Wi-Fi routes, the safe image and the pages; standby and
+/// battery are not composed in this image.
+// uses-cert: stamp GOLD 7DBA-12B6-04A4-9C42
+net_shell::SystemApiEndpoints systemRoutesOf(ApiSide& api)
 {
-    return net_shell::SystemApiEndpoints{.wifiProvision = none,
-                                         .wifiReset = none,
-                                         .safe = none,
-                                         .power = none,
-                                         .batteryYes = none,
-                                         .batteryNo = none,
-                                         .page = net_shell::boardPage()};
+    boot::IEndpoint& none = api.notComposed.plain;
+    SystemRoutes& system = api.board.system;
+    PageRoutes& pages = system.pages;
+    return net_shell::SystemApiEndpoints{
+        .wifiProvision = system.wifi.provision,
+        .wifiReset = system.wifi.reset,
+        .safe = system.safe,
+        .power = none,
+        .battery = {none, none},
+        .version = system.version.endpoint,
+        .pages = {pages.root, pages.update, pages.setup}};
 }
 
-/// The routes of the application API: diagnostics, analog, tuner and audio
-/// profile are composed.
-// uses-cert: stamp GOLD 7BAE-9547-E59C-2730
+/// The routes of the application API: diagnostics, analog, tuner, audio
+/// profile and system are composed.
+// uses-cert: stamp GOLD 2F7F-5FD2-5BD8-DCB0
 net_shell::ApiEndpoints routesOf(ApiSide& api)
 {
     boot::IEndpoint& none = api.notComposed.plain;
@@ -94,22 +96,23 @@ net_shell::ApiEndpoints routesOf(ApiSide& api)
         .tuner = tunerRoutesOf(api),
         .audio = audioRoutesOf(api),
         .stations = {none, none, none, none, none},
-        .diag = api.diag.endpoint,
+        .diag = api.board.diag.endpoint,
         .analog = {api.analog.on, api.analog.off, api.analog.autoOn,
                    api.analog.autoOff},
-        .system = systemRoutesOf(none),
+        .system = systemRoutesOf(api),
         .timer = {none, none, none, none}};
 }
 
-/// The long routes, every one refused as not composed in this image.
-// uses-cert: stamp GOLD DA5B-4FD2-32D1-A840
+/// The long routes: the Wi-Fi scan is composed, the others are refused as
+/// not composed in this image.
+// uses-cert: stamp GOLD DD8A-618A-28C4-33B7
 net_shell::LongApiParts longPartsOf(ApiSide& api)
 {
     api::ILongEndpoint& none = api.notComposed.longRoute;
     return net_shell::LongApiParts{
         .worker = api.longWork.worker,
         .deferring = api.longWork.deferring,
-        .wifiScan = none,
+        .wifiScan = api.board.system.wifi.scan,
         .radio = {none, none, none, none, none},
         .bluetooth = {none, none, none, none, none}};
 }
@@ -147,12 +150,21 @@ DiagRoute::DiagRoute(const ServicesParts& parts,
 {
 }
 
+/// The diagnostics and the system routes share the command gate.
+// uses-cert: stamp GOLD 608A-2809-7809-E40B
+BoardRoutes::BoardRoutes(const ServicesParts& parts,
+                         const SystemSources& start,
+                         const api::ICommandGate& gate)
+    : diag(parts, gate), system(parts, start, gate)
+{
+}
+
 /// The routes read the diagnostics and the analog side; the server takes
 /// every route, the long ones through the worker.
-// uses-cert: stamp GOLD 8F8E-5BEC-848E-AA53
+// uses-cert: stamp GOLD 4EE6-A08F-0453-7587
 ApiSide::ApiSide(const ServicesParts& parts, PowerStores& power,
-                 const PlayPorts& ports)
-    : diag(parts, gate),
+                 const PlayPorts& ports, const SystemSources& start)
+    : board(parts, start, gate),
       analog(api::AnalogPowerPorts{power.dispatcher, power.side.control(),
                                    parts.link.clock, gate},
              api::AnalogAutoPorts{power.dispatcher, power.preference, gate}),

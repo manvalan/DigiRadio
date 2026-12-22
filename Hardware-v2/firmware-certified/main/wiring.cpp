@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B265-649D-05FF-0AD5
+// uses-cert: stamp-file GOLD E06A-F9B6-5B0F-420C
 /// @file
 /// Construction of the boot path groups, in dependency order, and the start
 /// of the boot once every group exists.
@@ -264,7 +264,7 @@ PowerStores::PowerStores(PlatformSide& platform, boot_shell::IEspNvsApi& nvs)
 }
 
 /// The task beats in the link monitor and ticks the power side.
-// uses-cert: stamp GOLD A5DE-B68A-8F76-5861
+// uses-cert: stamp GOLD E862-3D41-E31D-5C02
 Services::Services(const ServicesParts& parts, const ServicesViews& views)
     : power(parts.platform, parts.storage.nvs),
       mdns(views.stack),
@@ -279,7 +279,8 @@ Services::Services(const ServicesParts& parts, const ServicesViews& views)
       audio(parts.platform, views.analog, parts.link.clock),
       radio(parts, views.analog),
       api(parts, power,
-          PlayPorts{radio.tuner, audio.dsp.exchange.control})
+          PlayPorts{radio.tuner, audio.dsp.exchange.control},
+          views.system)
 {
 }
 
@@ -328,7 +329,7 @@ BleSide::BleSide(const BleSideParts& parts)
 }
 
 /// Builds the groups in the order they depend on each other.
-// uses-cert: stamp GOLD 4974-B24E-7334-B137
+// uses-cert: stamp GOLD 155B-B6AD-5362-BCE9
 Board::Board()
     : base(seams),
       web(base, seams.radio),
@@ -341,7 +342,11 @@ Board::Board()
                              supervision.run, seams.radio.http, diagnostics,
                              web.members.identity},
                ServicesViews{base.maintenance.start.stackStatus,
-                             base.confirmation.analog}),
+                             base.confirmation.analog,
+                             SystemSources{base.confirmation,
+                                           base.maintenance.stores.sink,
+                                           base.roaming.update,
+                                           web.recoveryEndpoint}}),
       ble(BleSideParts{base.maintenance, base.bluetooth, web, base.link,
                      supervision})
 {

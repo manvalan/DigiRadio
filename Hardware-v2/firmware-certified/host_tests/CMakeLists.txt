@@ -3635,6 +3635,13 @@ target_link_libraries(not_composed_tests PRIVATE composition
   GTest::gtest_main)
 add_test(NAME not_composed_tests COMMAND not_composed_tests)
 
+# ---- route groups the image composes ----------------------------------
+add_executable(composed_routes_tests composition/composed_routes_tests.cpp)
+target_include_directories(composed_routes_tests PRIVATE
+  ../components/composition/include)
+target_link_libraries(composed_routes_tests PRIVATE net_api GTest::gtest_main)
+add_test(NAME composed_routes_tests COMMAND composed_routes_tests)
+
 # The update page (net_shell/www) is JavaScript: node runs its tests. A
 # missing node stops the configuration, so they are never skipped.
 find_program(NODE_EXECUTABLE node REQUIRED)

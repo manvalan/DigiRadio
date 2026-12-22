@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CB45-A996-D8FB-02B2
+// uses-cert: stamp-file GOLD C32B-8E7F-A63C-3D31
 /// @file
 /// Parts of the board that the start steps feed: the members of the health
 /// route the web side owns, and the self-test with the platform steps.
@@ -54,6 +54,7 @@
 #include "diag_board/charger_observers.hpp"
 #include "diag_board/gauge_check.hpp"
 #include "audio_wiring.hpp"
+#include "system_routes.hpp"
 #include "platform_side.hpp"
 #include "power_shell/nvs_analog_preference.hpp"
 #include "power_shell/nvs_battery_fitment.hpp"
@@ -321,22 +322,35 @@ struct DiagRoute {
     api::DiagEndpoint endpoint;
 };
 
-/// The application API of this image: diagnostics, analog and tuner. The
-/// other routes, long ones included, answer 503 not_composed until the
-/// stage that composes them; GET / serves the board page.
-// uses-cert: stamp GOLD ECA8-581C-0C60-C9C2
+/// The routes about the board itself: its diagnostics and its system.
+// uses-cert: stamp GOLD D40B-E3F4-29C3-76C6
+struct BoardRoutes {
+    /// Builds both over the start and the command gate.
+    BoardRoutes(const ServicesParts& parts, const SystemSources& start,
+                const api::ICommandGate& gate);
+
+    /// GET /api/diag.
+    DiagRoute diag;
+    /// Version, Wi-Fi, safe image and pages.
+    SystemRoutes system;
+};
+
+/// The application API of this image: diagnostics, analog, tuner and system.
+/// The other routes, long ones included, answer 503 not_composed until the
+/// stage that composes them; GET / serves the board or the setup page.
+// uses-cert: stamp GOLD 063D-4939-3BCC-566D
 struct ApiSide {
     /// Builds the routes over the power side, the diagnostics and the
     /// tuner port.
     ApiSide(const ServicesParts& parts, PowerStores& power,
-            const PlayPorts& ports);
+            const PlayPorts& ports, const SystemSources& start);
 
     /// The answers of the routes not composed yet.
     NotComposed notComposed;
     /// The command registry on the HTTP channel.
     api::HttpCommandGate gate;
-    /// GET /api/diag.
-    DiagRoute diag;
+    /// Diagnostics and system routes.
+    BoardRoutes board;
     /// The analog routes.
     AnalogRoutes analog;
     /// The tuner routes and the audio profile.
@@ -349,12 +363,14 @@ struct ApiSide {
 
 /// What the services read of the start: the network stack and the analog
 /// gate.
-// uses-cert: stamp GOLD 65E8-D822-EC03-8A90
+// uses-cert: stamp GOLD E89E-CE06-3628-55B5
 struct ServicesViews {
     /// Whether the network stack started.
     const boot::NetworkStackStatusCell& stack;
     /// The view of the analog gate.
     const analog_views::AnalogGateView& analog;
+    /// What the system routes of the API take.
+    SystemSources system;
 };
 
 /// The announcement of the board on the local network, tried again at a slow
