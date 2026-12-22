@@ -3193,3 +3193,17 @@ add_executable(slide_collector_tests radio_core/slide_collector_tests.cpp
 target_link_libraries(slide_collector_tests PRIVATE radio_core
   GTest::gtest_main)
 add_test(NAME slide_collector_tests COMMAND slide_collector_tests)
+
+# Setup access point, the part of the web page (AP-N8, AP-N9). The routes
+# of net_api are not linked: only their ports are used.
+add_library(setup_ap_web
+  ../components/setup_ap/src/rank_networks.cpp
+  ../components/setup_ap/src/wifi_scan_adapter.cpp)
+target_include_directories(setup_ap_web PUBLIC
+  ../components/setup_ap/include ../components/net_api/include)
+target_link_libraries(setup_ap_web PUBLIC boot_core core)
+
+add_executable(wifi_scan_adapter_tests setup_ap/wifi_scan_tests.cpp)
+target_link_libraries(wifi_scan_adapter_tests PRIVATE setup_ap_web
+  GTest::gtest_main)
+add_test(NAME wifi_scan_adapter_tests COMMAND wifi_scan_adapter_tests)
