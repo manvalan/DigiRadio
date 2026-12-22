@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9736-F48B-5754-A76B
+// uses-cert: stamp-file GOLD E74C-E63A-E725-1BAF
 /// @file
 /// Host tests of what the filesystem shows in health and diag, and of the
 /// adapters to the update state and to the HTTP port.
@@ -123,6 +123,21 @@ TEST(FsDiagCheckTest, IsNotRunWhileFormatting)
     snapshot.diag.reason = FsReason::MountFailed;
     EXPECT_EQ(storage_health::fsDiagOf(snapshot).outcome,
               CheckOutcome::NotRun);
+}
+
+// uses-cert: stamp GOLD C664-D432-4E53-49DE
+TEST(FsDiagCheckTest, IsNotRunWhileABlankPartIsFormatted)
+{
+    Rig rig;
+    rig.volume.look.result = storage::FsContent::Blank;
+    rig.volume.mountResult =
+        std::unexpected{platform::PlatformError::Driver};
+    rig.volume.duringFormat = [&rig] {
+        EXPECT_EQ(rig.check.read().outcome, CheckOutcome::NotRun);
+        rig.volume.mountResult = {};
+    };
+    rig.boot(storage_test::kGd25q128Answer);
+    EXPECT_EQ(rig.check.read().outcome, CheckOutcome::MeasuredOk);
 }
 
 /// An update state that the test sets.

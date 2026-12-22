@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 140A-C2D7-9C14-0BC8
+// uses-cert: stamp-file GOLD 0DA5-85EA-900E-2D44
 /// @file
 /// Host tests of the filesystem service: what runs on a step, what a
 /// format request gets and how files behave meanwhile, also between tasks.
@@ -216,6 +216,133 @@ TEST(FsService, ServesFilesOnlyWhileMounted)
     EXPECT_TRUE(mounted.service.replace(name, data));
     EXPECT_TRUE(mounted.service.read(name, out));
     EXPECT_TRUE(mounted.service.remove(name));
+}
+
+/// A rig whose U3 is blank: it mounts only once it has been formatted.
+// uses-cert: stamp GOLD 1801-1C90-6F2B-026C
+void startBlank(Rig& rig)
+{
+    rig.volume.look.result = storage::FsContent::Blank;
+    rig.volume.mountResult =
+        std::unexpected{platform::PlatformError::Driver};
+    rig.volume.duringFormat = [&rig] { rig.volume.mountResult = {}; };
+    rig.service.start(bomProbe());
+}
+
+/// Expects the calls of one format of its own after a failed mount.
+// uses-cert: stamp GOLD F86C-D42E-16A5-D3CB
+void expectOwnFormat(const Rig& rig)
+{
+    const std::vector<storage_test::FsCall> wanted{
+        {FsOp::Mount, storage::FsTarget::ExternalFlash},
+        {FsOp::Format, storage::FsTarget::ExternalFlash},
+        {FsOp::Mount, storage::FsTarget::ExternalFlash}};
+    EXPECT_EQ(rig.volume.calls, wanted);
+}
+
+/// Expects every file call and request to be turned away at once.
+// uses-cert: stamp GOLD 05F3-F0FA-FDB0-3AC1
+void expectBusyFormatting(Rig& rig)
+{
+    const auto name = FileName::make("a").value();
+    Content out(storage_test::kSmallFile);
+    EXPECT_EQ(rig.service.snapshot().state, FsState::Formatting);
+    EXPECT_EQ(rig.service.replace(name, out).error(),
+              FsFileError::NotMounted);
+    EXPECT_EQ(rig.service.read(name, out).error(), FsFileError::NotMounted);
+    EXPECT_EQ(rig.service.remove(name).error(), FsFileError::NotMounted);
+    EXPECT_EQ(rig.service.requestFormat(kPerson).error(),
+              FsRequestError::AlreadyRunning);
+}
+
+// uses-cert: stamp GOLD 3758-A835-26B7-09B0
+TEST(FsServiceBlank, TheFirstStepFormatsABlankPartOnceAndMounts)
+{
+    Rig rig;
+    startBlank(rig);
+    EXPECT_TRUE(rig.volume.calls.empty());
+    EXPECT_TRUE(rig.service.step());
+    EXPECT_TRUE(rig.service.step());
+    expectOwnFormat(rig);
+    EXPECT_EQ(rig.service.snapshot().state, FsState::Mounted);
+    EXPECT_EQ(rig.io.cleanups, 1);
+}
+
+// uses-cert: stamp GOLD ADD1-073A-902D-5B64
+TEST(FsServiceBlank, APartWithContentIsNotFormatted)
+{
+    Rig rig;
+    startMissing(rig);
+    EXPECT_TRUE(rig.service.step());
+    EXPECT_TRUE(rig.volume.calls.empty());
+    const auto now = rig.service.snapshot();
+    EXPECT_EQ(now.state, FsState::Unavailable);
+    EXPECT_EQ(now.diag.reason, storage::FsReason::MountFailed);
+}
+
+// uses-cert: stamp GOLD 1E54-6F97-573C-5BC0
+TEST(FsServiceBlank, NothingIsAskedOfAnAbsentOrUnknownPart)
+{
+    for (const auto& answer : {storage_test::kHighAnswer,
+                               storage_test::kStrangerAnswer}) {
+        Rig rig;
+        rig.volume.look.result = storage::FsContent::Blank;
+        rig.service.start(U3Probe::read(storage::parseJedecId(answer)));
+        EXPECT_FALSE(rig.service.step());
+        EXPECT_TRUE(rig.service.step());
+        EXPECT_TRUE(rig.volume.calls.empty());
+        EXPECT_TRUE(rig.volume.look.seen.empty());
+        EXPECT_EQ(rig.service.snapshot().state, FsState::Unavailable);
+    }
+}
+
+// uses-cert: stamp GOLD 9B7A-A83C-B070-A104
+TEST(FsServiceBlank, AnUpdateThatStartsMeanwhileMakesItWait)
+{
+    Rig rig;
+    startBlank(rig);
+    rig.volume.look.during = [&rig] { rig.ota.running = true; };
+    EXPECT_TRUE(rig.service.step());
+    EXPECT_TRUE(rig.service.step());
+    EXPECT_EQ(rig.volume.calls.size(), 1U);
+    EXPECT_EQ(rig.service.snapshot().state, FsState::Starting);
+    rig.ota.running = false;
+    rig.volume.look.during = nullptr;
+    rig.volume.calls.clear();
+    EXPECT_TRUE(rig.service.step());
+    expectOwnFormat(rig);
+}
+
+// uses-cert: stamp GOLD 85EA-E0F9-D077-C69A
+TEST(FsServiceBlank, SaysFormattingAndRefusesFilesMeanwhile)
+{
+    Rig rig;
+    startBlank(rig);
+    rig.volume.duringFormat = [&rig] {
+        rig.volume.mountResult = {};
+        expectBusyFormatting(rig);
+    };
+    EXPECT_TRUE(rig.service.step());
+    EXPECT_EQ(rig.service.snapshot().state, FsState::Mounted);
+}
+
+// uses-cert: stamp GOLD 8A2A-3B5A-48B4-A0A0
+TEST(FsServiceBlank, AFailedFormatIsNotTriedAgainButAPersonMay)
+{
+    Rig rig;
+    startBlank(rig);
+    rig.volume.formatResult =
+        std::unexpected{platform::PlatformError::Driver};
+    EXPECT_FALSE(rig.service.step());
+    rig.volume.calls.clear();
+    EXPECT_TRUE(rig.service.step());
+    EXPECT_TRUE(rig.volume.calls.empty());
+    EXPECT_EQ(rig.service.snapshot().diag.reason,
+              storage::FsReason::FormatFailed);
+    rig.volume.formatResult = {};
+    EXPECT_TRUE(rig.service.requestFormat(kPerson));
+    EXPECT_TRUE(rig.service.step());
+    EXPECT_EQ(rig.service.snapshot().state, FsState::Mounted);
 }
 
 /// A volume that lets the test look at the service while it formats.

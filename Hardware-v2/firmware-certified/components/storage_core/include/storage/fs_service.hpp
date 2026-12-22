@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD EE1E-8CAF-CA74-1D84
+// uses-cert: stamp-file GOLD 7881-206A-A76A-0A6C
 /// @file
 /// The one owner of the filesystem: it mounts and formats on the step of a
 /// task, and serves files and state to every task.
@@ -23,7 +23,7 @@
 namespace storage {
 
 /// Serialises mount, format and files.
-// uses-cert: stamp GOLD DFE7-1688-FC66-8702
+// uses-cert: stamp GOLD A999-532A-C7CA-AFA0
 class FsService final : public IFileStore {
 public:
     /// What the service works with. All must outlive it.
@@ -49,7 +49,9 @@ public:
     void start(const U3Probe& probe);
 
     /// One step of the services cycle, after the boot: the first one mounts,
-    /// a later one runs a requested format. It blocks for as long as that
+    /// a later one runs a requested format. When the volume of a blank part
+    /// does not mount, the first step also formats it, once, and mounts it;
+    /// it publishes Formatting meanwhile. It blocks for as long as all that
     /// takes. During an update it does nothing.
     [[nodiscard]] platform::PlatformStatus step();
 
@@ -72,12 +74,12 @@ public:
         const FileName& name) override;
 
 private:
-    /// Why a request cannot be kept, if it cannot.
-    [[nodiscard]] std::optional<FsRequestError> refusal(
-        const platform::ExplicitCommand& command) const;
-
     /// Mounts after the recorded probe and clears the leftovers.
     [[nodiscard]] platform::PlatformStatus mountProbed();
+
+    /// Formats the blank part, unless an update has started: then the
+    /// probe is kept and the next step begins again.
+    [[nodiscard]] platform::PlatformStatus formatBlank();
 
     /// Runs the waiting format, if any.
     [[nodiscard]] platform::PlatformStatus formatRequested();
