@@ -135,6 +135,7 @@ add_library(boot_core
   ../components/boot_core/src/consent_endpoint.cpp
   ../components/boot_core/src/ram_confirm_consent.cpp
   ../components/boot_core/src/confirm_progress.cpp
+  ../components/boot_core/src/trial_snapshot.cpp
   ../components/boot_core/src/confirm_section.cpp
   ../components/boot_core/src/stability_record.cpp
   ../components/boot_core/src/application.cpp
@@ -2789,6 +2790,10 @@ add_test(NAME consent_endpoint_tests COMMAND consent_endpoint_tests)
 add_executable(confirm_section_tests boot_core/confirm_section_tests.cpp)
 target_link_libraries(confirm_section_tests PRIVATE boot_core GTest::gtest_main)
 add_test(NAME confirm_section_tests COMMAND confirm_section_tests)
+
+add_executable(trial_snapshot_tests boot_core/trial_snapshot_tests.cpp)
+target_link_libraries(trial_snapshot_tests PRIVATE boot_core GTest::gtest_main)
+add_test(NAME trial_snapshot_tests COMMAND trial_snapshot_tests)
 
 # ---- services_shell: station list shared by two tasks (10.9) ----
 add_executable(locked_station_store_tests
