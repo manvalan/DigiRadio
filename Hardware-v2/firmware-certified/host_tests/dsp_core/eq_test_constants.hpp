@@ -1,9 +1,10 @@
-// uses-cert: stamp-file GOLD E4E7-D8C3-BFE1-1C51
+// uses-cert: stamp-file GOLD B543-30D6-FCFE-2CA4
 /// @file
 /// Expected values of the EQ host tests.
 #pragma once
 
 #include <array>
+#include <cstddef>
 
 #include "dsp/biquad.hpp"
 #include "dsp_test_constants.hpp"
@@ -22,5 +23,13 @@ constexpr auto kBarelyStableFilters = std::to_array<dsp::Biquad>({
     {1, 0, 0, 1.5 - kOneLsb, -0.5},
     {1, 0, 0, kOneLsb - 1.5, -0.5},
 });
+
+/// The first two stages the app's profile can change.
+constexpr std::size_t kFirstProfileStage = 1;
+constexpr std::size_t kSecondProfileStage = 2;
+
+/// A bus call inside the second stage: one stage takes seven writes and five
+/// reads.
+constexpr std::size_t kCallInSecondStage = 14;
 
 }  // namespace dsp::test

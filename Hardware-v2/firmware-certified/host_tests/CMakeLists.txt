@@ -600,6 +600,7 @@ add_library(dsp_core
   ../components/dsp_core/src/eq_settings.cpp
   ../components/dsp_core/src/eq_words.cpp
   ../components/dsp_core/src/eq_writer.cpp
+  ../components/dsp_core/src/feature_applier.cpp
   ../components/dsp_core/src/fixed_point.cpp
   ../components/dsp_core/src/gated_adau_bus.cpp
   ../components/dsp_core/src/gated_dsp_pins.cpp
@@ -638,6 +639,7 @@ add_executable(dsp_core_tests
   dsp_core/dsp_task_tick_tests.cpp
   dsp_core/eq_design_tests.cpp
   dsp_core/eq_writer_tests.cpp
+  dsp_core/feature_applier_tests.cpp
   dsp_core/fixed_point_tests.cpp
   dsp_core/gated_ports_tests.cpp
   dsp_core/healthy_read_tests.cpp
