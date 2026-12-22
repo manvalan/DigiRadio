@@ -22,13 +22,13 @@
   "level": "gold",
   "summary": {
     "module": {
-      "gold": 1117
+      "gold": 1120
     },
     "class": {
       "gold": 1106
     },
     "function": {
-      "gold": 4808
+      "gold": 4816
     }
   },
   "failures": {},
@@ -40041,6 +40041,31 @@
           ]
         }
       ]
+    },
+    {
+      "kind": "module",
+      "name": "components/core/include/core/flash_map.hpp",
+      "path": "components/core/include/core/flash_map.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        59
+      ],
+      "sha256": "5383ab81279492f04ca1232b6fc889ca31831158e54c399a90c4f1aa8d94b148",
+      "metrics": {
+        "length_lines": 58,
+        "max_line_width": 76,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "E06E-FDD1-DFBC-57D4",
+      "children": []
     },
     {
       "kind": "module",
@@ -154285,6 +154310,337 @@
     },
     {
       "kind": "module",
+      "name": "host_tests/core/flash_map_test_constants.hpp",
+      "path": "host_tests/core/flash_map_test_constants.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        15
+      ],
+      "sha256": "790875132b86bbbb7dfdff31474513871229d1ac3b206ea01c447dc1dcbebc88",
+      "metrics": {
+        "length_lines": 14,
+        "max_line_width": 74,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "F005-7976-E71E-13E7",
+      "children": []
+    },
+    {
+      "kind": "module",
+      "name": "host_tests/core/flash_map_tests.cpp",
+      "path": "host_tests/core/flash_map_tests.cpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        101
+      ],
+      "sha256": "ac6a7be3a6cfc825b1b06d4d2e50c26505c9742e283fb7d0c1cc92c0889fac41",
+      "metrics": {
+        "length_lines": 92,
+        "max_line_width": 77,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "81F7-A941-D9F1-56EC",
+      "children": [
+        {
+          "kind": "function",
+          "name": "fieldsOf",
+          "path": "host_tests/core/flash_map_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            22,
+            31
+          ],
+          "sha256": "91e71ca1194d6eb369f1dc2218792c0f0b5320e4f7db069f65edf7eb7af5cb73",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 1,
+            "length_lines": 10,
+            "max_line_width": 63,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 4,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "03D8-3F95-6A98-D016",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "bytesOf",
+          "path": "host_tests/core/flash_map_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            35,
+            38
+          ],
+          "sha256": "0a4c23283fabfbf08061d83a641126ace8f9dd615620ef297e162f8bc9e07de1",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 1,
+            "length_lines": 4,
+            "max_line_width": 66,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "0670-7B0F-8AC9-0D1A",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "regionOf",
+          "path": "host_tests/core/flash_map_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            42,
+            47
+          ],
+          "sha256": "174300710faf82f144f5dae2dad0f161f6b9b1e5920a0b4676cada569f2689f0",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 1,
+            "length_lines": 6,
+            "max_line_width": 77,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "6DE9-5F55-91DE-A9C0",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "readPartitions",
+          "path": "host_tests/core/flash_map_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            51,
+            63
+          ],
+          "sha256": "d668c7506d6269c2b2cc244920ca69c7144a8ca010d968571a2b8acfa7455277",
+          "metrics": {
+            "cyclomatic_complexity": 4,
+            "parameter_count": 0,
+            "length_lines": 13,
+            "max_line_width": 69,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 2,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 4,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "D666-4663-715C-06F1",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "mappedPartitions",
+          "path": "host_tests/core/flash_map_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            67,
+            76
+          ],
+          "sha256": "ba36c1fd54556928fec2f71635049a4b4b5783719bc3a305b832ee9e2fdfb6d8",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 0,
+            "length_lines": 10,
+            "max_line_width": 47,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "C92C-080C-63F2-B94C",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(FlashMap,EveryTableRowIsTheRegionOfTheSameName)",
+          "path": "host_tests/core/flash_map_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            79,
+            86
+          ],
+          "sha256": "ec348e54825deb199630ae30ed34f64f167f8eb43694ce9c30afa23529125187",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 2,
+            "length_lines": 8,
+            "max_line_width": 57,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "701A-1A89-781E-F744",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(FlashMap,EveryMappedPartitionIsInTheTable)",
+          "path": "host_tests/core/flash_map_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            89,
+            92
+          ],
+          "sha256": "1bf97a1ac1ff75d3d358b92d0ed96db0dff4f68b28c37a41941b3654399b500e",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 4,
+            "max_line_width": 66,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "322A-5736-F91E-87BC",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(FlashMap,TheImageStoreTouchesNoNeighbour)",
+          "path": "host_tests/core/flash_map_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            95,
+            99
+          ],
+          "sha256": "5be7957ff887cb3c0e68dba63b7657c8c71736d0079651cfaaf8261b4b7569cc",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 5,
+            "max_line_width": 70,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "63AD-88E9-C427-8DDF",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "host_tests/core/functions_test_constants.hpp",
       "path": "host_tests/core/functions_test_constants.hpp",
       "language": "cpp",
@@ -225453,5 +225809,5 @@
       ]
     }
   ],
-  "certificate_id": "4E4D-7ADC-E2AA-2B14"
+  "certificate_id": "9E0E-E756-E692-2216"
 }

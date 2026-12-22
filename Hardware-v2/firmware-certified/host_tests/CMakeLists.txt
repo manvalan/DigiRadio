@@ -69,6 +69,12 @@ add_executable(core_little_endian_tests core_little_endian_tests.cpp)
 target_link_libraries(core_little_endian_tests PRIVATE core GTest::gtest_main)
 add_test(NAME core_little_endian_tests COMMAND core_little_endian_tests)
 
+add_executable(flash_map_tests core/flash_map_tests.cpp)
+target_link_libraries(flash_map_tests PRIVATE core GTest::gtest_main)
+target_compile_definitions(flash_map_tests PRIVATE
+  PARTITIONS_CSV="${CMAKE_CURRENT_SOURCE_DIR}/../partitions.csv")
+add_test(NAME flash_map_tests COMMAND flash_map_tests)
+
 add_library(boot_core
   ../components/boot_core/src/safe_image_scanner.cpp
   ../components/boot_core/src/slot_info.cpp
