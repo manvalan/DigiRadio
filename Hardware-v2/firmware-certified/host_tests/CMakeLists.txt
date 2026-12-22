@@ -742,6 +742,29 @@ add_test(NAME dsp_image_reproducible
 set_tests_properties(dsp_image_reproducible PROPERTIES
   FIXTURES_REQUIRED dsp_image)
 
+# The EEPROM writer program must be what the converter makes from the export
+# of its own SigmaStudio+ project; the self boot image is the one that project
+# folder of the DSP holds.
+set(DSP_DATA ${CMAKE_CURRENT_SOURCE_DIR}/../components/dsp_core/data)
+set(DSP_WRITER_EXPORT
+  ${CMAKE_CURRENT_SOURCE_DIR}/../../firmware/dsp/sigmastudio/eeprom_writer/export)
+add_test(NAME dsp_writer_generate
+  COMMAND ${Python3_EXECUTABLE} -I ${DSP_IMAGE_TOOLS}/make_dsp_image.py
+          --export ${DSP_WRITER_EXPORT}
+          --stem DigiRadio_EepromWriter_ADAU145xSchematic_0
+          --output ${CMAKE_CURRENT_BINARY_DIR}/eeprom_writer.bin)
+set_tests_properties(dsp_writer_generate PROPERTIES FIXTURES_SETUP dsp_writer)
+add_test(NAME dsp_writer_reproducible
+  COMMAND ${CMAKE_COMMAND} -E compare_files
+          ${CMAKE_CURRENT_BINARY_DIR}/eeprom_writer.bin
+          ${DSP_DATA}/eeprom_writer.bin)
+set_tests_properties(dsp_writer_reproducible PROPERTIES
+  FIXTURES_REQUIRED dsp_writer)
+add_test(NAME dsp_selfboot_image_is_current
+  COMMAND ${CMAKE_COMMAND} -E compare_files
+          ${DSP_DATA}/selfboot_v5.bin
+          ${CMAKE_CURRENT_SOURCE_DIR}/../../dsp/selfboot/adau1452_selfboot_v5.bin)
+
 # The committed cell map must be what the generator makes from the export.
 set(DSP_CELL_MAP
   ${CMAKE_CURRENT_SOURCE_DIR}/../components/dsp_core/include/dsp/cell_map_v5_constants.hpp)

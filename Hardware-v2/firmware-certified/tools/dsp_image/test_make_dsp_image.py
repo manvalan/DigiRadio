@@ -1,4 +1,4 @@
-# uses-cert: stamp-file GOLD F244-5E42-CB5E-FB68
+# uses-cert: stamp-file GOLD 41E3-A3EB-75A3-E23E
 """Tests of the DSP image converter on a tiny synthetic export."""
 
 import contextlib
@@ -22,7 +22,7 @@ FILES = {
 }
 
 
-# uses-cert: stamp GOLD 13C8-BC0D-68A6-40CA
+# uses-cert: stamp GOLD 5556-6605-5FDD-A79C
 class ConverterTest(unittest.TestCase):
     """Good and damaged exports go through the command line."""
 
@@ -77,6 +77,19 @@ class ConverterTest(unittest.TestCase):
                 self.assertEqual(status, 1)
                 self.assertIn("make_dsp_image:", message)
                 self.assertFalse(self.output.exists())
+
+    # uses-cert: stamp GOLD A9D7-18E2-4AC1-5EDA
+    def test_stem_names_the_export_of_another_project(self):
+        """The files of a project with another name are read with --stem."""
+        self._write_export(("", "", ""))
+        for suffix, _ in FILES.values():
+            path = self.folder / (const.EXPORT_STEM + suffix)
+            path.rename(self.folder / ("Other" + suffix))
+        status = make_dsp_image.main([
+            "--export", str(self.folder), "--output", str(self.output),
+            "--stem", "Other"])
+        self.assertEqual(status, 0)
+        self.assertEqual(self.output.read_bytes(), samples.IMAGE)
 
 
 if __name__ == "__main__":
