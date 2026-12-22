@@ -18,7 +18,7 @@ namespace radio {
 
 /// FM side of the chip. Needs the FM application booted: otherwise every
 /// command fails with NotBooted or WrongBand without using the bus.
-// uses-cert: stamp GOLD D0C2-75A9-8EBC-18EC
+// uses-cert: stamp GOLD BC46-CD54-9417-CD83
 class FmTuner {
 public:
     /// The collaborators must outlive the tuner.

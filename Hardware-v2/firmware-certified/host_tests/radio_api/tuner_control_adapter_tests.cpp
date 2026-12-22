@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD ADBB-C4B5-6B96-B63A
+// uses-cert: stamp-file GOLD D651-4417-A8AC-2F31
 /// @file
 /// Host tests of the radio behind the tuner port.
 
@@ -56,20 +56,21 @@ constexpr api::PlayRequest kPlay{radio_api_test::kServiceId,
                                  radio_api_test::kComponentId};
 
 /// Every request had the deadline of this budget, from time zero.
-// uses-cert: stamp GOLD AB20-F8F0-A726-B4E4
+// uses-cert: stamp GOLD C8FA-CAFC-A3F3-6D03
 void expectDeadlines(const Rig& rig, std::size_t requests,
-                     radio::WaitMs budget)
+                     core::Delay<core::ms> budget)
 {
     EXPECT_EQ(rig.queue.deadlines,
-              std::vector<std::uint64_t>(requests, budget.count));
+              std::vector<std::uint64_t>(requests, static_cast<std::uint64_t>(
+                  budget.value())));
 }
 
-// uses-cert: stamp GOLD 3F90-B694-DA96-9055
+// uses-cert: stamp GOLD EA44-2D15-3C29-0C0B
 TEST(TunerControlAdapter, readsTheStatusWithoutTheQueue)
 {
     Rig rig;
     rig.health.value.analog = true;
-    rig.health.value.chip = {radio::RadioBand::Dab, true, 0};
+    rig.health.value.chip = {radio::RadioBand::Dab, true};
     const api::ITunerControl& port = rig.adapter;
     const auto status = port.status();
     ASSERT_TRUE(status.has_value());
@@ -78,13 +79,13 @@ TEST(TunerControlAdapter, readsTheStatusWithoutTheQueue)
     EXPECT_TRUE(rig.queue.commands.empty());
 }
 
-// uses-cert: stamp GOLD CEE2-D5D3-D4DC-E12C
+// uses-cert: stamp GOLD 97EC-F984-B8B8-50F3
 TEST(TunerControlAdapter, tunesFmAndAnswersTheStateAfterIt)
 {
     Rig rig;
     radio::RadioHealth after{};
     after.analog = true;
-    after.chip = {radio::RadioBand::Fm, true, 0};
+    after.chip = {radio::RadioBand::Fm, true};
     rig.queue.answers = {radio::CommandStatus{{}, after}};
     const auto status = rig.adapter.tune(fmRequest());
     ASSERT_TRUE(status.has_value());

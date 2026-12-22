@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 99D8-90CB-FB78-14E9
+// uses-cert: stamp-file GOLD D9DA-02FC-C578-869A
 /// @file
 /// The calibration port over the queue of the radio task.
 
@@ -11,15 +11,15 @@
 
 namespace radio_api {
 
-// uses-cert: stamp GOLD F357-1D8C-65FA-B36D
+// uses-cert: stamp GOLD 08DD-F97A-91ED-FE85
 CalibrationControlAdapter::CalibrationControlAdapter(
-    IRadioCommandQueue& queue, const radio::IClockMs& clock) noexcept
+    IRadioCommandQueue& queue, const core::IMonotonicClock& clock) noexcept
     : queue_(queue), clock_(clock)
 {
 }
 
 std::expected<api::CrystalProposalView, api::CalibrationFailure>
-// uses-cert: stamp GOLD 6E50-069D-77F5-6C11
+// uses-cert: stamp GOLD 05D2-DE69-F55F-7D4B
 CalibrationControlAdapter::measureCrystal(
     const api::CrystalMeasureRequest& request)
 {
@@ -34,7 +34,7 @@ CalibrationControlAdapter::measureCrystal(
 }
 
 std::expected<api::CrystalAppliedView, api::CalibrationFailure>
-// uses-cert: stamp GOLD 3D11-C54A-1B88-41A7
+// uses-cert: stamp GOLD 0BB0-17DA-DC81-64AF
 CalibrationControlAdapter::applyCrystal(const api::CrystalChange& change)
 {
     return applyCommandOf(change)
@@ -48,11 +48,11 @@ CalibrationControlAdapter::applyCrystal(const api::CrystalChange& change)
 
 std::expected<radio::CalibrationOutcome::value_type,
               api::CalibrationFailure>
-// uses-cert: stamp GOLD 51FF-240F-32D0-F688
+// uses-cert: stamp GOLD 1E28-82A2-3E6C-587A
 CalibrationControlAdapter::run(const radio::command::Calibration& request,
-                               radio::WaitMs budget)
+                               core::Delay<core::ms> budget)
 {
-    const radio::Deadline deadline{clock_.nowMs() + budget.count};
+    const core::Instant<core::ms> deadline = clock_.now() + budget;
     const auto answer = queue_.submit(request, deadline);
     if (!answer) {
         return std::unexpected(answer.error() == QueueFailure::Timeout

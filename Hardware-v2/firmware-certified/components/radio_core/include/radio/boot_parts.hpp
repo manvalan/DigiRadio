@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B505-86BE-8D4A-EDF6
+// uses-cert: stamp-file GOLD 5CC8-9A38-35B2-6015
 /// @file
 /// What a BootLoader is given and what it learns.
 #pragma once
@@ -16,7 +16,7 @@
 namespace radio {
 
 /// Lines and time the boot uses. All must outlive the loader.
-// uses-cert: stamp GOLD 22EC-51D9-2646-C5CD
+// uses-cert: stamp GOLD 5FB7-420C-00C4-4747
 struct BootPorts {
     /// Commands to the chip.
     SiTransport& transport;
@@ -25,7 +25,7 @@ struct BootPorts {
     /// Pauses of the boot.
     IDelay& delay;
     /// Time of the boot.
-    const IClockMs& clock;
+    const core::IMonotonicClock& clock;
     /// Configuration of the application that BOOT started.
     IPostBootSetup& setup;
 };
@@ -56,10 +56,10 @@ struct PartInfo {
 };
 
 /// What the last successful boot measured and read.
-// uses-cert: stamp GOLD CBCB-B669-ACF6-B1A2
+// uses-cert: stamp GOLD 258E-2B1B-4987-14B8
 struct BootReport {
-    /// Time from reset to the running application, in milliseconds.
-    std::uint64_t durationMs = 0;
+    /// Time from reset to the running application.
+    core::Delay<core::ms> duration{0};
     /// Empty when the chip did not answer GET_PART_INFO.
     std::optional<PartInfo> partInfo;
     /// Property the configuration stopped at, empty when none did.

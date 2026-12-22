@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CE0C-C2CE-6B63-D1A7
+// uses-cert: stamp-file GOLD B3A8-1525-8A5E-4DC8
 /// @file
 /// Host tests of the radio delay: the tick arithmetic.
 
@@ -14,12 +14,12 @@ namespace {
 using namespace radio_shell_test;
 
 /// Ticks that one wait asks for, with a tick of the given period.
-// uses-cert: stamp GOLD B99C-622F-25DB-8F7C
+// uses-cert: stamp GOLD 8F20-792B-A676-88DD
 std::uint32_t ticksFor(std::uint32_t ms, std::uint32_t periodMs)
 {
     FakeRtosTickApi rtos(periodMs);
     radio_shell::RadioDelay delay(rtos);
-    delay.waitMs(ms);
+    delay.wait(core::Delay<core::ms>{ms});
     return rtos.waits().at(0);
 }
 

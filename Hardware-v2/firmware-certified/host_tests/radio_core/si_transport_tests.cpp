@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 80CE-07C7-E12C-D94E
+// uses-cert: stamp-file GOLD D1E1-F056-8509-B17E
 /// @file
 /// Host tests of the transport of Si4684 commands over SPI.
 
@@ -41,13 +41,14 @@ TEST(SiTransport, SendWritesThenWaitsForCts)
 }
 
 /// A long wait is passed explicitly and replaces the default.
-// uses-cert: stamp GOLD CB12-B27E-DD65-9CB2
+// uses-cert: stamp GOLD 2ADC-DCBF-467A-EBFF
 TEST(SiTransport, SendUsesTheGivenTimeout)
 {
     Rig rig;
     rig.spi.addReply(radio_test::kBusyReply);
     const auto result =
-        rig.transport.send(radio::boot(), radio_test::kOddTimeoutMs);
+        rig.transport.send(radio::boot(),
+                           core::Delay<core::ms>{radio_test::kOddTimeoutMs});
     ASSERT_FALSE(result.has_value());
     EXPECT_EQ(result.error(), radio::RadioError::Timeout);
     EXPECT_EQ(rig.time.nowMs(), radio_test::kOddTimeoutMs);

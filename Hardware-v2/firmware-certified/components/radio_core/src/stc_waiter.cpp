@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F953-BC2F-B3DC-5B34
+// uses-cert: stamp-file GOLD B469-01E0-F8A9-37FE
 /// @file
 /// Wait for the tune-complete flag.
 
@@ -12,26 +12,25 @@
 
 namespace radio {
 
-// uses-cert: stamp GOLD 1920-BB70-1A87-0E70
+// uses-cert: stamp GOLD FA26-D792-374C-6CA2
 StcWaiter::StcWaiter(SiTransport& transport,
-                     const IClockMs& clock,
+                     const core::IMonotonicClock& clock,
                      IDelay& delay) noexcept
     : transport_(transport), clock_(clock), delay_(delay)
 {
 }
 
-// uses-cert: stamp GOLD 5BC4-127F-0966-3EA3
-RadioStatus StcWaiter::wait(std::uint64_t timeoutMs)
+// uses-cert: stamp GOLD 5121-FD70-27C6-AF49
+RadioStatus StcWaiter::wait(core::Delay<core::ms> timeout)
 {
-    const std::uint64_t deadline = clock_.nowMs() + timeoutMs;
+    const core::Instant<core::ms> deadline = clock_.now() + timeout;
     auto done = pollOnce();
     while (done && !*done) {
-        const std::uint64_t now = clock_.nowMs();
+        const core::Instant<core::ms> now = clock_.now();
         if (now >= deadline) {
             return std::unexpected(RadioError::Timeout);
         }
-        delay_.waitMs(static_cast<std::uint32_t>(
-            std::min<std::uint64_t>(kStcPollPeriodMs, deadline - now)));
+        delay_.wait(std::min(kStcPollPeriod, deadline - now));
         done = pollOnce();
     }
     if (!done) {
@@ -40,7 +39,7 @@ RadioStatus StcWaiter::wait(std::uint64_t timeoutMs)
     return {};
 }
 
-// uses-cert: stamp GOLD E6A1-12A2-E25E-FF17
+// uses-cert: stamp GOLD FD74-FA76-E9AA-8CF1
 RadioResult<bool> StcWaiter::pollOnce()
 {
     std::array<std::uint8_t, kStcReplyBytes> buffer{};

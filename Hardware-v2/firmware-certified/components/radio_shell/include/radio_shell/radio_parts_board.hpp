@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3A39-7875-49B4-C3B6
+// uses-cert: stamp-file GOLD B876-6AA3-4BE5-0628
 /// @file
 /// The groups a RadioStack is made of.
 #pragma once
@@ -31,7 +31,7 @@
 #include "radio_shell/epoch_spi_device.hpp"
 #include "radio_shell/flash_chip_api.hpp"
 #include "radio_shell/heartbeat_alive.hpp"
-#include "radio_shell/radio_clock.hpp"
+#include "boot_shell/clock_adapter.hpp"
 #include "radio_shell/radio_delay.hpp"
 #include "radio_shell/radio_mailbox.hpp"
 #include "radio_shell/radio_signals.hpp"
@@ -109,13 +109,13 @@ struct RadioLines {
 };
 
 /// Clock, pauses and sign of life of the radio.
-// uses-cert: stamp GOLD 83DA-550E-D1AE-77F3
+// uses-cert: stamp GOLD 9D68-1AFC-09F2-71FE
 struct RadioPace {
     /// Over the timer and the ticks.
     explicit RadioPace(const RadioSystemSeams& system);
 
     /// Uptime on 64 bits.
-    RadioClock clock;
+    boot_shell::ClockAdapter clock;
     /// Pause in ticks.
     RadioDelay delay;
     /// Heartbeat of the task.

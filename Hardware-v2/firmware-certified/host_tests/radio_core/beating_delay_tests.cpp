@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FDFF-B1D5-0349-1E8A
+// uses-cert: stamp-file GOLD CF60-9931-191F-01ED
 /// @file
 /// Host tests of the beating pause: the longest silence of a cold tune.
 
@@ -23,19 +23,20 @@ constexpr auto kWatchdogMs =
     static_cast<std::uint64_t>(boot::kHeartbeatTimeout.value());
 
 /// Watchdog that keeps the longest silence.
-// uses-cert: stamp GOLD 6890-A365-DD03-77F2
+// uses-cert: stamp GOLD 0089-814F-967B-DB8C
 class GapAlive final : public radio::IAlive {
 public:
-    // uses-cert: stamp GOLD 3C84-C4C9-128E-DAEA
-    explicit GapAlive(const radio::IClockMs& clock) noexcept : clock_(clock)
+    // uses-cert: stamp GOLD D226-B4F0-8482-EEBA
+    explicit GapAlive(const core::IMonotonicClock& clock) noexcept
+        : clock_(clock)
     {
     }
 
-    // uses-cert: stamp GOLD EEA3-6C58-7CE5-4696
+    // uses-cert: stamp GOLD BD53-990C-9324-0B65
     void beat() override
     {
-        longest_ = std::max(longest_, clock_.nowMs() - last_);
-        last_ = clock_.nowMs();
+        longest_ = std::max(longest_, nowMs() - last_);
+        last_ = nowMs();
     }
 
     // uses-cert: stamp GOLD 44F2-C218-A148-A261
@@ -45,7 +46,15 @@ public:
     }
 
 private:
-    const radio::IClockMs& clock_;
+    /// Milliseconds since the boot, as the clock reads them.
+    // uses-cert: stamp GOLD 580B-30D2-41C0-5352
+    [[nodiscard]] std::uint64_t nowMs() const
+    {
+        return static_cast<std::uint64_t>(
+            clock_.now().fromOrigin().value());
+    }
+
+    const core::IMonotonicClock& clock_;
     std::uint64_t last_ = 0;
     std::uint64_t longest_ = 0;
 };
@@ -125,13 +134,13 @@ struct ColdTune {
                                   wires.pause.delay}}};
 };
 
-// uses-cert: stamp GOLD 259C-ACDB-17E7-E8CA
+// uses-cert: stamp GOLD 484B-49D2-E27B-63B1
 TEST(BeatingDelay, WaitsThenBeats)
 {
     FakeRadioTime time;
     GapAlive alive{time};
     radio::BeatingDelay delay{time, alive};
-    delay.waitMs(radio_test::kPauseMs);
+    delay.wait(core::Delay<core::ms>{radio_test::kPauseMs});
     EXPECT_EQ(time.nowMs(), radio_test::kPauseMs);
     EXPECT_EQ(alive.longestMs(), radio_test::kPauseMs);
 }

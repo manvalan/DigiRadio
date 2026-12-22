@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 22C6-A4AC-3355-EC35
+// uses-cert: stamp-file GOLD 8D3C-36DC-BA3C-74AB
 /// @file
 /// The DAB tuner.
 
@@ -14,13 +14,13 @@ namespace radio {
 namespace {
 
 /// Clears the old STC, tunes and waits for the new one.
-// uses-cert: stamp GOLD 2AEF-B633-F9BD-4919
+// uses-cert: stamp GOLD 370F-6A9A-B751-177E
 RadioStatus startTune(TunerLink& link, DabChannel channel,
                       AntennaCapacitor capacitor)
 {
     return link.send(dabDigradStatus(StcAck::Acknowledge))
         .and_then([&] { return link.send(dabTuneFreq(channel, capacitor)); })
-        .and_then([&] { return link.waitStc(kDabStcTimeoutMs); });
+        .and_then([&] { return link.waitStc(kDabStcTimeout); });
 }
 
 /// Asks for the list and reads its SIZE, checked against the buffer.

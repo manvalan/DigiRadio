@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AB19-6701-E5C4-69A8
+// uses-cert: stamp-file GOLD CFFC-F231-3F61-D0CB
 /// @file
 /// Values of the tests of the "xtal" member.
 #pragma once
@@ -25,6 +25,6 @@ constexpr radio::ResolvedCrystal kBrokenCrystal{
 
 /// A booted DAB chip that took long to boot.
 constexpr radio::RadioBoot kLongestBoot{radio::RadioBand::Dab, false,
-                                        UINT32_MAX};
+                                        core::Delay<core::ms>{UINT32_MAX}};
 
 }  // namespace radio_health_test

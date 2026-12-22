@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1FE1-43B4-2508-5A47
+// uses-cert: stamp-file GOLD AA2F-7DE5-A9F6-8BA0
 /// @file
 /// The radio desk.
 
@@ -90,13 +90,12 @@ RadioStatus RadioDesk::retuneDab(const Listening& before)
         });
 }
 
-// uses-cert: stamp GOLD 0FF1-00EC-0684-4E9B
+// uses-cert: stamp GOLD E927-4753-F6C7-4EEE
 RadioStatus RadioDesk::replay(const DabServiceRef& service)
 {
     RadioStatus played = std::unexpected(RadioError::NotReady);
     for (std::size_t tried = 0; tried < kListTries && !played; ++tried) {
-        delay_.waitMs(
-            static_cast<std::uint32_t>(kListRetryPeriod.value()));
+        delay_.wait(kListRetryPeriod);
         played = radio_.tuners.dab().loadServiceList().and_then(
             [&] { return radio_.tuners.startService(service); });
     }

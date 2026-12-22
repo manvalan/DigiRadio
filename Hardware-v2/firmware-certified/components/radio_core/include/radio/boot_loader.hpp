@@ -24,7 +24,7 @@ class RunningApplication;
 
 /// Brings the chip to the running application of one band. Any failure
 /// after the chip was touched leaves it held in reset.
-// uses-cert: stamp GOLD 98B0-F147-5D21-288A
+// uses-cert: stamp GOLD 5348-67D6-8865-A911
 class BootLoader : public IBootStatus {
 public:
     /// The collaborators must outlive the loader. The source is asked for

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 00EC-7011-9BE9-75CA
+// uses-cert: stamp-file GOLD 7E5C-F164-5EDE-1562
 /// @file
 /// The way of a tuner to the chip, gated by the band it needs.
 #pragma once
@@ -17,7 +17,7 @@
 namespace radio {
 
 /// Transport, boot query and STC wait of one tuner.
-// uses-cert: stamp GOLD C0D4-90BF-04B6-5BD4
+// uses-cert: stamp GOLD DB5C-DA50-E57A-7E76
 class TunerLink {
 public:
     /// The references must outlive the link; band is the one it needs.
@@ -36,7 +36,7 @@ public:
     [[nodiscard]] RadioStatus sendBytes(std::span<const std::uint8_t> bytes);
 
     /// Waits for STCINT at most timeoutMs.
-    [[nodiscard]] RadioStatus waitStc(std::uint64_t timeoutMs);
+    [[nodiscard]] RadioStatus waitStc(core::Delay<core::ms> timeout);
 
     /// Reads buffer.size() bytes of the reply of the last command and checks
     /// that the chip accepted it. The reply points into buffer.

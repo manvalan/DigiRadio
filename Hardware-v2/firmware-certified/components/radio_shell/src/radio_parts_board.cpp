@@ -19,7 +19,7 @@ RadioLines::RadioLines(const RadioBoardSeams& board)
 {
 }
 
-// uses-cert: stamp GOLD 7B08-4A62-8254-3FCF
+// uses-cert: stamp GOLD BE17-D922-C1A7-1F6F
 RadioPace::RadioPace(const RadioSystemSeams& system)
     : clock(system.timer),
       delay(system.ticks),

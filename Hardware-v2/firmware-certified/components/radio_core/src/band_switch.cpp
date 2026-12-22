@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3484-FB77-D81C-4B89
+// uses-cert: stamp-file GOLD A381-410B-1F92-AA30
 /// @file
 /// The band switch.
 
@@ -64,7 +64,7 @@ RadioStatus BandSwitch::shutdown()
     return loader_.shutdown();
 }
 
-// uses-cert: stamp GOLD 60B0-7BAD-F731-4B1B
+// uses-cert: stamp GOLD 4519-B648-6F0A-8E04
 RadioBoot BandSwitch::chip() const noexcept
 {
     const BootState state = loader_.state();
@@ -74,8 +74,7 @@ RadioBoot BandSwitch::chip() const noexcept
         chip.band = state.isBooted(Band::Fm) ? RadioBand::Fm : RadioBand::Dab;
     }
     if (chip.band != RadioBand::None) {
-        chip.durationMs =
-            static_cast<std::uint32_t>(loader_.report().durationMs);
+        chip.duration = loader_.report().duration;
     }
     return chip;
 }

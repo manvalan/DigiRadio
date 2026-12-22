@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3567-A28F-FFA1-090C
+// uses-cert: stamp-file GOLD 001A-CAA0-351A-7DF6
 /// @file
 /// The steps of one boot.
 
@@ -38,23 +38,23 @@ BootSequence::BootSequence(const BootPorts& ports,
 {
 }
 
-// uses-cert: stamp GOLD 42D7-B7A0-2E07-3A54
+// uses-cert: stamp GOLD 5134-E16A-432A-15F3
 RadioStatus BootSequence::reset()
 {
     return driveRstb(kRstbAsserted).and_then([this] {
-        ports_.delay.waitMs(kResetLowMs);
+        ports_.delay.wait(kResetLow);
         return driveRstb(kRstbReleased).and_then([this] {
-            ports_.delay.waitMs(kResetSettleMs);
+            ports_.delay.wait(kResetSettle);
             return deadline_.inTime();
         });
     });
 }
 
-// uses-cert: stamp GOLD 8E37-FE94-6E47-D99F
+// uses-cert: stamp GOLD 9C83-E257-25A2-5779
 RadioStatus BootSequence::powerUp(const PowerUpParams& params)
 {
     return command(radio::powerUp(params)).and_then([this] {
-        ports_.delay.waitMs(kPowerUpSettleMs);
+        ports_.delay.wait(kPowerUpSettle);
         return deadline_.inTime();
     });
 }
@@ -79,10 +79,10 @@ RadioStatus BootSequence::load(const IImageSource& image,
     });
 }
 
-// uses-cert: stamp GOLD 6EB5-C7C5-A4AD-7A92
+// uses-cert: stamp GOLD 4A12-05C5-9E5B-A25C
 void BootSequence::settlePatch()
 {
-    ports_.delay.waitMs(kPatchSettleMs);
+    ports_.delay.wait(kPatchSettle);
 }
 
 // uses-cert: stamp GOLD 804C-CB5D-B2E1-95FE

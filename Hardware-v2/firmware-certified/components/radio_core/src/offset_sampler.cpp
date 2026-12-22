@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CF4F-DC31-A10C-3CCE
+// uses-cert: stamp-file GOLD 207B-D42E-7CCC-C949
 /// @file
 /// The readings of a station.
 
@@ -19,7 +19,7 @@ OffsetSampler::OffsetSampler(RadioDesk& desk, IDelay& delay) noexcept
 {
 }
 
-// uses-cert: stamp GOLD 8A09-19A1-C226-881E
+// uses-cert: stamp GOLD E47C-122C-9C5B-ECC0
 OffsetResult OffsetSampler::sample(const FmFrequency& station)
 {
     if (!desk_.tune(station)) {
@@ -27,14 +27,14 @@ OffsetResult OffsetSampler::sample(const FmFrequency& station)
                                    ? XtalError::TuneFailed
                                    : XtalError::BootFailed);
     }
-    delay_.waitMs(static_cast<std::uint32_t>(kSettleTime.value()));
+    delay_.wait(kSettleTime);
     std::array<FmSignal, kOffsetSamples> readings{};
     std::size_t taken = 0;
     for (std::size_t tried = 0; tried < kOffsetSamples; ++tried) {
         if (const auto reading = desk_.measure()) {
             readings[taken++] = *reading;
         }
-        delay_.waitMs(static_cast<std::uint32_t>(kSamplePeriod.value()));
+        delay_.wait(kSamplePeriod);
     }
     return estimateOffset(std::span(readings).first(taken));
 }

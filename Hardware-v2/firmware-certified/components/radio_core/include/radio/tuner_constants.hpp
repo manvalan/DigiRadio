@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3C6F-0662-6D90-01F7
+// uses-cert: stamp-file GOLD 8E85-B4E8-9CF1-5157
 /// @file
 /// Times and sizes of the FM and DAB tuners. Nothing else in the tuners
 /// holds a number.
@@ -7,6 +7,7 @@
 #include <cstddef>
 #include <cstdint>
 
+#include "core/quantity.hpp"
 #include "radio/dab_constants.hpp"
 #include "radio/fm_constants.hpp"
 #include "radio/radio_constants.hpp"
@@ -14,15 +15,15 @@
 namespace radio {
 
 /// Pause between two STC polls (legacy driver, kStcPollMs).
-constexpr std::uint32_t kStcPollPeriodMs = 20;
+constexpr core::Delay<core::ms> kStcPollPeriod{20};
 
 /// Longest wait for the STC of an FM tune: the 150 ms of the card with
 /// margin for the valid-channel measure. The legacy allowed 250 polls of
 /// 20 ms (kStcRetries, kStcPollMs) for every tune and seek.
-constexpr std::uint64_t kFmStcTimeoutMs = 500;
+constexpr core::Delay<core::ms> kFmStcTimeout{500};
 
 /// Longest wait for the STC of a DAB tune: the legacy 250 polls of 20 ms.
-constexpr std::uint64_t kDabStcTimeoutMs = 5000;
+constexpr core::Delay<core::ms> kDabStcTimeout{5000};
 
 /// Bytes read to poll STATUS0.
 constexpr std::size_t kStcReplyBytes = kReplyLeadInBytes + kStatusBytes;

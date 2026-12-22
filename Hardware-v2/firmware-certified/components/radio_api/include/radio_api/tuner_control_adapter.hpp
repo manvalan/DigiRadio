@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 35DC-A0A1-3E14-ACE7
+// uses-cert: stamp-file GOLD 733E-241C-CFDF-7E6D
 /// @file
 /// The radio behind the tuner port of the HTTP layer.
 #pragma once
@@ -8,14 +8,13 @@
 #include "api/tuner_control.hpp"
 #include "radio/radio_health_source.hpp"
 #include "radio/service_list_box.hpp"
-#include "radio/time_seams.hpp"
-#include "radio/wait_time.hpp"
+#include "core/monotonic_clock.hpp"
 #include "radio_api/radio_command_queue.hpp"
 
 namespace radio_api {
 
 /// What the adapter is given. All must outlive it.
-// uses-cert: stamp GOLD 195A-F360-4BCA-8452
+// uses-cert: stamp GOLD E69A-B74B-01BF-59A9
 struct TunerAdapterPorts {
     /// The way to the radio task.
     IRadioCommandQueue& queue;
@@ -24,14 +23,14 @@ struct TunerAdapterPorts {
     /// The published DAB services.
     const radio::IServiceListSource& services;
     /// The clock the deadlines are told on.
-    const radio::IClockMs& clock;
+    const core::IMonotonicClock& clock;
 };
 
 /// Implements api::ITunerControl over the radio task. status() and
 /// services() read what is published and ask nothing of the radio. tune()
 /// and play() answer synchronously, each within one budget
 /// (reply_budget_constants.hpp). It never powers the analog side.
-// uses-cert: stamp GOLD 47FD-E13E-A1E0-C4DD
+// uses-cert: stamp GOLD C411-B790-6A19-2603
 class TunerControlAdapter final : public api::ITunerControl {
 public:
     /// The collaborators must outlive the adapter.
@@ -63,15 +62,16 @@ public:
 
 private:
     /// The instant the budget ends.
-    [[nodiscard]] radio::Deadline deadlineAfter(radio::WaitMs budget) const;
+    [[nodiscard]] core::Instant<core::ms> deadlineAfter(
+        core::Delay<core::ms> budget) const;
 
     /// Submits a command; the health after it when it worked.
     [[nodiscard]] std::expected<radio::RadioHealth, api::PortFailure> run(
-        const radio::RadioCommand& command, radio::Deadline deadline);
+        const radio::RadioCommand& command, core::Instant<core::ms> deadline);
 
     /// Loads the list when none, or an empty one, is published.
     [[nodiscard]] std::expected<void, api::PortFailure> ensureList(
-        radio::Deadline deadline);
+        core::Instant<core::ms> deadline);
 
     TunerAdapterPorts ports_;
 };

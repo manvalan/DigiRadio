@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1FF8-436A-6B74-134A
+// uses-cert: stamp-file GOLD F238-93D9-CC33-FE20
 /// @file
 /// Host tests of the radio service: boot, analog side and store.
 
@@ -85,7 +85,7 @@ TEST(RadioService, PublishesTheStoreAtConstruction)
 }
 
 /// Boot runs the firmware and the health shows band and time.
-// uses-cert: stamp GOLD F78E-9705-1C0F-4FDA
+// uses-cert: stamp GOLD 7FE9-6739-2465-9A1F
 TEST(RadioService, BootShowsInTheHealth)
 {
     ServiceRig rig;
@@ -93,7 +93,7 @@ TEST(RadioService, BootShowsInTheHealth)
     ASSERT_TRUE(status.outcome.has_value());
     EXPECT_EQ(status.health.chip.band, radio::RadioBand::Fm);
     EXPECT_TRUE(status.health.chip.booted);
-    EXPECT_GT(status.health.chip.durationMs, 0);
+    EXPECT_GT(status.health.chip.duration.value(), 0);
     EXPECT_EQ(rig.service.health().chip.booted, true);
     EXPECT_EQ(rig.seams.alive.beats, 1);
 }

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DF1D-2C70-B27D-8150
+// uses-cert: stamp-file GOLD 651E-ECB0-272F-349D
 /// @file
 /// Exact text of the "radio" member of the health card.
 
@@ -24,12 +24,12 @@ radio::DabSignal sampleDab()
 }
 
 /// A powered radio that booted the firmware of the given band.
-// uses-cert: stamp GOLD 1660-34ED-AD27-ECFB
+// uses-cert: stamp GOLD D8F6-4A7E-39AC-160A
 radio::RadioHealth bootedRadio(const radio::RadioBand band)
 {
     radio::RadioHealth health{};
     health.analog = true;
-    health.chip = radio::RadioBoot{band, true, radio_test::kSampleBootMs};
+    health.chip = radio::RadioBoot{band, true, radio_test::kSampleBootTime};
     return health;
 }
 
@@ -51,7 +51,7 @@ TEST(RadioMember, saysOnlyThatTheAnalogSideIsOff)
     EXPECT_EQ(renderRadioMember(health), R"({"analog":false})");
 }
 
-// uses-cert: stamp GOLD 8010-F007-786B-D215
+// uses-cert: stamp GOLD 4E74-3201-5483-D6D1
 TEST(RadioMember, tellsTheBandAndTheBootOfAPoweredRadio)
 {
     radio::RadioHealth health{};
@@ -59,7 +59,7 @@ TEST(RadioMember, tellsTheBandAndTheBootOfAPoweredRadio)
     EXPECT_EQ(renderRadioMember(health),
               R"({"analog":true,"band":"none","booted":false,"boot_ms":0})");
     health.chip = radio::RadioBoot{radio::RadioBand::Fm, true,
-                                   radio_test::kSampleBootMs};
+                                   radio_test::kSampleBootTime};
     EXPECT_EQ(renderRadioMember(health),
               R"({"analog":true,"band":"fm","booted":true,"boot_ms":260})");
 }

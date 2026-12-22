@@ -13,7 +13,7 @@
 namespace radio {
 
 /// Boots and shuts down the chip, and remembers what it was asked.
-// uses-cert: stamp GOLD A2FE-D517-62FA-7746
+// uses-cert: stamp GOLD 6FE7-8D6C-51EB-EBEF
 class BandSwitch {
 public:
     /// All must outlive the switch. The box says what the image store held

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4C86-4C3B-B718-904B
+// uses-cert: stamp-file GOLD D30C-7233-F240-EE59
 /// @file
 /// Sample values of the radio health tests.
 #pragma once
@@ -6,6 +6,8 @@
 #include <array>
 #include <cstddef>
 #include <cstdint>
+
+#include "core/quantity.hpp"
 #include <string_view>
 #include <utility>
 
@@ -33,7 +35,7 @@ constexpr auto kErrorNames =
     });
 
 /// Boot time of the sample chip, in milliseconds.
-constexpr std::uint32_t kSampleBootMs = 260;
+constexpr core::Delay<core::ms> kSampleBootTime{260};
 
 /// FM measure of the sample channel: a signal below 0 dBuV.
 constexpr std::int8_t kSampleFmRssi = -3;

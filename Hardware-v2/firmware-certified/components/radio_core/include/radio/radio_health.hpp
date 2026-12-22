@@ -1,9 +1,10 @@
-// uses-cert: stamp-file GOLD B8B5-362C-4A34-08DC
+// uses-cert: stamp-file GOLD 0271-B94E-F969-A99B
 /// @file
 /// Health of the radio at one instant, as plain values.
 #pragma once
 
 #include <cstdint>
+#include "core/quantity.hpp"
 #include <optional>
 
 #include "radio/crystal_resolver.hpp"
@@ -25,14 +26,14 @@ enum class RadioBand : std::uint8_t {
 };
 
 /// What the chip was asked to do at its last boot, and how it went.
-// uses-cert: stamp GOLD F43B-4B8E-E244-ADE3
+// uses-cert: stamp GOLD FC0F-D9D9-2D5F-0CBB
 struct RadioBoot {
     /// Band of the last boot.
     RadioBand band = RadioBand::None;
     /// The chip runs its firmware.
     bool booted = false;
     /// How long the boot took, in milliseconds.
-    std::uint32_t durationMs = 0;
+    core::Delay<core::ms> duration{0};
 };
 
 /// Health of the radio. With the analog side off only the store and the

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7716-9256-9ADD-4DEE
+// uses-cert: stamp-file GOLD 3A6C-C09F-1D15-0643
 /// @file
 /// Fields of the "radio" object, in the order the card shows them.
 
@@ -112,7 +112,7 @@ void addCrystal(boot::JsonObjectBuilder& json,
 
 }  // namespace
 
-// uses-cert: stamp GOLD 807E-65BB-A1F7-E7F0
+// uses-cert: stamp GOLD 2B3F-8E85-97BC-0F34
 std::string renderRadioMember(const radio::RadioHealth& health)
 {
     boot::JsonObjectBuilder json;
@@ -120,7 +120,7 @@ std::string renderRadioMember(const radio::RadioHealth& health)
                     health.analog ? boot::kJsonTrue : boot::kJsonFalse);
     if (health.analog) {
         addBand(json, health.chip);
-        json.addNumber(kBootMsField, health.chip.durationMs);
+        json.addNumber(kBootMsField, health.chip.duration.value());
         addMeasure(json, health);
         addError(json, health);
     }

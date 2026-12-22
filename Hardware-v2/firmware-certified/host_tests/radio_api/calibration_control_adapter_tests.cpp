@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 509C-4C8D-B91A-31D8
+// uses-cert: stamp-file GOLD D9F2-9FF9-313C-8275
 /// @file
 /// Host tests of the calibration port over a fake radio queue.
 
@@ -16,7 +16,7 @@ using radio_api_test::kInBand;
 using Failure = api::CalibrationFailure;
 
 /// A queue that records the request and answers what the test set.
-// uses-cert: stamp GOLD B429-6C4E-240E-8FF2
+// uses-cert: stamp GOLD EE50-0F4D-25D1-A776
 class ScriptedQueue final : public radio_api::IRadioCommandQueue {
 public:
     std::optional<radio::CalibrationOutcome> answer;
@@ -26,9 +26,9 @@ public:
 
     [[nodiscard]] std::expected<radio::CommandStatus,
                                 radio_api::QueueFailure>
-    // uses-cert: stamp GOLD 376D-9496-2B00-8778
+    // uses-cert: stamp GOLD 509B-7F4C-5DF6-30F7
     submit(const radio::RadioCommand& command,
-           radio::Deadline until) override
+           core::Instant<core::ms> until) override
     {
         note(command, until);
         if (failure) {
@@ -39,22 +39,23 @@ public:
 
 private:
     /// Keeps what was asked.
-    // uses-cert: stamp GOLD A52B-1C15-DE28-DB6D
-    void note(const radio::RadioCommand& command, radio::Deadline until)
+    // uses-cert: stamp GOLD 5047-74CB-56E1-073A
+    void note(const radio::RadioCommand& command, core::Instant<core::ms> until)
     {
         got = command;
-        deadline = until.atMs;
+        deadline = static_cast<std::uint64_t>(until.fromOrigin().value());
     }
 };
 
 /// A clock that stands still.
-// uses-cert: stamp GOLD E15C-4949-E741-CE84
-class StillClock final : public radio::IClockMs {
+// uses-cert: stamp GOLD 7A29-A197-1968-8AFA
+class StillClock final : public core::IMonotonicClock {
 public:
-    // uses-cert: stamp GOLD 2828-9067-8E2A-4EDC
-    [[nodiscard]] std::uint64_t nowMs() const override
+    // uses-cert: stamp GOLD 0994-F2A9-4D6A-2600
+    [[nodiscard]] core::Instant<core::ms> now() const override
     {
-        return radio_api_test::kNow;
+        return core::Instant<core::ms>{
+            core::Delay<core::ms>{radio_api_test::kNow}};
     }
 };
 

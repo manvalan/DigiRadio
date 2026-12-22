@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5EEF-1977-A319-F41E
+// uses-cert: stamp-file GOLD 31E2-710E-033C-9E39
 /// @file
 /// The FM tuner.
 
@@ -43,13 +43,13 @@ std::optional<FmSignal> FmTuner::signal() const noexcept
     return signal_;
 }
 
-// uses-cert: stamp GOLD 1479-D5A4-6B60-C287
+// uses-cert: stamp GOLD 04DF-7FC9-F6E0-7741
 RadioStatus FmTuner::startTune(const FmFrequency& frequency,
                                AntennaCapacitor capacitor)
 {
     return link_.send(fmRsqStatus(StcAck::Clear))
         .and_then([&] { return link_.send(fmTuneFreq(frequency, capacitor)); })
-        .and_then([&] { return link_.waitStc(kFmStcTimeoutMs); });
+        .and_then([&] { return link_.waitStc(kFmStcTimeout); });
 }
 
 // uses-cert: stamp GOLD D9A9-73B0-DF42-6E2C

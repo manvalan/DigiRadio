@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2CD8-B7E7-1EBC-F3B0
+// uses-cert: stamp-file GOLD 122F-3C61-7B6A-2C5E
 /// @file
 /// Host tests of the "radio" section of the health card.
 
@@ -16,13 +16,13 @@
 namespace {
 
 /// A powered radio whose FM firmware runs.
-// uses-cert: stamp GOLD 2603-CBA7-CF98-5949
+// uses-cert: stamp GOLD DD38-6421-4F4E-27AD
 radio::RadioHealth bootedFmRadio()
 {
     radio::RadioHealth health{};
     health.analog = true;
     health.chip = radio::RadioBoot{radio::RadioBand::Fm, true,
-                                   radio_test::kSampleBootMs};
+                                   radio_test::kSampleBootTime};
     return health;
 }
 
@@ -93,14 +93,14 @@ TEST(RadioHealthSection, isWrittenInTheCard)
     EXPECT_NE(card.find(R"("radio":{"analog":false})"), std::string::npos);
 }
 
-// uses-cert: stamp GOLD D8C9-A4BB-503D-DA4B
+// uses-cert: stamp GOLD 99F7-B232-5E85-3A87
 TEST(RadioHealthSection, fitsTheLimitAtItsLongest)
 {
     radio_test::FakeRadioHealthSource radio;
     radio.value = bootedFmRadio();
     radio.value.chip.band = radio::RadioBand::Dab;
-    radio.value.chip.durationMs =
-        std::numeric_limits<std::uint32_t>::max();
+    radio.value.chip.duration = core::Delay<core::ms>{
+        std::numeric_limits<std::uint32_t>::max()};
     radio.value.dab = widestDab();
     radio.value.lastError = radio::RadioError::CommandRejected;
     const radio_health::RadioHealthSection section(radio);

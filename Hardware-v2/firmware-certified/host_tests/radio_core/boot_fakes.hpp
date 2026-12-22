@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1AA6-B707-F2C1-5171
+// uses-cert: stamp-file GOLD 32BC-A239-610A-4985
 /// @file
 /// Test doubles of the boot: a chip that answers by the last command, the
 /// RSTB line, the delay, an image, all writing one journal.
@@ -41,7 +41,7 @@ struct Event {
 using Journal = std::vector<Event>;
 
 /// Delay that writes the journal and moves the fake clock.
-// uses-cert: stamp GOLD 17FA-535C-4F6C-247B
+// uses-cert: stamp GOLD CEC1-9D4C-BA5E-7C61
 class JournalDelay final : public radio::IDelay {
 public:
     /// Both must outlive the delay.
@@ -56,9 +56,10 @@ public:
     void duringWait(std::function<void()> hook) { hook_ = std::move(hook); }
 
     /// Writes the wait down and moves the clock.
-    // uses-cert: stamp GOLD 5565-BF2F-D668-CEB8
-    void waitMs(std::uint32_t ms) override
+    // uses-cert: stamp GOLD 61A9-B982-836C-CED2
+    void wait(core::Delay<core::ms> duration) override
     {
+        const auto ms = static_cast<std::uint32_t>(duration.value());
         journal_.push_back({Step::Wait, ms});
         time_.waitMs(ms);
         if (hook_) {

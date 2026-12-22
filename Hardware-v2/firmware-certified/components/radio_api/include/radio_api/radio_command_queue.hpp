@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E6E7-2B17-18FF-C991
+// uses-cert: stamp-file GOLD 1DD0-A5D9-3C7B-965E
 /// @file
 /// Seam through which other tasks reach the radio task.
 #pragma once
@@ -8,7 +8,7 @@
 
 #include "radio/radio_command.hpp"
 #include "radio/radio_service.hpp"
-#include "radio/wait_time.hpp"
+#include "core/point.hpp"
 
 namespace radio_api {
 
@@ -22,7 +22,7 @@ enum class QueueFailure : std::uint8_t {
 
 /// The queue of the radio task, which alone calls RadioService. Safe to use
 /// from any task. The shell of the radio task implements it.
-// uses-cert: stamp GOLD A78A-F2FB-75D4-DC92
+// uses-cert: stamp GOLD DC16-6AA6-09C1-6865
 class IRadioCommandQueue {
 public:
     /// Lets the concrete queue release its resources.
@@ -33,7 +33,8 @@ public:
     /// A command not started by its deadline is never carried out; one
     /// already running when the deadline passes runs to its end.
     [[nodiscard]] virtual std::expected<radio::CommandStatus, QueueFailure>
-    submit(const radio::RadioCommand& command, radio::Deadline deadline) = 0;
+    submit(const radio::RadioCommand& command,
+           core::Instant<core::ms> deadline) = 0;
 };
 
 }  // namespace radio_api

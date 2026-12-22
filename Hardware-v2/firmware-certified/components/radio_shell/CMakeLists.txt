@@ -1,6 +1,6 @@
 idf_component_register(
     SRCS
-        "src/radio_clock.cpp" "src/radio_delay.cpp"
+        "src/radio_delay.cpp"
         "src/heartbeat_alive.cpp"
         "src/mailbox_slots.cpp" "src/radio_mailbox.cpp"
         "src/radio_task.cpp"
