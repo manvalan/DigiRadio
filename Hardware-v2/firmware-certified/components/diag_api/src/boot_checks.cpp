@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6CDD-C604-A328-7F5D
+// uses-cert: stamp-file GOLD E1C4-58BA-9AFE-5759
 /// @file
 /// Translation of the boot self-test report into the views of the API.
 
@@ -29,7 +29,7 @@ api::CheckOutcome apiResultOf(boot::CheckResult result) noexcept
 
 }  // namespace
 
-// uses-cert: stamp GOLD 8975-B6AB-5438-3564
+// uses-cert: stamp GOLD F50F-321B-1516-E37A
 std::vector<api::DiagCheck> bootChecks(const boot::SelfTestReport& report)
 {
     std::vector<api::DiagCheck> views;
@@ -38,7 +38,8 @@ std::vector<api::DiagCheck> bootChecks(const boot::SelfTestReport& report)
         const auto check = static_cast<boot::CheckId>(at);
         views.push_back(api::DiagCheck{
             .name = kBootCheckNames[at],
-            .outcome = apiResultOf(report.result(check))});
+            .outcome = apiResultOf(report.result(check)),
+            .detail = {}});
     }
     return views;
 }
