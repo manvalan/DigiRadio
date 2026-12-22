@@ -22,13 +22,13 @@
   "level": "gold",
   "summary": {
     "module": {
-      "gold": 2297
+      "gold": 2300
     },
     "class": {
-      "gold": 2397
+      "gold": 2398
     },
     "function": {
-      "gold": 9392
+      "gold": 9395
     }
   },
   "failures": {},
@@ -93390,12 +93390,12 @@
       "language": "cpp",
       "lines": [
         2,
-        14
+        40
       ],
-      "sha256": "7c3753a235e1bc1f2a0694f7747f50baca8e65745132299d3164a40e16cba014",
+      "sha256": "0ec60f42f8916d98ececa504dee5bd765b779422d0f3c298044e98f4b9762033",
       "metrics": {
-        "length_lines": 13,
-        "max_line_width": 76,
+        "length_lines": 39,
+        "max_line_width": 78,
         "todo_count": 0,
         "magic_numbers": 0,
         "mutable_globals": 0,
@@ -93405,7 +93405,32 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "7342-A475-A8D0-F19B",
+      "stamp": "1ED1-3B27-69AE-A91B",
+      "children": []
+    },
+    {
+      "kind": "module",
+      "name": "components/dsp_shell/include/dsp_shell/dsp_task_plan.hpp",
+      "path": "components/dsp_shell/include/dsp_shell/dsp_task_plan.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        14
+      ],
+      "sha256": "c86ef70f3456049e7d05c9f7040355d8ca54b404905520d19e1a6ead5649d85a",
+      "metrics": {
+        "length_lines": 13,
+        "max_line_width": 78,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "2159-9CCE-F709-1E0B",
       "children": []
     },
     {
@@ -93657,6 +93682,67 @@
               "children": []
             }
           ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/dsp_shell/src/dsp_task_plan.cpp",
+      "path": "components/dsp_shell/src/dsp_task_plan.cpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        26
+      ],
+      "sha256": "e1879d3cdf365253fdd8e4a5034c7b3ff896f546f74291cec6ed4ba9fcf661fb",
+      "metrics": {
+        "length_lines": 24,
+        "max_line_width": 75,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "555C-F6F1-B187-3AC7",
+      "children": [
+        {
+          "kind": "function",
+          "name": "dsp_shell::dspTaskPlan",
+          "path": "components/dsp_shell/src/dsp_task_plan.cpp",
+          "language": "cpp",
+          "lines": [
+            17,
+            24
+          ],
+          "sha256": "00c904b9c6fcc7ee5b4e00cdd21efea65e62455408cca1f6e3367da83427708a",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 0,
+            "length_lines": 8,
+            "max_line_width": 75,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "9AE6-2323-7C21-0289",
+          "children": []
         }
       ]
     },
@@ -326037,11 +326123,11 @@
       "language": "cpp",
       "lines": [
         2,
-        37
+        45
       ],
-      "sha256": "c83e4f40a6323355ed2acb97303c7d2a86bc8197b46e1d2bf90da4fb6c02af07",
+      "sha256": "44c5e927f4f90aa6ff161d62d3135c76b7968fa570483055c39a4a48a913c85e",
       "metrics": {
-        "length_lines": 36,
+        "length_lines": 44,
         "max_line_width": 75,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -326052,8 +326138,130 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "FE07-612B-1851-2FCB",
+      "stamp": "FEAA-7D8A-B30A-381F",
       "children": []
+    },
+    {
+      "kind": "module",
+      "name": "host_tests/dsp_shell/dsp_task_plan_tests.cpp",
+      "path": "host_tests/dsp_shell/dsp_task_plan_tests.cpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        56
+      ],
+      "sha256": "9d6638b05ab2cbb552fbd391982f0ae0be2fb66dc1b59a6192035c4e555dae52",
+      "metrics": {
+        "length_lines": 52,
+        "max_line_width": 74,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "76DC-E0DE-AF47-6302",
+      "children": [
+        {
+          "kind": "class",
+          "name": "Rig",
+          "path": "host_tests/dsp_shell/dsp_task_plan_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            20,
+            30
+          ],
+          "sha256": "e2adcc15fe70a814558e64934ed19542765864b5390acd536e408b506a9f0da0",
+          "metrics": {
+            "field_count": 7,
+            "method_count": 0,
+            "length_lines": 11,
+            "has_docstring": true,
+            "is_public": false,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "E321-B06B-6DD9-E6DE",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(DspTaskPlan,HoldsTheValuesOfTheTask)",
+          "path": "host_tests/dsp_shell/dsp_task_plan_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            36,
+            45
+          ],
+          "sha256": "7cb3bb355985a22e8c7cd97835bcfb2c95920cbf63bb73a9d3975ee0a37687be",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 10,
+            "max_line_width": 66,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "9D4D-5D93-5FBD-BE82",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(DspTaskPlan,StartsOnlyOnce)",
+          "path": "host_tests/dsp_shell/dsp_task_plan_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            49,
+            56
+          ],
+          "sha256": "d8947b7c51397382717da0c18d0972ac7aecd05b7f395b5518e4fb56f6ba30c2",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 8,
+            "max_line_width": 74,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "FD8E-F7C0-B74B-FC3C",
+          "children": []
+        }
+      ]
     },
     {
       "kind": "module",
@@ -451059,5 +451267,5 @@
       ]
     }
   ],
-  "certificate_id": "B2CA-39B5-AC99-537A"
+  "certificate_id": "98CA-A391-6EE1-3351"
 }

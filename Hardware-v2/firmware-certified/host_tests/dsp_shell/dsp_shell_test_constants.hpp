@@ -1,9 +1,10 @@
-// uses-cert: stamp-file GOLD FE07-612B-1851-2FCB
+// uses-cert: stamp-file GOLD FEAA-7D8A-B30A-381F
 /// @file
 /// Values the DSP shell tests use.
 #pragma once
 
 #include <cstdint>
+#include <string_view>
 
 namespace dsp_shell_test {
 
@@ -33,5 +34,12 @@ constexpr std::uint32_t kUnevenTicks = 4;
 
 /// An uptime past the 32 bits of milliseconds.
 constexpr std::int64_t kLongUptimeMs = 5'000'000'000;
+
+/// The DSP task as the specification gives it.
+constexpr std::string_view kTaskName = "dsp_task";
+constexpr std::uint32_t kTaskStackBytes = 6144;
+constexpr std::uint32_t kTaskPriority = 6;
+constexpr std::uint8_t kTaskCore = 1;
+constexpr std::int64_t kTaskPeriodMs = 50;
 
 }  // namespace dsp_shell_test
