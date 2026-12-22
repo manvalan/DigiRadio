@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5BEA-42A3-833A-B952
+// uses-cert: stamp-file GOLD FE30-EB59-0E8D-C28A
 /// @file
 /// Tests of the sleep timer.
 #include <gtest/gtest.h>
@@ -20,11 +20,12 @@ const SleepStep kNothing{svc::NoStep{}};
 /// The step that asks for standby.
 const SleepStep kStandby{svc::StandbyStep{}};
 
-// uses-cert: stamp GOLD 6DA7-E3B9-0717-2A14
+// uses-cert: stamp GOLD 19EF-A220-96C6-4CE3
 TEST(SleepTimer, StartsOnlyWithinTheLimits)
 {
     EXPECT_FALSE(SleepMinutes::make(kNoMinutes));
     EXPECT_FALSE(SleepMinutes::make(kTooManyMinutes));
+    EXPECT_TRUE(SleepMinutes::make(kLegacyLongestMinutes));
     SleepTimer timer;
     EXPECT_FALSE(timer.active());
     timer.start(kShortestSleep, kStartMs);

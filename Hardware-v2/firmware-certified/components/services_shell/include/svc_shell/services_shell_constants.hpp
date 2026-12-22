@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8BC6-D4C5-FB3C-893B
+// uses-cert: stamp-file GOLD 98F5-46A9-F7F6-FD65
 /// @file
 /// Sizes of the shell of the services.
 #pragma once
@@ -40,6 +40,6 @@ inline constexpr char kSleepLeftField[] = "left";
 inline constexpr char kSleepFailuresField[] = "fail";
 
 /// Most failures the sleep part shows; more are written as this.
-inline constexpr std::size_t kSleepFailuresShown = 999;
+inline constexpr std::size_t kSleepFailuresShown = 99;
 
 }  // namespace svc_shell

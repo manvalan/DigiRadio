@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B095-B4D4-81E0-0AC0
+// uses-cert: stamp-file GOLD 3A73-738A-847E-F4D5
 /// @file
 /// Values used by the tests of the health part of the sleep.
 #pragma once
@@ -22,9 +22,9 @@ constexpr char kFadingJson[] = R"({"now":"fading","left":12,"fail":0})";
 
 /// The longest a status can be written, and more failures than are shown.
 constexpr svc::SleepStatus kLongest{
-    svc::SleepPhase::Silencing, core::Delay<core::s>{7200}, 1000000};
+    svc::SleepPhase::Silencing, core::Delay<core::s>{43200}, 1000000};
 constexpr char kLongestJson[] =
-    R"({"now":"silencing","left":7200,"fail":999})";
+    R"({"now":"silencing","left":43200,"fail":99})";
 
 /// Every phase, in the order of the enum, with its word.
 constexpr auto kPhases = std::to_array<svc::SleepPhase>(

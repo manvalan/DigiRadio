@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6DA5-420F-11E8-AF89
+// uses-cert: stamp-file GOLD FD5E-5B30-C374-7BD0
 /// @file
 /// Values used by the tests of the sleep timer.
 #pragma once
@@ -17,7 +17,9 @@ constexpr core::Instant<core::ms> kStartMs{core::Delay<core::ms>{1000}};
 
 /// No sleep at all, and one minute more than the longest.
 constexpr core::Delay<svc::minute> kNoMinutes{0};
-constexpr core::Delay<svc::minute> kTooManyMinutes{121};
+constexpr core::Delay<svc::minute> kTooManyMinutes{721};
+/// The longest timer the legacy API accepted (minutes 0..720).
+constexpr core::Delay<svc::minute> kLegacyLongestMinutes{720};
 
 /// The shortest sleep, two minutes and the longest.
 constexpr svc::SleepMinutes kShortestSleep =

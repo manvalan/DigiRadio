@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CC8B-DE81-9347-D5C3
+// uses-cert: stamp-file GOLD EC28-B0E2-4E85-F152
 /// @file
 /// Values of the sleep timer.
 #pragma once
@@ -15,7 +15,7 @@ namespace svc {
 
 /// Shortest and longest sleep.
 inline constexpr core::Delay<minute> kMinSleep{1};
-inline constexpr core::Delay<minute> kMaxSleep{120};
+inline constexpr core::Delay<minute> kMaxSleep{720};
 
 /// Length of the fade out at the end of the sleep.
 inline constexpr core::Delay<core::ms> kSleepFadeOut{30000};
