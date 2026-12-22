@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1EFB-8F01-DB15-DE5E
+// uses-cert: stamp-file GOLD 154F-8D70-5EDC-67AE
 /// @file
 /// Host tests of the seek, from the command to the published data.
 
@@ -139,6 +139,19 @@ TEST(ScanSeek, endsWithoutTheBusWhenTheAnalogSideDrops)
 
     EXPECT_EQ(turn.outcome.error(), radio::RadioError::AnalogOff);
     EXPECT_EQ(rig.base.chip.transfers(), before);
+    EXPECT_EQ(rig.report().state, ScanState::Failed);
+}
+
+// uses-cert: stamp GOLD BFC0-0ABA-287D-69DA
+TEST(ScanSeek, endsWhenTheChipIsShutDown)
+{
+    Rig rig;
+    rig.band.slowDown(radio_test::kSlowLooks);
+    ASSERT_TRUE(rig.start(kSeekUp));
+
+    EXPECT_TRUE(rig.give(radio::command::Shutdown{}).outcome);
+
+    EXPECT_EQ(rig.base.service.scanActivity(), radio::ScanActivity::Idle);
     EXPECT_EQ(rig.report().state, ScanState::Failed);
 }
 

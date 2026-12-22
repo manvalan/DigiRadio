@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6B30-40F9-4755-1FCB
+// uses-cert: stamp-file GOLD F74E-2E2B-34D8-FF5D
 /// @file
 /// The radio service.
 
@@ -100,12 +100,14 @@ RadioBrief RadioService::brief() const
     return box_.brief();
 }
 
-// uses-cert: stamp GOLD 79D3-F9AC-D21A-5F1A
+// uses-cert: stamp GOLD A55C-46EF-2CF1-6D86
 RadioStatus RadioService::gated(
     const RadioCommand& command,
     std::optional<CalibrationOutcome>& calibration)
 {
     if (std::holds_alternative<command::Shutdown>(command)) {
+        // The user wins over a scan; the chip is about to be in reset.
+        operations_.scans().drop();
         return runner_.run(command);
     }
     if (window_.isUsable()) {

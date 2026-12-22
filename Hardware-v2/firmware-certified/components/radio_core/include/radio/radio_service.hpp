@@ -37,7 +37,7 @@ struct CommandStatus {
 /// handle() on one task only; health() and brief() may be called from any
 /// task. About 7 KB with the tuners: keep it static. It never powers the
 /// analog side.
-// uses-cert: stamp GOLD 7829-ABC9-B4D4-AD5F
+// uses-cert: stamp GOLD 53B0-6C37-9C79-5BA2
 class RadioService final
     : public IRadioHealthSource, public IRadioBriefState {
 public:
