@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A508-CC85-CF9B-B47F
+// uses-cert: stamp-file GOLD 190D-5BEF-3938-C4ED
 /// @file
 /// Charge phase, input and faults as the BQ25896 reports them.
 #pragma once
@@ -19,19 +19,28 @@ enum class ChargePhase : std::uint8_t {
     Done,
 };
 
+/// The two answers of REG0C to two reads in a row (p.45).
+// uses-cert: stamp GOLD C172-1884-D737-FD9C
+struct FaultReading {
+    /// Answer of the first read: faults latched since the previous read.
+    std::uint8_t latched;
+    /// Answer of the second read: faults present now.
+    std::uint8_t current;
+};
+
 /// State of the charger at one reading.
-// uses-cert: stamp GOLD 79AE-C0BB-00AE-3D3C
+// uses-cert: stamp GOLD 8224-21B4-EA69-269B
 struct ChargerStatus {
     /// Charge phase.
     ChargePhase phase;
     /// True when the input source is good (PG_STAT).
     bool powerGood;
-    /// Byte of REG0C as read; see the fault bits in bq25896_registers.hpp.
-    std::uint8_t faults;
+    /// Bytes of REG0C; see the fault bits in bq25896_registers.hpp.
+    FaultReading faults;
 };
 
-/// Meaning of the bytes of REG0B and REG0C.
+/// Meaning of the byte of REG0B, with the bytes read from REG0C.
 [[nodiscard]] ChargerStatus decodeStatus(
-    std::uint8_t reg0b, std::uint8_t reg0c) noexcept;
+    std::uint8_t reg0b, const FaultReading& faults) noexcept;
 
 }  // namespace power
