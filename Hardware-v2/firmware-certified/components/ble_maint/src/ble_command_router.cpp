@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A488-F910-57F9-F6A7
+// uses-cert: stamp-file GOLD FA04-D06A-D838-99A1
 /// @file
 /// Command router: the filter first, then the endpoint of the command.
 
@@ -20,6 +20,24 @@ boot::HttpRequest requestOf(boot::HttpMethod method, std::string_view body)
     return boot::HttpRequest{method, {}, std::string(body)};
 }
 
+/// The answer of a command that has no endpoint on this build.
+// uses-cert: stamp GOLD 5410-6709-8D65-2FBE
+boot::HttpResponse notAvailable()
+{
+    return errorResponse(boot::HttpStatus::NotFound, kErrorNotAvailable);
+}
+
+/// Asks the endpoint, when the build composed one.
+// uses-cert: stamp GOLD A6BD-1A4A-7C9F-3C21
+boot::HttpResponse askOptional(boot::IEndpoint* endpoint,
+                               boot::HttpMethod method, std::string_view body)
+{
+    if (endpoint == nullptr) {
+        return notAvailable();
+    }
+    return endpoint->handle(requestOf(method, body));
+}
+
 }  // namespace
 
 // uses-cert: stamp GOLD 2D91-C76B-78CA-8994
@@ -38,7 +56,7 @@ boot::HttpResponse BleCommandRouter::run(commands::CommandId id,
     return dispatch(id, body);
 }
 
-// uses-cert: stamp GOLD 2976-814D-5885-E3DD
+// uses-cert: stamp GOLD E03C-4A7B-34E7-EE15
 boot::HttpResponse BleCommandRouter::dispatch(commands::CommandId id,
                                               std::string_view body)
 {
@@ -52,8 +70,12 @@ boot::HttpResponse BleCommandRouter::dispatch(commands::CommandId id,
     case commands::CommandId::SafeRestart:
         return endpoints_.safeRestart.handle(
             requestOf(boot::HttpMethod::Post, body));
+    case commands::CommandId::BtStatus:
+        return askOptional(endpoints_.bt.status, boot::HttpMethod::Get, body);
+    case commands::CommandId::BtPair:
+        return askOptional(endpoints_.bt.pair, boot::HttpMethod::Post, body);
     default:
-        return errorResponse(boot::HttpStatus::NotFound, kErrorNotAvailable);
+        return notAvailable();
     }
 }
 

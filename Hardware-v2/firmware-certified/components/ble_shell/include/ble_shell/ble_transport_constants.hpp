@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 442B-37FA-283A-C049
+// uses-cert: stamp-file GOLD 251F-5A9D-FDA5-3FFB
 /// @file
 /// Names and identifiers of the maintenance BLE service.
 #pragma once
@@ -29,13 +29,24 @@ constexpr char kWifiSetEndpoint[] = "wifi-set";
 /// Endpoint of the restart-on-safe command.
 constexpr char kSafeRestartEndpoint[] = "safe-restart";
 
-/// Characteristic UUIDs of the four endpoints.
+/// Endpoint of the Bluetooth state command.
+constexpr char kBtStatusEndpoint[] = "bt-status";
+
+/// Endpoint of the Bluetooth pairing command.
+constexpr char kBtPairEndpoint[] = "bt-pair";
+
+/// Characteristic UUIDs of the endpoints.
 constexpr std::uint16_t kSessionUuid = 0xFF51;
 constexpr std::uint16_t kStatusUuid = 0xFF52;
 constexpr std::uint16_t kWifiSetUuid = 0xFF53;
 constexpr std::uint16_t kSafeRestartUuid = 0xFF54;
+constexpr std::uint16_t kBtStatusUuid = 0xFF55;
+constexpr std::uint16_t kBtPairUuid = 0xFF56;
 
-/// Number of endpoints the service exposes.
-constexpr std::size_t kBleEndpointCount = 4;
+/// Number of command endpoints the service exposes.
+constexpr std::size_t kBleCommandCount = 5;
+
+/// Number of endpoints the service exposes: the commands and the session.
+constexpr std::size_t kBleEndpointCount = kBleCommandCount + 1;
 
 }  // namespace ble_shell
