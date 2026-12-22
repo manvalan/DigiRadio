@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C68A-04C4-A17C-48CF
+// uses-cert: stamp-file GOLD A544-14B2-ADDC-42A2
 /// @file
 /// Timing and policy values of the boot path.
 #pragma once
@@ -6,6 +6,7 @@
 #include <cstddef>
 #include <cstdint>
 
+#include "core/gpio_number.hpp"
 #include "core/quantity.hpp"
 
 namespace boot {
@@ -29,7 +30,7 @@ constexpr std::uint8_t kDebounceSamples = 2;
 constexpr std::uint8_t kButtonPressedLevel = 0;
 
 /// GPIO of the BOOT button on board v2.
-constexpr std::uint8_t kBootButtonGpio = 61;
+constexpr core::GpioNumber kBootButtonGpio = core::GpioNumber::fixed(61);
 
 /// Abnormal resets in a row that send the device to the safe image.
 constexpr std::uint8_t kMaxAbnormalResets = 3;

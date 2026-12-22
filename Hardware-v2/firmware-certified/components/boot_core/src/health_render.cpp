@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 81E2-3FC7-11FE-01A1
+// uses-cert: stamp-file GOLD CA31-A886-137B-43A8
 /// @file
 /// Fields of the health card, in the order the endpoint sends them.
 
@@ -85,12 +85,12 @@ std::string_view nameOf(const std::array<std::string_view, Count>& names,
 }
 
 /// Writes the identity of the firmware and of the running slot.
-// uses-cert: stamp GOLD 4F72-6715-13FE-8A2C
+// uses-cert: stamp GOLD C5B9-3D52-A35B-B25E
 void addIdentity(JsonObjectBuilder& json, const HealthReport& report,
                  const BuildInfo& build)
 {
     json.addText(kJsonFirmwareField, build.firmware);
-    json.addNumber(kJsonSlotField, report.slot.index);
+    json.addNumber(kJsonSlotField, report.slot.index.value());
     json.addText(kJsonSlotContentField,
                  nameOf(kContentNames, report.slot.content));
 }
@@ -190,7 +190,7 @@ std::string addressText(const Bssid& bssid)
 
 /// Writes the signal, address and channel of the joined node, or null for
 /// each when the station is not connected.
-// uses-cert: stamp GOLD 6535-8789-F4AF-3994
+// uses-cert: stamp GOLD 04E3-0036-0D41-9563
 void addLink(JsonObjectBuilder& json, const HealthReport& report)
 {
     if (!report.radio.link.has_value()) {
@@ -200,7 +200,7 @@ void addLink(JsonObjectBuilder& json, const HealthReport& report)
         return;
     }
     const LinkInfo& link = *report.radio.link;
-    json.addLiteral(kJsonRssiField, std::to_string(link.rssi));
+    json.addLiteral(kJsonRssiField, std::to_string(link.rssi.value()));
     json.addText(kJsonBssidField, addressText(link.bssid));
     json.addNumber(kJsonChannelField, link.channel);
 }

@@ -1,8 +1,7 @@
-// uses-cert: stamp-file GOLD F64E-4710-3AD8-676B
+// uses-cert: stamp-file GOLD EBD4-57E3-377D-4E89
 /// @file
 /// Host tests of the heartbeat monitor that watches the boot tasks.
 
-#include <cstddef>
 #include <array>
 #include <atomic>
 #include <cstddef>
@@ -137,21 +136,22 @@ TEST_F(HeartbeatMonitorTest, RegistersUpToTheLimitThenRefuses)
 }
 
 /// The table holds ten tasks: an eleventh one is refused.
-// uses-cert: stamp GOLD DD63-7695-BFCC-A2E9
+// uses-cert: stamp GOLD A708-D61C-3F75-4771
 TEST_F(HeartbeatMonitorTest, TenTasksRegisterAndTheEleventhIsRefused)
 {
     for (std::size_t position = 0;
          position < boot_test::kExpectedSupervisedTasks; ++position) {
-        ASSERT_TRUE(monitor_.registerTask(taskAt(position), 0).has_value());
+        ASSERT_TRUE(monitor_.registerTask(taskAt(position), at(Delay{0}))
+                        .has_value());
     }
     const auto refused = monitor_.registerTask(
-        taskAt(boot_test::kExpectedSupervisedTasks), 0);
+        taskAt(boot_test::kExpectedSupervisedTasks), at(Delay{0}));
     ASSERT_FALSE(refused.has_value());
     EXPECT_EQ(refused.error(), boot::MonitorError::TableFull);
 }
 
 /// Every named place is inside the table, and all of them register together.
-// uses-cert: stamp GOLD 4632-FB2B-2A68-5899
+// uses-cert: stamp GOLD 82E6-A91F-39A0-D90B
 TEST_F(HeartbeatMonitorTest, EveryNamedTaskHasAPlaceInTheTable)
 {
     using boot::TaskId;
@@ -162,7 +162,7 @@ TEST_F(HeartbeatMonitorTest, EveryNamedTaskHasAPlaceInTheTable)
     static_assert(kTasks.size() == boot_test::kExpectedTaskPlaces.size());
     for (const TaskId task : kTasks) {
         EXPECT_LT(static_cast<std::size_t>(task), boot::kMaxSupervisedTasks);
-        EXPECT_TRUE(monitor_.registerTask(task, 0).has_value());
+        EXPECT_TRUE(monitor_.registerTask(task, at(Delay{0})).has_value());
     }
 }
 

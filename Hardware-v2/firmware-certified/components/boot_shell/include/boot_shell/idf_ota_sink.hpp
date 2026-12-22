@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B18B-AA39-E236-4BA5
+// uses-cert: stamp-file GOLD 60BA-7A20-7B07-3BCE
 /// @file
 /// Destination of a firmware image: one OTA slot, written through the OTA
 /// seam after a second check of the slot.
@@ -18,16 +18,16 @@ namespace boot_shell {
 /// Writes a new image into a non-running production slot. Before the write
 /// starts it reads the slot again and refuses the safe slot and the running
 /// one, even when the selector already chose another slot.
-// uses-cert: stamp GOLD 0A8C-4209-CF97-8110
+// uses-cert: stamp GOLD 99F0-BC9F-924A-98B4
 class IdfOtaSink final : public boot::IOtaSink {
 public:
     /// Writes through the given OTA seam and checks the slots through the
     /// given table; both must outlive the sink.
     IdfOtaSink(IEspOtaApi& ota, boot::ISlotTable& slots) noexcept;
 
-    /// Starts the write of an image of size bytes into the slot.
+    /// Starts the write of an image of the given size into the slot.
     [[nodiscard]] std::expected<void, boot::SinkError> begin(
-        std::uint8_t slot, std::size_t size) override;
+        boot::SlotNumber slot, core::Size<core::bytes> size) override;
 
     /// Stores the next block of the image.
     [[nodiscard]] std::expected<void, boot::SinkError> write(
@@ -46,7 +46,8 @@ private:
     [[nodiscard]] std::expected<PartitionRef, boot::SinkError> checkedTarget(
         std::uint8_t slot);
     [[nodiscard]] bool isWritableSlot(std::uint8_t slot);
-    [[nodiscard]] static bool isSizeAccepted(std::size_t size) noexcept;
+    [[nodiscard]] static bool isSizeAccepted(
+        core::Size<core::bytes> size) noexcept;
 
     IEspOtaApi& ota_;
     boot::ISlotTable& slots_;
