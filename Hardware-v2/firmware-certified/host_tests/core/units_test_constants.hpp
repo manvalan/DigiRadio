@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1E2E-0892-85D5-2977
+// uses-cert: stamp-file GOLD 5E61-8484-EA04-AFAC
 /// @file
 /// Values used only by the tests of the quantities.
 #pragma once
@@ -45,5 +45,11 @@ constexpr std::int32_t kGainDb = -12;
 
 /// The same gain in tenths of a decibel.
 constexpr std::int32_t kGainDdb = -120;
+
+/// A chip temperature, in degrees Celsius.
+constexpr std::int32_t kChipDegC = 47;
+
+/// The same temperature, in tenths of a degree Celsius.
+constexpr std::int32_t kChipDdegC = 470;
 
 }  // namespace core_test
