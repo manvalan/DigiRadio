@@ -96,6 +96,9 @@ constexpr int kSampleRate = 48000;
 constexpr int kToneHz = 1000;
 /** One buffer is a whole number of tone periods: no click at the seam. */
 constexpr int kFrames = 480;
+/** DMA of the radio's esp32_i2s_sink (TX, ESP32 -> DSP IN2). */
+constexpr std::uint32_t kSinkDmaDesc = 12U;
+constexpr std::uint32_t kSinkDmaFrames = 480U;
 /** -12 dBFS peak in a 32-bit slot. */
 constexpr double kToneAmplitude = 0.25 * 2147483647.0;
 
@@ -199,9 +202,15 @@ enum class ToneSide : int { Left = 0, Right = 1, None = 2, Sweep = 3 };
  * I2S1 slave, TX on GPIO48 and RX on GPIO42, clocks from the ADAU1452 OUT1
  * on GPIO46/47. A task keeps the TX fed with the chosen buffer.
  */
+/** How the ESP32 side of lines 1/2 is opened. Duplex: TX and RX on one
+ *  controller (I2S1), as until 22/12. Split: TX alone on I2S0 with the DMA
+ *  of the radio's esp32_i2s_sink (12 x 480 frames), RX alone on I2S1, as
+ *  captureEsp32Tap; both slaves of the same BCLK/LRCLK pins. */
+enum class I2sWiring : int { Duplex = 0, Split = 1 };
+
 class EspI2sDuplex {
 public:
-    EspI2sDuplex() { fillBuffers(); }
+    explicit EspI2sDuplex(I2sWiring wiring) : wiring_(wiring) { fillBuffers(); }
     ~EspI2sDuplex() { close(); }
     EspI2sDuplex(const EspI2sDuplex&) = delete;
     EspI2sDuplex& operator=(const EspI2sDuplex&) = delete;
@@ -216,13 +225,31 @@ public:
     /** Goertzel level of hz in 100 ms of RX, dBFS for L and R. */
     [[nodiscard]] std::pair<float, float> captureToneDbfs(int hz);
     [[nodiscard]] unsigned txTimeouts() const { return timeouts_.load(); }
+    /** Driver and DMA counters since open(), one line. */
+    [[nodiscard]] std::string counters() const;
     /** Last failed write: error code and bytes written; first RX samples. */
     [[nodiscard]] std::string diag() const;
     void close();
 
 private:
     static void writerTask(void* self);
+    static bool IRAM_ATTR onSent(i2s_chan_handle_t, i2s_event_data_t*, void* ctx);
+    static bool IRAM_ATTR onRecv(i2s_chan_handle_t, i2s_event_data_t*, void* ctx);
+    static bool IRAM_ATTR onSendOvf(i2s_chan_handle_t, i2s_event_data_t*, void* ctx);
+    static bool IRAM_ATTR onRecvOvf(i2s_chan_handle_t, i2s_event_data_t*, void* ctx);
     void fillBuffers();
+    [[nodiscard]] bool openChannels();
+    [[nodiscard]] bool initPins(i2s_chan_handle_t ch, int dout, int din);
+    void noteWrite(esp_err_t err, std::size_t written);
+
+    I2sWiring wiring_;
+    std::atomic<unsigned> sent_{0};
+    std::atomic<unsigned> recv_{0};
+    std::atomic<unsigned> sendOvf_{0};
+    std::atomic<unsigned> recvOvf_{0};
+    std::atomic<unsigned> writesOk_{0};
+    std::atomic<unsigned> firstTimeoutMs_{0};
+    TickType_t openTick_ = 0;
 
     std::array<std::array<std::int32_t, kFrames * 2>, 4> buf_{};
     i2s_chan_handle_t tx_ = nullptr;
@@ -247,13 +274,8 @@ void EspI2sDuplex::fillBuffers()
     }
 }
 
-bool EspI2sDuplex::open()
+bool EspI2sDuplex::initPins(i2s_chan_handle_t ch, int dout, int din)
 {
-    i2s_chan_config_t chan = I2S_CHANNEL_DEFAULT_CONFIG(I2S_NUM_1, I2S_ROLE_SLAVE);
-    chan.auto_clear = true;
-    if (i2s_new_channel(&chan, &tx_, &rx_) != ESP_OK) {
-        return false;
-    }
     i2s_std_config_t cfg = {
         .clk_cfg = I2S_STD_CLK_DEFAULT_CONFIG(kSampleRate),
         .slot_cfg = I2S_STD_PHILIPS_SLOT_DEFAULT_CONFIG(I2S_DATA_BIT_WIDTH_32BIT,
@@ -262,16 +284,48 @@ bool EspI2sDuplex::open()
             .mclk = I2S_GPIO_UNUSED,
             .bclk = static_cast<gpio_num_t>(board::pins::I2sBclk),
             .ws = static_cast<gpio_num_t>(board::pins::I2sWs),
-            .dout = static_cast<gpio_num_t>(board::pins::I2sDout),
-            .din = static_cast<gpio_num_t>(board::pins::I2sDin),
+            .dout = static_cast<gpio_num_t>(dout),
+            .din = static_cast<gpio_num_t>(din),
             .invert_flags = {.mclk_inv = false, .bclk_inv = false, .ws_inv = false},
         },
     };
     // Slave mode wants MCLK = 8 x BCLK; APLL gives it (as esp32_i2s_sink).
     cfg.clk_cfg.clk_src = I2S_CLK_SRC_APLL;
-    if (i2s_channel_init_std_mode(tx_, &cfg) != ESP_OK
-        || i2s_channel_init_std_mode(rx_, &cfg) != ESP_OK
-        || i2s_channel_enable(tx_) != ESP_OK || i2s_channel_enable(rx_) != ESP_OK) {
+    const i2s_event_callbacks_t cbs = {
+        .on_recv = &EspI2sDuplex::onRecv,
+        .on_recv_q_ovf = &EspI2sDuplex::onRecvOvf,
+        .on_sent = &EspI2sDuplex::onSent,
+        .on_send_q_ovf = &EspI2sDuplex::onSendOvf,
+    };
+    return i2s_channel_init_std_mode(ch, &cfg) == ESP_OK
+           && i2s_channel_register_event_callback(ch, &cbs, this) == ESP_OK;
+}
+
+bool EspI2sDuplex::openChannels()
+{
+    if (wiring_ == I2sWiring::Duplex) {
+        i2s_chan_config_t chan = I2S_CHANNEL_DEFAULT_CONFIG(I2S_NUM_1, I2S_ROLE_SLAVE);
+        chan.auto_clear = true;
+        return i2s_new_channel(&chan, &tx_, &rx_) == ESP_OK
+               && initPins(tx_, board::pins::I2sDout, board::pins::I2sDin)
+               && initPins(rx_, board::pins::I2sDout, board::pins::I2sDin);
+    }
+    i2s_chan_config_t txc = I2S_CHANNEL_DEFAULT_CONFIG(I2S_NUM_0, I2S_ROLE_SLAVE);
+    txc.dma_desc_num = kSinkDmaDesc;
+    txc.dma_frame_num = kSinkDmaFrames;
+    txc.auto_clear = true;
+    i2s_chan_config_t rxc = I2S_CHANNEL_DEFAULT_CONFIG(I2S_NUM_1, I2S_ROLE_SLAVE);
+    return i2s_new_channel(&txc, &tx_, nullptr) == ESP_OK
+           && i2s_new_channel(&rxc, nullptr, &rx_) == ESP_OK
+           && initPins(tx_, board::pins::I2sDout, I2S_GPIO_UNUSED)
+           && initPins(rx_, I2S_GPIO_UNUSED, board::pins::I2sDin);
+}
+
+bool EspI2sDuplex::open()
+{
+    openTick_ = xTaskGetTickCount();
+    if (!openChannels() || i2s_channel_enable(tx_) != ESP_OK
+        || i2s_channel_enable(rx_) != ESP_OK) {
         close();
         return false;
     }
@@ -286,6 +340,58 @@ bool EspI2sDuplex::open()
     return true;
 }
 
+bool EspI2sDuplex::onSent(i2s_chan_handle_t, i2s_event_data_t*, void* ctx)
+{
+    static_cast<EspI2sDuplex*>(ctx)->sent_.fetch_add(1);
+    return false;
+}
+
+bool EspI2sDuplex::onRecv(i2s_chan_handle_t, i2s_event_data_t*, void* ctx)
+{
+    static_cast<EspI2sDuplex*>(ctx)->recv_.fetch_add(1);
+    return false;
+}
+
+bool EspI2sDuplex::onSendOvf(i2s_chan_handle_t, i2s_event_data_t*, void* ctx)
+{
+    static_cast<EspI2sDuplex*>(ctx)->sendOvf_.fetch_add(1);
+    return false;
+}
+
+bool EspI2sDuplex::onRecvOvf(i2s_chan_handle_t, i2s_event_data_t*, void* ctx)
+{
+    static_cast<EspI2sDuplex*>(ctx)->recvOvf_.fetch_add(1);
+    return false;
+}
+
+void EspI2sDuplex::noteWrite(esp_err_t err, std::size_t written)
+{
+    if (err == ESP_OK) {
+        writesOk_.fetch_add(1);
+        return;
+    }
+    if (timeouts_.fetch_add(1) == 0) {
+        firstTimeoutMs_.store(static_cast<unsigned>(
+            pdTICKS_TO_MS(xTaskGetTickCount() - openTick_)));
+    }
+    lastErr_.store(err);
+    lastWritten_.store(static_cast<unsigned>(written));
+}
+
+std::string EspI2sDuplex::counters() const
+{
+    char d[240];
+    std::snprintf(d, sizeof(d),
+                  "%s: scritture TX riuscite %u, scadute %u (la prima a %u ms "
+                  "dall'apertura); interruzioni DMA: TX inviati %u, TX vuoto %u, "
+                  "RX ricevuti %u, RX pieno %u\n",
+                  wiring_ == I2sWiring::Duplex ? "I2S1 TX+RX insieme"
+                                               : "TX su I2S0, RX su I2S1",
+                  writesOk_.load(), timeouts_.load(), firstTimeoutMs_.load(),
+                  sent_.load(), sendOvf_.load(), recv_.load(), recvOvf_.load());
+    return d;
+}
+
 void EspI2sDuplex::writerTask(void* self)
 {
     auto* me = static_cast<EspI2sDuplex*>(self);
@@ -294,10 +400,8 @@ void EspI2sDuplex::writerTask(void* self)
         std::size_t written = 0;
         const esp_err_t err = i2s_channel_write(me->tx_, b.data(), sizeof(b), &written,
                                                 pdMS_TO_TICKS(100));
+        me->noteWrite(err, written);
         if (err != ESP_OK) {
-            me->timeouts_.fetch_add(1);
-            me->lastErr_.store(err);
-            me->lastWritten_.store(static_cast<unsigned>(written));
             // A write that fails at once must not spin at priority 5: the
             // idle task of this core would starve into the task watchdog.
             vTaskDelay(1);
@@ -481,7 +585,7 @@ struct DspStart {
     return LineResult::Fail;
 }
 
-void lineEspToDsp(EspI2sDuplex& io, std::vector<LineVerdict>& out)
+void lineEspToDsp(EspI2sDuplex& io, const char* title, std::vector<LineVerdict>& out)
 {
     const auto l = espPhase(io, ToneSide::Left);
     // Extra loop: the ESP32 input to the line output and back on GPIO42.
@@ -505,8 +609,9 @@ void lineEspToDsp(EspI2sDuplex& io, std::vector<LineVerdict>& out)
                   loopHz, kToneHz, io.txTimeouts());
     d += extra;
     d += io.diag();
+    d += io.counters();
     d += why;
-    out.push_back({"2 ESP32 GPIO48 -> DSP IN2", res, d});
+    out.push_back({title, res, d});
 }
 
 // ---------------------------------------------------------------- line 3
@@ -772,6 +877,49 @@ void dspSweep(EspI2sDuplex& io, std::vector<LineVerdict>& out)
     }
 }
 
+/** Line 2 with one wiring of the ESP32 I2S; false if it did not open. */
+[[nodiscard]] std::unique_ptr<EspI2sDuplex> espLine(I2sWiring wiring, const char* title,
+                                                   std::vector<LineVerdict>& out)
+{
+    // On the heap: four tone buffers do not fit the task stack.
+    auto io = std::make_unique<EspI2sDuplex>(wiring);
+    if (!io->open()) {
+        out.push_back({title, LineResult::Fail,
+                       wiring == I2sWiring::Duplex ? "I2S1 non si apre"
+                                                   : "I2S0 (TX) o I2S1 (RX) non si aprono"});
+        return nullptr;
+    }
+    lineEspToDsp(*io, title, out);
+    return io;
+}
+
+/** Line 2 twice: TX and RX on one controller, then on two (the radio's
+ *  layout); the sweeps on the second. 22/12 board 3: 366 TX writes timed
+ *  out with 0 bytes and the loop RX stuck on one value. */
+void espLines(const RunOptions& options, std::vector<LineVerdict>& out)
+{
+    i2s_journal::step("linea 2");
+    if (auto io = espLine(I2sWiring::Duplex, "2 ESP32 GPIO48 -> DSP IN2", out)) {
+        io->close();
+    }
+    i2s_journal::partial(report(out));
+    i2s_journal::step("linea 2, canali separati");
+    auto io = espLine(I2sWiring::Split, "2b ESP32 GPIO48 -> DSP IN2, TX e RX separati", out);
+    if (!io) {
+        return;
+    }
+    if (options.sweepEsp) {
+        i2s_journal::partial(report(out));
+        i2s_journal::step("scansione ESP32");
+        espSweep(*io, out);
+    }
+    if (options.sweepDsp) {
+        i2s_journal::partial(report(out));
+        i2s_journal::step("scansione DSP");
+        dspSweep(*io, out);
+    }
+}
+
 /** The lines in one analog cycle; temps collects the heat log. */
 void runLines(const RunOptions& options, std::vector<LineVerdict>& out, std::string& temps)
 {
@@ -801,24 +949,7 @@ void runLines(const RunOptions& options, std::vector<LineVerdict>& out, std::str
         out.push_back({"2 ESP32 GPIO48 -> DSP IN2", LineResult::Skip,
                        "opzione 'I2S ESP32 spento': nessun clock su GPIO46/47"});
     } else {
-        // On the heap: four tone buffers do not fit the task stack.
-        auto io = std::make_unique<EspI2sDuplex>();
-        if (!io->open()) {
-            out.push_back({"2 ESP32 GPIO48 -> DSP IN2", LineResult::Fail, "I2S1 non si apre"});
-        } else {
-            i2s_journal::step("linea 2");
-            lineEspToDsp(*io, out);
-            if (options.sweepEsp) {
-                i2s_journal::partial(report(out));
-                i2s_journal::step("scansione ESP32");
-                espSweep(*io, out);
-            }
-            if (options.sweepDsp) {
-                i2s_journal::partial(report(out));
-                i2s_journal::step("scansione DSP");
-                dspSweep(*io, out);
-            }
-        }
+        espLines(options, out);
     }
     temps += chip_temp::snapshot("dopo linee 1-2");
     i2s_journal::partial(report(out));
