@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FA05-01E5-7137-C75B
+// uses-cert: stamp-file GOLD 98BE-D176-4ED1-6682
 /// @file
 /// Constants used only by the boot-shell host tests: byte patterns, image
 /// offsets and the ESP-IDF error codes the fakes return.
@@ -46,6 +46,9 @@ constexpr std::size_t kTestImageBytes = 1024;
 
 /// Offset of a safe marker that lies well inside the scanned part.
 constexpr std::size_t kMarkerMidOffset = 100000;
+
+/// Offset of a safe marker just past the first three megabytes of a slot.
+constexpr std::size_t kPastThreeMegabytesOffset = 0x300000;
 
 /// Bytes of the safe marker that fall into the first block of a split.
 constexpr std::size_t kMarkerSplitHeadBytes = 3;
@@ -173,5 +176,13 @@ constexpr char kTestTaskName[] = "test_task";
 /// Bytes of the blob of the NVS blob tests, and of a buffer larger than it.
 constexpr std::size_t kTestBlobBytes = 5;
 constexpr std::size_t kTestBufferBytes = 8;
+
+
+/// Describes each of the two concurrent readers of the slot table makes.
+constexpr int kReaderRounds = 20;
+
+/// Longest the reader of the safe slot waits for the other reader, in ms.
+/// A table that lets one reader in at a time makes it wait all of it.
+constexpr std::uint32_t kInterleaveWaitMs = 2000;
 
 }  // namespace boot_shell_test

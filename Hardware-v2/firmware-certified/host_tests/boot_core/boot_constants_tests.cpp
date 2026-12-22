@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B678-7C6D-C395-044B
+// uses-cert: stamp-file GOLD B391-0FAF-0F0A-DF74
 /// @file
 /// Host tests of the relations between the boot constants.
 
@@ -8,6 +8,7 @@
 
 #include "boot/boot_constants.hpp"
 #include "boot/http_constants.hpp"
+#include "boot/partition_constants.hpp"
 #include "boot/safe_marker_constants.hpp"
 
 static_assert(boot::kRecoveryHold < boot::kRecoveryWindow,
@@ -41,6 +42,12 @@ TEST(BootConstants, StabilityWindowsAreTheApprovedTenMinutes)
     EXPECT_EQ(boot::kStabilityWindow, boot::kApprovedStabilityWindow);
     EXPECT_EQ(boot::kMinimumStabilityWindow,
               boot::kApprovedStabilityWindow);
+}
+
+// uses-cert: stamp GOLD 65E3-4165-B969-77B3
+TEST(SafeMarkerConstants, TheScanCoversTheWholeSlot)
+{
+    EXPECT_EQ(boot::kScanLimitBytes, boot::kOtaSlotCapacityBytes);
 }
 
 // uses-cert: stamp GOLD CA33-1BD8-0AAC-9D3E
