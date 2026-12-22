@@ -15,7 +15,9 @@ add_library(core
   ../components/core/src/identity.cpp
   ../components/core/src/firmware_version.cpp
   ../components/core/src/crc32.cpp
-  ../components/core/src/little_endian.cpp)
+  ../components/core/src/little_endian.cpp
+  ../components/core/src/eq_stage.cpp
+  ../components/core/src/sound_profile.cpp)
 target_include_directories(core PUBLIC ../components/core/include)
 
 add_executable(core_tests core_tests.cpp)
@@ -1503,3 +1505,8 @@ add_executable(station_reloader_tests
 target_link_libraries(station_reloader_tests PRIVATE svc_migration_shell
   GTest::gtest_main)
 add_test(NAME station_reloader_tests COMMAND station_reloader_tests)
+
+# ---- sound profiles (10.14) -------------------------------------------
+add_executable(sound_profile_tests core/sound_profile_tests.cpp)
+target_link_libraries(sound_profile_tests PRIVATE core GTest::gtest_main)
+add_test(NAME sound_profile_tests COMMAND sound_profile_tests)
