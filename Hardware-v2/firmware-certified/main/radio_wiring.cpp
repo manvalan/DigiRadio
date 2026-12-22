@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D276-73ED-66FB-D9E5
+// uses-cert: stamp-file GOLD 6BF6-4AC5-1720-A003
 /// @file
 /// Composition of the radio: its seams, its tuner routes and its start.
 #include "radio_wiring.hpp"
@@ -6,10 +6,18 @@
 namespace firmware {
 
 /// The records read and write the production NVS and the EEPROM U1.
-// uses-cert: stamp GOLD CA1E-0E6B-77BD-447C
+// uses-cert: stamp GOLD 6FB2-45AE-5BDD-2883
+RadioStores::RadioStores(boot_shell::IEspNvsApi& nvs,
+                         storage::Eeprom24& eeprom)
+    : crystal(nvs), legacy(eeprom), following(nvs), antennas(nvs)
+{
+}
+
+/// The IDF seams need nothing; the records need the NVS and the EEPROM.
+// uses-cert: stamp GOLD 9FEF-E2B7-0E43-E656
 RadioSeamParts::RadioSeamParts(boot_shell::IEspNvsApi& nvs,
                                storage::Eeprom24& eeprom)
-    : crystal(nvs), legacy(eeprom), following(nvs)
+    : stores(nvs, eeprom)
 {
 }
 
@@ -23,14 +31,13 @@ RadioSide::RadioSide(const ServicesParts& parts,
 }
 
 /// Every tuner route goes through the command gate of the HTTP channel.
-// uses-cert: stamp GOLD D934-E605-579C-7C84
+// uses-cert: stamp GOLD 8D8D-ADF9-76DC-DA17
 TunerRoutes::TunerRoutes(api::ITunerControl& tuner,
                          const api::ICommandGate& gate) noexcept
     : status(tuner, gate),
       services(tuner, gate),
       tune(tuner, gate),
-      play(tuner, gate),
-      seek(tuner, gate)
+      play(tuner, gate)
 {
 }
 
@@ -38,12 +45,13 @@ namespace {
 
 /// The lines, the SPI, the flash and the records of the radio. RSTB, SMODE
 /// and INTB are the objects of the analog bank, the ones the gate floats.
-// uses-cert: stamp GOLD 3128-37AF-5AAB-ABFF
+// uses-cert: stamp GOLD ABBF-1A9C-8F04-4F82
 radio_shell::RadioBoardSeams radioBoardOf(RadioSide& radio,
                                           PlatformSide& side)
 {
     auto& pins = side.analog;
     RadioSeamParts& seams = radio.seams;
+    RadioStores& stores = seams.stores;
     return radio_shell::RadioBoardSeams{
         .analog = radio.analog,
         .rstb = pins.at<platform::kPinSi4684Rstb.value()>(),
@@ -51,7 +59,9 @@ radio_shell::RadioBoardSeams radioBoardOf(RadioSide& radio,
         .intb = pins.at<platform::kPinSi4684Intb.value()>(),
         .spi = seams.spi,
         .flash = seams.flash,
-        .records = {{seams.crystal, seams.legacy}, seams.following}};
+        .records = {{stores.crystal, stores.legacy},
+                    stores.following,
+                    stores.antennas}};
 }
 
 /// Time, tasks and heartbeat of the radio: the ones of the board.

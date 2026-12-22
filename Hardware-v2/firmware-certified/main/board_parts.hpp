@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 980F-ABBD-55EB-D2D5
+// uses-cert: stamp-file GOLD 1540-40DE-D3B7-0331
 /// @file
 /// Parts of the board that the start steps feed: the members of the health
 /// route the web side owns, and the self-test with the platform steps.
@@ -35,6 +35,7 @@
 #include "radio_shell/idf_radio_spi.hpp"
 #include "radio_shell/idf_rtos_tick_api.hpp"
 #include "radio_shell/nvs_af_settings_store.hpp"
+#include "radio_shell/nvs_antenna_store.hpp"
 #include "radio_shell/nvs_xtal_store.hpp"
 #include "radio_shell/radio_stack.hpp"
 #include "composition/board_diag_source.hpp"
@@ -43,6 +44,9 @@
 #include "composition/platform_steps.hpp"
 #include "composition/power_side.hpp"
 #include "net_shell/api_server.hpp"
+#include "net_shell/idf_work_signal.hpp"
+#include "net_shell/long_worker_task.hpp"
+#include "boot_shell/idf_deferring_api.hpp"
 #include "net_shell/idf_mdns_api.hpp"
 #include "platform_side.hpp"
 #include "power_shell/nvs_analog_preference.hpp"
@@ -143,8 +147,24 @@ struct ServicesParts {
     const composition::AppIdentityCache& identity;
 };
 
+/// The records the radio keeps across restarts.
+// uses-cert: stamp GOLD 198A-3552-9FDC-8C24
+struct RadioStores {
+    /// Builds the records over the NVS seam and the EEPROM U1.
+    RadioStores(boot_shell::IEspNvsApi& nvs, storage::Eeprom24& eeprom);
+
+    /// Record of a crystal calibration.
+    radio_shell::NvsXtalStore crystal;
+    /// Legacy crystal record of the EEPROM U1, read once.
+    radio_shell::EepromXtalRecord legacy;
+    /// Settings of the service following.
+    radio_shell::NvsAfSettingsStore following;
+    /// Antenna capacitors of the stations.
+    radio_shell::NvsAntennaCapStore antennas;
+};
+
 /// The IDF seams of the radio and the records it keeps.
-// uses-cert: stamp GOLD 0691-2C8E-86FE-B2FA
+// uses-cert: stamp GOLD A6D0-6205-CDDC-1199
 struct RadioSeamParts {
     /// Builds the records over the NVS seam and the EEPROM U1.
     RadioSeamParts(boot_shell::IEspNvsApi& nvs, storage::Eeprom24& eeprom);
@@ -157,12 +177,8 @@ struct RadioSeamParts {
     radio_shell::IdfRtosTickApi ticks;
     /// Signals of the mailbox.
     radio_shell::IdfRadioSignals signals;
-    /// Record of a crystal calibration.
-    radio_shell::NvsXtalStore crystal;
-    /// Legacy crystal record of the EEPROM U1, read once.
-    radio_shell::EepromXtalRecord legacy;
-    /// Settings of the service following.
-    radio_shell::NvsAfSettingsStore following;
+    /// The records.
+    RadioStores stores;
 };
 
 /// The radio: its seams, the answers the board gives it, the tuner port the
@@ -185,8 +201,8 @@ struct RadioSide {
     std::optional<radio_shell::RadioStack> stack;
 };
 
-/// The five tuner routes: state, DAB programmes, tune, play and seek.
-// uses-cert: stamp GOLD C7A8-5029-0F2F-EA0D
+/// The four tuner routes: state, DAB programmes, tune and play.
+// uses-cert: stamp GOLD 3847-806C-5D0C-77FB
 struct TunerRoutes {
     /// Builds the routes over the tuner port and the command gate.
     TunerRoutes(api::ITunerControl& tuner,
@@ -200,8 +216,6 @@ struct TunerRoutes {
     api::TunerTuneEndpoint tune;
     /// POST /api/tuner/play.
     api::TunerPlayEndpoint play;
-    /// POST /api/tuner/seek.
-    api::TunerSeekEndpoint seek;
 };
 
 /// The four analog routes: power on and off, automatic power-on on and off.
@@ -221,28 +235,67 @@ struct AnalogRoutes {
     api::AnalogAutoEndpoint autoOff;
 };
 
-/// The application API of this image: diagnostics and analog. The radio,
-/// station, audio and DSP EEPROM routes answer 503 not_composed until the
-/// stage that composes them.
-// uses-cert: stamp GOLD 3032-187F-56AC-3EF3
+/// The stand-ins of the parts a later stage composes.
+// uses-cert: stamp GOLD C9BD-10E7-19C4-3CB3
+struct NotComposed {
+    /// 503 not_composed for an ordinary route.
+    composition::NotComposedEndpoint plain;
+    /// 503 not_composed for a long route, refused before the worker.
+    composition::NotComposedLongEndpoint longRoute;
+    /// No slide without the radio.
+    composition::NoSlideStore slide;
+};
+
+/// The worker that completes the long routes and the way a request waits
+/// for it.
+// uses-cert: stamp GOLD E5B3-172A-D535-CAD3
+struct LongSide {
+    /// Builds the worker over the board tasks; it starts with the API.
+    LongSide(boot_shell::IEspTaskApi& tasks,
+             const boot::IRunCondition& run) noexcept;
+
+    /// Wakes the worker.
+    net_shell::IdfWorkSignal signal;
+    /// The task of the long work.
+    net_shell::LongWorkerTask worker;
+    /// Holds a request while it is completed.
+    boot_shell::IdfDeferringApi deferring;
+};
+
+/// GET /api/diag and what it reads.
+// uses-cert: stamp GOLD F885-26F6-E780-EC20
+struct DiagRoute {
+    /// Builds the source over the diagnostics and the route over the gate.
+    DiagRoute(const ServicesParts& parts, const api::ICommandGate& gate);
+
+    /// What GET /api/diag reads.
+    composition::BoardDiagSource source;
+    /// GET /api/diag.
+    api::DiagEndpoint endpoint;
+};
+
+/// The application API of this image: diagnostics, analog and tuner. The
+/// other routes, long ones included, answer 503 not_composed until the
+/// stage that composes them; GET / serves the board page.
+// uses-cert: stamp GOLD 789E-D2FD-8380-E846
 struct ApiSide {
     /// Builds the routes over the power side, the diagnostics and the
     /// tuner port.
     ApiSide(const ServicesParts& parts, PowerStores& power,
             api::ITunerControl& tuner);
 
-    /// The answer of the routes not composed yet.
-    composition::NotComposedEndpoint notComposed;
+    /// The answers of the routes not composed yet.
+    NotComposed notComposed;
     /// The command registry on the HTTP channel.
     api::HttpCommandGate gate;
-    /// What GET /api/diag reads.
-    composition::BoardDiagSource diagSource;
     /// GET /api/diag.
-    api::DiagEndpoint diag;
+    DiagRoute diag;
     /// The analog routes.
     AnalogRoutes analog;
     /// The tuner routes.
     TunerRoutes tuner;
+    /// The worker of the long routes.
+    LongSide longWork;
     /// Adds the routes to the server; started after the boot server.
     net_shell::ApiServer server;
 };

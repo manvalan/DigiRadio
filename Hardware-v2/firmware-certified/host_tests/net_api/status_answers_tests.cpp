@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6E82-E8F6-74C1-387E
+// uses-cert: stamp-file GOLD 025F-3BFB-3B14-D9B1
 /// @file
 /// Contract tests of the short status and error answers.
 
@@ -36,3 +36,10 @@ TEST(StatusAnswers, HasTheStatusTextTheAppDecodes)
 }
 
 }  // namespace
+
+// uses-cert: stamp GOLD D274-2C2B-E02F-D5DF
+TEST(StatusAnswers, TheLegacyErrorBodyCarriesTheTokenOnly)
+{
+    EXPECT_EQ(api::legacyErrorAnswer("no_resource"),
+              R"({"error":"no_resource"})");
+}

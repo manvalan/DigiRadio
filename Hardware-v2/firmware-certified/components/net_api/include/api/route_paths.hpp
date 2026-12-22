@@ -1,6 +1,6 @@
-// uses-cert: stamp-file GOLD 6F0E-8D68-6B92-DEA3
+// uses-cert: stamp-file GOLD 7A25-68F7-A154-5162
 /// @file
-/// Paths of the application API and the size of its route table.
+/// Paths of the application API and the sizes of its route tables.
 #pragma once
 
 #include <cstddef>
@@ -55,16 +55,220 @@ constexpr char kAnalogAutoOnPath[] = "/api/analog/auto/on";
 /// Stores that only a command powers the analog domain on.
 constexpr char kAnalogAutoOffPath[] = "/api/analog/auto/off";
 
+/// Stores new Wi-Fi credentials.
+constexpr char kWifiPath[] = "/api/wifi";
+
+/// Lists the networks nearby.
+constexpr char kWifiScanPath[] = "/api/wifi/scan";
+
+/// Forgets the Wi-Fi credentials.
+constexpr char kWifiResetPath[] = "/api/wifi/reset";
+
+/// Boots the safe image, under the path of the legacy firmware.
+constexpr char kSystemSafePath[] = "/api/system/safe";
+
+/// Soft standby, read and changed.
+constexpr char kSystemPowerPath[] = "/api/system/power";
+
+/// Declares that a battery is fitted.
+constexpr char kBatteryYesPath[] = "/api/battery/fitted/yes";
+
+/// Declares that no battery is fitted.
+constexpr char kBatteryNoPath[] = "/api/battery/fitted/no";
+
+/// Sleep timer, read and driven.
+constexpr char kSystemSleepPath[] = "/api/system/sleep";
+
+/// Alarm table, read and replaced.
+constexpr char kAlarmsPath[] = "/api/alarms";
+
+/// Clock of the device, read and set.
+constexpr char kClockPath[] = "/api/clock";
+
+/// Searches one station.
+constexpr char kTunerScanPath[] = "/api/tuner/scan";
+
+/// The page of the board, for a browser.
+constexpr char kPagePath[] = "/";
+
+/// Lists the stations of a band.
+constexpr char kTunerFullScanPath[] = "/api/tuner/scan/full";
+
+/// Alternate frequency following, read and changed.
+constexpr char kTunerAfPath[] = "/api/tuner/af";
+
+/// Quality of the signal.
+constexpr char kTunerSignalPath[] = "/api/tuner/signal";
+
+/// Band sweep, started and read.
+constexpr char kTunerSpectrumPath[] = "/api/tuner/spectrum";
+
+/// Picture of the playing DAB service.
+constexpr char kTunerSlidePath[] = "/api/tuner/slide";
+
+/// Stores the antenna capacitor of a band.
+constexpr char kTunerAntennaPath[] = "/api/tuner/calibrate-antenna";
+
+/// Measures the crystal against stations.
+constexpr char kTunerXtalMeasurePath[] = "/api/tuner/xtal-measure";
+
+/// Applies and saves a measured crystal calibration.
+constexpr char kTunerXtalCalibratePath[] = "/api/tuner/xtal-calibrate";
+
+/// Stereo enhancement level.
+constexpr char kStereoEnhancePath[] = "/api/audio/stereo-enhance";
+
+/// Bass enhancement level.
+constexpr char kBassEnhancePath[] = "/api/audio/bass-enhance";
+
+/// Test tone, on or off.
+constexpr char kBeepPath[] = "/api/audio/beep";
+
+/// Factory sound.
+constexpr char kAudioResetPath[] = "/api/audio/reset";
+
+/// Levels of the sound.
+constexpr char kAudioLevelsPath[] = "/api/audio/levels";
+
+/// Meters and analyser of the DSP.
+constexpr char kDspVuPath[] = "/api/dsp/vu";
+
+/// Named DSP cells, listed.
+constexpr char kDspParamsPath[] = "/api/dsp/params";
+
+/// One DSP cell, written.
+constexpr char kDspParamPath[] = "/api/dsp/param";
+
+/// DSP features, shown and changed.
+constexpr char kDspFeaturesPath[] = "/api/dsp/features";
+
+/// Sound presets, listed.
+constexpr char kPresetsPath[] = "/api/audio/presets";
+
+/// A sound preset, recalled.
+constexpr char kPresetApplyPath[] = "/api/audio/presets/apply";
+
+/// A user preset, saved.
+constexpr char kPresetSavePath[] = "/api/audio/presets/save";
+
+/// A user preset, erased.
+constexpr char kPresetDeletePath[] = "/api/audio/presets/delete";
+
+/// Default presets of the sources.
+constexpr char kPresetDefaultsPath[] = "/api/audio/presets/defaults";
+
+/// The SigmaStudio+ bridge, opened.
+constexpr char kBridgeOnPath[] = "/api/dsp/bridge/on";
+
+/// The SigmaStudio+ bridge, closed.
+constexpr char kBridgeOffPath[] = "/api/dsp/bridge/off";
+
+/// The ESP32 I2S option of the board, shown.
+constexpr char kEspI2sPath[] = "/api/board/esp-i2s";
+
+/// The ESP32 I2S option, stored as on.
+constexpr char kEspI2sOnPath[] = "/api/board/esp-i2s/on";
+
+/// The ESP32 I2S option, stored as off.
+constexpr char kEspI2sOffPath[] = "/api/board/esp-i2s/off";
+
+/// State of the Bluetooth module.
+constexpr char kBtStatusPath[] = "/api/bluetooth/status";
+
+/// Paired devices.
+constexpr char kBtPairedPath[] = "/api/bluetooth/paired";
+
+/// Negotiated codec, and the codecs admitted.
+constexpr char kBtCodecPath[] = "/api/bluetooth/a2dp-codec";
+
+/// Saved speaker.
+constexpr char kBtSpeakerPath[] = "/api/bluetooth/speaker";
+
+/// Opens the pairing window.
+constexpr char kBtPairPath[] = "/api/bluetooth/pair";
+
+/// Closes the pairing window.
+constexpr char kBtPairStopPath[] = "/api/bluetooth/pair/stop";
+
+/// Drops the connection.
+constexpr char kBtDisconnectPath[] = "/api/bluetooth/disconnect";
+
+/// Reconnection attempts.
+constexpr char kBtAutoReconnectPath[] = "/api/bluetooth/auto-reconnect";
+
+/// Switches the Bluetooth module on.
+constexpr char kBtEnablePath[] = "/api/bluetooth/enable";
+
+/// Switches the Bluetooth module off.
+constexpr char kBtDisablePath[] = "/api/bluetooth/disable";
+
+/// Searches for speakers.
+constexpr char kBtScanPath[] = "/api/bluetooth/scan";
+
+/// Connects to a speaker.
+constexpr char kBtConnectPath[] = "/api/bluetooth/connect";
+
+/// Connects to the saved speaker.
+constexpr char kBtReconnectPath[] = "/api/bluetooth/reconnect";
+
 /// Self boot EEPROM of the DSP: what is known of it.
 constexpr char kDspEepromPath[] = "/api/dsp/eeprom";
 
 /// Reading and comparing the EEPROM of the DSP.
 constexpr char kDspEepromReadPath[] = "/api/dsp/eeprom/read";
 
-/// Service following, read and set.
-constexpr char kTunerFollowPath[] = "/api/tuner/af";
+/// Rows of the tuner routes answered on the server task.
+constexpr std::size_t kTunerRouteCount = 4;
 
-/// Rows of the route table.
-constexpr std::size_t kApiRouteCount = 22;
+/// Rows of the audio routes.
+constexpr std::size_t kAudioRouteCount = 2;
+
+/// Rows of the station routes.
+constexpr std::size_t kStationRouteCount = 6;
+
+/// Rows of the diagnostics routes.
+constexpr std::size_t kDiagRouteCount = 1;
+
+/// Rows of the analog routes.
+constexpr std::size_t kAnalogRouteCount = 4;
+
+/// Rows of the Wi-Fi and system routes answered on the server task.
+constexpr std::size_t kSystemRouteCount = 7;
+
+/// Rows of the timer and clock routes.
+constexpr std::size_t kTimerRouteCount = 6;
+
+/// Rows of the extended radio routes answered on the server task.
+constexpr std::size_t kRadioRouteCount = 6;
+
+/// Rows of the audio and DSP routes.
+constexpr std::size_t kDspRouteCount = 20;
+
+/// Rows of the routes of the DSP EEPROM.
+constexpr std::size_t kDspEepromRouteCount = 2;
+
+/// Rows of the Bluetooth routes answered on the server task.
+constexpr std::size_t kBluetoothRouteCount = 11;
+
+/// Rows of the routes that send a binary body in blocks.
+constexpr std::size_t kSlideRouteCount = 1;
+
+/// Rows of the routes that send the page of the board.
+constexpr std::size_t kPageRouteCount = 1;
+
+/// Rows of the routes completed by the long worker.
+constexpr std::size_t kLongRouteCount = 11;
+
+/// Rows answered on the server task.
+constexpr std::size_t kEndpointRouteCount =
+    kTunerRouteCount + kAudioRouteCount + kStationRouteCount +
+    kDiagRouteCount + kAnalogRouteCount + kSystemRouteCount +
+    kTimerRouteCount + kRadioRouteCount + kDspRouteCount +
+    kDspEepromRouteCount + kBluetoothRouteCount;
+
+/// Rows of all the route tables. The HTTP server keeps one slot for each.
+constexpr std::size_t kApiRouteCount =
+    kEndpointRouteCount + kSlideRouteCount + kPageRouteCount +
+    kLongRouteCount;
 
 }  // namespace api

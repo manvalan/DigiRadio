@@ -1,9 +1,13 @@
-// uses-cert: stamp-file GOLD 57CF-70B8-E1D4-5B98
+// uses-cert: stamp-file GOLD 4DA2-7E4E-6CDD-6C1F
 /// @file
 /// The tuner endpoints that command the radio.
 #pragma once
 
+#include <expected>
+#include <optional>
+
 #include "api/command_gate.hpp"
+#include "api/long_endpoint.hpp"
 #include "api/tuner_control.hpp"
 #include "boot/endpoint.hpp"
 
@@ -51,9 +55,11 @@ private:
     const ICommandGate &gate_;
 };
 
-/// POST /api/tuner/seek: seeks an FM station.
-// uses-cert: stamp GOLD AEE4-E51F-2420-E60E
-class TunerSeekEndpoint final : public boot::IEndpoint {
+/// POST /api/tuner/seek, a long route: seeks an FM station within
+/// kSeekDeadline. No station by then is 409 tune_failed; a second long job
+/// is 409 busy.
+// uses-cert: stamp GOLD F37D-5268-DFCF-4361
+class TunerSeekEndpoint final : public ILongEndpoint {
 public:
     /// Uses the port and the gate, which must outlive the endpoint.
     // uses-cert: stamp GOLD D3F0-AC78-BB0A-4CA7
@@ -63,11 +69,19 @@ public:
     {
     }
 
-    /// Answers one request.
-    [[nodiscard]] boot::HttpResponse handle(
+    /// 404 to another method, 403 to a refused command, 400 to a refused
+    /// body.
+    [[nodiscard]] std::optional<boot::HttpResponse> refusal(
+        const boot::HttpRequest &request) const override;
+
+    /// Seeks and answers the frequency reached.
+    [[nodiscard]] boot::HttpResponse complete(
         const boot::HttpRequest &request) override;
 
 private:
+    [[nodiscard]] std::expected<SeekDirection, boot::HttpResponse> directionOf(
+        const boot::HttpRequest &request) const;
+
     ITunerControl &tuner_;
     const ICommandGate &gate_;
 };

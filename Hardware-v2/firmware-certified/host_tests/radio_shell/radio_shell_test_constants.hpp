@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F8E2-3387-F786-3593
+// uses-cert: stamp-file GOLD 00F3-17F1-EA30-4883
 /// @file
 /// Values the radio shell tests use.
 #pragma once
@@ -37,5 +37,9 @@ constexpr std::uint32_t kLongestFastTicks = 4'294'967'295;
 /// An offset inside the store, and a short read size.
 constexpr std::size_t kSampleOffset = 4096;
 constexpr std::size_t kSampleSize = 16;
+
+/// A step of the antenna capacitor, and one past the last.
+constexpr std::uint8_t kAntennaStep = 40;
+constexpr std::uint8_t kBadAntennaStep = 200;
 
 }  // namespace radio_shell_test

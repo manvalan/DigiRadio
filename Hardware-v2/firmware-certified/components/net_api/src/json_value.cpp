@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DBA3-A6BF-07BF-6E3E
+// uses-cert: stamp-file GOLD 08FA-9139-B195-E8EE
 /// @file
 /// Typed reading of the values of a parsed body.
 
@@ -42,7 +42,7 @@ std::expected<Number, ApiError> numberOf(std::string_view token)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 18B5-6C99-ACBA-8000
+// uses-cert: stamp GOLD 93F8-72F7-8147-5B72
 std::expected<std::string, ApiError> JsonValue::asText() const
 {
     if (kind_ != JsonKind::Text) {
@@ -51,7 +51,7 @@ std::expected<std::string, ApiError> JsonValue::asText() const
     return decodeJsonText(raw_);
 }
 
-// uses-cert: stamp GOLD 5BD0-FA4F-97BD-279E
+// uses-cert: stamp GOLD 77E6-CF24-56CB-68C5
 std::expected<std::int64_t, ApiError> JsonValue::asInteger() const
 {
     if (kind_ != JsonKind::Number ||
@@ -61,7 +61,7 @@ std::expected<std::int64_t, ApiError> JsonValue::asInteger() const
     return numberOf<std::int64_t>(raw_);
 }
 
-// uses-cert: stamp GOLD B084-9CBF-186A-A093
+// uses-cert: stamp GOLD F795-0CC2-9707-8A03
 std::expected<double, ApiError> JsonValue::asDecimal() const
 {
     if (kind_ != JsonKind::Number) {
@@ -70,7 +70,7 @@ std::expected<double, ApiError> JsonValue::asDecimal() const
     return numberOf<double>(raw_);
 }
 
-// uses-cert: stamp GOLD 85BF-ECDE-4156-E839
+// uses-cert: stamp GOLD 928C-3219-35DE-95D8
 std::expected<bool, ApiError> JsonValue::asBoolean() const
 {
     if (kind_ != JsonKind::True && kind_ != JsonKind::False) {
@@ -79,7 +79,7 @@ std::expected<bool, ApiError> JsonValue::asBoolean() const
     return kind_ == JsonKind::True;
 }
 
-// uses-cert: stamp GOLD B277-5FBA-6760-8024
+// uses-cert: stamp GOLD D57A-0379-EB83-BB54
 std::expected<JsonObject, ApiError> JsonValue::asObject() const
 {
     if (kind_ != JsonKind::Object) {
@@ -90,7 +90,7 @@ std::expected<JsonObject, ApiError> JsonValue::asObject() const
         [](auto members) { return JsonObject(std::move(members)); });
 }
 
-// uses-cert: stamp GOLD 85C4-A261-8938-C789
+// uses-cert: stamp GOLD BD88-70A6-1AC4-466B
 std::expected<JsonArray, ApiError> JsonValue::asArray() const
 {
     if (kind_ != JsonKind::Array) {
@@ -101,7 +101,7 @@ std::expected<JsonArray, ApiError> JsonValue::asArray() const
         [](auto elements) { return JsonArray(std::move(elements)); });
 }
 
-// uses-cert: stamp GOLD 4D87-A725-B1A5-263D
+// uses-cert: stamp GOLD 0ED5-9F98-BC6D-1BEF
 std::expected<JsonValue, ApiError> JsonObject::find(
     std::string_view name) const
 {
@@ -113,41 +113,54 @@ std::expected<JsonValue, ApiError> JsonObject::find(
     return found->value;
 }
 
-// uses-cert: stamp GOLD B6F1-2AE1-BE6F-3F6C
+// uses-cert: stamp GOLD E985-6116-9060-C932
 std::expected<std::string, ApiError> JsonObject::text(
     std::string_view name) const
 {
     return find(name).and_then(&JsonValue::asText);
 }
 
-// uses-cert: stamp GOLD 6EB7-1AAD-F883-A947
+// uses-cert: stamp GOLD 77C2-34DA-1AA9-F053
 std::expected<std::int64_t, ApiError> JsonObject::integer(
     std::string_view name) const
 {
     return find(name).and_then(&JsonValue::asInteger);
 }
 
-// uses-cert: stamp GOLD 0045-A22A-DA4B-1C76
+std::expected<std::optional<std::int64_t>, ApiError>
+// uses-cert: stamp GOLD AB96-9435-5ECE-8179
+JsonObject::nullableInteger(std::string_view name) const
+{
+    using Result = std::expected<std::optional<std::int64_t>, ApiError>;
+    return find(name).and_then([](const JsonValue& value) -> Result {
+        if (value.isNull()) {
+            return std::nullopt;
+        }
+        return value.asInteger();
+    });
+}
+
+// uses-cert: stamp GOLD 83C9-64B6-6598-4823
 std::expected<double, ApiError> JsonObject::decimal(
     std::string_view name) const
 {
     return find(name).and_then(&JsonValue::asDecimal);
 }
 
-// uses-cert: stamp GOLD 420C-B39C-DBA5-1866
+// uses-cert: stamp GOLD 2881-0299-32F2-E4CD
 std::expected<bool, ApiError> JsonObject::boolean(std::string_view name) const
 {
     return find(name).and_then(&JsonValue::asBoolean);
 }
 
-// uses-cert: stamp GOLD 1B32-2511-9B8B-9739
+// uses-cert: stamp GOLD 1F54-41DD-A045-F259
 std::expected<JsonObject, ApiError> JsonObject::object(
     std::string_view name) const
 {
     return find(name).and_then(&JsonValue::asObject);
 }
 
-// uses-cert: stamp GOLD B340-3E3B-4BEA-D9A7
+// uses-cert: stamp GOLD 1414-3611-A891-A27A
 std::expected<JsonArray, ApiError> JsonObject::array(
     std::string_view name) const
 {

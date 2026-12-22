@@ -1,17 +1,20 @@
-// uses-cert: stamp-file GOLD D9B0-044F-B3A6-0E3F
+// uses-cert: stamp-file GOLD E535-E653-5629-5622
 /// @file
 /// Registers the application API on the HTTP server of the boot path.
 ///
 /// Composition, in the composition root: build the ports, the command gate
-/// (api::HttpCommandGate) and the eighteen endpoints of net_api, pass them
-/// in an ApiEndpoints to an ApiServer over the same IEspHttpApi as the boot
+/// (api::HttpCommandGate), the endpoints of net_api and the long worker,
+/// pass them in an ApiEndpoints and a LongApiParts to an ApiServer over the
+/// same IEspHttpApi as the boot
 /// HttpServer, and call start() only after the boot HttpServer has started:
 /// this class never starts the server, it only adds routes to it. Everything
 /// given to it, and the ApiServer itself, must live as long as the server.
 #pragma once
 
 #include <array>
+#include <cstddef>
 #include <expected>
+#include <span>
 
 #include "api/route_table.hpp"
 #include "boot/boot_error.hpp"
@@ -19,14 +22,42 @@
 #include "boot_shell/endpoint_route.hpp"
 #include "boot_shell/esp_http_api.hpp"
 #include "boot_shell/shell_constants.hpp"
+#include "net_shell/long_route.hpp"
+#include "net_shell/slide_route.hpp"
+#include "net_shell/static_page_route.hpp"
+#include "net_shell/long_worker.hpp"
 
 namespace net_shell {
 
 static_assert(api::kApiRouteCount <= boot_shell::kApplicationRouteSlots,
               "the HTTP server has no room for the API route table");
 
+/// What the slide route is built of.
+// uses-cert: stamp GOLD F090-D96C-EBAB-6B41
+struct SlideParts {
+    /// The slide received.
+    const api::ISlideStore& store;
+    /// Decides whether the read is admitted.
+    const api::ICommandGate& gate;
+};
+
+/// The endpoints of the extended radio rows.
+// uses-cert: stamp GOLD DF4C-576D-9F8E-AAED
+struct RadioApiEndpoints {
+    /// GET and POST of the alternate frequency following.
+    boot::IEndpoint& follow;
+    /// GET the signal quality.
+    boot::IEndpoint& signal;
+    /// GET and POST of the band sweep.
+    boot::IEndpoint& spectrum;
+    /// GET the slide.
+    SlideParts slide;
+    /// POST the antenna calibration.
+    boot::IEndpoint& antenna;
+};
+
 /// The endpoints of the tuner.
-// uses-cert: stamp GOLD 9E1C-BB46-1EF9-7BE3
+// uses-cert: stamp GOLD 2F68-67D1-A87E-770E
 struct TunerApiEndpoints {
     /// GET the state.
     boot::IEndpoint& status;
@@ -36,10 +67,8 @@ struct TunerApiEndpoints {
     boot::IEndpoint& tune;
     /// POST a play.
     boot::IEndpoint& play;
-    /// POST a seek.
-    boot::IEndpoint& seek;
-    /// GET and POST of service following.
-    boot::IEndpoint& follow;
+    /// The extended radio routes.
+    RadioApiEndpoints radio;
 };
 
 /// The endpoints of the analog domain, all POST.
@@ -70,30 +99,213 @@ struct StationApiEndpoints {
     boot::IEndpoint& tune;
 };
 
+/// The endpoints of Wi-Fi and system, all on the server task.
+// uses-cert: stamp GOLD EFEC-2D1D-5300-2129
+struct SystemApiEndpoints {
+    /// POST the Wi-Fi credentials.
+    boot::IEndpoint& wifiProvision;
+    /// POST the erase of the Wi-Fi credentials.
+    boot::IEndpoint& wifiReset;
+    /// POST the boot of the safe image.
+    boot::IEndpoint& safe;
+    /// GET and POST the standby.
+    boot::IEndpoint& power;
+    /// POST that a battery is fitted.
+    boot::IEndpoint& batteryYes;
+    /// POST that no battery is fitted.
+    boot::IEndpoint& batteryNo;
+    /// The gzip page of GET /, such as boardPage(); it outlives the server.
+    std::span<const std::byte> page;
+};
+
+/// The endpoints of the timers and the clock.
+// uses-cert: stamp GOLD FF8A-E3DD-DA7E-7EA8
+struct TimerApiEndpoints {
+    /// GET and POST the sleep timer.
+    boot::IEndpoint& sleep;
+    /// GET the alarm table.
+    boot::IEndpoint& alarms;
+    /// PUT the alarm table, refused in this release.
+    boot::IEndpoint& alarmRefusal;
+    /// GET and POST the clock.
+    boot::IEndpoint& clock;
+};
+
+/// The endpoints that change the enhancements and the test tone, all POST.
+// uses-cert: stamp GOLD 8520-C825-39F1-B266
+struct EnhancementApiEndpoints {
+    /// POST the stereo level.
+    boot::IEndpoint& stereo;
+    /// POST the bass level.
+    boot::IEndpoint& bass;
+    /// POST the test tone.
+    boot::IEndpoint& beep;
+    /// POST the factory sound.
+    boot::IEndpoint& reset;
+};
+
+/// The endpoints that read and drive the DSP.
+// uses-cert: stamp GOLD ACF4-A71D-7423-F75A
+struct DspApiEndpoints {
+    /// GET the levels.
+    boot::IEndpoint& levels;
+    /// GET the meters.
+    boot::IEndpoint& vu;
+    /// GET the cells and PUT one.
+    boot::IEndpoint& params;
+    /// GET and PUT the features.
+    boot::IEndpoint& features;
+    /// POST that opens the bridge.
+    boot::IEndpoint& bridgeOn;
+    /// POST that closes it.
+    boot::IEndpoint& bridgeOff;
+    /// GET the EEPROM report and POST a read of it.
+    boot::IEndpoint& eeprom;
+};
+
+/// Endpoints of the sound preset routes.
+// uses-cert: stamp GOLD ADA8-F370-A0D5-F614
+struct PresetApiEndpoints {
+    /// GET the bank.
+    boot::IEndpoint& list;
+    /// POST a recall.
+    boot::IEndpoint& apply;
+    /// POST a save.
+    boot::IEndpoint& save;
+    /// POST an erase.
+    boot::IEndpoint& erase;
+    /// POST the defaults.
+    boot::IEndpoint& defaults;
+};
+
+/// Endpoints of the ESP32 I2S option of the board.
+// uses-cert: stamp GOLD 7410-1648-F048-F011
+struct EspI2sApiEndpoints {
+    /// GET the option.
+    boot::IEndpoint& query;
+    /// POST that stores on.
+    boot::IEndpoint& on;
+    /// POST that stores off.
+    boot::IEndpoint& off;
+};
+
+/// The endpoints of the Bluetooth commands, all POST.
+// uses-cert: stamp GOLD 79BC-1757-799C-2CE4
+struct BluetoothCommandEndpoints {
+    /// Opens the pairing window.
+    boot::IEndpoint& pair;
+    /// Closes it.
+    boot::IEndpoint& pairStop;
+    /// Drops the connection.
+    boot::IEndpoint& disconnect;
+    /// Keeps the reconnection attempts.
+    boot::IEndpoint& autoReconnect;
+};
+
+/// The endpoints of the Bluetooth rows.
+// uses-cert: stamp GOLD DB02-D7FF-CA60-03FB
+struct BluetoothApiEndpoints {
+    /// GET the state of the module.
+    boot::IEndpoint& status;
+    /// GET the paired devices.
+    boot::IEndpoint& paired;
+    /// GET and POST the codec.
+    boot::IEndpoint& codec;
+    /// GET, POST and DELETE the saved speaker.
+    boot::IEndpoint& speaker;
+    /// The commands.
+    BluetoothCommandEndpoints commands;
+};
+
+/// The endpoints of the sound, of the DSP and of the Bluetooth output.
+// uses-cert: stamp GOLD AC5B-78F4-09C2-3CD3
+struct AudioApiEndpoints {
+    /// GET and PUT of the audio profile.
+    boot::IEndpoint& profile;
+    /// The enhancements.
+    EnhancementApiEndpoints enhancement;
+    /// The DSP.
+    DspApiEndpoints dsp;
+    /// The sound presets.
+    PresetApiEndpoints presets;
+    /// The board option.
+    EspI2sApiEndpoints espI2s;
+    /// The Bluetooth module.
+    BluetoothApiEndpoints bluetooth;
+};
+
 /// The endpoints of the application API, grouped by topic.
-// uses-cert: stamp GOLD 153F-62BC-9126-F495
+// uses-cert: stamp GOLD F771-ABAD-FFD4-A131
 struct ApiEndpoints {
     /// The tuner.
     TunerApiEndpoints tuner;
-    /// GET and PUT of the audio profile.
-    boot::IEndpoint& audioProfile;
+    /// The sound.
+    AudioApiEndpoints audio;
     /// The saved stations.
     StationApiEndpoints stations;
     /// GET the diagnostics.
     boot::IEndpoint& diag;
     /// The analog domain.
     AnalogApiEndpoints analog;
-    /// GET the EEPROM report and POST a read of it.
-    boot::IEndpoint& dspEeprom;
+    /// Wi-Fi and system.
+    SystemApiEndpoints system;
+    /// Timers and clock.
+    TimerApiEndpoints timer;
+};
+
+/// The long endpoints of the radio, all POST.
+// uses-cert: stamp GOLD 03C8-0827-C47D-42AB
+struct RadioLongEndpoints {
+    /// The seek.
+    api::ILongEndpoint& seek;
+    /// The search of one station.
+    api::ILongEndpoint& stationScan;
+    /// The scan of a band.
+    api::ILongEndpoint& bandScan;
+    /// The measure of the crystal.
+    api::ILongEndpoint& xtalMeasure;
+    /// The confirmation of the crystal.
+    api::ILongEndpoint& xtalCalibrate;
+};
+
+/// The long endpoints of the Bluetooth module, all POST.
+// uses-cert: stamp GOLD 30F2-2A84-9329-9169
+struct BluetoothLongEndpoints {
+    /// Switches the module on.
+    api::ILongEndpoint& enable;
+    /// Switches it off.
+    api::ILongEndpoint& disable;
+    /// The search of speakers.
+    api::ILongEndpoint& scan;
+    /// The connection to a speaker.
+    api::ILongEndpoint& connect;
+    /// The connection to the saved speaker.
+    api::ILongEndpoint& reconnect;
+};
+
+/// What the long routes are built of; everything outlives the server.
+// uses-cert: stamp GOLD BBB3-1C63-6D8C-C425
+struct LongApiParts {
+    /// Completes the long operations.
+    ILongWorker& worker;
+    /// Holds a request while it is completed.
+    boot_shell::IDeferringApi& deferring;
+    /// POST the search of the networks.
+    api::ILongEndpoint& wifiScan;
+    /// The radio.
+    RadioLongEndpoints radio;
+    /// The Bluetooth module.
+    BluetoothLongEndpoints bluetooth;
 };
 
 /// Serves every row of api::kApiRouteTable with its endpoint.
-// uses-cert: stamp GOLD 1890-CE7D-4C2A-E60D
+// uses-cert: stamp GOLD 127B-021E-0AC8-F46E
 class ApiServer {
 public:
-    /// Uses the seam and the endpoints, which must outlive the server.
-    ApiServer(boot_shell::IEspHttpApi& http,
-              const ApiEndpoints& endpoints);
+    /// Uses the seam, the endpoints and the long parts, which must outlive
+    /// the server.
+    ApiServer(boot_shell::IEspHttpApi& http, const ApiEndpoints& endpoints,
+              const LongApiParts& parts);
 
     /// Registers the routes on the listening server. Stops at the first
     /// refusal and answers ListenFailed.
@@ -103,8 +315,13 @@ public:
     [[nodiscard]] bool isServing() const noexcept;
 
 private:
+    [[nodiscard]] boot_shell::IEspHttpHandler& handlerOf(std::size_t row);
+
     boot_shell::IEspHttpApi& http_;
-    std::array<boot_shell::EndpointRoute, api::kApiRouteCount> routes_;
+    std::array<boot_shell::EndpointRoute, api::kEndpointRouteCount> routes_;
+    SlideRoute slide_;
+    StaticPageRoute page_;
+    std::array<LongRoute, api::kLongRouteCount> longRoutes_;
 };
 
 }  // namespace net_shell

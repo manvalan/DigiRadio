@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BC32-8CF3-F442-C169
+// uses-cert: stamp-file GOLD A301-3728-3BF2-26FB
 /// @file
 /// Port through which the HTTP layer reaches the tuner.
 #pragma once
@@ -10,14 +10,15 @@
 #include "api/api_constants.hpp"
 #include "api/port_failure.hpp"
 #include "api/tuner_views.hpp"
+#include "core/quantity.hpp"
 
 namespace api {
 
 /// The tuner. Every call must answer within kPortReplyTimeoutMs, with
-/// Timeout past it, except seek(), which is given its own deadline. No call
-/// switches the analog supply on: with the supply off a call that needs it
-/// answers AnalogOff. The const calls change nothing.
-// uses-cert: stamp GOLD D35C-ACF5-1C23-B23E
+/// Timeout past it; seek alone takes a deadline of its own. No call switches
+/// the analog supply on: with the supply off a call that needs it answers
+/// AnalogOff. The const calls change nothing.
+// uses-cert: stamp GOLD D3F3-0B60-BDEE-1387
 class ITunerControl {
 public:
     /// Lets the concrete port release its resources.
@@ -35,11 +36,13 @@ public:
     [[nodiscard]] virtual std::expected<void, PortFailure> play(
         const PlayRequest &request) = 0;
 
-    /// Seeks an FM station and answers the frequency reached. TuneFailed
-    /// when none is found by the deadline, counted from the call; the
-    /// frequency of before is then tuned again.
-    [[nodiscard]] virtual std::expected<core::Frequency<core::kHz>, PortFailure>
-    seek(SeekDirection direction, core::Delay<core::ms> deadline) = 0;
+    /// Seeks an FM station and answers the frequency reached. It blocks up
+    /// to `within`, past the contract of the other calls: at the deadline it
+    /// stops the seek, goes back to the frequency it had and answers
+    /// TuneFailed.
+    [[nodiscard]] virtual std::expected<core::Frequency<core::kHz>,
+                                        PortFailure>
+    seek(SeekDirection direction, core::Delay<core::ms> within) = 0;
 
     /// The programmes of the DAB ensemble.
     [[nodiscard]] virtual std::expected<std::vector<DabServiceView>,

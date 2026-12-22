@@ -1,49 +1,76 @@
-// uses-cert: stamp-file GOLD CF4D-36DB-A64D-B4A4
+// uses-cert: stamp-file GOLD 8460-69B7-90AA-8487
 /// @file
 /// Host tests of the following port over its box.
 
 #include <gtest/gtest.h>
 
 #include "../radio_core/fake_af_store.hpp"
+#include "../radio_core/service_fakes.hpp"
 #include "radio_api/af_follow_adapter.hpp"
 
 namespace {
 
-// uses-cert: stamp GOLD D031-2F69-A5E2-AF77
+// uses-cert: stamp GOLD 0084-5672-7947-F094
 struct Rig {
     radio_test::FakeAfStore store;
     radio::AfControlBox box{store};
-    radio_api::AfFollowAdapter adapter{box};
+    radio_test::FakeAnalog analog;
+    radio_api::AfFollowAdapter adapter{box, analog};
 
-    // uses-cert: stamp GOLD DD60-9FEE-61A1-E52F
-    api::PortFailure refusal()
+    /// Turns the following on.
+    // uses-cert: stamp GOLD 2332-7CB7-9803-1CF2
+    std::expected<void, api::PortFailure> enable()
     {
-        return adapter.apply({radio::AfFollow::Enabled, {}}).error();
+        return adapter.apply({api::AfFollow::Enabled, {}});
     }
 };
 
-// uses-cert: stamp GOLD D667-5235-6872-E38D
+// uses-cert: stamp GOLD 6456-D918-678B-1650
 TEST(AfFollowAdapter, AppliesAndReadsBack)
 {
     Rig rig;
 
-    ASSERT_TRUE(rig.adapter.apply({radio::AfFollow::Enabled, {}}));
+    ASSERT_TRUE(rig.enable());
 
-    const auto view = rig.adapter.view();
+    const auto view = rig.adapter.stats();
     ASSERT_TRUE(view);
-    EXPECT_EQ(view->settings.follow, radio::AfFollow::Enabled);
-    EXPECT_EQ(view->stats.counters.hunts, 0U);
+    EXPECT_EQ(view->follow, api::AfFollow::Enabled);
+    EXPECT_EQ(rig.box.settings().follow, radio::AfFollow::Enabled);
+    EXPECT_EQ(view->fm.hunts, 0U);
+    EXPECT_FALSE(view->last.has_value());
 }
 
-// uses-cert: stamp GOLD AA5C-E205-50BF-30F5
+// uses-cert: stamp GOLD 9C19-08C2-57D2-6215
+TEST(AfFollowAdapter, KeepsTheIntervalOfTheReturn)
+{
+    Rig rig;
+    const auto longest = api::DabReturnInterval::fixed(
+        api::DabReturnRange::kMax);
+
+    ASSERT_TRUE(rig.adapter.apply({{}, longest}));
+
+    EXPECT_EQ(rig.adapter.stats()->back.interval, longest);
+    EXPECT_EQ(rig.adapter.stats()->follow, api::AfFollow::Disabled);
+}
+
+// uses-cert: stamp GOLD F291-69DC-6C2B-1C45
 TEST(AfFollowAdapter, AFailedWriteIsAStoreFailure)
 {
     Rig rig;
     rig.store.broken = true;
 
-    EXPECT_EQ(rig.refusal(), api::PortFailure::StoreFailed);
-    EXPECT_EQ(rig.adapter.view()->settings.follow,
-              radio::AfFollow::Disabled);
+    EXPECT_EQ(rig.enable().error(), api::PortFailure::StoreFailed);
+    EXPECT_EQ(rig.adapter.stats()->follow, api::AfFollow::Disabled);
+}
+
+// uses-cert: stamp GOLD 544D-1C2F-96B9-F2AB
+TEST(AfFollowAdapter, AnswersAnalogOffWithTheSupplyOff)
+{
+    Rig rig;
+    rig.analog.on = false;
+
+    EXPECT_EQ(rig.enable().error(), api::PortFailure::AnalogOff);
+    EXPECT_EQ(rig.adapter.stats().error(), api::PortFailure::AnalogOff);
 }
 
 }  // namespace
