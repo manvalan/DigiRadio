@@ -41,4 +41,10 @@ struct Report {
 /** Access point, home Wi-Fi from the safe image and the read-only GET. */
 void startNetwork();
 
+/** Lowers the radio TX power while the flash is written (less supply
+ *  dip on boards without a battery), then gives the default back. */
+void quietRadio();
+/** Restores the default TX power after the write. */
+void normalRadio();
+
 } // namespace store_filler

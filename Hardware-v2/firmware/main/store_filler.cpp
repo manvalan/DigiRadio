@@ -200,7 +200,9 @@ void fillTask(void* /*arg*/)
          waited += kNetworkPollMs) {
         vTaskDelay(pdMS_TO_TICKS(kNetworkPollMs));
     }
+    quietRadio();
     fill();
+    normalRadio();
     for (std::uint32_t left = CONFIG_DIGIRADIO_STORE_FILLER_RESTART_S;
          left > 0U; --left) {
         gRestartInS.store(left);

@@ -24,6 +24,8 @@
 #include "esp_mac.h"
 #include "esp_netif.h"
 #include "esp_ota_ops.h"
+#include <cstdint>
+
 #include "esp_wifi.h"
 #include "nvs.h"
 #include "nvs_flash.h"
@@ -196,6 +198,27 @@ void startNetwork()
     startWifi();
     joinHomeNetwork();
     startServer();
+}
+
+} // namespace store_filler
+
+namespace store_filler {
+
+namespace {
+// esp_wifi_set_max_tx_power takes quarter dBm: 8 = 2 dBm (the minimum),
+// 80 = 20 dBm (the default ceiling).
+constexpr std::int8_t kQuietTxQuarterDbm = 8;
+constexpr std::int8_t kNormalTxQuarterDbm = 80;
+} // namespace
+
+void quietRadio()
+{
+    (void)esp_wifi_set_max_tx_power(kQuietTxQuarterDbm);
+}
+
+void normalRadio()
+{
+    (void)esp_wifi_set_max_tx_power(kNormalTxQuarterDbm);
 }
 
 } // namespace store_filler
