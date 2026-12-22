@@ -690,6 +690,17 @@ add_test(NAME dsp_cell_map_reproducible
   COMMAND ${Python3_EXECUTABLE} -I ${DSP_IMAGE_TOOLS}/make_cell_map.py
           --output ${CMAKE_CURRENT_BINARY_DIR}/cell_map_v5_constants.hpp
           --compare ${DSP_CELL_MAP})
+# The same for the headers of the other groups of cells.
+set(DSP_GROUP_MAPS ${CMAKE_CURRENT_BINARY_DIR}/group_maps)
+file(MAKE_DIRECTORY ${DSP_GROUP_MAPS})
+add_test(NAME dsp_group_map_tests
+  COMMAND ${Python3_EXECUTABLE} -I ${DSP_IMAGE_TOOLS}/test_group_maps.py)
+add_test(NAME dsp_group_maps_reproducible
+  COMMAND ${Python3_EXECUTABLE} -I ${DSP_IMAGE_TOOLS}/make_cell_map.py
+          --output ${DSP_GROUP_MAPS}/cell_map_v5_constants.hpp
+          --groups ${DSP_GROUP_MAPS}
+          --compare-groups
+          ${CMAKE_CURRENT_SOURCE_DIR}/../components/dsp_core/include/dsp)
 
 # Sound of program v5 as downloaded: the committed header is what the export
 # gives, and the generator refuses another program.

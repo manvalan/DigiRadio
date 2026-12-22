@@ -22,13 +22,13 @@
   "level": "gold",
   "summary": {
     "module": {
-      "gold": 1108
+      "gold": 1120
     },
     "class": {
-      "gold": 1077
+      "gold": 1078
     },
     "function": {
-      "gold": 4745
+      "gold": 4767
     }
   },
   "failures": {},
@@ -41029,6 +41029,242 @@
           ]
         }
       ]
+    },
+    {
+      "kind": "module",
+      "name": "components/dsp_core/include/dsp/cell_address.hpp",
+      "path": "components/dsp_core/include/dsp/cell_address.hpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        19
+      ],
+      "sha256": "84903215d0be64d369bdf3a04839d145b0ce2debb578a051f25fd449b7811b8d",
+      "metrics": {
+        "length_lines": 19,
+        "max_line_width": 78,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "D61C-1A76-9442-D59E",
+      "children": [
+        {
+          "kind": "function",
+          "name": "dsp::addressOf",
+          "path": "components/dsp_core/include/dsp/cell_address.hpp",
+          "language": "cpp",
+          "lines": [
+            14,
+            17
+          ],
+          "sha256": "79cd0a85318e7c84a4e7904c37db95f588a3d058183f05ae292278a3b61a89c5",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 1,
+            "length_lines": 4,
+            "max_line_width": 74,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": true,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "5315-2516-B90C-BFC0",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/dsp_core/include/dsp/cell_map_adaptive_constants.hpp",
+      "path": "components/dsp_core/include/dsp/cell_map_adaptive_constants.hpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        50
+      ],
+      "sha256": "78729b9254dcb74fee802fab0e869ed9618b0b7cecbfb0443a9a665f2cdefb72",
+      "metrics": {
+        "length_lines": 50,
+        "max_line_width": 75,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "55D8-1ADB-6BBC-2B0C",
+      "children": []
+    },
+    {
+      "kind": "module",
+      "name": "components/dsp_core/include/dsp/cell_map_bass_boost_constants.hpp",
+      "path": "components/dsp_core/include/dsp/cell_map_bass_boost_constants.hpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        74
+      ],
+      "sha256": "a010bfd36d458c16dc6506894514b4533ddfd18a8344a0db3f0f14701d7c2ec2",
+      "metrics": {
+        "length_lines": 74,
+        "max_line_width": 77,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "B479-C7E8-CE2A-934E",
+      "children": []
+    },
+    {
+      "kind": "module",
+      "name": "components/dsp_core/include/dsp/cell_map_compressor_constants.hpp",
+      "path": "components/dsp_core/include/dsp/cell_map_compressor_constants.hpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        236
+      ],
+      "sha256": "179a9fe3b99c6a25548356c1538fdc62366d99315ffee491436d7f80d67cdc21",
+      "metrics": {
+        "length_lines": 236,
+        "max_line_width": 77,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "5317-E771-BE5E-EA4A",
+      "children": []
+    },
+    {
+      "kind": "module",
+      "name": "components/dsp_core/include/dsp/cell_map_dynamics_constants.hpp",
+      "path": "components/dsp_core/include/dsp/cell_map_dynamics_constants.hpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        32
+      ],
+      "sha256": "41ec802abc3c607b4d27ff3ee3450bb2349a876286fedad9187fac7bafc557ef",
+      "metrics": {
+        "length_lines": 32,
+        "max_line_width": 75,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "F2BA-E6F0-5B57-0078",
+      "children": []
+    },
+    {
+      "kind": "module",
+      "name": "components/dsp_core/include/dsp/cell_map_image_constants.hpp",
+      "path": "components/dsp_core/include/dsp/cell_map_image_constants.hpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        31
+      ],
+      "sha256": "ebc3248bb93fbb7dd5a9b41ccd5571bf95b9949e5b2634317fd09740e638358a",
+      "metrics": {
+        "length_lines": 31,
+        "max_line_width": 72,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "52A6-32BF-4D1C-0EAF",
+      "children": []
+    },
+    {
+      "kind": "module",
+      "name": "components/dsp_core/include/dsp/cell_map_meters_constants.hpp",
+      "path": "components/dsp_core/include/dsp/cell_map_meters_constants.hpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        104
+      ],
+      "sha256": "7d3369948a2b970b0b76b54215aa00d9e95df7d585cb45a1f4f43fc93b41cd46",
+      "metrics": {
+        "length_lines": 104,
+        "max_line_width": 73,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "6B51-F371-42B5-0E75",
+      "children": []
+    },
+    {
+      "kind": "module",
+      "name": "components/dsp_core/include/dsp/cell_map_paths_constants.hpp",
+      "path": "components/dsp_core/include/dsp/cell_map_paths_constants.hpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        92
+      ],
+      "sha256": "34b648aaead4ba57ba09379e39fccb992377af2d90aee70da78683b95980f4b5",
+      "metrics": {
+        "length_lines": 92,
+        "max_line_width": 72,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "6FDB-5611-DADE-65BC",
+      "children": []
     },
     {
       "kind": "module",
@@ -218960,11 +219196,11 @@
       "language": "python",
       "lines": [
         2,
-        95
+        98
       ],
-      "sha256": "6acbf464ebc5f8e550e1b391b0a46ad61b38458c079fc3f4caf4511f24f0bb7b",
+      "sha256": "92175b76f96d2fcde05a6eb0b1759cda0ec473bb951bcb24a10b785f590312b8",
       "metrics": {
-        "length_lines": 94,
+        "length_lines": 97,
         "max_line_width": 75,
         "todo_count": 0,
         "has_docstring": true,
@@ -218975,7 +219211,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "F7E1-2FF2-0D80-867A",
+      "stamp": "672A-5857-C9C6-7548",
       "children": []
     },
     {
@@ -220036,6 +220272,549 @@
     },
     {
       "kind": "module",
+      "name": "tools/dsp_image/group_map_constants.py",
+      "path": "tools/dsp_image/group_map_constants.py",
+      "language": "python",
+      "lines": [
+        1,
+        150
+      ],
+      "sha256": "eb94442cd56b8ff8b7856353e9e86da0e169e3fb876680e2da0455668d6816eb",
+      "metrics": {
+        "length_lines": 150,
+        "max_line_width": 76,
+        "todo_count": 0,
+        "has_docstring": true,
+        "commented_code_lines": 0,
+        "magic_numbers": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "041A-A28C-EA3B-6F19",
+      "children": []
+    },
+    {
+      "kind": "module",
+      "name": "tools/dsp_image/group_map_samples.py",
+      "path": "tools/dsp_image/group_map_samples.py",
+      "language": "python",
+      "lines": [
+        1,
+        37
+      ],
+      "sha256": "e89b8e85e835180598f8b0ffd8a7c662629d0807689c846a92a7862fe359998e",
+      "metrics": {
+        "length_lines": 37,
+        "max_line_width": 74,
+        "todo_count": 0,
+        "has_docstring": true,
+        "commented_code_lines": 0,
+        "magic_numbers": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "5EF8-82CC-7969-33BE",
+      "children": []
+    },
+    {
+      "kind": "module",
+      "name": "tools/dsp_image/group_maps.py",
+      "path": "tools/dsp_image/group_maps.py",
+      "language": "python",
+      "lines": [
+        1,
+        131
+      ],
+      "sha256": "b334218152cea47ba018d9cea13aa9334e6866932f30c8adc9a60a0c33522e5d",
+      "metrics": {
+        "length_lines": 131,
+        "max_line_width": 79,
+        "todo_count": 0,
+        "has_docstring": true,
+        "commented_code_lines": 0,
+        "magic_numbers": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "77DE-530B-7C28-0A47",
+      "children": [
+        {
+          "kind": "function",
+          "name": "_define",
+          "path": "tools/dsp_image/group_maps.py",
+          "language": "python",
+          "lines": [
+            14,
+            19
+          ],
+          "sha256": "d8cf116ed02b34848f52bcb50fe7f42f2547442a37fc44c7e8607a038d5f9b9b",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 3,
+            "boolean_parameters": 0,
+            "max_nesting": 1,
+            "activated_objects": 4,
+            "return_count": 1,
+            "bare_except_count": 0,
+            "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "length_lines": 6,
+            "max_line_width": 79,
+            "magic_numbers": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "7838-50E8-A81B-BCE2",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "_words",
+          "path": "tools/dsp_image/group_maps.py",
+          "language": "python",
+          "lines": [
+            22,
+            33
+          ],
+          "sha256": "60653e4a65065d114080001304a21e7232e27dd7a30ec18004690b54693ff5e2",
+          "metrics": {
+            "cyclomatic_complexity": 4,
+            "parameter_count": 4,
+            "boolean_parameters": 0,
+            "max_nesting": 1,
+            "activated_objects": 6,
+            "return_count": 1,
+            "bare_except_count": 0,
+            "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "length_lines": 12,
+            "max_line_width": 78,
+            "magic_numbers": 0,
+            "duplicate_count": 0
+          },
+          "violations": [
+            {
+              "rule_id": "CC-001",
+              "severity": "info",
+              "title": "Preferably at most 3 arguments",
+              "metric": "parameter_count",
+              "value": 4,
+              "threshold": 3,
+              "operator": "<=",
+              "line": 22,
+              "suppressed": false
+            }
+          ],
+          "score": 98,
+          "level": "gold",
+          "certified": true,
+          "stamp": "1769-90FE-B200-576B",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "_address",
+          "path": "tools/dsp_image/group_maps.py",
+          "language": "python",
+          "lines": [
+            36,
+            41
+          ],
+          "sha256": "0ed6410357c8f2ae3f5b73c05165d9b3644d2bbf911e1c1ef2a13fd52b48a5c5",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 2,
+            "boolean_parameters": 0,
+            "max_nesting": 1,
+            "activated_objects": 3,
+            "return_count": 1,
+            "bare_except_count": 0,
+            "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "length_lines": 6,
+            "max_line_width": 74,
+            "magic_numbers": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "8F13-D948-B90A-471C",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "_first_address",
+          "path": "tools/dsp_image/group_maps.py",
+          "language": "python",
+          "lines": [
+            44,
+            50
+          ],
+          "sha256": "415b037ecc79b270eac8d5ff1213417ce8080b3e0f6e0ca8d69a60aa02dc52d6",
+          "metrics": {
+            "cyclomatic_complexity": 3,
+            "parameter_count": 2,
+            "boolean_parameters": 0,
+            "max_nesting": 1,
+            "activated_objects": 3,
+            "return_count": 1,
+            "bare_except_count": 0,
+            "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "length_lines": 7,
+            "max_line_width": 75,
+            "magic_numbers": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "BA2B-4122-8B10-4D42",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "_rows",
+          "path": "tools/dsp_image/group_maps.py",
+          "language": "python",
+          "lines": [
+            53,
+            59
+          ],
+          "sha256": "5c2022e816aec0444e6128558340760755e5af9f62bd6f451a7883c260afd4c2",
+          "metrics": {
+            "cyclomatic_complexity": 3,
+            "parameter_count": 1,
+            "boolean_parameters": 0,
+            "max_nesting": 0,
+            "activated_objects": 3,
+            "return_count": 1,
+            "bare_except_count": 0,
+            "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "length_lines": 7,
+            "max_line_width": 71,
+            "magic_numbers": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "4097-2965-618D-1B34",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "_shipped",
+          "path": "tools/dsp_image/group_maps.py",
+          "language": "python",
+          "lines": [
+            62,
+            68
+          ],
+          "sha256": "9386c853da8b140ba36063d8510cc45dfda400952277b7ba889eed0ec47e7803",
+          "metrics": {
+            "cyclomatic_complexity": 4,
+            "parameter_count": 2,
+            "boolean_parameters": 0,
+            "max_nesting": 0,
+            "activated_objects": 7,
+            "return_count": 1,
+            "bare_except_count": 0,
+            "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "length_lines": 7,
+            "max_line_width": 68,
+            "magic_numbers": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "F3CA-FED2-956C-2A0F",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "_constant",
+          "path": "tools/dsp_image/group_maps.py",
+          "language": "python",
+          "lines": [
+            71,
+            76
+          ],
+          "sha256": "c0d293ff4c47cc22408319753ec300661ead87a072578f83d51547b1460054db",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 3,
+            "boolean_parameters": 0,
+            "max_nesting": 1,
+            "activated_objects": 3,
+            "return_count": 2,
+            "bare_except_count": 0,
+            "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "length_lines": 6,
+            "max_line_width": 71,
+            "magic_numbers": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "F010-B24C-287F-0D00",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "_location",
+          "path": "tools/dsp_image/group_maps.py",
+          "language": "python",
+          "lines": [
+            79,
+            83
+          ],
+          "sha256": "49729e00db5745cb7877cf4739b146ab279f249be3d84af3a6d2e4c5a55b0ded",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "boolean_parameters": 0,
+            "max_nesting": 0,
+            "activated_objects": 6,
+            "return_count": 1,
+            "bare_except_count": 0,
+            "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "length_lines": 5,
+            "max_line_width": 66,
+            "magic_numbers": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "8207-B621-A42E-3D8B",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "_entry",
+          "path": "tools/dsp_image/group_maps.py",
+          "language": "python",
+          "lines": [
+            86,
+            89
+          ],
+          "sha256": "29bc5a0c4da364d2c56a74930bd7b176a1b8f1c284e39389aa535c5842c4b72d",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "boolean_parameters": 0,
+            "max_nesting": 0,
+            "activated_objects": 3,
+            "return_count": 1,
+            "bare_except_count": 0,
+            "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "length_lines": 4,
+            "max_line_width": 74,
+            "magic_numbers": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "BFAF-5428-01A9-BDFE",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "curve_words",
+          "path": "tools/dsp_image/group_maps.py",
+          "language": "python",
+          "lines": [
+            92,
+            104
+          ],
+          "sha256": "becf202e55e0c78aee85e09273915c29b4eded1fad19b2b93caec312d45a2d18",
+          "metrics": {
+            "cyclomatic_complexity": 5,
+            "parameter_count": 2,
+            "boolean_parameters": 0,
+            "max_nesting": 1,
+            "activated_objects": 5,
+            "return_count": 1,
+            "bare_except_count": 0,
+            "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "length_lines": 13,
+            "max_line_width": 75,
+            "magic_numbers": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "08B4-B03F-9E92-3619",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "_curve",
+          "path": "tools/dsp_image/group_maps.py",
+          "language": "python",
+          "lines": [
+            107,
+            113
+          ],
+          "sha256": "424f456d5d3a51822be4a90a117381f83336c52a1a963d2f6b1f709908d4877c",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 3,
+            "boolean_parameters": 0,
+            "max_nesting": 1,
+            "activated_objects": 5,
+            "return_count": 1,
+            "bare_except_count": 0,
+            "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "length_lines": 7,
+            "max_line_width": 76,
+            "magic_numbers": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "411C-B7C9-AA1E-FFAF",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "build_group",
+          "path": "tools/dsp_image/group_maps.py",
+          "language": "python",
+          "lines": [
+            116,
+            122
+          ],
+          "sha256": "9809a5318e3a520b490d575978e040bb7f189c73d957f0d9d9e3008f5ccc4494",
+          "metrics": {
+            "cyclomatic_complexity": 3,
+            "parameter_count": 3,
+            "boolean_parameters": 0,
+            "max_nesting": 1,
+            "activated_objects": 6,
+            "return_count": 1,
+            "bare_except_count": 0,
+            "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "length_lines": 7,
+            "max_line_width": 75,
+            "magic_numbers": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "5CB3-5361-03B0-E143",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "build_groups",
+          "path": "tools/dsp_image/group_maps.py",
+          "language": "python",
+          "lines": [
+            125,
+            131
+          ],
+          "sha256": "b3f19febc5fef59bacd8b0ea5818c7952ab265d0a79cda36af844c0761c12a18",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 2,
+            "boolean_parameters": 0,
+            "max_nesting": 0,
+            "activated_objects": 3,
+            "return_count": 1,
+            "bare_except_count": 0,
+            "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "length_lines": 7,
+            "max_line_width": 72,
+            "magic_numbers": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "F05C-CA87-B35B-9F84",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "tools/dsp_image/image_constants.py",
       "path": "tools/dsp_image/image_constants.py",
       "language": "python",
@@ -220066,11 +220845,11 @@
       "language": "python",
       "lines": [
         2,
-        149
+        171
       ],
-      "sha256": "c0b8dc6120cde6c5d2d3bff3d4032615873117efaf3b38faa541c79df8b48666",
+      "sha256": "f0feb328d89d3b7362a52df7c026719d3621579cb1d22c829b90730987473a6d",
       "metrics": {
-        "length_lines": 139,
+        "length_lines": 161,
         "max_line_width": 79,
         "todo_count": 0,
         "has_docstring": true,
@@ -220081,7 +220860,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "7D7B-25D7-3179-08DB",
+      "stamp": "CAFE-1B5E-AB8B-92E7",
       "children": [
         {
           "kind": "function",
@@ -220089,8 +220868,8 @@
           "path": "tools/dsp_image/make_cell_map.py",
           "language": "python",
           "lines": [
-            28,
-            36
+            32,
+            40
           ],
           "sha256": "a4c9f855eed88a4a301289096547f535fbeae8da1c877d2a0a7e1f198815109c",
           "metrics": {
@@ -220124,8 +220903,8 @@
           "path": "tools/dsp_image/make_cell_map.py",
           "language": "python",
           "lines": [
-            40,
-            48
+            44,
+            52
           ],
           "sha256": "3415fdd2f995d8e7b8b6bec5f65da72d8239da3e5df146610aec205af3e30fb4",
           "metrics": {
@@ -220159,8 +220938,8 @@
           "path": "tools/dsp_image/make_cell_map.py",
           "language": "python",
           "lines": [
-            52,
-            65
+            56,
+            69
           ],
           "sha256": "2e9882fda6c8dec3dcf82d46eae8aca35cded8f1e5c6e6e31664204921fd14c2",
           "metrics": {
@@ -220194,8 +220973,8 @@
           "path": "tools/dsp_image/make_cell_map.py",
           "language": "python",
           "lines": [
-            69,
-            78
+            73,
+            82
           ],
           "sha256": "baba6c34593131dc8c9371d978e43983b6728ae1d5ee75283cb1f8476bb4902d",
           "metrics": {
@@ -220229,8 +221008,8 @@
           "path": "tools/dsp_image/make_cell_map.py",
           "language": "python",
           "lines": [
-            82,
-            88
+            86,
+            92
           ],
           "sha256": "3a3e6fadac96b807f1bf1fad9c20dad886d2f48408477bde17bddc6695e19345",
           "metrics": {
@@ -220264,8 +221043,8 @@
           "path": "tools/dsp_image/make_cell_map.py",
           "language": "python",
           "lines": [
-            92,
-            104
+            96,
+            108
           ],
           "sha256": "06a971548cd55d0c39fb612c78f943ff8f1e8a7d960b073e1cc445d085d55372",
           "metrics": {
@@ -220299,8 +221078,8 @@
           "path": "tools/dsp_image/make_cell_map.py",
           "language": "python",
           "lines": [
-            108,
-            117
+            112,
+            121
           ],
           "sha256": "075edba5d4c6ded837eaf0c541b5f740ff20806fee0a3219cfb74cc35cd0fd27",
           "metrics": {
@@ -220334,10 +221113,10 @@
           "path": "tools/dsp_image/make_cell_map.py",
           "language": "python",
           "lines": [
-            121,
-            129
+            125,
+            137
           ],
-          "sha256": "7c0f1c2eb2184fac7f228ad59aec80ae0636069706cfbdd7831fdec98f021dad",
+          "sha256": "8309839a7d50a618b95a4913158b39ab78cca1427dcb5ab0430a194652b89c7f",
           "metrics": {
             "cyclomatic_complexity": 1,
             "parameter_count": 1,
@@ -220351,7 +221130,7 @@
             "swallowed_errors": 0,
             "global_statements": 0,
             "mixes_command_and_query": false,
-            "length_lines": 9,
+            "length_lines": 13,
             "max_line_width": 75,
             "magic_numbers": 0,
             "duplicate_count": 0
@@ -220360,7 +221139,42 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "B3BA-B754-5603-5434",
+          "stamp": "1B0C-C4D7-EC99-9104",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "_write_groups",
+          "path": "tools/dsp_image/make_cell_map.py",
+          "language": "python",
+          "lines": [
+            141,
+            149
+          ],
+          "sha256": "ece1e7f8761174923835533125a3442d7170c86ba00c2410a94da501909ae810",
+          "metrics": {
+            "cyclomatic_complexity": 3,
+            "parameter_count": 2,
+            "boolean_parameters": 0,
+            "max_nesting": 2,
+            "activated_objects": 5,
+            "return_count": 0,
+            "bare_except_count": 0,
+            "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "length_lines": 9,
+            "max_line_width": 70,
+            "magic_numbers": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "506D-EC91-49E1-7261",
           "children": []
         },
         {
@@ -220369,16 +221183,16 @@
           "path": "tools/dsp_image/make_cell_map.py",
           "language": "python",
           "lines": [
-            133,
-            145
+            152,
+            167
           ],
-          "sha256": "71c6a78b158593eb648f892f9ad1b161c60d1429f5d36d2fa79d418e496f302c",
+          "sha256": "578b8facf18efd9b636f5a27a80f54385417e70f0e3ea5ae92b440d583b78dd6",
           "metrics": {
-            "cyclomatic_complexity": 3,
+            "cyclomatic_complexity": 4,
             "parameter_count": 1,
             "boolean_parameters": 0,
             "max_nesting": 2,
-            "activated_objects": 4,
+            "activated_objects": 5,
             "return_count": 2,
             "bare_except_count": 0,
             "has_docstring": true,
@@ -220386,7 +221200,7 @@
             "swallowed_errors": 0,
             "global_statements": 0,
             "mixes_command_and_query": false,
-            "length_lines": 13,
+            "length_lines": 16,
             "max_line_width": 73,
             "magic_numbers": 0,
             "duplicate_count": 0
@@ -220395,7 +221209,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "0574-174F-6C29-130F",
+          "stamp": "67CF-69B2-64FE-6C40",
           "children": []
         }
       ]
@@ -221044,6 +221858,302 @@
           "certified": true,
           "stamp": "26D9-7974-FF46-66F5",
           "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "tools/dsp_image/test_group_maps.py",
+      "path": "tools/dsp_image/test_group_maps.py",
+      "language": "python",
+      "lines": [
+        1,
+        78
+      ],
+      "sha256": "d7322e3fdb53a11b5b37d4129f41294d879ed5c65033ee059a9bf572525d774d",
+      "metrics": {
+        "length_lines": 78,
+        "max_line_width": 75,
+        "todo_count": 0,
+        "has_docstring": true,
+        "commented_code_lines": 0,
+        "magic_numbers": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "0A55-521E-C2F1-83F6",
+      "children": [
+        {
+          "kind": "function",
+          "name": "_cells",
+          "path": "tools/dsp_image/test_group_maps.py",
+          "language": "python",
+          "lines": [
+            18,
+            26
+          ],
+          "sha256": "38d1515eaae254dd2a0a531d6dc0457d4a77b75d31373b21496da6554e3bd8e4",
+          "metrics": {
+            "cyclomatic_complexity": 5,
+            "parameter_count": 0,
+            "boolean_parameters": 0,
+            "max_nesting": 0,
+            "activated_objects": 0,
+            "return_count": 1,
+            "bare_except_count": 0,
+            "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "length_lines": 9,
+            "max_line_width": 75,
+            "magic_numbers": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "66A4-3278-F349-86D3",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "_export",
+          "path": "tools/dsp_image/test_group_maps.py",
+          "language": "python",
+          "lines": [
+            29,
+            35
+          ],
+          "sha256": "67b3611dca3c94534be578e34567efe919e9ed29bc208ff6f56ab11df8653526",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 0,
+            "boolean_parameters": 0,
+            "max_nesting": 0,
+            "activated_objects": 0,
+            "return_count": 1,
+            "bare_except_count": 0,
+            "has_docstring": true,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "length_lines": 7,
+            "max_line_width": 71,
+            "magic_numbers": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "0A03-26D9-B9B9-D8AA",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "GroupMapTest",
+          "path": "tools/dsp_image/test_group_maps.py",
+          "language": "python",
+          "lines": [
+            38,
+            74
+          ],
+          "sha256": "c993c768250c6d6b567d75620e0d5aea6e5a38dc26d0c48f2c89fd956977eb6e",
+          "metrics": {
+            "length_lines": 37,
+            "method_count": 5,
+            "weighted_complexity": 8,
+            "field_count": 0,
+            "has_docstring": true
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "A57C-58FF-46CE-2F0D",
+          "children": [
+            {
+              "kind": "function",
+              "name": "GroupMapTest._refused",
+              "path": "tools/dsp_image/test_group_maps.py",
+              "language": "python",
+              "lines": [
+                41,
+                45
+              ],
+              "sha256": "eb6edd846648e005482cd961bb58387be930ecc2a23b48b3654d8eb323259b40",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 2,
+                "boolean_parameters": 0,
+                "max_nesting": 1,
+                "activated_objects": 3,
+                "return_count": 1,
+                "bare_except_count": 0,
+                "has_docstring": true,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "length_lines": 5,
+                "max_line_width": 68,
+                "magic_numbers": 0,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "D94D-FAA5-261B-2CDD",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "GroupMapTest.test_one_header_per_group",
+              "path": "tools/dsp_image/test_group_maps.py",
+              "language": "python",
+              "lines": [
+                47,
+                55
+              ],
+              "sha256": "dffa7391a4d756602926fa3e11d2c9df1133f335cd74b12d91f3e9aaa5736db2",
+              "metrics": {
+                "cyclomatic_complexity": 3,
+                "parameter_count": 0,
+                "boolean_parameters": 0,
+                "max_nesting": 1,
+                "activated_objects": 3,
+                "return_count": 0,
+                "bare_except_count": 0,
+                "has_docstring": true,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "length_lines": 9,
+                "max_line_width": 71,
+                "magic_numbers": 0,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "6DED-DCD7-1061-7EE0",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "GroupMapTest.test_damaged_export_is_refused",
+              "path": "tools/dsp_image/test_group_maps.py",
+              "language": "python",
+              "lines": [
+                57,
+                64
+              ],
+              "sha256": "955363d88814ca110057b1d120101941aa8f463299c6e181e2fe5913bf5ac287",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 0,
+                "boolean_parameters": 0,
+                "max_nesting": 2,
+                "activated_objects": 5,
+                "return_count": 0,
+                "bare_except_count": 0,
+                "has_docstring": true,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "length_lines": 8,
+                "max_line_width": 71,
+                "magic_numbers": 0,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "39DE-16E5-587C-6988",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "GroupMapTest.test_block_that_is_not_consecutive_is_refused",
+              "path": "tools/dsp_image/test_group_maps.py",
+              "language": "python",
+              "lines": [
+                66,
+                70
+              ],
+              "sha256": "ac9d1bb10f057b2203fccfca984f7f7f9aa8a50857fdf2542acde1328e5aae40",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "boolean_parameters": 0,
+                "max_nesting": 0,
+                "activated_objects": 2,
+                "return_count": 0,
+                "bare_except_count": 0,
+                "has_docstring": true,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "length_lines": 5,
+                "max_line_width": 71,
+                "magic_numbers": 0,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "B190-07AA-6F8E-6522",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "GroupMapTest.test_builder_without_the_curve_is_refused",
+              "path": "tools/dsp_image/test_group_maps.py",
+              "language": "python",
+              "lines": [
+                72,
+                74
+              ],
+              "sha256": "3ecc995d3c668c1e9c942f0ed038f9dfa143904e03d8859905143b85acaa46e0",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "boolean_parameters": 0,
+                "max_nesting": 0,
+                "activated_objects": 0,
+                "return_count": 0,
+                "bare_except_count": 0,
+                "has_docstring": true,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "length_lines": 3,
+                "max_line_width": 75,
+                "magic_numbers": 0,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "5EC7-42EE-3056-8AA8",
+              "children": []
+            }
+          ]
         }
       ]
     },
@@ -222311,5 +223421,5 @@
       ]
     }
   ],
-  "certificate_id": "4123-D6C5-7A7C-BD87"
+  "certificate_id": "A9E5-74BD-66C0-C28B"
 }
