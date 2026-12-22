@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FDDB-48C1-535A-E989
+// uses-cert: stamp-file GOLD 66AD-EE3A-B746-830F
 /// @file
 /// Values used by the tests of the playback memory.
 #pragma once
@@ -25,6 +25,9 @@ constexpr core::Frequency<core::kHz> kStationKhz{101500};
 
 /// A frequency in kHz that is not on the FM raster.
 constexpr core::Frequency<core::kHz> kBadStationKhz{101533};
+
+/// Rounds of the restore, many more than it takes to give up.
+constexpr int kManyRounds = 40;
 
 /// A format version that was stored by no radio: the first one, which kept
 /// the position of the station in the list.
