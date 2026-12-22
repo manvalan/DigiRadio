@@ -54,7 +54,7 @@ struct Link;
 
 /// SPI2 and its two chips. The host is set up again at every power-on of the
 /// analog domain, before the first frame.
-// uses-cert: stamp GOLD B156-4DB1-2771-C57F
+// uses-cert: stamp GOLD 4F63-65C9-413A-5BCC
 struct AudioSpi {
     /// Touches no pin; the power epoch comes from the analog gate.
     explicit AudioSpi(const platform::IPowerEpochSource& power) noexcept;

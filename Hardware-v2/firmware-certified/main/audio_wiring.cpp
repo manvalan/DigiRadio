@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD ACF7-B982-465E-68D5
+// uses-cert: stamp-file GOLD 727B-7B4B-D710-5D34
 /// @file
 /// The audio side of the board: SPI2 shared by the tuner and the DSP, and
 /// the DSP with its own task.
@@ -20,9 +20,10 @@
 namespace firmware {
 
 /// The tuner and the DSP are the two chips of the host.
-// uses-cert: stamp GOLD 9999-2D51-668B-4CDE
+// uses-cert: stamp GOLD C1C5-C2D8-53B7-6402
 AudioSpi::AudioSpi(const platform::IPowerEpochSource& power) noexcept
-    : bus({host, power},
+    : host(platform::SpiHostId::Audio),
+      bus({host, power},
           {platform::kSpiAudioPins,
            {radio_shell::kRadioSpiDevice, dsp::kAdauSpiDevice}}),
       tuner(bus, platform::SpiAudioChip::Tuner),
