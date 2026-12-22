@@ -1,7 +1,8 @@
-// uses-cert: stamp-file GOLD 225E-51A8-6509-63AD
+// uses-cert: stamp-file GOLD 5399-8042-627E-4DFF
 /// @file
 /// The audio profile sent by the app, validated as the legacy firmware.
 
+#include "api/api_constants.hpp"
 #include "api/audio_codec.hpp"
 
 #include <algorithm>
@@ -144,11 +145,11 @@ std::expected<AudioProfileView, ApiError> profileOf(const JsonObject &body)
 
 }  // namespace
 
-// uses-cert: stamp GOLD FE4F-51BC-83C4-6332
+// uses-cert: stamp GOLD B1F1-E86E-BC27-4E1A
 std::expected<AudioProfileView, ApiError> parseAudioProfile(
     std::string_view body)
 {
-    return JsonReader::parse(body).and_then(profileOf);
+    return JsonReader::parse(body, kProfileBodyBytes).and_then(profileOf);
 }
 
 }  // namespace api

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BD1A-364B-DFFB-76AF
+// uses-cert: stamp-file GOLD 74FA-D13C-C4BD-5EE9
 /// @file
 /// Host tests of the quoting of JSON texts.
 
@@ -51,12 +51,11 @@ TEST(QuoteJsonTextTest, LeavesPlainTextUnchanged)
               boot_test::kQuotedPlainText);
 }
 
-/// Every control character but the null one gives a text the JSON
-/// recogniser accepts.
-// uses-cert: stamp GOLD 6A82-394F-DFC1-F1C9
+/// Every control character gives a text the JSON recogniser accepts.
+// uses-cert: stamp GOLD 5611-7F88-99FD-E746
 TEST(QuoteJsonTextTest, GivesValidJsonForEveryControlCharacter)
 {
-    for (char symbol = 1; symbol < ' '; ++symbol) {
+    for (char symbol = 0; symbol < ' '; ++symbol) {
         const std::string quoted =
             boot::quoteJsonText(std::string(1, symbol));
 
@@ -64,11 +63,11 @@ TEST(QuoteJsonTextTest, GivesValidJsonForEveryControlCharacter)
     }
 }
 
-/// The core recogniser refuses a null character, even written as an escape.
-// uses-cert: stamp GOLD 57B6-4539-EB9A-3C15
-TEST(QuoteJsonTextTest, WritesANullCharacterTheCoreRecogniserRefuses)
+/// A null character written as an escape is valid JSON (RFC 8259).
+// uses-cert: stamp GOLD BA82-2682-1361-A3EF
+TEST(QuoteJsonTextTest, WritesANullCharacterTheCoreRecogniserAccepts)
 {
-    EXPECT_FALSE(isJson(boot::quoteJsonText(boot_test::kNulText)));
+    EXPECT_TRUE(isJson(boot::quoteJsonText(boot_test::kNulText)));
 }
 
 /// A member with control characters keeps the whole object valid.

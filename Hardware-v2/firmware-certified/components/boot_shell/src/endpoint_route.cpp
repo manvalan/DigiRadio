@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FD15-ACC2-A1F0-1B46
+// uses-cert: stamp-file GOLD 37F5-5B38-F331-F62C
 /// @file
 /// Route of an endpoint: reads the body, builds the request, sends the answer.
 
@@ -6,7 +6,6 @@
 
 #include <atomic>
 #include <cstddef>
-#include <expected>
 #include <string>
 #include <utility>
 #include <string_view>
@@ -14,22 +13,21 @@
 #include "boot/endpoint.hpp"
 #include "boot/http_types.hpp"
 #include "boot_shell/esp_http_exchange.hpp"
-#include "boot_shell/exchange_body_reader.hpp"
 #include "boot_shell/http_answer.hpp"
-#include "boot_shell/shell_constants.hpp"
+#include "boot_shell/text_body.hpp"
 
 namespace boot_shell {
 
-// uses-cert: stamp GOLD EE45-28CD-8AC8-91B1
+// uses-cert: stamp GOLD 6E28-4997-3AB1-A60D
 EndpointRoute::EndpointRoute(boot::IEndpoint& endpoint,
                              boot::HttpMethod method, std::string_view path,
-                             std::size_t maxBodyBytes)
+                             core::Size<core::bytes> maxBody)
     : endpoint_(endpoint), method_(method), path_(path),
-      maxBodyBytes_(maxBodyBytes)
+      maxBody_(maxBody)
 {
 }
 
-// uses-cert: stamp GOLD 4B53-ABA3-6865-5A08
+// uses-cert: stamp GOLD 51DF-58E4-8479-D877
 void EndpointRoute::onRequest(IEspHttpExchange& exchange)
 {
     if (sendAnswer(exchange, answerFor(exchange))) {
@@ -37,10 +35,10 @@ void EndpointRoute::onRequest(IEspHttpExchange& exchange)
     }
 }
 
-// uses-cert: stamp GOLD 0EF7-68F2-B957-59CD
+// uses-cert: stamp GOLD 0430-320B-4225-B9E5
 boot::HttpResponse EndpointRoute::answerFor(IEspHttpExchange& exchange)
 {
-    auto body = readBody(exchange);
+    auto body = readTextBody(exchange, block_, maxBody_);
     if (!body.has_value()) {
         return body.error();
     }
@@ -48,34 +46,13 @@ boot::HttpResponse EndpointRoute::answerFor(IEspHttpExchange& exchange)
         boot::HttpRequest{method_, path_, std::move(*body)});
 }
 
-// uses-cert: stamp GOLD 92DA-E1E8-7065-6486
-std::expected<std::string, boot::HttpResponse> EndpointRoute::readBody(
-    IEspHttpExchange& exchange)
-{
-    if (exchange.contentLength() > maxBodyBytes_) {
-        return std::unexpected(boot::HttpResponse{
-            boot::HttpStatus::PayloadTooLarge, kBodyTooLargeAnswer});
-    }
-    ExchangeBodyReader reader(exchange, block_);
-    std::string text;
-    while (!reader.atEnd()) {
-        if (!reader.readChunk().has_value()) {
-            return std::unexpected(boot::HttpResponse{
-                boot::HttpStatus::BadRequest, kBodyUnreadableAnswer});
-        }
-        const auto chunk = reader.chunk();
-        text.append(chunk.begin(), chunk.end());
-    }
-    return text;
-}
-
-// uses-cert: stamp GOLD B27A-764B-669C-FFB5
+// uses-cert: stamp GOLD 91B1-DA1E-4ED9-4E27
 std::string_view EndpointRoute::path() const noexcept
 {
     return path_;
 }
 
-// uses-cert: stamp GOLD 054C-12FF-00E2-8F03
+// uses-cert: stamp GOLD CF8D-EC95-112A-DBA2
 bool EndpointRoute::served() const noexcept
 {
     return served_.load(std::memory_order_relaxed);

@@ -1,10 +1,11 @@
-// uses-cert: stamp-file GOLD F182-3F4D-FBBE-EBC9
+// uses-cert: stamp-file GOLD DC22-B0F8-7B99-039C
 /// @file
 /// Limits of the health sections and the names they cannot take.
 #pragma once
 
 #include <array>
 #include <cstddef>
+#include <cstdint>
 #include <string_view>
 
 #include "boot/json_constants.hpp"
@@ -17,8 +18,19 @@ constexpr std::size_t kMaxHealthSections = 12;
 /// Longest value of a section, in bytes.
 constexpr std::size_t kMaxHealthSectionBytes = 512;
 
+/// Containers a section value may have open at once.
+constexpr std::uint8_t kMaxSectionValueDepth = 4;
+
+/// Members of one container of a section value. Its length is the tighter
+/// bound: a value of this many bytes cannot hold as many members.
+constexpr std::uint16_t kMaxSectionValueMembers = kMaxHealthSectionBytes;
+
 /// Longest name of a section, in bytes.
 constexpr std::size_t kMaxHealthSectionNameBytes = 32;
+
+/// Characters the name of a section can hold.
+constexpr std::string_view kSectionNameAlphabet =
+    "abcdefghijklmnopqrstuvwxyz0123456789_";
 
 /// Longest firmware name of the build the body limit accounts for.
 constexpr std::size_t kMaxHealthFirmwareBytes = 64;
@@ -32,8 +44,10 @@ constexpr std::size_t kMaxHealthCardBytes = 640;
 /// Share of the body for the members of the app, at their longest.
 constexpr std::size_t kMaxHealthAppBytes = 320;
 
-/// Longest text around the value of a section: the name with every byte
-/// escaped, its two quotes, the colon and the comma.
+/// Text around the value of a section counted by the body limit: twice the
+/// longest name, its two quotes, the colon and the comma. No name needs
+/// escaping (kSectionNameAlphabet), so the second name length is headroom
+/// that keeps the planned body limit.
 constexpr std::size_t kMaxHealthMemberOverheadBytes =
     2 * kMaxHealthSectionNameBytes + 2 + 1 + 1;
 

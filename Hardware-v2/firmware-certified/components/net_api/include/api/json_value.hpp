@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8434-A741-6E17-A655
+// uses-cert: stamp-file GOLD FAC4-9574-3B1E-BE7E
 /// @file
 /// The values of a JSON body, seen as views on its text.
 #pragma once
@@ -6,6 +6,7 @@
 #include <cstddef>
 #include <cstdint>
 #include <expected>
+#include <optional>
 #include <string>
 #include <string_view>
 #include <utility>
@@ -23,7 +24,7 @@ class JsonArray;
 
 /// One value of a body. It views the text of the body, so it lives no
 /// longer than that text.
-// uses-cert: stamp GOLD 9EA5-78C0-528A-AF63
+// uses-cert: stamp GOLD 513B-E4A8-7190-1973
 class JsonValue {
 public:
     /// Value of a kind; for a text the view excludes the quotes.
@@ -44,6 +45,10 @@ public:
 
     /// The flag. WrongType for another kind.
     [[nodiscard]] std::expected<bool, ApiError> asBoolean() const;
+
+    /// Whether it is the literal null.
+    // uses-cert: stamp GOLD F6F3-CB8A-4D39-2989
+    [[nodiscard]] bool isNull() const { return kind_ == JsonKind::Null; }
 
     /// The nested object. WrongType for another kind.
     [[nodiscard]] std::expected<JsonObject, ApiError> asObject() const;
@@ -66,7 +71,7 @@ struct JsonMember {
 };
 
 /// An object of a body: its members, whose names are all different.
-// uses-cert: stamp GOLD C435-5989-8309-3427
+// uses-cert: stamp GOLD 1A9A-8025-EF78-7FDB
 class JsonObject {
 public:
     /// Object with the members that were read.
@@ -83,6 +88,10 @@ public:
     /// The whole number of a member; see JsonValue::asInteger.
     [[nodiscard]] std::expected<std::int64_t, ApiError> integer(
         std::string_view name) const;
+
+    /// The whole number of a member, or nothing when it is null.
+    [[nodiscard]] std::expected<std::optional<std::int64_t>, ApiError>
+    nullableInteger(std::string_view name) const;
 
     /// The number of a member; see JsonValue::asDecimal.
     [[nodiscard]] std::expected<double, ApiError> decimal(

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0CD3-AE4F-0B1C-8CA5
+// uses-cert: stamp-file GOLD 8B1E-28BE-F22D-6AA9
 /// @file
 /// From the published scan data to the views.
 
@@ -14,41 +14,46 @@ namespace radio_api {
 
 namespace {
 
-/// One FM station.
-// uses-cert: stamp GOLD CBB0-794E-7E01-F111
-api::FmStationView fmViewOf(const radio::FoundFm& station)
+/// A published FM station as the port answers it.
+// uses-cert: stamp GOLD 6ECC-2B97-F70D-83E1
+api::FmStationHit fmHitOf(const radio::FoundFm& station)
 {
     return {.frequency = station.frequency.frequency(),
-            .rssi = api::SignalDbuv{station.rssi.dbuv},
+            .rssi = core::Level<core::dBuV>{station.rssi.dbuv},
             .snr = station.snr,
-            .name = std::string(station.name.text())};
+            .stationName = std::string(station.name.text())};
 }
 
-/// One DAB service.
-// uses-cert: stamp GOLD 6172-FD1D-DCFD-6F73
-api::DabStationView dabViewOf(const radio::FoundDab& service)
+/// Where a published DAB service is.
+// uses-cert: stamp GOLD F967-5308-D1F8-8551
+api::DabAddress addressOf(const radio::FoundDab& service)
+{
+    return {api::DabChannelNumber{service.channel.index().value()},
+            api::DabServiceNumber{service.serviceId.value()},
+            api::DabComponentNumber{service.componentId.value()}};
+}
+
+/// A published DAB service as the port answers it.
+// uses-cert: stamp GOLD 53B7-DED2-2C3D-8CFB
+api::DabStationHit dabHitOf(const radio::FoundDab& service)
 {
     return {.frequency = service.channel.frequency(),
             .channel = std::string(service.channel.name()),
-            .freqIndex = core::Id<api::FreqIndexTag>{
-                service.channel.index().value()},
-            .serviceId = core::Id<api::FoundServiceTag>{
-                service.serviceId.value()},
-            .componentId = core::Id<api::FoundComponentTag>{
-                service.componentId.value()},
-            .name = std::string(service.name.text())};
+            .address = addressOf(service),
+            .stationName = std::string(service.name.text())};
 }
 
-/// One point of the spectrum.
-// uses-cert: stamp GOLD F04B-5645-0F60-49C5
-api::SpectrumPointView pointViewOf(const radio::SpectrumPoint& point)
+/// A point of the spectrum as the port answers it.
+// uses-cert: stamp GOLD 77EF-3685-30D8-49AF
+api::SpectrumPoint pointViewOf(const radio::SpectrumPoint& point)
 {
-    api::SpectrumPointView view{.frequency = point.frequency,
-                                .rssi = api::SignalDbuv{point.rssi.dbuv},
-                                .snr = point.snr};
+    api::SpectrumPoint view{.frequency = point.frequency,
+                            .level = core::Level<core::dBuV>{point.rssi.dbuv},
+                            .snr = point.snr};
     if (point.channel && point.dab) {
-        view.dab = api::DabPointView{std::string(point.channel->name()),
-                                     point.dab->cnr, point.dab->ficQuality};
+        view.channel = std::string(point.channel->name());
+        view.cnr = point.dab->cnr;
+        view.ficQuality = point.dab->ficQuality;
     }
     return view;
 }
@@ -94,42 +99,58 @@ api::TunerBand bandOf(radio::Band band) noexcept
                                     : api::TunerBand::Fm;
 }
 
-/// The station of the list a Find stopped on.
-// uses-cert: stamp GOLD 50DE-5C04-70A3-3EA9
-void addMatch(const radio::IScanSource& source, std::size_t place,
-              api::SearchView& view)
+/// Puts the FM station found in the outcome.
+// uses-cert: stamp GOLD 2687-3DE0-A9BA-FD12
+void addFm(const radio::IScanSource& source, std::size_t place,
+           api::ScanOutcome& outcome)
 {
-    std::array<std::optional<radio::FoundFm>, 1> fm{};
-    std::array<std::optional<radio::FoundDab>, 1> dab{};
-    if (view.band == api::TunerBand::Fm && source.copyFm(place, fm) != 0) {
-        view.fm = fmViewOf(*fm.front());
+    std::array<std::optional<radio::FoundFm>, 1> found{};
+    if (source.copyFm(place, found) == 0) {
+        return;
     }
-    if (view.band == api::TunerBand::Dab && source.copyDab(place, dab) != 0) {
-        view.dab = dabViewOf(*dab.front());
+    const api::FmStationHit hit = fmHitOf(*found.front());
+    outcome.match = api::ScanMatch::Found;
+    outcome.frequency = hit.frequency;
+    outcome.stationName = hit.stationName;
+}
+
+/// Puts the DAB service found in the outcome.
+// uses-cert: stamp GOLD 1E05-AE18-BE95-0FF4
+void addDab(const radio::IScanSource& source, std::size_t place,
+            api::ScanOutcome& outcome)
+{
+    std::array<std::optional<radio::FoundDab>, 1> found{};
+    if (source.copyDab(place, found) == 0) {
+        return;
     }
+    const api::DabStationHit hit = dabHitOf(*found.front());
+    outcome.match = api::ScanMatch::Found;
+    outcome.frequency = hit.frequency;
+    outcome.dab = hit.address;
+    outcome.stationName = hit.stationName;
 }
 
 }  // namespace
 
-// uses-cert: stamp GOLD B2D9-6753-FEE3-3C63
-std::vector<api::FmStationView> fmViewsOf(const radio::IScanSource& source)
+// uses-cert: stamp GOLD 1CB3-DA97-BDCF-075A
+std::vector<api::FmStationHit> fmHitsOf(const radio::IScanSource& source)
 {
-    return collect<api::FmStationView, radio::FoundFm>(
+    return collect<api::FmStationHit, radio::FoundFm>(
         [&](std::size_t from, auto& out) { return source.copyFm(from, out); },
-        fmViewOf);
+        fmHitOf);
 }
 
-// uses-cert: stamp GOLD B3CE-BAFC-846B-6430
-std::vector<api::DabStationView> dabViewsOf(const radio::IScanSource& source)
+// uses-cert: stamp GOLD 9520-6136-3B0C-DCCD
+std::vector<api::DabStationHit> dabHitsOf(const radio::IScanSource& source)
 {
-    return collect<api::DabStationView, radio::FoundDab>(
+    return collect<api::DabStationHit, radio::FoundDab>(
         [&](std::size_t from, auto& out) {
             return source.copyDab(from, out);
         },
-        dabViewOf);
+        dabHitOf);
 }
 
-// uses-cert: stamp GOLD 777B-C0A1-CB49-73CC
+// uses-cert: stamp GOLD D493-A53D-E83C-AA3A
 api::SpectrumView spectrumViewOf(const radio::IScanSource& source)
 {
     const radio::ScanReport report = source.report();
@@ -139,23 +160,28 @@ api::SpectrumView spectrumViewOf(const radio::IScanSource& source)
     return {.state = stateOf(report.state),
             .band = bandOf(report.band),
             .progress = report.progress,
-            .points = collect<api::SpectrumPointView, radio::SpectrumPoint>(
+            .points = collect<api::SpectrumPoint, radio::SpectrumPoint>(
                 [&](std::size_t from, auto& out) {
                     return source.copyPoints(from, out);
                 },
                 pointViewOf)};
 }
 
-// uses-cert: stamp GOLD 3C79-1989-26FA-F96A
-api::SearchView searchViewOf(const radio::IScanSource& source,
-                             const radio::ScanReport& report)
+// uses-cert: stamp GOLD BA21-DD49-71C6-8921
+api::ScanOutcome outcomeOf(const radio::IScanSource& source,
+                           const radio::ScanReport& report)
 {
-    api::SearchView view{.band = bandOf(report.band),
-                         .steps = report.tally.steps};
-    if (report.tally.match) {
-        addMatch(source, *report.tally.match, view);
+    api::ScanOutcome outcome{
+        .band = bandOf(report.band),
+        .steps = api::ScanStepCount{
+            static_cast<std::uint32_t>(report.tally.steps)}};
+    if (report.tally.match && outcome.band == api::TunerBand::Fm) {
+        addFm(source, *report.tally.match, outcome);
     }
-    return view;
+    if (report.tally.match && outcome.band == api::TunerBand::Dab) {
+        addDab(source, *report.tally.match, outcome);
+    }
+    return outcome;
 }
 
 }  // namespace radio_api

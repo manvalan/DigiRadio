@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 986E-9C99-EC7F-875C
+// uses-cert: stamp-file GOLD 79C1-9223-DC94-58AF
 /// @file
 /// The whole radio over the seams of the board.
 #pragma once
@@ -6,8 +6,7 @@
 #include <expected>
 
 #include "api/af_follow.hpp"
-#include "api/calibration_control.hpp"
-#include "api/radio_scan.hpp"
+#include "api/radio_calibration.hpp"
 #include "api/tuner_control.hpp"
 #include "boot/boot_error.hpp"
 #include "core/monotonic_clock.hpp"
@@ -19,6 +18,7 @@
 #include "radio/radio_health_source.hpp"
 #include "radio/rds_source.hpp"
 #include "radio/radio_service.hpp"
+#include "radio/slide_shelf.hpp"
 #include "radio_shell/radio_parts_board.hpp"
 #include "radio_shell/radio_task.hpp"
 
@@ -29,11 +29,14 @@ namespace radio_shell {
 /// crystal records once (the NVS must be initialised, and no other task may
 /// be using the bus of the EEPROM); no line and no bus of the chip is
 /// touched until a command finds the analog side on.
-// uses-cert: stamp GOLD B13C-EE2B-A9CA-D7C7
+// uses-cert: stamp GOLD 36B1-49F3-69B4-B354
 class RadioStack final {
 public:
-    /// The seams must outlive the stack.
-    RadioStack(const RadioBoardSeams& board, const RadioSystemSeams& system);
+    /// The seams must outlive the stack. The composition owns the shelf of
+    /// the slideshow, which the other tasks read; without one there is no
+    /// slideshow.
+    RadioStack(const RadioBoardSeams& board, const RadioSystemSeams& system,
+               radio::SlideShelf* slides = nullptr);
 
     /// Registers the heartbeat, then creates the radio task.
     /// TaskStartFailed when either step fails.
@@ -57,11 +60,12 @@ public:
     /// The service following port of the HTTP layer.
     [[nodiscard]] api::IAfFollow& following() noexcept;
 
-    /// The scan port of the HTTP layer.
-    [[nodiscard]] api::IRadioScan& scan() noexcept;
+    /// The sweeps of the band: the scan port and the spectrum port of the
+    /// HTTP layer.
+    [[nodiscard]] radio_api::RadioScanAdapter& sweeps() noexcept;
 
-    /// The spectrum port of the HTTP layer.
-    [[nodiscard]] api::ISpectrum& spectrum() noexcept;
+    /// The signal port and the slide port of the HTTP layer.
+    [[nodiscard]] const RadioReaders& readers() const noexcept;
 
     /// The published scan data, for the health section of the scans.
     [[nodiscard]] const radio::IScanSource& scans() const noexcept;
