@@ -373,17 +373,13 @@
     return { ...manifest, sha256: manifest.sha256.toLowerCase() };
   };
 }
-// What the page checks in a downloaded image before the radio gets it.
-// The layout of the image is DR.imageLayout.
+// The structure of an ESP-IDF application image, as the page and the release
+// tool read it from a .bin. The offsets are DR.imageLayout.
 "use strict";
 {
   const DR = globalThis.DR || (globalThis.DR = {});
 
   const printable = /^[\x20-\x7e]+$/;
-
-  const fail = (message) => {
-    throw new DR.UpdateError(message);
-  };
 
   // A NUL-terminated printable ASCII text, or null.
   function readText(image, at) {
@@ -393,7 +389,7 @@
     return text && printable.test(text) ? text : null;
   }
 
-  function isAppImage(image) {
+  function isApp(image) {
     const layout = DR.imageLayout;
     if (image.length < layout.descriptorAt + layout.descriptorBytes) {
       return false;
@@ -402,6 +398,22 @@
     return image[0] === layout.imageMagic &&
       view.getUint32(layout.descriptorAt, true) === layout.descriptorMagic;
   }
+
+  DR.image = Object.freeze({
+    isApp,
+    project: (image) => readText(image, DR.imageLayout.projectAt),
+    version: (image) => readText(image, DR.imageLayout.versionAt),
+  });
+}
+// What the page checks in a downloaded image before the radio gets it.
+// The structure of the image is read by DR.image.
+"use strict";
+{
+  const DR = globalThis.DR || (globalThis.DR = {});
+
+  const fail = (message) => {
+    throw new DR.UpdateError(message);
+  };
 
   // The digest ESP-IDF appends to the image: the one that
   // esp_partition_get_sha256 reports for a running app.
@@ -418,16 +430,16 @@
         image.length > DR.limits.imageBytes) {
       fail("Il file scaricato ha una dimensione sbagliata.");
     }
-    if (!isAppImage(image)) {
+    if (!DR.image.isApp(image)) {
       fail("Il file scaricato non è un firmware.");
     }
   }
 
   function checkIdentity(image, manifest) {
-    if (readText(image, DR.imageLayout.projectAt) !== DR.config.project) {
+    if (DR.image.project(image) !== DR.config.project) {
       fail("Il file scaricato non è per questa radio.");
     }
-    if (readText(image, DR.imageLayout.versionAt) !== manifest.version) {
+    if (DR.image.version(image) !== manifest.version) {
       fail("La versione del file non è quella annunciata dal sito.");
     }
   }

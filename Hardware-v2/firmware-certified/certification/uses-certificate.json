@@ -22,13 +22,13 @@
   "level": "gold",
   "summary": {
     "module": {
-      "gold": 2719
+      "gold": 2720
     },
     "class": {
       "gold": 2973
     },
     "function": {
-      "gold": 11199
+      "gold": 11201
     }
   },
   "failures": {},
@@ -141347,11 +141347,11 @@
       "language": "javascript",
       "lines": [
         2,
-        62
+        63
       ],
-      "sha256": "091615b4b80bcd2ce9b11de66dffdb0f1093c2f3e136f3c690b35e33176a6527",
+      "sha256": "0cf30ff3bbd685b893522662eab14b91e663a8298ffe00f8017e484bc0fa9296",
       "metrics": {
-        "length_lines": 56,
+        "length_lines": 57,
         "max_line_width": 74,
         "todo_count": 0
       },
@@ -141359,7 +141359,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "00B4-043B-1B35-5579",
+      "stamp": "D4CC-2BBD-28F5-D3E7",
       "children": [
         {
           "kind": "function",
@@ -141367,8 +141367,8 @@
           "path": "components/net_shell/www/build_page.js",
           "language": "javascript",
           "lines": [
-            37,
-            38
+            38,
+            39
           ],
           "sha256": "2ccac2c2ca1244315d1028331e61fe560bb1886ffd6dcb34006322c8212c7905",
           "metrics": {
@@ -141393,8 +141393,8 @@
           "path": "components/net_shell/www/build_page.js",
           "language": "javascript",
           "lines": [
-            46,
-            46
+            47,
+            47
           ],
           "sha256": "a027377df489e2b7160c3898aa9c377e0cacfbd8eb1152376e0017b7af459b65",
           "metrics": {
@@ -141419,8 +141419,8 @@
           "path": "components/net_shell/www/build_page.js",
           "language": "javascript",
           "lines": [
-            50,
-            50
+            51,
+            51
           ],
           "sha256": "322e5f4e8d1a550cda5b8f63c486084325293319d9424376bad25c6325507501",
           "metrics": {
@@ -141445,8 +141445,8 @@
           "path": "components/net_shell/www/build_page.js",
           "language": "javascript",
           "lines": [
-            41,
-            51
+            42,
+            52
           ],
           "sha256": "94fd1943da2004a92e29bbdd3b8f9b2aec0ce6baf92d0c0402524025b5f34642",
           "metrics": {
@@ -141471,8 +141471,8 @@
           "path": "components/net_shell/www/build_page.js",
           "language": "javascript",
           "lines": [
-            54,
-            56
+            55,
+            57
           ],
           "sha256": "0ce3d021494f95094e0b5b821bc935e6bcd95582d3ba7d0884f45f11d40c1375",
           "metrics": {
@@ -142137,19 +142137,19 @@
       "language": "javascript",
       "lines": [
         2,
-        86
+        64
       ],
-      "sha256": "4eb41759c36cd785680774281cedbbbb97a5355cf6eb8815d2c7bbd4dc3c82ca",
+      "sha256": "34f3dcfdfb1976dc3baf04fabcb221d1ca28f54d6ed2ba7bbd1abbb5d76ba198",
       "metrics": {
-        "length_lines": 77,
-        "max_line_width": 78,
+        "length_lines": 57,
+        "max_line_width": 74,
         "todo_count": 0
       },
       "violations": [],
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "B7BA-68FB-B234-EAA7",
+      "stamp": "1FA6-88DC-DB6B-69A9",
       "children": [
         {
           "kind": "function",
@@ -142157,8 +142157,8 @@
           "path": "components/net_shell/www/src/image_check.js",
           "language": "javascript",
           "lines": [
-            11,
-            13
+            9,
+            11
           ],
           "sha256": "6d1aef6b5835d42180f145fe7e8eaaa4f9d987431dce989e90662db2966a04f5",
           "metrics": {
@@ -142179,64 +142179,12 @@
         },
         {
           "kind": "function",
-          "name": "readText",
-          "path": "components/net_shell/www/src/image_check.js",
-          "language": "javascript",
-          "lines": [
-            17,
-            22
-          ],
-          "sha256": "c3f0680ff181506c1666fe93f96008748d3dadd4fd3f57ccae6341b76f8b3aa6",
-          "metrics": {
-            "cyclomatic_complexity": 4,
-            "parameter_count": 2,
-            "length_lines": 6,
-            "max_line_width": 78,
-            "generic_name": false,
-            "swallowed_errors": 0,
-            "duplicate_count": 0
-          },
-          "violations": [],
-          "score": 100,
-          "level": "gold",
-          "certified": true,
-          "stamp": "52F1-0C96-473E-2648",
-          "children": []
-        },
-        {
-          "kind": "function",
-          "name": "isAppImage",
-          "path": "components/net_shell/www/src/image_check.js",
-          "language": "javascript",
-          "lines": [
-            25,
-            33
-          ],
-          "sha256": "a1bce9ad2882e824321d7700e169ab77f23792cc3ca6ea5678ebb7cc463a9ee0",
-          "metrics": {
-            "cyclomatic_complexity": 3,
-            "parameter_count": 1,
-            "length_lines": 9,
-            "max_line_width": 75,
-            "generic_name": false,
-            "swallowed_errors": 0,
-            "duplicate_count": 0
-          },
-          "violations": [],
-          "score": 100,
-          "level": "gold",
-          "certified": true,
-          "stamp": "AACD-5A26-9075-9E93",
-          "children": []
-        },
-        {
-          "kind": "function",
           "name": "appendedDigest",
           "path": "components/net_shell/www/src/image_check.js",
           "language": "javascript",
           "lines": [
-            38,
-            44
+            16,
+            22
           ],
           "sha256": "9c3449ea4b2bd417596297c1ddde2e71dd6e2167f7cc14c3aa4339cb18d93284",
           "metrics": {
@@ -142261,10 +142209,10 @@
           "path": "components/net_shell/www/src/image_check.js",
           "language": "javascript",
           "lines": [
-            47,
-            55
+            25,
+            33
           ],
-          "sha256": "f7e73d0dd2271fbed43ffcf4a824dd9b6cc68910dd9c428dd358fceb20017b2b",
+          "sha256": "9a1b321e54926b77aae7e1c927fcb8ddab089e5d21c5630498270edd59af7ab9",
           "metrics": {
             "cyclomatic_complexity": 4,
             "parameter_count": 2,
@@ -142278,7 +142226,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "8F37-70DD-8A38-7A8F",
+          "stamp": "DF09-CFB3-2738-C998",
           "children": []
         },
         {
@@ -142287,15 +142235,15 @@
           "path": "components/net_shell/www/src/image_check.js",
           "language": "javascript",
           "lines": [
-            58,
-            65
+            36,
+            43
           ],
-          "sha256": "052784ff600124eb76821a56086d9a52ede5c17a1f335f1bee3e5d2555d0cc51",
+          "sha256": "9f4818ccc5f3316abf5f0177ccb3db06719faf628af9e9bb740218bc8518f765",
           "metrics": {
             "cyclomatic_complexity": 3,
             "parameter_count": 2,
             "length_lines": 8,
-            "max_line_width": 74,
+            "max_line_width": 69,
             "generic_name": false,
             "swallowed_errors": 0,
             "duplicate_count": 0
@@ -142304,7 +142252,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "F9A2-E9C9-007A-655D",
+          "stamp": "FF31-CCE8-B885-BEB5",
           "children": []
         },
         {
@@ -142313,8 +142261,8 @@
           "path": "components/net_shell/www/src/image_check.js",
           "language": "javascript",
           "lines": [
-            68,
-            77
+            46,
+            55
           ],
           "sha256": "add581706612be90c80829569b1b988c7772cd5caebc79e2fb56d52c75fa7c92",
           "metrics": {
@@ -142339,8 +142287,8 @@
           "path": "components/net_shell/www/src/image_check.js",
           "language": "javascript",
           "lines": [
-            81,
-            85
+            59,
+            63
           ],
           "sha256": "2f95dc86a627aec757272d470a75aa67dc1f17716d5377e19822ecce1c8041d0",
           "metrics": {
@@ -142360,8 +142308,8 @@
               "path": "components/net_shell/www/src/image_check.js",
               "language": "javascript",
               "lines": [
-                81,
-                85
+                59,
+                63
               ],
               "sha256": "8f4d48590a6cf8685d385900d4739f5fdcab3e9e312e61414bea2bbb115afabe",
               "metrics": {
@@ -142381,6 +142329,133 @@
               "children": []
             }
           ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/net_shell/www/src/image_layout.js",
+      "path": "components/net_shell/www/src/image_layout.js",
+      "language": "javascript",
+      "lines": [
+        2,
+        37
+      ],
+      "sha256": "dff4af553d91cd5719198c31f14d323c5196e71515f31fc821467bb879a77c73",
+      "metrics": {
+        "length_lines": 32,
+        "max_line_width": 78,
+        "todo_count": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "A4F4-D4F4-765D-8C1E",
+      "children": [
+        {
+          "kind": "function",
+          "name": "readText",
+          "path": "components/net_shell/www/src/image_layout.js",
+          "language": "javascript",
+          "lines": [
+            12,
+            17
+          ],
+          "sha256": "c3f0680ff181506c1666fe93f96008748d3dadd4fd3f57ccae6341b76f8b3aa6",
+          "metrics": {
+            "cyclomatic_complexity": 4,
+            "parameter_count": 2,
+            "length_lines": 6,
+            "max_line_width": 78,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "2602-2783-59D4-F60F",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "isApp",
+          "path": "components/net_shell/www/src/image_layout.js",
+          "language": "javascript",
+          "lines": [
+            20,
+            28
+          ],
+          "sha256": "721c0e4d49aa7a0343e5835b1821d42fa91756ea2f0a57febdddf1c550c5d742",
+          "metrics": {
+            "cyclomatic_complexity": 3,
+            "parameter_count": 1,
+            "length_lines": 9,
+            "max_line_width": 75,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "8821-325A-59D2-9FAF",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "project",
+          "path": "components/net_shell/www/src/image_layout.js",
+          "language": "javascript",
+          "lines": [
+            33,
+            33
+          ],
+          "sha256": "cfecb6951056e3c4931cf15833986528953c687b7536b103857ee328cc8cd7e3",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 1,
+            "length_lines": 1,
+            "max_line_width": 66,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "B1B9-D435-B782-9212",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "version",
+          "path": "components/net_shell/www/src/image_layout.js",
+          "language": "javascript",
+          "lines": [
+            35,
+            35
+          ],
+          "sha256": "2fc862897606740fcdcd584a5cd105e819ef44bbf09d638c2d665e9a8de1da33",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 1,
+            "length_lines": 1,
+            "max_line_width": 66,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "2D96-71AF-67E4-8590",
+          "children": []
         }
       ]
     },
@@ -537716,5 +537791,5 @@
       ]
     }
   ],
-  "certificate_id": "C378-4160-CAF6-34C2"
+  "certificate_id": "87EE-4362-2D5E-8291"
 }

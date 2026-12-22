@@ -1,36 +1,14 @@
-// uses-cert: stamp-file GOLD B7BA-68FB-B234-EAA7
+// uses-cert: stamp-file GOLD 1FA6-88DC-DB6B-69A9
 // What the page checks in a downloaded image before the radio gets it.
-// The layout of the image is DR.imageLayout.
+// The structure of the image is read by DR.image.
 "use strict";
 {
   const DR = globalThis.DR || (globalThis.DR = {});
-
-  const printable = /^[\x20-\x7e]+$/;
 
   // uses-cert: stamp GOLD B95D-849B-4E61-54CF
   const fail = (message) => {
     throw new DR.UpdateError(message);
   };
-
-  // A NUL-terminated printable ASCII text, or null.
-  // uses-cert: stamp GOLD 52F1-0C96-473E-2648
-  function readText(image, at) {
-    const field = image.subarray(at, at + DR.imageLayout.textBytes);
-    const end = field.indexOf(0);
-    const text = end < 0 ? null : String.fromCharCode(...field.slice(0, end));
-    return text && printable.test(text) ? text : null;
-  }
-
-  // uses-cert: stamp GOLD AACD-5A26-9075-9E93
-  function isAppImage(image) {
-    const layout = DR.imageLayout;
-    if (image.length < layout.descriptorAt + layout.descriptorBytes) {
-      return false;
-    }
-    const view = new DataView(image.buffer, image.byteOffset);
-    return image[0] === layout.imageMagic &&
-      view.getUint32(layout.descriptorAt, true) === layout.descriptorMagic;
-  }
 
   // The digest ESP-IDF appends to the image: the one that
   // esp_partition_get_sha256 reports for a running app.
@@ -43,23 +21,23 @@
     return DR.toHex(image.subarray(image.length - layout.digestBytes), 2);
   }
 
-  // uses-cert: stamp GOLD 8F37-70DD-8A38-7A8F
+  // uses-cert: stamp GOLD DF09-CFB3-2738-C998
   function checkShape(image, manifest) {
     if (image.length !== manifest.size ||
         image.length > DR.limits.imageBytes) {
       fail("Il file scaricato ha una dimensione sbagliata.");
     }
-    if (!isAppImage(image)) {
+    if (!DR.image.isApp(image)) {
       fail("Il file scaricato non è un firmware.");
     }
   }
 
-  // uses-cert: stamp GOLD F9A2-E9C9-007A-655D
+  // uses-cert: stamp GOLD FF31-CCE8-B885-BEB5
   function checkIdentity(image, manifest) {
-    if (readText(image, DR.imageLayout.projectAt) !== DR.config.project) {
+    if (DR.image.project(image) !== DR.config.project) {
       fail("Il file scaricato non è per questa radio.");
     }
-    if (readText(image, DR.imageLayout.versionAt) !== manifest.version) {
+    if (DR.image.version(image) !== manifest.version) {
       fail("La versione del file non è quella annunciata dal sito.");
     }
   }
