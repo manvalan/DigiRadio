@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6D07-8BC9-00EE-0ECF
+// uses-cert: stamp-file GOLD 7917-DB07-E21C-C642
 /// @file
 /// Construction of the boot path groups, in dependency order, and the start
 /// of the boot once every group exists.
@@ -82,13 +82,14 @@ boot_shell::PeriodicPlan blePlan()
 }
 
 /// What the confirm cycle reads of the confirmation of the image.
-// uses-cert: stamp GOLD E341-A748-3911-ED19
+// uses-cert: stamp GOLD 94AD-9866-4AD3-ADAE
 boot::ConfirmConditions conditionsOf(Confirmation& confirmation)
 {
     return boot::ConfirmConditions{confirmation.analog, confirmation.window,
                                    confirmation.consent,
                                    confirmation.gate.progress,
-                                   confirmation.gate.stability};
+                                   confirmation.gate.stability,
+                                   confirmation.siteHook};
 }
 
 /// Members the components add to the health card. The list cannot be
@@ -242,12 +243,15 @@ Maintenance::Maintenance(StorageSeams& storage, Persistence& persistence,
 }
 
 /// The consent is in RAM and starts Withheld at every boot; the route and
-/// the health member read it.
-// uses-cert: stamp GOLD 8741-7772-5720-600F
+/// the release site give it, the health member reads it.
+// uses-cert: stamp GOLD 6BD6-47F2-38C6-7F7D
 Confirmation::Confirmation(StorageSeams& storage,
                            const core::IMonotonicClock& clock)
     : gate{boot_shell::IdfBootStateQuery{storage.ota}},
-      section(window, consent, clock, gate.stability),
+      siteHook(boot::SiteConsentParts{gate.approval, consent, gate.progress},
+               storage.app.runningImageDigest()),
+      section(boot::ConfirmReadings{window, consent, gate.stability, siteHook},
+              clock),
       endpoint(consent, gate.progress)
 {
 }

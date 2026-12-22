@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4D2A-D7DA-6E6A-6C34
+// uses-cert: stamp-file GOLD BAB5-C0AC-98B5-D8CC
 /// @file
 /// Constants used only by the host tests of the boot core.
 #pragma once
@@ -122,5 +122,8 @@ constexpr std::chrono::milliseconds kRaceWindow{5};
 /// Pause between two requests of the consent route, so that the cycle also
 /// gets the progress.
 constexpr std::chrono::microseconds kRacePostPause{100};
+
+/// Byte that fills the digest of the image the fake board runs.
+constexpr std::uint8_t kRunningImageByte = 0xA5;
 
 }  // namespace boot_test

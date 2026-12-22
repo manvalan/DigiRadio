@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 71E1-B2C6-8289-A829
+// uses-cert: stamp-file GOLD 44F0-F373-AACA-3AB7
 /// @file
 /// Composition root of the boot path: the ESP-IDF seams, the boot classes and
 /// the order in which they are wired. Each group is built from the groups
@@ -31,6 +31,8 @@
 #include "boot/confirm_section.hpp"
 #include "boot/consent_endpoint.hpp"
 #include "boot/ram_confirm_consent.hpp"
+#include "boot/image_approval.hpp"
+#include "boot/site_consent_hook.hpp"
 #include "boot/bt_health_section.hpp"
 #include "boot/bt_status.hpp"
 #include "boot/health_endpoint.hpp"
@@ -298,7 +300,7 @@ struct Bluetooth {
 /// State of the running image, the progress of its confirmation and the
 /// stable boot write, which the confirm task shares with the consent route
 /// and the health card.
-// uses-cert: stamp GOLD 3AF0-CEF6-9388-823B
+// uses-cert: stamp GOLD BC49-7049-3269-248A
 struct ConsentGate {
     /// Read-only state of the running image.
     boot_shell::IdfBootStateQuery image;
@@ -306,11 +308,14 @@ struct ConsentGate {
     boot::ConfirmProgress progress{image};
     /// Write that marks the boot as stable.
     boot::StabilityRecord stability{};
+    /// Approval of the release site: nothing until the board reads it.
+    boot::NoImageApproval approval{};
 };
 
 /// What the confirmation of the image waits for, and how it is shown and
-/// given: the analog-on window, the consent, its route and its health member.
-// uses-cert: stamp GOLD 2212-786F-077F-F38F
+/// given: the analog-on window, the consent, its route, the site and the health
+/// member.
+// uses-cert: stamp GOLD 7C21-6DA6-321A-D3DD
 struct Confirmation {
     /// Builds the confirmation over the storage seams and the board clock.
     Confirmation(StorageSeams& storage, const core::IMonotonicClock& clock);
@@ -324,6 +329,8 @@ struct Confirmation {
     boot::AnalogOnWindow window;
     /// Image state and progress of the confirmation.
     ConsentGate gate;
+    /// Consent from the release site, asked once per boot.
+    boot::SiteConsentHook siteHook;
     /// The "confirm" member of the health card.
     boot::ConfirmSection section;
     /// Route that gives and takes back the consent.

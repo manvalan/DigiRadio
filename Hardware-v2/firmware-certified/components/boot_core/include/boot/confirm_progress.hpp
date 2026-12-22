@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 38EC-06AF-1611-B349
+// uses-cert: stamp-file GOLD 1F29-EBA9-5D37-5EC4
 /// @file
 /// How far the confirmation of the running image has gone, shared by the
 /// confirm cycle and the consent route.
@@ -18,9 +18,10 @@ enum class ConfirmReadiness : std::uint8_t { NotReady, Ready };
 /// What the consent route may do at this moment.
 enum class ConfirmStage : std::uint8_t { NotReady, Ready, Confirmed };
 
-/// The cycle publishes the readiness it judged; the route reads the stage.
-/// Both act while they hold the progress, so that the consent cannot change
-/// between the reading of it and the confirmation of the image.
+/// The cycle publishes the readiness it judged; the consent route and the
+/// site hook read the stage. Whoever changes the consent or confirms holds
+/// the progress, so that the consent cannot change between the reading of it
+/// and the confirmation of the image.
 // uses-cert: stamp GOLD 4F1F-1B20-AE07-5958
 class ConfirmProgress {
 public:
