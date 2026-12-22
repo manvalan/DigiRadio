@@ -1,0 +1,8 @@
+# Memory-test image (read only, never confirmed, no OTA): U3, U7, U14.
+# Build: idf.py --preview -B build-memtest \
+#   -D SDKCONFIG=build-memtest/sdkconfig \
+#   -D SDKCONFIG_DEFAULTS="sdkconfig.defaults;sdkconfig.memtest" \
+#   set-target esp32s31 build
+CONFIG_DIGIRADIO_SAFE_MODE=y
+CONFIG_DIGIRADIO_PIN_TEST=y
+CONFIG_DIGIRADIO_MEM_TEST=y
