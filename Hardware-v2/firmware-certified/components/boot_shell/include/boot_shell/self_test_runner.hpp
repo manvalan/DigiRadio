@@ -1,11 +1,10 @@
-// uses-cert: stamp-file GOLD A5BF-DE30-089B-59F3
+// uses-cert: stamp-file GOLD 314C-6F36-4FB3-7F15
 /// @file
 /// Self-test of the board: runs each check on the real board and keeps the
 /// outcome for the confirm policy.
 #pragma once
 
 #include "boot/boot_loop_guard.hpp"
-#include "boot/clock.hpp"
 #include "boot/heartbeat_monitor.hpp"
 #include "boot/self_test_report.hpp"
 #include "boot/self_test_source.hpp"
@@ -13,12 +12,13 @@
 #include "boot/wifi.hpp"
 #include "boot_shell/esp_nvs_api.hpp"
 #include "boot_shell/health_probe.hpp"
+#include "core/monotonic_clock.hpp"
 
 namespace boot_shell {
 
 /// Everything the self-test checks read, as references that must outlive
 /// the runner.
-// uses-cert: stamp GOLD CD11-3A1C-0E7F-6AE0
+// uses-cert: stamp GOLD 11EC-C12A-8A3E-54A5
 struct SelfTestInputs {
     /// Storage the NVS check opens.
     IEspNvsApi& nvs;
@@ -29,7 +29,7 @@ struct SelfTestInputs {
     /// Heartbeat monitor the task check reads.
     const boot::HeartbeatMonitor& tasks;
     /// Clock the task check measures the silence with.
-    const boot::IClock& clock;
+    const core::IMonotonicClock& clock;
     /// Guard whose last counter write the guard check reads.
     const boot::BootLoopGuard& guard;
     /// Slot table the safe-slot check reads.
@@ -40,7 +40,7 @@ struct SelfTestInputs {
 /// again at each recheck; the live checks run at each recheck too. A check
 /// that cannot pass yet is NotRun, which waits; a check that finds a fault is
 /// Failed, which rejects and stays Failed.
-// uses-cert: stamp GOLD D2DB-5941-206D-E0E6
+// uses-cert: stamp GOLD BF35-E6F6-0388-28D3
 class SelfTestRunner final : public boot::ISelfTestSource {
 public:
     /// Runs the checks against the given inputs.
@@ -54,7 +54,7 @@ public:
     /// probe and the heartbeats.
     void runLiveChecks();
 
-    /// Runs all six checks again at the uptime of the clock. Called at each
+    /// Runs all six checks again at the instant of the clock. Called at each
     /// recheck period, so that a check that was NotRun can pass later.
     void recheck() override;
 

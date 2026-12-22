@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5A73-368E-6CD1-A349
+// uses-cert: stamp-file GOLD A45E-142E-09BE-E6B7
 /// @file
 /// Host tests of the choice of the filesystem target and of its mount.
 
@@ -202,3 +202,21 @@ TEST(FsFormat, IsRefusedWithoutATarget)
 }
 
 }  // namespace
+
+// A stored preference or an alarm may never erase the files.
+// uses-cert: stamp GOLD 2579-4362-1872-F72D
+TEST(FsFormat, IsDeniedToAPresetOrAnAlarm)
+{
+    Rig rig;
+    EXPECT_TRUE(rig.fs.mountFor(
+        storage::parseJedecId(storage_test::kHighAnswer)));
+    rig.volume.calls.clear();
+    for (const auto source : {platform::CommandSource::UserPreset,
+                              platform::CommandSource::Alarm}) {
+        const auto token = platform::CommandAuthority::fromCommand(
+            platform_test::CommandKeyForTests::make(), source);
+        EXPECT_EQ(rig.fs.formatOnCommand(token).error(),
+                  PlatformError::Denied);
+    }
+    EXPECT_TRUE(rig.volume.calls.empty());
+}

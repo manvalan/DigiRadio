@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D9E4-BF9D-12BB-CC74
+// uses-cert: stamp-file GOLD C658-B0F5-43D9-B50E
 /// @file
 /// MdnsAnnouncer over a fake responder.
 #include <gtest/gtest.h>
@@ -38,7 +38,7 @@ TEST(MdnsHostname, PadsEveryByteToTwoDigits)
     EXPECT_EQ(net_shell::mdnsHostname(kPaddedMac), "igiradio-0A0001");
 }
 
-// uses-cert: stamp GOLD D7F5-3B25-48CE-D6A6
+// uses-cert: stamp GOLD FF7E-A283-FE5A-4A85
 TEST_F(MdnsAnnouncerTest, AnnouncesTheHostnameAndTheHttpService)
 {
     ASSERT_TRUE(announcer_.announce().has_value());
@@ -48,7 +48,7 @@ TEST_F(MdnsAnnouncerTest, AnnouncesTheHostnameAndTheHttpService)
     EXPECT_EQ(api_.state.service.instance, api_.state.hostname);
     EXPECT_EQ(api_.state.service.type, "_http");
     EXPECT_EQ(api_.state.service.proto, "_tcp");
-    EXPECT_EQ(api_.state.service.port, boot::kHttpPort);
+    EXPECT_EQ(api_.state.service.port, boot::kHttpPort.value().value());
 }
 
 // uses-cert: stamp GOLD 0FC7-13F1-DAD6-C8F2
@@ -159,12 +159,12 @@ TEST_F(MdnsAnnouncerTest, NothingIsPublishedBeforeTheAnnouncement)
     EXPECT_FALSE(announcer_.published());
 }
 
-// uses-cert: stamp GOLD F20A-0922-5C3E-7E89
+// uses-cert: stamp GOLD 7C25-55D1-82B3-15BA
 TEST(FakeMdnsApi, RefusesTheSameServiceTwiceAsTheComponent)
 {
     FakeMdnsApi api;
     const net_shell::MdnsService service{"igiradio", "_http", "_tcp",
-                                         boot::kHttpPort};
+                                         boot::kHttpPort.value().value()};
     ASSERT_TRUE(api.addService(service).has_value());
 
     const auto second = api.addService(service);

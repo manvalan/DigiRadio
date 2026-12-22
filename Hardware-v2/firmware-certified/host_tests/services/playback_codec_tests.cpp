@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 93FF-A63E-E2E9-F8CB
+// uses-cert: stamp-file GOLD 2419-7B44-2264-289A
 /// @file
 /// Tests of the stored form of the playback state.
 
@@ -7,7 +7,9 @@
 #include <cstdint>
 #include <vector>
 
-#include "ble_maint/crc32.hpp"
+#include "typed_values.hpp"
+#include "core/crc32.hpp"
+#include "core/little_endian.hpp"
 #include "playback_test_constants.hpp"
 #include "station_test_constants.hpp"
 #include "svc/playback_codec.hpp"
@@ -15,6 +17,8 @@
 #include "svc/playback_state.hpp"
 
 namespace {
+
+using svc_test::channelOf;
 
 // uses-cert: stamp GOLD CD5F-DB52-EA74-2294
 svc::PlaybackState sampleState()
@@ -24,20 +28,23 @@ svc::PlaybackState sampleState()
                                        svc::AudioSource::Bluetooth);
 }
 
+/// The bytes with their CRC-32 written again.
+// uses-cert: stamp GOLD A714-E6C3-39BA-D2CA
+std::vector<std::uint8_t> resealed(std::vector<std::uint8_t> bytes)
+{
+    bytes.resize(bytes.size() - svc::kPlaybackChecksumBytes);
+    core::appendU32Le(bytes, core::crc32(bytes));
+    return bytes;
+}
+
 /// The bytes of the sample with one field replaced and the CRC redone.
-// uses-cert: stamp GOLD 9840-37B1-F03D-A2A7
+// uses-cert: stamp GOLD 6F73-C2D1-C914-8B36
 std::vector<std::uint8_t> sampleWith(std::size_t offset, std::uint8_t value)
 {
     std::vector<std::uint8_t> bytes =
         svc::PlaybackCodec::encode(sampleState());
-    bytes.resize(svc::kPlaybackChecksumOffset);
     bytes[offset] = value;
-    std::uint32_t crc = ble_maint::crc32(bytes);
-    for (std::size_t i = 0; i < svc::kPlaybackChecksumBytes; ++i) {
-        bytes.push_back(static_cast<std::uint8_t>(crc));
-        crc >>= svc::kPlaybackByteBits;
-    }
-    return bytes;
+    return resealed(bytes);
 }
 
 // uses-cert: stamp GOLD C608-E0B1-F86A-1C22
@@ -62,7 +69,7 @@ TEST(PlaybackCodec, RoundTripKeepsTheState)
     EXPECT_TRUE(*plain == svc::PlaybackState::defaults());
 }
 
-// uses-cert: stamp GOLD 92F6-397D-32F0-913B
+// uses-cert: stamp GOLD 77D1-FDA9-363C-88C4
 TEST(PlaybackCodec, TruncatedBytesAreCorrupt)
 {
     std::vector<std::uint8_t> bytes =
@@ -71,11 +78,11 @@ TEST(PlaybackCodec, TruncatedBytesAreCorrupt)
     for (const auto& input : {bytes, std::vector<std::uint8_t>{}}) {
         const auto decoded = svc::PlaybackCodec::decode(input);
         ASSERT_FALSE(decoded.has_value());
-        EXPECT_EQ(decoded.error(), svc::PlaybackError::Corrupt);
+        EXPECT_EQ(decoded.error(), svc::PlaybackDecodeError::Corrupt);
     }
 }
 
-// uses-cert: stamp GOLD 4CF5-A1CE-107E-1B57
+// uses-cert: stamp GOLD E6E7-4C0E-8BD4-67DC
 TEST(PlaybackCodec, AnotherVersionIsUnknown)
 {
     std::vector<std::uint8_t> bytes =
@@ -83,10 +90,10 @@ TEST(PlaybackCodec, AnotherVersionIsUnknown)
     bytes[svc::kPlaybackVersionOffset] = svc_test::kUnknownVersion;
     const auto decoded = svc::PlaybackCodec::decode(bytes);
     ASSERT_FALSE(decoded.has_value());
-    EXPECT_EQ(decoded.error(), svc::PlaybackError::UnknownVersion);
+    EXPECT_EQ(decoded.error(), svc::PlaybackDecodeError::UnknownVersion);
 }
 
-// uses-cert: stamp GOLD D185-FBAA-0427-7907
+// uses-cert: stamp GOLD 8B09-D458-6F33-1907
 TEST(PlaybackCodec, AChangedByteFailsTheChecksum)
 {
     std::vector<std::uint8_t> bytes =
@@ -94,34 +101,113 @@ TEST(PlaybackCodec, AChangedByteFailsTheChecksum)
     bytes.back() ^= 1;
     const auto decoded = svc::PlaybackCodec::decode(bytes);
     ASSERT_FALSE(decoded.has_value());
-    EXPECT_EQ(decoded.error(), svc::PlaybackError::Corrupt);
+    EXPECT_EQ(decoded.error(), svc::PlaybackDecodeError::Corrupt);
 }
 
-// uses-cert: stamp GOLD A74A-CF6F-0E98-B3DE
+// uses-cert: stamp GOLD 1716-CAEE-DA5D-360E
 TEST(PlaybackCodec, ASourceOutsideTheEnumIsCorrupt)
 {
     const auto decoded = svc::PlaybackCodec::decode(sampleWith(
         svc::kPlaybackSourceOffset, svc_test::kUnknownSourceByte));
     ASSERT_FALSE(decoded.has_value());
-    EXPECT_EQ(decoded.error(), svc::PlaybackError::Corrupt);
+    EXPECT_EQ(decoded.error(), svc::PlaybackDecodeError::Corrupt);
 }
 
-// uses-cert: stamp GOLD 2BA5-7DCD-A64C-0A85
+// uses-cert: stamp GOLD 1EFD-D63D-F14F-C904
 TEST(PlaybackCodec, AnUnknownStationFlagIsCorrupt)
 {
     const auto decoded = svc::PlaybackCodec::decode(sampleWith(
         svc::kPlaybackHasStationOffset, svc_test::kBadStationFlag));
     ASSERT_FALSE(decoded.has_value());
-    EXPECT_EQ(decoded.error(), svc::PlaybackError::Corrupt);
+    EXPECT_EQ(decoded.error(), svc::PlaybackDecodeError::Corrupt);
 }
 
-// uses-cert: stamp GOLD 377C-CFA7-0A4C-7DB5
+/// The sample with those two volume bytes and the CRC redone.
+// uses-cert: stamp GOLD 4793-BBF2-1A75-57E4
+std::vector<std::uint8_t> withVolumeBytes(std::uint8_t low,
+                                          std::uint8_t high)
+{
+    std::vector<std::uint8_t> bytes =
+        sampleWith(svc::kPlaybackVolumeOffset, low);
+    bytes[svc::kPlaybackVolumeOffset + 1] = high;
+    return resealed(bytes);
+}
+
+// uses-cert: stamp GOLD A243-0301-8F01-2DA3
 TEST(PlaybackCodec, AVolumeOutsideTheRangeIsRefused)
 {
-    const auto decoded = svc::PlaybackCodec::decode(sampleWith(
-        svc::kPlaybackVolumeOffset, svc_test::kTooLowVolumeByte));
-    ASSERT_FALSE(decoded.has_value());
-    EXPECT_EQ(decoded.error(), svc::PlaybackError::OutOfRange);
+    for (const auto& bytes :
+         {withVolumeBytes(svc_test::kTooLowVolumeLowByte,
+                          svc_test::kTooLowVolumeHighByte),
+          withVolumeBytes(svc_test::kTooLoudVolumeLowByte, 0)}) {
+        const auto decoded = svc::PlaybackCodec::decode(bytes);
+        ASSERT_FALSE(decoded.has_value());
+        EXPECT_EQ(decoded.error(), svc::PlaybackDecodeError::OutOfRange);
+    }
+}
+
+/// A state at that volume, on no station.
+// uses-cert: stamp GOLD A286-1CE9-5FCB-3A92
+svc::PlaybackState stateAt(core::VolumeLevel volume)
+{
+    return *svc::PlaybackState::create(std::nullopt, volume,
+                                       svc::AudioSource::Fm);
+}
+
+// uses-cert: stamp GOLD 7E43-833C-38C6-107F
+TEST(PlaybackCodec, TenthsOfADecibelSurviveEncodeAndDecode)
+{
+    const auto bytes = svc::PlaybackCodec::encode(
+        stateAt(svc_test::kTenthsVolume));
+    ASSERT_EQ(bytes.size(), svc_test::kThirdFormatBytes);
+    EXPECT_EQ(bytes[svc::kPlaybackVolumeOffset], svc_test::kTenthsLowByte);
+    EXPECT_EQ(bytes[svc::kPlaybackVolumeOffset + 1],
+              svc_test::kTenthsHighByte);
+    const auto decoded = svc::PlaybackCodec::decode(bytes);
+    ASSERT_TRUE(decoded.has_value());
+    EXPECT_EQ(decoded->volume(), svc_test::kTenthsVolume);
+}
+
+// uses-cert: stamp GOLD 035F-CBA3-D59E-3A3B
+TEST(PlaybackCodec, TheLoudestVolumeSurvivesEncodeAndDecode)
+{
+    const auto decoded = svc::PlaybackCodec::decode(
+        svc::PlaybackCodec::encode(stateAt(svc_test::kLoudestVolume)));
+    ASSERT_TRUE(decoded.has_value());
+    EXPECT_EQ(decoded->volume(), svc_test::kLoudestVolume);
+}
+
+/// The stored state of format 2 kept in the constants.
+// uses-cert: stamp GOLD C4CF-32DC-2F6F-8AC8
+std::vector<std::uint8_t> secondFormat()
+{
+    return {svc_test::kSecondFormatState.begin(),
+            svc_test::kSecondFormatState.end()};
+}
+
+// uses-cert: stamp GOLD AC0C-30CB-5359-7ED0
+TEST(PlaybackCodec, AStateOfTheSecondFormatIsRead)
+{
+    const auto decoded = svc::PlaybackCodec::decode(secondFormat());
+    ASSERT_TRUE(decoded.has_value());
+    EXPECT_EQ(decoded->volume(), svc_test::kSecondFormatVolume);
+    EXPECT_EQ(decoded->source(), svc::AudioSource::Dab);
+    EXPECT_EQ(decoded->lastStation(),
+              svc::TuneTarget{svc_test::kStationKhz});
+}
+
+// uses-cert: stamp GOLD C695-DCC1-6C9B-87B6
+TEST(PlaybackCodec, ADamagedStateOfTheSecondFormatIsCorrupt)
+{
+    std::vector<std::uint8_t> flipped = secondFormat();
+    flipped.back() ^= 1;
+    std::vector<std::uint8_t> shorter = secondFormat();
+    shorter.pop_back();
+    for (const auto& bytes : {flipped, shorter}) {
+        const auto decoded = svc::PlaybackCodec::decode(bytes);
+        ASSERT_FALSE(decoded.has_value());
+        EXPECT_EQ(decoded.error(), svc::PlaybackDecodeError::Corrupt);
+    }
 }
 
 /// A state whose last station is that target.
@@ -132,17 +218,20 @@ svc::PlaybackState stateOn(const svc::TuneTarget& target)
                                        svc::AudioSource::Dab);
 }
 
-// uses-cert: stamp GOLD 94CC-7F19-5665-6EEB
+// uses-cert: stamp GOLD 9A1E-EB03-C0B0-FD3B
 TEST(PlaybackCodec, RoundTripKeepsEveryKindOfTarget)
 {
     using namespace station_test;
     for (const svc::TuneTarget& target :
          {svc::TuneTarget{kHighestFmKhz},
-          svc::TuneTarget{svc::DabTarget{kDabIndex, kServiceId, kComponentId}},
-          svc::TuneTarget{svc::DabTarget{kDabIndex, kServiceId}},
+          svc::TuneTarget{svc::DabTarget{channelOf(kDabIndex), kServiceId,
+                                         kComponentId}},
           svc::TuneTarget{
-              svc::DabTarget{kDabIndex, std::nullopt, kComponentId}},
-          svc::TuneTarget{svc::DabTarget{kHighestDabIndex}}}) {
+              svc::DabTarget{channelOf(kDabIndex), kServiceId}},
+          svc::TuneTarget{svc::DabTarget{channelOf(kDabIndex), std::nullopt,
+                                         kComponentId}},
+          svc::TuneTarget{
+              svc::DabTarget{channelOf(kHighestDabIndex)}}}) {
         const auto decoded = svc::PlaybackCodec::decode(
             svc::PlaybackCodec::encode(stateOn(target)));
         ASSERT_TRUE(decoded.has_value());
@@ -150,34 +239,34 @@ TEST(PlaybackCodec, RoundTripKeepsEveryKindOfTarget)
     }
 }
 
-// uses-cert: stamp GOLD CD60-C569-FDD5-E0F9
+// uses-cert: stamp GOLD 1B93-9684-414C-F5B3
 TEST(PlaybackCodec, ATargetOutsideTheLimitsIsCorrupt)
 {
     const std::size_t value =
         svc::kPlaybackTargetOffset + svc::kTargetValueOffset;
     const auto decoded = svc::PlaybackCodec::decode(sampleWith(value, 1));
     ASSERT_FALSE(decoded.has_value());
-    EXPECT_EQ(decoded.error(), svc::PlaybackError::Corrupt);
+    EXPECT_EQ(decoded.error(), svc::PlaybackDecodeError::Corrupt);
 }
 
-// uses-cert: stamp GOLD 8D9B-5662-F94E-C1DB
+// uses-cert: stamp GOLD 9200-09B8-F7FC-DF28
 TEST(PlaybackCodec, AServiceOnAnFmTargetIsCorrupt)
 {
     const auto decoded = svc::PlaybackCodec::decode(sampleWith(
         svc::kPlaybackTargetOffset + svc::kTargetHasSidOffset, 1));
     ASSERT_FALSE(decoded.has_value());
-    EXPECT_EQ(decoded.error(), svc::PlaybackError::Corrupt);
+    EXPECT_EQ(decoded.error(), svc::PlaybackDecodeError::Corrupt);
 }
 
 /// The first format kept a position in the list: it is not migrated.
-// uses-cert: stamp GOLD 794C-14F4-058F-1407
+// uses-cert: stamp GOLD C34C-0343-489F-07EC
 TEST(PlaybackCodec, TheFirstFormatIsUnknown)
 {
     std::vector<std::uint8_t> bytes(svc_test::kFirstFormatBytes);
     bytes[svc::kPlaybackVersionOffset] = svc_test::kFirstFormatVersion;
     const auto decoded = svc::PlaybackCodec::decode(bytes);
     ASSERT_FALSE(decoded.has_value());
-    EXPECT_EQ(decoded.error(), svc::PlaybackError::UnknownVersion);
+    EXPECT_EQ(decoded.error(), svc::PlaybackDecodeError::UnknownVersion);
 }
 
 }  // namespace

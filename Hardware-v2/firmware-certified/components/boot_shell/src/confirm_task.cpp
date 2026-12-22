@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 84B0-8639-E422-882A
+// uses-cert: stamp-file GOLD 13CA-9E8A-94C5-54C7
 /// @file
 /// The confirm loop: one period at a time, with the stop condition asked
 /// before each one.
@@ -21,11 +21,11 @@ ConfirmTask::ConfirmTask(IEspTaskApi& tasks, ConfirmTaskParts parts) noexcept
 
 /// Registers the heartbeat first, so the task is never seen as missing, then
 /// creates the task. A failure of either step is reported as a start failure.
-// uses-cert: stamp GOLD BC47-4400-129C-0831
+// uses-cert: stamp GOLD 14E1-E2EF-EAC9-AFEB
 std::expected<void, boot::BootError> ConfirmTask::start()
 {
     const auto registered =
-        parts_.monitor.registerTask(kConfirmTaskId, parts_.clock.nowMs());
+        parts_.monitor.registerTask(kConfirmTaskId, parts_.clock.now());
     if (!registered) {
         return std::unexpected(boot::BootError::TaskStartFailed);
     }
@@ -38,12 +38,12 @@ std::expected<void, boot::BootError> ConfirmTask::start()
 
 /// Asks the stop condition before each period, then waits the poll period.
 /// A period that fails is retried at the next one: the cycle keeps its state.
-// uses-cert: stamp GOLD AC10-A786-B3F4-7A16
+// uses-cert: stamp GOLD 0D32-000A-FFE9-15B9
 void ConfirmTask::runPeriods()
 {
     while (parts_.run.keepRunning()) {
         tick();
-        parts_.delay.waitMs(boot::kConfirmPollMs);
+        parts_.delay.wait(boot::kConfirmPoll);
     }
 }
 
@@ -59,12 +59,12 @@ void ConfirmTask::entry(void* context)
 
 /// One period: the heartbeat is beaten first, so that a slow decision cannot
 /// look like a stuck task; then the application decides on the image.
-// uses-cert: stamp GOLD 8845-720E-6FC1-9C0F
+// uses-cert: stamp GOLD 5A78-4F02-EFB0-C181
 void ConfirmTask::tick()
 {
-    const std::uint32_t nowMs = parts_.clock.nowMs();
-    static_cast<void>(parts_.monitor.beat(kConfirmTaskId, nowMs));
-    static_cast<void>(parts_.app.confirmTick(nowMs));
+    const core::Instant<core::ms> now = parts_.clock.now();
+    static_cast<void>(parts_.monitor.beat(kConfirmTaskId, now));
+    static_cast<void>(parts_.app.confirmTick(now));
 }
 
 /// The task runs the entry with this object as its context.

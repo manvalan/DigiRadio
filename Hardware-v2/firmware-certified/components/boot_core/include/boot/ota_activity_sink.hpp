@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F131-3E9E-1246-E1EB
+// uses-cert: stamp-file GOLD C5F1-B1B8-0009-0E38
 /// @file
 /// Sink of the firmware image that tells whether an update is running.
 #pragma once
@@ -16,15 +16,15 @@ namespace boot {
 
 /// Passes every call to the real sink and keeps, from the begin to the end
 /// or the abort of an image, a flag that other tasks may read at any time.
-// uses-cert: stamp GOLD ED70-5CED-C552-75CF
+// uses-cert: stamp GOLD 7B2D-5D2A-DA13-A72A
 class OtaActivitySink final : public IOtaSink, public IOtaState {
 public:
     /// Wraps the real sink, which the caller keeps alive.
     explicit OtaActivitySink(IOtaSink& inner) noexcept;
 
     /// Starts the image on the real sink; the update runs if it accepts.
-    std::expected<void, SinkError> begin(std::uint8_t slot,
-                                         std::size_t size) override;
+    std::expected<void, SinkError> begin(SlotNumber slot,
+                                         core::Size<core::bytes> size) override;
 
     /// Stores the next block on the real sink.
     std::expected<void, SinkError> write(

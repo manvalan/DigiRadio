@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0836-2DE2-64BD-67DB
+// uses-cert: stamp-file GOLD E3F0-16BA-F4AD-44E8
 /// @file
 /// Host tests of the HTTP status of a probe outcome.
 
@@ -59,5 +59,12 @@ TEST(ProbeHttp, AnyOtherFailureIsServerError)
 TEST(ProbeHttp, OtaInProgressIsConflict)
 {
     EXPECT_EQ(statusOf(PlatformError::OtaInProgress),
+              platform::kHttpConflict);
+}
+
+// uses-cert: stamp GOLD 99A9-2B7B-2487-22DC
+TEST(ProbeHttp, WriteProtectedIsConflict)
+{
+    EXPECT_EQ(statusOf(PlatformError::WriteProtected),
               platform::kHttpConflict);
 }

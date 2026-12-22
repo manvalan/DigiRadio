@@ -40,7 +40,7 @@ enum class MdnsError {
 /// the hostname as instance name. A failure leaves the radio working and
 /// reachable by address: the caller reports it (log, health) and goes on
 /// with the boot, never stopping or restarting it.
-// uses-cert: stamp GOLD 43D3-88A1-9D81-0239
+// uses-cert: stamp GOLD 7AB6-BB3F-DFBA-5E7C
 class MdnsAnnouncer {
 public:
     /// Announces the address through the seam, which must outlive this.

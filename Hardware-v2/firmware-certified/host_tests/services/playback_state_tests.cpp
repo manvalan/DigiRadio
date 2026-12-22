@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B893-7B78-6BDA-3AC3
+// uses-cert: stamp-file GOLD F0FE-C3F6-38B0-8B07
 /// @file
 /// Tests of the playback state value.
 
@@ -6,6 +6,7 @@
 
 #include <optional>
 
+#include "typed_values.hpp"
 #include "playback_test_constants.hpp"
 #include "station_test_constants.hpp"
 #include "svc/playback_constants.hpp"
@@ -13,7 +14,9 @@
 
 namespace {
 
-// uses-cert: stamp GOLD 1A25-0A26-F10D-453E
+using svc_test::channelOf;
+
+// uses-cert: stamp GOLD 4C92-E38C-D88A-D91C
 TEST(PlaybackState, CreateKeepsTheFields)
 {
     const auto state = svc::PlaybackState::create(
@@ -22,43 +25,45 @@ TEST(PlaybackState, CreateKeepsTheFields)
     ASSERT_TRUE(state.has_value());
     EXPECT_EQ(state->lastStation(),
               svc::TuneTarget{svc_test::kStationKhz});
-    EXPECT_EQ(state->volumeDb(), svc_test::kQuietVolumeDb);
+    EXPECT_EQ(state->volume(), svc_test::kQuietVolumeDb);
     EXPECT_EQ(state->source(), svc::AudioSource::Dab);
 }
 
-// uses-cert: stamp GOLD 9154-2195-48CA-62C6
-TEST(PlaybackState, VolumeOutsideTheRangeIsRefused)
+// uses-cert: stamp GOLD E81F-3224-67BB-E647
+TEST(PlaybackState, EveryVolumeOfTheRadioIsKept)
 {
-    for (const int volume :
-         {svc::kVolumeMinDb - 1, svc::kVolumeMaxDb + 1}) {
+    EXPECT_FALSE(core::VolumeLevel::make(svc_test::kBelowRangeVolume));
+    EXPECT_FALSE(core::VolumeLevel::make(svc_test::kAboveRangeVolume));
+    for (const auto volume :
+         {svc_test::kTenthsVolume, svc_test::kAboveZeroVolume,
+          svc_test::kLoudestVolume}) {
         const auto state = svc::PlaybackState::create(
             std::nullopt, volume, svc::AudioSource::Fm);
-        ASSERT_FALSE(state.has_value());
-        EXPECT_EQ(state.error(), svc::PlaybackError::OutOfRange);
+        ASSERT_TRUE(state.has_value());
+        EXPECT_EQ(state->volume(), volume);
     }
 }
 
-// uses-cert: stamp GOLD A6CD-AED4-B0E8-EF5E
+// uses-cert: stamp GOLD EFC0-0EDF-640D-4541
 TEST(PlaybackState, ATargetNoStationCouldHaveIsRefused)
 {
     for (const svc::TuneTarget& target :
          {svc::TuneTarget{station_test::kFmOffRasterKhz},
-          svc::TuneTarget{
-              svc::DabTarget{station_test::kDabIndexAboveRange}}}) {
+          svc::TuneTarget{station_test::kFmAboveBandKhz}}) {
         const auto state = svc::PlaybackState::create(
             target, svc_test::kQuietVolumeDb, svc::AudioSource::Fm);
         ASSERT_FALSE(state.has_value());
-        EXPECT_EQ(state.error(), svc::PlaybackError::OutOfRange);
+        EXPECT_EQ(state.error(), svc::PlaybackDecodeError::OutOfRange);
     }
 }
 
-// uses-cert: stamp GOLD CE8B-8CEA-0664-A875
+// uses-cert: stamp GOLD 99A6-8A93-746B-05D3
 TEST(PlaybackState, DefaultsAreFmNoStationAndStartupVolume)
 {
     const svc::PlaybackState state = svc::PlaybackState::defaults();
     EXPECT_FALSE(state.lastStation().has_value());
     EXPECT_EQ(state.source(), svc::AudioSource::Fm);
-    EXPECT_EQ(state.volumeDb(), svc::kDefaultVolumeDb);
+    EXPECT_EQ(state.volume(), svc::kDefaultVolume);
 }
 
 // uses-cert: stamp GOLD 998A-0E99-79A3-4F9F

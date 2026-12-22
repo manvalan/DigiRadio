@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DEC8-9C30-49A3-C2BF
+// uses-cert: stamp-file GOLD E294-7A68-D6D8-BB70
 /// @file
 /// Host tests of the advertising policy: when the maintenance BLE advertises.
 
@@ -11,9 +11,9 @@ namespace {
 
 using ble_maint::AdvertisingMode;
 using ble_maint::AdvertisingPolicy;
-using ble_maint::kAdvFastIntervalMs;
-using ble_maint::kAdvOffIntervalMs;
-using ble_maint::kAdvSlowIntervalMs;
+using ble_maint::kAdvFastInterval;
+using ble_maint::kAdvOffInterval;
+using ble_maint::kAdvSlowInterval;
 using ble_maint::LinkState;
 using ble_maint::PasswordState;
 
@@ -45,18 +45,18 @@ TEST(AdvertisingPolicy, PresentPasswordWithWifiDownAdvertisesFast)
               AdvertisingMode::Fast);
 }
 
-// uses-cert: stamp GOLD 6012-A1AB-A799-CCEC
+// uses-cert: stamp GOLD 509D-DD4D-0ECC-823F
 TEST(AdvertisingPolicy, EachModeHasItsInterval)
 {
     const AdvertisingPolicy policy;
-    EXPECT_EQ(policy.intervalMs(AdvertisingMode::Off), kAdvOffIntervalMs);
-    EXPECT_EQ(policy.intervalMs(AdvertisingMode::Slow), kAdvSlowIntervalMs);
-    EXPECT_EQ(policy.intervalMs(AdvertisingMode::Fast), kAdvFastIntervalMs);
+    EXPECT_EQ(policy.interval(AdvertisingMode::Off), kAdvOffInterval);
+    EXPECT_EQ(policy.interval(AdvertisingMode::Slow), kAdvSlowInterval);
+    EXPECT_EQ(policy.interval(AdvertisingMode::Fast), kAdvFastInterval);
 }
 
-// uses-cert: stamp GOLD F685-B7A9-7C90-0732
+// uses-cert: stamp GOLD 5754-7501-813F-B4F0
 TEST(AdvertisingPolicy, OffIsSilentAndFastIsFasterThanSlow)
 {
-    EXPECT_EQ(kAdvOffIntervalMs, 0U);
-    EXPECT_LT(kAdvFastIntervalMs, kAdvSlowIntervalMs);
+    EXPECT_EQ(kAdvOffInterval, core::Delay<core::ms>{0});
+    EXPECT_LT(kAdvFastInterval, kAdvSlowInterval);
 }

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 21AD-5160-6287-9B95
+// uses-cert: stamp-file GOLD C730-2C47-08DB-9FE1
 /// @file
 /// Fake endpoint and fake boot control of the boot-shell tests. The endpoint
 /// answers a fixed status and body; the boot control counts every command it
@@ -60,7 +60,7 @@ public:
 };
 
 /// Boot control that counts every command it receives.
-// uses-cert: stamp GOLD 600D-F1A7-D623-C36B
+// uses-cert: stamp GOLD E385-7229-D885-3B0E
 class FakeBootControl final : public boot::IBootControl {
 public:
     /// Number of selectSlot calls.
@@ -76,11 +76,11 @@ public:
     int restarts = 0;
 
     /// Counts the selection; always succeeds.
-    // uses-cert: stamp GOLD 871D-590B-B58D-AF7A
+    // uses-cert: stamp GOLD 8424-4E54-98B6-BBCE
     [[nodiscard]] std::expected<void, boot::BootError> selectSlot(
-        std::uint8_t index) override
+        boot::SlotNumber number) override
     {
-        static_cast<void>(index);
+        static_cast<void>(number);
         ++selects;
         return {};
     }
