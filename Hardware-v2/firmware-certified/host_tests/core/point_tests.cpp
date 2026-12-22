@@ -1,8 +1,9 @@
-// uses-cert: stamp-file GOLD 6336-4115-728B-6BDB
+// uses-cert: stamp-file GOLD 7317-3CC5-0B23-A3AB
 /// @file
 /// Host tests of the positions: instants and flash addresses.
 
 #include <type_traits>
+#include <utility>
 
 #include <gtest/gtest.h>
 
@@ -34,6 +35,14 @@ static_assert(!Subtractable<Instant<ms>, Instant<us>>);
 static_assert(!Subtractable<Delay<ms>, Instant<ms>>);
 static_assert(!std::is_convertible_v<Delay<ms>, Instant<ms>>);
 static_assert(!std::is_convertible_v<FlashOffset, Size<bytes>>);
+static_assert(!Addable<Temperature<ddegC>, Temperature<ddegC>>);
+static_assert(!Subtractable<Temperature<ddegC>, Temperature<degC>>);
+static_assert(!Addable<Temperature<ddegC>, TemperatureInterval<degC>>);
+static_assert(std::is_same_v<decltype(std::declval<Temperature<ddegC>>() -
+                                      std::declval<Temperature<ddegC>>()),
+                             TemperatureInterval<ddegC>>);
+static_assert(!std::is_convertible_v<TemperatureInterval<ddegC>,
+                                     Temperature<ddegC>>);
 static_assert(sizeof(Instant<ms>) == sizeof(std::int64_t));
 static_assert(std::is_trivially_copyable_v<Instant<ms>>);
 
@@ -70,6 +79,16 @@ TEST(Point, AFlashOffsetMovesByASize)
     constexpr FlashOffset next = image + Size<bytes>{kBlockBytes};
     EXPECT_EQ(next.fromOrigin().value(), kNextAddress);
     EXPECT_EQ(next - image, Size<bytes>{kBlockBytes});
+}
+
+// uses-cert: stamp GOLD EA6A-74B3-3547-9CC5
+TEST(Point, TwoTemperaturesDifferByAnInterval)
+{
+    const Temperature<ddegC> cold{TemperatureInterval<ddegC>{kColdDdegC}};
+    const Temperature<ddegC> warm{TemperatureInterval<ddegC>{kWarmDdegC}};
+    const TemperatureInterval<ddegC> warming{kWarmingDdegC};
+    EXPECT_EQ(warm - cold, warming);
+    EXPECT_EQ(cold + warming, warm);
 }
 
 }  // namespace
