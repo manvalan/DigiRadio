@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D228-1AF6-7590-B976
+// uses-cert: stamp-file GOLD 3BB2-0020-45A3-7EBD
 /// @file
 /// Host tests of the battery declaration stored in NVS.
 
@@ -134,7 +134,7 @@ TEST(NvsBatteryFitment, AFailedWriteIsReportedAndChangesNothing)
     EXPECT_TRUE(rig.nvs.state.openSessions.empty());
 }
 
-// uses-cert: stamp GOLD D3B3-C5C2-92D9-BC87
+// uses-cert: stamp GOLD 0FE9-1EED-8076-AB1E
 TEST(NvsBatteryFitment, AStoredYesThatCannotBeReadLeavesChargingOff)
 {
     StoreRig rig;
@@ -147,7 +147,9 @@ TEST(NvsBatteryFitment, AStoredYesThatCannotBeReadLeavesChargingOff)
                         power::kMaxCharge))
                     .has_value());
     ASSERT_FALSE(rig.store.load().has_value());
-    power::ChargeKeeper keeper{{charger, rig.store}};
+    power::ChargeKeeper keeper{
+        {charger, rig.store,
+         power::ChargeSafety::fromBoot(power::StartupReport{})}};
 
     EXPECT_TRUE(keeper.tick().has_value());
 

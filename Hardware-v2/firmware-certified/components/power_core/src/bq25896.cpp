@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1AB5-874F-CD92-0745
+// uses-cert: stamp-file GOLD 7846-82EB-019E-0F1B
 /// @file
 /// Safe charge configuration of the BQ25896.
 #include "power/bq25896.hpp"
@@ -25,18 +25,25 @@ constexpr FieldWrite kSafeSysMinField = FieldWrite::within(
 
 }  // namespace
 
-// uses-cert: stamp GOLD 7E77-0B0A-20F9-29F6
+// uses-cert: stamp GOLD 744D-9E53-FD58-0217
 platform::PlatformResult<StartupReport> Bq25896::configureSafeCharge(
     const ChargeLimit& limit)
 {
-    const platform::PlatformStatus applied = applySafeSettings(limit);
-    if (!applied.has_value()) {
-        return std::unexpected(applied.error());
+    platform::PlatformStatus applied = applySafeSettings(limit);
+    if (applied.has_value()) {
+        const auto report = readStartupReport();
+        if (report.has_value()) {
+            return report;
+        }
+        applied = std::unexpected(report.error());
     }
-    return readStartupReport();
+    // Charging must be off after any failure. The outcome of this write is
+    // dropped on purpose: the first error is the one that explains.
+    (void)io_.update(kChargeOff);
+    return std::unexpected(applied.error());
 }
 
-// uses-cert: stamp GOLD 6637-ED93-CB62-EB38
+// uses-cert: stamp GOLD B81B-47AF-240E-C432
 platform::PlatformResult<ChargerStatus> Bq25896::status()
 {
     const auto state = io_.read(kRegStatus);
@@ -53,7 +60,7 @@ platform::PlatformResult<ChargerStatus> Bq25896::status()
     return decodeStatus(*state, *faults);
 }
 
-// uses-cert: stamp GOLD 22BF-C3EF-7255-D68A
+// uses-cert: stamp GOLD 3F32-07E1-D340-100A
 platform::PlatformStatus Bq25896::setCharge(ChargeEnable enable)
 {
     const platform::PlatformStatus safe = enable == ChargeEnable::Enabled
@@ -70,7 +77,7 @@ platform::PlatformStatus Bq25896::setCharge(ChargeEnable enable)
     return safe.has_value() ? kept : safe;
 }
 
-// uses-cert: stamp GOLD 5287-F4A9-7BDE-9B15
+// uses-cert: stamp GOLD ED59-5859-5987-A0C3
 platform::PlatformResult<FaultReading> Bq25896::readFaults()
 {
     const auto latched = io_.read(kRegFault);
@@ -84,7 +91,7 @@ platform::PlatformResult<FaultReading> Bq25896::readFaults()
     return FaultReading{FaultSet{*latched}, FaultSet{*current}};
 }
 
-// uses-cert: stamp GOLD 6007-B159-47AE-F860
+// uses-cert: stamp GOLD 1E7E-6267-13E4-6F15
 platform::PlatformStatus Bq25896::applySafeSettings(const ChargeLimit& limit)
 {
     const FieldWrite current = FieldWrite::within(
@@ -108,7 +115,7 @@ platform::PlatformStatus Bq25896::applySafeSettings(const ChargeLimit& limit)
     return status;
 }
 
-// uses-cert: stamp GOLD 7D48-FDB5-E761-C5FE
+// uses-cert: stamp GOLD 6094-209C-50FF-CC9A
 platform::PlatformStatus Bq25896::verifyChargeLimits()
 {
     const auto current = io_.read(kRegChargeCurrent);
@@ -121,7 +128,7 @@ platform::PlatformStatus Bq25896::verifyChargeLimits()
     return io_.verify(kWatchdogOff);
 }
 
-// uses-cert: stamp GOLD 8008-B660-7616-5C87
+// uses-cert: stamp GOLD 1E8D-D80F-5EFE-E934
 platform::PlatformResult<StartupReport> Bq25896::readStartupReport()
 {
     const auto faults = io_.read(kRegFault);

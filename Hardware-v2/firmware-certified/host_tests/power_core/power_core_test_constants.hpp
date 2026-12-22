@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8829-7A59-9296-D01D
+// uses-cert: stamp-file GOLD 3170-0990-E6BA-C99F
 /// @file
 /// Values that the power tests use. The tests name every number here, so
 /// that no literal other than 0, 1 and 2 appears in a test source.
@@ -57,6 +57,8 @@ constexpr std::size_t kSafeWriteCount = 4;
 constexpr std::size_t kWritesUpToChargeOff = 2;
 /// Writes up to the watchdog, the third one.
 constexpr std::size_t kWritesUpToWatchdog = 3;
+/// Ordinal of the SYS_MIN write, the last one of a safe configuration.
+constexpr std::size_t kSysMinWrite = 4;
 
 /// REG0B CHRG_STAT 00, every other bit clear: not charging.
 constexpr std::uint8_t kStatusNotCharging = 0x00;

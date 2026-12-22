@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8DBE-7872-8C65-F4D2
+// uses-cert: stamp-file GOLD EE2A-5768-4ECA-C09F
 /// @file
 /// Host tests of the charge enable that follows the declared battery.
 
@@ -18,10 +18,12 @@ using platform::PlatformError;
 using power::BatteryFitted;
 
 /// A keeper over a charger left as the start-up leaves it.
-// uses-cert: stamp GOLD EFD1-8A66-750D-CA60
+// uses-cert: stamp GOLD BA0D-5987-351A-2C51
 struct KeeperRig {
-    // uses-cert: stamp GOLD E798-2C58-ABBA-7903
-    KeeperRig()
+    // uses-cert: stamp GOLD F37A-3524-7894-2E90
+    explicit KeeperRig(const platform::PlatformResult<power::StartupReport>&
+                           boot = power::StartupReport{})
+        : keeper{{charger, fitment, power::ChargeSafety::fromBoot(boot)}}
     {
         (void)charger.configureSafeCharge(
             *power::ChargeLimit::make(power::kMaxCharge));
@@ -38,7 +40,7 @@ struct KeeperRig {
     power_test::RecordingI2cBus bus;
     power::Bq25896 charger{bus};
     power_test::FakeBatteryFitment fitment;
-    power::ChargeKeeper keeper{{charger, fitment}};
+    power::ChargeKeeper keeper;
 };
 
 /// Expects the error and a charger that does not charge.
@@ -121,15 +123,15 @@ TEST(ChargeKeeper, ChargesAtTheLimitCodeAndRefusesTheNextOne)
     expectRefusal(rig, PlatformError::Driver);
 }
 
-// uses-cert: stamp GOLD 4F82-E93C-3B4B-FA07
-TEST(ChargeKeeper, StopsAChargeThatAFailedStartUpLeftEnabled)
+// uses-cert: stamp GOLD 3C4A-CE39-7918-E770
+TEST(ChargeKeeper, FindsTheChargeOffRightAfterAFailedStartUp)
 {
     KeeperRig rig;
     rig.bus.inject({.chargeBackAfterWrite = power::kRegTimerControl});
     const auto report = rig.charger.configureSafeCharge(
         *power::ChargeLimit::make(power::kMaxCharge));
     ASSERT_FALSE(report.has_value());
-    ASSERT_TRUE(rig.charging());
+    EXPECT_FALSE(rig.charging());
     rig.bus.inject({});
     ASSERT_TRUE(rig.keeper.tick().has_value());
     EXPECT_FALSE(rig.charging());
@@ -157,4 +159,30 @@ TEST(ChargeKeeper, ReportsAChargeBitThatDoesNotStick)
     KeeperRig rig;
     rig.bus.inject({.stuckWrite = power::kRegPowerOnConfig});
     expectRefusal(rig, PlatformError::Driver);
+}
+
+// uses-cert: stamp GOLD 89EF-A5D5-9BAB-86C9
+TEST(ChargeKeeper, NeverEnablesTheChargeAfterAFailedStartUp)
+{
+    KeeperRig rig{std::unexpected(PlatformError::Busy)};
+    rig.bus.setByte(power::kRegPowerOnConfig, power_test::kResetConfigByte);
+    const auto before = rig.bus.writes().size();
+    expectRefusal(rig, PlatformError::Busy);
+    ASSERT_TRUE(rig.keeper.tick().error() == PlatformError::Busy);
+    ASSERT_EQ(rig.bus.writes().size(), before + 1);
+    EXPECT_EQ(rig.bus.writes().back().reg, power::kRegPowerOnConfig);
+    EXPECT_EQ(rig.bus.writes().back().value
+                  & power_test::kExpectedChargeEnableBit,
+              0);
+}
+
+// uses-cert: stamp GOLD 2220-6BF1-4AEE-291B
+TEST(ChargeKeeper, KeepsTheStartUpErrorWhenTheChargeCannotBeTurnedOff)
+{
+    KeeperRig rig{std::unexpected(PlatformError::Busy)};
+    rig.bus.setByte(power::kRegPowerOnConfig, power_test::kResetConfigByte);
+    rig.bus.inject({.stuckWrite = power::kRegPowerOnConfig});
+    const auto status = rig.keeper.tick();
+    ASSERT_FALSE(status.has_value());
+    EXPECT_EQ(status.error(), PlatformError::Busy);
 }

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 981E-8260-188B-BF04
+// uses-cert: stamp-file GOLD 24C8-C956-3356-41FF
 /// @file
 /// Driver of the BQ25896 charger: safe charge configuration and status.
 #pragma once
@@ -41,7 +41,7 @@ enum class ChargeEnable : std::uint8_t {
 /// The BQ25896 on the board bus. A bus failure keeps its own error; a
 /// register that does not read back as written fails with Driver, because
 /// the chip did not do what the driver asked.
-// uses-cert: stamp GOLD 8041-1288-C3DA-8BBA
+// uses-cert: stamp GOLD A1AB-E9BF-CA56-9B3D
 class Bq25896 {
 public:
     /// Uses the bus without talking to the charger yet.
@@ -52,7 +52,8 @@ public:
     /// watchdog, checks current and charge again (an expiry in between
     /// restores 2048 mA and charging), sets SYS_MIN to 3.7 V and reads
     /// REG0C. Each write keeps the other bits and is read back. Stops at
-    /// the first failure.
+    /// the first failure, then writes CHG_CONFIG 0 once more, reads it
+    /// back and returns that first failure.
     [[nodiscard]] platform::PlatformResult<StartupReport> configureSafeCharge(
         const ChargeLimit& limit);
 

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DB31-7B6F-454C-5DD7
+// uses-cert: stamp-file GOLD 0936-C4B4-4942-3712
 /// @file
 /// Test double that records the register writes and injects the faults of a
 /// charger: a refused write, a write that does not stick, a refused read and
@@ -53,7 +53,7 @@ struct BusFaults {
 };
 
 /// Charger on a fake bus, holding its reset registers.
-// uses-cert: stamp GOLD 050D-178D-61B7-F1B2
+// uses-cert: stamp GOLD 6688-6B47-DA42-90F8
 class RecordingI2cBus final : public platform::II2cBus {
 public:
     /// Adds a charger with its reset values.
@@ -112,6 +112,10 @@ public:
         return reads_;
     }
 
+    /// The write with this ordinal, counted from 1, is refused with Nack;
+    /// 0 refuses none.
+    std::size_t refusedWriteNumber{0};
+
     /// Passes the probe to the fake.
     // uses-cert: stamp GOLD D6B7-6F37-4FAE-8130
     [[nodiscard]] platform::PlatformStatus probe(
@@ -121,14 +125,15 @@ public:
     }
 
     /// Records a two-byte register write and applies the faults.
-    // uses-cert: stamp GOLD B384-7487-AC84-F435
+    // uses-cert: stamp GOLD 396F-692D-8903-3E62
     [[nodiscard]] platform::PlatformStatus write(
         core::I2cAddress address, std::span<const std::uint8_t> data,
         platform::I2cTimeout timeout) override
     {
         const power::ChargerRegister reg{data.front()};
         writes_.push_back({reg, data.back()});
-        if (faults_.refusedWrite == reg) {
+        if (faults_.refusedWrite == reg ||
+            refusedWriteNumber == writes_.size()) {
             return std::unexpected(platform::PlatformError::Nack);
         }
         if (faults_.stuckWrite == reg) {
