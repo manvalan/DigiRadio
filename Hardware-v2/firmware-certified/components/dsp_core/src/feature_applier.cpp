@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5472-A3C9-641C-D454
+// uses-cert: stamp-file GOLD FD07-9084-5D20-8019
 /// @file
 /// Keeps the wanted sound and writes it on the running program.
 
@@ -11,14 +11,24 @@
 
 namespace dsp {
 
+static_assert(kEqFirstFreeStage + kEqFreeStages == kEqStageCount,
+              "the free bands reach the end of the EQ block");
+
 namespace {
 
 /// Puts the bands of the profile in their stages.
-// uses-cert: stamp GOLD 3554-3B43-24AC-6921
+// uses-cert: stamp GOLD DDEE-0C0F-5D66-A4C4
 void merge(SoundSettings& sound, const ProfileBands& bands)
 {
     std::ranges::copy(bands.stages,
                       sound.eq.begin() + kEqFirstProfileStage);
+}
+
+/// Puts the free bands in their stages.
+// uses-cert: stamp GOLD A68C-321D-280A-4802
+void merge(SoundSettings& sound, const FreeBands& bands)
+{
+    std::ranges::copy(bands.stages, sound.eq.begin() + kEqFirstFreeStage);
 }
 
 }  // namespace

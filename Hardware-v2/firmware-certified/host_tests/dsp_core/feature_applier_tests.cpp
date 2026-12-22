@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5A94-89AD-653F-F7D7
+// uses-cert: stamp-file GOLD C7E6-2B46-0F1C-945F
 /// @file
 /// Host tests of the applier of the wanted sound: what is written, what is
 /// remembered and what a failure leaves behind.
@@ -163,4 +163,29 @@ TEST(FeatureApplier, InvalidateWritesNothingForTheShippedSound)
     bench.applier.invalidate();
     ASSERT_TRUE(bench.applier.reapply());
     EXPECT_TRUE(bench.log.empty());
+}
+
+/// Stages 6 to 9 take any band of the EQ, leave the profile alone and go back
+/// to the identity they ship with.
+// uses-cert: stamp GOLD 7F98-8CCB-6CBE-39AC
+TEST(FeatureApplier, SetsAndRestoresTheFreeBands)
+{
+    Bench bench;
+    ASSERT_TRUE(bench.applier.change(twoBands()));
+    dsp::FreeBands bands;
+    bands.stages.fill(twoBands().stages.front());
+    ASSERT_TRUE(bench.applier.change(bands));
+    for (std::size_t stage = dsp::test::kFirstFreeBandStage;
+         stage < dsp::test::kEqStages; ++stage) {
+        EXPECT_EQ(held(bench, stage), reference()) << stage;
+    }
+    ASSERT_TRUE(bench.applier.change(dsp::FreeBands{}));
+    for (std::size_t stage = dsp::test::kFirstFreeBandStage;
+         stage < dsp::test::kEqStages; ++stage) {
+        EXPECT_EQ(held(bench, stage),
+                  std::vector<std::int32_t>(dsp::test::kIdentityWords.begin(),
+                                            dsp::test::kIdentityWords.end()))
+            << stage;
+    }
+    EXPECT_EQ(held(bench, dsp::test::kFirstProfileStage), reference());
 }

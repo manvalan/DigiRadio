@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B543-30D6-FCFE-2CA4
+// uses-cert: stamp-file GOLD 3859-64F7-F9F7-61D9
 /// @file
 /// Expected values of the EQ host tests.
 #pragma once
@@ -31,5 +31,8 @@ constexpr std::size_t kSecondProfileStage = 2;
 /// A bus call inside the second stage: one stage takes seven writes and five
 /// reads.
 constexpr std::size_t kCallInSecondStage = 14;
+
+/// The first of the bands the app's profile does not show.
+constexpr std::size_t kFirstFreeBandStage = 6;
 
 }  // namespace dsp::test

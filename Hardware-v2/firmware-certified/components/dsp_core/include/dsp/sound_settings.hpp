@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5DFA-77C6-CBF8-0B0F
+// uses-cert: stamp-file GOLD 32F1-45AF-8B7A-2D97
 /// @file
 /// The sound wanted from the DSP program, and the changes one command makes
 /// to it.
@@ -33,7 +33,14 @@ struct ProfileBands {
     std::array<EqStageSetting, kEqProfileStages> stages{};
 };
 
+/// The bands the profile does not show: the stages from kEqFirstFreeStage on.
+// uses-cert: stamp GOLD D41F-942F-6DAC-E1C8
+struct FreeBands {
+    /// Settings, in stage order.
+    std::array<EqStageSetting, kEqFreeStages> stages{};
+};
+
 /// One group of settings changed together.
-using FeatureChange = std::variant<ProfileBands>;
+using FeatureChange = std::variant<ProfileBands, FreeBands>;
 
 }  // namespace dsp
