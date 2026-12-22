@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 73D6-8EAA-9404-8610
+// uses-cert: stamp-file GOLD 4852-B49F-6C03-19A5
 /// @file
 /// The selector used by several tasks at once; run also with the thread
 /// sanitizer.
@@ -20,7 +20,7 @@ using svc_test::CallLog;
 
 /// The calls of a change that goes through.
 const CallLog kWholeSwitch{Call::Mute, Call::Wait, Call::Route,
-                           Call::Unmute};
+                           Call::Profile, Call::Unmute};
 
 /// Asks for two sources in turn, many times.
 // uses-cert: stamp GOLD 7EE2-2471-D414-BFF6

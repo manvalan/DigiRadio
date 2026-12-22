@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3FD3-5818-AE85-1898
+// uses-cert: stamp-file GOLD 7340-A223-77CD-7F32
 /// @file
 /// Checks of an alarm.
 
@@ -25,20 +25,6 @@ std::expected<void, AlarmError> checkStation(const AlarmSpec& spec)
     }
     if (!checkTuneTarget(*spec.station)) {
         return std::unexpected(AlarmError::BadStation);
-    }
-    return {};
-}
-
-/// Checks that the volume is one the radio can play: whole dB, at most
-/// the loudest a playback state holds.
-// uses-cert: stamp GOLD 8C3B-E126-18B3-8766
-std::expected<void, AlarmError> checkVolume(core::VolumeLevel level) noexcept
-{
-    const core::Level<core::ddB> exact = level.value();
-    const auto whole =
-        core::convertTo<core::ddB>(core::truncateTo<core::dB>(exact));
-    if (kPlaybackMaxVolume.value() < exact || whole != exact) {
-        return std::unexpected(AlarmError::BadVolume);
     }
     return {};
 }
@@ -73,14 +59,13 @@ std::expected<AlarmTime, AlarmError> AlarmTime::make(int hour, int minute,
     return AlarmTime{*checkedHour, *checkedMinute, *checkedDays};
 }
 
-// uses-cert: stamp GOLD 228F-7C41-7D76-7303
+// uses-cert: stamp GOLD DAAD-12FA-A9E7-80D1
 std::expected<AlarmSound, AlarmError> AlarmSound::make(
-    core::Level<core::dB> volume, core::Delay<svc::minute> duration,
+    core::Level<core::ddB> volume, core::Delay<svc::minute> duration,
     core::Delay<core::s> fadeIn) noexcept
 {
-    const auto level =
-        core::VolumeLevel::make(core::convertTo<core::ddB>(volume));
-    if (!level || !checkVolume(*level)) {
+    const auto level = core::VolumeLevel::make(volume);
+    if (!level) {
         return std::unexpected(AlarmError::BadVolume);
     }
     const auto checkedDuration = AlarmDuration::make(duration);
@@ -94,14 +79,11 @@ std::expected<AlarmSound, AlarmError> AlarmSound::make(
     return AlarmSound{*level, *checkedDuration, *checkedFade};
 }
 
-// uses-cert: stamp GOLD E59E-E18E-D436-16DF
+// uses-cert: stamp GOLD D60C-CB98-B6F8-12B1
 std::expected<Alarm, AlarmError> Alarm::create(const AlarmSpec& spec)
 {
     if (const auto station = checkStation(spec); !station) {
         return std::unexpected(station.error());
-    }
-    if (const auto sound = checkVolume(spec.sound.volume); !sound) {
-        return std::unexpected(sound.error());
     }
     return Alarm(spec);
 }
