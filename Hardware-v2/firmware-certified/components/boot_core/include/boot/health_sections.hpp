@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5027-9FAC-5D7C-D0F5
+// uses-cert: stamp-file GOLD 6FAE-669F-E5CF-63D3
 /// @file
 /// The sections of the health card, checked once at composition.
 #pragma once
@@ -21,7 +21,8 @@ enum class HealthSectionError {
     EmptyName,
     NameTooLong,
     ReservedName,
-    DuplicateName
+    DuplicateName,
+    QuotaOverflow
 };
 
 /// Immutable, bounded list of sections in the order they are written. It
