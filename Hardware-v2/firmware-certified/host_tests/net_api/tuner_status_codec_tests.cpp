@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 09F1-A71C-2BA9-F20C
+// uses-cert: stamp-file GOLD B103-F10F-E2CE-44B8
 /// @file
 /// Contract tests of GET /api/tuner/status.
 
@@ -53,13 +53,15 @@ TEST(TunerStatusCodec, WritesTheLegacyDabBody)
               R"("playing_component_id":7},"fm":null})");
 }
 
-// uses-cert: stamp GOLD 24FC-1F72-18EA-D3D9
+// uses-cert: stamp GOLD 2764-AAA6-A93A-986E
 TEST(TunerStatusCodec, WritesEveryFmMemberInTheLegacyOrder)
 {
     api::TunerStatusView status = fmStatus();
     status.fm->signal.freqOff = core::Deviation<core::ppm>(api_test::kFreqOff);
     status.fm->rds = {"RAI \"1\"", "text", {"song", "band"},
-                      api_test::kProgramId, {api_test::kFmKhz}};
+                      *radio::RdsProgramId::make(api_test::kProgramId)};
+    status.fm->rds.alternates.add(
+        core::Frequency<core::kHz>{api_test::kFmKhz});
     const std::string body = api::serializeTunerStatus(status);
     EXPECT_NE(body.find(R"("freqoff_ppm":-4,"stereo":true,)"
                         R"("station_name":"RAI \"1\"","radiotext":"text",)"

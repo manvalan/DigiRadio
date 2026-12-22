@@ -1254,7 +1254,8 @@ add_library(net_api
   ../components/net_api/src/station_tune_endpoint.cpp
   ../components/net_api/src/station_recaller.cpp)
 target_include_directories(net_api PUBLIC ../components/net_api/include)
-target_link_libraries(net_api PUBLIC commands boot_core svc_stations core)
+target_link_libraries(net_api PUBLIC commands boot_core svc_stations core
+  radio_core)
 
 add_executable(json_reader_parse_tests net_api/json_reader_parse_tests.cpp)
 target_link_libraries(json_reader_parse_tests PRIVATE net_api GTest::gtest_main)

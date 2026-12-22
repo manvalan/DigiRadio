@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3317-802D-01B1-DD5F
+// uses-cert: stamp-file GOLD 3508-D2E9-3758-058C
 /// @file
 /// The JSON of the tuner status, member by member in the legacy order.
 
@@ -42,28 +42,30 @@ void addFmSignal(JsonBuilder &fm, const FmSignalView &signal)
 }
 
 /// Adds the list of alternate frequencies when there is one.
-// uses-cert: stamp GOLD C91F-BE5C-A9D7-DA04
-void addAlternates(JsonBuilder &fm, const std::vector<std::uint32_t> &khz)
+// uses-cert: stamp GOLD 6E8E-69B5-92A6-EA0A
+void addAlternates(JsonBuilder &fm, const radio::AfList &alternates)
 {
-    if (khz.empty()) {
+    if (alternates.size() == 0) {
         return;
     }
     JsonArrayBuilder list;
-    for (const std::uint32_t frequency : khz) {
-        list.addSigned(frequency);
+    for (std::size_t i = 0; i < alternates.size(); ++i) {
+        list.addSigned(alternates.at(i).value());
     }
     fm.addArray(keys::kAfKhz, list);
 }
 
 /// Adds what the RDS says.
-// uses-cert: stamp GOLD 8B05-0DD2-77BC-387A
+// uses-cert: stamp GOLD A424-09C6-1F76-D2A0
 void addFmRds(JsonBuilder &fm, const FmRdsView &rds)
 {
     addFilled(fm, keys::kStationName, rds.stationName);
     addFilled(fm, keys::kRadiotext, rds.radiotext);
     addTags(fm, keys::kRtPlus, rds.rtPlus);
-    addKnown(fm, keys::kPi, rds.programId);
-    addAlternates(fm, rds.alternateKhz);
+    addKnown(fm, keys::kPi,
+             rds.programId.transform(
+                 [](radio::RdsProgramId id) { return id.value(); }));
+    addAlternates(fm, rds.alternates);
 }
 
 /// Adds the measures of the DAB signal.
