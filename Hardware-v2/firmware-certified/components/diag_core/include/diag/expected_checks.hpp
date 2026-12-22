@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5E77-B76C-38A6-00F1
+// uses-cert: stamp-file GOLD 2A63-F65E-315D-3A48
 /// @file
 /// Which checks an image needs at this start.
 #pragma once
@@ -13,11 +13,19 @@ namespace diag {
 
 /// The set of checks expected at this start. Only expectedChecks() builds
 /// one, so it is the only place that can leave a check out.
-// uses-cert: stamp GOLD 4A19-CE63-F11D-2592
+// uses-cert: stamp GOLD EF6F-B5D5-C9E5-384D
 class ExpectedChecks {
 public:
     /// True when the check is expected; false for an id outside the list.
     [[nodiscard]] bool contains(PeripheralCheck check) const noexcept;
+
+    /// What the check weighs on the confirm; an id outside the list is
+    /// Required, the strict answer.
+    [[nodiscard]] CheckRole roleOf(PeripheralCheck check) const noexcept;
+
+    /// True when the check is expected and Required: the confirm waits for
+    /// its pass.
+    [[nodiscard]] bool blocksConfirm(PeripheralCheck check) const noexcept;
 
     /// Number of expected checks.
     [[nodiscard]] std::size_t count() const noexcept;

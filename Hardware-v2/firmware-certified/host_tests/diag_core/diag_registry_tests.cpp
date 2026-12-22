@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8072-0C8A-5F7F-1CBA
+// uses-cert: stamp-file GOLD 226E-57F4-BD91-B875
 /// @file
 /// Host tests of the registry of the peripheral checks.
 
@@ -46,22 +46,26 @@ TEST(DiagRegistry, AllPassedIsPassed)
     EXPECT_EQ(filled.registry.summary(), Outcome::Passed);
 }
 
-// uses-cert: stamp GOLD F816-384B-20DA-8A3D
+// uses-cert: stamp GOLD 8F2C-9695-0031-D2A4
 TEST(DiagRegistry, AnyOneMissingCheckIsNotRun)
 {
     for (std::size_t at = 0; at < diag::kPeripheralCheckCount; ++at) {
         const diag_test::FilledRegistry filled{at};
-        EXPECT_EQ(filled.registry.summary(), Outcome::NotRun);
+        EXPECT_EQ(filled.registry.summary(),
+                  at == diag_test::kU7At ? Outcome::Passed
+                                         : Outcome::NotRun);
     }
 }
 
-// uses-cert: stamp GOLD BD3C-E35B-5347-AA88
+// uses-cert: stamp GOLD 992A-C0D7-D0AF-F566
 TEST(DiagRegistry, AnyOneFailedCheckIsFailed)
 {
     for (std::size_t at = 0; at < diag::kPeripheralCheckCount; ++at) {
         diag_test::FilledRegistry filled;
         filled.checks[at].outcome = Outcome::Failed;
-        EXPECT_EQ(filled.registry.summary(), Outcome::Failed);
+        EXPECT_EQ(filled.registry.summary(),
+                  at == diag_test::kU7At ? Outcome::Passed
+                                         : Outcome::Failed);
     }
 }
 
@@ -74,13 +78,14 @@ TEST(DiagRegistry, FailedWinsOverNotRun)
     EXPECT_EQ(filled.registry.summary(), Outcome::Failed);
 }
 
-// uses-cert: stamp GOLD 7030-CF03-7CD4-A62B
+// uses-cert: stamp GOLD 0394-3B6E-B292-5B84
 TEST(DiagRegistry, SummaryReadsEachCheckOnce)
 {
     const diag_test::FilledRegistry filled;
     static_cast<void>(filled.registry.summary());
-    for (const auto& check : filled.checks) {
-        EXPECT_EQ(check.count.reads, 1);
+    for (std::size_t at = 0; at < filled.checks.size(); ++at) {
+        EXPECT_EQ(filled.checks[at].count.reads,
+                  at == diag_test::kU7At ? 0 : 1);
     }
 }
 

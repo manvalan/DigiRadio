@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D8D4-04C3-2FE8-B6FF
+// uses-cert: stamp-file GOLD 3094-4F2A-0834-036D
 /// @file
 /// Fakes shared by the host tests of the peripheral checks.
 #pragma once
@@ -29,6 +29,10 @@ public:
         return core::Instant<core::ms>{core::Delay<core::ms>{uptime}};
     }
 };
+
+/// Position of the check of U7, the informative one, in the expected list.
+inline constexpr auto kU7At =
+    static_cast<std::size_t>(diag::PeripheralCheck::FlashU7);
 
 /// Every check expected, as with a battery declared.
 // uses-cert: stamp GOLD 5B28-59D9-FEC1-DF93

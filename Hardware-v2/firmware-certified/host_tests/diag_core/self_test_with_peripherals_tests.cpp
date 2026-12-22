@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CBCE-089A-F361-8BBA
+// uses-cert: stamp-file GOLD 5F6B-5758-C6A0-A117
 /// @file
 /// Host tests of the peripherals added to the boot self-test, judged by the
 /// real confirm policy.
@@ -182,14 +182,35 @@ TEST(SelfTestWithPeripherals, NotRunStillWaitsAfterThreeWindows)
               boot::ConfirmDecision::Wait);
 }
 
-/// U7 is behind the Si4684: until the radio service has read it, the image
-/// is not confirmed.
-// uses-cert: stamp GOLD 5E04-D427-F2C0-F598
-TEST(SelfTestWithPeripherals, AnUnreadU7HoldsTheConfirm)
+/// U7 is only informative: an image is confirmed without its pass.
+// uses-cert: stamp GOLD DD38-F676-0C70-7D92
+TEST(SelfTestWithPeripherals, AnUnreadU7DoesNotHoldTheConfirm)
 {
     diag_test::FilledRegistry filled;
-    constexpr auto kU7 =
-        static_cast<std::size_t>(diag::PeripheralCheck::FlashU7);
-    filled.checks[kU7].outcome = Outcome::NotRun;
-    EXPECT_EQ(decisionFor(filled.registry), boot::ConfirmDecision::Wait);
+    filled.checks[diag_test::kU7At].outcome = Outcome::NotRun;
+    EXPECT_EQ(decisionFor(filled.registry), boot::ConfirmDecision::Confirm);
+}
+
+/// A failed U7 is reported by diag and leaves the confirm alone.
+// uses-cert: stamp GOLD AB1B-8A1F-16D5-E99A
+TEST(SelfTestWithPeripherals, AFailedU7DoesNotHoldTheConfirm)
+{
+    diag_test::FilledRegistry filled;
+    filled.checks[diag_test::kU7At].outcome = Outcome::Failed;
+    EXPECT_EQ(decisionFor(filled.registry), boot::ConfirmDecision::Confirm);
+}
+
+/// Every other check, failed alone, keeps the image unconfirmed.
+// uses-cert: stamp GOLD 2705-FF04-5AAB-FB8A
+TEST(SelfTestWithPeripherals, AnyOtherFailedCheckIsNotConfirmed)
+{
+    for (std::size_t at = 0; at < diag::kPeripheralCheckCount; ++at) {
+        if (at == diag_test::kU7At) {
+            continue;
+        }
+        diag_test::FilledRegistry filled;
+        filled.checks[at].outcome = Outcome::Failed;
+        EXPECT_EQ(decisionFor(filled.registry), boot::ConfirmDecision::Wait)
+            << diag::kPeripheralCheckNames[at];
+    }
 }
