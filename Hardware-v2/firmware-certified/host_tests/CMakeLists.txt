@@ -315,7 +315,8 @@ add_library(boot_shell_logic
   ../components/boot_shell/src/periodic_task.cpp
   ../components/boot_shell/src/health_bridge.cpp
   ../components/boot_shell/src/network_stack.cpp
-  ../components/boot_shell/src/deferred_restart.cpp)
+  ../components/boot_shell/src/deferred_restart.cpp
+  ../components/boot_shell/src/station_mode.cpp)
 target_include_directories(boot_shell_logic PUBLIC
   ../components/boot_shell/include)
 target_link_libraries(boot_shell_logic PUBLIC boot_core)
@@ -399,6 +400,11 @@ add_executable(wifi_station_tests boot_shell/wifi_station_tests.cpp)
 target_link_libraries(wifi_station_tests PRIVATE boot_shell_fakes
   GTest::gtest_main)
 add_test(NAME wifi_station_tests COMMAND wifi_station_tests)
+
+add_executable(station_mode_tests boot_shell/station_mode_tests.cpp)
+target_link_libraries(station_mode_tests PRIVATE boot_shell_logic
+  GTest::gtest_main)
+add_test(NAME station_mode_tests COMMAND station_mode_tests)
 
 add_executable(http_server_tests boot_shell/http_server_tests.cpp)
 target_link_libraries(http_server_tests PRIVATE boot_shell_fakes

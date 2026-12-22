@@ -22,13 +22,13 @@
   "level": "gold",
   "summary": {
     "module": {
-      "gold": 2296
+      "gold": 2299
     },
     "class": {
       "gold": 2396
     },
     "function": {
-      "gold": 9390
+      "gold": 9398
     }
   },
   "failures": {},
@@ -32568,11 +32568,11 @@
       "language": "cpp",
       "lines": [
         2,
-        38
+        39
       ],
-      "sha256": "124331624890cace2ddf4982b9ba6d953e12b8fbbca6dd35ca81855930380521",
+      "sha256": "ace9178897126487dd4df45b97bc9e91622b5eb5055784e5d2f71cbef46b327f",
       "metrics": {
-        "length_lines": 36,
+        "length_lines": 37,
         "max_line_width": 77,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -32583,7 +32583,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "7C21-55B2-FCDA-1A8B",
+      "stamp": "7367-F386-4EBB-A6D8",
       "children": [
         {
           "kind": "class",
@@ -32592,13 +32592,13 @@
           "language": "cpp",
           "lines": [
             18,
-            36
+            37
           ],
-          "sha256": "8c8985e35f70d498aa2050a1927fe52500bd8135b9d7f436b20af3d855640526",
+          "sha256": "442d4ae67376f8d43f6fbcfa978acd6a5356942f05f6e693998f98ed9f536428",
           "metrics": {
             "field_count": 0,
             "method_count": 5,
-            "length_lines": 19,
+            "length_lines": 20,
             "has_docstring": true,
             "is_public": true,
             "undocumented_public_members": 0,
@@ -32608,7 +32608,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "7A5B-8D4C-8C47-E9C9",
+          "stamp": "FD1A-1EC8-499F-3056",
           "children": []
         }
       ]
@@ -33293,6 +33293,31 @@
       "level": "gold",
       "certified": true,
       "stamp": "520D-3C5F-994D-40F2",
+      "children": []
+    },
+    {
+      "kind": "module",
+      "name": "components/boot_shell/include/boot_shell/station_mode.hpp",
+      "path": "components/boot_shell/include/boot_shell/station_mode.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        26
+      ],
+      "sha256": "c3a959cf8d4aa76918f49fba1f75a65766bfad76f59b9fa34c4ac86fea3a35a7",
+      "metrics": {
+        "length_lines": 25,
+        "max_line_width": 74,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "62FA-C58C-6676-31D5",
       "children": []
     },
     {
@@ -39821,12 +39846,12 @@
       "language": "cpp",
       "lines": [
         2,
-        130
+        163
       ],
-      "sha256": "e84937cb3d04463279704ac1e600bb2d8a9cd1f64944456a4829e577f39b45a5",
+      "sha256": "759d7d0c89c082cb613dc6c2033dbed6892dbc4f48fc0f0c2f3f2b350559086a",
       "metrics": {
-        "length_lines": 121,
-        "max_line_width": 77,
+        "length_lines": 155,
+        "max_line_width": 78,
         "todo_count": 0,
         "magic_numbers": 0,
         "mutable_globals": 0,
@@ -39836,7 +39861,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "308F-CCCF-1751-510F",
+      "stamp": "BAC7-95D9-5A01-4528",
       "children": [
         {
           "kind": "function",
@@ -39844,8 +39869,8 @@
           "path": "components/boot_shell/src/idf_wifi_api.cpp",
           "language": "cpp",
           "lines": [
-            34,
-            43
+            36,
+            45
           ],
           "sha256": "ebf0411a6cfcedabed7171c4a42e14a97adbd60d73d1f8bd4121e272166155d2",
           "metrics": {
@@ -39875,26 +39900,26 @@
         },
         {
           "kind": "function",
-          "name": "boot_shell::startRadio",
+          "name": "boot_shell::heldMode",
           "path": "components/boot_shell/src/idf_wifi_api.cpp",
           "language": "cpp",
           "lines": [
-            47,
-            58
+            49,
+            62
           ],
-          "sha256": "ffcb9aca426567f8e2f30b94ddaa6a679f5fcd03161201105447d75b90985fa1",
+          "sha256": "68bb993be1060016f211852fe08a0864324e82b9a16eee739261b57d3c19b133",
           "metrics": {
-            "cyclomatic_complexity": 3,
+            "cyclomatic_complexity": 4,
             "parameter_count": 0,
-            "length_lines": 12,
-            "max_line_width": 68,
+            "length_lines": 14,
+            "max_line_width": 48,
             "generic_name": false,
             "swallowed_errors": 0,
             "magic_numbers": 0,
             "max_nesting": 1,
-            "return_count": 3,
+            "return_count": 4,
             "boolean_parameters": 0,
-            "activated_objects": 2,
+            "activated_objects": 1,
             "global_statements": 0,
             "mixes_command_and_query": false,
             "has_docstring": true,
@@ -39905,7 +39930,112 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "F24A-F192-A354-84CC",
+          "stamp": "398E-F09A-B2E4-45C0",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "boot_shell::initDriver",
+          "path": "components/boot_shell/src/idf_wifi_api.cpp",
+          "language": "cpp",
+          "lines": [
+            65,
+            69
+          ],
+          "sha256": "99798bb50cfecdb0d22c16c309697d4046dfe35e63247917e7fbb849240345ed",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 0,
+            "length_lines": 5,
+            "max_line_width": 63,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "F8E3-A52E-DD77-D306",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "boot_shell::startInMode",
+          "path": "components/boot_shell/src/idf_wifi_api.cpp",
+          "language": "cpp",
+          "lines": [
+            73,
+            82
+          ],
+          "sha256": "529bc7013a143b2b29e18a8dae6168f84daa83ab610a9f8d3cef20b61dfec911",
+          "metrics": {
+            "cyclomatic_complexity": 3,
+            "parameter_count": 1,
+            "length_lines": 10,
+            "max_line_width": 71,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 2,
+            "boolean_parameters": 0,
+            "activated_objects": 4,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "A457-E238-6B4B-74E5",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "boot_shell::startRadio",
+          "path": "components/boot_shell/src/idf_wifi_api.cpp",
+          "language": "cpp",
+          "lines": [
+            85,
+            91
+          ],
+          "sha256": "939a1e2ae7c3cb1d6ebbbe5e607c5307390eb2dfd55785605dcd52b472f62f6d",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 0,
+            "length_lines": 7,
+            "max_line_width": 78,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 2,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "E76A-8841-9490-4995",
           "children": []
         },
         {
@@ -39914,8 +40044,8 @@
           "path": "components/boot_shell/src/idf_wifi_api.cpp",
           "language": "cpp",
           "lines": [
-            64,
-            76
+            97,
+            109
           ],
           "sha256": "54d4c3a6f8c2d94fff614d2a7d14cfe9c523a482cf8b48b6c654952763579363",
           "metrics": {
@@ -39949,10 +40079,10 @@
           "path": "components/boot_shell/src/idf_wifi_api.cpp",
           "language": "cpp",
           "lines": [
-            81,
-            128
+            114,
+            161
           ],
-          "sha256": "979455a4235c97b83e10e5e297e3ad1c8bf658ac02676a9f8d683ddc7022cfad",
+          "sha256": "2bc83097dfe0c28cdbf86d25970ee9eff7415484c04e9f911db996be2feacc5d",
           "metrics": {
             "length_lines": 44
           },
@@ -39960,7 +40090,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "3478-7C9F-C7C0-4FEC",
+          "stamp": "07CC-B02F-B4E1-2E5B",
           "children": [
             {
               "kind": "function",
@@ -39968,10 +40098,10 @@
               "path": "components/boot_shell/src/idf_wifi_api.cpp",
               "language": "cpp",
               "lines": [
-                81,
-                84
+                114,
+                117
               ],
-              "sha256": "f86bef617d98e6617b30edcb111119d2406a3732527b79fb48c520b8a8af839e",
+              "sha256": "72f236e405eb04743a2919b46c89acfe10331722d1eea36b04e57252f5997f33",
               "metrics": {
                 "cyclomatic_complexity": 1,
                 "parameter_count": 0,
@@ -39994,7 +40124,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "FFD7-B302-7FBF-6B8B",
+              "stamp": "18D1-7073-8474-2108",
               "children": []
             },
             {
@@ -40003,10 +40133,10 @@
               "path": "components/boot_shell/src/idf_wifi_api.cpp",
               "language": "cpp",
               "lines": [
-                87,
-                90
+                120,
+                123
               ],
-              "sha256": "a007c0813ecac9b18fc166cd4417eae0423a575b7b44b9b0abbb6d96d4eeb0ed",
+              "sha256": "31bf54827c747badc829169c9355f5fc764170b7bf87a43db20f2a5eaef8abce",
               "metrics": {
                 "cyclomatic_complexity": 1,
                 "parameter_count": 1,
@@ -40029,7 +40159,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "C726-0223-D44F-01BD",
+              "stamp": "9B66-35E2-B5C1-5BA0",
               "children": []
             },
             {
@@ -40038,10 +40168,10 @@
               "path": "components/boot_shell/src/idf_wifi_api.cpp",
               "language": "cpp",
               "lines": [
-                93,
-                104
+                126,
+                137
               ],
-              "sha256": "cec463233c862b23488c07e51cfd8b35ccf92e5a1a4672dcf851634e21cedbff",
+              "sha256": "e0d0eadaf6f6c90388411475a24c28cd6a87f0ba00d839809ac2bb2f43095757",
               "metrics": {
                 "cyclomatic_complexity": 2,
                 "parameter_count": 2,
@@ -40064,7 +40194,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "0D60-A5BB-C1A2-D78A",
+              "stamp": "91B5-012E-1EC7-97A1",
               "children": []
             },
             {
@@ -40073,10 +40203,10 @@
               "path": "components/boot_shell/src/idf_wifi_api.cpp",
               "language": "cpp",
               "lines": [
-                107,
-                113
+                140,
+                146
               ],
-              "sha256": "373bc78b31eb8e3db21c2c20c644ec41a052e2b2a1f2e5d156d0f250bbf077b7",
+              "sha256": "99105b86509c250103d49e9d40b3d268ab18383ea6ad7558d8771e80362859e4",
               "metrics": {
                 "cyclomatic_complexity": 2,
                 "parameter_count": 0,
@@ -40099,7 +40229,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "6EB8-D400-D7AF-C22E",
+              "stamp": "C01D-19B2-84D8-7127",
               "children": []
             },
             {
@@ -40108,10 +40238,10 @@
               "path": "components/boot_shell/src/idf_wifi_api.cpp",
               "language": "cpp",
               "lines": [
-                116,
-                128
+                149,
+                161
               ],
-              "sha256": "c03f2a5edef999b6dac716bcd43f22b6c50f1faa68c29c4cbad5e632f5859237",
+              "sha256": "529c6ea0f7b99107a70077abc13669d6599b29c0d5768322b29aba573a787a1c",
               "metrics": {
                 "cyclomatic_complexity": 4,
                 "parameter_count": 0,
@@ -40134,7 +40264,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "4642-054C-BAB9-0471",
+              "stamp": "7EC1-D24E-CC9F-25C8",
               "children": []
             }
           ]
@@ -42499,6 +42629,67 @@
               "children": []
             }
           ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/boot_shell/src/station_mode.cpp",
+      "path": "components/boot_shell/src/station_mode.cpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        18
+      ],
+      "sha256": "e5c81f85b92e19d147acbf890059e197e35620dedaae014ec5b43461d140b8b2",
+      "metrics": {
+        "length_lines": 16,
+        "max_line_width": 75,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "6DE0-8B20-512A-3622",
+      "children": [
+        {
+          "kind": "function",
+          "name": "boot_shell::stationModeFor",
+          "path": "components/boot_shell/src/station_mode.cpp",
+          "language": "cpp",
+          "lines": [
+            10,
+            16
+          ],
+          "sha256": "5f42760f6253bfbd0018201f88f761178a8497d283a2f46cac3e1d6c5788f931",
+          "metrics": {
+            "cyclomatic_complexity": 3,
+            "parameter_count": 1,
+            "length_lines": 7,
+            "max_line_width": 75,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "0540-552F-94DF-6EEA",
+          "children": []
         }
       ]
     },
@@ -275334,6 +275525,172 @@
     },
     {
       "kind": "module",
+      "name": "host_tests/boot_shell/station_mode_tests.cpp",
+      "path": "host_tests/boot_shell/station_mode_tests.cpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        39
+      ],
+      "sha256": "29e88d0a9a391a82170c2e1c60ba10977012358f7ea3d29ea666b01f6096f6c5",
+      "metrics": {
+        "length_lines": 34,
+        "max_line_width": 72,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "A2C3-8759-EDF8-8EAD",
+      "children": [
+        {
+          "kind": "function",
+          "name": "TEST(StationMode,WithNoModeTheRadioIsAStation)",
+          "path": "host_tests/boot_shell/station_mode_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            16,
+            19
+          ],
+          "sha256": "b3f85a4120b3311bb9eb0bf29430f83428499d3ab8aaab8475b02489780d96e6",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 4,
+            "max_line_width": 67,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "39FC-17B5-C6BF-9C29",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(StationMode,AStationStaysAStation)",
+          "path": "host_tests/boot_shell/station_mode_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            22,
+            25
+          ],
+          "sha256": "32e3bda3c2a30ac3b6694dff8d31cc8a621ce7242faa0bdb428ddc7789d20ebc",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 4,
+            "max_line_width": 70,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "BE5A-360E-CA7C-A8CB",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(StationMode,AnAccessPointGainsTheStation)",
+          "path": "host_tests/boot_shell/station_mode_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            28,
+            32
+          ],
+          "sha256": "08c62694b96f4059d6868eb9a33c6d8d2c2257fdd9e5b1ad1336d1e4ac951a97",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 5,
+            "max_line_width": 53,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "9D99-9876-67D4-ABF3",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(StationMode,AccessPointAndStationStayBoth)",
+          "path": "host_tests/boot_shell/station_mode_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            35,
+            39
+          ],
+          "sha256": "7b48045f93a271fabc243d920d8babd4b284bc380037dec3cd121aacd856a21a",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 5,
+            "max_line_width": 63,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "B259-8C56-8C26-E24F",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "host_tests/boot_shell/wifi_config_field_tests.cpp",
       "path": "host_tests/boot_shell/wifi_config_field_tests.cpp",
       "language": "cpp",
@@ -450940,5 +451297,5 @@
       ]
     }
   ],
-  "certificate_id": "D67F-4914-37BB-CDD5"
+  "certificate_id": "3BA2-AC28-517C-5564"
 }
