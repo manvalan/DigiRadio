@@ -3268,7 +3268,8 @@ add_executable(audio_test_tests
   audio_test/esp32_line_tests.cpp
   audio_test/toslink_line_tests.cpp
   audio_test/runner_tests.cpp
-  audio_test/job_tests.cpp)
+  audio_test/job_tests.cpp
+  audio_test/restore_tests.cpp)
 target_include_directories(audio_test_tests PRIVATE
   ${CMAKE_CURRENT_SOURCE_DIR}/audio_test)
 target_link_libraries(audio_test_tests PRIVATE audio_test GTest::gtest_main)

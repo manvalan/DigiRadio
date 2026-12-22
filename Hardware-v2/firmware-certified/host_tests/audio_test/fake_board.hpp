@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0758-6EA2-408D-C51F
+// uses-cert: stamp-file GOLD 6531-E34C-45CF-F55A
 /// @file
 /// A radio made of fakes of every port of the audio test. The meters read
 /// what the fake sources really play, so a test checks the order of the
@@ -125,8 +125,24 @@ struct ProbeScript {
     std::function<void()> onArm = [] {};
 };
 
+/// A TEST_SELECT that does not go back to pink noise, which only the
+/// restore of a test ever asks, and what the reload does about it.
+// uses-cert: stamp GOLD 8A22-778F-B8A6-7B9E
+struct SignalFault {
+    /// Restores still to be refused.
+    std::size_t refusals = 0;
+    /// Set to have the reload refused.
+    bool reloadRefused = false;
+    /// Looks at the program before it is ready.
+    mutable std::size_t loadingLooks = 0;
+    /// Reloads asked.
+    int reloads = 0;
+    /// The speaker when the reload was asked.
+    std::optional<dsp::MuteState> speakerAtReload{};
+};
+
 /// The DSP: its meters follow the sound.
-// uses-cert: stamp GOLD 37B0-218E-2D0B-7A0E
+// uses-cert: stamp GOLD 9BAE-0A35-690E-2FD7
 class FakeLineProbe final : public dsp::IDspLineProbe {
 public:
     /// Listens to the sound.
@@ -135,6 +151,8 @@ public:
 
     /// What the test makes go wrong or change.
     ProbeScript script;
+    /// The stuck signal, none unless a test sets it.
+    SignalFault fault;
     /// Measures armed, in order.
     std::vector<dsp::ProbeRequest> asked;
 
@@ -150,12 +168,13 @@ public:
             sound_.volume, sound_.output, sound_.signal};
     }
 
-    /// Ready unless told to refuse.
-    // uses-cert: stamp GOLD 4C63-28EF-C0AC-A5AA
+    /// Ready once the looks of a reload are spent.
+    // uses-cert: stamp GOLD C2D4-9592-D7F7-6E9C
     std::expected<void, dsp::DspBlocked> programReady() const override
     {
-        if (script.blocked) {
-            return std::unexpected(*script.blocked);
+        if (fault.loadingLooks > 0) {
+            --fault.loadingLooks;
+            return std::unexpected(dsp::DspBlocked::Loading);
         }
         return {};
     }
@@ -195,10 +214,14 @@ public:
     }
 
     /// Changes what plays.
-    // uses-cert: stamp GOLD 580A-03FE-BDA4-1972
+    // uses-cert: stamp GOLD 1EB8-F048-8CE7-2C54
     std::expected<void, dsp::ProbeError> setTestSignal(
         dsp::TestSignal signal) override
     {
+        if (signal == dsp::TestSignal::Pink && fault.refusals > 0) {
+            --fault.refusals;
+            return std::unexpected(dsp::ProbeError::Dsp);
+        }
         return change([this, signal] { sound_.signal = signal; });
     }
 
@@ -210,11 +233,21 @@ public:
         return change([this, state] { sound_.output = state; });
     }
 
-    /// Counts the reload.
-    // uses-cert: stamp GOLD C4D8-4A90-859F-75FD
+    /// A download: everything as the program ships it, and silent.
+    // uses-cert: stamp GOLD A36D-687E-72F9-44F5
     std::expected<void, dsp::ProbeError> reloadProgram() override
     {
-        return change([] {});
+        ++fault.reloads;
+        fault.speakerAtReload = sound_.output;
+        if (fault.reloadRefused) {
+            return std::unexpected(dsp::ProbeError::Dsp);
+        }
+        return change([this] {
+            fault.refusals = 0;
+            sound_.signal = dsp::TestSignal::Programme;
+            sound_.output = dsp::MuteState::Passing;
+            sound_.volume = kSilentVolume;
+        });
     }
 
 private:

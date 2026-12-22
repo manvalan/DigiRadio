@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 873A-86EF-1C9C-52D3
+// uses-cert: stamp-file GOLD BF91-1B26-A245-62AE
 /// @file
 /// Values of the audio test tests. Values only.
 #pragma once
@@ -28,6 +28,13 @@ constexpr core::Level<core::ddBFS> kHeardTone{-200};
 /// A volume a test starts from, other than kUserVolume.
 constexpr core::VolumeLevel kOtherVolume =
     core::VolumeLevel::fixed(core::Level<core::ddB>{-550});
+/// The quietest volume, as a downloaded program holds it.
+constexpr core::VolumeLevel kSilentVolume =
+    core::VolumeLevel::fixed(core::Level<core::ddB>{-800});
+/// A signal that no retry puts back.
+constexpr std::size_t kStuckForGood = 1000;
+/// Looks at a program that takes a while to come back.
+constexpr std::size_t kSomeLooks = 3;
 /// More than the whole test may take.
 constexpr core::Delay<core::ms> kTooLong{31000};
 /// Meters armed by a run with every line: two, two, two and none.

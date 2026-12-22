@@ -15,7 +15,7 @@ namespace atest {
 /// It never switches the analog supply or the Bluetooth module on, and
 /// writes nothing persistent. run() blocks for several seconds: it belongs
 /// on a task that may wait, never the DSP or the radio task.
-// uses-cert: stamp GOLD 837C-D5DC-1410-BCDD
+// uses-cert: stamp GOLD EF4C-4E1D-8660-6371
 class AudioTestRunner {
 public:
     /// What the ports refer to must outlive the runner.

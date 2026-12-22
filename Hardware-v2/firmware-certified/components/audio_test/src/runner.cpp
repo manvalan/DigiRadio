@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B62D-2C28-6339-4481
+// uses-cert: stamp-file GOLD 29FE-E868-BEAC-0BC3
 /// @file
 /// The whole audio test.
 
@@ -32,13 +32,13 @@ bool cutShort(const LineResult& line)
 }
 
 /// The verdict on the lines and the restore.
-// uses-cert: stamp GOLD 1D93-AB0C-77CF-5560
+// uses-cert: stamp GOLD 5F4D-F905-4579-5439
 Overall overallOf(const AudioTestReport& report)
 {
     if (std::ranges::any_of(report.lines, cutShort)) {
         return Overall::Aborted;
     }
-    const bool failed = report.restore == Restore::Failed
+    const bool failed = report.restore != Restore::Done
         || std::ranges::any_of(report.lines, [](const LineResult& line) {
                return std::holds_alternative<LineFail>(line);
            });
@@ -89,7 +89,7 @@ std::optional<Refusal> AudioTestRunner::chipRefusal() const
         : Refusal::DspUnavailable;
 }
 
-// uses-cert: stamp GOLD BBF6-6526-B425-81A4
+// uses-cert: stamp GOLD 639B-9A0A-372E-3134
 AudioTestReport AudioTestRunner::run()
 {
     AudioTestReport report;
@@ -98,7 +98,7 @@ AudioTestReport AudioTestRunner::run()
     const auto point = ports_.bench.dsp.restorePoint();
     if (!report.refused && point) {
         {
-            const RestoreGuard back{ports_.bench, *point, report.restore};
+            const RestoreGuard back{ports_, *point, report.restore};
             tryLines(report);
         }
         report.overall = overallOf(report);

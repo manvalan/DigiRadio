@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 602C-BDDB-DD46-32A6
+// uses-cert: stamp-file GOLD 44FC-CB7E-38B2-B62B
 /// @file
 /// What the audio test says of each line and of the whole.
 #pragma once
@@ -95,7 +95,15 @@ using LineResult = std::variant<LinePass, LineFail, LineNotRun>;
 enum class Overall : std::uint8_t { Pass, PassWithNotRun, Fail, Aborted };
 
 /// Whether what the test changed was put back.
-enum class Restore : std::uint8_t { Done, Failed };
+enum class Restore : std::uint8_t {
+    Done,
+    /// Something is not as it was.
+    Failed,
+    /// A DSP fault: the test signal could not be put back, not even by
+    /// downloading the program again, and the speaker is left muted. It is
+    /// not the mute of the user.
+    MutedWithFault,
+};
 
 /// Why the test was not admitted: nothing was touched.
 enum class Refusal : std::uint8_t {

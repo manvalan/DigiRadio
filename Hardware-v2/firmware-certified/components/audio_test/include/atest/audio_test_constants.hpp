@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F565-472A-D955-32EB
+// uses-cert: stamp-file GOLD BE5A-A556-B078-0C9C
 /// @file
 /// Times, levels and tones of the audio test. Values only.
 #pragma once
@@ -18,6 +18,13 @@ constexpr std::size_t kAudioLineCount = 5;
 
 /// Time after which the test gives up the lines not yet tried.
 constexpr core::Delay<core::ms> kWholeTestTimeout{30000};
+
+/// Times the restore of the test signal is tried again.
+constexpr std::size_t kRestoreRetries = 2;
+/// Longest wait for a program downloaded again, and the time between two
+/// looks.
+constexpr core::Delay<core::ms> kReloadBudget{5000};
+constexpr core::Delay<core::ms> kReloadPoll{100};
 
 /// Wait after the source or its tone changes.
 constexpr core::Delay<core::ms> kSettleAfterSource{1000};

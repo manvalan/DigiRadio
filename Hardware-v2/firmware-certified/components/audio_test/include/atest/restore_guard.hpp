@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A82F-56E4-54C1-496E
+// uses-cert: stamp-file GOLD 4950-8424-BA67-80B8
 /// @file
 /// Puts the DSP back however the test ends.
 #pragma once
@@ -9,16 +9,18 @@
 namespace atest {
 
 /// Restores the test signal, the volume and the output mute when it goes out
-/// of scope, and says whether all three were restored. The signal goes
-/// first: while a tone cannot be stopped, the volume is left low.
-// uses-cert: stamp GOLD 035F-458E-4908-1869
+/// of scope, and says how it went. The signal goes first and is tried again;
+/// while it cannot be put back the speaker is muted and the DSP program is
+/// downloaded again, once. Without the analog supply nothing is reloaded:
+/// the chip does it by itself at the next power-up.
+// uses-cert: stamp GOLD CDAE-6CA2-0ACE-2E3B
 class RestoreGuard {
 public:
     /// Everything must outlive the guard.
-    // uses-cert: stamp GOLD 863D-2BA8-FBA1-36C8
-    RestoreGuard(const Bench& bench, const dsp::DspRestorePoint& point,
-        Restore& outcome) noexcept
-        : bench_(bench), point_(point), outcome_(outcome) {}
+    // uses-cert: stamp GOLD D1A7-37D0-FE56-2E80
+    RestoreGuard(const AudioTestPorts& ports,
+        const dsp::DspRestorePoint& point, Restore& outcome) noexcept
+        : ports_(ports), point_(point), outcome_(outcome) {}
 
     /// Restores.
     ~RestoreGuard();
@@ -27,7 +29,7 @@ public:
     RestoreGuard& operator=(const RestoreGuard&) = delete;
 
 private:
-    const Bench& bench_;
+    const AudioTestPorts& ports_;
     dsp::DspRestorePoint point_;
     Restore& outcome_;
 };
