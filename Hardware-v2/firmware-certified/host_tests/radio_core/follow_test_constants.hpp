@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C061-6669-69FE-A616
+// uses-cert: stamp-file GOLD F2F8-626C-6665-23AC
 /// @file
 /// Values of the tests of service following, written by hand.
 #pragma once
@@ -24,5 +24,31 @@ constexpr std::uint16_t kOtherUnits = 10000;
 constexpr std::size_t kHomeChannel = 5;
 constexpr std::size_t kAwayChannel = 10;
 constexpr std::uint32_t kAbsentSid = 0x9999;
+
+}  // namespace radio_test
+namespace radio_test {
+
+/// PI of the user's station and of another programme.
+constexpr std::uint16_t kHomePi = 0x5201;
+constexpr std::uint16_t kForeignPi = 0x5999;
+
+/// AF codes of 99.0 and 100.0 MHz in one block: (kHz - 87500) / 100.
+constexpr std::uint16_t kAfBoth = 0x737D;
+
+/// Strengths in dBuV: weak station, too little gain, a good alternative.
+constexpr std::uint8_t kWeakLevel = 9;
+constexpr std::uint8_t kSmallGainLevel = 13;
+constexpr std::uint8_t kGoodLevel = 30;
+constexpr std::uint8_t kBestLevel = 40;
+
+/// Turns enough to end any search.
+constexpr std::size_t kSearchTurns = 20;
+
+}  // namespace radio_test
+
+namespace radio_test {
+
+/// AUDIO_MUTE with both channels muted.
+constexpr std::uint8_t kMutedValue = 3;
 
 }  // namespace radio_test

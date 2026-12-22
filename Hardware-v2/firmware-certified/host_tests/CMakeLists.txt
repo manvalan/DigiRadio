@@ -963,6 +963,11 @@ add_library(radio_core
   ../components/radio_core/src/dab_link_store.cpp
   ../components/radio_core/src/dab_link_reader.cpp
   ../components/radio_core/src/follow_desk.cpp
+  ../components/radio_core/src/hunt_gate.cpp
+  ../components/radio_core/src/fm_follow_policy.cpp
+  ../components/radio_core/src/fm_station_identity.cpp
+  ../components/radio_core/src/fm_hunt.cpp
+  ../components/radio_core/src/fm_following.cpp
   ../components/radio_core/src/fm_frequency.cpp
   ../components/radio_core/src/fm_command.cpp
   ../components/radio_core/src/fm_signal.cpp
@@ -1091,6 +1096,11 @@ add_executable(follow_desk_tests radio_core/follow_desk_tests.cpp)
 target_include_directories(follow_desk_tests PRIVATE radio_core)
 target_link_libraries(follow_desk_tests PRIVATE radio_core GTest::gtest_main)
 add_test(NAME follow_desk_tests COMMAND follow_desk_tests)
+
+add_executable(fm_following_tests radio_core/fm_following_tests.cpp)
+target_include_directories(fm_following_tests PRIVATE radio_core)
+target_link_libraries(fm_following_tests PRIVATE radio_core GTest::gtest_main)
+add_test(NAME fm_following_tests COMMAND fm_following_tests)
 
 add_executable(dab_service_list_tests radio_core/dab_service_list_tests.cpp)
 target_include_directories(dab_service_list_tests PRIVATE radio_core)
