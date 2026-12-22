@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CEA1-D252-7C52-F128
+// uses-cert: stamp-file GOLD 7F8F-CB84-D0D1-BF8F
 /// @file
 /// The tuner port over the queue of the radio task.
 
@@ -27,12 +27,13 @@ std::expected<radio::AntennaCapacitor, api::PortFailure> capacitorOf(
 }
 
 /// The command of a tune; Rejected outside the plan of its band.
-// uses-cert: stamp GOLD BC40-D28E-180C-9DB6
+// uses-cert: stamp GOLD F291-8D87-D881-0A19
 std::expected<radio::RadioCommand, api::PortFailure> tuneCommandOf(
     const api::TuneRequest& request, radio::AntennaCapacitor capacitor)
 {
     if (request.band == api::TunerBand::Fm) {
-        const auto fm = radio::FmFrequency::fromKHz(request.frequencyKhz);
+        const auto fm = radio::FmFrequency::make(core::Frequency<core::kHz>{
+            static_cast<std::int32_t>(request.frequencyKhz)});
         if (!fm) {
             return std::unexpected(api::PortFailure::Rejected);
         }

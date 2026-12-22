@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6109-DDD0-B365-4125
+// uses-cert: stamp-file GOLD B932-1C09-A23F-436E
 /// @file
 /// The calibration views and commands.
 
@@ -19,12 +19,11 @@ static_assert(api::kCrystalBiasSettingMax == radio::kCrystalBiasMax &&
 namespace {
 
 /// The FM frequency of a value in kHz; Rejected outside the band.
-// uses-cert: stamp GOLD D029-828A-A341-8DF7
+// uses-cert: stamp GOLD 178F-C596-4796-FFA5
 std::expected<radio::FmFrequency, api::CalibrationFailure> stationOf(
     core::Frequency<core::kHz> khz)
 {
-    const auto station = radio::FmFrequency::fromKHz(
-        static_cast<std::uint32_t>(khz.value()));
+    const auto station = radio::FmFrequency::make(khz);
     if (!station) {
         return std::unexpected(api::CalibrationFailure::Rejected);
     }

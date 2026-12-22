@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD EAE5-9D57-7F91-85BA
+// uses-cert: stamp-file GOLD 2D41-2B1A-B27B-E1A5
 /// @file
 /// Host tests of the reading of the FM signal quality.
 
@@ -7,6 +7,7 @@
 
 #include <gtest/gtest.h>
 
+#include "fm_test_values.hpp"
 #include "fm_test_constants.hpp"
 #include "radio/fm_signal.hpp"
 
@@ -26,22 +27,23 @@ radio::RadioResult<radio::FmSignal> read(std::span<const std::uint8_t> raw)
 }  // namespace
 
 /// RSSI, SNR and the frequency offset keep their sign.
-// uses-cert: stamp GOLD B19C-36B4-6114-5DBC
+// uses-cert: stamp GOLD AC8A-20A0-4B4F-99ED
 TEST(FmSignal, ReadsSignedFields)
 {
     const auto signal = read(radio_test::kRsqReply);
     ASSERT_TRUE(signal.has_value());
     EXPECT_EQ(signal->rssiDbuv, radio_test::kRsqRssi);
-    EXPECT_EQ(signal->snrDb, radio_test::kRsqSnr);
+    EXPECT_EQ(signal->snr.value(), radio_test::kRsqSnr);
     EXPECT_EQ(signal->freqOffset.value(), radio_test::kRsqOffsetPpm);
     EXPECT_EQ(signal->multipath, radio_test::kRsqMultipath);
-    EXPECT_EQ(signal->frequencyKhz, radio_test::kMidKhz);
+    EXPECT_EQ(signal->frequency,
+              radio_test::kiloHertz(radio_test::kMidKhz));
     EXPECT_TRUE(signal->valid);
     EXPECT_FALSE(signal->afcRail);
 }
 
 /// The AFC rail flag is separate from valid; multipath may be absent.
-// uses-cert: stamp GOLD ACC7-9124-551A-28A7
+// uses-cert: stamp GOLD 0FE2-C043-AABF-B569
 TEST(FmSignal, ReadsFlagsWithoutMultipath)
 {
     const auto signal = read(radio_test::kRsqRailReply);
@@ -50,9 +52,10 @@ TEST(FmSignal, ReadsFlagsWithoutMultipath)
     EXPECT_TRUE(signal->afcRail);
     EXPECT_FALSE(signal->multipath.has_value());
     EXPECT_EQ(signal->rssiDbuv, radio_test::kRailRssi);
-    EXPECT_EQ(signal->snrDb, radio_test::kRailSnr);
+    EXPECT_EQ(signal->snr.value(), radio_test::kRailSnr);
     EXPECT_EQ(signal->freqOffset.value(), radio_test::kRailOffsetPpm);
-    EXPECT_EQ(signal->frequencyKhz, radio_test::kLowKhz);
+    EXPECT_EQ(signal->frequency,
+              radio_test::kiloHertz(radio_test::kLowKhz));
 }
 
 /// A reply that ends before SNR is refused.

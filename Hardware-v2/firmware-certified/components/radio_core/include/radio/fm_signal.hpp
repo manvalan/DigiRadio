@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8C03-6920-2B67-F61A
+// uses-cert: stamp-file GOLD BD51-914D-50FF-D6FE
 /// @file
 /// Signal quality of the tuned FM channel, read from the chip reply.
 #pragma once
@@ -13,12 +13,12 @@
 namespace radio {
 
 /// What FM_RSQ_STATUS says about the tuned channel.
-// uses-cert: stamp GOLD 3D5D-9A8D-5913-9327
+// uses-cert: stamp GOLD AEDF-72FE-89F7-9BD1
 struct FmSignal {
     /// Received signal strength, in dBuV.
     std::int8_t rssiDbuv;
     /// Signal to noise ratio, in dB.
-    std::int8_t snrDb;
+    core::Level<core::dB> snr{0};
     /// Multipath indicator, when the reply is long enough to carry it.
     std::optional<std::uint8_t> multipath;
     /// Frequency offset of the carrier.
@@ -28,7 +28,7 @@ struct FmSignal {
     /// The AFC is at the end of its range.
     bool afcRail;
     /// Frequency the chip is tuned to, in kHz.
-    std::uint32_t frequencyKhz;
+    core::Frequency<core::kHz> frequency{0};
 };
 
 /// Reads a FM_RSQ_STATUS reply. NotReady or CommandRejected as the status

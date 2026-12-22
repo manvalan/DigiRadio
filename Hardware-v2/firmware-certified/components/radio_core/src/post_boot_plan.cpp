@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9A64-C5DD-09E8-2FDE
+// uses-cert: stamp-file GOLD 532F-8F27-9019-C824
 /// @file
 /// Properties the running application of each band is given.
 
@@ -88,7 +88,8 @@ constexpr std::array kAudio{
     DigitalAudioProperties::slavePort(),
     DigitalAudioProperties::format(I2sFrameFormat::Philips24In32),
     DigitalAudioProperties::sampleRate(
-        *AudioSampleRate::make({kBusSampleRateHz})),
+        *AudioSampleRate::make(
+            Hertz{kBusSampleRateHz})),
     DigitalAudioProperties::outputEnable(DigitalOutput::I2sWithIntb),
     DigitalAudioProperties::mute(AudioMute::Unmuted),
     DigitalAudioProperties::channels(AudioChannels::Stereo),

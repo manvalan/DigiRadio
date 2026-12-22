@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CE8B-464A-7843-779B
+// uses-cert: stamp-file GOLD E66B-AB25-D64C-195E
 /// @file
 /// The commands of the calibration on a ServiceRig.
 #pragma once
@@ -8,6 +8,7 @@
 
 #include <gtest/gtest.h>
 
+#include "fm_test_values.hpp"
 #include "calibration_test_constants.hpp"
 #include "service_rig.hpp"
 #include "xtal_record_values.hpp"
@@ -15,10 +16,10 @@
 namespace radio_test {
 
 /// The channel of a test frequency.
-// uses-cert: stamp GOLD 0945-1BC1-61D6-BFBF
+// uses-cert: stamp GOLD BF26-E0A5-CB4F-ACB9
 inline radio::FmFrequency station(std::uint32_t khz)
 {
-    return *radio::FmFrequency::fromKHz(khz);
+    return *radio_test::fmAt(khz);
 }
 
 /// A measure on the first station, and on the second when given.

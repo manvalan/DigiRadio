@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 502C-CF44-0315-6553
+// uses-cert: stamp-file GOLD 1904-22E8-7AA5-42BF
 /// @file
 /// Host tests of the bytes of the FM commands.
 
@@ -8,18 +8,19 @@
 
 #include <gtest/gtest.h>
 
+#include "fm_test_values.hpp"
 #include "fm_test_constants.hpp"
 #include "radio/fm_command.hpp"
 
 namespace {
 
 /// True when tuning to khz gives exactly the expected bytes.
-// uses-cert: stamp GOLD DF65-1DEC-2ED3-57E5
+// uses-cert: stamp GOLD 2448-A629-472B-0E72
 bool tunes(
     std::uint32_t khz,
     const std::array<std::uint8_t, radio_test::kTuneLength>& expected)
 {
-    const auto frequency = radio::FmFrequency::fromKHz(khz);
+    const auto frequency = radio_test::fmAt(khz);
     return frequency.has_value() &&
            std::ranges::equal(radio::fmTuneFreq(*frequency).bytes(),
                               expected);
@@ -49,12 +50,12 @@ TEST(FmCommand, RsqStatusSendsStcAckOnlyWhenAsked)
 }
 
 /// A forced capacitor travels in the ANTCAP bytes.
-// uses-cert: stamp GOLD 1BF9-EFE3-82D2-7983
+// uses-cert: stamp GOLD 64CA-2BEF-81A7-1EF9
 TEST(FmCommand, TuneCarriesTheAntennaCapacitor)
 {
     const auto capacitor =
         radio::AntennaCapacitor::make(radio_test::kForcedAntCap);
-    const auto frequency = radio::FmFrequency::fromKHz(radio_test::kMidKhz);
+    const auto frequency = radio_test::fmAt(radio_test::kMidKhz);
     ASSERT_TRUE(capacitor.has_value() && frequency.has_value());
     EXPECT_TRUE(std::ranges::equal(
         radio::fmTuneFreq(*frequency, *capacitor).bytes(),

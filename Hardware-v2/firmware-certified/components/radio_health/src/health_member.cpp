@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3A6C-C09F-1D15-0643
+// uses-cert: stamp-file GOLD E61C-8E77-6713-6C46
 /// @file
 /// Fields of the "radio" object, in the order the card shows them.
 
@@ -39,12 +39,14 @@ void addSigned(boot::JsonObjectBuilder& json, std::string_view name,
 }
 
 /// Writes the FM measure.
-// uses-cert: stamp GOLD CC99-B938-17A1-B8D3
+// uses-cert: stamp GOLD D164-7A48-D141-AE40
 void addFm(boot::JsonObjectBuilder& json, const radio::FmSignal& fm)
 {
     addSigned(json, kRssiField, fm.rssiDbuv);
-    addSigned(json, kSnrField, fm.snrDb);
-    json.addNumber(kFreqKhzField, fm.frequencyKhz);
+    addSigned(json, kSnrField,
+              static_cast<std::int8_t>(fm.snr.value()));
+    json.addNumber(kFreqKhzField,
+                   static_cast<std::uint64_t>(fm.frequency.value()));
 }
 
 /// Writes the name of the tuned channel, when the plan has that index.

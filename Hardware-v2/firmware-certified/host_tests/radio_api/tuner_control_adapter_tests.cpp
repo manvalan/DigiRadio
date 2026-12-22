@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D651-4417-A8AC-2F31
+// uses-cert: stamp-file GOLD 70F3-E9AA-9449-304C
 /// @file
 /// Host tests of the radio behind the tuner port.
 
@@ -79,7 +79,7 @@ TEST(TunerControlAdapter, readsTheStatusWithoutTheQueue)
     EXPECT_TRUE(rig.queue.commands.empty());
 }
 
-// uses-cert: stamp GOLD 97EC-F984-B8B8-50F3
+// uses-cert: stamp GOLD E1B8-0962-99B2-B099
 TEST(TunerControlAdapter, tunesFmAndAnswersTheStateAfterIt)
 {
     Rig rig;
@@ -91,7 +91,7 @@ TEST(TunerControlAdapter, tunesFmAndAnswersTheStateAfterIt)
     ASSERT_TRUE(status.has_value());
     EXPECT_TRUE(status->booted);
     const auto& sent = std::get<command::TuneFm>(rig.queue.commands.at(0));
-    EXPECT_EQ(sent.frequency.kHz(), radio_api_test::kFmKhz);
+    EXPECT_EQ(sent.frequency.frequency().value(), radio_api_test::kFmKhz);
     EXPECT_EQ(sent.capacitor.chipValue(), 0);
     expectDeadlines(rig, 1, radio_api::kTuneReplyBudget);
 }

@@ -1,9 +1,10 @@
-// uses-cert: stamp-file GOLD 0C10-E953-9CDC-3B4D
+// uses-cert: stamp-file GOLD C721-314C-D93A-A38D
 /// @file
 /// Host tests of the FM tuner.
 
 #include <gtest/gtest.h>
 
+#include "fm_test_values.hpp"
 #include "fm_test_constants.hpp"
 #include "radio/fm_tuner.hpp"
 #include "tuner_rig.hpp"
@@ -26,10 +27,10 @@ struct Rig {
 };
 
 /// The channel of the tests.
-// uses-cert: stamp GOLD 1F98-CDB7-C6B6-3966
+// uses-cert: stamp GOLD 4F43-2FAC-8951-0D92
 radio::FmFrequency midChannel()
 {
-    return *radio::FmFrequency::fromKHz(radio_test::kMidKhz);
+    return *radio_test::fmAt(radio_test::kMidKhz);
 }
 
 /// Replies of a tune that works: clear, tune, STC, RSQ command, RSQ.
@@ -60,7 +61,7 @@ TEST(FmTuner, TuneSendsTheCommandsInOrder)
 }
 
 /// The measure of the tune is what signal() answers.
-// uses-cert: stamp GOLD BA38-BD9B-1BE8-72C6
+// uses-cert: stamp GOLD D0EC-51F7-4365-046B
 TEST(FmTuner, TuneStoresTheSignal)
 {
     Rig rig;
@@ -69,10 +70,11 @@ TEST(FmTuner, TuneStoresTheSignal)
     const auto signal = rig.tuner.signal();
     ASSERT_TRUE(signal.has_value());
     EXPECT_EQ(signal->rssiDbuv, radio_test::kRsqRssi);
-    EXPECT_EQ(signal->snrDb, radio_test::kRsqSnr);
+    EXPECT_EQ(signal->snr.value(), radio_test::kRsqSnr);
     EXPECT_EQ(signal->freqOffset.value(), radio_test::kRsqOffsetPpm);
     EXPECT_EQ(signal->multipath, radio_test::kRsqMultipath);
-    EXPECT_EQ(signal->frequencyKhz, radio_test::kMidKhz);
+    EXPECT_EQ(signal->frequency,
+              radio_test::kiloHertz(radio_test::kMidKhz));
     EXPECT_TRUE(signal->valid);
 }
 

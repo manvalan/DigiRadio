@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F238-93D9-CC33-FE20
+// uses-cert: stamp-file GOLD 85CF-7C85-E19E-0BA6
 /// @file
 /// Host tests of the radio service: boot, analog side and store.
 
@@ -8,6 +8,7 @@
 #include <initializer_list>
 #include <vector>
 
+#include "fm_test_values.hpp"
 #include "radio/post_boot_plan.hpp"
 #include "service_rig.hpp"
 
@@ -28,11 +29,11 @@ void expectError(const radio::CommandStatus& status, radio::RadioError error)
 }
 
 /// The FM command of the tests.
-// uses-cert: stamp GOLD 462B-D617-A9EE-59BA
+// uses-cert: stamp GOLD 5CA2-AD8E-78DD-0691
 radio::RadioCommand tuneFm()
 {
     return radio::command::TuneFm{
-        *radio::FmFrequency::fromKHz(radio_test::kMidKhz)};
+        *radio_test::fmAt(radio_test::kMidKhz)};
 }
 
 /// The DAB command of the tests.
@@ -223,7 +224,7 @@ TEST(RadioService, ADamagedPatchBlocksBothBands)
 }
 
 /// From cold, tuning FM boots FM first and then tunes.
-// uses-cert: stamp GOLD FDA8-8F57-EBDA-2A8F
+// uses-cert: stamp GOLD CF50-D211-5593-9902
 TEST(RadioService, TuneFmFromColdBootsThenTunes)
 {
     ServiceRig rig;
@@ -235,7 +236,8 @@ TEST(RadioService, TuneFmFromColdBootsThenTunes)
                     radio_test::kSeenFmRsq}));
     EXPECT_EQ(status.health.chip.band, radio::RadioBand::Fm);
     ASSERT_TRUE(status.health.fm.has_value());
-    EXPECT_EQ(status.health.fm->frequencyKhz, radio_test::kMidKhz);
+    EXPECT_EQ(status.health.fm->frequency,
+              radio_test::kiloHertz(radio_test::kMidKhz));
     EXPECT_FALSE(status.health.dab.has_value());
 }
 

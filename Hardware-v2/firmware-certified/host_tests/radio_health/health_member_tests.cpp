@@ -1,9 +1,10 @@
-// uses-cert: stamp-file GOLD 651E-ECB0-272F-349D
+// uses-cert: stamp-file GOLD 95BE-A6C7-626E-1D78
 /// @file
 /// Exact text of the "radio" member of the health card.
 
 #include <gtest/gtest.h>
 
+#include "../radio_core/fm_test_values.hpp"
 #include "health_test_constants.hpp"
 #include "radio_health/health_member.hpp"
 
@@ -34,12 +35,15 @@ radio::RadioHealth bootedRadio(const radio::RadioBand band)
 }
 
 /// The FM measure of the sample channel.
-// uses-cert: stamp GOLD 2306-7776-9866-FE91
+// uses-cert: stamp GOLD 48C9-BBD9-A026-705A
 radio::FmSignal sampleFm()
 {
     return radio::FmSignal{.rssiDbuv = radio_test::kSampleFmRssi,
-                           .snrDb = radio_test::kSampleFmSnr,
-                           .frequencyKhz = radio_test::kSampleFmKhz};
+                           .snr =
+                               core::Level<core::dB>{radio_test::kSampleFmSnr},
+                           .frequency =
+                               radio_test::kiloHertz(
+                               radio_test::kSampleFmKhz)};
 }
 
 // uses-cert: stamp GOLD 5F05-CDBA-74D6-1CA9

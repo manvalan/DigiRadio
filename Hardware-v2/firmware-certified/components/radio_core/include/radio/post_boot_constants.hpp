@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5D11-1C39-C34E-8CF0
+// uses-cert: stamp-file GOLD D77E-00C4-99F2-FB13
 /// @file
 /// Settings the plan gives the running application. Source: legacy driver
 /// Si4684Driver.cpp, configureAfterBoot (lines 572 to 733); the values are
@@ -8,6 +8,7 @@
 #include <cstdint>
 
 #include "radio/fm_constants.hpp"
+#include "core/quantity.hpp"
 #include "radio/property_units.hpp"
 
 namespace radio {

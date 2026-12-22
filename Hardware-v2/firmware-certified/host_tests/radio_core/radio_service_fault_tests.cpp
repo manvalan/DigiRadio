@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AF59-F00D-E5F2-C3BF
+// uses-cert: stamp-file GOLD 8097-4757-FA29-4618
 /// @file
 /// Host tests of the radio service when the chip can no longer be talked
 /// to.
@@ -7,6 +7,7 @@
 
 #include <gtest/gtest.h>
 
+#include "fm_test_values.hpp"
 #include "service_rig.hpp"
 
 namespace {
@@ -14,11 +15,11 @@ namespace {
 using radio_test::ServiceRig;
 
 /// The FM command of the tests.
-// uses-cert: stamp GOLD 3F71-687A-0578-A6C3
+// uses-cert: stamp GOLD 8C50-D94C-5082-C5A8
 radio::RadioCommand tuneFm()
 {
     return radio::command::TuneFm{
-        *radio::FmFrequency::fromKHz(radio_test::kMidKhz)};
+        *radio_test::fmAt(radio_test::kMidKhz)};
 }
 
 /// The command failed for this reason and left no booted chip behind.

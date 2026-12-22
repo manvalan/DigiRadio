@@ -1,9 +1,10 @@
-// uses-cert: stamp-file GOLD 11B2-085A-C2B7-6980
+// uses-cert: stamp-file GOLD C711-B1A1-9DB5-0944
 /// @file
 /// Host tests of the views of the radio values.
 
 #include <gtest/gtest.h>
 
+#include "../radio_core/fm_test_values.hpp"
 #include "radio_api/tuner_view_map.hpp"
 #include "radio_api_samples.hpp"
 
@@ -13,7 +14,7 @@ using radio_api::serviceViewsOf;
 using radio_api::statusViewOf;
 
 /// A booted radio on FM with a valid channel.
-// uses-cert: stamp GOLD C151-3017-7085-53AA
+// uses-cert: stamp GOLD DFAD-CEB2-CF21-4059
 radio::RadioHealth fmHealth()
 {
     radio::RadioHealth health{};
@@ -21,10 +22,10 @@ radio::RadioHealth fmHealth()
     health.chip = {radio::RadioBand::Fm, true};
     health.fm = radio::FmSignal{
         .rssiDbuv = radio_api_test::kRssi,
-        .snrDb = radio_api_test::kSnr,
+        .snr = core::Level<core::dB>{radio_api_test::kSnr},
         .freqOffset = core::Deviation<core::ppm>(radio_api_test::kFreqOffPpm),
         .valid = true,
-        .frequencyKhz = radio_api_test::kFmKhz};
+        .frequency = radio_test::kiloHertz(radio_api_test::kFmKhz)};
     return health;
 }
 

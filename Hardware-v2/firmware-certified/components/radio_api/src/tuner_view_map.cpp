@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5768-C64E-B0FB-721F
+// uses-cert: stamp-file GOLD CD4D-8013-E91D-6446
 /// @file
 /// The views of the radio values.
 
@@ -13,13 +13,14 @@ namespace radio_api {
 namespace {
 
 /// The FM part of a measure.
-// uses-cert: stamp GOLD C8E7-5C35-1879-BFAD
+// uses-cert: stamp GOLD 3219-C616-E316-C64A
 api::FmPartView fmPart(const radio::FmSignal& fm)
 {
     api::FmPartView part{};
-    part.signal.frequencyKhz = fm.frequencyKhz;
+    part.signal.frequencyKhz =
+        static_cast<std::uint32_t>(fm.frequency.value());
     part.signal.rssiDbuv = fm.rssiDbuv;
-    part.signal.snrDb = fm.snrDb;
+    part.signal.snrDb = fm.snr.value();
     part.signal.freqOff = fm.freqOffset;
     return part;
 }

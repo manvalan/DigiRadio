@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 54E5-C51D-C86D-0F04
+// uses-cert: stamp-file GOLD 0B96-8F0E-868B-3855
 /// @file
 /// Tests of the pure calculations of the calibration.
 
@@ -16,11 +16,11 @@ namespace {
 using radio_test::kBody;
 
 /// A good reading with that error.
-// uses-cert: stamp GOLD D351-41A5-9FFE-E2C7
+// uses-cert: stamp GOLD CAEC-E579-95FD-CAF6
 radio::FmSignal reading(std::int32_t ppm)
 {
     return radio::FmSignal{.rssiDbuv = radio_test::kGoodRssi,
-                           .snrDb = radio_test::kGoodSnr,
+                           .snr = core::Level<core::dB>{radio_test::kGoodSnr},
                            .freqOffset = core::Deviation<core::ppm>(ppm),
                            .valid = true};
 }
@@ -92,14 +92,14 @@ TEST(EstimateOffset, NeedsEnoughGoodReadings)
     EXPECT_EQ(estimated(onlyGood(radio_test::kEnoughGood)), kBody);
 }
 
-// uses-cert: stamp GOLD 074D-06B8-35DD-C402
+// uses-cert: stamp GOLD DA61-9D1C-30BA-FDD7
 TEST(EstimateOffset, IgnoresReadingsThatCannotBeTrusted)
 {
     auto readings = onlyGood(radio_test::kEnoughGood);
     readings[0].rssiDbuv = radio_test::kWeakRssi;
     EXPECT_EQ(refused(readings), radio::XtalError::WeakSignal);
     readings[0] = reading(kBody);
-    readings[0].snrDb = radio_test::kWeakSnr;
+    readings[0].snr = core::Level<core::dB>{radio_test::kWeakSnr};
     EXPECT_EQ(refused(readings), radio::XtalError::WeakSignal);
 }
 

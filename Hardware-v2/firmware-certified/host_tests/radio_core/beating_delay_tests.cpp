@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CF60-9931-191F-01ED
+// uses-cert: stamp-file GOLD A89D-6DF5-D832-7E72
 /// @file
 /// Host tests of the beating pause: the longest silence of a cold tune.
 
@@ -6,6 +6,7 @@
 
 #include <gtest/gtest.h>
 
+#include "fm_test_values.hpp"
 #include "crystal_values.hpp"
 #include "beating_delay_test_constants.hpp"
 #include "calibration_test_constants.hpp"
@@ -158,7 +159,7 @@ TEST(BeatingDelay, AColdDabTuneNeverStaysSilentForTheTimeout)
     EXPECT_LT(rig.wires.pause.alive.longestMs(), kWatchdogMs);
 }
 
-// uses-cert: stamp GOLD EA6C-52F4-08E2-D121
+// uses-cert: stamp GOLD 35D7-A5A9-78BA-986B
 TEST(BeatingDelay, ACrystalMeasureBeatsDuringItsWaits)
 {
     ColdTune rig;
@@ -166,7 +167,7 @@ TEST(BeatingDelay, ACrystalMeasureBeatsDuringItsWaits)
                                    radio_test::kSteps);
     const auto status = rig.service.handle(radio::command::Calibration{
         radio::command::MeasureCrystal{
-            *radio::FmFrequency::fromKHz(radio_test::kFirstStationKhz),
+            *radio_test::fmAt(radio_test::kFirstStationKhz),
             std::nullopt, radio::ListeningPolicy::Keep}});
     ASSERT_TRUE(status.calibration && status.calibration->has_value());
     EXPECT_GT(rig.bench.time.nowMs(), kWatchdogMs);
