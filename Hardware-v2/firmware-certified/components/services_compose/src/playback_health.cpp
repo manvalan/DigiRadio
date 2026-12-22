@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4E04-4425-1A49-7C71
+// uses-cert: stamp-file GOLD 95D4-4C74-147A-8770
 /// @file
 /// JSON of the playback memory and of the restore.
 
@@ -10,25 +10,28 @@
 
 namespace compose {
 
-// uses-cert: stamp GOLD BAF7-2300-DAC4-3114
+// uses-cert: stamp GOLD E146-8AB6-6BF6-4583
 PlaybackHealth::PlaybackHealth(const svc::IPlaybackView& view,
                                const svc::IResumeStatus& resume) noexcept
     : view_(view), resume_(resume)
 {
 }
 
-// uses-cert: stamp GOLD 1CAD-3915-0C93-D4F4
-std::string_view PlaybackHealth::name() const { return kPlaybackPartName; }
+// uses-cert: stamp GOLD 5E26-1812-6D1C-F9F0
+boot::SectionName PlaybackHealth::name() const
+{
+    return boot::SectionName::fixed(kPlaybackPartName);
+}
 
-// uses-cert: stamp GOLD 204C-C558-6025-4EA0
-std::optional<std::string> PlaybackHealth::renderValue() const
+// uses-cert: stamp GOLD 1D09-9112-E8A4-9D85
+std::optional<boot::SectionValue> PlaybackHealth::renderValue() const
 {
     const svc::PlaybackStatus status = view_.status();
     boot::JsonObjectBuilder json;
     json.addText(kLoadField, wordOf(kLoadWords, status.load));
     json.addText(kWriteField, wordOf(kWriteWords, status.write));
     json.addText(kResumeField, wordOf(kResumeWords, resume_.stage()));
-    return json.str();
+    return boot::sectionValueOrNone(json.str());
 }
 
 }  // namespace compose
