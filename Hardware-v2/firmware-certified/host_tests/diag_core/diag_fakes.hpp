@@ -1,16 +1,30 @@
-// uses-cert: stamp-file GOLD 68DA-2B3A-5D63-EDEE
+// uses-cert: stamp-file GOLD 97BA-B428-79A7-87D8
 /// @file
 /// Fakes shared by the host tests of the peripheral checks.
 #pragma once
 
 #include <array>
+#include <optional>
 #include <string_view>
 
+#include "boot/clock.hpp"
 #include "diag/diag_check.hpp"
 #include "diag/diag_checks.hpp"
 #include "diag/diag_registry.hpp"
 
 namespace diag_test {
+
+/// A clock that the test sets.
+// uses-cert: stamp GOLD 42F5-4FF5-E7EE-921F
+class FakeClock final : public boot::IClock {
+public:
+    /// Uptime the next read returns.
+    std::uint32_t now = 0;
+
+    /// The uptime the test chose.
+    // uses-cert: stamp GOLD 1152-AB88-1292-DD33
+    [[nodiscard]] std::uint32_t nowMs() const override { return now; }
+};
 
 /// The reads a fake check has served.
 // uses-cert: stamp GOLD 7452-D45D-28BB-3601
@@ -24,27 +38,29 @@ struct ReadCount {
 };
 
 /// A check whose reading the test changes, and that counts its reads.
-// uses-cert: stamp GOLD 95ED-5D41-BDD8-8E33
+// uses-cert: stamp GOLD 33FF-5214-50C2-F9A1
 class FakeCheck final : public diag::IDiagCheck {
 public:
     /// What the next read returns.
     diag::Outcome outcome = diag::Outcome::Passed;
     /// Words the next read returns.
     std::string_view detail = "ok";
+    /// Instant the next read claims for its reading.
+    std::optional<std::uint32_t> takenAtMs = 0;
     /// The reads served; the query is noted too.
     mutable ReadCount count;
 
     /// The reading the test chose.
-    // uses-cert: stamp GOLD 8470-183E-C262-F938
+    // uses-cert: stamp GOLD 187E-B84C-96F3-88E9
     [[nodiscard]] diag::Reading read() const override
     {
         count.noteRead();
-        return diag::makeReading(outcome, detail);
+        return diag::makeReading(outcome, detail, takenAtMs);
     }
 };
 
 /// One passing check for every expected peripheral, and their registry.
-// uses-cert: stamp GOLD 9DE0-73B2-5758-A991
+// uses-cert: stamp GOLD 067A-7436-974B-EE3E
 struct FilledRegistry {
     /// Registers every check but the one at the skipped position.
     // uses-cert: stamp GOLD 37DF-2A29-D70C-9099
@@ -61,8 +77,10 @@ struct FilledRegistry {
 
     /// The checks, in the order of the expected list.
     std::array<FakeCheck, diag::kPeripheralCheckCount> checks{};
+    /// The clock of the registry, at the instant of the readings.
+    FakeClock clock;
     /// The registry they are registered in.
-    diag::DiagRegistry registry;
+    diag::DiagRegistry registry{clock};
 };
 
 }  // namespace diag_test

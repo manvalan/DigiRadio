@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E729-13E2-05B1-0863
+// uses-cert: stamp-file GOLD E1E6-15E6-DF3C-1D28
 /// @file
 /// Host tests of the peripherals added to the boot self-test, judged by the
 /// real confirm policy.
@@ -61,10 +61,11 @@ boot::ConfirmDecision decisionFor(const diag::DiagRegistry& registry)
 
 }  // namespace
 
-// uses-cert: stamp GOLD B345-58CA-43B7-2E25
+// uses-cert: stamp GOLD 4576-EC06-B1CE-703E
 TEST(SelfTestWithPeripherals, EmptyRegistryIsNeverConfirmed)
 {
-    const diag::DiagRegistry registry;
+    const diag_test::FakeClock clock;
+    const diag::DiagRegistry registry{clock};
     EXPECT_EQ(decisionFor(registry), boot::ConfirmDecision::Wait);
 }
 
@@ -128,11 +129,12 @@ TEST(SelfTestWithPeripherals, KeepsTheInnerChecksAndLeavesTheSource)
     EXPECT_EQ(inner.rechecks, 0);
 }
 
-// uses-cert: stamp GOLD 78E6-DBAF-28C9-23A5
+// uses-cert: stamp GOLD 0207-05BF-A703-8C50
 TEST(SelfTestWithPeripherals, RecheckGoesToTheInnerSource)
 {
     FakeSelfTest inner;
-    const diag::DiagRegistry registry;
+    const diag_test::FakeClock clock;
+    const diag::DiagRegistry registry{clock};
     diag::SelfTestWithPeripherals source{inner, registry};
     source.recheck();
     EXPECT_EQ(inner.rechecks, 1);
@@ -145,4 +147,12 @@ TEST(SelfTestWithPeripherals, ARefusedRegistrationRejectsTheImage)
     const diag_test::FakeCheck other;
     ASSERT_FALSE(filled.registry.add(diag::PeripheralCheck::Dsp, other));
     EXPECT_EQ(decisionFor(filled.registry), boot::ConfirmDecision::Reject);
+}
+
+// uses-cert: stamp GOLD 660A-4D5D-7BC7-814E
+TEST(SelfTestWithPeripherals, AStalePassIsNotConfirmed)
+{
+    diag_test::FilledRegistry filled;
+    filled.clock.now = boot::kStabilityWindowMs;
+    EXPECT_EQ(decisionFor(filled.registry), boot::ConfirmDecision::Wait);
 }

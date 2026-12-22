@@ -1,10 +1,13 @@
-// uses-cert: stamp-file GOLD 233B-376D-9826-2122
+// uses-cert: stamp-file GOLD BBC8-03EF-FDB8-5A63
 /// @file
 /// Registry of the peripheral checks, one for each expected peripheral.
 #pragma once
 
 #include <array>
+#include <cstdint>
+#include <optional>
 
+#include "boot/clock.hpp"
 #include "diag/diag_check.hpp"
 #include "diag/diag_checks.hpp"
 #include "platform/platform_error.hpp"
@@ -20,9 +23,22 @@ enum class Registrations { AllAccepted, Refused };
 /// refused registration is remembered and makes the summary Failed; the
 /// boot goes on. add() runs before the tasks start, so the plain fields
 /// need no lock.
-// uses-cert: stamp GOLD C7EC-1E71-9D2A-0AA1
+// uses-cert: stamp GOLD BC39-D909-EF9C-9FF5
 class DiagRegistry {
 public:
+    /// Judges the age of the readings on this clock, which must outlive the
+    /// registry.
+    // uses-cert: stamp GOLD F34A-97E7-75D1-EC55
+    explicit DiagRegistry(const boot::IClock& clock) noexcept
+        : clock_(clock)
+    {
+    }
+
+    /// Milliseconds since the reading of the check was taken; empty without
+    /// a check or without an instant.
+    [[nodiscard]] std::optional<std::uint32_t> ageMs(
+        PeripheralCheck check) const;
+
     /// Registers the check of a peripheral; it must outlive the registry.
     /// BadArgument for a second check of the same peripheral, or for an id
     /// that is not in the expected list; registrations() keeps the refusal.
@@ -30,6 +46,8 @@ public:
                                                const IDiagCheck& source);
 
     /// Reading of one peripheral; NotRun, "not_registered", without one.
+    /// A pass without an instant is NotRun, "no_time", and a pass older
+    /// than its maximum age is NotRun, "stale". A failure never expires.
     [[nodiscard]] Reading reading(PeripheralCheck check) const;
 
     /// Failed if a registration was refused or any check failed, else
@@ -40,6 +58,11 @@ public:
     [[nodiscard]] Registrations registrations() const noexcept;
 
 private:
+    /// What the pass of a registered check is worth now.
+    [[nodiscard]] Reading judged(PeripheralCheck check,
+                                 const Reading& pass) const;
+
+    const boot::IClock& clock_;
     std::array<const IDiagCheck*, kPeripheralCheckCount> checks_{};
     Registrations registrations_ = Registrations::AllAccepted;
 };

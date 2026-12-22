@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B7F9-CC3F-509D-88F7
+// uses-cert: stamp-file GOLD 92BA-957D-144D-09A7
 /// @file
 /// The fixed list of the peripheral checks, their names and the sizes of a
 /// reading. This file holds values only. The Wi-Fi is not listed: it is a
@@ -7,6 +7,7 @@
 
 #include <array>
 #include <cstddef>
+#include <cstdint>
 
 namespace diag {
 
@@ -80,6 +81,28 @@ inline constexpr char kSafeSlotName[] = "safe_slot";
 inline constexpr std::array kBootCheckNames = {
     kNvsName,           kWifiName,       kHttpLoopbackName,
     kTaskHeartbeatName, kGuardWriteName, kSafeSlotName};
+
+/// How long a pass of the charger, the gauge and the battery counts, in ms:
+/// three periods of the power poll.
+inline constexpr std::uint32_t kPowerMaxAgeMs = 3000;
+/// How long a pass of U3, U7, the identity and the stored tuner images
+/// counts, in ms: three periods of their reading.
+inline constexpr std::uint32_t kIdentityMaxAgeMs = 180000;
+/// How long a pass of the DSP, the radio and the Bluetooth counts, in ms.
+inline constexpr std::uint32_t kLiveMaxAgeMs = 3000;
+
+/// Maximum age of a pass, indexed by PeripheralCheck.
+inline constexpr std::array<std::uint32_t, kPeripheralCheckCount>
+    kPeripheralMaxAgesMs = {
+        kPowerMaxAgeMs,    kPowerMaxAgeMs,    kIdentityMaxAgeMs,
+        kIdentityMaxAgeMs, kIdentityMaxAgeMs, kLiveMaxAgeMs,
+        kLiveMaxAgeMs,     kLiveMaxAgeMs,     kIdentityMaxAgeMs};
+
+/// Detail of a pass that carries no instant.
+inline constexpr char kNoTimeDetail[] = "no_time";
+
+/// Detail of a pass older than its maximum age.
+inline constexpr char kStaleDetail[] = "stale";
 
 /// Bytes of the detail of a reading, the terminating NUL included.
 inline constexpr std::size_t kDetailSize = 48;

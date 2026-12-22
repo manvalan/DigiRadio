@@ -1,13 +1,16 @@
-// uses-cert: stamp-file GOLD B04F-B64D-45A2-2FA4
+// uses-cert: stamp-file GOLD 6EBD-696E-3AB3-601A
 /// @file
 /// Host tests of the registry of the peripheral checks.
 
+#include <array>
 #include <cstddef>
+#include <cstdint>
 
 #include <gtest/gtest.h>
 
 #include "diag/diag_registry.hpp"
 #include "diag_fakes.hpp"
+#include "diag_test_constants.hpp"
 
 namespace {
 
@@ -16,17 +19,19 @@ using diag::PeripheralCheck;
 
 }  // namespace
 
-// uses-cert: stamp GOLD B047-44DC-71E2-80F3
+// uses-cert: stamp GOLD F022-1FBA-2BDD-474E
 TEST(DiagRegistry, EmptyRegistryHasNotRun)
 {
-    const diag::DiagRegistry registry;
+    const diag_test::FakeClock clock;
+    const diag::DiagRegistry registry{clock};
     EXPECT_EQ(registry.summary(), Outcome::NotRun);
 }
 
-// uses-cert: stamp GOLD 0231-52E4-F83B-856A
+// uses-cert: stamp GOLD C0F2-0E9F-95D7-1FC5
 TEST(DiagRegistry, UnregisteredCheckReadsAsNotRegistered)
 {
-    const diag::DiagRegistry registry;
+    const diag_test::FakeClock clock;
+    const diag::DiagRegistry registry{clock};
     const auto reading = registry.reading(PeripheralCheck::Gauge);
     EXPECT_EQ(reading.outcome, Outcome::NotRun);
     EXPECT_STREQ(reading.detail.data(), "not_registered");
@@ -90,10 +95,11 @@ TEST(DiagRegistry, DuplicateIsRefusedAndTheFirstIsKept)
               Outcome::Passed);
 }
 
-// uses-cert: stamp GOLD 7F9D-919D-1AA5-58B6
+// uses-cert: stamp GOLD 063C-EC8A-6EB9-85BC
 TEST(DiagRegistry, IdOutsideTheListIsRefused)
 {
-    diag::DiagRegistry registry;
+    const diag_test::FakeClock clock;
+    diag::DiagRegistry registry{clock};
     const diag_test::FakeCheck check;
     const auto outside =
         static_cast<PeripheralCheck>(diag::kPeripheralCheckCount);
@@ -116,4 +122,55 @@ TEST(DiagRegistry, DuplicateMakesTheSummaryFailedWithAllChecksPassing)
     ASSERT_FALSE(filled.registry.add(PeripheralCheck::Charger, other));
     EXPECT_EQ(filled.registry.registrations(), diag::Registrations::Refused);
     EXPECT_EQ(filled.registry.summary(), Outcome::Failed);
+}
+
+// uses-cert: stamp GOLD A352-CA86-6630-FDAD
+TEST(DiagRegistryAge, APassCountsUpToItsMaximumAgeAndNotBeyond)
+{
+    for (std::size_t at = 0; at < diag::kPeripheralCheckCount; ++at) {
+        diag_test::FilledRegistry filled;
+        const auto check = diag::kExpectedChecks[at];
+        filled.clock.now = diag_test::kSheetAgesMs[at];
+        EXPECT_EQ(filled.registry.reading(check).outcome, Outcome::Passed);
+        filled.clock.now = diag_test::kSheetAgesMs[at] + 1;
+        const auto stale = filled.registry.reading(check);
+        EXPECT_EQ(stale.outcome, Outcome::NotRun);
+        EXPECT_STREQ(stale.detail.data(), "stale");
+    }
+}
+
+// uses-cert: stamp GOLD DEBE-3775-3CFA-6E10
+TEST(DiagRegistryAge, APassWithoutAnInstantIsNotAPass)
+{
+    diag_test::FilledRegistry filled;
+    filled.checks.front().takenAtMs.reset();
+    const auto reading = filled.registry.reading(PeripheralCheck::Charger);
+    EXPECT_EQ(reading.outcome, Outcome::NotRun);
+    EXPECT_STREQ(reading.detail.data(), "no_time");
+    EXPECT_EQ(filled.registry.summary(), Outcome::NotRun);
+}
+
+// uses-cert: stamp GOLD F099-7B25-4338-ED72
+TEST(DiagRegistryAge, AnOldFailureStaysFailed)
+{
+    diag_test::FilledRegistry filled;
+    filled.checks.front().outcome = Outcome::Failed;
+    filled.clock.now = diag_test::kSheetAgesMs.front() + 1;
+    EXPECT_EQ(filled.registry.reading(PeripheralCheck::Charger).outcome,
+              Outcome::Failed);
+}
+
+// uses-cert: stamp GOLD 7514-4658-5ABE-C5B2
+TEST(DiagRegistryAge, AgeIsTheTimeSinceTheReadingAcrossTheClockWrap)
+{
+    diag_test::FilledRegistry filled;
+    filled.checks.front().takenAtMs = UINT32_MAX;
+    filled.clock.now = diag_test::kAfterWrapMs;
+    EXPECT_EQ(filled.registry.ageMs(PeripheralCheck::Charger), 
+              diag_test::kAcrossWrapAgeMs);
+    filled.checks.front().takenAtMs.reset();
+    EXPECT_FALSE(filled.registry.ageMs(PeripheralCheck::Charger));
+    const diag_test::FakeClock clock;
+    const diag::DiagRegistry empty{clock};
+    EXPECT_FALSE(empty.ageMs(PeripheralCheck::Charger));
 }
