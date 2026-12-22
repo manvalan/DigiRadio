@@ -741,6 +741,7 @@ add_library(power_core
   ../components/power_core/src/bq25896_io.cpp
   ../components/power_core/src/charger_status.cpp
   ../components/power_core/src/max17048.cpp
+  ../components/power_core/src/max17048_register_io.cpp
   ../components/power_core/src/power_alert.cpp
   ../components/power_core/src/power_monitor.cpp
   ../components/power_core/src/ota_power_guard.cpp

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6101-D186-BB00-8177
+// uses-cert: stamp-file GOLD 6CC3-575F-59E4-C602
 /// @file
 /// Host tests of the periodic power status.
 
@@ -27,7 +27,7 @@ using power_test::kExpectedPollMs;
 using power_test::kStartMs;
 
 /// A monitor over a fake charger, gauge and alert line.
-// uses-cert: stamp GOLD CBF3-703E-C174-75F5
+// uses-cert: stamp GOLD AE00-4E40-C0FA-94FF
 struct MonitorRig {
     // uses-cert: stamp GOLD DB84-BB0E-957C-491E
     MonitorRig() { pin.setInputLevel(core::PinLevel::High); }
@@ -45,11 +45,11 @@ struct MonitorRig {
     }
 
     /// Sets one gauge register.
-    // uses-cert: stamp GOLD 2B97-A28F-0967-D528
-    void gaugeWord(std::uint8_t reg, std::vector<std::uint8_t> bytes)
+    // uses-cert: stamp GOLD 6076-7B2F-D846-1401
+    void gaugeWord(power::GaugeRegister reg, std::vector<std::uint8_t> bytes)
     {
         gaugeBus.setRegister(
-            platform::kAddrMax17048, reg, std::move(bytes));
+            platform::kAddrMax17048, reg.value(), std::move(bytes));
     }
 
     power_test::RecordingI2cBus bus;

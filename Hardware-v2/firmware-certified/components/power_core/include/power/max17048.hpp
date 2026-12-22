@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CE91-3DC2-BDE9-03B0
+// uses-cert: stamp-file GOLD 5CC0-DB19-9A53-B5A7
 /// @file
 /// Driver of the MAX17048 fuel gauge and its diagnostic verdict.
 #pragma once
@@ -10,6 +10,7 @@
 #include "core/quantity.hpp"
 #include "platform/i2c_bus.hpp"
 #include "platform/platform_error.hpp"
+#include "power/max17048_register_io.hpp"
 
 namespace power {
 
@@ -79,12 +80,12 @@ struct GaugeVerdict {
 };
 
 /// The MAX17048 on the board bus.
-// uses-cert: stamp GOLD 41E6-4EFD-5352-4199
+// uses-cert: stamp GOLD 9FD8-3A43-059B-4F64
 class Max17048 {
 public:
     /// Uses the bus without talking to the gauge yet.
-    // uses-cert: stamp GOLD 23D8-DB9D-45D4-BEBD
-    explicit Max17048(platform::II2cBus& bus) noexcept : bus_{bus} {}
+    // uses-cert: stamp GOLD B8B5-D113-E6B5-3796
+    explicit Max17048(platform::II2cBus& bus) noexcept : io_{bus} {}
 
     /// Probes the address, then reads VERSION, VCELL and SOC. A NACK of
     /// the probe is a successful reading with state Absent. Any other bus
@@ -102,11 +103,7 @@ private:
     /// Reads VCELL and SOC.
     [[nodiscard]] platform::PlatformResult<GaugeReading> readLevel();
 
-    /// Value of a 16-bit register; a short answer fails with Driver.
-    [[nodiscard]] platform::PlatformResult<std::uint16_t> readWord(
-        std::uint8_t reg);
-
-    platform::II2cBus& bus_;
+    Max17048RegisterIo io_;
 };
 
 /// Diagnostic verdict of a reading. A WrongDevice error means NotAGauge,

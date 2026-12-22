@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9B3D-6FF7-FC69-2E17
+// uses-cert: stamp-file GOLD D111-3564-2A16-B45C
 /// @file
 /// Host tests of the MAX17048 fuel gauge and of its diagnostic verdict.
 
@@ -20,14 +20,14 @@ using power::Verdict;
 using power_test::RecordingI2cBus;
 
 /// Gives the bus a gauge holding the test voltage, charge and version.
-// uses-cert: stamp GOLD AD05-7E49-A59B-6025
+// uses-cert: stamp GOLD 83D3-D3A6-FF5E-4E66
 void addGauge(RecordingI2cBus& bus)
 {
-    bus.setBytes(platform::kAddrMax17048, power::kRegVcell,
+    bus.setBytes(platform::kAddrMax17048, power::kRegVcell.value(),
                  {power_test::kVcellHighByte, power_test::kVcellLowByte});
-    bus.setBytes(platform::kAddrMax17048, power::kRegSoc,
+    bus.setBytes(platform::kAddrMax17048, power::kRegSoc.value(),
                  {power_test::kSocHighByte, power_test::kSocLowByte});
-    bus.setBytes(platform::kAddrMax17048, power::kRegVersion,
+    bus.setBytes(platform::kAddrMax17048, power::kRegVersion.value(),
                  {power_test::kVersionHighByte,
                   power_test::kVersionLowByte});
 }
@@ -63,24 +63,24 @@ void expectError(
 }
 
 /// Expects a refused read of one gauge register to be a bus error.
-// uses-cert: stamp GOLD 0598-2C2C-E2DF-2309
-void expectRefusedRegister(std::uint8_t reg)
+// uses-cert: stamp GOLD 9412-6AFA-8503-4DAF
+void expectRefusedRegister(power::GaugeRegister reg)
 {
     RecordingI2cBus bus;
     addGauge(bus);
-    bus.inject({.refusedRead = power::ChargerRegister{reg}});
+    bus.inject({.refusedRead = power::ChargerRegister{reg.value()}});
     const auto reading = readGauge(bus);
     expectError(reading, PlatformError::Nack);
     expectFail(reading, GaugeReason::BusError);
 }
 
 /// Expects a one-byte answer of the register not to be believed.
-// uses-cert: stamp GOLD 9E0F-9226-193D-266A
-void expectShortRegister(std::uint8_t reg)
+// uses-cert: stamp GOLD BD99-49A7-2A27-3FB5
+void expectShortRegister(power::GaugeRegister reg)
 {
     RecordingI2cBus bus;
     addGauge(bus);
-    bus.setBytes(platform::kAddrMax17048, reg,
+    bus.setBytes(platform::kAddrMax17048, reg.value(),
                  {power_test::kVersionHighByte});
     const auto reading = readGauge(bus);
     expectError(reading, PlatformError::Driver);
@@ -88,13 +88,13 @@ void expectShortRegister(std::uint8_t reg)
 }
 
 /// Expects a failed VCELL read with the error to be a bus error.
-// uses-cert: stamp GOLD 694B-89A6-208C-F8D3
+// uses-cert: stamp GOLD 7D45-4482-9C1F-7EAE
 void expectBusErrorOnVoltage(PlatformError error)
 {
     RecordingI2cBus bus;
     addGauge(bus);
-    bus.inject({.refusedRead = power::ChargerRegister{power::kRegVcell},
-                .readError = error});
+    const power::ChargerRegister cell{power::kRegVcell.value()};
+    bus.inject({.refusedRead = cell, .readError = error});
     const auto reading = readGauge(bus);
     expectError(reading, error);
     expectFail(reading, GaugeReason::BusError);
@@ -125,12 +125,12 @@ TEST(Max17048, PresentGaugePassesTheDiagnostic)
     EXPECT_EQ(verdict.reason, GaugeReason::None);
 }
 
-// uses-cert: stamp GOLD 9A48-B1A8-91F7-2BB5
+// uses-cert: stamp GOLD EE35-580A-D46E-4503
 TEST(Max17048, FullScaleVoltageDoesNotOverflow)
 {
     RecordingI2cBus bus;
     addGauge(bus);
-    bus.setBytes(platform::kAddrMax17048, power::kRegVcell,
+    bus.setBytes(platform::kAddrMax17048, power::kRegVcell.value(),
                  {power_test::kVcellFullByte, power_test::kVcellFullByte});
     const auto reading = readGauge(bus);
     ASSERT_TRUE(reading.has_value());
@@ -171,12 +171,12 @@ TEST(Max17048, ZeroVersionIsNotBelieved)
     expectFail(reading, GaugeReason::NotAGauge);
 }
 
-// uses-cert: stamp GOLD 8E2C-5A45-D5CB-E509
+// uses-cert: stamp GOLD 0C1E-A93C-737D-C1B6
 TEST(Max17048, AnotherVersionFamilyIsNotBelieved)
 {
     RecordingI2cBus bus;
     addGauge(bus);
-    bus.setBytes(platform::kAddrMax17048, power::kRegVersion,
+    bus.setBytes(platform::kAddrMax17048, power::kRegVersion.value(),
                  {power_test::kVersionHighByte,
                   power_test::kOtherVersionLowByte});
     const auto reading = readGauge(bus);
