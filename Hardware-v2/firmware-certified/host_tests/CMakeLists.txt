@@ -110,6 +110,9 @@ add_library(boot_core
   ../components/boot_core/src/wifi_credentials.cpp
   ../components/boot_core/src/wifi_credential_record.cpp
   ../components/boot_core/src/fallback_credential_source.cpp
+  ../components/boot_core/src/announcing_credential_sink.cpp
+  ../components/boot_core/src/credential_revision_cell.cpp
+  ../components/boot_core/src/saved_credentials_join.cpp
   ../components/boot_core/src/reconnect_policy.cpp
   ../components/boot_core/src/roam_policy.cpp
   ../components/boot_core/src/roaming_service.cpp
@@ -142,7 +145,6 @@ add_library(boot_core
   ../components/boot_core/src/network_stack_status.cpp
   ../components/boot_core/src/safe_return_status.cpp
   ../components/boot_core/src/recovery_section.cpp
-  ../components/boot_core/src/no_credentials_policy.cpp
   ../components/boot_core/src/app_identity.cpp)
 target_include_directories(boot_core PUBLIC ../components/boot_core/include)
 target_link_libraries(boot_core PUBLIC core)
@@ -501,7 +503,8 @@ add_library(ble_maint
   ../components/ble_maint/src/ble_password_endpoint.cpp
   ../components/ble_maint/src/compact_status.cpp
   ../components/ble_maint/src/compact_status_endpoint.cpp
-  ../components/ble_maint/src/record_health_section.cpp)
+  ../components/ble_maint/src/record_health_section.cpp
+  ../components/ble_maint/src/device_name.cpp)
 target_include_directories(ble_maint PUBLIC ../components/ble_maint/include)
 target_link_libraries(ble_maint PUBLIC commands boot_core core)
 
@@ -1227,8 +1230,6 @@ add_executable(si_command_tests radio_core/si_command_tests.cpp)
 target_include_directories(si_command_tests PRIVATE radio_core)
 target_link_libraries(si_command_tests PRIVATE radio_core GTest::gtest_main)
 add_test(NAME si_command_tests COMMAND si_command_tests)
-
-
 
 
 
@@ -2304,11 +2305,6 @@ target_link_libraries(network_stack_tests PRIVATE boot_shell_fakes
   GTest::gtest_main)
 add_test(NAME network_stack_tests COMMAND network_stack_tests)
 
-add_executable(no_credentials_policy_tests
-  boot_core/no_credentials_policy_tests.cpp)
-target_link_libraries(no_credentials_policy_tests PRIVATE boot_core
-  GTest::gtest_main)
-add_test(NAME no_credentials_policy_tests COMMAND no_credentials_policy_tests)
 # ---- audio_shell (chapter 8.4) ----
 add_library(aio_shell_logic ../components/audio_shell/src/esp_i2s_link.cpp)
 target_include_directories(aio_shell_logic PUBLIC
@@ -2512,7 +2508,6 @@ target_include_directories(radio_task_tests PRIVATE radio_core)
 target_link_libraries(radio_task_tests PRIVATE radio_shell_logic
   GTest::gtest_main Threads::Threads)
 add_test(NAME radio_task_tests COMMAND radio_task_tests)
-
 
 # ---- legacy station migration (10.8-P1) -------------------------------
 add_library(svc_migration
@@ -3203,6 +3198,29 @@ target_link_libraries(ram_confirm_consent_tests
   PRIVATE boot_core GTest::gtest_main)
 add_test(NAME ram_confirm_consent_tests COMMAND ram_confirm_consent_tests)
 
+add_executable(ble_endpoint_table_tests
+  ble_shell/ble_endpoint_table_tests.cpp)
+target_link_libraries(ble_endpoint_table_tests PRIVATE ble_shell_logic
+  GTest::gtest_main)
+add_test(NAME ble_endpoint_table_tests COMMAND ble_endpoint_table_tests)
+
+add_executable(device_name_tests ble_maint/device_name_tests.cpp)
+target_link_libraries(device_name_tests PRIVATE ble_maint GTest::gtest_main)
+add_test(NAME device_name_tests COMMAND device_name_tests)
+
+add_executable(announcing_credential_sink_tests
+  boot_core/announcing_credential_sink_tests.cpp)
+target_link_libraries(announcing_credential_sink_tests PRIVATE boot_core
+  GTest::gtest_main)
+add_test(NAME announcing_credential_sink_tests
+  COMMAND announcing_credential_sink_tests)
+
+add_executable(saved_credentials_join_tests
+  boot_core/saved_credentials_join_tests.cpp)
+target_link_libraries(saved_credentials_join_tests PRIVATE boot_core
+  GTest::gtest_main)
+add_test(NAME saved_credentials_join_tests
+  COMMAND saved_credentials_join_tests)
 # ---- dsp_shell: the DSP task on the board (5.11n) ----
 add_library(dsp_shell_logic
   ../components/dsp_shell/src/dsp_task_plan.cpp
