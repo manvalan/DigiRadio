@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0798-10A5-2EA4-8BF5
+// uses-cert: stamp-file GOLD 8F75-2220-A190-589A
 /// @file
 /// What the app needs to recognise the radio: its identifier, the running
 /// image and the chips that have started.
@@ -6,10 +6,12 @@
 
 #include <array>
 #include <cstdint>
+#include <expected>
 #include <optional>
 #include <string>
 
 #include "boot/boot_constants.hpp"
+#include "core/ids.hpp"
 
 namespace boot {
 
@@ -72,9 +74,38 @@ public:
     [[nodiscard]] virtual AppIdentity identity() const = 0;
 };
 
+/// Why an identifier gives no serial number.
+enum class SerialError : std::uint8_t {
+    /// Every byte is 0x00 or every byte is 0xFF: nothing was read.
+    Blank
+};
+
 /// The serial number of the legacy firmware: the six bytes of the EUI-64
-/// read at address 0xFA, as 12 upper-case hexadecimal digits; "unknown"
-/// when it was not read or is blank (every byte erased or zero).
+/// read at address 0xFA. It is never made up from a blank identifier.
+// uses-cert: stamp GOLD 8284-A317-3E78-75CA
+class SerialNumber {
+public:
+    /// The serial number of the identifier, unless the identifier is blank.
+    [[nodiscard]] static std::expected<SerialNumber, SerialError> make(
+        const core::Eui64 &eui64) noexcept;
+
+    /// The serial number as 12 upper-case hexadecimal digits.
+    [[nodiscard]] std::string text() const;
+
+private:
+    /// Keeps the bytes of a serial number already checked by make().
+    // uses-cert: stamp GOLD 97DC-0B48-4726-CD63
+    explicit SerialNumber(
+        const std::array<std::uint8_t, kEui48Bytes> &eui48) noexcept
+        : eui48_(eui48)
+    {
+    }
+
+    std::array<std::uint8_t, kEui48Bytes> eui48_;
+};
+
+/// The text of the SerialNumber of the identifier; "unknown" when the
+/// identifier was not read or is blank.
 [[nodiscard]] std::string serialNumberText(const std::optional<Eui64> &eui64);
 
 /// The whole EUI-64 as 16 upper-case hexadecimal digits, empty when it was

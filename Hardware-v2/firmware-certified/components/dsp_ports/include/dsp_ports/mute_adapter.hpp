@@ -11,7 +11,7 @@
 namespace dsp_ports {
 
 /// Mute over the DSP task.
-// uses-cert: stamp GOLD 3B7C-4C85-3350-F5D3
+// uses-cert: stamp GOLD 21EB-57EC-7496-7864
 class MuteAdapter final : public svc::IMute {
 public:
     /// The mailbox of the DSP task must outlive the adapter.

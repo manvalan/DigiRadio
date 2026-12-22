@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 51DE-9231-9A7F-0D58
+// uses-cert: stamp-file GOLD 24AF-3FE2-7F69-7ACD
 /// @file
 /// Tests of the periodic work and of the health part of the profiles.
 #include <gtest/gtest.h>
@@ -12,6 +12,7 @@
 #include "profile_values.hpp"
 #include "svc_shell/profile_health_section.hpp"
 #include "svc_shell/profile_ticker.hpp"
+#include "../section_text.hpp"
 
 namespace {
 
@@ -21,7 +22,7 @@ using svc::ProfiledSource;
 using svc::StoreError;
 
 /// Ticker and health over a book and an applier with fakes.
-// uses-cert: stamp GOLD 91F2-7790-B90D-8510
+// uses-cert: stamp GOLD 925D-E68F-F2F0-5EF9
 class ProfileShellFixture : public ::testing::Test {
 protected:
     station_test::FakeKeyValueStore store_;
@@ -32,8 +33,11 @@ protected:
     svc_shell::ProfileHealthSection health_{book_, applier_};
 
     /// The value of the part.
-    // uses-cert: stamp GOLD 261C-653D-58CE-427A
-    std::string value() const { return health_.renderValue().value(); }
+    // uses-cert: stamp GOLD 8696-C717-6A7B-3D96
+    std::string value() const
+    {
+        return boot_test::textOf(health_.renderValue()).value();
+    }
 
     /// The value with those three words.
     // uses-cert: stamp GOLD BD65-010B-C6CD-7229
@@ -59,10 +63,10 @@ TEST_F(ProfileShellFixture, TheTickWritesTheDueChange)
     EXPECT_EQ(store_.state().writes, 1U);
 }
 
-// uses-cert: stamp GOLD 8CA8-8E8C-BCBE-6674
+// uses-cert: stamp GOLD 73E3-F6C9-4CBD-C00D
 TEST_F(ProfileShellFixture, IsThePartNamedProfiles)
 {
-    EXPECT_EQ(health_.name(), "profiles");
+    EXPECT_EQ(health_.name().text(), "profiles");
     EXPECT_EQ(value(), words("not_loaded", "none", "none"));
 }
 
@@ -104,7 +108,7 @@ TEST_F(ProfileShellFixture, SaysHowTheWriteAndTheApplyWent)
     EXPECT_EQ(value(), words("loaded", "written", "applied"));
 }
 
-// uses-cert: stamp GOLD 9CA7-888E-0968-15EC
+// uses-cert: stamp GOLD 4459-0ED8-66DF-B04F
 TEST_F(ProfileShellFixture, TheLongestValueFitsItsShare)
 {
     ASSERT_TRUE(book_.load().has_value());
@@ -115,7 +119,7 @@ TEST_F(ProfileShellFixture, TheLongestValueFitsItsShare)
     EXPECT_FALSE(book_.load().has_value());
 
     EXPECT_EQ(value(), words("unknown_version", "written", "applied"));
-    EXPECT_LE(health_.name().size() + kMemberPunctuationBytes +
+    EXPECT_LE(health_.name().text().size() + kMemberPunctuationBytes +
                   value().size(),
               boot::kProfilesPartBytes);
 }

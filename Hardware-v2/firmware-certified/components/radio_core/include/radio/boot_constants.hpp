@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5868-7AD4-4373-91B9
+// uses-cert: stamp-file GOLD 9B7D-4C14-4B18-09C8
 /// @file
 /// Waits and reply layout of the boot of the Si4684 (AN649 and the legacy
 /// driver). Nothing else in the boot code holds a number.
@@ -16,6 +16,9 @@ namespace radio {
 constexpr core::PinLevel kRstbAsserted = core::PinLevel::Low;
 constexpr core::PinLevel kRstbReleased = core::PinLevel::High;
 
+/// Level of the SMODE line that selects SPI.
+constexpr std::uint8_t kSmodeSpi = 0;
+
 /// Time RSTB stays low.
 constexpr std::uint32_t kResetLowMs = 5;
 
@@ -28,8 +31,10 @@ constexpr std::uint32_t kPowerUpSettleMs = 20;
 /// Wait after the ROM patch, before the next LOAD_INIT.
 constexpr std::uint32_t kPatchSettleMs = 4;
 
-/// Bytes of one host load piece of the patch and of the application image.
+/// Bytes of one host load piece of the application image and of the ROM
+/// patch: the sizes of the legacy driver, the only ones tried on the board.
 constexpr std::size_t kHostLoadChunkBytes = kMaxHostLoadPayload;
+constexpr std::size_t kPatchChunkBytes = 124;
 
 /// Bytes read for GET_SYS_STATE: lead-in, status, RESP4 and RESP5.
 constexpr std::size_t kSysStateReplyBytes = 7;

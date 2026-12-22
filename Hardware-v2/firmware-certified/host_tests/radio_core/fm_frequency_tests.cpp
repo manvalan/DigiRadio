@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FEB8-3BD9-3DDC-C8F8
+// uses-cert: stamp-file GOLD 6276-461F-DDED-356C
 /// @file
 /// Host tests of the FM frequency value.
 
@@ -7,11 +7,13 @@
 #include "fm_test_constants.hpp"
 #include "radio/fm_frequency.hpp"
 
-/// The band edges and a channel inside are accepted.
-// uses-cert: stamp GOLD A431-CCE1-75E4-AE70
+/// The band edges and channels inside, also on the 50 kHz grid used by
+/// Italian stations, are accepted.
+// uses-cert: stamp GOLD DAA6-1FF7-B609-A1A9
 TEST(FmFrequency, AcceptsChannelsOfTheBand)
 {
     for (const auto khz : {radio_test::kLowKhz, radio_test::kMidKhz,
+                           radio_test::kHalfChannelKhz,
                            radio_test::kHighKhz}) {
         const auto frequency = radio::FmFrequency::fromKHz(khz);
         ASSERT_TRUE(frequency.has_value());

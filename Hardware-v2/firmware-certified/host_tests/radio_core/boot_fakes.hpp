@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C446-1674-C873-77DE
+// uses-cert: stamp-file GOLD D358-A5B8-D126-3BF3
 /// @file
 /// Test doubles of the boot: a chip that answers by the last command, the
 /// RSTB line, the delay, an image, all writing one journal.
@@ -7,8 +7,10 @@
 #include <algorithm>
 #include <cstddef>
 #include <cstdint>
+#include <functional>
 #include <optional>
 #include <span>
+#include <utility>
 #include <vector>
 
 #include "boot_test_constants.hpp"
@@ -39,7 +41,7 @@ struct Event {
 using Journal = std::vector<Event>;
 
 /// Delay that writes the journal and moves the fake clock.
-// uses-cert: stamp GOLD 03BC-5CC7-5031-DD54
+// uses-cert: stamp GOLD 17FA-535C-4F6C-247B
 class JournalDelay final : public radio::IDelay {
 public:
     /// Both must outlive the delay.
@@ -49,17 +51,25 @@ public:
     {
     }
 
+    /// Runs hook at every later wait; an empty one stops.
+    // uses-cert: stamp GOLD D16D-C9CB-5A96-7F6F
+    void duringWait(std::function<void()> hook) { hook_ = std::move(hook); }
+
     /// Writes the wait down and moves the clock.
-    // uses-cert: stamp GOLD 320B-5F89-9E00-7604
+    // uses-cert: stamp GOLD 5565-BF2F-D668-CEB8
     void waitMs(std::uint32_t ms) override
     {
         journal_.push_back({Step::Wait, ms});
         time_.waitMs(ms);
+        if (hook_) {
+            hook_();
+        }
     }
 
 private:
     FakeRadioTime& time_;
     Journal& journal_;
+    std::function<void()> hook_;
 };
 
 /// RSTB line that writes the journal.
@@ -125,7 +135,7 @@ struct ChipScript {
 };
 
 /// Chip that answers according to the last command written to it.
-// uses-cert: stamp GOLD 1A27-4B6A-67A8-95D8
+// uses-cert: stamp GOLD F822-58E4-AF6F-15AF
 class BootChip final : public platform::ISpiDevice {
 public:
     /// Both must outlive the chip.
@@ -146,9 +156,10 @@ public:
         return powerUp_;
     }
 
-    /// Sizes of the host load transfers.
-    // uses-cert: stamp GOLD 35BA-214A-1722-5CB1
-    [[nodiscard]] const std::vector<std::size_t>& loads() const noexcept
+    /// Bytes of the host load transfers, oldest first.
+    // uses-cert: stamp GOLD D65A-D359-91AF-1380
+    [[nodiscard]] const std::vector<std::vector<std::uint8_t>>& loads()
+        const noexcept
     {
         return loads_;
     }
@@ -178,11 +189,11 @@ private:
         spendTime();
     }
 
-    // uses-cert: stamp GOLD 364F-678D-AC66-B133
+    // uses-cert: stamp GOLD 44EB-F91A-F86D-9540
     void keep(std::span<const std::uint8_t> out)
     {
         if (last_ == kSeenHostLoad) {
-            loads_.push_back(out.size());
+            loads_.emplace_back(out.begin(), out.end());
         }
         if (last_ == kSeenPowerUp) {
             powerUp_.assign(out.begin(), out.end());
@@ -241,11 +252,23 @@ private:
     FakeRadioTime& time_;
     Journal& journal_;
     ChipScript script_;
-    std::vector<std::size_t> loads_;
+    std::vector<std::vector<std::uint8_t>> loads_;
     std::vector<std::uint8_t> powerUp_;
     std::uint64_t readyAt_ = 0;
     std::uint8_t last_ = 0;
 };
+
+/// How long each transfer is.
+// uses-cert: stamp GOLD E1EF-2339-76CE-A3EF
+inline std::vector<std::size_t> sizesOf(
+    const std::vector<std::vector<std::uint8_t>>& transfers)
+{
+    std::vector<std::size_t> sizes;
+    for (const auto& each : transfers) {
+        sizes.push_back(each.size());
+    }
+    return sizes;
+}
 
 /// Synthetic image in RAM with its true CRC.
 // uses-cert: stamp GOLD E708-F91C-B3BA-FDB6

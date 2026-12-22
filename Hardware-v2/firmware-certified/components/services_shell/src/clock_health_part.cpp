@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 583B-9724-3B9E-DCB7
+// uses-cert: stamp-file GOLD 725B-E764-F21B-EC49
 /// @file
 /// JSON of the member "clock".
 
@@ -59,7 +59,7 @@ void addSntp(boot::JsonObjectBuilder& json, const SntpTimeSource& sntp)
 
 }  // namespace
 
-// uses-cert: stamp GOLD DC0D-8417-9C12-3FFE
+// uses-cert: stamp GOLD FA82-FC74-E938-CC20
 ClockHealthPart::ClockHealthPart(const svc::IClockView& clock,
                                  const SntpTimeSource& sntp,
                                  const core::IMonotonicClock& time)
@@ -67,11 +67,14 @@ ClockHealthPart::ClockHealthPart(const svc::IClockView& clock,
 {
 }
 
-// uses-cert: stamp GOLD F710-E7B2-FFBC-613D
-std::string_view ClockHealthPart::name() const { return kClockPartName; }
+// uses-cert: stamp GOLD BFF6-45AA-AE1B-AF3D
+boot::SectionName ClockHealthPart::name() const
+{
+    return boot::SectionName::fixed(kClockPartName);
+}
 
-// uses-cert: stamp GOLD 30E6-197A-D834-DACB
-std::optional<std::string> ClockHealthPart::renderValue() const
+// uses-cert: stamp GOLD 2BE4-03A5-D7AB-7A67
+std::optional<boot::SectionValue> ClockHealthPart::renderValue() const
 {
     const svc::ClockStatus status = clock_.status(time_.now());
     boot::JsonObjectBuilder json;
@@ -79,7 +82,7 @@ std::optional<std::string> ClockHealthPart::renderValue() const
     addSource(json, status.source);
     addAge(json, status.age);
     addSntp(json, sntp_);
-    return json.str();
+    return boot::sectionValueOrNone(json.str());
 }
 
 }  // namespace svc_shell
