@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B10E-9A42-72FE-DCA4
+// uses-cert: stamp-file GOLD 56BC-8BC6-5B30-FECE
 /// @file
 /// What the analog gate remembers beside the state of the power switch.
 #pragma once
@@ -45,7 +45,7 @@ enum class OtaCut : std::uint8_t {
 
 /// The OTA lock, the grant on the pins and the epoch of the power. Only the
 /// gate writes it; any task may read it meanwhile.
-// uses-cert: stamp GOLD A1B0-4707-1546-6A19
+// uses-cert: stamp GOLD 5970-9C3F-58BD-E769
 class GateRecord {
 public:
     /// Refuses the use of the analog pins until a power-on.
@@ -72,7 +72,7 @@ public:
     [[nodiscard]] bool heldOffByOta() const noexcept;
 
     /// The epoch of the latest change from off to on.
-    [[nodiscard]] core::PowerEpoch powerCycles() const noexcept;
+    [[nodiscard]] core::PowerEpoch powerEpoch() const noexcept;
 
 private:
     /// Locked while an OTA forbids power-on.
@@ -80,7 +80,7 @@ private:
     /// Cut when an OTA found the domain on, until it is powered again.
     std::atomic<OtaCut> cut_{OtaCut::None};
     /// Moves on at every off-to-on transition.
-    std::atomic<core::PowerEpoch> powerCycles_{core::PowerEpoch::first()};
+    std::atomic<core::PowerEpoch> powerEpoch_{core::PowerEpoch::first()};
     /// Withdrawn from the floating of the pins to the next power-on.
     std::atomic<PinGrant> grant_{PinGrant::Granted};
 };

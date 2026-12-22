@@ -1,34 +1,34 @@
-// uses-cert: stamp-file GOLD E660-475A-13FC-C710
+// uses-cert: stamp-file GOLD D761-1B5B-CE55-4E06
 /// @file
 /// Bookkeeping of the analog gate.
 #include "platform/gate_record.hpp"
 
 namespace platform {
 
-// uses-cert: stamp GOLD 775B-C330-FEDB-97F6
+// uses-cert: stamp GOLD CDE7-9576-CD78-1EF8
 void GateRecord::withdrawPins() noexcept
 {
     grant_ = PinGrant::Withdrawn;
 }
 
-// uses-cert: stamp GOLD 42C8-BDB4-8528-DEEA
+// uses-cert: stamp GOLD A2A2-46E4-3746-0061
 bool GateRecord::pinsWithdrawn() const noexcept
 {
     return grant_ == PinGrant::Withdrawn;
 }
 
-// uses-cert: stamp GOLD 1988-1A44-4527-8F14
+// uses-cert: stamp GOLD CF24-621D-8E47-1CA2
 void GateRecord::notePoweredOn(PowerChange change) noexcept
 {
     cut_ = OtaCut::None;
     if (change == PowerChange::PoweredOn) {
         // Only the gate writes, one command at a time.
-        powerCycles_ = powerCycles_.load().next();
+        powerEpoch_ = powerEpoch_.load().next();
     }
     grant_ = PinGrant::Granted;
 }
 
-// uses-cert: stamp GOLD 1C0E-780C-F50D-8D23
+// uses-cert: stamp GOLD 76F8-4FDE-3621-E10D
 void GateRecord::lockForOta(const PowerRails& rails) noexcept
 {
     ota_ = OtaLock::Locked;
@@ -37,28 +37,28 @@ void GateRecord::lockForOta(const PowerRails& rails) noexcept
     }
 }
 
-// uses-cert: stamp GOLD 742D-BD59-8DEB-AB8E
+// uses-cert: stamp GOLD 53CA-8B6E-A244-1B1C
 void GateRecord::unlockAfterOta() noexcept
 {
     ota_ = OtaLock::Open;
 }
 
-// uses-cert: stamp GOLD 62F2-A374-AF14-20DD
+// uses-cert: stamp GOLD E51A-40EC-FEC1-C295
 bool GateRecord::otaLocked() const noexcept
 {
     return ota_ == OtaLock::Locked;
 }
 
-// uses-cert: stamp GOLD 6DAD-999F-52EF-ED60
+// uses-cert: stamp GOLD 1924-0535-7F80-7210
 bool GateRecord::heldOffByOta() const noexcept
 {
     return ota_ == OtaLock::Locked || cut_ == OtaCut::Cut;
 }
 
-// uses-cert: stamp GOLD C095-22DA-E9FB-E759
-core::PowerEpoch GateRecord::powerCycles() const noexcept
+// uses-cert: stamp GOLD 9913-652A-FDD3-263F
+core::PowerEpoch GateRecord::powerEpoch() const noexcept
 {
-    return powerCycles_;
+    return powerEpoch_;
 }
 
 }  // namespace platform

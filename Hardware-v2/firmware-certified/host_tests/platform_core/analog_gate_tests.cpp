@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3093-9111-811A-FF7C
+// uses-cert: stamp-file GOLD CCCE-C53C-72B4-32B9
 /// @file
 /// Host tests of the analog gate, run through GPIO pin fakes that share one
 /// log, so that the order of the calls across pins shows.
@@ -211,14 +211,14 @@ void recordGrantAtRelease(
 }
 
 /// Reads everything another task may read, many times over.
-// uses-cert: stamp GOLD 21EA-70E3-AEA2-7379
+// uses-cert: stamp GOLD 7BAC-AADC-C60F-6166
 void pollGate(const GateRig& rig)
 {
     for (std::uint32_t i = 0; i < kConcurrentPolls; ++i) {
         const std::uint32_t nowMs = kPowerOnMs + i;
         (void)rig.gate.mayUseAnalogPins(nowMs);
         (void)rig.gate.analogEnabled();
-        (void)rig.gate.powerCycles();
+        (void)rig.gate.powerEpoch();
         (void)rig.gate.analogOffByOta();
     }
 }
@@ -379,26 +379,26 @@ TEST(AnalogGate, PowersOnAgainOnceUnlocked)
     EXPECT_EQ(rig.enable.pin.outputLevel(), core::PinLevel::High);
 }
 
-// uses-cert: stamp GOLD 6F9A-4EAF-7C7B-4BCF
+// uses-cert: stamp GOLD A3CD-1476-5EF0-EDC6
 TEST(AnalogGate, CountsOnlyOffToOnTransitions)
 {
     GateRig rig;
-    EXPECT_EQ(rig.gate.powerCycles(), kFirstEpoch);
+    EXPECT_EQ(rig.gate.powerEpoch(), kFirstEpoch);
     EXPECT_TRUE(rig.gate.enableAnalog(kCommand, kPowerOnMs).has_value());
     EXPECT_TRUE(rig.gate.enableAnalog(kCommand, kPowerOnMs).has_value());
-    EXPECT_EQ(rig.gate.powerCycles(), kFirstEpoch.next());
+    EXPECT_EQ(rig.gate.powerEpoch(), kFirstEpoch.next());
     EXPECT_TRUE(rig.gate.shutDown().has_value());
     EXPECT_TRUE(rig.gate.enableAnalog(kCommand, kPowerOnMs).has_value());
-    EXPECT_EQ(rig.gate.powerCycles(), kFirstEpoch.next().next());
+    EXPECT_EQ(rig.gate.powerEpoch(), kFirstEpoch.next().next());
 }
 
-// uses-cert: stamp GOLD 812E-D8D6-8BCE-A451
+// uses-cert: stamp GOLD 0B6B-24A2-AB5D-4AA4
 TEST(AnalogGate, ARefusedPowerOnIsNotCounted)
 {
     GateRig rig;
     rig.gate.lockForOta();
     EXPECT_FALSE(rig.gate.enableAnalog(kCommand, kPowerOnMs).has_value());
-    EXPECT_EQ(rig.gate.powerCycles(), kFirstEpoch);
+    EXPECT_EQ(rig.gate.powerEpoch(), kFirstEpoch);
 }
 
 // uses-cert: stamp GOLD 9EED-AD73-C506-F5EE

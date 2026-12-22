@@ -1,10 +1,11 @@
-// uses-cert: stamp-file GOLD DBA0-3A1B-8447-061F
+// uses-cert: stamp-file GOLD AD0F-E741-AFFF-BFA1
 /// @file
 /// Change of the audio source.
 
 #include "svc/source_selector.hpp"
 
 #include <algorithm>
+#include <utility>
 
 #include "svc/playback_constants.hpp"
 #include "svc/source_constants.hpp"
@@ -21,18 +22,49 @@ bool isSelectable(AudioSource source)
            kBluetoothRole == BluetoothRole::Sink;
 }
 
+/// What a change reports: a refused route matters most, then a mute left
+/// on, then the profile.
+// uses-cert: stamp GOLD 68BB-846B-C20C-DD32
+std::expected<void, SourceError> firstFailure(
+    const std::expected<void, SourceError>& routed,
+    const std::expected<void, SourceError>& opened)
+{
+    const bool refused =
+        !routed && routed.error() == SourceError::RouteFailed;
+    if (!refused && !opened) {
+        return opened;
+    }
+    return routed;
+}
+
+/// Sets the start-up volume of a DSP just powered.
+// uses-cert: stamp GOLD D0FC-33A1-59CE-9067
+std::expected<void, SourceError> applyDueVolume(RouteKeeper& keeper,
+                                                const SourcePorts& ports)
+{
+    if (keeper.state() != RouteState::VolumeDue) {
+        return {};
+    }
+    const auto due = std::min(ports.chosen.volume(), kStartupVolumeMax);
+    if (!ports.volume.setVolume(due)) {
+        return std::unexpected(SourceError::VolumeFailed);
+    }
+    keeper.volumeApplied();
+    return {};
+}
+
 }  // namespace
 
-// uses-cert: stamp GOLD 6649-AEFD-63B0-4F7A
+// uses-cert: stamp GOLD FC32-1218-98CD-0AFB
 SourceSelector::SourceSelector(SourcePorts ports, AudioSource initial)
     : ports_(ports),
       gate_(ports.mute),
-      keeper_(ports.route,
+      keeper_(ports.route, ports.profile,
               isSelectable(initial) ? initial : AudioSource::Fm)
 {
 }
 
-// uses-cert: stamp GOLD 77CB-3410-84B5-63F3
+// uses-cert: stamp GOLD 1275-2B5D-A0EB-126F
 std::expected<void, SourceError> SourceSelector::select(AudioSource source)
 {
     const std::lock_guard lock(mutex_);
@@ -49,7 +81,7 @@ std::expected<void, SourceError> SourceSelector::select(AudioSource source)
     return switchTo(source);
 }
 
-// uses-cert: stamp GOLD 259B-55FB-EB98-331F
+// uses-cert: stamp GOLD B206-9EE9-F9ED-81C3
 std::expected<void, SourceError> SourceSelector::sync()
 {
     const std::lock_guard lock(mutex_);
@@ -57,54 +89,61 @@ std::expected<void, SourceError> SourceSelector::sync()
         return {};
     }
     refreshPower();
-    if (keeper_.state() != RouteState::Routed) {
+    // A pending profile waits for the next selection: sync does not mute an
+    // audible radio again and again.
+    const RouteState state = keeper_.state();
+    if (state == RouteState::VolumeDue || state == RouteState::Pending) {
         return switchTo(keeper_.current());
     }
     return gate_.openIfLeftMuted();
 }
 
-// uses-cert: stamp GOLD 0722-5CF3-6ABF-42BF
+// uses-cert: stamp GOLD 9D78-9143-6DE1-A490
+SourceHold SourceSelector::hold()
+{
+    std::unique_lock lock(mutex_);
+    return {std::move(lock), keeper_.current(), keeper_.lastRadio()};
+}
+
+// uses-cert: stamp GOLD BB8A-EA01-9516-3DE3
 AudioSource SourceSelector::current() const noexcept
 {
     return keeper_.current();
 }
 
-// uses-cert: stamp GOLD 8799-147C-721E-4D04
+// uses-cert: stamp GOLD 64FD-F1F0-A81C-7908
 AudioSource SourceSelector::lastRadio() const noexcept
 {
     return keeper_.lastRadio();
 }
 
-// uses-cert: stamp GOLD 629D-BDDC-C2BE-3A7C
+// uses-cert: stamp GOLD DCCF-C1AE-8433-B697
 void SourceSelector::refreshPower()
 {
-    const core::PowerEpoch cycles = ports_.analog.powerCycles();
-    if (cycles != powerCycle_) {
-        powerCycle_ = cycles;
+    const core::PowerEpoch epoch = ports_.analog.powerEpoch();
+    if (epoch != powerEpoch_) {
+        powerEpoch_ = epoch;
         keeper_.expire();
         gate_.forgetStandby();
     }
 }
 
-// uses-cert: stamp GOLD 785B-EEB1-1A36-5AA1
+// uses-cert: stamp GOLD ABB7-9216-B408-7231
 std::expected<void, SourceError> SourceSelector::switchTo(AudioSource target)
 {
     if (!gate_.close()) {
         return abortSwitch();
     }
-    ports_.wait.wait(kSourceMuteSettleMs);
-    if (const auto volume = applyDueVolume(); !volume) {
+    ports_.wait.wait(kSourceMuteSettle);
+    if (const auto volume = applyDueVolume(keeper_, ports_);
+        !volume) {
         return volume;
     }
     const auto routed = keeper_.route(target);
-    const auto opened = gate_.open();
-    if (!routed) {
-        return routed;
-    }
-    return opened;
+    return firstFailure(routed, gate_.open());
 }
 
-// uses-cert: stamp GOLD D4DC-4BEC-0E36-F64D
+// uses-cert: stamp GOLD 3BB0-8755-3A54-AD9D
 std::expected<void, SourceError> SourceSelector::reapply()
 {
     const std::lock_guard lock(mutex_);
@@ -116,7 +155,7 @@ std::expected<void, SourceError> SourceSelector::reapply()
     return switchTo(keeper_.current());
 }
 
-// uses-cert: stamp GOLD 32BD-A66F-6F6C-EE33
+// uses-cert: stamp GOLD 400E-ABA6-46DC-2C69
 std::expected<void, SourceError> SourceSelector::abortSwitch()
 {
     // A DSP still without its start-up volume is not reopened. Otherwise the
@@ -128,21 +167,7 @@ std::expected<void, SourceError> SourceSelector::abortSwitch()
     return std::unexpected(SourceError::MuteFailed);
 }
 
-// uses-cert: stamp GOLD B610-DEFF-3BA5-3E0E
-std::expected<void, SourceError> SourceSelector::applyDueVolume()
-{
-    if (keeper_.state() != RouteState::VolumeDue) {
-        return {};
-    }
-    const int db = std::min(ports_.chosen.volumeDb(), kStartupVolumeMaxDb);
-    if (!ports_.volume.setVolume(db)) {
-        return std::unexpected(SourceError::VolumeFailed);
-    }
-    keeper_.volumeApplied();
-    return {};
-}
-
-// uses-cert: stamp GOLD F354-D3B0-BC26-3351
+// uses-cert: stamp GOLD 381F-79E9-6266-2EE5
 std::expected<void, SourceError> SourceSelector::enter()
 {
     const std::lock_guard lock(mutex_);
@@ -160,7 +185,7 @@ std::expected<void, SourceError> SourceSelector::enter()
     return {};
 }
 
-// uses-cert: stamp GOLD 2036-FA91-7161-961D
+// uses-cert: stamp GOLD 855F-594A-98BD-9D65
 std::expected<void, SourceError> SourceSelector::leave()
 {
     const std::lock_guard lock(mutex_);

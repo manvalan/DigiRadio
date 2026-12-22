@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 05B5-3A5F-3F01-B938
+// uses-cert: stamp-file GOLD 3B4A-33EC-8B94-481F
 /// @file
 /// Keeps the ESP32 pins wired to the analog domain floating while it is off.
 #pragma once
@@ -56,7 +56,7 @@ static_assert(!containsPin(kAnalogDomainPins, kPinBootButton));
 /// const queries meanwhile; they do not wait. The grant of mayUseAnalogPins
 /// is withdrawn before the first pin floats, but a task already between
 /// asking and driving a pin is not waited for.
-// uses-cert: stamp GOLD D233-6256-7EFD-9FCE
+// uses-cert: stamp GOLD 3207-860E-C6AF-BBD5
 class AnalogGate {
 public:
     /// Takes the power switch and the analog pins. The pins and the switch
@@ -115,7 +115,7 @@ public:
     /// The epoch of the analog supply: a new one at every change from off
     /// to on. A driver that sees it change knows its chip lost power and
     /// must start again.
-    [[nodiscard]] core::PowerEpoch powerCycles() const noexcept;
+    [[nodiscard]] core::PowerEpoch powerEpoch() const noexcept;
 
 private:
     /// Floats every analog pin before a power-on from off, then asks the

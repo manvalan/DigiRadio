@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E6F4-E80E-857F-5190
+// uses-cert: stamp-file GOLD 9FB6-1146-79F1-05B3
 /// @file
 /// The board the restore drives: it logs every call and fails on request.
 #pragma once
@@ -10,7 +10,6 @@
 #include <variant>
 #include <vector>
 
-#include "core/power_epoch.hpp"
 #include "svc/analog_cycle.hpp"
 #include "svc/source_resume.hpp"
 #include "svc/tune_target_port.hpp"
@@ -19,10 +18,10 @@
 namespace svc_test {
 
 /// The state of the fake board, set and read by the test.
-// uses-cert: stamp GOLD 1F05-AEA3-E3B7-D281
+// uses-cert: stamp GOLD CBA1-B1D8-B31A-E223
 struct BoardScript {
     bool analogOn{true};
-    core::PowerEpoch cycles{core::PowerEpoch::first().next()};
+    core::PowerEpoch epoch{core::PowerEpoch::first().next()};
     std::optional<svc::VolumeError> volumeFailure;
     std::optional<svc::SourceResumeError> syncFailure;
     std::optional<svc::SourceResumeError> chosenFailure;
@@ -31,7 +30,7 @@ struct BoardScript {
 };
 
 /// Volume, source, tuner and analog supply in one.
-// uses-cert: stamp GOLD C08D-04B0-62F6-0699
+// uses-cert: stamp GOLD 9D7D-D224-44C1-6CBE
 class FakeResumeBoard final : public svc::IVolume,
                               public svc::ISourceResume,
                               public svc::ITuneTarget,
@@ -42,10 +41,12 @@ public:
     [[nodiscard]] BoardScript& script() const noexcept { return script_; }
 
     /// Logs the volume.
-    // uses-cert: stamp GOLD 9527-1456-3B4A-EE66
-    std::expected<void, svc::VolumeError> setVolume(int volumeDb) override
+    // uses-cert: stamp GOLD 1C2E-9F7B-9D0F-27A1
+    std::expected<void, svc::VolumeError> setVolume(
+        core::VolumeLevel volume) override
     {
-        script_.log.push_back("volume " + std::to_string(volumeDb));
+        const auto db = core::truncateTo<core::dB>(volume.value());
+        script_.log.push_back("volume " + std::to_string(db.value()));
         if (script_.volumeFailure) {
             return std::unexpected(*script_.volumeFailure);
         }
@@ -86,12 +87,13 @@ public:
     }
 
     /// Logs the FM frequency.
-    // uses-cert: stamp GOLD 3098-A496-21B9-6503
+    // uses-cert: stamp GOLD 7145-F139-93E0-7A7F
     std::expected<void, svc::TuneError> tune(
         const svc::TuneTarget& target) override
     {
         script_.log.push_back(
-            "tune " + std::to_string(std::get<std::uint32_t>(target)));
+            "tune " + std::to_string(
+            std::get<core::Frequency<core::kHz>>(target).value()));
         if (script_.tuneFailure) {
             return std::unexpected(*script_.tuneFailure);
         }
@@ -103,10 +105,10 @@ public:
     [[nodiscard]] bool analogOn() const override { return script_.analogOn; }
 
     /// As scripted.
-    // uses-cert: stamp GOLD 3FCB-0367-24EE-4E11
-    [[nodiscard]] core::PowerEpoch powerCycles() const override
+    // uses-cert: stamp GOLD 9533-5C2C-FAED-E4E8
+    [[nodiscard]] core::PowerEpoch powerEpoch() const override
     {
-        return script_.cycles;
+        return script_.epoch;
     }
 
 private:

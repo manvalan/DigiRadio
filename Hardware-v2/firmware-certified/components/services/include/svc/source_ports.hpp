@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D56D-1F95-5867-E23E
+// uses-cert: stamp-file GOLD C789-930B-4085-8EF0
 /// @file
 /// Ports the source selection drives, and the errors of a selection.
 #pragma once
@@ -7,6 +7,7 @@
 #include <expected>
 
 #include "core/power_epoch.hpp"
+#include "core/quantity.hpp"
 #include "svc/audio_source.hpp"
 #include "svc/volume_port.hpp"
 
@@ -22,6 +23,8 @@ enum class SourceError : std::uint8_t {
     Unavailable,
     /// The start-up volume could not be set; the output stays muted.
     VolumeFailed,
+    /// The profile of the source could not be applied; the source is heard.
+    ProfileFailed,
 };
 
 /// Connects one source to the audio output.
@@ -51,7 +54,7 @@ public:
 };
 
 /// Tells whether the analog supply is on. It cannot switch it.
-// uses-cert: stamp GOLD 2A84-54A4-B981-FE21
+// uses-cert: stamp GOLD F293-8FCA-2C3C-951E
 class IAnalogStatus {
 public:
     /// Lets the concrete status release its resources.
@@ -60,23 +63,35 @@ public:
     /// True while the analog supply is on.
     [[nodiscard]] virtual bool analogOn() const = 0;
 
-    /// The epoch of the supply; it changes at every new switch-on.
-    [[nodiscard]] virtual core::PowerEpoch powerCycles() const = 0;
+    /// Which power-on of the supply is the current one.
+    [[nodiscard]] virtual core::PowerEpoch powerEpoch() const = 0;
 };
 
 /// Lets real time pass.
-// uses-cert: stamp GOLD 2100-490B-8741-68F0
+// uses-cert: stamp GOLD 6CAF-F5F2-DC70-B0D1
 class IWait {
 public:
     /// Lets the concrete wait release its resources.
     virtual ~IWait() = default;
 
-    /// Returns only after at least this many milliseconds.
-    virtual void wait(std::uint32_t ms) = 0;
+    /// Returns only after at least this long.
+    virtual void wait(core::Delay<core::ms> time) = 0;
+};
+
+/// Gives the output the sound profile of a source.
+// uses-cert: stamp GOLD DE84-B20F-D9F1-B86C
+class ISourceProfile {
+public:
+    /// Lets the concrete profile release its resources.
+    virtual ~ISourceProfile() = default;
+
+    /// Applies the profile of the source; called while the output is muted.
+    [[nodiscard]] virtual std::expected<void, SourceError> apply(
+        AudioSource source) = 0;
 };
 
 /// The ports the source selection drives; all must outlive the selector.
-// uses-cert: stamp GOLD F425-251F-5627-3A37
+// uses-cert: stamp GOLD 6EA0-A3B1-BEE8-6E48
 struct SourcePorts {
     /// Connects the chosen source.
     ISourceRoute& route;
@@ -90,6 +105,8 @@ struct SourcePorts {
     IVolume& volume;
     /// The volume to set, before the start-up ceiling.
     const IChosenVolume& chosen;
+    /// Shapes the sound of the source just routed.
+    ISourceProfile& profile;
 };
 
 }  // namespace svc

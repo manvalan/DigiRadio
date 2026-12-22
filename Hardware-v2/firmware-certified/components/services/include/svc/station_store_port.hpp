@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D3ED-1470-327C-2618
+// uses-cert: stamp-file GOLD 079E-031C-C33B-629F
 /// @file
 /// Port to the saved stations, used by the parts that show and change them.
 #pragma once
@@ -41,7 +41,7 @@ public:
 };
 
 /// The saved stations. A change that returns success is durable.
-// uses-cert: stamp GOLD C40B-B8E3-66A5-87D9
+// uses-cert: stamp GOLD 7913-0D0E-47FB-9426
 class IStationStore {
 public:
     /// Lets the concrete store release its resources.
@@ -50,13 +50,6 @@ public:
     /// What is known of the saved list. Unless it is Loaded, list() is empty
     /// and every change is refused.
     [[nodiscard]] virtual StationListCondition condition() const = 0;
-
-    /// True once the saved list has been read.
-    // uses-cert: stamp GOLD 9B9F-35DA-261D-E72A
-    [[nodiscard]] virtual bool loaded() const
-    {
-        return condition() == StationListCondition::Loaded;
-    }
 
     /// The stations, first to last.
     [[nodiscard]] virtual const std::vector<Station>& list() const = 0;
@@ -67,21 +60,21 @@ public:
 
     /// Deletes the station at this position.
     [[nodiscard]] virtual std::expected<void, StationListError> removeAt(
-        std::size_t index) = 0;
+        PresetIndex index) = 0;
 
     /// Moves a station from one position to another.
     [[nodiscard]] virtual std::expected<void, StationListError> reorder(
-        std::size_t from, std::size_t to) = 0;
+        PresetIndex from, PresetIndex to) = 0;
 };
 
 /// Proof that the reset of the station list was asked for on purpose.
-// uses-cert: stamp GOLD 1CC3-EB63-2282-4C3E
+// uses-cert: stamp GOLD 33B9-4D4E-5E91-AC0B
 class ResetConfirmation {
 public:
     /// A confirmation when the text is kStationsResetConfirmation, or
     /// NotConfirmed.
     [[nodiscard]] static std::expected<ResetConfirmation, StationListError>
-    create(std::string_view text);
+    make(std::string_view text);
 
 private:
     ResetConfirmation() = default;

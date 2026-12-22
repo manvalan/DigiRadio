@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 386C-DE20-CEE6-6280
+// uses-cert: stamp-file GOLD E515-0C37-E10C-B65E
 /// @file
 /// Remembers whether the radio is in standby, for who may not ask the
 /// selector without waiting.
@@ -8,14 +8,13 @@
 #include <expected>
 #include <mutex>
 
-#include "core/power_epoch.hpp"
 #include "svc/analog_cycle.hpp"
 #include "svc/source_control.hpp"
 
 namespace compose {
 
 /// The standby every actor uses; it records what succeeded.
-// uses-cert: stamp GOLD F919-1756-DD58-18A8
+// uses-cert: stamp GOLD B8AB-38D2-4635-C06A
 class StandbyLedger final : public svc::IStandby {
 public:
     /// Both must outlive this.
@@ -36,7 +35,7 @@ private:
     svc::IStandby& standby_;
     const svc::IAnalogCycle& analog_;
     std::atomic<bool> held_{false};
-    std::atomic<core::PowerEpoch> cycle_{core::PowerEpoch::first()};
+    std::atomic<core::PowerEpoch> epoch_{core::PowerEpoch::first()};
     std::mutex order_;
 };
 

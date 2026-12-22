@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E689-8419-F909-099B
+// uses-cert: stamp-file GOLD C7CE-1770-D1B2-D074
 /// @file
 /// Port that tells whether and how often the analog supply was switched on.
 #pragma once
@@ -8,7 +8,7 @@
 namespace svc {
 
 /// Read-only view of the analog supply. It cannot switch it.
-// uses-cert: stamp GOLD AEFE-A6BB-96E3-AA7B
+// uses-cert: stamp GOLD B662-9F4F-DFA1-6926
 class IAnalogCycle {
 public:
     /// Lets the concrete view release its resources.
@@ -17,8 +17,8 @@ public:
     /// True while the analog supply is on.
     [[nodiscard]] virtual bool analogOn() const = 0;
 
-    /// The epoch of the supply; it changes at every new switch-on.
-    [[nodiscard]] virtual core::PowerEpoch powerCycles() const = 0;
+    /// Which power-on of the supply is the current one.
+    [[nodiscard]] virtual core::PowerEpoch powerEpoch() const = 0;
 };
 
 }  // namespace svc
