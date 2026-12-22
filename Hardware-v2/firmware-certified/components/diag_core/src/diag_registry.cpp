@@ -10,7 +10,7 @@
 namespace diag {
 
 /// A refused registration keeps the checks as they were and is remembered.
-// uses-cert: stamp GOLD 3C08-4E34-2A0A-102B
+// uses-cert: stamp GOLD A136-F1A4-6774-A0FF
 platform::PlatformStatus DiagRegistry::add(PeripheralCheck check,
                                            const IDiagCheck& source)
 {
@@ -23,21 +23,21 @@ platform::PlatformStatus DiagRegistry::add(PeripheralCheck check,
     return {};
 }
 
-// uses-cert: stamp GOLD 7FA3-C9E2-2105-DB87
+// uses-cert: stamp GOLD 4464-AAD1-5028-CBD2
 bool DiagRegistry::expects(PeripheralCheck check) const noexcept
 {
     return expected_.contains(check);
 }
 
 /// An id outside the list is not expected, so it has no source either.
-// uses-cert: stamp GOLD 9A17-55D6-3A50-7B02
+// uses-cert: stamp GOLD BA4B-B130-EE10-005E
 const IDiagCheck* DiagRegistry::sourceOf(PeripheralCheck check) const noexcept
 {
     const auto index = static_cast<std::size_t>(check);
     return expects(check) ? checks_[index] : nullptr;
 }
 
-// uses-cert: stamp GOLD 2C48-7FA7-6542-2790
+// uses-cert: stamp GOLD 5B01-D176-5C69-A3C1
 Reading DiagRegistry::reading(PeripheralCheck check) const
 {
     const IDiagCheck* source = sourceOf(check);
@@ -52,7 +52,7 @@ Reading DiagRegistry::reading(PeripheralCheck check) const
 }
 
 /// The clock is read after the check, so a reading is never from the future.
-// uses-cert: stamp GOLD A76B-170B-5CCA-3104
+// uses-cert: stamp GOLD 00CC-F310-E703-AF86
 Reading DiagRegistry::judged(PeripheralCheck check, const Reading& pass) const
 {
     if (!pass.takenAtMs.has_value()) {
@@ -67,7 +67,7 @@ Reading DiagRegistry::judged(PeripheralCheck check, const Reading& pass) const
 }
 
 /// The subtraction is unsigned, so it holds across a wrap of the clock.
-// uses-cert: stamp GOLD D235-EBC5-570E-1EF6
+// uses-cert: stamp GOLD E0E7-8093-6560-7599
 std::optional<std::uint32_t> DiagRegistry::ageMs(PeripheralCheck check) const
 {
     const IDiagCheck* source = sourceOf(check);
@@ -83,7 +83,7 @@ std::optional<std::uint32_t> DiagRegistry::ageMs(PeripheralCheck check) const
 
 /// Each check is read once, so one that changes during the walk cannot be
 /// seen twice with two outcomes.
-// uses-cert: stamp GOLD 7014-E012-2125-B6B0
+// uses-cert: stamp GOLD 8403-2F8A-A89E-1F8D
 Outcome DiagRegistry::summary() const
 {
     if (registrations_ == Registrations::Refused) {
@@ -105,7 +105,7 @@ Outcome DiagRegistry::summary() const
     return total;
 }
 
-// uses-cert: stamp GOLD 43A7-31F2-6447-DA68
+// uses-cert: stamp GOLD CED4-8DC1-298C-11EE
 Registrations DiagRegistry::registrations() const noexcept
 {
     return registrations_;

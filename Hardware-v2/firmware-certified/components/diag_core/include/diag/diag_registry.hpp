@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E262-EA7F-7B58-1BBE
+// uses-cert: stamp-file GOLD 68C8-7290-9FC6-7506
 /// @file
 /// Registry of the peripheral checks, one for each expected peripheral.
 #pragma once
@@ -24,7 +24,7 @@ enum class Registrations { AllAccepted, Refused };
 /// so it is never counted as good. A refused registration is remembered and
 /// makes the summary Failed; the boot goes on. add() runs before the tasks
 /// start, so the plain fields need no lock.
-// uses-cert: stamp GOLD 8F84-305A-4FC0-D3F9
+// uses-cert: stamp GOLD 0484-DBFF-5063-B975
 class DiagRegistry {
 public:
     /// Judges the age of the readings on this clock, which must outlive the
@@ -47,7 +47,8 @@ public:
 
     /// Registers the check of a peripheral; it must outlive the registry.
     /// BadArgument for a second check of the same peripheral, or for an id
-    /// that is not in the expected list; registrations() keeps the refusal.
+    /// outside the list of checks; registrations() keeps the refusal. A check
+    /// that is not expected at this start is accepted.
     [[nodiscard]] platform::PlatformStatus add(PeripheralCheck check,
                                                const IDiagCheck& source);
 
