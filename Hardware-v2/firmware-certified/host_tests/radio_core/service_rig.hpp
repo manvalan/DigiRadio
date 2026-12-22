@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1ABC-681D-C05D-1B2E
+// uses-cert: stamp-file GOLD 895B-FA13-243C-8217
 /// @file
 /// A RadioService over the fakes.
 #pragma once
@@ -6,6 +6,7 @@
 #include <vector>
 
 #include "boot_fakes.hpp"
+#include "crystal_values.hpp"
 #include "fake_flash_reader.hpp"
 #include "image_test_constants.hpp"
 #include "radio/gated_reset_pin.hpp"
@@ -120,7 +121,7 @@ struct ServiceWires {
 };
 
 /// The service and everything around it.
-// uses-cert: stamp GOLD 49A8-3C6A-9C44-5192
+// uses-cert: stamp GOLD F17A-C188-B89B-157A
 struct ServiceRig {
     /// A rig with this store.
     // uses-cert: stamp GOLD 7122-38AB-E928-187D
@@ -141,7 +142,7 @@ struct ServiceRig {
         {wires.transport, wires.gates.rstb, wires.delay, bench.time,
          wires.setup},
         {images.patch, images.fm, images.dab},
-        {kBootIbias, kBootXtalHz, kBootCtun}};
+        kBootParams};
     /// The unit under test.
     radio::RadioService service{{loader, wires.transport, wires.stc,
                                  seams.flash, wires.gates.window,

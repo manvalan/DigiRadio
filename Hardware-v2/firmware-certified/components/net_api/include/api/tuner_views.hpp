@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8E4C-95D0-8416-D538
+// uses-cert: stamp-file GOLD 6558-6BD0-22FC-E15A
 /// @file
 /// The tuner as the HTTP layer sees it. The owners of the domain map their
 /// state into these values when the application is composed.
@@ -8,6 +8,8 @@
 #include <optional>
 #include <string>
 #include <vector>
+
+#include "core/quantity.hpp"
 
 namespace api {
 
@@ -24,7 +26,7 @@ struct ItemTagsView {
 };
 
 /// What the tuner measures on the FM frequency.
-// uses-cert: stamp GOLD 0A5B-6E9D-4D34-E8FF
+// uses-cert: stamp GOLD B9DE-B468-7AA0-9DB4
 struct FmSignalView {
     /// Tuned frequency in kHz. The app requires it.
     std::uint32_t frequencyKhz = 0;
@@ -32,8 +34,8 @@ struct FmSignalView {
     std::optional<std::int32_t> rssiDbuv;
     /// Signal to noise ratio in dB.
     std::optional<std::int32_t> snrDb;
-    /// Carrier offset in ppm, already scaled from the chip units.
-    std::optional<std::int32_t> freqOffPpm;
+    /// Carrier offset, already scaled from the chip units.
+    std::optional<core::Deviation<core::ppm>> freqOff;
     /// Stereo pilot detected.
     std::optional<bool> stereo;
 };

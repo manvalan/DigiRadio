@@ -112,7 +112,7 @@ struct RadioPace {
 };
 
 /// The image store and the boot of the chip.
-// uses-cert: stamp GOLD DAD0-DC79-6325-3E14
+// uses-cert: stamp GOLD D6C4-5D74-F52B-C330
 struct RadioChip {
     /// Over the gated lines.
     RadioChip(const RadioBoardSeams& board, RadioLines& lines,

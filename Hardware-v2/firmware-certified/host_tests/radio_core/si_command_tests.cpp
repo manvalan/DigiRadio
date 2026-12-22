@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5817-7C82-B970-6C7B
+// uses-cert: stamp-file GOLD CCF4-B3B6-DD58-5DD3
 /// @file
 /// Host tests of the bytes of the Si4684 commands.
 
@@ -11,6 +11,7 @@
 
 #include "radio/front_end_properties.hpp"
 #include "radio/si_command.hpp"
+#include "crystal_command_values.hpp"
 #include "radio_test_constants.hpp"
 #include "store_test_constants.hpp"
 
@@ -29,13 +30,11 @@ bool holds(const radio::SiCommand& command,
 }  // namespace
 
 /// POWER_UP carries the crystal data in the order the chip reads it.
-// uses-cert: stamp GOLD 005C-56DF-824E-AD64
+// uses-cert: stamp GOLD E7B5-E8BF-3AF0-97A2
 TEST(SiCommand, PowerUpHasTheDatasheetBytes)
 {
-    const radio::PowerUpParams params{radio_test::kIbias,
-                                      radio_test::kXtalHz,
-                                      radio_test::kCtun};
-    EXPECT_TRUE(holds(radio::powerUp(params), radio_test::kPowerUpBytes));
+    const auto command = radio::powerUp(radio_test::kCommandParams);
+    EXPECT_TRUE(holds(command, radio_test::kPowerUpBytes));
 }
 
 /// The commands with no argument are the opcode and a zero byte.
@@ -58,11 +57,10 @@ TEST(SiCommand, SetPropertySendsLittleEndianFields)
 }
 
 /// The longest command fills the buffer exactly: append() drops nothing.
-// uses-cert: stamp GOLD E343-A5F6-31F1-B0B1
+// uses-cert: stamp GOLD 2945-A2C1-84A9-6F59
 TEST(SiCommand, PowerUpFillsTheCommandExactly)
 {
-    const auto command = radio::powerUp(radio::PowerUpParams{
-        radio_test::kIbias, radio_test::kXtalHz, radio_test::kCtun});
+    const auto command = radio::powerUp(radio_test::kCommandParams);
     EXPECT_EQ(radio::kPowerUpBytes, radio_test::kLongestCommandBytes);
     EXPECT_EQ(radio::kMaxCommandBytes, radio_test::kLongestCommandBytes);
     EXPECT_EQ(command.bytes().size(), radio_test::kLongestCommandBytes);

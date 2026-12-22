@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3E5D-4CED-FAA5-31C0
+// uses-cert: stamp-file GOLD 9162-35F2-4DD8-92EE
 /// @file
 /// Host tests of the views of the radio values.
 
@@ -13,7 +13,7 @@ using radio_api::serviceViewsOf;
 using radio_api::statusViewOf;
 
 /// A booted radio on FM with a valid channel.
-// uses-cert: stamp GOLD ABE3-4620-496E-3510
+// uses-cert: stamp GOLD 9169-2B29-6E6A-B9C7
 radio::RadioHealth fmHealth()
 {
     radio::RadioHealth health{};
@@ -22,7 +22,7 @@ radio::RadioHealth fmHealth()
     health.fm = radio::FmSignal{
         .rssiDbuv = radio_api_test::kRssi,
         .snrDb = radio_api_test::kSnr,
-        .freqOffsetPpm = radio_api_test::kFreqOffPpm,
+        .freqOffset = core::Deviation<core::ppm>(radio_api_test::kFreqOffPpm),
         .valid = true,
         .frequencyKhz = radio_api_test::kFmKhz};
     return health;
@@ -55,7 +55,7 @@ TEST(TunerViewMap, showsNothingBootedWithTheAnalogSideOff)
     EXPECT_FALSE(view.dab.has_value());
 }
 
-// uses-cert: stamp GOLD AC28-0885-92C2-D5CE
+// uses-cert: stamp GOLD 3FEB-46CD-7DD8-A68B
 TEST(TunerViewMap, showsTheFmMeasure)
 {
     const api::TunerStatusView view = statusViewOf(fmHealth());
@@ -66,7 +66,7 @@ TEST(TunerViewMap, showsTheFmMeasure)
     EXPECT_EQ(view.fm->signal.frequencyKhz, radio_api_test::kFmKhz);
     EXPECT_EQ(view.fm->signal.rssiDbuv, radio_api_test::kRssi);
     EXPECT_EQ(view.fm->signal.snrDb, radio_api_test::kSnr);
-    EXPECT_EQ(view.fm->signal.freqOffPpm, radio_api_test::kFreqOffPpm);
+    EXPECT_EQ(view.fm->signal.freqOff->value(), radio_api_test::kFreqOffPpm);
     EXPECT_FALSE(view.fm->signal.stereo.has_value());
     EXPECT_TRUE(view.fm->rds.stationName.empty());
 }

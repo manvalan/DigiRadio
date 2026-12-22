@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 84EA-54B6-93AC-897E
+// uses-cert: stamp-file GOLD 8C03-6920-2B67-F61A
 /// @file
 /// Signal quality of the tuned FM channel, read from the chip reply.
 #pragma once
@@ -6,13 +6,14 @@
 #include <cstdint>
 #include <optional>
 
+#include "core/quantity.hpp"
 #include "radio/radio_error.hpp"
 #include "radio/si_reply.hpp"
 
 namespace radio {
 
 /// What FM_RSQ_STATUS says about the tuned channel.
-// uses-cert: stamp GOLD 41C0-DBD1-5866-BBB4
+// uses-cert: stamp GOLD 3D5D-9A8D-5913-9327
 struct FmSignal {
     /// Received signal strength, in dBuV.
     std::int8_t rssiDbuv;
@@ -20,8 +21,8 @@ struct FmSignal {
     std::int8_t snrDb;
     /// Multipath indicator, when the reply is long enough to carry it.
     std::optional<std::uint8_t> multipath;
-    /// Frequency offset of the carrier, in ppm.
-    std::int16_t freqOffsetPpm;
+    /// Frequency offset of the carrier.
+    core::Deviation<core::ppm> freqOffset{0};
     /// The chip holds the channel valid by its thresholds.
     bool valid;
     /// The AFC is at the end of its range.

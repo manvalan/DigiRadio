@@ -862,7 +862,7 @@ add_library(radio_core
   ../components/radio_core/src/post_boot_plan.cpp
   ../components/radio_core/src/post_boot_configurator.cpp)
 target_include_directories(radio_core PUBLIC ../components/radio_core/include)
-target_link_libraries(radio_core PUBLIC platform_core)
+target_link_libraries(radio_core PUBLIC platform_core core)
 
 add_executable(si_command_tests radio_core/si_command_tests.cpp)
 target_include_directories(si_command_tests PRIVATE radio_core)
@@ -1163,7 +1163,7 @@ add_library(net_api
   ../components/net_api/src/station_recall.cpp
   ../components/net_api/src/station_tune_endpoint.cpp)
 target_include_directories(net_api PUBLIC ../components/net_api/include)
-target_link_libraries(net_api PUBLIC commands boot_core svc_stations)
+target_link_libraries(net_api PUBLIC commands boot_core svc_stations core)
 
 add_executable(json_reader_parse_tests net_api/json_reader_parse_tests.cpp)
 target_link_libraries(json_reader_parse_tests PRIVATE net_api GTest::gtest_main)

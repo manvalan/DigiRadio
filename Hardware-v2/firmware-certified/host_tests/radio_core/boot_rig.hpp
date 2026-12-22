@@ -1,16 +1,17 @@
-// uses-cert: stamp-file GOLD A385-B8D8-36AA-F718
+// uses-cert: stamp-file GOLD F5B9-681D-D52C-20A9
 /// @file
 /// A BootLoader over the boot fakes.
 #pragma once
 
 #include "boot_fakes.hpp"
+#include "crystal_values.hpp"
 #include "radio/boot_loader.hpp"
 #include "radio/post_boot_configurator.hpp"
 
 namespace radio_test {
 
 /// Loader with everything it needs.
-// uses-cert: stamp GOLD EC47-9902-62A2-2E02
+// uses-cert: stamp GOLD FCBC-C361-CB7C-A7B1
 struct LoaderRig {
     /// Clock, journal and chip.
     Bench bench;
@@ -24,7 +25,7 @@ struct LoaderRig {
     radio::BootLoader loader{
         {wires.transport, wires.pin, wires.delay, bench.time, setup},
         {images.patch, images.fm, images.dab},
-        {kBootIbias, kBootXtalHz, kBootCtun}};
+        kBootParams};
 };
 
 }  // namespace radio_test

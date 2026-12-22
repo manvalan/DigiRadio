@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 42B3-A57B-32A3-59E3
+// uses-cert: stamp-file GOLD 7026-84BA-016C-EF39
 /// @file
 /// Reading of the FM_RSQ_STATUS reply.
 
@@ -41,7 +41,7 @@ std::uint32_t readFrequencyKhz(
 }
 
 /// Fields of a payload of at least kFmRsqMinPayload bytes.
-// uses-cert: stamp GOLD 3F43-C521-4395-8D9C
+// uses-cert: stamp GOLD 01DA-BC66-5DB4-FA83
 FmSignal readFields(std::span<const std::uint8_t> payload) noexcept
 {
     const std::uint8_t flags = payload[kFmRsqFlagsAt];
@@ -50,7 +50,7 @@ FmSignal readFields(std::span<const std::uint8_t> payload) noexcept
         .rssiDbuv = signedByte(payload[kFmRsqRssiAt]),
         .snrDb = signedByte(payload[kFmRsqSnrAt]),
         .multipath = readMultipath(payload),
-        .freqOffsetPpm = static_cast<std::int16_t>(offset * kFmFreqOffPpm),
+        .freqOffset = core::Deviation<core::ppm>(offset * kFmFreqOffPpm),
         .valid = (flags & kFmRsqValidBit) != 0,
         .afcRail = (flags & kFmRsqAfcRailBit) != 0,
         .frequencyKhz = readFrequencyKhz(payload)};

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A39B-9B58-473F-8D12
+// uses-cert: stamp-file GOLD 60A1-B6C8-E71C-C50E
 /// @file
 /// Bytes of the Si4684 commands, built without touching any bus.
 #pragma once
@@ -8,6 +8,7 @@
 #include <cstdint>
 #include <span>
 
+#include "radio/crystal_types.hpp"
 #include "radio/property.hpp"
 #include "radio/radio_constants.hpp"
 #include "radio/radio_error.hpp"
@@ -31,17 +32,6 @@ public:
 private:
     std::array<std::uint8_t, kMaxCommandBytes> data_{};
     std::size_t size_ = 0;
-};
-
-/// Crystal data that POWER_UP needs.
-// uses-cert: stamp GOLD 8DFB-D349-BFAE-6249
-struct PowerUpParams {
-    /// Bias current setting of the crystal oscillator.
-    std::uint8_t ibias;
-    /// Crystal frequency in Hz.
-    std::uint32_t xtalHz;
-    /// Trim capacitor setting of the crystal.
-    std::uint8_t ctun;
 };
 
 /// POWER_UP with the crystal clock of the board.

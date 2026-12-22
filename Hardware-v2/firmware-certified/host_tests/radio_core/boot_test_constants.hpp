@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 46EF-1878-FD23-0C8B
+// uses-cert: stamp-file GOLD 2BA9-2182-8C72-965A
 /// @file
 /// Values that the boot host tests expect. Every image byte is synthetic.
 #pragma once
@@ -84,7 +84,7 @@ constexpr std::uint32_t kSlowTransferMs = 700;
 
 /// Crystal data the boot tests pass in.
 constexpr std::uint8_t kBootIbias = 72;
-constexpr std::uint32_t kBootXtalHz = 19200000;
+constexpr std::int32_t kBootXtalHz = 19200000;
 constexpr std::uint8_t kBootCtun = 5;
 
 /// POWER_UP that those values make (AN649).
