@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FB59-BC41-B238-B6F9
+// uses-cert: stamp-file GOLD 1748-3006-5156-57D3
 /// @file
 /// Escaping of texts and formatting of decimal numbers.
 
@@ -53,6 +53,17 @@ std::string withoutTrailingZeros(std::string fixed)
     return fixed == "-0" ? "0" : fixed;
 }
 
+/// The number written by to_chars, with no change of its digits.
+// uses-cert: stamp GOLD 0339-5F24-A0CA-3953
+std::string printed(double number, std::chars_format format, int precision)
+{
+    std::array<char, kDecimalBufferSize> buffer{};
+    const auto written = std::to_chars(
+        buffer.data(), buffer.data() + buffer.size(), number, format,
+        precision);
+    return {buffer.data(), written.ptr};
+}
+
 }  // namespace
 
 // uses-cert: stamp GOLD 0CE3-EBA8-55CC-B4DD
@@ -66,17 +77,29 @@ std::string quotedText(std::string_view text)
     return quoted;
 }
 
-// uses-cert: stamp GOLD A5A0-18E0-02D9-F7A5
+// uses-cert: stamp GOLD DD1A-9AA8-7EB1-CDC2
 std::string decimalText(double number, int decimals)
 {
     if (!std::isfinite(number)) {
         return kNullLiteral;
     }
-    std::array<char, kDecimalBufferSize> buffer{};
-    const auto written = std::to_chars(
-        buffer.data(), buffer.data() + buffer.size(), number,
-        std::chars_format::fixed, decimals);
-    return withoutTrailingZeros({buffer.data(), written.ptr});
+    return withoutTrailingZeros(
+        printed(number, std::chars_format::fixed, decimals));
+}
+
+// uses-cert: stamp GOLD F30D-D1E2-4CE0-53AD
+std::string styledText(FormattedNumber number)
+{
+    if (!std::isfinite(number.value)) {
+        return kNullLiteral;
+    }
+    if (number.style == NumberStyle::General) {
+        return printed(number.value, std::chars_format::general,
+                       kGeneralDigits);
+    }
+    return printed(number.value, std::chars_format::fixed,
+                   number.style == NumberStyle::OneDecimal ? 1
+                                                           : kMaxDecimals);
 }
 
 }  // namespace api

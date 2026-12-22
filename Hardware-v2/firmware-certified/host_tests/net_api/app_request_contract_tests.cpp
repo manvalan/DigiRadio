@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F680-686D-D0E2-DE92
+// uses-cert: stamp-file GOLD 0082-50D3-BA6E-5BCA
 /// @file
 /// The request bodies the iOS app sends, through the endpoints that read
 /// them.
@@ -8,6 +8,7 @@
 
 #include <gtest/gtest.h>
 
+#include "boot/byte_size.hpp"
 #include "api/api_constants.hpp"
 #include "api/audio_endpoint.hpp"
 #include "api/tuner_command_endpoints.hpp"
@@ -35,14 +36,15 @@ void expectAccepted(boot::IEndpoint &endpoint, HttpMethod method,
 }
 
 /// The tuner endpoints over one fake port.
-// uses-cert: stamp GOLD 173E-4906-A920-A414
+// uses-cert: stamp GOLD C411-ED05-5B60-75C5
 class AppTunerRequestTest : public ::testing::Test {
 protected:
     api_test::FakeTunerControl tuner;
     api_test::FakeCommandGate gate;
     api::TunerTuneEndpoint tune{tuner, gate};
     api::TunerPlayEndpoint play{tuner, gate};
-    api::TunerSeekEndpoint seek{tuner, gate};
+    api::TunerSeekEndpoint longSeek{tuner, gate};
+    api_test::LongAsEndpoint seek{longSeek};
 
     /// The tune the port received for a body.
     // uses-cert: stamp GOLD BB1D-5706-293D-6CA1
@@ -149,11 +151,13 @@ TEST_F(AppProfileRequestTest, FaderEndsAnyOrderAndAnExtraMember)
     EXPECT_EQ(profile.enhancements.bassLevel, api_test::kAppBass);
 }
 
-// uses-cert: stamp GOLD 5152-99BE-8957-707B
+// uses-cert: stamp GOLD 4184-EC55-0159-BBC6
 TEST(AppProfileBody, FitsTheLargestAcceptedBody)
 {
-    EXPECT_LE(api_test::kAppProfile.size(), api::kMaxBodyBytes);
-    EXPECT_LE(api_test::kAppProfileEnds.size(), api::kMaxBodyBytes);
+    EXPECT_LE(boot::byteSize(api_test::kAppProfile.size()),
+              api::kMaxBodyBytes);
+    EXPECT_LE(boot::byteSize(api_test::kAppProfileEnds.size()),
+              api::kMaxBodyBytes);
 }
 
 }  // namespace

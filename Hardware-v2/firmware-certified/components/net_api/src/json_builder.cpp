@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F0DD-0022-2DCE-1248
+// uses-cert: stamp-file GOLD 61A4-A3AB-C5F9-666C
 /// @file
 /// Member-by-member construction of objects and lists.
 
@@ -30,67 +30,73 @@ std::string enclosed(char open, const std::string &items, char close)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 21DE-A8DF-286C-15E4
+// uses-cert: stamp GOLD 6633-8B9E-A98A-5220
 void JsonBuilder::addText(std::string_view name, std::string_view text)
 {
     addMember(name, quotedText(text));
 }
 
-// uses-cert: stamp GOLD FCCB-9DCE-AC53-54D5
+// uses-cert: stamp GOLD A00E-D53A-F238-8D14
 void JsonBuilder::addSigned(std::string_view name, std::int64_t number)
 {
     addMember(name, std::to_string(number));
 }
 
-// uses-cert: stamp GOLD 029D-16A3-1BD4-9B81
+// uses-cert: stamp GOLD 66F8-F8E5-B6AB-F48B
 void JsonBuilder::addUnsigned(std::string_view name, std::uint64_t number)
 {
     addMember(name, std::to_string(number));
 }
 
-// uses-cert: stamp GOLD E7FB-C164-7F8C-A477
+// uses-cert: stamp GOLD E75B-AD2D-E85C-8664
 void JsonBuilder::addDecimal(std::string_view name, double number)
 {
     addMember(name, decimalText(number, kMaxDecimals));
 }
 
-// uses-cert: stamp GOLD C1F7-EF8F-0899-D486
+// uses-cert: stamp GOLD AA5E-50A7-740B-6ED6
 void JsonBuilder::addFineDecimal(std::string_view name, double number)
 {
     addMember(name, decimalText(number, kFineDecimals));
 }
 
-// uses-cert: stamp GOLD ED0C-8916-B950-2A88
+// uses-cert: stamp GOLD 5EEC-6F82-8D7A-649B
+void JsonBuilder::addNumber(std::string_view name, FormattedNumber number)
+{
+    addMember(name, styledText(number));
+}
+
+// uses-cert: stamp GOLD 03E6-00C6-FF2A-5E94
 void JsonBuilder::addBool(std::string_view name, JsonBool flag)
 {
     addMember(name, flag.value ? kTrueLiteral : kFalseLiteral);
 }
 
-// uses-cert: stamp GOLD C5E5-F08D-F9DF-7340
+// uses-cert: stamp GOLD 6D6C-8CC2-3EC5-C7D6
 void JsonBuilder::addNull(std::string_view name)
 {
     addMember(name, kNullLiteral);
 }
 
-// uses-cert: stamp GOLD 555B-3A4D-6A2F-F3EA
+// uses-cert: stamp GOLD 9285-790C-D2E4-77B9
 void JsonBuilder::addObject(std::string_view name, const JsonBuilder &object)
 {
     addMember(name, object.str());
 }
 
-// uses-cert: stamp GOLD 9C32-B7C2-E7D4-FFA5
+// uses-cert: stamp GOLD 8357-2F67-4709-5B9A
 void JsonBuilder::addArray(std::string_view name, const JsonArrayBuilder &list)
 {
     addMember(name, list.str());
 }
 
-// uses-cert: stamp GOLD 5932-0FE6-A449-F8AF
+// uses-cert: stamp GOLD C1CC-D903-56D5-7DD1
 std::string JsonBuilder::str() const
 {
     return enclosed(kObjectOpen, members_, kObjectClose);
 }
 
-// uses-cert: stamp GOLD A5C7-9370-B06C-07A2
+// uses-cert: stamp GOLD DC7B-AF61-8115-C870
 void JsonBuilder::addMember(std::string_view name, std::string_view valueText)
 {
     std::string member = quotedText(name);
@@ -99,19 +105,31 @@ void JsonBuilder::addMember(std::string_view name, std::string_view valueText)
     appendItem(members_, member);
 }
 
-// uses-cert: stamp GOLD ED03-7AD7-5FB7-1F66
+// uses-cert: stamp GOLD 81AF-1CED-1B30-628C
 void JsonArrayBuilder::addObject(const JsonBuilder &object)
 {
     appendItem(elements_, object.str());
 }
 
-// uses-cert: stamp GOLD FDC5-457F-A49F-60CC
+// uses-cert: stamp GOLD AE8C-05DC-D806-661D
+void JsonArrayBuilder::addNull()
+{
+    appendItem(elements_, kNullLiteral);
+}
+
+// uses-cert: stamp GOLD 0B0C-B581-180C-85B0
 void JsonArrayBuilder::addSigned(std::int64_t number)
 {
     appendItem(elements_, std::to_string(number));
 }
 
-// uses-cert: stamp GOLD E48D-B72E-BF27-943D
+// uses-cert: stamp GOLD 298E-0756-F52D-C68F
+void JsonArrayBuilder::addNumber(FormattedNumber number)
+{
+    appendItem(elements_, styledText(number));
+}
+
+// uses-cert: stamp GOLD 7606-146B-BFC3-CF23
 std::string JsonArrayBuilder::str() const
 {
     return enclosed(kArrayOpen, elements_, kArrayClose);

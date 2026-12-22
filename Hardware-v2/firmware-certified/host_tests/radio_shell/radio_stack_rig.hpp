@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5A27-8028-A03C-629B
+// uses-cert: stamp-file GOLD 32D9-4449-AB52-C5D5
 /// @file
 /// A RadioStack over fakes of the board.
 #pragma once
@@ -6,6 +6,7 @@
 #include "../boot_shell/fake_timing_apis.hpp"
 #include "../platform_core/fake_gpio_pin.hpp"
 #include "../platform_core/fake_spi_host_api.hpp"
+#include "../radio_core/fake_antenna_store.hpp"
 #include "fake_analog_state.hpp"
 #include "fake_radio_signals.hpp"
 #include "fake_rtos_tick_api.hpp"
@@ -116,8 +117,17 @@ struct RigSystem {
     SetRun run;
 };
 
+/// Fakes of the settings the radio keeps.
+// uses-cert: stamp GOLD B4A9-18DD-64BB-6E4E
+struct RigSettings {
+    /// Settings of following.
+    radio_test::FakeAfStore following;
+    /// Antenna capacitors.
+    radio_test::FakeAntennaStore antennas;
+};
+
 /// Every seam of the radio, and the radio over them.
-// uses-cert: stamp GOLD EB21-9AC6-DFC3-0929
+// uses-cert: stamp GOLD 3A65-A78F-6AD8-EFD3
 struct RadioStackRig {
     /// The board.
     RigBoard board;
@@ -127,17 +137,21 @@ struct RadioStackRig {
     radio_test::FakeXtalStore store;
     /// Legacy record of the EEPROM.
     radio_test::FakeLegacyXtal legacy;
-    /// Settings of following.
-    radio_test::FakeAfStore following;
+    /// Settings kept over a restart.
+    RigSettings settings;
     /// What the user listens to.
     radio_test::FakeRadioUse use;
     /// What the stack takes from the board.
-    // uses-cert: stamp GOLD 1289-2299-29DF-89E9
+    // uses-cert: stamp GOLD CFFB-CA7E-47BC-77A5
     [[nodiscard]] radio_shell::RadioBoardSeams boardSeams()
     {
-        return {board.analog, board.rstb, board.smode, board.intb,
-                board.spi.device, board.flash,
-                {{store, legacy}, following}};
+        return {board.analog,
+                board.rstb,
+                board.smode,
+                board.intb,
+                board.spi.device,
+                board.flash,
+                {{store, legacy}, settings.following, settings.antennas}};
     }
 
     /// Time and tasks of the stack.

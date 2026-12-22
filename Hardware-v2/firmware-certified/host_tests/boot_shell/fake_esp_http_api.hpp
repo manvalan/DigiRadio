@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5CB1-E3A9-2A7C-9A3B
+// uses-cert: stamp-file GOLD ADDC-024A-02FA-399E
 /// @file
 /// Fake HTTP server seam of the boot-shell tests. Routes are kept in a list;
 /// a request delivered by a test reaches the handler of its route, as the
@@ -7,6 +7,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <optional>
 #include <span>
 #include <string>
 #include <string_view>
@@ -44,8 +45,21 @@ struct ExchangeState {
     std::string replyBody;
 };
 
+/// The calls that built an answer, in order, and the faults of its stream.
+// uses-cert: stamp GOLD EF5D-D3EF-DF35-0E5D
+struct StreamRecord {
+    /// One entry per call, such as "type:image/png" or "chunk:ab".
+    std::vector<std::string> calls;
+
+    /// Index of the chunk whose send fails, counted from 0; none when empty.
+    std::optional<std::size_t> failingChunk;
+
+    /// Chunks sent so far.
+    std::size_t chunks = 0;
+};
+
 /// One request as the fake server holds it.
-// uses-cert: stamp GOLD 26CA-E711-35C1-8BA7
+// uses-cert: stamp GOLD 208D-DB21-4588-2EA1
 class FakeHttpExchange final : public boot_shell::IEspHttpExchange {
 public:
     /// Starts a request whose body is the given text.
@@ -53,6 +67,9 @@ public:
 
     /// Everything the tests set and read on this request.
     ExchangeState state;
+
+    /// The calls that built the answer.
+    StreamRecord stream;
 
     /// Declared length of the body, as its header says.
     [[nodiscard]] std::size_t contentLength() const override;
@@ -66,7 +83,22 @@ public:
 
     /// Records the answer, unless the reply fault is set.
     [[nodiscard]] boot_shell::EspResult<void> reply(
-        std::uint16_t statusCode, std::string_view body) override;
+        boot::HttpStatus status, std::string_view body) override;
+
+    /// Records the MIME type.
+    [[nodiscard]] boot_shell::EspResult<void> setContentType(
+        boot_shell::ContentType type) override;
+
+    /// Records the header.
+    [[nodiscard]] boot_shell::EspResult<void> setHeader(
+        boot_shell::HeaderField field) override;
+
+    /// Records the block, unless it is the failing one.
+    [[nodiscard]] boot_shell::EspResult<void> sendChunk(
+        std::span<const std::byte> chunk) override;
+
+    /// Records the end of the body.
+    [[nodiscard]] boot_shell::EspResult<void> endChunks() override;
 };
 
 /// Failures the fake server returns for each call.

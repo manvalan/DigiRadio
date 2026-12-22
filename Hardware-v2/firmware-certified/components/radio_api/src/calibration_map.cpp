@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B932-1C09-A23F-436E
+// uses-cert: stamp-file GOLD A611-1FDC-978B-F81F
 /// @file
 /// The calibration views and commands.
 
@@ -12,9 +12,14 @@
 
 namespace radio_api {
 
-static_assert(api::kCrystalBiasSettingMax == radio::kCrystalBiasMax &&
-                  api::kCrystalTrimSettingMax == radio::kCrystalTrimMax,
+static_assert(api::kMaxCrystalBias == radio::kCrystalBiasMax &&
+                  api::kMaxCrystalTrim == radio::kCrystalTrimMax,
               "the HTTP ranges and the radio ranges must agree");
+static_assert(api::CrystalFrequencySettingRange::kMin ==
+                      radio::CrystalFrequencyRange::kMin &&
+                  api::CrystalFrequencySettingRange::kMax ==
+                      radio::CrystalFrequencyRange::kMax,
+              "the HTTP and the radio crystal frequencies must agree");
 
 namespace {
 
@@ -30,72 +35,39 @@ std::expected<radio::FmFrequency, api::CalibrationFailure> stationOf(
     return *station;
 }
 
-/// The crystal frequency asked for, when the chip accepts it.
-std::expected<std::optional<radio::CrystalFrequency>,
-              api::CalibrationFailure>
-// uses-cert: stamp GOLD 9475-7365-AE40-B8B8
-crystalOf(const std::optional<core::Frequency<core::Hz>>& asked)
+/// The values in use, as the port writes them: the ranges agree.
+// uses-cert: stamp GOLD 459D-704A-8811-5508
+api::CrystalChange changeViewOf(const radio::PowerUpParams& values)
 {
-    if (!asked) {
-        return std::nullopt;
-    }
-    const auto crystal = radio::CrystalFrequency::make(*asked);
-    if (!crystal) {
-        return std::unexpected(api::CalibrationFailure::Rejected);
-    }
-    return *crystal;
+    return {api::CrystalFrequencySetting::make(values.crystal.value()).value(),
+            api::CrystalBiasSetting::make(
+                core::Id<api::CrystalBiasTag>{values.bias.value()})
+                .value(),
+            api::CrystalTrimSetting::make(
+                core::Id<api::CrystalTrimTag>{values.trim.value()})
+                .value()};
 }
 
-/// The bias of a setting; the ranges agree, so it cannot fail.
-// uses-cert: stamp GOLD F591-17E5-16CE-B783
-std::optional<radio::CrystalBias> biasOf(
-    const std::optional<api::CrystalBiasSetting>& setting)
-{
-    if (!setting) {
-        return std::nullopt;
-    }
-    return radio::CrystalBias::make(setting->value()).value();
-}
-
-/// The trim of a setting; the ranges agree, so it cannot fail.
-// uses-cert: stamp GOLD 4F66-3665-3136-CA2E
-std::optional<radio::CrystalTrim> trimOf(
-    const std::optional<api::CrystalTrimSetting>& setting)
-{
-    if (!setting) {
-        return std::nullopt;
-    }
-    return radio::CrystalTrim::make(setting->value()).value();
-}
-
-/// The view of the three values.
-// uses-cert: stamp GOLD 26E7-31A1-FB67-21A2
-api::CrystalValuesView valuesViewOf(const radio::PowerUpParams& values)
-{
-    return {api::CrystalBiasSetting::make(values.bias.value()).value(),
-            values.crystal.value(),
-            api::CrystalTrimSetting::make(values.trim.value()).value()};
-}
-
-/// The view of what happened to what played.
-// uses-cert: stamp GOLD 95E8-5939-40C4-A869
-api::RestoreView restoreViewOf(radio::RestoreOutcome restore) noexcept
+/// What happened to the listening.
+// uses-cert: stamp GOLD E5E0-0AB4-73E7-495A
+api::RestoreOutcome restoreViewOf(radio::RestoreOutcome restore) noexcept
 {
     if (restore == radio::RestoreOutcome::Restored) {
-        return api::RestoreView::Ok;
+        return api::RestoreOutcome::Restored;
     }
-    return restore == radio::RestoreOutcome::Failed ? api::RestoreView::Failed
-                                                    : api::RestoreView::None;
+    return restore == radio::RestoreOutcome::Failed
+               ? api::RestoreOutcome::Failed
+               : api::RestoreOutcome::Nothing;
 }
 
 }  // namespace
 
 std::expected<radio::command::MeasureCrystal, api::CalibrationFailure>
-// uses-cert: stamp GOLD 2A3F-BE85-BCAD-6FFF
+// uses-cert: stamp GOLD 5E10-4F30-5F55-1A34
 measureCommandOf(const api::CrystalMeasureRequest& request)
 {
     const auto policy =
-        request.interrupt == api::InterruptChoice::Interrupt
+        request.policy == api::ListeningPolicy::Interrupt
             ? radio::ListeningPolicy::Interrupt
             : radio::ListeningPolicy::Keep;
     const auto first = stationOf(request.first);
@@ -114,14 +86,17 @@ measureCommandOf(const api::CrystalMeasureRequest& request)
 }
 
 std::expected<radio::command::ApplyCrystal, api::CalibrationFailure>
-// uses-cert: stamp GOLD 1019-25DB-B4C5-1DB2
+// uses-cert: stamp GOLD 4C12-C1BE-0275-37DC
 applyCommandOf(const api::CrystalChange& change)
 {
-    return crystalOf(change.crystal)
-        .transform([&](const std::optional<radio::CrystalFrequency>& hertz) {
-            return radio::command::ApplyCrystal{
-                biasOf(change.bias), hertz, trimOf(change.trim)};
-        });
+    const auto hertz =
+        radio::CrystalFrequency::make(change.frequency.value());
+    const auto bias = radio::CrystalBias::make(change.bias.value().value());
+    const auto trim = radio::CrystalTrim::make(change.trim.value().value());
+    if (!hertz || !bias || !trim) {
+        return std::unexpected(api::CalibrationFailure::Rejected);
+    }
+    return radio::command::ApplyCrystal{*bias, *hertz, *trim};
 }
 
 // uses-cert: stamp GOLD 6313-1D80-70AC-1BCE
@@ -131,28 +106,28 @@ api::CalibrationFailure calibrationFailureOf(
     return kCalibrationFailures[std::to_underlying(error)];
 }
 
-// uses-cert: stamp GOLD 1D62-F177-F837-48ED
+// uses-cert: stamp GOLD A83F-9D6C-A873-4D3C
 api::CrystalProposalView proposalViewOf(
     const radio::CrystalProposal& proposal)
 {
-    return {valuesViewOf(proposal.proposed), proposal.measured,
-            proposal.kind == radio::ProposalKind::Unchanged
-                ? api::ProposalView::Unchanged
-                : api::ProposalView::Changes,
-            proposal.stations == radio::StationCount::Two
-                ? api::StationsView::Two
-                : api::StationsView::One,
-            restoreViewOf(proposal.restore)};
+    return {.offset = proposal.measured,
+            .stations = proposal.stations == radio::StationCount::Two
+                            ? api::StationCount::Two
+                            : api::StationCount::One,
+            .change = proposal.kind == radio::ProposalKind::Unchanged
+                          ? api::ProposalChange::Unchanged
+                          : api::ProposalChange::Changed,
+            .restore = restoreViewOf(proposal.restore),
+            .proposed = changeViewOf(proposal.proposed)};
 }
 
-// uses-cert: stamp GOLD F524-26F4-048B-ABE9
+// uses-cert: stamp GOLD 686A-3CC1-FCA4-9840
 api::CrystalAppliedView appliedViewOf(const radio::ApplyReport& report)
 {
-    return {valuesViewOf(report.applied),
-            report.persisted == radio::PersistOutcome::Persisted
-                ? api::PersistedView::Persisted
-                : api::PersistedView::NotPersisted,
-            restoreViewOf(report.restore)};
+    return {.applied = changeViewOf(report.applied),
+            .persisted = report.persisted == radio::PersistOutcome::Persisted
+                             ? api::PersistOutcome::Persisted
+                             : api::PersistOutcome::NotPersisted};
 }
 
 }  // namespace radio_api

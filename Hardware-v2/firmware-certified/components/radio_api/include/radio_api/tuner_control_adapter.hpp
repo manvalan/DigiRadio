@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8E58-C301-BDF3-77B5
+// uses-cert: stamp-file GOLD 805B-2CFA-29AE-B7D1
 /// @file
 /// The radio behind the tuner port of the HTTP layer.
 #pragma once
@@ -6,6 +6,7 @@
 #include <optional>
 
 #include "api/tuner_control.hpp"
+#include "radio/antenna_store.hpp"
 #include "radio/programme_metadata.hpp"
 #include "radio/radio_health_source.hpp"
 #include "radio/rds_source.hpp"
@@ -39,11 +40,12 @@ struct TunerAdapterPorts {
 /// services() read what is published and ask nothing of the radio. tune()
 /// and play() answer synchronously, each within one budget
 /// (reply_budget_constants.hpp). It never powers the analog side.
-// uses-cert: stamp GOLD 8CAC-4527-7F9F-4BAA
+// uses-cert: stamp GOLD 1F5C-6D42-BCF6-C281
 class TunerControlAdapter final : public api::ITunerControl {
 public:
-    /// The collaborators must outlive the adapter.
-    explicit TunerControlAdapter(const TunerAdapterPorts& ports) noexcept;
+    /// The ports and the store must outlive the adapter.
+    TunerControlAdapter(const TunerAdapterPorts& ports,
+                        const radio::IAntennaCapStore& antennas) noexcept;
 
     /// The state of the tuner as last published; it never fails.
     [[nodiscard]] std::expected<api::TunerStatusView, api::PortFailure>
@@ -62,7 +64,7 @@ public:
     /// Seeks, booting FM when needed; blocks until the seek ends.
     [[nodiscard]] std::expected<core::Frequency<core::kHz>, api::PortFailure>
     seek(api::SeekDirection direction,
-         core::Delay<core::ms> deadline) override;
+         core::Delay<core::ms> within) override;
 
     /// The programmes of the list last published; none when there is no
     /// list.
@@ -88,6 +90,7 @@ private:
         core::Instant<core::ms> deadline);
 
     TunerAdapterPorts ports_;
+    const radio::IAntennaCapStore& antennas_;
 };
 
 }  // namespace radio_api
