@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 027F-ECB3-26D0-0D68
+// uses-cert: stamp-file GOLD 70D4-9859-7D9F-CB87
 /// @file
 /// Host tests of the whole radio over fakes of the board.
 
@@ -123,4 +123,18 @@ TEST(RadioStack, StartsFromTheLegacyRecordItIsGiven)
     ASSERT_TRUE(crystal.has_value());
     EXPECT_EQ(crystal->origin, radio::CrystalOrigin::Eeprom);
     EXPECT_EQ(crystal->params, radio_test::kRecordParams);
+}
+
+/// The following port stores through the seam of the board.
+// uses-cert: stamp GOLD 16E6-B7C5-DA44-078C
+TEST(RadioStack, ServesFollowingFromItsStore)
+{
+    RadioStackRig rig;
+
+    ASSERT_TRUE(
+        rig.stack.following().apply({radio::AfFollow::Enabled, {}}));
+
+    ASSERT_TRUE(rig.following.kept.has_value());
+    EXPECT_EQ(rig.following.kept->follow, radio::AfFollow::Enabled);
+    EXPECT_EQ(rig.board.spi.transfers, 0);
 }
