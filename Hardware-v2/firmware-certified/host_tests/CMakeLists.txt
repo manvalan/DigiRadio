@@ -1639,10 +1639,65 @@ add_library(net_api
   ../components/net_api/src/bluetooth_parse.cpp
   ../components/net_api/src/bluetooth_command_endpoints.cpp
   ../components/net_api/src/bluetooth_setting_endpoints.cpp
-  ../components/net_api/src/bluetooth_long_endpoints.cpp)
+  ../components/net_api/src/bluetooth_long_endpoints.cpp
+  ../components/net_api/src/release_types.cpp
+  ../components/net_api/src/release_manifest.cpp
+  ../components/net_api/src/route_features.cpp
+  ../components/net_api/src/safe_ap_name.cpp
+  ../components/net_api/src/version_codec.cpp
+  ../components/net_api/src/version_endpoint.cpp)
 target_include_directories(net_api PUBLIC ../components/net_api/include)
 target_link_libraries(net_api PUBLIC commands core boot_core svc_stations svc_clock
   power_core dsp_core bt1058)
+
+add_executable(release_types_tests net_api/release_types_tests.cpp)
+target_link_libraries(release_types_tests PRIVATE net_api GTest::gtest_main)
+add_test(NAME release_types_tests COMMAND release_types_tests)
+
+add_executable(release_manifest_tests net_api/release_manifest_tests.cpp)
+target_link_libraries(release_manifest_tests PRIVATE net_api GTest::gtest_main)
+add_test(NAME release_manifest_tests COMMAND release_manifest_tests)
+
+add_executable(route_features_tests net_api/route_features_tests.cpp)
+target_link_libraries(route_features_tests PRIVATE net_api GTest::gtest_main)
+add_test(NAME route_features_tests COMMAND route_features_tests)
+
+add_executable(version_endpoint_tests net_api/version_endpoint_tests.cpp)
+target_link_libraries(version_endpoint_tests PRIVATE net_api GTest::gtest_main)
+add_test(NAME version_endpoint_tests COMMAND version_endpoint_tests)
+
+add_library(boot_shell_release
+  ../components/boot_shell/src/idf_running_image.cpp
+  ../components/boot_shell/src/idf_safe_ap_name.cpp
+  ../components/boot_shell/src/wifi_station_address.cpp)
+target_link_libraries(boot_shell_release PUBLIC net_api boot_shell_logic)
+
+add_executable(idf_running_image_tests
+  boot_shell/idf_running_image_tests.cpp)
+target_link_libraries(idf_running_image_tests PRIVATE boot_shell_release
+  boot_shell_fakes GTest::gtest_main)
+add_test(NAME idf_running_image_tests COMMAND idf_running_image_tests)
+
+add_executable(idf_safe_ap_name_tests
+  boot_shell/idf_safe_ap_name_tests.cpp)
+target_link_libraries(idf_safe_ap_name_tests PRIVATE boot_shell_release
+  GTest::gtest_main)
+add_test(NAME idf_safe_ap_name_tests COMMAND idf_safe_ap_name_tests)
+
+add_executable(wifi_station_address_tests
+  boot_shell/wifi_station_address_tests.cpp)
+target_link_libraries(wifi_station_address_tests PRIVATE boot_shell_release
+  GTest::gtest_main)
+add_test(NAME wifi_station_address_tests COMMAND wifi_station_address_tests)
+
+foreach(page update setup)
+  add_test(NAME ${page}_page_gzip_is_reproducible
+    COMMAND ${CMAKE_COMMAND}
+      -DPACK=${CMAKE_CURRENT_SOURCE_DIR}/../components/net_shell/gzip_page.cmake
+      -DPAGE=${CMAKE_CURRENT_SOURCE_DIR}/../components/net_shell/www/${page}.html
+      -DWORK=${CMAKE_CURRENT_BINARY_DIR}/gzip_check_${page}
+      -P ${CMAKE_CURRENT_SOURCE_DIR}/net_shell/check_gzip_reproducible.cmake)
+endforeach()
 
 add_executable(json_reader_parse_tests net_api/json_reader_parse_tests.cpp)
 target_link_libraries(json_reader_parse_tests PRIVATE net_api GTest::gtest_main)
@@ -3204,6 +3259,11 @@ target_link_libraries(static_page_route_tests PRIVATE net_shell_logic
   boot_shell_fakes GTest::gtest_main)
 add_test(NAME static_page_route_tests COMMAND static_page_route_tests)
 
+add_executable(switched_page_tests net_shell/switched_page_tests.cpp)
+target_link_libraries(switched_page_tests PRIVATE net_shell_logic
+  GTest::gtest_main)
+add_test(NAME switched_page_tests COMMAND switched_page_tests)
+
 add_executable(antenna_calibration_tests
   net_api/antenna_calibration_tests.cpp)
 target_link_libraries(antenna_calibration_tests PRIVATE net_api
@@ -3308,6 +3368,16 @@ add_executable(slide_collector_tests radio_core/slide_collector_tests.cpp
 target_link_libraries(slide_collector_tests PRIVATE radio_core
   GTest::gtest_main)
 add_test(NAME slide_collector_tests COMMAND slide_collector_tests)
+
+# The update page (net_shell/www) is JavaScript: node runs its tests. A
+# missing node stops the configuration, so they are never skipped.
+find_program(NODE_EXECUTABLE node REQUIRED)
+foreach(page_test sha256 version manifest image_check flow delivery page)
+  add_test(NAME update_page_${page_test}_tests COMMAND ${NODE_EXECUTABLE}
+    --test ${CMAKE_CURRENT_SOURCE_DIR}/js/${page_test}.test.js)
+endforeach()
+add_test(NAME setup_page_tests COMMAND ${NODE_EXECUTABLE}
+  --test ${CMAKE_CURRENT_SOURCE_DIR}/js/setup_page.test.js)
 
 # Setup access point, the logic (AP-N1 to AP-N5). Block of its own: the web
 # part (AP-N8, AP-N9) has another.
@@ -3414,3 +3484,12 @@ add_executable(wifi_setup_adapter_tests setup_ap/wifi_setup_tests.cpp)
 target_link_libraries(wifi_setup_adapter_tests PRIVATE setup_ap_web
   GTest::gtest_main)
 add_test(NAME wifi_setup_adapter_tests COMMAND wifi_setup_adapter_tests)
+
+# The state of the access point for the pages (net_shell port).
+add_executable(page_ap_state_tests
+  setup_ap_shell/page_ap_state_tests.cpp)
+target_include_directories(page_ap_state_tests PRIVATE
+  ../components/net_shell/include)
+target_link_libraries(page_ap_state_tests PRIVATE setup_ap_shell_logic
+  GTest::gtest_main)
+add_test(NAME page_ap_state_tests COMMAND page_ap_state_tests)
