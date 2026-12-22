@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8490-B16B-C7A8-77ED
+// uses-cert: stamp-file GOLD E814-F693-CC92-97B2
 /// @file
 /// The recall: gate, loaded list, body, recall, answer.
 
@@ -42,10 +42,10 @@ boot::HttpResponse StationTuneEndpoint::handle(
     return recall(**index);
 }
 
-// uses-cert: stamp GOLD 4642-4427-814C-B332
+// uses-cert: stamp GOLD F1AC-D48C-04F8-6462
 boot::HttpResponse StationTuneEndpoint::recall(svc::PresetIndex index)
 {
-    const auto &stations = stations_.list();
+    const auto stations = stations_.list();
     if (index.value() >= stations.size()) {
         return stationRefusal(StationChange::Edit,
                               svc::StationListError::NotFound);

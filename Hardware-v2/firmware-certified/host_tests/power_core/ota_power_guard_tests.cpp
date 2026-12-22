@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C57D-FC83-B8A1-5A08
+// uses-cert: stamp-file GOLD B4F4-6FD7-7464-CD95
 /// @file
 /// Host tests of the power rules of an OTA.
 
@@ -166,6 +166,28 @@ struct SlippingOta {
     bool slipped{false};
 };
 
+/// Switches the domain off on a second task in the middle of the next
+/// power-on, and tells whether it could finish before that power-on did.
+// uses-cert: stamp GOLD 6471-8B61-F724-D10B
+struct SlippingShutDown {
+    // uses-cert: stamp GOLD 8098-428D-67D3-7F51
+    explicit SlippingShutDown(HookedRig& rig)
+    {
+        rig.enable.onRise = [this, &rig] {
+            task = std::thread{[this, &rig] {
+                EXPECT_TRUE(rig.gate.shutDown().has_value());
+                done.set_value();
+            }};
+            slipped = done.get_future().wait_for(power_test::kSlipWindow) ==
+                      std::future_status::ready;
+        };
+    }
+
+    std::promise<void> done;
+    std::thread task;
+    bool slipped{false};
+};
+
 }  // namespace
 
 // uses-cert: stamp GOLD 635E-6E84-898B-32D2
@@ -311,6 +333,39 @@ TEST(OtaPowerGuard, BeginCannotSlipInsideAPowerOn)
     EXPECT_FALSE(ota.slipped);
     EXPECT_FALSE(rig.rails.analogEnabled());
     EXPECT_EQ(rig.enable.pin.outputLevel(), core::PinLevel::Low);
+}
+
+// Without the lock of shutDown, the pin would rise after the domain was off.
+// uses-cert: stamp GOLD 6D7F-9DDA-90FD-5061
+TEST(OtaPowerGuard, ShutDownCannotSlipInsideAPowerOn)
+{
+    HookedRig rig;
+    SlippingShutDown off{rig};
+
+    EXPECT_TRUE(rig.gate
+                    .enableAnalog(power_test::command(), kStartMs)
+                    .has_value());
+    off.task.join();
+
+    EXPECT_FALSE(off.slipped);
+    EXPECT_FALSE(rig.rails.analogEnabled());
+    EXPECT_EQ(rig.enable.pin.outputLevel(), core::PinLevel::Low);
+}
+
+// Without the lock of lockForOta, it would read the domain as still off.
+// uses-cert: stamp GOLD B069-D125-20BD-D89A
+TEST(OtaPowerGuard, AnOtaBegunDuringAPowerOnRemembersItCutTheDomain)
+{
+    HookedRig rig;
+    SlippingOta ota{rig};
+
+    EXPECT_TRUE(rig.gate
+                    .enableAnalog(power_test::command(), kStartMs)
+                    .has_value());
+    ota.task.join();
+    ASSERT_TRUE(rig.guard.failed().has_value());
+
+    EXPECT_TRUE(rig.guard.analogOffByOta());
 }
 
 // The thread sanitizer build turns a data race here into a failure.
