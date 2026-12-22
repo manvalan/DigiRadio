@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BA67-8521-DF23-4309
+// uses-cert: stamp-file GOLD DCDA-DB4C-02CF-8BFA
 /// @file
 /// Construction of the boot path groups, in dependency order, and the start
 /// of the boot once every group exists.
@@ -101,13 +101,14 @@ boot::ConfirmConditions conditionsOf(Confirmation& confirmation)
 
 /// Members the components add to the health card. The list cannot be
 /// refused: each section has its own name, not one of the card's.
-// uses-cert: stamp GOLD 8F8E-0266-8567-6EF0
+// uses-cert: stamp GOLD C277-2421-5005-DB04
 boot::HealthSections healthSections(const Foundations& base,
                                     const HealthMembers& members)
 {
     const auto list = std::to_array<const boot::IHealthSection*>(
         {&base.bluetooth.section, &base.confirmation.section,
-         &members.recovery, &members.record, &members.radioSection});
+         &members.recovery, &members.record, &members.radioSection,
+         &members.services});
     return boot::HealthSections::create(list).value_or(
         boot::HealthSections{});
 }
@@ -251,11 +252,12 @@ PowerStores::PowerStores(PlatformSide& platform, boot_shell::IEspNvsApi& nvs)
 }
 
 /// The task beats in the link monitor and ticks the power side.
-// uses-cert: stamp GOLD A5DE-B68A-8F76-5861
+// uses-cert: stamp GOLD 9AC0-3737-F536-EE88
 Services::Services(const ServicesParts& parts, const ServicesViews& views)
     : power(parts.platform, parts.storage.nvs),
       mdns(views.stack),
-      work(power.side, mdns.paced),
+      audio(parts, views.analog, mdns.paced),
+      work(power.side, audio.loop),
       task(parts.link.tasks,
            boot_shell::PeriodicParts{work, parts.link.monitor,
                                      parts.link.clock, parts.link.delay,
@@ -263,10 +265,8 @@ Services::Services(const ServicesParts& parts, const ServicesViews& views)
            boot_shell::PeriodicPlan{kServicesTaskId, kServicesTaskName,
                                     kServicesTaskStackWords,
                                     kServicesTaskPriority, kServicesPeriod}),
-      audio(parts.platform, views.analog, parts.link.clock),
       radio(parts, views.analog),
-      api(parts, power,
-          PlayPorts{radio.tuner, audio.dsp.exchange.control})
+      api(parts, power, PlayPorts{audio.ports.tuner, audio.ports.audio})
 {
 }
 

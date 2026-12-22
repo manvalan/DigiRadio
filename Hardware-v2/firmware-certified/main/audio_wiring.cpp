@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BC43-A94C-4A39-6DE0
+// uses-cert: stamp-file GOLD D0C8-4419-9DB7-4B60
 /// @file
 /// The audio side of the board: SPI2 shared by the tuner and the DSP, and
 /// the DSP with its own task.
@@ -146,12 +146,20 @@ DspSide::DspSide(platform::ISpiDevice& device, PlatformSide& side,
 }
 
 /// The DSP device is the one of the shared host; the Bluetooth has its own
-/// UART.
-// uses-cert: stamp GOLD 89A9-D349-FB07-66B2
-AudioSide::AudioSide(PlatformSide& side,
+/// UART. The services sit on the ports of the DSP and on the tuner port that
+/// startAudio attaches to the radio.
+// uses-cert: stamp GOLD 8D42-064D-E888-92B8
+AudioSide::AudioSide(const ServicesParts& parts,
                      const analog_views::AnalogGateView& analog,
-                     const core::IMonotonicClock& uptime)
-    : spi(analog), dsp(spi.dsp, side, analog, uptime), bt(side, uptime)
+                     core::IPeriodic& upkeep)
+    : spi(analog),
+      dsp(spi.dsp, parts.platform, analog, parts.link.clock),
+      bt(parts.platform, parts.link.clock),
+      services({parts.storage.nvs, analog, dsp.exchange.route,
+                dsp.exchange.mute, dsp.exchange.volume, tuner,
+                parts.link.delay}),
+      ports({tuner, dsp.exchange.control, services, parts.link.clock}),
+      loop(upkeep, services.jobs.list)
 {
 }
 
@@ -190,12 +198,19 @@ void startDsp(Board& board)
     static_cast<void>(dsp.task->task.start());
 }
 
-// uses-cert: stamp GOLD 205D-06FC-8CC0-1639
+// uses-cert: stamp GOLD DA39-9FB7-985C-0D8E
 void startAudio(Board& board)
 {
     startRadio(board);
+    AudioSide& audio = board.services.audio;
+    audio.tuner.attach(board.services.radio.tuner);
     startDsp(board);
     startBluetooth(board);
+    // A failed load leaves the defaults; the health part says which one.
+    static_cast<void>(loadServices(audio.services));
+    if (const auto& group = audio.services.sections.group) {
+        board.web.members.services.bind(*group);
+    }
 }
 
 }  // namespace firmware

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A59E-AC5B-F009-E3A1
+// uses-cert: stamp-file GOLD 7A29-75D0-67C2-4567
 /// @file
 /// The audio side of the board: the single owner of SPI2, shared by the
 /// tuner and the DSP, and the DSP with its own supervised task.
@@ -7,6 +7,7 @@
 #include <optional>
 
 #include "analog_views/analog_gate_view.hpp"
+#include "composition/late_tuner_control.hpp"
 #include "dsp/adau_boot.hpp"
 #include "dsp/adau_registers.hpp"
 #include "dsp/audio_controls.hpp"
@@ -46,14 +47,17 @@
 #include "platform_shell/idf_spi_host_api.hpp"
 #include "radio_shell/idf_rtos_tick_api.hpp"
 
+#include "boot/periodic_compose.hpp"
 #include "boot_shell/periodic_task.hpp"
 #include "bt_wiring.hpp"
 #include "platform_side.hpp"
+#include "services_wiring.hpp"
 
 namespace firmware {
 
 struct Board;
 struct Link;
+struct ServicesParts;
 
 /// SPI2 and its two chips. The host is set up again at every power-on of the
 /// analog domain, before the first frame.
@@ -252,12 +256,15 @@ struct DspSide {
     std::optional<DspTask> task;
 };
 
-/// SPI2 and the DSP.
-// uses-cert: stamp GOLD 857B-EEB8-6000-429D
+/// SPI2, the DSP, the Bluetooth output and the services of the radio, which
+/// stand between the routes and the tuner and DSP ports.
+// uses-cert: stamp GOLD B847-A4EE-D857-6737
 struct AudioSide {
-    /// Builds the shared host and the DSP; starts nothing.
-    AudioSide(PlatformSide& side, const analog_views::AnalogGateView& analog,
-              const core::IMonotonicClock& uptime);
+    /// Builds everything over the board; reads, writes and starts nothing.
+    /// The upkeep work runs before the works of the services in the loop.
+    AudioSide(const ServicesParts& parts,
+              const analog_views::AnalogGateView& analog,
+              core::IPeriodic& upkeep);
 
     /// SPI2 and its chips.
     AudioSpi spi;
@@ -265,6 +272,16 @@ struct AudioSide {
     DspSide dsp;
     /// The Bluetooth output.
     BtSide bt;
+    /// The radio as the services and the routes reach it; Unavailable until
+    /// the start attaches it.
+    composition::LateTunerControl tuner;
+    /// Saved state, source selector, restore and their works.
+    ServicesSide services;
+    /// The tuner and audio ports the routes are given.
+    ListenerPorts ports;
+    /// The upkeep, then the works of the services: what the loop owes this
+    /// side.
+    boot::PeriodicPair loop;
 };
 
 /// Builds the service and the task of the DSP and starts the task. A program
@@ -272,7 +289,7 @@ struct AudioSide {
 void startDsp(Board& board);
 
 /// Starts the radio and the DSP, the two chips of SPI2, then the Bluetooth
-/// output.
+/// output, and loads the saved state before the services loop starts.
 void startAudio(Board& board);
 
 }  // namespace firmware

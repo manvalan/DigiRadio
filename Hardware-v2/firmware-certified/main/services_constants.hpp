@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E902-BB3D-64ED-6651
+// uses-cert: stamp-file GOLD D846-17B9-85AE-C56E
 /// @file
 /// Identity, size and period of the services task. Values only.
 #pragma once
@@ -16,8 +16,9 @@ constexpr boot::TaskId kServicesTaskId = boot::TaskId::Services;
 /// Name of the services task in the logs.
 constexpr char kServicesTaskName[] = "services";
 
-/// Stack of the services task, in words of the target.
-constexpr std::uint32_t kServicesTaskStackWords = 4096;
+/// Stack of the services task, in words of the target: it also selects the
+/// source, tunes the saved station and writes the saved state.
+constexpr std::uint32_t kServicesTaskStackWords = 8192;
 
 /// Priority of the services task, below the Wi-Fi one.
 constexpr std::uint32_t kServicesTaskPriority = 4;
