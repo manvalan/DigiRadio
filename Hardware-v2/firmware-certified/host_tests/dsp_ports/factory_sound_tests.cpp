@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 69A7-62BD-A21F-5861
+// uses-cert: stamp-file GOLD FECA-A69A-19C4-F17B
 /// @file
 /// Host tests of the sound section of a device that cannot write it.
 
@@ -84,4 +84,24 @@ TEST(FactorySound, RefusesAChangedSound)
 TEST(FactorySound, IgnoresTheLockedMark)
 {
     EXPECT_TRUE(appliedAfter([](auto& s) { s.eq.front().locked = false; }));
+}
+
+/// A gain or Q off by 0.01, as a rounding of the app gives, is the same
+/// sound; more is a change.
+// uses-cert: stamp GOLD 0783-2BD6-EBCC-5A98
+TEST(FactorySound, ToleratesOneHundredth)
+{
+    using namespace dsp_ports::test;
+    for (std::size_t band = 0; band < api::kEqBandCount; ++band) {
+        for (const double sign : {1.0, -1.0}) {
+            EXPECT_TRUE(appliedAfter([band, sign](auto& s) {
+                s.eq.at(band).gainDb += sign * kToleratedOffset;
+                s.eq.at(band).q += sign * kToleratedOffset;
+            })) << band;
+        }
+        EXPECT_TRUE(refused(
+            [band](auto& s) { s.eq.at(band).gainDb += kRefusedOffset; }));
+        EXPECT_TRUE(refused(
+            [band](auto& s) { s.eq.at(band).q += kRefusedOffset; }));
+    }
 }

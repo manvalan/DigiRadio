@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F687-C6CC-3085-3F13
+// uses-cert: stamp-file GOLD ADAD-BE63-22ED-1D22
 /// @file
 /// The sound section of a device whose equalizer cannot be written yet.
 
@@ -64,12 +64,19 @@ SoundView programSound()
     return sound;
 }
 
+/// True when two gains or two Q factors are the same to the app.
+// uses-cert: stamp GOLD F5E9-4E01-D423-ED72
+bool close(double left, double right)
+{
+    return std::abs(left - right) <= kSameSoundTolerance + kSubtractionSlack;
+}
+
 /// True when two bands sound the same; locked is only shown to the app.
-// uses-cert: stamp GOLD 9B6F-499A-A98D-7E06
+// uses-cert: stamp GOLD 5E07-BFA5-7A03-FCC1
 bool sameSound(const api::EqBandView& left, const api::EqBandView& right)
 {
-    return left.gainDb == right.gainDb && left.centerHz == right.centerHz
-        && left.q == right.q;
+    return close(left.gainDb, right.gainDb)
+        && left.centerHz == right.centerHz && close(left.q, right.q);
 }
 
 /// True when both levels are equal.
@@ -83,13 +90,13 @@ bool sameLevels(const api::EnhancementsView& left,
 
 }  // namespace
 
-// uses-cert: stamp GOLD CE47-E7F4-4A90-EC9A
+// uses-cert: stamp GOLD AEBC-F651-30C0-BA46
 std::expected<SoundView, api::PortFailure> FactorySound::current() const
 {
     return programSound();
 }
 
-// uses-cert: stamp GOLD D4BC-9BE9-400F-4957
+// uses-cert: stamp GOLD 9AB7-2471-36D9-2FCE
 std::expected<void, api::PortFailure> FactorySound::apply(
     const SoundView& sound)
 {

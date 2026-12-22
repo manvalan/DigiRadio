@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5A6D-DFE5-7574-510A
+// uses-cert: stamp-file GOLD F13B-F0B3-46EE-D458
 /// @file
 /// Translation between the audio profile of the HTTP layer and the DSP
 /// values.
@@ -6,6 +6,7 @@
 #include "dsp_ports/profile_mapping.hpp"
 
 #include "dsp/audio_constants.hpp"
+#include "dsp_ports/dsp_ports_constants.hpp"
 
 namespace dsp_ports {
 
@@ -29,9 +30,16 @@ std::expected<api::AudioSource, api::PortFailure> sourceOf(
     return std::unexpected(api::PortFailure::Unavailable);
 }
 
+/// Volume of the app for the volume of the chip.
+// uses-cert: stamp GOLD D7FB-C732-9CD5-12F2
+double shownVolume(double chipDb)
+{
+    return chipDb < dsp::kMinVolumeDb ? kShownSilenceDb : chipDb;
+}
+
 }  // namespace
 
-// uses-cert: stamp GOLD DCDE-DD3C-9C05-E228
+// uses-cert: stamp GOLD C316-8F57-B7E5-45DE
 std::expected<api::AudioProfileView, api::PortFailure> profileOf(
     const dsp::AudioSettings& settings, const SoundView& sound)
 {
@@ -39,7 +47,8 @@ std::expected<api::AudioProfileView, api::PortFailure> profileOf(
         .transform([&settings, &sound](api::AudioSource source) {
             return api::AudioProfileView{
                 source,
-                {settings.volumeDb, settings.volumeDb},
+                {shownVolume(settings.volumeDb),
+                 shownVolume(settings.volumeDb)},
                 sound.eq,
                 sound.enhancements};
         });

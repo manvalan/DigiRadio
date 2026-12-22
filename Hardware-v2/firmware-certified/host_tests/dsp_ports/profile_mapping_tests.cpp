@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8DCC-66AE-8A13-AB4C
+// uses-cert: stamp-file GOLD ABEC-B43D-AA73-253A
 /// @file
 /// Host tests of the translation between app profile and DSP values.
 
@@ -64,11 +64,13 @@ TEST(ProfileMapping, NamesTheInputs)
 }
 
 /// Unequal or too loud channels cannot be applied.
-// uses-cert: stamp GOLD 54BF-1205-62A7-B1F7
+// uses-cert: stamp GOLD BDA8-9143-C7BA-F675
 TEST(ProfileMapping, RefusesVolumesTheChipCannotDo)
 {
     using namespace dsp_ports::test;
     EXPECT_TRUE(dsp_ports::canApply({kAskedDb, kAskedDb}));
+    EXPECT_TRUE(dsp_ports::canApply({kTopDb, kTopDb}));
+    EXPECT_TRUE(dsp_ports::canApply({kShownSilenceDb, kShownSilenceDb}));
     EXPECT_FALSE(dsp_ports::canApply({kAskedDb, kOtherDb}));
     EXPECT_FALSE(dsp_ports::canApply({kTooLoudDb, kTooLoudDb}));
 }
@@ -85,4 +87,16 @@ TEST(ProfileMapping, MapsTheFailures)
     EXPECT_EQ(portFailureOf(DspError::BadArgument), PortFailure::Rejected);
     EXPECT_EQ(portFailureOf(DspError::Unhealthy), PortFailure::Rejected);
     EXPECT_EQ(portFailureOf(DspError::Spi), PortFailure::Rejected);
+}
+
+/// A silent chip is shown as -96 dB, which the app draws as zero.
+// uses-cert: stamp GOLD EF16-ADA2-83D7-D36A
+TEST(ProfileMapping, ShowsSilenceAsTheBottomOfTheRange)
+{
+    using namespace dsp_ports::test;
+    const auto seen = dsp_ports::profileOf(
+        {kChipSilenceDb, false, SourceIndex::Radio}, {});
+    ASSERT_TRUE(seen);
+    EXPECT_EQ(seen->master.leftDb, kShownSilenceDb);
+    EXPECT_EQ(seen->master.rightDb, kShownSilenceDb);
 }

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 338A-B8BB-46DB-487E
+// uses-cert: stamp-file GOLD EAEE-9D3B-9A34-EBC4
 /// @file
 /// Translation between the audio profile of the HTTP layer and the DSP
 /// values. Pure functions: no mailbox, no snapshot, no bus.
@@ -15,12 +15,13 @@
 namespace dsp_ports {
 
 /// The profile the app sees for these settings and this sound.
-/// Unavailable for an input the app has no name for.
+/// A silent chip is shown as kShownSilenceDb. Unavailable for an input the
+/// app has no name for.
 [[nodiscard]] std::expected<api::AudioProfileView, api::PortFailure>
 profileOf(const dsp::AudioSettings& settings, const SoundView& sound);
 
-/// True when the device can do this volume: equal channels not above full
-/// volume.
+/// True when the device can do this volume: equal channels not above
+/// dsp::kMaxVolumeDb. Below dsp::kMinVolumeDb it is silence.
 [[nodiscard]] bool canApply(const api::MasterView& master);
 
 /// Selector input of a source of the app.

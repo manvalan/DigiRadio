@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2D6C-1931-7CE7-5A71
+// uses-cert: stamp-file GOLD B238-A44B-5DAF-1E6B
 /// @file
 /// Host tests of one tick of the DSP task: service step, one mailbox command
 /// and the published snapshot.
@@ -175,13 +175,13 @@ TEST(DspTaskTick, DoesNotCarryOutATimedOutCommand)
 }
 
 /// A command that fails gives its cause to its waiter.
-// uses-cert: stamp GOLD 00F6-A982-6624-487F
+// uses-cert: stamp GOLD C4B8-CE65-8DD8-1DAE
 TEST(DspTaskTick, AnswersWithTheCauseOfAFailedCommand)
 {
     TaskBench bench;
     bench.task.tick();
     const auto ticket = bench.mailbox.submit(
-        dsp::SetVolumeDb{dsp::test::kAboveFullDb}).value();
+        dsp::SetVolumeDb{dsp::test::kAboveTopDb}).value();
     bench.task.tick();
     EXPECT_EQ(answerOf(bench, ticket).error(), dsp::DspError::BadArgument);
 }

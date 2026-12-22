@@ -59,7 +59,7 @@ struct DspServicePorts {
 /// One attempt for each time the analog supply comes on, then watch over
 /// the running core. step() and core() belong to the task that owns the SPI
 /// bus; state(), lastError() and heartbeat() may be asked from any task.
-// uses-cert: stamp GOLD 2BF3-AC32-9158-91D4
+// uses-cert: stamp GOLD 5441-18CD-4BB4-05A6
 class DspService final {
 public:
     /// Starts in AnalogOff and touches nothing. The ports and the probe must

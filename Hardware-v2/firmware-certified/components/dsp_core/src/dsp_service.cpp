@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9ED0-5482-561A-EDA7
+// uses-cert: stamp-file GOLD DC42-8F2A-34BA-8218
 /// @file
 /// The composition step of the ADAU1452.
 
@@ -6,6 +6,7 @@
 
 #include <cstddef>
 
+#include "dsp/audio_constants.hpp"
 #include "dsp/dsp_service_constants.hpp"
 #include "dsp/i2s_option.hpp"
 
@@ -46,7 +47,7 @@ void DspService::goOff()
 }
 
 /// Checks the image, puts the chip in SPI mode and downloads the program.
-// uses-cert: stamp GOLD 0F3F-3C29-8177-A3C5
+// uses-cert: stamp GOLD 507C-D95A-D6E0-D6F8
 void DspService::bringUp()
 {
     // From here on the pins may be driven again.
@@ -57,16 +58,21 @@ void DspService::bringUp()
     const Esp32I2s option =
         resolveEspI2sSetting(ports_.options.espI2s()).value;
     conclude(checkImageSetsSerialByte50(ports_.image)
+                 .and_then([this] {
+                     return checkImageSetsCells(
+                         ports_.image, kStartSilent.cells);
+                 })
                  .and_then([this] { return ports_.boot.enterSpiMode(); })
                  .and_then([this, option] { return download(option); }));
 }
 
 /// Loads the program as this board needs it and checks the serial port.
-// uses-cert: stamp GOLD 63E9-121D-F23E-C46B
+// uses-cert: stamp GOLD C24B-86FD-6010-2762
 std::expected<void, DspError> DspService::download(Esp32I2s option)
 {
     state_ = DspState::Loading;
-    return ports_.loader.load(ports_.image, i2sOverrideFor(option))
+    const ImagePatch patch{i2sOverrideFor(option), kStartSilent};
+    return ports_.loader.load(ports_.image, patch)
         .and_then([this, option] {
             return verifyI2sApplied(ports_.registers, option);
         });
