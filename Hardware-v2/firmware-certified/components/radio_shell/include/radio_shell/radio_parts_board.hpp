@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C311-2F68-6B02-DB96
+// uses-cert: stamp-file GOLD 09AA-2F13-20DD-243A
 /// @file
 /// The groups a RadioStack is made of.
 #pragma once
@@ -8,8 +8,8 @@
 #include "boot/run_condition.hpp"
 #include "boot_shell/esp_clock_api.hpp"
 #include "boot_shell/esp_task_api.hpp"
-#include "platform/analog_gate.hpp"
 #include "platform/gpio_pin.hpp"
+#include "radio/analog_state.hpp"
 #include "radio/analog_window.hpp"
 #include "radio/beating_delay.hpp"
 #include "radio/boot_loader.hpp"
@@ -33,22 +33,23 @@
 #include "radio_shell/radio_mailbox.hpp"
 #include "radio_shell/radio_signals.hpp"
 #include "radio_shell/radio_task.hpp"
-#include "radio_shell/rails_radio_analog.hpp"
 #include "radio_shell/rtos_tick_api.hpp"
 #include "radio_shell/store_flash_reader.hpp"
 
 namespace radio_shell {
 
-/// The lines of the chip and what gates them. All must outlive the stack.
-// uses-cert: stamp GOLD A12C-1B4D-1846-7ACF
+/// What the stack takes from the board: the lines of the chip, the state of
+/// the analog side that gates them and the image store. The stack creates
+/// none of them; all must outlive it.
+// uses-cert: stamp GOLD FDA9-8B2F-0AF3-42E5
 struct RadioBoardSeams {
-    /// Analog gate, which also floats the lines below.
-    const platform::AnalogGate& gate;
-    /// RSTB, the same object the gate floats.
+    /// Analog side: on only while the lines below may be used.
+    const radio::IAnalogState& analog;
+    /// RSTB, the same object the analog gate floats.
     platform::IGpioPin& rstb;
-    /// SMODE, the same object the gate floats.
+    /// SMODE, the same object the analog gate floats.
     platform::IGpioPin& smode;
-    /// INTB, the same object the gate floats.
+    /// INTB, the same object the analog gate floats.
     const platform::IGpioPin& intb;
     /// SPI device of the chip.
     IReopenableSpi& spi;
@@ -76,13 +77,11 @@ struct RadioSystemSeams {
 };
 
 /// RSTB and SPI behind the analog side.
-// uses-cert: stamp GOLD CD0D-B920-664C-7C46
+// uses-cert: stamp GOLD C1D1-69FC-6C2C-B2A3
 struct RadioLines {
     /// Gates the lines of the board.
-    RadioLines(const RadioBoardSeams& board, const boot::IClock& uptime);
+    explicit RadioLines(const RadioBoardSeams& board);
 
-    /// Analog side.
-    RailsRadioAnalog analog;
     /// Power-on in use.
     radio::AnalogWindow window;
     /// RSTB with SMODE.

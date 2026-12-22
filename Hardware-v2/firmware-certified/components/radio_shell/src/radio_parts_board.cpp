@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1BCF-BA69-71AC-E035
+// uses-cert: stamp-file GOLD 9E63-2156-0B87-C22B
 /// @file
 /// The groups a RadioStack is made of.
 
@@ -9,14 +9,12 @@
 
 namespace radio_shell {
 
-// uses-cert: stamp GOLD 4969-51B5-CF9C-72D5
-RadioLines::RadioLines(const RadioBoardSeams& board,
-                       const boot::IClock& uptime)
-    : analog(board.gate, uptime),
-      window(analog),
+// uses-cert: stamp GOLD 6EA0-63E5-91D6-2A9B
+RadioLines::RadioLines(const RadioBoardSeams& board)
+    : window(board.analog),
       modeReset(board.rstb, board.smode),
       rstb(modeReset, window),
-      reopening(board.spi, analog),
+      reopening(board.spi, board.analog),
       spi(reopening, window)
 {
 }

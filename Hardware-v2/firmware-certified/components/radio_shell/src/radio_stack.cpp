@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D629-13BA-FB90-FC8D
+// uses-cert: stamp-file GOLD D5BF-FF02-E5E3-E360
 /// @file
 /// The whole radio over the seams of the board.
 
@@ -8,11 +8,11 @@
 
 namespace radio_shell {
 
-// uses-cert: stamp GOLD 0F66-593B-0C4C-F599
+// uses-cert: stamp GOLD ADA9-0E90-48AB-ED38
 RadioStack::RadioStack(const RadioBoardSeams& board,
                        const RadioSystemSeams& system)
     : system_(system),
-      lines_(board, system.uptime),
+      lines_(board),
       pace_(system),
       chip_(board, lines_, pace_),
       service_({chip_.loader, chip_.transport, chip_.stc, chip_.flash,

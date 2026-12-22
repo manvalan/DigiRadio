@@ -22,7 +22,7 @@ namespace radio_shell {
 /// The radio from the chip lines to the tuner port. It is large (service,
 /// mailbox): keep it static. Building it reads the image store once; no
 /// line and no bus is touched until a command finds the analog side on.
-// uses-cert: stamp GOLD 0F46-C3D7-0E22-2EA1
+// uses-cert: stamp GOLD 96CB-89EE-9407-D030
 class RadioStack final {
 public:
     /// The seams must outlive the stack.

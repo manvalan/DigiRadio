@@ -1,15 +1,14 @@
-// uses-cert: stamp-file GOLD 3BB7-ACA7-CBAF-9651
+// uses-cert: stamp-file GOLD DD59-C6B2-D9A1-8778
 /// @file
 /// A RadioStack over fakes of the board.
 #pragma once
 
 #include "../boot_shell/fake_timing_apis.hpp"
-#include "../platform_core/command_key_for_tests.hpp"
-#include "../platform_core/gate_rig.hpp"
+#include "../platform_core/fake_gpio_pin.hpp"
+#include "fake_analog_state.hpp"
 #include "fake_radio_signals.hpp"
 #include "fake_reopenable_spi.hpp"
 #include "fake_rtos_tick_api.hpp"
-#include "platform/board_constants.hpp"
 #include "radio/boot_constants.hpp"
 #include "radio_shell/radio_stack.hpp"
 #include "radio_shell/radio_task_constants.hpp"
@@ -33,10 +32,10 @@ public:
 };
 
 /// Fakes of the lines of the chip and of the flash.
-// uses-cert: stamp GOLD 73AC-8025-4CC8-A3DC
+// uses-cert: stamp GOLD BC44-70EC-1C8D-78EE
 struct RigBoard {
-    /// Enable line, switch and gate.
-    platform_test::FakePowerDomain domain;
+    /// Analog side, off until the test powers it.
+    SetAnalog analog;
     /// RSTB.
     platform_test::FakeGpioPin rstb;
     /// SMODE.
@@ -69,7 +68,7 @@ struct RigSystem {
 };
 
 /// Every seam of the radio, and the radio over them.
-// uses-cert: stamp GOLD 1FBC-CECE-C156-58D1
+// uses-cert: stamp GOLD C254-61C9-ADFD-0F36
 struct RadioStackRig {
     /// The board.
     RigBoard board;
@@ -77,20 +76,17 @@ struct RadioStackRig {
     RigSystem system;
     /// The unit under test.
     radio_shell::RadioStack stack{
-        {board.domain.gate, board.rstb, board.smode, board.intb, board.spi,
+        {board.analog, board.rstb, board.smode, board.intb, board.spi,
          board.flash},
         {system.timer, system.uptime, system.ticks, system.signals,
          system.monitor, system.tasks, system.run}};
 
-    /// Powers the domain as a person would, and lets it settle.
-    // uses-cert: stamp GOLD 8BB3-8E3E-FD0C-0201
+    /// Turns the analog side on, as its owner would after a command.
+    // uses-cert: stamp GOLD 8DCC-FEE9-C94C-7EF2
     void powerOn()
     {
-        const auto command = platform::CommandAuthority::fromCommand(
-            platform_test::CommandKeyForTests::make(),
-            platform::CommandSource::Http);
-        static_cast<void>(board.domain.gate.enableAnalog(command, 0));
-        system.uptime.setNowMs(platform::kAnalogSettleMs);
+        board.analog.on = true;
+        ++board.analog.cycles;
     }
 };
 

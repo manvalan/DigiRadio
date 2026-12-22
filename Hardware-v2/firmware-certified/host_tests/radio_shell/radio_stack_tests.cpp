@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DC3B-C13B-407C-368C
+// uses-cert: stamp-file GOLD 898B-8404-04BD-B548
 /// @file
 /// Host tests of the whole radio over fakes of the board.
 
@@ -18,7 +18,7 @@ constexpr std::uint8_t kAnyChannel = 1;
 }  // namespace
 
 /// With the analog side off a turn of the task uses no line and no bus.
-// uses-cert: stamp GOLD 3A6D-A620-89F3-FAC7
+// uses-cert: stamp GOLD 009E-8F0A-1491-F658
 TEST(RadioStack, AnalogOffTouchesNothing)
 {
     RadioStackRig rig;
@@ -27,7 +27,6 @@ TEST(RadioStack, AnalogOffTouchesNothing)
     EXPECT_TRUE(rig.board.smode.calls().empty());
     EXPECT_EQ(rig.board.spi.reopened, 0);
     EXPECT_EQ(rig.board.spi.transfers, 0);
-    EXPECT_TRUE(rig.board.domain.enable.calls().empty());
     EXPECT_FALSE(rig.stack.health().health().analog);
 }
 
