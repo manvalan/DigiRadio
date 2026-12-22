@@ -1,12 +1,12 @@
-// uses-cert: stamp-file GOLD 1737-471E-A191-30CA
+// uses-cert: stamp-file GOLD 2507-AEF6-6B38-E1BE
 /// @file
 /// The conditions of the automatic power-on of the analog domain.
 #pragma once
 
 #include <atomic>
-#include <cstdint>
 
 #include "boot/boot_loop_guard.hpp"
+#include "core/point.hpp"
 #include "platform/analog_gate.hpp"
 #include "platform/platform_error.hpp"
 #include "power/boot_preset.hpp"
@@ -35,7 +35,7 @@ struct AnalogAutoParts {
 /// finished at least kAnalogAutoDelay ago, the charging is safe, no OTA
 /// locks the gate and the boot-loop guard is not in alarm. The boot preset
 /// also needs the latch armed; an alarm does not. It switches nothing.
-// uses-cert: stamp GOLD BF7B-4F73-5D2B-098F
+// uses-cert: stamp GOLD 2B8D-8A17-D772-D97B
 class AnalogAutoPolicy final : public IAnalogAutoPolicy {
 public:
     /// Takes what it reads, without touching it.
@@ -48,23 +48,26 @@ public:
     /// Records that the boot is complete: the composition calls it once,
     /// after step 5. Later calls keep the first time. Never fails.
     [[nodiscard]] platform::PlatformStatus markBootComplete(
-        std::uint32_t nowMs) noexcept;
+        core::Instant<core::ms> now) noexcept;
 
     /// Always false before markBootComplete and once the latch is spent. A
-    /// reading taken shortly before the mark is refused, which also refuses
-    /// during kStaleReadingMs each time the clock wraps around.
-    [[nodiscard]] bool mayAutoEnable(std::uint32_t nowMs) const override;
+    /// reading taken before the mark is refused.
+    [[nodiscard]] bool mayAutoEnable(
+        core::Instant<core::ms> now) const override;
 
     /// The same conditions for an alarm, which the latch does not stop.
-    [[nodiscard]] bool mayAlarmEnable(std::uint32_t nowMs) const override;
+    [[nodiscard]] bool mayAlarmEnable(
+        core::Instant<core::ms> now) const override;
 
 private:
     /// True when the boot completed long enough before the reading.
-    [[nodiscard]] bool delayElapsed(std::uint32_t nowMs) const noexcept;
+    [[nodiscard]] bool delayElapsed(
+        core::Instant<core::ms> now) const noexcept;
 
     AnalogAutoParts parts_;
     /// Clock reading of the end of the boot, valid once marked_ is set.
-    std::atomic<std::uint32_t> markMs_{0};
+    std::atomic<core::Instant<core::ms>> mark_{
+        core::Instant<core::ms>{core::Delay<core::ms>{0}}};
     std::atomic<bool> marked_{false};
 };
 

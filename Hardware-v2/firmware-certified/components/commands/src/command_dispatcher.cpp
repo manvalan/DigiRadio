@@ -1,11 +1,11 @@
-// uses-cert: stamp-file GOLD 29D3-D2E8-D9F5-12E4
+// uses-cert: stamp-file GOLD F862-E0BE-B4DE-2A29
 /// @file
 /// Dispatch of the commands that need a token.
 #include "commands/command_dispatcher.hpp"
 
 namespace commands {
 
-// uses-cert: stamp GOLD 7827-B9F6-AAFB-A49D
+// uses-cert: stamp GOLD 030F-81C8-1255-4DBD
 std::optional<platform::ExplicitCommand> CommandDispatcher::token(
     CommandId id, Channel channel) const noexcept
 {
@@ -19,7 +19,7 @@ std::optional<platform::ExplicitCommand> CommandDispatcher::token(
         platform::CommandLayerKey{}, source);
 }
 
-// uses-cert: stamp GOLD 98D2-C509-D687-673E
+// uses-cert: stamp GOLD 488F-16A8-FEC7-BADA
 platform::PlatformStatus CommandDispatcher::handleAnalog(
     CommandId id, Channel channel, power::IAnalogControl& control,
     core::Instant<core::ms> now) const
@@ -37,7 +37,7 @@ platform::PlatformStatus CommandDispatcher::handleAnalog(
     return control.turnOff(*command);
 }
 
-// uses-cert: stamp GOLD 1618-D4D5-720A-8E7E
+// uses-cert: stamp GOLD 9953-5533-82ED-CB41
 platform::PlatformStatus CommandDispatcher::handleAnalogAuto(
     CommandId id, Channel channel,
     power::IAnalogPreference& preference) const
@@ -54,14 +54,14 @@ platform::PlatformStatus CommandDispatcher::handleAnalogAuto(
                                         : power::AutoPreference::Off);
 }
 
-// uses-cert: stamp GOLD 19DF-4B45-2E54-7052
+// uses-cert: stamp GOLD 736C-702B-F151-14F8
 std::optional<platform::ExplicitCommand> CommandDispatcher::presetToken(
     const power::IAnalogAutoPolicy& policy, PresetReason reason,
-    std::uint32_t nowMs) const
+    core::Instant<core::ms> now) const
 {
     const bool allowed = reason == PresetReason::Alarm
-        ? policy.mayAlarmEnable(nowMs)
-        : policy.mayAutoEnable(nowMs);
+        ? policy.mayAlarmEnable(now)
+        : policy.mayAutoEnable(now);
     if (!allowed) {
         return std::nullopt;
     }

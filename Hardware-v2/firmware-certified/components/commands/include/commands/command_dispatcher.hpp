@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 86CB-D60B-82B0-4A98
+// uses-cert: stamp-file GOLD BACE-975D-A04B-477C
 /// @file
 /// Turns a person's command or stored preference into command tokens.
 #pragma once
@@ -28,7 +28,7 @@ enum class PresetReason : std::uint8_t {
 /// and BLE front ends ask for a person's commands; the composition and the
 /// alarms ask for the stored preference, which the policy must allow. It
 /// keeps no state.
-// uses-cert: stamp GOLD 3C33-624D-8AAD-1517
+// uses-cert: stamp GOLD E735-0DAC-7463-E878
 class CommandDispatcher {
 public:
     /// The token of a command that arrived on the channel, or nothing when
@@ -54,7 +54,7 @@ public:
     /// after the reason, and nothing unless the policy allows it now.
     [[nodiscard]] std::optional<platform::ExplicitCommand> presetToken(
         const power::IAnalogAutoPolicy& policy, PresetReason reason,
-        std::uint32_t nowMs) const;
+        core::Instant<core::ms> now) const;
 };
 
 }  // namespace commands

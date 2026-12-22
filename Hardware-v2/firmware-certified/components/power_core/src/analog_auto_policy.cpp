@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 79D1-B7E9-3CE5-5506
+// uses-cert: stamp-file GOLD 8C27-C930-5D49-1FC0
 /// @file
 /// Rules of the automatic power-on of the analog domain.
 #include "power/analog_auto_policy.hpp"
@@ -7,41 +7,37 @@
 
 namespace power {
 
-// uses-cert: stamp GOLD 6996-A707-5950-B144
+// uses-cert: stamp GOLD 8094-4752-64F5-A0A4
 platform::PlatformStatus AnalogAutoPolicy::markBootComplete(
-    std::uint32_t nowMs) noexcept
+    core::Instant<core::ms> now) noexcept
 {
     if (!marked_) {
-        markMs_ = nowMs;
+        mark_ = now;
         marked_ = true;
     }
     return {};
 }
 
-// uses-cert: stamp GOLD BCDB-F7FF-C512-2C87
-bool AnalogAutoPolicy::mayAutoEnable(std::uint32_t nowMs) const
+// uses-cert: stamp GOLD D632-822D-A426-90ED
+bool AnalogAutoPolicy::mayAutoEnable(core::Instant<core::ms> now) const
 {
-    return !parts_.preset.spent() && mayAlarmEnable(nowMs);
+    return !parts_.preset.spent() && mayAlarmEnable(now);
 }
 
-// uses-cert: stamp GOLD C2CE-14DB-1F88-2382
-bool AnalogAutoPolicy::mayAlarmEnable(std::uint32_t nowMs) const
+// uses-cert: stamp GOLD B1E0-1032-0C6B-D7CC
+bool AnalogAutoPolicy::mayAlarmEnable(core::Instant<core::ms> now) const
 {
     // The delay comes first: during the boot the preference is not read.
-    return delayElapsed(nowMs)
+    return delayElapsed(now)
         && parts_.preference.current() == AutoPreference::On
         && !parts_.charge.failure() && !parts_.gate.otaLocked()
         && parts_.guard == boot::GuardAction::ContinueBoot;
 }
 
-// uses-cert: stamp GOLD 4284-EAC5-2B5E-5B1D
-bool AnalogAutoPolicy::delayElapsed(std::uint32_t nowMs) const noexcept
+// uses-cert: stamp GOLD D52D-A22D-03A1-4058
+bool AnalogAutoPolicy::delayElapsed(core::Instant<core::ms> now) const noexcept
 {
-    if (!marked_) {
-        return false;
-    }
-    const std::uint32_t elapsed = nowMs - markMs_;
-    return elapsed >= kAnalogAutoDelay.value() && elapsed <= kMaxElapsedMs;
+    return marked_ && now - mark_.load() >= kAnalogAutoDelay;
 }
 
 }  // namespace power
