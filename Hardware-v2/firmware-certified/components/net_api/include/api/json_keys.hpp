@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3D5A-F8CF-354B-9C18
+// uses-cert: stamp-file GOLD 54DF-D6F4-DADB-CA6A
 /// @file
 /// Member names and tokens of the app contract, taken from the legacy
 /// firmware.
@@ -155,6 +155,7 @@ constexpr std::string_view kHardwareFailed = "hardware_failed";
 constexpr std::string_view kTunerError = "tuner_error";
 /// Reasons of the other failures.
 constexpr std::string_view kStoreFailed = "store_failed";
+constexpr std::string_view kBusy = "busy";
 constexpr std::string_view kNotFound = "not_found";
 constexpr std::string_view kTimeout = "timeout";
 constexpr std::string_view kAnalogOff = "analog_off";

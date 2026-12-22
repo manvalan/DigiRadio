@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 48C5-6063-EB69-5793
+// uses-cert: stamp-file GOLD CBFA-E9DA-1675-2112
 /// @file
 /// The FM side of the radio: the tuner and the RDS of its station.
 #pragma once
@@ -14,13 +14,15 @@
 #include "radio/rds_session.hpp"
 #include "radio/rds_snapshot.hpp"
 #include "radio/si_transport.hpp"
+#include "radio/station_identity.hpp"
 #include "radio/stc_waiter.hpp"
 
 namespace radio {
 
-/// Forgets the RDS of a station before it leaves it.
-// uses-cert: stamp GOLD 9D7A-9842-042B-92B1
-class FmReceiver {
+/// Forgets the RDS of a station before it leaves it. The scan asks it who
+/// the tuned station is.
+// uses-cert: stamp GOLD 39B4-5918-6E4C-D479
+class FmReceiver final : public IStationIdentity {
 public:
     /// The collaborators must outlive the receiver.
     FmReceiver(SiTransport& transport,
@@ -37,7 +39,16 @@ public:
     [[nodiscard]] RadioStatus refresh();
 
     /// Reads the RDS groups waiting. A failure keeps the texts.
-    [[nodiscard]] RadioStatus pollRds();
+    [[nodiscard]] RadioStatus pollRds() override;
+
+    /// Whether RDS was synchronised at the last read.
+    [[nodiscard]] RdsPresence presence() const override;
+
+    /// The PI of the station, when received.
+    [[nodiscard]] std::optional<RdsProgramId> programId() const override;
+
+    /// The PS of the station, when complete.
+    [[nodiscard]] std::optional<StationText> name() const override;
 
     /// The last measure.
     [[nodiscard]] std::optional<FmSignal> signal() const noexcept;

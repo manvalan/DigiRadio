@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6CDD-0BF5-9B7D-832B
+// uses-cert: stamp-file GOLD 35DF-4253-1E63-3323
 /// @file
 /// Host tests of the radio behind the tuner port.
 
@@ -14,6 +14,8 @@
 #include "radio/rds_box.hpp"
 #include "radio/rds_decoder.hpp"
 #include "radio_api/reply_budget_constants.hpp"
+#include "radio/scan_box.hpp"
+#include "radio_api/reply_budget_constants.hpp"
 #include "radio_api/tuner_control_adapter.hpp"
 #include "radio_api_samples.hpp"
 
@@ -25,16 +27,27 @@ using radio_api_test::Submitted;
 namespace command = radio::command;
 
 /// The adapter over the fakes.
-// uses-cert: stamp GOLD 8B50-EE3C-F585-BB81
+constexpr core::Delay<core::ms> kDeadline = api::kSeekDeadline;
+
+/// What the radio publishes and the adapter reads.
+// uses-cert: stamp GOLD E16A-DBDA-34F2-0D21
+struct Published {
+    radio::ServiceListBox lists;
+    radio::MetadataBox programme;
+    radio::RdsBox rds;
+};
+
+// uses-cert: stamp GOLD 6F6D-37B4-9D71-956D
 struct Rig {
     radio_api_test::FakeRadioCommandQueue queue;
     radio_test::FakeRadioHealthSource health;
-    radio::ServiceListBox lists;
-    radio::MetadataBox programme;
     radio_test::FakeRadioTime time;
-    radio::RdsBox rds;
+    Published published;
+    radio::ScanBox box{time};
+    radio_api::ScanCall scans{{queue, box, time, time}};
     radio_api::TunerControlAdapter adapter{
-        {queue, health, lists, time, programme, rds}};
+        {queue, health, published.lists, time, published.programme,
+         published.rds, scans}};
 };
 
 /// A command the radio refused.
@@ -165,11 +178,11 @@ TEST(TunerControlAdapter, answersTheFailureOfATune)
               PortFailure::Unavailable);
 }
 
-// uses-cert: stamp GOLD 94F2-EEFF-0C6E-C9D0
+// uses-cert: stamp GOLD 36A7-54B8-EC29-5B0D
 TEST(TunerControlAdapter, playsFromThePublishedList)
 {
     Rig rig;
-    rig.lists.publish(radio_api_test::sampleList());
+    rig.published.lists.publish(radio_api_test::sampleList());
     ASSERT_TRUE(rig.adapter.play(kPlay).has_value());
     ASSERT_EQ(rig.queue.commands.size(), 1);
     const auto& sent =
@@ -181,11 +194,11 @@ TEST(TunerControlAdapter, playsFromThePublishedList)
     expectDeadlines(rig, 1, radio_api::kPlayReplyBudget);
 }
 
-// uses-cert: stamp GOLD 15CC-4EF4-DEF1-0982
+// uses-cert: stamp GOLD E049-A5D5-1CBC-9499
 TEST(TunerControlAdapter, loadsTheListBeforePlayingWithinOneDeadline)
 {
     Rig rig;
-    rig.lists.publish(radio::ServiceList{});
+    rig.published.lists.publish(radio::ServiceList{});
     ASSERT_TRUE(rig.adapter.play(kPlay).has_value());
     ASSERT_EQ(rig.queue.commands.size(), 2);
     EXPECT_TRUE(std::holds_alternative<command::LoadServices>(
@@ -195,11 +208,11 @@ TEST(TunerControlAdapter, loadsTheListBeforePlayingWithinOneDeadline)
     expectDeadlines(rig, 2, radio_api::kPlayReplyBudget);
 }
 
-// uses-cert: stamp GOLD 9AF5-45A9-7B4F-B9C5
+// uses-cert: stamp GOLD FAEC-0567-0554-0F71
 TEST(TunerControlAdapter, answersAServiceThatIsNotListed)
 {
     Rig rig;
-    rig.lists.publish(radio_api_test::sampleList());
+    rig.published.lists.publish(radio_api_test::sampleList());
     rig.queue.answers = {refused(radio::RadioError::UnknownService)};
     EXPECT_EQ(rig.adapter.play(kPlay).error(), PortFailure::NotFound);
 }
@@ -213,11 +226,11 @@ TEST(TunerControlAdapter, doesNotPlayWhenTheListCannotBeLoaded)
     EXPECT_EQ(rig.queue.commands.size(), 1);
 }
 
-// uses-cert: stamp GOLD F1E7-D6C3-9E66-C151
+// uses-cert: stamp GOLD D44A-8AE7-78B6-EFC2
 TEST(TunerControlAdapter, listsThePublishedServicesWithoutTheQueue)
 {
     Rig rig;
-    rig.lists.publish(radio_api_test::sampleList());
+    rig.published.lists.publish(radio_api_test::sampleList());
     const api::ITunerControl& port = rig.adapter;
     const auto services = port.services();
     ASSERT_TRUE(services.has_value());
@@ -236,17 +249,21 @@ TEST(TunerControlAdapter, listsNothingAndAsksNothingWithoutAList)
     EXPECT_TRUE(rig.queue.commands.empty());
 }
 
-// uses-cert: stamp GOLD EE40-0B72-D573-0BD2
-TEST(TunerControlAdapter, cannotSeek)
+// uses-cert: stamp GOLD 90D9-4FEA-C9C7-2A79
+TEST(TunerControlAdapter, seekWaitsNoLongerThanItsDeadline)
 {
     Rig rig;
-    EXPECT_EQ(rig.adapter.seek(api::SeekDirection::Up).error(),
-              PortFailure::Unavailable);
-    EXPECT_TRUE(rig.queue.commands.empty());
+    rig.box.begin({});
+
+    EXPECT_EQ(rig.adapter.seek(api::SeekDirection::Up, kDeadline).error(),
+              api::PortFailure::Timeout);
+    ASSERT_EQ(rig.queue.commands.size(), 2U);
+    EXPECT_TRUE(std::holds_alternative<radio::command::CancelScan>(
+        rig.queue.commands.back()));
 }
 
 /// The published label and tags reach the DAB part of the status.
-// uses-cert: stamp GOLD E79B-19C5-250D-DAEF
+// uses-cert: stamp GOLD EA68-1189-EDB4-9584
 TEST(TunerControlAdapter, showsTheProgrammeOnAir)
 {
     Rig rig;
@@ -256,7 +273,7 @@ TEST(TunerControlAdapter, showsTheProgrammeOnAir)
     metadata.label.text.push(U'a');
     metadata.label.item.title.push(U't');
     metadata.label.item.artist.push(U'n');
-    rig.programme.publish(metadata);
+    rig.published.programme.publish(metadata);
     const auto view = rig.adapter.status();
     ASSERT_TRUE(view.has_value() && view->dab.has_value());
     EXPECT_EQ(view->dab->programme.dynamicLabel, api::UiText{"a"});
@@ -278,12 +295,12 @@ radio::RdsSnapshot heard()
 }
 
 /// The status of FM carries the published RDS and asks nothing.
-// uses-cert: stamp GOLD 42B7-3AAE-30E6-9710
+// uses-cert: stamp GOLD 0717-E667-5224-D76C
 TEST(TunerControlAdapter, addsThePublishedRdsOnFm)
 {
     Rig rig;
     rig.health.value.fm = radio::FmSignal{};
-    rig.rds.publish(heard());
+    rig.published.rds.publish(heard());
     const auto status = rig.adapter.status();
     ASSERT_TRUE(status.has_value() && status->fm.has_value());
     ASSERT_TRUE(status->fm->rds.programId.has_value());
@@ -293,5 +310,36 @@ TEST(TunerControlAdapter, addsThePublishedRdsOnFm)
     EXPECT_TRUE(status->fm->rds.stationName.empty());
     EXPECT_TRUE(rig.queue.commands.empty());
 }
+
+/// The seek budget leaves the margin to answer.
+// uses-cert: stamp GOLD B466-3F48-4C58-6EFF
+TEST(TunerControlAdapter, asksASeekWithAShorterBudget)
+{
+    Rig rig;
+    rig.box.begin({});
+    rig.box.finish({.state = radio::ScanState::Failed});
+
+    EXPECT_EQ(rig.adapter.seek(api::SeekDirection::Down, kDeadline).error(),
+              api::PortFailure::TuneFailed);
+    const auto& sent = std::get<radio::command::StartScan>(
+        rig.queue.commands.front());
+    EXPECT_EQ(sent.request.way, radio::SeekWay::Down);
+    EXPECT_EQ(sent.request.budget,
+              kDeadline - radio_api::kScanReplyMargin);
+}
+
+/// A seek that ended on a station answers its frequency.
+// uses-cert: stamp GOLD FF1C-2C21-7F17-7E44
+TEST(TunerControlAdapter, answersTheStationOfTheSeek)
+{
+    Rig rig;
+    rig.box.begin({});
+    const core::Frequency<core::kHz> khz{radio_api_test::kFmKhz};
+    rig.box.add(radio::FoundFm{.frequency = *radio::FmFrequency::make(khz)});
+    rig.box.finish({});
+
+    EXPECT_EQ(rig.adapter.seek(api::SeekDirection::Up, kDeadline), khz);
+}
+
 
 }  // namespace

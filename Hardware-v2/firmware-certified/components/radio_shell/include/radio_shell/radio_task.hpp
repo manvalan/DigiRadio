@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1D4C-4030-C640-F422
+// uses-cert: stamp-file GOLD 9686-7A9F-D4D8-D27C
 /// @file
 /// The loop of the radio task.
 #pragma once
@@ -34,19 +34,22 @@ struct RadioTaskParts {
 };
 
 /// Carries out one command at a time, a Refresh every kRefreshPeriod and
-/// the jobs of the activities, also under a stream of commands. After each
+/// the jobs of the activities, also under a stream of commands. While a
+/// scan runs, a waiting command goes first, otherwise the scan has its
+/// turn, and neither a Refresh nor a periodic job is started. After each
 /// command it publishes the DAB services and the RDS and lets the
 /// activities follow, before the caller of a command has its reply. The
 /// composition registers the heartbeat and starts run() on a task of its
 /// own, with at least 8 KB of stack.
-// uses-cert: stamp GOLD E2C2-6621-200D-9740
+// uses-cert: stamp GOLD 04B1-6A58-406F-4C47
 class RadioTask {
 public:
     /// The first step refreshes.
     explicit RadioTask(const RadioTaskParts& parts) noexcept;
 
-    /// One turn of the loop: at most one periodic job, then at most one
-    /// command, waited for at most until the next job is due.
+    /// One turn of the loop: a turn of the scan; otherwise at most one
+    /// periodic job, then at most one command, waited for at most until the
+    /// next job is due.
     void step();
 
     /// Steps while the condition holds.
@@ -61,6 +64,9 @@ private:
 
     /// Carries out the next command, waiting for it at most that long.
     void serve(core::Delay<core::ms> most);
+
+    /// Takes a waiting command, or else gives the scan its turn.
+    void scanTurn();
 
     /// Refreshes and plans the next refresh.
     void refresh();

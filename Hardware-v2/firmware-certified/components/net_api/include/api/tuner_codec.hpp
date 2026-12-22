@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1363-493B-6DA3-B0AD
+// uses-cert: stamp-file GOLD B2BF-EB55-6E77-92E1
 /// @file
 /// JSON of the tuner endpoints, as the legacy firmware writes and reads it.
 #pragma once
@@ -23,7 +23,8 @@ namespace api {
     std::span<const DabServiceView> services);
 
 /// Answer to POST /api/tuner/seek: the frequency that was reached.
-[[nodiscard]] std::string serializeSeekResult(std::uint32_t frequencyKhz);
+[[nodiscard]] std::string serializeSeekResult(
+    core::Frequency<core::kHz> frequency);
 
 /// Body of POST /api/tuner/tune. InvalidJson also for an unknown band; an
 /// unusable antcap is ignored, as the legacy firmware does.

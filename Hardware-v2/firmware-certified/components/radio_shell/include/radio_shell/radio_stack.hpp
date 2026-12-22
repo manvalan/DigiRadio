@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0A68-2494-27F9-263E
+// uses-cert: stamp-file GOLD 9529-5C7F-FC82-AC81
 /// @file
 /// The whole radio over the seams of the board.
 #pragma once
@@ -6,6 +6,7 @@
 #include <expected>
 
 #include "api/calibration_control.hpp"
+#include "api/radio_scan.hpp"
 #include "api/tuner_control.hpp"
 #include "boot/boot_error.hpp"
 #include "core/monotonic_clock.hpp"
@@ -27,7 +28,7 @@ namespace radio_shell {
 /// crystal records once (the NVS must be initialised, and no other task may
 /// be using the bus of the EEPROM); no line and no bus of the chip is
 /// touched until a command finds the analog side on.
-// uses-cert: stamp GOLD 2726-0F35-50BA-58E0
+// uses-cert: stamp GOLD 2A0F-827A-1747-88D3
 class RadioStack final {
 public:
     /// The seams must outlive the stack.
@@ -51,6 +52,15 @@ public:
 
     /// The calibration port of the HTTP layer.
     [[nodiscard]] api::IRadioCalibration& calibration() noexcept;
+
+    /// The scan port of the HTTP layer.
+    [[nodiscard]] api::IRadioScan& scan() noexcept;
+
+    /// The spectrum port of the HTTP layer.
+    [[nodiscard]] api::ISpectrum& spectrum() noexcept;
+
+    /// The published scan data, for the health section of the scans.
+    [[nodiscard]] const radio::IScanSource& scans() const noexcept;
 
     /// The loop of the radio task, for start() and for the host tests.
     [[nodiscard]] RadioTask& task() noexcept;

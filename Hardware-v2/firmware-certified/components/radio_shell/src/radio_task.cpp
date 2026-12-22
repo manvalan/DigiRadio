@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 47C4-E578-AD74-4D3A
+// uses-cert: stamp-file GOLD 8587-8E50-A62D-7C8C
 /// @file
 /// The loop of the radio task.
 
@@ -10,14 +10,18 @@
 
 namespace radio_shell {
 
-// uses-cert: stamp GOLD EAD2-ED47-3676-AE7E
+// uses-cert: stamp GOLD F289-A03F-F586-0890
 RadioTask::RadioTask(const RadioTaskParts& parts) noexcept : parts_(parts)
 {
 }
 
-// uses-cert: stamp GOLD F90F-0372-1D31-8BCA
+// uses-cert: stamp GOLD 0081-B050-7B2D-9234
 void RadioTask::step()
 {
+    if (parts_.service.scanActivity() == radio::ScanActivity::Running) {
+        scanTurn();
+        return;
+    }
     core::Delay<core::ms> wait = dueIn();
     if (wait <= core::Delay<core::ms>{0}) {
         runPeriodic();
@@ -26,14 +30,14 @@ void RadioTask::step()
     serve(wait);
 }
 
-// uses-cert: stamp GOLD 05D6-EE7C-46FD-CD2E
+// uses-cert: stamp GOLD 3B38-B270-872B-28DB
 core::Delay<core::ms> RadioTask::dueIn() const
 {
     return std::min(nextRefresh_, parts_.activities.nextDue()) -
            parts_.clock.now();
 }
 
-// uses-cert: stamp GOLD BD60-EECA-CF6B-721C
+// uses-cert: stamp GOLD B8B0-6F57-E730-F5B4
 void RadioTask::runPeriodic()
 {
     if (parts_.clock.now() >= nextRefresh_) {
@@ -43,7 +47,7 @@ void RadioTask::runPeriodic()
     parts_.activities.runDue(parts_.service);
 }
 
-// uses-cert: stamp GOLD 6202-5199-6651-88D6
+// uses-cert: stamp GOLD A96F-0687-0AA3-0FBA
 void RadioTask::serve(core::Delay<core::ms> most)
 {
     if (const auto taken = parts_.mailbox.take(most)) {
@@ -51,7 +55,7 @@ void RadioTask::serve(core::Delay<core::ms> most)
     }
 }
 
-// uses-cert: stamp GOLD BCC3-BAC9-D395-E83B
+// uses-cert: stamp GOLD 683E-B11B-48D3-8A2F
 void RadioTask::run(const boot::IRunCondition& condition)
 {
     while (condition.keepRunning()) {
@@ -59,7 +63,19 @@ void RadioTask::run(const boot::IRunCondition& condition)
     }
 }
 
-// uses-cert: stamp GOLD E11B-C8CF-7CBB-8319
+// uses-cert: stamp GOLD 0379-E588-D2BA-63C2
+void RadioTask::scanTurn()
+{
+    const core::Delay<core::ms> noWait{0};
+    if (const auto taken = parts_.mailbox.take(noWait)) {
+        parts_.mailbox.complete(taken->ticket, execute(taken->command));
+        return;
+    }
+    // The published scan data carries the outcome.
+    static_cast<void>(execute(radio::command::AdvanceScan{}));
+}
+
+// uses-cert: stamp GOLD 8E71-5884-7903-9CE3
 void RadioTask::refresh()
 {
     // The health carries the outcome: there is no caller to answer.
@@ -70,7 +86,7 @@ void RadioTask::refresh()
                                 core::Delay<core::ms>{1});
 }
 
-// uses-cert: stamp GOLD 7CE1-342D-707A-CC07
+// uses-cert: stamp GOLD FFB3-864E-4F9A-2D6B
 radio::CommandStatus RadioTask::execute(const radio::RadioCommand& command)
 {
     const radio::CommandStatus status = parts_.service.handle(command);

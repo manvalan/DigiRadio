@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DFF8-C89B-06C7-22B5
+// uses-cert: stamp-file GOLD 46B2-3CAB-377D-5CB8
 /// @file
 /// The periodic read of the service data.
 
@@ -13,7 +13,7 @@ ServiceDataJob::ServiceDataJob(ServiceBlockBuffer& buffer,
 {
 }
 
-// uses-cert: stamp GOLD E484-5AF7-6658-766D
+// uses-cert: stamp GOLD FF17-544A-5E05-83D2
 RadioStatus ServiceDataJob::run(RadioHardware& radio)
 {
     const Listening now = radio.tuners.listening();
@@ -21,8 +21,7 @@ RadioStatus ServiceDataJob::run(RadioHardware& radio)
     if (!now.service) {
         return {};
     }
-    TunerLink link = radio.tuners.dabLink();
-    return reader_.drain(link, data_);
+    return reader_.drain(radio.dabLink, data_);
 }
 
 // uses-cert: stamp GOLD 2F0C-55EC-3EF1-5212

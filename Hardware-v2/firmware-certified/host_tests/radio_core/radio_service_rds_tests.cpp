@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F30D-65B5-7F1E-CB11
+// uses-cert: stamp-file GOLD CA57-247B-853B-6E8C
 /// @file
 /// Host tests of the RDS in the radio service.
 
@@ -34,14 +34,15 @@ radio::RadioCommand tuneDab()
 }
 
 /// A rig whose chip has one group with this PI in its FIFO.
-// uses-cert: stamp GOLD F52B-57D4-C544-0990
+// uses-cert: stamp GOLD 9E2B-F29F-434C-0D8A
 struct RdsRig {
     ServiceRig radio;
 
-    // uses-cert: stamp GOLD 2AC2-29E4-0BA8-F0E3
+    // uses-cert: stamp GOLD 99EC-87B5-51BC-7639
     RdsRig()
     {
-        radio.chip.replies().hearRds(radio_test::rdsReply(
+        radio.chip.replies().answerWith(radio_test::kSeenFmRds,
+                                        radio_test::rdsReply(
             {{radio_test::kPi, 0, 0, 0}, 0}, 1, radio_test::kFlagSync));
     }
 

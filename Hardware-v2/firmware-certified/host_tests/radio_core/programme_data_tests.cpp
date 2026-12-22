@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E387-B8E8-CF51-960D
+// uses-cert: stamp-file GOLD F572-2F42-C5CD-C90E
 /// @file
 /// Host tests of the programme data and of its periodic read.
 
@@ -146,6 +146,17 @@ struct JobRig {
     radio::ServiceDataJob job{buffer, data};
 };
 
+/// A label payload as bytes of the chip.
+// uses-cert: stamp GOLD 8236-DA7F-06D4-8C0A
+Bytes bytesFor(const DlsPayload& label)
+{
+    Bytes payload;
+    for (const std::byte each : label) {
+        payload.push_back(std::to_integer<std::uint8_t>(each));
+    }
+    return payload;
+}
+
 // uses-cert: stamp GOLD 9FC8-821F-9397-DDD6
 TEST(ServiceDataJob, WithNoServiceUsesNoBus)
 {
@@ -155,7 +166,7 @@ TEST(ServiceDataJob, WithNoServiceUsesNoBus)
     EXPECT_EQ(rig.radio.chip.transfers(), transfers);
 }
 
-// uses-cert: stamp GOLD FC4E-F437-2916-95D9
+// uses-cert: stamp GOLD 9A6E-AFE9-F6D5-3EFA
 TEST(ServiceDataJob, ReadsTheLabelAndForgetsItWithTheService)
 {
     JobRig rig;
@@ -164,15 +175,12 @@ TEST(ServiceDataJob, ReadsTheLabelAndForgetsItWithTheService)
     ASSERT_TRUE(rig.radio.service
                     .handle(radio::command::StartService{kService})
                     .outcome);
-    const DlsPayload hello = messageOf("Hello");
-    Bytes payload;
-    for (const std::byte each : hello) {
-        payload.push_back(std::to_integer<std::uint8_t>(each));
-    }
+    const Bytes payload = bytesFor(messageOf("Hello"));
     HeaderFields fields;
     fields.service = kService.serviceId.value();
     fields.component = kService.componentId.value();
-    rig.radio.chip.replies().queueData(blockReply(fields, payload));
+    rig.radio.chip.replies().answerWith(radio_test::kSeenData,
+                                        blockReply(fields, payload));
     EXPECT_TRUE(rig.radio.service.poll(rig.job));
     EXPECT_EQ(rig.box.metadata().label.text.text(), "Hello");
     ASSERT_TRUE(

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 88EF-CD2F-C783-8D0E
+// uses-cert: stamp-file GOLD A071-7F3F-F4CA-6280
 /// @file
 /// The two tuners of the service, forgotten whenever the chip restarts.
 #pragma once
@@ -14,12 +14,11 @@
 #include "radio/radio_health.hpp"
 #include "radio/si_transport.hpp"
 #include "radio/stc_waiter.hpp"
-#include "radio/tuner_link.hpp"
 
 namespace radio {
 
 /// Owner of the FM receiver and the DAB tuner. About 5 KB: keep it static.
-// uses-cert: stamp GOLD 602C-31DF-A790-5ACB
+// uses-cert: stamp GOLD 9752-417A-2EC7-6D60
 class RadioTuners {
 public:
     /// The references must outlive the tuners.
@@ -36,9 +35,6 @@ public:
 
     /// The DAB side.
     [[nodiscard]] DabTuner& dab() noexcept;
-
-    /// The way to the DAB side of the chip, for the reader of its data.
-    [[nodiscard]] TunerLink dabLink() noexcept;
 
     /// Tunes DAB; the service that played is gone with the old ensemble.
     [[nodiscard]] RadioStatus tuneDab(

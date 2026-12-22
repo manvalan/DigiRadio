@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B640-99C8-96B0-9563
+// uses-cert: stamp-file GOLD 3ED8-D94E-7618-5659
 /// @file
 /// Every answer the iOS app decodes carries the members its models cannot do
 /// without, with a kind its decoder accepts.
@@ -81,10 +81,11 @@ TEST(AppResponses, ServicesHaveIdentifiersAndLabel)
     EXPECT_TRUE(first->text("label").has_value());
 }
 
-// uses-cert: stamp GOLD A664-93A5-1292-892C
+// uses-cert: stamp GOLD 144B-F158-8FC7-B3BC
 TEST(AppResponses, SeekHasAWholeFrequency)
 {
-    const std::string body = api::serializeSeekResult(api_test::kFmKhz);
+    const std::string body = api::serializeSeekResult(
+        core::Frequency<core::kHz>{api_test::kFmKhz});
     const auto answer = api::JsonReader::parse(body);
 
     ASSERT_TRUE(answer.has_value());

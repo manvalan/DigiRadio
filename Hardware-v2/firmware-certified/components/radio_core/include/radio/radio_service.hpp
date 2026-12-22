@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E495-A154-583A-1C6F
+// uses-cert: stamp-file GOLD 84E6-CEE6-614E-23AC
 /// @file
 /// The radio: one owner of the chip that takes commands and publishes its
 /// health.
@@ -11,7 +11,7 @@
 #include "radio/calibration_outcome.hpp"
 #include "radio/chip_work.hpp"
 #include "radio/command_runner.hpp"
-#include "radio/crystal_calibrator.hpp"
+#include "radio/radio_operations.hpp"
 #include "radio/health_box.hpp"
 #include "radio/radio_hardware.hpp"
 #include "radio/radio_brief.hpp"
@@ -39,7 +39,7 @@ struct CommandStatus {
 /// handle() on one task only; health() and brief() may be called from any
 /// task. About 7 KB with the tuners: keep it static. It never powers the
 /// analog side.
-// uses-cert: stamp GOLD AA92-5502-FCD7-8CE4
+// uses-cert: stamp GOLD DA7B-0FF9-B6F3-2C88
 class RadioService final
     : public IRadioHealthSource, public IRadioBriefState {
 public:
@@ -68,6 +68,9 @@ public:
     /// that calls handle().
     [[nodiscard]] RadioPublications publications() const noexcept;
 
+    /// Whether a scan runs and needs turns (command::AdvanceScan).
+    [[nodiscard]] ScanActivity scanActivity() const noexcept;
+
     /// The health as last published.
     [[nodiscard]] RadioHealth health() const override;
 
@@ -85,9 +88,6 @@ private:
         const RadioCommand& command,
         std::optional<CalibrationOutcome>& calibration);
 
-    /// Forgets the chip after a new power-on.
-    void forgetAfterPowerCycle();
-
     /// Holds the chip in reset, forgets it and opens the window of now.
     void forgetChip();
 
@@ -103,7 +103,7 @@ private:
     HealthBox box_;
     RadioHardware hardware_;
     CommandRunner runner_;
-    CrystalCalibrator calibrator_;
+    RadioOperations operations_;
 };
 
 }  // namespace radio

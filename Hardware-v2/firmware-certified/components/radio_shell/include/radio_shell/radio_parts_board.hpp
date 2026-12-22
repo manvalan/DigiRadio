@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4D29-C21E-BD4A-9F1B
+// uses-cert: stamp-file GOLD A833-1E3A-2642-CB9F
 /// @file
 /// The groups a RadioStack is made of.
 #pragma once
@@ -34,6 +34,7 @@
 #include "radio/store_images.hpp"
 #include "radio/xtal_stores.hpp"
 #include "radio_api/calibration_control_adapter.hpp"
+#include "radio_api/radio_scan_adapter.hpp"
 #include "radio_api/tuner_control_adapter.hpp"
 #include "radio_shell/epoch_spi_device.hpp"
 #include "radio_shell/flash_chip_api.hpp"
@@ -115,8 +116,15 @@ struct RadioLines {
     radio::GatedSpiDevice spi;
 };
 
-/// Clock, pauses and sign of life of the radio.
-// uses-cert: stamp GOLD 9D68-1AFC-09F2-71FE
+/// What the scans publish.
+// uses-cert: stamp GOLD 7093-131E-7A57-344C
+struct RadioScans {
+    /// Published scan data.
+    radio::ScanBox box;
+};
+
+/// Clock, pauses and sign of life of the radio, and its scan data.
+// uses-cert: stamp GOLD 8D14-DFC6-0B5D-584A
 struct RadioPace {
     /// Over the timer and the ticks.
     explicit RadioPace(const RadioSystemSeams& system);
@@ -129,6 +137,8 @@ struct RadioPace {
     HeartbeatAlive alive;
     /// Pause that beats.
     radio::BeatingDelay beating;
+    /// Scan data, stamped with the clock.
+    RadioScans scans;
 };
 
 /// The image store and the boot of the chip.
@@ -176,8 +186,20 @@ struct RadioProgramme {
     radio::RadioActivities activities;
 };
 
+/// The scans as the HTTP layer reaches them.
+// uses-cert: stamp GOLD B5E7-D8DF-C173-9CBF
+struct RadioScanFront {
+    /// Over the command queue and the scan data.
+    RadioScanFront(RadioMailbox& mailbox, RadioPace& pace);
+
+    /// Scans run and awaited.
+    radio_api::ScanCall call;
+    /// Scan and spectrum ports.
+    radio_api::RadioScanAdapter ports;
+};
+
 /// What the other tasks reach the radio through, and its own loop.
-// uses-cert: stamp GOLD E403-08AF-7DBF-4C22
+// uses-cert: stamp GOLD 5DCE-2F0A-4513-A271
 struct RadioFront {
     /// Over the service.
     RadioFront(radio::RadioService& service, RadioPace& pace,
@@ -189,6 +211,8 @@ struct RadioFront {
     RadioMailbox mailbox;
     /// Programme on air.
     RadioProgramme programme;
+    /// Scans of the HTTP layer.
+    RadioScanFront scan;
     /// Tuner port of the HTTP layer.
     radio_api::TunerControlAdapter tuner;
     /// Calibration port of the HTTP layer.

@@ -11,7 +11,7 @@ namespace radio {
 
 /// Reads the data queue while a service plays; no byte on the bus
 /// otherwise.
-// uses-cert: stamp GOLD D2CA-EC53-E763-E234
+// uses-cert: stamp GOLD F926-A912-7176-C07D
 class ServiceDataJob final : public IFollowingWork {
 public:
     /// The buffer and the data must outlive the job.

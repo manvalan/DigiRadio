@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD EFB7-081F-7E62-9714
+// uses-cert: stamp-file GOLD 1F9B-7BA9-2B11-04C1
 /// @file
 /// Host tests of the loop of the radio task, without FreeRTOS.
 
@@ -11,6 +11,8 @@
 #include "radio/rds_job.hpp"
 #include "radio_shell/radio_task.hpp"
 #include "radio_shell/task_period_constants.hpp"
+#include "fake_band.hpp"
+#include "scan_test_constants.hpp"
 #include "service_rig.hpp"
 #include "service_test_constants.hpp"
 
@@ -240,16 +242,77 @@ TEST(RadioTask, TheActivitiesFollowEveryCommand)
     EXPECT_GT(rig.activities.followed, refreshed);
 }
 
+/// A task with a seek under way on a slow band.
+// uses-cert: stamp GOLD E85F-683C-D192-4C36
+struct SeekingTask : Rig {
+    // uses-cert: stamp GOLD C4A1-8EBA-6F8A-BECB
+    SeekingTask()
+    {
+        radio.chip.replies().air().fm = &band;
+        band.air(radio_test::kMidStation);
+        band.slowDown(radio_test::kSlowLooks);
+        const radio::ScanRequest seek{
+            .kind = radio::ScanKind::Seek,
+            .budget = radio_test::kAmpleBudget};
+        started = call(command::StartScan{seek});
+    }
+
+    /// Whether the seek still runs.
+    // uses-cert: stamp GOLD C4C2-BC68-A82B-E7E0
+    [[nodiscard]] bool scanning() const
+    {
+        return radio.service.scanActivity() == radio::ScanActivity::Running;
+    }
+
+    /// Steps until the seek ends, at most kMostTurns times.
+    // uses-cert: stamp GOLD 5581-D240-2674-610C
+    void stepToEnd()
+    {
+        for (std::size_t turn = 0;
+             turn < radio_test::kMostTurns && scanning(); ++turn) {
+            task.step();
+        }
+    }
+
+    radio_test::FakeBand band;
+    bool started = false;
+};
+
+// uses-cert: stamp GOLD 9741-6C23-1AE5-5736
+TEST(RadioTaskScan, givesTheScanItsTurnsUntilItEnds)
+{
+    SeekingTask rig;
+    ASSERT_TRUE(rig.started);
+
+    rig.stepToEnd();
+
+    EXPECT_FALSE(rig.scanning());
+    EXPECT_EQ(rig.radio.seams.scans.box.report().state,
+              radio::ScanState::Done);
+}
+
+// uses-cert: stamp GOLD 07D8-CC9E-5C34-5049
+TEST(RadioTaskScan, takesACommandBeforeTheNextTurn)
+{
+    SeekingTask rig;
+    rig.task.step();
+
+    EXPECT_TRUE(rig.call(command::CancelScan{}));
+
+    EXPECT_FALSE(rig.scanning());
+}
+
 }  // namespace
 
 /// The RDS a job read is published again after a command.
-// uses-cert: stamp GOLD EF8A-5C01-40F3-F44E
+// uses-cert: stamp GOLD A838-01F2-ECBF-6DE0
 TEST(RadioTask, PublishesTheRds)
 {
     Rig rig;
     radio::RdsBox polled;
     radio::RdsJob job{polled};
-    rig.radio.chip.replies().hearRds(radio_test::kRdsNamedPi);
+    rig.radio.chip.replies().answerWith(radio_test::kSeenFmRds,
+                                        radio_test::kRdsNamedPi);
     ASSERT_TRUE(rig.call(command::Boot{radio::Band::Fm}));
     ASSERT_TRUE(rig.radio.service.poll(job));
     ASSERT_TRUE(rig.radio.service.poll(job));

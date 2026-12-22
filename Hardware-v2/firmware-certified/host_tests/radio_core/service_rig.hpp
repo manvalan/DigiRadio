@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8005-6CB4-4999-1F50
+// uses-cert: stamp-file GOLD B460-93B0-9ECF-1B4C
 /// @file
 /// A RadioService over the fakes.
 #pragma once
@@ -7,6 +7,7 @@
 
 #include "boot_fakes.hpp"
 #include "crystal_values.hpp"
+#include "fake_identity.hpp"
 #include "fake_flash_reader.hpp"
 #include "fake_xtal_stores.hpp"
 #include "image_test_constants.hpp"
@@ -29,12 +30,23 @@ enum class StoreSetup : std::uint8_t {
     UnalignedFm
 };
 
+/// The published scan data, and the RDS the job tests program.
+// uses-cert: stamp GOLD 2AF9-4D71-2568-0988
+struct ScanSeams {
+    /// Published data.
+    radio::ScanBox box;
+    /// Silent unless a test programs it; a service asks its FM receiver.
+    FakeIdentity identity{};
+};
+
 /// Flash, analog side and watchdog.
-// uses-cert: stamp GOLD 0CD7-4DC2-5AA8-0B20
+// uses-cert: stamp GOLD B3B6-5469-B570-CA57
 struct ServiceSeams {
     /// Prepares the store.
-    // uses-cert: stamp GOLD 5EAD-08AB-FD4F-AFCB
-    explicit ServiceSeams(StoreSetup setup)
+    // uses-cert: stamp GOLD 2B61-133F-5D56-A776
+    explicit ServiceSeams(StoreSetup setup,
+                          const core::IMonotonicClock& clock)
+        : scans{radio::ScanBox{clock}}
     {
         if (setup == StoreSetup::Erased) {
             flash.erase();
@@ -70,6 +82,8 @@ struct ServiceSeams {
     radio::CrystalSettings crystal{kBootResolved};
     /// Record of a calibration.
     FakeXtalStore store;
+    /// Published scan data and RDS.
+    ScanSeams scans;
 };
 
 /// The analog window and the gates of the chip.
@@ -127,11 +141,14 @@ struct ServiceWires {
 };
 
 /// The service and everything around it.
-// uses-cert: stamp GOLD 3A2D-0887-B26C-3CF0
+// uses-cert: stamp GOLD 6631-6C63-4F6E-FB8E
 struct ServiceRig {
     /// A rig with this store.
-    // uses-cert: stamp GOLD 7122-38AB-E928-187D
-    explicit ServiceRig(StoreSetup setup = StoreSetup::Good) : seams(setup) {}
+    // uses-cert: stamp GOLD BA92-C994-90E7-21C9
+    explicit ServiceRig(StoreSetup setup = StoreSetup::Good)
+        : seams(setup, bench.time)
+    {
+    }
 
     /// Clock, journal and boot chip.
     Bench bench;
@@ -153,8 +170,9 @@ struct ServiceRig {
     radio::RadioService service{{loader, wires.transport, wires.stc,
                                  seams.flash, wires.gates.window,
                                  seams.alive,
-                                 {seams.crystal, seams.store,
-                                  wires.delay}}};
+                                 {{seams.crystal, seams.store,
+                                   wires.delay},
+                                  {seams.scans.box, bench.time}}}};
 
     /// The opcodes written to the chip, oldest first.
     // uses-cert: stamp GOLD D0C2-3DF8-61DD-8BD7
