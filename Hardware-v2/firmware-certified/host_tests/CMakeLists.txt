@@ -100,6 +100,7 @@ add_library(boot_core
   ../components/boot_core/src/bt_health_section.cpp
   ../components/boot_core/src/health_render.cpp
   ../components/boot_core/src/health_sections.cpp
+  ../components/boot_core/src/group_health_section.cpp
   ../components/boot_core/src/json_writer.cpp
   ../components/boot_core/src/ota_endpoint.cpp
   ../components/boot_core/src/recovery_endpoint.cpp
@@ -1624,3 +1625,16 @@ add_executable(bt_health_section_tests boot_core/bt_health_section_tests.cpp)
 target_link_libraries(bt_health_section_tests PRIVATE net_api
   GTest::gtest_main)
 add_test(NAME bt_health_section_tests COMMAND bt_health_section_tests)
+
+# ---- boot_core: grouped health section (10.9-N14) ----
+add_executable(group_health_section_tests
+  boot_core/group_health_section_tests.cpp)
+target_link_libraries(group_health_section_tests PRIVATE net_api
+  GTest::gtest_main)
+add_test(NAME group_health_section_tests COMMAND group_health_section_tests)
+
+# ---- boot_core: list of periodic works (10.9-N1) ----
+add_executable(periodic_list_tests boot_core/periodic_list_tests.cpp)
+target_link_libraries(periodic_list_tests PRIVATE boot_core
+  GTest::gtest_main)
+add_test(NAME periodic_list_tests COMMAND periodic_list_tests)
