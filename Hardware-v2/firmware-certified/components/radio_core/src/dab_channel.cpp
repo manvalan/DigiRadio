@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 230B-87F1-B525-03C2
+// uses-cert: stamp-file GOLD 754A-1231-178A-F342
 /// @file
 /// The DAB channel value.
 
@@ -6,10 +6,10 @@
 
 namespace radio {
 
-// uses-cert: stamp GOLD 3873-5073-5AC8-B5D0
+// uses-cert: stamp GOLD DC29-EFFE-D3F7-8750
 DabChannel::DabChannel(std::uint8_t index) noexcept : index_(index) {}
 
-// uses-cert: stamp GOLD 7C32-029C-5479-CB79
+// uses-cert: stamp GOLD 25E9-E23C-BD00-D1B0
 RadioResult<DabChannel> DabChannel::fromIndex(std::size_t index) noexcept
 {
     if (index >= kDabChannelCount) {
@@ -18,22 +18,23 @@ RadioResult<DabChannel> DabChannel::fromIndex(std::size_t index) noexcept
     return DabChannel(static_cast<std::uint8_t>(index));
 }
 
-// uses-cert: stamp GOLD 55DC-5F56-83F2-0C3B
-std::uint8_t DabChannel::index() const noexcept
+// uses-cert: stamp GOLD 1031-BC83-827D-3545
+DabChannelIndex DabChannel::index() const noexcept
 {
-    return index_;
+    return DabChannelIndex{index_};
 }
 
-// uses-cert: stamp GOLD 8FE1-00E6-AC9B-D984
+// uses-cert: stamp GOLD 4315-FDF2-B789-F4A9
 std::string_view DabChannel::name() const noexcept
 {
     return kDabChannelNames[index_];
 }
 
-// uses-cert: stamp GOLD B910-44A5-0E3F-9D74
-std::uint32_t DabChannel::kilohertz() const noexcept
+// uses-cert: stamp GOLD 7E48-406D-5643-DC34
+core::Frequency<core::kHz> DabChannel::frequency() const noexcept
 {
-    return kDabChannelKhz[index_];
+    return core::Frequency<core::kHz>{
+        static_cast<std::int32_t>(kDabChannelKhz[index_])};
 }
 
 }  // namespace radio

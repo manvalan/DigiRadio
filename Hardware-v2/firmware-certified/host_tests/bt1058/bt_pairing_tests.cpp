@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B193-4BD8-37E9-9E64
+// uses-cert: stamp-file GOLD 1C88-4E77-A7CF-39F3
 /// @file
 /// Tests of the pairing window and of the A2DP tracker of the BT1058.
 #include <gtest/gtest.h>
@@ -145,6 +145,25 @@ TEST(BtPairingWindow, TickOnClosedWindowDoesNothing)
     BtPairingWindow window;
     window.tick(kStartMs + kBtPairWindowMs);
     EXPECT_FALSE(window.isOpen());
+    EXPECT_EQ(window.pending(), std::nullopt);
+}
+
+// uses-cert: stamp GOLD 0C4B-4F7E-C92F-C174
+TEST(BtPairingWindow, ForgetClosesWithNothingToSend)
+{
+    BtPairingWindow window;
+    window.open(kStartMs);
+    window.forget();
+    EXPECT_FALSE(window.isOpen());
+    EXPECT_EQ(window.pending(), std::nullopt);
+}
+
+// uses-cert: stamp GOLD 77E9-5EF2-BD91-874B
+TEST(BtPairingWindow, ForgetDropsAPendingPairOff)
+{
+    BtPairingWindow window = openedAt(kStartMs);
+    window.close();
+    window.forget();
     EXPECT_EQ(window.pending(), std::nullopt);
 }
 

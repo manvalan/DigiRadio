@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C41D-8D11-BE2F-0A6F
+// uses-cert: stamp-file GOLD 8779-2AD1-F291-E453
 /// @file
 /// Fake NVS seam of the boot-shell tests. Values live in maps, and every
 /// namespace opened and every failure is recorded in the fake's state.
@@ -16,7 +16,7 @@
 namespace boot_shell_test {
 
 /// Failures the fake returns for each NVS call.
-// uses-cert: stamp GOLD C98A-2B00-D15C-D33C
+// uses-cert: stamp GOLD FFD7-525C-368A-0C32
 struct NvsFaults {
     /// Code returned by initialize.
     boot_shell::EspCode init = boot_shell::kEspOk;
@@ -29,6 +29,9 @@ struct NvsFaults {
 
     /// Code returned by setU8.
     boot_shell::EspCode set = boot_shell::kEspOk;
+
+    /// Code returned by setBlob alone.
+    boot_shell::EspCode setBlob = boot_shell::kEspOk;
 
     /// Code returned by commit.
     boot_shell::EspCode commit = boot_shell::kEspOk;
@@ -82,7 +85,7 @@ struct NvsState {
 };
 
 /// NVS seam backed by maps. It can erase one key, never a namespace.
-// uses-cert: stamp GOLD CD8C-BC6B-2B3D-39B2
+// uses-cert: stamp GOLD DEAB-2D33-DB4A-08C1
 class FakeEspNvsApi final : public boot_shell::IEspNvsApi {
 public:
     /// Everything the tests set and read on this fake.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 74EB-C68A-CFDE-2F48
+// uses-cert: stamp-file GOLD F3FC-21BC-4533-D63E
 /// @file
 /// Boot of the Si4684.
 
@@ -9,15 +9,15 @@
 
 namespace radio {
 
-// uses-cert: stamp GOLD 37CC-FE3E-C791-F6C6
+// uses-cert: stamp GOLD 29F1-9082-C6E2-9424
 BootLoader::BootLoader(const BootPorts& ports,
                        const BootImages& images,
-                       const PowerUpParams& params) noexcept
-    : ports_(ports), images_(images), params_(params)
+                       const IPowerUpSource& source) noexcept
+    : ports_(ports), images_(images), source_(source)
 {
 }
 
-// uses-cert: stamp GOLD 9823-E1E5-2352-20B0
+// uses-cert: stamp GOLD 40B1-F8B7-21F3-D0DC
 RadioStatus BootLoader::boot(Band band)
 {
     if (state_.isBooted(band)) {
@@ -33,19 +33,29 @@ RadioStatus BootLoader::boot(Band band)
     return outcome;
 }
 
-// uses-cert: stamp GOLD 18D7-B69A-DC23-9BEB
-const BootState& BootLoader::state() const noexcept
+// uses-cert: stamp GOLD 68F1-8A56-F2EB-D3B8
+RadioStatus BootLoader::shutdown()
+{
+    state_ = BootState{};
+    if (!ports_.rstb.setOutput(kRstbAsserted)) {
+        return std::unexpected(RadioError::Gpio);
+    }
+    return {};
+}
+
+// uses-cert: stamp GOLD C14A-FD71-585E-4E74
+BootState BootLoader::state() const noexcept
 {
     return state_;
 }
 
-// uses-cert: stamp GOLD FFB6-5E00-0B33-F41A
+// uses-cert: stamp GOLD 7785-5DBD-5DB2-F36E
 const BootReport& BootLoader::report() const noexcept
 {
     return report_;
 }
 
-// uses-cert: stamp GOLD 0352-90D9-DDB0-6F7E
+// uses-cert: stamp GOLD CE9F-6816-754C-3B97
 RadioStatus BootLoader::checkImages(Band band)
 {
     return ImageVerifier::verify(images_.patch, scratch_).and_then([&] {
@@ -53,7 +63,7 @@ RadioStatus BootLoader::checkImages(Band band)
     });
 }
 
-// uses-cert: stamp GOLD 7A38-F8B0-C5D2-FDC8
+// uses-cert: stamp GOLD CDFF-BEDE-17F3-6022
 void BootLoader::refuse(RadioError error) noexcept
 {
     if (state_.phase() != BootPhase::Booted) {
@@ -61,7 +71,7 @@ void BootLoader::refuse(RadioError error) noexcept
     }
 }
 
-// uses-cert: stamp GOLD 4C23-88ED-EF2B-58D9
+// uses-cert: stamp GOLD DF54-FC42-BAAD-25AB
 void BootLoader::conclude(Band band, const RadioStatus& outcome)
 {
     if (outcome) {
@@ -74,7 +84,7 @@ void BootLoader::conclude(Band band, const RadioStatus& outcome)
     state_ = BootState::failed(outcome.error());
 }
 
-// uses-cert: stamp GOLD 2444-D3D2-B5E7-1EF2
+// uses-cert: stamp GOLD 7F1B-EA99-890D-9A53
 RadioStatus BootLoader::run(Band band)
 {
     state_ = BootState::booting();
@@ -83,18 +93,18 @@ RadioStatus BootLoader::run(Band band)
     BootSequence steps(ports_, deadline);
     const RadioStatus outcome =
         steps.reset()
-            .and_then([&] { return steps.powerUp(params_); })
+            .and_then([&] { return steps.powerUp(source_.powerUp()); })
             .and_then([&] { return identify(steps); })
             .and_then([&] { return loadFirmware(steps, band); })
             .and_then([&] { return steps.start(band); })
             .and_then([&](const RunningApplication& running) {
                 return configure(running, deadline);
             });
-    report_.durationMs = deadline.elapsedMs();
+    report_.duration = deadline.elapsed();
     return outcome;
 }
 
-// uses-cert: stamp GOLD E2E8-5A0A-62BF-94E4
+// uses-cert: stamp GOLD EAD0-8DB2-894A-2EAF
 RadioStatus BootLoader::configure(const RunningApplication& running,
                                   const BootDeadline& deadline)
 {
@@ -103,7 +113,7 @@ RadioStatus BootLoader::configure(const RunningApplication& running,
     return outcome;
 }
 
-// uses-cert: stamp GOLD DC09-52FE-495C-D4A1
+// uses-cert: stamp GOLD 51A3-3BDC-0C42-5537
 RadioStatus BootLoader::identify(BootSequence& steps)
 {
     const auto info = steps.identify();
@@ -114,10 +124,11 @@ RadioStatus BootLoader::identify(BootSequence& steps)
     return {};
 }
 
-// uses-cert: stamp GOLD 14CC-4D27-AF96-0E16
+// uses-cert: stamp GOLD 6870-AD84-C3AF-29C4
 RadioStatus BootLoader::loadFirmware(BootSequence& steps, Band band)
 {
-    return steps.load(images_.patch, scratch_).and_then([&] {
+    const auto patchPiece = std::span(scratch_).first(kPatchChunkBytes);
+    return steps.load(images_.patch, patchPiece).and_then([&] {
         steps.settlePatch();
         return steps.load(images_.application(band), scratch_);
     });

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A5FE-EE63-24C7-99CA
+// uses-cert: stamp-file GOLD D777-F113-15A1-B014
 /// @file
 /// Values that the FM host tests expect, worked out from the datasheet
 /// (AN649) and the legacy driver, not from the code under test.
@@ -20,8 +20,11 @@ constexpr std::uint16_t kMidChipUnits = 10000;
 constexpr std::uint32_t kBelowBandKhz = 87400;
 constexpr std::uint32_t kAboveBandKhz = 108100;
 
-/// Inside the band but between two channels.
-constexpr std::uint32_t kOffGridKhz = 100050;
+/// Inside the band but between two channels of the 50 kHz grid.
+constexpr std::uint32_t kOffGridKhz = 100020;
+
+/// Italian station on the 50 kHz grid (101.55 MHz): must be tunable.
+constexpr std::uint32_t kHalfChannelKhz = 101550;
 
 /// Length of an FM_TUNE_FREQ command.
 constexpr std::size_t kTuneLength = 7;
@@ -34,6 +37,12 @@ constexpr std::array<std::uint8_t, kTuneLength> kTuneMidBytes = {
     0x30, 0x00, 0x10, 0x27, 0x00, 0x00, 0x00};
 constexpr std::array<std::uint8_t, kTuneLength> kTuneHighBytes = {
     0x30, 0x00, 0x30, 0x2A, 0x00, 0x00, 0x00};
+
+/// The middle channel with ANTCAP 128, low byte first, and the limits.
+constexpr std::uint16_t kForcedAntCap = 128;
+constexpr std::uint16_t kAntCapPastMax = 129;
+constexpr std::array<std::uint8_t, kTuneLength> kTuneMidForcedBytes = {
+    0x30, 0x00, 0x10, 0x27, 0x80, 0x00, 0x00};
 
 /// FM_RSQ_STATUS with and without STCACK (ARG1 bit 0).
 constexpr std::array<std::uint8_t, 2> kRsqKeepBytes = {0x32, 0x00};

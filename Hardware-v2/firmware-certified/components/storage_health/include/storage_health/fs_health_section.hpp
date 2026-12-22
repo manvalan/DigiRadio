@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6A77-18EB-3233-98B0
+// uses-cert: stamp-file GOLD 2B13-E7AB-8C4F-D231
 /// @file
 /// The "fs" member of the health card.
 #pragma once
@@ -16,7 +16,7 @@ namespace storage_health {
 [[nodiscard]] std::string renderFsMember(const storage::FsSnapshot& snapshot);
 
 /// Health section over the published state; it touches no volume.
-// uses-cert: stamp GOLD 0358-5531-02A3-6DDA
+// uses-cert: stamp GOLD 18FA-7A7F-DDAB-89A1
 class FsHealthSection final : public boot::IHealthSection {
 public:
     /// Reads the service, which must outlive the section.
@@ -26,9 +26,10 @@ public:
     {
     }
 
-    [[nodiscard]] std::string_view name() const override;
+    [[nodiscard]] boot::SectionName name() const override;
 
-    [[nodiscard]] std::optional<std::string> renderValue() const override;
+    [[nodiscard]] std::optional<boot::SectionValue> renderValue()
+        const override;
 
 private:
     const storage::FsService& source_;

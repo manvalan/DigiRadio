@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1651-189C-2E55-4BC6
+// uses-cert: stamp-file GOLD CCE2-18D8-C1C6-CBA3
 /// @file
 /// Host tests of the EQ writer: one safeload per band, locked stage, restore.
 
@@ -17,7 +17,7 @@
 namespace {
 
 /// The writer on fake ports.
-// uses-cert: stamp GOLD 863E-BD42-4CF9-436F
+// uses-cert: stamp GOLD 77E6-7286-E847-2AC5
 struct Bench {
     /// Shared call log.
     dsp::fakes::CallLog log;
@@ -26,11 +26,13 @@ struct Bench {
     /// Recording delay.
     dsp::fakes::FakeDelay delay{log};
     /// Core that runs until stopped.
-    dsp::fakes::FakeRunState run;
+    dsp::fakes::FakeCoreProbe probe;
     /// Safeload over the bus.
     dsp::SafeloadWriter safeload{bus, delay};
+    /// Loads the stages.
+    dsp::VerifiedStageWriter stages{safeload, bus, probe};
     /// Writer under test.
-    dsp::EqWriter writer{safeload, run};
+    dsp::EqWriter writer{stages};
 };
 
 /// The reference band of the test constants.
@@ -93,9 +95,23 @@ TEST(EqWriter, SetBandIsOneSafeloadInMemoryOrder)
         {dsp::test::kRefWords.begin(), dsp::test::kRefWords.end()});
 }
 
-/// A flat band is written as the identity.
-// uses-cert: stamp GOLD DBF9-D22B-C34A-F860
-TEST(EqWriter, FlatBandWritesTheIdentity)
+/// A band at 0 dB is the filter the program ships with, so that an equalizer
+/// with every gain at zero sounds like the program.
+// uses-cert: stamp GOLD 4D7D-9057-E380-CB03
+TEST(EqWriter, FlatBandWritesTheShippedWords)
+{
+    Bench bench;
+    const auto flat = dsp::EqBandSetting::make(
+        dsp::test::kRefCenterHz, dsp::test::kRefQ, 0);
+    ASSERT_TRUE(flat);
+    ASSERT_TRUE(bench.writer.setBand(stage(dsp::test::kFreeStage), *flat));
+    expectOneSafeload(bench, dsp::test::kEqBases[dsp::test::kFreeStage],
+                      shipped(dsp::test::kFreeStage));
+}
+
+/// A flat band of a stage shipped flat is written as the identity.
+// uses-cert: stamp GOLD 80F8-C5F5-3D8D-5944
+TEST(EqWriter, FlatBandOfAFreeStageWritesTheIdentity)
 {
     Bench bench;
     const auto flat = dsp::EqBandSetting::make(
@@ -119,7 +135,8 @@ TEST(EqWriter, StageZeroIsLocked)
     EXPECT_TRUE(bench.log.empty());
 }
 
-/// Restoring writes exactly the export defaults, stage 0 included.
+/// Restoring writes exactly the export defaults, stage 0 included. The even
+/// stages lie in DM0 and the odd ones in DM1: both use one count register.
 // uses-cert: stamp GOLD 01DF-00B3-0617-518C
 TEST(EqWriter, RestoreWritesTheShippedWords)
 {
@@ -131,11 +148,11 @@ TEST(EqWriter, RestoreWritesTheShippedWords)
 }
 
 /// With the core stopped nothing touches the bus.
-// uses-cert: stamp GOLD 8080-F40C-E353-8034
+// uses-cert: stamp GOLD B934-BD76-940E-A355
 TEST(EqWriter, NothingIsWrittenWhileTheCoreIsStopped)
 {
     Bench bench;
-    bench.run.stop();
+    bench.probe.stop();
     for (const auto& done :
          {bench.writer.setBand(stage(dsp::test::kFreeStage), referenceBand()),
           bench.writer.restoreBand(stage(dsp::test::kFreeStage))}) {
@@ -155,4 +172,31 @@ TEST(EqWriter, BusErrorIsPassedOn)
     ASSERT_FALSE(done);
     EXPECT_EQ(done.error(), dsp::DspError::Spi);
     EXPECT_EQ(bench.bus.writes().size(), dsp::test::kSecondCall);
+}
+
+/// A cell that does not read back as written fails the command: the last
+/// word of the stage counts as much as the first.
+// uses-cert: stamp GOLD 356E-E633-7F93-E10A
+TEST(EqWriter, ADifferentReadBackIsAMismatch)
+{
+    for (std::size_t slot = 0; slot < dsp::kEqCoefficientCount; ++slot) {
+        Bench bench;
+        bench.bus.corrupt(static_cast<std::uint16_t>(
+            dsp::test::kEqBases[dsp::test::kFreeStage] + slot));
+        const auto done = bench.writer.setBand(
+            stage(dsp::test::kFreeStage), referenceBand());
+        ASSERT_FALSE(done) << slot;
+        EXPECT_EQ(done.error(), dsp::DspError::ReadbackMismatch);
+    }
+}
+
+/// A failed read back is no success either.
+// uses-cert: stamp GOLD 2C23-ADDE-A047-03CD
+TEST(EqWriter, AFailedReadBackIsPassedOn)
+{
+    Bench bench;
+    bench.bus.failOnCall(dsp::test::kEqWrites + 1);
+    const auto done = bench.writer.restoreBand(stage(dsp::test::kFreeStage));
+    ASSERT_FALSE(done);
+    EXPECT_EQ(done.error(), dsp::DspError::Spi);
 }

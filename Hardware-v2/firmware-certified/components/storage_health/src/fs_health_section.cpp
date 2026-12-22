@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 80CE-544D-10D2-2789
+// uses-cert: stamp-file GOLD 03BC-38EB-481B-35C8
 /// @file
 /// Fields of the "fs" object, in the order the card shows them.
 #include "storage_health/fs_health_section.hpp"
@@ -68,16 +68,16 @@ std::string renderFsMember(const storage::FsSnapshot& snapshot)
     return json.str();
 }
 
-// uses-cert: stamp GOLD 701C-92B0-6BB0-08DE
-std::string_view FsHealthSection::name() const
+// uses-cert: stamp GOLD A40F-4D41-C1FA-9F17
+boot::SectionName FsHealthSection::name() const
 {
-    return kSectionName;
+    return boot::SectionName::fixed(kSectionName);
 }
 
-// uses-cert: stamp GOLD 4D9A-78BE-0309-D1F5
-std::optional<std::string> FsHealthSection::renderValue() const
+// uses-cert: stamp GOLD 58AA-6CA9-6B2D-531E
+std::optional<boot::SectionValue> FsHealthSection::renderValue() const
 {
-    return renderFsMember(source_.snapshot());
+    return boot::sectionValueOrNone(renderFsMember(source_.snapshot()));
 }
 
 }  // namespace storage_health

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 18E8-844A-20F4-E0AE
+// uses-cert: stamp-file GOLD 2817-5B1F-9B2A-F370
 /// @file
 /// Limits and tokens of the JSON exchanged with the app.
 #pragma once
@@ -162,8 +162,8 @@ constexpr std::size_t kEqBandCount = 6;
 
 /// Longest time, in milliseconds, a port of the HTTP layer may take to
 /// answer. Implementers must respect it and answer Timeout past it, since a
-/// handler waits for its port calls only: one, or two for the station recall
-/// (see api/station_tune_endpoint.hpp).
+/// handler waits for its port calls only: one, or three for the station
+/// recall (see api/station_recaller.hpp).
 constexpr std::uint32_t kPortReplyTimeoutMs = 2000;
 
 /// Most checks of a diagnostic report.

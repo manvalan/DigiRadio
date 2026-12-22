@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5BE6-C769-18D6-2320
+// uses-cert: stamp-file GOLD A3B5-F7CC-9CCF-D1C8
 /// @file
 /// Copy of the DSP status for tasks that may not use the bus.
 #pragma once
@@ -8,13 +8,17 @@
 #include <optional>
 
 #include "dsp/audio_settings.hpp"
+#include "dsp/boot_instant.hpp"
+#include "dsp/core_watch.hpp"
 #include "dsp/dsp_error.hpp"
 #include "dsp/dsp_service.hpp"
+#include "dsp/enhancements_read.hpp"
+#include "dsp/sound_settings.hpp"
 
 namespace dsp {
 
 /// The status at one moment.
-// uses-cert: stamp GOLD 9C54-E962-7749-5128
+// uses-cert: stamp GOLD D73A-F3D2-2052-9E1F
 struct DspSnapshot {
     /// Where the service stands.
     DspState state = DspState::AnalogOff;
@@ -23,6 +27,15 @@ struct DspSnapshot {
     /// What the chip held when last read, or why it is not known.
     std::expected<AudioSettings, DspError> audio =
         std::unexpected(DspError::NotPowered);
+    /// What was known of the core.
+    CoreView core{};
+    /// When this status was taken.
+    BootInstant takenAt{};
+    /// Enhancement levels the chip held when last read, or why not known.
+    std::expected<EnhancementLevels, DspError> enhancements =
+        std::unexpected(DspError::NotPowered);
+    /// The wanted sound, whether or not the chip runs.
+    SoundSettings sound{};
 };
 
 /// Last published status. The DSP task publishes; any task reads.

@@ -1,0 +1,8 @@
+# The radio as the tuner port of the HTTP layer.
+idf_component_register(
+    SRCS "src/port_failure_map.cpp" "src/tuner_view_map.cpp"
+         "src/tuner_control_adapter.cpp"
+         "src/xtal_diag.cpp"
+         "src/calibration_map.cpp" "src/calibration_control_adapter.cpp"
+    INCLUDE_DIRS "include"
+    REQUIRES radio_core net_api)

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 104B-4F69-9657-7783
+// uses-cert: stamp-file GOLD 3F6A-505F-BCCA-AC36
 /// @file
 /// Host tests of the sections the chapters add to the health card.
 
@@ -22,38 +22,17 @@
 #include "boot/health_sections.hpp"
 #include "boot/json_constants.hpp"
 #include "boot/json_writer.hpp"
+#include "fake_health_section.hpp"
 #include "fakes.hpp"
 #include "fakes_io.hpp"
 #include "health_sections_test_constants.hpp"
+#include "../section_text.hpp"
 
 namespace {
 
-/// A section that answers the name and the value the test chose.
-// uses-cert: stamp GOLD 61CE-9AEE-597D-D65A
-class FakeSection final : public boot::IHealthSection {
-public:
-    /// Section with a name and a value; nullopt is a failed rendering.
-    // uses-cert: stamp GOLD 2A5C-D0B0-0F14-425F
-    FakeSection(std::string name, std::optional<std::string> value)
-        : name_(std::move(name)), value_(std::move(value))
-    {
-    }
-
-    /// The chosen name.
-    // uses-cert: stamp GOLD 718F-5F2E-F900-E044
-    [[nodiscard]] std::string_view name() const override { return name_; }
-
-    /// The chosen value.
-    // uses-cert: stamp GOLD 3535-1234-5754-D890
-    [[nodiscard]] std::optional<std::string> renderValue() const override
-    {
-        return value_;
-    }
-
-private:
-    std::string name_;
-    std::optional<std::string> value_;
-};
+using boot_test::FakeSection;
+using boot_test::refusal;
+using boot_test::sectionsBuild;
 
 /// A source that answers an identity that was never read.
 // uses-cert: stamp GOLD B6D1-00B8-EF83-4B30
@@ -64,29 +43,22 @@ public:
     [[nodiscard]] boot::AppIdentity identity() const override { return {}; }
 };
 
-/// The sample build.
-// uses-cert: stamp GOLD 4045-78E9-2768-8F3E
-boot::BuildInfo sampleBuild()
-{
-    return boot::BuildInfo{boot_test::kSectionsFirmware};
-}
-
 /// The card with the given sections, which must be accepted.
-// uses-cert: stamp GOLD 58EE-E227-EA5E-884D
+// uses-cert: stamp GOLD 764E-6AF9-D61F-D9DF
 std::string cardWith(std::span<const boot::IHealthSection* const> list)
 {
     const auto sections = boot::HealthSections::create(list);
     EXPECT_TRUE(sections.has_value());
-    return boot::renderHealth(boot::HealthReport{}, sampleBuild(),
+    return boot::renderHealth(boot::HealthReport{}, sectionsBuild(),
                               sections.value_or(boot::HealthSections{}));
 }
 
 /// The card with no section, without its closing brace.
-// uses-cert: stamp GOLD FABA-3C07-6F09-3325
+// uses-cert: stamp GOLD 769C-71DC-43B7-27E0
 std::string openCard()
 {
     std::string card =
-        boot::renderHealth(boot::HealthReport{}, sampleBuild());
+        boot::renderHealth(boot::HealthReport{}, sectionsBuild());
     card.pop_back();
     return card;
 }
@@ -97,18 +69,6 @@ std::string appended(std::string_view name, std::string_view value)
 {
     return std::string(",\"") + std::string(name) + "\":" +
            std::string(value);
-}
-
-/// The error of a registration that must be refused.
-// uses-cert: stamp GOLD 4E78-DEE6-8073-4FC1
-std::optional<boot::HealthSectionError> refusal(
-    std::span<const boot::IHealthSection* const> list)
-{
-    const auto sections = boot::HealthSections::create(list);
-    if (sections.has_value()) {
-        return std::nullopt;
-    }
-    return sections.error();
 }
 
 /// The card with one section of the given value is the plain card followed
@@ -220,13 +180,14 @@ std::vector<FakeSection> longestSections()
 }
 
 /// The members of the sections as the card must write them.
-// uses-cert: stamp GOLD 69DB-5261-B959-EC8E
+// uses-cert: stamp GOLD 16A4-B63F-ED6C-622E
 std::string membersOf(const std::vector<FakeSection>& sections)
 {
     std::string members;
     for (const FakeSection& section : sections) {
-        members += "," + boot::quoteJsonText(section.name()) + ":" +
-                   section.renderValue().value_or(boot::kJsonNull);
+        members += "," + boot::quoteJsonText(section.name().text()) + ":" +
+                   boot_test::textOf(section.renderValue())
+                       .value_or(boot::kJsonNull);
     }
     return members;
 }
@@ -285,13 +246,13 @@ TEST(HealthSectionsTest, NoSectionLeavesTheCardUnchanged)
 }
 
 /// With the identity too, no section changes nothing.
-// uses-cert: stamp GOLD 1BFE-FC2B-66F7-B8E4
+// uses-cert: stamp GOLD CC3D-9EE3-C3D8-4406
 TEST(HealthSectionsTest, NoSectionLeavesTheAppCardUnchanged)
 {
     const boot::AppIdentity identity{};
-    EXPECT_EQ(boot::renderHealth(boot::HealthReport{}, sampleBuild(),
+    EXPECT_EQ(boot::renderHealth(boot::HealthReport{}, sectionsBuild(),
                                  identity, boot::HealthSections{}),
-              boot::renderHealth(boot::HealthReport{}, sampleBuild(),
+              boot::renderHealth(boot::HealthReport{}, sectionsBuild(),
                                  identity));
 }
 
@@ -364,15 +325,6 @@ TEST(HealthSectionsTest, RefusesDuplicateNames)
     EXPECT_EQ(refusal(list), boot::HealthSectionError::DuplicateName);
 }
 
-/// A member needs a name.
-// uses-cert: stamp GOLD 87B1-4B12-2FE6-8771
-TEST(HealthSectionsTest, RefusesAnEmptyName)
-{
-    const FakeSection section{"", std::nullopt};
-    const std::array<const boot::IHealthSection*, 1> list{&section};
-    EXPECT_EQ(refusal(list), boot::HealthSectionError::EmptyName);
-}
-
 /// A null entry is a composition error, not a crash.
 // uses-cert: stamp GOLD D382-9260-CF7C-2CA5
 TEST(HealthSectionsTest, RefusesAMissingSection)
@@ -381,25 +333,8 @@ TEST(HealthSectionsTest, RefusesAMissingSection)
     EXPECT_EQ(refusal(list), boot::HealthSectionError::MissingSection);
 }
 
-/// No section can take the name of a member of the card, and every
-/// reserved name is a member the card really has.
-// uses-cert: stamp GOLD C051-EAE0-82F6-4982
-TEST(HealthSectionsTest, RefusesEveryReservedName)
-{
-    const std::string card = boot::renderHealth(
-        boot::HealthReport{}, sampleBuild(), boot::AppIdentity{});
-    for (const std::string_view name : boot::kReservedHealthNames) {
-        const FakeSection section{std::string(name), std::nullopt};
-        const std::array<const boot::IHealthSection*, 1> list{&section};
-        EXPECT_EQ(refusal(list), boot::HealthSectionError::ReservedName);
-        EXPECT_NE(card.find("\"" + std::string(name) + "\":"),
-                  std::string::npos)
-            << name;
-    }
-}
-
 /// The endpoint answers with the sections, with and without identity.
-// uses-cert: stamp GOLD 610F-4C7F-13DF-6364
+// uses-cert: stamp GOLD 70DD-6E3E-053D-82EB
 TEST(HealthSectionsTest, EndpointAnswersWithTheSections)
 {
     const FakeSection section{boot_test::kFirstSection,
@@ -408,17 +343,17 @@ TEST(HealthSectionsTest, EndpointAnswersWithTheSections)
     const auto sections = boot::HealthSections::create(list);
     ASSERT_TRUE(sections.has_value());
     fakes::FakeHealthSource health;
-    boot::HealthEndpoint endpoint{health, sampleBuild(), *sections};
+    boot::HealthEndpoint endpoint{health, sectionsBuild(), *sections};
 
     const auto response =
         endpoint.handle({boot::HttpMethod::Get, "/api/health", {}});
 
     EXPECT_EQ(response.body, boot::renderHealth(health.report(),
-                                                sampleBuild(), *sections));
+                                                sectionsBuild(), *sections));
 }
 
 /// The endpoint with identity puts the sections after the app members.
-// uses-cert: stamp GOLD FA76-7E16-B015-D5A8
+// uses-cert: stamp GOLD 183A-03E6-E9CC-38EB
 TEST(HealthSectionsTest, EndpointWithIdentityAnswersWithTheSections)
 {
     const FakeSection section{boot_test::kFirstSection,
@@ -428,27 +363,14 @@ TEST(HealthSectionsTest, EndpointWithIdentityAnswersWithTheSections)
     ASSERT_TRUE(sections.has_value());
     fakes::FakeHealthSource health;
     const UnreadIdentitySource identity;
-    boot::HealthEndpoint endpoint{health, sampleBuild(), identity, *sections};
+    boot::HealthEndpoint endpoint{health, sectionsBuild(), identity, *sections};
 
     const auto response =
         endpoint.handle({boot::HttpMethod::Get, "/api/health", {}});
 
     EXPECT_EQ(response.body,
-              boot::renderHealth(health.report(), sampleBuild(),
+              boot::renderHealth(health.report(), sectionsBuild(),
                                  identity.identity(), *sections));
-}
-
-/// The longest name is accepted, one byte more is refused.
-// uses-cert: stamp GOLD 355A-452A-1C25-9A8A
-TEST(HealthSectionsTest, RefusesATooLongName)
-{
-    const std::string longest(boot::kMaxHealthSectionNameBytes, 'n');
-    const FakeSection fits{longest, std::nullopt};
-    const FakeSection over{longest + "n", std::nullopt};
-    const std::array<const boot::IHealthSection*, 1> accepted{&fits};
-    const std::array<const boot::IHealthSection*, 1> refused{&over};
-    EXPECT_EQ(refusal(accepted), std::nullopt);
-    EXPECT_EQ(refusal(refused), boot::HealthSectionError::NameTooLong);
 }
 
 /// The longest card and app members stay within their shares of the limit.

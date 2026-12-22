@@ -1,9 +1,12 @@
-# uses-cert: stamp-file GOLD 8FDA-2B69-A0D7-86EB
+# uses-cert: stamp-file GOLD CAFE-1B5E-AB8B-92E7
 """Writes the C++ header of the DSP parameter cells from the PARAM header of
 the SigmaStudio+ export.
 
 Usage: make_cell_map.py [--export FOLDER] [--output FILE] [--compare FILE]
-With --compare the generated header must equal that file, apart from
+    [--groups FOLDER] [--compare-groups FOLDER]
+--groups also writes one header per group of the other cells; with
+--compare-groups each must equal the file of that name. With --compare the
+generated header must equal that file, apart from
 certification stamps. Exit status is non-zero, with a message, when a cell
 is missing or the files differ.
 """
@@ -20,6 +23,8 @@ sys.path.insert(0, str(HERE))
 
 import cell_map_constants as cells  # noqa: E402
 import export_reader  # noqa: E402
+import generated_file  # noqa: E402
+import group_maps  # noqa: E402
 import image_constants as const  # noqa: E402
 
 
@@ -116,23 +121,7 @@ def build_header(text):
     return cells.HEADER_HEAD + body + cells.HEADER_TAIL
 
 
-# uses-cert: stamp GOLD C7B7-2C55-170A-5B68
-def _without_stamps(text):
-    """Drops the certification stamp lines."""
-    lines = text.splitlines()
-    return [line for line in lines if cells.STAMP_MARK not in line]
-
-
-# uses-cert: stamp GOLD 8CFC-F6E3-600D-E977
-def _require_equal(generated, committed):
-    """Refuses a committed header that the export no longer gives."""
-    found = committed.read_text(encoding="utf-8")
-    if _without_stamps(generated) != _without_stamps(found):
-        raise export_reader.ExportError(
-            f"{committed} differs from the export; generate it again")
-
-
-# uses-cert: stamp GOLD B3BA-B754-5603-5434
+# uses-cert: stamp GOLD 1B0C-C4D7-EC99-9104
 def _options(argv):
     """Reads the command line."""
     parser = argparse.ArgumentParser(description="Build the DSP cell map.")
@@ -141,19 +130,38 @@ def _options(argv):
     parser.add_argument(
         "--output", type=Path, default=HERE / cells.DEFAULT_OUTPUT)
     parser.add_argument("--compare", type=Path)
+    parser.add_argument("--groups", type=Path)
+    parser.add_argument("--compare-groups", type=Path)
+    parser.add_argument(
+        "--curve", type=Path, default=HERE / cells.DEFAULT_CURVE)
     return parser.parse_args(argv)
 
 
-# uses-cert: stamp GOLD 1F00-2EDE-B343-06EC
+# uses-cert: stamp GOLD 506D-EC91-49E1-7261
+def _write_groups(options, text):
+    """Writes the headers of the groups and compares them if asked."""
+    script = options.curve.read_text(encoding="utf-8")
+    for name, header in group_maps.build_groups(text, script):
+        (options.groups / name).write_text(
+            header, encoding="utf-8", newline="\n")
+        if options.compare_groups:
+            generated_file.require_equal(
+                header, options.compare_groups / name)
+
+
+# uses-cert: stamp GOLD 67CF-69B2-64FE-6C40
 def main(argv=None):
     """Writes the header; returns 1 on a bad export or a difference."""
     options = _options(argv)
     source = options.export / (const.EXPORT_STEM + cells.PARAM_SUFFIX)
     try:
-        header = build_header(source.read_text(encoding="utf-8"))
+        text = source.read_text(encoding="utf-8")
+        header = build_header(text)
         options.output.write_text(header, encoding="utf-8", newline="\n")
         if options.compare:
-            _require_equal(header, options.compare)
+            generated_file.require_equal(header, options.compare)
+        if options.groups:
+            _write_groups(options, text)
     except (export_reader.ExportError, OSError, UnicodeError) as error:
         print(f"make_cell_map: {error}", file=sys.stderr)
         return 1

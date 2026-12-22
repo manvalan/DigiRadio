@@ -11,7 +11,7 @@ namespace dsp {
 
 /// Reads the rails and never switches them: the reference is const, and the
 /// analog supply goes on only on a person's command.
-// uses-cert: stamp GOLD 2C46-11D9-648A-DE95
+// uses-cert: stamp GOLD 335F-412C-3377-BEB9
 class RailsAnalogPower final : public IAnalogPower {
 public:
     /// Both must outlive the object.

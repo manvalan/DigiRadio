@@ -1,0 +1,63 @@
+// uses-cert: stamp-file GOLD 6D73-DD2E-9332-1D40
+/// @file
+/// The whole radio over the seams of the board.
+#pragma once
+
+#include <expected>
+
+#include "api/calibration_control.hpp"
+#include "api/tuner_control.hpp"
+#include "boot/boot_error.hpp"
+#include "core/monotonic_clock.hpp"
+#include "boot/heartbeat_monitor.hpp"
+#include "boot/run_condition.hpp"
+#include "boot_shell/esp_clock_api.hpp"
+#include "boot_shell/esp_task_api.hpp"
+#include "radio/radio_health_source.hpp"
+#include "radio/radio_service.hpp"
+#include "radio_shell/radio_parts_board.hpp"
+#include "radio_shell/radio_task.hpp"
+
+namespace radio_shell {
+
+/// The radio from the chip lines to the tuner port. It is large (service,
+/// mailbox): keep it static. Building it reads the image store and the
+/// crystal records once (the NVS must be initialised, and no other task may
+/// be using the bus of the EEPROM); no line and no bus of the chip is
+/// touched until a command finds the analog side on.
+// uses-cert: stamp GOLD B38C-E871-0898-7B0B
+class RadioStack final {
+public:
+    /// The seams must outlive the stack.
+    RadioStack(const RadioBoardSeams& board, const RadioSystemSeams& system);
+
+    /// Registers the heartbeat, then creates the radio task.
+    /// TaskStartFailed when either step fails.
+    [[nodiscard]] std::expected<void, boot::BootError> start();
+
+    /// The published health, readable from any task.
+    [[nodiscard]] const radio::IRadioHealthSource& health() const noexcept;
+
+    /// The tuner port of the HTTP layer.
+    [[nodiscard]] api::ITunerControl& tuner() noexcept;
+
+    /// The calibration port of the HTTP layer.
+    [[nodiscard]] api::IRadioCalibration& calibration() noexcept;
+
+    /// The loop of the radio task, for start() and for the host tests.
+    [[nodiscard]] RadioTask& task() noexcept;
+
+private:
+    /// Entry of the radio task: runs the loop, then parks.
+    static void entry(void* context);
+
+    RadioSystemSeams system_;
+    RadioLines lines_;
+    RadioPace pace_;
+    radio::CrystalSettings crystal_;
+    RadioChip chip_;
+    radio::RadioService service_;
+    RadioFront front_;
+};
+
+}  // namespace radio_shell

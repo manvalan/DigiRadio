@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AD75-C309-1DCC-DA16
+// uses-cert: stamp-file GOLD E140-8846-F277-9F19
 /// @file
 /// Host tests of the SRP verifier record: format, limits and corruption.
 
@@ -347,12 +347,26 @@ TEST(PasswordRecord, TheFormerVersionOneIsBadVersion)
     EXPECT_EQ(parseRefusal(blob), RecordError::BadVersion);
 }
 
-// uses-cert: stamp GOLD 8BD3-F8AB-E405-33D0
-TEST(PasswordRecord, ALaterVersionIsBadVersion)
+// uses-cert: stamp GOLD FF63-139A-E003-6723
+TEST(PasswordRecord, ALaterVersionIsNewerNotCorrupt)
 {
     const Blob blob = withVersion(blobWithVerifier(ble_maint::kSrpSaltBytes),
                                   ble_maint::kRecordVersion + 1);
-    EXPECT_EQ(parseRefusal(blob), RecordError::BadVersion);
+    EXPECT_EQ(parseRefusal(blob), RecordError::NewerVersion);
+}
+
+/// A newer format may have any size and check: only its version is read.
+// uses-cert: stamp GOLD 7F1B-3203-D39B-898E
+TEST(PasswordRecord, ALaterVersionOfAnotherLayoutIsStillNewer)
+{
+    const Blob blob(1, ble_maint::kRecordVersion + 1);
+    EXPECT_EQ(parseRefusal(blob), RecordError::NewerVersion);
+}
+
+// uses-cert: stamp GOLD DBB1-511E-AD1A-7FE8
+TEST(PasswordRecord, AnEmptyBlobIsBadLength)
+{
+    EXPECT_EQ(parseRefusal(Blob{}), RecordError::BadLength);
 }
 
 // uses-cert: stamp GOLD DDD3-5ED3-E50D-C85E

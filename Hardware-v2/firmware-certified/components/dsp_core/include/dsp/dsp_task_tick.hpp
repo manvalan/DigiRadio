@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E991-BAA7-37C8-2BEE
+// uses-cert: stamp-file GOLD 4CEE-6EF7-DF19-ADCB
 /// @file
 /// One period of the DSP task: the service step, the mailbox and the
 /// published status.
@@ -9,13 +9,40 @@
 #include "dsp/audio_controls.hpp"
 #include "dsp/audio_mailbox.hpp"
 #include "dsp/audio_snapshot.hpp"
+#include "dsp/dsp_clock.hpp"
 #include "dsp/dsp_error.hpp"
 #include "dsp/dsp_service.hpp"
+#include "dsp/feature_applier.hpp"
+#include "dsp/path_controls.hpp"
+#include "dsp/sound_controls.hpp"
+#include "dsp/program_origin.hpp"
+#include "dsp/u14_ports.hpp"
 
 namespace dsp {
 
+/// What acts on the sound of the running program. All of them must outlive
+/// the tick.
+// uses-cert: stamp GOLD EEB1-FED1-8E04-8F5B
+struct SoundPorts {
+    /// Enhancement and dynamics commands.
+    SoundControls& sound;
+    /// Path and output commands.
+    PathControls& paths;
+    /// The wanted equalizer, over the same service.
+    FeatureApplier& features;
+};
+
+/// Those that put another program on the chip. Both must outlive the tick.
+// uses-cert: stamp GOLD 7C45-0AAD-9AE6-43BF
+struct ChipSharers {
+    /// Whether the cells of the firmware's program are on the chip.
+    const IProgramOrigin& origin;
+    /// Long work that may borrow the chip, stepped after the service.
+    IDspJob& job;
+};
+
 /// What the tick uses. All of them must outlive it.
-// uses-cert: stamp GOLD 1189-4254-C9F4-45B8
+// uses-cert: stamp GOLD 6C2C-2F4E-3976-65A9
 struct DspTaskPorts {
     /// Brings the chip up and tells where it stands.
     DspService& service;
@@ -25,29 +52,44 @@ struct DspTaskPorts {
     AudioMailbox& mailbox;
     /// Status for the other tasks.
     AudioSnapshot& snapshot;
+    /// Time of each step and status.
+    const IDspClock& clock;
+    /// The sound of the running program.
+    SoundPorts sounds;
+    /// Who else may change what is on the chip.
+    ChipSharers sharers;
 };
 
-/// Runs in the task that owns the SPI bus, every kDspServicePeriodMs.
-// uses-cert: stamp GOLD 193B-D357-42BD-1834
+/// Runs in the task that owns the SPI bus, every kDspServicePeriod.
+// uses-cert: stamp GOLD 925B-E621-E629-7132
 class DspTaskTick {
 public:
     /// Touches nothing until the first tick.
     // uses-cert: stamp GOLD 76B2-5C19-8135-9931
     explicit DspTaskTick(DspTaskPorts ports) noexcept : ports_(ports) {}
 
-    /// Steps the service. In Running it carries out at most
-    /// kCommandsPerTick commands; otherwise it refuses every waiting one
-    /// without touching the bus. The status is published before any command
-    /// is answered, so a waiter reads what its command left.
+    /// Steps the service and then the job. While the chip is lent, and until
+    /// the program is back, it refuses every command with Busy. In Running
+    /// with the core seen running it writes again the sound the chip may have
+    /// lost and carries out at most kCommandsPerTick commands; otherwise it
+    /// refuses every unanswered one without touching the bus: NotPowered in
+    /// AnalogOff, Unhealthy else. A foreign program refuses them too, with
+    /// ForeignProgram: no cell is read or written. The status is published
+    /// before any command is answered, so a waiter reads what its command
+    /// left.
     void tick();
 
 private:
     void serveOne();
-    void refuseAll(DspError cause);
+    void refuseAll(DspState state);
+    void readChip();
+    void refuseForeign();
     void publish();
 
     DspTaskPorts ports_;
     std::expected<AudioSettings, DspError> audio_ =
+        std::unexpected(DspError::NotPowered);
+    std::expected<EnhancementLevels, DspError> enhancements_ =
         std::unexpected(DspError::NotPowered);
 };
 

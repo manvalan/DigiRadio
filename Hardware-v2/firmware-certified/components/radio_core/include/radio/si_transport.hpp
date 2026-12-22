@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4403-DFCE-EC5A-8070
+// uses-cert: stamp-file GOLD E845-F75A-630D-1002
 /// @file
 /// Commands and replies of the Si4684 over SPI.
 #pragma once
@@ -17,7 +17,7 @@
 namespace radio {
 
 /// Sends commands to the chip and returns once it has taken them.
-// uses-cert: stamp GOLD B361-AC47-AC69-9F54
+// uses-cert: stamp GOLD 2703-305E-8C8D-9367
 class SiTransport {
 public:
     /// Both must outlive the transport; the waiter polls the same chip.
@@ -26,7 +26,13 @@ public:
     /// Writes the command, then waits for CTS at most timeoutMs. Slow
     /// commands pass their own limit.
     [[nodiscard]] RadioStatus send(const SiCommand& command,
-                                   std::uint64_t timeoutMs = kCtsTimeoutMs);
+                                   core::Delay<core::ms> timeout = kCtsTimeout);
+
+    /// Like send, for a command longer than a SiCommand. BadArgument,
+    /// without using the bus, when empty or longer than one transfer.
+    [[nodiscard]] RadioStatus sendBytes(
+        std::span<const std::uint8_t> bytes,
+        core::Delay<core::ms> timeout = kCtsTimeout);
 
     /// Writes the host load header and the firmware piece in one transfer,
     /// then waits for CTS. BadArgument, without using the bus, when header
@@ -34,7 +40,7 @@ public:
     [[nodiscard]] RadioStatus sendHostLoad(
         const SiCommand& header,
         std::span<const std::uint8_t> payload,
-        std::uint64_t timeoutMs = kCtsTimeoutMs);
+        core::Delay<core::ms> timeout = kCtsTimeout);
 
     /// Reads buffer.size() bytes of reply and parses them; the reply
     /// points into buffer. ChipMute when the chip reads all ones,
@@ -46,7 +52,7 @@ public:
 private:
     /// Writes the bytes, then waits for CTS.
     [[nodiscard]] RadioStatus writeThenWait(
-        std::span<const std::uint8_t> bytes, std::uint64_t timeoutMs);
+        std::span<const std::uint8_t> bytes, core::Delay<core::ms> timeout);
 
     platform::ISpiDevice& bus_;
     CtsWaiter& waiter_;

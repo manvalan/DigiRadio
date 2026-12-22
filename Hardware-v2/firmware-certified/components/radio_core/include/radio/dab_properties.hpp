@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7398-D43F-892F-3E6B
+// uses-cert: stamp-file GOLD 5C01-6DDD-C3CE-CB69
 /// @file
 /// Properties of the DAB firmware.
 #pragma once
@@ -10,7 +10,7 @@
 namespace radio {
 
 /// Makes the properties of the DAB firmware.
-// uses-cert: stamp GOLD F513-A6AE-C3E1-DD53
+// uses-cert: stamp GOLD E083-FE2D-292A-4523
 class DabProperties {
 public:
     /// ACF functions.
@@ -47,13 +47,13 @@ public:
                 PropertyValue{std::to_underlying(source)}};
     }
 
-    /// One of the unnamed properties with its legacy value.
-    // uses-cert: stamp GOLD 40F4-BA15-0D88-1C39
-    [[nodiscard]] static constexpr Property legacySetting(
-        DabLegacySetting setting) noexcept
+    /// One reception or event property with its configured value.
+    // uses-cert: stamp GOLD A035-8BD6-25B3-0BE2
+    [[nodiscard]] static constexpr Property setting(
+        DabSetting which) noexcept
     {
-        const auto at = std::to_underlying(setting);
-        return {kDabLegacyIds[at], PropertyValue{kDabLegacyValues[at]}};
+        const auto at = std::to_underlying(which);
+        return {kDabSettingIds[at], PropertyValue{kDabSettingValues[at]}};
     }
 };
 

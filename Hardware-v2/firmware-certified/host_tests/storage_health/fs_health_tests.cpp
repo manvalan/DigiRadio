@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E74C-E63A-E725-1BAF
+// uses-cert: stamp-file GOLD 1A73-09B6-BA44-3FFC
 /// @file
 /// Host tests of what the filesystem shows in health and diag, and of the
 /// adapters to the update state and to the HTTP port.
@@ -55,24 +55,24 @@ struct Rig {
     storage_health::FsDiagCheck check{service};
 };
 
-// uses-cert: stamp GOLD AB17-BA20-278F-9CE9
+// uses-cert: stamp GOLD 110C-68CD-9612-0575
 TEST(FsHealth, ShowsAMountedVolume)
 {
     Rig rig;
     rig.boot(storage_test::kGd25q128Answer);
     const storage_health::FsHealthSection section{rig.service};
-    EXPECT_EQ(section.name(), "fs");
-    EXPECT_EQ(section.renderValue(),
+    EXPECT_EQ(section.name().text(), "fs");
+    EXPECT_EQ(section.renderValue().value().text(),
               R"({"target":"external","state":"mounted","reason":"none",)"
               R"("u3":"c84018","total_bytes":16777216,"used_bytes":8192})");
 }
 
-// uses-cert: stamp GOLD DE93-8EBC-B9CD-C6EF
+// uses-cert: stamp GOLD 3AAA-2BD1-71E5-DF81
 TEST(FsHealth, ShowsNullBeforeTheFirstStep)
 {
     const Rig rig;
     const storage_health::FsHealthSection section{rig.service};
-    EXPECT_EQ(section.renderValue(),
+    EXPECT_EQ(section.renderValue().value().text(),
               R"({"target":"none","state":"starting","reason":"not_run",)"
               R"("u3":null,"total_bytes":null,"used_bytes":null})");
 }

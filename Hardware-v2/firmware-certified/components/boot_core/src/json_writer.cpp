@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2C22-CB51-05BD-5608
+// uses-cert: stamp-file GOLD 5DED-5214-8F64-BDEE
 /// @file
 /// Member-by-member construction of a flat JSON object.
 
@@ -12,10 +12,24 @@ namespace boot {
 
 namespace {
 
-/// Appends one character, escaped when it would end a JSON string early.
-// uses-cert: stamp GOLD ACC9-F994-7BDA-CB03
+/// Appends a control character as its unicode escape.
+// uses-cert: stamp GOLD 6529-97CE-A63D-83D4
+void appendControl(std::string& out, unsigned char code) noexcept
+{
+    out += kJsonUnicodePrefix;
+    out += kJsonHexDigits[code >> kJsonNibbleBits];
+    out += kJsonHexDigits[code & kJsonNibbleMask];
+}
+
+/// Appends one character, escaped when a JSON string cannot hold it as is.
+// uses-cert: stamp GOLD A21C-A4D4-C5DD-0EB7
 void appendEscaped(std::string& out, char symbol) noexcept
 {
+    const auto code = static_cast<unsigned char>(symbol);
+    if (code < kJsonFirstPlain) {
+        appendControl(out, code);
+        return;
+    }
     if (symbol == '"' || symbol == '\\') {
         out += '\\';
     }

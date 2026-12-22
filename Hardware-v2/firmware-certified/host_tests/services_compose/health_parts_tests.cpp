@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7630-FD6C-5D4E-13A8
+// uses-cert: stamp-file GOLD 81D7-8696-C8D4-DFC2
 /// @file
 /// Tests of the three parts of the "services" health section.
 #include <gtest/gtest.h>
@@ -17,6 +17,7 @@
 #include "services_compose/listening_rig.hpp"
 #include "svc/playback_constants.hpp"
 #include "svc/station_constants.hpp"
+#include "../section_text.hpp"
 
 namespace {
 
@@ -25,18 +26,19 @@ using svc::AudioSource;
 using test_time::at;
 
 /// Bytes of the part as a member of its section.
-// uses-cert: stamp GOLD 9FF4-2B37-F814-4B77
+// uses-cert: stamp GOLD F3D5-2844-C884-5293
 std::size_t memberBytes(const boot::IHealthSection& part)
 {
-    return part.name().size() + kMemberMarkBytes +
-           part.renderValue().value_or("").size();
+    return part.name().text().size() + kMemberMarkBytes +
+           boot_test::textOf(part.renderValue()).value_or("").size();
 }
 
 /// A station on that frequency.
-// uses-cert: stamp GOLD 9116-8741-4EB4-9BAB
+// uses-cert: stamp GOLD 6BF2-C76E-70A1-0694
 svc::Station fmStation(std::uint32_t khz)
 {
-    return *svc::Station::fm(khz, *svc::StationName::create("radio"));
+    return *svc::Station::fm(core::Frequency<core::kHz>{khz},
+                             *svc::StationName::make("radio"));
 }
 
 /// The stations part over the watched store.
@@ -62,36 +64,35 @@ protected:
 }  // namespace
 
 /// Before any load the list is not loaded and counts nothing.
-// uses-cert: stamp GOLD 3E06-0E9C-1B8D-50EC
+// uses-cert: stamp GOLD 5F2F-6CC0-9951-D90E
 TEST_F(StationsHealthFixture, SaysNotLoadedBeforeTheBoot)
 {
-    EXPECT_EQ(part_.name(), "stations");
-    EXPECT_EQ(part_.renderValue(),
+    EXPECT_EQ(part_.name().text(), "stations");
+    EXPECT_EQ(boot_test::textOf(part_.renderValue()),
               R"({"list":"not_loaded","n":0,"mig":"not_run","skip":0})");
 }
 
 /// The count follows the list once it is settled.
-// uses-cert: stamp GOLD F2F3-884D-A0AB-A44C
+// uses-cert: stamp GOLD 964E-3FBC-BC94-325F
 TEST_F(StationsHealthFixture, ShowsConditionCountAndMigration)
 {
     ASSERT_TRUE(rig_.watch.load());
     ASSERT_TRUE(rig_.stations.add(fmStation(compose_test::kStationKhz)));
     ASSERT_TRUE(rig_.stations.add(fmStation(compose_test::kOtherStationKhz)));
 
-    EXPECT_EQ(part_.renderValue(),
+    EXPECT_EQ(boot_test::textOf(part_.renderValue()),
               R"({"list":"loaded","n":2,"mig":"nothing","skip":0})");
 }
 
 /// A damaged saved list is told apart, and the part stays in its quota.
-// uses-cert: stamp GOLD F369-C681-6C47-8FCA
+// uses-cert: stamp GOLD 67A4-91D6-BCE9-6E06
 TEST_F(StationsHealthFixture, ShowsAnUnreadableListWithinTheQuota)
 {
-    rig_.kv.values.state().values[svc::kStationsKey] = {1};
+    rig_.kv.values.state().values[svc::StoreKey::Stations] = {1};
     static_cast<void>(rig_.watch.load());
 
-    EXPECT_EQ(
-        part_.renderValue(),
-        R"({"list":"unreadable","n":0,"mig":"not_needed","skip":0})");
+    EXPECT_EQ(boot_test::textOf(part_.renderValue()),
+              R"({"list":"unreadable","n":0,"mig":"not_needed","skip":0})");
     EXPECT_LE(memberBytes(part_), compose_test::kStationsQuotaBytes);
 }
 
@@ -123,27 +124,26 @@ TEST_F(StationsHealthFixture, RendersWhileTheLoopLoads)
 }
 
 /// Loads, writes and the stage of the restore.
-// uses-cert: stamp GOLD 91C7-264D-2E33-3464
+// uses-cert: stamp GOLD F88A-E8F2-0DCA-04C2
 TEST_F(ListeningHealthFixture, PlaybackShowsLoadWriteAndResume)
 {
-    EXPECT_EQ(playback_.name(), "playback");
-    EXPECT_EQ(
-        playback_.renderValue(),
-        R"({"load":"not_loaded","write":"none","resume":"waiting"})");
+    EXPECT_EQ(playback_.name().text(), "playback");
+    EXPECT_EQ(boot_test::textOf(playback_.renderValue()),
+              R"({"load":"not_loaded","write":"none","resume":"waiting"})");
     ASSERT_TRUE(rig_.memory.load());
     rig_.board.analog_.on = true;
     resumeJob_.tick(at(compose_test::kChoiceAt));
 
-    EXPECT_EQ(playback_.renderValue(),
+    EXPECT_EQ(boot_test::textOf(playback_.renderValue()),
               R"({"load":"empty","write":"none","resume":"done"})");
     EXPECT_LE(memberBytes(playback_), compose_test::kPlaybackQuotaBytes);
 }
 
 /// The longest words stay in the quota.
-// uses-cert: stamp GOLD 0C24-39C6-B963-4583
+// uses-cert: stamp GOLD 67B0-21BA-4C93-8089
 TEST_F(ListeningHealthFixture, LongestPlaybackFitsTheQuota)
 {
-    rig_.kv.state().values[svc::kPlaybackKey] = {
+    rig_.kv.state().values[svc::StoreKey::Playback] = {
         compose_test::kMostSkipped};
     static_cast<void>(rig_.memory.load());
 
@@ -151,18 +151,18 @@ TEST_F(ListeningHealthFixture, LongestPlaybackFitsTheQuota)
 }
 
 /// Source, standby and route, before and after the supply comes on.
-// uses-cert: stamp GOLD 3C1D-5B99-1090-9897
+// uses-cert: stamp GOLD 4207-89EA-F4B3-D28A
 TEST_F(ListeningHealthFixture, SourceShowsSourceStandbyAndRoute)
 {
-    EXPECT_EQ(source_.name(), "source");
-    EXPECT_EQ(source_.renderValue(),
+    EXPECT_EQ(source_.name().text(), "source");
+    EXPECT_EQ(boot_test::textOf(source_.renderValue()),
               R"({"now":"fm","standby":false,"route":"pending"})");
     rig_.board.analog_.on = true;
     resumeJob_.tick(at(compose_test::kChoiceAt));
     syncJob_.tick(at(compose_test::kChoiceAt));
     ASSERT_TRUE(ledger_.enter());
 
-    EXPECT_EQ(source_.renderValue(),
+    EXPECT_EQ(boot_test::textOf(source_.renderValue()),
               R"({"now":"fm","standby":true,"route":"routed"})");
     EXPECT_LE(memberBytes(source_), compose_test::kSourceQuotaBytes);
 }

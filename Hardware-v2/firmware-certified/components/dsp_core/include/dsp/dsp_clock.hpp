@@ -1,21 +1,21 @@
-// uses-cert: stamp-file GOLD B80A-5024-92F2-3B31
+// uses-cert: stamp-file GOLD F030-DC58-AD48-332D
 /// @file
 /// Port that reads the time since boot.
 #pragma once
 
-#include <cstdint>
+#include "dsp/boot_instant.hpp"
 
 namespace dsp {
 
-/// Millisecond clock. It may wrap; users compare readings by difference.
-// uses-cert: stamp GOLD 2685-BFDD-55F9-D0D9
+/// Clock of the DSP code.
+// uses-cert: stamp GOLD 4150-148A-57ED-5D54
 class IDspClock {
 public:
     /// Lets the concrete clock release its resources.
     virtual ~IDspClock() = default;
 
-    /// Milliseconds now.
-    [[nodiscard]] virtual std::uint32_t nowMs() const = 0;
+    /// The instant now.
+    [[nodiscard]] virtual BootInstant now() const = 0;
 };
 
 }  // namespace dsp

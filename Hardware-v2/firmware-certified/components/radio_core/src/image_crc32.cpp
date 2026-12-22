@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E2FE-9895-40BB-65D2
+// uses-cert: stamp-file GOLD 1E6D-D97E-36BE-033D
 /// @file
 /// CRC-32: one register, updated bit by bit.
 
@@ -27,18 +27,18 @@ std::uint32_t absorbByte(std::uint32_t state, std::uint8_t byte) noexcept
 
 }  // namespace
 
-// uses-cert: stamp GOLD 5A04-9631-3B9F-73E5
-void Crc32::update(std::span<const std::uint8_t> bytes) noexcept
+// uses-cert: stamp GOLD FE66-E473-68A0-7125
+void Crc32Accumulator::update(std::span<const std::uint8_t> bytes) noexcept
 {
     for (const std::uint8_t byte : bytes) {
         register_ = absorbByte(register_, byte);
     }
 }
 
-// uses-cert: stamp GOLD 53BA-F5E7-E8A6-F8E4
-std::uint32_t Crc32::value() const noexcept
+// uses-cert: stamp GOLD 59E9-2E56-A67D-293D
+core::Crc32 Crc32Accumulator::value() const noexcept
 {
-    return register_ ^ kImageCrcXorOut;
+    return core::Crc32{register_ ^ kImageCrcXorOut};
 }
 
 }  // namespace radio

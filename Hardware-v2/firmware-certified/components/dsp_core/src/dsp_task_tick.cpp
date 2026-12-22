@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 70EA-F9ED-CD2F-2299
+// uses-cert: stamp-file GOLD 6E0E-9A8C-3B3C-DE0E
 /// @file
 /// One period of the DSP task.
 
@@ -14,10 +14,12 @@ namespace dsp {
 namespace {
 
 /// Carries out each kind of command on the controls.
-// uses-cert: stamp GOLD 2ADA-63FF-01CE-AC12
+// uses-cert: stamp GOLD 46F0-241B-B037-CF30
 struct CommandRunner {
     /// The controls of the running program.
     AudioControls& controls;
+    /// The sound of the running program.
+    SoundPorts sounds;
 
     /// Ramps the volume.
     // uses-cert: stamp GOLD C49F-BD42-6374-6058
@@ -47,23 +49,80 @@ struct CommandRunner {
     {
         return controls.routeTo(wanted.source);
     }
+
+    /// Changes the sound.
+    // uses-cert: stamp GOLD AD67-8009-39AF-6240
+    std::expected<void, DspError> operator()(const SoundCommand& wanted) const
+    {
+        return sounds.sound.run(wanted);
+    }
+
+    /// Changes a path.
+    // uses-cert: stamp GOLD 9AA0-3DB0-BB00-6304
+    std::expected<void, DspError> operator()(const PathCommand& wanted) const
+    {
+        return sounds.paths.run(wanted);
+    }
+
+    /// Changes a group of the wanted sound.
+    // uses-cert: stamp GOLD 09A6-4B40-393A-3628
+    std::expected<void, DspError> operator()(const ChangeFeature& wanted) const
+    {
+        return sounds.features.change(wanted.change);
+    }
+
+    /// Makes an input sound its own way, one owner after the other.
+    // uses-cert: stamp GOLD 00AE-5A4F-4B31-C5AA
+    std::expected<void, DspError> operator()(
+        const ApplySourceSound& wanted) const
+    {
+        return sounds.features.change(wanted.eq)
+            .and_then([this, &wanted] {
+                return sounds.paths.run(wanted.trim);
+            })
+            .and_then([this, &wanted] {
+                return sounds.sound.run(wanted.loudness);
+            })
+            .and_then([this, &wanted] {
+                return sounds.sound.run(wanted.bass);
+            });
+    }
 };
+
+/// What a command is told in a state that cannot serve it.
+// uses-cert: stamp GOLD C108-E784-A161-F332
+DspError refusalIn(DspState state)
+{
+    if (state == DspState::AnalogOff) {
+        return DspError::NotPowered;
+    }
+    const bool lent =
+        state == DspState::Maintenance || state == DspState::Booting;
+    return lent ? DspError::Busy : DspError::Unhealthy;
+}
 
 }  // namespace
 
-// uses-cert: stamp GOLD CF38-1908-8487-C025
+// uses-cert: stamp GOLD 674D-A7D2-79CC-1277
 void DspTaskTick::tick()
 {
-    ports_.service.step();
+    ports_.service.step(ports_.clock.now());
+    ports_.sharers.job.step(ports_.clock.now());
     const DspState state = ports_.service.state();
-    if (state != DspState::Running) {
-        refuseAll(state == DspState::AnalogOff ? DspError::NotPowered
-                                               : DspError::CoreNotRunning);
+    if (state != DspState::Running
+        || ports_.service.core().seen != CoreSeen::Running) {
+        refuseAll(state);
         return;
     }
-    if (!audio_) {
-        audio_ = ports_.controls.settings();
+    if (ports_.sharers.origin.origin() == ProgramOrigin::Foreign) {
+        refuseForeign();
+        return;
     }
+    if (!audio_ || !enhancements_) {
+        readChip();
+    }
+    // A failure leaves the stages marked: the next tick tries again.
+    static_cast<void>(ports_.sounds.features.reapply());
     for (std::size_t done = 0; done < kCommandsPerTick; ++done) {
         serveOne();
     }
@@ -71,41 +130,61 @@ void DspTaskTick::tick()
 }
 
 /// Carries out the oldest command, reads the chip again and answers.
-// uses-cert: stamp GOLD 92C6-60E3-F9CC-DC32
+// uses-cert: stamp GOLD F0A9-80FD-1938-BAA2
 void DspTaskTick::serveOne()
 {
     const auto next = ports_.mailbox.takeNext();
     if (!next) {
         return;
     }
-    const auto outcome =
-        std::visit(CommandRunner{ports_.controls}, next->command);
-    audio_ = ports_.controls.settings();
+    const auto outcome = std::visit(
+        CommandRunner{ports_.controls, ports_.sounds}, next->command);
+    readChip();
     publish();
     ports_.mailbox.complete(next->ticket, outcome);
 }
 
-/// Forgets the audio and answers what waits, at most a full mailbox, so that
-/// a busy producer cannot hold the tick.
-// uses-cert: stamp GOLD 4817-54ED-7620-F7B4
-void DspTaskTick::refuseAll(DspError cause)
+// uses-cert: stamp GOLD 696B-5E54-CB76-2681
+void DspTaskTick::readChip()
 {
-    audio_ = std::unexpected(cause);
-    publish();
-    for (std::size_t done = 0; done < kAudioMailboxCapacity; ++done) {
-        const auto next = ports_.mailbox.takeNext();
-        if (!next) {
-            return;
-        }
-        ports_.mailbox.complete(next->ticket, std::unexpected(cause));
-    }
+    audio_ = ports_.controls.settings();
+    enhancements_ = ports_.sounds.sound.enhancements();
 }
 
-// uses-cert: stamp GOLD 8DD3-9367-B95D-36E2
+/// Forgets the audio and answers what waits or was taken. It does so in one
+/// pass, so that a busy producer cannot hold the tick.
+// uses-cert: stamp GOLD 4894-B7AD-3435-F90E
+void DspTaskTick::refuseAll(DspState state)
+{
+    const DspError refusal = refusalIn(state);
+    ports_.sounds.features.invalidate();
+    // The status of a core that stopped keeps saying so.
+    audio_ = std::unexpected(refusal == DspError::Unhealthy
+            ? DspError::CoreNotRunning
+            : refusal);
+    enhancements_ = std::unexpected(audio_.error());
+    publish();
+    ports_.mailbox.abandonInFlight(refusal);
+}
+
+/// The cells of a foreign program are unknown: nothing is read or written.
+// uses-cert: stamp GOLD 5AF1-52F4-5C43-58BA
+void DspTaskTick::refuseForeign()
+{
+    audio_ = std::unexpected(DspError::ForeignProgram);
+    enhancements_ = std::unexpected(audio_.error());
+    publish();
+    ports_.mailbox.abandonInFlight(DspError::ForeignProgram);
+}
+
+// uses-cert: stamp GOLD 5EDB-22A3-F294-E053
 void DspTaskTick::publish()
 {
-    ports_.snapshot.publish(
-        {ports_.service.state(), ports_.service.lastError(), audio_});
+    // Timed here: a start or a command may have taken long.
+    ports_.snapshot.publish({ports_.service.state(),
+        ports_.service.lastError(), audio_, ports_.service.core(),
+        ports_.clock.now(), enhancements_,
+        ports_.sounds.features.desired()});
 }
 
 }  // namespace dsp

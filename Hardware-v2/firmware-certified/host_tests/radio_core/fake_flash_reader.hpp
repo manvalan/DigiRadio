@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6F84-7546-B605-8B7D
+// uses-cert: stamp-file GOLD 6EF0-90E2-61B4-6BAA
 /// @file
 /// Fake flash of the image store tests: the legacy header followed by three
 /// synthetic images, all in RAM.
@@ -17,7 +17,7 @@ namespace radio_test {
 
 /// Flash region in RAM. A region cut short gives short reads, as a failing
 /// flash would.
-// uses-cert: stamp GOLD 4F87-3F85-4929-8300
+// uses-cert: stamp GOLD 63BF-4504-8284-3F05
 class FakeFlashReader : public radio::IFlashReader {
 public:
     /// A store as the legacy firmware left it.
@@ -30,20 +30,34 @@ public:
         }
     }
 
-    // uses-cert: stamp GOLD 61A9-9C9B-4FA1-9B4D
+    // uses-cert: stamp GOLD 2ED8-618B-9C6D-4CE1
     [[nodiscard]] radio::RadioResult<std::size_t> read(
-        std::size_t offset, std::span<std::uint8_t> out) const override
+        radio::StoreOffset offset,
+        std::span<std::uint8_t> out) const override
     {
-        const std::size_t from = std::min(offset, bytes_.size());
+        const std::size_t from = std::min(
+            static_cast<std::size_t>(offset.fromOrigin().value()),
+            bytes_.size());
         const std::size_t count = std::min(out.size(), bytes_.size() - from);
         std::ranges::copy(std::span(bytes_).subspan(from, count),
                           out.begin());
         return count;
     }
 
+    /// Writes another header over the store.
+    // uses-cert: stamp GOLD B85F-BAC6-0149-48F6
+    void setHeader(std::span<const std::uint8_t> header)
+    {
+        std::ranges::copy(header, bytes_.begin());
+    }
+
     /// Changes one byte of the region.
     // uses-cert: stamp GOLD 4069-5AA7-B32D-7F8C
     void flip(std::size_t offset) { bytes_.at(offset) ^= 1; }
+
+    /// Leaves the region as an erased flash: every bit set.
+    // uses-cert: stamp GOLD 9B27-6CDB-78E6-5356
+    void erase() { std::ranges::fill(bytes_, kErasedByte); }
 
     /// Drops every byte from an offset on.
     // uses-cert: stamp GOLD A552-215E-2A5E-9E52

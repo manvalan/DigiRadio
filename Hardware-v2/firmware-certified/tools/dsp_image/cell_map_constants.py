@@ -1,4 +1,4 @@
-# uses-cert: stamp-file GOLD 1B49-8B5F-11B5-6830
+# uses-cert: stamp-file GOLD 672A-5857-C9C6-7548
 """Values of the DSP cell map generator. Values only, no function."""
 
 PARAM_SUFFIX = "_PARAM.h"
@@ -8,8 +8,8 @@ ADDRESS_PATTERN = r"MOD_{name}_ADDR"
 DEFAULT_OUTPUT = (
     "../../components/dsp_core/include/dsp/cell_map_v5_constants.hpp")
 
-# Certification stamps are added to the committed header after generation.
-STAMP_MARK = "uses-cert: stamp"
+# The project builder, which states the compressor curve.
+DEFAULT_CURVE = "../../../dsp/build_digiradio_adau1452_v5.py"
 
 # Cells of the export (name after MOD_), their C++ names and what they are.
 CELLS = (

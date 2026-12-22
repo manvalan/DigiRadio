@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 37DE-315B-BCA4-89D1
+// uses-cert: stamp-file GOLD 1DAD-AB3D-8A07-93C5
 /// @file
 /// Driver of the BQ25896 charger: safe charge configuration and status.
 #pragma once
@@ -21,20 +21,29 @@ struct StartupReport {
     std::uint8_t faultRegister;
 };
 
+/// State of CHG_CONFIG.
+enum class ChargeEnable : std::uint8_t {
+    /// The charger does not charge.
+    Disabled,
+    /// The charger charges the battery.
+    Enabled,
+};
+
 /// The BQ25896 on the board bus. A bus failure keeps its own error; a
 /// register that does not read back as written fails with Driver, because
 /// the chip did not do what the driver asked.
-// uses-cert: stamp GOLD 8679-BC04-C4DD-48E6
+// uses-cert: stamp GOLD AF85-4A75-D396-7881
 class Bq25896 {
 public:
     /// Uses the bus without talking to the charger yet.
     // uses-cert: stamp GOLD 8640-0D06-5BEE-AABD
     explicit Bq25896(platform::II2cBus& bus) noexcept : bus_{bus} {}
 
-    /// Sets the charge current first, then disables the watchdog, checks
-    /// the current again (an expiry in between restores 2048 mA), sets
-    /// SYS_MIN to 3.7 V and reads REG0C. Each write keeps the other bits
-    /// and is read back. Stops at the first failure.
+    /// Sets the charge current first, then disables the charge and the
+    /// watchdog, checks current and charge again (an expiry in between
+    /// restores 2048 mA and charging), sets SYS_MIN to 3.7 V and reads
+    /// REG0C. Each write keeps the other bits and is read back. Stops at
+    /// the first failure.
     [[nodiscard]] platform::PlatformResult<StartupReport> configureSafeCharge(
         const ChargeLimit& limit);
 
@@ -43,6 +52,12 @@ public:
     /// present ones (p.45). A failed read is its error, never a default
     /// status.
     [[nodiscard]] platform::PlatformResult<ChargerStatus> status();
+
+    /// Writes CHG_CONFIG, only when the register differs, and reads it
+    /// back. It enables the charge only while the current is within the
+    /// limit and the watchdog is off; otherwise it disables the charge and
+    /// returns why it could not enable it.
+    [[nodiscard]] platform::PlatformStatus setCharge(ChargeEnable enable);
 
 private:
     /// New content of one field of a register.
@@ -56,9 +71,13 @@ private:
         std::uint8_t value;
     };
 
-    /// Writes the current, the watchdog and the system voltage, in order.
+    /// Writes the current, the charge disable, the watchdog and the system
+    /// voltage, in order.
     [[nodiscard]] platform::PlatformStatus applySafeSettings(
         const ChargeLimit& limit);
+
+    /// Ok when the current is within the limit and the watchdog is off.
+    [[nodiscard]] platform::PlatformStatus verifyChargeLimits();
 
     /// Reads, changes the field, writes and reads back.
     [[nodiscard]] platform::PlatformStatus updateField(

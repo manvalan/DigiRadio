@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6C90-7E60-EF42-23C5
+// uses-cert: stamp-file GOLD 3CD7-2D49-EFCB-A401
 /// @file
 /// Boot of the Si4684: reset, patch, application image and its
 /// configuration.
@@ -11,6 +11,8 @@
 #include "radio/boot_constants.hpp"
 #include "radio/boot_parts.hpp"
 #include "radio/boot_state.hpp"
+#include "radio/boot_status.hpp"
+#include "radio/power_up_source.hpp"
 #include "radio/radio_error.hpp"
 #include "radio/si_command.hpp"
 
@@ -22,13 +24,14 @@ class RunningApplication;
 
 /// Brings the chip to the running application of one band. Any failure
 /// after the chip was touched leaves it held in reset.
-// uses-cert: stamp GOLD 2734-1081-7AE9-EA99
-class BootLoader {
+// uses-cert: stamp GOLD 5348-67D6-8865-A911
+class BootLoader : public IBootStatus {
 public:
-    /// The collaborators must outlive the loader.
+    /// The collaborators must outlive the loader. The source is asked for
+    /// the crystal values at every boot.
     BootLoader(const BootPorts& ports,
                const BootImages& images,
-               const PowerUpParams& params) noexcept;
+               const IPowerUpSource& source) noexcept;
 
     /// Ok once the application of the band runs and is configured.
     /// Nothing happens when it already is. Both images are checked first:
@@ -38,8 +41,12 @@ public:
     /// Bus, BadReply, NotBooted (bootloader still running) or WrongBand.
     [[nodiscard]] RadioStatus boot(Band band);
 
+    /// Holds the chip in reset and forgets the boot: state Off. Uses no
+    /// bus. Gpio when the line cannot be driven; the state is Off anyway.
+    [[nodiscard]] RadioStatus shutdown();
+
     /// Where the boot stands.
-    [[nodiscard]] const BootState& state() const noexcept;
+    [[nodiscard]] BootState state() const noexcept override;
 
     /// Measures of the last successful boot.
     [[nodiscard]] const BootReport& report() const noexcept;
@@ -69,7 +76,7 @@ private:
 
     BootPorts ports_;
     BootImages images_;
-    PowerUpParams params_;
+    const IPowerUpSource& source_;
     BootState state_;
     BootReport report_;
     std::array<std::uint8_t, kHostLoadChunkBytes> scratch_{};

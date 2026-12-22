@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 81D2-E26A-A6B6-DFF4
+// uses-cert: stamp-file GOLD 66E6-1F3D-61AE-24A8
 /// @file
 /// Host tests of the JSON rendering of the health report.
 
@@ -28,7 +28,7 @@ namespace {
 using test_time::at;
 
 /// Uptime of the sample board: exactly the stability window.
-constexpr core::Delay<core::ms> kSampleUptime = boot::kStabilityWindow;
+constexpr core::Delay<core::ms> kSampleUptime = boot::kSafeSlotGrace;
 
 /// Index of the slot the sample board runs from.
 constexpr std::uint8_t kProductionSlot = 0;

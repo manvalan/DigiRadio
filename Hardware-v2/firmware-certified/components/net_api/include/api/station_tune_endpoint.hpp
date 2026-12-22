@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6DFB-A7A8-8524-4A0E
+// uses-cert: stamp-file GOLD 067D-B30F-3381-86CD
 /// @file
 /// The recall of a saved station.
 #pragma once
@@ -13,14 +13,15 @@
 namespace api {
 
 /// POST /api/stations/tune with {"index":N}: has the station at that
-/// position recalled by StationRecaller. 200
-/// {"status":"tuned"}; 400 for a bad body, 404 not_found past the end of the
-/// list, 503 while the list is not loaded, 500 when the tuner fails (see
-/// api/station_answers.hpp).
+/// position recalled by StationRecaller. 200 {"status":"tuned"}; 400 for a
+/// bad body, 404 not_found past the end of the list, 503 while the list is
+/// not loaded or the tuner is not ready, 409 not_booted, 500 when the recall
+/// fails (see api/station_answers.hpp).
 ///
-/// Unlike the legacy firmware it applies no audio profile and does not
-/// remember the position as the last one recalled.
-// uses-cert: stamp GOLD 54F5-9CD8-0352-A19C
+/// As in the legacy firmware the recall tunes, plays, applies the saved audio
+/// profile and remembers the station. Unlike it, the last station is kept as
+/// its tune target, not as its position in the list.
+// uses-cert: stamp GOLD FE44-D48B-E900-DE88
 class StationTuneEndpoint final : public boot::IEndpoint {
 public:
     /// Uses the port, the recaller and the gate, which must outlive the
@@ -37,7 +38,7 @@ public:
         const boot::HttpRequest &request) override;
 
 private:
-    [[nodiscard]] boot::HttpResponse recall(std::size_t index);
+    [[nodiscard]] boot::HttpResponse recall(svc::PresetIndex index);
 
     svc::IStationStore &stations_;
     StationRecaller &recaller_;

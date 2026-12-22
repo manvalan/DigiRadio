@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6A2E-B436-B7E8-35F8
+// uses-cert: stamp-file GOLD AD72-1B73-5E09-0C00
 /// @file
 /// Host tests of the analog ports answered from the gate.
 
@@ -106,14 +106,27 @@ TEST(AnalogGateView, IsOffAsSoonAsThePinsAreWithdrawn)
     EXPECT_FALSE(rig.processor());
 }
 
-// uses-cert: stamp GOLD E041-8A08-B18C-D120
+/// The boot confirmation reads the same gate.
+// uses-cert: stamp GOLD D412-4522-0B96-37EF
+TEST(AnalogGateView, AnswersTheBootConfirmationToo)
+{
+    ViewRig rig;
+    const boot::IAnalogView& port = rig.view;
+    rig.powerOn();
+    rig.clock.uptimeMs = kPowerOnMs + kExpectedSettleMs;
+
+    EXPECT_TRUE(port.analogOn());
+    EXPECT_EQ(port.powerCycles(), 1U);
+}
+
+// uses-cert: stamp GOLD 5B49-5B02-827C-95ED
 TEST(AnalogGateView, CountsThePowerOnsOfTheGate)
 {
     ViewRig rig;
     const svc::IAnalogStatus& port = rig.view;
-    EXPECT_EQ(port.powerCycles(), 0U);
+    EXPECT_EQ(port.powerEpoch(), core::PowerEpoch::ofPowerUps(0));
 
     rig.powerOn();
 
-    EXPECT_EQ(port.powerCycles(), 1U);
+    EXPECT_EQ(port.powerEpoch(), core::PowerEpoch::ofPowerUps(1));
 }
