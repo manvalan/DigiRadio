@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1D75-C110-BA2C-20A1
+// uses-cert: stamp-file GOLD 7311-D3CC-90FE-20B3
 /// @file
 /// Member names and tokens of the app contract, taken from the legacy
 /// firmware.
@@ -10,6 +10,8 @@ namespace api::keys {
 
 constexpr std::string_view kStatus = "status";
 constexpr std::string_view kReason = "reason";
+/// Only member of the error body of the legacy firmware.
+constexpr std::string_view kError = "error";
 
 /// Members of the tuner status.
 constexpr std::string_view kBooted = "booted";

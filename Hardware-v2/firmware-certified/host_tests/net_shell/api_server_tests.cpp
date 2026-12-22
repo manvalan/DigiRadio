@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E3E3-1550-364F-2494
+// uses-cert: stamp-file GOLD 480C-A553-8E1F-8175
 /// @file
 /// ApiServer over the fake HTTP seam.
 #include <gtest/gtest.h>
@@ -390,7 +390,7 @@ TEST_F(ApiServerTest, ARefusedRegistrationIsListenFailed)
     EXPECT_TRUE(http_.state.routes.empty());
 }
 
-// uses-cert: stamp GOLD F64F-0E8E-AC8F-2956
+// uses-cert: stamp GOLD 1287-6079-9115-DCBB
 TEST(ApiServerMapping, EachRowReachesItsOwnEndpoint)
 {
     MappingRig rig;
@@ -446,4 +446,10 @@ TEST_F(ApiServerTest, TheAnalogRoutesReachTheDispatcherPorts)
     EXPECT_EQ(fakes.control.calls.ons, 1U);
     EXPECT_EQ(fakes.control.calls.offs, 1U);
     EXPECT_EQ(fakes.store.writes, 2U);
+}
+
+// uses-cert: stamp GOLD BC90-5923-E38E-CFDC
+TEST(ApiServerSlots, TheServerHasOneSlotForEveryRowOfTheTables)
+{
+    EXPECT_EQ(boot_shell::kApplicationRouteSlots, api::kApiRouteCount);
 }

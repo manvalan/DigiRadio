@@ -275,8 +275,10 @@ add_library(boot_shell_logic
   ../components/boot_shell/src/health_bridge.cpp
   ../components/boot_shell/src/network_stack.cpp
   ../components/boot_shell/src/deferred_restart.cpp)
+# The route counts of net_api size the slots of the server; headers only.
 target_include_directories(boot_shell_logic PUBLIC
-  ../components/boot_shell/include)
+  ../components/boot_shell/include
+  ../components/net_api/include)
 target_link_libraries(boot_shell_logic PUBLIC boot_core)
 
 add_library(boot_shell_fakes

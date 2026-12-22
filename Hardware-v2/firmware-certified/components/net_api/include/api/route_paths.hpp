@@ -1,6 +1,6 @@
-// uses-cert: stamp-file GOLD A51C-87BC-BFA8-46E3
+// uses-cert: stamp-file GOLD FAD3-936A-7D61-86F8
 /// @file
-/// Paths of the application API and the size of its route table.
+/// Paths of the application API and the sizes of its route tables.
 #pragma once
 
 #include <cstddef>
@@ -55,7 +55,24 @@ constexpr char kAnalogAutoOnPath[] = "/api/analog/auto/on";
 /// Stores that only a command powers the analog domain on.
 constexpr char kAnalogAutoOffPath[] = "/api/analog/auto/off";
 
-/// Rows of the route table.
-constexpr std::size_t kApiRouteCount = 18;
+/// Rows of the tuner routes.
+constexpr std::size_t kTunerRouteCount = 5;
+
+/// Rows of the audio routes.
+constexpr std::size_t kAudioRouteCount = 2;
+
+/// Rows of the station routes.
+constexpr std::size_t kStationRouteCount = 6;
+
+/// Rows of the diagnostics routes.
+constexpr std::size_t kDiagRouteCount = 1;
+
+/// Rows of the analog routes.
+constexpr std::size_t kAnalogRouteCount = 4;
+
+/// Rows of all the route tables. The HTTP server keeps one slot for each.
+constexpr std::size_t kApiRouteCount = kTunerRouteCount + kAudioRouteCount +
+                                       kStationRouteCount + kDiagRouteCount +
+                                       kAnalogRouteCount;
 
 }  // namespace api

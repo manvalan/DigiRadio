@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0740-C2B1-D69F-74A1
+// uses-cert: stamp-file GOLD 3907-9561-8C9F-74B7
 /// @file
 /// The checks of the route table, on tables that break them.
 #include <gtest/gtest.h>
@@ -107,4 +107,77 @@ TEST(RouteTable, TheRowsOfTheAppKeepTheLimitTheyHad)
     for (const ApiRoute& route : api::kApiRouteTable) {
         EXPECT_EQ(route.maxBody, api::kMaxBodyBytes) << route.path;
     }
+}
+
+namespace {
+
+/// Path and method of one row, to compare tables with.
+// uses-cert: stamp GOLD 5413-0BAA-953F-F776
+struct Registration {
+    /// Path served.
+    std::string_view path;
+    /// Method served.
+    HttpMethod method;
+
+    /// Same path and method.
+    bool operator==(const Registration&) const = default;
+};
+
+/// The rows of the app, in the order the server registers them.
+constexpr std::array<Registration, api::kApiRouteCount> kRegistrationOrder{{
+    {api::kTunerStatusPath, HttpMethod::Get},
+    {api::kTunerServicesPath, HttpMethod::Get},
+    {api::kTunerTunePath, HttpMethod::Post},
+    {api::kTunerPlayPath, HttpMethod::Post},
+    {api::kTunerSeekPath, HttpMethod::Post},
+    {api::kAudioProfilePath, HttpMethod::Get},
+    {api::kAudioProfilePath, HttpMethod::Put},
+    {api::kStationsPath, HttpMethod::Get},
+    {api::kStationsPath, HttpMethod::Post},
+    {api::kStationsRemovePath, HttpMethod::Post},
+    {api::kStationsReorderPath, HttpMethod::Post},
+    {api::kStationsResetPath, HttpMethod::Post},
+    {api::kStationsTunePath, HttpMethod::Post},
+    {api::kDiagPath, HttpMethod::Get},
+    {api::kAnalogOnPath, HttpMethod::Post},
+    {api::kAnalogOffPath, HttpMethod::Post},
+    {api::kAnalogAutoOnPath, HttpMethod::Post},
+    {api::kAnalogAutoOffPath, HttpMethod::Post}}};
+
+}  // namespace
+
+// uses-cert: stamp GOLD ADB7-B620-DAEF-4E82
+TEST(RouteTable, TheRowsKeepTheOrderTheyAreRegisteredIn)
+{
+    for (std::size_t row = 0; row < api::kApiRouteCount; ++row) {
+        const ApiRoute& route = api::kApiRouteTable[row];
+        EXPECT_EQ((Registration{route.path, route.method}),
+                  kRegistrationOrder[row]) << route.path;
+    }
+}
+
+// uses-cert: stamp GOLD A6F2-C353-BF32-9518
+TEST(RouteTable, TheGroupTablesAddUpToTheWholeTable)
+{
+    const std::size_t sum = api::kTunerRoutes.size() +
+                            api::kAudioRoutes.size() +
+                            api::kStationRoutes.size() +
+                            api::kDiagRoutes.size() +
+                            api::kAnalogRoutes.size();
+
+    EXPECT_EQ(sum, api::kApiRouteTable.size());
+}
+
+// uses-cert: stamp GOLD 12E4-4D26-1B39-7AC9
+TEST(RouteTable, TheSameRowInTwoGroupsIsFoundWhenTheyAreJoined)
+{
+    constexpr std::array<ApiRoute, 1> first{
+        {{"/api/x", HttpMethod::Get, CommandId::RadioRead}}};
+    constexpr std::array<ApiRoute, 1> second{
+        {{"/api/x", HttpMethod::Get, CommandId::AudioRead}}};
+
+    constexpr auto joined = api::joinRoutes(first, second);
+
+    EXPECT_EQ(joined.size(), first.size() + second.size());
+    EXPECT_FALSE(api::routesUnique(joined));
 }

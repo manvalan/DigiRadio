@@ -1,9 +1,10 @@
-// uses-cert: stamp-file GOLD CC45-CDCC-D4FF-05E8
+// uses-cert: stamp-file GOLD E3D3-868A-0CD9-BA44
 /// @file
 /// The routes of the application API: path, method and the command each one
 /// needs. The static checks keep a GET from ever changing state.
 #pragma once
 
+#include <algorithm>
 #include <array>
 #include <cstddef>
 #include <span>
@@ -30,8 +31,8 @@ struct ApiRoute {
     core::Size<core::bytes> maxBody = kDefaultBodyBytes;
 };
 
-/// The routes, in the order they are registered.
-constexpr std::array<ApiRoute, kApiRouteCount> kApiRouteTable{{
+/// The routes of the tuner.
+constexpr std::array<ApiRoute, kTunerRouteCount> kTunerRoutes{{
     {kTunerStatusPath, boot::HttpMethod::Get,
      commands::CommandId::RadioRead, kMaxBodyBytes},
     {kTunerServicesPath, boot::HttpMethod::Get,
@@ -42,10 +43,18 @@ constexpr std::array<ApiRoute, kApiRouteCount> kApiRouteTable{{
      commands::CommandId::RadioControl, kMaxBodyBytes},
     {kTunerSeekPath, boot::HttpMethod::Post,
      commands::CommandId::RadioControl, kMaxBodyBytes},
+}};
+
+/// The routes of the audio profile.
+constexpr std::array<ApiRoute, kAudioRouteCount> kAudioRoutes{{
     {kAudioProfilePath, boot::HttpMethod::Get,
      commands::CommandId::AudioRead, kProfileBodyBytes},
     {kAudioProfilePath, boot::HttpMethod::Put,
      commands::CommandId::AudioWrite, kProfileBodyBytes},
+}};
+
+/// The routes of the saved stations.
+constexpr std::array<ApiRoute, kStationRouteCount> kStationRoutes{{
     {kStationsPath, boot::HttpMethod::Get,
      commands::CommandId::StationsRead, kMaxBodyBytes},
     {kStationsPath, boot::HttpMethod::Post,
@@ -58,8 +67,16 @@ constexpr std::array<ApiRoute, kApiRouteCount> kApiRouteTable{{
      commands::CommandId::StationsWrite, kMaxBodyBytes},
     {kStationsTunePath, boot::HttpMethod::Post,
      commands::CommandId::RadioControl, kMaxBodyBytes},
+}};
+
+/// The routes of the diagnostics.
+constexpr std::array<ApiRoute, kDiagRouteCount> kDiagRoutes{{
     {kDiagPath, boot::HttpMethod::Get,
      commands::CommandId::Diag, kMaxBodyBytes},
+}};
+
+/// The routes of the analog domain.
+constexpr std::array<ApiRoute, kAnalogRouteCount> kAnalogRoutes{{
     {kAnalogOnPath, boot::HttpMethod::Post,
      commands::CommandId::AnalogOn, kMaxBodyBytes},
     {kAnalogOffPath, boot::HttpMethod::Post,
@@ -69,6 +86,23 @@ constexpr std::array<ApiRoute, kApiRouteCount> kApiRouteTable{{
     {kAnalogAutoOffPath, boot::HttpMethod::Post,
      commands::CommandId::AnalogAutoOff, kMaxBodyBytes},
 }};
+
+/// The rows of the tables, one table after the other.
+template <std::size_t... Sizes>
+// uses-cert: stamp GOLD 0673-F55C-D4FF-CA78
+constexpr std::array<ApiRoute, (Sizes + ...)> joinRoutes(
+    const std::array<ApiRoute, Sizes>&... tables)
+{
+    std::array<ApiRoute, (Sizes + ...)> all{};
+    auto next = all.begin();
+    ((next = std::ranges::copy(tables, next).out), ...);
+    return all;
+}
+
+/// Every route, in the order they are registered. The checks below hold for
+/// the tables taken together.
+constexpr std::array<ApiRoute, kApiRouteCount> kApiRouteTable = joinRoutes(
+    kTunerRoutes, kAudioRoutes, kStationRoutes, kDiagRoutes, kAnalogRoutes);
 
 /// True when every GET row has a command that changes nothing. A command
 /// missing from the registry counts as changing something.
