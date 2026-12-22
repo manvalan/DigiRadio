@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 726F-446C-3047-9ACB
+// uses-cert: stamp-file GOLD FEE5-600B-33A1-E51A
 /// @file
 /// Change of the audio source.
 
@@ -21,18 +21,33 @@ bool isSelectable(AudioSource source)
            kBluetoothRole == BluetoothRole::Sink;
 }
 
+/// What a change reports: a refused route matters most, then a mute left
+/// on, then the profile.
+// uses-cert: stamp GOLD 68BB-846B-C20C-DD32
+std::expected<void, SourceError> firstFailure(
+    const std::expected<void, SourceError>& routed,
+    const std::expected<void, SourceError>& opened)
+{
+    const bool refused =
+        !routed && routed.error() == SourceError::RouteFailed;
+    if (!refused && !opened) {
+        return opened;
+    }
+    return routed;
+}
+
 }  // namespace
 
-// uses-cert: stamp GOLD F513-02C5-83EA-D227
+// uses-cert: stamp GOLD 6092-3381-5675-CA39
 SourceSelector::SourceSelector(SourcePorts ports, AudioSource initial)
     : ports_(ports),
       gate_(ports.mute),
-      keeper_(ports.route,
+      keeper_(ports.route, ports.profile,
               isSelectable(initial) ? initial : AudioSource::Fm)
 {
 }
 
-// uses-cert: stamp GOLD 1F0A-2F98-5C36-B82F
+// uses-cert: stamp GOLD DB1C-E2AD-8CBF-B981
 std::expected<void, SourceError> SourceSelector::select(AudioSource source)
 {
     const std::lock_guard lock(mutex_);
@@ -49,7 +64,7 @@ std::expected<void, SourceError> SourceSelector::select(AudioSource source)
     return switchTo(source);
 }
 
-// uses-cert: stamp GOLD E0A1-F2AA-24EC-7E71
+// uses-cert: stamp GOLD 5C3A-5C8D-6740-07E0
 std::expected<void, SourceError> SourceSelector::sync()
 {
     const std::lock_guard lock(mutex_);
@@ -57,25 +72,28 @@ std::expected<void, SourceError> SourceSelector::sync()
         return {};
     }
     refreshPower();
-    if (keeper_.state() != RouteState::Routed) {
+    // A pending profile waits for the next selection: sync does not mute an
+    // audible radio again and again.
+    const RouteState state = keeper_.state();
+    if (state == RouteState::VolumeDue || state == RouteState::Pending) {
         return switchTo(keeper_.current());
     }
     return gate_.openIfLeftMuted();
 }
 
-// uses-cert: stamp GOLD A03C-5DBC-A196-4642
+// uses-cert: stamp GOLD CEDA-DC5B-4BA4-7F07
 AudioSource SourceSelector::current() const noexcept
 {
     return keeper_.current();
 }
 
-// uses-cert: stamp GOLD 4781-C681-F372-D1E5
+// uses-cert: stamp GOLD 83A0-343A-C304-7D5A
 AudioSource SourceSelector::lastRadio() const noexcept
 {
     return keeper_.lastRadio();
 }
 
-// uses-cert: stamp GOLD BA8E-8B56-149A-30CE
+// uses-cert: stamp GOLD CA7F-09E7-3DD2-2F6C
 void SourceSelector::refreshPower()
 {
     const core::PowerEpoch epoch = ports_.analog.powerEpoch();
@@ -86,7 +104,7 @@ void SourceSelector::refreshPower()
     }
 }
 
-// uses-cert: stamp GOLD 4367-EC56-B725-EFA4
+// uses-cert: stamp GOLD D7AA-CE33-5008-3897
 std::expected<void, SourceError> SourceSelector::switchTo(AudioSource target)
 {
     if (!gate_.close()) {
@@ -97,14 +115,10 @@ std::expected<void, SourceError> SourceSelector::switchTo(AudioSource target)
         return volume;
     }
     const auto routed = keeper_.route(target);
-    const auto opened = gate_.open();
-    if (!routed) {
-        return routed;
-    }
-    return opened;
+    return firstFailure(routed, gate_.open());
 }
 
-// uses-cert: stamp GOLD 2D9D-A327-F6B9-4452
+// uses-cert: stamp GOLD 56D7-C490-DD56-AF17
 std::expected<void, SourceError> SourceSelector::reapply()
 {
     const std::lock_guard lock(mutex_);
@@ -116,7 +130,7 @@ std::expected<void, SourceError> SourceSelector::reapply()
     return switchTo(keeper_.current());
 }
 
-// uses-cert: stamp GOLD 4EA1-20E7-32BC-1CE0
+// uses-cert: stamp GOLD 54B6-42DF-70E0-3FE2
 std::expected<void, SourceError> SourceSelector::abortSwitch()
 {
     // A DSP still without its start-up volume is not reopened. Otherwise the
@@ -128,7 +142,7 @@ std::expected<void, SourceError> SourceSelector::abortSwitch()
     return std::unexpected(SourceError::MuteFailed);
 }
 
-// uses-cert: stamp GOLD F031-B3B2-958C-9CB8
+// uses-cert: stamp GOLD 5224-4909-ED0F-143D
 std::expected<void, SourceError> SourceSelector::applyDueVolume()
 {
     if (keeper_.state() != RouteState::VolumeDue) {
@@ -142,7 +156,7 @@ std::expected<void, SourceError> SourceSelector::applyDueVolume()
     return {};
 }
 
-// uses-cert: stamp GOLD 8A3B-E3F1-DE0A-B5E0
+// uses-cert: stamp GOLD D7C0-6E9B-3259-7B5F
 std::expected<void, SourceError> SourceSelector::enter()
 {
     const std::lock_guard lock(mutex_);
@@ -160,7 +174,7 @@ std::expected<void, SourceError> SourceSelector::enter()
     return {};
 }
 
-// uses-cert: stamp GOLD E0E0-7FD6-C8EF-67E3
+// uses-cert: stamp GOLD BDB9-88B0-7567-5D0A
 std::expected<void, SourceError> SourceSelector::leave()
 {
     const std::lock_guard lock(mutex_);

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9E6C-66DA-C3C6-7A58
+// uses-cert: stamp-file GOLD 64BD-196A-9BD4-8A29
 /// @file
 /// Change of the audio source, silent and only with the analog supply on.
 #pragma once
@@ -19,7 +19,7 @@ namespace svc {
 /// Keeps the current source and changes it through the ports. Any task may
 /// call it: what changes the sound takes the mutex, what reads the source
 /// does not wait.
-// uses-cert: stamp GOLD 2631-44BF-1AB2-E3CF
+// uses-cert: stamp GOLD E8D1-A120-5E82-8721
 class SourceSelector final : public ISourceSelect, public IStandby {
 public:
     /// Nothing is routed until sync or select. The ports must outlive this.
@@ -54,7 +54,7 @@ private:
     /// Forgets route and standby when the supply was switched on again.
     void refreshPower();
 
-    /// Mute, one wait, start-up volume if due, route, unmute.
+    /// Mute, one wait, start-up volume if due, route, profile, unmute.
     [[nodiscard]] std::expected<void, SourceError> switchTo(
         AudioSource target);
 

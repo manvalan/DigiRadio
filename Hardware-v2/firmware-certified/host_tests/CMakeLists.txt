@@ -1528,3 +1528,8 @@ add_executable(profile_book_tests services/profile_book_tests.cpp)
 target_link_libraries(profile_book_tests PRIVATE svc_profiles
   GTest::gtest_main)
 add_test(NAME profile_book_tests COMMAND profile_book_tests)
+
+add_executable(source_profile_tests services/source_profile_tests.cpp)
+target_link_libraries(source_profile_tests PRIVATE svc_source
+  GTest::gtest_main)
+add_test(NAME source_profile_tests COMMAND source_profile_tests)
