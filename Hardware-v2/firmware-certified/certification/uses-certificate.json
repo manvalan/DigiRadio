@@ -22,13 +22,13 @@
   "level": "gold",
   "summary": {
     "module": {
-      "gold": 1149
+      "gold": 1164
     },
     "class": {
-      "gold": 1129
+      "gold": 1140
     },
     "function": {
-      "gold": 4887
+      "gold": 4922
     }
   },
   "failures": {},
@@ -45698,8 +45698,8 @@
       "path": "components/dsp_core/include/dsp/sigma_bridge.hpp",
       "language": "cpp",
       "lines": [
-        1,
-        37
+        2,
+        39
       ],
       "sha256": "7b2e59ad245e66fd6707362470f7e9da1d6c2605703599a2083762c1552c3a4f",
       "metrics": {
@@ -45722,8 +45722,8 @@
           "path": "components/dsp_core/include/dsp/sigma_bridge.hpp",
           "language": "cpp",
           "lines": [
-            18,
-            35
+            20,
+            37
           ],
           "sha256": "c699c35df5b84ab5abffb3a0b4f74cbc52fabf64cfc2f583e55404d3cd5032c1",
           "metrics": {
@@ -52386,8 +52386,8 @@
       "path": "components/dsp_core/src/net_address.cpp",
       "language": "cpp",
       "lines": [
-        1,
-        56
+        2,
+        60
       ],
       "sha256": "29f002e9173b3d9d7cdf9b8c0551b45c18974bc874a2933222ba19889ae60737",
       "metrics": {
@@ -52410,8 +52410,8 @@
           "path": "components/dsp_core/src/net_address.cpp",
           "language": "cpp",
           "lines": [
-            15,
-            24
+            17,
+            26
           ],
           "sha256": "e1ae30c439f734c42d2be1664cbeac17130752f7aa2fefacaa270877e67ded54",
           "metrics": {
@@ -52445,8 +52445,8 @@
           "path": "components/dsp_core/src/net_address.cpp",
           "language": "cpp",
           "lines": [
-            27,
-            42
+            30,
+            45
           ],
           "sha256": "7c0b8b2a47cc36d57108b2435e31f6b46c28d0f1201dea4a15c1e350f4698d68",
           "metrics": {
@@ -52480,8 +52480,8 @@
           "path": "components/dsp_core/src/net_address.cpp",
           "language": "cpp",
           "lines": [
-            46,
-            54
+            50,
+            58
           ],
           "sha256": "47435b17a85525a2a40f10c1bdf2943dbe98f792ed2ac4430e2367922006f9a0",
           "metrics": {
@@ -56826,8 +56826,8 @@
       "path": "components/dsp_ports/include/dsp_ports/ota_update_activity.hpp",
       "language": "cpp",
       "lines": [
-        1,
-        24
+        2,
+        27
       ],
       "sha256": "2c25a174d9d272c7265821e3a972d26e6f82e2f289590039a8a2851fa454ca6f",
       "metrics": {
@@ -56850,8 +56850,8 @@
           "path": "components/dsp_ports/include/dsp_ports/ota_update_activity.hpp",
           "language": "cpp",
           "lines": [
-            11,
-            22
+            13,
+            25
           ],
           "sha256": "7126a6b7dd195a64021991d431b3fa72e68670983bbdb5dc161b63466d9564ba",
           "metrics": {
@@ -56875,8 +56875,8 @@
               "path": "components/dsp_ports/include/dsp_ports/ota_update_activity.hpp",
               "language": "cpp",
               "lines": [
-                14,
-                15
+                17,
+                18
               ],
               "sha256": "dd7a75186f935f16cdea66ed5a58864261c5cb82b57cf299a5442ba6202d94a3",
               "metrics": {
@@ -58194,8 +58194,8 @@
       "path": "components/dsp_ports/src/ota_update_activity.cpp",
       "language": "cpp",
       "lines": [
-        1,
-        13
+        2,
+        15
       ],
       "sha256": "b3545e1d414b9feeed506534081749f48acff569ac3dbf3eff3eaf181a3df673",
       "metrics": {
@@ -58218,8 +58218,8 @@
           "path": "components/dsp_ports/src/ota_update_activity.cpp",
           "language": "cpp",
           "lines": [
-            8,
-            11
+            10,
+            13
           ],
           "sha256": "8800798057bb9f9c678531375a55ba8bfaae866312453aa89522d4edd95c0d2b",
           "metrics": {
@@ -58237,8 +58237,8 @@
               "path": "components/dsp_ports/src/ota_update_activity.cpp",
               "language": "cpp",
               "lines": [
-                8,
-                11
+                10,
+                13
               ],
               "sha256": "39b6f6c819131c761f7dd99e5b940f2bfb6f8d1d811c1414b3c14c0fb1562481",
               "metrics": {
@@ -95862,6 +95862,1226 @@
               "level": "gold",
               "certified": true,
               "stamp": "B82A-BF25-944A-2528",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/sigma_shell/include/sigma_shell/heap_memory_budget.hpp",
+      "path": "components/sigma_shell/include/sigma_shell/heap_memory_budget.hpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        16
+      ],
+      "sha256": "ede36429932f1fcc30be9012df06cb1ba95430c99a79d0c0b77aeb5e8d1f2935",
+      "metrics": {
+        "length_lines": 16,
+        "max_line_width": 67,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "36EB-17A6-16FF-8986",
+      "children": [
+        {
+          "kind": "class",
+          "name": "sigma_shell::HeapMemoryBudget",
+          "path": "components/sigma_shell/include/sigma_shell/heap_memory_budget.hpp",
+          "language": "cpp",
+          "lines": [
+            10,
+            14
+          ],
+          "sha256": "3b52d7fb94652350590c6a79f2fe3b8b6632ec943f3f811956c259c4924a0046",
+          "metrics": {
+            "field_count": 0,
+            "method_count": 1,
+            "length_lines": 5,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 1
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "617F-4D59-6312-39A5",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/sigma_shell/include/sigma_shell/lwip_sigma_connection.hpp",
+      "path": "components/sigma_shell/include/sigma_shell/lwip_sigma_connection.hpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        32
+      ],
+      "sha256": "139a7c681b4b654ddb2cec0649bec3f8290ef080cb7aa5508bbd02529015dc33",
+      "metrics": {
+        "length_lines": 32,
+        "max_line_width": 74,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "FE6A-3650-7F87-E7B8",
+      "children": [
+        {
+          "kind": "class",
+          "name": "sigma_shell::LwipSigmaConnection",
+          "path": "components/sigma_shell/include/sigma_shell/lwip_sigma_connection.hpp",
+          "language": "cpp",
+          "lines": [
+            11,
+            30
+          ],
+          "sha256": "ee693dd267b4eea7630d6cf79baead8c179b4aae4927bb111dab9081c05294c5",
+          "metrics": {
+            "field_count": 1,
+            "method_count": 4,
+            "length_lines": 20,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 10
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "F73C-BE4C-C4D0-12EB",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/sigma_shell/include/sigma_shell/lwip_sigma_listener.hpp",
+      "path": "components/sigma_shell/include/sigma_shell/lwip_sigma_listener.hpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        34
+      ],
+      "sha256": "3b0a7fb889ea241b95b691dbe92b344cfb80495c778a48ac0efa8c5b8d31b321",
+      "metrics": {
+        "length_lines": 34,
+        "max_line_width": 69,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "9AF7-0482-FE0C-6548",
+      "children": [
+        {
+          "kind": "class",
+          "name": "sigma_shell::LwipSigmaListener",
+          "path": "components/sigma_shell/include/sigma_shell/lwip_sigma_listener.hpp",
+          "language": "cpp",
+          "lines": [
+            13,
+            32
+          ],
+          "sha256": "d1424e7ad155c23c6c5556a7a7fd6cdbf72dee6f6af97e01db67ae38e524573f",
+          "metrics": {
+            "field_count": 1,
+            "method_count": 4,
+            "length_lines": 20,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 11
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "B480-FFD1-BAC6-572A",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/sigma_shell/include/sigma_shell/sigma_shell_constants.hpp",
+      "path": "components/sigma_shell/include/sigma_shell/sigma_shell_constants.hpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        26
+      ],
+      "sha256": "0dd996f7100a7f1e2ff80c59740996c770d8d3e87c9564d42b57bafb55944422",
+      "metrics": {
+        "length_lines": 26,
+        "max_line_width": 74,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "2D60-0EEE-A76B-6CA7",
+      "children": []
+    },
+    {
+      "kind": "module",
+      "name": "components/sigma_shell/include/sigma_shell/sigma_task.hpp",
+      "path": "components/sigma_shell/include/sigma_shell/sigma_task.hpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        15
+      ],
+      "sha256": "34d6b2282b785c04c1af5ace1596b765ff8b9b823605fbc753f03481f7254152",
+      "metrics": {
+        "length_lines": 15,
+        "max_line_width": 77,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "91FB-AB4A-1143-DE44",
+      "children": []
+    },
+    {
+      "kind": "module",
+      "name": "components/sigma_shell/include/sigma_shell/socket_handle.hpp",
+      "path": "components/sigma_shell/include/sigma_shell/socket_handle.hpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        48
+      ],
+      "sha256": "95d52e892bcd785acd6d2829f166dbc98fc60b2c1964340fb82be222e512ff72",
+      "metrics": {
+        "length_lines": 48,
+        "max_line_width": 75,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "0D90-1731-6462-F547",
+      "children": [
+        {
+          "kind": "class",
+          "name": "sigma_shell::SocketHandle",
+          "path": "components/sigma_shell/include/sigma_shell/socket_handle.hpp",
+          "language": "cpp",
+          "lines": [
+            13,
+            46
+          ],
+          "sha256": "a0bfac669c307b1cd7d5db0773befae85bf9b221f938e903e6250ca7c81f31c3",
+          "metrics": {
+            "field_count": 1,
+            "method_count": 10,
+            "length_lines": 34,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 2,
+            "weighted_complexity": 11
+          },
+          "violations": [
+            {
+              "rule_id": "CC-015",
+              "severity": "info",
+              "title": "Public members of a class are documented",
+              "metric": "undocumented_public_members",
+              "value": 2,
+              "threshold": 0,
+              "operator": "==",
+              "line": 13,
+              "suppressed": false
+            }
+          ],
+          "score": 98,
+          "level": "gold",
+          "certified": true,
+          "stamp": "8567-A04B-3A78-840C",
+          "children": [
+            {
+              "kind": "function",
+              "name": "sigma_shell::SocketHandle::SocketHandle",
+              "path": "components/sigma_shell/include/sigma_shell/socket_handle.hpp",
+              "language": "cpp",
+              "lines": [
+                19,
+                20
+              ],
+              "sha256": "1cd6013c52661bb2a71e182c0fef5cc82f6ab57d55c8a82ee53f4dee3d654bf2",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 2,
+                "max_line_width": 50,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "6B1F-4214-4872-6E0B",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "sigma_shell::SocketHandle::isOpen",
+              "path": "components/sigma_shell/include/sigma_shell/socket_handle.hpp",
+              "language": "cpp",
+              "lines": [
+                35,
+                35
+              ],
+              "sha256": "0066fecf526eca5f0698b7cbcedb4badf41209a977705345d6d60008f010aa1a",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 1,
+                "max_line_width": 75,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "E9FA-C04F-30A8-7BF3",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "sigma_shell::SocketHandle::get",
+              "path": "components/sigma_shell/include/sigma_shell/socket_handle.hpp",
+              "language": "cpp",
+              "lines": [
+                38,
+                38
+              ],
+              "sha256": "85c867df99b469c274bc16d0f59860e494bb52130346afcd4c9e9788b4824283",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 1,
+                "max_line_width": 66,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "02EA-D8A7-B99E-8AE6",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/sigma_shell/src/heap_memory_budget.cpp",
+      "path": "components/sigma_shell/src/heap_memory_budget.cpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        15
+      ],
+      "sha256": "75a607ac4baf359cdbb7776f843e3888fd50643c67712b9e8219a2af08bd1892",
+      "metrics": {
+        "length_lines": 15,
+        "max_line_width": 77,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "5AB3-EE5D-5751-91E1",
+      "children": [
+        {
+          "kind": "class",
+          "name": "sigma_shell::HeapMemoryBudget",
+          "path": "components/sigma_shell/src/heap_memory_budget.cpp",
+          "language": "cpp",
+          "lines": [
+            10,
+            13
+          ],
+          "sha256": "ba724ebd3921d7fda7ce459a8128be61f085fa8d24a8032be6258387fe08ca4f",
+          "metrics": {
+            "length_lines": 4
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "6CA0-D283-70F0-27F9",
+          "children": [
+            {
+              "kind": "function",
+              "name": "sigma_shell::HeapMemoryBudget::largestFreeBlock",
+              "path": "components/sigma_shell/src/heap_memory_budget.cpp",
+              "language": "cpp",
+              "lines": [
+                10,
+                13
+              ],
+              "sha256": "d8cd49478e8754033e8613490d2a2af02208ca0d72bd475c01c4bd9e56c4b57f",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 4,
+                "max_line_width": 77,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "2753-1FEB-6BD5-1FDE",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/sigma_shell/src/lwip_sigma_connection.cpp",
+      "path": "components/sigma_shell/src/lwip_sigma_connection.cpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        65
+      ],
+      "sha256": "e4b462276f1cd76e0004fd872736b344c70b6a7769917d1cb6cad970606b0f52",
+      "metrics": {
+        "length_lines": 65,
+        "max_line_width": 77,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "A20E-8A29-A8A8-B614",
+      "children": [
+        {
+          "kind": "class",
+          "name": "sigma_shell::LwipSigmaConnection",
+          "path": "components/sigma_shell/src/lwip_sigma_connection.cpp",
+          "language": "cpp",
+          "lines": [
+            17,
+            63
+          ],
+          "sha256": "1e4ae061127482a1e55756500f4c2c1f19e2c0a855ba5c20d19cd73ef3acef7f",
+          "metrics": {
+            "length_lines": 47
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "F133-5EC4-2449-A078",
+          "children": [
+            {
+              "kind": "function",
+              "name": "sigma_shell::LwipSigmaConnection::LwipSigmaConnection",
+              "path": "components/sigma_shell/src/lwip_sigma_connection.cpp",
+              "language": "cpp",
+              "lines": [
+                17,
+                26
+              ],
+              "sha256": "c439b74f852812e774ec7992519e1f4be45704fb590a0d0c49b597270a4adeab",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 10,
+                "max_line_width": 75,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 4,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "888E-40A1-490C-02FF",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "sigma_shell::LwipSigmaConnection::receive",
+              "path": "components/sigma_shell/src/lwip_sigma_connection.cpp",
+              "language": "cpp",
+              "lines": [
+                28,
+                44
+              ],
+              "sha256": "303ca1a90867bf47bc263cb84b7c926604543cee7506a39f831223e6d92da98f",
+              "metrics": {
+                "cyclomatic_complexity": 5,
+                "parameter_count": 2,
+                "length_lines": 17,
+                "max_line_width": 77,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 4,
+                "boolean_parameters": 0,
+                "activated_objects": 5,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "D87B-D97C-E3AD-FEB4",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "sigma_shell::LwipSigmaConnection::send",
+              "path": "components/sigma_shell/src/lwip_sigma_connection.cpp",
+              "language": "cpp",
+              "lines": [
+                46,
+                58
+              ],
+              "sha256": "ae830449ef52020d621cbca96a1d6c87ad78a45f26b43e5655ba67c6e8135886",
+              "metrics": {
+                "cyclomatic_complexity": 3,
+                "parameter_count": 1,
+                "length_lines": 13,
+                "max_line_width": 69,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 2,
+                "return_count": 2,
+                "boolean_parameters": 0,
+                "activated_objects": 3,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "7ACD-4BEA-ED2F-CDB8",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "sigma_shell::LwipSigmaConnection::close",
+              "path": "components/sigma_shell/src/lwip_sigma_connection.cpp",
+              "language": "cpp",
+              "lines": [
+                60,
+                63
+              ],
+              "sha256": "3cc05b3b63063d780564ea9cdea38cadcde1b916e4624dc26d4945a3b84940f6",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 4,
+                "max_line_width": 33,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "4ED3-CC0B-C001-6997",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/sigma_shell/src/lwip_sigma_listener.cpp",
+      "path": "components/sigma_shell/src/lwip_sigma_listener.cpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        98
+      ],
+      "sha256": "065661aec4e33b476f81e389cdf982293f76ab58d048f45d0ce38cac39a67454",
+      "metrics": {
+        "length_lines": 98,
+        "max_line_width": 76,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "89B1-83BC-66EE-AB37",
+      "children": [
+        {
+          "kind": "function",
+          "name": "sigma_shell::anyAddress",
+          "path": "components/sigma_shell/src/lwip_sigma_listener.cpp",
+          "language": "cpp",
+          "lines": [
+            21,
+            28
+          ],
+          "sha256": "0b8ccc450c63ffa7ca79d961d4fa16fef8da4c2bd6229fa3e1e714a24985f583",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 1,
+            "length_lines": 8,
+            "max_line_width": 48,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "CCA8-CBCF-D1EF-90D2",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "sigma_shell::startListening",
+          "path": "components/sigma_shell/src/lwip_sigma_listener.cpp",
+          "language": "cpp",
+          "lines": [
+            31,
+            39
+          ],
+          "sha256": "fa69ecee294af4de55d2aabd5e57c1845bee6cf0ad893b3e0a34162078fe5fc6",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 2,
+            "length_lines": 9,
+            "max_line_width": 76,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 4,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "5660-C799-2C3B-9AE7",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "sigma_shell::addressOf",
+          "path": "components/sigma_shell/src/lwip_sigma_listener.cpp",
+          "language": "cpp",
+          "lines": [
+            42,
+            47
+          ],
+          "sha256": "a84a3b7a6885923220118ec2ad9a66813c840a1cd15ebeb7659a58fe9146ba38",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 1,
+            "length_lines": 6,
+            "max_line_width": 69,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "5774-A2B7-51E4-8D6E",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "sigma_shell::LwipSigmaListener",
+          "path": "components/sigma_shell/src/lwip_sigma_listener.cpp",
+          "language": "cpp",
+          "lines": [
+            51,
+            96
+          ],
+          "sha256": "c1a8e2e0e42680b352c264ca0806b21cb358f3cd3323ea1482b259409eac4f18",
+          "metrics": {
+            "length_lines": 46
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "5088-D2C8-8E14-0B5D",
+          "children": [
+            {
+              "kind": "function",
+              "name": "sigma_shell::LwipSigmaListener::open",
+              "path": "components/sigma_shell/src/lwip_sigma_listener.cpp",
+              "language": "cpp",
+              "lines": [
+                51,
+                60
+              ],
+              "sha256": "464cd72c539adf0e04d21f599c08cdd5d9202a61e886df4818c8b71e214ca3ad",
+              "metrics": {
+                "cyclomatic_complexity": 3,
+                "parameter_count": 1,
+                "length_lines": 10,
+                "max_line_width": 69,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 2,
+                "boolean_parameters": 0,
+                "activated_objects": 3,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "619E-00CE-8F79-AF42",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "sigma_shell::LwipSigmaListener::accept",
+              "path": "components/sigma_shell/src/lwip_sigma_listener.cpp",
+              "language": "cpp",
+              "lines": [
+                63,
+                79
+              ],
+              "sha256": "7ea676ead29da609ae0f536cd2d092ec19617935082b0ea0d3e55fb33cb913a2",
+              "metrics": {
+                "cyclomatic_complexity": 4,
+                "parameter_count": 1,
+                "length_lines": 17,
+                "max_line_width": 76,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 3,
+                "boolean_parameters": 0,
+                "activated_objects": 6,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "525F-0C90-A749-D315",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "sigma_shell::LwipSigmaListener::close",
+              "path": "components/sigma_shell/src/lwip_sigma_listener.cpp",
+              "language": "cpp",
+              "lines": [
+                81,
+                84
+              ],
+              "sha256": "a1124d14121b6b6e502ea2357bbbcad4be63685ba30ed9cc0ac87b8052a13a42",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 4,
+                "max_line_width": 31,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "8080-FFD4-4AD6-DBC9",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "sigma_shell::LwipSigmaListener::boundPort",
+              "path": "components/sigma_shell/src/lwip_sigma_listener.cpp",
+              "language": "cpp",
+              "lines": [
+                86,
+                96
+              ],
+              "sha256": "675bf9f5f56bdd732891ec26b661b38eac044c91c74e9d6450cb2c1ed37f5109",
+              "metrics": {
+                "cyclomatic_complexity": 3,
+                "parameter_count": 0,
+                "length_lines": 11,
+                "max_line_width": 68,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 2,
+                "boolean_parameters": 0,
+                "activated_objects": 3,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "2851-54EF-91F0-6A21",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/sigma_shell/src/sigma_task.cpp",
+      "path": "components/sigma_shell/src/sigma_task.cpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        30
+      ],
+      "sha256": "7b0472e2d591f73702494bbe50c0c0a0bb6e7c94413137f2d4ca96857c105a21",
+      "metrics": {
+        "length_lines": 30,
+        "max_line_width": 75,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "A8D1-E23E-B473-43EB",
+      "children": [
+        {
+          "kind": "function",
+          "name": "sigma_shell::runServer",
+          "path": "components/sigma_shell/src/sigma_task.cpp",
+          "language": "cpp",
+          "lines": [
+            13,
+            19
+          ],
+          "sha256": "cee6cace121013d62b1024edac9d8b92c1c72ebdf57f24b42963274cf9f62a6c",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 1,
+            "length_lines": 7,
+            "max_line_width": 60,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "1371-81DF-84E6-7D4E",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "sigma_shell::startSigmaTask",
+          "path": "components/sigma_shell/src/sigma_task.cpp",
+          "language": "cpp",
+          "lines": [
+            23,
+            28
+          ],
+          "sha256": "ac6065ea8f4bd3f458951b68c8ab0d3654a777398c7027e3157863cd3be91d3d",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 6,
+            "max_line_width": 64,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "0764-1A5E-2DD0-9F0C",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/sigma_shell/src/socket_handle.cpp",
+      "path": "components/sigma_shell/src/socket_handle.cpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        53
+      ],
+      "sha256": "47fc3aa34aa89d3bbac1dbb6cf2c2397a64818177e5379573291baf992cc6478",
+      "metrics": {
+        "length_lines": 53,
+        "max_line_width": 78,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "7EE5-D0D4-7722-BF42",
+      "children": [
+        {
+          "kind": "class",
+          "name": "sigma_shell::SocketHandle",
+          "path": "components/sigma_shell/src/socket_handle.cpp",
+          "language": "cpp",
+          "lines": [
+            14,
+            51
+          ],
+          "sha256": "73a6cb83db59abaef40d8f37f0e7ce024aae0d59985bf5e249733d262e7bfa7e",
+          "metrics": {
+            "length_lines": 38
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "CEDE-0E3D-87D7-2354",
+          "children": [
+            {
+              "kind": "function",
+              "name": "sigma_shell::SocketHandle::~SocketHandle",
+              "path": "components/sigma_shell/src/socket_handle.cpp",
+              "language": "cpp",
+              "lines": [
+                14,
+                19
+              ],
+              "sha256": "ed56e152d2e9945cb5472fc9260e20ea11250b577baa3ae723af5eb3aec0256a",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 0,
+                "length_lines": 6,
+                "max_line_width": 29,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "D70A-C4CC-C480-FDF3",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "sigma_shell::SocketHandle::SocketHandle",
+              "path": "components/sigma_shell/src/socket_handle.cpp",
+              "language": "cpp",
+              "lines": [
+                21,
+                24
+              ],
+              "sha256": "6a64eff7d5817abdca2a51d3f14429e017212be5eca21544357fc3e1227817f1",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 4,
+                "max_line_width": 57,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "67CD-DE05-1452-EF7B",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "sigma_shell::SocketHandle::operator =",
+              "path": "components/sigma_shell/src/socket_handle.cpp",
+              "language": "cpp",
+              "lines": [
+                26,
+                31
+              ],
+              "sha256": "466f93c6bd826e89d05aa4e1fdfb2718446037a574eca3ccb9b2841cb6f12a06",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 6,
+                "max_line_width": 68,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 3,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "178D-13BC-E70A-4A3B",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "sigma_shell::SocketHandle::waitReadable",
+              "path": "components/sigma_shell/src/socket_handle.cpp",
+              "language": "cpp",
+              "lines": [
+                33,
+                51
+              ],
+              "sha256": "f46ade9e33dd4397a38e8ca342027cd0769429cc2711c9b1e677d1d6848555c0",
+              "metrics": {
+                "cyclomatic_complexity": 4,
+                "parameter_count": 1,
+                "length_lines": 19,
+                "max_line_width": 78,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 3,
+                "boolean_parameters": 0,
+                "activated_objects": 6,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "9CDD-CD34-EE49-33EF",
               "children": []
             }
           ]
@@ -166325,8 +167545,8 @@
       "path": "host_tests/dsp_core/net_address_tests.cpp",
       "language": "cpp",
       "lines": [
-        1,
-        32
+        2,
+        35
       ],
       "sha256": "340407c67a4e9f6d8c2329380861f9950d9180909886a4c8f4609c049f7ad70f",
       "metrics": {
@@ -166349,8 +167569,8 @@
           "path": "host_tests/dsp_core/net_address_tests.cpp",
           "language": "cpp",
           "lines": [
-            15,
-            18
+            17,
+            20
           ],
           "sha256": "c341ca6208610362297410aec75d597fd07fa2e8028a84baafcbdcd50be11cf9",
           "metrics": {
@@ -166384,8 +167604,8 @@
           "path": "host_tests/dsp_core/net_address_tests.cpp",
           "language": "cpp",
           "lines": [
-            20,
-            29
+            23,
+            32
           ],
           "sha256": "be1951b01510f1d69497bbba585af57cc8e02b01935d85f6ce90a8518fc2c24a",
           "metrics": {
@@ -174697,8 +175917,8 @@
       "path": "host_tests/dsp_ports/ota_update_activity_tests.cpp",
       "language": "cpp",
       "lines": [
-        1,
-        29
+        2,
+        33
       ],
       "sha256": "1816f951fd73bcfdcf24c44f2c115eb21515929235f6c5d0c591c4e36ffd6603",
       "metrics": {
@@ -174721,8 +175941,8 @@
           "path": "host_tests/dsp_ports/ota_update_activity_tests.cpp",
           "language": "cpp",
           "lines": [
-            12,
-            17
+            14,
+            20
           ],
           "sha256": "aa29c215a6925464e4fcdab7c17f5256e737cfb387e82510b7cf80a11024622b",
           "metrics": {
@@ -174746,8 +175966,8 @@
               "path": "host_tests/dsp_ports/ota_update_activity_tests.cpp",
               "language": "cpp",
               "lines": [
-                14,
-                14
+                17,
+                17
               ],
               "sha256": "3b45b684a73aade3d161ee30a7619da11921ccb0ec1ac2790221af5b33e617df",
               "metrics": {
@@ -174783,8 +176003,8 @@
           "path": "host_tests/dsp_ports/ota_update_activity_tests.cpp",
           "language": "cpp",
           "lines": [
-            19,
-            26
+            23,
+            30
           ],
           "sha256": "03dde2ac30756165bee7b7986ce11f2ba434d064df0986e6ed67a3e09e768e90",
           "metrics": {
@@ -217779,6 +218999,679 @@
     },
     {
       "kind": "module",
+      "name": "host_tests/sigma_shell/loopback_client.hpp",
+      "path": "host_tests/sigma_shell/loopback_client.hpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        61
+      ],
+      "sha256": "25498200812c5ae57dc321492f7b1b6526f861f581695a13884c94cfa7a830d7",
+      "metrics": {
+        "length_lines": 61,
+        "max_line_width": 72,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "FF05-F080-0529-29FF",
+      "children": [
+        {
+          "kind": "class",
+          "name": "sigma_shell::test::LoopbackClient",
+          "path": "host_tests/sigma_shell/loopback_client.hpp",
+          "language": "cpp",
+          "lines": [
+            19,
+            59
+          ],
+          "sha256": "a7d533db41d31d3b63895ade5061c8bb454618c6ec73df7e119327ecb097ff41",
+          "metrics": {
+            "field_count": 2,
+            "method_count": 5,
+            "length_lines": 41,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 6
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "50A0-E0A7-E93D-94A4",
+          "children": [
+            {
+              "kind": "function",
+              "name": "sigma_shell::test::LoopbackClient::LoopbackClient",
+              "path": "host_tests/sigma_shell/loopback_client.hpp",
+              "language": "cpp",
+              "lines": [
+                22,
+                32
+              ],
+              "sha256": "4762bec0ee40864285b619a7bbd57e688cb5ac0e7f2b1a13b28854c1f87fd4c0",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 11,
+                "max_line_width": 62,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 4,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "9733-6C3A-55F1-B9F1",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "sigma_shell::test::LoopbackClient::connected",
+              "path": "host_tests/sigma_shell/loopback_client.hpp",
+              "language": "cpp",
+              "lines": [
+                35,
+                35
+              ],
+              "sha256": "ef34dfb8bf618fc353659af6e739bc23de4bcffb357ed79fab880c82c97ef393",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 1,
+                "max_line_width": 63,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "5FB2-BC8F-9279-D9E9",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "sigma_shell::test::LoopbackClient::send",
+              "path": "host_tests/sigma_shell/loopback_client.hpp",
+              "language": "cpp",
+              "lines": [
+                38,
+                41
+              ],
+              "sha256": "0e96621866f650b9ff9793ab0d7b6bc7e27614f1b0a2eb37d1fb8a4216843e68",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 4,
+                "max_line_width": 72,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "B9A8-E24D-230A-C5DD",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "sigma_shell::test::LoopbackClient::receive",
+              "path": "host_tests/sigma_shell/loopback_client.hpp",
+              "language": "cpp",
+              "lines": [
+                44,
+                51
+              ],
+              "sha256": "485447410a605fe724e0ed231047300e825488432db03162e54fd439b4d69c2a",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 1,
+                "length_lines": 8,
+                "max_line_width": 70,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 4,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "947A-F420-BCED-A8D2",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "sigma_shell::test::LoopbackClient::close",
+              "path": "host_tests/sigma_shell/loopback_client.hpp",
+              "language": "cpp",
+              "lines": [
+                54,
+                54
+              ],
+              "sha256": "e1fcdce4a2e6f454b1442752115194fed4981e58b01a26caeb8fb705f2230f47",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 1,
+                "max_line_width": 46,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "E0A8-D30D-1646-819E",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "host_tests/sigma_shell/loopback_constants.hpp",
+      "path": "host_tests/sigma_shell/loopback_constants.hpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        12
+      ],
+      "sha256": "3cba73aff594bc9b5c62f5a6592034a51524c67b6eadde928e55a7aba285da81",
+      "metrics": {
+        "length_lines": 12,
+        "max_line_width": 68,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "5A7B-735C-1C1D-110F",
+      "children": []
+    },
+    {
+      "kind": "module",
+      "name": "host_tests/sigma_shell/sigma_socket_tests.cpp",
+      "path": "host_tests/sigma_shell/sigma_socket_tests.cpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        125
+      ],
+      "sha256": "3c85bb3d85d8171be795ff2693927cced9fe23c537854fd04999332a5ad9cabb",
+      "metrics": {
+        "length_lines": 125,
+        "max_line_width": 71,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "380E-B803-412F-D8B0",
+      "children": [
+        {
+          "kind": "class",
+          "name": "sigma_shell::test::Listening",
+          "path": "host_tests/sigma_shell/sigma_socket_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            25,
+            41
+          ],
+          "sha256": "ddcd200e4e946a02e94c90eb0133fa63e716ff99c7bce340cc3a64c44ffc5dec",
+          "metrics": {
+            "field_count": 2,
+            "method_count": 2,
+            "length_lines": 17,
+            "has_docstring": true,
+            "is_public": false,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 2
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "D8F2-D5B6-7A42-E1A7",
+          "children": [
+            {
+              "kind": "function",
+              "name": "sigma_shell::test::Listening::Listening",
+              "path": "host_tests/sigma_shell/sigma_socket_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                26,
+                30
+              ],
+              "sha256": "177b322fb57f58badea3009fdf509d1eba716f84d57fef5cebc27012748f5e51",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 5,
+                "max_line_width": 64,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "AD9F-A550-91DB-DF49",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "sigma_shell::test::Listening::accepted",
+              "path": "host_tests/sigma_shell/sigma_socket_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                33,
+                37
+              ],
+              "sha256": "67c136b0d9a589a652485a5d3d8391d1b23894245f68395b6dbf6cd1910db9f2",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 5,
+                "max_line_width": 47,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "6D63-A92B-9EF7-5370",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "function",
+          "name": "sigma_shell::test::TEST(SocketHandle,HoldsNothingByDefaultAndMovesItsSocket)",
+          "path": "host_tests/sigma_shell/sigma_socket_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            43,
+            51
+          ],
+          "sha256": "620b5dfb0752f2f116f7b77eaaf8270ddb7f8792af5251aa02fc89d1d435a858",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 9,
+            "max_line_width": 68,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "5C46-05A3-0A71-4D40",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "sigma_shell::test::TEST(SigmaListener,RefusesConnectionsOnceClosed)",
+          "path": "host_tests/sigma_shell/sigma_socket_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            53,
+            62
+          ],
+          "sha256": "58d66d7403694e0c934717adb99ab6b0f7db519b7db0b89fd659bb46d12fac6c",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 10,
+            "max_line_width": 55,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "09C3-D813-ECF7-77CF",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "sigma_shell::test::TEST(SigmaListener,GivesNothingWhileNobodyComes)",
+          "path": "host_tests/sigma_shell/sigma_socket_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            64,
+            70
+          ],
+          "sha256": "e8fbb88d52bb55616f6452a365ea4cd0fc7e5254d88f757b1747b72e38abd54a",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 7,
+            "max_line_width": 54,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "B39D-0BDA-7083-EA05",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "sigma_shell::test::TEST(SigmaListener,FailsOnAPortAlreadyTaken)",
+          "path": "host_tests/sigma_shell/sigma_socket_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            72,
+            77
+          ],
+          "sha256": "262a066ad7801940b2f1e75d3548c3ab1e4ed438bc88f482a8f2f5b18ed37cca",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 6,
+            "max_line_width": 71,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "3E3F-3790-6D81-236C",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "sigma_shell::test::TEST(SigmaConnection,CarriesBytesBothWaysAndTellsTheEnd)",
+          "path": "host_tests/sigma_shell/sigma_socket_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            79,
+            98
+          ],
+          "sha256": "16622885005944f527d2e90709c8e359b3ae1ca916d1ba6eebfeee68849fde37",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 20,
+            "max_line_width": 67,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 4,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "1C0C-1F6B-0047-8B48",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "sigma_shell::test::LiveRig",
+          "path": "host_tests/sigma_shell/sigma_socket_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            101,
+            105
+          ],
+          "sha256": "af7945c1195a3f98758d83f1a95ca54c5f879963efccc26d28b0c1344565b57c",
+          "metrics": {
+            "field_count": 3,
+            "method_count": 0,
+            "length_lines": 5,
+            "has_docstring": true,
+            "is_public": false,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "F14F-ACA3-78C0-245A",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "sigma_shell::test::TEST(SigmaBridgeOverSockets,AnswersAReadOfItsPeer)",
+          "path": "host_tests/sigma_shell/sigma_socket_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            107,
+            122
+          ],
+          "sha256": "82aca08553aae8166203a9e05e4c407634fe36b0157654bf38492ea89aa07de3",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 16,
+            "max_line_width": 66,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 4,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "D724-8956-F8EA-5E8D",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "host_tests/sigma_shell/sigma_task_tests.cpp",
+      "path": "host_tests/sigma_shell/sigma_task_tests.cpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        30
+      ],
+      "sha256": "7208a3f9f226a7639e9799c01c1ece2818539d1c4c557cb81c849ececfbc4195",
+      "metrics": {
+        "length_lines": 30,
+        "max_line_width": 74,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "08AE-EFA9-27F3-5483",
+      "children": [
+        {
+          "kind": "function",
+          "name": "sigma_shell::TEST",
+          "path": "host_tests/sigma_shell/sigma_task_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            16,
+            27
+          ],
+          "sha256": "370828190da972bc18cee4216f748765c29920325e3fb36e9f7f07cb2fae0f95",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 12,
+            "max_line_width": 74,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 5,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "F4F8-0565-0D90-9751",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "host_tests/storage_core/eeprom24_test_constants.hpp",
       "path": "host_tests/storage_core/eeprom24_test_constants.hpp",
       "language": "cpp",
@@ -229794,5 +231687,5 @@
       ]
     }
   ],
-  "certificate_id": "30DA-D8EF-A987-2FA4"
+  "certificate_id": "AB94-BAA3-F29F-2271"
 }

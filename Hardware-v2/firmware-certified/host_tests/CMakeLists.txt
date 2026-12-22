@@ -1463,3 +1463,24 @@ add_executable(station_tune_endpoint_tests
 target_link_libraries(station_tune_endpoint_tests PRIVATE net_api
   GTest::gtest_main)
 add_test(NAME station_tune_endpoint_tests COMMAND station_tune_endpoint_tests)
+
+# ---- sigma_shell: sockets of the SigmaStudio+ bridge ----
+add_library(sigma_shell
+  ../components/sigma_shell/src/lwip_sigma_connection.cpp
+  ../components/sigma_shell/src/lwip_sigma_listener.cpp
+  ../components/sigma_shell/src/sigma_task.cpp
+  ../components/sigma_shell/src/socket_handle.cpp)
+target_include_directories(sigma_shell PUBLIC
+  ../components/sigma_shell/include
+  ../components/boot_shell/include)
+target_link_libraries(sigma_shell PUBLIC dsp_core)
+
+add_executable(sigma_shell_tests
+  sigma_shell/sigma_socket_tests.cpp
+  sigma_shell/sigma_task_tests.cpp)
+target_include_directories(sigma_shell_tests PRIVATE
+  ${CMAKE_CURRENT_SOURCE_DIR}
+  ${CMAKE_CURRENT_SOURCE_DIR}/dsp_core)
+target_link_libraries(sigma_shell_tests PRIVATE sigma_shell boot_shell_fakes
+  GTest::gtest_main)
+add_test(NAME sigma_shell_tests COMMAND sigma_shell_tests)
