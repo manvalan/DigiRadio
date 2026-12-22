@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E527-54AE-4AC2-5967
+// uses-cert: stamp-file GOLD 1E84-BF46-876B-12FB
 /// @file
 /// The fixed list of the peripheral checks, their names and the sizes of a
 /// reading. This file holds values only. The Wi-Fi is not listed: it is a
@@ -12,7 +12,8 @@
 
 namespace diag {
 
-/// Every peripheral the board must check before an image is confirmed.
+/// Every peripheral the board checks; CheckRole says which of them must
+/// pass before an image is confirmed.
 /// FlashU7 sits on the NVSPI of the Si4684: the radio service registers it
 /// and reads it through the tuner, read only and only with the analog domain
 /// powered; with the domain off it is NotRun.
@@ -30,6 +31,10 @@ enum class PeripheralCheck {
     Battery
 };
 
+/// What a check weighs on the confirm of an image. A Required one must
+/// pass; an Informative one is only reported, with its true outcome.
+enum class CheckRole { Required, Informative };
+
 /// Number of expected checks. Changing the list must change this value too.
 inline constexpr std::size_t kPeripheralCheckCount = 11;
 
@@ -45,6 +50,17 @@ inline constexpr std::array kExpectedChecks = {
 
 static_assert(kExpectedChecks.size() == kPeripheralCheckCount,
               "a check was added or removed: review the list");
+
+/// Role of each check, indexed by PeripheralCheck. Only FlashU7 is
+/// Informative: the radio does not use U7.
+inline constexpr std::array<CheckRole, kPeripheralCheckCount>
+    kPeripheralCheckRoles = {
+        CheckRole::Required, CheckRole::Required,
+        CheckRole::Required, CheckRole::Informative,
+        CheckRole::Required, CheckRole::Required,
+        CheckRole::Required, CheckRole::Required,
+        CheckRole::Required, CheckRole::Required,
+        CheckRole::Required};
 
 /// Name of the charger check.
 inline constexpr char kChargerName[] = "charger";

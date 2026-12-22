@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FC62-06FB-4324-1637
+// uses-cert: stamp-file GOLD 737A-7F77-5781-8195
 /// @file
 /// Adds the peripheral checks to the boot self-test, so that the confirm
 /// policy waits for them without being changed.
@@ -12,6 +12,8 @@
 namespace diag {
 
 /// What the confirm policy is told about the peripherals.
+///
+/// Only Required checks reach the outcome told here.
 ///
 /// A refused registration is a defect of the firmware, so it is Failed and
 /// the image is rejected. A failed peripheral is told as NotRun, which holds

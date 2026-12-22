@@ -1,9 +1,11 @@
-// uses-cert: stamp-file GOLD 6B7E-0334-4D31-3376
+// uses-cert: stamp-file GOLD 112A-AA41-BF1A-03F8
 /// @file
 /// Host tests of the checks expected at one start.
 
 #include <algorithm>
 #include <cstddef>
+#include <iterator>
+#include <vector>
 
 #include <gtest/gtest.h>
 
@@ -23,6 +25,19 @@ bool needsBattery(PeripheralCheck check)
 {
     return check == PeripheralCheck::Gauge ||
            check == PeripheralCheck::Battery;
+}
+
+/// The checks of this start that hold the confirm back, in list order.
+// uses-cert: stamp GOLD CDDC-BD17-DBF9-6F7A
+std::vector<PeripheralCheck> blockingChecks(BatteryFitted fitted)
+{
+    const auto expected = diag::expectedChecks(fitted);
+    std::vector<PeripheralCheck> blocking;
+    std::ranges::copy_if(diag::kExpectedChecks,
+                         std::back_inserter(blocking), [&](auto check) {
+                             return expected.blocksConfirm(check);
+                         });
+    return blocking;
 }
 
 }  // namespace
@@ -76,17 +91,48 @@ TEST(ExpectedRegistry, ANotExpectedCheckIsTakenButNeverReadNorListed)
         views, [](const auto& view) { return view.name == "gauge"; }));
 }
 
-/// With and without a battery, every expected check holds the summary back.
-// uses-cert: stamp GOLD D247-8E23-DFCE-5751
+/// With and without a battery, every required check holds the summary back.
+// uses-cert: stamp GOLD 96F3-771B-DE6F-A384
 TEST(ExpectedRegistry, EveryExpectedCheckStillBlocks)
 {
     for (const auto battery : {BatteryFitted::No, BatteryFitted::Yes}) {
         for (const auto check : diag::kExpectedChecks) {
             diag_test::FilledRegistry filled{
                 static_cast<std::size_t>(check), battery};
-            const bool expected = filled.registry.expects(check);
+            const bool blocks = filled.registry.expects(check) &&
+                                check != PeripheralCheck::FlashU7;
             EXPECT_EQ(filled.registry.summary(),
-                      expected ? Outcome::NotRun : Outcome::Passed);
+                      blocks ? Outcome::NotRun : Outcome::Passed);
         }
     }
+}
+
+/// The required checks, written out: a check cannot stop blocking, nor U7
+/// start to, without this list changing.
+// uses-cert: stamp GOLD 7175-63F8-1407-C12E
+TEST(ExpectedChecks, TheRequiredChecksAreExactlyThese)
+{
+    using enum PeripheralCheck;
+    EXPECT_EQ(blockingChecks(BatteryFitted::Yes),
+              (std::vector<PeripheralCheck>{
+                  Charger, Gauge, FlashU3, Eui64, Dsp, Radio, Bt,
+                  Si4684Store, AnalogGate, Battery}));
+    EXPECT_EQ(blockingChecks(BatteryFitted::No),
+              (std::vector<PeripheralCheck>{Charger, FlashU3, Eui64, Dsp,
+                                            Radio, Bt, Si4684Store,
+                                            AnalogGate}));
+}
+
+/// U7 stays expected, so it is still read and reported.
+// uses-cert: stamp GOLD E19D-5528-5E56-FA16
+TEST(ExpectedChecks, OnlyFlashU7IsInformative)
+{
+    const auto expected = diag_test::allExpected();
+    for (const auto check : diag::kExpectedChecks) {
+        EXPECT_EQ(expected.roleOf(check),
+                  check == PeripheralCheck::FlashU7
+                      ? diag::CheckRole::Informative
+                      : diag::CheckRole::Required);
+    }
+    EXPECT_TRUE(expected.contains(PeripheralCheck::FlashU7));
 }
