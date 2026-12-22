@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C180-BCCD-60FE-1D32
+// uses-cert: stamp-file GOLD B6EF-00B1-7662-6F11
 /// @file
 /// Entry point of the JSON reader: the limits of a whole body.
 
@@ -29,10 +29,11 @@ std::expected<JsonObject, ApiError> wholeObject(
 
 }  // namespace
 
-// uses-cert: stamp GOLD F6AE-818C-791C-AA38
-std::expected<JsonObject, ApiError> JsonReader::parse(std::string_view text)
+// uses-cert: stamp GOLD 8718-4940-560C-2281
+std::expected<JsonObject, ApiError> JsonReader::parse(
+    std::string_view text, core::Size<core::bytes> limit)
 {
-    if (boot::byteSize(text.size()) > kMaxBodyBytes) {
+    if (boot::byteSize(text.size()) > limit) {
         return std::unexpected(ApiError::TooLarge);
     }
     JsonCursor cursor(text);

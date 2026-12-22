@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DE27-C6CB-5100-8327
+// uses-cert: stamp-file GOLD CC45-CDCC-D4FF-05E8
 /// @file
 /// The routes of the application API: path, method and the command each one
 /// needs. The static checks keep a GET from ever changing state.
@@ -9,14 +9,16 @@
 #include <span>
 #include <string_view>
 
+#include "api/api_constants.hpp"
 #include "api/route_paths.hpp"
 #include "boot/http_types.hpp"
 #include "commands/command_rules.hpp"
+#include "core/quantity.hpp"
 
 namespace api {
 
 /// One route of the application API.
-// uses-cert: stamp GOLD A72D-7B96-226C-6FAE
+// uses-cert: stamp GOLD A5CA-EC12-9AA1-52D2
 struct ApiRoute {
     /// Path served; a string with static storage.
     const char* path;
@@ -24,42 +26,48 @@ struct ApiRoute {
     boot::HttpMethod method;
     /// Command the endpoint of the route asks the registry about.
     commands::CommandId command;
+    /// Longest request body the route accepts; a longer one is 413.
+    core::Size<core::bytes> maxBody = kDefaultBodyBytes;
 };
 
 /// The routes, in the order they are registered.
 constexpr std::array<ApiRoute, kApiRouteCount> kApiRouteTable{{
-    {kTunerStatusPath, boot::HttpMethod::Get, commands::CommandId::RadioRead},
+    {kTunerStatusPath, boot::HttpMethod::Get,
+     commands::CommandId::RadioRead, kMaxBodyBytes},
     {kTunerServicesPath, boot::HttpMethod::Get,
-     commands::CommandId::RadioRead},
+     commands::CommandId::RadioRead, kMaxBodyBytes},
     {kTunerTunePath, boot::HttpMethod::Post,
-     commands::CommandId::RadioControl},
+     commands::CommandId::RadioControl, kMaxBodyBytes},
     {kTunerPlayPath, boot::HttpMethod::Post,
-     commands::CommandId::RadioControl},
+     commands::CommandId::RadioControl, kMaxBodyBytes},
     {kTunerSeekPath, boot::HttpMethod::Post,
-     commands::CommandId::RadioControl},
+     commands::CommandId::RadioControl, kMaxBodyBytes},
     {kAudioProfilePath, boot::HttpMethod::Get,
-     commands::CommandId::AudioRead},
+     commands::CommandId::AudioRead, kProfileBodyBytes},
     {kAudioProfilePath, boot::HttpMethod::Put,
-     commands::CommandId::AudioWrite},
+     commands::CommandId::AudioWrite, kProfileBodyBytes},
     {kStationsPath, boot::HttpMethod::Get,
-     commands::CommandId::StationsRead},
+     commands::CommandId::StationsRead, kMaxBodyBytes},
     {kStationsPath, boot::HttpMethod::Post,
-     commands::CommandId::StationsWrite},
+     commands::CommandId::StationsWrite, kMaxBodyBytes},
     {kStationsRemovePath, boot::HttpMethod::Post,
-     commands::CommandId::StationsWrite},
+     commands::CommandId::StationsWrite, kMaxBodyBytes},
     {kStationsReorderPath, boot::HttpMethod::Post,
-     commands::CommandId::StationsWrite},
+     commands::CommandId::StationsWrite, kMaxBodyBytes},
     {kStationsResetPath, boot::HttpMethod::Post,
-     commands::CommandId::StationsWrite},
+     commands::CommandId::StationsWrite, kMaxBodyBytes},
     {kStationsTunePath, boot::HttpMethod::Post,
-     commands::CommandId::RadioControl},
-    {kDiagPath, boot::HttpMethod::Get, commands::CommandId::Diag},
-    {kAnalogOnPath, boot::HttpMethod::Post, commands::CommandId::AnalogOn},
-    {kAnalogOffPath, boot::HttpMethod::Post, commands::CommandId::AnalogOff},
+     commands::CommandId::RadioControl, kMaxBodyBytes},
+    {kDiagPath, boot::HttpMethod::Get,
+     commands::CommandId::Diag, kMaxBodyBytes},
+    {kAnalogOnPath, boot::HttpMethod::Post,
+     commands::CommandId::AnalogOn, kMaxBodyBytes},
+    {kAnalogOffPath, boot::HttpMethod::Post,
+     commands::CommandId::AnalogOff, kMaxBodyBytes},
     {kAnalogAutoOnPath, boot::HttpMethod::Post,
-     commands::CommandId::AnalogAutoOn},
+     commands::CommandId::AnalogAutoOn, kMaxBodyBytes},
     {kAnalogAutoOffPath, boot::HttpMethod::Post,
-     commands::CommandId::AnalogAutoOff},
+     commands::CommandId::AnalogAutoOff, kMaxBodyBytes},
 }};
 
 /// True when every GET row has a command that changes nothing. A command

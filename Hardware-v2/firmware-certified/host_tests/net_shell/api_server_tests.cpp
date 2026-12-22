@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 09A6-38BC-D689-1F43
+// uses-cert: stamp-file GOLD E3E3-1550-364F-2494
 /// @file
 /// ApiServer over the fake HTTP seam.
 #include <gtest/gtest.h>
@@ -322,6 +322,34 @@ TEST_F(ApiServerTest, ABodyOverTheApiLimitIsRefused)
 
     ASSERT_TRUE(status.has_value());
     EXPECT_EQ(*status, boot::kHttpStatusPayloadTooLarge);
+}
+
+// uses-cert: stamp GOLD FF43-C8BE-7E40-43FB
+TEST_F(ApiServerTest, EveryRouteTakesABodyExactlyAtItsLimit)
+{
+    ASSERT_TRUE(server_.start().has_value());
+
+    for (const api::ApiRoute& route : api::kApiRouteTable) {
+        const std::string body(route.maxBody.value(), ' ');
+        EXPECT_NE(send(route, body), boot::kHttpStatusPayloadTooLarge)
+            << route.path;
+    }
+}
+
+// uses-cert: stamp GOLD C364-B785-52C0-70A5
+TEST_F(ApiServerTest, EveryRouteRefusesABodyOneByteOverItsLimit)
+{
+    ASSERT_TRUE(server_.start().has_value());
+
+    for (const api::ApiRoute& route : api::kApiRouteTable) {
+        FakeHttpExchange exchange{
+            std::string(route.maxBody.value() + 1, ' ')};
+        static_cast<void>(
+            http_.deliver(route.method, route.path, exchange));
+        EXPECT_EQ(exchange.state.replyStatus,
+                  boot::kHttpStatusPayloadTooLarge) << route.path;
+        EXPECT_EQ(exchange.state.replyBody, R"({"error":"body_too_large"})");
+    }
 }
 
 // uses-cert: stamp GOLD 8F64-1768-F4A4-12F2

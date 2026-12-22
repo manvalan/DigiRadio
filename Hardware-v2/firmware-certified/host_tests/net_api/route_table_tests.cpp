@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4CDD-1B80-5648-F226
+// uses-cert: stamp-file GOLD 0740-C2B1-D69F-74A1
 /// @file
 /// The checks of the route table, on tables that break them.
 #include <gtest/gtest.h>
@@ -90,4 +90,21 @@ TEST(RouteTable, ADeleteThatChangesStateIsAcceptedAsAWrite)
 
     EXPECT_TRUE(api::getRoutesReadOnly(routes));
     EXPECT_TRUE(api::routesUnique(routes));
+}
+
+// uses-cert: stamp GOLD 9D5B-C8B3-85F4-AF01
+TEST(RouteTable, ARowThatStatesNoBodyLimitTakesTheDefault)
+{
+    constexpr ApiRoute route{"/api/x", HttpMethod::Post,
+                             CommandId::RadioControl};
+
+    EXPECT_EQ(route.maxBody, api::kDefaultBodyBytes);
+}
+
+// uses-cert: stamp GOLD 1891-32E0-7F50-533C
+TEST(RouteTable, TheRowsOfTheAppKeepTheLimitTheyHad)
+{
+    for (const ApiRoute& route : api::kApiRouteTable) {
+        EXPECT_EQ(route.maxBody, api::kMaxBodyBytes) << route.path;
+    }
 }

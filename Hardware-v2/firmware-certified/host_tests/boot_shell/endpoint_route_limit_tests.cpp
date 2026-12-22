@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D087-F567-220E-256F
+// uses-cert: stamp-file GOLD 2C62-4346-CB08-06B6
 /// @file
 /// The body limit of an EndpointRoute.
 #include <gtest/gtest.h>
@@ -51,4 +51,13 @@ TEST(EndpointRouteLimit, RefusesABodyOverItsOwnLimit)
     EXPECT_EQ(putStatus(endpoint, kDefaultLimit + 2),
               boot::kHttpStatusPayloadTooLarge);
     EXPECT_EQ(endpoint.log->count, 0);
+}
+
+// uses-cert: stamp GOLD B01D-62B2-A637-4CB6
+TEST(EndpointRouteLimit, ARequestWithoutABodyStillReachesTheEndpoint)
+{
+    boot_shell_test::FakeEndpoint endpoint;
+
+    EXPECT_EQ(putStatus(endpoint, 0), boot::kHttpStatusOk);
+    EXPECT_EQ(endpoint.log->count, 1);
 }

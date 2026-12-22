@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 995D-9070-8576-7D82
+// uses-cert: stamp-file GOLD 68FD-0A65-1C1C-2530
 /// @file
 /// Values used only by the net_api host tests.
 #pragma once
@@ -17,6 +17,12 @@ constexpr std::size_t kMostMembers = 32;
 
 /// Bytes of the largest body that is still accepted.
 constexpr std::size_t kLargestBody = 2048;
+
+/// A route limit above the largest body of the reader's default.
+constexpr std::size_t kLargeBodyLimit = 4096;
+
+/// A route limit below the reader's default.
+constexpr std::size_t kSmallBodyLimit = 512;
 
 /// A whole negative number.
 constexpr std::int64_t kNegativeWhole = -42;

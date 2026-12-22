@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4EFC-C18A-3EBC-AFAF
+// uses-cert: stamp-file GOLD 2541-821E-4A60-F0A0
 /// @file
 /// One endpoint route per table row, registered in table order.
 
@@ -10,7 +10,6 @@
 #include <expected>
 #include <utility>
 
-#include "api/api_constants.hpp"
 
 namespace net_shell {
 
@@ -40,13 +39,14 @@ RowEndpoints inRowOrder(const ApiEndpoints& endpoints)
 
 /// Builds the route of each row over its endpoint.
 template <std::size_t... Row>
-// uses-cert: stamp GOLD 8B55-ED63-6BB3-FD59
+// uses-cert: stamp GOLD 40C2-F07F-76A9-C93A
 std::array<boot_shell::EndpointRoute, api::kApiRouteCount> makeRoutes(
     const RowEndpoints& endpoints, std::index_sequence<Row...>)
 {
     return {boot_shell::EndpointRoute(
         *endpoints[Row], api::kApiRouteTable[Row].method,
-        api::kApiRouteTable[Row].path, api::kMaxBodyBytes)...};
+        api::kApiRouteTable[Row].path,
+        api::kApiRouteTable[Row].maxBody)...};
 }
 
 }  // namespace
