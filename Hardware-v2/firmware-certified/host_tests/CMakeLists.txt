@@ -15,7 +15,9 @@ add_library(core
   ../components/core/src/identity.cpp
   ../components/core/src/firmware_version.cpp
   ../components/core/src/crc32.cpp
-  ../components/core/src/little_endian.cpp)
+  ../components/core/src/little_endian.cpp
+  ../components/core/src/eq_stage.cpp
+  ../components/core/src/sound_profile.cpp)
 target_include_directories(core PUBLIC ../components/core/include)
 
 add_executable(core_tests core_tests.cpp)
@@ -787,6 +789,7 @@ add_test(NAME probe_http_tests COMMAND probe_http_tests)
 add_library(power_core
   ../components/power_core/src/charge_limit.cpp
   ../components/power_core/src/bq25896.cpp
+  ../components/power_core/src/charge_keeper.cpp
   ../components/power_core/src/charger_status.cpp
   ../components/power_core/src/max17048.cpp
   ../components/power_core/src/power_alert.cpp
@@ -813,6 +816,12 @@ add_executable(bq25896_tests power_core/bq25896_tests.cpp)
 target_include_directories(bq25896_tests PRIVATE platform_core)
 target_link_libraries(bq25896_tests PRIVATE power_core GTest::gtest_main)
 add_test(NAME bq25896_tests COMMAND bq25896_tests)
+
+add_executable(charge_keeper_tests power_core/charge_keeper_tests.cpp)
+target_include_directories(charge_keeper_tests PRIVATE platform_core)
+target_link_libraries(charge_keeper_tests PRIVATE power_core
+  GTest::gtest_main)
+add_test(NAME charge_keeper_tests COMMAND charge_keeper_tests)
 
 add_executable(charger_status_tests power_core/charger_status_tests.cpp)
 target_include_directories(charger_status_tests PRIVATE platform_core)
@@ -1538,7 +1547,8 @@ target_link_libraries(analog_control_tests PRIVATE power_core GTest::gtest_main)
 add_test(NAME analog_control_tests COMMAND analog_control_tests)
 
 add_executable(command_dispatcher_tests commands/command_dispatcher_tests.cpp)
-target_include_directories(command_dispatcher_tests PRIVATE platform_core)
+target_include_directories(command_dispatcher_tests PRIVATE platform_core
+  power_core)
 target_link_libraries(command_dispatcher_tests PRIVATE commands
   GTest::gtest_main)
 add_test(NAME command_dispatcher_tests COMMAND command_dispatcher_tests)
@@ -1552,7 +1562,8 @@ target_link_libraries(analog_auto_policy_tests PRIVATE commands
 add_test(NAME analog_auto_policy_tests COMMAND analog_auto_policy_tests)
 
 add_library(power_shell_logic
-  ../components/power_shell/src/nvs_analog_preference.cpp)
+  ../components/power_shell/src/nvs_analog_preference.cpp
+  ../components/power_shell/src/nvs_battery_fitment.cpp)
 target_include_directories(power_shell_logic PUBLIC
   ../components/power_shell/include)
 target_link_libraries(power_shell_logic PUBLIC power_core boot_shell_logic)
@@ -1565,6 +1576,15 @@ target_link_libraries(nvs_analog_preference_tests PRIVATE power_shell_logic
   boot_shell_fakes GTest::gtest_main)
 add_test(NAME nvs_analog_preference_tests
   COMMAND nvs_analog_preference_tests)
+
+add_executable(nvs_battery_fitment_tests
+  power_shell/nvs_battery_fitment_tests.cpp)
+target_include_directories(nvs_battery_fitment_tests PRIVATE platform_core
+  boot_shell power_core)
+target_link_libraries(nvs_battery_fitment_tests PRIVATE power_shell_logic
+  boot_shell_fakes GTest::gtest_main)
+add_test(NAME nvs_battery_fitment_tests
+  COMMAND nvs_battery_fitment_tests)
 
 add_executable(network_stack_tests boot_shell/network_stack_tests.cpp)
 target_link_libraries(network_stack_tests PRIVATE boot_shell_fakes
@@ -1843,3 +1863,53 @@ add_executable(clock_periodic_tests services_shell/clock_periodic_tests.cpp)
 target_link_libraries(clock_periodic_tests PRIVATE svc_clock_shell
   GTest::gtest_main)
 add_test(NAME clock_periodic_tests COMMAND clock_periodic_tests)
+# ---- sound profiles (10.14) -------------------------------------------
+add_executable(sound_profile_tests core/sound_profile_tests.cpp)
+target_link_libraries(sound_profile_tests PRIVATE core GTest::gtest_main)
+add_test(NAME sound_profile_tests COMMAND sound_profile_tests)
+
+add_library(svc_profiles
+  ../components/services/src/profiled_source.cpp
+  ../components/services/src/profile_set.cpp
+  ../components/services/src/profile_codec.cpp
+  ../components/services/src/profile_book.cpp
+  ../components/services/src/profile_applier.cpp
+  ../components/services/src/profile_patch.cpp
+  ../components/services/src/profile_editing.cpp)
+target_include_directories(svc_profiles PUBLIC ../components/services/include)
+target_link_libraries(svc_profiles PUBLIC core)
+
+add_executable(profile_codec_tests services/profile_codec_tests.cpp)
+target_link_libraries(profile_codec_tests PRIVATE svc_profiles
+  GTest::gtest_main)
+add_test(NAME profile_codec_tests COMMAND profile_codec_tests)
+
+add_executable(profile_book_tests services/profile_book_tests.cpp)
+target_link_libraries(profile_book_tests PRIVATE svc_profiles
+  GTest::gtest_main)
+add_test(NAME profile_book_tests COMMAND profile_book_tests)
+
+add_executable(source_profile_tests services/source_profile_tests.cpp)
+target_link_libraries(source_profile_tests PRIVATE svc_source
+  GTest::gtest_main)
+add_test(NAME source_profile_tests COMMAND source_profile_tests)
+
+add_executable(profile_applier_tests services/profile_applier_tests.cpp)
+target_link_libraries(profile_applier_tests PRIVATE svc_profiles svc_source
+  GTest::gtest_main)
+add_test(NAME profile_applier_tests COMMAND profile_applier_tests)
+
+add_executable(profile_editing_tests services/profile_editing_tests.cpp)
+target_link_libraries(profile_editing_tests PRIVATE svc_profiles svc_source
+  GTest::gtest_main)
+add_test(NAME profile_editing_tests COMMAND profile_editing_tests)
+
+add_executable(profile_shell_tests
+  services_shell/profile_shell_tests.cpp
+  ../components/services_shell/src/profile_ticker.cpp
+  ../components/services_shell/src/profile_health_section.cpp)
+target_include_directories(profile_shell_tests PRIVATE
+  ../components/services_shell/include services)
+target_link_libraries(profile_shell_tests PRIVATE svc_profiles svc_source
+  boot_core GTest::gtest_main)
+add_test(NAME profile_shell_tests COMMAND profile_shell_tests)

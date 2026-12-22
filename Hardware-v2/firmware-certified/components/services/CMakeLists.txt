@@ -41,5 +41,14 @@ list(APPEND srcs "src/rome_time.cpp"
 # Migration of the legacy station list (10.8-P1).
 list(APPEND srcs "src/utf8_text.cpp" "src/legacy_text.cpp" "src/legacy_station_json.cpp" "src/legacy_stations_codec.cpp" "src/legacy_station_reader.cpp" "src/legacy_list_split.cpp" "src/station_migration.cpp")
 
+# Sound profiles (10.14).
+list(APPEND srcs "src/profiled_source.cpp"
+     "src/profile_set.cpp"
+     "src/profile_codec.cpp"
+     "src/profile_book.cpp"
+     "src/profile_applier.cpp"
+     "src/profile_patch.cpp"
+     "src/profile_editing.cpp")
+
 idf_component_register(SRCS ${srcs} INCLUDE_DIRS "include"
                        REQUIRES core radio_core)
