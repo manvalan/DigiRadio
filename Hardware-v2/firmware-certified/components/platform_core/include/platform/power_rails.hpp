@@ -1,10 +1,10 @@
-// uses-cert: stamp-file GOLD 1B47-16D3-93F2-ECC6
+// uses-cert: stamp-file GOLD 4957-49F6-33CC-13EF
 /// @file
 /// Switch of the analog power domain of the board.
 #pragma once
 
+#include <atomic>
 #include <cstdint>
-#include <optional>
 
 #include "platform/explicit_command.hpp"
 #include "platform/gpio_pin.hpp"
@@ -18,7 +18,10 @@ class AnalogGate;
 /// and the BT1058. The domain goes on only on a person's command and is
 /// switched only through AnalogGate, which floats the analog pins in order
 /// and refuses to power on during an OTA.
-// uses-cert: stamp GOLD 601C-61E9-1F2E-E812
+///
+/// The gate switches it under its lock, one command at a time; any task may
+/// read the state meanwhile.
+// uses-cert: stamp GOLD 6341-CBE0-C069-155A
 class PowerRails {
 public:
     /// Takes the enable line without touching it; the state is off. Call
@@ -32,7 +35,10 @@ public:
     [[nodiscard]] bool analogEnabled() const noexcept;
 
     /// True once the domain has been on for kAnalogSettleMs. The clock may
-    /// wrap between the two readings.
+    /// wrap between the two readings. A reading taken before power-on is not
+    /// settled. Once a query has seen the domain settled, it stays so until
+    /// the power goes off, however far the clock goes; the query remembers
+    /// this in an idempotent cache that no caller can tell apart.
     [[nodiscard]] bool settled(std::uint32_t nowMs) const noexcept;
 
 private:
@@ -54,8 +60,14 @@ private:
     [[nodiscard]] PlatformStatus disableAnalog();
 
     IGpioPin& enablePin_;
-    /// Clock reading when the domain went on; empty while it is off.
-    std::optional<std::uint32_t> onSinceMs_;
+    /// Counts the switches: odd while the domain is on. Published after
+    /// onSinceMs_, so a reader that sees a power-on also sees its time.
+    std::atomic<std::uint32_t> epoch_{0};
+    /// Clock reading of the latest power-on.
+    std::atomic<std::uint32_t> onSinceMs_{0};
+    /// The latest epoch a query saw settled. It names the power-on, so a
+    /// late writer cannot mark a newer one as settled.
+    mutable std::atomic<std::uint32_t> settledEpoch_{0};
 };
 
 }  // namespace platform
