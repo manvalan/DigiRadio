@@ -1184,16 +1184,24 @@ esp_err_t handleMemU3(httpd_req_t* req)
 std::string gU7Log = "not run";
 std::uint16_t gU7ClockKHz = 0;
 
+std::uint32_t gU7HoldSec = 0;
+
 void u7Task(void* /*arg*/)
 {
     gU7Log = "running\n";
-    gU7Log = board_v2::u7Probe(gU7ClockKHz);
+    gU7Log = gU7HoldSec != 0
+                 ? board_v2::u7Hold(gU7HoldSec * 1000U)
+                 : board_v2::u7Probe(gU7ClockKHz);
     ESP_LOGI(kTag, "U7 probe:\n%s", gU7Log.c_str());
     gLongBusy = false;
     vTaskDelete(nullptr);
 }
 
-/** GET /api/mem/u7?khz=N — U7 read only through the Si4684 (analog on). */
+/**
+ * GET /api/mem/u7?khz=N — U7 read only through the Si4684 (analog on).
+ * GET /api/mem/u7?hold=S — Si4684 patched and idle for S s, for a meter on
+ * U7 pins 1 (NVSSB) and 6 (NVSCLK), both idle high in SPI mode 3.
+ */
 esp_err_t handleMemU7(httpd_req_t* req)
 {
     if (!gAnalogOn) {
@@ -1205,9 +1213,15 @@ esp_err_t handleMemU7(httpd_req_t* req)
     char query[32] = {};
     char value[8] = {};
     gU7ClockKHz = 0;
-    if (httpd_req_get_url_query_str(req, query, sizeof(query)) == ESP_OK
-        && httpd_query_key_value(query, "khz", value, sizeof(value)) == ESP_OK) {
-        gU7ClockKHz = static_cast<std::uint16_t>(std::clamp(std::atoi(value), 3000, 40000));
+    gU7HoldSec = 0;
+    if (httpd_req_get_url_query_str(req, query, sizeof(query)) == ESP_OK) {
+        if (httpd_query_key_value(query, "khz", value, sizeof(value)) == ESP_OK) {
+            gU7ClockKHz = static_cast<std::uint16_t>(std::clamp(std::atoi(value), 3000, 40000));
+        }
+        // hold=S: no flash subcommand, Si4684 patched and idle for S s.
+        if (httpd_query_key_value(query, "hold", value, sizeof(value)) == ESP_OK) {
+            gU7HoldSec = static_cast<std::uint32_t>(std::clamp(std::atoi(value), 5, 120));
+        }
     }
     gLongBusy = true;
     (void)xTaskCreate(u7Task, "u7_probe", 12288, nullptr, 4, nullptr);

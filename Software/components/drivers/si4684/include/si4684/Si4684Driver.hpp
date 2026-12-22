@@ -147,6 +147,19 @@ public:
                                            std::uint32_t xtalFreqHz,
                                            std::uint16_t nvClockKHz);
 
+    /**
+     * @brief    holdPatched — patch the bootloader, then stay out of reset.
+     *
+     * @details  For a meter on U7 while the chip drives its NVSPI pins idle
+     *           (SPI mode 3: NVSSB and NVSCLK high). Sends no flash
+     *           subcommand. Puts the chip back in reset after holdMs.
+     * @return   Human-readable log.
+     */
+    [[nodiscard]] std::string holdPatched(std::uint8_t xtalIbias,
+                                          std::uint8_t xtalCtun,
+                                          std::uint32_t xtalFreqHz,
+                                          std::uint32_t holdMs);
+
     [[nodiscard]] std::expected<bool, Si4684Error> syncNvFlash(
         Si4684NvLayout layout, std::uint8_t xtalIbias, std::uint8_t xtalCtun,
         std::uint32_t xtalFreqHz);

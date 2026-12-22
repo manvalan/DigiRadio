@@ -1139,6 +1139,25 @@ std::string Si4684Driver::probeNvFlash(std::uint8_t xtalIbias,
     return log;
 }
 
+std::string Si4684Driver::holdPatched(std::uint8_t xtalIbias,
+                                      std::uint8_t xtalCtun,
+                                      std::uint32_t xtalFreqHz,
+                                      std::uint32_t holdMs)
+{
+    booted_ = false;
+    std::string log;
+    if (auto ready = powerUpAndPatch(xtalIbias, xtalCtun, xtalFreqHz); !ready) {
+        log = "patch FAILED: error " + std::to_string(static_cast<int>(ready.error())) + "\n";
+    } else {
+        log = "patched, out of reset for " + std::to_string(holdMs / 1000U)
+              + " s: measure U7 pins 1 and 6 now\n";
+        vTaskDelay(pdMS_TO_TICKS(holdMs));
+    }
+    gpio_set_level(static_cast<gpio_num_t>(pins_.rstbGpio), 0);
+    log += "Si4684 back in reset; no flash subcommand sent\n";
+    return log;
+}
+
 std::expected<bool, Si4684Error> Si4684Driver::syncNvFlash(
     Si4684NvLayout layout, std::uint8_t xtalIbias, std::uint8_t xtalCtun,
     std::uint32_t xtalFreqHz)

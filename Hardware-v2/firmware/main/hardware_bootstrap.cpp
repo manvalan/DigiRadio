@@ -1127,6 +1127,14 @@ std::string board_v2::u7Probe(std::uint16_t nvClockKHz)
     return hardware::gSi4684.probeNvFlash(72U, 0U, 19200000U, nvClockKHz);
 }
 
+std::string board_v2::u7Hold(std::uint32_t holdMs)
+{
+    if (!board_v2::initBuses()) {
+        return "SPI/I2C init failed\n";
+    }
+    return hardware::gSi4684.holdPatched(72U, 0U, 19200000U, holdMs);
+}
+
 std::string board_v2::eepromProbe()
 {
     if (!board_v2::initBuses()) {

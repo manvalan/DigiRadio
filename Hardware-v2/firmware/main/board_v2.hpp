@@ -165,6 +165,9 @@ void bootStep(const char* what);
  */
 [[nodiscard]] std::string u7Probe(std::uint16_t nvClockKHz);
 
+/** @brief u7Hold — Si4684 patched and out of reset for holdMs (U7 meter check). */
+[[nodiscard]] std::string u7Hold(std::uint32_t holdMs);
+
 /** @brief eepromProbe — read-only check of U14 through the writer program. */
 [[nodiscard]] std::string eepromProbe();
 
