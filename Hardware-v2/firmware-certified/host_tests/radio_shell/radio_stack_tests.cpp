@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 70D4-9859-7D9F-CB87
+// uses-cert: stamp-file GOLD 5EE1-9D99-3E77-3086
 /// @file
 /// Host tests of the whole radio over fakes of the board.
 
@@ -24,15 +24,15 @@ constexpr core::Instant<core::ms> kBoot{core::Delay<core::ms>{0}};
 }  // namespace
 
 /// With the analog side off a turn of the task uses no line and no bus.
-// uses-cert: stamp GOLD D63A-2978-8128-B398
+// uses-cert: stamp GOLD 4D52-0714-0850-303C
 TEST(RadioStack, AnalogOffTouchesNothing)
 {
     RadioStackRig rig;
     rig.stack.task().step();
     EXPECT_TRUE(rig.board.rstb.calls().empty());
     EXPECT_TRUE(rig.board.smode.calls().empty());
-    EXPECT_EQ(rig.board.spi.reopened, 0);
-    EXPECT_EQ(rig.board.spi.transfers, 0);
+    EXPECT_TRUE(rig.board.spi.host.calls.empty());
+    EXPECT_TRUE(rig.board.spi.host.frames.empty());
     EXPECT_EQ(rig.stack.health().health().analog, radio::AnalogSupply::Off);
 }
 
@@ -48,7 +48,7 @@ TEST(RadioStack, PublishesNoRdsAtStart)
 
 /// Powered by a person, a boot selects SPI, opens the bus and drives the
 /// chip; a mute chip is left in reset.
-// uses-cert: stamp GOLD A1C1-DFD5-1D58-7D17
+// uses-cert: stamp GOLD DD69-DC68-296F-4922
 TEST(RadioStack, BootsThroughTheGatedLines)
 {
     RadioStackRig rig;
@@ -61,8 +61,8 @@ TEST(RadioStack, BootsThroughTheGatedLines)
     EXPECT_FALSE(tuned.has_value());
     EXPECT_EQ(rig.board.smode.state(), FakeGpioPin::PinState::Output);
     EXPECT_EQ(rig.board.rstb.outputLevel(), radio::kRstbAsserted);
-    EXPECT_EQ(rig.board.spi.reopened, 1);
-    EXPECT_GT(rig.board.spi.transfers, 0);
+    EXPECT_EQ(rig.board.spi.host.count("init"), 1);
+    EXPECT_FALSE(rig.board.spi.host.frames.empty());
 }
 
 /// The task is supervised before it exists.
@@ -126,7 +126,7 @@ TEST(RadioStack, StartsFromTheLegacyRecordItIsGiven)
 }
 
 /// The following port stores through the seam of the board.
-// uses-cert: stamp GOLD 16E6-B7C5-DA44-078C
+// uses-cert: stamp GOLD 7AA7-3EE1-3081-37BD
 TEST(RadioStack, ServesFollowingFromItsStore)
 {
     RadioStackRig rig;
@@ -136,5 +136,5 @@ TEST(RadioStack, ServesFollowingFromItsStore)
 
     ASSERT_TRUE(rig.following.kept.has_value());
     EXPECT_EQ(rig.following.kept->follow, radio::AfFollow::Enabled);
-    EXPECT_EQ(rig.board.spi.transfers, 0);
+    EXPECT_TRUE(rig.board.spi.host.frames.empty());
 }

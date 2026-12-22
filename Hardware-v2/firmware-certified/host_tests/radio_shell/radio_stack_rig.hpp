@@ -1,18 +1,21 @@
-// uses-cert: stamp-file GOLD B46D-6F11-6D8D-9CB2
+// uses-cert: stamp-file GOLD 5A27-8028-A03C-629B
 /// @file
 /// A RadioStack over fakes of the board.
 #pragma once
 
 #include "../boot_shell/fake_timing_apis.hpp"
 #include "../platform_core/fake_gpio_pin.hpp"
+#include "../platform_core/fake_spi_host_api.hpp"
 #include "fake_analog_state.hpp"
 #include "fake_radio_signals.hpp"
-#include "fake_reopenable_spi.hpp"
 #include "fake_rtos_tick_api.hpp"
 #include "../radio_core/fake_af_store.hpp"
 #include "../radio_core/fake_radio_use.hpp"
 #include "../radio_core/fake_xtal_stores.hpp"
+#include "platform/shared_spi_bus.hpp"
+#include "platform/spi_constants.hpp"
 #include "radio/boot_constants.hpp"
+#include "radio_shell/radio_board_constants.hpp"
 #include "radio_shell/radio_stack.hpp"
 #include "radio_shell/radio_task_constants.hpp"
 #include "store_chip_api.hpp"
@@ -34,8 +37,51 @@ public:
     bool running = true;
 };
 
+/// The supply of the radio rig, as the owner of the bus sees it.
+// uses-cert: stamp GOLD 40A4-1449-450B-A722
+class RigPower final : public platform::IPowerEpochSource {
+public:
+    /// Over the analog side the test switches.
+    // uses-cert: stamp GOLD A6AA-D9C5-88FC-C447
+    explicit RigPower(const SetAnalog& analog) : analog_(analog) {}
+
+    /// What the test set.
+    // uses-cert: stamp GOLD 636F-6A23-DEBC-0356
+    [[nodiscard]] bool analogOn() const override { return analog_.on; }
+
+    /// The power-ons the test counted.
+    // uses-cert: stamp GOLD 2422-6EF6-9EFD-21B5
+    [[nodiscard]] core::PowerEpoch powerEpoch() const override
+    {
+        return analog_.cycles;
+    }
+
+private:
+    const SetAnalog& analog_;
+};
+
+/// The shared SPI host over its fake driver.
+// uses-cert: stamp GOLD FFE5-10B4-29FA-55C9
+struct RigSpi {
+    /// Over the analog side the test switches.
+    // uses-cert: stamp GOLD 44E1-AAA2-79F6-E8D0
+    explicit RigSpi(const SetAnalog& analog) : power(analog) {}
+
+    /// Driver of the host.
+    platform_test::FakeSpiHostApi host;
+    /// Supply seen by the owner of the host.
+    RigPower power;
+    /// Owner of the host.
+    platform::SharedSpiBus bus{
+        {host, power},
+        {platform::kSpiAudioPins,
+         {radio_shell::kRadioSpiDevice, radio_shell::kRadioSpiDevice}}};
+    /// SPI device of the tuner.
+    platform::SharedSpiDevice device{bus, platform::SpiAudioChip::Tuner};
+};
+
 /// Fakes of the lines of the chip and of the flash.
-// uses-cert: stamp GOLD BC44-70EC-1C8D-78EE
+// uses-cert: stamp GOLD 1AE3-BDC3-85FF-90E5
 struct RigBoard {
     /// Analog side, off until the test powers it.
     SetAnalog analog;
@@ -45,8 +91,8 @@ struct RigBoard {
     platform_test::FakeGpioPin smode;
     /// INTB.
     platform_test::FakeGpioPin intb;
-    /// SPI bus.
-    FakeReopenableSpi spi;
+    /// The shared SPI host with the device of the tuner.
+    RigSpi spi{analog};
     /// Flash with the image store.
     StoreChipApi flash;
 };
@@ -71,7 +117,7 @@ struct RigSystem {
 };
 
 /// Every seam of the radio, and the radio over them.
-// uses-cert: stamp GOLD 4B8F-B751-C93B-FE79
+// uses-cert: stamp GOLD EB21-9AC6-DFC3-0929
 struct RadioStackRig {
     /// The board.
     RigBoard board;
@@ -86,11 +132,12 @@ struct RadioStackRig {
     /// What the user listens to.
     radio_test::FakeRadioUse use;
     /// What the stack takes from the board.
-    // uses-cert: stamp GOLD F1DE-F089-D369-ACE7
+    // uses-cert: stamp GOLD 1289-2299-29DF-89E9
     [[nodiscard]] radio_shell::RadioBoardSeams boardSeams()
     {
         return {board.analog, board.rstb, board.smode, board.intb,
-                board.spi,    board.flash, {{store, legacy}, following}};
+                board.spi.device, board.flash,
+                {{store, legacy}, following}};
     }
 
     /// Time and tasks of the stack.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CB0D-824B-8BCC-E973
+// uses-cert: stamp-file GOLD 18AC-78F9-F020-C941
 /// @file
 /// The analog gate as the other chapters see it.
 #pragma once
@@ -8,18 +8,21 @@
 #include "core/power_epoch.hpp"
 #include "dsp/analog_power.hpp"
 #include "platform/analog_gate.hpp"
+#include "platform/power_epoch_source.hpp"
 #include "svc/source_ports.hpp"
 
 namespace analog_views {
 
-/// Answers the analog ports of the services, of the DSP and of the boot
-/// confirmation from the gate, so that there is one rule: on means that the
-/// pins may be used now. Off while the domain settles and from the moment a
-/// shutdown withdraws the pins. It switches nothing.
-// uses-cert: stamp GOLD 2D53-0D80-82C5-DE3D
+/// Answers the analog ports of the services, of the DSP, of the boot
+/// confirmation and of the shared SPI host from the gate, so that there is
+/// one rule: on means that the pins may be used now. Off while the domain
+/// settles and from the moment a shutdown withdraws the pins. It switches
+/// nothing.
+// uses-cert: stamp GOLD F45D-17BA-3437-5714
 class AnalogGateView final : public svc::IAnalogStatus,
                              public dsp::IAnalogPower,
-                             public boot::IAnalogView {
+                             public boot::IAnalogView,
+                             public platform::IPowerEpochSource {
 public:
     /// Both must outlive the view.
     // uses-cert: stamp GOLD 117E-84A5-A0BE-BD1E
