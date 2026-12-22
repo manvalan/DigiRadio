@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 745C-0F81-9365-ED33
+// uses-cert: stamp-file GOLD 8A32-3370-F2D9-A77A
 /// @file
 /// Member names and tokens of the app contract, taken from the legacy
 /// firmware.
@@ -245,6 +245,10 @@ constexpr std::string_view kNotes = "notes";
 constexpr std::string_view kApproved = "approved";
 constexpr std::string_view kTrial = "trial";
 constexpr std::string_view kIp = "ip";
+constexpr std::string_view kSafeAp = "safe_ap";
+constexpr std::string_view kTrialAudioS = "trial_audio_s";
+constexpr std::string_view kTrialRequiredS = "trial_required_s";
+constexpr std::string_view kChecksPending = "checks_pending";
 constexpr std::string_view kFeatures = "features";
 
 }  // namespace api::keys

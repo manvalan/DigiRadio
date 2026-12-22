@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 97AD-D493-4FA1-6BE6
+// uses-cert: stamp-file GOLD E4E1-D5A0-1429-8849
 /// @file
 /// GET /api/system/version over fake ports.
 #include <gtest/gtest.h>
@@ -21,12 +21,21 @@ constexpr std::string_view kFeatureList =
     R"("system","timer","clock","radio_tools","dsp","bluetooth","page",)"
     R"("update"]})";
 
-// uses-cert: stamp GOLD 56D4-D706-6D6B-733F
+/// The members of the trial while the image is confirmed.
+const std::string kNoTrial =
+    R"("trial_audio_s":null,"trial_required_s":3600,"checks_pending":[],)";
+
+/// The member that names the safe access point.
+const std::string kSafeAp = R"("safe_ap":"DigiRadio-SAFE-0A9F",)";
+
+// uses-cert: stamp GOLD 60AC-DAE5-9451-87FE
 struct Rig {
     api_test::FakeRunningImage image;
     api_test::FakeStationAddress station;
     api_test::FakeCommandGate gate;
-    api::VersionEndpoint endpoint{{image, station, gate}};
+    api_test::FakeSafeApName safeAp;
+    api_test::FakeTrialProgress trial;
+    api::VersionEndpoint endpoint{{image, station, gate, safeAp, trial}};
 
     // uses-cert: stamp GOLD CB1E-A972-0BB4-9DAD
     boot::HttpResponse get()
@@ -35,13 +44,14 @@ struct Rig {
     }
 };
 
-// uses-cert: stamp GOLD E2FF-E990-73B5-E0B5
-std::string bodyWith(const std::string& middle)
+// uses-cert: stamp GOLD 30B5-7B57-4D4D-BB62
+std::string bodyWith(const std::string& middle,
+                     const std::string& progress = kNoTrial)
 {
     return R"({"board":"digiradio-v2","project":"digiradio_certified",)"
            R"("version":"1.2.0","sha256":")" +
-           std::string(api_test::kDigestHex) + "\"," + middle +
-           std::string(kFeatureList);
+           std::string(api_test::kDigestHex) + "\"," + middle + kSafeAp +
+           progress + std::string(kFeatureList);
 }
 
 }  // namespace
@@ -60,7 +70,7 @@ TEST(VersionEndpoint, AnswersTheContractBody)
     EXPECT_EQ(rig.gate.asked, commands::CommandId::Status);
 }
 
-// uses-cert: stamp GOLD D798-2188-8559-08CD
+// uses-cert: stamp GOLD C409-40E6-756C-B998
 TEST(VersionEndpoint, SaysTheSlotAndTheTrial)
 {
     Rig rig;
@@ -71,7 +81,9 @@ TEST(VersionEndpoint, SaysTheSlotAndTheTrial)
 
     EXPECT_EQ(response.body,
               bodyWith(R"("slot":"ota_1","trial":true,)"
-                       R"("ip":"192.168.1.20",)"));
+                       R"("ip":"192.168.1.20",)",
+                       R"("trial_audio_s":300,"trial_required_s":3600,)"
+                       R"("checks_pending":["tuner","wifi"],)"));
 }
 
 // uses-cert: stamp GOLD F0A9-215A-0307-E6DB
@@ -84,6 +96,31 @@ TEST(VersionEndpoint, AnUnknownAddressIsNull)
 
     EXPECT_EQ(response.body,
               bodyWith(R"("slot":"ota_0","trial":false,"ip":null,)"));
+}
+
+// uses-cert: stamp GOLD 71C5-622D-BEA0-3447
+TEST(VersionEndpoint, AConfirmedImageDoesNotAskTheTrial)
+{
+    Rig rig;
+    rig.trial.answer = std::unexpected(PortFailure::Unavailable);
+
+    EXPECT_EQ(rig.get().status, boot::HttpStatus::Ok);
+    EXPECT_EQ(rig.trial.reads.count, 0U);
+}
+
+// uses-cert: stamp GOLD 22B5-83BC-AAD7-43DB
+TEST(VersionEndpoint, AFailedTrialOrAccessPointAnswersItsFailure)
+{
+    for (const PortFailure failure : api_test::kAllFailures) {
+        Rig trial;
+        trial.image.answer->trial = api::TrialState::Trial;
+        trial.trial.answer = std::unexpected(failure);
+        Rig safeAp;
+        safeAp.safeAp.answer = std::unexpected(failure);
+
+        api_test::expectFailure(trial.get(), PortDomain::System, failure);
+        api_test::expectFailure(safeAp.get(), PortDomain::System, failure);
+    }
 }
 
 // uses-cert: stamp GOLD 9831-1564-5DDB-E397

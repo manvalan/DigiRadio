@@ -1597,6 +1597,7 @@ add_library(net_api
   ../components/net_api/src/release_types.cpp
   ../components/net_api/src/release_manifest.cpp
   ../components/net_api/src/route_features.cpp
+  ../components/net_api/src/safe_ap_name.cpp
   ../components/net_api/src/version_codec.cpp
   ../components/net_api/src/version_endpoint.cpp)
 target_include_directories(net_api PUBLIC ../components/net_api/include)
@@ -1621,6 +1622,7 @@ add_test(NAME version_endpoint_tests COMMAND version_endpoint_tests)
 
 add_library(boot_shell_release
   ../components/boot_shell/src/idf_running_image.cpp
+  ../components/boot_shell/src/idf_safe_ap_name.cpp
   ../components/boot_shell/src/wifi_station_address.cpp)
 target_link_libraries(boot_shell_release PUBLIC net_api boot_shell_logic)
 
@@ -1629,6 +1631,12 @@ add_executable(idf_running_image_tests
 target_link_libraries(idf_running_image_tests PRIVATE boot_shell_release
   boot_shell_fakes GTest::gtest_main)
 add_test(NAME idf_running_image_tests COMMAND idf_running_image_tests)
+
+add_executable(idf_safe_ap_name_tests
+  boot_shell/idf_safe_ap_name_tests.cpp)
+target_link_libraries(idf_safe_ap_name_tests PRIVATE boot_shell_release
+  GTest::gtest_main)
+add_test(NAME idf_safe_ap_name_tests COMMAND idf_safe_ap_name_tests)
 
 add_executable(wifi_station_address_tests
   boot_shell/wifi_station_address_tests.cpp)

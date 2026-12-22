@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2A34-7FCA-1E58-6E77
+// uses-cert: stamp-file GOLD D5AE-EF52-137D-550E
 /// @file
 /// Where releases are published and the limits of what is published there.
 #pragma once
@@ -51,5 +51,15 @@ constexpr std::string_view kSitePathMarks = "/-._+~";
 
 /// Path segment that would climb out of a folder.
 constexpr std::string_view kParentSegment = "..";
+
+/// Start of the name of the safe image's access point, as safe_mode.cpp
+/// builds it: the last two bytes of the softAP MAC follow.
+constexpr std::string_view kSafeApPrefix = "DigiRadio-SAFE-";
+
+/// Bytes of the MAC the name of the access point ends with.
+constexpr std::size_t kSafeApMacBytes = 2;
+
+/// Longest name of a check the trial waits for.
+constexpr std::size_t kCheckNameMaxChars = 31;
 
 }  // namespace api

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A9CA-A64F-9F2F-9782
+// uses-cert: stamp-file GOLD 4FE4-BEEB-D922-393C
 /// @file
 /// Writes the version answer.
 
@@ -9,6 +9,7 @@
 
 #include "api/json_builder.hpp"
 #include "api/json_keys.hpp"
+#include "boot/boot_constants.hpp"
 
 namespace api {
 
@@ -56,16 +57,35 @@ void addAddress(JsonBuilder& body,
     body.addText(keys::kIp, dottedText(*address));
 }
 
+/// How far the trial has gone, and how long it takes.
+// uses-cert: stamp GOLD ED0D-1790-2098-8224
+void addTrial(JsonBuilder& body,
+              const std::optional<TrialProgressView>& trial)
+{
+    JsonArrayBuilder pending;
+    if (trial) {
+        body.addSigned(keys::kTrialAudioS, trial->audio.value());
+        for (const CheckName& check : trial->pending) {
+            pending.addText(check.text());
+        }
+    } else {
+        body.addNull(keys::kTrialAudioS);
+    }
+    body.addSigned(keys::kTrialRequiredS, boot::kConfirmAnalogWindow.value());
+    body.addArray(keys::kChecksPending, pending);
+}
+
 }  // namespace
 
-// uses-cert: stamp GOLD 3544-EA94-0EFC-6572
-std::string serializeVersion(const RunningImageView& image,
-                             const std::optional<core::Ipv4Address>& address,
+// uses-cert: stamp GOLD ADA5-4A3C-8EF1-A817
+std::string serializeVersion(const VersionAnswer& answer,
                              std::span<const std::string_view> features)
 {
     JsonBuilder body;
-    addImage(body, image);
-    addAddress(body, address);
+    addImage(body, answer.image);
+    addAddress(body, answer.address);
+    body.addText(keys::kSafeAp, answer.safeAp.text());
+    addTrial(body, answer.trial);
     JsonArrayBuilder list;
     for (const std::string_view feature : features) {
         list.addText(feature);
