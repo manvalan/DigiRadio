@@ -49,6 +49,7 @@
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
+#include <initializer_list>
 #include <string>
 
 namespace safe_mode {
@@ -166,8 +167,13 @@ void startWifi()
     (void)esp_read_mac(mac.data(), ESP_MAC_WIFI_SOFTAP);
 #if CONFIG_DIGIRADIO_PIN_TEST
     // Not the safe marker: recovery must never take this image for a safe one.
+#if CONFIG_DIGIRADIO_MEM_TEST
+    std::snprintf(gApSsid, sizeof(gApSsid), "DigiRadio-MEM-%02X%02X",
+                  mac[4], mac[5]);
+#else
     std::snprintf(gApSsid, sizeof(gApSsid), "DigiRadio-PIN-%02X%02X",
                   mac[4], mac[5]);
+#endif
 #else
     std::snprintf(gApSsid, sizeof(gApSsid), "DigiRadio-SAFE-%02X%02X",
                   mac[4], mac[5]);
@@ -1078,6 +1084,139 @@ void checkAudioSpi()
     }
 }
 
+#if CONFIG_DIGIRADIO_MEM_TEST
+/**
+ * GET /api/mem/u3 — U3 read only, no reset: unlike /api/spi/check it never
+ * sends 0xFF, 0x66 or 0x99 and never drives DO. Opcodes: 9F, 90, 4B, 5A,
+ * 05/35/15, 03 (first 4 KiB). 0xAB (release from deep power-down, then
+ * device ID) only when 9F reads all 1s or all 0s, and 9F again after it.
+ * Bit-banged mode 0, about 100 kHz.
+ */
+void u3Read(const BbSpi& bus, std::initializer_list<std::uint8_t> head,
+            std::uint8_t* out, int n)
+{
+    const auto cs = static_cast<gpio_num_t>(board::pins::ExtFlashCs);
+    gpio_set_level(cs, 0);
+    for (const std::uint8_t b : head) {
+        (void)bus.xfer(b);
+    }
+    for (int i = 0; i < n; ++i) {
+        out[i] = bus.xfer(0x00);
+    }
+    gpio_set_level(cs, 1);
+    esp_rom_delay_us(20);
+}
+
+std::string u3ReadOnlyProbe()
+{
+    gSpiLog.clear();
+    const BbSpi bus{board::pins::ExtFlashSclk, board::pins::ExtFlashMosi,
+                    board::pins::ExtFlashMiso};
+    pinOut(board::pins::ExtFlashCs, 1);
+    pinOut(bus.sclk, 0);
+    pinOut(bus.mosi, 0);
+    pinIn(bus.miso);
+    const auto miso = static_cast<gpio_num_t>(bus.miso);
+    char t[160];
+    {
+        gpio_set_pull_mode(miso, GPIO_PULLDOWN_ONLY);
+        esp_rom_delay_us(200);
+        const int down = gpio_get_level(miso);
+        gpio_set_pull_mode(miso, GPIO_PULLUP_ONLY);
+        esp_rom_delay_us(200);
+        const int up = gpio_get_level(miso);
+        gpio_set_pull_mode(miso, GPIO_FLOATING);
+        std::snprintf(t, sizeof(t), "U3 DO with CS high: pull-down %d, pull-up %d (want 0, 1)\n", down, up);
+        gSpiLog += t;
+    }
+    std::uint8_t id[3] = {};
+    u3Read(bus, {0x9F}, id, 3);
+    hexAppend("U3 9F JEDEC ID (want C8 40 18 GD25Q128 or EF 40 18):", id, 3);
+    const bool allOnes = id[0] == 0xFF && id[1] == 0xFF && id[2] == 0xFF;
+    const bool allZeros = id[0] == 0 && id[1] == 0 && id[2] == 0;
+    if (allOnes || allZeros) {
+        std::uint8_t dev[1] = {};
+        u3Read(bus, {0xAB, 0x00, 0x00, 0x00}, dev, 1);
+        hexAppend("U3 AB release from power-down, device ID (want 17):", dev, 1);
+        esp_rom_delay_us(50);  // tRES1
+        u3Read(bus, {0x9F}, id, 3);
+        hexAppend("U3 9F again after AB:", id, 3);
+    }
+    std::uint8_t md[2] = {};
+    u3Read(bus, {0x90, 0x00, 0x00, 0x00}, md, 2);
+    hexAppend("U3 90 manufacturer/device (want C8 17 or EF 17):", md, 2);
+    std::uint8_t uid[16] = {};
+    u3Read(bus, {0x4B, 0x00, 0x00, 0x00, 0x00}, uid, 16);
+    hexAppend("U3 4B unique ID:", uid, 16);
+    std::uint8_t sfdp[8] = {};
+    u3Read(bus, {0x5A, 0x00, 0x00, 0x00, 0x00}, sfdp, 8);
+    hexAppend("U3 5A SFDP header (want 53 46 44 50 = \"SFDP\"):", sfdp, 8);
+    std::uint8_t sr[3] = {};
+    u3Read(bus, {0x05}, &sr[0], 1);
+    u3Read(bus, {0x35}, &sr[1], 1);
+    u3Read(bus, {0x15}, &sr[2], 1);
+    hexAppend("U3 status SR1 SR2 SR3:", sr, 3);
+    static std::array<std::uint8_t, 4096> data;
+    u3Read(bus, {0x03, 0x00, 0x00, 0x00}, data.data(), static_cast<int>(data.size()));
+    hexAppend("U3 03 bytes 0-31:", data.data(), 32);
+    const auto ff = std::count(data.begin(), data.end(), std::uint8_t{0xFF});
+    const auto zero = std::count(data.begin(), data.end(), std::uint8_t{0x00});
+    const bool lfs = std::memcmp(data.data() + 8, "littlefs", 8) == 0;
+    std::snprintf(t, sizeof(t), "U3 first 4 KiB: %d bytes FF, %d bytes 00, LittleFS magic at 8: %s\n",
+                  static_cast<int>(ff), static_cast<int>(zero), lfs ? "yes" : "no");
+    gSpiLog += t;
+    for (const int pin : {board::pins::ExtFlashSclk, board::pins::ExtFlashMosi,
+                          board::pins::ExtFlashMiso}) {
+        pinFloat(pin);
+    }
+    pinFloat(board::pins::ExtFlashCs);  // R31 keeps CS high
+    gSpiLog += "nothing written, no reset sent\n";
+    return gSpiLog;
+}
+
+esp_err_t handleMemU3(httpd_req_t* req)
+{
+    const std::string out = u3ReadOnlyProbe();
+    ESP_LOGI(kTag, "U3 probe:\n%s", out.c_str());
+    return handleText(req, out);
+}
+
+std::string gU7Log = "not run";
+std::uint16_t gU7ClockKHz = 0;
+
+void u7Task(void* /*arg*/)
+{
+    gU7Log = "running\n";
+    gU7Log = board_v2::u7Probe(gU7ClockKHz);
+    ESP_LOGI(kTag, "U7 probe:\n%s", gU7Log.c_str());
+    gLongBusy = false;
+    vTaskDelete(nullptr);
+}
+
+/** GET /api/mem/u7?khz=N — U7 read only through the Si4684 (analog on). */
+esp_err_t handleMemU7(httpd_req_t* req)
+{
+    if (!gAnalogOn) {
+        return httpd_resp_send_err(req, HTTPD_400_BAD_REQUEST, "analog side is off");
+    }
+    if (gLongBusy) {
+        return httpd_resp_sendstr(req, "busy");
+    }
+    char query[32] = {};
+    char value[8] = {};
+    gU7ClockKHz = 0;
+    if (httpd_req_get_url_query_str(req, query, sizeof(query)) == ESP_OK
+        && httpd_query_key_value(query, "khz", value, sizeof(value)) == ESP_OK) {
+        gU7ClockKHz = static_cast<std::uint16_t>(std::clamp(std::atoi(value), 3000, 40000));
+    }
+    gLongBusy = true;
+    (void)xTaskCreate(u7Task, "u7_probe", 12288, nullptr, 4, nullptr);
+    return httpd_resp_sendstr(req, "started, read /api/mem/u7/result");
+}
+
+esp_err_t handleMemU7Result(httpd_req_t* req) { return handleText(req, gU7Log); }
+#endif
+
 esp_err_t handleSpiCheck(httpd_req_t* req)
 {
     gSpiLog.clear();
@@ -1671,6 +1810,14 @@ void startServer()
         {.uri = "/api/suite/report", .method = HTTP_GET, .handler = &handleSuiteReport, .user_ctx = nullptr},
         {.uri = "/api/log", .method = HTTP_GET, .handler = &handleLog, .user_ctx = nullptr},
         {.uri = "/api/reboot", .method = HTTP_GET, .handler = &handleReboot, .user_ctx = nullptr},
+#if CONFIG_DIGIRADIO_MEM_TEST
+        // Memory-test image: U3, U7 and U14 read only.
+        {.uri = "/api/mem/u3", .method = HTTP_GET, .handler = &handleMemU3, .user_ctx = nullptr},
+        {.uri = "/api/mem/u7", .method = HTTP_GET, .handler = &handleMemU7, .user_ctx = nullptr},
+        {.uri = "/api/mem/u7/result", .method = HTTP_GET, .handler = &handleMemU7Result, .user_ctx = nullptr},
+        {.uri = "/api/eep/check", .method = HTTP_GET, .handler = &handleDspTest, .user_ctx = nullptr},
+        {.uri = "/api/dsp/result", .method = HTTP_GET, .handler = &handleDspResult, .user_ctx = nullptr},
+#endif
     };
     for (const auto& u : pinExtra) {
         (void)httpd_register_uri_handler(server, &u);

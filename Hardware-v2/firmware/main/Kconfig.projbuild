@@ -20,6 +20,18 @@ config DIGIRADIO_PIN_TEST
         DigiRadio-PIN-xxxx, so it is never taken for a safe image, and it
         never confirms itself: any reset rolls back to the safe image.
 
+config DIGIRADIO_MEM_TEST
+    bool "Memory-test image: U3, U7 and U14 read only"
+    depends on DIGIRADIO_PIN_TEST
+    default n
+    help
+        Adds to the line-test image GET /api/mem/u3 (U3 ID, status, SFDP,
+        unique ID and first 4 KiB, no reset command), GET /api/mem/u7
+        (Si4684 patch, flash properties, FLASH_CHECK_CRC32 with RESP4; never
+        erases or writes U7) and the U14 read (/api/eep/check). The AP is
+        DigiRadio-MEM-xxxx. Like the line-test image it never confirms
+        itself and refuses OTA.
+
 config DIGIRADIO_I2C_SDA_GPIO
     int "I2C SDA GPIO"
     default 51

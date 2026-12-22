@@ -158,6 +158,13 @@ void bootStep(const char* what);
 /** @brief eepromWrite — write and verify the v5 self boot image in U14. */
 [[nodiscard]] std::string eepromWrite();
 
+/**
+ * @brief u7Probe — read-only check of U7 through the Si4684 (analog on):
+ *        patch, flash properties, FLASH_CHECK_CRC32 with RESP4. nvClockKHz 0
+ *        keeps the chip's default NVSPI clock. Never erases or writes.
+ */
+[[nodiscard]] std::string u7Probe(std::uint16_t nvClockKHz);
+
 /** @brief eepromProbe — read-only check of U14 through the writer program. */
 [[nodiscard]] std::string eepromProbe();
 

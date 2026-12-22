@@ -23,7 +23,9 @@
 
 #include <algorithm>
 #include <array>
+#include <cstdio>
 #include <cstring>
+#include <string>
 #include <span>
 #include "core/BlobStore.hpp"
 #include "esp_heap_caps.h"
@@ -987,6 +989,154 @@ std::expected<void, Si4684Error> Si4684Driver::flashWriteImage(
         return std::unexpected(Si4684Error::ImageLoadFailed);
     }
     return {};
+}
+
+namespace {
+/** One region read by FLASH_CHECK_CRC32 in probeNvFlash(). */
+struct NvProbeRegion {
+    std::uint32_t address;
+    std::uint32_t size;
+};
+constexpr NvProbeRegion kNvProbeRegions[] = {
+    {0x000000U, 4096U}, {0x000000U, 4U}, {0x100000U, 4096U}, {0x1FF000U, 4096U},
+};
+/** Flash properties read back (AN649 Table 12, per the research notes). */
+constexpr std::uint16_t kNvProbeProps[] = {
+    0x0001U, 0x0002U, 0x0101U, 0x0102U, 0x0103U, 0x0201U, 0x0202U, 0x0204U,
+};
+
+std::uint32_t nvCrcOfFill(const NvCrcFlavour& f, std::uint8_t fill,
+                          std::uint32_t size)
+{
+    std::array<std::byte, 64> chunk = {};
+    chunk.fill(static_cast<std::byte>(fill));
+    std::uint32_t reg = f.init;
+    for (std::uint32_t done = 0U; done < size;) {
+        const std::uint32_t n = std::min<std::uint32_t>(size - done, chunk.size());
+        reg = nvCrcUpdate(f, reg, std::span<const std::byte>(chunk).first(n));
+        done += n;
+    }
+    return nvCrcFinish(f, reg);
+}
+} // namespace
+
+std::string Si4684Driver::probeNvFlash(std::uint8_t xtalIbias,
+                                       std::uint8_t xtalCtun,
+                                       std::uint32_t xtalFreqHz,
+                                       std::uint16_t nvClockKHz)
+{
+    std::string log;
+    char line[192];
+    booted_ = false;
+    gNvCrcFlavour = -1;
+    if (auto ready = powerUpAndPatch(xtalIbias, xtalCtun, xtalFreqHz); !ready) {
+        std::snprintf(line, sizeof(line), "patch FAILED: error %d\n",
+                      static_cast<int>(ready.error()));
+        gpio_set_level(static_cast<gpio_num_t>(pins_.rstbGpio), 0);
+        return log + line;
+    }
+    log += "bootloader patched (rom patch over HOST_LOAD)\n";
+    // One read-only flash subcommand: STATUS0-3 + RESP4-5 and the time taken.
+    struct Reply {
+        bool cts;
+        std::array<std::uint8_t, 7> raw;
+        unsigned ms;
+    };
+    const auto run = [this](std::span<const std::uint8_t> cmd) {
+        Reply r{false, {}, 0U};
+        const TickType_t t0 = xTaskGetTickCount();
+        r.cts = sendCommand(cmd).has_value();
+        r.ms = static_cast<unsigned>(pdTICKS_TO_MS(xTaskGetTickCount() - t0));
+        if (r.cts) {
+            (void)readRaw(r.raw);
+        }
+        return r;
+    };
+    const auto clearErr = [this]() {
+        (void)writeCommand(Command::LoadInit, nullptr, 0U);
+    };
+    if (nvClockKHz != 0U) {
+        // FLASH_SET_PROPERTY_LIST 0x0001 SPI_CLOCK_FREQ_KHZ (chip RAM only).
+        const std::array<std::uint8_t, 8> sp = {
+            kCmdFlashLoad, 0x10U, 0x00U, 0x00U, 0x01U, 0x00U,
+            static_cast<std::uint8_t>(nvClockKHz & 0xFFU),
+            static_cast<std::uint8_t>(nvClockKHz >> 8U)};
+        const Reply r = run(sp);
+        std::snprintf(line, sizeof(line),
+                      "SET SPI_CLOCK_FREQ_KHZ %u: %s status %02X resp4 %02X\n",
+                      static_cast<unsigned>(nvClockKHz),
+                      r.cts ? "" : "no CTS", r.raw[1], r.raw[5]);
+        log += line;
+        if (!r.cts || (r.raw[1] & 0x40U) != 0U) {
+            clearErr();
+        }
+    }
+    for (const std::uint16_t id : kNvProbeProps) {
+        const std::array<std::uint8_t, 4> gp = {
+            kCmdFlashLoad, 0x11U, static_cast<std::uint8_t>(id & 0xFFU),
+            static_cast<std::uint8_t>(id >> 8U)};
+        const Reply r = run(gp);
+        std::snprintf(line, sizeof(line),
+                      "GET_PROPERTY 0x%04X: %s status %02X %02X %02X %02X "
+                      "value 0x%02X%02X\n",
+                      static_cast<unsigned>(id), r.cts ? "" : "no CTS",
+                      r.raw[1], r.raw[2], r.raw[3], r.raw[4], r.raw[6], r.raw[5]);
+        log += line;
+        if (!r.cts) {
+            log += "no CTS: probe stopped\n";
+            gpio_set_level(static_cast<gpio_num_t>(pins_.rstbGpio), 0);
+            return log;
+        }
+        if ((r.raw[1] & 0x40U) != 0U) {
+            clearErr();
+        }
+    }
+    const char* verdict = "no candidate matched: read RESP4 above";
+    for (const NvProbeRegion& reg : kNvProbeRegions) {
+        bool matched = false;
+        for (const std::uint8_t fill : {std::uint8_t{0xFFU}, std::uint8_t{0x00U}}) {
+            for (std::size_t v = 0U; v < std::size(kNvCrcFlavours) && !matched; ++v) {
+                const NvCrcFlavour& fl = kNvCrcFlavours[v];
+                const std::uint32_t crc = nvCrcOfFill(fl, fill, reg.size);
+                std::array<std::uint8_t, 16> cmd = {kCmdFlashLoad, 0x02U};
+                putLe32(&cmd[4], crc);
+                putLe32(&cmd[8], reg.address);
+                putLe32(&cmd[12], reg.size);
+                const Reply r = run(cmd);
+                const bool err = (r.raw[1] & 0x40U) != 0U;
+                std::snprintf(line, sizeof(line),
+                              "CRC32 @0x%06lX %lu B, all %02X, %s %08lX: %s "
+                              "status %02X %02X %02X %02X resp4 %02X, %u ms\n",
+                              static_cast<unsigned long>(reg.address),
+                              static_cast<unsigned long>(reg.size), fill, fl.name,
+                              static_cast<unsigned long>(crc),
+                              !r.cts ? "no CTS" : (err ? "ERR_CMD" : "MATCH"),
+                              r.raw[1], r.raw[2], r.raw[3], r.raw[4], r.raw[5], r.ms);
+                log += line;
+                if (!r.cts) {
+                    log += "no CTS: probe stopped\n";
+                    gpio_set_level(static_cast<gpio_num_t>(pins_.rstbGpio), 0);
+                    return log;
+                }
+                if (err) {
+                    clearErr();
+                    continue;
+                }
+                matched = true;
+                if (reg.address == 0U && reg.size == 4096U) {
+                    verdict = fill == 0xFFU
+                                  ? "U7 reads erased (all FF): U7 and NVSPI answer"
+                                  : "U7 reads all 00: U7 or its MISO line is mute";
+                }
+            }
+        }
+    }
+    log += "VERDICT: ";
+    log += verdict;
+    log += "\n";
+    gpio_set_level(static_cast<gpio_num_t>(pins_.rstbGpio), 0);
+    log += "Si4684 back in reset; nothing erased or written\n";
+    return log;
 }
 
 std::expected<bool, Si4684Error> Si4684Driver::syncNvFlash(

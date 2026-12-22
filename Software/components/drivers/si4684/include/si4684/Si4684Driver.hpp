@@ -23,6 +23,7 @@
 #include <expected>
 #include <optional>
 #include <span>
+#include <string>
 #include <vector>
 
 namespace si4684 {
@@ -128,6 +129,24 @@ public:
      * @author   Michele Bigi
      * @date     2026-10-31
      */
+    /**
+     * @brief    probeNvFlash — read-only diagnosis of the NVSPI flash (U7).
+     *
+     * @details  Patches the bootloader as syncNvFlash() does, then sends only
+     *           FLASH_GET_PROPERTY (0x05 0x11) and FLASH_CHECK_CRC32
+     *           (0x05 0x02). Never erases or writes. For each check it reads
+     *           STATUS0-3 and RESP4-5 (the error code after ERR_CMD) and the
+     *           time the chip took. CRC candidates: every known CRC32 flavour
+     *           of all-0xFF (erased) and all-0x00 (MISO stuck low) contents.
+     *           nvClockKHz != 0 first sets SPI_CLOCK_FREQ_KHZ with
+     *           FLASH_SET_PROPERTY_LIST (0x05 0x10): volatile, chip RAM only.
+     * @return   Human-readable log; leaves the chip in reset.
+     */
+    [[nodiscard]] std::string probeNvFlash(std::uint8_t xtalIbias,
+                                           std::uint8_t xtalCtun,
+                                           std::uint32_t xtalFreqHz,
+                                           std::uint16_t nvClockKHz);
+
     [[nodiscard]] std::expected<bool, Si4684Error> syncNvFlash(
         Si4684NvLayout layout, std::uint8_t xtalIbias, std::uint8_t xtalCtun,
         std::uint32_t xtalFreqHz);

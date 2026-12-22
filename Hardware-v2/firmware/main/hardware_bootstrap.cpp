@@ -1118,6 +1118,15 @@ std::string board_v2::dspSelfTest()
     return log;
 }
 
+std::string board_v2::u7Probe(std::uint16_t nvClockKHz)
+{
+    if (!board_v2::initBuses()) {
+        return "SPI/I2C init failed\n";
+    }
+    // Same crystal values as si4684SelfTest() in the safe image.
+    return hardware::gSi4684.probeNvFlash(72U, 0U, 19200000U, nvClockKHz);
+}
+
 std::string board_v2::eepromProbe()
 {
     if (!board_v2::initBuses()) {
