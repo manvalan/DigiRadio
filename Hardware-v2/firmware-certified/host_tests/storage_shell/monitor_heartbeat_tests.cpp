@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 915E-F816-A01B-BBA5
+// uses-cert: stamp-file GOLD BEAB-C44B-C208-0C2C
 /// @file
 /// Host tests of the fs task in the heartbeat monitor, also through a whole
 /// format of U3 with every block at its worst.
@@ -79,6 +79,17 @@ TEST(FsTaskPlan, IsTheIdlePriorityTaskNineThatTheMonitorWatches)
     EXPECT_EQ(plan.priority, 0U);
     EXPECT_EQ(plan.period, storage::kFsRoundPause);
     EXPECT_GT(plan.stackWords, 0U);
+}
+
+// uses-cert: stamp GOLD B120-B336-20B5-E2A6
+TEST(FsTaskPlan, KeepsTheWorstSilenceWithItsShortQueueWait)
+{
+    EXPECT_EQ(storage::kFsQueueWait, storage_test::kExpectedFsQueueWait);
+    EXPECT_EQ(storage_shell::kBlockEraseWorstMs +
+                  storage_shell::kFormatYieldMs +
+                  storage::kFsQueueWait.value() +
+                  storage::kFsRoundPause.value(),
+              storage_test::kExpectedFsSilenceMs);
 }
 
 }  // namespace

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6C95-E0D9-A617-8253
+// uses-cert: stamp-file GOLD 61A8-B55A-720B-FDEB
 /// @file
 /// Values of the host tests of the checks of the board.
 #pragma once
@@ -70,6 +70,8 @@ inline constexpr core::Delay<core::ms> kAtThird{125000};
 inline constexpr std::uint32_t kAtThirdMs = 125000;
 /// The instant a fourth read is due, a minute after the third.
 inline constexpr core::Delay<core::ms> kAtFourth{185000};
+/// The same instant as a reading keeps it.
+inline constexpr std::uint32_t kAtFourthMs = 185000;
 /// The last instant before the second read, as a reading keeps it.
 inline constexpr std::uint32_t kBeforeRefreshMs = 64999;
 /// Bytes of the fake flash; the probe reads only its ID.

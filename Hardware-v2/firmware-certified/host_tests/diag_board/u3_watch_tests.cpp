@@ -1,10 +1,11 @@
-// uses-cert: stamp-file GOLD 8810-5B45-8FD6-A65C
+// uses-cert: stamp-file GOLD BD27-0694-26D2-5631
 /// @file
 /// Host tests of the verdict of U3 after the boot, over the real filesystem
 /// service on a fake volume.
 
 #include <array>
 #include <cstdint>
+#include <memory>
 
 #include <gtest/gtest.h>
 
@@ -85,7 +86,7 @@ struct FakeStorage {
 };
 
 /// The watch over a service whose volume is a fake.
-// uses-cert: stamp GOLD CB67-48D5-688F-B195
+// uses-cert: stamp GOLD 6C5F-AAB4-3BD9-9333
 struct Rig {
     // uses-cert: stamp GOLD 786D-534E-997F-C2F5
     Rig()
@@ -101,6 +102,36 @@ struct Rig {
         service.start(look.probe);
         watch.booted(look, at(diag_test::kFirstReadAt));
         static_cast<void>(service.step());
+    }
+
+    /// Boots a blank part: the first step hands its format over.
+    // uses-cert: stamp GOLD E6E0-D20F-AC06-17BD
+    void bootBlank(const storage::U3Look& look)
+    {
+        makeBlank();
+        boot(look);
+    }
+
+    /// Makes the mount forget its volume and records the probe again over
+    /// a blank one. No path of the service leads from a mounted volume to a
+    /// format: this reaches it, to hold the latch in that state too.
+    // uses-cert: stamp GOLD 1274-84FA-2AE2-7A55
+    void bootAgainBlank(const storage::U3Look& look)
+    {
+        std::destroy_at(&mount);
+        std::construct_at(&mount, fakes.volume);
+        makeBlank();
+        service.start(look.probe);
+        static_cast<void>(service.step());
+    }
+
+    /// The volume does not mount and holds nothing.
+    // uses-cert: stamp GOLD 24B3-869C-8075-16DD
+    void makeBlank()
+    {
+        fakes.volume.mountResult =
+            std::unexpected{platform::PlatformError::Driver};
+        fakes.volume.look.result = storage::FsContent::Blank;
     }
 
     /// Writes a file while the volume fails.
@@ -360,7 +391,7 @@ TEST(U3Watch, LetsThePassGoStaleWhenBusyLastsTooLong)
     expectPassAt(rig, diag_test::kFirstReadMs);
 }
 
-// uses-cert: stamp GOLD 3019-D006-9D1B-B627
+// uses-cert: stamp GOLD E379-7127-9F98-FD77
 TEST(U3Watch, DoesNotReadWhileAFormatRuns)
 {
     Rig rig;
@@ -379,7 +410,52 @@ TEST(U3Watch, DoesNotReadWhileAFormatRuns)
     EXPECT_TRUE(rig.service.step());
     rig.work();
     EXPECT_EQ(rig.identity.count.reads, 0);
-    EXPECT_EQ(rig.flash.read().takenAtMs, diag_test::kBeforeRefreshMs);
+    expectReading(rig.flash, Outcome::NotRun, "formatting");
+}
+
+/// The boot pass must not stand, nor be renewed, while the blank part is
+/// formatted; the first good read after the format passes again.
+// uses-cert: stamp GOLD 9ECE-63B3-3530-FC36
+TEST(U3Watch, SaysFormattingUntilTheFirstReadAfterTheFormat)
+{
+    Rig rig;
+    rig.bootBlank(goodLook());
+    rig.watch.tick(at(diag_test::kBeforeRefresh));
+    expectReading(rig.flash, Outcome::NotRun, "formatting");
+    rig.watch.tick(at(diag_test::kAtThird));
+    expectReading(rig.flash, Outcome::NotRun, "formatting");
+    EXPECT_EQ(rig.identity.count.reads, 0);
+    rig.fakes.volume.mountResult = {};
+    rig.work();
+    rig.watch.tick(at(diag_test::kAtFourth));
+    expectPassAt(rig, diag_test::kAtFourthMs);
+    EXPECT_EQ(rig.identity.count.reads, 1);
+}
+
+// uses-cert: stamp GOLD 6337-6F5E-A892-F933
+TEST(U3Watch, KeepsTheBootFailureWhileFormatting)
+{
+    Rig rig;
+    auto look = goodLook();
+    look.outcome = std::unexpected{platform::PlatformError::BadArgument};
+    rig.bootBlank(look);
+    ASSERT_EQ(rig.service.snapshot().state, storage::FsState::Formatting);
+    rig.watch.tick(at(diag_test::kAtRefresh));
+    expectReading(rig.flash, Outcome::Failed, "unidentified");
+}
+
+/// Another ID is seen only on a mounted volume; see bootAgainBlank().
+// uses-cert: stamp GOLD 542F-5B42-EEC7-CD30
+TEST(U3Watch, KeepsAChangedIdentityWhileFormatting)
+{
+    Rig rig;
+    rig.boot(goodLook());
+    rig.identity.answer = diag_test::kW25q128jvId;
+    rig.watch.tick(at(diag_test::kAtRefresh));
+    rig.bootAgainBlank(goodLook());
+    ASSERT_EQ(rig.service.snapshot().state, storage::FsState::Formatting);
+    rig.watch.tick(at(diag_test::kAtThird));
+    expectReading(rig.flash, Outcome::Failed, "identity_changed");
 }
 
 // uses-cert: stamp GOLD 0EE2-A2B9-6944-2687
