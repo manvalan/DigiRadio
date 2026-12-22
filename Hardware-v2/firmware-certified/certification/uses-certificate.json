@@ -28,7 +28,7 @@
       "gold": 1951
     },
     "function": {
-      "gold": 7880
+      "gold": 7881
     }
   },
   "failures": {},
@@ -306443,11 +306443,11 @@
       "language": "cpp",
       "lines": [
         2,
-        79
+        85
       ],
-      "sha256": "959d80ce727d21f62cc0ff27ee798dff4b4be04bf6e086a9844629264a1cdada",
+      "sha256": "7cb6a10df487573e99845695fd8bc27ee12708225f98990b9c8f08751f8d8056",
       "metrics": {
-        "length_lines": 70,
+        "length_lines": 75,
         "max_line_width": 80,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -306458,7 +306458,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "1422-CB99-21E4-9274",
+      "stamp": "EDBE-8965-6F76-E807",
       "children": [
         {
           "kind": "function",
@@ -306738,6 +306738,41 @@
           "level": "gold",
           "certified": true,
           "stamp": "D613-D7FB-FFD2-0060",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(ChargeLimit,ANegativeRequestIsRefused)",
+          "path": "host_tests/power_core/charge_limit_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            82,
+            85
+          ],
+          "sha256": "8f87314960880b2125406b32cfd3d2c3a354257e57e6be43c3c4f89509b8f573",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 4,
+            "max_line_width": 44,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "4F8D-2757-B692-8B84",
           "children": []
         }
       ]
@@ -376115,5 +376150,5 @@
       ]
     }
   ],
-  "certificate_id": "C371-2DF2-551E-AF39"
+  "certificate_id": "FF41-DF90-A4C2-5D9B"
 }
