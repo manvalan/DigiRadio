@@ -1074,6 +1074,8 @@ add_library(storage_shell_host
   ../components/storage_shell/src/delay_ticks.cpp)
 target_include_directories(storage_shell_host PUBLIC
   ../components/storage_shell/include)
+target_include_directories(storage_shell_host PUBLIC
+  ../components/core/include)
 
 add_executable(delay_ticks_tests storage_shell/delay_ticks_tests.cpp)
 target_link_libraries(delay_ticks_tests PRIVATE storage_shell_host
@@ -1962,7 +1964,7 @@ add_library(storage_core
   ../components/storage_core/src/fs_mount.cpp)
 target_include_directories(storage_core PUBLIC
   ../components/storage_core/include)
-target_link_libraries(storage_core PUBLIC platform_core)
+target_link_libraries(storage_core PUBLIC platform_core core)
 
 add_executable(jedec_id_tests storage_core/jedec_id_tests.cpp)
 target_link_libraries(jedec_id_tests PRIVATE storage_core GTest::gtest_main)
@@ -1985,6 +1987,14 @@ target_include_directories(fs_mount_tests PRIVATE platform_core)
 target_link_libraries(fs_mount_tests PRIVATE storage_core GTest::gtest_main)
 add_test(NAME fs_mount_tests COMMAND fs_mount_tests)
 
+# Sample that says whether U3 is blank.
+target_sources(storage_core PRIVATE
+  ../components/storage_core/src/fs_blank.cpp)
+
+add_executable(fs_blank_tests storage_core/fs_blank_tests.cpp)
+target_link_libraries(fs_blank_tests PRIVATE storage_core GTest::gtest_main)
+add_test(NAME fs_blank_tests COMMAND fs_blank_tests)
+
 # Image verification (chapter 4).
 target_sources(storage_core PRIVATE
   ../components/storage_core/src/crc32.cpp
@@ -2006,6 +2016,108 @@ add_executable(spi_nor_flash_tests storage_core/spi_nor_flash_tests.cpp)
 target_link_libraries(spi_nor_flash_tests PRIVATE storage_core
   GTest::gtest_main)
 add_test(NAME spi_nor_flash_tests COMMAND spi_nor_flash_tests)
+
+# Bring-up and probe of U3 (filesystem).
+target_sources(storage_core PRIVATE
+  ../components/storage_core/src/flash_bring_up.cpp
+  ../components/storage_core/src/u3_prober.cpp)
+
+add_executable(u3_prober_tests storage_core/u3_prober_tests.cpp)
+target_link_libraries(u3_prober_tests PRIVATE storage_core GTest::gtest_main)
+add_test(NAME u3_prober_tests COMMAND u3_prober_tests)
+
+# Whole-file store of the filesystem.
+target_sources(storage_core PRIVATE
+  ../components/storage_core/src/file_name.cpp
+  ../components/storage_core/src/file_store.cpp)
+
+add_executable(file_store_tests storage_core/file_store_tests.cpp)
+target_link_libraries(file_store_tests PRIVATE storage_core GTest::gtest_main)
+add_test(NAME file_store_tests COMMAND file_store_tests)
+
+# Filesystem service: one task mounts and formats, any task uses files.
+target_sources(storage_core PRIVATE
+  ../components/storage_core/src/format_slot.cpp
+  ../components/storage_core/src/fs_service.cpp)
+
+add_executable(fs_service_tests storage_core/fs_service_tests.cpp)
+target_include_directories(fs_service_tests PRIVATE platform_core)
+find_package(Threads REQUIRED)
+target_link_libraries(fs_service_tests PRIVATE storage_core
+  GTest::gtest_main Threads::Threads)
+add_test(NAME fs_service_tests COMMAND fs_service_tests)
+
+# File adapter of the filesystem, on a temporary directory.
+add_library(storage_posix_io
+  ../components/storage_shell/src/posix_file_io.cpp)
+target_include_directories(storage_posix_io PUBLIC
+  ../components/storage_shell/include)
+target_link_libraries(storage_posix_io PUBLIC storage_core)
+
+add_executable(posix_file_io_tests storage_shell/posix_file_io_tests.cpp)
+target_link_libraries(posix_file_io_tests PRIVATE storage_posix_io
+  GTest::gtest_main)
+add_test(NAME posix_file_io_tests COMMAND posix_file_io_tests)
+
+# Hand-over of U3 to esp_flash, over a fake of its calls.
+add_library(storage_attach
+  ../components/storage_shell/src/external_flash_attach.cpp
+  ../components/storage_shell/src/esp_flash_identity.cpp)
+target_include_directories(storage_attach PUBLIC
+  ../components/storage_shell/include)
+target_link_libraries(storage_attach PUBLIC storage_core)
+
+add_executable(external_flash_attach_tests
+  storage_shell/external_flash_attach_tests.cpp)
+target_link_libraries(external_flash_attach_tests PRIVATE storage_attach
+  GTest::gtest_main)
+add_test(NAME external_flash_attach_tests
+  COMMAND external_flash_attach_tests)
+
+# The volume over esp_littlefs, over fakes of the attach and the library.
+add_library(storage_volume
+  ../components/storage_shell/src/littlefs_volume.cpp)
+target_include_directories(storage_volume PUBLIC
+  ../components/storage_shell/include)
+target_link_libraries(storage_volume PUBLIC storage_core)
+
+add_executable(littlefs_volume_tests
+  storage_shell/littlefs_volume_tests.cpp)
+target_include_directories(littlefs_volume_tests PRIVATE
+  ${CMAKE_CURRENT_SOURCE_DIR})
+target_link_libraries(littlefs_volume_tests PRIVATE storage_volume
+  GTest::gtest_main)
+add_test(NAME littlefs_volume_tests COMMAND littlefs_volume_tests)
+
+add_executable(no_format_on_mount_tests
+  storage_core/no_format_on_mount_tests.cpp)
+target_compile_definitions(no_format_on_mount_tests PRIVATE
+  DIGIRADIO_COMPONENTS_DIR="${CMAKE_CURRENT_SOURCE_DIR}/../components")
+target_link_libraries(no_format_on_mount_tests PRIVATE GTest::gtest_main)
+add_test(NAME no_format_on_mount_tests COMMAND no_format_on_mount_tests)
+
+# Commanded format of the filesystem over HTTP.
+target_sources(net_api PRIVATE ../components/net_api/src/fs_format_endpoint.cpp)
+
+add_executable(fs_format_endpoint_tests net_api/fs_format_endpoint_tests.cpp)
+target_link_libraries(fs_format_endpoint_tests PRIVATE net_api
+  GTest::gtest_main)
+add_test(NAME fs_format_endpoint_tests COMMAND fs_format_endpoint_tests)
+
+# Filesystem in health, diag and the HTTP and update ports.
+add_library(storage_health
+  ../components/storage_health/src/fs_health_section.cpp
+  ../components/storage_health/src/fs_diag_check.cpp
+  ../components/storage_health/src/fs_control.cpp)
+target_include_directories(storage_health PUBLIC
+  ../components/storage_health/include)
+target_link_libraries(storage_health PUBLIC storage_core boot_core net_api)
+
+add_executable(fs_health_tests storage_health/fs_health_tests.cpp)
+target_include_directories(fs_health_tests PRIVATE storage_core platform_core)
+target_link_libraries(fs_health_tests PRIVATE storage_health
+  GTest::gtest_main)
+add_test(NAME fs_health_tests COMMAND fs_health_tests)
 
 # Services NVS adapter (10.8).
 add_library(svc_shell_lib
@@ -3351,6 +3463,34 @@ foreach(spi_test shared_spi_bus shared_spi_bus_race)
     GTest::gtest_main Threads::Threads)
   add_test(NAME ${spi_test}_tests COMMAND ${spi_test}_tests)
 endforeach()
+
+# The one look at U3 of a boot, and its hand-over to esp_flash.
+target_sources(storage_core PRIVATE
+  ../components/storage_core/src/u3_boot_look.cpp)
+
+add_executable(u3_boot_look_tests storage_shell/u3_boot_look_tests.cpp)
+target_include_directories(u3_boot_look_tests PRIVATE platform_core
+  storage_core)
+target_link_libraries(u3_boot_look_tests PRIVATE storage_attach
+  GTest::gtest_main)
+add_test(NAME u3_boot_look_tests COMMAND u3_boot_look_tests)
+
+add_executable(u3_single_owner_tests storage_core/u3_single_owner_tests.cpp)
+target_compile_definitions(u3_single_owner_tests PRIVATE
+  DIGIRADIO_COMPONENTS_DIR="${CMAKE_CURRENT_SOURCE_DIR}/../components")
+target_link_libraries(u3_single_owner_tests PRIVATE GTest::gtest_main)
+add_test(NAME u3_single_owner_tests COMMAND u3_single_owner_tests)
+
+# Verdict of U3 after the boot.
+target_sources(diag_board PRIVATE
+  ../components/diag_board/src/u3_watch.cpp)
+
+add_executable(u3_watch_tests diag_board/u3_watch_tests.cpp)
+target_include_directories(u3_watch_tests PRIVATE diag_core storage_core
+  platform_core ../components/storage_shell/include
+  ../components/services_shell/include ../components/boot_core/include)
+target_link_libraries(u3_watch_tests PRIVATE diag_board GTest::gtest_main)
+add_test(NAME u3_watch_tests COMMAND u3_watch_tests)
 
 add_executable(msc_group_tests radio_core/msc_group_tests.cpp)
 target_link_libraries(msc_group_tests PRIVATE radio_core GTest::gtest_main)

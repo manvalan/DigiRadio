@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C8DB-99CF-7099-1A13
+// uses-cert: stamp-file GOLD 30BB-1A27-CB09-A1FE
 /// @file
 /// Recognition of the flash parts by their JEDEC ID.
 #include "storage/jedec_id.hpp"
@@ -63,15 +63,16 @@ FlashPart identify(const JedecId& id) noexcept
     return found == kFlashIds.end() ? FlashPart::Unknown : found->part;
 }
 
-// uses-cert: stamp GOLD 8CCB-0FC3-D9E7-AF34
-platform::PlatformResult<std::uint32_t> capacityBytes(FlashPart part)
+platform::PlatformResult<core::Size<core::bytes>>
+// uses-cert: stamp GOLD 3007-CBE2-2DA2-D94C
+capacityBytes(FlashPart part)
 {
     const auto found =
         std::ranges::find(kFlashIds, part, &FlashIdEntry::part);
     if (found == kFlashIds.end()) {
         return std::unexpected{platform::PlatformError::BadArgument};
     }
-    return found->bytes;
+    return found->size;
 }
 
 // uses-cert: stamp GOLD 16A4-76E3-4147-3648
