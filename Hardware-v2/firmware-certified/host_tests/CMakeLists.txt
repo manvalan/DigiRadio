@@ -972,6 +972,7 @@ add_library(radio_core
   ../components/radio_core/src/dab_follow_policy.cpp
   ../components/radio_core/src/dab_hunt.cpp
   ../components/radio_core/src/dab_following.cpp
+  ../components/radio_core/src/af_control_box.cpp
   ../components/radio_core/src/fm_frequency.cpp
   ../components/radio_core/src/fm_command.cpp
   ../components/radio_core/src/fm_signal.cpp
@@ -1110,6 +1111,11 @@ add_executable(dab_following_tests radio_core/dab_following_tests.cpp)
 target_include_directories(dab_following_tests PRIVATE radio_core)
 target_link_libraries(dab_following_tests PRIVATE radio_core GTest::gtest_main)
 add_test(NAME dab_following_tests COMMAND dab_following_tests)
+
+add_executable(af_control_box_tests radio_core/af_control_box_tests.cpp)
+target_include_directories(af_control_box_tests PRIVATE radio_core)
+target_link_libraries(af_control_box_tests PRIVATE radio_core GTest::gtest_main)
+add_test(NAME af_control_box_tests COMMAND af_control_box_tests)
 
 add_executable(dab_service_list_tests radio_core/dab_service_list_tests.cpp)
 target_include_directories(dab_service_list_tests PRIVATE radio_core)
@@ -1321,6 +1327,7 @@ add_library(radio_shell_logic
   ../components/radio_shell/src/epoch_spi_device.cpp
   ../components/radio_shell/src/radio_parts_board.cpp
   ../components/radio_shell/src/radio_stack.cpp
+  ../components/radio_shell/src/nvs_af_settings_store.cpp
   ../components/radio_shell/src/nvs_xtal_store.cpp
   ../components/radio_shell/src/eeprom_xtal_record.cpp)
 target_include_directories(radio_shell_logic PUBLIC
@@ -2200,6 +2207,14 @@ add_executable(crystal_resolver_tests
 target_link_libraries(crystal_resolver_tests
   PRIVATE radio_core GTest::gtest_main)
 add_test(NAME crystal_resolver_tests COMMAND crystal_resolver_tests)
+add_executable(nvs_af_settings_store_tests
+  radio_shell/nvs_af_settings_store_tests.cpp)
+target_include_directories(nvs_af_settings_store_tests PRIVATE radio_core
+  boot_shell platform_core)
+target_link_libraries(nvs_af_settings_store_tests
+  PRIVATE radio_shell_logic boot_shell_fakes GTest::gtest_main)
+add_test(NAME nvs_af_settings_store_tests
+  COMMAND nvs_af_settings_store_tests)
 add_executable(crystal_adapters_tests
   radio_shell/crystal_adapters_tests.cpp)
 target_include_directories(crystal_adapters_tests PRIVATE radio_core

@@ -12,7 +12,7 @@ idf_component_register(
          "src/fm_follow_policy.cpp" "src/fm_station_identity.cpp"
          "src/fm_hunt.cpp" "src/fm_following.cpp"
          "src/dab_return.cpp" "src/dab_follow_policy.cpp"
-         "src/dab_hunt.cpp" "src/dab_following.cpp" "src/boot_state.cpp"
+         "src/dab_hunt.cpp" "src/dab_following.cpp" "src/af_control_box.cpp" "src/boot_state.cpp"
          "src/boot_deadline.cpp" "src/image_streamer.cpp"
          "src/boot_parts.cpp" "src/boot_loader.cpp"
          "src/boot_sequence.cpp"
