@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 787A-C306-03D7-BBD4
+// uses-cert: stamp-file GOLD E527-54AE-4AC2-5967
 /// @file
 /// The fixed list of the peripheral checks, their names and the sizes of a
 /// reading. This file holds values only. The Wi-Fi is not listed: it is a
@@ -26,11 +26,12 @@ enum class PeripheralCheck {
     Radio,
     Bt,
     Si4684Store,
-    AnalogGate
+    AnalogGate,
+    Battery
 };
 
 /// Number of expected checks. Changing the list must change this value too.
-inline constexpr std::size_t kPeripheralCheckCount = 10;
+inline constexpr std::size_t kPeripheralCheckCount = 11;
 
 /// Every check there is, in the order it is reported; expectedChecks() says
 /// which of them are expected at one start.
@@ -39,7 +40,8 @@ inline constexpr std::array kExpectedChecks = {
     PeripheralCheck::FlashU3, PeripheralCheck::FlashU7,
     PeripheralCheck::Eui64,   PeripheralCheck::Dsp,
     PeripheralCheck::Radio,   PeripheralCheck::Bt,
-    PeripheralCheck::Si4684Store, PeripheralCheck::AnalogGate};
+    PeripheralCheck::Si4684Store, PeripheralCheck::AnalogGate,
+    PeripheralCheck::Battery};
 
 static_assert(kExpectedChecks.size() == kPeripheralCheckCount,
               "a check was added or removed: review the list");
@@ -65,12 +67,14 @@ inline constexpr char kSi4684StoreName[] = "si4684_store";
 
 /// Name of the check of bootSafe(), which turns the analog domain off.
 inline constexpr char kAnalogGateName[] = "analog_gate";
+/// Name of the check of the battery faults of the charger.
+inline constexpr char kBatteryName[] = "battery";
 /// Names of the checks, indexed by PeripheralCheck.
 inline constexpr std::array<const char*, kPeripheralCheckCount>
     kPeripheralCheckNames = {kChargerName, kGaugeName, kFlashU3Name,
                              kFlashU7Name, kEui64Name, kDspName,
                              kRadioName,   kBtName,    kSi4684StoreName,
-                             kAnalogGateName};
+                             kAnalogGateName, kBatteryName};
 
 /// Name of the NVS check of the boot self-test.
 inline constexpr char kNvsName[] = "nvs";
@@ -108,7 +112,7 @@ inline constexpr std::array<std::optional<std::uint32_t>,
         kPowerMaxAgeMs,    kPowerMaxAgeMs,    kIdentityMaxAgeMs,
         kIdentityMaxAgeMs, kIdentityMaxAgeMs, kLiveMaxAgeMs,
         kLiveMaxAgeMs,     kLiveMaxAgeMs,     kIdentityMaxAgeMs,
-        std::nullopt};
+        std::nullopt,      kPowerMaxAgeMs};
 
 /// Detail of the cached reading of a check before its first outcome.
 inline constexpr char kNotReadDetail[] = "not_read";

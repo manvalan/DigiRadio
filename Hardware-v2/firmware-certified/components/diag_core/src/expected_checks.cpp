@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 98AC-2011-0839-9243
+// uses-cert: stamp-file GOLD 2DCA-55F4-3AAA-3E8C
 /// @file
 /// The one rule that says which checks an image needs.
 
@@ -19,13 +19,14 @@ std::size_t ExpectedChecks::count() const noexcept
     return set_.count();
 }
 
-// uses-cert: stamp GOLD 2AE0-D45B-2B0E-AD1D
+// uses-cert: stamp GOLD 7C7E-8FF7-900F-5E14
 ExpectedChecks expectedChecks(power::BatteryFitted fitted) noexcept
 {
     std::bitset<kPeripheralCheckCount> set;
     set.set();
     if (fitted == power::BatteryFitted::No) {
         set.reset(static_cast<std::size_t>(PeripheralCheck::Gauge));
+        set.reset(static_cast<std::size_t>(PeripheralCheck::Battery));
     }
     return ExpectedChecks{set};
 }

@@ -1,2 +1,3 @@
 idf_component_register(SRCS "src/analog_gate_check.cpp"
-    INCLUDE_DIRS "include" REQUIRES diag_core platform_core)
+    "src/battery_check.cpp" "src/charger_observers.cpp"
+    INCLUDE_DIRS "include" REQUIRES diag_core platform_core power_core)

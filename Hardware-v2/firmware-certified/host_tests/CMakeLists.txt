@@ -1269,10 +1269,12 @@ target_link_libraries(compact_status_tests PRIVATE ble_maint
 add_test(NAME compact_status_tests COMMAND compact_status_tests)
 
 add_library(diag_board
-  ../components/diag_board/src/analog_gate_check.cpp)
+  ../components/diag_board/src/analog_gate_check.cpp
+  ../components/diag_board/src/battery_check.cpp
+  ../components/diag_board/src/charger_observers.cpp)
 target_include_directories(diag_board PUBLIC
   ../components/diag_board/include)
-target_link_libraries(diag_board PUBLIC diag_core)
+target_link_libraries(diag_board PUBLIC diag_core power_core)
 
 add_executable(reading_cell_tests diag_core/reading_cell_tests.cpp)
 target_link_libraries(reading_cell_tests PRIVATE diag_core GTest::gtest_main)
@@ -1289,3 +1291,9 @@ add_executable(expected_checks_tests diag_core/expected_checks_tests.cpp)
 target_link_libraries(expected_checks_tests PRIVATE diag_api
   GTest::gtest_main)
 add_test(NAME expected_checks_tests COMMAND expected_checks_tests)
+
+add_executable(battery_check_tests diag_board/battery_check_tests.cpp)
+target_include_directories(battery_check_tests PRIVATE diag_core)
+target_link_libraries(battery_check_tests PRIVATE diag_board
+  GTest::gtest_main)
+add_test(NAME battery_check_tests COMMAND battery_check_tests)

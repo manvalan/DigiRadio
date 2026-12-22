@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2C00-35B4-58CF-2CD5
+// uses-cert: stamp-file GOLD 298B-A705-4FA5-2AC7
 /// @file
 /// Host tests of the registry of the peripheral checks.
 
@@ -127,10 +127,13 @@ TEST(DiagRegistry, DuplicateMakesTheSummaryFailedWithAllChecksPassing)
     EXPECT_EQ(filled.registry.summary(), Outcome::Failed);
 }
 
-// uses-cert: stamp GOLD C026-BD05-0700-0106
+// uses-cert: stamp GOLD 71F6-0332-579F-BC67
 TEST(DiagRegistryAge, APassCountsUpToItsMaximumAgeAndNotBeyond)
 {
-    for (std::size_t at = 0; at < diag_test::kAgedCheckCount; ++at) {
+    for (std::size_t at = 0; at < diag::kPeripheralCheckCount; ++at) {
+        if (diag_test::kSheetAgesMs[at] == diag_test::kNeverExpiresMs) {
+            continue;
+        }
         diag_test::FilledRegistry filled;
         const auto check = diag::kExpectedChecks[at];
         filled.clock.now = diag_test::kSheetAgesMs[at];

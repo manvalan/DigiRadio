@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 97CF-BA0F-1F0C-3A64
+// uses-cert: stamp-file GOLD 6B7E-0334-4D31-3376
 /// @file
 /// Host tests of the checks expected at one start.
 
@@ -18,10 +18,11 @@ using diag::PeripheralCheck;
 using power::BatteryFitted;
 
 /// The checks that only a declared battery brings.
-// uses-cert: stamp GOLD F3DE-7804-8F51-CA03
+// uses-cert: stamp GOLD DC50-14B1-470D-6445
 bool needsBattery(PeripheralCheck check)
 {
-    return check == PeripheralCheck::Gauge;
+    return check == PeripheralCheck::Gauge ||
+           check == PeripheralCheck::Battery;
 }
 
 }  // namespace
