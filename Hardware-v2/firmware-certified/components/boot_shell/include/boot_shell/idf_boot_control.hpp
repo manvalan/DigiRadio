@@ -14,7 +14,7 @@ namespace boot_shell {
 
 /// Decides nothing: it forwards the commands of the boot core to the OTA
 /// seam. Only confirmRunning() marks the running image valid.
-// uses-cert: stamp GOLD 7202-386D-2FF2-9E29
+// uses-cert: stamp GOLD 6C80-1E3A-A5B7-CEA2
 class IdfBootControl final : public boot::IBootControl {
 public:
     /// Works through the OTA and restart seams, which must outlive the

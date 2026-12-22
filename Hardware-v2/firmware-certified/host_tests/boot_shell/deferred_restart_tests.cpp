@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2C4A-363C-149A-1449
+// uses-cert: stamp-file GOLD 72F8-2CDA-3D38-6F0A
 /// @file
 /// Tests of the deferred restart: the caller returns before the board
 /// reboots, the reboot runs once in its own task, and a task that cannot
@@ -20,7 +20,7 @@
 namespace {
 
 using boot_shell::RestartState;
-using boot_shell_test::kSampleDelayMs;
+using boot_shell_test::kSampleDelay;
 
 /// Fixture: a deferred restart over the fake task and restart seams.
 // uses-cert: stamp GOLD 8E62-AE00-D140-AFDC
@@ -52,28 +52,28 @@ TEST_F(DeferredRestartTest, NothingIsAskedBeforeARequest)
     EXPECT_FALSE(tasks_.started().has_value());
 }
 
-// uses-cert: stamp GOLD 27D2-0555-039E-41DF
+// uses-cert: stamp GOLD 3687-9282-6B4D-3EB5
 TEST_F(DeferredRestartTest, RequestReturnsBeforeTheBoardRestarts)
 {
-    restart_.restartAfter(kSampleDelayMs);
+    restart_.restartAfter(kSampleDelay);
     EXPECT_TRUE(chip_.delays().empty());
     EXPECT_EQ(restart_.state(), RestartState::Scheduled);
 }
 
-// uses-cert: stamp GOLD 6DC6-CA98-6DC4-3F81
+// uses-cert: stamp GOLD 4A44-58B9-003F-BCED
 TEST_F(DeferredRestartTest, TaskRestartsOnceAfterTheDelayAsked)
 {
-    restart_.restartAfter(kSampleDelayMs);
+    restart_.restartAfter(kSampleDelay);
     runStartedTask();
     ASSERT_EQ(chip_.delays().size(), 1U);
-    EXPECT_EQ(chip_.delays().front(), kSampleDelayMs);
+    EXPECT_EQ(chip_.delays().front(), kSampleDelay);
     EXPECT_TRUE(tasks_.suspended());
 }
 
-// uses-cert: stamp GOLD A6FF-39E2-25B3-E4F9
+// uses-cert: stamp GOLD 6396-436A-B0DA-A235
 TEST_F(DeferredRestartTest, TaskHasItsOwnNameStackAndPriority)
 {
-    restart_.restartAfter(kSampleDelayMs);
+    restart_.restartAfter(kSampleDelay);
     ASSERT_TRUE(tasks_.started().has_value());
     EXPECT_STREQ(tasks_.started()->name, boot_shell::kRestartTaskName);
     EXPECT_EQ(tasks_.started()->stackWords,
@@ -81,39 +81,39 @@ TEST_F(DeferredRestartTest, TaskHasItsOwnNameStackAndPriority)
     EXPECT_EQ(tasks_.started()->priority, boot_shell::kRestartTaskPriority);
 }
 
-// uses-cert: stamp GOLD FCD7-6EC1-639F-7F47
+// uses-cert: stamp GOLD 105C-036C-8D52-54D1
 TEST_F(DeferredRestartTest, SecondRequestStartsNoSecondTask)
 {
-    restart_.restartAfter(kSampleDelayMs);
+    restart_.restartAfter(kSampleDelay);
     tasks_.failWith(boot_shell_test::kEspErrInvalidState);
-    restart_.restartAfter(boot::kRestartDelayMs);
+    restart_.restartAfter(boot::kRestartDelay);
     EXPECT_TRUE(chip_.delays().empty());
     runStartedTask();
     ASSERT_EQ(chip_.delays().size(), 1U);
-    EXPECT_EQ(chip_.delays().front(), kSampleDelayMs);
+    EXPECT_EQ(chip_.delays().front(), kSampleDelay);
 }
 
-// uses-cert: stamp GOLD 7645-8FF2-5CA5-A135
+// uses-cert: stamp GOLD 2CD6-4430-BA3A-4817
 TEST_F(DeferredRestartTest, TaskThatCannotStartRestartsAtOnce)
 {
     tasks_.failWith(boot_shell_test::kEspErrInvalidState);
-    restart_.restartAfter(kSampleDelayMs);
+    restart_.restartAfter(kSampleDelay);
     ASSERT_EQ(chip_.delays().size(), 1U);
-    EXPECT_EQ(chip_.delays().front(), 0U);
+    EXPECT_EQ(chip_.delays().front(), core::Delay<core::ms>{0});
     EXPECT_EQ(restart_.state(), RestartState::Immediate);
 }
 
-// uses-cert: stamp GOLD 9E96-3216-9721-2475
+// uses-cert: stamp GOLD 869B-9894-1348-5F53
 TEST_F(DeferredRestartTest, RequestAfterAnImmediateRestartIsIgnored)
 {
     tasks_.failWith(boot_shell_test::kEspErrInvalidState);
-    restart_.restartAfter(kSampleDelayMs);
-    restart_.restartAfter(kSampleDelayMs);
+    restart_.restartAfter(kSampleDelay);
+    restart_.restartAfter(kSampleDelay);
     EXPECT_EQ(chip_.delays().size(), 1U);
     EXPECT_EQ(restart_.state(), RestartState::Immediate);
 }
 
-// uses-cert: stamp GOLD 8C73-E342-0CF2-5911
+// uses-cert: stamp GOLD 061F-8D7C-4C61-B140
 TEST_F(DeferredRestartTest, BootControlReturnsBeforeTheBoardRestarts)
 {
     boot_shell::IdfBootControl control{ota_, restart_};
@@ -121,7 +121,7 @@ TEST_F(DeferredRestartTest, BootControlReturnsBeforeTheBoardRestarts)
     EXPECT_TRUE(chip_.delays().empty());
     runStartedTask();
     ASSERT_EQ(chip_.delays().size(), 1U);
-    EXPECT_EQ(chip_.delays().front(), boot::kRestartDelayMs);
+    EXPECT_EQ(chip_.delays().front(), boot::kRestartDelay);
 }
 
 // uses-cert: stamp GOLD F6BC-6500-50B6-9A34
