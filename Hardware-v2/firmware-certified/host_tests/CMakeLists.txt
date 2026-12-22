@@ -1719,6 +1719,22 @@ target_include_directories(i2s_link_io_tests PRIVATE platform_core)
 target_link_libraries(i2s_link_io_tests PRIVATE aio_lib GTest::gtest_main)
 add_test(NAME i2s_link_io_tests COMMAND i2s_link_io_tests)
 
+target_sources(bt1058 PRIVATE
+  ../components/bt1058/src/bt_link_watch.cpp
+  ../components/bt1058/src/bt_settings_supervisor.cpp
+  ../components/bt1058/src/bt_module_session.cpp
+  ../components/bt1058/src/bt1058_service.cpp)
+target_link_libraries(bt1058 PUBLIC boot_core platform_core)
+
+add_executable(bt_session_tests bt1058/bt_session_tests.cpp)
+target_include_directories(bt_session_tests PRIVATE bt1058)
+target_link_libraries(bt_session_tests PRIVATE bt1058 GTest::gtest_main)
+add_test(NAME bt_session_tests COMMAND bt_session_tests)
+
+add_executable(bt_service_tests bt1058/bt_service_tests.cpp)
+target_include_directories(bt_service_tests PRIVATE bt1058)
+target_link_libraries(bt_service_tests PRIVATE bt1058 GTest::gtest_main)
+add_test(NAME bt_service_tests COMMAND bt_service_tests)
 add_executable(radio_brief_tests radio_core/radio_brief_tests.cpp)
 target_include_directories(radio_brief_tests PRIVATE radio_core)
 target_link_libraries(radio_brief_tests PRIVATE radio_core GTest::gtest_main
