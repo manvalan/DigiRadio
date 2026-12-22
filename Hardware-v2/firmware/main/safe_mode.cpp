@@ -1257,6 +1257,8 @@ std::atomic<bool> gI2sRan{false};
 i2s_line_test::RunOptions gI2sOptions;
 constexpr int kPhoneMinS = 30;
 constexpr int kPhoneMaxS = 600;
+/** AT+PROFILE takes a 16-bit mask (manual example 20651). */
+constexpr int kProfileMax = 65535;
 
 void i2sTask(void* /*arg*/)
 {
@@ -1288,7 +1290,7 @@ esp_err_t handleI2sRun(httpd_req_t* req)
     if (gLongBusy || gBtBusy || gPinBusy) {
         return httpd_resp_sendstr(req, "busy");
     }
-    char query[64] = {};
+    char query[96] = {};
     const bool hasQuery = httpd_req_get_url_query_str(req, query, sizeof(query)) == ESP_OK;
     auto flag = [&](const char* key) {
         char value[4] = {};
@@ -1311,7 +1313,14 @@ esp_err_t handleI2sRun(httpd_req_t* req)
     if (hasQuery && httpd_query_key_value(query, "telefono", phone, sizeof(phone)) == ESP_OK) {
         phoneS = std::clamp(std::atoi(phone), kPhoneMinS, kPhoneMaxS);
     }
-    gI2sOptions = {flag("forza_esp_i2s"), wants("radio"), wants("esp"), wants("dsp"), phoneS};
+    // profilo=N: AT+PROFILE value tried first for the BT1058 source role.
+    char prof[8] = {};
+    int profileN = 0;
+    if (hasQuery && httpd_query_key_value(query, "profilo", prof, sizeof(prof)) == ESP_OK) {
+        profileN = std::clamp(std::atoi(prof), 0, kProfileMax);
+    }
+    gI2sOptions = {flag("forza_esp_i2s"), wants("radio"), wants("esp"), wants("dsp"), phoneS,
+                   profileN};
     gI2sRan = true;
     gI2sRunning = true;
     gLongBusy = true;

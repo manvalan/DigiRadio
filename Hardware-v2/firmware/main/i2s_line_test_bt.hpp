@@ -32,6 +32,11 @@ void lineBtAndToslink(std::vector<LineVerdict>& out);
  */
 void phoneToDsp(std::vector<LineVerdict>& out, int seconds);
 
+/** BT1058 V2.1.2: AT+PROFILE value tried first for the source role (line
+ *  4), before the built-in 343, 203, 331; 0 = none. Back to the starting
+ *  value at the end in every case. */
+void chooseSourceProfile(int profile);
+
 /**
  * Bluetooth devices nearby, without connecting or pairing: ESP32 Classic
  * inquiry (about 13 s, no analog side needed), and with viaBt1058 also the

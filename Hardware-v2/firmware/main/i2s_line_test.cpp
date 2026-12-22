@@ -841,6 +841,7 @@ std::vector<LineVerdict> run(const RunOptions& options)
         out.push_back({"Prova precedente (solo informativo)", LineResult::Info, prev});
     }
     i2s_journal::begin();
+    chooseSourceProfile(options.sourceProfile);
     board_v2::ignoreEspI2sOption(options.forceEspI2s);
     if (board_v2::espI2sDisabled()) {
         out.push_back({"Opzione 'I2S ESP32 spento' della scheda", LineResult::Skip,

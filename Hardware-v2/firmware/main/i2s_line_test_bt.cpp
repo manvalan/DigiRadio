@@ -99,7 +99,10 @@ const std::string kNa = "NA";
 /** AT+PROFILE bits (Feasycom AT manual, profile table; 2b/Q1). */
 constexpr int kProfileA2dpSink = 1 << 5;
 constexpr int kProfileA2dpSource = 1 << 6;
+constexpr int kProfileAvrcpController = 1 << 7;
 constexpr int kProfileAvrcpTarget = 1 << 8;
+/** profilo=N of the run; 0 = only the built-in values. */
+int gChosenProfile = 0;
 constexpr int kProfileSpp = 1 << 0;
 constexpr int kProfileGattServer = 1 << 1;
 constexpr int kProfileGattClient = 1 << 2;
@@ -532,6 +535,13 @@ void lineDspToBt(Bt1058At& at, const std::string& espMac, esp_bd_addr_t peer,
     }
     (void)esp_bt_gap_set_scan_mode(ESP_BT_CONNECTABLE, ESP_BT_GENERAL_DISCOVERABLE);
     xEventGroupClearBits(gEvents, kConnected | kStarted | kDisconnected);
+    // The BT1058 manual connects a source to a speaker with AT+SCAN=1, then
+    // AT+A2DPCONN=<MAC>, then waits for +A2DPSTAT=3: the scan first, so the
+    // ESP32 (discoverable now) is in the module's list.
+    const std::string seen = at.collect("AT+SCAN=1", "+SCAN=E", kBtScanMs);
+    at.note(seen.find(espMac) != std::string::npos
+                ? "l'ESP32 compare nella ricerca del BT1058\n"
+                : "l'ESP32 NON compare nella ricerca del BT1058\n");
     (void)at.command("AT+A2DPCONN=" + espMac, kAnswerMs);
     std::string d;
     LineResult res = LineResult::Fail;
@@ -700,9 +710,15 @@ void putBack(Bt1058At& at, const char* cmd, const char* key, const std::string& 
     // GATTC, HFP-AG, A2DP-SOURCE, AVRCP-TARGET = 343 (6-bt1058-v212-
     // ricerca.md). That first; then the starting value with only the A2DP
     // bits swapped (171 -> 203).
+    // A value chosen by us (/api/i2s/run?profilo=N, e.g. from Feasycom)
+    // goes first; 331 = 203 with AVRCP Target in place of Controller.
     const int sourceOnly = (profile | kProfileA2dpSource) & ~kProfileA2dpSink;
-    const int tries[2] = {kProfileManualSource, sourceOnly};
+    const int withTarget = (sourceOnly & ~kProfileAvrcpController) | kProfileAvrcpTarget;
+    const int tries[4] = {gChosenProfile, kProfileManualSource, sourceOnly, withTarget};
     for (const int p : tries) {
+        if (p <= 0) {
+            continue;
+        }
         at.note("provo AT+PROFILE=" + std::to_string(p) + "\n");
         const bool sent = at.command("AT+PROFILE=" + std::to_string(p));
         (void)at.command("AT+AUXCFG=3");
@@ -1167,6 +1183,11 @@ std::string scanNearby(bool viaBt1058)
 void phoneToDsp(std::vector<LineVerdict>& out, int seconds)
 {
     phoneLine(out, seconds);
+}
+
+void chooseSourceProfile(int profile)
+{
+    gChosenProfile = profile;
 }
 
 void lineBtAndToslink(std::vector<LineVerdict>& out)
