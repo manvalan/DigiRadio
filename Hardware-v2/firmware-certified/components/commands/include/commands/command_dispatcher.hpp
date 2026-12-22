@@ -27,7 +27,7 @@ enum class PresetReason {
 /// and BLE front ends ask for a person's commands; the composition and the
 /// alarms ask for the stored preference, which the policy must allow. It
 /// keeps no state.
-// uses-cert: stamp GOLD 73BA-F192-00AF-A710
+// uses-cert: stamp GOLD 0F3C-DF2F-8C7D-4F37
 class CommandDispatcher {
 public:
     /// The token of a command that arrived on the channel, or nothing when
