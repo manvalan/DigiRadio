@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8D4F-535C-43A4-1C6C
+// uses-cert: stamp-file GOLD B00B-1B8A-5096-6444
 /// @file
 /// Reading of the state of the image store.
 
@@ -17,32 +17,38 @@ namespace {
 
 /// Identity of one image, and whether it can be loaded: a whole number of
 /// words, as AN649 images are, with the CRC of the header.
-// uses-cert: stamp GOLD 2E5C-0313-77C3-4FCC
+// uses-cert: stamp GOLD 7E93-A681-EBF3-F433
 ImageReport inspectImage(const IFlashReader& flash, const BlobEntry& entry,
                          std::span<std::uint8_t> scratch)
 {
     const StoreImageSource image(flash, entry);
     return {.size = entry.size,
             .crc32 = entry.crc32,
-            .ok = entry.size % kWordBytes == 0 &&
-                  ImageVerifier::verify(image, scratch).has_value()};
+            .verdict = entry.size.value() % kWordBytes == 0 &&
+                               ImageVerifier::verify(image, scratch)
+                                   .has_value()
+                           ? ImageVerdict::Good
+                           : ImageVerdict::Bad};
 }
 
 /// State of a store whose header is good.
-// uses-cert: stamp GOLD EC05-5F88-3F5C-AA9B
+// uses-cert: stamp GOLD DFFD-3CCC-D9F1-8F92
 StoreState stateOf(std::span<const ImageReport> images)
 {
-    const bool intact = std::ranges::all_of(images, &ImageReport::ok);
+    const bool intact =
+        std::ranges::all_of(images, [](const ImageReport& image) {
+            return image.verdict == ImageVerdict::Good;
+        });
     return intact ? StoreState::Valid : StoreState::CrcBad;
 }
 
 }  // namespace
 
-// uses-cert: stamp GOLD 36C5-8754-6BE5-B721
+// uses-cert: stamp GOLD C2B5-3CE7-7185-FD8E
 RadioResult<StoreHeader> readStoreHeader(const IFlashReader& flash)
 {
     std::array<std::uint8_t, kStoreHeaderSize> bytes{};
-    const auto got = flash.read(0, bytes);
+    const auto got = flash.read(StoreOffset{core::Size<core::bytes>{0}}, bytes);
     if (!got) {
         return std::unexpected(got.error());
     }

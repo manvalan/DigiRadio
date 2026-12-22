@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6CE2-CC16-7A30-2BDA
+// uses-cert: stamp-file GOLD 5EA2-50D3-F40B-167D
 /// @file
 /// Bytes of the Si4684 commands.
 
@@ -25,14 +25,16 @@ void SiCommand::append(std::uint8_t value) noexcept
     }
 }
 
-// uses-cert: stamp GOLD 025E-03F9-9E3E-2AD5
+// uses-cert: stamp GOLD 6DB6-8687-7AF1-E150
 SiCommand powerUp(const PowerUpParams& params) noexcept
 {
     SiCommand command = withoutArguments(kOpPowerUp);
     command.append(kPowerUpClockMode);
-    command.append(params.ibias);
-    appendLe32(command, params.xtalHz);
-    command.append(params.ctun);
+    command.append(params.bias.value());
+    appendLe32(
+        command,
+        static_cast<std::uint32_t>(params.crystal.value().value()));
+    command.append(params.trim.value());
     command.append(kPowerUpFixedArg);
     appendZeros(command, kPowerUpPadBytes);
     command.append(kPowerUpTailArg);
@@ -74,10 +76,12 @@ SiCommand setProperty(const Property& property) noexcept
     return command;
 }
 
-// uses-cert: stamp GOLD 0FE0-BB35-021B-A5B9
-RadioResult<SiCommand> hostLoadHeader(std::size_t payloadBytes) noexcept
+// uses-cert: stamp GOLD 78A2-6B11-D19F-E5E0
+RadioResult<SiCommand> hostLoadHeader(
+    core::Size<core::bytes> payloadBytes) noexcept
 {
-    if (payloadBytes == 0 || payloadBytes > kMaxHostLoadPayload) {
+    if (payloadBytes <= core::Size<core::bytes>{0} ||
+        payloadBytes > core::Size<core::bytes>{kMaxHostLoadPayload}) {
         return std::unexpected(RadioError::BadArgument);
     }
     SiCommand command;

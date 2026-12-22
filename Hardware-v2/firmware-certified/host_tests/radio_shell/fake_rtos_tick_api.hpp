@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2E6C-8839-9443-8188
+// uses-cert: stamp-file GOLD B895-DFA1-935F-CD1F
 /// @file
 /// Test double of the tick seam.
 #pragma once
@@ -11,7 +11,7 @@
 namespace radio_shell_test {
 
 /// Tick seam with a chosen period that records every wait.
-// uses-cert: stamp GOLD 43C4-2D6A-0807-3BB5
+// uses-cert: stamp GOLD 52A8-8E7D-4905-8226
 class FakeRtosTickApi final : public radio_shell::IRtosTickApi {
 public:
     /// A tick that lasts the given milliseconds.
@@ -22,15 +22,18 @@ public:
     }
 
     /// The period given at construction.
-    // uses-cert: stamp GOLD 5BB3-5249-0913-5A8B
-    [[nodiscard]] std::uint32_t tickPeriodMs() const override
+    // uses-cert: stamp GOLD 7DEF-EA58-011A-5C28
+    [[nodiscard]] core::Delay<core::ms> tickPeriod() const override
     {
-        return periodMs_;
+        return core::Delay<core::ms>{periodMs_};
     }
 
     /// Records the wait.
-    // uses-cert: stamp GOLD 7236-C8D1-4B45-0AF5
-    void delayTicks(std::uint32_t ticks) override { waits_.push_back(ticks); }
+    // uses-cert: stamp GOLD B22D-CCBB-C243-6068
+    void delayTicks(radio_shell::TickCount ticks) override
+    {
+        waits_.push_back(ticks.value());
+    }
 
     /// Every wait asked for, in ticks, in order.
     // uses-cert: stamp GOLD 7376-0FE6-C2F3-0121

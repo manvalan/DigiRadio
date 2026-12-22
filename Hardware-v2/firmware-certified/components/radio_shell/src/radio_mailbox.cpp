@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 33FA-860E-35A3-C212
+// uses-cert: stamp-file GOLD 7FCC-4382-7B73-465F
 /// @file
 /// The command queue of the radio task.
 
@@ -6,19 +6,19 @@
 
 namespace radio_shell {
 
-// uses-cert: stamp GOLD 6686-17E1-EBFC-A6BF
+// uses-cert: stamp GOLD C632-F244-1D14-3D01
 RadioMailbox::RadioMailbox(IRadioSignals& signals,
-                           const radio::IClockMs& clock) noexcept
+                           const core::IMonotonicClock& clock) noexcept
     : signals_(signals), clock_(clock)
 {
 }
 
 std::expected<radio::CommandStatus, radio_api::QueueFailure>
-// uses-cert: stamp GOLD A8BA-4302-35EA-DEC2
+// uses-cert: stamp GOLD 5006-13F0-4DD4-F3A2
 RadioMailbox::submit(const radio::RadioCommand& command,
-                     radio::Deadline deadline)
+                     core::Instant<core::ms> deadline)
 {
-    if (now().atMs >= deadline.atMs) {
+    if (now() >= deadline) {
         return std::unexpected(radio_api::QueueFailure::Timeout);
     }
     std::unique_lock lock(mutex_);
@@ -32,8 +32,8 @@ RadioMailbox::submit(const radio::RadioCommand& command,
     return awaitReply(ticket->slot, deadline);
 }
 
-// uses-cert: stamp GOLD F845-A36D-2839-E11E
-std::optional<TakenCommand> RadioMailbox::take(radio::WaitMs most)
+// uses-cert: stamp GOLD 5092-C28C-79B9-5961
+std::optional<TakenCommand> RadioMailbox::take(core::Delay<core::ms> most)
 {
     if (auto ready = claimNow()) {
         return ready;
@@ -42,7 +42,7 @@ std::optional<TakenCommand> RadioMailbox::take(radio::WaitMs most)
     return claimNow();
 }
 
-// uses-cert: stamp GOLD 63A5-716C-25BE-C33C
+// uses-cert: stamp GOLD 037C-DEE4-1BA2-C695
 void RadioMailbox::complete(const CommandTicket& ticket,
                             const radio::CommandStatus& status)
 {
@@ -55,15 +55,14 @@ void RadioMailbox::complete(const CommandTicket& ticket,
 }
 
 std::expected<radio::CommandStatus, radio_api::QueueFailure>
-// uses-cert: stamp GOLD D3D1-E644-EB17-A6F8
-RadioMailbox::awaitReply(ReplySlot slot, radio::Deadline deadline)
+// uses-cert: stamp GOLD ADA0-5D55-F80F-5B2B
+RadioMailbox::awaitReply(ReplySlot slot, core::Instant<core::ms> deadline)
 {
     std::unique_lock lock(mutex_);
     std::optional<radio::CommandStatus> reply = slots_.collect(slot);
-    for (auto at = now(); !reply && at.atMs < deadline.atMs; at = now()) {
+    for (auto at = now(); !reply && at < deadline; at = now()) {
         lock.unlock();
-        signals_.waitReply(slot, {static_cast<std::uint32_t>(
-                                     deadline.atMs - at.atMs)});
+        signals_.waitReply(slot, deadline - at);
         lock.lock();
         reply = slots_.collect(slot);
     }
@@ -76,17 +75,17 @@ RadioMailbox::awaitReply(ReplySlot slot, radio::Deadline deadline)
     return *reply;
 }
 
-// uses-cert: stamp GOLD 8A77-10D6-588C-658D
+// uses-cert: stamp GOLD A66B-59D5-791F-CE72
 std::optional<TakenCommand> RadioMailbox::claimNow()
 {
     const std::lock_guard lock(mutex_);
     return slots_.claim(now());
 }
 
-// uses-cert: stamp GOLD 6D76-B1C3-083C-D174
-radio::Deadline RadioMailbox::now() const
+// uses-cert: stamp GOLD F26E-1599-748B-DCA5
+core::Instant<core::ms> RadioMailbox::now() const
 {
-    return {clock_.nowMs()};
+    return clock_.now();
 }
 
 }  // namespace radio_shell

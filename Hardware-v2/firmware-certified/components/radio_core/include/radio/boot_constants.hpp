@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 95CF-9316-F3D5-AE0C
+// uses-cert: stamp-file GOLD 8425-1F22-CB92-8F00
 /// @file
 /// Waits and reply layout of the boot of the Si4684 (AN649 and the legacy
 /// driver). Nothing else in the boot code holds a number.
@@ -7,6 +7,7 @@
 #include <cstddef>
 #include <cstdint>
 
+#include "core/quantity.hpp"
 #include "radio/radio_constants.hpp"
 
 namespace radio {
@@ -19,16 +20,16 @@ constexpr std::uint8_t kRstbReleased = 1;
 constexpr std::uint8_t kSmodeSpi = 0;
 
 /// Time RSTB stays low.
-constexpr std::uint32_t kResetLowMs = 5;
+constexpr core::Delay<core::ms> kResetLow{5};
 
 /// Wait after RSTB goes high, before the first command.
-constexpr std::uint32_t kResetSettleMs = 20;
+constexpr core::Delay<core::ms> kResetSettle{20};
 
 /// Wait after POWER_UP.
-constexpr std::uint32_t kPowerUpSettleMs = 20;
+constexpr core::Delay<core::ms> kPowerUpSettle{20};
 
 /// Wait after the ROM patch, before the next LOAD_INIT.
-constexpr std::uint32_t kPatchSettleMs = 4;
+constexpr core::Delay<core::ms> kPatchSettle{4};
 
 /// Bytes of one host load piece of the application image and of the ROM
 /// patch: the sizes of the legacy driver, the only ones tried on the board.

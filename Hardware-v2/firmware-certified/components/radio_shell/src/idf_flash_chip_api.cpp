@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2DAD-3503-7E18-808E
+// uses-cert: stamp-file GOLD 6BAD-725C-8A55-B4AC
 /// @file
 /// ESP-IDF forwarder of the flash seam.
 
@@ -8,11 +8,13 @@
 
 namespace radio_shell {
 
-// uses-cert: stamp GOLD 3B2E-29B8-01A8-A138
+// uses-cert: stamp GOLD 6391-C241-B004-6D3E
 boot_shell::EspCode IdfFlashChipApi::readChip(
-    std::uint32_t address, std::span<std::uint8_t> out) const
+    core::FlashOffset address, std::span<std::uint8_t> out) const
 {
-    return esp_flash_read(esp_flash_default_chip, out.data(), address,
+    return esp_flash_read(esp_flash_default_chip, out.data(),
+                          static_cast<std::uint32_t>(
+                              address.fromOrigin().value()),
                           static_cast<std::uint32_t>(out.size()));
 }
 

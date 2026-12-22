@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0555-D6AE-CB28-D913
+// uses-cert: stamp-file GOLD 3FB3-0965-BFDE-27EE
 /// @file
 /// FreeRTOS forwarder of the tick seam.
 
@@ -9,16 +9,16 @@
 
 namespace radio_shell {
 
-// uses-cert: stamp GOLD 424F-21B1-40A0-FECF
-std::uint32_t IdfRtosTickApi::tickPeriodMs() const
+// uses-cert: stamp GOLD 46E5-C2CF-3BC6-F286
+core::Delay<core::ms> IdfRtosTickApi::tickPeriod() const
 {
-    return portTICK_PERIOD_MS;
+    return core::Delay<core::ms>{portTICK_PERIOD_MS};
 }
 
-// uses-cert: stamp GOLD 18CC-ED59-873B-AECE
-void IdfRtosTickApi::delayTicks(std::uint32_t ticks)
+// uses-cert: stamp GOLD D114-DD49-569A-B530
+void IdfRtosTickApi::delayTicks(TickCount ticks)
 {
-    vTaskDelay(static_cast<TickType_t>(ticks));
+    vTaskDelay(static_cast<TickType_t>(ticks.value()));
 }
 
 }  // namespace radio_shell

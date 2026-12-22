@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4C86-4C3B-B718-904B
+// uses-cert: stamp-file GOLD FB2B-5F03-A26E-8EE1
 /// @file
 /// Sample values of the radio health tests.
 #pragma once
@@ -6,11 +6,14 @@
 #include <array>
 #include <cstddef>
 #include <cstdint>
+
+#include "core/quantity.hpp"
 #include <string_view>
 #include <utility>
 
 #include "radio/radio_error.hpp"
 
+#include "radio/dab_signal.hpp"
 namespace radio_test {
 
 /// Every error with the name the health card shows for it.
@@ -33,7 +36,7 @@ constexpr auto kErrorNames =
     });
 
 /// Boot time of the sample chip, in milliseconds.
-constexpr std::uint32_t kSampleBootMs = 260;
+constexpr core::Delay<core::ms> kSampleBootTime{260};
 
 /// FM measure of the sample channel: a signal below 0 dBuV.
 constexpr std::int8_t kSampleFmRssi = -3;
@@ -42,15 +45,15 @@ constexpr std::uint32_t kSampleFmKhz = 104500;
 
 /// DAB measure of the sample ensemble.
 constexpr std::int8_t kSampleDabRssi = 41;
-constexpr std::int8_t kSampleDabSnr = -5;
-constexpr std::uint8_t kSampleDabCnr = 14;
-constexpr std::uint8_t kSampleFicQuality = 98;
+constexpr core::Level<core::dB> kSampleDabSnr{-5};
+constexpr core::Level<core::dB> kSampleDabCnr{14};
+constexpr core::Ratio<core::percent> kSampleFicQuality{98};
 constexpr std::uint16_t kSampleFicErrors = 700;
 
 /// Index of channel 12C in the Band III plan.
-constexpr std::uint8_t kSampleDabIndex = 30;
+constexpr radio::DabChannelIndex kSampleDabIndex{30};
 
 /// An index past the last channel of the plan.
-constexpr std::uint8_t kUnknownDabIndex = 200;
+constexpr radio::DabChannelIndex kUnknownDabIndex{200};
 
 }  // namespace radio_test

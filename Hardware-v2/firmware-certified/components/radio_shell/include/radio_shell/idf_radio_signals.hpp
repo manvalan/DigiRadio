@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0DE4-0B7C-7492-6F4B
+// uses-cert: stamp-file GOLD 5C15-C7C0-7EBC-2D8B
 /// @file
 /// FreeRTOS implementation of the signal seam. Compiled for the target only.
 #pragma once
@@ -14,7 +14,7 @@
 namespace radio_shell {
 
 /// Static binary semaphores, one for the work and one per slot.
-// uses-cert: stamp GOLD 9B2F-EE25-8C28-1D9D
+// uses-cert: stamp GOLD 1C70-BCEA-A069-6A4C
 class IdfRadioSignals final : public IRadioSignals {
 public:
     /// Creates the semaphores, all lowered.
@@ -24,13 +24,13 @@ public:
     void raiseWork() override;
 
     /// Takes the work semaphore.
-    void waitWork(radio::WaitMs most) override;
+    void waitWork(core::Delay<core::ms> most) override;
 
     /// Gives the semaphore of the slot.
     void raiseReply(ReplySlot slot) override;
 
     /// Takes the semaphore of the slot.
-    void waitReply(ReplySlot slot, radio::WaitMs most) override;
+    void waitReply(ReplySlot slot, core::Delay<core::ms> most) override;
 
 private:
     /// A semaphore with its own memory.

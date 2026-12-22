@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1994-AAB8-FA91-A733
+// uses-cert: stamp-file GOLD 3EA1-39FC-7910-4898
 /// @file
 /// Host tests of the check of an image against its CRC-32.
 
@@ -7,6 +7,7 @@
 
 #include <gtest/gtest.h>
 
+#include "store_test_values.hpp"
 #include "fake_flash_reader.hpp"
 #include "image_test_constants.hpp"
 #include "radio/image_store_header.hpp"
@@ -51,13 +52,15 @@ TEST(ImageVerifier, RefusesAChangedImage)
 }
 
 /// An image of size 0 is no image, whatever CRC it claims.
-// uses-cert: stamp GOLD 306C-99ED-45CF-509A
+// uses-cert: stamp GOLD 999D-7637-3F9F-7780
 TEST(ImageVerifier, EmptyImageIsMissing)
 {
     const radio_test::FakeFlashReader flash;
     const radio::StoreImageSource source(
-        flash, {.offset = radio_test::kImageOffsets[0], .size = 0,
-                .crc32 = 0});
+        flash, {.offset =
+                    radio_test::storeAt(radio_test::kImageOffsets[0]),
+                .size = radio_test::sizeOf(0),
+                .crc32 = radio_test::crcOf(0)});
     std::array<std::uint8_t, radio_test::kWindow> scratch{};
     const auto result = radio::ImageVerifier::verify(source, scratch);
     ASSERT_FALSE(result.has_value());
@@ -77,14 +80,14 @@ TEST(ImageVerifier, ShortReadHalfwayIsABusError)
 }
 
 /// With no room to read into, the check cannot run.
-// uses-cert: stamp GOLD 2673-7F78-74CB-F574
+// uses-cert: stamp GOLD ACFC-A022-35D0-8E46
 TEST(ImageVerifier, EmptyScratchIsABadArgument)
 {
     const radio_test::FakeFlashReader flash;
     const radio::StoreImageSource source(
-        flash, {.offset = radio_test::kImageOffsets[0],
-                .size = radio_test::kImageSizes[0],
-                .crc32 = radio_test::kImageCrcs[0]});
+        flash, {.offset = radio_test::storeAt(radio_test::kImageOffsets[0]),
+                .size = radio_test::sizeOf(radio_test::kImageSizes[0]),
+                .crc32 = radio_test::crcOf(radio_test::kImageCrcs[0])});
     const auto result = radio::ImageVerifier::verify(source, {});
     ASSERT_FALSE(result.has_value());
     EXPECT_EQ(result.error(), radio::RadioError::BadArgument);
