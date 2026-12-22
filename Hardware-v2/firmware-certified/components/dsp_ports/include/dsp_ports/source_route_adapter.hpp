@@ -12,7 +12,7 @@ namespace dsp_ports {
 
 /// Source route over the DSP task. It does not mute: svc::SourceSelector
 /// mutes around it.
-// uses-cert: stamp GOLD FB83-0813-FF96-BE12
+// uses-cert: stamp GOLD 89A0-45DE-1AF4-1487
 class SourceRouteAdapter final : public svc::ISourceRoute {
 public:
     /// The mailbox of the DSP task must outlive the adapter.
