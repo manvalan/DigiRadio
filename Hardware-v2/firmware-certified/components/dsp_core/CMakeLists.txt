@@ -29,6 +29,7 @@ idf_component_register(SRCS
     "src/register_span.cpp"
     "src/safeload.cpp"
     "src/safeload_writer.cpp"
+    "src/sigma_blocks.cpp"
     "src/sigma_bridge_core.cpp"
     "src/sigma_parser.cpp"
     "src/sigma_policy.cpp"

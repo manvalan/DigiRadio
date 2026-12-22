@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9A14-517E-33E4-2596
+// uses-cert: stamp-file GOLD 4B3E-AAFD-F3DE-A650
 /// @file
 /// Executes SigmaStudio+ requests on the ADAU1452. No sockets.
 #pragma once
@@ -12,6 +12,7 @@
 #include "dsp/dsp_delay.hpp"
 #include "dsp/dsp_error.hpp"
 #include "dsp/safeload_writer.hpp"
+#include "dsp/sigma_blocks.hpp"
 #include "dsp/sigma_policy.hpp"
 #include "dsp/sigma_protocol.hpp"
 
@@ -19,7 +20,7 @@ namespace dsp {
 
 /// One session, which lasts until the next boot. It uses the bus, so it
 /// belongs to the task that owns it.
-// uses-cert: stamp GOLD 6EF1-6F00-258C-0952
+// uses-cert: stamp GOLD CA5B-E734-EAE0-3BD9
 class SigmaBridgeCore {
 public:
     /// Uses the bus and the delay, which must outlive this object.
@@ -28,8 +29,10 @@ public:
         IAdauBus& bus, IDspDelay& delay, SigmaPolicy policy) noexcept
         : bus_(bus), delay_(delay), writer_(bus, delay), policy_(policy) {}
 
-    /// Carries out the request if the policy admits it. A safeload takes at
-    /// most kSafeloadMaxWords words. A refused request touches no bus.
+    /// Carries out the request if the policy admits it. A large transfer
+    /// goes out in blocks and a long safeload in groups of
+    /// kSafeloadMaxWords words; the first failure stops it. A refused
+    /// request touches no bus.
     std::expected<void, DspError> execute(const SigmaRequest& request);
 
     /// Bytes to send back for the last request: the response of a read, a
@@ -49,7 +52,10 @@ private:
     std::expected<void, DspError> carryOut(const SigmaWrite& write);
     std::expected<void, DspError> carryOut(const SigmaRead& read);
     std::expected<void, DspError> send(const SigmaWrite& write);
-    std::expected<void, DspError> safeload(const SigmaWrite& write);
+    std::expected<void, DspError> sendBlock(
+        const SigmaWrite& write, const BusBlock& block);
+    std::expected<void, DspError> readBlocks(
+        AdauAddress first, std::span<std::uint8_t> out);
 
     IAdauBus& bus_;
     IDspDelay& delay_;

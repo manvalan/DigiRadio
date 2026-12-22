@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3DFB-2938-DCBC-06EA
+// uses-cert: stamp-file GOLD E954-8020-F03F-4BEF
 /// @file
 /// Tests of the SigmaStudio+ bridge: policy and execution on a fake bus.
 
@@ -6,11 +6,13 @@
 
 #include <algorithm>
 
+#include "dsp/big_endian.hpp"
 #include "dsp/sigma_bridge_core.hpp"
 #include "dsp/sigma_parser.hpp"
 #include "fakes.hpp"
 #include "safeload_log.hpp"
 #include "sigma_frames.hpp"
+#include "sigma_test_constants.hpp"
 
 namespace dsp::test {
 namespace {
@@ -96,16 +98,69 @@ TEST(SigmaBridgeCore, SendsASafeloadThroughTheSafeloadRegisters)
     EXPECT_EQ(loadedCells(rig.bus), loaded);
 }
 
-// uses-cert: stamp GOLD 560B-F58D-0235-F794
-TEST(SigmaBridgeCore, TakesAtMostFiveSafeloadWords)
+// uses-cert: stamp GOLD C865-3F74-0F62-594B
+TEST(SigmaBridgeCore, SafeloadsMoreThanFiveWordsInGroups)
 {
     BridgeRig rig;
-    expectKeptFromChip(rig,
-        safeloadFrame(kSigmaDataAddress, kSigmaSixWords),
-        DspError::BadArgument);
     EXPECT_TRUE(
-        rig.send(safeloadFrame(kSigmaDataAddress, kSigmaFiveWords)));
-    EXPECT_EQ(rig.bus.writes().size(), kSafeloadWords + 2);
+        rig.send(safeloadFrame(kSigmaDataAddress, kSigmaTwelveWords)));
+    std::vector<std::uint32_t> targets;
+    for (const auto& write : rig.bus.writes()) {
+        if (write.address == kSafeloadTarget) {
+            targets.push_back(readBigEndian(write.data));
+        }
+    }
+    const std::vector<std::uint32_t> expected{kSigmaDataAddress,
+        kSigmaDataAddress + kSigmaGroupWords,
+        kSigmaDataAddress + kSigmaTwoGroupsWords};
+    EXPECT_EQ(targets, expected);
+}
+
+// uses-cert: stamp GOLD 944F-3C4C-0AD4-8084
+TEST(SigmaBridgeCore, SplitsALargeWriteIntoBlocks)
+{
+    BridgeRig rig;
+    EXPECT_TRUE(
+        rig.send(writeFrame(kSigmaDm1Address, kSigmaV5LargestBytes)));
+    std::size_t sent = 0;
+    for (const auto& write : rig.bus.writes()) {
+        EXPECT_LE(write.data.size(), kBlockMaxBytes);
+        EXPECT_EQ(write.address, kSigmaDm1Address + sent / kCellBytes);
+        sent += write.data.size();
+    }
+    EXPECT_EQ(sent, kSigmaV5LargestBytes);
+}
+
+// uses-cert: stamp GOLD 0DF8-2531-5EB3-C0D8
+TEST(SigmaBridgeCore, StopsAtTheFirstFailedBlock)
+{
+    BridgeRig rig;
+    rig.bus.failOnCall(kSecondTransfer);
+    EXPECT_EQ(
+        rig.send(writeFrame(kSigmaDm1Address, kSigmaV5LargestBytes)).error(),
+        DspError::Spi);
+    EXPECT_EQ(rig.bus.writes().size(), kSecondTransfer);
+}
+
+// uses-cert: stamp GOLD BAAA-C414-597C-6510
+TEST(SigmaBridgeCore, ReadsALargeRangeInBlocks)
+{
+    BridgeRig rig;
+    EXPECT_TRUE(rig.send(readFrame(kSigmaDm1Address, kSigmaBlockAndWord)));
+    EXPECT_EQ(rig.log.size(), kSecondTransfer);
+    EXPECT_EQ(rig.bridge.response().size(),
+        kSigmaHeaderSize + kSigmaBlockAndWord);
+}
+
+// uses-cert: stamp GOLD 754B-9D7D-8028-49F7
+TEST(SigmaBridgeCore, GivesNoPartialDataWhenALaterBlockFails)
+{
+    BridgeRig rig;
+    rig.bus.serve(kSigmaDm1Address, Frame(kSigmaOneBlock, kFullByte));
+    rig.bus.failOnCall(kSecondTransfer);
+    EXPECT_FALSE(rig.send(readFrame(kSigmaDm1Address, kSigmaBlockAndWord)));
+    const auto data = rig.bridge.response().subspan(kSigmaHeaderSize);
+    EXPECT_EQ(std::ranges::count(data, 0), kSigmaBlockAndWord);
 }
 
 // uses-cert: stamp GOLD 5DD2-73FC-9F68-105A

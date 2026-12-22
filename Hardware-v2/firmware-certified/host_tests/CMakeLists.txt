@@ -614,6 +614,7 @@ add_library(dsp_core
   ../components/dsp_core/src/safeload.cpp
   ../components/dsp_core/src/safeload_writer.cpp
   ../components/dsp_core/src/snapshot_run_state.cpp
+  ../components/dsp_core/src/sigma_blocks.cpp
   ../components/dsp_core/src/sigma_bridge_core.cpp
   ../components/dsp_core/src/sigma_parser.cpp
   ../components/dsp_core/src/sigma_policy.cpp
@@ -647,7 +648,9 @@ add_executable(dsp_core_tests
   dsp_core/safeload_tests.cpp
   dsp_core/safeload_writer_tests.cpp
   dsp_core/snapshot_run_state_tests.cpp
+  dsp_core/sigma_blocks_tests.cpp
   dsp_core/sigma_bridge_tests.cpp
+  dsp_core/sigma_v5_tests.cpp
   dsp_core/sigma_parser_tests.cpp
   dsp_core/spi_frame_tests.cpp)
 target_include_directories(dsp_core_tests PRIVATE

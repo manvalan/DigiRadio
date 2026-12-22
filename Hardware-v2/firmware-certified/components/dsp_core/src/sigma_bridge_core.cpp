@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5187-0E2F-F970-5C07
+// uses-cert: stamp-file GOLD 00CA-6C80-6C7F-17A3
 /// @file
 /// Executes SigmaStudio+ requests on the ADAU1452.
 
@@ -26,9 +26,20 @@ std::vector<std::int32_t> wordsIn(std::span<const std::uint8_t> data)
     return words;
 }
 
+/// The transfers one write needs.
+// uses-cert: stamp GOLD 872D-4B70-EADE-DDA0
+std::vector<BusBlock> transfersOf(const SigmaWrite& write)
+{
+    const AdauAddress first{write.address};
+    const ByteCount size{write.data.size()};
+    return write.mode == SigmaWriteMode::Safeload
+        ? safeloadGroupsOf(first, size)
+        : blocksOf(first, size);
+}
+
 }  // namespace
 
-// uses-cert: stamp GOLD 3E42-7575-69EF-0AB7
+// uses-cert: stamp GOLD 6C38-0674-915D-E228
 std::expected<void, DspError> SigmaBridgeCore::execute(
     const SigmaRequest& request)
 {
@@ -41,12 +52,12 @@ std::expected<void, DspError> SigmaBridgeCore::execute(
     });
 }
 
-// uses-cert: stamp GOLD 5A36-9D35-4AD6-49E7
+// uses-cert: stamp GOLD 992E-67BF-6757-F5FF
 std::expected<void, DspError> SigmaBridgeCore::carryOut(
     const SigmaRead& read)
 {
     std::vector<std::uint8_t> data(read.length);
-    const auto done = bus_.read(read.address, data);
+    const auto done = readBlocks(AdauAddress{read.address}, data);
     if (done) {
         response_ = encodeReadResponse(read.address, data);
     }
@@ -55,7 +66,7 @@ std::expected<void, DspError> SigmaBridgeCore::carryOut(
 
 /// The session is marked before the bus is used: a failed write may have
 /// changed the program. The wait follows even a failed write.
-// uses-cert: stamp GOLD 1F22-B338-21E5-BA89
+// uses-cert: stamp GOLD 5B2D-B0BA-C912-A6B0
 std::expected<void, DspError> SigmaBridgeCore::carryOut(
     const SigmaWrite& write)
 {
@@ -67,23 +78,45 @@ std::expected<void, DspError> SigmaBridgeCore::carryOut(
     return done;
 }
 
-// uses-cert: stamp GOLD A069-9ED0-678B-4EA0
+// uses-cert: stamp GOLD 12A9-7917-9931-3E6D
 std::expected<void, DspError> SigmaBridgeCore::send(const SigmaWrite& write)
 {
-    if (write.mode == SigmaWriteMode::Safeload) {
-        return safeload(write);
+    for (const BusBlock& block : transfersOf(write)) {
+        if (const auto done = sendBlock(write, block); !done) {
+            return done;
+        }
     }
-    return bus_.write(write.address, write.data);
+    return {};
 }
 
-// uses-cert: stamp GOLD 83CD-22F3-6530-816E
-std::expected<void, DspError> SigmaBridgeCore::safeload(
-    const SigmaWrite& write)
+// uses-cert: stamp GOLD 977B-2A82-65FA-DFE1
+std::expected<void, DspError> SigmaBridgeCore::sendBlock(
+    const SigmaWrite& write, const BusBlock& block)
 {
-    return planSafeload(write.address, wordsIn(write.data))
+    const auto bytes = std::span{write.data}.subspan(
+        block.offset.value(), block.size.value());
+    if (write.mode == SigmaWriteMode::Block) {
+        return bus_.write(block.address.value(), bytes);
+    }
+    return planSafeload(block.address.value(), wordsIn(bytes))
         .and_then([this](const SafeloadPlan& plan) {
             return writer_.apply(plan);
         });
+}
+
+// uses-cert: stamp GOLD 618E-6EC2-1C9B-05D7
+std::expected<void, DspError> SigmaBridgeCore::readBlocks(
+    AdauAddress first, std::span<std::uint8_t> out)
+{
+    for (const BusBlock& block : blocksOf(first, ByteCount{out.size()})) {
+        const auto part =
+            out.subspan(block.offset.value(), block.size.value());
+        const auto done = bus_.read(block.address.value(), part);
+        if (!done) {
+            return done;
+        }
+    }
+    return {};
 }
 
 }  // namespace dsp

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9AEF-BCBA-DF4D-71CB
+// uses-cert: stamp-file GOLD F32F-E4FF-66D6-B79D
 /// @file
 /// Byte layout of the SigmaStudio+ TCP/IP protocol, as the legacy bridge
 /// spoke it (firmware/main/sigma_bridge.cpp at da6594af, cited as "legacy"
@@ -55,10 +55,17 @@ constexpr std::size_t kSigmaResponseStatusAt = 12;
 constexpr std::uint8_t kSigmaSuccess = 0;
 constexpr std::uint8_t kSigmaFailure = 1;
 
+/// Largest data of one message. It is larger than one SPI block: the bridge
+/// splits it. The largest block of program v5 has 60448 bytes.
+constexpr std::size_t kSigmaMaxMessageBytes = 65536;
+
+/// Largest chunk read from the socket at once.
+constexpr std::size_t kSigmaReceiveBytes = 4096;
+
 /// Bytes the parser holds at most: one largest frame not yet complete and
-/// one chunk of the same size.
+/// one chunk.
 constexpr std::size_t kSigmaBufferBytes =
-    2 * (kSigmaHeaderBytes + kBlockMaxBytes);
+    kSigmaHeaderBytes + kSigmaMaxMessageBytes + kSigmaReceiveBytes;
 
 /// Writes that start at these registers are followed by a wait: soft reset,
 /// hibernate, core start and PLL enable (legacy 46-50).
