@@ -5,5 +5,6 @@ idf_component_register(SRCS "src/pinned_task_api.cpp"
     "src/dsp_periodic.cpp"
     "src/dsp_clock_adapter.cpp"
     "src/idf_dsp_delay.cpp"
+    "src/embedded_program.cpp"
     INCLUDE_DIRS "include"
     REQUIRES core dsp_core boot_core boot_shell radio_shell esp_rom freertos)
