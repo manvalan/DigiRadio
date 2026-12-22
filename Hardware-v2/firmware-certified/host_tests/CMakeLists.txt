@@ -1074,6 +1074,7 @@ target_link_libraries(bt_at_line_tests PRIVATE bt1058 GTest::gtest_main)
 add_test(NAME bt_at_line_tests COMMAND bt_at_line_tests)
 
 add_library(radio_core
+  ../components/radio_core/src/msc_group.cpp
   ../components/radio_core/src/metadata_box.cpp
   ../components/radio_core/src/programme_data.cpp
   ../components/radio_core/src/service_data_job.cpp
@@ -2763,3 +2764,7 @@ add_executable(ram_confirm_consent_tests boot_core/ram_confirm_consent_tests.cpp
 target_link_libraries(ram_confirm_consent_tests
   PRIVATE boot_core GTest::gtest_main)
 add_test(NAME ram_confirm_consent_tests COMMAND ram_confirm_consent_tests)
+
+add_executable(msc_group_tests radio_core/msc_group_tests.cpp)
+target_link_libraries(msc_group_tests PRIVATE radio_core GTest::gtest_main)
+add_test(NAME msc_group_tests COMMAND msc_group_tests)
