@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D0C8-4419-9DB7-4B60
+// uses-cert: stamp-file GOLD 4827-ED99-00A3-553D
 /// @file
 /// The audio side of the board: SPI2 shared by the tuner and the DSP, and
 /// the DSP with its own task.
@@ -148,7 +148,7 @@ DspSide::DspSide(platform::ISpiDevice& device, PlatformSide& side,
 /// The DSP device is the one of the shared host; the Bluetooth has its own
 /// UART. The services sit on the ports of the DSP and on the tuner port that
 /// startAudio attaches to the radio.
-// uses-cert: stamp GOLD 8D42-064D-E888-92B8
+// uses-cert: stamp GOLD 3EE2-5C67-28A1-B6FB
 AudioSide::AudioSide(const ServicesParts& parts,
                      const analog_views::AnalogGateView& analog,
                      core::IPeriodic& upkeep)
@@ -156,9 +156,9 @@ AudioSide::AudioSide(const ServicesParts& parts,
       dsp(spi.dsp, parts.platform, analog, parts.link.clock),
       bt(parts.platform, parts.link.clock),
       services({parts.storage.nvs, analog, dsp.exchange.route,
-                dsp.exchange.mute, dsp.exchange.volume, tuner,
+                dsp.exchange.mute, dsp.exchange.volume, tuner.restore,
                 parts.link.delay}),
-      ports({tuner, dsp.exchange.control, services, parts.link.clock}),
+      ports({tuner.routes, dsp.exchange.control, services, parts.link.clock}),
       loop(upkeep, services.jobs.list)
 {
 }
@@ -198,12 +198,15 @@ void startDsp(Board& board)
     static_cast<void>(dsp.task->task.start());
 }
 
-// uses-cert: stamp GOLD DA39-9FB7-985C-0D8E
+// uses-cert: stamp GOLD 902D-E660-22B8-0F21
 void startAudio(Board& board)
 {
     startRadio(board);
     AudioSide& audio = board.services.audio;
-    audio.tuner.attach(board.services.radio.tuner);
+    RadioSide& radio = board.services.radio;
+    audio.tuner.routes.attach(radio.tuner);
+    audio.tuner.restore.attach(
+        radio.stack->tuner(radio_shell::TunerCaller::Background));
     startDsp(board);
     startBluetooth(board);
     // A failed load leaves the defaults; the health part says which one.

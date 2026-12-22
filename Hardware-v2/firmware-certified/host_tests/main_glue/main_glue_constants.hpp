@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D071-49DA-2DEC-B8C8
+// uses-cert: stamp-file GOLD 5AF2-F05B-48B1-F75E
 /// @file
 /// Values used by the tests of the composition in main/.
 #pragma once
@@ -19,6 +19,12 @@ constexpr int kRoundsBeforeAnalog = 20;
 
 /// Rounds many more than a restore needs to end or give up.
 constexpr int kManyRounds = 40;
+
+/// Rounds many more than every attempt at an unreachable ensemble takes.
+constexpr int kRoundsToGiveUp = 400;
+
+/// Rounds a cold DAB tune lasts in the tests, well within one attempt.
+constexpr int kRoundsColdTune = 10;
 
 /// Rounds the DSP and the radio take to be ready in the tests.
 constexpr int kRoundsNotReady = 3;

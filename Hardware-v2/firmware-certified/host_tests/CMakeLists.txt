@@ -3388,13 +3388,16 @@ target_link_libraries(not_composed_tests PRIVATE composition
 add_test(NAME not_composed_tests COMMAND not_composed_tests)
 
 # ---- composition in main/: the radio resumes by itself ----
-foreach(glue_test resume_after_power listener_ports)
+foreach(glue_test resume_after_power resume_steps listener_ports)
   add_executable(${glue_test}_tests
     main_glue/${glue_test}_tests.cpp
     ../main/services_wiring.cpp
     ../components/services_shell/src/locked_station_store.cpp)
   target_include_directories(${glue_test}_tests PRIVATE
-    ${CMAKE_CURRENT_SOURCE_DIR} ../main)
+    ${CMAKE_CURRENT_SOURCE_DIR} ../main ../components/radio_api/include
+    ../components/composition/include)
+  target_sources(${glue_test}_tests PRIVATE
+    ../components/composition/src/late_tuner_control.cpp)
   target_link_libraries(${glue_test}_tests PRIVATE compose_lib svc_shell_lib
     boot_shell_fakes net_api GTest::gtest_main)
   add_test(NAME ${glue_test}_tests COMMAND ${glue_test}_tests)

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AAB8-F4E2-BC5D-ACE1
+// uses-cert: stamp-file GOLD DDCE-0470-90DC-DA2A
 /// @file
 /// The radio plugged in again resumes by itself the last station and volume.
 
@@ -12,63 +12,27 @@
 namespace {
 
 using glue_test::Board;
+using glue_test::chooseDab;
+using glue_test::ensembleLine;
 using glue_test::Log;
+using glue_test::playLine;
+using glue_test::powerAgain;
 using glue_test::Radio;
 
-/// The play of the DAB station of the tests.
-// uses-cert: stamp GOLD 1B9D-EC29-0379-A0A7
-std::string playLine()
-{
-    return "play " + std::to_string(glue_test::kService);
-}
-
-/// The tune of its ensemble.
-// uses-cert: stamp GOLD CCAE-38F6-DAAD-1190
-std::string ensembleLine()
-{
-    return "tune dab " + std::to_string(glue_test::kEnsemble);
-}
-
-/// The listener plays the DAB station at a loud volume, and the state is
-/// written.
-// uses-cert: stamp GOLD 8B61-CD9E-F401-E3AC
-void chooseDab(Board& board)
-{
-    board.dsp.on = true;
-    Radio radio(board);
-    radio.run(glue_test::kRoundsNotReady);
-    api::TuneRequest tune{.band = api::TunerBand::Dab};
-    tune.freqIndex = glue_test::kEnsemble;
-    ASSERT_TRUE(radio.ports.tuner.tune(tune));
-    ASSERT_TRUE(radio.ports.tuner.play(
-        {glue_test::kService, glue_test::kComponent}));
-    api::AudioProfileView profile{};
-    profile.master = {glue_test::kLoudDb, glue_test::kLoudDb};
-    ASSERT_TRUE(radio.ports.audio.apply(profile));
-    radio.run(glue_test::kManyRounds);
-}
-
-/// Unplugged and plugged in: supply off, radio cold, log empty.
-// uses-cert: stamp GOLD 9B0F-4A8B-6D27-5298
-void powerAgain(Board& board)
-{
-    board.dsp.on = false;
-    board.tuner.script.now = {};
-    board.log.clear();
-}
-
-// uses-cert: stamp GOLD A58E-14C1-3733-64E7
+// uses-cert: stamp GOLD 3808-AE5D-4273-5C3D
 TEST(ResumeAfterPower, WaitsForSupplyDspAndTunerThenVolumeRouteStation)
 {
     Board board;
     chooseDab(board);
     powerAgain(board);
     board.dsp.startingCalls = glue_test::kRoundsNotReady;
-    board.tuner.script.startingCalls = glue_test::kRoundsNotReady;
+    board.tuner.script.absent = true;
     Radio radio(board);
     radio.run(glue_test::kRoundsBeforeAnalog);
     EXPECT_EQ(board.log, Log{});
     board.dsp.on = true;
+    radio.run(glue_test::kRoundsNotReady);
+    board.tuner.script.absent = false;
     radio.run(glue_test::kManyRounds);
     const std::string route =
         "route " + std::to_string(static_cast<int>(svc::AudioSource::Dab));

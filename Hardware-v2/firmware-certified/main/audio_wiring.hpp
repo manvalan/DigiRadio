@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7A29-75D0-67C2-4567
+// uses-cert: stamp-file GOLD 7E36-3BE6-954E-D8F6
 /// @file
 /// The audio side of the board: the single owner of SPI2, shared by the
 /// tuner and the DSP, and the DSP with its own supervised task.
@@ -258,7 +258,7 @@ struct DspSide {
 
 /// SPI2, the DSP, the Bluetooth output and the services of the radio, which
 /// stand between the routes and the tuner and DSP ports.
-// uses-cert: stamp GOLD B847-A4EE-D857-6737
+// uses-cert: stamp GOLD 16B9-35C6-67FA-8327
 struct AudioSide {
     /// Builds everything over the board; reads, writes and starts nothing.
     /// The upkeep work runs before the works of the services in the loop.
@@ -274,7 +274,7 @@ struct AudioSide {
     BtSide bt;
     /// The radio as the services and the routes reach it; Unavailable until
     /// the start attaches it.
-    composition::LateTunerControl tuner;
+    RadioAccess tuner;
     /// Saved state, source selector, restore and their works.
     ServicesSide services;
     /// The tuner and audio ports the routes are given.

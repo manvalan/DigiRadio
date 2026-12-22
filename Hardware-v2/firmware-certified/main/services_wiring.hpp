@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E2FE-C5AF-83CD-4299
+// uses-cert: stamp-file GOLD EA3F-C6B9-C149-9B5A
 /// @file
 /// Composition of the services (chapter 10): their stores, the source
 /// selector with its wait after the mute, the resume of the saved playback
@@ -17,6 +17,7 @@
 #include "boot/periodic_compose.hpp"
 #include "boot_shell/esp_nvs_api.hpp"
 #include "core/monotonic_clock.hpp"
+#include "composition/late_tuner_control.hpp"
 #include "compose/analog_cycle_view.hpp"
 #include "compose/chosen_volume_view.hpp"
 #include "compose/playback_health.hpp"
@@ -40,6 +41,15 @@
 #include "svc_shell/station_reloader.hpp"
 
 namespace firmware {
+
+/// The tuner of each of the two who use it.
+// uses-cert: stamp GOLD 491D-74FC-60DC-535C
+struct RadioAccess {
+    /// For the routes: a call waits for its outcome.
+    composition::LateTunerControl routes;
+    /// For the restore on the services task: short waits.
+    composition::LateTunerControl restore;
+};
 
 /// What the services are built over.
 // uses-cert: stamp GOLD E0F6-31F3-30A2-2821
@@ -75,11 +85,14 @@ private:
     boot::IDelay& delay_;
 };
 
-/// The saved station tuned through the tuner port of the radio: the band,
-/// then the DAB programme when the target names one. A radio already on the
-/// ensemble is not tuned again, which would drop its list of services, so a
-/// restore tried again finds the list filled meanwhile.
-// uses-cert: stamp GOLD 54A7-C528-DB0B-209E
+/// The saved station tuned through the tuner port of the radio, over as
+/// many calls as the radio needs: each call waits for it once at most. The
+/// first notes the target, the next asks the tune; a DAB programme is played
+/// by a later one, on an ensemble the radio says it is on. A tune still
+/// running is not asked again, which would drop the list of services; past
+/// kResumeTuneWaitCalls it is a failed attempt. NotReady until then, and
+/// while there is no radio.
+// uses-cert: stamp GOLD 544E-4FCA-47E5-E774
 class TunerTarget final : public svc::ITuneTarget {
 public:
     /// The tuner must outlive the target.
@@ -88,20 +101,34 @@ public:
     {
     }
 
-    /// Blocks as long as the radio does; says why it did not tune.
+    /// One step; success once the target plays. Blocks as long as one call
+    /// of the port.
     [[nodiscard]] std::expected<void, svc::TuneError> tune(
         const svc::TuneTarget& target) override;
 
 private:
-    [[nodiscard]] std::expected<void, svc::TuneError> request(
+    /// A tune noted or running.
+    // uses-cert: stamp GOLD E4D4-DFC6-1EEE-F019
+    struct Pending {
+        /// What was asked.
+        api::TuneRequest asked;
+        /// Calls still waited for it; none until it is asked.
+        std::optional<int> waitLeft;
+    };
+
+    /// Brings the radio to the place of the target.
+    [[nodiscard]] std::expected<void, svc::TuneError> reach(
+        const svc::TuneTarget& target, const api::TuneRequest& asked);
+    /// Notes, asks or waits for the tune.
+    [[nodiscard]] std::expected<void, svc::TuneError> approach(
         const api::TuneRequest& asked);
-    [[nodiscard]] std::expected<void, svc::TuneError> tuneDab(
-        const svc::DabTarget& target);
-    [[nodiscard]] std::expected<void, svc::TuneError> reachEnsemble(
-        radio::DabChannel channel);
-    [[nodiscard]] bool isOnEnsemble(radio::DabChannel channel) const;
+    [[nodiscard]] std::expected<void, svc::TuneError> submit(
+        const api::TuneRequest& asked);
+    [[nodiscard]] std::expected<void, svc::TuneError> playProgramme(
+        const svc::TuneTarget& target);
 
     api::ITunerControl& tuner_;
+    std::optional<Pending> pending_;
 };
 
 /// The source profile until the sound profiles are composed: a change of

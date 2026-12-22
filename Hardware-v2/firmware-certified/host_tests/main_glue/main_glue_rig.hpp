@@ -1,8 +1,10 @@
-// uses-cert: stamp-file GOLD 145F-532B-D12F-4E73
+// uses-cert: stamp-file GOLD 6FCE-A3E7-0EDA-7DE0
 /// @file
 /// The services as main/ composes them, over a fake board: DSP ports, tuner,
 /// NVS, delay and clock. Every command is written down in one log.
 #pragma once
+
+#include <gtest/gtest.h>
 
 #include <expected>
 #include <optional>
@@ -99,20 +101,23 @@ private:
 };
 
 /// What the fake tuner answers.
-// uses-cert: stamp GOLD D06A-DCA1-0A10-1254
+// uses-cert: stamp GOLD 3A77-3EF8-EB9B-7954
 struct TunerScript {
     /// Failure of every tune, when set.
     std::optional<api::PortFailure> tuneFailure;
     /// Failure of every play, when set.
     std::optional<api::PortFailure> playFailure;
-    /// Tunes still answered Unavailable.
-    int startingCalls{0};
+    /// No radio attached yet: every call answers Unavailable.
+    bool absent{false};
+    /// Tunes outlast the wait of their caller: Timeout, and the radio
+    /// gets there only when the test lands it.
+    bool slow{false};
     /// What status() says.
     api::TunerStatusView now{};
 };
 
 /// The radio behind the tuner port.
-// uses-cert: stamp GOLD 0EF1-3C7D-4E3F-DD87
+// uses-cert: stamp GOLD 83B5-0D18-3B07-465A
 class FakeTuner final : public api::ITunerControl {
 public:
     /// Writes into the log, which must outlive the fake.
@@ -120,25 +125,31 @@ public:
     explicit FakeTuner(Log& log) : log_(log) {}
 
     /// The scripted state.
-    // uses-cert: stamp GOLD 4E31-9803-99ED-99A3
+    // uses-cert: stamp GOLD 6EEA-2BBC-E1C9-F8DF
     std::expected<api::TunerStatusView, api::PortFailure> status()
         const override
     {
+        if (script.absent) {
+            return std::unexpected(api::PortFailure::Unavailable);
+        }
         return script.now;
     }
 
+    /// Ends the slow tune last asked: the state moves to it.
+    // uses-cert: stamp GOLD 5D8B-6800-8582-92FC
+    void land() { settle(asked_); }
+
     /// Logs and, when it works, moves the state to the request.
-    // uses-cert: stamp GOLD 7D5F-0524-3CD7-19AB
+    // uses-cert: stamp GOLD 32A3-BDEF-4BE9-BDB1
     std::expected<api::TunerStatusView, api::PortFailure> tune(
         const api::TuneRequest& request) override
     {
-        if (script.startingCalls > 0) {
-            --script.startingCalls;
+        if (script.absent) {
             return std::unexpected(api::PortFailure::Unavailable);
         }
-        log_.push_back(tuneLine(request));
-        if (script.tuneFailure) {
-            return std::unexpected(*script.tuneFailure);
+        note(request);
+        if (const auto failure = tuneFailed()) {
+            return std::unexpected(*failure);
         }
         settle(request);
         return script.now;
@@ -176,6 +187,24 @@ public:
     TunerScript script;
 
 private:
+    /// Logs the request and keeps it for a landing.
+    // uses-cert: stamp GOLD 842B-D4E3-99BD-E1CA
+    void note(const api::TuneRequest& request)
+    {
+        log_.push_back(tuneLine(request));
+        asked_ = request;
+    }
+
+    /// Why a tune that reached the radio fails, if it does.
+    // uses-cert: stamp GOLD 1AD0-D772-6F90-2C2B
+    std::optional<api::PortFailure> tuneFailed() const
+    {
+        if (script.slow) {
+            return api::PortFailure::Timeout;
+        }
+        return script.tuneFailure;
+    }
+
     // uses-cert: stamp GOLD 5E75-B4D0-B5A3-105E
     static std::string tuneLine(const api::TuneRequest& request)
     {
@@ -198,6 +227,7 @@ private:
     }
 
     Log& log_;
+    api::TuneRequest asked_{};
 };
 
 /// The audio port of the HTTP layer over a DSP that accepts everything.
@@ -303,5 +333,47 @@ struct Radio {
     firmware::ServicesSide side;
     firmware::ListenerPorts ports;
 };
+
+/// The play of the DAB station of the tests.
+// uses-cert: stamp GOLD FF53-DFA7-EF15-3249
+inline std::string playLine()
+{
+    return "play " + std::to_string(kService);
+}
+
+/// The tune of its ensemble.
+// uses-cert: stamp GOLD 51C0-9172-F3A0-7010
+inline std::string ensembleLine()
+{
+    return "tune dab " + std::to_string(kEnsemble);
+}
+
+/// The listener plays the DAB station at a loud volume, and the state is
+/// written.
+// uses-cert: stamp GOLD 8C41-7F38-2E86-9599
+inline void chooseDab(Board& board)
+{
+    board.dsp.on = true;
+    Radio radio(board);
+    radio.run(kRoundsNotReady);
+    api::TuneRequest tune{.band = api::TunerBand::Dab};
+    tune.freqIndex = kEnsemble;
+    ASSERT_TRUE(radio.ports.tuner.tune(tune));
+    ASSERT_TRUE(radio.ports.tuner.play(
+        {kService, kComponent}));
+    api::AudioProfileView profile{};
+    profile.master = {kLoudDb, kLoudDb};
+    ASSERT_TRUE(radio.ports.audio.apply(profile));
+    radio.run(kManyRounds);
+}
+
+/// Unplugged and plugged in: supply off, radio cold, log empty.
+// uses-cert: stamp GOLD 60B3-2C5C-77F6-9560
+inline void powerAgain(Board& board)
+{
+    board.dsp.on = false;
+    board.tuner.script.now = {};
+    board.log.clear();
+}
 
 }  // namespace glue_test

@@ -1,12 +1,15 @@
-// uses-cert: stamp-file GOLD 4C3C-D932-8C4E-B248
+// uses-cert: stamp-file GOLD 1E23-6DD1-ABAC-751C
 /// @file
 /// Identity, size and period of the services task. Values only.
 #pragma once
 
 #include <cstdint>
 
+#include "boot/boot_constants.hpp"
 #include "boot/heartbeat_monitor.hpp"
 #include "core/quantity.hpp"
+#include "radio_api/reply_budget_constants.hpp"
+#include "svc/playback_constants.hpp"
 
 namespace firmware {
 
@@ -29,5 +32,18 @@ constexpr core::Delay<core::ms> kMdnsRetryPeriod{5000};
 
 /// Detail of the DSP check when the embedded program does not parse.
 constexpr char kDspBadProgramDetail[] = "bad_program";
+
+/// Longest one call of the restore may hold the services task: the wait of
+/// a call of the radio, which is also the reply time of the DSP ports.
+constexpr core::Delay<core::ms> kServicesCallBound =
+    radio_api::kBackgroundReplyBudget;
+static_assert(kServicesCallBound.value() <=
+                  boot::kHeartbeatTimeout.value() / 2,
+              "the services task must beat well within its timeout");
+
+/// Calls of the restore a tune still running is waited for: at least the
+/// time the radio may take, at one call every svc::kResumeRetry or more.
+constexpr int kResumeTuneWaitCalls =
+    radio_api::kTuneReplyBudget.value() / svc::kResumeRetry.value();
 
 }  // namespace firmware

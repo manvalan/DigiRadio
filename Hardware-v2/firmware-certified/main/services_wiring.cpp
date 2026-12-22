@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E907-D610-3828-C752
+// uses-cert: stamp-file GOLD 0320-8295-CEFF-0E19
 /// @file
 /// Composition of the services: the glue adapters and the groups, built in
 /// the order of the approved recipe (composizione-servizi.md, section 10).
@@ -7,6 +7,8 @@
 #include <array>
 #include <cmath>
 #include <variant>
+
+#include "services_constants.hpp"
 
 namespace firmware {
 
@@ -28,8 +30,9 @@ svc::TuneError playErrorOf(api::PortFailure failure) noexcept
     }
 }
 
-/// Why the radio did not tune, as the services say it.
-// uses-cert: stamp GOLD 0A3F-67E7-D022-2494
+/// Why the radio did not tune, as the services say it. A radio that is
+/// there and cannot is refusing, so that the restore gives up in the end.
+// uses-cert: stamp GOLD 355A-C471-8060-F8FC
 svc::TuneError tuneErrorOf(api::PortFailure failure) noexcept
 {
     switch (failure) {
@@ -37,13 +40,67 @@ svc::TuneError tuneErrorOf(api::PortFailure failure) noexcept
         return svc::TuneError::AnalogOff;
     case api::PortFailure::Timeout:
         return svc::TuneError::Timeout;
-    case api::PortFailure::Unavailable:
     case api::PortFailure::NotBooted:
     case api::PortFailure::Busy:
         return svc::TuneError::NotReady;
     default:
         return svc::TuneError::Rejected;
     }
+}
+
+/// The band and channel of a target; Rejected for one with neither.
+// uses-cert: stamp GOLD 2680-07FF-1607-6DDA
+std::expected<api::TuneRequest, svc::TuneError> requestOf(
+    const svc::TuneTarget& target)
+{
+    api::TuneRequest asked{.band = api::TunerBand::Dab};
+    if (const auto* dab = std::get_if<svc::DabTarget>(&target)) {
+        asked.freqIndex = dab->channel.index().value();
+        return asked;
+    }
+    const auto* frequency =
+        std::get_if<core::Frequency<core::kHz>>(&target);
+    if (frequency == nullptr) {
+        return std::unexpected(svc::TuneError::Rejected);
+    }
+    asked.band = api::TunerBand::Fm;
+    asked.frequencyKhz = frequency->value();
+    return asked;
+}
+
+/// Whether two requests ask for the same place.
+// uses-cert: stamp GOLD 715D-4EEA-327B-9BD1
+bool samePlace(const api::TuneRequest& one,
+               const api::TuneRequest& other) noexcept
+{
+    return one.band == other.band && one.freqIndex == other.freqIndex &&
+           one.frequencyKhz == other.frequencyKhz;
+}
+
+/// Whether the radio says it is on the place asked.
+// uses-cert: stamp GOLD 105A-7173-9683-2C0F
+bool isOn(const api::TunerStatusView& now,
+          const api::TuneRequest& asked) noexcept
+{
+    if (!now.booted || now.band != asked.band) {
+        return false;
+    }
+    if (asked.band == api::TunerBand::Dab) {
+        return now.dab && now.dab->signal.freqIndex == asked.freqIndex;
+    }
+    return now.fm && now.fm->signal.frequencyKhz == asked.frequencyKhz;
+}
+
+/// The programme a target names, if it names one.
+// uses-cert: stamp GOLD FE3C-5D7D-67D4-2135
+std::optional<api::PlayRequest> programmeOf(
+    const svc::TuneTarget& target) noexcept
+{
+    const auto* dab = std::get_if<svc::DabTarget>(&target);
+    if (dab == nullptr || !dab->serviceId || !dab->componentId) {
+        return std::nullopt;
+    }
+    return api::PlayRequest{*dab->serviceId, *dab->componentId};
 }
 
 }  // namespace
@@ -54,69 +111,90 @@ void SourceWait::wait(core::Delay<core::ms> time)
     delay_.wait(time);
 }
 
-// uses-cert: stamp GOLD 54C3-2223-C403-E081
+// uses-cert: stamp GOLD 0D84-8929-CDE0-14D7
 std::expected<void, svc::TuneError> TunerTarget::tune(
     const svc::TuneTarget& target)
 {
-    if (const auto* dab = std::get_if<svc::DabTarget>(&target)) {
-        return tuneDab(*dab);
+    const auto asked = requestOf(target);
+    if (!asked) {
+        return std::unexpected(asked.error());
     }
-    const auto* frequency =
-        std::get_if<core::Frequency<core::kHz>>(&target);
-    if (frequency == nullptr) {
-        return std::unexpected(svc::TuneError::Rejected);
+    const auto now = tuner_.status();
+    if (!now) {
+        return std::unexpected(svc::TuneError::NotReady);
     }
-    api::TuneRequest asked{.band = api::TunerBand::Fm};
-    asked.frequencyKhz = frequency->value();
-    return request(asked);
+    if (!isOn(*now, *asked)) {
+        return reach(target, *asked);
+    }
+    pending_.reset();
+    return playProgramme(target);
 }
 
-// uses-cert: stamp GOLD 9F08-227A-E8A7-524B
-std::expected<void, svc::TuneError> TunerTarget::request(
-    const api::TuneRequest& asked)
+/// The programme of a DAB target is played by a later call.
+// uses-cert: stamp GOLD A746-A0FA-8F1F-A2CE
+std::expected<void, svc::TuneError> TunerTarget::reach(
+    const svc::TuneTarget& target, const api::TuneRequest& asked)
 {
-    const auto tuned = tuner_.tune(asked);
-    if (!tuned) {
-        return std::unexpected(tuneErrorOf(tuned.error()));
+    const auto approached = approach(asked);
+    if (!approached) {
+        return approached;
     }
+    if (programmeOf(target)) {
+        return std::unexpected(svc::TuneError::NotReady);
+    }
+    pending_.reset();
     return {};
 }
 
-// uses-cert: stamp GOLD C4F2-E4F9-C03A-78F7
-std::expected<void, svc::TuneError> TunerTarget::tuneDab(
-    const svc::DabTarget& target)
+// uses-cert: stamp GOLD BE19-DD5D-2AD6-00E9
+std::expected<void, svc::TuneError> TunerTarget::approach(
+    const api::TuneRequest& asked)
 {
-    const auto reached = reachEnsemble(target.channel);
-    if (!reached || !target.serviceId || !target.componentId) {
-        return reached;
+    if (!pending_ || !samePlace(pending_->asked, asked)) {
+        pending_ = Pending{asked, std::nullopt};
+        return std::unexpected(svc::TuneError::NotReady);
     }
-    const auto played =
-        tuner_.play({*target.serviceId, *target.componentId});
+    if (!pending_->waitLeft) {
+        return submit(asked);
+    }
+    if (--*pending_->waitLeft > 0) {
+        return std::unexpected(svc::TuneError::NotReady);
+    }
+    pending_.reset();
+    return std::unexpected(svc::TuneError::Timeout);
+}
+
+/// A tune that answered, or is still running, is waited for; a refused one
+/// is asked again by a later call.
+// uses-cert: stamp GOLD 3771-A4E7-233C-8A7B
+std::expected<void, svc::TuneError> TunerTarget::submit(
+    const api::TuneRequest& asked)
+{
+    pending_->waitLeft = kResumeTuneWaitCalls;
+    const auto tuned = tuner_.tune(asked);
+    if (tuned) {
+        return {};
+    }
+    if (tuned.error() == api::PortFailure::Timeout) {
+        return std::unexpected(svc::TuneError::NotReady);
+    }
+    pending_.reset();
+    return std::unexpected(tuneErrorOf(tuned.error()));
+}
+
+// uses-cert: stamp GOLD 68DF-71F5-9254-B0D3
+std::expected<void, svc::TuneError> TunerTarget::playProgramme(
+    const svc::TuneTarget& target)
+{
+    const auto programme = programmeOf(target);
+    if (!programme) {
+        return {};
+    }
+    const auto played = tuner_.play(*programme);
     if (!played) {
         return std::unexpected(playErrorOf(played.error()));
     }
     return {};
-}
-
-// uses-cert: stamp GOLD 2D8E-5E11-8BB7-AF78
-std::expected<void, svc::TuneError> TunerTarget::reachEnsemble(
-    radio::DabChannel channel)
-{
-    if (isOnEnsemble(channel)) {
-        return {};
-    }
-    api::TuneRequest asked{.band = api::TunerBand::Dab};
-    asked.freqIndex = channel.index().value();
-    return request(asked);
-}
-
-// uses-cert: stamp GOLD 50BC-C594-AD10-1509
-bool TunerTarget::isOnEnsemble(radio::DabChannel channel) const
-{
-    const auto now = tuner_.status();
-    return now && now->booted && now->band == api::TunerBand::Dab &&
-           now->dab &&
-           now->dab->signal.freqIndex == channel.index().value();
 }
 
 // uses-cert: stamp GOLD 9E53-0813-8EB0-FD17
