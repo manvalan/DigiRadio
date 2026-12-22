@@ -1,10 +1,12 @@
-// uses-cert: stamp-file GOLD 8E98-C962-9BF1-36A7
+// uses-cert: stamp-file GOLD B638-35FD-D136-6671
 /// @file
 /// GET /api/system/version over fake ports.
 #include <gtest/gtest.h>
 
+#include <array>
 #include <string>
 
+#include "api/route_features.hpp"
 #include "api/version_endpoint.hpp"
 #include "endpoint_test_support.hpp"
 #include "fake_running_image.hpp"
@@ -33,7 +35,10 @@ const std::string kElf =
 /// The member that names the safe access point.
 const std::string kSafeAp = R"("safe_ap":"DigiRadio-SAFE-0A9F",)";
 
-// uses-cert: stamp GOLD D9F2-8644-4F29-5188
+/// The features of a composition with every route group.
+const api::ComposedFeatures kEveryGroup{api::kRouteGroups};
+
+// uses-cert: stamp GOLD 0A3A-781C-069A-425C
 struct Rig {
     api_test::FakeRunningImage image;
     api_test::FakeStationAddress station;
@@ -42,7 +47,7 @@ struct Rig {
     api_test::FakeTrialProgress trial;
     api_test::FakeSiteApprovalStatus site;
     api::VersionEndpoint endpoint{
-        {image, station, gate, safeAp, trial, site}};
+        {image, station, gate, safeAp, trial, site, kEveryGroup}};
 
     // uses-cert: stamp GOLD CB1E-A972-0BB4-9DAD
     boot::HttpResponse get()
@@ -189,4 +194,24 @@ TEST(VersionEndpoint, SaysWhatTheSiteAnswered)
                            R"("ip":"192.168.1.20",)",
                            kNoTrial, word));
     }
+}
+
+// uses-cert: stamp GOLD 89C1-D843-04AF-344B
+TEST(VersionEndpoint, ListsOnlyTheGroupsTheCompositionRegistered)
+{
+    Rig rig;
+    api::ComposedFeatures composed;
+    api::VersionEndpoint endpoint{{rig.image, rig.station, rig.gate,
+                                   rig.safeAp, rig.trial, rig.site,
+                                   composed}};
+    const std::array<api::RouteGroup, 1> page{
+        {{api::Feature::Page, api::kRootPageRoutes}}};
+    composed.add(page);
+
+    const auto response =
+        endpoint.handle(api_test::requestOf(HttpMethod::Get));
+
+    EXPECT_NE(response.body.find(R"("features":["page"]})"),
+              std::string::npos);
+    EXPECT_EQ(response.body.find(R"("bluetooth")"), std::string::npos);
 }

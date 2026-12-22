@@ -1,10 +1,11 @@
-// uses-cert: stamp-file GOLD C73A-4E14-649E-8D82
+// uses-cert: stamp-file GOLD 070E-C08B-AF5A-85DA
 /// @file
-/// The feature each route table stands for, so that a client learns what the
-/// radio serves from the tables themselves.
+/// The feature each route table stands for, and the features the composition
+/// registered, so that a client learns what the radio serves.
 #pragma once
 
 #include <array>
+#include <bitset>
 #include <cstddef>
 #include <cstdint>
 #include <span>
@@ -102,9 +103,31 @@ constexpr auto kRouteGroups = std::to_array<RouteGroup>({
 static_assert(groupsCoverTable(kRouteGroups, kApiRouteTable),
               "every route table has exactly one feature");
 
-/// The names of the features of the groups that have a row, once each, in
-/// the order of Feature.
-[[nodiscard]] std::vector<std::string_view> featuresOf(
-    std::span<const RouteGroup> groups);
+/// The features of the groups the composition registered. A group is added
+/// when its routes are, before the server answers; a table that exists but
+/// was not registered is not a feature of the radio.
+// uses-cert: stamp GOLD 01D3-6BDB-5B62-5AC5
+class ComposedFeatures {
+public:
+    /// Nothing composed yet.
+    ComposedFeatures() = default;
+
+    /// The features of these groups.
+    // uses-cert: stamp GOLD 81DD-19A5-187B-F21E
+    explicit ComposedFeatures(std::span<const RouteGroup> groups) noexcept
+    {
+        add(groups);
+    }
+
+    /// Adds the feature of every group that has a row.
+    void add(std::span<const RouteGroup> groups) noexcept;
+
+    /// The names of the composed features, once each, in the order of
+    /// Feature.
+    [[nodiscard]] std::vector<std::string_view> names() const;
+
+private:
+    std::bitset<kFeatureNames.size()> present_;
+};
 
 }  // namespace api

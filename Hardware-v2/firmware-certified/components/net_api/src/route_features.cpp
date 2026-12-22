@@ -1,24 +1,29 @@
-// uses-cert: stamp-file GOLD 36FC-FD4C-3FD2-B600
+// uses-cert: stamp-file GOLD D8BC-B24A-DCFA-33FF
 /// @file
-/// The list of features of a set of route tables.
+/// The features of the registered route tables.
 
 #include "api/route_features.hpp"
 
-#include <algorithm>
 #include <utility>
 
 namespace api {
 
-// uses-cert: stamp GOLD CED6-2AA4-889D-B8A1
-std::vector<std::string_view> featuresOf(std::span<const RouteGroup> groups)
+// uses-cert: stamp GOLD DBCE-24E3-0A7A-4B2F
+void ComposedFeatures::add(std::span<const RouteGroup> groups) noexcept
+{
+    for (const RouteGroup& group : groups) {
+        if (!group.routes.empty()) {
+            present_.set(std::to_underlying(group.feature));
+        }
+    }
+}
+
+// uses-cert: stamp GOLD 6A1A-C27E-2324-331A
+std::vector<std::string_view> ComposedFeatures::names() const
 {
     std::vector<std::string_view> names;
     for (std::size_t value = 0; value < kFeatureNames.size(); ++value) {
-        const auto served = [value](const RouteGroup& group) {
-            return std::to_underlying(group.feature) == value &&
-                   !group.routes.empty();
-        };
-        if (std::ranges::any_of(groups, served)) {
+        if (present_.test(value)) {
             names.push_back(kFeatureNames[value]);
         }
     }
