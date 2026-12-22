@@ -31,3 +31,9 @@ CONFIG_ESP_WIFI_11KV_SUPPORT=y
 CONFIG_ESP_WIFI_RRM_SUPPORT=y
 CONFIG_ESP_WIFI_WNM_SUPPORT=y
 CONFIG_ESP_WIFI_MBO_SUPPORT=y
+
+# Network time: ask the server again every hour (RF21). First the server
+# the home network gives with DHCP option 42, then the two fixed ones (RF48).
+CONFIG_LWIP_SNTP_UPDATE_DELAY=3600000
+CONFIG_LWIP_DHCP_GET_NTP_SRV=y
+CONFIG_LWIP_SNTP_MAX_SERVERS=3

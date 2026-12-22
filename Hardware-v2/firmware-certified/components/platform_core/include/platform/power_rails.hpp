@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 42E4-4195-435E-324E
+// uses-cert: stamp-file GOLD 4957-49F6-33CC-13EF
 /// @file
 /// Switch of the analog power domain of the board.
 #pragma once
@@ -19,8 +19,8 @@ class AnalogGate;
 /// switched only through AnalogGate, which floats the analog pins in order
 /// and refuses to power on during an OTA.
 ///
-/// One task at a time may switch the power; any task may read the state
-/// meanwhile.
+/// The gate switches it under its lock, one command at a time; any task may
+/// read the state meanwhile.
 // uses-cert: stamp GOLD 6341-CBE0-C069-155A
 class PowerRails {
 public:

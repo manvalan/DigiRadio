@@ -1,21 +1,21 @@
-// uses-cert: stamp-file GOLD C474-72D0-1CCA-793B
+// uses-cert: stamp-file GOLD 802B-4EB6-A8F0-0E7A
 /// @file
-/// Port to the time since boot, until the clock of core replaces it.
+/// Port to the time since boot, until core has its monotonic clock.
 #pragma once
 
-#include <cstdint>
+#include "core/point.hpp"
 
 namespace svc {
 
-/// A millisecond counter that only goes forward and wraps at 2^32.
-// uses-cert: stamp GOLD CEE7-92EB-4542-985D
+/// A clock that only goes forward.
+// uses-cert: stamp GOLD 7237-97DB-C13C-9190
 class IMillisClock {
 public:
     /// Lets the concrete clock release its resources.
     virtual ~IMillisClock() = default;
 
-    /// Milliseconds since boot.
-    [[nodiscard]] virtual std::uint32_t nowMs() const = 0;
+    /// The time since boot.
+    [[nodiscard]] virtual core::Instant<core::ms> now() const = 0;
 };
 
 }  // namespace svc

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 53AE-8A23-AE28-D8DC
+// uses-cert: stamp-file GOLD 278F-2F30-4449-B94C
 /// @file
 /// What the analog domain control reports, and its names for health.
 #pragma once
@@ -29,6 +29,8 @@ enum class Refusal : std::uint8_t {
     Ota,
     /// The enable line could not be driven.
     PinError,
+    /// The boot preset was already used, or a person switched off.
+    PresetSpent,
 };
 
 /// Who asked for the last power-on.
@@ -78,6 +80,8 @@ constexpr char kRefusalChargeText[] = "charge_not_safe";
 constexpr char kRefusalOtaText[] = "ota";
 /// Name of Refusal::PinError.
 constexpr char kRefusalPinText[] = "pin_error";
+/// Name of Refusal::PresetSpent.
+constexpr char kRefusalPresetText[] = "preset_spent";
 
 /// Name of PowerOrigin::None.
 constexpr char kOriginNoneText[] = "none";
@@ -115,7 +119,8 @@ constexpr std::array kRefusalTexts{
     static_cast<const char*>(kRefusalNoneText),
     static_cast<const char*>(kRefusalChargeText),
     static_cast<const char*>(kRefusalOtaText),
-    static_cast<const char*>(kRefusalPinText)};
+    static_cast<const char*>(kRefusalPinText),
+    static_cast<const char*>(kRefusalPresetText)};
 
 /// Name of the state, as health reports it.
 // uses-cert: stamp GOLD B471-BE68-93D4-DC7C

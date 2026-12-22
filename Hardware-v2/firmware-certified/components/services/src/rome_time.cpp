@@ -1,64 +1,64 @@
-// uses-cert: stamp-file GOLD FEBB-6506-BB7D-CB39
+// uses-cert: stamp-file GOLD 0470-C407-218E-B8ED
 /// @file
 /// Time of Rome: summer time between the two change Sundays.
 
 #include "svc/rome_time.hpp"
 
-#include "svc/civil_calendar.hpp"
+#include <chrono>
+
 #include "svc/clock_constants.hpp"
-#include "svc/floor_math.hpp"
 
 namespace svc {
 namespace {
 
-/// Days from the Sunday before (or the Sunday itself) to the day.
-// uses-cert: stamp GOLD 1E56-19C1-29A8-FB9E
-std::int64_t daysAfterSunday(std::int64_t days)
+/// The instant as std::chrono sees it.
+// uses-cert: stamp GOLD 32A4-22CE-4D20-74A5
+std::chrono::sys_seconds sysTime(UtcTime utc)
 {
-    return floorMod(days + kEpochWeekday + 1, kDaysPerWeek);
+    return std::chrono::sys_seconds{core::toChrono(utc.fromOrigin())};
 }
 
 /// UTC instant of the change in the last Sunday of a change month.
-// uses-cert: stamp GOLD A509-E3D4-AA88-F0B1
-std::int64_t changeInstant(int year, unsigned month)
+// uses-cert: stamp GOLD 992C-3118-8516-6E48
+std::chrono::sys_seconds changeInstant(std::chrono::year year,
+                                       std::chrono::month month)
 {
-    const std::int64_t last =
-        daysFromCivil({year, month, kDaysInDstMonth});
-    const std::int64_t sunday = last - daysAfterSunday(last);
-    return sunday * kSecondsPerDay + kDstChangeUtcHour * kSecondsPerHour;
+    const std::chrono::sys_days sunday{
+        year / month / std::chrono::Sunday[std::chrono::last]};
+    return sunday + core::toChrono(kDstChangeUtc);
 }
 
-/// Weekday, hour and minute of a count of seconds of local time.
-// uses-cert: stamp GOLD A57C-4A02-06E9-C4BE
-LocalTime splitLocal(std::int64_t localSeconds)
+/// Weekday, hour and minute of an instant of local time.
+// uses-cert: stamp GOLD 8741-FDB3-ECAA-CB11
+LocalTime splitLocal(std::chrono::sys_seconds local)
 {
-    const std::int64_t days = floorDiv(localSeconds, kSecondsPerDay);
-    const std::int64_t inDay = floorMod(localSeconds, kSecondsPerDay);
-    return {static_cast<std::uint8_t>(
-                floorMod(days + kEpochWeekday, kDaysPerWeek)),
-            static_cast<std::uint8_t>(inDay / kSecondsPerHour),
-            static_cast<std::uint8_t>(inDay % kSecondsPerHour /
-                                      kSecondsPerMinute)};
+    const auto day = std::chrono::floor<std::chrono::days>(local);
+    const std::chrono::hh_mm_ss inDay{local - day};
+    const unsigned fromMonday =
+        std::chrono::weekday{day}.iso_encoding() - 1;
+    // Both fields are in range: they are the parts of less than one day.
+    return {static_cast<Weekday>(fromMonday),
+            *HourOfDay::make(static_cast<int>(inDay.hours().count())),
+            *MinuteOfHour::make(static_cast<int>(inDay.minutes().count()))};
 }
 
 }  // namespace
 
-// uses-cert: stamp GOLD 9DA0-B80A-FCFE-B3E2
-bool RomeTime::isSummer(std::int64_t epochSeconds)
+// uses-cert: stamp GOLD 73C2-0836-F8CC-8B80
+bool RomeTime::isSummer(UtcTime utc)
 {
-    const int year =
-        civilFromDays(floorDiv(epochSeconds, kSecondsPerDay)).year;
-    return epochSeconds >= changeInstant(year, kDstStartMonth) &&
-           epochSeconds < changeInstant(year, kDstEndMonth);
+    const std::chrono::sys_seconds instant = sysTime(utc);
+    const std::chrono::year_month_day date{
+        std::chrono::floor<std::chrono::days>(instant)};
+    return instant >= changeInstant(date.year(), kDstStartMonth) &&
+           instant < changeInstant(date.year(), kDstEndMonth);
 }
 
-// uses-cert: stamp GOLD 244C-08C3-881B-70C6
-LocalTime RomeTime::fromUtc(std::int64_t epochSeconds)
+// uses-cert: stamp GOLD A625-C3A8-9846-CF36
+LocalTime RomeTime::fromUtc(UtcTime utc)
 {
-    const std::int64_t offset = isSummer(epochSeconds)
-                                    ? kRomeSummerOffsetSeconds
-                                    : kRomeWinterOffsetSeconds;
-    return splitLocal(epochSeconds + offset);
+    const auto offset = isSummer(utc) ? kRomeSummerOffset : kRomeWinterOffset;
+    return splitLocal(sysTime(utc + offset));
 }
 
 }  // namespace svc
