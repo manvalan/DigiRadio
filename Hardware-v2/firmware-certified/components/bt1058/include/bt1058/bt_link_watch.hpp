@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 00F8-3E44-F5AB-9C54
+// uses-cert: stamp-file GOLD 469E-639D-16E7-1569
 /// @file
 /// Signs of life of the BT1058: what was heard, and the pings.
 #pragma once
@@ -6,12 +6,13 @@
 #include <cstdint>
 
 #include "bt1058/bt_power_sequencer.hpp"
+#include "core/point.hpp"
 
 namespace bt1058 {
 
 /// Says whether the module was heard or is lost, and when the next ping is
-/// due, on the time it is given (32-bit milliseconds, with wrap).
-// uses-cert: stamp GOLD CE91-CCB0-F9BB-2B47
+/// due, on the instant it is given.
+// uses-cert: stamp GOLD F383-2E24-9D46-5927
 class BtLinkWatch {
 public:
     /// Records that the module said something that shows it is alive.
@@ -28,16 +29,27 @@ public:
     void pingMissed() noexcept;
 
     /// Forgets the missed pings; the next ping is due waitMs from now.
-    void schedulePing(std::uint32_t nowMs, std::uint32_t waitMs) noexcept;
+    void schedulePing(core::Instant<core::ms> now,
+                      std::uint32_t waitMs) noexcept;
 
     /// A ping was just written in the phase; the missed ones stay counted.
-    void pingSent(std::uint32_t nowMs, BtPhase phase) noexcept;
+    void pingSent(core::Instant<core::ms> now, BtPhase phase) noexcept;
+
+    /// The next query of the A2DP state is due a period from now.
+    void deferQuery(core::Instant<core::ms> now) noexcept;
+
+    /// A query of the A2DP state was just written in the phase. It stands
+    /// for a ping, so its missing answer counts the same.
+    void querySent(core::Instant<core::ms> now, BtPhase phase) noexcept;
+
+    /// Whether the wait before the next query has passed.
+    [[nodiscard]] bool isQueryDue(core::Instant<core::ms> now) const noexcept;
 
     /// Heard, else Lost after kBtPingMissesForLost misses, else Silent.
     [[nodiscard]] ModuleSignal signal() const noexcept;
 
     /// Whether the wait before the next ping has passed.
-    [[nodiscard]] bool isPingDue(std::uint32_t nowMs) const noexcept;
+    [[nodiscard]] bool isPingDue(core::Instant<core::ms> now) const noexcept;
 
 private:
     /// Whether a sign of life waits to be passed on.
@@ -49,8 +61,9 @@ private:
     Sign sign_ = Sign::None;
     Miss miss_ = Miss::Ignored;
     std::uint32_t misses_ = 0;
-    std::uint32_t anchorMs_ = 0;
+    core::Instant<core::ms> anchor_{core::Delay<core::ms>{0}};
     std::uint32_t waitMs_ = 0;
+    core::Instant<core::ms> queryAnchor_{core::Delay<core::ms>{0}};
 };
 
 }  // namespace bt1058
