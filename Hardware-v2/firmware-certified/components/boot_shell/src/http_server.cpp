@@ -1,9 +1,10 @@
-// uses-cert: stamp-file GOLD C2E0-266A-52B0-63A2
+// uses-cert: stamp-file GOLD A854-86C4-25BE-8F1E
 /// @file
 /// HTTP server of the boot path: listen, then register the four routes.
 
 #include "boot_shell/http_server.hpp"
 
+#include <atomic>
 #include <expected>
 
 #include "boot/boot_error.hpp"
@@ -25,7 +26,7 @@ boot::BootError listenFailed(EspCode code) noexcept
 
 }  // namespace
 
-// uses-cert: stamp GOLD FDC7-AB83-70A8-9335
+// uses-cert: stamp GOLD F21A-D2DF-CAE5-644C
 HttpServer::HttpServer(IEspHttpApi& http, ServerEndpoints endpoints) noexcept
     : http_(http),
       healthRoute_(endpoints.health, boot::HttpMethod::Get, boot::kHealthPath),
@@ -38,22 +39,25 @@ HttpServer::HttpServer(IEspHttpApi& http, ServerEndpoints endpoints) noexcept
 {
 }
 
-// uses-cert: stamp GOLD C94F-61DC-513D-B97D
+// uses-cert: stamp GOLD B83A-8B70-D20F-CC73
 std::expected<void, boot::BootError> HttpServer::start()
 {
     return http_.start(boot::kHttpPort)
         .transform_error(listenFailed)
         .and_then([this] { return registerRoutes(); })
-        .transform([this] { listening_ = true; });
+        .transform([this] {
+            listening_.store(true, std::memory_order_relaxed);
+        });
 }
 
-// uses-cert: stamp GOLD FCD9-E52F-0E51-B420
+// uses-cert: stamp GOLD EB34-25F3-EFD5-A08F
 bool HttpServer::isResponding() const noexcept
 {
-    return listening_ && anyRouteServed();
+    return listening_.load(std::memory_order_relaxed) &&
+           anyRouteServed();
 }
 
-// uses-cert: stamp GOLD 84C1-63A1-669D-F4A9
+// uses-cert: stamp GOLD 0B81-ACED-2C3F-4EAC
 std::expected<void, boot::BootError> HttpServer::registerRoutes()
 {
     return http_
@@ -74,7 +78,7 @@ std::expected<void, boot::BootError> HttpServer::registerRoutes()
         .transform_error(listenFailed);
 }
 
-// uses-cert: stamp GOLD E1AC-CE33-865B-3298
+// uses-cert: stamp GOLD 14A3-9B2F-527F-4947
 bool HttpServer::anyRouteServed() const noexcept
 {
     return healthRoute_.served() || recoveryRoute_.served() ||

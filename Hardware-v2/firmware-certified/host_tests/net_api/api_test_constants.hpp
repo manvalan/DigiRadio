@@ -1,10 +1,11 @@
-// uses-cert: stamp-file GOLD DCA0-9B6A-C252-7032
+// uses-cert: stamp-file GOLD C04C-96A7-6122-23DC
 /// @file
 /// Values used only by the net_api host tests.
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include <string_view>
 
 namespace api_test {
 
@@ -79,5 +80,18 @@ constexpr std::uint32_t kLargestId = 4294967295U;
 
 /// Q of the first band of the factory profile.
 constexpr double kFineQ = 1.414;
+
+/// Bodies the iOS app sends, as its JSONEncoder writes them: compact, the
+/// keys of its CodingKeys, a nil optional left out. The order of the members
+/// is not fixed by Swift.
+constexpr std::string_view kAppTuneFm =
+    R"({"band":"fm","frequency_khz":101500})";
+constexpr std::string_view kAppTuneFmAntcap =
+    R"({"band":"fm","frequency_khz":101500,"antcap":128})";
+constexpr std::string_view kAppTuneDab = R"({"freq_index":12,"band":"dab"})";
+constexpr std::string_view kAppPlay =
+    R"({"service_id":42,"component_id":7})";
+constexpr std::string_view kAppSeekUp = R"({"direction":"up"})";
+constexpr std::string_view kAppSeekDown = R"({"direction":"down"})";
 
 }  // namespace api_test

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3CCA-C251-5AEA-0F07
+// uses-cert: stamp-file GOLD CF83-11FD-4F97-54B9
 /// @file
 /// The steps of one boot, in the order of the legacy driver.
 #pragma once
@@ -9,12 +9,13 @@
 
 #include "radio/boot_deadline.hpp"
 #include "radio/boot_parts.hpp"
+#include "radio/running_application.hpp"
 #include "radio/si_command.hpp"
 
 namespace radio {
 
 /// One attempt to boot: every step is checked against the boot limit.
-// uses-cert: stamp GOLD 1855-635A-715B-EB79
+// uses-cert: stamp GOLD 14C0-30FB-984E-0C00
 class BootSequence {
 public:
     /// Both must outlive the sequence.
@@ -39,14 +40,14 @@ public:
     void settlePatch();
 
     /// BOOT, then GET_SYS_STATE: the application of the band must run.
-    [[nodiscard]] RadioStatus start(Band band);
+    [[nodiscard]] RadioResult<RunningApplication> start(Band band);
 
 private:
     /// Sends one command and checks the boot limit.
     [[nodiscard]] RadioStatus command(const SiCommand& command);
 
     /// Asks which firmware runs and compares it with the band.
-    [[nodiscard]] RadioStatus checkRunning(Band band);
+    [[nodiscard]] RadioResult<RunningApplication> checkRunning(Band band);
 
     /// Sends GET_PART_INFO and reads its answer.
     [[nodiscard]] RadioResult<PartInfo> askPartInfo();

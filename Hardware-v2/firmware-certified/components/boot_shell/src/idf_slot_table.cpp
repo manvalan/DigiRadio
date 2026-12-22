@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A2F9-4BB4-B8D3-171C
+// uses-cert: stamp-file GOLD 0A68-B662-00DF-D8B5
 /// @file
 /// Description of the OTA slots, read in blocks through the OTA seam.
 
@@ -8,6 +8,7 @@
 #include <cstddef>
 #include <cstdint>
 #include <expected>
+#include <mutex>
 #include <span>
 
 #include "boot/partition_constants.hpp"
@@ -16,16 +17,17 @@
 
 namespace boot_shell {
 
-// uses-cert: stamp GOLD EA29-E570-7D24-8417
+// uses-cert: stamp GOLD 26B9-FF9C-C5EC-9559
 IdfSlotTable::IdfSlotTable(IEspOtaApi& ota) noexcept
-    : ota_(ota), scanner_(), buffer_{}
+    : ota_(ota), scanner_(), buffer_{}, mutex_()
 {
 }
 
-// uses-cert: stamp GOLD F904-5832-D05E-1C37
+// uses-cert: stamp GOLD CFC0-FBB4-BA4F-B3AD
 std::expected<boot::SlotInfo, boot::SlotError> IdfSlotTable::describe(
     std::uint8_t index)
 {
+    const std::lock_guard<std::mutex> lock(mutex_);
     const auto content = classify(index);
     if (!content) {
         return std::unexpected(content.error());
@@ -33,13 +35,13 @@ std::expected<boot::SlotInfo, boot::SlotError> IdfSlotTable::describe(
     return boot::SlotInfo::create(index, *content, runningStateOf(index));
 }
 
-// uses-cert: stamp GOLD C60C-01D4-DB28-3BDE
+// uses-cert: stamp GOLD 4C3A-EB97-9700-1AC7
 std::uint8_t IdfSlotTable::runningIndex() const
 {
     return slotOfSubtype(ota_.runningSubtype());
 }
 
-// uses-cert: stamp GOLD E75A-DA6A-5F6F-4520
+// uses-cert: stamp GOLD 49A7-B560-13E8-AA3E
 std::expected<boot::SlotContent, boot::SlotError> IdfSlotTable::classify(
     std::uint8_t index)
 {
@@ -54,7 +56,7 @@ std::expected<boot::SlotContent, boot::SlotError> IdfSlotTable::classify(
     return contentOf(partition);
 }
 
-// uses-cert: stamp GOLD 400E-72D0-A6AE-9C9E
+// uses-cert: stamp GOLD 1399-CF89-7B2F-97CC
 std::expected<boot::SlotContent, boot::SlotError> IdfSlotTable::contentOf(
     PartitionRef partition)
 {
@@ -68,7 +70,7 @@ std::expected<boot::SlotContent, boot::SlotError> IdfSlotTable::contentOf(
     return scanSlot(partition);
 }
 
-// uses-cert: stamp GOLD 32F2-6AF5-7E33-2FE7
+// uses-cert: stamp GOLD 4225-63B2-A7D0-4EAC
 std::expected<boot::SlotContent, boot::SlotError> IdfSlotTable::scanSlot(
     PartitionRef partition)
 {
@@ -81,7 +83,7 @@ std::expected<boot::SlotContent, boot::SlotError> IdfSlotTable::scanSlot(
                             : boot::SlotContent::Production;
 }
 
-// uses-cert: stamp GOLD 284A-DF7F-8629-7DD1
+// uses-cert: stamp GOLD 2C22-3F75-58AF-242A
 std::expected<void, boot::SlotError> IdfSlotTable::scanBlocks(
     PartitionRef partition)
 {
@@ -96,7 +98,7 @@ std::expected<void, boot::SlotError> IdfSlotTable::scanBlocks(
     return {};
 }
 
-// uses-cert: stamp GOLD 65C6-FAF8-E3EC-BF83
+// uses-cert: stamp GOLD 9C67-AAA6-D0AC-9DC0
 std::expected<void, boot::SlotError> IdfSlotTable::scanBlock(
     PartitionRef partition, std::size_t offset)
 {
@@ -108,7 +110,7 @@ std::expected<void, boot::SlotError> IdfSlotTable::scanBlock(
     return {};
 }
 
-// uses-cert: stamp GOLD 279B-FAEA-D59D-435C
+// uses-cert: stamp GOLD DAA4-6E57-1DF7-3FD9
 std::span<std::uint8_t> IdfSlotTable::blockAt(std::size_t offset) noexcept
 {
     const std::size_t remaining = boot::kScanLimitBytes - offset;
@@ -116,7 +118,7 @@ std::span<std::uint8_t> IdfSlotTable::blockAt(std::size_t offset) noexcept
     return std::span<std::uint8_t>(buffer_.data(), length);
 }
 
-// uses-cert: stamp GOLD 05E8-35B0-2684-72C8
+// uses-cert: stamp GOLD 81CD-31E0-C63C-306A
 boot::RunningState IdfSlotTable::runningStateOf(std::uint8_t index) const
 {
     return runningIndex() == index ? boot::RunningState::Running
