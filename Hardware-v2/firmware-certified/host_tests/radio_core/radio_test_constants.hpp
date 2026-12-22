@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FDC3-0ED8-5A42-67FE
+// uses-cert: stamp-file GOLD 2236-F372-389E-2982
 /// @file
 /// Byte values that the radio host tests expect, copied from the datasheet
 /// (AN649) and not from the code under test.
@@ -26,13 +26,10 @@ constexpr std::array<std::uint8_t, 16> kPowerUpBytes = {
     0x01, 0x00, 0x17, 72, 0x00, 0xF8, 0x24, 0x01,
     5,    0x10, 0x00, 0x00, 0x00, 0x18, 0x00, 0x00};
 
-/// SET_PROPERTY of property 0x8002 to the value 0x1234, little-endian.
+/// SET_PROPERTY of the FM varactor slope (0x1710 = 0xEDB5), every field
+/// little-endian.
 constexpr std::array<std::uint8_t, 6> kSetPropertyBytes = {
-    0x13, 0x00, 0x02, 0x80, 0x34, 0x12};
-
-/// Property id and value behind kSetPropertyBytes.
-constexpr std::uint16_t kPropertyId = 0x8002;
-constexpr std::uint16_t kPropertyValue = 0x1234;
+    0x13, 0x00, 0x10, 0x17, 0xB5, 0xED};
 
 /// Commands with no argument: opcode and ARG1 = 0.
 constexpr std::array<std::uint8_t, 2> kLoadInitBytes = {0x06, 0x00};
