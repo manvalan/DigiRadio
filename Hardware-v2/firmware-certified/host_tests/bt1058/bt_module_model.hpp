@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9C74-8706-EF84-DD5A
+// uses-cert: stamp-file GOLD DB6A-14D4-7823-7AF7
 /// @file
 /// A model of the settings of the BT1058 that answers the AT lines.
 #pragma once
@@ -51,8 +51,11 @@ struct Firmware {
 inline Firmware v210() { return {"V2.1.0"}; }
 
 /// The firmware that answers ERROR to MODCFG.
-// uses-cert: stamp GOLD 21EF-C4E7-4581-158C
-inline Firmware v212() { return {"V2.1.2", Roles::Profile}; }
+// uses-cert: stamp GOLD BB4E-19D4-EAA2-4F8E
+inline Firmware v212()
+{
+    return {"V2.1.2,20260923", Roles::Profile};
+}
 
 /// A version never seen.
 // uses-cert: stamp GOLD 6445-CBE6-295C-80A3
@@ -62,7 +65,7 @@ inline Firmware v900(Roles roles) { return {"V9.0.0", roles}; }
 using Replies = std::vector<std::string>;
 
 /// Answers gets with the value and OK, everything else with OK.
-// uses-cert: stamp GOLD FD5F-D359-701E-2BDF
+// uses-cert: stamp GOLD C939-8E6F-A0BF-0ED9
 class ModuleModel {
 public:
     /// Starts with the settings of the factory.
@@ -80,7 +83,7 @@ public:
     std::string profile() const { return profile_; }
 
     /// Takes one written line and adds the answer to the replies.
-    // uses-cert: stamp GOLD 4936-847D-7DF0-34C2
+    // uses-cert: stamp GOLD E859-12CC-7CBA-F6B0
     void take(std::string_view line, Replies& replies)
     {
         if (refuses(line)) {
@@ -88,19 +91,40 @@ public:
             return;
         }
         if (line == "AT+VER\r\n" && !firmware_.version.empty()) {
-            replies.push_back("+VER=FSC-BT1058," + firmware_.version + ",1");
+            replies.push_back(versionLine());
         }
         takeProfile(line, replies);
         for (std::size_t index = 0; index < current_.size(); ++index) {
             takeSetting(index, line, replies);
         }
         replies.emplace_back("OK");
-        if (line == "AT+REBOOT\r\n" && memory_ == Memory::Forgets) {
-            current_ = factory_;
+        if (line == "AT+REBOOT\r\n") {
+            restart(replies);
         }
     }
 
 private:
+    // uses-cert: stamp GOLD 34EE-B80F-4E5C-C6FC
+    std::string versionLine() const
+    {
+        return "+VER=FSC-BT1058," + firmware_.version;
+    }
+
+    // What the V2.1.2 of board 3 says by itself when it is back.
+    // uses-cert: stamp GOLD 05EE-102C-BFD7-D5E5
+    void restart(Replies& replies)
+    {
+        if (memory_ == Memory::Forgets) {
+            current_ = factory_;
+        }
+        if (firmware_.roles == Roles::Profile) {
+            const bool source = profile_ == sourceProfile();
+            replies.emplace_back(source ? "+DEVMOD:MASTER" : "+DEVMOD:SLAVE");
+            replies.push_back(versionLine());
+            replies.push_back("+PROFILE=" + profile_);
+        }
+    }
+
     // uses-cert: stamp GOLD AFA6-D8CD-8B07-AD0F
     bool refuses(std::string_view line) const
     {

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3E99-4E91-9E08-ED96
+// uses-cert: stamp-file GOLD E013-EAA5-7187-EE3C
 /// @file
 /// Tests of the periodic service of the BT1058 on fake UART, pins and supply.
 #include <gtest/gtest.h>
@@ -440,11 +440,11 @@ TEST_F(ServiceFixture, ACycleSeenAsOffRestartsOnlyOnce)
 }  // namespace
 
 /// The version the module told is published for the health card.
-// uses-cert: stamp GOLD FB00-D4E2-4ABE-A25E
+// uses-cert: stamp GOLD AD76-C7DB-6746-3856
 TEST_F(ServiceFixture, TheVersionIsPublished)
 {
     ModuleModel model(bt1058_test::rightSettings(), Memory::Keeps,
                       bt1058_test::v212());
     startWith(model, bt1058_test::kSettleSteps);
-    EXPECT_EQ(board_.cell.firmware(), "FSC-BT1058,V2.1.2,1");
+    EXPECT_EQ(board_.cell.firmware(), "FSC-BT1058,V2.1.2,20260923");
 }

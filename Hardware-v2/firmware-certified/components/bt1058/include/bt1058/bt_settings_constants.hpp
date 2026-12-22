@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4E17-AA5B-C0F2-D7C0
+// uses-cert: stamp-file GOLD AD28-E7F6-42F8-98EC
 /// @file
 /// Keys and values of the settings the board needs from the BT1058.
 #pragma once
@@ -15,8 +15,8 @@ constexpr char kKeyI2sSetting[] = "I2SCFG";
 /// Key of the role setting of the firmware without MODCFG.
 constexpr char kKeyProfileSetting[] = "PROFILE";
 
-/// The line that makes such a firmware a source: the module restarts by
-/// itself after it. The only place the value is written.
+/// The line that makes such a firmware a source: it takes effect with
+/// AT+REBOOT. The only place the value is written.
 constexpr char kAtProfileSetSource[] = "AT+PROFILE=343\r\n";
 
 /// What PROFILE reads on a source, expected back:

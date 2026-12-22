@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9FA1-007F-5880-5BAE
+// uses-cert: stamp-file GOLD 0203-905C-42E9-253F
 /// @file
 /// The role of the module on each firmware, over a fake module.
 #include <gtest/gtest.h>
@@ -95,17 +95,18 @@ TEST_F(RoleFixture, V210SetsTheRoleWithModcfg)
     EXPECT_EQ(count("AT+PROFILE\r\n"), 0);
 }
 
-/// V2.1.2: PROFILE, which restarts the module by itself, without MODCFG.
-// uses-cert: stamp GOLD 6469-1976-AEC2-EEC5
-TEST_F(RoleFixture, V212SetsTheRoleWithProfile)
+/// V2.1.2: PROFILE, which takes effect with AT+REBOOT, without MODCFG.
+// uses-cert: stamp GOLD DFC5-7B80-854C-A557
+TEST_F(RoleFixture, V212SetsTheRoleWithProfileAndOneReboot)
 {
     auto model = module(bt1058_test::v212());
     runRound(model, KnownFirmware::V2_1_2);
     EXPECT_EQ(reconciler_.action(), ReconcileAction::AwaitRestart);
-    EXPECT_EQ(sent_.back(), kProfileSet);
+    EXPECT_EQ(sent_.back(), kReboot);
+    EXPECT_EQ(count(kProfileSet), 1);
     runRound(model, KnownFirmware::V2_1_2);
     EXPECT_EQ(reconciler_.action(), ReconcileAction::Done);
-    EXPECT_EQ(writes(), 1);
+    EXPECT_EQ(writes(), 2);
     EXPECT_EQ(count("AT+MODCFG\r\n"), 0);
 }
 
@@ -139,13 +140,13 @@ TEST_F(RoleFixture, RightSettingsAreNeverWritten)
     EXPECT_EQ(writes(), 0);
 }
 
-/// After PROFILE, the other settings still get their one reboot.
-// uses-cert: stamp GOLD D1B0-D324-BA3E-3996
-TEST_F(RoleFixture, ProfileDoesNotSpendTheReboot)
+/// PROFILE and the other settings share one reboot, as on board 3.
+// uses-cert: stamp GOLD 9061-C831-8242-1C3B
+TEST_F(RoleFixture, ProfileAndTheOtherSettingsShareTheReboot)
 {
     auto model = module(bt1058_test::v212(), {"1", "0", "0"});
     runRound(model, KnownFirmware::V2_1_2);
-    runRound(model, KnownFirmware::V2_1_2);
+    EXPECT_EQ(count("AT+I2SCFG=35\r\n"), 1);
     runRound(model, KnownFirmware::V2_1_2);
     EXPECT_EQ(reconciler_.action(), ReconcileAction::Done);
     EXPECT_EQ(count(kProfileSet), 1);

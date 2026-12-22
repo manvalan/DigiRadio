@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A0D0-0FC4-838C-D1D2
+// uses-cert: stamp-file GOLD 48C7-662C-8E63-B750
 /// @file
 /// The command of the role of the BT1058.
 
@@ -19,7 +19,7 @@ constexpr auto kRoleSettings = std::to_array<BtSetting>({
      BtAtCommand::ModeSetSource, SettingRestart::ByReboot},
     {kKeyProfileSetting, kAtProfileReadSource, BtAtCommand::ProfileGet,
      BtAtCommand::ProfileSetSource,
-     SettingRestart::ByItself},
+     SettingRestart::ByReboot},
 });
 
 }  // namespace
