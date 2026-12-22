@@ -96,8 +96,11 @@ add_library(boot_core
   ../components/boot_core/src/periodic_compose.cpp
   ../components/boot_core/src/ota_activity_sink.cpp
   ../components/boot_core/src/ble_status.cpp
+  ../components/boot_core/src/bt_status.cpp
+  ../components/boot_core/src/bt_health_section.cpp
   ../components/boot_core/src/health_render.cpp
   ../components/boot_core/src/health_sections.cpp
+  ../components/boot_core/src/group_health_section.cpp
   ../components/boot_core/src/json_writer.cpp
   ../components/boot_core/src/ota_endpoint.cpp
   ../components/boot_core/src/recovery_endpoint.cpp
@@ -552,6 +555,10 @@ add_executable(ble_status_tests boot_core/ble_status_tests.cpp)
 target_link_libraries(ble_status_tests PRIVATE boot_core GTest::gtest_main)
 add_test(NAME ble_status_tests COMMAND ble_status_tests)
 
+add_executable(bt_status_tests boot_core/bt_status_tests.cpp)
+target_link_libraries(bt_status_tests PRIVATE boot_core GTest::gtest_main)
+add_test(NAME bt_status_tests COMMAND bt_status_tests)
+
 add_executable(roam_policy_tests boot_core/roam_policy_tests.cpp)
 target_include_directories(roam_policy_tests PRIVATE boot_core)
 target_link_libraries(roam_policy_tests PRIVATE boot_core GTest::gtest_main)
@@ -641,10 +648,15 @@ add_library(dsp_core
   ../components/dsp_core/src/adau_boot.cpp
   ../components/dsp_core/src/adau_registers.cpp
   ../components/dsp_core/src/audio_controls.cpp
-  ../components/dsp_core/src/big_endian.cpp
-  ../components/dsp_core/src/biquad.cpp
+  ../components/dsp_core/src/audio_mailbox.cpp
+  ../components/dsp_core/src/audio_settings.cpp
+  ../components/dsp_core/src/audio_snapshot.cpp
+  ../components/dsp_core/src/cell_read.cpp
   ../components/dsp_core/src/dsp_run_state.cpp
   ../components/dsp_core/src/dsp_service.cpp
+  ../components/dsp_core/src/dsp_task_tick.cpp
+  ../components/dsp_core/src/big_endian.cpp
+  ../components/dsp_core/src/biquad.cpp
   ../components/dsp_core/src/eq_settings.cpp
   ../components/dsp_core/src/eq_words.cpp
   ../components/dsp_core/src/eq_writer.cpp
@@ -675,8 +687,10 @@ add_executable(dsp_core_tests
   dsp_core/adau_boot_tests.cpp
   dsp_core/adau_registers_tests.cpp
   dsp_core/audio_controls_tests.cpp
+  dsp_core/audio_mailbox_tests.cpp
   dsp_core/dsp_constants_tests.cpp
   dsp_core/dsp_service_tests.cpp
+  dsp_core/dsp_task_tick_tests.cpp
   dsp_core/eq_design_tests.cpp
   dsp_core/eq_writer_tests.cpp
   dsp_core/fixed_point_tests.cpp
@@ -1063,7 +1077,8 @@ add_library(net_api
   ../components/net_api/src/station_answers.cpp
   ../components/net_api/src/station_reset_endpoint.cpp
   ../components/net_api/src/station_recall.cpp
-  ../components/net_api/src/station_tune_endpoint.cpp)
+  ../components/net_api/src/station_tune_endpoint.cpp
+  ../components/net_api/src/station_recaller.cpp)
 target_include_directories(net_api PUBLIC ../components/net_api/include)
 target_link_libraries(net_api PUBLIC commands boot_core svc_stations)
 
@@ -1429,7 +1444,7 @@ add_library(aio_lib
   ../components/audio_io/src/i2s_link.cpp)
 
 target_include_directories(aio_lib PUBLIC ../components/audio_io/include)
-target_link_libraries(aio_lib PUBLIC platform_core)
+target_link_libraries(aio_lib PUBLIC platform_core core)
 
 add_executable(i2s_link_config_tests audio_io/i2s_link_config_tests.cpp)
 target_link_libraries(i2s_link_config_tests PRIVATE aio_lib GTest::gtest_main)
@@ -1596,6 +1611,10 @@ add_executable(station_recall_tests net_api/station_recall_tests.cpp)
 target_link_libraries(station_recall_tests PRIVATE net_api GTest::gtest_main)
 add_test(NAME station_recall_tests COMMAND station_recall_tests)
 
+add_executable(station_recaller_tests net_api/station_recaller_tests.cpp)
+target_link_libraries(station_recaller_tests PRIVATE net_api GTest::gtest_main)
+add_test(NAME station_recaller_tests COMMAND station_recaller_tests)
+
 add_executable(station_tune_endpoint_tests
   net_api/station_tune_endpoint_tests.cpp)
 target_link_libraries(station_tune_endpoint_tests PRIVATE net_api
@@ -1632,3 +1651,20 @@ foreach(compose_test services_boot station_load_watch
     GTest::gtest_main)
   add_test(NAME ${compose_test}_tests COMMAND ${compose_test}_tests)
 endforeach()
+add_executable(bt_health_section_tests boot_core/bt_health_section_tests.cpp)
+target_link_libraries(bt_health_section_tests PRIVATE net_api
+  GTest::gtest_main)
+add_test(NAME bt_health_section_tests COMMAND bt_health_section_tests)
+
+# ---- boot_core: grouped health section (10.9-N14) ----
+add_executable(group_health_section_tests
+  boot_core/group_health_section_tests.cpp)
+target_link_libraries(group_health_section_tests PRIVATE net_api
+  GTest::gtest_main)
+add_test(NAME group_health_section_tests COMMAND group_health_section_tests)
+
+# ---- boot_core: list of periodic works (10.9-N1) ----
+add_executable(periodic_list_tests boot_core/periodic_list_tests.cpp)
+target_link_libraries(periodic_list_tests PRIVATE boot_core
+  GTest::gtest_main)
+add_test(NAME periodic_list_tests COMMAND periodic_list_tests)

@@ -1,8 +1,10 @@
-// uses-cert: stamp-file GOLD CB6E-99F2-CE39-CE02
+// uses-cert: stamp-file GOLD 6270-1DAE-7F48-C236
 /// @file
 /// Ways to run several periodic works from one task.
 
 #include "boot/periodic_compose.hpp"
+
+#include <algorithm>
 
 namespace boot {
 
@@ -35,6 +37,30 @@ void ThrottledPeriodic::tick(core::Instant<core::ms> now)
     }
     last_ = now;
     work_.tick(now);
+}
+
+// uses-cert: stamp GOLD 6CC4-0437-40C5-5957
+std::expected<PeriodicList, PeriodicListError> PeriodicList::make(
+    std::span<core::IPeriodic* const> jobs)
+{
+    if (jobs.size() > kMaxPeriodicJobs) {
+        return std::unexpected(PeriodicListError::TooMany);
+    }
+    if (std::ranges::find(jobs, nullptr) != jobs.end()) {
+        return std::unexpected(PeriodicListError::MissingJob);
+    }
+    PeriodicList list;
+    std::ranges::copy(jobs, list.jobs_.begin());
+    list.count_ = jobs.size();
+    return list;
+}
+
+// uses-cert: stamp GOLD 907D-13ED-DD05-9516
+void PeriodicList::tick(core::Instant<core::ms> now)
+{
+    for (core::IPeriodic* job : std::span(jobs_).first(count_)) {
+        job->tick(now);
+    }
 }
 
 }  // namespace boot

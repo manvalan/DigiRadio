@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 16B8-82D7-CF2B-614A
+// uses-cert: stamp-file GOLD 07B1-24EA-D5EF-469A
 /// @file
 /// Rules that pick the OTA slot to write.
 
@@ -36,8 +36,8 @@ const SlotInfo& otherOf(const SlotInfo& first, const SlotInfo& second) noexcept
 }
 
 /// Target for a table that is consistent: the running slot decides.
-// uses-cert: stamp GOLD E97B-16B2-7D5A-9340
-std::expected<std::uint8_t, RefusalReason> targetAgainst(
+// uses-cert: stamp GOLD 33A6-3B6A-A702-B163
+std::expected<core::SlotIndex, RefusalReason> targetAgainst(
     const SlotInfo& running, const SlotInfo& other) noexcept
 {
     if (running.content() == SlotContent::Empty) {
@@ -54,8 +54,8 @@ std::expected<std::uint8_t, RefusalReason> targetAgainst(
 
 }  // namespace
 
-// uses-cert: stamp GOLD 4B0F-1DE6-F51E-0559
-std::expected<std::uint8_t, RefusalReason> OtaTargetSelector::select(
+// uses-cert: stamp GOLD 5D3E-0039-C165-AF5C
+std::expected<core::SlotIndex, RefusalReason> OtaTargetSelector::select(
     const SlotInfo& slot0, const SlotInfo& slot1) noexcept
 {
     if (!describesDistinctSlots(slot0, slot1)) {
