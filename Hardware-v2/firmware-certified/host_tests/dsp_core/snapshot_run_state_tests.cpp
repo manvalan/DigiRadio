@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 808B-C382-5485-CB75
+// uses-cert: stamp-file GOLD 88A1-A997-CB25-2BCE
 /// @file
 /// Host tests of the run-state query that any task may ask.
 
@@ -13,12 +13,13 @@
 namespace {
 
 /// The query over a status the test publishes.
-// uses-cert: stamp GOLD 51B9-FE5A-1679-DC84
+// uses-cert: stamp GOLD B50E-F764-5782-B9A4
 struct Bench {
     dsp::AudioSnapshot snapshot;
     dsp::fakes::FakeAnalogPower power;
     dsp::fakes::FakeDspClock clock;
-    dsp::SnapshotRunState state{snapshot, power, clock};
+    dsp::ProgramOriginTracker origin;
+    dsp::SnapshotRunState state{snapshot, power, clock, origin};
 
     /// Publishes a status taken now.
     // uses-cert: stamp GOLD 4D85-BE8C-2DC6-2FDE
@@ -76,5 +77,16 @@ TEST(SnapshotRunState, IsFalseOnAStaleStatus)
     bench.clock.advance(dsp::kSnapshotStale - std::chrono::milliseconds{1});
     EXPECT_TRUE(bench.state.running());
     bench.clock.advance(std::chrono::milliseconds{1});
+    EXPECT_FALSE(bench.state.running());
+}
+
+/// A foreign program makes a running core no proof of the firmware's.
+// uses-cert: stamp GOLD 2BA6-F123-D03E-0EA5
+TEST(SnapshotRunState, IsFalseWithAForeignProgram)
+{
+    Bench bench;
+    bench.publish(dsp::DspState::Running, dsp::CoreSeen::Running);
+    EXPECT_TRUE(bench.state.running());
+    bench.origin.markForeign();
     EXPECT_FALSE(bench.state.running());
 }

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CD33-367B-98F7-E7E5
+// uses-cert: stamp-file GOLD F92A-08EE-0B67-302E
 /// @file
 /// Translation between the audio profile of the HTTP layer and the DSP
 /// values.
@@ -77,7 +77,7 @@ dsp::SourceIndex inputOf(api::AudioSource source)
     return dsp::SourceIndex::Radio;
 }
 
-// uses-cert: stamp GOLD 6387-34CC-C2A9-C59D
+// uses-cert: stamp GOLD A2C9-787E-46C7-2FE9
 api::PortFailure portFailureOf(dsp::DspError cause)
 {
     switch (cause) {
@@ -87,6 +87,7 @@ api::PortFailure portFailureOf(dsp::DspError cause)
     case dsp::DspError::OutcomeUnknown:
         return api::PortFailure::Timeout;
     case dsp::DspError::Busy:
+    case dsp::DspError::ForeignProgram:
         return api::PortFailure::Unavailable;
     default:
         return api::PortFailure::Rejected;
