@@ -28,7 +28,7 @@
       "gold": 2932
     },
     "function": {
-      "gold": 10769
+      "gold": 10770
     }
   },
   "failures": {},
@@ -254541,11 +254541,11 @@
       "language": "cpp",
       "lines": [
         2,
-        228
+        237
       ],
-      "sha256": "6c5525aba8095dacd5f073646a4d6622414a032da2697cebfd7ca275508b39d5",
+      "sha256": "3c966f1c4e1497f3921106aa3ad8e36ad0f0697bc1077f9a12e799a1d24dbc59",
       "metrics": {
-        "length_lines": 209,
+        "length_lines": 218,
         "max_line_width": 75,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -254556,7 +254556,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "B041-5153-41A8-BF14",
+      "stamp": "24B0-D146-EFF5-6C9D",
       "children": [
         {
           "kind": "function",
@@ -254840,12 +254840,47 @@
         },
         {
           "kind": "function",
-          "name": "TEST(RunnerTest,PutsEverythingBackAfterErrors)",
+          "name": "TEST(RunnerTest,ASpeakerThatWasOpenIsOpenedAgain)",
           "path": "host_tests/audio_test/runner_tests.cpp",
           "language": "cpp",
           "lines": [
             94,
-            101
+            100
+          ],
+          "sha256": "5c016695509992dc50f2dc524547fc4ba575a8f46ad9a58038b05c34ae42c4af",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 7,
+            "max_line_width": 51,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "4B9F-4CAF-AEDA-57F4",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(RunnerTest,PutsEverythingBackAfterErrors)",
+          "path": "host_tests/audio_test/runner_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            103,
+            110
           ],
           "sha256": "9041d7e63959598eb21209499eb1a3d85556867f3ed8ec14e99594a75bd20ff4",
           "metrics": {
@@ -254879,8 +254914,8 @@
           "path": "host_tests/audio_test/runner_tests.cpp",
           "language": "cpp",
           "lines": [
-            104,
-            120
+            113,
+            129
           ],
           "sha256": "53fd2d04870cfe3dc1a1b39929acc9960839959df3f4ea79a3ce7b1e295f7b8c",
           "metrics": {
@@ -254914,8 +254949,8 @@
           "path": "host_tests/audio_test/runner_tests.cpp",
           "language": "cpp",
           "lines": [
-            123,
-            133
+            132,
+            142
           ],
           "sha256": "662625dfdf12714ac0401f55af5ad38c1b5932c6c1b7b9dba9b0b06fdad14520",
           "metrics": {
@@ -254949,8 +254984,8 @@
           "path": "host_tests/audio_test/runner_tests.cpp",
           "language": "cpp",
           "lines": [
-            136,
-            149
+            145,
+            158
           ],
           "sha256": "5db463943b8522cc2e6d8463bd0ba06955b092d1a91cd5695d50a2db3aca5cf9",
           "metrics": {
@@ -254984,8 +255019,8 @@
           "path": "host_tests/audio_test/runner_tests.cpp",
           "language": "cpp",
           "lines": [
-            152,
-            163
+            161,
+            172
           ],
           "sha256": "c582c8c68eae22bc5971d9bbb83ed860f3319fd3339b93b533dc14ae785a4bcb",
           "metrics": {
@@ -255019,8 +255054,8 @@
           "path": "host_tests/audio_test/runner_tests.cpp",
           "language": "cpp",
           "lines": [
-            166,
-            177
+            175,
+            186
           ],
           "sha256": "790e25a2515344fe5050db3581ae736fa4c825c57f914acc02f7f54bca6727c0",
           "metrics": {
@@ -255054,8 +255089,8 @@
           "path": "host_tests/audio_test/runner_tests.cpp",
           "language": "cpp",
           "lines": [
-            181,
-            191
+            190,
+            200
           ],
           "sha256": "0ce3017d2478db387af93791cf34da3ea477f85f621cd4edd3c2ff97fb57bf54",
           "metrics": {
@@ -255089,8 +255124,8 @@
           "path": "host_tests/audio_test/runner_tests.cpp",
           "language": "cpp",
           "lines": [
-            194,
-            202
+            203,
+            211
           ],
           "sha256": "8c6de87eacb08a120a936f6380c7e18dc0a1c1f98f3d4151adb8bca952f5bcdc",
           "metrics": {
@@ -255124,8 +255159,8 @@
           "path": "host_tests/audio_test/runner_tests.cpp",
           "language": "cpp",
           "lines": [
-            205,
-            216
+            214,
+            225
           ],
           "sha256": "7a8d791c0e62b475d376bcf17c6295009170b5bcdc15252316cb6b382d1b4a55",
           "metrics": {
@@ -255159,8 +255194,8 @@
           "path": "host_tests/audio_test/runner_tests.cpp",
           "language": "cpp",
           "lines": [
-            219,
-            226
+            228,
+            235
           ],
           "sha256": "9fb090362cf5e6faaad2c088ccad1d550153ac05bf24d06e0017f61427a97394",
           "metrics": {
@@ -522828,5 +522863,5 @@
       ]
     }
   ],
-  "certificate_id": "2DCC-3FF4-8089-2210"
+  "certificate_id": "E9B2-A28C-DC31-BA52"
 }

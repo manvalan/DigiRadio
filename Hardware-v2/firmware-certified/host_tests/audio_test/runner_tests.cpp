@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B041-5153-41A8-BF14
+// uses-cert: stamp-file GOLD 24B0-D146-EFF5-6C9D
 /// @file
 /// The whole test: admission, order of the lines, verdict and restore.
 
@@ -87,6 +87,16 @@ TEST(RunnerTest, PutsEverythingBackAsItWas)
     Board board;
     const fakes::Sound before = unusual(board);
     EXPECT_EQ(runOn(board).overall, Overall::Pass);
+    expectAsBefore(board, before);
+}
+
+/// The lines leave the speaker muted: only the restore opens it again.
+// uses-cert: stamp GOLD 4B9F-4CAF-AEDA-57F4
+TEST(RunnerTest, ASpeakerThatWasOpenIsOpenedAgain)
+{
+    Board board;
+    const fakes::Sound before = board.sound;
+    EXPECT_EQ(runOn(board).restore, Restore::Done);
     expectAsBefore(board, before);
 }
 
