@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6E0E-9A8C-3B3C-DE0E
+// uses-cert: stamp-file GOLD 75BD-AA36-E7C1-CA06
 /// @file
 /// One period of the DSP task.
 
@@ -153,11 +153,12 @@ void DspTaskTick::readChip()
 
 /// Forgets the audio and answers what waits or was taken. It does so in one
 /// pass, so that a busy producer cannot hold the tick.
-// uses-cert: stamp GOLD 4894-B7AD-3435-F90E
+// uses-cert: stamp GOLD 87D9-95D3-C36A-41C6
 void DspTaskTick::refuseAll(DspState state)
 {
     const DspError refusal = refusalIn(state);
     ports_.sounds.features.invalidate();
+    ports_.sounds.paths.forget();
     // The status of a core that stopped keeps saying so.
     audio_ = std::unexpected(refusal == DspError::Unhealthy
             ? DspError::CoreNotRunning
@@ -177,9 +178,10 @@ void DspTaskTick::refuseForeign()
     ports_.mailbox.abandonInFlight(DspError::ForeignProgram);
 }
 
-// uses-cert: stamp GOLD 5EDB-22A3-F294-E053
+// uses-cert: stamp GOLD 08C5-0521-2A99-F1E7
 void DspTaskTick::publish()
 {
+    ports_.snapshot.publishPaths(ports_.sounds.paths.state());
     // Timed here: a start or a command may have taken long.
     ports_.snapshot.publish({ports_.service.state(),
         ports_.service.lastError(), audio_, ports_.service.core(),
