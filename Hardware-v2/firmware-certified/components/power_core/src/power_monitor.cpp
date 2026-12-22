@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 19BE-52A2-8F34-1CE0
+// uses-cert: stamp-file GOLD B76D-2EFA-40D6-B46F
 /// @file
 /// Collection of the power status.
 #include "power/power_monitor.hpp"
@@ -7,7 +7,7 @@
 
 namespace power {
 
-// uses-cert: stamp GOLD C23C-1E5E-4250-7CB9
+// uses-cert: stamp GOLD 2BDB-DF6F-4048-914D
 platform::PlatformStatus PowerMonitor::poll(std::uint32_t nowMs)
 {
     alert_.sample(nowMs);
@@ -19,27 +19,31 @@ platform::PlatformStatus PowerMonitor::poll(std::uint32_t nowMs)
     return outcome_;
 }
 
-// uses-cert: stamp GOLD 0DB0-F2CE-9056-DB92
+// uses-cert: stamp GOLD 7D4A-E533-8EAB-4064
 const PowerStatus& PowerMonitor::last() const noexcept
 {
     return status_;
 }
 
-// uses-cert: stamp GOLD 30BB-3E66-5007-ECAC
+// uses-cert: stamp GOLD E23E-79DC-7A1C-E11E
 bool PowerMonitor::due(std::uint32_t nowMs) const noexcept
 {
     return !readAtMs_.has_value() || nowMs - *readAtMs_ >= kPowerPollMs;
 }
 
-// uses-cert: stamp GOLD 090B-0A93-201C-FEC0
+// uses-cert: stamp GOLD 07E9-610E-F445-D41B
 platform::PlatformStatus PowerMonitor::readChips()
 {
+    status_.battery = keeper_.fitted();
+    const platform::PlatformStatus charge = keeper_.tick();
     const platform::PlatformStatus charger = readCharger();
     const platform::PlatformStatus gauge = readGauge();
-    return charger.has_value() ? gauge : charger;
+    const platform::PlatformStatus read =
+        charger.has_value() ? gauge : charger;
+    return charge.has_value() ? read : charge;
 }
 
-// uses-cert: stamp GOLD 16A2-EC98-16F8-B416
+// uses-cert: stamp GOLD 4B99-236D-D7CE-D0BA
 platform::PlatformStatus PowerMonitor::readCharger()
 {
     const auto report = charger_.status();
@@ -54,7 +58,7 @@ platform::PlatformStatus PowerMonitor::readCharger()
     return {};
 }
 
-// uses-cert: stamp GOLD 3BD7-D60F-469F-2D0F
+// uses-cert: stamp GOLD 1C36-E134-3D74-9EAA
 platform::PlatformStatus PowerMonitor::readGauge()
 {
     const auto reading = gauge_.read();

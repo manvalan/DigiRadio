@@ -20,7 +20,7 @@ namespace api {
 ///
 /// Unlike the legacy firmware it applies no audio profile and does not
 /// remember the position as the last one recalled.
-// uses-cert: stamp GOLD B7A7-314C-D63A-A2DE
+// uses-cert: stamp GOLD 2484-486D-7C3C-08C0
 class StationTuneEndpoint final : public boot::IEndpoint {
 public:
     /// Uses the port, the recaller and the gate, which must outlive the
