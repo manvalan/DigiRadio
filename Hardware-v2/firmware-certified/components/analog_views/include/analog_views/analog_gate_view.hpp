@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2173-DFEB-0622-BFFE
+// uses-cert: stamp-file GOLD 0331-D2DD-3469-4B87
 /// @file
 /// The analog gate as the other chapters see it.
 #pragma once
@@ -14,7 +14,7 @@ namespace analog_views {
 /// that there is one rule: on means that the pins may be used now. Off while
 /// the domain settles and from the moment a shutdown withdraws the pins. It
 /// switches nothing.
-// uses-cert: stamp GOLD 7853-8A36-ED4B-690C
+// uses-cert: stamp GOLD 8AB3-99B0-1910-6E44
 class AnalogGateView final : public svc::IAnalogStatus,
                              public dsp::IAnalogPower {
 public:
@@ -29,8 +29,8 @@ public:
     /// True when the analog pins may be used now.
     [[nodiscard]] bool analogOn() const override;
 
-    /// Times the gate powered the domain on. Only a change matters.
-    [[nodiscard]] std::uint32_t powerCycles() const override;
+    /// Which power-on of the gate is the current one.
+    [[nodiscard]] core::PowerEpoch powerEpoch() const override;
 
 private:
     const platform::AnalogGate& gate_;

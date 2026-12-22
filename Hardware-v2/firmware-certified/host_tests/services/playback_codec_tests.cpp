@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6FBD-2A54-3794-FCD7
+// uses-cert: stamp-file GOLD 0BF9-4CD2-83BD-2E2D
 /// @file
 /// Tests of the stored form of the playback state.
 
@@ -7,7 +7,9 @@
 #include <cstdint>
 #include <vector>
 
-#include "ble_maint/crc32.hpp"
+#include "typed_values.hpp"
+#include "core/crc32.hpp"
+#include "core/little_endian.hpp"
 #include "playback_test_constants.hpp"
 #include "station_test_constants.hpp"
 #include "svc/playback_codec.hpp"
@@ -15,6 +17,8 @@
 #include "svc/playback_state.hpp"
 
 namespace {
+
+using svc_test::channelOf;
 
 // uses-cert: stamp GOLD CD5F-DB52-EA74-2294
 svc::PlaybackState sampleState()
@@ -25,18 +29,14 @@ svc::PlaybackState sampleState()
 }
 
 /// The bytes of the sample with one field replaced and the CRC redone.
-// uses-cert: stamp GOLD 9840-37B1-F03D-A2A7
+// uses-cert: stamp GOLD 4FE8-31EB-E9ED-D02B
 std::vector<std::uint8_t> sampleWith(std::size_t offset, std::uint8_t value)
 {
     std::vector<std::uint8_t> bytes =
         svc::PlaybackCodec::encode(sampleState());
     bytes.resize(svc::kPlaybackChecksumOffset);
     bytes[offset] = value;
-    std::uint32_t crc = ble_maint::crc32(bytes);
-    for (std::size_t i = 0; i < svc::kPlaybackChecksumBytes; ++i) {
-        bytes.push_back(static_cast<std::uint8_t>(crc));
-        crc >>= svc::kPlaybackByteBits;
-    }
+    core::appendU32Le(bytes, core::crc32(bytes));
     return bytes;
 }
 
@@ -132,17 +132,20 @@ svc::PlaybackState stateOn(const svc::TuneTarget& target)
                                        svc::AudioSource::Dab);
 }
 
-// uses-cert: stamp GOLD 94CC-7F19-5665-6EEB
+// uses-cert: stamp GOLD 9A1E-EB03-C0B0-FD3B
 TEST(PlaybackCodec, RoundTripKeepsEveryKindOfTarget)
 {
     using namespace station_test;
     for (const svc::TuneTarget& target :
          {svc::TuneTarget{kHighestFmKhz},
-          svc::TuneTarget{svc::DabTarget{kDabIndex, kServiceId, kComponentId}},
-          svc::TuneTarget{svc::DabTarget{kDabIndex, kServiceId}},
+          svc::TuneTarget{svc::DabTarget{channelOf(kDabIndex), kServiceId,
+                                         kComponentId}},
           svc::TuneTarget{
-              svc::DabTarget{kDabIndex, std::nullopt, kComponentId}},
-          svc::TuneTarget{svc::DabTarget{kHighestDabIndex}}}) {
+              svc::DabTarget{channelOf(kDabIndex), kServiceId}},
+          svc::TuneTarget{svc::DabTarget{channelOf(kDabIndex), std::nullopt,
+                                         kComponentId}},
+          svc::TuneTarget{
+              svc::DabTarget{channelOf(kHighestDabIndex)}}}) {
         const auto decoded = svc::PlaybackCodec::decode(
             svc::PlaybackCodec::encode(stateOn(target)));
         ASSERT_TRUE(decoded.has_value());
