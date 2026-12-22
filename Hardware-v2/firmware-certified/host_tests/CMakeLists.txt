@@ -1291,7 +1291,9 @@ add_library(net_api
   ../components/net_api/src/wifi_endpoints.cpp
   ../components/net_api/src/legacy_recovery_answer.cpp
   ../components/net_api/src/system_codec.cpp
-  ../components/net_api/src/power_endpoint.cpp)
+  ../components/net_api/src/power_endpoint.cpp
+  ../components/net_api/src/platform_answers.cpp
+  ../components/net_api/src/battery_endpoint.cpp)
 target_include_directories(net_api PUBLIC ../components/net_api/include)
 target_link_libraries(net_api PUBLIC commands core boot_core svc_stations power_core)
 
@@ -1511,6 +1513,12 @@ add_executable(power_endpoint_tests net_api/power_endpoint_tests.cpp)
 target_link_libraries(power_endpoint_tests PRIVATE net_api GTest::gtest_main)
 add_test(NAME power_endpoint_tests COMMAND power_endpoint_tests)
 
+add_executable(battery_endpoint_tests net_api/battery_endpoint_tests.cpp)
+target_include_directories(battery_endpoint_tests PRIVATE power_core)
+target_link_libraries(battery_endpoint_tests PRIVATE net_api
+  GTest::gtest_main)
+add_test(NAME battery_endpoint_tests COMMAND battery_endpoint_tests)
+
 add_executable(route_table_tests net_api/route_table_tests.cpp)
 target_link_libraries(route_table_tests PRIVATE net_api GTest::gtest_main)
 add_test(NAME route_table_tests COMMAND route_table_tests)
@@ -1525,7 +1533,8 @@ target_include_directories(net_shell_logic PUBLIC
 target_link_libraries(net_shell_logic PUBLIC net_api boot_shell_logic)
 
 add_executable(api_server_tests net_shell/api_server_tests.cpp)
-target_include_directories(api_server_tests PRIVATE net_api boot_shell)
+target_include_directories(api_server_tests PRIVATE net_api boot_shell
+  power_core)
 target_link_libraries(api_server_tests PRIVATE net_shell_logic
   boot_shell_fakes GTest::gtest_main)
 add_test(NAME api_server_tests COMMAND api_server_tests)

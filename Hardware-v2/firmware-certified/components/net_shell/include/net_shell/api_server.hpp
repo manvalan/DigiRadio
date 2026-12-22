@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 03DC-BD28-CD58-4CDB
+// uses-cert: stamp-file GOLD E01F-0BCD-5485-AA74
 /// @file
 /// Registers the application API on the HTTP server of the boot path.
 ///
@@ -73,7 +73,7 @@ struct StationApiEndpoints {
 };
 
 /// The endpoints of Wi-Fi and system, all on the server task.
-// uses-cert: stamp GOLD 85E0-CED9-976A-B728
+// uses-cert: stamp GOLD 58C6-ECAC-92D8-9632
 struct SystemApiEndpoints {
     /// POST the Wi-Fi credentials.
     boot::IEndpoint& wifiProvision;
@@ -83,6 +83,10 @@ struct SystemApiEndpoints {
     boot::IEndpoint& safe;
     /// GET and POST the standby.
     boot::IEndpoint& power;
+    /// POST that a battery is fitted.
+    boot::IEndpoint& batteryYes;
+    /// POST that no battery is fitted.
+    boot::IEndpoint& batteryNo;
 };
 
 /// The endpoints of the application API, grouped by topic.

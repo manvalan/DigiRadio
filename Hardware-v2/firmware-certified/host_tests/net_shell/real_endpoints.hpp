@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AB9B-93EF-2F60-B8DB
+// uses-cert: stamp-file GOLD C45D-39A9-5A7A-98D9
 /// @file
 /// Every real endpoint of net_api over its fake port, as the ApiServer tests
 /// compose them.
@@ -6,6 +6,7 @@
 
 #include "api/analog_endpoints.hpp"
 #include "api/audio_endpoint.hpp"
+#include "api/battery_endpoint.hpp"
 #include "api/diag_endpoint.hpp"
 #include "api/legacy_recovery_answer.hpp"
 #include "api/power_endpoint.hpp"
@@ -18,6 +19,7 @@
 #include "endpoint_test_support.hpp"
 #include "fake_analog_ports.hpp"
 #include "fake_audio_control.hpp"
+#include "fake_battery_fitment.hpp"
 #include "fake_diag_source.hpp"
 #include "fake_esp_http_api.hpp"
 #include "fake_last_station.hpp"
@@ -157,14 +159,34 @@ struct SystemSide {
     api::PowerEndpoint power;
 };
 
+/// The real battery endpoints over a fake declaration.
+// uses-cert: stamp GOLD 2048-58A7-7680-1053
+struct BatterySide {
+    // uses-cert: stamp GOLD A587-DCBD-0AC2-F896
+    explicit BatterySide(Ports& ports) : ports_{dispatcher, fitment,
+                                                ports.gate}
+    {
+    }
+
+    commands::CommandDispatcher dispatcher;
+    power_test::FakeBatteryFitment fitment;
+    api::BatteryPorts ports_;
+    api::BatteryFittedEndpoint yes{ports_, power::BatteryFitted::Yes};
+    api::BatteryFittedEndpoint no{ports_, power::BatteryFitted::No};
+};
+
 /// The sides of the extended routes.
-// uses-cert: stamp GOLD A047-BDE8-4C6C-E858
+// uses-cert: stamp GOLD 815E-A097-CCD7-3CCA
 struct ExtendedSide {
-    // uses-cert: stamp GOLD 9204-4422-1BE5-528C
-    explicit ExtendedSide(Ports& ports) : wifi(ports), system(ports) {}
+    // uses-cert: stamp GOLD 9A61-7B16-07E1-4A52
+    explicit ExtendedSide(Ports& ports)
+        : wifi(ports), system(ports), battery(ports)
+    {
+    }
 
     WifiSide wifi;
     SystemSide system;
+    BatterySide battery;
 };
 
 /// The worker and the holding seam behind the long routes.
@@ -181,7 +203,7 @@ struct LongSide {
 };
 
 /// Every real endpoint over its fake port.
-// uses-cert: stamp GOLD 1532-8D4A-6ED1-8970
+// uses-cert: stamp GOLD AD28-53D9-48FF-7396
 struct RealEndpoints {
     Ports ports;
     TunerSide tuner{ports};
@@ -192,7 +214,7 @@ struct RealEndpoints {
     ExtendedSide extended{ports};
 
     /// The references the server takes.
-    // uses-cert: stamp GOLD 14B4-7671-1B39-5044
+    // uses-cert: stamp GOLD 085E-65D7-125E-322D
     net_shell::ApiEndpoints all()
     {
         return {{tuner.status, tuner.services, tuner.tune, tuner.play,
@@ -204,7 +226,8 @@ struct RealEndpoints {
                 {analog.on, analog.off, analog.autoOn,
                  analog.autoOff},
                 {extended.wifi.provision, extended.wifi.reset,
-                 extended.system.safe, extended.system.power}};
+                 extended.system.safe, extended.system.power,
+                 extended.battery.yes, extended.battery.no}};
     }
 };
 

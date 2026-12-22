@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2907-162C-00F3-8AD8
+// uses-cert: stamp-file GOLD E104-B07F-8241-2E02
 /// @file
 /// Member names and tokens of the app contract, taken from the legacy
 /// firmware.
@@ -207,5 +207,9 @@ constexpr std::string_view kNoSafeImageInOtherSlot =
 constexpr std::string_view kStandby = "standby";
 /// Reason of a standby change the device refused.
 constexpr std::string_view kDspFailed = "dsp_failed";
+
+/// Values of "status" of the battery routes.
+constexpr std::string_view kYes = "yes";
+constexpr std::string_view kNo = "no";
 
 }  // namespace api::tokens
