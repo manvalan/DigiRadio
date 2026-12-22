@@ -13,7 +13,7 @@ namespace svc {
 
 /// Keeps one sample and adds to it the monotonic time gone by since. Every
 /// method may be called from any task.
-// uses-cert: stamp GOLD A98A-1C17-28EC-57C6
+// uses-cert: stamp GOLD 05C2-0FCA-5218-96FA
 class Clock final : public ITimeSink, public IClockView {
 public:
     [[nodiscard]] std::expected<void, SyncRefusal> offer(

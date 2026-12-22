@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B125-EA63-EAEB-395E
+// uses-cert: stamp-file GOLD 3A57-E195-E203-9993
 /// @file
 /// Port through which the time of the device is read.
 #pragma once
@@ -14,8 +14,9 @@
 
 namespace svc {
 
-/// Whether the time of the device can be trusted.
-enum class ClockState : std::uint8_t { NotSynced, Synced };
+/// Whether the time of the device can be trusted. In holdover the sources
+/// have been silent for long: the time is still given.
+enum class ClockState : std::uint8_t { NotSynced, Synced, Holdover };
 
 /// Why the clock gives no time.
 enum class ClockError : std::uint8_t { NotSynced };

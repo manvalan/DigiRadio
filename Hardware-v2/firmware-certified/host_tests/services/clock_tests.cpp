@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DD7A-786A-13BA-6EBD
+// uses-cert: stamp-file GOLD 4B30-F488-6596-ED20
 /// @file
 /// Tests of the clock that keeps one sample and extrapolates from it.
 #include <gtest/gtest.h>
@@ -97,6 +97,32 @@ TEST(Clock, KeepsTheBetterSampleAfterARefusal)
     EXPECT_EQ(refused.error(), svc::SyncRefusal::BetterSourceActive);
     EXPECT_EQ(clock.status(atMs(kOneSecondLaterMs)).source,
               TimeSource::Network);
+}
+
+// uses-cert: stamp GOLD 33D7-5CB6-BC1C-7B6A
+TEST(Clock, HoldsOverAfterSixSilentHours)
+{
+    svc::Clock clock;
+    give(clock);
+    const svc::ClockStatus before{ClockState::Synced, TimeSource::Network,
+                                  core::Delay<core::s>{
+                                      kJustBeforeExpirySeconds}};
+    EXPECT_EQ(clock.status(atMs(kJustBeforeExpiryMs)), before);
+    const svc::ClockStatus after{ClockState::Holdover, TimeSource::Network,
+                                 core::Delay<core::s>{kExpirySeconds}};
+    EXPECT_EQ(clock.status(atMs(kExpiryMs)), after);
+    EXPECT_TRUE(clock.now(atMs(kExpiryMs)).has_value());
+}
+
+// uses-cert: stamp GOLD 4A57-A1EA-D91E-A204
+TEST(Clock, IsSyncedAgainAfterANewSample)
+{
+    svc::Clock clock;
+    give(clock);
+    ASSERT_TRUE(clock.offer(sampleOf(TimeSource::Network, kExpiryMs)));
+    const svc::ClockStatus fresh{ClockState::Synced, TimeSource::Network,
+                                 core::Delay<core::s>{0}};
+    EXPECT_EQ(clock.status(atMs(kExpiryMs)), fresh);
 }
 
 // uses-cert: stamp GOLD 29EE-0A90-F955-2C90

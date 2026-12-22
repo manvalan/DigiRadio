@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BCA6-CA6B-A61D-59C2
+// uses-cert: stamp-file GOLD 0C6C-9F7C-3258-A852
 /// @file
 /// The time of the device from one sample and the monotonic clock.
 
@@ -7,6 +7,7 @@
 #include <algorithm>
 #include <chrono>
 
+#include "svc/clock_constants.hpp"
 #include "svc/rome_time.hpp"
 #include "svc/sync_policy.hpp"
 
@@ -53,7 +54,7 @@ std::expected<UtcTime, ClockError> Clock::utc(
     return sample->utc + elapsed(*sample, at);
 }
 
-// uses-cert: stamp GOLD 3F3F-E5F9-633C-7279
+// uses-cert: stamp GOLD 51B6-7C08-8066-F191
 ClockStatus Clock::status(core::Instant<core::ms> at) const
 {
     const std::optional<TimeSample> sample = current();
@@ -61,7 +62,9 @@ ClockStatus Clock::status(core::Instant<core::ms> at) const
         return {ClockState::NotSynced, {}, {}};
     }
     const auto age = std::max(elapsed(*sample, at), core::Delay<core::s>{0});
-    return {ClockState::Synced, sample->source, age};
+    const auto state =
+        age < kSourceExpiry ? ClockState::Synced : ClockState::Holdover;
+    return {state, sample->source, age};
 }
 
 // uses-cert: stamp GOLD EFFC-A2FE-13BC-B08D
