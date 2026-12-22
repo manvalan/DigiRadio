@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8A27-326D-151C-A095
+// uses-cert: stamp-file GOLD CCA6-1AED-2FF1-BC37
 /// @file
 /// Test doubles of the radio service: a chip that boots either band and
 /// answers the tuners, the analog side and the watchdog.
@@ -12,6 +12,7 @@
 #include <optional>
 #include <span>
 #include <utility>
+#include <vector>
 
 #include "boot_fakes.hpp"
 #include "dab_test_constants.hpp"
@@ -24,7 +25,7 @@
 namespace radio_test {
 
 /// What the chip adds to a reply for the tuners.
-// uses-cert: stamp GOLD 4938-B3AE-D398-C57B
+// uses-cert: stamp GOLD 4081-7C9D-ECBE-32F5
 class ChipReplies {
 public:
     /// From now on the list says it is longer than one read can carry.
@@ -47,6 +48,13 @@ public:
         stations_[units] = steps;
     }
 
+    /// Every read of the data queue answers these bytes from now on.
+    // uses-cert: stamp GOLD FA64-9335-0B88-3351
+    void queueData(std::vector<std::uint8_t> reply)
+    {
+        data_ = std::move(reply);
+    }
+
     /// Notes which channel was tuned.
     // uses-cert: stamp GOLD 670E-B5D0-4DBA-76B9
     void tuned(std::uint16_t units)
@@ -59,7 +67,7 @@ public:
     }
 
     /// Adds to a reply what a tuner expects after this command.
-    // uses-cert: stamp GOLD E4D2-B92B-5AA8-AF61
+    // uses-cert: stamp GOLD 122F-B492-5AAD-7890
     void dress(std::uint8_t last, std::span<std::uint8_t> in)
     {
         in[1] |= stc_;
@@ -74,6 +82,9 @@ public:
         }
         if (last == kSeenServiceList) {
             describeList(in);
+        }
+        if (last == kSeenData) {
+            copy(data_, in);
         }
     }
 
@@ -129,6 +140,7 @@ private:
     bool listNews_ = false;
     std::map<std::uint16_t, std::int8_t> stations_;
     std::optional<std::int8_t> steps_;
+    std::vector<std::uint8_t> data_;
 };
 
 /// The boot chip, made to run the application that was loaded and to answer

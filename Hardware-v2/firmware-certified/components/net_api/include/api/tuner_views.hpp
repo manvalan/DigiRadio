@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A681-6905-3D42-1467
+// uses-cert: stamp-file GOLD B0C6-FDAC-96B3-4928
 /// @file
 /// The tuner as the HTTP layer sees it. The owners of the domain map their
 /// state into these values when the application is composed.
@@ -9,6 +9,7 @@
 #include <string>
 #include <vector>
 
+#include "api/ui_text.hpp"
 #include "core/quantity.hpp"
 
 namespace api {
@@ -17,12 +18,12 @@ namespace api {
 enum class TunerBand { Fm, Dab };
 
 /// Title and artist of what is on air; an empty text is not sent.
-// uses-cert: stamp GOLD 37D3-32C0-3704-CE73
+// uses-cert: stamp GOLD 6E66-868A-3EB1-6220
 struct ItemTagsView {
     /// Title of the item.
-    std::string title;
+    UiText title;
     /// Artist of the item.
-    std::string artist;
+    UiText artist;
 };
 
 /// What the tuner measures on the FM frequency.
@@ -78,14 +79,14 @@ struct DabSignalView {
 };
 
 /// The DAB service being played. Empty values are not sent.
-// uses-cert: stamp GOLD A9B9-1A9E-A561-127D
+// uses-cert: stamp GOLD E416-92D5-DB37-5CD1
 struct DabProgrammeView {
     /// Identifier of the service.
     std::optional<std::uint32_t> serviceId;
     /// Audio component of the service.
     std::optional<std::uint32_t> componentId;
     /// Dynamic label.
-    std::string dynamicLabel;
+    UiText dynamicLabel;
     /// Title and artist from the DL+ tags.
     ItemTagsView dlPlus;
     /// Number of the current slideshow image.

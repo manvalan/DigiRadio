@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B3B4-58C3-0BFE-657E
+// uses-cert: stamp-file GOLD FFDC-D781-4D5C-C9E7
 /// @file
 /// The loop of the radio task.
 #pragma once
@@ -6,6 +6,7 @@
 #include <cstdint>
 
 #include "boot/run_condition.hpp"
+#include "radio/radio_activities.hpp"
 #include "radio/radio_command.hpp"
 #include "radio/radio_service.hpp"
 #include "radio/service_list_box.hpp"
@@ -15,7 +16,7 @@
 namespace radio_shell {
 
 /// What the task works with. All must outlive it.
-// uses-cert: stamp GOLD E0F0-704E-83E5-7FD9
+// uses-cert: stamp GOLD 2DE5-B216-A5FA-87B5
 struct RadioTaskParts {
     /// The radio; only this task calls it after this.
     radio::RadioService& service;
@@ -25,27 +26,39 @@ struct RadioTaskParts {
     radio::ServiceListBox& lists;
     /// The clock of the refresh.
     const core::IMonotonicClock& clock;
+    /// The periodic jobs besides the refresh.
+    radio::IRadioActivities& activities;
 };
 
-/// Carries out one command at a time and a Refresh every kRefreshPeriod,
-/// also under a stream of commands. After each it publishes the DAB
-/// services, before the caller of a command has its reply. The composition
+/// Carries out one command at a time, a Refresh every kRefreshPeriod and
+/// the jobs of the activities, also under a stream of commands. After each
+/// command it publishes the DAB services and lets the activities follow,
+/// before the caller of a command has its reply. The composition
 /// registers the heartbeat and starts run() on a task of its own, with at
 /// least 8 KB of stack.
-// uses-cert: stamp GOLD B255-107F-5C9F-0DEC
+// uses-cert: stamp GOLD 33C1-F45A-1A40-5AB9
 class RadioTask {
 public:
     /// The first step refreshes.
     explicit RadioTask(const RadioTaskParts& parts) noexcept;
 
-    /// One turn of the loop: the refresh when it is due, otherwise the next
-    /// command, waiting for it at most until the refresh is due.
+    /// One turn of the loop: at most one periodic job, then at most one
+    /// command, waited for at most until the next job is due.
     void step();
 
     /// Steps while the condition holds.
     void run(const boot::IRunCondition& condition);
 
 private:
+    /// How long until the next job is due; not positive when one is.
+    [[nodiscard]] core::Delay<core::ms> dueIn() const;
+
+    /// Runs the refresh when it is due, otherwise the job that is.
+    void runPeriodic();
+
+    /// Carries out the next command, waiting for it at most that long.
+    void serve(core::Delay<core::ms> most);
+
     /// Refreshes and plans the next refresh.
     void refresh();
 

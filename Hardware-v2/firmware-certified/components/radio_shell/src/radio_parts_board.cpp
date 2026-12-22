@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 569F-3CFE-8C21-1B3C
+// uses-cert: stamp-file GOLD C33D-24FC-0A29-4FBF
 /// @file
 /// The groups a RadioStack is made of.
 
@@ -43,14 +43,21 @@ RadioChip::RadioChip(const RadioBoardSeams& board, RadioLines& lines,
 {
 }
 
-// uses-cert: stamp GOLD 1241-C96F-3D7F-A5C9
+// uses-cert: stamp GOLD 3DED-E5A9-E52A-B8E7
+RadioProgramme::RadioProgramme(const core::IMonotonicClock& clock)
+    : data(box), job(buffer, data), activities({job}, clock)
+{
+}
+
+// uses-cert: stamp GOLD A6FE-ABF9-0859-017F
 RadioFront::RadioFront(radio::RadioService& service, RadioPace& pace,
                        IRadioSignals& signals,
                        const radio::IAnalogState& analog)
     : mailbox(signals, pace.clock),
-      tuner({mailbox, service, lists, pace.clock}),
+      programme(pace.clock),
+      tuner({mailbox, service, lists, pace.clock, programme.box}),
       calibration(mailbox, pace.clock, analog),
-      task({service, mailbox, lists, pace.clock})
+      task({service, mailbox, lists, pace.clock, programme.activities})
 {
 }
 

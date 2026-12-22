@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 14ED-B436-4395-0E61
+// uses-cert: stamp-file GOLD C753-1EA2-0F44-B5BD
 /// @file
 /// The views of the radio values.
 
@@ -76,6 +76,19 @@ api::TunerStatusView statusViewOf(const radio::RadioHealth& health)
     view.volume = attenuatorLevel(health.chip);
     addMeasure(view, health);
     return view;
+}
+
+// uses-cert: stamp GOLD 44DE-9703-49B5-E19C
+void addProgramme(api::TunerStatusView& view,
+                  const radio::ProgrammeMetadata& metadata)
+{
+    if (!view.dab) {
+        return;
+    }
+    api::DabProgrammeView& programme = view.dab->programme;
+    programme.dynamicLabel = api::UiText{metadata.label.text.text()};
+    programme.dlPlus = {api::UiText{metadata.label.item.title.text()},
+                        api::UiText{metadata.label.item.artist.text()}};
 }
 
 // uses-cert: stamp GOLD 8851-83E3-B495-10BB

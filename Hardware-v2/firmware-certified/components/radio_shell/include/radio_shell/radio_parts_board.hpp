@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2859-998E-1C9B-33D6
+// uses-cert: stamp-file GOLD 095C-6BDE-CD84-1200
 /// @file
 /// The groups a RadioStack is made of.
 #pragma once
@@ -18,9 +18,13 @@
 #include "radio/cts_waiter.hpp"
 #include "radio/gated_reset_pin.hpp"
 #include "radio/gated_spi_device.hpp"
+#include "radio/metadata_box.hpp"
 #include "radio/post_boot_configurator.hpp"
+#include "radio/programme_data.hpp"
+#include "radio/radio_activities.hpp"
 #include "radio/radio_parts.hpp"
 #include "radio/radio_service.hpp"
+#include "radio/service_data_job.hpp"
 #include "radio/service_list_box.hpp"
 #include "radio/si_transport.hpp"
 #include "radio/smode_reset_pin.hpp"
@@ -148,8 +152,26 @@ struct RadioChip {
     radio::BootLoader loader;
 };
 
+/// The data of the programme on air and the jobs of the task.
+// uses-cert: stamp GOLD D62B-7765-53CA-5BC8
+struct RadioProgramme {
+    /// Over the clock of the pauses.
+    explicit RadioProgramme(const core::IMonotonicClock& clock);
+
+    /// Raw bytes of a data block.
+    radio::ServiceBlockBuffer buffer;
+    /// Published programme.
+    radio::MetadataBox box;
+    /// Label of the service on air.
+    radio::ProgrammeData data;
+    /// Read of the data queue.
+    radio::ServiceDataJob job;
+    /// Jobs of the task besides the commands.
+    radio::RadioActivities activities;
+};
+
 /// What the other tasks reach the radio through, and its own loop.
-// uses-cert: stamp GOLD FD5E-C0DA-9389-A82E
+// uses-cert: stamp GOLD AF33-6190-8024-2517
 struct RadioFront {
     /// Over the service.
     RadioFront(radio::RadioService& service, RadioPace& pace,
@@ -159,6 +181,8 @@ struct RadioFront {
     radio::ServiceListBox lists;
     /// Command queue.
     RadioMailbox mailbox;
+    /// Programme on air.
+    RadioProgramme programme;
     /// Tuner port of the HTTP layer.
     radio_api::TunerControlAdapter tuner;
     /// Calibration port of the HTTP layer.
