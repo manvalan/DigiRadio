@@ -1,8 +1,9 @@
-// uses-cert: stamp-file GOLD 295F-F328-2B77-B89A
+// uses-cert: stamp-file GOLD 17E3-6529-DCC0-8DC1
 /// @file
 /// Tests of the one-time import of the legacy station list.
 #include <gtest/gtest.h>
 
+#include "typed_values.hpp"
 #include "fake_key_value_store.hpp"
 #include "fake_legacy_stations.hpp"
 #include "legacy_test_constants.hpp"
@@ -12,6 +13,8 @@
 #include "svc/station_store.hpp"
 
 namespace {
+
+using svc_test::at;
 
 using namespace legacy_test;
 using station_test::FakeKeyValueStore;
@@ -126,11 +129,11 @@ TEST_F(MigrationFixture, FindsNothingToImport)
 }
 
 /// With a saved list, even an empty one, the legacy is not read.
-// uses-cert: stamp GOLD D230-A19A-26F6-7533
+// uses-cert: stamp GOLD 0F4B-B021-FFC6-DABD
 TEST_F(MigrationFixture, DoesNotReadTheLegacyWhenAListIsSaved)
 {
     legacy_.state().text = kValidList;
-    flash_.state().values[svc::kStationsKey] =
+    flash_.state().values[svc::StoreKey::Stations] =
         svc::StationBlobCodec::encode(svc::StationList{});
 
     EXPECT_EQ(loaded(), LegacyMigration::NotNeeded);
@@ -139,11 +142,11 @@ TEST_F(MigrationFixture, DoesNotReadTheLegacyWhenAListIsSaved)
 }
 
 /// A damaged saved list is reported, never replaced by the legacy one.
-// uses-cert: stamp GOLD 41A5-FF1E-C62F-2F49
+// uses-cert: stamp GOLD C541-A5EF-F323-B684
 TEST_F(MigrationFixture, KeepsADamagedSavedList)
 {
     legacy_.state().text = kValidList;
-    flash_.state().values[svc::kStationsKey] = {0};
+    flash_.state().values[svc::StoreKey::Stations] = {0};
 
     const auto result = migration_.load();
 
@@ -189,7 +192,7 @@ TEST_F(MigrationFixture, KeepsTheImportedOutcome)
 }
 
 /// While the legacy cannot be read, nothing can be changed.
-// uses-cert: stamp GOLD 176D-D8F3-457C-1604
+// uses-cert: stamp GOLD 8CBA-EF12-8225-BA7F
 TEST_F(MigrationFixture, AFailedLegacyReadIsTriedAgain)
 {
     legacy_.state().text = kValidList;
@@ -197,7 +200,7 @@ TEST_F(MigrationFixture, AFailedLegacyReadIsTriedAgain)
     EXPECT_FALSE(migration_.load().has_value());
     EXPECT_EQ(migration_.report().outcome, LegacyMigration::Retry);
     EXPECT_EQ(migration_.condition(), StationListCondition::NotLoaded);
-    EXPECT_FALSE(store_.removeAt(0).has_value());
+    EXPECT_FALSE(store_.removeAt(at(0)).has_value());
 
     legacy_.state().failure.reset();
 

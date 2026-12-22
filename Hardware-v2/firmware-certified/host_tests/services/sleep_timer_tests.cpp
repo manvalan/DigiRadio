@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9766-3693-E1FA-D62A
+// uses-cert: stamp-file GOLD 835B-CBE5-F729-BABB
 /// @file
 /// Tests of the sleep timer.
 #include <gtest/gtest.h>
@@ -10,56 +10,55 @@ namespace {
 
 using namespace svc_test;
 using svc::SleepAction;
-using svc::SleepError;
+using svc::SleepMinutes;
 using svc::SleepStep;
 using svc::SleepTimer;
 
 /// The step of a tick with nothing to do.
-constexpr SleepStep kNothing{SleepAction::Nothing, 0};
+constexpr SleepStep kNothing{SleepAction::Nothing, kNoAttenuation};
 
-// uses-cert: stamp GOLD 3508-17F2-4B97-2D2A
+// uses-cert: stamp GOLD 6DA7-E3B9-0717-2A14
 TEST(SleepTimer, StartsOnlyWithinTheLimits)
 {
+    EXPECT_FALSE(SleepMinutes::make(kNoMinutes));
+    EXPECT_FALSE(SleepMinutes::make(kTooManyMinutes));
     SleepTimer timer;
-    EXPECT_EQ(timer.start(0, kStartMs).error(), SleepError::OutOfRange);
-    EXPECT_EQ(timer.start(kTooManyMinutes, kStartMs).error(),
-              SleepError::OutOfRange);
     EXPECT_FALSE(timer.active());
-    EXPECT_TRUE(timer.start(1, kStartMs).has_value());
-    EXPECT_TRUE(timer.start(kLongestMinutes, kStartMs).has_value());
+    timer.start(kShortestSleep, kStartMs);
+    timer.start(kLongestSleep, kStartMs);
     EXPECT_TRUE(timer.active());
 }
 
-// uses-cert: stamp GOLD 23F9-9A06-4E9D-23A2
+// uses-cert: stamp GOLD 2B22-37D0-8D64-51D9
 TEST(SleepTimer, GoesToStandbyOnceWhenTheTimeIsUp)
 {
     SleepTimer timer;
-    ASSERT_TRUE(timer.start(2, kStartMs).has_value());
+    timer.start(kTwoMinutes, kStartMs);
     EXPECT_EQ(timer.tick(kStartMs), kNothing);
     EXPECT_EQ(timer.tick(kStartMs + kTwoMinutesMs),
-              (SleepStep{SleepAction::Standby, 0}));
+              (SleepStep{SleepAction::Standby, kNoAttenuation}));
     EXPECT_FALSE(timer.active());
-    EXPECT_EQ(timer.tick(kStartMs + kTwoMinutesMs + 1), kNothing);
+    EXPECT_EQ(timer.tick(kStartMs + kTwoMinutesMs + kOneMs), kNothing);
 }
 
-// uses-cert: stamp GOLD 83C1-1D31-4A42-4990
-TEST(SleepTimer, CountsAcrossTheWrapOfTheClock)
+// uses-cert: stamp GOLD 30EB-3CF8-7FCB-7F29
+TEST(SleepTimer, CountsBeyondThe32BitRangeOfTheClock)
 {
     SleepTimer timer;
-    ASSERT_TRUE(timer.start(2, kNearWrapMs).has_value());
-    EXPECT_EQ(timer.tick(kNearWrapMs + kFadeStartsAtMs - 1), kNothing);
+    timer.start(kTwoMinutes, kNearWrapMs);
+    EXPECT_EQ(timer.tick(kNearWrapMs + kFadeStartsAtMs - kOneMs), kNothing);
     EXPECT_EQ(timer.tick(kNearWrapMs + kTwoMinutesMs).action,
               SleepAction::Standby);
 }
 
-// uses-cert: stamp GOLD 48D0-7B8D-C81A-E42B
+// uses-cert: stamp GOLD B721-ED81-6F3A-4C1E
 TEST(SleepTimer, FadesOutLinearlyAtTheEnd)
 {
     SleepTimer timer;
-    ASSERT_TRUE(timer.start(2, kStartMs).has_value());
-    EXPECT_EQ(timer.tick(kStartMs + kFadeStartsAtMs - 1), kNothing);
+    timer.start(kTwoMinutes, kStartMs);
+    EXPECT_EQ(timer.tick(kStartMs + kFadeStartsAtMs - kOneMs), kNothing);
     EXPECT_EQ(timer.tick(kStartMs + kFadeStartsAtMs),
-              (SleepStep{SleepAction::FadeOut, 0}));
+              (SleepStep{SleepAction::FadeOut, kNoAttenuation}));
     EXPECT_EQ(timer.tick(kStartMs + kHalfFadeAtMs),
               (SleepStep{SleepAction::FadeOut, kHalfFadeDb}));
     EXPECT_EQ(timer.tick(kStartMs + kLastSleepMs),
@@ -68,11 +67,11 @@ TEST(SleepTimer, FadesOutLinearlyAtTheEnd)
               SleepAction::Standby);
 }
 
-// uses-cert: stamp GOLD 1B7E-E6A8-281A-C4D1
+// uses-cert: stamp GOLD 7FF0-7AE4-5A86-B9A9
 TEST(SleepTimer, CancelDuringTheFadeLeavesNothingToDo)
 {
     SleepTimer timer;
-    ASSERT_TRUE(timer.start(2, kStartMs).has_value());
+    timer.start(kTwoMinutes, kStartMs);
     EXPECT_EQ(timer.tick(kStartMs + kHalfFadeAtMs).action,
               SleepAction::FadeOut);
     timer.cancel();
@@ -81,23 +80,23 @@ TEST(SleepTimer, CancelDuringTheFadeLeavesNothingToDo)
     EXPECT_EQ(timer.tick(kStartMs + kTwoMinutesMs), kNothing);
 }
 
-// uses-cert: stamp GOLD B7E3-28F7-BD72-10E5
+// uses-cert: stamp GOLD 446C-FA70-CBDA-56B1
 TEST(SleepTimer, RestartCountsFromTheNewStart)
 {
     SleepTimer timer;
-    ASSERT_TRUE(timer.start(2, kStartMs).has_value());
-    ASSERT_TRUE(timer.start(2, kStartMs + kHalfFadeAtMs).has_value());
+    timer.start(kTwoMinutes, kStartMs);
+    timer.start(kTwoMinutes, kStartMs + kHalfFadeAtMs);
     EXPECT_EQ(timer.tick(kStartMs + kTwoMinutesMs), kNothing);
-    EXPECT_EQ(timer.tick(kStartMs + kHalfFadeAtMs + kTwoMinutesMs).action,
+    EXPECT_EQ(timer.tick(kStartMs + (kHalfFadeAtMs + kTwoMinutesMs)).action,
               SleepAction::Standby);
 }
 
-// uses-cert: stamp GOLD B64B-AFCA-C37F-161A
+// uses-cert: stamp GOLD 0DAF-B9CD-3139-EEC7
 TEST(SleepTimer, ARefusedStartKeepsTheRunningSleep)
 {
     SleepTimer timer;
-    ASSERT_TRUE(timer.start(2, kStartMs).has_value());
-    EXPECT_FALSE(timer.start(0, kStartMs + kHalfFadeAtMs).has_value());
+    timer.start(kTwoMinutes, kStartMs);
+    EXPECT_FALSE(SleepMinutes::make(kNoMinutes));
     EXPECT_EQ(timer.tick(kStartMs + kTwoMinutesMs).action,
               SleepAction::Standby);
 }

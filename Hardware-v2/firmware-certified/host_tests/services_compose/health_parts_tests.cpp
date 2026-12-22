@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7630-FD6C-5D4E-13A8
+// uses-cert: stamp-file GOLD 753D-D4B0-153C-6532
 /// @file
 /// Tests of the three parts of the "services" health section.
 #include <gtest/gtest.h>
@@ -33,10 +33,11 @@ std::size_t memberBytes(const boot::IHealthSection& part)
 }
 
 /// A station on that frequency.
-// uses-cert: stamp GOLD 9116-8741-4EB4-9BAB
+// uses-cert: stamp GOLD 6BF2-C76E-70A1-0694
 svc::Station fmStation(std::uint32_t khz)
 {
-    return *svc::Station::fm(khz, *svc::StationName::create("radio"));
+    return *svc::Station::fm(core::Frequency<core::kHz>{khz},
+                             *svc::StationName::make("radio"));
 }
 
 /// The stations part over the watched store.
@@ -83,10 +84,10 @@ TEST_F(StationsHealthFixture, ShowsConditionCountAndMigration)
 }
 
 /// A damaged saved list is told apart, and the part stays in its quota.
-// uses-cert: stamp GOLD F369-C681-6C47-8FCA
+// uses-cert: stamp GOLD D9DF-1A15-994F-6681
 TEST_F(StationsHealthFixture, ShowsAnUnreadableListWithinTheQuota)
 {
-    rig_.kv.values.state().values[svc::kStationsKey] = {1};
+    rig_.kv.values.state().values[svc::StoreKey::Stations] = {1};
     static_cast<void>(rig_.watch.load());
 
     EXPECT_EQ(
@@ -140,10 +141,10 @@ TEST_F(ListeningHealthFixture, PlaybackShowsLoadWriteAndResume)
 }
 
 /// The longest words stay in the quota.
-// uses-cert: stamp GOLD 0C24-39C6-B963-4583
+// uses-cert: stamp GOLD 67B0-21BA-4C93-8089
 TEST_F(ListeningHealthFixture, LongestPlaybackFitsTheQuota)
 {
-    rig_.kv.state().values[svc::kPlaybackKey] = {
+    rig_.kv.state().values[svc::StoreKey::Playback] = {
         compose_test::kMostSkipped};
     static_cast<void>(rig_.memory.load());
 

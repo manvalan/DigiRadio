@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 26C7-8F4B-B218-988E
+// uses-cert: stamp-file GOLD 660B-FA92-6E18-395F
 /// @file
 /// Host tests of the power epoch, the bounded identifiers and the volumes.
 
@@ -57,6 +57,13 @@ TEST(PowerEpoch, ChangesAtEveryPowerUp)
     EXPECT_EQ(second, PowerEpoch::first().next());
     EXPECT_NE(second, second.next());
     EXPECT_NE(second, PowerEpoch::first());
+}
+
+// uses-cert: stamp GOLD BE50-1A00-4FDE-A073
+TEST(PowerEpoch, OfACountOfPowerUpsMatchesTheStepsFromTheFirst)
+{
+    EXPECT_EQ(PowerEpoch::ofPowerUps(0), PowerEpoch::first());
+    EXPECT_EQ(PowerEpoch::ofPowerUps(1), PowerEpoch::first().next());
 }
 
 // uses-cert: stamp GOLD 5999-3269-0E8C-9C5C
