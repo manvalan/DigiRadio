@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7728-280A-432E-0AD4
+// uses-cert: stamp-file GOLD CB2C-3B3E-AED5-4CA8
 /// @file
 /// Maintenance service: record, transport and advertising.
 
@@ -20,34 +20,34 @@ BleState stateAfterLoadFailure(StoreError error) noexcept
 
 }  // namespace
 
-// uses-cert: stamp GOLD 2E30-8800-6256-9966
+// uses-cert: stamp GOLD 6B3B-FB36-C810-F2C2
 BleService::BleService(const BleServiceParts& parts) noexcept : parts_(parts) {}
 
-// uses-cert: stamp GOLD 8EC1-B7A6-EF64-15E8
+// uses-cert: stamp GOLD 4FD2-C7F7-2B31-11CC
 BleState BleService::state() const noexcept { return state_; }
 
-// uses-cert: stamp GOLD EE45-9019-8434-601A
+// uses-cert: stamp GOLD A4F6-A621-4C06-C410
 void BleService::setState(BleState state)
 {
     state_ = state;
     parts_.status.set(state);
 }
 
-// uses-cert: stamp GOLD 946F-5BAF-8F85-7C18
+// uses-cert: stamp GOLD AEE0-E333-EB0D-C71B
 void BleService::tick(core::Instant<core::ms> now)
 {
     if (state_ == BleState::Stopped) {
         return;
     }
-    if (isCheckDue(now)) {
+    if (schedule_.isDue(state_, now)) {
         checkRecord(now);
     }
     if (state_ == BleState::Running) {
-        refreshAdvertising();
+        refreshAdvertising(now);
     }
 }
 
-// uses-cert: stamp GOLD 855B-CEC6-0CB3-CACE
+// uses-cert: stamp GOLD 9DFA-DC06-AD2B-042D
 void BleService::shutdown()
 {
     if (state_ == BleState::Running) {
@@ -56,36 +56,28 @@ void BleService::shutdown()
     setState(BleState::Stopped);
 }
 
-// uses-cert: stamp GOLD 2EDA-987A-F48C-B381
-bool BleService::isCheckDue(core::Instant<core::ms> now) const noexcept
-{
-    if (state_ == BleState::NotStarted) {
-        return true;
-    }
-    return now - lastCheck_ >= kBleRecheck;
-}
-
-// uses-cert: stamp GOLD 4F10-790F-2EB1-836E
+// uses-cert: stamp GOLD 6956-CB14-E45D-B365
 void BleService::checkRecord(core::Instant<core::ms> now)
 {
-    lastCheck_ = now;
+    schedule_.checked(now);
     const auto loaded = parts_.store.load();
     if (state_ == BleState::Running) {
-        followRecord(loaded);
+        followRecord(loaded, now);
     } else if (!loaded) {
         setState(stateAfterLoadFailure(loaded.error()));
     } else if (!loaded->has_value()) {
         setState(BleState::NoPassword);
     } else {
-        startTransport(**loaded);
+        startTransport(**loaded, now);
     }
 }
 
-// uses-cert: stamp GOLD 7FC8-43BD-40D6-BF44
-void BleService::startTransport(const PasswordRecord& record)
+// uses-cert: stamp GOLD 997E-8395-B890-788C
+void BleService::startTransport(const PasswordRecord& record,
+                                core::Instant<core::ms> now)
 {
     if (!parts_.transport.start(record)) {
-        setState(BleState::TransportFailed);
+        failStack(now);
         return;
     }
     setState(BleState::Running);
@@ -93,9 +85,10 @@ void BleService::startTransport(const PasswordRecord& record)
     startedRecord_ = record.serialize();
 }
 
-// uses-cert: stamp GOLD D066-A067-36DF-83BE
+// uses-cert: stamp GOLD F59D-BC95-06C3-F020
 void BleService::followRecord(
-    const std::expected<std::optional<PasswordRecord>, StoreError>& loaded)
+    const std::expected<std::optional<PasswordRecord>, StoreError>& loaded,
+    core::Instant<core::ms> now)
 {
     if (!loaded) {
         if (loaded.error() == StoreError::Corrupt) {
@@ -112,11 +105,18 @@ void BleService::followRecord(
     misses_ = 0;
     if ((*loaded)->serialize() != startedRecord_) {
         parts_.transport.stop();
-        startTransport(**loaded);
+        startTransport(**loaded, now);
     }
 }
 
-// uses-cert: stamp GOLD 70C2-515B-BABA-9E20
+// uses-cert: stamp GOLD 5248-2EF0-AC66-8D3C
+void BleService::failStack(core::Instant<core::ms> now)
+{
+    setState(BleState::TransportFailed);
+    schedule_.stackFailed(now);
+}
+
+// uses-cert: stamp GOLD 50F9-3C95-D858-D830
 void BleService::noteMiss(BleState reason)
 {
     if (++misses_ < kBleMissesBeforeClose) {
@@ -127,20 +127,25 @@ void BleService::noteMiss(BleState reason)
     misses_ = 0;
 }
 
-// uses-cert: stamp GOLD DA58-82E7-371D-F4F9
-void BleService::refreshAdvertising()
+// uses-cert: stamp GOLD CB76-82D1-A6E4-DFB7
+void BleService::refreshAdvertising(core::Instant<core::ms> now)
 {
     const AdvertisingMode mode = wantedMode();
     if (lastMode_ == mode) {
         return;
     }
-    parts_.transport.advertise(mode, policy_.interval(mode));
+    if (!parts_.transport.advertise(mode, policy_.interval(mode))) {
+        parts_.transport.stop();
+        failStack(now);
+        return;
+    }
+    schedule_.stackUp();
     lastMode_ = mode;
     parts_.status.set(mode == AdvertisingMode::Off ? BleState::Locked
                                                    : BleState::Running);
 }
 
-// uses-cert: stamp GOLD 6EFC-B5E2-1A8C-2BB4
+// uses-cert: stamp GOLD F69C-6E7C-5D2D-509B
 AdvertisingMode BleService::wantedMode() const
 {
     if (parts_.gate.admit() == SessionVerdict::Wait) {

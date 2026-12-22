@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BDFA-06E8-345A-EC34
+// uses-cert: stamp-file GOLD 93E0-C94E-9085-5C9E
 /// @file
 /// Host tests of the maintenance service: whether the BLE runs depends on the
 /// stored password, the advertising follows the Wi-Fi link, and failed
@@ -44,7 +44,7 @@ struct Observed {
 
 /// Fixture: a service over a store that the test fills, a fake transport and
 /// a fake link.
-// uses-cert: stamp GOLD E3AB-A84C-E738-BA62
+// uses-cert: stamp GOLD B598-00C0-B7E9-DF9B
 class ServiceFixture : public ::testing::Test {
 protected:
     PasswordRig rig_;
@@ -61,6 +61,28 @@ protected:
     void nextCheck()
     {
         service_.tick(at(ble_maint::kBleRecheck * ++observed_.checks));
+    }
+
+    /// Wrong passwords enough to make the next sessions wait.
+    // uses-cert: stamp GOLD AC9D-55B3-38EF-06AC
+    void startAWait()
+    {
+        for (std::size_t index = 0;
+             index < ble_maint::kBleFailuresBeforeWait; ++index) {
+            gate_.failed();
+        }
+    }
+
+    /// Ticks just before the wait is over, when nothing may be asked of the
+    /// transport, then at its end, when one new start must be.
+    // uses-cert: stamp GOLD 9ED5-E33A-FD33-5D6B
+    void expectAttemptAfter(Delay from, Delay wait)
+    {
+        const std::size_t before = transportLog_.startAttempts;
+        service_.tick(at(from + wait - Delay{1}));
+        EXPECT_EQ(transportLog_.startAttempts, before) << wait.value();
+        service_.tick(at(from + wait));
+        EXPECT_EQ(transportLog_.startAttempts, before + 1) << wait.value();
     }
 };
 
@@ -375,4 +397,111 @@ TEST_F(ServiceFixture, PublishesItsStateForTheHealthCard)
 
     service_.shutdown();
     EXPECT_EQ(observed_.status.get(), boot::BleStatus::Stopped);
+}
+
+/// When the advertising does not come back after a wait, the BLE is not
+/// shown as running: the failure is published and the link is closed.
+// uses-cert: stamp GOLD 7C14-B9CC-47A4-6DC0
+TEST_F(ServiceFixture, AFailedRestartAfterAWaitIsReported)
+{
+    rig_.installPassword(kPassword);
+    service_.tick(at(Delay{0}));
+    startAWait();
+    service_.tick(at(Delay{1}));
+    transport_.failToAdvertise();
+    rig_.time.clock.setUptime(ble_maint::kBleBaseWait);
+
+    service_.tick(at(ble_maint::kBleBaseWait));
+
+    EXPECT_EQ(service_.state(), BleState::TransportFailed);
+    EXPECT_EQ(observed_.status.get(), boot::BleStatus::TransportFailed);
+    EXPECT_EQ(transportLog_.stops, 1U);
+}
+
+/// An advertise that fails right after the start is visible too.
+// uses-cert: stamp GOLD 72E0-CAD6-1467-7F17
+TEST_F(ServiceFixture, AFailedAdvertiseIsVisible)
+{
+    rig_.installPassword(kPassword);
+    transport_.failToAdvertise();
+
+    service_.tick(at(Delay{0}));
+
+    EXPECT_EQ(service_.state(), BleState::TransportFailed);
+    EXPECT_EQ(observed_.status.get(), boot::BleStatus::TransportFailed);
+}
+
+/// A stack that did not start is tried again after the first wait, and a
+/// good second attempt brings the BLE back.
+// uses-cert: stamp GOLD 3D1B-36F9-1482-1588
+TEST_F(ServiceFixture, AFailedStartIsRetriedAndRecovers)
+{
+    rig_.installPassword(kPassword);
+    transport_.failToStart();
+    service_.tick(at(Delay{0}));
+    transport_.startWorks();
+
+    expectAttemptAfter(Delay{0}, ble_maint_test::kApprovedRetryWaits.front());
+
+    EXPECT_EQ(service_.state(), BleState::Running);
+    EXPECT_EQ(observed_.status.get(), boot::BleStatus::Running);
+    EXPECT_EQ(transportLog_.advertised.size(), 1U);
+}
+
+/// Repeated failures wait longer each time, up to the ceiling.
+// uses-cert: stamp GOLD FE09-4650-AA4E-94E2
+TEST_F(ServiceFixture, RepeatedStartFailuresWaitLongerUpToTheCeiling)
+{
+    rig_.installPassword(kPassword);
+    transport_.failToStart();
+    service_.tick(at(Delay{0}));
+    Delay now{0};
+
+    for (const Delay wait : ble_maint_test::kApprovedRetryWaits) {
+        expectAttemptAfter(now, wait);
+        now = now + wait;
+    }
+
+    EXPECT_EQ(service_.state(), BleState::TransportFailed);
+}
+
+/// A start that works is not enough to reset the waits: as long as the
+/// advertising fails, they keep growing.
+// uses-cert: stamp GOLD 4BBC-6C8E-4C51-1119
+TEST_F(ServiceFixture, RepeatedAdvertiseFailuresWaitLongerToo)
+{
+    rig_.installPassword(kPassword);
+    transport_.failToAdvertise();
+    service_.tick(at(Delay{0}));
+    Delay now{0};
+
+    for (const Delay wait : ble_maint_test::kApprovedRetryWaits) {
+        expectAttemptAfter(now, wait);
+        now = now + wait;
+    }
+
+    EXPECT_EQ(service_.state(), BleState::TransportFailed);
+}
+
+/// Once the BLE advertises again, the next failure waits the first wait.
+// uses-cert: stamp GOLD 35FC-FE97-E632-EA39
+TEST_F(ServiceFixture, ARecoveredBleStartsFromTheFirstWaitAgain)
+{
+    const Delay first = ble_maint_test::kApprovedRetryWaits.front();
+    rig_.installPassword(kPassword);
+    link_.bringUp();
+    transport_.failToAdvertise();
+    service_.tick(at(Delay{0}));
+    expectAttemptAfter(Delay{0}, first);
+    transport_.advertiseWorks();
+    expectAttemptAfter(first, ble_maint_test::kApprovedRetryWaits[1]);
+    ASSERT_EQ(service_.state(), BleState::Running);
+    transport_.failToAdvertise();
+    link_.takeDown();
+    const Delay lost = first * 2 * 2;
+
+    service_.tick(at(lost));
+
+    ASSERT_EQ(service_.state(), BleState::TransportFailed);
+    expectAttemptAfter(lost, first);
 }

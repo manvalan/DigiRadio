@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6850-7DB5-822E-49EB
+// uses-cert: stamp-file GOLD 36F0-B308-F3C3-540F
 /// @file
 /// Limits of the maintenance password accepted over BLE.
 #pragma once
@@ -105,6 +105,13 @@ constexpr core::Delay<core::ms> kRecoveryWindow{120000};
 /// How often a closed BLE looks again for a password (10 s), so that setting
 /// the password over Wi-Fi opens it without a restart.
 constexpr core::Delay<core::ms> kBleRecheck{10000};
+
+/// Wait before the first new attempt to bring up a BLE stack that failed to
+/// start or to advertise (1 s); it doubles after each further failure.
+constexpr core::Delay<core::ms> kBleRetryBaseWait{1000};
+
+/// Longest wait between two attempts to bring up a failed BLE stack (30 s).
+constexpr core::Delay<core::ms> kBleRetryMaxWait{30000};
 
 /// Checks in a row that find the record gone or corrupt before a BLE that is
 /// running is closed. One miss may be a passing fault.
