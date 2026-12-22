@@ -1194,10 +1194,9 @@ add_library(svc_stations
   ../components/services/src/station_list.cpp
   ../components/services/src/station_blob_codec.cpp
   ../components/services/src/station_store.cpp
-  ../components/services/src/little_endian.cpp
   ../components/services/src/tune_target_codec.cpp)
 target_include_directories(svc_stations PUBLIC ../components/services/include)
-target_link_libraries(svc_stations PUBLIC ble_maint)
+target_link_libraries(svc_stations PUBLIC core radio_core)
 
 add_executable(station_blob_codec_tests services/station_blob_codec_tests.cpp)
 target_link_libraries(station_blob_codec_tests PRIVATE svc_stations
@@ -1219,6 +1218,18 @@ target_link_libraries(station_list_tests PRIVATE svc_stations
 add_test(NAME station_list_tests COMMAND station_list_tests)
 
 # Playback memory (10.5-10.6).
+# The volume as the stored formats spell it, shared with the alarms.
+add_library(svc_stored_volume
+  ../components/services/src/stored_volume.cpp)
+target_include_directories(svc_stored_volume PUBLIC
+  ../components/services/include)
+target_link_libraries(svc_stored_volume PUBLIC core)
+
+add_executable(stored_volume_tests services/stored_volume_tests.cpp)
+target_link_libraries(stored_volume_tests PRIVATE svc_stored_volume
+  GTest::gtest_main)
+add_test(NAME stored_volume_tests COMMAND stored_volume_tests)
+
 add_library(svc_playback
   ../components/services/src/playback_state.cpp
   ../components/services/src/playback_codec.cpp
@@ -1226,7 +1237,7 @@ add_library(svc_playback
   ../components/services/src/last_station_memory.cpp
   ../components/services/src/playback_resume.cpp)
 target_include_directories(svc_playback PUBLIC ../components/services/include)
-target_link_libraries(svc_playback PUBLIC svc_stations ble_maint)
+target_link_libraries(svc_playback PUBLIC svc_stations svc_stored_volume)
 
 add_executable(playback_state_tests services/playback_state_tests.cpp)
 target_link_libraries(playback_state_tests PRIVATE svc_playback
@@ -1270,6 +1281,7 @@ add_library(svc_source
   ../components/services/src/output_gate.cpp
   ../components/services/src/route_keeper.cpp)
 target_include_directories(svc_source PUBLIC ../components/services/include)
+target_link_libraries(svc_source PUBLIC core radio_core)
 
 add_executable(source_selector_tests services/source_selector_tests.cpp)
 target_link_libraries(source_selector_tests PRIVATE svc_source
@@ -1424,7 +1436,7 @@ add_library(svc_shell_lib
 target_include_directories(svc_shell_lib PUBLIC
   ../components/services_shell/include
   ../components/services/include)
-target_link_libraries(svc_shell_lib PUBLIC boot_shell_logic)
+target_link_libraries(svc_shell_lib PUBLIC core radio_core boot_shell_logic)
 
 add_executable(nvs_services_store_tests
   services_shell/nvs_services_store_tests.cpp)
@@ -1456,7 +1468,7 @@ add_library(svc_alarms
   ../components/services/src/alarm_schedule_codec.cpp
   ../components/services/src/alarm_ramp.cpp)
 target_include_directories(svc_alarms PUBLIC ../components/services/include)
-target_link_libraries(svc_alarms PUBLIC svc_stations ble_maint)
+target_link_libraries(svc_alarms PUBLIC svc_stations svc_stored_volume)
 
 add_executable(alarm_tests services/alarm_tests.cpp)
 target_link_libraries(alarm_tests PRIVATE svc_alarms GTest::gtest_main)
@@ -1478,11 +1490,12 @@ target_link_libraries(alarm_ramp_tests PRIVATE svc_alarms GTest::gtest_main)
 add_test(NAME alarm_ramp_tests COMMAND alarm_ramp_tests)
 # Clock and sleep timer (10.10, 10.13).
 add_library(svc_clock
-  ../components/services/src/civil_calendar.cpp
   ../components/services/src/rome_time.cpp
   ../components/services/src/clock.cpp
-  ../components/services/src/sleep_timer.cpp)
+  ../components/services/src/sleep_timer.cpp
+  ../components/services/src/sleep_fade.cpp)
 target_include_directories(svc_clock PUBLIC ../components/services/include)
+target_link_libraries(svc_clock PUBLIC core)
 
 add_executable(civil_calendar_tests services/civil_calendar_tests.cpp)
 target_link_libraries(civil_calendar_tests PRIVATE svc_clock GTest::gtest_main)
@@ -1499,6 +1512,44 @@ add_test(NAME clock_tests COMMAND clock_tests)
 add_executable(sleep_timer_tests services/sleep_timer_tests.cpp)
 target_link_libraries(sleep_timer_tests PRIVATE svc_clock GTest::gtest_main)
 add_test(NAME sleep_timer_tests COMMAND sleep_timer_tests)
+
+add_executable(sleep_fade_tests services/sleep_fade_tests.cpp)
+target_link_libraries(sleep_fade_tests PRIVATE svc_clock GTest::gtest_main)
+add_test(NAME sleep_fade_tests COMMAND sleep_fade_tests)
+
+add_library(svc_sleep
+  ../components/services/src/sleep_output.cpp
+  ../components/services/src/sleep_desk.cpp
+  ../components/services/src/sleep_runner.cpp)
+target_link_libraries(svc_sleep PUBLIC svc_clock svc_playback)
+
+add_executable(sleep_output_tests services/sleep_output_tests.cpp)
+target_link_libraries(sleep_output_tests PRIVATE svc_sleep GTest::gtest_main)
+add_test(NAME sleep_output_tests COMMAND sleep_output_tests)
+
+add_executable(sleep_desk_tests services/sleep_desk_tests.cpp)
+target_link_libraries(sleep_desk_tests PRIVATE svc_sleep GTest::gtest_main)
+add_test(NAME sleep_desk_tests COMMAND sleep_desk_tests)
+
+add_executable(sleep_runner_tests services/sleep_runner_tests.cpp)
+target_link_libraries(sleep_runner_tests PRIVATE svc_sleep GTest::gtest_main)
+add_test(NAME sleep_runner_tests COMMAND sleep_runner_tests)
+
+add_executable(sleep_standby_tests services/sleep_standby_tests.cpp)
+target_link_libraries(sleep_standby_tests PRIVATE svc_sleep GTest::gtest_main)
+add_test(NAME sleep_standby_tests COMMAND sleep_standby_tests)
+
+add_library(svc_sleep_shell
+  ../components/services_shell/src/sleep_health_part.cpp)
+target_include_directories(svc_sleep_shell PUBLIC
+  ../components/services_shell/include)
+target_link_libraries(svc_sleep_shell PUBLIC svc_sleep boot_core)
+
+add_executable(sleep_health_part_tests
+  services_shell/sleep_health_part_tests.cpp)
+target_link_libraries(sleep_health_part_tests PRIVATE svc_sleep_shell net_api
+  GTest::gtest_main)
+add_test(NAME sleep_health_part_tests COMMAND sleep_health_part_tests)
 # ---- audio_io (chapter 8) ----
 add_library(aio_lib
   ../components/audio_io/src/i2s_link_config.cpp

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9F2F-0C0F-42B1-D370
+// uses-cert: stamp-file GOLD 2D6B-48BD-F789-0318
 /// @file
 /// Stored form of a tuning target, shared by the station list and by the
 /// playback state.
@@ -14,12 +14,15 @@
 namespace svc {
 
 /// Turns a tuning target into its kTuneTargetBytes stored bytes and back.
-// uses-cert: stamp GOLD C210-FCAA-6814-889E
+// uses-cert: stamp GOLD 0A85-973A-C68C-C2F1
 class TuneTargetCodec {
 public:
     /// Appends the bytes of the target.
     static void append(std::vector<std::uint8_t>& out,
                        const TuneTarget& target);
+
+    /// Appends the bytes that stand for no target: all zero.
+    static void appendAbsent(std::vector<std::uint8_t>& out);
 
     /// Whether the band and the flags are values that append writes; an FM
     /// target has no service and no component.
