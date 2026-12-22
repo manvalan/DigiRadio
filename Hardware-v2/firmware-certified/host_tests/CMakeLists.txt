@@ -1467,6 +1467,16 @@ target_include_directories(analog_control_tests PRIVATE platform_core)
 target_link_libraries(analog_control_tests PRIVATE power_core GTest::gtest_main)
 add_test(NAME analog_control_tests COMMAND analog_control_tests)
 
+# The link seam that pauses a task just before it takes the lock of the gate.
+add_executable(analog_control_lock_tests
+  power_core/analog_control_lock_tests.cpp)
+target_include_directories(analog_control_lock_tests PRIVATE platform_core)
+target_link_libraries(analog_control_lock_tests PRIVATE power_core
+  GTest::gtest_main)
+target_link_options(analog_control_lock_tests PRIVATE
+  -Wl,--wrap=pthread_mutex_lock)
+add_test(NAME analog_control_lock_tests COMMAND analog_control_lock_tests)
+
 add_executable(command_dispatcher_tests commands/command_dispatcher_tests.cpp)
 target_include_directories(command_dispatcher_tests PRIVATE platform_core)
 target_link_libraries(command_dispatcher_tests PRIVATE commands

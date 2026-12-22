@@ -22,13 +22,13 @@
   "level": "gold",
   "summary": {
     "module": {
-      "gold": 1266
+      "gold": 1267
     },
     "class": {
-      "gold": 1256
+      "gold": 1261
     },
     "function": {
-      "gold": 5360
+      "gold": 5377
     }
   },
   "failures": {},
@@ -209463,6 +209463,629 @@
     },
     {
       "kind": "module",
+      "name": "host_tests/power_core/analog_control_lock_tests.cpp",
+      "path": "host_tests/power_core/analog_control_lock_tests.cpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        203
+      ],
+      "sha256": "95f9151c92ffffedff39061ab899e227cc3f26d00cc06b81e3b2da9eb7bcadd4",
+      "metrics": {
+        "length_lines": 185,
+        "max_line_width": 77,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "34C8-0B80-27D8-3D24",
+      "children": [
+        {
+          "kind": "class",
+          "name": "Doorstep",
+          "path": "host_tests/power_core/analog_control_lock_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            30,
+            79
+          ],
+          "sha256": "7a42143e8b79b11ebcc1c2a6502a434ae6da04606aa0fa4065f91e2b9ff74b4d",
+          "metrics": {
+            "field_count": 4,
+            "method_count": 6,
+            "length_lines": 44,
+            "has_docstring": true,
+            "is_public": false,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 7
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "4AC6-BF80-2FF2-D2C5",
+          "children": [
+            {
+              "kind": "function",
+              "name": "Doorstep::Doorstep",
+              "path": "host_tests/power_core/analog_control_lock_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                35,
+                38
+              ],
+              "sha256": "e49c2fb4a764ebbb562550d66fb55950383416fd14eefd8622097f5caf2dd3d2",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 4,
+                "max_line_width": 66,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "2C14-A6B5-3527-6B42",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "Doorstep::guards",
+              "path": "host_tests/power_core/analog_control_lock_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                42,
+                45
+              ],
+              "sha256": "85d1763a16da60d51a56c24ad2ffa12f83b1ed521fc8b861a9dd99a0c93b8ea4",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 1,
+                "length_lines": 4,
+                "max_line_width": 74,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 3,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "CDDC-86DD-B0DC-B52D",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "Doorstep::pause",
+              "path": "host_tests/power_core/analog_control_lock_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                49,
+                53
+              ],
+              "sha256": "1d82c53e6aaf8dcb52ad495a7f422f24f3941011de03478167ddddd56fc78902",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 5,
+                "max_line_width": 38,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "DBFA-0AFB-CD9D-27C9",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "Doorstep::waitArrival",
+              "path": "host_tests/power_core/analog_control_lock_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                57,
+                61
+              ],
+              "sha256": "e9740c9393708f00ab4054db2bfaf56629655e411956c21bca8a6ad22e64f135",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 5,
+                "max_line_width": 64,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "138A-6BA6-96EE-7989",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "Doorstep::release",
+              "path": "host_tests/power_core/analog_control_lock_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                65,
+                65
+              ],
+              "sha256": "6d2abfaa241db3052637b229a69b1f39bda1cea7ed4c2af3c0de272e15ce1569",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 1,
+                "max_line_width": 45,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "3A61-67A4-938D-9F27",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "Doorstep::addressOf",
+              "path": "host_tests/power_core/analog_control_lock_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                70,
+                73
+              ],
+              "sha256": "31f69d18ceebdff48385da1c03bd458de026a910a4cf572f55a82c449742afa1",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 4,
+                "max_line_width": 77,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "D779-5777-C144-1FE1",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "function",
+          "name": "makeSlot",
+          "path": "host_tests/power_core/analog_control_lock_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            82,
+            87
+          ],
+          "sha256": "0e7f07f60b13687682684cca21c8208cf81025216d4fb6b49d5027c1d84bef4f",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 0,
+            "length_lines": 6,
+            "max_line_width": 53,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "8D09-BCB2-CEFE-56ED",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "LockRig",
+          "path": "host_tests/power_core/analog_control_lock_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            96,
+            104
+          ],
+          "sha256": "43b75018b049d7dcbfcb86c7faa5ef8f8466d6e6ce1bb26e0288259ac03cb298",
+          "metrics": {
+            "field_count": 4,
+            "method_count": 0,
+            "length_lines": 9,
+            "has_docstring": true,
+            "is_public": false,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "65AE-2C28-3FFB-788A",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "presetCommand",
+          "path": "host_tests/power_core/analog_control_lock_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            108,
+            113
+          ],
+          "sha256": "602dc3829ab7b322e9fe14163351067b4a4c886490b1351bcdc1732aed5e6497",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 0,
+            "length_lines": 6,
+            "max_line_width": 51,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "F9CF-10A2-B0E0-F87B",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "HeldPreset",
+          "path": "host_tests/power_core/analog_control_lock_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            118,
+            131
+          ],
+          "sha256": "22055031ec24fd5cdb07128f8e741b7d9e150c14c4aea9ce335758e8977de7a9",
+          "metrics": {
+            "field_count": 2,
+            "method_count": 1,
+            "length_lines": 13,
+            "has_docstring": true,
+            "is_public": false,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 1
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "AEA9-9F9D-4EDF-0F6F",
+          "children": [
+            {
+              "kind": "function",
+              "name": "HeldPreset::HeldPreset",
+              "path": "host_tests/power_core/analog_control_lock_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                120,
+                127
+              ],
+              "sha256": "6bdbab4eb5cb25e31d02d9a8b1c16649988d77bd4b1d2480698729404fa852cf",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 8,
+                "max_line_width": 71,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "545B-0608-B827-6F6C",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "PersonOff",
+          "path": "host_tests/power_core/analog_control_lock_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            135,
+            156
+          ],
+          "sha256": "2fdee1c76c1c8b082b7585442b19263fd2d1a78f563e375dd16f52ebbc695869",
+          "metrics": {
+            "field_count": 2,
+            "method_count": 2,
+            "length_lines": 20,
+            "has_docstring": true,
+            "is_public": false,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 2
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "C12B-5C17-822F-5918",
+          "children": [
+            {
+              "kind": "function",
+              "name": "PersonOff::PersonOff",
+              "path": "host_tests/power_core/analog_control_lock_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                137,
+                144
+              ],
+              "sha256": "91aee294aa4fd4104cb79ce1b0cfc1c71378d88b6774d36cf5c3f5d57359fef5",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 8,
+                "max_line_width": 74,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "0F2D-F58C-22DB-A637",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "PersonOff::endsSoon",
+              "path": "host_tests/power_core/analog_control_lock_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                148,
+                152
+              ],
+              "sha256": "8941fd62799b9f3dd4f8c918f134d32dc5a1df90ee0f50ef07b516fbb5a85b47",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 5,
+                "max_line_width": 69,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "F0AA-52F8-5F49-FE07",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "function",
+          "name": "expectOffForGood",
+          "path": "host_tests/power_core/analog_control_lock_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            160,
+            168
+          ],
+          "sha256": "cc725dbe0a5a855cece1ce7f24cf760b024eb4498d2b7397c95930ecb9087d0e",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 1,
+            "length_lines": 9,
+            "max_line_width": 61,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "9F6B-AAA1-5223-3707",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "__wrap_pthread_mutex_lock",
+          "path": "host_tests/power_core/analog_control_lock_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            177,
+            186
+          ],
+          "sha256": "e62032c6fafaa5096a7b1e3b2a4f9042dfbcb303a49e4613362bcf2628e88d0e",
+          "metrics": {
+            "cyclomatic_complexity": 3,
+            "parameter_count": 1,
+            "length_lines": 10,
+            "max_line_width": 67,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "416D-47C3-1426-BA83",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST",
+          "path": "host_tests/power_core/analog_control_lock_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            189,
+            203
+          ],
+          "sha256": "9a11ce90d68a1330f558670ba0f369c7aef8b0aba3ffd8f01110fbf7288c67c9",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 15,
+            "max_line_width": 71,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 4,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "EC81-2957-25E3-C3B7",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "host_tests/power_core/analog_control_tests.cpp",
       "path": "host_tests/power_core/analog_control_tests.cpp",
       "language": "cpp",
@@ -212434,11 +213057,11 @@
       "language": "cpp",
       "lines": [
         2,
-        331
+        386
       ],
-      "sha256": "32cf4b331cb46ebfd896f96ab26b66bd3c470c3fb3455fd213e88e63d6fea1d9",
+      "sha256": "cad4427d652f96e73e1f3933835195dba90773573d3285ef5f32bcfbc3384379",
       "metrics": {
-        "length_lines": 301,
+        "length_lines": 352,
         "max_line_width": 78,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -212449,7 +213072,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "47B2-11C8-7428-04DB",
+      "stamp": "5AF2-56F6-55D7-B18C",
       "children": [
         {
           "kind": "class",
@@ -212971,13 +213594,75 @@
           ]
         },
         {
+          "kind": "class",
+          "name": "SlippingShutDown",
+          "path": "host_tests/power_core/ota_power_guard_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            171,
+            188
+          ],
+          "sha256": "a54b8edea2efde86dc8fbac207d96d45e22448ca0e39bdad7814f1282cb0778a",
+          "metrics": {
+            "field_count": 3,
+            "method_count": 1,
+            "length_lines": 17,
+            "has_docstring": true,
+            "is_public": false,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 1
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "6471-8B61-F724-D10B",
+          "children": [
+            {
+              "kind": "function",
+              "name": "SlippingShutDown::SlippingShutDown",
+              "path": "host_tests/power_core/ota_power_guard_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                173,
+                183
+              ],
+              "sha256": "7c9d336b5e796d2193d69edaca6ac3200fa60bd7d180984cbf8cabbcb8b1b825",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 11,
+                "max_line_width": 76,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "8098-428D-67D3-7F51",
+              "children": []
+            }
+          ]
+        },
+        {
           "kind": "function",
           "name": "TEST(OtaPowerGuard,BeginReducesTxAndCutsTheAnalogDomain)",
           "path": "host_tests/power_core/ota_power_guard_tests.cpp",
           "language": "cpp",
           "lines": [
-            171,
-            179
+            193,
+            201
           ],
           "sha256": "b707da1b4cefbfae1f7e3b862d68585fbe952eeb36815b2ae98be52ceaeb3980",
           "metrics": {
@@ -213011,8 +213696,8 @@
           "path": "host_tests/power_core/ota_power_guard_tests.cpp",
           "language": "cpp",
           "lines": [
-            182,
-            190
+            204,
+            212
           ],
           "sha256": "21ce33860697184d87756c5fe35ff17b31fd9ba1f8eb689a9feb05d4fb8bacec",
           "metrics": {
@@ -213046,8 +213731,8 @@
           "path": "host_tests/power_core/ota_power_guard_tests.cpp",
           "language": "cpp",
           "lines": [
-            193,
-            204
+            215,
+            226
           ],
           "sha256": "81af8e9fde614fea1cbdd3584e1466a13f6edf2681d815edac13935c7da3e5b3",
           "metrics": {
@@ -213081,8 +213766,8 @@
           "path": "host_tests/power_core/ota_power_guard_tests.cpp",
           "language": "cpp",
           "lines": [
-            207,
-            216
+            229,
+            238
           ],
           "sha256": "1b418d101b6ea74755bbb024be9787871bf222cc61204fa117973aaa47efe93e",
           "metrics": {
@@ -213116,8 +213801,8 @@
           "path": "host_tests/power_core/ota_power_guard_tests.cpp",
           "language": "cpp",
           "lines": [
-            219,
-            230
+            241,
+            252
           ],
           "sha256": "95cc4a3556b534f72d92852609133266cfd7a21c611c49aa2b496ad737e83e45",
           "metrics": {
@@ -213151,8 +213836,8 @@
           "path": "host_tests/power_core/ota_power_guard_tests.cpp",
           "language": "cpp",
           "lines": [
-            233,
-            240
+            255,
+            262
           ],
           "sha256": "b41a127ca163966332ccb75268bd7290f1bf66a9701e652ede394dc0fcfb09de",
           "metrics": {
@@ -213186,8 +213871,8 @@
           "path": "host_tests/power_core/ota_power_guard_tests.cpp",
           "language": "cpp",
           "lines": [
-            243,
-            252
+            265,
+            274
           ],
           "sha256": "734f0eb5b7685969b668dd01eb83471604e5763061de10d332b9b9888b38907f",
           "metrics": {
@@ -213221,8 +213906,8 @@
           "path": "host_tests/power_core/ota_power_guard_tests.cpp",
           "language": "cpp",
           "lines": [
-            255,
-            263
+            277,
+            285
           ],
           "sha256": "15798ef037424b42e7a45586e387836c7a1fa6bc6e239d6a34d89823047e8579",
           "metrics": {
@@ -213256,8 +213941,8 @@
           "path": "host_tests/power_core/ota_power_guard_tests.cpp",
           "language": "cpp",
           "lines": [
-            266,
-            275
+            288,
+            297
           ],
           "sha256": "0f371ade8004adae4a6ee98739f6649c56dafb84bfe88663d1e1003af407782e",
           "metrics": {
@@ -213291,8 +213976,8 @@
           "path": "host_tests/power_core/ota_power_guard_tests.cpp",
           "language": "cpp",
           "lines": [
-            278,
-            288
+            300,
+            310
           ],
           "sha256": "b045a9420e7b7b8dafa1c46a2e7ada4f97a5e6cfa6cda567de4ebd19e6ddf983",
           "metrics": {
@@ -213326,8 +214011,8 @@
           "path": "host_tests/power_core/ota_power_guard_tests.cpp",
           "language": "cpp",
           "lines": [
-            291,
-            297
+            313,
+            319
           ],
           "sha256": "789886767821fee9c651c0cff700d0faa6c9331d4d0f7fc633b8ec6199f6a65f",
           "metrics": {
@@ -213361,8 +214046,8 @@
           "path": "host_tests/power_core/ota_power_guard_tests.cpp",
           "language": "cpp",
           "lines": [
-            300,
-            313
+            322,
+            335
           ],
           "sha256": "cfa8c7efdb642a7c29b3840bd9425aabbf6be10ed2e307ebcb5b5b441e88e49f",
           "metrics": {
@@ -213392,12 +214077,82 @@
         },
         {
           "kind": "function",
+          "name": "TEST(OtaPowerGuard,ShutDownCannotSlipInsideAPowerOn)",
+          "path": "host_tests/power_core/ota_power_guard_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            339,
+            352
+          ],
+          "sha256": "38ee240833821636264589efcda26e0cb61c9a7f2ba095b83fa018300e6c148b",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 14,
+            "max_line_width": 66,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "C03B-B405-7CCC-FB73",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(OtaPowerGuard,AnOtaBegunDuringAPowerOnRemembersItCutTheDomain)",
+          "path": "host_tests/power_core/ota_power_guard_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            356,
+            368
+          ],
+          "sha256": "72bb8bbdcd26761343136ff916db2e1968830c6c9d1dd2e3996f6575d38b1cc7",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 13,
+            "max_line_width": 68,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "0897-86F2-3A60-1F79",
+          "children": []
+        },
+        {
+          "kind": "function",
           "name": "TEST(OtaPowerGuard,CommandsFromAnotherTaskNeverPowerDuringAnOta)",
           "path": "host_tests/power_core/ota_power_guard_tests.cpp",
           "language": "cpp",
           "lines": [
-            317,
-            331
+            372,
+            386
           ],
           "sha256": "0ccbb7a666c12d9ad3ea01dded57383a811cf9774e62e10e14912aaff2c22667",
           "metrics": {
@@ -214590,11 +215345,11 @@
       "language": "cpp",
       "lines": [
         2,
-        26
+        28
       ],
-      "sha256": "eb2273ffd2c52b2e805c5159de6d999bb088422900c4dda4f465781f4a927562",
+      "sha256": "030f455f70485c5f9bead0a855891573c4fb6d8022602f136dcfd327c9d803c5",
       "metrics": {
-        "length_lines": 25,
+        "length_lines": 27,
         "max_line_width": 75,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -214605,7 +215360,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "AE47-4BE5-B223-C98A",
+      "stamp": "42A8-45B4-A442-A342",
       "children": []
     },
     {
@@ -252533,5 +253288,5 @@
       ]
     }
   ],
-  "certificate_id": "08E4-3B0B-7DA4-9A37"
+  "certificate_id": "EBBF-ED86-690A-9243"
 }
