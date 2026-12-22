@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7037-828F-8AF0-C6AF
+// uses-cert: stamp-file GOLD FAD2-1628-8436-333F
 /// @file
 /// Host tests of the JSON rendering of the health report.
 
@@ -6,6 +6,7 @@
 #include <cstddef>
 #include <cstdint>
 #include <optional>
+#include <limits>
 #include <string>
 #include <utility>
 #include <vector>
@@ -20,11 +21,14 @@
 #include "boot/roam_types.hpp"
 #include "boot/slot_info.hpp"
 #include "roam_test_constants.hpp"
+#include "../instant_at.hpp"
 
 namespace {
 
+using test_time::at;
+
 /// Uptime of the sample board: exactly the stability window.
-constexpr std::uint32_t kSampleUptimeMs = boot::kStabilityWindowMs;
+constexpr core::Delay<core::ms> kSampleUptime = boot::kStabilityWindow;
 
 /// Index of the slot the sample board runs from.
 constexpr std::uint8_t kProductionSlot = 0;
@@ -40,6 +44,28 @@ constexpr char kSampleFirmware[] = "digiradio-v2";
 
 /// Firmware name with characters that must be escaped in JSON.
 constexpr char kQuotedFirmware[] = "a\"b\\c";
+
+/// Whether the station of a case has joined.
+enum class Link { Up, Down };
+
+/// What the Wi-Fi members of a case are rendered from.
+// uses-cert: stamp GOLD ECBB-C2F7-2503-58B4
+struct WifiConditions {
+    /// Whether the station has joined.
+    Link link;
+    /// Whether the start found credentials.
+    boot::CredentialPresence credentials;
+    /// Whether the network stack started.
+    boot::NetworkStackStatus stack;
+};
+
+/// Stored credentials and none.
+constexpr auto kStored = boot::CredentialPresence::Present;
+constexpr auto kNoneStored = boot::CredentialPresence::Missing;
+
+/// A stack that started and one that did not.
+constexpr auto kStackUp = boot::NetworkStackStatus::Started;
+constexpr auto kStackDown = boot::NetworkStackStatus::Failed;
 
 /// Text of a JSON string value, quoted but not escaped.
 // uses-cert: stamp GOLD A0CB-752E-ED66-4E4D
@@ -70,11 +96,11 @@ std::string object(const std::vector<std::string>& members)
 }
 
 /// Health of a board that is working and has nothing to report.
-// uses-cert: stamp GOLD 18BB-5DB2-DD3D-4D9F
+// uses-cert: stamp GOLD 8F0E-376B-9182-AD93
 boot::HealthReport healthyReport()
 {
     boot::HealthReport report{};
-    report.snapshot = boot::HealthSnapshot{kSampleUptimeMs, true, true,
+    report.snapshot = boot::HealthSnapshot{at(kSampleUptime), true, true,
                                            false, boot::HistoryHealth::Ok};
     report.reset = boot::ResetKind::PowerOn;
     report.abnormalCount = 0;
@@ -120,10 +146,29 @@ boot::BuildInfo sampleBuild()
     return boot::BuildInfo{kSampleFirmware};
 }
 
+/// A board in the given Wi-Fi conditions.
+// uses-cert: stamp GOLD E636-B311-3305-AA19
+boot::HealthReport wifiReport(WifiConditions conditions)
+{
+    boot::HealthReport report = healthyReport();
+    report.snapshot.wifiConnected = conditions.link == Link::Up;
+    report.radio.credentials = conditions.credentials;
+    report.radio.stack = conditions.stack;
+    return report;
+}
+
+/// The two Wi-Fi members as they follow one another on the card.
+// uses-cert: stamp GOLD FF03-E0EA-9266-B9C9
+std::string wifiMembers(const char* wifi, const char* state)
+{
+    return member(boot::kJsonWifiField, wifi) + boot::kJsonFieldSeparator +
+           member(boot::kJsonWifiStateField, quoted(state));
+}
+
 }  // namespace
 
 /// Every field of the health card is present, in the card order.
-// uses-cert: stamp GOLD 428B-64A0-1A99-E7C7
+// uses-cert: stamp GOLD CAC4-7BF4-EB74-2DFE
 TEST(HealthRender, RendersEveryFieldOfTheCard)
 {
     std::vector<std::string> members{
@@ -131,8 +176,10 @@ TEST(HealthRender, RendersEveryFieldOfTheCard)
         member(boot::kJsonSlotField, std::to_string(kProductionSlot)),
         member(boot::kJsonSlotContentField,
                quoted(boot::kJsonContentProduction)),
-        member(boot::kJsonUptimeField, std::to_string(kSampleUptimeMs)),
+        member(boot::kJsonUptimeField, std::to_string(kSampleUptime.value())),
         member(boot::kJsonWifiField, boot::kJsonTrue),
+        member(boot::kJsonWifiStateField,
+               quoted(boot::kJsonWifiStateConnected)),
         member(boot::kJsonHttpField, boot::kJsonTrue),
         member(boot::kJsonConfirmedField, boot::kJsonFalse),
         member(boot::kJsonHistoryWriteField, quoted(boot::kJsonHistoryOk)),
@@ -145,6 +192,21 @@ TEST(HealthRender, RendersEveryFieldOfTheCard)
     appendIdleRadio(members);
     const std::string expected = object(members);
     EXPECT_EQ(boot::renderHealth(healthyReport(), sampleBuild()), expected);
+}
+
+/// The uptime of the card is whole past 2^32 ms, where 32 bits would wrap.
+// uses-cert: stamp GOLD 5FF5-59DB-D5D9-BC32
+TEST(HealthRender, TheUptimeIsWholePastThirtyTwoBits)
+{
+    const core::Delay<core::ms> uptime =
+        core::Delay<core::ms>{std::numeric_limits<std::uint32_t>::max()} +
+        kSampleUptime;
+    boot::HealthReport report = healthyReport();
+    report.snapshot.uptime = at(uptime);
+    const std::string card = boot::renderHealth(report, sampleBuild());
+    EXPECT_NE(card.find(member(boot::kJsonUptimeField,
+                               std::to_string(uptime.value()))),
+              std::string::npos);
 }
 
 /// A failed write of the boot history is reported as failed.
@@ -331,5 +393,49 @@ TEST(HealthRender, ReportsEachBleStatusByName)
         EXPECT_NE(json.find(member(boot::kJsonBleField, quoted(name))),
                   std::string::npos)
             << name;
+    }
+}
+
+/// Each Wi-Fi state is named right after the boolean, which stays a boolean.
+// uses-cert: stamp GOLD 7D11-1B7A-7168-4381
+TEST(HealthRender, NamesEachWifiState)
+{
+    const auto cases =
+        std::to_array<std::pair<WifiConditions, std::string>>({
+            {{Link::Up, kStored, kStackUp},
+             wifiMembers(boot::kJsonTrue, "connected")},
+            {{Link::Down, kStored, kStackUp},
+             wifiMembers(boot::kJsonFalse, "connecting")},
+            {{Link::Down, kNoneStored, kStackUp},
+             wifiMembers(boot::kJsonFalse, "no_credentials")},
+            {{Link::Down, kStored, kStackDown},
+             wifiMembers(boot::kJsonFalse, "stack_error")}});
+
+    for (const auto& [conditions, expected] : cases) {
+        const std::string json =
+            boot::renderHealth(wifiReport(conditions), sampleBuild());
+        EXPECT_NE(json.find(expected), std::string::npos) << expected;
+    }
+}
+
+/// A failed stack wins over missing credentials, which win over the link.
+// uses-cert: stamp GOLD C501-1BE9-3AC1-3EF1
+TEST(HealthRender, RanksTheWifiStates)
+{
+    const auto cases =
+        std::to_array<std::pair<WifiConditions, std::string>>({
+            {{Link::Up, kNoneStored, kStackDown},
+             wifiMembers(boot::kJsonTrue, "stack_error")},
+            {{Link::Down, kNoneStored, kStackDown},
+             wifiMembers(boot::kJsonFalse, "stack_error")},
+            {{Link::Up, kStored, kStackDown},
+             wifiMembers(boot::kJsonTrue, "stack_error")},
+            {{Link::Up, kNoneStored, kStackUp},
+             wifiMembers(boot::kJsonTrue, "no_credentials")}});
+
+    for (const auto& [conditions, expected] : cases) {
+        const std::string json =
+            boot::renderHealth(wifiReport(conditions), sampleBuild());
+        EXPECT_NE(json.find(expected), std::string::npos) << expected;
     }
 }

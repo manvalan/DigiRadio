@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C03D-B3EF-26D0-730A
+// uses-cert: stamp-file GOLD 6409-7FE1-76AE-FC2A
 /// @file
 /// Host tests of the DSP service: one cooperative step at a time, with the
 /// real boot, loader and committed program on fake ports.
@@ -79,7 +79,7 @@ struct Board {
 };
 
 /// The service with the real boot and loader, over an image.
-// uses-cert: stamp GOLD 2639-4A50-6824-88B2
+// uses-cert: stamp GOLD 47E4-9236-9F46-5404
 struct Bench {
     // uses-cert: stamp GOLD FB8F-2CDE-8314-20F6
     explicit Bench(Buffer source = committedImage())
@@ -107,7 +107,7 @@ struct Bench {
                        {board.pins, board.delay, board.power}};
     dsp::ProgramLoader loader{board.bus, board.delay};
     dsp::DspService service{{board.power, boot, loader, image, options,
-                             board.registers}};
+                             board.registers, board.pins}};
 };
 
 /// Steps the service many times.
@@ -177,8 +177,9 @@ TEST(DspStateToken, NamesEveryState)
     EXPECT_EQ(dsp::stateToken(State::Failed), dsp::test::kFailedText);
 }
 
-/// With the analog supply off nothing touches the pins or the bus.
-// uses-cert: stamp GOLD CDD1-4D26-C985-6C05
+/// With the analog supply off the pins are released and nothing else is done:
+/// no pin is driven to a level and the bus stays quiet.
+// uses-cert: stamp GOLD 04AC-B0C2-DA1A-F85A
 TEST(DspService, StaysOffWithoutAnalogSupply)
 {
     Bench bench;
@@ -187,7 +188,8 @@ TEST(DspService, StaysOffWithoutAnalogSupply)
     EXPECT_EQ(bench.service.state(), State::AnalogOff);
     EXPECT_FALSE(bench.service.running());
     EXPECT_FALSE(bench.service.lastError());
-    EXPECT_TRUE(bench.board.log.empty());
+    EXPECT_EQ(bench.board.log,
+              dsp::fakes::CallLog{"pins.releaseAll"});
 }
 
 /// Supply on: SPI-mode start, download, checks, and then Running, once.
@@ -299,8 +301,9 @@ TEST(DspService, RetriesOnceAfterAPowerCycle)
     EXPECT_FALSE(bench.service.lastError());
 }
 
-/// Losing the supply while running goes back to AnalogOff, without actions.
-// uses-cert: stamp GOLD 740D-9698-DF6A-B6A9
+/// Losing the supply while running goes back to AnalogOff; the only action is
+/// the release of the pins, once.
+// uses-cert: stamp GOLD D079-B78E-4435-4933
 TEST(DspService, GoesOffWhenTheSupplyGoes)
 {
     Bench bench;
@@ -310,7 +313,50 @@ TEST(DspService, GoesOffWhenTheSupplyGoes)
     EXPECT_FALSE(bench.service.running());
     tickMany(bench.service);
     EXPECT_EQ(bench.service.state(), State::AnalogOff);
-    EXPECT_EQ(bench.board.log.size(), actions);
+    ASSERT_EQ(bench.board.log.size(), actions + 1);
+    EXPECT_EQ(bench.board.log.back(), "pins.releaseAll");
+}
+
+/// A failed attempt also ends with released pins when the supply goes.
+// uses-cert: stamp GOLD C15E-9166-0227-5F72
+TEST(DspService, ReleasesThePinsFromFailed)
+{
+    Bench bench;
+    bench.serve(dsp::test::kPllLockAddress, dsp::test::kSilentLow);
+    bench.service.step();
+    const auto actions = bench.board.log.size();
+    bench.board.power.switchOff();
+    tickMany(bench.service);
+    ASSERT_EQ(bench.board.log.size(), actions + 1);
+    EXPECT_EQ(bench.board.log.back(), "pins.releaseAll");
+}
+
+/// Every new loss of the supply releases the pins again.
+// uses-cert: stamp GOLD 5C82-4ECD-DF13-3B18
+TEST(DspService, ReleasesThePinsAtEveryTransition)
+{
+    Bench bench;
+    bench.board.power.switchOff();
+    tickMany(bench.service);
+    bench.board.power.switchOn();
+    bench.service.step();
+    bench.board.power.switchOff();
+    tickMany(bench.service);
+    EXPECT_EQ(std::ranges::count(bench.board.log, "pins.releaseAll"), 2);
+}
+
+/// A release that fails is tried again at the next tick, until it works.
+// uses-cert: stamp GOLD A1C8-A4E4-80D6-3F0D
+TEST(DspService, RetriesAFailedRelease)
+{
+    Bench bench;
+    bench.board.power.switchOff();
+    bench.board.pins.failOn("pins.releaseAll");
+    bench.service.step();
+    bench.service.step();
+    bench.board.pins.failOn("");
+    tickMany(bench.service);
+    EXPECT_EQ(bench.board.log.size(), dsp::test::kReleaseAttempts);
 }
 
 /// Every step beats, whatever the state.

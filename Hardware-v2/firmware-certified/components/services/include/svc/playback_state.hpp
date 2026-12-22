@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2478-B2FE-20A5-3355
+// uses-cert: stamp-file GOLD 9C58-AFC5-341E-9CE7
 /// @file
 /// What the radio was playing: last station, volume and source.
 #pragma once
@@ -8,29 +8,42 @@
 #include <optional>
 
 #include "svc/audio_source.hpp"
+#include "svc/station.hpp"
 
 namespace svc {
 
-/// Failures of the playback memory.
-enum class PlaybackError {
+/// Why a playback state, or its stored bytes, are refused.
+enum class PlaybackDecodeError : std::uint8_t {
     /// The stored bytes have a format version this code does not know.
     UnknownVersion,
     /// The stored bytes are damaged.
     Corrupt,
     /// A value is outside its limits.
     OutOfRange,
-    /// The state could not be written.
-    WriteFailed,
 };
 
 /// A playback state that is valid by construction.
-// uses-cert: stamp GOLD F9B5-EA34-0EA7-1922
+// uses-cert: stamp GOLD 4807-518B-58BF-DEA7
 class PlaybackState {
 public:
-    /// Checks the volume and keeps the values when it is in range.
-    static std::expected<PlaybackState, PlaybackError> create(
-        std::optional<std::uint8_t> lastStation, int volumeDb,
+    /// Keeps the values when the volume is in range, the last station, if
+    /// any, is a target a station could have, and the source is one that
+    /// is remembered.
+    static std::expected<PlaybackState, PlaybackDecodeError> create(
+        std::optional<TuneTarget> lastStation, int volumeDb,
         AudioSource source);
+
+    /// The same state on that station.
+    [[nodiscard]] std::expected<PlaybackState, PlaybackDecodeError>
+    withStation(const TuneTarget& target) const;
+
+    /// The same state at that volume.
+    [[nodiscard]] std::expected<PlaybackState, PlaybackDecodeError>
+    withVolume(int volumeDb) const;
+
+    /// The same state on that source.
+    [[nodiscard]] std::expected<PlaybackState, PlaybackDecodeError>
+    withSource(AudioSource source) const;
 
     /// No station, FM and the default volume.
     static PlaybackState defaults();
@@ -42,8 +55,8 @@ public:
     friend bool operator==(const PlaybackState&,
                            const PlaybackState&) = default;
 
-    /// Index of the last station, if one was chosen.
-    [[nodiscard]] std::optional<std::uint8_t> lastStation() const noexcept;
+    /// What the last station tunes, if one was chosen.
+    [[nodiscard]] std::optional<TuneTarget> lastStation() const noexcept;
 
     /// Volume in dB.
     [[nodiscard]] int volumeDb() const noexcept;
@@ -52,10 +65,10 @@ public:
     [[nodiscard]] AudioSource source() const noexcept;
 
 private:
-    PlaybackState(std::optional<std::uint8_t> lastStation, int volumeDb,
+    PlaybackState(std::optional<TuneTarget> lastStation, int volumeDb,
                   AudioSource source);
 
-    std::optional<std::uint8_t> lastStation_;
+    std::optional<TuneTarget> lastStation_;
     int volumeDb_;
     AudioSource source_;
 };

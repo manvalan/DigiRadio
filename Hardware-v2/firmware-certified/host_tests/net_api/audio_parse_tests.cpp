@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2219-F1C3-FFC9-817B
+// uses-cert: stamp-file GOLD FA47-E7A2-89F2-8DDD
 /// @file
 /// Contract tests of PUT /api/audio/profile.
 
@@ -108,6 +108,25 @@ TEST(AudioProfileParser, RefusesAnUnknownSource)
 {
     EXPECT_EQ(refusal(factoryWith("\"radio\"", "\"tape\"")),
               ApiError::OutOfRange);
+}
+
+// uses-cert: stamp GOLD 7574-95E3-D151-2CDC
+TEST(AudioProfileParser, RefusesTheEsp32SourceAsUnknown)
+{
+    EXPECT_EQ(refusal(factoryWith("\"radio\"", "\"esp32\"")),
+              ApiError::OutOfRange);
+}
+
+// uses-cert: stamp GOLD C6DF-138F-78F4-ACE5
+TEST(AudioProfileParser, ReadsBackEverySourceTheAppKnows)
+{
+    for (const api::AudioSource source :
+         {api::AudioSource::Radio, api::AudioSource::Bluetooth,
+          api::AudioSource::Beep}) {
+        api::AudioProfileView sent = api_test::factoryProfile();
+        sent.source = source;
+        EXPECT_EQ(accepted(api::serializeAudioProfile(sent)).source, source);
+    }
 }
 
 // uses-cert: stamp GOLD EFA9-180A-09B7-8FD3

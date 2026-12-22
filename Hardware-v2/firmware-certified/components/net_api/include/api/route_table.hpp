@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9CAC-93A3-94A6-6CCB
+// uses-cert: stamp-file GOLD 9A05-E8E7-E7A3-2B44
 /// @file
 /// The routes of the application API: path, method and the command each one
 /// needs. The static checks keep a GET from ever changing state.
@@ -26,9 +26,7 @@ struct ApiRoute {
     commands::CommandId command;
 };
 
-/// The routes, in the order they are registered. Still to come, each as a
-/// row here plus an endpoint in net_shell: the five stations routes
-/// (StationsRead, StationsWrite) and GET /api/diag (Diag).
+/// The routes, in the order they are registered.
 constexpr std::array<ApiRoute, kApiRouteCount> kApiRouteTable{{
     {kTunerStatusPath, boot::HttpMethod::Get, commands::CommandId::RadioRead},
     {kTunerServicesPath, boot::HttpMethod::Get,
@@ -43,6 +41,19 @@ constexpr std::array<ApiRoute, kApiRouteCount> kApiRouteTable{{
      commands::CommandId::AudioRead},
     {kAudioProfilePath, boot::HttpMethod::Put,
      commands::CommandId::AudioWrite},
+    {kStationsPath, boot::HttpMethod::Get,
+     commands::CommandId::StationsRead},
+    {kStationsPath, boot::HttpMethod::Post,
+     commands::CommandId::StationsWrite},
+    {kStationsRemovePath, boot::HttpMethod::Post,
+     commands::CommandId::StationsWrite},
+    {kStationsReorderPath, boot::HttpMethod::Post,
+     commands::CommandId::StationsWrite},
+    {kStationsResetPath, boot::HttpMethod::Post,
+     commands::CommandId::StationsWrite},
+    {kStationsTunePath, boot::HttpMethod::Post,
+     commands::CommandId::RadioControl},
+    {kDiagPath, boot::HttpMethod::Get, commands::CommandId::Diag},
 }};
 
 /// True when every GET row has a command that changes nothing. A command

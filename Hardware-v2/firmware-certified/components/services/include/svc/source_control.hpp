@@ -1,0 +1,44 @@
+// uses-cert: stamp-file GOLD 274A-D713-6E53-F08B
+/// @file
+/// Ports through which the rest of the radio asks for the sound.
+#pragma once
+
+#include <expected>
+
+#include "svc/source_ports.hpp"
+
+namespace svc {
+
+/// Asks for a source and says which one is chosen.
+// uses-cert: stamp GOLD FC30-673E-389A-0EA6
+class ISourceSelect {
+public:
+    /// Lets the concrete selection release its resources.
+    virtual ~ISourceSelect() = default;
+
+    /// Changes the source.
+    [[nodiscard]] virtual std::expected<void, SourceError> select(
+        AudioSource source) = 0;
+
+    /// The chosen source.
+    [[nodiscard]] virtual AudioSource current() const noexcept = 0;
+
+    /// The radio band last selected, FM before any.
+    [[nodiscard]] virtual AudioSource lastRadio() const noexcept = 0;
+};
+
+/// Silences the radio for a while and brings it back.
+// uses-cert: stamp GOLD B084-2AE9-0D3B-128A
+class IStandby {
+public:
+    /// Lets the concrete standby release its resources.
+    virtual ~IStandby() = default;
+
+    /// Shuts the output until leave.
+    [[nodiscard]] virtual std::expected<void, SourceError> enter() = 0;
+
+    /// Ends standby; nothing happens when not in it.
+    [[nodiscard]] virtual std::expected<void, SourceError> leave() = 0;
+};
+
+}  // namespace svc
