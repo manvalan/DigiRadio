@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0D54-0732-F360-79D1
+// uses-cert: stamp-file GOLD E23D-FE9A-C9F9-B126
 /// @file
 /// One endpoint route per table row, registered in table order.
 
@@ -23,7 +23,8 @@ using RowEndpoints =
 /// Rows of the tables that were served before the extended routes.
 constexpr std::size_t kCoreRouteCount = api::kEndpointRouteCount -
                                         api::kSystemRouteCount -
-                                        api::kTimerRouteCount;
+                                        api::kTimerRouteCount -
+                                        api::kRadioRouteCount;
 
 /// The endpoints of the tuner, audio, station, diagnostics and analog rows.
 /// The audio profile and the station list appear twice: one row to read and
@@ -65,12 +66,21 @@ std::array<boot::IEndpoint*, api::kTimerRouteCount> timerRows(
             &timer.alarmRefusal,  &timer.clock, &timer.clock};
 }
 
+/// The endpoints of the extended radio rows.
+// uses-cert: stamp GOLD D875-0A05-BEBA-6D77
+std::array<boot::IEndpoint*, api::kRadioRouteCount> radioRows(
+    const RadioApiEndpoints& radio)
+{
+    return {&radio.follow, &radio.follow, &radio.signal};
+}
+
 /// Puts the endpoints in the order of the table rows.
-// uses-cert: stamp GOLD 3A9E-FB03-512B-B56E
+// uses-cert: stamp GOLD 3286-5647-CD0B-E677
 RowEndpoints inRowOrder(const ApiEndpoints& endpoints)
 {
     return api::joinRows(coreRows(endpoints), systemRows(endpoints.system),
-                         timerRows(endpoints.timer));
+                         timerRows(endpoints.timer),
+                         radioRows(endpoints.tuner.radio));
 }
 
 /// Builds the route of each row over its endpoint.

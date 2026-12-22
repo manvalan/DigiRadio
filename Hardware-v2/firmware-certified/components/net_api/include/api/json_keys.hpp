@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F299-CF86-8379-E663
+// uses-cert: stamp-file GOLD 6A0D-03EA-291A-6F7C
 /// @file
 /// Member names and tokens of the app contract, taken from the legacy
 /// firmware.
@@ -148,6 +148,25 @@ constexpr std::string_view kSteps = "steps";
 constexpr std::string_view kMaxSteps = "max_steps";
 constexpr std::string_view kComplete = "complete";
 
+/// Members of the alternate frequency following.
+constexpr std::string_view kEnabled = "enabled";
+constexpr std::string_view kHunts = "hunts";
+constexpr std::string_view kSwitches = "switches";
+constexpr std::string_view kLastFromKhz = "last_from_khz";
+constexpr std::string_view kLastToKhz = "last_to_khz";
+constexpr std::string_view kDabHunts = "dab_hunts";
+constexpr std::string_view kDabSwitches = "dab_switches";
+constexpr std::string_view kDabReturnMin = "dab_return_min";
+constexpr std::string_view kOnFmFallback = "on_fm_fallback";
+constexpr std::string_view kDabReturns = "dab_returns";
+
+/// Members of the signal quality.
+constexpr std::string_view kLevelDbuv = "level_dbuv";
+constexpr std::string_view kFibErrors = "fib_errors";
+constexpr std::string_view kFicErrors = "fic_errors";
+constexpr std::string_view kQuality = "quality";
+constexpr std::string_view kGrade = "grade";
+
 }  // namespace api::keys
 
 namespace api::tokens {
@@ -254,5 +273,12 @@ constexpr std::string_view kFound = "found";
 constexpr std::string_view kStationNotFound = "not_found";
 /// Reason of a band the route does not serve.
 constexpr std::string_view kInvalidBand = "invalid_band";
+
+/// Values of "grade" of a signal.
+constexpr std::string_view kGradeNone = "none";
+constexpr std::string_view kGradePoor = "poor";
+constexpr std::string_view kGradeFair = "fair";
+constexpr std::string_view kGradeGood = "good";
+constexpr std::string_view kGradeExcellent = "excellent";
 
 }  // namespace api::tokens

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD EC5F-5C67-B966-4D29
+// uses-cert: stamp-file GOLD 8598-7AEB-1ECF-56F2
 /// @file
 /// Numbers of the tests of the radio routes.
 #pragma once
@@ -38,5 +38,22 @@ constexpr std::uint8_t kDabSteps = 38;
 
 /// Longest name a search takes, in bytes.
 constexpr std::size_t kLongestName = 48;
+
+/// Counters of the following.
+constexpr std::uint32_t kHunts = 9;
+constexpr std::uint32_t kSwitches = 4;
+constexpr std::uint32_t kDabHunts = 3;
+constexpr std::uint32_t kReturns = 5;
+
+/// Interval of the return to DAB, in minutes, and one past the longest.
+constexpr std::int64_t kReturnMinutes = 15;
+constexpr std::int64_t kLongestReturn = 120;
+
+/// Alternate frequency taken, in kHz.
+constexpr std::int32_t kAlternateKhz = 101500;
+
+/// Score of a signal and blocks with a wrong check.
+constexpr std::int32_t kScore = 80;
+constexpr std::uint32_t kFibErrors = 6;
 
 }  // namespace api_test

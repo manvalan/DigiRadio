@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4924-8F2D-CAA7-4F3D
+// uses-cert: stamp-file GOLD 30EE-995B-17B4-1591
 /// @file
 /// The routes of the application API: path, method and the command each one
 /// needs. The static checks keep a GET from ever changing state.
@@ -115,6 +115,15 @@ constexpr std::array<ApiRoute, kTimerRouteCount> kTimerRoutes{{
     {kClockPath, boot::HttpMethod::Post, commands::CommandId::ClockWrite},
 }};
 
+/// The extended routes of the radio.
+constexpr std::array<ApiRoute, kRadioRouteCount> kRadioRoutes{{
+    {kTunerAfPath, boot::HttpMethod::Get, commands::CommandId::RadioRead},
+    {kTunerAfPath, boot::HttpMethod::Post,
+     commands::CommandId::RadioControl},
+    {kTunerSignalPath, boot::HttpMethod::Get,
+     commands::CommandId::RadioRead},
+}};
+
 /// The routes completed by the long worker.
 constexpr std::array<ApiRoute, kLongRouteCount> kLongRoutes{{
     {kWifiScanPath, boot::HttpMethod::Post,
@@ -143,7 +152,7 @@ constexpr std::array<Row, (Sizes + ...)> joinRows(
 /// The checks below hold for the tables taken together.
 constexpr std::array<ApiRoute, kApiRouteCount> kApiRouteTable = joinRows(
     kTunerRoutes, kAudioRoutes, kStationRoutes, kDiagRoutes, kAnalogRoutes,
-    kSystemRoutes, kTimerRoutes, kLongRoutes);
+    kSystemRoutes, kTimerRoutes, kRadioRoutes, kLongRoutes);
 
 /// True when every GET row has a command that changes nothing. A command
 /// missing from the registry counts as changing something.

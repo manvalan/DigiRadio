@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 99B9-4D76-482F-BF0E
+// uses-cert: stamp-file GOLD 0220-C613-D076-910C
 /// @file
 /// Every real endpoint of net_api over its fake port, as the ApiServer tests
 /// compose them.
@@ -10,6 +10,7 @@
 #include "api/battery_endpoint.hpp"
 #include "api/clock_endpoint.hpp"
 #include "api/diag_endpoint.hpp"
+#include "api/follow_endpoints.hpp"
 #include "api/legacy_recovery_answer.hpp"
 #include "api/power_endpoint.hpp"
 #include "api/scan_endpoints.hpp"
@@ -28,6 +29,7 @@
 #include "fake_battery_fitment.hpp"
 #include "fake_diag_source.hpp"
 #include "fake_esp_http_api.hpp"
+#include "fake_follow_ports.hpp"
 #include "fake_last_station.hpp"
 #include "fake_long_parts.hpp"
 #include "fake_radio_scan.hpp"
@@ -214,17 +216,22 @@ struct TimerSide {
 };
 
 /// The real radio endpoints over their fake ports.
-// uses-cert: stamp GOLD 79E5-28B5-D6E7-2703
+// uses-cert: stamp GOLD 1D87-7EBF-44BE-468E
 struct RadioSide {
-    // uses-cert: stamp GOLD A412-1EE2-B8D8-4B1A
+    // uses-cert: stamp GOLD 95F0-31CB-0300-E868
     explicit RadioSide(Ports& ports)
-        : stationScan(scanner, ports.gate), bandScan(scanner, ports.gate)
+        : stationScan(scanner, ports.gate), bandScan(scanner, ports.gate),
+          af(follow, ports.gate), signal(meter, ports.gate)
     {
     }
 
     api_test::FakeRadioScan scanner;
+    api_test::FakeAfFollow follow;
+    api_test::FakeSignalMeter meter;
     api::StationScanEndpoint stationScan;
     api::BandScanEndpoint bandScan;
+    api::AfFollowEndpoint af;
+    api::SignalEndpoint signal;
 };
 
 /// The sides of the extended routes.
@@ -260,7 +267,7 @@ struct LongSide {
 };
 
 /// Every real endpoint over its fake port.
-// uses-cert: stamp GOLD 2843-9643-A4DA-3508
+// uses-cert: stamp GOLD EBD3-AE90-DFC4-2EFD
 struct RealEndpoints {
     Ports ports;
     TunerSide tuner{ports};
@@ -279,10 +286,11 @@ struct RealEndpoints {
     }
 
     /// The references the server takes.
-    // uses-cert: stamp GOLD E908-A0CC-20AE-B01C
+    // uses-cert: stamp GOLD BB19-09B7-01E5-C2CE
     net_shell::ApiEndpoints all()
     {
-        return {{tuner.status, tuner.services, tuner.tune, tuner.play},
+        return {{tuner.status, tuner.services, tuner.tune, tuner.play,
+                 {extended.radio.af, extended.radio.signal}},
                 profile,
                 {stations.list, stations.remove, stations.reorder,
                  stations.reset, stations.tune},

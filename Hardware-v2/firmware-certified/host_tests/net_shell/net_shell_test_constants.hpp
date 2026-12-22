@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 958A-2F97-F7EA-9153
+// uses-cert: stamp-file GOLD C10A-CC72-E136-EEFB
 /// @file
 /// Numbers of the net_shell tests.
 #pragma once
@@ -59,19 +59,24 @@ constexpr std::size_t kAlarmsFake = 22;
 constexpr std::size_t kAlarmsRefusalFake = 23;
 constexpr std::size_t kClockFake = 24;
 
+/// Positions of the extended radio endpoints among the fakes.
+constexpr std::size_t kAfFake = 25;
+constexpr std::size_t kSignalFake = 26;
+
 /// Rows that share their endpoint with the row before them.
-constexpr std::size_t kSharedRows = 5;
+constexpr std::size_t kSharedRows = 6;
 
 /// Endpoint references of the server: one per row but the shared ones.
 constexpr std::size_t kFakeCount = api::kEndpointRouteCount - kSharedRows;
 
 /// The fake that each row answered on the server task must reach; the audio
-/// profile, the station list, the standby, the sleep timer and the clock
-/// serve two rows each.
+/// profile, the station list, the standby, the sleep timer, the clock and
+/// the following serve two rows each.
 constexpr std::array<std::size_t, api::kEndpointRouteCount> kFakeOfRow{
     0, 1, 2,  3,  4,  4,  5,  5,  6,
     7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17,
-    18, 18, 19, 20, 21, 21, 22, 23, 24, 24};
+    18, 18, 19, 20, 21, 21, 22, 23, 24, 24,
+    25, 25, 26};
 
 /// Positions of the long endpoints, in the order of the long rows.
 constexpr std::size_t kWifiScanLong = 0;
