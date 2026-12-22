@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DB97-FD52-DDFA-B80B
+// uses-cert: stamp-file GOLD 49D6-B454-1870-8D6C
 /// @file
 /// Tests of the source selection on fake ports.
 #include <gtest/gtest.h>
@@ -35,20 +35,20 @@ const CallLog kSwitchWithRewrite{Call::Mute, Call::Wait, Call::Route,
                                  Call::Route, Call::Unmute};
 
 /// Fixture: a selector on FM over fake ports.
-// uses-cert: stamp GOLD 4155-0747-52B8-A4CD
+// uses-cert: stamp GOLD 72C9-D601-E70D-61D7
 class SourceSelectorFixture : public ::testing::Test,
                               protected svc_test::FakeBoard {
 protected:
     svc::SourceSelector selector_{ports(), AudioSource::Fm};
 
     /// Routes the initial source, then forgets the calls made.
-    // uses-cert: stamp GOLD 09BE-C2E6-C283-B6D8
+    // uses-cert: stamp GOLD 3E3E-B5A8-FFCA-8E53
     void routeInitialSource()
     {
         ASSERT_TRUE(selector_.sync().has_value());
         log_.clear();
         route_.routed.clear();
-        wait_.waitedMs.clear();
+        wait_.waited.clear();
     }
 };
 
@@ -70,15 +70,15 @@ TEST_F(SourceSelectorFixture, RefusesWithoutCallsWhileAnalogIsOff)
     EXPECT_TRUE(log_.empty());
 }
 
-// uses-cert: stamp GOLD C7BE-F886-ED3D-535D
+// uses-cert: stamp GOLD 9558-7DBC-6A05-995D
 TEST_F(SourceSelectorFixture, SwitchesMutedWithOneWaitBeforeTheRoute)
 {
     routeInitialSource();
     EXPECT_TRUE(selector_.select(AudioSource::Dab).has_value());
     EXPECT_EQ(log_, kWholeSwitch);
     EXPECT_EQ(route_.routed, std::vector<AudioSource>{AudioSource::Dab});
-    EXPECT_EQ(wait_.waitedMs,
-              std::vector<std::uint32_t>{svc::kSourceMuteSettleMs});
+    EXPECT_EQ(wait_.waited,
+              std::vector<core::Delay<core::ms>>{svc::kSourceMuteSettle});
     EXPECT_EQ(selector_.current(), AudioSource::Dab);
 }
 
@@ -187,25 +187,24 @@ TEST_F(SourceSelectorFixture, SyncWaitsForTheAnalogSupply)
 }
 
 /// A routed source is not routed again until the next power-on.
-// uses-cert: stamp GOLD 2682-17A1-8D5E-B5A0
+// uses-cert: stamp GOLD BCBC-5675-4309-906A
 TEST_F(SourceSelectorFixture, SyncRoutesOncePerPowerOn)
 {
     routeInitialSource();
 
     EXPECT_TRUE(selector_.sync().has_value());
     EXPECT_TRUE(log_.empty());
-    ++analog_.cycles;
+    analog_.epoch = analog_.epoch.next();
     EXPECT_TRUE(selector_.sync().has_value());
     EXPECT_EQ(log_, kPowerUpSwitch);
 }
 
-/// The count of power-ons may wrap around.
-// uses-cert: stamp GOLD 4043-8882-686D-2DC0
-TEST_F(SourceSelectorFixture, SyncSeesAWrappedPowerCount)
+/// Only a change of epoch matters, also towards one seen before.
+// uses-cert: stamp GOLD 64A1-6126-FF92-BEFD
+TEST_F(SourceSelectorFixture, SyncSeesAnyOtherEpoch)
 {
-    analog_.cycles = svc_test::kLastPowerCycle;
     routeInitialSource();
-    analog_.cycles = 0;
+    analog_.epoch = core::PowerEpoch::first();
 
     EXPECT_TRUE(selector_.sync().has_value());
     EXPECT_EQ(log_, kPowerUpSwitch);
@@ -298,18 +297,18 @@ TEST_F(SourceSelectorFixture, TheLastRadioStartsFromTheInitialSource)
 }
 
 /// The beep is never a stored source: a blob that holds it is refused.
-// uses-cert: stamp GOLD 0155-39C6-F4F9-4556
+// uses-cert: stamp GOLD 17A1-7554-77BD-1CB5
 TEST(SourceSelectorStoredState, RefusesAStoredBeep)
 {
     const auto state = svc::PlaybackState::create(
-        std::nullopt, svc::kDefaultVolumeDb, AudioSource::Beep);
+        std::nullopt, svc::kDefaultVolume, AudioSource::Beep);
     ASSERT_FALSE(state.has_value());
     EXPECT_EQ(state.error(), svc::PlaybackDecodeError::OutOfRange);
 }
 
 /// After a power-on the chosen volume, capped, is written before the sound
 /// comes back.
-// uses-cert: stamp GOLD 366D-CD61-AB7D-9B6E
+// uses-cert: stamp GOLD 4177-CDE5-215D-4C6B
 TEST_F(SourceSelectorFixture, ReapplyCapsTheVolumeBeforeTheUnmute)
 {
     routeInitialSource();
@@ -319,17 +318,18 @@ TEST_F(SourceSelectorFixture, ReapplyCapsTheVolumeBeforeTheUnmute)
     EXPECT_TRUE(selector_.reapply().has_value());
     EXPECT_EQ(log_, kPowerUpSwitch);
     EXPECT_EQ(volume_.levelsDb,
-              std::vector<int>{svc::kStartupVolumeMaxDb});
+              std::vector<core::VolumeLevel>{svc::kStartupVolumeMax});
 }
 
 /// A volume below the ceiling is written as it is.
-// uses-cert: stamp GOLD 894A-2489-D43D-C125
+// uses-cert: stamp GOLD F0A0-377B-97C9-2C24
 TEST_F(SourceSelectorFixture, ReapplyKeepsASoftVolume)
 {
     chosen_.db = svc_test::kSoftVolumeDb;
 
     EXPECT_TRUE(selector_.reapply().has_value());
-    EXPECT_EQ(volume_.levelsDb, std::vector<int>{svc_test::kSoftVolumeDb});
+    EXPECT_EQ(volume_.levelsDb,
+              std::vector<core::VolumeLevel>{svc_test::kSoftVolumeDb});
 }
 
 /// Without the start-up volume the output stays muted until sync gets it.
@@ -470,12 +470,12 @@ TEST_F(SourceSelectorFixture, LeaveWithAnalogOffRoutesAgainLater)
 }
 
 /// A new power-on ends standby: the radio comes back audible.
-// uses-cert: stamp GOLD B4B5-98B7-294E-1785
+// uses-cert: stamp GOLD 43CE-045D-56B0-9435
 TEST_F(SourceSelectorFixture, ANewPowerOnEndsStandby)
 {
     routeInitialSource();
     ASSERT_TRUE(selector_.enter().has_value());
-    ++analog_.cycles;
+    analog_.epoch = analog_.epoch.next();
     log_.clear();
 
     EXPECT_TRUE(selector_.sync().has_value());
