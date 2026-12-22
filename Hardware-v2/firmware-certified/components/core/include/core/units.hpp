@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CB05-D52E-B34B-3E65
+// uses-cert: stamp-file GOLD 3C53-4A77-8900-1E7C
 /// @file
 /// Dimension tags, unit tags and the concepts that bind them.
 #pragma once
@@ -29,6 +29,9 @@ struct VoltageLevel {};
 /// Level of a digital audio signal, referred to its full scale.
 // uses-cert: stamp GOLD 9632-3072-261C-E497
 struct DigitalLevel {};
+/// Temperature on the Celsius scale.
+// uses-cert: stamp GOLD 34FB-5C43-623F-26A1
+struct Temperature {};
 /// Electric current.
 // uses-cert: stamp GOLD 4642-24E4-39A4-7409
 struct Current {};
@@ -166,6 +169,28 @@ struct ddBFS {
     /// What the unit measures.
     using Dimension = dim::DigitalLevel;
     /// Size of one unit, relative to the dBFS.
+    using Scale = std::deci;
+    /// Integer that holds the count.
+    using Rep = std::int32_t;
+};
+
+/// Degrees Celsius.
+// uses-cert: stamp GOLD D440-C18E-17A6-A0FC
+struct degC {
+    /// What the unit measures.
+    using Dimension = dim::Temperature;
+    /// Size of one unit, relative to the degree Celsius.
+    using Scale = std::ratio<1>;
+    /// Integer that holds the count.
+    using Rep = std::int32_t;
+};
+
+/// Tenths of a degree Celsius.
+// uses-cert: stamp GOLD 6ECE-53C3-B0AD-4FCA
+struct ddegC {
+    /// What the unit measures.
+    using Dimension = dim::Temperature;
+    /// Size of one unit, relative to the degree Celsius.
     using Scale = std::deci;
     /// Integer that holds the count.
     using Rep = std::int32_t;
