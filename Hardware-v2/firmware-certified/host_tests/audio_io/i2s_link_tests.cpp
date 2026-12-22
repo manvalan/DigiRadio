@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD ADDC-7E4E-E8FB-28F5
+// uses-cert: stamp-file GOLD 961E-090D-2404-8355
 /// @file
 /// Host tests of the I2S link state machine.
 
@@ -149,4 +149,76 @@ TEST(I2sLink, StopReportsAPinThatDoesNotFloat)
     const auto stopped = rig.link.stop();
     ASSERT_FALSE(stopped.has_value());
     EXPECT_EQ(stopped.error(), I2sError::IoFailed);
+}
+
+// uses-cert: stamp GOLD D6F4-0080-42B6-96F6
+TEST(I2sLink, APowerCycleOfTheAnalogSectionReopensTheChannel)
+{
+    LinkRig rig;
+    ASSERT_TRUE(rig.link.start().has_value());
+    rig.conditions.running = false;
+    rig.conditions.epoch = rig.conditions.epoch.next();
+    rig.conditions.running = true;
+    rig.api.onClose = [&rig] { expectPinCalls(rig, {}); };
+    EXPECT_TRUE(rig.link.start().has_value());
+    EXPECT_EQ(rig.api.calls, (Calls{"open", "close", "open"}));
+    EXPECT_EQ(rig.link.state(), I2sLinkState::Open);
+    expectPinCalls(rig, {kReleased});
+}
+
+// uses-cert: stamp GOLD CBAC-B61E-8B9D-7B26
+TEST(I2sLink, AStartWithTheAnalogSectionOffLeavesTheLinkNotOpen)
+{
+    LinkRig rig;
+    ASSERT_TRUE(rig.link.start().has_value());
+    rig.conditions.running = false;
+    const auto started = rig.link.start();
+    ASSERT_FALSE(started.has_value());
+    EXPECT_EQ(started.error(), I2sError::NotReady);
+    EXPECT_EQ(rig.link.state(), I2sLinkState::Parked);
+    EXPECT_EQ(rig.api.calls, (Calls{"open", "close"}));
+    expectPinCalls(rig, {kReleased});
+    rig.conditions.epoch = rig.conditions.epoch.next();
+    rig.conditions.running = true;
+    EXPECT_TRUE(rig.link.start().has_value());
+    EXPECT_EQ(rig.api.calls, (Calls{"open", "close", "open"}));
+}
+
+// uses-cert: stamp GOLD EDA7-9C18-62A7-A705
+TEST(I2sLink, StartInTheSamePowerUpDoesNotReopen)
+{
+    LinkRig rig;
+    rig.conditions.epoch = rig.conditions.epoch.next();
+    ASSERT_TRUE(rig.link.start().has_value());
+    EXPECT_TRUE(rig.link.start().has_value());
+    EXPECT_EQ(rig.api.calls, Calls{"open"});
+    expectPinCalls(rig, {});
+}
+
+// uses-cert: stamp GOLD C62B-9BF1-5BEF-0084
+TEST(I2sLink, AfterAPowerCycleTheOptionOffStillDisables)
+{
+    LinkRig rig;
+    ASSERT_TRUE(rig.link.start().has_value());
+    rig.conditions.epoch = rig.conditions.epoch.next();
+    rig.conditions.option = false;
+    const auto started = rig.link.start();
+    ASSERT_FALSE(started.has_value());
+    EXPECT_EQ(started.error(), I2sError::Disabled);
+    EXPECT_EQ(rig.link.state(), I2sLinkState::Disabled);
+    EXPECT_EQ(rig.api.calls, (Calls{"open", "close"}));
+}
+
+// uses-cert: stamp GOLD CE50-75BA-EF9E-9BC7
+TEST(I2sLink, AStaleChannelWhosePinsDoNotFloatIsReportedNotReopened)
+{
+    LinkRig rig;
+    ASSERT_TRUE(rig.link.start().has_value());
+    rig.conditions.epoch = rig.conditions.epoch.next();
+    rig.ws.failNext(platform::PlatformError::Driver);
+    const auto started = rig.link.start();
+    ASSERT_FALSE(started.has_value());
+    EXPECT_EQ(started.error(), I2sError::IoFailed);
+    EXPECT_EQ(rig.link.state(), I2sLinkState::Parked);
+    EXPECT_EQ(rig.api.calls, (Calls{"open", "close"}));
 }
