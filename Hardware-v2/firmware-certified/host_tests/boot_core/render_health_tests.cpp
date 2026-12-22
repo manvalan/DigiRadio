@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F99A-CF75-5A90-E0D7
+// uses-cert: stamp-file GOLD FAD2-1628-8436-333F
 /// @file
 /// Host tests of the JSON rendering of the health report.
 
@@ -6,6 +6,7 @@
 #include <cstddef>
 #include <cstdint>
 #include <optional>
+#include <limits>
 #include <string>
 #include <utility>
 #include <vector>
@@ -20,11 +21,14 @@
 #include "boot/roam_types.hpp"
 #include "boot/slot_info.hpp"
 #include "roam_test_constants.hpp"
+#include "../instant_at.hpp"
 
 namespace {
 
+using test_time::at;
+
 /// Uptime of the sample board: exactly the stability window.
-constexpr std::uint32_t kSampleUptimeMs = boot::kStabilityWindowMs;
+constexpr core::Delay<core::ms> kSampleUptime = boot::kStabilityWindow;
 
 /// Index of the slot the sample board runs from.
 constexpr std::uint8_t kProductionSlot = 0;
@@ -92,11 +96,11 @@ std::string object(const std::vector<std::string>& members)
 }
 
 /// Health of a board that is working and has nothing to report.
-// uses-cert: stamp GOLD 18BB-5DB2-DD3D-4D9F
+// uses-cert: stamp GOLD 8F0E-376B-9182-AD93
 boot::HealthReport healthyReport()
 {
     boot::HealthReport report{};
-    report.snapshot = boot::HealthSnapshot{kSampleUptimeMs, true, true,
+    report.snapshot = boot::HealthSnapshot{at(kSampleUptime), true, true,
                                            false, boot::HistoryHealth::Ok};
     report.reset = boot::ResetKind::PowerOn;
     report.abnormalCount = 0;
@@ -164,7 +168,7 @@ std::string wifiMembers(const char* wifi, const char* state)
 }  // namespace
 
 /// Every field of the health card is present, in the card order.
-// uses-cert: stamp GOLD B8FE-2FB7-1A32-A6C8
+// uses-cert: stamp GOLD CAC4-7BF4-EB74-2DFE
 TEST(HealthRender, RendersEveryFieldOfTheCard)
 {
     std::vector<std::string> members{
@@ -172,7 +176,7 @@ TEST(HealthRender, RendersEveryFieldOfTheCard)
         member(boot::kJsonSlotField, std::to_string(kProductionSlot)),
         member(boot::kJsonSlotContentField,
                quoted(boot::kJsonContentProduction)),
-        member(boot::kJsonUptimeField, std::to_string(kSampleUptimeMs)),
+        member(boot::kJsonUptimeField, std::to_string(kSampleUptime.value())),
         member(boot::kJsonWifiField, boot::kJsonTrue),
         member(boot::kJsonWifiStateField,
                quoted(boot::kJsonWifiStateConnected)),
@@ -188,6 +192,21 @@ TEST(HealthRender, RendersEveryFieldOfTheCard)
     appendIdleRadio(members);
     const std::string expected = object(members);
     EXPECT_EQ(boot::renderHealth(healthyReport(), sampleBuild()), expected);
+}
+
+/// The uptime of the card is whole past 2^32 ms, where 32 bits would wrap.
+// uses-cert: stamp GOLD 5FF5-59DB-D5D9-BC32
+TEST(HealthRender, TheUptimeIsWholePastThirtyTwoBits)
+{
+    const core::Delay<core::ms> uptime =
+        core::Delay<core::ms>{std::numeric_limits<std::uint32_t>::max()} +
+        kSampleUptime;
+    boot::HealthReport report = healthyReport();
+    report.snapshot.uptime = at(uptime);
+    const std::string card = boot::renderHealth(report, sampleBuild());
+    EXPECT_NE(card.find(member(boot::kJsonUptimeField,
+                               std::to_string(uptime.value()))),
+              std::string::npos);
 }
 
 /// A failed write of the boot history is reported as failed.

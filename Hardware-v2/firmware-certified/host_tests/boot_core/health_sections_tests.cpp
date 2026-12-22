@@ -1,9 +1,11 @@
-// uses-cert: stamp-file GOLD 5456-676E-8682-CE65
+// uses-cert: stamp-file GOLD 1656-1687-69E2-1B5B
 /// @file
 /// Host tests of the sections the chapters add to the health card.
 
 #include <array>
 #include <cstddef>
+#include <cstdint>
+#include <limits>
 #include <optional>
 #include <string>
 #include <string_view>
@@ -19,6 +21,7 @@
 #include "boot/health_section_constants.hpp"
 #include "boot/health_sections.hpp"
 #include "boot/json_constants.hpp"
+#include "boot/json_writer.hpp"
 #include "fakes.hpp"
 #include "fakes_io.hpp"
 #include "health_sections_test_constants.hpp"
@@ -143,6 +146,131 @@ std::vector<const boot::IHealthSection*> pointersTo(
         list.push_back(&section);
     }
     return list;
+}
+
+/// A string value of exactly the longest allowed length.
+// uses-cert: stamp GOLD 4C2E-EBBC-4BD3-FD33
+std::string longestValue()
+{
+    return "\"" + std::string(boot::kMaxHealthSectionBytes - 2, 'a') + "\"";
+}
+
+/// A text of the given length whose every character must be escaped.
+// uses-cert: stamp GOLD 0999-360E-3A7C-5302
+std::string quotes(std::size_t length)
+{
+    return std::string(length, '"');
+}
+
+/// The radio facts with the longest texts and numbers.
+// uses-cert: stamp GOLD 1EC4-A61C-3A41-A119
+boot::RadioHealth longestRadio()
+{
+    boot::LinkInfo link{};
+    link.rssi = std::numeric_limits<std::int8_t>::min();
+    link.channel = std::numeric_limits<std::uint8_t>::max();
+    const boot::RoamStats roam{std::numeric_limits<std::uint32_t>::max(),
+                               boot::BootError::ScanFailed};
+    return {link, roam, boot::BleStatus::TransportFailed};
+}
+
+/// The report whose card is the longest.
+// uses-cert: stamp GOLD CCC0-EDEB-2F5A-EC20
+boot::HealthReport longestReport()
+{
+    boot::HealthReport report{};
+    report.snapshot.uptime = core::Instant<core::ms>{core::Delay<core::ms>{
+        std::numeric_limits<std::int64_t>::max()}};
+    report.snapshot.historyWrite = boot::HistoryHealth::WriteFailed;
+    report.reset = boot::ResetKind::DeepSleep;
+    report.abnormalCount = std::numeric_limits<std::uint8_t>::max();
+    report.historyError = boot::HistoryError::WriteFailed;
+    report.slot.index = std::numeric_limits<std::uint8_t>::max();
+    report.slot.content = boot::SlotContent::Production;
+    report.radio = longestRadio();
+    return report;
+}
+
+/// The identity whose app members are the longest.
+// uses-cert: stamp GOLD 0E4F-E7CA-8489-45CE
+boot::AppIdentity longestIdentity()
+{
+    boot::AppIdentity identity{};
+    identity.eui64.emplace();
+    identity.eui64->fill(1);
+    identity.image.version = quotes(boot::kMaxHealthImageVersionBytes);
+    identity.image.elfSha.emplace();
+    return identity;
+}
+
+/// As many sections as allowed, with the longest names, which need
+/// escaping, and the longest value.
+// uses-cert: stamp GOLD 1D91-DB38-C15A-A376
+std::vector<FakeSection> longestSections()
+{
+    std::vector<FakeSection> sections;
+    for (std::size_t index = 0; index < boot::kMaxHealthSections; ++index) {
+        std::string name = quotes(boot::kMaxHealthSectionNameBytes - 1);
+        name += static_cast<char>('a' + index);
+        sections.emplace_back(name, longestValue());
+    }
+    return sections;
+}
+
+/// The members of the sections as the card must write them.
+// uses-cert: stamp GOLD 69DB-5261-B959-EC8E
+std::string membersOf(const std::vector<FakeSection>& sections)
+{
+    std::string members;
+    for (const FakeSection& section : sections) {
+        members += "," + boot::quoteJsonText(section.name()) + ":" +
+                   section.renderValue().value_or(boot::kJsonNull);
+    }
+    return members;
+}
+
+/// Whether the reader accepts the value as a member of an object.
+// uses-cert: stamp GOLD 6125-34CD-E352-4AD4
+bool isJsonValue(const std::string& value)
+{
+    const std::string object = "{\"v\":" + value + "}";
+    return api::JsonReader::parse(object).has_value();
+}
+
+/// The longest card with the app members and no section.
+// uses-cert: stamp GOLD 8117-59C9-6689-066E
+std::string longestAppCard()
+{
+    return boot::renderHealth(longestReport(),
+                              {quotes(boot::kMaxHealthFirmwareBytes)},
+                              longestIdentity());
+}
+
+/// Two sections of the longest value on a card filled, through the
+/// firmware name, until only the first fits, plus the extra bytes.
+// uses-cert: stamp GOLD A5A2-04C3-05C7-127D
+std::string crowdedCard(std::size_t extra,
+                        const std::vector<FakeSection>& sections)
+{
+    const std::size_t taken =
+        boot::renderHealth(boot::HealthReport{}, {""}).size() +
+        membersOf({sections.front()}).size() +
+        boot::kMaxHealthNullMemberBytes;
+    const boot::BuildInfo build{
+        std::string(boot::kMaxHealthBodyBytes - taken + extra, 'x')};
+    const auto list = pointersTo(sections);
+    const auto accepted = boot::HealthSections::create(list);
+    EXPECT_TRUE(accepted.has_value());
+    return boot::renderHealth(boot::HealthReport{}, build,
+                              accepted.value_or(boot::HealthSections{}));
+}
+
+/// Two sections with the longest value.
+// uses-cert: stamp GOLD E642-452B-0DB1-933C
+std::vector<FakeSection> twoLongSections()
+{
+    return {FakeSection{boot_test::kFirstSection, longestValue()},
+            FakeSection{boot_test::kSecondSection, longestValue()}};
 }
 
 }  // namespace
@@ -306,4 +434,82 @@ TEST(HealthSectionsTest, EndpointWithIdentityAnswersWithTheSections)
     EXPECT_EQ(response.body,
               boot::renderHealth(health.report(), sampleBuild(),
                                  identity.identity(), *sections));
+}
+
+/// The longest name is accepted, one byte more is refused.
+// uses-cert: stamp GOLD 355A-452A-1C25-9A8A
+TEST(HealthSectionsTest, RefusesATooLongName)
+{
+    const std::string longest(boot::kMaxHealthSectionNameBytes, 'n');
+    const FakeSection fits{longest, std::nullopt};
+    const FakeSection over{longest + "n", std::nullopt};
+    const std::array<const boot::IHealthSection*, 1> accepted{&fits};
+    const std::array<const boot::IHealthSection*, 1> refused{&over};
+    EXPECT_EQ(refusal(accepted), std::nullopt);
+    EXPECT_EQ(refusal(refused), boot::HealthSectionError::NameTooLong);
+}
+
+/// The longest card and app members stay within their shares of the limit.
+// uses-cert: stamp GOLD 056E-C7E2-8805-5891
+TEST(HealthSectionsTest, LongestCardFitsItsShare)
+{
+    const std::string card = boot::renderHealth(
+        longestReport(), {quotes(boot::kMaxHealthFirmwareBytes)});
+    const std::string app = longestAppCard();
+    EXPECT_LE(card.size(), boot::kMaxHealthCardBytes);
+    EXPECT_LE(app.size() - card.size(), boot::kMaxHealthAppBytes);
+}
+
+/// The worst case of all: every section is written whole, within the limit.
+/// The body is over the limit of api::JsonReader, so its validity is shown
+/// by parts: the card parses, each value parses, and the body is exactly
+/// the card followed by the members.
+// uses-cert: stamp GOLD FE7B-B5F3-E316-6966
+TEST(HealthSectionsTest, LongestBodyKeepsEverySectionWhole)
+{
+    const auto sections = longestSections();
+    const auto list = pointersTo(sections);
+    const auto accepted = boot::HealthSections::create(list);
+    ASSERT_TRUE(accepted.has_value());
+
+    const std::string body = boot::renderHealth(
+        longestReport(), {quotes(boot::kMaxHealthFirmwareBytes)},
+        longestIdentity(), *accepted);
+
+    std::string card = longestAppCard();
+    EXPECT_TRUE(api::JsonReader::parse(card).has_value()) << card;
+    EXPECT_TRUE(isJsonValue(longestValue()));
+    card.pop_back();
+    EXPECT_EQ(body, card + membersOf(sections) + "}");
+    EXPECT_LE(body.size(), boot::kMaxHealthBodyBytes);
+}
+
+/// A section that would pass the limit is null, never cut.
+// uses-cert: stamp GOLD 93FA-77D4-A35D-661D
+TEST(HealthSectionsTest, SectionPastTheBodyLimitIsNull)
+{
+    const auto sections = twoLongSections();
+
+    const std::string body = crowdedCard(0, sections);
+
+    const std::string expected =
+        membersOf({sections.front()}) +
+        appended(boot_test::kSecondSection, boot::kJsonNull) + "}";
+    EXPECT_TRUE(body.ends_with(expected));
+    EXPECT_LE(body.size(), boot::kMaxHealthBodyBytes);
+}
+
+/// One byte more on the card and the first section no longer fits.
+// uses-cert: stamp GOLD AB57-D564-7BD3-617E
+TEST(HealthSectionsTest, LimitKeepsRoomForTheLaterSections)
+{
+    const auto sections = twoLongSections();
+
+    const std::string body = crowdedCard(1, sections);
+
+    EXPECT_TRUE(body.ends_with(
+        appended(boot_test::kFirstSection, boot::kJsonNull) +
+        membersOf({sections.back()}) + "}"))
+        << body.size();
+    EXPECT_LE(body.size(), boot::kMaxHealthBodyBytes);
 }

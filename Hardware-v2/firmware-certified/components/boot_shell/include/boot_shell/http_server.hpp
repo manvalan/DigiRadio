@@ -1,9 +1,10 @@
-// uses-cert: stamp-file GOLD B177-744F-6000-8BBA
+// uses-cert: stamp-file GOLD 6918-3202-10A5-D6D9
 /// @file
 /// The HTTP server of the boot path: the boot routes, and the rule for
 /// when the server counts as responding.
 #pragma once
 
+#include <atomic>
 #include <expected>
 #include <string_view>
 
@@ -41,7 +42,7 @@ struct ServerEndpoints {
 };
 
 /// Serves the health, upload and recovery routes on the boot port.
-// uses-cert: stamp GOLD 7DA9-C347-1B3A-5F49
+// uses-cert: stamp GOLD BC9B-1EB1-66B7-1C18
 class HttpServer final : public boot::IHttpListener {
 public:
     /// Serves the endpoints through the HTTP seam, which must outlive the
@@ -64,7 +65,10 @@ private:
     UploadRoute uploadRoute_;
     EndpointRoute maintenanceRoute_;
     BtRoutes btRoutes_;
-    bool listening_ = false;
+    /// Written by the starting task, read by the server and confirm tasks.
+    /// Relaxed: a reader that sees it uses only the atomic flags of the
+    /// routes, built before any of those tasks asks.
+    std::atomic<bool> listening_ = false;
 };
 
 }  // namespace boot_shell

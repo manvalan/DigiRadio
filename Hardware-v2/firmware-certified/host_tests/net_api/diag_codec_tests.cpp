@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A796-9B0E-6A8D-F628
+// uses-cert: stamp-file GOLD E817-AE2E-3A8B-A007
 /// @file
 /// The exact body of GET /api/diag.
 
@@ -105,6 +105,17 @@ TEST(DiagCodecTest, UnreadFiguresAreLeftOut)
               R"({"ok":false,"passed":0,"failed":0,"skipped":0,)"
               R"("serial":"unknown",)"
               R"("firmware":{},"checks":[],"system":{}})");
+}
+
+/// A blank EEPROM gives the unknown serial, as in the health card.
+// uses-cert: stamp GOLD C43E-9004-E493-6DB1
+TEST(DiagCodecTest, ShowsABlankEuiAsUnknown)
+{
+    api::DiagReport report = reportOf({});
+    report.eui64 = api_test::kErasedDiagEui;
+
+    EXPECT_NE(api::serializeDiag(report).find(R"("serial":"unknown")"),
+              std::string::npos);
 }
 
 /// A detail with quotes and control characters stays valid JSON.
