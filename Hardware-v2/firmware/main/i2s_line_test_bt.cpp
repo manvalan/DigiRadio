@@ -35,6 +35,7 @@
 #include "freertos/FreeRTOS.h"
 #include "freertos/event_groups.h"
 #include "freertos/task.h"
+#include "nvs.h"
 
 #include <array>
 #include <atomic>
@@ -260,6 +261,8 @@ struct PcmStats {
 };
 
 EventGroupHandle_t gEvents = nullptr;
+/** Settings found at the start, readable through /api/i2s/result. */
+char gFound[160] = "";
 PcmStats gPcm;
 std::atomic<std::uint32_t> gSinkRate{44100};
 std::atomic<bool> gSrcTone{false};
@@ -615,7 +618,9 @@ struct BtSettings {
     return sent && at.reboot() && at.query("AT+MODCFG", "MODCFG") == mod;
 }
 
-void restore(Bt1058At& at, const BtSettings& was, const std::string& espMac)
+/** Puts name, MODCFG, AUXCFG, I2SCFG back and drops the ESP32 pairing;
+ *  true once the module reads back exactly the values given. */
+[[nodiscard]] bool restore(Bt1058At& at, const BtSettings& was, const std::string& espMac)
 {
     (void)at.command("AT+PLIST=" + espMac);
     const bool same = at.query("AT+MODCFG", "MODCFG") == was.mod
@@ -625,17 +630,94 @@ void restore(Bt1058At& at, const BtSettings& was, const std::string& espMac)
     if (!sameName && !was.name.empty()) {
         (void)at.command("AT+NAME=" + was.name);
     }
-    if (same || was.mod.empty()) {
-        at.note(at.query("AT+NAME", "NAME") == was.name
-                    ? "impostazioni e nome BT1058 come all'inizio\n"
-                    : "ATTENZIONE: nome BT1058 diverso da quello iniziale\n");
-        return;
+    if (!same) {
+        (void)at.command("AT+MODCFG=" + was.mod);
+        (void)at.command("AT+AUXCFG=" + was.aux);
+        (void)at.command("AT+I2SCFG=" + was.i2s);
+        (void)at.reboot();
     }
-    (void)at.command("AT+MODCFG=" + was.mod);
-    (void)at.command("AT+AUXCFG=" + was.aux);
-    (void)at.command("AT+I2SCFG=" + was.i2s);
-    at.note(at.reboot() ? "impostazioni BT1058 rimesse come all'inizio\n"
-                        : "ATTENZIONE: BT1058 non risponde dopo il ripristino\n");
+    const bool ok = at.query("AT+NAME", "NAME") == was.name
+                    && at.query("AT+MODCFG", "MODCFG") == was.mod
+                    && at.query("AT+AUXCFG", "AUXCFG") == was.aux
+                    && at.query("AT+I2SCFG", "I2SCFG") == was.i2s;
+    at.note(ok ? "impostazioni e nome BT1058 come all'inizio (riletti)\n"
+               : "ATTENZIONE: il BT1058 non rilegge i valori iniziali\n");
+    return ok;
+}
+
+// The starting values live in the NVS of the board (namespace of this
+// image only, never read by the safe firmware) from before the first change
+// until they are read back after the restore. A test that stops half way
+// leaves them there, and the next /api/i2s/run or /api/bt/restore puts the
+// module back first.
+constexpr char kNvsNs[] = "i2s_bt1058";
+constexpr char kKeys[4][8] = {"name", "mod", "aux", "i2s"};
+
+[[nodiscard]] bool saveStart(const BtSettings& was)
+{
+    nvs_handle_t h = 0;
+    if (nvs_open(kNvsNs, NVS_READWRITE, &h) != ESP_OK) {
+        return false;
+    }
+    const std::string* v[4] = {&was.name, &was.mod, &was.aux, &was.i2s};
+    bool ok = true;
+    for (int i = 0; i < 4; ++i) {
+        ok = ok && nvs_set_str(h, kKeys[i], v[i]->c_str()) == ESP_OK;
+    }
+    ok = ok && nvs_commit(h) == ESP_OK;
+    nvs_close(h);
+    return ok;
+}
+
+[[nodiscard]] bool loadStart(BtSettings& was)
+{
+    nvs_handle_t h = 0;
+    if (nvs_open(kNvsNs, NVS_READONLY, &h) != ESP_OK) {
+        return false;
+    }
+    std::string* v[4] = {&was.name, &was.mod, &was.aux, &was.i2s};
+    bool ok = true;
+    for (int i = 0; i < 4 && ok; ++i) {
+        char buf[64] = {};
+        std::size_t len = sizeof(buf);
+        ok = nvs_get_str(h, kKeys[i], buf, &len) == ESP_OK;
+        *v[i] = buf;
+    }
+    nvs_close(h);
+    return ok && !was.mod.empty();
+}
+
+void clearStart()
+{
+    nvs_handle_t h = 0;
+    if (nvs_open(kNvsNs, NVS_READWRITE, &h) == ESP_OK) {
+        (void)nvs_erase_all(h);
+        (void)nvs_commit(h);
+        nvs_close(h);
+    }
+}
+
+[[nodiscard]] std::string espBtMac()
+{
+    std::uint8_t mine[6] = {};
+    (void)esp_read_mac(mine, ESP_MAC_BT);
+    return macHex(mine);
+}
+
+/** A record left by an interrupted run: restore it, clear it once read back. */
+[[nodiscard]] bool restorePending(Bt1058At& at)
+{
+    BtSettings left;
+    if (!loadStart(left)) {
+        return true;
+    }
+    at.note("trovati i valori di una prova interrotta, li rimetto: nome " + left.name
+            + ", MODCFG " + left.mod + ", AUXCFG " + left.aux + ", I2SCFG " + left.i2s + "\n");
+    if (!restore(at, left, espBtMac())) {
+        return false;
+    }
+    clearStart();
+    return true;
 }
 
 void btLines(std::vector<LineVerdict>& out)
@@ -645,16 +727,36 @@ void btLines(std::vector<LineVerdict>& out)
         out.push_back({"4-5 BT1058", LineResult::Fail, "il BT1058 non risponde agli AT\n" + at.log()});
         return;
     }
+    if (!restorePending(at)) {
+        out.push_back({"4-5 BT1058", LineResult::Skip,
+                       "ripristino di una prova interrotta non riuscito: nessun'altra modifica\n"
+                           + at.log()});
+        return;
+    }
     const BtSettings was{at.query("AT+NAME", "NAME"), at.query("AT+MODCFG", "MODCFG"),
                          at.query("AT+AUXCFG", "AUXCFG"), at.query("AT+I2SCFG", "I2SCFG")};
-    at.note("trovato: nome " + was.name + ", MODCFG " + was.mod + ", AUXCFG " + was.aux
-            + ", I2SCFG " + was.i2s + "\n");
+    const std::string found = "nome " + was.name + ", MODCFG " + was.mod + ", AUXCFG "
+                              + was.aux + ", I2SCFG " + was.i2s;
+    at.note("trovato: " + found + "\n");
+    std::snprintf(gFound, sizeof(gFound), "BT1058 prima della prova: %s", found.c_str());
+    if (was.name.empty() || was.mod.empty() || was.aux.empty() || was.i2s.empty()) {
+        // Without every starting value nothing could be put back: no change.
+        out.push_back({"4-5 BT1058", LineResult::Skip,
+                       "impostazioni iniziali non lette tutte, il BT1058 non viene toccato\n"
+                           + at.log()});
+        return;
+    }
+    if (!saveStart(was)) {
+        out.push_back({"4-5 BT1058", LineResult::Skip,
+                       "valori iniziali non salvati in NVS: il BT1058 non viene toccato\n"
+                           + at.log()});
+        return;
+    }
     esp_bd_addr_t bt = {};
     std::string btHex;
-    std::uint8_t mine[6] = {};
-    (void)esp_read_mac(mine, ESP_MAC_BT);
-    const std::string espMac = macHex(mine);
+    const std::string espMac = espBtMac();
     if (!parseMac(at.query("AT+ADDR", "ADDR"), bt, btHex) || !btUp(at)) {
+        clearStart();  // nothing was changed yet
         out.push_back({"4-5 BT1058", LineResult::Fail, "indirizzo BT1058 o Bluetooth ESP32\n" + at.log()});
         return;
     }
@@ -673,7 +775,9 @@ void btLines(std::vector<LineVerdict>& out)
     }
     (void)esp_bt_gap_remove_bond_device(bt);
     btDown();
-    restore(at, was, espMac);
+    if (restore(at, was, espMac)) {
+        clearStart();
+    }
     // The AT transcript goes with the last BT line, for whoever reads a FAIL.
     out.back().detail += "\nregistro AT del BT1058:\n" + at.log();
 }
@@ -784,6 +888,27 @@ void lineToslink(std::vector<LineVerdict>& out)
 }
 
 } // namespace
+
+std::string restoreBt1058()
+{
+    Bt1058At at;
+    if (!at.powerUp()) {
+        return "il BT1058 non risponde agli AT\n" + at.log();
+    }
+    BtSettings left;
+    if (!loadStart(left)) {
+        return "nessun valore salvato: niente da rimettere\n";
+    }
+    const bool ok = restorePending(at);
+    return std::string(ok ? "BT1058 rimesso come prima della prova\n"
+                          : "ripristino NON riuscito, valori lasciati in NVS\n")
+           + at.log();
+}
+
+const char* btSettingsFound()
+{
+    return gFound;
+}
 
 std::string scanNearby(bool viaBt1058)
 {

@@ -46,6 +46,7 @@
 #include "nvs_flash.h"
 
 #include <array>
+#include <atomic>
 #include <cstdarg>
 #include <cstdint>
 #include <cstdio>
@@ -70,7 +71,7 @@ bool gAnalogOn = false;
  *  test needs a boot where the analog side was never switched on. */
 bool gAnalogEverOn = false;
 /** The I2S line test owns the analog side and the audio pins while it runs. */
-bool gI2sRunning = false;
+std::atomic<bool> gI2sRunning{false};
 
 void holdAnalogOff()
 {
@@ -1249,7 +1250,7 @@ esp_err_t handleMemU7Result(httpd_req_t* req) { return handleText(req, gU7Log); 
 
 #if CONFIG_DIGIRADIO_I2S_TEST
 std::string gI2sLog = "not run";
-bool gI2sRan = false;
+std::atomic<bool> gI2sRan{false};
 
 void i2sTask(void* /*arg*/)
 {
@@ -1288,7 +1289,15 @@ esp_err_t handleI2sRun(httpd_req_t* req)
     return httpd_resp_sendstr(req, "started, read /api/i2s/result in about 2 minutes");
 }
 
-esp_err_t handleI2sResult(httpd_req_t* req) { return handleText(req, gI2sLog); }
+esp_err_t handleI2sResult(httpd_req_t* req)
+{
+    // While running, the BT1058 settings found at the start come first: if
+    // the test stops half way they are what to put back by hand.
+    if (gI2sRunning.load()) {
+        return handleText(req, std::string(i2s_line_test::btSettingsFound()) + "\n" + gI2sLog);
+    }
+    return handleText(req, gI2sLog);
+}
 
 std::string gScanLog = "not run";
 bool gScanBt1058 = false;
@@ -1328,6 +1337,34 @@ esp_err_t handleBtScan(httpd_req_t* req)
 }
 
 esp_err_t handleBtScanResult(httpd_req_t* req) { return handleText(req, gScanLog); }
+
+void btRestoreTask(void* /*arg*/)
+{
+    gScanLog = "restoring the BT1058 (about 30 s)\n";
+    gScanLog = i2s_line_test::restoreBt1058();
+    ESP_LOGI(kTag, "BT1058 restore:\n%s", gScanLog.c_str());
+    gLongBusy = false;
+    vTaskDelete(nullptr);
+}
+
+/**
+ * GET /api/bt/restore — after an interrupted /api/i2s/run: puts the BT1058
+ * name, MODCFG, AUXCFG and I2SCFG back to the values saved in NVS before
+ * the test changed them. Analog side on by hand first. Result in
+ * /api/bt/scan/result. (/api/i2s/run also does this first by itself.)
+ */
+esp_err_t handleBtRestore(httpd_req_t* req)
+{
+    if (gLongBusy || gBtBusy || gI2sRunning) {
+        return httpd_resp_sendstr(req, "busy");
+    }
+    if (!gAnalogOn) {
+        return httpd_resp_send_err(req, HTTPD_400_BAD_REQUEST, "needs the analog side on");
+    }
+    gLongBusy = true;
+    (void)xTaskCreate(btRestoreTask, "bt_restore", 8192, nullptr, 4, nullptr);
+    return httpd_resp_sendstr(req, "started, read /api/bt/scan/result");
+}
 #endif
 #endif
 
@@ -1938,6 +1975,7 @@ void startServer()
         {.uri = "/api/i2s/result", .method = HTTP_GET, .handler = &handleI2sResult, .user_ctx = nullptr},
         {.uri = "/api/bt/scan", .method = HTTP_GET, .handler = &handleBtScan, .user_ctx = nullptr},
         {.uri = "/api/bt/scan/result", .method = HTTP_GET, .handler = &handleBtScanResult, .user_ctx = nullptr},
+        {.uri = "/api/bt/restore", .method = HTTP_GET, .handler = &handleBtRestore, .user_ctx = nullptr},
 #endif
     };
     for (const auto& u : pinExtra) {

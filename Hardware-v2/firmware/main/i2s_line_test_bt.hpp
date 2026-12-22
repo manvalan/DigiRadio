@@ -33,4 +33,17 @@ void lineBtAndToslink(std::vector<LineVerdict>& out);
  */
 [[nodiscard]] std::string scanNearby(bool viaBt1058);
 
+/**
+ * While the test runs: the BT1058 settings found before any change (name,
+ * MODCFG, AUXCFG, I2SCFG), so they can be put back by hand if the test
+ * stops half way. Empty until they are read.
+ */
+[[nodiscard]] const char* btSettingsFound();
+
+/**
+ * Puts the BT1058 back to the values an interrupted /api/i2s/run saved in
+ * NVS before changing them (analog side must be on), then forgets them.
+ */
+[[nodiscard]] std::string restoreBt1058();
+
 } // namespace i2s_line_test
