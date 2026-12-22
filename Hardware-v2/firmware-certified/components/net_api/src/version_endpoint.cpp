@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 863A-BAC4-315D-D58E
+// uses-cert: stamp-file GOLD 8DB3-2D49-2530-129E
 /// @file
 /// The version route: gate, two port reads, answer.
 
@@ -24,7 +24,7 @@ boot::HttpResponse VersionEndpoint::handle(const boot::HttpRequest& request)
     return okResponse(serializeVersion(*answer, featuresOf(kRouteGroups)));
 }
 
-// uses-cert: stamp GOLD B9B2-4687-3343-96D6
+// uses-cert: stamp GOLD CC6F-F08F-CBBF-36A8
 std::expected<VersionAnswer, PortFailure> VersionEndpoint::read() const
 {
     const auto image = ports_.image.current();
@@ -43,7 +43,8 @@ std::expected<VersionAnswer, PortFailure> VersionEndpoint::read() const
     if (!trial) {
         return std::unexpected(trial.error());
     }
-    return VersionAnswer{*image, *address, *safeAp, *trial};
+    return VersionAnswer{*image, *address, *safeAp, *trial,
+                         ports_.site.outcome()};
 }
 
 std::expected<std::optional<TrialProgressView>, PortFailure>

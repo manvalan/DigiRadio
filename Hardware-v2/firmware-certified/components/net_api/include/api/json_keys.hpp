@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8A32-3370-F2D9-A77A
+// uses-cert: stamp-file GOLD 351A-0DA5-D1C8-9600
 /// @file
 /// Member names and tokens of the app contract, taken from the legacy
 /// firmware.
@@ -249,6 +249,7 @@ constexpr std::string_view kSafeAp = "safe_ap";
 constexpr std::string_view kTrialAudioS = "trial_audio_s";
 constexpr std::string_view kTrialRequiredS = "trial_required_s";
 constexpr std::string_view kChecksPending = "checks_pending";
+constexpr std::string_view kSiteApproval = "site_approval";
 constexpr std::string_view kFeatures = "features";
 
 }  // namespace api::keys
@@ -257,6 +258,12 @@ namespace api::tokens {
 
 /// The application slots, as the version answer names them.
 constexpr std::string_view kOta0 = "ota_0";
+/// What the release site last answered.
+constexpr std::string_view kNotChecked = "not_checked";
+constexpr std::string_view kApproved = "approved";
+constexpr std::string_view kNotListed = "not_listed";
+constexpr std::string_view kUnreachable = "unreachable";
+constexpr std::string_view kInvalid = "invalid";
 constexpr std::string_view kOta1 = "ota_1";
 
 /// Value of "status" in an answer that reports a failure.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E4E1-D5A0-1429-8849
+// uses-cert: stamp-file GOLD 081C-10F5-9A3D-999E
 /// @file
 /// GET /api/system/version over fake ports.
 #include <gtest/gtest.h>
@@ -28,14 +28,16 @@ const std::string kNoTrial =
 /// The member that names the safe access point.
 const std::string kSafeAp = R"("safe_ap":"DigiRadio-SAFE-0A9F",)";
 
-// uses-cert: stamp GOLD 60AC-DAE5-9451-87FE
+// uses-cert: stamp GOLD D9F2-8644-4F29-5188
 struct Rig {
     api_test::FakeRunningImage image;
     api_test::FakeStationAddress station;
     api_test::FakeCommandGate gate;
     api_test::FakeSafeApName safeAp;
     api_test::FakeTrialProgress trial;
-    api::VersionEndpoint endpoint{{image, station, gate, safeAp, trial}};
+    api_test::FakeSiteApprovalStatus site;
+    api::VersionEndpoint endpoint{
+        {image, station, gate, safeAp, trial, site}};
 
     // uses-cert: stamp GOLD CB1E-A972-0BB4-9DAD
     boot::HttpResponse get()
@@ -44,14 +46,16 @@ struct Rig {
     }
 };
 
-// uses-cert: stamp GOLD 30B5-7B57-4D4D-BB62
+// uses-cert: stamp GOLD D5B1-308F-2ABA-4800
 std::string bodyWith(const std::string& middle,
-                     const std::string& progress = kNoTrial)
+                     const std::string& progress = kNoTrial,
+                     std::string_view site = "not_checked")
 {
     return R"({"board":"digiradio-v2","project":"digiradio_certified",)"
            R"("version":"1.2.0","sha256":")" +
            std::string(api_test::kDigestHex) + "\"," + middle + kSafeAp +
-           progress + std::string(kFeatureList);
+           progress + R"("site_approval":")" + std::string(site) + "\"," +
+           std::string(kFeatureList);
 }
 
 }  // namespace
@@ -158,4 +162,26 @@ TEST(VersionEndpoint, OnlyGetIsServed)
         api_test::expectNotServed(rig.endpoint, method);
     }
     EXPECT_EQ(rig.image.reads.count, 0U);
+}
+
+// uses-cert: stamp GOLD 4112-A70A-01E8-CDA6
+TEST(VersionEndpoint, SaysWhatTheSiteAnswered)
+{
+    using api::SiteApprovalOutcome;
+    const std::pair<SiteApprovalOutcome, std::string_view> rows[] = {
+        {SiteApprovalOutcome::NotChecked, "not_checked"},
+        {SiteApprovalOutcome::Approved, "approved"},
+        {SiteApprovalOutcome::NotListed, "not_listed"},
+        {SiteApprovalOutcome::SiteUnreachable, "unreachable"},
+        {SiteApprovalOutcome::ManifestInvalid, "invalid"}};
+
+    for (const auto& [outcome, word] : rows) {
+        Rig rig;
+        rig.site.answer = outcome;
+
+        EXPECT_EQ(rig.get().body,
+                  bodyWith(R"("slot":"ota_0","trial":false,)"
+                           R"("ip":"192.168.1.20",)",
+                           kNoTrial, word));
+    }
 }

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4FE4-BEEB-D922-393C
+// uses-cert: stamp-file GOLD 886D-7CAF-5BE0-DA2B
 /// @file
 /// Writes the version answer.
 
@@ -18,6 +18,11 @@ namespace {
 /// Words of BootSlot, indexed by its value.
 constexpr auto kSlotWords =
     std::to_array<std::string_view>({tokens::kOta0, tokens::kOta1});
+
+/// Words of SiteApprovalOutcome, indexed by its value.
+constexpr auto kSiteWords = std::to_array<std::string_view>(
+    {tokens::kNotChecked, tokens::kApproved, tokens::kNotListed,
+     tokens::kUnreachable, tokens::kInvalid});
 
 /// The dotted text of an address.
 // uses-cert: stamp GOLD 4AE7-C99E-340F-3D5B
@@ -77,7 +82,7 @@ void addTrial(JsonBuilder& body,
 
 }  // namespace
 
-// uses-cert: stamp GOLD ADA5-4A3C-8EF1-A817
+// uses-cert: stamp GOLD 1633-23AD-42CB-D3F5
 std::string serializeVersion(const VersionAnswer& answer,
                              std::span<const std::string_view> features)
 {
@@ -86,6 +91,8 @@ std::string serializeVersion(const VersionAnswer& answer,
     addAddress(body, answer.address);
     body.addText(keys::kSafeAp, answer.safeAp.text());
     addTrial(body, answer.trial);
+    body.addText(keys::kSiteApproval,
+                 kSiteWords[std::to_underlying(answer.siteApproval)]);
     JsonArrayBuilder list;
     for (const std::string_view feature : features) {
         list.addText(feature);

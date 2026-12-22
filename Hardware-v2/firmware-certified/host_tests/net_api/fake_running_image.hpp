@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6E4A-779E-3B17-378B
+// uses-cert: stamp-file GOLD E567-9B3D-C9FE-0110
 /// @file
 /// The running image and the station address the version tests answer with.
 #pragma once
@@ -7,6 +7,7 @@
 
 #include "api/running_image.hpp"
 #include "api/safe_ap_name.hpp"
+#include "api/site_approval_status.hpp"
 #include "api/station_address.hpp"
 #include "api/trial_progress.hpp"
 #include "api_test_constants.hpp"
@@ -84,6 +85,21 @@ public:
     name() const override
     {
         reads.note();
+        return answer;
+    }
+};
+
+/// Answers the outcome the test chose.
+// uses-cert: stamp GOLD 88CD-E1A6-3F8B-3429
+class FakeSiteApprovalStatus final : public api::ISiteApprovalStatus {
+public:
+    /// What the port answers.
+    api::SiteApprovalOutcome answer = api::SiteApprovalOutcome::NotChecked;
+
+    /// The scripted outcome.
+    // uses-cert: stamp GOLD DFFC-EC6C-7055-5AE9
+    [[nodiscard]] api::SiteApprovalOutcome outcome() const noexcept override
+    {
         return answer;
     }
 };

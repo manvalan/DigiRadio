@@ -1,10 +1,11 @@
-// uses-cert: stamp-file GOLD C436-828D-CCCB-CA09
+// uses-cert: stamp-file GOLD D4A4-6813-01F2-4EB0
 /// @file
 /// GET /api/system/version: which image runs and what the radio serves.
 #pragma once
 
 #include "api/command_gate.hpp"
 #include "api/running_image.hpp"
+#include "api/site_approval_status.hpp"
 #include "api/version_codec.hpp"
 #include "api/station_address.hpp"
 #include "boot/endpoint.hpp"
@@ -12,7 +13,7 @@
 namespace api {
 
 /// What the version route reads; everything outlives the endpoint.
-// uses-cert: stamp GOLD C751-A38B-90DE-B3F8
+// uses-cert: stamp GOLD ECA4-4EBB-CAAF-1970
 struct VersionPorts {
     /// The running image.
     const IRunningImage& image;
@@ -24,11 +25,13 @@ struct VersionPorts {
     const ISafeAccessPointName& safeAp;
     /// The trial, read only while the image is on it.
     const ITrialProgress& trial;
+    /// What the release site last answered.
+    const ISiteApprovalStatus& site;
 };
 
 /// Read-only. The features are those of the route tables the server
 /// registers.
-// uses-cert: stamp GOLD 4A42-DE7F-7766-CC63
+// uses-cert: stamp GOLD 7F9B-B519-3C57-DDFD
 class VersionEndpoint final : public boot::IEndpoint {
 public:
     /// Serves the route over the ports.
