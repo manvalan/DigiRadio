@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0F20-31B6-B5DF-C9F8
+// uses-cert: stamp-file GOLD 838E-EA19-EE91-1774
 /// @file
 /// The tuners of the service.
 
@@ -25,36 +25,37 @@ bool isListed(const ServiceList& list, const DabServiceRef& wanted)
 
 }  // namespace
 
-// uses-cert: stamp GOLD E5AE-E497-770D-FA8D
+// uses-cert: stamp GOLD 3CCD-AA6E-D584-89A8
 RadioTuners::RadioTuners(SiTransport& transport,
                          const IBootStatus& boot,
-                         StcWaiter& stc) noexcept
-    : transport_(transport), boot_(boot), stc_(stc)
+                         StcWaiter& stc,
+                         const core::IMonotonicClock& clock) noexcept
+    : transport_(transport), boot_(boot), stc_(stc), clock_(clock)
 {
     forget();
 }
 
-// uses-cert: stamp GOLD 7982-4A30-7D34-EAC6
+// uses-cert: stamp GOLD F9CE-110E-16F4-BFE3
 void RadioTuners::forget() noexcept
 {
-    fm_.emplace(transport_, boot_, stc_);
+    fm_.emplace(transport_, boot_, stc_, clock_);
     dab_.emplace(transport_, boot_, stc_);
     playing_.reset();
 }
 
-// uses-cert: stamp GOLD 74D1-BC59-0C96-0583
-FmTuner& RadioTuners::fm() noexcept
+// uses-cert: stamp GOLD 4095-AD33-553D-CD89
+FmReceiver& RadioTuners::fm() noexcept
 {
     return *fm_;
 }
 
-// uses-cert: stamp GOLD A80E-19E5-F66E-904C
+// uses-cert: stamp GOLD 1120-C699-5943-4A4D
 DabTuner& RadioTuners::dab() noexcept
 {
     return *dab_;
 }
 
-// uses-cert: stamp GOLD DF1D-284B-A0F3-A5E9
+// uses-cert: stamp GOLD 9CD1-C2BF-F3A3-B22A
 RadioStatus RadioTuners::tuneDab(DabChannel channel,
                                 AntennaCapacitor capacitor)
 {
@@ -62,7 +63,7 @@ RadioStatus RadioTuners::tuneDab(DabChannel channel,
     return dab_->tune(channel, capacitor);
 }
 
-// uses-cert: stamp GOLD 195D-580C-0510-FF4C
+// uses-cert: stamp GOLD F651-E4F8-672B-6D07
 RadioStatus RadioTuners::startService(const DabServiceRef& service)
 {
     const auto list = dab_->serviceList();
@@ -77,7 +78,7 @@ RadioStatus RadioTuners::startService(const DabServiceRef& service)
         .transform([&] { playing_ = service; });
 }
 
-// uses-cert: stamp GOLD 7857-A779-A407-66E5
+// uses-cert: stamp GOLD 0F52-8D15-047E-28E3
 RadioStatus RadioTuners::stopService()
 {
     if (!playing_) {
@@ -86,13 +87,13 @@ RadioStatus RadioTuners::stopService()
     return dab_->stopService(*playing_).transform([&] { playing_.reset(); });
 }
 
-// uses-cert: stamp GOLD F5B6-29F2-23DA-2330
+// uses-cert: stamp GOLD 254A-0AE9-E84D-8CDE
 std::optional<ServiceList> RadioTuners::services() const noexcept
 {
     return dab_->serviceList();
 }
 
-// uses-cert: stamp GOLD D9F1-22AA-C435-E55F
+// uses-cert: stamp GOLD 4FB9-816D-7B52-8F4D
 Listening RadioTuners::listening() const noexcept
 {
     Listening now;
@@ -105,7 +106,7 @@ Listening RadioTuners::listening() const noexcept
     return now;
 }
 
-// uses-cert: stamp GOLD 2681-1D3B-D706-5E5D
+// uses-cert: stamp GOLD 032F-7168-3BA5-A6FE
 void RadioTuners::addFm(Listening& now) const noexcept
 {
     now.band = Band::Fm;
@@ -117,7 +118,7 @@ void RadioTuners::addFm(Listening& now) const noexcept
     }
 }
 
-// uses-cert: stamp GOLD 47B2-DCAB-8C82-D6D3
+// uses-cert: stamp GOLD 9E68-8721-1A84-DAF1
 void RadioTuners::addDab(Listening& now) const noexcept
 {
     now.band = Band::Dab;
@@ -131,7 +132,7 @@ void RadioTuners::addDab(Listening& now) const noexcept
     }
 }
 
-// uses-cert: stamp GOLD 17BC-CED0-C76A-691F
+// uses-cert: stamp GOLD 673E-7AEB-7227-C813
 void RadioTuners::addReadings(RadioHealth& readings) const noexcept
 {
     readings.fm = fm_->signal();

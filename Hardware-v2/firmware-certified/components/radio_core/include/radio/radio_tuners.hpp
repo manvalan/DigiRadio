@@ -1,13 +1,14 @@
-// uses-cert: stamp-file GOLD F0E9-5446-38B9-1A51
+// uses-cert: stamp-file GOLD 1264-3B2D-4D6B-57A6
 /// @file
 /// The two tuners of the service, forgotten whenever the chip restarts.
 #pragma once
 
 #include <optional>
 
+#include "core/monotonic_clock.hpp"
 #include "radio/boot_status.hpp"
 #include "radio/dab_tuner.hpp"
-#include "radio/fm_tuner.hpp"
+#include "radio/fm_receiver.hpp"
 #include "radio/listening.hpp"
 #include "radio/radio_health.hpp"
 #include "radio/si_transport.hpp"
@@ -15,20 +16,21 @@
 
 namespace radio {
 
-/// Owner of the FM and DAB tuners. About 4 KB: keep it static.
-// uses-cert: stamp GOLD 2E60-BCC8-AA81-55C2
+/// Owner of the FM receiver and the DAB tuner. About 5 KB: keep it static.
+// uses-cert: stamp GOLD 5235-A330-6887-C745
 class RadioTuners {
 public:
     /// The references must outlive the tuners.
     RadioTuners(SiTransport& transport,
                 const IBootStatus& boot,
-                StcWaiter& stc) noexcept;
+                StcWaiter& stc,
+                const core::IMonotonicClock& clock) noexcept;
 
     /// Drops every measure and list: the chip has lost them.
     void forget() noexcept;
 
     /// The FM side.
-    [[nodiscard]] FmTuner& fm() noexcept;
+    [[nodiscard]] FmReceiver& fm() noexcept;
 
     /// The DAB side.
     [[nodiscard]] DabTuner& dab() noexcept;
@@ -65,7 +67,8 @@ private:
     SiTransport& transport_;
     const IBootStatus& boot_;
     StcWaiter& stc_;
-    std::optional<FmTuner> fm_;
+    const core::IMonotonicClock& clock_;
+    std::optional<FmReceiver> fm_;
     std::optional<DabTuner> dab_;
     std::optional<DabServiceRef> playing_;
 };

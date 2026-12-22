@@ -47,6 +47,7 @@ idf_component_register(
          "src/rds_decoder.cpp"
          "src/rds_reader.cpp"
          "src/rds_session.cpp"
+         "src/fm_receiver.cpp"
          "src/post_boot_plan.cpp" "src/post_boot_configurator.cpp"
     INCLUDE_DIRS "include"
     REQUIRES platform_core core)
