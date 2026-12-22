@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 48B3-CD4A-C4F0-E590
+// uses-cert: stamp-file GOLD 4A98-649F-0242-5B5A
 /// @file
 /// Volume that moves in small steps on the ADAU1452.
 #pragma once
@@ -9,13 +9,14 @@
 #include "dsp/dsp_delay.hpp"
 #include "dsp/dsp_error.hpp"
 #include "dsp/safeload_writer.hpp"
+#include "dsp/sound_modes.hpp"
 #include "dsp/volume_readback.hpp"
 
 namespace dsp {
 
-/// Owner of the master volume. No channel ever changes by more than
-/// kVolumeStepDb in one write.
-// uses-cert: stamp GOLD 4623-548E-5D9A-CC90
+/// Owner of the master volume and of the loudness level. No channel ever
+/// changes by more than kVolumeStepDb in one write.
+// uses-cert: stamp GOLD 24BF-0B2D-6489-B8FE
 class VolumeRamp {
 public:
     /// Uses the writer and delay, which must outlive this object.
@@ -30,6 +31,12 @@ public:
     std::expected<void, DspError> rampTo(
         const ChannelLevels& from, double targetDb);
 
+    /// Off holds the loudness level at 0 dB from now on; On makes it follow
+    /// the volume, starting at the lower of the levels held. The mode is
+    /// kept even if the write fails.
+    std::expected<void, DspError> setLoudness(
+        LoudnessMode mode, const ChannelLevels& held);
+
     /// Volume of the last step that was written completely, or the start of
     /// the last ramp; kStartVolumeDb before the first one.
     // uses-cert: stamp GOLD AE47-78BA-1C98-64D9
@@ -42,6 +49,7 @@ private:
     SafeloadWriter& writer_;
     IDspDelay& delay_;
     double currentDb_ = kStartVolumeDb;
+    LoudnessMode loudness_ = LoudnessMode::On;
 };
 
 }  // namespace dsp

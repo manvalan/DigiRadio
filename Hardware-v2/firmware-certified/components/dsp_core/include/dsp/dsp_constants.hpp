@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FBEF-CD29-1867-32AD
+// uses-cert: stamp-file GOLD 1AD8-0929-6A1A-AC40
 /// @file
 /// Register addresses, memory zones and limits of the ADAU1452 (data sheet
 /// Rev. D). Values only: no function lives here.
@@ -53,7 +53,9 @@ constexpr std::uint16_t kSafeloadData = 0x6000;
 /// Safeload target-address register (Table 62).
 constexpr std::uint16_t kSafeloadTarget = 0x6005;
 
-/// Safeload word-count register, written last: it triggers the transfer.
+/// Safeload word-count register, written last: it triggers the transfer on
+/// the next frame. There is one, for targets in DM0 and in DM1 alike (Table
+/// 62); the board still has to confirm it for DM1 (micro-step 5.7b).
 constexpr std::uint16_t kSafeloadCount = 0x6006;
 
 /// Words one safeload can carry.

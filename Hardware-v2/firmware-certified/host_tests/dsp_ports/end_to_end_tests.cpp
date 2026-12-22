@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 256F-0199-ED85-7837
+// uses-cert: stamp-file GOLD 8EFB-34F4-B794-FCB3
 /// @file
 /// The audio control against the real DSP task tick on a fake chip, each in
 /// its own thread. Also run under ThreadSanitizer.
@@ -14,20 +14,9 @@
 #include "dsp_ports_test_constants.hpp"
 #include "shown_profile.hpp"
 #include "task_bench.hpp"
+#include "task_thread.hpp"
 
-namespace {
-
-/// Ticks until asked to stop.
-// uses-cert: stamp GOLD B7D0-4858-BC5A-6628
-void runTask(const std::stop_token& stop, dsp::DspTaskTick& task)
-{
-    while (!stop.stop_requested()) {
-        task.tick();
-        std::this_thread::yield();
-    }
-}
-
-}  // namespace
+using dsp_ports::test::runTask;
 
 /// The applied source and volume reach the chip and show in the profile.
 // uses-cert: stamp GOLD 83B9-D57C-D381-7F63

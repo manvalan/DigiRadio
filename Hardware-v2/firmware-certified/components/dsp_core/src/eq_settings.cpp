@@ -20,7 +20,7 @@ bool within(double value, double lowest, double highest)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 73D4-4CAC-0304-E8AE
+// uses-cert: stamp GOLD FDD3-BB36-6943-A98A
 std::expected<EqBandSetting, DspError> EqBandSetting::make(
     double centerHz, double q, double gainDb)
 {

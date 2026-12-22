@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 62FF-83C2-7A19-BCE9
+// uses-cert: stamp-file GOLD 94E6-D5EF-FFA3-9DF1
 /// @file
 /// Names of the NVS storage the boot shell uses for the abnormal-reset
 /// counter, and the buffer sizes of the safe Wi-Fi values it reads.
@@ -38,10 +38,10 @@ constexpr std::size_t kSafeWifiPassBufferBytes =
 /// consent to confirm and the two Bluetooth commands.
 constexpr std::size_t kBootRouteCount = 7;
 
-/// Routes left to the application API on the same server, 18: seven of the
-/// tuner and audio, six of the stations, one of the diagnostics and four of
-/// the analog domain.
-constexpr std::size_t kApplicationRouteSlots = 18;
+/// Routes left to the application API on the same server, 20: seven of the
+/// tuner and audio, six of the stations, one of the diagnostics, four of the
+/// analog domain and two of the DSP EEPROM.
+constexpr std::size_t kApplicationRouteSlots = 20;
 
 /// Most URI handlers the HTTP server must hold. The ESP-IDF default of 8 is
 /// too small for the boot routes plus the application ones.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9482-A015-3E61-DC18
+// uses-cert: stamp-file GOLD 249D-42F6-412B-AA35
 /// @file
 /// Audio control of the HTTP layer over the DSP task.
 #pragma once
@@ -14,11 +14,12 @@
 
 namespace dsp_ports {
 
-/// Reads the published status and commands the DSP task; equalizer and
-/// enhancements are the sound section's. It never touches the bus. A change of
+/// Reads the published status and commands the DSP task; the equalizer is the
+/// sound section's and the enhancement levels are those read from the chip,
+/// which a profile cannot change yet. It never touches the bus. A change of
 /// source is written with no mute around it and is not told to
 /// svc::SourceSelector.
-// uses-cert: stamp GOLD DBDF-08DE-C82F-D0D1
+// uses-cert: stamp GOLD 34A5-8132-D356-B063
 class AudioControlAdapter final : public api::IAudioControl {
 public:
     /// All three must outlive the adapter.
@@ -33,10 +34,11 @@ public:
     [[nodiscard]] std::expected<api::AudioProfileView, api::PortFailure>
     profile() const override;
 
-    /// Sets source and volume of the running chip; anything the device
-    /// cannot do is Rejected before a command is sent. It persists nothing:
-    /// that belongs to the services. It blocks for up to two commands, and
-    /// when the second fails the first stays applied.
+    /// Sets sound, source and volume of the running chip, in this order;
+    /// anything the device cannot do is Rejected before a command is sent.
+    /// It persists nothing: that belongs to the services. It blocks for up to
+    /// three commands, within the reply time of the port; when one fails,
+    /// those before it stay applied and those after it are not sent.
     [[nodiscard]] std::expected<void, api::PortFailure> apply(
         const api::AudioProfileView& profile) override;
 
@@ -46,6 +48,9 @@ private:
     std::expected<void, api::PortFailure> select(
         dsp::SourceIndex from, dsp::SourceIndex to);
     std::expected<void, api::PortFailure> send(dsp::AudioCommand command);
+    [[nodiscard]] std::expected<SoundView, api::PortFailure> soundNow() const;
+    std::expected<void, api::PortFailure> applySound(
+        const api::AudioProfileView& profile);
 
     dsp::AudioMailbox& mailbox_;
     const dsp::AudioSnapshot& snapshot_;
