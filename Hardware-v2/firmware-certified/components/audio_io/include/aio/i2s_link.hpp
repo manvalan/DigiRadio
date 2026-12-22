@@ -1,8 +1,9 @@
-// uses-cert: stamp-file GOLD BAC0-C633-7339-A752
+// uses-cert: stamp-file GOLD 3095-BA2A-BA74-7D4F
 /// @file
 /// State machine that opens and parks the ESP32 I2S link.
 #pragma once
 
+#include <atomic>
 #include <cstdint>
 #include <span>
 
@@ -10,6 +11,7 @@
 #include "aio/i2s_error.hpp"
 #include "aio/i2s_link_config.hpp"
 #include "aio/i2s_preconditions.hpp"
+#include "aio/link_guard.hpp"
 #include "aio/pcm_frame.hpp"
 #include "core/power_epoch.hpp"
 #include "platform/gpio_pin.hpp"
@@ -43,8 +45,10 @@ enum class I2sLinkState : std::uint8_t {
 };
 
 /// The ESP32 side of the audio bus. It never powers the analog section: it
-/// only opens the channel once others have brought the DSP up.
-// uses-cert: stamp GOLD 873C-1F4F-041C-06C3
+/// only opens the channel once others have brought the DSP up. Threads may
+/// share it: reads and writes take turns, and start() and stop() wait at
+/// most for the one transfer in the driver, never for queued or later ones.
+// uses-cert: stamp GOLD 8869-1E17-FD62-C4BE
 class I2sLink {
 public:
     /// The driver, the conditions and the pins outlive the link.
@@ -64,11 +68,13 @@ public:
     /// Closes the channel, if any, and floats the four pins.
     [[nodiscard]] I2sStatus stop();
 
-    /// Sends frames on an open link, never waiting without end.
+    /// Sends frames on an open link, never waiting without end. Busy while
+    /// a start or a stop is waiting.
     [[nodiscard]] I2sResult<FrameCount> write(
         std::span<const PcmFrame> frames);
 
-    /// Receives frames on an open link, never waiting without end.
+    /// Receives frames on an open link, never waiting without end. Busy
+    /// while a start or a stop is waiting.
     [[nodiscard]] I2sResult<FrameCount> read(std::span<PcmFrame> buffer);
 
     /// Where the link is now. Only looks: a stale channel is replaced by
@@ -76,6 +82,9 @@ public:
     [[nodiscard]] I2sLinkState state() const;
 
 private:
+    /// Closes the channel and floats the pins, under the lock.
+    [[nodiscard]] I2sStatus shutDown();
+
     /// Leaves the bus because the board option is off.
     [[nodiscard]] I2sStatus disable();
 
@@ -95,9 +104,11 @@ private:
     const II2sPreconditions& conditions_;
     I2sPins pins_;
     I2sLinkConfig config_;
-    I2sLinkState state_ = I2sLinkState::Parked;
+    LinkGuard guard_;
+    /// Atomic, like the epoch, because state() reads it without the lock.
+    std::atomic<I2sLinkState> state_{I2sLinkState::Parked};
     /// Power-up of the open channel; meaningless while not open.
-    core::PowerEpoch openedIn_ = core::PowerEpoch::first();
+    std::atomic<core::PowerEpoch> openedIn_{core::PowerEpoch::first()};
 };
 
 }  // namespace aio

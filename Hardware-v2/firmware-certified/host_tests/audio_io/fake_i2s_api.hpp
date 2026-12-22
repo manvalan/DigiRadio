@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 34C6-0A13-0E7A-EDE6
+// uses-cert: stamp-file GOLD 6AA7-F337-8655-C19B
 /// @file
 /// Test doubles of the I2S driver and of the start conditions.
 #pragma once
@@ -18,7 +18,7 @@
 namespace aio_test {
 
 /// I2S driver fake: it logs the calls and returns what the test scripted.
-// uses-cert: stamp GOLD 5998-6A61-4B2F-5535
+// uses-cert: stamp GOLD AAF0-C922-4B36-898D
 class FakeI2sApi final : public aio::II2sApi {
 public:
     /// Names of the calls, oldest first.
@@ -29,6 +29,8 @@ public:
     std::optional<aio::I2sError> failure;
     /// Hook that runs inside close.
     std::function<void()> onClose;
+    /// Hook that runs inside each transfer, to hold it in the driver.
+    std::function<void()> onTransfer;
     /// Timeout of the last transfer.
     core::Delay<core::ms> lastTimeout{0};
     /// Frames that a transfer reports as moved.
@@ -77,11 +79,14 @@ public:
 
 private:
     /// Logs one transfer.
-    // uses-cert: stamp GOLD 674B-0798-396B-66C7
+    // uses-cert: stamp GOLD ED3D-82A0-AAF7-A943
     void record(const std::string& name, core::Delay<core::ms> timeout)
     {
         calls.push_back(name);
         lastTimeout = timeout;
+        if (onTransfer) {
+            onTransfer();
+        }
     }
 
     /// Outcome of a transfer as scripted.

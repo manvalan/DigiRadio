@@ -1,9 +1,10 @@
-// uses-cert: stamp-file GOLD 6598-091B-50E0-0DF6
+// uses-cert: stamp-file GOLD 06C7-D500-9C85-8049
 /// @file
 /// Values that the audio_io tests use. The tests name every number here, so
 /// that no literal other than 0, 1 and 2 appears in a test source.
 #pragma once
 
+#include <chrono>
 #include <cstddef>
 #include <cstdint>
 
@@ -28,5 +29,10 @@ constexpr aio::FrameCount kMovedFrames{6};
 constexpr std::uint32_t kIdfDmaDescriptors = 6;
 /// Frames of each descriptor that ESP-IDF 6.1.1 uses by default.
 constexpr aio::FrameCount kIdfDmaFrames{240};
+
+/// How long a transfer may take to answer before it counts as queued.
+constexpr std::chrono::milliseconds kAnswerWait{20};
+/// Rounds of each thread in the race test.
+constexpr int kRaceRounds = 1000;
 
 }  // namespace aio_test

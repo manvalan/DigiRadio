@@ -2129,7 +2129,8 @@ add_test(NAME sleep_health_part_tests COMMAND sleep_health_part_tests)
 # ---- audio_io (chapter 8) ----
 add_library(aio_lib
   ../components/audio_io/src/i2s_link_config.cpp
-  ../components/audio_io/src/i2s_link.cpp)
+  ../components/audio_io/src/i2s_link.cpp
+  ../components/audio_io/src/link_guard.cpp)
 
 target_include_directories(aio_lib PUBLIC ../components/audio_io/include)
 target_link_libraries(aio_lib PUBLIC platform_core core)
@@ -2147,6 +2148,12 @@ add_executable(i2s_link_io_tests audio_io/i2s_link_io_tests.cpp)
 target_include_directories(i2s_link_io_tests PRIVATE platform_core)
 target_link_libraries(i2s_link_io_tests PRIVATE aio_lib GTest::gtest_main)
 add_test(NAME i2s_link_io_tests COMMAND i2s_link_io_tests)
+
+add_executable(i2s_link_guard_tests audio_io/i2s_link_guard_tests.cpp)
+target_include_directories(i2s_link_guard_tests PRIVATE platform_core)
+target_link_libraries(i2s_link_guard_tests PRIVATE aio_lib GTest::gtest_main
+  Threads::Threads)
+add_test(NAME i2s_link_guard_tests COMMAND i2s_link_guard_tests)
 
 target_sources(bt1058 PRIVATE
   ../components/bt1058/src/bt_link_watch.cpp
