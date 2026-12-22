@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B103-F10F-E2CE-44B8
+// uses-cert: stamp-file GOLD EC5F-DC3B-DA4D-41F7
 /// @file
 /// Contract tests of GET /api/tuner/status.
 
@@ -67,6 +67,21 @@ TEST(TunerStatusCodec, WritesEveryFmMemberInTheLegacyOrder)
                         R"("station_name":"RAI \"1\"","radiotext":"text",)"
                         R"("rt_plus":{"title":"song","artist":"band"},)"
                         R"("pi":21,"af_khz":[101500]})"),
+              std::string::npos)
+        << body;
+}
+
+/// PTY and clock time are the fields added after the legacy ones.
+// uses-cert: stamp GOLD CA2E-D59F-06B3-027B
+TEST(TunerStatusCodec, AddsProgrammeTypeAndClock)
+{
+    api::TunerStatusView status = fmStatus();
+    status.fm->rds.programmeType =
+        *radio::ProgrammeType::make(api_test::kProgrammeType);
+    status.fm->rds.clockUtc =
+        radio::UtcTime{core::Delay<core::s>{api_test::kClockSeconds}};
+    const std::string body = api::serializeTunerStatus(status);
+    EXPECT_NE(body.find(R"("stereo":true,"pty":10,"ct_utc":1797917400})"),
               std::string::npos)
         << body;
 }

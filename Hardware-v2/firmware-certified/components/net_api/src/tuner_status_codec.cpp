@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3508-D2E9-3758-058C
+// uses-cert: stamp-file GOLD E85E-FA99-CF10-4179
 /// @file
 /// The JSON of the tuner status, member by member in the legacy order.
 
@@ -55,8 +55,21 @@ void addAlternates(JsonBuilder &fm, const radio::AfList &alternates)
     fm.addArray(keys::kAfKhz, list);
 }
 
+/// Adds the programme type and the clock time of the station.
+// uses-cert: stamp GOLD B67A-8B34-35F6-93F0
+void addFmTypeAndClock(JsonBuilder &fm, const FmRdsView &rds)
+{
+    addKnown(fm, keys::kPty,
+             rds.programmeType.transform(
+                 [](radio::ProgrammeType type) { return type.value(); }));
+    addKnown(fm, keys::kCtUtc,
+             rds.clockUtc.transform([](radio::UtcTime utc) {
+                 return utc.fromOrigin().value();
+             }));
+}
+
 /// Adds what the RDS says.
-// uses-cert: stamp GOLD A424-09C6-1F76-D2A0
+// uses-cert: stamp GOLD 78A0-049C-9B0C-24A4
 void addFmRds(JsonBuilder &fm, const FmRdsView &rds)
 {
     addFilled(fm, keys::kStationName, rds.stationName);
@@ -66,6 +79,7 @@ void addFmRds(JsonBuilder &fm, const FmRdsView &rds)
              rds.programId.transform(
                  [](radio::RdsProgramId id) { return id.value(); }));
     addAlternates(fm, rds.alternates);
+    addFmTypeAndClock(fm, rds);
 }
 
 /// Adds the measures of the DAB signal.
