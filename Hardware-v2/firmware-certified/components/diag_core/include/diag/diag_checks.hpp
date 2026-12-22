@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FE73-572B-44D2-979F
+// uses-cert: stamp-file GOLD B7F9-CC3F-509D-88F7
 /// @file
 /// The fixed list of the peripheral checks, their names and the sizes of a
 /// reading. This file holds values only. The Wi-Fi is not listed: it is a
@@ -61,6 +61,25 @@ inline constexpr std::array<const char*, kPeripheralCheckCount>
     kPeripheralCheckNames = {kChargerName, kGaugeName, kFlashU3Name,
                              kFlashU7Name, kEui64Name, kDspName,
                              kRadioName,   kBtName,    kSi4684StoreName};
+
+/// Name of the NVS check of the boot self-test.
+inline constexpr char kNvsName[] = "nvs";
+/// Name of the Wi-Fi check.
+inline constexpr char kWifiName[] = "wifi";
+/// Name of the check of the HTTP server over loopback.
+inline constexpr char kHttpLoopbackName[] = "http_loopback";
+/// Name of the check of the watched tasks.
+inline constexpr char kTaskHeartbeatName[] = "task_heartbeat";
+/// Name of the check of the write of the boot loop guard.
+inline constexpr char kGuardWriteName[] = "guard_write";
+/// Name of the check of the slot of the safe image.
+inline constexpr char kSafeSlotName[] = "safe_slot";
+
+/// Names of the boot self-test checks, indexed by boot::CheckId; Peripherals,
+/// the last one, has no entry.
+inline constexpr std::array kBootCheckNames = {
+    kNvsName,           kWifiName,       kHttpLoopbackName,
+    kTaskHeartbeatName, kGuardWriteName, kSafeSlotName};
 
 /// Bytes of the detail of a reading, the terminating NUL included.
 inline constexpr std::size_t kDetailSize = 48;

@@ -1229,7 +1229,9 @@ add_library(diag_core
 target_include_directories(diag_core PUBLIC ../components/diag_core/include)
 target_link_libraries(diag_core PUBLIC platform_core boot_core)
 
-add_library(diag_api ../components/diag_api/src/peripheral_checks.cpp)
+add_library(diag_api
+  ../components/diag_api/src/peripheral_checks.cpp
+  ../components/diag_api/src/boot_checks.cpp)
 target_include_directories(diag_api PUBLIC ../components/diag_api/include)
 target_link_libraries(diag_api PUBLIC diag_core net_api)
 

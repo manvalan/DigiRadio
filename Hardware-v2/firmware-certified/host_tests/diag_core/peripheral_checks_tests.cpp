@@ -1,12 +1,14 @@
-// uses-cert: stamp-file GOLD EC71-EA34-8BA4-4909
+// uses-cert: stamp-file GOLD 99CB-5105-EC09-41F7
 /// @file
 /// Host tests of the peripheral checks as the API reports them.
 
 #include <cstddef>
 #include <string>
+#include <vector>
 
 #include <gtest/gtest.h>
 
+#include "diag_api/boot_checks.hpp"
 #include "diag_api/peripheral_checks.hpp"
 #include "diag_fakes.hpp"
 
@@ -87,4 +89,30 @@ TEST(PeripheralChecks, ARefusedRegistrationAddsTheRegistryError)
     EXPECT_EQ(views.back().name, "registry");
     EXPECT_EQ(views.back().outcome, CheckOutcome::MeasuredFailed);
     EXPECT_EQ(views.back().detail, "registry_error");
+}
+
+// uses-cert: stamp GOLD F239-BA90-5B9E-E253
+TEST(BootChecks, ReportsTheSixChapterOneChecksAndNotPeripherals)
+{
+    const auto views = diag::bootChecks(boot::SelfTestReport{});
+    const std::vector<std::string> names = {
+        "nvs",         "wifi",       "http_loopback", "task_heartbeat",
+        "guard_write", "safe_slot"};
+    ASSERT_EQ(views.size(), names.size());
+    for (std::size_t at = 0; at < views.size(); ++at) {
+        EXPECT_EQ(views[at].name, names[at]);
+        EXPECT_EQ(views[at].outcome, CheckOutcome::NotRun);
+    }
+}
+
+// uses-cert: stamp GOLD 640A-97E3-314B-428D
+TEST(BootChecks, MapsPassedAndFailed)
+{
+    boot::SelfTestReport report;
+    report.record(boot::CheckId::Nvs, boot::CheckResult::Passed);
+    report.record(boot::CheckId::Wifi, boot::CheckResult::Failed);
+    const auto views = diag::bootChecks(report);
+    EXPECT_EQ(views.at(0).outcome, CheckOutcome::MeasuredOk);
+    EXPECT_EQ(views.at(1).outcome, CheckOutcome::MeasuredFailed);
+    EXPECT_EQ(views.at(2).outcome, CheckOutcome::NotRun);
 }
