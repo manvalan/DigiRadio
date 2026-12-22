@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C8A5-30CB-1E07-3D03
+// uses-cert: stamp-file GOLD D012-012B-3900-3AD4
 /// @file
 /// Construction of the boot path groups, in dependency order, and the start
 /// of the boot once every group exists.
@@ -234,10 +234,11 @@ Foundations::Foundations(Seams& seams)
 
 /// The BLE status reads the health source of the web side; the safe restart is
 /// its recovery endpoint; new credentials go to the production namespace.
-// uses-cert: stamp GOLD 4928-C1FF-C74B-D323
+// uses-cert: stamp GOLD FA0C-3AB3-5D7E-2D87
 BleSide::BleSide(const BleSideParts& parts)
     : wifiSet(parts.maintenance.stores.wifi),
-      status(parts.web.bridge, boot::BuildInfo{kFirmwareName}),
+      status(parts.web.bridge, boot::BuildInfo{kFirmwareName},
+             parts.bluetooth.status),
       router(ble_maint::BleEndpoints{status, wifiSet,
                                      parts.web.recoveryEndpoint}),
       gate(parts.maintenance.guarding.guard,
@@ -256,7 +257,7 @@ BleSide::BleSide(const BleSideParts& parts)
 }
 
 /// Builds the groups in the order they depend on each other.
-// uses-cert: stamp GOLD E35C-E0AC-A394-8356
+// uses-cert: stamp GOLD 077F-973B-2AEF-59B0
 Board::Board()
     : base(seams),
       web(base, seams.radio),
@@ -264,7 +265,8 @@ Board::Board()
       supervision(SupervisionParts{seams.storage, base.persistence, base.link,
                                    web, diagnostics, base.roaming,
                                    base.maintenance}),
-      ble(BleSideParts{base.maintenance, web, base.link, supervision})
+      ble(BleSideParts{base.maintenance, base.bluetooth, web, base.link,
+                     supervision})
 {
 }
 
