@@ -888,6 +888,9 @@ target_link_libraries(bt_at_line_tests PRIVATE bt1058 GTest::gtest_main)
 add_test(NAME bt_at_line_tests COMMAND bt_at_line_tests)
 
 add_library(radio_core
+  ../components/radio_core/src/metadata_box.cpp
+  ../components/radio_core/src/programme_data.cpp
+  ../components/radio_core/src/service_data_job.cpp
   ../components/radio_core/src/radio_activities.cpp
   ../components/radio_core/src/dls.cpp
   ../components/radio_core/src/item_tags.cpp
@@ -2151,3 +2154,9 @@ add_test(NAME radio_service_poll_tests COMMAND radio_service_poll_tests)
 add_executable(radio_activities_tests radio_core/radio_activities_tests.cpp)
 target_link_libraries(radio_activities_tests PRIVATE radio_core GTest::gtest_main)
 add_test(NAME radio_activities_tests COMMAND radio_activities_tests)
+
+add_executable(programme_data_tests radio_core/programme_data_tests.cpp)
+find_package(Threads REQUIRED)
+target_link_libraries(programme_data_tests PRIVATE radio_core GTest::gtest_main
+  Threads::Threads)
+add_test(NAME programme_data_tests COMMAND programme_data_tests)

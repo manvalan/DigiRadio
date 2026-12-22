@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 94B1-32F9-C0C5-3850
+// uses-cert: stamp-file GOLD 095C-6BDE-CD84-1200
 /// @file
 /// The groups a RadioStack is made of.
 #pragma once
@@ -18,10 +18,13 @@
 #include "radio/cts_waiter.hpp"
 #include "radio/gated_reset_pin.hpp"
 #include "radio/gated_spi_device.hpp"
+#include "radio/metadata_box.hpp"
 #include "radio/post_boot_configurator.hpp"
+#include "radio/programme_data.hpp"
 #include "radio/radio_activities.hpp"
 #include "radio/radio_parts.hpp"
 #include "radio/radio_service.hpp"
+#include "radio/service_data_job.hpp"
 #include "radio/service_list_box.hpp"
 #include "radio/si_transport.hpp"
 #include "radio/smode_reset_pin.hpp"
@@ -149,22 +152,26 @@ struct RadioChip {
     radio::BootLoader loader;
 };
 
-/// Stands where the job of the programme data will be: it reads nothing.
-// uses-cert: stamp GOLD E7C6-F1FE-EC8D-DFDD
-class IdleDataWork final : public radio::IFollowingWork {
-public:
-    // uses-cert: stamp GOLD 0383-6280-8EE0-DD5B
-    [[nodiscard]] radio::RadioStatus run(radio::RadioHardware&) override
-    {
-        return {};
-    }
+/// The data of the programme on air and the jobs of the task.
+// uses-cert: stamp GOLD D62B-7765-53CA-5BC8
+struct RadioProgramme {
+    /// Over the clock of the pauses.
+    explicit RadioProgramme(const core::IMonotonicClock& clock);
 
-    // uses-cert: stamp GOLD A05B-9FC2-F177-D8CA
-    void follow(const radio::Listening&) override {}
+    /// Raw bytes of a data block.
+    radio::ServiceBlockBuffer buffer;
+    /// Published programme.
+    radio::MetadataBox box;
+    /// Label of the service on air.
+    radio::ProgrammeData data;
+    /// Read of the data queue.
+    radio::ServiceDataJob job;
+    /// Jobs of the task besides the commands.
+    radio::RadioActivities activities;
 };
 
 /// What the other tasks reach the radio through, and its own loop.
-// uses-cert: stamp GOLD D982-0B3D-717D-CC55
+// uses-cert: stamp GOLD AF33-6190-8024-2517
 struct RadioFront {
     /// Over the service.
     RadioFront(radio::RadioService& service, RadioPace& pace,
@@ -174,14 +181,12 @@ struct RadioFront {
     radio::ServiceListBox lists;
     /// Command queue.
     RadioMailbox mailbox;
+    /// Programme on air.
+    RadioProgramme programme;
     /// Tuner port of the HTTP layer.
     radio_api::TunerControlAdapter tuner;
     /// Calibration port of the HTTP layer.
     radio_api::CalibrationControlAdapter calibration;
-    /// Job of the programme data.
-    IdleDataWork data;
-    /// Jobs of the task besides the commands.
-    radio::RadioActivities activities;
     /// Loop of the task.
     RadioTask task;
 };

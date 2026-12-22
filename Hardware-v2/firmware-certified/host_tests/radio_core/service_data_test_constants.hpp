@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FB73-CB64-754C-F505
+// uses-cert: stamp-file GOLD 900A-BAF8-649D-9EBC
 /// @file
 /// Numbers of the data block tests.
 #pragma once
@@ -32,6 +32,10 @@ constexpr std::size_t kReadsPerTake = 3;
 constexpr std::uint8_t kPeekArg = 0x10;
 constexpr std::uint8_t kTakeArg = 0x01;
 constexpr std::uint8_t kDataOpcode = 0x84;
+/// Turns of the writer and of the reader of the box.
+constexpr std::size_t kBlockReads = 1000;
+/// Blocks of the refusal test.
+constexpr std::uint32_t kRefusedBlocks = 3;
 
 /// Bytes of the payload of the sample block.
 constexpr std::array<std::uint8_t, 2> kBlockPayload = {0x41, 0x42};

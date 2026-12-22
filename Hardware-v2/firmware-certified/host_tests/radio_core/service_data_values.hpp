@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1F71-3426-95CA-B212
+// uses-cert: stamp-file GOLD 7BEB-A3E6-0A0F-58F3
 /// @file
 /// Replies of GET_DIGITAL_SERVICE_DATA for the host tests.
 #pragma once
@@ -14,7 +14,7 @@
 namespace radio_test {
 
 /// What the header of a reply says.
-// uses-cert: stamp GOLD 6745-3F5B-D93A-ECAF
+// uses-cert: stamp GOLD D00E-DFA3-1739-6AF4
 struct HeaderFields {
     /// RESP4.
     std::uint8_t flags{0};
@@ -28,6 +28,8 @@ struct HeaderFields {
     std::uint32_t service{kDataService};
     /// NUM_SEGS.
     std::uint16_t total{0};
+    /// COMP_ID.
+    std::uint32_t component{kDataComponent};
 };
 
 /// Adds a number, low byte first.
@@ -47,14 +49,14 @@ inline void addLe32(Bytes& out, std::uint32_t value)
 }
 
 /// Lead-in, status and header; the BYTE_COUNT it announces.
-// uses-cert: stamp GOLD 749E-D1F6-714C-6F32
+// uses-cert: stamp GOLD F057-868D-D89B-F6F4
 inline Bytes dataHeader(const HeaderFields& fields, std::uint16_t count)
 {
     Bytes out = {0, kCtsOk, 0, 0, 0};
     out.insert(out.end(), {fields.flags, fields.waiting, fields.state,
                            fields.source});
     addLe32(out, fields.service);
-    addLe32(out, kDataComponent);
+    addLe32(out, fields.component);
     addLe16(out, 0);
     addLe16(out, count);
     addLe16(out, 1);

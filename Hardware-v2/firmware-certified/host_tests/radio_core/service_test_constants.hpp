@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1AC9-DDA2-8DF8-58C0
+// uses-cert: stamp-file GOLD 8F5A-94F9-0645-DF3F
 /// @file
 /// Values that the radio service tests expect. Every byte is synthetic.
 #pragma once
@@ -17,6 +17,7 @@ constexpr std::uint8_t kSeenStop = 0x82;
 constexpr std::uint8_t kSeenDabTune = 0xB0;
 constexpr std::uint8_t kSeenDigrad = 0xB2;
 constexpr std::uint8_t kSeenEvents = 0xB3;
+constexpr std::uint8_t kSeenData = 0x84;
 
 /// RESP4 flag of a new service list.
 constexpr std::uint8_t kListNewsBit = 0x01;

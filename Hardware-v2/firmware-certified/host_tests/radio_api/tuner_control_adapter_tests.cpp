@@ -1,10 +1,12 @@
-// uses-cert: stamp-file GOLD 32A9-E24A-FAC1-077B
+// uses-cert: stamp-file GOLD 95C9-FFA1-CDC0-B95A
 /// @file
 /// Host tests of the radio behind the tuner port.
 
 #include <variant>
 
 #include <gtest/gtest.h>
+
+#include "radio/metadata_box.hpp"
 
 #include "fake_radio_command_queue.hpp"
 #include "fake_radio_health_source.hpp"
@@ -21,13 +23,15 @@ using radio_api_test::Submitted;
 namespace command = radio::command;
 
 /// The adapter over the fakes.
-// uses-cert: stamp GOLD 3FF6-CA26-79AA-698E
+// uses-cert: stamp GOLD 3975-0657-EFE3-12CE
 struct Rig {
     radio_api_test::FakeRadioCommandQueue queue;
     radio_test::FakeRadioHealthSource health;
     radio::ServiceListBox lists;
+    radio::MetadataBox programme;
     radio_test::FakeRadioTime time;
-    radio_api::TunerControlAdapter adapter{{queue, health, lists, time}};
+    radio_api::TunerControlAdapter adapter{
+        {queue, health, lists, time, programme}};
 };
 
 /// A command the radio refused.
@@ -236,6 +240,25 @@ TEST(TunerControlAdapter, cannotSeek)
     EXPECT_EQ(rig.adapter.seek(api::SeekDirection::Up).error(),
               PortFailure::Unavailable);
     EXPECT_TRUE(rig.queue.commands.empty());
+}
+
+/// The published label and tags reach the DAB part of the status.
+// uses-cert: stamp GOLD E79B-19C5-250D-DAEF
+TEST(TunerControlAdapter, showsTheProgrammeOnAir)
+{
+    Rig rig;
+    rig.health.value.chip = {radio::Band::Dab, radio::ChipRun::Booted};
+    rig.health.value.dab = radio::DabSignal{};
+    radio::ProgrammeMetadata metadata;
+    metadata.label.text.push(U'a');
+    metadata.label.item.title.push(U't');
+    metadata.label.item.artist.push(U'n');
+    rig.programme.publish(metadata);
+    const auto view = rig.adapter.status();
+    ASSERT_TRUE(view.has_value() && view->dab.has_value());
+    EXPECT_EQ(view->dab->programme.dynamicLabel, api::UiText{"a"});
+    EXPECT_EQ(view->dab->programme.dlPlus.title, api::UiText{"t"});
+    EXPECT_EQ(view->dab->programme.dlPlus.artist, api::UiText{"n"});
 }
 
 }  // namespace
