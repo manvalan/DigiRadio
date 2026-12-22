@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 03FF-FB92-C6DF-8B83
+// uses-cert: stamp-file GOLD 1E7B-B8D9-BDB5-CE1C
 /// @file
 /// Paths of the application API and the sizes of its route tables.
 #pragma once
@@ -67,6 +67,9 @@ constexpr char kWifiResetPath[] = "/api/wifi/reset";
 /// Boots the safe image, under the path of the legacy firmware.
 constexpr char kSystemSafePath[] = "/api/system/safe";
 
+/// Soft standby, read and changed.
+constexpr char kSystemPowerPath[] = "/api/system/power";
+
 /// Rows of the tuner routes.
 constexpr std::size_t kTunerRouteCount = 5;
 
@@ -83,7 +86,7 @@ constexpr std::size_t kDiagRouteCount = 1;
 constexpr std::size_t kAnalogRouteCount = 4;
 
 /// Rows of the Wi-Fi and system routes answered on the server task.
-constexpr std::size_t kSystemRouteCount = 3;
+constexpr std::size_t kSystemRouteCount = 5;
 
 /// Rows of the routes completed by the long worker.
 constexpr std::size_t kLongRouteCount = 1;

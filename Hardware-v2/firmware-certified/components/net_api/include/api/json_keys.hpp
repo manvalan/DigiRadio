@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B0E5-00A6-B1CB-3C88
+// uses-cert: stamp-file GOLD 2907-162C-00F3-8AD8
 /// @file
 /// Member names and tokens of the app contract, taken from the legacy
 /// firmware.
@@ -121,6 +121,9 @@ constexpr std::string_view kRssiDbm = "rssi_dbm";
 constexpr std::string_view kAuth = "auth";
 constexpr std::string_view kChannel = "channel";
 
+/// Member of the standby body.
+constexpr std::string_view kState = "state";
+
 }  // namespace api::keys
 
 namespace api::tokens {
@@ -199,5 +202,10 @@ constexpr std::string_view kRestartingIntoSafe =
     "restarting into the safe image";
 constexpr std::string_view kNoSafeImageInOtherSlot =
     "no safe image in the other slot";
+
+/// Value of "state" of a radio that waits muted; "on" is above.
+constexpr std::string_view kStandby = "standby";
+/// Reason of a standby change the device refused.
+constexpr std::string_view kDspFailed = "dsp_failed";
 
 }  // namespace api::tokens

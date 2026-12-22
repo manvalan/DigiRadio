@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9D06-4A03-30F8-C8DE
+// uses-cert: stamp-file GOLD AB9B-93EF-2F60-B8DB
 /// @file
 /// Every real endpoint of net_api over its fake port, as the ApiServer tests
 /// compose them.
@@ -8,6 +8,7 @@
 #include "api/audio_endpoint.hpp"
 #include "api/diag_endpoint.hpp"
 #include "api/legacy_recovery_answer.hpp"
+#include "api/power_endpoint.hpp"
 #include "api/station_endpoints.hpp"
 #include "api/station_reset_endpoint.hpp"
 #include "api/station_tune_endpoint.hpp"
@@ -21,6 +22,7 @@
 #include "fake_esp_http_api.hpp"
 #include "fake_last_station.hpp"
 #include "fake_long_parts.hpp"
+#include "fake_standby_control.hpp"
 #include "fake_station_reset.hpp"
 #include "fake_station_store.hpp"
 #include "fake_stored_audio_profile.hpp"
@@ -141,13 +143,18 @@ struct WifiSide {
 };
 
 /// The real alias of the recovery over a fake recovery.
-// uses-cert: stamp GOLD F2BA-DC4E-C18D-4BC4
+// uses-cert: stamp GOLD F6E7-86E7-C3BD-04BB
 struct SystemSide {
-    // uses-cert: stamp GOLD 552C-7C48-F2D3-97B4
-    explicit SystemSide(Ports& ports) : safe(recovery, ports.gate) {}
+    // uses-cert: stamp GOLD BF5C-DFD0-FBDF-2C54
+    explicit SystemSide(Ports& ports)
+        : safe(recovery, ports.gate), power(standby, ports.gate)
+    {
+    }
 
     FakeEndpoint recovery;
     api::LegacyRecoveryAnswer safe;
+    api_test::FakeStandbyControl standby;
+    api::PowerEndpoint power;
 };
 
 /// The sides of the extended routes.
@@ -174,7 +181,7 @@ struct LongSide {
 };
 
 /// Every real endpoint over its fake port.
-// uses-cert: stamp GOLD C167-6F2A-DADD-B0C0
+// uses-cert: stamp GOLD 1532-8D4A-6ED1-8970
 struct RealEndpoints {
     Ports ports;
     TunerSide tuner{ports};
@@ -185,7 +192,7 @@ struct RealEndpoints {
     ExtendedSide extended{ports};
 
     /// The references the server takes.
-    // uses-cert: stamp GOLD 40C8-42E9-8A9E-8DDB
+    // uses-cert: stamp GOLD 14B4-7671-1B39-5044
     net_shell::ApiEndpoints all()
     {
         return {{tuner.status, tuner.services, tuner.tune, tuner.play,
@@ -197,7 +204,7 @@ struct RealEndpoints {
                 {analog.on, analog.off, analog.autoOn,
                  analog.autoOff},
                 {extended.wifi.provision, extended.wifi.reset,
-                 extended.system.safe}};
+                 extended.system.safe, extended.system.power}};
     }
 };
 
