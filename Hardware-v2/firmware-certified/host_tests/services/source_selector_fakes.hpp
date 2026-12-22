@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 19CC-C0BA-5651-56C4
+// uses-cert: stamp-file GOLD A9AB-A7E0-C44D-2F4F
 /// @file
 /// Fake ports of the source selection; all write into one log, so that a
 /// test can check the order of the calls.
@@ -17,7 +17,7 @@ using svc::AudioSource;
 using svc::SourceError;
 
 /// One call a fake port received.
-enum class Call { Mute, Wait, Volume, Route, Unmute };
+enum class Call { Mute, Wait, Volume, Route, Profile, Unmute };
 
 /// Every call the selector made, in order.
 using CallLog = std::vector<Call>;
@@ -78,6 +78,32 @@ public:
 
     Answer muteAnswer{};
     Answer unmuteAnswer{};
+
+private:
+    CallLog& log_;
+};
+
+/// Profile port that writes down each call and answers as told.
+// uses-cert: stamp GOLD 760F-0F21-BCF3-FCB7
+class FakeProfile final : public svc::ISourceProfile {
+public:
+    /// Writes into the log the test reads.
+    // uses-cert: stamp GOLD F2B7-4AEA-AF48-1BCA
+    explicit FakeProfile(CallLog& log) : log_(log) {}
+
+    /// Records the call and the source whose profile is applied.
+    // uses-cert: stamp GOLD 2C47-FC80-DB36-FAC8
+    Answer apply(AudioSource source) override
+    {
+        log_.push_back(Call::Profile);
+        applied.push_back(source);
+        return answer;
+    }
+
+    /// What the next calls answer.
+    Answer answer{};
+    /// The sources asked for, in order.
+    std::vector<AudioSource> applied;
 
 private:
     CallLog& log_;
@@ -158,18 +184,28 @@ public:
         core::VolumeLevel::fixed(core::Level<core::ddB>{0});
 };
 
+/// The log and the profile fake, built before the other fakes.
+// uses-cert: stamp GOLD C3F3-F7BA-8F72-E169
+class FakeShaping {
+public:
+    /// Every call, in order.
+    CallLog log_;
+    /// The profile port.
+    FakeProfile profile_{log_};
+};
+
 /// Every fake port of a selector, over one log.
-// uses-cert: stamp GOLD D2E5-22F9-663E-4651
-class FakeBoard {
+// uses-cert: stamp GOLD A069-C6D5-9B90-EB98
+class FakeBoard : public FakeShaping {
 public:
     /// The fakes as the selector takes them.
-    // uses-cert: stamp GOLD A7B9-2122-58BC-1D93
+    // uses-cert: stamp GOLD DD12-E131-66FD-F096
     svc::SourcePorts ports()
     {
-        return {route_, mute_, analog_, wait_, volume_, chosen_};
+        return {route_, mute_,   analog_, wait_,
+                volume_, chosen_, profile_};
     }
 
-    CallLog log_;
     FakeRoute route_{log_};
     FakeMute mute_{log_};
     FakeAnalog analog_;

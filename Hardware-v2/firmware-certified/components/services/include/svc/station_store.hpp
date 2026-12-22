@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E12D-E1E4-3387-F0BB
+// uses-cert: stamp-file GOLD 6529-7354-0885-C48B
 /// @file
 /// The station list, kept in the key-value store.
 #pragma once
@@ -16,7 +16,7 @@ namespace svc {
 
 /// Station list in RAM, backed by the stored blob. Until a load succeeds the
 /// saved bytes are unknown, so no change may write over them.
-// uses-cert: stamp GOLD 970A-5FB2-C104-156B
+// uses-cert: stamp GOLD E835-9E45-BDB6-9634
 class StationStore final : public IStationStore,
                            public IStationReset,
                            public IStationLoad {
@@ -32,8 +32,8 @@ public:
     /// What the last load() found.
     [[nodiscard]] StationListCondition condition() const override;
 
-    /// The stations, first to last.
-    [[nodiscard]] const std::vector<Station>& list() const override;
+    /// A copy of the stations, first to last.
+    [[nodiscard]] std::vector<Station> list() const override;
 
     /// Appends a station and saves the list.
     [[nodiscard]] std::expected<void, StationListError> add(
