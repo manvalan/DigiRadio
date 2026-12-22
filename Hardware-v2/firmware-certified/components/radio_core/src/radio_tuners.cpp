@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D3E8-9D0D-9A0D-B970
+// uses-cert: stamp-file GOLD 08C0-A06A-4CE9-B431
 /// @file
 /// The tuners of the service.
 
@@ -90,7 +90,7 @@ RadioStatus RadioTuners::tuneDab(DabChannel channel,
     return dab_->tune(channel, capacitor);
 }
 
-// uses-cert: stamp GOLD 1995-5C85-D6DB-CD4C
+// uses-cert: stamp GOLD FB11-AFB5-926C-9517
 RadioStatus RadioTuners::startService(const DabServiceRef& service)
 {
     const auto list = dab_->serviceList();
@@ -101,17 +101,20 @@ RadioStatus RadioTuners::startService(const DabServiceRef& service)
         return std::unexpected(RadioError::UnknownService);
     }
     return stopService()
-        .and_then([&] { return dab_->startService(service); })
+        .and_then([&] {
+            return dab_->sendService(startDigitalService(service));
+        })
         .transform([&] { playing_ = service; });
 }
 
-// uses-cert: stamp GOLD 4F35-2E05-B7F7-3E00
+// uses-cert: stamp GOLD C640-F681-6564-3FAE
 RadioStatus RadioTuners::stopService()
 {
     if (!playing_) {
         return {};
     }
-    return dab_->stopService(*playing_).transform([&] { playing_.reset(); });
+    return dab_->sendService(stopDigitalService(*playing_))
+        .transform([&] { playing_.reset(); });
 }
 
 // uses-cert: stamp GOLD 440D-F02A-24AD-3334

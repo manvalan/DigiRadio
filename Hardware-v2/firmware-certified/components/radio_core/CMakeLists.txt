@@ -7,7 +7,7 @@ idf_component_register(
          "src/command_bytes.cpp" "src/reply_bytes.cpp"
          "src/fm_frequency.cpp" "src/fm_command.cpp" "src/fm_signal.cpp"
          "src/dab_channel.cpp" "src/dab_command.cpp" "src/dab_signal.cpp"
-         "src/dab_service_list.cpp" "src/boot_state.cpp"
+         "src/dab_service_list.cpp" "src/dab_events.cpp" "src/boot_state.cpp"
          "src/boot_deadline.cpp" "src/image_streamer.cpp"
          "src/boot_parts.cpp" "src/boot_loader.cpp"
          "src/boot_sequence.cpp"
