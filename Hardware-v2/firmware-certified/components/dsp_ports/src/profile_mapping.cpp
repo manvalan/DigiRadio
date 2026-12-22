@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F13B-F0B3-46EE-D458
+// uses-cert: stamp-file GOLD F92A-08EE-0B67-302E
 /// @file
 /// Translation between the audio profile of the HTTP layer and the DSP
 /// values.
@@ -61,7 +61,7 @@ bool canApply(const api::MasterView& master)
         && master.leftDb <= dsp::kMaxVolumeDb;
 }
 
-// uses-cert: stamp GOLD EA30-82F6-A974-5C87
+// uses-cert: stamp GOLD EFD4-DB04-AD61-7C5D
 dsp::SourceIndex inputOf(api::AudioSource source)
 {
     switch (source) {
@@ -69,13 +69,15 @@ dsp::SourceIndex inputOf(api::AudioSource source)
         return dsp::SourceIndex::Bluetooth;
     case api::AudioSource::Beep:
         return dsp::SourceIndex::Beep;
+    case api::AudioSource::Esp32:
+        return dsp::SourceIndex::Esp32;
     case api::AudioSource::Radio:
         break;
     }
     return dsp::SourceIndex::Radio;
 }
 
-// uses-cert: stamp GOLD 6387-34CC-C2A9-C59D
+// uses-cert: stamp GOLD A2C9-787E-46C7-2FE9
 api::PortFailure portFailureOf(dsp::DspError cause)
 {
     switch (cause) {
@@ -85,6 +87,7 @@ api::PortFailure portFailureOf(dsp::DspError cause)
     case dsp::DspError::OutcomeUnknown:
         return api::PortFailure::Timeout;
     case dsp::DspError::Busy:
+    case dsp::DspError::ForeignProgram:
         return api::PortFailure::Unavailable;
     default:
         return api::PortFailure::Rejected;

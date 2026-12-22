@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B238-A44B-5DAF-1E6B
+// uses-cert: stamp-file GOLD 667F-553F-DAAB-9790
 /// @file
 /// Host tests of one tick of the DSP task: service step, one mailbox command
 /// and the published snapshot.
@@ -249,14 +249,46 @@ TEST(DspTaskTick, RefusesCommandsWhileTheCoreIsSuspect)
 }
 
 /// The query of the other tasks is answered without touching the bus.
-// uses-cert: stamp GOLD CA76-1776-309B-7713
+// uses-cert: stamp GOLD 138A-4321-8A75-4A24
 TEST(DspTaskTick, RunStateQueryLeavesTheBusAlone)
 {
     TaskBench bench;
     bench.task.tick();
     const dsp::SnapshotRunState state{
-        bench.snapshot, bench.board.power, bench.board.clock};
+        bench.snapshot, bench.board.power, bench.board.clock, bench.origin};
     const auto actions = bench.board.log.size();
     EXPECT_TRUE(state.running());
     EXPECT_EQ(bench.board.log.size(), actions);
 }
+
+/// No command writes a cell of program v5 into a foreign program.
+// uses-cert: stamp GOLD 627A-ACF1-C5D4-11C6
+TEST(DspTaskTick, RefusesCommandsOnAForeignProgram)
+{
+    TaskBench bench;
+    bench.task.tick();
+    bench.origin.markForeign();
+    const auto actions = bench.board.log.size();
+    const auto ticket = bench.mailbox.submit(dsp::Mute{}).value();
+    bench.task.tick();
+    EXPECT_EQ(answerOf(bench, ticket).error(),
+              dsp::DspError::ForeignProgram);
+    EXPECT_EQ(bench.board.log.size(), actions);
+    EXPECT_EQ(bench.snapshot.latest().audio.error(),
+              dsp::DspError::ForeignProgram);
+}
+
+/// Once the firmware loads its program again, commands work again.
+// uses-cert: stamp GOLD E5EF-AE65-3251-8BE7
+TEST(DspTaskTick, ServesAgainAfterTheFirmwareReload)
+{
+    TaskBench bench;
+    bench.origin.markForeign();
+    bench.board.power.switchOff();
+    bench.task.tick();
+    bench.board.power.switchOn();
+    bench.task.tick();
+    EXPECT_EQ(bench.origin.origin(), dsp::ProgramOrigin::Firmware);
+    EXPECT_TRUE(bench.snapshot.latest().audio.has_value());
+}
+
