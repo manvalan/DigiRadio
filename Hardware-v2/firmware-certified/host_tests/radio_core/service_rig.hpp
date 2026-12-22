@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B395-F200-150F-2ECD
+// uses-cert: stamp-file GOLD 1ABC-681D-C05D-1B2E
 /// @file
 /// A RadioService over the fakes.
 #pragma once
@@ -8,6 +8,8 @@
 #include "boot_fakes.hpp"
 #include "fake_flash_reader.hpp"
 #include "image_test_constants.hpp"
+#include "radio/gated_reset_pin.hpp"
+#include "radio/gated_spi_device.hpp"
 #include "radio/post_boot_configurator.hpp"
 #include "radio/radio_service.hpp"
 #include "service_fakes.hpp"
@@ -63,16 +65,39 @@ struct ServiceSeams {
     FakeAlive alive;
 };
 
+/// The analog window and the gates of the chip.
+// uses-cert: stamp GOLD DD40-0C1A-3E93-A2CD
+struct ServiceGates {
+    /// Gates over the line and the chip.
+    // uses-cert: stamp GOLD 177E-1DDB-5E6E-FD34
+    ServiceGates(const radio::IAnalogState& analog,
+                 platform::IGpioPin& line,
+                 platform::ISpiDevice& chip)
+        : window(analog), rstb(line, window), bus(chip, window)
+    {
+    }
+
+    /// Power-on in use.
+    radio::AnalogWindow window;
+    /// Gated RSTB.
+    radio::GatedResetPin rstb;
+    /// Gated SPI.
+    radio::GatedSpiDevice bus;
+};
+
 /// The lines of the chip, the transport and the STC wait.
-// uses-cert: stamp GOLD 8A2C-3AF7-EE09-9810
+// uses-cert: stamp GOLD 4A9B-9DAA-8AFB-0B60
 struct ServiceWires {
     /// Wires the chip of a bench.
-    // uses-cert: stamp GOLD 255B-8AC6-04C3-C995
-    ServiceWires(Bench& bench, ServiceChip& chip) noexcept
+    // uses-cert: stamp GOLD E2D3-97C4-41DF-1A4A
+    ServiceWires(Bench& bench,
+                 ServiceChip& chip,
+                 const radio::IAnalogState& analog)
         : pin(bench.journal),
+          gates(analog, pin, chip),
           delay(bench.time, bench.journal),
-          waiter(chip, bench.time, bench.time, nullptr),
-          transport(chip, waiter),
+          waiter(gates.bus, bench.time, bench.time, nullptr),
+          transport(gates.bus, waiter),
           stc(transport, bench.time, bench.time),
           setup(transport)
     {
@@ -80,6 +105,8 @@ struct ServiceWires {
 
     /// RSTB.
     JournalPin pin;
+    /// Window and gates.
+    ServiceGates gates;
     /// Delay of the boot.
     JournalDelay delay;
     /// CTS wait.
@@ -93,7 +120,7 @@ struct ServiceWires {
 };
 
 /// The service and everything around it.
-// uses-cert: stamp GOLD 465E-53BE-4D38-DFB3
+// uses-cert: stamp GOLD 49A8-3C6A-9C44-5192
 struct ServiceRig {
     /// A rig with this store.
     // uses-cert: stamp GOLD 7122-38AB-E928-187D
@@ -103,21 +130,22 @@ struct ServiceRig {
     Bench bench;
     /// Chip the service talks to.
     ServiceChip chip{bench.chip};
-    /// Lines and transport.
-    ServiceWires wires{bench, chip};
     /// Store, analog side and watchdog.
     ServiceSeams seams;
+    /// Lines and transport.
+    ServiceWires wires{bench, chip, seams.analog};
     /// Synthetic images of the boot.
     Images images;
     /// Boot of the chip.
     radio::BootLoader loader{
-        {wires.transport, wires.pin, wires.delay, bench.time,
+        {wires.transport, wires.gates.rstb, wires.delay, bench.time,
          wires.setup},
         {images.patch, images.fm, images.dab},
         {kBootIbias, kBootXtalHz, kBootCtun}};
     /// The unit under test.
     radio::RadioService service{{loader, wires.transport, wires.stc,
-                                 seams.flash, seams.analog, seams.alive}};
+                                 seams.flash, wires.gates.window,
+                                 seams.alive}};
 
     /// The opcodes written to the chip, oldest first.
     // uses-cert: stamp GOLD D0C2-3DF8-61DD-8BD7

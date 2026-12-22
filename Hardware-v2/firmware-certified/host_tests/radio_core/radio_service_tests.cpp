@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 440E-C2C4-845D-D0EF
+// uses-cert: stamp-file GOLD 1FF8-436A-6B74-134A
 /// @file
 /// Host tests of the radio service: boot, analog side and store.
 
@@ -113,19 +113,20 @@ TEST(RadioService, AnalogOffUsesNoBus)
 }
 
 /// Losing the analog side holds the chip and forgets the boot.
-// uses-cert: stamp GOLD 3065-18A6-460D-8C09
+// uses-cert: stamp GOLD D965-2557-117F-1DDE
 TEST(RadioService, AnalogDroppingInvalidatesTheBoot)
 {
     ServiceRig rig;
     ASSERT_TRUE(rig.service.handle(kBootFm).outcome.has_value());
     const std::size_t before = rig.chip.transfers();
+    rig.bench.journal.clear();
     rig.seams.analog.on = false;
     const auto status = rig.service.handle(kBootFm);
     expectError(status, radio::RadioError::AnalogOff);
     EXPECT_FALSE(status.health.chip.booted);
     EXPECT_EQ(status.health.chip.band, radio::RadioBand::None);
-    EXPECT_EQ(rig.bench.journal.back(),
-              (radio_test::Event{radio_test::Step::Rstb, 0}));
+    // The reset line floats with the section off: nothing drives it.
+    EXPECT_TRUE(rig.bench.journal.empty());
     EXPECT_EQ(rig.chip.transfers(), before);
     EXPECT_EQ(rig.loader.state().phase(), radio::BootPhase::Off);
 }

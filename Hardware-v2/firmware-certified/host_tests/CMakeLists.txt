@@ -963,6 +963,9 @@ add_library(radio_core
   ../components/radio_core/src/radio_tuners.cpp
   ../components/radio_core/src/store_inspector.cpp
   ../components/radio_core/src/radio_brief.cpp
+  ../components/radio_core/src/analog_window.cpp
+  ../components/radio_core/src/gated_reset_pin.cpp
+  ../components/radio_core/src/gated_spi_device.cpp
   ../components/radio_core/src/running_application.cpp
   ../components/radio_core/src/post_boot_plan.cpp
   ../components/radio_core/src/post_boot_configurator.cpp)
@@ -1183,6 +1186,25 @@ find_package(Threads REQUIRED)
 target_link_libraries(radio_service_dab_tests PRIVATE radio_core
   GTest::gtest_main Threads::Threads)
 add_test(NAME radio_service_dab_tests COMMAND radio_service_dab_tests)
+
+add_executable(radio_gates_tests radio_core/radio_gates_tests.cpp)
+target_include_directories(radio_gates_tests PRIVATE radio_core)
+target_link_libraries(radio_gates_tests PRIVATE radio_core GTest::gtest_main)
+add_test(NAME radio_gates_tests COMMAND radio_gates_tests)
+
+add_executable(radio_service_analog_tests
+  radio_core/radio_service_analog_tests.cpp)
+target_include_directories(radio_service_analog_tests PRIVATE radio_core)
+target_link_libraries(radio_service_analog_tests PRIVATE radio_core
+  GTest::gtest_main)
+add_test(NAME radio_service_analog_tests COMMAND radio_service_analog_tests)
+
+add_executable(radio_service_fault_tests
+  radio_core/radio_service_fault_tests.cpp)
+target_include_directories(radio_service_fault_tests PRIVATE radio_core)
+target_link_libraries(radio_service_fault_tests PRIVATE radio_core
+  GTest::gtest_main)
+add_test(NAME radio_service_fault_tests COMMAND radio_service_fault_tests)
 
 add_library(radio_shell_logic
   ../components/radio_shell/src/radio_clock.cpp

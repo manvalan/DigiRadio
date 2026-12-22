@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 34CE-1888-50BA-12A1
+// uses-cert: stamp-file GOLD 1AA6-B707-F2C1-5171
 /// @file
 /// Test doubles of the boot: a chip that answers by the last command, the
 /// RSTB line, the delay, an image, all writing one journal.
@@ -7,8 +7,10 @@
 #include <algorithm>
 #include <cstddef>
 #include <cstdint>
+#include <functional>
 #include <optional>
 #include <span>
+#include <utility>
 #include <vector>
 
 #include "boot_test_constants.hpp"
@@ -39,7 +41,7 @@ struct Event {
 using Journal = std::vector<Event>;
 
 /// Delay that writes the journal and moves the fake clock.
-// uses-cert: stamp GOLD 03BC-5CC7-5031-DD54
+// uses-cert: stamp GOLD 17FA-535C-4F6C-247B
 class JournalDelay final : public radio::IDelay {
 public:
     /// Both must outlive the delay.
@@ -49,17 +51,25 @@ public:
     {
     }
 
+    /// Runs hook at every later wait; an empty one stops.
+    // uses-cert: stamp GOLD D16D-C9CB-5A96-7F6F
+    void duringWait(std::function<void()> hook) { hook_ = std::move(hook); }
+
     /// Writes the wait down and moves the clock.
-    // uses-cert: stamp GOLD 320B-5F89-9E00-7604
+    // uses-cert: stamp GOLD 5565-BF2F-D668-CEB8
     void waitMs(std::uint32_t ms) override
     {
         journal_.push_back({Step::Wait, ms});
         time_.waitMs(ms);
+        if (hook_) {
+            hook_();
+        }
     }
 
 private:
     FakeRadioTime& time_;
     Journal& journal_;
+    std::function<void()> hook_;
 };
 
 /// RSTB line that writes the journal.
