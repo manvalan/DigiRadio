@@ -1,54 +1,70 @@
-// uses-cert: stamp-file GOLD 96B8-020E-E973-780B
+// uses-cert: stamp-file GOLD 1514-3A0F-9A77-D451
 /// @file
 /// The sleep countdown.
 
 #include "svc/sleep_timer.hpp"
 
-#include "svc/sleep_constants.hpp"
+#include <algorithm>
 
 namespace svc {
-
-// uses-cert: stamp GOLD 0538-D2A5-CC97-1836
-std::expected<void, SleepError> SleepTimer::start(std::uint32_t minutes,
-                                                  std::uint32_t nowMs)
+// uses-cert: stamp GOLD 8F04-3DDC-A5B7-FB9D
+void SleepTimer::start(SleepMinutes length,
+                       core::Instant<core::ms> now) noexcept
 {
-    if (minutes < kMinSleepMinutes || minutes > kMaxSleepMinutes) {
-        return std::unexpected(SleepError::OutOfRange);
-    }
-    countdown_ = Countdown{nowMs, minutes * kMsPerSleepMinute};
-    return {};
+    countdown_ = Countdown{now, core::convertTo<core::ms>(length.value())};
 }
 
-// uses-cert: stamp GOLD 29EF-F038-3A66-7D97
+// uses-cert: stamp GOLD 2F6D-98F9-E76A-5D3F
 bool SleepTimer::active() const noexcept { return countdown_.has_value(); }
 
-// uses-cert: stamp GOLD 4907-8BDF-E5CB-C8FC
-SleepStep SleepTimer::tick(std::uint32_t nowMs)
+// uses-cert: stamp GOLD 9074-DB9E-36D2-546A
+SleepStep SleepTimer::tick(core::Instant<core::ms> now)
 {
     if (!countdown_) {
-        return {SleepAction::Nothing, 0};
+        return NoStep{};
     }
-    const std::uint32_t elapsedMs = nowMs - countdown_->startMs;
-    if (elapsedMs < countdown_->durationMs) {
-        return stepBeforeEnd(countdown_->durationMs - elapsedMs);
+    const core::Delay<core::ms> left = timeLeft(*countdown_, now);
+    if (left > core::Delay<core::ms>{0}) {
+        return stepBeforeEnd(left);
     }
     countdown_.reset();
-    return {SleepAction::Standby, 0};
+    return StandbyStep{};
 }
 
-// uses-cert: stamp GOLD ED19-741A-B8DA-6D73
-SleepStep SleepTimer::stepBeforeEnd(std::uint32_t remainingMs)
+// uses-cert: stamp GOLD EA93-CFF4-B248-013D
+std::optional<core::Delay<core::ms>> SleepTimer::remaining(
+    core::Instant<core::ms> now) const
 {
-    if (remainingMs > kSleepFadeOutMs) {
-        return {SleepAction::Nothing, 0};
+    if (!countdown_) {
+        return std::nullopt;
     }
-    const auto fadedMs = static_cast<int>(kSleepFadeOutMs - remainingMs);
-    return {SleepAction::FadeOut,
-            fadedMs * kSleepFadeOutFloorDb /
-                static_cast<int>(kSleepFadeOutMs)};
+    return timeLeft(*countdown_, now);
 }
 
-// uses-cert: stamp GOLD 1339-0865-706C-3D62
+// uses-cert: stamp GOLD 210E-C2A7-F135-1C03
+core::Delay<core::ms> SleepTimer::timeLeft(const Countdown& countdown,
+                                           core::Instant<core::ms> now)
+{
+    const core::Delay<core::ms> nothing{0};
+    const auto elapsed = std::max(now - countdown.start, nothing);
+    return std::max(countdown.duration - elapsed, nothing);
+}
+
+// uses-cert: stamp GOLD 319F-619D-134A-E193
+SleepStep SleepTimer::stepBeforeEnd(core::Delay<core::ms> remaining)
+{
+    if (remaining > kSleepFadeOut) {
+        return NoStep{};
+    }
+    const core::Delay<core::ms> faded = kSleepFadeOut - remaining;
+    const auto percent = static_cast<core::percent::Rep>(
+        faded.value() * core::PercentRange::kMax.value() /
+        kSleepFadeOut.value());
+    // Time is left, so less than the whole fade has passed.
+    return FadeStep{*FadeProgress::make(core::Ratio<core::percent>{percent})};
+}
+
+// uses-cert: stamp GOLD 223E-39C9-1632-8E63
 void SleepTimer::cancel() noexcept { countdown_.reset(); }
 
 }  // namespace svc

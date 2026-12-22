@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 16F0-E639-DE04-702E
+// uses-cert: stamp-file GOLD BCFF-5406-C672-0BA2
 /// @file
 /// Tests of the last station kept in the playback memory.
 
@@ -17,23 +17,23 @@ namespace {
 
 using station_test::FakeKeyValueStore;
 
-// uses-cert: stamp GOLD 3925-0921-009C-3C8E
+// uses-cert: stamp GOLD 200C-C4C6-37BF-C196
 TEST(LastStationMemory, KeepsTheStationAndLeavesVolumeAndSource)
 {
     FakeKeyValueStore store;
     svc::PlaybackMemory memory(store);
     svc_test::FakeMillisClock clock;
     svc::LastStationMemory last(memory, clock);
-    EXPECT_TRUE(memory.chooseVolume(svc_test::kQuietVolumeDb, 0));
-    EXPECT_TRUE(memory.chooseSource(svc::AudioSource::Dab, 0));
+    EXPECT_TRUE(memory.chooseVolume(svc_test::kQuietVolumeDb, svc_test::kBoot));
+    EXPECT_TRUE(memory.chooseSource(svc::AudioSource::Dab, svc_test::kBoot));
     EXPECT_TRUE(last.remember(svc_test::kStationKhz));
     EXPECT_EQ(memory.current().lastStation(),
               svc::TuneTarget{svc_test::kStationKhz});
-    EXPECT_EQ(memory.current().volumeDb(), svc_test::kQuietVolumeDb);
+    EXPECT_EQ(memory.current().volume(), svc_test::kQuietVolumeDb);
     EXPECT_EQ(memory.current().source(), svc::AudioSource::Dab);
 }
 
-// uses-cert: stamp GOLD B710-BA90-3CF9-CFB4
+// uses-cert: stamp GOLD 2BDB-4C6B-65F3-D891
 TEST(LastStationMemory, TheWriteDelayStartsWhenItIsRemembered)
 {
     FakeKeyValueStore store;
@@ -42,9 +42,9 @@ TEST(LastStationMemory, TheWriteDelayStartsWhenItIsRemembered)
     svc::LastStationMemory last(memory, clock);
     clock.set(svc_test::kFirstChangeMs);
     EXPECT_TRUE(last.remember(svc_test::kStationKhz));
-    const std::uint32_t due =
-        svc_test::kFirstChangeMs + svc::kPlaybackWriteDelayMs;
-    EXPECT_TRUE(memory.tick(due - 1));
+    const auto due =
+        svc_test::kFirstChangeMs + svc::kPlaybackWriteDelay;
+    EXPECT_TRUE(memory.tick(due - svc_test::kOneMs));
     EXPECT_EQ(store.state().writes, 0U);
     EXPECT_TRUE(memory.tick(due));
     EXPECT_EQ(store.state().writes, 1U);
