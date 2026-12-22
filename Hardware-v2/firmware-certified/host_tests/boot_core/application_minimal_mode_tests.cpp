@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD EB46-6E15-AFED-FEE5
+// uses-cert: stamp-file GOLD 285B-6DBF-D088-D588
 /// @file
 /// Host tests of the minimal mode: the safe image is needed and cannot be
 /// had, so the board stays up, confirms nothing and never restarts by itself.
@@ -9,11 +9,14 @@
 #include <gtest/gtest.h>
 
 #include "application_fixtures.hpp"
+#include "../instant_at.hpp"
 
 namespace {
 
+using test_time::at;
+
 /// A board whose safe image cannot be activated.
-// uses-cert: stamp GOLD 561B-5C51-E263-B602
+// uses-cert: stamp GOLD 5641-AA4A-0A9B-EDB4
 class MinimalModeTest : public ApplicationTest {
 protected:
     // uses-cert: stamp GOLD D00E-ED61-2902-E62D
@@ -40,13 +43,14 @@ protected:
     }
 
     /// Ticks far past the stability window: nothing is decided on the image.
-    // uses-cert: stamp GOLD 97D8-970B-B26A-78B7
+    // uses-cert: stamp GOLD 4987-0068-5654-40F0
     static void expectNothingDecided(boot::Application& app,
                                      const fakes::CallLog& log)
     {
-        ASSERT_TRUE(app.confirmTick(boot::kStabilityWindowMs).has_value());
+        ASSERT_TRUE(app.confirmTick(at(boot::kStabilityWindow)).has_value());
         ASSERT_TRUE(
-            app.confirmTick(boot::kStabilityWindowMs * 2).has_value());
+            app.confirmTick(at(boot::kStabilityWindow * 2))
+                        .has_value());
         EXPECT_EQ(log.countOf("control.confirm"), 0U);
         EXPECT_EQ(log.countOf("control.reject"), 0U);
         EXPECT_EQ(log.countOf("control.restart"), 0U);
@@ -77,13 +81,13 @@ TEST_F(MinimalModeTest, HealthyBoardIsNeverConfirmed)
 }
 
 /// A fault in minimal mode does not reject the image, which would restart.
-// uses-cert: stamp GOLD 4B2A-BCC6-B8BD-AA04
+// uses-cert: stamp GOLD 84E9-572E-237C-4D3C
 TEST_F(MinimalModeTest, FaultyBoardIsNeverRejected)
 {
     reachTheLimit();
     auto app = application();
     static_cast<void>(app.startOrder());
-    boot::HealthReport stuck = healthAt(boot::kStabilityWindowMs);
+    boot::HealthReport stuck = healthAt(boot::kStabilityWindow);
     stuck.snapshot.taskStuck = true;
     health_.setReport(stuck);
     expectNothingDecided(app, log_);
@@ -136,7 +140,7 @@ TEST_F(MinimalModeTest, LaterBootsStayMinimal)
 
 /// A restart asked by an update or a command gets one trial of the image,
 /// whose confirmation clears the count.
-// uses-cert: stamp GOLD 5825-4631-98B3-6C09
+// uses-cert: stamp GOLD 7E5E-8AD5-1234-FF62
 TEST_F(MinimalModeTest, CommandedRestartGetsATrial)
 {
     reachTheLimit();
@@ -146,7 +150,7 @@ TEST_F(MinimalModeTest, CommandedRestartGetsATrial)
     const auto outcome = app.startOrder();
     ASSERT_TRUE(outcome.has_value());
     EXPECT_EQ(*outcome, boot::StartOutcome::Continued);
-    static_cast<void>(app.confirmTick(boot::kStabilityWindowMs));
+    static_cast<void>(app.confirmTick(at(boot::kStabilityWindow)));
     EXPECT_EQ(log_.countOf("control.confirm"), 1U);
     EXPECT_EQ(history_.abnormalCount().value(), 0);
 }

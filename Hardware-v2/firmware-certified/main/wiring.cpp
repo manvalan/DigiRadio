@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0C8B-3FB4-1BBC-0716
+// uses-cert: stamp-file GOLD C1CB-727D-23C5-09FD
 /// @file
 /// Construction of the boot path groups, in dependency order, and the start
 /// of the boot once every group exists.
@@ -61,31 +61,33 @@ boot::NetworkServices networkServices(const SupervisionParts& parts)
 }
 
 /// Identity, size and period of the Wi-Fi sampling task.
-// uses-cert: stamp GOLD 9F11-01EF-0378-DAF9
+// uses-cert: stamp GOLD 418A-4916-5550-B100
 boot_shell::PeriodicPlan wifiPlan()
 {
     return boot_shell::PeriodicPlan{
         boot_shell::kWifiTaskId, boot_shell::kWifiTaskName,
         boot_shell::kWifiTaskStackWords, boot_shell::kWifiTaskPriority,
-        boot_shell::kWifiSamplePeriodMs};
+        boot_shell::kWifiSamplePeriod};
 }
 
 /// Identity, size and period of the BLE maintenance task.
-// uses-cert: stamp GOLD E5C8-6378-9D64-C4C9
+// uses-cert: stamp GOLD 9BFC-4ED9-F65E-C4C3
 boot_shell::PeriodicPlan blePlan()
 {
     return boot_shell::PeriodicPlan{
         boot_shell::kBleTaskId, boot_shell::kBleTaskName,
         boot_shell::kBleTaskStackWords, boot_shell::kBleTaskPriority,
-        boot_shell::kBleSamplePeriodMs};
+        boot_shell::kBleSamplePeriod};
 }
 
-/// Sections of the health card. A refused list leaves the card without
-/// them: the health route must answer in any case.
-// uses-cert: stamp GOLD 7C63-9C4C-EA7E-95DD
-boot::HealthSections healthSections(const boot::IHealthSection& recovery)
+/// Members the components add to the health card. The list cannot be
+/// refused: each section has its own name, not one of the card's.
+// uses-cert: stamp GOLD 62E6-8348-166E-63BB
+boot::HealthSections healthSections(const Bluetooth& bluetooth,
+                                    const boot::IHealthSection& recovery)
 {
-    const std::array<const boot::IHealthSection*, 1> list{&recovery};
+    const auto list = std::to_array<const boot::IHealthSection*>(
+        {&bluetooth.section, &recovery});
     return boot::HealthSections::create(list).value_or(
         boot::HealthSections{});
 }
@@ -120,31 +122,32 @@ Link::Link(RadioSeams& radio, TimeSeams& time)
 
 /// The roaming reads the station through the seam; it never moves while an
 /// update is being received.
-// uses-cert: stamp GOLD 4891-E43E-C93E-E36C
+// uses-cert: stamp GOLD 6458-9017-8781-91BD
 Roaming::Roaming(RadioSeams& radio, boot_shell::WifiStation& station,
                  boot::IOtaSink& sink)
     : update(sink),
       radio(radio.roaming),
       service(this->radio, update),
-      poll(service, boot::kRoamPollMs),
+      poll(service, boot::kRoamPoll),
       loop(station, poll)
 {
 }
 
 /// The web side reads the health through the bridge, bound later by the
 /// supervision that builds the health source.
-// uses-cert: stamp GOLD 22AA-36DF-2F41-1255
-Web::Web(Persistence& persistence, RadioSeams& radio, Roaming& roaming,
-         Maintenance& maintenance)
-    : recoverySection(maintenance.start.safeReturn),
+// uses-cert: stamp GOLD 36F0-A3D4-8B9C-E218
+Web::Web(Foundations& base, RadioSeams& radio)
+    : recoverySection(base.maintenance.start.safeReturn),
       healthEndpoint(bridge, boot::BuildInfo{kFirmwareName},
-                     healthSections(recoverySection)),
-      recoveryEndpoint(persistence.table, persistence.control),
-      upload(persistence.table, roaming.update, persistence.control),
+                     healthSections(base.bluetooth, recoverySection)),
+      recoveryEndpoint(base.persistence.table, base.persistence.control),
+      upload(base.persistence.table, base.roaming.update,
+             base.persistence.control),
       server(radio.http,
              boot_shell::ServerEndpoints{
-                  healthEndpoint, recoveryEndpoint, upload,
-                  maintenance.passwordEndpoint, ble_maint::kBlePasswordPath})
+                 healthEndpoint, recoveryEndpoint, upload,
+                 base.maintenance.passwordEndpoint,
+                 ble_maint::kBlePasswordPath})
 {
 }
 
@@ -205,17 +208,19 @@ MaintenanceCrypto::MaintenanceCrypto()
 }
 
 /// The presence reads the reset history of the boot guard.
-// uses-cert: stamp GOLD 16EB-FE0A-30C5-A2C4
-MaintenanceGuard::MaintenanceGuard(const boot::IResetHistory& resets)
-    : presence(resets)
+// uses-cert: stamp GOLD 2DD4-6A31-099A-5948
+MaintenanceGuard::MaintenanceGuard(const boot::IResetHistory& resets,
+                                   const core::IMonotonicClock& clock)
+    : clock(clock), presence(resets)
 {
 }
 
 /// The password route works over the stores, the crypto and the guard.
-// uses-cert: stamp GOLD 0FE4-AD0D-455D-0D47
-Maintenance::Maintenance(StorageSeams& storage, Persistence& persistence)
+// uses-cert: stamp GOLD 65ED-D53F-A212-EAA3
+Maintenance::Maintenance(StorageSeams& storage, Persistence& persistence,
+                         const core::IMonotonicClock& clock)
     : stores(storage, persistence.credentials),
-      guarding(persistence.history),
+      guarding(persistence.history, clock),
       passwordEndpoint(ble_maint::PasswordEndpointParts{
           stores.passwords, crypto.factory, crypto.check, guarding.guard,
           guarding.presence, guarding.clock})
@@ -223,22 +228,22 @@ Maintenance::Maintenance(StorageSeams& storage, Persistence& persistence)
 }
 
 /// The groups every other group stands on, in dependency order.
-// uses-cert: stamp GOLD 166E-E300-B436-D9BB
+// uses-cert: stamp GOLD D32A-49B0-EE9A-F0C0
 Foundations::Foundations(Seams& seams)
     : persistence(seams.storage, seams.radio),
       link(seams.radio, seams.time),
       roaming(seams.radio, link.station, persistence.sink),
-      maintenance(seams.storage, persistence)
+      maintenance(seams.storage, persistence, link.clock)
 {
 }
 
 /// The BLE status reads the health source of the web side; the safe restart is
 /// its recovery endpoint; new credentials go to the production namespace.
-// uses-cert: stamp GOLD 54B4-A5DA-122A-C929
+// uses-cert: stamp GOLD 3886-BC23-7A65-39BF
 BleSide::BleSide(const BleSideParts& parts)
     : wifiSet(parts.maintenance.stores.wifi),
       status(parts.web.bridge, boot::BuildInfo{kFirmwareName},
-             parts.maintenance.start.safeReturn),
+             parts.bluetooth.status, parts.maintenance.start.safeReturn),
       router(ble_maint::BleEndpoints{status, wifiSet,
                                      parts.web.recoveryEndpoint}),
       gate(parts.maintenance.guarding.guard,
@@ -257,15 +262,16 @@ BleSide::BleSide(const BleSideParts& parts)
 }
 
 /// Builds the groups in the order they depend on each other.
-// uses-cert: stamp GOLD DD7F-4B45-82F3-828B
+// uses-cert: stamp GOLD 077F-973B-2AEF-59B0
 Board::Board()
     : base(seams),
-      web(base.persistence, seams.radio, base.roaming, base.maintenance),
+      web(base, seams.radio),
       diagnostics(seams.storage, base.persistence, base.link),
       supervision(SupervisionParts{seams.storage, base.persistence, base.link,
                                    web, diagnostics, base.roaming,
                                    base.maintenance}),
-      ble(BleSideParts{base.maintenance, web, base.link, supervision})
+      ble(BleSideParts{base.maintenance, base.bluetooth, web, base.link,
+                     supervision})
 {
 }
 

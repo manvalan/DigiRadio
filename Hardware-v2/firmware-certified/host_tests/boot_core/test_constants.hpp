@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C85D-CDA0-66D8-9FB9
+// uses-cert: stamp-file GOLD 8315-BFCC-ED12-3989
 /// @file
 /// Constants used only by the host tests of the boot core.
 #pragma once
@@ -6,11 +6,13 @@
 #include <cstddef>
 #include <cstdint>
 
+#include "core/quantity.hpp"
+
 namespace boot_test {
 
 /// Two-minute window of the earlier firmware. The product raises any window
 /// below the approved minimum, so tests use it to prove that the raise holds.
-constexpr std::uint32_t kLegacyStabilityWindowMs = 120000;
+constexpr core::Delay<core::ms> kLegacyStabilityWindow{120000};
 
 /// Bytes of the sample firmware body sent in an OTA upload.
 constexpr std::size_t kSampleBodyBytes = 8;
@@ -31,7 +33,7 @@ constexpr std::size_t kBodyFailsAfterBytes = 3;
 constexpr std::size_t kRepeatedHealthReads = 1000;
 
 /// Uptime of the sample board in the health and confirmation tests.
-constexpr std::uint32_t kSampleUptimeMs = 700000;
+constexpr core::Delay<core::ms> kSampleUptime{700000};
 
 /// Length of the safe image on the sample board.
 constexpr std::size_t kSafeSlotSample = 1;
@@ -43,21 +45,21 @@ constexpr std::uint32_t kConcurrentRounds = 20000;
 constexpr std::size_t kRecheckedPeriods = 3;
 
 /// Delay the Architect set before a board with no way in leaves for safe.
-constexpr std::uint32_t kExpectedNoCredentialsDelayMs = 120000;
+constexpr core::Delay<core::ms> kExpectedNoCredentialsDelay{120000};
 
 /// A press that starts too late to complete inside the recovery window.
-constexpr std::uint32_t kLatePressMs = 2500;
+constexpr core::Delay<core::ms> kLatePress{2500};
 
 /// Last sample of the recovery window, one poll before it closes.
-constexpr std::uint32_t kLastSamplePressMs = 4980;
+constexpr core::Delay<core::ms> kLastSamplePress{4980};
 
 /// Release of a late press, after the window has closed.
-constexpr std::uint32_t kReleaseAfterWindowMs = 5500;
+constexpr core::Delay<core::ms> kReleaseAfterWindow{5500};
 
 /// Wait after which that release is confirmed by the debounce.
-constexpr std::uint32_t kReleaseSeenMs = 5520;
+constexpr core::Delay<core::ms> kReleaseSeen{5520};
 
 /// Longest the sampling of the button may last: window plus hold.
-constexpr std::uint32_t kExpectedSamplingLimitMs = 8000;
+constexpr core::Delay<core::ms> kExpectedSamplingLimit{8000};
 
 }  // namespace boot_test

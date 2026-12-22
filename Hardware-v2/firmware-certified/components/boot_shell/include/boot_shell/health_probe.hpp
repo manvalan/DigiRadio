@@ -10,7 +10,7 @@ namespace boot_shell {
 
 /// Sends one GET to the health route of the board and reports whether it
 /// answered. The GET only reads: the health route changes no state.
-// uses-cert: stamp GOLD 4420-BEB5-843D-791D
+// uses-cert: stamp GOLD 8E63-1D0B-D369-04BB
 class HealthProbe final {
 public:
     /// Probes through the HTTP seam, which must outlive the probe.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A755-33EB-890B-3A57
+// uses-cert: stamp-file GOLD 3FB1-3BE3-DF0C-8EBD
 /// @file
 /// Host tests of the DSP ports over the platform interfaces, run through the
 /// platform fakes.
@@ -21,6 +21,7 @@
 #include "platform/explicit_command.hpp"
 #include "platform_core/command_key_for_tests.hpp"
 #include "platform_core/fake_gpio_pin.hpp"
+#include "platform_core/gate_rig.hpp"
 #include "platform_core/fake_spi_device.hpp"
 
 namespace {
@@ -191,10 +192,11 @@ TEST(SpiAdauBus, TimeoutStaysTimeout)
     EXPECT_EQ(read.error(), DspError::Timeout);
 }
 
-// uses-cert: stamp GOLD 1C6B-14E2-E906-F8EC
+// uses-cert: stamp GOLD C98B-A424-FF2D-AF59
 TEST(PlatformErrors, MapToTheDspCauses)
 {
     EXPECT_EQ(dsp::toDspError(PlatformError::Timeout), DspError::Timeout);
+    EXPECT_EQ(dsp::toDspError(PlatformError::WriteProtected), DspError::Spi);
     EXPECT_EQ(dsp::toDspError(PlatformError::NotPowered),
               DspError::NotPowered);
     EXPECT_EQ(dsp::toDspError(PlatformError::Nack), DspError::Spi);
@@ -283,20 +285,20 @@ TEST(GpioDspPins, PinErrorsAreReported)
     EXPECT_EQ(low.error(), DspError::Spi);
 }
 
-// uses-cert: stamp GOLD 4A47-9A10-AC6F-5AA2
+// uses-cert: stamp GOLD E2E3-7DF7-E4B2-AC3E
 TEST(RailsAnalogPower, OnOnlyOnceTheSupplyHasSettled)
 {
-    FakeGpioPin enable;
-    platform::PowerRails rails{enable};
+    platform_test::FakePowerDomain domain;
     FakeDspClock clock;
-    const RailsAnalogPower power{rails, clock};
+    const RailsAnalogPower power{domain.rails, clock};
     clock.set(kAnalogOnMs);
     EXPECT_FALSE(power.analogOn());
     const platform::ExplicitCommand command =
         platform::CommandAuthority::fromCommand(
             platform_test::CommandKeyForTests::make(),
             platform::CommandSource::Http);
-    ASSERT_TRUE(rails.enableAnalog(command, kAnalogOnMs).has_value());
+    ASSERT_TRUE(
+        domain.gate.enableAnalog(command, kAnalogOnMs).has_value());
     clock.set(kAnalogOnMs + kAnalogSettleWaitMs - 1);
     EXPECT_FALSE(power.analogOn());
     clock.set(kAnalogOnMs + kAnalogSettleWaitMs);

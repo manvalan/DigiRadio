@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9D03-34CB-E91C-4CEB
+// uses-cert: stamp-file GOLD 251B-ADC4-3768-0921
 /// @file
 /// Streams the body of an HTTP request in blocks, as the boot core expects.
 #pragma once
@@ -17,7 +17,7 @@ namespace boot_shell {
 /// Reads the body of one request through the exchange, a block at a time,
 /// into the storage the caller gives it. It never reads past the declared
 /// length of the body.
-// uses-cert: stamp GOLD 7969-DED8-84AF-5A8D
+// uses-cert: stamp GOLD B0E3-C807-E58D-295A
 class ExchangeBodyReader final : public boot::IBodyReader {
 public:
     /// Reads through the exchange into the storage, both of which must
@@ -26,7 +26,7 @@ public:
                        std::span<std::uint8_t> storage) noexcept;
 
     /// Declared length of the body in bytes.
-    [[nodiscard]] std::size_t contentLength() const override;
+    [[nodiscard]] core::Size<core::bytes> contentLength() const override;
 
     /// Reads the next block; a failed read or an early end is an error.
     [[nodiscard]] std::expected<void, boot::BootError> readChunk() override;

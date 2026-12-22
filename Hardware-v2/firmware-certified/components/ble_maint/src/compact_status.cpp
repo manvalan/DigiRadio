@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 663D-9B11-0C10-F171
+// uses-cert: stamp-file GOLD 1199-F03B-69A9-CE49
 /// @file
 /// Members of the compact status, and the length of the longest one.
 
@@ -89,8 +89,8 @@ constexpr std::size_t longestOf(
 }
 
 /// Digits of the number in the JSON.
-// uses-cert: stamp GOLD 5E4E-DE75-6D71-173C
-constexpr std::size_t digitsOf(std::uint32_t value) noexcept
+// uses-cert: stamp GOLD 6324-479D-D92B-B01C
+constexpr std::size_t digitsOf(std::uint64_t value) noexcept
 {
     std::size_t digits = 1;
     while (value >= kBleStatusDecimalBase) {
@@ -107,8 +107,9 @@ struct Member {
     std::size_t valueBytes;
 };
 
-constexpr std::uint32_t kLargestUptime =
-    std::numeric_limits<std::uint32_t>::max() / kBleStatusMsPerSecond;
+/// Seconds of the longest uptime the clock can count.
+constexpr auto kLargestUptime = core::truncateTo<core::s>(
+    core::Delay<core::ms>{std::numeric_limits<std::int64_t>::max()});
 constexpr std::size_t kSlotBytes =
     digitsOf(std::numeric_limits<std::uint8_t>::max());
 /// The minus sign and the digits of the most negative signal.
@@ -123,7 +124,7 @@ constexpr std::size_t kLetterBytes = quotedBytes(1);
 /// Every member renderCompactStatus writes.
 constexpr auto kMembers = std::to_array<Member>({
     {kBleStatusFirmwareKey, quotedBytes(kBleStatusFirmwareChars)},
-    {kBleStatusUptimeKey, digitsOf(kLargestUptime)},
+    {kBleStatusUptimeKey, digitsOf(kLargestUptime.value())},
     {kBleStatusSlotKey, kSlotBytes},
     {kBleStatusConfirmedKey, kFlagBytes},
     {kBleStatusResetKey, longestOf(kResetNames)},
@@ -178,21 +179,22 @@ std::string shortFirmware(std::string_view firmware)
 }
 
 /// Writes what runs: firmware, uptime, slot, confirmation and last reset.
-// uses-cert: stamp GOLD 3D5E-4CA9-D427-595A
+// uses-cert: stamp GOLD D2FC-C16E-694E-B0C8
 void addIdentity(boot::JsonObjectBuilder& json,
                  const boot::HealthReport& report, std::string_view firmware)
 {
     json.addText(kBleStatusFirmwareKey, shortFirmware(firmware));
-    json.addNumber(kBleStatusUptimeKey,
-                   report.snapshot.uptimeMs / kBleStatusMsPerSecond);
-    json.addNumber(kBleStatusSlotKey, report.slot.index);
+    const auto up = core::truncateTo<core::s>(
+        report.snapshot.uptime.fromOrigin());
+    json.addNumber(kBleStatusUptimeKey, up.value());
+    json.addNumber(kBleStatusSlotKey, report.slot.index.value());
     json.addLiteral(kBleStatusConfirmedKey,
                     report.confirmed ? boot::kJsonTrue : boot::kJsonFalse);
     json.addText(kBleStatusResetKey, nameOf(kResetNames, report.reset));
 }
 
 /// Writes the Wi-Fi state, the signal and the state of the BLE.
-// uses-cert: stamp GOLD 863C-97E0-720D-E145
+// uses-cert: stamp GOLD 92D0-4BE2-7A42-E931
 void addLinks(boot::JsonObjectBuilder& json, const boot::HealthReport& report)
 {
     json.addText(kBleStatusWifiKey, report.snapshot.wifiConnected
@@ -200,7 +202,7 @@ void addLinks(boot::JsonObjectBuilder& json, const boot::HealthReport& report)
                                         : kBleStatusWifiOff);
     const auto& link = report.radio.link;
     json.addLiteral(kBleStatusRssiKey,
-                    link ? std::to_string(link->rssi)
+                    link ? std::to_string(link->rssi.value())
                          : std::string(boot::kJsonNull));
     json.addText(kBleStatusBleKey, nameOf(kBleNames, report.radio.ble));
 }

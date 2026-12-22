@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 37BD-AE28-93F7-86F7
+// uses-cert: stamp-file GOLD A4FE-77A9-85DA-C5BE
 /// @file
 /// Limits, member names and letters of the compact BLE status.
 #pragma once
@@ -22,9 +22,6 @@ constexpr char kBleStatusTruncationMark = '~';
 /// Stands for a character that JSON would need to escape or that is not
 /// printable ASCII, so that no text grows when it is written.
 constexpr char kBleStatusReplacedChar = '?';
-
-/// Milliseconds in one second, for the uptime.
-constexpr std::uint32_t kBleStatusMsPerSecond = 1000;
 
 /// Base of the numbers in the JSON, to compute their longest length.
 constexpr std::uint32_t kBleStatusDecimalBase = 10;

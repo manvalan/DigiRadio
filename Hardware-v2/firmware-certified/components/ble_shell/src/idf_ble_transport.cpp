@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BB73-A3CA-FB81-DF5D
+// uses-cert: stamp-file GOLD DC86-CC75-9DAB-2BBA
 /// @file
 /// BLE transport on protocomm and NimBLE: the secure session, the three
 /// command endpoints, and the session events that feed the gate.
@@ -107,7 +107,7 @@ protocomm_ble_config_t bleConfig(
 
 }  // namespace
 
-// uses-cert: stamp GOLD F6D2-AF42-575D-6557
+// uses-cert: stamp GOLD 36FE-47E7-3525-D8FD
 IdfBleTransport::IdfBleTransport(ble_maint::BleCommandRouter& router,
                                  ble_maint::SessionGate& gate) noexcept
     : gate_(gate),
@@ -118,7 +118,7 @@ IdfBleTransport::IdfBleTransport(ble_maint::BleCommandRouter& router,
 {
 }
 
-// uses-cert: stamp GOLD 8CD9-9773-4CD7-3697
+// uses-cert: stamp GOLD A74C-0D38-0B6D-7BA2
 std::expected<void, ble_maint::TransportError> IdfBleTransport::start(
     const ble_maint::PasswordRecord& record)
 {
@@ -134,11 +134,11 @@ std::expected<void, ble_maint::TransportError> IdfBleTransport::start(
     return {};
 }
 
-// uses-cert: stamp GOLD 95B1-9F78-29AB-88BE
+// uses-cert: stamp GOLD EC1F-AF9F-7810-8B80
 void IdfBleTransport::advertise(ble_maint::AdvertisingMode mode,
-                                std::uint32_t intervalMs)
+                                core::Delay<core::ms> interval)
 {
-    static_cast<void>(intervalMs);
+    static_cast<void>(interval);
     if (mode == ble_maint::AdvertisingMode::Off) {
         stopStack();
     } else if (pc_ == nullptr && !salt_.empty()) {
@@ -146,7 +146,7 @@ void IdfBleTransport::advertise(ble_maint::AdvertisingMode mode,
     }
 }
 
-// uses-cert: stamp GOLD D300-C04A-3AC7-847A
+// uses-cert: stamp GOLD 38C2-679F-33A5-9E28
 void IdfBleTransport::stop()
 {
     stopStack();
@@ -154,7 +154,7 @@ void IdfBleTransport::stop()
     verifier_.clear();
 }
 
-// uses-cert: stamp GOLD 18DF-E6FE-AF15-D3EE
+// uses-cert: stamp GOLD A21B-D800-628C-6B7B
 void IdfBleTransport::startStack()
 {
     pc_ = protocomm_new();
@@ -163,7 +163,7 @@ void IdfBleTransport::startStack()
     }
 }
 
-// uses-cert: stamp GOLD 65BC-DDD4-5C20-EDAB
+// uses-cert: stamp GOLD 8858-3D59-31EC-BE41
 bool IdfBleTransport::configureStack()
 {
     const protocomm_security2_params_t params = {
@@ -181,7 +181,7 @@ bool IdfBleTransport::configureStack()
                                       &gate_) == ESP_OK;
 }
 
-// uses-cert: stamp GOLD B77B-E17F-ACF6-B79A
+// uses-cert: stamp GOLD 7AFC-F199-04F4-ECDF
 bool IdfBleTransport::addCommandEndpoints()
 {
     return protocomm_add_endpoint(pc_, kStatusEndpoint, runCommand,
@@ -192,7 +192,7 @@ bool IdfBleTransport::addCommandEndpoints()
                                   &bindings_[2]) == ESP_OK;
 }
 
-// uses-cert: stamp GOLD 82B9-B0B8-FBD4-C50E
+// uses-cert: stamp GOLD F2E0-B0D3-28AE-504C
 void IdfBleTransport::stopStack()
 {
     if (pc_ == nullptr) {
@@ -206,7 +206,7 @@ void IdfBleTransport::stopStack()
     lastStopClean_ = unregistered == ESP_OK && stopped == ESP_OK;
 }
 
-// uses-cert: stamp GOLD 4FCA-82EA-FC96-1DD2
+// uses-cert: stamp GOLD CB89-1FCB-0454-D2FD
 bool IdfBleTransport::stoppedCleanly() const noexcept
 {
     return lastStopClean_;

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F2FA-480E-EF56-58F9
+// uses-cert: stamp-file GOLD 18C0-07A4-527A-3AFF
 /// @file
 /// Implementation of the scripted slot table of the sink tests.
 #include "scripted_slot_table.hpp"
@@ -13,30 +13,31 @@
 
 namespace boot_shell_test {
 
-// uses-cert: stamp GOLD 02AF-029B-DB7C-8756
+// uses-cert: stamp GOLD 7F2A-8A91-9370-0552
 ScriptedSlotTable::ScriptedSlotTable(std::uint8_t running) noexcept
     : contents_{}, readable_{}, running_(running)
 {
     readable_.fill(true);
 }
 
-// uses-cert: stamp GOLD 5D97-B196-3752-B6FB
+// uses-cert: stamp GOLD 5536-18B4-77D9-D526
 void ScriptedSlotTable::setContent(std::uint8_t index,
                                    boot::SlotContent content) noexcept
 {
     contents_[index] = content;
 }
 
-// uses-cert: stamp GOLD 0A2F-9533-FA8C-9859
+// uses-cert: stamp GOLD B6E9-9BAD-6102-E460
 void ScriptedSlotTable::makeUnreadable(std::uint8_t index) noexcept
 {
     readable_[index] = false;
 }
 
-// uses-cert: stamp GOLD 1CB3-459C-2ABA-B43B
+// uses-cert: stamp GOLD 3443-24D8-1910-7165
 std::expected<boot::SlotInfo, boot::SlotError> ScriptedSlotTable::describe(
-    std::uint8_t index)
+    boot::SlotNumber number)
 {
+    const std::uint8_t index = number.value();
     if (index >= boot::kOtaSlotCount) {
         return std::unexpected(boot::SlotError::IndexOutOfRange);
     }
@@ -46,13 +47,13 @@ std::expected<boot::SlotInfo, boot::SlotError> ScriptedSlotTable::describe(
     const boot::RunningState state =
         index == running_ ? boot::RunningState::Running
                           : boot::RunningState::NotRunning;
-    return boot::SlotInfo::create(index, contents_[index], state);
+    return boot::SlotInfo::create(number, contents_[index], state);
 }
 
-// uses-cert: stamp GOLD 41E1-7371-0B26-E264
-std::uint8_t ScriptedSlotTable::runningIndex() const
+// uses-cert: stamp GOLD A6E1-71BE-B27C-C910
+boot::SlotNumber ScriptedSlotTable::runningIndex() const
 {
-    return running_;
+    return boot::SlotNumber{running_};
 }
 
 }  // namespace boot_shell_test

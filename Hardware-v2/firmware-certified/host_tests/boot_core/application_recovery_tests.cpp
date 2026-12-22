@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B797-9748-22A0-2E1A
+// uses-cert: stamp-file GOLD D3B8-9507-4764-3B28
 /// @file
 /// Host tests of the start order around the recovery: how long the button is
 /// followed after the window.
@@ -17,33 +17,33 @@ namespace {
 enum class Contact { Steady, Chattering };
 
 /// The one press of a scripted button, in time since the start of the window.
-// uses-cert: stamp GOLD 7E12-4DD4-F009-5B91
+// uses-cert: stamp GOLD 3DBE-CD50-056F-ADD0
 struct Press {
     /// Start of the press.
-    std::uint32_t fromMs;
+    core::Delay<core::ms> from;
     /// First instant after the press.
-    std::uint32_t untilMs;
+    core::Delay<core::ms> until;
     /// Whether the contact bounces at every sample.
     Contact contact = Contact::Steady;
 };
 
 /// A press held for exactly the hold time from the given instant.
-// uses-cert: stamp GOLD A6A6-03FF-5977-EA8D
-Press heldFrom(std::uint32_t fromMs)
+// uses-cert: stamp GOLD 07FE-0B1A-9A61-E04D
+Press heldFrom(core::Delay<core::ms> from)
 {
-    return Press{fromMs, fromMs + boot::kRecoveryHoldMs + boot::kButtonPollMs};
+    return Press{from, from + boot::kRecoveryHold + boot::kButtonPoll};
 }
 
 /// Time the start has spent between samples of the button.
-// uses-cert: stamp GOLD 9734-7D1F-3506-D2CF
-std::uint32_t waitedMs(const fakes::CallLog& log)
+// uses-cert: stamp GOLD 1CA9-563B-F1D3-16F0
+core::Delay<core::ms> waited(const fakes::CallLog& log)
 {
-    return static_cast<std::uint32_t>(log.countOf("delay.wait")) *
-           boot::kButtonPollMs;
+    return boot::kButtonPoll *
+           static_cast<std::uint32_t>(log.countOf("delay.wait"));
 }
 
 /// BOOT button that follows a press, on the time the start has waited.
-// uses-cert: stamp GOLD 67DC-8B3C-954C-E01A
+// uses-cert: stamp GOLD DEF1-07A4-A89A-FA8F
 class ScriptedButton : public boot::IButton {
 public:
     /// Binds the button to the log and to the press it plays.
@@ -54,23 +54,24 @@ public:
     }
 
     /// Level of the button at this read; every read is logged.
-    // uses-cert: stamp GOLD 09A1-47AD-2750-DC8E
+    // uses-cert: stamp GOLD C1C1-AF7E-F866-3ABA
     [[nodiscard]] boot::ButtonLevel read() const override
     {
-        const std::uint32_t nowMs = waitedMs(log_);
+        const core::Delay<core::ms> now = waited(log_);
         log_.record("button.read");
-        if (nowMs < press_.fromMs || nowMs >= press_.untilMs) {
+        if (now < press_.from || now >= press_.until) {
             return boot::ButtonLevel::Released;
         }
-        return levelInPress(nowMs);
+        return levelInPress(now);
     }
 
 private:
-    // uses-cert: stamp GOLD EA87-E4D1-A1AA-FD57
-    [[nodiscard]] boot::ButtonLevel levelInPress(std::uint32_t nowMs) const
+    // uses-cert: stamp GOLD F645-24E7-EEB2-A306
+    [[nodiscard]] boot::ButtonLevel levelInPress(
+        core::Delay<core::ms> now) const
     {
         const std::uint32_t poll =
-            (nowMs - press_.fromMs) / boot::kButtonPollMs;
+            (now - press_.from).value() / boot::kButtonPoll.value();
         const bool open =
             press_.contact == Contact::Chattering && poll % 2 == 1;
         return open ? boot::ButtonLevel::Released : boot::ButtonLevel::Pressed;
@@ -110,65 +111,66 @@ private:
 }  // namespace
 
 /// A press begun in the window is followed to the end of its hold.
-// uses-cert: stamp GOLD 24B4-42AB-3131-5D05
+// uses-cert: stamp GOLD CE06-B101-0D94-3B9D
 TEST_F(TimedPressTest, PressAt2500HeldGoesToSafe)
 {
-    const auto outcome = startWith(heldFrom(boot_test::kLatePressMs));
+    const auto outcome = startWith(heldFrom(boot_test::kLatePress));
     ASSERT_TRUE(outcome.has_value());
     EXPECT_EQ(*outcome, boot::StartOutcome::SafeRequested);
     EXPECT_EQ(log_.countOf("control.selectSlot.1"), 1U);
 }
 
 /// The last sample of the window still starts a press that counts.
-// uses-cert: stamp GOLD 31DF-B3E4-6384-DA5D
+// uses-cert: stamp GOLD D59E-030A-088C-CCA5
 TEST_F(TimedPressTest, PressAtLastSampleHeldGoesToSafe)
 {
-    const auto outcome = startWith(heldFrom(boot_test::kLastSamplePressMs));
+    const auto outcome = startWith(heldFrom(boot_test::kLastSamplePress));
     ASSERT_TRUE(outcome.has_value());
     EXPECT_EQ(*outcome, boot::StartOutcome::SafeRequested);
     EXPECT_EQ(log_.countOf("control.selectSlot.1"), 1U);
 }
 
 /// A press begun when the window closes is ignored, and the sampling ends.
-// uses-cert: stamp GOLD A072-9505-86AE-EA8A
+// uses-cert: stamp GOLD 9B89-882D-9C1D-C1C1
 TEST_F(TimedPressTest, PressAtWindowEndIsIgnored)
 {
-    const auto outcome = startWith(heldFrom(boot::kRecoveryWindowMs));
+    const auto outcome = startWith(heldFrom(boot::kRecoveryWindow));
     ASSERT_TRUE(outcome.has_value());
     EXPECT_EQ(*outcome, boot::StartOutcome::Continued);
     EXPECT_EQ(log_.countOf("control.restart"), 0U);
-    EXPECT_EQ(waitedMs(log_), boot::kRecoveryWindowMs);
+    EXPECT_EQ(waited(log_), boot::kRecoveryWindow);
 }
 
 /// A late press that is let go ends the sampling at the release.
-// uses-cert: stamp GOLD C056-BD33-7D63-BE38
+// uses-cert: stamp GOLD 0033-1899-2405-836D
 TEST_F(TimedPressTest, LatePressReleasedEndsAtTheRelease)
 {
-    const auto outcome = startWith(Press{boot_test::kLastSamplePressMs,
-                                         boot_test::kReleaseAfterWindowMs});
+    const auto outcome = startWith(Press{boot_test::kLastSamplePress,
+                                         boot_test::kReleaseAfterWindow});
     ASSERT_TRUE(outcome.has_value());
     EXPECT_EQ(*outcome, boot::StartOutcome::Continued);
-    EXPECT_EQ(waitedMs(log_), boot_test::kReleaseSeenMs);
+    EXPECT_EQ(waited(log_), boot_test::kReleaseSeen);
 }
 
 /// A contact that bounces at every sample counts as held by the debounce,
 /// and the sampling still ends within its limit.
-// uses-cert: stamp GOLD 5946-A803-FB5D-ACE1
+// uses-cert: stamp GOLD D2BA-E339-C37A-137D
 TEST_F(TimedPressTest, ChatteringContactEndsWithinTheLimit)
 {
     const auto outcome = startWith(Press{
-        boot_test::kLastSamplePressMs, UINT32_MAX, Contact::Chattering});
+        boot_test::kLastSamplePress,
+        core::Delay<core::ms>{UINT32_MAX}, Contact::Chattering});
     ASSERT_TRUE(outcome.has_value());
     EXPECT_EQ(*outcome, boot::StartOutcome::SafeRequested);
-    EXPECT_LE(waitedMs(log_), boot_test::kExpectedSamplingLimitMs);
+    EXPECT_LE(waited(log_), boot_test::kExpectedSamplingLimit);
 }
 
 /// The hard limit of the sampling is the window plus the hold.
-// uses-cert: stamp GOLD D84F-4FD2-6B64-DBC7
+// uses-cert: stamp GOLD 35EA-186B-29B6-FFF3
 TEST(RecoverySamplingLimit, IsTheWindowPlusTheHold)
 {
-    EXPECT_EQ(boot::kRecoverySamplingLimitMs,
-              boot_test::kExpectedSamplingLimitMs);
+    EXPECT_EQ(boot::kRecoverySamplingLimit,
+              boot_test::kExpectedSamplingLimit);
 }
 
 /// Which step of the return to the safe image fails.
@@ -227,19 +229,19 @@ private:
 };
 
 /// The button asks for safe and the slot cannot be read.
-// uses-cert: stamp GOLD 7F0C-1D2F-99CA-1F34
+// uses-cert: stamp GOLD 7303-D32D-390A-3C2A
 TEST_F(FailedSafeReturnTest, ButtonWithUnreadableSlotContinues)
 {
     failDescribe();
-    expectBootContinued(startWith(heldFrom(0)));
+    expectBootContinued(startWith(heldFrom(core::Delay<core::ms>{0})));
 }
 
 /// The button asks for safe and the activation is refused.
-// uses-cert: stamp GOLD 454C-FDD1-4A82-FEBD
+// uses-cert: stamp GOLD B7D1-6F9A-49AD-2677
 TEST_F(FailedSafeReturnTest, ButtonWithRefusedActivationContinues)
 {
     failSelect();
-    expectBootContinued(startWith(heldFrom(0)));
+    expectBootContinued(startWith(heldFrom(core::Delay<core::ms>{0})));
 }
 
 /// The guard asks for safe and the slot cannot be read.
