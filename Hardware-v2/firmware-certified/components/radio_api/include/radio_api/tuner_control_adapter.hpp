@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 53B1-3C9D-F0AF-C4A8
+// uses-cert: stamp-file GOLD C5B1-B1AB-4AA5-B213
 /// @file
 /// The radio behind the tuner port of the HTTP layer.
 #pragma once
@@ -10,11 +10,12 @@
 #include "radio/service_list_box.hpp"
 #include "core/monotonic_clock.hpp"
 #include "radio_api/radio_command_queue.hpp"
+#include "radio_api/scan_call.hpp"
 
 namespace radio_api {
 
 /// What the adapter is given. All must outlive it.
-// uses-cert: stamp GOLD E69A-B74B-01BF-59A9
+// uses-cert: stamp GOLD 42DE-44D8-C856-EA69
 struct TunerAdapterPorts {
     /// The way to the radio task.
     IRadioCommandQueue& queue;
@@ -24,13 +25,15 @@ struct TunerAdapterPorts {
     const radio::IServiceListSource& services;
     /// The clock the deadlines are told on.
     const core::IMonotonicClock& clock;
+    /// The seek, run and awaited.
+    ScanCall& scans;
 };
 
 /// Implements api::ITunerControl over the radio task. status() and
 /// services() read what is published and ask nothing of the radio. tune()
 /// and play() answer synchronously, each within one budget
 /// (reply_budget_constants.hpp). It never powers the analog side.
-// uses-cert: stamp GOLD B9F4-F78D-3F7E-6C0C
+// uses-cert: stamp GOLD D60D-DBB1-D0A1-C0A2
 class TunerControlAdapter final : public api::ITunerControl {
 public:
     /// The collaborators must outlive the adapter.
@@ -50,9 +53,10 @@ public:
     [[nodiscard]] std::expected<void, api::PortFailure> play(
         const api::PlayRequest& request) override;
 
-    /// Not supported: always Unavailable.
+    /// Seeks, booting FM when needed; blocks until the seek ends.
     [[nodiscard]] std::expected<core::Frequency<core::kHz>, api::PortFailure>
-    seek(api::SeekDirection direction) override;
+    seek(api::SeekDirection direction,
+         core::Delay<core::ms> deadline) override;
 
     /// The programmes of the list last published; none when there is no
     /// list.

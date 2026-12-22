@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DCDD-A93F-4271-E302
+// uses-cert: stamp-file GOLD E053-8088-0174-DB61
 /// @file
 /// The groups a RadioStack is made of.
 #pragma once
@@ -160,7 +160,7 @@ struct RadioChip {
 };
 
 /// What the other tasks reach the radio through, and its own loop.
-// uses-cert: stamp GOLD FD5E-C0DA-9389-A82E
+// uses-cert: stamp GOLD BB77-FA27-D2E4-ED14
 struct RadioFront {
     /// Over the service.
     RadioFront(radio::RadioService& service, RadioPace& pace,
@@ -170,6 +170,8 @@ struct RadioFront {
     radio::ServiceListBox lists;
     /// Command queue.
     RadioMailbox mailbox;
+    /// Scans run and awaited for the HTTP layer.
+    radio_api::ScanCall scans;
     /// Tuner port of the HTTP layer.
     radio_api::TunerControlAdapter tuner;
     /// Calibration port of the HTTP layer.

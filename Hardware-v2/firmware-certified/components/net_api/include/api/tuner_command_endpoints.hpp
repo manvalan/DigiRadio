@@ -52,7 +52,7 @@ private:
 };
 
 /// POST /api/tuner/seek: seeks an FM station.
-// uses-cert: stamp GOLD D81C-BD36-96A2-DD48
+// uses-cert: stamp GOLD AEE4-E51F-2420-E60E
 class TunerSeekEndpoint final : public boot::IEndpoint {
 public:
     /// Uses the port and the gate, which must outlive the endpoint.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BA54-A8F4-723F-A3C4
+// uses-cert: stamp-file GOLD 1AC2-88AC-8A23-DAD0
 /// @file
 /// The job slot.
 
@@ -6,15 +6,18 @@
 
 namespace radio {
 
-// uses-cert: stamp GOLD AA4B-7BAB-B9C8-EAE2
+// uses-cert: stamp GOLD 696A-BD57-CA15-2748
 ScanJobSlot::ScanJobSlot(const ScanContext& context) noexcept
     : context_(context)
 {
 }
 
-// uses-cert: stamp GOLD 5C64-CF1D-887D-A9DB
-IScanJob* ScanJobSlot::make(const ScanRequest&)
+// uses-cert: stamp GOLD 2B98-2588-5727-3872
+IScanJob* ScanJobSlot::make(const ScanRequest& request)
 {
+    if (request.kind == ScanKind::Seek) {
+        return &job_.emplace<SeekJob>(context_, request);
+    }
     return nullptr;
 }
 

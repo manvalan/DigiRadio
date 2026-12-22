@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8A27-326D-151C-A095
+// uses-cert: stamp-file GOLD A664-37B6-7A21-31A4
 /// @file
 /// Test doubles of the radio service: a chip that boots either band and
 /// answers the tuners, the analog side and the watchdog.
@@ -15,6 +15,7 @@
 
 #include "boot_fakes.hpp"
 #include "dab_test_constants.hpp"
+#include "fake_band.hpp"
 #include "fm_test_constants.hpp"
 #include "radio/alive.hpp"
 #include "radio/analog_state.hpp"
@@ -24,7 +25,7 @@
 namespace radio_test {
 
 /// What the chip adds to a reply for the tuners.
-// uses-cert: stamp GOLD 4938-B3AE-D398-C57B
+// uses-cert: stamp GOLD 3CA7-AB16-DD75-E578
 class ChipReplies {
 public:
     /// From now on the list says it is longer than one read can carry.
@@ -47,6 +48,14 @@ public:
         stations_[units] = steps;
     }
 
+    /// From now on this band answers the FM commands.
+    // uses-cert: stamp GOLD F460-A52F-FE33-C77B
+    void useBand(FakeBand& band) noexcept { band_ = &band; }
+
+    /// The band in use, null without one.
+    // uses-cert: stamp GOLD 12CC-4C01-DF3D-77D3
+    [[nodiscard]] FakeBand* band() noexcept { return band_; }
+
     /// Notes which channel was tuned.
     // uses-cert: stamp GOLD 670E-B5D0-4DBA-76B9
     void tuned(std::uint16_t units)
@@ -59,10 +68,14 @@ public:
     }
 
     /// Adds to a reply what a tuner expects after this command.
-    // uses-cert: stamp GOLD E4D2-B92B-5AA8-AF61
+    // uses-cert: stamp GOLD 9379-2F48-9770-DF6C
     void dress(std::uint8_t last, std::span<std::uint8_t> in)
     {
         in[1] |= stc_;
+        if (last == kSeenFmRsq && band_ != nullptr) {
+            band_->answer(in);
+            return;
+        }
         if (last == kSeenFmRsq) {
             tellSignal(in);
         }
@@ -124,6 +137,7 @@ private:
         copy(kTwoServices, in.subspan(std::min(kReplyHead.size(), in.size())));
     }
 
+    FakeBand* band_ = nullptr;
     std::uint8_t stc_ = kStcBit;
     bool hugeList_ = false;
     bool listNews_ = false;
@@ -133,7 +147,7 @@ private:
 
 /// The boot chip, made to run the application that was loaded and to answer
 /// the status and list queries of the tuners.
-// uses-cert: stamp GOLD 2864-4D3D-FA6A-26C8
+// uses-cert: stamp GOLD 01DF-CAF7-2E8F-8E7C
 class ServiceChip final : public platform::ISpiDevice {
 public:
     /// The inner chip must outlive this one.
@@ -200,10 +214,13 @@ private:
     }
 
     /// Keeps the command written, and which image was loaded.
-    // uses-cert: stamp GOLD 42BC-AC5B-BCCD-C1CE
+    // uses-cert: stamp GOLD F6EC-B668-42CD-02EE
     void note(std::span<const std::uint8_t> out)
     {
         last_ = out.front();
+        if (auto* band = replies_.band()) {
+            band->note(out);
+        }
         if (last_ == kSeenFmTune || last_ == kSeenDabTune) {
             tune_.assign(out.begin(), out.end());
         }

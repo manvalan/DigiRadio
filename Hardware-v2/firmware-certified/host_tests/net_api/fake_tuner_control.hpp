@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 19C5-79FC-4D5D-9538
+// uses-cert: stamp-file GOLD 4D11-FA24-9664-DB2C
 /// @file
 /// Tuner port that records the calls and answers what the test scripted.
 #pragma once
@@ -12,7 +12,7 @@
 namespace api_test {
 
 /// What the tuner port was asked: how often, and with what.
-// uses-cert: stamp GOLD D316-185B-4CE0-7279
+// uses-cert: stamp GOLD 8B03-A5B8-5E7F-1014
 struct TunerCalls {
     /// Number of calls of the queries.
     std::size_t reads = 0;
@@ -24,6 +24,8 @@ struct TunerCalls {
     std::optional<api::PlayRequest> play;
     /// Last seek direction.
     std::optional<api::SeekDirection> seek;
+    /// Deadline of the last seek.
+    core::Delay<core::ms> seekDeadline{0};
 
     /// Notes one query.
     // uses-cert: stamp GOLD 337C-2B11-C806-4E21
@@ -46,17 +48,18 @@ struct TunerCalls {
     }
 
     /// Notes a seek command.
-    // uses-cert: stamp GOLD C516-3C46-F7CC-D2D7
-    void note(api::SeekDirection direction)
+    // uses-cert: stamp GOLD AF60-069E-F06C-92A0
+    void note(api::SeekDirection direction, core::Delay<core::ms> deadline)
     {
         ++mutations;
         seek = direction;
+        seekDeadline = deadline;
     }
 };
 
 /// A tuner that counts reads and mutations; with a failure set, every call
 /// answers it.
-// uses-cert: stamp GOLD A0B6-ACD9-63D0-0273
+// uses-cert: stamp GOLD 446E-2808-276E-4DE0
 class FakeTunerControl final : public api::ITunerControl {
 public:
     /// Failure every call answers, when set.
@@ -104,10 +107,11 @@ public:
 
     /// Records the direction.
     [[nodiscard]] std::expected<core::Frequency<core::kHz>, api::PortFailure>
-    // uses-cert: stamp GOLD D82B-4887-24C4-86A3
-    seek(api::SeekDirection direction) override
+    // uses-cert: stamp GOLD 0E0A-B8F3-DD2A-CB61
+    seek(api::SeekDirection direction,
+         core::Delay<core::ms> deadline) override
     {
-        calls.note(direction);
+        calls.note(direction, deadline);
         return answer(sought);
     }
 

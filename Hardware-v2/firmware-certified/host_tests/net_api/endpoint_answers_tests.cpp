@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E4A8-91F0-70D1-DB3B
+// uses-cert: stamp-file GOLD 84CC-4A34-F43C-0B2C
 /// @file
 /// Every row of the status and reason tables, and the command gate.
 
@@ -45,6 +45,8 @@ constexpr auto kRows = std::to_array<ExpectedRow>({
      R"({"status":"error","reason":"store_failed"})"},
     {PortFailure::Busy, HttpStatus::Conflict, HttpStatus::Conflict,
      R"({"status":"error","reason":"busy"})"},
+    {PortFailure::TuneFailed, HttpStatus::Conflict, HttpStatus::Conflict,
+     R"({"status":"error","reason":"tune_failed"})"},
 });
 
 /// Each port failure has the status of its family and its reason.
@@ -80,6 +82,7 @@ constexpr auto kStatusRows = std::to_array<StatusRow>({
     {PortFailure::NotFound, HttpStatus::InternalError},
     {PortFailure::StoreFailed, HttpStatus::InternalError},
     {PortFailure::Busy, HttpStatus::InternalError},
+    {PortFailure::TuneFailed, HttpStatus::InternalError},
 });
 
 /// The status query answers as the legacy firmware: 500 with the reason,

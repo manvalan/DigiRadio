@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B13B-C7CC-6311-1F7C
+// uses-cert: stamp-file GOLD 8BE3-EC9D-4136-B258
 /// @file
 /// Why a port of the HTTP layer could not serve a call.
 #pragma once
@@ -22,7 +22,9 @@ enum class PortFailure {
     /// The change could not be stored.
     StoreFailed,
     /// The device is taken by a long operation.
-    Busy
+    Busy,
+    /// A seek found no station in its time.
+    TuneFailed
 };
 
 }  // namespace api

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2096-05B2-D5D8-ECCB
+// uses-cert: stamp-file GOLD 2488-3FFA-3C10-9CC7
 /// @file
 /// POST /api/tuner/tune, /api/tuner/play and /api/tuner/seek.
 
@@ -95,7 +95,7 @@ TEST_F(TunerCommandEndpointTest, PlayAnswersPlaying)
 }
 
 /// Seek passes the direction on and answers the frequency reached.
-// uses-cert: stamp GOLD 8C6B-E630-3088-6644
+// uses-cert: stamp GOLD 01E8-62CE-3509-221C
 TEST_F(TunerCommandEndpointTest, SeekAnswersTheFrequency)
 {
     tuner.sought = core::Frequency<core::kHz>{api_test::kFmKhz};
@@ -106,6 +106,7 @@ TEST_F(TunerCommandEndpointTest, SeekAnswersTheFrequency)
     EXPECT_EQ(response.status, boot::HttpStatus::Ok);
     EXPECT_EQ(response.body, R"({"frequency_khz":101500})");
     EXPECT_EQ(tuner.calls.seek, api::SeekDirection::Down);
+    EXPECT_EQ(tuner.calls.seekDeadline, api::kSeekDeadline);
     EXPECT_EQ(gate.asked, commands::CommandId::RadioControl);
 }
 

@@ -17,6 +17,7 @@ idf_component_register(
          "src/scan_box.cpp" "src/scan_job_slot.cpp"
          "src/scan_runner.cpp" "src/scan_commands.cpp"
          "src/radio_operations.cpp"
+         "src/found_fm.cpp" "src/seek_job.cpp"
          "src/tuner_link.cpp"
          "src/stc_waiter.cpp"
          "src/boot_status.cpp"

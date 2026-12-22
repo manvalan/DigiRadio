@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FF40-018C-6D73-A856
+// uses-cert: stamp-file GOLD 80E1-C9E9-84ED-A3AB
 /// @file
 /// How long a tuner route may wait for the radio task.
 #pragma once
@@ -18,5 +18,9 @@ constexpr core::Delay<core::ms> kMeasureReplyBudget{30000};
 
 /// An application of crystal values: a reboot and the restore.
 constexpr core::Delay<core::ms> kApplyReplyBudget{10000};
+
+/// Time between the budget of a scan job and the deadline of its caller:
+/// room to give the station back and to answer.
+constexpr core::Delay<core::ms> kScanReplyMargin{1000};
 
 }  // namespace radio_api

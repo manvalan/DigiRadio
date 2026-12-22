@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 32A9-E24A-FAC1-077B
+// uses-cert: stamp-file GOLD 400B-32F4-63B2-8602
 /// @file
 /// Host tests of the radio behind the tuner port.
 
@@ -9,6 +9,8 @@
 #include "fake_radio_command_queue.hpp"
 #include "fake_radio_health_source.hpp"
 #include "fake_radio_time.hpp"
+#include "radio_api/reply_budget_constants.hpp"
+#include "radio/scan_box.hpp"
 #include "radio_api/reply_budget_constants.hpp"
 #include "radio_api/tuner_control_adapter.hpp"
 #include "radio_api_samples.hpp"
@@ -21,13 +23,18 @@ using radio_api_test::Submitted;
 namespace command = radio::command;
 
 /// The adapter over the fakes.
-// uses-cert: stamp GOLD 3FF6-CA26-79AA-698E
+constexpr core::Delay<core::ms> kDeadline = api::kSeekDeadline;
+
+// uses-cert: stamp GOLD DCF9-2552-99B2-B03A
 struct Rig {
     radio_api_test::FakeRadioCommandQueue queue;
     radio_test::FakeRadioHealthSource health;
     radio::ServiceListBox lists;
     radio_test::FakeRadioTime time;
-    radio_api::TunerControlAdapter adapter{{queue, health, lists, time}};
+    radio::ScanBox box{time};
+    radio_api::ScanCall scans{{queue, box, time, time}};
+    radio_api::TunerControlAdapter adapter{
+        {queue, health, lists, time, scans}};
 };
 
 /// A command the radio refused.
@@ -229,13 +236,48 @@ TEST(TunerControlAdapter, listsNothingAndAsksNothingWithoutAList)
     EXPECT_TRUE(rig.queue.commands.empty());
 }
 
-// uses-cert: stamp GOLD EE40-0B72-D573-0BD2
-TEST(TunerControlAdapter, cannotSeek)
+// uses-cert: stamp GOLD 90D9-4FEA-C9C7-2A79
+TEST(TunerControlAdapter, seekWaitsNoLongerThanItsDeadline)
 {
     Rig rig;
-    EXPECT_EQ(rig.adapter.seek(api::SeekDirection::Up).error(),
-              PortFailure::Unavailable);
-    EXPECT_TRUE(rig.queue.commands.empty());
+    rig.box.begin({});
+
+    EXPECT_EQ(rig.adapter.seek(api::SeekDirection::Up, kDeadline).error(),
+              api::PortFailure::Timeout);
+    ASSERT_EQ(rig.queue.commands.size(), 2U);
+    EXPECT_TRUE(std::holds_alternative<radio::command::CancelScan>(
+        rig.queue.commands.back()));
 }
+
+/// The seek budget leaves the margin to answer.
+// uses-cert: stamp GOLD B466-3F48-4C58-6EFF
+TEST(TunerControlAdapter, asksASeekWithAShorterBudget)
+{
+    Rig rig;
+    rig.box.begin({});
+    rig.box.finish({.state = radio::ScanState::Failed});
+
+    EXPECT_EQ(rig.adapter.seek(api::SeekDirection::Down, kDeadline).error(),
+              api::PortFailure::TuneFailed);
+    const auto& sent = std::get<radio::command::StartScan>(
+        rig.queue.commands.front());
+    EXPECT_EQ(sent.request.way, radio::SeekWay::Down);
+    EXPECT_EQ(sent.request.budget,
+              kDeadline - radio_api::kScanReplyMargin);
+}
+
+/// A seek that ended on a station answers its frequency.
+// uses-cert: stamp GOLD FF1C-2C21-7F17-7E44
+TEST(TunerControlAdapter, answersTheStationOfTheSeek)
+{
+    Rig rig;
+    rig.box.begin({});
+    const core::Frequency<core::kHz> khz{radio_api_test::kFmKhz};
+    rig.box.add(radio::FoundFm{.frequency = *radio::FmFrequency::make(khz)});
+    rig.box.finish({});
+
+    EXPECT_EQ(rig.adapter.seek(api::SeekDirection::Up, kDeadline), khz);
+}
+
 
 }  // namespace

@@ -928,6 +928,8 @@ add_library(radio_core
   ../components/radio_core/src/scan_runner.cpp
   ../components/radio_core/src/scan_commands.cpp
   ../components/radio_core/src/radio_operations.cpp
+  ../components/radio_core/src/found_fm.cpp
+  ../components/radio_core/src/seek_job.cpp
   ../components/radio_core/src/tuner_link.cpp
   ../components/radio_core/src/stc_waiter.cpp
   ../components/radio_core/src/boot_status.cpp
@@ -1684,6 +1686,7 @@ add_library(radio_api
   ../components/radio_api/src/port_failure_map.cpp
   ../components/radio_api/src/tuner_view_map.cpp
   ../components/radio_api/src/tuner_control_adapter.cpp
+  ../components/radio_api/src/scan_call.cpp
   ../components/radio_api/src/xtal_diag.cpp
   ../components/radio_api/src/calibration_map.cpp
   ../components/radio_api/src/calibration_control_adapter.cpp
@@ -2147,3 +2150,8 @@ target_include_directories(scan_runner_tests PRIVATE radio_core)
 target_link_libraries(scan_runner_tests PRIVATE radio_core
   GTest::gtest_main)
 add_test(NAME scan_runner_tests COMMAND scan_runner_tests)
+
+add_executable(scan_seek_tests radio_core/scan_seek_tests.cpp)
+target_include_directories(scan_seek_tests PRIVATE radio_core)
+target_link_libraries(scan_seek_tests PRIVATE radio_core GTest::gtest_main)
+add_test(NAME scan_seek_tests COMMAND scan_seek_tests)
