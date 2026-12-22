@@ -1535,7 +1535,9 @@ add_library(radio_api
   ../components/radio_api/src/port_failure_map.cpp
   ../components/radio_api/src/tuner_view_map.cpp
   ../components/radio_api/src/tuner_control_adapter.cpp
-  ../components/radio_api/src/xtal_diag.cpp)
+  ../components/radio_api/src/xtal_diag.cpp
+  ../components/radio_api/src/calibration_map.cpp
+  ../components/radio_api/src/calibration_control_adapter.cpp)
 target_include_directories(radio_api PUBLIC
   ../components/radio_api/include)
 target_link_libraries(radio_api PUBLIC radio_core net_api)
@@ -1769,3 +1771,9 @@ add_executable(crystal_apply_tests radio_core/crystal_apply_tests.cpp)
 target_include_directories(crystal_apply_tests PRIVATE radio_core)
 target_link_libraries(crystal_apply_tests PRIVATE radio_core GTest::gtest_main)
 add_test(NAME crystal_apply_tests COMMAND crystal_apply_tests)
+add_executable(calibration_control_adapter_tests
+  radio_api/calibration_control_adapter_tests.cpp)
+target_link_libraries(calibration_control_adapter_tests
+  PRIVATE radio_api GTest::gtest_main)
+add_test(NAME calibration_control_adapter_tests
+  COMMAND calibration_control_adapter_tests)

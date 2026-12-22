@@ -1,10 +1,11 @@
-// uses-cert: stamp-file GOLD B4BA-D27F-CF0F-577F
+// uses-cert: stamp-file GOLD C35A-7EAC-FD7E-B044
 /// @file
 /// The whole radio over the seams of the board.
 #pragma once
 
 #include <expected>
 
+#include "api/calibration_control.hpp"
 #include "api/tuner_control.hpp"
 #include "boot/boot_error.hpp"
 #include "boot/clock.hpp"
@@ -22,7 +23,7 @@ namespace radio_shell {
 /// The radio from the chip lines to the tuner port. It is large (service,
 /// mailbox): keep it static. Building it reads the image store once; no
 /// line and no bus is touched until a command finds the analog side on.
-// uses-cert: stamp GOLD 0144-BB8E-3107-9637
+// uses-cert: stamp GOLD C543-DDBF-F128-165A
 class RadioStack final {
 public:
     /// The seams must outlive the stack.
@@ -37,6 +38,9 @@ public:
 
     /// The tuner port of the HTTP layer.
     [[nodiscard]] api::ITunerControl& tuner() noexcept;
+
+    /// The calibration port of the HTTP layer.
+    [[nodiscard]] api::IRadioCalibration& calibration() noexcept;
 
     /// The loop of the radio task, for start() and for the host tests.
     [[nodiscard]] RadioTask& task() noexcept;
