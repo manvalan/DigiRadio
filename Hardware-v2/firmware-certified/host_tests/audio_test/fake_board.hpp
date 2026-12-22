@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3802-DD77-1D13-A734
+// uses-cert: stamp-file GOLD 0758-6EA2-408D-C51F
 /// @file
 /// A radio made of fakes of every port of the audio test. The meters read
 /// what the fake sources really play, so a test checks the order of the
@@ -126,7 +126,7 @@ struct ProbeScript {
 };
 
 /// The DSP: its meters follow the sound.
-// uses-cert: stamp GOLD BF4B-54D6-D7CE-BF5C
+// uses-cert: stamp GOLD 37B0-218E-2D0B-7A0E
 class FakeLineProbe final : public dsp::IDspLineProbe {
 public:
     /// Listens to the sound.
@@ -148,6 +148,16 @@ public:
         }
         return dsp::DspRestorePoint{
             sound_.volume, sound_.output, sound_.signal};
+    }
+
+    /// Ready unless told to refuse.
+    // uses-cert: stamp GOLD 4C63-28EF-C0AC-A5AA
+    std::expected<void, dsp::DspBlocked> programReady() const override
+    {
+        if (script.blocked) {
+            return std::unexpected(*script.blocked);
+        }
+        return {};
     }
 
     /// Records the measure.

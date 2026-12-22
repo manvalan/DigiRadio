@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FEED-DA27-CFBC-1D1F
+// uses-cert: stamp-file GOLD 0169-DB73-4666-4F4E
 /// @file
 /// The line probe over the DSP task.
 
@@ -56,8 +56,17 @@ std::optional<dsp::DspBlocked> blockOf(const dsp::DspSnapshot& status)
 
 }  // namespace
 
+// uses-cert: stamp GOLD F76E-B216-F8AF-3B82
+std::expected<void, dsp::DspBlocked> DspLineProbe::programReady() const
+{
+    if (const auto blocked = blockOf(link_.snapshot.latest())) {
+        return std::unexpected(*blocked);
+    }
+    return {};
+}
+
 std::expected<dsp::DspRestorePoint, dsp::DspBlocked>
-// uses-cert: stamp GOLD F329-8481-BF6B-CAEC
+// uses-cert: stamp GOLD 522E-1767-0F83-1A9E
 DspLineProbe::restorePoint() const
 {
     const dsp::DspSnapshot status = link_.snapshot.latest();
@@ -71,14 +80,14 @@ DspLineProbe::restorePoint() const
         });
 }
 
-// uses-cert: stamp GOLD 9E7A-337F-A238-59F0
+// uses-cert: stamp GOLD 75F5-9880-A35A-025F
 std::expected<dsp::ProbeSlot::Ticket, dsp::ProbeError> DspLineProbe::arm(
     const dsp::ProbeRequest& asked)
 {
     return slots_.meter.post(asked).transform_error(probeErrorOf);
 }
 
-// uses-cert: stamp GOLD E17E-7E90-2B28-912A
+// uses-cert: stamp GOLD 9593-0099-C94D-3258
 std::expected<dsp::StereoLevel, dsp::ProbeError> DspLineProbe::collect(
     dsp::ProbeSlot::Ticket ticket, core::Delay<core::ms> timeout)
 {
@@ -93,7 +102,7 @@ std::expected<dsp::StereoLevel, dsp::ProbeError> DspLineProbe::collect(
     return **answered;
 }
 
-// uses-cert: stamp GOLD 7DFC-D404-972F-DF5B
+// uses-cert: stamp GOLD 655F-8354-3093-473F
 std::expected<dsp::SpdifState, dsp::ProbeError> DspLineProbe::checkSpdif(
     core::Delay<core::ms> timeout)
 {
@@ -105,28 +114,28 @@ std::expected<dsp::SpdifState, dsp::ProbeError> DspLineProbe::checkSpdif(
         [](dsp::DspError /*cause*/) { return dsp::ProbeError::Dsp; });
 }
 
-// uses-cert: stamp GOLD EF80-FA20-62BF-2411
+// uses-cert: stamp GOLD 1DB3-4254-2F6D-A0B4
 std::expected<void, dsp::ProbeError> DspLineProbe::setTestSignal(
     dsp::TestSignal signal)
 {
     return send(dsp::SelectTestSignal{signal});
 }
 
-// uses-cert: stamp GOLD F3FE-8E3C-8574-29D6
+// uses-cert: stamp GOLD C9FF-4EE7-21D0-8341
 std::expected<void, dsp::ProbeError> DspLineProbe::setOutputMute(
     dsp::MuteState state)
 {
     return send(dsp::SetOutputMute{state});
 }
 
-// uses-cert: stamp GOLD CB9B-0D43-9E01-7C85
+// uses-cert: stamp GOLD D758-20A9-4435-936F
 std::expected<void, dsp::ProbeError> DspLineProbe::reloadProgram()
 {
     return send(dsp::ReloadProgram{});
 }
 
 /// Carries out one command.
-// uses-cert: stamp GOLD 7211-7014-36EA-E244
+// uses-cert: stamp GOLD A89D-7186-4E1A-6BF7
 std::expected<void, dsp::ProbeError> DspLineProbe::send(
     dsp::AudioCommand wanted)
 {

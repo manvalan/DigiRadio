@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9B43-1104-A22A-9313
+// uses-cert: stamp-file GOLD 7BD8-FD5F-3567-23FB
 /// @file
 /// What a test of the audio lines asks of the DSP, from outside its task.
 #pragma once
@@ -38,7 +38,7 @@ struct DspRestorePoint {
 
 /// Port to the meters and the test signals of the running program. No
 /// method may be called from the DSP task.
-// uses-cert: stamp GOLD 0003-E89B-8745-9792
+// uses-cert: stamp GOLD 9CE4-1EE4-9303-57EC
 class IDspLineProbe {
 public:
     /// Lets the concrete probe release its resources.
@@ -47,6 +47,11 @@ public:
     /// What to put back after a test; a query only.
     [[nodiscard]] virtual std::expected<DspRestorePoint, DspBlocked>
     restorePoint() const = 0;
+
+    /// Whether the program runs and its audio is known, at any volume; a
+    /// query only.
+    [[nodiscard]] virtual std::expected<void, DspBlocked>
+    programReady() const = 0;
 
     /// Leaves a measure for the DSP task and returns at once. Each armed
     /// measure must be collected before the next one.
@@ -70,7 +75,7 @@ public:
         MuteState state) = 0;
 
     /// Has the DSP task download the program again. It returns once the
-    /// reload is under way: restorePoint() answers when the program is back.
+    /// reload is under way: programReady() succeeds when it is back.
     [[nodiscard]] virtual std::expected<void, ProbeError>
     reloadProgram() = 0;
 };

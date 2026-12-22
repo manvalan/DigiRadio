@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D6CB-DD1A-89A0-F64B
+// uses-cert: stamp-file GOLD 4AEC-7931-7824-77AF
 /// @file
 /// The line probe over the DSP task: slot, mailbox and status.
 
@@ -6,6 +6,7 @@
 
 #include <variant>
 
+#include "dsp/audio_constants.hpp"
 #include "dsp_ports/dsp_line_probe.hpp"
 #include "probe_test_constants.hpp"
 #include "scripted_dsp.hpp"
@@ -86,6 +87,19 @@ TEST_F(DspLineProbeTest, NoRestorePointWithoutAKnownRunningChip)
     EXPECT_EQ(probe_.restorePoint().error(), DspBlocked::Unavailable);
     running(kImplausibleDb);
     EXPECT_EQ(probe_.restorePoint().error(), DspBlocked::Unavailable);
+}
+
+/// A chip just reloaded is silent: ready, though it has no restore point.
+// uses-cert: stamp GOLD 3472-A98D-E0F9-12BD
+TEST_F(DspLineProbeTest, AProgramIsReadyEvenWithTheVolumeSilent)
+{
+    stateIs(dsp::DspState::Booting);
+    EXPECT_EQ(probe_.programReady().error(), DspBlocked::Loading);
+    stateIs(dsp::DspState::Failed);
+    EXPECT_EQ(probe_.programReady().error(), DspBlocked::Unavailable);
+    running(dsp::kSilenceVolumeDb);
+    EXPECT_TRUE(probe_.programReady());
+    EXPECT_FALSE(probe_.restorePoint());
 }
 
 // uses-cert: stamp GOLD D64A-5296-6D86-BA71
