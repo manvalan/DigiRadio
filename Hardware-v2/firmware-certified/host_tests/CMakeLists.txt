@@ -957,6 +957,9 @@ add_library(radio_core
   ../components/radio_core/src/af_list.cpp
   ../components/radio_core/src/af_collector.cpp
   ../components/radio_core/src/ct_tracker.cpp
+  ../components/radio_core/src/rds_decoder.cpp
+  ../components/radio_core/src/rds_reader.cpp
+  ../components/radio_core/src/rds_session.cpp
   ../components/radio_core/src/post_boot_configurator.cpp)
 target_include_directories(radio_core PUBLIC ../components/radio_core/include)
 target_link_libraries(radio_core PUBLIC platform_core core)
@@ -2176,3 +2179,8 @@ add_executable(ct_tracker_tests radio_core/ct_tracker_tests.cpp)
 target_include_directories(ct_tracker_tests PRIVATE radio_core)
 target_link_libraries(ct_tracker_tests PRIVATE radio_core GTest::gtest_main)
 add_test(NAME ct_tracker_tests COMMAND ct_tracker_tests)
+
+add_executable(rds_session_tests radio_core/rds_session_tests.cpp)
+target_include_directories(rds_session_tests PRIVATE radio_core)
+target_link_libraries(rds_session_tests PRIVATE radio_core GTest::gtest_main)
+add_test(NAME rds_session_tests COMMAND rds_session_tests)

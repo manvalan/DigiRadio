@@ -44,6 +44,9 @@ idf_component_register(
          "src/af_list.cpp"
          "src/af_collector.cpp"
          "src/ct_tracker.cpp"
+         "src/rds_decoder.cpp"
+         "src/rds_reader.cpp"
+         "src/rds_session.cpp"
          "src/post_boot_plan.cpp" "src/post_boot_configurator.cpp"
     INCLUDE_DIRS "include"
     REQUIRES platform_core core)

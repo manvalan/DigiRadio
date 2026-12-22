@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C02D-D40F-2EB1-D71B
+// uses-cert: stamp-file GOLD 3ED2-D65C-014F-8C4E
 /// @file
 /// Numbers of the RDS element. Nothing else in it holds a number.
 #pragma once
@@ -7,6 +7,7 @@
 #include <cstdint>
 
 #include "core/quantity.hpp"
+#include "radio/radio_constants.hpp"
 #include "radio/rds_types.hpp"
 
 namespace radio {
@@ -196,5 +197,13 @@ inline constexpr std::int64_t kMsPerSecond = 1000;
 
 /// Most two clock times may disagree with the board clock between them.
 inline constexpr core::Delay<core::ms> kCtCoherence{2000};
+
+}  // namespace radio
+
+namespace radio {
+
+/// Bytes of a whole FM_RDS_STATUS reply.
+inline constexpr std::size_t kFmRdsReplyBytes =
+    kReplyLeadInBytes + kStatusBytes + kFmRdsPayload;
 
 }  // namespace radio

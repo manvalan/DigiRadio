@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 69EE-0D80-A760-8023
+// uses-cert: stamp-file GOLD EE47-EED8-6E4D-AD5C
 /// @file
 /// Numbers of the RDS tests.
 #pragma once
@@ -202,5 +202,12 @@ inline constexpr std::int64_t kBeyondMs = 162001;
 
 /// Error byte of block D badly corrected.
 inline constexpr std::uint8_t kBleDLost = 0x03;
+
+}  // namespace radio_test
+
+namespace radio_test {
+
+/// Groups that confirm a name: its four segments twice.
+inline constexpr std::size_t kNameGroups = 8;
 
 }  // namespace radio_test
