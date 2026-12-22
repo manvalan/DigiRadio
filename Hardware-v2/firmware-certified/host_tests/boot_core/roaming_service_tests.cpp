@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BCBF-9325-E056-D8C7
+// uses-cert: stamp-file GOLD CAC1-2F86-CCCB-E7A7
 /// @file
 /// Host tests of the service that reads the signal and moves the station.
 
@@ -13,12 +13,15 @@
 #include "boot/wifi_roam_constants.hpp"
 #include "roam_test_constants.hpp"
 #include "roaming_fakes.hpp"
+#include "../instant_at.hpp"
 
 namespace {
 
+using test_time::at;
+
 /// The link of the station at the given signal.
-// uses-cert: stamp GOLD F6CE-B3A6-CDCC-FDF0
-boot::LinkInfo linkAt(std::int8_t rssi)
+// uses-cert: stamp GOLD 7690-BFB6-6DC5-299A
+boot::LinkInfo linkAt(core::Level<core::dBm> rssi)
 {
     return boot::LinkInfo{rssi, roam_test::kCurrent, roam_test::kChannel};
 }
@@ -32,11 +35,11 @@ boot::ApCandidate bestNode()
 }
 
 /// Runs as many ticks as the policy needs, five seconds apart.
-// uses-cert: stamp GOLD 7050-9B9D-140A-AD03
+// uses-cert: stamp GOLD 8C8B-E2C1-CBA5-0028
 void tickEnough(boot::RoamingService& service)
 {
     for (std::uint32_t i = 0; i < boot::kRoamWeakReadingsRequired; ++i) {
-        service.tick(roam_test::kStart + i * roam_test::kStep);
+        service.tick(at(roam_test::kStart + roam_test::kStep * i));
     }
 }
 
@@ -157,19 +160,19 @@ TEST(RoamingService, AGoodMoveKeepsThePin)
 }
 
 /// Without a move the scan is not repeated before the scan interval.
-// uses-cert: stamp GOLD EA53-CFDA-418D-8BED
+// uses-cert: stamp GOLD 81EC-ED16-A6CE-21C5
 TEST(RoamingService, TheScanIsNotRepeatedInsideTheInterval)
 {
     roam_test::StationLog log;
     roam_test::FakeStation station(log, linkAt(roam_test::kWeak));
     const roam_test::FakeOta ota;
     boot::RoamingService service(station, ota);
-    for (std::uint32_t at = 0; at < boot::kRoamScanIntervalMs;
-         at += boot::kRoamPollMs) {
-        service.tick(roam_test::kStart + at);
+    for (core::Delay<core::ms> offset{0}; offset < boot::kRoamScanInterval;
+         offset = offset + boot::kRoamPoll) {
+        service.tick(at(roam_test::kStart + offset));
     }
     EXPECT_EQ(log.scans, 1);
-    service.tick(roam_test::kStart + boot::kRoamScanIntervalMs);
+    service.tick(at(roam_test::kStart + boot::kRoamScanInterval));
     EXPECT_EQ(log.scans, 2);
 }
 
@@ -189,26 +192,26 @@ TEST(RoamingService, TheLastScanServesTheNextReadings)
 
 /// A strong signal makes the service forget the nodes, so that the next weak
 /// reading scans again at once, inside the scan interval.
-// uses-cert: stamp GOLD C62E-53B0-F14C-58EA
+// uses-cert: stamp GOLD C54F-2D08-5673-3C05
 TEST(RoamingService, AStrongSignalForgetsTheNodes)
 {
     roam_test::StationLog log;
     roam_test::FakeStation station(log, linkAt(roam_test::kWeak));
     const roam_test::FakeOta ota;
     boot::RoamingService service(station, ota);
-    service.tick(roam_test::kStart);
+    service.tick(at(roam_test::kStart));
     station.moveLinkTo(linkAt(roam_test::kStrong));
-    service.tick(roam_test::kStart + roam_test::kStep);
+    service.tick(at(roam_test::kStart + roam_test::kStep));
     station.moveLinkTo(linkAt(roam_test::kWeak));
 
-    service.tick(roam_test::kStart + 2 * roam_test::kStep);
+    service.tick(at(roam_test::kStart + roam_test::kStep * 2));
 
     EXPECT_EQ(log.scans, 2);
 }
 
 /// After a good move the old nodes are forgotten: the next weak reading
 /// scans again at once.
-// uses-cert: stamp GOLD D7D2-B54F-251F-707E
+// uses-cert: stamp GOLD 3480-95A1-E44D-DBD8
 TEST(RoamingService, AGoodMoveForgetsTheNodes)
 {
     roam_test::StationLog log;
@@ -220,8 +223,8 @@ TEST(RoamingService, AGoodMoveForgetsTheNodes)
     ASSERT_EQ(log.moves.size(), 1U);
     ASSERT_EQ(log.scans, 1);
 
-    service.tick(roam_test::kStart + boot::kRoamWeakReadingsRequired
-                                         * roam_test::kStep);
+    service.tick(at(roam_test::kStart + roam_test::kStep
+                        * boot::kRoamWeakReadingsRequired));
 
     EXPECT_EQ(log.scans, 2);
 }

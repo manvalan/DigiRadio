@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BAAF-4326-2C4B-3FB1
+// uses-cert: stamp-file GOLD 411B-BC1B-81A8-F989
 /// @file
 /// Host tests of the sink that tells whether an update is running.
 
@@ -26,7 +26,7 @@ struct InnerLog {
 };
 
 /// An inner sink that accepts everything, or refuses begin.
-// uses-cert: stamp GOLD 27A4-4B7D-0E18-46BE
+// uses-cert: stamp GOLD AAF8-FAC2-EE13-CBB0
 class InnerSink final : public boot::IOtaSink {
 public:
     /// Records the calls in the log, which outlives the sink.
@@ -38,9 +38,9 @@ public:
     void refuseBegin() noexcept { refuse_ = true; }
 
     /// Accepts, or refuses when told to.
-    // uses-cert: stamp GOLD D144-2070-9E37-5DBF
-    std::expected<void, boot::SinkError> begin(std::uint8_t,
-                                               std::size_t) override
+    // uses-cert: stamp GOLD 80E3-07CE-0A61-AD08
+    std::expected<void, boot::SinkError> begin(boot::SlotNumber,
+                                               core::Size<core::bytes>) override
     {
         if (refuse_) {
             return std::unexpected(boot::SinkError::Rejected);
@@ -74,6 +74,10 @@ private:
     bool refuse_{false};
 };
 
+/// The slot and the size of the images begun here.
+constexpr boot::SlotNumber kSlot{0};
+constexpr core::Size<core::bytes> kOneByte{1};
+
 }  // namespace
 
 /// Before any image there is no update.
@@ -87,13 +91,13 @@ TEST(OtaActivitySink, NothingRunsAtFirst)
 }
 
 /// An accepted begin starts the update and a finish ends it.
-// uses-cert: stamp GOLD 5D2B-5318-6033-AAF1
+// uses-cert: stamp GOLD 680C-7D3A-B27F-0B63
 TEST(OtaActivitySink, AcceptedBeginRunsUntilFinish)
 {
     InnerLog log;
     InnerSink inner(log);
     boot::OtaActivitySink sink(inner);
-    ASSERT_TRUE(sink.begin(0, 1).has_value());
+    ASSERT_TRUE(sink.begin(kSlot, kOneByte).has_value());
     EXPECT_TRUE(sink.inProgress());
     ASSERT_TRUE(sink.finish().has_value());
     EXPECT_FALSE(sink.inProgress());
@@ -101,40 +105,40 @@ TEST(OtaActivitySink, AcceptedBeginRunsUntilFinish)
 }
 
 /// An abort ends the update.
-// uses-cert: stamp GOLD 6771-D29B-7814-B103
+// uses-cert: stamp GOLD 25C9-3A94-25CE-32C3
 TEST(OtaActivitySink, AbortEndsTheUpdate)
 {
     InnerLog log;
     InnerSink inner(log);
     boot::OtaActivitySink sink(inner);
-    ASSERT_TRUE(sink.begin(0, 1).has_value());
+    ASSERT_TRUE(sink.begin(kSlot, kOneByte).has_value());
     sink.abort();
     EXPECT_FALSE(sink.inProgress());
     EXPECT_EQ(log.aborts, 1);
 }
 
 /// A refused begin starts nothing and reports the refusal.
-// uses-cert: stamp GOLD 2134-A4C7-6927-CCD5
+// uses-cert: stamp GOLD D64B-8E98-7AFB-6B7A
 TEST(OtaActivitySink, RefusedBeginStartsNothing)
 {
     InnerLog log;
     InnerSink inner(log);
     inner.refuseBegin();
     boot::OtaActivitySink sink(inner);
-    const auto began = sink.begin(0, 1);
+    const auto began = sink.begin(kSlot, kOneByte);
     ASSERT_FALSE(began.has_value());
     EXPECT_EQ(began.error(), boot::SinkError::Rejected);
     EXPECT_FALSE(sink.inProgress());
 }
 
 /// A block goes to the inner sink and the update keeps running.
-// uses-cert: stamp GOLD FBEB-DAA1-5AEB-250D
+// uses-cert: stamp GOLD 0B3C-6FC5-64BC-AE41
 TEST(OtaActivitySink, WritesGoToTheInnerSink)
 {
     InnerLog log;
     InnerSink inner(log);
     boot::OtaActivitySink sink(inner);
-    ASSERT_TRUE(sink.begin(0, 1).has_value());
+    ASSERT_TRUE(sink.begin(kSlot, kOneByte).has_value());
     const std::array<std::uint8_t, 1> block{};
     ASSERT_TRUE(sink.write(block).has_value());
     EXPECT_EQ(log.writes, 1);

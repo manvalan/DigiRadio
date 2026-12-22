@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BF60-2A4B-9C8E-22F3
+// uses-cert: stamp-file GOLD 7CF3-EC1C-11A2-F7B8
 /// @file
 /// Current-password check by salted hash.
 
@@ -17,11 +17,12 @@ HashPasswordCheck::HashPasswordCheck(const IPasswordHasher& hasher) noexcept
 }
 
 /// The derived hash is erased as soon as it has been compared.
-// uses-cert: stamp GOLD CC6E-EAC7-417B-61CB
+// uses-cert: stamp GOLD 0EF9-18BD-F865-6118
 PasswordMatch HashPasswordCheck::matches(const MaintenancePassword& password,
                                          const PasswordRecord& record) const
 {
-    auto derived = hasher_.derive(password, record.hash().salt);
+    auto derived = hasher_.derive(password, record.hash().salt,
+                                  record.hash().iterations);
     if (!derived) {
         return PasswordMatch::Mismatch;
     }

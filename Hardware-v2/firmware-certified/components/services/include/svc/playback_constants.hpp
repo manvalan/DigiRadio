@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D8D7-501D-B937-A308
+// uses-cert: stamp-file GOLD AFF4-B2FD-DCBA-138D
 /// @file
 /// Values of the playback memory: stored format, write delay and volume
 /// limits.
@@ -40,6 +40,9 @@ constexpr std::size_t kPlaybackByteBits = kByteBits;
 /// Quiet time after the last change before the state is written, in ms;
 /// it spares the flash.
 constexpr std::uint32_t kPlaybackWriteDelayMs = 10000;
+
+/// Wait before a failed step of the restore is tried again, in ms.
+constexpr std::uint32_t kResumeRetryMs = 500;
 
 /// Lowest and highest volume, in dB.
 constexpr int kVolumeMinDb = -80;

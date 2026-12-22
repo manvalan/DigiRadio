@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7F8C-FB78-C1C3-071F
+// uses-cert: stamp-file GOLD 24E1-5955-6E52-B9DF
 /// @file
 /// Host tests of the board health source: every field of the report comes
 /// from its live or recorded source, and a read changes nothing.
@@ -28,8 +28,11 @@
 #include "fake_timing_apis.hpp"
 #include "shell_fixture.hpp"
 #include "shell_test_constants.hpp"
+#include "../instant_at.hpp"
 
 namespace {
+
+using test_time::at;
 
 using boot::HistoryError;
 using boot::HistoryHealth;
@@ -107,11 +110,12 @@ protected:
 
 
 /// The uptime in the report is the uptime of the clock.
-// uses-cert: stamp GOLD B991-E26C-3E3A-0486
+// uses-cert: stamp GOLD C43B-7087-B622-AAC6
 TEST_F(BoardHealthFixture, UptimeComesFromTheClock)
 {
-    runtime_.clock.setNowMs(boot_shell_test::kSampleUptimeMs);
-    EXPECT_EQ(report().snapshot.uptimeMs, boot_shell_test::kSampleUptimeMs);
+    runtime_.clock.setUptime(boot_shell_test::kSampleUptime);
+    EXPECT_EQ(report().snapshot.uptime,
+              at(boot_shell_test::kSampleUptime));
 }
 
 /// The Wi-Fi flag follows the link of the station.
@@ -136,14 +140,16 @@ TEST_F(BoardHealthFixture, HttpFlagNeedsAServedRequest)
 }
 
 /// A supervised task that has been silent past the timeout is stuck.
-// uses-cert: stamp GOLD 2437-D3B3-F01E-7C31
+// uses-cert: stamp GOLD B010-57BC-4D92-3D98
 TEST_F(BoardHealthFixture, StuckTaskComesFromTheMonitor)
 {
-    ASSERT_TRUE(runtime_.monitor.registerTask(boot_shell::kConfirmTaskId, 0)
+    ASSERT_TRUE(runtime_.monitor.registerTask(boot_shell::kConfirmTaskId,
+                                  at(core::Delay<core::ms>{0}))
                     .has_value());
-    runtime_.clock.setNowMs(boot::kHeartbeatTimeoutMs);
+    runtime_.clock.setUptime(boot::kHeartbeatTimeout);
     EXPECT_FALSE(report().snapshot.taskStuck);
-    runtime_.clock.setNowMs(boot::kHeartbeatTimeoutMs + 1);
+    runtime_.clock.setUptime(boot::kHeartbeatTimeout +
+                             core::Delay<core::ms>{1});
     EXPECT_TRUE(report().snapshot.taskStuck);
 }
 
@@ -293,13 +299,13 @@ TEST_F(BoardHealthFixture, TheLinkComesFromTheRoamingSeam)
 }
 
 /// The failures of the roaming service are in the report.
-// uses-cert: stamp GOLD EB28-E2FB-C4A6-AD06
+// uses-cert: stamp GOLD 0EBC-5ABB-6B3B-812F
 TEST_F(BoardHealthFixture, TheRoamingFailureIsReported)
 {
     roaming_.api.state.link = boot::LinkInfo{
         roam_test::kWeak, roam_test::kCurrent, roam_test::kChannel};
     roaming_.api.state.scanCode = boot_shell::kEspFail;
-    roaming_.service.tick(roam_test::kStart);
+    roaming_.service.tick(at(roam_test::kStart));
     ASSERT_TRUE(report().radio.roam.lastError.has_value());
     EXPECT_EQ(*report().radio.roam.lastError, boot::BootError::ScanFailed);
 }
