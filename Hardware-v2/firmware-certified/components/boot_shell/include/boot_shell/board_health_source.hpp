@@ -78,7 +78,7 @@ struct ShellSlotFacts {
 /// Reports the health of the board. The live values are read at each report;
 /// the slot facts are refreshed by a command, so that a health read never
 /// scans the flash.
-// uses-cert: stamp GOLD 7D88-BAEC-588A-3132
+// uses-cert: stamp GOLD 549E-9849-650E-7D91
 class BoardHealthSource final : public boot::IHealthSource {
 public:
     /// Reads the sources it is given, which must outlive the source.

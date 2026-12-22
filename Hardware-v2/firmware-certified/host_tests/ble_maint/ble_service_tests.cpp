@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 93E0-C94E-9085-5C9E
+// uses-cert: stamp-file GOLD 4D59-7BDD-693C-B63B
 /// @file
 /// Host tests of the maintenance service: whether the BLE runs depends on the
 /// stored password, the advertising follows the Wi-Fi link, and failed
@@ -449,17 +449,19 @@ TEST_F(ServiceFixture, AFailedStartIsRetriedAndRecovers)
 }
 
 /// Repeated failures wait longer each time, up to the ceiling.
-// uses-cert: stamp GOLD FE09-4650-AA4E-94E2
+// uses-cert: stamp GOLD ECB9-E0D8-B650-73C2
 TEST_F(ServiceFixture, RepeatedStartFailuresWaitLongerUpToTheCeiling)
 {
     rig_.installPassword(kPassword);
     transport_.failToStart();
     service_.tick(at(Delay{0}));
     Delay now{0};
+    boot::BleFailureCount failures = 1;
 
     for (const Delay wait : ble_maint_test::kApprovedRetryWaits) {
         expectAttemptAfter(now, wait);
         now = now + wait;
+        EXPECT_EQ(observed_.status.stackFailuresInARow(), ++failures);
     }
 
     EXPECT_EQ(service_.state(), BleState::TransportFailed);
@@ -484,7 +486,7 @@ TEST_F(ServiceFixture, RepeatedAdvertiseFailuresWaitLongerToo)
 }
 
 /// Once the BLE advertises again, the next failure waits the first wait.
-// uses-cert: stamp GOLD 35FC-FE97-E632-EA39
+// uses-cert: stamp GOLD E3B1-A023-1157-6B92
 TEST_F(ServiceFixture, ARecoveredBleStartsFromTheFirstWaitAgain)
 {
     const Delay first = ble_maint_test::kApprovedRetryWaits.front();
@@ -493,9 +495,11 @@ TEST_F(ServiceFixture, ARecoveredBleStartsFromTheFirstWaitAgain)
     transport_.failToAdvertise();
     service_.tick(at(Delay{0}));
     expectAttemptAfter(Delay{0}, first);
+    EXPECT_EQ(observed_.status.stackFailuresInARow(), 2U);
     transport_.advertiseWorks();
     expectAttemptAfter(first, ble_maint_test::kApprovedRetryWaits[1]);
     ASSERT_EQ(service_.state(), BleState::Running);
+    EXPECT_EQ(observed_.status.stackFailuresInARow(), 0U);
     transport_.failToAdvertise();
     link_.takeDown();
     const Delay lost = first * 2 * 2;

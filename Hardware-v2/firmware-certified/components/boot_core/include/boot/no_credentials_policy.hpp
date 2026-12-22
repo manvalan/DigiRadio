@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 75C9-0B13-35E4-5F66
+// uses-cert: stamp-file GOLD 1DDC-DA1D-6DA8-0D5F
 /// @file
 /// What a board without Wi-Fi credentials does. It never opens an access
 /// point: the other way in is the maintenance BLE, and with neither the board
@@ -23,8 +23,9 @@ enum class NoCredentialsVerdict : std::uint8_t {
 
 /// Goes to safe when the credentials are missing, the BLE offers no way in
 /// and the delay since the start has passed. While the BLE has not been
-/// checked yet it waits. Once GoToSafe, it stays so.
-// uses-cert: stamp GOLD 4DAE-B536-7288-6BAC
+/// checked yet it waits, and a BLE stack that failed offers no way in only
+/// after kBleDownAfterFailures failures in a row. Once GoToSafe, it stays so.
+// uses-cert: stamp GOLD 5324-CD5E-E60A-9578
 class NoCredentialsPolicy {
 public:
     /// Counts the delay from the given instant.
@@ -32,6 +33,7 @@ public:
 
     /// Takes in what the board shows at the given instant.
     void observe(CredentialPresence presence, BleStatus ble,
+                 BleFailureCount failures,
                  core::Instant<core::ms> now) noexcept;
 
     /// The decision reached so far.

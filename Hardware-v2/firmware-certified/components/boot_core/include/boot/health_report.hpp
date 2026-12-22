@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD ADB9-3931-89DE-AD64
+// uses-cert: stamp-file GOLD 51B4-2D56-9528-8277
 /// @file
 /// Everything the health endpoint reports, gathered as plain values.
 #pragma once
@@ -39,7 +39,7 @@ struct SlotFacts {
 };
 
 /// The radio side of the health card: the link, the roaming and the BLE.
-// uses-cert: stamp GOLD 9083-EC5D-5758-6BBD
+// uses-cert: stamp GOLD 4E74-B329-579C-B641
 struct RadioHealth {
     /// The node the station is joined to, empty when not connected.
     std::optional<LinkInfo> link;
@@ -51,6 +51,8 @@ struct RadioHealth {
     CredentialPresence credentials = CredentialPresence::Present;
     /// Whether the network stack started.
     NetworkStackStatus stack = NetworkStackStatus::Started;
+    /// Failed attempts in a row to bring up the BLE stack.
+    BleFailureCount bleFailuresInARow = 0;
 };
 
 /// Health of the board together with the boot facts the health card shows.

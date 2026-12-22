@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5358-EE35-C5B9-A549
+// uses-cert: stamp-file GOLD 2E86-94CB-B34A-C19E
 /// @file
 /// Constants used only by the host tests of the boot core.
 #pragma once
@@ -47,6 +47,9 @@ constexpr std::size_t kRecheckedPeriods = 3;
 
 /// Delay the Architect set before a board with no way in leaves for safe.
 constexpr core::Delay<core::ms> kExpectedNoCredentialsDelay{120000};
+
+/// Failures in a row after which a failed BLE stack counts as down.
+constexpr std::uint32_t kExpectedBleDownAfterFailures = 3;
 
 /// Tasks the Architect wants the heartbeat table to hold.
 constexpr std::size_t kExpectedSupervisedTasks = 10;

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CB2C-3B3E-AED5-4CA8
+// uses-cert: stamp-file GOLD 2698-342F-D7EE-E26D
 /// @file
 /// Maintenance service: record, transport and advertising.
 
@@ -109,9 +109,10 @@ void BleService::followRecord(
     }
 }
 
-// uses-cert: stamp GOLD 5248-2EF0-AC66-8D3C
+// uses-cert: stamp GOLD B3A4-1B09-A8EB-2AB7
 void BleService::failStack(core::Instant<core::ms> now)
 {
+    parts_.status.countStackFailure();
     setState(BleState::TransportFailed);
     schedule_.stackFailed(now);
 }
@@ -127,7 +128,7 @@ void BleService::noteMiss(BleState reason)
     misses_ = 0;
 }
 
-// uses-cert: stamp GOLD CB76-82D1-A6E4-DFB7
+// uses-cert: stamp GOLD 188F-0AAD-A970-0C2A
 void BleService::refreshAdvertising(core::Instant<core::ms> now)
 {
     const AdvertisingMode mode = wantedMode();
@@ -140,6 +141,7 @@ void BleService::refreshAdvertising(core::Instant<core::ms> now)
         return;
     }
     schedule_.stackUp();
+    parts_.status.clearStackFailures();
     lastMode_ = mode;
     parts_.status.set(mode == AdvertisingMode::Off ? BleState::Locked
                                                    : BleState::Running);

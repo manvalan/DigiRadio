@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CCEB-F8FE-E808-4A20
+// uses-cert: stamp-file GOLD 3882-7F97-E815-5A9F
 /// @file
 /// Assembly of the health report from its live and recorded sources.
 
@@ -20,7 +20,7 @@ BoardHealthSource::BoardHealthSource(LiveSources live,
 }
 
 /// The report is the snapshot, the boot records and the last slot facts.
-// uses-cert: stamp GOLD D433-A73E-C96E-147D
+// uses-cert: stamp GOLD 4DEE-E6DB-7B5C-AD60
 boot::HealthReport BoardHealthSource::report() const
 {
     return boot::HealthReport{
@@ -31,7 +31,8 @@ boot::HealthReport BoardHealthSource::report() const
         isConfirmed(),
         boot::RadioHealth{live_.radio.linkInfo(), live_.roaming.stats(),
                           live_.ble.get(), records_.credentials.get(),
-                          records_.stack.get()}};
+                          records_.stack.get(),
+                          live_.ble.stackFailuresInARow()}};
 }
 
 /// Describes the running slot, then looks for a safe image on the other one.

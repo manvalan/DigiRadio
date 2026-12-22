@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B48A-4EF0-B1EB-C15B
+// uses-cert: stamp-file GOLD C89A-E3B0-168F-CA14
 /// @file
 /// Service of the maintenance BLE: starts the link when a password is stored
 /// and follows the Wi-Fi link with the advertising.
@@ -44,8 +44,9 @@ using BleState = boot::BleStatus;
 /// restarts the transport when the record has changed. The advertising is off
 /// while the session gate makes the clients wait. A stack that fails to start
 /// or to advertise is published as TransportFailed, stopped, and tried again
-/// after a growing wait.
-// uses-cert: stamp GOLD 71D9-A593-6FFD-6F7C
+/// after a growing wait. The failures in a row are counted in the status cell,
+/// until the stack advertises again.
+// uses-cert: stamp GOLD 690B-4038-05A6-F891
 class BleService final : public core::IPeriodic {
 public:
     /// Works with the given parts.

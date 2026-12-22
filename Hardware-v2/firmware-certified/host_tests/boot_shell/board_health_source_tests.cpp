@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 24E1-5955-6E52-B9DF
+// uses-cert: stamp-file GOLD 5789-0188-5183-D06B
 /// @file
 /// Host tests of the board health source: every field of the report comes
 /// from its live or recorded source, and a read changes nothing.
@@ -311,12 +311,14 @@ TEST_F(BoardHealthFixture, TheRoamingFailureIsReported)
 }
 
 /// The report carries the status the BLE service published.
-// uses-cert: stamp GOLD 4B8E-A7C3-07EC-7C10
+// uses-cert: stamp GOLD EBE1-2D17-21EB-C6DF
 TEST_F(BoardHealthFixture, BleStatusComesFromTheSharedCell)
 {
     EXPECT_EQ(report().radio.ble, boot::BleStatus::NotStarted);
     cells_.ble.set(boot::BleStatus::RecordCorrupt);
     EXPECT_EQ(report().radio.ble, boot::BleStatus::RecordCorrupt);
+    cells_.ble.countStackFailure();
+    EXPECT_EQ(report().radio.bleFailuresInARow, 1U);
 }
 
 /// The report shows what the start published about the credentials.

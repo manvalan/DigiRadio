@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A544-14B2-ADDC-42A2
+// uses-cert: stamp-file GOLD 0032-158B-2FDB-2219
 /// @file
 /// Timing and policy values of the boot path.
 #pragma once
@@ -73,6 +73,10 @@ constexpr std::size_t kMaxSupervisedTasks = 10;
 /// Uptime after which a board with no credentials and no BLE way in leaves
 /// for the safe image.
 constexpr core::Delay<core::ms> kNoCredentialsSafeDelay{120000};
+
+/// Failed attempts in a row to bring up the BLE stack after which the BLE
+/// counts as down: until then a failed stack is still being retried.
+constexpr std::uint32_t kBleDownAfterFailures = 3;
 
 /// Short pause between the reply to a restart request and the reboot.
 constexpr core::Delay<core::ms> kRestartDelay{1000};
