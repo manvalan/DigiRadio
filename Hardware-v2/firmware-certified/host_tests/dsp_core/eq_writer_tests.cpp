@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 29C2-36F9-F294-6661
+// uses-cert: stamp-file GOLD 570C-58C9-CF33-CFFD
 /// @file
 /// Host tests of the EQ writer: one safeload per band, locked stage, restore.
 
@@ -93,9 +93,23 @@ TEST(EqWriter, SetBandIsOneSafeloadInMemoryOrder)
         {dsp::test::kRefWords.begin(), dsp::test::kRefWords.end()});
 }
 
-/// A flat band is written as the identity.
-// uses-cert: stamp GOLD DBF9-D22B-C34A-F860
-TEST(EqWriter, FlatBandWritesTheIdentity)
+/// A band at 0 dB is the filter the program ships with, so that an equalizer
+/// with every gain at zero sounds like the program.
+// uses-cert: stamp GOLD 4D7D-9057-E380-CB03
+TEST(EqWriter, FlatBandWritesTheShippedWords)
+{
+    Bench bench;
+    const auto flat = dsp::EqBandSetting::make(
+        dsp::test::kRefCenterHz, dsp::test::kRefQ, 0);
+    ASSERT_TRUE(flat);
+    ASSERT_TRUE(bench.writer.setBand(stage(dsp::test::kFreeStage), *flat));
+    expectOneSafeload(bench, dsp::test::kEqBases[dsp::test::kFreeStage],
+                      shipped(dsp::test::kFreeStage));
+}
+
+/// A flat band of a stage shipped flat is written as the identity.
+// uses-cert: stamp GOLD 80F8-C5F5-3D8D-5944
+TEST(EqWriter, FlatBandOfAFreeStageWritesTheIdentity)
 {
     Bench bench;
     const auto flat = dsp::EqBandSetting::make(

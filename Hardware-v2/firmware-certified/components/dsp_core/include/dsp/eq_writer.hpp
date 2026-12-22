@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0AE4-A82D-EEC2-9156
+// uses-cert: stamp-file GOLD 5064-FA28-9D84-F340
 /// @file
 /// Commands on the parametric EQ of the running program.
 #pragma once
@@ -16,7 +16,7 @@ namespace dsp {
 /// Writes one EQ stage at a time. The five coefficients go in one safeload,
 /// so they change in the same frame and no half-written filter ever runs.
 /// With the core stopped a command gives CoreNotRunning and writes nothing.
-// uses-cert: stamp GOLD E726-9565-8A40-861B
+// uses-cert: stamp GOLD 9BCE-4510-5038-0C44
 class EqWriter {
 public:
     /// Uses the writer and the core probe, which must outlive this object.
@@ -24,8 +24,10 @@ public:
     EqWriter(SafeloadWriter& writer, const ICoreProbe& probe) noexcept
         : writer_(writer), probe_(probe) {}
 
-    /// Makes the stage a peaking filter. The locked stage, or coefficients
-    /// that do not fit in 8.24, are DspError::BadArgument.
+    /// Makes the stage a peaking filter; at 0 dB it puts back the shipped
+    /// filter instead. The locked stage, or coefficients that do not fit in
+    /// 8.24, are DspError::BadArgument; an unstable filter is
+    /// DspError::Unstable.
     std::expected<void, DspError> setBand(
         EqStage stage, const EqBandSetting& setting);
 
