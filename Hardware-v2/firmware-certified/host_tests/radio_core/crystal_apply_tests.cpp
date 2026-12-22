@@ -1,10 +1,13 @@
-// uses-cert: stamp-file GOLD C21D-39B6-5285-DBB7
+// uses-cert: stamp-file GOLD C7F9-2F1F-50D5-C5F9
 /// @file
 /// Host tests of the apply command.
 
 #include <gtest/gtest.h>
 
+#include <algorithm>
+
 #include "calibration_rig.hpp"
+#include "service_test_constants.hpp"
 
 namespace {
 
@@ -27,6 +30,14 @@ void refuseTheNewBias(CalibrationRig& rig)
             refused = radio_test::kSeenPowerUp;
         }
     });
+}
+
+/// FM tunes sent to the chip so far.
+// uses-cert: stamp GOLD FC64-A55B-3817-21B6
+std::ptrdiff_t fmTunes(const CalibrationRig& rig)
+{
+    return std::ranges::count(rig.opcodes(),
+                              std::uint32_t{radio_test::kSeenFmTune});
 }
 
 }  // namespace
@@ -105,4 +116,17 @@ TEST(CrystalApplication, GivesTheFmStationBack)
     const auto status = rig.run(applyBias());
     EXPECT_EQ(reportOf(status).restore, radio::RestoreOutcome::Restored);
     EXPECT_EQ(status.health.chip.run, radio::ChipRun::Booted);
+}
+
+// uses-cert: stamp GOLD D9D4-FD17-16B8-CC22
+TEST(CrystalApplication, GivesTheFmStationBackAfterAFailedBoot)
+{
+    CalibrationRig rig;
+    ASSERT_TRUE(rig.run(radio::command::TuneFm{
+                            radio_test::station(radio_test::kMidKhz)})
+                    .outcome.has_value());
+    const auto tuned = fmTunes(rig);
+    refuseTheNewBias(rig);
+    EXPECT_EQ(errorOf(rig.run(applyBias())), radio::XtalError::BootFailed);
+    EXPECT_EQ(fmTunes(rig), tuned + 1);
 }

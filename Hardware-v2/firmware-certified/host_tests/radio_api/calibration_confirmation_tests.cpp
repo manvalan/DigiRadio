@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B2EA-1271-D97D-0589
+// uses-cert: stamp-file GOLD 844F-C415-E4FB-92A7
 /// @file
 /// Only the values of the last measure are stored: the port over a real radio
 /// service and a fake record.
@@ -90,6 +90,14 @@ api::CrystalChange otherBias(api::CrystalChange change)
     return change;
 }
 
+/// The change with another crystal than the proposed one.
+// uses-cert: stamp GOLD 7E41-C990-9D1C-66CB
+api::CrystalChange otherCrystal(api::CrystalChange change)
+{
+    change.crystal = core::Frequency<core::Hz>{change.crystal->value() + 1};
+    return change;
+}
+
 }  // namespace
 
 // uses-cert: stamp GOLD 542C-3042-E51F-D058
@@ -147,5 +155,13 @@ TEST(CalibrationConfirmation, ForgetsAfterAFailedMeasure)
     rig.radio.seams.analog.on = false;
     ASSERT_FALSE(rig.measure().has_value());
     rig.radio.seams.analog.on = true;
+    EXPECT_EQ(rig.refusal(change), Failure::NotMeasured);
+}
+
+// uses-cert: stamp GOLD DF3C-6778-E737-EE9A
+TEST(CalibrationConfirmation, RefusesAnotherCrystalFrequency)
+{
+    Rig rig;
+    const auto change = otherCrystal(rig.proposed());
     EXPECT_EQ(rig.refusal(change), Failure::NotMeasured);
 }
