@@ -1,6 +1,7 @@
-// uses-cert: stamp-file GOLD CA4E-CBC6-C283-4265
+// uses-cert: stamp-file GOLD FFEB-F1B0-F75C-CBE5
 /// @file
-/// Consent in NVS: granted only for the fingerprint that is stored.
+/// Consent in NVS: the fingerprint it was given for, read back at boot only
+/// by a confirmed image.
 
 #include "boot_shell/nvs_confirm_consent.hpp"
 
@@ -22,32 +23,40 @@ constexpr std::array<std::uint8_t, 1> kWithdrawnMark{0};
 
 }  // namespace
 
-// uses-cert: stamp GOLD E124-7B1E-8EC3-9260
+// uses-cert: stamp GOLD 6740-735A-E4DF-55FB
 NvsConfirmConsent::NvsConfirmConsent(const IEspAppApi& app,
                                      NvsBlobStore& blobs) noexcept
     : app_(app), blobs_(blobs)
 {
 }
 
-// uses-cert: stamp GOLD B1BA-4326-3939-89AF
-void NvsConfirmConsent::load()
+// uses-cert: stamp GOLD 2204-E58B-7030-691A
+void NvsConfirmConsent::load(boot::BootImageState running)
+{
+    const bool kept =
+        running == boot::BootImageState::Valid && isStoredForRunningImage();
+    consent_ = kept ? boot::ConfirmConsent::Granted
+                    : boot::ConfirmConsent::Withheld;
+}
+
+/// A missing, unreadable or shorter value is of no image.
+// uses-cert: stamp GOLD 3849-A514-F274-E9B4
+bool NvsConfirmConsent::isStoredForRunningImage() const
 {
     std::array<std::uint8_t, core::kSha256DigestLength> stored{};
     const auto size = blobs_.read(kConsentKey, stored);
     const core::Sha256Digest running = app_.runningImageDigest();
-    const bool same = size && *size == stored.size()
-                      && std::ranges::equal(stored, running.bytes());
-    consent_ = same ? boot::ConfirmConsent::Granted
-                    : boot::ConfirmConsent::Withheld;
+    return size && *size == stored.size()
+           && std::ranges::equal(stored, running.bytes());
 }
 
-// uses-cert: stamp GOLD 67AE-CB58-F0DD-BE51
+// uses-cert: stamp GOLD 8956-F7EA-85EE-4EEB
 boot::ConfirmConsent NvsConfirmConsent::consent() const
 {
     return consent_;
 }
 
-// uses-cert: stamp GOLD 66B7-E495-7EF5-D1C1
+// uses-cert: stamp GOLD 9F51-E24A-27F2-E8CD
 std::expected<void, boot::ConsentError> NvsConfirmConsent::grant()
 {
     const core::Sha256Digest running = app_.runningImageDigest();
@@ -58,7 +67,7 @@ std::expected<void, boot::ConsentError> NvsConfirmConsent::grant()
     return {};
 }
 
-// uses-cert: stamp GOLD F2EF-E18B-CE8B-48D6
+// uses-cert: stamp GOLD 226D-47BA-A2EB-1C30
 std::expected<void, boot::ConsentError> NvsConfirmConsent::withdraw()
 {
     consent_ = boot::ConfirmConsent::Withheld;

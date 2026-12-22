@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6EA5-CC77-171E-73D1
+// uses-cert: stamp-file GOLD 0F5C-A816-305A-1A70
 /// @file
 /// Construction of the boot path groups, in dependency order, and the start
 /// of the boot once every group exists.
@@ -315,11 +315,12 @@ void initStorage(StorageSeams& storage)
 /// starts the Wi-Fi, BLE and confirm tasks. They start only when the boot
 /// stays in this image; in minimal mode there are no checks and no confirm
 /// task.
-// uses-cert: stamp GOLD 0E02-97E1-56D9-D466
+// uses-cert: stamp GOLD C08A-682C-9293-504A
 void runBoot(Board& board)
 {
     initStorage(board.seams.storage);
-    board.base.confirmation.consent.load();
+    Confirmation& confirmation = board.base.confirmation;
+    confirmation.consent.load(confirmation.gate.image.runningState());
     const auto outcome = board.supervision.app.startOrder();
     if (!outcome || *outcome == boot::StartOutcome::SafeRequested) {
         return;

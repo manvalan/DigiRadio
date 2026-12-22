@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5685-161D-12E1-EDCA
+// uses-cert: stamp-file GOLD 071C-998A-4502-CF3F
 /// @file
 /// Host tests of the consent in NVS, tied to the fingerprint of the image.
 
@@ -7,6 +7,14 @@
 
 #include <gtest/gtest.h>
 
+#include "../boot_core/fakes.hpp"
+#include "../boot_core/fakes_io.hpp"
+#include "../boot_core/self_test_fixtures.hpp"
+#include "../boot_core/test_constants.hpp"
+#include "../instant_at.hpp"
+#include "boot/boot_constants.hpp"
+#include "boot/confirm_cycle.hpp"
+#include "boot/consent_endpoint.hpp"
 #include "boot_shell/esp_constants.hpp"
 #include "boot_shell/nvs_confirm_consent.hpp"
 #include "boot_shell/nvs_namespaces.hpp"
@@ -47,15 +55,17 @@ private:
 };
 
 /// Fixture: the keeper over the fake NVS and a fake image.
-// uses-cert: stamp GOLD 92B3-D4AB-5C0C-C5DB
+// uses-cert: stamp GOLD AB32-6279-A925-CD57
 class NvsConfirmConsentTest : public ::testing::Test {
 protected:
-    /// Consent of a keeper built and loaded now, as after a restart.
-    // uses-cert: stamp GOLD 8BA2-6652-3BBF-55E3
-    ConfirmConsent consentAfterRestart()
+    /// Consent of a keeper built and loaded now, as after a restart of an
+    /// image in the given state.
+    // uses-cert: stamp GOLD 44CC-5EB2-6522-9D53
+    ConfirmConsent consentAfterRestart(
+        boot::BootImageState running = boot::BootImageState::Valid)
     {
         boot_shell::NvsConfirmConsent keeper{app_, blobs_};
-        keeper.load();
+        keeper.load(running);
         return keeper.consent();
     }
 
@@ -74,8 +84,8 @@ TEST_F(NvsConfirmConsentTest, TheDefaultIsWithheld)
     EXPECT_EQ(consentAfterRestart(), ConfirmConsent::Withheld);
 }
 
-// uses-cert: stamp GOLD AE1E-C940-3D51-8168
-TEST_F(NvsConfirmConsentTest, AGivenConsentSurvivesARestart)
+// uses-cert: stamp GOLD C5D6-31C3-59EE-5E0E
+TEST_F(NvsConfirmConsentTest, AConfirmedImageReadsItsConsentAfterARestart)
 {
     ASSERT_TRUE(consent_.grant().has_value());
     EXPECT_EQ(consent_.consent(), ConfirmConsent::Granted);
@@ -90,10 +100,10 @@ TEST_F(NvsConfirmConsentTest, AnotherImageIsWithheld)
     EXPECT_EQ(consentAfterRestart(), ConfirmConsent::Withheld);
 }
 
-// uses-cert: stamp GOLD 2F84-06E7-E032-9093
+// uses-cert: stamp GOLD 4812-1D7E-8729-47C0
 TEST_F(NvsConfirmConsentTest, ReadingWritesNothing)
 {
-    consent_.load();
+    consent_.load(boot::BootImageState::Valid);
     static_cast<void>(consent_.consent());
     EXPECT_EQ(nvs_.state.counts.writes, 0);
 }
@@ -135,3 +145,85 @@ TEST_F(NvsConfirmConsentTest, AFailedWithdrawalStillWithholds)
     EXPECT_EQ(taken.error(), boot::ConsentError::StoreFailed);
     EXPECT_EQ(consent_.consent(), ConfirmConsent::Withheld);
 }
+
+/// An image on trial never gets back the consent of an earlier boot, even
+/// after a rollback and a new upload of the same binary.
+// uses-cert: stamp GOLD F751-84DF-790F-6FCA
+TEST_F(NvsConfirmConsentTest, AnImageNotConfirmedStartsWithheld)
+{
+    ASSERT_TRUE(consent_.grant().has_value());
+    EXPECT_EQ(consentAfterRestart(boot::BootImageState::PendingVerify),
+              ConfirmConsent::Withheld);
+    EXPECT_EQ(consentAfterRestart(boot::BootImageState::Other),
+              ConfirmConsent::Withheld);
+}
+
+namespace {
+
+/// A second boot of an image on trial, after a consent given in the first:
+/// the real keeper under the real cycle and route.
+// uses-cert: stamp GOLD 7641-C770-B033-DD6D
+class SecondBootTest : public NvsConfirmConsentTest {
+protected:
+    /// Gives the consent in the first boot, restarts, and matures the hour
+    /// with every check passed.
+    // uses-cert: stamp GOLD 2DC9-2695-FB18-9FE8
+    SecondBootTest()
+    {
+        static_cast<void>(consent_.grant());
+        rebooted_.load(boot::BootImageState::PendingVerify);
+        boot::HealthReport report{};
+        report.snapshot = boot::HealthSnapshot{
+            test_time::at(boot_test::kOneHourMs), true, true, false,
+            boot::HistoryHealth::Ok};
+        health_.setReport(report);
+        selfTest_.setReport(fixtures::passedReport());
+        board_.analog.powerOn();
+        board_.window.observe(boot::sampleOf(board_.analog),
+                              test_time::at(core::Delay<core::ms>{0}));
+    }
+
+    /// One cycle step at the matured hour.
+    // uses-cert: stamp GOLD E665-5CE9-D1CC-641F
+    void stepAtTheHour()
+    {
+        static_cast<void>(
+            cycle_.step(test_time::at(boot_test::kOneHourMs)));
+    }
+
+    boot_shell::NvsConfirmConsent rebooted_{app_, blobs_};
+    fakes::CallLog log_;
+    fakes::FakeHealthSource health_;
+    fakes::FakeSelfTestSource selfTest_;
+    fakes::FakeBootControl control_{log_};
+    fakes::FakeConfirmation board_;
+    boot::ConfirmCycle cycle_{
+        boot::ConfirmSources{
+            health_, selfTest_, control_,
+            boot::ConfirmConditions{board_.analog, board_.window, rebooted_,
+                                    board_.progress}},
+        boot::kConfirmAnalogWindow};
+};
+
+}  // namespace
+
+// uses-cert: stamp GOLD 7CFB-978C-F8EB-F21A
+TEST_F(SecondBootTest, TheEarlierConsentConfirmsNothing)
+{
+    stepAtTheHour();
+    stepAtTheHour();
+    EXPECT_EQ(log_.countOf("control.confirm"), 0U);
+}
+
+// uses-cert: stamp GOLD E695-3D2F-02E0-33FD
+TEST_F(SecondBootTest, ANewConsentAtTheMaturedHourConfirms)
+{
+    stepAtTheHour();
+    boot::ConsentEndpoint endpoint{rebooted_, board_.progress};
+    const boot::HttpRequest post{boot::HttpMethod::Post,
+                                 boot::kConfirmConsentPath, ""};
+    EXPECT_EQ(endpoint.handle(post).status, boot::HttpStatus::Ok);
+    stepAtTheHour();
+    EXPECT_EQ(log_.countOf("control.confirm"), 1U);
+}
+
