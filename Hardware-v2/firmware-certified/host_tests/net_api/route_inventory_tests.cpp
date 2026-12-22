@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 09CB-4E66-370C-6C96
+// uses-cert: stamp-file GOLD 4831-3CB0-75A8-EB44
 /// @file
 /// Inventory of the legacy contract: each route is served by a route table
 /// or the boot server, or is named as left out with its reason.
@@ -95,3 +95,11 @@ TEST(RouteInventory, TheLeftOutRowsAreRowsOfThePlan)
 }
 
 }  // namespace
+
+// uses-cert: stamp GOLD 6C9F-2D57-730B-5C0D
+TEST(RouteInventory, TheRoutesOfTheV2AloneAreServed)
+{
+    for (const LegacyRoute& route : api_test::kVersionTwoRoutes) {
+        EXPECT_TRUE(served(route)) << nameOf(route);
+    }
+}

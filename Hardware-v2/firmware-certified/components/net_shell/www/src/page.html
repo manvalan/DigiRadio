@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aggiorna la radio</title>
+<style>
+  body { font-family: -apple-system, system-ui, sans-serif; margin: 0 auto;
+    max-width: 32rem; padding: 1rem; line-height: 1.45;
+    background: #f3f2ef; color: #1c1c1e; }
+  h1 { font-size: 1.5rem; }
+  button { display: block; width: 100%; margin: 0.75rem 0; padding: 0.9rem;
+    font: inherit; font-weight: 600; border: 0; border-radius: 0.6rem;
+    background: #a84f00; color: #fff; }
+  button:disabled { opacity: 0.5; }
+  [hidden] { display: none !important; }
+  progress { width: 100%; }
+  .box { border: 2px solid #a84f00; border-radius: 0.6rem; padding: 0.75rem;
+    background: #fff; white-space: pre-line; }
+  #notes { white-space: pre-line; }
+  #digest { overflow-wrap: anywhere; font-size: 0.8rem; }
+  @media (prefers-color-scheme: dark) {
+    body { background: #0b0c10; color: #f1f2f4; }
+    .box { background: #16181d; }
+  }
+</style>
+</head>
+<body>
+<h1>Aggiorna la radio</h1>
+<p id="running"></p>
+<p id="offer"></p>
+<p id="notes"></p>
+<p id="status" role="status" aria-live="polite">Un momento…</p>
+<progress id="progress" max="1" value="0" hidden></progress>
+<p id="warning" class="box" hidden></p>
+<button id="accept" type="button" hidden>Sì, cominciamo</button>
+<button id="download" type="button" hidden>Scarica</button>
+<button id="save" type="button" hidden>Salva il file</button>
+<button id="install" type="button" hidden>Aggiorna</button>
+<button id="resume" type="button" hidden>Continua</button>
+<p id="digest" hidden></p>
+<p id="rescue" class="box" hidden></p>
+<noscript><p>Per aggiornare la radio serve JavaScript.</p></noscript>
+<script>
+/* SCRIPTS */
+</script>
+</body>
+</html>

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1D0C-584A-D78E-3348
+// uses-cert: stamp-file GOLD DDCF-8696-BAD5-EDD5
 /// @file
 /// Constants used only by the host tests of the boot core.
 #pragma once
@@ -53,6 +53,11 @@ constexpr std::size_t kRecheckedPeriods = 3;
 /// which the analog domain goes off in the restart test.
 constexpr core::Delay<core::s> kOneHour{3600};
 constexpr core::Delay<core::ms> kOneHourMs{3600000};
+/// Half of the confirm window, in seconds and as an instant, and an instant
+/// well past the window.
+constexpr core::Delay<core::s> kHalfHour{1800};
+constexpr core::Delay<core::ms> kHalfHourMs{1800000};
+constexpr core::Delay<core::ms> kTwoHoursMs{7200000};
 constexpr core::Delay<core::ms> kJustUnderOneHourMs{3599000};
 constexpr core::Delay<core::ms> kAnalogDropMs{3000000};
 constexpr core::Delay<core::ms> kAnalogBackMs{3001000};
@@ -120,6 +125,11 @@ constexpr std::chrono::milliseconds kRaceWindow{5};
 /// gets the progress.
 constexpr std::chrono::microseconds kRacePostPause{100};
 
+/// Byte that fills the digest of the image the fake board runs.
+constexpr std::uint8_t kRunningImageByte = 0xA5;
+
+/// Byte that fills the ELF digest of that image, a different one.
+constexpr std::uint8_t kElfImageByte = 0x3C;
 /// One step of a long run without network.
 constexpr core::Delay<core::ms> kOneMinute{60000};
 

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6D03-8D93-9B5D-6080
+// uses-cert: stamp-file GOLD ACDE-C73F-BD61-9D02
 /// @file
 /// Composition root of the boot path: the ESP-IDF seams, the boot classes and
 /// the order in which they are wired. Each group is built from the groups
@@ -31,11 +31,6 @@
 #include "boot/saved_credentials_join.hpp"
 #include "boot/fallback_credential_source.hpp"
 #include "boot/boot_loop_guard.hpp"
-#include "boot/analog_view.hpp"
-#include "boot/confirm_progress.hpp"
-#include "boot/confirm_section.hpp"
-#include "boot/consent_endpoint.hpp"
-#include "boot/ram_confirm_consent.hpp"
 #include "boot/bt_health_section.hpp"
 #include "boot/bt_status.hpp"
 #include "boot/health_endpoint.hpp"
@@ -60,7 +55,6 @@
 #include "boot_shell/idf_app_api.hpp"
 #include "boot_shell/idf_boot_button.hpp"
 #include "boot_shell/idf_boot_control.hpp"
-#include "boot_shell/idf_boot_state_query.hpp"
 #include "boot_shell/idf_clock_api.hpp"
 #include "boot_shell/idf_delay_api.hpp"
 #include "boot_shell/idf_gpio_api.hpp"
@@ -87,6 +81,7 @@
 #include "boot_shell/wifi_station.hpp"
 #include "platform_side.hpp"
 #include "core/monotonic_clock.hpp"
+#include "confirmation_wiring.hpp"
 
 namespace firmware {
 
@@ -313,42 +308,6 @@ struct Bluetooth {
     bt1058::BtStatusEndpoint statusEndpoint;
     /// POST /api/bt/pair.
     bt1058::BtPairEndpoint pairEndpoint;
-};
-
-/// State of the running image, the progress of its confirmation and the
-/// stable boot write, which the confirm task shares with the consent route
-/// and the health card.
-// uses-cert: stamp GOLD 3AF0-CEF6-9388-823B
-struct ConsentGate {
-    /// Read-only state of the running image.
-    boot_shell::IdfBootStateQuery image;
-    /// Readiness published by the confirm task.
-    boot::ConfirmProgress progress{image};
-    /// Write that marks the boot as stable.
-    boot::StabilityRecord stability{};
-};
-
-/// What the confirmation of the image waits for, and how it is shown and
-/// given: the analog-on window, the consent, its route and its health member.
-// uses-cert: stamp GOLD CC37-55E4-C7C3-2F5D
-struct Confirmation {
-    /// Builds the confirmation over the storage seams, the board clock and
-    /// the analog gate.
-    Confirmation(StorageSeams& storage, const core::IMonotonicClock& clock,
-                 const platform::AnalogGate& analogGate);
-
-    /// Consent of this boot, kept in RAM only.
-    boot::RamConfirmConsent consent;
-    /// Analog view of the gate: on only while the analog pins may be used.
-    analog_views::AnalogGateView analog;
-    /// Continuous analog-on time of this boot.
-    boot::AnalogOnWindow window;
-    /// Image state and progress of the confirmation.
-    ConsentGate gate;
-    /// The "confirm" member of the health card.
-    boot::ConfirmSection section;
-    /// Route that gives and takes back the consent.
-    boot::ConsentEndpoint endpoint;
 };
 
 /// HTTP side: the bridge the health route reads through, the three endpoints

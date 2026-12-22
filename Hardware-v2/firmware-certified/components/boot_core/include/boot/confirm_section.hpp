@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7B14-2DA9-9DEC-744D
+// uses-cert: stamp-file GOLD DF0A-7AE2-48F9-0197
 /// @file
 /// The member of the health card about the confirmation of the image.
 #pragma once
@@ -8,35 +8,45 @@
 #include "boot/analog_on_window.hpp"
 #include "boot/confirm_consent.hpp"
 #include "boot/health_section.hpp"
+#include "boot/site_consent_hook.hpp"
 #include "boot/stability_record.hpp"
 #include "core/monotonic_clock.hpp"
 
 namespace boot {
 
-/// Writes "confirm": the matured analog-on seconds, the consent and the
-/// stable boot write. It reads cached values only and changes nothing.
-// uses-cert: stamp GOLD 9DD1-BE34-A082-BA7C
+/// What the section reads, which must outlive it.
+// uses-cert: stamp GOLD 91B7-F403-9944-492A
+struct ConfirmReadings {
+    /// Window that counts the analog-on time.
+    const AnalogOnWindow& window;
+    /// Consent of this boot.
+    const IConfirmConsent& consent;
+    /// Stable boot write.
+    const StabilityRecord& stability;
+    /// Answer of the release site.
+    const SiteConsentHook& site;
+};
+
+/// Writes "confirm": the matured analog-on seconds, the consent, the
+/// stable boot write and the answer of the site. It reads cached values
+/// only and changes nothing.
+// uses-cert: stamp GOLD 3770-F21A-5C78-8324
 class ConfirmSection final : public IHealthSection {
 public:
-    /// Reads the window, the consent, the clock and the stable boot write,
-    /// which must outlive it.
-    ConfirmSection(const AnalogOnWindow& window,
-                   const IConfirmConsent& consent,
-                   const core::IMonotonicClock& clock,
-                   const StabilityRecord& stability) noexcept;
+    /// Reads the parts and the clock, which must outlive the section.
+    ConfirmSection(ConfirmReadings readings,
+                   const core::IMonotonicClock& clock) noexcept;
 
     /// The name of the member, "confirm".
     [[nodiscard]] SectionName name() const override;
 
-    /// The object with "confirm_window_s", "confirm_consent" and
-    /// "confirm_stable_write".
+    /// The object with "confirm_window_s", "confirm_consent",
+    /// "confirm_stable_write" and "confirm_site".
     [[nodiscard]] std::optional<SectionValue> renderValue() const override;
 
 private:
-    const AnalogOnWindow& window_;
-    const IConfirmConsent& consent_;
+    ConfirmReadings readings_;
     const core::IMonotonicClock& clock_;
-    const StabilityRecord& stability_;
 };
 
 }  // namespace boot
