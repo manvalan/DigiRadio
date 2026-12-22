@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 97AC-4531-7584-F489
+// uses-cert: stamp-file GOLD 96C0-360D-BF2B-AE07
 /// @file
 /// Command registry: which command may arrive over which channel.
 #pragma once
@@ -69,6 +69,10 @@ enum class CommandId : std::uint8_t {
     BridgeOpenProgram,
     /// Closes the DSP bridge.
     BridgeClose,
+    /// Reports the state of the Bluetooth module. Read-only.
+    BtStatus,
+    /// Opens the Bluetooth pairing window.
+    BtPair,
 };
 
 /// The channels a command can arrive over.
@@ -110,6 +114,8 @@ enum class SideEffect : std::uint8_t {
     AnalogPower,
     /// Opens or closes the bridge that lets a PC read and write the DSP.
     DspDebug,
+    /// Makes the Bluetooth module visible for a limited time.
+    RadioVisibility,
 };
 
 /// One bit per channel, set when the channel admits the command.
@@ -169,6 +175,8 @@ constexpr std::array<CommandRule, kCommandCount> kCommandTable{{
     {CommandId::BridgeOpen, kHttpOnly, SideEffect::DspDebug},
     {CommandId::BridgeOpenProgram, kHttpOnly, SideEffect::DspDebug},
     {CommandId::BridgeClose, kHttpOnly, SideEffect::DspDebug},
+    {CommandId::BtStatus, kBothChannels, SideEffect::ReadOnly},
+    {CommandId::BtPair, kBothChannels, SideEffect::RadioVisibility},
 }};
 
 /// The table row of a command, or nothing when the id is not in the table.
@@ -276,6 +284,10 @@ static_assert(allows(CommandId::WifiSet, Channel::Ble) == Verdict::Allowed,
               "WifiSet must be admitted over BLE");
 static_assert(allows(CommandId::SafeRestart, Channel::Ble) == Verdict::Allowed,
               "SafeRestart must be admitted over BLE");
+static_assert(allows(CommandId::BtStatus, Channel::Ble) == Verdict::Allowed,
+              "BtStatus must be admitted over BLE");
+static_assert(allows(CommandId::BtPair, Channel::Ble) == Verdict::Allowed,
+              "BtPair must be admitted over BLE");
 static_assert(countAllowedOn(Channel::Ble) == kBleAllowedCount,
               "BLE must admit exactly the approved commands");
 

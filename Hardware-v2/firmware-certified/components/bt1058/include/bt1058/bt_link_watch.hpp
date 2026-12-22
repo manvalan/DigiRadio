@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 00F8-3E44-F5AB-9C54
+// uses-cert: stamp-file GOLD 4BA9-D1C1-03EF-C5BF
 /// @file
 /// Signs of life of the BT1058: what was heard, and the pings.
 #pragma once
@@ -11,7 +11,7 @@ namespace bt1058 {
 
 /// Says whether the module was heard or is lost, and when the next ping is
 /// due, on the time it is given (32-bit milliseconds, with wrap).
-// uses-cert: stamp GOLD CE91-CCB0-F9BB-2B47
+// uses-cert: stamp GOLD 3226-3528-4B6A-89F2
 class BtLinkWatch {
 public:
     /// Records that the module said something that shows it is alive.
@@ -33,6 +33,16 @@ public:
     /// A ping was just written in the phase; the missed ones stay counted.
     void pingSent(std::uint32_t nowMs, BtPhase phase) noexcept;
 
+    /// The next query of the A2DP state is due a period from now.
+    void deferQuery(std::uint32_t nowMs) noexcept;
+
+    /// A query of the A2DP state was just written in the phase. It stands
+    /// for a ping, so its missing answer counts the same.
+    void querySent(std::uint32_t nowMs, BtPhase phase) noexcept;
+
+    /// Whether the wait before the next query has passed.
+    [[nodiscard]] bool isQueryDue(std::uint32_t nowMs) const noexcept;
+
     /// Heard, else Lost after kBtPingMissesForLost misses, else Silent.
     [[nodiscard]] ModuleSignal signal() const noexcept;
 
@@ -51,6 +61,7 @@ private:
     std::uint32_t misses_ = 0;
     std::uint32_t anchorMs_ = 0;
     std::uint32_t waitMs_ = 0;
+    std::uint32_t queryAnchorMs_ = 0;
 };
 
 }  // namespace bt1058

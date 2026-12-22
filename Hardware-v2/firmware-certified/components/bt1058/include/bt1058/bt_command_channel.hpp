@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 40EA-E458-EA9A-5B09
+// uses-cert: stamp-file GOLD C6F5-3107-728F-1F40
 /// @file
 /// The one AT command of the BT1058 that is waiting for its answer.
 #pragma once
@@ -20,6 +20,8 @@ enum class BtCommandOwner {
     Pairing,
     /// The request of audio.
     Audio,
+    /// The periodic query of the A2DP state.
+    Poll,
 };
 
 /// How a command ended.

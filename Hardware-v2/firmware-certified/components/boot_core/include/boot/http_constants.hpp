@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0EA8-7425-031F-D26D
+// uses-cert: stamp-file GOLD 0A0B-016F-B6B5-7F58
 /// @file
 /// Port and paths of the HTTP endpoints used by the boot path.
 #pragma once
@@ -23,11 +23,20 @@ constexpr char kOtaPath[] = "/api/system/ota";
 /// Endpoint that asks the device to start the safe image.
 constexpr char kRecoveryPath[] = "/api/recovery/safe";
 
+/// Endpoint that reports the state of the Bluetooth module.
+constexpr char kBtStatusPath[] = "/api/bt/status";
+
+/// Endpoint that asks to open the Bluetooth pairing window.
+constexpr char kBtPairPath[] = "/api/bt/pair";
+
 /// Size in bytes of the blocks in which a firmware image is streamed.
 constexpr std::size_t kOtaChunkBytes = 4096;
 
 /// HTTP status code of a successful answer.
 constexpr std::uint16_t kHttpStatusOk = 200;
+
+/// HTTP status code of a request taken, to be acted on later.
+constexpr std::uint16_t kHttpStatusAccepted = 202;
 
 /// HTTP status code of a request that is malformed or misses its length.
 constexpr std::uint16_t kHttpStatusBadRequest = 400;

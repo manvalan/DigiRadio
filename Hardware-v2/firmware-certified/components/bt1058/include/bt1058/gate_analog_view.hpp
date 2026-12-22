@@ -1,0 +1,32 @@
+// uses-cert: stamp-file GOLD 10D7-76C6-257C-1F3E
+/// @file
+/// The analog supply of the BT1058 as the analog gate of the board tells it.
+#pragma once
+
+#include <cstdint>
+
+#include "bt1058/bt_analog_view.hpp"
+#include "platform/analog_gate.hpp"
+
+namespace bt1058 {
+
+/// Looks at the gate and nothing else: it cannot switch the supply and
+/// touches no pin.
+// uses-cert: stamp GOLD E5E1-58A2-F1A7-49FC
+class GateAnalogView final : public IBtAnalogView {
+public:
+    /// Looks at the gate, which must outlive it.
+    explicit GateAnalogView(const platform::AnalogGate& gate) noexcept;
+
+    /// On only when the gate says the analog pins may be used, that is with
+    /// the supply on and settled; Off otherwise.
+    [[nodiscard]] AnalogState analog(std::uint32_t nowMs) const override;
+
+    /// The power-ups the gate has counted.
+    [[nodiscard]] core::PowerEpoch powerEpoch() const override;
+
+private:
+    const platform::AnalogGate& gate_;
+};
+
+}  // namespace bt1058

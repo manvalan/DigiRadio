@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DD6C-743E-BC79-F6BF
+// uses-cert: stamp-file GOLD A4BA-D6C6-5AE9-B81A
 /// @file
 /// The conversation with a powered BT1058, with no input or output.
 #pragma once
@@ -7,11 +7,10 @@
 #include <optional>
 #include <string_view>
 
-#include "bt1058/a2dp_tracker.hpp"
 #include "bt1058/bt_command_channel.hpp"
 #include "bt1058/bt_event.hpp"
+#include "bt1058/bt_link_features.hpp"
 #include "bt1058/bt_link_watch.hpp"
-#include "bt1058/bt_pairing_window.hpp"
 #include "bt1058/bt_power_sequencer.hpp"
 #include "bt1058/bt_settings_supervisor.hpp"
 #include "boot/bt_status.hpp"
@@ -31,8 +30,9 @@ struct BtOutgoing {
 /// it is given (32-bit milliseconds, with wrap). The caller reads the lines,
 /// writes the ones of nextLine() and tells the phase of the power sequence.
 /// One command is in flight at a time: any in phase Ready, only the ping in
-/// phase WaitingModule. Off, ResetLow and NoAnswer drop the pairing window.
-// uses-cert: stamp GOLD EF67-2D0F-274D-C325
+/// phase WaitingModule. When the settings are done the pairing window is
+/// closed once. Off, ResetLow and NoAnswer drop the pairing window.
+// uses-cert: stamp GOLD 5D37-95D8-BD02-B26E
 class BtModuleSession {
 public:
     /// Takes in one line of the module.
@@ -42,14 +42,17 @@ public:
     void tick(std::uint32_t nowMs, BtPhase phase);
 
     /// The line to write now, when there is one: settings first, then the
-    /// pairing window, then the ping.
+    /// pairing window, then the query of the A2DP state every
+    /// kBtA2dpPollPeriodMs while Ready with the settings done, then the
+    /// ping.
     [[nodiscard]] std::optional<BtOutgoing> nextLine(
         std::uint32_t nowMs) const;
 
     /// Records that the line of nextLine() was written.
     void markWritten(BtCommandOwner owner, std::uint32_t nowMs);
 
-    /// What the power sequencer is to be told.
+    /// What the power sequencer is to be told: Lost also when the pairing
+    /// window cannot be closed.
     [[nodiscard]] ModuleSignal moduleSignal() const noexcept;
 
     /// The signal was passed on: forgets that the module was heard.
@@ -61,8 +64,8 @@ public:
     /// Ends the visibility for pairing.
     void closePairing() noexcept;
 
-    /// How many pairing commands the module refused.
-    [[nodiscard]] std::uint32_t pairingRefusals() const noexcept;
+    /// The pairing window and the A2DP state, to be read.
+    [[nodiscard]] const BtLinkFeatures& features() const noexcept;
 
     /// Where the module is, for the health card.
     [[nodiscard]] boot::BtStatus status(BtPhase phase) const noexcept;
@@ -73,11 +76,9 @@ private:
 
     BtCommandChannel channel_;
     BtSettingsSupervisor settings_;
-    BtPairingWindow pairing_;
-    A2dpTracker tracker_;
+    BtLinkFeatures features_;
     BtLinkWatch link_;
     BtPhase phase_ = BtPhase::Off;
-    std::uint32_t pairingRefusals_ = 0;
 };
 
 }  // namespace bt1058

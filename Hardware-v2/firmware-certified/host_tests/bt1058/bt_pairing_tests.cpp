@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1C88-4E77-A7CF-39F3
+// uses-cert: stamp-file GOLD C02E-B7DC-9B2B-9822
 /// @file
 /// Tests of the pairing window and of the A2DP tracker of the BT1058.
 #include <gtest/gtest.h>
@@ -24,7 +24,10 @@ using bt1058::A2dpTracker;
 using bt1058::AudioRequest;
 using bt1058::BtAnswerOutcome;
 using bt1058::BtAtCommand;
+using bt1058::BtPairingState;
 using bt1058::BtPairingWindow;
+using bt1058::kBtPairAttempts;
+using bt1058::PairingHealth;
 using bt1058::kBtPairWindowMs;
 using bt1058_test::kStartMs;
 
@@ -35,9 +38,9 @@ void feed(A2dpTracker& tracker, std::string_view line)
     tracker.onEvent(bt1058::parseBtLine(line));
 }
 
-/// A window opened at the time, with PairOn already sent.
-// uses-cert: stamp GOLD 9465-39AD-8B77-6A86
-BtPairingWindow openedAt(std::uint32_t nowMs)
+/// A window whose PairOn was asked at the time and written.
+// uses-cert: stamp GOLD 4756-C313-CF17-557A
+BtPairingWindow openingAt(std::uint32_t nowMs)
 {
     BtPairingWindow window;
     window.open(nowMs);
@@ -45,87 +48,184 @@ BtPairingWindow openedAt(std::uint32_t nowMs)
     return window;
 }
 
-// uses-cert: stamp GOLD 8320-C0A5-B3A2-FF2A
+/// A window the module confirmed open.
+// uses-cert: stamp GOLD 45D4-EF6C-C5B8-CBF6
+BtPairingWindow openedAt(std::uint32_t nowMs)
+{
+    BtPairingWindow window = openingAt(nowMs);
+    window.onAnswer(BtAnswerOutcome::Ok);
+    return window;
+}
+
+/// Writes the pending line and gives it the outcome.
+// uses-cert: stamp GOLD 4B25-2B2D-D1D8-5B31
+void exchange(BtPairingWindow& window, BtAnswerOutcome outcome)
+{
+    window.markSent();
+    window.onAnswer(outcome);
+}
+
+// uses-cert: stamp GOLD 340A-4167-15D7-0C1F
 TEST(BtPairingWindow, StartsClosedWithNothingToSend)
 {
     const BtPairingWindow window;
-    EXPECT_FALSE(window.isOpen());
+    EXPECT_EQ(window.state(), BtPairingState::Closed);
     EXPECT_EQ(window.pending(), std::nullopt);
+    EXPECT_EQ(window.health(), PairingHealth::Ok);
 }
 
-// uses-cert: stamp GOLD 4815-5B2C-780F-1DF5
-TEST(BtPairingWindow, OpenWantsPairOnUntilSent)
+// uses-cert: stamp GOLD 7665-EA31-3103-B100
+TEST(BtPairingWindow, IsOpeningUntilTheModuleSaysOk)
 {
     BtPairingWindow window;
     window.open(kStartMs);
-    EXPECT_TRUE(window.isOpen());
+    EXPECT_EQ(window.state(), BtPairingState::Opening);
     EXPECT_EQ(window.pending(), BtAtCommand::PairOn);
     window.markSent();
     EXPECT_EQ(window.pending(), std::nullopt);
-    EXPECT_TRUE(window.isOpen());
+    EXPECT_EQ(window.state(), BtPairingState::Opening);
+    window.onAnswer(BtAnswerOutcome::Ok);
+    EXPECT_EQ(window.state(), BtPairingState::Open);
+    EXPECT_EQ(window.pending(), std::nullopt);
 }
 
-// uses-cert: stamp GOLD 57AC-BCFE-55C0-9B50
+// uses-cert: stamp GOLD 20AD-2922-0269-F6F9
+TEST(BtPairingWindow, ARefusedPairOnCloses)
+{
+    BtPairingWindow window = openingAt(kStartMs);
+    ASSERT_EQ(window.state(), BtPairingState::Opening);
+    window.onAnswer(BtAnswerOutcome::Error);
+    EXPECT_EQ(window.state(), BtPairingState::Closed);
+    EXPECT_EQ(window.pending(), std::nullopt);
+}
+
+// uses-cert: stamp GOLD A975-82FC-E617-5A91
+TEST(BtPairingWindow, AnUnansweredPairOnIsRetriedThenTakenBack)
+{
+    BtPairingWindow window = openingAt(kStartMs);
+    window.onAnswer(BtAnswerOutcome::TimedOut);
+    for (std::uint32_t miss = 1; miss < kBtPairAttempts; ++miss) {
+        EXPECT_EQ(window.state(), BtPairingState::Opening);
+        EXPECT_EQ(window.pending(), BtAtCommand::PairOn);
+        exchange(window, BtAnswerOutcome::TimedOut);
+    }
+    EXPECT_EQ(window.state(), BtPairingState::Closing);
+    EXPECT_EQ(window.pending(), BtAtCommand::PairOff);
+    EXPECT_EQ(window.health(), PairingHealth::Ok);
+}
+
+// uses-cert: stamp GOLD C2CB-1DCC-70D8-7FBD
 TEST(BtPairingWindow, ExpiresExactlyAfterItsTime)
 {
     BtPairingWindow window = openedAt(kStartMs);
     window.tick(kStartMs + kBtPairWindowMs - 1);
-    EXPECT_TRUE(window.isOpen());
-    EXPECT_EQ(window.pending(), std::nullopt);
+    EXPECT_EQ(window.state(), BtPairingState::Open);
     window.tick(kStartMs + kBtPairWindowMs);
-    EXPECT_FALSE(window.isOpen());
+    EXPECT_EQ(window.state(), BtPairingState::Closing);
     EXPECT_EQ(window.pending(), BtAtCommand::PairOff);
+    exchange(window, BtAnswerOutcome::Ok);
+    EXPECT_EQ(window.state(), BtPairingState::Closed);
+    EXPECT_EQ(window.pending(), std::nullopt);
 }
 
-// uses-cert: stamp GOLD 1483-FB2F-2491-F56F
-TEST(BtPairingWindow, OpenAgainRenewsTheTime)
+// uses-cert: stamp GOLD 7717-F560-A5EF-5386
+TEST(BtPairingWindow, OpenAgainRenewsTheTimeWithNothingToSend)
 {
     BtPairingWindow window = openedAt(kStartMs);
     const std::uint32_t againMs = kStartMs + kBtPairWindowMs / 2;
     window.open(againMs);
-    EXPECT_EQ(window.pending(), BtAtCommand::PairOn);
+    EXPECT_EQ(window.state(), BtPairingState::Open);
+    EXPECT_EQ(window.pending(), std::nullopt);
     window.tick(againMs + kBtPairWindowMs - 1);
-    EXPECT_TRUE(window.isOpen());
+    EXPECT_EQ(window.state(), BtPairingState::Open);
     window.tick(againMs + kBtPairWindowMs);
-    EXPECT_FALSE(window.isOpen());
+    EXPECT_EQ(window.state(), BtPairingState::Closing);
 }
 
-// uses-cert: stamp GOLD 266B-8E85-C593-CE78
-TEST(BtPairingWindow, CloseWhenOpenWantsPairOff)
+// uses-cert: stamp GOLD 8E71-591D-EA48-307B
+TEST(BtPairingWindow, PairOffIsRetriedUntilTheAttemptsAreSpent)
 {
     BtPairingWindow window = openedAt(kStartMs);
     window.close();
-    EXPECT_FALSE(window.isOpen());
-    EXPECT_EQ(window.pending(), BtAtCommand::PairOff);
+    for (std::uint32_t miss = 1; miss < kBtPairAttempts; ++miss) {
+        exchange(window, BtAnswerOutcome::TimedOut);
+        EXPECT_EQ(window.pending(), BtAtCommand::PairOff);
+        EXPECT_EQ(window.health(), PairingHealth::Ok);
+    }
+    exchange(window, BtAnswerOutcome::Error);
+    EXPECT_EQ(window.health(), PairingHealth::Stuck);
+    EXPECT_EQ(window.state(), BtPairingState::Closing);
+    EXPECT_EQ(window.pending(), std::nullopt);
+    window.forget();
+    EXPECT_EQ(window.health(), PairingHealth::Ok);
 }
 
-// uses-cert: stamp GOLD 8550-AC8B-F615-4BF2
-TEST(BtPairingWindow, CloseBeforePairOnWasSentWantsPairOff)
+// uses-cert: stamp GOLD CB0C-1BCF-5D85-530D
+TEST(BtPairingWindow, ALaterOkOfPairOffCloses)
 {
-    BtPairingWindow window;
-    window.open(kStartMs);
+    BtPairingWindow window = openedAt(kStartMs);
     window.close();
+    exchange(window, BtAnswerOutcome::TimedOut);
+    exchange(window, BtAnswerOutcome::Ok);
+    EXPECT_EQ(window.state(), BtPairingState::Closed);
+}
+
+// uses-cert: stamp GOLD 971E-5B67-889B-06EB
+TEST(BtPairingWindow, TheAnswerOfAPairOnNoLongerWantedIsDropped)
+{
+    BtPairingWindow window = openingAt(kStartMs);
+    window.close();
+    EXPECT_EQ(window.pending(), std::nullopt);
+    window.onAnswer(BtAnswerOutcome::Ok);
+    EXPECT_EQ(window.state(), BtPairingState::Closing);
     EXPECT_EQ(window.pending(), BtAtCommand::PairOff);
 }
 
-// uses-cert: stamp GOLD 76CB-FF5C-39F7-0D61
+// uses-cert: stamp GOLD 8460-FEF0-F791-E138
+TEST(BtPairingWindow, OpenWhilePairOffIsAwaitedSendsPairOnAfterIt)
+{
+    BtPairingWindow window = openedAt(kStartMs);
+    window.close();
+    window.markSent();
+    window.open(kStartMs);
+    window.onAnswer(BtAnswerOutcome::Ok);
+    EXPECT_EQ(window.state(), BtPairingState::Opening);
+    EXPECT_EQ(window.pending(), BtAtCommand::PairOn);
+}
+
+// uses-cert: stamp GOLD 2768-E40C-6798-CF28
 TEST(BtPairingWindow, CloseWhenClosedWantsNothing)
 {
     BtPairingWindow window;
     window.close();
+    EXPECT_EQ(window.state(), BtPairingState::Closed);
     EXPECT_EQ(window.pending(), std::nullopt);
 }
 
-// uses-cert: stamp GOLD 48F9-8A3B-0BDE-7C07
-TEST(BtPairingWindow, CloseTwiceKeepsThePairOffToSend)
+// uses-cert: stamp GOLD DD3B-2503-2C78-AB1F
+TEST(BtPairingWindow, ClosesAtStartOnlyOnceUntilForgotten)
 {
-    BtPairingWindow window = openedAt(kStartMs);
-    window.close();
-    window.close();
+    BtPairingWindow window;
+    window.closeAtStart();
     EXPECT_EQ(window.pending(), BtAtCommand::PairOff);
+    exchange(window, BtAnswerOutcome::Ok);
+    window.closeAtStart();
+    EXPECT_EQ(window.state(), BtPairingState::Closed);
+    window.forget();
+    window.closeAtStart();
+    EXPECT_EQ(window.state(), BtPairingState::Closing);
 }
 
-// uses-cert: stamp GOLD 1EC9-46E5-2EFA-3843
+// uses-cert: stamp GOLD AD22-1A73-AD6F-72B4
+TEST(BtPairingWindow, TheClosingOfTheStartLeavesAnAskedWindowAlone)
+{
+    BtPairingWindow window;
+    window.open(kStartMs);
+    window.closeAtStart();
+    EXPECT_EQ(window.state(), BtPairingState::Opening);
+}
+
+// uses-cert: stamp GOLD 92CB-A4D9-2E57-D596
 TEST(BtPairingWindow, CountsAcrossTheWrapOfTheTime)
 {
     const std::uint32_t startMs =
@@ -133,38 +233,20 @@ TEST(BtPairingWindow, CountsAcrossTheWrapOfTheTime)
         bt1058_test::kWrapMarginMs;
     BtPairingWindow window = openedAt(startMs);
     window.tick(startMs + kBtPairWindowMs - 1);
-    EXPECT_TRUE(window.isOpen());
+    EXPECT_EQ(window.state(), BtPairingState::Open);
     window.tick(startMs + kBtPairWindowMs);
-    EXPECT_FALSE(window.isOpen());
-    EXPECT_EQ(window.pending(), BtAtCommand::PairOff);
+    EXPECT_EQ(window.state(), BtPairingState::Closing);
 }
 
-// uses-cert: stamp GOLD 4DAD-A113-5B0B-C8A1
-TEST(BtPairingWindow, TickOnClosedWindowDoesNothing)
-{
-    BtPairingWindow window;
-    window.tick(kStartMs + kBtPairWindowMs);
-    EXPECT_FALSE(window.isOpen());
-    EXPECT_EQ(window.pending(), std::nullopt);
-}
-
-// uses-cert: stamp GOLD 0C4B-4F7E-C92F-C174
+// uses-cert: stamp GOLD 9FD3-8FC0-E059-EDDE
 TEST(BtPairingWindow, ForgetClosesWithNothingToSend)
 {
-    BtPairingWindow window;
+    BtPairingWindow window = openingAt(kStartMs);
+    window.forget();
+    EXPECT_EQ(window.state(), BtPairingState::Closed);
+    EXPECT_EQ(window.pending(), std::nullopt);
     window.open(kStartMs);
-    window.forget();
-    EXPECT_FALSE(window.isOpen());
-    EXPECT_EQ(window.pending(), std::nullopt);
-}
-
-// uses-cert: stamp GOLD 77E9-5EF2-BD91-874B
-TEST(BtPairingWindow, ForgetDropsAPendingPairOff)
-{
-    BtPairingWindow window = openedAt(kStartMs);
-    window.close();
-    window.forget();
-    EXPECT_EQ(window.pending(), std::nullopt);
+    EXPECT_EQ(window.pending(), BtAtCommand::PairOn);
 }
 
 // uses-cert: stamp GOLD 0960-E49B-DD93-65B8
