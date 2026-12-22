@@ -952,6 +952,21 @@ add_library(radio_core
   ../components/radio_core/src/boot_parts.cpp
   ../components/radio_core/src/boot_loader.cpp
   ../components/radio_core/src/boot_sequence.cpp
+  ../components/radio_core/src/dab_tuner.cpp
+  ../components/radio_core/src/fm_tuner.cpp
+  ../components/radio_core/src/tuner_link.cpp
+  ../components/radio_core/src/stc_waiter.cpp
+  ../components/radio_core/src/boot_status.cpp
+  ../components/radio_core/src/health_box.cpp
+  ../components/radio_core/src/radio_service.cpp
+  ../components/radio_core/src/command_runner.cpp
+  ../components/radio_core/src/band_switch.cpp
+  ../components/radio_core/src/radio_tuners.cpp
+  ../components/radio_core/src/store_inspector.cpp
+  ../components/radio_core/src/radio_brief.cpp
+  ../components/radio_core/src/analog_window.cpp
+  ../components/radio_core/src/gated_reset_pin.cpp
+  ../components/radio_core/src/gated_spi_device.cpp
   ../components/radio_core/src/running_application.cpp
   ../components/radio_core/src/post_boot_plan.cpp
   ../components/radio_core/src/post_boot_configurator.cpp)
@@ -1057,7 +1072,8 @@ add_test(NAME radio_health_tests COMMAND radio_health_tests)
 
 add_library(radio_health
   ../components/radio_health/src/health_member.cpp
-  ../components/radio_health/src/radio_health_section.cpp)
+  ../components/radio_health/src/radio_health_section.cpp
+  ../components/radio_health/src/store_member.cpp)
 target_include_directories(radio_health PUBLIC
   ../components/radio_health/include)
 target_link_libraries(radio_health PUBLIC boot_core radio_core)
@@ -1067,6 +1083,17 @@ target_include_directories(health_member_tests PRIVATE radio_core)
 target_link_libraries(health_member_tests PRIVATE radio_health
   GTest::gtest_main)
 add_test(NAME health_member_tests COMMAND health_member_tests)
+
+add_executable(store_inspector_tests radio_core/store_inspector_tests.cpp)
+target_link_libraries(store_inspector_tests PRIVATE radio_core
+  GTest::gtest_main)
+add_test(NAME store_inspector_tests COMMAND store_inspector_tests)
+
+add_executable(store_member_tests radio_health/store_member_tests.cpp)
+target_include_directories(store_member_tests PRIVATE radio_core)
+target_link_libraries(store_member_tests PRIVATE radio_health
+  GTest::gtest_main)
+add_test(NAME store_member_tests COMMAND store_member_tests)
 
 add_executable(radio_health_section_tests
   radio_health/radio_health_section_tests.cpp)
@@ -1113,6 +1140,97 @@ add_executable(boot_failure_tests radio_core/boot_failure_tests.cpp)
 target_include_directories(boot_failure_tests PRIVATE radio_core)
 target_link_libraries(boot_failure_tests PRIVATE radio_core GTest::gtest_main)
 add_test(NAME boot_failure_tests COMMAND boot_failure_tests)
+
+add_executable(stc_ack_tests radio_core/stc_ack_tests.cpp)
+target_link_libraries(stc_ack_tests PRIVATE radio_core GTest::gtest_main)
+add_test(NAME stc_ack_tests COMMAND stc_ack_tests)
+
+add_executable(boot_status_tests radio_core/boot_status_tests.cpp)
+target_include_directories(boot_status_tests PRIVATE radio_core)
+target_link_libraries(boot_status_tests PRIVATE radio_core GTest::gtest_main)
+add_test(NAME boot_status_tests COMMAND boot_status_tests)
+
+add_executable(stc_waiter_tests radio_core/stc_waiter_tests.cpp)
+target_include_directories(stc_waiter_tests PRIVATE radio_core)
+target_link_libraries(stc_waiter_tests PRIVATE radio_core GTest::gtest_main)
+add_test(NAME stc_waiter_tests COMMAND stc_waiter_tests)
+
+add_executable(fm_tuner_tests radio_core/fm_tuner_tests.cpp)
+target_include_directories(fm_tuner_tests PRIVATE radio_core)
+target_link_libraries(fm_tuner_tests PRIVATE radio_core GTest::gtest_main)
+add_test(NAME fm_tuner_tests COMMAND fm_tuner_tests)
+
+add_executable(dab_tuner_tests radio_core/dab_tuner_tests.cpp)
+target_include_directories(dab_tuner_tests PRIVATE radio_core)
+target_link_libraries(dab_tuner_tests PRIVATE radio_core GTest::gtest_main)
+add_test(NAME dab_tuner_tests COMMAND dab_tuner_tests)
+
+add_executable(dab_tuner_list_tests radio_core/dab_tuner_list_tests.cpp)
+target_include_directories(dab_tuner_list_tests PRIVATE radio_core)
+target_link_libraries(dab_tuner_list_tests PRIVATE radio_core
+  GTest::gtest_main)
+add_test(NAME dab_tuner_list_tests COMMAND dab_tuner_list_tests)
+
+add_executable(health_box_tests radio_core/health_box_tests.cpp)
+target_link_libraries(health_box_tests PRIVATE radio_core GTest::gtest_main)
+add_test(NAME health_box_tests COMMAND health_box_tests)
+
+add_executable(radio_service_tests radio_core/radio_service_tests.cpp)
+target_include_directories(radio_service_tests PRIVATE radio_core)
+target_link_libraries(radio_service_tests PRIVATE radio_core GTest::gtest_main)
+add_test(NAME radio_service_tests COMMAND radio_service_tests)
+
+add_executable(radio_service_dab_tests
+  radio_core/radio_service_dab_tests.cpp)
+target_include_directories(radio_service_dab_tests PRIVATE radio_core)
+find_package(Threads REQUIRED)
+target_link_libraries(radio_service_dab_tests PRIVATE radio_core
+  GTest::gtest_main Threads::Threads)
+add_test(NAME radio_service_dab_tests COMMAND radio_service_dab_tests)
+
+add_executable(radio_gates_tests radio_core/radio_gates_tests.cpp)
+target_include_directories(radio_gates_tests PRIVATE radio_core)
+target_link_libraries(radio_gates_tests PRIVATE radio_core GTest::gtest_main)
+add_test(NAME radio_gates_tests COMMAND radio_gates_tests)
+
+add_executable(radio_service_analog_tests
+  radio_core/radio_service_analog_tests.cpp)
+target_include_directories(radio_service_analog_tests PRIVATE radio_core)
+target_link_libraries(radio_service_analog_tests PRIVATE radio_core
+  GTest::gtest_main)
+add_test(NAME radio_service_analog_tests COMMAND radio_service_analog_tests)
+
+add_executable(radio_service_fault_tests
+  radio_core/radio_service_fault_tests.cpp)
+target_include_directories(radio_service_fault_tests PRIVATE radio_core)
+target_link_libraries(radio_service_fault_tests PRIVATE radio_core
+  GTest::gtest_main)
+add_test(NAME radio_service_fault_tests COMMAND radio_service_fault_tests)
+
+add_library(radio_shell_logic
+  ../components/radio_shell/src/radio_clock.cpp
+  ../components/radio_shell/src/radio_delay.cpp
+  ../components/radio_shell/src/store_flash_reader.cpp)
+target_include_directories(radio_shell_logic PUBLIC
+  ../components/radio_shell/include)
+target_link_libraries(radio_shell_logic PUBLIC radio_core boot_shell_logic)
+
+add_executable(radio_clock_tests radio_shell/radio_clock_tests.cpp)
+target_link_libraries(radio_clock_tests PRIVATE radio_shell_logic
+  boot_shell_fakes GTest::gtest_main)
+add_test(NAME radio_clock_tests COMMAND radio_clock_tests)
+
+add_executable(radio_delay_tests radio_shell/radio_delay_tests.cpp)
+target_link_libraries(radio_delay_tests PRIVATE radio_shell_logic
+  GTest::gtest_main)
+add_test(NAME radio_delay_tests COMMAND radio_delay_tests)
+
+add_executable(store_flash_reader_tests
+  radio_shell/store_flash_reader_tests.cpp)
+target_link_libraries(store_flash_reader_tests PRIVATE radio_shell_logic
+  GTest::gtest_main)
+add_test(NAME store_flash_reader_tests COMMAND store_flash_reader_tests)
+
 add_executable(bt_line_tests bt1058/bt_line_tests.cpp)
 target_link_libraries(bt_line_tests PRIVATE bt1058 GTest::gtest_main)
 add_test(NAME bt_line_tests COMMAND bt_line_tests)
@@ -1575,6 +1693,38 @@ add_executable(i2s_link_io_tests audio_io/i2s_link_io_tests.cpp)
 target_include_directories(i2s_link_io_tests PRIVATE platform_core)
 target_link_libraries(i2s_link_io_tests PRIVATE aio_lib GTest::gtest_main)
 add_test(NAME i2s_link_io_tests COMMAND i2s_link_io_tests)
+
+add_executable(radio_brief_tests radio_core/radio_brief_tests.cpp)
+target_include_directories(radio_brief_tests PRIVATE radio_core)
+target_link_libraries(radio_brief_tests PRIVATE radio_core GTest::gtest_main
+  Threads::Threads)
+add_test(NAME radio_brief_tests COMMAND radio_brief_tests)
+
+add_library(radio_api
+  ../components/radio_api/src/port_failure_map.cpp
+  ../components/radio_api/src/tuner_view_map.cpp
+  ../components/radio_api/src/tuner_control_adapter.cpp)
+target_include_directories(radio_api PUBLIC
+  ../components/radio_api/include)
+target_link_libraries(radio_api PUBLIC radio_core net_api)
+
+add_executable(port_failure_map_tests radio_api/port_failure_map_tests.cpp)
+target_link_libraries(port_failure_map_tests PRIVATE radio_api
+  GTest::gtest_main)
+add_test(NAME port_failure_map_tests COMMAND port_failure_map_tests)
+
+add_executable(tuner_view_map_tests radio_api/tuner_view_map_tests.cpp)
+target_link_libraries(tuner_view_map_tests PRIVATE radio_api
+  GTest::gtest_main)
+add_test(NAME tuner_view_map_tests COMMAND tuner_view_map_tests)
+
+add_executable(tuner_control_adapter_tests
+  radio_api/tuner_control_adapter_tests.cpp)
+target_include_directories(tuner_control_adapter_tests PRIVATE radio_core)
+target_link_libraries(tuner_control_adapter_tests PRIVATE radio_api
+  GTest::gtest_main)
+add_test(NAME tuner_control_adapter_tests
+  COMMAND tuner_control_adapter_tests)
 
 # Explicit command for the analog domain.
 add_executable(analog_control_tests power_core/analog_control_tests.cpp)

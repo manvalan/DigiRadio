@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C71E-3CBB-A843-F686
+// uses-cert: stamp-file GOLD 9D24-1CDD-4850-035A
 /// @file
 /// Numbers of the FM side of the Si4684 (Silicon Labs AN649).
 #pragma once
@@ -12,8 +12,9 @@ namespace radio {
 constexpr std::uint32_t kFmBandBottomKhz = 87500;
 constexpr std::uint32_t kFmBandTopKhz = 108000;
 
-/// Spacing of the channels, in kHz. Both band limits are on this grid.
-constexpr std::uint32_t kFmStepKhz = 100;
+/// Spacing of the channels, in kHz: 50, because Italian stations sit on
+/// half channels such as 101.55 MHz. Both band limits are on this grid.
+constexpr std::uint32_t kFmStepKhz = 50;
 
 /// Unit of the frequency fields of the chip, in kHz.
 constexpr std::uint32_t kFmChipUnitKhz = 10;
