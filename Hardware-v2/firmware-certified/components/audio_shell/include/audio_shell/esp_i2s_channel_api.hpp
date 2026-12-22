@@ -1,19 +1,19 @@
-// uses-cert: stamp-file GOLD 3566-4A9D-CB2F-A333
+// uses-cert: stamp-file GOLD 55A4-35E1-28C8-DE55
 /// @file
 /// Seam over the ESP-IDF calls on a pair of I2S channels.
 #pragma once
 
-#include <cstddef>
-#include <cstdint>
 #include <span>
 
 #include "aio/i2s_link_config.hpp"
+#include "aio/pcm_frame.hpp"
 #include "audio_shell/esp_i2s_values.hpp"
+#include "core/quantity.hpp"
 
 namespace aio_shell {
 
 /// The slave channel pair of one I2S port, one driver call per method.
-// uses-cert: stamp GOLD C54A-0050-3CA5-6939
+// uses-cert: stamp GOLD 82CD-E12E-811C-5ACC
 class IEspI2sChannelApi {
 public:
     /// Lets the concrete seam release its resources.
@@ -36,12 +36,13 @@ public:
     virtual void deleteChannel(I2sDirection direction) = 0;
 
     /// Receives, waiting at most the timeout. Returns the bytes received.
-    [[nodiscard]] virtual EspResult<std::size_t> read(
-        std::span<std::int32_t> buffer, std::uint32_t timeoutMs) = 0;
+    [[nodiscard]] virtual EspResult<core::Size<core::bytes>> read(
+        std::span<aio::PcmFrame> buffer, core::Delay<core::ms> timeout) = 0;
 
     /// Sends, waiting at most the timeout. Returns the bytes sent.
-    [[nodiscard]] virtual EspResult<std::size_t> write(
-        std::span<const std::int32_t> samples, std::uint32_t timeoutMs) = 0;
+    [[nodiscard]] virtual EspResult<core::Size<core::bytes>> write(
+        std::span<const aio::PcmFrame> frames,
+        core::Delay<core::ms> timeout) = 0;
 
 protected:
     /// Only concrete seams are built; copying would share the channels.

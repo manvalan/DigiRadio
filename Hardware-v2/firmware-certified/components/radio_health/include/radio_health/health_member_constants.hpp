@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BB53-28A2-B87E-A933
+// uses-cert: stamp-file GOLD 103E-880F-17F4-E960
 /// @file
 /// Names of the members and values of the "radio" object.
 #pragma once
@@ -7,6 +7,9 @@
 #include <string_view>
 
 namespace radio_health {
+
+/// Name of the section, the member of the health card.
+constexpr char kRadioSectionName[] = "radio";
 
 /// Member that tells whether the analog side is powered.
 constexpr char kAnalogField[] = "analog";

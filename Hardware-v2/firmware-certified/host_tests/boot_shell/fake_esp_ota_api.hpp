@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E0DD-0073-AA28-8CF8
+// uses-cert: stamp-file GOLD 1EEA-67A9-9A06-4521
 /// @file
 /// Fake OTA seam of the boot-shell tests. It answers from a FakeFlash, and
 /// every failure and every call is recorded in fields the tests set or read.
@@ -6,6 +6,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <functional>
 #include <span>
 
 #include "boot_shell/esp_image_state_api.hpp"
@@ -74,7 +75,7 @@ struct OtaCalls {
 };
 
 /// Everything the tests set and read on the fake OTA seam.
-// uses-cert: stamp GOLD BA1E-4C53-5D3F-C9C0
+// uses-cert: stamp GOLD 16B9-930E-1DDF-E08A
 struct OtaState {
     /// Failures of the partition reads.
     PartitionFaults partitionFaults;
@@ -90,6 +91,10 @@ struct OtaState {
 
     /// Image state code that runningImageState returns when it succeeds.
     boot_shell::EspCode runningImage = kEspOtaImgValid;
+
+    /// Called after a successful readPartition has filled its block, with
+    /// the partition and offset read. Empty unless a test sets it.
+    std::function<void(boot_shell::PartitionRef, std::size_t)> afterRead;
 };
 
 /// Image state of the running firmware, read from the OTA state the fake
@@ -110,7 +115,7 @@ private:
 
 /// OTA seam backed by a FakeFlash. Writes go into the flash bytes, so a test
 /// can see every byte that reached a partition.
-// uses-cert: stamp GOLD 8628-BDD7-0437-2DBD
+// uses-cert: stamp GOLD 4B8F-7030-9E4F-A600
 class FakeEspOtaApi final : public boot_shell::IEspOtaApi,
                             public FakeImageState {
 public:

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2D19-DB13-0940-7F2C
+// uses-cert: stamp-file GOLD 7CE1-4F88-290E-FC4A
 /// @file
 /// Named values of the core component.
 #pragma once
@@ -13,6 +13,7 @@ constexpr char kSkeletonName[] = "digiradio-certified";
 
 /// Character between the numbers of a version.
 constexpr char kVersionSeparator = '.';
+
 /// Bits in one byte; the width of every shift that spells a byte.
 constexpr std::size_t kByteBits = 8;
 
@@ -27,5 +28,17 @@ constexpr std::uint32_t kCrcXorOut = 0xFFFFFFFF;
 
 /// Reflected generator polynomial of CRC-32 (IEEE 802.3).
 constexpr std::uint32_t kCrcPolynomial = 0xEDB88320;
+
+// Volume, in tenths of a decibel. Source: design of the common types,
+// approved by the Architetto: the app and the previous firmware reach +12 dB.
+
+/// Quietest volume.
+constexpr std::int32_t kMinVolumeDeciDecibels = -800;
+
+/// Loudest volume.
+constexpr std::int32_t kMaxVolumeDeciDecibels = 120;
+
+/// Loudest volume the radio may start at.
+constexpr std::int32_t kMaxStartupVolumeDeciDecibels = -300;
 
 }  // namespace core

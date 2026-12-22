@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AE28-19B3-C728-49A9
+// uses-cert: stamp-file GOLD CB24-22D4-EF00-E6B4
 /// @file
 /// Decides where the board filesystem lives from the identity of U3, and
 /// mounts it there. Nothing formats without a person's command.
@@ -56,7 +56,7 @@ struct FsDiag {
 [[nodiscard]] FsDecision decideFsTarget(FlashPart u3) noexcept;
 
 /// Mounts the board filesystem on the target that U3 calls for.
-// uses-cert: stamp GOLD 4EDA-C8AB-16AA-B150
+// uses-cert: stamp GOLD 00E7-D100-FFB9-421D
 class FsMount {
 public:
     /// Works on the given volume, which must outlive this object.
@@ -69,8 +69,9 @@ public:
     [[nodiscard]] platform::PlatformStatus mountFor(const JedecId& u3Read);
 
     /// Formats the decided target, then mounts it. It erases the files, so
-    /// it asks for a person's command. With no target, also before
-    /// mountFor, it calls nothing and fails with BadArgument.
+    /// it asks for a person's command: a stored preference or an alarm is
+    /// Denied. With no target, also before mountFor, it calls nothing and
+    /// fails with BadArgument.
     [[nodiscard]] platform::PlatformStatus formatOnCommand(
         const platform::ExplicitCommand& command);
 

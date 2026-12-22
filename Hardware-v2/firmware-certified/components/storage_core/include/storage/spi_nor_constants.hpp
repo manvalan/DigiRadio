@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B682-670F-577D-B05A
+// uses-cert: stamp-file GOLD 3FAC-A1D1-B11C-A4E5
 /// @file
 /// Commands, status bits and wait bounds of the SPI NOR flashes. This file
 /// holds values only.
@@ -27,6 +27,9 @@ inline constexpr std::uint8_t kOpReadData = 0x03;
 /// Bit of status register 1 that is set while a program or erase runs
 /// (WIP, also named BUSY).
 inline constexpr std::uint8_t kWipBit = 0x01;
+
+/// Bit of status register 1 that is set once writing is enabled (WEL).
+inline constexpr std::uint8_t kWelBit = 0x02;
 
 /// Byte clocked out only to clock a reply byte in.
 inline constexpr std::uint8_t kDummyByte = 0;

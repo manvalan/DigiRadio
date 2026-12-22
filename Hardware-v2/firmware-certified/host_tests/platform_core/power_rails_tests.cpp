@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A4CB-D01F-25D0-1943
+// uses-cert: stamp-file GOLD FE4E-5AD7-3CC2-1CA8
 /// @file
 /// Host tests of the power rails, run through the GPIO pin fake.
 
@@ -24,6 +24,8 @@ using platform::PowerRails;
 using platform_test::FakeAnalogPins;
 using platform_test::FakeGpioPin;
 using platform_test::kExpectedSettleMs;
+using platform_test::kExpectedHalfRangeMs;
+using platform_test::kPastWrapMs;
 using platform_test::kLaterEnableMs;
 using platform_test::kNearWrapMs;
 using platform_test::kPowerOnMs;
@@ -166,4 +168,47 @@ TEST(PowerRails, FailedDisableKeepsTheDomainOn)
     pin.failNext(PlatformError::Driver);
     EXPECT_FALSE(gate.shutDown().has_value());
     EXPECT_TRUE(rails.analogEnabled());
+}
+
+// uses-cert: stamp GOLD EDEB-6ABD-7A67-EA39
+TEST(PowerRails, AReadingFromBeforePowerOnIsNotSettled)
+{
+    FakeGpioPin pin;
+    PowerRails rails{pin};
+    FakeAnalogPins analog;
+    AnalogGate gate{rails, analog.list};
+    ASSERT_TRUE(gate.enableAnalog(kCommand, kPowerOnMs).has_value());
+    EXPECT_FALSE(rails.settled(kPowerOnMs - 1));
+    EXPECT_FALSE(rails.settled(kPowerOnMs + kExpectedHalfRangeMs));
+    EXPECT_TRUE(rails.settled(kPowerOnMs + kExpectedHalfRangeMs - 1));
+}
+
+// uses-cert: stamp GOLD F73E-7DF8-101F-75B6
+TEST(PowerRails, StaysSettledAcrossAFullClockWrap)
+{
+    FakeGpioPin pin;
+    PowerRails rails{pin};
+    FakeAnalogPins analog;
+    AnalogGate gate{rails, analog.list};
+    ASSERT_TRUE(gate.enableAnalog(kCommand, kPowerOnMs).has_value());
+    ASSERT_TRUE(rails.settled(kPowerOnMs + kExpectedSettleMs));
+    EXPECT_TRUE(rails.settled(kPowerOnMs + kExpectedHalfRangeMs));
+    // One millisecond short of a whole turn of the clock, then past it.
+    EXPECT_TRUE(rails.settled(kPowerOnMs - 1));
+    EXPECT_TRUE(rails.settled(kPowerOnMs + kPastWrapMs));
+}
+
+// uses-cert: stamp GOLD 5798-69AD-CDC2-83EB
+TEST(PowerRails, ANewPowerOnMustSettleAgain)
+{
+    FakeGpioPin pin;
+    PowerRails rails{pin};
+    FakeAnalogPins analog;
+    AnalogGate gate{rails, analog.list};
+    ASSERT_TRUE(gate.enableAnalog(kCommand, kPowerOnMs).has_value());
+    ASSERT_TRUE(rails.settled(kPowerOnMs + kExpectedSettleMs));
+    ASSERT_TRUE(gate.shutDown().has_value());
+    ASSERT_TRUE(gate.enableAnalog(kCommand, kLaterEnableMs).has_value());
+    EXPECT_FALSE(rails.settled(kLaterEnableMs));
+    EXPECT_TRUE(rails.settled(kLaterEnableMs + kExpectedSettleMs));
 }

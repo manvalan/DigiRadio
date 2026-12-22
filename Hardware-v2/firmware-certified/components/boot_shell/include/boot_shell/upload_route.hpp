@@ -1,10 +1,11 @@
-// uses-cert: stamp-file GOLD B6DF-FA44-CD12-A44D
+// uses-cert: stamp-file GOLD 474E-A26A-3895-25C2
 /// @file
 /// Route of the OTA upload: the request body is streamed into the OTA
 /// endpoint block by block.
 #pragma once
 
 #include <array>
+#include <atomic>
 #include <cstdint>
 
 #include "boot/http_constants.hpp"
@@ -16,7 +17,7 @@ namespace boot_shell {
 
 /// Serves the upload path. The block storage lives in the route, not on the
 /// task stack, because the HTTP server task has little stack.
-// uses-cert: stamp GOLD 33A5-E974-658C-08CE
+// uses-cert: stamp GOLD 702A-C895-360F-61BC
 class UploadRoute final : public IEspHttpHandler {
 public:
     /// Serves the upload through the OTA endpoint, which must outlive the
@@ -32,7 +33,9 @@ public:
 private:
     boot::OtaEndpoint& upload_;
     std::array<std::uint8_t, boot::kOtaChunkBytes> chunk_{};
-    bool served_ = false;
+    /// Written by the server task, read by the health and confirm tasks.
+    /// Relaxed: the flag publishes no other data.
+    std::atomic<bool> served_ = false;
 };
 
 }  // namespace boot_shell
