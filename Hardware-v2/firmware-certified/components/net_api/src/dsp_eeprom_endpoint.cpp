@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 66E2-E6F7-993D-4BC6
+// uses-cert: stamp-file GOLD 2D98-D2EF-C387-AB62
 /// @file
 /// The EEPROM of the DSP: gate, token, one call of the port, answer.
 
@@ -69,7 +69,7 @@ std::string reportJson(const U14View& view)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 7B9B-0823-0A3F-F4A4
+// uses-cert: stamp GOLD 3CFF-315F-95BC-1C74
 boot::HttpResponse DspEepromEndpoint::handle(
     const boot::HttpRequest& request)
 {
@@ -79,7 +79,7 @@ boot::HttpResponse DspEepromEndpoint::handle(
     return report(request);
 }
 
-// uses-cert: stamp GOLD 7B1B-AC61-80C2-77DB
+// uses-cert: stamp GOLD 3D91-D913-0876-1628
 boot::HttpResponse DspEepromEndpoint::report(
     const boot::HttpRequest& request) const
 {
@@ -94,7 +94,7 @@ boot::HttpResponse DspEepromEndpoint::report(
 }
 
 /// The body is not read: the request says all there is to say.
-// uses-cert: stamp GOLD 202D-A28E-C532-2749
+// uses-cert: stamp GOLD 08AD-3035-CE7D-66BC
 boot::HttpResponse DspEepromEndpoint::read(const boot::HttpRequest& request)
 {
     if (const auto refusal = refusalOf(request, kReadRoute, gate_)) {
@@ -104,11 +104,11 @@ boot::HttpResponse DspEepromEndpoint::read(const boot::HttpRequest& request)
         dispatcher_.token(kReadRoute.command, commands::Channel::Http));
 }
 
-// uses-cert: stamp GOLD 297A-C90D-217E-9BCA
+// uses-cert: stamp GOLD 4674-B091-6FE1-BD19
 boot::HttpResponse DspEepromEndpoint::start(
     const std::optional<platform::ExplicitCommand>& token)
 {
-    if (!token) {
+    if (!token || !platform::isPersonCommand(token->source())) {
         return forbiddenResponse();
     }
     const auto accepted = eeprom_.read(*token);

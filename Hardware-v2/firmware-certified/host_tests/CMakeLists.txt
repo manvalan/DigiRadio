@@ -1829,6 +1829,8 @@ target_link_libraries(health_sections_tests PRIVATE net_api GTest::gtest_main)
 add_test(NAME health_sections_tests COMMAND health_sections_tests)
 add_executable(dsp_eeprom_endpoint_tests
   net_api/dsp_eeprom_endpoint_tests.cpp)
+target_include_directories(dsp_eeprom_endpoint_tests PRIVATE
+  ${CMAKE_CURRENT_SOURCE_DIR})
 target_link_libraries(dsp_eeprom_endpoint_tests PRIVATE net_api
   GTest::gtest_main)
 add_test(NAME dsp_eeprom_endpoint_tests COMMAND dsp_eeprom_endpoint_tests)

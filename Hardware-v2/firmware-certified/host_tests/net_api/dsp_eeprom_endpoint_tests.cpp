@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DFCE-4DDD-C9F2-7799
+// uses-cert: stamp-file GOLD 3273-AA8F-E1F2-3C03
 /// @file
 /// Host tests of the endpoint of the self boot EEPROM.
 
@@ -7,6 +7,7 @@
 #include "api/dsp_eeprom_endpoint.hpp"
 #include "endpoint_test_support.hpp"
 #include "fake_u14_control.hpp"
+#include "platform_core/command_key_for_tests.hpp"
 #include "u14_test_values.hpp"
 
 namespace {
@@ -91,4 +92,18 @@ TEST(DspEepromEndpoint, RefusalsAreReported)
         api_test::expectFailure(
             rig.send(HttpMethod::Get), PortDomain::Audio, failure);
     }
+}
+
+/// A stored preference or an alarm is nobody asking now: no read starts.
+// uses-cert: stamp GOLD 7224-8DC2-2865-E0F0
+TEST(DspEepromEndpoint, OnlyAPersonStartsARead)
+{
+    Rig rig;
+    for (const auto source : {platform::CommandSource::UserPreset,
+             platform::CommandSource::Alarm}) {
+        api_test::expectForbidden(
+            rig.endpoint.start(platform::CommandAuthority::fromCommand(
+                platform_test::CommandKeyForTests::make(), source)));
+    }
+    EXPECT_FALSE(rig.eeprom.asked);
 }
