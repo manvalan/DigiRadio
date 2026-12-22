@@ -3365,6 +3365,8 @@ foreach(page_test sha256 version manifest image_check flow delivery page)
 endforeach()
 add_test(NAME setup_page_tests COMMAND ${NODE_EXECUTABLE}
   --test ${CMAKE_CURRENT_SOURCE_DIR}/js/setup_page.test.js)
+add_test(NAME release_tool_tests COMMAND ${NODE_EXECUTABLE}
+  --test ${CMAKE_CURRENT_SOURCE_DIR}/js/make_manifest.test.js)
 add_executable(site_consent_hook_tests boot_core/site_consent_hook_tests.cpp)
 target_link_libraries(site_consent_hook_tests
   PRIVATE boot_core GTest::gtest_main Threads::Threads)

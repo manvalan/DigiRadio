@@ -22,13 +22,13 @@
   "level": "gold",
   "summary": {
     "module": {
-      "gold": 2720
+      "gold": 2722
     },
     "class": {
       "gold": 2973
     },
     "function": {
-      "gold": 11220
+      "gold": 11235
     }
   },
   "failures": {},
@@ -381252,6 +381252,289 @@
     },
     {
       "kind": "module",
+      "name": "host_tests/js/make_manifest.test.js",
+      "path": "host_tests/js/make_manifest.test.js",
+      "language": "javascript",
+      "lines": [
+        2,
+        101
+      ],
+      "sha256": "16945bbdbf1b34f2b61f20743b51f4bc1d0a98ea57aa4959972609d4fc13b7dd",
+      "metrics": {
+        "length_lines": 90,
+        "max_line_width": 74,
+        "todo_count": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "D52E-A3FA-C37C-D47B",
+      "children": [
+        {
+          "kind": "function",
+          "name": "release",
+          "path": "host_tests/js/make_manifest.test.js",
+          "language": "javascript",
+          "lines": [
+            18,
+            28
+          ],
+          "sha256": "d436c81abde8026d05425de07818857f05d6db31aca7c3b78c5f1f44ec9f03f2",
+          "metrics": {
+            "cyclomatic_complexity": 5,
+            "parameter_count": 2,
+            "length_lines": 11,
+            "max_line_width": 74,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "B23E-416E-5385-85A6",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "refused",
+          "path": "host_tests/js/make_manifest.test.js",
+          "language": "javascript",
+          "lines": [
+            31,
+            35
+          ],
+          "sha256": "cd570ba26500ab6b75efb8dc5ddf7c01d082fa362c37bedbcf65f5d9ccca9c10",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 5,
+            "max_line_width": 37,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "99EA-F71C-D636-1503",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "(anonymous)",
+          "path": "host_tests/js/make_manifest.test.js",
+          "language": "javascript",
+          "lines": [
+            38,
+            53
+          ],
+          "sha256": "3054010262e29fbec6feb1dd493c9dce4936d09633e81560ada8166c0af988d7",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 0,
+            "length_lines": 16,
+            "max_line_width": 48,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "495F-7F65-CD57-D6B4",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "(anonymous)#2",
+          "path": "host_tests/js/make_manifest.test.js",
+          "language": "javascript",
+          "lines": [
+            56,
+            62
+          ],
+          "sha256": "874be473dcaab6666ce5a43ada3005617b8a4e11c405b021fdde8b61d1fb946e",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 0,
+            "length_lines": 7,
+            "max_line_width": 57,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "C02E-4FDB-7AEA-8577",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "(anonymous)#3",
+          "path": "host_tests/js/make_manifest.test.js",
+          "language": "javascript",
+          "lines": [
+            65,
+            69
+          ],
+          "sha256": "5fb93b485a625f092a8e83be8e285d120b0e99b059fd2892addf565abbe6ef9b",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 0,
+            "length_lines": 5,
+            "max_line_width": 46,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "41DF-08E7-6420-58F3",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "(anonymous)#4",
+          "path": "host_tests/js/make_manifest.test.js",
+          "language": "javascript",
+          "lines": [
+            72,
+            76
+          ],
+          "sha256": "c2b271358a3d8edc34f278c79c137ae1bfefe4afb69f5502581a3c3a48989220",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 0,
+            "length_lines": 5,
+            "max_line_width": 53,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "C319-A845-B9B3-7048",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "(anonymous)#5",
+          "path": "host_tests/js/make_manifest.test.js",
+          "language": "javascript",
+          "lines": [
+            79,
+            82
+          ],
+          "sha256": "67dec904afd43bc243047e272c7b7fab0a6262760fe2cd0345633003bbf26dec",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 0,
+            "length_lines": 4,
+            "max_line_width": 71,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "8507-1C77-67F7-18CE",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "(anonymous)#6",
+          "path": "host_tests/js/make_manifest.test.js",
+          "language": "javascript",
+          "lines": [
+            85,
+            87
+          ],
+          "sha256": "8a507dfa249e2d578277f1801f0cc36b4e49131db9480a3c505a330e1bc81280",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 0,
+            "length_lines": 3,
+            "max_line_width": 67,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "9BD6-A602-C9E3-A165",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "(anonymous)#7",
+          "path": "host_tests/js/make_manifest.test.js",
+          "language": "javascript",
+          "lines": [
+            90,
+            94
+          ],
+          "sha256": "9e910f105770ecfc2a3c0d96bc3aa27caea850889f55ac8786967792afb098b2",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 0,
+            "length_lines": 5,
+            "max_line_width": 69,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "F1EC-39EC-CA09-3228",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "(anonymous)#8",
+          "path": "host_tests/js/make_manifest.test.js",
+          "language": "javascript",
+          "lines": [
+            97,
+            101
+          ],
+          "sha256": "1e5577ab98a7ea5bed389f18ce465a248663d0a75a3b43577fd7eaadbd51e2d3",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 0,
+            "length_lines": 5,
+            "max_line_width": 72,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "0F37-E668-4831-F960",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "host_tests/js/manifest.test.js",
       "path": "host_tests/js/manifest.test.js",
       "language": "javascript",
@@ -538283,7 +538566,160 @@
           ]
         }
       ]
+    },
+    {
+      "kind": "module",
+      "name": "tools/release/make_manifest.js",
+      "path": "tools/release/make_manifest.js",
+      "language": "javascript",
+      "lines": [
+        2,
+        80
+      ],
+      "sha256": "70335ad37581d227c1db471c0aa53ead182775b62f098ff129ec2e8228a330ba",
+      "metrics": {
+        "length_lines": 74,
+        "max_line_width": 77,
+        "todo_count": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "9DAD-573E-D756-58DC",
+      "children": [
+        {
+          "kind": "function",
+          "name": "(anonymous)",
+          "path": "tools/release/make_manifest.js",
+          "language": "javascript",
+          "lines": [
+            15,
+            16
+          ],
+          "sha256": "9a1aabe9d6e7f1cd5c04ed21ec0d07787d6353ab5370eca03b3dcaa64ebfb89f",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 1,
+            "length_lines": 2,
+            "max_line_width": 53,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "55FF-5B82-DB04-416B",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "fail",
+          "path": "tools/release/make_manifest.js",
+          "language": "javascript",
+          "lines": [
+            22,
+            24
+          ],
+          "sha256": "bc08b647851e23deae5329abaec48c2f9ef70303d2cac05753adaf85f5b61d94",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 1,
+            "length_lines": 3,
+            "max_line_width": 36,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "8B79-BD3C-DE49-C6C9",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "approvalOf",
+          "path": "tools/release/make_manifest.js",
+          "language": "javascript",
+          "lines": [
+            28,
+            39
+          ],
+          "sha256": "37d7d545717291aaa0d8fe739b3ae7f7a9043aaa249d03e2ebf71290bf384484",
+          "metrics": {
+            "cyclomatic_complexity": 4,
+            "parameter_count": 2,
+            "length_lines": 12,
+            "max_line_width": 65,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "CCBA-B780-93D9-6CA3",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "manifestText",
+          "path": "tools/release/make_manifest.js",
+          "language": "javascript",
+          "lines": [
+            43,
+            58
+          ],
+          "sha256": "21cb8ecbbf5c0f3c7fa094976ba718d7d66815fd5778c67866507a9cbb6273d7",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 16,
+            "max_line_width": 55,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "D424-FACE-1E6A-4444",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "write",
+          "path": "tools/release/make_manifest.js",
+          "language": "javascript",
+          "lines": [
+            61,
+            73
+          ],
+          "sha256": "31e346f3f8671d0d83bb6d4e1542d0fa2d41e9429e3fab94b929e2bd0e760bcd",
+          "metrics": {
+            "cyclomatic_complexity": 4,
+            "parameter_count": 1,
+            "length_lines": 13,
+            "max_line_width": 75,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "A48C-EB7C-E0DD-FC45",
+          "children": []
+        }
+      ]
     }
   ],
-  "certificate_id": "7559-105A-7715-D285"
+  "certificate_id": "9C3F-2E73-57BF-840C"
 }
