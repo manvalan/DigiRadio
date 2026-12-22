@@ -32,6 +32,19 @@ config DIGIRADIO_MEM_TEST
         DigiRadio-MEM-xxxx. Like the line-test image it never confirms
         itself and refuses OTA.
 
+config DIGIRADIO_I2S_TEST
+    bool "I2S line-test image: every digital audio line checked by itself"
+    depends on DIGIRADIO_MEM_TEST
+    default n
+    help
+        Adds GET /api/i2s/run and /api/i2s/result: in one analog cycle the
+        ADAU1452 v5 over SPI, DSP OUT1 -> ESP32, ESP32 -> DSP IN2, Si4684
+        -> DSP IN0 (FM with no antenna), DSP OUT0 -> BT1058 and BT1058 ->
+        DSP IN1 through the ESP32's own Bluetooth Classic (A2DP), and the
+        S/PDIF transmitter. Needs Bluedroid with Classic and A2DP
+        (sdkconfig.i2stest). The AP is DigiRadio-I2S-xxxx. Like the line-
+        test image it never confirms itself and refuses OTA.
+
 config DIGIRADIO_I2C_SDA_GPIO
     int "I2C SDA GPIO"
     default 51

@@ -10,6 +10,8 @@ idf_component_register(
         "esp32_i2s_sink.cpp"
         "power_monitor.cpp"
         "safe_mode.cpp"
+        "i2s_line_test.cpp"
+        "i2s_line_test_bt.cpp"
         "sigma_bridge.cpp"
         "dsp_features.cpp"
         "diag_api.cpp"

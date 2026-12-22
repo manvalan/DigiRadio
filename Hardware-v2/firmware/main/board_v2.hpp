@@ -16,6 +16,7 @@
 
 #include "adau1452/Adau1452Driver.hpp"
 #include "adau1452/Adau1452Dsp.hpp"
+#include "si4684/Si4684Driver.hpp"
 
 #include "driver/i2c_master.h"
 
@@ -100,6 +101,9 @@ void disableAnalog();
  * @date     2026-12-10
  */
 [[nodiscard]] adau1452::Adau1452Dsp& audioDsp() noexcept;
+
+/** The Si4684 driver, for the line-test image. */
+[[nodiscard]] si4684::Si4684Driver& si4684() noexcept;
 
 /**
  * @brief    si4684SelfTest — safe-mode bring-up of the Si4684 alone.

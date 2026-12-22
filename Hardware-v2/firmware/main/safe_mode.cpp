@@ -22,6 +22,7 @@
 
 #include "board_pins.hpp"
 #include "board_v2.hpp"
+#include "i2s_line_test.hpp"
 #include "power_monitor.hpp"
 
 #include "driver/gpio.h"
@@ -64,6 +65,11 @@ char gApSsid[33] = {};
 char gStaIp[16] = "-";
 char gLastOta[96] = "-";
 bool gAnalogOn = false;
+/** The audio SPI pins are not reattached after an analog off: the I2S line
+ *  test needs a boot where the analog side was never switched on. */
+bool gAnalogEverOn = false;
+/** The I2S line test owns the analog side and the audio pins while it runs. */
+bool gI2sRunning = false;
 
 void holdAnalogOff()
 {
@@ -167,7 +173,10 @@ void startWifi()
     (void)esp_read_mac(mac.data(), ESP_MAC_WIFI_SOFTAP);
 #if CONFIG_DIGIRADIO_PIN_TEST
     // Not the safe marker: recovery must never take this image for a safe one.
-#if CONFIG_DIGIRADIO_MEM_TEST
+#if CONFIG_DIGIRADIO_I2S_TEST
+    std::snprintf(gApSsid, sizeof(gApSsid), "DigiRadio-I2S-%02X%02X",
+                  mac[4], mac[5]);
+#elif CONFIG_DIGIRADIO_MEM_TEST
     std::snprintf(gApSsid, sizeof(gApSsid), "DigiRadio-MEM-%02X%02X",
                   mac[4], mac[5]);
 #else
@@ -400,6 +409,9 @@ void pinTask(void* arg)
 
 esp_err_t handlePin(httpd_req_t* req)
 {
+    if (gI2sRunning) {
+        return httpd_resp_sendstr(req, "busy: I2S line test running");
+    }
     char query[32] = {};
     char value[4] = {};
     int pin = -1;
@@ -688,6 +700,9 @@ esp_err_t handleI2cHold(httpd_req_t* req)
  */
 esp_err_t handleAnalog(httpd_req_t* req)
 {
+    if (gI2sRunning) {
+        return httpd_resp_sendstr(req, "busy: I2S line test running");
+    }
     char query[16] = {};
     char value[4] = {};
     if (httpd_req_get_url_query_str(req, query, sizeof(query)) != ESP_OK
@@ -703,6 +718,7 @@ esp_err_t handleAnalog(httpd_req_t* req)
         gpio_set_level(rst, 0);
         gpio_set_direction(rst, GPIO_MODE_OUTPUT);
         gAnalogOn = true;
+        gAnalogEverOn = true;
         ESP_LOGW(kTag, "ANALOG ON by hand: 3V3_AUDIO up, chips held in reset");
     } else {
         board_v2::disableAnalog();
@@ -1229,6 +1245,50 @@ esp_err_t handleMemU7(httpd_req_t* req)
 }
 
 esp_err_t handleMemU7Result(httpd_req_t* req) { return handleText(req, gU7Log); }
+
+#if CONFIG_DIGIRADIO_I2S_TEST
+std::string gI2sLog = "not run";
+bool gI2sRan = false;
+
+void i2sTask(void* /*arg*/)
+{
+    gI2sLog = "running (about 2 minutes)\n";
+    const auto verdicts = i2s_line_test::run();
+    gI2sLog = i2s_line_test::report(verdicts);
+    ESP_LOGI(kTag, "I2S lines:\n%s", gI2sLog.c_str());
+    gI2sRunning = false;
+    gLongBusy = false;
+    vTaskDelete(nullptr);
+}
+
+/**
+ * GET /api/i2s/run — every digital audio line, by itself, in one analog
+ * cycle that also ends in 3V3_AUDIO off. Once per boot, and only on a boot
+ * where the analog side was never switched on. Writes nothing to U3, U7,
+ * U14 or the firmware slots. GET /api/i2s/result returns the report.
+ */
+esp_err_t handleI2sRun(httpd_req_t* req)
+{
+    if (gI2sRan) {
+        return httpd_resp_send_err(req, HTTPD_400_BAD_REQUEST, "once per boot");
+    }
+    if (gAnalogOn || gAnalogEverOn) {
+        return httpd_resp_send_err(req, HTTPD_400_BAD_REQUEST,
+                                   "analog side already used in this boot");
+    }
+    if (gLongBusy || gBtBusy || gPinBusy) {
+        return httpd_resp_sendstr(req, "busy");
+    }
+    gI2sRan = true;
+    gI2sRunning = true;
+    gLongBusy = true;
+    gAnalogEverOn = true;
+    (void)xTaskCreate(i2sTask, "i2s_lines", 16384, nullptr, 4, nullptr);
+    return httpd_resp_sendstr(req, "started, read /api/i2s/result in about 2 minutes");
+}
+
+esp_err_t handleI2sResult(httpd_req_t* req) { return handleText(req, gI2sLog); }
+#endif
 #endif
 
 esp_err_t handleSpiCheck(httpd_req_t* req)
@@ -1431,6 +1491,7 @@ bool analogUp()
         return false;
     }
     gAnalogOn = true;
+    gAnalogEverOn = true;
     vTaskDelay(pdMS_TO_TICKS(200));
     return true;
 }
@@ -1831,6 +1892,10 @@ void startServer()
         {.uri = "/api/mem/u7/result", .method = HTTP_GET, .handler = &handleMemU7Result, .user_ctx = nullptr},
         {.uri = "/api/eep/check", .method = HTTP_GET, .handler = &handleDspTest, .user_ctx = nullptr},
         {.uri = "/api/dsp/result", .method = HTTP_GET, .handler = &handleDspResult, .user_ctx = nullptr},
+#endif
+#if CONFIG_DIGIRADIO_I2S_TEST
+        {.uri = "/api/i2s/run", .method = HTTP_GET, .handler = &handleI2sRun, .user_ctx = nullptr},
+        {.uri = "/api/i2s/result", .method = HTTP_GET, .handler = &handleI2sResult, .user_ctx = nullptr},
 #endif
     };
     for (const auto& u : pinExtra) {

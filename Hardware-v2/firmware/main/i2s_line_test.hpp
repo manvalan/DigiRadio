@@ -1,0 +1,46 @@
+/**
+ * @file    i2s_line_test.hpp
+ * @brief   Line-test image only: every digital audio line of the v2 board
+ *          checked without a meter (DSP OUT1, ESP32 -> IN2, Si4684 -> IN0,
+ *          BT1058 OUT0/IN1, S/PDIF).
+ *
+ * Each line is proved by a contrast the test controls: a known signal on,
+ * then off. A line stuck at 0 or 1 reads silent both times, a floating one
+ * reads loud both times, so neither passes.
+ *
+ * DigiRadio firmware — https://github.com/manvalan/DigiRadio
+ * SPDX-License-Identifier: Apache-2.0
+ */
+#pragma once
+
+#include <string>
+#include <vector>
+
+namespace i2s_line_test {
+
+/** Outcome of one line. */
+enum class LineResult { Pass, Fail, Skip, NotTestable };
+
+/** One line of the report: name, outcome and the numbers measured. */
+struct LineVerdict {
+    std::string line;
+    LineResult result;
+    std::string detail;
+};
+
+/**
+ * Runs the whole sequence in one analog cycle: 3V3_AUDIO on, ADAU1452 v5
+ * over SPI, every line, then the Si4684 back in reset, the DSP muted and
+ * 3V3_AUDIO off, also when a step fails. Writes nothing to U3, U7, U14,
+ * NVS or the flash. Call once per boot, with the analog side off and never
+ * switched on since boot (the audio SPI pins are not reattached after an
+ * analog off).
+ *
+ * @return  The verdicts, in line order.
+ */
+[[nodiscard]] std::vector<LineVerdict> run();
+
+/** Text report: one block per line and a last line "RISULTATO ...". */
+[[nodiscard]] std::string report(const std::vector<LineVerdict>& verdicts);
+
+} // namespace i2s_line_test

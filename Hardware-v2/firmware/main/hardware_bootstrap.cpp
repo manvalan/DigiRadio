@@ -543,6 +543,11 @@ adau1452::Adau1452Dsp& board_v2::audioDsp() noexcept
     return hardware::gAdau1452Dsp;
 }
 
+si4684::Si4684Driver& board_v2::si4684() noexcept
+{
+    return hardware::gSi4684;
+}
+
 std::string board_v2::si4684SelfTest(bool syncFlash, std::uint8_t ctunArg)
 {
     using hardware::gSi4684;

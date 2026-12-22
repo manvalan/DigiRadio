@@ -1,0 +1,597 @@
+/**
+ * @file    i2s_line_test_bt.cpp
+ * @brief   Line-test image only: BT1058 lines through the ESP32-S31's own
+ *          Bluetooth Classic, and the S/PDIF line. Plan:
+ *          /mnt/project-files/i2s-linee/3-analisi-piano.md.
+ *
+ * Line 4 (DSP OUT0 -> BT1058 I2S in): the BT1058 as A2DP source (its
+ * production role, MODCFG=1) streams to the ESP32 as A2DP sink; the DSP
+ * test tone on and off must show up in the PCM the ESP32 decodes.
+ * Line 5 (BT1058 I2S out -> DSP IN1): the BT1058 as A2DP sink (MODCFG=0),
+ * the ESP32 as A2DP source sends a tone and then silence; the BT meters of
+ * the DSP must follow.
+ *
+ * DigiRadio firmware — https://github.com/manvalan/DigiRadio
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+#include "sdkconfig.h"
+
+#if CONFIG_DIGIRADIO_I2S_TEST
+
+#include "i2s_line_test_bt.hpp"
+
+#include "board_pins.hpp"
+#include "board_v2.hpp"
+
+#include "driver/gpio.h"
+#include "driver/uart.h"
+#include "esp_a2dp_api.h"
+#include "esp_bt.h"
+#include "esp_bt_main.h"
+#include "esp_gap_bt_api.h"
+#include "esp_log.h"
+#include "esp_mac.h"
+#include "freertos/FreeRTOS.h"
+#include "freertos/event_groups.h"
+#include "freertos/task.h"
+
+#include <array>
+#include <atomic>
+#include <cctype>
+#include <cmath>
+#include <cstdio>
+#include <cstring>
+#include <string>
+
+namespace i2s_line_test {
+
+namespace {
+
+constexpr char kTag[] = "i2s_bt";
+
+// Criteria, as the other lines.
+constexpr float kOnDb = -40.0F;
+constexpr float kOffDb = -80.0F;
+/** PCM from the A2DP decoder: silence is digital zero, so -70 is plenty. */
+constexpr double kPcmOnDbfs = -40.0;
+constexpr double kPcmOffDbfs = -70.0;
+constexpr double kToneHz = 1000.0;
+constexpr double kToneTolHz = 100.0;
+
+constexpr int kVuBtL = 2;
+constexpr int kVuBtR = 3;
+constexpr int kSettleMs = 700;
+constexpr int kCaptureMs = 1000;
+
+// BT1058 UART, as /api/bt/test.
+constexpr uart_port_t kUart = UART_NUM_1;
+constexpr int kBaud = 115200;
+constexpr int kBannerMs = 8000;
+constexpr int kAnswerMs = 1500;
+constexpr int kRebootMs = 6000;
+constexpr int kConnectMs = 20000;
+constexpr int kStartMs = 10000;
+
+// Event bits from the Bluedroid callbacks.
+constexpr EventBits_t kConnected = 1U << 0;
+constexpr EventBits_t kDisconnected = 1U << 1;
+constexpr EventBits_t kStarted = 1U << 2;
+constexpr EventBits_t kSrcReady = 1U << 3;
+
+// --------------------------------------------------------------- BT1058
+
+/** AT commands to the BT1058 over UART1; every line goes in the log. */
+class Bt1058At {
+public:
+    [[nodiscard]] bool powerUp();
+    /** Sends cmd, returns what follows "+key=" up to the line end. */
+    [[nodiscard]] std::string query(const char* cmd, const char* key);
+    /** Sends cmd and waits for OK. */
+    [[nodiscard]] bool command(const std::string& cmd, int waitMs = kAnswerMs);
+    /** AT+REBOOT, then AT until OK. */
+    [[nodiscard]] bool reboot();
+    [[nodiscard]] const std::string& log() const { return log_; }
+    void note(const std::string& s) { log_ += s; }
+
+private:
+    std::string exchange(const std::string& cmd, int waitMs);
+    std::string log_;
+};
+
+bool Bt1058At::powerUp()
+{
+    const auto rst = static_cast<gpio_num_t>(board::pins::BtReset);
+    const auto sys = static_cast<gpio_num_t>(board::pins::BtSysCtrl);
+    gpio_reset_pin(rst);
+    gpio_reset_pin(sys);
+    gpio_set_direction(rst, GPIO_MODE_OUTPUT);
+    gpio_set_direction(sys, GPIO_MODE_OUTPUT);
+    gpio_set_level(rst, 0);
+    gpio_set_level(sys, 0);
+    if (!uart_is_driver_installed(kUart)) {
+        uart_config_t cfg = {};
+        cfg.baud_rate = kBaud;
+        cfg.data_bits = UART_DATA_8_BITS;
+        cfg.parity = UART_PARITY_DISABLE;
+        cfg.stop_bits = UART_STOP_BITS_1;
+        cfg.flow_ctrl = UART_HW_FLOWCTRL_DISABLE;
+        cfg.source_clk = UART_SCLK_DEFAULT;
+        if (uart_driver_install(kUart, 2048, 0, 0, nullptr, 0) != ESP_OK
+            || uart_param_config(kUart, &cfg) != ESP_OK) {
+            log_ += "UART init fallita\n";
+            return false;
+        }
+    }
+    (void)uart_set_baudrate(kUart, kBaud);
+    if (uart_set_pin(kUart, board::pins::BtUartTx, board::pins::BtUartRx,
+                     UART_PIN_NO_CHANGE, UART_PIN_NO_CHANGE) != ESP_OK) {
+        log_ += "UART pin falliti\n";
+        return false;
+    }
+    vTaskDelay(pdMS_TO_TICKS(2500));
+    uart_flush_input(kUart);
+    gpio_set_level(rst, 1);
+    gpio_set_level(sys, 1);
+    (void)exchange("", kBannerMs);
+    return command("AT");
+}
+
+std::string Bt1058At::exchange(const std::string& cmd, int waitMs)
+{
+    if (!cmd.empty()) {
+        log_ += ">> " + cmd + "\n";
+        (void)uart_write_bytes(kUart, cmd.data(), cmd.size());
+        (void)uart_write_bytes(kUart, "\r\n", 2);
+    }
+    std::string rx;
+    std::array<char, 128> buf = {};
+    const TickType_t end = xTaskGetTickCount() + pdMS_TO_TICKS(waitMs);
+    while (xTaskGetTickCount() < end) {
+        const int n = uart_read_bytes(kUart, buf.data(), buf.size(), pdMS_TO_TICKS(50));
+        if (n > 0) {
+            rx.append(buf.data(), static_cast<std::size_t>(n));
+            if (!cmd.empty() && (rx.find("OK") != std::string::npos
+                                 || rx.find("ERR") != std::string::npos)) {
+                break;
+            }
+        }
+    }
+    log_ += rx;
+    if (!rx.empty() && rx.back() != '\n') {
+        log_ += "\n";
+    }
+    return rx;
+}
+
+bool Bt1058At::command(const std::string& cmd, int waitMs)
+{
+    return exchange(cmd, waitMs).find("OK") != std::string::npos;
+}
+
+std::string Bt1058At::query(const char* cmd, const char* key)
+{
+    const std::string rx = exchange(cmd, kAnswerMs);
+    const std::string tag = std::string("+") + key + "=";
+    const auto at = rx.find(tag);
+    if (at == std::string::npos) {
+        return {};
+    }
+    const auto from = at + tag.size();
+    const auto to = rx.find_first_of("\r\n", from);
+    return rx.substr(from, to == std::string::npos ? std::string::npos : to - from);
+}
+
+bool Bt1058At::reboot()
+{
+    (void)exchange("AT+REBOOT", kAnswerMs);
+    vTaskDelay(pdMS_TO_TICKS(kRebootMs));
+    for (int i = 0; i < 5; ++i) {
+        if (command("AT")) {
+            return true;
+        }
+    }
+    return false;
+}
+
+/** 12 hex digits from "00:02:5B:00:FF:03" or "00025B00FF03". */
+[[nodiscard]] bool parseMac(const std::string& text, esp_bd_addr_t out, std::string& hex)
+{
+    hex.clear();
+    for (const char c : text) {
+        if (std::isxdigit(static_cast<unsigned char>(c)) != 0) {
+            hex += static_cast<char>(std::toupper(static_cast<unsigned char>(c)));
+        }
+    }
+    if (hex.size() != 12U) {
+        return false;
+    }
+    for (int i = 0; i < 6; ++i) {
+        out[i] = static_cast<std::uint8_t>(std::stoul(hex.substr(i * 2, 2), nullptr, 16));
+    }
+    return true;
+}
+
+[[nodiscard]] std::string macHex(const std::uint8_t* m)
+{
+    char s[13];
+    std::snprintf(s, sizeof(s), "%02X%02X%02X%02X%02X%02X", m[0], m[1], m[2], m[3], m[4], m[5]);
+    return s;
+}
+
+// ------------------------------------------------- ESP32 Bluetooth Classic
+
+/** What the A2DP sink decoded while a capture window was open. */
+struct PcmStats {
+    std::atomic<bool> open{false};
+    std::atomic<std::uint32_t> frames{0};
+    double sumSq = 0.0;
+    std::uint32_t crossings = 0;
+    std::int16_t last = 0;
+};
+
+EventGroupHandle_t gEvents = nullptr;
+PcmStats gPcm;
+std::atomic<std::uint32_t> gSinkRate{44100};
+std::atomic<bool> gSrcTone{false};
+double gSrcPhase = 0.0;
+
+void gapCallback(esp_bt_gap_cb_event_t event, esp_bt_gap_cb_param_t* param)
+{
+    if (event == ESP_BT_GAP_CFM_REQ_EVT) {
+        (void)esp_bt_gap_ssp_confirm_reply(param->cfm_req.bda, true);
+    } else if (event == ESP_BT_GAP_PIN_REQ_EVT) {
+        esp_bt_pin_code_t pin = {'0', '0', '0', '0'};
+        (void)esp_bt_gap_pin_reply(param->pin_req.bda, true, 4, pin);
+    }
+}
+
+[[nodiscard]] std::uint32_t sbcRate(const esp_a2d_mcc_t& mcc)
+{
+    const auto sf = mcc.cie.sbc_info.samp_freq;
+    if ((sf & ESP_A2D_SBC_CIE_SF_48K) != 0) {
+        return 48000U;
+    }
+    if ((sf & ESP_A2D_SBC_CIE_SF_32K) != 0) {
+        return 32000U;
+    }
+    if ((sf & ESP_A2D_SBC_CIE_SF_16K) != 0) {
+        return 16000U;
+    }
+    return 44100U;
+}
+
+void a2dCallback(esp_a2d_cb_event_t event, esp_a2d_cb_param_t* p)
+{
+    if (event == ESP_A2D_CONNECTION_STATE_EVT) {
+        const auto st = p->conn_stat.state;
+        if (st == ESP_A2D_CONNECTION_STATE_CONNECTED) {
+            xEventGroupSetBits(gEvents, kConnected);
+        } else if (st == ESP_A2D_CONNECTION_STATE_DISCONNECTED) {
+            xEventGroupSetBits(gEvents, kDisconnected);
+        }
+    } else if (event == ESP_A2D_AUDIO_STATE_EVT) {
+        if (p->audio_stat.state == ESP_A2D_AUDIO_STATE_STARTED) {
+            xEventGroupSetBits(gEvents, kStarted);
+        }
+    } else if (event == ESP_A2D_AUDIO_CFG_EVT) {
+        gSinkRate = sbcRate(p->audio_cfg.mcc);
+    } else if (event == ESP_A2D_MEDIA_CTRL_ACK_EVT) {
+        if (p->media_ctrl_stat.cmd == ESP_A2D_MEDIA_CTRL_CHECK_SRC_RDY
+            && p->media_ctrl_stat.status == ESP_A2D_MEDIA_CTRL_ACK_SUCCESS) {
+            xEventGroupSetBits(gEvents, kSrcReady);
+        }
+    }
+}
+
+/** Sink: 16-bit stereo PCM; only the left channel is measured. */
+void sinkData(const std::uint8_t* buf, std::uint32_t len)
+{
+    if (!gPcm.open.load()) {
+        return;
+    }
+    const auto* s = reinterpret_cast<const std::int16_t*>(buf);
+    const std::uint32_t frames = len / 4U;
+    for (std::uint32_t f = 0; f < frames; ++f) {
+        const std::int16_t v = s[f * 2U];
+        gPcm.sumSq += static_cast<double>(v) * v;
+        gPcm.crossings += (v >= 0) != (gPcm.last >= 0) ? 1U : 0U;
+        gPcm.last = v;
+    }
+    gPcm.frames.fetch_add(frames);
+}
+
+/** Source: 44.1 kHz 16-bit stereo, 1 kHz at -12 dBFS or digital zero. */
+std::int32_t sourceData(std::uint8_t* buf, std::int32_t len)
+{
+    if (buf == nullptr || len <= 0) {
+        return 0;
+    }
+    auto* s = reinterpret_cast<std::int16_t*>(buf);
+    const std::int32_t frames = len / 4;
+    const double step = 2.0 * M_PI * kToneHz / 44100.0;
+    const bool tone = gSrcTone.load();
+    for (std::int32_t f = 0; f < frames; ++f) {
+        const auto v = tone ? static_cast<std::int16_t>(8192.0 * std::sin(gSrcPhase)) : 0;
+        s[f * 2] = v;
+        s[f * 2 + 1] = v;
+        gSrcPhase = std::fmod(gSrcPhase + step, 2.0 * M_PI);
+    }
+    return frames * 4;
+}
+
+[[nodiscard]] bool waitBits(EventBits_t bits, int ms)
+{
+    return (xEventGroupWaitBits(gEvents, bits, pdTRUE, pdFALSE, pdMS_TO_TICKS(ms)) & bits) != 0;
+}
+
+/** Bluedroid up with Classic, SSP "just works". */
+[[nodiscard]] bool btUp(Bt1058At& log)
+{
+    gEvents = gEvents != nullptr ? gEvents : xEventGroupCreate();
+    esp_bt_controller_config_t cfg = BT_CONTROLLER_INIT_CONFIG_DEFAULT();
+    esp_err_t e = esp_bt_controller_init(&cfg);
+    e = e == ESP_OK ? esp_bt_controller_enable(BTDM_CONTROLLER_MODE_EFF) : e;
+    e = e == ESP_OK ? esp_bluedroid_init() : e;
+    e = e == ESP_OK ? esp_bluedroid_enable() : e;
+    if (e != ESP_OK) {
+        log.note(std::string("Bluetooth ESP32 non parte: ") + esp_err_to_name(e) + "\n");
+        return false;
+    }
+    (void)esp_bt_gap_register_callback(&gapCallback);
+    esp_bt_io_cap_t io = ESP_BT_IO_CAP_NONE;
+    (void)esp_bt_gap_set_security_param(ESP_BT_SP_IOCAP_MODE, &io, sizeof(io));
+    (void)esp_bt_gap_set_device_name("DigiRadio-I2S-test");
+    (void)esp_a2d_register_callback(&a2dCallback);
+    return true;
+}
+
+void btDown()
+{
+    (void)esp_bluedroid_disable();
+    (void)esp_bluedroid_deinit();
+    (void)esp_bt_controller_disable();
+    (void)esp_bt_controller_deinit();
+}
+
+struct PcmReading {
+    double dbfs = -200.0;
+    double hz = 0.0;
+    std::uint32_t frames = 0;
+};
+
+[[nodiscard]] PcmReading capturePcm()
+{
+    gPcm.sumSq = 0.0;
+    gPcm.crossings = 0;
+    gPcm.frames = 0;
+    gPcm.open = true;
+    vTaskDelay(pdMS_TO_TICKS(kCaptureMs));
+    gPcm.open = false;
+    vTaskDelay(pdMS_TO_TICKS(50));
+    PcmReading r;
+    r.frames = gPcm.frames.load();
+    if (r.frames == 0U) {
+        return r;
+    }
+    const double rms = std::sqrt(gPcm.sumSq / r.frames) / 32768.0;
+    r.dbfs = rms > 0.0 ? 20.0 * std::log10(rms) : -200.0;
+    r.hz = gPcm.crossings / 2.0 / (static_cast<double>(r.frames) / gSinkRate.load());
+    return r;
+}
+
+// -------------------------------------------------------------- line 4
+
+[[nodiscard]] std::string pcmText(const char* label, const PcmReading& r)
+{
+    char s[120];
+    std::snprintf(s, sizeof(s), "%s: %lu campioni, %.1f dBFS, ~%.0f Hz\n", label,
+                  static_cast<unsigned long>(r.frames), r.dbfs, r.hz);
+    return s;
+}
+
+/** BT1058 as A2DP source to the ESP32 sink; DSP tone on, then off. */
+void lineDspToBt(Bt1058At& at, const std::string& espMac, esp_bd_addr_t peer,
+                 std::vector<LineVerdict>& out)
+{
+    const char* name = "4 DSP OUT0 -> BT1058 I2S in";
+    if (esp_a2d_sink_init() != ESP_OK || esp_a2d_sink_register_data_callback(&sinkData) != ESP_OK) {
+        out.push_back({name, LineResult::Fail, "A2DP sink dell'ESP32 non parte"});
+        return;
+    }
+    (void)esp_bt_gap_set_scan_mode(ESP_BT_CONNECTABLE, ESP_BT_GENERAL_DISCOVERABLE);
+    xEventGroupClearBits(gEvents, kConnected | kStarted | kDisconnected);
+    (void)at.command("AT+A2DPCONN=" + espMac, kAnswerMs);
+    std::string d;
+    LineResult res = LineResult::Fail;
+    if (!waitBits(kConnected, kConnectMs)) {
+        d = "il BT1058 non si collega all'ESP32 (A2DP)";
+    } else {
+        (void)at.command("AT+A2DPAUDIO=1", kAnswerMs);
+        if (!waitBits(kStarted, kStartMs)) {
+            d = "collegato ma lo streaming non parte (AT+A2DPAUDIO=1)";
+        } else {
+            auto& dsp = board_v2::dsp();
+            (void)dsp.setMuted(false);
+            (void)dsp.setTestSignal(adau1452::TestSignal::Tone);
+            vTaskDelay(pdMS_TO_TICKS(kSettleMs));
+            const PcmReading on = capturePcm();
+            (void)dsp.setTestSignal(adau1452::TestSignal::Off);
+            vTaskDelay(pdMS_TO_TICKS(kSettleMs));
+            const PcmReading off = capturePcm();
+            (void)dsp.setMuted(true);
+            d = pcmText("tono DSP 1 kHz", on) + pcmText("tono spento", off);
+            const bool toneOk = on.dbfs > kPcmOnDbfs && std::fabs(on.hz - kToneHz) < kToneTolHz;
+            res = toneOk && off.dbfs < kPcmOffDbfs ? LineResult::Pass : LineResult::Fail;
+            if (on.frames == 0U) {
+                d += "nessun campione dal BT1058";
+            }
+        }
+        (void)at.command("AT+A2DPAUDIO=0", kAnswerMs);
+    }
+    (void)esp_a2d_sink_disconnect(peer);
+    (void)waitBits(kDisconnected, 3000);
+    (void)esp_a2d_sink_deinit();
+    out.push_back({name, res, d});
+}
+
+// -------------------------------------------------------------- line 5
+
+[[nodiscard]] std::pair<float, float> btVu()
+{
+    vTaskDelay(pdMS_TO_TICKS(kSettleMs));
+    auto vu = board_v2::dsp().readVu();
+    return vu ? std::pair<float, float>{(*vu)[kVuBtL], (*vu)[kVuBtR]}
+              : std::pair<float, float>{-200.0F, -200.0F};
+}
+
+[[nodiscard]] std::string vuText(const char* label, std::pair<float, float> v)
+{
+    char s[96];
+    std::snprintf(s, sizeof(s), "%s: VU BT L %.0f R %.0f dB\n", label, v.first, v.second);
+    return s;
+}
+
+/** ESP32 as A2DP source to the BT1058 sink; tone, then silence. */
+void lineBtToDsp(esp_bd_addr_t bt, std::vector<LineVerdict>& out)
+{
+    const char* name = "5 BT1058 I2S out -> DSP IN1";
+    gSrcTone = false;
+    if (esp_a2d_source_init() != ESP_OK
+        || esp_a2d_source_register_data_callback(&sourceData) != ESP_OK) {
+        out.push_back({name, LineResult::Fail, "A2DP source dell'ESP32 non parte"});
+        return;
+    }
+    xEventGroupClearBits(gEvents, kConnected | kStarted | kDisconnected | kSrcReady);
+    (void)esp_a2d_source_connect(bt);
+    std::string d;
+    LineResult res = LineResult::Fail;
+    if (!waitBits(kConnected, kConnectMs)) {
+        d = "l'ESP32 non si collega al BT1058 in modo sink";
+    } else {
+        (void)esp_a2d_media_ctrl(ESP_A2D_MEDIA_CTRL_CHECK_SRC_RDY);
+        (void)waitBits(kSrcReady, kStartMs);
+        (void)esp_a2d_media_ctrl(ESP_A2D_MEDIA_CTRL_START);
+        if (!waitBits(kStarted, kStartMs)) {
+            d = "collegato ma lo streaming non parte";
+        } else {
+            gSrcTone = true;
+            const auto on = btVu();
+            gSrcTone = false;
+            const auto off = btVu();
+            d = vuText("tono ESP32 1 kHz via A2DP", on) + vuText("silenzio", off);
+            const bool onOk = on.first > kOnDb && on.second > kOnDb;
+            const bool offOk = off.first < kOffDb && off.second < kOffDb;
+            res = onOk && offOk ? LineResult::Pass : LineResult::Fail;
+            if (!onOk && !offOk) {
+                d += "livello uguale nei due casi: linea flottante";
+            }
+        }
+        (void)esp_a2d_media_ctrl(ESP_A2D_MEDIA_CTRL_SUSPEND);
+        (void)esp_a2d_source_disconnect(bt);
+        (void)waitBits(kDisconnected, 3000);
+    }
+    (void)esp_a2d_source_deinit();
+    out.push_back({name, res, d});
+}
+
+// -------------------------------------------------------------- driver
+
+/** The three settings the test may change, as read at the start. */
+struct BtSettings {
+    std::string mod;
+    std::string aux;
+    std::string i2s;
+};
+
+/** MODCFG to the wanted role (AUXCFG 3 and I2SCFG 35 checked), one reboot. */
+[[nodiscard]] bool setRole(Bt1058At& at, const char* mod)
+{
+    const bool same = at.query("AT+MODCFG", "MODCFG") == mod
+                      && at.query("AT+AUXCFG", "AUXCFG") == "3"
+                      && at.query("AT+I2SCFG", "I2SCFG") == "35";
+    if (same) {
+        return true;
+    }
+    const bool sent = at.command(std::string("AT+MODCFG=") + mod)
+                      && at.command("AT+AUXCFG=3") && at.command("AT+I2SCFG=35");
+    return sent && at.reboot() && at.query("AT+MODCFG", "MODCFG") == mod;
+}
+
+void restore(Bt1058At& at, const BtSettings& was, const std::string& espMac)
+{
+    (void)at.command("AT+PLIST=" + espMac);
+    const bool same = at.query("AT+MODCFG", "MODCFG") == was.mod
+                      && at.query("AT+AUXCFG", "AUXCFG") == was.aux
+                      && at.query("AT+I2SCFG", "I2SCFG") == was.i2s;
+    if (same || was.mod.empty()) {
+        at.note("impostazioni BT1058 come all'inizio\n");
+        return;
+    }
+    (void)at.command("AT+MODCFG=" + was.mod);
+    (void)at.command("AT+AUXCFG=" + was.aux);
+    (void)at.command("AT+I2SCFG=" + was.i2s);
+    at.note(at.reboot() ? "impostazioni BT1058 rimesse come all'inizio\n"
+                        : "ATTENZIONE: BT1058 non risponde dopo il ripristino\n");
+}
+
+void btLines(std::vector<LineVerdict>& out)
+{
+    Bt1058At at;
+    if (!at.powerUp()) {
+        out.push_back({"4-5 BT1058", LineResult::Fail, "il BT1058 non risponde agli AT\n" + at.log()});
+        return;
+    }
+    const BtSettings was{at.query("AT+MODCFG", "MODCFG"), at.query("AT+AUXCFG", "AUXCFG"),
+                         at.query("AT+I2SCFG", "I2SCFG")};
+    esp_bd_addr_t bt = {};
+    std::string btHex;
+    std::uint8_t mine[6] = {};
+    (void)esp_read_mac(mine, ESP_MAC_BT);
+    const std::string espMac = macHex(mine);
+    if (!parseMac(at.query("AT+ADDR", "ADDR"), bt, btHex) || !btUp(at)) {
+        out.push_back({"4-5 BT1058", LineResult::Fail, "indirizzo BT1058 o Bluetooth ESP32\n" + at.log()});
+        return;
+    }
+    at.note("ESP32 BT " + espMac + ", BT1058 " + btHex + "\n");
+    if (setRole(at, "1")) {
+        lineDspToBt(at, espMac, bt, out);
+    } else {
+        out.push_back({"4 DSP OUT0 -> BT1058 I2S in", LineResult::Fail, "BT1058 non va in modo source"});
+    }
+    if (setRole(at, "0") && at.command("AT+PAIR=1")) {
+        lineBtToDsp(bt, out);
+    } else {
+        out.push_back({"5 BT1058 I2S out -> DSP IN1", LineResult::Fail, "BT1058 non va in modo sink"});
+    }
+    (void)esp_bt_gap_remove_bond_device(bt);
+    btDown();
+    restore(at, was, espMac);
+    // The AT transcript goes with the last BT line, for whoever reads a FAIL.
+    out.back().detail += "\nregistro AT del BT1058:\n" + at.log();
+}
+
+// -------------------------------------------------------------- line 6
+
+/**
+ * The S/PDIF output has no way back: SPDIFIN (pad 4) is not connected and
+ * the PLT237 has no status pin. What the DSP side shows is reported; the
+ * light itself needs an eye or an optical receiver.
+ */
+void lineToslink(std::vector<LineVerdict>& out)
+{
+    out.push_back({"6 DSP SPDIFOUT -> TOSLINK J5", LineResult::NotTestable,
+                   "nessun ritorno: SPDIFIN (pad 4) scollegato, PLT237 senza pin di stato"});
+}
+
+} // namespace
+
+void lineBtAndToslink(std::vector<LineVerdict>& out)
+{
+    btLines(out);
+    lineToslink(out);
+}
+
+} // namespace i2s_line_test
+
+#endif // CONFIG_DIGIRADIO_I2S_TEST
