@@ -1510,3 +1510,15 @@ add_test(NAME station_reloader_tests COMMAND station_reloader_tests)
 add_executable(sound_profile_tests core/sound_profile_tests.cpp)
 target_link_libraries(sound_profile_tests PRIVATE core GTest::gtest_main)
 add_test(NAME sound_profile_tests COMMAND sound_profile_tests)
+
+add_library(svc_profiles
+  ../components/services/src/profiled_source.cpp
+  ../components/services/src/profile_set.cpp
+  ../components/services/src/profile_codec.cpp)
+target_include_directories(svc_profiles PUBLIC ../components/services/include)
+target_link_libraries(svc_profiles PUBLIC core)
+
+add_executable(profile_codec_tests services/profile_codec_tests.cpp)
+target_link_libraries(profile_codec_tests PRIVATE svc_profiles
+  GTest::gtest_main)
+add_test(NAME profile_codec_tests COMMAND profile_codec_tests)
