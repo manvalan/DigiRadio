@@ -863,14 +863,11 @@ constexpr std::uint16_t kRegSpdifTxInput = 0xF1C0U;  ///< 01 = from the DSP (p.1
 constexpr std::uint16_t kRegSpdifTxEn = 0xF690U;     ///< 1 = enabled (p.167)
 constexpr int kVuLineL = 8;
 constexpr int kVuLineR = 9;
-constexpr int kBlinks = 10;
-constexpr int kBlinkMs = 500;
 
 /**
  * The S/PDIF output has no way back (SPDIFIN, pad 4, not connected; the
- * PLT237 has no status pin): what the DSP side shows is checked, then the
- * transmitter is switched off and on 10 times (TX_PWR off holds the pin low,
- * p.118), so the red light in J5 blinks for whoever looks at it.
+ * PLT237 has no status pin, and J5 is not fitted yet): only what the DSP
+ * side shows is checked.
  */
 void lineToslink(std::vector<LineVerdict>& out)
 {
@@ -892,17 +889,10 @@ void lineToslink(std::vector<LineVerdict>& out)
                   src ? *src : 0xFFFFU, en ? *en : 0xFFFFU,
                   vu ? (*vu)[kVuLineL] : -200.0F, vu ? (*vu)[kVuLineR] : -200.0F);
     std::string detail = d;
-    if (pwr) {
-        for (int i = 0; i < kBlinks; ++i) {
-            (void)dsp.writeRegister(kRegPowerEnable1, static_cast<std::uint16_t>(*pwr & ~kTxPwrBit));
-            vTaskDelay(pdMS_TO_TICKS(kBlinkMs));
-            (void)dsp.writeRegister(kRegPowerEnable1, *pwr);
-            vTaskDelay(pdMS_TO_TICKS(kBlinkMs));
-        }
-        detail += "luce di J5 fatta lampeggiare 10 volte (1 s) con il tono acceso\n";
-    }
+    // J5 (PLT237) is not fitted yet on the v2 boards (Michele, 22/12): no
+    // blinking, only the DSP side.
     (void)dsp.setTestSignal(adau1452::TestSignal::Off);
-    detail += regsOk && feedOk ? "lato DSP giusto; la luce si vede solo a occhio o con un ricevitore ottico"
+    detail += regsOk && feedOk ? "lato DSP giusto; luce non provabile: J5 non montato"
                                : "lato DSP NON pronto: il TOSLINK non può trasmettere";
     out.push_back({"6 DSP SPDIFOUT -> TOSLINK J5",
                    regsOk && feedOk ? LineResult::NotTestable : LineResult::Fail, detail});
