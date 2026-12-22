@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 74DB-5A1E-FFFE-74B3
+// uses-cert: stamp-file GOLD 8030-B723-FD21-25BB
 /// @file
 /// Tests of the stored form of the alarms.
 #include <gtest/gtest.h>
@@ -8,26 +8,31 @@
 #include <optional>
 #include <vector>
 
+#include "typed_values.hpp"
 #include "alarm_test_constants.hpp"
-#include "ble_maint/crc32.hpp"
+#include "core/crc32.hpp"
+#include "core/little_endian.hpp"
 #include "svc/alarm_schedule_codec.hpp"
-#include "svc/little_endian.hpp"
 
 namespace {
+
+using svc_test::channelOf;
 
 using namespace alarm_test;
 using svc::AlarmSchedule;
 using svc::AlarmScheduleCodec;
 
 /// An alarm with no value left at its default.
-// uses-cert: stamp GOLD DDAE-7172-145D-20C0
+// uses-cert: stamp GOLD E192-2DC3-9B23-60C4
 svc::Alarm radioAlarm(svc::TuneTarget station)
 {
     svc::AlarmSpec spec;
     spec.state = svc::AlarmState::Disabled;
-    spec.time = {kLastHour, kLastMinute, kMondayAndSunday};
+    spec.time =
+        *svc::AlarmTime::make(kLastHour, kLastMinute, kMondayAndSunday);
     spec.station = station;
-    spec.sound = {kLowestVolumeDb, kLongestMinutes, kLongestFadeSeconds};
+    spec.sound = *svc::AlarmSound::make(kLowestVolumeDb, kLongestMinutes,
+                                       kLongestFadeSeconds);
     return *svc::Alarm::create(spec);
 }
 
@@ -41,12 +46,13 @@ svc::Alarm offAlarm()
 }
 
 /// A schedule with that many alarms, FM, DAB and off in turn.
-// uses-cert: stamp GOLD F336-A2F2-AFF4-78D5
+// uses-cert: stamp GOLD 95A9-B5F9-B921-09F2
 AlarmSchedule scheduleOf(std::size_t count)
 {
     const std::vector<svc::Alarm> kinds{
         radioAlarm(svc::TuneTarget{kFmKhz}),
-        radioAlarm(svc::DabTarget{kDabIndex, kServiceId}), offAlarm()};
+        radioAlarm(svc::DabTarget{channelOf(kDabIndex), kServiceId}),
+        offAlarm()};
     AlarmSchedule schedule;
     for (std::size_t index = 0; index < count; ++index) {
         EXPECT_TRUE(schedule.add(kinds[index % kinds.size()]));
@@ -54,7 +60,7 @@ AlarmSchedule scheduleOf(std::size_t count)
     return schedule;
 }
 
-// uses-cert: stamp GOLD AA1E-2F8C-ABF3-A38B
+// uses-cert: stamp GOLD AAC7-4C22-988F-74FE
 TEST(AlarmScheduleCodec, WritesVersionCountRecordsAndChecksum)
 {
     const auto bytes = AlarmScheduleCodec::encode(scheduleOf(2));
@@ -62,16 +68,16 @@ TEST(AlarmScheduleCodec, WritesVersionCountRecordsAndChecksum)
     EXPECT_EQ(bytes[0], 1);
     EXPECT_EQ(bytes[1], 2);
     const std::size_t body = bytes.size() - kChecksumBytes;
-    EXPECT_EQ(svc::readWord(std::span(bytes).subspan(body)),
-              ble_maint::crc32(std::span(bytes).first(body)));
+    EXPECT_EQ(core::readU32Le(bytes, body),
+              core::crc32(std::span(bytes).first(body)));
 }
 
 /// The bytes with their CRC-32 written again.
-// uses-cert: stamp GOLD F5D9-A6EE-99F9-6EE9
+// uses-cert: stamp GOLD 3F7A-F43B-EBB9-6BAE
 std::vector<std::uint8_t> resealed(std::vector<std::uint8_t> bytes)
 {
     bytes.resize(bytes.size() - kChecksumBytes);
-    svc::appendWord(bytes, ble_maint::crc32(bytes));
+    core::appendU32Le(bytes, core::crc32(bytes));
     return bytes;
 }
 
@@ -106,7 +112,7 @@ TEST(AlarmScheduleCodec, ReadsBackNoneOneAndEightAlarms)
     }
 }
 
-// uses-cert: stamp GOLD 6867-03B1-2B87-2D80
+// uses-cert: stamp GOLD 7E68-AC2B-166B-FD43
 TEST(AlarmScheduleCodec, ReadsBackEveryValue)
 {
     const auto read = AlarmScheduleCodec::decode(
@@ -114,12 +120,14 @@ TEST(AlarmScheduleCodec, ReadsBackEveryValue)
     ASSERT_TRUE(read);
     const svc::AlarmSpec& spec = read->alarms().back().spec();
     EXPECT_EQ(spec.state, svc::AlarmState::Disabled);
-    EXPECT_EQ(spec.time.daysMask, kMondayAndSunday);
+    EXPECT_EQ(spec.time.days.value(), kMondayAndSunday);
     EXPECT_EQ(spec.station,
-              (svc::TuneTarget{svc::DabTarget{kDabIndex, kServiceId}}));
-    EXPECT_EQ(spec.sound.volumeDb, kLowestVolumeDb);
-    EXPECT_EQ(spec.sound.durationMinutes, kLongestMinutes);
-    EXPECT_EQ(spec.sound.fadeInSeconds, kLongestFadeSeconds);
+              (svc::TuneTarget{
+                  svc::DabTarget{channelOf(kDabIndex), kServiceId}}));
+    EXPECT_EQ(spec.sound.volume.value(),
+              core::convertTo<core::ddB>(kLowestVolumeDb));
+    EXPECT_EQ(spec.sound.duration.value(), kLongestMinutes);
+    EXPECT_EQ(spec.sound.fadeIn.value(), kLongestFadeSeconds);
 }
 
 // uses-cert: stamp GOLD F2D0-2727-C53B-E6B0

@@ -1,26 +1,33 @@
-// uses-cert: stamp-file GOLD AC42-A2A2-408E-CAC1
+// uses-cert: stamp-file GOLD CB1C-3B02-F862-B8A3
 /// @file
 /// Linear fade-in in dB.
 
 #include "svc/alarm_ramp.hpp"
 
-#include <cstdint>
+#include <algorithm>
 
 #include "svc/alarm_constants.hpp"
 
 namespace svc {
 
-// uses-cert: stamp GOLD EEA4-E2E2-E2E6-28E3
-int rampDb(int targetDb, std::uint32_t elapsedMs,
-           std::uint32_t rampMs) noexcept
+// uses-cert: stamp GOLD 4DD0-C294-87B8-7662
+core::VolumeLevel rampLevel(core::VolumeLevel target,
+                            core::Delay<core::ms> elapsed,
+                            FadeIn fade) noexcept
 {
-    if (elapsedMs >= rampMs || targetDb <= kAlarmRampStartDb) {
-        return targetDb;
+    const auto ramp = core::convertTo<core::ms>(fade.value());
+    if (elapsed >= ramp || target <= kAlarmRampStart) {
+        return target;
     }
-    const auto span = static_cast<std::uint64_t>(
-        static_cast<std::int64_t>(targetDb) - kAlarmRampStartDb);
-    const std::uint64_t risen = span * elapsedMs / rampMs;
-    return kAlarmRampStartDb + static_cast<int>(risen);
+    const core::Level<core::ddB> span =
+        target.value() - kAlarmRampStart.value();
+    const auto risen = static_cast<core::ddB::Rep>(
+        span.value() * std::max<core::ms::Rep>(elapsed.value(), 0) /
+        ramp.value());
+    const auto wholeRisen = core::convertTo<core::ddB>(
+        core::truncateTo<core::dB>(core::Level<core::ddB>{risen}));
+    // Between the start and the target: the level is in the volume range.
+    return *core::VolumeLevel::make(kAlarmRampStart.value() + wholeRisen);
 }
 
 }  // namespace svc
