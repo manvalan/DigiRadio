@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8072-0C8A-5F7F-1CBA
+// uses-cert: stamp-file GOLD 40CC-3624-C420-E084
 /// @file
 /// Host tests of the registry of the peripheral checks.
 
@@ -179,6 +179,20 @@ TEST(DiagRegistryAge, AgeIsTheTimeSinceTheReadingAcrossTheClockWrap)
     const diag_test::FakeClock clock;
     const diag::DiagRegistry empty{clock, diag_test::allExpected()};
     EXPECT_FALSE(empty.ageMs(PeripheralCheck::Charger));
+}
+
+/// The clock is past 2^32 ms; the reading instants wrap, so the age must.
+// uses-cert: stamp GOLD D23D-243E-6418-7619
+TEST(DiagRegistryAge, AClockBeyondThirtyTwoBitsKeepsAFreshPassFresh)
+{
+    diag_test::FilledRegistry filled;
+    filled.checks.front().takenAtMs = 1;
+    filled.clock.uptime =
+        std::uint64_t{UINT32_MAX} + 1 + diag_test::kAfterWrapMs;
+    EXPECT_EQ(filled.registry.ageMs(PeripheralCheck::Charger),
+              diag_test::kAfterWrapMs - 1);
+    EXPECT_EQ(filled.registry.reading(PeripheralCheck::Charger).outcome,
+              Outcome::Passed);
 }
 
 /// bootSafe() is done once, so its pass does not expire.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D8D4-04C3-2FE8-B6FF
+// uses-cert: stamp-file GOLD C408-ADE6-94F7-12FD
 /// @file
 /// Fakes shared by the host tests of the peripheral checks.
 #pragma once
@@ -16,11 +16,11 @@
 namespace diag_test {
 
 /// A clock that the test sets.
-// uses-cert: stamp GOLD CC6B-094E-C957-0A07
+// uses-cert: stamp GOLD EA47-186A-57AC-0CEE
 class FakeClock final : public core::IMonotonicClock {
 public:
     /// Uptime the next read returns.
-    std::uint32_t uptime = 0;
+    std::uint64_t uptime = 0;
 
     /// The uptime the test chose.
     // uses-cert: stamp GOLD 2CD0-C83E-DA63-3A10
