@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6E9C-E71D-DAB0-E8F7
+// uses-cert: stamp-file GOLD 78A9-3A6E-BE4E-6C23
 /// @file
 /// Registry of the peripheral checks, one for each expected peripheral.
 #pragma once
@@ -24,7 +24,7 @@ enum class Registrations { AllAccepted, Refused };
 /// so it is never counted as good. A refused registration is remembered and
 /// makes the summary Failed; the boot goes on. add() runs before the tasks
 /// start, so the plain fields need no lock.
-// uses-cert: stamp GOLD 3584-581A-B790-CB82
+// uses-cert: stamp GOLD 1031-94E7-576C-5ADB
 class DiagRegistry {
 public:
     /// Judges the age of the readings on this clock, which must outlive the
@@ -57,8 +57,9 @@ public:
     /// than its maximum age is NotRun, "stale". A failure never expires.
     [[nodiscard]] Reading reading(PeripheralCheck check) const;
 
-    /// Failed if a registration was refused or any check failed, else
-    /// NotRun if any did not run, else Passed.
+    /// Failed if a registration was refused or any Required check failed,
+    /// else NotRun if any Required one did not run, else Passed. An
+    /// Informative check is left to reading().
     [[nodiscard]] Outcome summary() const;
 
     /// Refused once any add() was refused, and from then on.
