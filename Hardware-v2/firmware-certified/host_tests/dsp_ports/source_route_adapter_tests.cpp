@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 90E7-8323-C613-35F6
+// uses-cert: stamp-file GOLD 84F9-66A5-C3B8-36E5
 /// @file
 /// Host tests of the source route over the DSP task.
 
@@ -40,13 +40,14 @@ svc::SourceError errorFor(dsp::DspError cause)
 }  // namespace
 
 /// Each source goes to its input of the selector; both tuners to the radio.
-// uses-cert: stamp GOLD 6515-760B-7D1A-B582
+// uses-cert: stamp GOLD 52C3-C751-CA28-D781
 TEST(SourceRouteAdapter, SelectsTheInputOfTheSource)
 {
     expectInput(Source::Fm, dsp::SourceIndex::Radio);
     expectInput(Source::Dab, dsp::SourceIndex::Radio);
     expectInput(Source::Bluetooth, dsp::SourceIndex::Bluetooth);
     expectInput(Source::Esp32, dsp::SourceIndex::Esp32);
+    expectInput(Source::Beep, dsp::SourceIndex::Beep);
 }
 
 /// Only a missing supply is told apart from the other failures.
