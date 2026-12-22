@@ -1290,8 +1290,13 @@ esp_err_t handleI2sRun(httpd_req_t* req)
     if (gLongBusy || gBtBusy || gPinBusy) {
         return httpd_resp_sendstr(req, "busy");
     }
-    char query[96] = {};
-    const bool hasQuery = httpd_req_get_url_query_str(req, query, sizeof(query)) == ESP_OK;
+    char query[128] = {};
+    const esp_err_t got = httpd_req_get_url_query_str(req, query, sizeof(query));
+    if (got == ESP_ERR_HTTPD_RESULT_TRUNC) {
+        // A cut query would silently start another run than the one asked.
+        return httpd_resp_send_err(req, HTTPD_400_BAD_REQUEST, "query too long");
+    }
+    const bool hasQuery = got == ESP_OK;
     auto flag = [&](const char* key) {
         char value[4] = {};
         return hasQuery && httpd_query_key_value(query, key, value, sizeof(value)) == ESP_OK
@@ -1320,9 +1325,17 @@ esp_err_t handleI2sRun(httpd_req_t* req)
         profileN = std::clamp(std::atoi(prof), 0, kProfileMax);
     }
     // cassa=<MAC>: only line 4, to that Bluetooth speaker.
-    char speaker[24] = {};
-    if (hasQuery
-        && httpd_query_key_value(query, "cassa", speaker, sizeof(speaker)) != ESP_OK) {
+    // Checked here, before the once-per-boot run is spent: a bad MAC
+    // (also URL-encoded ':' as %3A) gets a 400 and nothing starts.
+    char speaker[40] = {};
+    const esp_err_t sp =
+        hasQuery ? httpd_query_key_value(query, "cassa", speaker, sizeof(speaker))
+                 : ESP_ERR_NOT_FOUND;
+    if (sp != ESP_ERR_NOT_FOUND && (sp != ESP_OK || !i2s_line_test::isSpeakerMac(speaker))) {
+        return httpd_resp_send_err(req, HTTPD_400_BAD_REQUEST,
+                                   "cassa: 12 hex digits, ':' allowed, not %3A");
+    }
+    if (sp != ESP_OK) {
         speaker[0] = '\0';
     }
     gI2sOptions = {flag("forza_esp_i2s"), wants("radio"), wants("esp"), wants("dsp"), phoneS,

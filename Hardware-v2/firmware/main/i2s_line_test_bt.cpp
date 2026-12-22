@@ -1319,6 +1319,11 @@ void phoneToDsp(std::vector<LineVerdict>& out, int seconds)
     phoneLine(out, seconds);
 }
 
+bool isSpeakerMac(const std::string& mac)
+{
+    return !speakerMac(mac).empty();
+}
+
 void dspToSpeaker(std::vector<LineVerdict>& out, const std::string& mac)
 {
     speakerLine(out, mac);

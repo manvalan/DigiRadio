@@ -43,6 +43,9 @@ void chooseSourceProfile(int profile);
  *  speaker's pairing are put back as at the start. */
 void dspToSpeaker(std::vector<LineVerdict>& out, const std::string& mac);
 
+/** True for 12 hex digits, ':' or '-' between them allowed; "%3A" not. */
+[[nodiscard]] bool isSpeakerMac(const std::string& mac);
+
 /**
  * Bluetooth devices nearby, without connecting or pairing: ESP32 Classic
  * inquiry (about 13 s, no analog side needed), and with viaBt1058 also the
