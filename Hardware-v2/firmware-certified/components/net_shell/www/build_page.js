@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D4CC-2BBD-28F5-D3E7
+// uses-cert: stamp-file GOLD C121-507E-05EE-ED14
 // Writes the pages of the radio that are built from several files:
 // update.html from src/ and setup.html from setup/. Each one is the
 // page.html of its folder with its scripts inlined, in one self-contained
@@ -30,7 +30,11 @@ const pages = {
       "safe_ap.js", "site.js", "messages.js", "delivery.js", "flow.js",
       "view.js", "page.js"],
   },
-  setup: { folder: "setup", output: "setup.html", scripts: ["setup.js"] },
+  setup: {
+    folder: "setup",
+    output: "setup.html",
+    scripts: ["setup_constants.js", "setup.js"],
+  },
 };
 const mark = "/* SCRIPTS */\n";
 

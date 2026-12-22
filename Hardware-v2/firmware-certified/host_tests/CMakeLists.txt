@@ -148,7 +148,9 @@ add_library(boot_core
   ../components/boot_core/src/network_stack_status.cpp
   ../components/boot_core/src/safe_return_status.cpp
   ../components/boot_core/src/recovery_section.cpp
-  ../components/boot_core/src/app_identity.cpp)
+  ../components/boot_core/src/app_identity.cpp
+  ../components/boot_core/src/board_ap_secret.cpp
+  ../components/boot_core/src/no_access_path_policy.cpp)
 target_include_directories(boot_core PUBLIC ../components/boot_core/include)
 target_link_libraries(boot_core PUBLIC core)
 
@@ -159,6 +161,19 @@ add_test(NAME safe_image_scanner_tests COMMAND safe_image_scanner_tests)
 add_executable(boot_constants_tests boot_core/boot_constants_tests.cpp)
 target_link_libraries(boot_constants_tests PRIVATE boot_core GTest::gtest_main)
 add_test(NAME boot_constants_tests COMMAND boot_constants_tests)
+
+add_executable(no_access_path_policy_tests
+  boot_core/no_access_path_policy_tests.cpp)
+target_link_libraries(no_access_path_policy_tests PRIVATE boot_core
+  GTest::gtest_main)
+add_test(NAME no_access_path_policy_tests
+  COMMAND no_access_path_policy_tests)
+
+add_executable(board_ap_secret_tests
+  boot_core/board_ap_secret_tests.cpp)
+target_link_libraries(board_ap_secret_tests PRIVATE boot_core
+  GTest::gtest_main)
+add_test(NAME board_ap_secret_tests COMMAND board_ap_secret_tests)
 
 add_executable(slot_info_tests boot_core/slot_info_tests.cpp)
 target_link_libraries(slot_info_tests PRIVATE boot_core GTest::gtest_main)
@@ -297,6 +312,7 @@ add_library(boot_shell_logic
   ../components/boot_shell/src/idf_boot_button.cpp
   ../components/boot_shell/src/nvs_read_only_session.cpp
   ../components/boot_shell/src/safe_wifi_credentials.cpp
+  ../components/boot_shell/src/passphrase_failure.cpp
   ../components/boot_shell/src/nvs_blob_store.cpp
   ../components/boot_shell/src/nvs_wifi_prod_store.cpp
   ../components/boot_shell/src/wifi_station.cpp
@@ -320,7 +336,9 @@ add_library(boot_shell_logic
   ../components/boot_shell/src/periodic_task.cpp
   ../components/boot_shell/src/health_bridge.cpp
   ../components/boot_shell/src/network_stack.cpp
-  ../components/boot_shell/src/deferred_restart.cpp)
+  ../components/boot_shell/src/deferred_restart.cpp
+  ../components/boot_shell/src/station_mode.cpp
+  ../components/boot_shell/src/nvs_board_ap_secret.cpp)
 target_include_directories(boot_shell_logic PUBLIC
   ../components/boot_shell/include)
 target_link_libraries(boot_shell_logic PUBLIC boot_core)
@@ -404,6 +422,17 @@ add_executable(wifi_station_tests boot_shell/wifi_station_tests.cpp)
 target_link_libraries(wifi_station_tests PRIVATE boot_shell_fakes
   GTest::gtest_main)
 add_test(NAME wifi_station_tests COMMAND wifi_station_tests)
+
+add_executable(station_mode_tests boot_shell/station_mode_tests.cpp)
+target_link_libraries(station_mode_tests PRIVATE boot_shell_logic
+  GTest::gtest_main)
+add_test(NAME station_mode_tests COMMAND station_mode_tests)
+
+add_executable(nvs_board_ap_secret_tests
+  boot_shell/nvs_board_ap_secret_tests.cpp)
+target_link_libraries(nvs_board_ap_secret_tests PRIVATE boot_shell_fakes
+  GTest::gtest_main)
+add_test(NAME nvs_board_ap_secret_tests COMMAND nvs_board_ap_secret_tests)
 
 add_executable(http_server_tests boot_shell/http_server_tests.cpp)
 target_link_libraries(http_server_tests PRIVATE boot_shell_fakes
@@ -507,7 +536,9 @@ add_library(ble_maint
   ../components/ble_maint/src/compact_status.cpp
   ../components/ble_maint/src/compact_status_endpoint.cpp
   ../components/ble_maint/src/record_health_section.cpp
-  ../components/ble_maint/src/device_name.cpp)
+  ../components/ble_maint/src/device_name.cpp
+  ../components/ble_maint/src/board_password_writer.cpp
+  ../components/ble_maint/src/stored_ways_in.cpp)
 target_include_directories(ble_maint PUBLIC ../components/ble_maint/include)
 target_link_libraries(ble_maint PUBLIC commands boot_core core)
 
@@ -547,6 +578,20 @@ target_include_directories(password_endpoint_tests PRIVATE ble_maint)
 target_link_libraries(password_endpoint_tests PRIVATE ble_maint
   GTest::gtest_main)
 add_test(NAME password_endpoint_tests COMMAND password_endpoint_tests)
+
+add_executable(board_password_tests
+  ble_maint/board_password_tests.cpp)
+target_include_directories(board_password_tests PRIVATE ble_maint)
+target_link_libraries(board_password_tests PRIVATE ble_maint
+  GTest::gtest_main)
+add_test(NAME board_password_tests COMMAND board_password_tests)
+
+add_executable(stored_ways_in_tests
+  ble_maint/stored_ways_in_tests.cpp)
+target_include_directories(stored_ways_in_tests PRIVATE ble_maint)
+target_link_libraries(stored_ways_in_tests PRIVATE ble_maint
+  GTest::gtest_main)
+add_test(NAME stored_ways_in_tests COMMAND stored_ways_in_tests)
 
 add_executable(physical_presence_tests
   ble_maint/physical_presence_tests.cpp)
@@ -3490,30 +3535,6 @@ foreach(radio_port late_tuner_control radio_ports)
   add_test(NAME ${radio_port}_tests COMMAND ${radio_port}_tests)
 endforeach()
 
-
-add_executable(ble_endpoint_table_tests
-  ble_shell/ble_endpoint_table_tests.cpp)
-target_link_libraries(ble_endpoint_table_tests PRIVATE ble_shell_logic
-  GTest::gtest_main)
-add_test(NAME ble_endpoint_table_tests COMMAND ble_endpoint_table_tests)
-
-add_executable(device_name_tests ble_maint/device_name_tests.cpp)
-target_link_libraries(device_name_tests PRIVATE ble_maint GTest::gtest_main)
-add_test(NAME device_name_tests COMMAND device_name_tests)
-
-add_executable(announcing_credential_sink_tests
-  boot_core/announcing_credential_sink_tests.cpp)
-target_link_libraries(announcing_credential_sink_tests PRIVATE boot_core
-  GTest::gtest_main)
-add_test(NAME announcing_credential_sink_tests
-  COMMAND announcing_credential_sink_tests)
-
-add_executable(saved_credentials_join_tests
-  boot_core/saved_credentials_join_tests.cpp)
-target_link_libraries(saved_credentials_join_tests PRIVATE boot_core
-  GTest::gtest_main)
-add_test(NAME saved_credentials_join_tests
-  COMMAND saved_credentials_join_tests)
 # ---- dsp_shell: the DSP task on the board (5.11n) ----
 add_library(dsp_shell_logic
   ../components/dsp_shell/src/dsp_task_plan.cpp
@@ -3645,3 +3666,118 @@ foreach(case "none;;OFF" "test;https://t.example/m.json;ON"
 endforeach()
 set_tests_properties(test_site_release test_site_http
     PROPERTIES WILL_FAIL TRUE)
+
+# Setup access point, the logic (AP-N1 to AP-N5). Block of its own: the web
+# part (AP-N8, AP-N9) has another.
+add_library(setup_ap_policy
+  ../components/setup_ap/src/ap_ssid.cpp
+  ../components/setup_ap/src/ap_passphrase.cpp
+  ../components/setup_ap/src/access_point_policy.cpp
+  ../components/setup_ap/src/ap_state_cell.cpp
+  ../components/setup_ap/src/board_ap_config.cpp
+  ../components/setup_ap/src/access_point_controller.cpp
+  ../components/setup_ap/src/setup_ap_section.cpp)
+target_include_directories(setup_ap_policy PUBLIC
+  ../components/setup_ap/include)
+target_link_libraries(setup_ap_policy PUBLIC core boot_core)
+
+add_executable(ap_values_tests setup_ap/ap_values_tests.cpp)
+target_link_libraries(ap_values_tests PRIVATE setup_ap_policy
+  GTest::gtest_main)
+add_test(NAME ap_values_tests COMMAND ap_values_tests)
+
+add_executable(ap_policy_tests setup_ap/ap_opening_tests.cpp
+  setup_ap/ap_closing_tests.cpp)
+target_include_directories(ap_policy_tests PRIVATE
+  ${CMAKE_CURRENT_SOURCE_DIR})
+target_link_libraries(ap_policy_tests PRIVATE setup_ap_policy
+  GTest::gtest_main)
+add_test(NAME ap_policy_tests COMMAND ap_policy_tests)
+
+find_package(Threads REQUIRED)
+add_executable(ap_shared_tests setup_ap/ap_state_cell_tests.cpp
+  setup_ap/board_ap_config_tests.cpp)
+target_include_directories(ap_shared_tests PRIVATE
+  ${CMAKE_CURRENT_SOURCE_DIR})
+target_link_libraries(ap_shared_tests PRIVATE setup_ap_policy
+  GTest::gtest_main Threads::Threads)
+add_test(NAME ap_shared_tests COMMAND ap_shared_tests)
+
+add_executable(ap_controller_tests setup_ap/ap_controller_tests.cpp)
+target_include_directories(ap_controller_tests PRIVATE
+  ${CMAKE_CURRENT_SOURCE_DIR})
+target_link_libraries(ap_controller_tests PRIVATE setup_ap_policy
+  GTest::gtest_main)
+add_test(NAME ap_controller_tests COMMAND ap_controller_tests)
+
+add_executable(ap_health_tests setup_ap/ap_health_tests.cpp)
+target_link_libraries(ap_health_tests PRIVATE setup_ap_policy
+  GTest::gtest_main)
+add_test(NAME ap_health_tests COMMAND ap_health_tests)
+
+# Setup access point, the shell (AP-N6). The IDF seam is compiled for the
+# target only.
+add_library(setup_ap_shell_logic
+  ../components/setup_ap_shell/src/soft_access_point.cpp)
+target_include_directories(setup_ap_shell_logic PUBLIC
+  ../components/setup_ap_shell/include ../components/boot_shell/include)
+target_link_libraries(setup_ap_shell_logic PUBLIC setup_ap_policy)
+
+add_executable(soft_access_point_tests
+  setup_ap_shell/soft_access_point_tests.cpp)
+target_link_libraries(soft_access_point_tests PRIVATE setup_ap_shell_logic
+  GTest::gtest_main)
+add_test(NAME soft_access_point_tests COMMAND soft_access_point_tests)
+
+add_executable(ble_endpoint_table_tests
+  ble_shell/ble_endpoint_table_tests.cpp)
+target_link_libraries(ble_endpoint_table_tests PRIVATE ble_shell_logic
+  GTest::gtest_main)
+add_test(NAME ble_endpoint_table_tests COMMAND ble_endpoint_table_tests)
+
+add_executable(device_name_tests ble_maint/device_name_tests.cpp)
+target_link_libraries(device_name_tests PRIVATE ble_maint GTest::gtest_main)
+add_test(NAME device_name_tests COMMAND device_name_tests)
+
+add_executable(announcing_credential_sink_tests
+  boot_core/announcing_credential_sink_tests.cpp)
+target_link_libraries(announcing_credential_sink_tests PRIVATE boot_core
+  GTest::gtest_main)
+add_test(NAME announcing_credential_sink_tests
+  COMMAND announcing_credential_sink_tests)
+
+add_executable(saved_credentials_join_tests
+  boot_core/saved_credentials_join_tests.cpp)
+target_link_libraries(saved_credentials_join_tests PRIVATE boot_core
+  GTest::gtest_main)
+add_test(NAME saved_credentials_join_tests
+  COMMAND saved_credentials_join_tests)
+
+# Setup access point, the part of the web page (AP-N8, AP-N9). The routes
+# of net_api are not linked: only their ports are used.
+add_library(setup_ap_web
+  ../components/setup_ap/src/rank_networks.cpp
+  ../components/setup_ap/src/wifi_scan_adapter.cpp
+  ../components/setup_ap/src/wifi_setup_adapter.cpp)
+target_include_directories(setup_ap_web PUBLIC
+  ../components/setup_ap/include ../components/net_api/include)
+target_link_libraries(setup_ap_web PUBLIC boot_core core)
+
+add_executable(wifi_scan_adapter_tests setup_ap/wifi_scan_tests.cpp)
+target_link_libraries(wifi_scan_adapter_tests PRIVATE setup_ap_web
+  GTest::gtest_main)
+add_test(NAME wifi_scan_adapter_tests COMMAND wifi_scan_adapter_tests)
+
+add_executable(wifi_setup_adapter_tests setup_ap/wifi_setup_tests.cpp)
+target_link_libraries(wifi_setup_adapter_tests PRIVATE setup_ap_web
+  GTest::gtest_main)
+add_test(NAME wifi_setup_adapter_tests COMMAND wifi_setup_adapter_tests)
+
+# The state of the access point for the pages (net_shell port).
+add_executable(page_ap_state_tests
+  setup_ap_shell/page_ap_state_tests.cpp)
+target_include_directories(page_ap_state_tests PRIVATE
+  ../components/net_shell/include)
+target_link_libraries(page_ap_state_tests PRIVATE setup_ap_shell_logic
+  GTest::gtest_main)
+add_test(NAME page_ap_state_tests COMMAND page_ap_state_tests)

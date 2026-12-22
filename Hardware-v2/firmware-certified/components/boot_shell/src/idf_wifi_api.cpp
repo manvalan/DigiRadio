@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 308F-CCCF-1751-510F
+// uses-cert: stamp-file GOLD BAC7-95D9-5A01-4528
 /// @file
 /// ESP-IDF forwarders of the Wi-Fi station seam. Each method is a short run
 /// of ESP-IDF calls; no event handler is registered.
@@ -7,6 +7,7 @@
 
 #include <cstdint>
 #include <expected>
+#include <optional>
 #include <string>
 #include <string_view>
 
@@ -16,6 +17,7 @@
 #include "boot_shell/esp_values.hpp"
 #include "boot_shell/esp_wifi_api.hpp"
 #include "boot_shell/idf_station_pin.hpp"
+#include "boot_shell/station_mode.hpp"
 #include "boot_shell/wifi_config_field.hpp"
 #include "esp_netif.h"
 #include "esp_netif_ip_addr.h"
@@ -42,19 +44,54 @@ EspResult<void> createStationInterface()
     return {};
 }
 
-/// Starts the Wi-Fi driver in station mode.
-// uses-cert: stamp GOLD F24A-F192-A354-84CC
-EspResult<void> startRadio()
+/// Mode the driver holds; nothing before the driver is initialised in this
+/// boot, so a mode saved in flash by an earlier boot is never read.
+// uses-cert: stamp GOLD 398E-F09A-B2E4-45C0
+std::optional<RadioMode> heldMode()
+{
+    wifi_mode_t mode = WIFI_MODE_NULL;
+    if (esp_wifi_get_mode(&mode) != kEspOk) {
+        return std::nullopt;
+    }
+    if (mode == WIFI_MODE_AP) {
+        return RadioMode::AccessPoint;
+    }
+    if (mode == WIFI_MODE_APSTA) {
+        return RadioMode::AccessPointAndStation;
+    }
+    return RadioMode::None;
+}
+
+/// Initialises the Wi-Fi driver with the default settings.
+// uses-cert: stamp GOLD F8E3-A52E-DD77-D306
+EspResult<void> initDriver()
 {
     const wifi_init_config_t init = WIFI_INIT_CONFIG_DEFAULT();
-    if (const EspCode code = esp_wifi_init(&init); code != kEspOk) {
-        return std::unexpected(code);
-    }
-    if (const EspCode code = esp_wifi_set_mode(WIFI_MODE_STA);
-        code != kEspOk) {
+    return statusOf(esp_wifi_init(&init));
+}
+
+/// Sets the mode the station needs and starts the radio. The start is asked
+/// again on a running driver, because its state cannot be read.
+// uses-cert: stamp GOLD A457-E238-6B4B-74E5
+EspResult<void> startInMode(RadioMode current)
+{
+    const bool both =
+        stationModeFor(current) == RadioMode::AccessPointAndStation;
+    const wifi_mode_t mode = both ? WIFI_MODE_APSTA : WIFI_MODE_STA;
+    if (const EspCode code = esp_wifi_set_mode(mode); code != kEspOk) {
         return std::unexpected(code);
     }
     return statusOf(esp_wifi_start());
+}
+
+/// Starts the station, initialising the driver only when nothing else did.
+// uses-cert: stamp GOLD E76A-8841-9490-4995
+EspResult<void> startRadio()
+{
+    if (const auto held = heldMode()) {
+        return startInMode(*held);
+    }
+    return initDriver().and_then([] { return startInMode(RadioMode::None); });
 }
 
 /// Sets how the station looks for a node in a mesh network: every channel,
@@ -77,19 +114,19 @@ void applyJoinSettings(wifi_sta_config_t& sta)
 
 }  // namespace
 
-// uses-cert: stamp GOLD FFD7-B302-7FBF-6B8B
+// uses-cert: stamp GOLD 18D1-7073-8474-2108
 EspResult<void> IdfWifiApi::startStation()
 {
     return createStationInterface().and_then([] { return startRadio(); });
 }
 
-// uses-cert: stamp GOLD C726-0223-D44F-01BD
+// uses-cert: stamp GOLD 9B66-35E2-B5C1-5BA0
 EspResult<void> IdfWifiApi::setTxPowerQuarterDbm(std::int8_t quarterDbm)
 {
     return statusOf(esp_wifi_set_max_tx_power(quarterDbm));
 }
 
-// uses-cert: stamp GOLD 0D60-A5BB-C1A2-D78A
+// uses-cert: stamp GOLD 91B5-012E-1EC7-97A1
 EspResult<void> IdfWifiApi::configure(std::string_view ssid,
                                       std::string_view password)
 {
@@ -103,7 +140,7 @@ EspResult<void> IdfWifiApi::configure(std::string_view ssid,
     return statusOf(esp_wifi_set_config(WIFI_IF_STA, &config));
 }
 
-// uses-cert: stamp GOLD 6EB8-D400-D7AF-C22E
+// uses-cert: stamp GOLD C01D-19B2-84D8-7127
 EspResult<void> IdfWifiApi::join()
 {
     if (const auto freed = clearPinnedNode(); !freed) {
@@ -112,7 +149,7 @@ EspResult<void> IdfWifiApi::join()
     return statusOf(esp_wifi_connect());
 }
 
-// uses-cert: stamp GOLD 4642-054C-BAB9-0471
+// uses-cert: stamp GOLD 7EC1-D24E-CC9F-25C8
 std::string IdfWifiApi::ipAddress() const
 {
     esp_netif_t* netif = esp_netif_get_handle_from_ifkey(

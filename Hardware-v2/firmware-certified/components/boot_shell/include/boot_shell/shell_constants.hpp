@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C175-3536-2A7B-6621
+// uses-cert: stamp-file GOLD AF05-25A5-9D04-2FBE
 /// @file
 /// Names of the NVS storage the boot shell uses for the abnormal-reset
 /// counter, and the buffer sizes of the safe Wi-Fi values it reads.
@@ -32,6 +32,17 @@ constexpr std::size_t kSafeWifiSsidBufferBytes = boot::kWifiSsidMaxBytes + 1;
 /// Bytes of the buffer for a stored password: the longest one, a hex key,
 /// plus the string terminator the NVS read writes.
 constexpr std::size_t kSafeWifiPassBufferBytes = boot::kWifiPskHexDigits + 1;
+
+/// NVS namespace of the access point secret of the board.
+constexpr char kBoardApNamespace[] = "board_ap";
+
+/// NVS key of the access point passphrase, a blob with no terminator.
+constexpr char kBoardApPassKey[] = "ap_pass";
+
+/// Bytes of the buffer for the stored access point passphrase: the longest
+/// one, as the blob has no terminator.
+constexpr std::size_t kBoardApPassBufferBytes =
+    boot::kWifiPassphraseMaxBytes;
 
 /// Routes of the boot server: health, upload, recovery, maintenance, the
 /// consent to confirm and the two Bluetooth commands.

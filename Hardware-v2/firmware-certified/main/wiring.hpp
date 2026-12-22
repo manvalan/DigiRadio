@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD ACDE-C73F-BD61-9D02
+// uses-cert: stamp-file GOLD B7B3-3299-D478-B06B
 /// @file
 /// Composition root of the boot path: the ESP-IDF seams, the boot classes and
 /// the order in which they are wired. Each group is built from the groups
@@ -22,7 +22,7 @@
 #include "ble_shell/idf_password_hasher.hpp"
 #include "ble_shell/idf_random_source.hpp"
 #include "ble_shell/idf_srp_math.hpp"
-#include "ble_shell/nvs_password_store.hpp"
+#include "board_password_stores.hpp"
 #include "boot/application.hpp"
 #include "boot/ble_status.hpp"
 #include "boot/announcing_credential_sink.hpp"
@@ -202,19 +202,17 @@ struct Roaming {
     boot::PeriodicPair loop;
 };
 
-// uses-cert: stamp GOLD 0BBD-7106-1667-6380
+// uses-cert: stamp GOLD 4285-8D69-604C-1C2C
 struct MaintenanceStores {
     /// Builds the stores over the NVS seam; the safe credentials are the
     /// fallback of the production ones.
     MaintenanceStores(StorageSeams& storage,
                       const boot::IWifiCredentialSource& safe);
 
-    /// Blobs of the BLE namespace, where the password record is kept.
-    boot_shell::NvsBlobStore passwordBlobs;
+    /// Record and access point secret of the password of the board.
+    BoardPasswordStores password;
     /// Blobs of the production Wi-Fi namespace.
     boot_shell::NvsBlobStore wifiBlobs;
-    /// Password record of the BLE maintenance.
-    ble_shell::NvsPasswordStore passwords;
     /// Production Wi-Fi credentials; the safe namespace is never written.
     boot_shell::NvsWifiProdStore wifi;
     /// Number of the last save, from the BLE task to the Wi-Fi task.
@@ -225,7 +223,7 @@ struct MaintenanceStores {
     boot::FallbackCredentialSource credentials;
 };
 
-// uses-cert: stamp GOLD A01D-58D2-EBA7-342F
+// uses-cert: stamp GOLD D6C0-F9FE-EF0B-D97C
 struct MaintenanceCrypto {
     /// Builds the ESP-IDF crypto, hashing and random pieces.
     MaintenanceCrypto();
@@ -253,7 +251,7 @@ struct StartStatus {
     boot::SafeReturnStatusCell safeReturn;
 };
 
-// uses-cert: stamp GOLD 0281-4DBB-00DE-648E
+// uses-cert: stamp GOLD 6B8E-9B68-D2AB-9CE1
 struct MaintenanceGuard {
     /// Builds the guard and the presence it reads, over the board clock.
     MaintenanceGuard(const boot::IResetHistory& resets,
@@ -267,7 +265,7 @@ struct MaintenanceGuard {
     ble_maint::PhysicalPresence presence;
 };
 
-// uses-cert: stamp GOLD E2BE-8B4D-3E87-09FA
+// uses-cert: stamp GOLD C0A0-3AD3-1D4A-CEEC
 struct Maintenance {
     /// Builds the maintenance pieces over the storage, the persistence and
     /// the board clock.
@@ -354,7 +352,7 @@ struct SupervisionParts {
 
 /// Decisions of the boot: the health source, the application, the stop
 /// condition of the loops, the confirm task and the Wi-Fi sampling task.
-// uses-cert: stamp GOLD B03E-3FD2-FBC8-2DB9
+// uses-cert: stamp GOLD AB30-3C4C-98E3-4861
 struct Supervision {
     /// Builds the decisions over the parts they are given and over what the
     /// confirmation waits for.
@@ -428,7 +426,7 @@ struct BleSideParts {
 };
 
 /// BLE maintenance: its endpoints, router, service and task.
-// uses-cert: stamp GOLD BD9C-2040-1915-3E14
+// uses-cert: stamp GOLD B001-F786-7AF7-C6FD
 struct BleSide {
     /// Builds the BLE maintenance over the parts it is given.
     explicit BleSide(const BleSideParts& parts);
