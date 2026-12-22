@@ -1451,7 +1451,8 @@ add_test(NAME alarm_ramp_tests COMMAND alarm_ramp_tests)
 add_library(svc_clock
   ../components/services/src/rome_time.cpp
   ../components/services/src/clock.cpp
-  ../components/services/src/sleep_timer.cpp)
+  ../components/services/src/sleep_timer.cpp
+  ../components/services/src/sleep_fade.cpp)
 target_include_directories(svc_clock PUBLIC ../components/services/include)
 target_link_libraries(svc_clock PUBLIC core)
 
@@ -1470,6 +1471,44 @@ add_test(NAME clock_tests COMMAND clock_tests)
 add_executable(sleep_timer_tests services/sleep_timer_tests.cpp)
 target_link_libraries(sleep_timer_tests PRIVATE svc_clock GTest::gtest_main)
 add_test(NAME sleep_timer_tests COMMAND sleep_timer_tests)
+
+add_executable(sleep_fade_tests services/sleep_fade_tests.cpp)
+target_link_libraries(sleep_fade_tests PRIVATE svc_clock GTest::gtest_main)
+add_test(NAME sleep_fade_tests COMMAND sleep_fade_tests)
+
+add_library(svc_sleep
+  ../components/services/src/sleep_output.cpp
+  ../components/services/src/sleep_desk.cpp
+  ../components/services/src/sleep_runner.cpp)
+target_link_libraries(svc_sleep PUBLIC svc_clock svc_playback)
+
+add_executable(sleep_output_tests services/sleep_output_tests.cpp)
+target_link_libraries(sleep_output_tests PRIVATE svc_sleep GTest::gtest_main)
+add_test(NAME sleep_output_tests COMMAND sleep_output_tests)
+
+add_executable(sleep_desk_tests services/sleep_desk_tests.cpp)
+target_link_libraries(sleep_desk_tests PRIVATE svc_sleep GTest::gtest_main)
+add_test(NAME sleep_desk_tests COMMAND sleep_desk_tests)
+
+add_executable(sleep_runner_tests services/sleep_runner_tests.cpp)
+target_link_libraries(sleep_runner_tests PRIVATE svc_sleep GTest::gtest_main)
+add_test(NAME sleep_runner_tests COMMAND sleep_runner_tests)
+
+add_executable(sleep_standby_tests services/sleep_standby_tests.cpp)
+target_link_libraries(sleep_standby_tests PRIVATE svc_sleep GTest::gtest_main)
+add_test(NAME sleep_standby_tests COMMAND sleep_standby_tests)
+
+add_library(svc_sleep_shell
+  ../components/services_shell/src/sleep_health_part.cpp)
+target_include_directories(svc_sleep_shell PUBLIC
+  ../components/services_shell/include)
+target_link_libraries(svc_sleep_shell PUBLIC svc_sleep boot_core)
+
+add_executable(sleep_health_part_tests
+  services_shell/sleep_health_part_tests.cpp)
+target_link_libraries(sleep_health_part_tests PRIVATE svc_sleep_shell net_api
+  GTest::gtest_main)
+add_test(NAME sleep_health_part_tests COMMAND sleep_health_part_tests)
 # ---- audio_io (chapter 8) ----
 add_library(aio_lib
   ../components/audio_io/src/i2s_link_config.cpp
