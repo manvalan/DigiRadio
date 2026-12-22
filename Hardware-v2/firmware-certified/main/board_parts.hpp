@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1540-40DE-D3B7-0331
+// uses-cert: stamp-file GOLD AD8E-054C-4319-BA89
 /// @file
 /// Parts of the board that the start steps feed: the members of the health
 /// route the web side owns, and the self-test with the platform steps.
@@ -32,7 +32,6 @@
 #include "radio_shell/eeprom_xtal_record.hpp"
 #include "radio_shell/idf_flash_chip_api.hpp"
 #include "radio_shell/idf_radio_signals.hpp"
-#include "radio_shell/idf_radio_spi.hpp"
 #include "radio_shell/idf_rtos_tick_api.hpp"
 #include "radio_shell/nvs_af_settings_store.hpp"
 #include "radio_shell/nvs_antenna_store.hpp"
@@ -48,6 +47,7 @@
 #include "net_shell/long_worker_task.hpp"
 #include "boot_shell/idf_deferring_api.hpp"
 #include "net_shell/idf_mdns_api.hpp"
+#include "audio_wiring.hpp"
 #include "platform_side.hpp"
 #include "power_shell/nvs_analog_preference.hpp"
 #include "power_shell/nvs_battery_fitment.hpp"
@@ -164,13 +164,11 @@ struct RadioStores {
 };
 
 /// The IDF seams of the radio and the records it keeps.
-// uses-cert: stamp GOLD A6D0-6205-CDDC-1199
+// uses-cert: stamp GOLD 791F-2068-63F7-37DB
 struct RadioSeamParts {
     /// Builds the records over the NVS seam and the EEPROM U1.
     RadioSeamParts(boot_shell::IEspNvsApi& nvs, storage::Eeprom24& eeprom);
 
-    /// SPI device of the tuner; it owns SPI2 until the shared owner exists.
-    radio_shell::IdfRadioSpi spi;
     /// Main flash, which holds the image store.
     radio_shell::IdfFlashChipApi flash;
     /// Ticks of the RTOS.
@@ -302,12 +300,12 @@ struct ApiSide {
 
 /// What the services read of the start: the network stack and the analog
 /// gate.
-// uses-cert: stamp GOLD B117-4788-C7DB-899B
+// uses-cert: stamp GOLD 65E8-D822-EC03-8A90
 struct ServicesViews {
     /// Whether the network stack started.
     const boot::NetworkStackStatusCell& stack;
     /// The view of the analog gate.
-    const boot::IAnalogView& analog;
+    const analog_views::AnalogGateView& analog;
 };
 
 /// The announcement of the board on the local network, tried again at a slow
@@ -329,7 +327,7 @@ struct MdnsSide {
 
 /// The services task, the power side and the announcement it ticks, and the
 /// application API.
-// uses-cert: stamp GOLD A1C0-E74D-EECE-CCAB
+// uses-cert: stamp GOLD 4FC1-55BA-0D33-4A88
 struct Services {
     /// Builds the power side, the announcement, the task, the radio side
     /// and the API over the views of the start; starts nothing.
@@ -343,6 +341,8 @@ struct Services {
     boot::PeriodicPair work;
     /// The services loop, its own supervised task.
     boot_shell::PeriodicTask task;
+    /// SPI2, shared by the tuner and the DSP, and the DSP.
+    AudioSide audio;
     /// The radio and its tuner port.
     RadioSide radio;
     /// The application API.

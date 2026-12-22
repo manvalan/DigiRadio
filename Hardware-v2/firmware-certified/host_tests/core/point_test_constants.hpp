@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3FAC-7747-18F1-5E3A
+// uses-cert: stamp-file GOLD 308F-05D3-BF30-4BF4
 /// @file
 /// Values used only by the tests of the positions.
 #pragma once
@@ -27,5 +27,14 @@ constexpr std::int64_t kBlockBytes = 4096;
 
 /// The address one block ahead.
 constexpr std::int64_t kNextAddress = 69632;
+
+/// A cold chip, in tenths of a degree Celsius.
+constexpr std::int32_t kColdDdegC = 250;
+
+/// The same chip warmed up, in tenths of a degree Celsius.
+constexpr std::int32_t kWarmDdegC = 470;
+
+/// How much the chip warmed up, in tenths of a degree Celsius.
+constexpr std::int32_t kWarmingDdegC = 220;
 
 }  // namespace core_test

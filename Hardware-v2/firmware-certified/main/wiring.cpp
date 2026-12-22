@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4F19-69D4-CFE8-7A54
+// uses-cert: stamp-file GOLD 053A-9898-F143-EDAE
 /// @file
 /// Construction of the boot path groups, in dependency order, and the start
 /// of the boot once every group exists.
@@ -240,7 +240,7 @@ PowerStores::PowerStores(PlatformSide& platform, boot_shell::IEspNvsApi& nvs)
 }
 
 /// The task beats in the link monitor and ticks the power side.
-// uses-cert: stamp GOLD E630-F144-A599-2471
+// uses-cert: stamp GOLD E154-E109-5B52-4CD9
 Services::Services(const ServicesParts& parts, const ServicesViews& views)
     : power(parts.platform, parts.storage.nvs),
       mdns(views.stack),
@@ -252,6 +252,7 @@ Services::Services(const ServicesParts& parts, const ServicesViews& views)
            boot_shell::PeriodicPlan{kServicesTaskId, kServicesTaskName,
                                     kServicesTaskStackWords,
                                     kServicesTaskPriority, kServicesPeriod}),
+      audio(parts.platform, views.analog, parts.link.clock),
       radio(parts, views.analog),
       api(parts, power, radio.tuner)
 {
@@ -437,7 +438,7 @@ void startServices(Board& board)
 /// starts the Wi-Fi, BLE, services and confirm tasks. They start only when
 /// the boot stays in this image; in minimal mode there are no checks, no
 /// services, so the charge stays off, and no confirm task.
-// uses-cert: stamp GOLD 029B-9C1A-7E9E-E88E
+// uses-cert: stamp GOLD A276-2AC4-F31F-1170
 void runBoot(Board& board)
 {
     board.diagnostics.analogGate.onBootSafe(
@@ -456,7 +457,7 @@ void runBoot(Board& board)
         return;
     }
     board.diagnostics.checks.runBootChecks();
-    startRadio(board);
+    startAudio(board);
     startServices(board);
     static_cast<void>(board.supervision.confirm.start());
     static_cast<void>(board.services.power.side.markBootComplete(

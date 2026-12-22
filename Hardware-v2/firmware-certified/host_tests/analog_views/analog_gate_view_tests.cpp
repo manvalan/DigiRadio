@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3DB0-5297-2F57-8811
+// uses-cert: stamp-file GOLD 7602-2FA7-95EB-0214
 /// @file
 /// Host tests of the analog ports answered from the gate.
 
@@ -119,6 +119,20 @@ TEST(AnalogGateView, AnswersTheBootConfirmationToo)
 {
     ViewRig rig;
     const boot::IAnalogView& port = rig.view;
+    rig.powerOn();
+    rig.clock.uptime = kPowerOn + kExpectedSettle;
+
+    EXPECT_TRUE(port.analogOn());
+    EXPECT_EQ(port.powerEpoch(), core::PowerEpoch::first().next());
+}
+
+/// The owner of the shared SPI host reads the same gate.
+// uses-cert: stamp GOLD D1E8-504E-76EF-AB05
+TEST(AnalogGateView, AnswersTheSharedSpiHostToo)
+{
+    ViewRig rig;
+    const platform::IPowerEpochSource& port = rig.view;
+    EXPECT_FALSE(port.analogOn());
     rig.powerOn();
     rig.clock.uptime = kPowerOn + kExpectedSettle;
 

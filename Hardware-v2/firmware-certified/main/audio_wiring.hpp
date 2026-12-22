@@ -1,0 +1,244 @@
+// uses-cert: stamp-file GOLD 776F-78E0-4383-ABF1
+/// @file
+/// The audio side of the board: the single owner of SPI2, shared by the
+/// tuner and the DSP, and the DSP with its own supervised task.
+#pragma once
+
+#include <optional>
+
+#include "analog_views/analog_gate_view.hpp"
+#include "dsp/adau_boot.hpp"
+#include "dsp/adau_registers.hpp"
+#include "dsp/audio_controls.hpp"
+#include "dsp/audio_mailbox.hpp"
+#include "dsp/audio_snapshot.hpp"
+#include "dsp/compressor_setup.hpp"
+#include "dsp/core_probe.hpp"
+#include "dsp/dsp_service.hpp"
+#include "dsp/dsp_task_tick.hpp"
+#include "dsp/eq_writer.hpp"
+#include "dsp/feature_applier.hpp"
+#include "dsp/gated_adau_bus.hpp"
+#include "dsp/gated_dsp_pins.hpp"
+#include "dsp/gpio_dsp_pins.hpp"
+#include "dsp/path_controls.hpp"
+#include "dsp/program_image.hpp"
+#include "dsp/program_loader.hpp"
+#include "dsp/program_origin.hpp"
+#include "dsp/safeload_writer.hpp"
+#include "dsp/sound_controls.hpp"
+#include "dsp/sound_restoring_setup.hpp"
+#include "dsp/spi_adau_bus.hpp"
+#include "dsp/verified_stage_writer.hpp"
+#include "dsp_shell/absent_board_options.hpp"
+#include "dsp_shell/dsp_clock_adapter.hpp"
+#include "dsp_shell/dsp_periodic.hpp"
+#include "dsp_shell/idf_busy_wait_api.hpp"
+#include "dsp_shell/idf_dsp_delay.hpp"
+#include "dsp_shell/idle_dsp_job.hpp"
+#include "dsp_shell/pinned_task_api.hpp"
+#include "platform/shared_spi_bus.hpp"
+#include "platform_shell/idf_spi_host_api.hpp"
+#include "radio_shell/idf_rtos_tick_api.hpp"
+
+#include "boot_shell/periodic_task.hpp"
+#include "platform_side.hpp"
+
+namespace firmware {
+
+struct Board;
+struct Link;
+
+/// SPI2 and its two chips. The host is set up again at every power-on of the
+/// analog domain, before the first frame.
+// uses-cert: stamp GOLD B156-4DB1-2771-C57F
+struct AudioSpi {
+    /// Touches no pin; the power epoch comes from the analog gate.
+    explicit AudioSpi(const platform::IPowerEpochSource& power) noexcept;
+
+    /// The IDF master driver of SPI2.
+    platform_shell::IdfSpiHostApi host;
+    /// The single owner of the host.
+    platform::SharedSpiBus bus;
+    /// The Si4684 on the shared host.
+    platform::SharedSpiDevice tuner;
+    /// The ADAU1452 on the shared host.
+    platform::SharedSpiDevice dsp;
+};
+
+/// The slave port, the start lines and the waits of the ADAU1452. Bus and
+/// lines answer only while the analog supply is usable.
+// uses-cert: stamp GOLD AD85-E837-C401-E3E9
+struct DspChip {
+    /// Builds the chip over its SPI device and the pins of the analog bank.
+    DspChip(platform::ISpiDevice& device, PlatformSide& side,
+            const dsp::IAnalogPower& power);
+
+    /// Frames of the slave port.
+    dsp::SpiAdauBus spiBus;
+    /// The slave port, refused while the supply is off.
+    dsp::GatedAdauBus bus;
+    /// Reset and SELFBOOT lines.
+    dsp::GpioDspPins gpioPins;
+    /// The lines, released while the supply is off.
+    dsp::GatedDspPins pins;
+    /// Ticks of the RTOS, for the long waits.
+    radio_shell::IdfRtosTickApi rtos;
+    /// Busy wait, for the short waits.
+    dsp_shell::IdfBusyWaitApi busy;
+    /// The waits between the steps.
+    dsp_shell::IdfDspDelay delay;
+};
+
+/// The start of the chip and the program it runs.
+// uses-cert: stamp GOLD F008-E168-4240-8691
+struct DspProgram {
+    /// Builds the start and parses the embedded program.
+    DspProgram(DspChip& chip, const dsp::IAnalogPower& power);
+
+    /// Registers of the chip.
+    dsp::AdauRegisters registers;
+    /// SPI-mode start of the chip.
+    dsp::AdauBoot boot;
+    /// Download of the program.
+    dsp::ProgramLoader loader;
+    /// The embedded program; empty when it does not parse.
+    std::optional<dsp::ProgramImage> image;
+};
+
+/// What writes the sound of the running program.
+// uses-cert: stamp GOLD 45D3-8C5B-D3EF-ABBE
+struct DspSoundParts {
+    /// Builds the writers over the slave port of the chip.
+    DspSoundParts(DspChip& chip, const dsp::AdauRegisters& registers) noexcept;
+
+    /// Whether the core runs.
+    dsp::CoreProbe probe;
+    /// Safeload of the parameters.
+    dsp::SafeloadWriter safeload;
+    /// Stages written and read back.
+    dsp::VerifiedStageWriter stages;
+    /// The equalizer.
+    dsp::EqWriter eq;
+    /// The wanted features over the equalizer.
+    dsp::FeatureApplier features;
+    /// The compressor set after each download.
+    dsp::CompressorSetup compressor;
+    /// Compressor, then the features, after each download.
+    dsp::SoundRestoringSetup setup;
+};
+
+/// The parts the service of the chip stands on.
+// uses-cert: stamp GOLD 6534-4A56-BDCE-7842
+struct DspCoreParts {
+    /// The chip.
+    DspChip& chip;
+    /// Its start and program, with a parsed image.
+    DspProgram& program;
+    /// The sound writers.
+    DspSoundParts& sound;
+    /// The analog supply, only asked.
+    const dsp::IAnalogPower& power;
+};
+
+/// The service of the chip and the commands on its program.
+// uses-cert: stamp GOLD 99C1-73E7-07E7-40B5
+struct DspCore {
+    /// Builds the service; touches nothing until the first tick.
+    explicit DspCore(const DspCoreParts& parts) noexcept;
+
+    /// Whether the firmware's program is on the chip.
+    dsp::ProgramOriginTracker origin;
+    /// No stored options on this board: ESP32 I2S off.
+    dsp_shell::AbsentBoardOptions options;
+    /// One start for each power-on, then watch over the core.
+    dsp::DspService service;
+    /// Commands on the running program.
+    dsp::AudioControls controls;
+    /// Enhancement and dynamics.
+    dsp::SoundControls sound;
+    /// Paths and outputs.
+    dsp::PathControls paths;
+};
+
+/// The parts the task of the DSP stands on.
+// uses-cert: stamp GOLD 4D41-276C-6309-8057
+struct DspTaskParts {
+    /// The service and its commands.
+    DspCore& core;
+    /// The sound writers.
+    DspSoundParts& sound;
+    /// Time of the DSP.
+    const dsp_shell::DspClockAdapter& clock;
+    /// Tasks, heartbeat and clock of the board.
+    Link& link;
+    /// Run condition of the loops.
+    const boot::IRunCondition& run;
+};
+
+/// The supervised task that owns the work on the chip.
+// uses-cert: stamp GOLD 1CC4-B125-7C6C-A11D
+struct DspTask {
+    /// Builds the tick and the task; starts nothing.
+    explicit DspTask(const DspTaskParts& parts);
+
+    /// Commands of the other tasks.
+    dsp::AudioMailbox mailbox;
+    /// Status for the other tasks.
+    dsp::AudioSnapshot snapshot;
+    /// No long work borrows the chip yet.
+    dsp_shell::IdleDspJob job;
+    /// One step of the service and the commands.
+    dsp::DspTaskTick tick;
+    /// The tick as a periodic work.
+    dsp_shell::DspPeriodic periodic;
+    /// Tasks pinned to the core of the DSP.
+    dsp_shell::PinnedTaskApi tasks;
+    /// The task.
+    boot_shell::PeriodicTask task;
+};
+
+/// The DSP: chip, program and sound built with the board; service and task
+/// only once the program parsed.
+// uses-cert: stamp GOLD 21E3-35FF-567D-3C0F
+struct DspSide {
+    /// Builds the chip, the program and the sound writers.
+    DspSide(platform::ISpiDevice& device, PlatformSide& side,
+            const analog_views::AnalogGateView& analog,
+            const core::IMonotonicClock& uptime);
+
+    /// Time of the DSP, from the clock of the board.
+    dsp_shell::DspClockAdapter clock;
+    /// The chip.
+    DspChip chip;
+    /// Its start and program.
+    DspProgram program;
+    /// The sound writers.
+    DspSoundParts sound;
+    /// The service, from the start on.
+    std::optional<DspCore> core;
+    /// The task, from the start on.
+    std::optional<DspTask> task;
+};
+
+/// SPI2 and the DSP.
+// uses-cert: stamp GOLD 5B1D-0E70-453A-A377
+struct AudioSide {
+    /// Builds the shared host and the DSP; starts nothing.
+    AudioSide(PlatformSide& side, const analog_views::AnalogGateView& analog,
+              const core::IMonotonicClock& uptime);
+
+    /// SPI2 and its chips.
+    AudioSpi spi;
+    /// The DSP.
+    DspSide dsp;
+};
+
+/// Builds the service and the task of the DSP and starts the task. A program
+/// that did not parse leaves the DSP off; the start goes on.
+void startDsp(Board& board);
+
+/// Starts the radio, then the DSP: the two chips of SPI2.
+void startAudio(Board& board);
+
+}  // namespace firmware

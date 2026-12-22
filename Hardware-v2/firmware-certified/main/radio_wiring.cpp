@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6BF6-4AC5-1720-A003
+// uses-cert: stamp-file GOLD EFA4-CA09-8943-B4D7
 /// @file
 /// Composition of the radio: its seams, its tuner routes and its start.
 #include "radio_wiring.hpp"
@@ -45,10 +45,11 @@ namespace {
 
 /// The lines, the SPI, the flash and the records of the radio. RSTB, SMODE
 /// and INTB are the objects of the analog bank, the ones the gate floats.
-// uses-cert: stamp GOLD ABBF-1A9C-8F04-4F82
-radio_shell::RadioBoardSeams radioBoardOf(RadioSide& radio,
+// uses-cert: stamp GOLD AE47-B5B2-B2DC-E802
+radio_shell::RadioBoardSeams radioBoardOf(Services& services,
                                           PlatformSide& side)
 {
+    RadioSide& radio = services.radio;
     auto& pins = side.analog;
     RadioSeamParts& seams = radio.seams;
     RadioStores& stores = seams.stores;
@@ -57,7 +58,7 @@ radio_shell::RadioBoardSeams radioBoardOf(RadioSide& radio,
         .rstb = pins.at<platform::kPinSi4684Rstb.value()>(),
         .smode = pins.at<platform::kPinSi4684Smode.value()>(),
         .intb = pins.at<platform::kPinSi4684Intb.value()>(),
-        .spi = seams.spi,
+        .spi = services.audio.spi.tuner,
         .flash = seams.flash,
         .records = {{stores.crystal, stores.legacy},
                     stores.following,
@@ -82,11 +83,11 @@ radio_shell::RadioSystemSeams radioSystemOf(Board& board)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 786A-9842-76B4-B976
+// uses-cert: stamp GOLD DF70-68D7-CA74-EAB5
 void startRadio(Board& board)
 {
     RadioSide& radio = board.services.radio;
-    radio.stack.emplace(radioBoardOf(radio, board.base.platform),
+    radio.stack.emplace(radioBoardOf(board.services, board.base.platform),
                         radioSystemOf(board));
     static_cast<void>(radio.stack->start());
     radio.tuner.attach(radio.stack->tuner());
