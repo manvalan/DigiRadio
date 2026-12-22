@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2F62-9E31-24E6-6657
+// uses-cert: stamp-file GOLD 089A-E3DA-BA15-8E57
 /// @file
 /// Composition root of the boot path: the ESP-IDF seams, the boot classes and
 /// the order in which they are wired. Each group is built from the groups
@@ -25,6 +25,8 @@
 #include "boot/credential_presence.hpp"
 #include "boot/fallback_credential_source.hpp"
 #include "boot/boot_loop_guard.hpp"
+#include "boot/bt_health_section.hpp"
+#include "boot/bt_status.hpp"
 #include "boot/health_endpoint.hpp"
 #include "boot/heartbeat_monitor.hpp"
 #include "boot/network_stack_status.hpp"
@@ -72,6 +74,8 @@
 #include "core/monotonic_clock.hpp"
 
 namespace firmware {
+
+struct Foundations;
 
 /// ESP-IDF seams of the storage: OTA partitions, NVS, reset cause, restart.
 // uses-cert: stamp GOLD B601-C11E-ABFA-A24F
@@ -253,15 +257,24 @@ struct Maintenance {
     boot::NetworkStackStatusCell stackStatus;
 };
 
+/// The Bluetooth module as the rest of the board sees it: where it is, and
+/// the member of the health card that shows it.
+// uses-cert: stamp GOLD 0FEE-C191-90E4-C1C2
+struct Bluetooth {
+    /// Where the module is; its service does not exist yet.
+    boot::BtStatusCell status;
+    /// The "bt" member of the health card.
+    boot::BtHealthSection section{status};
+};
+
 /// HTTP side: the bridge the health route reads through, the three endpoints
 /// and the server that serves them.
-// uses-cert: stamp GOLD B010-25D6-68CA-A4B8
+// uses-cert: stamp GOLD FA3A-E506-7020-4C1B
 struct Web {
-    /// Builds the endpoints and the server over the persistence, the radio,
-    /// the roaming whose update state wraps the upload sink, and the
-    /// maintenance route.
-    Web(Persistence& persistence, RadioSeams& radio, Roaming& roaming,
-        Maintenance& maintenance);
+    /// Builds the endpoints and the server over the radio seams and the
+    /// foundations: persistence, the roaming whose update state wraps the
+    /// upload sink, the maintenance route and the health sections.
+    Web(Foundations& base, RadioSeams& radio);
 
     /// Health source the route reads; bound once the health source exists.
     boot_shell::HealthBridge bridge;
@@ -338,7 +351,7 @@ struct Seams {
     TimeSeams time;
 };
 
-// uses-cert: stamp GOLD 0E6C-AB6A-B6D2-736C
+// uses-cert: stamp GOLD 761F-EB38-453A-629C
 struct Foundations {
     /// Builds the groups every other group stands on, over the seams.
     explicit Foundations(Seams& seams);
@@ -351,6 +364,8 @@ struct Foundations {
     Roaming roaming;
     /// Maintenance: password, Wi-Fi credentials and the route that sets them.
     Maintenance maintenance;
+    /// Bluetooth module: its status and its health section.
+    Bluetooth bluetooth;
 };
 
 // uses-cert: stamp GOLD FB8B-F809-A257-B644
@@ -388,7 +403,7 @@ struct BleSide {
 
 /// The whole board, built in dependency order. It lives in the frame of the
 /// entry point, which parks instead of returning.
-// uses-cert: stamp GOLD 89F2-2D27-CCF3-3C7C
+// uses-cert: stamp GOLD 617B-28DA-240C-4E18
 struct Board {
     /// Builds every group over the seams it holds.
     Board();
