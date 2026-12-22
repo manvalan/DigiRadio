@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 35D0-3CEE-0446-8FDA
+// uses-cert: stamp-file GOLD D20B-F065-0F75-CA5A
 /// @file
 /// Description of the OTA slots, read from the flash through the OTA seam.
 #pragma once
@@ -7,6 +7,7 @@
 #include <cstddef>
 #include <cstdint>
 #include <expected>
+#include <mutex>
 #include <span>
 
 #include "boot/safe_image_scanner.hpp"
@@ -19,7 +20,10 @@ namespace boot_shell {
 
 /// Reads each OTA slot in blocks, looks for the safe marker and reports what
 /// the slot holds. Only reads: it never writes or erases a slot.
-// uses-cert: stamp GOLD 9E5E-64E2-A1EE-E160
+///
+/// Several tasks share one table (start, confirm, HTTP, BLE). The scanner
+/// and the block buffer are shared too, so one describe() runs at a time.
+// uses-cert: stamp GOLD F46E-B196-F424-6E8E
 class IdfSlotTable final : public boot::ISlotTable {
 public:
     /// Describes the slots through the given OTA seam, which must outlive
@@ -27,6 +31,7 @@ public:
     explicit IdfSlotTable(IEspOtaApi& ota) noexcept;
 
     /// Reads the slot with the given index and describes what it holds.
+    /// A call that arrives during another one waits for it to finish.
     [[nodiscard]] std::expected<boot::SlotInfo, boot::SlotError> describe(
         boot::SlotNumber number) override;
 
@@ -50,6 +55,7 @@ private:
     IEspOtaApi& ota_;
     boot::SafeImageScanner scanner_;
     std::array<std::uint8_t, boot::kScanChunkBytes> buffer_;
+    std::mutex mutex_;
 };
 
 }  // namespace boot_shell

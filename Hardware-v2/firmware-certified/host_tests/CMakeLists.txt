@@ -284,6 +284,13 @@ add_executable(idf_slot_table_tests boot_shell/idf_slot_table_tests.cpp)
 target_link_libraries(idf_slot_table_tests PRIVATE boot_shell_fakes GTest::gtest_main)
 add_test(NAME idf_slot_table_tests COMMAND idf_slot_table_tests)
 
+add_executable(idf_slot_table_concurrency_tests
+  boot_shell/idf_slot_table_concurrency_tests.cpp)
+target_link_libraries(idf_slot_table_concurrency_tests PRIVATE
+  boot_shell_fakes GTest::gtest_main)
+add_test(NAME idf_slot_table_concurrency_tests
+  COMMAND idf_slot_table_concurrency_tests)
+
 add_executable(idf_ota_sink_tests boot_shell/idf_ota_sink_tests.cpp)
 target_link_libraries(idf_ota_sink_tests PRIVATE boot_shell_fakes GTest::gtest_main)
 add_test(NAME idf_ota_sink_tests COMMAND idf_ota_sink_tests)
