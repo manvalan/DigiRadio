@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AFE0-82B8-6156-188C
+// uses-cert: stamp-file GOLD C3A6-F6A0-ADD6-B4CC
 /// @file
 /// Limits of the saved stations and of the preset keys.
 #pragma once
@@ -6,6 +6,7 @@
 #include <cstddef>
 #include <cstdint>
 
+#include "core/quantity.hpp"
 #include "svc/tune_target_constants.hpp"
 
 namespace svc {
@@ -20,12 +21,9 @@ inline constexpr int kMaxPresetSlot = 20;
 inline constexpr std::size_t kMaxStationNameBytes = 32;
 
 /// FM band II and the tuning raster.
-inline constexpr std::uint32_t kFmMinKhz = 87500;
-inline constexpr std::uint32_t kFmMaxKhz = 108000;
-inline constexpr std::uint32_t kFmStepKhz = 50;
-
-/// Last index of the DAB band III frequency table; the first is 0.
-inline constexpr std::uint8_t kDabMaxFreqIndex = 37;
+inline constexpr core::Frequency<core::kHz> kFmMin{87500};
+inline constexpr core::Frequency<core::kHz> kFmMax{108000};
+inline constexpr core::Frequency<core::kHz> kFmStep{50};
 
 /// Version written as the first byte of the stored station list.
 inline constexpr std::uint8_t kStationBlobVersion = 1;
@@ -62,8 +60,5 @@ inline constexpr std::size_t kStationBlobMaxBytes =
 
 /// Text the caller sends to confirm the reset of an unreadable list.
 inline constexpr char kStationsResetConfirmation[] = "erase-stations";
-
-/// Key of the stored station list.
-inline constexpr char kStationsKey[] = "stations";
 
 }  // namespace svc

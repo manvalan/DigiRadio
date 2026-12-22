@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1168-2A48-58B2-3F51
+// uses-cert: stamp-file GOLD E12D-E1E4-3387-F0BB
 /// @file
 /// The station list, kept in the key-value store.
 #pragma once
@@ -16,7 +16,7 @@ namespace svc {
 
 /// Station list in RAM, backed by the stored blob. Until a load succeeds the
 /// saved bytes are unknown, so no change may write over them.
-// uses-cert: stamp GOLD FAB4-A423-A655-D01E
+// uses-cert: stamp GOLD 970A-5FB2-C104-156B
 class StationStore final : public IStationStore,
                            public IStationReset,
                            public IStationLoad {
@@ -41,11 +41,11 @@ public:
 
     /// Deletes the station at this position and saves the list.
     [[nodiscard]] std::expected<void, StationListError> removeAt(
-        std::size_t index) override;
+        PresetIndex index) override;
 
     /// Moves a station to another position and saves the list.
     [[nodiscard]] std::expected<void, StationListError> reorder(
-        std::size_t from, std::size_t to) override;
+        PresetIndex from, PresetIndex to) override;
 
     /// Replaces an Unreadable saved list with an empty one; in any other
     /// condition it is NotUnreadable and writes nothing. When the write

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 84D5-16EB-C53F-62ED
+// uses-cert: stamp-file GOLD E820-A3E0-8BBB-E6FB
 /// @file
 /// Memory, selector and restore wired as main/ wires them, over fake ports.
 #pragma once
@@ -31,7 +31,7 @@ struct RememberedRig {
 };
 
 /// The restore over the real selector; the analog supply starts off.
-// uses-cert: stamp GOLD 8A6E-5CD7-3393-477C
+// uses-cert: stamp GOLD 31F1-576A-F1CC-E893
 struct ListeningRig : RememberedRig {
     /// Switches the supply off before anything reads it.
     // uses-cert: stamp GOLD 24B6-2044-C0C6-8B90
@@ -41,7 +41,8 @@ struct ListeningRig : RememberedRig {
     svc_test::FakeResumeBoard tuner;
     /// The real selection.
     svc::SourceSelector selector{{board.route_, board.mute_, board.analog_,
-                                  board.wait_, board.volume_, chosen},
+                                  board.wait_, board.volume_, chosen,
+                                  board.profile_},
                                  svc::AudioSource::Fm};
     /// The selection as the restore asks for it.
     compose::SelectorResume source{selector, memory};
