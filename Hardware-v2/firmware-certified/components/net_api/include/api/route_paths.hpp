@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 66DF-E505-2152-2A97
+// uses-cert: stamp-file GOLD 2864-A993-4550-C894
 /// @file
 /// Paths of the application API and the sizes of its route tables.
 #pragma once
@@ -169,6 +169,18 @@ constexpr char kEspI2sOnPath[] = "/api/board/esp-i2s/on";
 /// The ESP32 I2S option, stored as off.
 constexpr char kEspI2sOffPath[] = "/api/board/esp-i2s/off";
 
+/// State of the Bluetooth module.
+constexpr char kBtStatusPath[] = "/api/bluetooth/status";
+
+/// Paired devices.
+constexpr char kBtPairedPath[] = "/api/bluetooth/paired";
+
+/// Negotiated codec, and the codecs admitted.
+constexpr char kBtCodecPath[] = "/api/bluetooth/a2dp-codec";
+
+/// Saved speaker.
+constexpr char kBtSpeakerPath[] = "/api/bluetooth/speaker";
+
 /// Rows of the tuner routes answered on the server task.
 constexpr std::size_t kTunerRouteCount = 4;
 
@@ -196,6 +208,9 @@ constexpr std::size_t kRadioRouteCount = 6;
 /// Rows of the audio and DSP routes.
 constexpr std::size_t kDspRouteCount = 20;
 
+/// Rows of the Bluetooth routes answered on the server task.
+constexpr std::size_t kBluetoothRouteCount = 4;
+
 /// Rows of the routes that send a binary body in blocks.
 constexpr std::size_t kSlideRouteCount = 1;
 
@@ -206,7 +221,8 @@ constexpr std::size_t kLongRouteCount = 6;
 constexpr std::size_t kEndpointRouteCount =
     kTunerRouteCount + kAudioRouteCount + kStationRouteCount +
     kDiagRouteCount + kAnalogRouteCount + kSystemRouteCount +
-    kTimerRouteCount + kRadioRouteCount + kDspRouteCount;
+    kTimerRouteCount + kRadioRouteCount + kDspRouteCount +
+    kBluetoothRouteCount;
 
 /// Rows of all the route tables. The HTTP server keeps one slot for each.
 constexpr std::size_t kApiRouteCount =

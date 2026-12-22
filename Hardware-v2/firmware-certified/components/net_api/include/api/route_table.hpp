@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B25E-F785-AEB4-F4FB
+// uses-cert: stamp-file GOLD E498-88EA-1505-C4D1
 /// @file
 /// The routes of the application API: path, method and the command each one
 /// needs. The static checks keep a GET from ever changing state.
@@ -163,6 +163,18 @@ constexpr std::array<ApiRoute, kDspRouteCount> kDspRoutes{{
      commands::CommandId::BoardOptionWrite},
 }};
 
+/// The Bluetooth routes answered on the server task.
+constexpr std::array<ApiRoute, kBluetoothRouteCount> kBluetoothRoutes{{
+    {kBtStatusPath, boot::HttpMethod::Get,
+     commands::CommandId::BluetoothRead},
+    {kBtPairedPath, boot::HttpMethod::Get,
+     commands::CommandId::BluetoothRead},
+    {kBtCodecPath, boot::HttpMethod::Get,
+     commands::CommandId::BluetoothRead},
+    {kBtSpeakerPath, boot::HttpMethod::Get,
+     commands::CommandId::BluetoothRead},
+}};
+
 /// The route that sends a binary body in blocks; its own handler serves it.
 constexpr std::array<ApiRoute, kSlideRouteCount> kSlideRoutes{{
     {kTunerSlidePath, boot::HttpMethod::Get,
@@ -201,8 +213,8 @@ constexpr std::array<Row, (Sizes + ...)> joinRows(
 /// The checks below hold for the tables taken together.
 constexpr std::array<ApiRoute, kApiRouteCount> kApiRouteTable = joinRows(
     kTunerRoutes, kAudioRoutes, kStationRoutes, kDiagRoutes, kAnalogRoutes,
-    kSystemRoutes, kTimerRoutes, kRadioRoutes, kDspRoutes, kSlideRoutes,
-    kLongRoutes);
+    kSystemRoutes, kTimerRoutes, kRadioRoutes, kDspRoutes,
+    kBluetoothRoutes, kSlideRoutes, kLongRoutes);
 
 /// True when every GET row has a command that changes nothing. A command
 /// missing from the registry counts as changing something.

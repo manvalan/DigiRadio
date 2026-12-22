@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BF65-84EA-922E-D500
+// uses-cert: stamp-file GOLD B116-82DF-7B9C-87BE
 /// @file
 /// Member names and tokens of the app contract, taken from the legacy
 /// firmware.
@@ -218,6 +218,16 @@ constexpr std::string_view kCtun = "ctun";
 constexpr std::string_view kXtalFreqHz = "xtal_freq_hz";
 constexpr std::string_view kPersisted = "persisted";
 
+/// Members of the Bluetooth bodies.
+constexpr std::string_view kPairing = "pairing";
+constexpr std::string_view kA2dp = "a2dp";
+constexpr std::string_view kDeviceName = "device_name";
+constexpr std::string_view kAutoReconnect = "auto_reconnect";
+constexpr std::string_view kDevices = "devices";
+constexpr std::string_view kMac = "mac";
+constexpr std::string_view kConfigured = "configured";
+constexpr std::string_view kCodec = "codec";
+
 }  // namespace api::keys
 
 namespace api::tokens {
@@ -378,5 +388,23 @@ constexpr std::string_view kAlreadyOpen = "already_open";
 
 /// Status of a board option that was stored.
 constexpr std::string_view kStored = "stored";
+
+/// Words of the A2DP state and codec, as the legacy firmware.
+constexpr std::string_view kA2dpUnknown = "unknown";
+constexpr std::string_view kA2dpUnsupported = "unsupported";
+constexpr std::string_view kA2dpStandby = "standby";
+constexpr std::string_view kA2dpConnecting = "connecting";
+constexpr std::string_view kA2dpConnected = "connected";
+constexpr std::string_view kA2dpStreaming = "streaming";
+constexpr std::string_view kA2dpPaused = "paused";
+constexpr std::string_view kSbc = "sbc";
+constexpr std::string_view kAptx = "aptx";
+constexpr std::string_view kAptxHd = "aptx-hd";
+constexpr std::string_view kAptxLl = "aptx-ll";
+constexpr std::string_view kAptxAdaptive = "aptx-adaptive";
+
+/// Reasons of a Bluetooth module that did not do what was asked.
+constexpr std::string_view kAtTimeout = "at_timeout";
+constexpr std::string_view kAtError = "at_error";
 
 }  // namespace api::tokens

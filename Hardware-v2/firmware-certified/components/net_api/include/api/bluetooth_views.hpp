@@ -1,0 +1,115 @@
+// uses-cert: stamp-file GOLD FC1A-B9E2-1A2F-A11C
+/// @file
+/// The values of the Bluetooth ports, as the app sees the module.
+#pragma once
+
+#include <cstdint>
+#include <expected>
+#include <optional>
+#include <string>
+#include <string_view>
+#include <utility>
+
+#include "api/api_error.hpp"
+#include "api/bluetooth_constants.hpp"
+#include "boot/bt_status.hpp"
+#include "bt1058/a2dp_tracker.hpp"
+#include "bt1058/bt_device_name.hpp"
+#include "core/bounded.hpp"
+#include "core/id.hpp"
+#include "core/ids.hpp"
+
+namespace api {
+
+/// Whether the module is visible for pairing.
+enum class PairingState : std::uint8_t { Closed, Open };
+
+/// The A2DP codec of the connection, as negotiated.
+enum class A2dpCodec : std::uint8_t {
+    Unknown,
+    Sbc,
+    Aptx,
+    AptxHd,
+    AptxLl,
+    AptxAdaptive
+};
+
+/// Reconnection attempts the module takes; 0 switches them off.
+// uses-cert: stamp GOLD 0252-6E9E-E9D0-67D0
+struct ReconnectAttemptsRange {
+    /// No automatic reconnection.
+    static constexpr std::uint8_t kMin = 0;
+    /// The most the module takes.
+    static constexpr std::uint8_t kMax = kMaxReconnectAttempts;
+};
+
+/// Attempts of the automatic reconnection.
+using ReconnectAttempts =
+    core::Bounded<std::uint8_t, ReconnectAttemptsRange>;
+
+/// Name of another device: at most kMaxPeerNameBytes bytes and no control
+/// character; it may be empty, as many devices tell none.
+// uses-cert: stamp GOLD B162-329C-6EEE-06DC
+class BtPeerName {
+public:
+    /// The name, or OutOfRange.
+    [[nodiscard]] static std::expected<BtPeerName, ApiError> make(
+        std::string_view text);
+
+    /// Its text.
+    // uses-cert: stamp GOLD 5F2E-C643-06D7-B6AB
+    [[nodiscard]] const std::string& text() const noexcept { return text_; }
+
+private:
+    // uses-cert: stamp GOLD 45DF-B6D4-4770-4710
+    explicit BtPeerName(std::string text) : text_(std::move(text)) {}
+
+    std::string text_;
+};
+
+/// Family of the positions of a device in a list of the module.
+// uses-cert: stamp GOLD DA81-8282-4329-3EF9
+struct BtDeviceIndexTag {
+    /// Width of a position.
+    using Rep = std::uint8_t;
+};
+
+/// Position of a device in a list of the module.
+using BtDeviceIndex = core::Id<BtDeviceIndexTag>;
+
+/// The module as last seen; no value of it needs a command to be read.
+// uses-cert: stamp GOLD C86F-31EA-2061-48BD
+struct BtStatusView {
+    /// Where the module is; only Ready counts as booted.
+    boot::BtStatus module = boot::BtStatus::NotStarted;
+    /// The pairing window.
+    PairingState pairing = PairingState::Closed;
+    /// The A2DP state.
+    bt1058::A2dpState a2dp = bt1058::A2dpState::Unknown;
+    /// The name the module shows, when known.
+    std::optional<bt1058::BtDeviceName> deviceName;
+    /// Attempts of the automatic reconnection.
+    ReconnectAttempts autoReconnect = ReconnectAttempts::fixed(0);
+};
+
+/// A device of a list of the module.
+// uses-cert: stamp GOLD 52EB-89B0-CD73-4636
+struct BtDeviceView {
+    /// Position in the list.
+    BtDeviceIndex index;
+    /// Its address.
+    core::MacAddress mac;
+    /// Its name.
+    BtPeerName name;
+};
+
+/// The speaker kept for the reconnection.
+// uses-cert: stamp GOLD 172D-BD62-7F8F-46BE
+struct BtSpeaker {
+    /// Its address.
+    core::MacAddress mac;
+    /// Its name.
+    BtPeerName name;
+};
+
+}  // namespace api

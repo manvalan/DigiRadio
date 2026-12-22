@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 60C0-57BA-43D8-0102
+// uses-cert: stamp-file GOLD E9AD-4F94-16DB-22F5
 /// @file
 /// One endpoint route per table row, registered in table order.
 
@@ -25,7 +25,8 @@ constexpr std::size_t kCoreRouteCount = api::kEndpointRouteCount -
                                         api::kSystemRouteCount -
                                         api::kTimerRouteCount -
                                         api::kRadioRouteCount -
-                                        api::kDspRouteCount;
+                                        api::kDspRouteCount -
+                                        api::kBluetoothRouteCount;
 
 /// The endpoints of the tuner, audio, station, diagnostics and analog rows.
 /// The audio profile and the station list appear twice: one row to read and
@@ -93,14 +94,23 @@ std::array<boot::IEndpoint*, api::kDspRouteCount> soundRows(
             &option.query, &option.on,      &option.off};
 }
 
+/// The endpoints of the Bluetooth rows.
+// uses-cert: stamp GOLD FF0C-F507-3A03-F594
+std::array<boot::IEndpoint*, api::kBluetoothRouteCount> bluetoothRows(
+    const BluetoothApiEndpoints& bt)
+{
+    return {&bt.status, &bt.paired, &bt.codec, &bt.speaker};
+}
+
 /// Puts the endpoints in the order of the table rows.
-// uses-cert: stamp GOLD 29EB-38A1-CA01-1BD0
+// uses-cert: stamp GOLD 12AF-BD53-5675-F4B8
 RowEndpoints inRowOrder(const ApiEndpoints& endpoints)
 {
     return api::joinRows(coreRows(endpoints), systemRows(endpoints.system),
                          timerRows(endpoints.timer),
                          radioRows(endpoints.tuner.radio),
-                         soundRows(endpoints.audio));
+                         soundRows(endpoints.audio),
+                         bluetoothRows(endpoints.audio.bluetooth));
 }
 
 /// Builds the route of each row over its endpoint.

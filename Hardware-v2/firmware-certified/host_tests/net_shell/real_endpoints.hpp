@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6F1A-2586-E313-4C17
+// uses-cert: stamp-file GOLD 80AE-F6DA-371D-66F6
 /// @file
 /// Every real endpoint of net_api over its fake port, as the ApiServer tests
 /// compose them.
@@ -8,6 +8,7 @@
 #include "api/analog_endpoints.hpp"
 #include "api/audio_endpoint.hpp"
 #include "api/battery_endpoint.hpp"
+#include "api/bluetooth_query_endpoints.hpp"
 #include "api/calibration_endpoints.hpp"
 #include "api/clock_endpoint.hpp"
 #include "api/diag_endpoint.hpp"
@@ -36,6 +37,7 @@
 #include "fake_clock_view.hpp"
 #include "fake_time_sink.hpp"
 #include "fake_battery_fitment.hpp"
+#include "fake_bluetooth_ports.hpp"
 #include "fake_diag_source.hpp"
 #include "fake_dsp_features.hpp"
 #include "fake_sigma_bridge.hpp"
@@ -402,13 +404,38 @@ struct PresetSide {
     }
 };
 
+/// The Bluetooth endpoints over their fake ports.
+// uses-cert: stamp GOLD 03CA-0681-80DA-A733
+struct BluetoothSide {
+    // uses-cert: stamp GOLD 8322-ECFF-2DCC-825B
+    explicit BluetoothSide(Ports& ports)
+        : status(state, ports.gate), paired(state, ports.gate),
+          codec(state, ports.gate), speaker(store, ports.gate)
+    {
+    }
+
+    api_test::FakeBluetoothState state;
+    api_test::FakeSpeakerStore store;
+    api::BluetoothStatusEndpoint status;
+    api::PairedDevicesEndpoint paired;
+    api::A2dpCodecEndpoint codec;
+    api::SavedSpeakerEndpoint speaker;
+
+    /// The references the server takes.
+    // uses-cert: stamp GOLD D53A-05AF-3BC5-60EB
+    net_shell::BluetoothApiEndpoints all()
+    {
+        return {status, paired, codec, speaker};
+    }
+};
+
 /// The sides of the sound and of the DSP.
-// uses-cert: stamp GOLD 29F2-884C-3767-06C9
+// uses-cert: stamp GOLD A51F-58C0-D439-DBE7
 struct SoundSides {
-    // uses-cert: stamp GOLD F701-498E-358D-80EE
+    // uses-cert: stamp GOLD 1454-D6D7-906B-5243
     explicit SoundSides(Ports& ports)
         : sound(ports), dsp(ports), presets(ports), bridge(ports.gate),
-          espI2s(ports.gate)
+          espI2s(ports.gate), bluetooth(ports)
     {
     }
 
@@ -417,13 +444,14 @@ struct SoundSides {
     PresetSide presets;
     BridgeSide bridge;
     EspI2sSide espI2s;
+    BluetoothSide bluetooth;
 
     /// The references the server takes.
-    // uses-cert: stamp GOLD 82E4-4F14-E922-BB65
+    // uses-cert: stamp GOLD E6A1-5B6F-ACDB-28C8
     net_shell::AudioApiEndpoints all()
     {
         return {sound.profile, sound.effects(), dsp.all(bridge),
-                presets.all(), espI2s.all()};
+                presets.all(), espI2s.all(), bluetooth.all()};
     }
 };
 

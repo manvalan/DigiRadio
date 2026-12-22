@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0D42-1AEE-3B41-2631
+// uses-cert: stamp-file GOLD E10B-378A-4B2B-D2C6
 /// @file
 /// The checks of the route table, on tables that break them.
 #include <gtest/gtest.h>
@@ -185,6 +185,10 @@ constexpr std::array<Registration, api::kApiRouteCount> kRegistrationOrder{{
     {api::kEspI2sPath, HttpMethod::Get},
     {api::kEspI2sOnPath, HttpMethod::Post},
     {api::kEspI2sOffPath, HttpMethod::Post},
+    {api::kBtStatusPath, HttpMethod::Get},
+    {api::kBtPairedPath, HttpMethod::Get},
+    {api::kBtCodecPath, HttpMethod::Get},
+    {api::kBtSpeakerPath, HttpMethod::Get},
     {api::kTunerSlidePath, HttpMethod::Get},
     {api::kWifiScanPath, HttpMethod::Post},
     {api::kTunerSeekPath, HttpMethod::Post},
@@ -205,7 +209,7 @@ TEST(RouteTable, TheRowsKeepTheOrderTheyAreRegisteredIn)
     }
 }
 
-// uses-cert: stamp GOLD 3AA9-F627-B3EC-74B9
+// uses-cert: stamp GOLD 493F-45B5-A375-1867
 TEST(RouteTable, TheGroupTablesAddUpToTheWholeTable)
 {
     const std::size_t sum = api::kTunerRoutes.size() +
@@ -217,6 +221,7 @@ TEST(RouteTable, TheGroupTablesAddUpToTheWholeTable)
                             api::kTimerRoutes.size() +
                             api::kRadioRoutes.size() +
                             api::kDspRoutes.size() +
+                            api::kBluetoothRoutes.size() +
                             api::kSlideRoutes.size() +
                             api::kLongRoutes.size();
 

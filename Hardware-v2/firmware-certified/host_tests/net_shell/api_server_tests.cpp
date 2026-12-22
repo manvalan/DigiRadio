@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6C11-4B10-A173-E9FF
+// uses-cert: stamp-file GOLD BEA2-39FD-AB55-21AF
 /// @file
 /// ApiServer over the fake HTTP seam.
 #include <gtest/gtest.h>
@@ -88,6 +88,10 @@ using net_shell_test::kWifiProvisionFake;
 using net_shell_test::kWifiResetFake;
 using net_shell_test::kBassFake;
 using net_shell_test::kBeepFake;
+using net_shell_test::kBtCodecFake;
+using net_shell_test::kBtPairedFake;
+using net_shell_test::kBtSpeakerFake;
+using net_shell_test::kBtStatusFake;
 using net_shell_test::kResetSoundFake;
 using net_shell_test::kStereoFake;
 using net_shell_test::kLevelsFake;
@@ -132,7 +136,7 @@ protected:
 };
 
 /// The server over one fake endpoint per endpoint reference.
-// uses-cert: stamp GOLD E7A8-1565-3B07-4CED
+// uses-cert: stamp GOLD 03EA-377F-D84B-2921
 struct MappingRig {
     FakeEspHttpApi http;
     std::array<FakeEndpoint, kFakeCount> fakes;
@@ -157,7 +161,9 @@ struct MappingRig {
                  fakes[kPresetSaveFake], fakes[kPresetEraseFake],
                  fakes[kPresetDefaultsFake]},
                 {fakes[kEspI2sQueryFake], fakes[kEspI2sOnFake],
-                 fakes[kEspI2sOffFake]}},
+                 fakes[kEspI2sOffFake]},
+                {fakes[kBtStatusFake], fakes[kBtPairedFake],
+                 fakes[kBtCodecFake], fakes[kBtSpeakerFake]}},
                {fakes[kListFake], fakes[kRemoveFake],
                 fakes[kReorderFake], fakes[kResetFake], fakes[kTuneFake]},
                fakes[kDiagFake],
@@ -449,6 +455,24 @@ TEST_F(ApiServerTest, TheWifiScanRunsOnTheLongWorker)
     ASSERT_EQ(long_.deferring.held.size(), 1U);
     EXPECT_TRUE(long_.deferring.held.front().answer.has_value());
     EXPECT_TRUE(server_.isServing());
+}
+
+// uses-cert: stamp GOLD EEB4-9491-759C-77E3
+TEST_F(ApiServerTest, TheBluetoothQueriesAreServedUnderTheLegacyPaths)
+{
+    ASSERT_TRUE(server_.start().has_value());
+
+    for (const char* path :
+         {"/api/bluetooth/status", "/api/bluetooth/paired",
+          "/api/bluetooth/a2dp-codec", "/api/bluetooth/speaker"}) {
+        FakeHttpExchange exchange{std::string()};
+        static_cast<void>(
+            http_.deliver(HttpMethod::Get, path, exchange));
+        EXPECT_EQ(exchange.state.replyStatus, boot::kHttpStatusOk) << path;
+    }
+    EXPECT_EQ(endpoints_.audio.bluetooth.state.reads,
+              net_shell_test::kBtStateQueries);
+    EXPECT_EQ(endpoints_.audio.bluetooth.store.reads, 1U);
 }
 
 // uses-cert: stamp GOLD E0B8-B12B-AD86-0FD7

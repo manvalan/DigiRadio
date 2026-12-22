@@ -1326,10 +1326,14 @@ add_library(net_api
   ../components/net_api/src/preset_endpoints.cpp
   ../components/net_api/src/dsp_bridge_endpoint.cpp
   ../components/net_api/src/esp_i2s_codec.cpp
-  ../components/net_api/src/esp_i2s_endpoints.cpp)
+  ../components/net_api/src/esp_i2s_endpoints.cpp
+  ../components/net_api/src/bluetooth_views.cpp
+  ../components/net_api/src/bluetooth_answers.cpp
+  ../components/net_api/src/bluetooth_codec.cpp
+  ../components/net_api/src/bluetooth_query_endpoints.cpp)
 target_include_directories(net_api PUBLIC ../components/net_api/include)
 target_link_libraries(net_api PUBLIC commands core boot_core svc_stations svc_clock
-  power_core dsp_core)
+  power_core dsp_core bt1058)
 
 add_executable(json_reader_parse_tests net_api/json_reader_parse_tests.cpp)
 target_link_libraries(json_reader_parse_tests PRIVATE net_api GTest::gtest_main)
@@ -1531,6 +1535,10 @@ add_test(NAME endpoint_route_limit_tests COMMAND endpoint_route_limit_tests)
 add_executable(analog_endpoint_tests net_api/analog_endpoint_tests.cpp)
 target_link_libraries(analog_endpoint_tests PRIVATE net_api GTest::gtest_main)
 add_test(NAME analog_endpoint_tests COMMAND analog_endpoint_tests)
+
+add_executable(bluetooth_query_tests net_api/bluetooth_query_tests.cpp)
+target_link_libraries(bluetooth_query_tests PRIVATE net_api GTest::gtest_main)
+add_test(NAME bluetooth_query_tests COMMAND bluetooth_query_tests)
 
 add_executable(wifi_endpoint_tests net_api/wifi_endpoint_tests.cpp)
 target_link_libraries(wifi_endpoint_tests PRIVATE net_api GTest::gtest_main)

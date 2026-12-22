@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7C3A-3EFE-1F65-18F1
+// uses-cert: stamp-file GOLD E5FB-8EF0-E7CE-03B5
 /// @file
 /// Registers the application API on the HTTP server of the boot path.
 ///
@@ -183,8 +183,21 @@ struct EspI2sApiEndpoints {
     boot::IEndpoint& off;
 };
 
-/// The endpoints of the sound and of the DSP.
-// uses-cert: stamp GOLD 49D0-3254-3E64-980C
+/// The endpoints of the Bluetooth rows.
+// uses-cert: stamp GOLD FE8C-7253-6EC3-53AF
+struct BluetoothApiEndpoints {
+    /// GET the state of the module.
+    boot::IEndpoint& status;
+    /// GET the paired devices.
+    boot::IEndpoint& paired;
+    /// GET the codec.
+    boot::IEndpoint& codec;
+    /// GET the saved speaker.
+    boot::IEndpoint& speaker;
+};
+
+/// The endpoints of the sound, of the DSP and of the Bluetooth output.
+// uses-cert: stamp GOLD AC5B-78F4-09C2-3CD3
 struct AudioApiEndpoints {
     /// GET and PUT of the audio profile.
     boot::IEndpoint& profile;
@@ -196,6 +209,8 @@ struct AudioApiEndpoints {
     PresetApiEndpoints presets;
     /// The board option.
     EspI2sApiEndpoints espI2s;
+    /// The Bluetooth module.
+    BluetoothApiEndpoints bluetooth;
 };
 
 /// The endpoints of the application API, grouped by topic.
