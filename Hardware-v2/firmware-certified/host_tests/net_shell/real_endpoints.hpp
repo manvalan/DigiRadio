@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2E3B-57FF-B6A2-CCE0
+// uses-cert: stamp-file GOLD C5D0-CE38-A586-2475
 /// @file
 /// Every real endpoint of net_api over its fake port, as the ApiServer tests
 /// compose them.
@@ -465,7 +465,7 @@ struct LongSide {
 };
 
 /// Every real endpoint over its fake port.
-// uses-cert: stamp GOLD 7E12-A72C-010B-5447
+// uses-cert: stamp GOLD F997-E6A9-C24A-5FAB
 struct RealEndpoints {
     Ports ports;
     TunerSide tuner{ports};
@@ -486,7 +486,7 @@ struct RealEndpoints {
     }
 
     /// The references the server takes.
-    // uses-cert: stamp GOLD 5B0B-E58D-7C80-7992
+    // uses-cert: stamp GOLD 18D7-D117-DF86-816D
     net_shell::ApiEndpoints all()
     {
         return {{tuner.status, tuner.services, tuner.tune, tuner.play,
@@ -502,7 +502,8 @@ struct RealEndpoints {
                  analog.autoOff},
                 {extended.wifi.provision, extended.wifi.reset,
                  extended.system.safe, extended.system.power,
-                 extended.battery.yes, extended.battery.no},
+                 extended.battery.yes, extended.battery.no,
+                 std::as_bytes(std::span{kFakePage})},
                 {extended.timer.sleepTimer, extended.timer.alarms,
                  extended.timer.alarmRefusal, extended.timer.clock.api}};
     }

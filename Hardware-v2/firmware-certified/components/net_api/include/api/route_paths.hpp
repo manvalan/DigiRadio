@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 42E2-DD95-3ED2-89A0
+// uses-cert: stamp-file GOLD A454-192F-0F68-5AD7
 /// @file
 /// Paths of the application API and the sizes of its route tables.
 #pragma once
@@ -87,6 +87,9 @@ constexpr char kClockPath[] = "/api/clock";
 
 /// Searches one station.
 constexpr char kTunerScanPath[] = "/api/tuner/scan";
+
+/// The page of the board, for a browser.
+constexpr char kPagePath[] = "/";
 
 /// Lists the stations of a band.
 constexpr char kTunerFullScanPath[] = "/api/tuner/scan/full";
@@ -241,6 +244,9 @@ constexpr std::size_t kBluetoothRouteCount = 11;
 /// Rows of the routes that send a binary body in blocks.
 constexpr std::size_t kSlideRouteCount = 1;
 
+/// Rows of the routes that send the page of the board.
+constexpr std::size_t kPageRouteCount = 1;
+
 /// Rows of the routes completed by the long worker.
 constexpr std::size_t kLongRouteCount = 11;
 
@@ -253,6 +259,7 @@ constexpr std::size_t kEndpointRouteCount =
 
 /// Rows of all the route tables. The HTTP server keeps one slot for each.
 constexpr std::size_t kApiRouteCount =
-    kEndpointRouteCount + kSlideRouteCount + kLongRouteCount;
+    kEndpointRouteCount + kSlideRouteCount + kPageRouteCount +
+    kLongRouteCount;
 
 }  // namespace api

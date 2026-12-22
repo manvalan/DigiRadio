@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DB6E-90B3-993E-CD7D
+// uses-cert: stamp-file GOLD 007A-10B8-F2AA-B12E
 /// @file
 /// ApiServer over the fake HTTP seam.
 #include <gtest/gtest.h>
@@ -6,6 +6,7 @@
 #include <array>
 #include <cstddef>
 #include <string>
+#include <string_view>
 
 #include "api/analog_endpoints.hpp"
 #include "api_test_constants.hpp"
@@ -146,7 +147,7 @@ protected:
 };
 
 /// The server over one fake endpoint per endpoint reference.
-// uses-cert: stamp GOLD 8AC9-ED1C-3AEF-644C
+// uses-cert: stamp GOLD 4E66-BFFE-CE21-3CA7
 struct MappingRig {
     FakeEspHttpApi http;
     std::array<FakeEndpoint, kFakeCount> fakes;
@@ -184,7 +185,8 @@ struct MappingRig {
                 fakes[kAnalogAutoOffFake]},
                {fakes[kWifiProvisionFake], fakes[kWifiResetFake],
                 fakes[kSafeFake], fakes[kPowerFake],
-                fakes[kBatteryYesFake], fakes[kBatteryNoFake]},
+                fakes[kBatteryYesFake], fakes[kBatteryNoFake],
+                std::as_bytes(std::span{net_shell_test::kFakePage})},
                {fakes[kSleepFake], fakes[kAlarmsFake],
                 fakes[kAlarmsRefusalFake], fakes[kClockFake]}},
         longSide.parts(longs[kWifiScanLong],
@@ -225,13 +227,17 @@ TEST_F(ApiServerTest, RegistersEveryRowWithItsPathAndMethod)
     }
 }
 
-// uses-cert: stamp GOLD FCFC-0C4D-6CBC-FCCF
+// uses-cert: stamp GOLD 8574-E7FB-E872-EB73
 TEST_F(ApiServerTest, EveryRouteAsksTheGateAboutItsRowCommand)
 {
     ASSERT_TRUE(server_.start().has_value());
     endpoints_.ports.gate.answer = commands::Verdict::Denied;
 
     for (const api::ApiRoute& route : api::kApiRouteTable) {
+        // The page is public: it reads no state and asks no gate.
+        if (std::string_view(route.path) == api::kPagePath) {
+            continue;
+        }
         EXPECT_EQ(send(route, ""), boot::kHttpStatusForbidden) << route.path;
         EXPECT_EQ(endpoints_.ports.gate.asked, route.command) << route.path;
     }

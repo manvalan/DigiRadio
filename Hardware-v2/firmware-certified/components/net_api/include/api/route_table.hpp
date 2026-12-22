@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7759-98CA-4A78-C61A
+// uses-cert: stamp-file GOLD F627-6B93-12A9-886C
 /// @file
 /// The routes of the application API: path, method and the command each one
 /// needs. The static checks keep a GET from ever changing state.
@@ -195,6 +195,12 @@ constexpr std::array<ApiRoute, kSlideRouteCount> kSlideRoutes{{
      commands::CommandId::RadioRead},
 }};
 
+/// The page of the board; its own handler serves it and asks no gate, so
+/// its row names the read-only status command.
+constexpr std::array<ApiRoute, kPageRouteCount> kPageRoutes{{
+    {kPagePath, boot::HttpMethod::Get, commands::CommandId::Status},
+}};
+
 /// The routes completed by the long worker.
 constexpr std::array<ApiRoute, kLongRouteCount> kLongRoutes{{
     {kWifiScanPath, boot::HttpMethod::Post,
@@ -238,7 +244,7 @@ constexpr std::array<Row, (Sizes + ...)> joinRows(
 constexpr std::array<ApiRoute, kApiRouteCount> kApiRouteTable = joinRows(
     kTunerRoutes, kAudioRoutes, kStationRoutes, kDiagRoutes, kAnalogRoutes,
     kSystemRoutes, kTimerRoutes, kRadioRoutes, kDspRoutes,
-    kBluetoothRoutes, kSlideRoutes, kLongRoutes);
+    kBluetoothRoutes, kSlideRoutes, kPageRoutes, kLongRoutes);
 
 /// True when every GET row has a command that changes nothing. A command
 /// missing from the registry counts as changing something.

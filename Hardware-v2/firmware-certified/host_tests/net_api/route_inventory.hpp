@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FBC9-BA98-278F-0932
+// uses-cert: stamp-file GOLD F18B-B230-120F-BF37
 /// @file
 /// The routes of the legacy contract listed in section 1.2 of the plan of
 /// the extended API, and the ones this release leaves out. Data only.
@@ -20,8 +20,6 @@ enum class LeftOutReason {
     NextRelease,
     /// Removed by a rule of the plan, for good.
     AbsentByRule,
-    /// Planned for this release, not written yet.
-    NotBuiltYet,
 };
 
 /// One route as a client asks it.
@@ -113,11 +111,10 @@ constexpr auto kLegacyRoutes = std::to_array<LegacyRoute>({
     {HttpMethod::Put, "/api/stream/phone"},
 });
 
-/// The rows nothing serves; each one answers 404. "/" is the page of
-/// step 9.X9; confirm is difference D1; the DSP program is step 9.X27; web
-/// radio and phone audio are steps 9.X33 and 9.X34.
+/// The rows nothing serves; each one answers 404. Confirm is difference
+/// D1; the DSP program is step 9.X27; web radio and phone audio are steps
+/// 9.X33 and 9.X34.
 constexpr auto kLeftOutRoutes = std::to_array<LeftOutRoute>({
-    {{HttpMethod::Get, "/"}, LeftOutReason::NotBuiltYet},
     {{HttpMethod::Get, "/api/system/confirm"}, LeftOutReason::AbsentByRule},
     {{HttpMethod::Post, "/api/system/confirm"}, LeftOutReason::AbsentByRule},
     {{HttpMethod::Post, "/api/dsp/program"}, LeftOutReason::NextRelease},

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 71CE-1B6A-D7EF-47F2
+// uses-cert: stamp-file GOLD 1EE0-8184-F6F6-90AE
 /// @file
 /// GET /: a small fake page, sent with its type and its encoding.
 
@@ -8,7 +8,7 @@
 #include <string>
 #include <vector>
 
-#include "api/api_constants.hpp"
+#include "api/route_table.hpp"
 #include "boot/http_constants.hpp"
 #include "fake_esp_http_api.hpp"
 #include "net_shell/static_page_route.hpp"
@@ -74,12 +74,12 @@ TEST(StaticPageRoute, ABlockThatCannotBeSentEndsNothing)
     EXPECT_FALSE(rig.route.served());
 }
 
-// uses-cert: stamp GOLD AAFA-7B19-BB41-5031
-TEST(StaticPageRoute, ABodyOverTheDefaultLimitIsRefused)
+// uses-cert: stamp GOLD 315D-84AF-BED1-F677
+TEST(StaticPageRoute, ABodyOverTheLimitOfTheRowIsRefused)
 {
     net_shell::StaticPageRoute route{{}};
     FakeHttpExchange exchange{
-        std::string(api::kDefaultBodyBytes.value() + 1, ' ')};
+        std::string(api::kPageRoutes.front().maxBody.value() + 1, ' ')};
 
     route.onRequest(exchange);
 

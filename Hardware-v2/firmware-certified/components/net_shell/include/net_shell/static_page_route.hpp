@@ -14,7 +14,7 @@ namespace net_shell {
 /// Sends a gzip page held in memory, byte for byte, as a chunked answer on
 /// the server task. It reads and changes no state of the board, so it asks
 /// no command gate.
-// uses-cert: stamp GOLD 6128-A31C-B596-4195
+// uses-cert: stamp GOLD 51AA-7448-41E3-ECDB
 class StaticPageRoute final : public boot_shell::IEspHttpHandler {
 public:
     /// Serves the page, whose bytes must outlive the route.

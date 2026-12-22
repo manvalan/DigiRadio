@@ -1660,6 +1660,13 @@ target_link_libraries(bluetooth_server_tests PRIVATE net_shell_logic
   boot_shell_fakes GTest::gtest_main)
 add_test(NAME bluetooth_server_tests COMMAND bluetooth_server_tests)
 
+add_executable(page_server_tests net_shell/page_server_tests.cpp)
+target_include_directories(page_server_tests PRIVATE net_api boot_shell
+  power_core boot_core)
+target_link_libraries(page_server_tests PRIVATE net_shell_logic
+  boot_shell_fakes GTest::gtest_main)
+add_test(NAME page_server_tests COMMAND page_server_tests)
+
 add_executable(long_route_tests net_shell/long_route_tests.cpp)
 target_include_directories(long_route_tests PRIVATE boot_shell)
 target_link_libraries(long_route_tests PRIVATE net_shell_logic

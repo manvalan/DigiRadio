@@ -1,10 +1,10 @@
-// uses-cert: stamp-file GOLD 9CBC-35E7-E57E-BFB5
+// uses-cert: stamp-file GOLD 2A55-9E76-6D8A-2D27
 /// @file
 /// The page route: the body limit, the type, the encoding and the blocks.
 
 #include "net_shell/static_page_route.hpp"
 
-#include "api/api_constants.hpp"
+#include "api/route_table.hpp"
 #include "boot/byte_size.hpp"
 #include "boot_shell/content_constants.hpp"
 #include "boot_shell/http_answer.hpp"
@@ -13,11 +13,11 @@
 
 namespace net_shell {
 
-// uses-cert: stamp GOLD 1223-6D15-0670-2ECA
+// uses-cert: stamp GOLD 7590-8639-E45D-6CB2
 void StaticPageRoute::onRequest(boot_shell::IEspHttpExchange& exchange)
 {
     const bool tooLong = boot::byteSize(exchange.contentLength()) >
-                         api::kDefaultBodyBytes;
+                         api::kPageRoutes.front().maxBody;
     const bool sent =
         tooLong ? boot_shell::sendAnswer(
                       exchange, {boot::HttpStatus::PayloadTooLarge,
