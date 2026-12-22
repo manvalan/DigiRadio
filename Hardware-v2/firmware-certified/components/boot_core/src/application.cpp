@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1905-EBA3-3545-A1E9
+// uses-cert: stamp-file GOLD 7774-1E44-A4A7-4135
 /// @file
 /// Start order of the boot path, in the order the boot must follow.
 
@@ -166,7 +166,7 @@ void Application::connectWifi()
 /// Without credentials the rule looks at the BLE; its verdict is acted on
 /// until the safe slot has been asked for, or found missing, once. A failure
 /// is tried again at the next period.
-// uses-cert: stamp GOLD E31B-DF4E-B586-2819
+// uses-cert: stamp GOLD 05C2-6FBA-8EFB-62DC
 std::expected<void, BootError> Application::superviseCredentials(
     core::Instant<core::ms> now)
 {
@@ -174,8 +174,8 @@ std::expected<void, BootError> Application::superviseCredentials(
     if (leftForSafe_ || presence == CredentialPresence::Present) {
         return {};
     }
-    noCredentials_.observe(presence, services_.health.report().radio.ble,
-                           now);
+    const RadioHealth radio = services_.health.report().radio;
+    noCredentials_.observe(presence, radio.ble, radio.bleFailuresInARow, now);
     if (noCredentials_.verdict() == NoCredentialsVerdict::Stay) {
         return {};
     }

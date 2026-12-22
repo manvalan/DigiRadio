@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F30E-1D74-E834-4F43
+// uses-cert: stamp-file GOLD C89A-E3B0-168F-CA14
 /// @file
 /// Service of the maintenance BLE: starts the link when a password is stored
 /// and follows the Wi-Fi link with the advertising.
@@ -11,6 +11,7 @@
 
 #include "ble_maint/advertising_policy.hpp"
 #include "ble_maint/ble_transport.hpp"
+#include "ble_maint/check_schedule.hpp"
 #include "ble_maint/password_store.hpp"
 #include "ble_maint/session_gate.hpp"
 #include "boot/ble_status.hpp"
@@ -41,8 +42,11 @@ using BleState = boot::BleStatus;
 /// again for a password every kBleRecheck, so that setting the password
 /// over Wi-Fi opens it without a restart; while it runs, the same check
 /// restarts the transport when the record has changed. The advertising is off
-/// while the session gate makes the clients wait.
-// uses-cert: stamp GOLD 99F4-FCB8-7F5F-1F57
+/// while the session gate makes the clients wait. A stack that fails to start
+/// or to advertise is published as TransportFailed, stopped, and tried again
+/// after a growing wait. The failures in a row are counted in the status cell,
+/// until the stack advertises again.
+// uses-cert: stamp GOLD 690B-4038-05A6-F891
 class BleService final : public core::IPeriodic {
 public:
     /// Works with the given parts.
@@ -59,20 +63,22 @@ public:
     void shutdown();
 
 private:
-    [[nodiscard]] bool isCheckDue(core::Instant<core::ms> now) const noexcept;
     void checkRecord(core::Instant<core::ms> now);
-    void startTransport(const PasswordRecord& record);
+    void startTransport(const PasswordRecord& record,
+                        core::Instant<core::ms> now);
     void followRecord(const std::expected<std::optional<PasswordRecord>,
-                                          StoreError>& loaded);
+                                          StoreError>& loaded,
+                      core::Instant<core::ms> now);
+    void failStack(core::Instant<core::ms> now);
     void noteMiss(BleState reason);
     void setState(BleState state);
-    void refreshAdvertising();
+    void refreshAdvertising(core::Instant<core::ms> now);
     [[nodiscard]] AdvertisingMode wantedMode() const;
 
     BleServiceParts parts_;
     AdvertisingPolicy policy_;
     BleState state_ = BleState::NotStarted;
-    core::Instant<core::ms> lastCheck_{core::Delay<core::ms>{0}};
+    CheckSchedule schedule_;
     std::optional<AdvertisingMode> lastMode_;
     std::vector<std::uint8_t> startedRecord_;
     std::uint32_t misses_ = 0;

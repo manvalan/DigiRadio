@@ -472,6 +472,7 @@ add_library(ble_maint
   ../components/ble_maint/src/wifi_set_endpoint.cpp
   ../components/ble_maint/src/error_response.cpp
   ../components/ble_maint/src/ble_service.cpp
+  ../components/ble_maint/src/check_schedule.cpp
   ../components/ble_maint/src/session_gate.cpp
   ../components/ble_maint/src/ble_password_endpoint.cpp
   ../components/ble_maint/src/compact_status.cpp

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0F3C-9777-7202-9212
+// uses-cert: stamp-file GOLD D064-CEFE-2966-EE40
 /// @file
 /// Host tests of the start order: record the boot first, read the recovery
 /// button, apply the guard, connect, serve, and confirm only after the window.
@@ -223,16 +223,17 @@ TEST_F(ApplicationTest, StackStartsOnceBeforeTheStation)
 }
 
 /// A board without credentials, whose BLE is in the given state.
-// uses-cert: stamp GOLD 8B91-F4FC-B342-8824
+// uses-cert: stamp GOLD 50B3-6DAF-A2B8-0BF8
 class NoCredentialsBootTest : public ApplicationTest {
 protected:
     /// Removes the credentials and shows the BLE state on the health card.
-    // uses-cert: stamp GOLD 3679-058B-32C0-401B
-    void arrange(boot::BleStatus ble)
+    // uses-cert: stamp GOLD 93E8-51CE-1221-E958
+    void arrange(boot::BleStatus ble, boot::BleFailureCount failures = 0)
     {
         network_.credentials.setMissing();
         boot::HealthReport report = healthAt(core::Delay<core::ms>{0});
         report.radio.ble = ble;
+        report.radio.bleFailuresInARow = failures;
         health_.setReport(report);
     }
 };
@@ -272,6 +273,22 @@ TEST_F(NoCredentialsBootTest, RunningBleKeepsTheBoard)
     static_cast<void>(app.startOrder());
     static_cast<void>(app.confirmTick(at(boot::kNoCredentialsSafeDelay)));
     EXPECT_EQ(log_.countOf("control.restart"), 0U);
+}
+
+/// Past the delay, a stack still being retried keeps the board; the third
+/// failure in a row sends it to safe.
+// uses-cert: stamp GOLD 5CBC-7C77-DB79-26FC
+TEST_F(NoCredentialsBootTest, FailedStackLeavesOnlyAtTheThirdFailure)
+{
+    constexpr auto down = boot_test::kExpectedBleDownAfterFailures;
+    arrange(boot::BleStatus::TransportFailed, down - 1);
+    auto app = application();
+    static_cast<void>(app.startOrder());
+    static_cast<void>(app.confirmTick(at(boot::kNoCredentialsSafeDelay)));
+    EXPECT_EQ(log_.countOf("control.restart"), 0U);
+    arrange(boot::BleStatus::TransportFailed, down);
+    static_cast<void>(app.confirmTick(at(boot::kNoCredentialsSafeDelay)));
+    EXPECT_EQ(log_.countOf("control.restart"), 1U);
 }
 
 /// With the safe image running there is nowhere to go.

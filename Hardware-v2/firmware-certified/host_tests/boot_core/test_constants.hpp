@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AE30-7A4D-C5B4-7AD7
+// uses-cert: stamp-file GOLD 3470-C7F1-C843-9191
 /// @file
 /// Constants used only by the host tests of the boot core.
 #pragma once
@@ -73,6 +73,9 @@ constexpr core::Delay<core::ms> kTenMinutesMs{600000};
 
 /// Hours a board without consent or with a failed check is left running.
 constexpr std::int64_t kManyHours = 5;
+
+/// Failures in a row after which a failed BLE stack counts as down.
+constexpr std::uint32_t kExpectedBleDownAfterFailures = 3;
 
 /// Tasks the Architect wants the heartbeat table to hold.
 constexpr std::size_t kExpectedSupervisedTasks = 10;

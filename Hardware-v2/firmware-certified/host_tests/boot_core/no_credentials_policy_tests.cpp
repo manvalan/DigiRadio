@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 799A-0C8B-E98D-45A2
+// uses-cert: stamp-file GOLD 5508-9A8B-A414-E92C
 /// @file
 /// Host tests of the rule of a board without Wi-Fi credentials.
 
@@ -27,16 +27,30 @@ constexpr core::Delay<core::ms> kHoursLater{
 /// The states of the BLE that offer no way in.
 constexpr BleStatus kNoWayStates[] = {
     BleStatus::NoPassword, BleStatus::RecordCorrupt,
-    BleStatus::StoreUnreadable, BleStatus::TransportFailed,
-    BleStatus::Stopped};
+    BleStatus::StoreUnreadable, BleStatus::Stopped};
+
+/// No failed attempt to bring up the stack.
+constexpr boot::BleFailureCount kNoFailure = 0;
+
+/// Verdict of a fresh policy, without credentials, on a stack that failed the
+/// given number of times in a row.
+// uses-cert: stamp GOLD 2114-230D-5E3F-69FB
+NoCredentialsVerdict verdictOnFailedStack(boot::BleFailureCount failures,
+                                          core::Delay<core::ms> now)
+{
+    boot::NoCredentialsPolicy policy{at(core::Delay<core::ms>{0})};
+    policy.observe(CredentialPresence::Missing, BleStatus::TransportFailed,
+                   failures, at(now));
+    return policy.verdict();
+}
 
 /// Verdict of a fresh policy after one look at the board.
-// uses-cert: stamp GOLD 3B07-0493-176D-9861
+// uses-cert: stamp GOLD 05C1-F065-746F-5E0A
 NoCredentialsVerdict verdictAfter(CredentialPresence presence, BleStatus ble,
                                   core::Delay<core::ms> now)
 {
     boot::NoCredentialsPolicy policy{at(core::Delay<core::ms>{0})};
-    policy.observe(presence, ble, at(now));
+    policy.observe(presence, ble, kNoFailure, at(now));
     return policy.verdict();
 }
 
@@ -101,8 +115,39 @@ TEST(NoCredentialsPolicy, NoWayGoesToSafeAtTheDelay)
     }
 }
 
+/// One or two failed attempts are still being retried: the board stays, at
+/// the delay and hours later.
+// uses-cert: stamp GOLD A994-98A0-58E0-C06F
+TEST(NoCredentialsPolicy, RetriedStackStays)
+{
+    for (boot::BleFailureCount failures = 1;
+         failures < boot_test::kExpectedBleDownAfterFailures; ++failures) {
+        EXPECT_EQ(verdictOnFailedStack(failures,
+                                       boot::kNoCredentialsSafeDelay),
+                  NoCredentialsVerdict::Stay);
+        EXPECT_EQ(verdictOnFailedStack(failures, kHoursLater),
+                  NoCredentialsVerdict::Stay);
+    }
+}
+
+/// From the third failure in a row the stack is down: the board leaves at the
+/// delay.
+// uses-cert: stamp GOLD ABC2-8D8D-83A9-F73C
+TEST(NoCredentialsPolicy, StackDownGoesToSafeAtTheDelay)
+{
+    constexpr auto down = boot_test::kExpectedBleDownAfterFailures;
+    EXPECT_EQ(boot::kBleDownAfterFailures, down);
+    EXPECT_EQ(verdictOnFailedStack(down, boot::kNoCredentialsSafeDelay -
+                                             core::Delay<core::ms>{1}),
+              NoCredentialsVerdict::Stay);
+    EXPECT_EQ(verdictOnFailedStack(down, boot::kNoCredentialsSafeDelay),
+              NoCredentialsVerdict::GoToSafe);
+    EXPECT_EQ(verdictOnFailedStack(down + 1, kHoursLater),
+              NoCredentialsVerdict::GoToSafe);
+}
+
 /// The delay is measured across 2^32 ms, where a 32-bit uptime would wrap.
-// uses-cert: stamp GOLD 1B53-BFB5-09FB-6AB4
+// uses-cert: stamp GOLD 63BA-30BD-2314-9A9F
 TEST(NoCredentialsPolicy, DelayHoldsPastThirtyTwoBits)
 {
     const auto start = at(core::Delay<core::ms>{
@@ -111,21 +156,22 @@ TEST(NoCredentialsPolicy, DelayHoldsPastThirtyTwoBits)
     ASSERT_GT(due, start);
     boot::NoCredentialsPolicy policy{start};
     policy.observe(CredentialPresence::Missing, BleStatus::NoPassword,
-                   due - core::Delay<core::ms>{1});
+                   kNoFailure, due - core::Delay<core::ms>{1});
     EXPECT_EQ(policy.verdict(), NoCredentialsVerdict::Stay);
-    policy.observe(CredentialPresence::Missing, BleStatus::NoPassword, due);
+    policy.observe(CredentialPresence::Missing, BleStatus::NoPassword,
+                   kNoFailure, due);
     EXPECT_EQ(policy.verdict(), NoCredentialsVerdict::GoToSafe);
 }
 
 /// The decision is not taken back.
-// uses-cert: stamp GOLD 70B0-050E-4E04-C761
+// uses-cert: stamp GOLD 433B-73E4-0AF9-12A9
 TEST(NoCredentialsPolicy, GoToSafeStays)
 {
     boot::NoCredentialsPolicy policy{at(core::Delay<core::ms>{0})};
     policy.observe(CredentialPresence::Missing, BleStatus::NoPassword,
-                   at(boot::kNoCredentialsSafeDelay));
+                   kNoFailure, at(boot::kNoCredentialsSafeDelay));
     policy.observe(CredentialPresence::Present, BleStatus::Running,
-                   at(core::Delay<core::ms>{0}));
+                   kNoFailure, at(core::Delay<core::ms>{0}));
     EXPECT_EQ(policy.verdict(), NoCredentialsVerdict::GoToSafe);
 }
 
