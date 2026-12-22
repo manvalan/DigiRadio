@@ -1,10 +1,16 @@
-// uses-cert: stamp-file GOLD 091C-98A1-F17F-9AFB
+// uses-cert: stamp-file GOLD E90B-E6FB-7669-DBE3
 /// @file
 /// Values used by the tests of the alarms.
 #pragma once
 
+#include "core/quantity.hpp"
+#include <array>
 #include <cstddef>
 #include <cstdint>
+
+#include "svc/alarm_types.hpp"
+#include "svc/local_time.hpp"
+#include "svc/minute_unit.hpp"
 
 namespace alarm_test {
 
@@ -21,38 +27,47 @@ inline constexpr int kDaysAboveRange = 0x80;
 inline constexpr int kHour = 7;
 inline constexpr int kMinute = 30;
 
-inline constexpr std::uint32_t kFmKhz = 100300;
-inline constexpr std::uint32_t kFmOffRasterKhz = 100325;
+inline constexpr core::Frequency<core::kHz> kFmKhz{100300};
+inline constexpr core::Frequency<core::kHz> kFmOffRasterKhz{100325};
 inline constexpr std::uint8_t kDabIndex = 12;
 inline constexpr std::uint8_t kDabIndexAboveRange = 38;
 
-inline constexpr int kLowestVolumeDb = -80;
-inline constexpr int kVolumeBelowRangeDb = -81;
-inline constexpr int kLongestMinutes = 720;
-inline constexpr int kMinutesAboveRange = 721;
-inline constexpr int kLongestFadeSeconds = 300;
-inline constexpr int kFadeAboveRangeSeconds = 301;
+inline constexpr core::Level<core::ddB> kLowestVolume{-800};
+inline constexpr core::Level<core::ddB> kVolumeBelowRange{-801};
+inline constexpr core::Level<core::ddB> kLoudestVolume{120};
+inline constexpr core::Level<core::ddB> kVolumeAboveRange{121};
+inline constexpr core::Level<core::ddB> kTenthsVolume{-125};
+inline constexpr core::Delay<svc::minute> kNoDuration{0};
+inline constexpr core::Delay<svc::minute> kNegativeDuration{-1};
+inline constexpr core::Delay<svc::minute> kOneMinute{1};
+inline constexpr core::Delay<svc::minute> kLongestMinutes{720};
+inline constexpr core::Delay<svc::minute> kMinutesAboveRange{721};
+inline constexpr core::Delay<core::s> kNoFade{0};
+inline constexpr core::Delay<core::s> kNegativeFade{-1};
+inline constexpr core::Delay<core::s> kTwoSeconds{2};
+inline constexpr core::Delay<core::s> kLongestFadeSeconds{300};
+inline constexpr core::Delay<core::s> kFadeAboveRangeSeconds{301};
 
-inline constexpr std::uint8_t kSaturday = 5;
-inline constexpr std::uint8_t kSunday = 6;
+inline constexpr svc::Weekday kSaturday = svc::Weekday::Saturday;
+inline constexpr svc::Weekday kSunday = svc::Weekday::Sunday;
 inline constexpr int kMondayAndSunday = 0x41;
-inline constexpr std::uint32_t kDayMinutes = 1440;
-inline constexpr std::uint32_t kWeekMinutes = 10080;
+inline constexpr core::Delay<svc::minute> kDayMinutes{1440};
+inline constexpr core::Delay<svc::minute> kWeekMinutes{10080};
 /// From Sunday 23:59 to Monday kHour:kMinute.
-inline constexpr std::uint32_t kMinutesFromSundayEnd = 451;
+inline constexpr core::Delay<svc::minute> kMinutesFromSundayEnd{451};
 
 inline constexpr std::size_t kCapacity = 8;
 
 inline constexpr int kSundayOnly = 0x40;
 /// From 01:01 to 02:00.
-inline constexpr std::uint32_t kMinutesToNextHour = 59;
+inline constexpr core::Delay<svc::minute> kMinutesToNextHour{59};
 
 inline constexpr std::uint32_t kServiceId = 0x5201;
-/// Header, two records of 30 bytes and the CRC-32.
-inline constexpr std::size_t kTwoAlarmBytes = 66;
+/// Header, two records of 31 bytes and the CRC-32.
+inline constexpr std::size_t kTwoAlarmBytes = 68;
 inline constexpr std::size_t kChecksumBytes = 4;
 
-inline constexpr std::size_t kRecordBytes = 30;
+inline constexpr std::size_t kRecordBytes = 31;
 
 /// Offsets in the blob of fields of the first record.
 inline constexpr std::size_t kActionAt = 2;
@@ -61,20 +76,63 @@ inline constexpr std::size_t kHasStationAt = 7;
 inline constexpr std::size_t kSidFlagAt = 13;
 
 /// Offsets in the blob of fields of the second record, a DAB alarm.
-inline constexpr std::size_t kSecondHourAt = 34;
-inline constexpr std::size_t kSecondDaysAt = 36;
-inline constexpr std::size_t kSecondBandAt = 38;
-inline constexpr std::size_t kSecondDabIndexAt = 39;
+inline constexpr std::size_t kSecondHourAt = 35;
+inline constexpr std::size_t kSecondDaysAt = 37;
+inline constexpr std::size_t kSecondBandAt = 39;
+inline constexpr std::size_t kSecondDabIndexAt = 40;
+
+/// The versions of the stored alarms: the one written, the old one and one
+/// that does not exist.
+inline constexpr std::uint8_t kWrittenVersion = 2;
+inline constexpr std::uint8_t kOldVersion = 1;
+inline constexpr std::uint8_t kFutureVersion = 3;
+
+/// The volume of the first record of the blob, two bytes.
+inline constexpr std::size_t kVolumeAt = 23;
+
+/// A blob of version 1 as a radio wrote it: one alarm, FM 100300 kHz,
+/// Monday 07:30, -20 dB, 60 minutes, fade-in 30 s.
+inline constexpr std::array<std::uint8_t, 36> kFirstVersionBlob{
+    0x01, 0x01, 0x00, 0x00, 0x07, 0x1E, 0x01, 0x01, 0x00, 0xCC, 0x87, 0x01,
+    0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xEC,
+    0x3C, 0x00, 0x00, 0x00, 0x1E, 0x00, 0x00, 0x00, 0x91, 0x7C, 0xF4, 0x85};
+
+/// Its duration and fade-in.
+inline constexpr core::Delay<svc::minute> kFirstVersionDuration{60};
+inline constexpr core::Delay<core::s> kFirstVersionFade{30};
+
+/// The volume of kFirstVersionBlob.
+inline constexpr core::Level<core::ddB> kFirstVersionVolume{-200};
 
 /// A ramp from -45 dB to -15 dB in 30 s: 1 dB each second.
-inline constexpr int kTargetDb = -15;
-inline constexpr int kRampStartDb = -45;
-inline constexpr std::uint32_t kRampMs = 30000;
-inline constexpr std::uint32_t kHalfRampMs = 15000;
-inline constexpr int kHalfRampDb = -30;
-inline constexpr int kLastStepDb = -16;
-inline constexpr std::uint32_t kRampStepMs = 100;
-inline constexpr std::uint32_t kLongestMs = 0xFFFFFFFF;
-inline constexpr int kBelowStartDb = -60;
+inline constexpr core::VolumeLevel kTargetDb =
+    core::VolumeLevel::fixed(core::Level<core::ddB>{-150});
+inline constexpr core::VolumeLevel kRampStartDb =
+    core::VolumeLevel::fixed(core::Level<core::ddB>{-450});
+inline constexpr svc::FadeIn kRamp =
+    svc::FadeIn::fixed(core::Delay<core::s>{30});
+inline constexpr core::Delay<core::ms> kRampMs{30000};
+inline constexpr core::Delay<core::ms> kHalfRampMs{15000};
+inline constexpr core::VolumeLevel kHalfRampDb =
+    core::VolumeLevel::fixed(core::Level<core::ddB>{-300});
+inline constexpr core::VolumeLevel kLastStepDb =
+    core::VolumeLevel::fixed(core::Level<core::ddB>{-160});
+inline constexpr core::Delay<core::ms> kRampStepMs{100};
+inline constexpr core::Delay<core::ms> kLongestMs{0xFFFFFFFF};
+inline constexpr core::VolumeLevel kBelowStartDb =
+    core::VolumeLevel::fixed(core::Level<core::ddB>{-600});
+/// The longest fade and its last millisecond.
+inline constexpr svc::FadeIn kLongestRamp =
+    svc::FadeIn::fixed(core::Delay<core::s>{300});
+inline constexpr core::Delay<core::ms> kLongestRampLastMs{299999};
+inline constexpr svc::FadeIn kNoRamp =
+    svc::FadeIn::fixed(core::Delay<core::s>{0});
+/// The loudest target and the level one step of the ramp below it.
+inline constexpr core::VolumeLevel kLoudestTarget =
+    core::VolumeLevel::fixed(core::Level<core::ddB>{120});
+inline constexpr core::VolumeLevel kFullVolume =
+    core::VolumeLevel::fixed(core::Level<core::ddB>{0});
+inline constexpr core::VolumeLevel kOneBelowFull =
+    core::VolumeLevel::fixed(core::Level<core::ddB>{-10});
 
 }  // namespace alarm_test

@@ -1,8 +1,9 @@
-// uses-cert: stamp-file GOLD 68A5-13F7-12A1-D146
+// uses-cert: stamp-file GOLD F289-1490-855F-8FBC
 /// @file
 /// The endpoints of the saved stations over a fake store.
 
 #include <array>
+#include <cstdint>
 #include <string>
 #include <string_view>
 
@@ -25,6 +26,9 @@ constexpr std::string_view kStationBody =
     R"({"name":"X","band":"fm","fm_frequency_khz":101500})";
 constexpr std::string_view kIndexBody = R"({"index":2})";
 constexpr std::string_view kMoveBody = R"({"from":1,"to":0})";
+/// Positions no list of 20 stations can have.
+constexpr std::string_view kBeyondIndexBody = R"({"index":20})";
+constexpr std::string_view kBeyondMoveBody = R"({"from":0,"to":25})";
 
 /// One store error with its reason and the status of each change.
 // uses-cert: stamp GOLD 87C1-2B0F-3804-7CD8
@@ -57,6 +61,14 @@ constexpr auto kErrorRows = std::to_array<ErrorRow>({
 std::string errorBody(std::string_view reason)
 {
     return R"({"status":"error","reason":")" + std::string(reason) + R"("})";
+}
+
+/// An FM add body as the app sends it.
+// uses-cert: stamp GOLD 6A7C-066B-4499-010D
+std::string fmBody(std::uint32_t khz)
+{
+    return R"({"name":"X","band":"fm","fm_frequency_khz":)" +
+           std::to_string(khz) + "}";
 }
 
 /// The fakes and the three endpoints over them.
@@ -164,6 +176,19 @@ TEST_F(StationEndpointTest, ReorderNamesBothPositions)
     EXPECT_EQ(store.calls.destination, 0U);
 }
 
+// uses-cert: stamp GOLD 55B6-1D45-0616-18FA
+TEST_F(StationEndpointTest, APositionBeyondEveryListIsNotFound)
+{
+    const auto removed = post(removal, kBeyondIndexBody);
+    const auto moved = post(reorder, kBeyondMoveBody);
+
+    EXPECT_EQ(removed.status, HttpStatus::NotFound);
+    EXPECT_EQ(removed.body, errorBody("not_found"));
+    EXPECT_EQ(moved.status, HttpStatus::Conflict);
+    EXPECT_EQ(moved.body, errorBody("not_found"));
+    EXPECT_EQ(store.calls.mutations, 0U);
+}
+
 // uses-cert: stamp GOLD C539-8105-5EDE-ED28
 TEST_F(StationEndpointTest, EveryStoreErrorHasItsRow)
 {
@@ -226,6 +251,31 @@ TEST_F(StationEndpointTest, EveryRequestSaysTheSavedListIsUnreadable)
     store.saved = svc::StationListCondition::Unreadable;
 
     expectAllStopped("stations_unreadable");
+}
+
+// uses-cert: stamp GOLD 160C-CD79-A946-8757
+TEST_F(StationEndpointTest, AddAcceptsTheEndsAndTheStepsOfTheFmBand)
+{
+    for (const std::uint32_t khz : api_test::kFmAccepted) {
+        const auto response = post(stations, fmBody(khz));
+
+        EXPECT_EQ(response.status, HttpStatus::Ok) << khz;
+        ASSERT_FALSE(store.stations.empty()) << khz;
+        EXPECT_EQ(store.stations.back().fmFrequency(),
+                  core::Frequency<core::kHz>{khz});
+    }
+}
+
+// uses-cert: stamp GOLD F5E8-27A3-354C-6CCC
+TEST_F(StationEndpointTest, AddRefusesOutsideTheFmBandAndOffItsStep)
+{
+    for (const std::uint32_t khz : api_test::kFmRefused) {
+        const auto response = post(stations, fmBody(khz));
+
+        EXPECT_EQ(response.status, HttpStatus::BadRequest) << khz;
+        EXPECT_EQ(response.body, errorBody("missing_field")) << khz;
+    }
+    EXPECT_EQ(store.calls.mutations, 0U);
 }
 
 }  // namespace

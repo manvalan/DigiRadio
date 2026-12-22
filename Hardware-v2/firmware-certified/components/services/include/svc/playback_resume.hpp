@@ -1,0 +1,77 @@
+// uses-cert: stamp-file GOLD 3772-C74E-0F9F-85B9
+/// @file
+/// Brings volume, source and station back at every switch-on of the analog
+/// supply.
+#pragma once
+
+#include <cstdint>
+#include <expected>
+#include <optional>
+
+#include "core/point.hpp"
+#include "core/power_epoch.hpp"
+#include "svc/analog_cycle.hpp"
+#include "svc/playback_view.hpp"
+#include "svc/resume_status.hpp"
+#include "svc/source_resume.hpp"
+#include "svc/tune_target_port.hpp"
+#include "svc/volume_port.hpp"
+
+namespace svc {
+
+/// The step of the restore that failed and will be tried again.
+enum class ResumeError : std::uint8_t { Volume, Source, Tune };
+
+/// Everything the restore reads and drives. It can neither switch the
+/// analog supply nor record a choice.
+// uses-cert: stamp GOLD B603-A4E6-1071-10F1
+struct ResumePorts {
+    const IPlaybackView& view;
+    IVolume& volume;
+    ISourceResume& source;
+    ITuneTarget& tuner;
+    const IAnalogCycle& analog;
+};
+
+/// Applies the start-up volume, then lets the source unmute, then tunes.
+// uses-cert: stamp GOLD B404-036B-901B-4C7F
+class PlaybackResume final : public IResumeStatus {
+public:
+    /// The ports must outlive this.
+    explicit PlaybackResume(ResumePorts ports);
+
+    /// Does what is still to do; call it from the services loop. A failed
+    /// step is reported and tried again after kResumeRetry.
+    [[nodiscard]] std::expected<void, ResumeError>
+    step(core::Instant<core::ms> now);
+
+    /// The stage reached.
+    [[nodiscard]] ResumeStage stage() const override;
+
+private:
+    /// Starts over when the analog supply was switched on again.
+    void followPowerCycle();
+
+    /// True when there is work and no retry is being waited for.
+    [[nodiscard]] bool due(core::Instant<core::ms> now) const;
+
+    /// Runs the stages left, up to the first failure.
+    [[nodiscard]] std::expected<void, ResumeError> advance();
+
+    /// The start-up volume first; only then the source, which unmutes.
+    [[nodiscard]] std::expected<void, ResumeError> restoreSource();
+
+    /// Selects the source, or the last radio when it is unavailable.
+    [[nodiscard]] std::expected<void, SourceResumeError> selectSource(
+        AudioSource chosen);
+
+    /// Tunes the last station, if there is one.
+    [[nodiscard]] std::expected<void, ResumeError> restoreStation();
+
+    ResumePorts ports_;
+    std::optional<core::PowerEpoch> epoch_;
+    ResumeStage stage_{ResumeStage::WaitingAnalog};
+    std::optional<core::Instant<core::ms>> failedAt_;
+};
+
+}  // namespace svc

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6B39-0A34-4B36-291C
+// uses-cert: stamp-file GOLD 88BB-09E6-CBB3-180F
 /// @file
 /// The key-value port of the services over NVS. It reuses the blob store of
 /// the boot shell, in the namespace of the services only.
@@ -19,8 +19,11 @@ namespace svc_shell {
 /// The port error that a failed blob read stands for.
 [[nodiscard]] svc::StoreError readErrorOf(boot_shell::BlobError error) noexcept;
 
+/// The NVS name of a key of the services.
+[[nodiscard]] const char* nvsKeyOf(svc::StoreKey key) noexcept;
+
 /// Byte values of the services in NVS. The namespace is fixed here.
-// uses-cert: stamp GOLD 33A8-1976-92C1-ED0C
+// uses-cert: stamp GOLD 871D-DD53-C0ED-78A0
 class NvsServicesStore final : public svc::IKeyValueStore {
 public:
     /// Works through the NVS seam, which must outlive the store.
@@ -29,12 +32,12 @@ public:
     /// The bytes stored under the key, or nothing when the key holds none.
     [[nodiscard]] std::expected<std::optional<std::vector<std::uint8_t>>,
                                 svc::StoreError>
-    read(const char* key) const override;
+    read(svc::StoreKey key) const override;
 
     /// Stores the bytes and makes them durable; refuses a value longer
     /// than kServicesBlobMaxBytes without touching the storage.
     [[nodiscard]] std::expected<void, svc::StoreError> write(
-        const char* key, std::span<const std::uint8_t> bytes) override;
+        svc::StoreKey key, std::span<const std::uint8_t> bytes) override;
 
 private:
     boot_shell::NvsBlobStore blobs_;

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E77B-5711-105B-DAB9
+// uses-cert: stamp-file GOLD E12D-E1E4-3387-F0BB
 /// @file
 /// The station list, kept in the key-value store.
 #pragma once
@@ -14,13 +14,12 @@
 
 namespace svc {
 
-/// Why the saved list could not be loaded.
-enum class StationLoadError : std::uint8_t { ReadFailed, Corrupt };
-
 /// Station list in RAM, backed by the stored blob. Until a load succeeds the
 /// saved bytes are unknown, so no change may write over them.
-// uses-cert: stamp GOLD F232-3E22-2E51-1A1B
-class StationStore final : public IStationStore, public IStationReset {
+// uses-cert: stamp GOLD 970A-5FB2-C104-156B
+class StationStore final : public IStationStore,
+                           public IStationReset,
+                           public IStationLoad {
 public:
     /// Starts empty and refuses changes until load() succeeds, so a list it
     /// could not read is never written over.
@@ -28,7 +27,7 @@ public:
 
     /// Takes the saved list. On error the list is empty and the stored
     /// bytes are left as they are.
-    [[nodiscard]] std::expected<void, StationLoadError> load();
+    [[nodiscard]] std::expected<void, StationLoadError> load() override;
 
     /// What the last load() found.
     [[nodiscard]] StationListCondition condition() const override;
@@ -42,11 +41,11 @@ public:
 
     /// Deletes the station at this position and saves the list.
     [[nodiscard]] std::expected<void, StationListError> removeAt(
-        std::size_t index) override;
+        PresetIndex index) override;
 
     /// Moves a station to another position and saves the list.
     [[nodiscard]] std::expected<void, StationListError> reorder(
-        std::size_t from, std::size_t to) override;
+        PresetIndex from, PresetIndex to) override;
 
     /// Replaces an Unreadable saved list with an empty one; in any other
     /// condition it is NotUnreadable and writes nothing. When the write

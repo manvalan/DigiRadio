@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 22A3-4398-A869-EC1C
+// uses-cert: stamp-file GOLD 5E2A-B07A-7278-334C
 /// @file
 /// JSON of the station endpoints, as the legacy firmware writes and reads it.
 ///
@@ -15,22 +15,24 @@
 
 #include <cstddef>
 #include <expected>
+#include <optional>
 #include <span>
 #include <string>
 #include <string_view>
 
 #include "api/api_error.hpp"
+#include "svc/preset_index.hpp"
 #include "svc/station.hpp"
 
 namespace api {
 
 /// Positions of a reorder request.
-// uses-cert: stamp GOLD FA20-A01B-CAF2-B6FA
+// uses-cert: stamp GOLD B040-645B-CB97-FB96
 struct StationMove {
     /// Position of the station to move.
-    std::size_t from;
+    svc::PresetIndex from;
     /// Position it goes to.
-    std::size_t to;
+    svc::PresetIndex to;
 };
 
 /// Body of GET /api/stations.
@@ -43,13 +45,15 @@ struct StationMove {
 [[nodiscard]] std::expected<svc::Station, ApiError> parseStation(
     std::string_view body);
 
-/// The position named by the body of POST /api/stations/remove.
-[[nodiscard]] std::expected<std::size_t, ApiError> parseStationIndex(
-    std::string_view body);
+/// The position named by the body of POST /api/stations/remove; nothing
+/// for a number no list can have.
+[[nodiscard]] std::expected<std::optional<svc::PresetIndex>, ApiError>
+parseStationIndex(std::string_view body);
 
-/// Body of POST /api/stations/reorder.
-[[nodiscard]] std::expected<StationMove, ApiError> parseStationMove(
-    std::string_view body);
+/// Body of POST /api/stations/reorder; nothing when a number is one no
+/// list can have.
+[[nodiscard]] std::expected<std::optional<StationMove>, ApiError>
+parseStationMove(std::string_view body);
 
 /// The confirmation word of a reset request, empty when the member is
 /// missing or is not a text. InvalidJson or TooLarge for a body that is not
