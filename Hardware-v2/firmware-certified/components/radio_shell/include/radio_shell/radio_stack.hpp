@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B4BA-D27F-CF0F-577F
+// uses-cert: stamp-file GOLD FAE8-6A6F-143C-97B9
 /// @file
 /// The whole radio over the seams of the board.
 #pragma once
@@ -7,7 +7,6 @@
 
 #include "api/tuner_control.hpp"
 #include "boot/boot_error.hpp"
-#include "boot/clock.hpp"
 #include "boot/heartbeat_monitor.hpp"
 #include "boot/run_condition.hpp"
 #include "boot_shell/esp_clock_api.hpp"
@@ -22,7 +21,7 @@ namespace radio_shell {
 /// The radio from the chip lines to the tuner port. It is large (service,
 /// mailbox): keep it static. Building it reads the image store once; no
 /// line and no bus is touched until a command finds the analog side on.
-// uses-cert: stamp GOLD 96CB-89EE-9407-D030
+// uses-cert: stamp GOLD CE67-0BDE-5639-12A3
 class RadioStack final {
 public:
     /// The seams must outlive the stack.

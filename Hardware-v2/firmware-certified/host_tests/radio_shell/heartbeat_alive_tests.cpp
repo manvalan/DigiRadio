@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 066F-C258-08BB-6F80
+// uses-cert: stamp-file GOLD 2F2C-67A0-4B93-703B
 /// @file
 /// Host tests of the radio task in the heartbeat monitor.
 
@@ -13,37 +13,41 @@ namespace {
 constexpr boot::TaskId kRadio{1};
 
 /// Uptime the test sets.
-// uses-cert: stamp GOLD 2049-3885-7570-9842
-class SetClock final : public boot::IClock {
+// uses-cert: stamp GOLD 9002-C167-048C-AF86
+class SetClock final : public core::IMonotonicClock {
 public:
-    // uses-cert: stamp GOLD 2503-B1E8-1FA8-B364
-    [[nodiscard]] std::uint32_t nowMs() const override { return now; }
+    // uses-cert: stamp GOLD 57CE-A389-EA86-9B63
+    [[nodiscard]] core::Instant<core::ms> now() const override
+    {
+        return instant;
+    }
 
-    std::uint32_t now = 0;
+    core::Instant<core::ms> instant{core::Delay<core::ms>{0}};
 };
 
-// uses-cert: stamp GOLD 6956-E3A3-2332-6B49
+// uses-cert: stamp GOLD ABF9-9251-A435-853A
 TEST(HeartbeatAlive, KeepsTheRegisteredTaskFromBeingStuck)
 {
     boot::HeartbeatMonitor monitor;
     SetClock clock;
     radio_shell::HeartbeatAlive alive{monitor, kRadio, clock};
-    ASSERT_TRUE(monitor.registerTask(kRadio, clock.now).has_value());
-    clock.now = boot::kHeartbeatTimeoutMs;
+    ASSERT_TRUE(monitor.registerTask(kRadio, clock.instant).has_value());
+    clock.instant = clock.instant + boot::kHeartbeatTimeout;
     alive.beat();
-    clock.now += boot::kHeartbeatTimeoutMs;
-    EXPECT_FALSE(monitor.anyStuck(clock.now));
-    EXPECT_TRUE(monitor.anyStuck(clock.now + 1));
+    clock.instant = clock.instant + boot::kHeartbeatTimeout;
+    EXPECT_FALSE(monitor.anyStuck(clock.instant));
+    EXPECT_TRUE(monitor.anyStuck(clock.instant + core::Delay<core::ms>{1}));
 }
 
-// uses-cert: stamp GOLD 51BA-D241-475A-BCEC
+// uses-cert: stamp GOLD 6154-AC7B-C199-C4A7
 TEST(HeartbeatAlive, BeatsOfATaskNotRegisteredChangeNothing)
 {
     boot::HeartbeatMonitor monitor;
     SetClock clock;
     radio_shell::HeartbeatAlive alive{monitor, kRadio, clock};
     alive.beat();
-    EXPECT_FALSE(monitor.anyStuck(boot::kHeartbeatTimeoutMs + 1));
+    EXPECT_FALSE(monitor.anyStuck(
+        clock.instant + boot::kHeartbeatTimeout + core::Delay<core::ms>{1}));
 }
 
 }  // namespace

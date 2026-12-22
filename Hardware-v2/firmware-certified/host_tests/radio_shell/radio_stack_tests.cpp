@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 898B-8404-04BD-B548
+// uses-cert: stamp-file GOLD B23F-6348-FC4D-B0C5
 /// @file
 /// Host tests of the whole radio over fakes of the board.
 
@@ -14,6 +14,9 @@ using radio_shell_test::RadioStackRig;
 
 /// A DAB channel of the plan.
 constexpr std::uint8_t kAnyChannel = 1;
+
+/// The instant the board starts from.
+constexpr core::Instant<core::ms> kBootInstant{core::Delay<core::ms>{0}};
 
 }  // namespace
 
@@ -49,7 +52,7 @@ TEST(RadioStack, BootsThroughTheGatedLines)
 }
 
 /// The task is supervised before it exists.
-// uses-cert: stamp GOLD FB39-5484-5017-6E50
+// uses-cert: stamp GOLD 01E0-C9C9-F5AE-5E7A
 TEST(RadioStack, StartRegistersTheHeartbeatAndCreatesTheTask)
 {
     RadioStackRig rig;
@@ -58,7 +61,8 @@ TEST(RadioStack, StartRegistersTheHeartbeatAndCreatesTheTask)
     EXPECT_EQ(rig.system.tasks.started()->stackWords,
               radio_shell::kRadioTaskStackBytes);
     EXPECT_TRUE(
-        rig.system.monitor.beat(radio_shell::kRadioTaskId, 0).has_value());
+        rig.system.monitor.beat(radio_shell::kRadioTaskId, kBootInstant)
+                    .has_value());
 }
 
 /// A task the system refuses is reported.
@@ -71,13 +75,14 @@ TEST(RadioStack, StartReportsARefusedTask)
 }
 
 /// A heartbeat slot already taken is reported, and no task is made.
-// uses-cert: stamp GOLD B902-42D5-9002-097B
+// uses-cert: stamp GOLD 8713-29BA-26D0-71FD
 TEST(RadioStack, StartNeedsItsHeartbeatSlot)
 {
     RadioStackRig rig;
     auto& monitor = rig.system.monitor;
     ASSERT_TRUE(
-        monitor.registerTask(radio_shell::kRadioTaskId, 0).has_value());
+        monitor.registerTask(radio_shell::kRadioTaskId, kBootInstant)
+            .has_value());
     EXPECT_FALSE(rig.stack.start().has_value());
     EXPECT_FALSE(rig.system.tasks.started().has_value());
 }

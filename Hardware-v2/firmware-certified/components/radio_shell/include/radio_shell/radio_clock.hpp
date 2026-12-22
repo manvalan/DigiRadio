@@ -11,7 +11,7 @@
 namespace radio_shell {
 
 /// Clock of the radio over the timer seam, which must outlive it.
-// uses-cert: stamp GOLD DFB9-8D14-F26E-6988
+// uses-cert: stamp GOLD 14B7-5CBA-4350-EC5D
 class RadioClock final : public radio::IClockMs {
 public:
     /// Reads the timer through the given seam.
