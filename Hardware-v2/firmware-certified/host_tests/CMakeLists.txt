@@ -1571,7 +1571,7 @@ add_library(svc_migration_shell
   ../components/services_shell/src/station_reloader.cpp)
 target_include_directories(svc_migration_shell PUBLIC
   ../components/services_shell/include)
-target_link_libraries(svc_migration_shell PUBLIC svc_migration
+target_link_libraries(svc_migration_shell PUBLIC svc_migration core
   boot_shell_logic)
 
 add_executable(nvs_legacy_stations_tests

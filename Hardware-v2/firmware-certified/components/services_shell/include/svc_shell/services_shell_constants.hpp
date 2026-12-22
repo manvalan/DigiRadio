@@ -1,10 +1,11 @@
-// uses-cert: stamp-file GOLD 67B9-5DD8-CBB9-0532
+// uses-cert: stamp-file GOLD 7985-F711-F0BB-88F0
 /// @file
 /// Sizes of the shell of the services.
 #pragma once
 
 #include <cstddef>
-#include <cstdint>
+
+#include "core/quantity.hpp"
 
 namespace svc_shell {
 
@@ -12,6 +13,6 @@ namespace svc_shell {
 inline constexpr std::size_t kServicesBlobMaxBytes = 1024;
 
 /// Time between two attempts to load a station list not loaded yet.
-inline constexpr std::uint32_t kStationsReloadPeriodMs = 5000;
+inline constexpr core::Delay<core::ms> kStationsReloadPeriod{5000};
 
 }  // namespace svc_shell
