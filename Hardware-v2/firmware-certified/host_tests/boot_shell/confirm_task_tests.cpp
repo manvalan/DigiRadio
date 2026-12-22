@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A768-9721-A286-041D
+// uses-cert: stamp-file GOLD 3DA2-F817-70E6-411B
 /// @file
 /// Host tests of the confirm task: it starts one task, beats, checks and asks
 /// the application at each period, and never confirms before the window.
@@ -47,7 +47,7 @@ constexpr std::size_t kPeriodsInsideGrace =
     boot::kSafeSlotGrace.value() / boot::kConfirmPoll.value();
 
 /// A supervised task that is not the confirm task, for the stuck case.
-constexpr auto kOtherTask = static_cast<boot::TaskId>(2);
+constexpr auto kOtherTask = boot::TaskId::Wifi;
 
 /// Delay that moves the clock like the fake timeline, and lets the Wi-Fi
 /// station join once the clock has reached the join time.
