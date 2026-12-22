@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 40E8-6E80-6D3C-6F1B
+// uses-cert: stamp-file GOLD DE88-05F0-884E-A910
 /// @file
 /// The answers the station endpoints share. To a change of the saved
 /// stations that the store refused:
@@ -12,8 +12,19 @@
 ///     NotConfirmed   400  400     400      400    not_confirmed
 ///     NotUnreadable  409  409     409      409    not_unreadable
 ///
-/// To a failed recall, always 500, with the legacy reasons: tune_failed for
-/// TuneFailed and store_failed for StoreFailed.
+/// To a failed recall:
+///
+///     step           cause               status  reason
+///     Tune, Play     Unavailable         503     unavailable
+///     Tune, Play     AnalogOff           503     analog_off
+///     Tune, Play     NotBooted           409     not_booted
+///     Tune, Play     StoreFailed         500     store_failed
+///     Tune, Play     any other           500     tune_failed
+///     Reapply        any PortFailure     500     audio_failed
+///     Remember       any PlaybackError   500     store_failed
+///
+/// The not ready answers are those of the port failure table (see
+/// api/endpoint_answers.hpp). The 500 reasons are the legacy ones.
 #pragma once
 
 #include <cstdint>

@@ -1,10 +1,10 @@
-// uses-cert: stamp-file GOLD B2F8-DAFD-B370-DE08
+// uses-cert: stamp-file GOLD 7FBB-2F59-F5E9-F69D
 /// @file
 /// Registers the application API on the HTTP server of the boot path.
 ///
 /// Composition, in the composition root: build the ports, the command gate
-/// (api::HttpCommandGate) and the twelve endpoints of net_api, pass them in an
-/// ApiEndpoints to an ApiServer over the same IEspHttpApi as the boot
+/// (api::HttpCommandGate) and the sixteen endpoints of net_api, pass them in
+/// an ApiEndpoints to an ApiServer over the same IEspHttpApi as the boot
 /// HttpServer, and call start() only after the boot HttpServer has started:
 /// this class never starts the server, it only adds routes to it. Everything
 /// given to it, and the ApiServer itself, must live as long as the server.
@@ -40,6 +40,19 @@ struct TunerApiEndpoints {
     boot::IEndpoint& seek;
 };
 
+/// The endpoints of the analog domain, all POST.
+// uses-cert: stamp GOLD 408E-727F-4D73-267C
+struct AnalogApiEndpoints {
+    /// Power on.
+    boot::IEndpoint& on;
+    /// Power off.
+    boot::IEndpoint& off;
+    /// Power on by itself after boot.
+    boot::IEndpoint& autoOn;
+    /// Power on only on a command.
+    boot::IEndpoint& autoOff;
+};
+
 /// The endpoints of the saved stations.
 // uses-cert: stamp GOLD E722-C49A-9E46-565C
 struct StationApiEndpoints {
@@ -56,7 +69,7 @@ struct StationApiEndpoints {
 };
 
 /// The endpoints of the application API, grouped by topic.
-// uses-cert: stamp GOLD A0A5-FFDF-BD3F-B7A8
+// uses-cert: stamp GOLD 6E02-8F5E-D5C0-93EA
 struct ApiEndpoints {
     /// The tuner.
     TunerApiEndpoints tuner;
@@ -66,6 +79,8 @@ struct ApiEndpoints {
     StationApiEndpoints stations;
     /// GET the diagnostics.
     boot::IEndpoint& diag;
+    /// The analog domain.
+    AnalogApiEndpoints analog;
 };
 
 /// Serves every row of api::kApiRouteTable with its endpoint.
