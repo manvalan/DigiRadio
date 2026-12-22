@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F578-4849-10D1-FB17
+// uses-cert: stamp-file GOLD 9F69-AE5E-7885-7013
 /// @file
 /// Expected values of the U14 host tests, kept here so that the test sources
 /// hold no number.
@@ -32,5 +32,14 @@ inline const std::vector<std::uint8_t> kReadLastCommand{
 /// Bytes of a line nobody drives.
 constexpr std::uint8_t kSilentLineLow = 0x00;
 constexpr std::uint8_t kSilentLineHigh = 0xFF;
+
+/// A byte that is not its own mirror image.
+constexpr std::uint8_t kPatternByte = 0x29;
+
+/// What the delay logs after a level change.
+constexpr const char* kSettleLog = "delay.wait_us 25";
+
+/// Cell write that fails in the bus error test, inside the first byte.
+constexpr std::size_t kFailedCellWrite = 7;
 
 }  // namespace dsp::test

@@ -652,6 +652,7 @@ add_library(dsp_core
   ../components/dsp_core/src/audio_snapshot.cpp
   ../components/dsp_core/src/cell_override.cpp
   ../components/dsp_core/src/cell_read.cpp
+  ../components/dsp_core/src/cell_spi_link.cpp
   ../components/dsp_core/src/core_probe.cpp
   ../components/dsp_core/src/core_watch.cpp
   ../components/dsp_core/src/dsp_service.cpp
@@ -698,6 +699,7 @@ add_executable(dsp_core_tests
   dsp_core/dsp_constants_tests.cpp
   dsp_core/dsp_service_tests.cpp
   dsp_core/dsp_task_tick_tests.cpp
+  dsp_core/cell_spi_link_tests.cpp
   dsp_core/eeprom_25aa1024_tests.cpp
   dsp_core/eq_design_tests.cpp
   dsp_core/eq_writer_tests.cpp
@@ -744,6 +746,9 @@ foreach(U14_DATA SELFBOOT_V5:selfboot_v5 EEPROM_WRITER:eeprom_writer)
   target_compile_definitions(dsp_core_tests PRIVATE
     ${U14_NAME}_PATH="${U14_PATH}" ${U14_NAME}_SHA256="${U14_SHA256}")
 endforeach()
+
+target_compile_definitions(dsp_core_tests PRIVATE
+  EEPROM_WRITER_PARAM_PATH="${CMAKE_CURRENT_SOURCE_DIR}/../../firmware/dsp/sigmastudio/eeprom_writer/export/DigiRadio_EepromWriter_ADAU145xSchematic_0_PARAM.h")
 
 find_package(Python3 REQUIRED COMPONENTS Interpreter)
 set(DSP_IMAGE_TOOLS ${CMAKE_CURRENT_SOURCE_DIR}/../tools/dsp_image)

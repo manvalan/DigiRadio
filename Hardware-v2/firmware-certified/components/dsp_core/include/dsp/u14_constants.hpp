@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 11A1-598D-1A66-0D4B
+// uses-cert: stamp-file GOLD 37EB-82B7-08F3-4A03
 /// @file
 /// The self boot EEPROM U14 (Microchip 25AA1024, DS20001836J) on the master
 /// port of the ADAU1452, its image and the writer program that reaches it.
@@ -81,5 +81,19 @@ constexpr std::uint8_t kU14ErasedByte = 0xFF;
 
 /// Bytes of an instruction with its 24-bit address.
 constexpr std::size_t kU14AddressedBytes = 4;
+
+/// Cells of the writer program that drive MP0 to MP3: slave select, data
+/// out, clock and data in (its export, _PARAM.h).
+constexpr std::uint16_t kWriterCellSs = 23;
+constexpr std::uint16_t kWriterCellMosi = 22;
+constexpr std::uint16_t kWriterCellSclk = 21;
+constexpr std::uint16_t kWriterCellMiso = 20;
+
+/// Word of a cell that drives its pin high: 1.0 in the 8.24 format.
+constexpr std::int32_t kWriterCellHigh = 0x01000000;
+
+/// Wait after a level change: a pin changes once per audio sample, 21 us at
+/// 48 kHz.
+constexpr std::int64_t kU14PinSettleUs = 25;
 
 }  // namespace dsp

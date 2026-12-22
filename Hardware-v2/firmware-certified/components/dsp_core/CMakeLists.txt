@@ -7,6 +7,7 @@ idf_component_register(SRCS
     "src/audio_snapshot.cpp"
     "src/cell_override.cpp"
     "src/cell_read.cpp"
+    "src/cell_spi_link.cpp"
     "src/core_probe.cpp"
     "src/core_watch.cpp"
     "src/dsp_service.cpp"
