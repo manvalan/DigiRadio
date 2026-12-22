@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C2BF-CD14-3E71-DAD8
+// uses-cert: stamp-file GOLD C6A9-50AD-D97F-595F
 /// @file
 /// The DSP task on fake hardware, shared by the host tests of its tick and
 /// of the adapters that command it.
@@ -9,7 +9,6 @@
 #include <expected>
 
 #include "dsp/dsp_task_tick.hpp"
-#include "dsp/feature_applier.hpp"
 #include "dsp/safeload.hpp"
 #include "dsp/sound_controls.hpp"
 #include "dsp/path_controls.hpp"
@@ -19,27 +18,8 @@
 
 namespace dsp::test {
 
-/// The equalizer of the running program and the owner of the wanted sound.
-// uses-cert: stamp GOLD 7DDD-AD00-9A01-17D5
-struct SoundBench {
-    /// Over the bus and delay of the task.
-    // uses-cert: stamp GOLD A3F2-5675-362F-1206
-    SoundBench(dsp::IAdauBus& bus, dsp::IDspDelay& delay,
-               const dsp::ICoreProbe& probe)
-        : safeload(bus, delay), stages(safeload, bus, probe) {}
-
-    /// Safeload over the bus.
-    dsp::SafeloadWriter safeload;
-    /// Loads the stages.
-    dsp::VerifiedStageWriter stages;
-    /// EQ of the program.
-    dsp::EqWriter eq{stages};
-    /// The wanted sound.
-    dsp::FeatureApplier features{eq};
-};
-
 /// The service with its controls, mailbox, snapshot and tick.
-// uses-cert: stamp GOLD 2A84-1C80-38C6-8EC3
+// uses-cert: stamp GOLD 1FB4-7D7A-05B7-04F2
 struct TaskBench : dsp::test::Bench {
     /// A chip holding the start volume, with the source not muted.
     // uses-cert: stamp GOLD AA09-17BF-6087-F67A
@@ -82,8 +62,6 @@ struct TaskBench : dsp::test::Bench {
                                controls};
     /// Path commands.
     dsp::PathControls paths{{parts.bus, board.delay, parts.probe}, controls};
-    /// Equalizer and wanted sound.
-    SoundBench sound{parts.bus, board.delay, parts.probe};
     /// The tick under test.
     dsp::DspTaskTick task{{service, controls, mailbox, snapshot, board.clock,
                            {effects, paths, sound.features}}};

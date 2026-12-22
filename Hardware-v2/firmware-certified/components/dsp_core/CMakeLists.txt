@@ -54,6 +54,7 @@ idf_component_register(SRCS
     "src/sigma_protocol.cpp"
     "src/spi_adau_bus.cpp"
     "src/snapshot_run_state.cpp"
+    "src/sound_restoring_setup.cpp"
     "src/spi_frame.cpp"
     "src/verified_stage_writer.cpp"
     "src/volume_ramp.cpp"
