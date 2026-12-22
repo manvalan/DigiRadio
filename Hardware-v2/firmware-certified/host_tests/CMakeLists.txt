@@ -1993,3 +1993,8 @@ target_include_directories(profile_shell_tests PRIVATE
 target_link_libraries(profile_shell_tests PRIVATE svc_profiles svc_source
   boot_core GTest::gtest_main)
 add_test(NAME profile_shell_tests COMMAND profile_shell_tests)
+
+# ---- boot_core: quoting of JSON texts (9.B2) ----
+add_executable(json_writer_tests boot_core/json_writer_tests.cpp)
+target_link_libraries(json_writer_tests PRIVATE boot_core GTest::gtest_main)
+add_test(NAME json_writer_tests COMMAND json_writer_tests)
