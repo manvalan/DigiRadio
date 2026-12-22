@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 93A4-2C32-A30B-F3C8
+// uses-cert: stamp-file GOLD 9009-19FB-5A77-F66B
 /// @file
 /// Bytes of the DAB commands of the Si4684, as the legacy driver sends them.
 #pragma once
@@ -17,6 +17,10 @@ namespace radio {
 
 /// DAB_DIGRAD_STATUS: asks for the signal quality of the tuned channel.
 [[nodiscard]] SiCommand dabDigradStatus(StcAck ack) noexcept;
+
+/// DAB_GET_EVENT_STATUS: asks what changed, and acknowledges it, so that a
+/// change is told once.
+[[nodiscard]] SiCommand dabTakeEvents() noexcept;
 
 /// GET_DIGITAL_SERVICE_LIST: asks for the services of the ensemble.
 [[nodiscard]] SiCommand getDigitalServiceList() noexcept;
