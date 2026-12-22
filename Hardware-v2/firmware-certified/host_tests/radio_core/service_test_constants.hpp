@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DA53-519E-3750-14E8
+// uses-cert: stamp-file GOLD 1AC9-DDA2-8DF8-58C0
 /// @file
 /// Values that the radio service tests expect. Every byte is synthetic.
 #pragma once
@@ -27,5 +27,19 @@ constexpr std::uint8_t kStcBit = 0x01;
 
 /// Polls of the health by the second thread of the concurrency test.
 constexpr std::size_t kConcurrentReads = 200;
+
+/// Places of the FREQOFF, RSSI and SNR bytes in the FM_RSQ_STATUS reply.
+constexpr std::size_t kRsqStepsAt = 9;
+constexpr std::size_t kRsqStrengthAt = 10;
+constexpr std::size_t kRsqNoiseAt = 11;
+
+/// Signal of a station good enough for a measure.
+constexpr std::uint8_t kStrongRssi = 45;
+constexpr std::uint8_t kStrongSnr = 30;
+
+/// Places of the frequency in FM_TUNE_FREQ, and the bits of its low byte.
+constexpr std::size_t kTuneLowAt = 2;
+constexpr std::size_t kTuneHighAt = 3;
+constexpr unsigned kByteBits = 8;
 
 }  // namespace radio_test

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AD66-517F-C908-2AD0
+// uses-cert: stamp-file GOLD F89E-0861-D61C-FD44
 /// @file
 /// Sample service lists of the radio adapter tests.
 #pragma once
@@ -12,14 +12,15 @@
 namespace radio_api_test {
 
 /// A list with one service that can play.
-// uses-cert: stamp GOLD F6E6-7B78-6B7E-77C4
+// uses-cert: stamp GOLD 9768-1CEC-A988-5F40
 inline radio::ServiceList sampleList()
 {
     radio::DabService service{};
-    service.serviceId = kServiceId;
+    service.serviceId = radio::DabServiceId{kServiceId};
     service.componentCount = 2;
-    service.componentIds[0] = kComponentId;
-    service.componentIds[1] = kSecondComponentId;
+    service.componentIds[0] = radio::DabComponentId{kComponentId};
+    service.componentIds[1] =
+        radio::DabComponentId{kSecondComponentId};
     std::ranges::copy(std::string_view(kLabel), service.label.begin());
     radio::ServiceList list;
     list.append(service);

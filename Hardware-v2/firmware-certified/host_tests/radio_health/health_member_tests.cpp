@@ -1,9 +1,10 @@
-// uses-cert: stamp-file GOLD DF1D-2C70-B27D-8150
+// uses-cert: stamp-file GOLD BF52-3EAA-9835-FAA9
 /// @file
 /// Exact text of the "radio" member of the health card.
 
 #include <gtest/gtest.h>
 
+#include "../radio_core/fm_test_values.hpp"
 #include "health_test_constants.hpp"
 #include "radio_health/health_member.hpp"
 
@@ -24,69 +25,73 @@ radio::DabSignal sampleDab()
 }
 
 /// A powered radio that booted the firmware of the given band.
-// uses-cert: stamp GOLD 1660-34ED-AD27-ECFB
-radio::RadioHealth bootedRadio(const radio::RadioBand band)
+// uses-cert: stamp GOLD 383C-06B0-5F08-5252
+radio::RadioHealth bootedRadio(const radio::Band band)
 {
     radio::RadioHealth health{};
-    health.analog = true;
-    health.chip = radio::RadioBoot{band, true, radio_test::kSampleBootMs};
+    health.analog = radio::AnalogSupply::On;
+    health.chip = radio::RadioBoot{band, radio::ChipRun::Booted,
+                                   radio_test::kSampleBootTime};
     return health;
 }
 
 /// The FM measure of the sample channel.
-// uses-cert: stamp GOLD 2306-7776-9866-FE91
+// uses-cert: stamp GOLD 48C9-BBD9-A026-705A
 radio::FmSignal sampleFm()
 {
     return radio::FmSignal{.rssiDbuv = radio_test::kSampleFmRssi,
-                           .snrDb = radio_test::kSampleFmSnr,
-                           .frequencyKhz = radio_test::kSampleFmKhz};
+                           .snr =
+                               core::Level<core::dB>{radio_test::kSampleFmSnr},
+                           .frequency =
+                               radio_test::kiloHertz(
+                               radio_test::kSampleFmKhz)};
 }
 
-// uses-cert: stamp GOLD 5F05-CDBA-74D6-1CA9
+// uses-cert: stamp GOLD 52C3-1BBD-B533-BAC0
 TEST(RadioMember, saysOnlyThatTheAnalogSideIsOff)
 {
     radio::RadioHealth health{};
-    health.chip.booted = true;
+    health.chip.run = radio::ChipRun::Booted;
     health.lastError = radio::RadioError::Bus;
     EXPECT_EQ(renderRadioMember(health), R"({"analog":false})");
 }
 
-// uses-cert: stamp GOLD 8010-F007-786B-D215
+// uses-cert: stamp GOLD 1E4C-1F55-3956-F6A4
 TEST(RadioMember, tellsTheBandAndTheBootOfAPoweredRadio)
 {
     radio::RadioHealth health{};
-    health.analog = true;
+    health.analog = radio::AnalogSupply::On;
     EXPECT_EQ(renderRadioMember(health),
               R"({"analog":true,"band":"none","booted":false,"boot_ms":0})");
-    health.chip = radio::RadioBoot{radio::RadioBand::Fm, true,
-                                   radio_test::kSampleBootMs};
+    health.chip = radio::RadioBoot{radio::Band::Fm, radio::ChipRun::Booted,
+                                   radio_test::kSampleBootTime};
     EXPECT_EQ(renderRadioMember(health),
               R"({"analog":true,"band":"fm","booted":true,"boot_ms":260})");
 }
 
-// uses-cert: stamp GOLD 64A1-0776-3957-CDD5
+// uses-cert: stamp GOLD 1C6E-C261-8D4C-B11A
 TEST(RadioMember, showsTheFmMeasureWithItsSign)
 {
-    radio::RadioHealth health = bootedRadio(radio::RadioBand::Fm);
+    radio::RadioHealth health = bootedRadio(radio::Band::Fm);
     health.fm = sampleFm();
     EXPECT_EQ(renderRadioMember(health),
               R"({"analog":true,"band":"fm","booted":true,"boot_ms":260,)"
               R"("rssi":-3,"snr":-12,"freq_khz":104500})");
 }
 
-// uses-cert: stamp GOLD 9A6D-894C-62C4-CDF8
+// uses-cert: stamp GOLD 8149-A414-539C-9029
 TEST(RadioMember, hidesTheMeasureOfTheOtherBand)
 {
-    radio::RadioHealth health = bootedRadio(radio::RadioBand::Dab);
+    radio::RadioHealth health = bootedRadio(radio::Band::Dab);
     health.fm = sampleFm();
     EXPECT_EQ(renderRadioMember(health),
               R"({"analog":true,"band":"dab","booted":true,"boot_ms":260})");
 }
 
-// uses-cert: stamp GOLD BDA3-4C47-E4AA-7C67
+// uses-cert: stamp GOLD 5ACA-6901-BD31-1EA0
 TEST(RadioMember, showsTheDabMeasureWithItsChannel)
 {
-    radio::RadioHealth health = bootedRadio(radio::RadioBand::Dab);
+    radio::RadioHealth health = bootedRadio(radio::Band::Dab);
     health.dab = sampleDab();
     EXPECT_EQ(renderRadioMember(health),
               R"({"analog":true,"band":"dab","booted":true,"boot_ms":260,)"
@@ -94,10 +99,10 @@ TEST(RadioMember, showsTheDabMeasureWithItsChannel)
               R"("fic_err":700,"channel":"12C"})");
 }
 
-// uses-cert: stamp GOLD AA01-F30D-55CD-58C2
+// uses-cert: stamp GOLD AA00-B349-8749-B7A8
 TEST(RadioMember, leavesOutAChannelThatIsNotInThePlan)
 {
-    radio::RadioHealth health = bootedRadio(radio::RadioBand::Dab);
+    radio::RadioHealth health = bootedRadio(radio::Band::Dab);
     health.dab = sampleDab();
     health.dab->lock.tunedIndex = radio_test::kUnknownDabIndex;
     EXPECT_EQ(renderRadioMember(health),
@@ -106,10 +111,10 @@ TEST(RadioMember, leavesOutAChannelThatIsNotInThePlan)
               R"("fic_err":700})");
 }
 
-// uses-cert: stamp GOLD B5AB-CC8A-2C32-F88B
+// uses-cert: stamp GOLD 16AC-5433-7B0C-9330
 TEST(RadioMember, addsTheErrorLastWhenThereIsOne)
 {
-    radio::RadioHealth health = bootedRadio(radio::RadioBand::Fm);
+    radio::RadioHealth health = bootedRadio(radio::Band::Fm);
     health.fm = sampleFm();
     health.lastError = radio::RadioError::ChipMute;
     EXPECT_EQ(renderRadioMember(health),
@@ -118,11 +123,11 @@ TEST(RadioMember, addsTheErrorLastWhenThereIsOne)
               R"("error":"chip_mute"})");
 }
 
-// uses-cert: stamp GOLD 78BB-9D05-1D45-82D0
+// uses-cert: stamp GOLD F601-D7ED-2E03-0A11
 TEST(RadioMember, addsTheErrorAlsoWithoutAMeasure)
 {
     radio::RadioHealth health{};
-    health.analog = true;
+    health.analog = radio::AnalogSupply::On;
     health.lastError = radio::RadioError::ImageMissing;
     EXPECT_EQ(renderRadioMember(health),
               R"({"analog":true,"band":"none","booted":false,"boot_ms":0,)"
@@ -140,11 +145,11 @@ TEST(RadioMember, showsTheStoreAlsoWithTheAnalogSideOff)
 }
 
 /// With a powered radio the store closes the object.
-// uses-cert: stamp GOLD 4437-1E9A-D43C-C817
+// uses-cert: stamp GOLD EF5B-1805-1015-4DAA
 TEST(RadioMember, addsTheStoreLastForAPoweredRadio)
 {
     radio::RadioHealth health{};
-    health.analog = true;
+    health.analog = radio::AnalogSupply::On;
     health.lastError = radio::RadioError::ImageMissing;
     health.store = radio::StoreReport{};
     EXPECT_EQ(renderRadioMember(health),

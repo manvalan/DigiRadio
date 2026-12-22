@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2032-5BCA-C350-5171
+// uses-cert: stamp-file GOLD B97D-B202-C532-E613
 /// @file
 /// Values of the FM properties that carry a range or a layout.
 #pragma once
@@ -8,6 +8,7 @@
 #include <expected>
 #include <utility>
 
+#include "core/quantity.hpp"
 #include "radio/fm_constants.hpp"
 #include "radio/property_constants.hpp"
 #include "radio/property_units.hpp"
@@ -16,16 +17,16 @@
 namespace radio {
 
 /// Limits of the FM seek.
-// uses-cert: stamp GOLD 303B-93C9-63AE-D5F2
+// uses-cert: stamp GOLD 4B3C-7559-CD49-B27C
 class FmSeekBand {
 public:
     /// Accepts two limits of the FM band, on the grid of the chip, the
     /// first below the second; BadArgument otherwise.
-    // uses-cert: stamp GOLD 7CC0-34BE-3840-BB0E
+    // uses-cert: stamp GOLD DD90-984C-1B27-BAEF
     [[nodiscard]] static constexpr RadioResult<FmSeekBand> make(
         KiloHertz bottom, KiloHertz top) noexcept
     {
-        if (!isLimit(bottom) || !isLimit(top) || bottom.count >= top.count) {
+        if (!isLimit(bottom) || !isLimit(top) || bottom >= top) {
             return std::unexpected(RadioError::BadArgument);
         }
         return FmSeekBand{bottom, top};
@@ -50,12 +51,12 @@ private:
     }
 
     /// True inside the band and on the grid of the chip.
-    // uses-cert: stamp GOLD 2426-0AB9-5FC4-5114
+    // uses-cert: stamp GOLD D823-C8F4-505D-9FFE
     [[nodiscard]] static constexpr bool isLimit(KiloHertz limit) noexcept
     {
-        return limit.count >= kFmBandBottomKhz &&
-               limit.count <= kFmBandTopKhz &&
-               limit.count % kFmChipUnitKhz == 0;
+        return limit.value() >= kFmBandBottomKhz &&
+               limit.value() <= kFmBandTopKhz &&
+               limit.value() % kFmChipUnitKhz == 0;
     }
 
     KiloHertz bottom_;
@@ -63,15 +64,15 @@ private:
 };
 
 /// Step of the FM seek.
-// uses-cert: stamp GOLD 4D44-3CF5-1241-B230
+// uses-cert: stamp GOLD 6C85-F9DB-A45B-0F21
 class FmSeekSpacing {
 public:
     /// Accepts 50, 100 or 200 kHz; BadArgument otherwise.
-    // uses-cert: stamp GOLD C606-DBE9-E88A-8A5C
+    // uses-cert: stamp GOLD 395F-40FB-1E8C-2157
     [[nodiscard]] static constexpr RadioResult<FmSeekSpacing> make(
         KiloHertz step) noexcept
     {
-        if (std::ranges::find(kFmSeekSpacingsKhz, step.count) ==
+        if (std::ranges::find(kFmSeekSpacingsKhz, step.value()) ==
             kFmSeekSpacingsKhz.end()) {
             return std::unexpected(RadioError::BadArgument);
         }

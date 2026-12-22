@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FA7C-E751-B58A-19A0
+// uses-cert: stamp-file GOLD DE65-13E8-75EF-6F9F
 /// @file
 /// Table of contents of the image store, in the legacy BlobStore layout:
 /// magic "DRSI4684", format version, one entry (offset, size, CRC-32) per
@@ -11,8 +11,10 @@
 #include <cstdint>
 #include <span>
 
+#include "core/ids.hpp"
 #include "radio/image_store_constants.hpp"
 #include "radio/radio_error.hpp"
+#include "radio/store_types.hpp"
 
 namespace radio {
 
@@ -27,14 +29,14 @@ enum class BlobId : std::uint8_t {
 };
 
 /// Where one image lives inside the store.
-// uses-cert: stamp GOLD CA4E-7591-83CE-06FC
+// uses-cert: stamp GOLD D9BE-B85F-4F68-16FF
 struct BlobEntry {
     /// Bytes from the start of the store.
-    std::uint32_t offset;
+    StoreOffset offset{core::Size<core::bytes>{0}};
     /// Bytes of the image.
-    std::uint32_t size;
+    core::Size<core::bytes> size{0};
     /// CRC-32 of the image.
-    std::uint32_t crc32;
+    core::Crc32 crc32{0};
 };
 
 /// A store header that was read and found valid.

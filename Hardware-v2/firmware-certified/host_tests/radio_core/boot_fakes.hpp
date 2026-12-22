@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1AA6-B707-F2C1-5171
+// uses-cert: stamp-file GOLD 0AD5-1624-5031-319A
 /// @file
 /// Test doubles of the boot: a chip that answers by the last command, the
 /// RSTB line, the delay, an image, all writing one journal.
@@ -13,6 +13,7 @@
 #include <utility>
 #include <vector>
 
+#include "store_test_values.hpp"
 #include "boot_test_constants.hpp"
 #include "fake_radio_time.hpp"
 #include "platform/gpio_pin.hpp"
@@ -41,7 +42,7 @@ struct Event {
 using Journal = std::vector<Event>;
 
 /// Delay that writes the journal and moves the fake clock.
-// uses-cert: stamp GOLD 17FA-535C-4F6C-247B
+// uses-cert: stamp GOLD CEC1-9D4C-BA5E-7C61
 class JournalDelay final : public radio::IDelay {
 public:
     /// Both must outlive the delay.
@@ -56,9 +57,10 @@ public:
     void duringWait(std::function<void()> hook) { hook_ = std::move(hook); }
 
     /// Writes the wait down and moves the clock.
-    // uses-cert: stamp GOLD 5565-BF2F-D668-CEB8
-    void waitMs(std::uint32_t ms) override
+    // uses-cert: stamp GOLD 61A9-B982-836C-CED2
+    void wait(core::Delay<core::ms> duration) override
     {
+        const auto ms = static_cast<std::uint32_t>(duration.value());
         journal_.push_back({Step::Wait, ms});
         time_.waitMs(ms);
         if (hook_) {
@@ -270,7 +272,7 @@ inline std::vector<std::size_t> sizesOf(
 }
 
 /// Synthetic image in RAM with its true CRC.
-// uses-cert: stamp GOLD E708-F91C-B3BA-FDB6
+// uses-cert: stamp GOLD 38DD-4F51-8788-CF92
 class FakeImage final : public radio::IImageSource {
 public:
     /// An image of this many patterned bytes.
@@ -291,21 +293,24 @@ public:
     void breakReads() noexcept { unreadable_ = true; }
 
     /// Bytes of the image.
-    // uses-cert: stamp GOLD A7D1-EED3-AF6E-7BE4
-    [[nodiscard]] std::size_t size() const noexcept override
+    // uses-cert: stamp GOLD 8FDE-2692-D99B-939F
+    [[nodiscard]] core::Size<core::bytes> size() const noexcept override
     {
-        return bytes_.size();
+        return sizeOf(bytes_.size());
     }
 
     /// Copies from the image, or nothing when broken.
-    // uses-cert: stamp GOLD BCDB-F70D-8CF6-A18B
+    // uses-cert: stamp GOLD 3752-236D-622D-5706
     [[nodiscard]] radio::RadioResult<std::size_t> read(
-        std::size_t offset, std::span<std::uint8_t> out) const override
+        radio::ImageOffset offset,
+        std::span<std::uint8_t> out) const override
     {
         if (unreadable_) {
             return std::size_t{0};
         }
-        const std::size_t from = std::min(offset, bytes_.size());
+        const std::size_t from = std::min(
+            static_cast<std::size_t>(offset.fromOrigin().value()),
+            bytes_.size());
         const std::size_t count = std::min(out.size(), bytes_.size() - from);
         std::ranges::copy(std::span(bytes_).subspan(from, count),
                           out.begin());
@@ -313,12 +318,12 @@ public:
     }
 
     /// CRC of the bytes, off by one when corrupt.
-    // uses-cert: stamp GOLD 900A-8825-F772-AEED
-    [[nodiscard]] std::uint32_t expectedCrc() const noexcept override
+    // uses-cert: stamp GOLD 40B5-33AC-6610-E4C5
+    [[nodiscard]] core::Crc32 expectedCrc() const noexcept override
     {
-        radio::Crc32 crc;
+        radio::Crc32Accumulator crc;
         crc.update(bytes_);
-        return crc.value() + crcError_;
+        return crcOf(crc.value().value() + crcError_);
     }
 
 private:

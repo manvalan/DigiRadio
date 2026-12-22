@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5C84-C81E-7DA4-C84A
+// uses-cert: stamp-file GOLD 997D-67E1-F5F1-C602
 /// @file
 /// Tests of NvsBlobStore and of the list of namespaces the production may
 /// write: the safe Wi-Fi namespace is readable, never writable.
@@ -72,6 +72,15 @@ TEST(NvsNamespaces, TheServicesNamespaceIsWritableAndIsNotTheSafeOne)
     EXPECT_TRUE(boot_shell::isProductionNamespace("dr_svc"));
     EXPECT_STREQ(boot_shell::kServicesNamespace, "dr_svc");
     EXPECT_STRNE(boot_shell::kServicesNamespace, boot::kSafeWifiNamespace);
+}
+
+/// The radio calibration has a writable namespace of its own.
+// uses-cert: stamp GOLD 88AB-3860-9EF8-1F88
+TEST(NvsNamespaces, TheRadioNamespaceIsWritableAndIsNotTheSafeOne)
+{
+    EXPECT_TRUE(boot_shell::isProductionNamespace("dr_radio"));
+    EXPECT_STREQ(boot_shell::kRadioNamespace, "dr_radio");
+    EXPECT_STRNE(boot_shell::kRadioNamespace, boot::kSafeWifiNamespace);
 }
 
 // uses-cert: stamp GOLD BD8E-3705-7143-7825

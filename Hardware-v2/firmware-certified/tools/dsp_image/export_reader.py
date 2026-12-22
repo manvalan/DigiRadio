@@ -1,4 +1,4 @@
-# uses-cert: stamp-file GOLD 1004-D7A6-D4B0-6D17
+# uses-cert: stamp-file GOLD 3871-B16B-FB3E-75D4
 """Reads the SigmaStudio+ "Export System Files" of the DSP program.
 
 The export states the download sequence twice: as the calls of
@@ -133,11 +133,11 @@ def cross_check(steps, entries):
             raise ExportError(f"header and TxBuffer differ at step {index}")
 
 
-# uses-cert: stamp GOLD ABAE-C03D-629A-A73F
-def read_export(folder):
-    """Returns the steps of the export found in folder (a Path)."""
+# uses-cert: stamp GOLD 6BD8-E11F-53C9-8F53
+def read_export(folder, stem=const.EXPORT_STEM):
+    """Returns the steps of the export named stem in folder (a Path)."""
     def text(suffix):
-        path = folder / (const.EXPORT_STEM + suffix)
+        path = folder / (stem + suffix)
         return path.read_text(encoding="utf-8")
 
     steps = HeaderExport(text(const.HEADER_SUFFIX)).steps()

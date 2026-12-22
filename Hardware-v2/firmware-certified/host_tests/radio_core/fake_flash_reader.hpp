@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9BBC-9FD5-CAD8-AD70
+// uses-cert: stamp-file GOLD 6EF0-90E2-61B4-6BAA
 /// @file
 /// Fake flash of the image store tests: the legacy header followed by three
 /// synthetic images, all in RAM.
@@ -17,7 +17,7 @@ namespace radio_test {
 
 /// Flash region in RAM. A region cut short gives short reads, as a failing
 /// flash would.
-// uses-cert: stamp GOLD FEA0-0AD8-65D9-02DB
+// uses-cert: stamp GOLD 63BF-4504-8284-3F05
 class FakeFlashReader : public radio::IFlashReader {
 public:
     /// A store as the legacy firmware left it.
@@ -30,11 +30,14 @@ public:
         }
     }
 
-    // uses-cert: stamp GOLD 61A9-9C9B-4FA1-9B4D
+    // uses-cert: stamp GOLD 2ED8-618B-9C6D-4CE1
     [[nodiscard]] radio::RadioResult<std::size_t> read(
-        std::size_t offset, std::span<std::uint8_t> out) const override
+        radio::StoreOffset offset,
+        std::span<std::uint8_t> out) const override
     {
-        const std::size_t from = std::min(offset, bytes_.size());
+        const std::size_t from = std::min(
+            static_cast<std::size_t>(offset.fromOrigin().value()),
+            bytes_.size());
         const std::size_t count = std::min(out.size(), bytes_.size() - from);
         std::ranges::copy(std::span(bytes_).subspan(from, count),
                           out.begin());

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3C23-FDD1-643B-8806
+// uses-cert: stamp-file GOLD 6546-9141-30F1-8D6D
 /// @file
 /// Reading of DAB_DIGRAD_STATUS.
 
@@ -13,27 +13,29 @@ namespace {
 
 using Payload = std::span<const std::uint8_t>;
 
-// uses-cert: stamp GOLD A03E-F5BF-543A-71B6
+// uses-cert: stamp GOLD 556A-2541-6906-2FDB
 DabLevels levelsOf(Payload payload) noexcept
 {
     return {static_cast<std::int8_t>(payload[kDigradRssiAt]),
-            static_cast<std::int8_t>(payload[kDigradSnrAt]),
-            payload[kDigradCnrAt]};
+            core::Level<core::dB>{
+                static_cast<std::int8_t>(payload[kDigradSnrAt])},
+            core::Level<core::dB>{payload[kDigradCnrAt]}};
 }
 
-// uses-cert: stamp GOLD BF1F-E521-0A8D-49DD
+// uses-cert: stamp GOLD 8558-D8CB-C6EB-256C
 DabFic ficOf(Payload payload) noexcept
 {
-    return {payload[kDigradFicQualityAt],
+    return {core::Ratio<core::percent>{payload[kDigradFicQualityAt]},
             readLe16(payload, kDigradFibErrorsAt),
             (payload[kDigradFlagsAt] & kDigradFicErrorBit) != 0};
 }
 
-// uses-cert: stamp GOLD 319A-5FB6-10A0-1240
+// uses-cert: stamp GOLD 9F77-0EEE-E241-4D2C
 DabLock lockOf(Payload payload) noexcept
 {
     return {(payload[kDigradFlagsAt] & kDigradAcquiredBit) != 0,
-            payload[kDigradFicQualityAt] > 0, payload[kDigradTuneIndexAt]};
+            payload[kDigradFicQualityAt] > 0,
+            DabChannelIndex{payload[kDigradTuneIndexAt]}};
 }
 
 }  // namespace

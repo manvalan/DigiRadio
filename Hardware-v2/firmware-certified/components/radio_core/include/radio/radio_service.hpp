@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 38F6-5CFA-F30B-DD73
+// uses-cert: stamp-file GOLD D43D-2B6D-3586-B861
 /// @file
 /// The radio: one owner of the chip that takes commands and publishes its
 /// health.
@@ -8,8 +8,11 @@
 
 #include "radio/alive.hpp"
 #include "radio/analog_window.hpp"
+#include "radio/calibration_outcome.hpp"
 #include "radio/command_runner.hpp"
+#include "radio/crystal_calibrator.hpp"
 #include "radio/health_box.hpp"
+#include "radio/radio_hardware.hpp"
 #include "radio/radio_brief.hpp"
 #include "radio/radio_command.hpp"
 #include "radio/radio_error.hpp"
@@ -20,19 +23,21 @@
 namespace radio {
 
 /// How a command went, with the health right after it.
-// uses-cert: stamp GOLD E894-4E3A-F75A-CF5E
+// uses-cert: stamp GOLD 2B11-BC80-4BED-A462
 struct CommandStatus {
     /// Ok, or why the command failed.
     RadioStatus outcome;
     /// The health published after the command.
     RadioHealth health;
+    /// What a calibration command answered; empty for the others.
+    std::optional<CalibrationOutcome> calibration{};
 };
 
 /// Single owner of the transport and the tuners: construct it and call
 /// handle() on one task only; health() and brief() may be called from any
 /// task. About 7 KB with the tuners: keep it static. It never powers the
 /// analog side.
-// uses-cert: stamp GOLD 5BE5-1E08-CA5C-1D43
+// uses-cert: stamp GOLD 947A-C24D-E9D7-26C5
 class RadioService final
     : public IRadioHealthSource, public IRadioBriefState {
 public:
@@ -62,7 +67,14 @@ public:
 
 private:
     /// Runs the command, unless the analog side forbids it.
-    [[nodiscard]] RadioStatus gated(const RadioCommand& command);
+    [[nodiscard]] RadioStatus gated(
+        const RadioCommand& command,
+        std::optional<CalibrationOutcome>& calibration);
+
+    /// Gives the command to the runner or to the calibrator.
+    [[nodiscard]] RadioStatus execute(
+        const RadioCommand& command,
+        std::optional<CalibrationOutcome>& calibration);
 
     /// Forgets the chip after a new power-on.
     void forgetAfterPowerCycle();
@@ -78,8 +90,11 @@ private:
 
     AnalogWindow& window_;
     IAlive& alive_;
+    const CrystalSettings& crystal_;
     HealthBox box_;
+    RadioHardware hardware_;
     CommandRunner runner_;
+    CrystalCalibrator calibrator_;
 };
 
 }  // namespace radio

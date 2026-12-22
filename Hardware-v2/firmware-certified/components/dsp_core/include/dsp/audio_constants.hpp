@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 329A-CCD1-874D-4217
+// uses-cert: stamp-file GOLD 058C-2D7F-F884-9FCD
 /// @file
 /// Levels, waits and cell pairs of the audio controls. Values only: no
 /// function lives here.
@@ -55,6 +55,13 @@ constexpr StereoCells kMasterVolCells{kCellMasterVolLeft, kCellMasterVolRight};
 /// Source mute cells.
 constexpr StereoCells kSourceMuteCells{
     kCellSourceMuteLeft, kCellSourceMuteRight};
+
+/// Loudness level that leaves the sound as it is, at any volume: 0 dB.
+constexpr std::int32_t kLoudnessFlat = kMuteOpen;
+
+/// Bluetooth output mute cells.
+constexpr StereoCells kOutputMuteCells{
+    kCellOutputMuteLeft, kCellOutputMuteRight};
 
 /// The program starts with the master volume silent: whoever owns the
 /// volume raises it, and nothing plays at the level of the export before.

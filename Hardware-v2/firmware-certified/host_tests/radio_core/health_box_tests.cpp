@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D4AB-FE05-C189-AF1F
+// uses-cert: stamp-file GOLD 5D6E-4815-8A92-AE95
 /// @file
 /// Host tests of the published health of the radio.
 
@@ -19,22 +19,22 @@ radio::RadioStatus failure(radio::RadioError error)
 }
 
 /// The health after publishing a powered radio.
-// uses-cert: stamp GOLD 53AD-6024-8A74-A462
+// uses-cert: stamp GOLD 6077-8E7C-EB71-7596
 radio::RadioHealth published(radio::HealthBox& box)
 {
-    box.publish({.analog = true});
+    box.publish({.analog = radio::AnalogSupply::On});
     return box.health();
 }
 
 }  // namespace
 
 /// Before any command only the store is known.
-// uses-cert: stamp GOLD 067E-0A7C-674C-08EA
+// uses-cert: stamp GOLD F0DD-02D8-294F-E000
 TEST(HealthBox, StartsWithTheStoreOnly)
 {
     const radio::HealthBox box{kValidStore};
     const radio::RadioHealth health = box.health();
-    EXPECT_FALSE(health.analog);
+    EXPECT_EQ(health.analog, radio::AnalogSupply::Off);
     ASSERT_TRUE(health.store.has_value());
     EXPECT_EQ(health.store->state, radio::StoreState::Valid);
 }

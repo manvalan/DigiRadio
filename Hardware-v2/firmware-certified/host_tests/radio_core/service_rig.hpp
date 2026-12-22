@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1ABC-681D-C05D-1B2E
+// uses-cert: stamp-file GOLD 8005-6CB4-4999-1F50
 /// @file
 /// A RadioService over the fakes.
 #pragma once
@@ -6,8 +6,11 @@
 #include <vector>
 
 #include "boot_fakes.hpp"
+#include "crystal_values.hpp"
 #include "fake_flash_reader.hpp"
+#include "fake_xtal_stores.hpp"
 #include "image_test_constants.hpp"
+#include "radio/crystal_settings.hpp"
 #include "radio/gated_reset_pin.hpp"
 #include "radio/gated_spi_device.hpp"
 #include "radio/post_boot_configurator.hpp"
@@ -27,7 +30,7 @@ enum class StoreSetup : std::uint8_t {
 };
 
 /// Flash, analog side and watchdog.
-// uses-cert: stamp GOLD 5F02-0629-3C49-C3EE
+// uses-cert: stamp GOLD 0CD7-4DC2-5AA8-0B20
 struct ServiceSeams {
     /// Prepares the store.
     // uses-cert: stamp GOLD 5EAD-08AB-FD4F-AFCB
@@ -63,6 +66,10 @@ struct ServiceSeams {
     FakeAnalog analog;
     /// Watchdog.
     FakeAlive alive;
+    /// Crystal values of the boot.
+    radio::CrystalSettings crystal{kBootResolved};
+    /// Record of a calibration.
+    FakeXtalStore store;
 };
 
 /// The analog window and the gates of the chip.
@@ -120,7 +127,7 @@ struct ServiceWires {
 };
 
 /// The service and everything around it.
-// uses-cert: stamp GOLD 49A8-3C6A-9C44-5192
+// uses-cert: stamp GOLD 3A2D-0887-B26C-3CF0
 struct ServiceRig {
     /// A rig with this store.
     // uses-cert: stamp GOLD 7122-38AB-E928-187D
@@ -141,11 +148,13 @@ struct ServiceRig {
         {wires.transport, wires.gates.rstb, wires.delay, bench.time,
          wires.setup},
         {images.patch, images.fm, images.dab},
-        {kBootIbias, kBootXtalHz, kBootCtun}};
+        seams.crystal};
     /// The unit under test.
     radio::RadioService service{{loader, wires.transport, wires.stc,
                                  seams.flash, wires.gates.window,
-                                 seams.alive}};
+                                 seams.alive,
+                                 {seams.crystal, seams.store,
+                                  wires.delay}}};
 
     /// The opcodes written to the chip, oldest first.
     // uses-cert: stamp GOLD D0C2-3DF8-61DD-8BD7

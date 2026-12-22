@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8ED3-76FF-9007-29CF
+// uses-cert: stamp-file GOLD 0E0D-32B5-B199-8ADE
 /// @file
 /// Validated band and stage of the parametric EQ.
 #pragma once
@@ -11,7 +11,7 @@
 namespace dsp {
 
 /// A peaking band inside the limits of eq_constants.hpp.
-// uses-cert: stamp GOLD DE5C-BDC0-08FD-3D8F
+// uses-cert: stamp GOLD B61D-EE69-EFAC-54BD
 class EqBandSetting {
 public:
     /// Checks the band: centre within kEqMinHz..kEqMaxHz and below half the
@@ -19,6 +19,9 @@ public:
     /// infinity included, is DspError::BadArgument.
     [[nodiscard]] static std::expected<EqBandSetting, DspError> make(
         double centerHz, double q, double gainDb);
+
+    /// Two bands with the same centre, q and gain.
+    [[nodiscard]] bool operator==(const EqBandSetting&) const = default;
 
     /// Centre frequency.
     // uses-cert: stamp GOLD 0A21-BE2C-DEB7-0AA5

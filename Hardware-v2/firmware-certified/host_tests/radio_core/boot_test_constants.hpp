@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 46EF-1878-FD23-0C8B
+// uses-cert: stamp-file GOLD C72A-0D22-EA64-A9E2
 /// @file
 /// Values that the boot host tests expect. Every image byte is synthetic.
 #pragma once
@@ -84,12 +84,17 @@ constexpr std::uint32_t kSlowTransferMs = 700;
 
 /// Crystal data the boot tests pass in.
 constexpr std::uint8_t kBootIbias = 72;
-constexpr std::uint32_t kBootXtalHz = 19200000;
+constexpr std::int32_t kBootXtalHz = 19200000;
 constexpr std::uint8_t kBootCtun = 5;
 
 /// POWER_UP that those values make (AN649).
 constexpr std::array<std::uint8_t, 16> kBootPowerUpBytes = {
     0x01, 0x00, 0x17, 72, 0x00, 0xF8, 0x24, 0x01,
     5,    0x10, 0x00, 0x00, 0x00, 0x18, 0x00, 0x00};
+
+/// POWER_UP of the calibrated values of the record tests.
+constexpr std::array<std::uint8_t, 16> kRecalibratedBytes = {
+    0x01, 0x00, 0x17, 80, 0x06, 0xF7, 0x24, 0x01,
+    3,    0x10, 0x00, 0x00, 0x00, 0x18, 0x00, 0x00};
 
 }  // namespace radio_test

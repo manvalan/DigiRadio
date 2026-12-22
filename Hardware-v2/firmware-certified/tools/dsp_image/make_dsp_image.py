@@ -1,4 +1,4 @@
-# uses-cert: stamp-file GOLD 1906-026C-904B-B910
+# uses-cert: stamp-file GOLD C095-4F9D-3784-6A99
 """Converts the SigmaStudio+ export of the DSP program into a binary image.
 
 Format, version 1, all numbers big-endian:
@@ -8,7 +8,7 @@ Format, version 1, all numbers big-endian:
 A delay record keeps the export's form: address 0 and the 2-byte delay
 count as data. The same export always gives the same bytes.
 
-Usage: make_dsp_image.py [--export FOLDER] [--output FILE]
+Usage: make_dsp_image.py [--export FOLDER] [--output FILE] [--stem NAME]
 Exit status is non-zero, with a message, when the export is malformed.
 """
 
@@ -56,7 +56,7 @@ def build_image(steps):
     return head + b"".join(_record(step) for step in steps)
 
 
-# uses-cert: stamp GOLD 490E-0FF8-FB06-933C
+# uses-cert: stamp GOLD 6A9C-F1EA-C7A6-9E91
 def _arguments(argv):
     """Reads the command line."""
     parser = argparse.ArgumentParser(description="Build the DSP image.")
@@ -64,15 +64,17 @@ def _arguments(argv):
         "--export", type=Path, default=HERE / const.DEFAULT_EXPORT)
     parser.add_argument(
         "--output", type=Path, default=HERE / const.DEFAULT_OUTPUT)
+    parser.add_argument("--stem", default=const.EXPORT_STEM)
     return parser.parse_args(argv)
 
 
-# uses-cert: stamp GOLD 7013-B180-FEB2-96C4
+# uses-cert: stamp GOLD 3F12-4211-8111-19F0
 def main(argv=None):
     """Writes the image; returns 1, writing nothing, on a bad export."""
     options = _arguments(argv)
     try:
-        image = build_image(export_reader.read_export(options.export))
+        image = build_image(
+            export_reader.read_export(options.export, options.stem))
         options.output.write_bytes(image)
     except (export_reader.ExportError, OSError, UnicodeError) as error:
         print(f"make_dsp_image: {error}", file=sys.stderr)

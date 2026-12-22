@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0E85-8BD3-B3E4-40A2
+// uses-cert: stamp-file GOLD 4DE1-93F6-76A1-E513
 /// @file
 /// The way of a tuner to the chip.
 
@@ -6,7 +6,7 @@
 
 namespace radio {
 
-// uses-cert: stamp GOLD 4810-CE6C-0EBC-A52C
+// uses-cert: stamp GOLD EA8C-DE3A-D25A-D7AC
 TunerLink::TunerLink(SiTransport& transport,
                      const IBootStatus& boot,
                      StcWaiter& stc,
@@ -15,31 +15,31 @@ TunerLink::TunerLink(SiTransport& transport,
 {
 }
 
-// uses-cert: stamp GOLD 7C52-AB2F-C183-2FFA
+// uses-cert: stamp GOLD 594F-45E9-7451-5FAC
 RadioStatus TunerLink::requireBand() const noexcept
 {
     return requireBooted(boot_, band_);
 }
 
-// uses-cert: stamp GOLD 5CF1-A2CF-E4C0-1EAC
+// uses-cert: stamp GOLD 9B27-FAA3-481F-13AF
 RadioStatus TunerLink::send(const SiCommand& command)
 {
     return transport_.send(command);
 }
 
-// uses-cert: stamp GOLD 0898-C17B-69EA-E388
+// uses-cert: stamp GOLD 5D0B-2AA6-FA3D-2F34
 RadioStatus TunerLink::sendBytes(std::span<const std::uint8_t> bytes)
 {
     return transport_.sendBytes(bytes);
 }
 
-// uses-cert: stamp GOLD 6A07-01C7-EE44-FE5E
-RadioStatus TunerLink::waitStc(std::uint64_t timeoutMs)
+// uses-cert: stamp GOLD C4E3-F4C5-B393-A516
+RadioStatus TunerLink::waitStc(core::Delay<core::ms> timeout)
 {
-    return stc_.wait(timeoutMs);
+    return stc_.wait(timeout);
 }
 
-// uses-cert: stamp GOLD 8055-17B8-C7F2-2399
+// uses-cert: stamp GOLD F355-EA76-6CF3-740A
 RadioResult<SiReply> TunerLink::read(std::span<std::uint8_t> buffer)
 {
     return transport_.readReply(buffer).and_then([](const SiReply& reply) {
@@ -47,7 +47,7 @@ RadioResult<SiReply> TunerLink::read(std::span<std::uint8_t> buffer)
     });
 }
 
-// uses-cert: stamp GOLD 73E2-FE42-DE6B-AF03
+// uses-cert: stamp GOLD A996-E3F5-E3F2-E2B6
 RadioResult<SiReply> TunerLink::query(const SiCommand& command,
                                       std::span<std::uint8_t> buffer)
 {

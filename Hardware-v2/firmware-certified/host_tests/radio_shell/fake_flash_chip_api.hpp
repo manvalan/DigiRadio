@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 74C1-84CA-D395-821B
+// uses-cert: stamp-file GOLD 1830-7029-9C9A-7032
 /// @file
 /// Test double of the flash chip seam.
 #pragma once
@@ -14,7 +14,7 @@
 namespace radio_shell_test {
 
 /// Chip that records each read and fills the bytes with one value.
-// uses-cert: stamp GOLD DA94-7B86-966B-4C32
+// uses-cert: stamp GOLD 2429-326F-356B-1AEC
 class FakeFlashChipApi final : public radio_shell::IFlashChipApi {
 public:
     /// One read as it reached the chip.
@@ -25,11 +25,14 @@ public:
     };
 
     /// Records the read, fills out and returns the scripted code.
-    // uses-cert: stamp GOLD 9352-2686-B939-4829
+    // uses-cert: stamp GOLD 04B5-AAA5-EF16-EE2D
     [[nodiscard]] boot_shell::EspCode readChip(
-        std::uint32_t address, std::span<std::uint8_t> out) const override
+        core::FlashOffset address,
+        std::span<std::uint8_t> out) const override
     {
-        reads_.push_back({address, out.size()});
+        reads_.push_back(
+            {static_cast<std::uint32_t>(address.fromOrigin().value()),
+             out.size()});
         std::ranges::fill(out, std::uint8_t{1});
         return code_;
     }

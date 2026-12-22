@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7AAA-4A37-32D3-8B67
+// uses-cert: stamp-file GOLD 8A27-326D-151C-A095
 /// @file
 /// Test doubles of the radio service: a chip that boots either band and
 /// answers the tuners, the analog side and the watchdog.
@@ -8,6 +8,8 @@
 #include <cstddef>
 #include <cstdint>
 #include <functional>
+#include <map>
+#include <optional>
 #include <span>
 #include <utility>
 
@@ -22,7 +24,7 @@
 namespace radio_test {
 
 /// What the chip adds to a reply for the tuners.
-// uses-cert: stamp GOLD 0275-CC59-E77F-9117
+// uses-cert: stamp GOLD 4938-B3AE-D398-C57B
 class ChipReplies {
 public:
     /// From now on the list says it is longer than one read can carry.
@@ -37,13 +39,32 @@ public:
     // uses-cert: stamp GOLD A27C-EE34-BA8F-3D1D
     void withholdStc() noexcept { stc_ = 0; }
 
+    /// The station of these chip units is strong and this many FREQOFF
+    /// steps off.
+    // uses-cert: stamp GOLD 4ED4-88D6-80E5-41A4
+    void hearStation(std::uint16_t units, std::int8_t steps)
+    {
+        stations_[units] = steps;
+    }
+
+    /// Notes which channel was tuned.
+    // uses-cert: stamp GOLD 670E-B5D0-4DBA-76B9
+    void tuned(std::uint16_t units)
+    {
+        const auto found = stations_.find(units);
+        steps_.reset();
+        if (found != stations_.end()) {
+            steps_ = found->second;
+        }
+    }
+
     /// Adds to a reply what a tuner expects after this command.
-    // uses-cert: stamp GOLD 6383-43A0-34B6-C4AF
+    // uses-cert: stamp GOLD E4D2-B92B-5AA8-AF61
     void dress(std::uint8_t last, std::span<std::uint8_t> in)
     {
         in[1] |= stc_;
         if (last == kSeenFmRsq) {
-            copy(kRsqReply, in);
+            tellSignal(in);
         }
         if (last == kSeenDigrad) {
             copy(kDigradReply, in);
@@ -57,6 +78,20 @@ public:
     }
 
 private:
+    /// The signal of the tuned channel: the canned weak one unless the
+    /// station was set.
+    // uses-cert: stamp GOLD E17B-EB82-7678-9851
+    void tellSignal(std::span<std::uint8_t> in) const
+    {
+        auto reply = kRsqReply;
+        if (steps_) {
+            reply[kRsqStepsAt] = static_cast<std::uint8_t>(*steps_);
+            reply[kRsqStrengthAt] = kStrongRssi;
+            reply[kRsqNoiseAt] = kStrongSnr;
+        }
+        copy(reply, in);
+    }
+
     // uses-cert: stamp GOLD 485F-F199-942F-10C5
     void tellNews(std::span<std::uint8_t> in)
     {
@@ -92,11 +127,13 @@ private:
     std::uint8_t stc_ = kStcBit;
     bool hugeList_ = false;
     bool listNews_ = false;
+    std::map<std::uint16_t, std::int8_t> stations_;
+    std::optional<std::int8_t> steps_;
 };
 
 /// The boot chip, made to run the application that was loaded and to answer
 /// the status and list queries of the tuners.
-// uses-cert: stamp GOLD 5CA3-7F20-334B-D218
+// uses-cert: stamp GOLD 2864-4D3D-FA6A-26C8
 class ServiceChip final : public platform::ISpiDevice {
 public:
     /// The inner chip must outlive this one.
@@ -106,6 +143,13 @@ public:
     /// Every transfer, reads and writes.
     // uses-cert: stamp GOLD 32C3-DC48-71EB-9318
     [[nodiscard]] std::size_t transfers() const noexcept { return count_; }
+
+    /// The last FM or DAB tune command written.
+    // uses-cert: stamp GOLD E6EF-4B6F-2A0F-AFA2
+    [[nodiscard]] const std::vector<std::uint8_t>& tune() const noexcept
+    {
+        return tune_;
+    }
 
     /// What the chip answers to the tuners.
     // uses-cert: stamp GOLD D666-4013-C2D1-A378
@@ -156,10 +200,17 @@ private:
     }
 
     /// Keeps the command written, and which image was loaded.
-    // uses-cert: stamp GOLD 23C2-26B9-4743-5D30
+    // uses-cert: stamp GOLD 42BC-AC5B-BCCD-C1CE
     void note(std::span<const std::uint8_t> out)
     {
         last_ = out.front();
+        if (last_ == kSeenFmTune || last_ == kSeenDabTune) {
+            tune_.assign(out.begin(), out.end());
+        }
+        if (last_ == kSeenFmTune) {
+            replies_.tuned(static_cast<std::uint16_t>(
+                out[kTuneLowAt] | (out[kTuneHighAt] << kByteBits)));
+        }
         if (last_ == kSeenHostLoad) {
             // Pieces are padded to the same length: only the DAB image
             // has a byte past the end of the FM one.
@@ -174,10 +225,11 @@ private:
     bool broken_ = false;
     ChipReplies replies_;
     std::function<void()> hook_;
+    std::vector<std::uint8_t> tune_;
 };
 
 /// Analog side that the test switches.
-// uses-cert: stamp GOLD AEE4-C172-DD60-2F91
+// uses-cert: stamp GOLD BE21-9B2B-E45D-3888
 class FakeAnalog final : public radio::IAnalogState {
 public:
     /// What the test set; on at the start.
@@ -185,8 +237,8 @@ public:
     [[nodiscard]] bool analogOn() const override { return on; }
 
     /// The power-ons the test counted.
-    // uses-cert: stamp GOLD 67E1-9038-1547-686B
-    [[nodiscard]] std::uint32_t powerCycles() const override
+    // uses-cert: stamp GOLD A987-23F1-BBF2-8F27
+    [[nodiscard]] core::PowerEpoch powerCycles() const override
     {
         return cycles;
     }
@@ -195,7 +247,7 @@ public:
     bool on = true;
 
     /// Power-ons so far.
-    std::uint32_t cycles = 1;
+    core::PowerEpoch cycles = core::PowerEpoch::first().next();
 };
 
 /// Watchdog that counts.
