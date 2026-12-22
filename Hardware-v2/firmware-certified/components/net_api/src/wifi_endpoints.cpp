@@ -32,7 +32,7 @@ boot::HttpResponse scanFailure(PortFailure failure)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 18DD-884C-C080-9150
+// uses-cert: stamp GOLD CF6C-A928-068D-49A2
 boot::HttpResponse WifiProvisionEndpoint::handle(
     const boot::HttpRequest& request)
 {
@@ -48,7 +48,7 @@ boot::HttpResponse WifiProvisionEndpoint::handle(
     return storeAndAnswer(*credentials);
 }
 
-// uses-cert: stamp GOLD 4CD0-F95A-1749-4334
+// uses-cert: stamp GOLD 9ACE-AD7E-429A-14BD
 boot::HttpResponse WifiProvisionEndpoint::storeAndAnswer(
     const boot::WifiCredentials& credentials)
 {
@@ -59,7 +59,7 @@ boot::HttpResponse WifiProvisionEndpoint::storeAndAnswer(
     return okResponse(serializeRebootAnswer(tokens::kSaved, kNoRestart));
 }
 
-// uses-cert: stamp GOLD D5E6-E9C4-AC8D-5F30
+// uses-cert: stamp GOLD D2C6-D959-EFBF-52CB
 boot::HttpResponse WifiResetEndpoint::handle(
     const boot::HttpRequest& request)
 {

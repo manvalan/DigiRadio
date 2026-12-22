@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4967-864C-2961-9047
+// uses-cert: stamp-file GOLD 842B-FA6E-A772-218C
 /// @file
 /// The Wi-Fi routes: provisioning, reset and scan.
 #pragma once
@@ -7,7 +7,6 @@
 
 #include "api/command_gate.hpp"
 #include "api/long_endpoint.hpp"
-#include "api/restart_scheduler.hpp"
 #include "api/wifi_scan.hpp"
 #include "api/wifi_setup.hpp"
 #include "boot/endpoint.hpp"
@@ -17,14 +16,13 @@ namespace api {
 /// POST /api/wifi: stores the credentials and answers
 /// {"status":"saved","reboot_in_sec":0}. The radio does not restart: the
 /// owner of the port joins the new network.
-// uses-cert: stamp GOLD 5C28-9030-9F76-B4AA
+// uses-cert: stamp GOLD 6AB8-F858-5293-7B0A
 class WifiProvisionEndpoint final : public boot::IEndpoint {
 public:
     /// Serves the route over the ports, which must outlive the endpoint.
-    // uses-cert: stamp GOLD 3C99-2760-FFD1-A2EF
-    WifiProvisionEndpoint(IWifiSetup& port, IRestartScheduler& restart,
-                          const ICommandGate& gate) noexcept
-        : port_(port), restart_(restart), gate_(gate)
+    // uses-cert: stamp GOLD F470-881A-589A-8779
+    WifiProvisionEndpoint(IWifiSetup& port, const ICommandGate& gate) noexcept
+        : port_(port), gate_(gate)
     {
     }
 
@@ -37,21 +35,19 @@ private:
         const boot::WifiCredentials& credentials);
 
     IWifiSetup& port_;
-    IRestartScheduler& restart_;
     const ICommandGate& gate_;
 };
 
 /// POST /api/wifi/reset: forgets the credentials and answers
 /// {"status":"reset","reboot_in_sec":0}, without a restart. The body is not
 /// read.
-// uses-cert: stamp GOLD FA94-B034-B114-7CDA
+// uses-cert: stamp GOLD 1536-0EDE-5E44-D450
 class WifiResetEndpoint final : public boot::IEndpoint {
 public:
     /// Serves the route over the ports, which must outlive the endpoint.
-    // uses-cert: stamp GOLD 0B01-8426-BF3F-A97E
-    WifiResetEndpoint(IWifiSetup& port, IRestartScheduler& restart,
-                      const ICommandGate& gate) noexcept
-        : port_(port), restart_(restart), gate_(gate)
+    // uses-cert: stamp GOLD 60AF-98AA-C46B-0E0F
+    WifiResetEndpoint(IWifiSetup& port, const ICommandGate& gate) noexcept
+        : port_(port), gate_(gate)
     {
     }
 
@@ -61,7 +57,6 @@ public:
 
 private:
     IWifiSetup& port_;
-    IRestartScheduler& restart_;
     const ICommandGate& gate_;
 };
 

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DFB6-F9E1-75D0-236A
+// uses-cert: stamp-file GOLD 06A7-723B-5DC9-FA68
 /// @file
 /// POST /api/wifi, /api/wifi/reset and /api/wifi/scan.
 
@@ -44,14 +44,13 @@ constexpr auto kBadBodies = std::to_array<BadBody>({
 });
 
 /// The fakes and the three endpoints over them.
-// uses-cert: stamp GOLD 70F3-ACCF-BC8F-C386
+// uses-cert: stamp GOLD 684B-3929-2535-0539
 struct Rig {
     api_test::FakeWifiSetup setup;
     api_test::FakeWifiScan scanner;
-    api_test::FakeRestartScheduler restart;
     api_test::FakeCommandGate gate;
-    api::WifiProvisionEndpoint provision{setup, restart, gate};
-    api::WifiResetEndpoint reset{setup, restart, gate};
+    api::WifiProvisionEndpoint provision{setup, gate};
+    api::WifiResetEndpoint reset{setup, gate};
     api::WifiScanEndpoint scan{scanner, gate};
 };
 
@@ -77,7 +76,7 @@ api::WifiNetworkView networkOf(const char* ssid)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 7E1B-3E56-1E90-810C
+// uses-cert: stamp GOLD 794F-5159-3B3A-7144
 TEST(WifiProvision, StoresWithoutRestartingAndAnswersTheContract)
 {
     Rig rig;
@@ -89,7 +88,6 @@ TEST(WifiProvision, StoresWithoutRestartingAndAnswersTheContract)
     EXPECT_EQ(rig.setup.calls.ssid, "Casa");
     EXPECT_EQ(rig.setup.calls.password, "segreta123");
     EXPECT_EQ(rig.setup.calls.stores, 1U);
-    EXPECT_EQ(rig.restart.delays.size(), 0U);
     EXPECT_EQ(rig.gate.asked, CommandId::WifiSet);
 }
 
@@ -104,7 +102,7 @@ TEST(WifiProvision, AnAbsentPasswordIsAnOpenNetwork)
     EXPECT_TRUE(rig.setup.calls.password.empty());
 }
 
-// uses-cert: stamp GOLD E669-C936-FBE4-F34E
+// uses-cert: stamp GOLD C98E-3BE7-7966-76A7
 TEST(WifiProvision, ABadBodyIsRefusedWithoutStoringNorEchoingIt)
 {
     Rig rig;
@@ -117,10 +115,9 @@ TEST(WifiProvision, ABadBodyIsRefusedWithoutStoringNorEchoingIt)
         EXPECT_EQ(response.body.find(kSecretWord), std::string::npos);
     }
     EXPECT_EQ(rig.setup.calls.stores, 0U);
-    EXPECT_EQ(rig.restart.delays.size(), 0U);
 }
 
-// uses-cert: stamp GOLD 923D-922A-3D49-D878
+// uses-cert: stamp GOLD A453-28B5-C8B9-D9B9
 TEST(WifiProvision, AFailedStoreIsReported)
 {
     Rig rig;
@@ -130,10 +127,9 @@ TEST(WifiProvision, AFailedStoreIsReported)
 
     EXPECT_EQ(response.status, HttpStatus::InternalError);
     EXPECT_EQ(response.body, errorBody("store_failed"));
-    EXPECT_EQ(rig.restart.delays.size(), 0U);
 }
 
-// uses-cert: stamp GOLD C2EB-6934-7878-054E
+// uses-cert: stamp GOLD F9A7-413C-0640-7429
 TEST(WifiReset, ForgetsWithoutRestarting)
 {
     Rig rig;
@@ -143,11 +139,10 @@ TEST(WifiReset, ForgetsWithoutRestarting)
     EXPECT_EQ(response.status, HttpStatus::Ok);
     EXPECT_EQ(response.body, kReset);
     EXPECT_EQ(rig.setup.calls.forgets, 1U);
-    EXPECT_EQ(rig.restart.delays.size(), 0U);
     EXPECT_EQ(rig.gate.asked, CommandId::WifiForget);
 }
 
-// uses-cert: stamp GOLD 55F8-ED2F-6D80-536C
+// uses-cert: stamp GOLD 1B91-B441-1AEB-18B1
 TEST(WifiReset, AFailedForgetIsReported)
 {
     Rig rig;
@@ -156,10 +151,9 @@ TEST(WifiReset, AFailedForgetIsReported)
     const auto response = post(rig.reset, "{}");
 
     EXPECT_EQ(response.body, errorBody("store_failed"));
-    EXPECT_EQ(rig.restart.delays.size(), 0U);
 }
 
-// uses-cert: stamp GOLD 0D4F-CAF2-5F7C-D06A
+// uses-cert: stamp GOLD ADC0-AA19-B26C-A6A3
 TEST(WifiEndpoints, ARefusedCommandAndAGetReachNoPort)
 {
     Rig rig;
@@ -173,7 +167,6 @@ TEST(WifiEndpoints, ARefusedCommandAndAGetReachNoPort)
     }
 
     EXPECT_EQ(rig.setup.calls.stores + rig.setup.calls.forgets, 0U);
-    EXPECT_EQ(rig.restart.delays.size(), 0U);
 }
 
 // uses-cert: stamp GOLD 738F-F0AB-8287-DF62
