@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B893-7B78-6BDA-3AC3
+// uses-cert: stamp-file GOLD 1C1A-9C62-FA84-154B
 /// @file
 /// Tests of the playback state value.
 
@@ -26,7 +26,7 @@ TEST(PlaybackState, CreateKeepsTheFields)
     EXPECT_EQ(state->source(), svc::AudioSource::Dab);
 }
 
-// uses-cert: stamp GOLD 9154-2195-48CA-62C6
+// uses-cert: stamp GOLD 89FB-EA7E-DB33-65C6
 TEST(PlaybackState, VolumeOutsideTheRangeIsRefused)
 {
     for (const int volume :
@@ -34,11 +34,11 @@ TEST(PlaybackState, VolumeOutsideTheRangeIsRefused)
         const auto state = svc::PlaybackState::create(
             std::nullopt, volume, svc::AudioSource::Fm);
         ASSERT_FALSE(state.has_value());
-        EXPECT_EQ(state.error(), svc::PlaybackError::OutOfRange);
+        EXPECT_EQ(state.error(), svc::PlaybackDecodeError::OutOfRange);
     }
 }
 
-// uses-cert: stamp GOLD A6CD-AED4-B0E8-EF5E
+// uses-cert: stamp GOLD 95DD-63C8-6602-DD4A
 TEST(PlaybackState, ATargetNoStationCouldHaveIsRefused)
 {
     for (const svc::TuneTarget& target :
@@ -48,7 +48,7 @@ TEST(PlaybackState, ATargetNoStationCouldHaveIsRefused)
         const auto state = svc::PlaybackState::create(
             target, svc_test::kQuietVolumeDb, svc::AudioSource::Fm);
         ASSERT_FALSE(state.has_value());
-        EXPECT_EQ(state.error(), svc::PlaybackError::OutOfRange);
+        EXPECT_EQ(state.error(), svc::PlaybackDecodeError::OutOfRange);
     }
 }
 
