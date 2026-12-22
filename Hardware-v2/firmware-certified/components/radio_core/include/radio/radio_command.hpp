@@ -1,0 +1,71 @@
+// uses-cert: stamp-file GOLD 6DAA-2A6B-D77B-BF9A
+/// @file
+/// What the radio task can be asked to do.
+#pragma once
+
+#include <variant>
+
+#include "radio/band.hpp"
+#include "radio/dab_channel.hpp"
+#include "radio/dab_command.hpp"
+#include "radio/fm_frequency.hpp"
+
+namespace radio {
+
+namespace command {
+
+/// Boot the application of a band, unless it already runs.
+// uses-cert: stamp GOLD 0A59-A098-7DEB-797A
+struct Boot {
+    /// The band wanted.
+    Band band;
+};
+
+/// Tune an FM channel, booting FM when needed.
+// uses-cert: stamp GOLD E691-F78E-C06B-F087
+struct TuneFm {
+    /// The channel.
+    FmFrequency frequency;
+};
+
+/// Tune a DAB channel, booting DAB and giving it the plan when needed.
+// uses-cert: stamp GOLD 3778-453C-1850-B0E4
+struct TuneDab {
+    /// The channel.
+    DabChannel channel;
+};
+
+/// Read the services of the tuned DAB ensemble.
+// uses-cert: stamp GOLD C781-75F7-A092-A6F3
+struct LoadServices {};
+
+/// Play a service of the loaded list.
+// uses-cert: stamp GOLD 5311-0370-8576-1F8F
+struct StartService {
+    /// The service and its component.
+    DabServiceRef service;
+};
+
+/// Stop the service that plays, if any.
+// uses-cert: stamp GOLD 9A99-4CB5-E197-AD77
+struct StopService {};
+
+/// Read the signal of the running band again, for the health. Ok, with
+/// nothing to do, when no application runs.
+// uses-cert: stamp GOLD A88D-90FD-E498-852C
+struct Refresh {};
+
+/// Hold the chip in reset. Works with the analog side off too.
+// uses-cert: stamp GOLD BE49-1C2F-5337-200D
+struct Shutdown {};
+
+}  // namespace command
+
+/// One command of the radio task.
+using RadioCommand = std::variant<command::Boot, command::TuneFm,
+                                   command::TuneDab, command::LoadServices,
+                                   command::StartService,
+                                   command::StopService, command::Refresh,
+                                   command::Shutdown>;
+
+}  // namespace radio
