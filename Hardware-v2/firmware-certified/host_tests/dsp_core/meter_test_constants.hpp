@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 19DD-B77E-4B0C-0040
+// uses-cert: stamp-file GOLD 33D4-170D-B203-88BB
 /// @file
 /// Words and levels of the meter tests. Values only.
 #pragma once
@@ -37,5 +37,13 @@ constexpr std::int32_t kEvenWords[] = {0, kHalfScale, 0, kHalfScale, 0,
     kHalfScale, 0, kHalfScale, 0, kHalfScale};
 /// The middle of the floor and of half scale.
 constexpr core::Level<core::ddBFS> kEvenMedian{-630};
+
+}  // namespace dsp::meter_test
+
+namespace dsp::meter_test {
+
+constexpr std::int32_t kRounds = 500;
+constexpr std::chrono::milliseconds kAnswerWait{5000};
+constexpr std::chrono::milliseconds kShortWait{5};
 
 }  // namespace dsp::meter_test

@@ -842,6 +842,7 @@ add_executable(dsp_core_tests
   dsp_core/meter_id_tests.cpp
   dsp_core/meter_level_tests.cpp
   dsp_core/level_meter_tests.cpp
+  dsp_core/request_slot_tests.cpp
   dsp_core/i2s_option_tests.cpp
   dsp_core/net_address_tests.cpp
   dsp_core/platform_adapters_tests.cpp
