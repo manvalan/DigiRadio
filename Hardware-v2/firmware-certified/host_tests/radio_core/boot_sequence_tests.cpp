@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0149-4143-492F-671C
+// uses-cert: stamp-file GOLD CCF3-0A0C-A910-9BFC
 /// @file
 /// Host tests of the order of the boot: reset, commands, waits.
 
@@ -12,7 +12,16 @@ namespace {
 
 using radio_test::Step;
 
-/// The legacy sequence, line by line.
+/// The journal with the SET_PROPERTY commands of FM at its end.
+// uses-cert: stamp GOLD A996-DCEB-4722-6456
+radio_test::Journal configured(radio_test::Journal journal)
+{
+    journal.insert(journal.end(), radio_test::kFmProperties,
+                   {Step::Command, radio_test::kSeenSetProperty});
+    return journal;
+}
+
+/// The legacy sequence before the configuration, line by line.
 const radio_test::Journal kBootJournal = {
     {Step::Rstb, 0},
     {Step::Wait, radio_test::kSeenResetLowMs},
@@ -33,12 +42,12 @@ const radio_test::Journal kBootJournal = {
 }  // namespace
 
 /// RSTB, waits and commands come in the legacy order.
-// uses-cert: stamp GOLD 8CD2-8201-E388-08B9
+// uses-cert: stamp GOLD EDE3-3927-5015-9883
 TEST(BootSequence, FollowsTheLegacyOrder)
 {
     radio_test::LoaderRig rig;
     ASSERT_TRUE(rig.loader.boot(radio::Band::Fm).has_value());
-    EXPECT_EQ(rig.bench.journal, kBootJournal);
+    EXPECT_EQ(rig.bench.journal, configured(kBootJournal));
     EXPECT_TRUE(rig.loader.state().isBooted(radio::Band::Fm));
 }
 

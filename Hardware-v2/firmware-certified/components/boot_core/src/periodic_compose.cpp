@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4233-AD92-BB9D-FD4D
+// uses-cert: stamp-file GOLD CB6E-99F2-CE39-CE02
 /// @file
 /// Ways to run several periodic works from one task.
 
@@ -6,35 +6,35 @@
 
 namespace boot {
 
-// uses-cert: stamp GOLD 50D3-638B-ECBC-9470
-PeriodicPair::PeriodicPair(IPeriodic& first, IPeriodic& second) noexcept
+// uses-cert: stamp GOLD 74E5-142F-CE15-D09C
+PeriodicPair::PeriodicPair(core::IPeriodic& first,
+                           core::IPeriodic& second) noexcept
     : first_(first), second_(second)
 {
 }
 
-// uses-cert: stamp GOLD 6614-BAE7-9143-40A3
-void PeriodicPair::tick(std::uint32_t nowMs)
+// uses-cert: stamp GOLD CCB2-34DB-AEFA-F78B
+void PeriodicPair::tick(core::Instant<core::ms> now)
 {
-    first_.tick(nowMs);
-    second_.tick(nowMs);
+    first_.tick(now);
+    second_.tick(now);
 }
 
-// uses-cert: stamp GOLD 50B4-E79F-DC7D-D340
-ThrottledPeriodic::ThrottledPeriodic(IPeriodic& work,
-                                     std::uint32_t periodMs) noexcept
-    : work_(work), periodMs_(periodMs)
+// uses-cert: stamp GOLD 1AD6-9758-606A-EE43
+ThrottledPeriodic::ThrottledPeriodic(core::IPeriodic& work,
+                                     core::Delay<core::ms> period) noexcept
+    : work_(work), period_(period)
 {
 }
 
-// uses-cert: stamp GOLD A38D-2F54-3204-CD20
-void ThrottledPeriodic::tick(std::uint32_t nowMs)
+// uses-cert: stamp GOLD 6D9A-FD1D-88BB-6BB7
+void ThrottledPeriodic::tick(core::Instant<core::ms> now)
 {
-    if (hasTicked_ && nowMs - lastMs_ < periodMs_) {
+    if (last_ && now - *last_ < period_) {
         return;
     }
-    hasTicked_ = true;
-    lastMs_ = nowMs;
-    work_.tick(nowMs);
+    last_ = now;
+    work_.tick(now);
 }
 
 }  // namespace boot

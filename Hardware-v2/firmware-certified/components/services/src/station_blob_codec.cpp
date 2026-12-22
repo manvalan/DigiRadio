@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D37D-AF01-F1CE-B5BD
+// uses-cert: stamp-file GOLD 7B13-010E-4727-F5B0
 /// @file
 /// Byte layout of the stored station list.
 
@@ -10,34 +10,17 @@
 #include <optional>
 #include <span>
 #include <string_view>
-#include <utility>
+#include <variant>
 #include <vector>
 
 #include "ble_maint/crc32.hpp"
+#include "svc/little_endian.hpp"
 #include "svc/station_constants.hpp"
+#include "svc/tune_target_codec.hpp"
 
 namespace svc {
 
 namespace {
-
-/// Appends the value as little-endian bytes.
-// uses-cert: stamp GOLD C198-DEBF-38A9-5838
-void appendWord(std::vector<std::uint8_t>& out, std::uint32_t value)
-{
-    for (std::size_t index = 0; index < kStationBlobWordBytes; ++index) {
-        out.push_back(static_cast<std::uint8_t>(
-            value >> (index * kStationBlobByteBits)));
-    }
-}
-
-/// Appends a presence flag and the value, zero when there is none.
-// uses-cert: stamp GOLD 8C27-DC3D-62D3-BD88
-void appendOptionalWord(std::vector<std::uint8_t>& out,
-                        std::optional<std::uint32_t> value)
-{
-    out.push_back(static_cast<std::uint8_t>(value.has_value()));
-    appendWord(out, value.value_or(0));
-}
 
 /// Appends the preset key: flag and number.
 // uses-cert: stamp GOLD 1BB6-2A41-94DC-6057
@@ -59,28 +42,12 @@ void appendName(std::vector<std::uint8_t>& out, std::string_view name)
 }
 
 /// Appends the fixed-length record of the station.
-// uses-cert: stamp GOLD EC88-DAFD-087F-98A2
+// uses-cert: stamp GOLD 96E2-DF6A-0E55-D705
 void appendRecord(std::vector<std::uint8_t>& out, const Station& station)
 {
-    const DabTarget dab = station.dabTarget().value_or(DabTarget{});
-    out.push_back(static_cast<std::uint8_t>(station.band()));
-    appendWord(out, station.fmKhz().value_or(dab.freqIndex));
-    appendOptionalWord(out, dab.serviceId);
-    appendOptionalWord(out, dab.componentId);
+    TuneTargetCodec::append(out, station.tuneTarget());
     appendSlot(out, station.presetSlot());
     appendName(out, station.name());
-}
-
-/// The little-endian number at the start of the bytes.
-// uses-cert: stamp GOLD B69A-27DD-8185-24EC
-std::uint32_t readWord(std::span<const std::uint8_t> bytes)
-{
-    std::uint32_t value = 0;
-    for (std::size_t index = 0; index < kStationBlobWordBytes; ++index) {
-        value |= static_cast<std::uint32_t>(bytes[index])
-                 << (index * kStationBlobByteBits);
-    }
-    return value;
 }
 
 /// Checks that the count is possible and the length is the one it implies.
@@ -133,37 +100,20 @@ std::expected<std::optional<PresetSlot>, StationError> slotAt(
     return PresetSlot::create(record[kStationSlotOffset]);
 }
 
-/// The optional field whose flag is at that offset, followed by its value.
-// uses-cert: stamp GOLD 1843-E7A9-D31A-F41F
-std::optional<std::uint32_t> optionalWordAt(
-    std::span<const std::uint8_t> record, std::size_t flagOffset)
-{
-    if (record[flagOffset] == 0) {
-        return std::nullopt;
-    }
-    return readWord(record.subspan(flagOffset + 1));
-}
-
-/// The DAB station of the record; an index beyond a byte is refused before
-/// it could be shortened into a valid one.
-// uses-cert: stamp GOLD 8EFF-A49D-6FC8-5683
-std::expected<Station, StationError> dabAt(
-    std::span<const std::uint8_t> record, const StationName& name,
+/// The station of the record with that target.
+// uses-cert: stamp GOLD 2A2C-9E07-A01F-56C7
+std::expected<Station, StationError> stationFor(
+    const TuneTarget& target, const StationName& name,
     std::optional<PresetSlot> slot)
 {
-    const std::uint32_t index =
-        readWord(record.subspan(kStationTargetOffset));
-    if (!std::in_range<std::uint8_t>(index)) {
-        return std::unexpected(StationError::OutOfRange);
+    if (const auto* dab = std::get_if<DabTarget>(&target)) {
+        return Station::dab(*dab, name, slot);
     }
-    return Station::dab({static_cast<std::uint8_t>(index),
-                         optionalWordAt(record, kStationHasSidOffset),
-                         optionalWordAt(record, kStationHasCidOffset)},
-                        name, slot);
+    return Station::fm(std::get<std::uint32_t>(target), name, slot);
 }
 
 /// The station of the record, through the checks of the Station factories.
-// uses-cert: stamp GOLD 4D43-9C8A-D05F-BE57
+// uses-cert: stamp GOLD 63AA-3AE9-44A2-0A5D
 std::expected<Station, StationError> stationAt(
     std::span<const std::uint8_t> record)
 {
@@ -174,25 +124,19 @@ std::expected<Station, StationError> stationAt(
     if (!name || !slot) {
         return std::unexpected(name ? slot.error() : name.error());
     }
-    if (record[kStationBandOffset] == static_cast<std::uint8_t>(Band::Dab)) {
-        return dabAt(record, *name, *slot);
+    const auto target = TuneTargetCodec::read(record);
+    if (!target) {
+        return std::unexpected(target.error());
     }
-    return Station::fm(readWord(record.subspan(kStationTargetOffset)), *name,
-                       *slot);
+    return stationFor(*target, *name, *slot);
 }
 
 /// Whether the flags, the band and the name length are values that encode
-/// writes; an FM record has no service and no component.
-// uses-cert: stamp GOLD EFF7-5C43-E3D1-D321
+/// writes.
+// uses-cert: stamp GOLD 82C3-25D0-50C7-F96E
 bool hasKnownFields(std::span<const std::uint8_t> record)
 {
-    const std::uint8_t band = record[kStationBandOffset];
-    const std::uint8_t sid = record[kStationHasSidOffset];
-    const std::uint8_t cid = record[kStationHasCidOffset];
-    const bool idsFit = band == static_cast<std::uint8_t>(Band::Dab)
-                            ? sid <= 1 && cid <= 1
-                            : sid == 0 && cid == 0;
-    return band <= static_cast<std::uint8_t>(Band::Dab) && idsFit &&
+    return TuneTargetCodec::hasKnownFields(record) &&
            record[kStationHasSlotOffset] <= 1 &&
            record[kStationNameLengthOffset] <= kMaxStationNameBytes;
 }

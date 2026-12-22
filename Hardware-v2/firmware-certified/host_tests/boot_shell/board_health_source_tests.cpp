@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2489-54A9-60BE-6F71
+// uses-cert: stamp-file GOLD 24E1-5955-6E52-B9DF
 /// @file
 /// Host tests of the board health source: every field of the report comes
 /// from its live or recorded source, and a read changes nothing.
@@ -28,8 +28,11 @@
 #include "fake_timing_apis.hpp"
 #include "shell_fixture.hpp"
 #include "shell_test_constants.hpp"
+#include "../instant_at.hpp"
 
 namespace {
+
+using test_time::at;
 
 using boot::HistoryError;
 using boot::HistoryHealth;
@@ -41,9 +44,19 @@ using boot_shell_test::productionImage;
 
 }  // namespace
 
+/// The cells that other tasks write and the health card reads.
+// uses-cert: stamp GOLD 8C40-B335-E03B-8544
+struct StatusCells {
+    /// Where the maintenance BLE is.
+    boot::BleStatusCell ble;
+    /// Whether the start found credentials.
+    boot::CredentialPresenceCell presence;
+    boot::NetworkStackStatusCell stack;
+};
+
 /// Fixture: a board whose sources the tests drive. The slots are the real
 /// slot table over the fake flash, so the slot facts read the flash.
-// uses-cert: stamp GOLD FACC-9406-85C7-55F2
+// uses-cert: stamp GOLD E485-7646-44F3-E0DA
 class BoardHealthFixture : public boot_shell_test::OtaFixture {
 protected:
     /// Reads the health report of the board.
@@ -84,23 +97,25 @@ protected:
     boot_shell_test::RuntimeRig runtime_;
     fakes::FakeBootStateQuery image_;
     boot_shell_test::RoamingRig roaming_;
-    boot::BleStatusCell bleStatus_;
+    StatusCells cells_;
     boot_shell::BoardHealthSource health_{
         boot_shell::LiveSources{runtime_.clock, runtime_.station,
                                 rig_.server, runtime_.monitor,
                                 roaming_.radio, roaming_.service,
-                                bleStatus_},
+                                cells_.ble},
         boot_shell::RecordSources{records_.guard, records_.history,
-                                  table_, image_}};
+                                  table_, image_, cells_.presence,
+                                  cells_.stack}};
 };
 
 
 /// The uptime in the report is the uptime of the clock.
-// uses-cert: stamp GOLD B991-E26C-3E3A-0486
+// uses-cert: stamp GOLD C43B-7087-B622-AAC6
 TEST_F(BoardHealthFixture, UptimeComesFromTheClock)
 {
-    runtime_.clock.setNowMs(boot_shell_test::kSampleUptimeMs);
-    EXPECT_EQ(report().snapshot.uptimeMs, boot_shell_test::kSampleUptimeMs);
+    runtime_.clock.setUptime(boot_shell_test::kSampleUptime);
+    EXPECT_EQ(report().snapshot.uptime,
+              at(boot_shell_test::kSampleUptime));
 }
 
 /// The Wi-Fi flag follows the link of the station.
@@ -125,14 +140,16 @@ TEST_F(BoardHealthFixture, HttpFlagNeedsAServedRequest)
 }
 
 /// A supervised task that has been silent past the timeout is stuck.
-// uses-cert: stamp GOLD 2437-D3B3-F01E-7C31
+// uses-cert: stamp GOLD B010-57BC-4D92-3D98
 TEST_F(BoardHealthFixture, StuckTaskComesFromTheMonitor)
 {
-    ASSERT_TRUE(runtime_.monitor.registerTask(boot_shell::kConfirmTaskId, 0)
+    ASSERT_TRUE(runtime_.monitor.registerTask(boot_shell::kConfirmTaskId,
+                                  at(core::Delay<core::ms>{0}))
                     .has_value());
-    runtime_.clock.setNowMs(boot::kHeartbeatTimeoutMs);
+    runtime_.clock.setUptime(boot::kHeartbeatTimeout);
     EXPECT_FALSE(report().snapshot.taskStuck);
-    runtime_.clock.setNowMs(boot::kHeartbeatTimeoutMs + 1);
+    runtime_.clock.setUptime(boot::kHeartbeatTimeout +
+                             core::Delay<core::ms>{1});
     EXPECT_TRUE(report().snapshot.taskStuck);
 }
 
@@ -282,22 +299,38 @@ TEST_F(BoardHealthFixture, TheLinkComesFromTheRoamingSeam)
 }
 
 /// The failures of the roaming service are in the report.
-// uses-cert: stamp GOLD EB28-E2FB-C4A6-AD06
+// uses-cert: stamp GOLD 0EBC-5ABB-6B3B-812F
 TEST_F(BoardHealthFixture, TheRoamingFailureIsReported)
 {
     roaming_.api.state.link = boot::LinkInfo{
         roam_test::kWeak, roam_test::kCurrent, roam_test::kChannel};
     roaming_.api.state.scanCode = boot_shell::kEspFail;
-    roaming_.service.tick(roam_test::kStart);
+    roaming_.service.tick(at(roam_test::kStart));
     ASSERT_TRUE(report().radio.roam.lastError.has_value());
     EXPECT_EQ(*report().radio.roam.lastError, boot::BootError::ScanFailed);
 }
 
 /// The report carries the status the BLE service published.
-// uses-cert: stamp GOLD 90C6-4D13-39C1-E2D9
+// uses-cert: stamp GOLD 4B8E-A7C3-07EC-7C10
 TEST_F(BoardHealthFixture, BleStatusComesFromTheSharedCell)
 {
     EXPECT_EQ(report().radio.ble, boot::BleStatus::NotStarted);
-    bleStatus_.set(boot::BleStatus::RecordCorrupt);
+    cells_.ble.set(boot::BleStatus::RecordCorrupt);
     EXPECT_EQ(report().radio.ble, boot::BleStatus::RecordCorrupt);
+}
+
+/// The report shows what the start published about the credentials.
+// uses-cert: stamp GOLD C096-37F7-C5E0-41D5
+TEST_F(BoardHealthFixture, CredentialPresenceComesFromTheCell)
+{
+    cells_.presence.set(boot::CredentialPresence::Missing);
+    EXPECT_EQ(report().radio.credentials, boot::CredentialPresence::Missing);
+}
+
+/// The stack status on the card is the one the start published.
+// uses-cert: stamp GOLD BE88-32AC-7C9A-9098
+TEST_F(BoardHealthFixture, StackStatusComesFromTheCell)
+{
+    cells_.stack.set(boot::NetworkStackStatus::Failed);
+    EXPECT_EQ(report().radio.stack, boot::NetworkStackStatus::Failed);
 }

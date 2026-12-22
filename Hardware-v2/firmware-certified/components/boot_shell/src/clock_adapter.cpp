@@ -1,27 +1,28 @@
-// uses-cert: stamp-file GOLD 7526-746F-9117-304F
+// uses-cert: stamp-file GOLD 9C39-778B-69C5-39EF
 /// @file
-/// Conversion of the timer reading into the uptime the boot path uses.
+/// Conversion of the timer reading into the instant the board counts in.
 
 #include "boot_shell/clock_adapter.hpp"
 
-#include "boot_shell/esp_constants.hpp"
+#include <cstdint>
 
 namespace boot_shell {
 
-/// The timer is read in microseconds; the boot path counts milliseconds.
-// uses-cert: stamp GOLD 84B3-E51B-5671-128B
+/// The timer is read in microseconds; the board counts milliseconds.
+// uses-cert: stamp GOLD C791-E7BE-C62A-5D6A
 ClockAdapter::ClockAdapter(const IEspClockApi& timer) noexcept
     : timer_(timer)
 {
 }
 
-/// Whole milliseconds since the boot. The sub-millisecond part is dropped,
-/// so the uptime never runs ahead of the timer.
-// uses-cert: stamp GOLD 024A-64D3-98D7-2A63
-std::uint32_t ClockAdapter::nowMs() const
+/// Whole milliseconds since the boot, on 64 bits. The sub-millisecond part
+/// is dropped, so the clock never runs ahead of the timer.
+// uses-cert: stamp GOLD 5AED-E248-AD78-781D
+core::Instant<core::ms> ClockAdapter::now() const
 {
-    return static_cast<std::uint32_t>(timer_.microsSinceBoot()
-                                      / kMicrosPerMilli);
+    const core::Delay<core::us> elapsed{
+        static_cast<std::int64_t>(timer_.microsSinceBoot())};
+    return core::Instant<core::ms>{core::truncateTo<core::ms>(elapsed)};
 }
 
 }  // namespace boot_shell

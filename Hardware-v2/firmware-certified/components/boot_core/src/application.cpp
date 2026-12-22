@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1817-DE52-3076-907D
+// uses-cert: stamp-file GOLD DF1D-C4B4-844D-0D32
 /// @file
 /// Start order of the boot path, in the order the boot must follow.
 
@@ -21,15 +21,15 @@ ConfirmSources confirmSourcesOf(const Services& services) noexcept
 
 }  // namespace
 
-// uses-cert: stamp GOLD D7C0-ABAC-3E85-786C
+// uses-cert: stamp GOLD 7D97-DC84-3ECA-C5C2
 Application::Application(Services services) noexcept
     : services_(services),
-      timeline_(kRecoveryWindowMs, kRecoveryHoldMs),
-      confirm_(confirmSourcesOf(services), kStabilityWindowMs)
+      timeline_(kRecoveryWindow, kRecoveryHold),
+      confirm_(confirmSourcesOf(services), kStabilityWindow)
 {
 }
 
-// uses-cert: stamp GOLD 5F7D-2DC6-C08B-5E9C
+// uses-cert: stamp GOLD 64D2-B05E-7809-CC5C
 std::expected<StartOutcome, BootError> Application::startOrder()
 {
     services_.guard.recordBoot();
@@ -45,27 +45,30 @@ std::expected<StartOutcome, BootError> Application::startOrder()
     return startNetworkOrSafe();
 }
 
-// uses-cert: stamp GOLD 4493-26F2-4F7C-ED45
-std::expected<void, BootError> Application::confirmTick(std::uint32_t nowMs)
+// uses-cert: stamp GOLD 70E7-7DBE-0DF3-0105
+std::expected<void, BootError> Application::confirmTick(
+    core::Instant<core::ms> now)
 {
-    return confirm_.step(nowMs);
+    const auto stepped = confirm_.step(now);
+    const auto supervised = superviseCredentials(now);
+    return stepped ? supervised : stepped;
 }
 
-// uses-cert: stamp GOLD 8274-9D31-E8FB-E12D
+// uses-cert: stamp GOLD 51B7-A119-2C52-3811
 bool Application::runRecoveryWindow()
 {
-    for (std::uint32_t elapsed = 0; elapsed < kRecoveryWindowMs;
-         elapsed += kButtonPollMs) {
+    for (core::Delay<core::ms> elapsed{0}; elapsed < kRecoveryWindow;
+         elapsed = elapsed + kButtonPoll) {
         timeline_.sample(elapsed, services_.recovery.button.read());
         if (timeline_.action() == ButtonAction::GoToSafe) {
             return true;
         }
-        services_.recovery.delay.waitMs(kButtonPollMs);
+        services_.recovery.delay.wait(kButtonPoll);
     }
     return false;
 }
 
-// uses-cert: stamp GOLD FA3A-120B-9D7B-1261
+// uses-cert: stamp GOLD DE1F-9423-B3CD-867A
 std::expected<StartOutcome, BootError> Application::goToSafe()
 {
     const auto safe = findRestorableSafeSlot(services_.recovery.slots);
@@ -86,7 +89,7 @@ std::expected<StartOutcome, BootError> Application::goToSafe()
 /// A server that cannot start leaves the board unreachable, so the start asks
 /// for the safe image. Where there is none to go to, the boot goes on and the
 /// self-test of the server fails the image at its window.
-// uses-cert: stamp GOLD 7B67-F4B2-E636-0EC0
+// uses-cert: stamp GOLD 3F40-E8EC-749B-D911
 std::expected<StartOutcome, BootError> Application::startNetworkOrSafe()
 {
     const auto network = startNetwork();
@@ -96,9 +99,14 @@ std::expected<StartOutcome, BootError> Application::startNetworkOrSafe()
     return goToSafe();
 }
 
-// uses-cert: stamp GOLD 152B-7287-730F-C894
+// uses-cert: stamp GOLD 0244-F7D5-3B91-C9C2
 std::expected<StartOutcome, BootError> Application::startNetwork()
 {
+    const auto stack = services_.network.stack.start();
+    if (!stack) {
+        services_.network.stackStatus.set(NetworkStackStatus::Failed);
+        return std::unexpected(stack.error());
+    }
     connectWifi();
     const auto started = services_.network.http.start();
     if (!started) {
@@ -107,14 +115,35 @@ std::expected<StartOutcome, BootError> Application::startNetwork()
     return StartOutcome::Continued;
 }
 
-// uses-cert: stamp GOLD CBD6-35E3-436C-A635
+// uses-cert: stamp GOLD 6571-04F1-F8E9-AEF6
 void Application::connectWifi()
 {
     const auto credentials = services_.network.credentials.read();
     if (!credentials) {
+        services_.network.presence.set(CredentialPresence::Missing);
         return;
     }
     static_cast<void>(services_.network.wifi.connect(*credentials));
+}
+
+/// Without credentials the rule looks at the BLE; its verdict is acted on
+/// until the safe slot has been asked for, or found missing, once. A failure
+/// is tried again at the next period.
+// uses-cert: stamp GOLD CD4D-0F3F-AE0E-EDEA
+std::expected<void, BootError> Application::superviseCredentials(
+    core::Instant<core::ms> now)
+{
+    const CredentialPresence presence = services_.network.presence.get();
+    if (leftForSafe_ || presence == CredentialPresence::Present) {
+        return {};
+    }
+    noCredentials_.observe(presence, services_.health.report().radio.ble,
+                           now);
+    if (noCredentials_.verdict() == NoCredentialsVerdict::Stay) {
+        return {};
+    }
+    return goToSafe().transform(
+        [this](StartOutcome) { leftForSafe_ = true; });
 }
 
 }  // namespace boot

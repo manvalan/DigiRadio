@@ -1,8 +1,9 @@
-// uses-cert: stamp-file GOLD 7706-15B0-81D8-3B57
+// uses-cert: stamp-file GOLD F190-810A-2CA3-1180
 /// @file
 /// Values used by the tests of the playback memory.
 #pragma once
 
+#include <cstddef>
 #include <cstdint>
 
 namespace svc_test {
@@ -13,8 +14,18 @@ constexpr int kQuietVolumeDb = -42;
 /// Another volume below the start-up limit.
 constexpr int kOtherVolumeDb = -50;
 
-/// A station index.
-constexpr std::uint8_t kStationIndex = 7;
+/// The FM frequency of the last station, in kHz.
+constexpr std::uint32_t kStationKhz = 101500;
+
+/// A frequency in kHz that is not on the FM raster.
+constexpr std::uint32_t kBadStationKhz = 101533;
+
+/// A format version that was stored by no radio: the first one, which kept
+/// the position of the station in the list.
+constexpr std::uint8_t kFirstFormatVersion = 1;
+
+/// Bytes of a stored state of the first format version.
+constexpr std::size_t kFirstFormatBytes = 9;
 
 /// A format version that does not exist.
 constexpr std::uint8_t kUnknownVersion = 99;
@@ -36,6 +47,9 @@ constexpr std::uint32_t kShortGapMs = 3000;
 
 /// A time just before the 32 bit millisecond counter wraps.
 constexpr std::uint32_t kNearWrapMs = 4294967000U;
+
+/// Calls each task makes in the concurrency test.
+constexpr std::size_t kConcurrentCalls = 1000;
 
 /// A volume above the start-up limit.
 constexpr int kLoudVolumeDb = -5;

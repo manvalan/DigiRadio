@@ -14,6 +14,8 @@ idf_component_register(
         "src/idf_gpio_api.cpp"
         "src/idf_restart_api.cpp"
         "src/idf_wifi_api.cpp"
+        "src/network_stack.cpp"
+        "src/idf_netif_api.cpp"
         "src/idf_http_api.cpp"
         "src/idf_http_exchange.cpp"
         "src/nvs_read_only_session.cpp"
@@ -43,7 +45,7 @@ idf_component_register(
         "src/idf_delay_api.cpp"
         "src/idf_task_api.cpp"
     INCLUDE_DIRS "include"
-    REQUIRES boot_core esp_partition app_update nvs_flash esp_driver_gpio
+    REQUIRES core boot_core esp_partition app_update nvs_flash esp_driver_gpio
              esp_app_format esp_system
              freertos esp_wifi esp_netif esp_event esp_http_server
              esp_http_client esp_timer)
