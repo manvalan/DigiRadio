@@ -274,7 +274,7 @@ struct ServicesSide {
 /// Acts on what the listener asked through a route: brings the source there
 /// through the selector and records the choice, which the loop writes to
 /// NVS once it has been quiet.
-// uses-cert: stamp GOLD 08F3-6370-1049-CE71
+// uses-cert: stamp GOLD D8DC-0D97-4708-5300
 class ListenerDesk final {
 public:
     /// All three must outlive the desk.
@@ -301,7 +301,7 @@ private:
 
 /// The tuner port of the routes: what plays because of it is recorded. A DAB
 /// tune alone plays nothing; its programme is recorded when it plays.
-// uses-cert: stamp GOLD 9EFA-B367-1629-BB9E
+// uses-cert: stamp GOLD 5C9D-FA68-6F7C-CF44
 class RecordingTuner final : public api::ITunerControl {
 public:
     /// Both must outlive the port.
@@ -340,7 +340,7 @@ private:
 /// The audio port of the routes: the DSP port takes sound and volume with
 /// its source unchanged, the selector changes the source, and both are
 /// recorded.
-// uses-cert: stamp GOLD 5F53-DF68-2F50-F4D8
+// uses-cert: stamp GOLD F5F7-6CD4-DE84-9406
 class RecordingAudio final : public api::IAudioControl {
 public:
     /// Both must outlive the port.
@@ -373,7 +373,7 @@ struct ListenerPortParts {
 };
 
 /// The ports the routes are given in place of the radio and the DSP ones.
-// uses-cert: stamp GOLD 327C-47AC-1189-9A0E
+// uses-cert: stamp GOLD 4C30-50C8-A813-5839
 struct ListenerPorts {
     /// Builds them; commands nothing.
     explicit ListenerPorts(const ListenerPortParts& parts) noexcept;

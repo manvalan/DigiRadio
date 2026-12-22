@@ -6,6 +6,7 @@ idf_component_register(
         "radio_wiring.cpp"
         "audio_wiring.cpp"
         "services_wiring.cpp"
+        "listener_wiring.cpp"
         "diag_wiring.cpp"
         "bt_wiring.cpp"
         "api_wiring.cpp"

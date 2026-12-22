@@ -3392,6 +3392,7 @@ foreach(glue_test resume_after_power resume_steps listener_ports)
   add_executable(${glue_test}_tests
     main_glue/${glue_test}_tests.cpp
     ../main/services_wiring.cpp
+    ../main/listener_wiring.cpp
     ../components/services_shell/src/locked_station_store.cpp)
   target_include_directories(${glue_test}_tests PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR} ../main ../components/radio_api/include
@@ -3407,6 +3408,7 @@ endforeach()
 add_executable(app_contract_tests
   main_glue/app_contract_tests.cpp
   ../main/services_wiring.cpp
+  ../main/listener_wiring.cpp
   ../components/services_shell/src/locked_station_store.cpp
   ../components/composition/src/late_tuner_control.cpp)
 target_include_directories(app_contract_tests PRIVATE
