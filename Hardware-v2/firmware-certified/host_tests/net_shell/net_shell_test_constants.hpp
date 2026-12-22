@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5D2B-49E1-401B-3C29
+// uses-cert: stamp-file GOLD 248D-5E6C-3317-2FB1
 /// @file
 /// Numbers of the net_shell tests.
 #pragma once
@@ -78,21 +78,24 @@ constexpr std::size_t kVuFake = 34;
 /// Position of the parameter endpoint among the fakes.
 constexpr std::size_t kParamsFake = 35;
 
+/// Position of the features endpoint among the fakes.
+constexpr std::size_t kFeaturesFake = 36;
+
 /// Rows that share their endpoint with the row before them.
-constexpr std::size_t kSharedRows = 8;
+constexpr std::size_t kSharedRows = 9;
 
 /// Endpoint references of the server: one per row but the shared ones.
 constexpr std::size_t kFakeCount = api::kEndpointRouteCount - kSharedRows;
 
 /// The fake that each row answered on the server task must reach; the audio
 /// profile, the station list, the standby, the sleep timer, the clock, the
-/// following, the sweep and the parameters serve two rows each.
+/// following, the sweep, the parameters and the features serve two rows each.
 constexpr std::array<std::size_t, api::kEndpointRouteCount> kFakeOfRow{
     0, 1, 2,  3,  4,  4,  5,  5,  6,
     7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17,
     18, 18, 19, 20, 21, 21, 22, 23, 24, 24,
     25, 25, 26, 27, 27, 28, 29, 30, 31, 32,
-    33, 34, 35, 35};
+    33, 34, 35, 35, 36, 36};
 
 /// Positions of the long endpoints, in the order of the long rows.
 constexpr std::size_t kWifiScanLong = 0;

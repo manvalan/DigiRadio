@@ -1316,7 +1316,10 @@ add_library(net_api
   ../components/net_api/src/meter_codec.cpp
   ../components/net_api/src/meter_endpoints.cpp
   ../components/net_api/src/dsp_param_codec.cpp
-  ../components/net_api/src/dsp_param_endpoint.cpp)
+  ../components/net_api/src/dsp_param_endpoint.cpp
+  ../components/net_api/src/dsp_features_parse.cpp
+  ../components/net_api/src/dsp_features_serialize.cpp
+  ../components/net_api/src/dsp_features_endpoint.cpp)
 target_include_directories(net_api PUBLIC ../components/net_api/include)
 target_link_libraries(net_api PUBLIC commands core boot_core svc_stations svc_clock
   power_core dsp_core)
@@ -1558,6 +1561,13 @@ add_executable(dsp_param_endpoint_tests
 target_link_libraries(dsp_param_endpoint_tests PRIVATE net_api
   GTest::gtest_main)
 add_test(NAME dsp_param_endpoint_tests COMMAND dsp_param_endpoint_tests)
+
+add_executable(dsp_features_endpoint_tests
+  net_api/dsp_features_endpoint_tests.cpp)
+target_link_libraries(dsp_features_endpoint_tests PRIVATE net_api
+  GTest::gtest_main)
+add_test(NAME dsp_features_endpoint_tests
+  COMMAND dsp_features_endpoint_tests)
 
 add_executable(sleep_endpoint_tests net_api/sleep_endpoint_tests.cpp)
 target_link_libraries(sleep_endpoint_tests PRIVATE net_api GTest::gtest_main)

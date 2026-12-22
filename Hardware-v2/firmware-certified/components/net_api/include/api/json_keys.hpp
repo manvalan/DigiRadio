@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 91CF-A56D-945E-3158
+// uses-cert: stamp-file GOLD 05D3-2345-929F-4062
 /// @file
 /// Member names and tokens of the app contract, taken from the legacy
 /// firmware.
@@ -348,5 +348,8 @@ constexpr std::string_view kDspUnavailable = "dsp_unavailable";
 
 /// Reason of a parameter name that is not there.
 constexpr std::string_view kUnknownParam = "unknown_param";
+
+/// Reason of a refused change of the DSP features.
+constexpr std::string_view kInvalidFeatures = "invalid_features";
 
 }  // namespace api::tokens

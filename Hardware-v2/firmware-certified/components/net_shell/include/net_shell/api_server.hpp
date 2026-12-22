@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 37F1-9F76-1FD4-B9DB
+// uses-cert: stamp-file GOLD 59B0-1D5E-C845-B9F1
 /// @file
 /// Registers the application API on the HTTP server of the boot path.
 ///
@@ -141,7 +141,7 @@ struct EnhancementApiEndpoints {
 };
 
 /// The endpoints that read and drive the DSP.
-// uses-cert: stamp GOLD 01D8-0634-B0F4-E807
+// uses-cert: stamp GOLD 8F21-2AA4-7A87-909F
 struct DspApiEndpoints {
     /// GET the levels.
     boot::IEndpoint& levels;
@@ -149,6 +149,8 @@ struct DspApiEndpoints {
     boot::IEndpoint& vu;
     /// GET the cells and PUT one.
     boot::IEndpoint& params;
+    /// GET and PUT the features.
+    boot::IEndpoint& features;
 };
 
 /// The endpoints of the sound and of the DSP.

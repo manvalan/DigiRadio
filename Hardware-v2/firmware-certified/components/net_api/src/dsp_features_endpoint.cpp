@@ -1,0 +1,76 @@
+// uses-cert: stamp-file GOLD 599A-26AD-1D1C-CD29
+/// @file
+/// The features routes: gate, body, the port, the state after.
+#include "api/dsp_features_endpoint.hpp"
+
+#include "api/dsp_answers.hpp"
+#include "api/dsp_features_codec.hpp"
+#include "api/endpoint_answers.hpp"
+#include "api/json_keys.hpp"
+#include "api/status_answers.hpp"
+
+namespace api {
+namespace {
+
+/// What the state serves.
+constexpr Route kShowRoute{boot::HttpMethod::Get,
+                           commands::CommandId::DspRead};
+
+/// What the change serves.
+constexpr Route kChangeRoute{boot::HttpMethod::Put,
+                             commands::CommandId::DspWrite};
+
+/// 400 with the error body of the legacy firmware.
+// uses-cert: stamp GOLD 9C61-74BC-0B02-96B6
+boot::HttpResponse badBody(std::string_view token)
+{
+    return {boot::HttpStatus::BadRequest, legacyErrorAnswer(token)};
+}
+
+}  // namespace
+
+// uses-cert: stamp GOLD 16EB-34A8-7646-7A01
+boot::HttpResponse DspFeaturesEndpoint::handle(
+    const boot::HttpRequest& request)
+{
+    if (request.method == boot::HttpMethod::Put) {
+        return write(request);
+    }
+    if (const auto refusal = refusalOf(request, kShowRoute, gate_)) {
+        return *refusal;
+    }
+    return state();
+}
+
+// uses-cert: stamp GOLD BE60-FA0D-1570-CFEC
+boot::HttpResponse DspFeaturesEndpoint::write(
+    const boot::HttpRequest& request)
+{
+    if (const auto refusal = refusalOf(request, kChangeRoute, gate_)) {
+        return *refusal;
+    }
+    if (request.body.empty()) {
+        return badBody(tokens::kEmptyBody);
+    }
+    const auto change = parseDspFeatureChange(request.body);
+    if (!change) {
+        return badBody(tokens::kInvalidFeatures);
+    }
+    const auto applied = port_.apply(*change);
+    if (!applied) {
+        return dspFailureResponse(applied.error());
+    }
+    return state();
+}
+
+// uses-cert: stamp GOLD 84E4-F0C7-5584-9685
+boot::HttpResponse DspFeaturesEndpoint::state() const
+{
+    const auto view = port_.features();
+    if (!view) {
+        return dspFailureResponse(view.error());
+    }
+    return okResponse(serializeDspFeatures(*view));
+}
+
+}  // namespace api
