@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 27CB-C803-BA29-63B1
+// uses-cert: stamp-file GOLD 4603-6DD0-4238-2B80
 /// @file
 /// One endpoint route per table row, registered in table order.
 
@@ -22,11 +22,12 @@ using RowEndpoints = std::array<boot::IEndpoint*, api::kApiRouteCount>;
 /// Puts the endpoints in the order of the table rows. The audio profile
 /// the station list and the EEPROM appear twice: one row to read and one to
 /// write.
-// uses-cert: stamp GOLD 473D-C5E2-95B5-9322
+// uses-cert: stamp GOLD D7EE-DAB7-5074-D752
 RowEndpoints inRowOrder(const ApiEndpoints& endpoints)
 {
     const TunerApiEndpoints& tuner = endpoints.tuner;
     const StationApiEndpoints& stations = endpoints.stations;
+    const AnalogApiEndpoints& analog = endpoints.analog;
     return {&tuner.status,           &tuner.services,
             &tuner.tune,             &tuner.play,
             &tuner.seek,             &endpoints.audioProfile,
@@ -34,6 +35,8 @@ RowEndpoints inRowOrder(const ApiEndpoints& endpoints)
             &stations.list,          &stations.remove,
             &stations.reorder,       &stations.reset,
             &stations.tune,          &endpoints.diag,
+            &analog.on,              &analog.off,
+            &analog.autoOn,          &analog.autoOff,
             &endpoints.dspEeprom,    &endpoints.dspEeprom};
 }
 

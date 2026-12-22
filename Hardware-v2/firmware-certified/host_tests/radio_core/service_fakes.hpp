@@ -1,0 +1,213 @@
+// uses-cert: stamp-file GOLD 7AAA-4A37-32D3-8B67
+/// @file
+/// Test doubles of the radio service: a chip that boots either band and
+/// answers the tuners, the analog side and the watchdog.
+#pragma once
+
+#include <algorithm>
+#include <cstddef>
+#include <cstdint>
+#include <functional>
+#include <span>
+#include <utility>
+
+#include "boot_fakes.hpp"
+#include "dab_test_constants.hpp"
+#include "fm_test_constants.hpp"
+#include "radio/alive.hpp"
+#include "radio/analog_state.hpp"
+#include "service_test_constants.hpp"
+#include "tuner_test_constants.hpp"
+
+namespace radio_test {
+
+/// What the chip adds to a reply for the tuners.
+// uses-cert: stamp GOLD 0275-CC59-E77F-9117
+class ChipReplies {
+public:
+    /// From now on the list says it is longer than one read can carry.
+    // uses-cert: stamp GOLD A5B3-7B09-D4EB-D0EF
+    void announceHugeList() noexcept { hugeList_ = true; }
+
+    /// From now on the chip says a new service list is ready, once.
+    // uses-cert: stamp GOLD 89E1-7C75-66EA-CB54
+    void announceList() noexcept { listNews_ = true; }
+
+    /// From now on no tune ever ends: STCINT stays low.
+    // uses-cert: stamp GOLD A27C-EE34-BA8F-3D1D
+    void withholdStc() noexcept { stc_ = 0; }
+
+    /// Adds to a reply what a tuner expects after this command.
+    // uses-cert: stamp GOLD 6383-43A0-34B6-C4AF
+    void dress(std::uint8_t last, std::span<std::uint8_t> in)
+    {
+        in[1] |= stc_;
+        if (last == kSeenFmRsq) {
+            copy(kRsqReply, in);
+        }
+        if (last == kSeenDigrad) {
+            copy(kDigradReply, in);
+        }
+        if (last == kSeenEvents) {
+            tellNews(in);
+        }
+        if (last == kSeenServiceList) {
+            describeList(in);
+        }
+    }
+
+private:
+    // uses-cert: stamp GOLD 485F-F199-942F-10C5
+    void tellNews(std::span<std::uint8_t> in)
+    {
+        std::ranges::fill(in, std::uint8_t{0});
+        const std::span head{kReplyHead};
+        copy(head, in);
+        if (in.size() > head.size()) {
+            in[head.size()] = listNews_ ? kListNewsBit : 0;
+            listNews_ = false;
+        }
+    }
+
+    // uses-cert: stamp GOLD 3ADF-9770-1F93-A66B
+    static void copy(std::span<const std::uint8_t> reply,
+                     std::span<std::uint8_t> in)
+    {
+        std::ranges::copy(reply.first(std::min(reply.size(), in.size())),
+                          in.begin());
+    }
+
+    // uses-cert: stamp GOLD 7EF2-2AA2-22D0-52AA
+    void describeList(std::span<std::uint8_t> in) const
+    {
+        std::ranges::fill(in, std::uint8_t{0});
+        if (hugeList_) {
+            copy(kHugeListHead, in);
+            return;
+        }
+        copy(kReplyHead, in);
+        copy(kTwoServices, in.subspan(std::min(kReplyHead.size(), in.size())));
+    }
+
+    std::uint8_t stc_ = kStcBit;
+    bool hugeList_ = false;
+    bool listNews_ = false;
+};
+
+/// The boot chip, made to run the application that was loaded and to answer
+/// the status and list queries of the tuners.
+// uses-cert: stamp GOLD 5CA3-7F20-334B-D218
+class ServiceChip final : public platform::ISpiDevice {
+public:
+    /// The inner chip must outlive this one.
+    // uses-cert: stamp GOLD 83EB-CDB7-9E14-6244
+    explicit ServiceChip(BootChip& inner) noexcept : inner_(inner) {}
+
+    /// Every transfer, reads and writes.
+    // uses-cert: stamp GOLD 32C3-DC48-71EB-9318
+    [[nodiscard]] std::size_t transfers() const noexcept { return count_; }
+
+    /// What the chip answers to the tuners.
+    // uses-cert: stamp GOLD D666-4013-C2D1-A378
+    [[nodiscard]] ChipReplies& replies() noexcept { return replies_; }
+
+    /// From now on every transfer fails, or goes through again.
+    // uses-cert: stamp GOLD 5664-63A7-196F-334B
+    void breakBus() noexcept { broken_ = true; }
+    /// Undoes breakBus.
+    // uses-cert: stamp GOLD 0635-0469-3E99-6A44
+    void repairBus() noexcept { broken_ = false; }
+
+    /// Runs hook at every later transfer; an empty one stops.
+    // uses-cert: stamp GOLD 1D00-93D8-C97F-3F38
+    void duringTransfer(std::function<void()> hook)
+    {
+        hook_ = std::move(hook);
+    }
+
+    /// Forwards the transfer, then adds what a tuner expects.
+    // uses-cert: stamp GOLD 68BA-4F29-E785-D065
+    [[nodiscard]] platform::PlatformResult<std::size_t> transfer(
+        std::span<const std::uint8_t> out,
+        std::span<std::uint8_t> in) override
+    {
+        watch(out, in.size());
+        if (broken_) {
+            return std::unexpected(platform::PlatformError::Timeout);
+        }
+        auto done = inner_.transfer(out, in);
+        if (!in.empty()) {
+            replies_.dress(last_, in);
+        }
+        return done;
+    }
+
+private:
+    // uses-cert: stamp GOLD 310E-8E64-69B1-D382
+    void watch(std::span<const std::uint8_t> out, std::size_t wanted)
+    {
+        ++count_;
+        if (wanted == 0) {
+            note(out);
+        }
+        if (hook_) {
+            hook_();
+        }
+    }
+
+    /// Keeps the command written, and which image was loaded.
+    // uses-cert: stamp GOLD 23C2-26B9-4743-5D30
+    void note(std::span<const std::uint8_t> out)
+    {
+        last_ = out.front();
+        if (last_ == kSeenHostLoad) {
+            // Pieces are padded to the same length: only the DAB image
+            // has a byte past the end of the FM one.
+            const bool dab = out[kLoadHeader + kFmSize] != 0;
+            inner_.script().image = dab ? kRunsDab : kRunsFm;
+        }
+    }
+
+    BootChip& inner_;
+    std::size_t count_ = 0;
+    std::uint8_t last_ = 0;
+    bool broken_ = false;
+    ChipReplies replies_;
+    std::function<void()> hook_;
+};
+
+/// Analog side that the test switches.
+// uses-cert: stamp GOLD AEE4-C172-DD60-2F91
+class FakeAnalog final : public radio::IAnalogState {
+public:
+    /// What the test set; on at the start.
+    // uses-cert: stamp GOLD 4E39-771D-0998-4DB8
+    [[nodiscard]] bool analogOn() const override { return on; }
+
+    /// The power-ons the test counted.
+    // uses-cert: stamp GOLD 67E1-9038-1547-686B
+    [[nodiscard]] std::uint32_t powerCycles() const override
+    {
+        return cycles;
+    }
+
+    /// The state of the section.
+    bool on = true;
+
+    /// Power-ons so far.
+    std::uint32_t cycles = 1;
+};
+
+/// Watchdog that counts.
+// uses-cert: stamp GOLD A0B2-E73F-4A8B-5E23
+class FakeAlive final : public radio::IAlive {
+public:
+    /// Counts the beat.
+    // uses-cert: stamp GOLD C363-790A-2A06-6715
+    void beat() override { ++beats; }
+
+    /// Beats so far.
+    std::size_t beats = 0;
+};
+
+}  // namespace radio_test

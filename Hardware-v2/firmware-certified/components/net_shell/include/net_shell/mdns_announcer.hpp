@@ -1,8 +1,9 @@
-// uses-cert: stamp-file GOLD 6B38-D1A2-5C2E-88FD
+// uses-cert: stamp-file GOLD 6717-6D17-4815-B04C
 /// @file
 /// Announces the radio on the local network, so that the app finds it.
 #pragma once
 
+#include <cstdint>
 #include <expected>
 #include <string>
 
@@ -12,6 +13,17 @@
 namespace net_shell {
 
 /// Step of the announcement that failed.
+/// How far the announcement has gone. The responder is started once: a
+/// retry after a refused hostname or service starts from the next step.
+enum class MdnsStep : std::uint8_t {
+    /// Nothing done yet.
+    Idle,
+    /// The responder runs; hostname or service still to publish.
+    Started,
+    /// Hostname and service published.
+    Published,
+};
+
 enum class MdnsError {
     /// The responder did not start.
     InitFailed,
@@ -28,29 +40,31 @@ enum class MdnsError {
 /// the hostname as instance name. A failure leaves the radio working and
 /// reachable by address: the caller reports it (log, health) and goes on
 /// with the boot, never stopping or restarting it.
-// uses-cert: stamp GOLD 6A37-DF21-D971-BDF4
+// uses-cert: stamp GOLD 7AB6-BB3F-DFBA-5E7C
 class MdnsAnnouncer {
 public:
     /// Announces the address through the seam, which must outlive this.
     MdnsAnnouncer(IMdnsApi& api, const MacAddress& mac);
 
     /// Starts the responder, sets the hostname and publishes the service.
+    /// Once that has succeeded, it succeeds without calling the responder,
+    /// which follows the address changes by itself.
     [[nodiscard]] std::expected<void, MdnsError> announce();
 
-    /// To call after an IP change or a roaming: sets the hostname again, or
-    /// does the whole announcement when it has not succeeded yet.
-    [[nodiscard]] std::expected<void, MdnsError> reannounce();
+    /// Whether an announcement has succeeded.
+    [[nodiscard]] bool published() const noexcept;
 
     /// The hostname announced, without ".local".
     [[nodiscard]] const std::string& hostname() const noexcept;
 
 private:
+    [[nodiscard]] std::expected<void, MdnsError> start();
     [[nodiscard]] std::expected<void, MdnsError> applyHostname();
     [[nodiscard]] std::expected<void, MdnsError> publishService();
 
     IMdnsApi& api_;
     std::string hostname_;
-    bool announced_ = false;
+    MdnsStep step_ = MdnsStep::Idle;
 };
 
 }  // namespace net_shell

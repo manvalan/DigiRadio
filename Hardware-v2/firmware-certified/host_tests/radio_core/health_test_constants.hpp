@@ -1,9 +1,10 @@
-// uses-cert: stamp-file GOLD 7AE8-40AE-1332-B75E
+// uses-cert: stamp-file GOLD 4C86-4C3B-B718-904B
 /// @file
 /// Sample values of the radio health tests.
 #pragma once
 
 #include <array>
+#include <cstddef>
 #include <cstdint>
 #include <string_view>
 #include <utility>
@@ -27,6 +28,8 @@ constexpr auto kErrorNames =
         {radio::RadioError::WrongBand, "wrong_band"},
         {radio::RadioError::Bus, "bus"},
         {radio::RadioError::Gpio, "gpio"},
+        {radio::RadioError::AnalogOff, "analog_off"},
+        {radio::RadioError::UnknownService, "unknown_service"},
     });
 
 /// Boot time of the sample chip, in milliseconds.

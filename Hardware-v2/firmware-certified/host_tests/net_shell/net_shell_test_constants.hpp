@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BC04-2FAC-E2A3-FCB4
+// uses-cert: stamp-file GOLD 11BE-FBBF-7059-2DD9
 /// @file
 /// Numbers of the net_shell tests.
 #pragma once
@@ -32,16 +32,27 @@ constexpr std::size_t kTuneFake = 10;
 /// Position of the diagnostics endpoint among the fakes.
 constexpr std::size_t kDiagFake = 11;
 
+/// Position of the analog power-on endpoint among the fakes; off, auto on
+/// and auto off follow it.
+constexpr std::size_t kAnalogOnFake = 12;
+constexpr std::size_t kAnalogOffFake = 13;
+constexpr std::size_t kAnalogAutoOnFake = 14;
+constexpr std::size_t kAnalogAutoOffFake = 15;
+
 /// Position of the EEPROM endpoint among the fakes.
-constexpr std::size_t kEepromFake = 12;
+constexpr std::size_t kEepromFake = 16;
 
 /// Rows that share their endpoint with the row before them.
 constexpr std::size_t kSharedRows = 3;
 
+/// Endpoint references of the server: one per row but the shared ones.
+constexpr std::size_t kFakeCount = api::kApiRouteCount - kSharedRows;
+
 /// The fake that each row of the route table must reach; the audio profile,
 /// the station list and the EEPROM serve two rows each.
 constexpr std::array<std::size_t, api::kApiRouteCount> kFakeOfRow{
-    0, 1, 2, 3, 4, 5, 5, 6, 6, 7, 8, 9, 10, 11, 12, 12};
+    0, 1, 2,  3,  4,  5,  5,  6,  6,  7,
+    8, 9, 10, 11, 12, 13, 14, 15, 16, 16};
 
 /// Address whose suffix the app writes as "cc4db4".
 constexpr net_shell::MacAddress kBoardMac{0x00, 0x04, 0xA3,
@@ -53,5 +64,13 @@ constexpr net_shell::MacAddress kPaddedMac{0x00, 0x04, 0xA3,
 
 /// Failure code of a scripted responder call.
 constexpr boot_shell::EspCode kMdnsFault = 0x103;
+
+/// ESP_ERR_INVALID_ARG, what mdns 1.16.1 answers to "Service already
+/// exists".
+constexpr boot_shell::EspCode kMdnsServiceExists = 0x102;
+
+/// ESP_ERR_INVALID_STATE: what the strict fake answers to a second init,
+/// so that an announcer starting the responder twice is caught.
+constexpr boot_shell::EspCode kMdnsAlreadyStarted = 0x103;
 
 }  // namespace net_shell_test

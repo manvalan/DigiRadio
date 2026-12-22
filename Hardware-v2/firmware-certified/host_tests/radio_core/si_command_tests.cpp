@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1DF2-D5DB-0411-6F35
+// uses-cert: stamp-file GOLD 5817-7C82-B970-6C7B
 /// @file
 /// Host tests of the bytes of the Si4684 commands.
 
@@ -12,6 +12,7 @@
 #include "radio/front_end_properties.hpp"
 #include "radio/si_command.hpp"
 #include "radio_test_constants.hpp"
+#include "store_test_constants.hpp"
 
 namespace {
 
@@ -54,6 +55,17 @@ TEST(SiCommand, SetPropertySendsLittleEndianFields)
     const auto command = radio::setProperty(radio::FrontEndProperties::slope(
         radio::FrontEndCalibration::fm()));
     EXPECT_TRUE(holds(command, radio_test::kSetPropertyBytes));
+}
+
+/// The longest command fills the buffer exactly: append() drops nothing.
+// uses-cert: stamp GOLD E343-A5F6-31F1-B0B1
+TEST(SiCommand, PowerUpFillsTheCommandExactly)
+{
+    const auto command = radio::powerUp(radio::PowerUpParams{
+        radio_test::kIbias, radio_test::kXtalHz, radio_test::kCtun});
+    EXPECT_EQ(radio::kPowerUpBytes, radio_test::kLongestCommandBytes);
+    EXPECT_EQ(radio::kMaxCommandBytes, radio_test::kLongestCommandBytes);
+    EXPECT_EQ(command.bytes().size(), radio_test::kLongestCommandBytes);
 }
 
 /// A host load header is the opcode and three zero bytes.

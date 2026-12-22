@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1A36-4C85-CBBB-5EBB
+// uses-cert: stamp-file GOLD 190E-4AA6-BC80-CC0D
 /// @file
 /// ESP-IDF forwarders of the mDNS seam.
 
@@ -11,24 +11,20 @@
 
 namespace net_shell {
 
-// uses-cert: stamp GOLD C821-BF24-FA2F-C77B
+// uses-cert: stamp GOLD 1D90-0F74-7CA4-A43C
 boot_shell::EspResult<void> IdfMdnsApi::init()
 {
-    // ESP_ERR_INVALID_STATE is the answer of a responder already running. If
-    // it ever means something else, setting the hostname fails and says so.
-    const esp_err_t result = mdns_init();
-    return boot_shell::statusOf(result == ESP_ERR_INVALID_STATE ? ESP_OK
-                                                                : result);
+    return boot_shell::statusOf(mdns_init());
 }
 
-// uses-cert: stamp GOLD 2107-8C04-3F21-6D16
+// uses-cert: stamp GOLD 9F7B-F244-BFB1-53E4
 boot_shell::EspResult<void> IdfMdnsApi::setHostname(
     const std::string& hostname)
 {
     return boot_shell::statusOf(mdns_hostname_set(hostname.c_str()));
 }
 
-// uses-cert: stamp GOLD BFF1-72CA-6D58-9E4A
+// uses-cert: stamp GOLD 5ED0-349D-000A-B679
 boot_shell::EspResult<void> IdfMdnsApi::addService(const MdnsService& service)
 {
     return boot_shell::statusOf(

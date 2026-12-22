@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C18F-5B5B-33E4-12FF
+// uses-cert: stamp-file GOLD 0936-EBF2-B5ED-3C88
 /// @file
 /// Syntax tokens, member names and value names of the JSON the device sends.
 #pragma once
@@ -296,5 +296,12 @@ constexpr unsigned kJsonNibbleBits = 4;
 
 /// Mask of one hexadecimal digit.
 constexpr unsigned kJsonNibbleMask = 15;
+
+/// Start of the escape of a control character, before its two digits.
+constexpr char kJsonUnicodePrefix[] = "\\u00";
+
+/// First character a JSON string may hold as it is; those below are
+/// control characters.
+constexpr unsigned char kJsonFirstPlain = 0x20;
 
 }  // namespace boot
