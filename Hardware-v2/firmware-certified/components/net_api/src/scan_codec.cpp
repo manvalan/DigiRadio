@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0421-8E0F-19D3-DD48
+// uses-cert: stamp-file GOLD C07A-160D-D77F-E9BB
 /// @file
 /// The scan requests, validated as the legacy firmware, and their answers.
 
@@ -11,24 +11,12 @@
 #include "api/json_builder.hpp"
 #include "api/json_keys.hpp"
 #include "api/json_reader.hpp"
+#include "band_tokens.hpp"
 #include "json_optional.hpp"
 
 namespace api {
 
 namespace {
-
-/// The band a token names.
-// uses-cert: stamp GOLD 8AFF-E8D9-B07B-0457
-std::optional<TunerBand> bandOfToken(std::string_view token)
-{
-    if (token == tokens::kBandFm) {
-        return TunerBand::Fm;
-    }
-    if (token == tokens::kBandDab) {
-        return TunerBand::Dab;
-    }
-    return std::nullopt;
-}
 
 /// The request with the steps of its band.
 // uses-cert: stamp GOLD 3C5F-D513-B397-38DE
@@ -209,15 +197,14 @@ std::expected<TunerBand, ApiError> parseBandScanRequest(std::string_view body)
     return bandScanOf(*object);
 }
 
-// uses-cert: stamp GOLD 3175-F1DA-24C0-2F38
+// uses-cert: stamp GOLD 0232-BB14-CD3E-0E55
 std::string serializeScanOutcome(const ScanOutcome& outcome)
 {
     JsonBuilder body;
     body.addText(keys::kStatus, outcome.match == ScanMatch::Found
                                     ? tokens::kFound
                                     : tokens::kStationNotFound);
-    body.addText(keys::kBand, outcome.band == TunerBand::Fm ? tokens::kBandFm
-                                                            : tokens::kBandDab);
+    body.addText(keys::kBand, tokenOfBand(outcome.band));
     body.addUnsigned(keys::kSteps, outcome.steps.value());
     if (outcome.frequency) {
         body.addSigned(keys::kFrequencyKhz, outcome.frequency->value());

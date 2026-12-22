@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E23D-FE9A-C9F9-B126
+// uses-cert: stamp-file GOLD BDC4-EDFC-9287-4596
 /// @file
 /// One endpoint route per table row, registered in table order.
 
@@ -67,11 +67,12 @@ std::array<boot::IEndpoint*, api::kTimerRouteCount> timerRows(
 }
 
 /// The endpoints of the extended radio rows.
-// uses-cert: stamp GOLD D875-0A05-BEBA-6D77
+// uses-cert: stamp GOLD 997C-5D9A-9419-7461
 std::array<boot::IEndpoint*, api::kRadioRouteCount> radioRows(
     const RadioApiEndpoints& radio)
 {
-    return {&radio.follow, &radio.follow, &radio.signal};
+    return {&radio.follow, &radio.follow, &radio.signal, &radio.spectrum,
+            &radio.spectrum};
 }
 
 /// Puts the endpoints in the order of the table rows.

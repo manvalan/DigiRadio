@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6A0D-03EA-291A-6F7C
+// uses-cert: stamp-file GOLD B747-75D6-346B-4F44
 /// @file
 /// Member names and tokens of the app contract, taken from the legacy
 /// firmware.
@@ -167,6 +167,11 @@ constexpr std::string_view kFicErrors = "fic_errors";
 constexpr std::string_view kQuality = "quality";
 constexpr std::string_view kGrade = "grade";
 
+/// Members of the band sweep.
+constexpr std::string_view kProgress = "progress";
+constexpr std::string_view kPoints = "points";
+constexpr std::string_view kFreqKhz = "freq_khz";
+
 }  // namespace api::keys
 
 namespace api::tokens {
@@ -280,5 +285,15 @@ constexpr std::string_view kGradePoor = "poor";
 constexpr std::string_view kGradeFair = "fair";
 constexpr std::string_view kGradeGood = "good";
 constexpr std::string_view kGradeExcellent = "excellent";
+
+/// Values of "state" of a band sweep.
+constexpr std::string_view kSweepIdle = "idle";
+constexpr std::string_view kSweepRunning = "running";
+constexpr std::string_view kSweepDone = "done";
+constexpr std::string_view kSweepFailed = "failed";
+/// Value of "status" of an operation that goes on by itself.
+constexpr std::string_view kStarted = "started";
+/// Reason of a sweep that could not be started.
+constexpr std::string_view kNoResource = "no_resource";
 
 }  // namespace api::tokens

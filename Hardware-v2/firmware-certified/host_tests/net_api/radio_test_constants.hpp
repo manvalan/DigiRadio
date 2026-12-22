@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8598-7AEB-1ECF-56F2
+// uses-cert: stamp-file GOLD 704E-31B7-FFFF-CFBE
 /// @file
 /// Numbers of the tests of the radio routes.
 #pragma once
@@ -55,5 +55,9 @@ constexpr std::int32_t kAlternateKhz = 101500;
 /// Score of a signal and blocks with a wrong check.
 constexpr std::int32_t kScore = 80;
 constexpr std::uint32_t kFibErrors = 6;
+
+/// Part of a sweep done and a carrier to noise ratio.
+constexpr std::int32_t kProgress = 40;
+constexpr std::int32_t kCnr = 12;
 
 }  // namespace api_test

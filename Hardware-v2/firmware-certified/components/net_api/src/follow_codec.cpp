@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C136-E802-209E-2367
+// uses-cert: stamp-file GOLD E926-4843-E7CA-C751
 /// @file
 /// The following and signal bodies of the app contract.
 
@@ -10,6 +10,7 @@
 #include "api/json_builder.hpp"
 #include "api/json_keys.hpp"
 #include "api/json_reader.hpp"
+#include "band_tokens.hpp"
 #include "json_optional.hpp"
 
 namespace api {
@@ -155,12 +156,11 @@ std::string serializeAfStats(const AfStatsView& stats)
     return body.str();
 }
 
-// uses-cert: stamp GOLD 194E-75C4-C5FF-6E9E
+// uses-cert: stamp GOLD 7A90-B82D-CE05-D277
 std::string serializeSignalQuality(const SignalQualityView& signal)
 {
     JsonBuilder body;
-    body.addText(keys::kBand, signal.band == TunerBand::Fm ? tokens::kBandFm
-                                                           : tokens::kBandDab);
+    body.addText(keys::kBand, tokenOfBand(signal.band));
     body.addBool(keys::kLocked,
                  JsonBool{signal.lock == SignalLock::Locked});
     addStrength(body, signal);

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9412-66CD-5953-55E7
+// uses-cert: stamp-file GOLD 17A4-D41D-5F39-E586
 /// @file
 /// ApiServer over the fake HTTP seam.
 #include <gtest/gtest.h>
@@ -70,6 +70,7 @@ using net_shell_test::kFakeCount;
 using net_shell_test::kAfFake;
 using net_shell_test::kFakeOfRow;
 using net_shell_test::kSignalFake;
+using net_shell_test::kSpectrumFake;
 using net_shell_test::kListFake;
 using net_shell_test::kRemoveFake;
 using net_shell_test::kReorderFake;
@@ -105,7 +106,7 @@ protected:
 };
 
 /// The server over one fake endpoint per endpoint reference.
-// uses-cert: stamp GOLD D826-0FB6-794E-0AB4
+// uses-cert: stamp GOLD BCEA-08D0-D950-645A
 struct MappingRig {
     FakeEspHttpApi http;
     std::array<FakeEndpoint, kFakeCount> fakes;
@@ -114,7 +115,8 @@ struct MappingRig {
     LongSide longSide;
     net_shell::ApiServer server{
         http, {{fakes[0], fakes[1], fakes[2], fakes[kPlayFake],
-                {fakes[kAfFake], fakes[kSignalFake]}},
+                {fakes[kAfFake], fakes[kSignalFake],
+                 fakes[kSpectrumFake]}},
                fakes[kProfileFake],
                {fakes[kListFake], fakes[kRemoveFake],
                 fakes[kReorderFake], fakes[kResetFake], fakes[kTuneFake]},
@@ -172,7 +174,7 @@ TEST_F(ApiServerTest, EveryRouteAsksTheGateAboutItsRowCommand)
     }
 }
 
-// uses-cert: stamp GOLD 4CCE-BBC2-2A36-4444
+// uses-cert: stamp GOLD AC6E-C624-7F6A-DBD5
 TEST_F(ApiServerTest, EveryGetRouteReadsItsPortAndChangesNothing)
 {
     ASSERT_TRUE(server_.start().has_value());
@@ -186,9 +188,11 @@ TEST_F(ApiServerTest, EveryGetRouteReadsItsPortAndChangesNothing)
     EXPECT_EQ(endpoints_.ports.audio.calls.reads, 1U);
     EXPECT_EQ(endpoints_.ports.stations.calls.reads, 1U);
     EXPECT_EQ(endpoints_.ports.diag.runs.count, 1U);
-    EXPECT_EQ(endpoints_.extended.radio.follow.calls.reads, 1U);
-    EXPECT_TRUE(endpoints_.extended.radio.follow.calls.changes.empty());
-    EXPECT_EQ(endpoints_.extended.radio.meter.reads, 1U);
+    EXPECT_EQ(endpoints_.extended.meters.follow.calls.reads, 1U);
+    EXPECT_TRUE(endpoints_.extended.meters.follow.calls.changes.empty());
+    EXPECT_EQ(endpoints_.extended.meters.meter.reads, 1U);
+    EXPECT_EQ(endpoints_.extended.meters.sweeper.reads, 1U);
+    EXPECT_TRUE(endpoints_.extended.meters.sweeper.started.empty());
     EXPECT_EQ(endpoints_.ports.stations.calls.mutations, 0U);
     EXPECT_EQ(endpoints_.ports.tuner.calls.mutations, 0U);
     EXPECT_EQ(endpoints_.ports.audio.calls.mutations, 0U);

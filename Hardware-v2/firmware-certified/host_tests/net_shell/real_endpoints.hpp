@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0220-C613-D076-910C
+// uses-cert: stamp-file GOLD 9F61-4C60-F47C-E909
 /// @file
 /// Every real endpoint of net_api over its fake port, as the ApiServer tests
 /// compose them.
@@ -15,6 +15,7 @@
 #include "api/power_endpoint.hpp"
 #include "api/scan_endpoints.hpp"
 #include "api/sleep_endpoint.hpp"
+#include "api/spectrum_endpoint.hpp"
 #include "api/station_endpoints.hpp"
 #include "api/station_reset_endpoint.hpp"
 #include "api/station_tune_endpoint.hpp"
@@ -34,6 +35,7 @@
 #include "fake_long_parts.hpp"
 #include "fake_radio_scan.hpp"
 #include "fake_sleep_control.hpp"
+#include "fake_spectrum.hpp"
 #include "fake_standby_control.hpp"
 #include "fake_station_reset.hpp"
 #include "fake_station_store.hpp"
@@ -215,32 +217,45 @@ struct TimerSide {
     api::AlarmsRefusalEndpoint alarmRefusal;
 };
 
-/// The real radio endpoints over their fake ports.
-// uses-cert: stamp GOLD 1D87-7EBF-44BE-468E
+/// The real scan endpoints over their fake port.
+// uses-cert: stamp GOLD 79E5-28B5-D6E7-2703
 struct RadioSide {
-    // uses-cert: stamp GOLD 95F0-31CB-0300-E868
+    // uses-cert: stamp GOLD A412-1EE2-B8D8-4B1A
     explicit RadioSide(Ports& ports)
-        : stationScan(scanner, ports.gate), bandScan(scanner, ports.gate),
-          af(follow, ports.gate), signal(meter, ports.gate)
+        : stationScan(scanner, ports.gate), bandScan(scanner, ports.gate)
     {
     }
 
     api_test::FakeRadioScan scanner;
-    api_test::FakeAfFollow follow;
-    api_test::FakeSignalMeter meter;
     api::StationScanEndpoint stationScan;
     api::BandScanEndpoint bandScan;
+};
+
+/// The real follow, signal and sweep endpoints over their fake ports.
+// uses-cert: stamp GOLD 3285-D837-E9E8-8080
+struct MeterSide {
+    // uses-cert: stamp GOLD F57B-DAFD-E95B-60A6
+    explicit MeterSide(Ports& ports)
+        : af(follow, ports.gate), signal(meter, ports.gate),
+          spectrum(sweeper, ports.gate)
+    {
+    }
+
+    api_test::FakeAfFollow follow;
+    api_test::FakeSignalMeter meter;
+    api_test::FakeSpectrum sweeper;
     api::AfFollowEndpoint af;
     api::SignalEndpoint signal;
+    api::SpectrumEndpoint spectrum;
 };
 
 /// The sides of the extended routes.
-// uses-cert: stamp GOLD C1FB-888C-1433-78DA
+// uses-cert: stamp GOLD 45C2-5A5F-B7A4-4986
 struct ExtendedSide {
-    // uses-cert: stamp GOLD 3ED7-A25D-EF7E-43D5
+    // uses-cert: stamp GOLD 0657-9AEA-7BF6-84A1
     explicit ExtendedSide(Ports& ports)
         : wifi(ports), system(ports), battery(ports), timer(ports),
-          radio(ports)
+          radio(ports), meters(ports)
     {
     }
 
@@ -249,6 +264,7 @@ struct ExtendedSide {
     BatterySide battery;
     TimerSide timer;
     RadioSide radio;
+    MeterSide meters;
 };
 
 /// The worker and the holding seam behind the long routes.
@@ -267,7 +283,7 @@ struct LongSide {
 };
 
 /// Every real endpoint over its fake port.
-// uses-cert: stamp GOLD EBD3-AE90-DFC4-2EFD
+// uses-cert: stamp GOLD D675-B9E5-20C5-15A5
 struct RealEndpoints {
     Ports ports;
     TunerSide tuner{ports};
@@ -286,11 +302,12 @@ struct RealEndpoints {
     }
 
     /// The references the server takes.
-    // uses-cert: stamp GOLD BB19-09B7-01E5-C2CE
+    // uses-cert: stamp GOLD 1637-1255-4042-6C32
     net_shell::ApiEndpoints all()
     {
         return {{tuner.status, tuner.services, tuner.tune, tuner.play,
-                 {extended.radio.af, extended.radio.signal}},
+                 {extended.meters.af, extended.meters.signal,
+                  extended.meters.spectrum}},
                 profile,
                 {stations.list, stations.remove, stations.reorder,
                  stations.reset, stations.tune},

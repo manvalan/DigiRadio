@@ -1304,7 +1304,9 @@ add_library(net_api
   ../components/net_api/src/scan_codec.cpp
   ../components/net_api/src/scan_endpoints.cpp
   ../components/net_api/src/follow_codec.cpp
-  ../components/net_api/src/follow_endpoints.cpp)
+  ../components/net_api/src/follow_endpoints.cpp
+  ../components/net_api/src/spectrum_codec.cpp
+  ../components/net_api/src/spectrum_endpoint.cpp)
 target_include_directories(net_api PUBLIC ../components/net_api/include)
 target_link_libraries(net_api PUBLIC commands core boot_core svc_stations svc_clock
   power_core)
@@ -2349,3 +2351,7 @@ add_test(NAME follow_codec_tests COMMAND follow_codec_tests)
 add_executable(follow_endpoint_tests net_api/follow_endpoint_tests.cpp)
 target_link_libraries(follow_endpoint_tests PRIVATE net_api GTest::gtest_main)
 add_test(NAME follow_endpoint_tests COMMAND follow_endpoint_tests)
+
+add_executable(spectrum_tests net_api/spectrum_tests.cpp)
+target_link_libraries(spectrum_tests PRIVATE net_api GTest::gtest_main)
+add_test(NAME spectrum_tests COMMAND spectrum_tests)

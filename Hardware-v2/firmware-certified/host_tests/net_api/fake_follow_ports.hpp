@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 553B-249B-78D4-1557
+// uses-cert: stamp-file GOLD 1E04-CB0F-8229-038B
 /// @file
 /// Fakes of the following and signal ports.
 #pragma once
@@ -9,6 +9,7 @@
 
 #include "api/af_follow.hpp"
 #include "api/signal_meter.hpp"
+#include "fake_answer.hpp"
 
 namespace api_test {
 
@@ -22,7 +23,7 @@ struct AfCalls {
 };
 
 /// A following that records what it was asked.
-// uses-cert: stamp GOLD 1E60-C93D-8840-C922
+// uses-cert: stamp GOLD 1BA6-359E-CAE5-38F4
 class FakeAfFollow final : public api::IAfFollow {
 public:
     /// Failure both calls answer, when set.
@@ -33,15 +34,12 @@ public:
     mutable AfCalls calls;
 
     /// The chosen counters.
-    // uses-cert: stamp GOLD AA76-C0F3-B6FF-06B6
+    // uses-cert: stamp GOLD 4663-4DF6-514F-EBF8
     [[nodiscard]] std::expected<api::AfStatsView, api::PortFailure> stats()
         const override
     {
         noteRead();
-        if (failure) {
-            return std::unexpected(*failure);
-        }
-        return view;
+        return answerOf(failure, view);
     }
 
     /// Records the change.
@@ -62,7 +60,7 @@ private:
 };
 
 /// A meter that answers what the test chose.
-// uses-cert: stamp GOLD 5D65-3A80-2505-0B00
+// uses-cert: stamp GOLD 271B-7B00-E6BE-F879
 class FakeSignalMeter final : public api::ISignalMeter {
 public:
     /// Failure the query answers, when set.
@@ -74,14 +72,11 @@ public:
 
     /// The chosen measure.
     [[nodiscard]] std::expected<api::SignalQualityView, api::PortFailure>
-    // uses-cert: stamp GOLD 5AE8-A07F-DCDB-72F6
+    // uses-cert: stamp GOLD 626A-0C36-B624-7FA1
     quality() const override
     {
         noteRead();
-        if (failure) {
-            return std::unexpected(*failure);
-        }
-        return view;
+        return answerOf(failure, view);
     }
 
 private:

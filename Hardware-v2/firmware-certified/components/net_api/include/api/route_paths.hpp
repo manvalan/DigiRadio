@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 06ED-74E6-7DAB-479A
+// uses-cert: stamp-file GOLD 4F80-5721-5F8F-5804
 /// @file
 /// Paths of the application API and the sizes of its route tables.
 #pragma once
@@ -97,6 +97,9 @@ constexpr char kTunerAfPath[] = "/api/tuner/af";
 /// Quality of the signal.
 constexpr char kTunerSignalPath[] = "/api/tuner/signal";
 
+/// Band sweep, started and read.
+constexpr char kTunerSpectrumPath[] = "/api/tuner/spectrum";
+
 /// Rows of the tuner routes answered on the server task.
 constexpr std::size_t kTunerRouteCount = 4;
 
@@ -119,7 +122,7 @@ constexpr std::size_t kSystemRouteCount = 7;
 constexpr std::size_t kTimerRouteCount = 6;
 
 /// Rows of the extended radio routes answered on the server task.
-constexpr std::size_t kRadioRouteCount = 3;
+constexpr std::size_t kRadioRouteCount = 5;
 
 /// Rows of the routes completed by the long worker.
 constexpr std::size_t kLongRouteCount = 4;

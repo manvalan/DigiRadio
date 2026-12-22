@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FD90-C085-F7C7-E480
+// uses-cert: stamp-file GOLD 309B-D837-31AB-64C4
 /// @file
 /// Registers the application API on the HTTP server of the boot path.
 ///
@@ -30,12 +30,14 @@ static_assert(api::kApiRouteCount <= boot_shell::kApplicationRouteSlots,
               "the HTTP server has no room for the API route table");
 
 /// The endpoints of the extended radio rows.
-// uses-cert: stamp GOLD 481A-0220-3ECB-EA42
+// uses-cert: stamp GOLD 8FD2-6EE9-DE43-B71C
 struct RadioApiEndpoints {
     /// GET and POST of the alternate frequency following.
     boot::IEndpoint& follow;
     /// GET the signal quality.
     boot::IEndpoint& signal;
+    /// GET and POST of the band sweep.
+    boot::IEndpoint& spectrum;
 };
 
 /// The endpoints of the tuner.

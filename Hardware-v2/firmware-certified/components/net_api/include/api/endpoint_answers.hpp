@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9CAF-5C09-C858-CB89
+// uses-cert: stamp-file GOLD B998-A3F6-FC56-0D5F
 /// @file
 /// The HTTP answers the application endpoints share.
 #pragma once
@@ -16,16 +16,17 @@ namespace api {
 
 /// Family of the port that failed; a time-out has its own status in each.
 /// TunerStatus is the status query, which answers apart from the commands.
-/// System (Wi-Fi, standby and timers) answers as audio does. Alarms takes
-/// the statuses of audio and the {"error":token} body of the legacy
-/// firmware.
+/// System (Wi-Fi, standby and timers) answers as audio does. Alarms and
+/// Spectrum take the statuses of audio and the {"error":token} body of the
+/// legacy firmware.
 enum class PortDomain {
     Tuner,
     Audio,
     Diagnostics,
     TunerStatus,
     System,
-    Alarms
+    Alarms,
+    Spectrum
 };
 
 /// How the legacy firmware names the refusal of a request body.

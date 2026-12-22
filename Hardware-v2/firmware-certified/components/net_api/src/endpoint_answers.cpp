@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 72B0-F1D3-E713-D012
+// uses-cert: stamp-file GOLD 89CA-C8B9-9C5A-6F73
 /// @file
 /// The HTTP answers the application endpoints share.
 
@@ -112,12 +112,12 @@ boot::HttpResponse requestErrorResponse(BodyRule rule, ApiError error)
                          requestErrorToken(rule, error));
 }
 
-// uses-cert: stamp GOLD ED5D-4D3C-D98E-E566
+// uses-cert: stamp GOLD C197-FFF9-8151-14AA
 boot::HttpResponse portFailureResponse(PortDomain domain, PortFailure failure)
 {
     const FailureRow &row = kFailureRows[static_cast<std::size_t>(failure)];
     const HttpStatus status = statusOf(row, domain);
-    if (domain == PortDomain::Alarms) {
+    if (domain == PortDomain::Alarms || domain == PortDomain::Spectrum) {
         return boot::HttpResponse{status, legacyErrorAnswer(row.reason)};
     }
     return errorResponse(status, row.reason);
