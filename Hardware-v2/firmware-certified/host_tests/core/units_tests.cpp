@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 876A-0D3E-FA02-A99D
+// uses-cert: stamp-file GOLD 4F66-BF40-99C8-736D
 /// @file
 /// Host tests of the units and of the quantities.
 
@@ -61,6 +61,13 @@ static_assert(!ExactlyConvertible<dB, dBm>);
 static_assert(!Truncatable<dBm, dB>);
 static_assert(!ExactlyConvertible<Hz, ms>);
 static_assert(ExactlyConvertible<ms, s>);
+static_assert(ValidLevel<dBFS> && ValidLevel<ddBFS>);
+static_assert(ExactlyConvertible<ddBFS, dBFS>);
+static_assert(!ExactlyConvertible<dBFS, ddBFS>);
+static_assert(!ExactlyConvertible<ddB, ddBFS>);
+static_assert(!EqualComparable<Level<dBFS>, Level<dB>>);
+static_assert(!Addable<Level<ddBFS>, Level<ddB>>);
+static_assert(!Addable<Level<ddBFS>, Level<dBm>>);
 static_assert(!ExactlyConvertible<s, ms>);
 static_assert(!std::is_convertible_v<std::int64_t, Delay<ms>>);
 static_assert(!std::is_convertible_v<Delay<ms>, std::int64_t>);
@@ -94,7 +101,7 @@ TEST(Quantity, ComparesCounts)
     EXPECT_NE(shorter, longer);
 }
 
-// uses-cert: stamp GOLD 7C3E-9754-5432-0F05
+// uses-cert: stamp GOLD A43F-0025-73BB-B76E
 TEST(Quantity, ConvertsExactlyToAFinerUnit)
 {
     constexpr auto inMs = convertTo<ms>(Delay<s>{kSeconds});
@@ -102,6 +109,7 @@ TEST(Quantity, ConvertsExactlyToAFinerUnit)
     EXPECT_EQ(convertTo<Hz>(Frequency<kHz>{kStationKhz}).value(),
               kStationHz);
     EXPECT_EQ(convertTo<ddB>(Level<dB>{kGainDb}).value(), kGainDdb);
+    EXPECT_EQ(convertTo<ddBFS>(Level<dBFS>{kGainDb}).value(), kGainDdb);
 }
 
 // uses-cert: stamp GOLD 5665-BC2E-BAF3-9F02

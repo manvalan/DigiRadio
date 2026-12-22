@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 51B0-CC24-633B-506B
+// uses-cert: stamp-file GOLD CB05-D52E-B34B-3E65
 /// @file
 /// Dimension tags, unit tags and the concepts that bind them.
 #pragma once
@@ -26,6 +26,9 @@ struct PowerLevel {};
 /// Absolute level of a signal at an antenna, referred to a voltage.
 // uses-cert: stamp GOLD AC68-78B7-A61B-1C88
 struct VoltageLevel {};
+/// Level of a digital audio signal, referred to its full scale.
+// uses-cert: stamp GOLD 9632-3072-261C-E497
+struct DigitalLevel {};
 /// Electric current.
 // uses-cert: stamp GOLD 4642-24E4-39A4-7409
 struct Current {};
@@ -142,6 +145,28 @@ struct dBuV {
     using Dimension = dim::VoltageLevel;
     /// Size of one unit, relative to the dBuV.
     using Scale = std::ratio<1>;
+    /// Integer that holds the count.
+    using Rep = std::int32_t;
+};
+
+/// Decibels referred to the full scale of a digital audio signal.
+// uses-cert: stamp GOLD 745B-4DE3-E53B-2694
+struct dBFS {
+    /// What the unit measures.
+    using Dimension = dim::DigitalLevel;
+    /// Size of one unit, relative to the dBFS.
+    using Scale = std::ratio<1>;
+    /// Integer that holds the count.
+    using Rep = std::int32_t;
+};
+
+/// Tenths of a decibel referred to the full scale of a digital signal.
+// uses-cert: stamp GOLD 8483-6490-CB53-B13E
+struct ddBFS {
+    /// What the unit measures.
+    using Dimension = dim::DigitalLevel;
+    /// Size of one unit, relative to the dBFS.
+    using Scale = std::deci;
     /// Integer that holds the count.
     using Rep = std::int32_t;
 };

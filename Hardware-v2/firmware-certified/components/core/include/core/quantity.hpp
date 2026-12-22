@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8637-BE7B-EF20-FD1B
+// uses-cert: stamp-file GOLD FEE4-E0B8-3A2C-E481
 /// @file
 /// A number that carries its unit in its type, and explicit conversions.
 #pragma once
@@ -76,9 +76,11 @@ using Frequency = Quantity<U>;
 /// A unit of level, relative or absolute.
 template <typename U>
 concept LevelUnit = UnitOf<U, dim::Gain> || UnitOf<U, dim::PowerLevel> ||
-                    UnitOf<U, dim::VoltageLevel>;
+                    UnitOf<U, dim::VoltageLevel> ||
+                    UnitOf<U, dim::DigitalLevel>;
 
-/// A level: a gain in dB or ddB, a power in dBm or a signal in dBuV.
+/// A level: a gain in dB or ddB, a power in dBm, a signal in dBuV, or a
+/// digital audio level in dBFS or ddBFS.
 template <LevelUnit U>
 using Level = Quantity<U>;
 
