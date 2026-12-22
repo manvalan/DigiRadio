@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 37BA-AF13-F2D9-9ECB
+// uses-cert: stamp-file GOLD 09FF-6240-74EA-5A9A
 /// @file
 /// ESP-IDF implementation of one HTTP exchange. Compiled for the target only.
 #pragma once
@@ -15,7 +15,7 @@ struct httpd_req;
 namespace boot_shell {
 
 /// Wraps the request that the ESP-IDF server hands to a handler.
-// uses-cert: stamp GOLD 889B-13DF-B2ED-F32A
+// uses-cert: stamp GOLD FCD4-5C6C-77A2-6194
 class IdfHttpExchange final : public IEspHttpExchange {
 public:
     /// Wraps the request, which the server keeps alive while it is served.
@@ -34,6 +34,19 @@ public:
     /// Sends the status line and the body of the answer.
     [[nodiscard]] EspResult<void> reply(boot::HttpStatus status,
                                         std::string_view body) override;
+
+    /// Sets the MIME type of the answer.
+    [[nodiscard]] EspResult<void> setContentType(ContentType type) override;
+
+    /// Adds the header to the answer.
+    [[nodiscard]] EspResult<void> setHeader(HeaderField field) override;
+
+    /// Sends one block of a chunked body.
+    [[nodiscard]] EspResult<void> sendChunk(
+        std::span<const std::byte> chunk) override;
+
+    /// Sends the final empty chunk.
+    [[nodiscard]] EspResult<void> endChunks() override;
 
 private:
     /// Count of the last read, kept apart so the read stays one command.

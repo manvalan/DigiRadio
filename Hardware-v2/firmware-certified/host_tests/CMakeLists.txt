@@ -363,6 +363,11 @@ target_link_libraries(http_method_map_tests PRIVATE boot_shell_fakes
   GTest::gtest_main)
 add_test(NAME http_method_map_tests COMMAND http_method_map_tests)
 
+add_executable(chunked_reply_tests boot_shell/chunked_reply_tests.cpp)
+target_link_libraries(chunked_reply_tests PRIVATE boot_shell_fakes
+  GTest::gtest_main)
+add_test(NAME chunked_reply_tests COMMAND chunked_reply_tests)
+
 add_executable(exchange_body_reader_tests
   boot_shell/exchange_body_reader_tests.cpp)
 target_link_libraries(exchange_body_reader_tests PRIVATE boot_shell_fakes
