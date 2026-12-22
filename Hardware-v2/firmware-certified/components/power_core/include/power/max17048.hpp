@@ -1,26 +1,42 @@
-// uses-cert: stamp-file GOLD 4C9B-B9AA-0783-B65B
+// uses-cert: stamp-file GOLD F896-89D0-EBD5-C4D0
 /// @file
-/// Driver of the MAX17048 fuel gauge and its diagnostic verdict.
+/// Driver of the MAX17048 fuel gauge and its diagnostic.
 #pragma once
 
 #include <cstdint>
+#include <optional>
 
+#include "core/id.hpp"
+#include "core/quantity.hpp"
 #include "platform/i2c_bus.hpp"
 #include "platform/platform_error.hpp"
+#include "power/max17048_register_io.hpp"
 
 namespace power {
 
-/// Cell voltage and charge as the gauge estimates them.
-// uses-cert: stamp GOLD 55B2-26C0-8B4E-BAF1
-struct BatteryLevel {
-    /// Cell voltage in mV, truncated from steps of 78.125 uV.
-    std::uint32_t millivolts;
-    /// State of charge in 1/256 percent, as the SOC register holds it.
-    std::uint32_t percentTimes256;
+/// Family of the raw states of charge of the gauge.
+// uses-cert: stamp GOLD E16A-BC58-0939-76B4
+struct StateOfChargeTag {
+    /// Width of the SOC register.
+    using Rep = std::uint16_t;
 };
 
-/// Whether a gauge answers on the bus.
-enum class GaugeState : std::uint8_t {
+/// State of charge in 1/256 percent, as the SOC register holds it.
+using StateOfCharge = core::Id<StateOfChargeTag>;
+
+/// Cell voltage and charge as the gauge estimates them.
+// uses-cert: stamp GOLD 063B-2049-4D8A-614D
+struct BatteryLevel {
+    /// Cell voltage, truncated from steps of 78.125 uV.
+    core::Voltage<core::mV> voltage;
+    /// State of charge as the SOC register holds it.
+    StateOfCharge charge;
+};
+
+/// What is known of the gauge chip.
+enum class GaugePresence : std::uint8_t {
+    /// It was not read.
+    Unknown,
     /// A MAX17048 answered and was read.
     Present,
     /// Nothing acknowledged the address.
@@ -28,26 +44,17 @@ enum class GaugeState : std::uint8_t {
 };
 
 /// One reading of the gauge.
-// uses-cert: stamp GOLD A62F-C727-E242-8047
+// uses-cert: stamp GOLD 5D32-7123-B78E-6B68
 struct GaugeReading {
-    /// Whether there is a gauge.
-    GaugeState state;
-    /// Measured level. When the state is Absent it is zero and MUST NOT
-    /// be used: it is not a measurement.
-    BatteryLevel level;
-};
-
-/// Result of the gauge diagnostic.
-enum class Verdict : std::uint8_t {
-    /// A gauge was read.
-    Pass,
-    /// No reading; see the reason.
-    Fail,
+    /// Whether there is a gauge: Present or Absent.
+    GaugePresence presence;
+    /// Measured level; there is none when the gauge is Absent.
+    std::optional<BatteryLevel> level;
 };
 
 /// Why the gauge diagnostic failed.
-enum class GaugeReason : std::uint8_t {
-    /// It did not fail.
+enum class GaugeFault : std::uint8_t {
+    /// It did not fail: a gauge was read.
     None,
     /// Nothing answers at the gauge address.
     Absent,
@@ -57,26 +64,17 @@ enum class GaugeReason : std::uint8_t {
     NotAGauge,
 };
 
-/// Verdict of the diagnostic and its reason.
-// uses-cert: stamp GOLD B432-E34A-BA28-9F93
-struct GaugeVerdict {
-    /// Pass only for a Present reading.
-    Verdict verdict;
-    /// None when the verdict is Pass.
-    GaugeReason reason;
-};
-
 /// The MAX17048 on the board bus.
-// uses-cert: stamp GOLD 3403-C322-B030-4E51
+// uses-cert: stamp GOLD DE18-5A1E-24A1-7A9D
 class Max17048 {
 public:
     /// Uses the bus without talking to the gauge yet.
-    // uses-cert: stamp GOLD 23D8-DB9D-45D4-BEBD
-    explicit Max17048(platform::II2cBus& bus) noexcept : bus_{bus} {}
+    // uses-cert: stamp GOLD B8B5-D113-E6B5-3796
+    explicit Max17048(platform::II2cBus& bus) noexcept : io_{bus} {}
 
     /// Probes the address, then reads VERSION, VCELL and SOC. A NACK of
-    /// the probe is a successful reading with state Absent. Any other bus
-    /// error is returned as it is. A short answer fails with Driver. A
+    /// the probe is a successful reading with presence Absent. Any other
+    /// bus error is returned as it is. A short answer fails with Driver. A
     /// VERSION outside 0x001x fails with WrongDevice: a device that
     /// answers but is not a MAX17048 is not believed. The first SOC is
     /// valid about 1 s after power-on (p.10); an earlier call is not
@@ -90,16 +88,12 @@ private:
     /// Reads VCELL and SOC.
     [[nodiscard]] platform::PlatformResult<GaugeReading> readLevel();
 
-    /// Value of a 16-bit register; a short answer fails with Driver.
-    [[nodiscard]] platform::PlatformResult<std::uint16_t> readWord(
-        std::uint8_t reg);
-
-    platform::II2cBus& bus_;
+    Max17048RegisterIo io_;
 };
 
-/// Diagnostic verdict of a reading. A WrongDevice error means NotAGauge,
-/// every other error BusError, and an Absent reading fails with Absent.
-[[nodiscard]] GaugeVerdict diagVerdict(
+/// Diagnostic of a reading. A WrongDevice error means NotAGauge, every
+/// other error BusError, and an Absent reading is Absent.
+[[nodiscard]] GaugeFault diagFault(
     const platform::PlatformResult<GaugeReading>& reading) noexcept;
 
 }  // namespace power

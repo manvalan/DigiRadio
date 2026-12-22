@@ -826,9 +826,11 @@ add_test(NAME probe_http_tests COMMAND probe_http_tests)
 add_library(power_core
   ../components/power_core/src/charge_limit.cpp
   ../components/power_core/src/bq25896.cpp
+  ../components/power_core/src/bq25896_io.cpp
   ../components/power_core/src/charge_keeper.cpp
   ../components/power_core/src/charger_status.cpp
   ../components/power_core/src/max17048.cpp
+  ../components/power_core/src/max17048_register_io.cpp
   ../components/power_core/src/power_alert.cpp
   ../components/power_core/src/power_monitor.cpp
   ../components/power_core/src/ota_power_guard.cpp
@@ -886,6 +888,10 @@ target_include_directories(ota_power_guard_tests PRIVATE platform_core)
 target_link_libraries(ota_power_guard_tests PRIVATE power_core GTest::gtest_main)
 add_test(NAME ota_power_guard_tests COMMAND ota_power_guard_tests)
 
+add_executable(fault_set_tests power_core/fault_set_tests.cpp)
+target_link_libraries(fault_set_tests PRIVATE power_core GTest::gtest_main)
+add_test(NAME fault_set_tests COMMAND fault_set_tests)
+
 add_executable(power_boot_tests power_core/power_boot_tests.cpp)
 target_include_directories(power_boot_tests PRIVATE platform_core)
 target_link_libraries(power_boot_tests PRIVATE power_core GTest::gtest_main)
@@ -896,7 +902,8 @@ add_library(platform_shell_host
   ../components/platform_shell/src/error_mapping.cpp)
 target_include_directories(platform_shell_host PUBLIC
   ../components/platform_shell/include
-  ../components/platform_core/include)
+  ../components/platform_core/include
+  ../components/core/include)
 
 add_executable(error_mapping_tests
   platform_shell/error_mapping_tests.cpp)

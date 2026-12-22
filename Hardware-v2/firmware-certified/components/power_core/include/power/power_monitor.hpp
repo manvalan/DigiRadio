@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD ED17-9290-A0E7-9E9E
+// uses-cert: stamp-file GOLD 776F-663E-0841-2991
 /// @file
 /// Periodic status of the charger, the gauge and the alert line.
 #pragma once
@@ -25,39 +25,29 @@ enum class ChargerHealth : std::uint8_t {
     Unknown,
 };
 
-/// What is known of the fuel gauge.
-enum class GaugeHealth : std::uint8_t {
-    /// A MAX17048 was read.
-    Present,
-    /// Nothing answers at the gauge address.
-    Absent,
-    /// It was not read.
-    Unknown,
-};
-
 /// State of the power parts at the last poll. Before the first one,
 /// everything is Unknown.
-// uses-cert: stamp GOLD 7FDF-6A8B-959F-CD76
+// uses-cert: stamp GOLD 8B6C-3D82-9826-ACDA
 struct PowerStatus {
     /// Health of the charger.
     ChargerHealth charger{ChargerHealth::Unknown};
-    /// Health of the gauge.
-    GaugeHealth gauge{GaugeHealth::Unknown};
-    /// Battery level; it is a measurement only when the gauge is Present.
-    BatteryLevel level{};
+    /// What is known of the gauge.
+    GaugePresence gauge{GaugePresence::Unknown};
+    /// Battery level; only a Present gauge gives one.
+    std::optional<BatteryLevel> level{};
     /// State of PWR_ALERT.
     AlertState alert{AlertState::Unknown};
-    /// Latched and present fault bytes of the charger; both zero while it
-    /// is Unknown.
-    FaultReading chargerFaults{};
+    /// Latched and present faults of the charger; none while it is
+    /// Unknown.
+    std::optional<FaultReading> chargerFaults{};
     /// Declared battery, as the charger follows it.
     BatteryFitted battery{BatteryFitted::No};
 };
 
 /// Keeps the last PowerStatus. The chips are read at most once per
-/// kPowerPollMs; the alert line is sampled on every poll, because its
+/// kPowerPoll; the alert line is sampled on every poll, because its
 /// debounce needs samples much closer than that.
-// uses-cert: stamp GOLD 3AF4-C17B-ABD7-3B65
+// uses-cert: stamp GOLD 222B-3D86-AFC5-1CED
 class PowerMonitor {
 public:
     /// Watches the three parts and drives the charge without reading them

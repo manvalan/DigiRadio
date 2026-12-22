@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 41F9-23D4-356B-BAD9
+// uses-cert: stamp-file GOLD D47A-AE7A-55DD-8E62
 /// @file
 /// Host tests of the DSP ports over the platform interfaces, run through the
 /// platform fakes.
@@ -21,6 +21,7 @@
 #include "dsp/spi_adau_bus.hpp"
 #include "dsp_test_constants.hpp"
 #include "fakes.hpp"
+#include "platform/byte_count.hpp"
 #include "platform/explicit_command.hpp"
 #include "platform_core/command_key_for_tests.hpp"
 #include "platform_core/fake_gpio_pin.hpp"
@@ -47,7 +48,7 @@ constexpr auto kAnalogOnAt =
 using Bytes = std::vector<std::uint8_t>;
 
 /// Fake SPI device that also records the two lengths of every transfer.
-// uses-cert: stamp GOLD 4A91-BF4A-F557-5C3F
+// uses-cert: stamp GOLD 3960-AAE2-588F-7202
 class CountingSpi final : public platform::ISpiDevice {
 public:
     /// The device that records the bytes and answers.
@@ -63,8 +64,8 @@ public:
     }
 
     /// Records the lengths and passes the transfer to the fake device.
-    // uses-cert: stamp GOLD 8A99-FF3A-211B-D989
-    [[nodiscard]] platform::PlatformResult<std::size_t> transfer(
+    // uses-cert: stamp GOLD EFF5-2681-AD1E-7D93
+    [[nodiscard]] platform::PlatformResult<core::Size<core::bytes>> transfer(
         std::span<const std::uint8_t> out,
         std::span<std::uint8_t> in) override
     {

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 21AD-3C83-0EC2-30CF
+// uses-cert: stamp-file GOLD 475D-D162-F931-2966
 /// @file
 /// Host tests of the debounced PWR_ALERT line.
 
@@ -39,10 +39,10 @@ struct AlertRig {
 
 }  // namespace
 
-// uses-cert: stamp GOLD 09A3-700E-F0BC-6017
+// uses-cert: stamp GOLD 6853-BFDF-DD83-CD78
 TEST(PowerAlert, UsesTheDebounceTime)
 {
-    EXPECT_EQ(power::kAlertDebounceMs, kExpectedDebounceMs);
+    EXPECT_EQ(power::kAlertDebounce.value(), kExpectedDebounceMs);
 }
 
 // uses-cert: stamp GOLD 4394-9150-AD32-0777

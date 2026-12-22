@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E6CD-5ABC-21D0-71DD
+// uses-cert: stamp-file GOLD DB1E-A9CC-CF9D-FE8D
 /// @file
 /// Test doubles of the radio service: a chip that boots either band and
 /// answers the tuners, the analog side and the watchdog.
@@ -23,7 +23,7 @@ namespace radio_test {
 
 /// The boot chip, made to run the application that was loaded and to answer
 /// the status and list queries of the tuners.
-// uses-cert: stamp GOLD 49C9-A531-6B17-851B
+// uses-cert: stamp GOLD 2933-1F93-B18F-18F2
 class ServiceChip final : public platform::ISpiDevice {
 public:
     /// The inner chip must outlive this one.
@@ -52,8 +52,8 @@ public:
     }
 
     /// Forwards the transfer, then adds what a tuner expects.
-    // uses-cert: stamp GOLD 4C6C-2B46-C840-0754
-    [[nodiscard]] platform::PlatformResult<std::size_t> transfer(
+    // uses-cert: stamp GOLD 3D94-8488-AB9B-AE67
+    [[nodiscard]] platform::PlatformResult<core::Size<core::bytes>> transfer(
         std::span<const std::uint8_t> out,
         std::span<std::uint8_t> in) override
     {

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9EAD-170C-FA3C-C74A
+// uses-cert: stamp-file GOLD E380-9505-E176-69FE
 /// @file
 /// Host tests of the safe charge configuration of the BQ25896.
 
@@ -19,23 +19,23 @@ using power_test::BusFaults;
 using power_test::RecordingI2cBus;
 
 /// Runs the safe configuration with the highest current the board allows.
-// uses-cert: stamp GOLD 7666-86CB-832F-B828
+// uses-cert: stamp GOLD 72B5-28D5-675F-7925
 platform::PlatformResult<power::StartupReport> configure(
     platform::II2cBus& bus)
 {
     const auto limit =
-        power::ChargeLimit::fromMilliamps(power::kMaxChargeMa);
+        power::ChargeLimit::make(power::kMaxCharge);
     power::Bq25896 charger{bus};
     return charger.configureSafeCharge(*limit);
 }
 
 /// True when every write to REG04 asked at most for 1024 mA.
-// uses-cert: stamp GOLD 7AA1-9A62-5963-74A4
+// uses-cert: stamp GOLD DAB4-2DF1-3B90-CD4E
 bool chargeWritesAreSafe(const RecordingI2cBus& bus)
 {
     return std::ranges::all_of(bus.writes(), [](const auto& write) {
         return write.reg != power::kRegChargeCurrent ||
-               (write.value & power::kIchgMask) <=
+               (write.value & power::kIchgMask.value()) <=
                    power_test::kExpectedMaxChargeCode;
     });
 }
@@ -175,24 +175,24 @@ TEST(Bq25896, UnreadableFaultRegisterIsNotOk)
                   power_test::kSafeWriteCount);
 }
 
-// uses-cert: stamp GOLD 6F57-BFA4-93F5-F6EC
+// uses-cert: stamp GOLD D2E4-1942-236B-798A
 TEST(Bq25896, ReportsAWatchdogFaultWithoutFailing)
 {
     RecordingI2cBus bus;
     bus.setByte(power::kRegFault, power_test::kWatchdogFaultByte);
     const auto report = configure(bus);
     ASSERT_TRUE(report.has_value());
-    EXPECT_TRUE(report->watchdogFaultSeen);
-    EXPECT_EQ(report->faultRegister, power_test::kWatchdogFaultByte);
+    EXPECT_EQ(report->watchdog, power::WatchdogHistory::Expired);
+    EXPECT_EQ(report->latched.raw().value(), power_test::kWatchdogFaultByte);
 }
 
-// uses-cert: stamp GOLD D974-A5C7-7BAB-B362
+// uses-cert: stamp GOLD 740F-D942-7857-ADDC
 TEST(Bq25896, ReportsOtherFaultsWithoutAWatchdogFault)
 {
     RecordingI2cBus bus;
     bus.setByte(power::kRegFault, power_test::kBatteryFaultByte);
     const auto report = configure(bus);
     ASSERT_TRUE(report.has_value());
-    EXPECT_FALSE(report->watchdogFaultSeen);
-    EXPECT_EQ(report->faultRegister, power_test::kBatteryFaultByte);
+    EXPECT_EQ(report->watchdog, power::WatchdogHistory::NotExpired);
+    EXPECT_EQ(report->latched.raw().value(), power_test::kBatteryFaultByte);
 }

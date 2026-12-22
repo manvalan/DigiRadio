@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BB23-5AD9-DF11-B63F
+// uses-cert: stamp-file GOLD 8A57-D4A5-5E76-41C1
 /// @file
 /// Geometry and wait bounds of the 24AA025E64 I2C EEPROM (Microchip
 /// datasheet). This file holds values only.
@@ -6,6 +6,9 @@
 
 #include <cstddef>
 #include <cstdint>
+
+#include "core/quantity.hpp"
+#include "platform/bus_constants.hpp"
 
 namespace storage {
 
@@ -26,7 +29,8 @@ inline constexpr std::size_t kEepromWritableBytes = 128;
 inline constexpr std::uint8_t kEepromEuiAddress = 0xF8;
 
 /// Time limit of one I2C transfer or probe.
-inline constexpr std::uint32_t kEepromTransferTimeoutMs = 10;
+inline constexpr platform::I2cTimeout kEepromTransferTimeout =
+    platform::I2cTimeout::fixed(core::Delay<core::ms>{10});
 
 /// Longest wait for the write cycle. The datasheet maximum (tWC) is 5 ms;
 /// the bound is twice that to leave room for the clock resolution.

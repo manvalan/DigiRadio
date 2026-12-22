@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B76D-2EFA-40D6-B46F
+// uses-cert: stamp-file GOLD 63E4-0AF0-8DF8-6831
 /// @file
 /// Collection of the power status.
 #include "power/power_monitor.hpp"
@@ -25,10 +25,10 @@ const PowerStatus& PowerMonitor::last() const noexcept
     return status_;
 }
 
-// uses-cert: stamp GOLD E23E-79DC-7A1C-E11E
+// uses-cert: stamp GOLD B1BC-CFA4-2737-56C4
 bool PowerMonitor::due(std::uint32_t nowMs) const noexcept
 {
-    return !readAtMs_.has_value() || nowMs - *readAtMs_ >= kPowerPollMs;
+    return !readAtMs_.has_value() || nowMs - *readAtMs_ >= kPowerPoll.value();
 }
 
 // uses-cert: stamp GOLD 07E9-610E-F445-D41B
@@ -43,34 +43,35 @@ platform::PlatformStatus PowerMonitor::readChips()
     return charge.has_value() ? read : charge;
 }
 
-// uses-cert: stamp GOLD 4B99-236D-D7CE-D0BA
+// uses-cert: stamp GOLD 52AB-10B3-98DA-4D80
 platform::PlatformStatus PowerMonitor::readCharger()
 {
     const auto report = charger_.status();
     if (!report.has_value()) {
         status_.charger = ChargerHealth::Unknown;
-        status_.chargerFaults = {};
+        status_.chargerFaults.reset();
         return std::unexpected(report.error());
     }
     status_.chargerFaults = report->faults;
-    status_.charger = report->faults.current == 0 ? ChargerHealth::Ok
-                                                  : ChargerHealth::Fault;
+    status_.charger = report->faults.present.raw().value() == 0
+        ? ChargerHealth::Ok
+        : ChargerHealth::Fault;
     return {};
 }
 
-// uses-cert: stamp GOLD 1C36-E134-3D74-9EAA
+// uses-cert: stamp GOLD 73B0-9630-E44A-B7F9
 platform::PlatformStatus PowerMonitor::readGauge()
 {
     const auto reading = gauge_.read();
-    status_.level = {};
+    status_.level.reset();
     if (!reading.has_value()) {
-        status_.gauge = GaugeHealth::Unknown;
+        status_.gauge = GaugePresence::Unknown;
         return std::unexpected(reading.error());
     }
-    if (reading->state == GaugeState::Absent) {
-        status_.gauge = GaugeHealth::Absent;
+    if (reading->presence == GaugePresence::Absent) {
+        status_.gauge = GaugePresence::Absent;
     } else {
-        status_.gauge = GaugeHealth::Present;
+        status_.gauge = GaugePresence::Present;
         status_.level = reading->level;
     }
     return {};
