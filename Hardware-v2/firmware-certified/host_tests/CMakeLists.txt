@@ -1113,11 +1113,13 @@ add_library(radio_shell_logic
   ../components/radio_shell/src/rails_radio_analog.cpp
   ../components/radio_shell/src/epoch_spi_device.cpp
   ../components/radio_shell/src/radio_parts_board.cpp
-  ../components/radio_shell/src/radio_stack.cpp)
+  ../components/radio_shell/src/radio_stack.cpp
+  ../components/radio_shell/src/nvs_xtal_store.cpp
+  ../components/radio_shell/src/eeprom_xtal_record.cpp)
 target_include_directories(radio_shell_logic PUBLIC
   ../components/radio_shell/include)
 target_link_libraries(radio_shell_logic PUBLIC radio_core radio_api
-  boot_core boot_shell_logic platform_core)
+  boot_core boot_shell_logic platform_core boot_shell_logic storage_core)
 
 add_executable(radio_clock_tests radio_shell/radio_clock_tests.cpp)
 target_link_libraries(radio_clock_tests PRIVATE radio_shell_logic
@@ -1729,3 +1731,10 @@ add_executable(crystal_resolver_tests
 target_link_libraries(crystal_resolver_tests
   PRIVATE radio_core GTest::gtest_main)
 add_test(NAME crystal_resolver_tests COMMAND crystal_resolver_tests)
+add_executable(crystal_adapters_tests
+  radio_shell/crystal_adapters_tests.cpp)
+target_include_directories(crystal_adapters_tests PRIVATE radio_core
+  boot_shell storage_core platform_core)
+target_link_libraries(crystal_adapters_tests
+  PRIVATE radio_shell_logic boot_shell_fakes GTest::gtest_main)
+add_test(NAME crystal_adapters_tests COMMAND crystal_adapters_tests)
