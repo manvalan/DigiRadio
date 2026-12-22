@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0E3F-551C-B683-CE40
+// uses-cert: stamp-file GOLD FA66-2D4A-406B-AD5B
 /// @file
 /// Host tests of the consent from the release site: one question per boot,
 /// only on trial, after the hour, the checks and the network.
@@ -11,9 +11,11 @@
 
 #include "boot/boot_constants.hpp"
 #include "boot/confirm_cycle.hpp"
+#include "boot/confirm_section.hpp"
 #include "boot/consent_endpoint.hpp"
 #include "boot/health_report.hpp"
 #include "boot/self_test_report.hpp"
+#include "boot_shell/esp_app_api.hpp"
 #include "fake_confirmation.hpp"
 #include "fakes.hpp"
 #include "fakes_io.hpp"
@@ -38,6 +40,42 @@ boot::HealthReport hourlyHealth(Network network)
         boot::HistoryHealth::Ok};
     return report;
 }
+
+/// A board that tells the two digests of its image apart: the ELF one of
+/// the descriptor and the one appended to the binary.
+// uses-cert: stamp GOLD 0B91-8694-6ABC-D600
+class TwoDigestBoard final : public boot_shell::IEspAppApi,
+                             public boot::IRunningImage {
+public:
+    /// The ELF digest of the descriptor.
+    // uses-cert: stamp GOLD 69C1-160C-B189-6FB9
+    [[nodiscard]] core::Sha256Digest runningImageDigest() const override
+    {
+        std::array<std::uint8_t, core::Sha256Tag::kLength> raw{};
+        raw.fill(boot_test::kElfImageByte);
+        return core::Sha256Digest{raw};
+    }
+
+    /// The digest appended to the binary.
+    [[nodiscard]] std::expected<core::Sha256Digest, boot::BootError>
+    // uses-cert: stamp GOLD 0A46-88C1-B158-49DC
+    appendedDigest() const override
+    {
+        return fakes::runningImage();
+    }
+};
+
+/// Clock that stays at the start.
+// uses-cert: stamp GOLD 23B5-A3B3-F30E-7A79
+class StartClock final : public core::IMonotonicClock {
+public:
+    /// The start.
+    // uses-cert: stamp GOLD 6984-0024-A976-2AD5
+    [[nodiscard]] core::Instant<core::ms> now() const override
+    {
+        return at(core::Delay<core::ms>{0});
+    }
+};
 
 /// Fixture: the real cycle over a healthy board on trial, with the analog
 /// domain on since the boot and no consent.
@@ -185,6 +223,49 @@ TEST_F(SiteConsentTest, ANewBootAsksAgain)
     fakes::FakeSite nextBoot{board_.consent, board_.progress};
     nextBoot.hook.askOnceWhenReady();
     EXPECT_EQ(nextBoot.approval.reads(), 1U);
+}
+
+// uses-cert: stamp GOLD EB2E-68B1-E3BE-6507
+TEST_F(SiteConsentTest, TheSiteIsAskedAboutTheAppendedNotTheElfDigest)
+{
+    const TwoDigestBoard two;
+    boot::SiteConsentHook hook{boot::SiteConsentParts{
+        board_.site.approval, board_.consent, board_.progress, two}};
+    board_.progress.publish(boot::ConfirmReadiness::Ready);
+    hook.askOnceWhenReady();
+    EXPECT_TRUE(board_.site.approval.askedTheRunningImage());
+    EXPECT_NE(two.runningImageDigest(), fakes::runningImage());
+}
+
+// uses-cert: stamp GOLD E7AA-95F7-D728-9918
+TEST_F(SiteConsentTest, ADigestThatCannotBeReadGivesNoConsent)
+{
+    board_.site.image.failRead();
+    board_.site.approval.approve();
+    stepOften();
+    EXPECT_EQ(board_.site.approval.reads(), 0U);
+    EXPECT_EQ(board_.consent.writes(), 0U);
+    EXPECT_EQ(confirmations(), 0U);
+    const StartClock clock;
+    const boot::ConfirmSection section{
+        boot::ConfirmReadings{board_.window, board_.consent,
+                              board_.stability, board_.site.hook},
+        clock};
+    EXPECT_NE(section.renderValue().value().text().find(
+                  "\"confirm_site\":\"withheld\""),
+              std::string_view::npos);
+}
+
+// uses-cert: stamp GOLD A3CA-58A5-270A-7B7E
+TEST_F(SiteConsentTest, AFailedDigestReadIsNotTriedAgainInThisBoot)
+{
+    board_.site.image.failRead();
+    board_.site.approval.approve();
+    step();
+    board_.site.image.healRead();
+    stepOften();
+    EXPECT_EQ(board_.site.approval.reads(), 0U);
+    EXPECT_EQ(board_.site.hook.answer(), boot::SiteAnswer::Withheld);
 }
 
 /// The consent route and the cycle change the consent while they hold the

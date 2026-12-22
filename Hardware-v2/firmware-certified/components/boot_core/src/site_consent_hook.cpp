@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D086-C977-222B-0B3A
+// uses-cert: stamp-file GOLD 5DFC-8DA1-838A-C0C9
 /// @file
 /// One question to the site per boot, and the consent its yes gives.
 
@@ -8,35 +8,37 @@
 
 namespace boot {
 
-// uses-cert: stamp GOLD 2687-8258-09A6-D2F5
-SiteConsentHook::SiteConsentHook(SiteConsentParts parts,
-                                 const core::Sha256Digest& image) noexcept
-    : parts_(parts), image_(image)
+// uses-cert: stamp GOLD 6EEA-7236-342F-B264
+SiteConsentHook::SiteConsentHook(SiteConsentParts parts) noexcept
+    : parts_(parts)
 {
 }
 
 /// Ready already means an image on trial and a board that is connected: a
 /// Valid image reads Confirmed, and the cycle publishes no Ready for a board
-/// that is not connected. The answer is kept: there is no second question.
-// uses-cert: stamp GOLD 1EC9-A884-ED62-F070
+/// that is not connected. The answer is kept: there is no second question,
+/// and no second read of a digest that failed.
+// uses-cert: stamp GOLD 36D4-4469-7447-D432
 void SiteConsentHook::askOnceWhenReady()
 {
     if (answer_ != SiteAnswer::NotAsked
         || parts_.progress.stage() != ConfirmStage::Ready) {
         return;
     }
-    keep(parts_.approval.approvalOf(image_));
+    const auto digest = parts_.image.appendedDigest();
+    keep(digest ? parts_.approval.approvalOf(*digest)
+                : ApprovalVerdict::Withheld);
 }
 
-// uses-cert: stamp GOLD ED0D-EC8C-D90A-ECD8
+// uses-cert: stamp GOLD E5E8-3D90-09B1-BD09
 SiteAnswer SiteConsentHook::answer() const noexcept
 {
     return answer_;
 }
 
 /// The consent changes while the progress is held, as for the POST; the read
-/// of the site is made before, so it never holds the route.
-// uses-cert: stamp GOLD EA34-0E93-72EA-8043
+/// of the image and of the site are made before, so they never hold the route.
+// uses-cert: stamp GOLD AFD1-9E3C-542D-30FE
 void SiteConsentHook::keep(ApprovalVerdict verdict)
 {
     const auto held = parts_.progress.hold();

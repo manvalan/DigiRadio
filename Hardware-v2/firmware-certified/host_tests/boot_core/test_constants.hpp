@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BAB5-C0AC-98B5-D8CC
+// uses-cert: stamp-file GOLD 5E64-7EF3-C684-9F2C
 /// @file
 /// Constants used only by the host tests of the boot core.
 #pragma once
@@ -125,5 +125,8 @@ constexpr std::chrono::microseconds kRacePostPause{100};
 
 /// Byte that fills the digest of the image the fake board runs.
 constexpr std::uint8_t kRunningImageByte = 0xA5;
+
+/// Byte that fills the ELF digest of that image, a different one.
+constexpr std::uint8_t kElfImageByte = 0x3C;
 
 }  // namespace boot_test

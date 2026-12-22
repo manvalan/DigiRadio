@@ -12,6 +12,7 @@ idf_component_register(
         "src/idf_nvs_api.cpp"
         "src/idf_reset_api.cpp"
         "src/idf_app_api.cpp"
+        "src/idf_image_digest.cpp"
         "src/idf_gpio_api.cpp"
         "src/idf_restart_api.cpp"
         "src/deferred_restart.cpp"

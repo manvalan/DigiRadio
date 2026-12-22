@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4256-1098-71D0-9C17
+// uses-cert: stamp-file GOLD 3522-235F-7528-4FE2
 /// @file
 /// Port that tells whether the release site approves an image.
 #pragma once
@@ -16,14 +16,14 @@ enum class ApprovalVerdict : std::uint8_t { Approved, Withheld };
 /// The approval of an image, as published with the release. The read may
 /// block on the network: it belongs to the confirm task, never to a handler
 /// of the HTTP server.
-// uses-cert: stamp GOLD BACD-6C54-AD0A-54A4
+// uses-cert: stamp GOLD 541E-F311-3765-8F36
 class IImageApproval {
 public:
     /// Lets the concrete source release its resources.
     virtual ~IImageApproval() = default;
 
-    /// The verdict on the image with this digest, the SHA-256 of its app
-    /// descriptor.
+    /// The verdict on the image with this digest, the SHA-256 appended to
+    /// its binary.
     [[nodiscard]] virtual ApprovalVerdict approvalOf(
         const core::Sha256Digest& image) const = 0;
 };
