@@ -1595,7 +1595,10 @@ add_library(net_api
   ../components/net_api/src/bluetooth_setting_endpoints.cpp
   ../components/net_api/src/bluetooth_long_endpoints.cpp
   ../components/net_api/src/release_types.cpp
-  ../components/net_api/src/release_manifest.cpp)
+  ../components/net_api/src/release_manifest.cpp
+  ../components/net_api/src/route_features.cpp
+  ../components/net_api/src/version_codec.cpp
+  ../components/net_api/src/version_endpoint.cpp)
 target_include_directories(net_api PUBLIC ../components/net_api/include)
 target_link_libraries(net_api PUBLIC commands core boot_core svc_stations svc_clock
   power_core dsp_core bt1058)
@@ -1607,6 +1610,31 @@ add_test(NAME release_types_tests COMMAND release_types_tests)
 add_executable(release_manifest_tests net_api/release_manifest_tests.cpp)
 target_link_libraries(release_manifest_tests PRIVATE net_api GTest::gtest_main)
 add_test(NAME release_manifest_tests COMMAND release_manifest_tests)
+
+add_executable(route_features_tests net_api/route_features_tests.cpp)
+target_link_libraries(route_features_tests PRIVATE net_api GTest::gtest_main)
+add_test(NAME route_features_tests COMMAND route_features_tests)
+
+add_executable(version_endpoint_tests net_api/version_endpoint_tests.cpp)
+target_link_libraries(version_endpoint_tests PRIVATE net_api GTest::gtest_main)
+add_test(NAME version_endpoint_tests COMMAND version_endpoint_tests)
+
+add_library(boot_shell_release
+  ../components/boot_shell/src/idf_running_image.cpp
+  ../components/boot_shell/src/wifi_station_address.cpp)
+target_link_libraries(boot_shell_release PUBLIC net_api boot_shell_logic)
+
+add_executable(idf_running_image_tests
+  boot_shell/idf_running_image_tests.cpp)
+target_link_libraries(idf_running_image_tests PRIVATE boot_shell_release
+  boot_shell_fakes GTest::gtest_main)
+add_test(NAME idf_running_image_tests COMMAND idf_running_image_tests)
+
+add_executable(wifi_station_address_tests
+  boot_shell/wifi_station_address_tests.cpp)
+target_link_libraries(wifi_station_address_tests PRIVATE boot_shell_release
+  GTest::gtest_main)
+add_test(NAME wifi_station_address_tests COMMAND wifi_station_address_tests)
 
 add_executable(json_reader_parse_tests net_api/json_reader_parse_tests.cpp)
 target_link_libraries(json_reader_parse_tests PRIVATE net_api GTest::gtest_main)

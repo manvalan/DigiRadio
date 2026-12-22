@@ -1,8 +1,9 @@
-// uses-cert: stamp-file GOLD 3AED-AB94-5D5E-DBC0
+// uses-cert: stamp-file GOLD 9A89-906D-81DD-00BC
 /// @file
 /// Values of the release tests.
 #pragma once
 
+#include <array>
 #include <cstddef>
 #include <cstdint>
 #include <string_view>
@@ -35,7 +36,11 @@ constexpr std::size_t kOneApprovedTooMany = 17;
 constexpr std::size_t kFarTooManyApproved = 65;
 
 /// Longest name, and one character more.
-constexpr std::size_t kLongestName = 31;
+constexpr std::size_t kLongestReleaseName = 31;
 constexpr std::size_t kNameTooLong = 32;
+
+/// The address of the station of the version tests, and its text.
+constexpr std::array<std::uint8_t, 4> kStationBytes{192, 168, 1, 20};
+constexpr std::string_view kStationText = "192.168.1.20";
 
 }  // namespace api_test

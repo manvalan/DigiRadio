@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3F9C-8FB9-22F0-6781
+// uses-cert: stamp-file GOLD 745C-0F81-9365-ED33
 /// @file
 /// Member names and tokens of the app contract, taken from the legacy
 /// firmware.
@@ -243,10 +243,17 @@ constexpr std::string_view kSize = "size";
 constexpr std::string_view kUrl = "url";
 constexpr std::string_view kNotes = "notes";
 constexpr std::string_view kApproved = "approved";
+constexpr std::string_view kTrial = "trial";
+constexpr std::string_view kIp = "ip";
+constexpr std::string_view kFeatures = "features";
 
 }  // namespace api::keys
 
 namespace api::tokens {
+
+/// The application slots, as the version answer names them.
+constexpr std::string_view kOta0 = "ota_0";
+constexpr std::string_view kOta1 = "ota_1";
 
 /// Value of "status" in an answer that reports a failure.
 constexpr std::string_view kError = "error";

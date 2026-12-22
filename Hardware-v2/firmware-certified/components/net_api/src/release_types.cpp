@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 83CA-3556-3349-3DAB
+// uses-cert: stamp-file GOLD 7A08-7D71-B989-CB08
 /// @file
 /// The rules of the values of a release.
 
@@ -8,6 +8,7 @@
 #include <array>
 
 #include "api/api_constants.hpp"
+#include "api/sound_constants.hpp"
 
 namespace api {
 

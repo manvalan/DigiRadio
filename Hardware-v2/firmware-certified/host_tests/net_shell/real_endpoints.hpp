@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1722-8CFC-3123-6C7D
+// uses-cert: stamp-file GOLD D46D-7FA2-8039-0DE3
 /// @file
 /// Every real endpoint of net_api over its fake port, as the ApiServer tests
 /// compose them.
@@ -30,6 +30,7 @@
 #include "api/station_tune_endpoint.hpp"
 #include "api/tuner_command_endpoints.hpp"
 #include "api/tuner_query_endpoints.hpp"
+#include "api/version_endpoint.hpp"
 #include "api/wifi_endpoints.hpp"
 #include "endpoint_test_support.hpp"
 #include "fake_analog_ports.hpp"
@@ -52,6 +53,7 @@
 #include "fake_long_parts.hpp"
 #include "fake_radio_calibration.hpp"
 #include "fake_radio_scan.hpp"
+#include "fake_running_image.hpp"
 #include "fake_sleep_control.hpp"
 #include "fake_slide_store.hpp"
 #include "fake_u14_control.hpp"
@@ -178,11 +180,12 @@ struct WifiSide {
 };
 
 /// The real alias of the recovery over a fake recovery.
-// uses-cert: stamp GOLD F6E7-86E7-C3BD-04BB
+// uses-cert: stamp GOLD 6A3C-E063-8B28-8F27
 struct SystemSide {
-    // uses-cert: stamp GOLD BF5C-DFD0-FBDF-2C54
+    // uses-cert: stamp GOLD E9C5-F2CF-DEC6-579E
     explicit SystemSide(Ports& ports)
-        : safe(recovery, ports.gate), power(standby, ports.gate)
+        : safe(recovery, ports.gate), power(standby, ports.gate),
+          version({image, station, ports.gate})
     {
     }
 
@@ -190,6 +193,9 @@ struct SystemSide {
     api::LegacyRecoveryAnswer safe;
     api_test::FakeStandbyControl standby;
     api::PowerEndpoint power;
+    api_test::FakeRunningImage image;
+    api_test::FakeStationAddress station;
+    api::VersionEndpoint version;
 };
 
 /// The real battery endpoints over a fake declaration.
@@ -471,7 +477,7 @@ struct LongSide {
 };
 
 /// Every real endpoint over its fake port.
-// uses-cert: stamp GOLD F997-E6A9-C24A-5FAB
+// uses-cert: stamp GOLD 0331-68DE-3BD6-625E
 struct RealEndpoints {
     Ports ports;
     TunerSide tuner{ports};
@@ -492,7 +498,7 @@ struct RealEndpoints {
     }
 
     /// The references the server takes.
-    // uses-cert: stamp GOLD 18D7-D117-DF86-816D
+    // uses-cert: stamp GOLD D8B6-DAF9-6DA3-1AFD
     net_shell::ApiEndpoints all()
     {
         return {{tuner.status, tuner.services, tuner.tune, tuner.play,
@@ -508,7 +514,8 @@ struct RealEndpoints {
                  analog.autoOff},
                 {extended.wifi.provision, extended.wifi.reset,
                  extended.system.safe, extended.system.power,
-                 extended.battery.yes, extended.battery.no,
+                 {extended.battery.yes, extended.battery.no},
+                 extended.system.version,
                  std::as_bytes(std::span{kFakePage})},
                 {extended.timer.sleepTimer, extended.timer.alarms,
                  extended.timer.alarmRefusal, extended.timer.clock.api}};

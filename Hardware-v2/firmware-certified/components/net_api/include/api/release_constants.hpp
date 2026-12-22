@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0B85-6EB5-9760-1FFA
+// uses-cert: stamp-file GOLD 2A34-7FCA-1E58-6E77
 /// @file
 /// Where releases are published and the limits of what is published there.
 #pragma once
@@ -39,10 +39,6 @@ constexpr std::size_t kImageVersionMaxChars = 31;
 
 /// Longest project name, as the app descriptor of ESP-IDF holds it.
 constexpr std::size_t kProjectNameMaxChars = 31;
-
-/// First and last printable ASCII characters.
-constexpr char kFirstPrintable = ' ';
-constexpr char kLastPrintable = '~';
 
 /// Hexadecimal digits of one byte.
 constexpr std::size_t kDigitsPerByte = 2;

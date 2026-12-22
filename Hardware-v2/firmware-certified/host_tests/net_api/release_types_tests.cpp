@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 94D8-DE5E-23BD-1BE3
+// uses-cert: stamp-file GOLD B42E-11D4-06F2-74EC
 /// @file
 /// The checked values of a release.
 #include <gtest/gtest.h>
@@ -55,10 +55,10 @@ TEST(ImageDigest, AnyOtherTextIsNoDigest)
     }
 }
 
-// uses-cert: stamp GOLD 7BAC-A558-239E-E254
+// uses-cert: stamp GOLD DCF0-E7D5-B742-48D0
 TEST(PrintableName, OneToThirtyOnePrintableCharactersAreAName)
 {
-    const std::string longest(api_test::kLongestName, 'v');
+    const std::string longest(api_test::kLongestReleaseName, 'v');
 
     EXPECT_EQ(ImageVersion::make("1.2.0-3-gabc")->text(), "1.2.0-3-gabc");
     EXPECT_EQ(ProjectName::make(longest)->text(), longest);

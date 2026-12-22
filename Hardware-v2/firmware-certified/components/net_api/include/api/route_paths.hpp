@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7A25-68F7-A154-5162
+// uses-cert: stamp-file GOLD 4A05-A55A-8211-6C8C
 /// @file
 /// Paths of the application API and the sizes of its route tables.
 #pragma once
@@ -66,6 +66,9 @@ constexpr char kWifiResetPath[] = "/api/wifi/reset";
 
 /// Boots the safe image, under the path of the legacy firmware.
 constexpr char kSystemSafePath[] = "/api/system/safe";
+
+/// The running image and what the radio serves.
+constexpr char kSystemVersionPath[] = "/api/system/version";
 
 /// Soft standby, read and changed.
 constexpr char kSystemPowerPath[] = "/api/system/power";
@@ -232,11 +235,25 @@ constexpr std::size_t kDiagRouteCount = 1;
 /// Rows of the analog routes.
 constexpr std::size_t kAnalogRouteCount = 4;
 
+/// Rows of the Wi-Fi routes answered on the server task.
+constexpr std::size_t kWifiRouteCount = 2;
+
+/// Rows of the system routes answered on the server task.
+constexpr std::size_t kSystemControlRouteCount = 6;
+
 /// Rows of the Wi-Fi and system routes answered on the server task.
-constexpr std::size_t kSystemRouteCount = 7;
+constexpr std::size_t kSystemRouteCount =
+    kWifiRouteCount + kSystemControlRouteCount;
+
+/// Rows of the sleep timer and alarm routes.
+constexpr std::size_t kSleepAlarmRouteCount = 4;
+
+/// Rows of the clock routes.
+constexpr std::size_t kClockRouteCount = 2;
 
 /// Rows of the timer and clock routes.
-constexpr std::size_t kTimerRouteCount = 6;
+constexpr std::size_t kTimerRouteCount =
+    kSleepAlarmRouteCount + kClockRouteCount;
 
 /// Rows of the extended radio routes answered on the server task.
 constexpr std::size_t kRadioRouteCount = 6;
@@ -256,8 +273,18 @@ constexpr std::size_t kSlideRouteCount = 1;
 /// Rows of the routes that send the page of the board.
 constexpr std::size_t kPageRouteCount = 1;
 
+/// Rows of the Wi-Fi routes completed by the long worker.
+constexpr std::size_t kWifiLongRouteCount = 1;
+
+/// Rows of the radio routes completed by the long worker.
+constexpr std::size_t kTunerLongRouteCount = 5;
+
+/// Rows of the Bluetooth routes completed by the long worker.
+constexpr std::size_t kBluetoothLongRouteCount = 5;
+
 /// Rows of the routes completed by the long worker.
-constexpr std::size_t kLongRouteCount = 11;
+constexpr std::size_t kLongRouteCount =
+    kWifiLongRouteCount + kTunerLongRouteCount + kBluetoothLongRouteCount;
 
 /// Rows answered on the server task.
 constexpr std::size_t kEndpointRouteCount =

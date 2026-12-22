@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6B5D-8F26-99AD-5A8D
+// uses-cert: stamp-file GOLD 181E-8F38-2860-4E81
 /// @file
 /// One endpoint route per table row, registered in table order.
 
@@ -51,13 +51,14 @@ std::array<boot::IEndpoint*, kCoreRouteCount> coreRows(
 }
 
 /// The endpoints of the Wi-Fi and system rows.
-// uses-cert: stamp GOLD 9124-685E-8DF2-AB8B
+// uses-cert: stamp GOLD E5EF-0A76-45AC-0D1F
 std::array<boot::IEndpoint*, api::kSystemRouteCount> systemRows(
     const SystemApiEndpoints& system)
 {
     return {&system.wifiProvision, &system.wifiReset, &system.safe,
             &system.power,         &system.power,
-            &system.batteryYes,    &system.batteryNo};
+            &system.battery.yes,   &system.battery.no,
+            &system.version};
 }
 
 /// The endpoints of the timer and clock rows.

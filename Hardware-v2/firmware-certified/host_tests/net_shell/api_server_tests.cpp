@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FEE1-77A7-CE90-B913
+// uses-cert: stamp-file GOLD B786-6710-7C95-E997
 /// @file
 /// ApiServer over the fake HTTP seam.
 #include <gtest/gtest.h>
@@ -148,7 +148,7 @@ protected:
 };
 
 /// The server over one fake endpoint per endpoint reference.
-// uses-cert: stamp GOLD ACAE-027B-2AB5-6B9D
+// uses-cert: stamp GOLD 8046-364A-A450-E320
 struct MappingRig {
     FakeEspHttpApi http;
     std::array<FakeEndpoint, kFakeCount> fakes;
@@ -186,7 +186,8 @@ struct MappingRig {
                 fakes[kAnalogAutoOffFake]},
                {fakes[kWifiProvisionFake], fakes[kWifiResetFake],
                 fakes[kSafeFake], fakes[kPowerFake],
-                fakes[kBatteryYesFake], fakes[kBatteryNoFake],
+                {fakes[kBatteryYesFake], fakes[kBatteryNoFake]},
+                fakes[net_shell_test::kVersionFake],
                 std::as_bytes(std::span{net_shell_test::kFakePage})},
                {fakes[kSleepFake], fakes[kAlarmsFake],
                 fakes[kAlarmsRefusalFake], fakes[kClockFake]}},

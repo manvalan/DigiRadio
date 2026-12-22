@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B04C-B646-D73A-F544
+// uses-cert: stamp-file GOLD 1F9A-D9E4-B354-838E
 /// @file
 /// Builds the JSON bodies of the answers, member by member.
 #pragma once
@@ -84,7 +84,7 @@ private:
 };
 
 /// Builds a list whose elements are written in the order they are added.
-// uses-cert: stamp GOLD CEEB-72A2-C6FE-73D8
+// uses-cert: stamp GOLD 3D13-842F-C197-D7A2
 class JsonArrayBuilder {
 public:
     /// Adds an object.
@@ -92,6 +92,9 @@ public:
 
     /// Adds a null element.
     void addNull();
+
+    /// Adds a text, quoted and escaped.
+    void addText(std::string_view text);
 
     /// Adds a signed whole number.
     void addSigned(std::int64_t number);

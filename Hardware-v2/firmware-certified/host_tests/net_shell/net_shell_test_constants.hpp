@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 443B-C5C8-5E66-C538
+// uses-cert: stamp-file GOLD A85F-679E-F7E7-CECC
 /// @file
 /// Numbers of the net_shell tests.
 #pragma once
@@ -116,6 +116,9 @@ constexpr std::size_t kBtAttemptsFake = 54;
 /// Position of the DSP EEPROM endpoint among the fakes.
 constexpr std::size_t kEepromFake = 55;
 
+/// Position of the version endpoint among the fakes.
+constexpr std::size_t kVersionFake = 56;
+
 /// One request the app sends.
 // uses-cert: stamp GOLD 1F48-638A-65C1-1933
 struct Sent {
@@ -170,7 +173,7 @@ constexpr std::size_t kFakeCount = api::kEndpointRouteCount - kSharedRows;
 constexpr std::array<std::size_t, api::kEndpointRouteCount> kFakeOfRow{
     0, 1, 2,  3,  4,  4,  5,  5,  6,
     7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17,
-    18, 18, 19, 20, 21, 21, 22, 23, 24, 24,
+    18, 18, 19, 20, 56, 21, 21, 22, 23, 24, 24,
     25, 25, 26, 27, 27, 28, 29, 30, 31, 32,
     33, 34, 35, 35, 36, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46,
     55, 55, 47, 48, 49, 50,

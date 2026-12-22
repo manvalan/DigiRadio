@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DD8C-D515-3616-F49E
+// uses-cert: stamp-file GOLD 109E-754C-21BF-ED50
 /// @file
 /// The routes of the application API: path, method and the command each one
 /// needs. The static checks keep a GET from ever changing state.
@@ -30,6 +30,18 @@ struct ApiRoute {
     /// Longest request body the route accepts; a longer one is 413.
     core::Size<core::bytes> maxBody = kDefaultBodyBytes;
 };
+
+/// The rows of the tables, one table after the other.
+template <typename Row, std::size_t... Sizes>
+// uses-cert: stamp GOLD 9BF4-CFB8-27AF-C6E3
+constexpr std::array<Row, (Sizes + ...)> joinRows(
+    const std::array<Row, Sizes>&... tables)
+{
+    std::array<Row, (Sizes + ...)> all{};
+    auto next = all.begin();
+    ((next = std::ranges::copy(tables, next).out), ...);
+    return all;
+}
 
 /// The routes of the tuner.
 constexpr std::array<ApiRoute, kTunerRouteCount> kTunerRoutes{{
@@ -85,11 +97,16 @@ constexpr std::array<ApiRoute, kAnalogRouteCount> kAnalogRoutes{{
      commands::CommandId::AnalogAutoOff, kMaxBodyBytes},
 }};
 
-/// The routes of Wi-Fi and system answered on the server task.
-constexpr std::array<ApiRoute, kSystemRouteCount> kSystemRoutes{{
+/// The routes of Wi-Fi answered on the server task.
+constexpr std::array<ApiRoute, kWifiRouteCount> kWifiRoutes{{
     {kWifiPath, boot::HttpMethod::Post, commands::CommandId::WifiSet},
     {kWifiResetPath, boot::HttpMethod::Post,
      commands::CommandId::WifiForget},
+}};
+
+/// The routes of the system answered on the server task.
+constexpr std::array<ApiRoute, kSystemControlRouteCount>
+    kSystemControlRoutes{{
     {kSystemSafePath, boot::HttpMethod::Post,
      commands::CommandId::SafeRestart},
     {kSystemPowerPath, boot::HttpMethod::Get,
@@ -100,10 +117,15 @@ constexpr std::array<ApiRoute, kSystemRouteCount> kSystemRoutes{{
      commands::CommandId::BatteryFittedSet},
     {kBatteryNoPath, boot::HttpMethod::Post,
      commands::CommandId::BatteryFittedSet},
+    {kSystemVersionPath, boot::HttpMethod::Get, commands::CommandId::Status},
 }};
 
-/// The routes of the timers and the clock.
-constexpr std::array<ApiRoute, kTimerRouteCount> kTimerRoutes{{
+/// The routes of Wi-Fi and system answered on the server task.
+constexpr std::array<ApiRoute, kSystemRouteCount> kSystemRoutes =
+    joinRows(kWifiRoutes, kSystemControlRoutes);
+
+/// The routes of the sleep timer and of the alarms.
+constexpr std::array<ApiRoute, kSleepAlarmRouteCount> kSleepAlarmRoutes{{
     {kSystemSleepPath, boot::HttpMethod::Get,
      commands::CommandId::TimerRead},
     {kSystemSleepPath, boot::HttpMethod::Post,
@@ -111,9 +133,17 @@ constexpr std::array<ApiRoute, kTimerRouteCount> kTimerRoutes{{
     {kAlarmsPath, boot::HttpMethod::Get, commands::CommandId::TimerRead},
     {kAlarmsPath, boot::HttpMethod::Put, commands::CommandId::TimerWrite,
      kAlarmBodyBytes},
+}};
+
+/// The routes of the clock.
+constexpr std::array<ApiRoute, kClockRouteCount> kClockRoutes{{
     {kClockPath, boot::HttpMethod::Get, commands::CommandId::ClockRead},
     {kClockPath, boot::HttpMethod::Post, commands::CommandId::ClockWrite},
 }};
+
+/// The routes of the timers and the clock.
+constexpr std::array<ApiRoute, kTimerRouteCount> kTimerRoutes =
+    joinRows(kSleepAlarmRoutes, kClockRoutes);
 
 /// The extended routes of the radio.
 constexpr std::array<ApiRoute, kRadioRouteCount> kRadioRoutes{{
@@ -208,10 +238,14 @@ constexpr std::array<ApiRoute, kPageRouteCount> kPageRoutes{{
     {kPagePath, boot::HttpMethod::Get, commands::CommandId::Status},
 }};
 
-/// The routes completed by the long worker.
-constexpr std::array<ApiRoute, kLongRouteCount> kLongRoutes{{
+/// The Wi-Fi routes completed by the long worker.
+constexpr std::array<ApiRoute, kWifiLongRouteCount> kWifiLongRoutes{{
     {kWifiScanPath, boot::HttpMethod::Post,
      commands::CommandId::NetworkRead},
+}};
+
+/// The radio routes completed by the long worker.
+constexpr std::array<ApiRoute, kTunerLongRouteCount> kTunerLongRoutes{{
     {kTunerSeekPath, boot::HttpMethod::Post,
      commands::CommandId::RadioControl, kMaxBodyBytes},
     {kTunerScanPath, boot::HttpMethod::Post,
@@ -222,6 +256,11 @@ constexpr std::array<ApiRoute, kLongRouteCount> kLongRoutes{{
      commands::CommandId::RadioCalibrate},
     {kTunerXtalCalibratePath, boot::HttpMethod::Post,
      commands::CommandId::RadioCalibrate},
+}};
+
+/// The Bluetooth routes completed by the long worker.
+constexpr std::array<ApiRoute, kBluetoothLongRouteCount>
+    kBluetoothLongRoutes{{
     {kBtEnablePath, boot::HttpMethod::Post,
      commands::CommandId::BluetoothControl},
     {kBtDisablePath, boot::HttpMethod::Post,
@@ -234,17 +273,9 @@ constexpr std::array<ApiRoute, kLongRouteCount> kLongRoutes{{
      commands::CommandId::BluetoothControl},
 }};
 
-/// The rows of the tables, one table after the other.
-template <typename Row, std::size_t... Sizes>
-// uses-cert: stamp GOLD 9BF4-CFB8-27AF-C6E3
-constexpr std::array<Row, (Sizes + ...)> joinRows(
-    const std::array<Row, Sizes>&... tables)
-{
-    std::array<Row, (Sizes + ...)> all{};
-    auto next = all.begin();
-    ((next = std::ranges::copy(tables, next).out), ...);
-    return all;
-}
+/// The routes completed by the long worker.
+constexpr std::array<ApiRoute, kLongRouteCount> kLongRoutes =
+    joinRows(kWifiLongRoutes, kTunerLongRoutes, kBluetoothLongRoutes);
 
 /// Every route, in the order they are registered: the long ones come last.
 /// The checks below hold for the tables taken together.
