@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 74CB-25A0-ABEF-DD57
+// uses-cert: stamp-file GOLD 34C6-0A13-0E7A-EDE6
 /// @file
 /// Test doubles of the I2S driver and of the start conditions.
 #pragma once
@@ -12,6 +12,7 @@
 #include "aio/i2s_api.hpp"
 #include "aio/i2s_preconditions.hpp"
 #include "aio/pcm_frame.hpp"
+#include "core/power_epoch.hpp"
 #include "core/quantity.hpp"
 
 namespace aio_test {
@@ -95,13 +96,15 @@ private:
 };
 
 /// Start conditions that a test sets directly. Both hold at first.
-// uses-cert: stamp GOLD 1A22-809C-083C-EF25
+// uses-cert: stamp GOLD 7F2D-6686-71D7-C621
 class FakeI2sPreconditions final : public aio::II2sPreconditions {
 public:
     /// Board option that the link reads.
     bool option = true;
     /// DSP state that the link reads.
     bool running = true;
+    /// Power-up of the analog supply that the link reads.
+    core::PowerEpoch epoch = core::PowerEpoch::first();
 
     /// The scripted board option.
     // uses-cert: stamp GOLD 328F-F29C-6EF6-86D4
@@ -110,6 +113,13 @@ public:
     /// The scripted DSP state.
     // uses-cert: stamp GOLD 238A-1DE3-E98F-8614
     [[nodiscard]] bool dspRunning() const override { return running; }
+
+    /// The scripted power-up.
+    // uses-cert: stamp GOLD D87D-8AA1-9ABE-6219
+    [[nodiscard]] core::PowerEpoch powerEpoch() const override
+    {
+        return epoch;
+    }
 };
 
 }  // namespace aio_test
