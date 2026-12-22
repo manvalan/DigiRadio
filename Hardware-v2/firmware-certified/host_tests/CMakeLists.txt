@@ -2172,3 +2172,9 @@ add_executable(scan_dab_tests radio_core/scan_dab_tests.cpp)
 target_include_directories(scan_dab_tests PRIVATE radio_core)
 target_link_libraries(scan_dab_tests PRIVATE radio_core GTest::gtest_main)
 add_test(NAME scan_dab_tests COMMAND scan_dab_tests)
+
+add_executable(scan_restore_tests radio_core/scan_restore_tests.cpp)
+target_include_directories(scan_restore_tests PRIVATE radio_core)
+target_link_libraries(scan_restore_tests PRIVATE radio_core
+  GTest::gtest_main)
+add_test(NAME scan_restore_tests COMMAND scan_restore_tests)

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B575-A748-D372-21D3
+// uses-cert: stamp-file GOLD A97B-631A-512F-2352
 /// @file
 /// Values of the scan tests.
 #pragma once
@@ -136,6 +136,15 @@ constexpr std::uint8_t kManyEnsembles = 9;
 
 /// The label of the services of kSecondChannel starts with its letter.
 constexpr std::string_view kSecondEnsembleName = "UUUU";
+
+/// SET_PROPERTY of AUDIO_MUTE, and the values muted and unmuted.
+constexpr std::uint8_t kBandSetPropertyOp = 0x13;
+constexpr std::size_t kBandPropertyLowAt = 2;
+constexpr std::size_t kBandPropertyHighAt = 3;
+constexpr std::size_t kBandValueAt = 4;
+constexpr std::uint8_t kBandMuteLow = 0x01;
+constexpr std::uint8_t kBandMuteHigh = 0x03;
+constexpr std::array<std::uint8_t, 2> kMutedThenUnmuted = {3, 0};
 
 /// A name one byte too long.
 constexpr std::string_view kTooLongName =

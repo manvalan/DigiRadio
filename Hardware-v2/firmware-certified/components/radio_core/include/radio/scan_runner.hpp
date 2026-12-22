@@ -1,16 +1,22 @@
-// uses-cert: stamp-file GOLD 6E85-885D-8253-8DFE
+// uses-cert: stamp-file GOLD EB34-D5EC-4924-0FBA
 /// @file
 /// Runs one long operation at a time.
 #pragma once
 
+#include <optional>
+
+#include "radio/property_constants.hpp"
+#include "radio/radio_desk.hpp"
 #include "radio/radio_error.hpp"
 #include "radio/scan_job.hpp"
 #include "radio/scan_types.hpp"
 
 namespace radio {
 
-/// Starts a job, gives it turns and ends it. Only for the radio task.
-// uses-cert: stamp GOLD AE94-DB79-63B1-5319
+/// Starts a job, gives it turns and ends it. Only for the radio task. A
+/// scan is silent; at its end what played comes back, unless a seek or a
+/// Find stopped on what it looked for.
+// uses-cert: stamp GOLD FACF-4877-FF23-E663
 class ScanRunner {
 public:
     /// Both must outlive the runner.
@@ -43,9 +49,18 @@ private:
     /// Publishes how the job ended and forgets it.
     void conclude(ScanStep step);
 
+    /// Gives back what played, unless the job ended on its station.
+    void giveBack(const ScanOutcome& outcome);
+
+    /// Mutes or unmutes the application that runs.
+    void setMute(AudioMute mute);
+
     ScanContext context_;
     IScanJobFactory& jobs_;
     IScanJob* job_ = nullptr;
+    RadioDesk desk_;
+    std::optional<Listening> before_{};
+    ScanKind kind_{ScanKind::Full};
 };
 
 }  // namespace radio

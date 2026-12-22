@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD EFC8-A628-FBE2-C749
+// uses-cert: stamp-file GOLD 53C2-B3D8-E20A-F123
 /// @file
 /// A band programmed with stations: it answers tunes, seeks and their
 /// cancellation as the chip does.
@@ -9,6 +9,7 @@
 #include <cstdint>
 #include <map>
 #include <span>
+#include <vector>
 
 #include "scan_test_constants.hpp"
 
@@ -24,7 +25,7 @@ struct BandStation {
 };
 
 /// The stations of a fake FM band, in chip units of 10 kHz.
-// uses-cert: stamp GOLD C38D-9818-2F13-B57F
+// uses-cert: stamp GOLD 2A24-E120-EB05-5DA5
 class FakeBand {
 public:
     /// Puts a station on the air.
@@ -38,10 +39,20 @@ public:
     // uses-cert: stamp GOLD 33D6-0EEB-9E98-7483
     void slowDown(std::size_t looks) noexcept { slow_ = looks; }
 
+    /// The values written to AUDIO_MUTE, oldest first.
+    // uses-cert: stamp GOLD E86D-6212-691F-16EA
+    [[nodiscard]] const std::vector<std::uint8_t>& mutes() const noexcept
+    {
+        return mutes_;
+    }
+
     /// Takes the command the chip was written.
-    // uses-cert: stamp GOLD 8973-D301-86BF-0DE5
+    // uses-cert: stamp GOLD F6A9-17AB-8C0D-AD63
     void note(std::span<const std::uint8_t> out)
     {
+        if (isMute(out)) {
+            mutes_.push_back(out[kBandValueAt]);
+        }
         if (out.front() == kBandTuneOp) {
             tuned_ = static_cast<std::uint16_t>(
                 out[kBandTuneLowAt] |
@@ -79,6 +90,15 @@ public:
     }
 
 private:
+    /// Whether the command sets AUDIO_MUTE.
+    // uses-cert: stamp GOLD CEF2-3FB3-60FE-370F
+    [[nodiscard]] static bool isMute(std::span<const std::uint8_t> out)
+    {
+        return out.front() == kBandSetPropertyOp &&
+               out[kBandPropertyLowAt] == kBandMuteLow &&
+               out[kBandPropertyHighAt] == kBandMuteHigh;
+    }
+
     /// The fields after the status.
     // uses-cert: stamp GOLD 6194-B1B9-FB9B-4EF8
     void describe(std::span<std::uint8_t> in) const
@@ -144,6 +164,7 @@ private:
     std::size_t pending_ = 0;
     std::size_t slow_ = 0;
     bool limit_ = false;
+    std::vector<std::uint8_t> mutes_;
 };
 
 }  // namespace radio_test
