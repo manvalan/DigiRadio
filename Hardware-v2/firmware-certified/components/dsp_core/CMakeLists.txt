@@ -29,6 +29,7 @@ idf_component_register(SRCS
     "src/register_span.cpp"
     "src/safeload.cpp"
     "src/safeload_writer.cpp"
+    "src/selfboot_image.cpp"
     "src/sigma_bridge_core.cpp"
     "src/sigma_parser.cpp"
     "src/sigma_policy.cpp"
@@ -40,4 +41,5 @@ idf_component_register(SRCS
     "src/volume_readback.cpp"
     "src/zone_fit.cpp"
     INCLUDE_DIRS "include"
-    REQUIRES platform_core)
+    REQUIRES core platform_core
+    EMBED_FILES "data/selfboot_v5.bin" "data/eeprom_writer.bin")

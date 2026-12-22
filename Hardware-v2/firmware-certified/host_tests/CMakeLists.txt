@@ -674,6 +674,7 @@ add_library(dsp_core
   ../components/dsp_core/src/register_span.cpp
   ../components/dsp_core/src/safeload.cpp
   ../components/dsp_core/src/safeload_writer.cpp
+  ../components/dsp_core/src/selfboot_image.cpp
   ../components/dsp_core/src/snapshot_run_state.cpp
   ../components/dsp_core/src/sigma_bridge_core.cpp
   ../components/dsp_core/src/sigma_parser.cpp
@@ -685,7 +686,7 @@ add_library(dsp_core
   ../components/dsp_core/src/volume_readback.cpp
   ../components/dsp_core/src/zone_fit.cpp)
 target_include_directories(dsp_core PUBLIC ../components/dsp_core/include)
-target_link_libraries(dsp_core PUBLIC platform_core)
+target_link_libraries(dsp_core PUBLIC core platform_core)
 
 add_executable(dsp_core_tests
   dsp_core/adau_boot_tests.cpp
@@ -707,6 +708,7 @@ add_executable(dsp_core_tests
   dsp_core/program_loader_tests.cpp
   dsp_core/safeload_tests.cpp
   dsp_core/safeload_writer_tests.cpp
+  dsp_core/selfboot_image_tests.cpp
   dsp_core/snapshot_run_state_tests.cpp
   dsp_core/sigma_bridge_tests.cpp
   dsp_core/sigma_parser_tests.cpp
@@ -727,6 +729,19 @@ file(SHA256 ${DSP_PROGRAM_V5} DSP_PROGRAM_V5_SHA256)
 target_compile_definitions(dsp_core_tests PRIVATE
   DSP_PROGRAM_V5_PATH="${DSP_PROGRAM_V5}"
   DSP_PROGRAM_V5_SHA256="${DSP_PROGRAM_V5_SHA256}")
+
+# The data of the U14 operation, checked the same way.
+foreach(U14_DATA SELFBOOT_V5:selfboot_v5 EEPROM_WRITER:eeprom_writer)
+  string(REPLACE ":" ";" U14_DATA ${U14_DATA})
+  list(GET U14_DATA 0 U14_NAME)
+  list(GET U14_DATA 1 U14_FILE)
+  set(U14_PATH
+    ${CMAKE_CURRENT_SOURCE_DIR}/../components/dsp_core/data/${U14_FILE}.bin)
+  set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS ${U14_PATH})
+  file(SHA256 ${U14_PATH} U14_SHA256)
+  target_compile_definitions(dsp_core_tests PRIVATE
+    ${U14_NAME}_PATH="${U14_PATH}" ${U14_NAME}_SHA256="${U14_SHA256}")
+endforeach()
 
 find_package(Python3 REQUIRED COMPONENTS Interpreter)
 set(DSP_IMAGE_TOOLS ${CMAKE_CURRENT_SOURCE_DIR}/../tools/dsp_image)
