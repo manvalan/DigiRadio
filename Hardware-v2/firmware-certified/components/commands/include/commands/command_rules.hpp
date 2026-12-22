@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0369-BB2B-D943-21F3
+// uses-cert: stamp-file GOLD 391C-C644-82D7-4E6B
 /// @file
 /// Command registry: which command may arrive over which channel.
 #pragma once
@@ -54,6 +54,8 @@ enum class CommandId : std::uint8_t {
     AnalogAutoOn,
     /// Stores that only a command powers the analog domain on.
     AnalogAutoOff,
+    /// Stores whether a battery is fitted.
+    BatteryFittedSet,
     /// Gives the consent to confirm the running image; confirms nothing.
     GrantConfirmConsent,
 };
@@ -147,6 +149,7 @@ constexpr std::array<CommandRule, kCommandCount> kCommandTable{{
     {CommandId::AnalogOff, kBothChannels, SideEffect::AnalogPower},
     {CommandId::AnalogAutoOn, kHttpOnly, SideEffect::ConfigWrite},
     {CommandId::AnalogAutoOff, kBothChannels, SideEffect::ConfigWrite},
+    {CommandId::BatteryFittedSet, kHttpOnly, SideEffect::ConfigWrite},
     {CommandId::GrantConfirmConsent, kHttpOnly, SideEffect::ConfigWrite},
 }};
 
@@ -228,6 +231,9 @@ static_assert(allows(CommandId::AnalogAutoOn, Channel::Ble)
 static_assert(allows(CommandId::AnalogAutoOff, Channel::Ble)
                   == Verdict::Allowed,
               "AnalogAutoOff must be admitted over BLE");
+static_assert(allows(CommandId::BatteryFittedSet, Channel::Ble)
+                  == Verdict::Denied,
+              "BatteryFittedSet must not be admitted over BLE");
 static_assert(allows(CommandId::GrantConfirmConsent, Channel::Ble)
                   == Verdict::Denied,
               "GrantConfirmConsent must not be admitted over BLE");

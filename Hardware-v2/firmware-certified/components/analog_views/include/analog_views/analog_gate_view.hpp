@@ -1,7 +1,9 @@
-// uses-cert: stamp-file GOLD 72F6-0107-6BCF-B136
+// uses-cert: stamp-file GOLD 4D52-EAF5-EA76-899A
 /// @file
 /// The analog gate as the other chapters see it.
 #pragma once
+
+#include <cstdint>
 
 #include "boot/analog_view.hpp"
 #include "core/monotonic_clock.hpp"
@@ -15,7 +17,7 @@ namespace analog_views {
 /// confirmation from the gate, so that there is one rule: on means that the
 /// pins may be used now. Off while the domain settles and from the moment a
 /// shutdown withdraws the pins. It switches nothing.
-// uses-cert: stamp GOLD C49F-A7FC-981A-81D3
+// uses-cert: stamp GOLD 8941-B8DE-689E-D5F4
 class AnalogGateView final : public svc::IAnalogStatus,
                              public dsp::IAnalogPower,
                              public boot::IAnalogView {
@@ -31,8 +33,11 @@ public:
     /// True when the analog pins may be used now.
     [[nodiscard]] bool analogOn() const override;
 
-    /// Times the gate powered the domain on. Only a change matters.
+    /// How many times the gate was powered on, for the boot confirmation.
     [[nodiscard]] std::uint32_t powerCycles() const override;
+
+    /// Which power-on of the gate is the current one.
+    [[nodiscard]] core::PowerEpoch powerEpoch() const override;
 
 private:
     const platform::AnalogGate& gate_;

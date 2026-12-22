@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B334-56BC-A44D-E412
+// uses-cert: stamp-file GOLD 9EAD-170C-FA3C-C74A
 /// @file
 /// Host tests of the safe charge configuration of the BQ25896.
 
@@ -113,25 +113,59 @@ TEST(Bq25896, CurrentThatDoesNotStickStopsEverything)
                   PlatformError::Driver, 1);
 }
 
-// uses-cert: stamp GOLD A9AC-F650-32EA-7015
+// uses-cert: stamp GOLD 95A3-594F-C852-A06C
 TEST(Bq25896, WatchdogThatDoesNotStickStopsBeforeSysMin)
 {
     expectFailure({.stuckWrite = power::kRegTimerControl},
-                  PlatformError::Driver, 2);
+                  PlatformError::Driver, power_test::kWritesUpToWatchdog);
 }
 
-// uses-cert: stamp GOLD 7D78-A151-0BE8-36E5
+// uses-cert: stamp GOLD 772A-8745-05A3-98C8
 TEST(Bq25896, CurrentResetBeforeTheWatchdogIsOffIsNotOk)
 {
     expectFailure({.expiryAfterWrite = power::kRegTimerControl},
-                  PlatformError::Driver, 2);
+                  PlatformError::Driver, power_test::kWritesUpToWatchdog);
 }
 
-// uses-cert: stamp GOLD B618-6871-FA7C-80BE
+// uses-cert: stamp GOLD B0E1-E62E-67E2-2A6D
+TEST(Bq25896, ChargeEnabledAgainBeforeTheWatchdogIsOffIsNotOk)
+{
+    expectFailure({.chargeBackAfterWrite = power::kRegTimerControl},
+                  PlatformError::Driver, power_test::kWritesUpToWatchdog);
+}
+
+// uses-cert: stamp GOLD EE50-22A5-93E1-47C8
 TEST(Bq25896, SysMinThatDoesNotStickIsNotOk)
 {
+    RecordingI2cBus bus;
+    bus.setByte(power::kRegPowerOnConfig,
+                power_test::kResetChargeOffConfigByte);
+    bus.inject({.stuckWrite = power::kRegPowerOnConfig});
+    const auto report = configure(bus);
+    ASSERT_FALSE(report.has_value());
+    EXPECT_EQ(report.error(), PlatformError::Driver);
+    EXPECT_EQ(bus.writes().size(), power_test::kSafeWriteCount);
+}
+
+// uses-cert: stamp GOLD 9C60-D23C-F10F-7DA6
+TEST(Bq25896, DisablesTheChargeRightAfterTheCurrentAndReadsItBack)
+{
+    RecordingI2cBus bus;
+    ASSERT_TRUE(configure(bus).has_value());
+    ASSERT_GE(bus.writes().size(), power_test::kWritesUpToChargeOff);
+    const auto& second = bus.writes()[1];
+    EXPECT_EQ(second.reg, power::kRegPowerOnConfig);
+    EXPECT_EQ(second.value & power_test::kExpectedChargeEnableBit, 0);
+    EXPECT_EQ(bus.byteAt(power::kRegPowerOnConfig)
+                  & power_test::kExpectedChargeEnableBit,
+              0);
+}
+
+// uses-cert: stamp GOLD 4406-A79B-E91D-5D38
+TEST(Bq25896, ChargeThatStaysEnabledIsNotOk)
+{
     expectFailure({.stuckWrite = power::kRegPowerOnConfig},
-                  PlatformError::Driver, power_test::kSafeWriteCount);
+                  PlatformError::Driver, power_test::kWritesUpToChargeOff);
 }
 
 // uses-cert: stamp GOLD 28E1-D015-389E-4BD6

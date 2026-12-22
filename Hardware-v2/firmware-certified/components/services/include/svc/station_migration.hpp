@@ -20,7 +20,7 @@ namespace svc {
 /// saved list, so an emptied or reset list is never imported again. While a
 /// read or a write fails the list is not loaded, so no change can be saved
 /// and hide the legacy stations.
-// uses-cert: stamp GOLD AEC3-2AB8-6F80-E64C
+// uses-cert: stamp GOLD D6ED-D9E4-E22C-F206
 class StationMigration final : public IStationLoad, public IMigrationStatus {
 public:
     /// The store of this firmware, the legacy reader and the list to load,

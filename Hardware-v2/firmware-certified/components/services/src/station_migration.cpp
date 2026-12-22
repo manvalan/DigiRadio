@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A711-6249-3A85-E05B
+// uses-cert: stamp-file GOLD F44C-1187-F194-C849
 /// @file
 /// The order of the migration: saved list first, legacy list only without.
 
@@ -19,10 +19,10 @@ StationMigration::StationMigration(IKeyValueStore& store,
 {
 }
 
-// uses-cert: stamp GOLD 61A0-8AB9-E4BE-130A
+// uses-cert: stamp GOLD 6C60-253C-D801-DC5F
 std::expected<void, StationLoadError> StationMigration::load()
 {
-    const auto saved = store_.read(kStationsKey);
+    const auto saved = store_.read(StoreKey::Stations);
     if (saved) {
         return saved->has_value() ? keepSaved() : importLegacy();
     }
@@ -67,11 +67,12 @@ std::expected<void, StationLoadError> StationMigration::importLegacy()
     return import ? save(*import) : finish(LegacyMigration::Broken);
 }
 
-// uses-cert: stamp GOLD 3D4F-4231-AA86-0670
+// uses-cert: stamp GOLD 96CE-020A-13CF-4F13
 std::expected<void, StationLoadError> StationMigration::save(
     const LegacyImport& import)
 {
-    if (!store_.write(kStationsKey, StationBlobCodec::encode(import.list))) {
+    if (!store_.write(StoreKey::Stations,
+                      StationBlobCodec::encode(import.list))) {
         return retryLater();
     }
     skipped_ = import.skipped;

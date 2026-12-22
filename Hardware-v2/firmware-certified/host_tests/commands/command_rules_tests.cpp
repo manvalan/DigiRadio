@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D834-59EF-88BA-2AD0
+// uses-cert: stamp-file GOLD 17BC-91BC-6CD9-1304
 /// @file
 /// Host tests of the command registry: every command on every channel.
 
@@ -50,6 +50,7 @@ constexpr std::array<ExpectedVerdicts, commands::kCommandCount> kExpected{{
     {CommandId::AudioWrite, Verdict::Allowed, Verdict::Denied},
     {CommandId::AnalogAutoOn, Verdict::Allowed, Verdict::Denied},
     {CommandId::AnalogAutoOff, Verdict::Allowed, Verdict::Allowed},
+    {CommandId::BatteryFittedSet, Verdict::Allowed, Verdict::Denied},
     {CommandId::GrantConfirmConsent, Verdict::Allowed, Verdict::Denied},
 }};
 
@@ -206,4 +207,12 @@ TEST(CommandRules, AnalogAutoRowsStoreConfiguration)
               Verdict::Allowed);
     EXPECT_EQ(effectOf(CommandId::AnalogAutoOn), SideEffect::ConfigWrite);
     EXPECT_EQ(effectOf(CommandId::AnalogAutoOff), SideEffect::ConfigWrite);
+}
+
+// uses-cert: stamp GOLD 3B0B-530E-9001-3B23
+TEST(CommandRules, BatteryFittedIsAStoredSettingSetOverHttpOnly)
+{
+    EXPECT_EQ(commands::allows(CommandId::BatteryFittedSet, Channel::Ble),
+              Verdict::Denied);
+    EXPECT_EQ(effectOf(CommandId::BatteryFittedSet), SideEffect::ConfigWrite);
 }
