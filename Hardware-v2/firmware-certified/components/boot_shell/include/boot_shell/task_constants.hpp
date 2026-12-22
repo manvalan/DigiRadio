@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0E81-8E8D-5837-0096
+// uses-cert: stamp-file GOLD 3085-6B70-8201-3849
 /// @file
 /// Identity, stack and priority of the confirm task.
 #pragma once
@@ -29,7 +29,7 @@ constexpr boot::TaskId kConfirmTaskId =
 constexpr char kWifiTaskName[] = "wifi_task";
 
 /// Stack of the Wi-Fi sampling task, in words of the target.
-constexpr std::uint32_t kWifiTaskStackWords = 3072;
+constexpr std::uint32_t kWifiTaskStackWords = 4096;
 
 /// Scheduling priority of the Wi-Fi sampling task: the same as the confirm
 /// task, above the idle work, below the Wi-Fi and HTTP tasks of the system.
