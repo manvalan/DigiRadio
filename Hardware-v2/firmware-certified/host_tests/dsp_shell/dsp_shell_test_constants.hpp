@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2F28-513C-BE61-A1D4
+// uses-cert: stamp-file GOLD FE07-612B-1851-2FCB
 /// @file
 /// Values the DSP shell tests use.
 #pragma once
@@ -30,5 +30,8 @@ constexpr std::uint32_t kSleptSlowTicks = 3;
 /// A wait that ends inside a millisecond, and its ticks at 1000 Hz.
 constexpr std::int64_t kUnevenUs = 2001;
 constexpr std::uint32_t kUnevenTicks = 4;
+
+/// An uptime past the 32 bits of milliseconds.
+constexpr std::int64_t kLongUptimeMs = 5'000'000'000;
 
 }  // namespace dsp_shell_test
