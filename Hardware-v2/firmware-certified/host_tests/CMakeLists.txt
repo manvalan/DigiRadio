@@ -3393,3 +3393,9 @@ target_sources(bt1058 PRIVATE
 add_executable(bt_version_tests bt1058/bt_version_tests.cpp)
 target_link_libraries(bt_version_tests PRIVATE bt1058 GTest::gtest_main)
 add_test(NAME bt_version_tests COMMAND bt_version_tests)
+
+# BT1058 role on each firmware.
+add_executable(bt_role_tests bt1058/bt_role_tests.cpp)
+target_link_libraries(bt_role_tests PRIVATE bt1058 GTest::gtest_main)
+add_test(NAME bt_role_tests COMMAND bt_role_tests)
+target_sources(bt1058 PRIVATE ../components/bt1058/src/bt_role_setting.cpp)

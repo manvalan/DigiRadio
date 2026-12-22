@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D7B8-0F80-0C60-8B6A
+// uses-cert: stamp-file GOLD 1546-BC30-29AA-58F7
 /// @file
 /// Tests of the periodic service of the BT1058 on fake UART, pins and supply.
 #include <gtest/gtest.h>
@@ -88,11 +88,14 @@ TEST_F(ServiceFixture, SettingsThatDoNotPersistAreReported)
     EXPECT_EQ(count(kReboot), 1);
 }
 
-// uses-cert: stamp GOLD E414-0975-C1F9-27DE
+// uses-cert: stamp GOLD 3A14-3353-93AD-BBA8
 TEST_F(ServiceFixture, ARefusalIsReported)
 {
     reachWaiting();
     board_.log.incoming = "+VER=1\r\n";
+    step();
+    board_.log.incoming = "+MODCFG=1\r\nOK\r\n";
+    step();
     step();
     board_.log.incoming = "ERROR\r\n";
     step();

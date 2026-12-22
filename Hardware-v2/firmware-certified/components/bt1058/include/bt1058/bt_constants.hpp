@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 90C9-75E0-B2B0-D4E3
+// uses-cert: stamp-file GOLD 8FC2-C7AB-F7FC-F516
 /// @file
 /// Values of the FSC-BT1058 AT interface: the lines the board sends and the
 /// limits of the device name. Everything here is a fact of the module or of
@@ -45,6 +45,9 @@ constexpr char kAtReboot[] = "AT+REBOOT\r\n";
 constexpr char kAtModeSetSource[] = "AT+MODCFG=1\r\n";
 constexpr char kAtAuxSetI2s[] = "AT+AUXCFG=3\r\n";
 constexpr char kAtI2sSetSlave48k[] = "AT+I2SCFG=35\r\n";
+
+/// Asks the role of a firmware without MODCFG.
+constexpr char kAtProfileGet[] = "AT+PROFILE\r\n";
 
 /// Start of the name line, and the two endings that say whether the module
 /// adds the end of its address to the name.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6054-1474-2D02-FDB3
+// uses-cert: stamp-file GOLD 689B-9DDD-EDBA-2C37
 /// @file
 /// Tests of the conversation with a powered BT1058.
 #include <gtest/gtest.h>
@@ -101,10 +101,13 @@ TEST_F(SessionFixture, SettingsLostByTheRebootNeverRebootAgain)
     EXPECT_EQ(count(kReboot), 1);
 }
 
-// uses-cert: stamp GOLD 711B-B298-988E-4F47
+// uses-cert: stamp GOLD 2D2B-848B-3E98-4DE4
 TEST_F(SessionFixture, ARefusalStaysAndIsNotRetried)
 {
     tickAt(kStartMs);
+    write();
+    say("+MODCFG=1");
+    say("OK");
     write();
     say("ERROR");
     EXPECT_EQ(status(), BtStatus::SettingsRefused);

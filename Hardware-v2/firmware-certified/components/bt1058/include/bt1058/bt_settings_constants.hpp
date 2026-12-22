@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2324-D397-29FB-D57D
+// uses-cert: stamp-file GOLD 8D5D-48B9-00D0-1ACB
 /// @file
 /// Keys and values of the settings the board needs from the BT1058.
 #pragma once
@@ -11,6 +11,14 @@ constexpr char kKeyModeSetting[] = "MODCFG";
 constexpr char kKeyAuxSetting[] = "AUXCFG";
 /// Key of the I2S format setting.
 constexpr char kKeyI2sSetting[] = "I2SCFG";
+
+/// Key of the role setting of the firmware without MODCFG.
+constexpr char kKeyProfileSetting[] = "PROFILE";
+
+/// The line that makes such a firmware a source: the module restarts by
+/// itself after it. The only place the value is written, and it is also the
+/// value expected back. DA CONFERMARE su scheda 3 (343, 203 or 331).
+constexpr char kAtProfileSetSource[] = "AT+PROFILE=343\r\n";
 
 /// Role "source".
 constexpr char kModeSource[] = "1";

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD ADAC-7BE8-62D4-4602
+// uses-cert: stamp-file GOLD 4961-A446-DFAA-5100
 /// @file
 /// Conversation with a powered BT1058.
 
@@ -87,8 +87,14 @@ std::optional<BtOutgoing> otherLine(std::optional<BtAtCommand> pending,
     return probe;
 }
 
+/// Status of each failure, in the order of ReconcileFailure.
+constexpr auto kFailureStatus = std::to_array<boot::BtStatus>(
+    {boot::BtStatus::Ready, boot::BtStatus::NoAnswer,
+     boot::BtStatus::SettingsRefused, boot::BtStatus::SettingsNotPersisted,
+     boot::BtStatus::RoleUnsupported});
+
 /// Status of a powered module that answered, from its settings.
-// uses-cert: stamp GOLD 2AFA-1C92-C231-06A4
+// uses-cert: stamp GOLD B587-8AC5-2F4A-62A2
 boot::BtStatus readyStatus(ReconcileAction action, ReconcileFailure failure)
 {
     if (action == ReconcileAction::Done) {
@@ -97,12 +103,8 @@ boot::BtStatus readyStatus(ReconcileAction action, ReconcileFailure failure)
     if (action != ReconcileAction::Failed) {
         return boot::BtStatus::Configuring;
     }
-    if (failure == ReconcileFailure::NotPersisted) {
-        return boot::BtStatus::SettingsNotPersisted;
-    }
-    return failure == ReconcileFailure::Refused
-               ? boot::BtStatus::SettingsRefused
-               : boot::BtStatus::NoAnswer;
+    return kFailureStatus[static_cast<std::size_t>(
+        std::to_underlying(failure))];
 }
 
 /// Status of each phase before Ready, in the order of BtPhase.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D8F2-EB89-873D-47AC
+// uses-cert: stamp-file GOLD BE7C-F174-77BE-DFC3
 /// @file
 /// The AT lines of the BT1058.
 
@@ -11,6 +11,7 @@
 #include <utility>
 
 #include "bt1058/bt_constants.hpp"
+#include "bt1058/bt_settings_constants.hpp"
 
 namespace bt1058 {
 
@@ -23,7 +24,8 @@ constexpr auto kLines = std::to_array<std::string_view>({
     kAtAuxGet,         kAtAuxSetI2s,      kAtI2sGet,
     kAtI2sSetSlave48k, kAtPairOn,         kAtPairOff,
     kAtA2dpStatus,     kAtA2dpDisconnect, kAtA2dpAudioOn,
-    kAtA2dpAudioOff,   kAtReboot,
+    kAtA2dpAudioOff,   kAtReboot,         kAtProfileGet,
+    kAtProfileSetSource,
 });
 
 }  // namespace
