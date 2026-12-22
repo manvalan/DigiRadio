@@ -3412,3 +3412,13 @@ target_sources(composition PRIVATE ../components/composition/src/bt_check.cpp)
 add_executable(bt_check_tests composition/bt_check_tests.cpp)
 target_link_libraries(bt_check_tests PRIVATE composition GTest::gtest_main)
 add_test(NAME bt_check_tests COMMAND bt_check_tests)
+
+# BT1058: PROFILE is read, saved and written once.
+target_sources(boot_shell_logic PRIVATE
+  ../components/boot_shell/src/nvs_bt_profile_memo.cpp)
+target_link_libraries(boot_shell_logic PUBLIC bt1058)
+add_executable(bt_profile_tests bt1058/bt_profile_tests.cpp)
+target_include_directories(bt_profile_tests PRIVATE bt1058)
+target_link_libraries(bt_profile_tests PRIVATE bt1058 boot_shell_fakes
+  GTest::gtest_main)
+add_test(NAME bt_profile_tests COMMAND bt_profile_tests)

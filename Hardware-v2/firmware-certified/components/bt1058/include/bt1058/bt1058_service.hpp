@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BE2B-F192-41A6-4F92
+// uses-cert: stamp-file GOLD 1659-02E7-8300-A603
 /// @file
 /// Periodic service of the BT1058: the UART, the pins and the status around
 /// the power sequencer and the module session.
@@ -11,6 +11,7 @@
 #include "bt1058/bt_line_assembler.hpp"
 #include "bt1058/bt_module_session.hpp"
 #include "bt1058/bt_pins.hpp"
+#include "bt1058/bt_profile_memo.hpp"
 #include "bt1058/bt_power_sequencer.hpp"
 #include "bt1058/bt_remote_cells.hpp"
 #include "bt1058/bt_serial_hookup.hpp"
@@ -23,8 +24,18 @@
 
 namespace bt1058 {
 
+/// What the service leaves behind for others.
+// uses-cert: stamp GOLD 3A31-827F-AB7B-C513
+struct BtServiceRecords {
+    /// Where the service publishes the A2DP state and the pairing window.
+    BtLinkStateCell& link;
+    /// Keeps the value of PROFILE before it is written. Without it, or when
+    /// it fails, PROFILE is not written.
+    IBtProfileMemo* profileMemo = nullptr;
+};
+
 /// What the service works with. Every member must outlive the service.
-// uses-cert: stamp GOLD 12A3-FF6B-E3AA-A63C
+// uses-cert: stamp GOLD 3EC1-006F-EFF1-82B1
 struct Bt1058ServiceParts {
     /// The UART of the module.
     platform::IUart& uart;
@@ -38,8 +49,8 @@ struct Bt1058ServiceParts {
     boot::BtStatusCell& status;
     /// Where a command asks to open the pairing window.
     BtPairRequestCell& pairRequest;
-    /// Where the service publishes the A2DP state and the pairing window.
-    BtLinkStateCell& link;
+    /// The link cell and the memo of PROFILE.
+    BtServiceRecords records;
 };
 
 /// Driven once per period by its task. With the analog supply off it moves no
@@ -47,7 +58,7 @@ struct Bt1058ServiceParts {
 /// bytes only while the lines are connected.
 /// A supply cut and raised between two ticks is taken as an Off and then an
 /// On in the same tick: lines, reset and session start over.
-// uses-cert: stamp GOLD 223A-EEC3-AC8D-3969
+// uses-cert: stamp GOLD 3AA2-95F8-FF1C-B1EC
 class Bt1058Service final : public core::IPeriodic {
 public:
     /// Works with the given parts.

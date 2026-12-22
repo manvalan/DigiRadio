@@ -1,7 +1,9 @@
-// uses-cert: stamp-file GOLD AD28-E7F6-42F8-98EC
+// uses-cert: stamp-file GOLD 59C3-8DCE-65E3-5CE8
 /// @file
 /// Keys and values of the settings the board needs from the BT1058.
 #pragma once
+
+#include <cstddef>
 
 namespace bt1058 {
 
@@ -22,6 +24,9 @@ constexpr char kAtProfileSetSource[] = "AT+PROFILE=343\r\n";
 /// What PROFILE reads on a source, expected back:
 /// misurato su scheda 3, 22/12 21:01 UTC: scritto 343, riletto 339.
 constexpr char kAtProfileReadSource[] = "339";
+
+/// Most bytes kept of a value of PROFILE.
+constexpr std::size_t kBtProfileValueMax = 16;
 
 /// Role "source".
 constexpr char kModeSource[] = "1";

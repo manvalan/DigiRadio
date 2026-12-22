@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0203-905C-42E9-253F
+// uses-cert: stamp-file GOLD 2888-9CE8-512F-9C8A
 /// @file
 /// The role of the module on each firmware, over a fake module.
 #include <gtest/gtest.h>
@@ -193,7 +193,7 @@ TEST_F(RoleFixture, ARefusedRoleWriteOwesNoReboot)
 }
 
 /// A role that does not persist is written once for each power-up.
-// uses-cert: stamp GOLD 4D3D-7F10-D73C-5924
+// uses-cert: stamp GOLD B5D1-BFAF-7F87-0C51
 TEST_F(RoleFixture, AProfileThatDoesNotPersistIsNotWrittenAgain)
 {
     auto model = module(bt1058_test::v212(), bt1058_test::rightSettings(),
@@ -201,11 +201,53 @@ TEST_F(RoleFixture, AProfileThatDoesNotPersistIsNotWrittenAgain)
     runRound(model, KnownFirmware::V2_1_2);
     runRound(model, KnownFirmware::V2_1_2);
     runRound(model, KnownFirmware::V2_1_2);
-    EXPECT_EQ(reconciler_.failure(), ReconcileFailure::NotPersisted);
+    expectUnsupported();
     EXPECT_EQ(count(kProfileSet), 1);
     reconciler_.newPowerUp();
     runRound(model, KnownFirmware::V2_1_2);
     EXPECT_EQ(count(kProfileSet), 2);
+}
+
+/// A PROFILE query closed by OK alone, or by an empty value: no write, the
+/// other settings are still asked.
+// uses-cert: stamp GOLD 7840-DD91-CABE-F138
+TEST_F(RoleFixture, AProfileWithoutAValueIsNeverWritten)
+{
+    for (const char* reply : {"OK", "+PROFILE="}) {
+        reconciler_.newPowerUp();
+        reconciler_.begin(KnownFirmware::V2_1_2);
+        reconciler_.markSent();
+        reconciler_.onEvent(bt1058::parseBtLine(reply));
+        EXPECT_EQ(reconciler_.lineToSend(), "AT+AUXCFG\r\n") << reply;
+    }
+}
+
+/// A PROFILE query never answered: no write either.
+// uses-cert: stamp GOLD CF57-5144-EF61-C32D
+TEST_F(RoleFixture, ASilentProfileQueryIsNeverWritten)
+{
+    reconciler_.begin(KnownFirmware::V2_1_2);
+    reconciler_.markSent();
+    reconciler_.onTimeout();
+    EXPECT_EQ(reconciler_.lineToSend(), "AT+AUXCFG\r\n");
+}
+
+/// The write went out and a later setting failed before the reboot: the next
+/// round does not write again, it reboots and reads.
+// uses-cert: stamp GOLD 8914-72B0-E31E-3F05
+TEST_F(RoleFixture, AProfileWrittenBeforeAFailedRoundIsNotWrittenTwice)
+{
+    reconciler_.begin(KnownFirmware::V2_1_2);
+    for (const char* reply : {"+PROFILE=171", "OK", "OK"}) {
+        reconciler_.markSent();
+        reconciler_.onEvent(bt1058::parseBtLine(reply));
+    }
+    reconciler_.markSent();
+    reconciler_.onTimeout();
+    auto model = module(bt1058_test::v212());
+    runRound(model, KnownFirmware::V2_1_2);
+    EXPECT_EQ(count(kProfileSet), 0);
+    EXPECT_EQ(sent_.back(), kReboot);
 }
 
 }  // namespace

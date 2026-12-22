@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6986-84AD-6316-2181
+// uses-cert: stamp-file GOLD 6CA5-822F-EE05-4E55
 /// @file
 /// Fakes of the seams of the BT1058 service, and the rig that ties them.
 #pragma once
@@ -192,8 +192,36 @@ public:
     core::PowerEpoch epoch = core::PowerEpoch::first();
 };
 
+/// Memo of PROFILE that keeps the first value, unless it fails.
+// uses-cert: stamp GOLD AADC-C238-EDBA-8DB4
+class FakeMemo final : public bt1058::IBtProfileMemo {
+public:
+    /// Keeps the first value.
+    // uses-cert: stamp GOLD 086E-E82D-C61D-AFC0
+    std::expected<void, bt1058::BtMemoError> keep(
+        std::string_view value) override
+    {
+        if (broken) {
+            return std::unexpected(bt1058::BtMemoError::Storage);
+        }
+        if (first.empty()) {
+            first = value;
+        }
+        return {};
+    }
+
+    /// The value kept.
+    // uses-cert: stamp GOLD 63B0-1A9F-F789-870E
+    std::string kept() const override { return first; }
+
+    /// The value kept.
+    std::string first;
+    /// Whether the storage fails.
+    bool broken = false;
+};
+
 /// Fixture: the service over the fakes.
-// uses-cert: stamp GOLD 3A4F-1DED-A319-365B
+// uses-cert: stamp GOLD DD84-3D1A-AAF0-6321
 class ServiceFixture : public ::testing::Test {
 protected:
     /// The fakes the service works with.
@@ -216,9 +244,10 @@ protected:
     };
 
     Board board_;
+    FakeMemo memo_;
     bt1058::Bt1058Service service_{
         {board_.port.uart, board_.port.lines, board_.pins, board_.analog,
-         board_.cell, board_.pairRequest, board_.link}};
+         board_.cell, board_.pairRequest, {board_.link, &memo_}}};
     std::uint32_t nowMs_ = kStartMs;
 
     // uses-cert: stamp GOLD 633B-4B26-10D9-EAEB

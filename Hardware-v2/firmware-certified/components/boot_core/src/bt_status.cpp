@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9BEB-AB91-DA2F-3F4F
+// uses-cert: stamp-file GOLD 29E8-D9D7-C171-0067
 /// @file
 /// Shared status of the Bluetooth module.
 
@@ -54,7 +54,7 @@ std::string_view btStatusName(BtStatus status) noexcept
     return kBtNames[std::to_underlying(status)];
 }
 
-// uses-cert: stamp GOLD 625B-60BF-D9E7-99E0
+// uses-cert: stamp GOLD 2A5A-5C7C-B0A6-97C9
 void BtStatusCell::set(BtStatus status) noexcept
 {
     status_.store(status, std::memory_order_relaxed);
@@ -65,27 +65,55 @@ void BtStatusCell::set(BtStatus status) noexcept
     }
 }
 
-// uses-cert: stamp GOLD 68A5-CEFF-3212-F683
+// uses-cert: stamp GOLD 6523-9E2B-442F-D875
 BtStatus BtStatusCell::get() const noexcept
 {
     return status_.load(std::memory_order_relaxed);
 }
 
-// uses-cert: stamp GOLD 64DE-2D21-FFEA-B132
+// uses-cert: stamp GOLD 08AE-C058-1EB6-79AB
 void BtStatusCell::reportFirmware(std::string_view version)
 {
     const std::scoped_lock guard{lock_};
     firmware_ = version;
 }
 
-// uses-cert: stamp GOLD D5FF-1404-2598-A3C3
+// uses-cert: stamp GOLD F888-D966-E402-DFB4
 std::string BtStatusCell::firmware() const
 {
     const std::scoped_lock guard{lock_};
     return firmware_;
 }
 
-// uses-cert: stamp GOLD AF46-D9A5-79D1-0082
+// uses-cert: stamp GOLD 34F2-D226-2BAB-0CCE
+void BtStatusCell::reportProfileRead(std::string_view value)
+{
+    const std::scoped_lock guard{lock_};
+    profileRead_ = value;
+}
+
+// uses-cert: stamp GOLD 67AA-8616-03CF-5794
+std::string BtStatusCell::profileRead() const
+{
+    const std::scoped_lock guard{lock_};
+    return profileRead_;
+}
+
+// uses-cert: stamp GOLD EF54-10F8-49D4-163A
+void BtStatusCell::reportProfileBefore(std::string_view value)
+{
+    const std::scoped_lock guard{lock_};
+    profileBefore_ = value;
+}
+
+// uses-cert: stamp GOLD F90C-41A0-4D69-34DB
+std::string BtStatusCell::profileBefore() const
+{
+    const std::scoped_lock guard{lock_};
+    return profileBefore_;
+}
+
+// uses-cert: stamp GOLD 86D6-8AEE-7B5E-3365
 BtStatus BtStatusCell::verdict() const noexcept
 {
     const BtStatus failure = failure_.load(std::memory_order_relaxed);

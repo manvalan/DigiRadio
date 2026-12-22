@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 50E3-377E-440A-3784
+// uses-cert: stamp-file GOLD 62BC-7163-90D3-DEBC
 /// @file
 /// The NVS namespaces the production may write. The namespace of the safe
 /// firmware is never in this list: the production only reads it.
@@ -26,13 +26,17 @@ constexpr char kServicesNamespace[] = "dr_svc";
 /// NVS namespace of the calibration of the radio board.
 constexpr char kRadioNamespace[] = "dr_radio";
 
+/// NVS namespace of the Bluetooth output.
+constexpr char kBtNamespace[] = "dr_bt";
+
 /// True for the namespaces the production writes and erases keys of.
-// uses-cert: stamp GOLD 0647-552B-1F90-9CD1
+// uses-cert: stamp GOLD 86B3-F752-9C22-9470
 constexpr bool isProductionNamespace(std::string_view name) noexcept
 {
     return name == kBootGuardNamespace || name == kWifiProdNamespace ||
            name == kBleMaintNamespace || name == kServicesNamespace ||
-           name == kPlatformNamespace || name == kRadioNamespace;
+           name == kPlatformNamespace || name == kRadioNamespace ||
+           name == kBtNamespace;
 }
 
 static_assert(!isProductionNamespace(boot::kSafeWifiNamespace),
