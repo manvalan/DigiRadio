@@ -1631,6 +1631,10 @@ add_executable(route_table_tests net_api/route_table_tests.cpp)
 target_link_libraries(route_table_tests PRIVATE net_api GTest::gtest_main)
 add_test(NAME route_table_tests COMMAND route_table_tests)
 
+add_executable(route_inventory_tests net_api/route_inventory_tests.cpp)
+target_link_libraries(route_inventory_tests PRIVATE net_api GTest::gtest_main)
+add_test(NAME route_inventory_tests COMMAND route_inventory_tests)
+
 add_library(net_shell_logic
   ../components/net_shell/src/api_server.cpp
   ../components/net_shell/src/long_route.cpp
