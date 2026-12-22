@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B6E1-B133-A41F-3072
+// uses-cert: stamp-file GOLD F47E-4EF9-D06E-C1A8
 /// @file
 /// Commands on the parametric EQ of the running program.
 
@@ -7,43 +7,30 @@
 #include "dsp/biquad.hpp"
 #include "dsp/eq_constants.hpp"
 #include "dsp/eq_words.hpp"
-#include "dsp/safeload.hpp"
 
 namespace dsp {
 
-// uses-cert: stamp GOLD BF65-DD84-01D4-4546
+// uses-cert: stamp GOLD 48A2-B920-B6FB-39D5
 std::expected<void, DspError> EqWriter::setBand(
     EqStage stage, const EqBandSetting& setting)
 {
     if (stage.locked()) {
         return std::unexpected(DspError::BadArgument);
     }
-    return requireRunning(probe_)
-        .and_then([&setting] {
-            return eqWords(peaking(kEqSampleRateHz, setting.centerHz(),
-                                   setting.q(), setting.gainDb()));
-        })
+    if (setting.gainDb() == 0) {
+        return restoreBand(stage);
+    }
+    return eqWords(peaking(kEqSampleRateHz, setting.centerHz(), setting.q(),
+                           setting.gainDb()))
         .and_then([this, stage](const EqWords& words) {
-            return load(stage, words);
+            return stages_.write(stage, words);
         });
 }
 
-// uses-cert: stamp GOLD AD99-A74C-230E-02C6
+// uses-cert: stamp GOLD 2501-53FC-4443-ECFE
 std::expected<void, DspError> EqWriter::restoreBand(EqStage stage)
 {
-    return requireRunning(probe_).and_then([this, stage] {
-        return load(stage, kEqStageDefaults[stage.index()]);
-    });
-}
-
-// uses-cert: stamp GOLD E08B-239C-9B40-6440
-std::expected<void, DspError> EqWriter::load(
-    EqStage stage, const EqWords& words)
-{
-    return planSafeload(kEqStageBase[stage.index()], words)
-        .and_then([this](const SafeloadPlan& plan) {
-            return writer_.apply(plan);
-        });
+    return stages_.write(stage, kEqStageDefaults[stage.index()]);
 }
 
 }  // namespace dsp

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D271-8782-E2AC-9E88
+// uses-cert: stamp-file GOLD 215E-9CE4-55FD-1522
 /// @file
 /// Timeline that reads the BOOT button in the recovery window and decides
 /// whether the user asked for the safe image.
@@ -14,17 +14,17 @@ namespace boot {
 /// What the boot path does about the recovery button at this moment.
 enum class ButtonAction { None, Waiting, GoToSafe };
 
-/// Follows BOOT over the recovery window. A press that is held for the hold
-/// time while the window is open selects the safe image. A press that starts
-/// after the window is ignored. Release bounces shorter than the debounce
-/// count do not end a press.
+/// Follows BOOT over the recovery window. A press that starts while the window
+/// is open and is held for the hold time selects the safe image, even when the
+/// hold ends after the window. A press that starts after it is ignored.
+/// Release bounces shorter than the debounce count do not end a press.
 ///
 /// The elapsed time given to sample() counts from the start of the window,
 /// which is the boot.
-// uses-cert: stamp GOLD 4333-5835-7A92-AE51
+// uses-cert: stamp GOLD 744C-6ADC-B884-07EF
 class RecoveryButtonTimeline {
 public:
-    /// Sets the window during which a press counts and the time it must be
+    /// Sets the window in which a press must start and the time it must be
     /// held to select the safe image.
     RecoveryButtonTimeline(core::Delay<core::ms> window,
                            core::Delay<core::ms> hold) noexcept;

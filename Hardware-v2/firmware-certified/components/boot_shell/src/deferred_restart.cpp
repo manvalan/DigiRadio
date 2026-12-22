@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3B1F-A49C-935D-2676
+// uses-cert: stamp-file GOLD 9298-47B7-FB16-DA82
 /// @file
 /// The restart task: it waits and reboots while the caller goes on.
 
@@ -10,7 +10,7 @@
 
 namespace boot_shell {
 
-// uses-cert: stamp GOLD 710F-D761-B52C-8E44
+// uses-cert: stamp GOLD 5681-DF3B-B53C-09FE
 DeferredRestart::DeferredRestart(IEspTaskApi& tasks,
                                  IEspRestartApi& chip) noexcept
     : tasks_(tasks), chip_(chip)
@@ -19,7 +19,7 @@ DeferredRestart::DeferredRestart(IEspTaskApi& tasks,
 
 /// The flag is taken before the task starts, so that two callers at the same
 /// time cannot both start one.
-// uses-cert: stamp GOLD C3B4-D841-2F0A-D3B8
+// uses-cert: stamp GOLD 41C3-6FAE-079D-577F
 void DeferredRestart::restartAfter(core::Delay<core::ms> delay)
 {
     RestartState idle = RestartState::Idle;
@@ -33,7 +33,7 @@ void DeferredRestart::restartAfter(core::Delay<core::ms> delay)
     }
 }
 
-// uses-cert: stamp GOLD A7EA-917F-C6CA-EC91
+// uses-cert: stamp GOLD 4F02-5C84-8550-1276
 RestartState DeferredRestart::state() const noexcept
 {
     return state_;
@@ -41,7 +41,7 @@ RestartState DeferredRestart::state() const noexcept
 
 /// The restart does not return on the target; if it did, the task parks
 /// itself, because a FreeRTOS task must not return.
-// uses-cert: stamp GOLD F749-7893-A302-A653
+// uses-cert: stamp GOLD B7C5-1A3E-2CB7-4861
 void DeferredRestart::entry(void* context)
 {
     auto* restart = static_cast<DeferredRestart*>(context);
@@ -50,11 +50,11 @@ void DeferredRestart::entry(void* context)
 }
 
 /// The task runs the entry with this object as its context.
-// uses-cert: stamp GOLD F404-5CEA-ED61-E4F2
+// uses-cert: stamp GOLD 79EF-3614-3A43-6CDF
 TaskSpec DeferredRestart::spec() noexcept
 {
     return TaskSpec{&DeferredRestart::entry, this, kRestartTaskName,
-                    kRestartTaskStackWords, kRestartTaskPriority};
+                    kRestartTaskStackBytes, kRestartTaskPriority};
 }
 
 }  // namespace boot_shell

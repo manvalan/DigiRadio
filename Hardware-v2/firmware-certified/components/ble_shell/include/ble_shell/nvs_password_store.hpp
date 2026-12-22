@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7E7F-88BC-0888-C031
+// uses-cert: stamp-file GOLD E807-0116-9B77-A097
 /// @file
 /// The password record kept in the NVS namespace of the maintenance link.
 #pragma once
@@ -13,13 +13,14 @@ constexpr char kPasswordRecordKey[] = "pw_rec";
 
 /// Loads and saves the record as one blob. A corrupt record is reported and
 /// never erased or rewritten here: the board goes on with the link off.
-// uses-cert: stamp GOLD 7459-0A5D-5B12-E8FE
+// uses-cert: stamp GOLD 98FA-E7C5-8A9C-C610
 class NvsPasswordStore final : public ble_maint::IPasswordStore {
 public:
     /// Works through the blob store, which must outlive this store.
     explicit NvsPasswordStore(boot_shell::NvsBlobStore& blobs) noexcept;
 
-    /// The record, nothing when there is none, an error when it is corrupt.
+    /// The record, nothing when there is none, an error when it is corrupt or
+    /// of a newer version.
     [[nodiscard]] std::expected<std::optional<ble_maint::PasswordRecord>,
                                 ble_maint::StoreError>
     load() const override;

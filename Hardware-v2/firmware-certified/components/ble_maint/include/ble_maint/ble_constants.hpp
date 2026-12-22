@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6850-7DB5-822E-49EB
+// uses-cert: stamp-file GOLD 2345-7EB0-8C36-F343
 /// @file
 /// Limits of the maintenance password accepted over BLE.
 #pragma once
@@ -89,6 +89,18 @@ constexpr std::size_t kRecordMinimumBytes = kRecordHeaderBytes + kSrpSaltBytes +
 constexpr std::size_t kRecordMaxBytes =
     kRecordMinimumBytes + kRecordIterationsBytes + kSrpVerifierMaxBytes;
 
+/// Bytes read for the stored record. More than the largest known record, so
+/// that a longer one of a newer version is still recognised by its version.
+constexpr std::size_t kRecordReadBytes = 1024;
+
+static_assert(kRecordReadBytes > kRecordMaxBytes);
+
+/// Name of the health member that tells what is wrong with the record.
+constexpr char kRecordHealthName[] = "ble_record";
+
+/// Value of that member when a newer firmware wrote the record.
+constexpr char kRecordHealthNewer[] = "\"newer_record\"";
+
 /// Failed maintenance sessions tolerated before the channel starts to wait.
 constexpr std::uint32_t kBleFailuresBeforeWait = 5;
 
@@ -98,16 +110,24 @@ constexpr core::Delay<core::ms> kBleBaseWait{60000};
 /// Longest wait the channel imposes after repeated failures (60 min).
 constexpr core::Delay<core::ms> kBleMaxWait{3600000};
 
-/// Window after a power-on boot in which a corrupt password record may be
-/// replaced (2 min): the time to reach the board after plugging it in.
+/// Window after a power-on boot in which a password record that is corrupt or
+/// of a newer version may be replaced (2 min): the time to reach the board
+/// after plugging it in.
 constexpr core::Delay<core::ms> kRecoveryWindow{120000};
 
 /// How often a closed BLE looks again for a password (10 s), so that setting
 /// the password over Wi-Fi opens it without a restart.
 constexpr core::Delay<core::ms> kBleRecheck{10000};
 
-/// Checks in a row that find the record gone or corrupt before a BLE that is
-/// running is closed. One miss may be a passing fault.
+/// Wait before the first new attempt to bring up a BLE stack that failed to
+/// start or to advertise (1 s); it doubles after each further failure.
+constexpr core::Delay<core::ms> kBleRetryBaseWait{1000};
+
+/// Longest wait between two attempts to bring up a failed BLE stack (30 s).
+constexpr core::Delay<core::ms> kBleRetryMaxWait{30000};
+
+/// Checks in a row that find the record gone, corrupt or newer before a BLE
+/// that is running is closed. One miss may be a passing fault.
 constexpr std::uint32_t kBleMissesBeforeClose = 2;
 
 /// Advertising interval when the channel is off: it does not advertise.

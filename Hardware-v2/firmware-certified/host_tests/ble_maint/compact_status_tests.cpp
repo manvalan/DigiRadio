@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 94DF-A2A4-725B-0E75
+// uses-cert: stamp-file GOLD F0BD-E628-B226-813E
 /// @file
 /// Host tests of the compact BLE status: its members, its bound and the
 /// endpoint the BLE status command reaches.
@@ -86,13 +86,14 @@ public:
 };
 
 /// Fixture: the endpoint over the example source.
-// uses-cert: stamp GOLD 5BB6-E4CD-666E-596E
+// uses-cert: stamp GOLD 8E49-5568-AAB0-4F11
 class CompactEndpointFixture : public ::testing::Test {
 protected:
     ExampleSource source_;
     boot::BtStatusCell bt_;
-    ble_maint::CompactStatusEndpoint endpoint_{source_,
-                                               boot::BuildInfo{"fw-1"}, bt_};
+    boot::SafeReturnStatusCell safeReturn_;
+    ble_maint::CompactStatusEndpoint endpoint_{
+        source_, boot::BuildInfo{"fw-1"}, bt_, safeReturn_};
 
     /// The body of a GET of the status.
     // uses-cert: stamp GOLD 29C1-C1BD-2A7A-9FC2
@@ -157,11 +158,13 @@ TEST(CompactStatus, NoLinkGivesANullSignal)
 }
 
 /// The longest status is whole, fits and is as long as the computed bound.
-// uses-cert: stamp GOLD F5B0-D566-1609-68A9
+// uses-cert: stamp GOLD AECA-D544-8171-8333
 TEST(CompactStatus, WorstCaseFitsTheLimit)
 {
     const std::string huge(ble_maint_test::kHugeFirmwareChars, 'x');
-    const auto text = renderCompactStatus(worstReport(), CompactExtras{huge});
+    const auto text = renderCompactStatus(
+        worstReport(),
+        CompactExtras{huge, {}, boot::SafeReturnStatus::MinimalMode});
     RecordProperty("worst_bytes", std::to_string(text.size()));
 
     EXPECT_TRUE(isFlatJsonObject(text)) << text;
@@ -273,6 +276,19 @@ TEST_F(CompactEndpointFixture, GetAnswersTheCompactStatus)
     EXPECT_EQ(response.body, renderCompactStatus(exampleReport(),
                                                  CompactExtras{"fw-1"}));
     EXPECT_TRUE(isFlatJsonObject(response.body));
+}
+
+/// A failed return and the minimal mode are told over the BLE.
+// uses-cert: stamp GOLD CF2D-B040-9638-B943
+TEST_F(CompactEndpointFixture, RecoveryIsShownWhenItFailed)
+{
+    safeReturn_.set(boot::SafeReturnStatus::Failed);
+    const auto failed = endpoint_.handle({boot::HttpMethod::Get, {}, {}});
+    safeReturn_.set(boot::SafeReturnStatus::MinimalMode);
+    const auto minimal = endpoint_.handle({boot::HttpMethod::Get, {}, {}});
+
+    EXPECT_TRUE(holds(failed.body, R"("c":"-","rec":"failed"})"));
+    EXPECT_TRUE(holds(minimal.body, R"("c":"-","rec":"minimal"})"));
 }
 
 /// The status is read-only: a POST is not served.
