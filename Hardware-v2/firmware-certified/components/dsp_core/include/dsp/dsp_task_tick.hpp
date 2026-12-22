@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9E22-63C3-A812-A7B3
+// uses-cert: stamp-file GOLD 7B4E-C285-95A8-914A
 /// @file
 /// One period of the DSP task: the service step, the mailbox and the
 /// published status.
@@ -12,11 +12,13 @@
 #include "dsp/dsp_clock.hpp"
 #include "dsp/dsp_error.hpp"
 #include "dsp/dsp_service.hpp"
+#include "dsp/path_controls.hpp"
+#include "dsp/sound_controls.hpp"
 
 namespace dsp {
 
 /// What the tick uses. All of them must outlive it.
-// uses-cert: stamp GOLD 09D4-3661-35AB-005E
+// uses-cert: stamp GOLD EB0C-5586-1159-A864
 struct DspTaskPorts {
     /// Brings the chip up and tells where it stands.
     DspService& service;
@@ -28,10 +30,14 @@ struct DspTaskPorts {
     AudioSnapshot& snapshot;
     /// Time of each step and status.
     const IDspClock& clock;
+    /// Sound commands of the running program.
+    SoundControls& sound;
+    /// Path and output commands of the running program.
+    PathControls& paths;
 };
 
 /// Runs in the task that owns the SPI bus, every kDspServicePeriod.
-// uses-cert: stamp GOLD EA08-F515-3BD5-A25B
+// uses-cert: stamp GOLD 7A89-2AC1-ADC9-3B09
 class DspTaskTick {
 public:
     /// Touches nothing until the first tick.

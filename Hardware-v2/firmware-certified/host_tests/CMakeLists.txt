@@ -606,7 +606,10 @@ add_library(dsp_core
   ../components/dsp_core/src/gpio_dsp_pins.cpp
   ../components/dsp_core/src/healthy_read.cpp
   ../components/dsp_core/src/i2s_option.cpp
+  ../components/dsp_core/src/output_mute.cpp
+  ../components/dsp_core/src/path_controls.cpp
   ../components/dsp_core/src/platform_errors.cpp
+  ../components/dsp_core/src/sound_controls.cpp
   ../components/dsp_core/src/program_image.cpp
   ../components/dsp_core/src/program_loader.cpp
   ../components/dsp_core/src/rails_analog_power.cpp
@@ -642,6 +645,7 @@ add_executable(dsp_core_tests
   dsp_core/healthy_read_tests.cpp
   dsp_core/i2s_option_tests.cpp
   dsp_core/platform_adapters_tests.cpp
+  dsp_core/sound_command_tests.cpp
   dsp_core/program_image_tests.cpp
   dsp_core/program_loader_tests.cpp
   dsp_core/safeload_tests.cpp

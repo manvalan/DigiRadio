@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CDD3-E587-656C-B290
+// uses-cert: stamp-file GOLD C122-7AEA-F7A2-3579
 /// @file
 /// One period of the DSP task.
 
@@ -14,10 +14,14 @@ namespace dsp {
 namespace {
 
 /// Carries out each kind of command on the controls.
-// uses-cert: stamp GOLD 2ADA-63FF-01CE-AC12
+// uses-cert: stamp GOLD E3C8-2D64-76B5-23D0
 struct CommandRunner {
     /// The controls of the running program.
     AudioControls& controls;
+    /// The sound of the running program.
+    SoundControls& sound;
+    /// The paths of the running program.
+    PathControls& paths;
 
     /// Ramps the volume.
     // uses-cert: stamp GOLD C49F-BD42-6374-6058
@@ -47,6 +51,20 @@ struct CommandRunner {
     {
         return controls.routeTo(wanted.source);
     }
+
+    /// Changes the sound.
+    // uses-cert: stamp GOLD B462-D750-C2CB-A31E
+    std::expected<void, DspError> operator()(const SoundCommand& wanted) const
+    {
+        return sound.run(wanted);
+    }
+
+    /// Changes a path.
+    // uses-cert: stamp GOLD E6EE-0B7E-E188-3F9E
+    std::expected<void, DspError> operator()(const PathCommand& wanted) const
+    {
+        return paths.run(wanted);
+    }
 };
 
 }  // namespace
@@ -71,15 +89,16 @@ void DspTaskTick::tick()
 }
 
 /// Carries out the oldest command, reads the chip again and answers.
-// uses-cert: stamp GOLD 303B-1806-8099-AC84
+// uses-cert: stamp GOLD 287A-E917-7CCA-7A7A
 void DspTaskTick::serveOne()
 {
     const auto next = ports_.mailbox.takeNext();
     if (!next) {
         return;
     }
-    const auto outcome =
-        std::visit(CommandRunner{ports_.controls}, next->command);
+    const auto outcome = std::visit(
+        CommandRunner{ports_.controls, ports_.sound, ports_.paths},
+        next->command);
     audio_ = ports_.controls.settings();
     publish();
     ports_.mailbox.complete(next->ticket, outcome);
