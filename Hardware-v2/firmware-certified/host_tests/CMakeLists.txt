@@ -959,6 +959,9 @@ add_library(radio_core
   ../components/radio_core/src/dab_signal.cpp
   ../components/radio_core/src/dab_service_list.cpp
   ../components/radio_core/src/dab_events.cpp
+  ../components/radio_core/src/dab_linking.cpp
+  ../components/radio_core/src/dab_link_store.cpp
+  ../components/radio_core/src/dab_link_reader.cpp
   ../components/radio_core/src/fm_frequency.cpp
   ../components/radio_core/src/fm_command.cpp
   ../components/radio_core/src/fm_signal.cpp
@@ -1077,6 +1080,11 @@ add_executable(dab_events_tests radio_core/dab_events_tests.cpp)
 target_include_directories(dab_events_tests PRIVATE radio_core)
 target_link_libraries(dab_events_tests PRIVATE radio_core GTest::gtest_main)
 add_test(NAME dab_events_tests COMMAND dab_events_tests)
+
+add_executable(dab_linking_tests radio_core/dab_linking_tests.cpp)
+target_include_directories(dab_linking_tests PRIVATE radio_core)
+target_link_libraries(dab_linking_tests PRIVATE radio_core GTest::gtest_main)
+add_test(NAME dab_linking_tests COMMAND dab_linking_tests)
 
 add_executable(dab_service_list_tests radio_core/dab_service_list_tests.cpp)
 target_include_directories(dab_service_list_tests PRIVATE radio_core)
