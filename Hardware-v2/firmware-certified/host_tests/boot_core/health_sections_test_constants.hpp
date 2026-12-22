@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C1A7-1FA9-D2F5-EE6F
+// uses-cert: stamp-file GOLD FEF8-37A4-5FBD-8C3E
 /// @file
 /// Values used only by the tests of the health sections.
 #pragma once
@@ -9,7 +9,7 @@ namespace boot_test {
 constexpr char kSectionsFirmware[] = "digiradio-v2";
 
 /// Name of the first sample section.
-constexpr char kFirstSection[] = "radio";
+constexpr char kFirstSection[] = "tuner";
 
 /// Name of the second sample section.
 constexpr char kSecondSection[] = "dsp";
@@ -25,5 +25,9 @@ constexpr char kStringValue[] = "\"idle\"";
 
 /// Sample section value: a literal.
 constexpr char kLiteralValue[] = "true";
+
+/// A card with nested members and a quote inside a text.
+constexpr char kNestedCard[] =
+    R"({"outer":{"inner":true},"text":"a\":{b"})";
 
 }  // namespace boot_test

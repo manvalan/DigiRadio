@@ -15,6 +15,14 @@ add_library(core
   ../components/core/src/identity.cpp
   ../components/core/src/firmware_version.cpp
   ../components/core/src/crc32.cpp
+  ../components/core/src/json/token.cpp
+  ../components/core/src/json/number.cpp
+  ../components/core/src/json/recognize.cpp
+  ../components/core/src/json/utf8.cpp
+  ../components/core/src/json/escape.cpp
+  ../components/core/src/json/string.cpp
+  ../components/core/src/json/value_scanner.cpp
+  ../components/core/src/json/names.cpp
   ../components/core/src/little_endian.cpp
   ../components/core/src/eq_stage.cpp
   ../components/core/src/sound_profile.cpp)
@@ -76,6 +84,12 @@ target_link_libraries(flash_map_tests PRIVATE core GTest::gtest_main)
 target_compile_definitions(flash_map_tests PRIVATE
   PARTITIONS_CSV="${CMAKE_CURRENT_SOURCE_DIR}/../partitions.csv")
 add_test(NAME flash_map_tests COMMAND flash_map_tests)
+
+add_executable(json_tests core/json_scalar_tests.cpp
+  core/json_string_tests.cpp core/json_container_tests.cpp
+  core/json_duplicate_tests.cpp)
+target_link_libraries(json_tests PRIVATE core GTest::gtest_main)
+add_test(NAME json_tests COMMAND json_tests)
 
 add_library(boot_core
   ../components/boot_core/src/safe_image_scanner.cpp
@@ -1567,6 +1581,16 @@ target_include_directories(analog_control_tests PRIVATE platform_core)
 target_link_libraries(analog_control_tests PRIVATE power_core GTest::gtest_main)
 add_test(NAME analog_control_tests COMMAND analog_control_tests)
 
+# The link seam that pauses a task just before it takes the lock of the gate.
+add_executable(analog_control_lock_tests
+  power_core/analog_control_lock_tests.cpp)
+target_include_directories(analog_control_lock_tests PRIVATE platform_core)
+target_link_libraries(analog_control_lock_tests PRIVATE power_core
+  GTest::gtest_main)
+target_link_options(analog_control_lock_tests PRIVATE
+  -Wl,--wrap=pthread_mutex_lock)
+add_test(NAME analog_control_lock_tests COMMAND analog_control_lock_tests)
+
 add_executable(command_dispatcher_tests commands/command_dispatcher_tests.cpp)
 target_include_directories(command_dispatcher_tests PRIVATE platform_core
   power_core)
@@ -1692,6 +1716,14 @@ add_test(NAME analog_gate_view_tests COMMAND analog_gate_view_tests)
 add_executable(health_sections_tests boot_core/health_sections_tests.cpp)
 target_link_libraries(health_sections_tests PRIVATE net_api GTest::gtest_main)
 add_test(NAME health_sections_tests COMMAND health_sections_tests)
+
+add_executable(health_section_names_tests
+  boot_core/health_section_names_tests.cpp)
+target_link_libraries(health_section_names_tests PRIVATE net_api
+  GTest::gtest_main)
+add_test(NAME health_section_names_tests
+  COMMAND health_section_names_tests)
+
 add_executable(station_codec_tests net_api/station_codec_tests.cpp)
 target_link_libraries(station_codec_tests PRIVATE net_api GTest::gtest_main)
 add_test(NAME station_codec_tests COMMAND station_codec_tests)
