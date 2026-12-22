@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D51E-391F-EDED-60D7
+// uses-cert: stamp-file GOLD 95CF-9316-F3D5-AE0C
 /// @file
 /// Waits and reply layout of the boot of the Si4684 (AN649 and the legacy
 /// driver). Nothing else in the boot code holds a number.
@@ -14,6 +14,9 @@ namespace radio {
 /// Levels of the RSTB line: low holds the chip in reset.
 constexpr std::uint8_t kRstbAsserted = 0;
 constexpr std::uint8_t kRstbReleased = 1;
+
+/// Level of the SMODE line that selects SPI.
+constexpr std::uint8_t kSmodeSpi = 0;
 
 /// Time RSTB stays low.
 constexpr std::uint32_t kResetLowMs = 5;

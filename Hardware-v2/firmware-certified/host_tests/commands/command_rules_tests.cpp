@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5CE3-87A1-7EC2-CE62
+// uses-cert: stamp-file GOLD 6628-8E94-D14C-8BA6
 /// @file
 /// Host tests of the command registry: every command on every channel.
 
@@ -51,6 +51,12 @@ constexpr std::array<ExpectedVerdicts, commands::kCommandCount> kExpected{{
     {CommandId::AnalogAutoOn, Verdict::Allowed, Verdict::Denied},
     {CommandId::AnalogAutoOff, Verdict::Allowed, Verdict::Allowed},
     {CommandId::BatteryFittedSet, Verdict::Allowed, Verdict::Denied},
+    {CommandId::DspEepromRead, Verdict::Allowed, Verdict::Denied},
+    {CommandId::BoardOptionWrite, Verdict::Allowed, Verdict::Denied},
+    {CommandId::DspEepromWrite, Verdict::Allowed, Verdict::Denied},
+    {CommandId::BridgeOpen, Verdict::Allowed, Verdict::Denied},
+    {CommandId::BridgeOpenProgram, Verdict::Allowed, Verdict::Denied},
+    {CommandId::BridgeClose, Verdict::Allowed, Verdict::Denied},
     {CommandId::NetworkRead, Verdict::Allowed, Verdict::Denied},
     {CommandId::WifiForget, Verdict::Allowed, Verdict::Denied},
     {CommandId::SystemRead, Verdict::Allowed, Verdict::Denied},
@@ -60,23 +66,22 @@ constexpr std::array<ExpectedVerdicts, commands::kCommandCount> kExpected{{
     {CommandId::RadioCalibrate, Verdict::Allowed, Verdict::Denied},
     {CommandId::DspRead, Verdict::Allowed, Verdict::Denied},
     {CommandId::DspWrite, Verdict::Allowed, Verdict::Denied},
-    {CommandId::DspProgramWrite, Verdict::Allowed, Verdict::Denied},
-    {CommandId::DspBridge, Verdict::Allowed, Verdict::Denied},
-    {CommandId::BoardOptionWrite, Verdict::Allowed, Verdict::Denied},
     {CommandId::BluetoothRead, Verdict::Allowed, Verdict::Denied},
     {CommandId::BluetoothControl, Verdict::Allowed, Verdict::Denied},
 }};
 
 /// True when the side effect writes, erases or confirms an image or a memory,
-/// which the product never admits over BLE. Configuration and restart
-/// commands are not writing in this sense: the product admits them on purpose.
-// uses-cert: stamp GOLD 1E05-F4D6-F60F-1ADB
+/// or opens the DSP bridge, which the product never admits over BLE.
+/// Configuration and restart commands are not writing in this sense: the
+/// product admits them on purpose.
+// uses-cert: stamp GOLD 44A0-6FD3-3145-A09A
 bool isWriting(SideEffect effect)
 {
     return effect == SideEffect::ImageWrite
         || effect == SideEffect::ImageConfirm
         || effect == SideEffect::Erase
-        || effect == SideEffect::MemoryWrite;
+        || effect == SideEffect::MemoryWrite
+        || effect == SideEffect::DspDebug;
 }
 
 /// The first command id beyond the enumeration.
@@ -230,6 +235,18 @@ TEST(CommandRules, BatteryFittedIsAStoredSettingSetOverHttpOnly)
     EXPECT_EQ(effectOf(CommandId::BatteryFittedSet), SideEffect::ConfigWrite);
 }
 
+// The chapter 5 commands change the board, U14 or the DSP: HTTP only.
+// uses-cert: stamp GOLD 9E4E-EFB5-14A2-5673
+TEST(CommandRules, DspAndBoardCommandsRecordWhatTheyChange)
+{
+    EXPECT_EQ(effectOf(CommandId::BoardOptionWrite), SideEffect::ConfigWrite);
+    EXPECT_EQ(effectOf(CommandId::DspEepromRead), SideEffect::AudioControl);
+    EXPECT_EQ(effectOf(CommandId::DspEepromWrite), SideEffect::MemoryWrite);
+    EXPECT_EQ(effectOf(CommandId::BridgeOpen), SideEffect::DspDebug);
+    EXPECT_EQ(effectOf(CommandId::BridgeOpenProgram), SideEffect::DspDebug);
+    EXPECT_EQ(effectOf(CommandId::BridgeClose), SideEffect::DspDebug);
+}
+
 namespace {
 
 /// One command of the extended routes and what the table says it changes.
@@ -252,19 +269,16 @@ constexpr std::array kRouteCommands{
     ExpectedEffect{CommandId::RadioCalibrate, SideEffect::ConfigWrite},
     ExpectedEffect{CommandId::DspRead, SideEffect::ReadOnly},
     ExpectedEffect{CommandId::DspWrite, SideEffect::AudioControl},
-    ExpectedEffect{CommandId::DspProgramWrite, SideEffect::MemoryWrite},
-    ExpectedEffect{CommandId::DspBridge, SideEffect::MemoryWrite},
-    ExpectedEffect{CommandId::BoardOptionWrite, SideEffect::ConfigWrite},
     ExpectedEffect{CommandId::BluetoothRead, SideEffect::ReadOnly},
     ExpectedEffect{CommandId::BluetoothControl, SideEffect::ConfigWrite}};
 
 }  // namespace
 
-// uses-cert: stamp GOLD 35DB-CE53-2F81-F7FC
+// uses-cert: stamp GOLD 4B84-E482-D986-278D
 TEST(CommandRules, TheExtendedRouteCommandsFollowTheTableInOrder)
 {
     std::size_t index =
-        static_cast<std::size_t>(CommandId::BatteryFittedSet);
+        static_cast<std::size_t>(CommandId::BridgeClose);
     for (const ExpectedEffect& expected : kRouteCommands) {
         ++index;
         EXPECT_EQ(commands::kCommandTable.at(index).id, expected.id);

@@ -1,20 +1,19 @@
-// uses-cert: stamp-file GOLD 824D-FDF7-8C0E-F9A1
+// uses-cert: stamp-file GOLD AEDE-0BA0-B834-52D8
 /// @file
 /// One command for the DSP task, from submit to answer.
 
 #include "dsp_ports/command_call.hpp"
 
-#include "dsp_ports/dsp_ports_constants.hpp"
-
 namespace dsp_ports {
 
-// uses-cert: stamp GOLD 3422-D3C1-5A6B-D36F
+// uses-cert: stamp GOLD CF88-F73D-7F86-9C73
 std::expected<void, dsp::DspError> carryOut(
-    dsp::AudioMailbox& mailbox, dsp::AudioCommand command)
+    dsp::AudioMailbox& mailbox, dsp::AudioCommand command,
+    std::chrono::milliseconds timeout)
 {
     return mailbox.submit(command).and_then(
-        [&mailbox](dsp::AudioMailbox::Ticket ticket) {
-            return mailbox.awaitResult(ticket, kCommandTimeout);
+        [&mailbox, timeout](dsp::AudioMailbox::Ticket ticket) {
+            return mailbox.awaitResult(ticket, timeout);
         });
 }
 

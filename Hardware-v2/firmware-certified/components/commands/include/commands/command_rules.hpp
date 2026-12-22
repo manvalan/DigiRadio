@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DEB2-61F8-C9D3-38C3
+// uses-cert: stamp-file GOLD E2F7-6657-3B18-95F1
 /// @file
 /// Command registry: which command may arrive over which channel.
 #pragma once
@@ -56,6 +56,19 @@ enum class CommandId : std::uint8_t {
     AnalogAutoOff,
     /// Stores whether a battery is fitted.
     BatteryFittedSet,
+    /// Reads and compares the self boot EEPROM of the DSP; it writes nothing
+    /// there, but the audio stops while it runs.
+    DspEepromRead,
+    /// Stores an option of the board; it applies from the next boot.
+    BoardOptionWrite,
+    /// Writes the self boot EEPROM of the DSP.
+    DspEepromWrite,
+    /// Opens the DSP bridge to parameters: reads, and writes of data memory.
+    BridgeOpen,
+    /// Opens the DSP bridge to the whole program, registers included.
+    BridgeOpenProgram,
+    /// Closes the DSP bridge.
+    BridgeClose,
     /// Reports the network and the networks seen. Read-only.
     NetworkRead,
     /// Forgets the stored Wi-Fi credentials.
@@ -74,13 +87,6 @@ enum class CommandId : std::uint8_t {
     DspRead,
     /// Changes DSP parameters and functions.
     DspWrite,
-    /// Stores or erases a DSP program.
-    DspProgramWrite,
-    /// Opens or closes the SigmaStudio bridge, which can write the DSP
-    /// and its memories.
-    DspBridge,
-    /// Stores a board option.
-    BoardOptionWrite,
     /// Reports the Bluetooth module and its devices. Read-only.
     BluetoothRead,
     /// Drives the Bluetooth module and its saved settings.
@@ -124,6 +130,8 @@ enum class SideEffect : std::uint8_t {
     AudioControl,
     /// Switches the power of the analog domain.
     AnalogPower,
+    /// Opens or closes the bridge that lets a PC read and write the DSP.
+    DspDebug,
 };
 
 /// One bit per channel, set when the channel admits the command.
@@ -177,6 +185,12 @@ constexpr std::array<CommandRule, kCommandCount> kCommandTable{{
     {CommandId::AnalogAutoOn, kHttpOnly, SideEffect::ConfigWrite},
     {CommandId::AnalogAutoOff, kBothChannels, SideEffect::ConfigWrite},
     {CommandId::BatteryFittedSet, kHttpOnly, SideEffect::ConfigWrite},
+    {CommandId::DspEepromRead, kHttpOnly, SideEffect::AudioControl},
+    {CommandId::BoardOptionWrite, kHttpOnly, SideEffect::ConfigWrite},
+    {CommandId::DspEepromWrite, kHttpOnly, SideEffect::MemoryWrite},
+    {CommandId::BridgeOpen, kHttpOnly, SideEffect::DspDebug},
+    {CommandId::BridgeOpenProgram, kHttpOnly, SideEffect::DspDebug},
+    {CommandId::BridgeClose, kHttpOnly, SideEffect::DspDebug},
     {CommandId::NetworkRead, kHttpOnly, SideEffect::ReadOnly},
     {CommandId::WifiForget, kHttpOnly, SideEffect::ConfigWrite},
     {CommandId::SystemRead, kHttpOnly, SideEffect::ReadOnly},
@@ -186,9 +200,6 @@ constexpr std::array<CommandRule, kCommandCount> kCommandTable{{
     {CommandId::RadioCalibrate, kHttpOnly, SideEffect::ConfigWrite},
     {CommandId::DspRead, kHttpOnly, SideEffect::ReadOnly},
     {CommandId::DspWrite, kHttpOnly, SideEffect::AudioControl},
-    {CommandId::DspProgramWrite, kHttpOnly, SideEffect::MemoryWrite},
-    {CommandId::DspBridge, kHttpOnly, SideEffect::MemoryWrite},
-    {CommandId::BoardOptionWrite, kHttpOnly, SideEffect::ConfigWrite},
     {CommandId::BluetoothRead, kHttpOnly, SideEffect::ReadOnly},
     {CommandId::BluetoothControl, kHttpOnly, SideEffect::ConfigWrite},
 }};
@@ -246,6 +257,22 @@ static_assert(allows(CommandId::WriteEeprom, Channel::Ble) == Verdict::Denied,
 static_assert(allows(CommandId::WriteExternalFlash, Channel::Ble)
                   == Verdict::Denied,
               "WriteExternalFlash must not be admitted over BLE");
+static_assert(allows(CommandId::DspEepromRead, Channel::Ble)
+                  == Verdict::Denied,
+              "DspEepromRead must not be admitted over BLE");
+static_assert(allows(CommandId::BoardOptionWrite, Channel::Ble)
+                  == Verdict::Denied,
+              "BoardOptionWrite must not be admitted over BLE");
+static_assert(allows(CommandId::DspEepromWrite, Channel::Ble)
+                  == Verdict::Denied,
+              "DspEepromWrite must not be admitted over BLE");
+static_assert(allows(CommandId::BridgeOpen, Channel::Ble) == Verdict::Denied,
+              "BridgeOpen must not be admitted over BLE");
+static_assert(allows(CommandId::BridgeOpenProgram, Channel::Ble)
+                  == Verdict::Denied,
+              "BridgeOpenProgram must not be admitted over BLE");
+static_assert(allows(CommandId::BridgeClose, Channel::Ble) == Verdict::Denied,
+              "BridgeClose must not be admitted over BLE");
 static_assert(allows(CommandId::RadioRead, Channel::Ble) == Verdict::Denied,
               "RadioRead must not be admitted over BLE");
 static_assert(allows(CommandId::RadioControl, Channel::Ble)
