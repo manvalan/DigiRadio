@@ -1,15 +1,17 @@
-// uses-cert: stamp-file GOLD CB0D-81F2-6660-DE94
+// uses-cert: stamp-file GOLD 40B5-763D-25E5-CF17
 /// @file
 /// Countdown to standby, with a fade out at its end.
 #pragma once
 
 #include <cstdint>
 #include <optional>
+#include <variant>
 
 #include "core/bounded.hpp"
 #include "core/point.hpp"
 #include "core/units.hpp"
 #include "svc/sleep_constants.hpp"
+#include "svc/sleep_fade.hpp"
 
 namespace svc {
 
@@ -25,21 +27,34 @@ struct SleepRange {
 /// Length of a sleep.
 using SleepMinutes = core::Bounded<core::Delay<minute>, SleepRange>;
 
-/// What the radio has to do for the sleep.
-enum class SleepAction : std::uint8_t { Nothing, FadeOut, Standby };
-
-/// The action of one tick and its volume change, 0 dB or negative.
-// uses-cert: stamp GOLD 4CA5-7FC5-395A-B6CF
-struct SleepStep {
-    SleepAction action;
-    core::Level<core::dB> attenuation;
-
-    /// Same action and attenuation.
-    bool operator==(const SleepStep&) const = default;
+/// Nothing to do on this tick.
+// uses-cert: stamp GOLD C9AF-BD75-70C0-ED30
+struct NoStep {
+    /// There is only one.
+    bool operator==(const NoStep&) const = default;
 };
 
+/// The volume has to be that far down the fade out.
+// uses-cert: stamp GOLD 80E9-6E02-480D-C887
+struct FadeStep {
+    FadeProgress progress;
+
+    /// Same progress.
+    bool operator==(const FadeStep&) const = default;
+};
+
+/// The time is up.
+// uses-cert: stamp GOLD DDA4-F373-C9F4-0B69
+struct StandbyStep {
+    /// There is only one.
+    bool operator==(const StandbyStep&) const = default;
+};
+
+/// What one tick asks for.
+using SleepStep = std::variant<NoStep, FadeStep, StandbyStep>;
+
 /// Counts down to standby on the monotonic clock.
-// uses-cert: stamp GOLD 4143-4F57-ADFD-734C
+// uses-cert: stamp GOLD F445-3E70-7138-F383
 class SleepTimer {
 public:
     /// Starts, or restarts, a sleep.
@@ -55,6 +70,10 @@ public:
     /// Whether a sleep is running.
     [[nodiscard]] bool active() const noexcept;
 
+    /// The time left of the running sleep, never below zero.
+    [[nodiscard]] std::optional<core::Delay<core::ms>> remaining(
+        core::Instant<core::ms> now) const;
+
 private:
     /// A running sleep.
     // uses-cert: stamp GOLD 50FA-9984-0E80-7674
@@ -62,6 +81,11 @@ private:
         core::Instant<core::ms> start;
         core::Delay<core::ms> duration;
     };
+
+    /// The time left of that sleep; an instant before its start counts as
+    /// the start.
+    [[nodiscard]] static core::Delay<core::ms> timeLeft(
+        const Countdown& countdown, core::Instant<core::ms> now);
 
     /// The step while time is left: the fade out in the last part.
     [[nodiscard]] static SleepStep stepBeforeEnd(
