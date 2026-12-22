@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8D23-50AA-665E-C787
+// uses-cert: stamp-file GOLD D87F-FF66-8901-43A1
 /// @file
 /// The charge keeper, the power monitor and the analog control, built once
 /// the start knows how the charger start-up ended.
@@ -10,7 +10,7 @@
 
 namespace composition {
 
-// uses-cert: stamp GOLD 85B7-B532-B9D3-E8A2
+// uses-cert: stamp GOLD BEBD-3915-6430-BE8F
 PowerRuntime::PowerRuntime(const PowerParts& parts,
                            power::BootPresetLatch& latch,
                            const StartFacts& facts) noexcept
@@ -27,6 +27,7 @@ PowerRuntime::PowerRuntime(const PowerParts& parts,
                                         .guard = facts.guard,
                                         .preset = latch})
 {
+    monitor.observe(facts.observers);
 }
 
 // uses-cert: stamp GOLD DD90-4B0F-B6A5-1FB9

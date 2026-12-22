@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 11AF-EA9D-0C73-F60F
+// uses-cert: stamp-file GOLD D9FA-C105-EE20-674C
 /// @file
 /// Construction of the boot path groups, in dependency order, and the start
 /// of the boot once every group exists.
@@ -15,6 +15,7 @@
 #include "boot/wifi_roam_constants.hpp"
 #include "boot_shell/nvs_namespaces.hpp"
 #include "firmware_constants.hpp"
+#include "diag_wiring.hpp"
 #include "radio_wiring.hpp"
 #include "services_constants.hpp"
 
@@ -399,19 +400,18 @@ void openI2cBus(BusSide& bus)
 /// Opens the bus, reads which checks the declared battery needs, runs the
 /// platform steps and registers their checks. A refused registration makes
 /// the peripheral summary fail; the boot goes on.
-// uses-cert: stamp GOLD A238-F159-9403-5434
+// uses-cert: stamp GOLD 8495-36A8-7EEC-6868
 void runPlatformSteps(Board& board)
 {
     openI2cBus(board.base.platform.bus);
     Diagnostics& diagnostics = board.diagnostics;
-    diagnostics.peripherals.start(board.services.power.fitment.fitted());
+    const power::BatteryFitted fitted = board.services.power.fitment.fitted();
+    diagnostics.peripherals.start(fitted);
     diagnostics.platformSteps.run();
-    static_cast<void>(diagnostics.peripherals.add(
-        diag::PeripheralCheck::Charger, diagnostics.platformChecks.charger));
-    static_cast<void>(diagnostics.peripherals.add(
-        diag::PeripheralCheck::Eui64, diagnostics.platformChecks.eui64));
-    static_cast<void>(diagnostics.peripherals.add(
-        diag::PeripheralCheck::AnalogGate, diagnostics.analogGate));
+    diagnostics.power.emplace(fitted);
+    diagnostics.power->charger.onSafeConfig(
+        diagnostics.platformSteps.startup(), board.base.link.clock.now());
+    registerPeripheralChecks(diagnostics);
 }
 
 /// Builds the power side from the outcome of the charger start-up, then
@@ -419,7 +419,7 @@ void runPlatformSteps(Board& board)
 /// boot server, which the start order started. The guard let the boot
 /// continue.
 /// The alert line is made an input first: R11 pulls it up.
-// uses-cert: stamp GOLD 7CF1-7034-2B27-B1A8
+// uses-cert: stamp GOLD 48A5-26CE-D133-7514
 void startServices(Board& board)
 {
     static_cast<void>(board.base.platform.charge.alertPin.releaseToHighZ());
@@ -427,7 +427,9 @@ void startServices(Board& board)
     services.power.side.start(composition::StartFacts{
         .charge = power::ChargeSafety::fromBoot(
             board.diagnostics.platformSteps.startup()),
-        .guard = boot::GuardAction::ContinueBoot});
+        .guard = boot::GuardAction::ContinueBoot,
+        .observers = {&board.diagnostics.power->observers,
+                      &board.diagnostics.power->gauge}});
     static_cast<void>(services.task.start());
     static_cast<void>(services.api.longWork.worker.start());
     static_cast<void>(services.api.server.start());

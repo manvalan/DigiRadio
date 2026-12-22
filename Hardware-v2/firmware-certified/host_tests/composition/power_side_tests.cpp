@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F704-09E9-72CD-AF4D
+// uses-cert: stamp-file GOLD 2657-5EB7-5E83-9B09
 /// @file
 /// Host tests of the power side that the start completes: nothing runs
 /// before start(), an unsafe start-up keeps the domain off, a safe one lets
@@ -119,6 +119,36 @@ TEST(PowerSide, TickReadsTheChargerAfterStart)
     rig.side.start(kSafeStart);
     rig.side.tick(kStart);
     EXPECT_FALSE(rig.chargerBus.reads().empty());
+}
+
+/// Counts the charger readings it is told.
+// uses-cert: stamp GOLD C853-ED70-D232-6252
+class ChargerReadings final : public power::IChargerObserver {
+public:
+    /// Readings told so far.
+    int count = 0;
+
+    // uses-cert: stamp GOLD FB37-0414-E50B-5CE1
+    void onStatus(
+        const platform::PlatformResult<power::ChargerStatus>& /*status*/,
+        std::uint32_t /*nowMs*/) override
+    {
+        ++count;
+    }
+};
+
+// uses-cert: stamp GOLD 151C-C636-E029-A47D
+TEST(PowerSide, TheObserversOfTheStartAreToldTheChargerReadings)
+{
+    SideRig rig;
+    ChargerReadings readings;
+    composition::StartFacts facts = kSafeStart;
+    facts.observers.charger = &readings;
+
+    rig.side.start(facts);
+    rig.side.tick(kStart);
+
+    EXPECT_EQ(readings.count, 1);
 }
 
 // uses-cert: stamp GOLD CAB8-7041-ED7F-BA43

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0091-0778-BF7E-B9AB
+// uses-cert: stamp-file GOLD 439F-3C70-FA54-9EA1
 /// @file
 /// Parts of the board that the start steps feed: the members of the health
 /// route the web side owns, and the self-test with the platform steps.
@@ -48,6 +48,10 @@
 #include "boot_shell/idf_deferring_api.hpp"
 #include "net_shell/idf_mdns_api.hpp"
 #include "api/audio_endpoint.hpp"
+#include "diag_board/battery_check.hpp"
+#include "diag_board/charger_check.hpp"
+#include "diag_board/charger_observers.hpp"
+#include "diag_board/gauge_check.hpp"
 #include "audio_wiring.hpp"
 #include "platform_side.hpp"
 #include "power_shell/nvs_analog_preference.hpp"
@@ -91,8 +95,25 @@ struct DiagnosticsParts {
     composition::AppIdentityCache& identity;
 };
 
+/// The checks of the charger, the battery and the gauge, fed by the power
+/// monitor. Built once the start has read the declared battery.
+// uses-cert: stamp GOLD 7D8E-821F-A160-5CE1
+struct PowerChecks {
+    /// Builds the checks for the declaration of this start.
+    explicit PowerChecks(power::BatteryFitted fitted) noexcept;
+
+    /// The charger: safe configuration of this start and last reading.
+    diag::ChargerCheck charger;
+    /// The faults of the battery and of its thermistor.
+    diag::BatteryCheck battery;
+    /// Gives each charger reading to the charger and the battery.
+    diag::ChargerObservers observers;
+    /// The fuel gauge.
+    diag::GaugeCheck gauge;
+};
+
 /// Self-test of the board and the platform steps of the start.
-// uses-cert: stamp GOLD 9491-40CA-88DC-209E
+// uses-cert: stamp GOLD FA68-341D-0065-2820
 struct Diagnostics {
     /// Builds the self-test, the peripherals and the platform steps.
     explicit Diagnostics(const DiagnosticsParts& parts);
@@ -110,6 +131,8 @@ struct Diagnostics {
     composition::PlatformSteps platformSteps;
     /// Whether the start left the analog domain off.
     diag::AnalogGateCheck analogGate;
+    /// The power checks, from the reading of the declared battery on.
+    std::optional<PowerChecks> power;
 };
 
 /// The power stores and the power side: the declared battery, the stored

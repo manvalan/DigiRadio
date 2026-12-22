@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD EF30-B2CA-75E9-E008
+// uses-cert: stamp-file GOLD F9C9-6AC7-76C8-0F49
 /// @file
 /// The charge keeper, the power monitor and the analog control, built once
 /// the start knows how the charger start-up ended.
@@ -11,6 +11,7 @@
 #include "composition/late_analog_control.hpp"
 #include "core/periodic.hpp"
 #include "platform/analog_gate.hpp"
+#include "power/power_observers.hpp"
 #include "power/analog_auto_policy.hpp"
 #include "power/analog_control.hpp"
 #include "power/boot_preset.hpp"
@@ -40,16 +41,19 @@ struct PowerParts {
 };
 
 /// What the start knows when the power side is built.
-// uses-cert: stamp GOLD FF41-C1C2-2953-2872
+// uses-cert: stamp GOLD 350A-1D04-040D-1FA1
 struct StartFacts {
     /// How the charger start-up ended.
     power::ChargeSafety charge;
     /// Verdict of the boot-loop guard.
     boot::GuardAction guard;
+    /// Who is told every reading of the charger and of the gauge: the
+    /// checks of the diagnostics. Nobody by default.
+    power::PowerObservers observers{};
 };
 
 /// The parts that need the outcome of the start-up.
-// uses-cert: stamp GOLD 0798-14A0-6569-DE26
+// uses-cert: stamp GOLD AF48-5317-A07C-81D6
 struct PowerRuntime {
     /// Builds the keeper, the monitor and the control over the parts.
     PowerRuntime(const PowerParts& parts, power::BootPresetLatch& latch,
