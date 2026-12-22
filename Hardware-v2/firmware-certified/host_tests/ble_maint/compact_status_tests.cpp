@@ -1,9 +1,11 @@
-// uses-cert: stamp-file GOLD 4E13-AD61-2C9A-36E1
+// uses-cert: stamp-file GOLD 94DF-A2A4-725B-0E75
 /// @file
 /// Host tests of the compact BLE status: its members, its bound and the
 /// endpoint the BLE status command reaches.
 
+#include <array>
 #include <string>
+#include <utility>
 
 #include <gtest/gtest.h>
 
@@ -84,13 +86,46 @@ public:
 };
 
 /// Fixture: the endpoint over the example source.
-// uses-cert: stamp GOLD 3008-61B1-F451-908A
+// uses-cert: stamp GOLD 5BB6-E4CD-666E-596E
 class CompactEndpointFixture : public ::testing::Test {
 protected:
     ExampleSource source_;
+    boot::BtStatusCell bt_;
     ble_maint::CompactStatusEndpoint endpoint_{source_,
-                                               boot::BuildInfo{"fw-1"}};
+                                               boot::BuildInfo{"fw-1"}, bt_};
+
+    /// The body of a GET of the status.
+    // uses-cert: stamp GOLD 29C1-C1BD-2A7A-9FC2
+    std::string statusBody()
+    {
+        return endpoint_.handle({boot::HttpMethod::Get, {}, {}}).body;
+    }
 };
+
+/// The subsystem members when only the Bluetooth one has the given letter.
+// uses-cert: stamp GOLD B847-2A65-F574-4BED
+std::string subsystemsWithBt(const std::string& letter)
+{
+    return R"("a":"-","d":"-","r":"-","b":")" + letter + R"(","c":"-"})";
+}
+
+/// The letter every status of the Bluetooth module has in the answer.
+constexpr auto kBtLetters =
+    std::to_array<std::pair<boot::BtStatus, const char*>>({
+        {boot::BtStatus::NotStarted, "-"},
+        {boot::BtStatus::AnalogOff, "-"},
+        {boot::BtStatus::Resetting, "N"},
+        {boot::BtStatus::WaitingModule, "N"},
+        {boot::BtStatus::Configuring, "N"},
+        {boot::BtStatus::Ready, "P"},
+        {boot::BtStatus::NoAnswer, "F"},
+        {boot::BtStatus::SettingsNotPersisted, "F"},
+        {boot::BtStatus::SettingsRefused, "F"},
+        {boot::BtStatus::Stopped, "-"},
+    });
+
+static_assert(kBtLetters.size() ==
+              std::to_underlying(boot::BtStatus::Stopped) + 1);
 
 }  // namespace
 
@@ -261,4 +296,36 @@ TEST_F(CompactEndpointFixture, RouterStatusGivesTheCompactStatus)
 
     EXPECT_TRUE(holds(response.body, R"("up":61,)")) << response.body;
     EXPECT_LE(response.body.size(), ble_maint::kBleStatusMaxBytes);
+}
+
+/// Every status of the Bluetooth module gives its letter; the others stay "-".
+// uses-cert: stamp GOLD E60C-A050-D96D-F097
+TEST_F(CompactEndpointFixture, EveryBtStatusHasItsLetter)
+{
+    for (const auto& [status, letter] : kBtLetters) {
+        bt_.set(status);
+
+        EXPECT_TRUE(holds(statusBody(), subsystemsWithBt(letter)))
+            << static_cast<int>(std::to_underlying(status));
+    }
+}
+
+/// The cell is read at every GET, not once.
+// uses-cert: stamp GOLD 1446-E9FB-F564-1AFC
+TEST_F(CompactEndpointFixture, ReadsTheBtCellAtEveryRequest)
+{
+    bt_.set(boot::BtStatus::Ready);
+    EXPECT_TRUE(holds(statusBody(), subsystemsWithBt("P")));
+
+    bt_.set(boot::BtStatus::NoAnswer);
+    EXPECT_TRUE(holds(statusBody(), subsystemsWithBt("F")));
+}
+
+/// A value outside the enumeration is shown as absent.
+// uses-cert: stamp GOLD AC04-34AB-BABF-4318
+TEST_F(CompactEndpointFixture, BtValueOutsideTheEnumIsAbsent)
+{
+    bt_.set(static_cast<boot::BtStatus>(ble_maint_test::kOutOfRangeValue));
+
+    EXPECT_TRUE(holds(statusBody(), subsystemsWithBt("-")));
 }

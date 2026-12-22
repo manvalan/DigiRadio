@@ -96,6 +96,8 @@ add_library(boot_core
   ../components/boot_core/src/periodic_compose.cpp
   ../components/boot_core/src/ota_activity_sink.cpp
   ../components/boot_core/src/ble_status.cpp
+  ../components/boot_core/src/bt_status.cpp
+  ../components/boot_core/src/bt_health_section.cpp
   ../components/boot_core/src/health_render.cpp
   ../components/boot_core/src/health_sections.cpp
   ../components/boot_core/src/json_writer.cpp
@@ -551,6 +553,10 @@ add_test(NAME partitions_match_firmware
 add_executable(ble_status_tests boot_core/ble_status_tests.cpp)
 target_link_libraries(ble_status_tests PRIVATE boot_core GTest::gtest_main)
 add_test(NAME ble_status_tests COMMAND ble_status_tests)
+
+add_executable(bt_status_tests boot_core/bt_status_tests.cpp)
+target_link_libraries(bt_status_tests PRIVATE boot_core GTest::gtest_main)
+add_test(NAME bt_status_tests COMMAND bt_status_tests)
 
 add_executable(roam_policy_tests boot_core/roam_policy_tests.cpp)
 target_include_directories(roam_policy_tests PRIVATE boot_core)
@@ -1146,7 +1152,9 @@ add_test(NAME station_list_tests COMMAND station_list_tests)
 add_library(svc_playback
   ../components/services/src/playback_state.cpp
   ../components/services/src/playback_codec.cpp
-  ../components/services/src/playback_memory.cpp)
+  ../components/services/src/playback_memory.cpp
+  ../components/services/src/last_station_memory.cpp
+  ../components/services/src/playback_resume.cpp)
 target_include_directories(svc_playback PUBLIC ../components/services/include)
 target_link_libraries(svc_playback PUBLIC svc_stations ble_maint)
 
@@ -1165,15 +1173,44 @@ target_link_libraries(playback_memory_tests PRIVATE svc_playback
   GTest::gtest_main)
 add_test(NAME playback_memory_tests COMMAND playback_memory_tests)
 
+add_executable(last_station_memory_tests
+  services/last_station_memory_tests.cpp)
+target_link_libraries(last_station_memory_tests PRIVATE svc_playback
+  GTest::gtest_main)
+add_test(NAME last_station_memory_tests COMMAND last_station_memory_tests)
+
+add_executable(playback_resume_tests services/playback_resume_tests.cpp)
+target_link_libraries(playback_resume_tests PRIVATE svc_playback
+  GTest::gtest_main)
+add_test(NAME playback_resume_tests COMMAND playback_resume_tests)
+
+add_executable(locked_playback_memory_tests
+  services_shell/locked_playback_memory_tests.cpp
+  ../components/services_shell/src/locked_playback_memory.cpp)
+target_include_directories(locked_playback_memory_tests PRIVATE
+  ../components/services_shell/include)
+target_link_libraries(locked_playback_memory_tests PRIVATE svc_playback
+  GTest::gtest_main)
+add_test(NAME locked_playback_memory_tests
+  COMMAND locked_playback_memory_tests)
+
 # Source selection (10.7).
 add_library(svc_source
-  ../components/services/src/source_selector.cpp)
+  ../components/services/src/source_selector.cpp
+  ../components/services/src/output_gate.cpp
+  ../components/services/src/route_keeper.cpp)
 target_include_directories(svc_source PUBLIC ../components/services/include)
 
 add_executable(source_selector_tests services/source_selector_tests.cpp)
 target_link_libraries(source_selector_tests PRIVATE svc_source
-  GTest::gtest_main)
+  svc_playback GTest::gtest_main)
 add_test(NAME source_selector_tests COMMAND source_selector_tests)
+
+add_executable(source_concurrency_tests
+  services/source_concurrency_tests.cpp)
+target_link_libraries(source_concurrency_tests PRIVATE svc_source
+  GTest::gtest_main)
+add_test(NAME source_concurrency_tests COMMAND source_concurrency_tests)
 add_executable(port_fakes_tests net_api/port_fakes_tests.cpp)
 target_link_libraries(port_fakes_tests PRIVATE net_api GTest::gtest_main)
 add_test(NAME port_fakes_tests COMMAND port_fakes_tests)
@@ -1518,3 +1555,8 @@ add_executable(station_tune_endpoint_tests
 target_link_libraries(station_tune_endpoint_tests PRIVATE net_api
   GTest::gtest_main)
 add_test(NAME station_tune_endpoint_tests COMMAND station_tune_endpoint_tests)
+
+add_executable(bt_health_section_tests boot_core/bt_health_section_tests.cpp)
+target_link_libraries(bt_health_section_tests PRIVATE net_api
+  GTest::gtest_main)
+add_test(NAME bt_health_section_tests COMMAND bt_health_section_tests)
