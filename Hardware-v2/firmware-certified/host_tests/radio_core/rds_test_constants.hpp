@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 60FE-CC25-C0E8-43A5
+// uses-cert: stamp-file GOLD 7D9A-ADEC-F1C4-FE08
 /// @file
 /// Numbers of the RDS tests.
 #pragma once
@@ -90,5 +90,17 @@ inline constexpr std::size_t kPsSegmentCount = 4;
 /// Error bytes: all blocks corrected; block D badly corrected.
 inline constexpr std::uint8_t kBleAllCorrected = 0x55;
 inline constexpr std::uint8_t kBleDHeavy = 0x02;
+
+}  // namespace radio_test
+
+namespace radio_test {
+
+/// Block B of groups 2A and 2B (segment 0) and the A/B flag.
+inline constexpr std::uint16_t kType2A = 0x2000;
+inline constexpr std::uint16_t kType2B = 0x2800;
+inline constexpr std::uint16_t kRtFlagBit = 0x10;
+
+/// Characters of one 2A segment.
+inline constexpr std::size_t kRtWidthA = 4;
 
 }  // namespace radio_test

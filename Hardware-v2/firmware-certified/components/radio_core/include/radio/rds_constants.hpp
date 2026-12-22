@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 39A0-4402-9D98-2DB5
+// uses-cert: stamp-file GOLD 0DD6-B39F-5AD3-4039
 /// @file
 /// Numbers of the RDS element. Nothing else in it holds a number.
 #pragma once
@@ -83,5 +83,23 @@ inline constexpr unsigned kPsSegmentMask = 0x03;
 /// Characters below this are control codes; 0x7F is DEL.
 inline constexpr std::byte kRdsFirstPrintable{0x20};
 inline constexpr std::byte kRdsDelete{0x7F};
+
+}  // namespace radio
+
+namespace radio {
+
+/// Segments of a RadioText and the mask of their address.
+inline constexpr std::size_t kRtSegments = 16;
+inline constexpr unsigned kRtSegmentMask = 0x0F;
+
+/// The A/B flag in block B.
+inline constexpr std::uint16_t kRtFlagMask = 0x10;
+
+/// Characters of a segment: blocks C and D (2A), block D only (2B).
+inline constexpr std::size_t kRtWidthA = 4;
+inline constexpr std::size_t kRtWidthB = 2;
+
+/// Carriage return: the end of a short text.
+inline constexpr std::byte kRtEnd{0x0D};
 
 }  // namespace radio

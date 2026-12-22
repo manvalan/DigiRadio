@@ -38,6 +38,8 @@ idf_component_register(
          "src/rds_identity.cpp"
          "src/rds_characters.cpp"
          "src/ps_assembler.cpp"
+         "src/rt_buffer.cpp"
+         "src/rt_assembler.cpp"
          "src/post_boot_plan.cpp" "src/post_boot_configurator.cpp"
     INCLUDE_DIRS "include"
     REQUIRES platform_core core)

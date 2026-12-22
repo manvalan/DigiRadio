@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B8C3-CE3A-0DAA-DB74
+// uses-cert: stamp-file GOLD 067F-4E6C-2E9C-E3C7
 /// @file
 /// The groups a station sends, for the tests of the text decoders.
 #pragma once
@@ -40,6 +40,48 @@ void feedPs(Decoder& decoder, std::string_view name, std::uint8_t errors = 0)
 {
     for (std::size_t segment = 0; segment < kPsSegmentCount; ++segment) {
         decoder.apply(psGroup(name, segment, errors));
+    }
+}
+
+}  // namespace radio_test
+
+namespace radio_test {
+
+/// Which of the two texts of a station: the A/B flag of block B.
+enum class RtFlag : std::uint16_t { First = 0, Second = kRtFlagBit };
+
+/// The 2A group of one segment; text is padded by the caller.
+// uses-cert: stamp GOLD F28C-3ADF-DB65-701B
+[[nodiscard]] inline radio::RdsGroup rtGroup(std::string_view text,
+                                             std::size_t segment,
+                                             RtFlag flag = RtFlag::First,
+                                             std::uint8_t errors = 0) noexcept
+{
+    const auto blockB = static_cast<std::uint16_t>(
+        kType2A + segment + static_cast<std::uint16_t>(flag));
+    const std::size_t at = segment * kRtWidthA;
+    return groupOf(
+        {{kPi, blockB, pairOf(text, at), pairOf(text, at + 2)}, errors});
+}
+
+/// The 2B group of one segment: two characters in block D.
+// uses-cert: stamp GOLD F2E1-3C74-6A77-86DC
+[[nodiscard]] inline radio::RdsGroup rtGroupB(std::string_view text,
+                                              std::size_t segment) noexcept
+{
+    const auto blockB = static_cast<std::uint16_t>(kType2B + segment);
+    return groupOf({{kPi, blockB, kPi, pairOf(text, segment * 2)}, 0});
+}
+
+/// Gives the decoder every 2A segment of the text.
+template <typename Decoder>
+// uses-cert: stamp GOLD 4722-92B9-5110-D2F8
+void feedRt(Decoder& decoder, std::string_view text,
+            RtFlag flag = RtFlag::First, std::uint8_t errors = 0)
+{
+    for (std::size_t segment = 0; segment * kRtWidthA < text.size();
+         ++segment) {
+        decoder.apply(rtGroup(text, segment, flag, errors));
     }
 }
 
