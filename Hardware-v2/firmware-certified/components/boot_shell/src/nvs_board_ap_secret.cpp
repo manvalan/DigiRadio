@@ -1,16 +1,14 @@
-// uses-cert: stamp-file GOLD 88FB-54BA-6A3F-0080
+// uses-cert: stamp-file GOLD 8132-B7CF-AEE1-45D6
 /// @file
-/// Reads the access point passphrase and checks its rules.
+/// Reads, writes and removes the access point passphrase.
 
 #include "boot_shell/nvs_board_ap_secret.hpp"
 
+#include <cstdint>
 #include <expected>
+#include <span>
 #include <string_view>
 
-#include "boot/wifi_credentials.hpp"
-#include "boot_shell/esp_values.hpp"
-#include "boot_shell/nvs_read_only_session.hpp"
-#include "boot_shell/passphrase_failure.hpp"
 #include "boot_shell/shell_constants.hpp"
 #include "boot_shell/wiped_text.hpp"
 
@@ -18,43 +16,60 @@ namespace boot_shell {
 
 namespace {
 
-/// What a failed NVS call means for the secret of the board.
-// uses-cert: stamp GOLD 5139-97F7-9823-16D3
-boot::ApSecretError secretFailure(EspCode code) noexcept
+/// What a failed blob call means for the secret of the board.
+// uses-cert: stamp GOLD DD90-977B-B1BF-5507
+std::unexpected<boot::ApSecretError> unavailable() noexcept
 {
-    const boot::CredError reason = passphraseFailure(code);
-    if (reason == boot::CredError::PassphraseMissing) {
-        return boot::ApSecretError::Missing;
-    }
-    if (reason == boot::CredError::PassphraseTooLong) {
-        return boot::ApSecretError::Invalid;
-    }
-    return boot::ApSecretError::StoreUnavailable;
+    return std::unexpected(boot::ApSecretError::StoreUnavailable);
 }
 
 }  // namespace
 
-// uses-cert: stamp GOLD 07B2-582A-805C-1C5B
-NvsBoardApSecret::NvsBoardApSecret(IEspNvsApi& nvs) noexcept : nvs_(nvs) {}
+// uses-cert: stamp GOLD 78D2-7419-2727-E90E
+NvsBoardApSecret::NvsBoardApSecret(NvsBlobStore& blobs) noexcept
+    : blobs_(blobs)
+{
+}
 
+/// A stored blob too long for the buffer breaks the rules of the passphrase.
 std::expected<boot::BoardApPassphrase, boot::ApSecretError>
-// uses-cert: stamp GOLD F3C2-A7A4-2B14-AF33
+// uses-cert: stamp GOLD 7FBF-CF97-9F3C-8DA8
 NvsBoardApSecret::read() const
 {
-    // A board never given a secret has neither the namespace nor the key.
-    const auto session = nvs_.open(kBoardApNamespace, NvsAccess::ReadOnly);
-    if (!session) {
-        return std::unexpected(secretFailure(session.error()));
-    }
-    const NvsReadOnlySession guard(nvs_, *session);
     WipedText<kBoardApPassBufferBytes> buffer;
-    const auto written = guard.readText(kBoardApPassKey, buffer.room());
-    if (!written) {
-        return std::unexpected(secretFailure(written.error()));
+    const auto size = blobs_.read(kBoardApPassKey, buffer.octets());
+    if (!size) {
+        return std::unexpected(size.error() == BlobError::TooLarge
+                                   ? boot::ApSecretError::Invalid
+                                   : boot::ApSecretError::StoreUnavailable);
     }
-    // The terminator the NVS read wrote is not part of the passphrase.
-    const std::string_view text(buffer.room().data(), *written - 1);
+    if (!size->has_value()) {
+        return std::unexpected(boot::ApSecretError::Missing);
+    }
+    const std::string_view text(buffer.room().data(), **size);
     return boot::parseBoardApPassphrase(text);
+}
+
+// uses-cert: stamp GOLD 6A73-04B0-F378-D8E9
+std::expected<void, boot::ApSecretError> NvsBoardApSecret::save(
+    const boot::BoardApPassphrase& passphrase)
+{
+    const std::string_view text = passphrase.view();
+    const std::span<const std::uint8_t> bytes(
+        reinterpret_cast<const std::uint8_t*>(text.data()), text.size());
+    if (!blobs_.write(kBoardApPassKey, bytes)) {
+        return unavailable();
+    }
+    return {};
+}
+
+// uses-cert: stamp GOLD 80FD-9783-A259-8F85
+std::expected<void, boot::ApSecretError> NvsBoardApSecret::erase()
+{
+    if (!blobs_.erase(kBoardApPassKey)) {
+        return unavailable();
+    }
+    return {};
 }
 
 }  // namespace boot_shell

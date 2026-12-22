@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5C29-03F4-E2A1-4A7D
+// uses-cert: stamp-file GOLD DD05-CD6C-5C75-31BB
 /// @file
 /// Construction of the boot path groups, in dependency order, and the start
 /// of the boot once every group exists.
@@ -204,12 +204,11 @@ Supervision::Supervision(SupervisionParts parts, Confirmation& confirmation)
 
 /// The stores read and write through the NVS seam, in the namespaces of the
 /// production firmware; the safe credentials come after the production ones.
-// uses-cert: stamp GOLD A465-6FF7-7C8E-63F2
+// uses-cert: stamp GOLD F209-FB59-7548-D976
 MaintenanceStores::MaintenanceStores(StorageSeams& storage,
                                      const boot::IWifiCredentialSource& safe)
-    : passwordBlobs(storage.nvs, boot_shell::kBleMaintNamespace),
+    : password(storage.nvs),
       wifiBlobs(storage.nvs, boot_shell::kWifiProdNamespace),
-      passwords(passwordBlobs),
       wifi(wifiBlobs),
       credentials(wifi, safe)
 {
@@ -231,14 +230,14 @@ MaintenanceGuard::MaintenanceGuard(const boot::IResetHistory& resets,
 }
 
 /// The password route works over the stores, the crypto and the guard.
-// uses-cert: stamp GOLD 7501-CA8A-26AC-5FD4
+// uses-cert: stamp GOLD 7486-330C-15D9-553C
 Maintenance::Maintenance(StorageSeams& storage, Persistence& persistence,
                          Link& link)
     : stores(storage, persistence.credentials),
       guarding(persistence.history, link.clock),
       passwordEndpoint(ble_maint::PasswordEndpointParts{
-          stores.passwords, crypto.factory, crypto.check, guarding.guard,
-          guarding.presence, guarding.clock}),
+          stores.password.records, stores.password.writer, crypto.factory,
+          crypto.check, guarding.guard, guarding.presence, guarding.clock}),
       rejoin(stores.revisions, stores.wifi, link.station, start.wifiPresence)
 {
 }
@@ -268,7 +267,7 @@ Foundations::Foundations(Seams& seams)
 /// The BLE status reads the health source of the web side; the safe restart is
 /// its recovery endpoint; new credentials are stored for production and
 /// announced to the Wi-Fi task.
-// uses-cert: stamp GOLD D8B5-CDC8-84C3-6045
+// uses-cert: stamp GOLD 6C2B-09AD-979F-7E85
 BleSide::BleSide(const BleSideParts& parts)
     : wifiSet(parts.maintenance.stores.sink),
       status(parts.web.bridge, boot::BuildInfo{kFirmwareName},
@@ -278,10 +277,10 @@ BleSide::BleSide(const BleSideParts& parts)
       gate(parts.maintenance.guarding.guard,
            parts.maintenance.guarding.clock),
       transport(router, gate),
-      service(ble_maint::BleServiceParts{parts.maintenance.stores.passwords,
-                                         transport, parts.link.station,
-                                         gate, parts.maintenance.bleStatus,
-                                         parts.web.recordHealth}),
+      service(ble_maint::BleServiceParts{
+          parts.maintenance.stores.password.records, transport,
+          parts.link.station, gate, parts.maintenance.bleStatus,
+          parts.web.recordHealth}),
       task(parts.link.tasks,
            boot_shell::PeriodicParts{service, parts.link.monitor,
                                      parts.link.clock, parts.link.delay,

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D3F7-9CC5-9BDE-DD0E
+// uses-cert: stamp-file GOLD 65B1-B4E3-CD8B-A80C
 /// @file
 /// Composition root of the boot path: the ESP-IDF seams, the boot classes and
 /// the order in which they are wired. Each group is built from the groups
@@ -20,7 +20,7 @@
 #include "ble_shell/idf_password_hasher.hpp"
 #include "ble_shell/idf_random_source.hpp"
 #include "ble_shell/idf_srp_math.hpp"
-#include "ble_shell/nvs_password_store.hpp"
+#include "board_password_stores.hpp"
 #include "boot/application.hpp"
 #include "boot/ble_status.hpp"
 #include "boot/announcing_credential_sink.hpp"
@@ -205,19 +205,17 @@ struct Roaming {
     boot::PeriodicPair loop;
 };
 
-// uses-cert: stamp GOLD 0BBD-7106-1667-6380
+// uses-cert: stamp GOLD 7C45-F7E6-FE53-CB9D
 struct MaintenanceStores {
     /// Builds the stores over the NVS seam; the safe credentials are the
     /// fallback of the production ones.
     MaintenanceStores(StorageSeams& storage,
                       const boot::IWifiCredentialSource& safe);
 
-    /// Blobs of the BLE namespace, where the password record is kept.
-    boot_shell::NvsBlobStore passwordBlobs;
+    /// Record and access point secret of the password of the board.
+    BoardPasswordStores password;
     /// Blobs of the production Wi-Fi namespace.
     boot_shell::NvsBlobStore wifiBlobs;
-    /// Password record of the BLE maintenance.
-    ble_shell::NvsPasswordStore passwords;
     /// Production Wi-Fi credentials; the safe namespace is never written.
     boot_shell::NvsWifiProdStore wifi;
     /// Number of the last save, from the BLE task to the Wi-Fi task.
@@ -270,7 +268,7 @@ struct MaintenanceGuard {
     ble_maint::PhysicalPresence presence;
 };
 
-// uses-cert: stamp GOLD E2BE-8B4D-3E87-09FA
+// uses-cert: stamp GOLD A76B-951D-484C-59E2
 struct Maintenance {
     /// Builds the maintenance pieces over the storage, the persistence and
     /// the board clock.
@@ -461,7 +459,7 @@ struct BleSideParts {
     Supervision& supervision;
 };
 
-// uses-cert: stamp GOLD 09CE-B087-8EDB-E2A8
+// uses-cert: stamp GOLD CAA4-48C9-568E-8A4C
 struct BleSide {
     /// Builds the BLE maintenance over the parts it is given.
     explicit BleSide(const BleSideParts& parts);

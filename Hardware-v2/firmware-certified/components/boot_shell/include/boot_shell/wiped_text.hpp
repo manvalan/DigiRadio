@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8797-65A1-9AEE-78D0
+// uses-cert: stamp-file GOLD 104B-06A3-B33E-0F7F
 /// @file
 /// Room for a stored secret while it is read, zeroed when it goes away.
 #pragma once
@@ -6,12 +6,13 @@
 #include <algorithm>
 #include <array>
 #include <cstddef>
+#include <cstdint>
 #include <span>
 
 namespace boot_shell {
 
 /// A text buffer of N bytes that leaves only zeros behind.
-// uses-cert: stamp GOLD 6563-D7F9-352E-1579
+// uses-cert: stamp GOLD CF98-86E2-C735-2584
 template <std::size_t N>
 class WipedText {
 public:
@@ -34,6 +35,13 @@ public:
     /// The bytes to read into.
     // uses-cert: stamp GOLD B2A9-919E-78BC-9F87
     [[nodiscard]] std::span<char> room() noexcept { return bytes_; }
+
+    /// The same room, as the bytes a blob is read into.
+    // uses-cert: stamp GOLD 5092-D2F2-2C77-2E09
+    [[nodiscard]] std::span<std::uint8_t> octets() noexcept
+    {
+        return {reinterpret_cast<std::uint8_t*>(bytes_.data()), N};
+    }
 
 private:
     std::array<char, N> bytes_{};

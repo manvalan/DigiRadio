@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C375-8679-AAD4-99D9
+// uses-cert: stamp-file GOLD 07AE-3DC1-1B71-4EF6
 /// @file
 /// Port for the passphrase of the access point of this board.
 #pragma once
@@ -40,6 +40,24 @@ public:
     /// The passphrase of the board, or why there is none to use.
     [[nodiscard]] virtual std::expected<BoardApPassphrase, ApSecretError>
     read() const = 0;
+};
+
+/// Where the secret of the board is written. Only the command that sets the
+/// password of the board writes it.
+// uses-cert: stamp GOLD 5B72-5637-E961-7745
+class IBoardApSecretSink {
+public:
+    /// Lets the concrete sink release its resources.
+    virtual ~IBoardApSecretSink() = default;
+
+    /// Stores the passphrase and makes it durable; StoreUnavailable when it
+    /// cannot, and then what is stored is not to be relied on.
+    [[nodiscard]] virtual std::expected<void, ApSecretError> save(
+        const BoardApPassphrase& passphrase) = 0;
+
+    /// Removes the stored passphrase; a board with none is left as it is.
+    /// StoreUnavailable when it cannot.
+    [[nodiscard]] virtual std::expected<void, ApSecretError> erase() = 0;
 };
 
 }  // namespace boot

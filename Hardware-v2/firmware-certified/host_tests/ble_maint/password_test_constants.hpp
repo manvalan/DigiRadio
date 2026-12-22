@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4820-CB9B-AC1F-4D61
+// uses-cert: stamp-file GOLD 978E-DCBE-400C-22FF
 /// @file
 /// Limits of the maintenance password approved by the Architect. They are
 /// written here on purpose, apart from the production constants, so that a
@@ -46,5 +46,9 @@ constexpr auto kApprovedRetryWaits = std::to_array<core::Delay<core::ms>>(
 
 /// How long a board without network is watched.
 constexpr core::Delay<core::ms> kQuarterOfAnHour{900000};
+
+/// Shortest and longest password of the board.
+constexpr std::size_t kExpectedBoardMinBytes = 12;
+constexpr std::size_t kExpectedBoardMaxBytes = 63;
 
 }  // namespace ble_maint_test

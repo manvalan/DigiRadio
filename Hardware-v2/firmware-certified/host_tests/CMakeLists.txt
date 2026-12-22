@@ -518,7 +518,8 @@ add_library(ble_maint
   ../components/ble_maint/src/compact_status.cpp
   ../components/ble_maint/src/compact_status_endpoint.cpp
   ../components/ble_maint/src/record_health_section.cpp
-  ../components/ble_maint/src/device_name.cpp)
+  ../components/ble_maint/src/device_name.cpp
+  ../components/ble_maint/src/board_password_writer.cpp)
 target_include_directories(ble_maint PUBLIC ../components/ble_maint/include)
 target_link_libraries(ble_maint PUBLIC commands boot_core core)
 
@@ -558,6 +559,13 @@ target_include_directories(password_endpoint_tests PRIVATE ble_maint)
 target_link_libraries(password_endpoint_tests PRIVATE ble_maint
   GTest::gtest_main)
 add_test(NAME password_endpoint_tests COMMAND password_endpoint_tests)
+
+add_executable(board_password_tests
+  ble_maint/board_password_tests.cpp)
+target_include_directories(board_password_tests PRIVATE ble_maint)
+target_link_libraries(board_password_tests PRIVATE ble_maint
+  GTest::gtest_main)
+add_test(NAME board_password_tests COMMAND board_password_tests)
 
 add_executable(physical_presence_tests
   ble_maint/physical_presence_tests.cpp)
