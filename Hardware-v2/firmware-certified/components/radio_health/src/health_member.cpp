@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4408-A216-7827-289C
+// uses-cert: stamp-file GOLD D509-ED91-29D2-65B9
 /// @file
 /// Fields of the "radio" object, in the order the card shows them.
 
@@ -22,12 +22,15 @@ namespace radio_health {
 namespace {
 
 /// Writes the band and whether the chip runs its firmware.
-// uses-cert: stamp GOLD E81B-387E-7F5C-4CC2
+// uses-cert: stamp GOLD F0EA-0B94-0850-FDB2
 void addBand(boot::JsonObjectBuilder& json, const radio::RadioBoot& chip)
 {
-    json.addText(kBandField, kBandNames[std::to_underlying(chip.band)]);
+    const std::size_t name =
+        chip.band ? std::to_underlying(*chip.band) + 1 : 0;
+    json.addText(kBandField, kBandNames[name]);
     json.addLiteral(kBootedField,
-                    chip.booted ? boot::kJsonTrue : boot::kJsonFalse);
+                    chip.run == radio::ChipRun::Booted ? boot::kJsonTrue
+                                                   : boot::kJsonFalse);
 }
 
 /// Writes a number that may be negative.
@@ -75,14 +78,14 @@ void addDab(boot::JsonObjectBuilder& json, const radio::DabSignal& dab)
 }
 
 /// Writes the measure that belongs to the band of the chip, if any.
-// uses-cert: stamp GOLD 6EDE-094C-91C8-A175
+// uses-cert: stamp GOLD 7E17-9F72-5D75-D759
 void addMeasure(boot::JsonObjectBuilder& json,
                 const radio::RadioHealth& health)
 {
-    if (health.chip.band == radio::RadioBand::Fm && health.fm.has_value()) {
+    if (health.chip.band == radio::Band::Fm && health.fm.has_value()) {
         addFm(json, *health.fm);
     }
-    if (health.chip.band == radio::RadioBand::Dab && health.dab.has_value()) {
+    if (health.chip.band == radio::Band::Dab && health.dab.has_value()) {
         addDab(json, *health.dab);
     }
 }
@@ -117,13 +120,14 @@ void addCrystal(boot::JsonObjectBuilder& json,
 
 }  // namespace
 
-// uses-cert: stamp GOLD 2B3F-8E85-97BC-0F34
+// uses-cert: stamp GOLD B7E1-907E-12EC-A3D4
 std::string renderRadioMember(const radio::RadioHealth& health)
 {
     boot::JsonObjectBuilder json;
+    const bool powered = health.analog == radio::AnalogSupply::On;
     json.addLiteral(kAnalogField,
-                    health.analog ? boot::kJsonTrue : boot::kJsonFalse);
-    if (health.analog) {
+                    powered ? boot::kJsonTrue : boot::kJsonFalse);
+    if (powered) {
         addBand(json, health.chip);
         json.addNumber(kBootMsField, health.chip.duration.value());
         addMeasure(json, health);

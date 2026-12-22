@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 93BB-7421-1246-E9D8
+// uses-cert: stamp-file GOLD C28B-E8B3-2F37-3217
 /// @file
 /// Host tests of the radio service: boot, analog side and store.
 
@@ -73,48 +73,48 @@ std::vector<std::uint32_t> bootOf(radio::Band band)
 }  // namespace
 
 /// Before any command: analog as read, store inspected, nothing booted.
-// uses-cert: stamp GOLD 32A5-F12B-37FB-02AF
+// uses-cert: stamp GOLD 764D-37DB-3F4C-7CD5
 TEST(RadioService, PublishesTheStoreAtConstruction)
 {
     const ServiceRig rig;
     const radio::RadioHealth health = rig.service.health();
-    EXPECT_TRUE(health.analog);
-    EXPECT_FALSE(health.chip.booted);
+    EXPECT_EQ(health.analog, radio::AnalogSupply::On);
+    EXPECT_EQ(health.chip.run, radio::ChipRun::NotBooted);
     ASSERT_TRUE(health.store.has_value());
     EXPECT_EQ(health.store->state, radio::StoreState::Valid);
     EXPECT_EQ(rig.chip.transfers(), 0);
 }
 
 /// Boot runs the firmware and the health shows band and time.
-// uses-cert: stamp GOLD 7FE9-6739-2465-9A1F
+// uses-cert: stamp GOLD 08A2-1C71-A177-C8A4
 TEST(RadioService, BootShowsInTheHealth)
 {
     ServiceRig rig;
     const auto status = rig.service.handle(kBootFm);
     ASSERT_TRUE(status.outcome.has_value());
-    EXPECT_EQ(status.health.chip.band, radio::RadioBand::Fm);
-    EXPECT_TRUE(status.health.chip.booted);
+    EXPECT_EQ(status.health.chip.band, radio::Band::Fm);
+    EXPECT_EQ(status.health.chip.run, radio::ChipRun::Booted);
     EXPECT_GT(status.health.chip.duration.value(), 0);
-    EXPECT_EQ(rig.service.health().chip.booted, true);
+    EXPECT_EQ(rig.service.health().chip.run, radio::ChipRun::Booted);
     EXPECT_EQ(rig.seams.alive.beats, 1);
 }
 
 /// With the analog side off the chip is never touched.
-// uses-cert: stamp GOLD 9891-7C87-926E-64A5
+// uses-cert: stamp GOLD 53CC-D3EE-6D74-1705
 TEST(RadioService, AnalogOffUsesNoBus)
 {
     ServiceRig rig;
     rig.seams.analog.on = false;
     const auto status = rig.service.handle(kBootFm);
     expectError(status, radio::RadioError::AnalogOff);
-    EXPECT_FALSE(status.health.analog);
+    EXPECT_EQ(status.health.analog, radio::AnalogSupply::Off);
     EXPECT_FALSE(status.health.lastError.has_value());
     EXPECT_EQ(rig.chip.transfers(), 0);
     EXPECT_EQ(rig.seams.alive.beats, 1);
 }
 
 /// Losing the analog side holds the chip and forgets the boot.
-// uses-cert: stamp GOLD D965-2557-117F-1DDE
+// uses-cert: stamp GOLD 4471-8A19-E803-4397
 TEST(RadioService, AnalogDroppingInvalidatesTheBoot)
 {
     ServiceRig rig;
@@ -124,8 +124,8 @@ TEST(RadioService, AnalogDroppingInvalidatesTheBoot)
     rig.seams.analog.on = false;
     const auto status = rig.service.handle(kBootFm);
     expectError(status, radio::RadioError::AnalogOff);
-    EXPECT_FALSE(status.health.chip.booted);
-    EXPECT_EQ(status.health.chip.band, radio::RadioBand::None);
+    EXPECT_EQ(status.health.chip.run, radio::ChipRun::NotBooted);
+    EXPECT_EQ(status.health.chip.band, std::nullopt);
     // The reset line floats with the section off: nothing drives it.
     EXPECT_TRUE(rig.bench.journal.empty());
     EXPECT_EQ(rig.chip.transfers(), before);
@@ -134,7 +134,7 @@ TEST(RadioService, AnalogDroppingInvalidatesTheBoot)
 
 /// A power cycle that no command saw still loses the chip: it is held in
 /// reset and forgotten before the next command runs.
-// uses-cert: stamp GOLD C66C-554A-A737-4667
+// uses-cert: stamp GOLD 7FAA-3CE0-D884-658F
 TEST(RadioService, APowerCycleBetweenCommandsForgetsTheBoot)
 {
     ServiceRig rig;
@@ -143,7 +143,7 @@ TEST(RadioService, APowerCycleBetweenCommandsForgetsTheBoot)
     rig.bench.journal.clear();
     const auto status = rig.service.handle(radio::command::Refresh{});
     EXPECT_TRUE(status.outcome.has_value());
-    EXPECT_FALSE(status.health.chip.booted);
+    EXPECT_EQ(status.health.chip.run, radio::ChipRun::NotBooted);
     EXPECT_FALSE(status.health.dab.has_value());
     EXPECT_EQ(rig.bench.journal,
               (radio_test::Journal{{radio_test::Step::Rstb, 0}}));
@@ -165,7 +165,7 @@ TEST(RadioService, APowerCycleMakesTheNextTuneBootAgain)
 }
 
 /// Shutdown works with the analog side off too.
-// uses-cert: stamp GOLD D305-8CF7-EA0F-7610
+// uses-cert: stamp GOLD 28AF-84C0-C3C2-5E83
 TEST(RadioService, ShutdownHoldsTheChip)
 {
     ServiceRig rig;
@@ -173,7 +173,7 @@ TEST(RadioService, ShutdownHoldsTheChip)
     rig.seams.analog.on = false;
     const auto status = rig.service.handle(radio::command::Shutdown{});
     EXPECT_TRUE(status.outcome.has_value());
-    EXPECT_FALSE(status.health.chip.booted);
+    EXPECT_EQ(status.health.chip.run, radio::ChipRun::NotBooted);
 }
 
 /// An erased store: ImageMissing, the chip and RSTB left alone.
@@ -224,7 +224,7 @@ TEST(RadioService, ADamagedPatchBlocksBothBands)
 }
 
 /// From cold, tuning FM boots FM first and then tunes.
-// uses-cert: stamp GOLD CF50-D211-5593-9902
+// uses-cert: stamp GOLD 9D79-13B1-DA20-7AA9
 TEST(RadioService, TuneFmFromColdBootsThenTunes)
 {
     ServiceRig rig;
@@ -234,7 +234,7 @@ TEST(RadioService, TuneFmFromColdBootsThenTunes)
               then(bootOf(radio::Band::Fm),
                    {radio_test::kSeenFmRsq, radio_test::kSeenFmTune,
                     radio_test::kSeenFmRsq}));
-    EXPECT_EQ(status.health.chip.band, radio::RadioBand::Fm);
+    EXPECT_EQ(status.health.chip.band, radio::Band::Fm);
     ASSERT_TRUE(status.health.fm.has_value());
     EXPECT_EQ(status.health.fm->frequency,
               radio_test::kiloHertz(radio_test::kMidKhz));
@@ -260,13 +260,13 @@ TEST(RadioService, SwitchingToDabRebootsAndSendsThePlanOnce)
 }
 
 /// The health follows the band: the FM measure goes, the DAB one comes.
-// uses-cert: stamp GOLD 1764-9BDA-E030-60C2
+// uses-cert: stamp GOLD A08A-2558-790D-2486
 TEST(RadioService, DabHealthReplacesTheFmMeasure)
 {
     ServiceRig rig;
     ASSERT_TRUE(rig.service.handle(tuneFm()).outcome.has_value());
     const auto status = rig.service.handle(tuneDab());
-    EXPECT_EQ(status.health.chip.band, radio::RadioBand::Dab);
+    EXPECT_EQ(status.health.chip.band, radio::Band::Dab);
     EXPECT_FALSE(status.health.fm.has_value());
     ASSERT_TRUE(status.health.dab.has_value());
     EXPECT_EQ(status.health.dab->levels.rssi, radio_test::kRssi);

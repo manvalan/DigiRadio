@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E490-C077-E3EA-7008
+// uses-cert: stamp-file GOLD A85B-A493-8302-910C
 /// @file
 /// What the radio plays, to give it back after a calibration.
 #pragma once
@@ -13,10 +13,10 @@
 namespace radio {
 
 /// A photograph of the tuner.
-// uses-cert: stamp GOLD C1D4-CDD3-3146-AC7A
+// uses-cert: stamp GOLD A20A-D5F3-1FFC-0922
 struct Listening {
     /// Band that runs, None when the chip does not.
-    RadioBand band = RadioBand::None;
+    std::optional<Band> band{};
     /// Tuned FM frequency.
     std::optional<FmFrequency> fm{};
     /// Tuned DAB channel.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8911-EC38-43B3-33C6
+// uses-cert: stamp-file GOLD 4D1E-4DB4-7582-A1BA
 /// @file
 /// State of the image store, as plain values.
 #pragma once
@@ -11,6 +11,14 @@
 #include "radio/image_store_constants.hpp"
 
 namespace radio {
+
+/// Whether an image of the store can be loaded.
+enum class ImageVerdict : std::uint8_t {
+    /// Its bytes do not match the header.
+    Bad,
+    /// Its bytes match.
+    Good,
+};
 
 /// What the image store holds.
 enum class StoreState : std::uint8_t {
@@ -25,7 +33,7 @@ enum class StoreState : std::uint8_t {
 
 /// One image as the header describes it, and whether it can be loaded. The
 /// legacy layout has no version: size and CRC are the identity of an image.
-// uses-cert: stamp GOLD 8C0C-A155-53FE-322D
+// uses-cert: stamp GOLD 0BD9-832D-EF21-5165
 struct ImageReport {
     /// Bytes of the image.
     core::Size<core::bytes> size{0};
@@ -33,7 +41,7 @@ struct ImageReport {
     core::Crc32 crc32{0};
     /// The image is a whole number of words, was read to its end and has
     /// that CRC.
-    bool ok = false;
+    ImageVerdict verdict = ImageVerdict::Bad;
 };
 
 /// The store at one instant. With StoreState::Absent the images mean nothing.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FB7A-1F8D-4121-79B4
+// uses-cert: stamp-file GOLD 1236-AB20-5663-1959
 /// @file
 /// The application of new values.
 
@@ -43,12 +43,12 @@ std::expected<ApplyReport, XtalError> CrystalApply::run(
     return ApplyReport{next, persisted, desk_.restore(before)};
 }
 
-// uses-cert: stamp GOLD A54E-3752-E78C-C070
+// uses-cert: stamp GOLD 90BC-745B-EC4F-F674
 std::expected<void, XtalError> CrystalApply::tryBoot(
     const PowerUpParams& next, const Listening& before)
 {
     const Band band =
-        before.band == RadioBand::Dab ? Band::Dab : Band::Fm;
+        before.band == Band::Dab ? Band::Dab : Band::Fm;
     const ResolvedCrystal previous = settings_.current();
     settings_.tryOut(next);
     if (desk_.restart(band)) {

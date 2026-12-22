@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4704-36B7-BDBA-24B6
+// uses-cert: stamp-file GOLD 0BF5-1F03-74B1-2734
 /// @file
 /// Host tests of the measure command.
 
@@ -41,7 +41,7 @@ radio::CommandStatus measureTwo(CalibrationRig& rig, std::int8_t steps)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 050D-91DC-96AB-B0CE
+// uses-cert: stamp GOLD 4ADA-D986-1B63-4468
 TEST(CrystalMeasure, ProposesWithoutStoringOrChangingAnything)
 {
     CalibrationRig rig;
@@ -55,7 +55,7 @@ TEST(CrystalMeasure, ProposesWithoutStoringOrChangingAnything)
     EXPECT_EQ(proposal.restore, radio::RestoreOutcome::NothingToRestore);
     EXPECT_FALSE(rig.seams.store.saved.has_value());
     EXPECT_EQ(rig.seams.crystal.powerUp(), radio_test::kBootParams);
-    EXPECT_FALSE(status.health.chip.booted);
+    EXPECT_EQ(status.health.chip.run, radio::ChipRun::NotBooted);
 }
 
 // uses-cert: stamp GOLD 746F-9510-2168-C183
@@ -79,18 +79,18 @@ TEST(CrystalMeasure, RefusesToInterruptUnlessAsked)
     EXPECT_EQ(rig.chip.transfers(), before);
 }
 
-// uses-cert: stamp GOLD 3ADE-7B35-5206-CF6C
+// uses-cert: stamp GOLD 028A-4282-ED2C-652E
 TEST(CrystalMeasure, GivesTheFmStationBack)
 {
     CalibrationRig rig;
     ASSERT_TRUE(rig.run(listenToFm()).outcome.has_value());
     const auto status = rig.run(measure(ListeningPolicy::Interrupt));
     EXPECT_EQ(proposalOf(status).restore, radio::RestoreOutcome::Restored);
-    EXPECT_EQ(status.health.chip.band, radio::RadioBand::Fm);
-    EXPECT_TRUE(status.health.chip.booted);
+    EXPECT_EQ(status.health.chip.band, radio::Band::Fm);
+    EXPECT_EQ(status.health.chip.run, radio::ChipRun::Booted);
 }
 
-// uses-cert: stamp GOLD 2825-B2C2-BA6F-7040
+// uses-cert: stamp GOLD 734A-CD86-39C0-E4C9
 TEST(CrystalMeasure, GivesTheDabServiceBack)
 {
     CalibrationRig rig;
@@ -104,7 +104,7 @@ TEST(CrystalMeasure, GivesTheDabServiceBack)
     rig.bench.journal.clear();
     const auto status = rig.run(measure(ListeningPolicy::Interrupt));
     EXPECT_EQ(proposalOf(status).restore, radio::RestoreOutcome::Restored);
-    EXPECT_EQ(status.health.chip.band, radio::RadioBand::Dab);
+    EXPECT_EQ(status.health.chip.band, radio::Band::Dab);
     EXPECT_EQ(rig.opcodes().back(), radio_test::kSeenStart);
 }
 

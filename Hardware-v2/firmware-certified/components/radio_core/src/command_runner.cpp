@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8A50-7338-31E7-F0C8
+// uses-cert: stamp-file GOLD 51EC-4C3E-19D3-A7C3
 /// @file
 /// The radio commands.
 
@@ -85,14 +85,14 @@ RadioStatus CommandRunner::apply(const command::StopService&)
     return radio_.tuners.stopService();
 }
 
-// uses-cert: stamp GOLD A3DE-4422-2EFC-4B39
+// uses-cert: stamp GOLD A578-20BF-8CAE-C0CB
 RadioStatus CommandRunner::apply(const command::Refresh&)
 {
     const RadioBoot chip = radio_.band.chip();
-    if (!chip.booted) {
+    if (chip.run != ChipRun::Booted) {
         return {};
     }
-    if (chip.band == RadioBand::Fm) {
+    if (chip.band == Band::Fm) {
         return radio_.tuners.fm().refresh();
     }
     return radio_.tuners.dab().refresh().and_then(

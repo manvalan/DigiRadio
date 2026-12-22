@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4F56-D238-7583-5B3E
+// uses-cert: stamp-file GOLD DC42-150A-7ECE-974B
 /// @file
 /// Tests of the "xtal" member and of the room it takes in the card.
 
@@ -13,11 +13,11 @@
 namespace {
 
 /// A powered DAB radio with every value at its longest.
-// uses-cert: stamp GOLD 4A6C-EAF5-7673-C606
+// uses-cert: stamp GOLD 462A-37E2-1DAD-CD21
 radio::RadioHealth fullestRadio()
 {
     radio::RadioHealth health{};
-    health.analog = true;
+    health.analog = radio::AnalogSupply::On;
     health.chip = radio_health_test::kLongestBoot;
     health.dab = radio::DabSignal{};
     health.lastError = radio::RadioError::ImageCorrupt;

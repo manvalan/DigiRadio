@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A7B7-FC12-5C83-FD27
+// uses-cert: stamp-file GOLD 0F20-31B6-B5DF-C9F8
 /// @file
 /// The tuners of the service.
 
@@ -105,10 +105,10 @@ Listening RadioTuners::listening() const noexcept
     return now;
 }
 
-// uses-cert: stamp GOLD A7FC-69DA-006D-C134
+// uses-cert: stamp GOLD 2681-1D3B-D706-5E5D
 void RadioTuners::addFm(Listening& now) const noexcept
 {
-    now.band = RadioBand::Fm;
+    now.band = Band::Fm;
     if (const auto signal = fm_->signal()) {
         const auto tuned = FmFrequency::make(signal->frequency);
         if (tuned) {
@@ -117,10 +117,10 @@ void RadioTuners::addFm(Listening& now) const noexcept
     }
 }
 
-// uses-cert: stamp GOLD A567-5897-5656-B772
+// uses-cert: stamp GOLD 47B2-DCAB-8C82-D6D3
 void RadioTuners::addDab(Listening& now) const noexcept
 {
-    now.band = RadioBand::Dab;
+    now.band = Band::Dab;
     now.service = playing_;
     if (const auto signal = dab_->signal()) {
         const auto tuned =

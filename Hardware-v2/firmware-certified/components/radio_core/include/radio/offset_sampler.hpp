@@ -11,7 +11,7 @@
 namespace radio {
 
 /// Tunes a station, lets it settle and reads it kOffsetSamples times.
-// uses-cert: stamp GOLD 9CB8-A524-61B3-E943
+// uses-cert: stamp GOLD 5598-DDDF-85B9-4A44
 class OffsetSampler {
 public:
     /// Both must outlive the sampler.

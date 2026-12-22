@@ -15,7 +15,7 @@
 namespace radio {
 
 /// Reboots the chip with the values and keeps them only when it boots.
-// uses-cert: stamp GOLD E6B3-9496-F28B-4386
+// uses-cert: stamp GOLD 6E1C-B11D-2151-0338
 class CrystalApply {
 public:
     /// All must outlive the application.

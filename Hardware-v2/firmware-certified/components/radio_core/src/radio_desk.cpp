@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AA2F-7DE5-A9F6-8BA0
+// uses-cert: stamp-file GOLD 2DE4-2D69-E7F6-4DFF
 /// @file
 /// The radio desk.
 
@@ -62,13 +62,13 @@ RestoreOutcome RadioDesk::restore(const Listening& before)
                             : RestoreOutcome::NothingToRestore;
 }
 
-// uses-cert: stamp GOLD 7961-38C9-D391-1C77
+// uses-cert: stamp GOLD 9A5C-4E02-1123-8E07
 RadioStatus RadioDesk::retune(const Listening& before)
 {
-    if (before.band == RadioBand::None) {
+    if (!before.band) {
         return radio_.band.shutdown();
     }
-    if (before.band == RadioBand::Dab) {
+    if (before.band == Band::Dab) {
         return retuneDab(before);
     }
     return radio_.band.ensure(Band::Fm).and_then([&]() -> RadioStatus {

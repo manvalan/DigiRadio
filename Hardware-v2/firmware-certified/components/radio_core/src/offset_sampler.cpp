@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 207B-D42E-7CCC-C949
+// uses-cert: stamp-file GOLD BC52-442F-270D-D903
 /// @file
 /// The readings of a station.
 
@@ -19,11 +19,11 @@ OffsetSampler::OffsetSampler(RadioDesk& desk, IDelay& delay) noexcept
 {
 }
 
-// uses-cert: stamp GOLD E47C-122C-9C5B-ECC0
+// uses-cert: stamp GOLD 7AA9-8EFE-E179-A09E
 OffsetResult OffsetSampler::sample(const FmFrequency& station)
 {
     if (!desk_.tune(station)) {
-        return std::unexpected(desk_.listening().band == RadioBand::Fm
+        return std::unexpected(desk_.listening().band == Band::Fm
                                    ? XtalError::TuneFailed
                                    : XtalError::BootFailed);
     }

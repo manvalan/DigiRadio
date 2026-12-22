@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 35FC-F0C5-A17E-D613
+// uses-cert: stamp-file GOLD C21D-39B6-5285-DBB7
 /// @file
 /// Host tests of the apply command.
 
@@ -95,7 +95,7 @@ TEST(CrystalApplication, WithTheAnalogSideOffChangesNothing)
     EXPECT_FALSE(rig.seams.store.saved.has_value());
 }
 
-// uses-cert: stamp GOLD 4518-4502-19AB-CAF6
+// uses-cert: stamp GOLD C7BD-850D-186D-2877
 TEST(CrystalApplication, GivesTheFmStationBack)
 {
     CalibrationRig rig;
@@ -104,5 +104,5 @@ TEST(CrystalApplication, GivesTheFmStationBack)
                     .outcome.has_value());
     const auto status = rig.run(applyBias());
     EXPECT_EQ(reportOf(status).restore, radio::RestoreOutcome::Restored);
-    EXPECT_TRUE(status.health.chip.booted);
+    EXPECT_EQ(status.health.chip.run, radio::ChipRun::Booted);
 }

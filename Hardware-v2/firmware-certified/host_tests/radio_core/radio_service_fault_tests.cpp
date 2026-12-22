@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8097-4757-FA29-4618
+// uses-cert: stamp-file GOLD FA63-2410-78AF-F16B
 /// @file
 /// Host tests of the radio service when the chip can no longer be talked
 /// to.
@@ -23,14 +23,14 @@ radio::RadioCommand tuneFm()
 }
 
 /// The command failed for this reason and left no booted chip behind.
-// uses-cert: stamp GOLD 927F-5932-0CA6-C0E2
+// uses-cert: stamp GOLD 675C-1CF1-81AA-1CE3
 void expectForgotten(const radio::CommandStatus& status,
                      radio::RadioError error)
 {
     ASSERT_FALSE(status.outcome.has_value());
     EXPECT_EQ(status.outcome.error(), error);
     EXPECT_EQ(status.health.lastError, error);
-    EXPECT_FALSE(status.health.chip.booted);
+    EXPECT_EQ(status.health.chip.run, radio::ChipRun::NotBooted);
     EXPECT_FALSE(status.health.fm.has_value());
 }
 

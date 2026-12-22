@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4961-6A24-DF43-1A56
+// uses-cert: stamp-file GOLD 3F3E-9B61-CE6D-FA8C
 /// @file
 /// Host tests of the radio service when the analog side drops while a
 /// command runs.
@@ -29,11 +29,11 @@ void expectAnalogOff(const radio::CommandStatus& status)
 }
 
 /// The published health holds no chip and no measure.
-// uses-cert: stamp GOLD 510E-7617-FB3A-1926
+// uses-cert: stamp GOLD 78D3-2716-089B-E1C7
 void expectForgotten(const radio::RadioHealth& health)
 {
-    EXPECT_FALSE(health.chip.booted);
-    EXPECT_EQ(health.chip.band, radio::RadioBand::None);
+    EXPECT_EQ(health.chip.run, radio::ChipRun::NotBooted);
+    EXPECT_EQ(health.chip.band, std::nullopt);
     EXPECT_FALSE(health.fm.has_value());
     EXPECT_FALSE(health.dab.has_value());
 }
@@ -105,7 +105,7 @@ TEST(RadioServiceAnalog, ANewPowerOnMidBootStopsTheBus)
 
 /// The section drops during the last transfer of a tune that works: the
 /// health shows no chip and no measure, and the command is AnalogOff.
-// uses-cert: stamp GOLD 9349-1AC6-62A1-62EF
+// uses-cert: stamp GOLD B3F9-7A65-85DE-C015
 TEST(RadioServiceAnalog, ADropAtTheLastTransferPublishesNoChip)
 {
     ServiceRig probe;
@@ -117,14 +117,14 @@ TEST(RadioServiceAnalog, ADropAtTheLastTransferPublishesNoChip)
     });
     const auto status = rig.service.handle(tuneFm());
     expectAnalogOff(status);
-    EXPECT_FALSE(status.health.analog);
+    EXPECT_EQ(status.health.analog, radio::AnalogSupply::Off);
     expectForgotten(status.health);
     EXPECT_EQ(rig.chip.transfers(), last);
 }
 
 /// A power cycle inside a command loses the chip as well; the next command
 /// boots it again.
-// uses-cert: stamp GOLD F631-34D6-D351-A428
+// uses-cert: stamp GOLD BD35-DFFE-111A-70C1
 TEST(RadioServiceAnalog, APowerCycleDuringACommandForgetsTheChip)
 {
     ServiceRig rig;
@@ -133,7 +133,7 @@ TEST(RadioServiceAnalog, APowerCycleDuringACommandForgetsTheChip)
             rig.seams.analog.cycles.next(); });
     const auto status = rig.service.handle(radio::command::Refresh{});
     expectAnalogOff(status);
-    EXPECT_TRUE(status.health.analog);
+    EXPECT_EQ(status.health.analog, radio::AnalogSupply::On);
     expectForgotten(status.health);
     rig.chip.duringTransfer({});
     EXPECT_TRUE(rig.service.handle(tuneFm()).outcome.has_value());

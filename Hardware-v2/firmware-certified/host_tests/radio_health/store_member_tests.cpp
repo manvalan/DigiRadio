@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 543D-7846-E280-8516
+// uses-cert: stamp-file GOLD 645D-F63E-306A-183D
 /// @file
 /// Exact text of the "store" member of the radio object.
 
@@ -15,7 +15,7 @@ namespace {
 using radio_health::renderStoreMember;
 
 /// A valid store with the synthetic images of the tests.
-// uses-cert: stamp GOLD 4F94-CA49-3C14-6F6D
+// uses-cert: stamp GOLD F7C3-6B19-860B-1A67
 radio::StoreReport validStore()
 {
     radio::StoreReport store{.state = radio::StoreState::Valid};
@@ -23,7 +23,7 @@ radio::StoreReport validStore()
         store.images[i] = {
             .size = radio_test::sizeOf(radio_test::kImageSizes[i]),
             .crc32 = radio_test::crcOf(radio_test::kImageCrcs[i]),
-                           .ok = true};
+                           .verdict = radio::ImageVerdict::Good};
     }
     return store;
 }
@@ -50,12 +50,12 @@ TEST(StoreMember, listsTheImagesOfAValidStore)
 }
 
 /// Only the image whose CRC differs is marked.
-// uses-cert: stamp GOLD F834-C119-BDC6-6BE4
+// uses-cert: stamp GOLD B37C-4F22-C7CE-AD1D
 TEST(StoreMember, marksTheBadImageOnly)
 {
     radio::StoreReport store = validStore();
     store.state = radio::StoreState::CrcBad;
-    store.images[1].ok = false;
+    store.images[1].verdict = radio::ImageVerdict::Bad;
     EXPECT_EQ(renderStoreMember(store),
               R"({"state":"crc_bad",)"
               R"("patch":{"size":100,"crc":"0x821D3E85"},)"

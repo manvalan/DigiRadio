@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0BBD-158F-4AF9-1225
+// uses-cert: stamp-file GOLD 1F05-C72F-AFE6-69DD
 /// @file
 /// Host tests of the views of the radio values.
 
@@ -14,12 +14,12 @@ using radio_api::serviceViewsOf;
 using radio_api::statusViewOf;
 
 /// A booted radio on FM with a valid channel.
-// uses-cert: stamp GOLD DFAD-CEB2-CF21-4059
+// uses-cert: stamp GOLD 7364-EBD6-E8DB-2B01
 radio::RadioHealth fmHealth()
 {
     radio::RadioHealth health{};
-    health.analog = true;
-    health.chip = {radio::RadioBand::Fm, true};
+    health.analog = radio::AnalogSupply::On;
+    health.chip = {radio::Band::Fm, radio::ChipRun::Booted};
     health.fm = radio::FmSignal{
         .rssiDbuv = radio_api_test::kRssi,
         .snr = core::Level<core::dB>{radio_api_test::kSnr},
@@ -30,12 +30,12 @@ radio::RadioHealth fmHealth()
 }
 
 /// A booted radio on DAB with an acquired ensemble.
-// uses-cert: stamp GOLD 2597-FDBE-F1D2-D585
+// uses-cert: stamp GOLD 592F-8A96-25B5-25DD
 radio::RadioHealth dabHealth()
 {
     radio::RadioHealth health{};
-    health.analog = true;
-    health.chip = {radio::RadioBand::Dab, true};
+    health.analog = radio::AnalogSupply::On;
+    health.chip = {radio::Band::Dab, radio::ChipRun::Booted};
     health.dab = radio::DabSignal{
         .levels = {radio_api_test::kRssi,
                    core::Level<core::dB>{radio_api_test::kSnr},

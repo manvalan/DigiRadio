@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E07F-1CF1-CDEB-F384
+// uses-cert: stamp-file GOLD 7342-F5AD-800E-1A26
 /// @file
 /// Host tests of the whole radio over fakes of the board.
 
@@ -24,7 +24,7 @@ constexpr core::Instant<core::ms> kBoot{core::Delay<core::ms>{0}};
 }  // namespace
 
 /// With the analog side off a turn of the task uses no line and no bus.
-// uses-cert: stamp GOLD 009E-8F0A-1491-F658
+// uses-cert: stamp GOLD D63A-2978-8128-B398
 TEST(RadioStack, AnalogOffTouchesNothing)
 {
     RadioStackRig rig;
@@ -33,7 +33,7 @@ TEST(RadioStack, AnalogOffTouchesNothing)
     EXPECT_TRUE(rig.board.smode.calls().empty());
     EXPECT_EQ(rig.board.spi.reopened, 0);
     EXPECT_EQ(rig.board.spi.transfers, 0);
-    EXPECT_FALSE(rig.stack.health().health().analog);
+    EXPECT_EQ(rig.stack.health().health().analog, radio::AnalogSupply::Off);
 }
 
 /// Powered by a person, a boot selects SPI, opens the bus and drives the

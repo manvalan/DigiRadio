@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 62C0-1CDB-67BD-3B81
+// uses-cert: stamp-file GOLD 2CE3-5EF7-BF98-AA44
 /// @file
 /// Host tests of the DAB services and of the refresh of the radio service.
 
@@ -243,14 +243,15 @@ TEST(RadioServiceRefresh, AnalogOffUsesNoBus)
 }
 
 /// health() is read by other tasks while the radio task works.
-// uses-cert: stamp GOLD 28E5-7117-04CB-742E
+// uses-cert: stamp GOLD 2A64-09D9-2CD0-2A87
 TEST(RadioServiceThreads, HealthIsReadWhileCommandsRun)
 {
     ServiceRig rig;
     std::size_t seen = 0;
     std::thread reader([&] {
         for (std::size_t i = 0; i < radio_test::kConcurrentReads; ++i) {
-            seen += rig.service.health().analog ? 1 : 0;
+            const auto supply = rig.service.health().analog;
+            seen += supply == radio::AnalogSupply::On ? 1 : 0;
         }
     });
     prepare(rig);
