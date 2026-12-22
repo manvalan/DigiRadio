@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7848-967C-CB49-9535
+// uses-cert: stamp-file GOLD DC5B-08C2-25CF-3B94
 /// @file
 /// Host tests of the self-test runner: each of the six checks records the
 /// outcome the board really shows, and a check that did not run stays NotRun.
@@ -399,10 +399,10 @@ TEST_F(SelfTestRunnerFixture, AFoundSafeImageIsKeptWithoutRereadingTheFlash)
     EXPECT_EQ(resultOf(CheckId::SafeSlotPresent), CheckResult::Passed);
 }
 
-/// No run of the cap 1 checks records CompositionComplete: it stays NotRun,
-/// so the report never passes as a whole on the integration branch.
-// uses-cert: stamp GOLD 15D5-2878-EDB1-65E4
-TEST_F(SelfTestRunnerFixture, CompositionCompleteIsNeverRecorded)
+/// No run of the cap 1 checks records Peripherals: only the peripheral
+/// registry does, so the cap 1 runner alone never passes as a whole.
+// uses-cert: stamp GOLD 77DB-6081-D323-04DD
+TEST_F(SelfTestRunnerFixture, PeripheralsIsNeverRecordedByTheRunner)
 {
     installSafeSlot();
     recordBootWithWrite();
@@ -411,6 +411,6 @@ TEST_F(SelfTestRunnerFixture, CompositionCompleteIsNeverRecorded)
     runner_.runBootChecks();
     runner_.runLiveChecks();
     runner_.recheck();
-    EXPECT_EQ(resultOf(CheckId::CompositionComplete), CheckResult::NotRun);
+    EXPECT_EQ(resultOf(CheckId::Peripherals), CheckResult::NotRun);
     EXPECT_FALSE(runner_.report().allPassed());
 }

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3873-6D86-E2DB-AE9D
+// uses-cert: stamp-file GOLD D4ED-2B4F-D06A-6C95
 /// @file
 /// Host tests of the confirm task: it starts one task, beats, checks and asks
 /// the application at each period, and never confirms before the window.
@@ -22,6 +22,8 @@
 #include "boot_shell/idf_ota_sink.hpp"
 #include "boot_shell/self_test_runner.hpp"
 #include "boot_shell/task_constants.hpp"
+#include "diag/self_test_with_peripherals.hpp"
+#include "diag_fakes.hpp"
 #include "fake_boot_parts.hpp"
 #include "fake_esp_http_api.hpp"
 #include "fake_esp_nvs_api.hpp"
@@ -91,55 +93,26 @@ boot::HealthReport healthyReport()
     return report;
 }
 
-}  // namespace
-
-/// Self-test source of a fully composed main: the runner of chapter 1 plus
-/// the CompositionComplete check that the composition will record.
-// uses-cert: stamp GOLD 6A91-F9BD-9D55-14D4
-class ComposedSource final : public boot::ISelfTestSource {
-public:
-    /// Wraps the runner; composed is the outcome main records for the check.
-    // uses-cert: stamp GOLD 6F09-8389-009A-DAC8
-    ComposedSource(boot::ISelfTestSource& inner, boot::CheckResult composed)
-        : inner_(inner), composed_(composed)
-    {
-    }
-
-    /// Report of the runner with the composition check set.
-    // uses-cert: stamp GOLD DFB0-DE8C-AEE9-794A
-    [[nodiscard]] boot::SelfTestReport report() const override
-    {
-        boot::SelfTestReport report = inner_.report();
-        report.record(boot::CheckId::CompositionComplete, composed_);
-        return report;
-    }
-
-    /// Runs the checks of the runner again.
-    // uses-cert: stamp GOLD 2FFA-7EA8-752F-DA7F
-    void recheck() override { inner_.recheck(); }
-
-private:
-    boot::ISelfTestSource& inner_;
-    boot::CheckResult composed_;
-};
-
-/// The runner of chapter 1 and the source of a fully composed main over it.
-// uses-cert: stamp GOLD 2955-8D39-2E7B-4BBF
-struct CheckRig {
-    /// Builds the runner over the inputs and wraps it as composed.
-    // uses-cert: stamp GOLD F154-1D1E-4AFD-14D5
-    explicit CheckRig(boot_shell::SelfTestInputs inputs)
-        : runner(inputs), composed(runner, boot::CheckResult::Passed)
+/// The self-test the application reads: the real runner with the peripheral
+/// checks added, each of them passing unless a test changes it.
+// uses-cert: stamp GOLD 73B9-5569-C888-E389
+struct GatedSelfTest {
+    // uses-cert: stamp GOLD C4C3-7748-C678-1483
+    explicit GatedSelfTest(boot_shell::SelfTestInputs inputs) noexcept
+        : runner(inputs)
     {
     }
 
     boot_shell::SelfTestRunner runner;
-    ComposedSource composed;
+    diag_test::FilledRegistry peripherals;
+    diag::SelfTestWithPeripherals gated{runner, peripherals.registry};
 };
+
+}  // namespace
 
 /// Fixture: a real self-test runner and application over fakes, so that the
 /// confirm task decides from the same checks the board would run.
-// uses-cert: stamp GOLD 8732-3F31-466B-23E9
+// uses-cert: stamp GOLD D474-11A8-5812-8B3A
 class ConfirmTaskFixture : public boot_shell_test::OtaFixture {
 protected:
     /// Parts of the task over the fixture, with the given stop condition.
@@ -182,13 +155,13 @@ protected:
 
     /// Board as the start leaves it when no safe image is on the other slot:
     /// the link is up, the server answers, the boot is recorded and checked.
-    // uses-cert: stamp GOLD 4F6D-F4B3-B25A-AFA8
+    // uses-cert: stamp GOLD 3625-C3EE-CEA7-866B
     void arrangeBoardWithoutSafeSlot()
     {
         runtime_.station.linkUp();
         ASSERT_TRUE(rig_.server.start().has_value());
         records_.guard.recordBoot();
-        checks_.runner.runBootChecks();
+        selfTest_.runner.runBootChecks();
         app_.health.setReport(healthyReport());
     }
 
@@ -210,11 +183,12 @@ protected:
     boot_shell_test::RecordRig records_;
     boot_shell_test::RuntimeRig runtime_;
     boot_shell::HealthProbe probe_{rig_.http};
-    CheckRig checks_{boot_shell::SelfTestInputs{
+    GatedSelfTest selfTest_{boot_shell::SelfTestInputs{
         runtime_.nvs, runtime_.station, probe_, runtime_.monitor,
         runtime_.clock, records_.guard, table_}};
     boot_shell_test::AppRig app_{
-        boot_shell_test::AppWiring{records_, rig_, table_, checks_.composed}};
+        boot_shell_test::AppWiring{records_, rig_, table_,
+                                   selfTest_.gated}};
     boot_shell_test::FakeEspTaskApi tasks_;
 };
 
@@ -277,6 +251,20 @@ TEST_F(ConfirmTaskFixture, ANotRunCheckBlocksTheConfirmation)
 {
     arrangeHealthyBoard();
     runtime_.station.linkDown();
+    const auto run = untilPeriods(kPeriodsBeforeWindow * 2);
+    boot_shell::ConfirmTask task(tasks_, partsWith(run));
+    startTask(task);
+    task.runPeriods();
+    EXPECT_EQ(confirmationCount(), 0U);
+    EXPECT_EQ(rejectionCount(), 0U);
+}
+
+/// A peripheral that has not passed keeps an otherwise healthy image waiting.
+// uses-cert: stamp GOLD 81A0-32C7-1E48-6FDE
+TEST_F(ConfirmTaskFixture, APendingPeripheralBlocksTheConfirmation)
+{
+    arrangeHealthyBoard();
+    selfTest_.peripherals.checks.front().outcome = diag::Outcome::NotRun;
     const auto run = untilPeriods(kPeriodsBeforeWindow * 2);
     boot_shell::ConfirmTask task(tasks_, partsWith(run));
     startTask(task);

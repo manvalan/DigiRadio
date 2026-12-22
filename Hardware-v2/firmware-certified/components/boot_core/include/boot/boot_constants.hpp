@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A544-14B2-ADDC-42A2
+// uses-cert: stamp-file GOLD F140-0B1B-1458-E90F
 /// @file
 /// Timing and policy values of the boot path.
 #pragma once

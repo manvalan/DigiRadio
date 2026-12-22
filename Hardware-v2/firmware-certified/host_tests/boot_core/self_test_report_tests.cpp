@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6AA0-8364-6786-CC62
+// uses-cert: stamp-file GOLD B782-AD88-ABDF-5275
 /// @file
 /// Host tests of the record of the boot self-test checks.
 
@@ -64,9 +64,9 @@ TEST(SelfTestReport, OneCheckThatIsNotPassedFailsTheReport)
     }
 }
 
-// uses-cert: stamp GOLD FF35-D137-3848-1440
+// uses-cert: stamp GOLD 261B-28AB-6C41-AB3B
 TEST(SelfTestReport, CheckCountMatchesTheCheckIds)
 {
-    EXPECT_EQ(static_cast<std::size_t>(boot::CheckId::CompositionComplete) + 1,
+    EXPECT_EQ(static_cast<std::size_t>(boot::CheckId::Peripherals) + 1,
               boot::kCheckCount);
 }

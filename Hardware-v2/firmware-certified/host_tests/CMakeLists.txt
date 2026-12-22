@@ -1661,6 +1661,43 @@ add_executable(esp_i2s_link_io_tests audio_shell/esp_i2s_link_io_tests.cpp)
 target_link_libraries(esp_i2s_link_io_tests PRIVATE aio_shell_logic
   GTest::gtest_main)
 add_test(NAME esp_i2s_link_io_tests COMMAND esp_i2s_link_io_tests)
+# ---- diag_core and diag_api (step G2) ----
+add_library(diag_core
+  ../components/diag_core/src/diag_check.cpp
+  ../components/diag_core/src/diag_registry.cpp
+  ../components/diag_core/src/self_test_with_peripherals.cpp)
+target_include_directories(diag_core PUBLIC ../components/diag_core/include)
+target_link_libraries(diag_core PUBLIC platform_core boot_core)
+
+add_library(diag_api ../components/diag_api/src/peripheral_checks.cpp)
+target_include_directories(diag_api PUBLIC ../components/diag_api/include)
+target_link_libraries(diag_api PUBLIC diag_core net_api)
+
+add_executable(diag_checks_tests diag_core/diag_checks_tests.cpp)
+target_link_libraries(diag_checks_tests PRIVATE diag_core GTest::gtest_main)
+add_test(NAME diag_checks_tests COMMAND diag_checks_tests)
+
+add_executable(diag_registry_tests diag_core/diag_registry_tests.cpp)
+target_link_libraries(diag_registry_tests PRIVATE diag_core GTest::gtest_main)
+add_test(NAME diag_registry_tests COMMAND diag_registry_tests)
+
+add_executable(self_test_with_peripherals_tests
+  diag_core/self_test_with_peripherals_tests.cpp)
+target_include_directories(self_test_with_peripherals_tests PRIVATE boot_core)
+target_link_libraries(self_test_with_peripherals_tests PRIVATE diag_core
+  GTest::gtest_main)
+add_test(NAME self_test_with_peripherals_tests
+  COMMAND self_test_with_peripherals_tests)
+
+add_executable(peripheral_checks_tests diag_core/peripheral_checks_tests.cpp)
+target_link_libraries(peripheral_checks_tests PRIVATE diag_api
+  GTest::gtest_main)
+add_test(NAME peripheral_checks_tests COMMAND peripheral_checks_tests)
+
+# The confirm task decides over the runner plus the peripheral checks.
+target_include_directories(confirm_task_tests PRIVATE diag_core)
+target_link_libraries(confirm_task_tests PRIVATE diag_core)
+
 add_executable(compact_status_tests ble_maint/compact_status_tests.cpp)
 target_include_directories(compact_status_tests PRIVATE ble_maint)
 target_link_libraries(compact_status_tests PRIVATE ble_maint

@@ -1,0 +1,90 @@
+// uses-cert: stamp-file GOLD EC71-EA34-8BA4-4909
+/// @file
+/// Host tests of the peripheral checks as the API reports them.
+
+#include <cstddef>
+#include <string>
+
+#include <gtest/gtest.h>
+
+#include "diag_api/peripheral_checks.hpp"
+#include "diag_fakes.hpp"
+
+namespace {
+
+using api::CheckOutcome;
+using diag::Outcome;
+
+/// A check that fills the whole buffer and leaves no NUL.
+// uses-cert: stamp GOLD 8132-2B84-B01F-1786
+class UnterminatedCheck final : public diag::IDiagCheck {
+public:
+    // uses-cert: stamp GOLD D852-86BB-E7AF-076B
+    [[nodiscard]] diag::Reading read() const override
+    {
+        diag::Reading reading;
+        reading.detail.fill('x');
+        return reading;
+    }
+};
+
+}  // namespace
+
+// uses-cert: stamp GOLD 6F81-2B84-1065-8E51
+TEST(PeripheralChecks, ReportsEveryCheckInTheExpectedOrder)
+{
+    const diag_test::FilledRegistry filled;
+    const auto views = diag::peripheralChecks(filled.registry);
+    ASSERT_EQ(views.size(), diag::kPeripheralCheckCount);
+    for (std::size_t at = 0; at < views.size(); ++at) {
+        EXPECT_EQ(views[at].name, diag::kPeripheralCheckNames[at]);
+    }
+}
+
+// uses-cert: stamp GOLD AF7F-5AEB-A6E2-10FF
+TEST(PeripheralChecks, MapsOutcomeAndDetail)
+{
+    diag_test::FilledRegistry filled;
+    filled.checks[1].outcome = Outcome::Failed;
+    filled.checks[1].detail = "absent";
+    filled.checks[2].outcome = Outcome::NotRun;
+    const auto views = diag::peripheralChecks(filled.registry);
+    EXPECT_EQ(views.at(0).outcome, CheckOutcome::MeasuredOk);
+    EXPECT_EQ(views.at(1).outcome, CheckOutcome::MeasuredFailed);
+    EXPECT_EQ(views.at(1).detail, "absent");
+    EXPECT_EQ(views.at(2).outcome, CheckOutcome::NotRun);
+}
+
+// uses-cert: stamp GOLD F299-08D2-28F3-9374
+TEST(PeripheralChecks, UnregisteredChecksAreSkippedNeverOk)
+{
+    const diag::DiagRegistry registry;
+    for (const auto& view : diag::peripheralChecks(registry)) {
+        EXPECT_EQ(view.outcome, CheckOutcome::NotRun);
+        EXPECT_EQ(view.detail, "not_registered");
+    }
+}
+
+// uses-cert: stamp GOLD 6EFA-0A42-03A3-25A3
+TEST(PeripheralChecks, UnterminatedDetailStopsAtTheBufferEnd)
+{
+    diag::DiagRegistry registry;
+    const UnterminatedCheck check;
+    ASSERT_TRUE(registry.add(diag::PeripheralCheck::Charger, check));
+    EXPECT_EQ(diag::peripheralChecks(registry).front().detail,
+              std::string(diag::kDetailSize, 'x'));
+}
+
+// uses-cert: stamp GOLD 72AE-7C34-ED1D-3D34
+TEST(PeripheralChecks, ARefusedRegistrationAddsTheRegistryError)
+{
+    diag_test::FilledRegistry filled;
+    const diag_test::FakeCheck other;
+    ASSERT_FALSE(filled.registry.add(diag::PeripheralCheck::Bt, other));
+    const auto views = diag::peripheralChecks(filled.registry);
+    ASSERT_EQ(views.size(), diag::kPeripheralCheckCount + 1);
+    EXPECT_EQ(views.front().name, diag::kPeripheralCheckNames.front());
+    EXPECT_EQ(views.back().name, "registry");
+    EXPECT_EQ(views.back().outcome, CheckOutcome::MeasuredFailed);
+    EXPECT_EQ(views.back().detail, "registry_error");
+}
