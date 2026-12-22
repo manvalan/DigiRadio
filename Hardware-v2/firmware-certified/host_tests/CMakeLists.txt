@@ -733,6 +733,7 @@ add_library(dsp_core
   ../components/dsp_core/src/meter_id.cpp
   ../components/dsp_core/src/meter_level.cpp
   ../components/dsp_core/src/level_meter.cpp
+  ../components/dsp_core/src/meter_probe_job.cpp
   ../components/dsp_core/src/compressor.cpp
   ../components/dsp_core/src/compressor_setup.cpp
   ../components/dsp_core/src/toslink_delay_control.cpp
@@ -843,6 +844,7 @@ add_executable(dsp_core_tests
   dsp_core/meter_level_tests.cpp
   dsp_core/level_meter_tests.cpp
   dsp_core/request_slot_tests.cpp
+  dsp_core/meter_probe_job_tests.cpp
   dsp_core/i2s_option_tests.cpp
   dsp_core/net_address_tests.cpp
   dsp_core/platform_adapters_tests.cpp

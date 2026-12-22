@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 33D4-170D-B203-88BB
+// uses-cert: stamp-file GOLD 9FF1-F852-CEEC-629C
 /// @file
 /// Words and levels of the meter tests. Values only.
 #pragma once
@@ -45,5 +45,13 @@ namespace dsp::meter_test {
 constexpr std::int32_t kRounds = 500;
 constexpr std::chrono::milliseconds kAnswerWait{5000};
 constexpr std::chrono::milliseconds kShortWait{5};
+
+}  // namespace dsp::meter_test
+
+namespace dsp::meter_test {
+
+constexpr std::chrono::milliseconds kStart{1000};
+constexpr std::chrono::milliseconds kAfter{600};
+constexpr std::chrono::milliseconds kAlmost{599};
 
 }  // namespace dsp::meter_test
