@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B824-1A53-B2C4-2478
+// uses-cert: stamp-file GOLD A833-1E3A-2642-CB9F
 /// @file
 /// The groups a RadioStack is made of.
 #pragma once
@@ -18,9 +18,15 @@
 #include "radio/cts_waiter.hpp"
 #include "radio/gated_reset_pin.hpp"
 #include "radio/gated_spi_device.hpp"
+#include "radio/metadata_box.hpp"
 #include "radio/post_boot_configurator.hpp"
+#include "radio/programme_data.hpp"
+#include "radio/radio_activities.hpp"
 #include "radio/radio_parts.hpp"
 #include "radio/radio_service.hpp"
+#include "radio/rds_box.hpp"
+#include "radio/rds_job.hpp"
+#include "radio/service_data_job.hpp"
 #include "radio/service_list_box.hpp"
 #include "radio/si_transport.hpp"
 #include "radio/smode_reset_pin.hpp"
@@ -28,6 +34,7 @@
 #include "radio/store_images.hpp"
 #include "radio/xtal_stores.hpp"
 #include "radio_api/calibration_control_adapter.hpp"
+#include "radio_api/radio_scan_adapter.hpp"
 #include "radio_api/tuner_control_adapter.hpp"
 #include "radio_shell/epoch_spi_device.hpp"
 #include "radio_shell/flash_chip_api.hpp"
@@ -109,8 +116,15 @@ struct RadioLines {
     radio::GatedSpiDevice spi;
 };
 
-/// Clock, pauses and sign of life of the radio.
-// uses-cert: stamp GOLD 9D68-1AFC-09F2-71FE
+/// What the scans publish.
+// uses-cert: stamp GOLD 7093-131E-7A57-344C
+struct RadioScans {
+    /// Published scan data.
+    radio::ScanBox box;
+};
+
+/// Clock, pauses and sign of life of the radio, and its scan data.
+// uses-cert: stamp GOLD 8D14-DFC6-0B5D-584A
 struct RadioPace {
     /// Over the timer and the ticks.
     explicit RadioPace(const RadioSystemSeams& system);
@@ -123,6 +137,8 @@ struct RadioPace {
     HeartbeatAlive alive;
     /// Pause that beats.
     radio::BeatingDelay beating;
+    /// Scan data, stamped with the clock.
+    RadioScans scans;
 };
 
 /// The image store and the boot of the chip.
@@ -148,17 +164,55 @@ struct RadioChip {
     radio::BootLoader loader;
 };
 
+/// The data of the programme on air and the jobs of the task.
+// uses-cert: stamp GOLD 6FC5-80CE-9F7C-4993
+struct RadioProgramme {
+    /// Over the clock of the pauses.
+    explicit RadioProgramme(const core::IMonotonicClock& clock);
+
+    /// Raw bytes of a data block.
+    radio::ServiceBlockBuffer buffer;
+    /// Published programme.
+    radio::MetadataBox box;
+    /// Label of the service on air.
+    radio::ProgrammeData data;
+    /// Read of the data queue.
+    radio::ServiceDataJob job;
+    /// Published RDS.
+    radio::RdsBox rdsBox;
+    /// Read of the RDS FIFO.
+    radio::RdsJob rdsJob;
+    /// Jobs of the task besides the commands.
+    radio::RadioActivities activities;
+};
+
+/// The scans as the HTTP layer reaches them.
+// uses-cert: stamp GOLD B5E7-D8DF-C173-9CBF
+struct RadioScanFront {
+    /// Over the command queue and the scan data.
+    RadioScanFront(RadioMailbox& mailbox, RadioPace& pace);
+
+    /// Scans run and awaited.
+    radio_api::ScanCall call;
+    /// Scan and spectrum ports.
+    radio_api::RadioScanAdapter ports;
+};
+
 /// What the other tasks reach the radio through, and its own loop.
-// uses-cert: stamp GOLD 31D1-561D-8347-764A
+// uses-cert: stamp GOLD 5DCE-2F0A-4513-A271
 struct RadioFront {
     /// Over the service.
     RadioFront(radio::RadioService& service, RadioPace& pace,
-               IRadioSignals& signals);
+               IRadioSignals& signals, const radio::IAnalogState& analog);
 
     /// Published DAB services.
     radio::ServiceListBox lists;
     /// Command queue.
     RadioMailbox mailbox;
+    /// Programme on air.
+    RadioProgramme programme;
+    /// Scans of the HTTP layer.
+    RadioScanFront scan;
     /// Tuner port of the HTTP layer.
     radio_api::TunerControlAdapter tuner;
     /// Calibration port of the HTTP layer.

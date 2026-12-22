@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9CD0-E8D5-BF83-C718
+// uses-cert: stamp-file GOLD 9A18-FCCB-BC70-788E
 /// @file
 /// Names used by the radio health.
 #pragma once
@@ -27,6 +27,7 @@ constexpr auto kRadioErrorNames = std::to_array<std::string_view>({
     "gpio",
     "analog_off",
     "unknown_service",
+    "busy",
 });
 
 static_assert(kRadioErrorNames.size() ==

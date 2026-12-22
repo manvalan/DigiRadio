@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CA99-A531-A319-4691
+// uses-cert: stamp-file GOLD 0EEB-5672-3DB5-2AAB
 /// @file
 /// Values of the tests of the calibration calculations. The frequencies are
 /// worked out by hand: new = old - round(old * ppm * 60 / 100 / 1000000).
@@ -53,5 +53,8 @@ constexpr std::int32_t kFarStation = 16;
 
 /// The full scale of the field.
 constexpr std::int32_t kFullScale = 254;
+
+/// The lowest value of the field, refused also without the AFC rail flag.
+constexpr std::int32_t kBottomScale = -256;
 
 }  // namespace radio_test

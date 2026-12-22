@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3B21-2C9B-C08B-AE17
+// uses-cert: stamp-file GOLD 7BFC-E7C3-D4A3-C07E
 /// @file
 /// Values of the tests of the calibration port.
 #pragma once
@@ -32,9 +32,15 @@ constexpr std::uint64_t kApplyDeadline = 11000;
 /// A measured error.
 constexpr core::Deviation<core::ppm> kMeasured{20};
 
+/// The values the radio proposes.
+constexpr radio::PowerUpParams kProposed{
+    radio::CrystalBias::fixed(kBiasSetting),
+    radio::CrystalFrequency::fixed(kAccepted),
+    radio::CrystalTrim::fixed(kTrimSetting)};
+
 /// A proposal of the radio.
 constexpr radio::CrystalProposal kProposal{
-    radio::kDefaultPowerUp, kMeasured, radio::ProposalKind::Changes,
+    kProposed, kMeasured, radio::ProposalKind::Changes,
     radio::StationCount::Two, radio::RestoreOutcome::Restored};
 
 /// A report of the radio.
