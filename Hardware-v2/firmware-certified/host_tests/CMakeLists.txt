@@ -1358,6 +1358,15 @@ add_executable(u3_prober_tests storage_core/u3_prober_tests.cpp)
 target_link_libraries(u3_prober_tests PRIVATE storage_core GTest::gtest_main)
 add_test(NAME u3_prober_tests COMMAND u3_prober_tests)
 
+# Whole-file store of the filesystem.
+target_sources(storage_core PRIVATE
+  ../components/storage_core/src/file_name.cpp
+  ../components/storage_core/src/file_store.cpp)
+
+add_executable(file_store_tests storage_core/file_store_tests.cpp)
+target_link_libraries(file_store_tests PRIVATE storage_core GTest::gtest_main)
+add_test(NAME file_store_tests COMMAND file_store_tests)
+
 # Services NVS adapter (10.8).
 add_library(svc_shell_lib
   ../components/services_shell/src/nvs_services_store.cpp)
