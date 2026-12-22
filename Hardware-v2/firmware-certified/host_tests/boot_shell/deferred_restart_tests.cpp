@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0D12-AE0D-C314-0E51
+// uses-cert: stamp-file GOLD 72F8-2CDA-3D38-6F0A
 /// @file
 /// Tests of the deferred restart: the caller returns before the board
 /// reboots, the reboot runs once in its own task, and a task that cannot
@@ -70,14 +70,14 @@ TEST_F(DeferredRestartTest, TaskRestartsOnceAfterTheDelayAsked)
     EXPECT_TRUE(tasks_.suspended());
 }
 
-// uses-cert: stamp GOLD F570-CE57-711B-442F
+// uses-cert: stamp GOLD 6396-436A-B0DA-A235
 TEST_F(DeferredRestartTest, TaskHasItsOwnNameStackAndPriority)
 {
     restart_.restartAfter(kSampleDelay);
     ASSERT_TRUE(tasks_.started().has_value());
     EXPECT_STREQ(tasks_.started()->name, boot_shell::kRestartTaskName);
     EXPECT_EQ(tasks_.started()->stackWords,
-              boot_shell::kRestartTaskStackWords);
+              boot_shell::kRestartTaskStackBytes);
     EXPECT_EQ(tasks_.started()->priority, boot_shell::kRestartTaskPriority);
 }
 
@@ -122,6 +122,15 @@ TEST_F(DeferredRestartTest, BootControlReturnsBeforeTheBoardRestarts)
     runStartedTask();
     ASSERT_EQ(chip_.delays().size(), 1U);
     EXPECT_EQ(chip_.delays().front(), boot::kRestartDelay);
+}
+
+// uses-cert: stamp GOLD F6BC-6500-50B6-9A34
+TEST_F(DeferredRestartTest, BootControlReportsThePendingRestart)
+{
+    boot_shell::IdfBootControl control{ota_, restart_};
+    EXPECT_EQ(control.restartState(), RestartState::Idle);
+    control.restart();
+    EXPECT_EQ(control.restartState(), RestartState::Scheduled);
 }
 
 }  // namespace

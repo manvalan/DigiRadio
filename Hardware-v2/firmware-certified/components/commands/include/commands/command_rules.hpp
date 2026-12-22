@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 97AC-4531-7584-F489
+// uses-cert: stamp-file GOLD 51E2-1C9E-417B-A697
 /// @file
 /// Command registry: which command may arrive over which channel.
 #pragma once
@@ -69,6 +69,8 @@ enum class CommandId : std::uint8_t {
     BridgeOpenProgram,
     /// Closes the DSP bridge.
     BridgeClose,
+    /// Gives the consent to confirm the running image; confirms nothing.
+    GrantConfirmConsent,
 };
 
 /// The channels a command can arrive over.
@@ -169,6 +171,7 @@ constexpr std::array<CommandRule, kCommandCount> kCommandTable{{
     {CommandId::BridgeOpen, kHttpOnly, SideEffect::DspDebug},
     {CommandId::BridgeOpenProgram, kHttpOnly, SideEffect::DspDebug},
     {CommandId::BridgeClose, kHttpOnly, SideEffect::DspDebug},
+    {CommandId::GrantConfirmConsent, kHttpOnly, SideEffect::ConfigWrite},
 }};
 
 /// The table row of a command, or nothing when the id is not in the table.
@@ -268,6 +271,9 @@ static_assert(allows(CommandId::AnalogAutoOff, Channel::Ble)
 static_assert(allows(CommandId::BatteryFittedSet, Channel::Ble)
                   == Verdict::Denied,
               "BatteryFittedSet must not be admitted over BLE");
+static_assert(allows(CommandId::GrantConfirmConsent, Channel::Ble)
+                  == Verdict::Denied,
+              "GrantConfirmConsent must not be admitted over BLE");
 static_assert(allows(CommandId::Status, Channel::Ble) == Verdict::Allowed,
               "Status must be admitted over BLE");
 static_assert(allows(CommandId::Diag, Channel::Ble) == Verdict::Allowed,

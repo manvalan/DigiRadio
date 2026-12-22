@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6AB4-1AD9-50FE-AE71
+// uses-cert: stamp-file GOLD 2B9B-4438-B90D-C4F0
 /// @file
 /// Host tests of the command registry: every command on every channel.
 
@@ -57,6 +57,7 @@ constexpr std::array<ExpectedVerdicts, commands::kCommandCount> kExpected{{
     {CommandId::BridgeOpen, Verdict::Allowed, Verdict::Denied},
     {CommandId::BridgeOpenProgram, Verdict::Allowed, Verdict::Denied},
     {CommandId::BridgeClose, Verdict::Allowed, Verdict::Denied},
+    {CommandId::GrantConfirmConsent, Verdict::Allowed, Verdict::Denied},
 }};
 
 /// True when the side effect writes, erases or confirms an image or a memory,

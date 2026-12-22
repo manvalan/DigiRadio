@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 455D-7C68-0775-A0A8
+// uses-cert: stamp-file GOLD AD6D-9B05-6C6A-C207
 /// @file
 /// Guard that sends a boot looping on faults to the safe image.
 #pragma once
@@ -14,12 +14,15 @@ namespace boot {
 enum class GuardAction { ContinueBoot, GoToSafe };
 
 /// Counts abnormal resets in a row and decides whether this boot must go to
-/// the safe image. recordBoot() runs once per boot, before any other
-/// initialisation, and stores the counter on every boot: a boot whose write
-/// succeeded is the proof that the history works. The count is cleared only
-/// by onStable(), so a boot that resets by software or power-on neither adds
-/// to it nor clears it.
-// uses-cert: stamp GOLD A566-D205-5552-50B6
+/// the safe image. A count stored at the limit is held: it sends every later
+/// boot of the same image to the safe image again, a restart asked by
+/// software included. The history counts another image (an update) from
+/// zero. recordBoot() runs once per boot, before any other initialisation,
+/// and stores the counter on every boot: a boot whose write succeeded is the
+/// proof that the history works. The count is cleared only by onStable(), so
+/// a boot that resets by software or power-on neither adds to it nor clears
+/// it.
+// uses-cert: stamp GOLD 08B2-4646-9F52-5A20
 class BootLoopGuard {
 public:
     /// Binds the guard to the history and to the abnormal resets allowed in
@@ -31,9 +34,21 @@ public:
     /// limit: the boot goes to the safe image.
     void recordBoot() noexcept;
 
-    /// Clears the counter: the running boot has proven stable. The confirm
-    /// cycle calls it only after the running image was confirmed.
+    /// Clears the counter: the running boot has proven stable. The
+    /// application calls it once the stable uptime is reached, whether or
+    /// not the image is confirmed.
     void onStable() noexcept;
+
+    /// Stores the counter at the limit, so that later boots know that the
+    /// safe image was needed and could not be had. Writes nothing when a
+    /// counter access of this boot failed.
+    void holdAtLimit() noexcept;
+
+    /// Counts a boot that must be restarted because it could not start, as
+    /// one more abnormal reset. action() becomes GoToSafe, and the restart
+    /// must not be asked, when the count reaches the limit or cannot be
+    /// kept.
+    void recordFailedBoot() noexcept;
 
     /// True when the counter write of recordBoot() succeeded in this boot.
     [[nodiscard]] bool bootWasRecorded() const noexcept;
@@ -49,6 +64,9 @@ public:
 private:
     /// Decides an abnormal boot and stores the counter that follows from it.
     void decideAbnormalBoot(std::uint8_t count) noexcept;
+
+    /// Decides a boot that finds the counter already at the limit.
+    void decideHeldBoot(std::uint8_t count) noexcept;
 
     /// Stores the counter, and records the failure if the write fails.
     void storeCount(std::uint8_t count) noexcept;
