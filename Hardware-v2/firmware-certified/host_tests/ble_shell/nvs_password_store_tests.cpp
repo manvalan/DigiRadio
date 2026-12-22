@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6FF7-CA1A-9A61-A1CE
+// uses-cert: stamp-file GOLD F40C-6B65-FE64-3C28
 /// @file
 /// Host tests of the password record store over the fake NVS: a missing record
 /// is nothing, a corrupt one is an error and is never touched, a failed save
@@ -36,12 +36,13 @@ std::string recordKey()
 }
 
 /// A valid record with the given fill byte in its verifier.
-// uses-cert: stamp GOLD 4257-CC42-B132-0804
+// uses-cert: stamp GOLD CBB8-8195-CEAF-E103
 PasswordRecord recordFilledWith(std::uint8_t fill)
 {
     const std::array<std::uint8_t, ble_maint::kSrpSaltBytes> salt{};
     const std::vector<std::uint8_t> verifier(ble_maint::kSrpSaltBytes, fill);
-    ble_maint::PasswordHash hash{};
+    ble_maint::PasswordHash hash{{}, {},
+                                 ble_maint::kDefaultPbkdf2Iterations};
     return PasswordRecord::make(salt, verifier, hash).value();
 }
 
@@ -144,4 +145,21 @@ TEST_F(PasswordStoreFixture, AFailedCommitIsAWriteFailure)
 
     ASSERT_FALSE(saved.has_value());
     EXPECT_EQ(saved.error(), StoreError::WriteFailed);
+}
+
+// uses-cert: stamp GOLD F3EA-C1E0-9755-E473
+TEST_F(PasswordStoreFixture, TheLargestRecordFitsTheStore)
+{
+    const std::array<std::uint8_t, ble_maint::kSrpSaltBytes> salt{};
+    const std::vector<std::uint8_t> verifier(ble_maint::kSrpVerifierMaxBytes,
+                                             1);
+    const ble_maint::PasswordHash hash{{}, {},
+                                       ble_maint::kDefaultPbkdf2Iterations};
+    const auto record = PasswordRecord::make(salt, verifier, hash).value();
+
+    ASSERT_TRUE(store_.save(record).has_value());
+    const auto loaded = store_.load();
+
+    ASSERT_TRUE(loaded.has_value() && loaded->has_value());
+    EXPECT_EQ((*loaded)->serialize(), record.serialize());
 }

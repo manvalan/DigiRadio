@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4139-4CFC-E924-D4FF
+// uses-cert: stamp-file GOLD 6E1B-B825-046E-4A5C
 /// @file
 /// Tests of the read-only NVS reader of the legacy stations, alone and under
 /// the migration.
@@ -17,6 +17,7 @@
 #include "svc/station_migration.hpp"
 #include "svc/station_store.hpp"
 #include "svc_shell/nvs_legacy_stations.hpp"
+#include "reloader_test_constants.hpp"
 #include "services_shell_test_constants.hpp"
 #include "svc_shell/station_reloader.hpp"
 

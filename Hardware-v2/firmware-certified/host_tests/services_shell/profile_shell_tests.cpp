@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 50A7-4E76-4880-6147
+// uses-cert: stamp-file GOLD 51DE-9231-9A7F-0D58
 /// @file
 /// Tests of the periodic work and of the health part of the profiles.
 #include <gtest/gtest.h>
@@ -6,6 +6,7 @@
 #include <algorithm>
 #include <string>
 
+#include "boot/health_group_constants.hpp"
 #include "fake_key_value_store.hpp"
 #include "fake_profile_sink.hpp"
 #include "profile_values.hpp"
@@ -103,7 +104,7 @@ TEST_F(ProfileShellFixture, SaysHowTheWriteAndTheApplyWent)
     EXPECT_EQ(value(), words("loaded", "written", "applied"));
 }
 
-// uses-cert: stamp GOLD 3E17-C2E8-96EB-9768
+// uses-cert: stamp GOLD 9CA7-888E-0968-15EC
 TEST_F(ProfileShellFixture, TheLongestValueFitsItsShare)
 {
     ASSERT_TRUE(book_.load().has_value());
@@ -116,7 +117,7 @@ TEST_F(ProfileShellFixture, TheLongestValueFitsItsShare)
     EXPECT_EQ(value(), words("unknown_version", "written", "applied"));
     EXPECT_LE(health_.name().size() + kMemberPunctuationBytes +
                   value().size(),
-              kProfilesShareBytes);
+              boot::kProfilesPartBytes);
 }
 
 }  // namespace

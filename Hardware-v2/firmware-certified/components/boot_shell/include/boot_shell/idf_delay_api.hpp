@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 473C-C56D-A2B6-4602
+// uses-cert: stamp-file GOLD 5D00-1C84-9848-8D5A
 /// @file
 /// ESP-IDF implementation of the delay seam. Compiled for the target only.
 #pragma once
@@ -10,11 +10,11 @@
 namespace boot_shell {
 
 /// Forwards the delay to the ESP-IDF task delay.
-// uses-cert: stamp GOLD 643B-D283-3D23-0EA3
+// uses-cert: stamp GOLD 2729-C660-6798-04E3
 class IdfDelayApi final : public IEspDelayApi {
 public:
-    /// Blocks the calling task for the given number of milliseconds.
-    void delayMs(std::uint32_t milliseconds) override;
+    /// Blocks the calling task for the given time.
+    void delay(core::Delay<core::ms> duration) override;
 };
 
 }  // namespace boot_shell
