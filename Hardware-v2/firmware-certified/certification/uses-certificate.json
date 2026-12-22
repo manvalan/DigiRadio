@@ -22,13 +22,13 @@
   "level": "gold",
   "summary": {
     "module": {
-      "gold": 2578
+      "gold": 2581
     },
     "class": {
       "gold": 2825
     },
     "function": {
-      "gold": 10503
+      "gold": 10506
     }
   },
   "failures": {},
@@ -69097,6 +69097,31 @@
     },
     {
       "kind": "module",
+      "name": "components/dsp_core/include/dsp/meter_id.hpp",
+      "path": "components/dsp_core/include/dsp/meter_id.hpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        28
+      ],
+      "sha256": "d2ac5a075e5c72a9adaba6e784cdeea39366aebedf1c37acb99a30d1aef000e3",
+      "metrics": {
+        "length_lines": 28,
+        "max_line_width": 63,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "1556-5A88-DA61-3032",
+      "children": []
+    },
+    {
+      "kind": "module",
       "name": "components/dsp_core/include/dsp/muted_maintenance.hpp",
       "path": "components/dsp_core/include/dsp/muted_maintenance.hpp",
       "language": "cpp",
@@ -82565,6 +82590,67 @@
               "children": []
             }
           ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/dsp_core/src/meter_id.cpp",
+      "path": "components/dsp_core/src/meter_id.cpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        29
+      ],
+      "sha256": "cea62fcfc614d4a204087e0b28e5c56f3d44d5c66a72611dd3aa6088e0163681",
+      "metrics": {
+        "length_lines": 29,
+        "max_line_width": 75,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "A995-10A6-C3AA-7A2E",
+      "children": [
+        {
+          "kind": "function",
+          "name": "dsp::meterCell",
+          "path": "components/dsp_core/src/meter_id.cpp",
+          "language": "cpp",
+          "lines": [
+            24,
+            27
+          ],
+          "sha256": "fdc4b4d1b8375c0ea63d4ce3cac84f1449a3d963280661d6088105ababa9532b",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 1,
+            "length_lines": 4,
+            "max_line_width": 56,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "DD56-F5D6-7327-C40F",
+          "children": []
         }
       ]
     },
@@ -340977,6 +341063,102 @@
     },
     {
       "kind": "module",
+      "name": "host_tests/dsp_core/meter_id_tests.cpp",
+      "path": "host_tests/dsp_core/meter_id_tests.cpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        35
+      ],
+      "sha256": "795d59886bc8809c316c01fcf431181ece87af563c3e5e98a52f943db34b1646",
+      "metrics": {
+        "length_lines": 35,
+        "max_line_width": 77,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "6ACB-5455-D10A-CCC1",
+      "children": [
+        {
+          "kind": "function",
+          "name": "TEST(MeterIdTest,InputMetersAreTheCellsOfTheExport)",
+          "path": "host_tests/dsp_core/meter_id_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            13,
+            23
+          ],
+          "sha256": "21023474c42b3206069e7febdfeeeabafac11deb79d865dac128dee1e1dc23ba",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 11,
+            "max_line_width": 73,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "A2BA-B6F4-10C1-D1EA",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(MeterIdTest,OutputMetersAreTheCellsOfTheExport)",
+          "path": "host_tests/dsp_core/meter_id_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            25,
+            33
+          ],
+          "sha256": "1d7ea2b7c749e7a537c9cad90f53aa6b6bba056ff586c69ba981cde9e9c91c37",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 9,
+            "max_line_width": 77,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "1904-000F-DC0F-568E",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "host_tests/dsp_core/net_address_tests.cpp",
       "path": "host_tests/dsp_core/net_address_tests.cpp",
       "language": "cpp",
@@ -508739,5 +508921,5 @@
       ]
     }
   ],
-  "certificate_id": "065E-3BC8-5BF4-ECF4"
+  "certificate_id": "BEB0-FEE7-B50C-7785"
 }

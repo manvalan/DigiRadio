@@ -730,6 +730,7 @@ uses_certifier_check(PROJECT_DIR "${CMAKE_CURRENT_SOURCE_DIR}/..")
 
 add_library(dsp_core
   ../components/dsp_core/src/adau_boot.cpp
+  ../components/dsp_core/src/meter_id.cpp
   ../components/dsp_core/src/compressor.cpp
   ../components/dsp_core/src/compressor_setup.cpp
   ../components/dsp_core/src/toslink_delay_control.cpp
@@ -836,6 +837,7 @@ add_executable(dsp_core_tests
   dsp_core/fixed_point_tests.cpp
   dsp_core/gated_ports_tests.cpp
   dsp_core/healthy_read_tests.cpp
+  dsp_core/meter_id_tests.cpp
   dsp_core/i2s_option_tests.cpp
   dsp_core/net_address_tests.cpp
   dsp_core/platform_adapters_tests.cpp
