@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 82E9-83EC-51FF-DC55
+// uses-cert: stamp-file GOLD 19CC-C0BA-5651-56C4
 /// @file
 /// Fake ports of the source selection; all write into one log, so that a
 /// test can check the order of the calls.
@@ -84,7 +84,7 @@ private:
 };
 
 /// Analog supply in the state the test sets.
-// uses-cert: stamp GOLD F26F-DD8A-7C31-A312
+// uses-cert: stamp GOLD F3C4-2626-6400-2AB4
 class FakeAnalog final : public svc::IAnalogStatus {
 public:
     /// The state the test set.
@@ -92,15 +92,15 @@ public:
     bool analogOn() const override { return on; }
 
     /// The count the test set.
-    // uses-cert: stamp GOLD 9441-8929-8C5A-BFB5
-    std::uint32_t powerCycles() const override { return cycles; }
+    // uses-cert: stamp GOLD 8006-EB23-4892-59C9
+    core::PowerEpoch powerEpoch() const override { return epoch; }
 
     bool on = true;
-    std::uint32_t cycles = 1;
+    core::PowerEpoch epoch = core::PowerEpoch::first().next();
 };
 
 /// Wait that writes down how long it was asked to wait.
-// uses-cert: stamp GOLD A7DB-BE4A-918C-1E54
+// uses-cert: stamp GOLD 653B-8B1E-FF33-484E
 class FakeWait final : public svc::IWait {
 public:
     /// Writes into the log the test reads.
@@ -108,21 +108,21 @@ public:
     explicit FakeWait(CallLog& log) : log_(log) {}
 
     /// Records the call and its length, and returns at once.
-    // uses-cert: stamp GOLD E88D-6920-D67E-9194
-    void wait(std::uint32_t ms) override
+    // uses-cert: stamp GOLD 6E98-D555-706C-4DAE
+    void wait(core::Delay<core::ms> time) override
     {
         log_.push_back(Call::Wait);
-        waitedMs.push_back(ms);
+        waited.push_back(time);
     }
 
-    std::vector<std::uint32_t> waitedMs;
+    std::vector<core::Delay<core::ms>> waited;
 
 private:
     CallLog& log_;
 };
 
 /// Volume that writes down what it is set to and answers as told.
-// uses-cert: stamp GOLD 7FD4-8811-8FD1-433A
+// uses-cert: stamp GOLD 3C56-E137-1AED-F3FC
 class FakeVolume final : public svc::IVolume {
 public:
     /// Writes into the log the test reads.
@@ -130,30 +130,32 @@ public:
     explicit FakeVolume(CallLog& log) : log_(log) {}
 
     /// Records the call and the level.
-    // uses-cert: stamp GOLD 8A1B-1400-2D75-1A44
-    std::expected<void, svc::VolumeError> setVolume(int db) override
+    // uses-cert: stamp GOLD 1636-DE3F-E88F-549F
+    std::expected<void, svc::VolumeError> setVolume(
+        core::VolumeLevel level) override
     {
         log_.push_back(Call::Volume);
-        levelsDb.push_back(db);
+        levelsDb.push_back(level);
         return answer;
     }
 
     std::expected<void, svc::VolumeError> answer{};
-    std::vector<int> levelsDb;
+    std::vector<core::VolumeLevel> levelsDb;
 
 private:
     CallLog& log_;
 };
 
 /// The volume the listener chose, as the test sets it.
-// uses-cert: stamp GOLD 9459-00DC-9ABD-6116
+// uses-cert: stamp GOLD 0019-F445-13B0-7C99
 class FakeChosenVolume final : public svc::IChosenVolume {
 public:
     /// The level the test set.
-    // uses-cert: stamp GOLD 8EFD-7395-48F0-3B96
-    int volumeDb() const override { return db; }
+    // uses-cert: stamp GOLD C2D6-A8DF-7C84-2CA1
+    core::VolumeLevel volume() const override { return db; }
 
-    int db = 0;
+    core::VolumeLevel db =
+        core::VolumeLevel::fixed(core::Level<core::ddB>{0});
 };
 
 /// Every fake port of a selector, over one log.

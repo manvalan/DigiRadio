@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8929-75AC-96E0-2CA0
+// uses-cert: stamp-file GOLD 6328-6471-AB43-33DB
 /// @file
 /// The tuner sequence of a recall over a fake tuner.
 
@@ -59,12 +59,13 @@ TEST_F(StationRecallerTest, ADabStationIsTunedThenPlayed)
     EXPECT_EQ(tuner.calls.mutations, 2U);
 }
 
-// uses-cert: stamp GOLD 170C-BBAF-A625-76EA
+// uses-cert: stamp GOLD D934-FC33-4314-39AA
 TEST_F(StationRecallerTest, ADabStationWithoutItsComponentIsOnlyTuned)
 {
     const auto station = *svc::Station::dab(
-        {api_test::kBbcIndex, api_test::kBbcService, std::nullopt},
-        *svc::StationName::create("Mux"));
+        {api_test::channelOf(api_test::kBbcIndex), api_test::kBbcService,
+            std::nullopt},
+        *svc::StationName::make("Mux"));
 
     EXPECT_TRUE(recaller.recall(station).has_value());
     EXPECT_EQ(tuner.calls.mutations, 1U);

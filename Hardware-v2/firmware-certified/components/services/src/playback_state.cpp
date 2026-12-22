@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A9AC-8569-2EE0-3A97
+// uses-cert: stamp-file GOLD 7102-A369-0B35-58C7
 /// @file
 /// Checks and accessors of the playback state.
 
@@ -13,71 +13,86 @@
 
 namespace svc {
 
-// uses-cert: stamp GOLD B2D9-E422-8C2A-BA79
-std::expected<PlaybackState, PlaybackDecodeError> PlaybackState::create(
-    std::optional<TuneTarget> lastStation, int volumeDb, AudioSource source)
+namespace {
+
+/// A state holds whole decibels, as its stored byte does, up to 0 dB.
+// uses-cert: stamp GOLD C591-73F3-D0A1-DBC1
+bool volumeFits(core::VolumeLevel volume)
 {
-    const bool volumeFits =
-        volumeDb >= kVolumeMinDb && volumeDb <= kVolumeMaxDb;
+    const auto whole = core::truncateTo<core::dB>(volume.value());
+    return volume <= kPlaybackMaxVolume &&
+           core::convertTo<core::ddB>(whole) == volume.value();
+}
+
+}  // namespace
+
+// uses-cert: stamp GOLD 3AEE-E332-66D5-DDFA
+std::expected<PlaybackState, PlaybackDecodeError> PlaybackState::create(
+    std::optional<TuneTarget> lastStation, core::VolumeLevel volume,
+    AudioSource source)
+{
     const bool sourceKept = source <= AudioSource::Esp32;
-    if (!volumeFits || !sourceKept ||
+    if (!volumeFits(volume) || !sourceKept ||
         (lastStation && !checkTuneTarget(*lastStation))) {
         return std::unexpected(PlaybackDecodeError::OutOfRange);
     }
-    return PlaybackState(lastStation, volumeDb, source);
+    return PlaybackState(lastStation, volume, source);
 }
 
-// uses-cert: stamp GOLD 2823-44FE-10DE-393B
+// uses-cert: stamp GOLD B965-98C6-9D3A-7EC5
 std::optional<TuneTarget> PlaybackState::lastStation() const noexcept
 {
     return lastStation_;
 }
 
-// uses-cert: stamp GOLD 9920-2F2F-91DE-49C9
-int PlaybackState::volumeDb() const noexcept { return volumeDb_; }
+// uses-cert: stamp GOLD 68BB-1171-3FAC-24AC
+core::VolumeLevel PlaybackState::volume() const noexcept
+{
+    return volume_;
+}
 
-// uses-cert: stamp GOLD C958-8430-961B-F706
+// uses-cert: stamp GOLD 76C8-D66F-A9DB-DD1D
 AudioSource PlaybackState::source() const noexcept { return source_; }
 
-// uses-cert: stamp GOLD 735F-A54D-C19B-706D
+// uses-cert: stamp GOLD 788A-FC86-2A7F-B1E4
 PlaybackState::PlaybackState(std::optional<TuneTarget> lastStation,
-                             int volumeDb, AudioSource source)
-    : lastStation_(lastStation), volumeDb_(volumeDb), source_(source)
+                             core::VolumeLevel volume, AudioSource source)
+    : lastStation_(lastStation), volume_(volume), source_(source)
 {
 }
 
-// uses-cert: stamp GOLD 1B0F-CF11-31F5-4E5D
+// uses-cert: stamp GOLD 2398-A186-0368-1039
 PlaybackState PlaybackState::defaults()
 {
-    return PlaybackState(std::nullopt, kDefaultVolumeDb, AudioSource::Fm);
+    return PlaybackState(std::nullopt, kDefaultVolume, AudioSource::Fm);
 }
 
-// uses-cert: stamp GOLD 3D96-2EF8-244B-26D9
+// uses-cert: stamp GOLD BBAA-AA75-0FEE-CCAB
 PlaybackState PlaybackState::atStartupVolume() const
 {
     return PlaybackState(lastStation_,
-                         std::min(volumeDb_, kStartupVolumeMaxDb), source_);
+                         std::min(volume_, kStartupVolumeMax), source_);
 }
 
-// uses-cert: stamp GOLD 6BDF-CC3A-78B4-6A44
+// uses-cert: stamp GOLD 4257-0D2B-3BAD-D797
 std::expected<PlaybackState, PlaybackDecodeError> PlaybackState::withStation(
     const TuneTarget& target) const
 {
-    return create(target, volumeDb_, source_);
+    return create(target, volume_, source_);
 }
 
-// uses-cert: stamp GOLD CA7D-EBC4-C69E-A765
+// uses-cert: stamp GOLD A02E-817B-CF61-394B
 std::expected<PlaybackState, PlaybackDecodeError> PlaybackState::withVolume(
-    int volumeDb) const
+    core::VolumeLevel volume) const
 {
-    return create(lastStation_, volumeDb, source_);
+    return create(lastStation_, volume, source_);
 }
 
-// uses-cert: stamp GOLD F2F2-E544-2070-F5F1
+// uses-cert: stamp GOLD 5C2F-2EBC-D6B6-CDFC
 std::expected<PlaybackState, PlaybackDecodeError> PlaybackState::withSource(
     AudioSource source) const
 {
-    return create(lastStation_, volumeDb_, source);
+    return create(lastStation_, volume_, source);
 }
 
 }  // namespace svc

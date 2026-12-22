@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FC42-F4D4-A5F7-5D76
+// uses-cert: stamp-file GOLD 980F-B9DD-0395-5C74
 /// @file
 /// Tests of the works of the services loop.
 #include <gtest/gtest.h>
@@ -18,6 +18,7 @@
 namespace {
 
 using compose::RouteView;
+using compose_test::kAtBoot;
 using compose_test::kChoiceAt;
 using compose_test::kStationKhz;
 using svc::AudioSource;
@@ -46,12 +47,11 @@ protected:
 }  // namespace
 
 /// A choice is written only after it has been quiet for long enough.
-// uses-cert: stamp GOLD 4448-F74A-A150-41B0
+// uses-cert: stamp GOLD A032-60CF-E3D3-935F
 TEST_F(JobsFixture, WritesTheChoiceWhenItIsDue)
 {
-    const auto chosenMs = compose::wrappedMillis(at(kChoiceAt));
-    ASSERT_TRUE(
-        rig_.memory.chooseVolume(compose_test::kChosenVolumeDb, chosenMs));
+    ASSERT_TRUE(rig_.memory.chooseVolume(compose_test::kChosenVolume,
+                                         at(kChoiceAt)));
 
     writeJob_.tick(at(compose_test::kTooEarlyToWrite));
     EXPECT_EQ(rig_.kv.state().writes, 0U);
@@ -74,11 +74,12 @@ TEST_F(JobsFixture, SupplyOffLeavesEveryPortAlone)
 }
 
 /// Switched on, the remembered source is routed once, with no other before.
-// uses-cert: stamp GOLD AD57-191B-84C6-9D21
+// uses-cert: stamp GOLD 1FB9-0A6C-C1C4-73C9
 TEST_F(JobsFixture, SupplyOnRestoresTheRememberedSourceAndStation)
 {
-    ASSERT_TRUE(rig_.memory.chooseSource(AudioSource::Dab, 0));
-    ASSERT_TRUE(rig_.memory.chooseStation(kStationKhz, 0));
+    ASSERT_TRUE(rig_.memory.chooseSource(AudioSource::Dab, at(kAtBoot)));
+    ASSERT_TRUE(rig_.memory.chooseStation(
+        core::Frequency<core::kHz>{kStationKhz}, at(kAtBoot)));
     rig_.board.analog_.on = true;
 
     round(kChoiceAt);
@@ -92,10 +93,10 @@ TEST_F(JobsFixture, SupplyOnRestoresTheRememberedSourceAndStation)
 }
 
 /// Until the restore has chosen the source the selector is not synced.
-// uses-cert: stamp GOLD ABA5-86A3-9373-9B9B
+// uses-cert: stamp GOLD 3AA8-41AA-B872-2578
 TEST_F(JobsFixture, NoSyncBeforeTheRestoreChoseTheSource)
 {
-    ASSERT_TRUE(rig_.memory.chooseSource(AudioSource::Dab, 0));
+    ASSERT_TRUE(rig_.memory.chooseSource(AudioSource::Dab, at(kAtBoot)));
     rig_.board.analog_.on = true;
     rig_.board.volume_.answer =
         std::unexpected(svc::VolumeError::NotReady);
@@ -108,14 +109,14 @@ TEST_F(JobsFixture, NoSyncBeforeTheRestoreChoseTheSource)
 }
 
 /// A failed sync is kept for the health card and tried at the next round.
-// uses-cert: stamp GOLD 117C-8318-CDC2-DB3B
+// uses-cert: stamp GOLD 2E09-4F43-76F8-40CE
 TEST_F(JobsFixture, FailedSyncIsReportedAndRetried)
 {
     rig_.board.analog_.on = true;
     round(kChoiceAt);
     rig_.board.mute_.muteAnswer =
         std::unexpected(svc_test::SourceError::MuteFailed);
-    ++rig_.board.analog_.cycles;
+    rig_.board.analog_.epoch = rig_.board.analog_.epoch.next();
 
     syncJob_.tick(at(kChoiceAt));
     EXPECT_EQ(syncJob_.route(), RouteView::Failed);
