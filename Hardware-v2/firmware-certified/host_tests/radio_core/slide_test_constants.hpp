@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4277-D726-A294-7D8A
+// uses-cert: stamp-file GOLD 1BDA-B152-822B-359C
 /// @file
 /// Numbers of the host tests of the slideshow.
 #pragma once
@@ -89,5 +89,12 @@ constexpr unsigned kCoreBodyShift2 = 4;
 constexpr unsigned kCoreSizeShift = 9;
 constexpr unsigned kCoreLowShift = 7;
 constexpr std::uint32_t kCoreNibble = 0x0F;
+
+/// Bytes of the small slots of the tests, and of a picture in one.
+constexpr std::size_t kTestSlot = 64;
+constexpr std::size_t kPicture = 16;
+constexpr std::size_t kHalfPicture = 8;
+constexpr std::uint32_t kThirdId = 3;
+constexpr std::size_t kRaces = 400;
 
 }  // namespace radio_test

@@ -11,6 +11,7 @@ idf_component_register(
         "src/idf_flash_chip_api.cpp"
         "src/idf_rtos_tick_api.cpp"
         "src/nvs_xtal_store.cpp" "src/eeprom_xtal_record.cpp"
+        "src/slide_memory_psram.cpp" "src/idf_psram_heap.cpp"
     INCLUDE_DIRS "include"
     REQUIRES radio_core radio_api boot_core boot_shell platform_core
         platform_shell storage_core esp_driver_gpio esp_driver_spi spi_flash

@@ -1076,6 +1076,8 @@ add_test(NAME bt_at_line_tests COMMAND bt_at_line_tests)
 add_library(radio_core
   ../components/radio_core/src/msc_group.cpp
   ../components/radio_core/src/mot_header.cpp
+  ../components/radio_core/src/slot_book.cpp
+  ../components/radio_core/src/slide_shelf.cpp
   ../components/radio_core/src/metadata_box.cpp
   ../components/radio_core/src/programme_data.cpp
   ../components/radio_core/src/service_data_job.cpp
@@ -1424,7 +1426,8 @@ add_library(radio_shell_logic
   ../components/radio_shell/src/radio_parts_board.cpp
   ../components/radio_shell/src/radio_stack.cpp
   ../components/radio_shell/src/nvs_xtal_store.cpp
-  ../components/radio_shell/src/eeprom_xtal_record.cpp)
+  ../components/radio_shell/src/eeprom_xtal_record.cpp
+  ../components/radio_shell/src/slide_memory_psram.cpp)
 target_include_directories(radio_shell_logic PUBLIC
   ../components/radio_shell/include)
 target_link_libraries(radio_shell_logic PUBLIC radio_core radio_api
@@ -2773,3 +2776,13 @@ add_test(NAME msc_group_tests COMMAND msc_group_tests)
 add_executable(mot_header_tests radio_core/mot_header_tests.cpp)
 target_link_libraries(mot_header_tests PRIVATE radio_core GTest::gtest_main)
 add_test(NAME mot_header_tests COMMAND mot_header_tests)
+
+add_executable(slide_shelf_tests radio_core/slide_shelf_tests.cpp)
+target_link_libraries(slide_shelf_tests PRIVATE radio_core GTest::gtest_main
+  Threads::Threads)
+add_test(NAME slide_shelf_tests COMMAND slide_shelf_tests)
+
+add_executable(slide_memory_tests radio_shell/slide_memory_tests.cpp)
+target_link_libraries(slide_memory_tests PRIVATE radio_shell_logic
+  GTest::gtest_main)
+add_test(NAME slide_memory_tests COMMAND slide_memory_tests)

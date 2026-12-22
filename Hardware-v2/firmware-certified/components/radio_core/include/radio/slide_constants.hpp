@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8F1E-322C-E610-5D99
+// uses-cert: stamp-file GOLD 3D16-5B9C-FE4B-97C7
 /// @file
 /// Layout of the MSC data groups that carry MOT objects (ETSI EN 300 401
 /// 5.3.3) and limits of the slideshow (ETSI TS 101 499).
@@ -46,6 +46,9 @@ constexpr std::uint16_t kMaxSlideSegments = 1024;
 
 /// Largest image accepted, and the bytes of each slot.
 constexpr std::size_t kSlideMaxBytes = 65536;
+
+/// Slots of the shelf: the picture shown, the one before and one to fill.
+constexpr std::size_t kSlideSlots = 3;
 
 /// Header core of MOT (ETSI EN 301 234 6.1): BodySize 28 bits, HeaderSize
 /// 13, ContentType 6, ContentSubType 9.

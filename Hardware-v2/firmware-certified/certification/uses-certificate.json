@@ -22,13 +22,13 @@
   "level": "gold",
   "summary": {
     "module": {
-      "gold": 2183
+      "gold": 2196
     },
     "class": {
-      "gold": 2262
+      "gold": 2282
     },
     "function": {
-      "gold": 8935
+      "gold": 8982
     }
   },
   "failures": {},
@@ -127198,8 +127198,8 @@
       "path": "components/radio_core/include/radio/mot_header.hpp",
       "language": "cpp",
       "lines": [
-        1,
-        79
+        2,
+        84
       ],
       "sha256": "95f7566c0bfc433e18ad41e4e2a5920019f55aa0442a5dc2e586006e9b46b4f9",
       "metrics": {
@@ -127222,8 +127222,8 @@
           "path": "components/radio_core/include/radio/mot_header.hpp",
           "language": "cpp",
           "lines": [
-            25,
-            41
+            27,
+            43
           ],
           "sha256": "3bdf69bb6cceb803f01a4dbc3f032a3c61cd19ff0790fc30a4613fc4f22470a9",
           "metrics": {
@@ -127248,8 +127248,8 @@
           "path": "components/radio_core/include/radio/mot_header.hpp",
           "language": "cpp",
           "lines": [
-            44,
-            47
+            47,
+            50
           ],
           "sha256": "a610478c2211522de8fdc301dd95e8db7b2ec545e04fbc25e595fcda568a7291",
           "metrics": {
@@ -127274,8 +127274,8 @@
           "path": "components/radio_core/include/radio/mot_header.hpp",
           "language": "cpp",
           "lines": [
-            50,
-            53
+            54,
+            57
           ],
           "sha256": "985939605628edfca15e57d1d38dfe6d74602f6ba68e4e4d9a4889dedce1bb26",
           "metrics": {
@@ -127300,8 +127300,8 @@
           "path": "components/radio_core/include/radio/mot_header.hpp",
           "language": "cpp",
           "lines": [
-            61,
-            70
+            66,
+            75
           ],
           "sha256": "7debcf2318ae7ce4fe41bba9dd4b7d75251cca9524cd24bac6b61d314ae48b12",
           "metrics": {
@@ -132746,11 +132746,11 @@
       "language": "cpp",
       "lines": [
         2,
-        113
+        116
       ],
-      "sha256": "69b21bc8aecc77abca7a388ec1a24dfcfe048f289049ed9010241b9069f10e01",
+      "sha256": "2e582850ae49d3aa092c5bd9a4a8c6e2605bfee59f319b038d1a0e89810f4caf",
       "metrics": {
-        "length_lines": 112,
+        "length_lines": 115,
         "max_line_width": 76,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -132761,8 +132761,320 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "8F1E-322C-E610-5D99",
+      "stamp": "3D16-5B9C-FE4B-97C7",
       "children": []
+    },
+    {
+      "kind": "module",
+      "name": "components/radio_core/include/radio/slide_shelf.hpp",
+      "path": "components/radio_core/include/radio/slide_shelf.hpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        95
+      ],
+      "sha256": "f6ebd11c01e738f425cd971bf9ce6652e46ea89453737bc6d9d60cfc58a8a041",
+      "metrics": {
+        "length_lines": 95,
+        "max_line_width": 76,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "AFA1-EF87-E905-69D0",
+      "children": [
+        {
+          "kind": "class",
+          "name": "radio::SlideLease",
+          "path": "components/radio_core/include/radio/slide_shelf.hpp",
+          "language": "cpp",
+          "lines": [
+            21,
+            49
+          ],
+          "sha256": "421361b3d760a61d73ad7d1ef54f6665d2b480ff6e92f579259653a1fccfb431",
+          "metrics": {
+            "field_count": 3,
+            "method_count": 8,
+            "length_lines": 29,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 6
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "8FC0-6D60-9989-4B41",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "radio::SlideShelf",
+          "path": "components/radio_core/include/radio/slide_shelf.hpp",
+          "language": "cpp",
+          "lines": [
+            52,
+            93
+          ],
+          "sha256": "ab9d59b4d49be4b2c9145570e45c05c58815eebbd6ea851a19f5173e2b5fcabb",
+          "metrics": {
+            "field_count": 4,
+            "method_count": 9,
+            "length_lines": 42,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 17
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "1267-782C-8706-098F",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/radio_core/include/radio/slide_types.hpp",
+      "path": "components/radio_core/include/radio/slide_types.hpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        75
+      ],
+      "sha256": "c1e2ba8e214cf8a8f1f9ac2d47a41d3d85163cd506651f8bd2b4c5706e3af5c8",
+      "metrics": {
+        "length_lines": 75,
+        "max_line_width": 75,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "925A-0D31-26EB-76C7",
+      "children": [
+        {
+          "kind": "class",
+          "name": "radio::SlotRange",
+          "path": "components/radio_core/include/radio/slide_types.hpp",
+          "language": "cpp",
+          "lines": [
+            19,
+            24
+          ],
+          "sha256": "9064b72e06af6446e1a0bd0e199f8431d1cab3b0faf1e5556d1ce3b2674b2103",
+          "metrics": {
+            "field_count": 0,
+            "method_count": 0,
+            "length_lines": 6,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "9EAD-DFEA-6CAE-BDA0",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "radio::SlideIdTag",
+          "path": "components/radio_core/include/radio/slide_types.hpp",
+          "language": "cpp",
+          "lines": [
+            30,
+            32
+          ],
+          "sha256": "e82420aeca1d603f792dce84db1db39b525912c8b7e7fd84aa3277fe43d9c698",
+          "metrics": {
+            "field_count": 0,
+            "method_count": 0,
+            "length_lines": 3,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "4EEF-6F3A-D08F-A839",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "radio::SlideInfo",
+          "path": "components/radio_core/include/radio/slide_types.hpp",
+          "language": "cpp",
+          "lines": [
+            38,
+            45
+          ],
+          "sha256": "2c4fe76ab2d757b444594078135d8719b6bfda98c9bca16494be0adcc1dd17b0",
+          "metrics": {
+            "field_count": 3,
+            "method_count": 0,
+            "length_lines": 8,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "4A2E-4F5F-30F3-174A",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "radio::SlideMemory",
+          "path": "components/radio_core/include/radio/slide_types.hpp",
+          "language": "cpp",
+          "lines": [
+            48,
+            51
+          ],
+          "sha256": "34c1962e0ccb86ea6fd0d7450049aa708cf2a910adbe55d18502b939fef06055",
+          "metrics": {
+            "field_count": 1,
+            "method_count": 0,
+            "length_lines": 4,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "35CD-E50A-15BA-718E",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "radio::DraftSlot",
+          "path": "components/radio_core/include/radio/slide_types.hpp",
+          "language": "cpp",
+          "lines": [
+            54,
+            59
+          ],
+          "sha256": "eebbb4981a165ce459a6222ebfddb3b76db02a40757f62a850a09c026b0c3c7a",
+          "metrics": {
+            "field_count": 2,
+            "method_count": 0,
+            "length_lines": 6,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "8053-723A-39D0-4E24",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "radio::SlideDraft",
+          "path": "components/radio_core/include/radio/slide_types.hpp",
+          "language": "cpp",
+          "lines": [
+            62,
+            73
+          ],
+          "sha256": "2baff92486b2f148041894516977b204b8614980bf6a3a0274bf91e751f391b8",
+          "metrics": {
+            "field_count": 5,
+            "method_count": 0,
+            "length_lines": 12,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "1F14-475B-A25D-D771",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/radio_core/include/radio/slot_book.hpp",
+      "path": "components/radio_core/include/radio/slot_book.hpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        54
+      ],
+      "sha256": "967dd972abae91e11676e2ed444d75df506414aaa847d2bb0f79578417142b8f",
+      "metrics": {
+        "length_lines": 54,
+        "max_line_width": 74,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "7234-E4E3-3690-9758",
+      "children": [
+        {
+          "kind": "class",
+          "name": "radio::SlotBook",
+          "path": "components/radio_core/include/radio/slot_book.hpp",
+          "language": "cpp",
+          "lines": [
+            15,
+            52
+          ],
+          "sha256": "669ed16db1d679fca361f0a59e2ab7ecb982c3be76547cc9203378da18efe5f9",
+          "metrics": {
+            "field_count": 4,
+            "method_count": 10,
+            "length_lines": 38,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 18
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "35E6-0232-750E-9070",
+          "children": []
+        }
+      ]
     },
     {
       "kind": "module",
@@ -147541,8 +147853,8 @@
       "path": "components/radio_core/src/mot_header.cpp",
       "language": "cpp",
       "lines": [
-        1,
-        250
+        2,
+        269
       ],
       "sha256": "627a61ec9f44df981c9582610e917b75d1407da4510815669853eaaffacac457",
       "metrics": {
@@ -147565,8 +147877,8 @@
           "path": "components/radio_core/src/mot_header.cpp",
           "language": "cpp",
           "lines": [
-            14,
-            18
+            16,
+            20
           ],
           "sha256": "baaacb5a8bcccfbc3cbb55a805e933b8cef75f02c4ee446848b0e67e5771ec0e",
           "metrics": {
@@ -147600,8 +147912,8 @@
           "path": "components/radio_core/src/mot_header.cpp",
           "language": "cpp",
           "lines": [
-            21,
-            29
+            24,
+            32
           ],
           "sha256": "fab5b1331cb4adc5c162f6ab6f4402d7e3fcc9216c4d841a977beebb132613c7",
           "metrics": {
@@ -147635,8 +147947,8 @@
           "path": "components/radio_core/src/mot_header.cpp",
           "language": "cpp",
           "lines": [
-            31,
-            37
+            35,
+            41
           ],
           "sha256": "64e6290ca6d5ac04e9d9a7ad83566b23424c2d03912bb975d96bdd5b58b7f13f",
           "metrics": {
@@ -147670,8 +147982,8 @@
           "path": "components/radio_core/src/mot_header.cpp",
           "language": "cpp",
           "lines": [
-            39,
-            45
+            44,
+            50
           ],
           "sha256": "62b3eebe9af9f2eea11a17f1d38884a9a002550b86116775779cc152976fe21f",
           "metrics": {
@@ -147705,8 +148017,8 @@
           "path": "components/radio_core/src/mot_header.cpp",
           "language": "cpp",
           "lines": [
-            47,
-            62
+            53,
+            68
           ],
           "sha256": "125010557da35ef1e5e91b1b86526e970c6e690c01c63ee2a7adbab1b94a8799",
           "metrics": {
@@ -147740,8 +148052,8 @@
           "path": "components/radio_core/src/mot_header.cpp",
           "language": "cpp",
           "lines": [
-            65,
-            80
+            72,
+            87
           ],
           "sha256": "0721682d9e1fc9a5471abc893eab4bbd28d29497f25a51c214c6134705af2fe3",
           "metrics": {
@@ -147775,8 +148087,8 @@
           "path": "components/radio_core/src/mot_header.cpp",
           "language": "cpp",
           "lines": [
-            83,
-            88
+            91,
+            96
           ],
           "sha256": "422c3df430656153d3999117a425c5b14ac5f12bf8a04ce55c6a0ee5ed76f5fd",
           "metrics": {
@@ -147801,8 +148113,8 @@
           "path": "components/radio_core/src/mot_header.cpp",
           "language": "cpp",
           "lines": [
-            91,
-            94
+            100,
+            103
           ],
           "sha256": "8935f80f985a81312168c8b0fe25a99b56ff6e3d8c83bf7df529d3b26b0ed5fa",
           "metrics": {
@@ -147827,8 +148139,8 @@
           "path": "components/radio_core/src/mot_header.cpp",
           "language": "cpp",
           "lines": [
-            97,
-            112
+            107,
+            122
           ],
           "sha256": "6e228b7e89387922505729e22350a1ae1eedaef4d3c8b122bdb8dcb996e613cc",
           "metrics": {
@@ -147862,8 +148174,8 @@
           "path": "components/radio_core/src/mot_header.cpp",
           "language": "cpp",
           "lines": [
-            115,
-            124
+            126,
+            135
           ],
           "sha256": "69649e4103bc81e7cc0e2bffdadf14e079292d510c4a5cf6242589563edea4d3",
           "metrics": {
@@ -147897,8 +148209,8 @@
           "path": "components/radio_core/src/mot_header.cpp",
           "language": "cpp",
           "lines": [
-            127,
-            136
+            139,
+            148
           ],
           "sha256": "de77e284a945064061679db4e56b6162aab90f789b515ec191ac00aa3141ce17",
           "metrics": {
@@ -147932,8 +148244,8 @@
           "path": "components/radio_core/src/mot_header.cpp",
           "language": "cpp",
           "lines": [
-            139,
-            156
+            152,
+            169
           ],
           "sha256": "1401d2e7e9827d014287df8c19a8d2e8c402785143fcd07515c7394041aefe8b",
           "metrics": {
@@ -147967,8 +148279,8 @@
           "path": "components/radio_core/src/mot_header.cpp",
           "language": "cpp",
           "lines": [
-            159,
-            167
+            173,
+            181
           ],
           "sha256": "62553cd07ed6b8e49533c64206a65a634e7b035e7327062a28c7997fae6371a4",
           "metrics": {
@@ -148002,8 +148314,8 @@
           "path": "components/radio_core/src/mot_header.cpp",
           "language": "cpp",
           "lines": [
-            170,
-            185
+            185,
+            200
           ],
           "sha256": "d1688e832ba40963fc7d2ebe8cc165ba2b646f9fc7c55eca1084d12234fe9987",
           "metrics": {
@@ -148037,8 +148349,8 @@
           "path": "components/radio_core/src/mot_header.cpp",
           "language": "cpp",
           "lines": [
-            188,
-            203
+            204,
+            219
           ],
           "sha256": "f9810fc29924029ff88959d9939f25be7cedf83ea24ca809b78de531b99d1144",
           "metrics": {
@@ -148072,8 +148384,8 @@
           "path": "components/radio_core/src/mot_header.cpp",
           "language": "cpp",
           "lines": [
-            206,
-            220
+            223,
+            237
           ],
           "sha256": "772bedba6179c5274c92c6d39bd52e13523997c0622ee494fce998440d44081d",
           "metrics": {
@@ -148107,8 +148419,8 @@
           "path": "components/radio_core/src/mot_header.cpp",
           "language": "cpp",
           "lines": [
-            224,
-            238
+            242,
+            256
           ],
           "sha256": "1a6a414547d0a1a228e0bb9bf68f80703fd7586d1f29ca5caf1b7627831367d3",
           "metrics": {
@@ -148126,8 +148438,8 @@
               "path": "components/radio_core/src/mot_header.cpp",
               "language": "cpp",
               "lines": [
-                224,
-                238
+                242,
+                256
               ],
               "sha256": "1d4f30c7d834445a79709cc586ff2cb3b4aa4a25cd5886913b723804029a9bef",
               "metrics": {
@@ -148163,8 +148475,8 @@
           "path": "components/radio_core/src/mot_header.cpp",
           "language": "cpp",
           "lines": [
-            240,
-            248
+            259,
+            267
           ],
           "sha256": "e74a756d8c4d130b38f99042e39b470d8c0c5a6f8e698ef99fafdaf4720fd8a3",
           "metrics": {
@@ -158668,6 +158980,996 @@
     },
     {
       "kind": "module",
+      "name": "components/radio_core/src/slide_shelf.cpp",
+      "path": "components/radio_core/src/slide_shelf.cpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        140
+      ],
+      "sha256": "fa6321e7614bc0da6bb982ae6d0cf646993c957d07712e3e4c444f221c921b35",
+      "metrics": {
+        "length_lines": 140,
+        "max_line_width": 76,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "2838-E635-D180-7385",
+      "children": [
+        {
+          "kind": "function",
+          "name": "radio::copyFrom",
+          "path": "components/radio_core/src/slide_shelf.cpp",
+          "language": "cpp",
+          "lines": [
+            14,
+            25
+          ],
+          "sha256": "18e7dd1c2d3a22b333240330480c4820d0b985f25d9e71435a731e898aa30d90",
+          "metrics": {
+            "cyclomatic_complexity": 3,
+            "parameter_count": 3,
+            "length_lines": 12,
+            "max_line_width": 72,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 2,
+            "boolean_parameters": 0,
+            "activated_objects": 5,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "54A6-A692-B540-D121",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "radio::SlideLease",
+          "path": "components/radio_core/src/slide_shelf.cpp",
+          "language": "cpp",
+          "lines": [
+            29,
+            58
+          ],
+          "sha256": "b337ab0b17999eb8081fe72b9bc1536d00bb357687b2d0a30270be60bd6ae319",
+          "metrics": {
+            "length_lines": 30
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "DFC5-CA23-4CA8-0214",
+          "children": [
+            {
+              "kind": "function",
+              "name": "radio::SlideLease::SlideLease(SlideShelf&,SlotNumber,const SlideInfo&)",
+              "path": "components/radio_core/src/slide_shelf.cpp",
+              "language": "cpp",
+              "lines": [
+                29,
+                33
+              ],
+              "sha256": "1b307a2a3040043f339a55a266d6ac04b9772da70cb47cc2685080df64e743e4",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 3,
+                "length_lines": 5,
+                "max_line_width": 58,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 3,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "9025-8226-C6FC-48EE",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "radio::SlideLease::SlideLease(SlideLease&&)",
+              "path": "components/radio_core/src/slide_shelf.cpp",
+              "language": "cpp",
+              "lines": [
+                35,
+                40
+              ],
+              "sha256": "2d707291f0638e97a7f5b935f5664744ce68334133735eb48bf929037993fb6a",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 6,
+                "max_line_width": 51,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "4256-A3D9-C559-FB83",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "radio::SlideLease::~SlideLease",
+              "path": "components/radio_core/src/slide_shelf.cpp",
+              "language": "cpp",
+              "lines": [
+                42,
+                47
+              ],
+              "sha256": "0f704134fb900bfe8cc2f6c31de2d7774a62e43b632ce62bce1f34fa62010a88",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 0,
+                "length_lines": 6,
+                "max_line_width": 32,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "DC30-9544-2C18-29B3",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "radio::SlideLease::bytes",
+              "path": "components/radio_core/src/slide_shelf.cpp",
+              "language": "cpp",
+              "lines": [
+                49,
+                53
+              ],
+              "sha256": "72c25f44f61e51332d14641b3b00a26225214441806f7ca92e4f9f8bb6679a2a",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 5,
+                "max_line_width": 61,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 3,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "2D5D-5B1D-707C-69EC",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "radio::SlideLease::info",
+              "path": "components/radio_core/src/slide_shelf.cpp",
+              "language": "cpp",
+              "lines": [
+                55,
+                58
+              ],
+              "sha256": "ba522820215427c7da52ff7e0988eb7cfe14b16d0897ec3813255f7438853f33",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 4,
+                "max_line_width": 50,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "F9FD-150A-1CD9-7234",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "radio::SlideShelf",
+          "path": "components/radio_core/src/slide_shelf.cpp",
+          "language": "cpp",
+          "lines": [
+            60,
+            138
+          ],
+          "sha256": "be9f15a43810dd838b60a408d8e16b4dd41bfc46a0226dc4505123369cb46c27",
+          "metrics": {
+            "length_lines": 79
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "313B-9BDE-417B-9FD1",
+          "children": [
+            {
+              "kind": "function",
+              "name": "radio::SlideShelf::SlideShelf",
+              "path": "components/radio_core/src/slide_shelf.cpp",
+              "language": "cpp",
+              "lines": [
+                60,
+                62
+              ],
+              "sha256": "fb2eae8dd04b8d76bff68cc61423a58b32db6b17e4b2b8fcb17bf6de741fb054",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 3,
+                "max_line_width": 76,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "0525-2DC1-A4C4-EAD0",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "radio::SlideShelf::claimDraft",
+              "path": "components/radio_core/src/slide_shelf.cpp",
+              "language": "cpp",
+              "lines": [
+                64,
+                73
+              ],
+              "sha256": "9ed49499ce3ed64ef4e67d90333f986b013bef3a8bedde7b491560f3b280648e",
+              "metrics": {
+                "cyclomatic_complexity": 3,
+                "parameter_count": 0,
+                "length_lines": 10,
+                "max_line_width": 58,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 2,
+                "boolean_parameters": 0,
+                "activated_objects": 4,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "BC85-1B03-C7F4-F192",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "radio::SlideShelf::publish",
+              "path": "components/radio_core/src/slide_shelf.cpp",
+              "language": "cpp",
+              "lines": [
+                75,
+                80
+              ],
+              "sha256": "adb56fc92391e2ab07eb215411b73434f7d736384f605a983a836c5c18042828",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 6,
+                "max_line_width": 74,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 4,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "7695-333B-4EE1-4DBA",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "radio::SlideShelf::withdraw",
+              "path": "components/radio_core/src/slide_shelf.cpp",
+              "language": "cpp",
+              "lines": [
+                82,
+                86
+              ],
+              "sha256": "f18bd2f2c05012572ed4c0b109c1c61ebb247d331e291aa761f731bc78677503",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 5,
+                "max_line_width": 40,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "9ED4-F0F8-D445-BB01",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "radio::SlideShelf::current",
+              "path": "components/radio_core/src/slide_shelf.cpp",
+              "language": "cpp",
+              "lines": [
+                88,
+                96
+              ],
+              "sha256": "8edc9830c71bed1f3c2aa07ad02e5584c77afd55f6cc11496218d6207d75850e",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 0,
+                "length_lines": 9,
+                "max_line_width": 52,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 2,
+                "boolean_parameters": 0,
+                "activated_objects": 4,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "1AB5-FBAE-5FEA-8DA2",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "radio::SlideShelf::read",
+              "path": "components/radio_core/src/slide_shelf.cpp",
+              "language": "cpp",
+              "lines": [
+                98,
+                108
+              ],
+              "sha256": "7150ff103ad02d96980aebdfe98c93ce43b81d32e3fd15f187ee4d294323c585",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 3,
+                "length_lines": 11,
+                "max_line_width": 56,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 2,
+                "boolean_parameters": 0,
+                "activated_objects": 5,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "CE6F-3747-EC3E-78CC",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "radio::SlideShelf::lease",
+              "path": "components/radio_core/src/slide_shelf.cpp",
+              "language": "cpp",
+              "lines": [
+                110,
+                119
+              ],
+              "sha256": "23dda4dd4f176e291c242fe81a385b0cef4208b843b40d88d50645d6970d9f62",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 0,
+                "length_lines": 10,
+                "max_line_width": 58,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 2,
+                "boolean_parameters": 0,
+                "activated_objects": 4,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "A2ED-8AD9-98FA-7343",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "radio::SlideShelf::giveBack",
+              "path": "components/radio_core/src/slide_shelf.cpp",
+              "language": "cpp",
+              "lines": [
+                121,
+                125
+              ],
+              "sha256": "752fd6be5b0a9500ce03d8ad8641909284056b28df2d1a1a684f8c72c70c4f15",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 5,
+                "max_line_width": 42,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 3,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "08C1-C00A-521A-C959",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "radio::SlideShelf::bytesOf",
+              "path": "components/radio_core/src/slide_shelf.cpp",
+              "language": "cpp",
+              "lines": [
+                127,
+                138
+              ],
+              "sha256": "f74904e3afc27cb405e5954e8ba4bdcfa7ea113bafca1eea4aae0d56763bb8a8",
+              "metrics": {
+                "cyclomatic_complexity": 4,
+                "parameter_count": 1,
+                "length_lines": 12,
+                "max_line_width": 66,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 2,
+                "return_count": 2,
+                "boolean_parameters": 0,
+                "activated_objects": 5,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "5CE0-F458-55ED-D850",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/radio_core/src/slot_book.cpp",
+      "path": "components/radio_core/src/slot_book.cpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        75
+      ],
+      "sha256": "ee8fe4795b53e63c21f99c02470d4f16baaa7f6319d48d530fac10d85a248605",
+      "metrics": {
+        "length_lines": 75,
+        "max_line_width": 69,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "D4CC-7A8C-19C8-3B97",
+      "children": [
+        {
+          "kind": "class",
+          "name": "radio::SlotBook",
+          "path": "components/radio_core/src/slot_book.cpp",
+          "language": "cpp",
+          "lines": [
+            8,
+            73
+          ],
+          "sha256": "ff22357c8aa6ccda0d524aa3ff260d7f9489b028e8b71443759160c473b0b9b4",
+          "metrics": {
+            "length_lines": 66
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "6717-F02A-97AB-3A87",
+          "children": [
+            {
+              "kind": "function",
+              "name": "radio::SlotBook::freeSlot",
+              "path": "components/radio_core/src/slot_book.cpp",
+              "language": "cpp",
+              "lines": [
+                8,
+                20
+              ],
+              "sha256": "ea43ad33a03d75535b1d50663b777cbcc969a9573aec1b4e3ab2f93525f4c56e",
+              "metrics": {
+                "cyclomatic_complexity": 7,
+                "parameter_count": 0,
+                "length_lines": 13,
+                "max_line_width": 69,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 2,
+                "return_count": 3,
+                "boolean_parameters": 0,
+                "activated_objects": 4,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "F860-3EED-3826-095B",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "radio::SlotBook::current",
+              "path": "components/radio_core/src/slot_book.cpp",
+              "language": "cpp",
+              "lines": [
+                22,
+                25
+              ],
+              "sha256": "2b0f88ad5b9037a516063dab2a8d131dbb79e02aa224e32112024c2eb39f5e32",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 4,
+                "max_line_width": 60,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "CD9A-30FC-534C-6F81",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "radio::SlotBook::previous",
+              "path": "components/radio_core/src/slot_book.cpp",
+              "language": "cpp",
+              "lines": [
+                27,
+                30
+              ],
+              "sha256": "3dceb5d05c9f211bcb2ab6c2c28880e39895437fba05803ab443f11de8fcedbf",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 4,
+                "max_line_width": 61,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "FC65-12AA-D9C6-E85A",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "radio::SlotBook::latest",
+              "path": "components/radio_core/src/slot_book.cpp",
+              "language": "cpp",
+              "lines": [
+                32,
+                35
+              ],
+              "sha256": "4fb1ef8ae02921bb11d966cf9e89a72c67c591e7e0bb3296af3078564d6f2da3",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 4,
+                "max_line_width": 41,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "2AD7-BCF5-81D3-C338",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "radio::SlotBook::show",
+              "path": "components/radio_core/src/slot_book.cpp",
+              "language": "cpp",
+              "lines": [
+                37,
+                45
+              ],
+              "sha256": "48fa664eb641afd6126ebe05bca97443bcc4c2615d0ca1e88fd75ceb83205ba9",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 1,
+                "length_lines": 9,
+                "max_line_width": 45,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 4,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "761C-724C-B957-095C",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "radio::SlotBook::hide",
+              "path": "components/radio_core/src/slot_book.cpp",
+              "language": "cpp",
+              "lines": [
+                47,
+                51
+              ],
+              "sha256": "80d4af21d8b67eb94eb7932c2ab54df654c7e7c511067ce28b5d721041365290",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 5,
+                "max_line_width": 30,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "A465-CD97-3A59-6663",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "radio::SlotBook::forget",
+              "path": "components/radio_core/src/slot_book.cpp",
+              "language": "cpp",
+              "lines": [
+                53,
+                58
+              ],
+              "sha256": "67770ea3d772ca2058a45e08fc4e9c3001e029dd7aa2b077fa14ef7555a30a82",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 1,
+                "length_lines": 6,
+                "max_line_width": 47,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "1584-0E7B-D092-7FC7",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "radio::SlotBook::lend",
+              "path": "components/radio_core/src/slot_book.cpp",
+              "language": "cpp",
+              "lines": [
+                60,
+                63
+              ],
+              "sha256": "55fa1b589aae435bcf5d2329656937017a38c6c03f04c760f64d8b774d4352a9",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 4,
+                "max_line_width": 45,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "ACD6-DF27-B094-95FD",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "radio::SlotBook::giveBack",
+              "path": "components/radio_core/src/slot_book.cpp",
+              "language": "cpp",
+              "lines": [
+                65,
+                68
+              ],
+              "sha256": "90a324c6d6b059b7e04b7e156d2a377d9c3c928d7abf37828cbdb3a64f22d0ae",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 4,
+                "max_line_width": 49,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "2782-EFBD-F6C1-00A4",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "radio::SlotBook::isLent",
+              "path": "components/radio_core/src/slot_book.cpp",
+              "language": "cpp",
+              "lines": [
+                70,
+                73
+              ],
+              "sha256": "11af70e49a87c8c85109a32c67aa2567f9e63fa2499476f7723076915c5939c9",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 4,
+                "max_line_width": 53,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "C24A-65C1-07EA-AB73",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "components/radio_core/src/smode_reset_pin.cpp",
       "path": "components/radio_core/src/smode_reset_pin.cpp",
       "language": "cpp",
@@ -163080,6 +164382,58 @@
     },
     {
       "kind": "module",
+      "name": "components/radio_shell/include/radio_shell/idf_psram_heap.hpp",
+      "path": "components/radio_shell/include/radio_shell/idf_psram_heap.hpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        19
+      ],
+      "sha256": "b2ae02a9290f2c1fece8586c1df7691dfca8bf33fef83b6871e665e94c4d8b88",
+      "metrics": {
+        "length_lines": 19,
+        "max_line_width": 54,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "CC17-82AF-BB40-F282",
+      "children": [
+        {
+          "kind": "class",
+          "name": "radio_shell::IdfPsramHeap",
+          "path": "components/radio_shell/include/radio_shell/idf_psram_heap.hpp",
+          "language": "cpp",
+          "lines": [
+            10,
+            17
+          ],
+          "sha256": "09cba2e80a79727b56170348a1ff2738c5bccf62664ac167d3d7cfd020edc6fb",
+          "metrics": {
+            "field_count": 0,
+            "method_count": 2,
+            "length_lines": 8,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 3
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "D30A-DE15-7C38-AE4C",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "components/radio_shell/include/radio_shell/idf_radio_signals.hpp",
       "path": "components/radio_shell/include/radio_shell/idf_radio_signals.hpp",
       "language": "cpp",
@@ -163487,6 +164841,58 @@
           "level": "gold",
           "certified": true,
           "stamp": "BB65-9B44-0638-88F4",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/radio_shell/include/radio_shell/psram_heap.hpp",
+      "path": "components/radio_shell/include/radio_shell/psram_heap.hpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        26
+      ],
+      "sha256": "3a309de7fefd68026d74eb017224aec3d1163b0c6211bcc626b89de01444ba36",
+      "metrics": {
+        "length_lines": 26,
+        "max_line_width": 57,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "287E-AD49-E079-9D89",
+      "children": [
+        {
+          "kind": "class",
+          "name": "radio_shell::IPsramHeap",
+          "path": "components/radio_shell/include/radio_shell/psram_heap.hpp",
+          "language": "cpp",
+          "lines": [
+            13,
+            24
+          ],
+          "sha256": "bbfbbfab9a047c60ef49589704ced3a8b1841800b9537dac5bfd7aafe77b6fdb",
+          "metrics": {
+            "field_count": 0,
+            "method_count": 3,
+            "length_lines": 12,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "D2B0-4175-FCF2-59DD",
           "children": []
         }
       ]
@@ -164193,6 +165599,58 @@
     },
     {
       "kind": "module",
+      "name": "components/radio_shell/include/radio_shell/slide_memory_psram.hpp",
+      "path": "components/radio_shell/include/radio_shell/slide_memory_psram.hpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        26
+      ],
+      "sha256": "eed49938f042e693bf5351cba65492e01faf52cf9dbb0c21ee82718c659e5424",
+      "metrics": {
+        "length_lines": 26,
+        "max_line_width": 76,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "42DE-628B-5F30-2BD6",
+      "children": [
+        {
+          "kind": "class",
+          "name": "radio_shell::SlideMemoryPsram",
+          "path": "components/radio_shell/include/radio_shell/slide_memory_psram.hpp",
+          "language": "cpp",
+          "lines": [
+            14,
+            24
+          ],
+          "sha256": "08d985932314e098ebcb9a0c10e868b231a649ee135152217b988d6e4b80d95f",
+          "metrics": {
+            "field_count": 1,
+            "method_count": 2,
+            "length_lines": 11,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 3
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "1DE0-AA5C-7688-461A",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "components/radio_shell/include/radio_shell/store_flash_reader.hpp",
       "path": "components/radio_shell/include/radio_shell/store_flash_reader.hpp",
       "language": "cpp",
@@ -164818,6 +166276,123 @@
               "level": "gold",
               "certified": true,
               "stamp": "6391-C241-B004-6D3E",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/radio_shell/src/idf_psram_heap.cpp",
+      "path": "components/radio_shell/src/idf_psram_heap.cpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        25
+      ],
+      "sha256": "cf2af287bff8bbb8b5b32790ead30716bfe141189b8e087978aca66baaa3fca3",
+      "metrics": {
+        "length_lines": 25,
+        "max_line_width": 73,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "CB66-0EE2-73AA-CFE1",
+      "children": [
+        {
+          "kind": "class",
+          "name": "radio_shell::IdfPsramHeap",
+          "path": "components/radio_shell/src/idf_psram_heap.cpp",
+          "language": "cpp",
+          "lines": [
+            10,
+            23
+          ],
+          "sha256": "255462e6f4e945e2a1f41393f42472b3e7934951fb11bc9a6d574e6990a3e918",
+          "metrics": {
+            "length_lines": 14
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "B8FF-3D1A-4A7B-6F51",
+          "children": [
+            {
+              "kind": "function",
+              "name": "radio_shell::IdfPsramHeap::allocate",
+              "path": "components/radio_shell/src/idf_psram_heap.cpp",
+              "language": "cpp",
+              "lines": [
+                10,
+                18
+              ],
+              "sha256": "1403dbc4e8c6fd1bfaafc97d8b4c59ac2d1a13c5bd25bc5b6b3c88b962cbe59a",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 1,
+                "length_lines": 9,
+                "max_line_width": 73,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 2,
+                "boolean_parameters": 0,
+                "activated_objects": 3,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "5592-CED4-4FF3-1042",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "radio_shell::IdfPsramHeap::release",
+              "path": "components/radio_shell/src/idf_psram_heap.cpp",
+              "language": "cpp",
+              "lines": [
+                20,
+                23
+              ],
+              "sha256": "1ce76abb33127595d754f3d8708001b927f5558104e6e489c9f12a62620a42b3",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 4,
+                "max_line_width": 54,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "5174-4AD0-3251-0ACD",
               "children": []
             }
           ]
@@ -167587,6 +169162,158 @@
               "level": "gold",
               "certified": true,
               "stamp": "FFB3-864E-4F9A-2D6B",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/radio_shell/src/slide_memory_psram.cpp",
+      "path": "components/radio_shell/src/slide_memory_psram.cpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        42
+      ],
+      "sha256": "a9bea3626e84e4c5578795d158bbf3d37e920075dd3c569668b036d0518eb36e",
+      "metrics": {
+        "length_lines": 42,
+        "max_line_width": 77,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "4544-DC33-EDDB-50D7",
+      "children": [
+        {
+          "kind": "function",
+          "name": "radio_shell::releaseAll",
+          "path": "components/radio_shell/src/slide_memory_psram.cpp",
+          "language": "cpp",
+          "lines": [
+            12,
+            19
+          ],
+          "sha256": "5b79c88387acd9196a62b862daf23254cfedab923c382aef6aca0aff8580d5a2",
+          "metrics": {
+            "cyclomatic_complexity": 3,
+            "parameter_count": 2,
+            "length_lines": 8,
+            "max_line_width": 67,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 2,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "48B6-0C56-9B8C-8BE2",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "radio_shell::SlideMemoryPsram",
+          "path": "components/radio_shell/src/slide_memory_psram.cpp",
+          "language": "cpp",
+          "lines": [
+            23,
+            40
+          ],
+          "sha256": "59450e2005494169c02f55c1d60ad04e1d592f25869c623aacb8683b0eb13bea",
+          "metrics": {
+            "length_lines": 18
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "E20D-9109-3046-AD7E",
+          "children": [
+            {
+              "kind": "function",
+              "name": "radio_shell::SlideMemoryPsram::SlideMemoryPsram",
+              "path": "components/radio_shell/src/slide_memory_psram.cpp",
+              "language": "cpp",
+              "lines": [
+                23,
+                35
+              ],
+              "sha256": "2ab5c4dbd73842a0bb13c0d09a711d65fec0800fd294e37639e1a47165d9efa7",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 1,
+                "length_lines": 13,
+                "max_line_width": 77,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 4,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "874D-6767-6B3F-7003",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "radio_shell::SlideMemoryPsram::memory",
+              "path": "components/radio_shell/src/slide_memory_psram.cpp",
+              "language": "cpp",
+              "lines": [
+                37,
+                40
+              ],
+              "sha256": "14611b2a1ae371d310c489468fcb60252a783a89a9a81e4b8abe813722a840c3",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 4,
+                "max_line_width": 75,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "2786-A3BD-5545-F131",
               "children": []
             }
           ]
@@ -362996,8 +364723,8 @@
       "path": "host_tests/radio_core/mot_header_tests.cpp",
       "language": "cpp",
       "lines": [
-        1,
-        142
+        2,
+        158
       ],
       "sha256": "70378566c7fd09496753864cc4020e346b52ced4606daa3731ee1117a85a5f4d",
       "metrics": {
@@ -363020,8 +364747,8 @@
           "path": "host_tests/radio_core/mot_header_tests.cpp",
           "language": "cpp",
           "lines": [
-            15,
-            18
+            17,
+            20
           ],
           "sha256": "9511fe862e2b3f4ca3a95b48fb1d715ca00f07aa27e82c148bc7f958570dbf2f",
           "metrics": {
@@ -363055,8 +364782,8 @@
           "path": "host_tests/radio_core/mot_header_tests.cpp",
           "language": "cpp",
           "lines": [
-            20,
-            23
+            23,
+            26
           ],
           "sha256": "e39152d7849dcbd848204a96d7fc24e2ab10bbf05d0dc4f28ee51d93f0f6e57a",
           "metrics": {
@@ -363090,8 +364817,8 @@
           "path": "host_tests/radio_core/mot_header_tests.cpp",
           "language": "cpp",
           "lines": [
-            25,
-            30
+            29,
+            34
           ],
           "sha256": "a6a46c7b0b4d70c5535e68e7d24f8ae175452e5918dc9385dbe061afa3e6b783",
           "metrics": {
@@ -363125,8 +364852,8 @@
           "path": "host_tests/radio_core/mot_header_tests.cpp",
           "language": "cpp",
           "lines": [
-            32,
-            40
+            37,
+            45
           ],
           "sha256": "5dc991044deb29867a96df473d0fa794f7e380d5ed2df8b5500c6653b78bbdb5",
           "metrics": {
@@ -363160,8 +364887,8 @@
           "path": "host_tests/radio_core/mot_header_tests.cpp",
           "language": "cpp",
           "lines": [
-            42,
-            46
+            48,
+            52
           ],
           "sha256": "a616876785a89f9a1acd421228eef023b1cc775120964240a2602bd3c4fedf77",
           "metrics": {
@@ -363195,8 +364922,8 @@
           "path": "host_tests/radio_core/mot_header_tests.cpp",
           "language": "cpp",
           "lines": [
-            48,
-            53
+            55,
+            60
           ],
           "sha256": "fba231b5a441346e351a6f0573806d9ab273794350087edd11def27983518e90",
           "metrics": {
@@ -363230,8 +364957,8 @@
           "path": "host_tests/radio_core/mot_header_tests.cpp",
           "language": "cpp",
           "lines": [
-            55,
-            62
+            63,
+            70
           ],
           "sha256": "af5cb3182fd945a0aaf599eeba0b1b4013c92de591fddeeeee53bf03b45b5235",
           "metrics": {
@@ -363265,8 +364992,8 @@
           "path": "host_tests/radio_core/mot_header_tests.cpp",
           "language": "cpp",
           "lines": [
-            64,
-            70
+            73,
+            79
           ],
           "sha256": "b4a40984a498e8def61938f43e585de234c3ec916b3906aa3de9b78a3c7b301a",
           "metrics": {
@@ -363300,8 +365027,8 @@
           "path": "host_tests/radio_core/mot_header_tests.cpp",
           "language": "cpp",
           "lines": [
-            72,
-            82
+            82,
+            92
           ],
           "sha256": "b8dbdcf4e4bebc9b5866eba2456779612593409c94c3fe118e588dd5c0b5fc6c",
           "metrics": {
@@ -363335,8 +365062,8 @@
           "path": "host_tests/radio_core/mot_header_tests.cpp",
           "language": "cpp",
           "lines": [
-            84,
-            88
+            95,
+            99
           ],
           "sha256": "5c134816360394cc19081df10528f6a1bb171667182c4e8d23ec1870a5115080",
           "metrics": {
@@ -363370,8 +365097,8 @@
           "path": "host_tests/radio_core/mot_header_tests.cpp",
           "language": "cpp",
           "lines": [
-            90,
-            102
+            102,
+            114
           ],
           "sha256": "a874aac83eff0582f4b076ee9d4741f99ca7c8b5763e70d6a054a0110d3cb3af",
           "metrics": {
@@ -363405,8 +365132,8 @@
           "path": "host_tests/radio_core/mot_header_tests.cpp",
           "language": "cpp",
           "lines": [
-            104,
-            116
+            117,
+            129
           ],
           "sha256": "67284924289d8a7068bd977a0772aed05607256144929a7cb4412bbf6191c8a9",
           "metrics": {
@@ -363440,8 +365167,8 @@
           "path": "host_tests/radio_core/mot_header_tests.cpp",
           "language": "cpp",
           "lines": [
-            118,
-            122
+            132,
+            136
           ],
           "sha256": "89603ddfbc517897beed8a485e0ad5919469b81079c06735b1bf0560add4e7e9",
           "metrics": {
@@ -363475,8 +365202,8 @@
           "path": "host_tests/radio_core/mot_header_tests.cpp",
           "language": "cpp",
           "lines": [
-            124,
-            131
+            139,
+            146
           ],
           "sha256": "0a15815ac081f556dfadc39d49e77bf5bb9dddd120161179045c1586362a79e6",
           "metrics": {
@@ -363510,8 +365237,8 @@
           "path": "host_tests/radio_core/mot_header_tests.cpp",
           "language": "cpp",
           "lines": [
-            133,
-            140
+            149,
+            156
           ],
           "sha256": "38d3a0b3e6d05f225c7fc105be2425f96e92a2397cbdd597b0c929d0308c1e0e",
           "metrics": {
@@ -363547,8 +365274,8 @@
       "path": "host_tests/radio_core/mot_headers.hpp",
       "language": "cpp",
       "lines": [
-        1,
-        90
+        2,
+        98
       ],
       "sha256": "d7bb241af493930f076b14a21240651cffbb1acb93ee48d0848ef9d1fc070b70",
       "metrics": {
@@ -363571,8 +365298,8 @@
           "path": "host_tests/radio_core/mot_headers.hpp",
           "language": "cpp",
           "lines": [
-            14,
-            18
+            16,
+            20
           ],
           "sha256": "a2abc6fe581891ca899f48cc8aed47f1d6b48368ad92d6e4af68d4881e4aad75",
           "metrics": {
@@ -363606,8 +365333,8 @@
           "path": "host_tests/radio_core/mot_headers.hpp",
           "language": "cpp",
           "lines": [
-            21,
-            33
+            24,
+            36
           ],
           "sha256": "a5f559fabfbdb749afdca7bd48d94a02eb9527be1d4738a0f9d15e4b93d1fcf6",
           "metrics": {
@@ -363641,8 +365368,8 @@
           "path": "host_tests/radio_core/mot_headers.hpp",
           "language": "cpp",
           "lines": [
-            36,
-            42
+            40,
+            46
           ],
           "sha256": "a137c1fd23b41204fbf121dc1c900f9cdcfb226277d7cb0c4dc0b3f9f5fd15b8",
           "metrics": {
@@ -363676,8 +365403,8 @@
           "path": "host_tests/radio_core/mot_headers.hpp",
           "language": "cpp",
           "lines": [
-            45,
-            53
+            50,
+            58
           ],
           "sha256": "729dbfbed95f29c75ec9ff6c35a8e3753e24a8a5121455bc9638a41d3104f6a8",
           "metrics": {
@@ -363711,8 +365438,8 @@
           "path": "host_tests/radio_core/mot_headers.hpp",
           "language": "cpp",
           "lines": [
-            56,
-            63
+            62,
+            69
           ],
           "sha256": "7bba818a535f364393f32f7e2350a12734127fdeccc38a71bfc78a5bebfe3482",
           "metrics": {
@@ -363737,8 +365464,8 @@
           "path": "host_tests/radio_core/mot_headers.hpp",
           "language": "cpp",
           "lines": [
-            66,
-            81
+            73,
+            88
           ],
           "sha256": "22169e2d0c555f305c8b421e0be5745eb219536c9da8a4aba13739675f8cea01",
           "metrics": {
@@ -363772,8 +365499,8 @@
           "path": "host_tests/radio_core/mot_headers.hpp",
           "language": "cpp",
           "lines": [
-            84,
-            88
+            92,
+            96
           ],
           "sha256": "7bb3bb96b3bdc6830f753988ee2005e1a7e7dcfea6ae08dba16c4e8bde36c268",
           "metrics": {
@@ -378819,6 +380546,129 @@
     },
     {
       "kind": "module",
+      "name": "host_tests/radio_core/slide_buffers.hpp",
+      "path": "host_tests/radio_core/slide_buffers.hpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        46
+      ],
+      "sha256": "04cb03f4c94abfe333582168f372933573ef6e3f37b0cfb273c119f623ae4550",
+      "metrics": {
+        "length_lines": 46,
+        "max_line_width": 76,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "33B3-19CB-72FC-21E1",
+      "children": [
+        {
+          "kind": "class",
+          "name": "radio_test::SmallSlots",
+          "path": "host_tests/radio_core/slide_buffers.hpp",
+          "language": "cpp",
+          "lines": [
+            15,
+            28
+          ],
+          "sha256": "adb884edbd959a43cd1296375a03dea99a4979ed8dc5170f373230085a7f4e78",
+          "metrics": {
+            "field_count": 1,
+            "method_count": 1,
+            "length_lines": 14,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 2
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "ED72-4BA3-1FE9-F6B2",
+          "children": [
+            {
+              "kind": "function",
+              "name": "radio_test::SmallSlots::memory",
+              "path": "host_tests/radio_core/slide_buffers.hpp",
+              "language": "cpp",
+              "lines": [
+                20,
+                27
+              ],
+              "sha256": "51ce917dae42c831f4de634a490e958b96df7041425fc47571559059f4d4c0d7",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 0,
+                "length_lines": 8,
+                "max_line_width": 65,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 3,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "0386-696A-5415-9747",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "function",
+          "name": "radio_test::publishFilled",
+          "path": "host_tests/radio_core/slide_buffers.hpp",
+          "language": "cpp",
+          "lines": [
+            32,
+            44
+          ],
+          "sha256": "25ddf4ca78320029f7e6e5deff7449b9c307fd2912679a9aa8440eb799e75d18",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 2,
+            "length_lines": 13,
+            "max_line_width": 68,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 2,
+            "boolean_parameters": 0,
+            "activated_objects": 4,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": true,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "702D-9157-F954-26B2",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "host_tests/radio_core/slide_groups.hpp",
       "path": "host_tests/radio_core/slide_groups.hpp",
       "language": "cpp",
@@ -379116,17 +380966,17 @@
     },
     {
       "kind": "module",
-      "name": "host_tests/radio_core/slide_test_constants.hpp",
-      "path": "host_tests/radio_core/slide_test_constants.hpp",
+      "name": "host_tests/radio_core/slide_shelf_tests.cpp",
+      "path": "host_tests/radio_core/slide_shelf_tests.cpp",
       "language": "cpp",
       "lines": [
-        2,
-        93
+        1,
+        151
       ],
-      "sha256": "c49357b36b3451a577053ad48726cfea646fb7be1f0a0ef33d460b7421b924f0",
+      "sha256": "05b06ec9d7fdbc2cd6228f4c41e74a36087f8a0d05afe12fe6c421721406e6e3",
       "metrics": {
-        "length_lines": 92,
-        "max_line_width": 56,
+        "length_lines": 151,
+        "max_line_width": 76,
         "todo_count": 0,
         "magic_numbers": 0,
         "mutable_globals": 0,
@@ -379136,7 +380986,445 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "4277-D726-A294-7D8A",
+      "stamp": "A9F6-6058-2911-327C",
+      "children": [
+        {
+          "kind": "class",
+          "name": "Rig",
+          "path": "host_tests/radio_core/slide_shelf_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            23,
+            42
+          ],
+          "sha256": "0409b1b8931e80d805e8176c8370c809502ff509fc909cb93f42e96f5ac6a4a7",
+          "metrics": {
+            "field_count": 2,
+            "method_count": 2,
+            "length_lines": 20,
+            "has_docstring": true,
+            "is_public": false,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 3
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "F7DE-6639-38AE-0E35",
+          "children": [
+            {
+              "kind": "function",
+              "name": "Rig::show",
+              "path": "host_tests/radio_core/slide_shelf_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                28,
+                32
+              ],
+              "sha256": "690d3115ff8dbc7dc093d1b7f69d43a0f73d373189935cbee462012cd144a26f",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 5,
+                "max_line_width": 49,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "2EAF-2860-1B3B-0221",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "Rig::reads",
+              "path": "host_tests/radio_core/slide_shelf_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                35,
+                41
+              ],
+              "sha256": "7ad80777c5a508a76191c91109c0c427642dca1d935f3313433301771e086d22",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 2,
+                "length_lines": 7,
+                "max_line_width": 74,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 5,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "8BED-5671-5806-5949",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "function",
+          "name": "TEST(SlideShelf,IsEmptyAtFirst)",
+          "path": "host_tests/radio_core/slide_shelf_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            44,
+            49
+          ],
+          "sha256": "bc6ed1cfda1cc81c67fa7477953e0ab579586fb35f7c8bc93918b88cbd8896bc",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 6,
+            "max_line_width": 38,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "7A8D-B931-1151-4DB0",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(SlideShelf,WithoutBuffersThereIsNoSlot)",
+          "path": "host_tests/radio_core/slide_shelf_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            51,
+            55
+          ],
+          "sha256": "2b7a4000fa2ac0c1733ab869c2a40639ca6ef4aebf326ad5634508369ebe36ba",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 5,
+            "max_line_width": 50,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "8B61-8BCE-A6D1-D47C",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(SlideShelf,NumbersGrowAndTheOneBeforeStaysReadable)",
+          "path": "host_tests/radio_core/slide_shelf_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            57,
+            66
+          ],
+          "sha256": "4590e56cfae3159eab8ef02b188ddc72cb64f0b7ab27c245e5bfb5b66c2f0487",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 10,
+            "max_line_width": 57,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "A2FA-3E95-CA6C-2CE6",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(SlideShelf,AnOldNumberFailsAfterTwoMorePictures)",
+          "path": "host_tests/radio_core/slide_shelf_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            68,
+            75
+          ],
+          "sha256": "b83943724ed3ec22f511599077e2d66ccf57354dfe7175c53797faafeb6156f2",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 8,
+            "max_line_width": 59,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "FCF6-3191-173C-C6F5",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(SlideShelf,ReadsFromAnOffsetAndStopsAtTheEnd)",
+          "path": "host_tests/radio_core/slide_shelf_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            77,
+            87
+          ],
+          "sha256": "692df39000b3910a7ab407bc95058d8b9ab392d1127320ec3352481aef1b3fad",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 11,
+            "max_line_width": 76,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 5,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "D0B9-2058-DEB5-7F8F",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(SlideShelf,WithdrawHidesEveryPicture)",
+          "path": "host_tests/radio_core/slide_shelf_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            89,
+            98
+          ],
+          "sha256": "2dcb6cbb7501b3d45f99f18ebe86211999550e3dc4ecaaf0bfc2f3314b94b538",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 10,
+            "max_line_width": 45,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "F51E-8876-42BA-CFE6",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(SlideShelf,ALentSlotIsNotFilledAgain)",
+          "path": "host_tests/radio_core/slide_shelf_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            100,
+            112
+          ],
+          "sha256": "72871585f1ec757409f9eb806a3aa21101547434c9c06f283363a04bca1c3aca",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 2,
+            "length_lines": 13,
+            "max_line_width": 71,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "80B0-A436-2F0D-D0D6",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(SlideShelf,AReturnedSlotIsFreeAgain)",
+          "path": "host_tests/radio_core/slide_shelf_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            114,
+            130
+          ],
+          "sha256": "47d6090301d3a8328f2f15b7066a77ef7b046a8751b436ae58469f721a70a498",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 2,
+            "length_lines": 17,
+            "max_line_width": 60,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 4,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "CC8F-8351-B5FB-7663",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(SlideShelf,IsReadAndLentWhilePublished)",
+          "path": "host_tests/radio_core/slide_shelf_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            132,
+            149
+          ],
+          "sha256": "12ce05efc145396f5fbd367057a7f444c6422e2172089f55aa9975a80e54f367",
+          "metrics": {
+            "cyclomatic_complexity": 3,
+            "parameter_count": 2,
+            "length_lines": 18,
+            "max_line_width": 69,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "16C2-5D12-F0DE-6128",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "host_tests/radio_core/slide_test_constants.hpp",
+      "path": "host_tests/radio_core/slide_test_constants.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        100
+      ],
+      "sha256": "a03effad146ca0d9cc49e646c5bdbae80a2b8d0cbb9425fa588c3cae17091430",
+      "metrics": {
+        "length_lines": 99,
+        "max_line_width": 67,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "1BDA-B152-822B-359C",
       "children": []
     },
     {
@@ -387248,6 +389536,199 @@
           "level": "gold",
           "certified": true,
           "stamp": "A838-01F2-ECBF-6DE0",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "host_tests/radio_shell/slide_memory_tests.cpp",
+      "path": "host_tests/radio_shell/slide_memory_tests.cpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        54
+      ],
+      "sha256": "d069dab823c4b8ba5325b60dbadb997541515769bfefd5ead84951a5eaa78843",
+      "metrics": {
+        "length_lines": 54,
+        "max_line_width": 68,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "9163-073C-7DAF-9B63",
+      "children": [
+        {
+          "kind": "class",
+          "name": "CountingHeap",
+          "path": "host_tests/radio_shell/slide_memory_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            13,
+            30
+          ],
+          "sha256": "fbb54df13571edc6b8d528d448e4abe823fc860476a66c8736144aeef9285624",
+          "metrics": {
+            "field_count": 3,
+            "method_count": 2,
+            "length_lines": 18,
+            "has_docstring": true,
+            "is_public": false,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 3
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "CDE9-654C-22B1-C9AF",
+          "children": [
+            {
+              "kind": "function",
+              "name": "CountingHeap::allocate",
+              "path": "host_tests/radio_shell/slide_memory_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                15,
+                23
+              ],
+              "sha256": "f2c8021f7459a81785a3e3589b4c0141e7c229599c29ea180d28cfa0f7253796",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 1,
+                "length_lines": 9,
+                "max_line_width": 68,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 2,
+                "boolean_parameters": 0,
+                "activated_objects": 3,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "D74C-910F-1CE1-8907",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "CountingHeap::release",
+              "path": "host_tests/radio_shell/slide_memory_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                25,
+                25
+              ],
+              "sha256": "b4c82a988730b6eb69fc0d1d4b141938e79743097e27c9f32875f9a2ab421183",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 1,
+                "max_line_width": 63,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "B070-7C96-A29E-613B",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "function",
+          "name": "TEST(SlideMemoryPsram,AllocatesThreeSlotsOnce)",
+          "path": "host_tests/radio_shell/slide_memory_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            32,
+            43
+          ],
+          "sha256": "fad25f495d6bbdd84ffc7e2de8fd81e153b1eb7b7977d7a0f7978caa7437bc5e",
+          "metrics": {
+            "cyclomatic_complexity": 3,
+            "parameter_count": 2,
+            "length_lines": 12,
+            "max_line_width": 54,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 5,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "9BBB-426F-3DAC-57FD",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(SlideMemoryPsram,KeepsNothingWhenABlockIsMissing)",
+          "path": "host_tests/radio_shell/slide_memory_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            45,
+            52
+          ],
+          "sha256": "16ef623e95824e995993ef66e5711f64f70817c644889cf074778108de8b8253",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 8,
+            "max_line_width": 55,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "BA0B-C464-BF2F-EC5C",
           "children": []
         }
       ]
@@ -428115,5 +430596,5 @@
       ]
     }
   ],
-  "certificate_id": "629F-BEDD-280F-90D6"
+  "certificate_id": "76DF-6C86-D699-DFE3"
 }
