@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7A35-7FA5-939D-F53C
+// uses-cert: stamp-file GOLD DA32-7E79-9D8F-523C
 /// @file
 /// Host tests of the charge enable that follows the declared battery.
 
@@ -121,15 +121,15 @@ TEST(ChargeKeeper, ChargesAtTheLimitCodeAndRefusesTheNextOne)
     expectRefusal(rig, PlatformError::Driver);
 }
 
-// uses-cert: stamp GOLD F3F5-6E0D-1E0E-8634
-TEST(ChargeKeeper, StopsAChargeThatAFailedStartUpLeftEnabled)
+// uses-cert: stamp GOLD 4B7A-76C3-2E7A-F7D1
+TEST(ChargeKeeper, FindsTheChargeOffRightAfterAFailedStartUp)
 {
     KeeperRig rig;
     rig.bus.inject({.chargeBackAfterWrite = power::kRegTimerControl});
     const auto report = rig.charger.configureSafeCharge(
         *power::ChargeLimit::fromMilliamps(power::kMaxChargeMa));
     ASSERT_FALSE(report.has_value());
-    ASSERT_TRUE(rig.charging());
+    EXPECT_FALSE(rig.charging());
     rig.bus.inject({});
     ASSERT_TRUE(rig.keeper.tick().has_value());
     EXPECT_FALSE(rig.charging());
