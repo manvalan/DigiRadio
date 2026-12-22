@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 846E-5435-F4B8-4604
+// uses-cert: stamp-file GOLD FFED-394F-CB39-4C7E
 /// @file
 /// Identity, stack and priority of the confirm task.
 #pragma once
@@ -59,6 +59,16 @@ constexpr boot::TaskId kBleTaskId =
 
 /// Wait between two looks of the BLE task.
 constexpr core::Delay<core::ms> kBleSamplePeriod{1000};
+
+/// Name of the task that restarts the board.
+constexpr char kRestartTaskName[] = "restart_task";
+
+/// Stack of the restart task, in bytes in ESP-IDF: the shutdown handlers of
+/// the system run on it.
+constexpr std::uint32_t kRestartTaskStackWords = 4096;
+
+/// Priority of the restart task, the same as the confirm task.
+constexpr std::uint32_t kRestartTaskPriority = 5;
 
 static_assert(kBleSamplePeriod < boot::kHeartbeatTimeout,
               "the BLE task must beat well inside the heartbeat timeout");
