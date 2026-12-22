@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8D00-2E2F-7767-4A60
+// uses-cert: stamp-file GOLD A121-63E9-E13F-EB3C
 /// @file
 /// Host tests of the peripherals added to the boot self-test, judged by the
 /// real confirm policy.
@@ -10,6 +10,8 @@
 #include "diag/self_test_with_peripherals.hpp"
 #include "diag_fakes.hpp"
 #include "self_test_fixtures.hpp"
+#include "test_constants.hpp"
+#include "../instant_at.hpp"
 
 namespace {
 
@@ -44,19 +46,22 @@ private:
 };
 
 /// What the product policy decides on a healthy, mature board.
-// uses-cert: stamp GOLD 3378-F53E-BD03-F5B4
+// uses-cert: stamp GOLD 5AB5-2B7E-0BBD-73FB
 boot::ConfirmDecision decisionFor(const diag::DiagRegistry& registry)
 {
     FakeSelfTest inner;
     const diag::SelfTestWithPeripherals source{inner, registry};
-    const boot::BootConfirmPolicy policy{boot::kStabilityWindow};
+    const boot::BootConfirmPolicy policy{boot::kConfirmAnalogWindow};
     const boot::HealthSnapshot mature{
-        .uptime = core::Instant<core::ms>{boot::kStabilityWindow},
+        .uptime = test_time::at(boot_test::kOneHourMs),
         .wifiConnected = true,
         .httpResponding = true,
         .taskStuck = false,
         .historyWrite = boot::HistoryHealth::Ok};
-    return policy.evaluate(mature, source.report());
+    const boot::ConfirmEvidence consented{boot::kConfirmAnalogWindow,
+                                          boot::ConfirmConsent::Granted,
+                                          boot::StableWrite::Recorded};
+    return policy.evaluate(mature, source.report(), consented);
 }
 
 }  // namespace
