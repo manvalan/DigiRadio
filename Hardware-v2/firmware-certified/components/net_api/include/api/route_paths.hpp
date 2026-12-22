@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D5F2-AF85-0281-698F
+// uses-cert: stamp-file GOLD 50A3-9EAB-83F3-6F30
 /// @file
 /// Paths of the application API and the sizes of its route tables.
 #pragma once
@@ -139,6 +139,21 @@ constexpr char kDspParamPath[] = "/api/dsp/param";
 /// DSP features, shown and changed.
 constexpr char kDspFeaturesPath[] = "/api/dsp/features";
 
+/// Sound presets, listed.
+constexpr char kPresetsPath[] = "/api/audio/presets";
+
+/// A sound preset, recalled.
+constexpr char kPresetApplyPath[] = "/api/audio/presets/apply";
+
+/// A user preset, saved.
+constexpr char kPresetSavePath[] = "/api/audio/presets/save";
+
+/// A user preset, erased.
+constexpr char kPresetDeletePath[] = "/api/audio/presets/delete";
+
+/// Default presets of the sources.
+constexpr char kPresetDefaultsPath[] = "/api/audio/presets/defaults";
+
 /// Rows of the tuner routes answered on the server task.
 constexpr std::size_t kTunerRouteCount = 4;
 
@@ -164,7 +179,7 @@ constexpr std::size_t kTimerRouteCount = 6;
 constexpr std::size_t kRadioRouteCount = 6;
 
 /// Rows of the audio and DSP routes.
-constexpr std::size_t kDspRouteCount = 10;
+constexpr std::size_t kDspRouteCount = 15;
 
 /// Rows of the routes that send a binary body in blocks.
 constexpr std::size_t kSlideRouteCount = 1;

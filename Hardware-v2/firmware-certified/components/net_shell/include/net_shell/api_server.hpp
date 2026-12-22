@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 59B0-1D5E-C845-B9F1
+// uses-cert: stamp-file GOLD 47E5-8BE8-8A57-93F3
 /// @file
 /// Registers the application API on the HTTP server of the boot path.
 ///
@@ -153,8 +153,23 @@ struct DspApiEndpoints {
     boot::IEndpoint& features;
 };
 
+/// Endpoints of the sound preset routes.
+// uses-cert: stamp GOLD ADA8-F370-A0D5-F614
+struct PresetApiEndpoints {
+    /// GET the bank.
+    boot::IEndpoint& list;
+    /// POST a recall.
+    boot::IEndpoint& apply;
+    /// POST a save.
+    boot::IEndpoint& save;
+    /// POST an erase.
+    boot::IEndpoint& erase;
+    /// POST the defaults.
+    boot::IEndpoint& defaults;
+};
+
 /// The endpoints of the sound and of the DSP.
-// uses-cert: stamp GOLD 0DBA-3FBF-76B8-B5AE
+// uses-cert: stamp GOLD 403C-E103-6D8D-0BE9
 struct AudioApiEndpoints {
     /// GET and PUT of the audio profile.
     boot::IEndpoint& profile;
@@ -162,6 +177,8 @@ struct AudioApiEndpoints {
     EnhancementApiEndpoints enhancement;
     /// The DSP.
     DspApiEndpoints dsp;
+    /// The sound presets.
+    PresetApiEndpoints presets;
 };
 
 /// The endpoints of the application API, grouped by topic.

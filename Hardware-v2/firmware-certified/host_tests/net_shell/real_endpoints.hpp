@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0FCE-2EBF-C6B6-826F
+// uses-cert: stamp-file GOLD B9EE-9288-09DF-D61C
 /// @file
 /// Every real endpoint of net_api over its fake port, as the ApiServer tests
 /// compose them.
@@ -18,6 +18,7 @@
 #include "api/follow_endpoints.hpp"
 #include "api/legacy_recovery_answer.hpp"
 #include "api/power_endpoint.hpp"
+#include "api/preset_endpoints.hpp"
 #include "api/scan_endpoints.hpp"
 #include "api/sleep_endpoint.hpp"
 #include "api/spectrum_endpoint.hpp"
@@ -40,6 +41,7 @@
 #include "fake_esp_http_api.hpp"
 #include "fake_follow_ports.hpp"
 #include "fake_level_meters.hpp"
+#include "fake_sound_presets.hpp"
 #include "fake_last_station.hpp"
 #include "fake_long_parts.hpp"
 #include "fake_radio_calibration.hpp"
@@ -280,7 +282,7 @@ struct CalibrationSide {
 };
 
 /// The real enhancement endpoints over their fake port.
-// uses-cert: stamp GOLD 1B9C-8BAC-C161-3130
+// uses-cert: stamp GOLD 20F7-EC13-AF39-0AE8
 struct SoundSide {
     // uses-cert: stamp GOLD FE26-60F0-D648-D9B4
     explicit SoundSide(Ports& ports)
@@ -299,10 +301,11 @@ struct SoundSide {
     api::AudioProfileEndpoint profile;
 
     /// The references the server takes.
-    // uses-cert: stamp GOLD A8EE-76BD-813F-A156
-    net_shell::AudioApiEndpoints all(net_shell::DspApiEndpoints dsp)
+    // uses-cert: stamp GOLD A7F6-9F45-494C-FD3E
+    net_shell::AudioApiEndpoints all(net_shell::DspApiEndpoints dsp,
+                                    net_shell::PresetApiEndpoints presets)
     {
-        return {profile, {stereo, bass, beep, reset}, dsp};
+        return {profile, {stereo, bass, beep, reset}, dsp, presets};
     }
 };
 
@@ -329,14 +332,44 @@ struct DspSide {
     net_shell::DspApiEndpoints all() { return {levels, vu, params, features}; }
 };
 
+/// The preset endpoints over their fake bank.
+// uses-cert: stamp GOLD 9EC7-2774-1175-83AB
+struct PresetSide {
+    // uses-cert: stamp GOLD 7981-7490-0B7E-8344
+    explicit PresetSide(Ports& ports)
+        : list(bank, ports.gate), apply(bank, ports.gate),
+          save(bank, ports.gate), erase(bank, ports.gate),
+          defaults(bank, ports.gate)
+    {
+    }
+
+    api_test::FakeSoundPresets bank;
+    api::PresetListEndpoint list;
+    api::PresetApplyEndpoint apply;
+    api::PresetSaveEndpoint save;
+    api::PresetEraseEndpoint erase;
+    api::PresetDefaultsEndpoint defaults;
+
+    /// The references the server takes.
+    // uses-cert: stamp GOLD 3A45-5053-590E-24F2
+    net_shell::PresetApiEndpoints all()
+    {
+        return {list, apply, save, erase, defaults};
+    }
+};
+
 /// The sides of the sound and of the DSP.
-// uses-cert: stamp GOLD F918-5B6C-2B9D-2F33
+// uses-cert: stamp GOLD A83E-A975-2A60-6BCB
 struct SoundSides {
-    // uses-cert: stamp GOLD 00AF-3A7D-9109-6A95
-    explicit SoundSides(Ports& ports) : sound(ports), dsp(ports) {}
+    // uses-cert: stamp GOLD C939-9D21-BAEC-F5AC
+    explicit SoundSides(Ports& ports)
+        : sound(ports), dsp(ports), presets(ports)
+    {
+    }
 
     SoundSide sound;
     DspSide dsp;
+    PresetSide presets;
 };
 
 /// The sides of the extended routes.
@@ -374,7 +407,7 @@ struct LongSide {
 };
 
 /// Every real endpoint over its fake port.
-// uses-cert: stamp GOLD B8DD-C122-8DDB-4E12
+// uses-cert: stamp GOLD 0CE2-27AF-7276-1F7A
 struct RealEndpoints {
     Ports ports;
     TunerSide tuner{ports};
@@ -395,7 +428,7 @@ struct RealEndpoints {
     }
 
     /// The references the server takes.
-    // uses-cert: stamp GOLD 2866-7345-5523-788A
+    // uses-cert: stamp GOLD 7770-46A9-A64B-6E81
     net_shell::ApiEndpoints all()
     {
         return {{tuner.status, tuner.services, tuner.tune, tuner.play,
@@ -403,7 +436,7 @@ struct RealEndpoints {
                   extended.meters.spectrum,
                   {extended.meters.slides, ports.gate},
                   extended.calibration.antenna}},
-                audio.sound.all(audio.dsp.all()),
+                audio.sound.all(audio.dsp.all(), audio.presets.all()),
                 {stations.list, stations.remove, stations.reorder,
                  stations.reset, stations.tune},
                 diag,

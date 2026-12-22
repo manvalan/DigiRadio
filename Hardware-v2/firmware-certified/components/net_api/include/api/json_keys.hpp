@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 05D3-2345-929F-4062
+// uses-cert: stamp-file GOLD D16B-1BFC-02FF-3153
 /// @file
 /// Member names and tokens of the app contract, taken from the legacy
 /// firmware.
@@ -163,6 +163,14 @@ constexpr std::string_view kEsp32 = "esp32";
 constexpr std::string_view kOutBt = "out_bt";
 constexpr std::string_view kOutLine = "out_line";
 constexpr std::string_view kBands = "bands";
+/// Members of the preset bodies.
+constexpr std::string_view kId = "id";
+constexpr std::string_view kSlot = "slot";
+constexpr std::string_view kStream = "stream";
+constexpr std::string_view kFactory = "factory";
+constexpr std::string_view kUser = "user";
+constexpr std::string_view kDefaults = "defaults";
+constexpr std::string_view kLast = "last";
 /// Members of the DSP parameters.
 constexpr std::string_view kValue = "value";
 constexpr std::string_view kAddress = "address";
@@ -351,5 +359,8 @@ constexpr std::string_view kUnknownParam = "unknown_param";
 
 /// Reason of a refused change of the DSP features.
 constexpr std::string_view kInvalidFeatures = "invalid_features";
+
+/// Reason of a recall of an empty slot.
+constexpr std::string_view kEmptySlot = "empty_slot";
 
 }  // namespace api::tokens

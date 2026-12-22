@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 248D-5E6C-3317-2FB1
+// uses-cert: stamp-file GOLD 5D96-65D1-814F-26EB
 /// @file
 /// Numbers of the net_shell tests.
 #pragma once
@@ -81,6 +81,13 @@ constexpr std::size_t kParamsFake = 35;
 /// Position of the features endpoint among the fakes.
 constexpr std::size_t kFeaturesFake = 36;
 
+/// Positions of the preset endpoints among the fakes.
+constexpr std::size_t kPresetListFake = 37;
+constexpr std::size_t kPresetApplyFake = 38;
+constexpr std::size_t kPresetSaveFake = 39;
+constexpr std::size_t kPresetEraseFake = 40;
+constexpr std::size_t kPresetDefaultsFake = 41;
+
 /// Rows that share their endpoint with the row before them.
 constexpr std::size_t kSharedRows = 9;
 
@@ -95,7 +102,7 @@ constexpr std::array<std::size_t, api::kEndpointRouteCount> kFakeOfRow{
     7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17,
     18, 18, 19, 20, 21, 21, 22, 23, 24, 24,
     25, 25, 26, 27, 27, 28, 29, 30, 31, 32,
-    33, 34, 35, 35, 36, 36};
+    33, 34, 35, 35, 36, 36, 37, 38, 39, 40, 41};
 
 /// Positions of the long endpoints, in the order of the long rows.
 constexpr std::size_t kWifiScanLong = 0;
