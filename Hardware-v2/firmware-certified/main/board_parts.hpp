@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 85DC-556A-4C53-FA5D
+// uses-cert: stamp-file GOLD A90B-1292-7DF7-6ED9
 /// @file
 /// Parts of the board that the start steps feed: the members of the health
 /// route the web side owns, and the self-test with the platform steps.
@@ -17,6 +17,7 @@
 #include "api/command_gate.hpp"
 #include "api/diag_endpoint.hpp"
 #include "composition/app_identity_cache.hpp"
+#include "diag_board/analog_gate_check.hpp"
 #include "composition/mdns_periodic.hpp"
 #include "composition/sta_mac.hpp"
 #include "composition/board_diag_source.hpp"
@@ -65,7 +66,7 @@ struct DiagnosticsParts {
 };
 
 /// Self-test of the board and the platform steps of the start.
-// uses-cert: stamp GOLD F717-7E9F-A0E9-D5E8
+// uses-cert: stamp GOLD 9491-40CA-88DC-209E
 struct Diagnostics {
     /// Builds the self-test, the peripherals and the platform steps.
     explicit Diagnostics(const DiagnosticsParts& parts);
@@ -81,6 +82,8 @@ struct Diagnostics {
     composition::PlatformChecks platformChecks;
     /// The platform steps of the start.
     composition::PlatformSteps platformSteps;
+    /// Whether the start left the analog domain off.
+    diag::AnalogGateCheck analogGate;
 };
 
 /// The power stores and the power side: the declared battery, the stored

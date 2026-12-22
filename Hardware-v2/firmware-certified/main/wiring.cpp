@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1403-65DB-1B22-A6EE
+// uses-cert: stamp-file GOLD 64CB-3D5B-2EC9-4DEC
 /// @file
 /// Construction of the boot path groups, in dependency order, and the start
 /// of the boot once every group exists.
@@ -437,7 +437,7 @@ void openI2cBus(BusSide& bus)
 /// Opens the bus, reads which checks the declared battery needs, runs the
 /// platform steps and registers their checks. A refused registration makes
 /// the peripheral summary fail; the boot goes on.
-// uses-cert: stamp GOLD DFD3-A899-D966-E575
+// uses-cert: stamp GOLD A238-F159-9403-5434
 void runPlatformSteps(Board& board)
 {
     openI2cBus(board.base.platform.bus);
@@ -448,6 +448,8 @@ void runPlatformSteps(Board& board)
         diag::PeripheralCheck::Charger, diagnostics.platformChecks.charger));
     static_cast<void>(diagnostics.peripherals.add(
         diag::PeripheralCheck::Eui64, diagnostics.platformChecks.eui64));
+    static_cast<void>(diagnostics.peripherals.add(
+        diag::PeripheralCheck::AnalogGate, diagnostics.analogGate));
 }
 
 /// Builds the power side from the outcome of the charger start-up, then
@@ -474,10 +476,12 @@ void startServices(Board& board)
 /// starts the Wi-Fi, BLE, services and confirm tasks. They start only when
 /// the boot stays in this image; in minimal mode there are no checks, no
 /// services, so the charge stays off, and no confirm task.
-// uses-cert: stamp GOLD A0AC-334E-7C6A-A65F
+// uses-cert: stamp GOLD 2443-86DD-B85C-7C09
 void runBoot(Board& board)
 {
-    static_cast<void>(board.base.platform.gate.bootSafe());
+    board.diagnostics.analogGate.onBootSafe(
+        board.base.platform.gate.bootSafe(),
+        board.base.platform.memory.clock.nowMs());
     initStorage(board.seams.storage);
     runPlatformSteps(board);
     const auto outcome = board.supervision.app.startOrder();
