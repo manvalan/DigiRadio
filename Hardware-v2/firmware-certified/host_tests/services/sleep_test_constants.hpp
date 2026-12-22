@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5FF7-BCA4-FC2A-7B2A
+// uses-cert: stamp-file GOLD 6DA5-420F-11E8-AF89
 /// @file
 /// Values used by the tests of the sleep timer.
 #pragma once
@@ -84,5 +84,32 @@ constexpr svc::SleepStatus kFadingStatus{
 
 /// Requests each of the two threads goes through.
 constexpr std::size_t kManyRequests = 1000;
+
+/// No time after the start, one tick of the services and one minute.
+constexpr core::Delay<core::ms> kAtOnce{0};
+constexpr core::Delay<core::ms> kTickMs{200};
+constexpr core::Delay<core::ms> kOneMinuteMs{60000};
+
+/// A volume chosen during the fade, and half way down from it.
+constexpr core::VolumeLevel kFadeChoice =
+    core::VolumeLevel::fixed(core::Level<core::ddB>{-200});
+constexpr core::VolumeLevel kFadeChoiceAtHalf =
+    core::VolumeLevel::fixed(core::Level<core::ddB>{-500});
+
+/// A volume that is not the default and survives a restart unchanged.
+constexpr core::VolumeLevel kSoftChoice =
+    core::VolumeLevel::fixed(core::Level<core::ddB>{-400});
+
+/// The loudest the last step of a fade may be.
+constexpr core::VolumeLevel kNearlySilent =
+    core::VolumeLevel::fixed(core::Level<core::ddB>{-790});
+
+/// Seconds left, rounded up.
+constexpr core::Delay<core::s> kTwoMinutesLeft{120};
+constexpr core::Delay<core::s> kSecondsAtHalfFade{15};
+
+/// Commands that fail in a row, a few and more than a test needs.
+constexpr std::size_t kThreeFailures = 3;
+constexpr std::size_t kManyFailures = 1000;
 
 }  // namespace svc_test
