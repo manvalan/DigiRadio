@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A833-1E3A-2642-CB9F
+// uses-cert: stamp-file GOLD 3C5A-AFF1-D04C-7F62
 /// @file
 /// The groups a RadioStack is made of.
 #pragma once
@@ -10,6 +10,7 @@
 #include "boot_shell/esp_task_api.hpp"
 #include "core/monotonic_clock.hpp"
 #include "platform/gpio_pin.hpp"
+#include "platform/spi_device.hpp"
 #include "radio/analog_state.hpp"
 #include "radio/analog_window.hpp"
 #include "radio/beating_delay.hpp"
@@ -36,7 +37,6 @@
 #include "radio_api/calibration_control_adapter.hpp"
 #include "radio_api/radio_scan_adapter.hpp"
 #include "radio_api/tuner_control_adapter.hpp"
-#include "radio_shell/epoch_spi_device.hpp"
 #include "radio_shell/flash_chip_api.hpp"
 #include "radio_shell/heartbeat_alive.hpp"
 #include "boot_shell/clock_adapter.hpp"
@@ -61,7 +61,7 @@ struct CrystalSeams {
 /// What the stack takes from the board: the lines of the chip, the state of
 /// the analog side that gates them, the image store and the crystal records.
 /// The stack creates none of them; all must outlive it.
-// uses-cert: stamp GOLD 3781-B6C7-7E88-422A
+// uses-cert: stamp GOLD 7733-922A-7A48-A862
 struct RadioBoardSeams {
     /// Analog side: on only while the lines below may be used.
     const radio::IAnalogState& analog;
@@ -71,8 +71,9 @@ struct RadioBoardSeams {
     platform::IGpioPin& smode;
     /// INTB, the same object the analog gate floats.
     const platform::IGpioPin& intb;
-    /// SPI device of the chip.
-    IReopenableSpi& spi;
+    /// SPI device of the chip; its bus is set up again by its owner after
+    /// each power-on.
+    platform::ISpiDevice& spi;
     /// Main flash, which holds the image store.
     const IFlashChipApi& flash;
     /// Records of the crystal.
@@ -99,7 +100,7 @@ struct RadioSystemSeams {
 };
 
 /// RSTB and SPI behind the analog side.
-// uses-cert: stamp GOLD C1D1-69FC-6C2C-B2A3
+// uses-cert: stamp GOLD EFFF-9954-22F5-E59A
 struct RadioLines {
     /// Gates the lines of the board.
     explicit RadioLines(const RadioBoardSeams& board);
@@ -110,8 +111,6 @@ struct RadioLines {
     radio::SmodeResetPin modeReset;
     /// RSTB behind the window.
     radio::GatedResetPin rstb;
-    /// SPI set up again after each power-on.
-    EpochSpiDevice reopening;
     /// SPI behind the window.
     radio::GatedSpiDevice spi;
 };
