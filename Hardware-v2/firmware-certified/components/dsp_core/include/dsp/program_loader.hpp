@@ -1,25 +1,24 @@
-// uses-cert: stamp-file GOLD F1E8-DFAF-E548-4BDA
+// uses-cert: stamp-file GOLD C55C-4117-A31E-B3DB
 /// @file
 /// Download of the DSP program image into a chip already in SPI mode.
 #pragma once
 
 #include <cstdint>
 #include <expected>
-#include <optional>
 #include <span>
 
 #include "dsp/adau_bus.hpp"
 #include "dsp/dsp_delay.hpp"
 #include "dsp/dsp_error.hpp"
+#include "dsp/image_patch.hpp"
 #include "dsp/program_image.hpp"
-#include "dsp/register_override.hpp"
 
 namespace dsp {
 
 /// Writes the records of an image to the chip and nothing else: no EEPROM,
 /// no self boot. Memory is read back block by block; registers are not,
 /// because some clear themselves or are write-only.
-// uses-cert: stamp GOLD 53F6-43C6-C8BA-FD2D
+// uses-cert: stamp GOLD A27A-0EA7-3358-DB8C
 class ProgramLoader {
 public:
     /// Uses the bus and the delay, which must outlive this object.
@@ -29,14 +28,14 @@ public:
 
     /// Downloads the image, then succeeds only if the PLL reads locked and
     /// the core reads running. The first failure ends the download.
-    std::expected<void, DspError> load(const ProgramImage& image,
-        std::optional<RegisterOverride> replacement);
+    std::expected<void, DspError> load(
+        const ProgramImage& image, const ImagePatch& patch);
 
 private:
     std::expected<void, DspError> runStep(const ImageRecord& record,
-        const std::optional<RegisterOverride>& replacement);
+        const ImagePatch& patch);
     std::expected<void, DspError> writeRecord(const ImageRecord& record,
-        const std::optional<RegisterOverride>& replacement);
+        const ImagePatch& patch);
     std::expected<void, DspError> writeBlock(
         std::uint16_t address, std::span<const std::uint8_t> block);
     std::expected<void, DspError> verifyBlock(
