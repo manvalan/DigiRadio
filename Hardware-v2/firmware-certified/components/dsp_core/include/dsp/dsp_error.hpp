@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3AC6-AC41-810C-C437
+// uses-cert: stamp-file GOLD 0FC1-1922-6CAC-12A9
 /// @file
 /// Failure causes of the ADAU1452 code.
 #pragma once
@@ -24,6 +24,8 @@ enum class DspError : std::uint8_t {
     /// A command was in progress when its waiter gave up. Timeout on a
     /// command instead means it was cancelled and never carried out.
     OutcomeUnknown,
+    /// The filter would be unstable once rounded to the cells' words.
+    Unstable,
 };
 
 }  // namespace dsp
