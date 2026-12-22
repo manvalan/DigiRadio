@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A508-B818-97DB-DA97
+// uses-cert: stamp-file GOLD 6986-84AD-6316-2181
 /// @file
 /// Fakes of the seams of the BT1058 service, and the rig that ties them.
 #pragma once
@@ -18,6 +18,7 @@
 #include "bt_module_model.hpp"
 #include "bt_instants.hpp"
 #include "bt_test_constants.hpp"
+#include "platform/byte_count.hpp"
 
 namespace bt1058_test {
 
@@ -61,7 +62,7 @@ struct UartLog {
 };
 
 /// UART that writes into the log and reads from it.
-// uses-cert: stamp GOLD D865-F777-F7FE-9B23
+// uses-cert: stamp GOLD 3D64-01C2-7CF2-4470
 class FakeUart final : public platform::IUart {
 public:
     /// Works on the log.
@@ -69,8 +70,8 @@ public:
     explicit FakeUart(UartLog& log) : log_(log) {}
 
     /// Keeps the line, unless writes fail.
-    // uses-cert: stamp GOLD 75A0-BABA-82D5-7E9B
-    platform::PlatformResult<std::size_t> write(
+    // uses-cert: stamp GOLD C4F4-12E2-8163-6752
+    platform::PlatformResult<core::Size<core::bytes>> write(
         std::span<const std::uint8_t> data) override
     {
         log_.lines.strayUses += log_.lines.state == Lines::Released ? 1 : 0;
@@ -78,13 +79,13 @@ public:
             return std::unexpected(platform::PlatformError::Driver);
         }
         log_.written.emplace_back(data.begin(), data.end());
-        return data.size();
+        return platform::byteCount(data.size());
     }
 
     /// Gives the waiting bytes, or Timeout.
-    // uses-cert: stamp GOLD 74AD-CE0C-4B38-D380
-    platform::PlatformResult<std::size_t> read(
-        std::span<std::uint8_t> buffer, std::uint32_t) override
+    // uses-cert: stamp GOLD 1959-E325-DA5E-EB28
+    platform::PlatformResult<core::Size<core::bytes>> read(
+        std::span<std::uint8_t> buffer, platform::RxTimeout) override
     {
         ++log_.reads;
         log_.lines.strayUses += log_.lines.state == Lines::Released ? 1 : 0;
@@ -95,7 +96,7 @@ public:
             std::min(buffer.size(), log_.incoming.size());
         std::copy_n(log_.incoming.begin(), size, buffer.begin());
         log_.incoming.erase(0, size);
-        return size;
+        return platform::byteCount(size);
     }
 
 private:

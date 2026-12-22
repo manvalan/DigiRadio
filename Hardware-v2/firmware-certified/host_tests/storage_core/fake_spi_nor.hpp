@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CD3A-5F4E-DD38-179A
+// uses-cert: stamp-file GOLD AB04-53CE-D62F-B5BA
 /// @file
 /// Test doubles of a SPI NOR flash and of the time it is waited with.
 #pragma once
@@ -11,6 +11,7 @@
 #include <span>
 #include <vector>
 
+#include "platform/byte_count.hpp"
 #include "platform/platform_error.hpp"
 #include "platform/spi_device.hpp"
 #include "storage/jedec_id_constants.hpp"
@@ -90,7 +91,7 @@ struct WriteState {
 /// Flash that decodes the commands of the driver on a memory, full duplex.
 /// After a program or erase it reports WIP for a set number of status
 /// reads. It ignores a program or erase without write enable or while busy.
-// uses-cert: stamp GOLD 0903-FC8B-16D6-3513
+// uses-cert: stamp GOLD C065-8FB1-CB3B-D897
 class FakeSpiNor final : public platform::ISpiDevice {
 public:
     /// An erased flash of size bytes that answers with id.
@@ -128,8 +129,8 @@ public:
     [[nodiscard]] Frame& memory() noexcept { return memory_; }
 
     /// Records the frame, runs its command and fills the reply.
-    // uses-cert: stamp GOLD 49BF-8A58-4D2A-5C07
-    [[nodiscard]] platform::PlatformResult<std::size_t> transfer(
+    // uses-cert: stamp GOLD 5045-A48F-4782-6846
+    [[nodiscard]] platform::PlatformResult<core::Size<core::bytes>> transfer(
         std::span<const std::uint8_t> out,
         std::span<std::uint8_t> in) override
     {
@@ -140,7 +141,7 @@ public:
         std::ranges::fill(in, storage::kErasedByte);
         answer(out, in);
         modify(out);
-        return in.size();
+        return platform::byteCount(in.size());
     }
 
 private:

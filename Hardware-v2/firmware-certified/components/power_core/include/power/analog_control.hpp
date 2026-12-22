@@ -1,12 +1,12 @@
-// uses-cert: stamp-file GOLD 1595-4652-DCD5-115C
+// uses-cert: stamp-file GOLD 0517-F6A3-4CEF-529B
 /// @file
 /// Explicit command control of the analog domain.
 #pragma once
 
 #include <atomic>
-#include <cstdint>
 #include <mutex>
 
+#include "core/point.hpp"
 #include "platform/analog_gate.hpp"
 #include "platform/explicit_command.hpp"
 #include "platform/platform_error.hpp"
@@ -30,7 +30,7 @@ struct PresetSources {
 /// Nothing is stored here: after a reboot the domain is off until a token
 /// powers it. Any task may command it: a command and its check of the boot
 /// preset run as one.
-// uses-cert: stamp GOLD 4AED-B74A-D760-3A5E
+// uses-cert: stamp GOLD DF69-4930-B714-D153
 class AnalogControl final : public IAnalogControl {
 public:
     /// Takes the gate, which outlives the control, the outcome of the
@@ -50,7 +50,7 @@ public:
     /// takes the domain from off to on, its source becomes the origin.
     [[nodiscard]] platform::PlatformStatus turnOn(
         const platform::ExplicitCommand& command,
-        std::uint32_t nowMs) override;
+        core::Instant<core::ms> now) override;
 
     /// Shuts the domain down, whatever the charging or an OTA. From a
     /// person it also ends the boot preset, even before the boot is over.
@@ -58,7 +58,8 @@ public:
     [[nodiscard]] platform::PlatformStatus turnOff(
         const platform::ExplicitCommand& command) override;
 
-    [[nodiscard]] AnalogStatus state(std::uint32_t nowMs) const override;
+    [[nodiscard]] AnalogStatus state(
+        core::Instant<core::ms> now) const override;
 
 private:
     /// What stops this source before the gate is asked; None when nothing.
@@ -68,10 +69,12 @@ private:
     /// Asks the gate; on success records the origin when the domain was
     /// off, and ends the boot preset when it is the source.
     [[nodiscard]] platform::PlatformStatus enableThroughGate(
-        const platform::ExplicitCommand& command, std::uint32_t nowMs);
+        const platform::ExplicitCommand& command,
+        core::Instant<core::ms> now);
 
     /// Power of the domain as the gate sees it.
-    [[nodiscard]] AnalogState powerAt(std::uint32_t nowMs) const noexcept;
+    [[nodiscard]] AnalogState powerAt(
+        core::Instant<core::ms> now) const noexcept;
 
     platform::AnalogGate& gate_;
     ChargeSafety charge_;

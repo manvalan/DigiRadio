@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D2CD-2C3A-605B-C2CA
+// uses-cert: stamp-file GOLD CCFE-6B3A-7A77-9E34
 /// @file
 /// ESP-IDF implementation of one SPI device.
 #pragma once
@@ -7,6 +7,7 @@
 #include <cstdint>
 #include <span>
 
+#include "core/quantity.hpp"
 #include "driver/spi_master.h"
 #include "platform/platform_error.hpp"
 #include "platform/spi_device.hpp"
@@ -15,7 +16,7 @@ namespace platform_shell {
 
 /// One device on an SPI bus, driven by the ESP-IDF master driver in full
 /// duplex. Compiled for the target only.
-// uses-cert: stamp GOLD ED2C-3F73-5A05-7A50
+// uses-cert: stamp GOLD D887-9E85-EF20-1866
 class IdfSpiDevice final : public platform::ISpiDevice {
 public:
     /// Uses a device already added to its bus. The caller keeps the
@@ -28,7 +29,7 @@ public:
 
     /// Clocks as many bytes as out holds, so no more than that many are
     /// received.
-    [[nodiscard]] platform::PlatformResult<std::size_t> transfer(
+    [[nodiscard]] platform::PlatformResult<core::Size<core::bytes>> transfer(
         std::span<const std::uint8_t> out,
         std::span<std::uint8_t> in) override;
 

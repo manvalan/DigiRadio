@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D68B-A3D0-45EC-3731
+// uses-cert: stamp-file GOLD 51AA-7008-A849-ACAA
 /// @file
 /// Host tests of the SPI device interface, run through its fake.
 
@@ -9,6 +9,7 @@
 
 #include "bus_test_constants.hpp"
 #include "fake_spi_device.hpp"
+#include "platform/byte_count.hpp"
 #include "platform/platform_error.hpp"
 
 namespace {
@@ -18,7 +19,7 @@ using platform_test::FakeSpiDevice;
 
 }  // namespace
 
-// uses-cert: stamp GOLD 648E-B73D-539B-47E8
+// uses-cert: stamp GOLD 32E5-36F3-3554-D003
 TEST(SpiDevice, TransferReturnsScriptedReplyBytes)
 {
     FakeSpiDevice device;
@@ -30,14 +31,14 @@ TEST(SpiDevice, TransferReturnsScriptedReplyBytes)
     std::vector<std::uint8_t> in(platform_test::kValueLength);
     const auto count = device.transfer(out, in);
     ASSERT_TRUE(count.has_value());
-    EXPECT_EQ(*count, platform_test::kValueLength);
+    EXPECT_EQ(*count, platform::byteCount(platform_test::kValueLength));
     const std::vector<std::uint8_t> expected{platform_test::kReplyFirst,
                                              platform_test::kReplySecond,
                                              platform_test::kReplyThird};
     EXPECT_EQ(in, expected);
 }
 
-// uses-cert: stamp GOLD 940E-3578-A9F4-C435
+// uses-cert: stamp GOLD C308-9CB6-0ECA-C330
 TEST(SpiDevice, ShortReplyReturnsOnlyTheBytesReceived)
 {
     FakeSpiDevice device;
@@ -46,7 +47,7 @@ TEST(SpiDevice, ShortReplyReturnsOnlyTheBytesReceived)
     std::vector<std::uint8_t> in(platform_test::kValueLength);
     const auto count = device.transfer(out, in);
     ASSERT_TRUE(count.has_value());
-    EXPECT_EQ(*count, 1U);
+    EXPECT_EQ(*count, platform::byteCount(1));
     EXPECT_EQ(in.front(), platform_test::kReplyFirst);
 }
 

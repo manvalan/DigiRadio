@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2AC0-D725-99BE-4E1E
+// uses-cert: stamp-file GOLD 4194-DA76-6EA4-A3C2
 /// @file
 /// Test double of the SPI bus that can be set up again.
 #pragma once
@@ -9,12 +9,13 @@
 #include <optional>
 #include <span>
 
+#include "platform/byte_count.hpp"
 #include "radio_shell/epoch_spi_device.hpp"
 
 namespace radio_shell_test {
 
 /// A bus whose chip answers all ones, as a dead one does.
-// uses-cert: stamp GOLD B932-0BDF-0AA2-B815
+// uses-cert: stamp GOLD E417-2A68-B3BA-D285
 class FakeReopenableSpi final : public radio_shell::IReopenableSpi {
 public:
     /// Counts an opening, unless a failure is set.
@@ -29,15 +30,15 @@ public:
     }
 
     /// Counts the frame and answers all ones.
-    // uses-cert: stamp GOLD F4AC-467C-9729-EEA6
-    [[nodiscard]] platform::PlatformResult<std::size_t> transfer(
+    // uses-cert: stamp GOLD 6DAF-E967-4DE3-16A2
+    [[nodiscard]] platform::PlatformResult<core::Size<core::bytes>> transfer(
         std::span<const std::uint8_t> out,
         std::span<std::uint8_t> in) override
     {
         static_cast<void>(out);
         noteFrame();
         std::ranges::fill(in, static_cast<std::uint8_t>(~0U));
-        return in.size();
+        return platform::byteCount(in.size());
     }
 
     /// Openings that worked.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 95BF-D736-E4BB-906E
+// uses-cert: stamp-file GOLD 6FBE-1A6A-FA2B-2293
 /// @file
 /// Values that the bus tests use. The tests name every number here, so that
 /// no literal other than 0, 1 and 2 appears in a test source.
@@ -7,14 +7,17 @@
 #include <cstddef>
 #include <cstdint>
 
+#include "core/unit_ranges.hpp"
 #include "platform/uart_lines.hpp"
 
 namespace platform_test {
 
 /// I2C address of the device that the tests put on the bus.
-constexpr std::uint8_t kPresentAddress = 0x36;
+constexpr core::I2cAddress kPresentAddress =
+    core::I2cAddress::fixed(core::Id<core::I2cAddressTag>{0x36});
 /// I2C address that no device answers in the tests.
-constexpr std::uint8_t kAbsentAddress = 0x3C;
+constexpr core::I2cAddress kAbsentAddress =
+    core::I2cAddress::fixed(core::Id<core::I2cAddressTag>{0x3C});
 /// Register number of the register that the tests fill.
 constexpr std::uint8_t kRegisterFirst = 0x10;
 /// Register number of a second register, to show registers stay apart.

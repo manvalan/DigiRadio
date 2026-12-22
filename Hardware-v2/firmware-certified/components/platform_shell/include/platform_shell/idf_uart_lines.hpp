@@ -11,7 +11,7 @@ namespace platform_shell {
 /// The TX and RX lines of a UART port whose driver this class installs.
 /// Without flow control, 8 data bits, no parity, 1 stop bit. Compiled for
 /// the target only.
-// uses-cert: stamp GOLD B277-BAC2-8F41-83CD
+// uses-cert: stamp GOLD 1048-9DEE-E96E-45AA
 class IdfUartLines final : public platform::IUartLines {
 public:
     /// Sets up and installs the driver of the port, once for the program,

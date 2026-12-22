@@ -1,0 +1,47 @@
+// uses-cert: stamp-file GOLD FD2B-55F5-A5D2-FA8E
+/// @file
+/// Values of the host tests of the peripheral checks, written by hand from
+/// the sheet.
+#pragma once
+
+#include <array>
+#include <cstddef>
+#include <cstdint>
+
+#include "diag/diag_checks.hpp"
+
+namespace diag_test {
+
+/// Age written for a pass that never expires.
+inline constexpr std::uint32_t kNeverExpiresMs = 0;
+
+/// The longest a pass of each check counts, in the order of the list.
+inline constexpr std::array<std::uint32_t, diag::kPeripheralCheckCount>
+    kSheetAgesMs = {3000,   3000, 180000, 180000, 180000, 3000,
+                    3000,   3000, 180000, 0,      3000};
+
+/// Clock reading just after the wrap.
+inline constexpr std::uint32_t kAfterWrapMs = 9;
+
+/// Time from the last instant of the clock to kAfterWrapMs.
+inline constexpr std::uint32_t kAcrossWrapAgeMs = 10;
+
+/// Stability windows a check is left without running.
+inline constexpr std::uint32_t kWindowsWaited = 3;
+
+/// Rounds of a test where two tasks meet.
+inline constexpr int kRaceRounds = 1000;
+
+/// Errors of platform::PlatformError.
+inline constexpr std::size_t kErrorCount = 8;
+
+/// A fault byte of REG0C with BAT_FAULT only.
+inline constexpr std::uint8_t kBatteryFaultOnly = 0x08;
+
+/// A fault byte of REG0C with a code in NTC_FAULT only.
+inline constexpr std::uint8_t kNtcFaultOnly = 0x02;
+
+/// A fault byte of REG0C with every fault but those of the battery.
+inline constexpr std::uint8_t kChargerFaultsOnly = 0xF0;
+
+}  // namespace diag_test

@@ -39,7 +39,7 @@ enum class I2sConfigError : std::uint8_t {
 
 /// Pins and sample rate of a link that may be opened. Only the factories
 /// build one, so every instance is valid.
-// uses-cert: stamp GOLD B038-B98A-6971-E636
+// uses-cert: stamp GOLD 747B-B9A2-9B23-810B
 class I2sLinkConfig {
 public:
     /// Configuration of the DigiRadio v2 board.

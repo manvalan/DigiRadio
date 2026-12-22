@@ -1,102 +1,79 @@
-// uses-cert: stamp-file GOLD 1AA0-0799-2F6D-7318
+// uses-cert: stamp-file GOLD 11FF-7816-6CD3-F2AB
 /// @file
-/// Reading of the MAX17048 fuel gauge and its diagnostic verdict.
+/// Reading of the MAX17048 fuel gauge and its diagnostic.
 #include "power/max17048.hpp"
 
-#include <array>
-
-#include "platform/board_constants.hpp"
-#include "platform/bus_constants.hpp"
 #include "power/max17048_registers.hpp"
 
 namespace power {
 
 namespace {
 
-/// Time limit of every transfer with the gauge.
-constexpr platform::I2cTiming kTiming{platform::kI2cDefaultTimeoutMs};
-
-/// Millivolts of a VCELL value, rounded down. The product needs 64 bits.
-// uses-cert: stamp GOLD D94E-3489-69EC-6978
-std::uint32_t cellMillivolts(std::uint16_t raw) noexcept
+/// Cell voltage of a VCELL value, rounded down to whole millivolts. The
+/// product needs 64 bits.
+// uses-cert: stamp GOLD 52AE-75A4-EC2A-A5C1
+core::Voltage<core::mV> cellVoltage(std::uint16_t raw) noexcept
 {
-    return static_cast<std::uint32_t>(raw * kVcellStepNv / kNvPerMv);
+    return core::Voltage<core::mV>{
+        static_cast<core::mV::Rep>(raw * kVcellStepNv / kNvPerMv)};
 }
 
 }  // namespace
 
-// uses-cert: stamp GOLD 5D98-EDB3-ADBE-5966
+// uses-cert: stamp GOLD 0826-26B8-8867-0DFE
 platform::PlatformResult<GaugeReading> Max17048::read()
 {
-    const auto answer = bus_.probe(platform::kAddrMax17048, kTiming);
+    const auto answer = io_.probe();
     if (answer.has_value()) {
         return readPresent();
     }
     if (answer.error() == platform::PlatformError::Nack) {
-        return GaugeReading{GaugeState::Absent, {}};
+        return GaugeReading{GaugePresence::Absent, std::nullopt};
     }
     return std::unexpected(answer.error());
 }
 
-// uses-cert: stamp GOLD D02C-F5FB-7F72-60F8
+// uses-cert: stamp GOLD 790F-2A2E-F249-CD6F
 platform::PlatformResult<GaugeReading> Max17048::readPresent()
 {
-    const auto version = readWord(kRegVersion);
+    const auto version = io_.read(kRegVersion);
     if (!version.has_value()) {
         return std::unexpected(version.error());
     }
-    if ((*version & kVersionFamilyMask) != kVersionFamily) {
+    if ((version->value() & kVersionFamilyMask.value()) !=
+        kVersionFamily.value()) {
         return std::unexpected(platform::PlatformError::WrongDevice);
     }
     return readLevel();
 }
 
-// uses-cert: stamp GOLD DB4D-E8B1-3C57-49C4
+// uses-cert: stamp GOLD 0B65-9E11-1557-A184
 platform::PlatformResult<GaugeReading> Max17048::readLevel()
 {
-    const auto cell = readWord(kRegVcell);
+    const auto cell = io_.read(kRegVcell);
     if (!cell.has_value()) {
         return std::unexpected(cell.error());
     }
-    const auto charge = readWord(kRegSoc);
+    const auto charge = io_.read(kRegSoc);
     if (!charge.has_value()) {
         return std::unexpected(charge.error());
     }
-    return GaugeReading{GaugeState::Present,
-                        {cellMillivolts(*cell), *charge}};
+    const BatteryLevel level{cellVoltage(cell->value()),
+                             StateOfCharge{charge->value()}};
+    return GaugeReading{GaugePresence::Present, level};
 }
 
-// uses-cert: stamp GOLD 5035-B5B6-11A5-A74A
-platform::PlatformResult<std::uint16_t> Max17048::readWord(std::uint8_t reg)
-{
-    const std::array<std::uint8_t, 1> request{reg};
-    std::array<std::uint8_t, kGaugeWordBytes> reply{};
-    const auto count = bus_.writeRead(
-        {platform::kAddrMax17048, request, reply, kTiming});
-    if (!count.has_value()) {
-        return std::unexpected(count.error());
-    }
-    if (*count != reply.size()) {
-        return std::unexpected(platform::PlatformError::Driver);
-    }
-    return static_cast<std::uint16_t>(
-        (reply.front() << kGaugeHighByteShift) | reply.back());
-}
-
-// uses-cert: stamp GOLD 5FF5-EAEF-24A1-00AC
-GaugeVerdict diagVerdict(
+// uses-cert: stamp GOLD 86E6-0F22-4AA5-B9AD
+GaugeFault diagFault(
     const platform::PlatformResult<GaugeReading>& reading) noexcept
 {
     if (!reading.has_value()) {
-        const bool stranger =
-            reading.error() == platform::PlatformError::WrongDevice;
-        return {Verdict::Fail,
-                stranger ? GaugeReason::NotAGauge : GaugeReason::BusError};
+        return reading.error() == platform::PlatformError::WrongDevice
+            ? GaugeFault::NotAGauge
+            : GaugeFault::BusError;
     }
-    if (reading->state == GaugeState::Absent) {
-        return {Verdict::Fail, GaugeReason::Absent};
-    }
-    return {Verdict::Pass, GaugeReason::None};
+    return reading->presence == GaugePresence::Absent ? GaugeFault::Absent
+                                                      : GaugeFault::None;
 }
 
 }  // namespace power

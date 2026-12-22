@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 641D-B5FB-CD17-513B
+// uses-cert: stamp-file GOLD 6C1C-6E02-C399-669D
 /// @file
 /// Rules of the explicit switching of the analog domain.
 #include "power/analog_control.hpp"
@@ -41,9 +41,9 @@ platform::PlatformError errorOf(Refusal barrier) noexcept
 
 }  // namespace
 
-// uses-cert: stamp GOLD 0AD7-E0C2-B376-43D9
+// uses-cert: stamp GOLD C5DD-4D3D-5C35-B5CD
 platform::PlatformStatus AnalogControl::turnOn(
-    const platform::ExplicitCommand& command, std::uint32_t nowMs)
+    const platform::ExplicitCommand& command, core::Instant<core::ms> now)
 {
     const std::lock_guard held{commands_};
     const Refusal barrier = barrierTo(command.source());
@@ -51,12 +51,12 @@ platform::PlatformStatus AnalogControl::turnOn(
         lastRefusal_ = barrier;
         return std::unexpected(errorOf(barrier));
     }
-    const platform::PlatformStatus answer = enableThroughGate(command, nowMs);
+    const platform::PlatformStatus answer = enableThroughGate(command, now);
     lastRefusal_ = refusalOf(answer);
     return answer;
 }
 
-// uses-cert: stamp GOLD E287-4B8D-B347-93F9
+// uses-cert: stamp GOLD 07CE-34EF-FE84-164D
 Refusal AnalogControl::barrierTo(platform::CommandSource source) const noexcept
 {
     if (charge_.failure()) {
@@ -67,12 +67,12 @@ Refusal AnalogControl::barrierTo(platform::CommandSource source) const noexcept
     return overPreset ? Refusal::PresetSpent : Refusal::None;
 }
 
-// uses-cert: stamp GOLD 6241-0273-2C5B-0C89
+// uses-cert: stamp GOLD 46E0-E270-9148-4C0E
 platform::PlatformStatus AnalogControl::enableThroughGate(
-    const platform::ExplicitCommand& command, std::uint32_t nowMs)
+    const platform::ExplicitCommand& command, core::Instant<core::ms> now)
 {
     const platform::PlatformResult<platform::PowerChange> answer =
-        gate_.enableAnalog(command, nowMs);
+        gate_.enableAnalog(command, now);
     if (!answer.has_value()) {
         return std::unexpected(answer.error());
     }
@@ -85,7 +85,7 @@ platform::PlatformStatus AnalogControl::enableThroughGate(
     return {};
 }
 
-// uses-cert: stamp GOLD 3645-CC32-E92F-C865
+// uses-cert: stamp GOLD E736-5089-A3E9-0A7D
 platform::PlatformStatus AnalogControl::turnOff(
     const platform::ExplicitCommand& command)
 {
@@ -96,20 +96,21 @@ platform::PlatformStatus AnalogControl::turnOff(
     return gate_.shutDown();
 }
 
-// uses-cert: stamp GOLD D387-D438-E633-AF29
-AnalogStatus AnalogControl::state(std::uint32_t nowMs) const
+// uses-cert: stamp GOLD A8E9-15F9-E0ED-AB85
+AnalogStatus AnalogControl::state(core::Instant<core::ms> now) const
 {
-    return AnalogStatus{powerAt(nowMs), lastRefusal_, lastOrigin_,
+    return AnalogStatus{powerAt(now), lastRefusal_, lastOrigin_,
                         preset_.preference.current()};
 }
 
-// uses-cert: stamp GOLD 1EB6-5403-8BD1-52E1
-AnalogState AnalogControl::powerAt(std::uint32_t nowMs) const noexcept
+// uses-cert: stamp GOLD DEFB-039A-3142-A104
+AnalogState AnalogControl::powerAt(
+    core::Instant<core::ms> now) const noexcept
 {
     if (!gate_.analogEnabled()) {
         return AnalogState::Off;
     }
-    return gate_.mayUseAnalogPins(nowMs) ? AnalogState::On
+    return gate_.mayUseAnalogPins(now) ? AnalogState::On
                                          : AnalogState::Settling;
 }
 

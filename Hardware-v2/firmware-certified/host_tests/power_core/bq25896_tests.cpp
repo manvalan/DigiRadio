@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9EAD-170C-FA3C-C74A
+// uses-cert: stamp-file GOLD 6931-C900-87C4-05B4
 /// @file
 /// Host tests of the safe charge configuration of the BQ25896.
 
@@ -19,29 +19,64 @@ using power_test::BusFaults;
 using power_test::RecordingI2cBus;
 
 /// Runs the safe configuration with the highest current the board allows.
-// uses-cert: stamp GOLD 7666-86CB-832F-B828
+// uses-cert: stamp GOLD 72B5-28D5-675F-7925
 platform::PlatformResult<power::StartupReport> configure(
     platform::II2cBus& bus)
 {
     const auto limit =
-        power::ChargeLimit::fromMilliamps(power::kMaxChargeMa);
+        power::ChargeLimit::make(power::kMaxCharge);
     power::Bq25896 charger{bus};
     return charger.configureSafeCharge(*limit);
 }
 
 /// True when every write to REG04 asked at most for 1024 mA.
-// uses-cert: stamp GOLD 7AA1-9A62-5963-74A4
+// uses-cert: stamp GOLD DAB4-2DF1-3B90-CD4E
 bool chargeWritesAreSafe(const RecordingI2cBus& bus)
 {
     return std::ranges::all_of(bus.writes(), [](const auto& write) {
         return write.reg != power::kRegChargeCurrent ||
-               (write.value & power::kIchgMask) <=
+               (write.value & power::kIchgMask.value()) <=
                    power_test::kExpectedMaxChargeCode;
     });
 }
 
-/// Expects the error, and no more writes than the given number.
-// uses-cert: stamp GOLD 2D3C-A0E3-7234-E9AD
+/// True when the last write asked REG03 to stop the charge.
+// uses-cert: stamp GOLD 0BEE-9510-5576-AD8A
+bool endsAskingChargeOff(const RecordingI2cBus& bus)
+{
+    const auto& last = bus.writes().back();
+    return last.reg == power::kRegPowerOnConfig &&
+           (last.value & power_test::kExpectedChargeEnableBit) == 0;
+}
+
+/// Expects the first error, then CHG_CONFIG written 0 and read back.
+// uses-cert: stamp GOLD D8D2-3EF8-7011-052E
+void expectConfigureEndsNotCharging(
+    RecordingI2cBus& bus, PlatformError error)
+{
+    const auto report = configure(bus);
+    ASSERT_FALSE(report.has_value());
+    EXPECT_EQ(report.error(), error);
+    ASSERT_FALSE(bus.writes().empty());
+    EXPECT_TRUE(endsAskingChargeOff(bus));
+    EXPECT_EQ(bus.reads().back(), power::kRegPowerOnConfig);
+    EXPECT_EQ(bus.byteAt(power::kRegPowerOnConfig)
+                  & power_test::kExpectedChargeEnableBit,
+              0);
+}
+
+/// The same for a charger with the given faults.
+// uses-cert: stamp GOLD 50C3-B39B-ACEA-734F
+void expectEndsNotCharging(const BusFaults& faults, PlatformError error)
+{
+    RecordingI2cBus bus;
+    bus.inject(faults);
+    expectConfigureEndsNotCharging(bus, error);
+}
+
+/// Expects the error, no more writes than the given number before the one
+/// that turns the charge off.
+// uses-cert: stamp GOLD 912B-F32C-6C23-A42D
 void expectFailure(
     const BusFaults& faults, PlatformError error, std::size_t writes)
 {
@@ -50,7 +85,8 @@ void expectFailure(
     const auto report = configure(bus);
     ASSERT_FALSE(report.has_value());
     EXPECT_EQ(report.error(), error);
-    EXPECT_EQ(bus.writes().size(), writes);
+    EXPECT_EQ(bus.writes().size(), writes + 1);
+    EXPECT_TRUE(endsAskingChargeOff(bus));
 }
 
 }  // namespace
@@ -89,14 +125,14 @@ TEST(Bq25896, LimitsTheCurrentBeforeAnythingElse)
     EXPECT_TRUE(chargeWritesAreSafe(bus));
 }
 
-// uses-cert: stamp GOLD 605E-438C-CD09-1EE4
+// uses-cert: stamp GOLD 0785-4C40-A681-36F9
 TEST(Bq25896, AbsentChargerIsNackedAndNothingIsOk)
 {
     platform_test::FakeI2cBus bus;
     const auto report = configure(bus);
     ASSERT_FALSE(report.has_value());
     EXPECT_EQ(report.error(), PlatformError::Nack);
-    EXPECT_EQ(bus.calls().size(), 1U);
+    EXPECT_EQ(bus.calls().size(), 2U);
 }
 
 // uses-cert: stamp GOLD 8C22-8705-E293-6BDD
@@ -134,7 +170,7 @@ TEST(Bq25896, ChargeEnabledAgainBeforeTheWatchdogIsOffIsNotOk)
                   PlatformError::Driver, power_test::kWritesUpToWatchdog);
 }
 
-// uses-cert: stamp GOLD EE50-22A5-93E1-47C8
+// uses-cert: stamp GOLD CB2B-4C02-A7AC-6C9A
 TEST(Bq25896, SysMinThatDoesNotStickIsNotOk)
 {
     RecordingI2cBus bus;
@@ -144,7 +180,8 @@ TEST(Bq25896, SysMinThatDoesNotStickIsNotOk)
     const auto report = configure(bus);
     ASSERT_FALSE(report.has_value());
     EXPECT_EQ(report.error(), PlatformError::Driver);
-    EXPECT_EQ(bus.writes().size(), power_test::kSafeWriteCount);
+    EXPECT_EQ(bus.writes().size(), power_test::kSafeWriteCount + 1);
+    EXPECT_TRUE(endsAskingChargeOff(bus));
 }
 
 // uses-cert: stamp GOLD 9C60-D23C-F10F-7DA6
@@ -175,24 +212,111 @@ TEST(Bq25896, UnreadableFaultRegisterIsNotOk)
                   power_test::kSafeWriteCount);
 }
 
-// uses-cert: stamp GOLD 6F57-BFA4-93F5-F6EC
+// uses-cert: stamp GOLD D2E4-1942-236B-798A
 TEST(Bq25896, ReportsAWatchdogFaultWithoutFailing)
 {
     RecordingI2cBus bus;
     bus.setByte(power::kRegFault, power_test::kWatchdogFaultByte);
     const auto report = configure(bus);
     ASSERT_TRUE(report.has_value());
-    EXPECT_TRUE(report->watchdogFaultSeen);
-    EXPECT_EQ(report->faultRegister, power_test::kWatchdogFaultByte);
+    EXPECT_EQ(report->watchdog, power::WatchdogHistory::Expired);
+    EXPECT_EQ(report->latched.raw().value(), power_test::kWatchdogFaultByte);
 }
 
-// uses-cert: stamp GOLD D974-A5C7-7BAB-B362
+// uses-cert: stamp GOLD 740F-D942-7857-ADDC
 TEST(Bq25896, ReportsOtherFaultsWithoutAWatchdogFault)
 {
     RecordingI2cBus bus;
     bus.setByte(power::kRegFault, power_test::kBatteryFaultByte);
     const auto report = configure(bus);
     ASSERT_TRUE(report.has_value());
-    EXPECT_FALSE(report->watchdogFaultSeen);
-    EXPECT_EQ(report->faultRegister, power_test::kBatteryFaultByte);
+    EXPECT_EQ(report->watchdog, power::WatchdogHistory::NotExpired);
+    EXPECT_EQ(report->latched.raw().value(), power_test::kBatteryFaultByte);
+}
+
+// uses-cert: stamp GOLD EAA5-0DDD-3553-F5C6
+TEST(Bq25896, RefusedCurrentWriteLeavesTheChargeOff)
+{
+    expectEndsNotCharging({.refusedWrite = power::kRegChargeCurrent},
+                          PlatformError::Nack);
+}
+
+// uses-cert: stamp GOLD B7A9-F2B6-699D-D3A8
+TEST(Bq25896, UnstuckCurrentLeavesTheChargeOff)
+{
+    expectEndsNotCharging({.stuckWrite = power::kRegChargeCurrent},
+                          PlatformError::Driver);
+}
+
+// uses-cert: stamp GOLD D709-881A-1600-6A3C
+TEST(Bq25896, UnreadableCurrentLeavesTheChargeOff)
+{
+    expectEndsNotCharging({.refusedRead = power::kRegChargeCurrent},
+                          PlatformError::Nack);
+}
+
+// uses-cert: stamp GOLD EBEB-ADF3-0D74-28A6
+TEST(Bq25896, RefusedChargeDisableIsTriedAgain)
+{
+    RecordingI2cBus bus;
+    bus.refusedWriteNumber = power_test::kWritesUpToChargeOff;
+    expectConfigureEndsNotCharging(bus, PlatformError::Nack);
+}
+
+// uses-cert: stamp GOLD 6F1B-272B-27AE-BA32
+TEST(Bq25896, RefusedWatchdogWriteLeavesTheChargeOff)
+{
+    expectEndsNotCharging({.refusedWrite = power::kRegTimerControl},
+                          PlatformError::Nack);
+}
+
+// uses-cert: stamp GOLD 1E72-2BDD-A17B-1A2E
+TEST(Bq25896, UnstuckWatchdogLeavesTheChargeOff)
+{
+    expectEndsNotCharging({.stuckWrite = power::kRegTimerControl},
+                          PlatformError::Driver);
+}
+
+// uses-cert: stamp GOLD CABB-D988-EC24-16E5
+TEST(Bq25896, UnreadableWatchdogLeavesTheChargeOff)
+{
+    expectEndsNotCharging({.refusedRead = power::kRegTimerControl},
+                          PlatformError::Nack);
+}
+
+// uses-cert: stamp GOLD F9AE-844E-FE47-9570
+TEST(Bq25896, CurrentResetLeavesTheChargeOff)
+{
+    expectEndsNotCharging({.expiryAfterWrite = power::kRegTimerControl},
+                          PlatformError::Driver);
+}
+
+// uses-cert: stamp GOLD 295E-DAAA-3FE1-18D8
+TEST(Bq25896, ChargeEnabledAgainIsTurnedOff)
+{
+    expectEndsNotCharging({.chargeBackAfterWrite = power::kRegTimerControl},
+                          PlatformError::Driver);
+}
+
+// uses-cert: stamp GOLD C047-6FBF-1C8D-91D4
+TEST(Bq25896, RefusedSysMinWriteLeavesTheChargeOff)
+{
+    RecordingI2cBus bus;
+    bus.refusedWriteNumber = power_test::kSysMinWrite;
+    expectConfigureEndsNotCharging(bus, PlatformError::Nack);
+}
+
+// uses-cert: stamp GOLD 0154-8034-3A90-A423
+TEST(Bq25896, UnreadableFaultRegisterLeavesTheChargeOff)
+{
+    expectEndsNotCharging({.refusedRead = power::kRegFault},
+                          PlatformError::Nack);
+}
+
+// uses-cert: stamp GOLD 7633-FDFA-70C6-E819
+TEST(Bq25896, FailedChargeOffDoesNotHideTheFirstError)
+{
+    expectFailure({.refusedWrite = power::kRegPowerOnConfig,
+                   .stuckWrite = power::kRegChargeCurrent},
+                  PlatformError::Driver, 1);
 }

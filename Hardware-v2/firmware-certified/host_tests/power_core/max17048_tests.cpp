@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5D40-E29A-AC34-A507
+// uses-cert: stamp-file GOLD 2FDC-492F-58D3-E534
 /// @file
 /// Host tests of the MAX17048 fuel gauge and of its diagnostic verdict.
 
@@ -14,20 +14,19 @@
 namespace {
 
 using platform::PlatformError;
-using power::GaugeReason;
-using power::GaugeState;
-using power::Verdict;
+using power::GaugeFault;
+using power::GaugePresence;
 using power_test::RecordingI2cBus;
 
 /// Gives the bus a gauge holding the test voltage, charge and version.
-// uses-cert: stamp GOLD AD05-7E49-A59B-6025
+// uses-cert: stamp GOLD 83D3-D3A6-FF5E-4E66
 void addGauge(RecordingI2cBus& bus)
 {
-    bus.setBytes(platform::kAddrMax17048, power::kRegVcell,
+    bus.setBytes(platform::kAddrMax17048, power::kRegVcell.value(),
                  {power_test::kVcellHighByte, power_test::kVcellLowByte});
-    bus.setBytes(platform::kAddrMax17048, power::kRegSoc,
+    bus.setBytes(platform::kAddrMax17048, power::kRegSoc.value(),
                  {power_test::kSocHighByte, power_test::kSocLowByte});
-    bus.setBytes(platform::kAddrMax17048, power::kRegVersion,
+    bus.setBytes(platform::kAddrMax17048, power::kRegVersion.value(),
                  {power_test::kVersionHighByte,
                   power_test::kVersionLowByte});
 }
@@ -42,14 +41,12 @@ platform::PlatformResult<power::GaugeReading> readGauge(
 }
 
 /// Expects a failed verdict for the reason.
-// uses-cert: stamp GOLD 57FA-C2AA-E368-3020
+// uses-cert: stamp GOLD D962-2995-6955-C67A
 void expectFail(
     const platform::PlatformResult<power::GaugeReading>& reading,
-    GaugeReason reason)
+    GaugeFault expected)
 {
-    const power::GaugeVerdict verdict = power::diagVerdict(reading);
-    EXPECT_EQ(verdict.verdict, Verdict::Fail);
-    EXPECT_EQ(verdict.reason, reason);
+    EXPECT_EQ(power::diagFault(reading), expected);
 }
 
 /// Expects the read to have failed with the error.
@@ -63,93 +60,92 @@ void expectError(
 }
 
 /// Expects a refused read of one gauge register to be a bus error.
-// uses-cert: stamp GOLD 056E-B84F-198A-C93D
-void expectRefusedRegister(std::uint8_t reg)
+// uses-cert: stamp GOLD DCDE-9906-117B-0BAD
+void expectRefusedRegister(power::GaugeRegister reg)
 {
     RecordingI2cBus bus;
     addGauge(bus);
-    bus.inject({.refusedRead = reg});
+    bus.inject({.refusedRead = power::ChargerRegister{reg.value()}});
     const auto reading = readGauge(bus);
     expectError(reading, PlatformError::Nack);
-    expectFail(reading, GaugeReason::BusError);
+    expectFail(reading, GaugeFault::BusError);
 }
 
 /// Expects a one-byte answer of the register not to be believed.
-// uses-cert: stamp GOLD 9E0F-9226-193D-266A
-void expectShortRegister(std::uint8_t reg)
+// uses-cert: stamp GOLD EE65-3188-117B-3512
+void expectShortRegister(power::GaugeRegister reg)
 {
     RecordingI2cBus bus;
     addGauge(bus);
-    bus.setBytes(platform::kAddrMax17048, reg,
+    bus.setBytes(platform::kAddrMax17048, reg.value(),
                  {power_test::kVersionHighByte});
     const auto reading = readGauge(bus);
     expectError(reading, PlatformError::Driver);
-    expectFail(reading, GaugeReason::BusError);
+    expectFail(reading, GaugeFault::BusError);
 }
 
 /// Expects a failed VCELL read with the error to be a bus error.
-// uses-cert: stamp GOLD F805-ABD0-8397-BFB2
+// uses-cert: stamp GOLD 4EB6-D3B4-5463-809A
 void expectBusErrorOnVoltage(PlatformError error)
 {
     RecordingI2cBus bus;
     addGauge(bus);
-    bus.inject({.refusedRead = power::kRegVcell, .readError = error});
+    const power::ChargerRegister cell{power::kRegVcell.value()};
+    bus.inject({.refusedRead = cell, .readError = error});
     const auto reading = readGauge(bus);
     expectError(reading, error);
-    expectFail(reading, GaugeReason::BusError);
+    expectFail(reading, GaugeFault::BusError);
 }
 
 }  // namespace
 
-// uses-cert: stamp GOLD 7CB3-0CE2-DCE9-DC2D
+// uses-cert: stamp GOLD 51CF-9256-1CCC-7A75
 TEST(Max17048, ReadsVoltageAndChargeOfAPresentGauge)
 {
     RecordingI2cBus bus;
     addGauge(bus);
     const auto reading = readGauge(bus);
     ASSERT_TRUE(reading.has_value());
-    EXPECT_EQ(reading->state, GaugeState::Present);
-    EXPECT_EQ(reading->level.millivolts, power_test::kExpectedCellMv);
-    EXPECT_EQ(reading->level.percentTimes256,
+    EXPECT_EQ(reading->presence, GaugePresence::Present);
+    EXPECT_EQ(reading->level->voltage.value(), power_test::kExpectedCellMv);
+    EXPECT_EQ(reading->level->charge.value(),
               power_test::kExpectedPercentTimes256);
 }
 
-// uses-cert: stamp GOLD C87B-EAC9-1108-CDED
+// uses-cert: stamp GOLD D17F-3A20-74B6-6FFD
 TEST(Max17048, PresentGaugePassesTheDiagnostic)
 {
     RecordingI2cBus bus;
     addGauge(bus);
-    const power::GaugeVerdict verdict = power::diagVerdict(readGauge(bus));
-    EXPECT_EQ(verdict.verdict, Verdict::Pass);
-    EXPECT_EQ(verdict.reason, GaugeReason::None);
+    EXPECT_EQ(power::diagFault(readGauge(bus)), GaugeFault::None);
 }
 
-// uses-cert: stamp GOLD 7FE2-4A4B-D5EA-85DD
+// uses-cert: stamp GOLD EE35-580A-D46E-4503
 TEST(Max17048, FullScaleVoltageDoesNotOverflow)
 {
     RecordingI2cBus bus;
     addGauge(bus);
-    bus.setBytes(platform::kAddrMax17048, power::kRegVcell,
+    bus.setBytes(platform::kAddrMax17048, power::kRegVcell.value(),
                  {power_test::kVcellFullByte, power_test::kVcellFullByte});
     const auto reading = readGauge(bus);
     ASSERT_TRUE(reading.has_value());
-    EXPECT_EQ(reading->level.millivolts, power_test::kExpectedFullScaleMv);
+    EXPECT_EQ(reading->level->voltage.value(),
+              power_test::kExpectedFullScaleMv);
 }
 
-// uses-cert: stamp GOLD 645E-20C9-86D1-F8E7
+// uses-cert: stamp GOLD B6A8-68AD-5BE4-B8CD
 TEST(Max17048, AbsentGaugeIsAnExplicitStateThatFails)
 {
     platform_test::FakeI2cBus bus;
     const auto reading = readGauge(bus);
     ASSERT_TRUE(reading.has_value());
-    EXPECT_EQ(reading->state, GaugeState::Absent);
-    EXPECT_EQ(reading->level.millivolts, 0U);
-    EXPECT_EQ(reading->level.percentTimes256, 0U);
+    EXPECT_EQ(reading->presence, GaugePresence::Absent);
+    EXPECT_FALSE(reading->level.has_value());
     EXPECT_EQ(bus.calls().size(), 1U);
-    expectFail(reading, GaugeReason::Absent);
+    expectFail(reading, GaugeFault::Absent);
 }
 
-// uses-cert: stamp GOLD CB10-EF4A-3B3E-9541
+// uses-cert: stamp GOLD 4BD8-5180-C142-C879
 TEST(Max17048, TimeoutOfTheProbeIsABusError)
 {
     platform_test::FakeI2cBus bus;
@@ -157,30 +153,30 @@ TEST(Max17048, TimeoutOfTheProbeIsABusError)
     bus.failNext(PlatformError::Timeout);
     const auto reading = readGauge(bus);
     expectError(reading, PlatformError::Timeout);
-    expectFail(reading, GaugeReason::BusError);
+    expectFail(reading, GaugeFault::BusError);
 }
 
-// uses-cert: stamp GOLD 58D9-0039-76F0-9F82
+// uses-cert: stamp GOLD 29FA-72BA-B034-DED7
 TEST(Max17048, ZeroVersionIsNotBelieved)
 {
     platform_test::FakeI2cBus bus;
     bus.addDevice(platform::kAddrMax17048);
     const auto reading = readGauge(bus);
     expectError(reading, PlatformError::WrongDevice);
-    expectFail(reading, GaugeReason::NotAGauge);
+    expectFail(reading, GaugeFault::NotAGauge);
 }
 
-// uses-cert: stamp GOLD 8E2C-5A45-D5CB-E509
+// uses-cert: stamp GOLD F87D-4C9A-18B8-376A
 TEST(Max17048, AnotherVersionFamilyIsNotBelieved)
 {
     RecordingI2cBus bus;
     addGauge(bus);
-    bus.setBytes(platform::kAddrMax17048, power::kRegVersion,
+    bus.setBytes(platform::kAddrMax17048, power::kRegVersion.value(),
                  {power_test::kVersionHighByte,
                   power_test::kOtherVersionLowByte});
     const auto reading = readGauge(bus);
     expectError(reading, PlatformError::WrongDevice);
-    expectFail(reading, GaugeReason::NotAGauge);
+    expectFail(reading, GaugeFault::NotAGauge);
 }
 
 // uses-cert: stamp GOLD 72AE-3EC1-38E4-5E63

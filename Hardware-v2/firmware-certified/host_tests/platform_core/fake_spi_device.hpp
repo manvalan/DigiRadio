@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DC5D-8C1B-68D6-2D40
+// uses-cert: stamp-file GOLD FD3F-F794-9812-9136
 /// @file
 /// Test double of one SPI device. It returns the scripted reply bytes and
 /// records every byte the driver sent. The chip select line is released
@@ -13,6 +13,7 @@
 #include <span>
 #include <vector>
 
+#include "platform/byte_count.hpp"
 #include "platform/platform_error.hpp"
 #include "platform/spi_device.hpp"
 
@@ -20,7 +21,7 @@ namespace platform_test {
 
 /// SPI device fake with a scripted reply and a record of the bytes sent.
 /// Bookkeeping is mutable, so that the transfer can stay a query.
-// uses-cert: stamp GOLD 8078-19FE-0A26-E386
+// uses-cert: stamp GOLD 5ED4-4D6F-6571-25BB
 class FakeSpiDevice final : public platform::ISpiDevice {
 public:
     /// Sets the bytes the device answers with, oldest first.
@@ -51,8 +52,8 @@ public:
 
     /// Records the bytes sent, then returns the scripted reply, or the
     /// forced error. Chip select is released before either result.
-    // uses-cert: stamp GOLD AAE2-04C7-8309-DC57
-    [[nodiscard]] platform::PlatformResult<std::size_t> transfer(
+    // uses-cert: stamp GOLD 9D18-D6F0-9F8E-6AA1
+    [[nodiscard]] platform::PlatformResult<core::Size<core::bytes>> transfer(
         std::span<const std::uint8_t> out,
         std::span<std::uint8_t> in) override
     {
@@ -62,7 +63,7 @@ public:
         if (error) {
             return std::unexpected(*error);
         }
-        return deliver(in);
+        return platform::byteCount(deliver(in));
     }
 
 private:
