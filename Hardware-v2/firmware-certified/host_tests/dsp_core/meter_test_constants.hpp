@@ -1,8 +1,9 @@
-// uses-cert: stamp-file GOLD 85A9-452C-8329-DF7D
+// uses-cert: stamp-file GOLD 19DD-B77E-4B0C-0040
 /// @file
 /// Words and levels of the meter tests. Values only.
 #pragma once
 
+#include <chrono>
 #include <cstdint>
 
 #include "core/quantity.hpp"
@@ -19,5 +20,22 @@ constexpr core::Level<core::ddBFS> kTenthScaleLevel{-200};
 constexpr core::Level<core::ddBFS> kFloorLevel{-1200};
 /// -128.0 in 8.24: 20 log10(128) = 42.1 dB.
 constexpr core::Level<core::ddBFS> kWordLimitLevel{421};
+
+}  // namespace dsp::meter_test
+
+namespace dsp::meter_test {
+
+constexpr std::uint8_t kTenReads = 10;
+constexpr std::uint8_t kThreeReads = 3;
+constexpr std::uint8_t kTooManyReads = 33;
+constexpr std::chrono::microseconds kStep{100};
+/// Words read in turn; their levels sort to -20.0, -6.0, 0.
+constexpr std::int32_t kUnsortedWords[] = {kFullScale, kTenthScale,
+    kHalfScale};
+/// Ten words of one period: five at the floor, five at half scale.
+constexpr std::int32_t kEvenWords[] = {0, kHalfScale, 0, kHalfScale, 0,
+    kHalfScale, 0, kHalfScale, 0, kHalfScale};
+/// The middle of the floor and of half scale.
+constexpr core::Level<core::ddBFS> kEvenMedian{-630};
 
 }  // namespace dsp::meter_test

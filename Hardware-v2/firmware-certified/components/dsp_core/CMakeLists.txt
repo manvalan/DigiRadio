@@ -53,6 +53,7 @@ idf_component_register(SRCS
     "src/healthy_read.cpp"
     "src/meter_id.cpp"
     "src/meter_level.cpp"
+    "src/level_meter.cpp"
     "src/i2s_option.cpp"
     "src/output_mute.cpp"
     "src/path_controls.cpp"
