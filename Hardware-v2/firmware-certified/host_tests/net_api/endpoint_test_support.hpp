@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E4AF-B0B5-CFB5-6437
+// uses-cert: stamp-file GOLD E9E0-60AF-C1C1-7088
 /// @file
 /// What the endpoint tests share: a gate, requests and the failures.
 #pragma once
@@ -39,7 +39,8 @@ constexpr auto kAllFailures = std::to_array<api::PortFailure>(
     {api::PortFailure::Unavailable, api::PortFailure::AnalogOff,
      api::PortFailure::NotBooted, api::PortFailure::Timeout,
      api::PortFailure::Rejected, api::PortFailure::NotFound,
-     api::PortFailure::StoreFailed, api::PortFailure::Busy});
+     api::PortFailure::StoreFailed, api::PortFailure::Busy,
+     api::PortFailure::NotAvailable});
 
 /// A request with a method and a body.
 // uses-cert: stamp GOLD 7F08-9200-1307-8844

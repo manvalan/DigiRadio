@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 79B5-B0E0-CB9D-7A8C
+// uses-cert: stamp-file GOLD 92D1-D010-2C96-6762
 /// @file
 /// Paths of the application API and the sizes of its route tables.
 #pragma once
@@ -79,6 +79,9 @@ constexpr char kBatteryNoPath[] = "/api/battery/fitted/no";
 /// Sleep timer, read and driven.
 constexpr char kSystemSleepPath[] = "/api/system/sleep";
 
+/// Alarm table, read and replaced.
+constexpr char kAlarmsPath[] = "/api/alarms";
+
 /// Rows of the tuner routes.
 constexpr std::size_t kTunerRouteCount = 5;
 
@@ -98,7 +101,7 @@ constexpr std::size_t kAnalogRouteCount = 4;
 constexpr std::size_t kSystemRouteCount = 7;
 
 /// Rows of the timer and clock routes.
-constexpr std::size_t kTimerRouteCount = 2;
+constexpr std::size_t kTimerRouteCount = 4;
 
 /// Rows of the routes completed by the long worker.
 constexpr std::size_t kLongRouteCount = 1;

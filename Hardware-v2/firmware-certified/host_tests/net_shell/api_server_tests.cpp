@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2699-9A13-1B96-7FA1
+// uses-cert: stamp-file GOLD 2F09-4600-CC2A-EF4D
 /// @file
 /// ApiServer over the fake HTTP seam.
 #include <gtest/gtest.h>
@@ -8,6 +8,7 @@
 #include <string>
 
 #include "api/analog_endpoints.hpp"
+#include "api_test_constants.hpp"
 #include "api/api_constants.hpp"
 #include "api/audio_codec.hpp"
 #include "api/audio_endpoint.hpp"
@@ -49,6 +50,8 @@ using boot_shell_test::FakeEndpoint;
 using boot_shell_test::FakeEspHttpApi;
 using boot_shell_test::FakeHttpExchange;
 using net_shell_test::AnalogFakes;
+using net_shell_test::kAlarmsFake;
+using net_shell_test::kAlarmsRefusalFake;
 using net_shell_test::kAnalogAutoOffFake;
 using net_shell_test::LongSide;
 using net_shell_test::RealEndpoints;
@@ -95,7 +98,7 @@ protected:
 };
 
 /// The server over one fake endpoint per endpoint reference.
-// uses-cert: stamp GOLD 0FB1-B594-DBCD-A966
+// uses-cert: stamp GOLD B128-EA30-8AA4-8053
 struct MappingRig {
     FakeEspHttpApi http;
     std::array<FakeEndpoint, kFakeCount> fakes;
@@ -114,7 +117,8 @@ struct MappingRig {
                {fakes[kWifiProvisionFake], fakes[kWifiResetFake],
                 fakes[kSafeFake], fakes[kPowerFake],
                 fakes[kBatteryYesFake], fakes[kBatteryNoFake]},
-               {fakes[kSleepFake]}},
+               {fakes[kSleepFake], fakes[kAlarmsFake],
+                fakes[kAlarmsRefusalFake]}},
         longSide.parts(wifiScan)};
 
     /// True when a request of the row reaches the endpoint it belongs to.
@@ -370,6 +374,30 @@ TEST_F(ApiServerTest, TheWifiScanRunsOnTheLongWorker)
     ASSERT_EQ(long_.deferring.held.size(), 1U);
     EXPECT_TRUE(long_.deferring.held.front().answer.has_value());
     EXPECT_TRUE(server_.isServing());
+}
+
+// uses-cert: stamp GOLD E0B8-B12B-AD86-0FD7
+TEST_F(ApiServerTest, AFullLegacyAlarmTableIsRefusedAsNotAvailable)
+{
+    ASSERT_TRUE(server_.start().has_value());
+    const std::string alarm =
+        R"({"enabled":true,"action":"on","hour":23,"minute":59,"days":127,)"
+        R"("source":"web","preset":0,"volume_db":-20,"duration_min":720,)"
+        R"("fade_in_s":300,"url":")" +
+        std::string(api_test::kLegacyUrlBytes, 'u') + R"("},)";
+    std::string body = R"({"alarms":[)";
+    for (std::size_t row = 0; row < api_test::kLegacyAlarmCount; ++row) {
+        body += alarm;
+    }
+    body.back() = ']';
+
+    FakeHttpExchange exchange{body + "}"};
+    static_cast<void>(
+        http_.deliver(HttpMethod::Put, api::kAlarmsPath, exchange));
+
+    EXPECT_EQ(exchange.state.replyStatus,
+              boot::kHttpStatusServiceUnavailable);
+    EXPECT_EQ(exchange.state.replyBody, R"({"error":"not_available"})");
 }
 
 // uses-cert: stamp GOLD E80C-1F6E-7B56-DF17

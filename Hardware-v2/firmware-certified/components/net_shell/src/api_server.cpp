@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AB82-79ED-7E41-1B52
+// uses-cert: stamp-file GOLD 9009-1748-C3F6-921C
 /// @file
 /// One endpoint route per table row, registered in table order.
 
@@ -57,11 +57,11 @@ std::array<boot::IEndpoint*, api::kSystemRouteCount> systemRows(
 }
 
 /// The endpoints of the timer and clock rows.
-// uses-cert: stamp GOLD 7A16-B4E0-3001-3757
+// uses-cert: stamp GOLD A09D-AF81-B83F-4595
 std::array<boot::IEndpoint*, api::kTimerRouteCount> timerRows(
     const TimerApiEndpoints& timer)
 {
-    return {&timer.sleep, &timer.sleep};
+    return {&timer.sleep, &timer.sleep, &timer.alarms, &timer.alarmRefusal};
 }
 
 /// Puts the endpoints in the order of the table rows.

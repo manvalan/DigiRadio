@@ -1,9 +1,10 @@
-// uses-cert: stamp-file GOLD F043-2F3B-0649-57B3
+// uses-cert: stamp-file GOLD ECA6-A56C-16F7-E47F
 /// @file
 /// Every real endpoint of net_api over its fake port, as the ApiServer tests
 /// compose them.
 #pragma once
 
+#include "api/alarms_endpoints.hpp"
 #include "api/analog_endpoints.hpp"
 #include "api/audio_endpoint.hpp"
 #include "api/battery_endpoint.hpp"
@@ -20,6 +21,7 @@
 #include "endpoint_test_support.hpp"
 #include "fake_analog_ports.hpp"
 #include "fake_audio_control.hpp"
+#include "fake_clock_view.hpp"
 #include "fake_battery_fitment.hpp"
 #include "fake_diag_source.hpp"
 #include "fake_esp_http_api.hpp"
@@ -178,13 +180,21 @@ struct BatterySide {
 };
 
 /// The real timer endpoints over fakes.
-// uses-cert: stamp GOLD 8167-5B09-B4C9-0DB9
+// uses-cert: stamp GOLD AAEB-A7CA-C7AB-9B52
 struct TimerSide {
-    // uses-cert: stamp GOLD 58FA-9D22-40AC-A810
-    explicit TimerSide(Ports& ports) : sleepTimer(sleep, ports.gate) {}
+    // uses-cert: stamp GOLD D768-A65A-0AEB-EC0A
+    explicit TimerSide(Ports& ports)
+        : sleepTimer(sleep, ports.gate), alarms(clock, uptime, ports.gate),
+          alarmRefusal(ports.gate)
+    {
+    }
 
     api_test::FakeSleepMailbox sleep;
     api::SleepTimerEndpoint sleepTimer;
+    api_test::FakeClockView clock;
+    api_test::FakeClock uptime;
+    api::AlarmsPlaceholderEndpoint alarms;
+    api::AlarmsRefusalEndpoint alarmRefusal;
 };
 
 /// The sides of the extended routes.
@@ -216,7 +226,7 @@ struct LongSide {
 };
 
 /// Every real endpoint over its fake port.
-// uses-cert: stamp GOLD 0678-677B-8C28-77F4
+// uses-cert: stamp GOLD 4E92-B2EF-F654-A7E3
 struct RealEndpoints {
     Ports ports;
     TunerSide tuner{ports};
@@ -227,7 +237,7 @@ struct RealEndpoints {
     ExtendedSide extended{ports};
 
     /// The references the server takes.
-    // uses-cert: stamp GOLD 0D89-F9F9-80E7-1099
+    // uses-cert: stamp GOLD 461D-FF96-9EA0-5665
     net_shell::ApiEndpoints all()
     {
         return {{tuner.status, tuner.services, tuner.tune, tuner.play,
@@ -241,7 +251,8 @@ struct RealEndpoints {
                 {extended.wifi.provision, extended.wifi.reset,
                  extended.system.safe, extended.system.power,
                  extended.battery.yes, extended.battery.no},
-                {extended.timer.sleepTimer}};
+                {extended.timer.sleepTimer, extended.timer.alarms,
+                 extended.timer.alarmRefusal}};
     }
 };
 

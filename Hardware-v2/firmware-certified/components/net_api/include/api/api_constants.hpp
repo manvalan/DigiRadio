@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0817-E28B-0AEB-8723
+// uses-cert: stamp-file GOLD 79CA-5AC6-9CB7-A011
 /// @file
 /// Limits and tokens of the JSON exchanged with the app.
 #pragma once
@@ -19,6 +19,9 @@ constexpr core::Size<core::bytes> kDefaultBodyBytes{512};
 
 /// Body limit of the audio profile routes.
 constexpr core::Size<core::bytes> kProfileBodyBytes{2048};
+
+/// Body limit of the alarm table routes.
+constexpr core::Size<core::bytes> kAlarmBodyBytes{4096};
 
 /// Body limit of the DSP features routes.
 constexpr core::Size<core::bytes> kDspFeaturesBodyBytes{1024};

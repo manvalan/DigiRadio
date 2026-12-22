@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1E6D-C515-82BE-A1DD
+// uses-cert: stamp-file GOLD E505-C333-C8CF-3C20
 /// @file
 /// Member names and tokens of the app contract, taken from the legacy
 /// firmware.
@@ -129,6 +129,11 @@ constexpr std::string_view kMinutes = "minutes";
 constexpr std::string_view kActive = "active";
 constexpr std::string_view kSecondsLeft = "seconds_left";
 
+/// Members of the alarm table.
+constexpr std::string_view kTimeValid = "time_valid";
+constexpr std::string_view kLocalTime = "local_time";
+constexpr std::string_view kAlarms = "alarms";
+
 }  // namespace api::keys
 
 namespace api::tokens {
@@ -220,5 +225,8 @@ constexpr std::string_view kNo = "no";
 /// Reasons of a refused sleep timer body.
 constexpr std::string_view kEmptyBody = "empty_body";
 constexpr std::string_view kInvalidMinutes = "invalid_minutes";
+
+/// Reason of an operation this release does not offer.
+constexpr std::string_view kNotAvailable = "not_available";
 
 }  // namespace api::tokens

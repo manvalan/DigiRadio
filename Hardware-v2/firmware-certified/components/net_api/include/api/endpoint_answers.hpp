@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 67B1-4EA9-57E5-6ABE
+// uses-cert: stamp-file GOLD 7BC0-040A-10A9-2991
 /// @file
 /// The HTTP answers the application endpoints share.
 #pragma once
@@ -16,8 +16,17 @@ namespace api {
 
 /// Family of the port that failed; a time-out has its own status in each.
 /// TunerStatus is the status query, which answers apart from the commands.
-/// System (Wi-Fi, standby and timers) answers as audio does.
-enum class PortDomain { Tuner, Audio, Diagnostics, TunerStatus, System };
+/// System (Wi-Fi, standby and timers) answers as audio does. Alarms takes
+/// the statuses of audio and the {"error":token} body of the legacy
+/// firmware.
+enum class PortDomain {
+    Tuner,
+    Audio,
+    Diagnostics,
+    TunerStatus,
+    System,
+    Alarms
+};
 
 /// How the legacy firmware names the refusal of a request body.
 enum class BodyRule {
@@ -66,6 +75,7 @@ struct Route {
 ///     NotFound     404    404    500           not_found
 ///     StoreFailed  500    500    500           store_failed
 ///     Busy         409    409    409           busy
+///     NotAvailable 503    503    503           not_available
 ///
 /// The tuner status column follows the legacy GET, which answers 500 with
 /// the reason to every failure of a tuner that is there. Busy is new and

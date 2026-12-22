@@ -1295,9 +1295,12 @@ add_library(net_api
   ../components/net_api/src/platform_answers.cpp
   ../components/net_api/src/battery_endpoint.cpp
   ../components/net_api/src/timer_codec.cpp
-  ../components/net_api/src/sleep_endpoint.cpp)
+  ../components/net_api/src/sleep_endpoint.cpp
+  ../components/net_api/src/local_minute.cpp
+  ../components/net_api/src/alarms_endpoints.cpp)
 target_include_directories(net_api PUBLIC ../components/net_api/include)
-target_link_libraries(net_api PUBLIC commands core boot_core svc_stations power_core)
+target_link_libraries(net_api PUBLIC commands core boot_core svc_stations svc_clock
+  power_core)
 
 add_executable(json_reader_parse_tests net_api/json_reader_parse_tests.cpp)
 target_link_libraries(json_reader_parse_tests PRIVATE net_api GTest::gtest_main)
@@ -1524,6 +1527,10 @@ add_test(NAME battery_endpoint_tests COMMAND battery_endpoint_tests)
 add_executable(sleep_endpoint_tests net_api/sleep_endpoint_tests.cpp)
 target_link_libraries(sleep_endpoint_tests PRIVATE net_api GTest::gtest_main)
 add_test(NAME sleep_endpoint_tests COMMAND sleep_endpoint_tests)
+
+add_executable(alarms_endpoint_tests net_api/alarms_endpoint_tests.cpp)
+target_link_libraries(alarms_endpoint_tests PRIVATE net_api GTest::gtest_main)
+add_test(NAME alarms_endpoint_tests COMMAND alarms_endpoint_tests)
 
 add_executable(route_table_tests net_api/route_table_tests.cpp)
 target_link_libraries(route_table_tests PRIVATE net_api GTest::gtest_main)

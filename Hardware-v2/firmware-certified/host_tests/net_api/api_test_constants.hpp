@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7E0B-531B-EE6C-2087
+// uses-cert: stamp-file GOLD 375E-8096-744D-29D1
 /// @file
 /// Values used only by the net_api host tests.
 #pragma once
@@ -119,5 +119,15 @@ constexpr core::Delay<core::s> kSecondsLeft{25};
 /// Length of a sleep asked, and the longest one of the contract.
 constexpr int kSleepMinutes = 30;
 constexpr int kLongestSleepMinutes = 720;
+
+/// 2026-12-23 12:00 UTC, 2026-07-01 10:05 UTC and 2026-12-31 23:30 UTC, in
+/// seconds from 1970.
+constexpr std::int64_t kWinterNoonUtc = 1798027200;
+constexpr std::int64_t kSummerMorningUtc = 1782900300;
+constexpr std::int64_t kNewYearUtc = 1798759800;
+
+/// Longest web address of a legacy alarm, and alarms of a full table.
+constexpr std::size_t kLegacyUrlBytes = 200;
+constexpr std::size_t kLegacyAlarmCount = 8;
 
 }  // namespace api_test

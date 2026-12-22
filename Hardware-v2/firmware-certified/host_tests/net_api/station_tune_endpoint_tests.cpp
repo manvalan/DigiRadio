@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6FDC-C78E-0A0B-BB38
+// uses-cert: stamp-file GOLD 1AC6-14E7-085A-57FC
 /// @file
 /// The recall of a saved station over a fake store and fake ports.
 
@@ -45,6 +45,7 @@ constexpr auto kRecallRows = std::to_array<RecallRow>({
     {PortFailure::NotFound, HttpStatus::InternalError, "tune_failed"},
     {PortFailure::StoreFailed, HttpStatus::InternalError, "store_failed"},
     {PortFailure::Busy, HttpStatus::Conflict, "busy"},
+    {PortFailure::NotAvailable, HttpStatus::InternalError, "tune_failed"},
 });
 
 static_assert(kRecallRows.size() == api_test::kAllFailures.size());
