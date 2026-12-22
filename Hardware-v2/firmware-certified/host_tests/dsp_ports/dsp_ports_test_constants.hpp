@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD EA40-35FB-D155-D7FE
+// uses-cert: stamp-file GOLD C83D-DED3-E001-8B42
 /// @file
 /// Values of the adapter tests, kept here so that the test sources hold no
 /// number.
@@ -108,5 +108,15 @@ constexpr std::chrono::milliseconds kSourceChangeBudget{2000};
 
 /// How late a waiting thread may wake on a loaded host.
 constexpr std::chrono::milliseconds kWakeSlack{100};
+
+/// Words a test leaves in the master volume, to see they are not written.
+constexpr std::int32_t kVolumeMarkLeft = 0x00123456;
+constexpr std::int32_t kVolumeMarkRight = 0x00234567;
+
+/// Trim cell of the left channel of the ESP32 input.
+constexpr std::uint16_t kTrimEsp32LeftCell = 1343;
+
+/// Reapplications raced against changes of source.
+constexpr std::size_t kConcurrentReapplies = 20;
 
 }  // namespace dsp_ports::test

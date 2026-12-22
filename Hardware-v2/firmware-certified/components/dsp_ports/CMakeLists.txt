@@ -13,6 +13,7 @@ idf_component_register(SRCS
     "src/sound_profile_sink_adapter.cpp"
     "src/source_route_adapter.cpp"
     "src/source_sound_mapping.cpp"
+    "src/stored_profile_adapter.cpp"
     "src/u14_control_adapter.cpp"
     "src/volume_adapter.cpp"
     INCLUDE_DIRS "include"
