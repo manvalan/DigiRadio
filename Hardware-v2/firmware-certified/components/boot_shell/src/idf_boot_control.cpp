@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 139A-6CE8-0480-2906
+// uses-cert: stamp-file GOLD 8B38-EDD3-B750-C6DB
 /// @file
 /// Selection and confirmation of the booted image, through the OTA seam.
 
@@ -57,10 +57,10 @@ std::expected<void, boot::BootError> IdfBootControl::rejectRunning()
     return {};
 }
 
-// uses-cert: stamp GOLD 8F8A-B753-C352-BA90
+// uses-cert: stamp GOLD AAE9-2A9D-BFEF-F4BF
 void IdfBootControl::restart()
 {
-    restart_.restartAfter(boot::kRestartDelayMs);
+    restart_.restartAfter(boot::kRestartDelay);
 }
 
 }  // namespace boot_shell

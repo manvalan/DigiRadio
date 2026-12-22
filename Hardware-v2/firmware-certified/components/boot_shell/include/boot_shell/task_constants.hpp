@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A1B6-88F7-B107-0639
+// uses-cert: stamp-file GOLD 6200-15F3-6DFB-E2A2
 /// @file
 /// Identity, stack and priority of the confirm task.
 #pragma once
@@ -7,6 +7,7 @@
 
 #include "boot/boot_constants.hpp"
 #include "boot/heartbeat_monitor.hpp"
+#include "core/quantity.hpp"
 
 namespace boot_shell {
 
@@ -37,8 +38,8 @@ constexpr std::uint32_t kWifiTaskPriority = 5;
 /// monitor.
 constexpr boot::TaskId kWifiTaskId = static_cast<boot::TaskId>(2);
 
-/// Period at which the Wi-Fi link is sampled, in milliseconds.
-constexpr std::uint32_t kWifiSamplePeriodMs = 1000;
+/// Period at which the Wi-Fi link is sampled.
+constexpr core::Delay<core::ms> kWifiSamplePeriod{1000};
 
 /// Name of the BLE maintenance task.
 constexpr char kBleTaskName[] = "ble_task";
@@ -53,13 +54,13 @@ constexpr std::uint32_t kBleTaskPriority = 4;
 /// Identity of the BLE task in the heartbeat monitor.
 constexpr boot::TaskId kBleTaskId = static_cast<boot::TaskId>(3);
 
-/// Wait between two looks of the BLE task, in milliseconds.
-constexpr std::uint32_t kBleSamplePeriodMs = 1000;
+/// Wait between two looks of the BLE task.
+constexpr core::Delay<core::ms> kBleSamplePeriod{1000};
 
-static_assert(kBleSamplePeriodMs < boot::kHeartbeatTimeoutMs,
+static_assert(kBleSamplePeriod < boot::kHeartbeatTimeout,
               "the BLE task must beat well inside the heartbeat timeout");
 
-static_assert(kWifiSamplePeriodMs < boot::kHeartbeatTimeoutMs,
+static_assert(kWifiSamplePeriod < boot::kHeartbeatTimeout,
               "the Wi-Fi task must beat well inside the heartbeat timeout");
 
 }  // namespace boot_shell
