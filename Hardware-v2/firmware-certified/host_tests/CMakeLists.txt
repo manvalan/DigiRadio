@@ -254,7 +254,8 @@ add_library(boot_shell_logic
   ../components/boot_shell/src/confirm_task.cpp
   ../components/boot_shell/src/periodic_task.cpp
   ../components/boot_shell/src/health_bridge.cpp
-  ../components/boot_shell/src/network_stack.cpp)
+  ../components/boot_shell/src/network_stack.cpp
+  ../components/boot_shell/src/deferred_restart.cpp)
 target_include_directories(boot_shell_logic PUBLIC
   ../components/boot_shell/include)
 target_link_libraries(boot_shell_logic PUBLIC boot_core)
@@ -395,6 +396,11 @@ add_executable(health_bridge_tests boot_shell/health_bridge_tests.cpp)
 target_link_libraries(health_bridge_tests PRIVATE boot_shell_fakes
   GTest::gtest_main)
 add_test(NAME health_bridge_tests COMMAND health_bridge_tests)
+
+add_executable(deferred_restart_tests boot_shell/deferred_restart_tests.cpp)
+target_link_libraries(deferred_restart_tests PRIVATE boot_shell_fakes
+  GTest::gtest_main)
+add_test(NAME deferred_restart_tests COMMAND deferred_restart_tests)
 
 add_library(commands ../components/commands/src/command_dispatcher.cpp)
 target_include_directories(commands PUBLIC ../components/commands/include)
@@ -661,6 +667,12 @@ add_library(dsp_core
   ../components/dsp_core/src/dsp_service.cpp
   ../components/dsp_core/src/dsp_task_tick.cpp
   ../components/dsp_core/src/big_endian.cpp
+  ../components/dsp_core/src/sigma_server.cpp
+  ../components/dsp_core/src/sigma_connection_loop.cpp
+  ../components/dsp_core/src/bridge_tick.cpp
+  ../components/dsp_core/src/bridge_session.cpp
+  ../components/dsp_core/src/bridge_exchange.cpp
+  ../components/dsp_core/src/bridge_controller.cpp
   ../components/dsp_core/src/biquad.cpp
   ../components/dsp_core/src/eq_settings.cpp
   ../components/dsp_core/src/eq_words.cpp
@@ -671,6 +683,7 @@ add_library(dsp_core
   ../components/dsp_core/src/gpio_dsp_pins.cpp
   ../components/dsp_core/src/healthy_read.cpp
   ../components/dsp_core/src/i2s_option.cpp
+  ../components/dsp_core/src/net_address.cpp
   ../components/dsp_core/src/platform_errors.cpp
   ../components/dsp_core/src/program_image.cpp
   ../components/dsp_core/src/program_loader.cpp
@@ -679,6 +692,7 @@ add_library(dsp_core
   ../components/dsp_core/src/safeload.cpp
   ../components/dsp_core/src/safeload_writer.cpp
   ../components/dsp_core/src/snapshot_run_state.cpp
+  ../components/dsp_core/src/sigma_blocks.cpp
   ../components/dsp_core/src/sigma_bridge_core.cpp
   ../components/dsp_core/src/sigma_parser.cpp
   ../components/dsp_core/src/sigma_policy.cpp
@@ -696,6 +710,10 @@ add_executable(dsp_core_tests
   dsp_core/adau_registers_tests.cpp
   dsp_core/audio_controls_tests.cpp
   dsp_core/audio_mailbox_tests.cpp
+  dsp_core/bridge_exchange_tests.cpp
+  dsp_core/bridge_session_tests.cpp
+  dsp_core/bridge_tick_tests.cpp
+  dsp_core/sigma_server_tests.cpp
   dsp_core/core_watch_tests.cpp
   dsp_core/dsp_constants_tests.cpp
   dsp_core/dsp_service_tests.cpp
@@ -706,13 +724,16 @@ add_executable(dsp_core_tests
   dsp_core/gated_ports_tests.cpp
   dsp_core/healthy_read_tests.cpp
   dsp_core/i2s_option_tests.cpp
+  dsp_core/net_address_tests.cpp
   dsp_core/platform_adapters_tests.cpp
   dsp_core/program_image_tests.cpp
   dsp_core/program_loader_tests.cpp
   dsp_core/safeload_tests.cpp
   dsp_core/safeload_writer_tests.cpp
   dsp_core/snapshot_run_state_tests.cpp
+  dsp_core/sigma_blocks_tests.cpp
   dsp_core/sigma_bridge_tests.cpp
+  dsp_core/sigma_v5_tests.cpp
   dsp_core/sigma_parser_tests.cpp
   dsp_core/spi_frame_tests.cpp)
 target_include_directories(dsp_core_tests PRIVATE
@@ -1635,9 +1656,11 @@ add_test(NAME compact_status_tests COMMAND compact_status_tests)
 # ---- dsp_ports: adapters of the DSP task ----
 add_library(dsp_ports
   ../components/dsp_ports/src/audio_control_adapter.cpp
+  ../components/dsp_ports/src/bridge_health_section.cpp
   ../components/dsp_ports/src/command_call.cpp
   ../components/dsp_ports/src/factory_sound.cpp
   ../components/dsp_ports/src/mute_adapter.cpp
+  ../components/dsp_ports/src/ota_update_activity.cpp
   ../components/dsp_ports/src/profile_mapping.cpp
   ../components/dsp_ports/src/routed_source_adapter.cpp
   ../components/dsp_ports/src/source_route_adapter.cpp)
@@ -1646,13 +1669,16 @@ target_link_libraries(dsp_ports PUBLIC dsp_core svc_source net_api)
 
 add_executable(dsp_ports_tests
   dsp_ports/audio_control_adapter_tests.cpp
+  dsp_ports/bridge_health_section_tests.cpp
   dsp_ports/end_to_end_tests.cpp
   dsp_ports/factory_sound_tests.cpp
   dsp_ports/profile_mapping_tests.cpp
   dsp_ports/mute_adapter_tests.cpp
+  dsp_ports/ota_update_activity_tests.cpp
   dsp_ports/routed_source_adapter_tests.cpp
   dsp_ports/source_route_adapter_tests.cpp)
 target_include_directories(dsp_ports_tests PRIVATE
+  ${CMAKE_CURRENT_SOURCE_DIR}
   ${CMAKE_CURRENT_SOURCE_DIR}/dsp_core
   ${CMAKE_CURRENT_SOURCE_DIR}/net_api)
 target_compile_definitions(dsp_ports_tests PRIVATE
@@ -1762,6 +1788,27 @@ add_executable(station_tune_endpoint_tests
 target_link_libraries(station_tune_endpoint_tests PRIVATE net_api
   GTest::gtest_main)
 add_test(NAME station_tune_endpoint_tests COMMAND station_tune_endpoint_tests)
+
+# ---- sigma_shell: sockets of the SigmaStudio+ bridge ----
+add_library(sigma_shell
+  ../components/sigma_shell/src/lwip_sigma_connection.cpp
+  ../components/sigma_shell/src/lwip_sigma_listener.cpp
+  ../components/sigma_shell/src/sigma_task.cpp
+  ../components/sigma_shell/src/socket_handle.cpp)
+target_include_directories(sigma_shell PUBLIC
+  ../components/sigma_shell/include
+  ../components/boot_shell/include)
+target_link_libraries(sigma_shell PUBLIC dsp_core)
+
+add_executable(sigma_shell_tests
+  sigma_shell/sigma_socket_tests.cpp
+  sigma_shell/sigma_task_tests.cpp)
+target_include_directories(sigma_shell_tests PRIVATE
+  ${CMAKE_CURRENT_SOURCE_DIR}
+  ${CMAKE_CURRENT_SOURCE_DIR}/dsp_core)
+target_link_libraries(sigma_shell_tests PRIVATE sigma_shell boot_shell_fakes
+  GTest::gtest_main)
+add_test(NAME sigma_shell_tests COMMAND sigma_shell_tests)
 
 # ---- composition of the services (10.9) -------------------------------
 add_library(compose_lib

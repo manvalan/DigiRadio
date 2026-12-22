@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 51F7-7A3B-9BB4-078F
+// uses-cert: stamp-file GOLD 906B-D6DD-9001-A5B1
 /// @file
 /// Incremental parser of the SigmaStudio+ requests.
 
@@ -30,10 +30,10 @@ std::uint16_t addressAt(Bytes frame, std::size_t offset)
         readBigEndian(frame.subspan(offset, sizeof(std::uint16_t))));
 }
 
-// uses-cert: stamp GOLD 88AB-1321-E95A-4E47
+// uses-cert: stamp GOLD 0CFA-CD48-22C5-22EF
 bool isDataLength(std::size_t length)
 {
-    return length > 0 && length <= kBlockMaxBytes;
+    return length > 0 && length <= kSigmaMaxMessageBytes;
 }
 
 /// Size of a write whose header is complete. Its total length must be that
@@ -105,13 +105,14 @@ SigmaRequest decodeRead(Bytes frame)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 1B7B-C802-5FFE-DDAD
+// uses-cert: stamp GOLD 270F-F68C-8E7F-53D6
 std::expected<void, DspError> SigmaFrameParser::feed(Bytes chunk)
 {
     if (chunk.size() > kSigmaBufferBytes - pending_.size()) {
         refuse();
     }
     if (!refused_) {
+        pending_.reserve(kSigmaBufferBytes);
         pending_.insert(pending_.end(), chunk.begin(), chunk.end());
         checkFront();
     }

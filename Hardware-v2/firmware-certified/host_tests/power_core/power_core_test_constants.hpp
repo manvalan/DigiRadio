@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F705-8A69-6221-A8FA
+// uses-cert: stamp-file GOLD F8DB-3A05-54B2-CBA2
 /// @file
 /// Values that the power tests use. The tests name every number here, so
 /// that no literal other than 0, 1 and 2 appears in a test source.
@@ -11,6 +11,8 @@ namespace power_test {
 
 /// ICHG code of 1024 mA, the highest the board allows.
 constexpr std::uint8_t kExpectedMaxChargeCode = 16;
+/// ICHG code of 1088 mA, one step above the highest allowed.
+constexpr std::uint8_t kAboveMaxChargeCode = 17;
 /// SYS_MIN code of 3.7 V.
 constexpr std::uint8_t kExpectedSysMinCode = 7;
 /// Highest charge current the board allows, in mA.
