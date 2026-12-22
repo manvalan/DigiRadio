@@ -1,9 +1,11 @@
-// uses-cert: stamp-file GOLD 3825-F2FE-517D-06A5
+// uses-cert: stamp-file GOLD D3B0-8E95-241C-6977
 /// @file
 /// Construction of the boot path groups, in dependency order, and the start
 /// of the boot once every group exists.
 
 #include "wiring.hpp"
+
+#include "composition/idf_running_image.hpp"
 
 #include <array>
 
@@ -131,10 +133,12 @@ Roaming::Roaming(RadioSeams& radio, boot_shell::WifiStation& station,
 }
 
 /// The web side reads the health through the bridge, bound later by the
-/// supervision that builds the health source.
-// uses-cert: stamp GOLD 2A91-4CE7-A647-283C
+/// supervision that builds the health source. The identity is read from
+/// the app descriptor in flash, so the route never reads it on a request.
+// uses-cert: stamp GOLD F24C-1A53-A585-B28A
 Web::Web(Foundations& base, RadioSeams& radio)
-    : healthEndpoint(bridge, boot::BuildInfo{kFirmwareName},
+    : identity(composition::readRunningImage()),
+      healthEndpoint(bridge, boot::BuildInfo{kFirmwareName}, identity,
                      healthSections(base.bluetooth)),
       recoveryEndpoint(base.persistence.table, base.persistence.control),
       upload(base.persistence.table, base.roaming.update,

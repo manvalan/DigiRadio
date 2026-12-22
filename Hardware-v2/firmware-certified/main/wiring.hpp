@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B98B-5DC2-C11C-A05D
+// uses-cert: stamp-file GOLD C083-7015-0EBD-1207
 /// @file
 /// Composition root of the boot path: the ESP-IDF seams, the boot classes and
 /// the order in which they are wired. Each group is built from the groups
@@ -72,6 +72,7 @@
 #include "boot_shell/safe_wifi_credentials.hpp"
 #include "boot_shell/self_test_runner.hpp"
 #include "boot_shell/wifi_station.hpp"
+#include "composition/app_identity_cache.hpp"
 #include "core/monotonic_clock.hpp"
 #include "diag/diag_registry.hpp"
 #include "diag/self_test_with_peripherals.hpp"
@@ -276,7 +277,7 @@ struct Bluetooth {
 
 /// HTTP side: the bridge the health route reads through, the three endpoints
 /// and the server that serves them.
-// uses-cert: stamp GOLD FA3A-E506-7020-4C1B
+// uses-cert: stamp GOLD BADD-C33E-3CF7-99DC
 struct Web {
     /// Builds the endpoints and the server over the radio seams and the
     /// foundations: persistence, the roaming whose update state wraps the
@@ -285,7 +286,10 @@ struct Web {
 
     /// Health source the route reads; bound once the health source exists.
     boot_shell::HealthBridge bridge;
-    /// Health route, read-only.
+    /// Identity the app reads in the card: image now, EEPROM identifier
+    /// recorded by the start step that reads the EEPROM.
+    composition::AppIdentityCache identity;
+    /// Health route, read-only, with the members the app requires.
     boot::HealthEndpoint healthEndpoint;
     /// Recovery route.
     boot::RecoveryEndpoint recoveryEndpoint;

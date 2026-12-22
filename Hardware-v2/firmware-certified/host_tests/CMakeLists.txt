@@ -2038,3 +2038,13 @@ target_include_directories(profile_shell_tests PRIVATE
 target_link_libraries(profile_shell_tests PRIVATE svc_profiles svc_source
   boot_core GTest::gtest_main)
 add_test(NAME profile_shell_tests COMMAND profile_shell_tests)
+
+# ---- composition (stage 1 of main) ----
+add_library(composition
+  ../components/composition/src/app_identity_cache.cpp)
+target_include_directories(composition PUBLIC ../components/composition/include)
+target_link_libraries(composition PUBLIC boot_core)
+
+add_executable(app_identity_cache_tests composition/app_identity_cache_tests.cpp)
+target_link_libraries(app_identity_cache_tests PRIVATE composition GTest::gtest_main)
+add_test(NAME app_identity_cache_tests COMMAND app_identity_cache_tests)
