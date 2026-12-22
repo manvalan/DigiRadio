@@ -28,7 +28,7 @@
       "gold": 1496
     },
     "function": {
-      "gold": 6194
+      "gold": 6197
     }
   },
   "failures": {},
@@ -11799,7 +11799,7 @@
         2,
         110
       ],
-      "sha256": "6e71673dec7906130bd690047fb9291ea1f8ae2a1b1dcc69d3a49072c26998e0",
+      "sha256": "3d27ab62d03528590c3161728bccc5bfcfc1fe075871cff5852f05518a2f6b6f",
       "metrics": {
         "length_lines": 109,
         "max_line_width": 78,
@@ -11812,7 +11812,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "AF8A-A422-EC29-6EC9",
+      "stamp": "A544-14B2-ADDC-42A2",
       "children": []
     },
     {
@@ -13087,11 +13087,11 @@
       "language": "cpp",
       "lines": [
         2,
-        61
+        74
       ],
-      "sha256": "d15f0e7cbbf69a11447aaa7adc6cfd7e665cda2b9b2026b80217e606a85ef6c3",
+      "sha256": "5d816d4cd4830c92f29a51527d2e6f02d622d4b390631c33e4672612052b1688",
       "metrics": {
-        "length_lines": 58,
+        "length_lines": 71,
         "max_line_width": 76,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -13102,7 +13102,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "B528-32AC-E1AF-C9A8",
+      "stamp": "AE1B-54F6-025B-301C",
       "children": [
         {
           "kind": "class",
@@ -13110,8 +13110,8 @@
           "path": "components/boot_core/include/boot/heartbeat_monitor.hpp",
           "language": "cpp",
           "lines": [
-            29,
-            59
+            42,
+            72
           ],
           "sha256": "29cb2713162d2b2f16f83162a6efb51d8fb740f3b1008e3cf916e7609ae03a37",
           "metrics": {
@@ -13136,8 +13136,8 @@
           "path": "components/boot_core/include/boot/heartbeat_monitor.hpp",
           "language": "cpp",
           "lines": [
-            45,
-            50
+            58,
+            63
           ],
           "sha256": "af1ca3e7ef4cb9cc626531d3da9cabce1db0c27090a2c4967a51e9bdecb8b86c",
           "metrics": {
@@ -28107,11 +28107,11 @@
       "language": "cpp",
       "lines": [
         2,
-        66
+        69
       ],
-      "sha256": "8cbcd6ab1c495227d94dcc17b6408ee4384c8d0f58c15b9a0706dc562ccce1e5",
+      "sha256": "0d61500a5c1f8fbf9c10cac48e75c7e1a6fec89d3da97a2ad6a535089708109f",
       "metrics": {
-        "length_lines": 65,
+        "length_lines": 68,
         "max_line_width": 76,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -28122,7 +28122,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "6200-15F3-6DFB-E2A2",
+      "stamp": "846E-5435-F4B8-4604",
       "children": []
     },
     {
@@ -155767,11 +155767,11 @@
       "language": "cpp",
       "lines": [
         2,
-        210
+        255
       ],
-      "sha256": "34d1a16796cfc1ccfc6c4a8ec63dd5304a9bc99b8f8b32d22945e32fb1c9df67",
+      "sha256": "665e43fe875aaed5b97f4fb849fde4df807faedecd931790fd877a7f81aa8512",
       "metrics": {
-        "length_lines": 193,
+        "length_lines": 235,
         "max_line_width": 80,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -155782,7 +155782,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "25E0-72B5-8B3B-E69A",
+      "stamp": "EBD4-57E3-377D-4E89",
       "children": [
         {
           "kind": "function",
@@ -156197,12 +156197,117 @@
         },
         {
           "kind": "function",
+          "name": "TEST_F(HeartbeatMonitorTest,TenTasksRegisterAndTheEleventhIsRefused)",
+          "path": "host_tests/boot_core/heartbeat_monitor_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            140,
+            151
+          ],
+          "sha256": "bb401e2d81d5b8ad22e16bd7b8815576f23b06b1d1c859c45f90f44a2ed1f93f",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 2,
+            "length_lines": 12,
+            "max_line_width": 73,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "A708-D61C-3F75-4771",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST_F(HeartbeatMonitorTest,EveryNamedTaskHasAPlaceInTheTable)",
+          "path": "host_tests/boot_core/heartbeat_monitor_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            155,
+            167
+          ],
+          "sha256": "a4321dfa320df36f3582aaf987085538004c89ef85e22c5512a878b3b44e9b03",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 2,
+            "length_lines": 13,
+            "max_line_width": 77,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "82E6-A91F-39A0-D90B",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST_F(HeartbeatMonitorTest,NamedTasksHaveTheDecidedPlaces)",
+          "path": "host_tests/boot_core/heartbeat_monitor_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            171,
+            181
+          ],
+          "sha256": "f688195bfc3d793f97d68c4fd7444d611a37316411faf544574f2e071b7a6677",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 2,
+            "length_lines": 11,
+            "max_line_width": 69,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "1244-38FD-6243-9155",
+          "children": []
+        },
+        {
+          "kind": "function",
           "name": "beatRounds",
           "path": "host_tests/boot_core/heartbeat_monitor_tests.cpp",
           "language": "cpp",
           "lines": [
-            141,
-            149
+            186,
+            194
           ],
           "sha256": "3532eae1a3d2eac5e5f0200e98a2047511a28e05212d3d0fc32b7b2d5cf8328e",
           "metrics": {
@@ -156236,8 +156341,8 @@
           "path": "host_tests/boot_core/heartbeat_monitor_tests.cpp",
           "language": "cpp",
           "lines": [
-            154,
-            166
+            199,
+            211
           ],
           "sha256": "8ae1274f3bfa46a0fa8a06d1d9275368a89d2282d860ac218f7cb0e0afd5e1f9",
           "metrics": {
@@ -156271,8 +156376,8 @@
           "path": "host_tests/boot_core/heartbeat_monitor_tests.cpp",
           "language": "cpp",
           "lines": [
-            172,
-            186
+            217,
+            231
           ],
           "sha256": "ea46161cbf671089c027168165c68f9fe83e207f4307615a8b981d59456db72e",
           "metrics": {
@@ -156306,8 +156411,8 @@
           "path": "host_tests/boot_core/heartbeat_monitor_tests.cpp",
           "language": "cpp",
           "lines": [
-            192,
-            210
+            237,
+            255
           ],
           "sha256": "df2cee6f958c93012d3d936da44e6a6ced352728d99e3648eddc158ff22086d4",
           "metrics": {
@@ -165949,11 +166054,11 @@
       "language": "cpp",
       "lines": [
         2,
-        50
+        71
       ],
-      "sha256": "f32f7d618df9cced891286b73375655b24ddcadca07307dc400080d7cf3d1002",
+      "sha256": "886b050df325b573b2667d06af1cbd94027912066a12d6b5490a523f3b9ba3b2",
       "metrics": {
-        "length_lines": 49,
+        "length_lines": 70,
         "max_line_width": 78,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -165964,7 +166069,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "E1DA-5C58-6D03-6E6E",
+      "stamp": "5358-EE35-C5B9-A549",
       "children": []
     },
     {
@@ -168441,7 +168546,7 @@
         2,
         348
       ],
-      "sha256": "7ddc46a952bddad2116c5269698269812a2559795393dbdc62b9eec9e6a801c3",
+      "sha256": "52203895f4ca3fc1a197402d4a388b61b62bfb5b423fd3daafb906be53661365",
       "metrics": {
         "length_lines": 323,
         "max_line_width": 78,
@@ -168454,7 +168559,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "92FB-3F14-FB5A-DC0E",
+      "stamp": "3873-6D86-E2DB-AE9D",
       "children": [
         {
           "kind": "class",
@@ -181135,7 +181240,7 @@
         2,
         176
       ],
-      "sha256": "fdc36b1b86becbe7ce686c8d69ebca2a69ea4a3b9f222735f1bcf69e7607e6e4",
+      "sha256": "142a72117dd915752fc5acde2da118546b77b83d55c0b19c697a44146c3ef4ac",
       "metrics": {
         "length_lines": 162,
         "max_line_width": 78,
@@ -181148,7 +181253,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "50BD-D0B1-40B5-CF19",
+      "stamp": "F8F2-259E-CF31-CA3C",
       "children": [
         {
           "kind": "class",
@@ -181256,7 +181361,7 @@
             53,
             59
           ],
-          "sha256": "114b20fc05d3a6258ed12c33debca7df174edf098af5fe37502454b7ec473453",
+          "sha256": "d4d9e6f9fdc609f3fcaefc8f8a479bca9cb9801988464c27306437f9caff9081",
           "metrics": {
             "cyclomatic_complexity": 1,
             "parameter_count": 0,
@@ -181279,7 +181384,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "54A1-9F89-2EC3-6691",
+          "stamp": "1944-51AA-D77C-6E5A",
           "children": []
         },
         {
@@ -294163,5 +294268,5 @@
       ]
     }
   ],
-  "certificate_id": "6199-B20E-A7E0-D758"
+  "certificate_id": "1AD9-0003-6AB4-F505"
 }
