@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 761D-0AA4-FBB5-CBB1
+// uses-cert: stamp-file GOLD 5874-6DDD-DB6B-6B73
 /// @file
 /// Values of the adapter tests, kept here so that the test sources hold no
 /// number.
@@ -12,15 +12,24 @@
 namespace dsp_ports::test {
 
 /// Volumes of a profile: the one asked, another for the second channel and
-/// one below the range of the chip.
+/// one above the range of the app.
 constexpr double kAskedDb = -30.0;
 constexpr double kOtherDb = -20.0;
-constexpr double kTooLoudDb = 1.0;
+constexpr double kTopDb = 12.0;
+constexpr double kTooLoudDb = 12.1;
+
+/// Silence as the chip reads it and as the app is shown it.
+constexpr double kChipSilenceDb = -81.0;
+constexpr double kShownSilenceDb = -96.0;
+
+/// Differences from the shown sound: within and beyond what is tolerated.
+constexpr double kToleratedOffset = 0.01;
+constexpr double kRefusedOffset = 0.011;
 
 /// Values that differ from the fixed equalizer and enhancements.
 constexpr double kOtherGainDb = 3.0;
 constexpr std::uint32_t kOtherCenterHz = 500;
-constexpr double kOtherQ = 0.707;
+constexpr double kOtherQ = 0.5;
 constexpr std::uint8_t kSomeLevel = 40;
 
 /// What the app sees of program v5: stage 0 high pass, stages 1 to 5

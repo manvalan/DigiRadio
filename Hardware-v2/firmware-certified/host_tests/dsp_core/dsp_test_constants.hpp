@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C364-B103-EA91-B280
+// uses-cert: stamp-file GOLD C380-4EAA-2331-06E8
 /// @file
 /// Expected values of the ADAU1452 host tests, kept here so that the test
 /// sources hold no number.
@@ -230,7 +230,8 @@ constexpr std::uint16_t kLoudnessCell = 1210;
 constexpr double kStartDb = -6.0;
 constexpr double kMidDb = -30.0;
 constexpr double kFullDb = 0.0;
-constexpr double kAboveFullDb = 1.0;
+constexpr double kTopDb = 12.0;
+constexpr double kAboveTopDb = 12.1;
 constexpr double kFloorDb = -80.0;
 constexpr double kBelowFloorDb = -100.0;
 constexpr double kBetweenStepsDb = -10.0;

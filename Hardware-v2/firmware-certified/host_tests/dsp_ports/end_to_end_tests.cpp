@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B708-DD9C-AE65-5277
+// uses-cert: stamp-file GOLD 256F-0199-ED85-7837
 /// @file
 /// The audio control against the real DSP task tick on a fake chip, each in
 /// its own thread. Also run under ThreadSanitizer.
@@ -66,6 +66,30 @@ TEST(DspPortsEndToEnd, AcceptsTheBodyItGave)
         bench.mailbox, bench.snapshot, sound};
     const auto seen = adapter.profile();
     ASSERT_TRUE(seen);
+    const auto put =
+        api::parseAudioProfile(api::serializeAudioProfile(*seen));
+    ASSERT_TRUE(put);
+    std::jthread dspTask{runTask, std::ref(bench.task)};
+    const auto applied = adapter.apply(*put);
+    dspTask.request_stop();
+    dspTask.join();
+    EXPECT_TRUE(applied);
+}
+
+/// The body of GET of a muted chip, sent back as PUT, is accepted.
+// uses-cert: stamp GOLD 6D58-0850-9FEB-35F1
+TEST(DspPortsEndToEnd, AcceptsTheBodyOfASilentChip)
+{
+    dsp::test::TaskBench bench;
+    bench.preload(dsp::test::kMasterVolLeftCell, dsp::test::kSilenceWord);
+    bench.preload(dsp::test::kMasterVolRightCell, dsp::test::kSilenceWord);
+    bench.task.tick();
+    dsp_ports::FactorySound sound;
+    dsp_ports::AudioControlAdapter adapter{
+        bench.mailbox, bench.snapshot, sound};
+    const auto seen = adapter.profile();
+    ASSERT_TRUE(seen);
+    EXPECT_EQ(seen->master.leftDb, dsp_ports::test::kShownSilenceDb);
     const auto put =
         api::parseAudioProfile(api::serializeAudioProfile(*seen));
     ASSERT_TRUE(put);

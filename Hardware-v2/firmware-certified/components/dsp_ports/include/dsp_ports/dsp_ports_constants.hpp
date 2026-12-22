@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8104-CC1A-C7A3-C1BD
+// uses-cert: stamp-file GOLD 8050-045C-3099-C8FB
 /// @file
 /// Waits and fixed audio settings of the DSP adapters. Values only: no
 /// function lives here.
@@ -19,5 +19,14 @@ constexpr std::chrono::milliseconds kCommandTimeout{900};
 /// What the app is shown is rounded so, and comes back equal.
 constexpr double kGainStepsPerDb = 100;
 constexpr double kQStepsPerUnit = 1000;
+
+/// Volume the app is shown for a silent chip: the bottom of the range it
+/// sends, so that its slider reads zero.
+constexpr double kShownSilenceDb = api::kGainDbRange.min;
+
+/// How far a gain or a Q may be from the sound of the program and still be
+/// the same sound, and the error of the subtraction that compares them.
+constexpr double kSameSoundTolerance = 0.01;
+constexpr double kSubtractionSlack = 1e-9;
 
 }  // namespace dsp_ports

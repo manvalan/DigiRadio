@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 13E4-3468-B328-D674
+// uses-cert: stamp-file GOLD 329A-CCD1-874D-4217
 /// @file
 /// Levels, waits and cell pairs of the audio controls. Values only: no
 /// function lives here.
@@ -24,8 +24,9 @@ constexpr double kStartVolumeDb = -6.0;
 /// Lowest audible volume; anything below it is silence.
 constexpr double kMinVolumeDb = -80.0;
 
-/// Highest volume accepted.
-constexpr double kMaxVolumeDb = 0.0;
+/// Highest volume accepted: the top of the range of the app, and the highest
+/// gain a cell takes.
+constexpr double kMaxVolumeDb = kMaxGainDb;
 
 /// Level that stands for silence, just under the audible range.
 constexpr double kSilenceVolumeDb = kMinVolumeDb - 1;
