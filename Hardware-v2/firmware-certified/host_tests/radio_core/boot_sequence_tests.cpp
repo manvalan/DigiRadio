@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 710C-40A7-A1F6-B4E2
+// uses-cert: stamp-file GOLD 06E1-49C4-05A6-EBB6
 /// @file
 /// Host tests of the order of the boot: reset, commands, waits.
 
@@ -115,16 +115,16 @@ TEST(BootSequence, WaitsForASlowBoot)
 }
 
 /// Part information is read and kept.
-// uses-cert: stamp GOLD 024E-17F7-4740-D5E4
+// uses-cert: stamp GOLD 2FEE-99C1-BFE2-902C
 TEST(BootSequence, KeepsThePartInfo)
 {
     radio_test::LoaderRig rig;
     ASSERT_TRUE(rig.loader.boot(radio::Band::Fm).has_value());
     const auto& info = rig.loader.report().partInfo;
     ASSERT_TRUE(info.has_value());
-    EXPECT_EQ(info->chipRevision, radio_test::kChipRevision);
-    EXPECT_EQ(info->romId, radio_test::kRomId);
-    EXPECT_EQ(info->part, radio_test::kPartNumber);
+    EXPECT_EQ(info->chipRevision.value(), radio_test::kChipRevision);
+    EXPECT_EQ(info->romId.value(), radio_test::kRomId);
+    EXPECT_EQ(info->part.value(), radio_test::kPartNumber);
 }
 
 /// The duration is the time the clock moved.

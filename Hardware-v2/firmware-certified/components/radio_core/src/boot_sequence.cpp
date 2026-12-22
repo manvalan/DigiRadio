@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 001A-CAA0-351A-7DF6
+// uses-cert: stamp-file GOLD 0AA2-2658-37F3-EE43
 /// @file
 /// The steps of one boot.
 
@@ -14,7 +14,7 @@ namespace radio {
 namespace {
 
 /// Fields of the payload of GET_PART_INFO.
-// uses-cert: stamp GOLD D8E4-4F6F-5D19-86CE
+// uses-cert: stamp GOLD 7E6C-C2DF-2F5B-7932
 RadioResult<PartInfo> partInfoOf(
     std::span<const std::uint8_t> payload) noexcept
 {
@@ -23,10 +23,10 @@ RadioResult<PartInfo> partInfoOf(
     }
     const unsigned high = payload[kPartInfoPartAt + 1];
     return PartInfo{
-        .chipRevision = payload[kPartInfoRevisionAt],
-        .romId = payload[kPartInfoRomIdAt],
-        .part = static_cast<std::uint16_t>(payload[kPartInfoPartAt] |
-                                           (high << kBitsPerByte))};
+        .chipRevision = ChipRevision{payload[kPartInfoRevisionAt]},
+        .romId = RomId{payload[kPartInfoRomIdAt]},
+        .part = PartNumber{static_cast<std::uint16_t>(
+            payload[kPartInfoPartAt] | (high << kBitsPerByte))}};
 }
 
 }  // namespace

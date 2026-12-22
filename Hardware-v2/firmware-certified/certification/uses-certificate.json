@@ -25,7 +25,7 @@
       "gold": 1380
     },
     "class": {
-      "gold": 1356
+      "gold": 1359
     },
     "function": {
       "gold": 5742
@@ -77845,11 +77845,11 @@
       "language": "cpp",
       "lines": [
         2,
-        69
+        97
       ],
-      "sha256": "d8c03a6212ca5635de1e5f0a1fe96df8f1418581a9cdf8d96fa684aca439b7d2",
+      "sha256": "ed17ccdd7d61a88a5270bc3efe47fe0e664778b42cc6f0486e346d68c01826d1",
       "metrics": {
-        "length_lines": 64,
+        "length_lines": 92,
         "max_line_width": 76,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -77860,7 +77860,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "5CC8-9A38-35B2-6015",
+      "stamp": "34C6-E675-2982-1952",
       "children": [
         {
           "kind": "class",
@@ -77868,8 +77868,8 @@
           "path": "components/radio_core/include/radio/boot_parts.hpp",
           "language": "cpp",
           "lines": [
-            20,
-            31
+            21,
+            32
           ],
           "sha256": "bfdcdbd24426b81665db3f380784dbe9c82742d75a0a232f90f6483f980e5e6a",
           "metrics": {
@@ -77894,8 +77894,8 @@
           "path": "components/radio_core/include/radio/boot_parts.hpp",
           "language": "cpp",
           "lines": [
-            35,
-            45
+            36,
+            46
           ],
           "sha256": "7c9b0e55eef42b2bf5400e85dc6e5e42ed16b263dd840ae9fc286a612126582f",
           "metrics": {
@@ -77916,14 +77916,92 @@
         },
         {
           "kind": "class",
-          "name": "radio::PartInfo",
+          "name": "radio::ChipRevisionTag",
           "path": "components/radio_core/include/radio/boot_parts.hpp",
           "language": "cpp",
           "lines": [
             49,
-            56
+            52
           ],
-          "sha256": "52a33b3229789fc70353b7cb799badd503700c2756d4cdaab8d594e76926b8b8",
+          "sha256": "adfce375ecfb6654bd458e37ae7adb44f4ca45c5e598730091719bd79ec2a811",
+          "metrics": {
+            "field_count": 0,
+            "method_count": 0,
+            "length_lines": 4,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "53D0-C49D-04A8-0CF8",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "radio::RomIdTag",
+          "path": "components/radio_core/include/radio/boot_parts.hpp",
+          "language": "cpp",
+          "lines": [
+            55,
+            58
+          ],
+          "sha256": "e9765ace46181eaa30f3f6d2e56911081a36d816e3031e73828396f5c633bcd1",
+          "metrics": {
+            "field_count": 0,
+            "method_count": 0,
+            "length_lines": 4,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "6239-227F-B9AC-D81E",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "radio::PartNumberTag",
+          "path": "components/radio_core/include/radio/boot_parts.hpp",
+          "language": "cpp",
+          "lines": [
+            61,
+            64
+          ],
+          "sha256": "7c0184c895fcdfcb96e7667b963e3a7680d3753957e144bd0ec7fe3977df60b8",
+          "metrics": {
+            "field_count": 0,
+            "method_count": 0,
+            "length_lines": 4,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "5371-9720-18BE-0F12",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "radio::PartInfo",
+          "path": "components/radio_core/include/radio/boot_parts.hpp",
+          "language": "cpp",
+          "lines": [
+            77,
+            84
+          ],
+          "sha256": "f8c715ffb6de66f0f93074c86f0cd942892d551eff051afe76d672d55713de9e",
           "metrics": {
             "field_count": 3,
             "method_count": 0,
@@ -77937,7 +78015,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "8595-F837-CE0F-A009",
+          "stamp": "35F7-9726-A9B0-3B7E",
           "children": []
         },
         {
@@ -77946,8 +78024,8 @@
           "path": "components/radio_core/include/radio/boot_parts.hpp",
           "language": "cpp",
           "lines": [
-            60,
-            67
+            88,
+            95
           ],
           "sha256": "41ed36b3e7fb5ef70e9802da4a13801795b011c36b377ed58a80c7346f0f742e",
           "metrics": {
@@ -85871,7 +85949,7 @@
         2,
         141
       ],
-      "sha256": "3fd6567915d7bbd6964b5b613595cbd6c2b3c0d6de64ea9b229dcfa14ceedd21",
+      "sha256": "56b38efa9c157808b79c38eed47122b3581ed665b6489f57ba56eba3b8023f05",
       "metrics": {
         "length_lines": 128,
         "max_line_width": 74,
@@ -85884,7 +85962,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "001A-CAA0-351A-7DF6",
+      "stamp": "0AA2-2658-37F3-EE43",
       "children": [
         {
           "kind": "function",
@@ -85895,12 +85973,12 @@
             18,
             30
           ],
-          "sha256": "16cf97c57c65abc0fded31f72e7400879f62c529aa2825acef8bb480f600059b",
+          "sha256": "b4725c97fba72dd6ca6a674ff8f8f8c3070285bad992bd7e9a102104d311c981",
           "metrics": {
             "cyclomatic_complexity": 2,
             "parameter_count": 1,
             "length_lines": 13,
-            "max_line_width": 69,
+            "max_line_width": 67,
             "generic_name": false,
             "swallowed_errors": 0,
             "magic_numbers": 0,
@@ -85918,7 +85996,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "D8E4-4F6F-5D19-86CE",
+          "stamp": "7E6C-C2DF-2F5B-7932",
           "children": []
         },
         {
@@ -226021,7 +226099,7 @@
         2,
         171
       ],
-      "sha256": "86a51cb3a4684016234e643e4fdfffd87fbdee5fc798e8705eeb683dcb3ab55d",
+      "sha256": "e8a8dd1541003798772b24cc5a8f7ea71eab543f2ac2a3d824fda874d19a2a38",
       "metrics": {
         "length_lines": 159,
         "max_line_width": 75,
@@ -226034,7 +226112,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "710C-40A7-A1F6-B4E2",
+      "stamp": "06E1-49C4-05A6-EBB6",
       "children": [
         {
           "kind": "function",
@@ -226290,12 +226368,12 @@
             119,
             128
           ],
-          "sha256": "44d32500df811bc0c553e9deab4e1794c1c1ccd41301f74b7498d54207f48b59",
+          "sha256": "03a9574fd8fec578874f9f2286efaa06e50306547e252efe94357aa0c920e83b",
           "metrics": {
             "cyclomatic_complexity": 1,
             "parameter_count": 2,
             "length_lines": 10,
-            "max_line_width": 62,
+            "max_line_width": 69,
             "generic_name": false,
             "swallowed_errors": 0,
             "magic_numbers": 0,
@@ -226313,7 +226391,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "024E-17F7-4740-D5E4",
+          "stamp": "2FEE-99C1-BFE2-902C",
           "children": []
         },
         {
@@ -271541,5 +271619,5 @@
       ]
     }
   ],
-  "certificate_id": "38F2-D2D3-D75C-823C"
+  "certificate_id": "DBD4-B1CC-106B-227D"
 }

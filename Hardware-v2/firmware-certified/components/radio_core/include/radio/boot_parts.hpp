@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5CC8-9A38-35B2-6015
+// uses-cert: stamp-file GOLD 34C6-E675-2982-1952
 /// @file
 /// What a BootLoader is given and what it learns.
 #pragma once
@@ -6,6 +6,7 @@
 #include <cstdint>
 #include <optional>
 
+#include "core/id.hpp"
 #include "platform/gpio_pin.hpp"
 #include "radio/band.hpp"
 #include "radio/image_source.hpp"
@@ -44,15 +45,45 @@ struct BootImages {
     [[nodiscard]] const IImageSource& application(Band band) const noexcept;
 };
 
+/// Family of the chip revisions.
+// uses-cert: stamp GOLD 53D0-C49D-04A8-0CF8
+struct ChipRevisionTag {
+    /// One byte of the reply.
+    using Rep = std::uint8_t;
+};
+
+/// Family of the ROM identifiers.
+// uses-cert: stamp GOLD 6239-227F-B9AC-D81E
+struct RomIdTag {
+    /// One byte of the reply.
+    using Rep = std::uint8_t;
+};
+
+/// Family of the part numbers.
+// uses-cert: stamp GOLD 5371-9720-18BE-0F12
+struct PartNumberTag {
+    /// Two bytes of the reply.
+    using Rep = std::uint16_t;
+};
+
+/// Revision of the chip.
+using ChipRevision = core::Id<ChipRevisionTag>;
+
+/// Identifier of the ROM of the chip.
+using RomId = core::Id<RomIdTag>;
+
+/// Part number, 4684 for the Si4684.
+using PartNumber = core::Id<PartNumberTag>;
+
 /// Answer of GET_PART_INFO.
-// uses-cert: stamp GOLD 8595-F837-CE0F-A009
+// uses-cert: stamp GOLD 35F7-9726-A9B0-3B7E
 struct PartInfo {
     /// Revision of the chip.
-    std::uint8_t chipRevision;
+    ChipRevision chipRevision;
     /// Identifier of its ROM.
-    std::uint8_t romId;
-    /// Part number, 4684 for the Si4684.
-    std::uint16_t part;
+    RomId romId;
+    /// Its part number.
+    PartNumber part;
 };
 
 /// What the last successful boot measured and read.
