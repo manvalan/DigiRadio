@@ -1,19 +1,23 @@
-// uses-cert: stamp-file GOLD 1556-C6A9-37DA-2FAA
+// uses-cert: stamp-file GOLD 8FE0-9B39-3FED-510D
 /// @file
 /// How the board is wired to the Si4684, as the legacy firmware drove it.
 #pragma once
 
-#include <cstdint>
+#include "core/quantity.hpp"
+#include "platform/board_constants.hpp"
+#include "platform/byte_count.hpp"
+#include "platform/spi_bus_types.hpp"
+#include "radio/radio_constants.hpp"
 
 namespace radio_shell {
 
-/// Clock of the SPI bus to the chip, in hertz.
-constexpr std::uint32_t kRadioSpiClockHz = 10000000;
-
-/// SPI mode of the chip.
-constexpr std::uint8_t kRadioSpiMode = 0;
-
-/// Chip selects that may wait in the driver queue.
-constexpr int kRadioSpiQueueSize = 1;
+/// The Si4684 on the shared SPI host; its longest frame is a host load.
+constexpr platform::SpiDeviceConfig kRadioSpiDevice{
+    platform::kPinSi4684Cs,
+    core::Frequency<core::Hz>{10000000},
+    platform::SpiMode::Mode0,
+    {1},
+    platform::byteCount(radio::kHostLoadHeaderBytes +
+                        radio::kMaxHostLoadPayload)};
 
 }  // namespace radio_shell

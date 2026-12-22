@@ -811,6 +811,7 @@ target_include_directories(dsp_core PUBLIC ../components/dsp_core/include)
 target_link_libraries(dsp_core PUBLIC core platform_core boot_core)
 
 add_executable(dsp_core_tests
+  dsp_core/adau_spi_device_tests.cpp
   dsp_core/adau_boot_tests.cpp
   dsp_core/adau_registers_tests.cpp
   dsp_core/audio_controls_tests.cpp
@@ -1489,7 +1490,6 @@ add_library(radio_shell_logic
   ../components/radio_shell/src/radio_task.cpp
   ../components/radio_shell/src/radio_delay.cpp
   ../components/radio_shell/src/store_flash_reader.cpp
-  ../components/radio_shell/src/epoch_spi_device.cpp
   ../components/radio_shell/src/radio_parts_board.cpp
   ../components/radio_shell/src/radio_stack.cpp
   ../components/radio_shell/src/nvs_af_settings_store.cpp
@@ -2630,7 +2630,7 @@ target_link_libraries(radio_health_bridge_tests PRIVATE radio_health
   GTest::gtest_main)
 add_test(NAME radio_health_bridge_tests COMMAND radio_health_bridge_tests)
 
-foreach(radio_piece epoch_spi_device radio_stack)
+foreach(radio_piece radio_stack)
   add_executable(${radio_piece}_tests radio_shell/${radio_piece}_tests.cpp)
   target_include_directories(${radio_piece}_tests PRIVATE radio_core
     platform_core boot_shell)
@@ -2914,10 +2914,48 @@ add_test(NAME profile_shell_tests COMMAND profile_shell_tests)
 add_library(diag_board
   ../components/diag_board/src/analog_gate_check.cpp
   ../components/diag_board/src/battery_check.cpp
-  ../components/diag_board/src/charger_observers.cpp)
+  ../components/diag_board/src/charger_observers.cpp
+  ../components/diag_board/src/bus_error_detail.cpp
+  ../components/diag_board/src/hex_reading.cpp
+  ../components/diag_board/src/charger_check.cpp
+  ../components/diag_board/src/gauge_check.cpp
+  ../components/diag_board/src/flash_u3_check.cpp
+  ../components/diag_board/src/eui64_check.cpp
+  ../components/diag_board/src/identity_probe.cpp)
 target_include_directories(diag_board PUBLIC
   ../components/diag_board/include)
-target_link_libraries(diag_board PUBLIC diag_core power_core)
+target_link_libraries(diag_board PUBLIC diag_core power_core storage_core)
+
+add_executable(charger_check_tests diag_board/charger_check_tests.cpp)
+target_include_directories(charger_check_tests PRIVATE diag_core)
+target_link_libraries(charger_check_tests PRIVATE diag_board
+  GTest::gtest_main)
+add_test(NAME charger_check_tests COMMAND charger_check_tests)
+
+add_executable(gauge_check_tests diag_board/gauge_check_tests.cpp)
+target_include_directories(gauge_check_tests PRIVATE diag_core)
+target_link_libraries(gauge_check_tests PRIVATE diag_board GTest::gtest_main)
+add_test(NAME gauge_check_tests COMMAND gauge_check_tests)
+
+add_executable(flash_u3_check_tests diag_board/flash_u3_check_tests.cpp)
+target_include_directories(flash_u3_check_tests PRIVATE diag_core)
+target_link_libraries(flash_u3_check_tests PRIVATE diag_board
+  GTest::gtest_main)
+add_test(NAME flash_u3_check_tests COMMAND flash_u3_check_tests)
+
+add_executable(eui64_check_tests diag_board/eui64_check_tests.cpp)
+target_include_directories(eui64_check_tests PRIVATE diag_core storage_core
+  platform_core)
+target_link_libraries(eui64_check_tests PRIVATE diag_board
+  GTest::gtest_main)
+add_test(NAME eui64_check_tests COMMAND eui64_check_tests)
+
+add_executable(identity_probe_tests diag_board/identity_probe_tests.cpp)
+target_include_directories(identity_probe_tests PRIVATE diag_core
+  storage_core platform_core)
+target_link_libraries(identity_probe_tests PRIVATE diag_board
+  GTest::gtest_main)
+add_test(NAME identity_probe_tests COMMAND identity_probe_tests)
 
 add_executable(reading_cell_tests diag_core/reading_cell_tests.cpp)
 target_link_libraries(reading_cell_tests PRIVATE diag_core GTest::gtest_main)
@@ -3164,6 +3202,43 @@ add_executable(ram_confirm_consent_tests boot_core/ram_confirm_consent_tests.cpp
 target_link_libraries(ram_confirm_consent_tests
   PRIVATE boot_core GTest::gtest_main)
 add_test(NAME ram_confirm_consent_tests COMMAND ram_confirm_consent_tests)
+
+# ---- dsp_shell: the DSP task on the board (5.11n) ----
+add_library(dsp_shell_logic
+  ../components/dsp_shell/src/dsp_task_plan.cpp
+  ../components/dsp_shell/src/dsp_periodic.cpp
+  ../components/dsp_shell/src/dsp_clock_adapter.cpp
+  ../components/dsp_shell/src/idf_dsp_delay.cpp)
+target_include_directories(dsp_shell_logic PUBLIC
+  ../components/dsp_shell/include)
+target_link_libraries(dsp_shell_logic PUBLIC dsp_core boot_shell_logic
+  radio_shell_logic)
+
+add_executable(dsp_shell_tests
+  dsp_shell/absent_board_options_tests.cpp
+  dsp_shell/idle_dsp_job_tests.cpp
+  dsp_shell/dsp_task_plan_tests.cpp
+  dsp_shell/dsp_periodic_tests.cpp
+  dsp_shell/dsp_clock_adapter_tests.cpp
+  dsp_shell/idf_dsp_delay_tests.cpp)
+target_include_directories(dsp_shell_tests PRIVATE
+  ${CMAKE_CURRENT_SOURCE_DIR})
+target_compile_definitions(dsp_shell_tests PRIVATE
+  DSP_PROGRAM_V5_PATH="${DSP_PROGRAM_V5}")
+target_link_libraries(dsp_shell_tests PRIVATE dsp_shell_logic platform_core
+  boot_shell_fakes
+  GTest::gtest_main)
+add_test(NAME dsp_shell_tests COMMAND dsp_shell_tests)
+# ---- platform_core: the single owner of the audio SPI host (C2) ----
+target_sources(platform_core PRIVATE
+  ../components/platform_core/src/spi_session.cpp
+  ../components/platform_core/src/shared_spi_bus.cpp)
+foreach(spi_test shared_spi_bus shared_spi_bus_race)
+  add_executable(${spi_test}_tests platform_core/${spi_test}_tests.cpp)
+  target_link_libraries(${spi_test}_tests PRIVATE platform_core
+    GTest::gtest_main Threads::Threads)
+  add_test(NAME ${spi_test}_tests COMMAND ${spi_test}_tests)
+endforeach()
 
 add_executable(msc_group_tests radio_core/msc_group_tests.cpp)
 target_link_libraries(msc_group_tests PRIVATE radio_core GTest::gtest_main)
