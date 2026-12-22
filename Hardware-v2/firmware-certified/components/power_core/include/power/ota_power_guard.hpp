@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2EC5-965E-D6B8-D1CD
+// uses-cert: stamp-file GOLD 9547-630A-CBFC-FE78
 /// @file
 /// Power rules of an OTA: low transmit power and analog domain off.
 #pragma once
@@ -10,6 +10,14 @@
 #include "power/radio_power.hpp"
 
 namespace power {
+
+/// Whether an OTA is in progress.
+enum class OtaSession : std::uint8_t {
+    /// No OTA.
+    Idle,
+    /// Begun and not yet ended.
+    Running,
+};
 
 /// What the guard acts on. All of it outlives the guard.
 // uses-cert: stamp GOLD CE80-996A-E564-7B7C
@@ -23,7 +31,7 @@ struct OtaPowerParts {
 /// Brackets one OTA: begin, then succeeded or failed. The guard never
 /// switches the analog domain on: after a failed OTA only a new command of
 /// a person does.
-// uses-cert: stamp GOLD EA48-D90E-2936-8625
+// uses-cert: stamp GOLD 09A8-23EF-F325-7A12
 class OtaPowerGuard {
 public:
     /// Takes the parts without touching them.
@@ -45,15 +53,15 @@ public:
     /// Ends a failed OTA: unlocks the gate and restores the normal transmit
     /// power. The analog domain stays off. Without an OTA in progress it
     /// fails with BadArgument and does nothing.
-    [[nodiscard]] platform::PlatformStatus failed(std::uint32_t nowMs);
+    [[nodiscard]] platform::PlatformStatus failed();
 
     /// True while the analog domain is off because of an OTA, for health.
     [[nodiscard]] bool analogOffByOta() const noexcept;
 
 private:
     OtaPowerParts parts_;
-    /// True between begin and the end of the OTA.
-    bool active_{false};
+    /// Running between begin and the end of the OTA.
+    OtaSession session_{OtaSession::Idle};
 };
 
 }  // namespace power

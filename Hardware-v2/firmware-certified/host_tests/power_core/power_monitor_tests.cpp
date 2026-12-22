@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9395-25A8-F288-DA41
+// uses-cert: stamp-file GOLD 1786-6469-BC37-A1AB
 /// @file
 /// Host tests of the periodic power status.
 
@@ -40,10 +40,10 @@ struct FakeBoard {
 };
 
 /// A monitor over a fake charger, gauge and alert line.
-// uses-cert: stamp GOLD CC6E-6651-1175-AE42
+// uses-cert: stamp GOLD 3472-7BE1-A472-2C76
 struct MonitorRig : FakeBoard {
-    // uses-cert: stamp GOLD B6E2-D9DA-18F0-27AB
-    MonitorRig() { pin.setInputLevel(1); }
+    // uses-cert: stamp GOLD DB84-BB0E-957C-491E
+    MonitorRig() { pin.setInputLevel(core::PinLevel::High); }
 
     /// Puts a MAX17048 on the bus.
     // uses-cert: stamp GOLD 59D4-C605-8545-83B8
@@ -168,12 +168,12 @@ TEST(PowerMonitor, RepeatsTheErrorOfTheLastReadWithinThePeriod)
     EXPECT_FALSE(rig.monitor.poll(kStartMs + 1));
 }
 
-// uses-cert: stamp GOLD F6BB-BFAF-B6C0-6E93
+// uses-cert: stamp GOLD 1D29-1122-464D-066A
 TEST(PowerMonitor, DebouncesTheAlertOnEveryPoll)
 {
     MonitorRig rig;
     ASSERT_TRUE(rig.monitor.poll(kStartMs).has_value());
-    rig.pin.setInputLevel(0);
+    rig.pin.setInputLevel(core::PinLevel::Low);
     ASSERT_TRUE(rig.monitor.poll(kStartMs + 1).has_value());
     ASSERT_TRUE(rig.monitor.poll(
         kStartMs + 1 + power::kAlertDebounceMs).has_value());

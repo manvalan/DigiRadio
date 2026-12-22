@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CF81-EB65-5CDA-3F42
+// uses-cert: stamp-file GOLD 615A-992E-C062-5F39
 /// @file
 /// Command registry: which command may arrive over which channel.
 #pragma once
@@ -67,7 +67,7 @@ enum class Channel : std::uint8_t {
 };
 
 /// Answer of the registry: the command is either run or refused.
-enum class Verdict {
+enum class Verdict : std::uint8_t {
     /// The command may run on this channel.
     Allowed,
     /// The command is refused on this channel.
@@ -97,22 +97,52 @@ enum class SideEffect : std::uint8_t {
     AnalogPower,
 };
 
-/// One bit per channel, set when the channel admits the command.
-using ChannelMask = std::uint8_t;
+/// The set of channels that admit a command.
+// uses-cert: stamp GOLD 03E1-6F8A-62E4-B727
+class ChannelMask {
+public:
+    /// The set that holds this channel only.
+    // uses-cert: stamp GOLD 3EEE-EEDE-FF60-547E
+    constexpr explicit ChannelMask(Channel channel) noexcept
+        : bits_(bitOf(channel))
+    {
+    }
 
-/// Bit of one channel inside a ChannelMask.
-// uses-cert: stamp GOLD 58B8-AB60-6597-2FDE
-constexpr ChannelMask bitOf(Channel channel)
-{
-    return static_cast<ChannelMask>(1U << static_cast<std::uint8_t>(channel));
-}
+    /// The same set with one more channel.
+    // uses-cert: stamp GOLD 3490-CB10-C38B-CF6C
+    [[nodiscard]] constexpr ChannelMask with(Channel channel) const noexcept
+    {
+        ChannelMask wider{*this};
+        wider.bits_ |= bitOf(channel);
+        return wider;
+    }
+
+    /// True when the set holds the channel.
+    // uses-cert: stamp GOLD BDBD-2209-0593-D0C6
+    [[nodiscard]] constexpr bool contains(Channel channel) const noexcept
+    {
+        return (bits_ & bitOf(channel)) != 0;
+    }
+
+private:
+    /// Bit of one channel.
+    // uses-cert: stamp GOLD D7CB-6FE0-4B41-9C0C
+    [[nodiscard]] static constexpr std::uint8_t bitOf(
+        Channel channel) noexcept
+    {
+        return static_cast<std::uint8_t>(
+            1U << static_cast<std::uint8_t>(channel));
+    }
+
+    std::uint8_t bits_;
+};
 
 /// Mask of the channels that admit every command.
 constexpr ChannelMask kBothChannels =
-    bitOf(Channel::Http) | bitOf(Channel::Ble);
+    ChannelMask{Channel::Http}.with(Channel::Ble);
 
 /// Mask of the channel that admits the command over HTTP only.
-constexpr ChannelMask kHttpOnly = bitOf(Channel::Http);
+constexpr ChannelMask kHttpOnly{Channel::Http};
 
 /// One row of the rule table: a command and the channels that admit it.
 // uses-cert: stamp GOLD FFF3-3490-8E42-9659
@@ -164,11 +194,11 @@ constexpr std::optional<CommandRule> findRule(CommandId id)
 
 /// Decides whether the channel may run the command. An unknown command is
 /// refused on every channel, so a missing row can never open a channel.
-// uses-cert: stamp GOLD 6DE0-D06A-B2FF-D242
+// uses-cert: stamp GOLD B11D-8202-05CD-7059
 constexpr Verdict allows(CommandId id, Channel channel)
 {
     const std::optional<CommandRule> rule = findRule(id);
-    if (!rule || (rule->allowed & bitOf(channel)) == 0) {
+    if (!rule || !rule->allowed.contains(channel)) {
         return Verdict::Denied;
     }
     return Verdict::Allowed;

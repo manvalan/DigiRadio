@@ -614,6 +614,7 @@ add_library(platform_core
   ../components/platform_core/src/platform_core.cpp)
 target_include_directories(platform_core PUBLIC
   ../components/platform_core/include)
+target_link_libraries(platform_core PUBLIC core)
 
 add_executable(board_constants_tests platform_core/board_constants_tests.cpp)
 target_link_libraries(board_constants_tests PRIVATE platform_core
@@ -640,7 +641,8 @@ add_test(NAME uart_tests COMMAND uart_tests)
 target_sources(platform_core PRIVATE
   ../components/platform_core/src/power_rails.cpp
   ../components/platform_core/src/analog_gate.cpp
-  ../components/platform_core/src/gate_record.cpp)
+  ../components/platform_core/src/gate_record.cpp
+  ../components/platform_core/src/analog_pins.cpp)
 
 add_executable(explicit_command_tests
   platform_core/explicit_command_tests.cpp)
@@ -835,7 +837,7 @@ add_library(power_core
   ../components/power_core/src/analog_auto_policy.cpp)
 target_include_directories(power_core PUBLIC
   ../components/power_core/include)
-target_link_libraries(power_core PUBLIC platform_core)
+target_link_libraries(power_core PUBLIC platform_core boot_core)
 
 add_executable(bq25896_registers_tests
   power_core/bq25896_registers_tests.cpp)
@@ -1358,7 +1360,8 @@ add_library(svc_playback
   ../components/services/src/last_station_memory.cpp
   ../components/services/src/playback_resume.cpp)
 target_include_directories(svc_playback PUBLIC ../components/services/include)
-target_link_libraries(svc_playback PUBLIC svc_stations svc_stored_volume)
+target_link_libraries(svc_playback PUBLIC svc_stations svc_stored_volume
+  core)
 
 add_executable(playback_state_tests services/playback_state_tests.cpp)
 target_link_libraries(playback_state_tests PRIVATE svc_playback

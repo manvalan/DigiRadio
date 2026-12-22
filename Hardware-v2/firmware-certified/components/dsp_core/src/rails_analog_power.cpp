@@ -1,10 +1,11 @@
-// uses-cert: stamp-file GOLD A77A-B9EC-6766-50A0
+// uses-cert: stamp-file GOLD 1447-538B-BD84-D39E
 /// @file
 /// State of the analog supply, read from the board power rails.
 
 #include "dsp/rails_analog_power.hpp"
 
-#include <cstdint>
+#include "core/point.hpp"
+#include "core/quantity.hpp"
 
 namespace dsp {
 
@@ -15,13 +16,12 @@ RailsAnalogPower::RailsAnalogPower(const platform::PowerRails& rails,
 {
 }
 
-// uses-cert: stamp GOLD E1DF-72E7-495E-5CAB
+// uses-cert: stamp GOLD C756-A472-835A-A789
 bool RailsAnalogPower::analogOn() const
 {
-    // The rails count 32-bit milliseconds that wrap.
-    const auto nowMs = static_cast<std::uint32_t>(
-        clock_.now().sinceBoot().count());
-    return rails_.analogEnabled() && rails_.settled(nowMs);
+    const core::Instant<core::ms> now{
+        core::fromChrono<core::ms>(clock_.now().sinceBoot())};
+    return rails_.settled(now);
 }
 
 }  // namespace dsp

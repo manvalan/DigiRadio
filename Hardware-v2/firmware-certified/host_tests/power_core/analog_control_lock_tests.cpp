@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 34C8-0B80-27D8-3D24
+// uses-cert: stamp-file GOLD 8A9E-722D-4F42-EEA6
 /// @file
 /// Host test of the lock of the analog control: a boot preset already past
 /// its check never powers the domain after a person switched it off.
@@ -22,7 +22,7 @@ namespace {
 
 using platform_test::FakeGpioPin;
 using power_test::kSafetyTimeout;
-using power_test::kStartMs;
+using power_test::kStart;
 
 /// Stops one task just before it locks a mutex that lies inside an object,
 /// until another task lets it go on.
@@ -115,13 +115,13 @@ platform::ExplicitCommand presetCommand()
 
 /// A boot preset on its own task, stopped after its check of the latch and
 /// before the gate takes its lock.
-// uses-cert: stamp GOLD AEA9-9F9D-4EDF-0F6F
+// uses-cert: stamp GOLD D685-F858-38E8-DC8D
 struct HeldPreset {
-    // uses-cert: stamp GOLD 545B-0608-B827-6F6C
+    // uses-cert: stamp GOLD C1AA-DA56-83FD-B1C9
     explicit HeldPreset(LockRig& rig)
         : step{rig.domain.gate}, task{[this, &rig] {
               EXPECT_EQ(pthread_setspecific(kDoorstepSlot, &step), 0);
-              EXPECT_TRUE(rig.control.turnOn(presetCommand(), kStartMs)
+              EXPECT_TRUE(rig.control.turnOn(presetCommand(), kStart)
                               .has_value());
           }}
     {
@@ -157,14 +157,14 @@ struct PersonOff {
 };
 
 /// Checks that the domain is off, every pin floats and the preset is over.
-// uses-cert: stamp GOLD 9F6B-AAA1-5223-3707
+// uses-cert: stamp GOLD DAA7-9231-87A1-340C
 void expectOffForGood(const LockRig& rig)
 {
     for (const FakeGpioPin& pin : rig.domain.analog.pins) {
         EXPECT_EQ(pin.state(), FakeGpioPin::PinState::HighZ);
     }
     EXPECT_FALSE(rig.domain.rails.analogEnabled());
-    EXPECT_EQ(rig.domain.enable.outputLevel(), 0);
+    EXPECT_EQ(rig.domain.enable.outputLevel(), core::PinLevel::Low);
     EXPECT_TRUE(rig.preset.spent());
 }
 

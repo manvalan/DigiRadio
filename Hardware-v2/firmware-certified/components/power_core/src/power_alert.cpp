@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D382-7D9D-60B6-DA72
+// uses-cert: stamp-file GOLD 3646-A512-9561-95BF
 /// @file
 /// Debounce of the PWR_ALERT line.
 #include "power/power_alert.hpp"
@@ -7,13 +7,13 @@
 
 namespace power {
 
-// uses-cert: stamp GOLD A2E4-C932-CB44-5B1F
+// uses-cert: stamp GOLD 3014-FB9B-8A54-7FE1
 void PowerAlert::sample(std::uint32_t nowMs)
 {
     const auto level = alertPin_.readLevel();
     if (!level.has_value()) {
         restart(AlertState::Unknown);
-    } else if (*level != 0) {
+    } else if (*level != core::PinLevel::Low) {
         restart(AlertState::Idle);
     } else {
         holdLow(nowMs);

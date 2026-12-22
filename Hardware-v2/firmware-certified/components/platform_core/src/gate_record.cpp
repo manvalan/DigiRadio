@@ -1,61 +1,64 @@
-// uses-cert: stamp-file GOLD DE22-5F00-5782-348F
+// uses-cert: stamp-file GOLD D761-1B5B-CE55-4E06
 /// @file
 /// Bookkeeping of the analog gate.
 #include "platform/gate_record.hpp"
 
 namespace platform {
 
-// uses-cert: stamp GOLD 7147-7A60-AD8F-0020
+// uses-cert: stamp GOLD CDE7-9576-CD78-1EF8
 void GateRecord::withdrawPins() noexcept
 {
-    pinsWithdrawn_ = true;
+    grant_ = PinGrant::Withdrawn;
 }
 
-// uses-cert: stamp GOLD AD42-6083-3190-DA84
+// uses-cert: stamp GOLD A2A2-46E4-3746-0061
 bool GateRecord::pinsWithdrawn() const noexcept
 {
-    return pinsWithdrawn_;
+    return grant_ == PinGrant::Withdrawn;
 }
 
-// uses-cert: stamp GOLD 64B0-8F3E-C0C5-2B62
+// uses-cert: stamp GOLD CF24-621D-8E47-1CA2
 void GateRecord::notePoweredOn(PowerChange change) noexcept
 {
-    cutByOta_ = false;
+    cut_ = OtaCut::None;
     if (change == PowerChange::PoweredOn) {
-        ++powerCycles_;
+        // Only the gate writes, one command at a time.
+        powerEpoch_ = powerEpoch_.load().next();
     }
-    pinsWithdrawn_ = false;
+    grant_ = PinGrant::Granted;
 }
 
-// uses-cert: stamp GOLD CB2D-716C-8C24-D19E
+// uses-cert: stamp GOLD 76F8-4FDE-3621-E10D
 void GateRecord::lockForOta(const PowerRails& rails) noexcept
 {
-    otaLocked_ = true;
-    cutByOta_ = cutByOta_ || rails.analogEnabled();
+    ota_ = OtaLock::Locked;
+    if (rails.analogEnabled()) {
+        cut_ = OtaCut::Cut;
+    }
 }
 
-// uses-cert: stamp GOLD 9C67-4108-CDE3-9820
+// uses-cert: stamp GOLD 53CA-8B6E-A244-1B1C
 void GateRecord::unlockAfterOta() noexcept
 {
-    otaLocked_ = false;
+    ota_ = OtaLock::Open;
 }
 
-// uses-cert: stamp GOLD 3C92-CE7E-8FD7-9BA9
+// uses-cert: stamp GOLD E51A-40EC-FEC1-C295
 bool GateRecord::otaLocked() const noexcept
 {
-    return otaLocked_;
+    return ota_ == OtaLock::Locked;
 }
 
-// uses-cert: stamp GOLD 4526-7CEF-CFD9-BBF0
+// uses-cert: stamp GOLD 1924-0535-7F80-7210
 bool GateRecord::heldOffByOta() const noexcept
 {
-    return otaLocked_ || cutByOta_;
+    return ota_ == OtaLock::Locked || cut_ == OtaCut::Cut;
 }
 
-// uses-cert: stamp GOLD CE42-B4C0-943F-0643
-std::uint32_t GateRecord::powerCycles() const noexcept
+// uses-cert: stamp GOLD 9913-652A-FDD3-263F
+core::PowerEpoch GateRecord::powerEpoch() const noexcept
 {
-    return powerCycles_;
+    return powerEpoch_;
 }
 
 }  // namespace platform

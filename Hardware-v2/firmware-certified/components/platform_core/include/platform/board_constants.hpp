@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A00D-6F72-B9B5-4BBC
+// uses-cert: stamp-file GOLD 7924-CC35-254B-E1EA
 /// @file
 /// Pin numbers, bus addresses and probe limits of the DigiRadio v2 board.
 /// This file holds values only, so that every number has one name.
@@ -8,85 +8,88 @@
 #include <cstddef>
 #include <cstdint>
 
+#include "core/gpio_number.hpp"
+#include "core/quantity.hpp"
+
 namespace platform {
 
 // Analog section power enable and the SPI bus shared by the radio chips.
 
 /// GPIO that enables the analog section of the board.
-constexpr std::uint8_t kPinEnableAnalog = 19;
+constexpr core::GpioNumber kPinEnableAnalog = core::GpioNumber::fixed(19);
 /// GPIO of the SPI clock.
-constexpr std::uint8_t kPinSpiSclk = 1;
+constexpr core::GpioNumber kPinSpiSclk = core::GpioNumber::fixed(1);
 /// GPIO of the SPI data line toward the chips.
-constexpr std::uint8_t kPinSpiMosi = 2;
+constexpr core::GpioNumber kPinSpiMosi = core::GpioNumber::fixed(2);
 /// GPIO of the SPI data line from the chips.
-constexpr std::uint8_t kPinSpiMiso = 3;
+constexpr core::GpioNumber kPinSpiMiso = core::GpioNumber::fixed(3);
 
 // Si4684 radio tuner control lines.
 
 /// GPIO of the chip select of the Si4684 tuner.
-constexpr std::uint8_t kPinSi4684Cs = 21;
+constexpr core::GpioNumber kPinSi4684Cs = core::GpioNumber::fixed(21);
 /// GPIO of the reset line of the Si4684 tuner.
-constexpr std::uint8_t kPinSi4684Rstb = 15;
+constexpr core::GpioNumber kPinSi4684Rstb = core::GpioNumber::fixed(15);
 /// GPIO of the interrupt line of the Si4684 tuner.
-constexpr std::uint8_t kPinSi4684Intb = 16;
+constexpr core::GpioNumber kPinSi4684Intb = core::GpioNumber::fixed(16);
 /// GPIO that selects the boot mode of the Si4684 tuner.
-constexpr std::uint8_t kPinSi4684Smode = 17;
+constexpr core::GpioNumber kPinSi4684Smode = core::GpioNumber::fixed(17);
 
 // ADAU audio codec control lines.
 
 /// GPIO of the chip select of the ADAU codec.
-constexpr std::uint8_t kPinAdauCs = 20;
+constexpr core::GpioNumber kPinAdauCs = core::GpioNumber::fixed(20);
 /// GPIO of the reset line of the ADAU codec.
-constexpr std::uint8_t kPinAdauReset = 14;
+constexpr core::GpioNumber kPinAdauReset = core::GpioNumber::fixed(14);
 /// GPIO that selects the self-boot mode of the ADAU codec.
-constexpr std::uint8_t kPinAdauSelfBoot = 22;
+constexpr core::GpioNumber kPinAdauSelfBoot = core::GpioNumber::fixed(22);
 
 // I2C bus and the power-management devices on it.
 
 /// GPIO of the I2C clock.
-constexpr std::uint8_t kPinI2cScl = 50;
+constexpr core::GpioNumber kPinI2cScl = core::GpioNumber::fixed(50);
 /// GPIO of the I2C data line.
-constexpr std::uint8_t kPinI2cSda = 51;
+constexpr core::GpioNumber kPinI2cSda = core::GpioNumber::fixed(51);
 /// GPIO that the power-management devices pull to signal an alert.
-constexpr std::uint8_t kPinPowerAlert = 7;
+constexpr core::GpioNumber kPinPowerAlert = core::GpioNumber::fixed(7);
 
 // I2S audio bus.
 
 /// GPIO of the I2S bit clock.
-constexpr std::uint8_t kPinI2sBclk = 46;
+constexpr core::GpioNumber kPinI2sBclk = core::GpioNumber::fixed(46);
 /// GPIO of the I2S word select.
-constexpr std::uint8_t kPinI2sWs = 47;
+constexpr core::GpioNumber kPinI2sWs = core::GpioNumber::fixed(47);
 /// GPIO of the I2S data toward the codec.
-constexpr std::uint8_t kPinI2sDout = 48;
+constexpr core::GpioNumber kPinI2sDout = core::GpioNumber::fixed(48);
 /// GPIO of the I2S data from the codec.
-constexpr std::uint8_t kPinI2sDin = 42;
+constexpr core::GpioNumber kPinI2sDin = core::GpioNumber::fixed(42);
 
 // Bluetooth module control lines and UART.
 
 /// GPIO of the UART receive line to the Bluetooth module.
-constexpr std::uint8_t kPinBtUartRx = 10;
+constexpr core::GpioNumber kPinBtUartRx = core::GpioNumber::fixed(10);
 /// GPIO of the UART transmit line to the Bluetooth module.
-constexpr std::uint8_t kPinBtUartTx = 11;
+constexpr core::GpioNumber kPinBtUartTx = core::GpioNumber::fixed(11);
 /// GPIO of the system control line of the Bluetooth module.
-constexpr std::uint8_t kPinBtSysCtrl = 12;
+constexpr core::GpioNumber kPinBtSysCtrl = core::GpioNumber::fixed(12);
 /// GPIO of the reset line of the Bluetooth module.
-constexpr std::uint8_t kPinBtReset = 13;
+constexpr core::GpioNumber kPinBtReset = core::GpioNumber::fixed(13);
 
 // External flash.
 
 /// GPIO of the chip select of the external flash.
-constexpr std::uint8_t kPinExtFlashCs = 52;
+constexpr core::GpioNumber kPinExtFlashCs = core::GpioNumber::fixed(52);
 /// GPIO of the clock of the external flash.
-constexpr std::uint8_t kPinExtFlashSclk = 53;
+constexpr core::GpioNumber kPinExtFlashSclk = core::GpioNumber::fixed(53);
 /// GPIO of the data line toward the external flash.
-constexpr std::uint8_t kPinExtFlashMosi = 54;
+constexpr core::GpioNumber kPinExtFlashMosi = core::GpioNumber::fixed(54);
 /// GPIO of the data line from the external flash.
-constexpr std::uint8_t kPinExtFlashMiso = 55;
+constexpr core::GpioNumber kPinExtFlashMiso = core::GpioNumber::fixed(55);
 
 // User input.
 
 /// GPIO of the BOOT button, read during the recovery window.
-constexpr std::uint8_t kPinBootButton = 61;
+constexpr core::GpioNumber kPinBootButton = core::GpioNumber::fixed(61);
 
 // I2C device addresses on the board.
 
@@ -102,33 +105,25 @@ constexpr std::uint8_t kAddrBq25896 = 0x6B;
 // analog section or the recovery button.
 
 /// Pins a probe may drive, in ascending order.
-inline constexpr std::array<std::uint8_t, 26> kProbeAllowedPins{
-    1,  2,  3,  7,  10, 11, 12, 13, 14, 15, 16, 17, 20, 21,
-    22, 37, 42, 46, 47, 48, 50, 51, 52, 53, 54, 55};
-
-/// Shortest time, in seconds, that one probe may last.
-constexpr std::uint32_t kProbeMinSeconds = 1;
-
-/// Longest time, in seconds, that one probe may last.
-constexpr std::uint32_t kProbeMaxSeconds = 300;
+inline constexpr std::array<core::GpioNumber, 26> kProbeAllowedPins{
+    kPinSpiSclk, kPinSpiMosi, kPinSpiMiso, kPinPowerAlert, kPinBtUartRx,
+    kPinBtUartTx, kPinBtSysCtrl, kPinBtReset, kPinAdauReset, kPinSi4684Rstb,
+    kPinSi4684Intb, kPinSi4684Smode, kPinAdauCs, kPinSi4684Cs,
+    kPinAdauSelfBoot, core::GpioNumber::fixed(37), kPinI2sDin, kPinI2sBclk,
+    kPinI2sWs, kPinI2sDout, kPinI2cScl, kPinI2cSda, kPinExtFlashCs,
+    kPinExtFlashSclk, kPinExtFlashMosi, kPinExtFlashMiso};
 
 // Analog power domain: the pins wired to the chips it powers, and its
 // settle time.
 
-/// Milliseconds after ENABLE_ANALOG goes high before the analog pins may be
-/// driven.
-constexpr std::uint32_t kAnalogSettleMs = 100;
-
-/// Elapsed time, in milliseconds, from which a difference of two clock
-/// readings means the later one was taken before power-on: half the range
-/// of the 32-bit clock.
-constexpr std::uint32_t kAnalogBeforePowerOnMs = 0x80000000U;
+/// Time after ENABLE_ANALOG goes high before the analog pins may be driven.
+constexpr core::Delay<core::ms> kAnalogSettle{100};
 
 /// Number of ESP32 pins the schematic wires to the analog domain.
 constexpr std::size_t kAnalogDomainPinCount = 18;
 
 /// ESP32 pins wired to the analog domain. They must float while it is off.
-inline constexpr std::array<std::uint8_t, 18> kAnalogDomainPins{
+inline constexpr std::array<core::GpioNumber, 18> kAnalogDomainPins{
     kPinSpiSclk,      kPinSpiMosi,    kPinSpiMiso,      kPinBtUartRx,
     kPinBtUartTx,     kPinBtSysCtrl,  kPinBtReset,      kPinAdauReset,
     kPinSi4684Rstb,   kPinSi4684Intb, kPinSi4684Smode,  kPinAdauCs,
