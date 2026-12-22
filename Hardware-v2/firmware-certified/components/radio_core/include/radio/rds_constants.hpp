@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 86EC-4E8B-08E0-350A
+// uses-cert: stamp-file GOLD BA73-7BF4-2075-BF1B
 /// @file
 /// Numbers of the RDS element. Nothing else in it holds a number.
 #pragma once
@@ -56,5 +56,16 @@ inline constexpr unsigned kRdsBleTopShift = 6;
 
 /// Where the group type and version sit in block B.
 inline constexpr unsigned kRdsGroupCodeShift = 11;
+
+}  // namespace radio
+
+namespace radio {
+
+/// Programme types, 0 to 31.
+inline constexpr std::uint8_t kProgrammeTypes = 32;
+
+/// Where PTY sits in block B (IEC 62106).
+inline constexpr unsigned kRdsPtyShift = 5;
+inline constexpr unsigned kRdsPtyMask = 0x1F;
 
 }  // namespace radio

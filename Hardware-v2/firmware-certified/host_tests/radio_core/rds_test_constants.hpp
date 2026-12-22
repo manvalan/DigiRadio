@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6C88-870F-B006-D5CA
+// uses-cert: stamp-file GOLD 7BFC-1D01-9D7B-9F60
 /// @file
 /// Numbers of the RDS tests.
 #pragma once
@@ -56,5 +56,25 @@ inline constexpr std::array<std::uint8_t, 2> kRdsStatusAck = {0x34, 0x01};
 
 /// More groups than the FIFO holds.
 inline constexpr std::uint8_t kBeyondFifo = 26;
+
+}  // namespace radio_test
+
+namespace radio_test {
+
+/// Two PI codes.
+inline constexpr std::uint16_t kPi = 0x5204;
+inline constexpr std::uint16_t kOtherPi = 0x5205;
+
+/// Block B of group 0A with PTY 10 and with PTY 15.
+inline constexpr std::uint16_t kPtyTenBlock = 0x0140;
+inline constexpr std::uint16_t kPtyFifteenBlock = 0x01E0;
+inline constexpr std::uint8_t kPtyTen = 10;
+
+/// Past the last programme type.
+inline constexpr std::uint8_t kBeyondPty = 32;
+
+/// Error bytes of block A: 1 and 2 corrected bits fields.
+inline constexpr std::uint8_t kBleACorrected = 0x40;
+inline constexpr std::uint8_t kBleAHeavy = 0x80;
 
 }  // namespace radio_test
