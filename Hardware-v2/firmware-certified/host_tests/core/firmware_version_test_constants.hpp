@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6ABA-BC96-EECA-E108
+// uses-cert: stamp-file GOLD A251-C291-752E-41C0
 /// @file
 /// Values used only by the tests of the firmware version.
 #pragma once
@@ -28,10 +28,10 @@ constexpr std::string_view kLargestText = "65535.65535.65535";
 constexpr std::uint16_t kLargestPart = 65535;
 
 /// Texts that are not three numbers separated by dots.
-constexpr std::array<std::string_view, 16> kMalformedTexts{
+constexpr std::array<std::string_view, 18> kMalformedTexts{
     "",       "1",      "1.2",    "1.2.3.4", "a.b.c",   "1..3",
     "+1.2.3", "-1.2.3", "1.-2.3", "1.2.+3",  "1.2.3a",  " 1.2.3",
-    "1.2.3 ", ".2.3",   "1.2.",   "v1.2.3"};
+    "1.2.3 ", ".2.3",   "1.2.",   "v1.2.3", "01.2.3", "1.2.00"};
 
 /// Texts with a number one over the largest, in each place.
 constexpr std::array<std::string_view, 3> kTooLargeTexts{

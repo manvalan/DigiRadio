@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C18C-63FF-4CB6-CD7E
+// uses-cert: stamp-file GOLD 2E15-86EF-A798-C52B
 /// @file
 /// Host tests of the password endpoint: who may set or change the
 /// maintenance password over Wi-Fi, and what the board answers.
@@ -12,6 +12,7 @@
 #include "password_body.hpp"
 #include "password_test_constants.hpp"
 #include "password_endpoint_rig.hpp"
+#include "../instant_at.hpp"
 
 namespace {
 
@@ -113,13 +114,13 @@ TEST(BlePasswordEndpoint, RepeatedFailuresMakeTheClientWait)
 }
 
 /// Once the wait has passed, the right current password is accepted.
-// uses-cert: stamp GOLD 0D87-12B5-4A2B-CED4
+// uses-cert: stamp GOLD CCE2-16C7-79B8-10B9
 TEST(BlePasswordEndpoint, TheWaitEnds)
 {
     PasswordRig rig;
     rig.installPassword(kFirst);
     sendWrongCurrent(rig, ble_maint::kBleFailuresBeforeWait);
-    rig.time.clock.setMs(ble_maint::kBleBaseWaitMs);
+    rig.time.clock.setUptime(ble_maint::kBleBaseWait);
 
     const auto response = rig.post(bothBody(kSecond, kFirst));
 
@@ -127,7 +128,7 @@ TEST(BlePasswordEndpoint, TheWaitEnds)
 }
 
 /// A success forgets the failures: the tolerance starts over.
-// uses-cert: stamp GOLD 0E4E-0C73-31AC-327C
+// uses-cert: stamp GOLD A529-12D6-747D-168C
 TEST(BlePasswordEndpoint, SuccessClearsTheFailures)
 {
     PasswordRig rig;
@@ -137,7 +138,8 @@ TEST(BlePasswordEndpoint, SuccessClearsTheFailures)
 
     sendWrongCurrent(rig, ble_maint::kBleFailuresBeforeWait - 1);
 
-    EXPECT_EQ(rig.guard.waitMs(0), 0U);
+    EXPECT_EQ(rig.guard.remainingWait(test_time::at(core::Delay<core::ms>{0})),
+              core::Delay<core::ms>{0});
 }
 
 /// A password that breaks the rules, or a body that is not a request, is a
@@ -211,15 +213,15 @@ TEST(BlePasswordEndpoint, CorruptRecordIsReplacedAfterPowerOn)
 
 /// Outside the window, or after another kind of reset, a corrupt record is a
 /// conflict and nothing is saved.
-// uses-cert: stamp GOLD 9505-8E34-EBF4-737B
+// uses-cert: stamp GOLD 29EA-747B-89D0-4675
 TEST(BlePasswordEndpoint, CorruptRecordIsRefusedWithNobodyAtTheBoard)
 {
     PasswordRig rig;
     rig.store.failLoadWith(ble_maint::StoreError::Corrupt);
-    rig.time.clock.setMs(ble_maint::kRecoveryWindowMs);
+    rig.time.clock.setUptime(ble_maint::kRecoveryWindow);
     EXPECT_EQ(rig.post(newOnlyBody(kFirst)).status, HttpStatus::Conflict);
 
-    rig.time.clock.setMs(0);
+    rig.time.clock.setUptime(core::Delay<core::ms>{0});
     rig.time.resets.setKind(boot::ResetKind::Software);
     EXPECT_EQ(rig.post(newOnlyBody(kFirst)).status, HttpStatus::Conflict);
     EXPECT_EQ(rig.storeLog.saves, 0U);
@@ -257,20 +259,21 @@ TEST(BlePasswordEndpoint, NoAnswerHoldsAPassword)
 
 /// The wait is kept on a clock that does not wrap: past 32 bits of uptime the
 /// client waits the base wait, not days.
-// uses-cert: stamp GOLD 1A84-C17A-E05E-E2E0
+// uses-cert: stamp GOLD CEAE-D24C-72FC-DFDA
 TEST(BlePasswordEndpoint, TheWaitHoldsBeyond32BitsOfUptime)
 {
     PasswordRig rig;
     rig.installPassword(kFirst);
-    rig.time.clock.setMs(ble_maint_test::kBeyond32BitUptimeMs);
+    rig.time.clock.setUptime(ble_maint_test::kBeyond32BitUptime);
     sendWrongCurrent(rig, ble_maint::kBleFailuresBeforeWait);
 
-    rig.time.clock.setMs(ble_maint_test::kBeyond32BitUptimeMs +
-                    ble_maint::kBleBaseWaitMs - 1);
+    rig.time.clock.setUptime(ble_maint_test::kBeyond32BitUptime +
+                    ble_maint::kBleBaseWait -
+                    core::Delay<core::ms>{1});
     EXPECT_EQ(rig.post(bothBody(kSecond, kFirst)).status,
               HttpStatus::TooManyRequests);
-    rig.time.clock.setMs(ble_maint_test::kBeyond32BitUptimeMs +
-                    ble_maint::kBleBaseWaitMs);
+    rig.time.clock.setUptime(ble_maint_test::kBeyond32BitUptime +
+                    ble_maint::kBleBaseWait);
     EXPECT_EQ(rig.post(bothBody(kSecond, kFirst)).status, HttpStatus::Ok);
 }
 

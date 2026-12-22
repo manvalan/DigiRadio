@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A720-37EB-B68B-F268
+// uses-cert: stamp-file GOLD 81E2-3FC7-11FE-01A1
 /// @file
 /// Fields of the health card, in the order the endpoint sends them.
 
@@ -121,11 +121,12 @@ void addWifi(JsonObjectBuilder& json, const HealthReport& report)
 }
 
 /// Writes the uptime and the state of the Wi-Fi and of the HTTP server.
-// uses-cert: stamp GOLD 8C1C-807F-6B55-7FF9
+// uses-cert: stamp GOLD CA6B-1C5E-CD04-792A
 void addConnectivity(JsonObjectBuilder& json, const HealthReport& report)
 {
     const HealthSnapshot& snapshot = report.snapshot;
-    json.addNumber(kJsonUptimeField, snapshot.uptimeMs);
+    json.addNumber(kJsonUptimeField,
+                   snapshot.uptime.fromOrigin().value());
     addWifi(json, report);
     json.addLiteral(kJsonHttpField,
                     snapshot.httpResponding ? kJsonTrue : kJsonFalse);
