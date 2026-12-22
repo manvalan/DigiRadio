@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9DE8-4A3D-CBEE-81EE
+// uses-cert: stamp-file GOLD 7361-FB92-3E09-B4CE
 /// @file
 /// Host tests of the explicit command control of the analog domain.
 
@@ -65,6 +65,31 @@ struct ControlRig {
     power::AnalogControl control;
 };
 
+/// Powers the domain through the gate itself, as a charge-safe control
+/// would have done, and drives every analog pin high, so that a turnOff
+/// that does nothing leaves them driven.
+// uses-cert: stamp GOLD 6452-4E84-A89E-D134
+void powerOnAndDrivePins(ControlRig& rig)
+{
+    ASSERT_TRUE(
+        rig.domain.gate.enableAnalog(command(), kStartMs).has_value());
+    for (FakeGpioPin& pin : rig.domain.analog.pins) {
+        ASSERT_TRUE(pin.setOutput(core::PinLevel::High).has_value());
+    }
+    ASSERT_EQ(rig.domain.enable.outputLevel(), core::PinLevel::High);
+}
+
+/// Checks that every analog pin floats and the enable line is low.
+// uses-cert: stamp GOLD BAAA-BFE6-7A07-91B7
+void expectDomainShutDown(const ControlRig& rig)
+{
+    for (const FakeGpioPin& pin : rig.domain.analog.pins) {
+        EXPECT_EQ(pin.state(), FakeGpioPin::PinState::HighZ);
+    }
+    EXPECT_EQ(rig.domain.enable.outputLevel(), core::PinLevel::Low);
+    EXPECT_FALSE(rig.domain.rails.analogEnabled());
+}
+
 }  // namespace
 
 // uses-cert: stamp GOLD 39FB-8801-F307-344B
@@ -104,13 +129,28 @@ TEST(AnalogControl, UnsafeChargeRefusesWithoutTouchingThePin)
               PlatformError::Nack);
 }
 
-// uses-cert: stamp GOLD BDCA-01C7-9DC4-5696
-TEST(AnalogControl, TurnOffIsAcceptedWithUnsafeCharge)
+// uses-cert: stamp GOLD 4FC4-5712-1082-1042
+TEST(AnalogControl, TurnOffWithUnsafeChargeFloatsPinsAndCutsPower)
 {
     ControlRig rig{kBootFailed};
+    powerOnAndDrivePins(rig);
 
     EXPECT_TRUE(rig.control.turnOff(command()).has_value());
-    EXPECT_TRUE(rig.stayedOff());
+
+    expectDomainShutDown(rig);
+}
+
+// uses-cert: stamp GOLD 566B-E781-7D4A-EAD3
+TEST(AnalogControl, TurnOffDuringAnOtaFloatsPinsAndCutsPower)
+{
+    ControlRig rig{kBootFailed};
+    powerOnAndDrivePins(rig);
+    rig.domain.gate.lockForOta();
+
+    EXPECT_TRUE(rig.control.turnOff(command()).has_value());
+    rig.domain.gate.unlockAfterOta();
+
+    expectDomainShutDown(rig);
 }
 
 // uses-cert: stamp GOLD B3A7-30C1-4BF3-C770

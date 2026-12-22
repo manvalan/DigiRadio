@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FB04-19C3-61AE-D187
+// uses-cert: stamp-file GOLD 36AD-3552-7178-062C
 /// @file
 /// Host tests of the I2S link configuration.
 
@@ -6,6 +6,7 @@
 
 #include "aio/audio_constants.hpp"
 #include "aio/i2s_link_config.hpp"
+#include "aio/pcm_frame.hpp"
 #include "audio_io_test_constants.hpp"
 #include "platform/board_constants.hpp"
 
@@ -16,67 +17,76 @@ using aio::I2sConfigError;
 using aio::I2sLinkConfig;
 
 /// The board pins, to be altered one at a time by a test.
-// uses-cert: stamp GOLD 1CD0-F33D-66E3-09FF
+// uses-cert: stamp GOLD DD79-855C-71F1-E872
 I2sGpioNumbers boardPins()
 {
     return {
-        platform::kPinI2sBclk.value(), platform::kPinI2sWs.value(),
-        platform::kPinI2sDout.value(), platform::kPinI2sDin.value()};
+        platform::kPinI2sBclk,
+        platform::kPinI2sWs,
+        platform::kPinI2sDout,
+        platform::kPinI2sDin};
 }
 
 }  // namespace
 
-// uses-cert: stamp GOLD 09F3-3D94-A20F-E909
+// uses-cert: stamp GOLD 5168-4428-17EB-1954
 TEST(AudioConstants, DescribeThePhilipsFrame)
 {
-    EXPECT_EQ(aio::kI2sSampleRateHz, aio_test::kExpectedRateHz);
-    EXPECT_EQ(aio::kI2sSlotBits, aio_test::kExpectedSlotBits);
-    EXPECT_EQ(aio::kI2sSlotCount, 2);
-    EXPECT_EQ(aio::kI2sIoTimeoutMs, aio_test::kExpectedTimeoutMs);
+    EXPECT_EQ(aio::kI2sSampleRate, aio_test::kExpectedRate);
+    EXPECT_EQ(aio::kI2sSlotWidth, aio::SlotWidth::Bits32);
+    EXPECT_EQ(sizeof(aio::PcmFrame), 2 * sizeof(aio::PcmSample));
+    EXPECT_EQ(aio::kI2sIoTimeout, aio_test::kExpectedTimeout);
 }
 
-// uses-cert: stamp GOLD 0988-FA49-0191-6D07
+// uses-cert: stamp GOLD B4C0-D194-BD0D-F3AB
+TEST(AudioConstants, KeepTheDefaultDmaQueueOfTheDriver)
+{
+    EXPECT_EQ(aio::kI2sDma.descriptors, aio_test::kIdfDmaDescriptors);
+    EXPECT_EQ(aio::kI2sDma.framesPerDescriptor, aio_test::kIdfDmaFrames);
+}
+
+// uses-cert: stamp GOLD 105E-6B36-352E-75AA
 TEST(I2sLinkConfig, BoardConfigurationUsesTheBoardPins)
 {
     const auto config = I2sLinkConfig::forBoard();
     EXPECT_EQ(config.pins(), boardPins());
-    EXPECT_EQ(config.rateHz(), aio_test::kExpectedRateHz);
+    EXPECT_EQ(config.sampleRate(), aio_test::kExpectedRate);
 }
 
-// uses-cert: stamp GOLD 85FD-7F87-6A32-E408
+// uses-cert: stamp GOLD 3812-4C1F-50E0-BA40
 TEST(I2sLinkConfig, CreateAcceptsTheBoardValues)
 {
     const auto config =
-        I2sLinkConfig::create(boardPins(), aio::kI2sSampleRateHz);
+        I2sLinkConfig::make(boardPins(), aio::kI2sSampleRate);
     ASSERT_TRUE(config.has_value());
     EXPECT_EQ(*config, I2sLinkConfig::forBoard());
 }
 
-// uses-cert: stamp GOLD CB9B-7F59-5414-F90A
+// uses-cert: stamp GOLD 153B-9F67-A7A3-6B4A
 TEST(I2sLinkConfig, CreateRefusesAPinUsedTwice)
 {
     auto pins = boardPins();
     pins.din = pins.bclk;
-    const auto config = I2sLinkConfig::create(pins, aio::kI2sSampleRateHz);
+    const auto config = I2sLinkConfig::make(pins, aio::kI2sSampleRate);
     ASSERT_FALSE(config.has_value());
     EXPECT_EQ(config.error(), I2sConfigError::DuplicatePin);
 }
 
-// uses-cert: stamp GOLD 8E3C-2F5B-16B1-6760
+// uses-cert: stamp GOLD 380D-137B-95C3-32EF
 TEST(I2sLinkConfig, CreateRefusesAPinOutsideTheAnalogDomain)
 {
     auto pins = boardPins();
-    pins.dout = platform::kPinI2cScl.value();
-    const auto config = I2sLinkConfig::create(pins, aio::kI2sSampleRateHz);
+    pins.dout = platform::kPinI2cScl;
+    const auto config = I2sLinkConfig::make(pins, aio::kI2sSampleRate);
     ASSERT_FALSE(config.has_value());
     EXPECT_EQ(config.error(), I2sConfigError::NotAnalogDomainPin);
 }
 
-// uses-cert: stamp GOLD B8DE-3EB9-2EB6-8420
+// uses-cert: stamp GOLD 0A4B-2B61-B488-5027
 TEST(I2sLinkConfig, CreateRefusesAnotherSampleRate)
 {
     const auto config =
-        I2sLinkConfig::create(boardPins(), aio_test::kCdRateHz);
+        I2sLinkConfig::make(boardPins(), aio_test::kCdRate);
     ASSERT_FALSE(config.has_value());
     EXPECT_EQ(config.error(), I2sConfigError::BadRate);
 }

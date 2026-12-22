@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CB76-8A90-907A-3412
+// uses-cert: stamp-file GOLD BF53-E259-F0D0-444E
 /// @file
 /// Factories of the I2S link configuration.
 #include "aio/i2s_link_config.hpp"
@@ -29,35 +29,36 @@ bool hasDuplicate(const I2sGpioNumbers& pins) noexcept
     return std::ranges::adjacent_find(sorted) != sorted.end();
 }
 
-/// True when the number is a GPIO wired to the analog domain.
-// uses-cert: stamp GOLD 19D3-DA35-A377-29FB
-bool isAnalogDomainNumber(std::uint8_t number) noexcept
+/// True when the pin is wired to the analog domain.
+// uses-cert: stamp GOLD 0DC5-9DDC-2158-1392
+bool isAnalogLine(core::GpioNumber pin) noexcept
 {
-    const auto gpio = core::GpioNumber::make(number);
-    return gpio && platform::isAnalogDomainPin(*gpio);
+    return platform::isAnalogDomainPin(pin);
 }
 
 /// True when every line is wired to the analog domain.
-// uses-cert: stamp GOLD 95B1-4C06-692C-B522
+// uses-cert: stamp GOLD EB54-55E9-22DC-BD6B
 bool allInAnalogDomain(const I2sGpioNumbers& pins) noexcept
 {
-    return std::ranges::all_of(asList(pins), isAnalogDomainNumber);
+    return std::ranges::all_of(asList(pins), isAnalogLine);
 }
 
 }  // namespace
 
-// uses-cert: stamp GOLD 3D39-C1AE-BE03-CE44
+// uses-cert: stamp GOLD 6DD4-CC8B-E1BF-D7D3
 I2sLinkConfig I2sLinkConfig::forBoard() noexcept
 {
     const I2sGpioNumbers board{
-        platform::kPinI2sBclk.value(), platform::kPinI2sWs.value(),
-        platform::kPinI2sDout.value(), platform::kPinI2sDin.value()};
-    return I2sLinkConfig{board, kI2sSampleRateHz};
+        platform::kPinI2sBclk,
+        platform::kPinI2sWs,
+        platform::kPinI2sDout,
+        platform::kPinI2sDin};
+    return I2sLinkConfig{board, kI2sSampleRate};
 }
 
-// uses-cert: stamp GOLD 40FB-13BC-BF73-18DA
-std::expected<I2sLinkConfig, I2sConfigError> I2sLinkConfig::create(
-    const I2sGpioNumbers& pins, std::uint32_t rateHz) noexcept
+// uses-cert: stamp GOLD 4D81-C4DE-55C8-012F
+std::expected<I2sLinkConfig, I2sConfigError> I2sLinkConfig::make(
+    const I2sGpioNumbers& pins, core::Frequency<core::Hz> rate) noexcept
 {
     if (hasDuplicate(pins)) {
         return std::unexpected(I2sConfigError::DuplicatePin);
@@ -65,10 +66,10 @@ std::expected<I2sLinkConfig, I2sConfigError> I2sLinkConfig::create(
     if (!allInAnalogDomain(pins)) {
         return std::unexpected(I2sConfigError::NotAnalogDomainPin);
     }
-    if (rateHz != kI2sSampleRateHz) {
+    if (rate != kI2sSampleRate) {
         return std::unexpected(I2sConfigError::BadRate);
     }
-    return I2sLinkConfig{pins, rateHz};
+    return I2sLinkConfig{pins, rate};
 }
 
 }  // namespace aio

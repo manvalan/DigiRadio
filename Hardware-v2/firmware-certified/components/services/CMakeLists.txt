@@ -11,10 +11,14 @@ list(APPEND srcs "src/station.cpp" "src/station_list.cpp"
 # Playback memory (10.5-10.6).
 list(APPEND srcs "src/playback_state.cpp"
      "src/playback_codec.cpp"
-     "src/playback_memory.cpp")
+     "src/playback_memory.cpp"
+     "src/last_station_memory.cpp"
+     "src/playback_resume.cpp")
 
 # Source selection (10.7).
-list(APPEND srcs src/source_selector.cpp)
+list(APPEND srcs "src/source_selector.cpp"
+     "src/output_gate.cpp"
+     "src/route_keeper.cpp")
 
 # Alarms (10.11-10.12).
 list(APPEND srcs "src/alarm.cpp"
@@ -28,5 +32,9 @@ list(APPEND srcs "src/civil_calendar.cpp"
      "src/clock.cpp"
      "src/sleep_timer.cpp")
 
+# Migration of the legacy station list (10.8-P1).
+list(APPEND srcs "src/utf8_text.cpp" "src/legacy_text.cpp" "src/legacy_station_json.cpp" "src/legacy_stations_codec.cpp" "src/legacy_station_reader.cpp" "src/legacy_list_split.cpp" "src/station_migration.cpp")
+
 idf_component_register(SRCS ${srcs} INCLUDE_DIRS "include"
+                       REQUIRES core
                        PRIV_REQUIRES ble_maint)

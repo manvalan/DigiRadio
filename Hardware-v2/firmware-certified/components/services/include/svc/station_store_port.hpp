@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CF86-A646-9ABA-FC04
+// uses-cert: stamp-file GOLD D3ED-1470-327C-2618
 /// @file
 /// Port to the saved stations, used by the parts that show and change them.
 #pragma once
@@ -21,6 +21,23 @@ enum class StationListCondition : std::uint8_t {
     Loaded,
     /// The saved bytes are damaged or of an unknown version.
     Unreadable,
+};
+
+/// Why the saved list could not be loaded.
+enum class StationLoadError : std::uint8_t { ReadFailed, Corrupt };
+
+/// Loading of the saved list, and whether it succeeded.
+// uses-cert: stamp GOLD 646A-8C3C-AB86-AB1E
+class IStationLoad {
+public:
+    /// Lets the concrete loader release its resources.
+    virtual ~IStationLoad() = default;
+
+    /// Takes the saved list.
+    [[nodiscard]] virtual std::expected<void, StationLoadError> load() = 0;
+
+    /// What is known of the saved list.
+    [[nodiscard]] virtual StationListCondition condition() const = 0;
 };
 
 /// The saved stations. A change that returns success is durable.
