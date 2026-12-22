@@ -21,6 +21,15 @@ namespace i2s_line_test {
 /** Outcome of one line. */
 enum class LineResult { Pass, Fail, Skip, NotTestable };
 
+/** What a run does besides the six lines. */
+struct RunOptions {
+    /** Lines 1 and 2 even with the board's "I2S ESP32 spento" option stored
+     *  (only where the OUT1 bridge is known to be fixed). */
+    bool forceEspI2s = false;
+    /** Frequency and amplitude sweeps (4-scansione-frequenze.md). */
+    bool sweep = false;
+};
+
 /** One line of the report: name, outcome and the numbers measured. */
 struct LineVerdict {
     std::string line;
@@ -36,12 +45,10 @@ struct LineVerdict {
  * switched on since boot (the audio SPI pins are not reattached after an
  * analog off).
  *
- * @param   forceEspI2s  run lines 1 and 2 even with the board's "I2S ESP32
- *                       spento" option stored (only where the OUT1 bridge
- *                       is known to be fixed).
+ * @param   options  see RunOptions.
  * @return  The verdicts, in line order.
  */
-[[nodiscard]] std::vector<LineVerdict> run(bool forceEspI2s);
+[[nodiscard]] std::vector<LineVerdict> run(const RunOptions& options);
 
 /** Text report: one block per line and a last line "RISULTATO ...". */
 [[nodiscard]] std::string report(const std::vector<LineVerdict>& verdicts);

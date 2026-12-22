@@ -66,6 +66,27 @@ constexpr int kVuEspR = 5;
 constexpr int kSettleMs = 1000;
 constexpr int kReads = 10;
 constexpr int kReadGapMs = 100;
+/** Time for the writer task to move to another buffer. */
+constexpr int kTxSwitchMs = 30;
+/** 100 ms of RX: every sweep frequency is a multiple of 100 Hz, so the
+ *  Goertzel bin is exact. */
+constexpr std::size_t kSweepFrames = 4800U;
+/** Sweep points (4-scansione-frequenze.md). ESP32 and DSP: multiples of
+ *  100 Hz so a 480-frame buffer and a 100 ms Goertzel hold whole periods. */
+constexpr std::array<int, 9> kSweepHz = {100, 200, 500, 1000, 2000, 5000, 10000, 15000, 20000};
+/** Si4684 wake tone: AN649 range 100-2000 Hz. */
+constexpr std::array<int, 7> kSiSweepHz = {100, 200, 400, 750, 1000, 1500, 2000};
+constexpr std::array<int, 6> kSiSweepAmp = {31, 16, 8, 4, 2, 1};
+constexpr int kRefHz = 1000;
+/** Allowed gap from the expected level, dB. */
+constexpr float kSweepTolDb = 1.0F;
+/** Highest frequency held to kSweepTolDb on the outputs; above it, info. */
+constexpr int kSweepJudgedMaxHz = 15000;
+/** TESTTONE_INCREMENT (export v5, ADDR 37): 0.041667 for 1000 Hz, so
+ *  2 * f / fs (deduced, checked on the board by the Goertzel bin). */
+constexpr std::uint16_t kCellTestToneIncrement = 37U;
+/** Time for a DSP cell change to reach the line output. */
+constexpr int kDspSettleMs = 300;
 /** Extra delay per read: 10 reads x 100 us cover one 1 kHz period. */
 constexpr std::uint32_t kPhaseStepUs = 100U;
 
@@ -85,6 +106,7 @@ constexpr std::uint16_t kPropSoftMuteAtten = 0x3501U;
 /** AN649 p.81-82: WAKE_TONE enable, period (0 = continuous), amplitude. */
 constexpr std::uint16_t kPropWakeToneEnable = 0x0900U;
 constexpr std::uint16_t kPropWakeTonePeriod = 0x0901U;
+constexpr std::uint16_t kPropWakeToneFreq = 0x0902U;
 constexpr std::uint16_t kPropWakeToneAmplitude = 0x0903U;
 constexpr std::uint16_t kWakeToneMaxAmplitude = 31U;
 // Same crystal values as si4684SelfTest() in the safe image.
@@ -110,7 +132,7 @@ using Vu = adau1452::VuLevels;
 /** Last readVuSettled() reads, kept so a line can print them one by one. */
 std::array<Vu, kReads> gLastReads{};
 
-[[nodiscard]] Vu readVuSettled()
+[[nodiscard]] Vu readVuSettled(std::uint32_t phaseStepUs = kPhaseStepUs)
 {
     vTaskDelay(pdMS_TO_TICKS(kSettleMs));
     auto& reads = gLastReads;
@@ -126,7 +148,7 @@ std::array<Vu, kReads> gLastReads{};
         // 1 kHz periods, so every read hit the same phase (board 1, 22/12:
         // tone L -30, R -15 dB). Step i * 0.1 ms spreads the 10 reads over
         // one period; the median of a sine is then 3 dB under its peak.
-        esp_rom_delay_us(kPhaseStepUs);
+        esp_rom_delay_us(phaseStepUs);
     }
     Vu med{};
     for (std::size_t m = 0; m < med.size(); ++m) {
@@ -165,7 +187,11 @@ private:
 };
 
 /** Which channel of the ESP32 TX carries the tone. */
-enum class ToneSide : int { Left = 0, Right = 1, None = 2 };
+/** 100 ms of interleaved RX, shared by the captures (one at a time). */
+std::array<std::int32_t, kSweepFrames * 2> gRx{};
+
+/** Buffers of EspI2sDuplex: tone L, tone R, zeros, sweep sine on L and R. */
+enum class ToneSide : int { Left = 0, Right = 1, None = 2, Sweep = 3 };
 
 /**
  * I2S1 slave, TX on GPIO48 and RX on GPIO42, clocks from the ADAU1452 OUT1
@@ -182,6 +208,11 @@ public:
     void play(ToneSide side) { side_.store(static_cast<int>(side)); }
     /** Zero crossings per second / 2 on the left channel of 100 ms RX. */
     [[nodiscard]] double captureLeftHz();
+    /** Sine of hz (a multiple of 100 Hz, whole periods per buffer) on L and
+     *  R at kToneAmplitude, then played. */
+    void playSine(int hz);
+    /** Goertzel level of hz in 100 ms of RX, dBFS for L and R. */
+    [[nodiscard]] std::pair<float, float> captureToneDbfs(int hz);
     [[nodiscard]] unsigned txTimeouts() const { return timeouts_.load(); }
     /** Last failed write: error code and bytes written; first RX samples. */
     [[nodiscard]] std::string diag() const;
@@ -191,7 +222,7 @@ private:
     static void writerTask(void* self);
     void fillBuffers();
 
-    std::array<std::array<std::int32_t, kFrames * 2>, 3> buf_{};
+    std::array<std::array<std::int32_t, kFrames * 2>, 4> buf_{};
     i2s_chan_handle_t tx_ = nullptr;
     i2s_chan_handle_t rx_ = nullptr;
     std::atomic<int> side_{static_cast<int>(ToneSide::None)};
@@ -273,7 +304,7 @@ void EspI2sDuplex::writerTask(void* self)
 
 double EspI2sDuplex::captureLeftHz()
 {
-    static std::array<std::int32_t, 4800 * 2> rx;
+    auto& rx = gRx;
     std::size_t got = 0;
     // Drop what the DMA ring held from before, then read 100 ms.
     (void)i2s_channel_read(rx_, rx.data(), sizeof(rx), &got, 200);
@@ -294,6 +325,50 @@ double EspI2sDuplex::captureLeftHz()
         crossings += (rx[f * 2] >= 0) != (rx[(f - 1) * 2] >= 0) ? 1U : 0U;
     }
     return crossings / 2.0 / (static_cast<double>(frames) / kSampleRate);
+}
+
+void EspI2sDuplex::playSine(int hz)
+{
+    play(ToneSide::None);
+    vTaskDelay(pdMS_TO_TICKS(kTxSwitchMs));
+    auto& b = buf_[static_cast<int>(ToneSide::Sweep)];
+    for (int f = 0; f < kFrames; ++f) {
+        const double ph = 2.0 * M_PI * hz * f / kSampleRate;
+        const auto v = static_cast<std::int32_t>(kToneAmplitude * std::sin(ph));
+        b[f * 2] = v;
+        b[f * 2 + 1] = v;
+    }
+    play(ToneSide::Sweep);
+}
+
+/** Goertzel amplitude of hz in one channel of interleaved frames, dBFS. */
+[[nodiscard]] float goertzelDbfs(const std::int32_t* rx, std::size_t frames, int ch, int hz)
+{
+    const double w = 2.0 * M_PI * hz / kSampleRate;
+    const double k = 2.0 * std::cos(w);
+    double s1 = 0.0;
+    double s2 = 0.0;
+    for (std::size_t f = 0; f < frames; ++f) {
+        const double s0 = rx[f * 2 + ch] / 2147483648.0 + k * s1 - s2;
+        s2 = s1;
+        s1 = s0;
+    }
+    const double power = s1 * s1 + s2 * s2 - k * s1 * s2;
+    const double amp = 2.0 * std::sqrt(std::max(power, 0.0)) / static_cast<double>(frames);
+    return amp > 0.0 ? static_cast<float>(20.0 * std::log10(amp)) : -200.0F;
+}
+
+std::pair<float, float> EspI2sDuplex::captureToneDbfs(int hz)
+{
+    auto& rx = gRx;
+    std::size_t got = 0;
+    (void)i2s_channel_read(rx_, rx.data(), sizeof(rx), &got, 200);
+    got = 0;
+    if (i2s_channel_read(rx_, rx.data(), sizeof(rx), &got, 500) != ESP_OK || got < 16) {
+        return {-200.0F, -200.0F};
+    }
+    const std::size_t frames = got / 8;
+    return {goertzelDbfs(rx.data(), frames, 0, hz), goertzelDbfs(rx.data(), frames, 1, hz)};
 }
 
 std::string EspI2sDuplex::diag() const
@@ -482,7 +557,9 @@ void lineEspToDsp(EspI2sDuplex& io, std::vector<LineVerdict>& out)
  * least kContrastDb below it on each. The FM hiss with no antenna is only
  * reported: its level is not documented (2-ricerca.md R3).
  */
-void lineSiToDsp(std::vector<LineVerdict>& out)
+void siSweep(si4684::Si4684Driver& si, std::vector<LineVerdict>& out);
+
+void lineSiToDsp(std::vector<LineVerdict>& out, bool sweep)
 {
     auto& si = board_v2::si4684();
     std::string d;
@@ -527,7 +604,148 @@ void lineSiToDsp(std::vector<LineVerdict>& out)
         d += "col muto il livello non scende di 30 dB: dati non dal Si4684 o linea disturbata";
     }
     out.push_back({"3 Si4684 DOUT -> DSP IN0", res, d});
+    if (sweep && toneSet) {
+        siSweep(si, out);
+    }
     gpio_set_level(static_cast<gpio_num_t>(board::pins::Si4684Rstb), 0);
+}
+
+// ---------------------------------------------------------------- sweeps
+
+/** Phase step that spreads kReads instantaneous reads over one period. */
+[[nodiscard]] std::uint32_t phaseStepFor(int hz)
+{
+    return static_cast<std::uint32_t>(1000000 / (hz * kReads));
+}
+
+[[nodiscard]] std::string sweepRow(int x, const char* unit, std::pair<float, float> v)
+{
+    char row[64];
+    std::snprintf(row, sizeof(row), "  %5d %s: L %.1f R %.1f dB\n", x, unit, v.first, v.second);
+    return row;
+}
+
+/** Both channels within kSweepTolDb of the expected value. */
+[[nodiscard]] bool near(std::pair<float, float> v, std::pair<float, float> ref, float deltaDb)
+{
+    return std::fabs(v.first - ref.first - deltaDb) <= kSweepTolDb
+           && std::fabs(v.second - ref.second - deltaDb) <= kSweepTolDb;
+}
+
+/** Wake tone of hz at amplitude amp (0-31), continuous; off first so the
+ *  new values take effect (AN649 p.81-82). */
+[[nodiscard]] bool wakeToneAt(si4684::Si4684Driver& si, int hz, int amp)
+{
+    return si.setProperty(kPropWakeToneEnable, 0U)
+           && si.setProperty(kPropWakeToneFreq, static_cast<std::uint16_t>(hz))
+           && si.setProperty(kPropWakeToneAmplitude, static_cast<std::uint16_t>(amp))
+           && si.setProperty(kPropWakeTonePeriod, 0U)
+           && si.setProperty(kPropWakeToneEnable, 1U);
+}
+
+/** Si4684 wake tone: amplitude 31..1 at 1 kHz must follow 20*log(n/31);
+ *  the frequency curve is only reported (a square wave on a broadband
+ *  meter; de-emphasis on the tone not documented, 2b R1). */
+void siSweep(si4684::Si4684Driver& si, std::vector<LineVerdict>& out)
+{
+    std::string d = "ampiezza a 1000 Hz (atteso 20*log(n/31) rispetto a 31):\n";
+    bool ok = true;
+    std::pair<float, float> ref{};
+    for (const int amp : kSiSweepAmp) {
+        ok = wakeToneAt(si, kRefHz, amp) && ok;
+        const auto v = radioVu();
+        ref = amp == kSiSweepAmp[0] ? v : ref;
+        const float want = 20.0F * std::log10(static_cast<float>(amp) / kSiSweepAmp[0]);
+        const bool good = near(v, ref, want);
+        ok = ok && good;
+        d += sweepRow(amp, "n ", v);
+        d += good ? "" : fmt("    fuori di oltre 1 dB (atteso %.1f dB): bit spostati o formato\n",
+                             want, 0.0);
+    }
+    d += "frequenza ad ampiezza 31 (solo informativo):\n";
+    std::pair<float, float> low{};
+    std::pair<float, float> high{};
+    for (const int hz : kSiSweepHz) {
+        (void)wakeToneAt(si, hz, kSiSweepAmp[0]);
+        const auto v = radioVu();
+        low = hz == kSiSweepHz.front() ? v : low;
+        high = v;
+        d += sweepRow(hz, "Hz", v);
+    }
+    d += fmt("da 100 a 2000 Hz: L %+.1f R %+.1f dB", high.first - low.first,
+             high.second - low.second);
+    d += " (una de-enfasi 75 us sul tono darebbe circa -2,8 dB su un seno)\n";
+    (void)si.setProperty(kPropWakeToneEnable, 0U);
+    out.push_back({"Scansione Si4684 -> DSP IN0 (tono di sveglia)",
+                   ok ? LineResult::Pass : LineResult::Fail, d});
+}
+
+/** ESP32 sine on IN2, read on the ESP32 meters: flat within kSweepTolDb
+ *  from 100 Hz to 15 kHz on L and R (input meters are before any DSP
+ *  processing, README v5). */
+void espSweep(EspI2sDuplex& io, std::vector<LineVerdict>& out)
+{
+    std::string d = "seno -12 dBFS di picco su L e R, VU ESP32 (mediana su un periodo):\n";
+    std::array<std::pair<float, float>, kSweepHz.size()> v{};
+    std::pair<float, float> ref{};
+    for (std::size_t i = 0; i < kSweepHz.size(); ++i) {
+        io.playSine(kSweepHz[i]);
+        const Vu vu = readVuSettled(phaseStepFor(kSweepHz[i]));
+        v[i] = {vu[kVuEspL], vu[kVuEspR]};
+        ref = kSweepHz[i] == kRefHz ? v[i] : ref;
+        d += sweepRow(kSweepHz[i], "Hz", v[i]);
+    }
+    io.play(ToneSide::None);
+    bool ok = true;
+    for (std::size_t i = 0; i < kSweepHz.size(); ++i) {
+        ok = ok && (kSweepHz[i] > kSweepJudgedMaxHz || near(v[i], ref, 0.0F));
+    }
+    d += ok ? "piatta entro 1 dB fino a 15 kHz\n" : "NON piatta entro 1 dB fino a 15 kHz\n";
+    out.push_back({"Scansione ESP32 -> DSP IN2 (seno)", ok ? LineResult::Pass : LineResult::Fail,
+                   d});
+}
+
+/** DSP test tone at each frequency, captured from OUT1 on the ESP32 with a
+ *  Goertzel bin. The tone joins after dynamics, EQ and bass (2b R2): to the
+ *  ESP32 only Limiter_Line (-1 dB) follows, transparent at -20 dB. */
+void dspSweep(EspI2sDuplex& io, std::vector<LineVerdict>& out)
+{
+    auto& dsp = board_v2::dsp();
+    const auto saved = dsp.readCell(kCellTestToneIncrement);
+    io.play(ToneSide::None);
+    if (!saved || !dsp.setTestSignal(adau1452::TestSignal::Tone) || !dsp.setMuted(false)) {
+        out.push_back({"Scansione DSP OUT1 -> ESP32 (tono del DSP)", LineResult::Fail,
+                       "cella TESTTONE_INCREMENT o tono di prova non accessibili"});
+        return;
+    }
+    std::string d = "tono del DSP -20 dB, livello della sola frequenza sull'ESP32 (Goertzel):\n";
+    std::array<std::pair<float, float>, kSweepHz.size()> v{};
+    std::pair<float, float> ref{};
+    for (std::size_t i = 0; i < kSweepHz.size(); ++i) {
+        const float inc = 2.0F * static_cast<float>(kSweepHz[i]) / kSampleRate;
+        (void)dsp.writeRawParam(kCellTestToneIncrement, inc);
+        vTaskDelay(pdMS_TO_TICKS(kDspSettleMs));
+        v[i] = io.captureToneDbfs(kSweepHz[i]);
+        ref = kSweepHz[i] == kRefHz ? v[i] : ref;
+        d += sweepRow(kSweepHz[i], "Hz", v[i]);
+    }
+    (void)dsp.writeRawParam(kCellTestToneIncrement,
+                            2.0F * static_cast<float>(kRefHz) / kSampleRate);
+    vTaskDelay(pdMS_TO_TICKS(kDspSettleMs));
+    d += fmt("controllo formula a 1000 Hz: passaggi per lo zero %.0f Hz\n",
+             io.captureLeftHz(), 0.0);
+    (void)dsp.setTestSignal(adau1452::TestSignal::Off);
+    (void)dsp.setMuted(true);
+    (void)dsp.writeCell(kCellTestToneIncrement, *saved);
+    bool ok = ref.first > kOnDb && ref.second > kOnDb;
+    for (std::size_t i = 0; i < kSweepHz.size(); ++i) {
+        ok = ok && (kSweepHz[i] > kSweepJudgedMaxHz || near(v[i], ref, 0.0F));
+    }
+    d += ok ? "piatta entro 1 dB fino a 15 kHz; cella rimessa com'era\n"
+            : "NON piatta entro 1 dB fino a 15 kHz, o 1 kHz assente (formula "
+              "dell'incremento da rivedere); cella rimessa com'era\n";
+    out.push_back({"Scansione DSP OUT1 -> ESP32 (tono del DSP)",
+                   ok ? LineResult::Pass : LineResult::Fail, d});
 }
 
 [[nodiscard]] const char* name(LineResult r)
@@ -547,8 +765,9 @@ void lineSiToDsp(std::vector<LineVerdict>& out)
 
 } // namespace
 
-std::vector<LineVerdict> run(bool forceEspI2s)
+std::vector<LineVerdict> run(const RunOptions& options)
 {
+    const bool forceEspI2s = options.forceEspI2s;
     std::vector<LineVerdict> out;
     board_v2::ignoreEspI2sOption(forceEspI2s);
     if (board_v2::espI2sDisabled()) {
@@ -579,9 +798,13 @@ std::vector<LineVerdict> run(bool forceEspI2s)
             out.push_back({"2 ESP32 GPIO48 -> DSP IN2", LineResult::Fail, "I2S1 non si apre"});
         } else {
             lineEspToDsp(*io, out);
+            if (options.sweep) {
+                espSweep(*io, out);
+                dspSweep(*io, out);
+            }
         }
     }
-    lineSiToDsp(out);
+    lineSiToDsp(out, options.sweep);
     lineBtAndToslink(out);
     return out;
 }
