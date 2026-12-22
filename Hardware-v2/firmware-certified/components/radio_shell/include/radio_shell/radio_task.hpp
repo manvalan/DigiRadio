@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9686-7A9F-D4D8-D27C
+// uses-cert: stamp-file GOLD 4C4F-9151-347E-65EB
 /// @file
 /// The loop of the radio task.
 #pragma once
@@ -41,7 +41,7 @@ struct RadioTaskParts {
 /// activities follow, before the caller of a command has its reply. The
 /// composition registers the heartbeat and starts run() on a task of its
 /// own, with at least 8 KB of stack.
-// uses-cert: stamp GOLD 04B1-6A58-406F-4C47
+// uses-cert: stamp GOLD 07BD-B6C4-FE8A-B937
 class RadioTask {
 public:
     /// The first step refreshes.
@@ -70,6 +70,10 @@ private:
 
     /// Refreshes and plans the next refresh.
     void refresh();
+
+    /// Carries out a command that a caller waits for, after following has
+    /// let go of the chip.
+    void answer(const TakenCommand& taken);
 
     /// Hands the command to the radio, then publishes what it read.
     [[nodiscard]] radio::CommandStatus execute(

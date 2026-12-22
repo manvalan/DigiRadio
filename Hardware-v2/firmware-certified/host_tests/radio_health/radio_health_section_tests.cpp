@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 61FA-B39F-E959-D665
+// uses-cert: stamp-file GOLD 5A3F-82FD-24D6-2BC1
 /// @file
 /// Host tests of the "radio" section of the health card.
 
@@ -28,7 +28,7 @@ radio::RadioHealth bootedFmRadio()
 }
 
 /// A DAB measure with every number at the widest text it can have.
-// uses-cert: stamp GOLD 3DC9-E12C-6B14-2ACE
+// uses-cert: stamp GOLD 9F13-F4EB-D597-E4D1
 radio::DabSignal widestDab()
 {
     using Level = std::numeric_limits<std::int8_t>;
@@ -40,7 +40,8 @@ radio::DabSignal widestDab()
                    core::Level<core::dB>{Byte::max()}},
         .fic = {core::Ratio<core::percent>{Byte::max()}, Count::max(),
                 true},
-        .lock = {true, true, radio_test::kSampleDabIndex}};
+        .lock = {radio::Acquisition::Acquired,
+                 radio::SignalValidity::Valid, radio_test::kSampleDabIndex}};
 }
 
 // uses-cert: stamp GOLD DA67-4F0F-767D-0AE6

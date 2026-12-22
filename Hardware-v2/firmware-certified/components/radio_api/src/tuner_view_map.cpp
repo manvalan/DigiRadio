@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A714-D43B-9C2B-7191
+// uses-cert: stamp-file GOLD 9090-6728-1FED-6622
 /// @file
 /// The views of the radio values.
 
@@ -13,20 +13,20 @@ namespace radio_api {
 namespace {
 
 /// The FM part of a measure.
-// uses-cert: stamp GOLD 3219-C616-E316-C64A
+// uses-cert: stamp GOLD 2C01-C14A-7963-3170
 api::FmPartView fmPart(const radio::FmSignal& fm)
 {
     api::FmPartView part{};
     part.signal.frequencyKhz =
         static_cast<std::uint32_t>(fm.frequency.value());
-    part.signal.rssiDbuv = fm.rssiDbuv;
+    part.signal.rssiDbuv = fm.rssi.dbuv;
     part.signal.snrDb = fm.snr.value();
     part.signal.freqOff = fm.freqOffset;
     return part;
 }
 
 /// The DAB part of a measure.
-// uses-cert: stamp GOLD 28B0-AE08-119E-E350
+// uses-cert: stamp GOLD 9076-53ED-543C-4357
 api::DabPartView dabPart(const radio::DabSignal& dab)
 {
     api::DabPartView part{};
@@ -34,7 +34,7 @@ api::DabPartView dabPart(const radio::DabSignal& dab)
     part.signal.ficQuality =
         static_cast<std::uint8_t>(dab.fic.quality.value());
     part.signal.cnrDb = dab.levels.cnr.value();
-    part.signal.rssiDbuv = dab.levels.rssi;
+    part.signal.rssiDbuv = dab.levels.rssi.dbuv;
     return part;
 }
 
@@ -58,16 +58,18 @@ std::string textOf(const std::optional<Text>& text)
 }
 
 /// Adds the measure of the band of the view, and whether it is locked.
-// uses-cert: stamp GOLD 3848-A901-ABB0-EF39
+// uses-cert: stamp GOLD 8957-72C0-A00C-C51B
 void addMeasure(api::TunerStatusView& view, const radio::RadioHealth& health)
 {
     if (view.band == api::TunerBand::Fm && health.fm.has_value()) {
         view.fm = fmPart(*health.fm);
-        view.locked = health.fm->valid;
+        view.locked =
+            health.fm->validity == radio::SignalValidity::Valid;
     }
     if (view.band == api::TunerBand::Dab && health.dab.has_value()) {
         view.dab = dabPart(*health.dab);
-        view.locked = health.dab->lock.acquired;
+        view.locked = health.dab->lock.acquisition ==
+                          radio::Acquisition::Acquired;
     }
 }
 

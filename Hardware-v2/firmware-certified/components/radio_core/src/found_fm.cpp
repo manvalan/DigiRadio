@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3838-9232-A08F-00D1
+// uses-cert: stamp-file GOLD 6C84-47F9-B08E-F5B7
 /// @file
 /// Stations from measures.
 
@@ -10,7 +10,7 @@
 
 namespace radio {
 
-// uses-cert: stamp GOLD 0123-E092-5B1A-DD1B
+// uses-cert: stamp GOLD C9A7-E739-6DD8-562F
 std::optional<FoundFm> foundOf(const FmSignal& signal) noexcept
 {
     const auto channel = FmFrequency::make(signal.frequency);
@@ -18,7 +18,7 @@ std::optional<FoundFm> foundOf(const FmSignal& signal) noexcept
         return std::nullopt;
     }
     return FoundFm{.frequency = *channel,
-                   .rssi = SignalStrength{signal.rssiDbuv},
+                   .rssi = signal.rssi,
                    .snr = signal.snr};
 }
 
