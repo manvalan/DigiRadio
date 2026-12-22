@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4B3F-C7AE-2840-CCDC
+// uses-cert: stamp-file GOLD C7BE-3371-4A0F-8AF2
 /// @file
 /// Host tests of the sections the chapters add to the health card.
 
@@ -22,6 +22,7 @@
 #include "boot/health_sections.hpp"
 #include "boot/json_constants.hpp"
 #include "boot/json_writer.hpp"
+#include "core/json.hpp"
 #include "fake_health_section.hpp"
 #include "fakes.hpp"
 #include "fakes_io.hpp"
@@ -200,6 +201,17 @@ bool isJsonValue(const std::string& value)
     return api::JsonReader::parse(object).has_value();
 }
 
+/// Whether the card is one JSON value for the core recogniser.
+// uses-cert: stamp GOLD F47F-5681-3B6A-BB86
+bool isWholeCard(const std::string& card)
+{
+    constexpr core::json::Limits kLimits{
+        core::Size<core::bytes>{boot::kMaxHealthBodyBytes},
+        core::json::NestingDepth::fixed(boot_test::kCardDepthLimit),
+        core::json::MemberCount::fixed(boot_test::kCardMemberLimit)};
+    return core::json::recognize(card, kLimits).has_value();
+}
+
 /// The longest card with the app members and no section.
 // uses-cert: stamp GOLD 8117-59C9-6689-066E
 std::string longestAppCard()
@@ -293,6 +305,23 @@ TEST(HealthSectionsTest, FailedOrEmptyValueIsNull)
 {
     expectMember(std::nullopt, boot::kJsonNull);
     expectMember(std::string{}, boot::kJsonNull);
+}
+
+/// Whatever text a section writes that is not JSON, its member is null and
+/// the whole card stays one value.
+// uses-cert: stamp GOLD F847-D533-2383-10FD
+TEST(HealthSectionsTest, ValueThatIsNotJsonIsNull)
+{
+    const std::string expected =
+        openCard() +
+        appended(boot_test::kFirstSection, boot::kJsonNull) + "}";
+    for (const char* value : boot_test::kNotJsonValues) {
+        const FakeSection section{boot_test::kFirstSection, value};
+        const std::array<const boot::IHealthSection*, 1> list{&section};
+        const std::string card = cardWith(list);
+        EXPECT_EQ(card, expected) << value;
+        EXPECT_TRUE(isWholeCard(card)) << card;
+    }
 }
 
 /// The longest allowed value is written; one byte more is null.

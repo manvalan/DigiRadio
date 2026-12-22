@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 29AB-1114-DC66-13AE
+// uses-cert: stamp-file GOLD C1D1-6413-84C6-A8DC
 /// @file
 /// Host tests of the checked name and value of a health section.
 
@@ -98,6 +98,29 @@ TEST(SectionValueTest, RefusesAnEmptyText)
 {
     EXPECT_EQ(SectionValue::make("").error(), SectionValueError::Empty);
     EXPECT_FALSE(boot::sectionValueOrNone("").has_value());
+}
+
+/// Every kind of JSON value is taken as it is written.
+// uses-cert: stamp GOLD 6E91-B54B-8D79-C4BE
+TEST(SectionValueTest, TakesEveryKindOfJsonValue)
+{
+    for (const char *text : boot_test::kGoodValues) {
+        const auto value = SectionValue::make(text);
+        ASSERT_TRUE(value.has_value()) << text;
+        EXPECT_EQ(value->text(), text);
+    }
+}
+
+/// A text that is not one JSON value, or nests too deep, is refused.
+// uses-cert: stamp GOLD 6A9E-8B26-8EE1-1ED5
+TEST(SectionValueTest, RefusesATextThatIsNotJson)
+{
+    for (const char *text : boot_test::kNotJsonValues) {
+        const auto value = SectionValue::make(text);
+        ASSERT_FALSE(value.has_value()) << text;
+        EXPECT_EQ(value.error(), SectionValueError::NotJson) << text;
+        EXPECT_FALSE(boot::sectionValueOrNone(text).has_value()) << text;
+    }
 }
 
 // uses-cert: stamp GOLD C4E3-8BE8-24CC-A719

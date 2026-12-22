@@ -1,7 +1,9 @@
-// uses-cert: stamp-file GOLD 3E60-A72D-F775-E4D2
+// uses-cert: stamp-file GOLD 7EFC-8836-B7A9-E7D8
 /// @file
 /// Values used only by the tests of the health sections.
 #pragma once
+
+#include <cstdint>
 
 namespace boot_test {
 
@@ -36,5 +38,27 @@ constexpr const char *kGoodNames[] = {"dsp", "a_1"};
 /// Names holding a byte a section name cannot hold.
 constexpr const char *kBadNames[] = {"Dsp", "a-b",  "a b",
                                      "\u00e8", "a\"b", "a\\b"};
+
+/// Texts a section value may be: each is one JSON value.
+constexpr const char *kGoodValues[] = {
+    "{\"a\":1,\"b\":[true,null]}", "[1,\"x\",{}]",
+    "\"q\\\"\\\\\\n\\u0000\"",     "-12.5e+3",
+    "true",                        "false",
+    "null",                        " \t{\"a\":1}\r\n ",
+    "[[[[1]]]]"};
+
+/// Texts that are not one JSON value within the depth of a section.
+constexpr const char *kNotJsonValues[] = {
+    "{",        "{\"a\":}", "[1,]",     "{\"a\":1,}",
+    "1 2",      "{}{}",     "NaN",      "01",
+    "1.",       "\"\\x\"",  "\"a\nb\"", "[[[[[1]]]]]",
+    "}",        "\"abc",    "tru",      "+1",
+    "'a'",      "{a:1}",    "\"\xC3\"", "{\"a\":1,\"a\":2}"};
+
+/// Containers the recogniser of a whole card lets open.
+constexpr std::uint8_t kCardDepthLimit = 8;
+
+/// Members the recogniser of a whole card accepts.
+constexpr std::uint16_t kCardMemberLimit = 64;
 
 }  // namespace boot_test

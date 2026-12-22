@@ -1,10 +1,11 @@
-// uses-cert: stamp-file GOLD 51BD-2AD9-45C8-F642
+// uses-cert: stamp-file GOLD DC22-B0F8-7B99-039C
 /// @file
 /// Limits of the health sections and the names they cannot take.
 #pragma once
 
 #include <array>
 #include <cstddef>
+#include <cstdint>
 #include <string_view>
 
 #include "boot/json_constants.hpp"
@@ -16,6 +17,13 @@ constexpr std::size_t kMaxHealthSections = 12;
 
 /// Longest value of a section, in bytes.
 constexpr std::size_t kMaxHealthSectionBytes = 512;
+
+/// Containers a section value may have open at once.
+constexpr std::uint8_t kMaxSectionValueDepth = 4;
+
+/// Members of one container of a section value. Its length is the tighter
+/// bound: a value of this many bytes cannot hold as many members.
+constexpr std::uint16_t kMaxSectionValueMembers = kMaxHealthSectionBytes;
 
 /// Longest name of a section, in bytes.
 constexpr std::size_t kMaxHealthSectionNameBytes = 32;
