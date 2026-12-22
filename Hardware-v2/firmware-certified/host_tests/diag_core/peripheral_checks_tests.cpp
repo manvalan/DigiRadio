@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B438-07B5-CF0E-3F22
+// uses-cert: stamp-file GOLD 1BCE-7B02-3DC2-7ED7
 /// @file
 /// Host tests of the peripheral checks as the API reports them.
 
@@ -29,6 +29,14 @@ public:
         return reading;
     }
 };
+
+/// The word the API reports for the check of U7.
+// uses-cert: stamp GOLD 18CB-8759-AFEF-8178
+CheckOutcome u7OutcomeOf(const diag::DiagRegistry& registry)
+{
+    const auto views = diag::peripheralChecks(registry);
+    return views.at(diag_test::kU7At).outcome;
+}
 
 }  // namespace
 
@@ -119,4 +127,28 @@ TEST(BootChecks, MapsPassedAndFailed)
     EXPECT_EQ(views.at(0).outcome, CheckOutcome::MeasuredOk);
     EXPECT_EQ(views.at(1).outcome, CheckOutcome::MeasuredFailed);
     EXPECT_EQ(views.at(2).outcome, CheckOutcome::NotRun);
+}
+
+/// Not blocking is not passing: without a reading U7 is reported NotRun.
+// uses-cert: stamp GOLD 1FC7-5E8E-47B1-F028
+TEST(PeripheralChecks, U7WithoutAReadingIsNeverReportedAsAPass)
+{
+    const diag_test::FilledRegistry absent{diag_test::kU7At};
+    EXPECT_EQ(u7OutcomeOf(absent.registry), CheckOutcome::NotRun);
+    diag_test::FilledRegistry filled;
+    auto& u7 = filled.checks[diag_test::kU7At];
+    u7.outcome = Outcome::NotRun;
+    EXPECT_EQ(u7OutcomeOf(filled.registry), CheckOutcome::NotRun);
+    u7.outcome = Outcome::Passed;
+    u7.takenAtMs.reset();
+    EXPECT_EQ(u7OutcomeOf(filled.registry), CheckOutcome::NotRun);
+}
+
+/// The true failure of U7 reaches the API.
+// uses-cert: stamp GOLD E69A-B563-D6F6-1B93
+TEST(PeripheralChecks, AFailedU7IsReportedAsFailed)
+{
+    diag_test::FilledRegistry filled;
+    filled.checks[diag_test::kU7At].outcome = Outcome::Failed;
+    EXPECT_EQ(u7OutcomeOf(filled.registry), CheckOutcome::MeasuredFailed);
 }
