@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DB98-40F1-A181-BDC5
+// uses-cert: stamp-file GOLD E165-8821-3DDE-E16D
 /// @file
 /// Numbers of the net_shell tests.
 #pragma once
@@ -85,6 +85,7 @@ constexpr std::size_t kWifiScanLong = 0;
 constexpr std::size_t kSeekLong = 1;
 constexpr std::size_t kStationScanLong = 2;
 constexpr std::size_t kBandScanLong = 3;
+constexpr std::size_t kXtalMeasureLong = 4;
 
 /// Address whose suffix the app writes as "cc4db4".
 constexpr net_shell::MacAddress kBoardMac{0x00, 0x04, 0xA3,

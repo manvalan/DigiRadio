@@ -1308,7 +1308,8 @@ add_library(net_api
   ../components/net_api/src/spectrum_codec.cpp
   ../components/net_api/src/spectrum_endpoint.cpp
   ../components/net_api/src/calibration_codec.cpp
-  ../components/net_api/src/calibration_endpoints.cpp)
+  ../components/net_api/src/calibration_endpoints.cpp
+  ../components/net_api/src/calibration_failure.cpp)
 target_include_directories(net_api PUBLIC ../components/net_api/include)
 target_link_libraries(net_api PUBLIC commands core boot_core svc_stations svc_clock
   power_core)
@@ -2370,3 +2371,7 @@ add_executable(antenna_calibration_tests
 target_link_libraries(antenna_calibration_tests PRIVATE net_api
   GTest::gtest_main)
 add_test(NAME antenna_calibration_tests COMMAND antenna_calibration_tests)
+
+add_executable(crystal_measure_tests net_api/crystal_measure_tests.cpp)
+target_link_libraries(crystal_measure_tests PRIVATE net_api GTest::gtest_main)
+add_test(NAME crystal_measure_tests COMMAND crystal_measure_tests)

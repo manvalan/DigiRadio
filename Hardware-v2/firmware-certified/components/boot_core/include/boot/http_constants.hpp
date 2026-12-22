@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 01BB-0598-83BA-6AB7
+// uses-cert: stamp-file GOLD 11C1-10D9-2CBD-FA58
 /// @file
 /// Port and paths of the HTTP endpoints used by the boot path.
 #pragma once
@@ -60,5 +60,12 @@ constexpr std::uint16_t kHttpStatusInternalError = 500;
 
 /// HTTP status code of a part of the device that cannot serve now.
 constexpr std::uint16_t kHttpStatusServiceUnavailable = 503;
+
+/// HTTP status code of a request that is well formed and cannot be done
+/// with what it asks.
+constexpr std::uint16_t kHttpStatusUnprocessableContent = 422;
+
+/// HTTP status code of a part of the device that answered with a failure.
+constexpr std::uint16_t kHttpStatusBadGateway = 502;
 
 }  // namespace boot

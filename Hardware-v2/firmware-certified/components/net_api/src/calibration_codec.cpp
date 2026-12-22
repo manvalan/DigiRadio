@@ -1,9 +1,11 @@
-// uses-cert: stamp-file GOLD 132B-1C8F-2981-9789
+// uses-cert: stamp-file GOLD 6C89-C3A5-97F5-AE46
 /// @file
 /// The calibration bodies of the app contract.
 
 #include "api/calibration_codec.hpp"
 
+#include <array>
+#include <cstddef>
 #include <cstdint>
 
 #include "api/json_builder.hpp"
@@ -65,6 +67,75 @@ std::expected<AntennaCalibration, ApiError> calibrationOf(
     });
 }
 
+/// The word of each restore outcome, in the order of RestoreOutcome.
+constexpr std::array kRestoreWords{tokens::kRestoreOk, tokens::kRestoreFailed,
+                                   tokens::kRestoreNone};
+
+/// A frequency of a station; OutOfRange outside the FM range.
+// uses-cert: stamp GOLD ACDD-8F43-5E89-BCCE
+std::expected<core::Frequency<core::kHz>, ApiError> stationOf(
+    const JsonObject& body, std::string_view name)
+{
+    return integerWithin(body, name, kFmKhzRange)
+        .transform([](std::int64_t khz) {
+            return core::Frequency<core::kHz>{
+                static_cast<core::Frequency<core::kHz>::Rep>(khz)};
+        });
+}
+
+/// The request with the second station of the body, when it states one.
+// uses-cert: stamp GOLD 594D-B804-9FBC-52C6
+std::expected<CrystalMeasureRequest, ApiError> withSecond(
+    const JsonObject& body, CrystalMeasureRequest request)
+{
+    const auto second = stationOf(body, keys::kSecondFrequencyKhz);
+    if (second) {
+        request.second = *second;
+    } else if (second.error() != ApiError::MissingField) {
+        return std::unexpected(second.error());
+    }
+    return request;
+}
+
+/// The request with the policy of the body, when it states one.
+// uses-cert: stamp GOLD BE17-F716-A6A8-37DF
+std::expected<CrystalMeasureRequest, ApiError> withPolicy(
+    const JsonObject& body, CrystalMeasureRequest request)
+{
+    const auto interrupt = body.boolean(keys::kInterrupt);
+    if (interrupt) {
+        request.policy = *interrupt ? ListeningPolicy::Interrupt
+                                    : ListeningPolicy::Keep;
+    } else if (interrupt.error() != ApiError::MissingField) {
+        return std::unexpected(interrupt.error());
+    }
+    return request;
+}
+
+/// The whole request of a measure.
+// uses-cert: stamp GOLD 946F-3F0C-4CFF-EF86
+std::expected<CrystalMeasureRequest, ApiError> measureOf(
+    const JsonObject& body)
+{
+    const auto first = stationOf(body, keys::kFrequencyKhz);
+    if (!first) {
+        return std::unexpected(first.error());
+    }
+    return withSecond(body, {.first = *first, .second = {}})
+        .and_then([&body](const CrystalMeasureRequest& request) {
+            return withPolicy(body, request);
+        });
+}
+
+/// Adds the three values of a crystal calibration.
+// uses-cert: stamp GOLD 9261-64D6-A4C1-60C3
+void addChange(JsonBuilder& body, const CrystalChange& change)
+{
+    body.addUnsigned(keys::kIbias, change.bias.value().value());
+    body.addUnsigned(keys::kCtun, change.trim.value().value());
+    body.addSigned(keys::kXtalFreqHz, change.frequency.value().value());
+}
+
 }  // namespace
 
 // uses-cert: stamp GOLD EBBF-31C9-D19B-4E0A
@@ -81,6 +152,29 @@ std::string serializeAntennaSaved(const AntennaCalibration& calibration)
     body.addText(keys::kStatus, tokens::kSaved);
     body.addText(keys::kBand, tokenOfBand(calibration.band));
     body.addUnsigned(keys::kAntcap, calibration.cap.value().value());
+    return body.str();
+}
+
+// uses-cert: stamp GOLD F0C3-3540-AB8F-BB21
+std::expected<CrystalMeasureRequest, ApiError> parseCrystalMeasure(
+    std::string_view body)
+{
+    return JsonReader::parse(body).and_then(measureOf);
+}
+
+// uses-cert: stamp GOLD A56B-AEBB-FEB6-8891
+std::string serializeCrystalProposal(const CrystalProposalView& proposal)
+{
+    JsonBuilder body;
+    body.addText(keys::kStatus, tokens::kMeasured);
+    body.addSigned(keys::kFreqoffPpm, proposal.offset.value());
+    body.addUnsigned(keys::kStations,
+                     static_cast<std::uint64_t>(proposal.stations));
+    body.addBool(keys::kUnchanged, JsonBool{proposal.change ==
+                                            ProposalChange::Unchanged});
+    body.addText(keys::kRestore, kRestoreWords.at(static_cast<std::size_t>(
+                                     proposal.restore)));
+    addChange(body, proposal.proposed);
     return body.str();
 }
 

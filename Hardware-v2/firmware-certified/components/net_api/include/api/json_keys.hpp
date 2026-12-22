@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9431-53B0-4146-E317
+// uses-cert: stamp-file GOLD FF76-DC02-9D1C-1539
 /// @file
 /// Member names and tokens of the app contract, taken from the legacy
 /// firmware.
@@ -172,6 +172,15 @@ constexpr std::string_view kProgress = "progress";
 constexpr std::string_view kPoints = "points";
 constexpr std::string_view kFreqKhz = "freq_khz";
 
+/// Members of the crystal calibration.
+constexpr std::string_view kSecondFrequencyKhz = "second_frequency_khz";
+constexpr std::string_view kInterrupt = "interrupt";
+constexpr std::string_view kUnchanged = "unchanged";
+constexpr std::string_view kRestore = "restore";
+constexpr std::string_view kIbias = "ibias";
+constexpr std::string_view kCtun = "ctun";
+constexpr std::string_view kXtalFreqHz = "xtal_freq_hz";
+
 }  // namespace api::keys
 
 namespace api::tokens {
@@ -297,5 +306,19 @@ constexpr std::string_view kStarted = "started";
 constexpr std::string_view kNoResource = "no_resource";
 /// Reason of a slide that is not there.
 constexpr std::string_view kNoSlide = "no_slide";
+
+/// Value of "status" of a measure and words of its "restore".
+constexpr std::string_view kMeasured = "measured";
+constexpr std::string_view kRestoreOk = "ok";
+constexpr std::string_view kRestoreFailed = "failed";
+constexpr std::string_view kRestoreNone = "none";
+/// Reasons of a crystal calibration that was not done.
+constexpr std::string_view kListening = "listening";
+constexpr std::string_view kWeakSignal = "weak_signal";
+constexpr std::string_view kUnstable = "unstable";
+constexpr std::string_view kStationsDisagree = "stations_disagree";
+constexpr std::string_view kOutOfLimits = "out_of_limits";
+constexpr std::string_view kBootFailed = "boot_failed";
+constexpr std::string_view kNotMeasured = "not_measured";
 
 }  // namespace api::tokens

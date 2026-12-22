@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8D77-3A0A-BAA9-2209
+// uses-cert: stamp-file GOLD 335B-14B3-52BD-9574
 /// @file
 /// Tests of the status lines the server sends for the boot-path codes.
 #include <gtest/gtest.h>
@@ -39,7 +39,7 @@ TEST(HttpStatusLineTest, UnknownCodeIsAnInternalError)
 
 /// Every status a boot endpoint can answer has a line of its own, starting
 /// with its code; none falls back to the unknown line by mistake.
-// uses-cert: stamp GOLD 8B3C-90C7-EED5-5185
+// uses-cert: stamp GOLD 7683-D12F-8F1D-5ABD
 TEST(HttpStatusLineTest, EveryHttpStatusHasItsOwnLine)
 {
     using boot::HttpStatus;
@@ -47,7 +47,8 @@ TEST(HttpStatusLineTest, EveryHttpStatusHasItsOwnLine)
         HttpStatus::Ok,       HttpStatus::BadRequest,
         HttpStatus::Forbidden, HttpStatus::NotFound,
         HttpStatus::Conflict, HttpStatus::PayloadTooLarge,
-        HttpStatus::TooManyRequests, HttpStatus::InternalError};
+        HttpStatus::TooManyRequests, HttpStatus::InternalError,
+        HttpStatus::UnprocessableContent, HttpStatus::BadGateway};
 
     for (const HttpStatus status : all) {
         const auto code = static_cast<std::uint16_t>(status);

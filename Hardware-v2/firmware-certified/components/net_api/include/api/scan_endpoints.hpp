@@ -14,7 +14,7 @@ namespace api {
 
 /// POST /api/tuner/scan, a long route: searches one station within
 /// kStationScanDeadline. Failures answer as the tuner commands.
-// uses-cert: stamp GOLD 2208-5463-1663-92AD
+// uses-cert: stamp GOLD DECC-BDCF-315C-8E5F
 class StationScanEndpoint final : public ILongEndpoint {
 public:
     /// Serves the route over the port, which must outlive the endpoint.
@@ -44,7 +44,7 @@ private:
 /// POST /api/tuner/scan/full, a long route: lists a band within
 /// kBandScanDeadline; a scan cut short answers 200 with "complete":false.
 /// Another band is 400 invalid_band.
-// uses-cert: stamp GOLD 0B66-BDE3-6A2C-A742
+// uses-cert: stamp GOLD C548-F8E0-ED95-B77E
 class BandScanEndpoint final : public ILongEndpoint {
 public:
     /// Serves the route over the port, which must outlive the endpoint.

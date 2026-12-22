@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 745B-91D6-119E-407E
+// uses-cert: stamp-file GOLD 8A4C-E14F-EBD7-2B22
 /// @file
 /// Numbers of the tests of the radio routes.
 #pragma once
@@ -63,5 +63,11 @@ constexpr std::int32_t kCnr = 12;
 /// An antenna setting and the largest one.
 constexpr std::uint8_t kCap = 37;
 constexpr std::uint8_t kLargestCap = 128;
+
+/// A crystal calibration and a measured offset.
+constexpr std::int32_t kCrystalHz = 19199750;
+constexpr std::uint8_t kBias = 72;
+constexpr std::uint8_t kTrim = 5;
+constexpr std::int32_t kOffsetPpm = -13;
 
 }  // namespace api_test

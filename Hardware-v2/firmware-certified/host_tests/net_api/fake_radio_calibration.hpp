@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 24C3-4C27-AE78-E730
+// uses-cert: stamp-file GOLD B905-B507-4B3D-3632
 /// @file
 /// Fake of the calibration port.
 #pragma once
@@ -7,17 +7,45 @@
 #include <vector>
 
 #include "api/radio_calibration.hpp"
+#include "radio_test_constants.hpp"
 
 namespace api_test {
 
+/// The values a board could propose.
+// uses-cert: stamp GOLD 13D4-FE4E-E3DF-2290
+inline api::CrystalChange proposedChange()
+{
+    return {api::CrystalFrequencySetting::fixed(
+                core::Frequency<core::Hz>{kCrystalHz}),
+            api::CrystalBiasSetting::fixed(
+                core::Id<api::CrystalBiasTag>{kBias}),
+            api::CrystalTrimSetting::fixed(
+                core::Id<api::CrystalTrimTag>{kTrim})};
+}
+
+/// What the measures asked.
+// uses-cert: stamp GOLD A787-246B-C006-4C29
+struct MeasureCalls {
+    /// Every request.
+    std::vector<api::CrystalMeasureRequest> requests;
+    /// The time each one was given.
+    std::vector<core::Delay<core::ms>> deadlines;
+};
+
 /// A calibration that records what it was asked.
-// uses-cert: stamp GOLD 0663-E025-38E5-AA40
+// uses-cert: stamp GOLD 1863-9AB7-194A-BCA6
 class FakeRadioCalibration final : public api::IRadioCalibration {
 public:
     /// Failure the save answers, when set.
     std::optional<api::PortFailure> failure;
     /// Every antenna setting saved.
     std::vector<api::AntennaCalibration> saved;
+    /// Failure the measure and the apply answer, when set.
+    std::optional<api::CalibrationFailure> crystalFailure;
+    /// Proposal the measure answers.
+    api::CrystalProposalView proposal{.proposed = proposedChange()};
+    /// The measures asked.
+    MeasureCalls measures;
 
     /// Records the setting.
     // uses-cert: stamp GOLD FCA0-EB3A-469B-811D
@@ -29,6 +57,21 @@ public:
             return std::unexpected(*failure);
         }
         return {};
+    }
+
+    /// Records the request.
+    [[nodiscard]] std::expected<api::CrystalProposalView,
+                                api::CalibrationFailure>
+    // uses-cert: stamp GOLD 47E7-994F-C84D-E3A9
+    measureCrystal(const api::CrystalMeasureRequest& request,
+                   core::Delay<core::ms> within) override
+    {
+        measures.requests.push_back(request);
+        measures.deadlines.push_back(within);
+        if (crystalFailure) {
+            return std::unexpected(*crystalFailure);
+        }
+        return proposal;
     }
 };
 

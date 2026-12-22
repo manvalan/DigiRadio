@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3B3F-2BE5-29A5-D488
+// uses-cert: stamp-file GOLD 9D8C-B6C1-7FDD-8EEE
 /// @file
 /// The scan routes: gate, body, one call of the port, answer.
 
@@ -9,6 +9,7 @@
 #include "api/long_constants.hpp"
 #include "api/scan_codec.hpp"
 #include "api/status_answers.hpp"
+#include "long_refusal.hpp"
 
 namespace api {
 
@@ -46,15 +47,11 @@ std::expected<ScanRequest, boot::HttpResponse> StationScanEndpoint::requestOf(
     return *parsed;
 }
 
-// uses-cert: stamp GOLD 6BCC-88E7-06BC-9252
+// uses-cert: stamp GOLD 9909-0E9A-78A2-C163
 std::optional<boot::HttpResponse> StationScanEndpoint::refusal(
     const boot::HttpRequest& request) const
 {
-    const auto parsed = requestOf(request);
-    if (!parsed) {
-        return parsed.error();
-    }
-    return std::nullopt;
+    return refusalIn(requestOf(request));
 }
 
 // uses-cert: stamp GOLD 297E-17AF-1177-AD2E
@@ -86,15 +83,11 @@ std::expected<TunerBand, boot::HttpResponse> BandScanEndpoint::bandOf(
     return *band;
 }
 
-// uses-cert: stamp GOLD FDB2-3F76-F985-2A71
+// uses-cert: stamp GOLD B7ED-CB7A-6624-ACA8
 std::optional<boot::HttpResponse> BandScanEndpoint::refusal(
     const boot::HttpRequest& request) const
 {
-    const auto band = bandOf(request);
-    if (!band) {
-        return band.error();
-    }
-    return std::nullopt;
+    return refusalIn(bandOf(request));
 }
 
 // uses-cert: stamp GOLD 1FFD-AF75-95C6-BD3D
