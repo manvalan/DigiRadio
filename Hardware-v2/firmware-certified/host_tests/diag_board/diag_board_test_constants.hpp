@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD ACCB-9502-611A-4A86
+// uses-cert: stamp-file GOLD 32F9-8E00-6AC2-ED53
 /// @file
 /// Values of the host tests of the checks of the board.
 #pragma once
@@ -20,5 +20,21 @@ inline constexpr std::uint32_t kLaterReadMs = 6000;
 inline constexpr std::uint8_t kBatteryAndInputFault = 0x18;
 /// A fault byte of REG0C with the watchdog and boost faults.
 inline constexpr std::uint8_t kWatchdogAndBoostFault = 0xC0;
+
+
+/// Last uptime at which the gauge is still warming, then the first after.
+inline constexpr std::uint32_t kStillWarmingMs = 999;
+/// First uptime at which the charge of the gauge is valid.
+inline constexpr std::uint32_t kWarmedUpMs = 1000;
+/// A cell voltage of a charged battery.
+inline constexpr core::Voltage<core::mV> kCellVoltage{3900};
+/// The voltage a VCELL register of 0xFFFF reads as.
+inline constexpr core::Voltage<core::mV> kBlankCellVoltage{5119};
+/// The highest voltage below the full scale.
+inline constexpr core::Voltage<core::mV> kBelowFullScale{5118};
+/// A SOC register of a charged battery.
+inline constexpr std::uint16_t kChargeRegister = 0x5000;
+/// A SOC register that reads blank.
+inline constexpr std::uint16_t kBlankRegister = 0xFFFF;
 
 }  // namespace diag_test

@@ -1,9 +1,12 @@
-// uses-cert: stamp-file GOLD 2E61-194A-1C0A-198B
+// uses-cert: stamp-file GOLD E5B7-3E4A-A169-AEC2
 /// @file
 /// Words of the checks of the board. This file holds values only.
 #pragma once
 
 #include <array>
+#include <cstdint>
+
+#include "core/quantity.hpp"
 
 namespace diag {
 
@@ -46,5 +49,23 @@ inline constexpr char kBusErrorDetail[] = "bus_error";
 inline constexpr char kBatteryFaultDetail[] = "battery_fault";
 /// Detail of a present NTC_FAULT.
 inline constexpr char kNtcFaultDetail[] = "ntc_fault";
+
+
+/// Time from the start before the charge of the gauge is valid
+/// (MAX17048 p. 10).
+inline constexpr core::Delay<core::ms> kGaugeWarmUp{1000};
+/// The voltage a VCELL register of 0xFFFF reads as; no cell reaches it.
+inline constexpr core::Voltage<core::mV> kGaugeFullScale{5119};
+/// A register of the gauge that nothing drove.
+inline constexpr std::uint16_t kBlankGaugeRegister = 0xFFFF;
+
+/// Detail of a gauge that does not acknowledge.
+inline constexpr char kGaugeAbsentDetail[] = "absent";
+/// Detail of a device that answers but is not a MAX17048.
+inline constexpr char kNotAGaugeDetail[] = "not_a_gauge";
+/// Detail of figures that no cell gives.
+inline constexpr char kImplausibleDetail[] = "implausible";
+/// Detail of a reading taken before the gauge is ready.
+inline constexpr char kWarmingDetail[] = "warming";
 
 }  // namespace diag

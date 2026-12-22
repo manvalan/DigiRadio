@@ -22,13 +22,13 @@
   "level": "gold",
   "summary": {
     "module": {
-      "gold": 2295
+      "gold": 2298
     },
     "class": {
-      "gold": 2391
+      "gold": 2393
     },
     "function": {
-      "gold": 9401
+      "gold": 9415
     }
   },
   "failures": {},
@@ -59957,12 +59957,12 @@
       "language": "cpp",
       "lines": [
         2,
-        50
+        71
       ],
-      "sha256": "14adb82e4ec8a1573bd448e66df8a88179315e6f6143e7db4978565f6c68e82d",
+      "sha256": "7529cfdac3ad20524824d438152daab40958767c0f1c8f1481325e5d5d7c5d32",
       "metrics": {
-        "length_lines": 49,
-        "max_line_width": 70,
+        "length_lines": 70,
+        "max_line_width": 72,
         "todo_count": 0,
         "magic_numbers": 0,
         "mutable_globals": 0,
@@ -59972,8 +59972,60 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "2E61-194A-1C0A-198B",
+      "stamp": "E5B7-3E4A-A169-AEC2",
       "children": []
+    },
+    {
+      "kind": "module",
+      "name": "components/diag_board/include/diag_board/gauge_check.hpp",
+      "path": "components/diag_board/include/diag_board/gauge_check.hpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        30
+      ],
+      "sha256": "32e0e3a3e8253fa0bc2d95b8a0c4fd06396d738783bd6c7833c42df80b861d86",
+      "metrics": {
+        "length_lines": 30,
+        "max_line_width": 74,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "044D-2B6C-1798-D74A",
+      "children": [
+        {
+          "kind": "class",
+          "name": "diag::GaugeCheck",
+          "path": "components/diag_board/include/diag_board/gauge_check.hpp",
+          "language": "cpp",
+          "lines": [
+            16,
+            28
+          ],
+          "sha256": "0c256b18af737147fd11754156c6f356b6a0d5b4e9c17cf531b8bc0cd3d5e257",
+          "metrics": {
+            "field_count": 1,
+            "method_count": 2,
+            "length_lines": 13,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 2
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "D9E9-DA85-E692-C5B5",
+          "children": []
+        }
+      ]
     },
     {
       "kind": "module",
@@ -60751,6 +60803,228 @@
               "level": "gold",
               "certified": true,
               "stamp": "7FCC-CCD2-536E-E81F",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/diag_board/src/gauge_check.cpp",
+      "path": "components/diag_board/src/gauge_check.cpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        66
+      ],
+      "sha256": "ac2ecac3001e6dc8e77cf31f7bde63369ce474286cc04ffe400c490056775e8a",
+      "metrics": {
+        "length_lines": 66,
+        "max_line_width": 74,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "3CAF-B5EB-7408-0268",
+      "children": [
+        {
+          "kind": "function",
+          "name": "diag::isPlausible",
+          "path": "components/diag_board/src/gauge_check.cpp",
+          "language": "cpp",
+          "lines": [
+            13,
+            18
+          ],
+          "sha256": "0964ed2b6c6847c2a15c2c64606979c6bc0bf554b82b9ff7649e88bf4ae3c1de",
+          "metrics": {
+            "cyclomatic_complexity": 3,
+            "parameter_count": 1,
+            "length_lines": 6,
+            "max_line_width": 59,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "CAFE-6CD7-AFB8-0AD3",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "diag::detailOf",
+          "path": "components/diag_board/src/gauge_check.cpp",
+          "language": "cpp",
+          "lines": [
+            21,
+            36
+          ],
+          "sha256": "cc6f896244b8d7d8b3e16ea778579b337864334712e9206a0848bff58cf1e9a1",
+          "metrics": {
+            "cyclomatic_complexity": 7,
+            "parameter_count": 1,
+            "length_lines": 16,
+            "max_line_width": 74,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 4,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "A833-9612-1C98-EADF",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "diag::verdictOf",
+          "path": "components/diag_board/src/gauge_check.cpp",
+          "language": "cpp",
+          "lines": [
+            39,
+            50
+          ],
+          "sha256": "56c35b023d3b74cc0b23c675db423149fc5e1b778b6bf82f31ebb3c4f8bbb00f",
+          "metrics": {
+            "cyclomatic_complexity": 3,
+            "parameter_count": 2,
+            "length_lines": 12,
+            "max_line_width": 67,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 2,
+            "boolean_parameters": 0,
+            "activated_objects": 4,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "D279-9302-EC39-0C9F",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "diag::GaugeCheck",
+          "path": "components/diag_board/src/gauge_check.cpp",
+          "language": "cpp",
+          "lines": [
+            54,
+            64
+          ],
+          "sha256": "2df20540529ab048968498e0cbfcb3e55191e57288f82ef79e65482fd8a571c7",
+          "metrics": {
+            "length_lines": 11
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "152A-38EE-D3EE-6B65",
+          "children": [
+            {
+              "kind": "function",
+              "name": "diag::GaugeCheck::onReading",
+              "path": "components/diag_board/src/gauge_check.cpp",
+              "language": "cpp",
+              "lines": [
+                54,
+                59
+              ],
+              "sha256": "4a74650b0675204953622ffa0d8a07f1050c73d979d700a92cb8ee3dab8c5bfc",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 2,
+                "length_lines": 6,
+                "max_line_width": 65,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 3,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "6518-4735-0948-5A6C",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "diag::GaugeCheck::read",
+              "path": "components/diag_board/src/gauge_check.cpp",
+              "language": "cpp",
+              "lines": [
+                61,
+                64
+              ],
+              "sha256": "fdd33a8cdd44426087f4828df838b7ffa7b9d4e22b57eebf45caadbb62efbb39",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 4,
+                "max_line_width": 32,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "A452-E93C-06A5-C13F",
               "children": []
             }
           ]
@@ -293924,12 +294198,12 @@
       "language": "cpp",
       "lines": [
         2,
-        24
+        40
       ],
-      "sha256": "2489e998141e124a846bc6506555815897dab802c290e3954f6c1c1a96ff044a",
+      "sha256": "00120412d89fd40017df5d1176886985b9c1014d8730e3e75aedb804cf7cd68c",
       "metrics": {
-        "length_lines": 23,
-        "max_line_width": 67,
+        "length_lines": 39,
+        "max_line_width": 74,
         "todo_count": 0,
         "magic_numbers": 0,
         "mutable_globals": 0,
@@ -293939,7 +294213,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "ACCB-9502-611A-4A86",
+      "stamp": "32F9-8E00-6AC2-ED53",
       "children": []
     },
     {
@@ -293999,6 +294273,347 @@
           "level": "gold",
           "certified": true,
           "stamp": "6F79-7D7C-2158-D35B",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "host_tests/diag_board/gauge_check_tests.cpp",
+      "path": "host_tests/diag_board/gauge_check_tests.cpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        103
+      ],
+      "sha256": "e95781e0614884018db68f25c4196a89291a1c3b06b44bd0bb03236f9080d670",
+      "metrics": {
+        "length_lines": 103,
+        "max_line_width": 74,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "0F61-DA8E-E09D-ADFF",
+      "children": [
+        {
+          "kind": "function",
+          "name": "present",
+          "path": "host_tests/diag_board/gauge_check_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            24,
+            29
+          ],
+          "sha256": "a9128955224501fa6e10c533bc318906b2d7e475ec9cbdbd85cd596f9c0d5a0b",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 6,
+            "max_line_width": 72,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "10F0-084B-AF73-E433",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "healthy",
+          "path": "host_tests/diag_board/gauge_check_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            32,
+            35
+          ],
+          "sha256": "826d1310554775152ffae2b3311f7a40852096151d66f8e697471f47a8165e71",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 0,
+            "length_lines": 4,
+            "max_line_width": 72,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "E19C-2440-856F-1519",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(GaugeCheck,IsNotReadBeforeAReading)",
+          "path": "host_tests/diag_board/gauge_check_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            39,
+            43
+          ],
+          "sha256": "8e4572ae38a27081d4221ab5d5826c7589c595caf27d94743b2ba5c4d6f180aa",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 5,
+            "max_line_width": 54,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "2032-C011-7360-B1BB",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(GaugeCheck,IsWarmingInTheFirstSecond)",
+          "path": "host_tests/diag_board/gauge_check_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            45,
+            50
+          ],
+          "sha256": "3839586323b40f9c9ea32c611e7fe43b69ce08a2058f4bc6bf421310192b18a4",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 6,
+            "max_line_width": 59,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "0F2E-C5AB-CD9C-02DF",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(GaugeCheck,PassesOnAPlausibleReadingAfterTheWarmUp)",
+          "path": "host_tests/diag_board/gauge_check_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            52,
+            58
+          ],
+          "sha256": "d45a1d8c9fd2bc18c783f8a6d39d7b93f17603f48f394590a3360d057ce03692",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 7,
+            "max_line_width": 62,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "08EF-CB76-C100-4194",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(GaugeCheck,FailsWithoutAGauge)",
+          "path": "host_tests/diag_board/gauge_check_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            60,
+            67
+          ],
+          "sha256": "1f5593c537839050741101288a5e39dc36bef09e07088418be36cd2d018d5abf",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 8,
+            "max_line_width": 65,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "5068-9054-FD12-C0B5",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(GaugeCheck,TellsAForeignDeviceFromABusError)",
+          "path": "host_tests/diag_board/gauge_check_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            69,
+            80
+          ],
+          "sha256": "ecc5129f64cee717fe948694cbf9a16f6f83c9e471e6291b2751be6e02a2e1ac",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 2,
+            "length_lines": 12,
+            "max_line_width": 73,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 4,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "593E-2C24-EE86-366C",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(GaugeCheck,FailsOnFiguresNoCellGives)",
+          "path": "host_tests/diag_board/gauge_check_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            82,
+            94
+          ],
+          "sha256": "8e65d33436ca59297bfe4540c46b9252c5b9c52786f4f27231df95f4c5b9ba03",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 2,
+            "length_lines": 13,
+            "max_line_width": 74,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "34AB-E82D-268B-604C",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(GaugeCheck,TakesAVoltageJustBelowTheFullScale)",
+          "path": "host_tests/diag_board/gauge_check_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            96,
+            103
+          ],
+          "sha256": "ba84b5521b444509604598095ab72f5e95c02fbf2d36b0a80dcadcc51e3bddc4",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 8,
+            "max_line_width": 56,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "2954-7C40-0912-B574",
           "children": []
         }
       ]
@@ -451172,5 +451787,5 @@
       ]
     }
   ],
-  "certificate_id": "9989-ED9F-E3C2-28BE"
+  "certificate_id": "5355-D372-58D8-212E"
 }
