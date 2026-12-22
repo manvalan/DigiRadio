@@ -21,7 +21,7 @@ namespace dsp {
 /// byte at that position is clocked out. A read therefore clocks the header
 /// and then zeros, and drops what arrived under the header. The frames live
 /// in the object: use one bus from one task at a time.
-// uses-cert: stamp GOLD 2CEA-3360-175C-1CB6
+// uses-cert: stamp GOLD 0B5D-88DF-A217-015D
 class SpiAdauBus final : public IAdauBus {
 public:
     /// The device must outlive the bus.

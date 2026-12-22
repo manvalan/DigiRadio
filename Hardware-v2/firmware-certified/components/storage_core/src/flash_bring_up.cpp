@@ -1,7 +1,9 @@
-// uses-cert: stamp-file GOLD FBFF-B925-ED76-7E1A
+// uses-cert: stamp-file GOLD D824-F83B-57DD-7AD6
 /// @file
 /// Release from deep power-down and cooperative wait for the end of a write.
 #include "storage/flash_bring_up.hpp"
+
+#include "platform/byte_count.hpp"
 
 #include <array>
 #include <cstdint>
@@ -40,7 +42,7 @@ platform::PlatformStatus FlashBringUp::settle()
     return {};
 }
 
-// uses-cert: stamp GOLD 7F30-87F7-99E4-EE14
+// uses-cert: stamp GOLD EF2D-036F-E990-FA91
 platform::PlatformResult<bool> FlashBringUp::writing()
 {
     const std::array<std::uint8_t, 2> out{kOpReadStatus, kDummyByte};
@@ -49,7 +51,7 @@ platform::PlatformResult<bool> FlashBringUp::writing()
     if (!count) {
         return std::unexpected{count.error()};
     }
-    if (*count != in.size()) {
+    if (*count != platform::byteCount(in.size())) {
         return std::unexpected{platform::PlatformError::Driver};
     }
     return (in.back() & kWipBit) != 0;

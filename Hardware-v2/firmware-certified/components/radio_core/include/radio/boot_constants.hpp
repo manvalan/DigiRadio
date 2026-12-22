@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8425-1F22-CB92-8F00
+// uses-cert: stamp-file GOLD 101F-7191-A76E-05CF
 /// @file
 /// Waits and reply layout of the boot of the Si4684 (AN649 and the legacy
 /// driver). Nothing else in the boot code holds a number.
@@ -7,17 +7,18 @@
 #include <cstddef>
 #include <cstdint>
 
+#include "core/pin_level.hpp"
 #include "core/quantity.hpp"
 #include "radio/radio_constants.hpp"
 
 namespace radio {
 
 /// Levels of the RSTB line: low holds the chip in reset.
-constexpr std::uint8_t kRstbAsserted = 0;
-constexpr std::uint8_t kRstbReleased = 1;
+constexpr core::PinLevel kRstbAsserted = core::PinLevel::Low;
+constexpr core::PinLevel kRstbReleased = core::PinLevel::High;
 
 /// Level of the SMODE line that selects SPI.
-constexpr std::uint8_t kSmodeSpi = 0;
+constexpr core::PinLevel kSmodeSpi = core::PinLevel::Low;
 
 /// Time RSTB stays low.
 constexpr core::Delay<core::ms> kResetLow{5};

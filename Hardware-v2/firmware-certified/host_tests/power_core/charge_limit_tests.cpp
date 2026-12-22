@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D98F-1AC9-6497-95FA
+// uses-cert: stamp-file GOLD EDBE-8965-6F76-E807
 /// @file
 /// Host tests of the charge current limit.
 
@@ -12,50 +12,58 @@ namespace {
 using platform::PlatformError;
 using power::ChargeLimit;
 
-/// Expects that the request is refused as a bad argument.
-// uses-cert: stamp GOLD B0CA-9625-CAE7-F25A
-void expectRefused(std::uint32_t ma)
+/// The limit asked for the milliamps.
+// uses-cert: stamp GOLD 117C-F738-1317-F465
+auto makeLimit(std::int32_t ma)
 {
-    const auto limit = ChargeLimit::fromMilliamps(ma);
+    return ChargeLimit::make(core::Current<core::mA>{ma});
+}
+
+/// Expects that the request is refused as a bad argument.
+// uses-cert: stamp GOLD AED7-3D31-77DF-B282
+void expectRefused(std::int32_t ma)
+{
+    const auto limit = ChargeLimit::make(core::Current<core::mA>{ma});
     ASSERT_FALSE(limit.has_value());
     EXPECT_EQ(limit.error(), PlatformError::BadArgument);
 }
 
 }  // namespace
 
-// uses-cert: stamp GOLD B596-24E7-E123-A737
+// uses-cert: stamp GOLD F68E-F625-B723-6C8D
 TEST(ChargeLimit, ZeroIsCodeZero)
 {
-    const auto limit = ChargeLimit::fromMilliamps(0);
+    const auto limit = ChargeLimit::make(core::Current<core::mA>{0});
     ASSERT_TRUE(limit.has_value());
-    EXPECT_EQ(limit->ichgCode(), 0);
+    EXPECT_EQ(limit->ichgCode().value(), 0);
 }
 
-// uses-cert: stamp GOLD A0DE-DEF9-CD83-DAAA
+// uses-cert: stamp GOLD DBC6-0806-E840-C985
 TEST(ChargeLimit, LessThanOneStepRoundsDownToZero)
 {
     const auto limit =
-        ChargeLimit::fromMilliamps(power_test::kBelowOneStepMa);
+        ChargeLimit::make(core::Current<core::mA>{power_test::kBelowOneStepMa});
     ASSERT_TRUE(limit.has_value());
-    EXPECT_EQ(limit->milliamps(), 0U);
+    EXPECT_EQ(limit->current().value(), 0);
 }
 
-// uses-cert: stamp GOLD 9854-2730-5FCA-8236
+// uses-cert: stamp GOLD F9C4-6F80-1E03-0D25
 TEST(ChargeLimit, OneStepIsCodeOne)
 {
-    const auto limit = ChargeLimit::fromMilliamps(power_test::kOneStepMa);
+    const auto limit =
+        makeLimit(power_test::kOneStepMa);
     ASSERT_TRUE(limit.has_value());
-    EXPECT_EQ(limit->ichgCode(), 1);
-    EXPECT_EQ(limit->milliamps(), power_test::kOneStepMa);
+    EXPECT_EQ(limit->ichgCode().value(), 1);
+    EXPECT_EQ(limit->current().value(), power_test::kOneStepMa);
 }
 
-// uses-cert: stamp GOLD 9498-CBDB-2D79-DA93
+// uses-cert: stamp GOLD 6803-0DCE-EC49-20F0
 TEST(ChargeLimit, BoardMaximumIsCodeSixteen)
 {
     const auto limit =
-        ChargeLimit::fromMilliamps(power_test::kExpectedMaxChargeMa);
+        makeLimit(power_test::kExpectedMaxChargeMa);
     ASSERT_TRUE(limit.has_value());
-    EXPECT_EQ(limit->ichgCode(), power_test::kExpectedMaxChargeCode);
+    EXPECT_EQ(limit->ichgCode().value(), power_test::kExpectedMaxChargeCode);
 }
 
 // uses-cert: stamp GOLD 78FA-23B7-423E-2D03
@@ -68,4 +76,10 @@ TEST(ChargeLimit, OneAboveTheMaximumIsRefused)
 TEST(ChargeLimit, ChipDefaultCurrentIsRefused)
 {
     expectRefused(power_test::kChipDefaultChargeMa);
+}
+
+// uses-cert: stamp GOLD 4F8D-2757-B692-8B84
+TEST(ChargeLimit, ANegativeRequestIsRefused)
+{
+    expectRefused(-power_test::kOneStepMa);
 }

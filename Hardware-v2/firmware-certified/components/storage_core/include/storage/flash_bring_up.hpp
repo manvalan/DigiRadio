@@ -13,7 +13,7 @@
 namespace storage {
 
 /// Wake-up and settling of one flash on its bus.
-// uses-cert: stamp GOLD 83D6-D01B-4327-8263
+// uses-cert: stamp GOLD 02FB-CEF9-E187-7E94
 class FlashBringUp {
 public:
     /// Works with the parts, which must outlive this object.

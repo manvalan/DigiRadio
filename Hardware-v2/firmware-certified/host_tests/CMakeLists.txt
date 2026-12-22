@@ -666,6 +666,7 @@ add_library(platform_core
   ../components/platform_core/src/platform_core.cpp)
 target_include_directories(platform_core PUBLIC
   ../components/platform_core/include)
+target_link_libraries(platform_core PUBLIC core)
 
 add_executable(board_constants_tests platform_core/board_constants_tests.cpp)
 target_link_libraries(board_constants_tests PRIVATE platform_core
@@ -692,7 +693,8 @@ add_test(NAME uart_tests COMMAND uart_tests)
 target_sources(platform_core PRIVATE
   ../components/platform_core/src/power_rails.cpp
   ../components/platform_core/src/analog_gate.cpp
-  ../components/platform_core/src/gate_record.cpp)
+  ../components/platform_core/src/gate_record.cpp
+  ../components/platform_core/src/analog_pins.cpp)
 
 add_executable(explicit_command_tests
   platform_core/explicit_command_tests.cpp)
@@ -972,9 +974,11 @@ add_test(NAME probe_http_tests COMMAND probe_http_tests)
 add_library(power_core
   ../components/power_core/src/charge_limit.cpp
   ../components/power_core/src/bq25896.cpp
+  ../components/power_core/src/bq25896_io.cpp
   ../components/power_core/src/charge_keeper.cpp
   ../components/power_core/src/charger_status.cpp
   ../components/power_core/src/max17048.cpp
+  ../components/power_core/src/max17048_register_io.cpp
   ../components/power_core/src/power_alert.cpp
   ../components/power_core/src/power_monitor.cpp
   ../components/power_core/src/ota_power_guard.cpp
@@ -983,7 +987,7 @@ add_library(power_core
   ../components/power_core/src/analog_auto_policy.cpp)
 target_include_directories(power_core PUBLIC
   ../components/power_core/include)
-target_link_libraries(power_core PUBLIC platform_core)
+target_link_libraries(power_core PUBLIC platform_core boot_core)
 
 add_executable(bq25896_registers_tests
   power_core/bq25896_registers_tests.cpp)
@@ -1032,6 +1036,10 @@ target_include_directories(ota_power_guard_tests PRIVATE platform_core)
 target_link_libraries(ota_power_guard_tests PRIVATE power_core GTest::gtest_main)
 add_test(NAME ota_power_guard_tests COMMAND ota_power_guard_tests)
 
+add_executable(fault_set_tests power_core/fault_set_tests.cpp)
+target_link_libraries(fault_set_tests PRIVATE power_core GTest::gtest_main)
+add_test(NAME fault_set_tests COMMAND fault_set_tests)
+
 add_executable(power_boot_tests power_core/power_boot_tests.cpp)
 target_include_directories(power_boot_tests PRIVATE platform_core)
 target_link_libraries(power_boot_tests PRIVATE power_core GTest::gtest_main)
@@ -1042,7 +1050,8 @@ add_library(platform_shell_host
   ../components/platform_shell/src/error_mapping.cpp)
 target_include_directories(platform_shell_host PUBLIC
   ../components/platform_shell/include
-  ../components/platform_core/include)
+  ../components/platform_core/include
+  ../components/core/include)
 
 add_executable(error_mapping_tests
   platform_shell/error_mapping_tests.cpp)
@@ -1621,7 +1630,8 @@ add_library(svc_playback
   ../components/services/src/last_station_memory.cpp
   ../components/services/src/playback_resume.cpp)
 target_include_directories(svc_playback PUBLIC ../components/services/include)
-target_link_libraries(svc_playback PUBLIC svc_stations svc_stored_volume)
+target_link_libraries(svc_playback PUBLIC svc_stations svc_stored_volume
+  core)
 
 add_executable(playback_state_tests services/playback_state_tests.cpp)
 target_link_libraries(playback_state_tests PRIVATE svc_playback
@@ -2248,6 +2258,47 @@ add_executable(esp_i2s_link_io_tests audio_shell/esp_i2s_link_io_tests.cpp)
 target_link_libraries(esp_i2s_link_io_tests PRIVATE aio_shell_logic
   GTest::gtest_main)
 add_test(NAME esp_i2s_link_io_tests COMMAND esp_i2s_link_io_tests)
+# ---- diag_core and diag_api (step G2) ----
+add_library(diag_core
+  ../components/diag_core/src/diag_check.cpp
+  ../components/diag_core/src/diag_registry.cpp
+  ../components/diag_core/src/self_test_with_peripherals.cpp
+  ../components/diag_core/src/reading_cell.cpp
+  ../components/diag_core/src/expected_checks.cpp)
+target_include_directories(diag_core PUBLIC ../components/diag_core/include)
+target_link_libraries(diag_core PUBLIC platform_core boot_core power_core)
+
+add_library(diag_api
+  ../components/diag_api/src/peripheral_checks.cpp
+  ../components/diag_api/src/boot_checks.cpp)
+target_include_directories(diag_api PUBLIC ../components/diag_api/include)
+target_link_libraries(diag_api PUBLIC diag_core net_api)
+
+add_executable(diag_checks_tests diag_core/diag_checks_tests.cpp)
+target_link_libraries(diag_checks_tests PRIVATE diag_core GTest::gtest_main)
+add_test(NAME diag_checks_tests COMMAND diag_checks_tests)
+
+add_executable(diag_registry_tests diag_core/diag_registry_tests.cpp)
+target_link_libraries(diag_registry_tests PRIVATE diag_core GTest::gtest_main)
+add_test(NAME diag_registry_tests COMMAND diag_registry_tests)
+
+add_executable(self_test_with_peripherals_tests
+  diag_core/self_test_with_peripherals_tests.cpp)
+target_include_directories(self_test_with_peripherals_tests PRIVATE boot_core .)
+target_link_libraries(self_test_with_peripherals_tests PRIVATE diag_core
+  GTest::gtest_main)
+add_test(NAME self_test_with_peripherals_tests
+  COMMAND self_test_with_peripherals_tests)
+
+add_executable(peripheral_checks_tests diag_core/peripheral_checks_tests.cpp)
+target_link_libraries(peripheral_checks_tests PRIVATE diag_api
+  GTest::gtest_main)
+add_test(NAME peripheral_checks_tests COMMAND peripheral_checks_tests)
+
+# The confirm task decides over the runner plus the peripheral checks.
+target_include_directories(confirm_task_tests PRIVATE diag_core)
+target_link_libraries(confirm_task_tests PRIVATE diag_core)
+
 add_executable(compact_status_tests ble_maint/compact_status_tests.cpp)
 target_include_directories(compact_status_tests PRIVATE ble_maint)
 target_link_libraries(compact_status_tests PRIVATE ble_maint
@@ -2769,6 +2820,35 @@ target_include_directories(profile_shell_tests PRIVATE
 target_link_libraries(profile_shell_tests PRIVATE svc_profiles svc_source
   boot_core GTest::gtest_main)
 add_test(NAME profile_shell_tests COMMAND profile_shell_tests)
+add_library(diag_board
+  ../components/diag_board/src/analog_gate_check.cpp
+  ../components/diag_board/src/battery_check.cpp
+  ../components/diag_board/src/charger_observers.cpp)
+target_include_directories(diag_board PUBLIC
+  ../components/diag_board/include)
+target_link_libraries(diag_board PUBLIC diag_core power_core)
+
+add_executable(reading_cell_tests diag_core/reading_cell_tests.cpp)
+target_link_libraries(reading_cell_tests PRIVATE diag_core GTest::gtest_main)
+add_test(NAME reading_cell_tests COMMAND reading_cell_tests)
+
+add_executable(analog_gate_check_tests
+  diag_board/analog_gate_check_tests.cpp)
+target_include_directories(analog_gate_check_tests PRIVATE diag_core)
+target_link_libraries(analog_gate_check_tests PRIVATE diag_board
+  GTest::gtest_main)
+add_test(NAME analog_gate_check_tests COMMAND analog_gate_check_tests)
+
+add_executable(expected_checks_tests diag_core/expected_checks_tests.cpp)
+target_link_libraries(expected_checks_tests PRIVATE diag_api
+  GTest::gtest_main)
+add_test(NAME expected_checks_tests COMMAND expected_checks_tests)
+
+add_executable(battery_check_tests diag_board/battery_check_tests.cpp)
+target_include_directories(battery_check_tests PRIVATE diag_core)
+target_link_libraries(battery_check_tests PRIVATE diag_board
+  GTest::gtest_main)
+add_test(NAME battery_check_tests COMMAND battery_check_tests)
 
 add_executable(dab_text_tests radio_core/dab_text_tests.cpp)
 target_link_libraries(dab_text_tests PRIVATE radio_core GTest::gtest_main)

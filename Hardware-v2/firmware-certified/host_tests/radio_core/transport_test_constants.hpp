@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FEE8-780C-AEFB-93AC
+// uses-cert: stamp-file GOLD F6D7-2713-CAE5-C9C4
 /// @file
 /// Values that the tests of the radio transport use. Expected values come
 /// from the datasheet and the task, not from the code under test.
@@ -7,6 +7,8 @@
 #include <array>
 #include <cstddef>
 #include <cstdint>
+
+#include "core/pin_level.hpp"
 
 namespace radio_test {
 
@@ -33,8 +35,8 @@ constexpr std::uint64_t kExpectedBootTimeoutMs = 3000;
 constexpr std::size_t kExpectedMuteReads = 3;
 
 /// Levels of the INTB line: the chip pulls it low.
-constexpr std::uint8_t kIntbLow = 0;
-constexpr std::uint8_t kIntbHigh = 1;
+constexpr core::PinLevel kIntbLow = core::PinLevel::Low;
+constexpr core::PinLevel kIntbHigh = core::PinLevel::High;
 
 /// Transfers of a send to a chip busy once: the write and two polls.
 constexpr std::size_t kSendTransfers = 3;

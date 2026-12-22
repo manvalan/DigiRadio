@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 04EF-1DF9-45F4-1700
+// uses-cert: stamp-file GOLD 0813-4913-BA98-E10C
 /// @file
 /// Host tests of the gates on the reset line and the bus of the chip.
 
@@ -18,11 +18,13 @@ using radio_test::ServiceRig;
 using radio_test::Step;
 
 /// What the journal holds after one assertion of the reset.
-const Journal kAsserted = {{Step::Rstb, radio::kRstbAsserted}};
+const Journal kAsserted = {
+    {Step::Rstb, static_cast<std::uint32_t>(radio::kRstbAsserted)}};
 
 /// One status read on the gated bus.
-// uses-cert: stamp GOLD 45C7-F721-9140-8FBA
-platform::PlatformResult<std::size_t> exchange(ServiceRig& rig)
+// uses-cert: stamp GOLD 742C-4492-E5DE-E240
+platform::PlatformResult<core::Size<core::bytes>> exchange(
+    ServiceRig& rig)
 {
     const std::array<std::uint8_t, radio::kCtsReplyBytes> out{};
     std::array<std::uint8_t, radio::kCtsReplyBytes> in{};

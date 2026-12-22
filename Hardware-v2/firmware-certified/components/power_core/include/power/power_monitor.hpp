@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD ED17-9290-A0E7-9E9E
+// uses-cert: stamp-file GOLD 2DE9-274A-CF9B-8266
 /// @file
 /// Periodic status of the charger, the gauge and the alert line.
 #pragma once
@@ -11,6 +11,7 @@
 #include "power/charge_keeper.hpp"
 #include "power/max17048.hpp"
 #include "power/power_alert.hpp"
+#include "power/power_observers.hpp"
 
 namespace power {
 
@@ -25,39 +26,29 @@ enum class ChargerHealth : std::uint8_t {
     Unknown,
 };
 
-/// What is known of the fuel gauge.
-enum class GaugeHealth : std::uint8_t {
-    /// A MAX17048 was read.
-    Present,
-    /// Nothing answers at the gauge address.
-    Absent,
-    /// It was not read.
-    Unknown,
-};
-
 /// State of the power parts at the last poll. Before the first one,
 /// everything is Unknown.
-// uses-cert: stamp GOLD 7FDF-6A8B-959F-CD76
+// uses-cert: stamp GOLD 8B6C-3D82-9826-ACDA
 struct PowerStatus {
     /// Health of the charger.
     ChargerHealth charger{ChargerHealth::Unknown};
-    /// Health of the gauge.
-    GaugeHealth gauge{GaugeHealth::Unknown};
-    /// Battery level; it is a measurement only when the gauge is Present.
-    BatteryLevel level{};
+    /// What is known of the gauge.
+    GaugePresence gauge{GaugePresence::Unknown};
+    /// Battery level; only a Present gauge gives one.
+    std::optional<BatteryLevel> level{};
     /// State of PWR_ALERT.
     AlertState alert{AlertState::Unknown};
-    /// Latched and present fault bytes of the charger; both zero while it
-    /// is Unknown.
-    FaultReading chargerFaults{};
+    /// Latched and present faults of the charger; none while it is
+    /// Unknown.
+    std::optional<FaultReading> chargerFaults{};
     /// Declared battery, as the charger follows it.
     BatteryFitted battery{BatteryFitted::No};
 };
 
 /// Keeps the last PowerStatus. The chips are read at most once per
-/// kPowerPollMs; the alert line is sampled on every poll, because its
+/// kPowerPoll; the alert line is sampled on every poll, because its
 /// debounce needs samples much closer than that.
-// uses-cert: stamp GOLD 3AF4-C17B-ABD7-3B65
+// uses-cert: stamp GOLD 9414-0540-2E92-B258
 class PowerMonitor {
 public:
     /// Watches the three parts and drives the charge without reading them
@@ -69,6 +60,10 @@ public:
     {
     }
 
+    /// Sets who is told about each real reading of the chips, never about
+    /// the kept status. Call it before the task that polls starts.
+    void observe(const PowerObservers& observers) noexcept;
+
     /// Samples the alert and, when a period has passed, sets the charge
     /// as declared and reads the charger and the gauge. Returns the outcome
     /// of that latest round: the charge error before the charger error,
@@ -79,28 +74,36 @@ public:
     [[nodiscard]] const PowerStatus& last() const noexcept;
 
 private:
+    /// When the chips were read last and what that gave.
+    // uses-cert: stamp GOLD 7428-6A45-F977-7662
+    struct Round {
+        /// Clock reading; empty before the first one.
+        std::optional<std::uint32_t> atMs;
+        /// Outcome of that reading.
+        platform::PlatformStatus outcome;
+    };
+
     /// True before the first reading and once a period has passed.
     [[nodiscard]] bool due(std::uint32_t nowMs) const noexcept;
 
     /// Sets the charge, then reads the charger and the gauge, whatever the
     /// steps before did.
-    [[nodiscard]] platform::PlatformStatus readChips();
+    [[nodiscard]] platform::PlatformStatus readChips(std::uint32_t nowMs);
 
     /// Stores the health of the charger.
-    [[nodiscard]] platform::PlatformStatus readCharger();
+    [[nodiscard]] platform::PlatformStatus readCharger(std::uint32_t nowMs);
 
     /// Stores the health and the level of the gauge.
-    [[nodiscard]] platform::PlatformStatus readGauge();
+    [[nodiscard]] platform::PlatformStatus readGauge(std::uint32_t nowMs);
 
     Bq25896& charger_;
     Max17048& gauge_;
     PowerAlert& alert_;
     ChargeKeeper& keeper_;
     PowerStatus status_;
-    /// Clock reading of the latest reading of the chips.
-    std::optional<std::uint32_t> readAtMs_;
-    /// Outcome of that reading.
-    platform::PlatformStatus outcome_;
+    /// The latest reading of the chips.
+    Round round_;
+    PowerObservers observers_;
 };
 
 }  // namespace power

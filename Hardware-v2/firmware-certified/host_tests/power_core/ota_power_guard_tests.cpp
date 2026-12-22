@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5AF2-56F6-55D7-B18C
+// uses-cert: stamp-file GOLD 196A-7C8D-25DB-E496
 /// @file
 /// Host tests of the power rules of an OTA.
 
@@ -24,7 +24,7 @@ namespace {
 
 using platform::PlatformError;
 using platform_test::FakeGpioPin;
-using power_test::kStartMs;
+using power_test::kStart;
 using Calls = std::vector<std::string>;
 
 /// Radio fake that records the power asked and can refuse the next call.
@@ -68,22 +68,22 @@ private:
 };
 
 /// A guard over the fake radio and the fake power domain.
-// uses-cert: stamp GOLD 343D-D4D1-28E4-7A98
+// uses-cert: stamp GOLD 167F-5F9E-F123-B7A7
 struct GuardRig {
     /// Asks the gate to switch the analog domain on, as a person's command
     /// would.
-    // uses-cert: stamp GOLD E0C6-A9F5-1497-E68E
+    // uses-cert: stamp GOLD 035F-8210-098A-AD92
     platform::PlatformStatus switchOn()
     {
         const auto command = platform::CommandAuthority::fromCommand(
             platform_test::CommandKeyForTests::make(),
             platform::CommandSource::Http);
-        return domain.gate.enableAnalog(command, kStartMs)
+        return domain.gate.enableAnalog(command, kStart)
             .transform([](platform::PowerChange /*change*/) {});
     }
 
     /// True when the switch is driven low and every analog pin floats.
-    // uses-cert: stamp GOLD E83E-BF1F-2034-4A68
+    // uses-cert: stamp GOLD C951-49B9-6531-8586
     [[nodiscard]] bool analogIsOff() const
     {
         const bool floating = std::ranges::all_of(
@@ -91,7 +91,7 @@ struct GuardRig {
                 return pin.state() == FakeGpioPin::PinState::HighZ;
             });
         return floating && !domain.rails.analogEnabled() &&
-               domain.enable.outputLevel() == 0;
+               domain.enable.outputLevel() == core::PinLevel::Low;
     }
 
     FakeRadioPower radio;
@@ -100,21 +100,21 @@ struct GuardRig {
 };
 
 /// Enable pin that lets another task act just before it is driven high.
-// uses-cert: stamp GOLD 24A2-75EF-F804-ECB9
+// uses-cert: stamp GOLD 2C15-A1FE-3D96-E857
 class HookedPin final : public platform::IGpioPin {
 public:
-    // uses-cert: stamp GOLD 4BD2-A44D-3C3D-1817
+    // uses-cert: stamp GOLD 3211-6998-A6D1-043E
     [[nodiscard]] platform::PlatformStatus setOutput(
-        std::uint8_t level) override
+        core::PinLevel level) override
     {
-        if (level != 0 && onRise) {
+        if (level != core::PinLevel::Low && onRise) {
             onRise();
         }
         return pin.setOutput(level);
     }
 
-    // uses-cert: stamp GOLD 36D4-DF17-A3AD-2176
-    [[nodiscard]] platform::PlatformResult<std::uint8_t> readLevel()
+    // uses-cert: stamp GOLD FB94-F3CF-DE1A-2A29
+    [[nodiscard]] platform::PlatformResult<core::PinLevel> readLevel()
         const override
     {
         return pin.readLevel();
@@ -133,13 +133,14 @@ public:
 };
 
 /// A guard over a gate whose enable line can be interrupted.
-// uses-cert: stamp GOLD B26B-33C4-9EFB-408A
+// uses-cert: stamp GOLD F540-EB89-EA5A-70C7
 struct HookedRig {
     FakeRadioPower radio;
     HookedPin enable;
     platform::PowerRails rails{enable};
     platform_test::FakeAnalogPins analog;
-    platform::AnalogGate gate{rails, analog.list};
+    platform::AnalogGate gate{
+        rails, platform::AnalogPins::fromSource(analog.source)};
     power::OtaPowerGuard guard{{radio, gate}};
 };
 
@@ -200,7 +201,7 @@ TEST(OtaPowerGuard, BeginReducesTxAndCutsTheAnalogDomain)
     EXPECT_TRUE(rig.guard.analogOffByOta());
 }
 
-// uses-cert: stamp GOLD F2B0-5142-3D6B-2EAE
+// uses-cert: stamp GOLD 16CD-1E24-5B5C-4CCA
 TEST(OtaPowerGuard, NoCommandPowersTheAnalogDomainDuringTheOta)
 {
     GuardRig rig;
@@ -208,10 +209,10 @@ TEST(OtaPowerGuard, NoCommandPowersTheAnalogDomainDuringTheOta)
     const auto status = rig.switchOn();
     ASSERT_FALSE(status.has_value());
     EXPECT_EQ(status.error(), PlatformError::OtaInProgress);
-    EXPECT_EQ(rig.domain.enable.outputLevel(), 0);
+    EXPECT_EQ(rig.domain.enable.outputLevel(), core::PinLevel::Low);
 }
 
-// uses-cert: stamp GOLD 85C1-5806-8247-2D17
+// uses-cert: stamp GOLD 3A80-AF4E-4A35-CC37
 TEST(OtaPowerGuard, SuccessKeepsTxReducedAndTheGateLocked)
 {
     GuardRig rig;
@@ -222,42 +223,42 @@ TEST(OtaPowerGuard, SuccessKeepsTxReducedAndTheGateLocked)
     EXPECT_EQ(rig.switchOn().error(), PlatformError::OtaInProgress);
     EXPECT_TRUE(rig.analogIsOff());
     EXPECT_TRUE(rig.guard.analogOffByOta());
-    EXPECT_FALSE(rig.guard.failed(kStartMs));
+    EXPECT_FALSE(rig.guard.failed());
 }
 
-// uses-cert: stamp GOLD 16CD-22B7-0880-91F7
+// uses-cert: stamp GOLD D97E-C691-4E03-78F5
 TEST(OtaPowerGuard, FailureNeverSwitchesTheAnalogDomainBackOn)
 {
     GuardRig rig;
     ASSERT_TRUE(rig.switchOn().has_value());
     ASSERT_TRUE(rig.guard.begin().has_value());
-    ASSERT_TRUE(rig.guard.failed(kStartMs + 1).has_value());
+    ASSERT_TRUE(rig.guard.failed().has_value());
     EXPECT_EQ(rig.radio.calls(), (Calls{"reduced", "normal"}));
     EXPECT_TRUE(rig.analogIsOff());
     EXPECT_TRUE(rig.guard.analogOffByOta());
 }
 
-// uses-cert: stamp GOLD 7580-9789-6E68-09B8
+// uses-cert: stamp GOLD D756-3540-58A7-6DAD
 TEST(OtaPowerGuard, AfterFailureANewCommandPowersTheDomain)
 {
     GuardRig rig;
     ASSERT_TRUE(rig.switchOn().has_value());
     ASSERT_TRUE(rig.guard.begin().has_value());
-    ASSERT_TRUE(rig.guard.failed(kStartMs).has_value());
+    ASSERT_TRUE(rig.guard.failed().has_value());
     ASSERT_TRUE(rig.switchOn().has_value());
-    EXPECT_EQ(rig.domain.enable.outputLevel(), 1);
+    EXPECT_EQ(rig.domain.enable.outputLevel(), core::PinLevel::High);
     EXPECT_FALSE(rig.guard.analogOffByOta());
     ASSERT_TRUE(rig.domain.gate.shutDown().has_value());
     EXPECT_FALSE(rig.guard.analogOffByOta());
 }
 
-// uses-cert: stamp GOLD F744-6148-515E-C8F0
+// uses-cert: stamp GOLD 8429-1260-4A8E-EB35
 TEST(OtaPowerGuard, ADomainThatWasOffIsNotOffByAFailedOta)
 {
     GuardRig rig;
     EXPECT_FALSE(rig.guard.analogOffByOta());
     ASSERT_TRUE(rig.guard.begin().has_value());
-    ASSERT_TRUE(rig.guard.failed(kStartMs).has_value());
+    ASSERT_TRUE(rig.guard.failed().has_value());
     EXPECT_FALSE(rig.guard.analogOffByOta());
 }
 
@@ -284,29 +285,29 @@ TEST(OtaPowerGuard, GateErrorIsReturnedAfterReducingTx)
     EXPECT_EQ(rig.radio.calls(), Calls{"reduced"});
 }
 
-// uses-cert: stamp GOLD D5B8-0B80-D0DB-9458
+// uses-cert: stamp GOLD B7B0-6E94-CEAD-1CA0
 TEST(OtaPowerGuard, RadioErrorAfterFailureStillUnlocksTheGate)
 {
     GuardRig rig;
     ASSERT_TRUE(rig.guard.begin().has_value());
     rig.radio.failNext(PlatformError::Timeout);
-    const auto status = rig.guard.failed(kStartMs);
+    const auto status = rig.guard.failed();
     ASSERT_FALSE(status.has_value());
     EXPECT_EQ(status.error(), PlatformError::Timeout);
     EXPECT_TRUE(rig.switchOn().has_value());
 }
 
-// uses-cert: stamp GOLD 4757-E680-2261-0922
+// uses-cert: stamp GOLD F289-3172-F6AE-F473
 TEST(OtaPowerGuard, RefusesFailedTwiceOrWithoutBegin)
 {
     GuardRig rig;
-    const auto early = rig.guard.failed(kStartMs);
+    const auto early = rig.guard.failed();
     ASSERT_FALSE(early.has_value());
     EXPECT_EQ(early.error(), PlatformError::BadArgument);
     EXPECT_TRUE(rig.radio.calls().empty());
     ASSERT_TRUE(rig.guard.begin().has_value());
-    ASSERT_TRUE(rig.guard.failed(kStartMs).has_value());
-    EXPECT_EQ(rig.guard.failed(kStartMs).error(), PlatformError::BadArgument);
+    ASSERT_TRUE(rig.guard.failed().has_value());
+    EXPECT_EQ(rig.guard.failed().error(), PlatformError::BadArgument);
 }
 
 // uses-cert: stamp GOLD C1C4-065B-C141-D488
@@ -318,57 +319,57 @@ TEST(OtaPowerGuard, RefusesASecondBegin)
     EXPECT_EQ(rig.radio.calls(), Calls{"reduced"});
 }
 
-// uses-cert: stamp GOLD C297-FBA3-82B4-01A2
+// uses-cert: stamp GOLD 63C8-1C28-F017-0C0E
 TEST(OtaPowerGuard, BeginCannotSlipInsideAPowerOn)
 {
     HookedRig rig;
     SlippingOta ota{rig};
 
     EXPECT_TRUE(rig.gate
-                    .enableAnalog(power_test::command(), kStartMs)
+                    .enableAnalog(power_test::command(), kStart)
                     .has_value());
     ota.task.join();
 
     EXPECT_FALSE(ota.slipped);
     EXPECT_FALSE(rig.rails.analogEnabled());
-    EXPECT_EQ(rig.enable.pin.outputLevel(), 0);
+    EXPECT_EQ(rig.enable.pin.outputLevel(), core::PinLevel::Low);
 }
 
 // Without the lock of shutDown, the pin would rise after the domain was off.
-// uses-cert: stamp GOLD C03B-B405-7CCC-FB73
+// uses-cert: stamp GOLD A5AA-2900-5F02-BC12
 TEST(OtaPowerGuard, ShutDownCannotSlipInsideAPowerOn)
 {
     HookedRig rig;
     SlippingShutDown off{rig};
 
     EXPECT_TRUE(rig.gate
-                    .enableAnalog(power_test::command(), kStartMs)
+                    .enableAnalog(power_test::command(), kStart)
                     .has_value());
     off.task.join();
 
     EXPECT_FALSE(off.slipped);
     EXPECT_FALSE(rig.rails.analogEnabled());
-    EXPECT_EQ(rig.enable.pin.outputLevel(), 0);
+    EXPECT_EQ(rig.enable.pin.outputLevel(), core::PinLevel::Low);
 }
 
 // Without the lock of lockForOta, it would read the domain as still off.
-// uses-cert: stamp GOLD 0897-86F2-3A60-1F79
+// uses-cert: stamp GOLD B369-4931-3EC8-16C6
 TEST(OtaPowerGuard, AnOtaBegunDuringAPowerOnRemembersItCutTheDomain)
 {
     HookedRig rig;
     SlippingOta ota{rig};
 
     EXPECT_TRUE(rig.gate
-                    .enableAnalog(power_test::command(), kStartMs)
+                    .enableAnalog(power_test::command(), kStart)
                     .has_value());
     ota.task.join();
-    ASSERT_TRUE(rig.guard.failed(kStartMs).has_value());
+    ASSERT_TRUE(rig.guard.failed().has_value());
 
     EXPECT_TRUE(rig.guard.analogOffByOta());
 }
 
 // The thread sanitizer build turns a data race here into a failure.
-// uses-cert: stamp GOLD 3608-DA32-016A-4746
+// uses-cert: stamp GOLD 49BE-E9F6-D6E2-658C
 TEST(OtaPowerGuard, CommandsFromAnotherTaskNeverPowerDuringAnOta)
 {
     GuardRig rig;
@@ -380,7 +381,7 @@ TEST(OtaPowerGuard, CommandsFromAnotherTaskNeverPowerDuringAnOta)
     for (std::uint32_t i = 0; i < platform_test::kConcurrentCycles; ++i) {
         ASSERT_TRUE(rig.guard.begin().has_value());
         EXPECT_TRUE(rig.analogIsOff());
-        ASSERT_TRUE(rig.guard.failed(kStartMs).has_value());
+        ASSERT_TRUE(rig.guard.failed().has_value());
     }
     commands.join();
 }

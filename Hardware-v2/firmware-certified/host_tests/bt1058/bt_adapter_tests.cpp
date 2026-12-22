@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E878-6029-7E38-207A
+// uses-cert: stamp-file GOLD 89E8-6B84-B952-1EE1
 /// @file
 /// Host tests of the adapters that join the BT1058 to the board layer: its
 /// control pins over GPIO and its view of the analog supply.
@@ -34,7 +34,8 @@ using platform_test::kCallSetOutput;
 
 using Calls = std::vector<std::string>;
 
-constexpr std::uint32_t kSettledMs = kStartMs + platform::kAnalogSettleMs;
+constexpr std::uint32_t kSettledMs =
+    kStartMs + platform::kAnalogSettle.value();
 
 const platform::ExplicitCommand kCommand =
     platform::CommandAuthority::fromCommand(
@@ -114,12 +115,13 @@ struct PinsRig {
 };
 
 /// A gate over fake lines, and the view of it.
-// uses-cert: stamp GOLD 863D-5B92-E754-E1DF
+// uses-cert: stamp GOLD AB09-7DA2-BE2F-C5FE
 struct ViewRig {
     FakeGpioPin enable;
     platform_test::FakeAnalogPins analog;
     platform::PowerRails rails{enable};
-    platform::AnalogGate gate{rails, analog.list};
+    platform::AnalogGate gate{
+        rails, platform::AnalogPins::fromSource(analog.source)};
     bt1058::GateAnalogView view{gate};
 };
 
@@ -159,26 +161,30 @@ TEST(BtGpioPins, BuildingTouchesNoPin)
     EXPECT_TRUE(rig.view.reads().empty());
 }
 
-// uses-cert: stamp GOLD FB84-14B5-0DA0-423F
+// uses-cert: stamp GOLD 0ECD-6E5D-31F4-A0A6
 TEST_P(BtGpioPinsEachPin, LowDrivesOnlyThatPinLow)
 {
     PinsRig rig;
-    ASSERT_TRUE(rig.driven(GetParam()).setOutput(1).has_value());
+    ASSERT_TRUE(rig.driven(GetParam())
+                    .setOutput(core::PinLevel::High)
+                    .has_value());
     rig.pins.set(GetParam(), BtPinMode::Low);
     const Calls expected{kCallSetOutput, kCallSetOutput};
     EXPECT_EQ(rig.driven(GetParam()).calls(), expected);
-    EXPECT_EQ(rig.driven(GetParam()).outputLevel(), 0);
+    EXPECT_EQ(
+        rig.driven(GetParam()).outputLevel(), core::PinLevel::Low);
     EXPECT_TRUE(rig.other(GetParam()).calls().empty());
 }
 
-// uses-cert: stamp GOLD 3002-BF74-7368-3863
+// uses-cert: stamp GOLD D4E5-63DA-21CE-EC18
 TEST_P(BtGpioPinsEachPin, HighDrivesOnlyThatPinHigh)
 {
     PinsRig rig;
     rig.pins.set(GetParam(), BtPinMode::High);
     EXPECT_EQ(rig.driven(GetParam()).calls(), Calls{kCallSetOutput});
     EXPECT_EQ(rig.driven(GetParam()).state(), FakeGpioPin::PinState::Output);
-    EXPECT_EQ(rig.driven(GetParam()).outputLevel(), 1);
+    EXPECT_EQ(
+        rig.driven(GetParam()).outputLevel(), core::PinLevel::High);
     EXPECT_TRUE(rig.other(GetParam()).calls().empty());
 }
 
@@ -299,43 +305,43 @@ TEST(GateAnalogView, IsOffWhileTheSupplyWasNeverSwitchedOn)
     EXPECT_EQ(rig.view.analog(at(kSettledMs)), AnalogState::Off);
 }
 
-// uses-cert: stamp GOLD CCAF-28C6-7CFC-35D2
+// uses-cert: stamp GOLD A642-B388-EB90-AC6F
 TEST(GateAnalogView, IsOnOnlyOnceTheSupplyHasSettled)
 {
     ViewRig rig;
-    ASSERT_TRUE(rig.gate.enableAnalog(kCommand, kStartMs).has_value());
+    ASSERT_TRUE(rig.gate.enableAnalog(kCommand, at(kStartMs)).has_value());
     EXPECT_EQ(rig.view.analog(at(kStartMs)), AnalogState::Off);
     EXPECT_EQ(rig.view.analog(at(kSettledMs - 1)), AnalogState::Off);
     EXPECT_EQ(rig.view.analog(at(kSettledMs)), AnalogState::On);
 }
 
-// uses-cert: stamp GOLD 916B-827C-0539-F06A
+// uses-cert: stamp GOLD C546-C393-3BDB-1F11
 TEST(GateAnalogView, IsOffAgainAfterTheSupplyIsCut)
 {
     ViewRig rig;
-    ASSERT_TRUE(rig.gate.enableAnalog(kCommand, kStartMs).has_value());
+    ASSERT_TRUE(rig.gate.enableAnalog(kCommand, at(kStartMs)).has_value());
     EXPECT_EQ(rig.view.analog(at(kSettledMs)), AnalogState::On);
     ASSERT_TRUE(rig.gate.shutDown().has_value());
     EXPECT_EQ(rig.view.analog(at(kSettledMs)), AnalogState::Off);
 }
 
-// uses-cert: stamp GOLD BEC2-CD49-C3C9-D6F5
+// uses-cert: stamp GOLD 405C-B016-2250-4909
 TEST(GateAnalogView, CountsEachRaiseOfTheSupply)
 {
     ViewRig rig;
     const core::PowerEpoch never = rig.view.powerEpoch();
-    ASSERT_TRUE(rig.gate.enableAnalog(kCommand, kStartMs).has_value());
+    ASSERT_TRUE(rig.gate.enableAnalog(kCommand, at(kStartMs)).has_value());
     const core::PowerEpoch raised = rig.view.powerEpoch();
     EXPECT_NE(raised, never);
-    ASSERT_TRUE(rig.gate.enableAnalog(kCommand, kSettledMs).has_value());
+    ASSERT_TRUE(rig.gate.enableAnalog(kCommand, at(kSettledMs)).has_value());
     EXPECT_EQ(rig.view.powerEpoch(), raised);
     ASSERT_TRUE(rig.gate.shutDown().has_value());
     EXPECT_EQ(rig.view.powerEpoch(), raised);
-    ASSERT_TRUE(rig.gate.enableAnalog(kCommand, kSettledMs).has_value());
+    ASSERT_TRUE(rig.gate.enableAnalog(kCommand, at(kSettledMs)).has_value());
     EXPECT_NE(rig.view.powerEpoch(), raised);
 }
 
-// uses-cert: stamp GOLD BA43-8DF1-1408-E45A
+// uses-cert: stamp GOLD 8A91-8C39-17EB-5272
 TEST(GateAnalogView, LookingSwitchesAndDrivesNothing)
 {
     ViewRig rig;
@@ -343,7 +349,7 @@ TEST(GateAnalogView, LookingSwitchesAndDrivesNothing)
     EXPECT_TRUE(rig.enable.calls().empty());
     EXPECT_TRUE(untouched(rig.analog));
     EXPECT_FALSE(rig.rails.analogEnabled());
-    ASSERT_TRUE(rig.gate.enableAnalog(kCommand, kStartMs).has_value());
+    ASSERT_TRUE(rig.gate.enableAnalog(kCommand, at(kStartMs)).has_value());
     // The gate releases the analog pins at power on; looking adds no call.
     const std::size_t madeByGate = callCount(rig.analog);
     EXPECT_EQ(rig.view.analog(at(kSettledMs)), AnalogState::On);

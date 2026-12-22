@@ -12,7 +12,7 @@ namespace dsp {
 
 /// The reset line is active low; SELFBOOT is held low across the reset and
 /// then floats.
-// uses-cert: stamp GOLD 6018-A89D-5E14-E841
+// uses-cert: stamp GOLD 4F11-61C6-17C4-8D46
 class GpioDspPins final : public IDspPins {
 public:
     /// Both pins must outlive the object; no line is touched here.

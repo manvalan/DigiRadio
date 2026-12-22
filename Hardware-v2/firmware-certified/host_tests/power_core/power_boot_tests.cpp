@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A257-8DDC-C191-4B78
+// uses-cert: stamp-file GOLD C6DD-8534-4BA4-AC38
 /// @file
 /// Host tests of the start-up order of the power chapter.
 
@@ -26,29 +26,31 @@ constexpr char kLogEnableLow[] = "enable low";
 constexpr char kLogEnableHigh[] = "enable high";
 
 /// Name of a write of the register in the shared log.
-// uses-cert: stamp GOLD BABB-2DA7-AF61-1CCC
-std::string writeEntry(std::uint8_t reg)
+// uses-cert: stamp GOLD D4F3-A9A3-0A4F-D924
+std::string writeEntry(power::ChargerRegister reg)
 {
-    return "write " + std::to_string(reg);
+    return "write " + std::to_string(reg.value());
 }
 
 /// Enable line that writes its drives into the shared log.
-// uses-cert: stamp GOLD 83A5-213C-8C95-5438
+// uses-cert: stamp GOLD 7378-418C-E005-5CCF
 class LoggingPin final : public platform::IGpioPin {
 public:
     // uses-cert: stamp GOLD F29C-359E-5080-1639
     explicit LoggingPin(Log& log) : log_{log} {}
 
-    // uses-cert: stamp GOLD AEBC-2AA2-7CD2-ABCA
+    // uses-cert: stamp GOLD C140-DA23-AE05-0F84
     [[nodiscard]] platform::PlatformStatus setOutput(
-        std::uint8_t level) override
+        core::PinLevel level) override
     {
-        log_.emplace_back(level == 0 ? kLogEnableLow : kLogEnableHigh);
+        log_.emplace_back(level == core::PinLevel::Low
+                              ? kLogEnableLow
+                              : kLogEnableHigh);
         return inner.setOutput(level);
     }
 
-    // uses-cert: stamp GOLD 0E8B-D1DC-926C-10FA
-    [[nodiscard]] platform::PlatformResult<std::uint8_t> readLevel()
+    // uses-cert: stamp GOLD E7BD-C7D1-E062-8A52
+    [[nodiscard]] platform::PlatformResult<core::PinLevel> readLevel()
         const override
     {
         return inner.readLevel();
@@ -68,38 +70,39 @@ private:
 };
 
 /// Charger bus that writes its register writes into the shared log.
-// uses-cert: stamp GOLD EFB9-28F4-A51A-12B6
+// uses-cert: stamp GOLD 2C36-D297-83CA-38C9
 class LoggingBus final : public platform::II2cBus {
 public:
     // uses-cert: stamp GOLD 650D-4E36-0B91-79CC
     explicit LoggingBus(Log& log) : log_{log} {}
 
-    // uses-cert: stamp GOLD 2DAB-7B9F-415B-00FA
+    // uses-cert: stamp GOLD 57C9-B9C5-5EBA-5CB9
     [[nodiscard]] platform::PlatformStatus probe(
-        std::uint8_t address, platform::I2cTiming timing) override
+        core::I2cAddress address, platform::I2cTimeout timeout) override
     {
-        return inner.probe(address, timing);
+        return inner.probe(address, timeout);
     }
 
-    // uses-cert: stamp GOLD 504E-C9B5-B818-F4DF
+    // uses-cert: stamp GOLD CB51-B4FC-4E47-29CA
     [[nodiscard]] platform::PlatformStatus write(
-        std::uint8_t address, std::span<const std::uint8_t> data,
-        platform::I2cTiming timing) override
+        core::I2cAddress address, std::span<const std::uint8_t> data,
+        platform::I2cTimeout timeout) override
     {
-        log_.push_back(writeEntry(data.front()));
-        return inner.write(address, data, timing);
+        log_.push_back(
+            writeEntry(power::ChargerRegister{data.front()}));
+        return inner.write(address, data, timeout);
     }
 
-    // uses-cert: stamp GOLD 575F-72D6-EECF-557F
-    [[nodiscard]] platform::PlatformResult<std::size_t> read(
-        std::uint8_t address, std::span<std::uint8_t> buffer,
-        platform::I2cTiming timing) override
+    // uses-cert: stamp GOLD 51D6-B791-5867-1266
+    [[nodiscard]] platform::PlatformResult<core::Size<core::bytes>> read(
+        core::I2cAddress address, std::span<std::uint8_t> buffer,
+        platform::I2cTimeout timeout) override
     {
-        return inner.read(address, buffer, timing);
+        return inner.read(address, buffer, timeout);
     }
 
-    // uses-cert: stamp GOLD 3EE3-13A9-615C-ADBE
-    [[nodiscard]] platform::PlatformResult<std::size_t> writeRead(
+    // uses-cert: stamp GOLD 7F83-8643-ED16-6D78
+    [[nodiscard]] platform::PlatformResult<core::Size<core::bytes>> writeRead(
         const platform::I2cExchange& exchange) override
     {
         return inner.writeRead(exchange);
@@ -113,24 +116,25 @@ private:
 };
 
 /// The analog domain over a logged enable line.
-// uses-cert: stamp GOLD F698-EEC9-EAD2-B5C8
+// uses-cert: stamp GOLD 3C73-647C-3115-5627
 struct LoggedDomain {
     Log log;
     LoggingPin enable{log};
     platform::PowerRails rails{enable};
     platform_test::FakeAnalogPins analog;
-    platform::AnalogGate gate{rails, analog.list};
+    platform::AnalogGate gate{
+        rails, platform::AnalogPins::fromSource(analog.source)};
 };
 
 /// A boot over the logged domain and a logged charger.
-// uses-cert: stamp GOLD DCFC-1168-21A0-E248
+// uses-cert: stamp GOLD 6013-7295-841C-9DA6
 struct BootRig {
     LoggedDomain domain;
     LoggingBus bus{domain.log};
     power::Bq25896 charger{bus};
     power::PowerBoot boot{
         {domain.gate, charger,
-         *power::ChargeLimit::fromMilliamps(power::kMaxChargeMa)}};
+         *power::ChargeLimit::make(power::kMaxCharge)}};
 };
 
 }  // namespace
@@ -154,7 +158,7 @@ TEST(PowerBoot, NeverEnablesTheAnalogDomain)
     EXPECT_FALSE(rig.domain.rails.analogEnabled());
 }
 
-// uses-cert: stamp GOLD 3630-DFF3-B90D-A428
+// uses-cert: stamp GOLD A4DE-F206-9EFF-4E17
 TEST(PowerBoot, ReturnsTheStartupReport)
 {
     BootRig rig;
@@ -162,7 +166,7 @@ TEST(PowerBoot, ReturnsTheStartupReport)
         power::kRegFault, power_test::kWatchdogFaultByte);
     const auto report = rig.boot.run();
     ASSERT_TRUE(report.has_value());
-    EXPECT_TRUE(report->watchdogFaultSeen);
+    EXPECT_EQ(report->watchdog, power::WatchdogHistory::Expired);
 }
 
 // uses-cert: stamp GOLD 7EFC-3E00-8DB4-329C

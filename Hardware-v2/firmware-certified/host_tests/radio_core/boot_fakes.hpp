@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0AD5-1624-5031-319A
+// uses-cert: stamp-file GOLD 3EF5-6EE6-1CB2-09A4
 /// @file
 /// Test doubles of the boot: a chip that answers by the last command, the
 /// RSTB line, the delay, an image, all writing one journal.
@@ -16,6 +16,7 @@
 #include "store_test_values.hpp"
 #include "boot_test_constants.hpp"
 #include "fake_radio_time.hpp"
+#include "platform/byte_count.hpp"
 #include "platform/gpio_pin.hpp"
 #include "platform/spi_device.hpp"
 #include "radio/image_crc32.hpp"
@@ -75,7 +76,7 @@ private:
 };
 
 /// RSTB line that writes the journal.
-// uses-cert: stamp GOLD 729B-9F9E-9F04-FC3D
+// uses-cert: stamp GOLD F4D6-6072-A11F-4E52
 class JournalPin final : public platform::IGpioPin {
 public:
     /// The journal must outlive the pin.
@@ -87,11 +88,12 @@ public:
     void breakPin() noexcept { broken_ = true; }
 
     /// Writes the level down.
-    // uses-cert: stamp GOLD 661E-9D01-A578-89C5
+    // uses-cert: stamp GOLD BA58-6E69-2A0B-2BBF
     [[nodiscard]] platform::PlatformStatus setOutput(
-        std::uint8_t level) override
+        core::PinLevel level) override
     {
-        journal_.push_back({Step::Rstb, level});
+        journal_.push_back(
+            {Step::Rstb, static_cast<std::uint32_t>(level)});
         if (broken_) {
             return std::unexpected(platform::PlatformError::Timeout);
         }
@@ -99,11 +101,11 @@ public:
     }
 
     /// Always low: the boot never reads it.
-    // uses-cert: stamp GOLD 472A-D82D-D9CC-C2B4
-    [[nodiscard]] platform::PlatformResult<std::uint8_t> readLevel()
+    // uses-cert: stamp GOLD ED5E-CDA6-AE74-1417
+    [[nodiscard]] platform::PlatformResult<core::PinLevel> readLevel()
         const override
     {
-        return std::uint8_t{0};
+        return core::PinLevel::Low;
     }
 
     /// The boot never releases the line.
@@ -136,7 +138,7 @@ struct ChipScript {
 };
 
 /// Chip that answers according to the last command written to it.
-// uses-cert: stamp GOLD F822-58E4-AF6F-15AF
+// uses-cert: stamp GOLD C17E-9934-7860-C126
 class BootChip final : public platform::ISpiDevice {
 public:
     /// Both must outlive the chip.
@@ -166,17 +168,17 @@ public:
     }
 
     /// Takes a command, or answers a read.
-    // uses-cert: stamp GOLD 3D66-BFC3-7A6A-D41C
-    [[nodiscard]] platform::PlatformResult<std::size_t> transfer(
+    // uses-cert: stamp GOLD 27F7-B007-63BF-6632
+    [[nodiscard]] platform::PlatformResult<core::Size<core::bytes>> transfer(
         std::span<const std::uint8_t> out,
         std::span<std::uint8_t> in) override
     {
         if (in.empty()) {
             take(out);
-            return std::size_t{0};
+            return platform::byteCount(0);
         }
         answer(in);
-        return in.size();
+        return platform::byteCount(in.size());
     }
 
 private:

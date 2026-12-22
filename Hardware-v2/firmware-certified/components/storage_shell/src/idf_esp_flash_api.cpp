@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 40E3-0D10-1AAD-2BBE
+// uses-cert: stamp-file GOLD 0F10-8E35-3A42-16D4
 /// @file
 /// The esp_flash and esp_partition calls on U3.
 #include "storage_shell/idf_esp_flash_api.hpp"
@@ -14,12 +14,12 @@
 #include "storage_shell/u3_bus_constants.hpp"
 
 namespace storage_shell {
-// uses-cert: stamp GOLD EBE0-F01C-CF0F-015A
+// uses-cert: stamp GOLD 497C-AD9C-5F9F-6D5B
 platform::PlatformStatus IdfEspFlashApi::add(core::Frequency<core::Hz> clock)
 {
     esp_flash_spi_device_config_t device{};
     device.host_id = SPI3_HOST;
-    device.cs_io_num = platform::kPinExtFlashCs;
+    device.cs_io_num = platform::kPinExtFlashCs.value();
     device.io_mode = SPI_FLASH_SLOWRD;
     device.freq_mhz = clock.value() / kHertzPerMegahertz;
     return idfStatus(spi_bus_add_flash_device(&chip_, &device));

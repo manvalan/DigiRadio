@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5CCA-B554-480C-C2EA
+// uses-cert: stamp-file GOLD 6247-55BC-C659-B3B0
 /// @file
 /// SPI NOR flash driver: identity gate, commands and cooperative wait.
 #include "storage/spi_nor_flash.hpp"
@@ -7,6 +7,7 @@
 #include <array>
 
 #include "storage/write_plan_constants.hpp"
+#include "platform/byte_count.hpp"
 
 namespace storage {
 namespace {
@@ -159,7 +160,7 @@ bool SpiNorFlash::holds(std::uint32_t address, std::size_t length) const
     return address <= size && length <= size - address;
 }
 
-// uses-cert: stamp GOLD 1E65-89B0-6015-AF0B
+// uses-cert: stamp GOLD 8781-39D5-3D66-B00F
 platform::PlatformStatus SpiNorFlash::exchange(
     std::span<const std::uint8_t> out, std::span<std::uint8_t> in)
 {
@@ -167,7 +168,7 @@ platform::PlatformStatus SpiNorFlash::exchange(
     if (!count) {
         return std::unexpected{count.error()};
     }
-    if (*count != in.size()) {
+    if (*count != platform::byteCount(in.size())) {
         return std::unexpected{platform::PlatformError::Driver};
     }
     return {};

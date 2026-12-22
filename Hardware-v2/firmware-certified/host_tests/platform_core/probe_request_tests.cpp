@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2F1A-4F0B-30F4-FF71
+// uses-cert: stamp-file GOLD 76B9-EA87-3649-BB7B
 /// @file
 /// Host tests of the probe request parser.
 
@@ -26,14 +26,14 @@ bool isRefused(const ProbeFields& fields)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 2750-2622-A2ED-D3F8
+// uses-cert: stamp GOLD 7D84-89BC-7ED8-40A0
 TEST(ProbeRequest, ValidFieldsGiveTheirValues)
 {
     const auto request = ProbeRequest::parse({"3", "1", "1"});
     ASSERT_TRUE(request.has_value());
     EXPECT_EQ(request->gpio(), platform_test::kTestGpio);
-    EXPECT_EQ(request->level(), 1);
-    EXPECT_EQ(request->durationMs(), platform_test::kTestMinMs);
+    EXPECT_EQ(request->level(), core::PinLevel::High);
+    EXPECT_EQ(request->duration().value(), platform_test::kTestMin);
 }
 
 // uses-cert: stamp GOLD 196D-8B1D-74A9-CDA9
@@ -83,10 +83,10 @@ TEST(ProbeRequest, RefusesSecondsOutOfRange)
     }
 }
 
-// uses-cert: stamp GOLD B69C-DB40-26F9-0ACE
+// uses-cert: stamp GOLD FA18-CEEE-6FCC-3B03
 TEST(ProbeRequest, AcceptsTheLongestDuration)
 {
     const auto request = ProbeRequest::parse({"3", "1", "300"});
     ASSERT_TRUE(request.has_value());
-    EXPECT_EQ(request->durationMs(), platform_test::kTestMaxMs);
+    EXPECT_EQ(request->duration().value(), platform_test::kTestMax);
 }
