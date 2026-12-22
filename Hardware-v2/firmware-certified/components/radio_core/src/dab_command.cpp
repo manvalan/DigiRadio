@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 59CA-AD1C-257D-CDBA
+// uses-cert: stamp-file GOLD 63DF-E6AE-7527-78EA
 /// @file
 /// Bytes of the DAB commands.
 
@@ -52,6 +52,12 @@ SiCommand dabDigradStatus(StcAck ack) noexcept
     const std::uint8_t arg1 =
         ack == StcAck::Acknowledge ? kDabStcAckArg : kNoArgument;
     return withArg1(kOpDabDigradStatus, arg1);
+}
+
+// uses-cert: stamp GOLD AAFD-6403-62DE-3588
+SiCommand dabTakeEvents() noexcept
+{
+    return withArg1(kOpDabGetEventStatus, kDabEventAckArg);
 }
 
 // uses-cert: stamp GOLD ECFB-2191-3D08-5573

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B912-AC3A-CB76-12BA
+// uses-cert: stamp-file GOLD AA96-91C3-6CFF-64C3
 /// @file
 /// The texts that identify the board and its image.
 
@@ -15,16 +15,16 @@ namespace boot {
 namespace {
 
 /// True when every byte of the identifier has the given value.
-// uses-cert: stamp GOLD 70DD-3D53-88B4-92DD
-bool isFilledWith(const Eui64 &eui64, std::uint8_t value)
+// uses-cert: stamp GOLD 3A33-1995-672C-A8BF
+bool isFilledWith(std::span<const std::uint8_t> eui64, std::uint8_t value)
 {
     return std::ranges::all_of(
         eui64, [value](std::uint8_t byte) { return byte == value; });
 }
 
 /// True for the content of an erased or silent memory.
-// uses-cert: stamp GOLD 5399-1DD1-1E96-4D04
-bool isBlank(const Eui64 &eui64)
+// uses-cert: stamp GOLD 030D-5129-6697-21DC
+bool isBlank(std::span<const std::uint8_t> eui64)
 {
     return isFilledWith(eui64, 0) || isFilledWith(eui64, kErasedByte);
 }
@@ -44,14 +44,34 @@ std::string hexText(std::span<const std::uint8_t> bytes,
 
 }  // namespace
 
-// uses-cert: stamp GOLD F8F3-C579-3B8B-1022
+// uses-cert: stamp GOLD DE63-A9B6-F669-1422
+std::expected<SerialNumber, SerialError> SerialNumber::make(
+    const core::Eui64 &eui64) noexcept
+{
+    if (isBlank(eui64.bytes())) {
+        return std::unexpected(SerialError::Blank);
+    }
+    std::array<std::uint8_t, kEui48Bytes> eui48{};
+    std::ranges::copy(eui64.bytes().subspan<kSerialEuiOffset>(),
+                      eui48.begin());
+    return SerialNumber(eui48);
+}
+
+// uses-cert: stamp GOLD 4D83-76FA-C89F-EAE5
+std::string SerialNumber::text() const
+{
+    return hexText(eui48_, kSerialHexDigits);
+}
+
+// uses-cert: stamp GOLD 6F74-E392-AAAD-FBB5
 std::string serialNumberText(const std::optional<Eui64> &eui64)
 {
-    if (!eui64.has_value() || isBlank(*eui64)) {
+    if (!eui64.has_value()) {
         return kSerialUnknown;
     }
-    return hexText(std::span(*eui64).subspan<kSerialEuiOffset>(),
-                   kSerialHexDigits);
+    return SerialNumber::make(core::Eui64(*eui64))
+        .transform([](const SerialNumber &serial) { return serial.text(); })
+        .value_or(kSerialUnknown);
 }
 
 // uses-cert: stamp GOLD C044-79D7-28D6-8CCB

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3CD5-3F9B-764E-6C19
+// uses-cert: stamp-file GOLD 1E8B-4DE7-BADC-4577
 /// @file
 /// Services of a DAB ensemble, read from GET_DIGITAL_SERVICE_LIST. The
 /// storage is fixed: a longer list is refused, never grown into.
@@ -12,6 +12,7 @@
 
 #include "radio/dab_constants.hpp"
 #include "radio/radio_error.hpp"
+#include "radio/si_reply.hpp"
 
 namespace radio {
 
@@ -47,6 +48,19 @@ private:
     std::array<DabService, kMaxDabServices> items_{};
     std::size_t size_ = 0;
 };
+
+/// What the chip says about the service list since it was last asked.
+enum class ListNews : std::uint8_t {
+    /// Nothing new.
+    Unchanged,
+    /// A new list is ready to be read.
+    Ready,
+};
+
+/// Reads a DAB_GET_EVENT_STATUS reply; BadReply when it has no flags. The
+/// caller checks reply.accepted() first.
+[[nodiscard]] RadioResult<ListNews> parseEventStatus(
+    const SiReply& reply) noexcept;
 
 /// Reads a GET_DIGITAL_SERVICE_LIST payload (SiReply::payload()). BadReply
 /// when SIZE does not fit the bytes, a service is cut, or the list is

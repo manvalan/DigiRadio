@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C9AA-CB02-C9E2-F3BD
+// uses-cert: stamp-file GOLD 115B-8173-931F-3795
 /// @file
 /// JSON of the sleep.
 
@@ -14,17 +14,20 @@
 
 namespace svc_shell {
 
-// uses-cert: stamp GOLD 4A59-31EE-BDA4-7BD7
+// uses-cert: stamp GOLD C62B-7F82-B34A-007A
 SleepHealthPart::SleepHealthPart(const svc::ISleepControl& control) noexcept
     : control_(control)
 {
 }
 
-// uses-cert: stamp GOLD 167B-3A6C-BE20-1A8E
-std::string_view SleepHealthPart::name() const { return kSleepPartName; }
+// uses-cert: stamp GOLD 5D46-8F8E-7840-E872
+boot::SectionName SleepHealthPart::name() const
+{
+    return boot::SectionName::fixed(kSleepPartName);
+}
 
-// uses-cert: stamp GOLD 271B-0FC6-20EF-2368
-std::optional<std::string> SleepHealthPart::renderValue() const
+// uses-cert: stamp GOLD B271-78B9-CE9A-593E
+std::optional<boot::SectionValue> SleepHealthPart::renderValue() const
 {
     const svc::SleepStatus status = control_.status();
     boot::JsonObjectBuilder json;
@@ -35,7 +38,7 @@ std::optional<std::string> SleepHealthPart::renderValue() const
     json.addNumber(kSleepFailuresField,
                    static_cast<std::uint32_t>(
                        std::min(status.failures, kSleepFailuresShown)));
-    return json.str();
+    return boot::sectionValueOrNone(json.str());
 }
 
 }  // namespace svc_shell

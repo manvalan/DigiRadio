@@ -1,0 +1,116 @@
+// uses-cert: stamp-file GOLD 3E5D-4CED-FAA5-31C0
+/// @file
+/// Host tests of the views of the radio values.
+
+#include <gtest/gtest.h>
+
+#include "radio_api/tuner_view_map.hpp"
+#include "radio_api_samples.hpp"
+
+namespace {
+
+using radio_api::serviceViewsOf;
+using radio_api::statusViewOf;
+
+/// A booted radio on FM with a valid channel.
+// uses-cert: stamp GOLD ABE3-4620-496E-3510
+radio::RadioHealth fmHealth()
+{
+    radio::RadioHealth health{};
+    health.analog = true;
+    health.chip = {radio::RadioBand::Fm, true, 0};
+    health.fm = radio::FmSignal{
+        .rssiDbuv = radio_api_test::kRssi,
+        .snrDb = radio_api_test::kSnr,
+        .freqOffsetPpm = radio_api_test::kFreqOffPpm,
+        .valid = true,
+        .frequencyKhz = radio_api_test::kFmKhz};
+    return health;
+}
+
+/// A booted radio on DAB with an acquired ensemble.
+// uses-cert: stamp GOLD B73E-4682-E8EE-3FD9
+radio::RadioHealth dabHealth()
+{
+    radio::RadioHealth health{};
+    health.analog = true;
+    health.chip = {radio::RadioBand::Dab, true, 0};
+    health.dab = radio::DabSignal{
+        .levels = {radio_api_test::kRssi, radio_api_test::kSnr,
+                   radio_api_test::kCnr},
+        .fic = {radio_api_test::kFicQuality, 0, false},
+        .lock = {true, true, radio_api_test::kDabIndex}};
+    return health;
+}
+
+// uses-cert: stamp GOLD 0717-95EA-C184-B116
+TEST(TunerViewMap, showsNothingBootedWithTheAnalogSideOff)
+{
+    const api::TunerStatusView view = statusViewOf(radio::RadioHealth{});
+    EXPECT_FALSE(view.booted);
+    EXPECT_FALSE(view.locked);
+    EXPECT_EQ(view.band, api::TunerBand::Fm);
+    EXPECT_EQ(view.volume, 0);
+    EXPECT_FALSE(view.fm.has_value());
+    EXPECT_FALSE(view.dab.has_value());
+}
+
+// uses-cert: stamp GOLD AC28-0885-92C2-D5CE
+TEST(TunerViewMap, showsTheFmMeasure)
+{
+    const api::TunerStatusView view = statusViewOf(fmHealth());
+    EXPECT_TRUE(view.booted);
+    EXPECT_TRUE(view.locked);
+    EXPECT_FALSE(view.dab.has_value());
+    ASSERT_TRUE(view.fm.has_value());
+    EXPECT_EQ(view.fm->signal.frequencyKhz, radio_api_test::kFmKhz);
+    EXPECT_EQ(view.fm->signal.rssiDbuv, radio_api_test::kRssi);
+    EXPECT_EQ(view.fm->signal.snrDb, radio_api_test::kSnr);
+    EXPECT_EQ(view.fm->signal.freqOffPpm, radio_api_test::kFreqOffPpm);
+    EXPECT_FALSE(view.fm->signal.stereo.has_value());
+    EXPECT_TRUE(view.fm->rds.stationName.empty());
+}
+
+// uses-cert: stamp GOLD 50AD-6893-4EB9-ABFF
+TEST(TunerViewMap, showsTheDabMeasure)
+{
+    const api::TunerStatusView view = statusViewOf(dabHealth());
+    EXPECT_EQ(view.band, api::TunerBand::Dab);
+    EXPECT_TRUE(view.locked);
+    EXPECT_FALSE(view.fm.has_value());
+    ASSERT_TRUE(view.dab.has_value());
+    EXPECT_EQ(view.dab->signal.freqIndex, radio_api_test::kDabIndex);
+    EXPECT_EQ(view.dab->signal.ficQuality, radio_api_test::kFicQuality);
+    EXPECT_EQ(view.dab->signal.cnrDb, radio_api_test::kCnr);
+    EXPECT_EQ(view.dab->signal.rssiDbuv, radio_api_test::kRssi);
+    EXPECT_FALSE(view.dab->programme.serviceId.has_value());
+}
+
+// uses-cert: stamp GOLD 6A80-8E47-5C2B-1739
+TEST(TunerViewMap, isNotLockedWithoutAValidMeasure)
+{
+    radio::RadioHealth fm = fmHealth();
+    fm.fm->valid = false;
+    EXPECT_FALSE(statusViewOf(fm).locked);
+    radio::RadioHealth dab = dabHealth();
+    dab.dab->lock.acquired = false;
+    EXPECT_FALSE(statusViewOf(dab).locked);
+    dab.dab.reset();
+    EXPECT_FALSE(statusViewOf(dab).locked);
+}
+
+// uses-cert: stamp GOLD 4443-99D9-C745-D171
+TEST(TunerViewMap, listsTheFirstComponentOfEachService)
+{
+    radio::ServiceList list = radio_api_test::sampleList();
+    radio::DabService silent{};
+    silent.serviceId = radio_api_test::kEmptyServiceId;
+    list.append(silent);
+    const auto views = serviceViewsOf(list);
+    ASSERT_EQ(views.size(), 1);
+    EXPECT_EQ(views[0].serviceId, radio_api_test::kServiceId);
+    EXPECT_EQ(views[0].componentId, radio_api_test::kComponentId);
+    EXPECT_EQ(views[0].label, radio_api_test::kLabel);
+}
+
+}  // namespace

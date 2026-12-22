@@ -1,11 +1,9 @@
-// uses-cert: stamp-file GOLD F9A6-3BA6-D63C-B200
+// uses-cert: stamp-file GOLD E869-1C5C-EA65-7C0D
 /// @file
 /// Part "stations" of the "services" health section.
 #pragma once
 
 #include <optional>
-#include <string>
-#include <string_view>
 
 #include "boot/health_section.hpp"
 #include "compose/station_load_watch.hpp"
@@ -15,7 +13,7 @@
 namespace compose {
 
 /// Condition of the list, number of stations and what the migration did.
-// uses-cert: stamp GOLD 5B07-F4E6-CBD5-E206
+// uses-cert: stamp GOLD A72B-B93D-667B-0BA9
 class StationsHealth final : public boot::IHealthSection {
 public:
     /// All must outlive the part.
@@ -24,10 +22,11 @@ public:
                    const StationLoadWatch& watch) noexcept;
 
     /// "stations".
-    [[nodiscard]] std::string_view name() const override;
+    [[nodiscard]] boot::SectionName name() const override;
 
     /// The list is read only once the watch says it is settled.
-    [[nodiscard]] std::optional<std::string> renderValue() const override;
+    [[nodiscard]] std::optional<boot::SectionValue> renderValue()
+        const override;
 
 private:
     const svc::IStationStore& stations_;
