@@ -1391,6 +1391,27 @@ target_link_libraries(posix_file_io_tests PRIVATE storage_posix_io
   GTest::gtest_main)
 add_test(NAME posix_file_io_tests COMMAND posix_file_io_tests)
 
+# Hand-over of U3 to esp_flash, over a fake of its calls.
+add_library(storage_attach
+  ../components/storage_shell/src/external_flash_attach.cpp)
+target_include_directories(storage_attach PUBLIC
+  ../components/storage_shell/include)
+target_link_libraries(storage_attach PUBLIC storage_core)
+
+add_executable(external_flash_attach_tests
+  storage_shell/external_flash_attach_tests.cpp)
+target_link_libraries(external_flash_attach_tests PRIVATE storage_attach
+  GTest::gtest_main)
+add_test(NAME external_flash_attach_tests
+  COMMAND external_flash_attach_tests)
+
+add_executable(no_format_on_mount_tests
+  storage_core/no_format_on_mount_tests.cpp)
+target_compile_definitions(no_format_on_mount_tests PRIVATE
+  DIGIRADIO_COMPONENTS_DIR="${CMAKE_CURRENT_SOURCE_DIR}/../components")
+target_link_libraries(no_format_on_mount_tests PRIVATE GTest::gtest_main)
+add_test(NAME no_format_on_mount_tests COMMAND no_format_on_mount_tests)
+
 # Services NVS adapter (10.8).
 add_library(svc_shell_lib
   ../components/services_shell/src/nvs_services_store.cpp)

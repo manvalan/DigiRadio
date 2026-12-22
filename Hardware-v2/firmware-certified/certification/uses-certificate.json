@@ -22,13 +22,13 @@
   "level": "gold",
   "summary": {
     "module": {
-      "gold": 1224
+      "gold": 1235
     },
     "class": {
-      "gold": 1209
+      "gold": 1218
     },
     "function": {
-      "gold": 5274
+      "gold": 5306
     }
   },
   "failures": {},
@@ -100307,6 +100307,322 @@
     },
     {
       "kind": "module",
+      "name": "components/storage_core/include/storage/flash_attach.hpp",
+      "path": "components/storage_core/include/storage/flash_attach.hpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        73
+      ],
+      "sha256": "30afcac0c2b32e7e3531b2ed160d47b58451b05f89752f95d056b15c3d03c40d",
+      "metrics": {
+        "length_lines": 73,
+        "max_line_width": 76,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "4AB6-66C8-B4E9-C9B3",
+      "children": [
+        {
+          "kind": "class",
+          "name": "storage::PartitionLabel",
+          "path": "components/storage_core/include/storage/flash_attach.hpp",
+          "language": "cpp",
+          "lines": [
+            15,
+            34
+          ],
+          "sha256": "f59d3c27ec2790ed97f39f3997ddef623b5c3c327ea1374d10a081f55d6bfc45",
+          "metrics": {
+            "field_count": 1,
+            "method_count": 3,
+            "length_lines": 20,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 5
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "B846-DDD1-C436-1F1F",
+          "children": [
+            {
+              "kind": "function",
+              "name": "storage::PartitionLabel::make",
+              "path": "components/storage_core/include/storage/flash_attach.hpp",
+              "language": "cpp",
+              "lines": [
+                18,
+                25
+              ],
+              "sha256": "49fdc5eaa9c1dd9442b300e089262b837aaa7c00322888c54e615fc7fda45979",
+              "metrics": {
+                "cyclomatic_complexity": 3,
+                "parameter_count": 1,
+                "length_lines": 8,
+                "max_line_width": 73,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 2,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "BF4C-5121-C220-525E",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "storage::PartitionLabel::text",
+              "path": "components/storage_core/include/storage/flash_attach.hpp",
+              "language": "cpp",
+              "lines": [
+                28,
+                28
+              ],
+              "sha256": "28cb76849cad9993e266cd97c4ed4b39949b8e24c606fc959d5f91d805eb407d",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 1,
+                "max_line_width": 74,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "A025-7628-6B6E-2C4B",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "storage::PartitionLabel::PartitionLabel",
+              "path": "components/storage_core/include/storage/flash_attach.hpp",
+              "language": "cpp",
+              "lines": [
+                31,
+                31
+              ],
+              "sha256": "e74fcd908f0b168fb231d07863ccab4676c4316e9607e2f4bc3f712121150aad",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 1,
+                "max_line_width": 76,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "21C8-1EB2-4B93-A67B",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "storage::PartitionHandle",
+          "path": "components/storage_core/include/storage/flash_attach.hpp",
+          "language": "cpp",
+          "lines": [
+            37,
+            59
+          ],
+          "sha256": "31734381f6f87435e0d754db557fc34eba543eb23acafccd4dc1d38fa58d2318",
+          "metrics": {
+            "field_count": 1,
+            "method_count": 3,
+            "length_lines": 23,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 4
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "0840-87AC-2756-6C9F",
+          "children": [
+            {
+              "kind": "function",
+              "name": "storage::PartitionHandle::make",
+              "path": "components/storage_core/include/storage/flash_attach.hpp",
+              "language": "cpp",
+              "lines": [
+                40,
+                47
+              ],
+              "sha256": "7f6c4cbf2505aa3b45021cfdcfae6dd91607daec67ff47ec534091e6170eb5ac",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 1,
+                "length_lines": 8,
+                "max_line_width": 73,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 2,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "0EAC-5F8E-4118-79B8",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "storage::PartitionHandle::get",
+              "path": "components/storage_core/include/storage/flash_attach.hpp",
+              "language": "cpp",
+              "lines": [
+                50,
+                50
+              ],
+              "sha256": "69ec0fe4b2d4fbbdd1b2714a9aebf6681362779c259ad6455f1eea14187a17ee",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 1,
+                "max_line_width": 73,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "6F5A-0064-2D21-3882",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "storage::PartitionHandle::PartitionHandle",
+              "path": "components/storage_core/include/storage/flash_attach.hpp",
+              "language": "cpp",
+              "lines": [
+                53,
+                56
+              ],
+              "sha256": "749c1dbfccd2fef6db668d5bea84b046a180d28bf9941dade58f5e35f0c59ffb",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 4,
+                "max_line_width": 60,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "FF44-2937-0925-A951",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "storage::IFlashAttach",
+          "path": "components/storage_core/include/storage/flash_attach.hpp",
+          "language": "cpp",
+          "lines": [
+            62,
+            71
+          ],
+          "sha256": "3e2a313de9e36d544681fbb8d2f8dff4121213acfeb8d182c5153c24abe54958",
+          "metrics": {
+            "field_count": 0,
+            "method_count": 2,
+            "length_lines": 10,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "FE0A-A6A4-1659-ACA8",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "components/storage_core/include/storage/flash_bring_up.hpp",
       "path": "components/storage_core/include/storage/flash_bring_up.hpp",
       "language": "cpp",
@@ -100634,6 +100950,31 @@
           ]
         }
       ]
+    },
+    {
+      "kind": "module",
+      "name": "components/storage_core/include/storage/fs_region.hpp",
+      "path": "components/storage_core/include/storage/fs_region.hpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        27
+      ],
+      "sha256": "74ece7e5851f8f19215529bc24152faa503dfc3507f0189d46ecaf2a649d7b9c",
+      "metrics": {
+        "length_lines": 27,
+        "max_line_width": 75,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "543F-A431-081A-E19F",
+      "children": []
     },
     {
       "kind": "module",
@@ -106353,6 +106694,158 @@
     },
     {
       "kind": "module",
+      "name": "components/storage_shell/include/storage_shell/esp_flash_api.hpp",
+      "path": "components/storage_shell/include/storage_shell/esp_flash_api.hpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        39
+      ],
+      "sha256": "76ef1021cd080ad8df4b3bb1da99eaa79683765c1bdbbced282b7bdfd079ab3b",
+      "metrics": {
+        "length_lines": 39,
+        "max_line_width": 76,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "39EE-0BF1-968E-C660",
+      "children": [
+        {
+          "kind": "class",
+          "name": "storage_shell::IEspFlashApi",
+          "path": "components/storage_shell/include/storage_shell/esp_flash_api.hpp",
+          "language": "cpp",
+          "lines": [
+            14,
+            37
+          ],
+          "sha256": "8c6a527b8dce4a6bebd32f35c80b845c5d0368fca8cc71b9aa3c01e328f24d26",
+          "metrics": {
+            "field_count": 0,
+            "method_count": 6,
+            "length_lines": 24,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "91DA-7D31-7C6C-7DE5",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/storage_shell/include/storage_shell/external_flash_attach.hpp",
+      "path": "components/storage_shell/include/storage_shell/external_flash_attach.hpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        42
+      ],
+      "sha256": "39f303a6c04377584b29f97c3cb3a98328507c8cfd22a54b13a769f0f4203c49",
+      "metrics": {
+        "length_lines": 42,
+        "max_line_width": 76,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "67E7-FBF8-E580-8A80",
+      "children": [
+        {
+          "kind": "class",
+          "name": "storage_shell::ExternalFlashAttach",
+          "path": "components/storage_shell/include/storage_shell/external_flash_attach.hpp",
+          "language": "cpp",
+          "lines": [
+            14,
+            40
+          ],
+          "sha256": "422b57db17c7f71506182249f929b8f5abd8707218942a3ae1bf454c424b73e9",
+          "metrics": {
+            "field_count": 2,
+            "method_count": 5,
+            "length_lines": 27,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 1,
+            "weighted_complexity": 14
+          },
+          "violations": [
+            {
+              "rule_id": "CC-015",
+              "severity": "info",
+              "title": "Public members of a class are documented",
+              "metric": "undocumented_public_members",
+              "value": 1,
+              "threshold": 0,
+              "operator": "==",
+              "line": 14,
+              "suppressed": false
+            }
+          ],
+          "score": 98,
+          "level": "gold",
+          "certified": true,
+          "stamp": "D9AB-3038-4B02-FE60",
+          "children": [
+            {
+              "kind": "function",
+              "name": "storage_shell::ExternalFlashAttach::ExternalFlashAttach",
+              "path": "components/storage_shell/include/storage_shell/external_flash_attach.hpp",
+              "language": "cpp",
+              "lines": [
+                17,
+                20
+              ],
+              "sha256": "ee3f1b0fbecbc238be1b101ebbad1fced901dd41349b2b04ceaa719e34d168e4",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 4,
+                "max_line_width": 62,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "CFA2-126E-7DEF-F8A1",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "components/storage_shell/include/storage_shell/idf_clock.hpp",
       "path": "components/storage_shell/include/storage_shell/idf_clock.hpp",
       "language": "cpp",
@@ -106399,6 +106892,70 @@
           "level": "gold",
           "certified": true,
           "stamp": "92C2-5FD4-57B0-0B88",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/storage_shell/include/storage_shell/idf_esp_flash_api.hpp",
+      "path": "components/storage_shell/include/storage_shell/idf_esp_flash_api.hpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        32
+      ],
+      "sha256": "a25c428704a0cfe92385dd4988b797688c43beb31c5118cc203876ffbb348746",
+      "metrics": {
+        "length_lines": 32,
+        "max_line_width": 69,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "0229-AC98-D551-3500",
+      "children": [
+        {
+          "kind": "class",
+          "name": "storage_shell::IdfEspFlashApi",
+          "path": "components/storage_shell/include/storage_shell/idf_esp_flash_api.hpp",
+          "language": "cpp",
+          "lines": [
+            12,
+            30
+          ],
+          "sha256": "8c1740acf9473264c001a8573f7fa0cfdf05b958928d2ec9d510061525ddd19c",
+          "metrics": {
+            "field_count": 1,
+            "method_count": 5,
+            "length_lines": 19,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 5,
+            "weighted_complexity": 7
+          },
+          "violations": [
+            {
+              "rule_id": "CC-015",
+              "severity": "info",
+              "title": "Public members of a class are documented",
+              "metric": "undocumented_public_members",
+              "value": 5,
+              "threshold": 0,
+              "operator": "==",
+              "line": 12,
+              "suppressed": false
+            }
+          ],
+          "score": 98,
+          "level": "gold",
+          "certified": true,
+          "stamp": "A81A-5A1F-9F29-F5CE",
           "children": []
         }
       ]
@@ -106461,8 +107018,8 @@
       "path": "components/storage_shell/include/storage_shell/posix_file_io.hpp",
       "language": "cpp",
       "lines": [
-        1,
-        52
+        2,
+        55
       ],
       "sha256": "352a52358b894690ea60d1dd56076392c6b0df4c82b8b783278cdb8d6149411d",
       "metrics": {
@@ -106485,8 +107042,8 @@
           "path": "components/storage_shell/include/storage_shell/posix_file_io.hpp",
           "language": "cpp",
           "lines": [
-            13,
-            50
+            15,
+            53
           ],
           "sha256": "00f28ef14505bc6201c229f743d7654cfd6d1bdd7d6810bae089a771f27e6976",
           "metrics": {
@@ -106507,7 +107064,7 @@
               "value": 7,
               "threshold": 0,
               "operator": "==",
-              "line": 13,
+              "line": 15,
               "suppressed": false
             }
           ],
@@ -106522,8 +107079,8 @@
               "path": "components/storage_shell/include/storage_shell/posix_file_io.hpp",
               "language": "cpp",
               "lines": [
-                16,
-                16
+                19,
+                19
               ],
               "sha256": "688bc883394797f88eb7a9f2fa44a66c2a99a35e946c1fdbf2947548f30a0316",
               "metrics": {
@@ -106578,6 +107135,31 @@
       "level": "gold",
       "certified": true,
       "stamp": "2B97-4AA3-6E26-72E3",
+      "children": []
+    },
+    {
+      "kind": "module",
+      "name": "components/storage_shell/include/storage_shell/u3_bus_constants.hpp",
+      "path": "components/storage_shell/include/storage_shell/u3_bus_constants.hpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        26
+      ],
+      "sha256": "f02d073c4e00916984f01b00b53eb6b1f4b08429e778a58249bac943a6209712",
+      "metrics": {
+        "length_lines": 26,
+        "max_line_width": 76,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "A99B-3C81-27DF-10CF",
       "children": []
     },
     {
@@ -106638,6 +107220,193 @@
           "certified": true,
           "stamp": "8AD5-8944-76BE-CA15",
           "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/storage_shell/src/external_flash_attach.cpp",
+      "path": "components/storage_shell/src/external_flash_attach.cpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        68
+      ],
+      "sha256": "a81b86a85fc979899b1347296f429019e9351b3a379330ce6ecf55f928ae3c00",
+      "metrics": {
+        "length_lines": 68,
+        "max_line_width": 79,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "29BC-A547-BBEB-5917",
+      "children": [
+        {
+          "kind": "class",
+          "name": "storage_shell::ExternalFlashAttach",
+          "path": "components/storage_shell/src/external_flash_attach.cpp",
+          "language": "cpp",
+          "lines": [
+            9,
+            66
+          ],
+          "sha256": "5635aae7b3ad71a9360b07753502979ee797d670ee90d36f0c249b48cb6544db",
+          "metrics": {
+            "length_lines": 58
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "8CA5-8C88-F9CB-BB18",
+          "children": [
+            {
+              "kind": "function",
+              "name": "storage_shell::ExternalFlashAttach::attach",
+              "path": "components/storage_shell/src/external_flash_attach.cpp",
+              "language": "cpp",
+              "lines": [
+                9,
+                18
+              ],
+              "sha256": "6f5eb24d57927763c086268995bd39c11337a20a1073e98044f131b3e89d2bf8",
+              "metrics": {
+                "cyclomatic_complexity": 3,
+                "parameter_count": 1,
+                "length_lines": 10,
+                "max_line_width": 79,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 2,
+                "return_count": 2,
+                "boolean_parameters": 0,
+                "activated_objects": 3,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "66A6-D4AD-A1B6-9D30",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "storage_shell::ExternalFlashAttach::takeOver",
+              "path": "components/storage_shell/src/external_flash_attach.cpp",
+              "language": "cpp",
+              "lines": [
+                20,
+                33
+              ],
+              "sha256": "50dd019d23d18232d3ccbf8ef9f63f2cc9f4121c50000ff1d9a6abbe325f3388",
+              "metrics": {
+                "cyclomatic_complexity": 3,
+                "parameter_count": 1,
+                "length_lines": 14,
+                "max_line_width": 55,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 3,
+                "boolean_parameters": 0,
+                "activated_objects": 5,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "B629-4AEA-06E2-DD29",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "storage_shell::ExternalFlashAttach::bringUp",
+              "path": "components/storage_shell/src/external_flash_attach.cpp",
+              "language": "cpp",
+              "lines": [
+                35,
+                50
+              ],
+              "sha256": "883ccd9978edaafcb6846f27442d4aa298d8d376890215694c3b7c3803ca9948",
+              "metrics": {
+                "cyclomatic_complexity": 4,
+                "parameter_count": 0,
+                "length_lines": 16,
+                "max_line_width": 61,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 2,
+                "return_count": 2,
+                "boolean_parameters": 0,
+                "activated_objects": 3,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "D9B2-38F3-4F83-71ED",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "storage_shell::ExternalFlashAttach::registerChecked",
+              "path": "components/storage_shell/src/external_flash_attach.cpp",
+              "language": "cpp",
+              "lines": [
+                53,
+                66
+              ],
+              "sha256": "31e5d55f08df39bb5df355a7608d9f10a1fa119575f52b5ba872ddd2299ff159",
+              "metrics": {
+                "cyclomatic_complexity": 3,
+                "parameter_count": 1,
+                "length_lines": 14,
+                "max_line_width": 73,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 3,
+                "boolean_parameters": 0,
+                "activated_objects": 3,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "61F5-ED51-D99C-507E",
+              "children": []
+            }
+          ]
         }
       ]
     },
@@ -106717,6 +107486,263 @@
               "level": "gold",
               "certified": true,
               "stamp": "B378-C020-69E5-DCF6",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/storage_shell/src/idf_esp_flash_api.cpp",
+      "path": "components/storage_shell/src/idf_esp_flash_api.cpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        79
+      ],
+      "sha256": "769f8473dc096d29daafb125caa679ac00c4ca0333c1162ece6cee8d63fb8cf9",
+      "metrics": {
+        "length_lines": 79,
+        "max_line_width": 77,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "0CE2-2F55-9890-A5E2",
+      "children": [
+        {
+          "kind": "function",
+          "name": "storage_shell::statusOf",
+          "path": "components/storage_shell/src/idf_esp_flash_api.cpp",
+          "language": "cpp",
+          "lines": [
+            18,
+            24
+          ],
+          "sha256": "45ab69508ed51582c42c1e874f300b543d572535d8790cdc72e5a3b17e2297be",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 1,
+            "length_lines": 7,
+            "max_line_width": 64,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 2,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "4E76-C72C-4D91-5C1B",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "storage_shell::IdfEspFlashApi",
+          "path": "components/storage_shell/src/idf_esp_flash_api.cpp",
+          "language": "cpp",
+          "lines": [
+            28,
+            77
+          ],
+          "sha256": "6bd2a19fc84170524134bedb1c69492aa65760a2e8518fc27708efec3f10697b",
+          "metrics": {
+            "length_lines": 50
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "348A-38C6-E353-07E4",
+          "children": [
+            {
+              "kind": "function",
+              "name": "storage_shell::IdfEspFlashApi::add",
+              "path": "components/storage_shell/src/idf_esp_flash_api.cpp",
+              "language": "cpp",
+              "lines": [
+                28,
+                36
+              ],
+              "sha256": "12400ef7ad4b56c8380f0cd1494689d6319d284d81e1aff2c86470d4a8d5f4dc",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 9,
+                "max_line_width": 77,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 3,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "FE9D-D59F-59FB-25C4",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "storage_shell::IdfEspFlashApi::init",
+              "path": "components/storage_shell/src/idf_esp_flash_api.cpp",
+              "language": "cpp",
+              "lines": [
+                38,
+                41
+              ],
+              "sha256": "5d9fe8f106dfb888eb68fa1e87e30340ab34965f2184fe3b0db26e09225b5c44",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 4,
+                "max_line_width": 47,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "01AB-EC18-4731-621C",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "storage_shell::IdfEspFlashApi::readId",
+              "path": "components/storage_shell/src/idf_esp_flash_api.cpp",
+              "language": "cpp",
+              "lines": [
+                43,
+                53
+              ],
+              "sha256": "e8fc8e9ac654d1455d24e4836bc6b46ff45cef87771418bfda0ea7ea765c2b4c",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 0,
+                "length_lines": 11,
+                "max_line_width": 76,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 2,
+                "boolean_parameters": 0,
+                "activated_objects": 3,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "2BC9-1B9F-0056-F939",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "storage_shell::IdfEspFlashApi::registerPartition",
+              "path": "components/storage_shell/src/idf_esp_flash_api.cpp",
+              "language": "cpp",
+              "lines": [
+                56,
+                69
+              ],
+              "sha256": "7aa120b3a313d2130687a116f8a0617255036e6caf0499aa5a91c87d266be82f",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 2,
+                "length_lines": 14,
+                "max_line_width": 72,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 6,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "39EA-2435-4796-AB1A",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "storage_shell::IdfEspFlashApi::remove",
+              "path": "components/storage_shell/src/idf_esp_flash_api.cpp",
+              "language": "cpp",
+              "lines": [
+                71,
+                77
+              ],
+              "sha256": "bbbe1bbb402319b70929884dc26ddd9962da75b5ccc0135a22b5ffb160dc9b64",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 0,
+                "length_lines": 7,
+                "max_line_width": 62,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "8928-C23D-0BB9-AAC1",
               "children": []
             }
           ]
@@ -106811,8 +107837,8 @@
       "path": "components/storage_shell/src/posix_file_io.cpp",
       "language": "cpp",
       "lines": [
-        1,
-        183
+        2,
+        198
       ],
       "sha256": "22c7029e82d3e9b9ff2bb5e3f6560dbd297922bc3cf48b52b67f9de37c162e8b",
       "metrics": {
@@ -106835,8 +107861,8 @@
           "path": "components/storage_shell/src/posix_file_io.cpp",
           "language": "cpp",
           "lines": [
-            24,
-            29
+            26,
+            32
           ],
           "sha256": "f9c28f756fecd639d4ded34ae5138d95794f7cc78965c574c56d693f6d7995c4",
           "metrics": {
@@ -106860,8 +107886,8 @@
               "path": "components/storage_shell/src/posix_file_io.cpp",
               "language": "cpp",
               "lines": [
-                25,
-                28
+                28,
+                31
               ],
               "sha256": "f74e8d5cbf640f7ef7b0b6e777d89148ef9b4ff815f0ba70dd9180e2cf4698a2",
               "metrics": {
@@ -106897,8 +107923,8 @@
           "path": "components/storage_shell/src/posix_file_io.cpp",
           "language": "cpp",
           "lines": [
-            35,
-            39
+            39,
+            43
           ],
           "sha256": "7c4e9920f3c8dc2b3c21688a59f00587648008a647ad4d7a589e8ff22b20bbfd",
           "metrics": {
@@ -106932,8 +107958,8 @@
           "path": "components/storage_shell/src/posix_file_io.cpp",
           "language": "cpp",
           "lines": [
-            42,
-            60
+            47,
+            65
           ],
           "sha256": "39b7606fb63f9f871de0f40ec5363014b17361bcf0225246d3e75734d15e898e",
           "metrics": {
@@ -106967,8 +107993,8 @@
           "path": "components/storage_shell/src/posix_file_io.cpp",
           "language": "cpp",
           "lines": [
-            63,
-            76
+            69,
+            82
           ],
           "sha256": "c9c2ae9727ffa61ae0e63166ca0b1e4558a5b3d5f9a827b52c90b1e7d4123183",
           "metrics": {
@@ -107002,8 +108028,8 @@
           "path": "components/storage_shell/src/posix_file_io.cpp",
           "language": "cpp",
           "lines": [
-            81,
-            181
+            88,
+            196
           ],
           "sha256": "98414d5d2693f868839f0b5c09d12b90bb6db31c2d6c36bc5632d29cd58d6039",
           "metrics": {
@@ -107021,8 +108047,8 @@
               "path": "components/storage_shell/src/posix_file_io.cpp",
               "language": "cpp",
               "lines": [
-                81,
-                91
+                88,
+                98
               ],
               "sha256": "ef413eb55c99a786e1ec9d17427231e817cd98249bcb39846f15d13a7d528981",
               "metrics": {
@@ -107056,8 +108082,8 @@
               "path": "components/storage_shell/src/posix_file_io.cpp",
               "language": "cpp",
               "lines": [
-                93,
-                111
+                101,
+                119
               ],
               "sha256": "7e1bfbdd7ee21245c969804bb76d961e381898750e52c35d44cb74b8b27f4122",
               "metrics": {
@@ -107091,8 +108117,8 @@
               "path": "components/storage_shell/src/posix_file_io.cpp",
               "language": "cpp",
               "lines": [
-                113,
-                124
+                122,
+                133
               ],
               "sha256": "73f4495445a485254eba6e0889b7f8d0a39e8c4cc7aaaf2a556c2f4204bb0365",
               "metrics": {
@@ -107126,8 +108152,8 @@
               "path": "components/storage_shell/src/posix_file_io.cpp",
               "language": "cpp",
               "lines": [
-                126,
-                133
+                136,
+                143
               ],
               "sha256": "b9506af469293b473a3b940685a264fe7d2649d3abcf67aaa6931b7fb765599e",
               "metrics": {
@@ -107161,8 +108187,8 @@
               "path": "components/storage_shell/src/posix_file_io.cpp",
               "language": "cpp",
               "lines": [
-                135,
-                142
+                146,
+                153
               ],
               "sha256": "153a4cf40f0cf36ad1dc254112300291f1598bcd0049ea828be447718f4ead5d",
               "metrics": {
@@ -107196,8 +108222,8 @@
               "path": "components/storage_shell/src/posix_file_io.cpp",
               "language": "cpp",
               "lines": [
-                144,
-                155
+                156,
+                167
               ],
               "sha256": "0e517d53805ab0526d9c38427175ccb7b70bffaefcb1f95c753b51cab63b86fb",
               "metrics": {
@@ -107231,8 +108257,8 @@
               "path": "components/storage_shell/src/posix_file_io.cpp",
               "language": "cpp",
               "lines": [
-                157,
-                171
+                170,
+                184
               ],
               "sha256": "b4f6fbe278bec0ae27acfd6b9ed3c37d77a63265940d055fd0d1d08eb27482d1",
               "metrics": {
@@ -107266,8 +108292,8 @@
               "path": "components/storage_shell/src/posix_file_io.cpp",
               "language": "cpp",
               "lines": [
-                173,
-                176
+                187,
+                190
               ],
               "sha256": "3a6960b90c5c5aadb87e02d9d8ce1285219c2fa0ea7f6caa5e3b221cc6adc102",
               "metrics": {
@@ -107301,8 +108327,8 @@
               "path": "components/storage_shell/src/posix_file_io.cpp",
               "language": "cpp",
               "lines": [
-                178,
-                181
+                193,
+                196
               ],
               "sha256": "e3666739ab5bdc4364b198860c30bed8baf9be608b9f991450af301a3a09c4a9",
               "metrics": {
@@ -240439,6 +241465,137 @@
     },
     {
       "kind": "module",
+      "name": "host_tests/storage_core/no_format_on_mount_tests.cpp",
+      "path": "host_tests/storage_core/no_format_on_mount_tests.cpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        48
+      ],
+      "sha256": "df37f954106f2d7bf4c73c2df5fcf1e4656ebd4a4cefd9595b38dcd87e084e35",
+      "metrics": {
+        "length_lines": 48,
+        "max_line_width": 76,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "24B1-C1B1-C2CC-EDFA",
+      "children": [
+        {
+          "kind": "function",
+          "name": "textOf",
+          "path": "host_tests/storage_core/no_format_on_mount_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            15,
+            21
+          ],
+          "sha256": "c709bc97f99c878675d9475e6d729d070f7cdb2cb894d385f605bb864bdc571a",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 1,
+            "length_lines": 7,
+            "max_line_width": 53,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "00D9-0CDB-D9D2-F95D",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "expectNoSilentFormat",
+          "path": "host_tests/storage_core/no_format_on_mount_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            24,
+            33
+          ],
+          "sha256": "1e6f02eb595a23695ff1057402fce7f01c0927d30a49ad5cf250dc2ed0e63f18",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 1,
+            "length_lines": 10,
+            "max_line_width": 76,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "9453-CFD9-9761-17D0",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST",
+          "path": "host_tests/storage_core/no_format_on_mount_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            35,
+            46
+          ],
+          "sha256": "0abd72112fe2b8a1d5d0409971c9704e801e5beb20eb124fc8cbe04ac1db78ce",
+          "metrics": {
+            "cyclomatic_complexity": 3,
+            "parameter_count": 2,
+            "length_lines": 12,
+            "max_line_width": 75,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 2,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "1727-885E-671B-8A9A",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "host_tests/storage_core/spi_nor_flash_tests.cpp",
       "path": "host_tests/storage_core/spi_nor_flash_tests.cpp",
       "language": "cpp",
@@ -243392,12 +244549,510 @@
     },
     {
       "kind": "module",
+      "name": "host_tests/storage_shell/external_flash_attach_tests.cpp",
+      "path": "host_tests/storage_shell/external_flash_attach_tests.cpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        141
+      ],
+      "sha256": "f01e9535c2d8358fbc00ebe9308e1fdcd3798cbb44112c5a253d99b5aac5c49d",
+      "metrics": {
+        "length_lines": 141,
+        "max_line_width": 76,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "C2F2-2ECC-8770-0CFF",
+      "children": [
+        {
+          "kind": "class",
+          "name": "FakeEspFlash",
+          "path": "host_tests/storage_shell/external_flash_attach_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            23,
+            71
+          ],
+          "sha256": "e1875c57fb6e89ce24845be55ee1a98e4a8849f5cda468b342c03c97425f5484",
+          "metrics": {
+            "field_count": 7,
+            "method_count": 5,
+            "length_lines": 49,
+            "has_docstring": true,
+            "is_public": false,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 8
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "78C2-3E69-2163-4ABF",
+          "children": [
+            {
+              "kind": "function",
+              "name": "FakeEspFlash::add",
+              "path": "host_tests/storage_shell/external_flash_attach_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                25,
+                30
+              ],
+              "sha256": "6f9e43cae84446a159c8eaee839ed124819108705bb44a195717c7a0b02e2f22",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 6,
+                "max_line_width": 65,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 4,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "305A-F618-4DE8-9A29",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "FakeEspFlash::init",
+              "path": "host_tests/storage_shell/external_flash_attach_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                32,
+                43
+              ],
+              "sha256": "780295f3f37c03d31414298116bd27f4b4bfd3e5a80417db152848b938084c50",
+              "metrics": {
+                "cyclomatic_complexity": 4,
+                "parameter_count": 0,
+                "length_lines": 12,
+                "max_line_width": 59,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 2,
+                "boolean_parameters": 0,
+                "activated_objects": 3,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "116A-0CF4-4604-66E4",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "FakeEspFlash::readId",
+              "path": "host_tests/storage_shell/external_flash_attach_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                45,
+                49
+              ],
+              "sha256": "660499598b1603e85dddd8d9262fe5f592cd439a7b45029ccc86f92dd0ab75f3",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 5,
+                "max_line_width": 69,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "66E3-B584-634E-A0F7",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "FakeEspFlash::registerPartition",
+              "path": "host_tests/storage_shell/external_flash_attach_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                52,
+                58
+              ],
+              "sha256": "33b6fc089e73fa94a79d3ea9dd6f7769f160232df7f621605d6de24ac10b3684",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 2,
+                "length_lines": 7,
+                "max_line_width": 68,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 5,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "F9A6-FC56-0493-193B",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "FakeEspFlash::remove",
+              "path": "host_tests/storage_shell/external_flash_attach_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                60,
+                60
+              ],
+              "sha256": "009ff9e0ba0fc96743edea4c73d84fcdfe8df192a0b61f2999514269e2c1e8bb",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 1,
+                "max_line_width": 55,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "3347-F1FC-FA94-168B",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "function",
+          "name": "TEST(ExternalFlashAttach,RegistersTheWholeU3RegionAsStorage)",
+          "path": "host_tests/storage_shell/external_flash_attach_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            73,
+            82
+          ],
+          "sha256": "ddaef83a12eb89b6cee6236a218c922d59cd77915f6b2a9c0734b56f4b905a02",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 10,
+            "max_line_width": 66,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "BE19-1C77-9177-C0C3",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(ExternalFlashAttach,HandsOverOnce)",
+          "path": "host_tests/storage_shell/external_flash_attach_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            84,
+            91
+          ],
+          "sha256": "998eb4421a90722984a6d6f05a9ba16091f7bb48d6ea330cae76dec91014f62f",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 8,
+            "max_line_width": 51,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "5B9D-9F8F-9B2F-BC1E",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(ExternalFlashAttach,SlowsTheClockUntilThePartInitialises)",
+          "path": "host_tests/storage_shell/external_flash_attach_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            93,
+            100
+          ],
+          "sha256": "5c741947f90ef510a5be74d3e0204da71bce5107e054f609fd1429f78bc7db87",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 8,
+            "max_line_width": 63,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "1A69-1E67-6520-75F4",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(ExternalFlashAttach,GivesUpWhenNoClockWorks)",
+          "path": "host_tests/storage_shell/external_flash_attach_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            102,
+            110
+          ],
+          "sha256": "bb35588b0e66a12e8fd91d812a769297768ece36a91208a872436fd127e4f470",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 9,
+            "max_line_width": 69,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "377B-CFFD-0836-A522",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(ExternalFlashAttach,RegistersNothingForAnotherId)",
+          "path": "host_tests/storage_shell/external_flash_attach_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            112,
+            119
+          ],
+          "sha256": "459ce17d5ad33b805fb4dd44e9646c67ea42ca378b25a2a209a5a514eb07cee8",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 8,
+            "max_line_width": 74,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "4D7B-0E34-7ED8-78DE",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(ExternalFlashAttach,ReleasesTheDeviceAfterEveryFailure)",
+          "path": "host_tests/storage_shell/external_flash_attach_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            121,
+            132
+          ],
+          "sha256": "9e752db59b6b65c0491ecf7af6cc28542b19f37ee55cb625a9ad0d0e24973800",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 12,
+            "max_line_width": 70,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "28DD-011E-5D34-6C74",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(PartitionValues,RefuseWhatCannotBe)",
+          "path": "host_tests/storage_shell/external_flash_attach_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            134,
+            139
+          ],
+          "sha256": "5699611a73834d4c316484d883e4593716c1746e2d15505200f409339685669f",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 6,
+            "max_line_width": 74,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "A9DE-377C-8D93-6F90",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "host_tests/storage_shell/external_flash_test_constants.hpp",
+      "path": "host_tests/storage_shell/external_flash_test_constants.hpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        23
+      ],
+      "sha256": "3b9db858533733425b6b44cb873a35878a0b8f1c6f49f7a93eacf0dadcde06b8",
+      "metrics": {
+        "length_lines": 23,
+        "max_line_width": 70,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "A50E-2F8A-D091-CD1E",
+      "children": []
+    },
+    {
+      "kind": "module",
       "name": "host_tests/storage_shell/posix_file_io_tests.cpp",
       "path": "host_tests/storage_shell/posix_file_io_tests.cpp",
       "language": "cpp",
       "lines": [
-        1,
-        112
+        2,
+        125
       ],
       "sha256": "cfdf15d281a35aef5ea1d1bb9adcac11236561dbd09399836e3fece8c3f5e12b",
       "metrics": {
@@ -243420,8 +245075,8 @@
           "path": "host_tests/storage_shell/posix_file_io_tests.cpp",
           "language": "cpp",
           "lines": [
-            27,
-            56
+            29,
+            63
           ],
           "sha256": "b2da2484284af58342164eb93bcc7f323f6cc69e21896384ddb67d86033a399e",
           "metrics": {
@@ -243445,8 +245100,8 @@
               "path": "host_tests/storage_shell/posix_file_io_tests.cpp",
               "language": "cpp",
               "lines": [
-                29,
-                29
+                32,
+                32
               ],
               "sha256": "295bc1ef18e6548c11c25465e269ae69a2a3f5e6a2d2aab48fed309b07c638f4",
               "metrics": {
@@ -243480,8 +245135,8 @@
               "path": "host_tests/storage_shell/posix_file_io_tests.cpp",
               "language": "cpp",
               "lines": [
-                31,
-                31
+                35,
+                35
               ],
               "sha256": "7916aacb582117caba8156ef647ab5a36f9f03200a7ecbc2aa45da60e4c0f177",
               "metrics": {
@@ -243515,8 +245170,8 @@
               "path": "host_tests/storage_shell/posix_file_io_tests.cpp",
               "language": "cpp",
               "lines": [
-                33,
-                37
+                38,
+                42
               ],
               "sha256": "4ecb29a536fb180c2448ac68d1e6e246cff8b8a0c79af43b4a69f0ef8bf15724",
               "metrics": {
@@ -243550,8 +245205,8 @@
               "path": "host_tests/storage_shell/posix_file_io_tests.cpp",
               "language": "cpp",
               "lines": [
-                39,
-                43
+                45,
+                49
               ],
               "sha256": "512b7b0a8b5595c8b8b5c1a80728b9f1f3aa1733dd36e91d212aa0c202961617",
               "metrics": {
@@ -243585,8 +245240,8 @@
               "path": "host_tests/storage_shell/posix_file_io_tests.cpp",
               "language": "cpp",
               "lines": [
-                45,
-                51
+                52,
+                58
               ],
               "sha256": "39415c15e66599be168ddab018755306cf51bd2bcc9c5e1b9b4d8c47c645f3a3",
               "metrics": {
@@ -243622,8 +245277,8 @@
           "path": "host_tests/storage_shell/posix_file_io_tests.cpp",
           "language": "cpp",
           "lines": [
-            58,
-            64
+            66,
+            72
           ],
           "sha256": "b719f3150af71d163dab3d7b811561279af3203bd8a17a71ef5b1ffc44a13150",
           "metrics": {
@@ -243657,8 +245312,8 @@
           "path": "host_tests/storage_shell/posix_file_io_tests.cpp",
           "language": "cpp",
           "lines": [
-            66,
-            74
+            75,
+            83
           ],
           "sha256": "f2165cd4baf021647582f8ce178db53b10a2eb16989308bb4a63f18d21333833",
           "metrics": {
@@ -243692,8 +245347,8 @@
           "path": "host_tests/storage_shell/posix_file_io_tests.cpp",
           "language": "cpp",
           "lines": [
-            76,
-            82
+            86,
+            92
           ],
           "sha256": "ec7e26859f7c8ec5ba077af24ab045b730df635e58f66fb1b0cd2445ae807206",
           "metrics": {
@@ -243727,8 +245382,8 @@
           "path": "host_tests/storage_shell/posix_file_io_tests.cpp",
           "language": "cpp",
           "lines": [
-            84,
-            91
+            95,
+            102
           ],
           "sha256": "83a5d2f6a3652a0ac5d77951d0e1a551691999dd532944db3eecc5b983245b8b",
           "metrics": {
@@ -243762,8 +245417,8 @@
           "path": "host_tests/storage_shell/posix_file_io_tests.cpp",
           "language": "cpp",
           "lines": [
-            93,
-            102
+            105,
+            114
           ],
           "sha256": "0c30faa8bc53e94aad9ad0257cee9e6434fe31debab3104a9e0f031b105929db",
           "metrics": {
@@ -243797,8 +245452,8 @@
           "path": "host_tests/storage_shell/posix_file_io_tests.cpp",
           "language": "cpp",
           "lines": [
-            104,
-            110
+            117,
+            123
           ],
           "sha256": "2d767684084b1ad48cd8d046d3803f1e61efc3c72ee9de104bb46e0f2a4e87b9",
           "metrics": {
@@ -247437,5 +249092,5 @@
       ]
     }
   ],
-  "certificate_id": "8AB9-0128-08D3-177E"
+  "certificate_id": "16D9-BAFE-4862-8406"
 }

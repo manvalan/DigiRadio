@@ -1,4 +1,6 @@
 idf_component_register(SRCS "src/delay_ticks.cpp" "src/idf_yield.cpp"
     "src/idf_clock.cpp" "src/posix_file_io.cpp"
+    "src/external_flash_attach.cpp" "src/idf_esp_flash_api.cpp"
     INCLUDE_DIRS "include"
-    REQUIRES storage_core freertos esp_timer)
+    REQUIRES storage_core core platform_core freertos esp_timer
+        spi_flash esp_partition esp_driver_spi)
