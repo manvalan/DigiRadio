@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A98E-FC46-19FE-8D14
+// uses-cert: stamp-file GOLD 3625-1774-4D35-369E
 /// @file
 /// Expected cells and words of the sound and path commands, repeated as
 /// literals on purpose.
@@ -37,6 +37,10 @@ constexpr std::uint16_t kEnhancerSwitchCell = 24813;
 constexpr std::uint16_t kEnhancerIntensityCell = 24802;
 constexpr std::int32_t kEnhancerCompiledIntensity = 0x014CCCCD;
 constexpr std::int32_t kEnhancerDoubleIntensity = 0x0299999A;
+
+/// The switch word the program image ships (1.0, the enhancer active).
+constexpr std::array<std::uint8_t, 4> kEnhancerSwitchShippedBytes{
+    0x01, 0x00, 0x00, 0x00};
 
 /// Levels given to the commands.
 constexpr int kLevelNone = 0;
