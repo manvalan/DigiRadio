@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AF98-D6BD-04DA-5F41
+// uses-cert: stamp-file GOLD C040-4A28-A738-3578
 /// @file
 /// Register addresses, fields and safe values of the BQ25896 charger, from
 /// TI datasheet SLUSC76. This file holds values only, so that every number
@@ -17,6 +17,8 @@ constexpr std::uint8_t kRegPowerOnConfig = 0x03;
 constexpr std::uint8_t kSysMinShift = 1;
 /// Bits of SYS_MIN[2:0] in REG03 (p.36).
 constexpr std::uint8_t kSysMinMask = 0x0E;
+/// CHG_CONFIG bit of REG03: set, the charger charges (p.36).
+constexpr std::uint8_t kChargeEnableBit = 0x10;
 /// Bit of REG03 below SYS_MIN, to be left as it is (p.36).
 constexpr std::uint8_t kMinVbatMask = 0x01;
 /// Charge, boost, watchdog-reset and load bits of REG03 (p.36).
@@ -43,6 +45,8 @@ constexpr std::uint8_t kEnPumpxMask = 0x80;
 constexpr std::uint32_t kIchgStepMa = 64;
 /// Highest charge current the board allows, in mA.
 constexpr std::uint32_t kMaxChargeMa = 1024;
+/// ICHG code of kMaxChargeMa.
+constexpr std::uint8_t kMaxChargeCode = kMaxChargeMa / kIchgStepMa;
 
 // REG07, p.40: charge timer and watchdog.
 

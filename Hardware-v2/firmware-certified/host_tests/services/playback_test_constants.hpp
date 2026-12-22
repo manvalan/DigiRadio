@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4E92-11FE-F9AB-F9A4
+// uses-cert: stamp-file GOLD FDDB-48C1-535A-E989
 /// @file
 /// Values used by the tests of the playback memory.
 #pragma once
@@ -6,6 +6,7 @@
 #include "core/point.hpp"
 #include "core/quantity.hpp"
 #include "core/unit_ranges.hpp"
+#include <array>
 #include <cstddef>
 #include <cstdint>
 
@@ -41,8 +42,31 @@ constexpr std::uint8_t kUnknownSourceByte = 4;
 /// A station flag that is neither absent nor present.
 constexpr std::uint8_t kBadStationFlag = 2;
 
-/// A volume byte below the range: -100 dB as a signed byte.
-constexpr std::uint8_t kTooLowVolumeByte = 156;
+/// A volume below the range: -100 dB in tenths, as two stored bytes.
+constexpr std::uint8_t kTooLowVolumeLowByte = 0x18;
+constexpr std::uint8_t kTooLowVolumeHighByte = 0xFC;
+
+/// A volume one tenth above the range: +12,1 dB.
+constexpr std::uint8_t kTooLoudVolumeLowByte = 0x79;
+constexpr core::Level<core::ddB> kAboveRangeVolume{121};
+
+/// -12,5 dB and its stored bytes.
+constexpr auto kTenthsVolume =
+    core::VolumeLevel::fixed(core::Level<core::ddB>{-125});
+constexpr std::uint8_t kTenthsLowByte = 0x83;
+constexpr std::uint8_t kTenthsHighByte = 0xFF;
+
+/// Bytes of a stored state of format 3.
+constexpr std::size_t kThirdFormatBytes = 24;
+
+/// A state of format 2 as a radio wrote it: FM 101500 kHz, -40 dB, DAB.
+constexpr std::array<std::uint8_t, 23> kSecondFormatState{
+    0x02, 0x01, 0x00, 0x7C, 0x8C, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+    0x00, 0x00, 0x00, 0x00, 0x00, 0xD8, 0x01, 0x06, 0xDE, 0x31, 0x91};
+
+/// The volume of kSecondFormatState.
+constexpr auto kSecondFormatVolume =
+    core::VolumeLevel::fixed(core::Level<core::ddB>{-400});
 
 /// The start of the board.
 constexpr core::Instant<core::ms> kBoot{core::Delay<core::ms>{0}};
@@ -68,12 +92,11 @@ constexpr std::size_t kConcurrentCalls = 1000;
 constexpr auto kLoudVolumeDb =
     core::VolumeLevel::fixed(core::Level<core::ddB>{-50});
 
-/// Volumes core accepts and a playback state does not: above 0 dB, and
-/// with a fraction of a decibel.
+/// The loudest volume and a volume above 0 dB.
+constexpr auto kLoudestVolume =
+    core::VolumeLevel::fixed(core::Level<core::ddB>{120});
 constexpr auto kAboveZeroVolume =
     core::VolumeLevel::fixed(core::Level<core::ddB>{10});
-constexpr auto kFractionalVolume =
-    core::VolumeLevel::fixed(core::Level<core::ddB>{-125});
 
 /// One decibel below the quietest volume.
 constexpr core::Level<core::ddB> kBelowRangeVolume{-810};
