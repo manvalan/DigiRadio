@@ -28,7 +28,7 @@
       "gold": 1723
     },
     "function": {
-      "gold": 7023
+      "gold": 7026
     }
   },
   "failures": {},
@@ -283998,11 +283998,11 @@
       "language": "cpp",
       "lines": [
         2,
-        141
+        154
       ],
-      "sha256": "f185d52321952e772bb1a750786da6005ddc979d1d6016d3eede5fbfcd5e3e4b",
+      "sha256": "a672e38d914667b8f146c3eeb9d6b391a6b775ae45102a2ac0a95625e5c87807",
       "metrics": {
-        "length_lines": 131,
+        "length_lines": 144,
         "max_line_width": 75,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -284013,7 +284013,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "3F3E-9B61-CE6D-FA8C",
+      "stamp": "65C8-97C4-9810-676C",
       "children": [
         {
           "kind": "function",
@@ -284328,6 +284328,41 @@
           "level": "gold",
           "certified": true,
           "stamp": "BD35-DFFE-111A-70C1",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(RadioServiceAnalog,ACommandWithAnalogOffNeverReachesTheRunner)",
+          "path": "host_tests/radio_core/radio_service_analog_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            145,
+            154
+          ],
+          "sha256": "1b05745e91bd698567355b6fc565d78b787dd39edba2259476dac0a0d150721f",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 10,
+            "max_line_width": 70,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "C2EB-5253-6FCD-A299",
           "children": []
         }
       ]
@@ -284995,11 +285030,11 @@
       "language": "cpp",
       "lines": [
         2,
-        92
+        115
       ],
-      "sha256": "a7d3b025b1c1eaa68d491c871cb9224ce204f8218bf5fd459cfdbdde94ed5cec",
+      "sha256": "91d0626384bf552a45c4f6fc34e2546b884fc732f13966e82d1da752540ecc91",
       "metrics": {
-        "length_lines": 85,
+        "length_lines": 108,
         "max_line_width": 76,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -285010,7 +285045,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "FA63-2410-78AF-F16B",
+      "stamp": "D37B-A26B-51CE-C977",
       "children": [
         {
           "kind": "function",
@@ -285119,12 +285154,47 @@
         },
         {
           "kind": "function",
+          "name": "assertions",
+          "path": "host_tests/radio_core/radio_service_fault_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            48,
+            52
+          ],
+          "sha256": "568d5f0cd56414c9c72f9434607cab4acbe5c3f029c9c0f0aba9912c80f2e9f8",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 1,
+            "length_lines": 5,
+            "max_line_width": 63,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "31FF-183F-8D68-0837",
+          "children": []
+        },
+        {
+          "kind": "function",
           "name": "TEST(RadioServiceFault,AMuteChipIsBootedAgain)",
           "path": "host_tests/radio_core/radio_service_fault_tests.cpp",
           "language": "cpp",
           "lines": [
-            51,
-            64
+            58,
+            71
           ],
           "sha256": "50943376a24e3c3973cc5cdbb2e6aa71e68560adab0d56db0b79ee2006cbb3f8",
           "metrics": {
@@ -285158,8 +285228,8 @@
           "path": "host_tests/radio_core/radio_service_fault_tests.cpp",
           "language": "cpp",
           "lines": [
-            68,
-            76
+            75,
+            83
           ],
           "sha256": "c52e134608613ff452871ed00a6e37404267b2e30f578cf456607fce0a3c55f5",
           "metrics": {
@@ -285193,8 +285263,8 @@
           "path": "host_tests/radio_core/radio_service_fault_tests.cpp",
           "language": "cpp",
           "lines": [
-            80,
-            92
+            87,
+            99
           ],
           "sha256": "a6844797cb304f066be6be7994ea87563bf5a8484446ed75ea0304814edbafa9",
           "metrics": {
@@ -285220,6 +285290,41 @@
           "level": "gold",
           "certified": true,
           "stamp": "539F-A915-C0AF-A08E",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(RadioServiceFault,AFailedBootKeepsTheAskedBand)",
+          "path": "host_tests/radio_core/radio_service_fault_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            103,
+            115
+          ],
+          "sha256": "55c16af6339b66f479f6e16de27341fbc58cad5754111b5c758fe878ee64cf6b",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 13,
+            "max_line_width": 67,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "3B44-A81D-475F-DB51",
           "children": []
         }
       ]
@@ -335468,5 +335573,5 @@
       ]
     }
   ],
-  "certificate_id": "4A63-02FF-D053-EB41"
+  "certificate_id": "42DC-9C15-E6F6-3414"
 }

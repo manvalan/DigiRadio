@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FA63-2410-78AF-F16B
+// uses-cert: stamp-file GOLD D37B-A26B-51CE-C977
 /// @file
 /// Host tests of the radio service when the chip can no longer be talked
 /// to.
@@ -42,6 +42,14 @@ void expectRebootOnNextTune(ServiceRig& rig)
     ASSERT_TRUE(rig.service.handle(tuneFm()).outcome.has_value());
     EXPECT_EQ(std::ranges::count(rig.opcodes(), radio_test::kSeenPowerUp),
               1);
+}
+
+/// Writes of the reset line that hold the chip in reset.
+// uses-cert: stamp GOLD 31FF-183F-8D68-0837
+std::ptrdiff_t assertions(const radio_test::Journal& journal)
+{
+    return std::ranges::count(
+        journal, radio_test::Event{radio_test::Step::Rstb, 0});
 }
 
 }  // namespace
@@ -89,4 +97,21 @@ TEST(RadioServiceFault, ARefreshDoesNotBootTheForgottenChip)
     EXPECT_TRUE(status.outcome.has_value());
     EXPECT_EQ(status.health.lastError, radio::RadioError::Bus);
     EXPECT_TRUE(rig.bench.journal.empty());
+}
+
+/// A boot that failed on a mute chip keeps the band it was asked for and
+/// gets no second reset from the service; the next command boots again.
+// uses-cert: stamp GOLD 3B44-A81D-475F-DB51
+TEST(RadioServiceFault, AFailedBootKeepsTheAskedBand)
+{
+    ServiceRig rig;
+    rig.bench.chip.script().mute = true;
+    const auto status = rig.service.handle(tuneFm());
+    ASSERT_FALSE(status.outcome.has_value());
+    EXPECT_EQ(status.outcome.error(), radio::RadioError::ChipMute);
+    EXPECT_EQ(status.health.chip.run, radio::ChipRun::NotBooted);
+    EXPECT_EQ(status.health.chip.band, radio::Band::Fm);
+    EXPECT_EQ(assertions(rig.bench.journal), 2);
+    rig.bench.chip.script().mute = false;
+    expectRebootOnNextTune(rig);
 }
