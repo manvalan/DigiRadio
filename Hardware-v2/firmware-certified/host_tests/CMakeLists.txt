@@ -1546,3 +1546,13 @@ add_executable(profile_editing_tests services/profile_editing_tests.cpp)
 target_link_libraries(profile_editing_tests PRIVATE svc_profiles svc_source
   GTest::gtest_main)
 add_test(NAME profile_editing_tests COMMAND profile_editing_tests)
+
+add_executable(profile_shell_tests
+  services_shell/profile_shell_tests.cpp
+  ../components/services_shell/src/profile_ticker.cpp
+  ../components/services_shell/src/profile_health_section.cpp)
+target_include_directories(profile_shell_tests PRIVATE
+  ../components/services_shell/include services)
+target_link_libraries(profile_shell_tests PRIVATE svc_profiles svc_source
+  boot_core GTest::gtest_main)
+add_test(NAME profile_shell_tests COMMAND profile_shell_tests)

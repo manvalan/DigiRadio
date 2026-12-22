@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 84A6-CA25-2718-2A5E
+// uses-cert: stamp-file GOLD 986A-DB8E-1764-E342
 /// @file
 /// Values used by the tests of the sound profiles of the services.
 #pragma once
@@ -76,5 +76,16 @@ namespace svc_test {
 
 /// The level a patch asks for.
 constexpr core::Level<core::ddB> kPatchLevel{-30};
+
+}  // namespace svc_test
+
+namespace svc_test {
+
+/// Share of the part "profiles" in the health section "services", quoted name
+/// and colon included (composizione-servizi, 10.9-N14).
+constexpr std::size_t kProfilesShareBytes = 80;
+
+/// Quotes around the name and the colon after it.
+constexpr std::size_t kMemberPunctuationBytes = 3;
 
 }  // namespace svc_test
