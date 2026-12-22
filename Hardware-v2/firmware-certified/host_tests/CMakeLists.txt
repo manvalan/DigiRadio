@@ -652,8 +652,10 @@ add_library(dsp_core
   ../components/dsp_core/src/audio_mailbox.cpp
   ../components/dsp_core/src/audio_settings.cpp
   ../components/dsp_core/src/audio_snapshot.cpp
+  ../components/dsp_core/src/cell_override.cpp
   ../components/dsp_core/src/cell_read.cpp
-  ../components/dsp_core/src/dsp_run_state.cpp
+  ../components/dsp_core/src/core_probe.cpp
+  ../components/dsp_core/src/core_watch.cpp
   ../components/dsp_core/src/dsp_service.cpp
   ../components/dsp_core/src/dsp_task_tick.cpp
   ../components/dsp_core/src/big_endian.cpp
@@ -662,6 +664,8 @@ add_library(dsp_core
   ../components/dsp_core/src/eq_words.cpp
   ../components/dsp_core/src/eq_writer.cpp
   ../components/dsp_core/src/fixed_point.cpp
+  ../components/dsp_core/src/gated_adau_bus.cpp
+  ../components/dsp_core/src/gated_dsp_pins.cpp
   ../components/dsp_core/src/gpio_dsp_pins.cpp
   ../components/dsp_core/src/healthy_read.cpp
   ../components/dsp_core/src/i2s_option.cpp
@@ -672,6 +676,7 @@ add_library(dsp_core
   ../components/dsp_core/src/register_span.cpp
   ../components/dsp_core/src/safeload.cpp
   ../components/dsp_core/src/safeload_writer.cpp
+  ../components/dsp_core/src/snapshot_run_state.cpp
   ../components/dsp_core/src/sigma_bridge_core.cpp
   ../components/dsp_core/src/sigma_parser.cpp
   ../components/dsp_core/src/sigma_policy.cpp
@@ -689,12 +694,14 @@ add_executable(dsp_core_tests
   dsp_core/adau_registers_tests.cpp
   dsp_core/audio_controls_tests.cpp
   dsp_core/audio_mailbox_tests.cpp
+  dsp_core/core_watch_tests.cpp
   dsp_core/dsp_constants_tests.cpp
   dsp_core/dsp_service_tests.cpp
   dsp_core/dsp_task_tick_tests.cpp
   dsp_core/eq_design_tests.cpp
   dsp_core/eq_writer_tests.cpp
   dsp_core/fixed_point_tests.cpp
+  dsp_core/gated_ports_tests.cpp
   dsp_core/healthy_read_tests.cpp
   dsp_core/i2s_option_tests.cpp
   dsp_core/platform_adapters_tests.cpp
@@ -702,6 +709,7 @@ add_executable(dsp_core_tests
   dsp_core/program_loader_tests.cpp
   dsp_core/safeload_tests.cpp
   dsp_core/safeload_writer_tests.cpp
+  dsp_core/snapshot_run_state_tests.cpp
   dsp_core/sigma_bridge_tests.cpp
   dsp_core/sigma_parser_tests.cpp
   dsp_core/spi_frame_tests.cpp)
@@ -745,6 +753,17 @@ add_test(NAME dsp_cell_map_reproducible
   COMMAND ${Python3_EXECUTABLE} -I ${DSP_IMAGE_TOOLS}/make_cell_map.py
           --output ${CMAKE_CURRENT_BINARY_DIR}/cell_map_v5_constants.hpp
           --compare ${DSP_CELL_MAP})
+
+# Sound of program v5 as downloaded: the committed header is what the export
+# gives, and the generator refuses another program.
+set(DSP_EQ_DEFAULT
+  ${CMAKE_CURRENT_SOURCE_DIR}/../components/dsp_core/include/dsp/eq_default_v5_constants.hpp)
+add_test(NAME dsp_eq_default_tests
+  COMMAND ${Python3_EXECUTABLE} -I ${DSP_IMAGE_TOOLS}/test_make_eq_default.py)
+add_test(NAME dsp_eq_default_reproducible
+  COMMAND ${Python3_EXECUTABLE} -I ${DSP_IMAGE_TOOLS}/make_eq_default.py
+          --output ${CMAKE_CURRENT_BINARY_DIR}/eq_default_v5_constants.hpp
+          --compare ${DSP_EQ_DEFAULT})
 # Pin probe.
 target_sources(platform_core PRIVATE
   ../components/platform_core/src/probe_request.cpp
@@ -1583,6 +1602,33 @@ target_link_libraries(compact_status_tests PRIVATE ble_maint
   GTest::gtest_main)
 add_test(NAME compact_status_tests COMMAND compact_status_tests)
 
+# ---- dsp_ports: adapters of the DSP task ----
+add_library(dsp_ports
+  ../components/dsp_ports/src/audio_control_adapter.cpp
+  ../components/dsp_ports/src/command_call.cpp
+  ../components/dsp_ports/src/factory_sound.cpp
+  ../components/dsp_ports/src/mute_adapter.cpp
+  ../components/dsp_ports/src/profile_mapping.cpp
+  ../components/dsp_ports/src/routed_source_adapter.cpp
+  ../components/dsp_ports/src/source_route_adapter.cpp)
+target_include_directories(dsp_ports PUBLIC ../components/dsp_ports/include)
+target_link_libraries(dsp_ports PUBLIC dsp_core svc_source net_api)
+
+add_executable(dsp_ports_tests
+  dsp_ports/audio_control_adapter_tests.cpp
+  dsp_ports/end_to_end_tests.cpp
+  dsp_ports/factory_sound_tests.cpp
+  dsp_ports/profile_mapping_tests.cpp
+  dsp_ports/mute_adapter_tests.cpp
+  dsp_ports/routed_source_adapter_tests.cpp
+  dsp_ports/source_route_adapter_tests.cpp)
+target_include_directories(dsp_ports_tests PRIVATE
+  ${CMAKE_CURRENT_SOURCE_DIR}/dsp_core
+  ${CMAKE_CURRENT_SOURCE_DIR}/net_api)
+target_compile_definitions(dsp_ports_tests PRIVATE
+  DSP_PROGRAM_V5_PATH="${DSP_PROGRAM_V5}")
+target_link_libraries(dsp_ports_tests PRIVATE dsp_ports GTest::gtest_main)
+add_test(NAME dsp_ports_tests COMMAND dsp_ports_tests)
 # Analog ports of the other chapters, answered from the gate.
 add_library(analog_views ../components/analog_views/src/analog_gate_view.cpp)
 target_include_directories(analog_views PUBLIC
