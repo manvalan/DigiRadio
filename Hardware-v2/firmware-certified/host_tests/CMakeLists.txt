@@ -3193,3 +3193,17 @@ add_executable(slide_collector_tests radio_core/slide_collector_tests.cpp
 target_link_libraries(slide_collector_tests PRIVATE radio_core
   GTest::gtest_main)
 add_test(NAME slide_collector_tests COMMAND slide_collector_tests)
+
+# Setup access point, the logic (AP-N1 to AP-N5). Block of its own: the web
+# part (AP-N8, AP-N9) has another.
+add_library(setup_ap_policy
+  ../components/setup_ap/src/ap_ssid.cpp
+  ../components/setup_ap/src/ap_passphrase.cpp)
+target_include_directories(setup_ap_policy PUBLIC
+  ../components/setup_ap/include)
+target_link_libraries(setup_ap_policy PUBLIC core boot_core)
+
+add_executable(ap_values_tests setup_ap/ap_values_tests.cpp)
+target_link_libraries(ap_values_tests PRIVATE setup_ap_policy
+  GTest::gtest_main)
+add_test(NAME ap_values_tests COMMAND ap_values_tests)
