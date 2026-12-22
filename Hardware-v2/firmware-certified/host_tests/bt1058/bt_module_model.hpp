@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1FE1-46CB-0DB9-655D
+// uses-cert: stamp-file GOLD 75F8-A461-3C29-DB74
 /// @file
 /// A model of the settings of the BT1058 that answers the AT lines.
 #pragma once
@@ -9,6 +9,8 @@
 #include <string_view>
 #include <utility>
 #include <vector>
+
+#include "bt1058/bt_settings_constants.hpp"
 
 namespace bt1058_test {
 
@@ -25,6 +27,15 @@ inline ModelSettings rightSettings() { return {"1", "3", "35"}; }
 /// Settings with a wrong role.
 // uses-cert: stamp GOLD 6D90-B494-4B59-8473
 inline ModelSettings wrongSettings() { return {"0", "3", "35"}; }
+
+/// The PROFILE value of a source, taken from the line the board sends.
+// uses-cert: stamp GOLD 0020-6CB7-B946-9872
+inline std::string sourceProfile()
+{
+    const std::string_view line = bt1058::kAtProfileSetSource;
+    const std::size_t from = line.find('=') + 1;
+    return std::string(line.substr(from, line.find('\r') - from));
+}
 
 /// The commands of the role a firmware accepts.
 enum class Roles { Modcfg, Profile, Neither };

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DC5D-132D-3711-94E6
+// uses-cert: stamp-file GOLD 997F-65DB-8005-8608
 /// @file
 /// The session with a module of each firmware, and with a mute one.
 #include <gtest/gtest.h>
@@ -20,7 +20,7 @@ using bt1058_test::ModuleModel;
 using bt1058_test::Roles;
 using bt1058_test::SessionFixture;
 
-constexpr std::string_view kProfileSet = "AT+PROFILE=343\r\n";
+constexpr std::string_view kProfileSet = bt1058::kAtProfileSetSource;
 
 /// A module with these settings and this firmware.
 // uses-cert: stamp GOLD A282-DA8B-9349-2A88

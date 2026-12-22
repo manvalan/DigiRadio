@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D3CB-4105-96B1-73BA
+// uses-cert: stamp-file GOLD 2C1D-0848-5CB3-7670
 /// @file
 /// The role of the module on each firmware, over a fake module.
 #include <gtest/gtest.h>
@@ -26,7 +26,7 @@ using bt1058_test::ModelSettings;
 using bt1058_test::ModuleModel;
 using bt1058_test::Roles;
 
-constexpr std::string_view kProfileSet = "AT+PROFILE=343\r\n";
+constexpr std::string_view kProfileSet = bt1058::kAtProfileSetSource;
 constexpr std::string_view kModeSet = "AT+MODCFG=1\r\n";
 constexpr std::string_view kReboot = "AT+REBOOT\r\n";
 
@@ -110,11 +110,11 @@ TEST_F(RoleFixture, V212SetsTheRoleWithProfile)
 }
 
 /// Settings already right: nothing is written, on every firmware.
-// uses-cert: stamp GOLD 5751-1018-7B51-8E1C
+// uses-cert: stamp GOLD F120-F612-13F2-3E8A
 TEST_F(RoleFixture, RightSettingsAreNeverWritten)
 {
     Firmware source = bt1058_test::v212();
-    source.profile = "343";
+    source.profile = bt1058_test::sourceProfile();
     auto newer = module(source);
     runRound(newer, KnownFirmware::V2_1_2);
     EXPECT_EQ(reconciler_.action(), ReconcileAction::Done);
@@ -138,7 +138,7 @@ TEST_F(RoleFixture, ProfileDoesNotSpendTheReboot)
 }
 
 /// Unknown: MODCFG refused, PROFILE taken.
-// uses-cert: stamp GOLD 7161-5F13-AB9E-EE35
+// uses-cert: stamp GOLD 49F6-7674-14F7-473E
 TEST_F(RoleFixture, UnknownFallsBackToProfile)
 {
     auto model = module(bt1058_test::v900(Roles::Profile));
@@ -146,7 +146,7 @@ TEST_F(RoleFixture, UnknownFallsBackToProfile)
     runRound(model, UnknownFirmware{"V9.0.0"});
     EXPECT_EQ(reconciler_.action(), ReconcileAction::Done);
     EXPECT_EQ(sent_.front(), "AT+MODCFG\r\n");
-    EXPECT_EQ(model.profile(), "343");
+    EXPECT_EQ(model.profile(), bt1058_test::sourceProfile());
 }
 
 /// No role command: AUXCFG and I2SCFG are still set, and it is declared.
