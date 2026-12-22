@@ -22,13 +22,13 @@
   "level": "gold",
   "summary": {
     "module": {
-      "gold": 2300
+      "gold": 2302
     },
     "class": {
-      "gold": 2398
+      "gold": 2399
     },
     "function": {
-      "gold": 9395
+      "gold": 9397
     }
   },
   "failures": {},
@@ -93515,6 +93515,94 @@
               "level": "gold",
               "certified": true,
               "stamp": "6FAB-F54A-22E8-07E6",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/dsp_shell/include/dsp_shell/idle_dsp_job.hpp",
+      "path": "components/dsp_shell/include/dsp_shell/idle_dsp_job.hpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        16
+      ],
+      "sha256": "6de95f9678a2c24542c904762b72659c4c0294de7093cdda2dc554b1fd7508a4",
+      "metrics": {
+        "length_lines": 16,
+        "max_line_width": 72,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "9628-A76B-3D35-E49D",
+      "children": [
+        {
+          "kind": "class",
+          "name": "dsp_shell::IdleDspJob",
+          "path": "components/dsp_shell/include/dsp_shell/idle_dsp_job.hpp",
+          "language": "cpp",
+          "lines": [
+            10,
+            14
+          ],
+          "sha256": "d834fd8e8f133011a2aad71b434ef8f5f315bdeb71c661e939917463f9f3c9ff",
+          "metrics": {
+            "field_count": 0,
+            "method_count": 1,
+            "length_lines": 5,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 1
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "27C2-EB7A-6245-4704",
+          "children": [
+            {
+              "kind": "function",
+              "name": "dsp_shell::IdleDspJob::step",
+              "path": "components/dsp_shell/include/dsp_shell/idle_dsp_job.hpp",
+              "language": "cpp",
+              "lines": [
+                13,
+                13
+              ],
+              "sha256": "b4b7a4f631d2b7fd1a0f8a58cd55d1321f22b44d39647620dfa3c223f542ed4f",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 1,
+                "max_line_width": 51,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "F569-E83C-8A8D-2BEE",
               "children": []
             }
           ]
@@ -326590,6 +326678,67 @@
     },
     {
       "kind": "module",
+      "name": "host_tests/dsp_shell/idle_dsp_job_tests.cpp",
+      "path": "host_tests/dsp_shell/idle_dsp_job_tests.cpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        21
+      ],
+      "sha256": "bfccc65173bb267409d317b1166ad702bc1716001e44ed1949261262f93c2d25",
+      "metrics": {
+        "length_lines": 21,
+        "max_line_width": 78,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "20EA-7951-8DAB-5786",
+      "children": [
+        {
+          "kind": "function",
+          "name": "TEST",
+          "path": "host_tests/dsp_shell/idle_dsp_job_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            10,
+            21
+          ],
+          "sha256": "15d2afc6c6721fd5273aa03b443a09cbc045dee2cba6e5c2f398b33e82568fc7",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 12,
+            "max_line_width": 78,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "60EF-E661-466D-B1E1",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "host_tests/instant_at.hpp",
       "path": "host_tests/instant_at.hpp",
       "language": "cpp",
@@ -451267,5 +451416,5 @@
       ]
     }
   ],
-  "certificate_id": "98CA-A391-6EE1-3351"
+  "certificate_id": "3F0B-AD36-4E02-7704"
 }
