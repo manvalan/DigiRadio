@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B87D-5202-D99B-F4AE
+// uses-cert: stamp-file GOLD 15F0-A8BE-B4D3-B9D6
 /// @file
 /// The I2S link state machine.
 #include "aio/i2s_link.hpp"
@@ -7,14 +7,14 @@
 
 namespace aio {
 
-// uses-cert: stamp GOLD BF0F-005D-D50B-8A0B
+// uses-cert: stamp GOLD DE0B-22FF-BD89-8E61
 I2sStatus I2sLink::start()
 {
     if (!conditions_.optionEnabled()) {
         return disable();
     }
     const core::PowerEpoch now = conditions_.powerEpoch();
-    const auto dropped = dropStaleChannel(now);
+    const auto dropped = dropStaleChannel();
     if (!dropped) {
         return dropped;
     }
@@ -27,17 +27,29 @@ I2sStatus I2sLink::start()
     return openChannel(now);
 }
 
-// uses-cert: stamp GOLD 1570-6D01-4915-C1A0
-I2sStatus I2sLink::dropStaleChannel(core::PowerEpoch now)
+// uses-cert: stamp GOLD 3C2B-52D8-2D92-2A26
+I2sStatus I2sLink::dropStaleChannel()
 {
-    const bool current = openedIn_ == now && conditions_.dspRunning();
-    if (state_ != I2sLinkState::Open || current) {
+    if (state() != I2sLinkState::Stale) {
         return {};
     }
     return stop();
 }
 
-// uses-cert: stamp GOLD B97F-541C-E3BA-643A
+// uses-cert: stamp GOLD 4092-9DDF-1CD8-BA8D
+I2sLinkState I2sLink::state() const
+{
+    if (state_ != I2sLinkState::Open) {
+        return state_;
+    }
+    const bool current = openedIn_ == conditions_.powerEpoch();
+    if (!current || !conditions_.dspRunning()) {
+        return I2sLinkState::Stale;
+    }
+    return I2sLinkState::Open;
+}
+
+// uses-cert: stamp GOLD A88F-49A9-B268-2FCC
 I2sStatus I2sLink::openChannel(core::PowerEpoch now)
 {
     if (api_.open(config_)) {
@@ -52,7 +64,7 @@ I2sStatus I2sLink::openChannel(core::PowerEpoch now)
     return std::unexpected(I2sError::OpenFailed);
 }
 
-// uses-cert: stamp GOLD 1752-B09B-2D02-24C2
+// uses-cert: stamp GOLD FE83-FAE6-892D-5C76
 I2sStatus I2sLink::disable()
 {
     closeIfOpen();
@@ -64,7 +76,7 @@ I2sStatus I2sLink::disable()
     return std::unexpected(I2sError::Disabled);
 }
 
-// uses-cert: stamp GOLD AA44-B6A3-11AD-1DCF
+// uses-cert: stamp GOLD 0E2B-0EBD-3CBE-D9F1
 void I2sLink::closeIfOpen()
 {
     if (state_ == I2sLinkState::Open) {
@@ -72,7 +84,7 @@ void I2sLink::closeIfOpen()
     }
 }
 
-// uses-cert: stamp GOLD DC08-37BF-9F9A-6E6D
+// uses-cert: stamp GOLD AE2D-9135-1787-AC24
 I2sStatus I2sLink::parkPins()
 {
     I2sStatus outcome{};
@@ -84,7 +96,7 @@ I2sStatus I2sLink::parkPins()
     return outcome;
 }
 
-// uses-cert: stamp GOLD A354-A8AB-0838-FD20
+// uses-cert: stamp GOLD B9EE-DC94-37C6-F9FC
 I2sStatus I2sLink::stop()
 {
     closeIfOpen();
@@ -92,19 +104,19 @@ I2sStatus I2sLink::stop()
     return parkPins();
 }
 
-// uses-cert: stamp GOLD 7127-6601-CB8D-8EDA
+// uses-cert: stamp GOLD F40E-60FB-1507-AC45
 I2sResult<FrameCount> I2sLink::write(std::span<const PcmFrame> frames)
 {
-    if (state_ != I2sLinkState::Open) {
+    if (state() != I2sLinkState::Open) {
         return std::unexpected(I2sError::NotOpen);
     }
     return api_.write(frames, kI2sIoTimeout);
 }
 
-// uses-cert: stamp GOLD 5B37-4F5F-3F15-2A20
+// uses-cert: stamp GOLD 0A58-7168-62D4-C877
 I2sResult<FrameCount> I2sLink::read(std::span<PcmFrame> buffer)
 {
-    if (state_ != I2sLinkState::Open) {
+    if (state() != I2sLinkState::Open) {
         return std::unexpected(I2sError::NotOpen);
     }
     return api_.read(buffer, kI2sIoTimeout);

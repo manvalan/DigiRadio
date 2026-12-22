@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5F54-655A-5B4C-E2F6
+// uses-cert: stamp-file GOLD BAC0-C633-7339-A752
 /// @file
 /// State machine that opens and parks the ESP32 I2S link.
 #pragma once
@@ -37,11 +37,14 @@ enum class I2sLinkState : std::uint8_t {
     Disabled,
     /// The channel exists and may move samples.
     Open,
+    /// The channel exists but lost its clock: the DSP is off or the analog
+    /// supply was raised again. Nothing moves until start().
+    Stale,
 };
 
 /// The ESP32 side of the audio bus. It never powers the analog section: it
 /// only opens the channel once others have brought the DSP up.
-// uses-cert: stamp GOLD C15A-CDD4-B863-811A
+// uses-cert: stamp GOLD 873C-1F4F-041C-06C3
 class I2sLink {
 public:
     /// The driver, the conditions and the pins outlive the link.
@@ -68,9 +71,9 @@ public:
     /// Receives frames on an open link, never waiting without end.
     [[nodiscard]] I2sResult<FrameCount> read(std::span<PcmFrame> buffer);
 
-    /// Where the link is now.
-    // uses-cert: stamp GOLD 00F8-3CEA-8C29-3C72
-    [[nodiscard]] I2sLinkState state() const noexcept { return state_; }
+    /// Where the link is now. Only looks: a stale channel is replaced by
+    /// start().
+    [[nodiscard]] I2sLinkState state() const;
 
 private:
     /// Leaves the bus because the board option is off.
@@ -85,9 +88,8 @@ private:
     /// Asks the driver for the channel, of the given power-up.
     [[nodiscard]] I2sStatus openChannel(core::PowerEpoch now);
 
-    /// Closes and parks an open channel that lost its clock: the DSP is off
-    /// or the analog supply was raised again since it was opened.
-    [[nodiscard]] I2sStatus dropStaleChannel(core::PowerEpoch now);
+    /// Closes and parks a stale channel.
+    [[nodiscard]] I2sStatus dropStaleChannel();
 
     II2sApi& api_;
     const II2sPreconditions& conditions_;
