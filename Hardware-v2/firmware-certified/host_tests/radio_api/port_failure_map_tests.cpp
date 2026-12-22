@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2EE4-55EB-EDF2-31DE
+// uses-cert: stamp-file GOLD 03E2-B207-7531-24E2
 /// @file
 /// Host tests of the failures the tuner port answers.
 
@@ -32,6 +32,7 @@ constexpr auto kExpected =
         {RadioError::Gpio, PortFailure::Unavailable},
         {RadioError::AnalogOff, PortFailure::AnalogOff},
         {RadioError::UnknownService, PortFailure::NotFound},
+        {RadioError::Busy, PortFailure::Busy},
     });
 
 static_assert(kExpected.size() ==

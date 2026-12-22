@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4DCD-5543-1F65-7C4D
+// uses-cert: stamp-file GOLD 5F87-61E2-25AE-E792
 /// @file
 /// Fields of the "radio" object, in the order the card shows them.
 
@@ -14,18 +14,23 @@
 #include "radio_health/health_member_constants.hpp"
 #include "radio_health/store_member.hpp"
 #include "radio_health/store_member_constants.hpp"
+#include "radio_health/xtal_member.hpp"
+#include "radio_health/xtal_member_constants.hpp"
 
 namespace radio_health {
 
 namespace {
 
 /// Writes the band and whether the chip runs its firmware.
-// uses-cert: stamp GOLD E81B-387E-7F5C-4CC2
+// uses-cert: stamp GOLD F0EA-0B94-0850-FDB2
 void addBand(boot::JsonObjectBuilder& json, const radio::RadioBoot& chip)
 {
-    json.addText(kBandField, kBandNames[std::to_underlying(chip.band)]);
+    const std::size_t name =
+        chip.band ? std::to_underlying(*chip.band) + 1 : 0;
+    json.addText(kBandField, kBandNames[name]);
     json.addLiteral(kBootedField,
-                    chip.booted ? boot::kJsonTrue : boot::kJsonFalse);
+                    chip.run == radio::ChipRun::Booted ? boot::kJsonTrue
+                                                   : boot::kJsonFalse);
 }
 
 /// Writes a number that may be negative.
@@ -37,45 +42,50 @@ void addSigned(boot::JsonObjectBuilder& json, std::string_view name,
 }
 
 /// Writes the FM measure.
-// uses-cert: stamp GOLD CC99-B938-17A1-B8D3
+// uses-cert: stamp GOLD 1457-7DED-D22D-EDA2
 void addFm(boot::JsonObjectBuilder& json, const radio::FmSignal& fm)
 {
-    addSigned(json, kRssiField, fm.rssiDbuv);
-    addSigned(json, kSnrField, fm.snrDb);
-    json.addNumber(kFreqKhzField, fm.frequencyKhz);
+    addSigned(json, kRssiField, fm.rssi.dbuv);
+    addSigned(json, kSnrField,
+              static_cast<std::int8_t>(fm.snr.value()));
+    json.addNumber(kFreqKhzField,
+                   static_cast<std::uint64_t>(fm.frequency.value()));
 }
 
 /// Writes the name of the tuned channel, when the plan has that index.
-// uses-cert: stamp GOLD 9E04-AD74-8BC7-BA00
+// uses-cert: stamp GOLD 62EE-3794-4C54-1491
 void addChannel(boot::JsonObjectBuilder& json, const radio::DabLock& lock)
 {
-    const auto channel = radio::DabChannel::fromIndex(lock.tunedIndex);
+    const auto channel = radio::DabChannel::fromIndex(lock.tunedIndex.value());
     if (channel.has_value()) {
         json.addText(kChannelField, channel->name());
     }
 }
 
 /// Writes the DAB measure.
-// uses-cert: stamp GOLD 90DD-D384-D815-152D
+// uses-cert: stamp GOLD 3482-6DAE-86C4-027C
 void addDab(boot::JsonObjectBuilder& json, const radio::DabSignal& dab)
 {
-    addSigned(json, kRssiField, dab.levels.rssi);
-    addSigned(json, kSnrField, dab.levels.snr);
-    json.addNumber(kCnrField, dab.levels.cnr);
-    json.addNumber(kFicQualityField, dab.fic.quality);
+    addSigned(json, kRssiField, dab.levels.rssi.dbuv);
+    addSigned(json, kSnrField,
+              static_cast<std::int8_t>(dab.levels.snr.value()));
+    json.addNumber(kCnrField,
+                   static_cast<std::uint64_t>(dab.levels.cnr.value()));
+    json.addNumber(kFicQualityField,
+                   static_cast<std::uint64_t>(dab.fic.quality.value()));
     json.addNumber(kFicErrorsField, dab.fic.errorCount);
     addChannel(json, dab.lock);
 }
 
 /// Writes the measure that belongs to the band of the chip, if any.
-// uses-cert: stamp GOLD 6EDE-094C-91C8-A175
+// uses-cert: stamp GOLD 7E17-9F72-5D75-D759
 void addMeasure(boot::JsonObjectBuilder& json,
                 const radio::RadioHealth& health)
 {
-    if (health.chip.band == radio::RadioBand::Fm && health.fm.has_value()) {
+    if (health.chip.band == radio::Band::Fm && health.fm.has_value()) {
         addFm(json, *health.fm);
     }
-    if (health.chip.band == radio::RadioBand::Dab && health.dab.has_value()) {
+    if (health.chip.band == radio::Band::Dab && health.dab.has_value()) {
         addDab(json, *health.dab);
     }
 }
@@ -98,21 +108,33 @@ void addStore(boot::JsonObjectBuilder& json, const radio::RadioHealth& health)
     }
 }
 
+/// Writes the crystal, when it is known.
+// uses-cert: stamp GOLD 4DFD-7DFB-433E-35E3
+void addCrystal(boot::JsonObjectBuilder& json,
+                const radio::RadioHealth& health)
+{
+    if (health.crystal.has_value()) {
+        json.addLiteral(kXtalField, renderXtalMember(*health.crystal));
+    }
+}
+
 }  // namespace
 
-// uses-cert: stamp GOLD F427-F9EC-A07B-7394
+// uses-cert: stamp GOLD B7E1-907E-12EC-A3D4
 std::string renderRadioMember(const radio::RadioHealth& health)
 {
     boot::JsonObjectBuilder json;
+    const bool powered = health.analog == radio::AnalogSupply::On;
     json.addLiteral(kAnalogField,
-                    health.analog ? boot::kJsonTrue : boot::kJsonFalse);
-    if (health.analog) {
+                    powered ? boot::kJsonTrue : boot::kJsonFalse);
+    if (powered) {
         addBand(json, health.chip);
-        json.addNumber(kBootMsField, health.chip.durationMs);
+        json.addNumber(kBootMsField, health.chip.duration.value());
         addMeasure(json, health);
         addError(json, health);
     }
     addStore(json, health);
+    addCrystal(json, health);
     return json.str();
 }
 

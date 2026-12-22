@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 11C1-10D9-2CBD-FA58
+// uses-cert: stamp-file GOLD CDF1-A193-2365-0FCB
 /// @file
 /// Port and paths of the HTTP endpoints used by the boot path.
 #pragma once
@@ -23,6 +23,16 @@ constexpr char kOtaPath[] = "/api/system/ota";
 
 /// Endpoint that asks the device to start the safe image.
 constexpr char kRecoveryPath[] = "/api/recovery/safe";
+
+/// Endpoint that records the consent to confirm the running image. It
+/// confirms nothing by itself.
+constexpr char kConfirmConsentPath[] = "/api/system/confirm-consent";
+
+/// Endpoint that reports the state of the Bluetooth module.
+constexpr char kBtStatusPath[] = "/api/bt/status";
+
+/// Endpoint that asks to open the Bluetooth pairing window.
+constexpr char kBtPairPath[] = "/api/bt/pair";
 
 /// Size in bytes of the blocks in which a firmware image is streamed.
 constexpr std::size_t kOtaChunkBytes = 4096;

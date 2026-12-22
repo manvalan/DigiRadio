@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E791-BF7A-31A4-1C64
+// uses-cert: stamp-file GOLD 8290-1E3E-29F9-47C5
 /// @file
 /// Path, error codes and texts of the password endpoint.
 #pragma once
@@ -40,6 +40,10 @@ constexpr char kErrorStoreWrite[] = "store_write_failed";
 
 /// Error code: the stored record is corrupt and nobody is at the board.
 constexpr char kErrorRecordCorrupt[] = "record_corrupt";
+
+/// Error code: the stored record is of a newer version and nobody is at the
+/// board.
+constexpr char kErrorRecordNewer[] = "newer_record";
 
 /// Status text of an accepted password.
 constexpr char kStatusStored[] = "stored";

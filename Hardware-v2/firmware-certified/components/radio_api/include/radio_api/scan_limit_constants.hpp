@@ -1,0 +1,42 @@
+// uses-cert: stamp-file GOLD 6836-955C-4F8F-4467
+/// @file
+/// How long each scan route may wait, and the time its job may take.
+#pragma once
+
+#include <cstddef>
+
+#include "core/quantity.hpp"
+
+namespace radio_api {
+
+
+/// Limit of a route and budget of the job, which ends first and answers
+/// what it has.
+// uses-cert: stamp GOLD 8834-3DCC-42F4-F486
+struct ScanLimits {
+    /// The caller waits at most this long.
+    core::Delay<core::ms> route;
+    /// The job may take this long.
+    core::Delay<core::ms> budget;
+};
+
+/// Longest route of a find in FM: the app gives up at 15 s.
+constexpr core::Delay<core::ms> kFindFmRoute{14000};
+
+/// Time of the route of a find in FM left to restore the listening.
+constexpr core::Delay<core::ms> kFindFmMargin{1000};
+
+/// Time of the route of a find in DAB left to restore the listening.
+constexpr core::Delay<core::ms> kFindDabMargin{5000};
+
+/// Time of the route of a band scan left to restore the listening.
+constexpr core::Delay<core::ms> kFullScanMargin{10000};
+
+/// POST /api/tuner/spectrum: the reply to the start, and the sweep.
+constexpr ScanLimits kSpectrumLimits{core::Delay<core::ms>{1000},
+                                     core::Delay<core::ms>{120000}};
+
+/// Entries copied from the scan data at a time.
+constexpr std::size_t kScanCopyChunk = 8;
+
+}  // namespace radio_api

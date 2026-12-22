@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F953-BC2F-B3DC-5B34
+// uses-cert: stamp-file GOLD 0BB1-2FFB-CB2F-6DFA
 /// @file
 /// Wait for the tune-complete flag.
 
@@ -12,27 +12,26 @@
 
 namespace radio {
 
-// uses-cert: stamp GOLD 1920-BB70-1A87-0E70
+// uses-cert: stamp GOLD 8AE4-A62C-311D-DBED
 StcWaiter::StcWaiter(SiTransport& transport,
-                     const IClockMs& clock,
+                     const core::IMonotonicClock& clock,
                      IDelay& delay) noexcept
     : transport_(transport), clock_(clock), delay_(delay)
 {
 }
 
-// uses-cert: stamp GOLD 5BC4-127F-0966-3EA3
-RadioStatus StcWaiter::wait(std::uint64_t timeoutMs)
+// uses-cert: stamp GOLD 220C-14CB-BBDF-5531
+RadioStatus StcWaiter::wait(core::Delay<core::ms> timeout)
 {
-    const std::uint64_t deadline = clock_.nowMs() + timeoutMs;
-    auto done = pollOnce();
-    while (done && !*done) {
-        const std::uint64_t now = clock_.nowMs();
+    const core::Instant<core::ms> deadline = clock_.now() + timeout;
+    auto done = poll();
+    while (done && *done == TuneProgress::Pending) {
+        const core::Instant<core::ms> now = clock_.now();
         if (now >= deadline) {
             return std::unexpected(RadioError::Timeout);
         }
-        delay_.waitMs(static_cast<std::uint32_t>(
-            std::min<std::uint64_t>(kStcPollPeriodMs, deadline - now)));
-        done = pollOnce();
+        delay_.wait(std::min(kStcPollPeriod, deadline - now));
+        done = poll();
     }
     if (!done) {
         return std::unexpected(done.error());
@@ -40,12 +39,21 @@ RadioStatus StcWaiter::wait(std::uint64_t timeoutMs)
     return {};
 }
 
-// uses-cert: stamp GOLD E6A1-12A2-E25E-FF17
-RadioResult<bool> StcWaiter::pollOnce()
+// uses-cert: stamp GOLD 4BD8-28EC-BB13-6DFA
+RadioResult<TuneProgress> StcWaiter::poll()
 {
     std::array<std::uint8_t, kStcReplyBytes> buffer{};
     return transport_.readReply(buffer).transform(
-        [](const SiReply& reply) { return stcReached(reply); });
+        [](const SiReply& reply) {
+            return stcReached(reply) ? TuneProgress::Done
+                                     : TuneProgress::Pending;
+        });
+}
+
+// uses-cert: stamp GOLD DA50-1B15-7BC9-16FC
+const core::IMonotonicClock& StcWaiter::clock() const noexcept
+{
+    return clock_;
 }
 
 }  // namespace radio

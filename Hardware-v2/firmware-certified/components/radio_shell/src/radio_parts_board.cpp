@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9E63-2156-0B87-C22B
+// uses-cert: stamp-file GOLD F2A6-3F2A-C6CB-6384
 /// @file
 /// The groups a RadioStack is made of.
 
@@ -19,18 +19,19 @@ RadioLines::RadioLines(const RadioBoardSeams& board)
 {
 }
 
-// uses-cert: stamp GOLD 7B08-4A62-8254-3FCF
+// uses-cert: stamp GOLD 9749-C7B4-E422-009F
 RadioPace::RadioPace(const RadioSystemSeams& system)
     : clock(system.timer),
       delay(system.ticks),
       alive(system.monitor, kRadioTaskId, system.uptime),
-      beating(delay, alive)
+      beating(delay, alive),
+      scans{radio::ScanBox{clock}}
 {
 }
 
-// uses-cert: stamp GOLD F9F1-8327-5445-6A3B
+// uses-cert: stamp GOLD 3A77-2FEF-B4D8-3340
 RadioChip::RadioChip(const RadioBoardSeams& board, RadioLines& lines,
-                     RadioPace& pace)
+                     RadioPace& pace, const radio::CrystalSettings& crystal)
     : flash(board.flash),
       images(flash),
       cts(lines.spi, pace.clock, pace.beating, &board.intb),
@@ -39,16 +40,52 @@ RadioChip::RadioChip(const RadioBoardSeams& board, RadioLines& lines,
       setup(transport),
       loader({transport, lines.rstb, pace.beating, pace.clock, setup},
              images.images(),
-             {kXtalIbias, kXtalHz, kXtalCtun})
+             crystal)
 {
 }
 
-// uses-cert: stamp GOLD F54B-D1D5-CB35-4120
+// uses-cert: stamp GOLD 2B95-CC5F-54B6-F45D
+RadioFollowing::RadioFollowing(radio::IAfSettingsStore& store,
+                               const radio::IRadioUse& use, RadioPace& pace)
+    : box(store),
+      fm(station, box),
+      dab(station, box),
+      controller({fm, dab, box, use, pace.beating, pace.clock})
+{
+}
+
+// uses-cert: stamp GOLD 816E-C45F-1E25-0574
+RadioProgramme::RadioProgramme(const core::IMonotonicClock& clock,
+                               radio::IFollowingWork& follow)
+    : data(box), job(buffer, data), rdsJob(rdsBox),
+      activities({job, rdsJob, follow}, clock)
+{
+}
+
+// uses-cert: stamp GOLD D71E-6597-FF56-4E5B
+RadioScanFront::RadioScanFront(RadioMailbox& mailbox, RadioPace& pace,
+                               const radio::IAnalogState& analog)
+    : call({mailbox, pace.scans.box, pace.clock, pace.delay}),
+      ports(call, analog)
+{
+}
+
+// uses-cert: stamp GOLD 5B2E-67DC-62BC-DA41
 RadioFront::RadioFront(radio::RadioService& service, RadioPace& pace,
-                       IRadioSignals& signals)
-    : mailbox(signals, pace.clock),
-      tuner({mailbox, service, lists, pace.clock}),
-      task({service, mailbox, lists, pace.clock})
+                       const RadioSystemSeams& system,
+                       const RadioBoardSeams& board)
+    : mailbox(system.signals, pace.clock),
+      following(board.records.following, system.use, pace),
+      programme(pace.clock, following.controller),
+      scan(mailbox, pace, board.analog),
+      ports{radio_api::TunerControlAdapter{
+                {mailbox, service, lists, pace.clock, programme.box,
+                 programme.rdsBox, scan.call}},
+            radio_api::CalibrationControlAdapter{mailbox, pace.clock,
+                                                 board.analog},
+            radio_api::AfFollowAdapter{following.box, board.analog}},
+      task({service, mailbox, lists, pace.clock, programme.activities,
+            programme.rdsBox})
 {
 }
 

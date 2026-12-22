@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C279-540B-DE5F-EDC2
+// uses-cert: stamp-file GOLD B776-6CB1-0952-4BA1
 /// @file
 /// Values of the session and of the service of the BT1058.
 #pragma once
@@ -13,6 +13,9 @@ constexpr std::uint32_t kBtPingMissesForLost = 3;
 
 /// Time after AT+REBOOT before the module is asked again, in ms.
 constexpr std::uint32_t kBtRestartSettleMs = 3000;
+
+/// Time between two queries of the A2DP state of a ready module, in ms.
+constexpr std::uint32_t kBtA2dpPollPeriodMs = 2000;
 
 /// Bytes read from the UART in one block.
 constexpr std::size_t kBtReadChunkBytes = 64;

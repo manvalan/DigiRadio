@@ -1,15 +1,15 @@
-// uses-cert: stamp-file GOLD D036-11C8-CBC6-8624
+// uses-cert: stamp-file GOLD 280A-422E-27E7-1D0A
 /// @file
 /// The questions the radio asks about the analog section of the board.
 #pragma once
 
-#include <cstdint>
+#include "core/power_epoch.hpp"
 
 namespace radio {
 
 /// Whether the analog section is powered. The radio only reads it: powering
 /// the section is the job of the power rails, on an explicit command.
-// uses-cert: stamp GOLD 8B1D-B9AD-A001-F67D
+// uses-cert: stamp GOLD 77D0-28EF-C124-8572
 class IAnalogState {
 public:
     /// Lets the concrete state release its resources.
@@ -20,7 +20,7 @@ public:
 
     /// Grows at every power-on of the section, so that an off and on that
     /// went unseen still shows.
-    [[nodiscard]] virtual std::uint32_t powerCycles() const = 0;
+    [[nodiscard]] virtual core::PowerEpoch powerCycles() const = 0;
 };
 
 }  // namespace radio

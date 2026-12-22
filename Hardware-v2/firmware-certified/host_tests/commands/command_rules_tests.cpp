@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A6A6-69DD-E53D-F5DD
+// uses-cert: stamp-file GOLD 9514-A332-D673-E3D0
 /// @file
 /// Host tests of the command registry: every command on every channel.
 
@@ -70,6 +70,9 @@ constexpr std::array<ExpectedVerdicts, commands::kCommandCount> kExpected{{
     {CommandId::BluetoothControl, Verdict::Allowed, Verdict::Denied},
     {CommandId::ClockRead, Verdict::Allowed, Verdict::Denied},
     {CommandId::ClockWrite, Verdict::Allowed, Verdict::Denied},
+    {CommandId::GrantConfirmConsent, Verdict::Allowed, Verdict::Denied},
+    {CommandId::BtStatus, Verdict::Allowed, Verdict::Allowed},
+    {CommandId::BtPair, Verdict::Allowed, Verdict::Allowed},
 }};
 
 /// True when the side effect writes, erases or confirms an image or a memory,
@@ -139,6 +142,20 @@ TEST(CommandRules, TableHasOneRowPerCommandInOrder)
     }
 }
 
+// The Bluetooth has these two commands and no other: none hands text to the
+// module.
+// uses-cert: stamp GOLD 558C-32F5-8A81-C2A8
+TEST(CommandRules, TheBluetoothHasNoPassthroughCommand)
+{
+    const auto first = static_cast<std::size_t>(CommandId::BtStatus);
+    const auto second = static_cast<std::size_t>(CommandId::BtPair);
+    ASSERT_EQ(second + 1, commands::kCommandCount);
+    ASSERT_EQ(first + 1, second);
+    EXPECT_EQ(commands::kCommandTable[first].sideEffect, SideEffect::ReadOnly);
+    EXPECT_EQ(commands::kCommandTable[second].sideEffect,
+              SideEffect::RadioVisibility);
+}
+
 namespace {
 
 /// The radio, stations and audio commands, all served over HTTP only.
@@ -148,11 +165,10 @@ constexpr std::array kWebCommands{
     CommandId::AudioRead,     CommandId::AudioWrite};
 
 /// The commands the product admits over BLE.
-constexpr std::array kBleCommands{CommandId::Status, CommandId::Diag,
-                                  CommandId::WifiSet,
-                                  CommandId::SafeRestart,
-                                  CommandId::AnalogOff,
-                                  CommandId::AnalogAutoOff};
+constexpr std::array kBleCommands{
+    CommandId::Status,      CommandId::Diag,      CommandId::WifiSet,
+    CommandId::SafeRestart, CommandId::AnalogOff, CommandId::AnalogAutoOff,
+    CommandId::BtStatus,    CommandId::BtPair};
 
 /// The side effect the table records for the command.
 // uses-cert: stamp GOLD 3FBC-1F49-C1CD-19C4
@@ -278,7 +294,7 @@ constexpr std::array kRouteCommands{
 
 }  // namespace
 
-// uses-cert: stamp GOLD 4B84-E482-D986-278D
+// uses-cert: stamp GOLD 4D18-D36A-7493-DE65
 TEST(CommandRules, TheExtendedRouteCommandsFollowTheTableInOrder)
 {
     std::size_t index =
@@ -287,7 +303,9 @@ TEST(CommandRules, TheExtendedRouteCommandsFollowTheTableInOrder)
         ++index;
         EXPECT_EQ(commands::kCommandTable.at(index).id, expected.id);
     }
-    EXPECT_EQ(index + 1, commands::kCommandCount);
+    // The commands of the boot routes come after them.
+    EXPECT_EQ(commands::kCommandTable.at(index + 1).id,
+              CommandId::GrantConfirmConsent);
 }
 
 // uses-cert: stamp GOLD 2262-F1D7-C01A-B8E5

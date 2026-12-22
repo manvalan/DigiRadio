@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DD2A-3F1D-4851-1A8C
+// uses-cert: stamp-file GOLD 9C83-005E-D0F1-7875
 /// @file
 /// Check of an image against its CRC-32.
 
@@ -13,17 +13,19 @@ namespace radio {
 namespace {
 
 /// CRC-32 of the whole image.
-// uses-cert: stamp GOLD 2C18-50BD-B1B4-DA6C
-RadioResult<std::uint32_t> checksum(const IImageSource& source,
+// uses-cert: stamp GOLD 6206-9022-6AAC-5E14
+RadioResult<core::Crc32> checksum(const IImageSource& source,
                                     std::span<std::uint8_t> scratch)
 {
-    Crc32 crc;
-    for (std::size_t at = 0; at < source.size();) {
-        const auto got = source.read(at, scratch);
+    Crc32Accumulator crc;
+    const auto total = static_cast<std::size_t>(source.size().value());
+    for (std::size_t at = 0; at < total;) {
+        const auto got = source.read(ImageOffset{core::Size<core::bytes>(at)},
+                                     scratch);
         if (!got) {
             return std::unexpected(got.error());
         }
-        if (*got != std::min(scratch.size(), source.size() - at)) {
+        if (*got != std::min(scratch.size(), total - at)) {
             return std::unexpected(RadioError::Bus);
         }
         crc.update(scratch.first(*got));
@@ -34,14 +36,14 @@ RadioResult<std::uint32_t> checksum(const IImageSource& source,
 
 }  // namespace
 
-// uses-cert: stamp GOLD 0901-A2BE-875B-0F04
+// uses-cert: stamp GOLD D2BB-6EE3-4190-B972
 RadioStatus ImageVerifier::verify(const IImageSource& source,
                                   std::span<std::uint8_t> scratch)
 {
     if (scratch.empty()) {
         return std::unexpected(RadioError::BadArgument);
     }
-    if (source.size() == 0) {
+    if (source.size() == core::Size<core::bytes>{0}) {
         return std::unexpected(RadioError::ImageMissing);
     }
     const auto found = checksum(source, scratch);

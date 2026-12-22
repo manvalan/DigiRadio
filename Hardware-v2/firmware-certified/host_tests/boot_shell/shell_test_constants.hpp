@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4918-0809-BD3E-B1E9
+// uses-cert: stamp-file GOLD 043F-1CC2-14C9-8B30
 /// @file
 /// Constants used only by the boot-shell host tests: byte patterns, image
 /// offsets and the ESP-IDF error codes the fakes return.
@@ -6,10 +6,12 @@
 
 #include <string_view>
 
+#include <array>
 #include <cstddef>
 #include <cstdint>
 
 #include "boot/slot_info.hpp"
+#include "core/ids.hpp"
 #include "core/quantity.hpp"
 
 namespace boot_shell_test {
@@ -73,6 +75,18 @@ constexpr boot::SlotNumber kMissingSlot{kOutOfRangeSlot};
 /// A count value that differs from the defaults, read back in the tests.
 constexpr std::uint8_t kStoredCount = 3;
 
+/// Digest of the image that runs in the history tests.
+constexpr core::Sha256Digest kImageDigest{
+    std::array<std::uint8_t, core::Sha256Tag::kLength>{0x1A}};
+
+/// Digest of the image an update installs.
+constexpr core::Sha256Digest kNewImageDigest{
+    std::array<std::uint8_t, core::Sha256Tag::kLength>{0x2B}};
+
+/// NVS entries of the counter and of its image, as the fake names them.
+constexpr char kStoredCountEntry[] = "boot_guard/abn";
+constexpr char kStoredImageEntry[] = "boot_guard/abn_img";
+
 /// Image state the OTA API reports for a new, never booted image.
 constexpr std::int32_t kEspOtaImgNew = 0;
 
@@ -90,6 +104,10 @@ constexpr std::int32_t kEspOtaImgAborted = 4;
 
 /// Image state the OTA API reports when the state is undefined (0xFFFFFFFF).
 constexpr std::int32_t kEspOtaImgUndefined = -1;
+
+/// Chip reset codes of a software restart and of a panic.
+constexpr std::int32_t kChipSoftwareReset = 3;
+constexpr std::int32_t kChipPanicReset = 4;
 
 /// Chip reset code that the table does not define.
 constexpr std::int32_t kUnknownChipCode = 42;
@@ -109,11 +127,19 @@ constexpr char kTestPassphrase[] = "fake-pass-for-tests";
 /// Address the station reports once it has joined, in the tests.
 constexpr char kTestAddress[] = "192.168.1.20";
 
-/// Number of routes the HTTP server registers: health, upload and recovery.
-constexpr std::size_t kBootRouteCount = 4;
+/// Number of routes the HTTP server registers: health, upload, recovery,
+/// maintenance, consent and the two Bluetooth commands.
+constexpr std::size_t kBootRouteCount = 7;
+
+/// Positions of the Bluetooth routes among the registered routes.
+constexpr std::size_t kBtStatusRouteIndex = 5;
+constexpr std::size_t kBtPairRouteIndex = 6;
 
 /// Position of the maintenance route among the registered routes.
 constexpr std::size_t kMaintenanceRouteIndex = 3;
+
+/// Position of the consent route among the registered routes.
+constexpr std::size_t kConsentRouteIndex = 4;
 
 /// Path of the extra maintenance route in the server tests.
 constexpr char kMaintenancePath[] = "/api/maintenance/test-route";
@@ -196,5 +222,11 @@ constexpr std::uint32_t kInterleaveWaitMs = 2000;
 /// Body of the chunked answer tests and the size of its blocks.
 constexpr std::string_view kChunkedBody = "abcde";
 constexpr core::Size<core::bytes> kStreamBlockBytes{2};
+/// Bytes of the SSID and passphrase fields of the driver settings.
+constexpr std::size_t kSsidFieldBytes = 32;
+constexpr std::size_t kPassphraseFieldBytes = 64;
+
+/// Value of a field byte that no copy has written.
+constexpr std::uint8_t kUnwrittenByte = 170;
 
 }  // namespace boot_shell_test

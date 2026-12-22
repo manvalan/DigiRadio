@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 44CE-1962-224F-A5D5
+// uses-cert: stamp-file GOLD 50E3-377E-440A-3784
 /// @file
 /// The NVS namespaces the production may write. The namespace of the safe
 /// firmware is never in this list: the production only reads it.
@@ -23,17 +23,23 @@ constexpr char kPlatformNamespace[] = "platform";
 /// NVS namespace of the values the services keep (stations, playback).
 constexpr char kServicesNamespace[] = "dr_svc";
 
+/// NVS namespace of the calibration of the radio board.
+constexpr char kRadioNamespace[] = "dr_radio";
+
 /// True for the namespaces the production writes and erases keys of.
-// uses-cert: stamp GOLD 5573-D465-8177-A7D6
+// uses-cert: stamp GOLD 0647-552B-1F90-9CD1
 constexpr bool isProductionNamespace(std::string_view name) noexcept
 {
     return name == kBootGuardNamespace || name == kWifiProdNamespace ||
            name == kBleMaintNamespace || name == kServicesNamespace ||
-           name == kPlatformNamespace;
+           name == kPlatformNamespace || name == kRadioNamespace;
 }
 
 static_assert(!isProductionNamespace(boot::kSafeWifiNamespace),
               "the production must never write the safe Wi-Fi namespace");
+static_assert(std::string_view(kRadioNamespace) !=
+                  std::string_view(boot::kSafeWifiNamespace),
+              "the radio must not share the safe Wi-Fi namespace");
 static_assert(std::string_view(kServicesNamespace) !=
                   std::string_view(boot::kSafeWifiNamespace),
               "the services must not share the safe Wi-Fi namespace");

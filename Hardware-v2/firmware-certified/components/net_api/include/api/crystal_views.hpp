@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E853-5296-8892-2864
+// uses-cert: stamp-file GOLD DD66-3AE8-9977-2F60
 /// @file
 /// The crystal calibration as the HTTP layer sees it.
 #pragma once
@@ -81,12 +81,12 @@ struct CrystalChange {
 enum class ListeningPolicy : std::uint8_t { Keep, Interrupt };
 
 /// What to measure the crystal against.
-// uses-cert: stamp GOLD A747-A8B3-F275-B0CC
+// uses-cert: stamp GOLD 98E4-6837-0A60-1C73
 struct CrystalMeasureRequest {
     /// Strong FM station.
     core::Frequency<core::kHz> first{0};
     /// A second station, to find a transmitter that is off.
-    std::optional<core::Frequency<core::kHz>> second;
+    std::optional<core::Frequency<core::kHz>> second{};
     /// What to do when the radio is playing.
     ListeningPolicy policy = ListeningPolicy::Keep;
 };

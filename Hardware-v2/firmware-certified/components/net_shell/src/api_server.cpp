@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1A9E-0750-5F52-D32D
+// uses-cert: stamp-file GOLD 6B5D-8F26-99AD-5A8D
 /// @file
 /// One endpoint route per table row, registered in table order.
 
@@ -26,6 +26,7 @@ constexpr std::size_t kCoreRouteCount = api::kEndpointRouteCount -
                                         api::kTimerRouteCount -
                                         api::kRadioRouteCount -
                                         api::kDspRouteCount -
+                                        api::kDspEepromRouteCount -
                                         api::kBluetoothRouteCount;
 
 /// The endpoints of the tuner, audio, station, diagnostics and analog rows.
@@ -94,6 +95,14 @@ std::array<boot::IEndpoint*, api::kDspRouteCount> soundRows(
             &option.query, &option.on,      &option.off};
 }
 
+/// The endpoints of the DSP EEPROM rows: one reports, one reads.
+// uses-cert: stamp GOLD 0E0D-CA21-7BB1-6679
+std::array<boot::IEndpoint*, api::kDspEepromRouteCount> eepromRows(
+    const DspApiEndpoints& dsp)
+{
+    return {&dsp.eeprom, &dsp.eeprom};
+}
+
 /// The endpoints of the Bluetooth rows.
 // uses-cert: stamp GOLD 6534-0AE0-B12F-C57F
 std::array<boot::IEndpoint*, api::kBluetoothRouteCount> bluetoothRows(
@@ -107,13 +116,14 @@ std::array<boot::IEndpoint*, api::kBluetoothRouteCount> bluetoothRows(
 }
 
 /// Puts the endpoints in the order of the table rows.
-// uses-cert: stamp GOLD 12AF-BD53-5675-F4B8
+// uses-cert: stamp GOLD 6E42-2BB1-5124-D942
 RowEndpoints inRowOrder(const ApiEndpoints& endpoints)
 {
     return api::joinRows(coreRows(endpoints), systemRows(endpoints.system),
                          timerRows(endpoints.timer),
                          radioRows(endpoints.tuner.radio),
                          soundRows(endpoints.audio),
+                         eepromRows(endpoints.audio.dsp),
                          bluetoothRows(endpoints.audio.bluetooth));
 }
 

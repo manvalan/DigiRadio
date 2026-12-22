@@ -1,9 +1,10 @@
-// uses-cert: stamp-file GOLD 0E03-15DE-5DC8-44C5
+// uses-cert: stamp-file GOLD BD82-8F61-2773-36DC
 /// @file
 /// Host tests of the FM tuner.
 
 #include <gtest/gtest.h>
 
+#include "fm_test_values.hpp"
 #include "fm_test_constants.hpp"
 #include "radio/fm_tuner.hpp"
 #include "tuner_rig.hpp"
@@ -26,10 +27,10 @@ struct Rig {
 };
 
 /// The channel of the tests.
-// uses-cert: stamp GOLD 1F98-CDB7-C6B6-3966
+// uses-cert: stamp GOLD 4F43-2FAC-8951-0D92
 radio::FmFrequency midChannel()
 {
-    return *radio::FmFrequency::fromKHz(radio_test::kMidKhz);
+    return *radio_test::fmAt(radio_test::kMidKhz);
 }
 
 /// Replies of a tune that works: clear, tune, STC, RSQ command, RSQ.
@@ -60,7 +61,7 @@ TEST(FmTuner, TuneSendsTheCommandsInOrder)
 }
 
 /// The measure of the tune is what signal() answers.
-// uses-cert: stamp GOLD F82B-535D-54C4-8EAD
+// uses-cert: stamp GOLD DA87-EB06-5401-A904
 TEST(FmTuner, TuneStoresTheSignal)
 {
     Rig rig;
@@ -68,12 +69,13 @@ TEST(FmTuner, TuneStoresTheSignal)
     ASSERT_TRUE(rig.tuner.tune(midChannel()).has_value());
     const auto signal = rig.tuner.signal();
     ASSERT_TRUE(signal.has_value());
-    EXPECT_EQ(signal->rssiDbuv, radio_test::kRsqRssi);
-    EXPECT_EQ(signal->snrDb, radio_test::kRsqSnr);
-    EXPECT_EQ(signal->freqOffsetPpm, radio_test::kRsqOffsetPpm);
+    EXPECT_EQ(signal->rssi.dbuv, radio_test::kRsqRssi);
+    EXPECT_EQ(signal->snr.value(), radio_test::kRsqSnr);
+    EXPECT_EQ(signal->freqOffset.value(), radio_test::kRsqOffsetPpm);
     EXPECT_EQ(signal->multipath, radio_test::kRsqMultipath);
-    EXPECT_EQ(signal->frequencyKhz, radio_test::kMidKhz);
-    EXPECT_TRUE(signal->valid);
+    EXPECT_EQ(signal->frequency,
+              radio_test::kiloHertz(radio_test::kMidKhz));
+    EXPECT_EQ(signal->validity, radio::SignalValidity::Valid);
 }
 
 /// No STC: Timeout and no measure, not even the one of before.
@@ -141,7 +143,7 @@ TEST(FmTuner, MuteChipIsChipMute)
 }
 
 /// refresh() reads again without acknowledging or tuning.
-// uses-cert: stamp GOLD 0840-C116-8CAB-27A6
+// uses-cert: stamp GOLD 5160-4648-5274-B9B5
 TEST(FmTuner, RefreshReadsWithoutTuning)
 {
     Rig rig;
@@ -152,7 +154,7 @@ TEST(FmTuner, RefreshReadsWithoutTuning)
         radio_test::bytesOf(radio_test::kRsqKeepBytes)};
     EXPECT_EQ(rig.chip.writes(), expected);
     ASSERT_TRUE(rig.tuner.signal().has_value());
-    EXPECT_EQ(rig.tuner.signal()->rssiDbuv, radio_test::kRsqRssi);
+    EXPECT_EQ(rig.tuner.signal()->rssi.dbuv, radio_test::kRsqRssi);
 }
 
 /// A refresh that fails leaves no stale measure.

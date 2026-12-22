@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8E4C-95D0-8416-D538
+// uses-cert: stamp-file GOLD 0A33-84C2-CAF1-550D
 /// @file
 /// The tuner as the HTTP layer sees it. The owners of the domain map their
 /// state into these values when the application is composed.
@@ -9,22 +9,28 @@
 #include <string>
 #include <vector>
 
+#include "api/ui_text.hpp"
+#include "core/quantity.hpp"
+#include "radio/af_list.hpp"
+#include "radio/fm_time.hpp"
+#include "radio/rds_values.hpp"
+
 namespace api {
 
 /// Band of the tuner.
 enum class TunerBand { Fm, Dab };
 
 /// Title and artist of what is on air; an empty text is not sent.
-// uses-cert: stamp GOLD 37D3-32C0-3704-CE73
+// uses-cert: stamp GOLD 6E66-868A-3EB1-6220
 struct ItemTagsView {
     /// Title of the item.
-    std::string title;
+    UiText title;
     /// Artist of the item.
-    std::string artist;
+    UiText artist;
 };
 
 /// What the tuner measures on the FM frequency.
-// uses-cert: stamp GOLD 0A5B-6E9D-4D34-E8FF
+// uses-cert: stamp GOLD B9DE-B468-7AA0-9DB4
 struct FmSignalView {
     /// Tuned frequency in kHz. The app requires it.
     std::uint32_t frequencyKhz = 0;
@@ -32,14 +38,14 @@ struct FmSignalView {
     std::optional<std::int32_t> rssiDbuv;
     /// Signal to noise ratio in dB.
     std::optional<std::int32_t> snrDb;
-    /// Carrier offset in ppm, already scaled from the chip units.
-    std::optional<std::int32_t> freqOffPpm;
+    /// Carrier offset, already scaled from the chip units.
+    std::optional<core::Deviation<core::ppm>> freqOff;
     /// Stereo pilot detected.
     std::optional<bool> stereo;
 };
 
 /// What the RDS of the FM station says. Empty values are not sent.
-// uses-cert: stamp GOLD 2D48-0965-2953-1D44
+// uses-cert: stamp GOLD A546-E87C-A9BF-E8D0
 struct FmRdsView {
     /// Programme service name.
     std::string stationName;
@@ -48,9 +54,13 @@ struct FmRdsView {
     /// Title and artist from the RT+ tags.
     ItemTagsView rtPlus;
     /// Programme identification code.
-    std::optional<std::uint16_t> programId;
-    /// Alternate frequencies in kHz.
-    std::vector<std::uint32_t> alternateKhz;
+    std::optional<radio::RdsProgramId> programId;
+    /// Alternate frequencies.
+    radio::AfList alternates{};
+    /// Programme type (PTY).
+    std::optional<radio::ProgrammeType> programmeType{};
+    /// The last clock time the station sent, in UTC: up to a minute old.
+    std::optional<radio::UtcTime> clockUtc{};
 };
 
 /// The FM part of the status.
@@ -76,14 +86,14 @@ struct DabSignalView {
 };
 
 /// The DAB service being played. Empty values are not sent.
-// uses-cert: stamp GOLD A9B9-1A9E-A561-127D
+// uses-cert: stamp GOLD E416-92D5-DB37-5CD1
 struct DabProgrammeView {
     /// Identifier of the service.
     std::optional<std::uint32_t> serviceId;
     /// Audio component of the service.
     std::optional<std::uint32_t> componentId;
     /// Dynamic label.
-    std::string dynamicLabel;
+    UiText dynamicLabel;
     /// Title and artist from the DL+ tags.
     ItemTagsView dlPlus;
     /// Number of the current slideshow image.
@@ -100,7 +110,7 @@ struct DabPartView {
 };
 
 /// Snapshot of the tuner. Only the part of its band is sent.
-// uses-cert: stamp GOLD 415F-58DA-E91A-081A
+// uses-cert: stamp GOLD 66FE-3142-BBDD-838D
 struct TunerStatusView {
     /// The tuner chip has started.
     bool booted = false;
@@ -108,7 +118,7 @@ struct TunerStatusView {
     TunerBand band = TunerBand::Fm;
     /// A valid signal is received.
     bool locked = false;
-    /// Volume, 0 to 100.
+    /// Level of the Si4684 attenuator, 0 to 63, as the legacy firmware.
     std::uint8_t volume = 0;
     /// FM values, absent while nothing is known.
     std::optional<FmPartView> fm;
@@ -128,7 +138,7 @@ struct DabServiceView {
 };
 
 /// Body of a tune request; only the field of its band is meaningful.
-// uses-cert: stamp GOLD CC8D-5C32-FC59-6012
+// uses-cert: stamp GOLD 0D82-6909-F5C2-D6C8
 struct TuneRequest {
     /// Band to tune.
     TunerBand band = TunerBand::Fm;
@@ -136,8 +146,8 @@ struct TuneRequest {
     std::uint32_t frequencyKhz = 0;
     /// DAB ensemble index.
     std::uint8_t freqIndex = 0;
-    /// Antenna capacitor override; absent uses the calibration.
-    std::optional<std::uint8_t> antCap;
+    /// Antenna capacitor override; absent lets the chip choose.
+    std::optional<std::uint8_t> antCap{};
 };
 
 /// Body of a play request.

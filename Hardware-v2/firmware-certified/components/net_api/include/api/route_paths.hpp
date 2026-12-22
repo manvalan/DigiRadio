@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A454-192F-0F68-5AD7
+// uses-cert: stamp-file GOLD 7A25-68F7-A154-5162
 /// @file
 /// Paths of the application API and the sizes of its route tables.
 #pragma once
@@ -211,6 +211,12 @@ constexpr char kBtConnectPath[] = "/api/bluetooth/connect";
 /// Connects to the saved speaker.
 constexpr char kBtReconnectPath[] = "/api/bluetooth/reconnect";
 
+/// Self boot EEPROM of the DSP: what is known of it.
+constexpr char kDspEepromPath[] = "/api/dsp/eeprom";
+
+/// Reading and comparing the EEPROM of the DSP.
+constexpr char kDspEepromReadPath[] = "/api/dsp/eeprom/read";
+
 /// Rows of the tuner routes answered on the server task.
 constexpr std::size_t kTunerRouteCount = 4;
 
@@ -238,6 +244,9 @@ constexpr std::size_t kRadioRouteCount = 6;
 /// Rows of the audio and DSP routes.
 constexpr std::size_t kDspRouteCount = 20;
 
+/// Rows of the routes of the DSP EEPROM.
+constexpr std::size_t kDspEepromRouteCount = 2;
+
 /// Rows of the Bluetooth routes answered on the server task.
 constexpr std::size_t kBluetoothRouteCount = 11;
 
@@ -255,7 +264,7 @@ constexpr std::size_t kEndpointRouteCount =
     kTunerRouteCount + kAudioRouteCount + kStationRouteCount +
     kDiagRouteCount + kAnalogRouteCount + kSystemRouteCount +
     kTimerRouteCount + kRadioRouteCount + kDspRouteCount +
-    kBluetoothRouteCount;
+    kDspEepromRouteCount + kBluetoothRouteCount;
 
 /// Rows of all the route tables. The HTTP server keeps one slot for each.
 constexpr std::size_t kApiRouteCount =

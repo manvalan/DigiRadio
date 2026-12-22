@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0E85-8BD3-B3E4-40A2
+// uses-cert: stamp-file GOLD 16BC-F5FB-DEA9-6A0F
 /// @file
 /// The way of a tuner to the chip.
 
@@ -6,7 +6,7 @@
 
 namespace radio {
 
-// uses-cert: stamp GOLD 4810-CE6C-0EBC-A52C
+// uses-cert: stamp GOLD C371-1CB8-C787-3B9B
 TunerLink::TunerLink(SiTransport& transport,
                      const IBootStatus& boot,
                      StcWaiter& stc,
@@ -15,31 +15,37 @@ TunerLink::TunerLink(SiTransport& transport,
 {
 }
 
-// uses-cert: stamp GOLD 7C52-AB2F-C183-2FFA
+// uses-cert: stamp GOLD EBA8-2FED-B04D-5726
 RadioStatus TunerLink::requireBand() const noexcept
 {
     return requireBooted(boot_, band_);
 }
 
-// uses-cert: stamp GOLD 5CF1-A2CF-E4C0-1EAC
+// uses-cert: stamp GOLD 5688-F672-A6FA-C267
 RadioStatus TunerLink::send(const SiCommand& command)
 {
     return transport_.send(command);
 }
 
-// uses-cert: stamp GOLD 0898-C17B-69EA-E388
+// uses-cert: stamp GOLD A37D-3AE2-D9BD-EC2F
 RadioStatus TunerLink::sendBytes(std::span<const std::uint8_t> bytes)
 {
     return transport_.sendBytes(bytes);
 }
 
-// uses-cert: stamp GOLD 6A07-01C7-EE44-FE5E
-RadioStatus TunerLink::waitStc(std::uint64_t timeoutMs)
+// uses-cert: stamp GOLD EBDA-40D1-93D0-DC99
+RadioStatus TunerLink::waitStc(core::Delay<core::ms> timeout)
 {
-    return stc_.wait(timeoutMs);
+    return stc_.wait(timeout);
 }
 
-// uses-cert: stamp GOLD 8055-17B8-C7F2-2399
+// uses-cert: stamp GOLD 3F72-DDE5-D393-6F58
+RadioResult<TuneProgress> TunerLink::pollStc()
+{
+    return stc_.poll();
+}
+
+// uses-cert: stamp GOLD 5474-D6B4-FCB6-096C
 RadioResult<SiReply> TunerLink::read(std::span<std::uint8_t> buffer)
 {
     return transport_.readReply(buffer).and_then([](const SiReply& reply) {
@@ -47,7 +53,7 @@ RadioResult<SiReply> TunerLink::read(std::span<std::uint8_t> buffer)
     });
 }
 
-// uses-cert: stamp GOLD 73E2-FE42-DE6B-AF03
+// uses-cert: stamp GOLD 462B-3079-C3E3-FB4E
 RadioResult<SiReply> TunerLink::query(const SiCommand& command,
                                       std::span<std::uint8_t> buffer)
 {

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6CA5-DFE1-3F0A-F111
+// uses-cert: stamp-file GOLD 35AB-420D-46D0-4706
 /// @file
 /// The alternate frequency following and the signal quality as the HTTP
 /// layer sees them.
@@ -32,12 +32,12 @@ using DabReturnInterval =
     core::Bounded<core::Delay<svc::minute>, DabReturnRange>;
 
 /// What a request changes; it holds at least one of the two.
-// uses-cert: stamp GOLD 9A71-BA65-E312-7054
+// uses-cert: stamp GOLD 2B84-B9A3-29F7-5E83
 struct AfSettings {
     /// Following on or off.
-    std::optional<AfFollow> follow;
+    std::optional<AfFollow> follow{};
     /// Interval of the return to DAB.
-    std::optional<DabReturnInterval> dabReturn;
+    std::optional<DabReturnInterval> dabReturn{};
 };
 
 /// How often the radio looked for a better frequency and how often it moved.
@@ -74,14 +74,14 @@ struct DabReturnState {
 };
 
 /// The counters of the following.
-// uses-cert: stamp GOLD AFB8-6805-D304-DA00
+// uses-cert: stamp GOLD 61F2-D24D-8277-9864
 struct AfStatsView {
     /// Following on or off.
     AfFollow follow = AfFollow::Disabled;
     /// Counters in FM.
     AfCounts fm;
     /// Last change in FM; absent before the first.
-    std::optional<AfHop> last;
+    std::optional<AfHop> last{};
     /// Counters in DAB.
     AfCounts dab;
     /// The return to DAB.
@@ -98,30 +98,30 @@ enum class SignalGrade : std::uint8_t { None, Poor, Fair, Good, Excellent };
 enum class FicState : std::uint8_t { Readable, Unreadable };
 
 /// What only DAB measures; each value is absent in FM.
-// uses-cert: stamp GOLD FDC6-2636-22BD-C1D7
+// uses-cert: stamp GOLD E40C-D450-B80B-7DF8
 struct DabReception {
     /// Quality of the fast information channel.
-    std::optional<core::Ratio<core::percent>> ficQuality;
+    std::optional<core::Ratio<core::percent>> ficQuality{};
     /// Information blocks with a wrong check since the tune.
-    std::optional<std::uint32_t> fibErrors;
+    std::optional<std::uint32_t> fibErrors{};
     /// State of the fast information channel.
-    std::optional<FicState> fic;
+    std::optional<FicState> fic{};
 };
 
 /// The quality of the signal last measured. The app requires the level and
 /// the signal to noise ratio: a port gives them whenever it knows them.
-// uses-cert: stamp GOLD A9D3-C99F-5300-0A69
+// uses-cert: stamp GOLD 1287-CDF7-B947-6498
 struct SignalQualityView {
     /// Band measured.
     TunerBand band = TunerBand::Fm;
     /// Locked or not.
     SignalLock lock = SignalLock::Unlocked;
     /// Signal strength.
-    std::optional<core::Level<core::dBuV>> level;
+    std::optional<core::Level<core::dBuV>> level{};
     /// Signal to noise ratio; the carrier to noise ratio in DAB.
-    std::optional<core::Level<core::dB>> snr;
+    std::optional<core::Level<core::dB>> snr{};
     /// The DAB measures.
-    DabReception dab;
+    DabReception dab{};
     /// Score of the signal.
     core::Ratio<core::percent> quality{0};
     /// Judgement of the score.

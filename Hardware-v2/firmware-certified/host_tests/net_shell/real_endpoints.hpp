@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C5D0-CE38-A586-2475
+// uses-cert: stamp-file GOLD 1722-8CFC-3123-6C7D
 /// @file
 /// Every real endpoint of net_api over its fake port, as the ApiServer tests
 /// compose them.
@@ -12,6 +12,7 @@
 #include "api/clock_endpoint.hpp"
 #include "api/diag_endpoint.hpp"
 #include "api/dsp_bridge_endpoint.hpp"
+#include "api/dsp_eeprom_endpoint.hpp"
 #include "api/dsp_features_endpoint.hpp"
 #include "api/dsp_param_endpoint.hpp"
 #include "api/esp_i2s_endpoints.hpp"
@@ -53,6 +54,7 @@
 #include "fake_radio_scan.hpp"
 #include "fake_sleep_control.hpp"
 #include "fake_slide_store.hpp"
+#include "fake_u14_control.hpp"
 #include "fake_spectrum.hpp"
 #include "fake_standby_control.hpp"
 #include "fake_station_reset.hpp"
@@ -313,13 +315,14 @@ struct SoundSide {
     }
 };
 
-/// The bridge endpoints over their fake service.
-// uses-cert: stamp GOLD 8FD3-3D35-3B27-B06D
+/// The bridge and EEPROM endpoints over their fakes.
+// uses-cert: stamp GOLD 725D-9BF1-C14E-1DCA
 struct BridgeSide {
-    // uses-cert: stamp GOLD 6051-AB9E-60FD-2EBC
+    // uses-cert: stamp GOLD 51B7-390E-0E5F-4734
     explicit BridgeSide(const api::ICommandGate& gate)
         : on({dispatcher, service, gate}, api::BridgeSwitch::On),
-          off({dispatcher, service, gate}, api::BridgeSwitch::Off)
+          off({dispatcher, service, gate}, api::BridgeSwitch::Off),
+          eeprom(u14, gate, dispatcher)
     {
     }
 
@@ -327,6 +330,8 @@ struct BridgeSide {
     api_test::FakeSigmaBridge service;
     api::DspBridgeEndpoint on;
     api::DspBridgeEndpoint off;
+    api_test::FakeU14Control u14;
+    api::DspEepromEndpoint eeprom;
 };
 
 /// The board option endpoints over their fake.
@@ -352,7 +357,7 @@ struct EspI2sSide {
 };
 
 /// The real DSP endpoints over their fake ports.
-// uses-cert: stamp GOLD 9265-8EC9-AB21-037F
+// uses-cert: stamp GOLD 1203-3D78-0AB8-FEAB
 struct DspSide {
     // uses-cert: stamp GOLD FDAC-2CA1-60EF-A24B
     explicit DspSide(Ports& ports)
@@ -370,10 +375,11 @@ struct DspSide {
     api::DspFeaturesEndpoint features;
 
     /// The references the server takes.
-    // uses-cert: stamp GOLD A44F-851E-0BA9-A61D
+    // uses-cert: stamp GOLD 366E-8503-EDE5-398F
     net_shell::DspApiEndpoints all(BridgeSide& bridge)
     {
-        return {levels, vu, params, features, bridge.on, bridge.off};
+        return {levels, vu, params, features,
+                bridge.on, bridge.off, bridge.eeprom};
     }
 };
 

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1DD7-2A8A-DE1F-8727
+// uses-cert: stamp-file GOLD E0C7-54A8-25F9-8D83
 /// @file
 /// Contract of the health card with the app: HealthResponse of the iOS
 /// client, decoded with a JSON reader.
@@ -24,14 +24,16 @@ namespace {
 
 using test_time::at;
 
-/// The confirm decision takes the health values and the self-test and
-/// nothing else: the health card and its status are not among its inputs. A
-/// pointer to member has no default arguments, so the list is the whole one.
+/// The confirm decision takes the health values, the self-test and the
+/// evidence and nothing else: the health card and its status are not among
+/// its inputs. A pointer to member has no default arguments, so the list is
+/// the whole one.
 static_assert(std::is_invocable_r_v<
               boot::ConfirmDecision,
               decltype(&boot::BootConfirmPolicy::evaluate),
               const boot::BootConfirmPolicy &, const boot::HealthSnapshot &,
-              const boot::SelfTestReport &>);
+              const boot::SelfTestReport &,
+              const boot::ConfirmEvidence &>);
 
 /// Firmware name of the sample build.
 constexpr char kSampleFirmware[] = "digiradio-v2";
@@ -150,19 +152,23 @@ TEST_F(HealthIdentityTest, BlankEuiGivesUnknownSerial)
 
 /// "status":"ok" says that HTTP answers, not that the board is well: the
 /// card of a board the policy rejects says it too.
-// uses-cert: stamp GOLD B340-8F17-F00C-1BAC
+// uses-cert: stamp GOLD ADEF-0C04-4B45-FDA4
 TEST_F(HealthIdentityTest, StatusOkIsNotABoardVerdict)
 {
     boot::HealthReport report{};
-    report.snapshot = {at(boot::kStabilityWindow), true, true, true,
+    report.snapshot = {at(boot_test::kOneHourMs), true, true, true,
                        boot::HistoryHealth::Ok};
     health.setReport(report);
-    const boot::BootConfirmPolicy policy{boot::kStabilityWindow};
+    const boot::BootConfirmPolicy policy{boot::kConfirmAnalogWindow};
 
     const std::string body = answer();
 
     EXPECT_EQ(decode(body).text("status"), "ok");
-    EXPECT_EQ(policy.evaluate(report.snapshot, fixtures::passedReport()),
+    EXPECT_EQ(policy.evaluate(report.snapshot, fixtures::passedReport(),
+                              boot::ConfirmEvidence{
+                                  boot::kConfirmAnalogWindow,
+                                  boot::ConfirmConsent::Granted,
+                                  boot::StableWrite::Recorded}),
               boot::ConfirmDecision::Reject);
 }
 

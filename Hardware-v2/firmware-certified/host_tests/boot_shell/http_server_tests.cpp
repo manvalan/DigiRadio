@@ -1,6 +1,6 @@
-// uses-cert: stamp-file GOLD 92B2-8E6B-21C6-D5B9
+// uses-cert: stamp-file GOLD 42B1-9C00-6A28-C15C
 /// @file
-/// Tests of HttpServer on the fake HTTP seam: the three routes, the listening
+/// Tests of HttpServer on the fake HTTP seam: the routes, the listening
 /// state, and the served-request rule behind isResponding().
 #include <gtest/gtest.h>
 
@@ -31,7 +31,7 @@ using boot_shell_test::FakeHttpExchange;
 
 /// Fixture: the server over the fake HTTP seam, with the OTA endpoint built
 /// on the real slot table and sink over the fake OTA flash.
-// uses-cert: stamp GOLD FF55-A316-CB2F-C026
+// uses-cert: stamp GOLD D185-25A1-5385-9BC0
 class HttpServerFixture : public boot_shell_test::OtaFixture {
 protected:
     /// Starts the server and expects success.
@@ -49,13 +49,13 @@ protected:
     boot_shell::HttpServer server_{
         http_, boot_shell::ServerEndpoints{
             routes_.health, routes_.recovery, upload_, routes_.maintenance,
-            boot_shell_test::kMaintenancePath}};
+            boot_shell_test::kMaintenancePath, routes_.consent}};
 };
 
 }  // namespace
 
-// uses-cert: stamp GOLD 3D0A-7B5B-39BD-7E34
-TEST_F(HttpServerFixture, StartRegistersTheThreeBootRoutes)
+// uses-cert: stamp GOLD 2847-CF25-67DF-A085
+TEST_F(HttpServerFixture, StartRegistersEveryRoute)
 {
     startServer();
 
@@ -72,6 +72,10 @@ TEST_F(HttpServerFixture, StartRegistersTheThreeBootRoutes)
         http_.state.routes[boot_shell_test::kMaintenanceRouteIndex];
     EXPECT_EQ(extra.path, boot_shell_test::kMaintenancePath);
     EXPECT_EQ(extra.method, HttpMethod::Post);
+    const auto& consent =
+        http_.state.routes[boot_shell_test::kConsentRouteIndex];
+    EXPECT_EQ(consent.path, boot::kConfirmConsentPath);
+    EXPECT_EQ(consent.method, HttpMethod::Post);
 }
 
 /// The maintenance route answers with the status of its endpoint.
@@ -239,6 +243,57 @@ TEST_F(HttpServerFixture, OtaRouteRefusesAnEmptyBodyWithoutWriting)
     EXPECT_EQ(*status, boot::kHttpStatusBadRequest);
     EXPECT_EQ(control_.selects, 0);
     EXPECT_EQ(control_.restarts, 0);
+}
+
+/// The Bluetooth routes: the state on GET, the pairing on POST.
+// uses-cert: stamp GOLD 1D18-BCAF-C66F-1443
+TEST_F(HttpServerFixture, RegistersTheBluetoothRoutes)
+{
+    startServer();
+
+    ASSERT_EQ(http_.state.routes.size(), boot_shell_test::kBootRouteCount);
+    const auto& status =
+        http_.state.routes[boot_shell_test::kBtStatusRouteIndex];
+    EXPECT_EQ(status.path, boot::kBtStatusPath);
+    EXPECT_EQ(status.method, HttpMethod::Get);
+    const auto& pair = http_.state.routes[boot_shell_test::kBtPairRouteIndex];
+    EXPECT_EQ(pair.path, boot::kBtPairPath);
+    EXPECT_EQ(pair.method, HttpMethod::Post);
+}
+
+/// Without the Bluetooth composed, its routes answer that nothing serves them.
+// uses-cert: stamp GOLD 4C85-DE38-7AFD-58C5
+TEST_F(HttpServerFixture, BluetoothRoutesNotComposedAreNotServed)
+{
+    startServer();
+    FakeHttpExchange exchange{std::string()};
+
+    const auto status =
+        http_.deliver(HttpMethod::Post, boot::kBtPairPath, exchange);
+
+    ASSERT_TRUE(status.has_value());
+    EXPECT_EQ(*status, boot::kHttpStatusNotFound);
+}
+
+/// Composed, the routes answer with their endpoints and count as served.
+// uses-cert: stamp GOLD 152E-69CA-5003-A289
+TEST_F(HttpServerFixture, BluetoothRoutesAnswerWithTheirEndpoints)
+{
+    boot_shell::HttpServer server{
+        http_, boot_shell::ServerEndpoints{
+            routes_.health, routes_.recovery, upload_, routes_.maintenance,
+            boot_shell_test::kMaintenancePath, routes_.consent,
+            {&routes_.health, &routes_.maintenance}}};
+    ASSERT_TRUE(server.start().has_value());
+    routes_.maintenance.status = boot::HttpStatus::Accepted;
+    FakeHttpExchange exchange{std::string()};
+
+    const auto status =
+        http_.deliver(HttpMethod::Post, boot::kBtPairPath, exchange);
+
+    ASSERT_TRUE(status.has_value());
+    EXPECT_EQ(*status, boot::kHttpStatusAccepted);
+    EXPECT_TRUE(server.isResponding());
 }
 
 /// The health source asks from another task while the server task starts

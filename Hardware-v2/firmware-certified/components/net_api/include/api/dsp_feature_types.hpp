@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B44E-A870-540B-CE5F
+// uses-cert: stamp-file GOLD 8D44-F91D-35B9-9091
 /// @file
 /// The values of the DSP features, their state and a change of them.
 #pragma once
@@ -203,7 +203,7 @@ struct EqTailChange {
 };
 
 /// A partial change, already checked as a whole.
-// uses-cert: stamp GOLD 8A58-DA8C-DCA0-6258
+// uses-cert: stamp GOLD 233A-B58D-75C3-3D89
 struct DspFeatureChange {
     /// Image.
     StageChange stage;
@@ -216,7 +216,7 @@ struct DspFeatureChange {
     /// Stages 6 to 9.
     std::array<EqTailChange, kEqTailStages> eq{};
     /// Test signal.
-    std::optional<TestSignal> test;
+    std::optional<TestSignal> test{};
 };
 
 }  // namespace api

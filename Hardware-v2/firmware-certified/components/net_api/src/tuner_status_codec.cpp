@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5D49-4971-1567-C6C5
+// uses-cert: stamp-file GOLD CC1A-F964-CE37-63E7
 /// @file
 /// The JSON of the tuner status, member by member in the legacy order.
 
@@ -13,7 +13,7 @@ namespace api {
 namespace {
 
 /// Adds the tags as a nested object when there is at least one.
-// uses-cert: stamp GOLD 3D68-CB52-D88A-3D63
+// uses-cert: stamp GOLD 25A5-A9C4-ECB3-32F5
 void addTags(JsonBuilder &object, std::string_view name,
              const ItemTagsView &tags)
 {
@@ -21,47 +21,65 @@ void addTags(JsonBuilder &object, std::string_view name,
         return;
     }
     JsonBuilder nested;
-    addFilled(nested, keys::kTitle, tags.title);
-    addFilled(nested, keys::kArtist, tags.artist);
+    addFilled(nested, keys::kTitle, tags.title.view());
+    addFilled(nested, keys::kArtist, tags.artist.view());
     object.addObject(name, nested);
 }
 
 /// Adds the measures of the FM signal.
-// uses-cert: stamp GOLD EEF0-9331-3E65-2D56
+// uses-cert: stamp GOLD 2320-EC0B-3D55-BE10
 void addFmSignal(JsonBuilder &fm, const FmSignalView &signal)
 {
     fm.addUnsigned(keys::kFrequencyKhz, signal.frequencyKhz);
     addKnown(fm, keys::kRssiDbuv, signal.rssiDbuv);
     addKnown(fm, keys::kSnrDb, signal.snrDb);
-    addKnown(fm, keys::kFreqoffPpm, signal.freqOffPpm);
+    addKnown(fm, keys::kFreqoffPpm,
+             signal.freqOff.transform(
+                 [](auto offset) { return offset.value(); }));
     if (signal.stereo) {
         fm.addBool(keys::kStereo, JsonBool{*signal.stereo});
     }
 }
 
 /// Adds the list of alternate frequencies when there is one.
-// uses-cert: stamp GOLD C91F-BE5C-A9D7-DA04
-void addAlternates(JsonBuilder &fm, const std::vector<std::uint32_t> &khz)
+// uses-cert: stamp GOLD 6E8E-69B5-92A6-EA0A
+void addAlternates(JsonBuilder &fm, const radio::AfList &alternates)
 {
-    if (khz.empty()) {
+    if (alternates.size() == 0) {
         return;
     }
     JsonArrayBuilder list;
-    for (const std::uint32_t frequency : khz) {
-        list.addSigned(frequency);
+    for (std::size_t i = 0; i < alternates.size(); ++i) {
+        list.addSigned(alternates.at(i).value());
     }
     fm.addArray(keys::kAfKhz, list);
 }
 
+/// Adds the programme type and the clock time of the station.
+// uses-cert: stamp GOLD B67A-8B34-35F6-93F0
+void addFmTypeAndClock(JsonBuilder &fm, const FmRdsView &rds)
+{
+    addKnown(fm, keys::kPty,
+             rds.programmeType.transform(
+                 [](radio::ProgrammeType type) { return type.value(); }));
+    addKnown(fm, keys::kCtUtc,
+             rds.clockUtc.transform([](radio::UtcTime utc) {
+                 return utc.fromOrigin().value();
+             }));
+}
+
 /// Adds what the RDS says.
-// uses-cert: stamp GOLD 8B05-0DD2-77BC-387A
+// uses-cert: stamp GOLD 78A0-049C-9B0C-24A4
 void addFmRds(JsonBuilder &fm, const FmRdsView &rds)
 {
     addFilled(fm, keys::kStationName, rds.stationName);
     addFilled(fm, keys::kRadiotext, rds.radiotext);
     addTags(fm, keys::kRtPlus, rds.rtPlus);
-    addKnown(fm, keys::kPi, rds.programId);
-    addAlternates(fm, rds.alternateKhz);
+    addKnown(fm, keys::kPi,
+             rds.programId.transform(
+                 [](radio::RdsProgramId id) { return id.value(); }));
+    addAlternates(fm, rds.alternates);
+    addFmTypeAndClock(fm, rds);
 }
 
 /// Adds the measures of the DAB signal.
@@ -75,12 +93,12 @@ void addDabSignal(JsonBuilder &dab, const DabSignalView &signal)
 }
 
 /// Adds the programme on air.
-// uses-cert: stamp GOLD E86D-CD7F-EA0C-AD3A
+// uses-cert: stamp GOLD 4265-8081-7F2B-3C55
 void addDabProgramme(JsonBuilder &dab, const DabProgrammeView &programme)
 {
     addKnown(dab, keys::kPlayingServiceId, programme.serviceId);
     addKnown(dab, keys::kPlayingComponentId, programme.componentId);
-    addFilled(dab, keys::kDynamicLabel, programme.dynamicLabel);
+    addFilled(dab, keys::kDynamicLabel, programme.dynamicLabel.view());
     addTags(dab, keys::kDlPlus, programme.dlPlus);
     addKnown(dab, keys::kSlideId, programme.slideId);
 }

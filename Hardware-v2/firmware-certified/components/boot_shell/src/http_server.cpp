@@ -1,6 +1,6 @@
-// uses-cert: stamp-file GOLD B30E-5E05-E469-2484
+// uses-cert: stamp-file GOLD 7EA9-243E-D9C3-BA30
 /// @file
-/// HTTP server of the boot path: listen, then register the four routes.
+/// HTTP server of the boot path: listen, then register the routes.
 
 #include "boot_shell/http_server.hpp"
 
@@ -26,20 +26,22 @@ boot::BootError listenFailed(EspCode code) noexcept
 
 }  // namespace
 
-// uses-cert: stamp GOLD F21A-D2DF-CAE5-644C
+// uses-cert: stamp GOLD 0EE4-70FF-EA1E-0CDA
 HttpServer::HttpServer(IEspHttpApi& http, ServerEndpoints endpoints) noexcept
     : http_(http),
       healthRoute_(endpoints.health, boot::HttpMethod::Get, boot::kHealthPath),
       recoveryRoute_(endpoints.recovery, boot::HttpMethod::Post,
                      boot::kRecoveryPath),
       uploadRoute_(endpoints.upload),
-      maintenanceRoute_(endpoints.maintenance, boot::HttpMethod::Post,
-                        endpoints.maintenancePath),
-      maintenancePath_(endpoints.maintenancePath)
+      system_{{endpoints.maintenance, boot::HttpMethod::Post,
+               endpoints.maintenancePath},
+              {endpoints.confirmConsent, boot::HttpMethod::Post,
+               boot::kConfirmConsentPath}},
+      btRoutes_(endpoints.bt)
 {
 }
 
-// uses-cert: stamp GOLD DE13-707A-D826-4B20
+// uses-cert: stamp GOLD 71E6-4EE6-5A3F-1D21
 std::expected<void, boot::BootError> HttpServer::start()
 {
     return http_.start(boot::kHttpPort.value().value())
@@ -50,14 +52,14 @@ std::expected<void, boot::BootError> HttpServer::start()
         });
 }
 
-// uses-cert: stamp GOLD EB34-25F3-EFD5-A08F
+// uses-cert: stamp GOLD 7B1D-DD13-F29A-255E
 bool HttpServer::isResponding() const noexcept
 {
     return listening_.load(std::memory_order_relaxed) &&
            anyRouteServed();
 }
 
-// uses-cert: stamp GOLD 0B81-ACED-2C3F-4EAC
+// uses-cert: stamp GOLD 5B06-268C-5A6D-FA4F
 std::expected<void, boot::BootError> HttpServer::registerRoutes()
 {
     return http_
@@ -70,19 +72,24 @@ std::expected<void, boot::BootError> HttpServer::registerRoutes()
             return http_.registerRoute(boot::kRecoveryPath,
                                        boot::HttpMethod::Post, recoveryRoute_);
         })
-        .and_then([this] {
-            return http_.registerRoute(maintenancePath_,
-                                       boot::HttpMethod::Post,
-                                       maintenanceRoute_);
-        })
+        .and_then([this] { return registerPost(system_.maintenance); })
+        .and_then([this] { return registerPost(system_.consent); })
+        .and_then([this] { return btRoutes_.registerOn(http_); })
         .transform_error(listenFailed);
 }
 
-// uses-cert: stamp GOLD 14A3-9B2F-527F-4947
+// uses-cert: stamp GOLD 1A18-E6E6-6952-F6D4
+EspResult<void> HttpServer::registerPost(EndpointRoute& route)
+{
+    return http_.registerRoute(route.path(), boot::HttpMethod::Post, route);
+}
+
+// uses-cert: stamp GOLD EE45-7D84-4F94-B7E7
 bool HttpServer::anyRouteServed() const noexcept
 {
     return healthRoute_.served() || recoveryRoute_.served() ||
-           uploadRoute_.served() || maintenanceRoute_.served();
+           uploadRoute_.served() || system_.maintenance.served() ||
+           system_.consent.served() || btRoutes_.served();
 }
 
 }  // namespace boot_shell

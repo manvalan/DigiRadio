@@ -1,13 +1,13 @@
-// uses-cert: stamp-file GOLD 6833-F0BE-7BBC-3B40
+// uses-cert: stamp-file GOLD 6121-D9AA-86F8-FEC9
 /// @file
 /// Timing of the loop of the radio task.
 #pragma once
 
-#include "radio/wait_time.hpp"
+#include "core/quantity.hpp"
 
 namespace radio_shell {
 
 /// Time between two refreshes of the health, commands or not.
-constexpr radio::WaitMs kRefreshPeriod{1000};
+constexpr core::Delay<core::ms> kRefreshPeriod{1000};
 
 }  // namespace radio_shell

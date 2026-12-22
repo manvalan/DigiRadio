@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 68D5-8950-A099-17BC
+// uses-cert: stamp-file GOLD EB92-A979-9166-4044
 /// @file
 /// Host tests of the Wi-Fi settings request: a small JSON object turns into
 /// valid boot::WifiCredentials, or into an error that never holds the text.
@@ -111,7 +111,7 @@ TEST(WifiSetRequest, TooLongNetworkNameIsRejected)
     EXPECT_EQ(parsed.error().rejection, boot::CredError::SsidTooLong);
 }
 
-// uses-cert: stamp GOLD CB1E-01D5-3B55-DB3B
+// uses-cert: stamp GOLD C9FE-26F6-CF89-3A95
 TEST(WifiSetRequest, PassphraseLengthLimitsAreTheWpa2Ones)
 {
     EXPECT_FALSE(refusalOf(body(kSsid, textOfLength(
@@ -121,7 +121,7 @@ TEST(WifiSetRequest, PassphraseLengthLimitsAreTheWpa2Ones)
     EXPECT_EQ(refusalOf(body(kSsid, textOfLength(
         boot::kWifiPassphraseMinBytes - 1))), WifiSetError::Rejected);
     EXPECT_EQ(refusalOf(body(kSsid, textOfLength(
-        boot::kWifiPassphraseMaxBytes + 1))), WifiSetError::Rejected);
+        boot::kWifiPskHexDigits + 1))), WifiSetError::Rejected);
 }
 
 // uses-cert: stamp GOLD F46D-7E0D-96A2-BFC6

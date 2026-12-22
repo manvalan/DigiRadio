@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 028B-DC85-835E-1A78
+// uses-cert: stamp-file GOLD E6B4-D7D3-C596-E814
 /// @file
 /// Values used only by the net_api host tests.
 #pragma once
@@ -133,5 +133,9 @@ constexpr std::size_t kLegacyAlarmCount = 8;
 /// Age of the last time sample, and the reading of the monotonic clock.
 constexpr core::Delay<core::s> kClockAge{12};
 constexpr std::uint32_t kUptimeMs = 5000;
+
+/// PTY and clock time of the RDS test.
+constexpr std::uint8_t kProgrammeType = 10;
+constexpr std::int64_t kClockSeconds = 1797917400;
 
 }  // namespace api_test

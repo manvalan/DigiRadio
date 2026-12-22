@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FCF6-5D2E-3414-153B
+// uses-cert: stamp-file GOLD 184B-DFDB-2E3D-B655
 /// @file
 /// Host tests of the radio health value and of its source seam.
 
@@ -9,25 +9,25 @@
 
 namespace {
 
-// uses-cert: stamp GOLD 5B01-12A2-8488-CBF4
+// uses-cert: stamp GOLD FA38-084E-B4D6-D759
 TEST(RadioHealth, startsWithTheAnalogSideOff)
 {
     const radio::RadioHealth health{};
-    EXPECT_FALSE(health.analog);
-    EXPECT_EQ(health.chip.band, radio::RadioBand::None);
-    EXPECT_FALSE(health.chip.booted);
+    EXPECT_EQ(health.analog, radio::AnalogSupply::Off);
+    EXPECT_EQ(health.chip.band, std::nullopt);
+    EXPECT_EQ(health.chip.run, radio::ChipRun::NotBooted);
     EXPECT_FALSE(health.lastError.has_value());
     EXPECT_FALSE(health.fm.has_value());
     EXPECT_FALSE(health.dab.has_value());
 }
 
-// uses-cert: stamp GOLD 5DF9-CE38-56B8-A4D9
+// uses-cert: stamp GOLD 5668-6432-0515-3588
 TEST(RadioHealthSource, givesTheHealthItHolds)
 {
     radio_test::FakeRadioHealthSource fake;
-    fake.value.analog = true;
+    fake.value.analog = radio::AnalogSupply::On;
     const radio::IRadioHealthSource& source = fake;
-    EXPECT_TRUE(source.health().analog);
+    EXPECT_EQ(source.health().analog, radio::AnalogSupply::On);
 }
 
 }  // namespace

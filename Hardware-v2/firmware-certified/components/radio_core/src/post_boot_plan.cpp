@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9A64-C5DD-09E8-2FDE
+// uses-cert: stamp-file GOLD B9FC-FA6C-8E55-A81C
 /// @file
 /// Properties the running application of each band is given.
 
@@ -69,13 +69,13 @@ constexpr std::array kFmOnly{
 constexpr std::array kDabOnly{
     FrontEndProperties::slope(FrontEndCalibration::dab()),
     FrontEndProperties::intercept(FrontEndCalibration::dab()),
-    DabProperties::legacySetting(DabLegacySetting::P8101),
-    DabProperties::legacySetting(DabLegacySetting::PB200),
-    DabProperties::legacySetting(DabLegacySetting::PB201),
-    DabProperties::legacySetting(DabLegacySetting::PB301),
-    DabProperties::legacySetting(DabLegacySetting::PB302),
-    DabProperties::legacySetting(DabLegacySetting::PB303),
-    DabProperties::legacySetting(DabLegacySetting::PB401),
+    DabProperties::setting(DabSetting::ServiceRestartDelay),
+    DabProperties::setting(DabSetting::ValidRssiTime),
+    DabProperties::setting(DabSetting::ValidRssiThreshold),
+    DabProperties::setting(DabSetting::MinServiceListPeriod),
+    DabProperties::setting(DabSetting::MinServiceListPeriodReconfig),
+    DabProperties::setting(DabSetting::MinFreqInfoPeriod),
+    DabProperties::setting(DabSetting::DrcOption),
     DabProperties::acf(DabAcf::None),
     DabProperties::xpad(DabXpadSet::LegacySet),
     FrontEndProperties::enable(),
@@ -88,7 +88,8 @@ constexpr std::array kAudio{
     DigitalAudioProperties::slavePort(),
     DigitalAudioProperties::format(I2sFrameFormat::Philips24In32),
     DigitalAudioProperties::sampleRate(
-        *AudioSampleRate::make({kBusSampleRateHz})),
+        *AudioSampleRate::make(
+            Hertz{kBusSampleRateHz})),
     DigitalAudioProperties::outputEnable(DigitalOutput::I2sWithIntb),
     DigitalAudioProperties::mute(AudioMute::Unmuted),
     DigitalAudioProperties::channels(AudioChannels::Stereo),

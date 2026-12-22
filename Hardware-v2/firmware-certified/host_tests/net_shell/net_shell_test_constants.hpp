@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B8C7-B419-93F2-8B8E
+// uses-cert: stamp-file GOLD 443B-C5C8-5E66-C538
 /// @file
 /// Numbers of the net_shell tests.
 #pragma once
@@ -113,6 +113,9 @@ constexpr std::size_t kBtPairStopFake = 52;
 constexpr std::size_t kBtDisconnectFake = 53;
 constexpr std::size_t kBtAttemptsFake = 54;
 
+/// Position of the DSP EEPROM endpoint among the fakes.
+constexpr std::size_t kEepromFake = 55;
+
 /// One request the app sends.
 // uses-cert: stamp GOLD 1F48-638A-65C1-1933
 struct Sent {
@@ -155,21 +158,22 @@ constexpr auto kBtLongOperations = std::to_array<Sent>({
 constexpr std::size_t kBtStateQueries = 3;
 
 /// Rows that share their endpoint with the row before them.
-constexpr std::size_t kSharedRows = 12;
+constexpr std::size_t kSharedRows = 13;
 
 /// Endpoint references of the server: one per row but the shared ones.
 constexpr std::size_t kFakeCount = api::kEndpointRouteCount - kSharedRows;
 
 /// The fake that each row answered on the server task must reach; the audio
 /// profile, the station list, the standby, the sleep timer, the clock, the
-/// following, the sweep, the parameters and the features serve two rows each.
+/// following, the sweep, the parameters, the features and the DSP EEPROM serve
+/// two rows each.
 constexpr std::array<std::size_t, api::kEndpointRouteCount> kFakeOfRow{
     0, 1, 2,  3,  4,  4,  5,  5,  6,
     7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17,
     18, 18, 19, 20, 21, 21, 22, 23, 24, 24,
     25, 25, 26, 27, 27, 28, 29, 30, 31, 32,
     33, 34, 35, 35, 36, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46,
-    47, 48, 49, 50,
+    55, 55, 47, 48, 49, 50,
     51, 52, 53, 50, 50, 54, 49};
 
 /// Positions of the long endpoints, in the order of the long rows.

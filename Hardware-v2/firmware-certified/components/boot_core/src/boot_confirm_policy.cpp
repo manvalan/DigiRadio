@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3B57-DFDE-AC62-6B04
+// uses-cert: stamp-file GOLD B524-6BB2-1B33-8769
 /// @file
 /// Rules that turn the health and the self-test into a boot decision.
 
@@ -31,30 +31,36 @@ bool isConnected(const HealthSnapshot& health) noexcept
 
 }  // namespace
 
-// uses-cert: stamp GOLD 202C-6AF3-75A3-557C
+// uses-cert: stamp GOLD D374-2ED9-282D-9139
 BootConfirmPolicy::BootConfirmPolicy(
-    core::Delay<core::ms> stabilityWindow) noexcept
-    : stabilityWindow_(std::max(stabilityWindow, kMinimumStabilityWindow))
+    core::Delay<core::s> analogWindow) noexcept
+    : analogWindow_(std::max(analogWindow, kConfirmAnalogWindow))
 {
 }
 
-// uses-cert: stamp GOLD 99DC-4F7F-0C91-3F63
+// uses-cert: stamp GOLD F979-59B9-0003-E7BF
 ConfirmDecision BootConfirmPolicy::evaluate(
-    const HealthSnapshot& health, const SelfTestReport& report) const noexcept
+    const HealthSnapshot& health, const SelfTestReport& report,
+    const ConfirmEvidence& evidence) const noexcept
 {
     if (hasFault(health, report)) {
         return ConfirmDecision::Reject;
     }
-    if (isMature(health) && isConnected(health) && report.allPassed()) {
+    if (isReady(health, report, evidence)
+        && evidence.consent == ConfirmConsent::Granted) {
         return ConfirmDecision::Confirm;
     }
     return ConfirmDecision::Wait;
 }
 
-// uses-cert: stamp GOLD 08CF-12B3-BC02-3545
-bool BootConfirmPolicy::isMature(const HealthSnapshot& health) const noexcept
+// uses-cert: stamp GOLD 9545-5E8B-554C-DA0D
+bool BootConfirmPolicy::isReady(const HealthSnapshot& health,
+                                const SelfTestReport& report,
+                                const ConfirmEvidence& evidence) const noexcept
 {
-    return health.uptime.fromOrigin() >= stabilityWindow_;
+    return !hasFault(health, report) && evidence.analogOn >= analogWindow_
+           && evidence.stableWrite == StableWrite::Recorded
+           && isConnected(health) && report.allPassed();
 }
 
 }  // namespace boot

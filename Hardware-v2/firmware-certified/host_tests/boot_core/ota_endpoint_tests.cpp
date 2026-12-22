@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CE61-8C62-C487-1407
+// uses-cert: stamp-file GOLD 9BD7-CD6A-812F-9E25
 /// @file
 /// Host tests of the OTA endpoint: slot choice, streaming, error answers and
 /// the rule that the safe image is never written.
@@ -41,6 +41,11 @@ constexpr char kRebootIntoSafeBody[] =
 
 /// Body of an accepted image, as the legacy firmware.
 constexpr char kStoredBody[] = R"({"status":"stored","reboot_sec":3})";
+
+/// Body of a refusal because a restart is already pending.
+constexpr char kRestartPendingBody[] =
+    "{\"error\":\"restart_pending\","
+    "\"message\":\"riavvio già programmato\"}";
 
 /// Everything one upload produced, for the checks that need it.
 // uses-cert: stamp GOLD 8B44-A234-6CC9-3F0B
@@ -341,4 +346,28 @@ TEST_F(OtaEndpointTest, SafeSlotIsNeverWrittenInAnyCombination)
             }
         }
     }
+}
+
+/// Once an upload has programmed the restart, another one is refused and
+/// reaches neither the sink nor the boot selection.
+// uses-cert: stamp GOLD 08F5-F9DA-B409-43C2
+TEST_F(OtaEndpointTest, SecondUploadAfterASuccessIsRefusedWithoutWrite)
+{
+    setUpSafeRunning();
+    ASSERT_EQ(uploadSample().status, boot::HttpStatus::Ok);
+    const std::size_t calls = log_.calls().size();
+    const boot::HttpResponse response = uploadSample();
+    EXPECT_EQ(response.status, boot::HttpStatus::Conflict);
+    EXPECT_EQ(response.body, kRestartPendingBody);
+    EXPECT_EQ(log_.calls().size(), calls);
+}
+
+/// A restart that could not get its task is pending all the same.
+// uses-cert: stamp GOLD DC9C-F808-BC2C-E680
+TEST_F(OtaEndpointTest, UploadDuringAnImmediateRestartIsRefused)
+{
+    setUpSafeRunning();
+    control_.setRestartState(boot::RestartState::Immediate);
+    EXPECT_EQ(uploadSample().status, boot::HttpStatus::Conflict);
+    EXPECT_FALSE(sink_.beganSlot().has_value());
 }

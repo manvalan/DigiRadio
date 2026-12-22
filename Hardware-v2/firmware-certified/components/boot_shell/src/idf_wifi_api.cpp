@@ -1,12 +1,10 @@
-// uses-cert: stamp-file GOLD BB9E-5CAE-1CC8-355A
+// uses-cert: stamp-file GOLD 308F-CCCF-1751-510F
 /// @file
 /// ESP-IDF forwarders of the Wi-Fi station seam. Each method is a short run
 /// of ESP-IDF calls; no event handler is registered.
 
 #include "boot_shell/idf_wifi_api.hpp"
 
-#include <algorithm>
-#include <cstddef>
 #include <cstdint>
 #include <expected>
 #include <string>
@@ -18,6 +16,7 @@
 #include "boot_shell/esp_values.hpp"
 #include "boot_shell/esp_wifi_api.hpp"
 #include "boot_shell/idf_station_pin.hpp"
+#include "boot_shell/wifi_config_field.hpp"
 #include "esp_netif.h"
 #include "esp_netif_ip_addr.h"
 #include "esp_wifi.h"
@@ -28,16 +27,6 @@ namespace {
 
 /// Name of the default station interface in ESP-IDF.
 constexpr char kStationInterfaceKey[] = "WIFI_STA_DEF";
-
-/// Copies the text into the fixed field, which keeps its terminator.
-template <std::size_t Size>
-// uses-cert: stamp GOLD ACA5-A2E4-E6C6-84E4
-void copyInto(std::uint8_t (&field)[Size], std::string_view text) noexcept
-{
-    const std::size_t count = std::min(text.size(), Size - 1);
-    std::copy_n(text.begin(), count, field);
-    field[count] = 0;
-}
 
 /// Creates the station netif, once: a second creation aborts in ESP-IDF. The
 /// TCP/IP stack and the event loop are already up (NetworkStack).
@@ -100,13 +89,13 @@ EspResult<void> IdfWifiApi::setTxPowerQuarterDbm(std::int8_t quarterDbm)
     return statusOf(esp_wifi_set_max_tx_power(quarterDbm));
 }
 
-// uses-cert: stamp GOLD 514F-8F47-613F-D0BA
+// uses-cert: stamp GOLD 0D60-A5BB-C1A2-D78A
 EspResult<void> IdfWifiApi::configure(std::string_view ssid,
                                       std::string_view password)
 {
     wifi_config_t config{};
-    copyInto(config.sta.ssid, ssid);
-    copyInto(config.sta.password, password);
+    fillCredentialFields(config.sta.ssid, config.sta.password, ssid,
+                         password);
     if (!password.empty()) {
         config.sta.threshold.authmode = WIFI_AUTH_WPA2_PSK;
     }

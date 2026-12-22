@@ -1,9 +1,10 @@
-// uses-cert: stamp-file GOLD 7AA2-6884-B0C9-61BC
+// uses-cert: stamp-file GOLD EDA8-7717-E916-D19E
 /// @file
-/// Identifiers and values of the Si4684 properties. The source of every
-/// value is the legacy driver (Si4684Driver.cpp, function
-/// configureAfterBoot): none is checked against a document page yet.
-/// Where the legacy driver cites AN649 or AN851 the comment says so.
+/// Identifiers and values of the Si4684 properties. The values come from
+/// the legacy driver (Si4684Driver.cpp, function configureAfterBoot).
+/// Names and page numbers are those of AN649 Rev. 2.0 (PDF pages) and
+/// AN851 Rev. 0.2, as quoted by the research notes; a comment says where
+/// a source does not cover an identifier.
 #pragma once
 
 #include <array>
@@ -14,48 +15,61 @@ namespace radio {
 
 /// Property the radio code sets. Only these can be sent.
 enum class PropertyId : std::uint16_t {
-    /// AN649 INT_CTL_ENABLE and INT_CTL_REPEAT.
+    /// INT_CTL_ENABLE and INT_CTL_REPEAT, AN649 pp. 72-73 and 217-218.
     InterruptEnable = 0x0000,
     InterruptRepeat = 0x0001,
-    /// AN649 DIGITAL_IO_OUTPUT_SELECT; the two that follow are not named.
+    /// DIGITAL_IO_OUTPUT_SELECT, _SAMPLE_RATE and _FORMAT, AN649 pp.
+    /// 73-75 and 218-219.
     DigitalOutputSelect = 0x0200,
     DigitalOutputSampleRate = 0x0201,
     DigitalOutputFormat = 0x0202,
-    /// AN649 audio volume, mute (not named) and output configuration.
+    /// AUDIO_ANALOG_VOLUME and AUDIO_MUTE, AN649 pp. 79 and 224;
+    /// AUDIO_OUTPUT_CONFIG, pp. 80 and 225.
     AudioVolume = 0x0300,
     AudioMute = 0x0301,
     AudioOutputConfig = 0x0302,
-    /// AN649 PIN_CONFIG_ENABLE.
+    /// PIN_CONFIG_ENABLE, AN649 pp. 80 and 225.
     PinConfigEnable = 0x0800,
-    /// AN851 varactor tuning: slope, intercept and front end switch.
+    /// TUNE_FE_VARM, VARB and CFG: varactor slope, intercept and front
+    /// end switch. AN851 p. 23; AN649 pp. 83-84 (FM), 228-229 (DAB).
     FrontEndSlope = 0x1710,
     FrontEndIntercept = 0x1711,
     FrontEndEnable = 0x1712,
-    /// AN649 FM seek band and spacing.
+    /// FM_SEEK_BAND_BOTTOM and TOP, AN649 p. 85; the spacing is not in
+    /// the research notes.
     FmSeekBottom = 0x3100,
     FmSeekTop = 0x3101,
     FmSeekSpacing = 0x3102,
-    /// AN649 FM valid tune thresholds.
+    /// FM_VALID_RSSI_THRESHOLD, AN649 p. 87, and
+    /// FM_VALID_SNR_THRESHOLD, p. 88.
     FmValidRssi = 0x3202,
     FmValidSnr = 0x3204,
-    /// AN649 FM de-emphasis, RDS FIFO depth and RDS configuration.
+    /// FM_AUDIO_DE_EMPHASIS, AN649 p. 112.
     FmDeEmphasis = 0x3900,
+    /// FM_RDS_INTERRUPT_FIFO_COUNT and FM_RDS_CONFIG: no page quoted.
     FmRdsFifoDepth = 0x3C01,
     FmRdsConfig = 0x3C02,
-    /// Not named by the legacy driver.
+    /// DIGITAL_SERVICE_INT_SOURCE, AN649 pp. 116 and 229-230.
     DabServiceIntSource = 0x8100,
-    Dab8101 = 0x8101,
-    DabB200 = 0xB200,
-    DabB201 = 0xB201,
-    /// AN649 DAB_EVENT_INTERRUPT_SOURCE.
+    /// DIGITAL_SERVICE_RESTART_DELAY, AN649 pp. 116-117 and 230.
+    DabServiceRestartDelay = 0x8101,
+    /// DAB_VALID_RSSI_TIME, AN649 pp. 232-233.
+    DabValidRssiTime = 0xB200,
+    /// DAB_VALID_RSSI_THRESHOLD, AN649 p. 233.
+    DabValidRssiThreshold = 0xB201,
+    /// DAB_EVENT_INTERRUPT_SOURCE, AN649 pp. 235-236.
     DabEventIntSource = 0xB300,
-    DabB301 = 0xB301,
-    DabB302 = 0xB302,
-    DabB303 = 0xB303,
-    /// XPAD types; not named.
+    /// DAB_EVENT_MIN_SVRLIST_PERIOD, AN649 pp. 236-237.
+    DabMinServiceListPeriod = 0xB301,
+    /// DAB_EVENT_MIN_SVRLIST_PERIOD_RECONFIG, AN649 pp. 237-238.
+    DabMinServiceListPeriodReconfig = 0xB302,
+    /// DAB_EVENT_MIN_FREQINFO_PERIOD, AN649 p. 238.
+    DabMinFreqInfoPeriod = 0xB303,
+    /// DAB_XPAD_ENABLE, AN649 p. 239.
     DabXpadEnable = 0xB400,
-    DabB401 = 0xB401,
-    /// AN649 DAB_ACF_ENABLE.
+    /// DAB_DRC_OPTION, AN649 p. 240.
+    DabDrcOption = 0xB401,
+    /// DAB_ACF_ENABLE, AN649 pp. 240-241.
     DabAcfEnable = 0xB500,
 };
 
@@ -78,7 +92,12 @@ enum class DigitalOutput : std::uint16_t {
 };
 
 /// Mute of the audio output.
-enum class AudioMute : std::uint16_t { Unmuted = 0 };
+enum class AudioMute : std::uint16_t {
+    /// Both channels play.
+    Unmuted = 0,
+    /// Both channels are silent (MUTE_L and MUTE_R).
+    Muted = 3,
+};
 
 /// Channels of the audio output (MONO bit).
 enum class AudioChannels : std::uint16_t { Stereo = 0, Mono = 1 };
@@ -102,7 +121,8 @@ enum class DabAcf : std::uint16_t {
     Both = 3,
 };
 
-/// XPAD types enabled for DAB (bits not named by the legacy driver).
+/// XPAD types enabled for DAB. AN649 p. 239: bit 0 is DLS, bit 2 MOT
+/// slideshow; the research notes do not name bits 1, 4 and 7.
 enum class DabXpadSet : std::uint16_t { LegacySet = 0x0097 };
 
 /// Data service events that raise an interrupt.
@@ -112,28 +132,36 @@ enum class DabServiceIntSource : std::uint16_t { DataReady = 0x0001 };
 enum class DabEventSource : std::uint16_t {
     /// SRVLIST_INTEN: without it the service list is never ready.
     ServiceList = 0x0001,
+    /// SRVLIST, FREQINFO, SERVLINK and OESERV: what service following
+    /// listens to. The post-boot plan does not send it: following does,
+    /// only while it is enabled.
+    Following = 0x000F,
 };
 
-/// The seven DAB properties with no name yet: an index into the tables
+/// The DAB reception and event properties: an index into the tables
 /// below.
-enum class DabLegacySetting : std::uint8_t {
-    P8101,
-    PB200,
-    PB201,
-    PB301,
-    PB302,
-    PB303,
-    PB401,
+enum class DabSetting : std::uint8_t {
+    ServiceRestartDelay,
+    ValidRssiTime,
+    ValidRssiThreshold,
+    MinServiceListPeriod,
+    MinServiceListPeriodReconfig,
+    MinFreqInfoPeriod,
+    DrcOption,
 };
 
-/// Identifier of each DabLegacySetting, in its order.
-constexpr std::array<PropertyId, 7> kDabLegacyIds = {
-    PropertyId::Dab8101, PropertyId::DabB200, PropertyId::DabB201,
-    PropertyId::DabB301, PropertyId::DabB302, PropertyId::DabB303,
-    PropertyId::DabB401};
+/// Identifier of each DabSetting, in its order.
+constexpr std::array<PropertyId, 7> kDabSettingIds = {
+    PropertyId::DabServiceRestartDelay,
+    PropertyId::DabValidRssiTime,
+    PropertyId::DabValidRssiThreshold,
+    PropertyId::DabMinServiceListPeriod,
+    PropertyId::DabMinServiceListPeriodReconfig,
+    PropertyId::DabMinFreqInfoPeriod,
+    PropertyId::DabDrcOption};
 
-/// Legacy value of each DabLegacySetting, in its order.
-constexpr std::array<std::uint16_t, 7> kDabLegacyValues = {
+/// Legacy value of each DabSetting, in its order.
+constexpr std::array<std::uint16_t, 7> kDabSettingValues = {
     0x0064, 0x0000, 0x0080, 0x0000, 0x0000, 0x0000, 0x0002};
 
 /// Varactor network codes of AN851, FM row and DAB row.
@@ -146,9 +174,10 @@ constexpr std::uint16_t kDabFrontEndIntercept = 0x01C6;
 constexpr std::uint16_t kFrontEndOn = 0x0001;
 
 /// The only sample rate of the audio bus: the DSP drives it at 48 kHz.
-constexpr std::uint32_t kBusSampleRateHz = 48000;
+constexpr std::int32_t kBusSampleRateHz = 48000;
 
-/// Loudest and silent step of the chip volume.
+/// Loudest and silent step of the chip volume (AN649, property 0x0300
+/// AUDIO_ANALOG_VOLUME, 0 to 63).
 constexpr std::uint16_t kChipVolumeMax = 63;
 constexpr std::uint16_t kChipVolumeMuted = 0;
 
@@ -158,6 +187,6 @@ constexpr unsigned kRdsToleranceBShift = 6;
 constexpr unsigned kRdsToleranceCdShift = 4;
 
 /// Seek spacings the chip accepts, in kHz (to be confirmed on AN649).
-constexpr std::array<std::uint32_t, 3> kFmSeekSpacingsKhz = {50, 100, 200};
+constexpr std::array<std::int32_t, 3> kFmSeekSpacingsKhz = {50, 100, 200};
 
 }  // namespace radio

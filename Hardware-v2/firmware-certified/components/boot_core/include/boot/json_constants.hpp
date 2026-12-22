@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 65A6-3F9A-C7AE-2B61
+// uses-cert: stamp-file GOLD B909-9756-442D-6F9D
 /// @file
 /// Syntax tokens, member names and value names of the JSON the device sends.
 #pragma once
@@ -242,6 +242,12 @@ constexpr char kErrorBodyOverrun[] = "body_overrun";
 /// Text of the error code body_overrun.
 constexpr char kMessageBodyOverrun[] = "corpo oltre la dimensione dichiarata";
 
+/// Error code: a restart is already programmed, nothing new may start.
+constexpr char kErrorRestartPending[] = "restart_pending";
+
+/// Text of the error code restart_pending.
+constexpr char kMessageRestartPending[] = "riavvio già programmato";
+
 /// Name of the member with the signal of the joined node, in dBm.
 constexpr char kJsonRssiField[] = "rssi";
 
@@ -290,6 +296,58 @@ constexpr char kJsonBtNoAnswer[] = "no_answer";
 constexpr char kJsonBtSettingsNotPersisted[] = "settings_not_persisted";
 constexpr char kJsonBtSettingsRefused[] = "settings_refused";
 constexpr char kJsonBtStopped[] = "stopped";
+
+/// Name of the health member about the confirmation of the image.
+constexpr char kJsonConfirmField[] = "confirm";
+
+/// Seconds of analog-on time matured for the confirmation.
+constexpr char kJsonConfirmWindowField[] = "confirm_window_s";
+
+/// Member with the consent to confirm the running image.
+constexpr char kJsonConfirmConsentField[] = "confirm_consent";
+
+/// Member with the write that marks the boot as stable.
+constexpr char kJsonConfirmStableWriteField[] = "confirm_stable_write";
+
+/// Stable write not tried yet: the stable uptime is not reached.
+constexpr char kJsonStablePending[] = "pending";
+
+/// Stable write refused by the storage; it is tried again at every tick.
+constexpr char kJsonStableFailed[] = "failed";
+
+/// Stable write done.
+constexpr char kJsonStableRecorded[] = "recorded";
+
+/// Consent value while nobody has given it for the running image.
+constexpr char kJsonConsentWithheld[] = "withheld";
+
+/// Consent value once it was given for the running image.
+constexpr char kJsonConsentGranted[] = "granted";
+
+/// Error code: the consent could not be stored.
+constexpr char kErrorConsentNotStored[] = "consent_not_stored";
+
+/// Text of the error code consent_not_stored.
+constexpr char kMessageConsentNotStored[] = "consenso non salvato";
+
+/// Error code: the hour or a check is not matured yet.
+constexpr char kErrorConsentNotReady[] = "not_ready";
+
+/// Text of the error code not_ready.
+constexpr char kMessageConsentNotReady[] =
+    "servono un'ora con analogico acceso e tutti i controlli superati";
+
+/// Error code: the running image is already confirmed.
+constexpr char kErrorAlreadyConfirmed[] = "already_confirmed";
+
+/// Text of the error code already_confirmed.
+constexpr char kMessageAlreadyConfirmed[] = "immagine gia confermata";
+
+/// Error code: the body names no consent.
+constexpr char kErrorBadConsent[] = "bad_consent";
+
+/// Text of the error code bad_consent.
+constexpr char kMessageBadConsent[] = "corpo ammesso: granted o withheld";
 
 /// Digits of an address, in lower case.
 constexpr char kJsonHexDigits[] = "0123456789abcdef";

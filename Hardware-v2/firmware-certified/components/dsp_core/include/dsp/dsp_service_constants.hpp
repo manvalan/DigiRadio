@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D5D4-703D-87C5-31BB
+// uses-cert: stamp-file GOLD E47A-452E-D4F8-9930
 /// @file
 /// Health texts and times of the DSP service. Values only: no
 /// function lives here.
@@ -26,9 +26,13 @@ constexpr std::string_view kStateRunningToken = "running";
 /// Health text of DspState::Failed.
 constexpr std::string_view kStateFailedToken = "failed";
 
+/// Health text of DspState::Maintenance.
+constexpr std::string_view kStateMaintenanceToken = "eeprom";
+
 /// The health texts, in the order of DspState.
 constexpr std::array kStateTokens{kStateAnalogOffToken, kStateBootingToken,
-    kStateLoadingToken, kStateRunningToken, kStateFailedToken};
+    kStateLoadingToken, kStateRunningToken, kStateFailedToken,
+    kStateMaintenanceToken};
 
 /// Suggested time between two steps of the service. It must stay below the
 /// settle time of the analog supply, so that no off-and-on goes unseen.

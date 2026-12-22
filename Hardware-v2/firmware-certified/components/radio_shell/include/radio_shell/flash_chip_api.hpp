@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E112-6917-1261-7B1F
+// uses-cert: stamp-file GOLD 97DC-F0FF-9452-9475
 /// @file
 /// Seam over the read of the ESP32 flash chip. It has no write and no erase.
 #pragma once
@@ -6,12 +6,14 @@
 #include <cstdint>
 #include <span>
 
+#include "core/point.hpp"
+
 #include "boot_shell/esp_values.hpp"
 
 namespace radio_shell {
 
 /// Read access to the main flash chip by absolute address.
-// uses-cert: stamp GOLD E197-AE38-F1FF-38AE
+// uses-cert: stamp GOLD 46A2-2BB1-D4E6-B7A3
 class IFlashChipApi {
 public:
     /// Lets the concrete seam release its resources.
@@ -19,7 +21,7 @@ public:
 
     /// Fills out with the bytes at the address; returns the ESP-IDF code.
     [[nodiscard]] virtual boot_shell::EspCode readChip(
-        std::uint32_t address, std::span<std::uint8_t> out) const = 0;
+        core::FlashOffset address, std::span<std::uint8_t> out) const = 0;
 };
 
 }  // namespace radio_shell

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DF7B-857D-6A4F-2344
+// uses-cert: stamp-file GOLD A95E-A67B-D845-11A3
 /// @file
 /// Endpoint that asks the board to boot the safe image.
 #pragma once
@@ -11,8 +11,9 @@
 namespace boot {
 
 /// Boots the safe image on POST to the recovery path. The image is the one
-/// on the flash that is not running; with none, the answer is a conflict.
-// uses-cert: stamp GOLD E3E1-D92A-F782-8E8E
+/// on the flash that is not running; with none, or with a restart already
+/// pending, the answer is a conflict.
+// uses-cert: stamp GOLD 6762-3029-C11F-A731
 class RecoveryEndpoint : public IEndpoint {
 public:
     /// Binds the endpoint to the slot table and to the boot control.

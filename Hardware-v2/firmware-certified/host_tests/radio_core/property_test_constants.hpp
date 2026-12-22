@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E402-1357-A00D-D8F3
+// uses-cert: stamp-file GOLD D8FA-B825-631B-743D
 /// @file
 /// Values that the property tests expect, written by hand.
 #pragma once
@@ -7,21 +7,29 @@
 #include <cstddef>
 #include <cstdint>
 
+#include "core/quantity.hpp"
+
 namespace radio_test {
 
 /// Sample rate the bus runs at and one it does not.
-constexpr std::uint32_t kGoodRateHz = 48000;
-constexpr std::uint32_t kOtherRateHz = 44100;
+constexpr core::Frequency<core::Hz> kGoodRate{48000};
+constexpr core::Frequency<core::Hz> kOtherRate{44100};
 
 /// Seek limits that are accepted, in kHz.
-constexpr std::uint32_t kSeekLowKhz = 87500;
-constexpr std::uint32_t kSeekHighKhz = 108000;
+constexpr core::Frequency<core::kHz> kSeekLow{87500};
+constexpr core::Frequency<core::kHz> kSeekHigh{108000};
 
 /// Limits below the band, above it and off the 10 kHz grid.
-constexpr std::array<std::uint32_t, 3> kBadSeekKhz = {87400, 108100, 87505};
+constexpr std::array<core::Frequency<core::kHz>, 3> kBadSeek = {
+    core::Frequency<core::kHz>{87400}, core::Frequency<core::kHz>{108100},
+    core::Frequency<core::kHz>{87505}};
 
 /// A spacing of the chip and one it does not have.
-constexpr std::uint32_t kGoodSpacingKhz = 50;
-constexpr std::uint32_t kBadSpacingKhz = 150;
+constexpr core::Frequency<core::kHz> kGoodSpacing{50};
+constexpr core::Frequency<core::kHz> kBadSpacing{150};
+
+/// DAB_EVENT_INTERRUPT_SOURCE after BOOT and while following.
+constexpr std::uint8_t kEventSourceAfterBoot = 0x0001;
+constexpr std::uint8_t kEventSourceFollowing = 0x000F;
 
 }  // namespace radio_test

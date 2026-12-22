@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A9B5-2BE0-EF70-7E6F
+// uses-cert: stamp-file GOLD F6DE-EA50-513E-8EDA
 /// @file
 /// Member names and tokens of the app contract, taken from the legacy
 /// firmware.
@@ -31,6 +31,8 @@ constexpr std::string_view kRtPlus = "rt_plus";
 constexpr std::string_view kTitle = "title";
 constexpr std::string_view kArtist = "artist";
 constexpr std::string_view kPi = "pi";
+constexpr std::string_view kPty = "pty";
+constexpr std::string_view kCtUtc = "ct_utc";
 constexpr std::string_view kAfKhz = "af_khz";
 constexpr std::string_view kFreqIndex = "freq_index";
 constexpr std::string_view kFicQuality = "fic_quality";

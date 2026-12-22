@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B8D5-8D05-36F3-5CD4
+// uses-cert: stamp-file GOLD 1A18-6FC3-2C93-8FA7
 /// @file
 /// Names of the NVS storage the boot shell uses for the abnormal-reset
 /// counter, and the buffer sizes of the safe Wi-Fi values it reads.
@@ -18,6 +18,10 @@ constexpr char kBootGuardNamespace[] = "boot_guard";
 /// NVS key of the abnormal-reset counter, an unsigned 8-bit value.
 constexpr char kAbnormalCountKey[] = "abn";
 
+/// NVS key of the image the counter belongs to: the SHA-256 of its ELF
+/// file, a blob.
+constexpr char kAbnormalImageKey[] = "abn_img";
+
 /// Counter value reported when nothing usable is stored.
 constexpr std::uint8_t kNoStoredCount = 0;
 
@@ -25,18 +29,18 @@ constexpr std::uint8_t kNoStoredCount = 0;
 /// string terminator the NVS read writes.
 constexpr std::size_t kSafeWifiSsidBufferBytes = boot::kWifiSsidMaxBytes + 1;
 
-/// Bytes of the buffer for a stored passphrase: the longest passphrase, plus
-/// the string terminator the NVS read writes.
-constexpr std::size_t kSafeWifiPassBufferBytes =
-    boot::kWifiPassphraseMaxBytes + 1;
+/// Bytes of the buffer for a stored password: the longest one, a hex key,
+/// plus the string terminator the NVS read writes.
+constexpr std::size_t kSafeWifiPassBufferBytes = boot::kWifiPskHexDigits + 1;
 
-/// Routes of the boot server: health, upload, recovery and maintenance.
-constexpr std::size_t kBootRouteCount = 4;
+/// Routes of the boot server: health, upload, recovery, maintenance, the
+/// consent to confirm and the two Bluetooth commands.
+constexpr std::size_t kBootRouteCount = 7;
 
 /// Routes left to the application API on the same server, one for each row
 /// of its route tables. net_shell checks at compile time that they fit, so
 /// the boot shell does not depend on the application API.
-constexpr std::size_t kApplicationRouteSlots = 80;
+constexpr std::size_t kApplicationRouteSlots = 82;
 
 /// Most URI handlers the HTTP server must hold. The ESP-IDF default of 8 is
 /// too small for the boot routes plus the application ones.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F67F-2474-1CF3-319D
+// uses-cert: stamp-file GOLD F1CC-4487-E262-0CB1
 /// @file
 /// The station search and the band scan as the HTTP layer sees them.
 #pragma once
@@ -63,7 +63,7 @@ private:
 };
 
 /// Body of a station search.
-// uses-cert: stamp GOLD 7F71-3D4F-E5E5-6421
+// uses-cert: stamp GOLD 12AF-46CD-3C6D-EE27
 struct ScanRequest {
     /// Band to search.
     TunerBand band = TunerBand::Fm;
@@ -71,7 +71,7 @@ struct ScanRequest {
     ScanSteps maxSteps =
         ScanSteps::fixed(core::Id<ScanStepsTag>{kDefaultFmScanSteps});
     /// Name looked for.
-    ScanName name;
+    ScanName name{};
 };
 
 /// Families of the numbers of a scan answer.
@@ -123,7 +123,7 @@ struct DabAddress {
 enum class ScanMatch : std::uint8_t { Found, NotFound };
 
 /// How a station search ended.
-// uses-cert: stamp GOLD 1016-27A5-4438-7389
+// uses-cert: stamp GOLD 63B0-B68C-61BE-6AFB
 struct ScanOutcome {
     /// Band searched.
     TunerBand band = TunerBand::Fm;
@@ -132,15 +132,15 @@ struct ScanOutcome {
     /// Steps taken.
     ScanStepCount steps{0};
     /// Frequency of the station found.
-    std::optional<core::Frequency<core::kHz>> frequency;
+    std::optional<core::Frequency<core::kHz>> frequency{};
     /// DAB service found.
-    std::optional<DabAddress> dab;
+    std::optional<DabAddress> dab{};
     /// Name of the station found; an empty one is not sent.
-    std::string stationName;
+    std::string stationName{};
 };
 
 /// One FM station of a band scan.
-// uses-cert: stamp GOLD 628C-FB0F-C1E4-CD63
+// uses-cert: stamp GOLD F537-0DC1-9496-9655
 struct FmStationHit {
     /// Frequency of the station.
     core::Frequency<core::kHz> frequency{0};
@@ -149,32 +149,32 @@ struct FmStationHit {
     /// Signal to noise ratio.
     core::Level<core::dB> snr{0};
     /// RDS name; an empty one is not sent.
-    std::string stationName;
+    std::string stationName{};
 };
 
 /// One DAB service of a band scan.
-// uses-cert: stamp GOLD 5B06-0A71-C69B-9434
+// uses-cert: stamp GOLD 44CE-6700-4441-880C
 struct DabStationHit {
     /// Centre frequency of the ensemble.
     core::Frequency<core::kHz> frequency{0};
     /// Name of the Band III channel, such as "5A".
-    std::string channel;
+    std::string channel{};
     /// The service.
     DabAddress address;
     /// Label of the service; an empty one is not sent.
-    std::string stationName;
+    std::string stationName{};
 };
 
 /// Whether a band scan reached the end of the band.
 enum class ScanCompleteness : std::uint8_t { Complete, Incomplete };
 
 /// What a band scan found; the port fills the list of the band asked.
-// uses-cert: stamp GOLD 008F-2E0E-47A1-62DA
+// uses-cert: stamp GOLD 3D13-3760-E0B3-2BF0
 struct BandScanView {
     /// FM stations.
-    std::vector<FmStationHit> fm;
+    std::vector<FmStationHit> fm{};
     /// DAB services.
-    std::vector<DabStationHit> dab;
+    std::vector<DabStationHit> dab{};
     /// Incomplete when the deadline or a capacity cut the scan.
     ScanCompleteness completeness = ScanCompleteness::Complete;
 };

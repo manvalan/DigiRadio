@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 63DF-E6AE-7527-78EA
+// uses-cert: stamp-file GOLD 6551-3E93-F368-18B5
 /// @file
 /// Bytes of the DAB commands.
 
@@ -23,26 +23,27 @@ DabFreqListCommand::iterator writeLe32(DabFreqListCommand::iterator out,
 }
 
 /// START and STOP share the argument layout.
-// uses-cert: stamp GOLD 3972-A156-2A73-B43C
+// uses-cert: stamp GOLD B944-4699-BA00-3502
 SiCommand serviceCommand(std::uint8_t opcode,
                          const DabServiceRef& service) noexcept
 {
     SiCommand command = withArg1(opcode, kDabServiceTypeAudio);
     appendZeros(command, kServicePadBytes);
-    appendLe32(command, service.serviceId);
-    appendLe32(command, service.componentId);
+    appendLe32(command, service.serviceId.value());
+    appendLe32(command, service.componentId.value());
     return command;
 }
 
 }  // namespace
 
-// uses-cert: stamp GOLD 381C-F3D4-2943-DBEC
-SiCommand dabTuneFreq(DabChannel channel) noexcept
+// uses-cert: stamp GOLD 0897-6466-24E2-586D
+SiCommand dabTuneFreq(DabChannel channel,
+                      AntennaCapacitor capacitor) noexcept
 {
     SiCommand command = withoutArguments(kOpDabTuneFreq);
-    command.append(channel.index());
+    command.append(channel.index().value());
     command.append(0);
-    appendLe16(command, kDabAntCapAuto);
+    appendLe16(command, capacitor.chipValue());
     return command;
 }
 
@@ -64,6 +65,12 @@ SiCommand dabTakeEvents() noexcept
 SiCommand getDigitalServiceList() noexcept
 {
     return withoutArguments(kOpGetDigitalServiceList);
+}
+
+// uses-cert: stamp GOLD 5A78-4D01-86AA-0A5C
+SiCommand dabGetEnsembleInfo() noexcept
+{
+    return withoutArguments(kOpDabGetEnsembleInfo);
 }
 
 // uses-cert: stamp GOLD CF34-EC77-4F61-4B3C

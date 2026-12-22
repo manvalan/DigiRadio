@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F627-6B93-12A9-886C
+// uses-cert: stamp-file GOLD DD8C-D515-3616-F49E
 /// @file
 /// The routes of the application API: path, method and the command each one
 /// needs. The static checks keep a GET from ever changing state.
@@ -163,6 +163,13 @@ constexpr std::array<ApiRoute, kDspRouteCount> kDspRoutes{{
      commands::CommandId::BoardOptionWrite},
 }};
 
+/// The routes of the self boot EEPROM of the DSP.
+constexpr std::array<ApiRoute, kDspEepromRouteCount> kDspEepromRoutes{{
+    {kDspEepromPath, boot::HttpMethod::Get, commands::CommandId::AudioRead},
+    {kDspEepromReadPath, boot::HttpMethod::Post,
+     commands::CommandId::DspEepromRead},
+}};
+
 /// The Bluetooth routes answered on the server task.
 constexpr std::array<ApiRoute, kBluetoothRouteCount> kBluetoothRoutes{{
     {kBtStatusPath, boot::HttpMethod::Get,
@@ -244,7 +251,7 @@ constexpr std::array<Row, (Sizes + ...)> joinRows(
 constexpr std::array<ApiRoute, kApiRouteCount> kApiRouteTable = joinRows(
     kTunerRoutes, kAudioRoutes, kStationRoutes, kDiagRoutes, kAnalogRoutes,
     kSystemRoutes, kTimerRoutes, kRadioRoutes, kDspRoutes,
-    kBluetoothRoutes, kSlideRoutes, kPageRoutes, kLongRoutes);
+    kDspEepromRoutes, kBluetoothRoutes, kSlideRoutes, kPageRoutes, kLongRoutes);
 
 /// True when every GET row has a command that changes nothing. A command
 /// missing from the registry counts as changing something.

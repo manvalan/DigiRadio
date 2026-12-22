@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6E28-8B65-7964-A46A
+// uses-cert: stamp-file GOLD E727-3DB5-6B9C-DCF6
 /// @file
 /// Keeps the chip on the band that a command needs.
 #pragma once
@@ -12,8 +12,16 @@
 
 namespace radio {
 
+/// Whether the DAB plan of channels reached the chip since its boot.
+enum class PlanState : std::uint8_t {
+    /// Not yet.
+    NotSent,
+    /// Sent.
+    Sent,
+};
+
 /// Boots and shuts down the chip, and remembers what it was asked.
-// uses-cert: stamp GOLD A2FE-D517-62FA-7746
+// uses-cert: stamp GOLD 8FF0-ECB1-76F3-AF5A
 class BandSwitch {
 public:
     /// All must outlive the switch. The box says what the image store held
@@ -47,8 +55,8 @@ private:
     BootLoader& loader_;
     RadioTuners& tuners_;
     HealthBox& box_;
-    RadioBand asked_ = RadioBand::None;
-    bool planSent_ = false;
+    std::optional<Band> asked_{};
+    PlanState plan_ = PlanState::NotSent;
 };
 
 }  // namespace radio

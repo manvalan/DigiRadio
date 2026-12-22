@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 43A6-9FA3-4DD3-FFFF
+// uses-cert: stamp-file GOLD 66BF-8A16-949D-583C
 /// @file
 /// In-memory fakes of the boot-path interfaces, shared by the host tests.
 #pragma once
@@ -65,7 +65,7 @@ private:
 };
 
 /// Reset history kept in memory, with switchable write failures.
-// uses-cert: stamp GOLD 9FE6-4324-71D8-2ACF
+// uses-cert: stamp GOLD 1E62-D5DA-ADE6-FBD3
 class FakeResetHistory : public boot::IResetHistory {
 public:
     /// Binds the history to the shared call log.
@@ -79,6 +79,10 @@ public:
     /// Makes every later write of the counter fail.
     // uses-cert: stamp GOLD A7B6-EE4A-11D9-1E78
     void failWrites() noexcept { writesFail_ = true; }
+
+    /// Lets the writes succeed again.
+    // uses-cert: stamp GOLD C82B-ED59-8230-E759
+    void restoreWrites() noexcept { writesFail_ = false; }
 
     /// Sets the abnormal-reset counter the boot starts with.
     // uses-cert: stamp GOLD 3176-DFC2-1F46-8757

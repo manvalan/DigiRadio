@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DC69-348D-1F90-A9CE
+// uses-cert: stamp-file GOLD A930-B3D3-EABA-EC7B
 /// @file
 /// Host tests of the DAB services and of the refresh of the radio service.
 
@@ -7,6 +7,9 @@
 
 #include <gtest/gtest.h>
 
+#include "fm_test_values.hpp"
+#include "dab_test_constants.hpp"
+#include "fm_test_constants.hpp"
 #include "service_rig.hpp"
 
 namespace {
@@ -48,12 +51,12 @@ void expectError(const radio::CommandStatus& status, radio::RadioError error)
 }  // namespace
 
 /// The list read is what services() hands out.
-// uses-cert: stamp GOLD AD9C-78B7-C75C-BB98
+// uses-cert: stamp GOLD 0FB9-070C-60B6-25E5
 TEST(RadioServiceDab, LoadServicesKeepsTheList)
 {
     ServiceRig rig;
     prepare(rig);
-    const auto list = rig.service.services();
+    const auto list = rig.service.publications().services;
     ASSERT_TRUE(list.has_value());
     ASSERT_EQ(list->services().size(), 2);
     EXPECT_EQ(list->services()[0].name(), radio_test::kFirstLabel);
@@ -61,7 +64,7 @@ TEST(RadioServiceDab, LoadServicesKeepsTheList)
 
 /// An ensemble whose list does not fit one read shows as a failure in the
 /// health, not as an empty list.
-// uses-cert: stamp GOLD A90B-5FAF-749D-3D37
+// uses-cert: stamp GOLD 074F-1E94-997E-AB2D
 TEST(RadioServiceDab, AListBeyondTheReadLimitIsAnError)
 {
     ServiceRig rig;
@@ -70,7 +73,7 @@ TEST(RadioServiceDab, AListBeyondTheReadLimitIsAnError)
     const auto status = rig.service.handle(radio::command::LoadServices{});
     expectError(status, radio::RadioError::BadReply);
     EXPECT_EQ(rig.service.health().lastError, radio::RadioError::BadReply);
-    EXPECT_FALSE(rig.service.services().has_value());
+    EXPECT_FALSE(rig.service.publications().services.has_value());
 }
 
 /// Without a loaded list no service starts and no byte goes out.
@@ -152,7 +155,7 @@ TEST(RadioServiceDab, RetuningForgetsTheService)
 }
 
 /// Losing the analog side drops the list.
-// uses-cert: stamp GOLD 6560-F108-C0A6-C340
+// uses-cert: stamp GOLD DFA2-151E-B08D-5F8E
 TEST(RadioServiceDab, AnalogDroppingDropsTheList)
 {
     ServiceRig rig;
@@ -161,12 +164,12 @@ TEST(RadioServiceDab, AnalogDroppingDropsTheList)
     const auto status =
         rig.service.handle(radio::command::StartService{kService});
     expectError(status, radio::RadioError::AnalogOff);
-    EXPECT_FALSE(rig.service.services().has_value());
+    EXPECT_FALSE(rig.service.publications().services.has_value());
     EXPECT_FALSE(status.health.dab.has_value());
 }
 
 /// The list is read by the refresh that finds it ready, not before.
-// uses-cert: stamp GOLD A550-D4A0-354F-196F
+// uses-cert: stamp GOLD 1877-A113-4A3D-0FA1
 TEST(RadioServiceRefresh, ReadsTheListOnceTheChipHasIt)
 {
     ServiceRig rig;
@@ -176,16 +179,16 @@ TEST(RadioServiceRefresh, ReadsTheListOnceTheChipHasIt)
                     .outcome.has_value());
     ASSERT_TRUE(rig.service.handle(radio::command::Refresh{})
                     .outcome.has_value());
-    EXPECT_FALSE(rig.service.services().has_value());
+    EXPECT_FALSE(rig.service.publications().services.has_value());
     rig.chip.replies().announceList();
     ASSERT_TRUE(rig.service.handle(radio::command::Refresh{})
                     .outcome.has_value());
-    ASSERT_TRUE(rig.service.services().has_value());
-    EXPECT_EQ(rig.service.services()->services().size(), 2);
+    ASSERT_TRUE(rig.service.publications().services.has_value());
+    EXPECT_EQ(rig.service.publications().services->services().size(), 2);
 }
 
 /// Refresh reads the signal of the running band again, and nothing else.
-// uses-cert: stamp GOLD F894-F192-4E72-18B8
+// uses-cert: stamp GOLD 45CF-784B-12BE-7105
 TEST(RadioServiceRefresh, ReadsTheSignalOfTheBand)
 {
     ServiceRig rig;
@@ -196,10 +199,10 @@ TEST(RadioServiceRefresh, ReadsTheSignalOfTheBand)
                                                  radio_test::kSeenEvents};
     EXPECT_EQ(rig.opcodes(), expected);
     EXPECT_TRUE(status.health.dab.has_value());
-    EXPECT_TRUE(rig.service.services().has_value());
+    EXPECT_TRUE(rig.service.publications().services.has_value());
 }
 
-/// The same on FM.
+/// The same on FM; the RDS has its own job.
 // uses-cert: stamp GOLD FB7B-9D4F-9A12-A649
 TEST(RadioServiceRefresh, ReadsTheFmSignal)
 {
@@ -240,14 +243,15 @@ TEST(RadioServiceRefresh, AnalogOffUsesNoBus)
 }
 
 /// health() is read by other tasks while the radio task works.
-// uses-cert: stamp GOLD 28E5-7117-04CB-742E
+// uses-cert: stamp GOLD 2A64-09D9-2CD0-2A87
 TEST(RadioServiceThreads, HealthIsReadWhileCommandsRun)
 {
     ServiceRig rig;
     std::size_t seen = 0;
     std::thread reader([&] {
         for (std::size_t i = 0; i < radio_test::kConcurrentReads; ++i) {
-            seen += rig.service.health().analog ? 1 : 0;
+            const auto supply = rig.service.health().analog;
+            seen += supply == radio::AnalogSupply::On ? 1 : 0;
         }
     });
     prepare(rig);
@@ -255,6 +259,27 @@ TEST(RadioServiceThreads, HealthIsReadWhileCommandsRun)
                     .outcome.has_value());
     reader.join();
     EXPECT_EQ(seen, radio_test::kConcurrentReads);
+}
+
+/// The capacitor of a command reaches the tune bytes of the chip.
+// uses-cert: stamp GOLD 74F3-D56E-A1DC-FF11
+TEST(RadioServiceDab, ATuneCommandCarriesTheAntennaCapacitor)
+{
+    ServiceRig rig;
+    const auto dab =
+        radio::AntennaCapacitor::make(radio_test::kDabForcedAntCap);
+    const auto fm =
+        radio::AntennaCapacitor::make(radio_test::kForcedAntCap);
+    const radio::RadioCommand tuneDab = radio::command::TuneDab{
+        *radio::DabChannel::fromIndex(radio_test::kLastIndex), *dab};
+    ASSERT_TRUE(rig.service.handle(tuneDab).outcome.has_value());
+    EXPECT_TRUE(std::ranges::equal(rig.chip.tune(),
+                                   radio_test::kTuneLastForcedBytes));
+    const radio::RadioCommand tuneFm = radio::command::TuneFm{
+        *radio_test::fmAt(radio_test::kMidKhz), *fm};
+    ASSERT_TRUE(rig.service.handle(tuneFm).outcome.has_value());
+    EXPECT_TRUE(std::ranges::equal(rig.chip.tune(),
+                                   radio_test::kTuneMidForcedBytes));
 }
 
 /// Booted on DAB and never asked for the services, a tune still gives the

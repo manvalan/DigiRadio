@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8A60-7E59-EBB7-26F9
+// uses-cert: stamp-file GOLD 7564-395A-CB56-7C0B
 /// @file
 /// Failure causes of the ADAU1452 code.
 #pragma once
@@ -24,6 +24,10 @@ enum class DspError : std::uint8_t {
     /// A command was in progress when its waiter gave up. Timeout on a
     /// command instead means it was cancelled and never carried out.
     OutcomeUnknown,
+    /// The filter would be unstable once rounded to the cells' words.
+    Unstable,
+    /// The cells do not hold what was just written to them.
+    ReadbackMismatch,
     /// The program on the chip is not the firmware's: its cells are unknown.
     ForeignProgram,
 };

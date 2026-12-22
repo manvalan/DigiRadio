@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BA13-9B9C-D987-0129
+// uses-cert: stamp-file GOLD D43B-ADEA-8EE5-DEC7
 /// @file
 /// The checks of the route table, on tables that break them.
 #include <gtest/gtest.h>
@@ -185,6 +185,8 @@ constexpr std::array<Registration, api::kApiRouteCount> kRegistrationOrder{{
     {api::kEspI2sPath, HttpMethod::Get},
     {api::kEspI2sOnPath, HttpMethod::Post},
     {api::kEspI2sOffPath, HttpMethod::Post},
+    {api::kDspEepromPath, HttpMethod::Get},
+    {api::kDspEepromReadPath, HttpMethod::Post},
     {api::kBtStatusPath, HttpMethod::Get},
     {api::kBtPairedPath, HttpMethod::Get},
     {api::kBtCodecPath, HttpMethod::Get},
@@ -222,7 +224,7 @@ TEST(RouteTable, TheRowsKeepTheOrderTheyAreRegisteredIn)
     }
 }
 
-// uses-cert: stamp GOLD FEEB-9A7D-B1DE-5010
+// uses-cert: stamp GOLD 12D0-907B-D7A3-7C96
 TEST(RouteTable, TheGroupTablesAddUpToTheWholeTable)
 {
     const std::size_t sum = api::kTunerRoutes.size() +
@@ -234,6 +236,7 @@ TEST(RouteTable, TheGroupTablesAddUpToTheWholeTable)
                             api::kTimerRoutes.size() +
                             api::kRadioRoutes.size() +
                             api::kDspRoutes.size() +
+                            api::kDspEepromRoutes.size() +
                             api::kBluetoothRoutes.size() +
                             api::kSlideRoutes.size() +
                             api::kPageRoutes.size() +

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 310C-5984-AA40-2664
+// uses-cert: stamp-file GOLD 4000-70C3-F62C-5287
 /// @file
 /// The radio behind the tuner port of the HTTP layer.
 #pragma once
@@ -6,16 +6,18 @@
 #include <optional>
 
 #include "api/tuner_control.hpp"
+#include "radio/programme_metadata.hpp"
 #include "radio/radio_health_source.hpp"
+#include "radio/rds_source.hpp"
 #include "radio/service_list_box.hpp"
-#include "radio/time_seams.hpp"
-#include "radio/wait_time.hpp"
+#include "core/monotonic_clock.hpp"
 #include "radio_api/radio_command_queue.hpp"
+#include "radio_api/scan_call.hpp"
 
 namespace radio_api {
 
 /// What the adapter is given. All must outlive it.
-// uses-cert: stamp GOLD 195A-F360-4BCA-8452
+// uses-cert: stamp GOLD 82D0-931E-E488-B82A
 struct TunerAdapterPorts {
     /// The way to the radio task.
     IRadioCommandQueue& queue;
@@ -24,14 +26,20 @@ struct TunerAdapterPorts {
     /// The published DAB services.
     const radio::IServiceListSource& services;
     /// The clock the deadlines are told on.
-    const radio::IClockMs& clock;
+    const core::IMonotonicClock& clock;
+    /// The published programme on air.
+    const radio::IProgrammeMetadataSource& programme;
+    /// The published RDS.
+    const radio::IRdsSource& rds;
+    /// The seek, run and awaited.
+    ScanCall& scans;
 };
 
 /// Implements api::ITunerControl over the radio task. status() and
 /// services() read what is published and ask nothing of the radio. tune()
 /// and play() answer synchronously, each within one budget
 /// (reply_budget_constants.hpp). It never powers the analog side.
-// uses-cert: stamp GOLD 48B6-5510-0DDE-F09A
+// uses-cert: stamp GOLD C63B-57A2-EA60-AF85
 class TunerControlAdapter final : public api::ITunerControl {
 public:
     /// The collaborators must outlive the adapter.
@@ -51,7 +59,7 @@ public:
     [[nodiscard]] std::expected<void, api::PortFailure> play(
         const api::PlayRequest& request) override;
 
-    /// Not supported: always Unavailable.
+    /// Seeks, booting FM when needed; blocks until the seek ends.
     [[nodiscard]] std::expected<core::Frequency<core::kHz>, api::PortFailure>
     seek(api::SeekDirection direction,
          core::Delay<core::ms> within) override;
@@ -63,16 +71,21 @@ public:
     services() const override;
 
 private:
+    /// The status of a health, with the published DAB programme or RDS.
+    [[nodiscard]] api::TunerStatusView viewOf(
+        const radio::RadioHealth& health) const;
+
     /// The instant the budget ends.
-    [[nodiscard]] radio::Deadline deadlineAfter(radio::WaitMs budget) const;
+    [[nodiscard]] core::Instant<core::ms> deadlineAfter(
+        core::Delay<core::ms> budget) const;
 
     /// Submits a command; the health after it when it worked.
     [[nodiscard]] std::expected<radio::RadioHealth, api::PortFailure> run(
-        const radio::RadioCommand& command, radio::Deadline deadline);
+        const radio::RadioCommand& command, core::Instant<core::ms> deadline);
 
     /// Loads the list when none, or an empty one, is published.
     [[nodiscard]] std::expected<void, api::PortFailure> ensureList(
-        radio::Deadline deadline);
+        core::Instant<core::ms> deadline);
 
     TunerAdapterPorts ports_;
 };

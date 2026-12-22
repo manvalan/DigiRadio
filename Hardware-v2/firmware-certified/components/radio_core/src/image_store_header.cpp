@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9A91-302E-9FE5-71D6
+// uses-cert: stamp-file GOLD 4629-2E18-BF52-6351
 /// @file
 /// Reading of the header of the image store.
 
@@ -6,7 +6,8 @@
 
 #include <algorithm>
 
-#include "radio/image_crc32.hpp"
+#include "core/crc32.hpp"
+#include "core/flash_map.hpp"
 #include "radio/radio_constants.hpp"
 
 namespace radio {
@@ -26,23 +27,22 @@ std::uint32_t wordAt(std::span<const std::uint8_t> bytes,
 }
 
 /// The entry of one image.
-// uses-cert: stamp GOLD 8FE4-4FE9-A821-0910
+// uses-cert: stamp GOLD 49A2-BF10-D6E0-494D
 BlobEntry entryAt(std::span<const std::uint8_t> bytes,
                   std::size_t index) noexcept
 {
     const std::size_t at = kStoreEntriesAt + index * kStoreEntryBytes;
-    return {.offset = wordAt(bytes, at),
-            .size = wordAt(bytes, at + kEntrySizeAt),
-            .crc32 = wordAt(bytes, at + kEntryCrcAt)};
+    return {.offset = StoreOffset{core::Size<core::bytes>{wordAt(bytes, at)}},
+            .size = core::Size<core::bytes>{wordAt(bytes, at + kEntrySizeAt)},
+            .crc32 = core::Crc32{wordAt(bytes, at + kEntryCrcAt)}};
 }
 
 /// Whether the CRC written in the header matches its bytes.
-// uses-cert: stamp GOLD F9D3-F18D-4671-BDD2
+// uses-cert: stamp GOLD C82E-26B0-49D4-1361
 bool hasValidCrc(std::span<const std::uint8_t> bytes) noexcept
 {
-    Crc32 crc;
-    crc.update(bytes.first(kStoreHeaderCrcAt));
-    return crc.value() == wordAt(bytes, kStoreHeaderCrcAt);
+    return core::crc32(bytes.first(kStoreHeaderCrcAt)) ==
+           wordAt(bytes, kStoreHeaderCrcAt);
 }
 
 /// Whether the bytes are an undamaged header of this format.
@@ -56,12 +56,15 @@ bool isStoreHeader(std::span<const std::uint8_t> bytes) noexcept
 }
 
 /// Whether an image lies on whole sectors after the header, in the store.
-// uses-cert: stamp GOLD 00E7-E572-13FF-B280
+// uses-cert: stamp GOLD DB04-913D-6EC2-8F3F
 bool fitsStore(const BlobEntry& entry) noexcept
 {
-    return entry.size > 0 && entry.offset >= kStoreSectorSize &&
-           entry.offset % kStoreSectorSize == 0 && entry.offset < kStoreSize &&
-           entry.size <= kStoreSize - entry.offset;
+    const std::int64_t offset = entry.offset.fromOrigin().value();
+    const std::int64_t size = entry.size.value();
+    const std::int64_t store = core::kImageStoreRegion.length().value();
+    return size > 0 && offset >= kStoreSectorSize &&
+           offset % kStoreSectorSize == 0 && offset < store &&
+           size <= store - offset;
 }
 
 /// Whether two images that fit the store share bytes.
