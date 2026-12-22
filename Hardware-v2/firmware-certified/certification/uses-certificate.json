@@ -22,13 +22,13 @@
   "level": "gold",
   "summary": {
     "module": {
-      "gold": 1132
+      "gold": 1136
     },
     "class": {
-      "gold": 1132
+      "gold": 1136
     },
     "function": {
-      "gold": 4804
+      "gold": 4813
     }
   },
   "failures": {},
@@ -82888,6 +82888,58 @@
     },
     {
       "kind": "module",
+      "name": "components/services/include/svc/time_sync.hpp",
+      "path": "components/services/include/svc/time_sync.hpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        26
+      ],
+      "sha256": "a9c455f6a8d1398105708fff46290f7cbb07d48c271e4587fe3d7311d6375c2a",
+      "metrics": {
+        "length_lines": 26,
+        "max_line_width": 75,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "50A6-6D1B-9F6E-B59A",
+      "children": [
+        {
+          "kind": "class",
+          "name": "svc::TimeSync",
+          "path": "components/services/include/svc/time_sync.hpp",
+          "language": "cpp",
+          "lines": [
+            12,
+            24
+          ],
+          "sha256": "8b97897f5d8c21823738218879d6f58b8f369811482bfca1a9a5d6ca040671b4",
+          "metrics": {
+            "field_count": 2,
+            "method_count": 2,
+            "length_lines": 13,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 4
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "B0AD-0602-64EC-F4B3",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "components/services/include/svc/tune_target_codec.hpp",
       "path": "components/services/include/svc/tune_target_codec.hpp",
       "language": "cpp",
@@ -91706,6 +91758,123 @@
               "level": "gold",
               "certified": true,
               "stamp": "CCDD-DCE6-B103-3045",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/services/src/time_sync.cpp",
+      "path": "components/services/src/time_sync.cpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        24
+      ],
+      "sha256": "fae7412aaa40dd606a88549e8d5ccb2268feccf695f759cef9491253dddd71af",
+      "metrics": {
+        "length_lines": 24,
+        "max_line_width": 71,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "515E-AD4E-6153-579C",
+      "children": [
+        {
+          "kind": "class",
+          "name": "svc::TimeSync",
+          "path": "components/services/src/time_sync.cpp",
+          "language": "cpp",
+          "lines": [
+            8,
+            22
+          ],
+          "sha256": "a53d429c5b12171fc3e75eb023c23c4f02184b8a56b607d402aad978685a0083",
+          "metrics": {
+            "length_lines": 15
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "69D5-21E8-0957-51B8",
+          "children": [
+            {
+              "kind": "function",
+              "name": "svc::TimeSync::TimeSync",
+              "path": "components/services/src/time_sync.cpp",
+              "language": "cpp",
+              "lines": [
+                8,
+                12
+              ],
+              "sha256": "d8cea069b9fb121bbc47074de9ffce386674f11a3f834f4ab0c90e01461db423",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 2,
+                "length_lines": 5,
+                "max_line_width": 63,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "3900-2F64-A81E-B8DE",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "svc::TimeSync::step",
+              "path": "components/services/src/time_sync.cpp",
+              "language": "cpp",
+              "lines": [
+                14,
+                22
+              ],
+              "sha256": "1b06fbe73cfd2689b7c23888331adb98993975b5a53641d22e3cfd2dfc5e1b58",
+              "metrics": {
+                "cyclomatic_complexity": 3,
+                "parameter_count": 0,
+                "length_lines": 9,
+                "max_line_width": 71,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 2,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 4,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "ED39-F6A4-2D2F-5801",
               "children": []
             }
           ]
@@ -202913,7 +203082,7 @@
       "language": "cpp",
       "lines": [
         2,
-        144
+        146
       ],
       "sha256": "f37c577f25fb8b06a0f7ce44111e50c3d75546cea9d2f86351e9f98ab3878d86",
       "metrics": {
@@ -203251,8 +203420,8 @@
           "path": "host_tests/services/clock_tests.cpp",
           "language": "cpp",
           "lines": [
-            117,
-            125
+            118,
+            126
           ],
           "sha256": "a236bbd5c9fa81c155c265ff9c3829f45ba0bb05f39eb2d41b5f1fddd56cd87f",
           "metrics": {
@@ -203286,8 +203455,8 @@
           "path": "host_tests/services/clock_tests.cpp",
           "language": "cpp",
           "lines": [
-            127,
-            142
+            129,
+            144
           ],
           "sha256": "a6d6b4afe1dcfe538506b475fc8e6f3a61004e81c26dd31aa6ae4886232b5f33",
           "metrics": {
@@ -204150,6 +204319,129 @@
               "level": "gold",
               "certified": true,
               "stamp": "9533-5C2C-FAED-E4E8",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "host_tests/services/fake_time_source.hpp",
+      "path": "host_tests/services/fake_time_source.hpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        27
+      ],
+      "sha256": "2ecae06ba24418583d04a4a58af7154706cea484207c62a91f29f016ff37276b",
+      "metrics": {
+        "length_lines": 27,
+        "max_line_width": 72,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "90B9-F1E9-3D0D-A6BD",
+      "children": [
+        {
+          "kind": "class",
+          "name": "svc_test::FakeTimeSource",
+          "path": "host_tests/services/fake_time_source.hpp",
+          "language": "cpp",
+          "lines": [
+            12,
+            25
+          ],
+          "sha256": "61dd36e1df310494796e40cb5eb38d05db22d229af2778255bdc2c5679bfa94c",
+          "metrics": {
+            "field_count": 1,
+            "method_count": 2,
+            "length_lines": 14,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 2
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "D682-2266-E37C-3BEF",
+          "children": [
+            {
+              "kind": "function",
+              "name": "svc_test::FakeTimeSource::set",
+              "path": "host_tests/services/fake_time_source.hpp",
+              "language": "cpp",
+              "lines": [
+                15,
+                15
+              ],
+              "sha256": "91ec5262b35d9ed0bde84c5ef8d3f9641b6da6a06ae91156a1bbbfb4732955d2",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 1,
+                "max_line_width": 65,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "0A37-8056-F423-9B7A",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "svc_test::FakeTimeSource::latest",
+              "path": "host_tests/services/fake_time_source.hpp",
+              "language": "cpp",
+              "lines": [
+                18,
+                21
+              ],
+              "sha256": "dbb49d2f0aeeb73d950b56517d58900f0ce57974bacee7f4b43d42c54e8d41a7",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 4,
+                "max_line_width": 72,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "B8F3-CAC4-A4BF-9EDE",
               "children": []
             }
           ]
@@ -214156,6 +214448,234 @@
           "level": "gold",
           "certified": true,
           "stamp": "739A-3524-8639-836E",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "host_tests/services/time_sync_tests.cpp",
+      "path": "host_tests/services/time_sync_tests.cpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        78
+      ],
+      "sha256": "57482ac48a620d6d8dd55d5fce8aa2d98d43b2916d49a69697ad7a8e8ab76743",
+      "metrics": {
+        "length_lines": 78,
+        "max_line_width": 77,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "F4CE-DDC3-A369-814E",
+      "children": [
+        {
+          "kind": "class",
+          "name": "RefusingSink",
+          "path": "host_tests/services/time_sync_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            21,
+            38
+          ],
+          "sha256": "fa00ac9aabd7175081dc0ce6fc42703bfd600b6230357b354136fce7210a344e",
+          "metrics": {
+            "field_count": 1,
+            "method_count": 2,
+            "length_lines": 18,
+            "has_docstring": true,
+            "is_public": false,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 2
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "4426-D9DB-8129-79A8",
+          "children": [
+            {
+              "kind": "function",
+              "name": "RefusingSink::offer",
+              "path": "host_tests/services/time_sync_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                23,
+                28
+              ],
+              "sha256": "1fb9ddfb312f79ac947044eae9be22904a5d858b73131ef2da5ef07a00800f1f",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 6,
+                "max_line_width": 59,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "F2A7-0D04-F012-52CF",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "RefusingSink::offered",
+              "path": "host_tests/services/time_sync_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                31,
+                34
+              ],
+              "sha256": "e34c9117a39383854bf5c1e79f651fc78635536b0d48f4ed7d4271d655f483a3",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 4,
+                "max_line_width": 64,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "E150-0EC6-9BD7-1926",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "function",
+          "name": "TEST(TimeSync,OffersNothingWithoutSamples)",
+          "path": "host_tests/services/time_sync_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            40,
+            48
+          ],
+          "sha256": "49c3bef379ed16d02cdaed5d38854b80cfe0594bc34e5fe19f5097cf7a3b151b",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 9,
+            "max_line_width": 61,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "33F0-A76C-0648-DF11",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(TimeSync,OffersEveryLatestSampleInTheOrderOfTheList)",
+          "path": "host_tests/services/time_sync_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            50,
+            63
+          ],
+          "sha256": "0d0170afc4029010245146ab6bb1ee054040d04d67b467900c03dfc733cbecaf",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 14,
+            "max_line_width": 68,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 5,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "D8A2-A6C4-3AC1-FDB5",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(TimeSync,LetsTheAgeGrowWhenTheSampleIsTheSame)",
+          "path": "host_tests/services/time_sync_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            65,
+            76
+          ],
+          "sha256": "69e8fcf6ba6f36afebcb3df75378e2a112f854401bd4ca71ebafc04fbbb338fb",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 12,
+            "max_line_width": 62,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 4,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "7DA5-4141-C704-69E0",
           "children": []
         }
       ]
@@ -226531,5 +227051,5 @@
       ]
     }
   ],
-  "certificate_id": "2C17-C4D2-7417-1127"
+  "certificate_id": "4290-DEAA-D5F1-78BD"
 }

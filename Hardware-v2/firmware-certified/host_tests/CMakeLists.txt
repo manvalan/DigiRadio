@@ -1510,8 +1510,13 @@ add_test(NAME station_reloader_tests COMMAND station_reloader_tests)
 
 # ---- clock sources and network time (10.10-C, 10.10-N) -----------------
 target_sources(svc_clock PRIVATE
-  ../components/services/src/sync_policy.cpp)
+  ../components/services/src/sync_policy.cpp
+  ../components/services/src/time_sync.cpp)
 
 add_executable(sync_policy_tests services/sync_policy_tests.cpp)
 target_link_libraries(sync_policy_tests PRIVATE svc_clock GTest::gtest_main)
 add_test(NAME sync_policy_tests COMMAND sync_policy_tests)
+
+add_executable(time_sync_tests services/time_sync_tests.cpp)
+target_link_libraries(time_sync_tests PRIVATE svc_clock GTest::gtest_main)
+add_test(NAME time_sync_tests COMMAND time_sync_tests)
