@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD EBA1-7954-8BD0-9CCB
+// uses-cert: stamp-file GOLD 98F5-46A9-F7F6-FD65
 /// @file
 /// Sizes of the shell of the services.
 #pragma once
@@ -31,5 +31,15 @@ static_assert(
 
 /// Time between two attempts to load a station list not loaded yet.
 inline constexpr core::Delay<core::ms> kStationsReloadPeriod{5000};
+
+/// Name of the sleep part of the "services" health section and of its
+/// fields; short, to stay in its share.
+inline constexpr char kSleepPartName[] = "sleep";
+inline constexpr char kSleepPhaseField[] = "now";
+inline constexpr char kSleepLeftField[] = "left";
+inline constexpr char kSleepFailuresField[] = "fail";
+
+/// Most failures the sleep part shows; more are written as this.
+inline constexpr std::size_t kSleepFailuresShown = 99;
 
 }  // namespace svc_shell

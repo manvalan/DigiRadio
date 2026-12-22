@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DB2D-DE78-A1C0-6C86
+// uses-cert: stamp-file GOLD F0FE-C3F6-38B0-8B07
 /// @file
 /// Tests of the playback state value.
 
@@ -29,16 +29,18 @@ TEST(PlaybackState, CreateKeepsTheFields)
     EXPECT_EQ(state->source(), svc::AudioSource::Dab);
 }
 
-// uses-cert: stamp GOLD E192-65F6-F612-7223
-TEST(PlaybackState, VolumeOutsideTheRangeIsRefused)
+// uses-cert: stamp GOLD E81F-3224-67BB-E647
+TEST(PlaybackState, EveryVolumeOfTheRadioIsKept)
 {
     EXPECT_FALSE(core::VolumeLevel::make(svc_test::kBelowRangeVolume));
+    EXPECT_FALSE(core::VolumeLevel::make(svc_test::kAboveRangeVolume));
     for (const auto volume :
-         {svc_test::kAboveZeroVolume, svc_test::kFractionalVolume}) {
+         {svc_test::kTenthsVolume, svc_test::kAboveZeroVolume,
+          svc_test::kLoudestVolume}) {
         const auto state = svc::PlaybackState::create(
             std::nullopt, volume, svc::AudioSource::Fm);
-        ASSERT_FALSE(state.has_value());
-        EXPECT_EQ(state.error(), svc::PlaybackDecodeError::OutOfRange);
+        ASSERT_TRUE(state.has_value());
+        EXPECT_EQ(state->volume(), volume);
     }
 }
 
