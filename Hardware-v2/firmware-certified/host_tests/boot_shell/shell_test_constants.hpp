@@ -1,13 +1,15 @@
-// uses-cert: stamp-file GOLD B72F-DFF5-5256-0E89
+// uses-cert: stamp-file GOLD 828F-A660-9AB9-82C8
 /// @file
 /// Constants used only by the boot-shell host tests: byte patterns, image
 /// offsets and the ESP-IDF error codes the fakes return.
 #pragma once
 
+#include <array>
 #include <cstddef>
 #include <cstdint>
 
 #include "boot/slot_info.hpp"
+#include "core/ids.hpp"
 #include "core/quantity.hpp"
 
 namespace boot_shell_test {
@@ -71,6 +73,18 @@ constexpr boot::SlotNumber kMissingSlot{kOutOfRangeSlot};
 /// A count value that differs from the defaults, read back in the tests.
 constexpr std::uint8_t kStoredCount = 3;
 
+/// Digest of the image that runs in the history tests.
+constexpr core::Sha256Digest kImageDigest{
+    std::array<std::uint8_t, core::Sha256Tag::kLength>{0x1A}};
+
+/// Digest of the image an update installs.
+constexpr core::Sha256Digest kNewImageDigest{
+    std::array<std::uint8_t, core::Sha256Tag::kLength>{0x2B}};
+
+/// NVS entries of the counter and of its image, as the fake names them.
+constexpr char kStoredCountEntry[] = "boot_guard/abn";
+constexpr char kStoredImageEntry[] = "boot_guard/abn_img";
+
 /// Image state the OTA API reports for a new, never booted image.
 constexpr std::int32_t kEspOtaImgNew = 0;
 
@@ -88,6 +102,10 @@ constexpr std::int32_t kEspOtaImgAborted = 4;
 
 /// Image state the OTA API reports when the state is undefined (0xFFFFFFFF).
 constexpr std::int32_t kEspOtaImgUndefined = -1;
+
+/// Chip reset codes of a software restart and of a panic.
+constexpr std::int32_t kChipSoftwareReset = 3;
+constexpr std::int32_t kChipPanicReset = 4;
 
 /// Chip reset code that the table does not define.
 constexpr std::int32_t kUnknownChipCode = 42;

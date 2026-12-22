@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8294-18DF-EED5-EB3D
+// uses-cert: stamp-file GOLD 69F6-6650-64B9-730A
 /// @file
 /// Decision of the boot loop guard on each boot and clearing on stability.
 
@@ -93,14 +93,12 @@ void BootLoopGuard::recordFailedBoot() noexcept
 }
 
 /// The safe image was needed and could not be had: it is asked for again,
-/// except after a restart asked by software, which is how an update or a
-/// command gets its trial. The count stays until a stable boot clears it.
-// uses-cert: stamp GOLD A3BF-2478-D7D5-13AB
+/// whatever the reset. The count stays until a stable boot clears it, or
+/// until another image runs, which the history counts from zero.
+// uses-cert: stamp GOLD 2DE8-06BE-FD35-1B11
 void BootLoopGuard::decideHeldBoot(std::uint8_t count) noexcept
 {
-    if (history_.lastReset() != ResetKind::Software) {
-        action_ = GuardAction::GoToSafe;
-    }
+    action_ = GuardAction::GoToSafe;
     storeCount(count);
 }
 

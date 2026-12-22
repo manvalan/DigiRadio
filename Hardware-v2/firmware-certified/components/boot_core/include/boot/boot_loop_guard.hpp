@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BA38-B6B1-134C-7707
+// uses-cert: stamp-file GOLD 19D9-CCB7-A9DF-3DB0
 /// @file
 /// Guard that sends a boot looping on faults to the safe image.
 #pragma once
@@ -15,13 +15,14 @@ enum class GuardAction { ContinueBoot, GoToSafe };
 
 /// Counts abnormal resets in a row and decides whether this boot must go to
 /// the safe image. A count stored at the limit is held: it sends every later
-/// boot to the safe image again, except one asked by software (an update or
-/// a command), which gets one trial. recordBoot() runs once per boot, before
-/// any other initialisation, and stores the counter on every boot: a boot
-/// whose write succeeded is the proof that the history works. The count is
-/// cleared only by onStable(), so a boot that resets by software or power-on
-/// neither adds to it nor clears it.
-// uses-cert: stamp GOLD A191-2BAD-668E-3363
+/// boot of the same image to the safe image again, a restart asked by
+/// software included. The history counts another image (an update) from
+/// zero. recordBoot() runs once per boot, before any other initialisation,
+/// and stores the counter on every boot: a boot whose write succeeded is the
+/// proof that the history works. The count is cleared only by onStable(), so
+/// a boot that resets by software or power-on neither adds to it nor clears
+/// it.
+// uses-cert: stamp GOLD 4A64-F86F-4EB6-6AAD
 class BootLoopGuard {
 public:
     /// Binds the guard to the history and to the abnormal resets allowed in

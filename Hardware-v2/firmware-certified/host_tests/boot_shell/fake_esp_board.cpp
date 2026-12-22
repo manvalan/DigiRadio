@@ -1,6 +1,6 @@
-// uses-cert: stamp-file GOLD F236-D620-40FD-159D
+// uses-cert: stamp-file GOLD 5F78-D7FB-0464-04A2
 /// @file
-/// Implementation of the reset, GPIO and restart fakes of the boot tests.
+/// Implementation of the app, reset, GPIO and restart fakes of the boot tests.
 #include "fake_esp_board.hpp"
 
 #include <cstdint>
@@ -10,6 +10,18 @@
 #include "boot_shell/esp_result.hpp"
 
 namespace boot_shell_test {
+
+// uses-cert: stamp GOLD AB3B-DA0E-FB32-D110
+void FakeEspAppApi::setImageDigest(const core::Sha256Digest& digest) noexcept
+{
+    digest_ = digest;
+}
+
+// uses-cert: stamp GOLD 5090-39C7-8B22-49BC
+core::Sha256Digest FakeEspAppApi::runningImageDigest() const
+{
+    return digest_;
+}
 
 // uses-cert: stamp GOLD BB0F-4221-FCFE-A879
 void FakeEspResetApi::setCauseCode(boot_shell::EspCode code) noexcept

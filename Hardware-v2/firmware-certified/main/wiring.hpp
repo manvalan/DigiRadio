@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD ADF2-80E4-8E3C-483D
+// uses-cert: stamp-file GOLD 2861-E2A1-DFD5-09C7
 /// @file
 /// Composition root of the boot path: the ESP-IDF seams, the boot classes and
 /// the order in which they are wired. Each group is built from the groups
@@ -44,6 +44,7 @@
 #include "boot_shell/health_bridge.hpp"
 #include "boot_shell/health_probe.hpp"
 #include "boot_shell/http_server.hpp"
+#include "boot_shell/idf_app_api.hpp"
 #include "boot_shell/idf_boot_button.hpp"
 #include "boot_shell/idf_boot_control.hpp"
 #include "boot_shell/idf_boot_state_query.hpp"
@@ -78,8 +79,9 @@ namespace firmware {
 
 struct Foundations;
 
-/// ESP-IDF seams of the storage: OTA partitions, NVS, reset cause, restart.
-// uses-cert: stamp GOLD B601-C11E-ABFA-A24F
+/// ESP-IDF seams of the storage: OTA partitions, NVS, reset cause, restart,
+/// running app.
+// uses-cert: stamp GOLD 7370-DADA-D5C4-792C
 struct StorageSeams {
     /// OTA partition calls.
     boot_shell::IdfOtaApi ota;
@@ -87,6 +89,8 @@ struct StorageSeams {
     boot_shell::IdfNvsApi nvs;
     /// Reset cause of the chip.
     boot_shell::IdfResetApi reset;
+    /// Description of the running app.
+    boot_shell::IdfAppApi app;
     /// Restart of the chip.
     boot_shell::IdfRestartApi restart;
 };
@@ -119,7 +123,7 @@ struct TimeSeams {
 
 /// Flash-backed state of the boot: slots, boot control, OTA sink, reset
 /// history with its guard, safe credentials and the BOOT button.
-// uses-cert: stamp GOLD FED8-B136-7641-0039
+// uses-cert: stamp GOLD DFCE-93F6-9E26-6180
 struct Persistence {
     /// Builds the state over the storage and radio seams.
     Persistence(StorageSeams& storage, RadioSeams& radio);

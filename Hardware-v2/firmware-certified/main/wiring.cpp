@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C1CB-727D-23C5-09FD
+// uses-cert: stamp-file GOLD A3F3-125B-5E8E-4A49
 /// @file
 /// Construction of the boot path groups, in dependency order, and the start
 /// of the boot once every group exists.
@@ -95,12 +95,12 @@ boot::HealthSections healthSections(const Bluetooth& bluetooth,
 }  // namespace
 
 /// The state is built from the seams it reads and writes through.
-// uses-cert: stamp GOLD 0F81-8B87-0692-0F18
+// uses-cert: stamp GOLD 62C5-F631-860A-9BFC
 Persistence::Persistence(StorageSeams& storage, RadioSeams& radio)
     : table(storage.ota),
       control(storage.ota, storage.restart),
       sink(storage.ota, table),
-      history(storage.reset, storage.nvs),
+      history(storage.reset, storage.nvs, storage.app),
       guard(history, boot::kMaxAbnormalResets),
       credentials(storage.nvs),
       button(radio.gpio)

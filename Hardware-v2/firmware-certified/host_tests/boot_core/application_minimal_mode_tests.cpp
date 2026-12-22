@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 285B-6DBF-D088-D588
+// uses-cert: stamp-file GOLD 5FB5-588B-E20A-D3ED
 /// @file
 /// Host tests of the minimal mode: the safe image is needed and cannot be
 /// had, so the board stays up, confirms nothing and never restarts by itself.
@@ -138,21 +138,16 @@ TEST_F(MinimalModeTest, LaterBootsStayMinimal)
     }
 }
 
-/// A restart asked by an update or a command gets one trial of the image,
-/// whose confirmation clears the count.
-// uses-cert: stamp GOLD 7E5E-8AD5-1234-FF62
-TEST_F(MinimalModeTest, CommandedRestartGetsATrial)
+/// A restart asked by a command does not free the image that was held: only
+/// an update, which is another image, gets a new trial.
+// uses-cert: stamp GOLD 67D6-318E-3277-FAA0
+TEST_F(MinimalModeTest, CommandedRestartStaysMinimal)
 {
     reachTheLimit();
     static_cast<void>(application().startOrder());
     history_.setLastReset(boot::ResetKind::Software);
-    auto app = application();
-    const auto outcome = app.startOrder();
-    ASSERT_TRUE(outcome.has_value());
-    EXPECT_EQ(*outcome, boot::StartOutcome::Continued);
-    static_cast<void>(app.confirmTick(at(boot::kStabilityWindow)));
-    EXPECT_EQ(log_.countOf("control.confirm"), 1U);
-    EXPECT_EQ(history_.abnormalCount().value(), 0);
+    expectMinimal(application().startOrder());
+    EXPECT_EQ(history_.abnormalCount().value(), boot::kMaxAbnormalResets);
 }
 
 /// Server and safe image both failing below the limit: a restart is asked,
