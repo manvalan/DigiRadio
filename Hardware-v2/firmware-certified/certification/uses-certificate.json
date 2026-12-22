@@ -22,7 +22,7 @@
   "level": "gold",
   "summary": {
     "module": {
-      "gold": 2299
+      "gold": 2301
     },
     "class": {
       "gold": 2396
@@ -32961,6 +32961,31 @@
     },
     {
       "kind": "module",
+      "name": "components/boot_shell/include/boot_shell/passphrase_failure.hpp",
+      "path": "components/boot_shell/include/boot_shell/passphrase_failure.hpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        13
+      ],
+      "sha256": "4fc630b7c6fe1594f7df11a11277b08ccf8eae71bac641d5662818cb1a11741d",
+      "metrics": {
+        "length_lines": 13,
+        "max_line_width": 71,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "8773-A959-C10C-594E",
+      "children": []
+    },
+    {
+      "kind": "module",
       "name": "components/boot_shell/include/boot_shell/periodic_task.hpp",
       "path": "components/boot_shell/include/boot_shell/periodic_task.hpp",
       "language": "cpp",
@@ -39846,7 +39871,7 @@
       "language": "cpp",
       "lines": [
         2,
-        163
+        167
       ],
       "sha256": "759d7d0c89c082cb613dc6c2033dbed6892dbc4f48fc0f0c2f3f2b350559086a",
       "metrics": {
@@ -39904,8 +39929,8 @@
           "path": "components/boot_shell/src/idf_wifi_api.cpp",
           "language": "cpp",
           "lines": [
-            49,
-            62
+            50,
+            63
           ],
           "sha256": "68bb993be1060016f211852fe08a0864324e82b9a16eee739261b57d3c19b133",
           "metrics": {
@@ -39939,8 +39964,8 @@
           "path": "components/boot_shell/src/idf_wifi_api.cpp",
           "language": "cpp",
           "lines": [
-            65,
-            69
+            67,
+            71
           ],
           "sha256": "99798bb50cfecdb0d22c16c309697d4046dfe35e63247917e7fbb849240345ed",
           "metrics": {
@@ -39974,8 +39999,8 @@
           "path": "components/boot_shell/src/idf_wifi_api.cpp",
           "language": "cpp",
           "lines": [
-            73,
-            82
+            76,
+            85
           ],
           "sha256": "529bc7013a143b2b29e18a8dae6168f84daa83ab610a9f8d3cef20b61dfec911",
           "metrics": {
@@ -40009,8 +40034,8 @@
           "path": "components/boot_shell/src/idf_wifi_api.cpp",
           "language": "cpp",
           "lines": [
-            85,
-            91
+            89,
+            95
           ],
           "sha256": "939a1e2ae7c3cb1d6ebbbe5e607c5307390eb2dfd55785605dcd52b472f62f6d",
           "metrics": {
@@ -40044,8 +40069,8 @@
           "path": "components/boot_shell/src/idf_wifi_api.cpp",
           "language": "cpp",
           "lines": [
-            97,
-            109
+            101,
+            113
           ],
           "sha256": "54d4c3a6f8c2d94fff614d2a7d14cfe9c523a482cf8b48b6c654952763579363",
           "metrics": {
@@ -40079,8 +40104,8 @@
           "path": "components/boot_shell/src/idf_wifi_api.cpp",
           "language": "cpp",
           "lines": [
-            114,
-            161
+            118,
+            165
           ],
           "sha256": "2bc83097dfe0c28cdbf86d25970ee9eff7415484c04e9f911db996be2feacc5d",
           "metrics": {
@@ -40098,8 +40123,8 @@
               "path": "components/boot_shell/src/idf_wifi_api.cpp",
               "language": "cpp",
               "lines": [
-                114,
-                117
+                118,
+                121
               ],
               "sha256": "72f236e405eb04743a2919b46c89acfe10331722d1eea36b04e57252f5997f33",
               "metrics": {
@@ -40133,8 +40158,8 @@
               "path": "components/boot_shell/src/idf_wifi_api.cpp",
               "language": "cpp",
               "lines": [
-                120,
-                123
+                124,
+                127
               ],
               "sha256": "31bf54827c747badc829169c9355f5fc764170b7bf87a43db20f2a5eaef8abce",
               "metrics": {
@@ -40168,8 +40193,8 @@
               "path": "components/boot_shell/src/idf_wifi_api.cpp",
               "language": "cpp",
               "lines": [
-                126,
-                137
+                130,
+                141
               ],
               "sha256": "e0d0eadaf6f6c90388411475a24c28cd6a87f0ba00d839809ac2bb2f43095757",
               "metrics": {
@@ -40203,8 +40228,8 @@
               "path": "components/boot_shell/src/idf_wifi_api.cpp",
               "language": "cpp",
               "lines": [
-                140,
-                146
+                144,
+                150
               ],
               "sha256": "99105b86509c250103d49e9d40b3d268ab18383ea6ad7558d8771e80362859e4",
               "metrics": {
@@ -40238,8 +40263,8 @@
               "path": "components/boot_shell/src/idf_wifi_api.cpp",
               "language": "cpp",
               "lines": [
-                149,
-                161
+                153,
+                165
               ],
               "sha256": "529c6ea0f7b99107a70077abc13669d6599b29c0d5768322b29aba573a787a1c",
               "metrics": {
@@ -41483,6 +41508,67 @@
     },
     {
       "kind": "module",
+      "name": "components/boot_shell/src/passphrase_failure.cpp",
+      "path": "components/boot_shell/src/passphrase_failure.cpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        21
+      ],
+      "sha256": "a183a2f9d223152c78d2b19449a13bcf4bd7aadd5fd4cf29c715ad75afd62f6d",
+      "metrics": {
+        "length_lines": 21,
+        "max_line_width": 68,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "028B-7DA6-F7F6-ED22",
+      "children": [
+        {
+          "kind": "function",
+          "name": "boot_shell::passphraseFailure",
+          "path": "components/boot_shell/src/passphrase_failure.cpp",
+          "language": "cpp",
+          "lines": [
+            10,
+            19
+          ],
+          "sha256": "4e70e17c45636162509982a8d3525b3e8973bf350d3788ea20450dfbfb403e3c",
+          "metrics": {
+            "cyclomatic_complexity": 3,
+            "parameter_count": 1,
+            "length_lines": 10,
+            "max_line_width": 56,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 3,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "039B-1281-37EC-4B84",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "components/boot_shell/src/periodic_task.cpp",
       "path": "components/boot_shell/src/periodic_task.cpp",
       "language": "cpp",
@@ -41888,11 +41974,11 @@
       "language": "cpp",
       "lines": [
         2,
-        107
+        95
       ],
-      "sha256": "a81a0e48ee5f4b5f127ad0cb3837fc4e0d5990f53e3b448eca0a74dfd86a8e2d",
+      "sha256": "d71ec784b0ba721611222b1b16e5f0e6b998058041019f074ebbd3fe22e2c46a",
       "metrics": {
-        "length_lines": 99,
+        "length_lines": 88,
         "max_line_width": 78,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -41903,7 +41989,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "F3AF-AF07-D8E5-CDFF",
+      "stamp": "FA8A-78C4-C7E7-FBF4",
       "children": [
         {
           "kind": "class",
@@ -41911,8 +41997,8 @@
           "path": "components/boot_shell/src/safe_wifi_credentials.cpp",
           "language": "cpp",
           "lines": [
-            26,
-            41
+            27,
+            42
           ],
           "sha256": "2beb7de0f1eae94346ebb5b1c1ee8d5b7aa3fcd06f658a28a3d6546580dab1aa",
           "metrics": {
@@ -41936,8 +42022,8 @@
               "path": "components/boot_shell/src/safe_wifi_credentials.cpp",
               "language": "cpp",
               "lines": [
-                36,
-                40
+                37,
+                41
               ],
               "sha256": "e36ac11a39e987c42c49b8eae8b2ff9870a6378f76aa32670cd3cac435a865f9",
               "metrics": {
@@ -41973,8 +42059,8 @@
           "path": "components/boot_shell/src/safe_wifi_credentials.cpp",
           "language": "cpp",
           "lines": [
-            45,
-            48
+            46,
+            49
           ],
           "sha256": "0fa63a4c5262eecbbb2daabf669bc91681e04451b147c3ab68904b70b385537b",
           "metrics": {
@@ -42008,8 +42094,8 @@
           "path": "components/boot_shell/src/safe_wifi_credentials.cpp",
           "language": "cpp",
           "lines": [
-            52,
-            61
+            53,
+            62
           ],
           "sha256": "6f8b4a8f95ed92ad452be3b662e9372c69dbbfca60e0f78beedaa141a011542b",
           "metrics": {
@@ -42038,48 +42124,13 @@
           "children": []
         },
         {
-          "kind": "function",
-          "name": "boot_shell::passphraseFailure",
-          "path": "components/boot_shell/src/safe_wifi_credentials.cpp",
-          "language": "cpp",
-          "lines": [
-            65,
-            74
-          ],
-          "sha256": "4e70e17c45636162509982a8d3525b3e8973bf350d3788ea20450dfbfb403e3c",
-          "metrics": {
-            "cyclomatic_complexity": 3,
-            "parameter_count": 1,
-            "length_lines": 10,
-            "max_line_width": 56,
-            "generic_name": false,
-            "swallowed_errors": 0,
-            "magic_numbers": 0,
-            "max_nesting": 1,
-            "return_count": 3,
-            "boolean_parameters": 0,
-            "activated_objects": 1,
-            "global_statements": 0,
-            "mixes_command_and_query": false,
-            "has_docstring": true,
-            "is_public": false,
-            "duplicate_count": 0
-          },
-          "violations": [],
-          "score": 100,
-          "level": "gold",
-          "certified": true,
-          "stamp": "7334-B3DB-EE1B-A8C4",
-          "children": []
-        },
-        {
           "kind": "class",
           "name": "boot_shell::SafeWifiCredentials",
           "path": "components/boot_shell/src/safe_wifi_credentials.cpp",
           "language": "cpp",
           "lines": [
-            79,
-            105
+            67,
+            93
           ],
           "sha256": "5bd039bdba081783918d517939a0fb73a544ae3a1e31e870335a3b7222a6f7e7",
           "metrics": {
@@ -42097,8 +42148,8 @@
               "path": "components/boot_shell/src/safe_wifi_credentials.cpp",
               "language": "cpp",
               "lines": [
-                79,
-                82
+                67,
+                70
               ],
               "sha256": "35f43c249e59e11fea5f650e7d698d2a8033183d05461afa93d1957836633250",
               "metrics": {
@@ -42132,8 +42183,8 @@
               "path": "components/boot_shell/src/safe_wifi_credentials.cpp",
               "language": "cpp",
               "lines": [
-                86,
-                105
+                74,
+                93
               ],
               "sha256": "91c14d78ed8fe586e72cecee26d09e2583e5dbcab40900a65ca88e3045f925b8",
               "metrics": {
@@ -451297,5 +451348,5 @@
       ]
     }
   ],
-  "certificate_id": "3BA2-AC28-517C-5564"
+  "certificate_id": "E863-7607-A35E-141E"
 }

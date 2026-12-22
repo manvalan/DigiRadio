@@ -294,6 +294,7 @@ add_library(boot_shell_logic
   ../components/boot_shell/src/idf_boot_button.cpp
   ../components/boot_shell/src/nvs_read_only_session.cpp
   ../components/boot_shell/src/safe_wifi_credentials.cpp
+  ../components/boot_shell/src/passphrase_failure.cpp
   ../components/boot_shell/src/nvs_blob_store.cpp
   ../components/boot_shell/src/nvs_wifi_prod_store.cpp
   ../components/boot_shell/src/wifi_station.cpp

@@ -24,6 +24,7 @@ idf_component_register(
         "src/idf_http_exchange.cpp"
         "src/nvs_read_only_session.cpp"
         "src/safe_wifi_credentials.cpp"
+        "src/passphrase_failure.cpp"
         "src/nvs_blob_store.cpp"
         "src/nvs_wifi_prod_store.cpp"
         "src/wifi_station.cpp"
