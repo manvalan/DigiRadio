@@ -1146,7 +1146,9 @@ add_test(NAME station_list_tests COMMAND station_list_tests)
 add_library(svc_playback
   ../components/services/src/playback_state.cpp
   ../components/services/src/playback_codec.cpp
-  ../components/services/src/playback_memory.cpp)
+  ../components/services/src/playback_memory.cpp
+  ../components/services/src/last_station_memory.cpp
+  ../components/services/src/playback_resume.cpp)
 target_include_directories(svc_playback PUBLIC ../components/services/include)
 target_link_libraries(svc_playback PUBLIC svc_stations ble_maint)
 
@@ -1164,6 +1166,27 @@ add_executable(playback_memory_tests services/playback_memory_tests.cpp)
 target_link_libraries(playback_memory_tests PRIVATE svc_playback
   GTest::gtest_main)
 add_test(NAME playback_memory_tests COMMAND playback_memory_tests)
+
+add_executable(last_station_memory_tests
+  services/last_station_memory_tests.cpp)
+target_link_libraries(last_station_memory_tests PRIVATE svc_playback
+  GTest::gtest_main)
+add_test(NAME last_station_memory_tests COMMAND last_station_memory_tests)
+
+add_executable(playback_resume_tests services/playback_resume_tests.cpp)
+target_link_libraries(playback_resume_tests PRIVATE svc_playback
+  GTest::gtest_main)
+add_test(NAME playback_resume_tests COMMAND playback_resume_tests)
+
+add_executable(locked_playback_memory_tests
+  services_shell/locked_playback_memory_tests.cpp
+  ../components/services_shell/src/locked_playback_memory.cpp)
+target_include_directories(locked_playback_memory_tests PRIVATE
+  ../components/services_shell/include)
+target_link_libraries(locked_playback_memory_tests PRIVATE svc_playback
+  GTest::gtest_main)
+add_test(NAME locked_playback_memory_tests
+  COMMAND locked_playback_memory_tests)
 
 # Source selection (10.7).
 add_library(svc_source

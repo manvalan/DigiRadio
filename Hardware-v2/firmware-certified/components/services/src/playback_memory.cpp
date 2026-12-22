@@ -1,10 +1,11 @@
-// uses-cert: stamp-file GOLD 79FD-E745-E17B-A7EB
+// uses-cert: stamp-file GOLD B876-06F8-216A-E68C
 /// @file
-/// Delayed writing of the playback state.
+/// Loading and delayed writing of the playback state.
 
 #include "svc/playback_memory.hpp"
 
 #include <cstdint>
+#include <expected>
 #include <optional>
 #include <vector>
 
@@ -16,61 +17,143 @@ namespace svc {
 
 namespace {
 
-/// The state held by the stored bytes, or the defaults.
-// uses-cert: stamp GOLD 0C66-92EE-86AA-6158
-PlaybackState stateFrom(const std::optional<std::vector<std::uint8_t>>& stored)
+/// Why a value the store could not give is lost.
+// uses-cert: stamp GOLD A45E-2E8C-4902-9585
+PlaybackLoadError lossOf(StoreError error)
 {
-    if (!stored) {
-        return PlaybackState::defaults();
+    return error == StoreError::TooLarge ? PlaybackLoadError::Corrupt
+                                         : PlaybackLoadError::ReadFailed;
+}
+
+/// Why bytes the codec refused are lost.
+// uses-cert: stamp GOLD B81F-E84E-6323-6EB2
+PlaybackLoadError lossOf(PlaybackDecodeError error)
+{
+    return error == PlaybackDecodeError::UnknownVersion
+               ? PlaybackLoadError::UnknownVersion
+               : PlaybackLoadError::Corrupt;
+}
+
+/// The condition reported for a loss.
+// uses-cert: stamp GOLD 4A1F-692B-877C-240B
+PlaybackLoad conditionOf(PlaybackLoadError error)
+{
+    switch (error) {
+    case PlaybackLoadError::ReadFailed:
+        return PlaybackLoad::ReadFailed;
+    case PlaybackLoadError::UnknownVersion:
+        return PlaybackLoad::UnknownVersion;
+    case PlaybackLoadError::Corrupt:
+        break;
     }
-    return PlaybackCodec::decode(*stored).value_or(PlaybackState::defaults());
+    return PlaybackLoad::Corrupt;
 }
 
 }  // namespace
 
-// uses-cert: stamp GOLD DC0E-3783-5A76-1362
-PlaybackMemory::PlaybackMemory(IPlaybackSink& sink)
-    : sink_(sink), current_(PlaybackState::defaults())
+// uses-cert: stamp GOLD CBE9-07F0-B79E-AC3E
+PlaybackMemory::PlaybackMemory(IKeyValueStore& store)
+    : store_(store), current_(PlaybackState::defaults())
 {
 }
 
-// uses-cert: stamp GOLD 53D0-0BA6-1ECE-3826
-void PlaybackMemory::restore(
+// uses-cert: stamp GOLD F3A5-8BE0-E479-99B0
+std::expected<void, PlaybackLoadError> PlaybackMemory::load()
+{
+    current_ = PlaybackState::defaults();
+    dirtySinceMs_.reset();
+    const auto stored = store_.read(kPlaybackKey);
+    if (!stored) {
+        return refuse(lossOf(stored.error()));
+    }
+    return adopt(*stored);
+}
+
+// uses-cert: stamp GOLD 1CD4-A5D3-4FC5-7497
+std::expected<void, PlaybackLoadError> PlaybackMemory::adopt(
     const std::optional<std::vector<std::uint8_t>>& stored)
 {
-    current_ = stateFrom(stored).atStartupVolume();
-    unsavedSinceMs_.reset();
-}
-
-// uses-cert: stamp GOLD 521A-1295-CEFF-F700
-void PlaybackMemory::change(const PlaybackState& state, std::uint32_t nowMs)
-{
-    if (state == current_) {
-        return;
+    if (!stored) {
+        status_.load = PlaybackLoad::Empty;
+        return {};
     }
-    current_ = state;
-    unsavedSinceMs_ = nowMs;
+    const auto state = PlaybackCodec::decode(*stored);
+    if (!state) {
+        return refuse(lossOf(state.error()));
+    }
+    current_ = state->atStartupVolume();
+    status_.load = PlaybackLoad::Loaded;
+    return {};
 }
 
-// uses-cert: stamp GOLD ADB6-521F-0B0C-E7DC
-void PlaybackMemory::tick(std::uint32_t nowMs)
+// uses-cert: stamp GOLD 6A4B-CEDE-606B-7693
+std::expected<void, PlaybackLoadError> PlaybackMemory::refuse(
+    PlaybackLoadError error)
+{
+    status_.load = conditionOf(error);
+    return std::unexpected(error);
+}
+
+// uses-cert: stamp GOLD 1630-ACFE-2700-46B4
+std::expected<void, PlaybackError> PlaybackMemory::chooseStation(
+    const TuneTarget& target, std::uint32_t nowMs)
+{
+    return take(current_.withStation(target), nowMs);
+}
+
+// uses-cert: stamp GOLD 1EC1-C505-B217-2744
+std::expected<void, PlaybackError> PlaybackMemory::chooseVolume(
+    int volumeDb, std::uint32_t nowMs)
+{
+    return take(current_.withVolume(volumeDb), nowMs);
+}
+
+// uses-cert: stamp GOLD 6453-A003-1848-DD3C
+std::expected<void, PlaybackError> PlaybackMemory::chooseSource(
+    AudioSource source, std::uint32_t nowMs)
+{
+    return take(current_.withSource(source), nowMs);
+}
+
+// uses-cert: stamp GOLD D9A4-9B3C-37FC-6F33
+std::expected<void, PlaybackError> PlaybackMemory::take(
+    const std::expected<PlaybackState, PlaybackDecodeError>& next,
+    std::uint32_t nowMs)
+{
+    if (!next) {
+        return std::unexpected(PlaybackError::OutOfRange);
+    }
+    if (*next != current_) {
+        current_ = *next;
+        dirtySinceMs_ = nowMs;
+    }
+    return {};
+}
+
+// uses-cert: stamp GOLD 64F6-FFF2-A24B-D048
+std::expected<void, StoreError> PlaybackMemory::tick(
+    std::uint32_t nowMs)
 {
     // Unsigned subtraction stays right when the counter wraps.
-    if (!unsavedSinceMs_ ||
-        nowMs - *unsavedSinceMs_ < kPlaybackWriteDelayMs) {
-        return;
+    if (!dirtySinceMs_ || nowMs - *dirtySinceMs_ < kPlaybackWriteDelayMs) {
+        return {};
     }
-    if (!sink_.write(PlaybackCodec::encode(current_))) {
-        unsavedSinceMs_ = nowMs;
-        return;
+    const auto written =
+        store_.write(kPlaybackKey, PlaybackCodec::encode(current_));
+    if (!written) {
+        dirtySinceMs_ = nowMs;
+        status_.write = PlaybackWrite::Failed;
+        return std::unexpected(written.error());
     }
-    unsavedSinceMs_.reset();
+    dirtySinceMs_.reset();
+    status_.write = PlaybackWrite::Written;
+    return {};
 }
 
-// uses-cert: stamp GOLD A792-502B-5C8F-E1EC
-const PlaybackState& PlaybackMemory::current() const noexcept
-{
-    return current_;
-}
+// uses-cert: stamp GOLD 8881-9C47-937A-BC6D
+PlaybackState PlaybackMemory::current() const { return current_; }
+
+// uses-cert: stamp GOLD 90EB-D4E9-DBEC-9792
+PlaybackStatus PlaybackMemory::status() const { return status_; }
 
 }  // namespace svc
