@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B822-FD29-0758-75A3
+// uses-cert: stamp-file GOLD 6708-2CA8-7CC0-8755
 /// @file
 /// The Bluetooth rows of the ApiServer over the fake HTTP seam.
 #include <gtest/gtest.h>
@@ -22,7 +22,7 @@ using net_shell_test::LongSide;
 using net_shell_test::RealEndpoints;
 
 /// The server over every real endpoint and its fake port.
-// uses-cert: stamp GOLD 357E-D02D-29AC-152A
+// uses-cert: stamp GOLD DD01-58EC-B748-F8D4
 class BluetoothServerTest : public ::testing::Test {
 protected:
     FakeEspHttpApi http_;
@@ -30,7 +30,8 @@ protected:
     LongSide long_;
     net_shell::ApiServer server_{
         http_, endpoints_.all(),
-        long_.parts(endpoints_.extended.wifi.scan, endpoints_.radioLong())};
+        long_.parts(endpoints_.extended.wifi.scan, endpoints_.radioLong(),
+                    endpoints_.audio.bluetooth.longs.all())};
 };
 
 }  // namespace
@@ -68,4 +69,25 @@ TEST_F(BluetoothServerTest, TheBluetoothChangesAreServedUnderTheLegacyPaths)
     EXPECT_EQ(endpoints_.audio.bluetooth.fakes.control.writes,
               net_shell_test::kBtControlChanges);
     EXPECT_EQ(endpoints_.audio.bluetooth.fakes.store.writes, 2U);
+}
+
+// uses-cert: stamp GOLD 98D1-9648-5162-3532
+TEST_F(BluetoothServerTest, TheLongOperationsRunOnTheWorker)
+{
+    ASSERT_TRUE(server_.start().has_value());
+
+    for (const net_shell_test::Sent& sent :
+         net_shell_test::kBtLongOperations) {
+        FakeHttpExchange exchange{std::string(sent.body)};
+        static_cast<void>(
+            http_.deliver(sent.method, sent.path, exchange));
+    }
+
+    EXPECT_EQ(long_.worker.works, net_shell_test::kBtLongOperations.size());
+    ASSERT_EQ(long_.deferring.held.size(),
+              net_shell_test::kBtLongOperations.size());
+    for (const auto& held : long_.deferring.held) {
+        ASSERT_TRUE(held.answer.has_value());
+        EXPECT_EQ(held.answer->status, boot::HttpStatus::Ok);
+    }
 }

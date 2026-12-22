@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6B57-F3C0-5F67-D1C9
+// uses-cert: stamp-file GOLD 7759-98CA-4A78-C61A
 /// @file
 /// The routes of the application API: path, method and the command each one
 /// needs. The static checks keep a GET from ever changing state.
@@ -209,6 +209,16 @@ constexpr std::array<ApiRoute, kLongRouteCount> kLongRoutes{{
      commands::CommandId::RadioCalibrate},
     {kTunerXtalCalibratePath, boot::HttpMethod::Post,
      commands::CommandId::RadioCalibrate},
+    {kBtEnablePath, boot::HttpMethod::Post,
+     commands::CommandId::BluetoothControl},
+    {kBtDisablePath, boot::HttpMethod::Post,
+     commands::CommandId::BluetoothControl},
+    {kBtScanPath, boot::HttpMethod::Post,
+     commands::CommandId::BluetoothControl},
+    {kBtConnectPath, boot::HttpMethod::Post,
+     commands::CommandId::BluetoothControl},
+    {kBtReconnectPath, boot::HttpMethod::Post,
+     commands::CommandId::BluetoothControl},
 }};
 
 /// The rows of the tables, one table after the other.

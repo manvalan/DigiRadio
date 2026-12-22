@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D30E-D789-ADC8-3CEB
+// uses-cert: stamp-file GOLD C11D-E19B-6A2E-AD52
 /// @file
 /// One endpoint route per table row, registered in table order.
 
@@ -134,13 +134,15 @@ using LongEndpoints =
     std::array<api::ILongEndpoint*, api::kLongRouteCount>;
 
 /// Puts the long endpoints in the order of the table rows.
-// uses-cert: stamp GOLD 7EFF-25FB-9A4E-75BE
+// uses-cert: stamp GOLD 017F-9F97-984C-1B88
 LongEndpoints inLongRowOrder(const LongApiParts& parts)
 {
     const RadioLongEndpoints& radio = parts.radio;
-    return {&parts.wifiScan, &radio.seek, &radio.stationScan,
-            &radio.bandScan,   &radio.xtalMeasure,
-            &radio.xtalCalibrate};
+    const BluetoothLongEndpoints& module = parts.bluetooth;
+    return {&parts.wifiScan,      &radio.seek,       &radio.stationScan,
+            &radio.bandScan,      &radio.xtalMeasure,
+            &radio.xtalCalibrate, &module.enable,    &module.disable,
+            &module.scan,         &module.connect,   &module.reconnect};
 }
 
 /// Builds the long route of each long row over its endpoint.

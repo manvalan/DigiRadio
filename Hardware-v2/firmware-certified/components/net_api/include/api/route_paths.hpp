@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 852C-EB4B-9C86-9FE7
+// uses-cert: stamp-file GOLD 42E2-DD95-3ED2-89A0
 /// @file
 /// Paths of the application API and the sizes of its route tables.
 #pragma once
@@ -193,6 +193,21 @@ constexpr char kBtDisconnectPath[] = "/api/bluetooth/disconnect";
 /// Reconnection attempts.
 constexpr char kBtAutoReconnectPath[] = "/api/bluetooth/auto-reconnect";
 
+/// Switches the Bluetooth module on.
+constexpr char kBtEnablePath[] = "/api/bluetooth/enable";
+
+/// Switches the Bluetooth module off.
+constexpr char kBtDisablePath[] = "/api/bluetooth/disable";
+
+/// Searches for speakers.
+constexpr char kBtScanPath[] = "/api/bluetooth/scan";
+
+/// Connects to a speaker.
+constexpr char kBtConnectPath[] = "/api/bluetooth/connect";
+
+/// Connects to the saved speaker.
+constexpr char kBtReconnectPath[] = "/api/bluetooth/reconnect";
+
 /// Rows of the tuner routes answered on the server task.
 constexpr std::size_t kTunerRouteCount = 4;
 
@@ -227,7 +242,7 @@ constexpr std::size_t kBluetoothRouteCount = 11;
 constexpr std::size_t kSlideRouteCount = 1;
 
 /// Rows of the routes completed by the long worker.
-constexpr std::size_t kLongRouteCount = 6;
+constexpr std::size_t kLongRouteCount = 11;
 
 /// Rows answered on the server task.
 constexpr std::size_t kEndpointRouteCount =

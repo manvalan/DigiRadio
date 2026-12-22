@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C568-60CC-3F24-D93A
+// uses-cert: stamp-file GOLD A9B5-2BE0-EF70-7E6F
 /// @file
 /// Member names and tokens of the app contract, taken from the legacy
 /// firmware.
@@ -229,6 +229,8 @@ constexpr std::string_view kConfigured = "configured";
 constexpr std::string_view kCodec = "codec";
 constexpr std::string_view kCodecMask = "codec_mask";
 constexpr std::string_view kTimes = "times";
+constexpr std::string_view kSeconds = "seconds";
+constexpr std::string_view kSave = "save";
 
 }  // namespace api::keys
 
@@ -414,5 +416,11 @@ constexpr std::string_view kPairingOpen = "pairing";
 constexpr std::string_view kIdle = "idle";
 constexpr std::string_view kDisconnected = "disconnected";
 constexpr std::string_view kCleared = "cleared";
+constexpr std::string_view kEnabledModule = "enabled";
+constexpr std::string_view kDisabledModule = "disabled";
+constexpr std::string_view kConnectedSpeaker = "connected";
+
+/// Reason of a speaker address that cannot be read.
+constexpr std::string_view kInvalidMac = "invalid_mac";
 
 }  // namespace api::tokens

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A0E1-5635-E4DA-231B
+// uses-cert: stamp-file GOLD 2E3B-57FF-B6A2-CCE0
 /// @file
 /// Every real endpoint of net_api over its fake port, as the ApiServer tests
 /// compose them.
@@ -449,17 +449,18 @@ struct ExtendedSide {
 };
 
 /// The worker and the holding seam behind the long routes.
-// uses-cert: stamp GOLD 7198-E3B1-DD91-68CD
+// uses-cert: stamp GOLD 01A3-2523-91A3-BDBA
 struct LongSide {
     net_shell_test::InlineWorker worker;
     net_shell_test::FakeDeferringApi deferring;
 
-    // uses-cert: stamp GOLD C479-4EF3-73F9-3778
+    // uses-cert: stamp GOLD E4E1-98DD-ADFD-BD86
     net_shell::LongApiParts parts(
         api::ILongEndpoint& wifiScan,
-        const net_shell::RadioLongEndpoints& radio)
+        const net_shell::RadioLongEndpoints& radio,
+        const net_shell::BluetoothLongEndpoints& bluetooth)
     {
-        return {worker, deferring, wifiScan, radio};
+        return {worker, deferring, wifiScan, radio, bluetooth};
     }
 };
 

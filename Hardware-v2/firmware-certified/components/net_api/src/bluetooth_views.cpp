@@ -1,6 +1,6 @@
-// uses-cert: stamp-file GOLD 0396-DD6E-2E26-12F9
+// uses-cert: stamp-file GOLD B330-A6FD-768A-9348
 /// @file
-/// The check of a peer name.
+/// The checks of a peer name and of a scan duration.
 #include <algorithm>
 
 #include "api/bluetooth_views.hpp"
@@ -29,6 +29,17 @@ std::expected<BtPeerName, ApiError> BtPeerName::make(std::string_view text)
         return std::unexpected(ApiError::OutOfRange);
     }
     return BtPeerName(std::string(text));
+}
+
+// uses-cert: stamp GOLD 73AB-6136-E86E-EC58
+std::expected<BtScanDuration, ApiError> BtScanDuration::make(
+    core::Delay<core::s> duration)
+{
+    if (duration < core::Delay<core::s>(kMinBtScanSeconds) ||
+        core::Delay<core::s>(kMaxBtScanSeconds) < duration) {
+        return std::unexpected(ApiError::OutOfRange);
+    }
+    return BtScanDuration(duration);
 }
 
 }  // namespace api

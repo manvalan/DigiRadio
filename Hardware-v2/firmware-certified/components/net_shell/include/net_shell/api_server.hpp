@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D86F-6FB7-83E0-2F3F
+// uses-cert: stamp-file GOLD 79E9-ACE0-6C34-56BA
 /// @file
 /// Registers the application API on the HTTP server of the boot path.
 ///
@@ -262,8 +262,23 @@ struct RadioLongEndpoints {
     api::ILongEndpoint& xtalCalibrate;
 };
 
+/// The long endpoints of the Bluetooth module, all POST.
+// uses-cert: stamp GOLD 30F2-2A84-9329-9169
+struct BluetoothLongEndpoints {
+    /// Switches the module on.
+    api::ILongEndpoint& enable;
+    /// Switches it off.
+    api::ILongEndpoint& disable;
+    /// The search of speakers.
+    api::ILongEndpoint& scan;
+    /// The connection to a speaker.
+    api::ILongEndpoint& connect;
+    /// The connection to the saved speaker.
+    api::ILongEndpoint& reconnect;
+};
+
 /// What the long routes are built of; everything outlives the server.
-// uses-cert: stamp GOLD 7B78-BF2A-5612-077C
+// uses-cert: stamp GOLD BBB3-1C63-6D8C-C425
 struct LongApiParts {
     /// Completes the long operations.
     ILongWorker& worker;
@@ -273,6 +288,8 @@ struct LongApiParts {
     api::ILongEndpoint& wifiScan;
     /// The radio.
     RadioLongEndpoints radio;
+    /// The Bluetooth module.
+    BluetoothLongEndpoints bluetooth;
 };
 
 /// Serves every row of api::kApiRouteTable with its endpoint.

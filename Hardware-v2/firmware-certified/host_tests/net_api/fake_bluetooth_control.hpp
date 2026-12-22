@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 575D-6B32-7BFA-3300
+// uses-cert: stamp-file GOLD 3D9E-69DD-18F1-B8DD
 /// @file
 /// Fake of the port that drives the Bluetooth module.
 #pragma once
@@ -13,8 +13,12 @@
 namespace api_test {
 
 /// What the module was asked.
-// uses-cert: stamp GOLD 687A-2958-484E-D6AB
+// uses-cert: stamp GOLD 54AE-C39E-80E4-EBA9
 struct BtControlCalls {
+    /// Power requests, in order.
+    std::vector<api::BtPower> powers;
+    /// Deadline of every power request.
+    std::vector<core::Delay<core::ms>> deadlines;
     /// Pairing requests, in order.
     std::vector<api::PairingRequest> pairings;
     /// Disconnections asked.
@@ -26,7 +30,7 @@ struct BtControlCalls {
 };
 
 /// A module that records what it was asked.
-// uses-cert: stamp GOLD 57CC-99F8-71C1-8682
+// uses-cert: stamp GOLD D9E9-288D-876F-AC0A
 class FakeBluetoothControl final : public api::IBluetoothControl {
 public:
     /// Failure every call answers, when set.
@@ -35,6 +39,16 @@ public:
     BtControlCalls calls;
     /// How many calls were made.
     std::size_t writes = 0;
+
+    /// Records the switch.
+    // uses-cert: stamp GOLD 4FAF-6B11-BE2C-6568
+    [[nodiscard]] std::expected<void, api::PortFailure> power(
+        api::BtPower target, core::Delay<core::ms> deadline) override
+    {
+        calls.powers.push_back(target);
+        calls.deadlines.push_back(deadline);
+        return outcome();
+    }
 
     /// Records the request.
     // uses-cert: stamp GOLD 2536-0BB1-3925-8407

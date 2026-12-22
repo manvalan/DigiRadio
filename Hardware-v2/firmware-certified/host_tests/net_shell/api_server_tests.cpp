@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD EF49-8A22-C6F6-0CA3
+// uses-cert: stamp-file GOLD DB6E-90B3-993E-CD7D
 /// @file
 /// ApiServer over the fake HTTP seam.
 #include <gtest/gtest.h>
@@ -90,6 +90,11 @@ using net_shell_test::kBassFake;
 using net_shell_test::kBeepFake;
 using net_shell_test::kBtAttemptsFake;
 using net_shell_test::kBtCodecFake;
+using net_shell_test::kBtConnectLong;
+using net_shell_test::kBtOffLong;
+using net_shell_test::kBtOnLong;
+using net_shell_test::kBtReconnectLong;
+using net_shell_test::kBtScanLong;
 using net_shell_test::kBtDisconnectFake;
 using net_shell_test::kBtPairFake;
 using net_shell_test::kBtPairStopFake;
@@ -113,7 +118,7 @@ using net_shell_test::kPresetSaveFake;
 using net_shell_test::kPresetEraseFake;
 using net_shell_test::kPresetDefaultsFake;
 
-// uses-cert: stamp GOLD A62B-7611-19A5-BA7F
+// uses-cert: stamp GOLD 0421-DC01-5F52-9DD4
 class ApiServerTest : public ::testing::Test {
 protected:
     FakeEspHttpApi http_;
@@ -121,7 +126,8 @@ protected:
     LongSide long_;
     net_shell::ApiServer server_{
         http_, endpoints_.all(),
-        long_.parts(endpoints_.extended.wifi.scan, endpoints_.radioLong())};
+        long_.parts(endpoints_.extended.wifi.scan, endpoints_.radioLong(),
+                    endpoints_.audio.bluetooth.longs.all())};
 
     /// Sends one request and returns the status answered, zero for none.
     // uses-cert: stamp GOLD 1181-10AC-55A2-DFE4
@@ -140,7 +146,7 @@ protected:
 };
 
 /// The server over one fake endpoint per endpoint reference.
-// uses-cert: stamp GOLD 9F5F-0DE5-E3D8-4329
+// uses-cert: stamp GOLD 8AC9-ED1C-3AEF-644C
 struct MappingRig {
     FakeEspHttpApi http;
     std::array<FakeEndpoint, kFakeCount> fakes;
@@ -185,7 +191,10 @@ struct MappingRig {
                        {longs[kSeekLong], longs[kStationScanLong],
                         longs[kBandScanLong],
                         longs[kXtalMeasureLong],
-                        longs[kXtalCalibrateLong]})};
+                        longs[kXtalCalibrateLong]},
+                       {longs[kBtOnLong], longs[kBtOffLong],
+                        longs[kBtScanLong], longs[kBtConnectLong],
+                        longs[kBtReconnectLong]})};
 
     /// True when a request of the row reaches the endpoint it belongs to.
     // uses-cert: stamp GOLD 0308-59D7-7601-5861

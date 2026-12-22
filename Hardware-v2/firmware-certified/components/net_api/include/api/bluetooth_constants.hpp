@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 30F6-07A1-70BC-791F
+// uses-cert: stamp-file GOLD 59B1-5776-E894-1E57
 /// @file
 /// Limits and formats of the Bluetooth routes.
 #pragma once
@@ -16,6 +16,15 @@ constexpr std::uint8_t kMaxReconnectAttempts = 15;
 
 /// Highest mask of the codecs the module takes (AT+APTXCFG, six bits).
 constexpr std::uint8_t kMaxCodecMask = 63;
+
+/// Shortest scan of the module, in seconds.
+constexpr std::uint8_t kMinBtScanSeconds = 1;
+
+/// Longest scan of the module, in seconds.
+constexpr std::uint8_t kMaxBtScanSeconds = 255;
+
+/// Seconds of a scan that states none, or one out of range.
+constexpr std::uint8_t kDefaultBtScanSeconds = 45;
 
 /// Digits of an address as the app reads it.
 constexpr char kUpperHexDigits[] = "0123456789ABCDEF";

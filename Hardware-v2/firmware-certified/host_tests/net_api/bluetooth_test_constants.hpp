@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 26F8-5A82-92E9-B63C
+// uses-cert: stamp-file GOLD 9FEE-F289-29DE-FA17
 /// @file
 /// Values of the Bluetooth tests.
 #pragma once
@@ -30,5 +30,20 @@ constexpr char kMostAttemptsBody[] = R"({"times":15})";
 
 /// The body that admits every codec.
 constexpr char kEveryCodecBody[] = R"({"codec_mask":63})";
+
+/// Seconds of a scan that states none.
+constexpr int kStandardScanSeconds = 45;
+
+/// The longest scan a request may ask.
+constexpr int kLongestScanSeconds = 255;
+
+/// Seconds the deadline of a scan adds to it.
+constexpr int kScanMarginSeconds = 5;
+
+/// Milliseconds in one second.
+constexpr int kMillisPerSecond = 1000;
+
+/// Signal of the speaker of a scan, in dBm.
+constexpr int kSpeakerRssi = -61;
 
 }  // namespace api_test

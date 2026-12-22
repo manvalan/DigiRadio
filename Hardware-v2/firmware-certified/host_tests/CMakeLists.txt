@@ -1333,7 +1333,8 @@ add_library(net_api
   ../components/net_api/src/bluetooth_query_endpoints.cpp
   ../components/net_api/src/bluetooth_parse.cpp
   ../components/net_api/src/bluetooth_command_endpoints.cpp
-  ../components/net_api/src/bluetooth_setting_endpoints.cpp)
+  ../components/net_api/src/bluetooth_setting_endpoints.cpp
+  ../components/net_api/src/bluetooth_long_endpoints.cpp)
 target_include_directories(net_api PUBLIC ../components/net_api/include)
 target_link_libraries(net_api PUBLIC commands core boot_core svc_stations svc_clock
   power_core dsp_core bt1058)
@@ -1548,6 +1549,10 @@ add_executable(bluetooth_command_tests
 target_link_libraries(bluetooth_command_tests PRIVATE net_api
   GTest::gtest_main)
 add_test(NAME bluetooth_command_tests COMMAND bluetooth_command_tests)
+
+add_executable(bluetooth_long_tests net_api/bluetooth_long_tests.cpp)
+target_link_libraries(bluetooth_long_tests PRIVATE net_api GTest::gtest_main)
+add_test(NAME bluetooth_long_tests COMMAND bluetooth_long_tests)
 
 add_executable(wifi_endpoint_tests net_api/wifi_endpoint_tests.cpp)
 target_link_libraries(wifi_endpoint_tests PRIVATE net_api GTest::gtest_main)

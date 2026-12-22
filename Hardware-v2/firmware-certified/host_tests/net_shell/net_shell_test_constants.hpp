@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3309-0E33-A7E4-87BA
+// uses-cert: stamp-file GOLD CC2E-4426-EF23-BA54
 /// @file
 /// Numbers of the net_shell tests.
 #pragma once
@@ -137,6 +137,16 @@ constexpr auto kBtChanges = std::to_array<Sent>({
 /// How many of them reach the module.
 constexpr std::size_t kBtControlChanges = 5;
 
+/// The Bluetooth long operations, as the app asks them.
+constexpr auto kBtLongOperations = std::to_array<Sent>({
+    {boot::HttpMethod::Post, "/api/bluetooth/enable", "{}"},
+    {boot::HttpMethod::Post, "/api/bluetooth/disable", "{}"},
+    {boot::HttpMethod::Post, "/api/bluetooth/scan", R"({"seconds":45})"},
+    {boot::HttpMethod::Post, "/api/bluetooth/connect",
+     R"({"mac":"000C8A78AB62","name":"Bose","save":true})"},
+    {boot::HttpMethod::Post, "/api/bluetooth/reconnect", "{}"},
+});
+
 /// Queries of the Bluetooth state that the GET rows make.
 constexpr std::size_t kBtStateQueries = 3;
 
@@ -165,6 +175,13 @@ constexpr std::size_t kStationScanLong = 2;
 constexpr std::size_t kBandScanLong = 3;
 constexpr std::size_t kXtalMeasureLong = 4;
 constexpr std::size_t kXtalCalibrateLong = 5;
+
+/// Positions of the Bluetooth long endpoints.
+constexpr std::size_t kBtOnLong = 6;
+constexpr std::size_t kBtOffLong = 7;
+constexpr std::size_t kBtScanLong = 8;
+constexpr std::size_t kBtConnectLong = 9;
+constexpr std::size_t kBtReconnectLong = 10;
 
 /// Address whose suffix the app writes as "cc4db4".
 constexpr net_shell::MacAddress kBoardMac{0x00, 0x04, 0xA3,

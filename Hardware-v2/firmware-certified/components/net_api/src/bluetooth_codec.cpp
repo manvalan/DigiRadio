@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5E93-1250-B087-72B7
+// uses-cert: stamp-file GOLD 6336-53D5-8C49-0F51
 /// @file
 /// JSON of the Bluetooth routes.
 #include "api/bluetooth_codec.hpp"
@@ -83,6 +83,20 @@ std::string serializeBtDevices(const std::vector<BtDeviceView>& devices)
     JsonArrayBuilder list;
     for (const BtDeviceView& device : devices) {
         list.addObject(deviceOf(device));
+    }
+    JsonBuilder body;
+    body.addArray(keys::kDevices, list);
+    return body.str();
+}
+
+// uses-cert: stamp GOLD BADD-102F-F3AC-C186
+std::string serializeBtScan(const std::vector<BtScanHit>& hits)
+{
+    JsonArrayBuilder list;
+    for (const BtScanHit& hit : hits) {
+        JsonBuilder entry = deviceOf(hit.device);
+        entry.addSigned(keys::kRssiDbm, hit.rssi.value());
+        list.addObject(entry);
     }
     JsonBuilder body;
     body.addArray(keys::kDevices, list);

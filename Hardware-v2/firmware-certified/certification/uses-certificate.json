@@ -22,13 +22,13 @@
   "level": "gold",
   "summary": {
     "module": {
-      "gold": 1914
+      "gold": 1919
     },
     "class": {
-      "gold": 2051
+      "gold": 2072
     },
     "function": {
-      "gold": 7821
+      "gold": 7867
     }
   },
   "failures": {},
@@ -29331,7 +29331,7 @@
         2,
         64
       ],
-      "sha256": "86207c7f6bf6c60ed2a95323839b86bb535285ea096abda3bdd6090a755fbb89",
+      "sha256": "1f5bd480a2c72ae71dfcf51830730877ef87568542c56cd149057d66e676c93d",
       "metrics": {
         "length_lines": 63,
         "max_line_width": 77,
@@ -29344,7 +29344,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "A7DF-4835-844D-F78C",
+      "stamp": "6A7A-70F1-2313-832C",
       "children": []
     },
     {
@@ -73418,12 +73418,12 @@
       "language": "cpp",
       "lines": [
         2,
-        44
+        66
       ],
-      "sha256": "5dd4d73d8fc7f2b88f6c202faf4627f0c09d04ab7015646ae61f8485d54c4d89",
+      "sha256": "5bd86cacf8aec35dc1078c79ef0c7672f1b597573c342a4317aa864082c6f665",
       "metrics": {
-        "length_lines": 43,
-        "max_line_width": 76,
+        "length_lines": 65,
+        "max_line_width": 77,
         "todo_count": 0,
         "magic_numbers": 0,
         "mutable_globals": 0,
@@ -73433,7 +73433,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "5B2D-7EDB-6228-B9B6",
+      "stamp": "EA4A-D9DC-361F-D133",
       "children": []
     },
     {
@@ -73593,11 +73593,11 @@
       "language": "cpp",
       "lines": [
         2,
-        23
+        32
       ],
-      "sha256": "08d823dc6cd048f54b40a7318ca4949555cdfebafd967db635c9f5370ba7fe01",
+      "sha256": "3c403c6a66d286d49ed5c8c2c2e7832de6283f3b275115fce11c78328ff09f95",
       "metrics": {
-        "length_lines": 22,
+        "length_lines": 31,
         "max_line_width": 72,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -73608,7 +73608,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "30F6-07A1-70BC-791F",
+      "stamp": "59B1-5776-E894-1E57",
       "children": []
     },
     {
@@ -73618,11 +73618,11 @@
       "language": "cpp",
       "lines": [
         2,
-        38
+        44
       ],
-      "sha256": "ea6046b0f869e3ae1b6665071fcf39cac79818f9f30f8a1c18ab8bd261ea59e6",
+      "sha256": "09a9a103c5f05a547ee72fc12ef7848fad0c905dd9edaa49ab8b79fce88ba255",
       "metrics": {
-        "length_lines": 36,
+        "length_lines": 42,
         "max_line_width": 76,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -73633,7 +73633,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "5EEE-1B69-A498-DADB",
+      "stamp": "2FD9-A06C-652E-68B4",
       "children": [
         {
           "kind": "class",
@@ -73641,14 +73641,14 @@
           "path": "components/net_api/include/api/bluetooth_control.hpp",
           "language": "cpp",
           "lines": [
-            17,
-            36
+            18,
+            42
           ],
-          "sha256": "86e7c99a07248d53587532234551b22e028925aa9788a0a5ab6627d7a6060b8b",
+          "sha256": "58cbee2de1f84a49280dc9db7bcfc568359785e3e3ddfe08aeea43568bbcfb9e",
           "metrics": {
             "field_count": 0,
-            "method_count": 5,
-            "length_lines": 20,
+            "method_count": 6,
+            "length_lines": 25,
             "has_docstring": true,
             "is_public": true,
             "undocumented_public_members": 0,
@@ -73658,8 +73658,334 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "7CB7-64FE-74FA-E456",
+          "stamp": "755D-187B-C835-E51C",
           "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/net_api/include/api/bluetooth_discovery.hpp",
+      "path": "components/net_api/include/api/bluetooth_discovery.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        38
+      ],
+      "sha256": "05de2c7ce501f995263a1edc98dd70b8f7a8519c29b7ba1cb7e101b16fb3cf2b",
+      "metrics": {
+        "length_lines": 36,
+        "max_line_width": 77,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "0F7A-52AB-9B70-0069",
+      "children": [
+        {
+          "kind": "class",
+          "name": "api::IBluetoothDiscovery",
+          "path": "components/net_api/include/api/bluetooth_discovery.hpp",
+          "language": "cpp",
+          "lines": [
+            20,
+            36
+          ],
+          "sha256": "f6a942d11e4a00d0d30a082c6ea08e6b1b94727d7ed282f916c01c6a14926c83",
+          "metrics": {
+            "field_count": 0,
+            "method_count": 4,
+            "length_lines": 17,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "8EC7-A5B0-8299-142A",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/net_api/include/api/bluetooth_long_endpoints.hpp",
+      "path": "components/net_api/include/api/bluetooth_long_endpoints.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        125
+      ],
+      "sha256": "2cec3b6bfe763ec8a372846ffb7f8976befd8966c2a1139353b248695cf564ac",
+      "metrics": {
+        "length_lines": 116,
+        "max_line_width": 77,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "9ACB-C7F8-E242-170B",
+      "children": [
+        {
+          "kind": "class",
+          "name": "api::BluetoothPowerEndpoint",
+          "path": "components/net_api/include/api/bluetooth_long_endpoints.hpp",
+          "language": "cpp",
+          "lines": [
+            20,
+            42
+          ],
+          "sha256": "facea22076b541876d0b02ab845a130fb7672c71eb0e3271c76abdf2cd23fdf4",
+          "metrics": {
+            "field_count": 3,
+            "method_count": 3,
+            "length_lines": 22,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 4
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "8B3E-6239-ACAA-242D",
+          "children": [
+            {
+              "kind": "function",
+              "name": "api::BluetoothPowerEndpoint::BluetoothPowerEndpoint",
+              "path": "components/net_api/include/api/bluetooth_long_endpoints.hpp",
+              "language": "cpp",
+              "lines": [
+                24,
+                28
+              ],
+              "sha256": "61133207eb1d189809a7c813548597ad6bdd70b68443898f0dd051a8082fc5d6",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 3,
+                "length_lines": 5,
+                "max_line_width": 77,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 3,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "9166-22C2-8F08-1717",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "api::BluetoothScanEndpoint",
+          "path": "components/net_api/include/api/bluetooth_long_endpoints.hpp",
+          "language": "cpp",
+          "lines": [
+            46,
+            70
+          ],
+          "sha256": "0c3e55b652737e2fc82a00f811b9129262d0b595b41532eb3a206d29bb19ccda",
+          "metrics": {
+            "field_count": 2,
+            "method_count": 4,
+            "length_lines": 24,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 7
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "969F-4A4F-BB06-AE03",
+          "children": [
+            {
+              "kind": "function",
+              "name": "api::BluetoothScanEndpoint::BluetoothScanEndpoint",
+              "path": "components/net_api/include/api/bluetooth_long_endpoints.hpp",
+              "language": "cpp",
+              "lines": [
+                50,
+                54
+              ],
+              "sha256": "1740d5817438050df7d4db7e7f4a80de3929a1187ab863779fbfe49df2ef437b",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 2,
+                "length_lines": 5,
+                "max_line_width": 60,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "59A6-C7BB-9C18-43F6",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "api::BluetoothConnectEndpoint",
+          "path": "components/net_api/include/api/bluetooth_long_endpoints.hpp",
+          "language": "cpp",
+          "lines": [
+            74,
+            98
+          ],
+          "sha256": "7a4002dc581f8b456f503c5243a8eaec50734ef21829d060aa1a039166f55482",
+          "metrics": {
+            "field_count": 2,
+            "method_count": 4,
+            "length_lines": 24,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 7
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "9565-CC1A-58FF-B82D",
+          "children": [
+            {
+              "kind": "function",
+              "name": "api::BluetoothConnectEndpoint::BluetoothConnectEndpoint",
+              "path": "components/net_api/include/api/bluetooth_long_endpoints.hpp",
+              "language": "cpp",
+              "lines": [
+                78,
+                82
+              ],
+              "sha256": "554f503dbf8156cffa184c80c2f528fe7f877d88687e1feedce0a75a8d7dde27",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 2,
+                "length_lines": 5,
+                "max_line_width": 63,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "0C69-C2B9-EBB5-3658",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "api::BluetoothReconnectEndpoint",
+          "path": "components/net_api/include/api/bluetooth_long_endpoints.hpp",
+          "language": "cpp",
+          "lines": [
+            102,
+            123
+          ],
+          "sha256": "33b31bac168955d515ff3f6b36d60b468f8b8e4caa974b5437aedb2a76412207",
+          "metrics": {
+            "field_count": 2,
+            "method_count": 3,
+            "length_lines": 21,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 3
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "4605-0878-4D85-466C",
+          "children": [
+            {
+              "kind": "function",
+              "name": "api::BluetoothReconnectEndpoint::BluetoothReconnectEndpoint",
+              "path": "components/net_api/include/api/bluetooth_long_endpoints.hpp",
+              "language": "cpp",
+              "lines": [
+                106,
+                110
+              ],
+              "sha256": "07157a29f83cfb57ce586d7fc2eba469444afa8a37721d31325dc7c156b151f8",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 2,
+                "length_lines": 5,
+                "max_line_width": 65,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "5AC6-B39B-F1CE-0D60",
+              "children": []
+            }
+          ]
         }
       ]
     },
@@ -74074,11 +74400,11 @@
       "language": "cpp",
       "lines": [
         2,
-        130
+        189
       ],
-      "sha256": "c0d07e41d09952763d5feef035b04d2f0b31f82db7af42ab76f9b937caad9f32",
+      "sha256": "cd75adb60b0e63b8912689f35b6be669983c6dce79455f488472945c0cbffcac",
       "metrics": {
-        "length_lines": 120,
+        "length_lines": 173,
         "max_line_width": 76,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -74089,7 +74415,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "2582-F9B1-1276-5EAC",
+      "stamp": "BD89-64DA-8A5E-758E",
       "children": [
         {
           "kind": "class",
@@ -74097,8 +74423,8 @@
           "path": "components/net_api/include/api/bluetooth_views.hpp",
           "language": "cpp",
           "lines": [
-            39,
-            44
+            40,
+            45
           ],
           "sha256": "01c0b1c6c76dba6ad0a95ffffa3118fec3fc857b7468eae863e73f984ccc10e8",
           "metrics": {
@@ -74123,8 +74449,8 @@
           "path": "components/net_api/include/api/bluetooth_views.hpp",
           "language": "cpp",
           "lines": [
-            52,
-            57
+            53,
+            58
           ],
           "sha256": "f34aa16b9183646c0e177b04c5cd58a24c3b4084589d79c04273bdf629706e8e",
           "metrics": {
@@ -74145,12 +74471,144 @@
         },
         {
           "kind": "class",
+          "name": "api::BtScanDuration",
+          "path": "components/net_api/include/api/bluetooth_views.hpp",
+          "language": "cpp",
+          "lines": [
+            74,
+            102
+          ],
+          "sha256": "b15bbc64adb0263ac865ad3371417643c79ff0e972bb25d4e0a10e9fb59346f2",
+          "metrics": {
+            "field_count": 1,
+            "method_count": 4,
+            "length_lines": 26,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 6
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "80B0-8420-187A-26AD",
+          "children": [
+            {
+              "kind": "function",
+              "name": "api::BtScanDuration::standard",
+              "path": "components/net_api/include/api/bluetooth_views.hpp",
+              "language": "cpp",
+              "lines": [
+                82,
+                85
+              ],
+              "sha256": "cca000b608c1e18627f4173f71c53b0140c0406ebcef9281fcde04fbf9f72540",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 4,
+                "max_line_width": 75,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "1309-E60E-88D7-C219",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "api::BtScanDuration::value",
+              "path": "components/net_api/include/api/bluetooth_views.hpp",
+              "language": "cpp",
+              "lines": [
+                89,
+                92
+              ],
+              "sha256": "e32101cc4bf892c7bc4134c5ce058f0d8e7d38a948790617e215fc85822206b2",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 4,
+                "max_line_width": 61,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "DD10-04C1-D701-B7F0",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "api::BtScanDuration::BtScanDuration",
+              "path": "components/net_api/include/api/bluetooth_views.hpp",
+              "language": "cpp",
+              "lines": [
+                96,
+                99
+              ],
+              "sha256": "1358449e08e6fef6e462369fbcfb6b81d9984b4b1a7c62db61c5a996bee9b770",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 4,
+                "max_line_width": 64,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "DF9C-BFAE-30C1-44D7",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "class",
           "name": "api::BtPeerName",
           "path": "components/net_api/include/api/bluetooth_views.hpp",
           "language": "cpp",
           "lines": [
-            68,
-            83
+            107,
+            122
           ],
           "sha256": "d186b46f6477745720219d132d07c5ac776d77c4bf61f367221fc8fcba326b82",
           "metrics": {
@@ -74174,8 +74632,8 @@
               "path": "components/net_api/include/api/bluetooth_views.hpp",
               "language": "cpp",
               "lines": [
-                76,
-                76
+                115,
+                115
               ],
               "sha256": "af1dbc2783a812dda2cd986aedf5970f4fc9a62d6576919266dd6c41f1f9a4a9",
               "metrics": {
@@ -74209,8 +74667,8 @@
               "path": "components/net_api/include/api/bluetooth_views.hpp",
               "language": "cpp",
               "lines": [
-                80,
-                80
+                119,
+                119
               ],
               "sha256": "617906fb65a847b3c2f19141eeda79ac33b939096b08cc88624bf022b2cd953b",
               "metrics": {
@@ -74246,8 +74704,8 @@
           "path": "components/net_api/include/api/bluetooth_views.hpp",
           "language": "cpp",
           "lines": [
-            87,
-            90
+            126,
+            129
           ],
           "sha256": "4e3d5ab5eda22f70a84b2a91a80fbf0d1ceb9d7633505216c1f5e591275bfa45",
           "metrics": {
@@ -74272,8 +74730,8 @@
           "path": "components/net_api/include/api/bluetooth_views.hpp",
           "language": "cpp",
           "lines": [
-            97,
-            108
+            136,
+            147
           ],
           "sha256": "8b1c39eb6a45088748d09f70af0c4cbd03004baf88bc5a069899c5f0b1100733",
           "metrics": {
@@ -74298,8 +74756,8 @@
           "path": "components/net_api/include/api/bluetooth_views.hpp",
           "language": "cpp",
           "lines": [
-            112,
-            119
+            151,
+            158
           ],
           "sha256": "5f697afbcdf2371e125869e65359127abbb599687b07a9e21b4b2b795d5e06ab",
           "metrics": {
@@ -74320,12 +74778,64 @@
         },
         {
           "kind": "class",
+          "name": "api::BtScanHit",
+          "path": "components/net_api/include/api/bluetooth_views.hpp",
+          "language": "cpp",
+          "lines": [
+            162,
+            167
+          ],
+          "sha256": "3374aa24c7638a639939126eb2dc0078e3cf0426107a502f5dff9b614144d4e7",
+          "metrics": {
+            "field_count": 2,
+            "method_count": 0,
+            "length_lines": 6,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "48D7-3FE4-36FB-C5A5",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "api::BtConnectRequest",
+          "path": "components/net_api/include/api/bluetooth_views.hpp",
+          "language": "cpp",
+          "lines": [
+            171,
+            178
+          ],
+          "sha256": "13ca3f8ad452ce8b1d833bfc3003be33563464f48b0147c60ab013f3dc344f05",
+          "metrics": {
+            "field_count": 3,
+            "method_count": 0,
+            "length_lines": 8,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "7720-4CD7-29D7-9A41",
+          "children": []
+        },
+        {
+          "kind": "class",
           "name": "api::BtSpeaker",
           "path": "components/net_api/include/api/bluetooth_views.hpp",
           "language": "cpp",
           "lines": [
-            123,
-            128
+            182,
+            187
           ],
           "sha256": "d592166b516d637768c758bef89e64ca83cc0c3af1693a82b479e0b5c287e8c7",
           "metrics": {
@@ -78328,11 +78838,11 @@
       "language": "cpp",
       "lines": [
         2,
-        418
+        426
       ],
-      "sha256": "42020e6cf9167de47955f9b141a7814dc84315b5ce92e5f3f07250ca162c4153",
+      "sha256": "cb77d9aaac88622f3905717b633c8eaca6e767d555d858fd7291adb841e5e44a",
       "metrics": {
-        "length_lines": 417,
+        "length_lines": 425,
         "max_line_width": 73,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -78343,7 +78853,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "C568-60CC-3F24-D93A",
+      "stamp": "A9B5-2BE0-EF70-7E6F",
       "children": []
     },
     {
@@ -79009,11 +79519,11 @@
       "language": "cpp",
       "lines": [
         2,
-        33
+        40
       ],
-      "sha256": "37fae6e74413789ec906653d9c6ae38e62301ef667b44296ba46c9b31ce8d0a8",
+      "sha256": "50bc2e4145d519e02c5f262299fa5d428c2cb749769e6a37c8c1c0dd75d083d8",
       "metrics": {
-        "length_lines": 32,
+        "length_lines": 39,
         "max_line_width": 74,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -79024,7 +79534,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "C24B-F810-C55B-BD66",
+      "stamp": "90B9-28A4-BF66-5E21",
       "children": []
     },
     {
@@ -80345,11 +80855,11 @@
       "language": "cpp",
       "lines": [
         2,
-        243
+        258
       ],
-      "sha256": "5a4d4c31329fdfd95f11be6a904dcf21a9fd15715be90232066fc3acb1a0ce23",
+      "sha256": "02bbea4d4bb88d61ca45bd3612e81470e08107b07c0fd0cca97b4dd96cd26d75",
       "metrics": {
-        "length_lines": 242,
+        "length_lines": 257,
         "max_line_width": 74,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -80360,7 +80870,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "852C-EB4B-9C86-9FE7",
+      "stamp": "42E2-DD95-3ED2-89A0",
       "children": []
     },
     {
@@ -80370,11 +80880,11 @@
       "language": "cpp",
       "lines": [
         2,
-        284
+        294
       ],
-      "sha256": "d822e3fb6d9fdc3d2879aafb6c7aaa75352c53d131470f416f686650aa8d9862",
+      "sha256": "8d052c92620bd99a1b8b8b523bdf99b3186b521aa0641bde3a718cb2c6df3e29",
       "metrics": {
-        "length_lines": 278,
+        "length_lines": 288,
         "max_line_width": 80,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -80385,7 +80895,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "6B57-F3C0-5F67-D1C9",
+      "stamp": "7759-98CA-4A78-C61A",
       "children": [
         {
           "kind": "class",
@@ -80419,8 +80929,8 @@
           "path": "components/net_api/include/api/route_table.hpp",
           "language": "cpp",
           "lines": [
-            217,
-            224
+            227,
+            234
           ],
           "sha256": "d0b4dddf245640149b19e199671bc88d5744561c659453325148a2414f8eae93",
           "metrics": {
@@ -80454,8 +80964,8 @@
           "path": "components/net_api/include/api/route_table.hpp",
           "language": "cpp",
           "lines": [
-            236,
-            247
+            246,
+            257
           ],
           "sha256": "ca77fdef8bc0cdfb74e9462963d50ea6e3e7805de4539fcef8bb1864bcec06b7",
           "metrics": {
@@ -80489,8 +80999,8 @@
           "path": "components/net_api/include/api/route_table.hpp",
           "language": "cpp",
           "lines": [
-            251,
-            260
+            261,
+            270
           ],
           "sha256": "0c0e611c3f24950fc718257e397b9c7f231392ee11fc4a9534dac23e76a92336",
           "metrics": {
@@ -80524,8 +81034,8 @@
           "path": "components/net_api/include/api/route_table.hpp",
           "language": "cpp",
           "lines": [
-            264,
-            275
+            274,
+            285
           ],
           "sha256": "0e33fe059bdbd721fc9369cd0d970fe6458a580ce7bd5d276165fdbfc55dbaae",
           "metrics": {
@@ -85446,11 +85956,11 @@
       "language": "cpp",
       "lines": [
         2,
-        112
+        126
       ],
-      "sha256": "721e887e3ef0223414d19ee52b3164a48312ffd6bf5f8cd5c9691c4ad929d2d7",
+      "sha256": "6ba855809a0b5c613f5353e5be5ed359b50a04f735c6720f07f2f5f4a418ad0a",
       "metrics": {
-        "length_lines": 104,
+        "length_lines": 117,
         "max_line_width": 74,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -85461,7 +85971,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "5E93-1250-B087-72B7",
+      "stamp": "6336-53D5-8C49-0F51",
       "children": [
         {
           "kind": "function",
@@ -85640,12 +86150,47 @@
         },
         {
           "kind": "function",
-          "name": "api::serializeBtSpeaker",
+          "name": "api::serializeBtScan",
           "path": "components/net_api/src/bluetooth_codec.cpp",
           "language": "cpp",
           "lines": [
             93,
-            102
+            104
+          ],
+          "sha256": "b23b11dedc512d11bdb29d7b094f34efdb856f130bba3022a0e46e17e5d82d0b",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 1,
+            "length_lines": 12,
+            "max_line_width": 63,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 5,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "BADD-102F-F3AC-C186",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "api::serializeBtSpeaker",
+          "path": "components/net_api/src/bluetooth_codec.cpp",
+          "language": "cpp",
+          "lines": [
+            107,
+            116
           ],
           "sha256": "d3ea3ce3dceeb53af04f0dbe2b19ba2b776b8d81e33afa4f16bb5f34edf21f15",
           "metrics": {
@@ -85679,8 +86224,8 @@
           "path": "components/net_api/src/bluetooth_codec.cpp",
           "language": "cpp",
           "lines": [
-            105,
-            110
+            119,
+            124
           ],
           "sha256": "4dd5afdfa683969c452897246f878500be0b178ed1c322473241089e4dc41aa8",
           "metrics": {
@@ -85885,17 +86430,17 @@
     },
     {
       "kind": "module",
-      "name": "components/net_api/src/bluetooth_parse.cpp",
-      "path": "components/net_api/src/bluetooth_parse.cpp",
+      "name": "components/net_api/src/bluetooth_long_endpoints.cpp",
+      "path": "components/net_api/src/bluetooth_long_endpoints.cpp",
       "language": "cpp",
       "lines": [
         2,
-        122
+        141
       ],
-      "sha256": "973b7ab019b1c16526855a695e2364e2a193ce9a7c5f4d994d703f3b78029e0c",
+      "sha256": "03899489256b99deeb5fc240fa431c3cdba1e8269cb73cd4a39d27e8cf90bc14",
       "metrics": {
-        "length_lines": 113,
-        "max_line_width": 76,
+        "length_lines": 128,
+        "max_line_width": 75,
         "todo_count": 0,
         "magic_numbers": 0,
         "mutable_globals": 0,
@@ -85905,7 +86450,537 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "A48C-5F46-89CE-7DE8",
+      "stamp": "89B4-B84D-C67B-5F13",
+      "children": [
+        {
+          "kind": "function",
+          "name": "api::connectRefusal",
+          "path": "components/net_api/src/bluetooth_long_endpoints.cpp",
+          "language": "cpp",
+          "lines": [
+            25,
+            31
+          ],
+          "sha256": "69040df5db5dbff6084d1acd16ed926a684e777068fc01291394bda5e14a0671",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 1,
+            "length_lines": 7,
+            "max_line_width": 71,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "09EC-5D9F-0CFB-05D1",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "api::scanDeadline",
+          "path": "components/net_api/src/bluetooth_long_endpoints.cpp",
+          "language": "cpp",
+          "lines": [
+            35,
+            38
+          ],
+          "sha256": "8438d173aea91ca148213c440bdb0ce48be5fbe32c14858cacf677a21751a0e3",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 1,
+            "length_lines": 4,
+            "max_line_width": 71,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "773B-30C0-4363-F5AE",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "api::BluetoothPowerEndpoint",
+          "path": "components/net_api/src/bluetooth_long_endpoints.cpp",
+          "language": "cpp",
+          "lines": [
+            43,
+            57
+          ],
+          "sha256": "1dbeed4504fc6acd6d491d254a602ec0b70c34c7db88eee03a308785f31d14a6",
+          "metrics": {
+            "length_lines": 14
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "DD17-F127-3B6E-4DD5",
+          "children": [
+            {
+              "kind": "function",
+              "name": "api::BluetoothPowerEndpoint::refusal",
+              "path": "components/net_api/src/bluetooth_long_endpoints.cpp",
+              "language": "cpp",
+              "lines": [
+                43,
+                47
+              ],
+              "sha256": "0fe9a5a0e88e8722bf0b9803f1f088444807a7a3ebca67251d3cd433673c6e33",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 5,
+                "max_line_width": 66,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "672C-24DE-D05E-A5C8",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "api::BluetoothPowerEndpoint::complete",
+              "path": "components/net_api/src/bluetooth_long_endpoints.cpp",
+              "language": "cpp",
+              "lines": [
+                50,
+                57
+              ],
+              "sha256": "e25852e0f3beb515f89c0d3c2a605b8e52266fe8de9c54cc5e1b634a1f0110a9",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 1,
+                "length_lines": 8,
+                "max_line_width": 74,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 3,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "BDC7-E90C-C124-D8B6",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "api::BluetoothScanEndpoint",
+          "path": "components/net_api/src/bluetooth_long_endpoints.cpp",
+          "language": "cpp",
+          "lines": [
+            61,
+            90
+          ],
+          "sha256": "16905f4e98eb22775dc3b89a285bd872f7c7fd30553fe1c5cae2453d63ebcc61",
+          "metrics": {
+            "length_lines": 28
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "5C30-BDF1-FA88-21F5",
+          "children": [
+            {
+              "kind": "function",
+              "name": "api::BluetoothScanEndpoint::durationOf",
+              "path": "components/net_api/src/bluetooth_long_endpoints.cpp",
+              "language": "cpp",
+              "lines": [
+                61,
+                71
+              ],
+              "sha256": "c9173f3dda9197ac2a1e4cbac69e7993bf7f1f639393b4ff523e2dd21a94e747",
+              "metrics": {
+                "cyclomatic_complexity": 3,
+                "parameter_count": 1,
+                "length_lines": 11,
+                "max_line_width": 73,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 3,
+                "boolean_parameters": 0,
+                "activated_objects": 4,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "217E-763B-9A7F-D829",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "api::BluetoothScanEndpoint::refusal",
+              "path": "components/net_api/src/bluetooth_long_endpoints.cpp",
+              "language": "cpp",
+              "lines": [
+                74,
+                78
+              ],
+              "sha256": "4f00b616ff09cbdcf7e5339548dcf6cabe04c8ddebcc28fbd2d48c604bc5336a",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 5,
+                "max_line_width": 65,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "DF82-9DB4-15A3-D4A9",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "api::BluetoothScanEndpoint::complete",
+              "path": "components/net_api/src/bluetooth_long_endpoints.cpp",
+              "language": "cpp",
+              "lines": [
+                81,
+                90
+              ],
+              "sha256": "01743ef925a41dcbcf8b7443231fd38a7fa1420a5163ce368051dc5adc35f59c",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 1,
+                "length_lines": 10,
+                "max_line_width": 73,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 2,
+                "boolean_parameters": 0,
+                "activated_objects": 3,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "6234-4F94-98D6-ACA6",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "api::BluetoothConnectEndpoint",
+          "path": "components/net_api/src/bluetooth_long_endpoints.cpp",
+          "language": "cpp",
+          "lines": [
+            94,
+            124
+          ],
+          "sha256": "7766b2ffb5bd6e7f5f1892fb788bc2197fbb4f3d2677097583497580223c8f8e",
+          "metrics": {
+            "length_lines": 29
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "ADA4-955D-F46C-94DA",
+          "children": [
+            {
+              "kind": "function",
+              "name": "api::BluetoothConnectEndpoint::speakerOf",
+              "path": "components/net_api/src/bluetooth_long_endpoints.cpp",
+              "language": "cpp",
+              "lines": [
+                94,
+                104
+              ],
+              "sha256": "3a730863922d460c6123e989b75faa99b74cfe148b42628bdad38b0b7f60e472",
+              "metrics": {
+                "cyclomatic_complexity": 3,
+                "parameter_count": 1,
+                "length_lines": 11,
+                "max_line_width": 75,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 3,
+                "boolean_parameters": 0,
+                "activated_objects": 4,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "0829-305B-FC8B-7CE7",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "api::BluetoothConnectEndpoint::refusal",
+              "path": "components/net_api/src/bluetooth_long_endpoints.cpp",
+              "language": "cpp",
+              "lines": [
+                107,
+                111
+              ],
+              "sha256": "d40e344cc2979051e2cee7d0d2db14940fda55b3ac75a53dc6b5056893d75b77",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 5,
+                "max_line_width": 68,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "AD3C-6787-241B-4E82",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "api::BluetoothConnectEndpoint::complete",
+              "path": "components/net_api/src/bluetooth_long_endpoints.cpp",
+              "language": "cpp",
+              "lines": [
+                114,
+                124
+              ],
+              "sha256": "87a8eda7cdf0fc542d4ddd2d5df631ac063a56f1c5edcce5047bf97ed6238c4a",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 1,
+                "length_lines": 11,
+                "max_line_width": 54,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 2,
+                "boolean_parameters": 0,
+                "activated_objects": 3,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "4D26-F1F1-86DA-95F6",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "api::BluetoothReconnectEndpoint",
+          "path": "components/net_api/src/bluetooth_long_endpoints.cpp",
+          "language": "cpp",
+          "lines": [
+            127,
+            139
+          ],
+          "sha256": "55e57bf39412ac0b5c7a26234a91f8eb7e1d6490c0b0a950c45ea59115272a4b",
+          "metrics": {
+            "length_lines": 12
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "F64D-4E05-3B20-6380",
+          "children": [
+            {
+              "kind": "function",
+              "name": "api::BluetoothReconnectEndpoint::refusal",
+              "path": "components/net_api/src/bluetooth_long_endpoints.cpp",
+              "language": "cpp",
+              "lines": [
+                127,
+                131
+              ],
+              "sha256": "96e6574bbd9cd4121a4d8a1273966ce436b378c792e7cacd83456235c81f412b",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 5,
+                "max_line_width": 70,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "29C1-06C1-3834-F91F",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "api::BluetoothReconnectEndpoint::complete",
+              "path": "components/net_api/src/bluetooth_long_endpoints.cpp",
+              "language": "cpp",
+              "lines": [
+                134,
+                139
+              ],
+              "sha256": "bc7b9916a97ccb6fcace450bf1df96dec66c6bf81c90289e091e3b66038dcbcc",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 6,
+                "max_line_width": 71,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "5FCC-4D8F-8757-D131",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/net_api/src/bluetooth_parse.cpp",
+      "path": "components/net_api/src/bluetooth_parse.cpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        185
+      ],
+      "sha256": "3e00c12e364eae66e26e5f83f3c15d9713284ff711d4021b45d997efd0829357",
+      "metrics": {
+        "length_lines": 171,
+        "max_line_width": 78,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "042F-B8D1-F973-2EFF",
       "children": [
         {
           "kind": "function",
@@ -86049,12 +87124,117 @@
         },
         {
           "kind": "function",
+          "name": "api::durationOf",
+          "path": "components/net_api/src/bluetooth_parse.cpp",
+          "language": "cpp",
+          "lines": [
+            81,
+            92
+          ],
+          "sha256": "38763f6f64d81e017bd733699c29c64546dae14197e4ebd2346385d3e75c3e96",
+          "metrics": {
+            "cyclomatic_complexity": 3,
+            "parameter_count": 1,
+            "length_lines": 12,
+            "max_line_width": 74,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 2,
+            "return_count": 3,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "D98E-0EA3-3654-1E2B",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "api::memoryOf",
+          "path": "components/net_api/src/bluetooth_parse.cpp",
+          "language": "cpp",
+          "lines": [
+            96,
+            103
+          ],
+          "sha256": "91298ab7d1d9cd7b351248bf5549909dafaa7077cd312a67dff732def8548bed",
+          "metrics": {
+            "cyclomatic_complexity": 4,
+            "parameter_count": 1,
+            "length_lines": 8,
+            "max_line_width": 78,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 2,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "D830-FC62-CF43-37F2",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "api::connectOf",
+          "path": "components/net_api/src/bluetooth_parse.cpp",
+          "language": "cpp",
+          "lines": [
+            107,
+            120
+          ],
+          "sha256": "620d9e165b438e207f7b9191cd0a68eaf5c86a8e74d2b48913c7d534d9b80a06",
+          "metrics": {
+            "cyclomatic_complexity": 4,
+            "parameter_count": 1,
+            "length_lines": 14,
+            "max_line_width": 62,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 3,
+            "boolean_parameters": 0,
+            "activated_objects": 4,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "EF51-913D-9536-A683",
+          "children": []
+        },
+        {
+          "kind": "function",
           "name": "api::boundedMember",
           "path": "components/net_api/src/bluetooth_parse.cpp",
           "language": "cpp",
           "lines": [
-            82,
-            99
+            125,
+            142
           ],
           "sha256": "623d31994c03d6b984a3efdfd3d770cb1931a25dc55755b59a0538bbff08524c",
           "metrics": {
@@ -86088,8 +87268,8 @@
           "path": "components/net_api/src/bluetooth_parse.cpp",
           "language": "cpp",
           "lines": [
-            104,
-            107
+            147,
+            150
           ],
           "sha256": "3f3908979351a8e8e55ee612cc72693b8d40cf9fea1ad7c610a7b5c6555e1093",
           "metrics": {
@@ -86119,12 +87299,82 @@
         },
         {
           "kind": "function",
+          "name": "api::parseBtScan",
+          "path": "components/net_api/src/bluetooth_parse.cpp",
+          "language": "cpp",
+          "lines": [
+            153,
+            159
+          ],
+          "sha256": "e4d41197a905ac1fe430b0bd1e17c2f8896820061092c7d3e6d46ffb69ceb961",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 1,
+            "length_lines": 7,
+            "max_line_width": 74,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 2,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "FC6F-798B-9004-B9B6",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "api::parseBtConnect",
+          "path": "components/net_api/src/bluetooth_parse.cpp",
+          "language": "cpp",
+          "lines": [
+            162,
+            170
+          ],
+          "sha256": "a980fd368b503e118b86d1abd5a06ff68bbbadba716a552d681b28f33678f5fb",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 1,
+            "length_lines": 9,
+            "max_line_width": 63,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 2,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "25A4-FB29-AC3C-EFE5",
+          "children": []
+        },
+        {
+          "kind": "function",
           "name": "api::parseAutoReconnect",
           "path": "components/net_api/src/bluetooth_parse.cpp",
           "language": "cpp",
           "lines": [
-            110,
-            114
+            173,
+            177
           ],
           "sha256": "9a759b66b99ee16260d605b4f41b3af47b2ce4a44356a9f750eab53685e6b8c3",
           "metrics": {
@@ -86158,8 +87408,8 @@
           "path": "components/net_api/src/bluetooth_parse.cpp",
           "language": "cpp",
           "lines": [
-            117,
-            120
+            180,
+            183
           ],
           "sha256": "c369f2ea61b8aaffb57d0c386758a507f8301d6507396d55c031c8426ff5b0be",
           "metrics": {
@@ -86647,11 +87897,11 @@
       "language": "cpp",
       "lines": [
         2,
-        34
+        45
       ],
-      "sha256": "05be1af1fd6e76b8cbb54fe5e37c90d97ee3d55b15373f9f09c83d03e9de7114",
+      "sha256": "c777029f21d3bd5b953bc71f08bcc13f77260b052eac5835061e195ef5a0924f",
       "metrics": {
-        "length_lines": 31,
+        "length_lines": 41,
         "max_line_width": 75,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -86662,7 +87912,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "0396-DD6E-2E26-12F9",
+      "stamp": "B330-A6FD-768A-9348",
       "children": [
         {
           "kind": "function",
@@ -86751,6 +88001,62 @@
               "level": "gold",
               "certified": true,
               "stamp": "847B-E71C-42C4-5AE3",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "api::BtScanDuration",
+          "path": "components/net_api/src/bluetooth_views.cpp",
+          "language": "cpp",
+          "lines": [
+            35,
+            43
+          ],
+          "sha256": "06036c05c6dfd15a1e022d44b38af20fc5b3c7199ef9b9c2f3cf1b048b936bb7",
+          "metrics": {
+            "length_lines": 9
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "4AC6-3CE6-3CD0-806B",
+          "children": [
+            {
+              "kind": "function",
+              "name": "api::BtScanDuration::make",
+              "path": "components/net_api/src/bluetooth_views.cpp",
+              "language": "cpp",
+              "lines": [
+                35,
+                43
+              ],
+              "sha256": "f1acf1b3c1dc76e932c327f897f64c94bb3e02050597e60e49f875d8c3ee7d79",
+              "metrics": {
+                "cyclomatic_complexity": 3,
+                "parameter_count": 1,
+                "length_lines": 9,
+                "max_line_width": 61,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 2,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "73AB-6136-E86E-EC58",
               "children": []
             }
           ]
@@ -104004,11 +105310,11 @@
       "language": "cpp",
       "lines": [
         2,
-        303
+        320
       ],
-      "sha256": "4170532534e174f45fd8bc1312f87b257e509b1192736b12c4e4a51bec6e6faf",
+      "sha256": "3ff6d9092b95c7ad97aad029c8cd71252b4c4452ad7d60d4e3af56176e03db2e",
       "metrics": {
-        "length_lines": 284,
+        "length_lines": 300,
         "max_line_width": 77,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -104019,7 +105325,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "D86F-6FB7-83E0-2F3F",
+      "stamp": "79E9-ACE0-6C34-56BA",
       "children": [
         {
           "kind": "class",
@@ -104439,18 +105745,18 @@
         },
         {
           "kind": "class",
-          "name": "net_shell::LongApiParts",
+          "name": "net_shell::BluetoothLongEndpoints",
           "path": "components/net_shell/include/net_shell/api_server.hpp",
           "language": "cpp",
           "lines": [
             267,
-            276
+            278
           ],
-          "sha256": "7286f66e1867afa37585f16abaef4dc8dd739f4b2e5e1d4eb12a0b747e871b0e",
+          "sha256": "cccbafae505239ca9971115d0aa0cc9e056c9b4bc06a0bc4d23fadddfc2bb66f",
           "metrics": {
-            "field_count": 4,
+            "field_count": 5,
             "method_count": 0,
-            "length_lines": 10,
+            "length_lines": 12,
             "has_docstring": true,
             "is_public": true,
             "undocumented_public_members": 0,
@@ -104460,7 +105766,33 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "7B78-BF2A-5612-077C",
+          "stamp": "30F2-2A84-9329-9169",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "net_shell::LongApiParts",
+          "path": "components/net_shell/include/net_shell/api_server.hpp",
+          "language": "cpp",
+          "lines": [
+            282,
+            293
+          ],
+          "sha256": "54a32b60905855c490854664a0059c0c7543d55a21eb79b55420b97c6f73de3f",
+          "metrics": {
+            "field_count": 5,
+            "method_count": 0,
+            "length_lines": 12,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "BBB3-1C63-6D8C-C425",
           "children": []
         },
         {
@@ -104469,8 +105801,8 @@
           "path": "components/net_shell/include/net_shell/api_server.hpp",
           "language": "cpp",
           "lines": [
-            280,
-            301
+            297,
+            318
           ],
           "sha256": "11f34a2ce38d64321cd09b0109b451d2ea3e93cafd459a5b92fb71e4cc31e3e9",
           "metrics": {
@@ -105164,11 +106496,11 @@
       "language": "cpp",
       "lines": [
         2,
-        206
+        208
       ],
-      "sha256": "2aef82d2adebaf5f3c5cecbe646dc482eebd49fbb222ca780a60f9c697575865",
+      "sha256": "7d137da6ec2a654b277988ed64157b17805fd31df4c8ba97930882f1d79b1357",
       "metrics": {
-        "length_lines": 191,
+        "length_lines": 193,
         "max_line_width": 78,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -105179,7 +106511,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "D30E-D789-ADC8-3CEB",
+      "stamp": "C11D-E19B-6A2E-AD52",
       "children": [
         {
           "kind": "function",
@@ -105468,21 +106800,21 @@
           "language": "cpp",
           "lines": [
             138,
-            144
+            146
           ],
-          "sha256": "02696552f04a971e7e73cb0894326c52d93a80a82f15f127898377e4da4d5d21",
+          "sha256": "717966a390d0b466ba56ec0b22defbd3be146e86a164483f41ca47f60cc52f64",
           "metrics": {
             "cyclomatic_complexity": 1,
             "parameter_count": 1,
-            "length_lines": 7,
-            "max_line_width": 61,
+            "length_lines": 9,
+            "max_line_width": 72,
             "generic_name": false,
             "swallowed_errors": 0,
             "magic_numbers": 0,
             "max_nesting": 0,
             "return_count": 1,
             "boolean_parameters": 0,
-            "activated_objects": 2,
+            "activated_objects": 3,
             "global_statements": 0,
             "mixes_command_and_query": false,
             "has_docstring": true,
@@ -105493,7 +106825,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "7EFF-25FB-9A4E-75BE",
+          "stamp": "017F-9F97-984C-1B88",
           "children": []
         },
         {
@@ -105502,8 +106834,8 @@
           "path": "components/net_shell/src/api_server.cpp",
           "language": "cpp",
           "lines": [
-            149,
-            155
+            151,
+            157
           ],
           "sha256": "d01c07280a8e890023525c1e390874ad8ee1fc822716450a10fa0cdb74e69837",
           "metrics": {
@@ -105537,8 +106869,8 @@
           "path": "components/net_shell/src/api_server.cpp",
           "language": "cpp",
           "lines": [
-            160,
-            204
+            162,
+            206
           ],
           "sha256": "6b0725a62d1949f61b505b67f34c133a7af51b835c2ed6f5ef8a5af8770d2cb1",
           "metrics": {
@@ -105556,8 +106888,8 @@
               "path": "components/net_shell/src/api_server.cpp",
               "language": "cpp",
               "lines": [
-                160,
-                172
+                162,
+                174
               ],
               "sha256": "f112a0a459b8a9b9f493b6286e11ca92be60bdf7e4ded298a78e1c4e1d137114",
               "metrics": {
@@ -105591,8 +106923,8 @@
               "path": "components/net_shell/src/api_server.cpp",
               "language": "cpp",
               "lines": [
-                175,
-                184
+                177,
+                186
               ],
               "sha256": "01a3ad9eceeb058b38fa3ef3c53b1799205faf86bfe5ac02d6c2b8ae51d100fc",
               "metrics": {
@@ -105626,8 +106958,8 @@
               "path": "components/net_shell/src/api_server.cpp",
               "language": "cpp",
               "lines": [
-                187,
-                192
+                189,
+                194
               ],
               "sha256": "976a656d9b6f6f7b5363794becc2fee077f3d4ba47f45572880d48e424453de3",
               "metrics": {
@@ -105661,8 +106993,8 @@
               "path": "components/net_shell/src/api_server.cpp",
               "language": "cpp",
               "lines": [
-                195,
-                204
+                197,
+                206
               ],
               "sha256": "3d8f6c0c33713b075b68448963d8258d649b5d4e1fc8bdca104b7cc142818fef",
               "metrics": {
@@ -266478,6 +267810,591 @@
     },
     {
       "kind": "module",
+      "name": "host_tests/net_api/bluetooth_long_tests.cpp",
+      "path": "host_tests/net_api/bluetooth_long_tests.cpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        253
+      ],
+      "sha256": "2dbc75df1e386468efa30242ddeb8bf5145b0a79df6c34635543751e389c2610",
+      "metrics": {
+        "length_lines": 235,
+        "max_line_width": 77,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "F67F-F760-1470-BD9E",
+      "children": [
+        {
+          "kind": "class",
+          "name": "Fakes",
+          "path": "host_tests/net_api/bluetooth_long_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            25,
+            29
+          ],
+          "sha256": "df62b625a566e193582745fe61925f420ed799847c08e8a0ed0b2abe8d6283cb",
+          "metrics": {
+            "field_count": 3,
+            "method_count": 0,
+            "length_lines": 5,
+            "has_docstring": true,
+            "is_public": false,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "1A99-3CD3-ED06-6523",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "Rig",
+          "path": "host_tests/net_api/bluetooth_long_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            33,
+            42
+          ],
+          "sha256": "4552615a74b4de87bbee9bd574b8cc52a800307f012ebcee83bb394179f46ae9",
+          "metrics": {
+            "field_count": 6,
+            "method_count": 0,
+            "length_lines": 10,
+            "has_docstring": true,
+            "is_public": false,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "FEA0-BCEF-5A8C-BA3F",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "post",
+          "path": "host_tests/net_api/bluetooth_long_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            45,
+            50
+          ],
+          "sha256": "5c28815515eb8d0eebf005a184d57e587fd77f5543fb8638964ae3b5d506d629",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 6,
+            "max_line_width": 64,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "2FC0-2247-1A21-A52E",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "errorBody",
+          "path": "host_tests/net_api/bluetooth_long_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            53,
+            56
+          ],
+          "sha256": "5dfe38f5a77d2a0b7adbe9413848fdc449f900919f236f5f558b7146a3c6566d",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 1,
+            "length_lines": 4,
+            "max_line_width": 77,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "60F5-6AF3-CBB6-5924",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "Asked",
+          "path": "host_tests/net_api/bluetooth_long_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            60,
+            63
+          ],
+          "sha256": "7e801489d0e4167d18ec3eadbc34a23b2e871a145d59ea07c012a98d947a3429",
+          "metrics": {
+            "field_count": 2,
+            "method_count": 0,
+            "length_lines": 4,
+            "has_docstring": true,
+            "is_public": false,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "AE69-8F4B-82F1-0BB6",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "BadBody",
+          "path": "host_tests/net_api/bluetooth_long_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            77,
+            80
+          ],
+          "sha256": "c2f830061c0e0e57d484b6ba3d10602683094ea9db482e24eb28d883603f8f4f",
+          "metrics": {
+            "field_count": 2,
+            "method_count": 0,
+            "length_lines": 4,
+            "has_docstring": true,
+            "is_public": false,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "BE4F-B312-787B-2636",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(BluetoothPower,OnAndOffAnswerAsTheLegacy)",
+          "path": "host_tests/net_api/bluetooth_long_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            95,
+            106
+          ],
+          "sha256": "4f2538b8bee5b6e494e916d221c27545df2092a2fb1beab2d03b99ccf589ec71",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 12,
+            "max_line_width": 66,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "3DA6-925D-8661-1F1A",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(BluetoothPower,WithTheAnalogSectionOffItIs503)",
+          "path": "host_tests/net_api/bluetooth_long_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            109,
+            118
+          ],
+          "sha256": "9de213a2490b699bdcc2c01907b8894ebdb95b0e2e66547566b84fa60dc475cc",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 10,
+            "max_line_width": 63,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "A5B8-C9DB-F9BE-90B2",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(BluetoothScan,TheBodyChoosesTheSecondsAndTheDeadlineAddsTheMargin)",
+          "path": "host_tests/net_api/bluetooth_long_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            121,
+            135
+          ],
+          "sha256": "4544fa974292cff237640f97ed5afb3cf6d452a3d05df907d6edff467bef2353",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 2,
+            "length_lines": 15,
+            "max_line_width": 72,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "4F44-F5A6-BD0E-2C39",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(BluetoothScan,AnUnreadableBodyOrAWrongTypeStartsNoScan)",
+          "path": "host_tests/net_api/bluetooth_long_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            138,
+            149
+          ],
+          "sha256": "555798aa38764f39dedc5c309d8cdb341074a003131361a8d959bfbc676ed559",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 2,
+            "length_lines": 12,
+            "max_line_width": 68,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "128A-6FFA-96EA-EF72",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(BluetoothScan,TheDevicesAreListedWithTheirSignal)",
+          "path": "host_tests/net_api/bluetooth_long_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            152,
+            164
+          ],
+          "sha256": "61e2784fd311213c4e8242e60d6f39a9ca35db53c4dfb05d35ea34b372076239",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 13,
+            "max_line_width": 63,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "970A-90D5-7483-8071",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(BluetoothConnect,TheSpeakerIsAskedWithItsNameAndMemory)",
+          "path": "host_tests/net_api/bluetooth_long_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            167,
+            182
+          ],
+          "sha256": "7f975f5b7b883ff3260ce58c5138f5830af73cfe46a47c09386868a0bb39a96f",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 16,
+            "max_line_width": 68,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "7905-FDC6-E3CD-C365",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(BluetoothConnect,WithoutSaveTheSpeakerIsNotKept)",
+          "path": "host_tests/net_api/bluetooth_long_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            185,
+            193
+          ],
+          "sha256": "9da1e3ca6ac72328bb5d528f4f87e3ee27a1cedd2a788f5ac200f6a56c5ff1c3",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 9,
+            "max_line_width": 70,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "09F7-6112-4B4E-2E1A",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(BluetoothConnect,ABadBodyConnectsNothing)",
+          "path": "host_tests/net_api/bluetooth_long_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            196,
+            207
+          ],
+          "sha256": "5a777c72c01c9e8160cf13de0898ef3c1fad2f9ba1d8723e47265803432d3594",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 2,
+            "length_lines": 12,
+            "max_line_width": 71,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "4E0F-0F24-A597-448C",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(BluetoothReconnect,TheSavedSpeakerIsAskedWithinTheDeadline)",
+          "path": "host_tests/net_api/bluetooth_long_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            210,
+            219
+          ],
+          "sha256": "2b83f9c1aa9351b46a723f63ee32f49aaafdf39da2bb2d398a5a2398c84ce7c7",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 10,
+            "max_line_width": 69,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "E1B1-83DE-B462-E22F",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(BluetoothLong,TheFailuresKeepTheLegacyTokens)",
+          "path": "host_tests/net_api/bluetooth_long_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            222,
+            236
+          ],
+          "sha256": "b032c7bef7f2f3eb71f11a79be6c9812d4e5da2e91ef6f9ba40acb5990707c9e",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 15,
+            "max_line_width": 65,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "C479-1E36-5A4F-17B4",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(BluetoothLong,ARefusedCommandReachesNoPort)",
+          "path": "host_tests/net_api/bluetooth_long_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            239,
+            253
+          ],
+          "sha256": "05e40ccfda707d9b23c3a9264aa6d9ca2dc4fd9391a6a7ace8116f565f702cc0",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 2,
+            "length_lines": 15,
+            "max_line_width": 75,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "402B-0ED3-6F88-8DE3",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "host_tests/net_api/bluetooth_query_tests.cpp",
       "path": "host_tests/net_api/bluetooth_query_tests.cpp",
       "language": "cpp",
@@ -267138,11 +269055,11 @@
       "language": "cpp",
       "lines": [
         2,
-        34
+        49
       ],
-      "sha256": "46eaa4bdab70a6eae9f524e7cde7037e5dd1af8b79a102ee4c3b810688549750",
+      "sha256": "216e43fd65cb0976771071b137222188aac90be9af8b9e04602b7365f0b317c5",
       "metrics": {
-        "length_lines": 33,
+        "length_lines": 48,
         "max_line_width": 68,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -267153,7 +269070,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "26F8-5A82-92E9-B63C",
+      "stamp": "9FEE-F289-29DE-FA17",
       "children": []
     },
     {
@@ -272691,11 +274608,11 @@
       "language": "cpp",
       "lines": [
         2,
-        83
+        97
       ],
-      "sha256": "4339eb32c557b617735f70544c24cbf20f320d4d91a4029fa1856da98c475945",
+      "sha256": "d07ee0b4e5ac0c40f2af5668fa1f9d5e5a1a9f54623b8c1e2dcda1f65d1c8d27",
       "metrics": {
-        "length_lines": 75,
+        "length_lines": 88,
         "max_line_width": 77,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -272706,7 +274623,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "575D-6B32-7BFA-3300",
+      "stamp": "3D9E-69DD-18F1-B8DD",
       "children": [
         {
           "kind": "class",
@@ -272715,13 +274632,13 @@
           "language": "cpp",
           "lines": [
             17,
-            26
+            30
           ],
-          "sha256": "986ebfea128811eb7b889f361f7077ca87ff6a2866ff26c9ea272866fb44c4aa",
+          "sha256": "ac01ca462fd9b3ff0ae904d0847a6ae5f69665aaee452e47aacb469e65cd2e1b",
           "metrics": {
-            "field_count": 4,
+            "field_count": 6,
             "method_count": 0,
-            "length_lines": 10,
+            "length_lines": 14,
             "has_docstring": true,
             "is_public": true,
             "undocumented_public_members": 0,
@@ -272731,7 +274648,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "687A-2958-484E-D6AB",
+          "stamp": "54AE-C39E-80E4-EBA9",
           "children": []
         },
         {
@@ -272740,33 +274657,68 @@
           "path": "host_tests/net_api/fake_bluetooth_control.hpp",
           "language": "cpp",
           "lines": [
-            30,
-            81
+            34,
+            95
           ],
-          "sha256": "3dbd27b601c3f55c0edf130d7426105ce24baf9c168e3adad4d64ac6debb6654",
+          "sha256": "1623544464382fb8a854afc828abb11a59005744213a84445b6a4643139092c0",
           "metrics": {
             "field_count": 3,
-            "method_count": 5,
-            "length_lines": 47,
+            "method_count": 6,
+            "length_lines": 56,
             "has_docstring": true,
             "is_public": true,
             "undocumented_public_members": 0,
-            "weighted_complexity": 5
+            "weighted_complexity": 6
           },
           "violations": [],
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "57CC-99F8-71C1-8682",
+          "stamp": "D9E9-288D-876F-AC0A",
           "children": [
+            {
+              "kind": "function",
+              "name": "api_test::FakeBluetoothControl::power",
+              "path": "host_tests/net_api/fake_bluetooth_control.hpp",
+              "language": "cpp",
+              "lines": [
+                45,
+                51
+              ],
+              "sha256": "abf4c2d96ed3a36c7f8bca97cb190bdc17e83056b7d2de3f1bf12c07ed66b96c",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 2,
+                "length_lines": 7,
+                "max_line_width": 69,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 3,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "4FAF-6B11-BE2C-6568",
+              "children": []
+            },
             {
               "kind": "function",
               "name": "api_test::FakeBluetoothControl::pairing",
               "path": "host_tests/net_api/fake_bluetooth_control.hpp",
               "language": "cpp",
               "lines": [
-                41,
-                46
+                55,
+                60
               ],
               "sha256": "80529a820d91c44df3af125e07708e278f83262e3670fb0584d4eb402f61c6a0",
               "metrics": {
@@ -272800,8 +274752,8 @@
               "path": "host_tests/net_api/fake_bluetooth_control.hpp",
               "language": "cpp",
               "lines": [
-                50,
-                54
+                64,
+                68
               ],
               "sha256": "6317f5e8a25f6f87f27c767f87a15774733cb35f4279032143c959a9d508107a",
               "metrics": {
@@ -272835,8 +274787,8 @@
               "path": "host_tests/net_api/fake_bluetooth_control.hpp",
               "language": "cpp",
               "lines": [
-                58,
-                63
+                72,
+                77
               ],
               "sha256": "b2f6eed72d50a275aa57f592d2f2444944dcbe3913dfb73ce432662cfaf9b1e7",
               "metrics": {
@@ -272870,8 +274822,8 @@
               "path": "host_tests/net_api/fake_bluetooth_control.hpp",
               "language": "cpp",
               "lines": [
-                67,
-                72
+                81,
+                86
               ],
               "sha256": "38b908a7374e37a86b2cd1b76795b71453242fdc89d6baab36efd70a080b909f",
               "metrics": {
@@ -272905,8 +274857,8 @@
               "path": "host_tests/net_api/fake_bluetooth_control.hpp",
               "language": "cpp",
               "lines": [
-                76,
-                80
+                90,
+                94
               ],
               "sha256": "5213dc4592af768fd5f95e13b96d476a7e4c79c48b0a1e688b98755e2858b65e",
               "metrics": {
@@ -272932,6 +274884,190 @@
               "level": "gold",
               "certified": true,
               "stamp": "5529-B10F-46FB-4FEB",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "host_tests/net_api/fake_bluetooth_discovery.hpp",
+      "path": "host_tests/net_api/fake_bluetooth_discovery.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        74
+      ],
+      "sha256": "65d0521db7351539fdbcd4aebb704bc6cdd073ec4714443e61aefdd4e17619d6",
+      "metrics": {
+        "length_lines": 68,
+        "max_line_width": 70,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "EA8A-3C1A-3F3E-82DA",
+      "children": [
+        {
+          "kind": "class",
+          "name": "api_test::BtDiscoveryCalls",
+          "path": "host_tests/net_api/fake_bluetooth_discovery.hpp",
+          "language": "cpp",
+          "lines": [
+            18,
+            27
+          ],
+          "sha256": "e016eeed92242ae07732413fb245d20263283a26f5afbcf71a7d21bdabd343a4",
+          "metrics": {
+            "field_count": 4,
+            "method_count": 0,
+            "length_lines": 10,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "CFF3-15C2-C624-7E0E",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "api_test::FakeBluetoothDiscovery",
+          "path": "host_tests/net_api/fake_bluetooth_discovery.hpp",
+          "language": "cpp",
+          "lines": [
+            31,
+            72
+          ],
+          "sha256": "037095f1bcd6fb48eb8d86e3473bc6b6b1f9c6a3dcf216e90a955feee0f3c515",
+          "metrics": {
+            "field_count": 3,
+            "method_count": 3,
+            "length_lines": 39,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 3
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "04A6-AE67-4856-0B39",
+          "children": [
+            {
+              "kind": "function",
+              "name": "api_test::FakeBluetoothDiscovery::scan",
+              "path": "host_tests/net_api/fake_bluetooth_discovery.hpp",
+              "language": "cpp",
+              "lines": [
+                44,
+                50
+              ],
+              "sha256": "de345e45f199a839b92eadfd63c51d5de59bcd887b60dce8ee621388f81d233d",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 2,
+                "length_lines": 7,
+                "max_line_width": 49,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 5,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "919D-4428-31D5-7983",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "api_test::FakeBluetoothDiscovery::connect",
+              "path": "host_tests/net_api/fake_bluetooth_discovery.hpp",
+              "language": "cpp",
+              "lines": [
+                54,
+                61
+              ],
+              "sha256": "e43c251c18765ef8730a39e962822583f97f5dca6ee7fbc8e7e1da350eb58495",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 2,
+                "length_lines": 8,
+                "max_line_width": 64,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 4,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "C5BA-ADFB-CCF6-966B",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "api_test::FakeBluetoothDiscovery::reconnect",
+              "path": "host_tests/net_api/fake_bluetooth_discovery.hpp",
+              "language": "cpp",
+              "lines": [
+                65,
+                71
+              ],
+              "sha256": "07590ee4369aa10d7e8ab7967ebf1773575dc9e9373328c4ece73ca942840add",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 7,
+                "max_line_width": 66,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 3,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "E99E-222F-97D8-48E5",
               "children": []
             }
           ]
@@ -282781,11 +284917,11 @@
       "language": "cpp",
       "lines": [
         2,
-        250
+        255
       ],
-      "sha256": "2ae4711a47506ab44adce40bf5c03303c53eef89eebf8029abdc144b232450e2",
+      "sha256": "bfa951932acf23c1dec7ecf96cddcd93154d1035cff83263c5b6f1cc95ed4ef6",
       "metrics": {
-        "length_lines": 236,
+        "length_lines": 241,
         "max_line_width": 76,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -282796,7 +284932,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "9702-5945-77B7-76FD",
+      "stamp": "D77A-B2CA-067E-2FA0",
       "children": [
         {
           "kind": "function",
@@ -283145,8 +285281,8 @@
           "path": "host_tests/net_api/route_table_tests.cpp",
           "language": "cpp",
           "lines": [
-            210,
-            217
+            215,
+            222
           ],
           "sha256": "377fddc6889d4e86e6574acb45cf5305a1faa18657d9d5554b1ad631dcdfe4fb",
           "metrics": {
@@ -283180,8 +285316,8 @@
           "path": "host_tests/net_api/route_table_tests.cpp",
           "language": "cpp",
           "lines": [
-            220,
-            236
+            225,
+            241
           ],
           "sha256": "4a30099c8482d3164fa1f2b8e1b280e49ce6bf8f305a9fd61e00a7d69072a561",
           "metrics": {
@@ -283215,8 +285351,8 @@
           "path": "host_tests/net_api/route_table_tests.cpp",
           "language": "cpp",
           "lines": [
-            239,
-            250
+            244,
+            255
           ],
           "sha256": "dc6f6c268369902c44729f97b37aa9e91fecfaa6acf488af9cd7d5420292b1c3",
           "metrics": {
@@ -291030,11 +293166,11 @@
       "language": "cpp",
       "lines": [
         2,
-        506
+        515
       ],
-      "sha256": "86d93904fbbea2d4870e007168f4eb4f1a56f3f9f3cc880886ae85b5c3e89120",
+      "sha256": "7ef017cde033a3e8074c26abd3f0c0ece3d8bfbe157035bae47e7cfcf132609e",
       "metrics": {
-        "length_lines": 480,
+        "length_lines": 489,
         "max_line_width": 80,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -291045,7 +293181,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "EF49-8A22-C6F6-0CA3",
+      "stamp": "DB6E-90B3-993E-CD7D",
       "children": [
         {
           "kind": "class",
@@ -291053,14 +293189,14 @@
           "path": "host_tests/net_shell/api_server_tests.cpp",
           "language": "cpp",
           "lines": [
-            117,
-            140
+            122,
+            146
           ],
-          "sha256": "81835fdb1768ee1c83b66431ed2e22a979aa8a7812520643e7edc79a1ccd6f14",
+          "sha256": "fb97f01dff581d02fa0146cc45f33b32667fb60ccb813745568a01252163dcd0",
           "metrics": {
             "field_count": 4,
             "method_count": 1,
-            "length_lines": 23,
+            "length_lines": 24,
             "has_docstring": false,
             "is_public": false,
             "undocumented_public_members": 0,
@@ -291070,7 +293206,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "A62B-7611-19A5-BA7F",
+          "stamp": "0421-DC01-5F52-9DD4",
           "children": [
             {
               "kind": "function",
@@ -291078,8 +293214,8 @@
               "path": "host_tests/net_shell/api_server_tests.cpp",
               "language": "cpp",
               "lines": [
-                128,
-                139
+                134,
+                145
               ],
               "sha256": "1a87998e5614e2238cddc274190b566ef4d35041647d5f0b5b4dda2cc78cc985",
               "metrics": {
@@ -291115,14 +293251,14 @@
           "path": "host_tests/net_shell/api_server_tests.cpp",
           "language": "cpp",
           "lines": [
-            144,
-            201
+            150,
+            210
           ],
-          "sha256": "a4c63dbfe18bd47e9001636ac14f319d23ba611e6a69e233bd438d29d20fde8e",
+          "sha256": "99d98c9adca71f1ceb65ca1692ec66d35e440487a2a6886854d4e23066ba2ab0",
           "metrics": {
             "field_count": 7,
             "method_count": 1,
-            "length_lines": 57,
+            "length_lines": 60,
             "has_docstring": true,
             "is_public": false,
             "undocumented_public_members": 0,
@@ -291132,7 +293268,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "9F5F-0DE5-E3D8-4329",
+          "stamp": "8AC9-ED1C-3AEF-644C",
           "children": [
             {
               "kind": "function",
@@ -291140,8 +293276,8 @@
               "path": "host_tests/net_shell/api_server_tests.cpp",
               "language": "cpp",
               "lines": [
-                192,
-                200
+                201,
+                209
               ],
               "sha256": "83576c3557d019fc01c2f3b5026a6b88a52f13231808a1132c2a24bb088db8ff",
               "metrics": {
@@ -291177,8 +293313,8 @@
           "path": "host_tests/net_shell/api_server_tests.cpp",
           "language": "cpp",
           "lines": [
-            206,
-            217
+            215,
+            226
           ],
           "sha256": "160cdd2b381cb58746b573950ad771921f19b4fc1ee34e7012ef3ee5140d195f",
           "metrics": {
@@ -291212,8 +293348,8 @@
           "path": "host_tests/net_shell/api_server_tests.cpp",
           "language": "cpp",
           "lines": [
-            220,
-            229
+            229,
+            238
           ],
           "sha256": "6134bc3d04732fe1b5e3db27c7ed5d80c7915f2da8d8c6da689f1068a6852d3c",
           "metrics": {
@@ -291247,8 +293383,8 @@
           "path": "host_tests/net_shell/api_server_tests.cpp",
           "language": "cpp",
           "lines": [
-            232,
-            253
+            241,
+            262
           ],
           "sha256": "6642b60317bf521a87c0cb3036a2cff079eb927672f6bd53c21a82d223224a76",
           "metrics": {
@@ -291282,8 +293418,8 @@
           "path": "host_tests/net_shell/api_server_tests.cpp",
           "language": "cpp",
           "lines": [
-            256,
-            267
+            265,
+            276
           ],
           "sha256": "440950824ea51b18bf0df62fe871299df3e7a7167e1e536699069d0f0f902dc5",
           "metrics": {
@@ -291317,8 +293453,8 @@
           "path": "host_tests/net_shell/api_server_tests.cpp",
           "language": "cpp",
           "lines": [
-            270,
-            280
+            279,
+            289
           ],
           "sha256": "3719930674327428275d99d61b47ebea9ffcb373cd8242edfd0044b1655bcfc3",
           "metrics": {
@@ -291352,8 +293488,8 @@
           "path": "host_tests/net_shell/api_server_tests.cpp",
           "language": "cpp",
           "lines": [
-            283,
-            297
+            292,
+            306
           ],
           "sha256": "1bd356d2fa2dba9fa6de9017cb9ccde7d0a04faafb468f35b83390b8d5d21e59",
           "metrics": {
@@ -291387,8 +293523,8 @@
           "path": "host_tests/net_shell/api_server_tests.cpp",
           "language": "cpp",
           "lines": [
-            300,
-            310
+            309,
+            319
           ],
           "sha256": "bb51d5aa97edf451b8a7987c7e145e5e053e7605ddb66e0fd3e2cc5dc25e2a54",
           "metrics": {
@@ -291422,8 +293558,8 @@
           "path": "host_tests/net_shell/api_server_tests.cpp",
           "language": "cpp",
           "lines": [
-            313,
-            322
+            322,
+            331
           ],
           "sha256": "72418b20687c751464ba02d2b1b6e463ad59a10c5c34bfbe99fe6c60543292d4",
           "metrics": {
@@ -291457,8 +293593,8 @@
           "path": "host_tests/net_shell/api_server_tests.cpp",
           "language": "cpp",
           "lines": [
-            325,
-            338
+            334,
+            347
           ],
           "sha256": "0dfed392918cb39d02d8e7cfb1b2b84fa0e309960ed01c2b3a4e5bc8ea270170",
           "metrics": {
@@ -291492,8 +293628,8 @@
           "path": "host_tests/net_shell/api_server_tests.cpp",
           "language": "cpp",
           "lines": [
-            341,
-            349
+            350,
+            358
           ],
           "sha256": "748f51ef4fd9dba550651462e805793a78fdc10f332796a93f7e44fe3229cb28",
           "metrics": {
@@ -291527,8 +293663,8 @@
           "path": "host_tests/net_shell/api_server_tests.cpp",
           "language": "cpp",
           "lines": [
-            353,
-            364
+            362,
+            373
           ],
           "sha256": "5cb04ec17786e4028407b10e4df4752c20573a29b0676e410a199d55c30bf574",
           "metrics": {
@@ -291562,8 +293698,8 @@
           "path": "host_tests/net_shell/api_server_tests.cpp",
           "language": "cpp",
           "lines": [
-            367,
-            376
+            376,
+            385
           ],
           "sha256": "e8f185c5e914cbd62c9bc874ab6a7a053065d9d5d1ddaf94b6a624356054b077",
           "metrics": {
@@ -291597,8 +293733,8 @@
           "path": "host_tests/net_shell/api_server_tests.cpp",
           "language": "cpp",
           "lines": [
-            379,
-            388
+            388,
+            397
           ],
           "sha256": "a0ba38522a94b4714b80d10b1ebaa4b34988539ce20db48798c0f8837ab5cc56",
           "metrics": {
@@ -291632,8 +293768,8 @@
           "path": "host_tests/net_shell/api_server_tests.cpp",
           "language": "cpp",
           "lines": [
-            391,
-            404
+            400,
+            413
           ],
           "sha256": "1a87c933a5bb23599391e86634151dfe42c50467d0985dcd94a528acc7af433c",
           "metrics": {
@@ -291667,8 +293803,8 @@
           "path": "host_tests/net_shell/api_server_tests.cpp",
           "language": "cpp",
           "lines": [
-            407,
-            418
+            416,
+            427
           ],
           "sha256": "2bc56411a28c32cb002bc5c389ddf6e5139922de5b912f0267f0773b52569637",
           "metrics": {
@@ -291702,8 +293838,8 @@
           "path": "host_tests/net_shell/api_server_tests.cpp",
           "language": "cpp",
           "lines": [
-            421,
-            433
+            430,
+            442
           ],
           "sha256": "ca710bc692c41452110d35062e4af4fd3cdc7336ee78c03997924b753983125b",
           "metrics": {
@@ -291737,8 +293873,8 @@
           "path": "host_tests/net_shell/api_server_tests.cpp",
           "language": "cpp",
           "lines": [
-            436,
-            448
+            445,
+            457
           ],
           "sha256": "f693082f9d182f215e0bbf1fe5398905699e6c8542fa3005a5f5f17095bedd92",
           "metrics": {
@@ -291772,8 +293908,8 @@
           "path": "host_tests/net_shell/api_server_tests.cpp",
           "language": "cpp",
           "lines": [
-            451,
-            464
+            460,
+            473
           ],
           "sha256": "3f55f842fe178ff0d4dc9683e8e0d6e478f621e155322cf369b647fbfc3a4255",
           "metrics": {
@@ -291807,8 +293943,8 @@
           "path": "host_tests/net_shell/api_server_tests.cpp",
           "language": "cpp",
           "lines": [
-            467,
-            488
+            476,
+            497
           ],
           "sha256": "353df02ea906d9a6f4f6e9c8a26640ff148e8cfdc09ad33d81e638e2d1e3814c",
           "metrics": {
@@ -291842,8 +293978,8 @@
           "path": "host_tests/net_shell/api_server_tests.cpp",
           "language": "cpp",
           "lines": [
-            491,
-            500
+            500,
+            509
           ],
           "sha256": "2878c200ccc63e4392f89fedd7da0a8e6f90847cb7d6ebe3ab501aef2dde30b7",
           "metrics": {
@@ -291877,8 +294013,8 @@
           "path": "host_tests/net_shell/api_server_tests.cpp",
           "language": "cpp",
           "lines": [
-            503,
-            506
+            512,
+            515
           ],
           "sha256": "4ce7a5b9d60fbeed04b4aef6a55f9726e6da55925149956b6f446dbd3da17f83",
           "metrics": {
@@ -291915,12 +294051,12 @@
       "language": "cpp",
       "lines": [
         2,
-        74
+        104
       ],
-      "sha256": "2d27b220936fd516ca93502bcdb3ee22d24de23eb09cab36e0cbf101209f67ce",
+      "sha256": "17f048d1b36f18c087b00e604c002e088df758bcafb6c297dbdee4f386b8c8d1",
       "metrics": {
-        "length_lines": 66,
-        "max_line_width": 75,
+        "length_lines": 93,
+        "max_line_width": 76,
         "todo_count": 0,
         "magic_numbers": 0,
         "mutable_globals": 0,
@@ -291930,7 +294066,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "E6D3-11D2-8EE1-3CCD",
+      "stamp": "5ECD-45AE-ABCA-8602",
       "children": [
         {
           "kind": "class",
@@ -291938,17 +294074,17 @@
           "path": "host_tests/net_shell/bluetooth_endpoint_sides.hpp",
           "language": "cpp",
           "lines": [
-            17,
-            21
+            19,
+            24
           ],
-          "sha256": "8ae68d54edcc21c88bbbf9a2353d99fbe95d4483d0bd283e55597deb093cbd45",
+          "sha256": "f69acf85b693692969a30bed8423d58b97fe3b292bc567f490a80439ec3bf30c",
           "metrics": {
-            "field_count": 3,
+            "field_count": 4,
             "method_count": 0,
-            "length_lines": 5,
+            "length_lines": 6,
             "has_docstring": true,
             "is_public": true,
-            "undocumented_public_members": 3,
+            "undocumented_public_members": 4,
             "weighted_complexity": 0
           },
           "violations": [
@@ -291957,17 +294093,17 @@
               "severity": "info",
               "title": "Public members of a class are documented",
               "metric": "undocumented_public_members",
-              "value": 3,
+              "value": 4,
               "threshold": 0,
               "operator": "==",
-              "line": 17,
+              "line": 19,
               "suppressed": false
             }
           ],
           "score": 98,
           "level": "gold",
           "certified": true,
-          "stamp": "21B4-C40C-A291-BD09",
+          "stamp": "F70C-8925-61F2-920B",
           "children": []
         },
         {
@@ -291976,8 +294112,8 @@
           "path": "host_tests/net_shell/bluetooth_endpoint_sides.hpp",
           "language": "cpp",
           "lines": [
-            25,
-            46
+            28,
+            49
           ],
           "sha256": "6ec33b7f4939181f718a9763463eb5c2eb386a261d614d443bcd60391f679f13",
           "metrics": {
@@ -291998,7 +294134,7 @@
               "value": 5,
               "threshold": 0,
               "operator": "==",
-              "line": 25,
+              "line": 28,
               "suppressed": false
             }
           ],
@@ -292013,8 +294149,8 @@
               "path": "host_tests/net_shell/bluetooth_endpoint_sides.hpp",
               "language": "cpp",
               "lines": [
-                27,
-                33
+                30,
+                36
               ],
               "sha256": "d17c73ab9362d9f16570a103b0666131201bfbe4aa86dc7347368df1f10a1847",
               "metrics": {
@@ -292044,7 +294180,7 @@
                   "value": false,
                   "threshold": true,
                   "operator": "==",
-                  "line": 27,
+                  "line": 30,
                   "suppressed": false
                 }
               ],
@@ -292060,8 +294196,8 @@
               "path": "host_tests/net_shell/bluetooth_endpoint_sides.hpp",
               "language": "cpp",
               "lines": [
-                42,
-                45
+                45,
+                48
               ],
               "sha256": "1562ffc07789f85347da8ded92443ad2110d9928d251cc18d4cd8dc0c9c82d66",
               "metrics": {
@@ -292093,21 +294229,21 @@
         },
         {
           "kind": "class",
-          "name": "net_shell_test::BluetoothSide",
+          "name": "net_shell_test::BluetoothLongSide",
           "path": "host_tests/net_shell/bluetooth_endpoint_sides.hpp",
           "language": "cpp",
           "lines": [
-            50,
-            72
+            53,
+            75
           ],
-          "sha256": "d2f6bd16d3645d9715973dcbef3a780e885272e8edb9798d55adb10736a0f4be",
+          "sha256": "211748470df960870e2c93e71f714e7d8ecd546ad611ce6df544820e22f58b0f",
           "metrics": {
-            "field_count": 6,
+            "field_count": 5,
             "method_count": 2,
             "length_lines": 21,
             "has_docstring": true,
             "is_public": true,
-            "undocumented_public_members": 7,
+            "undocumented_public_members": 6,
             "weighted_complexity": 2
           },
           "violations": [
@@ -292116,17 +294252,138 @@
               "severity": "info",
               "title": "Public members of a class are documented",
               "metric": "undocumented_public_members",
-              "value": 7,
+              "value": 6,
               "threshold": 0,
               "operator": "==",
-              "line": 50,
+              "line": 53,
               "suppressed": false
             }
           ],
           "score": 98,
           "level": "gold",
           "certified": true,
-          "stamp": "7E02-B132-7831-E519",
+          "stamp": "8274-B858-5EE6-F592",
+          "children": [
+            {
+              "kind": "function",
+              "name": "net_shell_test::BluetoothLongSide::BluetoothLongSide",
+              "path": "host_tests/net_shell/bluetooth_endpoint_sides.hpp",
+              "language": "cpp",
+              "lines": [
+                55,
+                61
+              ],
+              "sha256": "8fe88567a9ef0ecb092904b4ec15f430750512bc926881891af6082cad6851b2",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 2,
+                "length_lines": 7,
+                "max_line_width": 75,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [
+                {
+                  "rule_id": "CC-003",
+                  "severity": "info",
+                  "title": "Public functions have a docstring",
+                  "metric": "has_docstring",
+                  "value": false,
+                  "threshold": true,
+                  "operator": "==",
+                  "line": 55,
+                  "suppressed": false
+                }
+              ],
+              "score": 98,
+              "level": "gold",
+              "certified": true,
+              "stamp": "AE0A-1CB2-12A1-5BAC",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "net_shell_test::BluetoothLongSide::all",
+              "path": "host_tests/net_shell/bluetooth_endpoint_sides.hpp",
+              "language": "cpp",
+              "lines": [
+                71,
+                74
+              ],
+              "sha256": "77a60db3a242f79fe1af1acc3fb2a307e685b54f308c65aab2fe47c7e11bd412",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 4,
+                "max_line_width": 51,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 5,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "4405-8F18-B6C8-CC77",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "net_shell_test::BluetoothSide",
+          "path": "host_tests/net_shell/bluetooth_endpoint_sides.hpp",
+          "language": "cpp",
+          "lines": [
+            79,
+            102
+          ],
+          "sha256": "112c064802e28ed614db77eefa78cf2af486ce142c043299a2c69b219df10680",
+          "metrics": {
+            "field_count": 7,
+            "method_count": 2,
+            "length_lines": 22,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 8,
+            "weighted_complexity": 2
+          },
+          "violations": [
+            {
+              "rule_id": "CC-015",
+              "severity": "info",
+              "title": "Public members of a class are documented",
+              "metric": "undocumented_public_members",
+              "value": 8,
+              "threshold": 0,
+              "operator": "==",
+              "line": 79,
+              "suppressed": false
+            }
+          ],
+          "score": 98,
+          "level": "gold",
+          "certified": true,
+          "stamp": "A08E-9A1A-BBBA-7C7D",
           "children": [
             {
               "kind": "function",
@@ -292134,15 +294391,15 @@
               "path": "host_tests/net_shell/bluetooth_endpoint_sides.hpp",
               "language": "cpp",
               "lines": [
-                52,
-                57
+                81,
+                86
               ],
-              "sha256": "250bd5d42b68058c392304d3dc362b4df52b0021d2fcab2bdee71c3312330743",
+              "sha256": "d35da7ddd944fd4fda22b427b74b2ac81f0b410a692ae38afdbda6d947d233b0",
               "metrics": {
                 "cyclomatic_complexity": 1,
                 "parameter_count": 1,
                 "length_lines": 6,
-                "max_line_width": 63,
+                "max_line_width": 76,
                 "generic_name": false,
                 "swallowed_errors": 0,
                 "magic_numbers": 0,
@@ -292165,14 +294422,14 @@
                   "value": false,
                   "threshold": true,
                   "operator": "==",
-                  "line": 52,
+                  "line": 81,
                   "suppressed": false
                 }
               ],
               "score": 98,
               "level": "gold",
               "certified": true,
-              "stamp": "F194-6BE2-6277-0C06",
+              "stamp": "D642-ECE9-9FBA-0258",
               "children": []
             },
             {
@@ -292181,8 +294438,8 @@
               "path": "host_tests/net_shell/bluetooth_endpoint_sides.hpp",
               "language": "cpp",
               "lines": [
-                68,
-                71
+                98,
+                101
               ],
               "sha256": "d2e81ba1a638398b598a3b708ccfcab11b170e8929fe472bffa16fcc3e9962f0",
               "metrics": {
@@ -292221,11 +294478,11 @@
       "language": "cpp",
       "lines": [
         2,
-        71
+        93
       ],
-      "sha256": "69e7ec8bf7a35158cb92fda5bae171639e5dace129a0bc04b7d45019c8e3b5a1",
+      "sha256": "013eedbcdb66fdaba70475475347aaca58e890419a9095fbec0e553163313e74",
       "metrics": {
-        "length_lines": 67,
+        "length_lines": 88,
         "max_line_width": 76,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -292236,7 +294493,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "B822-FD29-0758-75A3",
+      "stamp": "6708-2CA8-7CC0-8755",
       "children": [
         {
           "kind": "class",
@@ -292245,13 +294502,13 @@
           "language": "cpp",
           "lines": [
             26,
-            34
+            35
           ],
-          "sha256": "8a1da693a472ef3e25faf2e2fe0134f80a71b9cab8bb8bfe76b5f3171a9cdde0",
+          "sha256": "e93cc22b0414bc804895bee308bfe4a316759ec5fb02042f679c5f5f9a17a34a",
           "metrics": {
             "field_count": 4,
             "method_count": 0,
-            "length_lines": 9,
+            "length_lines": 10,
             "has_docstring": true,
             "is_public": false,
             "undocumented_public_members": 0,
@@ -292261,7 +294518,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "357E-D02D-29AC-152A",
+          "stamp": "DD01-58EC-B748-F8D4",
           "children": []
         },
         {
@@ -292270,8 +294527,8 @@
           "path": "host_tests/net_shell/bluetooth_server_tests.cpp",
           "language": "cpp",
           "lines": [
-            39,
-            54
+            40,
+            55
           ],
           "sha256": "af43ddb67020eb13e7512683b384e3b7c58a8bf58f08f2a17617dbd5043559e7",
           "metrics": {
@@ -292305,8 +294562,8 @@
           "path": "host_tests/net_shell/bluetooth_server_tests.cpp",
           "language": "cpp",
           "lines": [
-            57,
-            71
+            58,
+            72
           ],
           "sha256": "d24f8b06371ff741dd0640ce436bbea917b53a5d773985148b729fcb75c2170d",
           "metrics": {
@@ -292332,6 +294589,41 @@
           "level": "gold",
           "certified": true,
           "stamp": "D4C1-5426-31B1-54C3",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST_F(BluetoothServerTest,TheLongOperationsRunOnTheWorker)",
+          "path": "host_tests/net_shell/bluetooth_server_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            75,
+            93
+          ],
+          "sha256": "bbe9a502aa2a5484d344bdd34e6e769c915d406c036557789ff0a3db2093fb8d",
+          "metrics": {
+            "cyclomatic_complexity": 3,
+            "parameter_count": 2,
+            "length_lines": 19,
+            "max_line_width": 76,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "98D1-9648-5162-3532",
           "children": []
         }
       ]
@@ -294685,11 +296977,11 @@
       "language": "cpp",
       "lines": [
         2,
-        195
+        212
       ],
-      "sha256": "521d4348c89c7420cc9429a6672ac6a7e11065a4f04056e8deaa5298184df279",
+      "sha256": "c85048c32b1550c71f190f4cc00d793c9df49d1af4a716894f2f863d81030416",
       "metrics": {
-        "length_lines": 193,
+        "length_lines": 210,
         "max_line_width": 78,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -294700,7 +296992,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "3309-0E33-A7E4-87BA",
+      "stamp": "CC2E-4426-EF23-BA54",
       "children": [
         {
           "kind": "class",
@@ -294737,11 +297029,11 @@
       "language": "cpp",
       "lines": [
         2,
-        510
+        511
       ],
-      "sha256": "8b77f3883bafbb383ae480c7a70b1b0add58d1721bbed387d3b1fa92304e4b41",
+      "sha256": "c31435b495f08e0398d6b207d1c72874881bc803ba4ff54cf11e0fbbecb657d7",
       "metrics": {
-        "length_lines": 460,
+        "length_lines": 461,
         "max_line_width": 77,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -294752,7 +297044,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "A0E1-5635-E4DA-231B",
+      "stamp": "2E3B-57FF-B6A2-CCE0",
       "children": [
         {
           "kind": "class",
@@ -296598,13 +298890,13 @@
           "language": "cpp",
           "lines": [
             453,
-            464
+            465
           ],
-          "sha256": "4baaeccc65a305fd66caedd7ec61a0ddb690dfd3ab454656f27b3ec96a7d87f9",
+          "sha256": "bdebe40cee6fdd75dac0c3d5bab79d873b87b570a8113af4ef5fbdee61a5fdc2",
           "metrics": {
             "field_count": 2,
             "method_count": 1,
-            "length_lines": 11,
+            "length_lines": 12,
             "has_docstring": true,
             "is_public": true,
             "undocumented_public_members": 3,
@@ -296626,7 +298918,7 @@
           "score": 98,
           "level": "gold",
           "certified": true,
-          "stamp": "7198-E3B1-DD91-68CD",
+          "stamp": "01A3-2523-91A3-BDBA",
           "children": [
             {
               "kind": "function",
@@ -296635,21 +298927,21 @@
               "language": "cpp",
               "lines": [
                 458,
-                463
+                464
               ],
-              "sha256": "914d816017438484a56d8cb0856a56c4c1777f8dac23eb49fd6fdbf5e8ecb4d2",
+              "sha256": "03c79630dc184e0ce6d63c623b0c734ffaeba73bd0b172e3c79c2c75f7757df4",
               "metrics": {
                 "cyclomatic_complexity": 1,
-                "parameter_count": 2,
-                "length_lines": 6,
-                "max_line_width": 52,
+                "parameter_count": 3,
+                "length_lines": 7,
+                "max_line_width": 63,
                 "generic_name": false,
                 "swallowed_errors": 0,
                 "magic_numbers": 0,
                 "max_nesting": 0,
                 "return_count": 1,
                 "boolean_parameters": 0,
-                "activated_objects": 4,
+                "activated_objects": 5,
                 "global_statements": 0,
                 "mixes_command_and_query": false,
                 "has_docstring": false,
@@ -296672,7 +298964,7 @@
               "score": 98,
               "level": "gold",
               "certified": true,
-              "stamp": "C479-4EF3-73F9-3778",
+              "stamp": "E4E1-98DD-ADFD-BD86",
               "children": []
             }
           ]
@@ -296683,8 +298975,8 @@
           "path": "host_tests/net_shell/real_endpoints.hpp",
           "language": "cpp",
           "lines": [
-            468,
-            508
+            469,
+            509
           ],
           "sha256": "4453ce7f124e5836bee1f9270b5d8e8366fa6d367fa4c42ce1b4d7c246958272",
           "metrics": {
@@ -296705,7 +298997,7 @@
               "value": 7,
               "threshold": 0,
               "operator": "==",
-              "line": 468,
+              "line": 469,
               "suppressed": false
             }
           ],
@@ -296720,8 +299012,8 @@
               "path": "host_tests/net_shell/real_endpoints.hpp",
               "language": "cpp",
               "lines": [
-                479,
-                485
+                480,
+                486
               ],
               "sha256": "e9f20dd9f39e97e183c1ff3cd430342549d68b3e34cc9b0535e1becedd3937b4",
               "metrics": {
@@ -296755,8 +299047,8 @@
               "path": "host_tests/net_shell/real_endpoints.hpp",
               "language": "cpp",
               "lines": [
-                489,
-                507
+                490,
+                508
               ],
               "sha256": "9486a8bad5c539920271b7980441f89334c622e082a20afcdbe1e147246bfc86",
               "metrics": {
@@ -376838,5 +379130,5 @@
       ]
     }
   ],
-  "certificate_id": "E105-2F20-A168-742E"
+  "certificate_id": "D963-11CE-2B1E-582B"
 }

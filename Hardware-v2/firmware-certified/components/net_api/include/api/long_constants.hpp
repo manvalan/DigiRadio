@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C24B-F810-C55B-BD66
+// uses-cert: stamp-file GOLD 90B9-28A4-BF66-5E21
 /// @file
 /// Longest time of each long operation of the API. The endpoint gives its
 /// deadline to the port, which answers PortFailure::Timeout past it. The
@@ -17,6 +17,13 @@ constexpr core::Delay<core::ms> kStationScanDeadline{85000};
 
 /// Scan of the whole FM band.
 constexpr core::Delay<core::ms> kBandScanDeadline{110000};
+
+/// Switching the Bluetooth module on or off: over the 25 s the module may
+/// take to be ready, under the 30 s the app waits to switch it off.
+constexpr core::Delay<core::ms> kBtPowerDeadline{28000};
+
+/// Time a Bluetooth scan is given beyond the seconds it listens.
+constexpr core::Delay<core::ms> kBtScanMargin{5000};
 
 /// Connection to a Bluetooth speaker.
 constexpr core::Delay<core::ms> kBtConnectDeadline{14000};

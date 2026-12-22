@@ -1,8 +1,9 @@
-// uses-cert: stamp-file GOLD 5B2D-7EDB-6228-B9B6
+// uses-cert: stamp-file GOLD EA4A-D9DC-361F-D133
 /// @file
 /// JSON of the Bluetooth routes, as the legacy firmware wrote it.
 #pragma once
 
+#include <cstdint>
 #include <expected>
 #include <optional>
 #include <string>
@@ -21,6 +22,10 @@ namespace api {
 [[nodiscard]] std::string serializeBtDevices(
     const std::vector<BtDeviceView>& devices);
 
+/// {"devices":[{"index","mac","name","rssi_dbm"}]}.
+[[nodiscard]] std::string serializeBtScan(
+    const std::vector<BtScanHit>& hits);
+
 /// {"configured":false}, or {"configured":true,"mac","name"}.
 [[nodiscard]] std::string serializeBtSpeaker(
     const std::optional<BtSpeaker>& speaker);
@@ -31,6 +36,23 @@ namespace api {
 /// The speaker of {"mac":…,"name":…}; the name may be left out. An address
 /// is twelve hexadecimal digits.
 [[nodiscard]] std::expected<BtSpeaker, ApiError> parseBtSpeaker(
+    std::string_view body);
+
+/// The seconds of {"seconds":1..255}; the default for an empty body, for no
+/// member or for a number out of range, as the legacy firmware.
+[[nodiscard]] std::expected<BtScanDuration, ApiError> parseBtScan(
+    std::string_view body);
+
+/// Why a connection body is refused.
+enum class BtConnectError : std::uint8_t {
+    /// No readable twelve digit address.
+    InvalidMac,
+    /// A name or a save flag of another type or not acceptable.
+    InvalidMember
+};
+
+/// The speaker of {"mac":…,"name":…,"save":…}; the last two may be left out.
+[[nodiscard]] std::expected<BtConnectRequest, BtConnectError> parseBtConnect(
     std::string_view body);
 
 /// The attempts of {"times":0..15}.

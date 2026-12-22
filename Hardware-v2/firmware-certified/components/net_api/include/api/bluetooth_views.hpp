@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2582-F9B1-1276-5EAC
+// uses-cert: stamp-file GOLD BD89-64DA-8A5E-758E
 /// @file
 /// The values of the Bluetooth ports, as the app sees the module.
 #pragma once
@@ -18,6 +18,7 @@
 #include "core/bounded.hpp"
 #include "core/id.hpp"
 #include "core/ids.hpp"
+#include "core/quantity.hpp"
 
 namespace api {
 
@@ -61,6 +62,44 @@ using A2dpCodecMask = core::Bounded<std::uint8_t, CodecMaskRange>;
 
 /// Whether to open or close the pairing window.
 enum class PairingRequest : std::uint8_t { Start, Stop };
+
+/// Whether to switch the module on or off; never the analog section.
+enum class BtPower : std::uint8_t { On, Off };
+
+/// Whether a connected speaker replaces the saved one.
+enum class SpeakerMemory : std::uint8_t { Forget, Keep };
+
+/// How long a scan listens: 1 to 255 seconds.
+// uses-cert: stamp GOLD 80B0-8420-187A-26AD
+class BtScanDuration {
+public:
+    /// The duration, or OutOfRange.
+    [[nodiscard]] static std::expected<BtScanDuration, ApiError> make(
+        core::Delay<core::s> duration);
+
+    /// The duration of a request that states none.
+    // uses-cert: stamp GOLD 1309-E60E-88D7-C219
+    [[nodiscard]] static BtScanDuration standard() noexcept
+    {
+        return BtScanDuration(core::Delay<core::s>(kDefaultBtScanSeconds));
+    }
+
+    /// The seconds it listens.
+    // uses-cert: stamp GOLD DD10-04C1-D701-B7F0
+    [[nodiscard]] core::Delay<core::s> value() const noexcept
+    {
+        return value_;
+    }
+
+private:
+    // uses-cert: stamp GOLD DF9C-BFAE-30C1-44D7
+    explicit BtScanDuration(core::Delay<core::s> value) noexcept
+        : value_(value)
+    {
+    }
+
+    core::Delay<core::s> value_;
+};
 
 /// Name of another device: at most kMaxPeerNameBytes bytes and no control
 /// character; it may be empty, as many devices tell none.
@@ -116,6 +155,26 @@ struct BtDeviceView {
     core::MacAddress mac;
     /// Its name.
     BtPeerName name;
+};
+
+/// A device a scan found.
+// uses-cert: stamp GOLD 48D7-3FE4-36FB-C5A5
+struct BtScanHit {
+    /// The device.
+    BtDeviceView device;
+    /// Its signal.
+    core::Level<core::dBm> rssi;
+};
+
+/// The speaker to connect.
+// uses-cert: stamp GOLD 7720-4CD7-29D7-9A41
+struct BtConnectRequest {
+    /// Its address.
+    core::MacAddress mac;
+    /// Its name, possibly empty.
+    BtPeerName name;
+    /// Whether it replaces the saved one.
+    SpeakerMemory memory;
 };
 
 /// The speaker kept for the reconnection.
