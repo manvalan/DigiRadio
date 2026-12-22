@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 05C4-2646-1395-463C
+// uses-cert: stamp-file GOLD 8051-063A-5364-CC85
 /// @file
 /// Start order of the boot path: wiring of the collaborators, no decisions
 /// of its own beyond the order in which they are asked.
@@ -18,7 +18,6 @@
 #include "boot/http_listener.hpp"
 #include "boot/network_stack.hpp"
 #include "boot/network_stack_status.hpp"
-#include "boot/no_credentials_policy.hpp"
 #include "boot/recovery_button_timeline.hpp"
 #include "boot/safe_return_status.hpp"
 #include "boot/self_test_source.hpp"
@@ -85,7 +84,7 @@ struct Services {
 /// Runs the start order: record the boot, sample the recovery button, apply
 /// the guard, start the stack, connect, serve. Confirmation runs later, through
 /// confirmTick().
-// uses-cert: stamp GOLD B1A0-61D9-6977-84DD
+// uses-cert: stamp GOLD 76A2-CF4A-124E-7C7F
 class Application {
 public:
     /// Wires the application to its services.
@@ -97,9 +96,9 @@ public:
     /// the error is returned; at the limit of the guard, MinimalMode.
     [[nodiscard]] std::expected<StartOutcome, BootError> startOrder();
 
-    /// Gives the guard, the confirm cycle and the rule of the missing
-    /// credentials the instant of the clock, once per period. In minimal
-    /// mode it does nothing.
+    /// Gives the guard and the confirm cycle the instant of the clock, once
+    /// per period. In minimal mode it does nothing. A board without network
+    /// stays in this image: nothing here leaves for safe because of it.
     [[nodiscard]] std::expected<void, BootError> confirmTick(
         core::Instant<core::ms> now);
 
@@ -113,15 +112,10 @@ private:
         BootError cause);
     void enterMinimalMode();
     void connectWifi();
-    [[nodiscard]] std::expected<void, BootError> superviseCredentials(
-        core::Instant<core::ms> now);
 
     Services services_;
     RecoveryButtonTimeline timeline_;
     ConfirmCycle confirm_;
-    NoCredentialsPolicy noCredentials_{
-        core::Instant<core::ms>{core::Delay<core::ms>{0}}};
-    bool leftForSafe_ = false;
     StartOutcome outcome_ = StartOutcome::Continued;
 };
 

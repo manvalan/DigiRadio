@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E2D5-EAF9-582E-60DE
+// uses-cert: stamp-file GOLD 5CCA-1AF7-AEB5-100B
 /// @file
 /// Values that the storage identity tests use. The tests name every number
 /// here, so that no literal other than 0, 1 and 2 appears in a test source.
@@ -7,6 +7,8 @@
 #include <array>
 #include <cstddef>
 #include <cstdint>
+
+#include "core/quantity.hpp"
 
 namespace storage_test {
 
@@ -29,9 +31,9 @@ constexpr std::array<std::uint8_t, 3> kW25q16jwImAnswer{0xEF, 0x70, 0x15};
 constexpr std::size_t kKnownPartCount = 3;
 
 /// Size of a 128 Mbit part.
-constexpr std::uint32_t kSize16Mib = 16777216;
+constexpr core::Size<core::bytes> kSize16Mib{16777216};
 /// Size of a 16 Mbit part.
-constexpr std::uint32_t kSize2Mib = 2097152;
+constexpr core::Size<core::bytes> kSize2Mib{2097152};
 
 /// An EUI-64 as a 24AA025E64 could hold it.
 constexpr std::array<std::uint8_t, 8> kEui{

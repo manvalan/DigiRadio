@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7E8F-FE29-499F-D224
+// uses-cert: stamp-file GOLD 84D9-087A-FC25-60C4
 /// @file
 /// Constants used only by the host tests of the boot core.
 #pragma once
@@ -46,9 +46,6 @@ constexpr std::uint32_t kConcurrentRounds = 20000;
 /// Confirm periods the cycle runs before the window, in the recheck test.
 constexpr std::size_t kRecheckedPeriods = 3;
 
-/// Delay the Architect set before a board with no way in leaves for safe.
-constexpr core::Delay<core::ms> kExpectedNoCredentialsDelay{120000};
-
 /// Seconds of the confirm window, one second short of it, and the instant at
 /// which the analog domain goes off in the restart test.
 constexpr core::Delay<core::s> kOneHour{3600};
@@ -79,9 +76,6 @@ constexpr core::Delay<core::ms> kTenMinutesMs{600000};
 
 /// Hours a board without consent or with a failed check is left running.
 constexpr std::int64_t kManyHours = 5;
-
-/// Failures in a row after which a failed BLE stack counts as down.
-constexpr std::uint32_t kExpectedBleDownAfterFailures = 3;
 
 /// Tasks the Architect wants the heartbeat table to hold.
 constexpr std::size_t kExpectedSupervisedTasks = 10;
@@ -133,5 +127,13 @@ constexpr std::uint8_t kRunningImageByte = 0xA5;
 
 /// Byte that fills the ELF digest of that image, a different one.
 constexpr std::uint8_t kElfImageByte = 0x3C;
+/// One step of a long run without network.
+constexpr core::Delay<core::ms> kOneMinute{60000};
+
+/// How long a board without network is watched.
+constexpr core::Delay<core::ms> kQuarterOfAnHour{900000};
+
+/// A BLE stack that has failed far too often to count as retried.
+constexpr std::uint32_t kManyBleFailures = 100;
 
 }  // namespace boot_test
