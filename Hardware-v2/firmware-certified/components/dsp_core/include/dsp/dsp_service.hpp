@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 98E8-8DD3-9EEB-89D4
+// uses-cert: stamp-file GOLD B6F3-0B39-0A47-B164
 /// @file
 /// The composition step of the ADAU1452: brings the chip up once when the
 /// analog supply is on. It never switches that supply, never writes an
@@ -59,7 +59,7 @@ struct DspServicePorts {
 /// One attempt for each time the analog supply comes on, then watch over
 /// the running core. step() and core() belong to the task that owns the SPI
 /// bus; state(), lastError() and heartbeat() may be asked from any task.
-// uses-cert: stamp GOLD 5441-18CD-4BB4-05A6
+// uses-cert: stamp GOLD 7D14-D7C1-AD29-1943
 class DspService final {
 public:
     /// Starts in AnalogOff and touches nothing. The ports and the probe must
@@ -105,7 +105,6 @@ private:
     void goOff();
     void bringUp();
     void supervise(BootInstant now);
-    std::expected<void, DspError> download(Esp32I2s option);
     void conclude(const std::expected<void, DspError>& outcome);
 
     DspServicePorts ports_;
