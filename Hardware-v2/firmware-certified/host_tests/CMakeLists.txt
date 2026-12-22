@@ -620,6 +620,7 @@ add_library(dsp_core
   ../components/dsp_core/src/sigma_protocol.cpp
   ../components/dsp_core/src/spi_adau_bus.cpp
   ../components/dsp_core/src/spi_frame.cpp
+  ../components/dsp_core/src/verified_stage_writer.cpp
   ../components/dsp_core/src/volume_ramp.cpp
   ../components/dsp_core/src/volume_readback.cpp
   ../components/dsp_core/src/zone_fit.cpp)

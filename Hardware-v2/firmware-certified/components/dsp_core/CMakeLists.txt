@@ -36,6 +36,7 @@ idf_component_register(SRCS
     "src/spi_adau_bus.cpp"
     "src/snapshot_run_state.cpp"
     "src/spi_frame.cpp"
+    "src/verified_stage_writer.cpp"
     "src/volume_ramp.cpp"
     "src/volume_readback.cpp"
     "src/zone_fit.cpp"

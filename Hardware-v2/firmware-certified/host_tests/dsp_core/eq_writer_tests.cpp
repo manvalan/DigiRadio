@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 570C-58C9-CF33-CFFD
+// uses-cert: stamp-file GOLD 7A41-CACD-DFDC-9DA2
 /// @file
 /// Host tests of the EQ writer: one safeload per band, locked stage, restore.
 
@@ -17,7 +17,7 @@
 namespace {
 
 /// The writer on fake ports.
-// uses-cert: stamp GOLD 32F1-B5AB-F478-7DCB
+// uses-cert: stamp GOLD 93F5-F8CF-8A21-22BD
 struct Bench {
     /// Shared call log.
     dsp::fakes::CallLog log;
@@ -29,8 +29,10 @@ struct Bench {
     dsp::fakes::FakeCoreProbe probe;
     /// Safeload over the bus.
     dsp::SafeloadWriter safeload{bus, delay};
+    /// Loads the stages.
+    dsp::VerifiedStageWriter stages{safeload, probe};
     /// Writer under test.
-    dsp::EqWriter writer{safeload, probe};
+    dsp::EqWriter writer{stages};
 };
 
 /// The reference band of the test constants.
