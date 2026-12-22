@@ -586,6 +586,7 @@ void lineBtToDsp(esp_bd_addr_t bt, std::vector<LineVerdict>& out)
 
 /** The three settings the test may change, as read at the start. */
 struct BtSettings {
+    std::string name;
     std::string mod;
     std::string aux;
     std::string i2s;
@@ -611,8 +612,14 @@ void restore(Bt1058At& at, const BtSettings& was, const std::string& espMac)
     const bool same = at.query("AT+MODCFG", "MODCFG") == was.mod
                       && at.query("AT+AUXCFG", "AUXCFG") == was.aux
                       && at.query("AT+I2SCFG", "I2SCFG") == was.i2s;
+    const bool sameName = at.query("AT+NAME", "NAME") == was.name;
+    if (!sameName && !was.name.empty()) {
+        (void)at.command("AT+NAME=" + was.name);
+    }
     if (same || was.mod.empty()) {
-        at.note("impostazioni BT1058 come all'inizio\n");
+        at.note(at.query("AT+NAME", "NAME") == was.name
+                    ? "impostazioni e nome BT1058 come all'inizio\n"
+                    : "ATTENZIONE: nome BT1058 diverso da quello iniziale\n");
         return;
     }
     (void)at.command("AT+MODCFG=" + was.mod);
@@ -629,8 +636,10 @@ void btLines(std::vector<LineVerdict>& out)
         out.push_back({"4-5 BT1058", LineResult::Fail, "il BT1058 non risponde agli AT\n" + at.log()});
         return;
     }
-    const BtSettings was{at.query("AT+MODCFG", "MODCFG"), at.query("AT+AUXCFG", "AUXCFG"),
-                         at.query("AT+I2SCFG", "I2SCFG")};
+    const BtSettings was{at.query("AT+NAME", "NAME"), at.query("AT+MODCFG", "MODCFG"),
+                         at.query("AT+AUXCFG", "AUXCFG"), at.query("AT+I2SCFG", "I2SCFG")};
+    at.note("trovato: nome " + was.name + ", MODCFG " + was.mod + ", AUXCFG " + was.aux
+            + ", I2SCFG " + was.i2s + "\n");
     esp_bd_addr_t bt = {};
     std::string btHex;
     std::uint8_t mine[6] = {};
