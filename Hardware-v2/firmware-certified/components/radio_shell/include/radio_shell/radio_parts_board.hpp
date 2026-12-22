@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C715-F202-FE51-4A1D
+// uses-cert: stamp-file GOLD 6CA0-44FB-D280-A7B8
 /// @file
 /// The groups a RadioStack is made of.
 #pragma once
@@ -8,8 +8,8 @@
 #include "boot/run_condition.hpp"
 #include "boot_shell/esp_clock_api.hpp"
 #include "boot_shell/esp_task_api.hpp"
-#include "platform/analog_gate.hpp"
 #include "platform/gpio_pin.hpp"
+#include "radio/analog_state.hpp"
 #include "radio/analog_window.hpp"
 #include "radio/beating_delay.hpp"
 #include "radio/boot_loader.hpp"
@@ -36,37 +36,38 @@
 #include "radio_shell/radio_mailbox.hpp"
 #include "radio_shell/radio_signals.hpp"
 #include "radio_shell/radio_task.hpp"
-#include "radio_shell/rails_radio_analog.hpp"
 #include "radio_shell/rtos_tick_api.hpp"
 #include "radio_shell/store_flash_reader.hpp"
 
 namespace radio_shell {
 
-/// The crystal of the board. Both must outlive the stack.
-// uses-cert: stamp GOLD 9FEF-B5E2-9CA4-113B
+/// The records of the crystal. Both must outlive the stack.
+// uses-cert: stamp GOLD 6E34-6294-7121-94ED
 struct CrystalSeams {
-    /// Values in use.
-    radio::CrystalSettings& settings;
     /// Record of a calibration.
     radio::IXtalStore& store;
+    /// Legacy record of the EEPROM U1, read once when the stack is built.
+    const radio::ILegacyXtalRecord& legacy;
 };
 
-/// The lines of the chip and what gates them. All must outlive the stack.
-// uses-cert: stamp GOLD 0AD8-DC14-9A13-D7B1
+/// What the stack takes from the board: the lines of the chip, the state of
+/// the analog side that gates them, the image store and the crystal records.
+/// The stack creates none of them; all must outlive it.
+// uses-cert: stamp GOLD 3781-B6C7-7E88-422A
 struct RadioBoardSeams {
-    /// Analog gate, which also floats the lines below.
-    const platform::AnalogGate& gate;
-    /// RSTB, the same object the gate floats.
+    /// Analog side: on only while the lines below may be used.
+    const radio::IAnalogState& analog;
+    /// RSTB, the same object the analog gate floats.
     platform::IGpioPin& rstb;
-    /// SMODE, the same object the gate floats.
+    /// SMODE, the same object the analog gate floats.
     platform::IGpioPin& smode;
-    /// INTB, the same object the gate floats.
+    /// INTB, the same object the analog gate floats.
     const platform::IGpioPin& intb;
     /// SPI device of the chip.
     IReopenableSpi& spi;
     /// Main flash, which holds the image store.
     const IFlashChipApi& flash;
-    /// Crystal values in use and their record.
+    /// Records of the crystal.
     CrystalSeams crystal;
 };
 
@@ -90,13 +91,11 @@ struct RadioSystemSeams {
 };
 
 /// RSTB and SPI behind the analog side.
-// uses-cert: stamp GOLD CD0D-B920-664C-7C46
+// uses-cert: stamp GOLD C1D1-69FC-6C2C-B2A3
 struct RadioLines {
     /// Gates the lines of the board.
-    RadioLines(const RadioBoardSeams& board, const boot::IClock& uptime);
+    explicit RadioLines(const RadioBoardSeams& board);
 
-    /// Analog side.
-    RailsRadioAnalog analog;
     /// Power-on in use.
     radio::AnalogWindow window;
     /// RSTB with SMODE.
@@ -126,11 +125,11 @@ struct RadioPace {
 };
 
 /// The image store and the boot of the chip.
-// uses-cert: stamp GOLD 0B1D-CFFF-D578-9E9F
+// uses-cert: stamp GOLD 5F85-1908-AED3-3B89
 struct RadioChip {
     /// Over the gated lines.
     RadioChip(const RadioBoardSeams& board, RadioLines& lines,
-              RadioPace& pace);
+              RadioPace& pace, const radio::CrystalSettings& crystal);
 
     /// Image store.
     StoreFlashReader flash;

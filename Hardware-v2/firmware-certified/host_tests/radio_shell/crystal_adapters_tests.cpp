@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CEB5-F76C-8C2E-15C7
+// uses-cert: stamp-file GOLD 5405-3A23-B4B7-7B4C
 /// @file
 /// Tests of the two crystal records over the NVS and the I2C fakes.
 
@@ -11,9 +11,10 @@
 #include "../radio_core/xtal_record_values.hpp"
 #include "../storage_core/fake_eeprom_bus.hpp"
 #include "boot_shell/esp_values.hpp"
-#include "radio_shell/crystal_boot.hpp"
+#include "radio/crystal_resolver.hpp"
 #include "radio_shell/eeprom_xtal_record.hpp"
 #include "radio_shell/nvs_xtal_store.hpp"
+#include "radio_shell/unreachable_xtal_record.hpp"
 
 namespace {
 
@@ -130,23 +131,25 @@ TEST(EepromXtalRecord, TakesAFailingBusAsUnreadable)
     EXPECT_TRUE(rig.bus.writes().empty());
 }
 
-// uses-cert: stamp GOLD A2FC-D2DC-68DA-E15D
+// uses-cert: stamp GOLD 92BA-D06D-5DC7-4BBB
 TEST(CrystalBoot, StartsFromTheEepromWithoutAnNvsRecord)
 {
     const NvsRig nvs;
     EepromRig eeprom;
     eeprom.write();
     const auto chosen =
-        radio_shell::resolveCrystal(nvs.store, eeprom.eeprom);
+        radio::CrystalResolver(nvs.store, eeprom.record).resolve();
     EXPECT_EQ(chosen.origin, radio::CrystalOrigin::Eeprom);
     EXPECT_EQ(chosen.params, radio_test::kRecordParams);
 }
 
-// uses-cert: stamp GOLD 63AD-A6BA-DC4E-8148
+// uses-cert: stamp GOLD C81F-BD63-5D9E-39E6
 TEST(CrystalBoot, FallsBackToTheFactoryValuesWithoutABus)
 {
     const NvsRig nvs;
-    const auto chosen = radio_shell::resolveCrystal(nvs.store);
+    const radio_shell::UnreachableXtalRecord legacy;
+    const auto chosen =
+        radio::CrystalResolver(nvs.store, legacy).resolve();
     EXPECT_EQ(chosen.origin, radio::CrystalOrigin::Default);
     EXPECT_EQ(chosen.params, radio::kDefaultPowerUp);
     EXPECT_EQ(chosen.eeprom, radio::RecordState::Unreadable);

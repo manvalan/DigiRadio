@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5A1F-E6E8-4763-455F
+// uses-cert: stamp-file GOLD CC75-4019-FFA4-307A
 /// @file
 /// The groups a RadioStack is made of.
 
@@ -9,14 +9,12 @@
 
 namespace radio_shell {
 
-// uses-cert: stamp GOLD 4969-51B5-CF9C-72D5
-RadioLines::RadioLines(const RadioBoardSeams& board,
-                       const boot::IClock& uptime)
-    : analog(board.gate, uptime),
-      window(analog),
+// uses-cert: stamp GOLD 6EA0-63E5-91D6-2A9B
+RadioLines::RadioLines(const RadioBoardSeams& board)
+    : window(board.analog),
       modeReset(board.rstb, board.smode),
       rstb(modeReset, window),
-      reopening(board.spi, analog),
+      reopening(board.spi, board.analog),
       spi(reopening, window)
 {
 }
@@ -30,9 +28,9 @@ RadioPace::RadioPace(const RadioSystemSeams& system)
 {
 }
 
-// uses-cert: stamp GOLD 00CB-E4C7-0E67-2690
+// uses-cert: stamp GOLD 3A77-2FEF-B4D8-3340
 RadioChip::RadioChip(const RadioBoardSeams& board, RadioLines& lines,
-                     RadioPace& pace)
+                     RadioPace& pace, const radio::CrystalSettings& crystal)
     : flash(board.flash),
       images(flash),
       cts(lines.spi, pace.clock, pace.beating, &board.intb),
@@ -41,7 +39,7 @@ RadioChip::RadioChip(const RadioBoardSeams& board, RadioLines& lines,
       setup(transport),
       loader({transport, lines.rstb, pace.beating, pace.clock, setup},
              images.images(),
-             board.crystal.settings)
+             crystal)
 {
 }
 

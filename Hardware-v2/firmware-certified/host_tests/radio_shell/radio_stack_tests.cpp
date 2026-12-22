@@ -1,10 +1,13 @@
-// uses-cert: stamp-file GOLD DC3B-C13B-407C-368C
+// uses-cert: stamp-file GOLD 3717-49D2-F1D0-979D
 /// @file
 /// Host tests of the whole radio over fakes of the board.
 
 #include <gtest/gtest.h>
 
+#include <memory>
+
 #include "../boot_shell/fake_timing_apis.hpp"
+#include "../radio_core/xtal_record_values.hpp"
 #include "radio_stack_rig.hpp"
 
 namespace {
@@ -18,7 +21,7 @@ constexpr std::uint8_t kAnyChannel = 1;
 }  // namespace
 
 /// With the analog side off a turn of the task uses no line and no bus.
-// uses-cert: stamp GOLD 3A6D-A620-89F3-FAC7
+// uses-cert: stamp GOLD 009E-8F0A-1491-F658
 TEST(RadioStack, AnalogOffTouchesNothing)
 {
     RadioStackRig rig;
@@ -27,7 +30,6 @@ TEST(RadioStack, AnalogOffTouchesNothing)
     EXPECT_TRUE(rig.board.smode.calls().empty());
     EXPECT_EQ(rig.board.spi.reopened, 0);
     EXPECT_EQ(rig.board.spi.transfers, 0);
-    EXPECT_TRUE(rig.board.domain.enable.calls().empty());
     EXPECT_FALSE(rig.stack.health().health().analog);
 }
 
@@ -93,4 +95,18 @@ TEST(RadioStack, TheTaskEntryParksWhenTheLoopEnds)
     const auto spec = *rig.system.tasks.started();
     spec.entry(spec.context);
     EXPECT_TRUE(rig.system.tasks.suspended());
+}
+
+/// The stack resolves the crystal from the records it is given.
+// uses-cert: stamp GOLD F4DC-934B-2F36-189B
+TEST(RadioStack, StartsFromTheLegacyRecordItIsGiven)
+{
+    RadioStackRig rig;
+    rig.legacy.held = radio::RecordRead::valid(radio_test::kRecordParams);
+    const auto stack = std::make_unique<radio_shell::RadioStack>(
+        rig.boardSeams(), rig.systemSeams());
+    const auto crystal = stack->health().health().crystal;
+    ASSERT_TRUE(crystal.has_value());
+    EXPECT_EQ(crystal->origin, radio::CrystalOrigin::Eeprom);
+    EXPECT_EQ(crystal->params, radio_test::kRecordParams);
 }

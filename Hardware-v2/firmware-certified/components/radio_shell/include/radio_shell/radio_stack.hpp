@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C35A-7EAC-FD7E-B044
+// uses-cert: stamp-file GOLD 377C-9FD8-5B1A-DF6F
 /// @file
 /// The whole radio over the seams of the board.
 #pragma once
@@ -21,9 +21,11 @@
 namespace radio_shell {
 
 /// The radio from the chip lines to the tuner port. It is large (service,
-/// mailbox): keep it static. Building it reads the image store once; no
-/// line and no bus is touched until a command finds the analog side on.
-// uses-cert: stamp GOLD C543-DDBF-F128-165A
+/// mailbox): keep it static. Building it reads the image store and the
+/// crystal records once (the NVS must be initialised, and no other task may
+/// be using the bus of the EEPROM); no line and no bus of the chip is
+/// touched until a command finds the analog side on.
+// uses-cert: stamp GOLD 614A-6CB4-65B8-391A
 class RadioStack final {
 public:
     /// The seams must outlive the stack.
@@ -52,6 +54,7 @@ private:
     RadioSystemSeams system_;
     RadioLines lines_;
     RadioPace pace_;
+    radio::CrystalSettings crystal_;
     RadioChip chip_;
     radio::RadioService service_;
     RadioFront front_;

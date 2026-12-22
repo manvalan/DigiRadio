@@ -1118,13 +1118,11 @@ add_library(radio_shell_logic
   ../components/radio_shell/src/radio_clock.cpp
   ../components/radio_shell/src/radio_delay.cpp
   ../components/radio_shell/src/store_flash_reader.cpp
-  ../components/radio_shell/src/rails_radio_analog.cpp
   ../components/radio_shell/src/epoch_spi_device.cpp
   ../components/radio_shell/src/radio_parts_board.cpp
   ../components/radio_shell/src/radio_stack.cpp
   ../components/radio_shell/src/nvs_xtal_store.cpp
-  ../components/radio_shell/src/eeprom_xtal_record.cpp
-  ../components/radio_shell/src/crystal_boot.cpp)
+  ../components/radio_shell/src/eeprom_xtal_record.cpp)
 target_include_directories(radio_shell_logic PUBLIC
   ../components/radio_shell/include)
 target_link_libraries(radio_shell_logic PUBLIC radio_core radio_api
@@ -1725,7 +1723,7 @@ target_link_libraries(radio_health_bridge_tests PRIVATE radio_health
   GTest::gtest_main)
 add_test(NAME radio_health_bridge_tests COMMAND radio_health_bridge_tests)
 
-foreach(radio_piece rails_radio_analog epoch_spi_device radio_stack)
+foreach(radio_piece epoch_spi_device radio_stack)
   add_executable(${radio_piece}_tests radio_shell/${radio_piece}_tests.cpp)
   target_include_directories(${radio_piece}_tests PRIVATE radio_core
     platform_core boot_shell)

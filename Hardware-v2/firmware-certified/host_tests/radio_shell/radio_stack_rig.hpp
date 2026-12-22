@@ -1,18 +1,16 @@
-// uses-cert: stamp-file GOLD DC26-2B86-D9B1-3407
+// uses-cert: stamp-file GOLD 72B3-48AC-6868-933E
 /// @file
 /// A RadioStack over fakes of the board.
 #pragma once
 
 #include "../boot_shell/fake_timing_apis.hpp"
-#include "../platform_core/command_key_for_tests.hpp"
-#include "../platform_core/gate_rig.hpp"
+#include "../platform_core/fake_gpio_pin.hpp"
+#include "fake_analog_state.hpp"
 #include "fake_radio_signals.hpp"
 #include "fake_reopenable_spi.hpp"
 #include "fake_rtos_tick_api.hpp"
 #include "../radio_core/fake_xtal_stores.hpp"
-#include "platform/board_constants.hpp"
 #include "radio/boot_constants.hpp"
-#include "radio/crystal_settings.hpp"
 #include "radio_shell/radio_stack.hpp"
 #include "radio_shell/radio_task_constants.hpp"
 #include "store_chip_api.hpp"
@@ -35,10 +33,10 @@ public:
 };
 
 /// Fakes of the lines of the chip and of the flash.
-// uses-cert: stamp GOLD 73AC-8025-4CC8-A3DC
+// uses-cert: stamp GOLD BC44-70EC-1C8D-78EE
 struct RigBoard {
-    /// Enable line, switch and gate.
-    platform_test::FakePowerDomain domain;
+    /// Analog side, off until the test powers it.
+    SetAnalog analog;
     /// RSTB.
     platform_test::FakeGpioPin rstb;
     /// SMODE.
@@ -70,38 +68,42 @@ struct RigSystem {
     SetRun run;
 };
 
-/// A board with no crystal record.
-constexpr radio::ResolvedCrystal kFactoryCrystal{
-    radio::kDefaultPowerUp, radio::CrystalOrigin::Default,
-    radio::RecordState::Absent, radio::RecordState::Absent};
-
 /// Every seam of the radio, and the radio over them.
-// uses-cert: stamp GOLD 9293-1130-DFF1-9CB5
+// uses-cert: stamp GOLD BEFB-7FC6-C502-4771
 struct RadioStackRig {
     /// The board.
     RigBoard board;
     /// Time and tasks.
     RigSystem system;
-    /// Crystal values of the boot.
-    radio::CrystalSettings crystal{kFactoryCrystal};
     /// Record of a calibration.
     radio_test::FakeXtalStore store;
-    /// The unit under test.
-    radio_shell::RadioStack stack{
-        {board.domain.gate, board.rstb, board.smode, board.intb, board.spi,
-         board.flash, {crystal, store}},
-        {system.timer, system.uptime, system.ticks, system.signals,
-         system.monitor, system.tasks, system.run}};
+    /// Legacy record of the EEPROM.
+    radio_test::FakeLegacyXtal legacy;
+    /// What the stack takes from the board.
+    // uses-cert: stamp GOLD 2247-EA25-7AFB-89A2
+    [[nodiscard]] radio_shell::RadioBoardSeams boardSeams()
+    {
+        return {board.analog, board.rstb, board.smode, board.intb,
+                board.spi,    board.flash, {store, legacy}};
+    }
 
-    /// Powers the domain as a person would, and lets it settle.
-    // uses-cert: stamp GOLD 8BB3-8E3E-FD0C-0201
+    /// Time and tasks of the stack.
+    // uses-cert: stamp GOLD B8D6-7938-E2F8-C486
+    [[nodiscard]] radio_shell::RadioSystemSeams systemSeams()
+    {
+        return {system.timer,   system.uptime, system.ticks, system.signals,
+                system.monitor, system.tasks,  system.run};
+    }
+
+    /// The unit under test.
+    radio_shell::RadioStack stack{boardSeams(), systemSeams()};
+
+    /// Turns the analog side on, as its owner would after a command.
+    // uses-cert: stamp GOLD 8DCC-FEE9-C94C-7EF2
     void powerOn()
     {
-        const auto command = platform::CommandAuthority::fromCommand(
-            platform_test::CommandKeyForTests::make(),
-            platform::CommandSource::Http);
-        static_cast<void>(board.domain.gate.enableAnalog(command, 0));
-        system.uptime.setNowMs(platform::kAnalogSettleMs);
+        board.analog.on = true;
+        ++board.analog.cycles;
     }
 };
 

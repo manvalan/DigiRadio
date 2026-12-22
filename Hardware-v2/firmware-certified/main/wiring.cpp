@@ -1,11 +1,9 @@
-// uses-cert: stamp-file GOLD 0F2C-09FC-B683-CC54
+// uses-cert: stamp-file GOLD 40AE-9838-C284-B946
 /// @file
 /// Construction of the boot path groups, in dependency order, and the start
 /// of the boot once every group exists.
 
 #include "wiring.hpp"
-
-#include <array>
 
 #include "boot/wifi_roam_constants.hpp"
 #include "firmware_constants.hpp"
@@ -78,26 +76,6 @@ boot_shell::PeriodicPlan blePlan()
         boot_shell::kBleSamplePeriodMs};
 }
 
-/// Sections of the health card. One section always fits and has its own
-/// name, so the list is never refused.
-// uses-cert: stamp GOLD C859-F0BE-0DE4-265D
-boot::HealthSections healthSections(const boot::IHealthSection& tuner)
-{
-    const std::array<const boot::IHealthSection*, 1> list{&tuner};
-    return boot::HealthSections::create(list).value_or(
-        boot::HealthSections{});
-}
-
-/// Services of the board that the radio task runs on.
-// uses-cert: stamp GOLD 7FD7-4A1C-98E9-5355
-RadioHost radioHost(Board& board)
-{
-    return RadioHost{board.seams.storage.nvs,
-                     board.seams.time.clock, board.base.link.clock,
-                     board.base.link.monitor, board.seams.time.tasks,
-                     board.supervision.run};
-}
-
 }  // namespace
 
 /// The state is built from the seams it reads and writes through.
@@ -141,19 +119,16 @@ Roaming::Roaming(RadioSeams& radio, boot_shell::WifiStation& station,
 
 /// The web side reads the health through the bridge, bound later by the
 /// supervision that builds the health source.
-// uses-cert: stamp GOLD 85F6-3F6E-06DD-BCF7
-Web::Web(Foundations& base, RadioSeams& radio,
-         const boot::IHealthSection& tuner)
-    : healthEndpoint(bridge, boot::BuildInfo{kFirmwareName},
-                     healthSections(tuner)),
-      recoveryEndpoint(base.persistence.table, base.persistence.control),
-      upload(base.persistence.table, base.roaming.update,
-             base.persistence.control),
+// uses-cert: stamp GOLD 3DC0-86CC-75FA-A859
+Web::Web(Persistence& persistence, RadioSeams& radio, Roaming& roaming,
+         Maintenance& maintenance)
+    : healthEndpoint(bridge, boot::BuildInfo{kFirmwareName}),
+      recoveryEndpoint(persistence.table, persistence.control),
+      upload(persistence.table, roaming.update, persistence.control),
       server(radio.http,
              boot_shell::ServerEndpoints{
                   healthEndpoint, recoveryEndpoint, upload,
-                  base.maintenance.passwordEndpoint,
-                  ble_maint::kBlePasswordPath})
+                  maintenance.passwordEndpoint, ble_maint::kBlePasswordPath})
 {
 }
 
@@ -264,10 +239,10 @@ BleSide::BleSide(const BleSideParts& parts)
 }
 
 /// Builds the groups in the order they depend on each other.
-// uses-cert: stamp GOLD 9062-7BD5-6389-622B
+// uses-cert: stamp GOLD DD7F-4B45-82F3-828B
 Board::Board()
     : base(seams),
-      web(base, seams.radio, tuner.section),
+      web(base.persistence, seams.radio, base.roaming, base.maintenance),
       diagnostics(seams.storage, base.persistence, base.link),
       supervision(SupervisionParts{seams.storage, base.persistence, base.link,
                                    web, diagnostics, base.roaming,
@@ -284,24 +259,12 @@ void initStorage(StorageSeams& storage)
     static_cast<void>(storage.nvs.initialize());
 }
 
-/// Starts the radio task. A radio that cannot start leaves the rest of the
-/// board running: the health then shows a radio that does nothing.
-// uses-cert: stamp GOLD 3D41-BE26-B216-7BDD
-void startTuner(Board& board)
-{
-    static_cast<void>(startRadio(board.tuner, radioHost(board)));
-}
-
-/// Floats the analog pins and holds the analog power off before anything
-/// else, then runs the start order, reads the slots once, runs the boot
-/// checks and starts the Wi-Fi, BLE, radio and confirm tasks. The tasks
-/// start only when the boot continued in this image.
-// uses-cert: stamp GOLD 08DB-5008-3CF7-1FCE
+/// Runs the start order, then reads the slots once, runs the boot checks and
+/// starts the Wi-Fi, BLE and confirm tasks. They start only when the boot
+/// continued in this image.
+// uses-cert: stamp GOLD E2EA-690A-392F-1586
 void runBoot(Board& board)
 {
-    // A failure leaves the pins refused all the same: nothing here can do
-    // more, and the boot must reach the network.
-    static_cast<void>(board.tuner.analog.gate.bootSafe());
     initStorage(board.seams.storage);
     const auto outcome = board.supervision.app.startOrder();
     if (!outcome || *outcome == boot::StartOutcome::SafeRequested) {
@@ -309,7 +272,6 @@ void runBoot(Board& board)
     }
     static_cast<void>(board.supervision.wifiTask.start());
     static_cast<void>(board.ble.task.start());
-    startTuner(board);
     static_cast<void>(board.supervision.health.refreshSlotFacts());
     board.diagnostics.checks.runBootChecks();
     static_cast<void>(board.supervision.confirm.start());
