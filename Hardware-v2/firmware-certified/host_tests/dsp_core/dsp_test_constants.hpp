@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C380-4EAA-2331-06E8
+// uses-cert: stamp-file GOLD F69C-3ED0-9E76-B41A
 /// @file
 /// Expected values of the ADAU1452 host tests, kept here so that the test
 /// sources hold no number.
@@ -491,10 +491,6 @@ constexpr std::size_t kSigmaOneWord = 4;
 constexpr std::size_t kSigmaFiveWords = 20;
 constexpr std::size_t kSigmaSixWords = 24;
 constexpr std::size_t kSigmaTornWord = 6;
-/// The largest block and one byte more.
-constexpr std::size_t kSigmaOversize = 4081;
-/// Enough bytes to overflow the parser in one chunk.
-constexpr std::size_t kSigmaFlood = 20000;
 /// Settle wait after a slow register, as logged by the fake delay.
 constexpr std::string_view kSigmaSlowWait = "delay.wait 100";
 

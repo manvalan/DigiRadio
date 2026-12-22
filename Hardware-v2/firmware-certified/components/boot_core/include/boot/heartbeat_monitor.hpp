@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B528-32AC-E1AF-C9A8
+// uses-cert: stamp-file GOLD AE1B-54F6-025B-301C
 /// @file
 /// Heartbeat monitor that detects a boot task that has stopped running.
 #pragma once
@@ -15,8 +15,21 @@
 
 namespace boot {
 
-/// Identity of a supervised task, chosen by the task that registers.
-enum class TaskId : std::uint8_t {};
+/// Places of the heartbeat table, one for the cycle of each service.
+enum class TaskId : std::uint8_t {
+    Confirm = 1,
+    Wifi,
+    Ble,
+    Radio,
+    Dsp,
+    Bt,
+    Output,
+    Services,
+};
+
+static_assert(static_cast<std::size_t>(TaskId::Services)
+                  < kMaxSupervisedTasks,
+              "every supervised task must have a place in the table");
 
 /// Reasons why a supervision call is refused.
 enum class MonitorError { TableFull, AlreadyRegistered, UnknownTask };
