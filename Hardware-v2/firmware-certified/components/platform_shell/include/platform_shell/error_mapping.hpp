@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F8F3-0784-5BCF-77FA
+// uses-cert: stamp-file GOLD 8827-A9DF-1895-4267
 /// @file
 /// Turns the raw results of ESP-IDF calls into the results of the board
 /// interfaces. No ESP-IDF header is needed, so it is tested on the host.
@@ -6,6 +6,7 @@
 
 #include <cstddef>
 
+#include "core/quantity.hpp"
 #include "platform/platform_error.hpp"
 
 namespace platform_shell {
@@ -29,12 +30,12 @@ namespace platform_shell {
 
 /// Bytes sent, from the count a UART write returned: a negative count is a
 /// Driver error.
-[[nodiscard]] platform::PlatformResult<std::size_t> sentBytes(
+[[nodiscard]] platform::PlatformResult<core::Size<core::bytes>> sentBytes(
     int count) noexcept;
 
 /// Bytes received, from the count a UART read returned: no byte is a
 /// Timeout and a negative count is a Driver error.
-[[nodiscard]] platform::PlatformResult<std::size_t> receivedBytes(
+[[nodiscard]] platform::PlatformResult<core::Size<core::bytes>> receivedBytes(
     int count) noexcept;
 
 }  // namespace platform_shell

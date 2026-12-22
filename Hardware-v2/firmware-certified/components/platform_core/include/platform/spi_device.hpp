@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C901-9033-7878-1FA4
+// uses-cert: stamp-file GOLD 359F-6AF0-BC11-80D1
 /// @file
 /// Interface of one SPI device on the shared bus.
 #pragma once
@@ -7,13 +7,14 @@
 #include <cstdint>
 #include <span>
 
+#include "core/quantity.hpp"
 #include "platform/platform_error.hpp"
 
 namespace platform {
 
 /// One SPI device. The chip select line is handled inside the concrete
 /// device, so the caller only moves bytes.
-// uses-cert: stamp GOLD 37E1-FEB8-CE36-E404
+// uses-cert: stamp GOLD D46F-3266-A5A1-978E
 class ISpiDevice {
 public:
     /// Lets the concrete device release its resources.
@@ -24,7 +25,7 @@ public:
     /// dummy bytes for the reply it expects, and skips the bytes received
     /// while the command was going out. Returns the number of bytes
     /// received into in.
-    [[nodiscard]] virtual PlatformResult<std::size_t> transfer(
+    [[nodiscard]] virtual PlatformResult<core::Size<core::bytes>> transfer(
         std::span<const std::uint8_t> out,
         std::span<std::uint8_t> in) = 0;
 

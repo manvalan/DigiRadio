@@ -32,7 +32,7 @@ struct FlashIdentity {
 /// until identify has accepted the part, and for addresses beyond its
 /// size. A program or erase that fails on the bus or times out leaves the
 /// device unidentified, because the flash may still be busy.
-// uses-cert: stamp GOLD E47C-97BD-2EC2-ADDF
+// uses-cert: stamp GOLD 0EAD-EC38-770F-B56C
 class SpiNorFlash {
 public:
     /// What the driver works with. All must outlive the driver.

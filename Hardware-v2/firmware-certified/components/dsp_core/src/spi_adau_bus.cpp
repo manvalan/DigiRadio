@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 65F8-6990-0B83-A166
+// uses-cert: stamp-file GOLD D18E-574D-5757-B4FC
 /// @file
 /// Transfers of the ADAU1452 over the board SPI device.
 
@@ -7,6 +7,7 @@
 #include <algorithm>
 
 #include "dsp/platform_errors.hpp"
+#include "platform/byte_count.hpp"
 
 namespace dsp {
 
@@ -33,7 +34,7 @@ std::expected<void, DspError> SpiAdauBus::write(
     return {};
 }
 
-// uses-cert: stamp GOLD E1BB-B4F0-FACF-5D66
+// uses-cert: stamp GOLD BB95-7D15-DAF7-F2CE
 std::expected<void, DspError> SpiAdauBus::read(
     std::uint16_t address, std::span<std::uint8_t> out)
 {
@@ -48,7 +49,7 @@ std::expected<void, DspError> SpiAdauBus::read(
     if (!received) {
         return std::unexpected(toDspError(received.error()));
     }
-    if (*received < length) {
+    if (*received < platform::byteCount(length)) {
         return std::unexpected(DspError::Spi);
     }
     std::ranges::copy_n(

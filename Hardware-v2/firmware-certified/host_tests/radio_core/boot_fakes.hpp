@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C446-1674-C873-77DE
+// uses-cert: stamp-file GOLD B88E-79A1-9741-693D
 /// @file
 /// Test doubles of the boot: a chip that answers by the last command, the
 /// RSTB line, the delay, an image, all writing one journal.
@@ -13,6 +13,7 @@
 
 #include "boot_test_constants.hpp"
 #include "fake_radio_time.hpp"
+#include "platform/byte_count.hpp"
 #include "platform/gpio_pin.hpp"
 #include "platform/spi_device.hpp"
 #include "radio/image_crc32.hpp"
@@ -125,7 +126,7 @@ struct ChipScript {
 };
 
 /// Chip that answers according to the last command written to it.
-// uses-cert: stamp GOLD 1A27-4B6A-67A8-95D8
+// uses-cert: stamp GOLD CF09-4C18-0FAC-3464
 class BootChip final : public platform::ISpiDevice {
 public:
     /// Both must outlive the chip.
@@ -154,17 +155,17 @@ public:
     }
 
     /// Takes a command, or answers a read.
-    // uses-cert: stamp GOLD 3D66-BFC3-7A6A-D41C
-    [[nodiscard]] platform::PlatformResult<std::size_t> transfer(
+    // uses-cert: stamp GOLD 27F7-B007-63BF-6632
+    [[nodiscard]] platform::PlatformResult<core::Size<core::bytes>> transfer(
         std::span<const std::uint8_t> out,
         std::span<std::uint8_t> in) override
     {
         if (in.empty()) {
             take(out);
-            return std::size_t{0};
+            return platform::byteCount(0);
         }
         answer(in);
-        return in.size();
+        return platform::byteCount(in.size());
     }
 
 private:

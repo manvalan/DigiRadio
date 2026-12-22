@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9AC5-A0B7-9434-E69C
+// uses-cert: stamp-file GOLD 845A-3A25-FEFD-623D
 /// @file
 /// Translation of ESP-IDF results into the board results.
 
@@ -7,6 +7,7 @@
 #include <cstddef>
 #include <expected>
 
+#include "core/quantity.hpp"
 #include "platform/platform_error.hpp"
 #include "platform_shell/esp_code_constants.hpp"
 
@@ -57,17 +58,19 @@ platform::PlatformStatus statusOf(int espCode) noexcept
     return {};
 }
 
-// uses-cert: stamp GOLD FADC-6F9B-A1DD-8604
-platform::PlatformResult<std::size_t> sentBytes(int count) noexcept
+// uses-cert: stamp GOLD 32FD-2073-C4E8-BBBF
+platform::PlatformResult<core::Size<core::bytes>> sentBytes(
+    int count) noexcept
 {
     if (count < 0) {
         return std::unexpected(platform::PlatformError::Driver);
     }
-    return static_cast<std::size_t>(count);
+    return core::Size<core::bytes>(count);
 }
 
-// uses-cert: stamp GOLD 1103-6AF8-BA1A-B7B4
-platform::PlatformResult<std::size_t> receivedBytes(int count) noexcept
+// uses-cert: stamp GOLD 22A4-C3BB-5400-4B18
+platform::PlatformResult<core::Size<core::bytes>> receivedBytes(
+    int count) noexcept
 {
     if (count == 0) {
         return std::unexpected(platform::PlatformError::Timeout);

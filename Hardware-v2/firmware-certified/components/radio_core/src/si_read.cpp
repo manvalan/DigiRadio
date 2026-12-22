@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F4DF-45B3-BFC5-E30D
+// uses-cert: stamp-file GOLD 2304-6110-8C8D-B760
 /// @file
 /// One read of the Si4684.
 
@@ -6,7 +6,7 @@
 
 namespace radio {
 
-// uses-cert: stamp GOLD 8EEA-A9BB-B6FB-FDD5
+// uses-cert: stamp GOLD 859F-C91C-E6B5-33E9
 RadioResult<SiReply> readSiReply(platform::ISpiDevice& bus,
                                  std::span<const std::uint8_t> zeros,
                                  std::span<std::uint8_t> buffer)
@@ -15,7 +15,8 @@ RadioResult<SiReply> readSiReply(platform::ISpiDevice& bus,
     if (!received) {
         return std::unexpected(RadioError::Bus);
     }
-    return SiReply::parse(buffer.first(*received));
+    const auto length = static_cast<std::size_t>(received->value());
+    return SiReply::parse(buffer.first(length));
 }
 
 }  // namespace radio

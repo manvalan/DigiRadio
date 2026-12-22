@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 25EE-5510-491B-E256
+// uses-cert: stamp-file GOLD 5CF4-8A05-EB92-B669
 /// @file
 /// Tests of the translation of ESP-IDF results into board results.
 
@@ -6,6 +6,7 @@
 
 #include <cstddef>
 
+#include "platform/byte_count.hpp"
 #include "platform/platform_error.hpp"
 #include "platform_shell/error_mapping.hpp"
 #include "platform_shell/esp_code_constants.hpp"
@@ -60,10 +61,10 @@ TEST(ErrorMapping, FailedCodeIsStatusWithItsError)
     EXPECT_EQ(status.error(), PlatformError::Timeout);
 }
 
-// uses-cert: stamp GOLD 4F06-65E5-54CE-EBEE
+// uses-cert: stamp GOLD 7345-9FDC-B1C0-220F
 TEST(ErrorMapping, SentCountIsReturned)
 {
-    EXPECT_EQ(sentBytes(2), std::size_t{2});
+    EXPECT_EQ(sentBytes(2), platform::byteCount(2));
 }
 
 // uses-cert: stamp GOLD 4836-B1E5-4EA4-29C2
@@ -72,10 +73,10 @@ TEST(ErrorMapping, NegativeSentCountIsDriver)
     EXPECT_EQ(sentBytes(kEspCodeFail).error(), PlatformError::Driver);
 }
 
-// uses-cert: stamp GOLD 0A1D-6A8E-89DC-2F40
+// uses-cert: stamp GOLD E483-0047-F3EA-F0B4
 TEST(ErrorMapping, ReceivedCountIsReturned)
 {
-    EXPECT_EQ(receivedBytes(1), std::size_t{1});
+    EXPECT_EQ(receivedBytes(1), platform::byteCount(1));
 }
 
 // uses-cert: stamp GOLD 41B1-520B-6730-7FA4

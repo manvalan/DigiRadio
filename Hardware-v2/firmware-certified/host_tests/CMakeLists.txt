@@ -801,7 +801,8 @@ add_library(platform_shell_host
   ../components/platform_shell/src/error_mapping.cpp)
 target_include_directories(platform_shell_host PUBLIC
   ../components/platform_shell/include
-  ../components/platform_core/include)
+  ../components/platform_core/include
+  ../components/core/include)
 
 add_executable(error_mapping_tests
   platform_shell/error_mapping_tests.cpp)

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C2EF-6FFC-9593-B043
+// uses-cert: stamp-file GOLD 6CE1-FA07-0D9B-1BF1
 /// @file
 /// Test double of the radio SPI device: a scripted sequence of replies and a
 /// record of every transfer.
@@ -12,6 +12,7 @@
 #include <vector>
 
 #include "fake_radio_time.hpp"
+#include "platform/byte_count.hpp"
 #include "platform/spi_device.hpp"
 
 namespace radio_test {
@@ -32,7 +33,7 @@ struct Transfer {
 
 /// SPI device whose reads follow a script. A transfer that asks for no bytes
 /// is a write and uses no reply. The last reply repeats.
-// uses-cert: stamp GOLD 832F-125F-0A85-7658
+// uses-cert: stamp GOLD 0826-C1AB-93BD-62ED
 class FakeRadioSpi final : public platform::ISpiDevice {
 public:
     /// The device stamps its transfers with the given clock.
@@ -62,8 +63,8 @@ public:
     }
 
     /// Records the transfer and answers with the next scripted reply.
-    // uses-cert: stamp GOLD F29E-A499-3F5B-90D6
-    [[nodiscard]] platform::PlatformResult<std::size_t> transfer(
+    // uses-cert: stamp GOLD C3FB-DEA3-6DC2-FFF8
+    [[nodiscard]] platform::PlatformResult<core::Size<core::bytes>> transfer(
         std::span<const std::uint8_t> out,
         std::span<std::uint8_t> in) override
     {
@@ -72,7 +73,7 @@ public:
         if (transfers_.size() > healthyUntil_) {
             return std::unexpected(platform::PlatformError::Timeout);
         }
-        return in.empty() ? 0 : deliver(in);
+        return platform::byteCount(in.empty() ? 0 : deliver(in));
     }
 
 private:
