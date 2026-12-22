@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2B4F-BDC2-5364-4089
+// uses-cert: stamp-file GOLD B0F0-B89A-D18B-AE7C
 /// @file
 /// Unit conversions of the storage adapters.
 #pragma once
@@ -36,5 +36,15 @@ inline constexpr std::uint32_t kBlockEraseWorstMs = 4100;
 /// SPI_FLASH_GENERIC_SECTOR_ERASE_TIMEOUT_MS): the longest a read of the ID
 /// may wait behind the erase of another task.
 inline constexpr std::uint32_t kSectorEraseWorstMs = 600;
+
+/// Name of the fs task in the logs.
+inline constexpr char kFsTaskName[] = "fs";
+/// Stack of the fs task, in bytes in ESP-IDF: the format and the mount of
+/// the library run on it.
+inline constexpr std::uint32_t kFsTaskStackBytes = 6144;
+/// Priority of the fs task: the idle one (filesystem.md).
+inline constexpr std::uint32_t kFsTaskPriority = 0;
+/// Jobs the queue of the fs task holds: one format at a time.
+inline constexpr std::uint32_t kFsQueueLength = 1;
 
 }  // namespace storage_shell

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F06B-4EDE-705D-33F2
+// uses-cert: stamp-file GOLD 9656-AB1C-706E-F878
 /// @file
 /// Read the ID again, or publish the failure of the volume.
 #include "diag_board/u3_watch.hpp"
@@ -7,7 +7,7 @@
 
 namespace diag {
 
-// uses-cert: stamp GOLD 022B-4366-DCE2-5887
+// uses-cert: stamp GOLD 055B-55EF-2BCB-113E
 void U3Watch::booted(const storage::U3Look& look, core::Instant<core::ms> at)
 {
     flash_.onIdentify(look.outcome, look.identity, at);
@@ -17,7 +17,7 @@ void U3Watch::booted(const storage::U3Look& look, core::Instant<core::ms> at)
     }
 }
 
-// uses-cert: stamp GOLD E5B0-E561-8298-F57F
+// uses-cert: stamp GOLD E271-21BA-6A87-D8BE
 void U3Watch::tick(core::Instant<core::ms> now)
 {
     if (!passed_) {
@@ -33,7 +33,7 @@ void U3Watch::tick(core::Instant<core::ms> now)
     publish({health, now});
 }
 
-// uses-cert: stamp GOLD 9D63-3F13-76E9-79EB
+// uses-cert: stamp GOLD 44E9-8298-7423-C6A4
 U3Watch::Health U3Watch::healthOf(
     const storage::FsSnapshot& snapshot) noexcept
 {
@@ -43,13 +43,16 @@ U3Watch::Health U3Watch::healthOf(
     if (snapshot.state == storage::FsState::Unavailable) {
         return Health::Unavailable;
     }
+    if (snapshot.state == storage::FsState::Formatting) {
+        return Health::Formatting;
+    }
     if (snapshot.state != storage::FsState::Mounted) {
         return Health::Unknown;
     }
     return snapshot.usage ? Health::Sound : Health::Io;
 }
 
-// uses-cert: stamp GOLD 169A-6A55-7F43-DB74
+// uses-cert: stamp GOLD 589D-ED57-E092-7B6F
 void U3Watch::publish(const Published& next)
 {
     if (next.health == Health::Sound) {
@@ -57,12 +60,16 @@ void U3Watch::publish(const Published& next)
         return;
     }
     last_ = next;
+    if (next.health == Health::Formatting) {
+        flash_.onFormatting(next.at);
+        return;
+    }
     flash_.onVolumeFault(next.health == Health::Io ? VolumeFault::Io
                                                    : VolumeFault::Unavailable,
                          next.at);
 }
 
-// uses-cert: stamp GOLD A18F-282D-B252-5BE5
+// uses-cert: stamp GOLD D660-A264-B678-7C09
 void U3Watch::reread(core::Instant<core::ms> at)
 {
     const auto id = identity_.readId();

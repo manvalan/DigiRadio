@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0277-4DD3-F1BD-7D2C
+// uses-cert: stamp-file GOLD D17D-C660-FFB3-00C6
 /// @file
 /// Keeps the verdict of U3 true after the boot, by reading its ID again.
 /// It is in diag_board because it feeds a check: storage must not depend on
@@ -18,20 +18,21 @@ namespace diag {
 /// While the filesystem on U3 is healthy, the ID of U3 is read again
 /// through its owner and compared with the one of the boot: only a real
 /// reading renews the pass. A failure of the filesystem is published
-/// instead when it is not healthy. A boot that did not pass is never
-/// replaced. Another ID than the one of the boot, seen once, stays Failed
-/// until the reboot, so the image cannot confirm in that boot; a read that
-/// failed may pass again, and is counted.
+/// instead when it is not healthy, and NotRun "formatting" while the volume
+/// is being formatted. A boot that did not pass is never replaced. Another
+/// ID than the one of the boot, seen once, stays Failed until the reboot,
+/// so the image cannot confirm in that boot; a read that failed may pass
+/// again, and is counted.
 ///
 /// Call booted() once, before the task that ticks starts; tick() only from
 /// the services loop. The read of the ID may wait up to
 /// storage_shell::kSectorEraseWorstMs (600 ms) behind a sector erase, so it
 /// must never run on the DSP, radio, BT or HTTP tasks. With the period of
 /// the loop (svc_shell::kServicesPeriod, 100 ms) a beat of the Services
-/// task is at most 700 ms after the one before, against the
-/// boot::kHeartbeatTimeout of 5000 ms: 4300 ms of margin for the other
-/// works of the loop. A static_assert of the host tests holds it.
-// uses-cert: stamp GOLD 54B0-6C0B-36A6-1DA2
+/// task is at most 700 ms after the one before, under half of the
+/// boot::kHeartbeatTimeout of 10000 ms. A static_assert of the host tests
+/// holds it.
+// uses-cert: stamp GOLD 5E2B-8D80-DBE0-D827
 class U3Watch {
 public:
     /// The check it feeds, the service it asks and the chip it reads; all
@@ -48,13 +49,20 @@ public:
 
     /// Publishes the verdict when a period has passed, or at once when the
     /// health of the volume changed. It does nothing while the volume is
-    /// not yet mounted or is being formatted. While U3 is busy it publishes
-    /// nothing, so the last pass ages, and it asks again at the next tick.
+    /// not yet mounted. While it is being formatted the ID is not read and
+    /// the verdict says why. While U3 is busy it publishes nothing, so the
+    /// last pass ages, and it asks again at the next tick.
     void tick(core::Instant<core::ms> now);
 
 private:
     /// What the filesystem says of U3.
-    enum class Health : std::uint8_t { Unknown, Sound, Unavailable, Io };
+    enum class Health : std::uint8_t {
+        Unknown,
+        Sound,
+        Formatting,
+        Unavailable,
+        Io
+    };
 
     /// What was published last and when.
     // uses-cert: stamp GOLD A0E8-8ACE-6FAF-44AA

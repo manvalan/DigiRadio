@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 24CC-CC89-1BF6-016A
+// uses-cert: stamp-file GOLD B437-2F35-0A75-7065
 /// @file
 /// Mount, usage and format of U3. This is the only source that names the
 /// format of the library.
@@ -103,7 +103,7 @@ private:
 
 }  // namespace
 
-// uses-cert: stamp GOLD FCEA-4FF4-0308-D803
+// uses-cert: stamp GOLD F173-D4C2-5AC4-8953
 LittleFsVolume::LittleFsVolume(const LittleFsParts& parts,
                                const storage::U3Probe& probe) noexcept
     : parts_{parts}
@@ -113,7 +113,7 @@ LittleFsVolume::LittleFsVolume(const LittleFsParts& parts,
     }
 }
 
-// uses-cert: stamp GOLD 25E7-C76E-CD37-7AC1
+// uses-cert: stamp GOLD E5C5-39CD-20F1-FA0C
 platform::PlatformStatus LittleFsVolume::mount(storage::FsTarget target)
 {
     if (mounted_) {
@@ -130,7 +130,7 @@ platform::PlatformStatus LittleFsVolume::mount(storage::FsTarget target)
     return done;
 }
 
-// uses-cert: stamp GOLD 2DBC-870B-65CF-6EE3
+// uses-cert: stamp GOLD 1238-18F8-FA20-D97F
 platform::PlatformStatus LittleFsVolume::format(storage::FsTarget target)
 {
     if (const auto down = unmountIfMounted(); !down) {
@@ -146,7 +146,7 @@ platform::PlatformStatus LittleFsVolume::format(storage::FsTarget target)
     return wipe(*partition);
 }
 
-// uses-cert: stamp GOLD 2CE0-4ECA-83E0-0E18
+// uses-cert: stamp GOLD C3C5-64E1-18AF-A787
 platform::PlatformStatus LittleFsVolume::wipe(
     const storage::PartitionHandle& partition)
 {
@@ -157,7 +157,7 @@ platform::PlatformStatus LittleFsVolume::wipe(
     return parts_.calls.formatEmpty(partition);
 }
 
-// uses-cert: stamp GOLD CC6D-D8F5-9FA2-B30E
+// uses-cert: stamp GOLD 85E2-6539-05A6-C1A6
 platform::PlatformResult<storage::FsContent> LittleFsVolume::content(
     storage::FsTarget target)
 {
@@ -169,7 +169,7 @@ platform::PlatformResult<storage::FsContent> LittleFsVolume::content(
     return storage::sampledContent(reader);
 }
 
-// uses-cert: stamp GOLD 7AC6-0ED5-C2E2-E219
+// uses-cert: stamp GOLD 4821-531C-533B-332F
 platform::PlatformResult<storage::FsUsage> LittleFsVolume::usage() const
 {
     if (!mounted_) {
@@ -179,7 +179,7 @@ platform::PlatformResult<storage::FsUsage> LittleFsVolume::usage() const
 }
 
 platform::PlatformResult<storage::PartitionHandle>
-// uses-cert: stamp GOLD DB12-AC10-330C-216E
+// uses-cert: stamp GOLD 06DD-65BA-3A05-8531
 LittleFsVolume::partitionFor(storage::FsTarget target)
 {
     if (target != storage::FsTarget::ExternalFlash) {
@@ -191,7 +191,7 @@ LittleFsVolume::partitionFor(storage::FsTarget target)
     return parts_.flash.attach(*probed_);
 }
 
-// uses-cert: stamp GOLD 73B2-D4EC-20F5-D591
+// uses-cert: stamp GOLD FE0D-26E4-7F47-1BC2
 platform::PlatformStatus LittleFsVolume::updateGuard() const
 {
     if (parts_.ota.activity() == storage::OtaActivity::Running) {
@@ -200,7 +200,7 @@ platform::PlatformStatus LittleFsVolume::updateGuard() const
     return {};
 }
 
-// uses-cert: stamp GOLD CEB7-F313-ADEB-024A
+// uses-cert: stamp GOLD 1268-98AD-0F2B-EF5C
 platform::PlatformStatus LittleFsVolume::unmountIfMounted()
 {
     if (!mounted_) {
@@ -213,7 +213,7 @@ platform::PlatformStatus LittleFsVolume::unmountIfMounted()
     return done;
 }
 
-// uses-cert: stamp GOLD 2D4B-D4F1-318C-4A44
+// uses-cert: stamp GOLD C8B2-6540-165A-7143
 platform::PlatformStatus LittleFsVolume::eraseAll(
     const storage::PartitionHandle& partition)
 {
@@ -227,7 +227,7 @@ platform::PlatformStatus LittleFsVolume::eraseAll(
     return eraseBlocks(partition, *region);
 }
 
-// uses-cert: stamp GOLD 2469-F4E1-7661-76BE
+// uses-cert: stamp GOLD 00D9-48D7-206F-3BE5
 platform::PlatformStatus LittleFsVolume::eraseBlocks(
     const storage::PartitionHandle& partition,
     const core::FlashRegion& region)
@@ -241,6 +241,7 @@ platform::PlatformStatus LittleFsVolume::eraseBlocks(
         if (!done) {
             return done;
         }
+        parts_.heart.beat();
         parts_.yield.yieldFor(kFormatYieldMs);
     }
     return {};
