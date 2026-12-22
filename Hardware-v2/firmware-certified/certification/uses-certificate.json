@@ -22,13 +22,13 @@
   "level": "gold",
   "summary": {
     "module": {
-      "gold": 2570
+      "gold": 2572
     },
     "class": {
       "gold": 2815
     },
     "function": {
-      "gold": 10506
+      "gold": 10519
     }
   },
   "failures": {},
@@ -234896,8 +234896,8 @@
       "path": "components/setup_ap/src/wifi_setup_adapter.cpp",
       "language": "cpp",
       "lines": [
-        1,
-        31
+        2,
+        35
       ],
       "sha256": "c10bb21dc5ad160f87448427630d52387120d2b09b640ccfc38e299ddd4157a1",
       "metrics": {
@@ -234920,8 +234920,8 @@
           "path": "components/setup_ap/src/wifi_setup_adapter.cpp",
           "language": "cpp",
           "lines": [
-            8,
-            29
+            10,
+            33
           ],
           "sha256": "e887cfb51a690f55bd2f6d5e647ad23f6d9be0e835ff9e08d65365373dc31260",
           "metrics": {
@@ -234939,8 +234939,8 @@
               "path": "components/setup_ap/src/wifi_setup_adapter.cpp",
               "language": "cpp",
               "lines": [
-                8,
-                12
+                10,
+                14
               ],
               "sha256": "dfffcd3f8fa8f4aeb8a10985849dfd7de1ef2f80a5fe609c0da809b39838fa35",
               "metrics": {
@@ -234974,8 +234974,8 @@
               "path": "components/setup_ap/src/wifi_setup_adapter.cpp",
               "language": "cpp",
               "lines": [
-                14,
-                24
+                17,
+                27
               ],
               "sha256": "e28fa626627ce14e7549050954fbe9fc0fb9ab10b1c04a2e3465c64c861924fd",
               "metrics": {
@@ -235009,8 +235009,8 @@
               "path": "components/setup_ap/src/wifi_setup_adapter.cpp",
               "language": "cpp",
               "lines": [
-                26,
-                29
+                30,
+                33
               ],
               "sha256": "accaa3fb8cfce2a2f20810b1e991fcaec890d8d3a6d4a3766b50f4f0e227e762",
               "metrics": {
@@ -235375,6 +235375,389 @@
           ]
         }
       ]
+    },
+    {
+      "kind": "module",
+      "name": "components/setup_ap_shell/www/setup.js",
+      "path": "components/setup_ap_shell/www/setup.js",
+      "language": "javascript",
+      "lines": [
+        1,
+        95
+      ],
+      "sha256": "6c5b501657da11eed3eb807732d8793ae3064f9926b4b9c1c803e926bd06c8fd",
+      "metrics": {
+        "length_lines": 95,
+        "max_line_width": 78,
+        "todo_count": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "9000-F1C6-22DA-4A9A",
+      "children": [
+        {
+          "kind": "function",
+          "name": "showMessage",
+          "path": "components/setup_ap_shell/www/setup.js",
+          "language": "javascript",
+          "lines": [
+            6,
+            8
+          ],
+          "sha256": "91cbb5f010b8f60adf05a4ce7cdba222921a08f4418fc8993c60f08edc6e5c0d",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 1,
+            "length_lines": 3,
+            "max_line_width": 58,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "3BB1-92F7-B887-0EE2",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "pickNetwork",
+          "path": "components/setup_ap_shell/www/setup.js",
+          "language": "javascript",
+          "lines": [
+            11,
+            14
+          ],
+          "sha256": "bcb4ccc507d6fcded0283d73822645796a08fb5614d62462c496f47c03c41880",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 1,
+            "length_lines": 4,
+            "max_line_width": 49,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "8732-847F-8E2A-9C1E",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "(anonymous)",
+          "path": "components/setup_ap_shell/www/setup.js",
+          "language": "javascript",
+          "lines": [
+            21,
+            21
+          ],
+          "sha256": "e85f25b5b88c3228f56b943461bb236d50344c7307cacd964fbb111d1bf0820a",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 0,
+            "length_lines": 1,
+            "max_line_width": 70,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "31A6-CC18-EB8C-90C0",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "networkEntry",
+          "path": "components/setup_ap_shell/www/setup.js",
+          "language": "javascript",
+          "lines": [
+            17,
+            25
+          ],
+          "sha256": "b24599513834df5ccd0148a860eedd9862dfa0a17f0e81a71b2f11fbf7566a78",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 1,
+            "length_lines": 9,
+            "max_line_width": 70,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "2033-2655-1609-8D09",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "showNetworks",
+          "path": "components/setup_ap_shell/www/setup.js",
+          "language": "javascript",
+          "lines": [
+            28,
+            32
+          ],
+          "sha256": "a7452411b87f96e5db73124ed44b0f622a7e4204f494f547e5b214809d551b85",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 1,
+            "length_lines": 5,
+            "max_line_width": 69,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "0C9A-F41D-AD2E-083B",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "(anonymous)#2",
+          "path": "components/setup_ap_shell/www/setup.js",
+          "language": "javascript",
+          "lines": [
+            36,
+            36
+          ],
+          "sha256": "4337f287fda70138e1d650aac98502a26e4d81a27eeb3588f1bf5ee39e13b6e8",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 0,
+            "length_lines": 1,
+            "max_line_width": 71,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "7F79-C554-7EED-8738",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "retryScan",
+          "path": "components/setup_ap_shell/www/setup.js",
+          "language": "javascript",
+          "lines": [
+            35,
+            37
+          ],
+          "sha256": "a47777bf4aeaf722797bcea5405b8dffd5a5aef674c87675308da1dd837a3bc4",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 1,
+            "length_lines": 3,
+            "max_line_width": 71,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "CD8B-5CBD-45AF-E362",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "requestScan",
+          "path": "components/setup_ap_shell/www/setup.js",
+          "language": "javascript",
+          "lines": [
+            40,
+            54
+          ],
+          "sha256": "806e5ea4e398533d587a7f83202c2d6556d9c548177b5ab2c180c79e8e1384c1",
+          "metrics": {
+            "cyclomatic_complexity": 6,
+            "parameter_count": 1,
+            "length_lines": 15,
+            "max_line_width": 73,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "EF3E-5123-51D8-415D",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "(anonymous)#3",
+          "path": "components/setup_ap_shell/www/setup.js",
+          "language": "javascript",
+          "lines": [
+            61,
+            61
+          ],
+          "sha256": "61bfcf07ee70ccfde40fd4d3674c8fadebf2a54d4a42285c4ef250cab3687fe3",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 0,
+            "length_lines": 1,
+            "max_line_width": 59,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "F7F2-DD01-8DEB-7A30",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "refusalText",
+          "path": "components/setup_ap_shell/www/setup.js",
+          "language": "javascript",
+          "lines": [
+            57,
+            63
+          ],
+          "sha256": "92093190787929560c86b246421f38132f8037d18b9ae961fe2ab3c0cf937284",
+          "metrics": {
+            "cyclomatic_complexity": 3,
+            "parameter_count": 1,
+            "length_lines": 7,
+            "max_line_width": 59,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "8156-B72D-C0C1-B10A",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "postNetwork",
+          "path": "components/setup_ap_shell/www/setup.js",
+          "language": "javascript",
+          "lines": [
+            66,
+            73
+          ],
+          "sha256": "90d6648c4c5e4bb9ec258d0b2f3d2eed85a6b014d72cbdf509162ed839a2ae23",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 0,
+            "length_lines": 8,
+            "max_line_width": 68,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "9610-7D3E-A3BB-E81A",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "saveNetwork",
+          "path": "components/setup_ap_shell/www/setup.js",
+          "language": "javascript",
+          "lines": [
+            76,
+            90
+          ],
+          "sha256": "bfc26c18ccd885e7c405a2983425187b77610cc142264b71001367bdae1273c3",
+          "metrics": {
+            "cyclomatic_complexity": 3,
+            "parameter_count": 1,
+            "length_lines": 15,
+            "max_line_width": 59,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "7AB6-238E-DDD9-D65A",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "(anonymous)#4",
+          "path": "components/setup_ap_shell/www/setup.js",
+          "language": "javascript",
+          "lines": [
+            94,
+            94
+          ],
+          "sha256": "efec51189b5d8aa26e4965577d46d4ff8044be0960ab6175bf0bffac2f813b1f",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 0,
+            "length_lines": 1,
+            "max_line_width": 52,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "F8A9-C40A-26CE-3363",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/setup_ap_shell/www/setup_constants.js",
+      "path": "components/setup_ap_shell/www/setup_constants.js",
+      "language": "javascript",
+      "lines": [
+        1,
+        27
+      ],
+      "sha256": "e2cc8e25e50eec27eec1be9256759def16be77a41fe2fd0ff1ba616b14537e41",
+      "metrics": {
+        "length_lines": 27,
+        "max_line_width": 77,
+        "todo_count": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "35F4-C6E8-BC05-C67B",
+      "children": []
     },
     {
       "kind": "module",
@@ -508379,5 +508762,5 @@
       ]
     }
   ],
-  "certificate_id": "F1AA-9BDE-B015-3B2C"
+  "certificate_id": "C368-7622-458C-8B70"
 }

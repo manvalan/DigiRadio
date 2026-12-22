@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DigiRadio - rete di casa</title>
+<style>
+body { font-family: system-ui, sans-serif; margin: 1em auto; max-width: 28em;
+  padding: 0 1em; }
+input, button { box-sizing: border-box; font-size: 1em; padding: 0.6em;
+  width: 100%; margin: 0.3em 0; }
+ul { list-style: none; padding: 0; }
+#message { font-weight: bold; }
+</style>
+</head>
+<body>
+<h1>Collega la radio alla rete di casa</h1>
+<p id="message" role="status"></p>
+<h2>Reti vicine</h2>
+<ul id="networks"></ul>
+<button type="button" id="rescan">Cerca di nuovo</button>
+<form id="setup">
+<label for="ssid">Nome rete</label>
+<input id="ssid" name="ssid" required maxlength="32" autocomplete="off"
+  autocapitalize="none" spellcheck="false">
+<label for="password">Password</label>
+<input id="password" name="password" type="password" maxlength="64"
+  autocomplete="off">
+<button type="submit">Salva</button>
+</form>
+<!-- The build puts the two scripts inline: GET / serves one file. -->
+<script src="setup_constants.js"></script>
+<script src="setup.js"></script>
+</body>
+</html>
