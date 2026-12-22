@@ -4,4 +4,4 @@ idf_component_register(SRCS "src/safe_image_scanner.cpp" "src/slot_info.cpp" "sr
         "src/ram_confirm_consent.cpp"
         "src/consent_endpoint.cpp"
         "src/confirm_progress.cpp"
-        "src/confirm_section.cpp" "src/stability_record.cpp" "src/safe_return_status.cpp" "src/recovery_section.cpp" "src/application.cpp" "src/credential_presence.cpp" "src/network_stack_status.cpp" "src/no_credentials_policy.cpp" "src/app_identity.cpp" "src/wifi_status.cpp" "src/section_value.cpp" "src/unserved_endpoint.cpp" INCLUDE_DIRS "include" REQUIRES core)
+        "src/confirm_section.cpp" "src/stability_record.cpp" "src/safe_return_status.cpp" "src/recovery_section.cpp" "src/application.cpp" "src/credential_presence.cpp" "src/network_stack_status.cpp" "src/announcing_credential_sink.cpp" "src/credential_revision_cell.cpp" "src/saved_credentials_join.cpp" "src/app_identity.cpp" "src/board_ap_secret.cpp" "src/no_access_path_policy.cpp" "src/wifi_status.cpp" "src/section_value.cpp" "src/unserved_endpoint.cpp" INCLUDE_DIRS "include" REQUIRES core)

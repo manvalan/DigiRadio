@@ -110,6 +110,9 @@ add_library(boot_core
   ../components/boot_core/src/wifi_credentials.cpp
   ../components/boot_core/src/wifi_credential_record.cpp
   ../components/boot_core/src/fallback_credential_source.cpp
+  ../components/boot_core/src/announcing_credential_sink.cpp
+  ../components/boot_core/src/credential_revision_cell.cpp
+  ../components/boot_core/src/saved_credentials_join.cpp
   ../components/boot_core/src/reconnect_policy.cpp
   ../components/boot_core/src/roam_policy.cpp
   ../components/boot_core/src/roaming_service.cpp
@@ -142,8 +145,9 @@ add_library(boot_core
   ../components/boot_core/src/network_stack_status.cpp
   ../components/boot_core/src/safe_return_status.cpp
   ../components/boot_core/src/recovery_section.cpp
-  ../components/boot_core/src/no_credentials_policy.cpp
-  ../components/boot_core/src/app_identity.cpp)
+  ../components/boot_core/src/app_identity.cpp
+  ../components/boot_core/src/board_ap_secret.cpp
+  ../components/boot_core/src/no_access_path_policy.cpp)
 target_include_directories(boot_core PUBLIC ../components/boot_core/include)
 target_link_libraries(boot_core PUBLIC core)
 
@@ -154,6 +158,19 @@ add_test(NAME safe_image_scanner_tests COMMAND safe_image_scanner_tests)
 add_executable(boot_constants_tests boot_core/boot_constants_tests.cpp)
 target_link_libraries(boot_constants_tests PRIVATE boot_core GTest::gtest_main)
 add_test(NAME boot_constants_tests COMMAND boot_constants_tests)
+
+add_executable(no_access_path_policy_tests
+  boot_core/no_access_path_policy_tests.cpp)
+target_link_libraries(no_access_path_policy_tests PRIVATE boot_core
+  GTest::gtest_main)
+add_test(NAME no_access_path_policy_tests
+  COMMAND no_access_path_policy_tests)
+
+add_executable(board_ap_secret_tests
+  boot_core/board_ap_secret_tests.cpp)
+target_link_libraries(board_ap_secret_tests PRIVATE boot_core
+  GTest::gtest_main)
+add_test(NAME board_ap_secret_tests COMMAND board_ap_secret_tests)
 
 add_executable(slot_info_tests boot_core/slot_info_tests.cpp)
 target_link_libraries(slot_info_tests PRIVATE boot_core GTest::gtest_main)
@@ -292,6 +309,7 @@ add_library(boot_shell_logic
   ../components/boot_shell/src/idf_boot_button.cpp
   ../components/boot_shell/src/nvs_read_only_session.cpp
   ../components/boot_shell/src/safe_wifi_credentials.cpp
+  ../components/boot_shell/src/passphrase_failure.cpp
   ../components/boot_shell/src/nvs_blob_store.cpp
   ../components/boot_shell/src/nvs_wifi_prod_store.cpp
   ../components/boot_shell/src/wifi_station.cpp
@@ -315,7 +333,9 @@ add_library(boot_shell_logic
   ../components/boot_shell/src/periodic_task.cpp
   ../components/boot_shell/src/health_bridge.cpp
   ../components/boot_shell/src/network_stack.cpp
-  ../components/boot_shell/src/deferred_restart.cpp)
+  ../components/boot_shell/src/deferred_restart.cpp
+  ../components/boot_shell/src/station_mode.cpp
+  ../components/boot_shell/src/nvs_board_ap_secret.cpp)
 target_include_directories(boot_shell_logic PUBLIC
   ../components/boot_shell/include)
 target_link_libraries(boot_shell_logic PUBLIC boot_core)
@@ -399,6 +419,17 @@ add_executable(wifi_station_tests boot_shell/wifi_station_tests.cpp)
 target_link_libraries(wifi_station_tests PRIVATE boot_shell_fakes
   GTest::gtest_main)
 add_test(NAME wifi_station_tests COMMAND wifi_station_tests)
+
+add_executable(station_mode_tests boot_shell/station_mode_tests.cpp)
+target_link_libraries(station_mode_tests PRIVATE boot_shell_logic
+  GTest::gtest_main)
+add_test(NAME station_mode_tests COMMAND station_mode_tests)
+
+add_executable(nvs_board_ap_secret_tests
+  boot_shell/nvs_board_ap_secret_tests.cpp)
+target_link_libraries(nvs_board_ap_secret_tests PRIVATE boot_shell_fakes
+  GTest::gtest_main)
+add_test(NAME nvs_board_ap_secret_tests COMMAND nvs_board_ap_secret_tests)
 
 add_executable(http_server_tests boot_shell/http_server_tests.cpp)
 target_link_libraries(http_server_tests PRIVATE boot_shell_fakes
@@ -501,7 +532,10 @@ add_library(ble_maint
   ../components/ble_maint/src/ble_password_endpoint.cpp
   ../components/ble_maint/src/compact_status.cpp
   ../components/ble_maint/src/compact_status_endpoint.cpp
-  ../components/ble_maint/src/record_health_section.cpp)
+  ../components/ble_maint/src/record_health_section.cpp
+  ../components/ble_maint/src/device_name.cpp
+  ../components/ble_maint/src/board_password_writer.cpp
+  ../components/ble_maint/src/stored_ways_in.cpp)
 target_include_directories(ble_maint PUBLIC ../components/ble_maint/include)
 target_link_libraries(ble_maint PUBLIC commands boot_core core)
 
@@ -541,6 +575,20 @@ target_include_directories(password_endpoint_tests PRIVATE ble_maint)
 target_link_libraries(password_endpoint_tests PRIVATE ble_maint
   GTest::gtest_main)
 add_test(NAME password_endpoint_tests COMMAND password_endpoint_tests)
+
+add_executable(board_password_tests
+  ble_maint/board_password_tests.cpp)
+target_include_directories(board_password_tests PRIVATE ble_maint)
+target_link_libraries(board_password_tests PRIVATE ble_maint
+  GTest::gtest_main)
+add_test(NAME board_password_tests COMMAND board_password_tests)
+
+add_executable(stored_ways_in_tests
+  ble_maint/stored_ways_in_tests.cpp)
+target_include_directories(stored_ways_in_tests PRIVATE ble_maint)
+target_link_libraries(stored_ways_in_tests PRIVATE ble_maint
+  GTest::gtest_main)
+add_test(NAME stored_ways_in_tests COMMAND stored_ways_in_tests)
 
 add_executable(physical_presence_tests
   ble_maint/physical_presence_tests.cpp)
@@ -1226,8 +1274,6 @@ add_executable(si_command_tests radio_core/si_command_tests.cpp)
 target_include_directories(si_command_tests PRIVATE radio_core)
 target_link_libraries(si_command_tests PRIVATE radio_core GTest::gtest_main)
 add_test(NAME si_command_tests COMMAND si_command_tests)
-
-
 
 
 
@@ -2304,11 +2350,6 @@ target_link_libraries(network_stack_tests PRIVATE boot_shell_fakes
   GTest::gtest_main)
 add_test(NAME network_stack_tests COMMAND network_stack_tests)
 
-add_executable(no_credentials_policy_tests
-  boot_core/no_credentials_policy_tests.cpp)
-target_link_libraries(no_credentials_policy_tests PRIVATE boot_core
-  GTest::gtest_main)
-add_test(NAME no_credentials_policy_tests COMMAND no_credentials_policy_tests)
 # ---- audio_shell (chapter 8.4) ----
 add_library(aio_shell_logic ../components/audio_shell/src/esp_i2s_link.cpp)
 target_include_directories(aio_shell_logic PUBLIC
@@ -2512,7 +2553,6 @@ target_include_directories(radio_task_tests PRIVATE radio_core)
 target_link_libraries(radio_task_tests PRIVATE radio_shell_logic
   GTest::gtest_main Threads::Threads)
 add_test(NAME radio_task_tests COMMAND radio_task_tests)
-
 
 # ---- legacy station migration (10.8-P1) -------------------------------
 add_library(svc_migration
@@ -3247,3 +3287,27 @@ add_executable(soft_access_point_tests
 target_link_libraries(soft_access_point_tests PRIVATE setup_ap_shell_logic
   GTest::gtest_main)
 add_test(NAME soft_access_point_tests COMMAND soft_access_point_tests)
+
+add_executable(ble_endpoint_table_tests
+  ble_shell/ble_endpoint_table_tests.cpp)
+target_link_libraries(ble_endpoint_table_tests PRIVATE ble_shell_logic
+  GTest::gtest_main)
+add_test(NAME ble_endpoint_table_tests COMMAND ble_endpoint_table_tests)
+
+add_executable(device_name_tests ble_maint/device_name_tests.cpp)
+target_link_libraries(device_name_tests PRIVATE ble_maint GTest::gtest_main)
+add_test(NAME device_name_tests COMMAND device_name_tests)
+
+add_executable(announcing_credential_sink_tests
+  boot_core/announcing_credential_sink_tests.cpp)
+target_link_libraries(announcing_credential_sink_tests PRIVATE boot_core
+  GTest::gtest_main)
+add_test(NAME announcing_credential_sink_tests
+  COMMAND announcing_credential_sink_tests)
+
+add_executable(saved_credentials_join_tests
+  boot_core/saved_credentials_join_tests.cpp)
+target_link_libraries(saved_credentials_join_tests PRIVATE boot_core
+  GTest::gtest_main)
+add_test(NAME saved_credentials_join_tests
+  COMMAND saved_credentials_join_tests)

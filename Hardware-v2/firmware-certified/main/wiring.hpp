@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 71E1-B2C6-8289-A829
+// uses-cert: stamp-file GOLD 65B1-B4E3-CD8B-A80C
 /// @file
 /// Composition root of the boot path: the ESP-IDF seams, the boot classes and
 /// the order in which they are wired. Each group is built from the groups
@@ -20,10 +20,13 @@
 #include "ble_shell/idf_password_hasher.hpp"
 #include "ble_shell/idf_random_source.hpp"
 #include "ble_shell/idf_srp_math.hpp"
-#include "ble_shell/nvs_password_store.hpp"
+#include "board_password_stores.hpp"
 #include "boot/application.hpp"
 #include "boot/ble_status.hpp"
+#include "boot/announcing_credential_sink.hpp"
 #include "boot/credential_presence.hpp"
+#include "boot/credential_revision_cell.hpp"
+#include "boot/saved_credentials_join.hpp"
 #include "boot/fallback_credential_source.hpp"
 #include "boot/boot_loop_guard.hpp"
 #include "boot/analog_view.hpp"
@@ -202,22 +205,23 @@ struct Roaming {
     boot::PeriodicPair loop;
 };
 
-// uses-cert: stamp GOLD 390B-8D35-EBED-06D6
+// uses-cert: stamp GOLD 7C45-F7E6-FE53-CB9D
 struct MaintenanceStores {
     /// Builds the stores over the NVS seam; the safe credentials are the
     /// fallback of the production ones.
     MaintenanceStores(StorageSeams& storage,
                       const boot::IWifiCredentialSource& safe);
 
-    /// Blobs of the BLE namespace, where the password record is kept.
-    boot_shell::NvsBlobStore passwordBlobs;
+    /// Record and access point secret of the password of the board.
+    BoardPasswordStores password;
     /// Blobs of the production Wi-Fi namespace.
     boot_shell::NvsBlobStore wifiBlobs;
-    /// Password record of the BLE maintenance.
-    ble_shell::NvsPasswordStore passwords;
-    /// Production Wi-Fi credentials: read, and written by the wifi-set
-    /// command; the safe namespace is never written.
+    /// Production Wi-Fi credentials; the safe namespace is never written.
     boot_shell::NvsWifiProdStore wifi;
+    /// Number of the last save, from the BLE task to the Wi-Fi task.
+    boot::CredentialRevisionCell revisions;
+    /// What wifi-set writes through: saves, then announces.
+    boot::AnnouncingCredentialSink sink{wifi, revisions};
     /// Credentials the boot uses: the production ones first, then the safe.
     boot::FallbackCredentialSource credentials;
 };
@@ -264,12 +268,11 @@ struct MaintenanceGuard {
     ble_maint::PhysicalPresence presence;
 };
 
-// uses-cert: stamp GOLD FE42-803E-B218-79A1
+// uses-cert: stamp GOLD A76B-951D-484C-59E2
 struct Maintenance {
     /// Builds the maintenance pieces over the storage, the persistence and
     /// the board clock.
-    Maintenance(StorageSeams& storage, Persistence& persistence,
-                const core::IMonotonicClock& clock);
+    Maintenance(StorageSeams& storage, Persistence& persistence, Link& link);
 
     /// Stores of the password and of the Wi-Fi credentials.
     MaintenanceStores stores;
@@ -283,6 +286,8 @@ struct Maintenance {
     boot::BleStatusCell bleStatus;
     /// What the start found and published: read by the health card.
     StartStatus start;
+    /// Joins with newly saved credentials, on the Wi-Fi task.
+    boot::SavedCredentialsJoin rejoin;
 };
 
 /// The Bluetooth module as the rest of the board sees it: where it is, and
@@ -386,7 +391,7 @@ struct SupervisionParts {
 
 /// Decisions of the boot: the health source, the application, the stop
 /// condition of the loops, the confirm task and the Wi-Fi sampling task.
-// uses-cert: stamp GOLD 3403-B7A4-7BDE-7F3E
+// uses-cert: stamp GOLD AB30-3C4C-98E3-4861
 struct Supervision {
     /// Builds the decisions over the parts they are given and over what the
     /// confirmation waits for.
@@ -402,6 +407,8 @@ struct Supervision {
     boot_shell::PermanentRun run;
     /// Confirm loop, started as a task of the system.
     boot_shell::ConfirmTask confirm;
+    /// The join with saved credentials, then the station and the roaming.
+    boot::PeriodicPair wifiWork;
     /// Wi-Fi sampling loop, its own supervised task: it joins again a lost
     /// link, whatever the confirm task is doing.
     boot_shell::PeriodicTask wifiTask;
@@ -419,7 +426,7 @@ struct Seams {
     TimeSeams time;
 };
 
-// uses-cert: stamp GOLD 8975-F8EB-463B-E375
+// uses-cert: stamp GOLD 38F1-14DE-4413-FE65
 struct Foundations {
     /// Builds the groups every other group stands on, over the seams.
     explicit Foundations(Seams& seams);
@@ -452,7 +459,7 @@ struct BleSideParts {
     Supervision& supervision;
 };
 
-// uses-cert: stamp GOLD A2FF-51EB-9E8F-9701
+// uses-cert: stamp GOLD CAA4-48C9-568E-8A4C
 struct BleSide {
     /// Builds the BLE maintenance over the parts it is given.
     explicit BleSide(const BleSideParts& parts);
