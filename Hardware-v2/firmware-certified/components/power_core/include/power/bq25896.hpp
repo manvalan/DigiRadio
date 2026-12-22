@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 37DE-315B-BCA4-89D1
+// uses-cert: stamp-file GOLD 1382-9A1F-8584-3587
 /// @file
 /// Driver of the BQ25896 charger: safe charge configuration and status.
 #pragma once
@@ -24,7 +24,7 @@ struct StartupReport {
 /// The BQ25896 on the board bus. A bus failure keeps its own error; a
 /// register that does not read back as written fails with Driver, because
 /// the chip did not do what the driver asked.
-// uses-cert: stamp GOLD 8679-BC04-C4DD-48E6
+// uses-cert: stamp GOLD 4536-E71B-6AB8-4DCE
 class Bq25896 {
 public:
     /// Uses the bus without talking to the charger yet.
@@ -41,7 +41,7 @@ public:
     /// Reads REG0B, then REG0C twice, on every call. REG0C answers first
     /// with the faults latched since its previous read, then with the
     /// present ones (p.45). A failed read is its error, never a default
-    /// status.
+    /// status; a REG0B without its fixed bit is Driver.
     [[nodiscard]] platform::PlatformResult<ChargerStatus> status();
 
 private:
