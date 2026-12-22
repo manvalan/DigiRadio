@@ -1,8 +1,9 @@
-// uses-cert: stamp-file GOLD 68A5-13F7-12A1-D146
+// uses-cert: stamp-file GOLD 000E-1A72-DEAE-FB84
 /// @file
 /// The endpoints of the saved stations over a fake store.
 
 #include <array>
+#include <cstdint>
 #include <string>
 #include <string_view>
 
@@ -57,6 +58,14 @@ constexpr auto kErrorRows = std::to_array<ErrorRow>({
 std::string errorBody(std::string_view reason)
 {
     return R"({"status":"error","reason":")" + std::string(reason) + R"("})";
+}
+
+/// An FM add body as the app sends it.
+// uses-cert: stamp GOLD 6A7C-066B-4499-010D
+std::string fmBody(std::uint32_t khz)
+{
+    return R"({"name":"X","band":"fm","fm_frequency_khz":)" +
+           std::to_string(khz) + "}";
 }
 
 /// The fakes and the three endpoints over them.
@@ -226,6 +235,30 @@ TEST_F(StationEndpointTest, EveryRequestSaysTheSavedListIsUnreadable)
     store.saved = svc::StationListCondition::Unreadable;
 
     expectAllStopped("stations_unreadable");
+}
+
+// uses-cert: stamp GOLD 6EB7-3E92-C381-A7DC
+TEST_F(StationEndpointTest, AddAcceptsTheEndsAndTheStepsOfTheFmBand)
+{
+    for (const std::uint32_t khz : api_test::kFmAccepted) {
+        const auto response = post(stations, fmBody(khz));
+
+        EXPECT_EQ(response.status, HttpStatus::Ok) << khz;
+        ASSERT_FALSE(store.stations.empty()) << khz;
+        EXPECT_EQ(store.stations.back().fmKhz(), khz);
+    }
+}
+
+// uses-cert: stamp GOLD F5E8-27A3-354C-6CCC
+TEST_F(StationEndpointTest, AddRefusesOutsideTheFmBandAndOffItsStep)
+{
+    for (const std::uint32_t khz : api_test::kFmRefused) {
+        const auto response = post(stations, fmBody(khz));
+
+        EXPECT_EQ(response.status, HttpStatus::BadRequest) << khz;
+        EXPECT_EQ(response.body, errorBody("missing_field")) << khz;
+    }
+    EXPECT_EQ(store.calls.mutations, 0U);
 }
 
 }  // namespace

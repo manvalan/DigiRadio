@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5ED6-5702-151D-7A61
+// uses-cert: stamp-file GOLD 22E3-40DE-54F9-839D
 /// @file
 /// Volume, mute and source commands of the DSP program.
 
@@ -8,53 +8,44 @@
 
 namespace dsp {
 
-// uses-cert: stamp GOLD 2B11-795C-8408-55D8
+// uses-cert: stamp GOLD A2B2-CCBB-39CD-58AB
 std::expected<void, DspError> AudioControls::setVolume(double db)
 {
-    return requireRunning()
+    return requireRunning(runState_)
         .and_then([this] { return readMasterVolume(bus_); })
         .and_then([this, db](const ChannelLevels& from) {
             return ramp_.rampTo(from, db);
         });
 }
 
-// uses-cert: stamp GOLD 99F0-DEF4-C2A6-946C
+// uses-cert: stamp GOLD EF9C-6D31-7477-F70B
 std::expected<void, DspError> AudioControls::mute()
 {
-    return requireRunning().and_then([this] {
+    return requireRunning(runState_).and_then([this] {
         // Remembered even if the write fails: the wish was silence.
         muted_ = true;
         return writer_.writeStereo(kSourceMuteCells, kMuteClosed);
     });
 }
 
-// uses-cert: stamp GOLD E997-057B-C45D-106A
+// uses-cert: stamp GOLD 5233-04C9-CAEB-983D
 std::expected<void, DspError> AudioControls::unmute()
 {
-    return requireRunning()
+    return requireRunning(runState_)
         .and_then([this] {
             return writer_.writeStereo(kSourceMuteCells, kMuteOpen);
         })
         .transform([this] { muted_ = false; });
 }
 
-// uses-cert: stamp GOLD 01C4-C4B8-0567-3468
+// uses-cert: stamp GOLD BCA7-7A76-85FD-17C1
 std::expected<void, DspError> AudioControls::selectSource(SourceIndex source)
 {
-    return requireRunning().and_then(
+    return requireRunning(runState_).and_then(
         [this, source] { return switchMuted(source); });
 }
 
-// uses-cert: stamp GOLD 1A07-643D-5F97-0BD3
-std::expected<void, DspError> AudioControls::requireRunning() const
-{
-    if (!runState_.running()) {
-        return std::unexpected(DspError::CoreNotRunning);
-    }
-    return {};
-}
-
-// uses-cert: stamp GOLD 5C5D-603F-A950-315E
+// uses-cert: stamp GOLD A9E2-A26C-71AC-29AD
 std::expected<void, DspError> AudioControls::switchMuted(SourceIndex source)
 {
     const auto switched =

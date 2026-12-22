@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 49BB-D49C-1858-8C5C
+// uses-cert: stamp-file GOLD 8E7C-1FF0-59EC-C1D0
 /// @file
 /// Errors that the board drivers report, and the result type they return.
 #pragma once
@@ -22,8 +22,12 @@ enum class PlatformError : std::uint8_t {
     NotPowered,
     /// The underlying driver reported a failure of its own.
     Driver,
+    /// The action is not allowed while an OTA is in progress.
+    OtaInProgress,
     /// A device answered, but it is not the one the driver expects.
     WrongDevice,
+    /// The command is refused for the channel or source it comes from.
+    Denied,
 };
 
 /// Value of a driver call, or the reason it failed.

@@ -1,9 +1,10 @@
-// uses-cert: stamp-file GOLD E89F-5719-C49D-25ED
+// uses-cert: stamp-file GOLD 54F7-6511-D768-7C41
 /// @file
 /// Advertising policy of the maintenance BLE: when, and how often, it speaks.
 #pragma once
 
 #include <cstdint>
+#include "core/quantity.hpp"
 
 namespace ble_maint {
 
@@ -34,15 +35,15 @@ enum class AdvertisingMode {
 };
 
 /// Chooses the advertising mode from the password and the link state.
-// uses-cert: stamp GOLD 6543-5B51-0DF8-FDAD
+// uses-cert: stamp GOLD 9C13-C577-653E-C425
 class AdvertisingPolicy {
 public:
     /// Mode for the password state and the Wi-Fi link state. Without a
     /// password the answer is always Off: the channel is never open.
     AdvertisingMode modeFor(PasswordState password, LinkState link) const;
 
-    /// Milliseconds between two advertisements in the given mode.
-    std::uint32_t intervalMs(AdvertisingMode mode) const;
+    /// Time between two advertisements in the given mode.
+    core::Delay<core::ms> interval(AdvertisingMode mode) const;
 };
 
 }  // namespace ble_maint
