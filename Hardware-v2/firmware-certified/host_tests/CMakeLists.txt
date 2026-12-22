@@ -3423,3 +3423,10 @@ add_executable(bt_scan_run_tests bt1058/bt_scan_run_tests.cpp)
 target_include_directories(bt_scan_run_tests PRIVATE bt1058)
 target_link_libraries(bt_scan_run_tests PRIVATE bt1058 GTest::gtest_main)
 add_test(NAME bt_scan_run_tests COMMAND bt_scan_run_tests)
+target_sources(bt1058 PRIVATE ../components/bt1058/src/bt_a2dp_probe.cpp
+  ../components/bt1058/src/bt_connect_run.cpp
+  ../components/bt1058/src/bt_disconnect_run.cpp)
+add_executable(bt_connect_run_tests bt1058/bt_connect_run_tests.cpp)
+target_include_directories(bt_connect_run_tests PRIVATE bt1058)
+target_link_libraries(bt_connect_run_tests PRIVATE bt1058 GTest::gtest_main)
+add_test(NAME bt_connect_run_tests COMMAND bt_connect_run_tests)

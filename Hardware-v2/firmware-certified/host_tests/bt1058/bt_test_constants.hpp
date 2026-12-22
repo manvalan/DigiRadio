@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C5E9-BC5D-18E3-2921
+// uses-cert: stamp-file GOLD 3BA9-7DA5-F1A9-46CA
 /// @file
 /// Values the BT1058 tests use.
 #pragma once
@@ -55,5 +55,8 @@ constexpr std::uint32_t kSlowBudgetMs = 30000;
 /// Seconds a test search asks, and when its listening ends, in ms.
 constexpr std::uint32_t kInquiryS = 10;
 constexpr std::uint32_t kInquiryEndMs = 13000;
+
+/// Time a test connection is given, in ms.
+constexpr std::uint32_t kConnectBudgetMs = 80000;
 
 }  // namespace bt1058_test
