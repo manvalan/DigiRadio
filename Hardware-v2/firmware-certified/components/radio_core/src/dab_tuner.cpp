@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 316F-C75F-B22C-0DDE
+// uses-cert: stamp-file GOLD 079A-F8B0-B702-CB1D
 /// @file
 /// The DAB tuner.
 
@@ -13,14 +13,13 @@ namespace radio {
 
 namespace {
 
-/// Clears the old STC, tunes and waits for the new one.
-// uses-cert: stamp GOLD 370F-6A9A-B751-177E
-RadioStatus startTune(TunerLink& link, DabChannel channel,
-                      AntennaCapacitor capacitor)
+/// Clears the old STC and tunes.
+// uses-cert: stamp GOLD 8BC3-ACAE-ACCA-71E5
+RadioStatus sendTune(TunerLink& link, DabChannel channel,
+                     AntennaCapacitor capacitor)
 {
     return link.send(dabDigradStatus(StcAck::Acknowledge))
-        .and_then([&] { return link.send(dabTuneFreq(channel, capacitor)); })
-        .and_then([&] { return link.waitStc(kDabStcTimeout); });
+        .and_then([&] { return link.send(dabTuneFreq(channel, capacitor)); });
 }
 
 /// Asks for the list and reads its SIZE, checked against the buffer.
@@ -63,7 +62,7 @@ RadioResult<ServiceList> readList(TunerLink& link,
 
 }  // namespace
 
-// uses-cert: stamp GOLD 4DD6-9686-6280-F3DB
+// uses-cert: stamp GOLD ED1D-7F70-63E1-6EC8
 DabTuner::DabTuner(SiTransport& transport,
                    const IBootStatus& boot,
                    StcWaiter& stc) noexcept
@@ -71,7 +70,7 @@ DabTuner::DabTuner(SiTransport& transport,
 {
 }
 
-// uses-cert: stamp GOLD CE70-CCFE-4F44-AAF1
+// uses-cert: stamp GOLD 67CA-FAA0-3D8E-3E09
 RadioStatus DabTuner::setFrequencyList()
 {
     return link_.requireBand().and_then([&] {
@@ -79,18 +78,33 @@ RadioStatus DabTuner::setFrequencyList()
     });
 }
 
-// uses-cert: stamp GOLD E3F0-1963-749D-4A28
+// uses-cert: stamp GOLD 994B-B041-9E3E-AA61
 RadioStatus DabTuner::tune(DabChannel channel, AntennaCapacitor capacitor)
+{
+    return beginTune(channel, capacitor)
+        .and_then([&] { return link_.waitStc(kDabStcTimeout); })
+        .and_then([&] { return completeTune(); });
+}
+
+// uses-cert: stamp GOLD 8829-2422-DF72-55BF
+RadioStatus DabTuner::beginTune(DabChannel channel,
+                                AntennaCapacitor capacitor)
 {
     signal_.reset();
     list_.reset();
+    return link_.requireBand().and_then(
+        [&] { return sendTune(link_, channel, capacitor); });
+}
+
+// uses-cert: stamp GOLD DF25-BD88-5AAD-A92F
+RadioStatus DabTuner::completeTune()
+{
     return link_.requireBand()
-        .and_then([&] { return startTune(link_, channel, capacitor); })
         .and_then([&] { return measureDab(link_, StcAck::Acknowledge); })
         .transform([&](const DabSignal& read) { signal_ = read; });
 }
 
-// uses-cert: stamp GOLD 0CC8-C3D5-1D91-EEDD
+// uses-cert: stamp GOLD FBF6-8252-D6D2-7A45
 RadioStatus DabTuner::refresh()
 {
     signal_.reset();
@@ -102,13 +116,13 @@ RadioStatus DabTuner::refresh()
         .transform([&](const DabSignal& read) { signal_ = read; });
 }
 
-// uses-cert: stamp GOLD 8AA5-E61D-3778-FD5D
+// uses-cert: stamp GOLD 8AA0-32A2-5140-C5BA
 std::optional<DabSignal> DabTuner::signal() const noexcept
 {
     return signal_;
 }
 
-// uses-cert: stamp GOLD A3C6-1FBC-8E80-A08E
+// uses-cert: stamp GOLD 02D5-FBD0-E9B9-BECE
 RadioStatus DabTuner::loadServiceList()
 {
     list_.reset();
@@ -124,13 +138,13 @@ RadioStatus DabTuner::loadServiceList()
         .transform([&](const ServiceList& read) { list_ = read; });
 }
 
-// uses-cert: stamp GOLD 296E-583D-5243-4FBB
+// uses-cert: stamp GOLD 990F-110A-2534-21E3
 std::optional<ServiceList> DabTuner::serviceList() const noexcept
 {
     return list_;
 }
 
-// uses-cert: stamp GOLD BAC2-3B67-A94B-2801
+// uses-cert: stamp GOLD F68C-87AF-B968-C0B9
 RadioStatus DabTuner::refreshServiceList()
 {
     std::array<std::uint8_t, kEventReplyBytes> buffer{};
@@ -146,13 +160,13 @@ RadioStatus DabTuner::refreshServiceList()
     return news->hasServiceList() ? loadServiceList() : RadioStatus{};
 }
 
-// uses-cert: stamp GOLD FDBC-EA3F-F5B5-4B36
+// uses-cert: stamp GOLD D25E-9763-9FBE-5D58
 DabEventLog& DabTuner::events() noexcept
 {
     return events_;
 }
 
-// uses-cert: stamp GOLD 0B21-D0E2-3D4A-EE34
+// uses-cert: stamp GOLD 32FC-E0FE-CD8C-6FD0
 RadioStatus DabTuner::sendService(const SiCommand& command)
 {
     return link_.requireBand().and_then(

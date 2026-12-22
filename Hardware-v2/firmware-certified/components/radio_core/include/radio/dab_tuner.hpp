@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BAD6-A36A-389D-551F
+// uses-cert: stamp-file GOLD 6C8D-E709-C511-7C01
 /// @file
 /// Tunes the DAB band and keeps what the chip says about the ensemble.
 #pragma once
@@ -28,7 +28,7 @@ namespace radio {
 /// never on a task stack. loadServiceList() and serviceList() move a
 /// ServiceList (about 2 KB) over the stack: give the calling task at least
 /// 8 KB.
-// uses-cert: stamp GOLD 9B79-5344-57A5-C270
+// uses-cert: stamp GOLD 6558-2764-0E3A-608C
 class DabTuner {
 public:
     /// The collaborators must outlive the tuner.
@@ -45,6 +45,15 @@ public:
     [[nodiscard]] RadioStatus tune(
         DabChannel channel,
         AntennaCapacitor capacitor = AntennaCapacitor::automatic());
+
+    /// The first step of tune(): sends it without waiting for the chip.
+    /// Any signal and list of before are gone.
+    [[nodiscard]] RadioStatus beginTune(
+        DabChannel channel,
+        AntennaCapacitor capacitor = AntennaCapacitor::automatic());
+
+    /// The second step, once STCINT is set: measures the channel.
+    [[nodiscard]] RadioStatus completeTune();
 
     /// Measures the tuned channel again, without tuning. A failure leaves
     /// no signal.
