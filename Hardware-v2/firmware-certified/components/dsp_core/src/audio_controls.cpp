@@ -8,7 +8,7 @@
 
 namespace dsp {
 
-// uses-cert: stamp GOLD 0392-9ADD-541B-63F3
+// uses-cert: stamp GOLD 3464-0F9C-AE48-03F3
 std::expected<void, DspError> AudioControls::setVolume(double db)
 {
     return requireRunning(probe_)
@@ -18,7 +18,7 @@ std::expected<void, DspError> AudioControls::setVolume(double db)
         });
 }
 
-// uses-cert: stamp GOLD FE80-EB3B-3F99-AEF6
+// uses-cert: stamp GOLD 9E3D-F341-0967-51A0
 std::expected<void, DspError> AudioControls::setLoudness(LoudnessMode mode)
 {
     return requireRunning(probe_)
@@ -28,7 +28,7 @@ std::expected<void, DspError> AudioControls::setLoudness(LoudnessMode mode)
         });
 }
 
-// uses-cert: stamp GOLD DE2B-34A6-DE8F-D14F
+// uses-cert: stamp GOLD A7D8-8284-570D-6F0C
 std::expected<void, DspError> AudioControls::mute()
 {
     return requireRunning(probe_).and_then([this] {
@@ -38,7 +38,7 @@ std::expected<void, DspError> AudioControls::mute()
     });
 }
 
-// uses-cert: stamp GOLD 4BBB-D743-08C9-0DA4
+// uses-cert: stamp GOLD 3F23-B1FE-3181-2395
 std::expected<void, DspError> AudioControls::unmute()
 {
     return requireRunning(probe_)
@@ -48,35 +48,35 @@ std::expected<void, DspError> AudioControls::unmute()
         .transform([this] { muted_ = false; });
 }
 
-// uses-cert: stamp GOLD 45BC-3374-86D1-3A75
+// uses-cert: stamp GOLD 7F9A-8CC1-B838-A74E
 std::expected<void, DspError> AudioControls::selectSource(SourceIndex source)
 {
     return requireRunning(probe_).and_then(
         [this, source] { return switchMuted(source); });
 }
 
-// uses-cert: stamp GOLD 1776-7D14-D5AC-6DBD
+// uses-cert: stamp GOLD 3EDF-C643-7042-2737
 std::expected<void, DspError> AudioControls::routeTo(SourceIndex source)
 {
     return requireRunning(probe_).and_then(
         [this, source] { return writeIndex(source); });
 }
 
-// uses-cert: stamp GOLD 65EF-AFF2-72C9-4A22
+// uses-cert: stamp GOLD 38C9-9529-425A-547D
 std::expected<AudioSettings, DspError> AudioControls::settings() const
 {
     return requireRunning(probe_).and_then(
         [this] { return readAudioSettings(bus_); });
 }
 
-// uses-cert: stamp GOLD C884-EAC7-AC99-0630
+// uses-cert: stamp GOLD F84E-43C4-8046-B5A1
 std::expected<void, DspError> AudioControls::writeIndex(SourceIndex source)
 {
     return writer_.writeWord(
         kCellSourceSelectIndex, static_cast<std::int32_t>(source));
 }
 
-// uses-cert: stamp GOLD 752F-5E8A-2434-761B
+// uses-cert: stamp GOLD A498-4F10-1A2D-421C
 std::expected<void, DspError> AudioControls::switchMuted(SourceIndex source)
 {
     const auto switched =

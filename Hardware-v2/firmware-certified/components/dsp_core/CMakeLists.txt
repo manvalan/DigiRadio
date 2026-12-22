@@ -1,5 +1,13 @@
 idf_component_register(SRCS
     "src/adau_boot.cpp"
+    "src/word_mix.cpp"
+    "src/table_write.cpp"
+    "src/stereo_image.cpp"
+    "src/silent_section.cpp"
+    "src/enhancements_read.cpp"
+    "src/enhance_level.cpp"
+    "src/bass_enhancer.cpp"
+    "src/bass_boost.cpp"
     "src/adau_registers.cpp"
     "src/audio_controls.cpp"
     "src/audio_mailbox.cpp"

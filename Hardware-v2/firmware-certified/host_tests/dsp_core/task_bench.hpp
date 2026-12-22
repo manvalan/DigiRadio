@@ -1,29 +1,35 @@
-// uses-cert: stamp-file GOLD 9EFC-CB48-644C-E7BB
+// uses-cert: stamp-file GOLD DB17-286E-633E-7CBD
 /// @file
 /// The DSP task on fake hardware, shared by the host tests of its tick and
 /// of the adapters that command it.
 #pragma once
 
+#include <chrono>
 #include <cstdint>
+#include <expected>
 
 #include "dsp/dsp_task_tick.hpp"
 #include "dsp/safeload.hpp"
 #include "dsp_test_constants.hpp"
 #include "service_bench.hpp"
+#include "sound_test_constants.hpp"
 
 namespace dsp::test {
 
 /// The service with its controls, mailbox, snapshot and tick.
-// uses-cert: stamp GOLD EF03-E7CB-5ECA-574A
+// uses-cert: stamp GOLD 9250-61A7-7F84-EE3E
 struct TaskBench : dsp::test::Bench {
     /// A chip holding the start volume, with the source not muted.
-    // uses-cert: stamp GOLD 07C2-649D-CE6C-20B1
+    // uses-cert: stamp GOLD AA09-17BF-6087-F67A
     TaskBench()
     {
         preload(dsp::test::kMasterVolLeftCell, dsp::test::kStartWord);
         preload(dsp::test::kMasterVolRightCell, dsp::test::kStartWord);
         preload(dsp::test::kSourceMuteLeftCell, dsp::test::kUnityCell);
         preload(dsp::test::kSourceMuteRightCell, dsp::test::kUnityCell);
+        preload(dsp::test::kSpreadCell, dsp::test::kSpreadShippedWord);
+        preload(dsp::test::kBassTableLastCell,
+                dsp::test::kBassTableShippedLast);
     }
 
     /// Puts one word in a cell of the chip.
@@ -32,6 +38,15 @@ struct TaskBench : dsp::test::Bench {
     {
         const auto bytes = dsp::cellBytes(word);
         board.bus.preload(cell, {bytes.begin(), bytes.end()});
+    }
+
+    /// Gives the command to the task, ticks once and returns its answer.
+    // uses-cert: stamp GOLD 8FC1-6864-10C8-9C8D
+    std::expected<void, dsp::DspError> served(dsp::AudioCommand command)
+    {
+        const auto ticket = mailbox.submit(command).value();
+        task.tick();
+        return mailbox.awaitResult(ticket, std::chrono::milliseconds{});
     }
 
     /// Controls of the running program.

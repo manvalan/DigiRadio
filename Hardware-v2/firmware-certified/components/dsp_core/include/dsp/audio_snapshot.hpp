@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2F91-2BC7-F4E7-4119
+// uses-cert: stamp-file GOLD 8D25-AEBC-11B6-BF0B
 /// @file
 /// Copy of the DSP status for tasks that may not use the bus.
 #pragma once
@@ -12,11 +12,12 @@
 #include "dsp/core_watch.hpp"
 #include "dsp/dsp_error.hpp"
 #include "dsp/dsp_service.hpp"
+#include "dsp/enhancements_read.hpp"
 
 namespace dsp {
 
 /// The status at one moment.
-// uses-cert: stamp GOLD 213E-6140-8E86-816D
+// uses-cert: stamp GOLD 7044-52DB-73EC-A236
 struct DspSnapshot {
     /// Where the service stands.
     DspState state = DspState::AnalogOff;
@@ -29,6 +30,9 @@ struct DspSnapshot {
     CoreView core{};
     /// When this status was taken.
     BootInstant takenAt{};
+    /// Enhancement levels the chip held when last read, or why not known.
+    std::expected<EnhancementLevels, DspError> enhancements =
+        std::unexpected(DspError::NotPowered);
 };
 
 /// Last published status. The DSP task publishes; any task reads.

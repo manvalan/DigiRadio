@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7B4E-C285-95A8-914A
+// uses-cert: stamp-file GOLD 9AE7-437B-1C6F-7F35
 /// @file
 /// One period of the DSP task: the service step, the mailbox and the
 /// published status.
@@ -37,7 +37,7 @@ struct DspTaskPorts {
 };
 
 /// Runs in the task that owns the SPI bus, every kDspServicePeriod.
-// uses-cert: stamp GOLD 7A89-2AC1-ADC9-3B09
+// uses-cert: stamp GOLD 5D64-F4F0-3741-B9E5
 class DspTaskTick {
 public:
     /// Touches nothing until the first tick.
@@ -54,10 +54,13 @@ public:
 private:
     void serveOne();
     void refuseAll(DspState state);
+    void readChip();
     void publish();
 
     DspTaskPorts ports_;
     std::expected<AudioSettings, DspError> audio_ =
+        std::unexpected(DspError::NotPowered);
+    std::expected<EnhancementLevels, DspError> enhancements_ =
         std::unexpected(DspError::NotPowered);
 };
 

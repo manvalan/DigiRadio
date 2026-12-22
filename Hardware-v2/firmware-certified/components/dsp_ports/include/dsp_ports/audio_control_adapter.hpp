@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9482-A015-3E61-DC18
+// uses-cert: stamp-file GOLD 0077-09E6-123F-8E20
 /// @file
 /// Audio control of the HTTP layer over the DSP task.
 #pragma once
@@ -14,11 +14,12 @@
 
 namespace dsp_ports {
 
-/// Reads the published status and commands the DSP task; equalizer and
-/// enhancements are the sound section's. It never touches the bus. A change of
+/// Reads the published status and commands the DSP task; the equalizer is the
+/// sound section's and the enhancement levels are those read from the chip,
+/// which a profile cannot change yet. It never touches the bus. A change of
 /// source is written with no mute around it and is not told to
 /// svc::SourceSelector.
-// uses-cert: stamp GOLD A5DF-C52C-2491-BB87
+// uses-cert: stamp GOLD 8DD8-54D9-79AE-9D38
 class AudioControlAdapter final : public api::IAudioControl {
 public:
     /// All three must outlive the adapter.
@@ -46,6 +47,9 @@ private:
     std::expected<void, api::PortFailure> select(
         dsp::SourceIndex from, dsp::SourceIndex to);
     std::expected<void, api::PortFailure> send(dsp::AudioCommand command);
+    [[nodiscard]] std::expected<SoundView, api::PortFailure> soundNow() const;
+    std::expected<void, api::PortFailure> applySound(
+        const api::AudioProfileView& profile);
 
     dsp::AudioMailbox& mailbox_;
     const dsp::AudioSnapshot& snapshot_;

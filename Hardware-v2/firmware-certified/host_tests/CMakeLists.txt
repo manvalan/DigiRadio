@@ -584,6 +584,14 @@ uses_certifier_check(PROJECT_DIR "${CMAKE_CURRENT_SOURCE_DIR}/..")
 
 add_library(dsp_core
   ../components/dsp_core/src/adau_boot.cpp
+  ../components/dsp_core/src/word_mix.cpp
+  ../components/dsp_core/src/table_write.cpp
+  ../components/dsp_core/src/stereo_image.cpp
+  ../components/dsp_core/src/silent_section.cpp
+  ../components/dsp_core/src/enhancements_read.cpp
+  ../components/dsp_core/src/enhance_level.cpp
+  ../components/dsp_core/src/bass_enhancer.cpp
+  ../components/dsp_core/src/bass_boost.cpp
   ../components/dsp_core/src/adau_registers.cpp
   ../components/dsp_core/src/audio_controls.cpp
   ../components/dsp_core/src/audio_mailbox.cpp
@@ -645,6 +653,7 @@ add_executable(dsp_core_tests
   dsp_core/healthy_read_tests.cpp
   dsp_core/i2s_option_tests.cpp
   dsp_core/platform_adapters_tests.cpp
+  dsp_core/enhancement_command_tests.cpp
   dsp_core/sound_command_tests.cpp
   dsp_core/program_image_tests.cpp
   dsp_core/program_loader_tests.cpp
