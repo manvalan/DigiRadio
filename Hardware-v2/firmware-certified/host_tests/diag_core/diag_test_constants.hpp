@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 16EC-5693-B914-1A11
+// uses-cert: stamp-file GOLD A60D-9DD3-65CD-4648
 /// @file
 /// Values of the host tests of the peripheral checks, written by hand from
 /// the sheet.
@@ -21,5 +21,8 @@ inline constexpr std::uint32_t kAfterWrapMs = 9;
 
 /// Time from the last instant of the clock to kAfterWrapMs.
 inline constexpr std::uint32_t kAcrossWrapAgeMs = 10;
+
+/// Stability windows a check is left without running.
+inline constexpr std::uint32_t kWindowsWaited = 3;
 
 }  // namespace diag_test

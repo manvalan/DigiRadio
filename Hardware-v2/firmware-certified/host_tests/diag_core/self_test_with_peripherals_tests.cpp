@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E1E6-15E6-DF3C-1D28
+// uses-cert: stamp-file GOLD EEF3-612C-7A9F-0D7B
 /// @file
 /// Host tests of the peripherals added to the boot self-test, judged by the
 /// real confirm policy.
@@ -9,6 +9,7 @@
 #include "boot/boot_constants.hpp"
 #include "diag/self_test_with_peripherals.hpp"
 #include "diag_fakes.hpp"
+#include "diag_test_constants.hpp"
 #include "self_test_fixtures.hpp"
 
 namespace {
@@ -155,4 +156,23 @@ TEST(SelfTestWithPeripherals, AStalePassIsNotConfirmed)
     diag_test::FilledRegistry filled;
     filled.clock.now = boot::kStabilityWindowMs;
     EXPECT_EQ(decisionFor(filled.registry), boot::ConfirmDecision::Wait);
+}
+
+/// NotRun has no deadline: the policy keeps waiting, it does not reject. The
+/// limit is the next reset, which goes back to the previous image.
+// uses-cert: stamp GOLD 1C6A-F739-F704-ABA3
+TEST(SelfTestWithPeripherals, NotRunStillWaitsAfterThreeWindows)
+{
+    const diag_test::FilledRegistry filled{0};
+    FakeSelfTest inner;
+    const diag::SelfTestWithPeripherals source{inner, filled.registry};
+    const boot::BootConfirmPolicy policy{boot::kStabilityWindowMs};
+    const boot::HealthSnapshot old{
+        .uptimeMs = diag_test::kWindowsWaited * boot::kStabilityWindowMs,
+        .wifiConnected = true,
+        .httpResponding = true,
+        .taskStuck = false,
+        .historyWrite = boot::HistoryHealth::Ok};
+    EXPECT_EQ(policy.evaluate(old, source.report()),
+              boot::ConfirmDecision::Wait);
 }
