@@ -3,7 +3,8 @@ idf_component_register(
         "app_main.cpp"
         "wiring.cpp"
     INCLUDE_DIRS "."
-    REQUIRES core boot_core boot_shell ble_maint ble_shell commands net_api)
+    REQUIRES core boot_core boot_shell ble_maint ble_shell commands net_api
+        diag_api)
 
 # The test site of the emulator: see test_site.cmake.
 option(DIGIRADIO_TEST_BUILD "Emulator test build, never released" OFF)

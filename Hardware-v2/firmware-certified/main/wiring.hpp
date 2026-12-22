@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 13E0-9876-1793-3315
+// uses-cert: stamp-file GOLD A779-2FB0-C24D-F9E4
 /// @file
 /// Composition root of the boot path: the ESP-IDF seams, the boot classes and
 /// the order in which they are wired. Each group is built from the groups
@@ -84,6 +84,7 @@
 #include "boot_shell/self_test_runner.hpp"
 #include "boot_shell/wifi_station.hpp"
 #include "core/monotonic_clock.hpp"
+#include "diag_api/board_trial_progress.hpp"
 #include "site_reading.hpp"
 
 namespace firmware {
@@ -315,21 +316,28 @@ struct ConsentGate {
     boot_shell::IdfImageDigest digest{};
 };
 
+/// What the confirmation knows of the analog domain.
+// uses-cert: stamp GOLD 21F8-847B-8679-EF5D
+struct AnalogEvidence {
+    /// Analog view: the domain is not composed yet, so it is always off and
+    /// nothing is confirmed until the gate's view replaces it.
+    boot::NoAnalogView view;
+    /// Continuous analog-on time of this boot.
+    boot::AnalogOnWindow window;
+};
+
 /// What the confirmation of the image waits for, and how it is shown and
-/// given: the analog-on window, the consent, its route, the site and the health
-/// member.
-// uses-cert: stamp GOLD 4CC3-A883-88BB-3AF7
+/// given: the analog-on window, the consent, its route, the site, the health
+/// member and the trial progress of the version route.
+// uses-cert: stamp GOLD 2780-78E2-50B9-2E91
 struct Confirmation {
     /// Builds the confirmation over the storage seams and the board clock.
     Confirmation(StorageSeams& storage, const core::IMonotonicClock& clock);
 
     /// Consent of this boot, kept in RAM only.
     boot::RamConfirmConsent consent;
-    /// Analog view: the domain is not composed yet, so it is always off and
-    /// nothing is confirmed until the gate's view replaces it.
-    boot::NoAnalogView analog;
-    /// Continuous analog-on time of this boot.
-    boot::AnalogOnWindow window;
+    /// Analog view and the time it has been on.
+    AnalogEvidence analog;
     /// Image state and progress of the confirmation.
     ConsentGate gate;
     /// Consent from the release site, asked once per boot.
@@ -338,6 +346,8 @@ struct Confirmation {
     boot::ConfirmSection section;
     /// Route that gives and takes back the consent.
     boot::ConsentEndpoint endpoint;
+    /// Trial progress, for the version route of the API.
+    diag::BoardTrialProgress trial;
 };
 
 /// HTTP side: the bridge the health route reads through, the three endpoints

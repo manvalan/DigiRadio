@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5E64-7EF3-C684-9F2C
+// uses-cert: stamp-file GOLD 7E8F-FE29-499F-D224
 /// @file
 /// Constants used only by the host tests of the boot core.
 #pragma once
@@ -53,6 +53,11 @@ constexpr core::Delay<core::ms> kExpectedNoCredentialsDelay{120000};
 /// which the analog domain goes off in the restart test.
 constexpr core::Delay<core::s> kOneHour{3600};
 constexpr core::Delay<core::ms> kOneHourMs{3600000};
+/// Half of the confirm window, in seconds and as an instant, and an instant
+/// well past the window.
+constexpr core::Delay<core::s> kHalfHour{1800};
+constexpr core::Delay<core::ms> kHalfHourMs{1800000};
+constexpr core::Delay<core::ms> kTwoHoursMs{7200000};
 constexpr core::Delay<core::ms> kJustUnderOneHourMs{3599000};
 constexpr core::Delay<core::ms> kAnalogDropMs{3000000};
 constexpr core::Delay<core::ms> kAnalogBackMs{3001000};

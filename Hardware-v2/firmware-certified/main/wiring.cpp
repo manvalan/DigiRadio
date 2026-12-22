@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DAB3-0039-141B-18B1
+// uses-cert: stamp-file GOLD ABCA-4314-20A1-6E3F
 /// @file
 /// Construction of the boot path groups, in dependency order, and the start
 /// of the boot once every group exists.
@@ -83,10 +83,11 @@ boot_shell::PeriodicPlan blePlan()
 }
 
 /// What the confirm cycle reads of the confirmation of the image.
-// uses-cert: stamp GOLD 94AD-9866-4AD3-ADAE
+// uses-cert: stamp GOLD FA1A-8DE6-843C-E0B4
 boot::ConfirmConditions conditionsOf(Confirmation& confirmation)
 {
-    return boot::ConfirmConditions{confirmation.analog, confirmation.window,
+    return boot::ConfirmConditions{confirmation.analog.view,
+                                   confirmation.analog.window,
                                    confirmation.consent,
                                    confirmation.gate.progress,
                                    confirmation.gate.stability,
@@ -254,17 +255,20 @@ SiteReading::SiteReading(const core::IMonotonicClock& clock)
 }
 
 /// The consent is in RAM and starts Withheld at every boot; the route and
+/// The consent is in RAM and starts Withheld at every boot; the route and
 /// the release site give it, the health member reads it.
-// uses-cert: stamp GOLD 58BA-27A5-05E2-09DE
+// uses-cert: stamp GOLD 7B97-5E2E-94E6-5DFC
 Confirmation::Confirmation(StorageSeams& storage,
                            const core::IMonotonicClock& clock)
     : gate{.image = boot_shell::IdfBootStateQuery{storage.ota},
            .site = SiteReading{clock}},
       siteHook(boot::SiteConsentParts{gate.site.approval, consent,
                                       gate.progress, gate.digest}),
-      section(boot::ConfirmReadings{window, consent, gate.stability, siteHook},
+      section(boot::ConfirmReadings{analog.window, consent, gate.stability,
+                                    siteHook},
               clock),
-      endpoint(consent, gate.progress)
+      endpoint(consent, gate.progress),
+      trial(analog.window, gate.progress, clock)
 {
 }
 

@@ -135,6 +135,7 @@ add_library(boot_core
   ../components/boot_core/src/consent_endpoint.cpp
   ../components/boot_core/src/ram_confirm_consent.cpp
   ../components/boot_core/src/confirm_progress.cpp
+  ../components/boot_core/src/trial_snapshot.cpp
   ../components/boot_core/src/confirm_section.cpp
   ../components/boot_core/src/image_approval.cpp
   ../components/boot_core/src/site_consent_hook.cpp
@@ -2410,7 +2411,8 @@ target_link_libraries(diag_core PUBLIC platform_core boot_core power_core)
 
 add_library(diag_api
   ../components/diag_api/src/peripheral_checks.cpp
-  ../components/diag_api/src/boot_checks.cpp)
+  ../components/diag_api/src/boot_checks.cpp
+  ../components/diag_api/src/board_trial_progress.cpp)
 target_include_directories(diag_api PUBLIC ../components/diag_api/include)
 target_link_libraries(diag_api PUBLIC diag_core net_api)
 
@@ -2434,6 +2436,13 @@ add_executable(peripheral_checks_tests diag_core/peripheral_checks_tests.cpp)
 target_link_libraries(peripheral_checks_tests PRIVATE diag_api
   GTest::gtest_main)
 add_test(NAME peripheral_checks_tests COMMAND peripheral_checks_tests)
+
+add_executable(board_trial_progress_tests
+  diag_core/board_trial_progress_tests.cpp)
+target_include_directories(board_trial_progress_tests PRIVATE boot_core)
+target_link_libraries(board_trial_progress_tests PRIVATE diag_api
+  GTest::gtest_main)
+add_test(NAME board_trial_progress_tests COMMAND board_trial_progress_tests)
 
 # The confirm task decides over the runner plus the peripheral checks.
 target_include_directories(confirm_task_tests PRIVATE diag_core)
@@ -2858,6 +2867,10 @@ add_test(NAME consent_endpoint_tests COMMAND consent_endpoint_tests)
 add_executable(confirm_section_tests boot_core/confirm_section_tests.cpp)
 target_link_libraries(confirm_section_tests PRIVATE boot_core GTest::gtest_main)
 add_test(NAME confirm_section_tests COMMAND confirm_section_tests)
+
+add_executable(trial_snapshot_tests boot_core/trial_snapshot_tests.cpp)
+target_link_libraries(trial_snapshot_tests PRIVATE boot_core GTest::gtest_main)
+add_test(NAME trial_snapshot_tests COMMAND trial_snapshot_tests)
 
 # ---- services_shell: station list shared by two tasks (10.9) ----
 add_executable(locked_station_store_tests
