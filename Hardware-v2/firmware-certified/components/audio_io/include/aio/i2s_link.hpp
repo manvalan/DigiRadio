@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0001-E327-A5F1-59BA
+// uses-cert: stamp-file GOLD 5F54-655A-5B4C-E2F6
 /// @file
 /// State machine that opens and parks the ESP32 I2S link.
 #pragma once
@@ -11,6 +11,7 @@
 #include "aio/i2s_link_config.hpp"
 #include "aio/i2s_preconditions.hpp"
 #include "aio/pcm_frame.hpp"
+#include "core/power_epoch.hpp"
 #include "platform/gpio_pin.hpp"
 
 namespace aio {
@@ -40,7 +41,7 @@ enum class I2sLinkState : std::uint8_t {
 
 /// The ESP32 side of the audio bus. It never powers the analog section: it
 /// only opens the channel once others have brought the DSP up.
-// uses-cert: stamp GOLD A9AC-0F39-BF06-34A4
+// uses-cert: stamp GOLD C15A-CDD4-B863-811A
 class I2sLink {
 public:
     /// The driver, the conditions and the pins outlive the link.
@@ -52,8 +53,9 @@ public:
     {
     }
 
-    /// Opens the channel when the option and the DSP allow it. An open link
-    /// is not opened again.
+    /// Opens the channel when the option and the DSP allow it. A link open
+    /// in this power-up is not opened again; one left from an earlier one, or
+    /// without a running DSP, is closed first.
     [[nodiscard]] I2sStatus start();
 
     /// Closes the channel, if any, and floats the four pins.
@@ -80,14 +82,20 @@ private:
     /// Floats the four pins, going on past failures.
     [[nodiscard]] I2sStatus parkPins();
 
-    /// Asks the driver for the channel.
-    [[nodiscard]] I2sStatus openChannel();
+    /// Asks the driver for the channel, of the given power-up.
+    [[nodiscard]] I2sStatus openChannel(core::PowerEpoch now);
+
+    /// Closes and parks an open channel that lost its clock: the DSP is off
+    /// or the analog supply was raised again since it was opened.
+    [[nodiscard]] I2sStatus dropStaleChannel(core::PowerEpoch now);
 
     II2sApi& api_;
     const II2sPreconditions& conditions_;
     I2sPins pins_;
     I2sLinkConfig config_;
     I2sLinkState state_ = I2sLinkState::Parked;
+    /// Power-up of the open channel; meaningless while not open.
+    core::PowerEpoch openedIn_ = core::PowerEpoch::first();
 };
 
 }  // namespace aio

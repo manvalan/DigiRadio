@@ -28,7 +28,7 @@
       "gold": 2345
     },
     "function": {
-      "gold": 9182
+      "gold": 9188
     }
   },
   "failures": {},
@@ -434,12 +434,12 @@
       "language": "cpp",
       "lines": [
         2,
-        93
+        101
       ],
-      "sha256": "2b49217c18d3b5e1b39cca07cca3199c0e58889711508412210537fbe12e90a5",
+      "sha256": "626ef18e16a759729370953eacddf479fb7692612c0b8cbdeb3cea30460f65ce",
       "metrics": {
-        "length_lines": 88,
-        "max_line_width": 76,
+        "length_lines": 96,
+        "max_line_width": 78,
         "todo_count": 0,
         "magic_numbers": 0,
         "mutable_globals": 0,
@@ -449,7 +449,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "0001-E327-A5F1-59BA",
+      "stamp": "5F54-655A-5B4C-E2F6",
       "children": [
         {
           "kind": "class",
@@ -457,8 +457,8 @@
           "path": "components/audio_io/include/aio/i2s_link.hpp",
           "language": "cpp",
           "lines": [
-            20,
-            29
+            21,
+            30
           ],
           "sha256": "90229efb2ecb51544626cca1131d9d91ec12f20cbb4b56d8a50cb5b4d993c346",
           "metrics": {
@@ -483,24 +483,24 @@
           "path": "components/audio_io/include/aio/i2s_link.hpp",
           "language": "cpp",
           "lines": [
-            44,
-            91
+            45,
+            99
           ],
-          "sha256": "bd0c90dbd5a7beff296bba18ed100b3184d720f52afc2754f52b864c746c2424",
+          "sha256": "6b5ce62456b263f839c731aacac91dcc0dfa45471a47536a259630332bc5d7ad",
           "metrics": {
-            "field_count": 5,
-            "method_count": 10,
-            "length_lines": 46,
+            "field_count": 6,
+            "method_count": 11,
+            "length_lines": 53,
             "has_docstring": true,
             "is_public": true,
             "undocumented_public_members": 0,
-            "weighted_complexity": 21
+            "weighted_complexity": 26
           },
           "violations": [],
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "A9AC-0F39-BF06-34A4",
+          "stamp": "C15A-CDD4-B863-811A",
           "children": [
             {
               "kind": "function",
@@ -508,8 +508,8 @@
               "path": "components/audio_io/include/aio/i2s_link.hpp",
               "language": "cpp",
               "lines": [
-                48,
-                53
+                49,
+                54
               ],
               "sha256": "624d342ae090b1443ad176cfb5f00c95d066f4d518b9d94ce4a21cb44873265f",
               "metrics": {
@@ -539,7 +539,7 @@
                   "value": 4,
                   "threshold": 3,
                   "operator": "<=",
-                  "line": 48,
+                  "line": 49,
                   "suppressed": false
                 }
               ],
@@ -555,8 +555,8 @@
               "path": "components/audio_io/include/aio/i2s_link.hpp",
               "language": "cpp",
               "lines": [
-                71,
-                71
+                73,
+                73
               ],
               "sha256": "17aef4cac647293d19f0890407d61d02f9fb3fb67a25bd92fb302ae2751cdeef",
               "metrics": {
@@ -1102,11 +1102,11 @@
       "language": "cpp",
       "lines": [
         2,
-        97
+        112
       ],
-      "sha256": "449ff65a3415e29a432bb73de1677d40f0248cae98bce9f346f8bb15a8cb9c20",
+      "sha256": "ae16f0af5b9d0d7c05d59111110838b6d19cfa67c4c9af5690a378ea8bc19776",
       "metrics": {
-        "length_lines": 88,
+        "length_lines": 103,
         "max_line_width": 73,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -1117,7 +1117,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "83C4-0DD9-E3C4-6981",
+      "stamp": "B87D-5202-D99B-F4AE",
       "children": [
         {
           "kind": "class",
@@ -1126,17 +1126,17 @@
           "language": "cpp",
           "lines": [
             11,
-            95
+            110
           ],
-          "sha256": "45ef0b9c50613e78dda24821973951a112af762f1d668de2d3f12454c0e87ea7",
+          "sha256": "d8206856e04527db45da6d2774e6ea1f3ce79684a7c08ae74653cbe1bc406142",
           "metrics": {
-            "length_lines": 78
+            "length_lines": 93
           },
           "violations": [],
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "E6CB-B06E-2E7F-4DB2",
+          "stamp": "C340-1301-8CD3-9F4D",
           "children": [
             {
               "kind": "function",
@@ -1145,54 +1145,19 @@
               "language": "cpp",
               "lines": [
                 11,
-                23
+                28
               ],
-              "sha256": "137ba7d2a60a3add973280a1c3b71ba409cac66ec3e684c0c24782af72fce610",
+              "sha256": "355a06d3df94e0546da1c998d0bf258b60dc6e702a92382a62355113c98b54de",
               "metrics": {
-                "cyclomatic_complexity": 4,
+                "cyclomatic_complexity": 5,
                 "parameter_count": 0,
-                "length_lines": 13,
-                "max_line_width": 51,
+                "length_lines": 18,
+                "max_line_width": 58,
                 "generic_name": false,
                 "swallowed_errors": 0,
                 "magic_numbers": 0,
                 "max_nesting": 1,
-                "return_count": 4,
-                "boolean_parameters": 0,
-                "activated_objects": 2,
-                "global_statements": 0,
-                "mixes_command_and_query": false,
-                "has_docstring": false,
-                "is_public": false,
-                "duplicate_count": 0
-              },
-              "violations": [],
-              "score": 100,
-              "level": "gold",
-              "certified": true,
-              "stamp": "BF8A-B303-CF1A-0B80",
-              "children": []
-            },
-            {
-              "kind": "function",
-              "name": "aio::I2sLink::openChannel",
-              "path": "components/audio_io/src/i2s_link.cpp",
-              "language": "cpp",
-              "lines": [
-                26,
-                37
-              ],
-              "sha256": "5fc2834c4f141a8120e10711838d24400a4f58ada692aafb232a0d9566f3a433",
-              "metrics": {
-                "cyclomatic_complexity": 3,
-                "parameter_count": 0,
-                "length_lines": 12,
-                "max_line_width": 49,
-                "generic_name": false,
-                "swallowed_errors": 0,
-                "magic_numbers": 0,
-                "max_nesting": 1,
-                "return_count": 3,
+                "return_count": 5,
                 "boolean_parameters": 0,
                 "activated_objects": 4,
                 "global_statements": 0,
@@ -1201,11 +1166,93 @@
                 "is_public": false,
                 "duplicate_count": 0
               },
+              "violations": [
+                {
+                  "rule_id": "CC-006",
+                  "severity": "info",
+                  "title": "At most 4 returns per function",
+                  "metric": "return_count",
+                  "value": 5,
+                  "threshold": 4,
+                  "operator": "<=",
+                  "line": 11,
+                  "suppressed": false
+                }
+              ],
+              "score": 98,
+              "level": "gold",
+              "certified": true,
+              "stamp": "BF0F-005D-D50B-8A0B",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "aio::I2sLink::dropStaleChannel",
+              "path": "components/audio_io/src/i2s_link.cpp",
+              "language": "cpp",
+              "lines": [
+                30,
+                37
+              ],
+              "sha256": "04377a473a0d423c8c1a3498d78484921e9f1e74c4db86d956ed5246b0adeb8c",
+              "metrics": {
+                "cyclomatic_complexity": 4,
+                "parameter_count": 1,
+                "length_lines": 8,
+                "max_line_width": 70,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 2,
+                "boolean_parameters": 0,
+                "activated_objects": 5,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
               "violations": [],
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "198C-CCB1-EF42-5812",
+              "stamp": "1570-6D01-4915-C1A0",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "aio::I2sLink::openChannel",
+              "path": "components/audio_io/src/i2s_link.cpp",
+              "language": "cpp",
+              "lines": [
+                40,
+                52
+              ],
+              "sha256": "563a71a371811fa6f5bb0fa533c6e510c655dc639fe30e574e10e093f7775f94",
+              "metrics": {
+                "cyclomatic_complexity": 3,
+                "parameter_count": 1,
+                "length_lines": 13,
+                "max_line_width": 52,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 3,
+                "boolean_parameters": 0,
+                "activated_objects": 6,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "B97F-541C-E3BA-643A",
               "children": []
             },
             {
@@ -1214,10 +1261,10 @@
               "path": "components/audio_io/src/i2s_link.cpp",
               "language": "cpp",
               "lines": [
-                40,
-                49
+                55,
+                64
               ],
-              "sha256": "e1e48180327540b6a1ab897a54b31d1b442e59aeb287121267ba49ea54ef0324",
+              "sha256": "46e2aacbc2bdb4e19358b64705aa8193a742d34e092762433339d68e7d5c94c9",
               "metrics": {
                 "cyclomatic_complexity": 2,
                 "parameter_count": 0,
@@ -1240,7 +1287,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "65A2-8F92-90EB-72AD",
+              "stamp": "1752-B09B-2D02-24C2",
               "children": []
             },
             {
@@ -1249,10 +1296,10 @@
               "path": "components/audio_io/src/i2s_link.cpp",
               "language": "cpp",
               "lines": [
-                52,
-                57
+                67,
+                72
               ],
-              "sha256": "2b0444fbbd7f917e3eb485e85ddb6da86c2ead0854558343c133084d7c0bf8ef",
+              "sha256": "e726cee5350e49f0a69a4fb40befad1eebf1a0757e5c8f0968088b73d6272386",
               "metrics": {
                 "cyclomatic_complexity": 2,
                 "parameter_count": 0,
@@ -1275,7 +1322,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "8332-C9EE-B953-0FE7",
+              "stamp": "AA44-B6A3-11AD-1DCF",
               "children": []
             },
             {
@@ -1284,10 +1331,10 @@
               "path": "components/audio_io/src/i2s_link.cpp",
               "language": "cpp",
               "lines": [
-                60,
-                69
+                75,
+                84
               ],
-              "sha256": "d3fcd2f7217103d76dba30839ce50982cb48c90e450238eb5e6bd411bd60f201",
+              "sha256": "6fae89e0be3d139b96d91e5cb60c2b3475b642c3928ead831ca533f62493c6db",
               "metrics": {
                 "cyclomatic_complexity": 3,
                 "parameter_count": 0,
@@ -1310,7 +1357,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "FD13-024C-B1F1-E0F6",
+              "stamp": "DC08-37BF-9F9A-6E6D",
               "children": []
             },
             {
@@ -1319,10 +1366,10 @@
               "path": "components/audio_io/src/i2s_link.cpp",
               "language": "cpp",
               "lines": [
-                72,
-                77
+                87,
+                92
               ],
-              "sha256": "e9563d3c029387b13f4330de5267ec27055ef2dd2271dc6480846be138efc299",
+              "sha256": "17bff6d6e7ab6c4f85b9665820ba7f76d199cbfc2f7364d46449aa8f187a10ba",
               "metrics": {
                 "cyclomatic_complexity": 1,
                 "parameter_count": 0,
@@ -1345,7 +1392,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "3F12-37A9-55E4-7FC1",
+              "stamp": "A354-A8AB-0838-FD20",
               "children": []
             },
             {
@@ -1354,10 +1401,10 @@
               "path": "components/audio_io/src/i2s_link.cpp",
               "language": "cpp",
               "lines": [
-                80,
-                86
+                95,
+                101
               ],
-              "sha256": "e5001031fc5d5a267390f27f3e427ea88862da3f0c1fbe6e35d26643696619f7",
+              "sha256": "43e21332aba7e27aed929d803439dbb7d3a7c946d91dfc57c26f34116c1e377b",
               "metrics": {
                 "cyclomatic_complexity": 2,
                 "parameter_count": 1,
@@ -1380,7 +1427,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "A658-CC91-E1A8-E091",
+              "stamp": "7127-6601-CB8D-8EDA",
               "children": []
             },
             {
@@ -1389,10 +1436,10 @@
               "path": "components/audio_io/src/i2s_link.cpp",
               "language": "cpp",
               "lines": [
-                89,
-                95
+                104,
+                110
               ],
-              "sha256": "2d4070768e555f1312fa588bd8991bbc0a096104a8b24e5e2fc8998b57a5f337",
+              "sha256": "57c7e51245a3ebd9f4aff5a21b63504be0503e0f0fb9506810281eafa7cb7969",
               "metrics": {
                 "cyclomatic_complexity": 2,
                 "parameter_count": 1,
@@ -1415,7 +1462,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "1EC7-FE47-3EE9-E93A",
+              "stamp": "5B37-4F5F-3F15-2A20",
               "children": []
             }
           ]
@@ -206664,7 +206711,7 @@
       "language": "cpp",
       "lines": [
         2,
-        124
+        125
       ],
       "sha256": "a09c22a6bc42a51ed3f6754f408ddcd15c476a8da853347adf94f2e26b3d1c7e",
       "metrics": {
@@ -206925,7 +206972,7 @@
           "language": "cpp",
           "lines": [
             100,
-            122
+            123
           ],
           "sha256": "ebcd89794d2029a333c19d6c05e04013bcd1abc0bb0103a9477d12d4913fdd66",
           "metrics": {
@@ -207019,8 +207066,8 @@
               "path": "host_tests/audio_io/fake_i2s_api.hpp",
               "language": "cpp",
               "lines": [
-                118,
-                121
+                119,
+                122
               ],
               "sha256": "16da9ac340e9807cb72bdeea6d22f828ecb9fb6ff1e328ffa711051d9109c2cc",
               "metrics": {
@@ -207653,11 +207700,11 @@
       "language": "cpp",
       "lines": [
         2,
-        152
+        219
       ],
-      "sha256": "ebe74b47e8d6e76f4955a10d69976eb28ac1c7bd144032aebe1c626ed0f5e9ba",
+      "sha256": "99c35f543416cc53595e323a05e986d1cacaf9e93fa8fc36497bdbaad39a298d",
       "metrics": {
-        "length_lines": 139,
+        "length_lines": 206,
         "max_line_width": 78,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -207668,7 +207715,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "ADDC-7E4E-E8FB-28F5",
+      "stamp": "961E-090D-2404-8355",
       "children": [
         {
           "kind": "function",
@@ -208088,6 +208135,181 @@
           "level": "gold",
           "certified": true,
           "stamp": "4376-285C-B478-86FB",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(I2sLink,APowerCycleOfTheAnalogSectionReopensTheChannel)",
+          "path": "host_tests/audio_io/i2s_link_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            154,
+            166
+          ],
+          "sha256": "79e16f03119608ba4f0a1a640358510fa64cda79aa465667935d5ff620284ca6",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 13,
+            "max_line_width": 63,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "D6F4-0080-42B6-96F6",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(I2sLink,AStartWithTheAnalogSectionOffLeavesTheLinkNotOpen)",
+          "path": "host_tests/audio_io/i2s_link_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            168,
+            183
+          ],
+          "sha256": "66b7c1b6c062c17f9d648171c4d601a2a9317d5cd4fb0f773b7d5ad2617888fe",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 16,
+            "max_line_width": 64,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "CBAC-B61E-8B9D-7B26",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(I2sLink,StartInTheSamePowerUpDoesNotReopen)",
+          "path": "host_tests/audio_io/i2s_link_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            185,
+            193
+          ],
+          "sha256": "77d3e1efbd6380324402c4bc37b272bfe77f40fee7d159bf1c07fd95f4e3a857",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 9,
+            "max_line_width": 55,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "EDA7-9C18-62A7-A705",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(I2sLink,AfterAPowerCycleTheOptionOffStillDisables)",
+          "path": "host_tests/audio_io/i2s_link_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            195,
+            206
+          ],
+          "sha256": "5aa604e39b8b6e70c719bb0f4b38c89f69c2b8dead7fd5797339b97b1e204960",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 12,
+            "max_line_width": 56,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "C62B-9BF1-5BEF-0084",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(I2sLink,AStaleChannelWhosePinsDoNotFloatIsReportedNotReopened)",
+          "path": "host_tests/audio_io/i2s_link_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            208,
+            219
+          ],
+          "sha256": "d541a93f7706a40a0d807f15f66650b149cd10a53f2de589dd8fb3ab0a36710d",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 12,
+            "max_line_width": 68,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "CE50-75BA-EF9E-9BC7",
           "children": []
         }
       ]
@@ -440936,5 +441158,5 @@
       ]
     }
   ],
-  "certificate_id": "8E38-B553-EEEF-0667"
+  "certificate_id": "9A84-6C1D-0564-B42E"
 }
