@@ -51,8 +51,14 @@ idf_component_register(
         "src/idf_clock_api.cpp"
         "src/idf_delay_api.cpp"
         "src/idf_task_api.cpp"
+        "src/idf_running_image.cpp"
+        "src/idf_mac_api.cpp"
+        "src/idf_safe_ap_name.cpp"
+        "src/idf_release_api.cpp"
+        "src/wifi_station_address.cpp"
     INCLUDE_DIRS "include"
-    REQUIRES core boot_core esp_partition app_update nvs_flash esp_driver_gpio
-             esp_app_format esp_system
+    REQUIRES core boot_core net_api esp_partition app_update nvs_flash
+             esp_driver_gpio
+             esp_app_format esp_system esp_hw_support bootloader_support
              freertos esp_wifi esp_netif esp_event esp_http_server
              esp_http_client esp_timer)

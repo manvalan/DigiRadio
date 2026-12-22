@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Configura il Wi-Fi della radio</title>
+<style>
+  body { font-family: sans-serif; margin: 1em; }
+  label, input, button { display: block; margin-bottom: 1em; }
+</style>
+</head>
+<body>
+<h1>Configura il Wi-Fi della radio</h1>
+<form id="wifi" method="post">
+  <label for="ssid">Nome della rete (SSID)</label>
+  <input id="ssid" name="ssid" autocomplete="off" required>
+  <label for="password">Password</label>
+  <input id="password" name="password" type="password">
+  <button type="submit">Salva</button>
+</form>
+<p id="status" role="status"></p>
+<script>
+// Sends the network typed in the form to the radio. A placeholder: it has
+// no list of the networks.
+"use strict";
+{
+  const DR = globalThis.DR || (globalThis.DR = {});
+
+  const savedText = "Salvato.";
+  const failedText = "Non salvato: controlla i dati e riprova.";
+
+  // A request that never arrives counts as refused.
+  async function save(network) {
+    const request = {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(network),
+    };
+    const answer = await fetch("/api/wifi", request)
+      .catch(() => ({ ok: false }));
+    return answer.ok ? savedText : failedText;
+  }
+
+  async function submit(event) {
+    event.preventDefault();
+    const value = (id) => document.getElementById(id).value;
+    document.getElementById("status").textContent =
+      await save({ ssid: value("ssid"), password: value("password") });
+  }
+
+  document.getElementById("wifi").addEventListener("submit", submit);
+  DR.setup = { save };
+}
+</script>
+</body>
+</html>

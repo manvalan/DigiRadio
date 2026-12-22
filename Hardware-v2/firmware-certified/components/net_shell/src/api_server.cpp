@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6B5D-8F26-99AD-5A8D
+// uses-cert: stamp-file GOLD 1CDF-C558-D26C-4FA0
 /// @file
 /// One endpoint route per table row, registered in table order.
 
@@ -51,13 +51,14 @@ std::array<boot::IEndpoint*, kCoreRouteCount> coreRows(
 }
 
 /// The endpoints of the Wi-Fi and system rows.
-// uses-cert: stamp GOLD 9124-685E-8DF2-AB8B
+// uses-cert: stamp GOLD E5EF-0A76-45AC-0D1F
 std::array<boot::IEndpoint*, api::kSystemRouteCount> systemRows(
     const SystemApiEndpoints& system)
 {
     return {&system.wifiProvision, &system.wifiReset, &system.safe,
             &system.power,         &system.power,
-            &system.batteryYes,    &system.batteryNo};
+            &system.battery.yes,   &system.battery.no,
+            &system.version};
 }
 
 /// The endpoints of the timer and clock rows.
@@ -168,7 +169,7 @@ std::array<LongRoute, api::kLongRouteCount> makeLongRoutes(
 
 }  // namespace
 
-// uses-cert: stamp GOLD 3C3F-6D0F-41AF-84B1
+// uses-cert: stamp GOLD AD07-5B76-34E3-F9DF
 ApiServer::ApiServer(boot_shell::IEspHttpApi& http,
                      const ApiEndpoints& endpoints,
                      const LongApiParts& parts)
@@ -178,13 +179,15 @@ ApiServer::ApiServer(boot_shell::IEspHttpApi& http,
           std::make_index_sequence<api::kEndpointRouteCount>{})),
       slide_(endpoints.tuner.radio.slide.store,
              endpoints.tuner.radio.slide.gate),
-      page_(endpoints.system.page),
+      pages_{StaticPageRoute(endpoints.system.pages.board),
+             StaticPageRoute(endpoints.system.pages.update),
+             StaticPageRoute(endpoints.system.pages.setup)},
       longRoutes_(makeLongRoutes(
           parts, std::make_index_sequence<api::kLongRouteCount>{}))
 {
 }
 
-// uses-cert: stamp GOLD FC64-B150-E33A-7F3D
+// uses-cert: stamp GOLD D272-2B47-7CC5-9CCB
 std::expected<void, boot::BootError> ApiServer::start()
 {
     for (std::size_t row = 0; row < api::kApiRouteTable.size(); ++row) {
@@ -196,15 +199,16 @@ std::expected<void, boot::BootError> ApiServer::start()
     return {};
 }
 
-// uses-cert: stamp GOLD E21F-EE2D-AE57-B468
+// uses-cert: stamp GOLD C590-DB43-A4EB-DE39
 bool ApiServer::isServing() const noexcept
 {
-    return slide_.served() || page_.served() ||
+    return slide_.served() ||
+           std::ranges::any_of(pages_, &StaticPageRoute::served) ||
            std::ranges::any_of(routes_, &boot_shell::EndpointRoute::served) ||
            std::ranges::any_of(longRoutes_, &LongRoute::served);
 }
 
-// uses-cert: stamp GOLD 59EC-9222-5649-2C14
+// uses-cert: stamp GOLD F9F5-9F66-6A05-5859
 boot_shell::IEspHttpHandler& ApiServer::handlerOf(std::size_t row)
 {
     if (row < routes_.size()) {
@@ -215,7 +219,7 @@ boot_shell::IEspHttpHandler& ApiServer::handlerOf(std::size_t row)
         return slide_;
     }
     if (row < pageRow + api::kPageRouteCount) {
-        return page_;
+        return pages_[row - pageRow];
     }
     return longRoutes_[row - pageRow - api::kPageRouteCount];
 }
