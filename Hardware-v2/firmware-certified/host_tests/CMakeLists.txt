@@ -2717,7 +2717,8 @@ add_library(diag_board
   ../components/diag_board/src/hex_reading.cpp
   ../components/diag_board/src/charger_check.cpp
   ../components/diag_board/src/gauge_check.cpp
-  ../components/diag_board/src/flash_u3_check.cpp)
+  ../components/diag_board/src/flash_u3_check.cpp
+  ../components/diag_board/src/eui64_check.cpp)
 target_include_directories(diag_board PUBLIC
   ../components/diag_board/include)
 target_link_libraries(diag_board PUBLIC diag_core power_core storage_core)
@@ -2738,6 +2739,13 @@ target_include_directories(flash_u3_check_tests PRIVATE diag_core)
 target_link_libraries(flash_u3_check_tests PRIVATE diag_board
   GTest::gtest_main)
 add_test(NAME flash_u3_check_tests COMMAND flash_u3_check_tests)
+
+add_executable(eui64_check_tests diag_board/eui64_check_tests.cpp)
+target_include_directories(eui64_check_tests PRIVATE diag_core storage_core
+  platform_core)
+target_link_libraries(eui64_check_tests PRIVATE diag_board
+  GTest::gtest_main)
+add_test(NAME eui64_check_tests COMMAND eui64_check_tests)
 
 add_executable(reading_cell_tests diag_core/reading_cell_tests.cpp)
 target_link_libraries(reading_cell_tests PRIVATE diag_core GTest::gtest_main)

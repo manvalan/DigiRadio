@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 26C1-8BD9-1650-4A36
+// uses-cert: stamp-file GOLD 3BB4-855B-66A2-9BB1
 /// @file
 /// Words of the checks of the board. This file holds values only.
 #pragma once
@@ -88,5 +88,9 @@ inline constexpr char kSpiErrorDetail[] = "spi_error";
 inline constexpr char kUnidentifiedDetail[] = "unidentified";
 /// Detail of a flash that refuses to be written.
 inline constexpr char kWriteProtectedDetail[] = "write_protected";
+
+
+/// Detail of an EEPROM that gave fewer bytes than asked.
+inline constexpr char kShortReadDetail[] = "short_read";
 
 }  // namespace diag
