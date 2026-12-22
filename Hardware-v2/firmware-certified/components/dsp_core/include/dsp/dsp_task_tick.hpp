@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9E22-63C3-A812-A7B3
+// uses-cert: stamp-file GOLD F3AC-3C9F-ECCB-2638
 /// @file
 /// One period of the DSP task: the service step, the mailbox and the
 /// published status.
@@ -12,11 +12,12 @@
 #include "dsp/dsp_clock.hpp"
 #include "dsp/dsp_error.hpp"
 #include "dsp/dsp_service.hpp"
+#include "dsp/feature_applier.hpp"
 
 namespace dsp {
 
 /// What the tick uses. All of them must outlive it.
-// uses-cert: stamp GOLD 09D4-3661-35AB-005E
+// uses-cert: stamp GOLD B5BC-B93F-7CAF-003C
 struct DspTaskPorts {
     /// Brings the chip up and tells where it stands.
     DspService& service;
@@ -28,18 +29,21 @@ struct DspTaskPorts {
     AudioSnapshot& snapshot;
     /// Time of each step and status.
     const IDspClock& clock;
+    /// The wanted sound, over the same service.
+    FeatureApplier& features;
 };
 
 /// Runs in the task that owns the SPI bus, every kDspServicePeriod.
-// uses-cert: stamp GOLD EA08-F515-3BD5-A25B
+// uses-cert: stamp GOLD 417F-964B-F31D-73BC
 class DspTaskTick {
 public:
     /// Touches nothing until the first tick.
     // uses-cert: stamp GOLD 76B2-5C19-8135-9931
     explicit DspTaskTick(DspTaskPorts ports) noexcept : ports_(ports) {}
 
-    /// Steps the service. In Running with the core seen running it carries
-    /// out at most kCommandsPerTick commands; otherwise it refuses every
+    /// Steps the service. In Running with the core seen running it writes
+    /// again the sound the chip may have lost and carries out at most
+    /// kCommandsPerTick commands; otherwise it refuses every
     /// unanswered one without touching the bus: NotPowered in AnalogOff,
     /// Unhealthy else. The status is published before any command is
     /// answered, so a waiter reads what its command left.

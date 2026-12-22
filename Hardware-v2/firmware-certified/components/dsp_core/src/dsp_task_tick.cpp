@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CDD3-E587-656C-B290
+// uses-cert: stamp-file GOLD 556F-0DEC-2A83-1A90
 /// @file
 /// One period of the DSP task.
 
@@ -14,10 +14,12 @@ namespace dsp {
 namespace {
 
 /// Carries out each kind of command on the controls.
-// uses-cert: stamp GOLD 2ADA-63FF-01CE-AC12
+// uses-cert: stamp GOLD 1810-8555-4BCB-D902
 struct CommandRunner {
     /// The controls of the running program.
     AudioControls& controls;
+    /// The wanted sound.
+    FeatureApplier& features;
 
     /// Ramps the volume.
     // uses-cert: stamp GOLD C49F-BD42-6374-6058
@@ -47,11 +49,18 @@ struct CommandRunner {
     {
         return controls.routeTo(wanted.source);
     }
+
+    /// Changes a group of the sound.
+    // uses-cert: stamp GOLD 8CB0-2240-37DA-8081
+    std::expected<void, DspError> operator()(const ChangeFeature& wanted) const
+    {
+        return features.change(wanted.change);
+    }
 };
 
 }  // namespace
 
-// uses-cert: stamp GOLD 651F-EAA7-4B7D-3AC1
+// uses-cert: stamp GOLD 542D-7E89-4DF1-1F7B
 void DspTaskTick::tick()
 {
     ports_.service.step(ports_.clock.now());
@@ -64,6 +73,8 @@ void DspTaskTick::tick()
     if (!audio_) {
         audio_ = ports_.controls.settings();
     }
+    // A failure leaves the stages marked: the next tick tries again.
+    static_cast<void>(ports_.features.reapply());
     for (std::size_t done = 0; done < kCommandsPerTick; ++done) {
         serveOne();
     }
@@ -71,7 +82,7 @@ void DspTaskTick::tick()
 }
 
 /// Carries out the oldest command, reads the chip again and answers.
-// uses-cert: stamp GOLD 303B-1806-8099-AC84
+// uses-cert: stamp GOLD 7A63-05A4-BA01-C72B
 void DspTaskTick::serveOne()
 {
     const auto next = ports_.mailbox.takeNext();
@@ -79,7 +90,8 @@ void DspTaskTick::serveOne()
         return;
     }
     const auto outcome =
-        std::visit(CommandRunner{ports_.controls}, next->command);
+        std::visit(CommandRunner{ports_.controls, ports_.features},
+                   next->command);
     audio_ = ports_.controls.settings();
     publish();
     ports_.mailbox.complete(next->ticket, outcome);
@@ -87,10 +99,11 @@ void DspTaskTick::serveOne()
 
 /// Forgets the audio and answers what waits or was taken. It does so in one
 /// pass, so that a busy producer cannot hold the tick.
-// uses-cert: stamp GOLD CACF-0AE0-C73F-A294
+// uses-cert: stamp GOLD 86F3-942B-E19B-4B05
 void DspTaskTick::refuseAll(DspState state)
 {
     const bool unpowered = state == DspState::AnalogOff;
+    ports_.features.invalidate();
     audio_ = std::unexpected(
         unpowered ? DspError::NotPowered : DspError::CoreNotRunning);
     publish();
@@ -98,13 +111,13 @@ void DspTaskTick::refuseAll(DspState state)
         unpowered ? DspError::NotPowered : DspError::Unhealthy);
 }
 
-// uses-cert: stamp GOLD 03A6-9747-9A5E-4AE9
+// uses-cert: stamp GOLD 0472-DB22-9B6A-54B2
 void DspTaskTick::publish()
 {
     // Timed here: a start or a command may have taken long.
     ports_.snapshot.publish({ports_.service.state(),
         ports_.service.lastError(), audio_, ports_.service.core(),
-        ports_.clock.now()});
+        ports_.clock.now(), ports_.features.desired()});
 }
 
 }  // namespace dsp

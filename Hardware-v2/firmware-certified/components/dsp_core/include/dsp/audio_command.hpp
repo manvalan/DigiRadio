@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E46A-DCB4-45D6-ED00
+// uses-cert: stamp-file GOLD B712-FF50-3121-6F31
 /// @file
 /// The commands other tasks may give to the DSP task.
 #pragma once
@@ -6,6 +6,7 @@
 #include <variant>
 
 #include "dsp/audio_controls.hpp"
+#include "dsp/sound_settings.hpp"
 
 namespace dsp {
 
@@ -31,8 +32,15 @@ struct SetSourceIndex {
     SourceIndex source;
 };
 
+/// Change a group of the settings of the sound.
+// uses-cert: stamp GOLD 5F3A-0B94-EB28-12C9
+struct ChangeFeature {
+    /// The group and its new values.
+    FeatureChange change;
+};
+
 /// One command for the DSP task.
-using AudioCommand =
-    std::variant<SetVolumeDb, Mute, Unmute, SetSourceIndex>;
+using AudioCommand = std::variant<SetVolumeDb, Mute, Unmute, SetSourceIndex,
+                                  ChangeFeature>;
 
 }  // namespace dsp
