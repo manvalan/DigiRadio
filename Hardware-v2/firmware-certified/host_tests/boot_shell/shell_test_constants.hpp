@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A7C7-50BB-F98D-372A
+// uses-cert: stamp-file GOLD 98BE-D176-4ED1-6682
 /// @file
 /// Constants used only by the boot-shell host tests: byte patterns, image
 /// offsets and the ESP-IDF error codes the fakes return.
@@ -6,6 +6,8 @@
 
 #include <cstddef>
 #include <cstdint>
+
+#include "core/quantity.hpp"
 
 namespace boot_shell_test {
 
@@ -44,6 +46,9 @@ constexpr std::size_t kTestImageBytes = 1024;
 
 /// Offset of a safe marker that lies well inside the scanned part.
 constexpr std::size_t kMarkerMidOffset = 100000;
+
+/// Offset of a safe marker just past the first three megabytes of a slot.
+constexpr std::size_t kPastThreeMegabytesOffset = 0x300000;
 
 /// Bytes of the safe marker that fall into the first block of a split.
 constexpr std::size_t kMarkerSplitHeadBytes = 3;
@@ -121,13 +126,13 @@ constexpr std::size_t kTinyBlockBytes = 2;
 constexpr char kStreamedBody[] = "abcde";
 
 /// Uptime the timing fakes report in the adapter tests, in milliseconds.
-constexpr std::uint32_t kSampleUptimeMs = 1234;
+constexpr core::Delay<core::ms> kSampleUptime{1234};
 
 /// Microseconds below one whole millisecond, which the clock must drop.
 constexpr std::uint64_t kSubMillisecondMicros = 999;
 
 /// Delay the adapter tests ask for, in milliseconds.
-constexpr std::uint32_t kSampleDelayMs = 20;
+constexpr core::Delay<core::ms> kSampleDelay{20};
 
 /// Stack size the task tests ask for, in words.
 constexpr std::uint32_t kSampleStackWords = 2048;
@@ -141,17 +146,20 @@ constexpr std::uint32_t kConfirmPeriodsForWindow = 600;
 /// Extra periods the confirm task tests run after the window.
 constexpr std::size_t kExtraPeriods = 5;
 
-/// Distance from the largest uptime at which the wrap test starts, in ms.
-constexpr std::uint32_t kWrapMarginMs = 500;
+/// Distance below 2^32 ms at which the long-uptime tests start.
+constexpr core::Delay<core::ms> kWrapMargin{500};
+
+/// Milliseconds a 32-bit uptime can count before it wraps (2^32).
+constexpr core::Delay<core::ms> kThirtyTwoBitRange{4294967296};
 
 /// A time far past every wait of the station, in ms.
-constexpr std::uint32_t kFarFutureMs = 1000000;
+constexpr core::Delay<core::ms> kFarFuture{1000000};
 
 /// Joins seen after the first one and two refused retries.
 constexpr std::size_t kJoinsAfterTwoRetries = 3;
 
 /// Period of the periodic task of the tests, in ms.
-constexpr std::uint32_t kTestPeriodMs = 1000;
+constexpr core::Delay<core::ms> kTestPeriod{1000};
 
 /// Periods the periodic task tests run.
 constexpr std::size_t kTestPeriods = 3;
@@ -168,5 +176,13 @@ constexpr char kTestTaskName[] = "test_task";
 /// Bytes of the blob of the NVS blob tests, and of a buffer larger than it.
 constexpr std::size_t kTestBlobBytes = 5;
 constexpr std::size_t kTestBufferBytes = 8;
+
+
+/// Describes each of the two concurrent readers of the slot table makes.
+constexpr int kReaderRounds = 20;
+
+/// Longest the reader of the safe slot waits for the other reader, in ms.
+/// A table that lets one reader in at a time makes it wait all of it.
+constexpr std::uint32_t kInterleaveWaitMs = 2000;
 
 }  // namespace boot_shell_test

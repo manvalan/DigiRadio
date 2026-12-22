@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3796-FE6C-EEA7-2462
+// uses-cert: stamp-file GOLD 4876-F8AD-3D80-E63A
 /// @file
 /// Host tests of the confirm task: it starts one task, beats, checks and asks
 /// the application at each period, and never confirms before the window.
@@ -28,36 +28,43 @@
 #include "fake_timing_apis.hpp"
 #include "shell_fixture.hpp"
 #include "shell_test_constants.hpp"
+#include "../instant_at.hpp"
 
 namespace {
 
+using test_time::at;
+
+/// A duration of the tests.
+using Delay = core::Delay<core::ms>;
+
 /// Periods that reach the minimum window: the last tick before it.
 constexpr std::size_t kPeriodsBeforeWindow =
-    boot::kMinimumStabilityWindowMs / boot::kConfirmPollMs;
+    boot::kMinimumStabilityWindow.value() /
+    boot::kConfirmPoll.value();
 
 /// A supervised task that is not the confirm task, for the stuck case.
 constexpr auto kOtherTask = boot::TaskId::Wifi;
 
 /// Delay that moves the clock like the fake timeline, and lets the Wi-Fi
 /// station join once the clock has reached the join time.
-// uses-cert: stamp GOLD 7A0A-36DB-9BFA-931C
+// uses-cert: stamp GOLD EFAE-47AC-9BFE-7B79
 class JoiningDelay final : public boot::IDelay {
 public:
     /// Binds the delay to the clock and the station, and sets the join time.
-    // uses-cert: stamp GOLD F59A-B0BC-135D-BA7B
+    // uses-cert: stamp GOLD 60BC-387B-7D4B-75FA
     JoiningDelay(boot_shell_test::FakeTimeline& clock,
                  boot_shell_test::FakeStation& station,
-                 std::uint32_t joinAtMs) noexcept
-        : clock_(clock), station_(station), joinAtMs_(joinAtMs)
+                 Delay joinAt) noexcept
+        : clock_(clock), station_(station), joinAt_(joinAt)
     {
     }
 
     /// Advances the clock; the station joins when the join time is reached.
-    // uses-cert: stamp GOLD 2B5C-035A-0C16-32A4
-    void waitMs(std::uint32_t milliseconds) override
+    // uses-cert: stamp GOLD BCF3-881C-E712-A2BD
+    void wait(Delay duration) override
     {
-        clock_.waitMs(milliseconds);
-        if (clock_.nowMs() >= joinAtMs_) {
+        clock_.wait(duration);
+        if (clock_.now().fromOrigin() >= joinAt_) {
             station_.linkUp();
         }
     }
@@ -65,15 +72,15 @@ public:
 private:
     boot_shell_test::FakeTimeline& clock_;
     boot_shell_test::FakeStation& station_;
-    std::uint32_t joinAtMs_;
+    Delay joinAt_;
 };
 
 /// Health of a board that is working, at the approved window.
-// uses-cert: stamp GOLD 95B5-C927-8E08-2730
+// uses-cert: stamp GOLD A809-037E-D64F-696C
 boot::HealthReport healthyReport()
 {
     boot::HealthReport report{};
-    report.snapshot = boot::HealthSnapshot{0, true, true, false,
+    report.snapshot = boot::HealthSnapshot{at(Delay{0}), true, true, false,
                                            boot::HistoryHealth::Ok};
     report.reset = boot::ResetKind::PowerOn;
     report.slot.index = boot_shell_test::kRunningSlotIndex;
@@ -87,7 +94,7 @@ boot::HealthReport healthyReport()
 
 /// Fixture: a real self-test runner and application over fakes, so that the
 /// confirm task decides from the same checks the board would run.
-// uses-cert: stamp GOLD E4AB-7B4F-7876-265B
+// uses-cert: stamp GOLD 956F-63B4-B746-CDE5
 class ConfirmTaskFixture : public boot_shell_test::OtaFixture {
 protected:
     /// Parts of the task over the fixture, with the given stop condition.
@@ -100,12 +107,13 @@ protected:
     }
 
     /// Stop condition that runs the given number of periods from now.
-    // uses-cert: stamp GOLD 09BE-FBC1-BAC1-4195
+    // uses-cert: stamp GOLD 1F9C-38C6-9355-75EE
     boot_shell_test::RunUntil untilPeriods(std::size_t periods) const
     {
         return boot_shell_test::RunUntil(
             runtime_.clock,
-            static_cast<std::uint32_t>(periods * boot::kConfirmPollMs));
+            boot::kConfirmPoll *
+                static_cast<std::int64_t>(periods));
     }
 
     /// Starts the task and expects success.
@@ -233,14 +241,16 @@ TEST_F(ConfirmTaskFixture, ANotRunCheckBlocksTheConfirmation)
 }
 
 /// A check that has found a fault rejects the image at once.
-// uses-cert: stamp GOLD 713D-1163-95F8-9E95
+// uses-cert: stamp GOLD 7460-BDF2-06E8-1A5D
 TEST_F(ConfirmTaskFixture, AFailedCheckRejectsTheImageAtOnce)
 {
     arrangeHealthyBoard();
-    ASSERT_TRUE(runtime_.monitor.registerTask(kOtherTask, 0).has_value());
-    runtime_.clock.setNowMs(boot::kHeartbeatTimeoutMs + 1);
+    ASSERT_TRUE(runtime_.monitor.registerTask(kOtherTask, at(Delay{0}))
+                    .has_value());
+    runtime_.clock.setUptime(boot::kHeartbeatTimeout + Delay{1});
     const boot_shell_test::RunUntil run(
-        runtime_.clock, boot::kHeartbeatTimeoutMs + boot::kConfirmPollMs + 1);
+        runtime_.clock, boot::kHeartbeatTimeout + boot::kConfirmPoll +
+                             Delay{1});
     boot_shell::ConfirmTask task(tasks_, partsWith(run));
     task.runPeriods();
     EXPECT_EQ(rejectionCount(), 1U);
@@ -262,17 +272,18 @@ TEST_F(ConfirmTaskFixture, AConfirmedImageIsConfirmedOnlyOnce)
 
 /// Each period beats the heartbeat of the confirm task, so a task that runs
 /// past the timeout is not seen as stuck.
-// uses-cert: stamp GOLD 840F-6D31-62EE-BA76
+// uses-cert: stamp GOLD E490-54D0-3B5C-005C
 TEST_F(ConfirmTaskFixture, EachPeriodBeatsTheHeartbeat)
 {
     arrangeHealthyBoard();
     const boot_shell_test::RunUntil run(
-        runtime_.clock, boot::kHeartbeatTimeoutMs + boot::kConfirmPollMs + 1);
+        runtime_.clock, boot::kHeartbeatTimeout + boot::kConfirmPoll +
+                             Delay{1});
     boot_shell::ConfirmTask task(tasks_, partsWith(run));
     startTask(task);
-    runtime_.clock.setNowMs(boot::kHeartbeatTimeoutMs + 1);
+    runtime_.clock.setUptime(boot::kHeartbeatTimeout + Delay{1});
     task.runPeriods();
-    EXPECT_FALSE(runtime_.monitor.anyStuck(runtime_.clock.nowMs()));
+    EXPECT_FALSE(runtime_.monitor.anyStuck(runtime_.clock.now()));
 }
 
 /// When the loop ends, the task parks itself so its stack stays alive.
@@ -317,13 +328,14 @@ TEST_F(ConfirmTaskFixture, AMissingSafeImageIsRejectedAtTheWindow)
 
 /// A Wi-Fi link that joins after the start turns its NotRun into Passed on a
 /// later period, so the mature image is confirmed at the window.
-// uses-cert: stamp GOLD 2B1E-82A5-F003-3BDB
+// uses-cert: stamp GOLD 95D2-10A2-0838-D516
 TEST_F(ConfirmTaskFixture, AWifiLinkThatJoinsLaterIsConfirmedAtTheWindow)
 {
     arrangeHealthyBoard();
     runtime_.station.linkDown();
     JoiningDelay joining{runtime_.clock, runtime_.station,
-                         boot::kMinimumStabilityWindowMs / 2};
+                         Delay{
+                             boot::kMinimumStabilityWindow.value() / 2}};
     const auto run = untilPeriods(kPeriodsBeforeWindow + 1);
     boot_shell::ConfirmTaskParts parts{
         app_.application, runtime_.monitor, runtime_.clock, joining, run};

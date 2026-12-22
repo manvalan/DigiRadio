@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CBE1-886A-01D4-3928
+// uses-cert: stamp-file GOLD BD19-5857-8B8C-D6A5
 /// @file
 /// A supervised task that does one piece of work once per period: it beats
 /// its heartbeat and ticks the work with the uptime of the period.
@@ -8,25 +8,25 @@
 #include <expected>
 
 #include "boot/boot_error.hpp"
-#include "boot/clock.hpp"
 #include "boot/delay.hpp"
 #include "boot/heartbeat_monitor.hpp"
-#include "boot/periodic.hpp"
 #include "boot/run_condition.hpp"
 #include "boot_shell/esp_task_api.hpp"
+#include "core/monotonic_clock.hpp"
+#include "core/periodic.hpp"
 
 namespace boot_shell {
 
 /// Collaborators of the task, passed as one object. All of them must outlive
 /// the task.
-// uses-cert: stamp GOLD 8969-F92A-B05F-5D74
+// uses-cert: stamp GOLD B1B0-87A6-B08E-9F2F
 struct PeriodicParts {
     /// Work ticked at each period.
-    boot::IPeriodic& work;
+    core::IPeriodic& work;
     /// Heartbeat monitor where the task beats.
     boot::HeartbeatMonitor& monitor;
-    /// Clock that gives the uptime at each period.
-    const boot::IClock& clock;
+    /// Clock that gives the instant of each period.
+    const core::IMonotonicClock& clock;
     /// Wait between two periods.
     boot::IDelay& delay;
     /// Stop condition of the loop; the board's never stops it.
@@ -34,7 +34,7 @@ struct PeriodicParts {
 };
 
 /// Identity, size and period of the task.
-// uses-cert: stamp GOLD 9611-845C-119D-4964
+// uses-cert: stamp GOLD BF41-5575-1283-95EF
 struct PeriodicPlan {
     /// Identity under which the task beats in the heartbeat monitor.
     boot::TaskId id;
@@ -44,13 +44,13 @@ struct PeriodicPlan {
     std::uint32_t stackWords;
     /// Scheduling priority of the task.
     std::uint32_t priority;
-    /// Wait between two periods, in milliseconds.
-    std::uint32_t periodMs;
+    /// Wait between two periods.
+    core::Delay<core::ms> period;
 };
 
 /// Runs the periodic loop as a task of the system. The loop ends only when
 /// its stop condition does; a task that ends parks itself, never returns.
-// uses-cert: stamp GOLD 3550-EB26-27A0-A9DA
+// uses-cert: stamp GOLD FFA0-2BC8-CBF8-7348
 class PeriodicTask final {
 public:
     /// Starts the task through the given seam, with the given collaborators.

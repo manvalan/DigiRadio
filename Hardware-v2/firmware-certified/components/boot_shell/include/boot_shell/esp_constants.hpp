@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E86C-6D2C-93F5-61D7
+// uses-cert: stamp-file GOLD E842-0068-4733-A34F
 /// @file
 /// Values of the ESP-IDF interface the boot shell depends on: result codes,
 /// partition subtypes and the reset-cause table size.
@@ -57,10 +57,6 @@ constexpr char kLoopbackHost[] = "127.0.0.1";
 
 /// Bytes of the text of an IPv4 address, terminator included.
 constexpr std::size_t kIpv4TextBytes = 16;
-
-/// Microseconds in one millisecond, to convert the delays of the boot path
-/// into the units of the ESP-IDF timers.
-constexpr std::uint64_t kMicrosPerMilli = 1000;
 
 /// Partition reference that means "no partition" (a null partition pointer).
 constexpr std::uintptr_t kNoPartitionRef = 0;
