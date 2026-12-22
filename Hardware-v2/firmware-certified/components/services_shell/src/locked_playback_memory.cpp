@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 953C-4DCB-5D26-47BF
+// uses-cert: stamp-file GOLD 1495-2A32-8E88-6E6E
 /// @file
 /// Every call of the playback memory under one lock.
 
@@ -10,59 +10,59 @@
 
 namespace svc_shell {
 
-// uses-cert: stamp GOLD EB28-8C31-D62C-024C
+// uses-cert: stamp GOLD EB9D-A7CE-0ABA-8580
 LockedPlaybackMemory::LockedPlaybackMemory(svc::IKeyValueStore& store)
     : memory_(store)
 {
 }
 
-// uses-cert: stamp GOLD D310-8A9A-6D9C-8782
+// uses-cert: stamp GOLD 7787-66BF-AD31-BEB9
 std::expected<void, svc::PlaybackLoadError> LockedPlaybackMemory::load()
 {
     const std::scoped_lock lock(mutex_);
     return memory_.load();
 }
 
-// uses-cert: stamp GOLD D248-BF34-F93E-9C23
+// uses-cert: stamp GOLD 85C1-02A2-87DF-F6B8
 std::expected<void, svc::StoreError> LockedPlaybackMemory::tick(
-    std::uint32_t nowMs)
+    core::Instant<core::ms> now)
 {
     const std::scoped_lock lock(mutex_);
-    return memory_.tick(nowMs);
+    return memory_.tick(now);
 }
 
-// uses-cert: stamp GOLD FEBF-85A1-25FB-FF7A
+// uses-cert: stamp GOLD 2D47-375C-429B-461B
 std::expected<void, svc::PlaybackError> LockedPlaybackMemory::chooseStation(
-    const svc::TuneTarget& target, std::uint32_t nowMs)
+    const svc::TuneTarget& target, core::Instant<core::ms> now)
 {
     const std::scoped_lock lock(mutex_);
-    return memory_.chooseStation(target, nowMs);
+    return memory_.chooseStation(target, now);
 }
 
-// uses-cert: stamp GOLD E6E7-CF0C-BE8B-A069
+// uses-cert: stamp GOLD 9E51-2B05-9246-13AA
 std::expected<void, svc::PlaybackError> LockedPlaybackMemory::chooseVolume(
-    int volumeDb, std::uint32_t nowMs)
+    core::VolumeLevel volume, core::Instant<core::ms> now)
 {
     const std::scoped_lock lock(mutex_);
-    return memory_.chooseVolume(volumeDb, nowMs);
+    return memory_.chooseVolume(volume, now);
 }
 
-// uses-cert: stamp GOLD 5994-5183-3A33-5681
+// uses-cert: stamp GOLD F0D5-BC2A-C115-8F30
 std::expected<void, svc::PlaybackError> LockedPlaybackMemory::chooseSource(
-    svc::AudioSource source, std::uint32_t nowMs)
+    svc::AudioSource source, core::Instant<core::ms> now)
 {
     const std::scoped_lock lock(mutex_);
-    return memory_.chooseSource(source, nowMs);
+    return memory_.chooseSource(source, now);
 }
 
-// uses-cert: stamp GOLD 2BE1-84CE-E011-D718
+// uses-cert: stamp GOLD E2F9-B29C-B909-7085
 svc::PlaybackState LockedPlaybackMemory::current() const
 {
     const std::scoped_lock lock(mutex_);
     return memory_.current();
 }
 
-// uses-cert: stamp GOLD EC3D-5D17-ED4B-E8F4
+// uses-cert: stamp GOLD 1073-BBA0-CE45-EA7F
 svc::PlaybackStatus LockedPlaybackMemory::status() const
 {
     const std::scoped_lock lock(mutex_);

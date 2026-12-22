@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 119A-B9A2-55B4-3C8B
+// uses-cert: stamp-file GOLD C6B4-7169-9A91-EDF1
 /// @file
 /// Stations to JSON and requests of the station endpoints from JSON.
 
@@ -38,25 +38,26 @@ std::expected<Value, ApiError> asRequest(
 }
 
 /// Writes where a DAB station is.
-// uses-cert: stamp GOLD 4A94-7290-14D5-B197
+// uses-cert: stamp GOLD F76C-46BA-A383-58A0
 void addDab(JsonBuilder &object, const svc::DabTarget &target)
 {
-    object.addUnsigned(keys::kDabFreqIndex, target.freqIndex);
+    object.addUnsigned(keys::kDabFreqIndex, target.channel.index().value());
     addKnown(object, keys::kDabServiceId, target.serviceId);
     addKnown(object, keys::kDabComponentId, target.componentId);
 }
 
 /// One station, members in the legacy order.
-// uses-cert: stamp GOLD EEED-1477-FAAA-0B21
+// uses-cert: stamp GOLD 2322-A130-A98B-7552
 JsonBuilder stationObject(const svc::Station &station)
 {
     JsonBuilder object;
     object.addText(keys::kName, station.name());
-    object.addText(keys::kBand, station.band() == svc::Band::Fm
+    object.addText(keys::kBand, station.band() == radio::Band::Fm
                                     ? tokens::kBandFm
                                     : tokens::kBandDab);
-    if (const auto khz = station.fmKhz()) {
-        object.addUnsigned(keys::kFmFrequencyKhz, *khz);
+    if (const auto frequency = station.fmFrequency()) {
+        object.addUnsigned(keys::kFmFrequencyKhz,
+            static_cast<std::uint32_t>(frequency->value()));
     }
     if (const auto target = station.dabTarget()) {
         addDab(object, *target);
@@ -83,7 +84,7 @@ std::expected<std::optional<std::uint32_t>, ApiError> optionalWord(
 }
 
 /// The preset key the body asks for, if any.
-// uses-cert: stamp GOLD FF9F-94A5-C946-EA24
+// uses-cert: stamp GOLD 5751-FFFA-EC35-2B28
 std::expected<std::optional<svc::PresetSlot>, ApiError> slotOf(
     const JsonObject &body)
 {
@@ -95,18 +96,18 @@ std::expected<std::optional<svc::PresetSlot>, ApiError> slotOf(
         return std::nullopt;
     }
     // A number beyond int turns negative, which is no key either.
-    return asRequest(svc::PresetSlot::create(static_cast<int>(**number)));
+    return asRequest(svc::PresetSlot::make(static_cast<int>(**number)));
 }
 
 /// The name and the preset key of the body.
-// uses-cert: stamp GOLD 23A9-FD1D-A829-6E1B
+// uses-cert: stamp GOLD 9D39-3B63-D2B6-98B9
 std::expected<StationLabel, ApiError> labelOf(const JsonObject &body)
 {
     const auto text = body.text(keys::kName);
     if (!text) {
         return std::unexpected(text.error());
     }
-    const auto name = asRequest(svc::StationName::create(*text));
+    const auto name = asRequest(svc::StationName::make(*text));
     if (!name) {
         return std::unexpected(name.error());
     }
@@ -115,19 +116,21 @@ std::expected<StationLabel, ApiError> labelOf(const JsonObject &body)
 }
 
 /// The FM station of the body.
-// uses-cert: stamp GOLD 1C14-BA32-2AFD-5A2F
+// uses-cert: stamp GOLD 2C57-D471-3E10-2246
 std::expected<svc::Station, ApiError> fmStation(const JsonObject &body,
                                                 const StationLabel &label)
 {
     return integerWithin(body, keys::kFmFrequencyKhz, kWordRange)
         .and_then([&label](std::int64_t khz) {
-            return asRequest(svc::Station::fm(
-                static_cast<std::uint32_t>(khz), label.name, label.slot));
+            const core::Frequency<core::kHz> frequency{
+                static_cast<std::int32_t>(khz)};
+            return asRequest(
+                svc::Station::fm(frequency, label.name, label.slot));
         });
 }
 
 /// Where the DAB station of the body is.
-// uses-cert: stamp GOLD 6EDC-0326-1A2E-F4BC
+// uses-cert: stamp GOLD 7DCF-7BC1-59CB-13D9
 std::expected<svc::DabTarget, ApiError> dabTargetOf(const JsonObject &body)
 {
     const auto index =
@@ -137,8 +140,12 @@ std::expected<svc::DabTarget, ApiError> dabTargetOf(const JsonObject &body)
     if (!index || !service || !component) {
         return std::unexpected(ApiError::OutOfRange);
     }
-    return svc::DabTarget{static_cast<std::uint8_t>(*index), *service,
-                          *component};
+    const auto channel =
+        radio::DabChannel::fromIndex(static_cast<std::size_t>(*index));
+    if (!channel) {
+        return std::unexpected(ApiError::OutOfRange);
+    }
+    return svc::DabTarget{*channel, *service, *component};
 }
 
 /// The DAB station of the body.
@@ -170,7 +177,7 @@ std::expected<svc::Station, ApiError> stationOf(const JsonObject &body)
     return std::unexpected(ApiError::MissingField);
 }
 
-/// The position a member names.
+/// The number a member names.
 // uses-cert: stamp GOLD AAD7-C553-6319-C316
 std::expected<std::size_t, ApiError> positionOf(const JsonObject &body,
                                                 std::string_view name)
@@ -181,23 +188,38 @@ std::expected<std::size_t, ApiError> positionOf(const JsonObject &body,
         });
 }
 
-/// The position of a remove request.
-// uses-cert: stamp GOLD 16EA-0836-44ED-40FC
-std::expected<std::size_t, ApiError> indexOf(const JsonObject &body)
+/// The position as one of a list, or nothing beyond every list.
+// uses-cert: stamp GOLD 5C62-22E5-9E0D-A894
+std::optional<svc::PresetIndex> inList(std::size_t position)
 {
-    return positionOf(body, keys::kIndex);
+    const auto index = svc::PresetIndex::make(position);
+    return index ? std::optional(*index) : std::nullopt;
+}
+
+/// The position of a remove request.
+// uses-cert: stamp GOLD BA8D-8C54-1864-A129
+std::expected<std::optional<svc::PresetIndex>, ApiError> indexOf(
+    const JsonObject &body)
+{
+    return positionOf(body, keys::kIndex).transform(inList);
 }
 
 /// The two positions of a reorder request.
-// uses-cert: stamp GOLD E8EC-12A3-7E25-74BD
-std::expected<StationMove, ApiError> moveOf(const JsonObject &body)
+// uses-cert: stamp GOLD 606F-67DF-FA5C-9C15
+std::expected<std::optional<StationMove>, ApiError> moveOf(
+    const JsonObject &body)
 {
     const auto from = positionOf(body, keys::kFrom);
     const auto to = positionOf(body, keys::kTo);
     if (!from || !to) {
         return std::unexpected(ApiError::MissingField);
     }
-    return StationMove{*from, *to};
+    const auto source = inList(*from);
+    const auto target = inList(*to);
+    if (!source || !target) {
+        return std::nullopt;
+    }
+    return StationMove{*source, *target};
 }
 
 /// The confirmation word of a reset request.
@@ -227,14 +249,16 @@ std::expected<svc::Station, ApiError> parseStation(std::string_view body)
     return JsonReader::parse(body).and_then(stationOf);
 }
 
-// uses-cert: stamp GOLD 0990-DFB3-2C9E-1363
-std::expected<std::size_t, ApiError> parseStationIndex(std::string_view body)
+// uses-cert: stamp GOLD CD7C-CF11-44BB-9A9C
+std::expected<std::optional<svc::PresetIndex>, ApiError> parseStationIndex(
+    std::string_view body)
 {
     return JsonReader::parse(body).and_then(indexOf);
 }
 
-// uses-cert: stamp GOLD 3EE3-0B96-0D76-B09C
-std::expected<StationMove, ApiError> parseStationMove(std::string_view body)
+// uses-cert: stamp GOLD 1F0C-ED7E-83F1-3348
+std::expected<std::optional<StationMove>, ApiError> parseStationMove(
+    std::string_view body)
 {
     return JsonReader::parse(body).and_then(moveOf);
 }

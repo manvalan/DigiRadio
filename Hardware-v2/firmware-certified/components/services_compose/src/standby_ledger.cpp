@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7D2F-5F1D-04A6-9ADA
+// uses-cert: stamp-file GOLD 67E6-BD87-D304-5172
 /// @file
 /// Record of the standby.
 
@@ -6,26 +6,26 @@
 
 namespace compose {
 
-// uses-cert: stamp GOLD 6CE4-C3D2-0325-8D6E
+// uses-cert: stamp GOLD DE2D-085D-7E2D-1130
 StandbyLedger::StandbyLedger(svc::IStandby& standby,
                              const svc::IAnalogCycle& analog) noexcept
     : standby_(standby), analog_(analog)
 {
 }
 
-// uses-cert: stamp GOLD EAA4-9AE6-9BDD-D284
+// uses-cert: stamp GOLD 6AB3-F747-D42D-ED1E
 std::expected<void, svc::SourceError> StandbyLedger::enter()
 {
     const std::scoped_lock lock(order_);
     const auto entered = standby_.enter();
     if (entered) {
-        cycle_ = analog_.powerCycles();
+        epoch_ = analog_.powerEpoch();
         held_ = true;
     }
     return entered;
 }
 
-// uses-cert: stamp GOLD 2A49-E645-1678-B2C8
+// uses-cert: stamp GOLD A659-4B43-6D4B-F605
 std::expected<void, svc::SourceError> StandbyLedger::leave()
 {
     const std::scoped_lock lock(order_);
@@ -36,10 +36,11 @@ std::expected<void, svc::SourceError> StandbyLedger::leave()
     return left;
 }
 
-// uses-cert: stamp GOLD D593-B2A6-B3DD-2894
+// uses-cert: stamp GOLD DA3E-0A4C-B808-B55B
 bool StandbyLedger::held() const
 {
-    return held_ && analog_.analogOn() && analog_.powerCycles() == cycle_;
+    return held_ && analog_.analogOn() &&
+           analog_.powerEpoch() == epoch_.load();
 }
 
 }  // namespace compose

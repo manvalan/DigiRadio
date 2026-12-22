@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6CC7-DF45-46AC-BD46
+// uses-cert: stamp-file GOLD 8DEA-9C2A-92C2-939C
 /// @file
 /// Hand over of audio commands from other tasks to the DSP task.
 
@@ -8,15 +8,12 @@
 
 namespace dsp {
 
-// uses-cert: stamp GOLD 853A-AE69-B44D-4F58
+// uses-cert: stamp GOLD FB7E-46E8-B6E2-78F1
 std::expected<AudioMailbox::Ticket, DspError> AudioMailbox::submit(
     AudioCommand command)
 {
     const std::lock_guard<std::mutex> lock(mutex_);
     Slot* slot = oldest(Stage::Free);
-    if (slot == nullptr) {
-        slot = oldest(Stage::Answered);
-    }
     if (slot == nullptr) {
         return std::unexpected(DspError::Busy);
     }
@@ -25,7 +22,7 @@ std::expected<AudioMailbox::Ticket, DspError> AudioMailbox::submit(
     return ticket;
 }
 
-// uses-cert: stamp GOLD 2AB7-031C-8325-3517
+// uses-cert: stamp GOLD 844E-932E-D519-DF58
 std::expected<void, DspError> AudioMailbox::awaitResult(
     Ticket ticket, std::chrono::milliseconds timeout)
 {
@@ -42,7 +39,7 @@ std::expected<void, DspError> AudioMailbox::awaitResult(
     return slot->outcome;
 }
 
-// uses-cert: stamp GOLD 94B8-8CED-E230-68F9
+// uses-cert: stamp GOLD 1BFF-1F99-4C73-D74E
 std::optional<AudioMailbox::Pending> AudioMailbox::takeNext()
 {
     const std::lock_guard<std::mutex> lock(mutex_);
@@ -54,7 +51,7 @@ std::optional<AudioMailbox::Pending> AudioMailbox::takeNext()
     return Pending{slot->ticket, slot->command};
 }
 
-// uses-cert: stamp GOLD F721-DBB9-4A79-5979
+// uses-cert: stamp GOLD DA67-B3CC-70AC-6328
 void AudioMailbox::complete(
     Ticket ticket, std::expected<void, DspError> outcome)
 {
@@ -64,16 +61,38 @@ void AudioMailbox::complete(
         if (slot == nullptr || slot->stage != Stage::Taken) {
             return;
         }
-        slot->outcome = outcome;
-        slot->stage = slot->abandoned ? Stage::Free : Stage::Answered;
+        settle(*slot, outcome);
     }
     answered_.notify_all();
+}
+
+// uses-cert: stamp GOLD 08FC-A457-C52A-9EF1
+void AudioMailbox::abandonInFlight(DspError cause)
+{
+    {
+        const std::lock_guard<std::mutex> lock(mutex_);
+        for (Slot& slot : slots_) {
+            if (slot.stage == Stage::Queued || slot.stage == Stage::Taken) {
+                settle(slot, std::unexpected(cause));
+            }
+        }
+    }
+    answered_.notify_all();
+}
+
+/// Gives a command its answer; nobody keeps it if the waiter gave up. The
+/// mutex must be held.
+// uses-cert: stamp GOLD 2786-A056-4D2B-A58B
+void AudioMailbox::settle(Slot& slot, std::expected<void, DspError> outcome)
+{
+    slot.outcome = outcome;
+    slot.stage = slot.abandoned ? Stage::Free : Stage::Answered;
 }
 
 /// Cancels a command still queued, so takeNext never gives it; a taken one
 /// is only marked, for complete() to drop its answer. Says which happened.
 /// The mutex must be held.
-// uses-cert: stamp GOLD 7337-7C35-30B6-F29F
+// uses-cert: stamp GOLD 8E18-E71B-54BC-3D87
 DspError AudioMailbox::giveUp(Slot* slot)
 {
     if (slot == nullptr) {
@@ -90,7 +109,7 @@ DspError AudioMailbox::giveUp(Slot* slot)
 /// The ticket after the highest one given. A slot keeps its ticket until a
 /// later command reuses it, so the highest is never lost. The mutex must be
 /// held.
-// uses-cert: stamp GOLD 0D67-06F9-56F0-BC3F
+// uses-cert: stamp GOLD 6420-618D-61DC-4111
 AudioMailbox::Ticket AudioMailbox::following() const
 {
     Ticket highest{};
@@ -101,7 +120,7 @@ AudioMailbox::Ticket AudioMailbox::following() const
 }
 
 /// The slot that holds this ticket, or none. The mutex must be held.
-// uses-cert: stamp GOLD 445B-12E6-6948-DC44
+// uses-cert: stamp GOLD A765-C319-FE40-FC71
 AudioMailbox::Slot* AudioMailbox::find(Ticket ticket)
 {
     for (Slot& slot : slots_) {
@@ -114,7 +133,7 @@ AudioMailbox::Slot* AudioMailbox::find(Ticket ticket)
 
 /// Among the slots at this stage, the one of the lowest ticket, or none.
 /// The mutex must be held.
-// uses-cert: stamp GOLD DFA6-9B15-58AF-23AE
+// uses-cert: stamp GOLD AB2D-7387-FCCD-E27C
 AudioMailbox::Slot* AudioMailbox::oldest(Stage stage)
 {
     Slot* found = nullptr;
