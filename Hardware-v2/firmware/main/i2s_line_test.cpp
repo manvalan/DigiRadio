@@ -22,6 +22,7 @@
 #include "driver/gpio.h"
 #include "driver/i2s_std.h"
 #include "esp_log.h"
+#include "esp_rom_sys.h"
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
 #include "si4684/Si4684Driver.hpp"
@@ -65,6 +66,8 @@ constexpr int kVuEspR = 5;
 constexpr int kSettleMs = 1000;
 constexpr int kReads = 10;
 constexpr int kReadGapMs = 100;
+/** Extra delay per read: 10 reads x 100 us cover one 1 kHz period. */
+constexpr std::uint32_t kPhaseStepUs = 100U;
 
 constexpr int kSampleRate = 48000;
 constexpr int kToneHz = 1000;
@@ -118,6 +121,12 @@ std::array<Vu, kReads> gLastReads{};
             r = *vu;
         }
         vTaskDelay(pdMS_TO_TICKS(kReadGapMs));
+        // The meter reads one instantaneous sample (Ricerca 2b, S1) and the
+        // ESP32 I2S is clocked by the DSP: a 100 ms gap is a whole number of
+        // 1 kHz periods, so every read hit the same phase (board 1, 22/12:
+        // tone L -30, R -15 dB). Step i * 0.1 ms spreads the 10 reads over
+        // one period; the median of a sine is then 3 dB under its peak.
+        esp_rom_delay_us(kPhaseStepUs);
     }
     Vu med{};
     for (std::size_t m = 0; m < med.size(); ++m) {
@@ -174,6 +183,8 @@ public:
     /** Zero crossings per second / 2 on the left channel of 100 ms RX. */
     [[nodiscard]] double captureLeftHz();
     [[nodiscard]] unsigned txTimeouts() const { return timeouts_.load(); }
+    /** Last failed write: error code and bytes written; first RX samples. */
+    [[nodiscard]] std::string diag() const;
     void close();
 
 private:
@@ -187,6 +198,10 @@ private:
     std::atomic<bool> running_{false};
     std::atomic<bool> stopped_{true};
     std::atomic<unsigned> timeouts_{0};
+    std::atomic<int> lastErr_{0};
+    std::atomic<unsigned> lastWritten_{0};
+    std::array<std::int32_t, 4> rxHead_{};
+    std::int32_t rxPeak_ = 0;
 };
 
 void EspI2sDuplex::fillBuffers()
@@ -244,9 +259,12 @@ void EspI2sDuplex::writerTask(void* self)
     while (me->running_.load()) {
         const auto& b = me->buf_[me->side_.load()];
         std::size_t written = 0;
-        if (i2s_channel_write(me->tx_, b.data(), sizeof(b), &written,
-                              pdMS_TO_TICKS(100)) != ESP_OK) {
+        const esp_err_t err = i2s_channel_write(me->tx_, b.data(), sizeof(b), &written,
+                                                pdMS_TO_TICKS(100));
+        if (err != ESP_OK) {
             me->timeouts_.fetch_add(1);
+            me->lastErr_.store(err);
+            me->lastWritten_.store(static_cast<unsigned>(written));
         }
     }
     me->stopped_ = true;
@@ -264,11 +282,32 @@ double EspI2sDuplex::captureLeftHz()
         return -1.0;
     }
     const std::size_t frames = got / 8;
+    rxPeak_ = 0;
+    for (std::size_t f = 0; f < frames; ++f) {
+        rxPeak_ = std::max(rxPeak_, rx[f * 2] == INT32_MIN ? INT32_MAX : std::abs(rx[f * 2]));
+    }
+    for (std::size_t i = 0; i < rxHead_.size() && i < frames; ++i) {
+        rxHead_[i] = rx[i * 2];
+    }
     unsigned crossings = 0;
     for (std::size_t f = 1; f < frames; ++f) {
         crossings += (rx[f * 2] >= 0) != (rx[(f - 1) * 2] >= 0) ? 1U : 0U;
     }
     return crossings / 2.0 / (static_cast<double>(frames) / kSampleRate);
+}
+
+std::string EspI2sDuplex::diag() const
+{
+    char d[200];
+    std::snprintf(d, sizeof(d),
+                  "TX: ultimo errore 0x%x con %u byte scritti su %u; RX anello: picco L "
+                  "%.1f dBFS, primi campioni L %ld %ld %ld %ld\n",
+                  static_cast<unsigned>(lastErr_.load()), lastWritten_.load(),
+                  static_cast<unsigned>(sizeof(buf_[0])),
+                  rxPeak_ > 0 ? 20.0 * std::log10(rxPeak_ / 2147483647.0) : -200.0,
+                  static_cast<long>(rxHead_[0]), static_cast<long>(rxHead_[1]),
+                  static_cast<long>(rxHead_[2]), static_cast<long>(rxHead_[3]));
+    return d;
 }
 
 void EspI2sDuplex::close()
@@ -385,6 +424,7 @@ void lineEspToDsp(EspI2sDuplex& io, std::vector<LineVerdict>& out)
                   "anello ESP32 -> DSP -> ESP32: %.0f Hz (atteso ~%d), scritture TX scadute %u\n",
                   loopHz, kToneHz, io.txTimeouts());
     d += extra;
+    d += io.diag();
     d += why;
     out.push_back({"2 ESP32 GPIO48 -> DSP IN2", res, d});
 }

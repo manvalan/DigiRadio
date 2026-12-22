@@ -550,7 +550,27 @@ void lineDspToBt(Bt1058At& at, const std::string& espMac, esp_bd_addr_t peer,
 }
 
 /** ESP32 as A2DP source to the BT1058 sink; tone, then silence. */
-void lineBtToDsp(esp_bd_addr_t bt, std::vector<LineVerdict>& out)
+/** ESP32 source to BT1058 sink; on board 1 (22/12) the ESP32-side connect
+ *  never completed, so the BT1058 is then asked to connect itself, the way
+ *  that worked for line 4. Which side succeeded goes in the report. */
+[[nodiscard]] std::string connectSink(Bt1058At& at, esp_bd_addr_t bt, const std::string& espMac)
+{
+    (void)esp_a2d_source_connect(bt);
+    if (waitBits(kConnected, kConnectMs)) {
+        return "collegato dall'ESP32\n";
+    }
+    (void)esp_a2d_source_disconnect(bt);
+    vTaskDelay(pdMS_TO_TICKS(kAnswerMs));
+    xEventGroupClearBits(gEvents, kConnected | kDisconnected);
+    (void)at.command("AT+A2DPCONN=" + espMac, kAnswerMs);
+    if (waitBits(kConnected, kConnectMs)) {
+        return "collegato dal BT1058 (AT+A2DPCONN); dall'ESP32 non si chiudeva\n";
+    }
+    return {};
+}
+
+void lineBtToDsp(Bt1058At& at, esp_bd_addr_t bt, const std::string& espMac,
+                 std::vector<LineVerdict>& out)
 {
     const char* name = "5 BT1058 I2S out -> DSP IN1";
     gSrcTone = false;
@@ -560,11 +580,10 @@ void lineBtToDsp(esp_bd_addr_t bt, std::vector<LineVerdict>& out)
         return;
     }
     xEventGroupClearBits(gEvents, kConnected | kStarted | kDisconnected | kSrcReady);
-    (void)esp_a2d_source_connect(bt);
-    std::string d;
+    std::string d = connectSink(at, bt, espMac);
     LineResult res = LineResult::Fail;
-    if (!waitBits(kConnected, kConnectMs)) {
-        d = "l'ESP32 non si collega al BT1058 in modo sink";
+    if (d.empty()) {
+        d = "BT1058 in modo sink: non si collega né dall'ESP32 né con AT+A2DPCONN";
     } else {
         (void)esp_a2d_media_ctrl(ESP_A2D_MEDIA_CTRL_CHECK_SRC_RDY);
         (void)waitBits(kSrcReady, kStartMs);
@@ -576,7 +595,7 @@ void lineBtToDsp(esp_bd_addr_t bt, std::vector<LineVerdict>& out)
             const auto on = btVu();
             gSrcTone = false;
             const auto off = btVu();
-            d = vuText("tono ESP32 1 kHz via A2DP", on) + vuText("silenzio", off);
+            d += vuText("tono ESP32 1 kHz via A2DP", on) + vuText("silenzio", off);
             const bool onOk = on.first > kOnDb && on.second > kOnDb;
             const bool offOk = on.first - off.first >= kContrastDb
                                && on.second - off.second >= kContrastDb;
@@ -639,12 +658,6 @@ struct BtSettings {
     const bool same = at.query("AT+MODCFG", "MODCFG") == was.mod
                       && at.query("AT+AUXCFG", "AUXCFG") == was.aux
                       && at.query("AT+I2SCFG", "I2SCFG") == was.i2s;
-    const bool sameName = at.query("AT+NAME", "NAME") == was.name;
-    if (!sameName && !was.name.empty()) {
-        // ",0": no address suffix. Without it the module appended "-FF03"
-        // on board 1 (22/12); v1 sends the same (Bt1035At.cpp:154).
-        (void)at.command("AT+NAME=" + was.name + ",0");
-    }
     if (!same) {
         // MODCFG first: AUXCFG is refused while the module is a sink.
         (void)at.command("AT+MODCFG=" + was.mod);
@@ -654,6 +667,12 @@ struct BtSettings {
             (void)at.command("AT+AUXCFG=" + was.aux);
             (void)at.reboot();
         }
+    }
+    // Name LAST: a role change with reboot put the default name back on
+    // board 1 (22/12, FSC-BT1058-FF03). ",0": no address suffix, as v1
+    // (Bt1035At.cpp:154). Feasycom keeps AT+NAME across reboots.
+    if (!was.name.empty() && at.query("AT+NAME", "NAME") != was.name) {
+        (void)at.command("AT+NAME=" + was.name + ",0");
     }
     const bool ok = at.query("AT+NAME", "NAME") == was.name
                     && at.query("AT+MODCFG", "MODCFG") == was.mod
@@ -788,7 +807,7 @@ void btLines(std::vector<LineVerdict>& out)
         out.push_back({"4 DSP OUT0 -> BT1058 I2S in", LineResult::Fail, "BT1058 non va in modo source"});
     }
     if (setRole(at, "0") && at.command("AT+PAIR=1")) {
-        lineBtToDsp(bt, out);
+        lineBtToDsp(at, bt, espMac, out);
     } else {
         out.push_back({"5 BT1058 I2S out -> DSP IN1", LineResult::Fail, "BT1058 non va in modo sink"});
     }
