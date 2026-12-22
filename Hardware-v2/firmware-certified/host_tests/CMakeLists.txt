@@ -15,7 +15,9 @@ add_library(core
   ../components/core/src/identity.cpp
   ../components/core/src/firmware_version.cpp
   ../components/core/src/crc32.cpp
-  ../components/core/src/little_endian.cpp)
+  ../components/core/src/little_endian.cpp
+  ../components/core/src/eq_stage.cpp
+  ../components/core/src/sound_profile.cpp)
 target_include_directories(core PUBLIC ../components/core/include)
 
 add_executable(core_tests core_tests.cpp)
@@ -1780,3 +1782,54 @@ add_executable(periodic_list_tests boot_core/periodic_list_tests.cpp)
 target_link_libraries(periodic_list_tests PRIVATE boot_core
   GTest::gtest_main)
 add_test(NAME periodic_list_tests COMMAND periodic_list_tests)
+
+# ---- sound profiles (10.14) -------------------------------------------
+add_executable(sound_profile_tests core/sound_profile_tests.cpp)
+target_link_libraries(sound_profile_tests PRIVATE core GTest::gtest_main)
+add_test(NAME sound_profile_tests COMMAND sound_profile_tests)
+
+add_library(svc_profiles
+  ../components/services/src/profiled_source.cpp
+  ../components/services/src/profile_set.cpp
+  ../components/services/src/profile_codec.cpp
+  ../components/services/src/profile_book.cpp
+  ../components/services/src/profile_applier.cpp
+  ../components/services/src/profile_patch.cpp
+  ../components/services/src/profile_editing.cpp)
+target_include_directories(svc_profiles PUBLIC ../components/services/include)
+target_link_libraries(svc_profiles PUBLIC core)
+
+add_executable(profile_codec_tests services/profile_codec_tests.cpp)
+target_link_libraries(profile_codec_tests PRIVATE svc_profiles
+  GTest::gtest_main)
+add_test(NAME profile_codec_tests COMMAND profile_codec_tests)
+
+add_executable(profile_book_tests services/profile_book_tests.cpp)
+target_link_libraries(profile_book_tests PRIVATE svc_profiles
+  GTest::gtest_main)
+add_test(NAME profile_book_tests COMMAND profile_book_tests)
+
+add_executable(source_profile_tests services/source_profile_tests.cpp)
+target_link_libraries(source_profile_tests PRIVATE svc_source
+  GTest::gtest_main)
+add_test(NAME source_profile_tests COMMAND source_profile_tests)
+
+add_executable(profile_applier_tests services/profile_applier_tests.cpp)
+target_link_libraries(profile_applier_tests PRIVATE svc_profiles svc_source
+  GTest::gtest_main)
+add_test(NAME profile_applier_tests COMMAND profile_applier_tests)
+
+add_executable(profile_editing_tests services/profile_editing_tests.cpp)
+target_link_libraries(profile_editing_tests PRIVATE svc_profiles svc_source
+  GTest::gtest_main)
+add_test(NAME profile_editing_tests COMMAND profile_editing_tests)
+
+add_executable(profile_shell_tests
+  services_shell/profile_shell_tests.cpp
+  ../components/services_shell/src/profile_ticker.cpp
+  ../components/services_shell/src/profile_health_section.cpp)
+target_include_directories(profile_shell_tests PRIVATE
+  ../components/services_shell/include services)
+target_link_libraries(profile_shell_tests PRIVATE svc_profiles svc_source
+  boot_core GTest::gtest_main)
+add_test(NAME profile_shell_tests COMMAND profile_shell_tests)
