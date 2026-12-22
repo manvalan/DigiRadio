@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 33F4-F7E1-A986-608D
+// uses-cert: stamp-file GOLD E91D-B5A5-7F01-D6BD
 /// @file
 /// Tests of the volume of the wake-up fade-in.
 #include <gtest/gtest.h>
@@ -60,6 +60,14 @@ TEST(AlarmRamp, DoesNotOverflowOnTheLongestRamp)
 {
     EXPECT_EQ(rampLevel(kFullVolume, kLongestRampLastMs, kLongestRamp),
               kOneBelowFull);
+}
+
+// uses-cert: stamp GOLD 6588-A77F-C249-2E3B
+TEST(AlarmRamp, ReachesTheLoudestVolume)
+{
+    EXPECT_EQ(rampLevel(kLoudestTarget, kRampMs, kRamp), kLoudestTarget);
+    EXPECT_LE(rampLevel(kLoudestTarget, kRampMs - kRampStepMs, kRamp),
+              kLoudestTarget);
 }
 
 }  // namespace
