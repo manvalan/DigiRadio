@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9B08-980D-7307-1329
+// uses-cert: stamp-file GOLD F29B-9351-7CCB-666F
 /// @file
 /// Collection of the power status.
 #include "power/power_monitor.hpp"
@@ -39,13 +39,13 @@ platform::PlatformStatus PowerMonitor::readChips()
     return charger.has_value() ? gauge : charger;
 }
 
-// uses-cert: stamp GOLD D373-2F89-AD17-A026
+// uses-cert: stamp GOLD A593-8040-A22D-A8D9
 platform::PlatformStatus PowerMonitor::readCharger()
 {
     const auto report = charger_.status();
     if (!report.has_value()) {
         status_.charger = ChargerHealth::Unknown;
-        status_.chargerFaults = {};
+        status_.chargerFaults.reset();
         return std::unexpected(report.error());
     }
     status_.chargerFaults = report->faults;
@@ -55,11 +55,11 @@ platform::PlatformStatus PowerMonitor::readCharger()
     return {};
 }
 
-// uses-cert: stamp GOLD 3BD7-D60F-469F-2D0F
+// uses-cert: stamp GOLD 9327-7EEE-285B-D6F5
 platform::PlatformStatus PowerMonitor::readGauge()
 {
     const auto reading = gauge_.read();
-    status_.level = {};
+    status_.level.reset();
     if (!reading.has_value()) {
         status_.gauge = GaugeHealth::Unknown;
         return std::unexpected(reading.error());

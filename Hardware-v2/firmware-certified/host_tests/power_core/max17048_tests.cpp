@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 76A2-2046-68D2-575C
+// uses-cert: stamp-file GOLD 9B3D-6FF7-FC69-2E17
 /// @file
 /// Host tests of the MAX17048 fuel gauge and of its diagnostic verdict.
 
@@ -102,7 +102,7 @@ void expectBusErrorOnVoltage(PlatformError error)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 7CB3-0CE2-DCE9-DC2D
+// uses-cert: stamp GOLD BBFA-8271-C6ED-1161
 TEST(Max17048, ReadsVoltageAndChargeOfAPresentGauge)
 {
     RecordingI2cBus bus;
@@ -110,8 +110,8 @@ TEST(Max17048, ReadsVoltageAndChargeOfAPresentGauge)
     const auto reading = readGauge(bus);
     ASSERT_TRUE(reading.has_value());
     EXPECT_EQ(reading->state, GaugeState::Present);
-    EXPECT_EQ(reading->level.millivolts, power_test::kExpectedCellMv);
-    EXPECT_EQ(reading->level.percentTimes256,
+    EXPECT_EQ(reading->level->voltage.value(), power_test::kExpectedCellMv);
+    EXPECT_EQ(reading->level->charge.value(),
               power_test::kExpectedPercentTimes256);
 }
 
@@ -125,7 +125,7 @@ TEST(Max17048, PresentGaugePassesTheDiagnostic)
     EXPECT_EQ(verdict.reason, GaugeReason::None);
 }
 
-// uses-cert: stamp GOLD 7FE2-4A4B-D5EA-85DD
+// uses-cert: stamp GOLD 9A48-B1A8-91F7-2BB5
 TEST(Max17048, FullScaleVoltageDoesNotOverflow)
 {
     RecordingI2cBus bus;
@@ -134,18 +134,18 @@ TEST(Max17048, FullScaleVoltageDoesNotOverflow)
                  {power_test::kVcellFullByte, power_test::kVcellFullByte});
     const auto reading = readGauge(bus);
     ASSERT_TRUE(reading.has_value());
-    EXPECT_EQ(reading->level.millivolts, power_test::kExpectedFullScaleMv);
+    EXPECT_EQ(reading->level->voltage.value(),
+              power_test::kExpectedFullScaleMv);
 }
 
-// uses-cert: stamp GOLD 645E-20C9-86D1-F8E7
+// uses-cert: stamp GOLD ECB4-442D-86BF-8CD9
 TEST(Max17048, AbsentGaugeIsAnExplicitStateThatFails)
 {
     platform_test::FakeI2cBus bus;
     const auto reading = readGauge(bus);
     ASSERT_TRUE(reading.has_value());
     EXPECT_EQ(reading->state, GaugeState::Absent);
-    EXPECT_EQ(reading->level.millivolts, 0U);
-    EXPECT_EQ(reading->level.percentTimes256, 0U);
+    EXPECT_FALSE(reading->level.has_value());
     EXPECT_EQ(bus.calls().size(), 1U);
     expectFail(reading, GaugeReason::Absent);
 }

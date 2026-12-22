@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E791-F5D1-C91E-A113
+// uses-cert: stamp-file GOLD 3616-9E2F-401C-2A57
 /// @file
 /// Host tests of the periodic power status.
 
@@ -80,7 +80,7 @@ TEST(PowerMonitor, KnowsNothingBeforeTheFirstPoll)
     EXPECT_EQ(power::kPowerPollMs, kExpectedPollMs);
 }
 
-// uses-cert: stamp GOLD A028-B3BE-4C01-DF58
+// uses-cert: stamp GOLD 2C09-9D3F-B6BE-FC1C
 TEST(PowerMonitor, ReportsAHealthyBoard)
 {
     MonitorRig rig;
@@ -88,12 +88,12 @@ TEST(PowerMonitor, ReportsAHealthyBoard)
     ASSERT_TRUE(rig.monitor.poll(kStartMs).has_value());
     EXPECT_EQ(rig.monitor.last().charger, ChargerHealth::Ok);
     EXPECT_EQ(rig.monitor.last().gauge, GaugeHealth::Present);
-    EXPECT_EQ(rig.monitor.last().level.millivolts,
+    EXPECT_EQ(rig.monitor.last().level->voltage.value(),
               power_test::kExpectedCellMv);
     EXPECT_EQ(rig.monitor.last().alert, AlertState::Idle);
 }
 
-// uses-cert: stamp GOLD CB18-A46D-F471-0096
+// uses-cert: stamp GOLD C2A1-E99A-FAD5-6028
 TEST(PowerMonitor, ReportsAChargerFault)
 {
     MonitorRig rig;
@@ -101,7 +101,7 @@ TEST(PowerMonitor, ReportsAChargerFault)
     rig.bus.setByte(power::kRegFault, power_test::kBatteryFaultByte);
     ASSERT_TRUE(rig.monitor.poll(kStartMs).has_value());
     EXPECT_EQ(rig.monitor.last().charger, ChargerHealth::Fault);
-    EXPECT_EQ(byteOf(rig.monitor.last().chargerFaults.present),
+    EXPECT_EQ(byteOf(rig.monitor.last().chargerFaults->present),
               power_test::kBatteryFaultByte);
 }
 
@@ -126,7 +126,7 @@ TEST(PowerMonitor, ReportsAnAbsentGauge)
     EXPECT_EQ(rig.monitor.last().gauge, GaugeHealth::Absent);
 }
 
-// uses-cert: stamp GOLD 33D2-9D35-6005-7685
+// uses-cert: stamp GOLD 7C12-B6B9-7940-3724
 TEST(PowerMonitor, DoesNotKnowAGaugeThatTimesOut)
 {
     MonitorRig rig;
@@ -137,7 +137,7 @@ TEST(PowerMonitor, DoesNotKnowAGaugeThatTimesOut)
     ASSERT_FALSE(status.has_value());
     EXPECT_EQ(status.error(), PlatformError::Timeout);
     EXPECT_EQ(rig.monitor.last().gauge, GaugeHealth::Unknown);
-    EXPECT_EQ(rig.monitor.last().level.millivolts, 0U);
+    EXPECT_FALSE(rig.monitor.last().level.has_value());
 }
 
 // uses-cert: stamp GOLD AB4A-A847-0E6A-B728
@@ -175,16 +175,16 @@ TEST(PowerMonitor, DebouncesTheAlertOnEveryPoll)
     EXPECT_EQ(rig.monitor.last().alert, AlertState::Active);
 }
 
-// uses-cert: stamp GOLD 8875-A435-AAF6-56BE
+// uses-cert: stamp GOLD EB6E-BF0D-478F-8DF0
 TEST(PowerMonitor, ReportsALatchedOnlyFaultWithoutCallingItAFault)
 {
     MonitorRig rig;
     rig.bus.inject({.latchedFault = power_test::kBatteryFaultByte});
     ASSERT_TRUE(rig.monitor.poll(kStartMs).has_value());
     EXPECT_EQ(rig.monitor.last().charger, ChargerHealth::Ok);
-    EXPECT_EQ(byteOf(rig.monitor.last().chargerFaults.latched),
+    EXPECT_EQ(byteOf(rig.monitor.last().chargerFaults->latched),
               power_test::kBatteryFaultByte);
-    EXPECT_EQ(byteOf(rig.monitor.last().chargerFaults.present), 0);
+    EXPECT_EQ(byteOf(rig.monitor.last().chargerFaults->present), 0);
 }
 
 // uses-cert: stamp GOLD A6EB-E0C1-A435-0C09
@@ -199,7 +199,7 @@ TEST(PowerMonitor, ReadsTheFaultRegisterTwiceOnEveryRealPoll)
     EXPECT_EQ(faultReads, 2 + 2);
 }
 
-// uses-cert: stamp GOLD 4CBE-C01F-B3A1-F9B0
+// uses-cert: stamp GOLD F01A-53CB-1D3C-A838
 TEST(PowerMonitor, ForgetsTheFaultBytesOfAChargerThatCannotBeRead)
 {
     MonitorRig rig;
@@ -207,5 +207,5 @@ TEST(PowerMonitor, ForgetsTheFaultBytesOfAChargerThatCannotBeRead)
     ASSERT_TRUE(rig.monitor.poll(kStartMs).has_value());
     rig.bus.inject({.refusedRead = power::kRegFault});
     EXPECT_FALSE(rig.monitor.poll(kStartMs + kExpectedPollMs));
-    EXPECT_EQ(byteOf(rig.monitor.last().chargerFaults.present), 0);
+    EXPECT_FALSE(rig.monitor.last().chargerFaults.has_value());
 }

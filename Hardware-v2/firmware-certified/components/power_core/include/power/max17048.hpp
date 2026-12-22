@@ -1,22 +1,35 @@
-// uses-cert: stamp-file GOLD 4C9B-B9AA-0783-B65B
+// uses-cert: stamp-file GOLD CE91-3DC2-BDE9-03B0
 /// @file
 /// Driver of the MAX17048 fuel gauge and its diagnostic verdict.
 #pragma once
 
 #include <cstdint>
+#include <optional>
 
+#include "core/id.hpp"
+#include "core/quantity.hpp"
 #include "platform/i2c_bus.hpp"
 #include "platform/platform_error.hpp"
 
 namespace power {
 
+/// Family of the raw states of charge of the gauge.
+// uses-cert: stamp GOLD E16A-BC58-0939-76B4
+struct StateOfChargeTag {
+    /// Width of the SOC register.
+    using Rep = std::uint16_t;
+};
+
+/// State of charge in 1/256 percent, as the SOC register holds it.
+using StateOfCharge = core::Id<StateOfChargeTag>;
+
 /// Cell voltage and charge as the gauge estimates them.
-// uses-cert: stamp GOLD 55B2-26C0-8B4E-BAF1
+// uses-cert: stamp GOLD 063B-2049-4D8A-614D
 struct BatteryLevel {
-    /// Cell voltage in mV, truncated from steps of 78.125 uV.
-    std::uint32_t millivolts;
-    /// State of charge in 1/256 percent, as the SOC register holds it.
-    std::uint32_t percentTimes256;
+    /// Cell voltage, truncated from steps of 78.125 uV.
+    core::Voltage<core::mV> voltage;
+    /// State of charge as the SOC register holds it.
+    StateOfCharge charge;
 };
 
 /// Whether a gauge answers on the bus.
@@ -28,13 +41,12 @@ enum class GaugeState : std::uint8_t {
 };
 
 /// One reading of the gauge.
-// uses-cert: stamp GOLD A62F-C727-E242-8047
+// uses-cert: stamp GOLD 690E-625A-CFA6-40D2
 struct GaugeReading {
     /// Whether there is a gauge.
     GaugeState state;
-    /// Measured level. When the state is Absent it is zero and MUST NOT
-    /// be used: it is not a measurement.
-    BatteryLevel level;
+    /// Measured level; there is none when the state is Absent.
+    std::optional<BatteryLevel> level;
 };
 
 /// Result of the gauge diagnostic.
@@ -67,7 +79,7 @@ struct GaugeVerdict {
 };
 
 /// The MAX17048 on the board bus.
-// uses-cert: stamp GOLD 9EC8-703D-F105-071B
+// uses-cert: stamp GOLD 41E6-4EFD-5352-4199
 class Max17048 {
 public:
     /// Uses the bus without talking to the gauge yet.

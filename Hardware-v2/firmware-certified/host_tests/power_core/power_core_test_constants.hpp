@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 89B6-EAD5-46C1-E307
+// uses-cert: stamp-file GOLD 364B-E8F3-E72B-5DD4
 /// @file
 /// Values that the power tests use. The tests name every number here, so
 /// that no literal other than 0, 1 and 2 appears in a test source.
@@ -65,17 +65,17 @@ constexpr std::uint8_t kVcellHighByte = 0xC8;
 /// Low byte of the VCELL raw value of 4000 mV.
 constexpr std::uint8_t kVcellLowByte = 0x00;
 /// Cell voltage of the VCELL bytes above, in mV.
-constexpr std::uint32_t kExpectedCellMv = 4000;
+constexpr std::int32_t kExpectedCellMv = 4000;
 /// Highest VCELL byte, to check that the conversion does not overflow.
 constexpr std::uint8_t kVcellFullByte = 0xFF;
 /// 65535 steps of 78.125 uV, truncated to mV.
-constexpr std::uint32_t kExpectedFullScaleMv = 5119;
+constexpr std::int32_t kExpectedFullScaleMv = 5119;
 /// SOC high byte: 50 whole percent.
 constexpr std::uint8_t kSocHighByte = 0x32;
 /// SOC low byte: 128/256 percent.
 constexpr std::uint8_t kSocLowByte = 0x80;
 /// 50.5 percent in 1/256 percent.
-constexpr std::uint32_t kExpectedPercentTimes256 = 12928;
+constexpr std::uint16_t kExpectedPercentTimes256 = 12928;
 /// VERSION high byte of a MAX17048 (0x001x).
 constexpr std::uint8_t kVersionHighByte = 0x00;
 /// VERSION low byte of a MAX17048, revision 2.

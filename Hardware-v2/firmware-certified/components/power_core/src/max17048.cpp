@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DA3A-4D6E-E437-017E
+// uses-cert: stamp-file GOLD 0E2C-E318-20E8-7626
 /// @file
 /// Reading of the MAX17048 fuel gauge and its diagnostic verdict.
 #include "power/max17048.hpp"
@@ -17,16 +17,18 @@ namespace {
 /// Time limit of every transfer with the gauge.
 constexpr platform::I2cTimeout kTimeout = platform::kI2cDefaultTimeout;
 
-/// Millivolts of a VCELL value, rounded down. The product needs 64 bits.
-// uses-cert: stamp GOLD D94E-3489-69EC-6978
-std::uint32_t cellMillivolts(std::uint16_t raw) noexcept
+/// Cell voltage of a VCELL value, rounded down to whole millivolts. The
+/// product needs 64 bits.
+// uses-cert: stamp GOLD 52AE-75A4-EC2A-A5C1
+core::Voltage<core::mV> cellVoltage(std::uint16_t raw) noexcept
 {
-    return static_cast<std::uint32_t>(raw * kVcellStepNv / kNvPerMv);
+    return core::Voltage<core::mV>{
+        static_cast<core::mV::Rep>(raw * kVcellStepNv / kNvPerMv)};
 }
 
 }  // namespace
 
-// uses-cert: stamp GOLD 851E-0EDF-D116-4D3A
+// uses-cert: stamp GOLD 5816-72FA-DC1F-1F5D
 platform::PlatformResult<GaugeReading> Max17048::read()
 {
     const auto answer = bus_.probe(platform::kAddrMax17048, kTimeout);
@@ -34,7 +36,7 @@ platform::PlatformResult<GaugeReading> Max17048::read()
         return readPresent();
     }
     if (answer.error() == platform::PlatformError::Nack) {
-        return GaugeReading{GaugeState::Absent, {}};
+        return GaugeReading{GaugeState::Absent, std::nullopt};
     }
     return std::unexpected(answer.error());
 }
@@ -52,7 +54,7 @@ platform::PlatformResult<GaugeReading> Max17048::readPresent()
     return readLevel();
 }
 
-// uses-cert: stamp GOLD DB4D-E8B1-3C57-49C4
+// uses-cert: stamp GOLD 2A32-7EF7-712A-4E32
 platform::PlatformResult<GaugeReading> Max17048::readLevel()
 {
     const auto cell = readWord(kRegVcell);
@@ -63,8 +65,8 @@ platform::PlatformResult<GaugeReading> Max17048::readLevel()
     if (!charge.has_value()) {
         return std::unexpected(charge.error());
     }
-    return GaugeReading{GaugeState::Present,
-                        {cellMillivolts(*cell), *charge}};
+    const BatteryLevel level{cellVoltage(*cell), StateOfCharge{*charge}};
+    return GaugeReading{GaugeState::Present, level};
 }
 
 // uses-cert: stamp GOLD 9224-1076-E68C-B758
