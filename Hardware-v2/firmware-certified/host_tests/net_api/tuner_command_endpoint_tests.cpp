@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E803-53AF-FE1E-3CD3
+// uses-cert: stamp-file GOLD C572-58E8-DB0A-39D1
 /// @file
 /// POST /api/tuner/tune, /api/tuner/play and /api/tuner/seek.
 
@@ -7,6 +7,7 @@
 #include <gtest/gtest.h>
 
 #include "api/tuner_codec.hpp"
+#include "api/long_constants.hpp"
 #include "api/tuner_command_endpoints.hpp"
 #include "api_test_constants.hpp"
 #include "endpoint_test_support.hpp"
@@ -30,14 +31,15 @@ struct Post {
 };
 
 /// The fakes and the three endpoints over them.
-// uses-cert: stamp GOLD B4AA-C2C0-0A3D-7BF2
+// uses-cert: stamp GOLD 6808-A7D1-3E7B-7D97
 class TunerCommandEndpointTest : public ::testing::Test {
 protected:
     api_test::FakeTunerControl tuner;
     api_test::FakeCommandGate gate;
     api::TunerTuneEndpoint tune{tuner, gate};
     api::TunerPlayEndpoint play{tuner, gate};
-    api::TunerSeekEndpoint seek{tuner, gate};
+    api::TunerSeekEndpoint longSeek{tuner, gate};
+    api_test::LongAsEndpoint seek{longSeek};
 
     /// Every endpoint with a body it accepts.
     // uses-cert: stamp GOLD 86AC-7C3C-02F2-A018
@@ -95,10 +97,10 @@ TEST_F(TunerCommandEndpointTest, PlayAnswersPlaying)
 }
 
 /// Seek passes the direction on and answers the frequency reached.
-// uses-cert: stamp GOLD 55CB-4990-4C09-E88D
+// uses-cert: stamp GOLD E71E-1033-316B-16C8
 TEST_F(TunerCommandEndpointTest, SeekAnswersTheFrequency)
 {
-    tuner.soughtKhz = api_test::kFmKhz;
+    tuner.sought = core::Frequency<core::kHz>{api_test::kFmKhz};
 
     const auto response =
         seek.handle(requestOf(HttpMethod::Post, kSeekBody));
@@ -107,6 +109,35 @@ TEST_F(TunerCommandEndpointTest, SeekAnswersTheFrequency)
     EXPECT_EQ(response.body, R"({"frequency_khz":101500})");
     EXPECT_EQ(tuner.calls.seek, api::SeekDirection::Down);
     EXPECT_EQ(gate.asked, commands::CommandId::RadioControl);
+    ASSERT_EQ(tuner.seekDeadlines.size(), 1U);
+    EXPECT_EQ(tuner.seekDeadlines.front(), api::kSeekDeadline);
+}
+
+/// No station by the deadline is 409 tune_failed, as the legacy firmware.
+// uses-cert: stamp GOLD 4C15-23E3-54B2-6E66
+TEST_F(TunerCommandEndpointTest, ASeekPastItsDeadlineIsTuneFailed)
+{
+    tuner.failure = api::PortFailure::TuneFailed;
+
+    const auto response =
+        seek.handle(requestOf(HttpMethod::Post, kSeekBody));
+
+    EXPECT_EQ(response.status, boot::HttpStatus::Conflict);
+    EXPECT_EQ(response.body,
+              R"({"status":"error","reason":"tune_failed"})");
+}
+
+/// A refused seek is answered at once, without the tuner.
+// uses-cert: stamp GOLD 4452-8950-5C6E-758C
+TEST_F(TunerCommandEndpointTest, ARefusedSeekIsStoppedBeforeTheWorker)
+{
+    const auto refused =
+        longSeek.refusal(requestOf(HttpMethod::Post, "{"));
+
+    ASSERT_TRUE(refused.has_value());
+    EXPECT_EQ(refused->status, boot::HttpStatus::BadRequest);
+    EXPECT_FALSE(longSeek.refusal(requestOf(HttpMethod::Post, kSeekBody)));
+    EXPECT_EQ(tuner.calls.mutations, 0U);
 }
 
 /// Bad bodies are refused with the legacy tokens, without a command.

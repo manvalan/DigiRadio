@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F3CC-98FF-07EE-271B
+// uses-cert: stamp-file GOLD 6CDE-55FD-EF6D-E319
 /// @file
 /// ApiServer over the fake HTTP seam.
 #include <gtest/gtest.h>
@@ -60,6 +60,10 @@ using net_shell_test::kAnalogOffFake;
 using net_shell_test::kAnalogOnFake;
 using net_shell_test::kBatteryNoFake;
 using net_shell_test::kBatteryYesFake;
+using net_shell_test::kBandScanLong;
+using net_shell_test::kSeekLong;
+using net_shell_test::kStationScanLong;
+using net_shell_test::kWifiScanLong;
 using net_shell_test::kClockFake;
 using net_shell_test::kDiagFake;
 using net_shell_test::kFakeCount;
@@ -72,20 +76,20 @@ using net_shell_test::kSafeFake;
 using net_shell_test::kPlayFake;
 using net_shell_test::kPowerFake;
 using net_shell_test::kProfileFake;
-using net_shell_test::kSeekFake;
 using net_shell_test::kSleepFake;
 using net_shell_test::kTuneFake;
 using net_shell_test::kWifiProvisionFake;
 using net_shell_test::kWifiResetFake;
 
-// uses-cert: stamp GOLD C8E9-0003-E59C-67D9
+// uses-cert: stamp GOLD 3B30-175E-C992-8505
 class ApiServerTest : public ::testing::Test {
 protected:
     FakeEspHttpApi http_;
     RealEndpoints endpoints_;
     LongSide long_;
-    net_shell::ApiServer server_{http_, endpoints_.all(),
-                                 long_.parts(endpoints_.extended.wifi.scan)};
+    net_shell::ApiServer server_{
+        http_, endpoints_.all(),
+        long_.parts(endpoints_.extended.wifi.scan, endpoints_.radioLong())};
 
     /// Sends one request and returns the status answered, zero for none.
     // uses-cert: stamp GOLD 418F-E98F-F489-A9F2
@@ -99,15 +103,15 @@ protected:
 };
 
 /// The server over one fake endpoint per endpoint reference.
-// uses-cert: stamp GOLD 13BE-33FF-37C4-C7A3
+// uses-cert: stamp GOLD ABDA-43F3-F409-E4DA
 struct MappingRig {
     FakeEspHttpApi http;
     std::array<FakeEndpoint, kFakeCount> fakes;
-    net_shell_test::FakeLongEndpoint wifiScan;
+    /// The long endpoints, in the order of the long rows.
+    std::array<net_shell_test::FakeLongEndpoint, api::kLongRouteCount> longs;
     LongSide longSide;
     net_shell::ApiServer server{
-        http, {{fakes[0], fakes[1], fakes[2], fakes[kPlayFake],
-                fakes[kSeekFake]},
+        http, {{fakes[0], fakes[1], fakes[2], fakes[kPlayFake]},
                fakes[kProfileFake],
                {fakes[kListFake], fakes[kRemoveFake],
                 fakes[kReorderFake], fakes[kResetFake], fakes[kTuneFake]},
@@ -120,7 +124,9 @@ struct MappingRig {
                 fakes[kBatteryYesFake], fakes[kBatteryNoFake]},
                {fakes[kSleepFake], fakes[kAlarmsFake],
                 fakes[kAlarmsRefusalFake], fakes[kClockFake]}},
-        longSide.parts(wifiScan)};
+        longSide.parts(longs[kWifiScanLong],
+                       {longs[kSeekLong], longs[kStationScanLong],
+                        longs[kBandScanLong]})};
 
     /// True when a request of the row reaches the endpoint it belongs to.
     // uses-cert: stamp GOLD 0308-59D7-7601-5861
@@ -314,6 +320,22 @@ TEST(ApiServerMapping, EachRowReachesItsOwnEndpoint)
     for (std::size_t row = 0; row < api::kEndpointRouteCount; ++row) {
         EXPECT_TRUE(rig.reachesItsEndpoint(row))
             << api::kApiRouteTable[row].path;
+    }
+}
+
+// uses-cert: stamp GOLD 1079-2760-B3B8-CDEA
+TEST(ApiServerMapping, EachLongRowReachesItsOwnEndpoint)
+{
+    MappingRig rig;
+    ASSERT_TRUE(rig.server.start().has_value());
+
+    for (std::size_t row = 0; row < api::kLongRouteCount; ++row) {
+        const api::ApiRoute& route = api::kLongRoutes[row];
+        rig.longs[row].refused = api::okResponse(route.path);
+        FakeHttpExchange exchange{std::string()};
+        static_cast<void>(
+            rig.http.deliver(route.method, route.path, exchange));
+        EXPECT_EQ(exchange.state.replyBody, route.path);
     }
 }
 

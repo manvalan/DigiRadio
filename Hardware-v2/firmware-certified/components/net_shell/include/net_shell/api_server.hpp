@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FD21-9DA8-00C5-3170
+// uses-cert: stamp-file GOLD D895-3B66-144A-484C
 /// @file
 /// Registers the application API on the HTTP server of the boot path.
 ///
@@ -30,7 +30,7 @@ static_assert(api::kApiRouteCount <= boot_shell::kApplicationRouteSlots,
               "the HTTP server has no room for the API route table");
 
 /// The endpoints of the tuner.
-// uses-cert: stamp GOLD DA49-F41D-2473-148A
+// uses-cert: stamp GOLD 8600-6E82-CF25-971D
 struct TunerApiEndpoints {
     /// GET the state.
     boot::IEndpoint& status;
@@ -40,8 +40,6 @@ struct TunerApiEndpoints {
     boot::IEndpoint& tune;
     /// POST a play.
     boot::IEndpoint& play;
-    /// POST a seek.
-    boot::IEndpoint& seek;
 };
 
 /// The endpoints of the analog domain, all POST.
@@ -121,8 +119,19 @@ struct ApiEndpoints {
     TimerApiEndpoints timer;
 };
 
+/// The long endpoints of the radio, all POST.
+// uses-cert: stamp GOLD E22F-4AD4-644C-3355
+struct RadioLongEndpoints {
+    /// The seek.
+    api::ILongEndpoint& seek;
+    /// The search of one station.
+    api::ILongEndpoint& stationScan;
+    /// The scan of a band.
+    api::ILongEndpoint& bandScan;
+};
+
 /// What the long routes are built of; everything outlives the server.
-// uses-cert: stamp GOLD 38E9-C6E3-9F9B-EA0B
+// uses-cert: stamp GOLD 7B78-BF2A-5612-077C
 struct LongApiParts {
     /// Completes the long operations.
     ILongWorker& worker;
@@ -130,10 +139,12 @@ struct LongApiParts {
     boot_shell::IDeferringApi& deferring;
     /// POST the search of the networks.
     api::ILongEndpoint& wifiScan;
+    /// The radio.
+    RadioLongEndpoints radio;
 };
 
 /// Serves every row of api::kApiRouteTable with its endpoint.
-// uses-cert: stamp GOLD 8343-CB96-2F87-89D8
+// uses-cert: stamp GOLD EBD9-A1B8-0AD4-5181
 class ApiServer {
 public:
     /// Uses the seam, the endpoints and the long parts, which must outlive

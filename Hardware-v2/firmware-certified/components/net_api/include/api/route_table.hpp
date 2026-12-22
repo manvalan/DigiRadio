@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4529-0017-E95C-66AD
+// uses-cert: stamp-file GOLD 4924-8F2D-CAA7-4F3D
 /// @file
 /// The routes of the application API: path, method and the command each one
 /// needs. The static checks keep a GET from ever changing state.
@@ -40,8 +40,6 @@ constexpr std::array<ApiRoute, kTunerRouteCount> kTunerRoutes{{
     {kTunerTunePath, boot::HttpMethod::Post,
      commands::CommandId::RadioControl, kMaxBodyBytes},
     {kTunerPlayPath, boot::HttpMethod::Post,
-     commands::CommandId::RadioControl, kMaxBodyBytes},
-    {kTunerSeekPath, boot::HttpMethod::Post,
      commands::CommandId::RadioControl, kMaxBodyBytes},
 }};
 
@@ -121,6 +119,12 @@ constexpr std::array<ApiRoute, kTimerRouteCount> kTimerRoutes{{
 constexpr std::array<ApiRoute, kLongRouteCount> kLongRoutes{{
     {kWifiScanPath, boot::HttpMethod::Post,
      commands::CommandId::NetworkRead},
+    {kTunerSeekPath, boot::HttpMethod::Post,
+     commands::CommandId::RadioControl, kMaxBodyBytes},
+    {kTunerScanPath, boot::HttpMethod::Post,
+     commands::CommandId::RadioControl},
+    {kTunerFullScanPath, boot::HttpMethod::Post,
+     commands::CommandId::RadioControl},
 }};
 
 /// The rows of the tables, one table after the other.

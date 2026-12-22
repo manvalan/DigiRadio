@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD EEC1-B796-A16A-EA10
+// uses-cert: stamp-file GOLD 51B0-CC24-633B-506B
 /// @file
 /// Dimension tags, unit tags and the concepts that bind them.
 #pragma once
@@ -23,6 +23,9 @@ struct Gain {};
 /// Absolute power level.
 // uses-cert: stamp GOLD C398-AE78-AA8C-A88F
 struct PowerLevel {};
+/// Absolute level of a signal at an antenna, referred to a voltage.
+// uses-cert: stamp GOLD AC68-78B7-A61B-1C88
+struct VoltageLevel {};
 /// Electric current.
 // uses-cert: stamp GOLD 4642-24E4-39A4-7409
 struct Current {};
@@ -127,6 +130,17 @@ struct dBm {
     /// What the unit measures.
     using Dimension = dim::PowerLevel;
     /// Size of one unit, relative to the dBm.
+    using Scale = std::ratio<1>;
+    /// Integer that holds the count.
+    using Rep = std::int32_t;
+};
+
+/// Decibels referred to one microvolt: the signal strength of the tuner.
+// uses-cert: stamp GOLD 8D40-3B85-E29F-5195
+struct dBuV {
+    /// What the unit measures.
+    using Dimension = dim::VoltageLevel;
+    /// Size of one unit, relative to the dBuV.
     using Scale = std::ratio<1>;
     /// Integer that holds the count.
     using Rep = std::int32_t;

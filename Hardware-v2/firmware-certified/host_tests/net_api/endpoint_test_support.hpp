@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E9E0-60AF-C1C1-7088
+// uses-cert: stamp-file GOLD CD25-413E-3CD6-F794
 /// @file
 /// What the endpoint tests share: a gate, requests and the failures.
 #pragma once
@@ -11,6 +11,7 @@
 
 #include "api/command_gate.hpp"
 #include "api/endpoint_answers.hpp"
+#include "api/long_endpoint.hpp"
 #include "boot/endpoint.hpp"
 
 namespace api_test {
@@ -40,7 +41,29 @@ constexpr auto kAllFailures = std::to_array<api::PortFailure>(
      api::PortFailure::NotBooted, api::PortFailure::Timeout,
      api::PortFailure::Rejected, api::PortFailure::NotFound,
      api::PortFailure::StoreFailed, api::PortFailure::Busy,
-     api::PortFailure::NotAvailable});
+     api::PortFailure::NotAvailable, api::PortFailure::TuneFailed});
+
+/// A long endpoint seen as a plain one: the refusal, else the completion,
+/// both on the calling thread.
+// uses-cert: stamp GOLD BB06-A4DF-2265-1911
+class LongAsEndpoint final : public boot::IEndpoint {
+public:
+    /// Wraps the long endpoint, which must outlive this one.
+    // uses-cert: stamp GOLD D365-94A2-C207-DF7A
+    explicit LongAsEndpoint(api::ILongEndpoint &inner) : inner_(inner) {}
+
+    /// What the long route and its worker would answer.
+    // uses-cert: stamp GOLD 2F07-E257-CBC3-68AB
+    [[nodiscard]] boot::HttpResponse handle(
+        const boot::HttpRequest &request) override
+    {
+        const auto refused = inner_.refusal(request);
+        return refused ? *refused : inner_.complete(request);
+    }
+
+private:
+    api::ILongEndpoint &inner_;
+};
 
 /// A request with a method and a body.
 // uses-cert: stamp GOLD 7F08-9200-1307-8844

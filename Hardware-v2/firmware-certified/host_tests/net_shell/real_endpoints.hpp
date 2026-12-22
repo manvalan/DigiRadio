@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A400-2311-3280-364C
+// uses-cert: stamp-file GOLD 99B9-4D76-482F-BF0E
 /// @file
 /// Every real endpoint of net_api over its fake port, as the ApiServer tests
 /// compose them.
@@ -12,6 +12,7 @@
 #include "api/diag_endpoint.hpp"
 #include "api/legacy_recovery_answer.hpp"
 #include "api/power_endpoint.hpp"
+#include "api/scan_endpoints.hpp"
 #include "api/sleep_endpoint.hpp"
 #include "api/station_endpoints.hpp"
 #include "api/station_reset_endpoint.hpp"
@@ -29,6 +30,7 @@
 #include "fake_esp_http_api.hpp"
 #include "fake_last_station.hpp"
 #include "fake_long_parts.hpp"
+#include "fake_radio_scan.hpp"
 #include "fake_sleep_control.hpp"
 #include "fake_standby_control.hpp"
 #include "fake_station_reset.hpp"
@@ -211,12 +213,27 @@ struct TimerSide {
     api::AlarmsRefusalEndpoint alarmRefusal;
 };
 
+/// The real radio endpoints over their fake ports.
+// uses-cert: stamp GOLD 79E5-28B5-D6E7-2703
+struct RadioSide {
+    // uses-cert: stamp GOLD A412-1EE2-B8D8-4B1A
+    explicit RadioSide(Ports& ports)
+        : stationScan(scanner, ports.gate), bandScan(scanner, ports.gate)
+    {
+    }
+
+    api_test::FakeRadioScan scanner;
+    api::StationScanEndpoint stationScan;
+    api::BandScanEndpoint bandScan;
+};
+
 /// The sides of the extended routes.
-// uses-cert: stamp GOLD E66D-43DE-F8BD-4482
+// uses-cert: stamp GOLD C1FB-888C-1433-78DA
 struct ExtendedSide {
-    // uses-cert: stamp GOLD FD3F-B12D-666E-CC1C
+    // uses-cert: stamp GOLD 3ED7-A25D-EF7E-43D5
     explicit ExtendedSide(Ports& ports)
-        : wifi(ports), system(ports), battery(ports), timer(ports)
+        : wifi(ports), system(ports), battery(ports), timer(ports),
+          radio(ports)
     {
     }
 
@@ -224,23 +241,26 @@ struct ExtendedSide {
     SystemSide system;
     BatterySide battery;
     TimerSide timer;
+    RadioSide radio;
 };
 
 /// The worker and the holding seam behind the long routes.
-// uses-cert: stamp GOLD 9D6B-E076-7411-A475
+// uses-cert: stamp GOLD 7198-E3B1-DD91-68CD
 struct LongSide {
     net_shell_test::InlineWorker worker;
     net_shell_test::FakeDeferringApi deferring;
 
-    // uses-cert: stamp GOLD 68BE-739C-BE47-E0E5
-    net_shell::LongApiParts parts(api::ILongEndpoint& wifiScan)
+    // uses-cert: stamp GOLD C479-4EF3-73F9-3778
+    net_shell::LongApiParts parts(
+        api::ILongEndpoint& wifiScan,
+        const net_shell::RadioLongEndpoints& radio)
     {
-        return {worker, deferring, wifiScan};
+        return {worker, deferring, wifiScan, radio};
     }
 };
 
 /// Every real endpoint over its fake port.
-// uses-cert: stamp GOLD 30DA-5829-8EEC-6731
+// uses-cert: stamp GOLD 2843-9643-A4DA-3508
 struct RealEndpoints {
     Ports ports;
     TunerSide tuner{ports};
@@ -250,12 +270,19 @@ struct RealEndpoints {
     AnalogSide analog{ports};
     ExtendedSide extended{ports};
 
+    /// The long radio endpoints the server takes.
+    // uses-cert: stamp GOLD D0EB-5E23-BA94-2F27
+    net_shell::RadioLongEndpoints radioLong()
+    {
+        return {tuner.seek, extended.radio.stationScan,
+                extended.radio.bandScan};
+    }
+
     /// The references the server takes.
-    // uses-cert: stamp GOLD 6D8B-6FB4-D304-438F
+    // uses-cert: stamp GOLD E908-A0CC-20AE-B01C
     net_shell::ApiEndpoints all()
     {
-        return {{tuner.status, tuner.services, tuner.tune, tuner.play,
-                 tuner.seek},
+        return {{tuner.status, tuner.services, tuner.tune, tuner.play},
                 profile,
                 {stations.list, stations.remove, stations.reorder,
                  stations.reset, stations.tune},

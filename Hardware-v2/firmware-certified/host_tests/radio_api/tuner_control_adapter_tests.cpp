@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BCCF-6A6B-60F2-101E
+// uses-cert: stamp-file GOLD 1E3A-69AB-15D8-344B
 /// @file
 /// Host tests of the radio behind the tuner port.
 
@@ -6,6 +6,7 @@
 
 #include <gtest/gtest.h>
 
+#include "api/long_constants.hpp"
 #include "fake_radio_command_queue.hpp"
 #include "fake_radio_health_source.hpp"
 #include "fake_radio_time.hpp"
@@ -198,11 +199,12 @@ TEST(TunerControlAdapter, listsNothingAndAsksNothingWithoutAList)
     EXPECT_TRUE(rig.queue.commands.empty());
 }
 
-// uses-cert: stamp GOLD EE40-0B72-D573-0BD2
+// uses-cert: stamp GOLD 4885-B509-F6E4-244E
 TEST(TunerControlAdapter, cannotSeek)
 {
     Rig rig;
-    EXPECT_EQ(rig.adapter.seek(api::SeekDirection::Up).error(),
+    EXPECT_EQ(rig.adapter.seek(api::SeekDirection::Up, api::kSeekDeadline)
+                  .error(),
               PortFailure::Unavailable);
     EXPECT_TRUE(rig.queue.commands.empty());
 }

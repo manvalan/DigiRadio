@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1A8F-C311-7EEC-FB5D
+// uses-cert: stamp-file GOLD 958A-2F97-F7EA-9153
 /// @file
 /// Numbers of the net_shell tests.
 #pragma once
@@ -17,50 +17,47 @@ namespace net_shell_test {
 /// Position of the play endpoint among the fakes.
 constexpr std::size_t kPlayFake = 3;
 
-/// Position of the seek endpoint among the fakes.
-constexpr std::size_t kSeekFake = 4;
-
 /// Position of the audio profile endpoint among the fakes.
-constexpr std::size_t kProfileFake = 5;
+constexpr std::size_t kProfileFake = 4;
 
 /// Positions of the station endpoints among the fakes.
-constexpr std::size_t kListFake = 6;
-constexpr std::size_t kRemoveFake = 7;
-constexpr std::size_t kReorderFake = 8;
-constexpr std::size_t kResetFake = 9;
-constexpr std::size_t kTuneFake = 10;
+constexpr std::size_t kListFake = 5;
+constexpr std::size_t kRemoveFake = 6;
+constexpr std::size_t kReorderFake = 7;
+constexpr std::size_t kResetFake = 8;
+constexpr std::size_t kTuneFake = 9;
 
 /// Position of the diagnostics endpoint among the fakes.
-constexpr std::size_t kDiagFake = 11;
+constexpr std::size_t kDiagFake = 10;
 
 /// Position of the analog power-on endpoint among the fakes; off, auto on
 /// and auto off follow it.
-constexpr std::size_t kAnalogOnFake = 12;
-constexpr std::size_t kAnalogOffFake = 13;
-constexpr std::size_t kAnalogAutoOnFake = 14;
-constexpr std::size_t kAnalogAutoOffFake = 15;
+constexpr std::size_t kAnalogOnFake = 11;
+constexpr std::size_t kAnalogOffFake = 12;
+constexpr std::size_t kAnalogAutoOnFake = 13;
+constexpr std::size_t kAnalogAutoOffFake = 14;
 
 /// Positions of the Wi-Fi endpoints among the fakes.
-constexpr std::size_t kWifiProvisionFake = 16;
-constexpr std::size_t kWifiResetFake = 17;
+constexpr std::size_t kWifiProvisionFake = 15;
+constexpr std::size_t kWifiResetFake = 16;
 
 /// Position of the safe image alias among the fakes.
-constexpr std::size_t kSafeFake = 18;
+constexpr std::size_t kSafeFake = 17;
 
 /// Position of the standby endpoint among the fakes.
-constexpr std::size_t kPowerFake = 19;
+constexpr std::size_t kPowerFake = 18;
 
 /// Positions of the battery endpoints among the fakes.
-constexpr std::size_t kBatteryYesFake = 20;
-constexpr std::size_t kBatteryNoFake = 21;
+constexpr std::size_t kBatteryYesFake = 19;
+constexpr std::size_t kBatteryNoFake = 20;
 
 /// Position of the sleep timer endpoint among the fakes.
-constexpr std::size_t kSleepFake = 22;
+constexpr std::size_t kSleepFake = 21;
 
 /// Positions of the two alarm endpoints among the fakes.
-constexpr std::size_t kAlarmsFake = 23;
-constexpr std::size_t kAlarmsRefusalFake = 24;
-constexpr std::size_t kClockFake = 25;
+constexpr std::size_t kAlarmsFake = 22;
+constexpr std::size_t kAlarmsRefusalFake = 23;
+constexpr std::size_t kClockFake = 24;
 
 /// Rows that share their endpoint with the row before them.
 constexpr std::size_t kSharedRows = 5;
@@ -72,9 +69,15 @@ constexpr std::size_t kFakeCount = api::kEndpointRouteCount - kSharedRows;
 /// profile, the station list, the standby, the sleep timer and the clock
 /// serve two rows each.
 constexpr std::array<std::size_t, api::kEndpointRouteCount> kFakeOfRow{
-    0, 1, 2,  3,  4,  5,  5,  6,  6,
-    7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18,
-    19, 19, 20, 21, 22, 22, 23, 24, 25, 25};
+    0, 1, 2,  3,  4,  4,  5,  5,  6,
+    7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17,
+    18, 18, 19, 20, 21, 21, 22, 23, 24, 24};
+
+/// Positions of the long endpoints, in the order of the long rows.
+constexpr std::size_t kWifiScanLong = 0;
+constexpr std::size_t kSeekLong = 1;
+constexpr std::size_t kStationScanLong = 2;
+constexpr std::size_t kBandScanLong = 3;
 
 /// Address whose suffix the app writes as "cc4db4".
 constexpr net_shell::MacAddress kBoardMac{0x00, 0x04, 0xA3,

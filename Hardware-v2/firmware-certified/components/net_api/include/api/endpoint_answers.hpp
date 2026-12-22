@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7BC0-040A-10A9-2991
+// uses-cert: stamp-file GOLD 9CAF-5C09-C858-CB89
 /// @file
 /// The HTTP answers the application endpoints share.
 #pragma once
@@ -76,6 +76,7 @@ struct Route {
 ///     StoreFailed  500    500    500           store_failed
 ///     Busy         409    409    409           busy
 ///     NotAvailable 503    503    503           not_available
+///     TuneFailed   409    409    500           tune_failed
 ///
 /// The tuner status column follows the legacy GET, which answers 500 with
 /// the reason to every failure of a tuner that is there. Busy is new and

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2F58-4EAF-350C-8E27
+// uses-cert: stamp-file GOLD F299-CF86-8379-E663
 /// @file
 /// Member names and tokens of the app contract, taken from the legacy
 /// firmware.
@@ -143,6 +143,11 @@ constexpr std::string_view kWeekday = "weekday";
 constexpr std::string_view kHour = "hour";
 constexpr std::string_view kMinute = "minute";
 
+/// Members of the scan answers.
+constexpr std::string_view kSteps = "steps";
+constexpr std::string_view kMaxSteps = "max_steps";
+constexpr std::string_view kComplete = "complete";
+
 }  // namespace api::keys
 
 namespace api::tokens {
@@ -243,5 +248,11 @@ constexpr std::string_view kBetterSource = "better_source";
 
 /// Status of a time the clock took.
 constexpr std::string_view kOk = "ok";
+
+/// Values of "status" of a station search.
+constexpr std::string_view kFound = "found";
+constexpr std::string_view kStationNotFound = "not_found";
+/// Reason of a band the route does not serve.
+constexpr std::string_view kInvalidBand = "invalid_band";
 
 }  // namespace api::tokens

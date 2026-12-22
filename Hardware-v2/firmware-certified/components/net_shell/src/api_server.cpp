@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 22FC-4F60-85A6-389F
+// uses-cert: stamp-file GOLD 0D54-0732-F360-79D1
 /// @file
 /// One endpoint route per table row, registered in table order.
 
@@ -28,7 +28,7 @@ constexpr std::size_t kCoreRouteCount = api::kEndpointRouteCount -
 /// The endpoints of the tuner, audio, station, diagnostics and analog rows.
 /// The audio profile and the station list appear twice: one row to read and
 /// one to write.
-// uses-cert: stamp GOLD BCE3-E044-DDB5-9D29
+// uses-cert: stamp GOLD 1DA6-6022-0D5E-ECD6
 std::array<boot::IEndpoint*, kCoreRouteCount> coreRows(
     const ApiEndpoints& endpoints)
 {
@@ -37,8 +37,8 @@ std::array<boot::IEndpoint*, kCoreRouteCount> coreRows(
     const AnalogApiEndpoints& analog = endpoints.analog;
     return {&tuner.status,           &tuner.services,
             &tuner.tune,             &tuner.play,
-            &tuner.seek,             &endpoints.audioProfile,
-            &endpoints.audioProfile, &stations.list,
+            &endpoints.audioProfile, &endpoints.audioProfile,
+            &stations.list,
             &stations.list,          &stations.remove,
             &stations.reorder,       &stations.reset,
             &stations.tune,          &endpoints.diag,
@@ -85,18 +85,33 @@ std::array<boot_shell::EndpointRoute, api::kEndpointRouteCount> makeRoutes(
         api::kApiRouteTable[Row].maxBody)...};
 }
 
-/// Builds the long route of each long row, in the order of the table.
-// uses-cert: stamp GOLD 9AF4-3FB6-B453-3EAE
-std::array<LongRoute, api::kLongRouteCount> makeLongRoutes(
-    const LongApiParts& parts)
+/// The endpoint of every long row, in the order of api::kLongRoutes.
+using LongEndpoints =
+    std::array<api::ILongEndpoint*, api::kLongRouteCount>;
+
+/// Puts the long endpoints in the order of the table rows.
+// uses-cert: stamp GOLD F4D1-BBDA-41F2-9764
+LongEndpoints inLongRowOrder(const LongApiParts& parts)
 {
-    return {LongRoute(parts.wifiScan, parts.worker, parts.deferring,
-                      api::kLongRoutes[0])};
+    const RadioLongEndpoints& radio = parts.radio;
+    return {&parts.wifiScan, &radio.seek, &radio.stationScan,
+            &radio.bandScan};
+}
+
+/// Builds the long route of each long row over its endpoint.
+template <std::size_t... Row>
+// uses-cert: stamp GOLD DB00-C256-C2C0-7066
+std::array<LongRoute, api::kLongRouteCount> makeLongRoutes(
+    const LongApiParts& parts, std::index_sequence<Row...>)
+{
+    const LongEndpoints endpoints = inLongRowOrder(parts);
+    return {LongRoute(*endpoints[Row], parts.worker, parts.deferring,
+                      api::kLongRoutes[Row])...};
 }
 
 }  // namespace
 
-// uses-cert: stamp GOLD 5244-F2A2-3DDE-23CE
+// uses-cert: stamp GOLD AD6F-BD4E-7B3A-FB5E
 ApiServer::ApiServer(boot_shell::IEspHttpApi& http,
                      const ApiEndpoints& endpoints,
                      const LongApiParts& parts)
@@ -104,7 +119,8 @@ ApiServer::ApiServer(boot_shell::IEspHttpApi& http,
       routes_(makeRoutes(
           inRowOrder(endpoints),
           std::make_index_sequence<api::kEndpointRouteCount>{})),
-      longRoutes_(makeLongRoutes(parts))
+      longRoutes_(makeLongRoutes(
+          parts, std::make_index_sequence<api::kLongRouteCount>{}))
 {
 }
 

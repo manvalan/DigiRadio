@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6C59-9DF7-1433-6E08
+// uses-cert: stamp-file GOLD EA2D-C9F1-C2E2-0FE3
 /// @file
 /// The tuner port over the queue of the radio task.
 
@@ -40,7 +40,7 @@ bool isMissing(const std::optional<radio::ServiceList>& list) noexcept
 
 }  // namespace
 
-// uses-cert: stamp GOLD 2275-B6DC-3AD7-8DA9
+// uses-cert: stamp GOLD A22A-13D4-E73D-0B39
 TunerControlAdapter::TunerControlAdapter(
     const TunerAdapterPorts& ports) noexcept
     : ports_(ports)
@@ -48,14 +48,14 @@ TunerControlAdapter::TunerControlAdapter(
 }
 
 std::expected<api::TunerStatusView, api::PortFailure>
-// uses-cert: stamp GOLD A9C8-63AF-5A02-4B5F
+// uses-cert: stamp GOLD 1C2B-590D-2FE7-E062
 TunerControlAdapter::status() const
 {
     return statusViewOf(ports_.health.health());
 }
 
 std::expected<api::TunerStatusView, api::PortFailure>
-// uses-cert: stamp GOLD BDA6-D197-91EA-CBE8
+// uses-cert: stamp GOLD A842-2DCF-186A-29AB
 TunerControlAdapter::tune(const api::TuneRequest& request)
 {
     return tuneCommandOf(request)
@@ -65,7 +65,7 @@ TunerControlAdapter::tune(const api::TuneRequest& request)
         .transform(statusViewOf);
 }
 
-// uses-cert: stamp GOLD 003A-B43D-7AAE-61AE
+// uses-cert: stamp GOLD 59B1-4642-1794-C022
 std::expected<void, api::PortFailure> TunerControlAdapter::play(
     const api::PlayRequest& request)
 {
@@ -77,29 +77,29 @@ std::expected<void, api::PortFailure> TunerControlAdapter::play(
         .transform([](const radio::RadioHealth&) {});
 }
 
-// uses-cert: stamp GOLD DF9B-BCFA-ADB8-8208
-std::expected<std::uint32_t, api::PortFailure> TunerControlAdapter::seek(
-    api::SeekDirection)
+std::expected<core::Frequency<core::kHz>, api::PortFailure>
+// uses-cert: stamp GOLD 159F-6FB5-0427-F14A
+TunerControlAdapter::seek(api::SeekDirection, core::Delay<core::ms>)
 {
     return std::unexpected(api::PortFailure::Unavailable);
 }
 
 std::expected<std::vector<api::DabServiceView>, api::PortFailure>
-// uses-cert: stamp GOLD 5807-DEB6-9058-9D5F
+// uses-cert: stamp GOLD 653A-6818-B7CE-40DD
 TunerControlAdapter::services() const
 {
     const std::optional<radio::ServiceList> list = ports_.services.catalog();
     return serviceViewsOf(list.value_or(radio::ServiceList{}));
 }
 
-// uses-cert: stamp GOLD 3EC3-12DD-C287-B5EB
+// uses-cert: stamp GOLD 54E3-99FC-97FB-852C
 radio::Deadline TunerControlAdapter::deadlineAfter(
     radio::WaitMs budget) const
 {
     return {ports_.clock.nowMs() + budget.count};
 }
 
-// uses-cert: stamp GOLD 6EC6-2F41-2494-1EDA
+// uses-cert: stamp GOLD CBAC-00F0-EE70-B3AD
 std::expected<radio::RadioHealth, api::PortFailure> TunerControlAdapter::run(
     const radio::RadioCommand& command, radio::Deadline deadline)
 {
@@ -113,7 +113,7 @@ std::expected<radio::RadioHealth, api::PortFailure> TunerControlAdapter::run(
     return answer->health;
 }
 
-// uses-cert: stamp GOLD 4FD2-6E76-5834-4FC2
+// uses-cert: stamp GOLD 624A-6626-2561-65C1
 std::expected<void, api::PortFailure> TunerControlAdapter::ensureList(
     radio::Deadline deadline)
 {

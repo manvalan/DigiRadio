@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BED2-71CE-712D-CB02
+// uses-cert: stamp-file GOLD 1718-71E2-0529-CF92
 /// @file
 /// The tuner commands: gate, body, one call of the port, answer.
 
@@ -6,6 +6,7 @@
 
 #include "api/endpoint_answers.hpp"
 #include "api/json_keys.hpp"
+#include "api/long_constants.hpp"
 #include "api/status_answers.hpp"
 #include "api/tuner_codec.hpp"
 
@@ -55,22 +56,45 @@ boot::HttpResponse TunerPlayEndpoint::handle(
     return okResponse(statusAnswer(tokens::kPlaying));
 }
 
-// uses-cert: stamp GOLD 5428-25CE-3C7C-29C7
-boot::HttpResponse TunerSeekEndpoint::handle(
-    const boot::HttpRequest &request)
+std::expected<SeekDirection, boot::HttpResponse>
+// uses-cert: stamp GOLD F935-6EC7-B80C-7465
+TunerSeekEndpoint::directionOf(const boot::HttpRequest &request) const
 {
     if (const auto refusal = refusalOf(request, kCommandRoute, gate_)) {
-        return *refusal;
+        return std::unexpected(*refusal);
     }
     const auto direction = parseSeekRequest(request.body);
     if (!direction) {
-        return requestErrorResponse(BodyRule::ByMember, direction.error());
+        return std::unexpected(
+            requestErrorResponse(BodyRule::ByMember, direction.error()));
     }
-    const auto khz = tuner_.seek(*direction);
-    if (!khz) {
-        return portFailureResponse(PortDomain::Tuner, khz.error());
+    return *direction;
+}
+
+// uses-cert: stamp GOLD A646-FC76-23F8-F50B
+std::optional<boot::HttpResponse> TunerSeekEndpoint::refusal(
+    const boot::HttpRequest &request) const
+{
+    const auto direction = directionOf(request);
+    if (!direction) {
+        return direction.error();
     }
-    return okResponse(serializeSeekResult(*khz));
+    return std::nullopt;
+}
+
+// uses-cert: stamp GOLD 5053-7D2F-D65D-1786
+boot::HttpResponse TunerSeekEndpoint::complete(
+    const boot::HttpRequest &request)
+{
+    const auto direction = directionOf(request);
+    if (!direction) {
+        return direction.error();
+    }
+    const auto reached = tuner_.seek(*direction, kSeekDeadline);
+    if (!reached) {
+        return portFailureResponse(PortDomain::Tuner, reached.error());
+    }
+    return okResponse(serializeSeekResult(*reached));
 }
 
 }  // namespace api

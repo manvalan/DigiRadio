@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D737-2DBA-54AD-9755
+// uses-cert: stamp-file GOLD 0DFE-5CF0-5B40-B71B
 /// @file
 /// Paths of the application API and the sizes of its route tables.
 #pragma once
@@ -85,8 +85,14 @@ constexpr char kAlarmsPath[] = "/api/alarms";
 /// Clock of the device, read and set.
 constexpr char kClockPath[] = "/api/clock";
 
-/// Rows of the tuner routes.
-constexpr std::size_t kTunerRouteCount = 5;
+/// Searches one station.
+constexpr char kTunerScanPath[] = "/api/tuner/scan";
+
+/// Lists the stations of a band.
+constexpr char kTunerFullScanPath[] = "/api/tuner/scan/full";
+
+/// Rows of the tuner routes answered on the server task.
+constexpr std::size_t kTunerRouteCount = 4;
 
 /// Rows of the audio routes.
 constexpr std::size_t kAudioRouteCount = 2;
@@ -107,7 +113,7 @@ constexpr std::size_t kSystemRouteCount = 7;
 constexpr std::size_t kTimerRouteCount = 6;
 
 /// Rows of the routes completed by the long worker.
-constexpr std::size_t kLongRouteCount = 1;
+constexpr std::size_t kLongRouteCount = 4;
 
 /// Rows answered on the server task.
 constexpr std::size_t kEndpointRouteCount =

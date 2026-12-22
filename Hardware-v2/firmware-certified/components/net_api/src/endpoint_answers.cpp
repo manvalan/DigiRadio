@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F87E-2626-D008-86CD
+// uses-cert: stamp-file GOLD 72B0-F1D3-E713-D012
 /// @file
 /// The HTTP answers the application endpoints share.
 
@@ -47,10 +47,12 @@ constexpr auto kFailureRows = std::to_array<FailureRow>({
      tokens::kBusy},
     {HttpStatus::ServiceUnavailable, HttpStatus::ServiceUnavailable,
      HttpStatus::ServiceUnavailable, tokens::kNotAvailable},
+    {HttpStatus::Conflict, HttpStatus::Conflict, HttpStatus::InternalError,
+     tokens::kTuneFailed},
 });
 
 static_assert(kFailureRows.size() ==
-                  static_cast<std::size_t>(PortFailure::NotAvailable) + 1,
+                  static_cast<std::size_t>(PortFailure::TuneFailed) + 1,
               "every port failure needs its row");
 
 /// The status of one row for the family of the port.
