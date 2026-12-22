@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BA67-8521-DF23-4309
+// uses-cert: stamp-file GOLD 61FB-64BF-7124-DA2A
 /// @file
 /// Construction of the boot path groups, in dependency order, and the start
 /// of the boot once every group exists.
@@ -409,15 +409,17 @@ void openI2cBus(BusSide& bus)
     }
 }
 
-/// Opens the bus, reads which checks the declared battery needs, runs the
-/// platform steps and registers their checks. A refused registration makes
-/// the peripheral summary fail; the boot goes on.
-// uses-cert: stamp GOLD 8495-36A8-7EEC-6868
+/// Opens the bus, loads the declared battery (an unreadable one stays No),
+/// runs the platform steps and registers their checks. A refused
+/// registration makes the peripheral summary fail; the boot goes on.
+// uses-cert: stamp GOLD A5C3-9DA0-EC41-85A4
 void runPlatformSteps(Board& board)
 {
     openI2cBus(board.base.platform.bus);
     Diagnostics& diagnostics = board.diagnostics;
-    const power::BatteryFitted fitted = board.services.power.fitment.fitted();
+    power_shell::NvsBatteryFitment& fitment = board.services.power.fitment;
+    static_cast<void>(fitment.load());
+    const power::BatteryFitted fitted = fitment.fitted();
     diagnostics.peripherals.start(fitted);
     diagnostics.platformSteps.run();
     diagnostics.power.emplace(fitted);
