@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6B0B-4F91-B1C9-6829
+// uses-cert: stamp-file GOLD 4758-0F9D-1080-C1B9
 /// @file
 /// Tests of the BOOT button: the pin is configured once with the pull-up,
 /// a low level is a press, and an unusable pin reads as released.
@@ -14,13 +14,13 @@ namespace {
 
 using boot::ButtonLevel;
 
-// uses-cert: stamp GOLD 98C2-E6EF-6EFA-E488
+// uses-cert: stamp GOLD 9445-A78F-1237-CF13
 TEST(IdfBootButton, ConfiguresTheBootPinOnce)
 {
     boot_shell_test::FakeEspGpioApi gpio;
     const boot_shell::IdfBootButton button{gpio};
     EXPECT_EQ(gpio.state.configureCalls, 1);
-    EXPECT_EQ(gpio.state.lastPin, boot::kBootButtonGpio);
+    EXPECT_EQ(gpio.state.lastPin, boot::kBootButtonGpio.value());
     EXPECT_TRUE(button.isUsable());
 }
 
