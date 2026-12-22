@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C5F7-845B-3648-9187
+// uses-cert: stamp-file GOLD 1B51-95D0-0AC8-8A26
 /// @file
 /// The one table of the store errors: reason and statuses.
 
@@ -43,16 +43,13 @@ static_assert(kStoreRows.size() ==
                       svc::StationListError::NotUnreadable) + 1,
               "every store error needs its row");
 
-/// The reason of a failed recall, in the order of PortFailure. The legacy
-/// firmware knows only that the tune failed, or the store.
+/// The reason of a failed recall, in the order of RecallFailure.
 constexpr auto kRecallReasons = std::to_array<std::string_view>(
-    {tokens::kTuneFailed, tokens::kTuneFailed, tokens::kTuneFailed,
-     tokens::kTuneFailed, tokens::kTuneFailed, tokens::kTuneFailed,
-     tokens::kStoreFailed});
+    {tokens::kTuneFailed, tokens::kStoreFailed});
 
 static_assert(kRecallReasons.size() ==
-                  static_cast<std::size_t>(PortFailure::StoreFailed) + 1,
-              "every port failure needs its reason");
+                  static_cast<std::size_t>(RecallFailure::StoreFailed) + 1,
+              "every recall failure needs its reason");
 
 }  // namespace
 
@@ -81,8 +78,8 @@ std::optional<boot::HttpResponse> stationListStop(
                               errorAnswer(tokens::kStationsUnreadable)};
 }
 
-// uses-cert: stamp GOLD 8CAA-9810-9876-6237
-boot::HttpResponse recallFailureResponse(PortFailure failure)
+// uses-cert: stamp GOLD 05D1-D758-3A69-456E
+boot::HttpResponse recallFailureResponse(RecallFailure failure)
 {
     const auto reason = kRecallReasons[static_cast<std::size_t>(failure)];
     return boot::HttpResponse{HttpStatus::InternalError, errorAnswer(reason)};

@@ -1,8 +1,11 @@
-// uses-cert: stamp-file GOLD 7F5E-8316-6DF6-698C
+// uses-cert: stamp-file GOLD 47B2-11C8-7428-04DB
 /// @file
 /// Host tests of the power rules of an OTA.
 
 #include <algorithm>
+#include <functional>
+#include <future>
+#include <thread>
 #include <optional>
 #include <string>
 #include <utility>
@@ -12,8 +15,10 @@
 
 #include "command_key_for_tests.hpp"
 #include "gate_rig.hpp"
+#include "person_command.hpp"
 #include "power/ota_power_guard.hpp"
 #include "power_chapter_test_constants.hpp"
+#include "power_test_constants.hpp"
 
 namespace {
 
@@ -63,17 +68,18 @@ private:
 };
 
 /// A guard over the fake radio and the fake power domain.
-// uses-cert: stamp GOLD 71D8-326C-AE37-AFE9
+// uses-cert: stamp GOLD 343D-D4D1-28E4-7A98
 struct GuardRig {
     /// Asks the gate to switch the analog domain on, as a person's command
     /// would.
-    // uses-cert: stamp GOLD E117-4B4E-5D98-8ED9
+    // uses-cert: stamp GOLD E0C6-A9F5-1497-E68E
     platform::PlatformStatus switchOn()
     {
         const auto command = platform::CommandAuthority::fromCommand(
             platform_test::CommandKeyForTests::make(),
             platform::CommandSource::Http);
-        return domain.gate.enableAnalog(command, kStartMs);
+        return domain.gate.enableAnalog(command, kStartMs)
+            .transform([](platform::PowerChange /*change*/) {});
     }
 
     /// True when the switch is driven low and every analog pin floats.
@@ -91,6 +97,72 @@ struct GuardRig {
     FakeRadioPower radio;
     platform_test::FakePowerDomain domain;
     power::OtaPowerGuard guard{{radio, domain.gate}};
+};
+
+/// Enable pin that lets another task act just before it is driven high.
+// uses-cert: stamp GOLD 24A2-75EF-F804-ECB9
+class HookedPin final : public platform::IGpioPin {
+public:
+    // uses-cert: stamp GOLD 4BD2-A44D-3C3D-1817
+    [[nodiscard]] platform::PlatformStatus setOutput(
+        std::uint8_t level) override
+    {
+        if (level != 0 && onRise) {
+            onRise();
+        }
+        return pin.setOutput(level);
+    }
+
+    // uses-cert: stamp GOLD 36D4-DF17-A3AD-2176
+    [[nodiscard]] platform::PlatformResult<std::uint8_t> readLevel()
+        const override
+    {
+        return pin.readLevel();
+    }
+
+    // uses-cert: stamp GOLD 44B5-C207-3BC6-8C79
+    [[nodiscard]] platform::PlatformStatus releaseToHighZ() override
+    {
+        return pin.releaseToHighZ();
+    }
+
+    /// The pin itself, to read its state.
+    FakeGpioPin pin;
+    /// Runs as the pin is about to go high.
+    std::function<void()> onRise;
+};
+
+/// A guard over a gate whose enable line can be interrupted.
+// uses-cert: stamp GOLD B26B-33C4-9EFB-408A
+struct HookedRig {
+    FakeRadioPower radio;
+    HookedPin enable;
+    platform::PowerRails rails{enable};
+    platform_test::FakeAnalogPins analog;
+    platform::AnalogGate gate{rails, analog.list};
+    power::OtaPowerGuard guard{{radio, gate}};
+};
+
+/// Begins an OTA on a second task in the middle of the next power-on, and
+/// tells whether it could finish before that power-on did.
+// uses-cert: stamp GOLD 225D-4BFA-EDBF-ABD7
+struct SlippingOta {
+    // uses-cert: stamp GOLD 51FD-972D-1112-0864
+    explicit SlippingOta(HookedRig& rig)
+    {
+        rig.enable.onRise = [this, &rig] {
+            task = std::thread{[this, &rig] {
+                EXPECT_TRUE(rig.guard.begin().has_value());
+                done.set_value();
+            }};
+            slipped = done.get_future().wait_for(power_test::kSlipWindow) ==
+                      std::future_status::ready;
+        };
+    }
+
+    std::promise<void> done;
+    std::thread task;
+    bool slipped{false};
 };
 
 }  // namespace
@@ -222,4 +294,38 @@ TEST(OtaPowerGuard, RefusesASecondBegin)
     ASSERT_TRUE(rig.guard.begin().has_value());
     EXPECT_EQ(rig.guard.begin().error(), PlatformError::BadArgument);
     EXPECT_EQ(rig.radio.calls(), Calls{"reduced"});
+}
+
+// uses-cert: stamp GOLD C297-FBA3-82B4-01A2
+TEST(OtaPowerGuard, BeginCannotSlipInsideAPowerOn)
+{
+    HookedRig rig;
+    SlippingOta ota{rig};
+
+    EXPECT_TRUE(rig.gate
+                    .enableAnalog(power_test::command(), kStartMs)
+                    .has_value());
+    ota.task.join();
+
+    EXPECT_FALSE(ota.slipped);
+    EXPECT_FALSE(rig.rails.analogEnabled());
+    EXPECT_EQ(rig.enable.pin.outputLevel(), 0);
+}
+
+// The thread sanitizer build turns a data race here into a failure.
+// uses-cert: stamp GOLD 3608-DA32-016A-4746
+TEST(OtaPowerGuard, CommandsFromAnotherTaskNeverPowerDuringAnOta)
+{
+    GuardRig rig;
+    std::thread commands{[&rig] {
+        for (std::uint32_t i = 0; i < platform_test::kConcurrentCycles; ++i) {
+            (void)rig.switchOn();
+        }
+    }};
+    for (std::uint32_t i = 0; i < platform_test::kConcurrentCycles; ++i) {
+        ASSERT_TRUE(rig.guard.begin().has_value());
+        EXPECT_TRUE(rig.analogIsOff());
+        ASSERT_TRUE(rig.guard.failed(kStartMs).has_value());
+    }
+    commands.join();
 }

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B879-E593-7678-3BD1
+// uses-cert: stamp-file GOLD DC92-7051-A413-D1F9
 /// @file
 /// Loopback probe of the health route: one GET, one verdict.
 
@@ -13,11 +13,11 @@ namespace boot_shell {
 // uses-cert: stamp GOLD B4A6-954F-DA57-8615
 HealthProbe::HealthProbe(const IEspHttpApi& http) noexcept : http_(http) {}
 
-// uses-cert: stamp GOLD 37DB-FE14-CEA4-B07C
+// uses-cert: stamp GOLD 4739-5D99-2C54-D387
 boot::CheckResult HealthProbe::probe() const
 {
-    const auto status = http_.requestStatus(boot::kHttpPort,
-                                            boot::kHealthPath);
+    const auto status = http_.requestStatus(
+        boot::kHttpPort.value().value(), boot::kHealthPath);
     if (status.has_value() && *status == boot::kHttpStatusOk) {
         return boot::CheckResult::Passed;
     }

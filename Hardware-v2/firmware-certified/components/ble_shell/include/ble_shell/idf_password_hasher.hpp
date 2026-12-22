@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4ECA-CBD0-88AD-4C94
+// uses-cert: stamp-file GOLD 1D7A-7C37-8488-F5ED
 /// @file
 /// ESP-IDF implementation of the password hasher: PBKDF2-HMAC-SHA256 through
 /// the PSA API of mbedtls 4. Compiled for the target only.
@@ -12,20 +12,21 @@
 #include "ble_maint/ble_constants.hpp"
 #include "ble_maint/maintenance_password.hpp"
 #include "ble_maint/password_hasher.hpp"
+#include "ble_maint/pbkdf2_iterations.hpp"
 
 namespace ble_shell {
 
-/// Derives the hash with kPbkdf2Iterations. One call, no decision.
-// uses-cert: stamp GOLD F99E-149C-F12B-8672
+/// Derives the hash with the iterations it is given. One call, no decision.
+// uses-cert: stamp GOLD 4472-A2E6-0A60-54D6
 class IdfPasswordHasher final : public ble_maint::IPasswordHasher {
 public:
-    /// PBKDF2-HMAC-SHA256 of the password with the salt.
+    /// PBKDF2-HMAC-SHA256 of the password with the salt and the iterations.
     [[nodiscard]] std::expected<
         std::array<std::uint8_t, ble_maint::kPasswordHashBytes>,
         ble_maint::HashError>
     derive(const ble_maint::MaintenancePassword& password,
-           std::span<const std::uint8_t, ble_maint::kHashSaltBytes> salt)
-        const override;
+           std::span<const std::uint8_t, ble_maint::kHashSaltBytes> salt,
+           ble_maint::Pbkdf2Iterations iterations) const override;
 };
 
 }  // namespace ble_shell

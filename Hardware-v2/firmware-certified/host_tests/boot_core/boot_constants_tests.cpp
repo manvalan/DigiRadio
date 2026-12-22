@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B391-0FAF-0F0A-DF74
+// uses-cert: stamp-file GOLD EAB3-BD5E-C793-3356
 /// @file
 /// Host tests of the relations between the boot constants.
 
@@ -44,10 +44,11 @@ TEST(BootConstants, StabilityWindowsAreTheApprovedTenMinutes)
               boot::kApprovedStabilityWindow);
 }
 
-// uses-cert: stamp GOLD 65E3-4165-B969-77B3
+// uses-cert: stamp GOLD 1DDA-DC38-1A2C-FDB5
 TEST(SafeMarkerConstants, TheScanCoversTheWholeSlot)
 {
-    EXPECT_EQ(boot::kScanLimitBytes, boot::kOtaSlotCapacityBytes);
+    EXPECT_EQ(boot::kScanLimitBytes,
+              static_cast<std::size_t>(boot::kOtaSlotCapacityBytes.value()));
 }
 
 // uses-cert: stamp GOLD CA33-1BD8-0AAC-9D3E

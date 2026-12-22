@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2C36-A508-C553-9480
+// uses-cert: stamp-file GOLD 83C4-0DD9-E3C4-6981
 /// @file
 /// The I2S link state machine.
 #include "aio/i2s_link.hpp"
@@ -7,7 +7,7 @@
 
 namespace aio {
 
-// uses-cert: stamp GOLD BDE6-C471-5C0C-20EC
+// uses-cert: stamp GOLD BF8A-B303-CF1A-0B80
 I2sStatus I2sLink::start()
 {
     if (!conditions_.optionEnabled()) {
@@ -22,7 +22,7 @@ I2sStatus I2sLink::start()
     return openChannel();
 }
 
-// uses-cert: stamp GOLD 9691-9039-1F3D-3363
+// uses-cert: stamp GOLD 198C-CCB1-EF42-5812
 I2sStatus I2sLink::openChannel()
 {
     if (api_.open(config_)) {
@@ -36,7 +36,7 @@ I2sStatus I2sLink::openChannel()
     return std::unexpected(I2sError::OpenFailed);
 }
 
-// uses-cert: stamp GOLD DFB8-5653-DB18-7AC8
+// uses-cert: stamp GOLD 65A2-8F92-90EB-72AD
 I2sStatus I2sLink::disable()
 {
     closeIfOpen();
@@ -48,7 +48,7 @@ I2sStatus I2sLink::disable()
     return std::unexpected(I2sError::Disabled);
 }
 
-// uses-cert: stamp GOLD 8CC6-D424-4C30-4E26
+// uses-cert: stamp GOLD 8332-C9EE-B953-0FE7
 void I2sLink::closeIfOpen()
 {
     if (state_ == I2sLinkState::Open) {
@@ -56,7 +56,7 @@ void I2sLink::closeIfOpen()
     }
 }
 
-// uses-cert: stamp GOLD C9D5-F302-AA3E-4929
+// uses-cert: stamp GOLD FD13-024C-B1F1-E0F6
 I2sStatus I2sLink::parkPins()
 {
     I2sStatus outcome{};
@@ -68,7 +68,7 @@ I2sStatus I2sLink::parkPins()
     return outcome;
 }
 
-// uses-cert: stamp GOLD C477-C012-C6CE-44EC
+// uses-cert: stamp GOLD 3F12-37A9-55E4-7FC1
 I2sStatus I2sLink::stop()
 {
     closeIfOpen();
@@ -76,22 +76,22 @@ I2sStatus I2sLink::stop()
     return parkPins();
 }
 
-// uses-cert: stamp GOLD 07A1-2360-BB54-1772
-I2sResult<std::size_t> I2sLink::write(std::span<const std::int32_t> samples)
+// uses-cert: stamp GOLD A658-CC91-E1A8-E091
+I2sResult<FrameCount> I2sLink::write(std::span<const PcmFrame> frames)
 {
     if (state_ != I2sLinkState::Open) {
         return std::unexpected(I2sError::NotOpen);
     }
-    return api_.write(samples, kI2sIoTimeoutMs);
+    return api_.write(frames, kI2sIoTimeout);
 }
 
-// uses-cert: stamp GOLD 1982-0DFB-4ADD-CC7B
-I2sResult<std::size_t> I2sLink::read(std::span<std::int32_t> buffer)
+// uses-cert: stamp GOLD 1EC7-FE47-3EE9-E93A
+I2sResult<FrameCount> I2sLink::read(std::span<PcmFrame> buffer)
 {
     if (state_ != I2sLinkState::Open) {
         return std::unexpected(I2sError::NotOpen);
     }
-    return api_.read(buffer, kI2sIoTimeoutMs);
+    return api_.read(buffer, kI2sIoTimeout);
 }
 
 }  // namespace aio
