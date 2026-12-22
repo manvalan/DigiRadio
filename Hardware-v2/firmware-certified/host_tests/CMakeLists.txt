@@ -1568,3 +1568,9 @@ add_executable(group_health_section_tests
 target_link_libraries(group_health_section_tests PRIVATE net_api
   GTest::gtest_main)
 add_test(NAME group_health_section_tests COMMAND group_health_section_tests)
+
+# ---- boot_core: list of periodic works (10.9-N1) ----
+add_executable(periodic_list_tests boot_core/periodic_list_tests.cpp)
+target_link_libraries(periodic_list_tests PRIVATE boot_core
+  GTest::gtest_main)
+add_test(NAME periodic_list_tests COMMAND periodic_list_tests)
