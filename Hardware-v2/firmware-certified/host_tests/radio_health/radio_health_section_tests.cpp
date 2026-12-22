@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FE05-D587-FAEA-6E6E
+// uses-cert: stamp-file GOLD 61FA-B39F-E959-D665
 /// @file
 /// Host tests of the "radio" section of the health card.
 
@@ -17,26 +17,29 @@
 namespace {
 
 /// A powered radio whose FM firmware runs.
-// uses-cert: stamp GOLD 2603-CBA7-CF98-5949
+// uses-cert: stamp GOLD 64F5-2AE0-C6EC-8ABC
 radio::RadioHealth bootedFmRadio()
 {
     radio::RadioHealth health{};
-    health.analog = true;
-    health.chip = radio::RadioBoot{radio::RadioBand::Fm, true,
-                                   radio_test::kSampleBootMs};
+    health.analog = radio::AnalogSupply::On;
+    health.chip = radio::RadioBoot{radio::Band::Fm, radio::ChipRun::Booted,
+                                   radio_test::kSampleBootTime};
     return health;
 }
 
 /// A DAB measure with every number at the widest text it can have.
-// uses-cert: stamp GOLD C1F8-1A4F-9126-AC05
+// uses-cert: stamp GOLD 3DC9-E12C-6B14-2ACE
 radio::DabSignal widestDab()
 {
     using Level = std::numeric_limits<std::int8_t>;
     using Byte = std::numeric_limits<std::uint8_t>;
     using Count = std::numeric_limits<std::uint16_t>;
     return radio::DabSignal{
-        .levels = {Level::min(), Level::min(), Byte::max()},
-        .fic = {Byte::max(), Count::max(), true},
+        .levels = {Level::min(),
+                   core::Level<core::dB>{Level::min()},
+                   core::Level<core::dB>{Byte::max()}},
+        .fic = {core::Ratio<core::percent>{Byte::max()}, Count::max(),
+                true},
         .lock = {true, true, radio_test::kSampleDabIndex}};
 }
 
@@ -48,14 +51,14 @@ TEST(RadioHealthSection, isTheRadioMember)
     EXPECT_EQ(section.name().text(), "radio");
 }
 
-// uses-cert: stamp GOLD EF6A-1F4A-C644-4C1F
+// uses-cert: stamp GOLD FB77-A523-FE45-A029
 TEST(RadioHealthSection, rendersARadioThatIsNotBooted)
 {
     radio_test::FakeRadioHealthSource radio;
     const radio_health::RadioHealthSection section(radio);
     EXPECT_EQ(boot_test::textOf(section.renderValue()),
               R"({"analog":false})");
-    radio.value.analog = true;
+    radio.value.analog = radio::AnalogSupply::On;
     EXPECT_EQ(boot_test::textOf(section.renderValue()),
               R"({"analog":true,"band":"none","booted":false,"boot_ms":0})");
 }
@@ -70,11 +73,11 @@ TEST(RadioHealthSection, rendersABootedRadio)
               R"({"analog":true,"band":"fm","booted":true,"boot_ms":260})");
 }
 
-// uses-cert: stamp GOLD C0DB-52FD-1644-C6B4
+// uses-cert: stamp GOLD 0322-7193-76FE-351C
 TEST(RadioHealthSection, rendersTheErrorOfTheRadio)
 {
     radio_test::FakeRadioHealthSource radio;
-    radio.value.analog = true;
+    radio.value.analog = radio::AnalogSupply::On;
     radio.value.lastError = radio::RadioError::ImageCorrupt;
     const radio_health::RadioHealthSection section(radio);
     EXPECT_EQ(boot_test::textOf(section.renderValue()),
@@ -95,14 +98,14 @@ TEST(RadioHealthSection, isWrittenInTheCard)
     EXPECT_NE(card.find(R"("radio":{"analog":false})"), std::string::npos);
 }
 
-// uses-cert: stamp GOLD E80B-1571-C0BC-5F33
+// uses-cert: stamp GOLD 0F45-CA26-9C02-F312
 TEST(RadioHealthSection, fitsTheLimitAtItsLongest)
 {
     radio_test::FakeRadioHealthSource radio;
     radio.value = bootedFmRadio();
-    radio.value.chip.band = radio::RadioBand::Dab;
-    radio.value.chip.durationMs =
-        std::numeric_limits<std::uint32_t>::max();
+    radio.value.chip.band = radio::Band::Dab;
+    radio.value.chip.duration = core::Delay<core::ms>{
+        std::numeric_limits<std::uint32_t>::max()};
     radio.value.dab = widestDab();
     radio.value.lastError = radio::RadioError::CommandRejected;
     const radio_health::RadioHealthSection section(radio);

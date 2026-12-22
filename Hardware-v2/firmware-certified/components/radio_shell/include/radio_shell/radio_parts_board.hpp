@@ -1,8 +1,9 @@
-// uses-cert: stamp-file GOLD 3B1E-B71E-2C0C-A5C4
+// uses-cert: stamp-file GOLD B824-1A53-B2C4-2478
 /// @file
 /// The groups a RadioStack is made of.
 #pragma once
 
+#include "core/monotonic_clock.hpp"
 #include "boot/heartbeat_monitor.hpp"
 #include "boot/run_condition.hpp"
 #include "boot_shell/esp_clock_api.hpp"
@@ -13,6 +14,7 @@
 #include "radio/analog_window.hpp"
 #include "radio/beating_delay.hpp"
 #include "radio/boot_loader.hpp"
+#include "radio/crystal_settings.hpp"
 #include "radio/cts_waiter.hpp"
 #include "radio/gated_reset_pin.hpp"
 #include "radio/gated_spi_device.hpp"
@@ -24,11 +26,13 @@
 #include "radio/smode_reset_pin.hpp"
 #include "radio/stc_waiter.hpp"
 #include "radio/store_images.hpp"
+#include "radio/xtal_stores.hpp"
+#include "radio_api/calibration_control_adapter.hpp"
 #include "radio_api/tuner_control_adapter.hpp"
 #include "radio_shell/epoch_spi_device.hpp"
 #include "radio_shell/flash_chip_api.hpp"
 #include "radio_shell/heartbeat_alive.hpp"
-#include "radio_shell/radio_clock.hpp"
+#include "boot_shell/clock_adapter.hpp"
 #include "radio_shell/radio_delay.hpp"
 #include "radio_shell/radio_mailbox.hpp"
 #include "radio_shell/radio_signals.hpp"
@@ -38,10 +42,19 @@
 
 namespace radio_shell {
 
+/// The records of the crystal. Both must outlive the stack.
+// uses-cert: stamp GOLD 6E34-6294-7121-94ED
+struct CrystalSeams {
+    /// Record of a calibration.
+    radio::IXtalStore& store;
+    /// Legacy record of the EEPROM U1, read once when the stack is built.
+    const radio::ILegacyXtalRecord& legacy;
+};
+
 /// What the stack takes from the board: the lines of the chip, the state of
-/// the analog side that gates them and the image store. The stack creates
-/// none of them; all must outlive it.
-// uses-cert: stamp GOLD FDA9-8B2F-0AF3-42E5
+/// the analog side that gates them, the image store and the crystal records.
+/// The stack creates none of them; all must outlive it.
+// uses-cert: stamp GOLD 3781-B6C7-7E88-422A
 struct RadioBoardSeams {
     /// Analog side: on only while the lines below may be used.
     const radio::IAnalogState& analog;
@@ -55,6 +68,8 @@ struct RadioBoardSeams {
     IReopenableSpi& spi;
     /// Main flash, which holds the image store.
     const IFlashChipApi& flash;
+    /// Records of the crystal.
+    CrystalSeams crystal;
 };
 
 /// Time and tasks. All must outlive the stack.
@@ -95,13 +110,13 @@ struct RadioLines {
 };
 
 /// Clock, pauses and sign of life of the radio.
-// uses-cert: stamp GOLD 83DA-550E-D1AE-77F3
+// uses-cert: stamp GOLD 9D68-1AFC-09F2-71FE
 struct RadioPace {
     /// Over the timer and the ticks.
     explicit RadioPace(const RadioSystemSeams& system);
 
     /// Uptime on 64 bits.
-    RadioClock clock;
+    boot_shell::ClockAdapter clock;
     /// Pause in ticks.
     RadioDelay delay;
     /// Heartbeat of the task.
@@ -111,11 +126,11 @@ struct RadioPace {
 };
 
 /// The image store and the boot of the chip.
-// uses-cert: stamp GOLD DAD0-DC79-6325-3E14
+// uses-cert: stamp GOLD 5F85-1908-AED3-3B89
 struct RadioChip {
     /// Over the gated lines.
     RadioChip(const RadioBoardSeams& board, RadioLines& lines,
-              RadioPace& pace);
+              RadioPace& pace, const radio::CrystalSettings& crystal);
 
     /// Image store.
     StoreFlashReader flash;
@@ -134,7 +149,7 @@ struct RadioChip {
 };
 
 /// What the other tasks reach the radio through, and its own loop.
-// uses-cert: stamp GOLD 64F6-97AE-E619-76D9
+// uses-cert: stamp GOLD 31D1-561D-8347-764A
 struct RadioFront {
     /// Over the service.
     RadioFront(radio::RadioService& service, RadioPace& pace,
@@ -146,6 +161,8 @@ struct RadioFront {
     RadioMailbox mailbox;
     /// Tuner port of the HTTP layer.
     radio_api::TunerControlAdapter tuner;
+    /// Calibration port of the HTTP layer.
+    radio_api::CalibrationControlAdapter calibration;
     /// Loop of the task.
     RadioTask task;
 };

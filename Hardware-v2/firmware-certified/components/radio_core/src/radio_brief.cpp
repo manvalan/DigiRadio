@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9333-6757-F81C-8C6E
+// uses-cert: stamp-file GOLD 595C-E0BB-6876-9831
 /// @file
 /// The letter of a health.
 
@@ -6,19 +6,19 @@
 
 namespace radio {
 
-// uses-cert: stamp GOLD 01EE-CFCE-8B58-513D
+// uses-cert: stamp GOLD D798-2FCD-D7D2-39A8
 RadioBrief briefOf(const RadioHealth& health) noexcept
 {
-    if (!health.analog) {
+    if (health.analog != AnalogSupply::On) {
         return RadioBrief::Off;
     }
     if (health.lastError.has_value()) {
         return RadioBrief::Error;
     }
-    if (!health.chip.booted) {
+    if (health.chip.run != ChipRun::Booted) {
         return RadioBrief::Idle;
     }
-    return health.chip.band == RadioBand::Fm ? RadioBrief::Fm
+    return health.chip.band == Band::Fm ? RadioBrief::Fm
                                              : RadioBrief::Dab;
 }
 

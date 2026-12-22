@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7D69-41CA-F671-F707
+// uses-cert: stamp-file GOLD 06E1-49C4-05A6-EBB6
 /// @file
 /// Host tests of the order of the boot: reset, commands, waits.
 
@@ -7,6 +7,7 @@
 #include <gtest/gtest.h>
 
 #include "boot_rig.hpp"
+#include "xtal_record_values.hpp"
 
 namespace {
 
@@ -76,6 +77,18 @@ TEST(BootSequence, PowersUpWithTheBoardCrystal)
                                    radio_test::kBootPowerUpBytes));
 }
 
+/// A value that changes reaches the chip at the next boot.
+// uses-cert: stamp GOLD 4657-D949-1915-CCC0
+TEST(BootSequence, AsksTheSourceAtEveryBoot)
+{
+    radio_test::LoaderRig rig;
+    rig.bench.chip.script().image = radio_test::kRunsDab;
+    rig.source.params = radio_test::kRecordParams;
+    ASSERT_TRUE(rig.loader.boot(radio::Band::Dab).has_value());
+    EXPECT_TRUE(std::ranges::equal(rig.bench.chip.powerUpSent(),
+                                   radio_test::kRecalibratedBytes));
+}
+
 /// Patch first, then the application of the band.
 // uses-cert: stamp GOLD 2C62-02AC-A737-F054
 TEST(BootSequence, LoadsTheApplicationOfTheBand)
@@ -91,35 +104,37 @@ TEST(BootSequence, LoadsTheApplicationOfTheBand)
 }
 
 /// The chip of a slow boot becomes ready within the CTS limit.
-// uses-cert: stamp GOLD CF3F-EAB1-65EC-EF50
+// uses-cert: stamp GOLD 60E5-2B5C-6B9E-5FFC
 TEST(BootSequence, WaitsForASlowBoot)
 {
     radio_test::LoaderRig rig;
     rig.bench.chip.script().bootMs = radio_test::kSlowBootMs;
     ASSERT_TRUE(rig.loader.boot(radio::Band::Fm).has_value());
-    EXPECT_GE(rig.loader.report().durationMs, radio_test::kSlowBootMs);
+    EXPECT_GE(rig.loader.report().duration.value(),
+              radio_test::kSlowBootMs);
 }
 
 /// Part information is read and kept.
-// uses-cert: stamp GOLD 024E-17F7-4740-D5E4
+// uses-cert: stamp GOLD 2FEE-99C1-BFE2-902C
 TEST(BootSequence, KeepsThePartInfo)
 {
     radio_test::LoaderRig rig;
     ASSERT_TRUE(rig.loader.boot(radio::Band::Fm).has_value());
     const auto& info = rig.loader.report().partInfo;
     ASSERT_TRUE(info.has_value());
-    EXPECT_EQ(info->chipRevision, radio_test::kChipRevision);
-    EXPECT_EQ(info->romId, radio_test::kRomId);
-    EXPECT_EQ(info->part, radio_test::kPartNumber);
+    EXPECT_EQ(info->chipRevision.value(), radio_test::kChipRevision);
+    EXPECT_EQ(info->romId.value(), radio_test::kRomId);
+    EXPECT_EQ(info->part.value(), radio_test::kPartNumber);
 }
 
 /// The duration is the time the clock moved.
-// uses-cert: stamp GOLD 06F8-EC7D-A468-AC4F
+// uses-cert: stamp GOLD AB41-108F-C9CA-9F7A
 TEST(BootSequence, ReportsTheDuration)
 {
     radio_test::LoaderRig rig;
     ASSERT_TRUE(rig.loader.boot(radio::Band::Fm).has_value());
-    EXPECT_EQ(rig.loader.report().durationMs, rig.bench.time.nowMs());
+    EXPECT_EQ(rig.loader.report().duration,
+              rig.bench.time.now().fromOrigin());
 }
 
 /// The ROM patch goes in pieces of 124 bytes, as the legacy firmware sends

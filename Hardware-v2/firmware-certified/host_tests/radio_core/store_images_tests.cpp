@@ -1,9 +1,10 @@
-// uses-cert: stamp-file GOLD 1A25-E835-37D7-8485
+// uses-cert: stamp-file GOLD 4FF7-D907-A205-0803
 /// @file
 /// Host tests of the images of the store.
 
 #include <gtest/gtest.h>
 
+#include "store_test_values.hpp"
 #include "fake_flash_reader.hpp"
 #include "radio/image_verifier.hpp"
 #include "radio/store_images.hpp"
@@ -21,15 +22,18 @@ radio::RadioStatus check(const radio::IImageSource& image)
 }  // namespace
 
 /// Each band gets its own image of the store.
-// uses-cert: stamp GOLD 3EB9-DAF2-F407-C934
+// uses-cert: stamp GOLD 5176-A1A4-0AFF-80BE
 TEST(StoreImages, GivesTheImagesOfTheHeader)
 {
     const radio_test::FakeFlashReader flash;
     const radio::StoreImages store(flash);
     const radio::BootImages images = store.images();
-    EXPECT_EQ(images.patch.size(), radio_test::kImageSizes[0]);
-    EXPECT_EQ(images.dab.size(), radio_test::kImageSizes[1]);
-    EXPECT_EQ(images.fm.size(), radio_test::kImageSizes[2]);
+    EXPECT_EQ(images.patch.size(),
+              radio_test::sizeOf(radio_test::kImageSizes[0]));
+    EXPECT_EQ(images.dab.size(),
+              radio_test::sizeOf(radio_test::kImageSizes[1]));
+    EXPECT_EQ(images.fm.size(),
+              radio_test::sizeOf(radio_test::kImageSizes[2]));
     EXPECT_TRUE(check(images.patch).has_value());
     EXPECT_TRUE(check(images.fm).has_value());
     EXPECT_TRUE(check(images.dab).has_value());

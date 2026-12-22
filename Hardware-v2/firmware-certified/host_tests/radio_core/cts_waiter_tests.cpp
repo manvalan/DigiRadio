@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD EBC5-A797-04B2-624A
+// uses-cert: stamp-file GOLD 610A-632D-8C1E-7486
 /// @file
 /// Host tests of the wait for the clear-to-send flag of the Si4684.
 
@@ -34,12 +34,12 @@ struct IntbRig {
 }  // namespace
 
 /// A chip ready at once costs one read of lead-in and status, all zeros out.
-// uses-cert: stamp GOLD 21BC-CFE9-B67D-3A6F
+// uses-cert: stamp GOLD 9ED7-66AC-8846-D290
 TEST(CtsWaiter, ReadyAtFirstPoll)
 {
     Rig rig;
     rig.spi.addReply(radio_test::kReadyReply);
-    EXPECT_TRUE(rig.waiter.wait(radio::kCtsTimeoutMs).has_value());
+    EXPECT_TRUE(rig.waiter.wait(radio::kCtsTimeout).has_value());
     ASSERT_EQ(rig.spi.transfers().size(), 1);
     EXPECT_TRUE(std::ranges::equal(rig.spi.transfers()[0].out,
                                    radio_test::kPollBytes));
@@ -47,25 +47,26 @@ TEST(CtsWaiter, ReadyAtFirstPoll)
 }
 
 /// A busy chip is polled once per period until it is ready.
-// uses-cert: stamp GOLD D5CE-99DE-1E7C-9CE4
+// uses-cert: stamp GOLD 55FA-B623-15E0-5235
 TEST(CtsWaiter, ReadyAfterSomePolls)
 {
     Rig rig;
     rig.spi.addReply(radio_test::kBusyReply, radio_test::kBusyPolls);
     rig.spi.addReply(radio_test::kReadyReply);
-    EXPECT_TRUE(rig.waiter.wait(radio::kCtsTimeoutMs).has_value());
+    EXPECT_TRUE(rig.waiter.wait(radio::kCtsTimeout).has_value());
     EXPECT_EQ(rig.spi.transfers().size(), radio_test::kBusyPolls + 1);
     EXPECT_EQ(rig.time.nowMs(),
-              radio_test::kBusyPolls * radio::kCtsPollPeriodMs);
+              radio_test::kBusyPolls * radio::kCtsPollPeriod.value());
 }
 
 /// The last poll falls on the limit and none after it.
-// uses-cert: stamp GOLD 0235-A1EB-203C-1F2E
+// uses-cert: stamp GOLD 594E-A1DD-BB4F-C320
 TEST(CtsWaiter, TimeoutIsExact)
 {
     Rig rig;
     rig.spi.addReply(radio_test::kBusyReply);
-    const auto result = rig.waiter.wait(radio_test::kOddTimeoutMs);
+    const auto result = rig.waiter.wait(core::Delay<core::ms>{
+        radio_test::kOddTimeoutMs});
     ASSERT_FALSE(result.has_value());
     EXPECT_EQ(result.error(), radio::RadioError::Timeout);
     EXPECT_EQ(rig.spi.transfers().back().atMs, radio_test::kOddTimeoutMs);
@@ -74,40 +75,41 @@ TEST(CtsWaiter, TimeoutIsExact)
 }
 
 /// A wait that overruns the limit is not followed by a poll.
-// uses-cert: stamp GOLD BF25-57DF-93C3-95E6
+// uses-cert: stamp GOLD 6E4B-94E2-7984-72EF
 TEST(CtsWaiter, NoPollAfterALateWakeUp)
 {
     Rig rig;
     rig.spi.addReply(radio_test::kBusyReply);
     rig.time.oversleepBy(radio_test::kOddTimeoutMs);
-    const auto result = rig.waiter.wait(radio_test::kOddTimeoutMs);
+    const auto result = rig.waiter.wait(core::Delay<core::ms>{
+        radio_test::kOddTimeoutMs});
     ASSERT_FALSE(result.has_value());
     EXPECT_EQ(result.error(), radio::RadioError::Timeout);
     EXPECT_EQ(rig.spi.transfers().size(), 1);
 }
 
 /// The default limits are the ones of the task.
-// uses-cert: stamp GOLD CF93-EDAF-B191-E135
+// uses-cert: stamp GOLD 2B17-57CD-AD36-A84D
 TEST(CtsWaiter, DefaultLimits)
 {
-    EXPECT_EQ(radio::kCtsTimeoutMs, radio_test::kExpectedCtsTimeoutMs);
-    EXPECT_EQ(radio::kBootTimeoutMs, radio_test::kExpectedBootTimeoutMs);
+    EXPECT_EQ(radio::kCtsTimeout.value(), radio_test::kExpectedCtsTimeoutMs);
+    EXPECT_EQ(radio::kBootTimeout.value(), radio_test::kExpectedBootTimeoutMs);
 }
 
 /// Three mute reads in a row give ChipMute, long before the timeout.
-// uses-cert: stamp GOLD 1837-78E7-FACF-BB39
+// uses-cert: stamp GOLD 909A-CC06-6A63-DAF7
 TEST(CtsWaiter, MuteChipFailsAfterThreeReads)
 {
     Rig rig;
     rig.spi.addReply(radio_test::kMuteReply);
-    const auto result = rig.waiter.wait(radio::kCtsTimeoutMs);
+    const auto result = rig.waiter.wait(radio::kCtsTimeout);
     ASSERT_FALSE(result.has_value());
     EXPECT_EQ(result.error(), radio::RadioError::ChipMute);
     EXPECT_EQ(rig.spi.transfers().size(), radio_test::kExpectedMuteReads);
 }
 
 /// A real status between mute reads starts the count again.
-// uses-cert: stamp GOLD 04B1-B325-862B-CB0F
+// uses-cert: stamp GOLD 80D7-DFA5-9C07-896F
 TEST(CtsWaiter, InterruptedMuteReadsDoNotAddUp)
 {
     Rig rig;
@@ -115,79 +117,80 @@ TEST(CtsWaiter, InterruptedMuteReadsDoNotAddUp)
     rig.spi.addReply(radio_test::kBusyReply);
     rig.spi.addReply(radio_test::kMuteReply, 2);
     rig.spi.addReply(radio_test::kReadyReply);
-    EXPECT_TRUE(rig.waiter.wait(radio::kCtsTimeoutMs).has_value());
+    EXPECT_TRUE(rig.waiter.wait(radio::kCtsTimeout).has_value());
 }
 
 /// CTS with ERR_CMD ends the wait with CommandRejected.
-// uses-cert: stamp GOLD 9C54-B036-6E01-D27F
+// uses-cert: stamp GOLD 6FCA-4DE5-9C1D-67A4
 TEST(CtsWaiter, ErrCmdIsRejected)
 {
     Rig rig;
     rig.spi.addReply(radio_test::kRejectedReply);
-    const auto result = rig.waiter.wait(radio::kCtsTimeoutMs);
+    const auto result = rig.waiter.wait(radio::kCtsTimeout);
     ASSERT_FALSE(result.has_value());
     EXPECT_EQ(result.error(), radio::RadioError::CommandRejected);
     EXPECT_EQ(rig.spi.transfers().size(), 1);
 }
 
 /// A failed transfer ends the wait at once.
-// uses-cert: stamp GOLD 2100-8456-FB77-7479
+// uses-cert: stamp GOLD AB98-C364-27EE-FDFF
 TEST(CtsWaiter, BrokenBusIsBusError)
 {
     Rig rig;
     rig.spi.breakBus();
-    const auto result = rig.waiter.wait(radio::kCtsTimeoutMs);
+    const auto result = rig.waiter.wait(radio::kCtsTimeout);
     ASSERT_FALSE(result.has_value());
     EXPECT_EQ(result.error(), radio::RadioError::Bus);
     EXPECT_EQ(rig.spi.transfers().size(), 1);
 }
 
 /// INTB low makes the next poll immediate, every other time.
-// uses-cert: stamp GOLD 7891-6A4B-5AB5-2A81
+// uses-cert: stamp GOLD A445-B86B-4463-BB1E
 TEST(CtsWaiter, IntbLowShortensTheWait)
 {
     IntbRig rig;
     rig.intb.setInputLevel(radio_test::kIntbLow);
     rig.spi.addReply(radio_test::kBusyReply, radio_test::kBusyPolls);
     rig.spi.addReply(radio_test::kReadyReply);
-    EXPECT_TRUE(rig.waiter.wait(radio::kCtsTimeoutMs).has_value());
-    EXPECT_EQ(rig.time.nowMs(), radio::kCtsPollPeriodMs);
+    EXPECT_TRUE(rig.waiter.wait(radio::kCtsTimeout).has_value());
+    EXPECT_EQ(rig.time.nowMs(), radio::kCtsPollPeriod.value());
 }
 
 /// INTB high keeps the normal period.
-// uses-cert: stamp GOLD CF49-25EB-4912-B3D4
+// uses-cert: stamp GOLD D885-2DAE-3954-481D
 TEST(CtsWaiter, IntbHighKeepsThePeriod)
 {
     IntbRig rig;
     rig.intb.setInputLevel(radio_test::kIntbHigh);
     rig.spi.addReply(radio_test::kBusyReply, radio_test::kBusyPolls);
     rig.spi.addReply(radio_test::kReadyReply);
-    EXPECT_TRUE(rig.waiter.wait(radio::kCtsTimeoutMs).has_value());
+    EXPECT_TRUE(rig.waiter.wait(radio::kCtsTimeout).has_value());
     EXPECT_EQ(rig.time.nowMs(),
-              radio_test::kBusyPolls * radio::kCtsPollPeriodMs);
+              radio_test::kBusyPolls * radio::kCtsPollPeriod.value());
 }
 
 /// A line stuck low cannot spin the loop: the limit still ends the wait.
-// uses-cert: stamp GOLD 4156-F1E8-6545-6AD6
+// uses-cert: stamp GOLD F82F-894A-625E-B326
 TEST(CtsWaiter, IntbStuckLowStillTimesOut)
 {
     IntbRig rig;
     rig.intb.setInputLevel(radio_test::kIntbLow);
     rig.spi.addReply(radio_test::kBusyReply);
-    const auto result = rig.waiter.wait(radio_test::kOddTimeoutMs);
+    const auto result = rig.waiter.wait(core::Delay<core::ms>{
+        radio_test::kOddTimeoutMs});
     ASSERT_FALSE(result.has_value());
     EXPECT_EQ(result.error(), radio::RadioError::Timeout);
     EXPECT_EQ(rig.time.nowMs(), radio_test::kOddTimeoutMs);
 }
 
 /// INTB is only a hint: when it cannot be read the period applies.
-// uses-cert: stamp GOLD 7E7B-4C5A-3C1D-0D87
+// uses-cert: stamp GOLD 8AB9-8ED5-84BF-B263
 TEST(CtsWaiter, UnreadableIntbKeepsThePeriod)
 {
     IntbRig rig;
     rig.intb.failNext(platform::PlatformError::Timeout);
     rig.spi.addReply(radio_test::kBusyReply);
     rig.spi.addReply(radio_test::kReadyReply);
-    EXPECT_TRUE(rig.waiter.wait(radio::kCtsTimeoutMs).has_value());
-    EXPECT_EQ(rig.time.nowMs(), radio::kCtsPollPeriodMs);
+    EXPECT_TRUE(rig.waiter.wait(radio::kCtsTimeout).has_value());
+    EXPECT_EQ(rig.time.nowMs(), radio::kCtsPollPeriod.value());
 }

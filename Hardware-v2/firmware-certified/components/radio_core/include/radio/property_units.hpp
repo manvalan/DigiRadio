@@ -1,38 +1,28 @@
-// uses-cert: stamp-file GOLD 14AB-550E-DE71-7C09
+// uses-cert: stamp-file GOLD 6E9B-A454-7F5F-FE83
 /// @file
-/// Quantities the property values are made of. They stay local to the
-/// radio code until the core component offers common unit types.
+/// Quantities the property values are made of, as the core types. dBuV
+/// stays local until the core has that unit.
 #pragma once
 
 #include <cstdint>
 
+#include "core/quantity.hpp"
+
 namespace radio {
 
-/// A frequency in Hz.
-// uses-cert: stamp GOLD 1F2D-62AD-6CEC-B723
-struct Hertz {
-    /// Number of Hz.
-    std::uint32_t count;
-};
+/// A frequency in hertz.
+using Hertz = core::Frequency<core::Hz>;
 
-/// A frequency in kHz.
-// uses-cert: stamp GOLD E460-734F-7168-C457
-struct KiloHertz {
-    /// Number of kHz.
-    std::uint32_t count;
-};
+/// A frequency in kilohertz.
+using KiloHertz = core::Frequency<core::kHz>;
+
+/// A level in decibels.
+using Decibel = core::Level<core::dB>;
 
 /// An RF input level in dBuV.
 // uses-cert: stamp GOLD 16FF-19E6-3F61-CEBB
 struct DbMicroVolt {
     /// Number of dBuV.
-    std::uint8_t count;
-};
-
-/// A ratio in dB.
-// uses-cert: stamp GOLD 1C0A-8D21-B557-8B35
-struct Decibel {
-    /// Number of dB.
     std::uint8_t count;
 };
 

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 948A-7F48-D51C-E860
+// uses-cert: stamp-file GOLD 780E-2303-7088-CCBB
 /// @file
 /// Translation of a saved target into requests of the tuner.
 
@@ -32,12 +32,12 @@ std::optional<PlayRequest> programmeOf(const svc::DabTarget &target)
 }
 
 /// The recall of a DAB target.
-// uses-cert: stamp GOLD F1B3-2921-3A18-06CC
+// uses-cert: stamp GOLD 2D49-61BE-D8FF-9B15
 StationRecall dabRecall(const svc::DabTarget &target)
 {
     TuneRequest tune;
     tune.band = TunerBand::Dab;
-    tune.freqIndex = target.channel.index();
+    tune.freqIndex = target.channel.index().value();
     return StationRecall{tune, programmeOf(target)};
 }
 

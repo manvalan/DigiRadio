@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 103E-880F-17F4-E960
+// uses-cert: stamp-file GOLD 7952-A03A-A4BE-062C
 /// @file
 /// Names of the members and values of the "radio" object.
 #pragma once
@@ -23,7 +23,7 @@ constexpr char kBootedField[] = "booted";
 /// Member with the duration of the boot, in milliseconds.
 constexpr char kBootMsField[] = "boot_ms";
 
-/// Names of the bands, in the order of RadioBand.
+/// Names of the bands: "none", then one for each Band, in order.
 constexpr auto kBandNames =
     std::to_array<std::string_view>({"none", "fm", "dab"});
 

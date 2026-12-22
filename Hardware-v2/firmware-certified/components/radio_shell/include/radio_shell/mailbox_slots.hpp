@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 45AC-7BD1-A270-73B5
+// uses-cert: stamp-file GOLD AF08-7AFD-5F48-32A7
 /// @file
 /// The requests held by the mailbox and what has become of each.
 #pragma once
@@ -10,7 +10,7 @@
 
 #include "radio/radio_command.hpp"
 #include "radio/radio_service.hpp"
-#include "radio/wait_time.hpp"
+#include "core/point.hpp"
 #include "radio_shell/mailbox_constants.hpp"
 #include "radio_shell/radio_signals.hpp"
 
@@ -38,7 +38,7 @@ struct TakenCommand {
 /// Each slot belongs to the caller that posted in it until that caller
 /// collects or abandons it; only an abandoned running request is freed by
 /// the radio task.
-// uses-cert: stamp GOLD BC60-0DFE-08A7-C76E
+// uses-cert: stamp GOLD 9B67-E939-11D8-9D89
 class MailboxSlots {
 public:
     /// The ticket the next request would get; empty when every slot is
@@ -48,10 +48,11 @@ public:
     /// Holds the request under the ticket that nextTicket() gave.
     void post(const CommandTicket& ticket,
               const radio::RadioCommand& command,
-              radio::Deadline deadline);
+              core::Instant<core::ms> deadline);
 
     /// Marks the oldest request still within its deadline as running.
-    [[nodiscard]] std::optional<TakenCommand> claim(radio::Deadline now);
+    [[nodiscard]] std::optional<TakenCommand> claim(
+        core::Instant<core::ms> now);
 
     /// Keeps the reply of a running request. False, and the slot freed,
     /// when its caller has left.
@@ -78,11 +79,12 @@ private:
     };
 
     /// One request.
-    // uses-cert: stamp GOLD 3F79-6319-75BB-4151
+    // uses-cert: stamp GOLD 99B1-7CE9-73AF-D4C8
     struct Slot {
         SlotState state = SlotState::Free;
         std::uint32_t serial = 0;
-        radio::Deadline deadline{};
+        core::Instant<core::ms> deadline{
+            core::Delay<core::ms>{0}};
         radio::RadioCommand command{};
         std::optional<radio::CommandStatus> reply{};
     };
@@ -91,7 +93,7 @@ private:
     [[nodiscard]] Slot& at(ReplySlot slot) noexcept;
 
     /// The oldest queued request within its deadline, or null.
-    [[nodiscard]] Slot* oldest(radio::Deadline now) noexcept;
+    [[nodiscard]] Slot* oldest(core::Instant<core::ms> now) noexcept;
 
     std::array<Slot, kRadioQueueDepth> slots_{};
     std::uint32_t nextSerial_ = 0;

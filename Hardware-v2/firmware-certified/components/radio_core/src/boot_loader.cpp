@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1D50-B40B-4215-25BB
+// uses-cert: stamp-file GOLD F3FC-21BC-4533-D63E
 /// @file
 /// Boot of the Si4684.
 
@@ -9,15 +9,15 @@
 
 namespace radio {
 
-// uses-cert: stamp GOLD 445F-D901-E687-E9B4
+// uses-cert: stamp GOLD 29F1-9082-C6E2-9424
 BootLoader::BootLoader(const BootPorts& ports,
                        const BootImages& images,
-                       const PowerUpParams& params) noexcept
-    : ports_(ports), images_(images), params_(params)
+                       const IPowerUpSource& source) noexcept
+    : ports_(ports), images_(images), source_(source)
 {
 }
 
-// uses-cert: stamp GOLD 2FEB-828C-39E1-7CA2
+// uses-cert: stamp GOLD 40B1-F8B7-21F3-D0DC
 RadioStatus BootLoader::boot(Band band)
 {
     if (state_.isBooted(band)) {
@@ -33,7 +33,7 @@ RadioStatus BootLoader::boot(Band band)
     return outcome;
 }
 
-// uses-cert: stamp GOLD 1181-9247-719A-1F6E
+// uses-cert: stamp GOLD 68F1-8A56-F2EB-D3B8
 RadioStatus BootLoader::shutdown()
 {
     state_ = BootState{};
@@ -43,19 +43,19 @@ RadioStatus BootLoader::shutdown()
     return {};
 }
 
-// uses-cert: stamp GOLD 6BF9-03A2-A663-4415
+// uses-cert: stamp GOLD C14A-FD71-585E-4E74
 BootState BootLoader::state() const noexcept
 {
     return state_;
 }
 
-// uses-cert: stamp GOLD 9976-5F2D-1EF6-0FD8
+// uses-cert: stamp GOLD 7785-5DBD-5DB2-F36E
 const BootReport& BootLoader::report() const noexcept
 {
     return report_;
 }
 
-// uses-cert: stamp GOLD 7BA3-2627-6242-7EB6
+// uses-cert: stamp GOLD CE9F-6816-754C-3B97
 RadioStatus BootLoader::checkImages(Band band)
 {
     return ImageVerifier::verify(images_.patch, scratch_).and_then([&] {
@@ -63,7 +63,7 @@ RadioStatus BootLoader::checkImages(Band band)
     });
 }
 
-// uses-cert: stamp GOLD E803-D8AF-3CEA-265A
+// uses-cert: stamp GOLD CDFF-BEDE-17F3-6022
 void BootLoader::refuse(RadioError error) noexcept
 {
     if (state_.phase() != BootPhase::Booted) {
@@ -71,7 +71,7 @@ void BootLoader::refuse(RadioError error) noexcept
     }
 }
 
-// uses-cert: stamp GOLD 128F-C39C-D2CB-CE52
+// uses-cert: stamp GOLD DF54-FC42-BAAD-25AB
 void BootLoader::conclude(Band band, const RadioStatus& outcome)
 {
     if (outcome) {
@@ -84,7 +84,7 @@ void BootLoader::conclude(Band band, const RadioStatus& outcome)
     state_ = BootState::failed(outcome.error());
 }
 
-// uses-cert: stamp GOLD 26C6-674E-1932-166F
+// uses-cert: stamp GOLD 7F1B-EA99-890D-9A53
 RadioStatus BootLoader::run(Band band)
 {
     state_ = BootState::booting();
@@ -93,18 +93,18 @@ RadioStatus BootLoader::run(Band band)
     BootSequence steps(ports_, deadline);
     const RadioStatus outcome =
         steps.reset()
-            .and_then([&] { return steps.powerUp(params_); })
+            .and_then([&] { return steps.powerUp(source_.powerUp()); })
             .and_then([&] { return identify(steps); })
             .and_then([&] { return loadFirmware(steps, band); })
             .and_then([&] { return steps.start(band); })
             .and_then([&](const RunningApplication& running) {
                 return configure(running, deadline);
             });
-    report_.durationMs = deadline.elapsedMs();
+    report_.duration = deadline.elapsed();
     return outcome;
 }
 
-// uses-cert: stamp GOLD 94A3-E2E9-2E8B-FA78
+// uses-cert: stamp GOLD EAD0-8DB2-894A-2EAF
 RadioStatus BootLoader::configure(const RunningApplication& running,
                                   const BootDeadline& deadline)
 {
@@ -113,7 +113,7 @@ RadioStatus BootLoader::configure(const RunningApplication& running,
     return outcome;
 }
 
-// uses-cert: stamp GOLD 99F4-BCFE-CA6E-86DF
+// uses-cert: stamp GOLD 51A3-3BDC-0C42-5537
 RadioStatus BootLoader::identify(BootSequence& steps)
 {
     const auto info = steps.identify();
@@ -124,7 +124,7 @@ RadioStatus BootLoader::identify(BootSequence& steps)
     return {};
 }
 
-// uses-cert: stamp GOLD D64F-6BB7-43F0-3323
+// uses-cert: stamp GOLD 6870-AD84-C3AF-29C4
 RadioStatus BootLoader::loadFirmware(BootSequence& steps, Band band)
 {
     const auto patchPiece = std::span(scratch_).first(kPatchChunkBytes);

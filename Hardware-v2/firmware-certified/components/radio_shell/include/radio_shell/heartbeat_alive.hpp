@@ -1,8 +1,9 @@
-// uses-cert: stamp-file GOLD 780B-A403-1B6E-3C62
+// uses-cert: stamp-file GOLD 6F4A-6E73-3BC3-2097
 /// @file
 /// The radio task in the heartbeat monitor of the board.
 #pragma once
 
+#include "core/monotonic_clock.hpp"
 #include "boot/heartbeat_monitor.hpp"
 #include "core/monotonic_clock.hpp"
 #include "radio/alive.hpp"

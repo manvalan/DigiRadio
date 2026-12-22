@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A39B-9B58-473F-8D12
+// uses-cert: stamp-file GOLD C727-248A-1621-28C0
 /// @file
 /// Bytes of the Si4684 commands, built without touching any bus.
 #pragma once
@@ -8,6 +8,7 @@
 #include <cstdint>
 #include <span>
 
+#include "radio/crystal_types.hpp"
 #include "radio/property.hpp"
 #include "radio/radio_constants.hpp"
 #include "radio/radio_error.hpp"
@@ -33,17 +34,6 @@ private:
     std::size_t size_ = 0;
 };
 
-/// Crystal data that POWER_UP needs.
-// uses-cert: stamp GOLD 8DFB-D349-BFAE-6249
-struct PowerUpParams {
-    /// Bias current setting of the crystal oscillator.
-    std::uint8_t ibias;
-    /// Crystal frequency in Hz.
-    std::uint32_t xtalHz;
-    /// Trim capacitor setting of the crystal.
-    std::uint8_t ctun;
-};
-
 /// POWER_UP with the crystal clock of the board.
 [[nodiscard]] SiCommand powerUp(const PowerUpParams& params) noexcept;
 
@@ -66,6 +56,6 @@ struct PowerUpParams {
 /// payload follows the header in the same transfer. Refuses an empty
 /// payload and one above kMaxHostLoadPayload.
 [[nodiscard]] RadioResult<SiCommand> hostLoadHeader(
-    std::size_t payloadBytes) noexcept;
+    core::Size<core::bytes> payloadBytes) noexcept;
 
 }  // namespace radio

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E54D-0513-B8E0-4203
+// uses-cert: stamp-file GOLD F855-EC86-F797-51C8
 /// @file
 /// Host tests of the reading of the image store header.
 
@@ -9,22 +9,26 @@
 
 #include <gtest/gtest.h>
 
+#include "store_test_values.hpp"
 #include "image_test_constants.hpp"
 #include "radio/image_crc32.hpp"
 #include "radio/image_store_header.hpp"
 #include "radio/radio_constants.hpp"
 
 /// A header written by the legacy firmware is read as it was written.
-// uses-cert: stamp GOLD 7FBD-8B84-F152-E64D
+// uses-cert: stamp GOLD D3C3-F56F-C81B-3632
 TEST(ImageStoreHeader, ReadsTheLegacyLayout)
 {
     const auto header = radio::parseStoreHeader(radio_test::kLegacyHeader);
     ASSERT_TRUE(header.has_value());
     for (std::size_t i = 0; i < radio::kStoreBlobCount; ++i) {
         const auto entry = header->entry(static_cast<radio::BlobId>(i));
-        EXPECT_EQ(entry.offset, radio_test::kImageOffsets[i]);
-        EXPECT_EQ(entry.size, radio_test::kImageSizes[i]);
-        EXPECT_EQ(entry.crc32, radio_test::kImageCrcs[i]);
+        EXPECT_EQ(entry.offset,
+                  radio_test::storeAt(radio_test::kImageOffsets[i]));
+        EXPECT_EQ(entry.size,
+                  radio_test::sizeOf(radio_test::kImageSizes[i]));
+        EXPECT_EQ(entry.crc32,
+                  radio_test::crcOf(radio_test::kImageCrcs[i]));
     }
 }
 
@@ -54,16 +58,16 @@ std::array<std::uint8_t, radio::kStoreHeaderSize> headerWith(
 
 /// The legacy header with one word replaced and the header CRC redone, so
 /// that only the replaced word can be the reason to refuse it.
-// uses-cert: stamp GOLD 09D5-81A9-93E2-D105
+// uses-cert: stamp GOLD C96B-AAF9-2A7A-0568
 std::array<std::uint8_t, radio::kStoreHeaderSize> resealedWith(
     std::size_t at, std::uint32_t word)
 {
     auto bytes = headerWith(at, word);
-    radio::Crc32 crc;
+    radio::Crc32Accumulator crc;
     crc.update(std::span(bytes).first(radio::kStoreHeaderCrcAt));
     for (std::size_t i = 0; i < radio::kWordBytes; ++i) {
         bytes[radio::kStoreHeaderCrcAt + i] = static_cast<std::uint8_t>(
-            crc.value() >> (radio::kBitsPerByte * i));
+            crc.value().value() >> (radio::kBitsPerByte * i));
     }
     return bytes;
 }

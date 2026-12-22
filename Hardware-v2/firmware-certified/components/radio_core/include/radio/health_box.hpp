@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7305-F676-A2B1-39AA
+// uses-cert: stamp-file GOLD 8997-7CB7-F4F0-4D8A
 /// @file
 /// The health of the radio as last published, safe to read from any task.
 #pragma once
@@ -14,9 +14,17 @@
 
 namespace radio {
 
+/// Whether a boot of the chip is under way.
+enum class BootActivity : std::uint8_t {
+    /// None.
+    Idle,
+    /// One is under way.
+    Booting,
+};
+
 /// Keeps the store report and the last failure, and hands out copies of
 /// the health. Only the radio task writes; any task may read health().
-// uses-cert: stamp GOLD A684-C4EB-5609-17EE
+// uses-cert: stamp GOLD 812F-603C-3407-7DBC
 class HealthBox final : public IRadioHealthSource {
 public:
     /// Until the first publish only the store is known.
@@ -52,7 +60,7 @@ private:
     std::optional<RadioError> lastError_;
     mutable std::mutex mutex_;
     RadioHealth published_;
-    bool booting_ = false;
+    BootActivity activity_ = BootActivity::Idle;
 };
 
 }  // namespace radio
