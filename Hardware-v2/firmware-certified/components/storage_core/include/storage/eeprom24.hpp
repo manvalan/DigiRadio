@@ -28,7 +28,7 @@ using EepromPageSet = std::bitset<kEepromPages>;
 
 /// The EEPROM at its board address. A write wears the cells, so only the
 /// pages whose content differs are written.
-// uses-cert: stamp GOLD 69C8-0EAA-AB7A-F8A5
+// uses-cert: stamp GOLD BEAE-ACF3-A7A8-95C5
 class Eeprom24 {
 public:
     /// What the driver works with. All must outlive the driver.

@@ -24,7 +24,7 @@ struct StartupReport {
 /// The BQ25896 on the board bus. A bus failure keeps its own error; a
 /// register that does not read back as written fails with Driver, because
 /// the chip did not do what the driver asked.
-// uses-cert: stamp GOLD 8679-BC04-C4DD-48E6
+// uses-cert: stamp GOLD AFDD-8F7C-959B-23D5
 class Bq25896 {
 public:
     /// Uses the bus without talking to the charger yet.

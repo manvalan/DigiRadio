@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1AA0-0799-2F6D-7318
+// uses-cert: stamp-file GOLD DA3A-4D6E-E437-017E
 /// @file
 /// Reading of the MAX17048 fuel gauge and its diagnostic verdict.
 #include "power/max17048.hpp"
@@ -6,6 +6,7 @@
 #include <array>
 
 #include "platform/board_constants.hpp"
+#include "platform/byte_count.hpp"
 #include "platform/bus_constants.hpp"
 #include "power/max17048_registers.hpp"
 
@@ -14,7 +15,7 @@ namespace power {
 namespace {
 
 /// Time limit of every transfer with the gauge.
-constexpr platform::I2cTiming kTiming{platform::kI2cDefaultTimeoutMs};
+constexpr platform::I2cTimeout kTimeout = platform::kI2cDefaultTimeout;
 
 /// Millivolts of a VCELL value, rounded down. The product needs 64 bits.
 // uses-cert: stamp GOLD D94E-3489-69EC-6978
@@ -25,10 +26,10 @@ std::uint32_t cellMillivolts(std::uint16_t raw) noexcept
 
 }  // namespace
 
-// uses-cert: stamp GOLD 5D98-EDB3-ADBE-5966
+// uses-cert: stamp GOLD 851E-0EDF-D116-4D3A
 platform::PlatformResult<GaugeReading> Max17048::read()
 {
-    const auto answer = bus_.probe(platform::kAddrMax17048, kTiming);
+    const auto answer = bus_.probe(platform::kAddrMax17048, kTimeout);
     if (answer.has_value()) {
         return readPresent();
     }
@@ -66,17 +67,17 @@ platform::PlatformResult<GaugeReading> Max17048::readLevel()
                         {cellMillivolts(*cell), *charge}};
 }
 
-// uses-cert: stamp GOLD 5035-B5B6-11A5-A74A
+// uses-cert: stamp GOLD 9224-1076-E68C-B758
 platform::PlatformResult<std::uint16_t> Max17048::readWord(std::uint8_t reg)
 {
     const std::array<std::uint8_t, 1> request{reg};
     std::array<std::uint8_t, kGaugeWordBytes> reply{};
     const auto count = bus_.writeRead(
-        {platform::kAddrMax17048, request, reply, kTiming});
+        {platform::kAddrMax17048, request, reply, kTimeout});
     if (!count.has_value()) {
         return std::unexpected(count.error());
     }
-    if (*count != reply.size()) {
+    if (*count != platform::byteCount(reply.size())) {
         return std::unexpected(platform::PlatformError::Driver);
     }
     return static_cast<std::uint16_t>(

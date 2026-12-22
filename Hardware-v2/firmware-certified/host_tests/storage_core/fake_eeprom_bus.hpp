@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F685-9F67-A9E6-9BBC
+// uses-cert: stamp-file GOLD F92F-8724-71F1-14E6
 /// @file
 /// Test double of the I2C bus with a 24AA025E64 on it.
 #pragma once
@@ -12,6 +12,7 @@
 #include <vector>
 
 #include "platform/board_constants.hpp"
+#include "platform/byte_count.hpp"
 #include "platform/i2c_bus.hpp"
 #include "storage/eeprom24_constants.hpp"
 
@@ -36,7 +37,7 @@ struct EepromFaults {
 
 /// 256 bytes with 16 byte pages that wrap, a protected upper half and a
 /// device that does not answer while it writes.
-// uses-cert: stamp GOLD B815-5EBC-3F17-AE79
+// uses-cert: stamp GOLD BD18-400F-32B8-1210
 class FakeEepromBus final : public platform::II2cBus {
 public:
     /// The faults to inject.
@@ -64,9 +65,9 @@ public:
     [[nodiscard]] std::size_t calls() const noexcept { return calls_; }
 
     /// Fails while the device writes.
-    // uses-cert: stamp GOLD D0B1-D394-AFF8-34D7
+    // uses-cert: stamp GOLD 2195-8D3A-D53C-0126
     [[nodiscard]] platform::PlatformStatus probe(
-        core::I2cAddress address, platform::I2cTiming) override
+        core::I2cAddress address, platform::I2cTimeout) override
     {
         countCall();
         if (address != platform::kAddrEeprom) {
@@ -80,10 +81,10 @@ public:
     }
 
     /// Stores the bytes as the device would.
-    // uses-cert: stamp GOLD A6FA-1036-DA83-FC21
+    // uses-cert: stamp GOLD 317A-7AD5-54DE-ACA5
     [[nodiscard]] platform::PlatformStatus write(
         core::I2cAddress address, std::span<const std::uint8_t> data,
-        platform::I2cTiming) override
+        platform::I2cTimeout) override
     {
         countCall();
         if (address != platform::kAddrEeprom || pending_ > 0) {
@@ -99,17 +100,18 @@ public:
     }
 
     /// The driver always names the word address, so this is never valid.
-    // uses-cert: stamp GOLD 147F-0ACC-B6C7-1835
-    [[nodiscard]] platform::PlatformResult<std::size_t> read(
-        core::I2cAddress, std::span<std::uint8_t>, platform::I2cTiming) override
+    // uses-cert: stamp GOLD 0D3D-7B9D-1275-C439
+    [[nodiscard]] platform::PlatformResult<core::Size<core::bytes>> read(
+        core::I2cAddress, std::span<std::uint8_t>,
+        platform::I2cTimeout) override
     {
         countCall();
         return std::unexpected{platform::PlatformError::BadArgument};
     }
 
     /// Reads from the word address on.
-    // uses-cert: stamp GOLD E4BA-7B93-521F-E2AF
-    [[nodiscard]] platform::PlatformResult<std::size_t> writeRead(
+    // uses-cert: stamp GOLD E22E-69A0-A219-1F57
+    [[nodiscard]] platform::PlatformResult<core::Size<core::bytes>> writeRead(
         const platform::I2cExchange& exchange) override
     {
         countCall();
@@ -123,7 +125,7 @@ public:
         for (std::size_t i = 0; i < count; ++i) {
             exchange.reply[i] = memory_.at(exchange.request.front() + i);
         }
-        return count;
+        return platform::byteCount(count);
     }
 
 private:

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 81C1-80E4-1D13-68B7
+// uses-cert: stamp-file GOLD 0BCF-D98E-EB9C-31C0
 /// @file
 /// Test double that records the register writes and injects the faults of a
 /// charger: a refused write, a write that does not stick, a refused read and
@@ -14,6 +14,7 @@
 
 #include "fake_i2c_bus.hpp"
 #include "platform/board_constants.hpp"
+#include "platform/byte_count.hpp"
 #include "platform/i2c_bus.hpp"
 #include "power/bq25896_registers.hpp"
 #include "power_core_test_constants.hpp"
@@ -49,7 +50,7 @@ struct BusFaults {
 };
 
 /// Charger on a fake bus, holding its reset registers.
-// uses-cert: stamp GOLD A4E4-30BC-4366-5F31
+// uses-cert: stamp GOLD 5100-FA46-0631-9D17
 class RecordingI2cBus final : public platform::II2cBus {
 public:
     /// Adds a charger with its reset values.
@@ -69,13 +70,14 @@ public:
     }
 
     /// Byte that a charger register holds now.
-    // uses-cert: stamp GOLD 0C4B-5C96-5B35-7E68
+    // uses-cert: stamp GOLD F56D-3149-F475-BABB
     [[nodiscard]] std::uint8_t byteAt(std::uint8_t reg)
     {
         const std::uint8_t request[] = {reg};
         std::uint8_t reply[] = {0};
         (void)inner_.writeRead(platform::I2cExchange{
-            platform::kAddrBq25896, request, reply, {0}});
+            platform::kAddrBq25896, request, reply,
+            platform::kI2cDefaultTimeout});
         return reply[0];
     }
 
@@ -106,18 +108,18 @@ public:
     }
 
     /// Passes the probe to the fake.
-    // uses-cert: stamp GOLD DFBA-711D-AC3E-AE91
+    // uses-cert: stamp GOLD D6B7-6F37-4FAE-8130
     [[nodiscard]] platform::PlatformStatus probe(
-        core::I2cAddress address, platform::I2cTiming timing) override
+        core::I2cAddress address, platform::I2cTimeout timeout) override
     {
-        return inner_.probe(address, timing);
+        return inner_.probe(address, timeout);
     }
 
     /// Records a two-byte register write and applies the faults.
-    // uses-cert: stamp GOLD 7FDC-E566-D448-B629
+    // uses-cert: stamp GOLD BF76-C73C-DC49-197C
     [[nodiscard]] platform::PlatformStatus write(
         core::I2cAddress address, std::span<const std::uint8_t> data,
-        platform::I2cTiming timing) override
+        platform::I2cTimeout timeout) override
     {
         writes_.push_back({data.front(), data.back()});
         if (faults_.refusedWrite == data.front()) {
@@ -126,22 +128,22 @@ public:
         if (faults_.stuckWrite == data.front()) {
             return {};
         }
-        return store({address, data, timing});
+        return store({address, data, timeout});
     }
 
     /// Passes the read to the fake.
-    // uses-cert: stamp GOLD 8DAA-6EB4-2B4E-4863
-    [[nodiscard]] platform::PlatformResult<std::size_t> read(
+    // uses-cert: stamp GOLD 18CE-915C-5BA3-7130
+    [[nodiscard]] platform::PlatformResult<core::Size<core::bytes>> read(
         core::I2cAddress address, std::span<std::uint8_t> buffer,
-        platform::I2cTiming timing) override
+        platform::I2cTimeout timeout) override
     {
-        return inner_.read(address, buffer, timing);
+        return inner_.read(address, buffer, timeout);
     }
 
     /// Logs the register and passes the exchange to the fake, unless the
     /// register is refused or a latched fault answers it.
-    // uses-cert: stamp GOLD AA9D-0EBA-3829-D37B
-    [[nodiscard]] platform::PlatformResult<std::size_t> writeRead(
+    // uses-cert: stamp GOLD D62F-9607-349E-5107
+    [[nodiscard]] platform::PlatformResult<core::Size<core::bytes>> writeRead(
         const platform::I2cExchange& exchange) override
     {
         reads_.push_back(exchange.request.front());
@@ -152,30 +154,30 @@ public:
             faults_.latchedFault) {
             exchange.reply.front() = *faults_.latchedFault;
             faults_.latchedFault.reset();
-            return exchange.reply.size();
+            return platform::byteCount(exchange.reply.size());
         }
         return inner_.writeRead(exchange);
     }
 
 private:
     /// Arguments of a write that reaches the charger.
-    // uses-cert: stamp GOLD D702-02C3-AD67-0D0E
+    // uses-cert: stamp GOLD 02A9-0F6E-775F-02D7
     struct Frame {
         /// Address of the device.
         core::I2cAddress address;
         /// Register number and byte.
         std::span<const std::uint8_t> data;
         /// Time limit of the transfer.
-        platform::I2cTiming timing;
+        platform::I2cTimeout timeout;
     };
 
     /// Stores the byte, then resets the charge current when the expiry
     /// fault asks for it.
-    // uses-cert: stamp GOLD 2C75-DB25-1BC0-A08D
+    // uses-cert: stamp GOLD 90E9-896E-3221-B3CE
     [[nodiscard]] platform::PlatformStatus store(const Frame& frame)
     {
         const auto status =
-            inner_.write(frame.address, frame.data, frame.timing);
+            inner_.write(frame.address, frame.data, frame.timeout);
         if (faults_.expiryAfterWrite == frame.data.front()) {
             setByte(power::kRegChargeCurrent, kResetChargeByte);
         }

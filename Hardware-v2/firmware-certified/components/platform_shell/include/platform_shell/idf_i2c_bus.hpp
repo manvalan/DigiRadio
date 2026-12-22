@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5A34-B76F-46F9-A829
+// uses-cert: stamp-file GOLD 61CC-2D1E-84BB-321C
 /// @file
 /// ESP-IDF implementation of the board I2C bus.
 #pragma once
@@ -8,6 +8,7 @@
 #include <span>
 
 #include "core/gpio_number.hpp"
+#include "core/quantity.hpp"
 #include "core/unit_ranges.hpp"
 #include "driver/i2c_master.h"
 #include "platform/board_constants.hpp"
@@ -28,7 +29,7 @@ struct I2cBusPins {
 /// The I2C bus on controller 0, driven by the ESP-IDF master driver.
 /// Each transfer adds its device to the bus and removes it afterwards.
 /// Compiled for the target only.
-// uses-cert: stamp GOLD A43E-FAF1-1D97-99F7
+// uses-cert: stamp GOLD 8CB4-A411-FF05-1815
 class IdfI2cBus final : public platform::II2cBus {
 public:
     /// Creates the bus on the pins, without internal pull-ups because the
@@ -45,28 +46,28 @@ public:
 
     /// Asks whether a device acknowledges the address.
     [[nodiscard]] platform::PlatformStatus probe(
-        core::I2cAddress address, platform::I2cTiming timing) override;
+        core::I2cAddress address, platform::I2cTimeout timeout) override;
 
     /// Sends the bytes to the device.
     [[nodiscard]] platform::PlatformStatus write(
         core::I2cAddress address, std::span<const std::uint8_t> data,
-        platform::I2cTiming timing) override;
+        platform::I2cTimeout timeout) override;
 
     /// Fills the buffer from the device. The buffer is in internal RAM
     /// and not empty.
-    [[nodiscard]] platform::PlatformResult<std::size_t> read(
+    [[nodiscard]] platform::PlatformResult<core::Size<core::bytes>> read(
         core::I2cAddress address, std::span<std::uint8_t> buffer,
-        platform::I2cTiming timing) override;
+        platform::I2cTimeout timeout) override;
 
     /// Sends the request, then fills the reply, with a repeated start.
-    [[nodiscard]] platform::PlatformResult<std::size_t> writeRead(
+    [[nodiscard]] platform::PlatformResult<core::Size<core::bytes>> writeRead(
         const platform::I2cExchange& exchange) override;
 
 private:
     /// Outcome of a transfer that ended with the code. A refused transfer
     /// probes the address once, to tell a NACK from a bus timeout.
     [[nodiscard]] platform::PlatformStatus transferStatus(
-        esp_err_t code, core::I2cAddress address, platform::I2cTiming timing);
+        esp_err_t code, core::I2cAddress address, platform::I2cTimeout timeout);
 
     i2c_master_bus_handle_t bus_;
 };

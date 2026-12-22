@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 137F-BEAE-F220-E2F3
+// uses-cert: stamp-file GOLD 32DC-BCF9-A6ED-2276
 /// @file
 /// Safe charge configuration of the BQ25896.
 #include "power/bq25896.hpp"
@@ -6,6 +6,7 @@
 #include <array>
 
 #include "platform/board_constants.hpp"
+#include "platform/byte_count.hpp"
 #include "platform/bus_constants.hpp"
 #include "power/bq25896_registers.hpp"
 
@@ -14,7 +15,7 @@ namespace power {
 namespace {
 
 /// Time limit of every transfer with the charger.
-constexpr platform::I2cTiming kTiming{platform::kI2cDefaultTimeoutMs};
+constexpr platform::I2cTimeout kTimeout = platform::kI2cDefaultTimeout;
 
 }  // namespace
 
@@ -105,28 +106,28 @@ platform::PlatformStatus Bq25896::verifyField(const FieldWrite& field)
     return {};
 }
 
-// uses-cert: stamp GOLD 7AA9-E025-97A3-11AD
+// uses-cert: stamp GOLD 4A4F-CD52-085B-8BEA
 platform::PlatformResult<std::uint8_t> Bq25896::readRegister(std::uint8_t reg)
 {
     const std::array<std::uint8_t, 1> request{reg};
     std::array<std::uint8_t, 1> reply{};
     const auto count = bus_.writeRead(
-        {platform::kAddrBq25896, request, reply, kTiming});
+        {platform::kAddrBq25896, request, reply, kTimeout});
     if (!count.has_value()) {
         return std::unexpected(count.error());
     }
-    if (*count != reply.size()) {
+    if (*count != platform::byteCount(reply.size())) {
         return std::unexpected(platform::PlatformError::Driver);
     }
     return reply.front();
 }
 
-// uses-cert: stamp GOLD 9E50-A60E-E2C6-0D83
+// uses-cert: stamp GOLD F9D0-2B78-4770-8A7C
 platform::PlatformStatus Bq25896::writeRegister(
     std::uint8_t reg, std::uint8_t value)
 {
     const std::array<std::uint8_t, 2> data{reg, value};
-    return bus_.write(platform::kAddrBq25896, data, kTiming);
+    return bus_.write(platform::kAddrBq25896, data, kTimeout);
 }
 
 // uses-cert: stamp GOLD 26F1-7337-24F8-7FE5

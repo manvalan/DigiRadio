@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DB63-78F5-4D30-47E4
+// uses-cert: stamp-file GOLD B12D-1796-3768-0F81
 /// @file
 /// Host tests of the start-up order of the power chapter.
 
@@ -70,38 +70,38 @@ private:
 };
 
 /// Charger bus that writes its register writes into the shared log.
-// uses-cert: stamp GOLD 5789-194C-C94F-D734
+// uses-cert: stamp GOLD CFF7-EE82-27D4-B0D3
 class LoggingBus final : public platform::II2cBus {
 public:
     // uses-cert: stamp GOLD 650D-4E36-0B91-79CC
     explicit LoggingBus(Log& log) : log_{log} {}
 
-    // uses-cert: stamp GOLD 9AF8-9555-888A-F231
+    // uses-cert: stamp GOLD 57C9-B9C5-5EBA-5CB9
     [[nodiscard]] platform::PlatformStatus probe(
-        core::I2cAddress address, platform::I2cTiming timing) override
+        core::I2cAddress address, platform::I2cTimeout timeout) override
     {
-        return inner.probe(address, timing);
+        return inner.probe(address, timeout);
     }
 
-    // uses-cert: stamp GOLD 41CA-8E96-DECC-A00E
+    // uses-cert: stamp GOLD AC11-0A24-F93E-2C57
     [[nodiscard]] platform::PlatformStatus write(
         core::I2cAddress address, std::span<const std::uint8_t> data,
-        platform::I2cTiming timing) override
+        platform::I2cTimeout timeout) override
     {
         log_.push_back(writeEntry(data.front()));
-        return inner.write(address, data, timing);
+        return inner.write(address, data, timeout);
     }
 
-    // uses-cert: stamp GOLD 71E2-8C09-A861-AFEC
-    [[nodiscard]] platform::PlatformResult<std::size_t> read(
+    // uses-cert: stamp GOLD 51D6-B791-5867-1266
+    [[nodiscard]] platform::PlatformResult<core::Size<core::bytes>> read(
         core::I2cAddress address, std::span<std::uint8_t> buffer,
-        platform::I2cTiming timing) override
+        platform::I2cTimeout timeout) override
     {
-        return inner.read(address, buffer, timing);
+        return inner.read(address, buffer, timeout);
     }
 
-    // uses-cert: stamp GOLD 3EE3-13A9-615C-ADBE
-    [[nodiscard]] platform::PlatformResult<std::size_t> writeRead(
+    // uses-cert: stamp GOLD 7F83-8643-ED16-6D78
+    [[nodiscard]] platform::PlatformResult<core::Size<core::bytes>> writeRead(
         const platform::I2cExchange& exchange) override
     {
         return inner.writeRead(exchange);

@@ -67,7 +67,7 @@ struct GaugeVerdict {
 };
 
 /// The MAX17048 on the board bus.
-// uses-cert: stamp GOLD 3403-C322-B030-4E51
+// uses-cert: stamp GOLD 9EC8-703D-F105-071B
 class Max17048 {
 public:
     /// Uses the bus without talking to the gauge yet.

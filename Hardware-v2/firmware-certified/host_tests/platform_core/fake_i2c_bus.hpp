@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0CC3-06AA-5A3D-6CCA
+// uses-cert: stamp-file GOLD 3DD6-2145-504C-2B5D
 /// @file
 /// Test double of the I2C bus. Each device keeps a register map: the first
 /// byte of a write names the register, the rest of the write is its value.
@@ -15,6 +15,7 @@
 #include <utility>
 #include <vector>
 
+#include "platform/byte_count.hpp"
 #include "platform/i2c_bus.hpp"
 #include "platform/platform_error.hpp"
 
@@ -29,7 +30,7 @@ constexpr char kCallWriteRead[] = "writeRead";
 /// I2C bus fake. A device answers only when it was added or given a
 /// register. Timing is not modelled, so the timeout is accepted and ignored.
 /// Bookkeeping is mutable, so that the value-returning calls stay queries.
-// uses-cert: stamp GOLD 76EE-37FC-FEED-FB6D
+// uses-cert: stamp GOLD 73FC-7FAF-6F20-8FBF
 class FakeI2cBus final : public platform::II2cBus {
 public:
     /// Adds a device that acknowledges at the address.
@@ -62,9 +63,9 @@ public:
     [[nodiscard]] std::size_t errorCount() const noexcept { return errors_; }
 
     /// Records the call and acknowledges when the device is present.
-    // uses-cert: stamp GOLD EEF5-AD98-3D5D-83BC
+    // uses-cert: stamp GOLD 3C12-0ACF-53B1-ADF1
     [[nodiscard]] platform::PlatformStatus probe(
-        core::I2cAddress address, platform::I2cTiming) override
+        core::I2cAddress address, platform::I2cTimeout) override
     {
         logCall(kCallProbe);
         if (const auto error = reject(address)) {
@@ -75,10 +76,10 @@ public:
 
     /// Records the call and stores the value of the register named by the
     /// first byte of data.
-    // uses-cert: stamp GOLD 258B-851B-5A01-C3FD
+    // uses-cert: stamp GOLD B91B-6FAC-959F-0EE2
     [[nodiscard]] platform::PlatformStatus write(
         core::I2cAddress address, std::span<const std::uint8_t> data,
-        platform::I2cTiming) override
+        platform::I2cTimeout) override
     {
         logCall(kCallWrite);
         if (const auto error = reject(address)) {
@@ -93,22 +94,23 @@ public:
     }
 
     /// Records the call and reads the register that the last write selected.
-    // uses-cert: stamp GOLD 2E49-DDD5-035D-58DA
-    [[nodiscard]] platform::PlatformResult<std::size_t> read(
+    // uses-cert: stamp GOLD CD84-D9AE-C587-9BF1
+    [[nodiscard]] platform::PlatformResult<core::Size<core::bytes>> read(
         core::I2cAddress address, std::span<std::uint8_t> buffer,
-        platform::I2cTiming) override
+        platform::I2cTimeout) override
     {
         logCall(kCallRead);
         if (const auto error = reject(address)) {
             return std::unexpected(*error);
         }
-        return devices_.at(address).copySelected(buffer);
+        return platform::byteCount(
+            devices_.at(address).copySelected(buffer));
     }
 
     /// Records the call, selects the register named by the first byte of
     /// the request, and returns its value.
-    // uses-cert: stamp GOLD 7B54-B526-1A14-D849
-    [[nodiscard]] platform::PlatformResult<std::size_t> writeRead(
+    // uses-cert: stamp GOLD 355D-D608-EBD9-556E
+    [[nodiscard]] platform::PlatformResult<core::Size<core::bytes>> writeRead(
         const platform::I2cExchange& exchange) override
     {
         logCall(kCallWriteRead);
@@ -121,7 +123,7 @@ public:
         }
         const Device& device = devices_.at(exchange.address);
         device.select(exchange.request.front());
-        return device.copySelected(exchange.reply);
+        return platform::byteCount(device.copySelected(exchange.reply));
     }
 
 private:
