@@ -109,7 +109,8 @@ add_library(boot_core
   ../components/boot_core/src/secret.cpp
   ../components/boot_core/src/wifi_credentials.cpp
   ../components/boot_core/src/wifi_credential_record.cpp
-  ../components/boot_core/src/fallback_credential_source.cpp
+  ../components/boot_core/src/credential_chooser.cpp
+  ../components/boot_core/src/wifi_origin_section.cpp
   ../components/boot_core/src/reconnect_policy.cpp
   ../components/boot_core/src/roam_policy.cpp
   ../components/boot_core/src/roaming_service.cpp
@@ -205,12 +206,17 @@ target_link_libraries(wifi_credential_record_tests PRIVATE boot_core
 add_test(NAME wifi_credential_record_tests
   COMMAND wifi_credential_record_tests)
 
-add_executable(fallback_credential_source_tests
-  boot_core/fallback_credential_source_tests.cpp)
-target_link_libraries(fallback_credential_source_tests PRIVATE boot_core
+add_executable(credential_chooser_tests
+  boot_core/credential_chooser_tests.cpp)
+target_link_libraries(credential_chooser_tests PRIVATE boot_core
   GTest::gtest_main)
-add_test(NAME fallback_credential_source_tests
-  COMMAND fallback_credential_source_tests)
+add_test(NAME credential_chooser_tests COMMAND credential_chooser_tests)
+
+add_executable(wifi_origin_section_tests
+  boot_core/wifi_origin_section_tests.cpp)
+target_link_libraries(wifi_origin_section_tests PRIVATE boot_core
+  GTest::gtest_main)
+add_test(NAME wifi_origin_section_tests COMMAND wifi_origin_section_tests)
 
 add_executable(wifi_status_tests boot_core/wifi_status_tests.cpp)
 target_link_libraries(wifi_status_tests PRIVATE boot_core GTest::gtest_main)

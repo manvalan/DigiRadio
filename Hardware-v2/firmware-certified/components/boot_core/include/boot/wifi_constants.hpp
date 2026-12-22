@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 06A3-3893-3DD5-9737
+// uses-cert: stamp-file GOLD B23D-7D1D-C500-0459
 /// @file
 /// Length limits of Wi-Fi credentials, from the IEEE 802.11 and WPA2 rules.
 #pragma once
@@ -45,6 +45,10 @@ constexpr core::Delay<core::ms> kWifiFirstJoinGrace{15000};
 
 /// Transmit power of the station, in quarter dBm units: 68 is 17 dBm.
 constexpr std::int8_t kWifiTxPowerQuarterDbm = 68;
+
+/// Failed attempts in a row with one store of credentials after which the
+/// station tries the other one (K9).
+constexpr std::uint32_t kCredentialSwitchAfterFailures = 5;
 
 static_assert(kReconnectBaseDelay <= kReconnectMaxDelay,
               "the first reconnection wait must not exceed the cap");

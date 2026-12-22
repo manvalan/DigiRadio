@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6DCC-6BE5-02EF-5A63
+// uses-cert: stamp-file GOLD A021-D993-87D7-F7A0
 /// @file
 /// The Wi-Fi station of the board: joins the home network and retries with
 /// the backoff of ReconnectPolicy, driven by the link events.
@@ -8,9 +8,11 @@
 #include <string>
 
 #include "boot/boot_error.hpp"
+#include "boot/credential_chooser.hpp"
 #include "boot/reconnect_policy.hpp"
 #include "boot/wifi.hpp"
 #include "boot/wifi_credentials.hpp"
+#include "boot/wifi_status.hpp"
 #include "boot_shell/esp_wifi_api.hpp"
 #include "core/periodic.hpp"
 
@@ -18,12 +20,16 @@ namespace boot_shell {
 
 /// Connects the station through the Wi-Fi seam. The link is sampled by tick:
 /// a lost link is joined again after the backoff delay of ReconnectPolicy.
-/// No event handler of the driver is involved.
-// uses-cert: stamp GOLD 724E-9AB3-B983-5818
+/// No event handler of the driver is involved. A join that ends without an
+/// address is a failed attempt for the chooser; when the chooser moves to the
+/// other store, its credentials are given to the driver before the next join.
+// uses-cert: stamp GOLD CAD7-CF6A-01AA-3A63
 class WifiStation final : public boot::IWifi, public core::IPeriodic {
 public:
-    /// Drives the station through the seam, which must outlive the station.
-    explicit WifiStation(IEspWifiApi& api) noexcept;
+    /// Drives the station through the seam. The seam, the chooser of the
+    /// credentials and the status cell must outlive the station.
+    WifiStation(IEspWifiApi& api, boot::CredentialChooser& chooser,
+                boot::WifiStatusCell& status) noexcept;
 
     /// Starts the station once, then joins the network with the credentials.
     [[nodiscard]] std::expected<void, boot::BootError> connect(
@@ -48,23 +54,33 @@ private:
         JustJoined,  ///< joined, the first sample starts the grace
         Grace,       ///< waiting for the first address, not counted
         Online,      ///< the last sample found an address
-        Waiting      ///< a retry is armed for nextJoin_
+        Waiting,     ///< a retry is armed for nextJoin_, no join is running
+        Retrying     ///< a retry has joined, judged at nextJoin_
+    };
+
+    /// What the driver already holds.
+    enum class RadioState {
+        NotStarted,  ///< the station has not started
+        Started,     ///< started, the credentials must be given to it
+        Configured   ///< it holds the credentials of the chooser
     };
 
     [[nodiscard]] std::expected<void, boot::BootError> ensureStarted();
     [[nodiscard]] std::expected<void, boot::BootError> applyCredentials(
         const boot::WifiCredentials& credentials);
-    [[nodiscard]] std::expected<void, boot::BootError> joinNetwork();
     void advance(core::Instant<core::ms> now);
     void armRetry(core::Instant<core::ms> now);
     void retryIfDue(core::Instant<core::ms> now);
-    [[nodiscard]] bool isDue(core::Instant<core::ms> now) const noexcept;
+    void noteFailure();
+    void joinAgain();
 
     IEspWifiApi& api_;
     boot::ReconnectPolicy policy_;
-    bool started_ = false;
+    RadioState radio_ = RadioState::NotStarted;
     Phase phase_ = Phase::NotJoined;
     core::Instant<core::ms> nextJoin_{core::Delay<core::ms>{0}};
+    boot::CredentialChooser& chooser_;
+    boot::WifiStatusCell& status_;
 };
 
 }  // namespace boot_shell

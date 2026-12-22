@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 71E1-B2C6-8289-A829
+// uses-cert: stamp-file GOLD F1AA-9FF7-5164-DD90
 /// @file
 /// Composition root of the boot path: the ESP-IDF seams, the boot classes and
 /// the order in which they are wired. Each group is built from the groups
@@ -24,7 +24,7 @@
 #include "boot/application.hpp"
 #include "boot/ble_status.hpp"
 #include "boot/credential_presence.hpp"
-#include "boot/fallback_credential_source.hpp"
+#include "boot/credential_chooser.hpp"
 #include "boot/boot_loop_guard.hpp"
 #include "boot/analog_view.hpp"
 #include "boot/confirm_progress.hpp"
@@ -43,6 +43,7 @@
 #include "boot/recovery_section.hpp"
 #include "boot/roaming_service.hpp"
 #include "boot/stability_record.hpp"
+#include "boot/wifi_origin_section.hpp"
 #include "boot_shell/board_health_source.hpp"
 #include "boot_shell/clock_adapter.hpp"
 #include "boot_shell/confirm_task.hpp"
@@ -156,12 +157,33 @@ struct Persistence {
     boot_shell::IdfBootButton button;
 };
 
+/// Home Wi-Fi: the production credentials, the choice between them and the
+/// safe ones, and what the Wi-Fi task publishes.
+// uses-cert: stamp GOLD ABDB-C940-297F-C44F
+struct HomeWifi {
+    /// Builds the pieces over the NVS seam and the safe credentials.
+    HomeWifi(StorageSeams& storage, const boot::IWifiCredentialSource& safe);
+
+    /// Blobs of the production Wi-Fi namespace.
+    boot_shell::NvsBlobStore wifiBlobs;
+    /// Production Wi-Fi credentials: read, and written by the wifi-set
+    /// command; the safe namespace is never written.
+    boot_shell::NvsWifiProdStore wifi;
+    /// Credentials in use: the production ones, or the safe ones after
+    /// repeated failures.
+    boot::CredentialChooser chooser;
+    /// Wi-Fi status: written by the Wi-Fi task, read by the health card.
+    boot::WifiStatusCell status;
+    /// The "wifi_origin" member of the health card.
+    boot::WifiOriginSection originSection{status};
+};
+
 /// Link and loopback pieces: station, loopback probe, heartbeats, adapters
 /// of the clock and of the delay, and the task seam of the confirm loop.
-// uses-cert: stamp GOLD D016-A4B1-2DA3-9BFC
+// uses-cert: stamp GOLD D379-827C-BB27-2FC6
 struct Link {
     /// Builds the link over the radio and time seams.
-    Link(RadioSeams& radio, TimeSeams& time);
+    Link(RadioSeams& radio, TimeSeams& time, HomeWifi& home);
 
     /// Wi-Fi station.
     boot_shell::WifiStation station;
@@ -181,19 +203,19 @@ struct Link {
 
 /// Roaming between the nodes of the network: the update state that it reads,
 /// the service and what the Wi-Fi task runs.
-// uses-cert: stamp GOLD A83D-1597-1301-DB8E
+// uses-cert: stamp GOLD 4756-47B8-3481-F68B
 struct Roaming {
-    /// Builds the roaming over the radio seams, the station and the sink of
-    /// the firmware image.
+    /// Builds the roaming over the radio seams, the station, the sink of the
+    /// firmware image and the cell the Wi-Fi task publishes in.
     Roaming(RadioSeams& radio, boot_shell::WifiStation& station,
-            boot::IOtaSink& sink);
+            boot::IOtaSink& sink, boot::WifiStatusCell& status);
 
     /// Tells whether an update is being received: wraps the sink.
     boot::OtaActivitySink update;
     /// Roaming interface of the core over the seam.
     boot_shell::EspWifiRoaming radio;
     /// Wi-Fi status: written by the Wi-Fi task, read by the health card.
-    boot::WifiStatusCell status;
+    boot::WifiStatusCell& status;
     /// Looks at the signal and moves to a better node.
     boot::RoamingService service;
     /// The service, at most once in every roaming poll period.
@@ -202,24 +224,17 @@ struct Roaming {
     boot::PeriodicPair loop;
 };
 
-// uses-cert: stamp GOLD 390B-8D35-EBED-06D6
+// uses-cert: stamp GOLD B08D-C342-DE9D-BEB3
 struct MaintenanceStores {
-    /// Builds the stores over the NVS seam; the safe credentials are the
-    /// fallback of the production ones.
-    MaintenanceStores(StorageSeams& storage,
-                      const boot::IWifiCredentialSource& safe);
+    /// Builds the password store over the NVS seam and keeps the home Wi-Fi.
+    MaintenanceStores(StorageSeams& storage, HomeWifi& home);
 
     /// Blobs of the BLE namespace, where the password record is kept.
     boot_shell::NvsBlobStore passwordBlobs;
-    /// Blobs of the production Wi-Fi namespace.
-    boot_shell::NvsBlobStore wifiBlobs;
     /// Password record of the BLE maintenance.
     ble_shell::NvsPasswordStore passwords;
-    /// Production Wi-Fi credentials: read, and written by the wifi-set
-    /// command; the safe namespace is never written.
-    boot_shell::NvsWifiProdStore wifi;
-    /// Credentials the boot uses: the production ones first, then the safe.
-    boot::FallbackCredentialSource credentials;
+    /// Home Wi-Fi: the credentials the boot uses and wifi-set writes.
+    HomeWifi& home;
 };
 
 // uses-cert: stamp GOLD A01D-58D2-EBA7-342F
@@ -264,12 +279,12 @@ struct MaintenanceGuard {
     ble_maint::PhysicalPresence presence;
 };
 
-// uses-cert: stamp GOLD FE42-803E-B218-79A1
+// uses-cert: stamp GOLD 70A2-082E-574F-8ECD
 struct Maintenance {
     /// Builds the maintenance pieces over the storage, the persistence and
     /// the board clock.
     Maintenance(StorageSeams& storage, Persistence& persistence,
-                const core::IMonotonicClock& clock);
+                const core::IMonotonicClock& clock, HomeWifi& home);
 
     /// Stores of the password and of the Wi-Fi credentials.
     MaintenanceStores stores;
@@ -419,13 +434,15 @@ struct Seams {
     TimeSeams time;
 };
 
-// uses-cert: stamp GOLD 8975-F8EB-463B-E375
+// uses-cert: stamp GOLD F6EB-0330-F73C-4D8F
 struct Foundations {
     /// Builds the groups every other group stands on, over the seams.
     explicit Foundations(Seams& seams);
 
     /// Flash-backed state of the boot.
     Persistence persistence;
+    /// Home Wi-Fi: credentials, choice and published status.
+    HomeWifi home;
     /// Station and loopback pieces.
     Link link;
     /// Roaming between the nodes of the network.
@@ -452,7 +469,7 @@ struct BleSideParts {
     Supervision& supervision;
 };
 
-// uses-cert: stamp GOLD A2FF-51EB-9E8F-9701
+// uses-cert: stamp GOLD FCCA-09FC-5BF1-0846
 struct BleSide {
     /// Builds the BLE maintenance over the parts it is given.
     explicit BleSide(const BleSideParts& parts);

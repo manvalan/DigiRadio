@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CD13-04DC-1118-B95B
+// uses-cert: stamp-file GOLD A520-5C3B-2ADC-A6CC
 /// @file
 /// Wi-Fi station: start once, configure, join; the link is sampled by tick.
 
@@ -28,37 +28,47 @@ boot::BootError connectFailed(EspCode code) noexcept
 
 }  // namespace
 
-// uses-cert: stamp GOLD 7030-B2EF-0EF9-973A
-WifiStation::WifiStation(IEspWifiApi& api) noexcept : api_(api) {}
+// uses-cert: stamp GOLD 0EC5-1DBC-DC45-9063
+WifiStation::WifiStation(IEspWifiApi& api, boot::CredentialChooser& chooser,
+                         boot::WifiStatusCell& status) noexcept
+    : api_(api), chooser_(chooser), status_(status)
+{
+}
 
-// uses-cert: stamp GOLD 8148-2132-AB70-DFCF
+// uses-cert: stamp GOLD 4EAE-096C-875B-4541
 std::expected<void, boot::BootError> WifiStation::connect(
     const boot::WifiCredentials& credentials)
 {
     return ensureStarted()
         .and_then([&] { return applyCredentials(credentials); })
-        .and_then([this] { return joinNetwork(); });
+        .and_then([this] {
+            return api_.join().transform_error(connectFailed).transform(
+                [this] { phase_ = Phase::JustJoined; });
+        });
 }
 
-// uses-cert: stamp GOLD F58E-B290-FE8F-A159
+// uses-cert: stamp GOLD C56B-1CAA-F631-609B
 bool WifiStation::isConnected() const
 {
     return !api_.ipAddress().empty();
 }
 
-// uses-cert: stamp GOLD 484E-54DE-9D1F-E7CC
+// uses-cert: stamp GOLD 0ED0-63D7-6A6E-AB5F
 std::string WifiStation::ipAddress() const
 {
     return api_.ipAddress();
 }
 
-// uses-cert: stamp GOLD 7352-37A5-01F5-4CB5
+// uses-cert: stamp GOLD D550-DC44-FED0-D9CD
 void WifiStation::tick(core::Instant<core::ms> now)
 {
     if (phase_ == Phase::NotJoined) {
         return;
     }
     if (isConnected()) {
+        if (phase_ != Phase::Online) {
+            chooser_.observe(boot::AttemptOutcome::Joined);
+        }
         policy_.recordSuccess();
         phase_ = Phase::Online;
         return;
@@ -67,9 +77,9 @@ void WifiStation::tick(core::Instant<core::ms> now)
 }
 
 /// A link that is not up moves the station along: the first sample starts
-/// the grace, the end of the grace or a lost link arms the first retry, an
-/// armed retry joins again once it is due.
-// uses-cert: stamp GOLD 4328-D34F-BF12-CB72
+/// the grace, a lost link arms the first retry, and the grace or a retry act
+/// once they are due.
+// uses-cert: stamp GOLD BCB1-BB52-795F-4B13
 void WifiStation::advance(core::Instant<core::ms> now)
 {
     switch (phase_) {
@@ -77,26 +87,21 @@ void WifiStation::advance(core::Instant<core::ms> now)
         nextJoin_ = now + boot::kWifiFirstJoinGrace;
         phase_ = Phase::Grace;
         break;
-    case Phase::Grace:
-        if (isDue(now)) {
-            armRetry(now);
-        }
-        break;
     case Phase::Online:
         armRetry(now);
         break;
-    case Phase::Waiting:
-        retryIfDue(now);
-        break;
     case Phase::NotJoined:
+        break;
+    default:
+        retryIfDue(now);
         break;
     }
 }
 
-// uses-cert: stamp GOLD 38A2-BBB6-A9D5-460D
+// uses-cert: stamp GOLD A554-A5B8-216E-2E5F
 std::expected<void, boot::BootError> WifiStation::ensureStarted()
 {
-    if (started_) {
+    if (radio_ != RadioState::NotStarted) {
         return {};
     }
     return api_.startStation()
@@ -105,28 +110,24 @@ std::expected<void, boot::BootError> WifiStation::ensureStarted()
             return api_.setTxPowerQuarterDbm(boot::kWifiTxPowerQuarterDbm)
                 .transform_error(connectFailed);
         })
-        .transform([this] { started_ = true; });
+        .transform([this] { radio_ = RadioState::Started; });
 }
 
-// uses-cert: stamp GOLD C965-808A-F738-43E7
+// uses-cert: stamp GOLD 23A2-B926-B40A-19AC
 std::expected<void, boot::BootError> WifiStation::applyCredentials(
     const boot::WifiCredentials& credentials)
 {
     return api_
         .configure(credentials.ssid(), credentials.password().reveal())
-        .transform_error(connectFailed);
-}
-
-// uses-cert: stamp GOLD 5B02-C99C-B5A9-A1F6
-std::expected<void, boot::BootError> WifiStation::joinNetwork()
-{
-    return api_.join().transform_error(connectFailed).transform([this] {
-        phase_ = Phase::JustJoined;
-    });
+        .transform_error(connectFailed)
+        .transform([this] {
+            radio_ = RadioState::Configured;
+            status_.publishOrigin(chooser_.origin());
+        });
 }
 
 /// The first wait of a lost link counts from the sample that saw it lost.
-// uses-cert: stamp GOLD FA0A-356D-CF20-2360
+// uses-cert: stamp GOLD 24B5-85DD-5BDA-3E0A
 void WifiStation::armRetry(core::Instant<core::ms> now)
 {
     nextJoin_ = now + policy_.nextDelay();
@@ -134,23 +135,53 @@ void WifiStation::armRetry(core::Instant<core::ms> now)
     phase_ = Phase::Waiting;
 }
 
-/// A refused join is not an error here: the next wait comes, then the next
+/// The grace of the first join and every retry end in a failed attempt. A
+/// refused join is not an error here: the next wait comes, then the next
 /// join, and the confirm policy never confirms an image without a link.
-// uses-cert: stamp GOLD 0201-EC76-2062-1F6A
+// uses-cert: stamp GOLD 3566-7EBD-514F-96CB
 void WifiStation::retryIfDue(core::Instant<core::ms> now)
 {
-    if (!isDue(now)) {
+    if (now < nextJoin_) {
         return;
     }
-    static_cast<void>(api_.join());
+    if (phase_ != Phase::Waiting) {
+        noteFailure();
+    }
+    if (phase_ == Phase::Grace) {
+        armRetry(now);
+        return;
+    }
+    joinAgain();
+    phase_ = Phase::Retrying;
     nextJoin_ = now + policy_.nextDelay();
     policy_.recordFailure();
 }
 
-// uses-cert: stamp GOLD A813-E8C7-2AAF-EB47
-bool WifiStation::isDue(core::Instant<core::ms> now) const noexcept
+/// A join only counts against the store whose credentials the driver holds.
+// uses-cert: stamp GOLD 87E8-4735-C884-8C18
+void WifiStation::noteFailure()
 {
-    return now >= nextJoin_;
+    if (radio_ != RadioState::Configured) {
+        return;
+    }
+    chooser_.observe(boot::AttemptOutcome::Failed);
+    if (chooser_.change() == boot::CredentialsChange::Changed) {
+        radio_ = RadioState::Started;
+    }
+}
+
+/// Credentials the driver refuses are given again at the next retry, and no
+/// join is made with the old ones.
+// uses-cert: stamp GOLD 6566-4C80-7954-DEBD
+void WifiStation::joinAgain()
+{
+    if (radio_ != RadioState::Configured) {
+        const auto credentials = chooser_.read();
+        if (!credentials || !applyCredentials(*credentials)) {
+            return;
+        }
+    }
+    static_cast<void>(api_.join());
 }
 
 }  // namespace boot_shell

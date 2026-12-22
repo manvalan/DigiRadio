@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7B6B-A967-E2BF-386D
+// uses-cert: stamp-file GOLD E7C9-BD7E-D116-F495
 /// @file
 /// Tests of WifiStation on the fake Wi-Fi seam: start, join, and the
 /// reconnection sampled at each tick with the delays of ReconnectPolicy.
@@ -13,9 +13,11 @@
 #include <vector>
 
 #include "boot/boot_error.hpp"
+#include "boot/credential_chooser.hpp"
 #include "boot/reconnect_policy.hpp"
 #include "boot/wifi_constants.hpp"
 #include "boot/wifi_credentials.hpp"
+#include "boot/wifi_status.hpp"
 #include "boot_shell/wifi_station.hpp"
 #include "fake_esp_wifi_api.hpp"
 #include "shell_test_constants.hpp"
@@ -40,6 +42,27 @@ boot::WifiCredentials validCredentials()
     return std::move(*made);
 }
 
+/// Store that always holds the network of the given name.
+// uses-cert: stamp GOLD 2B5A-7529-97D8-D249
+class NamedSource final : public boot::IWifiCredentialSource {
+public:
+    /// Holds the network of the given name.
+    // uses-cert: stamp GOLD 6F70-200E-85F6-B3B6
+    explicit NamedSource(const char* ssid) : ssid_(ssid) {}
+
+    /// The stored credentials.
+    // uses-cert: stamp GOLD 3123-D08C-72BD-FB3C
+    std::expected<boot::WifiCredentials, boot::CredError> read()
+        const override
+    {
+        return boot::WifiCredentials::create(
+            ssid_, boot_shell_test::kTestPassphrase);
+    }
+
+private:
+    const char* ssid_;
+};
+
 /// Number of entries of the call log that equal the given one.
 // uses-cert: stamp GOLD E9D7-EC66-CBE7-4C8D
 std::size_t countCalls(const std::vector<std::string>& calls,
@@ -50,7 +73,7 @@ std::size_t countCalls(const std::vector<std::string>& calls,
 }
 
 /// Fixture: a station on the fake seam, with a connect that succeeds.
-// uses-cert: stamp GOLD A425-F75D-7344-A543
+// uses-cert: stamp GOLD EE73-11F5-2688-201C
 class WifiStationFixture : public ::testing::Test {
 protected:
     /// Connects with the valid credentials and expects success.
@@ -71,8 +94,22 @@ protected:
         return boot::kWifiFirstJoinGrace;
     }
 
+    /// Ticks once per sample period, from the start to the given uptime.
+    // uses-cert: stamp GOLD 99ED-4391-C148-9B0F
+    void tickThrough(Delay from, Delay to)
+    {
+        for (Delay now = from; now <= to;
+             now = now + boot_shell_test::kStationSample) {
+            station_.tick(at(now));
+        }
+    }
+
     FakeEspWifiApi api_;
-    boot_shell::WifiStation station_{api_};
+    NamedSource production_{boot_shell_test::kTestSsid};
+    NamedSource safe_{boot_shell_test::kSafeTestSsid};
+    boot::CredentialChooser chooser_{production_, safe_};
+    boot::WifiStatusCell status_;
+    boot_shell::WifiStation station_{api_, chooser_, status_};
 };
 
 }  // namespace
@@ -307,4 +344,74 @@ TEST_F(WifiStationFixture, ALinkLostAfterTheFirstJoinIsRetriedWithoutGrace)
     station_.tick(at(Delay{2} + boot::kReconnectBaseDelay));
 
     EXPECT_EQ(countCalls(api_.state.calls, "join"), 2U);
+}
+
+// uses-cert: stamp GOLD 01D2-FA01-F2A7-C9E8
+TEST_F(WifiStationFixture, FiveFailedJoinsGiveTheDriverTheSafeCredentials)
+{
+    connectValid();
+    const Delay due = boot_shell_test::kFirstStoreSwitch;
+
+    tickThrough(Delay{0}, due - boot_shell_test::kStationSample);
+    EXPECT_EQ(api_.state.configuredSsid, boot_shell_test::kTestSsid);
+    EXPECT_EQ(countCalls(api_.state.calls, "join"),
+              boot::kCredentialSwitchAfterFailures);
+
+    station_.tick(at(due));
+
+    EXPECT_EQ(api_.state.configuredSsid, boot_shell_test::kSafeTestSsid);
+    EXPECT_EQ(api_.state.calls.back(), "join");
+    EXPECT_EQ(status_.read().origin, boot::CredentialOrigin::Safe);
+}
+
+// uses-cert: stamp GOLD 70EA-2695-2A04-7354
+TEST_F(WifiStationFixture, FiveMoreFailedJoinsGoBackToProduction)
+{
+    connectValid();
+    const Delay back = boot_shell_test::kFirstStoreSwitch +
+                       boot::kReconnectMaxDelay *
+                           boot::kCredentialSwitchAfterFailures;
+
+    tickThrough(Delay{0}, back - boot_shell_test::kStationSample);
+    EXPECT_EQ(api_.state.configuredSsid, boot_shell_test::kSafeTestSsid);
+
+    station_.tick(at(back));
+
+    EXPECT_EQ(api_.state.configuredSsid, boot_shell_test::kTestSsid);
+    EXPECT_EQ(status_.read().origin, boot::CredentialOrigin::Production);
+}
+
+// uses-cert: stamp GOLD 4B13-B9CB-8641-1EC6
+TEST_F(WifiStationFixture, AFailedConfigureIsRetriedBeforeAnyJoin)
+{
+    connectValid();
+    const Delay due = boot_shell_test::kFirstStoreSwitch;
+    tickThrough(Delay{0}, due - boot_shell_test::kStationSample);
+    api_.state.faults.configure = boot_shell_test::kEspErrInvalidState;
+    const std::size_t joins = countCalls(api_.state.calls, "join");
+    station_.tick(at(due));
+    EXPECT_EQ(countCalls(api_.state.calls, "join"), joins);
+
+    api_.state.faults.configure = boot_shell::kEspOk;
+    station_.tick(at(due + boot::kReconnectMaxDelay));
+
+    EXPECT_EQ(api_.state.configuredSsid, boot_shell_test::kSafeTestSsid);
+    EXPECT_EQ(countCalls(api_.state.calls, "join"), joins + 1);
+}
+
+// uses-cert: stamp GOLD 498D-5915-0530-1839
+TEST_F(WifiStationFixture, AJoinThatSucceedsKeepsTheStore)
+{
+    connectValid();
+    tickThrough(Delay{0}, boot_shell_test::kFirstStoreSwitch);
+    api_.setAddress(boot_shell_test::kTestAddress);
+    const Delay joined =
+        boot_shell_test::kFirstStoreSwitch + boot_shell_test::kStationSample;
+    station_.tick(at(joined));
+    api_.clearAddress();
+
+    tickThrough(joined + boot_shell_test::kStationSample,
+                joined + boot::kReconnectMaxDelay);
+
+    EXPECT_EQ(api_.state.configuredSsid, boot_shell_test::kSafeTestSsid);
 }

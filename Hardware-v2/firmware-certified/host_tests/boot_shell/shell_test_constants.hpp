@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2DA5-1574-FB99-4FD4
+// uses-cert: stamp-file GOLD AC41-BB74-64C8-C617
 /// @file
 /// Constants used only by the boot-shell host tests: byte patterns, image
 /// offsets and the ESP-IDF error codes the fakes return.
@@ -223,5 +223,15 @@ constexpr std::size_t kPassphraseFieldBytes = 64;
 
 /// Value of a field byte that no copy has written.
 constexpr std::uint8_t kUnwrittenByte = 170;
+
+/// Network name of the safe store in the tests of the station.
+constexpr char kSafeTestSsid[] = "safe-network";
+
+/// Time between two ticks of the station.
+constexpr core::Delay<core::ms> kStationSample{1000};
+
+/// Uptime of the fifth failed join: the grace of 15 s, then the waits of
+/// 5, 10, 20, 40 and 60 s.
+constexpr core::Delay<core::ms> kFirstStoreSwitch{150000};
 
 }  // namespace boot_shell_test
