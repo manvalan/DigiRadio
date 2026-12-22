@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F29B-9351-7CCB-666F
+// uses-cert: stamp-file GOLD 8E47-6D21-9AE0-F0BF
 /// @file
 /// Collection of the power status.
 #include "power/power_monitor.hpp"
@@ -25,10 +25,10 @@ const PowerStatus& PowerMonitor::last() const noexcept
     return status_;
 }
 
-// uses-cert: stamp GOLD 30BB-3E66-5007-ECAC
+// uses-cert: stamp GOLD 454B-5DE5-2D39-008F
 bool PowerMonitor::due(std::uint32_t nowMs) const noexcept
 {
-    return !readAtMs_.has_value() || nowMs - *readAtMs_ >= kPowerPollMs;
+    return !readAtMs_.has_value() || nowMs - *readAtMs_ >= kPowerPoll.value();
 }
 
 // uses-cert: stamp GOLD 090B-0A93-201C-FEC0

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E76D-D3A4-F3ED-3DA6
+// uses-cert: stamp-file GOLD 8D9E-65EB-513E-0A4A
 /// @file
 /// Periodic status of the charger, the gauge and the alert line.
 #pragma once
@@ -52,9 +52,9 @@ struct PowerStatus {
 };
 
 /// Keeps the last PowerStatus. The chips are read at most once per
-/// kPowerPollMs; the alert line is sampled on every poll, because its
+/// kPowerPoll; the alert line is sampled on every poll, because its
 /// debounce needs samples much closer than that.
-// uses-cert: stamp GOLD 0535-36AB-0210-677E
+// uses-cert: stamp GOLD FEDE-B475-8B01-AE34
 class PowerMonitor {
 public:
     /// Watches the three parts without reading them yet.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3616-9E2F-401C-2A57
+// uses-cert: stamp-file GOLD 6101-D186-BB00-8177
 /// @file
 /// Host tests of the periodic power status.
 
@@ -70,14 +70,14 @@ std::uint8_t byteOf(power::FaultSet faults)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 7E13-2E53-1090-A545
+// uses-cert: stamp GOLD A3DF-FEB2-3677-978F
 TEST(PowerMonitor, KnowsNothingBeforeTheFirstPoll)
 {
     MonitorRig rig;
     EXPECT_EQ(rig.monitor.last().charger, ChargerHealth::Unknown);
     EXPECT_EQ(rig.monitor.last().gauge, GaugeHealth::Unknown);
     EXPECT_EQ(rig.monitor.last().alert, AlertState::Unknown);
-    EXPECT_EQ(power::kPowerPollMs, kExpectedPollMs);
+    EXPECT_EQ(power::kPowerPoll.value(), kExpectedPollMs);
 }
 
 // uses-cert: stamp GOLD 2C09-9D3F-B6BE-FC1C
@@ -163,7 +163,7 @@ TEST(PowerMonitor, RepeatsTheErrorOfTheLastReadWithinThePeriod)
     EXPECT_FALSE(rig.monitor.poll(kStartMs + 1));
 }
 
-// uses-cert: stamp GOLD 1D29-1122-464D-066A
+// uses-cert: stamp GOLD CDA4-B250-5E6B-5FCB
 TEST(PowerMonitor, DebouncesTheAlertOnEveryPoll)
 {
     MonitorRig rig;
@@ -171,7 +171,7 @@ TEST(PowerMonitor, DebouncesTheAlertOnEveryPoll)
     rig.pin.setInputLevel(core::PinLevel::Low);
     ASSERT_TRUE(rig.monitor.poll(kStartMs + 1).has_value());
     ASSERT_TRUE(rig.monitor.poll(
-        kStartMs + 1 + power::kAlertDebounceMs).has_value());
+        kStartMs + 1 + power_test::kExpectedDebounceMs).has_value());
     EXPECT_EQ(rig.monitor.last().alert, AlertState::Active);
 }
 
