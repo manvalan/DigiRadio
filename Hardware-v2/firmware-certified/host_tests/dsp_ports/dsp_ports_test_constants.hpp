@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DF33-4638-5880-EA53
+// uses-cert: stamp-file GOLD 761D-0AA4-FBB5-CBB1
 /// @file
 /// Values of the adapter tests, kept here so that the test sources hold no
 /// number.
@@ -6,6 +6,8 @@
 
 #include <cstddef>
 #include <cstdint>
+
+#include "api/audio_views.hpp"
 
 namespace dsp_ports::test {
 
@@ -20,6 +22,16 @@ constexpr double kOtherGainDb = 3.0;
 constexpr std::uint32_t kOtherCenterHz = 500;
 constexpr double kOtherQ = 0.707;
 constexpr std::uint8_t kSomeLevel = 40;
+
+/// What the app sees of program v5: stage 0 high pass, stages 1 to 5
+/// peaking, to the decimals of the JSON.
+constexpr api::EqBandView kShownBands[] = {
+    {0, 20, 0.705, true},      {-1.01, 103, 1, false},
+    {0.13, 369, 1, false},     {-0.63, 1128, 1, false},
+    {0.13, 3169, 1, false},    {0.5, 7414, 1, false}};
+
+/// Level of both enhancements as the program runs them.
+constexpr std::uint8_t kShownLevel = 100;
 
 /// Reads of the profile made to show that none reaches the bus.
 constexpr std::size_t kRepeatedReads = 100;

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1B25-01AE-9BA4-FD22
+// uses-cert: stamp-file GOLD CC43-1092-0233-C952
 /// @file
 /// Audio control of the HTTP layer over the DSP task.
 
@@ -18,20 +18,25 @@ static_assert(kCommandTimeout + kCommandTimeout
               "apply must answer within the reply time of the port");
 
 std::expected<api::AudioProfileView, api::PortFailure>
-// uses-cert: stamp GOLD 4917-C5F4-6230-7A7D
+// uses-cert: stamp GOLD A25A-CB80-FB7C-663C
 AudioControlAdapter::profile() const
 {
-    return current().and_then(profileOf);
+    return current().and_then([this](const dsp::AudioSettings& now) {
+        return sound_.current().and_then([&now](const SoundView& sound) {
+            return profileOf(now, sound);
+        });
+    });
 }
 
-// uses-cert: stamp GOLD 9F5C-4E03-FC18-A00D
+// uses-cert: stamp GOLD E9A9-4518-F8C1-BE35
 std::expected<void, api::PortFailure> AudioControlAdapter::apply(
     const api::AudioProfileView& profile)
 {
-    if (!canApply(profile)) {
+    if (!canApply(profile.master)) {
         return std::unexpected(api::PortFailure::Rejected);
     }
-    return current()
+    return sound_.apply({profile.eq, profile.enhancements})
+        .and_then([this] { return current(); })
         .and_then([this, &profile](const dsp::AudioSettings& now) {
             return select(now.source, inputOf(profile.source));
         })
@@ -42,7 +47,7 @@ std::expected<void, api::PortFailure> AudioControlAdapter::apply(
 
 /// The audio last published, or why the app cannot have it.
 std::expected<dsp::AudioSettings, api::PortFailure>
-// uses-cert: stamp GOLD 3BE5-7E04-D7C7-1133
+// uses-cert: stamp GOLD A69D-6256-84D8-C56E
 AudioControlAdapter::current() const
 {
     const dsp::DspSnapshot status = snapshot_.latest();
@@ -59,7 +64,7 @@ AudioControlAdapter::current() const
 }
 
 /// Sends the selector command only when the input changes.
-// uses-cert: stamp GOLD 018C-ACF0-241A-3DE9
+// uses-cert: stamp GOLD A113-4BA7-E311-2D31
 std::expected<void, api::PortFailure> AudioControlAdapter::select(
     dsp::SourceIndex from, dsp::SourceIndex to)
 {
@@ -70,7 +75,7 @@ std::expected<void, api::PortFailure> AudioControlAdapter::select(
 }
 
 /// Carries out one command and translates its failure.
-// uses-cert: stamp GOLD 2DC5-AD6F-CB8E-5789
+// uses-cert: stamp GOLD 65ED-3F6D-3B85-106E
 std::expected<void, api::PortFailure> AudioControlAdapter::send(
     dsp::AudioCommand command)
 {

@@ -752,6 +752,17 @@ add_test(NAME dsp_cell_map_reproducible
   COMMAND ${Python3_EXECUTABLE} -I ${DSP_IMAGE_TOOLS}/make_cell_map.py
           --output ${CMAKE_CURRENT_BINARY_DIR}/cell_map_v5_constants.hpp
           --compare ${DSP_CELL_MAP})
+
+# Sound of program v5 as downloaded: the committed header is what the export
+# gives, and the generator refuses another program.
+set(DSP_EQ_DEFAULT
+  ${CMAKE_CURRENT_SOURCE_DIR}/../components/dsp_core/include/dsp/eq_default_v5_constants.hpp)
+add_test(NAME dsp_eq_default_tests
+  COMMAND ${Python3_EXECUTABLE} -I ${DSP_IMAGE_TOOLS}/test_make_eq_default.py)
+add_test(NAME dsp_eq_default_reproducible
+  COMMAND ${Python3_EXECUTABLE} -I ${DSP_IMAGE_TOOLS}/make_eq_default.py
+          --output ${CMAKE_CURRENT_BINARY_DIR}/eq_default_v5_constants.hpp
+          --compare ${DSP_EQ_DEFAULT})
 # Pin probe.
 target_sources(platform_core PRIVATE
   ../components/platform_core/src/probe_request.cpp
@@ -1543,6 +1554,7 @@ add_test(NAME compact_status_tests COMMAND compact_status_tests)
 add_library(dsp_ports
   ../components/dsp_ports/src/audio_control_adapter.cpp
   ../components/dsp_ports/src/command_call.cpp
+  ../components/dsp_ports/src/factory_sound.cpp
   ../components/dsp_ports/src/mute_adapter.cpp
   ../components/dsp_ports/src/profile_mapping.cpp
   ../components/dsp_ports/src/source_route_adapter.cpp)
@@ -1552,6 +1564,7 @@ target_link_libraries(dsp_ports PUBLIC dsp_core svc_source net_api)
 add_executable(dsp_ports_tests
   dsp_ports/audio_control_adapter_tests.cpp
   dsp_ports/end_to_end_tests.cpp
+  dsp_ports/factory_sound_tests.cpp
   dsp_ports/profile_mapping_tests.cpp
   dsp_ports/mute_adapter_tests.cpp
   dsp_ports/source_route_adapter_tests.cpp)
