@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D414-AAFE-4EEB-E72F
+// uses-cert: stamp-file GOLD 3787-347A-7491-E2A2
 /// @file
 /// Host tests of the profile sink, against a published status and against
 /// the real DSP task.
@@ -22,12 +22,14 @@
 #include "sound_test_constants.hpp"
 #include "task_bench.hpp"
 #include "task_thread.hpp"
+#include "timed.hpp"
 
 namespace {
 
 namespace values = dsp_ports::test;
 using Result = std::expected<void, svc::SinkError>;
 using dsp_ports::SoundProfileSinkAdapter;
+using dsp_ports::test::timed;
 using svc::ProfiledSource;
 using svc::SinkError;
 
@@ -66,16 +68,6 @@ struct SinkBench {
     /// The sink under test.
     SoundProfileSinkAdapter sink{mailbox, snapshot};
 };
-
-/// How long the call took.
-template <typename Call>
-// uses-cert: stamp GOLD BCE4-F8BD-3DD7-CF9E
-std::chrono::steady_clock::duration timed(Call call)
-{
-    const auto start = std::chrono::steady_clock::now();
-    call();
-    return std::chrono::steady_clock::now() - start;
-}
 
 /// A profile with a band in one stage, softer than the calibration.
 // uses-cert: stamp GOLD 72A8-7FB5-5D55-24DB
