@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6C90-7C3D-153E-C1E7
+// uses-cert: stamp-file GOLD 799A-0C8B-E98D-45A2
 /// @file
 /// Host tests of the rule of a board without Wi-Fi credentials.
 
@@ -10,16 +10,19 @@
 #include "boot/boot_constants.hpp"
 #include "boot/no_credentials_policy.hpp"
 #include "test_constants.hpp"
+#include "../instant_at.hpp"
 
 namespace {
+
+using test_time::at;
 
 using boot::BleStatus;
 using boot::CredentialPresence;
 using boot::NoCredentialsVerdict;
 
 /// A time hours after the start.
-constexpr std::uint32_t kHoursLaterMs =
-    std::numeric_limits<std::uint32_t>::max() / 2;
+constexpr core::Delay<core::ms> kHoursLater{
+    std::numeric_limits<std::uint32_t>::max() / 2};
 
 /// The states of the BLE that offer no way in.
 constexpr BleStatus kNoWayStates[] = {
@@ -28,98 +31,101 @@ constexpr BleStatus kNoWayStates[] = {
     BleStatus::Stopped};
 
 /// Verdict of a fresh policy after one look at the board.
-// uses-cert: stamp GOLD F3B6-B348-070C-F1BC
+// uses-cert: stamp GOLD 3B07-0493-176D-9861
 NoCredentialsVerdict verdictAfter(CredentialPresence presence, BleStatus ble,
-                                  std::uint32_t nowMs)
+                                  core::Delay<core::ms> now)
 {
-    boot::NoCredentialsPolicy policy{0};
-    policy.observe(presence, ble, nowMs);
+    boot::NoCredentialsPolicy policy{at(core::Delay<core::ms>{0})};
+    policy.observe(presence, ble, at(now));
     return policy.verdict();
 }
 
 /// The delay is two minutes.
-// uses-cert: stamp GOLD 55E5-3843-DF3D-82F2
+// uses-cert: stamp GOLD 6F2E-92A2-8438-B540
 TEST(NoCredentialsPolicy, DelayIsTwoMinutes)
 {
-    EXPECT_EQ(boot::kNoCredentialsSafeDelayMs,
-              boot_test::kExpectedNoCredentialsDelayMs);
+    EXPECT_EQ(boot::kNoCredentialsSafeDelay,
+              boot_test::kExpectedNoCredentialsDelay);
 }
 
 /// With credentials the board stays, whatever the BLE shows.
-// uses-cert: stamp GOLD F980-4900-0BDD-A0B3
+// uses-cert: stamp GOLD 810F-9057-C575-63DE
 TEST(NoCredentialsPolicy, PresentCredentialsAlwaysStay)
 {
     for (const BleStatus ble : kNoWayStates) {
         EXPECT_EQ(verdictAfter(CredentialPresence::Present, ble,
-                               kHoursLaterMs),
+                               kHoursLater),
                   NoCredentialsVerdict::Stay);
     }
 }
 
 /// A BLE that runs, open or waiting, keeps the board for hours.
-// uses-cert: stamp GOLD 3958-E455-D5F0-7BAE
+// uses-cert: stamp GOLD BC3F-1F17-DE82-83A8
 TEST(NoCredentialsPolicy, UsableBleStays)
 {
     EXPECT_EQ(verdictAfter(CredentialPresence::Missing, BleStatus::Running,
-                           kHoursLaterMs),
+                           kHoursLater),
               NoCredentialsVerdict::Stay);
     EXPECT_EQ(verdictAfter(CredentialPresence::Missing, BleStatus::Locked,
-                           kHoursLaterMs),
+                           kHoursLater),
               NoCredentialsVerdict::Stay);
 }
 
 /// A BLE not checked yet is waited for.
-// uses-cert: stamp GOLD 503A-9130-B475-A3D8
+// uses-cert: stamp GOLD 0F22-0059-2855-3989
 TEST(NoCredentialsPolicy, UnknownBleStays)
 {
     EXPECT_EQ(verdictAfter(CredentialPresence::Missing, BleStatus::NotStarted,
-                           kHoursLaterMs),
+                           kHoursLater),
               NoCredentialsVerdict::Stay);
 }
 
 /// Just before the delay the board stays.
-// uses-cert: stamp GOLD EA02-4846-B4DF-4325
+// uses-cert: stamp GOLD 6344-5564-E295-7370
 TEST(NoCredentialsPolicy, NoWayStaysBeforeTheDelay)
 {
     EXPECT_EQ(verdictAfter(CredentialPresence::Missing, BleStatus::NoPassword,
-                           boot::kNoCredentialsSafeDelayMs - 1),
+                           boot::kNoCredentialsSafeDelay -
+                               core::Delay<core::ms>{1}),
               NoCredentialsVerdict::Stay);
 }
 
 /// At the delay, every state with no way in leaves for safe.
-// uses-cert: stamp GOLD 21A0-1E7F-8FFD-32D5
+// uses-cert: stamp GOLD E983-21F1-E208-D50C
 TEST(NoCredentialsPolicy, NoWayGoesToSafeAtTheDelay)
 {
     for (const BleStatus ble : kNoWayStates) {
         EXPECT_EQ(verdictAfter(CredentialPresence::Missing, ble,
-                               boot::kNoCredentialsSafeDelayMs),
+                               boot::kNoCredentialsSafeDelay),
                   NoCredentialsVerdict::GoToSafe);
     }
 }
 
-/// The delay is measured across the wrap of the 32-bit uptime.
-// uses-cert: stamp GOLD 9D34-5FDB-C126-6789
-TEST(NoCredentialsPolicy, DelaySurvivesTheWrap)
+/// The delay is measured across 2^32 ms, where a 32-bit uptime would wrap.
+// uses-cert: stamp GOLD 1B53-BFB5-09FB-6AB4
+TEST(NoCredentialsPolicy, DelayHoldsPastThirtyTwoBits)
 {
-    const std::uint32_t start = std::numeric_limits<std::uint32_t>::max() -
-                                boot::kNoCredentialsSafeDelayMs / 2;
+    const auto start = at(core::Delay<core::ms>{
+        std::numeric_limits<std::uint32_t>::max()});
+    const auto due = start + boot::kNoCredentialsSafeDelay;
+    ASSERT_GT(due, start);
     boot::NoCredentialsPolicy policy{start};
     policy.observe(CredentialPresence::Missing, BleStatus::NoPassword,
-                   start + boot::kNoCredentialsSafeDelayMs - 1);
+                   due - core::Delay<core::ms>{1});
     EXPECT_EQ(policy.verdict(), NoCredentialsVerdict::Stay);
-    policy.observe(CredentialPresence::Missing, BleStatus::NoPassword,
-                   start + boot::kNoCredentialsSafeDelayMs);
+    policy.observe(CredentialPresence::Missing, BleStatus::NoPassword, due);
     EXPECT_EQ(policy.verdict(), NoCredentialsVerdict::GoToSafe);
 }
 
 /// The decision is not taken back.
-// uses-cert: stamp GOLD 0DD4-0B00-C2C4-A106
+// uses-cert: stamp GOLD 70B0-050E-4E04-C761
 TEST(NoCredentialsPolicy, GoToSafeStays)
 {
-    boot::NoCredentialsPolicy policy{0};
+    boot::NoCredentialsPolicy policy{at(core::Delay<core::ms>{0})};
     policy.observe(CredentialPresence::Missing, BleStatus::NoPassword,
-                   boot::kNoCredentialsSafeDelayMs);
-    policy.observe(CredentialPresence::Present, BleStatus::Running, 0);
+                   at(boot::kNoCredentialsSafeDelay));
+    policy.observe(CredentialPresence::Present, BleStatus::Running,
+                   at(core::Delay<core::ms>{0}));
     EXPECT_EQ(policy.verdict(), NoCredentialsVerdict::GoToSafe);
 }
 

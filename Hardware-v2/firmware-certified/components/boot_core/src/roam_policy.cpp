@@ -1,38 +1,38 @@
-// uses-cert: stamp-file GOLD 7421-D8A6-9D9F-9B3B
+// uses-cert: stamp-file GOLD DA34-AE88-62F3-7EB5
 /// @file
 /// Decision to move to a stronger node of the same network.
 
 #include "boot/roam_policy.hpp"
 
 #include "boot/wifi_roam_constants.hpp"
+#include "core/levels.hpp"
 
 namespace boot {
 
-// uses-cert: stamp GOLD 9C2C-9111-8E72-F45E
+// uses-cert: stamp GOLD 6014-1BBD-7660-C197
 void RoamPolicy::observe(const RoamInput& input)
 {
     countWeak(input.link.rssi);
     decision_.reset();
     const bool ready = weakReadings_ >= kRoamWeakReadingsRequired;
-    if (input.otaActive || !ready || !pauseElapsed(input.nowMs)) {
+    if (input.otaActive || !ready || !pauseElapsed(input.now)) {
         return;
     }
     decision_ = bestNode(input);
     if (decision_) {
-        lastMoveMs_ = input.nowMs;
-        hasMoved_ = true;
+        lastMove_ = input.now;
         weakReadings_ = 0;
     }
 }
 
-// uses-cert: stamp GOLD B121-EFF4-1FFD-6D5B
+// uses-cert: stamp GOLD 6785-3156-534A-335A
 std::optional<Bssid> RoamPolicy::decision() const noexcept
 {
     return decision_;
 }
 
-// uses-cert: stamp GOLD 823F-123B-13F1-109A
-void RoamPolicy::countWeak(std::int8_t rssi) noexcept
+// uses-cert: stamp GOLD A42E-01F4-DA17-C2E2
+void RoamPolicy::countWeak(core::Level<core::dBm> rssi) noexcept
 {
     if (rssi >= kRoamThresholdDbm) {
         weakReadings_ = 0;
@@ -41,20 +41,23 @@ void RoamPolicy::countWeak(std::int8_t rssi) noexcept
     }
 }
 
-// uses-cert: stamp GOLD E38E-424E-75B8-1DEF
-bool RoamPolicy::pauseElapsed(std::uint32_t nowMs) const noexcept
+// uses-cert: stamp GOLD 6AB8-8878-0CC9-BDDD
+bool RoamPolicy::pauseElapsed(core::Instant<core::ms> now) const noexcept
 {
-    return !hasMoved_ || nowMs - lastMoveMs_ >= kRoamMinIntervalMs;
+    return !lastMove_ || now - *lastMove_ >= kRoamMinInterval;
 }
 
-// uses-cert: stamp GOLD 6226-3859-0D62-182A
+// uses-cert: stamp GOLD F9FC-8300-B1DD-BEEA
 std::optional<Bssid> RoamPolicy::bestNode(const RoamInput& input) const
 {
-    const int needed = input.link.rssi + kRoamHysteresisDb;
+    const core::Level<core::dBm> needed =
+        core::shifted(input.link.rssi, kRoamHysteresisDb);
     std::optional<Bssid> best;
-    int bestRssi = needed - 1;
+    core::Level<core::dBm> bestRssi = needed;
     for (const ApCandidate& node : input.candidates) {
-        if (node.bssid != input.link.bssid && node.rssi > bestRssi) {
+        const bool beats =
+            best ? node.rssi > bestRssi : node.rssi >= needed;
+        if (node.bssid != input.link.bssid && beats) {
             best = node.bssid;
             bestRssi = node.rssi;
         }

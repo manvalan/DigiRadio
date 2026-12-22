@@ -1,7 +1,8 @@
-// uses-cert: stamp-file GOLD C4F6-5308-3E47-6261
+// uses-cert: stamp-file GOLD 9AC6-AD86-4819-043C
 /// @file
 /// Values used by the tests of the services shell.
 #pragma once
+
 
 #include <cstddef>
 #include <array>
@@ -26,12 +27,5 @@ inline constexpr std::array<std::string_view, 2> kSourceEndings{".cpp",
                                                                 ".hpp"};
 
 /// Uptimes around the retry period, and one close to the 32-bit wrap.
-inline constexpr std::uint32_t kStartMs = 0;
-inline constexpr std::uint32_t kBeforeRetryMs = 4999;
-inline constexpr std::uint32_t kRetryMs = 5000;
-inline constexpr std::uint32_t kLaterMs = 20000;
-inline constexpr std::uint32_t kNearWrapMs = 0xFFFFF000;
-inline constexpr std::uint32_t kWrappedEarlyMs = 0x00000387;
-inline constexpr std::uint32_t kWrappedDueMs = 0x00000388;
 
 }  // namespace services_shell_test
