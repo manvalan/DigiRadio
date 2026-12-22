@@ -1379,6 +1379,18 @@ target_link_libraries(fs_service_tests PRIVATE storage_core
   GTest::gtest_main Threads::Threads)
 add_test(NAME fs_service_tests COMMAND fs_service_tests)
 
+# File adapter of the filesystem, on a temporary directory.
+add_library(storage_posix_io
+  ../components/storage_shell/src/posix_file_io.cpp)
+target_include_directories(storage_posix_io PUBLIC
+  ../components/storage_shell/include)
+target_link_libraries(storage_posix_io PUBLIC storage_core)
+
+add_executable(posix_file_io_tests storage_shell/posix_file_io_tests.cpp)
+target_link_libraries(posix_file_io_tests PRIVATE storage_posix_io
+  GTest::gtest_main)
+add_test(NAME posix_file_io_tests COMMAND posix_file_io_tests)
+
 # Services NVS adapter (10.8).
 add_library(svc_shell_lib
   ../components/services_shell/src/nvs_services_store.cpp)
