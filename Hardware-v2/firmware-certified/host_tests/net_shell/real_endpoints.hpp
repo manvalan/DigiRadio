@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1722-8CFC-3123-6C7D
+// uses-cert: stamp-file GOLD 72E6-D094-8FDB-4AB4
 /// @file
 /// Every real endpoint of net_api over its fake port, as the ApiServer tests
 /// compose them.
@@ -159,19 +159,18 @@ struct AnalogSide {
 };
 
 /// The real Wi-Fi endpoints of net_api and their fake ports.
-// uses-cert: stamp GOLD ABEA-0B03-03E9-2FCB
+// uses-cert: stamp GOLD A7E6-082A-C7DA-FBA6
 struct WifiSide {
-    // uses-cert: stamp GOLD B8F6-6834-136B-6DDC
+    // uses-cert: stamp GOLD 6C6B-1E05-E725-5276
     explicit WifiSide(Ports& ports)
-        : provision(setup, restart, ports.gate),
-          reset(setup, restart, ports.gate),
+        : provision(setup, ports.gate),
+          reset(setup, ports.gate),
           scan(scanner, ports.gate)
     {
     }
 
     api_test::FakeWifiSetup setup;
     api_test::FakeWifiScan scanner;
-    api_test::FakeRestartScheduler restart;
     api::WifiProvisionEndpoint provision;
     api::WifiResetEndpoint reset;
     api::WifiScanEndpoint scan;

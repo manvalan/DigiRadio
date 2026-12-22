@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E6B4-D7D3-C596-E814
+// uses-cert: stamp-file GOLD 3900-095F-E94E-6580
 /// @file
 /// Values used only by the net_api host tests.
 #pragma once
@@ -109,9 +109,6 @@ constexpr int kRssiDbm = -48;
 
 /// Channel of a network seen by a scan.
 constexpr std::uint8_t kWifiChannel = 6;
-
-/// Time the Wi-Fi changes leave before the restart, of the contract.
-constexpr core::Delay<core::s> kRestartDelay{3};
 
 /// Time a fading sleep still has.
 constexpr core::Delay<core::s> kSecondsLeft{25};
