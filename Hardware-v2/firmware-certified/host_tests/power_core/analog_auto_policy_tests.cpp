@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8C15-20F2-24E4-B6A5
+// uses-cert: stamp-file GOLD 7FD5-5F10-8899-D0A7
 /// @file
 /// Host tests of the automatic power-on: policy, preset token and control.
 
@@ -133,6 +133,17 @@ TEST(AnalogAutoPolicy, AReadingOlderThanTheMarkIsRefused)
 
     EXPECT_FALSE(rig.policy.mayAutoEnable(kBoot - kOneMs));
     EXPECT_FALSE(rig.policy.mayAutoEnable(kBoot - kOneMs - kOneMs));
+}
+
+/// Further back than the delay: a distance is not an elapsed time.
+// uses-cert: stamp GOLD 91DD-6BC8-5030-B38E
+TEST(AnalogAutoPolicy, AReadingFarOlderThanTheMarkIsRefused)
+{
+    AutoRig rig;
+    rig.finishBoot();
+
+    EXPECT_FALSE(rig.policy.mayAutoEnable(
+        kBoot - power::kAnalogAutoDelay - kOneMs));
 }
 
 // uses-cert: stamp GOLD 44DE-D2C0-920E-D0E3

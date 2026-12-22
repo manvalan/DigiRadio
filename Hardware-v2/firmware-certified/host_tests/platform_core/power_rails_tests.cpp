@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F5DF-739C-112D-DA35
+// uses-cert: stamp-file GOLD 65CB-8BC9-3CF7-0F87
 /// @file
 /// Host tests of the power rails, run through the GPIO pin fake.
 
@@ -162,6 +162,18 @@ TEST(PowerRails, AReadingFromBeforePowerOnIsNotSettled)
     AnalogGate gate{rails, AnalogPins::fromSource(analog.source)};
     ASSERT_TRUE(gate.enableAnalog(kCommand, kPowerOn).has_value());
     EXPECT_FALSE(rails.settled(kPowerOn - kOneMs));
+}
+
+/// Further back than the settle time: a distance is not an elapsed time.
+// uses-cert: stamp GOLD 381D-6DDF-2F7E-3EAC
+TEST(PowerRails, AReadingFarBeforePowerOnIsNotSettled)
+{
+    FakeGpioPin pin;
+    PowerRails rails{pin};
+    FakeAnalogPins analog;
+    AnalogGate gate{rails, AnalogPins::fromSource(analog.source)};
+    ASSERT_TRUE(gate.enableAnalog(kCommand, kPowerOn).has_value());
+    EXPECT_FALSE(rails.settled(kPowerOn - kExpectedSettle - kOneMs));
 }
 
 // uses-cert: stamp GOLD BFD7-6151-091A-FE1E
