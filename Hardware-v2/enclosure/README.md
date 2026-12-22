@@ -7,7 +7,7 @@ Two-part snap-fit case for the v2 board, for a Bambu Lab X1C with AMS. Outside s
 | `igiradio_v2_case.3mf` | Both shells on one plate, with a filament on each part |
 | `stl/` | Single-colour shells in print orientation |
 | `step/` | Every part, in the coordinates of `../3d/digiradio-v2.step` |
-| `renders/` | Previews |
+| `renders/` | Previews (`scritte-fiancata.png`: labels on the side walls) |
 | `foto/` | Photos of the printed case: translucent white PETG with black lettering, and a gold printed dummy board inside |
 | `digiradio_v2_case.py` | Parametric CadQuery model that generates all of the above |
 | `check_fit.py` | Clash check against the board STEP and the battery |
@@ -18,10 +18,10 @@ Open the 3MF in Bambu Studio and load four filaments:
 
 | Slot | Part | Suggested |
 |---|---|---|
-| 1 | Upper shell | White |
-| 2 | Lower shell | Navy |
-| 3 | Lettering, line, reset cap | Teal |
-| 4 | LED light pipe | Translucent (or white) |
+| 3 | Lower shell, lettering on the top, line, reset cap | Black |
+| 4 | Upper shell, lettering on the lower shell, LED light pipe | Translucent white |
+
+The top carries only the name. The OPT, USB-C, RESET and ANT labels are inlaid 0.6 mm in the side walls of the lower shell, under their openings, so they print upright and stay sharp.
 
 Use PETG if you can, because the snap arms flex by about 1.2 % when they close. Print with 0.2 mm layers on the textured PEI plate, no supports. Avoid carbon-filled or metallic filament, which would detune the Wi-Fi and Bluetooth antennas.
 
@@ -43,4 +43,4 @@ python digiradio_v2_case.py
 python check_fit.py
 ```
 
-The lettering uses Arial Bold from the macOS system fonts; change `FONT` on other systems. `NAME` sets the name on the case.
+The lettering uses Arial Bold from the macOS system fonts, or Liberation Sans Bold (same metrics) on Linux. `NAME` sets the name on the case.

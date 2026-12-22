@@ -99,19 +99,26 @@ SIDE_VENT_Z = (5.0, 10.5)
 
 # Inlays
 NAME = "igiRadio"
-# AMS slots
-FIL_UPPER, FIL_LOWER, FIL_ACCENT, FIL_PIPE = 1, 2, 3, 4
+# AMS slots, as in the printed case: translucent white top, black bottom,
+# black lettering on the top and white lettering on the bottom
+FIL_UPPER, FIL_LOWER, FIL_UPPER_ACCENT, FIL_LOWER_ACCENT, FIL_PIPE = 4, 3, 3, 4, 4
 
 # Bed layout, mm
 PLATE_MARGIN_X, PLATE_SPACING, PLATE_Y = 45.0, 15.0, 85.0
 
 FONT = "/System/Library/Fonts/Supplemental/Arial Bold.ttf"
-ROOF_TEXT = [
-    (NAME, 55.0, -130.0, 9.0),
-    ("USB-C", 45.96, -104.0, 3.5),
-    ("OPT", 33.04, -104.0, 3.5),
-    ("ANT", 31.0, -119.39, 3.5),
-    ("RESET", 74.65, -117.0, 3.5),
+if not Path(FONT).exists():  # same metrics as Arial Bold
+    FONT = "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf"
+ROOF_TEXT = [(NAME, 55.0, -130.0, 9.0)]
+# Connector labels on the side walls of the lower shell, under their
+# openings: (text, wall, position along the wall, z of the text centre).
+# Printed upright, so the letters are built layer by layer and stay sharp.
+SIDE_TEXT_SIZE, SIDE_TEXT_Z, SIDE_INLAY = 4.0, -4.6, 0.6
+SIDE_TEXT = [
+    ("OPT", "far", 33.04),
+    ("USB-C", "far", 45.96),
+    ("RESET", "far", 74.65),
+    ("ANT", "left", SMA["y"]),
 ]
 BOTTOM_TEXT = [(NAME + " v2", 55.0, -130.0, 7.0), ("Li-Po 3.7 V", 55.0, -142.0, 4.5)]
 
@@ -149,6 +156,22 @@ def text_on(plane, entries, depth):
             cq.Workplane(plane)
             .center(x, y if plane.zDir.z > 0 else -y)
             .text(text, size, -depth, fontPath=FONT, halign="center", valign="center")
+        )
+    return union_all(parts)
+
+
+def side_text():
+    """Labels inlaid in the outer face of the far (y+) and left (x-) walls."""
+    parts = []
+    for text, wall, pos in SIDE_TEXT:
+        if wall == "far":
+            plane = cq.Plane(origin=(pos, OY1, SIDE_TEXT_Z), xDir=(-1, 0, 0), normal=(0, 1, 0))
+        else:
+            plane = cq.Plane(origin=(OX0, pos, SIDE_TEXT_Z), xDir=(0, -1, 0), normal=(-1, 0, 0))
+        parts.append(
+            cq.Workplane(plane).text(
+                text, SIDE_TEXT_SIZE, -SIDE_INLAY, fontPath=FONT, halign="center", valign="center"
+            )
         )
     return union_all(parts)
 
@@ -251,7 +274,7 @@ def build_lower():
         body = body.cut(box(x0, x1, y - WINDOW_W / 2, y + WINDOW_W / 2, WINDOW_BOTTOM, WINDOW_TOP))
 
     plane = cq.Plane(origin=(0, 0, Z_BOTTOM), xDir=(1, 0, 0), normal=(0, 0, -1))
-    accent = text_on(plane, BOTTOM_TEXT, INLAY)
+    accent = text_on(plane, BOTTOM_TEXT, INLAY).union(side_text())
     body = body.cut(accent)
     return body, accent
 
@@ -464,11 +487,11 @@ def main():
         return [place(v) for v in verts], tris
 
     groups = [
-        ("Guscio inferiore", place_lower, [("corpo", FIL_LOWER, lower), ("scritte", FIL_ACCENT, lower_accent)]),
+        ("Guscio inferiore", place_lower, [("corpo", FIL_LOWER, lower), ("scritte", FIL_LOWER_ACCENT, lower_accent)]),
         (
             "Guscio superiore",
             place_upper,
-            [("corpo", FIL_UPPER, upper), ("scritte", FIL_ACCENT, upper_accent), ("guida luce", FIL_PIPE, pipe)],
+            [("corpo", FIL_UPPER, upper), ("scritte", FIL_UPPER_ACCENT, upper_accent), ("guida luce", FIL_PIPE, pipe)],
         ),
     ]
     objects = []
