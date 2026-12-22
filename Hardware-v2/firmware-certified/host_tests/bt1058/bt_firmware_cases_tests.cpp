@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 997F-65DB-8005-8608
+// uses-cert: stamp-file GOLD 54A3-8300-C62C-0BB0
 /// @file
 /// The session with a module of each firmware, and with a mute one.
 #include <gtest/gtest.h>
@@ -84,6 +84,16 @@ TEST_F(CaseFixture, AnUnknownVersionWithoutARoleIsDeclared)
     EXPECT_EQ(status(), BtStatus::RoleUnsupported);
     EXPECT_EQ(count(kModeGet), 1);
     EXPECT_EQ(count(kReboot), 0);
+}
+
+/// Without a role the module still does not stay visible.
+// uses-cert: stamp GOLD E6F1-E3F9-48F9-EBE3
+TEST_F(CaseFixture, WithoutARoleThePairingWindowIsStillClosed)
+{
+    auto model = module(bt1058_test::v900(Roles::Neither), {"0", "0", "0"});
+    run(model);
+    EXPECT_EQ(status(), BtStatus::RoleUnsupported);
+    EXPECT_EQ(count(bt1058_test::kPairOff), 1);
 }
 
 /// A module that does not answer AT+VER is an unknown one.

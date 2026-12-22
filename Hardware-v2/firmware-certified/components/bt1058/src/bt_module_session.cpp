@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4961-A446-DFAA-5100
+// uses-cert: stamp-file GOLD 6FBE-2ADC-D75F-9DFB
 /// @file
 /// Conversation with a powered BT1058.
 
@@ -35,16 +35,17 @@ void takePingAnswer(BtAnswerOutcome outcome, BtSettingsSupervisor& settings,
     }
 }
 
-/// The end of a command of the settings: once they are done, the pairing
-/// window is closed once.
-// uses-cert: stamp GOLD E368-5E2A-5E19-5F1E
+/// The end of a command of the settings: once they are done, or done but for
+/// a role no command sets, the pairing window is closed once.
+// uses-cert: stamp GOLD 2E0B-3E7C-6789-4597
 void takeSettingsAnswer(const BtCommandAnswer& answer,
                         core::Instant<core::ms> now,
                         BtSettingsSupervisor& settings,
                         BtLinkFeatures& features)
 {
     settings.onAnswer(answer.outcome, now);
-    if (settings.action() == ReconcileAction::Done) {
+    if (settings.action() == ReconcileAction::Done ||
+        settings.failure() == ReconcileFailure::RoleUnsupported) {
         features.closePairingAtStart();
     }
 }
