@@ -1,9 +1,10 @@
-// uses-cert: stamp-file GOLD 4AFE-EF2B-7373-1B96
+// uses-cert: stamp-file GOLD EA40-35FB-D155-D7FE
 /// @file
 /// Values of the adapter tests, kept here so that the test sources hold no
 /// number.
 #pragma once
 
+#include <chrono>
 #include <cstddef>
 #include <cstdint>
 
@@ -94,5 +95,18 @@ constexpr double kFullScaleDb = 0.0;
 
 /// Times each of two tasks sets the volume while the other does.
 constexpr std::size_t kConcurrentSets = 20;
+
+/// Longest waits agreed for the steps of a change of source: mute, route and
+/// unmute each; the profile, inside the 400 ms of its port; the volume.
+constexpr std::chrono::milliseconds kAgreedSwitchWait{250};
+constexpr std::chrono::milliseconds kAgreedProfileWait{380};
+constexpr std::chrono::milliseconds kAgreedProfileBound{400};
+constexpr std::chrono::milliseconds kAgreedVolumeWait{800};
+
+/// Time the services give the ports of one change of source.
+constexpr std::chrono::milliseconds kSourceChangeBudget{2000};
+
+/// How late a waiting thread may wake on a loaded host.
+constexpr std::chrono::milliseconds kWakeSlack{100};
 
 }  // namespace dsp_ports::test

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 92DD-2E09-7B64-894F
+// uses-cert: stamp-file GOLD FF7C-B26F-4EE5-EC34
 /// @file
 /// Waits and fixed audio settings of the DSP adapters. Values only: no
 /// function lives here.
@@ -12,8 +12,12 @@
 
 namespace dsp_ports {
 
-/// Longest wait for the DSP task to answer one command of source or volume.
+/// Longest wait for the DSP task to answer one command of source or volume
+/// sent by the audio control of the HTTP layer.
 constexpr std::chrono::milliseconds kCommandTimeout{900};
+
+/// Longest wait of one command of a change of source: mute, route or unmute.
+constexpr std::chrono::milliseconds kSwitchCommandTimeout{250};
 
 /// Longest wait for the answer to a change of the sound: a few ticks of the
 /// task, its writes included. With two commands of kCommandTimeout, the most
@@ -25,9 +29,9 @@ constexpr std::chrono::milliseconds kSoundCommandTimeout{180};
 constexpr std::chrono::milliseconds kProfileReplyBound{400};
 
 /// Longest wait for the one command that writes a profile: a tick of the
-/// task (50 ms) and at most fourteen safeloads, with room to stay inside
-/// kProfileReplyBound.
-constexpr std::chrono::milliseconds kProfileCommandTimeout{300};
+/// task (50 ms) and at most fourteen safeloads. It ends 20 ms before
+/// kProfileReplyBound, for a waiter that wakes late.
+constexpr std::chrono::milliseconds kProfileCommandTimeout{380};
 
 /// Calibration of the inputs Radio, Bluetooth and Esp32, in the order of
 /// dsp::TrimInput: what the level of a source is relative to. The program
@@ -38,6 +42,17 @@ constexpr std::array<core::Level<core::ddB>, 3> kInputCalibration{
 
 /// Longest wait of a volume set, which the services and the HTTP layer ask.
 constexpr std::chrono::milliseconds kVolumeTimeout{800};
+
+/// A change of source asks mute, route, the profile, unmute and the volume,
+/// one after the other. Even when each takes all it may, with this margin
+/// for the work between them, it ends within the reply time of the ports.
+constexpr int kSwitchCommandsPerChange = 3;
+constexpr std::chrono::milliseconds kSourceChangeMargin{20};
+static_assert(kSwitchCommandsPerChange * kSwitchCommandTimeout
+                      + kProfileReplyBound + kVolumeTimeout
+                      + kSourceChangeMargin
+                  <= std::chrono::milliseconds{api::kPortReplyTimeoutMs},
+              "a change of source must end within the time of its ports");
 
 /// Steps in one unit of the numbers of the audio profile, as the JSON writes
 /// them: api::kMaxDecimals decimals for a gain, api::kFineDecimals for a Q.

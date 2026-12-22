@@ -1688,6 +1688,7 @@ add_executable(dsp_ports_tests
   dsp_ports/profile_mapping_tests.cpp
   dsp_ports/mute_adapter_tests.cpp
   dsp_ports/routed_source_adapter_tests.cpp
+  dsp_ports/source_change_wait_tests.cpp
   dsp_ports/source_route_adapter_tests.cpp
   dsp_ports/source_sound_mapping_tests.cpp
   dsp_ports/sound_profile_sink_adapter_tests.cpp
