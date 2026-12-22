@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B74B-DECA-3D8C-042F
+// uses-cert: stamp-file GOLD 6850-7DB5-822E-49EB
 /// @file
 /// Limits of the maintenance password accepted over BLE.
 #pragma once
@@ -30,7 +30,10 @@ constexpr std::size_t kSrpSaltBytes = 16;
 constexpr std::size_t kSrpVerifierMaxBytes = 384;
 
 /// Version written as the first byte of every SRP verifier record.
-constexpr std::uint8_t kRecordVersion = 2;
+constexpr std::uint8_t kRecordVersion = 3;
+
+/// Former record version, still read: it has no iterations field.
+constexpr std::uint8_t kLegacyRecordVersion = 2;
 
 /// Bytes of the random salt of the hash that checks the current password.
 constexpr std::size_t kHashSaltBytes = 16;
@@ -38,10 +41,20 @@ constexpr std::size_t kHashSaltBytes = 16;
 /// Bytes of the PBKDF2-HMAC-SHA256 hash of the password (the SHA-256 size).
 constexpr std::size_t kPasswordHashBytes = 32;
 
-/// PBKDF2 iterations of the hash that checks the current password. The
-/// highest value that keeps the derivation under about a second on the S31;
-/// Verifica measures it in the emulator and on the board.
+/// PBKDF2 iterations of the hash of a new record. The highest value that
+/// keeps the derivation under about a second on the S31; Verifica measures it
+/// in the emulator and on the board.
 constexpr std::uint32_t kPbkdf2Iterations = 10000;
+
+/// PBKDF2 iterations of every version 2 record. It describes records already
+/// stored: it must never change.
+constexpr std::uint32_t kLegacyPbkdf2Iterations = 10000;
+
+/// Fewest PBKDF2 iterations a record may declare.
+constexpr std::uint32_t kMinPbkdf2Iterations = 10000;
+
+/// Most PBKDF2 iterations a record may declare.
+constexpr std::uint32_t kMaxPbkdf2Iterations = 100000;
 
 /// User name of the SRP exchange of the maintenance link. It is not a secret:
 /// the phone application is told the same name.
@@ -53,6 +66,9 @@ constexpr std::size_t kRecordVersionBytes = 1;
 /// Bytes of the record field that declares the verifier length.
 constexpr std::size_t kRecordLengthBytes = 2;
 
+/// Bytes of the record field that holds the PBKDF2 iterations (version 3).
+constexpr std::size_t kRecordIterationsBytes = 4;
+
 /// Bytes of the record CRC-32 field at the end of the record.
 constexpr std::size_t kRecordChecksumBytes = 4;
 
@@ -63,15 +79,15 @@ constexpr std::size_t kRecordHeaderBytes =
 /// Bytes of the hash part of the record: its salt and the hash.
 constexpr std::size_t kRecordHashBytes = kHashSaltBytes + kPasswordHashBytes;
 
-/// Smallest well-formed record: header, salt, hash part and checksum, no
-/// verifier byte.
+/// Smallest well-formed record: a version 2 one with no verifier byte, made
+/// of header, salt, hash part and checksum.
 constexpr std::size_t kRecordMinimumBytes = kRecordHeaderBytes + kSrpSaltBytes +
                                             kRecordHashBytes +
                                             kRecordChecksumBytes;
 
-/// Largest well-formed record: the smallest one with the longest verifier.
+/// Largest well-formed record: a version 3 one with the longest verifier.
 constexpr std::size_t kRecordMaxBytes =
-    kRecordMinimumBytes + kSrpVerifierMaxBytes;
+    kRecordMinimumBytes + kRecordIterationsBytes + kSrpVerifierMaxBytes;
 
 /// Failed maintenance sessions tolerated before the channel starts to wait.
 constexpr std::uint32_t kBleFailuresBeforeWait = 5;

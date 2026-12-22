@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8EC6-14A5-742E-95C9
+// uses-cert: stamp-file GOLD 85A3-DE87-21FB-E476
 /// @file
 /// Constants used only by the boot-shell host tests: byte patterns, image
 /// offsets and the ESP-IDF error codes the fakes return.
@@ -7,6 +7,7 @@
 #include <cstddef>
 #include <cstdint>
 
+#include "boot/slot_info.hpp"
 #include "core/quantity.hpp"
 
 namespace boot_shell_test {
@@ -42,7 +43,7 @@ constexpr std::uint8_t kDescriptionByte = 0xE9;
 constexpr std::size_t kTestBlockBytes = 512;
 
 /// Declared size of a test image, well inside the slot capacity.
-constexpr std::size_t kTestImageBytes = 1024;
+constexpr core::Size<core::bytes> kTestImageBytes{1024};
 
 /// Offset of a safe marker that lies well inside the scanned part.
 constexpr std::size_t kMarkerMidOffset = 100000;
@@ -61,6 +62,11 @@ constexpr std::uint8_t kRunningSlotIndex = 0;
 
 /// The other OTA slot, the one a test writes or describes.
 constexpr std::uint8_t kOtherSlotIndex = 1;
+
+/// The same slots as the typed interfaces take them.
+constexpr boot::SlotNumber kRunningSlot{kRunningSlotIndex};
+constexpr boot::SlotNumber kOtherSlot{kOtherSlotIndex};
+constexpr boot::SlotNumber kMissingSlot{kOutOfRangeSlot};
 
 /// A count value that differs from the defaults, read back in the tests.
 constexpr std::uint8_t kStoredCount = 3;

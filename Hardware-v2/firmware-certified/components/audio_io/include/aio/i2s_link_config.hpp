@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 23DA-B0C8-3741-A8A0
+// uses-cert: stamp-file GOLD EC26-C93C-EF68-3046
 /// @file
 /// Validated pins and format of the I2S link.
 #pragma once
@@ -6,19 +6,22 @@
 #include <cstdint>
 #include <expected>
 
+#include "core/gpio_number.hpp"
+#include "core/quantity.hpp"
+
 namespace aio {
 
 /// GPIO numbers of the four lines of the bus.
-// uses-cert: stamp GOLD 6066-9FF7-CDC9-440B
+// uses-cert: stamp GOLD 4C44-E078-E3EF-7F18
 struct I2sGpioNumbers {
     /// Bit clock.
-    std::uint8_t bclk;
+    core::GpioNumber bclk;
     /// Word select.
-    std::uint8_t ws;
+    core::GpioNumber ws;
     /// Data toward the codec.
-    std::uint8_t dout;
+    core::GpioNumber dout;
     /// Data from the codec.
-    std::uint8_t din;
+    core::GpioNumber din;
 
     /// Same numbers on the same lines.
     bool operator==(const I2sGpioNumbers&) const = default;
@@ -36,7 +39,7 @@ enum class I2sConfigError : std::uint8_t {
 
 /// Pins and sample rate of a link that may be opened. Only the factories
 /// build one, so every instance is valid.
-// uses-cert: stamp GOLD 8F26-1BBA-7C4C-B20F
+// uses-cert: stamp GOLD B038-B98A-6971-E636
 class I2sLinkConfig {
 public:
     /// Configuration of the DigiRadio v2 board.
@@ -44,7 +47,9 @@ public:
 
     /// Validates the pins and the rate chosen by a caller.
     [[nodiscard]] static std::expected<I2sLinkConfig, I2sConfigError>
-    create(const I2sGpioNumbers& pins, std::uint32_t rateHz) noexcept;
+    make(
+        const I2sGpioNumbers& pins,
+        core::Frequency<core::Hz> rate) noexcept;
 
     /// GPIO numbers of the four lines.
     // uses-cert: stamp GOLD 2626-A684-71BA-E601
@@ -53,23 +58,27 @@ public:
         return pins_;
     }
 
-    /// Sample rate in hertz.
-    // uses-cert: stamp GOLD B0C9-B9C7-D9EE-29C9
-    [[nodiscard]] std::uint32_t rateHz() const noexcept { return rateHz_; }
+    /// Sample rate of the bus.
+    // uses-cert: stamp GOLD 7E0D-9091-9A72-E108
+    [[nodiscard]] core::Frequency<core::Hz> sampleRate() const noexcept
+    {
+        return rate_;
+    }
 
     /// Same pins and same rate.
     bool operator==(const I2sLinkConfig&) const = default;
 
 private:
     /// Stores values that a factory has already validated.
-    // uses-cert: stamp GOLD A792-F96D-97E3-5FC7
-    I2sLinkConfig(const I2sGpioNumbers& pins, std::uint32_t rateHz) noexcept
-        : pins_{pins}, rateHz_{rateHz}
+    // uses-cert: stamp GOLD D37B-D259-D251-86CD
+    I2sLinkConfig(
+        const I2sGpioNumbers& pins, core::Frequency<core::Hz> rate) noexcept
+        : pins_{pins}, rate_{rate}
     {
     }
 
     I2sGpioNumbers pins_;
-    std::uint32_t rateHz_;
+    core::Frequency<core::Hz> rate_;
 };
 
 }  // namespace aio

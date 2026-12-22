@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5E79-BAB4-7496-16AC
+// uses-cert: stamp-file GOLD 92FB-3F14-FB5A-DC0E
 /// @file
 /// Host tests of the confirm task: it starts one task, beats, checks and asks
 /// the application at each period, and never confirms before the window.
@@ -76,14 +76,15 @@ private:
 };
 
 /// Health of a board that is working, at the approved window.
-// uses-cert: stamp GOLD A809-037E-D64F-696C
+// uses-cert: stamp GOLD 8521-1E4D-C5AE-3E63
 boot::HealthReport healthyReport()
 {
     boot::HealthReport report{};
     report.snapshot = boot::HealthSnapshot{at(Delay{0}), true, true, false,
                                            boot::HistoryHealth::Ok};
     report.reset = boot::ResetKind::PowerOn;
-    report.slot.index = boot_shell_test::kRunningSlotIndex;
+    report.slot.index =
+        boot_shell_test::kRunningSlot;
     report.slot.content = boot::SlotContent::Production;
     report.slot.safeAvailable = true;
     report.confirmed = false;

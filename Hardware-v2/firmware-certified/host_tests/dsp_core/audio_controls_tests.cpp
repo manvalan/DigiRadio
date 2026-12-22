@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4E50-F9B5-1CBC-0BB0
+// uses-cert: stamp-file GOLD 58CE-4F14-E467-9449
 /// @file
 /// Host tests of the audio controls: volume ramp, mute and source.
 
@@ -431,5 +431,29 @@ TEST(AudioControls, NothingIsWrittenWhileTheCoreIsStopped)
         ASSERT_FALSE(done);
         EXPECT_EQ(done.error(), dsp::DspError::CoreNotRunning);
     }
+    EXPECT_TRUE(bench.log.empty());
+}
+
+/// routeTo writes only the index: the caller mutes around it.
+// uses-cert: stamp GOLD 9860-5DC4-1C12-F2BE
+TEST(AudioSource, RouteWritesOnlyTheIndex)
+{
+    Bench bench;
+    ASSERT_TRUE(bench.controls.routeTo(dsp::SourceIndex::Bluetooth));
+    EXPECT_EQ(loads(bench),
+              (std::vector<dsp::test::Loaded>{
+                  {dsp::test::kSourceSelectCell,
+                   dsp::test::kBluetoothIndex}}));
+}
+
+/// With the core stopped routeTo does not touch the bus.
+// uses-cert: stamp GOLD 8383-FE3C-AB00-DE7F
+TEST(AudioSource, RouteNeedsARunningCore)
+{
+    Bench bench;
+    bench.run.stop();
+    const auto done = bench.controls.routeTo(dsp::SourceIndex::Radio);
+    ASSERT_FALSE(done);
+    EXPECT_EQ(done.error(), dsp::DspError::CoreNotRunning);
     EXPECT_TRUE(bench.log.empty());
 }
