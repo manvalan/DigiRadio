@@ -843,6 +843,8 @@ add_library(storage_shell_host
   ../components/storage_shell/src/delay_ticks.cpp)
 target_include_directories(storage_shell_host PUBLIC
   ../components/storage_shell/include)
+target_include_directories(storage_shell_host PUBLIC
+  ../components/core/include)
 
 add_executable(delay_ticks_tests storage_shell/delay_ticks_tests.cpp)
 target_link_libraries(delay_ticks_tests PRIVATE storage_shell_host
@@ -1413,6 +1415,21 @@ target_link_libraries(external_flash_attach_tests PRIVATE storage_attach
   GTest::gtest_main)
 add_test(NAME external_flash_attach_tests
   COMMAND external_flash_attach_tests)
+
+# The volume over esp_littlefs, over fakes of the attach and the library.
+add_library(storage_volume
+  ../components/storage_shell/src/littlefs_volume.cpp)
+target_include_directories(storage_volume PUBLIC
+  ../components/storage_shell/include)
+target_link_libraries(storage_volume PUBLIC storage_core)
+
+add_executable(littlefs_volume_tests
+  storage_shell/littlefs_volume_tests.cpp)
+target_include_directories(littlefs_volume_tests PRIVATE
+  ${CMAKE_CURRENT_SOURCE_DIR})
+target_link_libraries(littlefs_volume_tests PRIVATE storage_volume
+  GTest::gtest_main)
+add_test(NAME littlefs_volume_tests COMMAND littlefs_volume_tests)
 
 add_executable(no_format_on_mount_tests
   storage_core/no_format_on_mount_tests.cpp)

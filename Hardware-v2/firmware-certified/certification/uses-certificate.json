@@ -22,13 +22,13 @@
   "level": "gold",
   "summary": {
     "module": {
-      "gold": 1318
+      "gold": 1328
     },
     "class": {
-      "gold": 1307
+      "gold": 1317
     },
     "function": {
-      "gold": 5571
+      "gold": 5617
     }
   },
   "failures": {},
@@ -114403,7 +114403,7 @@
             14,
             32
           ],
-          "sha256": "8c1740acf9473264c001a8573f7fa0cfdf05b958928d2ec9d510061525ddd19c",
+          "sha256": "b556930a1e2c22d087d3ff286cdce3621f7994710f257cf3687a2a063e65512f",
           "metrics": {
             "field_count": 1,
             "method_count": 5,
@@ -114429,7 +114429,193 @@
           "score": 98,
           "level": "gold",
           "certified": true,
-          "stamp": "A81A-5A1F-9F29-F5CE",
+          "stamp": "E0FD-0B2A-BB5E-81DB",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/storage_shell/include/storage_shell/idf_littlefs_api.hpp",
+      "path": "components/storage_shell/include/storage_shell/idf_littlefs_api.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        35
+      ],
+      "sha256": "eec4f7501d92d80ffefd32088bc4d313f8615d1462a7cc4b6fb32e472827686b",
+      "metrics": {
+        "length_lines": 33,
+        "max_line_width": 73,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "5AD0-F808-8E4C-B095",
+      "children": [
+        {
+          "kind": "class",
+          "name": "storage_shell::IdfLittleFsApi",
+          "path": "components/storage_shell/include/storage_shell/idf_littlefs_api.hpp",
+          "language": "cpp",
+          "lines": [
+            13,
+            33
+          ],
+          "sha256": "1ebd403de35c4dc911b662a37228bc5284a5c005c110f7e655079c48bb6cf90e",
+          "metrics": {
+            "field_count": 0,
+            "method_count": 6,
+            "length_lines": 21,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 6,
+            "weighted_complexity": 10
+          },
+          "violations": [
+            {
+              "rule_id": "CC-015",
+              "severity": "info",
+              "title": "Public members of a class are documented",
+              "metric": "undocumented_public_members",
+              "value": 6,
+              "threshold": 0,
+              "operator": "==",
+              "line": 13,
+              "suppressed": false
+            }
+          ],
+          "score": 98,
+          "level": "gold",
+          "certified": true,
+          "stamp": "A74D-CE63-88C2-D25F",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/storage_shell/include/storage_shell/idf_partition.hpp",
+      "path": "components/storage_shell/include/storage_shell/idf_partition.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        20
+      ],
+      "sha256": "9420da4ae0d573c3381e472bf7aff07b7e5b7b8d56bae5165d18b93cca0b329c",
+      "metrics": {
+        "length_lines": 18,
+        "max_line_width": 73,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "7E1C-5CC7-F705-19C7",
+      "children": [
+        {
+          "kind": "function",
+          "name": "storage_shell::idfPartition",
+          "path": "components/storage_shell/include/storage_shell/idf_partition.hpp",
+          "language": "cpp",
+          "lines": [
+            14,
+            18
+          ],
+          "sha256": "c8cdbb84e61b3826dd071a867f1d81c29629ae8a99e8fbc29e4e07f456c12b3d",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 1,
+            "length_lines": 5,
+            "max_line_width": 61,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": true,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "7F9E-AFF4-D599-FB5E",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/storage_shell/include/storage_shell/idf_status.hpp",
+      "path": "components/storage_shell/include/storage_shell/idf_status.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        25
+      ],
+      "sha256": "b69f62dd4bf514243bbe81917acad495f870ff18dd711af0481ea5858aebd2ea",
+      "metrics": {
+        "length_lines": 23,
+        "max_line_width": 69,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "DF2D-45A6-523A-3126",
+      "children": [
+        {
+          "kind": "function",
+          "name": "storage_shell::idfStatus",
+          "path": "components/storage_shell/include/storage_shell/idf_status.hpp",
+          "language": "cpp",
+          "lines": [
+            16,
+            23
+          ],
+          "sha256": "8bffb36e7374a7e36a3fdd6d5051e15faf3a83ba64034f5a022ff5323aab8047",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 1,
+            "length_lines": 8,
+            "max_line_width": 64,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 2,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": true,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "CB90-F8F5-1A07-A231",
           "children": []
         }
       ]
@@ -114482,6 +114668,148 @@
           "level": "gold",
           "certified": true,
           "stamp": "3742-B0C5-346B-7E9E",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/storage_shell/include/storage_shell/littlefs_api.hpp",
+      "path": "components/storage_shell/include/storage_shell/littlefs_api.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        47
+      ],
+      "sha256": "31a2ded707cbcc855e5a3a3ebe4da8912ac64ab6add0bd34b43012d4e2617147",
+      "metrics": {
+        "length_lines": 45,
+        "max_line_width": 77,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "6665-1F44-1B6E-DE00",
+      "children": [
+        {
+          "kind": "class",
+          "name": "storage_shell::ILittleFsApi",
+          "path": "components/storage_shell/include/storage_shell/littlefs_api.hpp",
+          "language": "cpp",
+          "lines": [
+            15,
+            45
+          ],
+          "sha256": "c59dea7aaf55b4e068622d2996ae6cb338e010859b57f39c737075a4855c8d97",
+          "metrics": {
+            "field_count": 0,
+            "method_count": 7,
+            "length_lines": 31,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "4635-00D9-5588-1E4B",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/storage_shell/include/storage_shell/littlefs_volume.hpp",
+      "path": "components/storage_shell/include/storage_shell/littlefs_volume.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        75
+      ],
+      "sha256": "37400d77a0150d9d013cb1d47434038a4314313ca243f18ea4e108efbfc2abfe",
+      "metrics": {
+        "length_lines": 72,
+        "max_line_width": 74,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "7CF0-6D68-E3E5-3805",
+      "children": [
+        {
+          "kind": "class",
+          "name": "storage_shell::LittleFsParts",
+          "path": "components/storage_shell/include/storage_shell/littlefs_volume.hpp",
+          "language": "cpp",
+          "lines": [
+            19,
+            28
+          ],
+          "sha256": "722818e7650b7c5c3ce25a7ec66de7f5c3992678f1f7f098775947219b052025",
+          "metrics": {
+            "field_count": 4,
+            "method_count": 0,
+            "length_lines": 10,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "B364-2E4D-6BF2-0CAF",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "storage_shell::LittleFsVolume",
+          "path": "components/storage_shell/include/storage_shell/littlefs_volume.hpp",
+          "language": "cpp",
+          "lines": [
+            33,
+            73
+          ],
+          "sha256": "d29ac28c73bf3d7a5e9fc1f6e64c03fc7a986b8426ad4ef6105a23e6d369023b",
+          "metrics": {
+            "field_count": 3,
+            "method_count": 9,
+            "length_lines": 41,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 2,
+            "weighted_complexity": 28
+          },
+          "violations": [
+            {
+              "rule_id": "CC-015",
+              "severity": "info",
+              "title": "Public members of a class are documented",
+              "metric": "undocumented_public_members",
+              "value": 2,
+              "threshold": 0,
+              "operator": "==",
+              "line": 33,
+              "suppressed": false
+            }
+          ],
+          "score": 98,
+          "level": "gold",
+          "certified": true,
+          "stamp": "E5E1-B8CC-746F-2BA6",
           "children": []
         }
       ]
@@ -114593,12 +114921,12 @@
       "language": "cpp",
       "lines": [
         2,
-        23
+        31
       ],
-      "sha256": "a0aabc1a91687570220b14cf935059c62e15a67d7ad93b7d0a6bf76aa671d4a9",
+      "sha256": "9b3034d57ad33c73f88578784a6608918c147d8368e6124aed7212c7cdcea8c6",
       "metrics": {
-        "length_lines": 22,
-        "max_line_width": 60,
+        "length_lines": 30,
+        "max_line_width": 70,
         "todo_count": 0,
         "magic_numbers": 0,
         "mutable_globals": 0,
@@ -114608,7 +114936,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "2B97-4AA3-6E26-72E3",
+      "stamp": "EFC1-8CFD-A220-2149",
       "children": []
     },
     {
@@ -114973,11 +115301,11 @@
       "language": "cpp",
       "lines": [
         2,
-        86
+        73
       ],
-      "sha256": "769f8473dc096d29daafb125caa679ac00c4ca0333c1162ece6cee8d63fb8cf9",
+      "sha256": "15ecac96698c241178f3798206ac09a9484db2283ffb5779051647050aaaf257",
       "metrics": {
-        "length_lines": 79,
+        "length_lines": 67,
         "max_line_width": 77,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -114988,53 +115316,18 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "0CE2-2F55-9890-A5E2",
+      "stamp": "40E3-0D10-1AAD-2BBE",
       "children": [
-        {
-          "kind": "function",
-          "name": "storage_shell::statusOf",
-          "path": "components/storage_shell/src/idf_esp_flash_api.cpp",
-          "language": "cpp",
-          "lines": [
-            20,
-            26
-          ],
-          "sha256": "45ab69508ed51582c42c1e874f300b543d572535d8790cdc72e5a3b17e2297be",
-          "metrics": {
-            "cyclomatic_complexity": 2,
-            "parameter_count": 1,
-            "length_lines": 7,
-            "max_line_width": 64,
-            "generic_name": false,
-            "swallowed_errors": 0,
-            "magic_numbers": 0,
-            "max_nesting": 1,
-            "return_count": 2,
-            "boolean_parameters": 0,
-            "activated_objects": 1,
-            "global_statements": 0,
-            "mixes_command_and_query": false,
-            "has_docstring": true,
-            "is_public": false,
-            "duplicate_count": 0
-          },
-          "violations": [],
-          "score": 100,
-          "level": "gold",
-          "certified": true,
-          "stamp": "4E76-C72C-4D91-5C1B",
-          "children": []
-        },
         {
           "kind": "class",
           "name": "storage_shell::IdfEspFlashApi",
           "path": "components/storage_shell/src/idf_esp_flash_api.cpp",
           "language": "cpp",
           "lines": [
-            31,
-            84
+            18,
+            71
           ],
-          "sha256": "6bd2a19fc84170524134bedb1c69492aa65760a2e8518fc27708efec3f10697b",
+          "sha256": "0fdc41c795cf11821b017700df752b2072a087314c3f537d1efcd3af9582f150",
           "metrics": {
             "length_lines": 50
           },
@@ -115042,7 +115335,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "348A-38C6-E353-07E4",
+          "stamp": "5EBE-EFC2-34DD-A46C",
           "children": [
             {
               "kind": "function",
@@ -115050,10 +115343,10 @@
               "path": "components/storage_shell/src/idf_esp_flash_api.cpp",
               "language": "cpp",
               "lines": [
-                31,
-                39
+                18,
+                26
               ],
-              "sha256": "12400ef7ad4b56c8380f0cd1494689d6319d284d81e1aff2c86470d4a8d5f4dc",
+              "sha256": "f14354bc5f83f4f2f2e03fb621095acdefa7f85b57b63dfdcaf45ea72fc6d9fe",
               "metrics": {
                 "cyclomatic_complexity": 1,
                 "parameter_count": 1,
@@ -115076,7 +115369,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "FE9D-D59F-59FB-25C4",
+              "stamp": "EBE0-F01C-CF0F-015A",
               "children": []
             },
             {
@@ -115085,10 +115378,10 @@
               "path": "components/storage_shell/src/idf_esp_flash_api.cpp",
               "language": "cpp",
               "lines": [
-                42,
-                45
+                29,
+                32
               ],
-              "sha256": "5d9fe8f106dfb888eb68fa1e87e30340ab34965f2184fe3b0db26e09225b5c44",
+              "sha256": "ab3bf8238e90eb786b7a4257624467c45607c4cb6c4ae574c1e20868dd15ab98",
               "metrics": {
                 "cyclomatic_complexity": 1,
                 "parameter_count": 0,
@@ -115111,7 +115404,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "01AB-EC18-4731-621C",
+              "stamp": "A908-9643-7ADC-885C",
               "children": []
             },
             {
@@ -115120,15 +115413,15 @@
               "path": "components/storage_shell/src/idf_esp_flash_api.cpp",
               "language": "cpp",
               "lines": [
-                48,
-                58
+                35,
+                45
               ],
-              "sha256": "e8fc8e9ac654d1455d24e4836bc6b46ff45cef87771418bfda0ea7ea765c2b4c",
+              "sha256": "de36fcdf7744919b3994132e80bc5bbc0936114630abe35ca501b03e09c92eac",
               "metrics": {
                 "cyclomatic_complexity": 2,
                 "parameter_count": 0,
                 "length_lines": 11,
-                "max_line_width": 76,
+                "max_line_width": 77,
                 "generic_name": false,
                 "swallowed_errors": 0,
                 "magic_numbers": 0,
@@ -115146,7 +115439,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "2BC9-1B9F-0056-F939",
+              "stamp": "7823-1195-B214-EEEC",
               "children": []
             },
             {
@@ -115155,10 +115448,10 @@
               "path": "components/storage_shell/src/idf_esp_flash_api.cpp",
               "language": "cpp",
               "lines": [
-                62,
-                75
+                49,
+                62
               ],
-              "sha256": "7aa120b3a313d2130687a116f8a0617255036e6caf0499aa5a91c87d266be82f",
+              "sha256": "b655eba3432a734c6978db0d37193f1373d61bf16dfe62dd7044567b9741716c",
               "metrics": {
                 "cyclomatic_complexity": 1,
                 "parameter_count": 2,
@@ -115181,7 +115474,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "39EA-2435-4796-AB1A",
+              "stamp": "9E63-823B-FA23-D7D4",
               "children": []
             },
             {
@@ -115190,8 +115483,8 @@
               "path": "components/storage_shell/src/idf_esp_flash_api.cpp",
               "language": "cpp",
               "lines": [
-                78,
-                84
+                65,
+                71
               ],
               "sha256": "bbbe1bbb402319b70929884dc26ddd9962da75b5ccc0135a22b5ffb160dc9b64",
               "metrics": {
@@ -115217,6 +115510,263 @@
               "level": "gold",
               "certified": true,
               "stamp": "8928-C23D-0BB9-AAC1",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/storage_shell/src/idf_littlefs_api.cpp",
+      "path": "components/storage_shell/src/idf_littlefs_api.cpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        102
+      ],
+      "sha256": "aba205f572fc204bdd11282fc7b6209aca00cc6466dc9a8d27d2adc54f12c332",
+      "metrics": {
+        "length_lines": 95,
+        "max_line_width": 78,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "DA44-EF01-36B9-E685",
+      "children": [
+        {
+          "kind": "function",
+          "name": "storage_shell::onExternalChip",
+          "path": "components/storage_shell/src/idf_littlefs_api.cpp",
+          "language": "cpp",
+          "lines": [
+            25,
+            29
+          ],
+          "sha256": "a3bece5179d7f9a187c012e102a59c00610572e2d41050bfa45ef3c97f615f44",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 1,
+            "length_lines": 5,
+            "max_line_width": 62,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "AE1B-14F2-29FA-746D",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "storage_shell::IdfLittleFsApi",
+          "path": "components/storage_shell/src/idf_littlefs_api.cpp",
+          "language": "cpp",
+          "lines": [
+            34,
+            100
+          ],
+          "sha256": "9be65abe69372554c581f640ff439b3bf68e6439471f90f21d0b138f6f749ae6",
+          "metrics": {
+            "length_lines": 63
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "F3BB-19B4-0E83-124A",
+          "children": [
+            {
+              "kind": "function",
+              "name": "storage_shell::IdfLittleFsApi::extent",
+              "path": "components/storage_shell/src/idf_littlefs_api.cpp",
+              "language": "cpp",
+              "lines": [
+                34,
+                48
+              ],
+              "sha256": "b73ad8fa51a92d3dc2c09beb0cc23b821ef601d82eed2c6c2d64cdbd05fa1d0a",
+              "metrics": {
+                "cyclomatic_complexity": 3,
+                "parameter_count": 1,
+                "length_lines": 15,
+                "max_line_width": 69,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 3,
+                "boolean_parameters": 0,
+                "activated_objects": 3,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "E02D-927D-4313-0102",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "storage_shell::IdfLittleFsApi::erase",
+              "path": "components/storage_shell/src/idf_littlefs_api.cpp",
+              "language": "cpp",
+              "lines": [
+                51,
+                62
+              ],
+              "sha256": "fc399c5ba3bf8a27ce2deacd4757f811e8a1ffabc0c4b681d4c4f06c91402ccf",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 2,
+                "length_lines": 12,
+                "max_line_width": 78,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 2,
+                "boolean_parameters": 0,
+                "activated_objects": 3,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "0EB8-08B1-D6C8-73FB",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "storage_shell::IdfLittleFsApi::mount",
+              "path": "components/storage_shell/src/idf_littlefs_api.cpp",
+              "language": "cpp",
+              "lines": [
+                65,
+                73
+              ],
+              "sha256": "0203b57dca0a90f9ad2b8da36df00e739bd2e23eae21b11431edb963eeffbd43",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 9,
+                "max_line_width": 57,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "BABC-9AC7-1E54-3F4F",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "storage_shell::IdfLittleFsApi::unmount",
+              "path": "components/storage_shell/src/idf_littlefs_api.cpp",
+              "language": "cpp",
+              "lines": [
+                76,
+                81
+              ],
+              "sha256": "a682098eeb2dc62d2eafcc006fe1f8c51c0278604decd6b0e1abd6341028d01d",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 6,
+                "max_line_width": 72,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "0CA7-D476-5498-DCF8",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "storage_shell::IdfLittleFsApi::usage",
+              "path": "components/storage_shell/src/idf_littlefs_api.cpp",
+              "language": "cpp",
+              "lines": [
+                84,
+                100
+              ],
+              "sha256": "cc469b67ae0c24eca5b3579c360a5017bcdcbab1f794198292ffb964439f4bd9",
+              "metrics": {
+                "cyclomatic_complexity": 3,
+                "parameter_count": 1,
+                "length_lines": 17,
+                "max_line_width": 71,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 3,
+                "boolean_parameters": 0,
+                "activated_objects": 5,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "20CF-E615-5BD8-13D8",
               "children": []
             }
           ]
@@ -115302,6 +115852,485 @@
               "children": []
             }
           ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/storage_shell/src/littlefs_volume.cpp",
+      "path": "components/storage_shell/src/littlefs_volume.cpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        181
+      ],
+      "sha256": "670fdd6307d7453d013c9a77905237c6a81aa1e0a608c2480bdeaaad4db9dfbe",
+      "metrics": {
+        "length_lines": 168,
+        "max_line_width": 77,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "E123-AB11-337F-8E07",
+      "children": [
+        {
+          "kind": "function",
+          "name": "storage_shell::insideU3Region",
+          "path": "components/storage_shell/src/littlefs_volume.cpp",
+          "language": "cpp",
+          "lines": [
+            31,
+            35
+          ],
+          "sha256": "db7c6317bf3f6619644d9e3ad762677fb67b51f9d104a622a56e21fd904f091e",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 1,
+            "length_lines": 5,
+            "max_line_width": 61,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "3531-A125-0253-9A95",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "storage_shell::blockAt",
+          "path": "components/storage_shell/src/littlefs_volume.cpp",
+          "language": "cpp",
+          "lines": [
+            39,
+            44
+          ],
+          "sha256": "6ae2d1df3032e22f92541f09c6dec0adb1b1c3c3d1b51acf9a44532fc9da72b7",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 6,
+            "max_line_width": 74,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "5E02-8041-E2EA-3E5B",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "storage_shell::LittleFsVolume",
+          "path": "components/storage_shell/src/littlefs_volume.cpp",
+          "language": "cpp",
+          "lines": [
+            49,
+            169
+          ],
+          "sha256": "6194bc6783f2aec5d4b9432ecb3a52501b73de57b54cd6f0f0d06cbac5d4fa3c",
+          "metrics": {
+            "length_lines": 113
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "3725-97F9-533A-76AB",
+          "children": [
+            {
+              "kind": "function",
+              "name": "storage_shell::LittleFsVolume::LittleFsVolume",
+              "path": "components/storage_shell/src/littlefs_volume.cpp",
+              "language": "cpp",
+              "lines": [
+                49,
+                56
+              ],
+              "sha256": "829d931ecc593d2c5135532c02bfc0cb553e264d5140f45c22d664819acf6c70",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 2,
+                "length_lines": 8,
+                "max_line_width": 70,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 3,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "C0D1-34E4-FD1A-767C",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "storage_shell::LittleFsVolume::mount",
+              "path": "components/storage_shell/src/littlefs_volume.cpp",
+              "language": "cpp",
+              "lines": [
+                59,
+                73
+              ],
+              "sha256": "a81aac6666f17b82f82ac8e2335c229dfc4dee54c1a00d93046d3160be2ff3b4",
+              "metrics": {
+                "cyclomatic_complexity": 4,
+                "parameter_count": 1,
+                "length_lines": 15,
+                "max_line_width": 72,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 3,
+                "boolean_parameters": 0,
+                "activated_objects": 5,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "056D-0C46-8B6F-5030",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "storage_shell::LittleFsVolume::format",
+              "path": "components/storage_shell/src/littlefs_volume.cpp",
+              "language": "cpp",
+              "lines": [
+                76,
+                92
+              ],
+              "sha256": "dbdf076059d09ed2439fb7b84f9e032e5d7d33b93689a9de70265ed41e6e8adb",
+              "metrics": {
+                "cyclomatic_complexity": 5,
+                "parameter_count": 1,
+                "length_lines": 17,
+                "max_line_width": 73,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 5,
+                "boolean_parameters": 0,
+                "activated_objects": 6,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [
+                {
+                  "rule_id": "CC-006",
+                  "severity": "info",
+                  "title": "At most 4 returns per function",
+                  "metric": "return_count",
+                  "value": 5,
+                  "threshold": 4,
+                  "operator": "<=",
+                  "line": 76,
+                  "suppressed": false
+                }
+              ],
+              "score": 98,
+              "level": "gold",
+              "certified": true,
+              "stamp": "28B2-991D-C235-0BAA",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "storage_shell::LittleFsVolume::usage",
+              "path": "components/storage_shell/src/littlefs_volume.cpp",
+              "language": "cpp",
+              "lines": [
+                95,
+                101
+              ],
+              "sha256": "d341b47f1c0a4a3f080ccd7e84c24e9c8f299bb01aa78f067eea94ccd4e4879f",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 0,
+                "length_lines": 7,
+                "max_line_width": 72,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 2,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "8C57-3E9D-5D60-0814",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "storage_shell::LittleFsVolume::partitionFor",
+              "path": "components/storage_shell/src/littlefs_volume.cpp",
+              "language": "cpp",
+              "lines": [
+                105,
+                114
+              ],
+              "sha256": "5db593d4d683a4799736d3bb344a92c8010eeabeb20f74a972fa600f4e1f300c",
+              "metrics": {
+                "cyclomatic_complexity": 3,
+                "parameter_count": 1,
+                "length_lines": 10,
+                "max_line_width": 69,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 3,
+                "boolean_parameters": 0,
+                "activated_objects": 3,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "B542-E664-1C78-91E6",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "storage_shell::LittleFsVolume::updateGuard",
+              "path": "components/storage_shell/src/littlefs_volume.cpp",
+              "language": "cpp",
+              "lines": [
+                117,
+                123
+              ],
+              "sha256": "e726e9727493895c3481075b2ff475b99c2d0e835d59c1984deb9b459382c950",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 0,
+                "length_lines": 7,
+                "max_line_width": 71,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 2,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "AECD-BDE5-1AC8-58EC",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "storage_shell::LittleFsVolume::unmountIfMounted",
+              "path": "components/storage_shell/src/littlefs_volume.cpp",
+              "language": "cpp",
+              "lines": [
+                126,
+                136
+              ],
+              "sha256": "d17c25a75f97f0d63f3caa8612a18bc2f8405dc8bac2fc78333b36232affb4ee",
+              "metrics": {
+                "cyclomatic_complexity": 3,
+                "parameter_count": 0,
+                "length_lines": 11,
+                "max_line_width": 59,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 2,
+                "boolean_parameters": 0,
+                "activated_objects": 3,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "A782-A474-F9DD-FD59",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "storage_shell::LittleFsVolume::eraseAll",
+              "path": "components/storage_shell/src/littlefs_volume.cpp",
+              "language": "cpp",
+              "lines": [
+                139,
+                150
+              ],
+              "sha256": "d265eac553ae87759d85a49cd7efb8c17604ed28007c0d7291b7fd1a810237cc",
+              "metrics": {
+                "cyclomatic_complexity": 3,
+                "parameter_count": 1,
+                "length_lines": 12,
+                "max_line_width": 64,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 3,
+                "boolean_parameters": 0,
+                "activated_objects": 3,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "C676-5419-0B51-F3F6",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "storage_shell::LittleFsVolume::eraseBlocks",
+              "path": "components/storage_shell/src/littlefs_volume.cpp",
+              "language": "cpp",
+              "lines": [
+                153,
+                169
+              ],
+              "sha256": "1e36f87af2c82d4ef60bae15e32714dab3286550d93e1c28e79dbc43565807d8",
+              "metrics": {
+                "cyclomatic_complexity": 4,
+                "parameter_count": 2,
+                "length_lines": 17,
+                "max_line_width": 77,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 2,
+                "return_count": 3,
+                "boolean_parameters": 0,
+                "activated_objects": 6,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "0FD6-3ECA-17D3-F1A6",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "function",
+          "name": "storage_shell::IdfLittleFsApi::formatEmpty",
+          "path": "components/storage_shell/src/littlefs_volume.cpp",
+          "language": "cpp",
+          "lines": [
+            173,
+            178
+          ],
+          "sha256": "7e994707a5417d6e5ac38b115d29d4a45f001bb9d849b3f116ec3ae40243b94c",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 1,
+            "length_lines": 6,
+            "max_line_width": 64,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "A0B4-1875-7E10-1873",
+          "children": []
         }
       ]
     },
@@ -258759,6 +259788,1280 @@
     },
     {
       "kind": "module",
+      "name": "host_tests/storage_shell/fake_littlefs_api.hpp",
+      "path": "host_tests/storage_shell/fake_littlefs_api.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        118
+      ],
+      "sha256": "74a38d549c21819a0a71e8fa677cd2525906a830deb2a8d56e6f1294c0689692",
+      "metrics": {
+        "length_lines": 105,
+        "max_line_width": 77,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "2D15-DB6B-EDDA-DAA5",
+      "children": [
+        {
+          "kind": "class",
+          "name": "storage_test::FakeAttach",
+          "path": "host_tests/storage_shell/fake_littlefs_api.hpp",
+          "language": "cpp",
+          "lines": [
+            19,
+            32
+          ],
+          "sha256": "5311065a4d76fa717cacc8aea7eb4793ac0b4d10e1c400bd1d4804ade2f3057b",
+          "metrics": {
+            "field_count": 2,
+            "method_count": 1,
+            "length_lines": 13,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 3,
+            "weighted_complexity": 1
+          },
+          "violations": [
+            {
+              "rule_id": "CC-015",
+              "severity": "info",
+              "title": "Public members of a class are documented",
+              "metric": "undocumented_public_members",
+              "value": 3,
+              "threshold": 0,
+              "operator": "==",
+              "line": 19,
+              "suppressed": false
+            }
+          ],
+          "score": 98,
+          "level": "gold",
+          "certified": true,
+          "stamp": "95D4-FEDB-C949-0D01",
+          "children": [
+            {
+              "kind": "function",
+              "name": "storage_test::FakeAttach::attach",
+              "path": "host_tests/storage_shell/fake_littlefs_api.hpp",
+              "language": "cpp",
+              "lines": [
+                22,
+                27
+              ],
+              "sha256": "1148ec025e1889a188bf1016b33b3a78bdefb7152e26d456fd1865cea283d10c",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 6,
+                "max_line_width": 76,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 3,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [
+                {
+                  "rule_id": "CC-003",
+                  "severity": "info",
+                  "title": "Public functions have a docstring",
+                  "metric": "has_docstring",
+                  "value": false,
+                  "threshold": true,
+                  "operator": "==",
+                  "line": 22,
+                  "suppressed": false
+                }
+              ],
+              "score": 98,
+              "level": "gold",
+              "certified": true,
+              "stamp": "DFC7-B824-2069-BD5E",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "storage_test::FakeLittleFs",
+          "path": "host_tests/storage_shell/fake_littlefs_api.hpp",
+          "language": "cpp",
+          "lines": [
+            36,
+            96
+          ],
+          "sha256": "52512f021df1d7bc5cb8ae947ab6fdbfb8fa7dd2ee0de3597cc769f034f423af",
+          "metrics": {
+            "field_count": 7,
+            "method_count": 6,
+            "length_lines": 55,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 13,
+            "weighted_complexity": 7
+          },
+          "violations": [
+            {
+              "rule_id": "CC-015",
+              "severity": "info",
+              "title": "Public members of a class are documented",
+              "metric": "undocumented_public_members",
+              "value": 13,
+              "threshold": 0,
+              "operator": "==",
+              "line": 36,
+              "suppressed": false
+            }
+          ],
+          "score": 98,
+          "level": "gold",
+          "certified": true,
+          "stamp": "5476-CD1E-F45C-BA4A",
+          "children": [
+            {
+              "kind": "function",
+              "name": "storage_test::FakeLittleFs::extent",
+              "path": "host_tests/storage_shell/fake_littlefs_api.hpp",
+              "language": "cpp",
+              "lines": [
+                39,
+                43
+              ],
+              "sha256": "a3169b40365de90bb1bb32fd01def69f0af9dbdbe3f8e2d2bd92bf7a25c0b3ee",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 5,
+                "max_line_width": 69,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [
+                {
+                  "rule_id": "CC-003",
+                  "severity": "info",
+                  "title": "Public functions have a docstring",
+                  "metric": "has_docstring",
+                  "value": false,
+                  "threshold": true,
+                  "operator": "==",
+                  "line": 39,
+                  "suppressed": false
+                }
+              ],
+              "score": 98,
+              "level": "gold",
+              "certified": true,
+              "stamp": "ACCD-B0BD-ACB5-9416",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "storage_test::FakeLittleFs::erase",
+              "path": "host_tests/storage_shell/fake_littlefs_api.hpp",
+              "language": "cpp",
+              "lines": [
+                46,
+                56
+              ],
+              "sha256": "3b2344e2f0b95a402847adf693c69303086f3b274b24dd56e50250e28532ff5e",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 2,
+                "length_lines": 11,
+                "max_line_width": 49,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 5,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [
+                {
+                  "rule_id": "CC-003",
+                  "severity": "info",
+                  "title": "Public functions have a docstring",
+                  "metric": "has_docstring",
+                  "value": false,
+                  "threshold": true,
+                  "operator": "==",
+                  "line": 46,
+                  "suppressed": false
+                }
+              ],
+              "score": 98,
+              "level": "gold",
+              "certified": true,
+              "stamp": "E1B4-CCB5-C180-D60D",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "storage_test::FakeLittleFs::formatEmpty",
+              "path": "host_tests/storage_shell/fake_littlefs_api.hpp",
+              "language": "cpp",
+              "lines": [
+                59,
+                64
+              ],
+              "sha256": "20e8253de4a35eea870fc96035840031477f97cf41643aea4875425481d800ed",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 6,
+                "max_line_width": 55,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [
+                {
+                  "rule_id": "CC-003",
+                  "severity": "info",
+                  "title": "Public functions have a docstring",
+                  "metric": "has_docstring",
+                  "value": false,
+                  "threshold": true,
+                  "operator": "==",
+                  "line": 59,
+                  "suppressed": false
+                }
+              ],
+              "score": 98,
+              "level": "gold",
+              "certified": true,
+              "stamp": "2C25-EEE2-B717-B6F4",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "storage_test::FakeLittleFs::mount",
+              "path": "host_tests/storage_shell/fake_littlefs_api.hpp",
+              "language": "cpp",
+              "lines": [
+                67,
+                72
+              ],
+              "sha256": "2a6158ee714a62d4a3d0aa2d9f6d4e80b05518441a6718ac12bc7f63bc8113f4",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 6,
+                "max_line_width": 49,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [
+                {
+                  "rule_id": "CC-003",
+                  "severity": "info",
+                  "title": "Public functions have a docstring",
+                  "metric": "has_docstring",
+                  "value": false,
+                  "threshold": true,
+                  "operator": "==",
+                  "line": 67,
+                  "suppressed": false
+                }
+              ],
+              "score": 98,
+              "level": "gold",
+              "certified": true,
+              "stamp": "0527-CDCA-0B23-5025",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "storage_test::FakeLittleFs::unmount",
+              "path": "host_tests/storage_shell/fake_littlefs_api.hpp",
+              "language": "cpp",
+              "lines": [
+                75,
+                80
+              ],
+              "sha256": "df913c2c69dbadf067bc8d31b67a5e5aab9bcd63d44ddf61cf687de3fbf70f76",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 6,
+                "max_line_width": 51,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [
+                {
+                  "rule_id": "CC-003",
+                  "severity": "info",
+                  "title": "Public functions have a docstring",
+                  "metric": "has_docstring",
+                  "value": false,
+                  "threshold": true,
+                  "operator": "==",
+                  "line": 75,
+                  "suppressed": false
+                }
+              ],
+              "score": 98,
+              "level": "gold",
+              "certified": true,
+              "stamp": "49D7-B3E8-BFE5-06B8",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "storage_test::FakeLittleFs::usage",
+              "path": "host_tests/storage_shell/fake_littlefs_api.hpp",
+              "language": "cpp",
+              "lines": [
+                83,
+                87
+              ],
+              "sha256": "e9f813ad312cd267372ddc8a48c0f0c1a68d550890797fb734aac0e39517716a",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 5,
+                "max_line_width": 71,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [
+                {
+                  "rule_id": "CC-003",
+                  "severity": "info",
+                  "title": "Public functions have a docstring",
+                  "metric": "has_docstring",
+                  "value": false,
+                  "threshold": true,
+                  "operator": "==",
+                  "line": 83,
+                  "suppressed": false
+                }
+              ],
+              "score": 98,
+              "level": "gold",
+              "certified": true,
+              "stamp": "5788-6E56-238A-DEBC",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "storage_test::LoggingYield",
+          "path": "host_tests/storage_shell/fake_littlefs_api.hpp",
+          "language": "cpp",
+          "lines": [
+            100,
+            116
+          ],
+          "sha256": "6b02d31cbcaeec937d5b0293194666ad9d674a37f1128478b213cfe05e5c115c",
+          "metrics": {
+            "field_count": 2,
+            "method_count": 2,
+            "length_lines": 15,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 3,
+            "weighted_complexity": 3
+          },
+          "violations": [
+            {
+              "rule_id": "CC-015",
+              "severity": "info",
+              "title": "Public members of a class are documented",
+              "metric": "undocumented_public_members",
+              "value": 3,
+              "threshold": 0,
+              "operator": "==",
+              "line": 100,
+              "suppressed": false
+            }
+          ],
+          "score": 98,
+          "level": "gold",
+          "certified": true,
+          "stamp": "905C-AB4C-B3EA-8312",
+          "children": [
+            {
+              "kind": "function",
+              "name": "storage_test::LoggingYield::LoggingYield",
+              "path": "host_tests/storage_shell/fake_littlefs_api.hpp",
+              "language": "cpp",
+              "lines": [
+                103,
+                103
+              ],
+              "sha256": "a4f0b55d1b3ab83d80153a8bcb15cef0b0767d17283eef832e687fc5e8727830",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 1,
+                "max_line_width": 71,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [
+                {
+                  "rule_id": "CC-003",
+                  "severity": "info",
+                  "title": "Public functions have a docstring",
+                  "metric": "has_docstring",
+                  "value": false,
+                  "threshold": true,
+                  "operator": "==",
+                  "line": 103,
+                  "suppressed": false
+                }
+              ],
+              "score": 98,
+              "level": "gold",
+              "certified": true,
+              "stamp": "0FF2-CA8F-262A-8DDE",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "storage_test::LoggingYield::yieldFor",
+              "path": "host_tests/storage_shell/fake_littlefs_api.hpp",
+              "language": "cpp",
+              "lines": [
+                106,
+                110
+              ],
+              "sha256": "56a81e8b2b2c11141ff530133e9438bcbb9ffd266f85acfc7b667bc99656f87f",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 1,
+                "length_lines": 5,
+                "max_line_width": 49,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 3,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [
+                {
+                  "rule_id": "CC-003",
+                  "severity": "info",
+                  "title": "Public functions have a docstring",
+                  "metric": "has_docstring",
+                  "value": false,
+                  "threshold": true,
+                  "operator": "==",
+                  "line": 106,
+                  "suppressed": false
+                }
+              ],
+              "score": 98,
+              "level": "gold",
+              "certified": true,
+              "stamp": "2C4C-6A0F-A9E3-A42E",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "host_tests/storage_shell/littlefs_test_constants.hpp",
+      "path": "host_tests/storage_shell/littlefs_test_constants.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        28
+      ],
+      "sha256": "aba4f9d4a6f2aac0d34c3bd87516c804e82479a74acf47dd0f77771cc2962d8e",
+      "metrics": {
+        "length_lines": 27,
+        "max_line_width": 71,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "1A5D-D3A2-36AC-0145",
+      "children": []
+    },
+    {
+      "kind": "module",
+      "name": "host_tests/storage_shell/littlefs_volume_tests.cpp",
+      "path": "host_tests/storage_shell/littlefs_volume_tests.cpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        218
+      ],
+      "sha256": "52466a991707ae95351f679d47c5c24bbe888173dd018dd74d5fad0cb6e18c8b",
+      "metrics": {
+        "length_lines": 198,
+        "max_line_width": 76,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "D897-DACD-2CF1-ADF6",
+      "children": [
+        {
+          "kind": "class",
+          "name": "Rig",
+          "path": "host_tests/storage_shell/littlefs_volume_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            25,
+            37
+          ],
+          "sha256": "dc3de9c92fd03616b42f96e3e6d2ef00ceb5265faa33f69e85bc9a6236e6a3dd",
+          "metrics": {
+            "field_count": 5,
+            "method_count": 1,
+            "length_lines": 12,
+            "has_docstring": true,
+            "is_public": false,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 1
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "80BE-5F0D-3378-58AF",
+          "children": [
+            {
+              "kind": "function",
+              "name": "Rig::Rig",
+              "path": "host_tests/storage_shell/littlefs_volume_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                33,
+                36
+              ],
+              "sha256": "b058ea4f6714900c0d770efcd221919777ad68600807e4a72af0761b797ef04d",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 4,
+                "max_line_width": 63,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "F5A8-7A00-33FE-E62D",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "function",
+          "name": "formatLog",
+          "path": "host_tests/storage_shell/littlefs_volume_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            41,
+            50
+          ],
+          "sha256": "e33c41ea061adae27f4878cde52962091e2ca2242bdc2d84d8b376d9f6277427",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 1,
+            "length_lines": 10,
+            "max_line_width": 58,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "A191-7C61-6101-14E7",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "expectWholeRegion",
+          "path": "host_tests/storage_shell/littlefs_volume_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            54,
+            62
+          ],
+          "sha256": "4155a1fa3fc536eeebecfa98c3dce408bb93b2fde783af53fbca89e86637ce87",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 1,
+            "length_lines": 9,
+            "max_line_width": 68,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "F741-C02C-A3C9-9B69",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(LittleFsVolumeMount,AttachesWithTheProbedIdAndNeverFormats)",
+          "path": "host_tests/storage_shell/littlefs_volume_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            65,
+            71
+          ],
+          "sha256": "0ab3d5208fa15ae5ec6a82c8a27a8ca94a79f7deef32409c32823f316d2e1214",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 7,
+            "max_line_width": 70,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "A637-8F66-01D7-CFB4",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(LittleFsVolumeMount,ReportsAFailedMountAndStaysUnmounted)",
+          "path": "host_tests/storage_shell/littlefs_volume_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            74,
+            82
+          ],
+          "sha256": "8f4dcd4e788fd961353c758e11604d1d799525f2722d1c0012dcc4e753eae4cd",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 9,
+            "max_line_width": 69,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "60D3-4430-D0E9-4416",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(LittleFsVolumeMount,ReportsAFailedAttach)",
+          "path": "host_tests/storage_shell/littlefs_volume_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            85,
+            92
+          ],
+          "sha256": "90b13b88de2c24579d9c09fbaca678a397aa8c81df5ffec898806ab3f7ab1047",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 8,
+            "max_line_width": 68,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "C498-97A6-2684-42EE",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(LittleFsVolumeMount,RefusesNoTarget)",
+          "path": "host_tests/storage_shell/littlefs_volume_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            95,
+            101
+          ],
+          "sha256": "b0d6b7e640de2ef13287d05555d214a73d772c6e01c60028bbb4c1b22dc6b339",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 7,
+            "max_line_width": 55,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "4B64-D4D6-723E-26E5",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(LittleFsVolumeMount,AttachesNothingWithoutAnIdFromAnIdlePart)",
+          "path": "host_tests/storage_shell/littlefs_volume_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            104,
+            113
+          ],
+          "sha256": "eb62dfb9ee6a6b3468518b1005af668c8f42824fcdf7cd551fefaef5cc1dbfa9",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 2,
+            "length_lines": 10,
+            "max_line_width": 68,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "DA2A-6541-974B-63E0",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(LittleFsVolumeMount,RefusesASecondMount)",
+          "path": "host_tests/storage_shell/littlefs_volume_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            116,
+            122
+          ],
+          "sha256": "257494721ca677b1764fe5858a7622ff7dacca2d762675d7ab5203a7540cc16b",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 7,
+            "max_line_width": 64,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "BF63-1394-EDC2-E468",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(LittleFsVolumeUsage,FailsUntilMounted)",
+          "path": "host_tests/storage_shell/littlefs_volume_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            125,
+            132
+          ],
+          "sha256": "a3f782fffc178be93efa10f4ab0ed2be3fd8e1e302120bd8ab8dfa7eb756b09f",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 8,
+            "max_line_width": 69,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "5F4E-DD1C-B4FB-719C",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(LittleFsVolumeFormat,YieldsAfterEveryBlockThenFormats)",
+          "path": "host_tests/storage_shell/littlefs_volume_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            135,
+            142
+          ],
+          "sha256": "2d2976ca41ce53b077ed6b65c64e5131f910e4309bbfdbef7f367e9ab50be001",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 8,
+            "max_line_width": 69,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "647B-0297-F443-87EC",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(LittleFsVolumeFormat,LeavesAMountedVolumeUnmounted)",
+          "path": "host_tests/storage_shell/littlefs_volume_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            145,
+            152
+          ],
+          "sha256": "fe2263e202d49b4f97002a0ce55c775a1fc5a085907defc14a7a2ad8ec9732d7",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 8,
+            "max_line_width": 60,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "83C5-E73B-9183-0AE4",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(LittleFsVolumeFormat,ErasesNothingPastTheRegionOfU3)",
+          "path": "host_tests/storage_shell/littlefs_volume_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            155,
+            162
+          ],
+          "sha256": "c7ac16cf8152feb7c1682486f82db7edda54e3a8ae0480717e124e5031c23773",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 8,
+            "max_line_width": 65,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "3721-9BF3-12C0-954E",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(LittleFsVolumeFormat,ErasesNothingOfTheFlashOfTheChip)",
+          "path": "host_tests/storage_shell/littlefs_volume_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            165,
+            172
+          ],
+          "sha256": "dea0ffa0aead4b721c8ed3a92af87d9660fc6dad64619930a0aa15688e681729",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 8,
+            "max_line_width": 65,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "7A4D-A343-865C-387A",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(LittleFsVolumeFormat,IsRefusedDuringAnUpdate)",
+          "path": "host_tests/storage_shell/littlefs_volume_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            175,
+            183
+          ],
+          "sha256": "01424414957cefa7261aa03c004ae14933a2184173a314cc14004eea84d76bae",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 9,
+            "max_line_width": 65,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "5539-F23C-03C7-27D8",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(LittleFsVolumeFormat,StopsWhenAnUpdateStarts)",
+          "path": "host_tests/storage_shell/littlefs_volume_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            186,
+            197
+          ],
+          "sha256": "bd7d8075b35d0ce53f24516ab1391e80d859dfa5e168799960fc341ec0ccbc81",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 12,
+            "max_line_width": 76,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "AB5F-D03C-3DAB-B025",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(LittleFsVolumeFormat,StopsAtAFailedErase)",
+          "path": "host_tests/storage_shell/littlefs_volume_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            200,
+            207
+          ],
+          "sha256": "7127741ce11dba3ff7ae37a8941b7c603bda97751ebff73bfdedca261142c433",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 8,
+            "max_line_width": 69,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "03B5-92DA-C282-ED0B",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(LittleFsVolumeFormat,ReportsAFailedFormat)",
+          "path": "host_tests/storage_shell/littlefs_volume_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            210,
+            216
+          ],
+          "sha256": "e790c097979b9b49f0f84af740238c381cce2539bfc4bef4ad144fcbb2a73b34",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 7,
+            "max_line_width": 70,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "6CC3-D663-C2CD-636A",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "host_tests/storage_shell/posix_file_io_tests.cpp",
       "path": "host_tests/storage_shell/posix_file_io_tests.cpp",
       "language": "cpp",
@@ -262804,5 +265107,5 @@
       ]
     }
   ],
-  "certificate_id": "178D-EC98-4645-93E4"
+  "certificate_id": "0D40-3E6A-BC45-5F65"
 }

@@ -10,7 +10,7 @@
 namespace storage_shell {
 
 /// The device of U3 as ESP-IDF drives it.
-// uses-cert: stamp GOLD A81A-5A1F-9F29-F5CE
+// uses-cert: stamp GOLD E0FD-0B2A-BB5E-81DB
 class IdfEspFlashApi final : public IEspFlashApi {
 public:
     [[nodiscard]] platform::PlatformStatus add(
