@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D7FE-64A8-7F84-EEB8
+// uses-cert: stamp-file GOLD DC26-2B86-D9B1-3407
 /// @file
 /// A RadioStack over fakes of the board.
 #pragma once
@@ -9,6 +9,7 @@
 #include "fake_radio_signals.hpp"
 #include "fake_reopenable_spi.hpp"
 #include "fake_rtos_tick_api.hpp"
+#include "../radio_core/fake_xtal_stores.hpp"
 #include "platform/board_constants.hpp"
 #include "radio/boot_constants.hpp"
 #include "radio/crystal_settings.hpp"
@@ -75,7 +76,7 @@ constexpr radio::ResolvedCrystal kFactoryCrystal{
     radio::RecordState::Absent, radio::RecordState::Absent};
 
 /// Every seam of the radio, and the radio over them.
-// uses-cert: stamp GOLD 9DD2-97EB-BC9A-A651
+// uses-cert: stamp GOLD 9293-1130-DFF1-9CB5
 struct RadioStackRig {
     /// The board.
     RigBoard board;
@@ -83,10 +84,12 @@ struct RadioStackRig {
     RigSystem system;
     /// Crystal values of the boot.
     radio::CrystalSettings crystal{kFactoryCrystal};
+    /// Record of a calibration.
+    radio_test::FakeXtalStore store;
     /// The unit under test.
     radio_shell::RadioStack stack{
         {board.domain.gate, board.rstb, board.smode, board.intb, board.spi,
-         board.flash, crystal},
+         board.flash, {crystal, store}},
         {system.timer, system.uptime, system.ticks, system.signals,
          system.monitor, system.tasks, system.run}};
 

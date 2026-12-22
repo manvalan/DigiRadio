@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0A3D-20E9-CEB5-F646
+// uses-cert: stamp-file GOLD 5DCB-2877-7C89-8BB4
 /// @file
 /// What the radio task can be asked to do.
 #pragma once
@@ -6,6 +6,7 @@
 #include <variant>
 
 #include "radio/band.hpp"
+#include "radio/calibration_command.hpp"
 #include "radio/dab_channel.hpp"
 #include "radio/dab_command.hpp"
 #include "radio/fm_frequency.hpp"
@@ -67,6 +68,7 @@ using RadioCommand = std::variant<command::Boot, command::TuneFm,
                                    command::TuneDab, command::LoadServices,
                                    command::StartService,
                                    command::StopService, command::Refresh,
-                                   command::Shutdown>;
+                                   command::Shutdown,
+                                   command::Calibration>;
 
 }  // namespace radio

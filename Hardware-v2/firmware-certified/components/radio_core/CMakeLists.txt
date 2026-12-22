@@ -21,6 +21,8 @@ idf_component_register(
          "src/radio_service.cpp"
          "src/command_runner.cpp"
          "src/band_switch.cpp" "src/radio_hardware.cpp"
+         "src/radio_desk.cpp" "src/offset_sampler.cpp" "src/crystal_measurement.cpp"
+         "src/crystal_apply.cpp" "src/crystal_calibrator.cpp"
          "src/radio_tuners.cpp"
          "src/store_inspector.cpp"
          "src/radio_brief.cpp" "src/beating_delay.cpp"

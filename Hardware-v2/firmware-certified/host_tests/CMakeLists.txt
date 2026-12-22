@@ -855,6 +855,11 @@ add_library(radio_core
   ../components/radio_core/src/command_runner.cpp
   ../components/radio_core/src/band_switch.cpp
   ../components/radio_core/src/radio_hardware.cpp
+  ../components/radio_core/src/radio_desk.cpp
+  ../components/radio_core/src/offset_sampler.cpp
+  ../components/radio_core/src/crystal_measurement.cpp
+  ../components/radio_core/src/crystal_apply.cpp
+  ../components/radio_core/src/crystal_calibrator.cpp
   ../components/radio_core/src/radio_tuners.cpp
   ../components/radio_core/src/store_inspector.cpp
   ../components/radio_core/src/radio_brief.cpp
@@ -1756,3 +1761,11 @@ add_executable(crystal_math_tests radio_core/crystal_math_tests.cpp)
 target_link_libraries(crystal_math_tests
   PRIVATE radio_core GTest::gtest_main)
 add_test(NAME crystal_math_tests COMMAND crystal_math_tests)
+add_executable(crystal_measure_tests radio_core/crystal_measure_tests.cpp)
+target_include_directories(crystal_measure_tests PRIVATE radio_core)
+target_link_libraries(crystal_measure_tests PRIVATE radio_core GTest::gtest_main)
+add_test(NAME crystal_measure_tests COMMAND crystal_measure_tests)
+add_executable(crystal_apply_tests radio_core/crystal_apply_tests.cpp)
+target_include_directories(crystal_apply_tests PRIVATE radio_core)
+target_link_libraries(crystal_apply_tests PRIVATE radio_core GTest::gtest_main)
+add_test(NAME crystal_apply_tests COMMAND crystal_apply_tests)

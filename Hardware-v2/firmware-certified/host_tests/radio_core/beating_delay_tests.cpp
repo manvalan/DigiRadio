@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0126-98A2-F5EB-E379
+// uses-cert: stamp-file GOLD 9AAA-CFDC-33C3-AAD0
 /// @file
 /// Host tests of the beating pause: the longest silence of a cold tune.
 
@@ -8,6 +8,7 @@
 
 #include "crystal_values.hpp"
 #include "beating_delay_test_constants.hpp"
+#include "calibration_test_constants.hpp"
 #include "boot/boot_constants.hpp"
 #include "radio/beating_delay.hpp"
 #include "radio/post_boot_configurator.hpp"
@@ -101,7 +102,7 @@ struct BeatingWires {
 };
 
 /// A service whose waits beat, on a chip the test can hold back.
-// uses-cert: stamp GOLD 09C7-1666-6261-B843
+// uses-cert: stamp GOLD 3E90-1900-B824-3D00
 struct ColdTune {
     radio_test::Bench bench;
     radio_test::ServiceChip chip{bench.chip};
@@ -115,7 +116,9 @@ struct ColdTune {
         seams.crystal};
     radio::RadioService service{{loader, wires.transport, wires.stc,
                                  seams.flash, wires.lines.gates.window,
-                                 wires.pause.alive, seams.crystal}};
+                                 wires.pause.alive,
+                                 {seams.crystal, seams.store,
+                                  wires.pause.delay}}};
 };
 
 // uses-cert: stamp GOLD 259C-ACDB-17E7-E8CA
@@ -138,6 +141,21 @@ TEST(BeatingDelay, AColdDabTuneNeverStaysSilentForTheTimeout)
         *radio::DabChannel::fromIndex(radio_test::kLastIndex)});
     ASSERT_FALSE(status.outcome.has_value());
     EXPECT_EQ(status.outcome.error(), radio::RadioError::Timeout);
+    EXPECT_GT(rig.bench.time.nowMs(), boot::kHeartbeatTimeoutMs);
+    EXPECT_LT(rig.wires.pause.alive.longestMs(), boot::kHeartbeatTimeoutMs);
+}
+
+// uses-cert: stamp GOLD BAB2-8683-CF85-1EF5
+TEST(BeatingDelay, ACrystalMeasureBeatsDuringItsWaits)
+{
+    ColdTune rig;
+    rig.chip.replies().hearStation(radio_test::kFirstStationUnits,
+                                   radio_test::kSteps);
+    const auto status = rig.service.handle(radio::command::Calibration{
+        radio::command::MeasureCrystal{
+            *radio::FmFrequency::fromKHz(radio_test::kFirstStationKhz),
+            std::nullopt, radio::ListeningPolicy::Keep}});
+    ASSERT_TRUE(status.calibration && status.calibration->has_value());
     EXPECT_GT(rig.bench.time.nowMs(), boot::kHeartbeatTimeoutMs);
     EXPECT_LT(rig.wires.pause.alive.longestMs(), boot::kHeartbeatTimeoutMs);
 }

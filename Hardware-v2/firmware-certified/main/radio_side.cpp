@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D023-603D-1B69-238E
+// uses-cert: stamp-file GOLD BE56-EE0E-D37D-1120
 /// @file
 /// The ESP-IDF seams of the radio and its static construction.
 
@@ -21,8 +21,28 @@ constexpr radio::ResolvedCrystal kFactoryCrystal{
     radio::kDefaultPowerUp, radio::CrystalOrigin::Default,
     radio::RecordState::Absent, radio::RecordState::Absent};
 
+/// No record until the composition of the calibration.
+// uses-cert: stamp GOLD 56CB-49E9-FC5C-C3D6
+class NoXtalStore final : public radio::IXtalStore {
+public:
+    /// Nothing is stored.
+    // uses-cert: stamp GOLD DAAF-05B2-B487-3DD2
+    [[nodiscard]] radio::RecordRead read() const noexcept override
+    {
+        return radio::RecordRead::failed(radio::RecordState::Absent);
+    }
+
+    /// Nothing can be.
+    // uses-cert: stamp GOLD 216E-3638-C4F3-5641
+    [[nodiscard]] std::expected<void, radio::XtalError> save(
+        const radio::PowerUpParams&) noexcept override
+    {
+        return std::unexpected(radio::XtalError::SaveFailed);
+    }
+};
+
 /// ESP-IDF seams only the radio uses.
-// uses-cert: stamp GOLD CED5-C8D3-0A87-922B
+// uses-cert: stamp GOLD 3EF8-FAA4-28FE-4D68
 struct RadioHardware {
     /// Main flash, read only.
     radio_shell::IdfFlashChipApi flash;
@@ -34,10 +54,12 @@ struct RadioHardware {
     radio_shell::IdfRadioSignals signals;
     /// Crystal values: the factory ones.
     radio::CrystalSettings crystal{kFactoryCrystal};
+    /// Record of a calibration.
+    NoXtalStore store;
 };
 
 /// The lines of the tuner, the same pins the gate floats.
-// uses-cert: stamp GOLD CA80-64A9-E99F-AA78
+// uses-cert: stamp GOLD F79D-800D-8186-1327
 radio_shell::RadioBoardSeams boardSeams(AnalogDomain& analog,
                                         RadioHardware& hardware)
 {
@@ -47,7 +69,7 @@ radio_shell::RadioBoardSeams boardSeams(AnalogDomain& analog,
             analog.pins.at<platform::kPinSi4684Intb>(),
             hardware.spi,
             hardware.flash,
-            hardware.crystal};
+            {hardware.crystal, hardware.store}};
 }
 
 /// Time and tasks of the radio.

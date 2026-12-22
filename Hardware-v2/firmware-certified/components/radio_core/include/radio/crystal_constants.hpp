@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F609-953E-13DA-6672
+// uses-cert: stamp-file GOLD 28BB-BB46-B2CC-1DFE
 /// @file
 /// Limits and factory values of the crystal of the Si4684. This file holds
 /// values only.
@@ -95,5 +95,10 @@ constexpr core::Deviation<core::ppm> kUnchangedBand{2};
 
 /// Largest difference between two stations that agree (Architect, 21/12).
 constexpr core::Deviation<core::ppm> kStationAgreement{4};
+
+/// How often the service list of a DAB ensemble is asked for while what
+/// played is given back, and the pause between two tries.
+constexpr std::size_t kListTries = 10;
+constexpr core::Delay<core::ms> kListRetryPeriod{300};
 
 }  // namespace radio
