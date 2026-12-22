@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F6DE-EA50-513E-8EDA
+// uses-cert: stamp-file GOLD 3F9C-8FB9-22F0-6781
 /// @file
 /// Member names and tokens of the app contract, taken from the legacy
 /// firmware.
@@ -233,6 +233,16 @@ constexpr std::string_view kCodecMask = "codec_mask";
 constexpr std::string_view kTimes = "times";
 constexpr std::string_view kSeconds = "seconds";
 constexpr std::string_view kSave = "save";
+
+/// Members of the release manifest and of the version answer.
+constexpr std::string_view kSchema = "schema";
+constexpr std::string_view kBoard = "board";
+constexpr std::string_view kProject = "project";
+constexpr std::string_view kSha256 = "sha256";
+constexpr std::string_view kSize = "size";
+constexpr std::string_view kUrl = "url";
+constexpr std::string_view kNotes = "notes";
+constexpr std::string_view kApproved = "approved";
 
 }  // namespace api::keys
 

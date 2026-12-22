@@ -1593,10 +1593,20 @@ add_library(net_api
   ../components/net_api/src/bluetooth_parse.cpp
   ../components/net_api/src/bluetooth_command_endpoints.cpp
   ../components/net_api/src/bluetooth_setting_endpoints.cpp
-  ../components/net_api/src/bluetooth_long_endpoints.cpp)
+  ../components/net_api/src/bluetooth_long_endpoints.cpp
+  ../components/net_api/src/release_types.cpp
+  ../components/net_api/src/release_manifest.cpp)
 target_include_directories(net_api PUBLIC ../components/net_api/include)
 target_link_libraries(net_api PUBLIC commands core boot_core svc_stations svc_clock
   power_core dsp_core bt1058)
+
+add_executable(release_types_tests net_api/release_types_tests.cpp)
+target_link_libraries(release_types_tests PRIVATE net_api GTest::gtest_main)
+add_test(NAME release_types_tests COMMAND release_types_tests)
+
+add_executable(release_manifest_tests net_api/release_manifest_tests.cpp)
+target_link_libraries(release_manifest_tests PRIVATE net_api GTest::gtest_main)
+add_test(NAME release_manifest_tests COMMAND release_manifest_tests)
 
 add_executable(json_reader_parse_tests net_api/json_reader_parse_tests.cpp)
 target_link_libraries(json_reader_parse_tests PRIVATE net_api GTest::gtest_main)

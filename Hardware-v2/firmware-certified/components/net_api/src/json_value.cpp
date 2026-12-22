@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 08FA-9139-B195-E8EE
+// uses-cert: stamp-file GOLD 3DB2-7DC7-8191-6300
 /// @file
 /// Typed reading of the values of a parsed body.
 
@@ -167,7 +167,7 @@ std::expected<JsonArray, ApiError> JsonObject::array(
     return find(name).and_then(&JsonValue::asArray);
 }
 
-// uses-cert: stamp GOLD 5E76-7BD9-E7DC-E13B
+// uses-cert: stamp GOLD 80CE-3576-A15A-A776
 std::expected<JsonValue, ApiError> JsonArray::at(std::size_t index) const
 {
     if (index >= elements_.size()) {
@@ -176,14 +176,20 @@ std::expected<JsonValue, ApiError> JsonArray::at(std::size_t index) const
     return elements_[index];
 }
 
-// uses-cert: stamp GOLD A1BD-8E3C-B5E6-766E
+// uses-cert: stamp GOLD BD9E-545A-1CE8-CDC7
 std::expected<std::int64_t, ApiError> JsonArray::integer(
     std::size_t index) const
 {
     return at(index).and_then(&JsonValue::asInteger);
 }
 
-// uses-cert: stamp GOLD 06B7-49F5-3C0C-F7B1
+// uses-cert: stamp GOLD A4EC-1D3E-1507-9306
+std::expected<std::string, ApiError> JsonArray::text(std::size_t index) const
+{
+    return at(index).and_then(&JsonValue::asText);
+}
+
+// uses-cert: stamp GOLD 9B8E-0AF5-E1AB-5EC6
 std::expected<JsonObject, ApiError> JsonArray::object(std::size_t index) const
 {
     return at(index).and_then(&JsonValue::asObject);
