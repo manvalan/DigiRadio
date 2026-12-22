@@ -8,5 +8,6 @@ idf_component_register(SRCS
     "src/profile_mapping.cpp"
     "src/routed_source_adapter.cpp"
     "src/source_route_adapter.cpp"
+    "src/volume_adapter.cpp"
     INCLUDE_DIRS "include"
     REQUIRES dsp_core services net_api)

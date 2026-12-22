@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5874-6DDD-DB6B-6B73
+// uses-cert: stamp-file GOLD 740F-8A6C-7BE0-E0A4
 /// @file
 /// Values of the adapter tests, kept here so that the test sources hold no
 /// number.
@@ -8,6 +8,7 @@
 #include <cstdint>
 
 #include "api/audio_views.hpp"
+#include "core/unit_ranges.hpp"
 
 namespace dsp_ports::test {
 
@@ -44,5 +45,23 @@ constexpr std::uint8_t kShownLevel = 100;
 
 /// Reads of the profile made to show that none reaches the bus.
 constexpr std::size_t kRepeatedReads = 100;
+
+/// A level on a tenth of a dB, as the volume port takes it, the same in dB,
+/// and the 8.24 word a volume cell holds for it.
+constexpr core::VolumeLevel kAskedLevel =
+    core::VolumeLevel::fixed(core::Level<core::ddB>{-305});
+constexpr double kAskedLevelDb = -30.5;
+constexpr std::int32_t kAskedLevelWord = 500864;
+
+/// The quietest level of the radio and full scale, as levels and in dB.
+constexpr core::VolumeLevel kQuietestLevel =
+    core::VolumeLevel::fixed(core::VolumeRange::kMin);
+constexpr core::VolumeLevel kFullScaleLevel =
+    core::VolumeLevel::fixed(core::Level<core::ddB>{0});
+constexpr double kQuietestDb = -80.0;
+constexpr double kFullScaleDb = 0.0;
+
+/// Times each of two tasks sets the volume while the other does.
+constexpr std::size_t kConcurrentSets = 20;
 
 }  // namespace dsp_ports::test

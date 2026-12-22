@@ -1630,7 +1630,8 @@ add_library(dsp_ports
   ../components/dsp_ports/src/mute_adapter.cpp
   ../components/dsp_ports/src/profile_mapping.cpp
   ../components/dsp_ports/src/routed_source_adapter.cpp
-  ../components/dsp_ports/src/source_route_adapter.cpp)
+  ../components/dsp_ports/src/source_route_adapter.cpp
+  ../components/dsp_ports/src/volume_adapter.cpp)
 target_include_directories(dsp_ports PUBLIC ../components/dsp_ports/include)
 target_link_libraries(dsp_ports PUBLIC dsp_core svc_source net_api)
 
@@ -1641,7 +1642,9 @@ add_executable(dsp_ports_tests
   dsp_ports/profile_mapping_tests.cpp
   dsp_ports/mute_adapter_tests.cpp
   dsp_ports/routed_source_adapter_tests.cpp
-  dsp_ports/source_route_adapter_tests.cpp)
+  dsp_ports/source_route_adapter_tests.cpp
+  dsp_ports/volume_adapter_tests.cpp
+  dsp_ports/volume_end_to_end_tests.cpp)
 target_include_directories(dsp_ports_tests PRIVATE
   ${CMAKE_CURRENT_SOURCE_DIR}/dsp_core
   ${CMAKE_CURRENT_SOURCE_DIR}/net_api)
