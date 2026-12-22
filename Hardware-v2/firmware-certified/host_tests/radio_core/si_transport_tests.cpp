@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 21F8-33FC-ED11-ECA1
+// uses-cert: stamp-file GOLD 80CE-07C7-E12C-D94E
 /// @file
 /// Host tests of the transport of Si4684 commands over SPI.
 
@@ -207,5 +207,33 @@ TEST(SiTransport, ReadReplyRefusesAHugeBuffer)
     const auto reply = rig.transport.readReply(buffer);
     ASSERT_FALSE(reply.has_value());
     EXPECT_EQ(reply.error(), radio::RadioError::BadArgument);
+    EXPECT_TRUE(rig.spi.transfers().empty());
+}
+
+/// A command built elsewhere goes out as it is, then the chip is polled.
+// uses-cert: stamp GOLD D738-2060-EE44-8E81
+TEST(SiTransport, SendBytesWritesThenWaitsForCts)
+{
+    Rig rig;
+    rig.spi.addReply(radio_test::kReadyReply);
+    EXPECT_TRUE(
+        rig.transport.sendBytes(radio_test::kLoadInitBytes).has_value());
+    const auto& seen = rig.spi.transfers();
+    ASSERT_EQ(seen.size(), 2);
+    EXPECT_TRUE(std::ranges::equal(seen[0].out, radio_test::kLoadInitBytes));
+}
+
+/// No bytes and more than a transfer are refused before the bus is used.
+// uses-cert: stamp GOLD 152C-AF4A-2EBF-CB03
+TEST(SiTransport, SendBytesRefusesBadSizes)
+{
+    Rig rig;
+    const radio_test::Bytes tooBig(radio_test::kTooBigReply, 1);
+    const auto empty = rig.transport.sendBytes({});
+    const auto big = rig.transport.sendBytes(tooBig);
+    ASSERT_FALSE(empty.has_value());
+    ASSERT_FALSE(big.has_value());
+    EXPECT_EQ(empty.error(), radio::RadioError::BadArgument);
+    EXPECT_EQ(big.error(), radio::RadioError::BadArgument);
     EXPECT_TRUE(rig.spi.transfers().empty());
 }

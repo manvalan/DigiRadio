@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E266-38A5-65C6-21C4
+// uses-cert: stamp-file GOLD 3A6E-257C-E7D8-3FAF
 /// @file
 /// Host tests of failed boots and of booting again.
 
@@ -165,4 +165,28 @@ TEST(BootAgain, BadImageKeepsTheRunningBand)
     EXPECT_EQ(result.error(), radio::RadioError::ImageCorrupt);
     EXPECT_TRUE(rig.bench.journal.empty());
     EXPECT_TRUE(rig.loader.state().isBooted(radio::Band::Fm));
+}
+
+/// Shutting down holds the chip in reset and forgets the boot.
+// uses-cert: stamp GOLD 5B68-574A-DCBC-D4A7
+TEST(BootLoaderShutdown, HoldsTheChipAndTurnsOff)
+{
+    radio_test::LoaderRig rig;
+    ASSERT_TRUE(rig.loader.boot(radio::Band::Fm).has_value());
+    ASSERT_TRUE(rig.loader.shutdown().has_value());
+    EXPECT_EQ(rig.bench.journal.back(), kHeld);
+    EXPECT_EQ(rig.loader.state().phase(), radio::BootPhase::Off);
+}
+
+/// A broken RSTB line is reported; the state is Off all the same.
+// uses-cert: stamp GOLD 2418-E449-5E9E-9EB8
+TEST(BootLoaderShutdown, ReportsABrokenResetLine)
+{
+    radio_test::LoaderRig rig;
+    ASSERT_TRUE(rig.loader.boot(radio::Band::Fm).has_value());
+    rig.wires.pin.breakPin();
+    const auto result = rig.loader.shutdown();
+    ASSERT_FALSE(result.has_value());
+    EXPECT_EQ(result.error(), radio::RadioError::Gpio);
+    EXPECT_EQ(rig.loader.state().phase(), radio::BootPhase::Off);
 }
