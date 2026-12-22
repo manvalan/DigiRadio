@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 45CA-4EFE-CE5F-98F9
+// uses-cert: stamp-file GOLD 9B43-1104-A22A-9313
 /// @file
 /// What a test of the audio lines asks of the DSP, from outside its task.
 #pragma once
@@ -38,7 +38,7 @@ struct DspRestorePoint {
 
 /// Port to the meters and the test signals of the running program. No
 /// method may be called from the DSP task.
-// uses-cert: stamp GOLD A855-A3BB-D5A0-4514
+// uses-cert: stamp GOLD 0003-E89B-8745-9792
 class IDspLineProbe {
 public:
     /// Lets the concrete probe release its resources.
@@ -68,6 +68,11 @@ public:
     /// Mutes or lets through the Bluetooth output.
     [[nodiscard]] virtual std::expected<void, ProbeError> setOutputMute(
         MuteState state) = 0;
+
+    /// Has the DSP task download the program again. It returns once the
+    /// reload is under way: restorePoint() answers when the program is back.
+    [[nodiscard]] virtual std::expected<void, ProbeError>
+    reloadProgram() = 0;
 };
 
 }  // namespace dsp

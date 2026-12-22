@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D1B6-6EF3-7186-E447
+// uses-cert: stamp-file GOLD D6CB-DD1A-89A0-F64B
 /// @file
 /// The line probe over the DSP task: slot, mailbox and status.
 
@@ -102,6 +102,16 @@ TEST_F(DspLineProbeTest, SendsTheTestSignalAndTheOutputMuteAsCommands)
     const auto mute = std::get<dsp::PathCommand>(seen.back());
     EXPECT_EQ(std::get<dsp::SetOutputMute>(mute).state,
         dsp::MuteState::Muted);
+}
+
+// uses-cert: stamp GOLD 6060-DAA0-C40E-9A14
+TEST_F(DspLineProbeTest, AsksTheDspTaskToReloadTheProgram)
+{
+    ScriptedDsp chip{mailbox_};
+    ASSERT_TRUE(probe_.reloadProgram());
+    const auto seen = chip.commands();
+    ASSERT_EQ(seen.size(), 1);
+    EXPECT_TRUE(std::holds_alternative<dsp::ReloadProgram>(seen.front()));
 }
 
 // uses-cert: stamp GOLD 31B5-405F-D816-C14F

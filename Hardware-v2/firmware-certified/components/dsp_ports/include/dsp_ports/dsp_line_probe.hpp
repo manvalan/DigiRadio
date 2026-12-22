@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E068-4D31-8965-9E82
+// uses-cert: stamp-file GOLD 6E37-2BF4-3E38-7A86
 /// @file
 /// The line probe over the DSP task.
 #pragma once
@@ -31,7 +31,7 @@ struct ProbeSlots {
 
 /// Measures go through the slots of the probe jobs, commands through the
 /// mailbox. It never touches the bus.
-// uses-cert: stamp GOLD 97E0-E689-275C-FF7B
+// uses-cert: stamp GOLD 5A0F-F955-7790-89DA
 class DspLineProbe final : public dsp::IDspLineProbe {
 public:
     /// The link and the slots must outlive the probe.
@@ -64,8 +64,12 @@ public:
     [[nodiscard]] std::expected<void, dsp::ProbeError> setOutputMute(
         dsp::MuteState state) override;
 
+    /// Sends the ReloadProgram command.
+    [[nodiscard]] std::expected<void, dsp::ProbeError>
+    reloadProgram() override;
+
 private:
-    std::expected<void, dsp::ProbeError> send(const dsp::PathCommand& wanted);
+    std::expected<void, dsp::ProbeError> send(dsp::AudioCommand wanted);
 
     DspLink link_;
     ProbeSlots slots_;

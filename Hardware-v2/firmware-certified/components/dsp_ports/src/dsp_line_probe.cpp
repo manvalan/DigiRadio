@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7186-3A41-BDCC-7FBA
+// uses-cert: stamp-file GOLD FEED-DA27-CFBC-1D1F
 /// @file
 /// The line probe over the DSP task.
 
@@ -57,7 +57,7 @@ std::optional<dsp::DspBlocked> blockOf(const dsp::DspSnapshot& status)
 }  // namespace
 
 std::expected<dsp::DspRestorePoint, dsp::DspBlocked>
-// uses-cert: stamp GOLD 2B19-B378-7257-9016
+// uses-cert: stamp GOLD F329-8481-BF6B-CAEC
 DspLineProbe::restorePoint() const
 {
     const dsp::DspSnapshot status = link_.snapshot.latest();
@@ -71,14 +71,14 @@ DspLineProbe::restorePoint() const
         });
 }
 
-// uses-cert: stamp GOLD D0A9-CB38-0627-C5C2
+// uses-cert: stamp GOLD 9E7A-337F-A238-59F0
 std::expected<dsp::ProbeSlot::Ticket, dsp::ProbeError> DspLineProbe::arm(
     const dsp::ProbeRequest& asked)
 {
     return slots_.meter.post(asked).transform_error(probeErrorOf);
 }
 
-// uses-cert: stamp GOLD 2862-14F0-D14E-E8F6
+// uses-cert: stamp GOLD E17E-7E90-2B28-912A
 std::expected<dsp::StereoLevel, dsp::ProbeError> DspLineProbe::collect(
     dsp::ProbeSlot::Ticket ticket, core::Delay<core::ms> timeout)
 {
@@ -93,7 +93,7 @@ std::expected<dsp::StereoLevel, dsp::ProbeError> DspLineProbe::collect(
     return **answered;
 }
 
-// uses-cert: stamp GOLD 8AAA-B25F-51A7-88A2
+// uses-cert: stamp GOLD 7DFC-D404-972F-DF5B
 std::expected<dsp::SpdifState, dsp::ProbeError> DspLineProbe::checkSpdif(
     core::Delay<core::ms> timeout)
 {
@@ -105,24 +105,30 @@ std::expected<dsp::SpdifState, dsp::ProbeError> DspLineProbe::checkSpdif(
         [](dsp::DspError /*cause*/) { return dsp::ProbeError::Dsp; });
 }
 
-// uses-cert: stamp GOLD 33DC-FD6A-B9E6-B4A8
+// uses-cert: stamp GOLD EF80-FA20-62BF-2411
 std::expected<void, dsp::ProbeError> DspLineProbe::setTestSignal(
     dsp::TestSignal signal)
 {
     return send(dsp::SelectTestSignal{signal});
 }
 
-// uses-cert: stamp GOLD 5DAD-B034-A55E-2CB0
+// uses-cert: stamp GOLD F3FE-8E3C-8574-29D6
 std::expected<void, dsp::ProbeError> DspLineProbe::setOutputMute(
     dsp::MuteState state)
 {
     return send(dsp::SetOutputMute{state});
 }
 
-/// Carries out one path command.
-// uses-cert: stamp GOLD 3FE5-558A-B81F-5DDE
+// uses-cert: stamp GOLD CB9B-0D43-9E01-7C85
+std::expected<void, dsp::ProbeError> DspLineProbe::reloadProgram()
+{
+    return send(dsp::ReloadProgram{});
+}
+
+/// Carries out one command.
+// uses-cert: stamp GOLD 7211-7014-36EA-E244
 std::expected<void, dsp::ProbeError> DspLineProbe::send(
-    const dsp::PathCommand& wanted)
+    dsp::AudioCommand wanted)
 {
     return carryOut(link_.mailbox, wanted, kCommandTimeout)
         .transform_error([](dsp::DspError cause) {
