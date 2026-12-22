@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AF53-6C7B-8995-1902
+// uses-cert: stamp-file GOLD 863F-5E9D-D4DA-7FB6
 /// @file
 /// Host tests of the loop of the radio task, without FreeRTOS.
 
@@ -10,6 +10,8 @@
 #include "mailbox_test_constants.hpp"
 #include "radio_shell/radio_task.hpp"
 #include "radio_shell/task_period_constants.hpp"
+#include "fake_band.hpp"
+#include "scan_test_constants.hpp"
 #include "service_rig.hpp"
 
 namespace {
@@ -181,6 +183,66 @@ TEST(RadioTask, RefreshWithTheAnalogSideOffTouchesNothing)
     for (const auto& event : rig.radio.bench.journal) {
         EXPECT_NE(event.step, radio_test::Step::Rstb);
     }
+}
+
+/// A task with a seek under way on a slow band.
+// uses-cert: stamp GOLD E85F-683C-D192-4C36
+struct SeekingTask : Rig {
+    // uses-cert: stamp GOLD C4A1-8EBA-6F8A-BECB
+    SeekingTask()
+    {
+        radio.chip.replies().air().fm = &band;
+        band.air(radio_test::kMidStation);
+        band.slowDown(radio_test::kSlowLooks);
+        const radio::ScanRequest seek{
+            .kind = radio::ScanKind::Seek,
+            .budget = radio_test::kAmpleBudget};
+        started = call(command::StartScan{seek});
+    }
+
+    /// Whether the seek still runs.
+    // uses-cert: stamp GOLD C4C2-BC68-A82B-E7E0
+    [[nodiscard]] bool scanning() const
+    {
+        return radio.service.scanActivity() == radio::ScanActivity::Running;
+    }
+
+    /// Steps until the seek ends, at most kMostTurns times.
+    // uses-cert: stamp GOLD 5581-D240-2674-610C
+    void stepToEnd()
+    {
+        for (std::size_t turn = 0;
+             turn < radio_test::kMostTurns && scanning(); ++turn) {
+            task.step();
+        }
+    }
+
+    radio_test::FakeBand band;
+    bool started = false;
+};
+
+// uses-cert: stamp GOLD 9741-6C23-1AE5-5736
+TEST(RadioTaskScan, givesTheScanItsTurnsUntilItEnds)
+{
+    SeekingTask rig;
+    ASSERT_TRUE(rig.started);
+
+    rig.stepToEnd();
+
+    EXPECT_FALSE(rig.scanning());
+    EXPECT_EQ(rig.radio.seams.scans.box.report().state,
+              radio::ScanState::Done);
+}
+
+// uses-cert: stamp GOLD 07D8-CC9E-5C34-5049
+TEST(RadioTaskScan, takesACommandBeforeTheNextTurn)
+{
+    SeekingTask rig;
+    rig.task.step();
+
+    EXPECT_TRUE(rig.call(command::CancelScan{}));
+
+    EXPECT_FALSE(rig.scanning());
 }
 
 }  // namespace
