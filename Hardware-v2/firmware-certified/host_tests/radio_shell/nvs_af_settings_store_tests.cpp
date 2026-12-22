@@ -1,8 +1,10 @@
-// uses-cert: stamp-file GOLD 0F7C-B554-877B-FE60
+// uses-cert: stamp-file GOLD D7C7-A1B4-E409-9998
 /// @file
 /// Host tests of the settings of following in NVS.
 
 #include <gtest/gtest.h>
+
+#include <utility>
 
 #include "../boot_shell/fake_esp_nvs_api.hpp"
 #include "../radio_core/af_test_constants.hpp"
@@ -53,6 +55,32 @@ TEST(NvsAfSettingsStore, RefusesABadRecordAndReportsAFailedWrite)
     const auto saved = rig.store.save(chosen());
     ASSERT_FALSE(saved);
     EXPECT_EQ(saved.error(), radio::AfStoreError::WriteFailed);
+}
+
+/// The record saved by the store, with one byte replaced.
+// uses-cert: stamp GOLD D3CC-F538-FC3B-C739
+std::optional<radio::AfSettingsNow> loadWith(std::size_t at,
+                                             std::uint8_t value)
+{
+    Rig rig;
+    EXPECT_TRUE(rig.store.save(chosen()));
+    rig.nvs.state.blobs.values[kStored].at(at) = value;
+    return rig.store.load();
+}
+
+// uses-cert: stamp GOLD 752F-45D4-525B-416A
+TEST(NvsAfSettingsStore, RefusesARecordOfAnotherVersion)
+{
+    EXPECT_FALSE(loadWith(radio_shell::kAfVersionAt,
+                          radio_shell::kAfRecordVersion + 1));
+}
+
+// uses-cert: stamp GOLD 8E03-84E6-2548-14FD
+TEST(NvsAfSettingsStore, RefusesAFollowValueOutOfRange)
+{
+    EXPECT_FALSE(loadWith(
+        radio_shell::kAfFollowAt,
+        std::to_underlying(radio::AfFollow::Enabled) + 1));
 }
 
 }  // namespace

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9907-9028-53A6-7806
+// uses-cert: stamp-file GOLD 41E7-968B-361E-78EC
 /// @file
 /// Host tests of FM following.
 
@@ -150,6 +150,51 @@ TEST(FmHunt, AtMostSixCandidatesAndNeverHome)
     const auto places = radio::candidatesOf(list, fm(kHomeFm));
     EXPECT_EQ(places.size(), radio::kAfMaxCandidates);
     EXPECT_NE(places.at(0), fm(kHomeFm));
+}
+
+/// A measure of a frequency that carries the given PI.
+// uses-cert: stamp GOLD D0DE-EEF8-A8AC-1063
+radio::FmProbe probeOf(std::uint8_t level, std::uint16_t pi)
+{
+    return {fm(kBetterFm), {level}, radio::SignalValidity::Valid,
+            radio::RdsProgramId::make(pi).value()};
+}
+
+// uses-cert: stamp GOLD 3456-F789-9848-CDE0
+TEST(FmFollowing, AStrongerForeignStationDoesNotHideTheRightOne)
+{
+    Rig rig;
+    rig.air(kBetterUnits, kGoodLevel, kHomePi);
+    rig.air(kOtherUnits, kBestLevel, kForeignPi);
+    rig.turns(kSearchTurns);
+    EXPECT_EQ(rig.chip.fm.tuned(), kBetterUnits);
+    EXPECT_EQ(rig.log.count<follow::FmSwitched>(), 1U);
+}
+
+// uses-cert: stamp GOLD E1EC-188B-9985-ECC2
+TEST(FmChooseAf, NeverTakesAStationNotAboveTheMinimum)
+{
+    radio::FmFollowLimits limits = radio::kFmFollowLimits;
+    limits.minimum = {kGoodLevel};
+    const auto current = probeOf(kWeakLevel, kHomePi);
+    EXPECT_FALSE(
+        radio::chooseAf(current, probeOf(kSmallGainLevel, kHomePi), limits));
+    EXPECT_FALSE(
+        radio::chooseAf(current, probeOf(kGoodLevel, kHomePi), limits));
+    EXPECT_TRUE(
+        radio::chooseAf(current, probeOf(kBestLevel, kHomePi), limits));
+}
+
+/// probeStation() reads the PI of valid stations only, so in a search the
+/// validity check of chooseAf() is redundant; it is part of its contract
+/// for any other caller, and is tested on the function itself.
+// uses-cert: stamp GOLD 0DBF-D78A-0D4D-BA17
+TEST(FmChooseAf, NeverTakesAnInvalidMeasureEvenWithTheRightPi)
+{
+    auto candidate = probeOf(kBestLevel, kHomePi);
+    candidate.validity = radio::SignalValidity::Invalid;
+    EXPECT_FALSE(radio::chooseAf(probeOf(kWeakLevel, kHomePi), candidate,
+                                 radio::kFmFollowLimits));
 }
 
 }  // namespace

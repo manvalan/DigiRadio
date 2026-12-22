@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 23C6-5CC8-5CFC-31EE
+// uses-cert: stamp-file GOLD 62E1-5815-68CF-0137
 /// @file
 /// Host tests of DAB following and of the return to DAB.
 
@@ -7,6 +7,7 @@
 #include "fake_follow_log.hpp"
 #include "follow_rig.hpp"
 #include "radio/dab_following.hpp"
+#include "radio/dab_hunt.hpp"
 
 namespace {
 
@@ -172,6 +173,102 @@ TEST(DabReturnPolicy, DueAfterTheIntervalAndNeverAtZero)
         radio::DabReturnInterval::make(radio::kDabReturnMaxMinutes));
     EXPECT_FALSE(
         radio::DabReturnInterval::make(radio::kDabReturnMaxMinutes + 1));
+}
+
+/// A search with one DAB candidate, started from the home service.
+// uses-cert: stamp GOLD 94C1-A332-BA80-C2DE
+struct HuntRig {
+    // uses-cert: stamp GOLD 540F-62C4-9DA8-F509
+    HuntRig() : hunt(playHome(), onlyAway(), radio::kDabWeakFic)
+    {
+        chip.dab.air(kAwayChannel, {kUsableFic});
+    }
+
+    /// Plays the home service; what is then heard.
+    // uses-cert: stamp GOLD 69EE-BB4F-286D-D14A
+    radio::Listening playHome()
+    {
+        chip.dab.air(kHomeChannel, {kFineFic});
+        EXPECT_TRUE(chip.desk.startDab(channel(kHomeChannel)));
+        EXPECT_TRUE(chip.desk.pollDab());
+        EXPECT_TRUE(chip.desk.loadServices());
+        EXPECT_TRUE(chip.desk.play(radio::DabServiceId{kHomeSid}));
+        return chip.desk.listening();
+    }
+
+    /// Whether the candidate service plays.
+    // uses-cert: stamp GOLD 9800-4D4C-0F1E-7BF0
+    [[nodiscard]] bool isPlayingAway()
+    {
+        const auto now = chip.desk.listening();
+        return now.dab == channel(kAwayChannel) && now.service;
+    }
+
+    /// The candidate list: the linked service of the away ensemble.
+    // uses-cert: stamp GOLD 4231-66A6-C2E2-9627
+    static radio::FollowCandidates onlyAway()
+    {
+        radio::FollowCandidates one;
+        static_cast<void>(one.append(radio::DabCandidate{
+            channel(kAwayChannel), radio::DabServiceId{kLinkedAwaySid}}));
+        return one;
+    }
+
+    /// One step of the search.
+    // uses-cert: stamp GOLD 7637-5DB4-14A9-E713
+    radio::HuntState turn()
+    {
+        chip.base().bench.time.wait(radio::kFollowStepPeriod);
+        const auto state = hunt.advance(chip.desk, station);
+        EXPECT_TRUE(state);
+        return state.value_or(radio::HuntState::Restored);
+    }
+
+    FollowRig chip;
+    radio::FmStationReader station;
+    radio::DabHunt hunt;
+};
+
+// uses-cert: stamp GOLD 93E9-AC02-133B-D48D
+TEST(DabHunt, GivesUpATuneThatNeverEndsAndUnmutes)
+{
+    HuntRig rig;
+    rig.chip.base().chip.replies().withholdStc();
+    std::size_t searching = 0;
+    while (searching <= radio::kDabTuneLooks + 1 &&
+           rig.turn() == radio::HuntState::Searching) {
+        ++searching;
+    }
+    EXPECT_EQ(searching, radio::kDabTuneLooks + 1);
+    EXPECT_EQ(rig.chip.fm.mutes().back(), 0);
+}
+
+// uses-cert: stamp GOLD D8BC-0B4A-35F5-FD88
+TEST(DabHunt, AServiceLostOnceItPlaysIsNotTaken)
+{
+    HuntRig rig;
+    for (std::size_t n = 0; n < kHuntTurns && !rig.isPlayingAway(); ++n) {
+        ASSERT_EQ(rig.turn(), radio::HuntState::Searching);
+    }
+    ASSERT_TRUE(rig.isPlayingAway());
+    rig.chip.dab.air(kAwayChannel, {kLostFic});
+    EXPECT_EQ(rig.turn(), radio::HuntState::Searching);
+    EXPECT_EQ(rig.turn(), radio::HuntState::Restored);
+    EXPECT_FALSE(rig.hunt.taken());
+}
+
+// uses-cert: stamp GOLD 881E-A822-A097-174E
+TEST(DabReturnPolicy, CountsTheIntervalFromTheFallNotFromBoot)
+{
+    radio::DabReturnPolicy policy;
+    const radio::DabReturnInterval usual;
+    const auto fell = core::Instant<core::ms>{core::Delay<core::ms>{0}} +
+                      usual.period();
+    const auto pi = radio::RdsProgramId::make(kHomePi).value();
+    policy.arm({channel(kHomeChannel), radio::DabServiceId{kHomeSid}, pi},
+               fell);
+    EXPECT_FALSE(policy.due(fell, usual));
+    EXPECT_TRUE(policy.due(fell + usual.period(), usual));
 }
 
 }  // namespace
