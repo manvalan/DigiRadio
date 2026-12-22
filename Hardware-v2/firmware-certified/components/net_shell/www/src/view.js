@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8EF6-2F54-0388-ED83
+// uses-cert: stamp-file GOLD A051-FD91-6524-F591
 // The elements of the page. Every text from the site or the radio goes in
 // as textContent.
 "use strict";
@@ -82,8 +82,10 @@
       this.show("download");
     }
 
-    // uses-cert: stamp GOLD 4E60-0D6A-8DE3-2D56
-    downloaded(network) {
+    // uses-cert: stamp GOLD E9E7-6BBC-929A-C5CE
+    downloaded(network, digest) {
+      this.at("digest").textContent = `impronta dell'immagine: ${digest}`;
+      this.show("digest");
       this.show("download", false);
       this.show("save");
       this.show("install");

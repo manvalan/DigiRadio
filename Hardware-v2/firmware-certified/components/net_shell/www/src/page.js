@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0485-709D-E7E3-506E
+// uses-cert: stamp-file GOLD 9CC3-35C7-7D56-FFF8
 // The screen: what each button does. `win` is the browser's window.
 "use strict";
 {
@@ -73,7 +73,7 @@
       this.view.accepted();
     }
 
-    // uses-cert: stamp GOLD 66DC-C7C5-1AF5-5EE4
+    // uses-cert: stamp GOLD 39E4-D269-3186-C51A
     async download() {
       this.view.say("Scarico l'aggiornamento…");
       this.view.show("progress");
@@ -82,7 +82,7 @@
         this.view.at("progress").value = done / total;
       });
       this.view.downloaded(this.flow.offer.running.safe_ap ||
-        DR.config.safeApPrefix);
+        DR.config.safeApPrefix, this.flow.imageDigest);
     }
 
     // uses-cert: stamp GOLD 8989-8D6E-616A-EFCD

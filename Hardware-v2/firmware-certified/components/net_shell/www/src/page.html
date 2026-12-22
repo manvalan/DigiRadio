@@ -18,6 +18,7 @@
   .box { border: 2px solid #a84f00; border-radius: 0.6rem; padding: 0.75rem;
     background: #fff; white-space: pre-line; }
   #notes { white-space: pre-line; }
+  #digest { overflow-wrap: anywhere; font-size: 0.8rem; }
   @media (prefers-color-scheme: dark) {
     body { background: #0b0c10; color: #f1f2f4; }
     .box { background: #16181d; }
@@ -37,6 +38,7 @@
 <button id="save" type="button" hidden>Salva il file</button>
 <button id="install" type="button" hidden>Aggiorna</button>
 <button id="resume" type="button" hidden>Continua</button>
+<p id="digest" hidden></p>
 <p id="rescue" class="box" hidden></p>
 <noscript><p>Per aggiornare la radio serve JavaScript.</p></noscript>
 <script>

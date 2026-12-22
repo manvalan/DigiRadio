@@ -18,6 +18,7 @@
   .box { border: 2px solid #a84f00; border-radius: 0.6rem; padding: 0.75rem;
     background: #fff; white-space: pre-line; }
   #notes { white-space: pre-line; }
+  #digest { overflow-wrap: anywhere; font-size: 0.8rem; }
   @media (prefers-color-scheme: dark) {
     body { background: #0b0c10; color: #f1f2f4; }
     .box { background: #16181d; }
@@ -37,6 +38,7 @@
 <button id="save" type="button" hidden>Salva il file</button>
 <button id="install" type="button" hidden>Aggiorna</button>
 <button id="resume" type="button" hidden>Continua</button>
+<p id="digest" hidden></p>
 <p id="rescue" class="box" hidden></p>
 <noscript><p>Per aggiornare la radio serve JavaScript.</p></noscript>
 <script>
@@ -88,14 +90,22 @@
   // ESP-IDF v6.1, components/esp_app_format/include/esp_app_desc.h and
   // components/bootloader_support/include/esp_app_format.h:
   //   esp_image_header_t          24 bytes; magic 0xE9 at 0,
-  //                               hash_appended at 23
-  //   esp_image_segment_header_t   8 bytes
+  //                               segment_count at 1, hash_appended at 23
+  //   esp_image_segment_header_t   8 bytes, data_len at 4; the data follows
+  //   after the last segment, padding and one checksum byte up to a
+  //   multiple of 16, then the 32 bytes of the appended digest
   //   esp_app_desc_t at 32 (256 bytes):
   //     +0   magic_word 0xABCD5432, little endian  -> file offset 32
   //     +16  version[32]                           -> file offset 48
   //     +48  project_name[32]                      -> file offset 80
   DR.imageLayout = Object.freeze({
     imageMagic: 0xe9,
+    segmentCountAt: 1,
+    maxSegments: 16,
+    headerBytes: 24,
+    segmentHeaderBytes: 8,
+    segmentLengthAt: 4,
+    checksumAlign: 16,
     hashAppendedAt: 23,
     hashAppendedYes: 1,
     descriptorAt: 32,
@@ -370,7 +380,8 @@
       .every(([name, holds]) => holds(manifest[name]))) {
       throw invalid();
     }
-    return { ...manifest, sha256: manifest.sha256.toLowerCase() };
+    return { ...manifest, sha256: manifest.sha256.toLowerCase(),
+      approved: manifest.approved.map((digest) => digest.toLowerCase()) };
   };
 }
 // The structure of an ESP-IDF application image, as the page and the release
@@ -389,6 +400,68 @@
     return text && printable.test(text) ? text : null;
   }
 
+  const fail = (message) => {
+    throw new DR.UpdateError(message);
+  };
+
+  const viewOf = (image) =>
+    new DataView(image.buffer, image.byteOffset, image.byteLength);
+
+  // Where the segment that starts at `at` ends: Infinity when its header is
+  // not in the file.
+  function segmentEnd(view, at) {
+    const data = at + DR.imageLayout.segmentHeaderBytes;
+    return data > view.byteLength ? Infinity :
+      data + view.getUint32(at + DR.imageLayout.segmentLengthAt, true);
+  }
+
+  // Where the last segment ends, Infinity when they do not fit in the file.
+  function segmentsEnd(image) {
+    const count = image[DR.imageLayout.segmentCountAt];
+    if (count === 0 || count > DR.imageLayout.maxSegments) {
+      return Infinity;
+    }
+    const view = viewOf(image);
+    let at = DR.imageLayout.headerBytes;
+    for (let i = 0; i < count; i += 1) {
+      at = segmentEnd(view, at);
+    }
+    return at;
+  }
+
+  // Where the appended digest starts, as `esptool image_info` finds it. The
+  // file must end right after it: anything more, a signature for one, is
+  // refused rather than read as the digest.
+  function digestStart(image) {
+    const end = segmentsEnd(image);
+    const align = DR.imageLayout.checksumAlign;
+    const at = end + align - end % align;
+    const whole = at + DR.imageLayout.digestBytes;
+    if (!(whole <= image.length)) {
+      fail("La struttura del file scaricato non è quella di un firmware.");
+    }
+    if (whole !== image.length) {
+      fail("Dopo l'impronta dell'immagine ci sono altri dati.");
+    }
+    return at;
+  }
+
+  // The digest ESP-IDF appends to the image, checked against the bytes
+  // before it: the one that esp_partition_get_sha256 reports for a running
+  // app, and the one an approval names.
+  function appendedDigest(image) {
+    const layout = DR.imageLayout;
+    if (image[layout.hashAppendedAt] !== layout.hashAppendedYes) {
+      fail("Il file scaricato non ha l'impronta dell'immagine.");
+    }
+    const at = digestStart(image);
+    const stored = DR.toHex(image.subarray(at), 2);
+    if (DR.sha256Hex(image.subarray(0, at)) !== stored) {
+      fail("L'impronta dell'immagine non corrisponde al suo contenuto.");
+    }
+    return stored;
+  }
+
   function isApp(image) {
     const layout = DR.imageLayout;
     if (image.length < layout.descriptorAt + layout.descriptorBytes) {
@@ -401,6 +474,7 @@
 
   DR.image = Object.freeze({
     isApp,
+    appendedDigest,
     project: (image) => readText(image, DR.imageLayout.projectAt),
     version: (image) => readText(image, DR.imageLayout.versionAt),
   });
@@ -414,16 +488,6 @@
   const fail = (message) => {
     throw new DR.UpdateError(message);
   };
-
-  // The digest ESP-IDF appends to the image: the one that
-  // esp_partition_get_sha256 reports for a running app.
-  function appendedDigest(image) {
-    const layout = DR.imageLayout;
-    if (image[layout.hashAppendedAt] !== layout.hashAppendedYes) {
-      return null;
-    }
-    return DR.toHex(image.subarray(image.length - layout.digestBytes), 2);
-  }
 
   function checkShape(image, manifest) {
     if (image.length !== manifest.size ||
@@ -444,22 +508,32 @@
     }
   }
 
-  function checkContent(image, manifest, running) {
-    const digest = DR.sha256Hex(image);
-    if (digest !== manifest.sha256) {
+  function checkFile(image, manifest) {
+    if (DR.sha256Hex(image) !== manifest.sha256) {
       fail("Il file scaricato è rovinato (impronta diversa).");
-    }
-    const installed = String(running.sha256).toLowerCase();
-    if (installed === digest || installed === appendedDigest(image)) {
-      fail("Questa versione è già installata nella radio.");
     }
   }
 
-  // Throws an UpdateError on the first check that fails.
+  // The appended digest of an image that may be installed: not the one that
+  // runs, and one the manifest approves.
+  function checkDigest(image, manifest, running) {
+    const digest = DR.image.appendedDigest(image);
+    if (String(running.sha256).toLowerCase() === digest) {
+      fail("Questa versione è già installata nella radio.");
+    }
+    if (!manifest.approved.includes(digest)) {
+      fail("Non installo: questa versione non è approvata.");
+    }
+    return digest;
+  }
+
+  // Throws an UpdateError on the first check that fails, else gives the
+  // image's appended digest.
   DR.checkImage = (image, manifest, running) => {
     checkShape(image, manifest);
     checkIdentity(image, manifest);
-    checkContent(image, manifest, running);
+    checkFile(image, manifest);
+    return checkDigest(image, manifest, running);
   };
 }
 // Requests that always end: a silence longer than the timeout aborts them.
@@ -823,8 +897,7 @@
     if (order === null) {
       return "Versione non riconosciuta: non aggiorno.";
     }
-    if (manifest.sha256 === String(running.sha256).toLowerCase() ||
-        order === 0) {
+    if (order === 0) {
       return `La radio è già aggiornata (versione ${running.version}).`;
     }
     return order < 0 ? "La versione sul sito è più vecchia di quella " +
@@ -852,6 +925,7 @@
       this.offer = null;
       this.accepted = false;
       this.image = null;
+      this.imageDigest = null;
       this.release = null;
     }
 
@@ -890,7 +964,7 @@
       }
       const { manifest, running } = this.offer;
       const bytes = await this.site.image(manifest, onProgress);
-      DR.checkImage(bytes, manifest, running);
+      this.imageDigest = DR.checkImage(bytes, manifest, running);
       this.image = bytes;
       return bytes;
     }
@@ -995,7 +1069,9 @@
       this.show("download");
     }
 
-    downloaded(network) {
+    downloaded(network, digest) {
+      this.at("digest").textContent = `impronta dell'immagine: ${digest}`;
+      this.show("digest");
       this.show("download", false);
       this.show("save");
       this.show("install");
@@ -1094,7 +1170,7 @@
         this.view.at("progress").value = done / total;
       });
       this.view.downloaded(this.flow.offer.running.safe_ap ||
-        DR.config.safeApPrefix);
+        DR.config.safeApPrefix, this.flow.imageDigest);
     }
 
     save() {

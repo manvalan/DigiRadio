@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 35CA-CA45-9C1D-3009
+// uses-cert: stamp-file GOLD 4597-9794-6A8E-28D4
 // Every address, limit, time and offset of the update page: no code here.
 "use strict";
 {
@@ -47,14 +47,22 @@
   // ESP-IDF v6.1, components/esp_app_format/include/esp_app_desc.h and
   // components/bootloader_support/include/esp_app_format.h:
   //   esp_image_header_t          24 bytes; magic 0xE9 at 0,
-  //                               hash_appended at 23
-  //   esp_image_segment_header_t   8 bytes
+  //                               segment_count at 1, hash_appended at 23
+  //   esp_image_segment_header_t   8 bytes, data_len at 4; the data follows
+  //   after the last segment, padding and one checksum byte up to a
+  //   multiple of 16, then the 32 bytes of the appended digest
   //   esp_app_desc_t at 32 (256 bytes):
   //     +0   magic_word 0xABCD5432, little endian  -> file offset 32
   //     +16  version[32]                           -> file offset 48
   //     +48  project_name[32]                      -> file offset 80
   DR.imageLayout = Object.freeze({
     imageMagic: 0xe9,
+    segmentCountAt: 1,
+    maxSegments: 16,
+    headerBytes: 24,
+    segmentHeaderBytes: 8,
+    segmentLengthAt: 4,
+    checksumAlign: 16,
     hashAppendedAt: 23,
     hashAppendedYes: 1,
     descriptorAt: 32,

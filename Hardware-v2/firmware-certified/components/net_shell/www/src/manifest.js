@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B267-6544-5AD5-34ED
+// uses-cert: stamp-file GOLD 4468-8628-8C2F-2982
 // The release manifest, with the rules of the radio's own parser: fixed
 // host, https only, under /firmware/v2/, at most 4096 bytes.
 "use strict";
@@ -46,7 +46,7 @@
   const invalid = () => new DR.UpdateError(
     "Le informazioni sull'aggiornamento sul sito non sono valide.");
 
-  // uses-cert: stamp GOLD 798E-95B4-8266-5024
+  // uses-cert: stamp GOLD 2616-AB58-9FC5-F37B
   DR.parseManifest = (bytes) => {
     const manifest = bytes.length <= DR.limits.manifestBytes &&
       DR.parseJson(bytes);
@@ -55,6 +55,8 @@
       .every(([name, holds]) => holds(manifest[name]))) {
       throw invalid();
     }
-    return { ...manifest, sha256: manifest.sha256.toLowerCase() };
+    return { ...manifest, sha256: manifest.sha256.toLowerCase(),
+      // uses-cert: stamp GOLD B8AF-6870-E32D-83F7
+      approved: manifest.approved.map((digest) => digest.toLowerCase()) };
   };
 }

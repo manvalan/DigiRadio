@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3B13-0F2B-2260-E9EC
+// uses-cert: stamp-file GOLD 5510-F24D-6830-60B7
 "use strict";
 const test = require("node:test");
 const assert = require("node:assert");
@@ -22,7 +22,14 @@ test("the contract manifest is accepted", () => {
   assert.strictEqual(manifest.sha256, good.sha256);
 });
 
-// uses-cert: stamp GOLD C6D7-70C4-32EF-C99C
+// uses-cert: stamp GOLD 9549-14B2-69C4-DDCE
+test("the approved digests are read in lowercase", () => {
+  const manifest = DR.parseManifest(bytes(
+    { ...good, approved: ["AB".repeat(32)] }));
+  assert.deepStrictEqual(manifest.approved, ["ab".repeat(32)]);
+});
+
+// uses-cert: stamp GOLD B255-2F85-139B-1D74
 test("another host, http and paths outside /firmware/v2/", () => {
   const site = "https://digiradio.michelebigi.it";
   ["https://example.org/firmware/v2/a.bin",
@@ -32,17 +39,17 @@ test("another host, http and paths outside /firmware/v2/", () => {
     `${site}/a.bin`, `${site}/firmware/v1/a.bin`,
     `${site}/firmware/v2/../a.bin`, `${site}/firmware/v2/%2e%2e/a.bin`,
     `${site}/firmware/v2/`, `${site}/firmware/v2/a.bin?x=1`,
-  // uses-cert: stamp GOLD 370D-2C29-530F-3280
+  // uses-cert: stamp GOLD B011-B4EB-7712-98B2
   ].forEach((url) => refused({ url }));
 });
 
-// uses-cert: stamp GOLD DBC7-6C07-B836-23E9
+// uses-cert: stamp GOLD 4ECC-ABA0-4EB8-982B
 test("every field is required", () => {
-  // uses-cert: stamp GOLD 8FB6-551C-B424-D328
+  // uses-cert: stamp GOLD 483E-E5A9-4A27-F031
   Object.keys(good).forEach((key) => refused({ [key]: undefined }));
 });
 
-// uses-cert: stamp GOLD A488-6444-CD20-0C0A
+// uses-cert: stamp GOLD 972C-1EC6-4AEC-FF33
 test("wrong types and values", () => {
   [{ schema: 2 }, { schema: "1" }, { board: "digiradio-v1" },
     { project: "digiradio_v2" }, { version: "nuova" }, { size: "4096" },
@@ -53,12 +60,12 @@ test("wrong types and values", () => {
   ].forEach(refused);
 });
 
-// uses-cert: stamp GOLD DB7D-F442-AA20-9665
+// uses-cert: stamp GOLD D821-9B6E-2372-EB55
 test("more than 4096 bytes, not JSON, not an object", () => {
   [bytes({ ...good, notes: "a".repeat(4096) }), bytes("{"), bytes("null"),
-    // uses-cert: stamp GOLD 7903-F0E5-F0DB-B49A
+    // uses-cert: stamp GOLD F4F7-7B8B-7A3C-D965
     bytes("[]")].forEach((body) => {
-    // uses-cert: stamp GOLD 2687-3AFB-4B0F-9546
+    // uses-cert: stamp GOLD 463A-E1FB-CB3A-2733
     assert.throws(() => DR.parseManifest(body), DR.UpdateError);
   });
 });

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2BC0-8E9F-D745-7AE9
+// uses-cert: stamp-file GOLD 5A1F-749F-09A1-C9FA
 // The served file: built from its sources, self-contained.
 "use strict";
 const test = require("node:test");
@@ -6,7 +6,7 @@ const assert = require("node:assert");
 const fs = require("node:fs");
 const path = require("node:path");
 const vm = require("node:vm");
-const { makeImage } = require("./fixtures.js");
+const { digestOf, makeImage, makeManifest } = require("./fixtures.js");
 const { FakeWorld } = require("./fake_world.js");
 
 const www = path.join(__dirname, "../../components/net_shell/www");
@@ -135,12 +135,15 @@ test("the screen: the warning comes first and asks a yes", async () => {
   assert.strictEqual(page.at("install").hidden, true);
 });
 
-// uses-cert: stamp GOLD DB03-9373-9284-00AC
+// uses-cert: stamp GOLD 184E-0A1C-36FF-B6D5
 test("the screen: download, save, update, then Continue", async () => {
   const world = new FakeWorld();
   const page = await downloaded(world);
   assert.strictEqual(page.at("save").hidden, false);
   assert.strictEqual(page.at("install").hidden, false);
+  assert.strictEqual(page.at("digest").hidden, false);
+  assert.strictEqual(page.at("digest").textContent,
+    `impronta dell'immagine: ${digestOf(world.image)}`);
   await page.press("install");
   assert.strictEqual(page.at("resume").hidden, false);
   assert.strictEqual(page.at("install").hidden, true);
@@ -159,7 +162,18 @@ test("the screen: a refused file offers no update", async () => {
   assert.strictEqual(page.at("save").hidden, true);
 });
 
-// uses-cert: stamp GOLD 3B61-CB9C-A041-AEBA
+// uses-cert: stamp GOLD AF96-41A8-58F0-7C4B
+test("the screen: a version that is not approved", async () => {
+  const image = makeImage();
+  const manifest = makeManifest(image, { approved: [] });
+  const page = await downloaded(new FakeWorld({ image, manifest }));
+  assert.match(page.at("status").textContent,
+    /questa versione non è approvata/);
+  assert.strictEqual(page.at("install").hidden, true);
+  assert.strictEqual(page.at("save").hidden, true);
+});
+
+// uses-cert: stamp GOLD 304E-49E1-6582-1DDD
 test("the screen: Continue off the radio's network asks again", async () => {
   const page = await downloaded(new FakeWorld());
   await page.press("install");
@@ -168,7 +182,7 @@ test("the screen: Continue off the radio's network asks again", async () => {
   assert.strictEqual(page.at("resume").hidden, false);
 });
 
-// uses-cert: stamp GOLD 0DE2-B91C-6DE4-B4F3
+// uses-cert: stamp GOLD F60F-7C26-4AA1-B623
 test("the screen: what stays after each result", () => {
   const DR = require("./load.js")();
   const view = new DR.View(fakePage());
@@ -176,7 +190,7 @@ test("the screen: what stays after each result", () => {
   const shown = (result) => {
     view.result({ message: "", ...result });
     return ["install", "resume", "warning", "rescue"]
-      // uses-cert: stamp GOLD 6A3C-2FD6-A441-10BD
+      // uses-cert: stamp GOLD 99C4-24AA-0C9C-3075
       .filter((id) => !view.at(id).hidden).join(" ");
   };
   assert.strictEqual(shown({ status: "joinAp" }), "resume warning rescue");

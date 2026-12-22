@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F5A7-BFB5-AD14-F0AB
+// uses-cert: stamp-file GOLD 60E9-1561-9C9E-B942
 // The steps of an update, without the screen. Every dependency is given to
 // the constructor: fetch, sleep(ms) and now().
 "use strict";
@@ -11,14 +11,13 @@
   const isAddress = (host) => ipv4.test(host) || host.startsWith("[");
 
   // Why the announced version is not installed, or null when it is newer.
-  // uses-cert: stamp GOLD 6CDC-F567-FB9C-6224
+  // uses-cert: stamp GOLD ED27-CF26-5A25-C90A
   function reasonToStop(manifest, running) {
     const order = DR.compareVersions(manifest.version, running.version);
     if (order === null) {
       return "Versione non riconosciuta: non aggiorno.";
     }
-    if (manifest.sha256 === String(running.sha256).toLowerCase() ||
-        order === 0) {
+    if (order === 0) {
       return `La radio è già aggiornata (versione ${running.version}).`;
     }
     return order < 0 ? "La versione sul sito è più vecchia di quella " +
@@ -41,7 +40,7 @@
   }
 
   class UpdateFlow {
-    // uses-cert: stamp GOLD 80EB-AC82-536A-FCA7
+    // uses-cert: stamp GOLD 2CFB-3C01-11B2-F643
     constructor({ fetch: fetchImpl, sleep, now }) {
       this.site = new DR.Site(fetchImpl);
       this.delivery = new DR.Delivery(fetchImpl, { sleep, now });
@@ -49,6 +48,7 @@
       this.offer = null;
       this.accepted = false;
       this.image = null;
+      this.imageDigest = null;
       this.release = null;
     }
 
@@ -84,7 +84,7 @@
     }
 
     // Keeps the image only when every check passes.
-    // uses-cert: stamp GOLD D186-6CAE-EBD8-6B24
+    // uses-cert: stamp GOLD 103D-C5A0-18A1-2489
     // uses-cert: stamp GOLD 2044-B761-E9A1-8830
     async download(onProgress = () => {}) {
       if (!this.offer || !this.accepted) {
@@ -92,7 +92,7 @@
       }
       const { manifest, running } = this.offer;
       const bytes = await this.site.image(manifest, onProgress);
-      DR.checkImage(bytes, manifest, running);
+      this.imageDigest = DR.checkImage(bytes, manifest, running);
       this.image = bytes;
       return bytes;
     }

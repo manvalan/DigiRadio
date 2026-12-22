@@ -1,9 +1,10 @@
-// uses-cert: stamp-file GOLD 3736-C528-7E67-46EF
+// uses-cert: stamp-file GOLD C131-C794-0901-F342
 "use strict";
 const test = require("node:test");
 const assert = require("node:assert");
 const DR = require("./load.js")();
-const { sha, makeImage, makeManifest } = require("./fixtures.js");
+const { sha, seal, digestOf, makeImage, makeManifest } =
+  require("./fixtures.js");
 
 const running = { version: "v1.2.0", sha256: "0".repeat(64) };
 // uses-cert: stamp GOLD C850-2290-DCC0-948D
@@ -79,18 +80,59 @@ test("wrong sha256", () => {
   refuses(image, manifest, /rovinato/);
 });
 
-// uses-cert: stamp GOLD 8F97-0C87-EC1C-C5B5
-test("the running image, by file digest", () => {
-  const image = makeImage();
-  refuses(image, makeManifest(image), /già installata/,
-    { ...running, sha256: sha(image) });
-});
-
-// uses-cert: stamp GOLD 777C-AEB2-8CF6-6A9C
+// uses-cert: stamp GOLD F60B-2DEF-6B3E-9FA8
 test("the running image, by the digest appended to it", () => {
   const image = makeImage();
-  image[23] = 1;
-  const digest = image.subarray(image.length - 32);
   refuses(image, makeManifest(image), /già installata/,
-    { ...running, sha256: Buffer.from(digest).toString("hex") });
+    { ...running, sha256: digestOf(image) });
+});
+
+// uses-cert: stamp GOLD F439-8058-600B-0F40
+test("a valid layout is accepted and gives the appended digest", () => {
+  const image = makeImage();
+  assert.strictEqual(check(image, makeManifest(image)),
+    sha(image.subarray(0, image.length - 32)));
+});
+
+// The file digest of the manifest is the one of the damaged file: only the
+// structure and the appended digest are left to refuse it.
+// uses-cert: stamp GOLD 316E-551D-6B28-02DB
+test("a corrupted byte does not match the appended digest", () => {
+  const image = makeImage();
+  image[1000] ^= 1;
+  refuses(image, makeManifest(image), /impronta dell'immagine non/);
+});
+
+// uses-cert: stamp GOLD 4C7C-6D39-568C-2DC6
+test("data after the appended digest", () => {
+  const whole = makeImage();
+  const image = new Uint8Array(whole.length + 16);
+  image.set(whole);
+  refuses(image, makeManifest(image, { approved: [digestOf(whole)] }),
+    /altri dati/);
+});
+
+// uses-cert: stamp GOLD 8ECE-E9A0-D203-507D
+test("an image without hash_appended", () => {
+  const image = makeImage();
+  image[23] = 0;
+  refuses(seal(image), makeManifest(image), /non ha l'impronta/);
+});
+
+// uses-cert: stamp GOLD C9A8-8D1C-AEE0-04A7
+test("segments that do not fit in the file", () => {
+  for (const [at, value] of [[1, 0], [1, 17], [1, 16], [31, 0xff]]) {
+    const image = makeImage();
+    image[at] = value;
+    refuses(seal(image), makeManifest(image), /struttura/);
+  }
+});
+
+// uses-cert: stamp GOLD 5404-6421-E27A-ACE1
+test("an image that is not in the approved list", () => {
+  const image = makeImage();
+  for (const approved of [[], ["0".repeat(64)], [sha(image)]]) {
+    refuses(image, makeManifest(image, { approved }),
+      /questa versione non è approvata/);
+  }
 });
