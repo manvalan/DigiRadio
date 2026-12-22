@@ -31,6 +31,7 @@ idf_component_register(
          "src/smode_reset_pin.cpp" "src/store_images.cpp"
          "src/gated_spi_device.cpp"
          "src/running_application.cpp"
+         "src/broadcast_text.cpp"
          "src/post_boot_plan.cpp" "src/post_boot_configurator.cpp"
     INCLUDE_DIRS "include"
     REQUIRES platform_core core)

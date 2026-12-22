@@ -944,6 +944,7 @@ add_library(radio_core
   ../components/radio_core/src/gated_spi_device.cpp
   ../components/radio_core/src/running_application.cpp
   ../components/radio_core/src/post_boot_plan.cpp
+  ../components/radio_core/src/broadcast_text.cpp
   ../components/radio_core/src/post_boot_configurator.cpp)
 target_include_directories(radio_core PUBLIC ../components/radio_core/include)
 target_link_libraries(radio_core PUBLIC platform_core core)
@@ -2123,3 +2124,8 @@ target_include_directories(profile_shell_tests PRIVATE
 target_link_libraries(profile_shell_tests PRIVATE svc_profiles svc_source
   boot_core GTest::gtest_main)
 add_test(NAME profile_shell_tests COMMAND profile_shell_tests)
+
+add_executable(broadcast_text_tests radio_core/broadcast_text_tests.cpp)
+target_include_directories(broadcast_text_tests PRIVATE radio_core)
+target_link_libraries(broadcast_text_tests PRIVATE radio_core GTest::gtest_main)
+add_test(NAME broadcast_text_tests COMMAND broadcast_text_tests)
