@@ -58,7 +58,7 @@ struct BusSide {
 
 /// The charger and the power boot that leaves the analog domain off and
 /// the charge configured and off.
-// uses-cert: stamp GOLD 0893-DFB8-97BB-23F0
+// uses-cert: stamp GOLD 5361-BD71-8D0F-A9EA
 struct ChargeSide {
     /// Builds the charger over the bus and the boot over the gate.
     ChargeSide(platform::AnalogGate& gate, platform::II2cBus& bus);

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3602-FB3A-0092-8A11
+// uses-cert: stamp-file GOLD 15DF-3336-22DB-601B
 /// @file
 /// The I2C bus the drivers are built over before the start opens it.
 #pragma once
@@ -11,7 +11,7 @@ namespace composition {
 /// drivers are built over it with the board, without I/O; each call goes
 /// to the attached bus, or fails with Driver while none is attached.
 /// attach() runs in the start, before any task uses the drivers.
-// uses-cert: stamp GOLD 483E-A904-6AB5-F51C
+// uses-cert: stamp GOLD 7CAF-5F46-EBD5-9669
 class LateI2cBus final : public platform::II2cBus {
 public:
     /// Sends every later call to the bus; it must outlive this one.
@@ -19,20 +19,20 @@ public:
 
     /// Probe on the attached bus, Driver without one.
     [[nodiscard]] platform::PlatformStatus probe(
-        std::uint8_t address, platform::I2cTiming timing) override;
+        core::I2cAddress address, platform::I2cTimeout timeout) override;
 
     /// Write on the attached bus, Driver without one.
     [[nodiscard]] platform::PlatformStatus write(
-        std::uint8_t address, std::span<const std::uint8_t> data,
-        platform::I2cTiming timing) override;
+        core::I2cAddress address, std::span<const std::uint8_t> data,
+        platform::I2cTimeout timeout) override;
 
     /// Read on the attached bus, Driver without one.
-    [[nodiscard]] platform::PlatformResult<std::size_t> read(
-        std::uint8_t address, std::span<std::uint8_t> buffer,
-        platform::I2cTiming timing) override;
+    [[nodiscard]] platform::PlatformResult<core::Size<core::bytes>> read(
+        core::I2cAddress address, std::span<std::uint8_t> buffer,
+        platform::I2cTimeout timeout) override;
 
     /// Exchange on the attached bus, Driver without one.
-    [[nodiscard]] platform::PlatformResult<std::size_t> writeRead(
+    [[nodiscard]] platform::PlatformResult<core::Size<core::bytes>> writeRead(
         const platform::I2cExchange& exchange) override;
 
 private:

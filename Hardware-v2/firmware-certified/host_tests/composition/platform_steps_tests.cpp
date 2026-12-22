@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FA48-23B7-3ADD-4EF5
+// uses-cert: stamp-file GOLD DC4F-B023-4D36-837B
 /// @file
 /// Host tests of the platform steps of the start.
 
@@ -25,7 +25,7 @@ boot::ImageIdentity testImage()
 }
 
 /// The power side: a gate of fakes and a charger whose bus never opened.
-// uses-cert: stamp GOLD 4C22-76D8-0EF2-4470
+// uses-cert: stamp GOLD 9A35-D9D2-8918-9C77
 struct PowerRig {
     platform_test::FakePowerDomain domain;
     composition::LateI2cBus chargerBus;
@@ -33,7 +33,7 @@ struct PowerRig {
     power::PowerBoot power{power::PowerBootParts{
         .gate = domain.gate,
         .charger = charger,
-        .limit = *power::ChargeLimit::fromMilliamps(power::kMaxChargeMa)}};
+        .limit = *power::ChargeLimit::make(power::kMaxCharge)}};
 };
 
 /// The memory side: a fake EEPROM and the time it waits with.

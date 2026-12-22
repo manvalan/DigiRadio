@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 449D-AE02-197A-4DA8
+// uses-cert: stamp-file GOLD ADF7-4E7F-A115-248B
 /// @file
 /// Construction of the platform groups, without any I/O but the bus open.
 
@@ -44,12 +44,12 @@ OpenedI2cBus::OpenedI2cBus(const platform_shell::I2cBusPins& pins)
 
 /// The boot asks for the highest safe limit; the charge stays off until
 /// the charge keeper decides.
-// uses-cert: stamp GOLD 4859-4EB5-730B-2A5A
+// uses-cert: stamp GOLD 3EE6-B8B9-B3EE-2637
 ChargeSide::ChargeSide(platform::AnalogGate& gate, platform::II2cBus& bus)
     : charger(bus),
       boot(power::PowerBootParts{
           gate, charger,
-          *power::ChargeLimit::fromMilliamps(power::kMaxChargeMa)})
+          *power::ChargeLimit::make(power::kMaxCharge)})
 {
 }
 
