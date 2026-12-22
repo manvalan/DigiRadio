@@ -110,6 +110,9 @@ add_library(boot_core
   ../components/boot_core/src/wifi_credentials.cpp
   ../components/boot_core/src/wifi_credential_record.cpp
   ../components/boot_core/src/fallback_credential_source.cpp
+  ../components/boot_core/src/announcing_credential_sink.cpp
+  ../components/boot_core/src/credential_revision_cell.cpp
+  ../components/boot_core/src/saved_credentials_join.cpp
   ../components/boot_core/src/reconnect_policy.cpp
   ../components/boot_core/src/roam_policy.cpp
   ../components/boot_core/src/roaming_service.cpp
@@ -2919,3 +2922,17 @@ add_test(NAME ble_endpoint_table_tests COMMAND ble_endpoint_table_tests)
 add_executable(device_name_tests ble_maint/device_name_tests.cpp)
 target_link_libraries(device_name_tests PRIVATE ble_maint GTest::gtest_main)
 add_test(NAME device_name_tests COMMAND device_name_tests)
+
+add_executable(announcing_credential_sink_tests
+  boot_core/announcing_credential_sink_tests.cpp)
+target_link_libraries(announcing_credential_sink_tests PRIVATE boot_core
+  GTest::gtest_main)
+add_test(NAME announcing_credential_sink_tests
+  COMMAND announcing_credential_sink_tests)
+
+add_executable(saved_credentials_join_tests
+  boot_core/saved_credentials_join_tests.cpp)
+target_link_libraries(saved_credentials_join_tests PRIVATE boot_core
+  GTest::gtest_main)
+add_test(NAME saved_credentials_join_tests
+  COMMAND saved_credentials_join_tests)
