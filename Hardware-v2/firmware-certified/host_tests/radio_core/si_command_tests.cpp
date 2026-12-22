@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CCF4-B3B6-DD58-5DD3
+// uses-cert: stamp-file GOLD 8329-9A0F-4F5F-3361
 /// @file
 /// Host tests of the bytes of the Si4684 commands.
 
@@ -9,6 +9,7 @@
 
 #include <gtest/gtest.h>
 
+#include "store_test_values.hpp"
 #include "radio/front_end_properties.hpp"
 #include "radio/si_command.hpp"
 #include "crystal_command_values.hpp"
@@ -67,22 +68,24 @@ TEST(SiCommand, PowerUpFillsTheCommandExactly)
 }
 
 /// A host load header is the opcode and three zero bytes.
-// uses-cert: stamp GOLD 35D6-AF44-A327-418B
+// uses-cert: stamp GOLD F676-F3EB-DF37-4887
 TEST(SiCommand, HostLoadHeaderForTheLargestPayload)
 {
-    const auto header = radio::hostLoadHeader(radio_test::kMaxPayload);
+    const auto header = radio::hostLoadHeader(
+        radio_test::sizeOf(radio_test::kMaxPayload));
     ASSERT_TRUE(header.has_value());
     EXPECT_TRUE(holds(*header, radio_test::kHostLoadHeaderBytes));
 }
 
 /// A payload above the limit of the chip, or an empty one, is refused.
-// uses-cert: stamp GOLD 5539-91BB-4586-3790
+// uses-cert: stamp GOLD E8F3-034C-77DF-ECF3
 TEST(SiCommand, HostLoadRefusesBadPayloadSizes)
 {
-    const auto big = radio::hostLoadHeader(radio_test::kTooBigPayload);
+    const auto big = radio::hostLoadHeader(
+        radio_test::sizeOf(radio_test::kTooBigPayload));
     ASSERT_FALSE(big.has_value());
     EXPECT_EQ(big.error(), radio::RadioError::BadArgument);
-    const auto none = radio::hostLoadHeader(0);
+    const auto none = radio::hostLoadHeader(radio_test::sizeOf(0));
     ASSERT_FALSE(none.has_value());
     EXPECT_EQ(none.error(), radio::RadioError::BadArgument);
 }

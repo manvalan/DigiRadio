@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 66C2-A523-21FC-B9E8
+// uses-cert: stamp-file GOLD 2BDF-E47D-4C40-F314
 /// @file
 /// Host tests of the reading of the image store state.
 
@@ -8,6 +8,7 @@
 
 #include <gtest/gtest.h>
 
+#include "store_test_values.hpp"
 #include "fake_flash_reader.hpp"
 #include "image_test_constants.hpp"
 #include "radio/store_inspector.hpp"
@@ -37,15 +38,17 @@ TEST(StoreInspector, ReportsAnErasedStoreAsAbsent)
 }
 
 /// A good store is valid, with the identity of every image.
-// uses-cert: stamp GOLD 1327-DB40-9AFC-6964
+// uses-cert: stamp GOLD 3D6E-B969-48C2-F338
 TEST(StoreInspector, TellsTheIdentityOfEveryImage)
 {
     const radio_test::FakeFlashReader flash;
     const radio::StoreReport report = inspect(flash);
     EXPECT_EQ(report.state, radio::StoreState::Valid);
     for (std::size_t i = 0; i < radio::kStoreBlobCount; ++i) {
-        EXPECT_EQ(report.images[i].size, radio_test::kImageSizes[i]);
-        EXPECT_EQ(report.images[i].crc32, radio_test::kImageCrcs[i]);
+        EXPECT_EQ(report.images[i].size,
+                  radio_test::sizeOf(radio_test::kImageSizes[i]));
+        EXPECT_EQ(report.images[i].crc32,
+                  radio_test::crcOf(radio_test::kImageCrcs[i]));
         EXPECT_TRUE(report.images[i].ok);
     }
 }

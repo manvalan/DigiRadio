@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B9CB-0985-404E-3FB0
+// uses-cert: stamp-file GOLD 5EA2-50D3-F40B-167D
 /// @file
 /// Bytes of the Si4684 commands.
 
@@ -76,10 +76,12 @@ SiCommand setProperty(const Property& property) noexcept
     return command;
 }
 
-// uses-cert: stamp GOLD 0FE0-BB35-021B-A5B9
-RadioResult<SiCommand> hostLoadHeader(std::size_t payloadBytes) noexcept
+// uses-cert: stamp GOLD 78A2-6B11-D19F-E5E0
+RadioResult<SiCommand> hostLoadHeader(
+    core::Size<core::bytes> payloadBytes) noexcept
 {
-    if (payloadBytes == 0 || payloadBytes > kMaxHostLoadPayload) {
+    if (payloadBytes <= core::Size<core::bytes>{0} ||
+        payloadBytes > core::Size<core::bytes>{kMaxHostLoadPayload}) {
         return std::unexpected(RadioError::BadArgument);
     }
     SiCommand command;

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C784-B4EF-FADC-6D81
+// uses-cert: stamp-file GOLD 543D-7846-E280-8516
 /// @file
 /// Exact text of the "store" member of the radio object.
 
@@ -6,6 +6,7 @@
 
 #include <gtest/gtest.h>
 
+#include "../radio_core/store_test_values.hpp"
 #include "image_test_constants.hpp"
 #include "radio_health/store_member.hpp"
 
@@ -14,13 +15,14 @@ namespace {
 using radio_health::renderStoreMember;
 
 /// A valid store with the synthetic images of the tests.
-// uses-cert: stamp GOLD 188B-FDE6-CE0C-D8EC
+// uses-cert: stamp GOLD 4F94-CA49-3C14-6F6D
 radio::StoreReport validStore()
 {
     radio::StoreReport store{.state = radio::StoreState::Valid};
     for (std::size_t i = 0; i < radio::kStoreBlobCount; ++i) {
-        store.images[i] = {.size = radio_test::kImageSizes[i],
-                           .crc32 = radio_test::kImageCrcs[i],
+        store.images[i] = {
+            .size = radio_test::sizeOf(radio_test::kImageSizes[i]),
+            .crc32 = radio_test::crcOf(radio_test::kImageCrcs[i]),
                            .ok = true};
     }
     return store;

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 60A1-B6C8-E71C-C50E
+// uses-cert: stamp-file GOLD C727-248A-1621-28C0
 /// @file
 /// Bytes of the Si4684 commands, built without touching any bus.
 #pragma once
@@ -56,6 +56,6 @@ private:
 /// payload follows the header in the same transfer. Refuses an empty
 /// payload and one above kMaxHostLoadPayload.
 [[nodiscard]] RadioResult<SiCommand> hostLoadHeader(
-    std::size_t payloadBytes) noexcept;
+    core::Size<core::bytes> payloadBytes) noexcept;
 
 }  // namespace radio
