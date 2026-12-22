@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F66E-AFF7-745A-9C88
+// uses-cert: stamp-file GOLD D432-29BC-F94A-8E72
 /// @file
 /// Identifiers and values of the Si4684 properties. The values come from
 /// the legacy driver (Si4684Driver.cpp, function configureAfterBoot).
@@ -92,7 +92,12 @@ enum class DigitalOutput : std::uint16_t {
 };
 
 /// Mute of the audio output.
-enum class AudioMute : std::uint16_t { Unmuted = 0 };
+enum class AudioMute : std::uint16_t {
+    /// Both channels play.
+    Unmuted = 0,
+    /// Both channels are silent (MUTE_L and MUTE_R).
+    Muted = 3,
+};
 
 /// Channels of the audio output (MONO bit).
 enum class AudioChannels : std::uint16_t { Stereo = 0, Mono = 1 };

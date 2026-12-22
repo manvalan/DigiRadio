@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1867-747C-A2F1-0F6D
+// uses-cert: stamp-file GOLD 9A8C-8E6B-1D25-402F
 /// @file
 /// Bytes of the DAB commands of the Si4684, as the legacy driver sends them.
 #pragma once
@@ -29,13 +29,19 @@ namespace radio {
 /// GET_DIGITAL_SERVICE_LIST: asks for the services of the ensemble.
 [[nodiscard]] SiCommand getDigitalServiceList() noexcept;
 
+/// DAB_GET_ENSEMBLE_INFO: asks for the identity of the ensemble.
+[[nodiscard]] SiCommand dabGetEnsembleInfo() noexcept;
+
 /// The service and component that START and STOP name.
-// uses-cert: stamp GOLD D334-A3E6-C917-99EB
+// uses-cert: stamp GOLD 2893-E60C-6671-2AAC
 struct DabServiceRef {
     /// DAB service identifier.
     DabServiceId serviceId{0};
     /// Component identifier inside the service.
     DabComponentId componentId{0};
+
+    /// Same service and component.
+    [[nodiscard]] bool operator==(const DabServiceRef&) const = default;
 };
 
 /// START_DIGITAL_SERVICE of an audio component.

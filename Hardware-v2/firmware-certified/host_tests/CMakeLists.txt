@@ -1066,6 +1066,17 @@ target_link_libraries(bt_at_line_tests PRIVATE bt1058 GTest::gtest_main)
 add_test(NAME bt_at_line_tests COMMAND bt_at_line_tests)
 
 add_library(radio_core
+  ../components/radio_core/src/metadata_box.cpp
+  ../components/radio_core/src/programme_data.cpp
+  ../components/radio_core/src/service_data_job.cpp
+  ../components/radio_core/src/radio_activities.cpp
+  ../components/radio_core/src/dls.cpp
+  ../components/radio_core/src/item_tags.cpp
+  ../components/radio_core/src/dynamic_label_state.cpp
+  ../components/radio_core/src/service_data.cpp
+  ../components/radio_core/src/service_data_reader.cpp
+  ../components/radio_core/src/utf8_char.cpp
+  ../components/radio_core/src/dab_text.cpp
   ../components/radio_core/src/si_command.cpp
   ../components/radio_core/src/xtal_record.cpp
   ../components/radio_core/src/crystal_resolver.cpp
@@ -1099,6 +1110,23 @@ add_library(radio_core
   ../components/radio_core/src/boot_sequence.cpp
   ../components/radio_core/src/dab_tuner.cpp
   ../components/radio_core/src/fm_tuner.cpp
+  ../components/radio_core/src/fm_seek_link.cpp
+  ../components/radio_core/src/station_text.cpp
+  ../components/radio_core/src/scan_box.cpp
+  ../components/radio_core/src/scan_job_slot.cpp
+  ../components/radio_core/src/scan_runner.cpp
+  ../components/radio_core/src/scan_commands.cpp
+  ../components/radio_core/src/radio_operations.cpp
+  ../components/radio_core/src/found_fm.cpp
+  ../components/radio_core/src/seek_job.cpp
+  ../components/radio_core/src/adjacent_merge.cpp
+  ../components/radio_core/src/fm_hit_job.cpp
+  ../components/radio_core/src/name_order.cpp
+  ../components/radio_core/src/fm_name_job.cpp
+  ../components/radio_core/src/fm_scan_job.cpp
+  ../components/radio_core/src/dab_ensemble_reader.cpp
+  ../components/radio_core/src/dab_sweep_job.cpp
+  ../components/radio_core/src/spectrum_jobs.cpp
   ../components/radio_core/src/tuner_link.cpp
   ../components/radio_core/src/stc_waiter.cpp
   ../components/radio_core/src/boot_status.cpp
@@ -1122,6 +1150,25 @@ add_library(radio_core
   ../components/radio_core/src/gated_spi_device.cpp
   ../components/radio_core/src/running_application.cpp
   ../components/radio_core/src/post_boot_plan.cpp
+  ../components/radio_core/src/broadcast_text.cpp
+  ../components/radio_core/src/rds_group.cpp
+  ../components/radio_core/src/fm_rds_command.cpp
+  ../components/radio_core/src/rds_values.cpp
+  ../components/radio_core/src/rds_identity.cpp
+  ../components/radio_core/src/rds_characters.cpp
+  ../components/radio_core/src/ps_assembler.cpp
+  ../components/radio_core/src/rt_buffer.cpp
+  ../components/radio_core/src/rt_assembler.cpp
+  ../components/radio_core/src/rt_plus_reader.cpp
+  ../components/radio_core/src/af_list.cpp
+  ../components/radio_core/src/af_collector.cpp
+  ../components/radio_core/src/ct_tracker.cpp
+  ../components/radio_core/src/rds_decoder.cpp
+  ../components/radio_core/src/rds_reader.cpp
+  ../components/radio_core/src/rds_session.cpp
+  ../components/radio_core/src/fm_receiver.cpp
+  ../components/radio_core/src/rds_box.cpp
+  ../components/radio_core/src/rds_job.cpp
   ../components/radio_core/src/post_boot_configurator.cpp)
 target_include_directories(radio_core PUBLIC ../components/radio_core/include)
 target_link_libraries(radio_core PUBLIC platform_core core)
@@ -1220,7 +1267,9 @@ add_library(radio_health
   ../components/radio_health/src/store_member.cpp
   ../components/radio_health/src/xtal_member.cpp
   ../components/radio_health/src/radio_health_section.cpp
-  ../components/radio_health/src/radio_health_bridge.cpp)
+  ../components/radio_health/src/radio_health_bridge.cpp
+  ../components/radio_health/src/rds_health_section.cpp
+  ../components/radio_health/src/scan_health_section.cpp)
 target_include_directories(radio_health PUBLIC
   ../components/radio_health/include)
 target_link_libraries(radio_health PUBLIC boot_core radio_core)
@@ -1416,7 +1465,8 @@ add_library(net_api
   ../components/net_api/src/station_recaller.cpp
   ../components/net_api/src/analog_endpoints.cpp)
 target_include_directories(net_api PUBLIC ../components/net_api/include)
-target_link_libraries(net_api PUBLIC commands core boot_core svc_stations power_core)
+target_link_libraries(net_api PUBLIC commands core boot_core svc_stations
+  power_core radio_core)
 
 add_executable(json_reader_parse_tests net_api/json_reader_parse_tests.cpp)
 target_link_libraries(json_reader_parse_tests PRIVATE net_api GTest::gtest_main)
@@ -1877,9 +1927,13 @@ add_library(radio_api
   ../components/radio_api/src/port_failure_map.cpp
   ../components/radio_api/src/tuner_view_map.cpp
   ../components/radio_api/src/tuner_control_adapter.cpp
+  ../components/radio_api/src/scan_call.cpp
+  ../components/radio_api/src/scan_view_map.cpp
+  ../components/radio_api/src/radio_scan_adapter.cpp
   ../components/radio_api/src/xtal_diag.cpp
   ../components/radio_api/src/calibration_map.cpp
-  ../components/radio_api/src/calibration_control_adapter.cpp)
+  ../components/radio_api/src/calibration_control_adapter.cpp
+  ../components/radio_api/src/crystal_proposal_memory.cpp)
 target_include_directories(radio_api PUBLIC
   ../components/radio_api/include)
 target_link_libraries(radio_api PUBLIC radio_core net_api)
@@ -2338,6 +2392,13 @@ target_link_libraries(calibration_control_adapter_tests
   PRIVATE radio_api GTest::gtest_main)
 add_test(NAME calibration_control_adapter_tests
   COMMAND calibration_control_adapter_tests)
+add_executable(calibration_confirmation_tests
+  radio_api/calibration_confirmation_tests.cpp)
+target_include_directories(calibration_confirmation_tests PRIVATE radio_core)
+target_link_libraries(calibration_confirmation_tests
+  PRIVATE radio_api GTest::gtest_main)
+add_test(NAME calibration_confirmation_tests
+  COMMAND calibration_confirmation_tests)
 
 # ---- composition of the services (10.9) -------------------------------
 add_library(compose_lib
@@ -2535,6 +2596,154 @@ target_include_directories(profile_shell_tests PRIVATE
 target_link_libraries(profile_shell_tests PRIVATE svc_profiles svc_source
   boot_core GTest::gtest_main)
 add_test(NAME profile_shell_tests COMMAND profile_shell_tests)
+
+add_executable(dab_text_tests radio_core/dab_text_tests.cpp)
+target_link_libraries(dab_text_tests PRIVATE radio_core GTest::gtest_main)
+add_test(NAME dab_text_tests COMMAND dab_text_tests)
+
+add_executable(service_data_tests radio_core/service_data_tests.cpp)
+target_link_libraries(service_data_tests PRIVATE radio_core GTest::gtest_main)
+add_test(NAME service_data_tests COMMAND service_data_tests)
+
+add_executable(dls_tests radio_core/dls_tests.cpp)
+target_link_libraries(dls_tests PRIVATE radio_core GTest::gtest_main)
+add_test(NAME dls_tests COMMAND dls_tests)
+
+add_executable(radio_service_poll_tests radio_core/radio_service_poll_tests.cpp)
+target_link_libraries(radio_service_poll_tests PRIVATE radio_core GTest::gtest_main)
+add_test(NAME radio_service_poll_tests COMMAND radio_service_poll_tests)
+
+add_executable(radio_activities_tests radio_core/radio_activities_tests.cpp)
+target_link_libraries(radio_activities_tests PRIVATE radio_core GTest::gtest_main)
+add_test(NAME radio_activities_tests COMMAND radio_activities_tests)
+
+add_executable(programme_data_tests radio_core/programme_data_tests.cpp)
+find_package(Threads REQUIRED)
+target_link_libraries(programme_data_tests PRIVATE radio_core GTest::gtest_main
+  Threads::Threads)
+add_test(NAME programme_data_tests COMMAND programme_data_tests)
+
+add_executable(broadcast_text_tests radio_core/broadcast_text_tests.cpp)
+target_include_directories(broadcast_text_tests PRIVATE radio_core)
+target_link_libraries(broadcast_text_tests PRIVATE radio_core GTest::gtest_main)
+add_test(NAME broadcast_text_tests COMMAND broadcast_text_tests)
+
+add_executable(fm_rds_command_tests radio_core/fm_rds_command_tests.cpp)
+target_include_directories(fm_rds_command_tests PRIVATE radio_core)
+target_link_libraries(fm_rds_command_tests PRIVATE radio_core GTest::gtest_main)
+add_test(NAME fm_rds_command_tests COMMAND fm_rds_command_tests)
+
+add_executable(rds_identity_tests radio_core/rds_identity_tests.cpp)
+target_include_directories(rds_identity_tests PRIVATE radio_core)
+target_link_libraries(rds_identity_tests PRIVATE radio_core GTest::gtest_main)
+add_test(NAME rds_identity_tests COMMAND rds_identity_tests)
+
+add_executable(ps_assembler_tests radio_core/ps_assembler_tests.cpp)
+target_include_directories(ps_assembler_tests PRIVATE radio_core)
+target_link_libraries(ps_assembler_tests PRIVATE radio_core GTest::gtest_main)
+add_test(NAME ps_assembler_tests COMMAND ps_assembler_tests)
+
+add_executable(rt_assembler_tests radio_core/rt_assembler_tests.cpp)
+target_include_directories(rt_assembler_tests PRIVATE radio_core)
+target_link_libraries(rt_assembler_tests PRIVATE radio_core GTest::gtest_main)
+add_test(NAME rt_assembler_tests COMMAND rt_assembler_tests)
+
+add_executable(rt_plus_reader_tests radio_core/rt_plus_reader_tests.cpp)
+target_include_directories(rt_plus_reader_tests PRIVATE radio_core)
+target_link_libraries(rt_plus_reader_tests PRIVATE radio_core GTest::gtest_main)
+add_test(NAME rt_plus_reader_tests COMMAND rt_plus_reader_tests)
+
+add_executable(af_collector_tests radio_core/af_collector_tests.cpp)
+target_include_directories(af_collector_tests PRIVATE radio_core)
+target_link_libraries(af_collector_tests PRIVATE radio_core GTest::gtest_main)
+add_test(NAME af_collector_tests COMMAND af_collector_tests)
+
+add_executable(ct_tracker_tests radio_core/ct_tracker_tests.cpp)
+target_include_directories(ct_tracker_tests PRIVATE radio_core)
+target_link_libraries(ct_tracker_tests PRIVATE radio_core GTest::gtest_main)
+add_test(NAME ct_tracker_tests COMMAND ct_tracker_tests)
+
+add_executable(rds_session_tests radio_core/rds_session_tests.cpp)
+target_include_directories(rds_session_tests PRIVATE radio_core)
+target_link_libraries(rds_session_tests PRIVATE radio_core GTest::gtest_main)
+add_test(NAME rds_session_tests COMMAND rds_session_tests)
+
+add_executable(fm_receiver_tests radio_core/fm_receiver_tests.cpp)
+target_include_directories(fm_receiver_tests PRIVATE radio_core)
+target_link_libraries(fm_receiver_tests PRIVATE radio_core GTest::gtest_main)
+add_test(NAME fm_receiver_tests COMMAND fm_receiver_tests)
+
+add_executable(rds_box_tests radio_core/rds_box_tests.cpp)
+target_include_directories(rds_box_tests PRIVATE radio_core)
+target_link_libraries(rds_box_tests PRIVATE radio_core
+  GTest::gtest_main Threads::Threads)
+add_test(NAME rds_box_tests COMMAND rds_box_tests)
+
+add_executable(radio_service_rds_tests radio_core/radio_service_rds_tests.cpp)
+target_include_directories(radio_service_rds_tests PRIVATE radio_core)
+target_link_libraries(radio_service_rds_tests PRIVATE radio_core GTest::gtest_main)
+add_test(NAME radio_service_rds_tests COMMAND radio_service_rds_tests)
+
+add_executable(rds_health_section_tests
+  radio_health/rds_health_section_tests.cpp)
+target_link_libraries(rds_health_section_tests PRIVATE radio_health
+  GTest::gtest_main)
+add_test(NAME rds_health_section_tests COMMAND rds_health_section_tests)
+
+add_executable(scan_seek_link_tests radio_core/scan_seek_link_tests.cpp)
+target_include_directories(scan_seek_link_tests PRIVATE radio_core)
+target_link_libraries(scan_seek_link_tests PRIVATE radio_core
+  GTest::gtest_main)
+add_test(NAME scan_seek_link_tests COMMAND scan_seek_link_tests)
+
+add_executable(scan_box_tests radio_core/scan_box_tests.cpp)
+target_include_directories(scan_box_tests PRIVATE radio_core)
+target_link_libraries(scan_box_tests PRIVATE radio_core GTest::gtest_main)
+add_test(NAME scan_box_tests COMMAND scan_box_tests)
+
+add_executable(scan_runner_tests radio_core/scan_runner_tests.cpp)
+target_include_directories(scan_runner_tests PRIVATE radio_core)
+target_link_libraries(scan_runner_tests PRIVATE radio_core
+  GTest::gtest_main)
+add_test(NAME scan_runner_tests COMMAND scan_runner_tests)
+
+add_executable(scan_seek_tests radio_core/scan_seek_tests.cpp)
+target_include_directories(scan_seek_tests PRIVATE radio_core)
+target_link_libraries(scan_seek_tests PRIVATE radio_core GTest::gtest_main)
+add_test(NAME scan_seek_tests COMMAND scan_seek_tests)
+
+add_executable(scan_fm_tests radio_core/scan_fm_tests.cpp)
+target_include_directories(scan_fm_tests PRIVATE radio_core)
+target_link_libraries(scan_fm_tests PRIVATE radio_core GTest::gtest_main)
+add_test(NAME scan_fm_tests COMMAND scan_fm_tests)
+
+add_executable(scan_dab_tests radio_core/scan_dab_tests.cpp)
+target_include_directories(scan_dab_tests PRIVATE radio_core)
+target_link_libraries(scan_dab_tests PRIVATE radio_core GTest::gtest_main)
+add_test(NAME scan_dab_tests COMMAND scan_dab_tests)
+
+add_executable(scan_restore_tests radio_core/scan_restore_tests.cpp)
+target_include_directories(scan_restore_tests PRIVATE radio_core)
+target_link_libraries(scan_restore_tests PRIVATE radio_core
+  GTest::gtest_main)
+add_test(NAME scan_restore_tests COMMAND scan_restore_tests)
+
+add_executable(scan_spectrum_tests radio_core/scan_spectrum_tests.cpp)
+target_include_directories(scan_spectrum_tests PRIVATE radio_core)
+target_link_libraries(scan_spectrum_tests PRIVATE radio_core
+  GTest::gtest_main)
+add_test(NAME scan_spectrum_tests COMMAND scan_spectrum_tests)
+
+add_executable(scan_adapter_tests radio_api/radio_scan_adapter_tests.cpp)
+target_include_directories(scan_adapter_tests PRIVATE radio_api radio_core)
+target_link_libraries(scan_adapter_tests PRIVATE radio_api GTest::gtest_main)
+add_test(NAME scan_adapter_tests COMMAND scan_adapter_tests)
+
+add_executable(scan_health_tests radio_health/scan_health_section_tests.cpp)
+target_include_directories(scan_health_tests PRIVATE radio_core)
+target_link_libraries(scan_health_tests PRIVATE radio_health
+  GTest::gtest_main)
+add_test(NAME scan_health_tests COMMAND scan_health_tests)
 
 # ---- boot_core: quoting of JSON texts (9.B2) ----
 add_executable(json_writer_tests boot_core/json_writer_tests.cpp)

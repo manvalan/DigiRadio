@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A681-6905-3D42-1467
+// uses-cert: stamp-file GOLD 0A33-84C2-CAF1-550D
 /// @file
 /// The tuner as the HTTP layer sees it. The owners of the domain map their
 /// state into these values when the application is composed.
@@ -9,7 +9,11 @@
 #include <string>
 #include <vector>
 
+#include "api/ui_text.hpp"
 #include "core/quantity.hpp"
+#include "radio/af_list.hpp"
+#include "radio/fm_time.hpp"
+#include "radio/rds_values.hpp"
 
 namespace api {
 
@@ -17,12 +21,12 @@ namespace api {
 enum class TunerBand { Fm, Dab };
 
 /// Title and artist of what is on air; an empty text is not sent.
-// uses-cert: stamp GOLD 37D3-32C0-3704-CE73
+// uses-cert: stamp GOLD 6E66-868A-3EB1-6220
 struct ItemTagsView {
     /// Title of the item.
-    std::string title;
+    UiText title;
     /// Artist of the item.
-    std::string artist;
+    UiText artist;
 };
 
 /// What the tuner measures on the FM frequency.
@@ -41,7 +45,7 @@ struct FmSignalView {
 };
 
 /// What the RDS of the FM station says. Empty values are not sent.
-// uses-cert: stamp GOLD 2D48-0965-2953-1D44
+// uses-cert: stamp GOLD A546-E87C-A9BF-E8D0
 struct FmRdsView {
     /// Programme service name.
     std::string stationName;
@@ -50,9 +54,13 @@ struct FmRdsView {
     /// Title and artist from the RT+ tags.
     ItemTagsView rtPlus;
     /// Programme identification code.
-    std::optional<std::uint16_t> programId;
-    /// Alternate frequencies in kHz.
-    std::vector<std::uint32_t> alternateKhz;
+    std::optional<radio::RdsProgramId> programId;
+    /// Alternate frequencies.
+    radio::AfList alternates{};
+    /// Programme type (PTY).
+    std::optional<radio::ProgrammeType> programmeType{};
+    /// The last clock time the station sent, in UTC: up to a minute old.
+    std::optional<radio::UtcTime> clockUtc{};
 };
 
 /// The FM part of the status.
@@ -78,14 +86,14 @@ struct DabSignalView {
 };
 
 /// The DAB service being played. Empty values are not sent.
-// uses-cert: stamp GOLD A9B9-1A9E-A561-127D
+// uses-cert: stamp GOLD E416-92D5-DB37-5CD1
 struct DabProgrammeView {
     /// Identifier of the service.
     std::optional<std::uint32_t> serviceId;
     /// Audio component of the service.
     std::optional<std::uint32_t> componentId;
     /// Dynamic label.
-    std::string dynamicLabel;
+    UiText dynamicLabel;
     /// Title and artist from the DL+ tags.
     ItemTagsView dlPlus;
     /// Number of the current slideshow image.

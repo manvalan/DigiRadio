@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8E85-B4E8-9CF1-5157
+// uses-cert: stamp-file GOLD 548F-96B3-F853-C36C
 /// @file
 /// Times and sizes of the FM and DAB tuners. Nothing else in the tuners
 /// holds a number.
@@ -39,6 +39,10 @@ constexpr std::size_t kDigradReplyBytes =
 /// Bytes read of a DAB_GET_EVENT_STATUS reply.
 constexpr std::size_t kEventReplyBytes =
     kStcReplyBytes + kEventPayloadBytes;
+
+/// Bytes read of a DAB_GET_ENSEMBLE_INFO reply.
+constexpr std::size_t kEnsembleReplyBytes =
+    kStcReplyBytes + kEnsemblePayloadBytes;
 
 /// Bytes read to see SIZE, the first field of the service list.
 constexpr std::size_t kListSizeFieldBytes = 2;
