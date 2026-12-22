@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CD56-BB92-74EC-0F4F
+// uses-cert: stamp-file GOLD 0B60-E089-D7E0-4A12
 /// @file
 /// The radio commands.
 
@@ -6,90 +6,88 @@
 
 namespace radio {
 
-// uses-cert: stamp GOLD 494C-0991-ADAE-B206
-CommandRunner::CommandRunner(const RadioParts& parts,
-                             HealthBox& box) noexcept
-    : tuners_(parts.transport, parts.loader, parts.stc),
-      band_(parts.loader, tuners_, box)
+// uses-cert: stamp GOLD A089-1514-F2EB-4005
+CommandRunner::CommandRunner(RadioHardware& radio) noexcept
+    : radio_(radio)
 {
 }
 
-// uses-cert: stamp GOLD D59A-CA01-5C65-A447
+// uses-cert: stamp GOLD 84C9-89D7-39A6-4483
 RadioStatus CommandRunner::run(const RadioCommand& command)
 {
     return std::visit([this](const auto& each) { return apply(each); },
                       command);
 }
 
-// uses-cert: stamp GOLD A53C-44C7-9B59-43CD
+// uses-cert: stamp GOLD 5658-C40E-DE45-166D
 std::optional<ServiceList> CommandRunner::services() const noexcept
 {
-    return tuners_.services();
+    return radio_.tuners.services();
 }
 
-// uses-cert: stamp GOLD 5C5C-77BA-2943-C0C9
+// uses-cert: stamp GOLD 1B99-3271-CCA0-25A9
 void CommandRunner::addReadings(RadioHealth& readings) const noexcept
 {
-    readings.chip = band_.chip();
-    tuners_.addReadings(readings);
+    readings.chip = radio_.band.chip();
+    radio_.tuners.addReadings(readings);
 }
 
-// uses-cert: stamp GOLD 96C9-4351-E899-3A74
+// uses-cert: stamp GOLD D9DE-6E86-C786-ED2D
 RadioStatus CommandRunner::apply(const command::Boot& boot)
 {
-    return band_.ensure(boot.band);
+    return radio_.band.ensure(boot.band);
 }
 
-// uses-cert: stamp GOLD 6CCF-8C57-B373-928F
+// uses-cert: stamp GOLD C8EF-D25E-7518-373F
 RadioStatus CommandRunner::apply(const command::TuneFm& tune)
 {
-    return band_.ensure(Band::Fm).and_then(
-        [&] { return tuners_.fm().tune(tune.frequency); });
+    return radio_.band.ensure(Band::Fm).and_then(
+        [&] { return radio_.tuners.fm().tune(tune.frequency); });
 }
 
-// uses-cert: stamp GOLD FD73-4688-DEF1-BEF7
+// uses-cert: stamp GOLD 5C83-D4D5-F962-16EA
 RadioStatus CommandRunner::apply(const command::TuneDab& tune)
 {
-    return band_.ensureDabPlan().and_then(
-        [&] { return tuners_.tuneDab(tune.channel); });
+    return radio_.band.ensureDabPlan().and_then(
+        [&] { return radio_.tuners.tuneDab(tune.channel); });
 }
 
-// uses-cert: stamp GOLD 2679-E0CD-1CBF-7DDB
+// uses-cert: stamp GOLD F7DC-F6CF-B7D0-5EDC
 RadioStatus CommandRunner::apply(const command::LoadServices&)
 {
-    return tuners_.dab().loadServiceList();
+    return radio_.tuners.dab().loadServiceList();
 }
 
-// uses-cert: stamp GOLD 95D9-18F9-7277-D181
+// uses-cert: stamp GOLD F145-9A4D-BE7A-070F
 RadioStatus CommandRunner::apply(const command::StartService& start)
 {
-    return tuners_.startService(start.service);
+    return radio_.tuners.startService(start.service);
 }
 
-// uses-cert: stamp GOLD 4E2C-2542-3E22-FD0A
+// uses-cert: stamp GOLD 557A-30E5-1A08-30E5
 RadioStatus CommandRunner::apply(const command::StopService&)
 {
-    return tuners_.stopService();
+    return radio_.tuners.stopService();
 }
 
-// uses-cert: stamp GOLD 3B4C-8364-BDF5-598F
+// uses-cert: stamp GOLD A3DE-4422-2EFC-4B39
 RadioStatus CommandRunner::apply(const command::Refresh&)
 {
-    const RadioBoot chip = band_.chip();
+    const RadioBoot chip = radio_.band.chip();
     if (!chip.booted) {
         return {};
     }
     if (chip.band == RadioBand::Fm) {
-        return tuners_.fm().refresh();
+        return radio_.tuners.fm().refresh();
     }
-    return tuners_.dab().refresh().and_then(
-        [&] { return tuners_.dab().refreshServiceList(); });
+    return radio_.tuners.dab().refresh().and_then(
+        [&] { return radio_.tuners.dab().refreshServiceList(); });
 }
 
-// uses-cert: stamp GOLD 4BB9-9860-5514-19B0
+// uses-cert: stamp GOLD D201-B132-1EBF-CFC3
 RadioStatus CommandRunner::apply(const command::Shutdown&)
 {
-    return band_.shutdown();
+    return radio_.band.shutdown();
 }
 
 }  // namespace radio

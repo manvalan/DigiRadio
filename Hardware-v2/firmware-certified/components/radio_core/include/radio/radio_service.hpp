@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0B54-562D-C400-0D99
+// uses-cert: stamp-file GOLD 2495-5141-D87A-2E72
 /// @file
 /// The radio: one owner of the chip that takes commands and publishes its
 /// health.
@@ -10,6 +10,7 @@
 #include "radio/analog_window.hpp"
 #include "radio/command_runner.hpp"
 #include "radio/health_box.hpp"
+#include "radio/radio_hardware.hpp"
 #include "radio/radio_brief.hpp"
 #include "radio/radio_command.hpp"
 #include "radio/radio_error.hpp"
@@ -32,7 +33,7 @@ struct CommandStatus {
 /// handle() on one task only; health() and brief() may be called from any
 /// task. About 7 KB with the tuners: keep it static. It never powers the
 /// analog side.
-// uses-cert: stamp GOLD 0E05-656A-FFA3-B687
+// uses-cert: stamp GOLD 28C9-63BA-9F9D-B8D1
 class RadioService final
     : public IRadioHealthSource, public IRadioBriefState {
 public:
@@ -80,6 +81,7 @@ private:
     IAlive& alive_;
     const CrystalSettings& crystal_;
     HealthBox box_;
+    RadioHardware hardware_;
     CommandRunner runner_;
 };
 

@@ -854,6 +854,7 @@ add_library(radio_core
   ../components/radio_core/src/radio_service.cpp
   ../components/radio_core/src/command_runner.cpp
   ../components/radio_core/src/band_switch.cpp
+  ../components/radio_core/src/radio_hardware.cpp
   ../components/radio_core/src/radio_tuners.cpp
   ../components/radio_core/src/store_inspector.cpp
   ../components/radio_core/src/radio_brief.cpp

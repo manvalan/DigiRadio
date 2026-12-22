@@ -20,7 +20,7 @@ idf_component_register(
          "src/health_box.cpp"
          "src/radio_service.cpp"
          "src/command_runner.cpp"
-         "src/band_switch.cpp"
+         "src/band_switch.cpp" "src/radio_hardware.cpp"
          "src/radio_tuners.cpp"
          "src/store_inspector.cpp"
          "src/radio_brief.cpp" "src/beating_delay.cpp"
