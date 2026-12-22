@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FDC3-D16F-0BFA-8578
+// uses-cert: stamp-file GOLD 9856-9380-79DF-DA1D
 /// @file
 /// Values of the Wi-Fi routes.
 #pragma once
@@ -11,8 +11,9 @@
 
 namespace api {
 
-/// Time between the answer of a Wi-Fi change and the restart.
-constexpr core::Delay<core::s> kRebootDelay{3};
+/// reboot_in_sec of a Wi-Fi change: zero, as the radio does not restart. The
+/// app still reads the member.
+constexpr core::Delay<core::s> kNoRestart{0};
 
 /// Highest channel a network can be seen on.
 constexpr std::uint8_t kMaxWifiChannel = 177;

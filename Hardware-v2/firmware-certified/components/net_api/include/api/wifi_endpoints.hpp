@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 39FC-394F-FE0B-220D
+// uses-cert: stamp-file GOLD 4967-864C-2961-9047
 /// @file
 /// The Wi-Fi routes: provisioning, reset and scan.
 #pragma once
@@ -14,9 +14,10 @@
 
 namespace api {
 
-/// POST /api/wifi: stores the credentials, then asks the restart, which
-/// comes after the answer {"status":"saved","reboot_in_sec":3}.
-// uses-cert: stamp GOLD A43B-B8B3-6836-6D39
+/// POST /api/wifi: stores the credentials and answers
+/// {"status":"saved","reboot_in_sec":0}. The radio does not restart: the
+/// owner of the port joins the new network.
+// uses-cert: stamp GOLD 5C28-9030-9F76-B4AA
 class WifiProvisionEndpoint final : public boot::IEndpoint {
 public:
     /// Serves the route over the ports, which must outlive the endpoint.
@@ -32,7 +33,7 @@ public:
         const boot::HttpRequest& request) override;
 
 private:
-    [[nodiscard]] boot::HttpResponse storeAndRestart(
+    [[nodiscard]] boot::HttpResponse storeAndAnswer(
         const boot::WifiCredentials& credentials);
 
     IWifiSetup& port_;
@@ -40,9 +41,10 @@ private:
     const ICommandGate& gate_;
 };
 
-/// POST /api/wifi/reset: forgets the credentials, then asks the restart and
-/// answers {"status":"reset","reboot_in_sec":3}. The body is not read.
-// uses-cert: stamp GOLD 1949-07A9-8A6A-3B18
+/// POST /api/wifi/reset: forgets the credentials and answers
+/// {"status":"reset","reboot_in_sec":0}, without a restart. The body is not
+/// read.
+// uses-cert: stamp GOLD FA94-B034-B114-7CDA
 class WifiResetEndpoint final : public boot::IEndpoint {
 public:
     /// Serves the route over the ports, which must outlive the endpoint.
