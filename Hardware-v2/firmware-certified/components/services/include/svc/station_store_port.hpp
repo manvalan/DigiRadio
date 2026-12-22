@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 079E-031C-C33B-629F
+// uses-cert: stamp-file GOLD 9FE8-758B-F65E-3DF2
 /// @file
 /// Port to the saved stations, used by the parts that show and change them.
 #pragma once
@@ -41,7 +41,7 @@ public:
 };
 
 /// The saved stations. A change that returns success is durable.
-// uses-cert: stamp GOLD 7913-0D0E-47FB-9426
+// uses-cert: stamp GOLD 9C14-8F8E-72D9-8D97
 class IStationStore {
 public:
     /// Lets the concrete store release its resources.
@@ -51,8 +51,9 @@ public:
     /// and every change is refused.
     [[nodiscard]] virtual StationListCondition condition() const = 0;
 
-    /// The stations, first to last.
-    [[nodiscard]] virtual const std::vector<Station>& list() const = 0;
+    /// A copy of the stations, first to last: a reference would let one
+    /// task read the list while another changes it.
+    [[nodiscard]] virtual std::vector<Station> list() const = 0;
 
     /// Appends a station at the end.
     [[nodiscard]] virtual std::expected<void, StationListError> add(

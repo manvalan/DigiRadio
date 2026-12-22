@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BA88-9077-D4C6-91DE
+// uses-cert: stamp-file GOLD 8784-AC26-1975-B114
 /// @file
 /// Command registry: which command may arrive over which channel.
 #pragma once
@@ -54,6 +54,8 @@ enum class CommandId : std::uint8_t {
     AnalogAutoOn,
     /// Stores that only a command powers the analog domain on.
     AnalogAutoOff,
+    /// Stores whether a battery is fitted.
+    BatteryFittedSet,
     /// Reports the state of the Bluetooth module. Read-only.
     BtStatus,
     /// Opens the Bluetooth pairing window.
@@ -151,6 +153,7 @@ constexpr std::array<CommandRule, kCommandCount> kCommandTable{{
     {CommandId::AnalogOff, kBothChannels, SideEffect::AnalogPower},
     {CommandId::AnalogAutoOn, kHttpOnly, SideEffect::ConfigWrite},
     {CommandId::AnalogAutoOff, kBothChannels, SideEffect::ConfigWrite},
+    {CommandId::BatteryFittedSet, kHttpOnly, SideEffect::ConfigWrite},
     {CommandId::BtStatus, kBothChannels, SideEffect::ReadOnly},
     {CommandId::BtPair, kBothChannels, SideEffect::RadioVisibility},
 }};
@@ -233,6 +236,9 @@ static_assert(allows(CommandId::AnalogAutoOn, Channel::Ble)
 static_assert(allows(CommandId::AnalogAutoOff, Channel::Ble)
                   == Verdict::Allowed,
               "AnalogAutoOff must be admitted over BLE");
+static_assert(allows(CommandId::BatteryFittedSet, Channel::Ble)
+                  == Verdict::Denied,
+              "BatteryFittedSet must not be admitted over BLE");
 static_assert(allows(CommandId::Status, Channel::Ble) == Verdict::Allowed,
               "Status must be admitted over BLE");
 static_assert(allows(CommandId::Diag, Channel::Ble) == Verdict::Allowed,

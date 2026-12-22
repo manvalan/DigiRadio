@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 49D6-B454-1870-8D6C
+// uses-cert: stamp-file GOLD 43E9-60C3-9BA9-6F7C
 /// @file
 /// Tests of the source selection on fake ports.
 #include <gtest/gtest.h>
@@ -7,7 +7,7 @@
 #include <expected>
 #include <vector>
 
-#include "source_selector_fakes.hpp"
+#include "source_selector_fixture.hpp"
 #include "source_test_constants.hpp"
 #include "svc/playback_codec.hpp"
 #include "svc/playback_constants.hpp"
@@ -21,36 +21,10 @@ using svc::SourceError;
 using svc_test::Answer;
 using svc_test::Call;
 using svc_test::CallLog;
-
-/// The calls of the first change after a power-on.
-const CallLog kPowerUpSwitch{Call::Mute,  Call::Wait,  Call::Volume,
-                             Call::Route, Call::Unmute};
-
-/// The calls of a change that goes through.
-const CallLog kWholeSwitch{Call::Mute, Call::Wait, Call::Route,
-                           Call::Unmute};
-
-/// The calls when the route is refused and the old one written back.
-const CallLog kSwitchWithRewrite{Call::Mute, Call::Wait, Call::Route,
-                                 Call::Route, Call::Unmute};
-
-/// Fixture: a selector on FM over fake ports.
-// uses-cert: stamp GOLD 72C9-D601-E70D-61D7
-class SourceSelectorFixture : public ::testing::Test,
-                              protected svc_test::FakeBoard {
-protected:
-    svc::SourceSelector selector_{ports(), AudioSource::Fm};
-
-    /// Routes the initial source, then forgets the calls made.
-    // uses-cert: stamp GOLD 3E3E-B5A8-FFCA-8E53
-    void routeInitialSource()
-    {
-        ASSERT_TRUE(selector_.sync().has_value());
-        log_.clear();
-        route_.routed.clear();
-        wait_.waited.clear();
-    }
-};
+using svc_test::kPowerUpSwitch;
+using svc_test::kSwitchWithRewrite;
+using svc_test::kWholeSwitch;
+using svc_test::SourceSelectorFixture;
 
 // uses-cert: stamp GOLD BBD2-27D7-4F79-9BDB
 TEST_F(SourceSelectorFixture, StartsOnTheInitialSourceWithoutCalls)
