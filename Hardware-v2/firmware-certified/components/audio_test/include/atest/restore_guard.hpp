@@ -11,7 +11,7 @@ namespace atest {
 /// Restores the test signal, the volume and the output mute when it goes out
 /// of scope, and says whether all three were restored. The signal goes
 /// first: while a tone cannot be stopped, the volume is left low.
-// uses-cert: stamp GOLD 750C-CDF6-732C-ECA9
+// uses-cert: stamp GOLD 035F-458E-4908-1869
 class RestoreGuard {
 public:
     /// Everything must outlive the guard.

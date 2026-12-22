@@ -8,6 +8,7 @@ idf_component_register(SRCS
     "src/esp32_lines.cpp"
     "src/toslink_line.cpp"
     "src/runner.cpp"
+    "src/restore_guard.cpp"
     "src/job.cpp"
     INCLUDE_DIRS "include"
     REQUIRES core dsp_core services radio_api bt1058 audio_io)

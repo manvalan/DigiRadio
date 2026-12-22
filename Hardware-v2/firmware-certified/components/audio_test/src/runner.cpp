@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3AE7-400A-FDF3-53AD
+// uses-cert: stamp-file GOLD B62D-2C28-6339-4481
 /// @file
 /// The whole audio test.
 
@@ -53,18 +53,6 @@ Overall overallOf(const AudioTestReport& report)
 }
 
 }  // namespace
-
-// uses-cert: stamp GOLD 44A0-1BFC-3B52-343A
-RestoreGuard::~RestoreGuard()
-{
-    const bool silenced =
-        bench_.dsp.setTestSignal(point_.signal).has_value();
-    const bool levelled =
-        silenced && bench_.volume.setVolume(point_.volume).has_value();
-    const bool opened =
-        bench_.dsp.setOutputMute(point_.output).has_value();
-    outcome_ = levelled && opened ? Restore::Done : Restore::Failed;
-}
 
 // uses-cert: stamp GOLD 19E6-1732-DA22-0172
 std::optional<Refusal> AudioTestRunner::refusal() const

@@ -3254,6 +3254,7 @@ add_library(audio_test
   ../components/audio_test/src/esp32_lines.cpp
   ../components/audio_test/src/toslink_line.cpp
   ../components/audio_test/src/runner.cpp
+  ../components/audio_test/src/restore_guard.cpp
   ../components/audio_test/src/job.cpp)
 target_include_directories(audio_test PUBLIC
   ../components/audio_test/include ../components/radio_api/include
