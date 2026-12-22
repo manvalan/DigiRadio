@@ -136,6 +136,8 @@ add_library(boot_core
   ../components/boot_core/src/ram_confirm_consent.cpp
   ../components/boot_core/src/confirm_progress.cpp
   ../components/boot_core/src/confirm_section.cpp
+  ../components/boot_core/src/image_approval.cpp
+  ../components/boot_core/src/site_consent_hook.cpp
   ../components/boot_core/src/stability_record.cpp
   ../components/boot_core/src/application.cpp
   ../components/boot_core/src/credential_presence.cpp
@@ -3193,3 +3195,8 @@ add_executable(slide_collector_tests radio_core/slide_collector_tests.cpp
 target_link_libraries(slide_collector_tests PRIVATE radio_core
   GTest::gtest_main)
 add_test(NAME slide_collector_tests COMMAND slide_collector_tests)
+
+add_executable(site_consent_hook_tests boot_core/site_consent_hook_tests.cpp)
+target_link_libraries(site_consent_hook_tests
+  PRIVATE boot_core GTest::gtest_main Threads::Threads)
+add_test(NAME site_consent_hook_tests COMMAND site_consent_hook_tests)
