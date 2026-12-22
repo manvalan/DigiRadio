@@ -1,8 +1,9 @@
-// uses-cert: stamp-file GOLD E1DA-5C58-6D03-6E6E
+// uses-cert: stamp-file GOLD 5358-EE35-C5B9-A549
 /// @file
 /// Constants used only by the host tests of the boot core.
 #pragma once
 
+#include <array>
 #include <cstddef>
 #include <cstdint>
 
@@ -46,5 +47,25 @@ constexpr std::size_t kRecheckedPeriods = 3;
 
 /// Delay the Architect set before a board with no way in leaves for safe.
 constexpr core::Delay<core::ms> kExpectedNoCredentialsDelay{120000};
+
+/// Tasks the Architect wants the heartbeat table to hold.
+constexpr std::size_t kExpectedSupervisedTasks = 10;
+
+/// Places of the supervised tasks in the heartbeat table.
+constexpr std::size_t kConfirmPlace = 1;
+constexpr std::size_t kWifiPlace = 2;
+constexpr std::size_t kBlePlace = 3;
+constexpr std::size_t kRadioPlace = 4;
+constexpr std::size_t kDspPlace = 5;
+constexpr std::size_t kBtPlace = 6;
+constexpr std::size_t kOutputPlace = 7;
+constexpr std::size_t kServicesPlace = 8;
+
+/// Places the Architect gave to the supervised tasks, in the order of the
+/// names of boot::TaskId.
+constexpr auto kExpectedTaskPlaces =
+    std::to_array<std::size_t>({kConfirmPlace, kWifiPlace, kBlePlace,
+                                kRadioPlace, kDspPlace, kBtPlace,
+                                kOutputPlace, kServicesPlace});
 
 }  // namespace boot_test
