@@ -1323,7 +1323,7 @@ add_library(svc_alarms
   ../components/services/src/alarm_schedule_codec.cpp
   ../components/services/src/alarm_ramp.cpp)
 target_include_directories(svc_alarms PUBLIC ../components/services/include)
-target_link_libraries(svc_alarms PUBLIC svc_stations)
+target_link_libraries(svc_alarms PUBLIC svc_stations svc_stored_volume)
 
 add_executable(alarm_tests services/alarm_tests.cpp)
 target_link_libraries(alarm_tests PRIVATE svc_alarms GTest::gtest_main)

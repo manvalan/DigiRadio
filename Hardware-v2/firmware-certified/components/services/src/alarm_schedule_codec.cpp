@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BD83-FFE4-9343-99FF
+// uses-cert: stamp-file GOLD 8261-042C-7BB0-9132
 /// @file
 /// Byte layout of the stored alarms.
 
@@ -13,6 +13,7 @@
 #include <span>
 #include <vector>
 
+#include "svc/stored_volume.hpp"
 #include "svc/tune_target_codec.hpp"
 
 namespace svc {
@@ -20,11 +21,10 @@ namespace svc {
 namespace {
 
 /// Appends the volume, the duration and the fade-in of the record.
-// uses-cert: stamp GOLD 516E-E3AF-E549-2EEF
+// uses-cert: stamp GOLD AED5-B37B-0E85-28A5
 void appendSound(std::vector<std::uint8_t>& out, const AlarmSound& sound)
 {
-    const auto volume = core::truncateTo<core::dB>(sound.volume.value());
-    out.push_back(static_cast<std::uint8_t>(volume.value()));
+    appendVolume(out, sound.volume);
     core::appendU32Le(out, static_cast<std::uint32_t>(
                                sound.duration.value().value()));
     core::appendU32Le(out, static_cast<std::uint32_t>(
@@ -50,10 +50,23 @@ void appendRecord(std::vector<std::uint8_t>& out, const AlarmSpec& spec)
     appendSound(out, spec.sound);
 }
 
+/// Bytes of one record of that version, or nothing for an unknown one.
+// uses-cert: stamp GOLD FC4E-AB1C-18FB-1AE7
+std::optional<std::size_t> recordBytesOf(std::uint8_t version)
+{
+    if (version == kAlarmBlobVersion) {
+        return kAlarmRecordBytes;
+    }
+    if (version == kAlarmFirstBlobVersion) {
+        return kAlarmFirstRecordBytes;
+    }
+    return std::nullopt;
+}
+
 /// Checks that the count is possible and the length is the one it implies.
-// uses-cert: stamp GOLD 2E3F-F83A-5DE8-C572
+// uses-cert: stamp GOLD 2DFF-68B1-5064-165C
 std::expected<void, AlarmBlobError> checkLength(
-    std::span<const std::uint8_t> bytes)
+    std::span<const std::uint8_t> bytes, std::size_t recordBytes)
 {
     constexpr std::size_t kEnvelope = kAlarmBlobHeaderBytes + kWordBytes;
     if (bytes.size() < kEnvelope) {
@@ -61,22 +74,25 @@ std::expected<void, AlarmBlobError> checkLength(
     }
     const std::size_t count = bytes[kAlarmBlobCountOffset];
     if (count > kMaxAlarms ||
-        bytes.size() != kEnvelope + count * kAlarmRecordBytes) {
+        bytes.size() != kEnvelope + count * recordBytes) {
         return std::unexpected(AlarmBlobError::Corrupt);
     }
     return {};
 }
 
 /// Checks the version first, then the length and the CRC-32.
-// uses-cert: stamp GOLD B36A-9903-4917-6ED1
+// uses-cert: stamp GOLD 722B-ADDD-B995-528F
 std::expected<void, AlarmBlobError> checkFrame(
     std::span<const std::uint8_t> bytes)
 {
-    if (!bytes.empty() &&
-        bytes[kAlarmBlobVersionOffset] != kAlarmBlobVersion) {
+    if (bytes.empty()) {
+        return std::unexpected(AlarmBlobError::Corrupt);
+    }
+    const auto recordBytes = recordBytesOf(bytes[kAlarmBlobVersionOffset]);
+    if (!recordBytes) {
         return std::unexpected(AlarmBlobError::UnknownVersion);
     }
-    if (const auto length = checkLength(bytes); !length) {
+    if (const auto length = checkLength(bytes, *recordBytes); !length) {
         return length;
     }
     const std::size_t body = bytes.size() - kWordBytes;
@@ -123,13 +139,16 @@ std::expected<std::optional<TuneTarget>, AlarmBlobError> stationAt(
 }
 
 /// The sound of the record, or the first value outside its limits.
-// uses-cert: stamp GOLD 1C38-859C-3A1A-F4D0
+// uses-cert: stamp GOLD 2508-FCDB-9549-FC7C
 std::expected<AlarmSound, AlarmError> soundAt(
     std::span<const std::uint8_t> record)
 {
+    const auto volume = readVolume(record, kAlarmVolumeOffset);
+    if (!volume) {
+        return std::unexpected(AlarmError::BadVolume);
+    }
     return AlarmSound::make(
-        core::Level<core::dB>{
-            static_cast<std::int8_t>(record[kAlarmVolumeOffset])},
+        volume->value(),
         core::Delay<minute>{core::readU32Le(record, kAlarmDurationOffset)},
         core::Delay<core::s>{core::readU32Le(record, kAlarmFadeInOffset)});
 }
@@ -157,17 +176,30 @@ std::expected<Alarm, AlarmBlobError> alarmAt(
     return *alarm;
 }
 
+/// The record at index of a checked frame, in the current layout.
+// uses-cert: stamp GOLD ADC3-243D-AEEA-E962
+std::vector<std::uint8_t> currentRecord(std::span<const std::uint8_t> bytes,
+                                        std::size_t index)
+{
+    const std::uint8_t version = bytes[kAlarmBlobVersionOffset];
+    const std::size_t size = *recordBytesOf(version);
+    const auto stored =
+        bytes.subspan(kAlarmBlobHeaderBytes + index * size, size);
+    if (version == kAlarmFirstBlobVersion) {
+        return withWideVolume(stored, kAlarmVolumeOffset);
+    }
+    return {stored.begin(), stored.end()};
+}
+
 /// All the records of a checked frame, or Corrupt: never part of them.
-// uses-cert: stamp GOLD 26A7-5556-705C-B648
+// uses-cert: stamp GOLD DCCD-54D3-4D43-1C54
 std::expected<AlarmSchedule, AlarmBlobError> readRecords(
     std::span<const std::uint8_t> bytes)
 {
     AlarmSchedule schedule;
     const std::size_t count = bytes[kAlarmBlobCountOffset];
     for (std::size_t index = 0; index < count; ++index) {
-        const auto alarm = alarmAt(bytes.subspan(
-            kAlarmBlobHeaderBytes + index * kAlarmRecordBytes,
-            kAlarmRecordBytes));
+        const auto alarm = alarmAt(currentRecord(bytes, index));
         if (!alarm || !schedule.add(*alarm)) {
             return std::unexpected(AlarmBlobError::Corrupt);
         }

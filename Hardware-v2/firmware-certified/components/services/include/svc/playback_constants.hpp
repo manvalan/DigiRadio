@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0BC3-A7BA-619E-AF88
+// uses-cert: stamp-file GOLD 166B-D6BC-6CC8-9C2D
 /// @file
 /// Values of the playback memory: stored format, write delay and volume
 /// limits.
@@ -52,11 +52,6 @@ constexpr core::Delay<core::ms> kPlaybackWriteDelay{10000};
 
 /// Wait before a failed step of the restore is tried again.
 constexpr core::Delay<core::ms> kResumeRetry{500};
-
-/// Highest volume a playback state holds: 0 dB, although core::VolumeLevel
-/// reaches further.
-constexpr auto kPlaybackMaxVolume =
-    core::VolumeLevel::fixed(core::Level<core::ddB>{0});
 
 /// Ceiling of the volume at start-up, as core knows it.
 constexpr auto kStartupVolumeCeiling =
