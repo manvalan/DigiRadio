@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9F69-AE5E-7885-7013
+// uses-cert: stamp-file GOLD B47D-BBD9-E16F-299C
 /// @file
 /// Expected values of the U14 host tests, kept here so that the test sources
 /// hold no number.
@@ -41,5 +41,15 @@ constexpr const char* kSettleLog = "delay.wait_us 25";
 
 /// Cell write that fails in the bus error test, inside the first byte.
 constexpr std::size_t kFailedCellWrite = 7;
+
+/// Transactions of a complete read besides its chunks: signature, status and
+/// the signature again.
+constexpr std::size_t kProbeTransactions = 3;
+
+/// The first chunk: a read from address 0.
+inline const std::vector<std::uint8_t> kFirstReadCommand{0x03, 0, 0, 0};
+
+/// A transaction that fails in the middle of the chunks.
+constexpr std::size_t kFailedTransaction = 40;
 
 }  // namespace dsp::test

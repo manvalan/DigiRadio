@@ -652,6 +652,8 @@ add_library(dsp_core
   ../components/dsp_core/src/audio_snapshot.cpp
   ../components/dsp_core/src/cell_override.cpp
   ../components/dsp_core/src/cell_read.cpp
+  ../components/dsp_core/src/u14_classify.cpp
+  ../components/dsp_core/src/u14_read_job.cpp
   ../components/dsp_core/src/cell_spi_link.cpp
   ../components/dsp_core/src/core_probe.cpp
   ../components/dsp_core/src/core_watch.cpp
@@ -699,6 +701,7 @@ add_executable(dsp_core_tests
   dsp_core/dsp_constants_tests.cpp
   dsp_core/dsp_service_tests.cpp
   dsp_core/dsp_task_tick_tests.cpp
+  dsp_core/u14_read_tests.cpp
   dsp_core/cell_spi_link_tests.cpp
   dsp_core/eeprom_25aa1024_tests.cpp
   dsp_core/eq_design_tests.cpp

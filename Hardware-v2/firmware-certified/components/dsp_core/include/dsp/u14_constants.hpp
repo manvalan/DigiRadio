@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 37EB-82B7-08F3-4A03
+// uses-cert: stamp-file GOLD A790-7D7F-FB6F-AD2F
 /// @file
 /// The self boot EEPROM U14 (Microchip 25AA1024, DS20001836J) on the master
 /// port of the ADAU1452, its image and the writer program that reaches it.
@@ -95,5 +95,11 @@ constexpr std::int32_t kWriterCellHigh = 0x01000000;
 /// Wait after a level change: a pin changes once per audio sample, 21 us at
 /// 48 kHz.
 constexpr std::int64_t kU14PinSettleUs = 25;
+
+/// Bytes read by one step of the DSP task: about 23 ms of bit-banging.
+constexpr std::size_t kU14ReadChunkBytes = 32;
+
+/// The whole of a job, in percent.
+constexpr std::int32_t kU14WholePercent = 100;
 
 }  // namespace dsp
