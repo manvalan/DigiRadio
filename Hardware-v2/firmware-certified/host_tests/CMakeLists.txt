@@ -1153,10 +1153,9 @@ add_library(svc_stations
   ../components/services/src/station_list.cpp
   ../components/services/src/station_blob_codec.cpp
   ../components/services/src/station_store.cpp
-  ../components/services/src/little_endian.cpp
   ../components/services/src/tune_target_codec.cpp)
 target_include_directories(svc_stations PUBLIC ../components/services/include)
-target_link_libraries(svc_stations PUBLIC ble_maint)
+target_link_libraries(svc_stations PUBLIC core radio_core)
 
 add_executable(station_blob_codec_tests services/station_blob_codec_tests.cpp)
 target_link_libraries(station_blob_codec_tests PRIVATE svc_stations
@@ -1185,7 +1184,7 @@ add_library(svc_playback
   ../components/services/src/last_station_memory.cpp
   ../components/services/src/playback_resume.cpp)
 target_include_directories(svc_playback PUBLIC ../components/services/include)
-target_link_libraries(svc_playback PUBLIC svc_stations ble_maint)
+target_link_libraries(svc_playback PUBLIC svc_stations)
 
 add_executable(playback_state_tests services/playback_state_tests.cpp)
 target_link_libraries(playback_state_tests PRIVATE svc_playback
@@ -1229,6 +1228,7 @@ add_library(svc_source
   ../components/services/src/output_gate.cpp
   ../components/services/src/route_keeper.cpp)
 target_include_directories(svc_source PUBLIC ../components/services/include)
+target_link_libraries(svc_source PUBLIC core radio_core)
 
 add_executable(source_selector_tests services/source_selector_tests.cpp)
 target_link_libraries(source_selector_tests PRIVATE svc_source
@@ -1383,7 +1383,7 @@ add_library(svc_shell_lib
 target_include_directories(svc_shell_lib PUBLIC
   ../components/services_shell/include
   ../components/services/include)
-target_link_libraries(svc_shell_lib PUBLIC boot_shell_logic)
+target_link_libraries(svc_shell_lib PUBLIC core radio_core boot_shell_logic)
 
 add_executable(nvs_services_store_tests
   services_shell/nvs_services_store_tests.cpp)
@@ -1415,7 +1415,7 @@ add_library(svc_alarms
   ../components/services/src/alarm_schedule_codec.cpp
   ../components/services/src/alarm_ramp.cpp)
 target_include_directories(svc_alarms PUBLIC ../components/services/include)
-target_link_libraries(svc_alarms PUBLIC svc_stations ble_maint)
+target_link_libraries(svc_alarms PUBLIC svc_stations)
 
 add_executable(alarm_tests services/alarm_tests.cpp)
 target_link_libraries(alarm_tests PRIVATE svc_alarms GTest::gtest_main)
@@ -1437,11 +1437,11 @@ target_link_libraries(alarm_ramp_tests PRIVATE svc_alarms GTest::gtest_main)
 add_test(NAME alarm_ramp_tests COMMAND alarm_ramp_tests)
 # Clock and sleep timer (10.10, 10.13).
 add_library(svc_clock
-  ../components/services/src/civil_calendar.cpp
   ../components/services/src/rome_time.cpp
   ../components/services/src/clock.cpp
   ../components/services/src/sleep_timer.cpp)
 target_include_directories(svc_clock PUBLIC ../components/services/include)
+target_link_libraries(svc_clock PUBLIC core)
 
 add_executable(civil_calendar_tests services/civil_calendar_tests.cpp)
 target_link_libraries(civil_calendar_tests PRIVATE svc_clock GTest::gtest_main)

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0F77-2B74-D147-DA97
+// uses-cert: stamp-file GOLD 9E6C-66DA-C3C6-7A58
 /// @file
 /// Change of the audio source, silent and only with the analog supply on.
 #pragma once
@@ -7,6 +7,7 @@
 #include <expected>
 #include <mutex>
 
+#include "core/power_epoch.hpp"
 #include "svc/audio_source.hpp"
 #include "svc/output_gate.hpp"
 #include "svc/route_keeper.hpp"
@@ -18,7 +19,7 @@ namespace svc {
 /// Keeps the current source and changes it through the ports. Any task may
 /// call it: what changes the sound takes the mutex, what reads the source
 /// does not wait.
-// uses-cert: stamp GOLD F34E-CCA0-5DCD-C609
+// uses-cert: stamp GOLD 2631-44BF-1AB2-E3CF
 class SourceSelector final : public ISourceSelect, public IStandby {
 public:
     /// Nothing is routed until sync or select. The ports must outlive this.
@@ -66,7 +67,7 @@ private:
     SourcePorts ports_;
     OutputGate gate_;
     RouteKeeper keeper_;
-    std::uint32_t powerCycle_{0};
+    core::PowerEpoch powerEpoch_{core::PowerEpoch::first()};
     std::mutex mutex_;
 };
 

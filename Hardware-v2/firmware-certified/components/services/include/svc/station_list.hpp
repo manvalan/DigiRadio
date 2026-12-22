@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F615-D915-BE07-E962
+// uses-cert: stamp-file GOLD A8CE-BBBD-F87A-9369
 /// @file
 /// The ordered list of saved stations.
 #pragma once
@@ -8,6 +8,7 @@
 #include <expected>
 #include <vector>
 
+#include "svc/preset_index.hpp"
 #include "svc/station.hpp"
 
 namespace svc {
@@ -26,7 +27,7 @@ enum class StationListError : std::uint8_t {
 };
 
 /// Saved stations in the order chosen by the listener.
-// uses-cert: stamp GOLD AD78-0B33-EF23-ECEF
+// uses-cert: stamp GOLD 206F-5D51-7422-5B42
 class StationList {
 public:
     /// The stations, first to last.
@@ -37,11 +38,11 @@ public:
 
     /// Delete the station at this position, or NotFound.
     [[nodiscard]] std::expected<void, StationListError> removeAt(
-        std::size_t index);
+        PresetIndex index);
 
     /// Move a station from one position to another, or NotFound.
     [[nodiscard]] std::expected<void, StationListError> reorder(
-        std::size_t from, std::size_t to);
+        PresetIndex from, PresetIndex to);
 
 private:
     [[nodiscard]] bool holdsTarget(const Station& candidate) const;
