@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CF81-EB65-5CDA-3F42
+// uses-cert: stamp-file GOLD DEB2-61F8-C9D3-38C3
 /// @file
 /// Command registry: which command may arrive over which channel.
 #pragma once
@@ -56,6 +56,35 @@ enum class CommandId : std::uint8_t {
     AnalogAutoOff,
     /// Stores whether a battery is fitted.
     BatteryFittedSet,
+    /// Reports the network and the networks seen. Read-only.
+    NetworkRead,
+    /// Forgets the stored Wi-Fi credentials.
+    WifiForget,
+    /// Reports the state of the system, such as standby. Read-only.
+    SystemRead,
+    /// Puts the device in standby or wakes it.
+    PowerControl,
+    /// Reports the timers. Read-only.
+    TimerRead,
+    /// Changes the timers.
+    TimerWrite,
+    /// Measures and stores the radio calibration.
+    RadioCalibrate,
+    /// Reports the DSP levels and parameters. Read-only.
+    DspRead,
+    /// Changes DSP parameters and functions.
+    DspWrite,
+    /// Stores or erases a DSP program.
+    DspProgramWrite,
+    /// Opens or closes the SigmaStudio bridge, which can write the DSP
+    /// and its memories.
+    DspBridge,
+    /// Stores a board option.
+    BoardOptionWrite,
+    /// Reports the Bluetooth module and its devices. Read-only.
+    BluetoothRead,
+    /// Drives the Bluetooth module and its saved settings.
+    BluetoothControl,
 };
 
 /// The channels a command can arrive over.
@@ -148,6 +177,20 @@ constexpr std::array<CommandRule, kCommandCount> kCommandTable{{
     {CommandId::AnalogAutoOn, kHttpOnly, SideEffect::ConfigWrite},
     {CommandId::AnalogAutoOff, kBothChannels, SideEffect::ConfigWrite},
     {CommandId::BatteryFittedSet, kHttpOnly, SideEffect::ConfigWrite},
+    {CommandId::NetworkRead, kHttpOnly, SideEffect::ReadOnly},
+    {CommandId::WifiForget, kHttpOnly, SideEffect::ConfigWrite},
+    {CommandId::SystemRead, kHttpOnly, SideEffect::ReadOnly},
+    {CommandId::PowerControl, kHttpOnly, SideEffect::AnalogPower},
+    {CommandId::TimerRead, kHttpOnly, SideEffect::ReadOnly},
+    {CommandId::TimerWrite, kHttpOnly, SideEffect::ConfigWrite},
+    {CommandId::RadioCalibrate, kHttpOnly, SideEffect::ConfigWrite},
+    {CommandId::DspRead, kHttpOnly, SideEffect::ReadOnly},
+    {CommandId::DspWrite, kHttpOnly, SideEffect::AudioControl},
+    {CommandId::DspProgramWrite, kHttpOnly, SideEffect::MemoryWrite},
+    {CommandId::DspBridge, kHttpOnly, SideEffect::MemoryWrite},
+    {CommandId::BoardOptionWrite, kHttpOnly, SideEffect::ConfigWrite},
+    {CommandId::BluetoothRead, kHttpOnly, SideEffect::ReadOnly},
+    {CommandId::BluetoothControl, kHttpOnly, SideEffect::ConfigWrite},
 }};
 
 /// The table row of a command, or nothing when the id is not in the table.

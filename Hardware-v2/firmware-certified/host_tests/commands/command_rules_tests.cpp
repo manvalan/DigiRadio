@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2E21-24E9-2DDB-0D2D
+// uses-cert: stamp-file GOLD 5CE3-87A1-7EC2-CE62
 /// @file
 /// Host tests of the command registry: every command on every channel.
 
@@ -51,6 +51,20 @@ constexpr std::array<ExpectedVerdicts, commands::kCommandCount> kExpected{{
     {CommandId::AnalogAutoOn, Verdict::Allowed, Verdict::Denied},
     {CommandId::AnalogAutoOff, Verdict::Allowed, Verdict::Allowed},
     {CommandId::BatteryFittedSet, Verdict::Allowed, Verdict::Denied},
+    {CommandId::NetworkRead, Verdict::Allowed, Verdict::Denied},
+    {CommandId::WifiForget, Verdict::Allowed, Verdict::Denied},
+    {CommandId::SystemRead, Verdict::Allowed, Verdict::Denied},
+    {CommandId::PowerControl, Verdict::Allowed, Verdict::Denied},
+    {CommandId::TimerRead, Verdict::Allowed, Verdict::Denied},
+    {CommandId::TimerWrite, Verdict::Allowed, Verdict::Denied},
+    {CommandId::RadioCalibrate, Verdict::Allowed, Verdict::Denied},
+    {CommandId::DspRead, Verdict::Allowed, Verdict::Denied},
+    {CommandId::DspWrite, Verdict::Allowed, Verdict::Denied},
+    {CommandId::DspProgramWrite, Verdict::Allowed, Verdict::Denied},
+    {CommandId::DspBridge, Verdict::Allowed, Verdict::Denied},
+    {CommandId::BoardOptionWrite, Verdict::Allowed, Verdict::Denied},
+    {CommandId::BluetoothRead, Verdict::Allowed, Verdict::Denied},
+    {CommandId::BluetoothControl, Verdict::Allowed, Verdict::Denied},
 }};
 
 /// True when the side effect writes, erases or confirms an image or a memory,
@@ -214,4 +228,65 @@ TEST(CommandRules, BatteryFittedIsAStoredSettingSetOverHttpOnly)
     EXPECT_EQ(commands::allows(CommandId::BatteryFittedSet, Channel::Ble),
               Verdict::Denied);
     EXPECT_EQ(effectOf(CommandId::BatteryFittedSet), SideEffect::ConfigWrite);
+}
+
+namespace {
+
+/// One command of the extended routes and what the table says it changes.
+// uses-cert: stamp GOLD BD0D-51F5-54D7-710C
+struct ExpectedEffect {
+    /// The command under test.
+    CommandId id;
+    /// What the command changes.
+    SideEffect effect;
+};
+
+/// The commands of the extended routes, in the order of the table.
+constexpr std::array kRouteCommands{
+    ExpectedEffect{CommandId::NetworkRead, SideEffect::ReadOnly},
+    ExpectedEffect{CommandId::WifiForget, SideEffect::ConfigWrite},
+    ExpectedEffect{CommandId::SystemRead, SideEffect::ReadOnly},
+    ExpectedEffect{CommandId::PowerControl, SideEffect::AnalogPower},
+    ExpectedEffect{CommandId::TimerRead, SideEffect::ReadOnly},
+    ExpectedEffect{CommandId::TimerWrite, SideEffect::ConfigWrite},
+    ExpectedEffect{CommandId::RadioCalibrate, SideEffect::ConfigWrite},
+    ExpectedEffect{CommandId::DspRead, SideEffect::ReadOnly},
+    ExpectedEffect{CommandId::DspWrite, SideEffect::AudioControl},
+    ExpectedEffect{CommandId::DspProgramWrite, SideEffect::MemoryWrite},
+    ExpectedEffect{CommandId::DspBridge, SideEffect::MemoryWrite},
+    ExpectedEffect{CommandId::BoardOptionWrite, SideEffect::ConfigWrite},
+    ExpectedEffect{CommandId::BluetoothRead, SideEffect::ReadOnly},
+    ExpectedEffect{CommandId::BluetoothControl, SideEffect::ConfigWrite}};
+
+}  // namespace
+
+// uses-cert: stamp GOLD 35DB-CE53-2F81-F7FC
+TEST(CommandRules, TheExtendedRouteCommandsFollowTheTableInOrder)
+{
+    std::size_t index =
+        static_cast<std::size_t>(CommandId::BatteryFittedSet);
+    for (const ExpectedEffect& expected : kRouteCommands) {
+        ++index;
+        EXPECT_EQ(commands::kCommandTable.at(index).id, expected.id);
+    }
+    EXPECT_EQ(index + 1, commands::kCommandCount);
+}
+
+// uses-cert: stamp GOLD 2262-F1D7-C01A-B8E5
+TEST(CommandRules, TheExtendedRouteCommandsRecordWhatTheyChange)
+{
+    for (const ExpectedEffect& expected : kRouteCommands) {
+        EXPECT_EQ(effectOf(expected.id), expected.effect);
+    }
+}
+
+// uses-cert: stamp GOLD 9A05-5121-272B-1DB0
+TEST(CommandRules, TheExtendedRouteCommandsAreServedOverHttpOnly)
+{
+    for (const ExpectedEffect& expected : kRouteCommands) {
+        EXPECT_EQ(commands::allows(expected.id, Channel::Http),
+                  Verdict::Allowed);
+        EXPECT_EQ(commands::allows(expected.id, Channel::Ble),
+                  Verdict::Denied);
+    }
 }
