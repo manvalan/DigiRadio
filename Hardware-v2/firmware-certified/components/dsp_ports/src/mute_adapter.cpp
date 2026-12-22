@@ -1,10 +1,11 @@
-// uses-cert: stamp-file GOLD D70D-000E-EB50-6B6E
+// uses-cert: stamp-file GOLD 9F10-5758-175E-E99E
 /// @file
 /// Mute of the services over the DSP source mute.
 
 #include "dsp_ports/mute_adapter.hpp"
 
 #include "dsp_ports/command_call.hpp"
+#include "dsp_ports/dsp_ports_constants.hpp"
 
 namespace dsp_ports {
 
@@ -21,11 +22,11 @@ std::expected<void, svc::SourceError> MuteAdapter::unmute()
 }
 
 /// Carries out the command; a missing supply is told apart from the rest.
-// uses-cert: stamp GOLD B1E3-78D2-4885-41D9
+// uses-cert: stamp GOLD 05F9-B560-596F-D7A0
 std::expected<void, svc::SourceError> MuteAdapter::send(
     dsp::AudioCommand command, svc::SourceError otherwise)
 {
-    return carryOut(mailbox_, command)
+    return carryOut(mailbox_, command, kCommandTimeout)
         .transform_error([otherwise](dsp::DspError cause) {
             return cause == dsp::DspError::NotPowered
                 ? svc::SourceError::AnalogOff

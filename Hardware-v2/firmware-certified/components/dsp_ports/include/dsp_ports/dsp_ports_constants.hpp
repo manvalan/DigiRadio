@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 480F-7671-1F6F-583E
+// uses-cert: stamp-file GOLD 92DD-2E09-7B64-894F
 /// @file
 /// Waits and fixed audio settings of the DSP adapters. Values only: no
 /// function lives here.
@@ -35,6 +35,9 @@ constexpr std::chrono::milliseconds kProfileCommandTimeout{300};
 constexpr std::array<core::Level<core::ddB>, 3> kInputCalibration{
     core::Level<core::ddB>{0}, core::Level<core::ddB>{0},
     core::Level<core::ddB>{0}};
+
+/// Longest wait of a volume set, which the services and the HTTP layer ask.
+constexpr std::chrono::milliseconds kVolumeTimeout{800};
 
 /// Steps in one unit of the numbers of the audio profile, as the JSON writes
 /// them: api::kMaxDecimals decimals for a gain, api::kFineDecimals for a Q.

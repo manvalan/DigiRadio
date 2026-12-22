@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8890-5AD0-3880-B69A
+// uses-cert: stamp-file GOLD EEE7-F80D-DF1B-1FC0
 /// @file
 /// Equalizer of the audio profile over the DSP task.
 
@@ -12,6 +12,7 @@
 #include "api/api_constants.hpp"
 #include "dsp/eq_constants.hpp"
 #include "dsp_ports/command_call.hpp"
+#include "dsp_ports/dsp_ports_constants.hpp"
 #include "dsp_ports/profile_mapping.hpp"
 
 namespace dsp_ports {

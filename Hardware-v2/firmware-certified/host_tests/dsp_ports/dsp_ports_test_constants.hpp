@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 431A-1574-A3AF-6B0C
+// uses-cert: stamp-file GOLD 4AFE-EF2B-7373-1B96
 /// @file
 /// Values of the adapter tests, kept here so that the test sources hold no
 /// number.
@@ -10,6 +10,7 @@
 #include "api/audio_views.hpp"
 #include "core/eq_stage.hpp"
 #include "core/quantity.hpp"
+#include "core/unit_ranges.hpp"
 
 namespace dsp_ports::test {
 
@@ -75,5 +76,23 @@ constexpr int kSourceBassPercent = 150;
 /// Stage that holds a free band in the profile of the tests.
 constexpr std::uint8_t kFreeBandStage = 7;
 constexpr std::uint8_t kProfileBandStage = 3;
+
+/// A level on a tenth of a dB, as the volume port takes it, the same in dB,
+/// and the 8.24 word a volume cell holds for it.
+constexpr core::VolumeLevel kAskedLevel =
+    core::VolumeLevel::fixed(core::Level<core::ddB>{-305});
+constexpr double kAskedLevelDb = -30.5;
+constexpr std::int32_t kAskedLevelWord = 500864;
+
+/// The quietest level of the radio and full scale, as levels and in dB.
+constexpr core::VolumeLevel kQuietestLevel =
+    core::VolumeLevel::fixed(core::VolumeRange::kMin);
+constexpr core::VolumeLevel kFullScaleLevel =
+    core::VolumeLevel::fixed(core::Level<core::ddB>{0});
+constexpr double kQuietestDb = -80.0;
+constexpr double kFullScaleDb = 0.0;
+
+/// Times each of two tasks sets the volume while the other does.
+constexpr std::size_t kConcurrentSets = 20;
 
 }  // namespace dsp_ports::test

@@ -19,7 +19,7 @@ namespace dsp_ports {
 /// which a profile cannot change yet. It never touches the bus. A change of
 /// source is written with no mute around it and is not told to
 /// svc::SourceSelector.
-// uses-cert: stamp GOLD 4478-EF24-F0DA-6F24
+// uses-cert: stamp GOLD 34A5-8132-D356-B063
 class AudioControlAdapter final : public api::IAudioControl {
 public:
     /// All three must outlive the adapter.

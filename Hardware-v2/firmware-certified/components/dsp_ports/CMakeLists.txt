@@ -11,5 +11,6 @@ idf_component_register(SRCS
     "src/sound_profile_sink_adapter.cpp"
     "src/source_route_adapter.cpp"
     "src/source_sound_mapping.cpp"
+    "src/volume_adapter.cpp"
     INCLUDE_DIRS "include"
     REQUIRES core dsp_core services net_api)
