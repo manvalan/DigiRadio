@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E805-4361-46D8-8BCB
+// uses-cert: stamp-file GOLD 0436-5C74-EF0F-F11E
 /// @file
 /// The test as a job: started, carried out on a worker, then read.
 
@@ -52,6 +52,22 @@ TEST_F(JobTest, IsBusyWhileOneRuns)
 {
     ASSERT_TRUE(job_.start());
     EXPECT_EQ(job_.start().error().block, StartBlock::Busy);
+}
+
+/// A second work() while the first carries the test out finds it taken.
+// uses-cert: stamp GOLD 5AF1-91BE-23F7-FA5F
+TEST_F(JobTest, ASecondWorkDoesNotTakeATestAlreadyTaken)
+{
+    ASSERT_TRUE(job_.start());
+    bool asked = false;
+    board_.dsp.script.onArm = [this, &asked] {
+        if (!asked) {
+            asked = true;
+            job_.work();
+        }
+    };
+    job_.work();
+    EXPECT_EQ(board_.dsp.asked.size(), fakes::kMeasuresOfAFullRun);
 }
 
 // uses-cert: stamp GOLD 415E-2DFF-34DE-4D1E

@@ -28,7 +28,7 @@
       "gold": 2932
     },
     "function": {
-      "gold": 10770
+      "gold": 10771
     }
   },
   "failures": {},
@@ -253903,12 +253903,12 @@
       "language": "cpp",
       "lines": [
         2,
-        120
+        135
       ],
-      "sha256": "888db9785dbca4cf23ff5703f890fc87b96f6e4357d0eddccfe329861db6af7a",
+      "sha256": "ec4ad8031186e4aecabc8e728214ef143ea1484c679d87e594a6b7c03faa37a9",
       "metrics": {
-        "length_lines": 110,
-        "max_line_width": 67,
+        "length_lines": 125,
+        "max_line_width": 72,
         "todo_count": 0,
         "magic_numbers": 0,
         "mutable_globals": 0,
@@ -253918,7 +253918,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "E805-4361-46D8-8BCB",
+      "stamp": "0436-5C74-EF0F-F11E",
       "children": [
         {
           "kind": "class",
@@ -254053,12 +254053,47 @@
         },
         {
           "kind": "function",
-          "name": "TEST_F(JobTest,RunsOncePerPowerUp)",
+          "name": "TEST_F(JobTest,ASecondWorkDoesNotTakeATestAlreadyTaken)",
           "path": "host_tests/audio_test/job_tests.cpp",
           "language": "cpp",
           "lines": [
             58,
-            68
+            70
+          ],
+          "sha256": "f310f8abc5ce9f5be2e7064fb0b767bbd4ea18372a26c77c3e794a8ef680eaaf",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 2,
+            "length_lines": 13,
+            "max_line_width": 67,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "5AF1-91BE-23F7-FA5F",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST_F(JobTest,RunsOncePerPowerUp)",
+          "path": "host_tests/audio_test/job_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            73,
+            83
           ],
           "sha256": "9a520f00a13d1d435277f114594c2438f43e65de5b3746741f0b2e2876b56e5a",
           "metrics": {
@@ -254092,8 +254127,8 @@
           "path": "host_tests/audio_test/job_tests.cpp",
           "language": "cpp",
           "lines": [
-            71,
-            78
+            86,
+            93
           ],
           "sha256": "0ab81018e918a3a1c778aec5c05a11503f3efb6562786da34dd5a45d21a8a149",
           "metrics": {
@@ -254127,8 +254162,8 @@
           "path": "host_tests/audio_test/job_tests.cpp",
           "language": "cpp",
           "lines": [
-            81,
-            90
+            96,
+            105
           ],
           "sha256": "933525706fd33289269f96b8325ac1c5e7677c7238c984a4a24ba2c3cc512ed0",
           "metrics": {
@@ -254162,8 +254197,8 @@
           "path": "host_tests/audio_test/job_tests.cpp",
           "language": "cpp",
           "lines": [
-            93,
-            101
+            108,
+            116
           ],
           "sha256": "eb476a564e25501bfff97b94c5ff1faa18eea6369fc5adfa040844eff9dd7564",
           "metrics": {
@@ -254197,8 +254232,8 @@
           "path": "host_tests/audio_test/job_tests.cpp",
           "language": "cpp",
           "lines": [
-            104,
-            118
+            119,
+            133
           ],
           "sha256": "ac610e40dde37d347c6b915f219c9cdd1937723ae333f40b705b98ff1c230abf",
           "metrics": {
@@ -522863,5 +522898,5 @@
       ]
     }
   ],
-  "certificate_id": "E9B2-A28C-DC31-BA52"
+  "certificate_id": "31C4-2011-1971-5848"
 }
