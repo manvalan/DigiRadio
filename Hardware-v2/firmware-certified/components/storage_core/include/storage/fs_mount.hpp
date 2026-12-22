@@ -1,7 +1,8 @@
-// uses-cert: stamp-file GOLD 5BCE-8D17-779C-28A7
+// uses-cert: stamp-file GOLD 2EA1-3EE8-BC39-4C34
 /// @file
 /// Decides where the board filesystem lives from the identity of U3, and
-/// mounts it there. Nothing formats without a person's command.
+/// mounts it there. Only a blank part is formatted without a person's
+/// command.
 #pragma once
 
 #include <cstdint>
@@ -63,8 +64,9 @@ struct FsDiag {
 /// Target for the part found where U3 should be.
 [[nodiscard]] FsDecision decideFsTarget(FlashPart u3) noexcept;
 
-/// Mounts the board filesystem on the target that U3 calls for.
-// uses-cert: stamp GOLD B4E4-44F2-0D1A-88DD
+/// Mounts the board filesystem on the target that U3 calls for. The only
+/// format without a person is formatBlank, once for the life of the object.
+// uses-cert: stamp GOLD B341-19BC-F813-98D8
 class FsMount {
 public:
     /// Works on the given volume, which must outlive this object.
@@ -86,6 +88,16 @@ public:
     [[nodiscard]] platform::PlatformStatus formatOnCommand(
         const platform::ExplicitCommand& command);
 
+    /// Whether formatBlank would act: the volume of a known part did not
+    /// mount, none was formatted this way yet and the part reads blank. It
+    /// reads U3 only in the first two cases.
+    [[nodiscard]] bool blankToFormat() const;
+
+    /// Formats a blank part, then mounts it. It needs no command, because
+    /// nothing is lost. When blankToFormat is false it fails with
+    /// BadArgument and writes nothing.
+    [[nodiscard]] platform::PlatformStatus formatBlank();
+
     /// Verdict, reason, target and ID of the last operation.
     [[nodiscard]] FsDiag diag() const noexcept;
 
@@ -98,9 +110,13 @@ private:
 
     [[nodiscard]] platform::PlatformStatus mountDecided();
 
+    /// Formats the decided target and mounts it.
+    [[nodiscard]] platform::PlatformStatus formatDecided();
+
     IFsVolume& volume_;
     FsDecision state_{FsTarget::None, FsReason::NotRun};
     std::optional<JedecId> readId_;
+    bool blankTried_{false};
 };
 
 }  // namespace storage

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7C0A-623D-E93B-49D6
+// uses-cert: stamp-file GOLD 43F1-D5EE-DE21-5445
 /// @file
 /// Choice of the filesystem target and its mount.
 #include "storage/fs_mount.hpp"
@@ -53,7 +53,7 @@ platform::PlatformError errorFor(FsReason reason) noexcept
 
 }  // namespace
 
-// uses-cert: stamp GOLD E65B-DB61-AEBC-16E2
+// uses-cert: stamp GOLD 2BDC-79FE-19FE-13AD
 platform::PlatformStatus FsMount::mountFor(const U3Probe& probe)
 {
     if (mounted()) {
@@ -67,7 +67,7 @@ platform::PlatformStatus FsMount::mountFor(const U3Probe& probe)
     return mountDecided();
 }
 
-// uses-cert: stamp GOLD EECA-DD36-8162-9FFD
+// uses-cert: stamp GOLD A7D0-A22A-0A7A-702A
 platform::PlatformStatus FsMount::formatOnCommand(
     const platform::ExplicitCommand& command)
 {
@@ -77,6 +77,12 @@ platform::PlatformStatus FsMount::formatOnCommand(
     if (!volumeMissing()) {
         return std::unexpected{platform::PlatformError::BadArgument};
     }
+    return formatDecided();
+}
+
+// uses-cert: stamp GOLD 3B5F-D485-83E8-05DB
+platform::PlatformStatus FsMount::formatDecided()
+{
     const platform::PlatformStatus formatted = volume_.format(state_.target);
     if (!formatted) {
         state_.reason = FsReason::FormatFailed;
@@ -85,20 +91,39 @@ platform::PlatformStatus FsMount::formatOnCommand(
     return mountDecided();
 }
 
-// uses-cert: stamp GOLD 93B4-E867-7E45-ADC4
+// uses-cert: stamp GOLD 95D4-0416-B4D2-42B4
+bool FsMount::blankToFormat() const
+{
+    if (blankTried_ || state_.reason != FsReason::MountFailed) {
+        return false;
+    }
+    return volume_.content(state_.target) == FsContent::Blank;
+}
+
+// uses-cert: stamp GOLD 78C8-F5D9-39C0-0240
+platform::PlatformStatus FsMount::formatBlank()
+{
+    if (!blankToFormat()) {
+        return std::unexpected{platform::PlatformError::BadArgument};
+    }
+    blankTried_ = true;
+    return formatDecided();
+}
+
+// uses-cert: stamp GOLD 7C79-0FFB-70A4-BB64
 bool FsMount::mounted() const noexcept
 {
     return state_.target != FsTarget::None && state_.reason == FsReason::None;
 }
 
-// uses-cert: stamp GOLD 12C4-D09F-6564-EB8E
+// uses-cert: stamp GOLD F204-DFBA-D562-F604
 bool FsMount::volumeMissing() const noexcept
 {
     return state_.reason == FsReason::MountFailed ||
            state_.reason == FsReason::FormatFailed;
 }
 
-// uses-cert: stamp GOLD 157C-3638-9DEA-F688
+// uses-cert: stamp GOLD FBB6-5DEF-A3BB-DB87
 FsDiag FsMount::diag() const noexcept
 {
     const Verdict verdict =
@@ -106,7 +131,7 @@ FsDiag FsMount::diag() const noexcept
     return {verdict, state_.reason, state_.target, readId_};
 }
 
-// uses-cert: stamp GOLD E279-D6F0-8F40-BF34
+// uses-cert: stamp GOLD 203F-9274-A860-13B8
 platform::PlatformStatus FsMount::mountDecided()
 {
     const platform::PlatformStatus mounted = volume_.mount(state_.target);

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E206-1956-1296-A87A
+// uses-cert: stamp-file GOLD 3512-A340-CF87-F5BB
 /// @file
 /// Host tests of the choice of the filesystem target and of its mount.
 
@@ -244,6 +244,83 @@ TEST(FsFormat, IsDeniedToAPresetOrAnAlarm)
                   PlatformError::Denied);
     }
     EXPECT_TRUE(rig.volume.calls.empty());
+}
+
+/// A rig whose U3 is the BOM part, blank and so not mountable.
+// uses-cert: stamp GOLD 9DE8-244A-866A-33DB
+void leaveBlank(Rig& rig)
+{
+    rig.volume.look.result = storage::FsContent::Blank;
+    leaveMissing(rig);
+}
+
+/// Expects that the policy would not format on its own, and does not.
+// uses-cert: stamp GOLD 04F9-9106-3F13-90A5
+void expectNoOwnFormat(Rig& rig)
+{
+    rig.volume.calls.clear();
+    EXPECT_FALSE(rig.fs.blankToFormat());
+    EXPECT_EQ(rig.fs.formatBlank().error(), PlatformError::BadArgument);
+    EXPECT_TRUE(rig.volume.calls.empty());
+}
+
+// uses-cert: stamp GOLD 43AC-BDA2-11E9-90BE
+TEST(FsBlankFormat, ABlankKnownPartIsFormattedAndMounted)
+{
+    Rig rig;
+    leaveBlank(rig);
+    EXPECT_TRUE(rig.fs.blankToFormat());
+    EXPECT_TRUE(rig.fs.formatBlank());
+    EXPECT_EQ(rig.volume.calls,
+              (Calls{{FsOp::Format, FsTarget::ExternalFlash},
+                     {FsOp::Mount, FsTarget::ExternalFlash}}));
+    expectDiag(rig.fs, FsReason::None, FsTarget::ExternalFlash);
+}
+
+// uses-cert: stamp GOLD 1FD7-D855-418D-1EFB
+TEST(FsBlankFormat, APartWithContentIsLeftAlone)
+{
+    Rig rig;
+    leaveMissing(rig);
+    expectNoOwnFormat(rig);
+    expectDiag(rig.fs, FsReason::MountFailed, FsTarget::ExternalFlash);
+}
+
+// uses-cert: stamp GOLD F13A-E516-EC11-0246
+TEST(FsBlankFormat, APartThatCannotBeReadIsLeftAlone)
+{
+    Rig rig;
+    leaveBlank(rig);
+    rig.volume.look.result = std::unexpected{PlatformError::Driver};
+    expectNoOwnFormat(rig);
+}
+
+// uses-cert: stamp GOLD B353-5976-EAE8-34A8
+TEST(FsBlankFormat, DoesNotEvenLookWithoutAMissingVolume)
+{
+    for (const U3Probe& probe :
+         {U3Probe::failed(), readOf(storage_test::kHighAnswer),
+          readOf(storage_test::kStrangerAnswer),
+          readOf(storage_test::kGd25q128Answer)}) {
+        Rig rig;
+        rig.volume.look.result = storage::FsContent::Blank;
+        static_cast<void>(rig.fs.mountFor(probe));
+        expectNoOwnFormat(rig);
+        EXPECT_TRUE(rig.volume.look.seen.empty());
+    }
+}
+
+// uses-cert: stamp GOLD 10E2-64FC-30BB-2E20
+TEST(FsBlankFormat, IsNotTriedASecondTime)
+{
+    Rig rig;
+    leaveBlank(rig);
+    rig.volume.formatResult = std::unexpected{PlatformError::Driver};
+    EXPECT_FALSE(rig.fs.formatBlank());
+    expectDiag(rig.fs, FsReason::FormatFailed, FsTarget::ExternalFlash);
+    expectNoOwnFormat(rig);
+    leaveMissing(rig);
+    expectNoOwnFormat(rig);
 }
 
 // uses-cert: stamp GOLD D1FC-1EB0-A737-E799
