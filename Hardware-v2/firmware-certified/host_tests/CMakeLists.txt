@@ -1520,3 +1520,15 @@ add_test(NAME sync_policy_tests COMMAND sync_policy_tests)
 add_executable(time_sync_tests services/time_sync_tests.cpp)
 target_link_libraries(time_sync_tests PRIVATE svc_clock GTest::gtest_main)
 add_test(NAME time_sync_tests COMMAND time_sync_tests)
+
+add_library(svc_clock_shell
+  ../components/services_shell/src/sntp_time_source.cpp)
+target_include_directories(svc_clock_shell PUBLIC
+  ../components/services_shell/include)
+target_link_libraries(svc_clock_shell PUBLIC svc_clock boot_core)
+
+add_executable(sntp_time_source_tests
+  services_shell/sntp_time_source_tests.cpp)
+target_link_libraries(sntp_time_source_tests PRIVATE svc_clock_shell
+  GTest::gtest_main)
+add_test(NAME sntp_time_source_tests COMMAND sntp_time_source_tests)
