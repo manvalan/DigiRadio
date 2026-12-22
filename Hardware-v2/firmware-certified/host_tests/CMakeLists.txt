@@ -317,7 +317,8 @@ add_library(boot_shell_logic
   ../components/boot_shell/src/health_bridge.cpp
   ../components/boot_shell/src/network_stack.cpp
   ../components/boot_shell/src/deferred_restart.cpp
-  ../components/boot_shell/src/station_mode.cpp)
+  ../components/boot_shell/src/station_mode.cpp
+  ../components/boot_shell/src/nvs_board_ap_secret.cpp)
 target_include_directories(boot_shell_logic PUBLIC
   ../components/boot_shell/include)
 target_link_libraries(boot_shell_logic PUBLIC boot_core)
@@ -406,6 +407,12 @@ add_executable(station_mode_tests boot_shell/station_mode_tests.cpp)
 target_link_libraries(station_mode_tests PRIVATE boot_shell_logic
   GTest::gtest_main)
 add_test(NAME station_mode_tests COMMAND station_mode_tests)
+
+add_executable(nvs_board_ap_secret_tests
+  boot_shell/nvs_board_ap_secret_tests.cpp)
+target_link_libraries(nvs_board_ap_secret_tests PRIVATE boot_shell_fakes
+  GTest::gtest_main)
+add_test(NAME nvs_board_ap_secret_tests COMMAND nvs_board_ap_secret_tests)
 
 add_executable(http_server_tests boot_shell/http_server_tests.cpp)
 target_link_libraries(http_server_tests PRIVATE boot_shell_fakes

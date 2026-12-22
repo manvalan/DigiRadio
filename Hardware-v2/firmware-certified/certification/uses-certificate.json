@@ -22,13 +22,13 @@
   "level": "gold",
   "summary": {
     "module": {
-      "gold": 2301
+      "gold": 2306
     },
     "class": {
-      "gold": 2396
+      "gold": 2401
     },
     "function": {
-      "gold": 9398
+      "gold": 9416
     }
   },
   "failures": {},
@@ -12946,6 +12946,58 @@
           "level": "gold",
           "certified": true,
           "stamp": "3210-ED2E-FDA3-58C6",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/boot_core/include/boot/board_ap_secret.hpp",
+      "path": "components/boot_core/include/boot/board_ap_secret.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        31
+      ],
+      "sha256": "a2956c34f4fac28f37eb407a3efb3ef8a5682a0c23e3c05a4afec88535252a69",
+      "metrics": {
+        "length_lines": 29,
+        "max_line_width": 76,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "05A9-CD42-34A2-7B46",
+      "children": [
+        {
+          "kind": "class",
+          "name": "boot::IBoardApSecret",
+          "path": "components/boot_core/include/boot/board_ap_secret.hpp",
+          "language": "cpp",
+          "lines": [
+            19,
+            29
+          ],
+          "sha256": "fcd87b6462bb596cca50734173398971dcbef7718db59a508a11c95d0cb13d83",
+          "metrics": {
+            "field_count": 0,
+            "method_count": 2,
+            "length_lines": 11,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "F769-8803-9678-C2A7",
           "children": []
         }
       ]
@@ -32719,6 +32771,58 @@
     },
     {
       "kind": "module",
+      "name": "components/boot_shell/include/boot_shell/nvs_board_ap_secret.hpp",
+      "path": "components/boot_shell/include/boot_shell/nvs_board_ap_secret.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        30
+      ],
+      "sha256": "ce8cf514afd4b3dc87b239382506af282cbc97154dee6231361b93acc8d876f0",
+      "metrics": {
+        "length_lines": 28,
+        "max_line_width": 73,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "72B9-BA94-0810-0EE4",
+      "children": [
+        {
+          "kind": "class",
+          "name": "boot_shell::NvsBoardApSecret",
+          "path": "components/boot_shell/include/boot_shell/nvs_board_ap_secret.hpp",
+          "language": "cpp",
+          "lines": [
+            17,
+            28
+          ],
+          "sha256": "6a5bfa23bdf959a171e7f254132bba5fcd277eb474f8f783e0deaf584c22dba4",
+          "metrics": {
+            "field_count": 1,
+            "method_count": 2,
+            "length_lines": 12,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 4
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "5787-22AB-BE0D-2794",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "components/boot_shell/include/boot_shell/nvs_namespaces.hpp",
       "path": "components/boot_shell/include/boot_shell/nvs_namespaces.hpp",
       "language": "cpp",
@@ -32965,8 +33069,8 @@
       "path": "components/boot_shell/include/boot_shell/passphrase_failure.hpp",
       "language": "cpp",
       "lines": [
-        1,
-        13
+        2,
+        14
       ],
       "sha256": "4fc630b7c6fe1594f7df11a11277b08ccf8eae71bac641d5662818cb1a11741d",
       "metrics": {
@@ -33302,11 +33406,11 @@
       "language": "cpp",
       "lines": [
         2,
-        68
+        80
       ],
-      "sha256": "8e628222b9f2f86c3b0542bd7ee41c180dfa45c68e622c221071f84ce3daa50f",
+      "sha256": "e2d0f35f1a56004b6da02c0d30bffacd733f6457b8cfd551e447ec53c4e55d39",
       "metrics": {
-        "length_lines": 67,
+        "length_lines": 79,
         "max_line_width": 77,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -33317,7 +33421,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "520D-3C5F-994D-40F2",
+      "stamp": "819D-C77E-5560-D621",
       "children": []
     },
     {
@@ -33496,6 +33600,141 @@
           "certified": true,
           "stamp": "724E-9AB3-B983-5818",
           "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/boot_shell/include/boot_shell/wiped_text.hpp",
+      "path": "components/boot_shell/include/boot_shell/wiped_text.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        42
+      ],
+      "sha256": "e2a37e28a7ab25d4d676a60f9bc60de8b98d9eed2ad700b155f8bf1ce486f07e",
+      "metrics": {
+        "length_lines": 38,
+        "max_line_width": 75,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "8797-65A1-9AEE-78D0",
+      "children": [
+        {
+          "kind": "class",
+          "name": "boot_shell::WipedText",
+          "path": "components/boot_shell/include/boot_shell/wiped_text.hpp",
+          "language": "cpp",
+          "lines": [
+            15,
+            40
+          ],
+          "sha256": "5dc87ab90df41c1266ee37940af6a475beeace8ffeb1e43a982f8eb151e89aa3",
+          "metrics": {
+            "field_count": 1,
+            "method_count": 5,
+            "length_lines": 24,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 1,
+            "weighted_complexity": 2
+          },
+          "violations": [
+            {
+              "rule_id": "CC-015",
+              "severity": "info",
+              "title": "Public members of a class are documented",
+              "metric": "undocumented_public_members",
+              "value": 1,
+              "threshold": 0,
+              "operator": "==",
+              "line": 15,
+              "suppressed": false
+            }
+          ],
+          "score": 98,
+          "level": "gold",
+          "certified": true,
+          "stamp": "6563-D7F9-352E-1579",
+          "children": [
+            {
+              "kind": "function",
+              "name": "boot_shell::WipedText::~WipedText",
+              "path": "components/boot_shell/include/boot_shell/wiped_text.hpp",
+              "language": "cpp",
+              "lines": [
+                28,
+                32
+              ],
+              "sha256": "a2034a15746c41cdf14b3c35ba4979db8ba55b0e63fd2982f35b7681f0b0c581",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 5,
+                "max_line_width": 75,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "2E4C-1C27-E048-72F2",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "boot_shell::WipedText::room",
+              "path": "components/boot_shell/include/boot_shell/wiped_text.hpp",
+              "language": "cpp",
+              "lines": [
+                36,
+                36
+              ],
+              "sha256": "aac99904c08e8e3ecc7288439bbf9be2f570ff01ca082552c0e4366b732f2425",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 1,
+                "max_line_width": 68,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "B2A9-919E-78BC-9F87",
+              "children": []
+            }
+          ]
         }
       ]
     },
@@ -40684,6 +40923,158 @@
     },
     {
       "kind": "module",
+      "name": "components/boot_shell/src/nvs_board_ap_secret.cpp",
+      "path": "components/boot_shell/src/nvs_board_ap_secret.cpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        59
+      ],
+      "sha256": "304f0709eebd3c97104367780b2f02d9cb6ea7a5d899d1daa92d997e1887e021",
+      "metrics": {
+        "length_lines": 55,
+        "max_line_width": 78,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "A71D-73F5-EEA4-E04C",
+      "children": [
+        {
+          "kind": "function",
+          "name": "boot_shell::checked",
+          "path": "components/boot_shell/src/nvs_board_ap_secret.cpp",
+          "language": "cpp",
+          "lines": [
+            25,
+            33
+          ],
+          "sha256": "4f89fcdcd1d85bdaf922f3434f53b4f86e7c6c433b8589b76db62e4dafd35335",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 1,
+            "length_lines": 9,
+            "max_line_width": 78,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 2,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "C1C7-D6AB-4F38-7911",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "boot_shell::NvsBoardApSecret",
+          "path": "components/boot_shell/src/nvs_board_ap_secret.cpp",
+          "language": "cpp",
+          "lines": [
+            38,
+            57
+          ],
+          "sha256": "3b206a1de0d4b93770cb670d4c463e3af9535d2ea14c2fe049feadf4db7e9de9",
+          "metrics": {
+            "length_lines": 19
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "38F3-3B05-B907-D627",
+          "children": [
+            {
+              "kind": "function",
+              "name": "boot_shell::NvsBoardApSecret::NvsBoardApSecret",
+              "path": "components/boot_shell/src/nvs_board_ap_secret.cpp",
+              "language": "cpp",
+              "lines": [
+                38,
+                38
+              ],
+              "sha256": "7a2ecf2c418eeff3e3b57eed37ffcf3023060b65626d5e6439c1b488e9892803",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 1,
+                "max_line_width": 75,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "B534-1A95-95BC-18F3",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "boot_shell::NvsBoardApSecret::read",
+              "path": "components/boot_shell/src/nvs_board_ap_secret.cpp",
+              "language": "cpp",
+              "lines": [
+                42,
+                57
+              ],
+              "sha256": "03c24cd66100ee0d0223ad58d42d1a1944b778896ae5c86fec7097423263ea21",
+              "metrics": {
+                "cyclomatic_complexity": 3,
+                "parameter_count": 0,
+                "length_lines": 16,
+                "max_line_width": 75,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 3,
+                "boolean_parameters": 0,
+                "activated_objects": 5,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "CCCA-EECC-D39E-41EB",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "components/boot_shell/src/nvs_read_only_session.cpp",
       "path": "components/boot_shell/src/nvs_read_only_session.cpp",
       "language": "cpp",
@@ -41512,8 +41903,8 @@
       "path": "components/boot_shell/src/passphrase_failure.cpp",
       "language": "cpp",
       "lines": [
-        1,
-        21
+        2,
+        23
       ],
       "sha256": "a183a2f9d223152c78d2b19449a13bcf4bd7aadd5fd4cf29c715ad75afd62f6d",
       "metrics": {
@@ -41536,8 +41927,8 @@
           "path": "components/boot_shell/src/passphrase_failure.cpp",
           "language": "cpp",
           "lines": [
-            10,
-            19
+            12,
+            21
           ],
           "sha256": "4e70e17c45636162509982a8d3525b3e8973bf350d3788ea20450dfbfb403e3c",
           "metrics": {
@@ -271101,6 +271492,514 @@
     },
     {
       "kind": "module",
+      "name": "host_tests/boot_shell/nvs_board_ap_secret_tests.cpp",
+      "path": "host_tests/boot_shell/nvs_board_ap_secret_tests.cpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        146
+      ],
+      "sha256": "df4dd18c782e614fd535da6b08602fdcae7d6e38431be98cee4765cf8ef262fc",
+      "metrics": {
+        "length_lines": 131,
+        "max_line_width": 75,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "BD7E-518F-A1DD-CDF5",
+      "children": [
+        {
+          "kind": "class",
+          "name": "BoardApSecretFixture",
+          "path": "host_tests/boot_shell/nvs_board_ap_secret_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            30,
+            58
+          ],
+          "sha256": "7435bc4f2e217a1ba64ef7a852ecaf06a73069521e46f9d6f9e7ee3094f46ce5",
+          "metrics": {
+            "field_count": 2,
+            "method_count": 3,
+            "length_lines": 26,
+            "has_docstring": true,
+            "is_public": false,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 3
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "93CD-7676-A515-1AC4",
+          "children": [
+            {
+              "kind": "function",
+              "name": "BoardApSecretFixture::store",
+              "path": "host_tests/boot_shell/nvs_board_ap_secret_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                33,
+                37
+              ],
+              "sha256": "5035331b401f1866e103dd8d29e29ccceb577815d8262ac0a375bc7f4c98dd75",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 5,
+                "max_line_width": 75,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "CE1C-4EDB-C467-DDCE",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "BoardApSecretFixture::expectRefusal",
+              "path": "host_tests/boot_shell/nvs_board_ap_secret_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                40,
+                45
+              ],
+              "sha256": "5a1104240245c793e97beb8a804ace87dbbfe86d722eaefebb85759bfbd4f3e1",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 6,
+                "max_line_width": 43,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 3,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "077B-225A-7952-A622",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "BoardApSecretFixture::expectWhole",
+              "path": "host_tests/boot_shell/nvs_board_ap_secret_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                48,
+                54
+              ],
+              "sha256": "6e770eb983e6162a32e2b2534b2e9e61357892adef914fe78aec7758c502f57f",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 7,
+                "max_line_width": 46,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 3,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "2F8A-F004-9EDF-2CC0",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "function",
+          "name": "TEST_F(BoardApSecretFixture,TheShortestPassphraseIsReadWhole)",
+          "path": "host_tests/boot_shell/nvs_board_ap_secret_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            63,
+            66
+          ],
+          "sha256": "456c622a78c2b31e0e314b5225390b3c34f31c8028559ada6cd929f3de05591b",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 4,
+            "max_line_width": 65,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "F8B1-6421-7E40-97FC",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST_F(BoardApSecretFixture,TheLongestPassphraseIsReadWhole)",
+          "path": "host_tests/boot_shell/nvs_board_ap_secret_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            69,
+            72
+          ],
+          "sha256": "14444f1505b762f2cff8404f8b54981ef1031503885f61f9884942a2ec1d540f",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 4,
+            "max_line_width": 65,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "CE31-19F0-31E2-E614",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST_F(BoardApSecretFixture,AMissingKeyIsAMissingPassphrase)",
+          "path": "host_tests/boot_shell/nvs_board_ap_secret_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            75,
+            78
+          ],
+          "sha256": "d7a55324ed138c37b6e06a7d55dd713cdd84093aa1940463c2775f5300570240",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 4,
+            "max_line_width": 61,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "A8F0-E727-933C-7545",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST_F(BoardApSecretFixture,AMissingNamespaceIsAMissingPassphrase)",
+          "path": "host_tests/boot_shell/nvs_board_ap_secret_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            82,
+            87
+          ],
+          "sha256": "6ed593b7c5e411c06ccdc80a4147953b323bea46b1b3d44c9009874fa043291b",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 6,
+            "max_line_width": 67,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "6963-ACB3-FE1D-CCF5",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST_F(BoardApSecretFixture,AShortPassphraseIsRefused)",
+          "path": "host_tests/boot_shell/nvs_board_ap_secret_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            90,
+            95
+          ],
+          "sha256": "19264e5cd8999bd967d573bf443eb4d7aa5a10b83c9a6f3d0d3c656d9347b650",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 6,
+            "max_line_width": 63,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "6670-C97A-E33E-CA30",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST_F(BoardApSecretFixture,AnOverlongPassphraseIsRefused)",
+          "path": "host_tests/boot_shell/nvs_board_ap_secret_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            98,
+            103
+          ],
+          "sha256": "cbbce8b1fd3662a5c1e73905734efdf2e8b6876927dc136fc55350b388422df9",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 6,
+            "max_line_width": 63,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "5387-627B-1D9C-5049",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST_F(BoardApSecretFixture,AnUnopenableNamespaceIsUnavailable)",
+          "path": "host_tests/boot_shell/nvs_board_ap_secret_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            106,
+            111
+          ],
+          "sha256": "fe23e73b718610dc23514981a4a55f89e9610b9d691d5d08e975743230a8df5a",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 6,
+            "max_line_width": 64,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "4193-F191-B8E5-B107",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST_F(BoardApSecretFixture,AnUnreadableValueIsUnavailable)",
+          "path": "host_tests/boot_shell/nvs_board_ap_secret_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            114,
+            119
+          ],
+          "sha256": "a514fa0f1491314a2ac4c538f72fdd00a0fd9144b3726bbe1d2a9a86b4faeae3",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 6,
+            "max_line_width": 62,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "B910-8E34-E4F3-7568",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST_F(BoardApSecretFixture,ReadOpensItsNamespaceReadOnlyAndClosesIt)",
+          "path": "host_tests/boot_shell/nvs_board_ap_secret_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            122,
+            133
+          ],
+          "sha256": "7cfaeedb5780c008a67080fbb0073d6f4d8c8544f8d7f6b625871b7620437dec",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 12,
+            "max_line_width": 70,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "61F4-3E63-89E2-8818",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST",
+          "path": "host_tests/boot_shell/nvs_board_ap_secret_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            136,
+            146
+          ],
+          "sha256": "7eee02ff9b329e03c1d720eee24e3404aed621d33fc0629624066fd0d3d59744",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 11,
+            "max_line_width": 70,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "7301-225D-0E3A-E747",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "host_tests/boot_shell/nvs_reset_history_tests.cpp",
       "path": "host_tests/boot_shell/nvs_reset_history_tests.cpp",
       "language": "cpp",
@@ -451348,5 +452247,5 @@
       ]
     }
   ],
-  "certificate_id": "E863-7607-A35E-141E"
+  "certificate_id": "A7BA-873D-43FC-41C4"
 }
