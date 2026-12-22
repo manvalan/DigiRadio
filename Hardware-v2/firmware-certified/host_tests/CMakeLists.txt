@@ -2320,3 +2320,8 @@ add_test(NAME profile_shell_tests COMMAND profile_shell_tests)
 add_executable(json_writer_tests boot_core/json_writer_tests.cpp)
 target_link_libraries(json_writer_tests PRIVATE boot_core GTest::gtest_main)
 add_test(NAME json_writer_tests COMMAND json_writer_tests)
+
+add_executable(confirm_race_tests boot_core/confirm_race_tests.cpp)
+target_link_libraries(confirm_race_tests
+  PRIVATE boot_core GTest::gtest_main Threads::Threads)
+add_test(NAME confirm_race_tests COMMAND confirm_race_tests)

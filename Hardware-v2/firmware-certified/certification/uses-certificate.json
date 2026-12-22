@@ -22,13 +22,13 @@
   "level": "gold",
   "summary": {
     "module": {
-      "gold": 1744
+      "gold": 1745
     },
     "class": {
-      "gold": 1763
+      "gold": 1765
     },
     "function": {
-      "gold": 7262
+      "gold": 7272
     }
   },
   "failures": {},
@@ -174713,6 +174713,436 @@
     },
     {
       "kind": "module",
+      "name": "host_tests/boot_core/confirm_race_tests.cpp",
+      "path": "host_tests/boot_core/confirm_race_tests.cpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        160
+      ],
+      "sha256": "b762ad1d84a8a75a632dbd0d99febf12879b37cadcf63ce106e21d8e29de2cff",
+      "metrics": {
+        "length_lines": 147,
+        "max_line_width": 78,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "36F6-3E63-68EB-9E07",
+      "children": [
+        {
+          "kind": "class",
+          "name": "SlowControl",
+          "path": "host_tests/boot_core/confirm_race_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            30,
+            70
+          ],
+          "sha256": "588bfcb2b734c13af8e5b6b9c243df242d7a517ce4fae7b49c58af40b51b7641",
+          "metrics": {
+            "field_count": 4,
+            "method_count": 4,
+            "length_lines": 37,
+            "has_docstring": true,
+            "is_public": false,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 6
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "2BCC-4B51-1491-255A",
+          "children": [
+            {
+              "kind": "function",
+              "name": "SlowControl::SlowControl",
+              "path": "host_tests/boot_core/confirm_race_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                34,
+                40
+              ],
+              "sha256": "637db4a89814420ff9a25d537b0b6092b421f06207f254fdd5c25f01d12849e2",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 3,
+                "length_lines": 7,
+                "max_line_width": 73,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 3,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "7827-375D-FE40-11BA",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "SlowControl::confirmRunning",
+              "path": "host_tests/boot_core/confirm_race_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                44,
+                55
+              ],
+              "sha256": "1558beae41eb136b476e7a0ef78342bafe9948b766cb567138c38bb67d6d8a26",
+              "metrics": {
+                "cyclomatic_complexity": 3,
+                "parameter_count": 0,
+                "length_lines": 12,
+                "max_line_width": 74,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 6,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "88E0-4DE6-14A2-A2C8",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "SlowControl::confirms",
+              "path": "host_tests/boot_core/confirm_race_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                59,
+                59
+              ],
+              "sha256": "9786a803eead56e2a8201ecf7bd76821dae395bb16ff9c246266f4e651e3090c",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 1,
+                "max_line_width": 77,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "1ADB-F12F-38BD-288A",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "SlowControl::broken",
+              "path": "host_tests/boot_core/confirm_race_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                63,
+                63
+              ],
+              "sha256": "3a5acb40638db86f31e5d9872e9293feea1bd17ee76d28537305a8c176755feb",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 1,
+                "max_line_width": 73,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "CBAD-4561-023B-CAB2",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "RacedBoard",
+          "path": "host_tests/boot_core/confirm_race_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            74,
+            146
+          ],
+          "sha256": "8776956dfb64210781d53cae6e4cbde3c6538761aadd9748be986ecbc935912c",
+          "metrics": {
+            "field_count": 7,
+            "method_count": 5,
+            "length_lines": 68,
+            "has_docstring": true,
+            "is_public": false,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 8
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "7AA9-D790-AC2A-31E5",
+          "children": [
+            {
+              "kind": "function",
+              "name": "RacedBoard::RacedBoard",
+              "path": "host_tests/boot_core/confirm_race_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                78,
+                89
+              ],
+              "sha256": "ddd974f33a20ceb0f4b7f6c255e65bfe796bb8034d8f1568d1fc2925f540abee",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 12,
+                "max_line_width": 78,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 4,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "177D-0BAB-FF8F-C62A",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "RacedBoard::race",
+              "path": "host_tests/boot_core/confirm_race_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                93,
+                100
+              ],
+              "sha256": "067292b5c2454f09854f9dfb74c812d3c43bb8a55921c36b8c2622904d270196",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 0,
+                "length_lines": 8,
+                "max_line_width": 78,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 3,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "6330-E3C8-CE8D-0EB1",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "RacedBoard::broken",
+              "path": "host_tests/boot_core/confirm_race_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                104,
+                107
+              ],
+              "sha256": "12117b22147450612b04f3ef1733a8d91eb88cf02caeeedc400d89b032bb7a9d",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 4,
+                "max_line_width": 53,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "5EA1-DBFD-1A8E-9DC5",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "RacedBoard::alternate",
+              "path": "host_tests/boot_core/confirm_race_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                112,
+                123
+              ],
+              "sha256": "71465f40c451eb1929121c87c903bfce220109004438c4b5c2bfa480bda0ae2c",
+              "metrics": {
+                "cyclomatic_complexity": 3,
+                "parameter_count": 1,
+                "length_lines": 12,
+                "max_line_width": 69,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 2,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 4,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "2E9A-D094-A6A0-735F",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "RacedBoard::post",
+              "path": "host_tests/boot_core/confirm_race_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                127,
+                134
+              ],
+              "sha256": "6bdca844ded948feb1666b6413211a047266ece7955c4698cf1b02d70d3bb2ed",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 2,
+                "length_lines": 8,
+                "max_line_width": 71,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "1D76-79D8-A6AA-2183",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "function",
+          "name": "TEST",
+          "path": "host_tests/boot_core/confirm_race_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            153,
+            160
+          ],
+          "sha256": "215c4b14c2233ed84a61c171f7c69d51c69e4166821a0939b8f4db7937239fc3",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 2,
+            "length_lines": 8,
+            "max_line_width": 74,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "76C1-876D-6E36-CC52",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "host_tests/boot_core/confirm_section_tests.cpp",
       "path": "host_tests/boot_core/confirm_section_tests.cpp",
       "language": "cpp",
@@ -194100,11 +194530,11 @@
       "language": "cpp",
       "lines": [
         2,
-        115
+        126
       ],
-      "sha256": "d2bbc6a3c888b256f96ef1f8cd8b633817da3aa3354aa6d525459bd90eebb698",
+      "sha256": "ced50c74474fa3a5572cf1d420ec0d15f7d8ee1fa0b0236d22bf77a9d8ef522f",
       "metrics": {
-        "length_lines": 114,
+        "length_lines": 125,
         "max_line_width": 78,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -194115,7 +194545,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "3470-C7F1-C843-9191",
+      "stamp": "4D2A-D7DA-6E6A-6C34",
       "children": []
     },
     {
@@ -344877,5 +345307,5 @@
       ]
     }
   ],
-  "certificate_id": "580E-A20B-E0AB-839B"
+  "certificate_id": "B117-32F8-D0F9-1DF5"
 }
