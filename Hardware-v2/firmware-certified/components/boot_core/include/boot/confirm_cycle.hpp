@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 67D0-EA3E-F470-8EFB
+// uses-cert: stamp-file GOLD BF47-A188-A764-1441
 /// @file
 /// Cycle that asks the confirm policy about the running image and acts on it.
 #pragma once
@@ -14,6 +14,7 @@
 #include "boot/health_snapshot.hpp"
 #include "boot/health_source.hpp"
 #include "boot/self_test_source.hpp"
+#include "core/point.hpp"
 
 namespace boot {
 
@@ -33,28 +34,29 @@ struct ConfirmSources {
 /// Decides once per period whether the running image is confirmed or
 /// rejected. Once it has confirmed or rejected, it does nothing more: a fault
 /// after confirmation is left to the watchdog and to the boot guard.
-// uses-cert: stamp GOLD 36C0-524B-4D0B-596E
+// uses-cert: stamp GOLD 3718-024B-8B39-C046
 class ConfirmCycle {
 public:
     /// Binds the cycle to its sources and to the stability window.
     ConfirmCycle(ConfirmSources sources,
-                 std::uint32_t stabilityWindowMs) noexcept;
+                 core::Delay<core::ms> stabilityWindow) noexcept;
 
     /// Re-runs the self-test checks, then runs one decision at the given
-    /// uptime. A failed command is returned and retried on the next step.
-    [[nodiscard]] std::expected<void, BootError> step(std::uint32_t nowMs);
+    /// instant. A failed command is returned and retried on the next step.
+    [[nodiscard]] std::expected<void, BootError> step(
+        core::Instant<core::ms> now);
 
 private:
-    void recheckIfDue(std::uint32_t nowMs);
-    [[nodiscard]] HealthSnapshot snapshotAt(std::uint32_t nowMs) const;
+    void recheckIfDue(core::Instant<core::ms> now);
+    [[nodiscard]] HealthSnapshot snapshotAt(core::Instant<core::ms> now) const;
     [[nodiscard]] std::expected<void, BootError> confirm();
     [[nodiscard]] std::expected<void, BootError> reject();
 
     ConfirmSources sources_;
     BootConfirmPolicy policy_;
     bool settled_ = false;
-    /// Uptime of the last recheck; empty until the first one.
-    std::optional<std::uint32_t> lastRecheckMs_;
+    /// Instant of the last recheck; empty until the first one.
+    std::optional<core::Instant<core::ms>> lastRecheck_;
 };
 
 }  // namespace boot

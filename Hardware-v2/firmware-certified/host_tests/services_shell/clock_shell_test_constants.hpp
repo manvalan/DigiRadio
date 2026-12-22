@@ -1,10 +1,13 @@
-// uses-cert: stamp-file GOLD FC3B-E058-AB71-10B4
+// uses-cert: stamp-file GOLD DB6A-2E87-1C54-CFE5
 /// @file
 /// Values used by the tests of the shell of the clock.
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include <string_view>
+
+#include "boot/health_group_constants.hpp"
 
 namespace svc_shell_test {
 
@@ -17,9 +20,12 @@ constexpr std::int64_t kReadAtMs = 5000;
 /// 2099-12-31 23:59:59 UTC, the last second the radio accepts.
 constexpr std::int64_t kLastUtcSecond = 4102444799;
 
-/// Bytes the value of the part "clock" may take: its share of 70 bytes less
-/// the quoted name and the colon.
-constexpr std::size_t kClockPartValueBytes = 62;
+/// The member of the part "clock" ahead of its value: quoted name and colon.
+constexpr std::string_view kClockMember = R"("clock":)";
+
+/// Bytes the value of the part may take: its boot quota less that member.
+constexpr std::size_t kClockPartValueBytes =
+    boot::kClockPartBytes - kClockMember.size();
 
 /// An age and a count of invalid times beyond what the card shows.
 constexpr std::int64_t kHugeAgeSeconds = 100000000;

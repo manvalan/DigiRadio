@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6C58-65B7-621B-5C56
+// uses-cert: stamp-file GOLD 6F69-1548-9939-BAB8
 /// @file
 /// Host tests of the choice of the OTA slot that receives a new image.
 
@@ -20,7 +20,7 @@ using boot::RefusalReason;
 using boot::RunningState;
 using boot::SlotContent;
 using boot::SlotInfo;
-using Outcome = std::expected<std::uint8_t, RefusalReason>;
+using Outcome = std::expected<core::SlotIndex, RefusalReason>;
 using SlotPair = std::pair<SlotInfo, SlotInfo>;
 
 /// Index of the first OTA slot.
@@ -28,6 +28,14 @@ constexpr std::uint8_t kFirstSlot = 0;
 
 /// Index of the second OTA slot.
 constexpr std::uint8_t kSecondSlot = 1;
+
+/// The first slot as the outcome of a choice.
+constexpr auto kFirstTarget =
+    core::SlotIndex::fixed(boot::SlotNumber{kFirstSlot});
+
+/// The second slot as the outcome of a choice.
+constexpr auto kSecondTarget =
+    core::SlotIndex::fixed(boot::SlotNumber{kSecondSlot});
 
 /// One row of the decision table: which slot runs, what each slot holds,
 /// and the outcome the selector must give.
@@ -61,8 +69,8 @@ const Case kDecisionTable[] = {
      refusedWith(RefusalReason::NoSafeSlotReachable)},
     {kFirstSlot, SlotContent::Production, SlotContent::Safe,
      refusedWith(RefusalReason::NoWritableSlot)},
-    {kFirstSlot, SlotContent::Safe, SlotContent::Empty, kSecondSlot},
-    {kFirstSlot, SlotContent::Safe, SlotContent::Production, kSecondSlot},
+    {kFirstSlot, SlotContent::Safe, SlotContent::Empty, kSecondTarget},
+    {kFirstSlot, SlotContent::Safe, SlotContent::Production, kSecondTarget},
     {kFirstSlot, SlotContent::Safe, SlotContent::Safe,
      refusedWith(RefusalReason::NoWritableSlot)},
     {kSecondSlot, SlotContent::Empty, SlotContent::Empty,
@@ -77,17 +85,17 @@ const Case kDecisionTable[] = {
      refusedWith(RefusalReason::NoSafeSlotReachable)},
     {kSecondSlot, SlotContent::Production, SlotContent::Safe,
      refusedWith(RefusalReason::NoWritableSlot)},
-    {kSecondSlot, SlotContent::Safe, SlotContent::Empty, kFirstSlot},
-    {kSecondSlot, SlotContent::Safe, SlotContent::Production, kFirstSlot},
+    {kSecondSlot, SlotContent::Safe, SlotContent::Empty, kFirstTarget},
+    {kSecondSlot, SlotContent::Safe, SlotContent::Production, kFirstTarget},
     {kSecondSlot, SlotContent::Safe, SlotContent::Safe,
      refusedWith(RefusalReason::NoWritableSlot)},
 };
 
 /// Builds a slot description, failing the test if the index is invalid.
-// uses-cert: stamp GOLD 086D-8CB3-B4D7-1F85
+// uses-cert: stamp GOLD 0DED-70E1-ACB4-3634
 SlotInfo makeSlot(std::uint8_t index, SlotContent content, RunningState state)
 {
-    auto made = SlotInfo::create(index, content, state);
+    auto made = SlotInfo::create(boot::SlotNumber{index}, content, state);
     EXPECT_TRUE(made.has_value());
     return made.value();
 }

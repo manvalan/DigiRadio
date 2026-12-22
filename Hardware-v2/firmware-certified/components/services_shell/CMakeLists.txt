@@ -1,9 +1,9 @@
 # Shell of the services (chapter 10): the adapters of their ports to the
 # board.
 idf_component_register(SRCS "src/nvs_services_store.cpp"
-                            "src/locked_playback_memory.cpp"
                             "src/nvs_legacy_stations.cpp"
                             "src/station_reloader.cpp"
+                            "src/locked_playback_memory.cpp"
                             "src/sntp_time_source.cpp"
                             "src/sntp_delivery.cpp"
                             "src/ntp_server_name.cpp"
@@ -13,5 +13,5 @@ idf_component_register(SRCS "src/nvs_services_store.cpp"
                             "src/dab_time_source.cpp"
                             "src/clock_periodic.cpp"
                        INCLUDE_DIRS "include"
-                       REQUIRES services boot_core boot_shell core radio_core
+                       REQUIRES services core boot_core boot_shell radio_core
                        PRIV_REQUIRES esp_netif lwip)

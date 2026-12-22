@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FC27-9457-5351-D6BC
+// uses-cert: stamp-file GOLD 0798-10A5-2EA4-8BF5
 /// @file
 /// What the app needs to recognise the radio: its identifier, the running
 /// image and the chips that have started.
@@ -73,8 +73,8 @@ public:
 };
 
 /// The serial number of the legacy firmware: the six bytes of the EUI-64
-/// read at address 0xFA, as 12 upper-case hexadecimal digits. A blank
-/// memory is shown as it was read; "unknown" when it was not read.
+/// read at address 0xFA, as 12 upper-case hexadecimal digits; "unknown"
+/// when it was not read or is blank (every byte erased or zero).
 [[nodiscard]] std::string serialNumberText(const std::optional<Eui64> &eui64);
 
 /// The whole EUI-64 as 16 upper-case hexadecimal digits, empty when it was

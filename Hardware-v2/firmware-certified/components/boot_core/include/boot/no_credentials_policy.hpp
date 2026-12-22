@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2EB1-C8E8-3006-455C
+// uses-cert: stamp-file GOLD 75C9-0B13-35E4-5F66
 /// @file
 /// What a board without Wi-Fi credentials does. It never opens an access
 /// point: the other way in is the maintenance BLE, and with neither the board
@@ -9,6 +9,7 @@
 
 #include "boot/ble_status.hpp"
 #include "boot/credential_presence.hpp"
+#include "core/point.hpp"
 
 namespace boot {
 
@@ -23,21 +24,21 @@ enum class NoCredentialsVerdict : std::uint8_t {
 /// Goes to safe when the credentials are missing, the BLE offers no way in
 /// and the delay since the start has passed. While the BLE has not been
 /// checked yet it waits. Once GoToSafe, it stays so.
-// uses-cert: stamp GOLD 3A26-6F49-EC85-2975
+// uses-cert: stamp GOLD 4DAE-B536-7288-6BAC
 class NoCredentialsPolicy {
 public:
-    /// Counts the delay from the given uptime.
-    explicit NoCredentialsPolicy(std::uint32_t startMs) noexcept;
+    /// Counts the delay from the given instant.
+    explicit NoCredentialsPolicy(core::Instant<core::ms> start) noexcept;
 
-    /// Takes in what the board shows at the given uptime.
+    /// Takes in what the board shows at the given instant.
     void observe(CredentialPresence presence, BleStatus ble,
-                 std::uint32_t nowMs) noexcept;
+                 core::Instant<core::ms> now) noexcept;
 
     /// The decision reached so far.
     [[nodiscard]] NoCredentialsVerdict verdict() const noexcept;
 
 private:
-    std::uint32_t startMs_;
+    core::Instant<core::ms> start_;
     NoCredentialsVerdict verdict_ = NoCredentialsVerdict::Stay;
 };
 
