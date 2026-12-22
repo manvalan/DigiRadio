@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 37DE-315B-BCA4-89D1
+// uses-cert: stamp-file GOLD 468D-B91B-4380-438D
 /// @file
 /// Driver of the BQ25896 charger: safe charge configuration and status.
 #pragma once
@@ -9,6 +9,7 @@
 #include "platform/platform_error.hpp"
 #include "power/charge_limit.hpp"
 #include "power/charger_status.hpp"
+#include "power/field_write.hpp"
 
 namespace power {
 
@@ -24,7 +25,7 @@ struct StartupReport {
 /// The BQ25896 on the board bus. A bus failure keeps its own error; a
 /// register that does not read back as written fails with Driver, because
 /// the chip did not do what the driver asked.
-// uses-cert: stamp GOLD AFDD-8F7C-959B-23D5
+// uses-cert: stamp GOLD 99B9-A3EA-71E0-5362
 class Bq25896 {
 public:
     /// Uses the bus without talking to the charger yet.
@@ -45,17 +46,6 @@ public:
     [[nodiscard]] platform::PlatformResult<ChargerStatus> status();
 
 private:
-    /// New content of one field of a register.
-    // uses-cert: stamp GOLD 37D5-0F9E-2FD7-0EE1
-    struct FieldWrite {
-        /// Register number.
-        std::uint8_t reg;
-        /// Bits of the field.
-        std::uint8_t mask;
-        /// Field content, already at its position.
-        std::uint8_t value;
-    };
-
     /// Writes the current, the watchdog and the system voltage, in order.
     [[nodiscard]] platform::PlatformStatus applySafeSettings(
         const ChargeLimit& limit);
@@ -69,12 +59,12 @@ private:
         const FieldWrite& field);
 
     /// Byte of the register.
-    [[nodiscard]] platform::PlatformResult<std::uint8_t> readRegister(
-        std::uint8_t reg);
+    [[nodiscard]] platform::PlatformResult<ChargerByte> readRegister(
+        ChargerRegister reg);
 
     /// Sends one byte to the register.
     [[nodiscard]] platform::PlatformStatus writeRegister(
-        std::uint8_t reg, std::uint8_t value);
+        ChargerRegister reg, ChargerByte value);
 
     /// Reads REG0C twice: the latched faults, then the present ones.
     [[nodiscard]] platform::PlatformResult<FaultReading> readFaults();

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5D40-E29A-AC34-A507
+// uses-cert: stamp-file GOLD 76A2-2046-68D2-575C
 /// @file
 /// Host tests of the MAX17048 fuel gauge and of its diagnostic verdict.
 
@@ -63,12 +63,12 @@ void expectError(
 }
 
 /// Expects a refused read of one gauge register to be a bus error.
-// uses-cert: stamp GOLD 056E-B84F-198A-C93D
+// uses-cert: stamp GOLD 0598-2C2C-E2DF-2309
 void expectRefusedRegister(std::uint8_t reg)
 {
     RecordingI2cBus bus;
     addGauge(bus);
-    bus.inject({.refusedRead = reg});
+    bus.inject({.refusedRead = power::ChargerRegister{reg}});
     const auto reading = readGauge(bus);
     expectError(reading, PlatformError::Nack);
     expectFail(reading, GaugeReason::BusError);
@@ -88,12 +88,13 @@ void expectShortRegister(std::uint8_t reg)
 }
 
 /// Expects a failed VCELL read with the error to be a bus error.
-// uses-cert: stamp GOLD F805-ABD0-8397-BFB2
+// uses-cert: stamp GOLD 694B-89A6-208C-F8D3
 void expectBusErrorOnVoltage(PlatformError error)
 {
     RecordingI2cBus bus;
     addGauge(bus);
-    bus.inject({.refusedRead = power::kRegVcell, .readError = error});
+    bus.inject({.refusedRead = power::ChargerRegister{power::kRegVcell},
+                .readError = error});
     const auto reading = readGauge(bus);
     expectError(reading, error);
     expectFail(reading, GaugeReason::BusError);

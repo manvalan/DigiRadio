@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 32DC-BCF9-A6ED-2276
+// uses-cert: stamp-file GOLD D3EE-E2F2-EE3E-953D
 /// @file
 /// Safe charge configuration of the BQ25896.
 #include "power/bq25896.hpp"
@@ -19,7 +19,7 @@ constexpr platform::I2cTimeout kTimeout = platform::kI2cDefaultTimeout;
 
 }  // namespace
 
-// uses-cert: stamp GOLD 29BD-0158-E117-B7ED
+// uses-cert: stamp GOLD 80E1-E746-8191-F147
 platform::PlatformResult<StartupReport> Bq25896::configureSafeCharge(
     const ChargeLimit& limit)
 {
@@ -30,7 +30,7 @@ platform::PlatformResult<StartupReport> Bq25896::configureSafeCharge(
     return readStartupReport();
 }
 
-// uses-cert: stamp GOLD 1AFB-6D6C-6131-754E
+// uses-cert: stamp GOLD 4DFB-39B9-5B0C-C490
 platform::PlatformResult<ChargerStatus> Bq25896::status()
 {
     const auto state = readRegister(kRegStatus);
@@ -41,10 +41,10 @@ platform::PlatformResult<ChargerStatus> Bq25896::status()
     if (!faults.has_value()) {
         return std::unexpected(faults.error());
     }
-    return decodeStatus(*state, *faults);
+    return decodeStatus(state->value(), *faults);
 }
 
-// uses-cert: stamp GOLD 995E-8C6F-7295-EF3D
+// uses-cert: stamp GOLD E445-C35D-6757-AEFD
 platform::PlatformResult<FaultReading> Bq25896::readFaults()
 {
     const auto latched = readRegister(kRegFault);
@@ -55,61 +55,66 @@ platform::PlatformResult<FaultReading> Bq25896::readFaults()
     if (!current.has_value()) {
         return std::unexpected(current.error());
     }
-    return FaultReading{*latched, *current};
+    return FaultReading{latched->value(), current->value()};
 }
 
-// uses-cert: stamp GOLD 0867-A1F5-4DA9-C435
+// uses-cert: stamp GOLD 1A1E-27C7-3BA1-B6F6
 platform::PlatformStatus Bq25896::applySafeSettings(const ChargeLimit& limit)
 {
-    const FieldWrite current{kRegChargeCurrent, kIchgMask, limit.ichgCode()};
+    const FieldWrite current = FieldWrite::within(
+        kRegChargeCurrent, kIchgMask, ChargerByte{limit.ichgCode()});
     platform::PlatformStatus status = updateField(current);
     if (status.has_value()) {
-        status = updateField({kRegTimerControl, kWatchdogMask,
-                              kWatchdogDisabledCode << kWatchdogShift});
+        status = updateField(FieldWrite::within(
+            kRegTimerControl, kWatchdogMask,
+            ChargerByte{kWatchdogDisabledCode << kWatchdogShift}));
     }
     if (status.has_value()) {
         status = verifyField(current);
     }
     if (status.has_value()) {
-        status = updateField({kRegPowerOnConfig, kSysMinMask,
-                              kSafeSysMinCode << kSysMinShift});
+        status = updateField(FieldWrite::within(
+            kRegPowerOnConfig, kSysMinMask,
+            ChargerByte{kSafeSysMinCode << kSysMinShift}));
     }
     return status;
 }
 
-// uses-cert: stamp GOLD 3ACB-4629-42FA-EA01
+// uses-cert: stamp GOLD 62C9-4B14-7D73-9BA1
 platform::PlatformStatus Bq25896::updateField(const FieldWrite& field)
 {
-    const auto old = readRegister(field.reg);
+    const auto old = readRegister(field.reg());
     if (!old.has_value()) {
         return std::unexpected(old.error());
     }
-    const auto changed =
-        static_cast<std::uint8_t>((*old & ~field.mask) | field.value);
-    const platform::PlatformStatus sent = writeRegister(field.reg, changed);
+    const auto changed = static_cast<std::uint8_t>(
+        (old->value() & ~field.mask().value()) | field.content().value());
+    const platform::PlatformStatus sent =
+        writeRegister(field.reg(), ChargerByte{changed});
     if (!sent.has_value()) {
         return sent;
     }
     return verifyField(field);
 }
 
-// uses-cert: stamp GOLD 81AF-9D48-B81C-7DBF
+// uses-cert: stamp GOLD 5A1B-4964-1876-F5D3
 platform::PlatformStatus Bq25896::verifyField(const FieldWrite& field)
 {
-    const auto actual = readRegister(field.reg);
+    const auto actual = readRegister(field.reg());
     if (!actual.has_value()) {
         return std::unexpected(actual.error());
     }
-    if ((*actual & field.mask) != field.value) {
+    if ((actual->value() & field.mask().value()) != field.content().value()) {
         return std::unexpected(platform::PlatformError::Driver);
     }
     return {};
 }
 
-// uses-cert: stamp GOLD 4A4F-CD52-085B-8BEA
-platform::PlatformResult<std::uint8_t> Bq25896::readRegister(std::uint8_t reg)
+// uses-cert: stamp GOLD 2404-711E-2515-F148
+platform::PlatformResult<ChargerByte> Bq25896::readRegister(
+    ChargerRegister reg)
 {
-    const std::array<std::uint8_t, 1> request{reg};
+    const std::array<std::uint8_t, 1> request{reg.value()};
     std::array<std::uint8_t, 1> reply{};
     const auto count = bus_.writeRead(
         {platform::kAddrBq25896, request, reply, kTimeout});
@@ -119,26 +124,27 @@ platform::PlatformResult<std::uint8_t> Bq25896::readRegister(std::uint8_t reg)
     if (*count != platform::byteCount(reply.size())) {
         return std::unexpected(platform::PlatformError::Driver);
     }
-    return reply.front();
+    return ChargerByte{reply.front()};
 }
 
-// uses-cert: stamp GOLD F9D0-2B78-4770-8A7C
+// uses-cert: stamp GOLD C9D2-5F0E-B5D0-A2A8
 platform::PlatformStatus Bq25896::writeRegister(
-    std::uint8_t reg, std::uint8_t value)
+    ChargerRegister reg, ChargerByte value)
 {
-    const std::array<std::uint8_t, 2> data{reg, value};
+    const std::array<std::uint8_t, 2> data{reg.value(), value.value()};
     return bus_.write(platform::kAddrBq25896, data, kTimeout);
 }
 
-// uses-cert: stamp GOLD 26F1-7337-24F8-7FE5
+// uses-cert: stamp GOLD 8825-7CA1-A1F8-1DF2
 platform::PlatformResult<StartupReport> Bq25896::readStartupReport()
 {
     const auto faults = readRegister(kRegFault);
     if (!faults.has_value()) {
         return std::unexpected(faults.error());
     }
-    const bool expired = (*faults & kWatchdogFaultBit) != 0;
-    return StartupReport{expired, *faults};
+    const bool expired =
+        (faults->value() & kWatchdogFaultBit.value()) != 0;
+    return StartupReport{expired, faults->value()};
 }
 
 }  // namespace power

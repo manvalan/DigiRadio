@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B12D-1796-3768-0F81
+// uses-cert: stamp-file GOLD AA8A-D69F-355A-DA07
 /// @file
 /// Host tests of the start-up order of the power chapter.
 
@@ -26,10 +26,10 @@ constexpr char kLogEnableLow[] = "enable low";
 constexpr char kLogEnableHigh[] = "enable high";
 
 /// Name of a write of the register in the shared log.
-// uses-cert: stamp GOLD BABB-2DA7-AF61-1CCC
-std::string writeEntry(std::uint8_t reg)
+// uses-cert: stamp GOLD D4F3-A9A3-0A4F-D924
+std::string writeEntry(power::ChargerRegister reg)
 {
-    return "write " + std::to_string(reg);
+    return "write " + std::to_string(reg.value());
 }
 
 /// Enable line that writes its drives into the shared log.
@@ -70,7 +70,7 @@ private:
 };
 
 /// Charger bus that writes its register writes into the shared log.
-// uses-cert: stamp GOLD CFF7-EE82-27D4-B0D3
+// uses-cert: stamp GOLD 2C36-D297-83CA-38C9
 class LoggingBus final : public platform::II2cBus {
 public:
     // uses-cert: stamp GOLD 650D-4E36-0B91-79CC
@@ -83,12 +83,13 @@ public:
         return inner.probe(address, timeout);
     }
 
-    // uses-cert: stamp GOLD AC11-0A24-F93E-2C57
+    // uses-cert: stamp GOLD CB51-B4FC-4E47-29CA
     [[nodiscard]] platform::PlatformStatus write(
         core::I2cAddress address, std::span<const std::uint8_t> data,
         platform::I2cTimeout timeout) override
     {
-        log_.push_back(writeEntry(data.front()));
+        log_.push_back(
+            writeEntry(power::ChargerRegister{data.front()}));
         return inner.write(address, data, timeout);
     }
 

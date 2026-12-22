@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AF98-D6BD-04DA-5F41
+// uses-cert: stamp-file GOLD 31CB-5834-7E73-0A04
 /// @file
 /// Register addresses, fields and safe values of the BQ25896 charger, from
 /// TI datasheet SLUSC76. This file holds values only, so that every number
@@ -7,20 +7,37 @@
 
 #include <cstdint>
 
+#include "core/ids.hpp"
+
 namespace power {
+
+/// The BQ25896 as the owner of its registers.
+// uses-cert: stamp GOLD 7A81-F001-74EF-0E1C
+struct Bq25896Chip {
+    /// Width of a register address.
+    using RegisterRep = std::uint8_t;
+    /// Width of a register.
+    using ValueRep = std::uint8_t;
+};
+
+/// Number of a BQ25896 register.
+using ChargerRegister = core::RegisterAddress<Bq25896Chip>;
+
+/// Content, field content or mask of a BQ25896 register.
+using ChargerByte = core::RegisterValue<Bq25896Chip>;
 
 // REG03, p.36: power-on configuration.
 
 /// Address of REG03 (p.36).
-constexpr std::uint8_t kRegPowerOnConfig = 0x03;
+constexpr ChargerRegister kRegPowerOnConfig{0x03};
 /// Position of SYS_MIN[2:0] in REG03, bits 3..1 (p.36).
 constexpr std::uint8_t kSysMinShift = 1;
 /// Bits of SYS_MIN[2:0] in REG03 (p.36).
-constexpr std::uint8_t kSysMinMask = 0x0E;
+constexpr ChargerByte kSysMinMask{0x0E};
 /// Bit of REG03 below SYS_MIN, to be left as it is (p.36).
-constexpr std::uint8_t kMinVbatMask = 0x01;
+constexpr ChargerByte kMinVbatMask{0x01};
 /// Charge, boost, watchdog-reset and load bits of REG03 (p.36).
-constexpr std::uint8_t kChargeConfigMask = 0xF0;
+constexpr ChargerByte kChargeConfigMask{0xF0};
 /// SYS_MIN voltage of code 0, in mV (p.36).
 constexpr std::uint32_t kSysMinBaseMv = 3000;
 /// SYS_MIN voltage of one code step, in mV (p.36).
@@ -34,11 +51,11 @@ constexpr std::uint8_t kSafeSysMinCode =
 // REG04, p.37: fast charge current.
 
 /// Address of REG04 (p.37).
-constexpr std::uint8_t kRegChargeCurrent = 0x04;
+constexpr ChargerRegister kRegChargeCurrent{0x04};
 /// Bits of ICHG[6:0] in REG04; the field starts at bit 0 (p.37).
-constexpr std::uint8_t kIchgMask = 0x7F;
+constexpr ChargerByte kIchgMask{0x7F};
 /// EN_PUMPX bit of REG04, to be left as it is (p.37).
-constexpr std::uint8_t kEnPumpxMask = 0x80;
+constexpr ChargerByte kEnPumpxMask{0x80};
 /// Charge current of one ICHG step, in mA (p.37).
 constexpr std::uint32_t kIchgStepMa = 64;
 /// Highest charge current the board allows, in mA.
@@ -47,42 +64,42 @@ constexpr std::uint32_t kMaxChargeMa = 1024;
 // REG07, p.40: charge timer and watchdog.
 
 /// Address of REG07 (p.40).
-constexpr std::uint8_t kRegTimerControl = 0x07;
+constexpr ChargerRegister kRegTimerControl{0x07};
 /// Position of WATCHDOG[1:0] in REG07, bits 5..4 (p.40).
 constexpr std::uint8_t kWatchdogShift = 4;
 /// Bits of WATCHDOG[1:0] in REG07 (p.40).
-constexpr std::uint8_t kWatchdogMask = 0x30;
+constexpr ChargerByte kWatchdogMask{0x30};
 /// Termination and status-pin bits of REG07 (p.40).
-constexpr std::uint8_t kTermEnMask = 0xC0;
+constexpr ChargerByte kTermEnMask{0xC0};
 /// Safety timer bits of REG07 (p.40).
-constexpr std::uint8_t kTimerFieldsMask = 0x0F;
+constexpr ChargerByte kTimerFieldsMask{0x0F};
 /// WATCHDOG code that disables the timer (p.40).
 constexpr std::uint8_t kWatchdogDisabledCode = 0;
 
 // REG0B, p.44: status.
 
 /// Address of REG0B (p.44).
-constexpr std::uint8_t kRegStatus = 0x0B;
+constexpr ChargerRegister kRegStatus{0x0B};
 /// Position of CHRG_STAT[1:0] in REG0B, bits 4..3 (p.44).
 constexpr std::uint8_t kChargeStatusShift = 3;
 /// Bits of CHRG_STAT[1:0] in REG0B (p.44).
-constexpr std::uint8_t kChargeStatusMask = 0x18;
+constexpr ChargerByte kChargeStatusMask{0x18};
 /// PG_STAT bit of REG0B: the input source is good (p.44).
-constexpr std::uint8_t kPowerGoodBit = 0x04;
+constexpr ChargerByte kPowerGoodBit{0x04};
 
 // REG0C, p.45: faults. The first read returns the latched, earlier state.
 
 /// Address of REG0C (p.45).
-constexpr std::uint8_t kRegFault = 0x0C;
+constexpr ChargerRegister kRegFault{0x0C};
 /// WATCHDOG_FAULT bit of REG0C (p.45; see p.32 for its effect).
-constexpr std::uint8_t kWatchdogFaultBit = 0x80;
+constexpr ChargerByte kWatchdogFaultBit{0x80};
 /// BOOST_FAULT bit of REG0C (p.45).
-constexpr std::uint8_t kBoostFaultBit = 0x40;
+constexpr ChargerByte kBoostFaultBit{0x40};
 /// CHRG_FAULT[1:0] bits of REG0C (p.45).
-constexpr std::uint8_t kChargeFaultMask = 0x30;
+constexpr ChargerByte kChargeFaultMask{0x30};
 /// BAT_FAULT bit of REG0C (p.45).
-constexpr std::uint8_t kBatteryFaultBit = 0x08;
+constexpr ChargerByte kBatteryFaultBit{0x08};
 /// NTC_FAULT[2:0] bits of REG0C (p.45).
-constexpr std::uint8_t kNtcFaultMask = 0x07;
+constexpr ChargerByte kNtcFaultMask{0x07};
 
 }  // namespace power

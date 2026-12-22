@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B334-56BC-A44D-E412
+// uses-cert: stamp-file GOLD DA8F-2156-942B-C7D3
 /// @file
 /// Host tests of the safe charge configuration of the BQ25896.
 
@@ -30,12 +30,12 @@ platform::PlatformResult<power::StartupReport> configure(
 }
 
 /// True when every write to REG04 asked at most for 1024 mA.
-// uses-cert: stamp GOLD 7AA1-9A62-5963-74A4
+// uses-cert: stamp GOLD DAB4-2DF1-3B90-CD4E
 bool chargeWritesAreSafe(const RecordingI2cBus& bus)
 {
     return std::ranges::all_of(bus.writes(), [](const auto& write) {
         return write.reg != power::kRegChargeCurrent ||
-               (write.value & power::kIchgMask) <=
+               (write.value & power::kIchgMask.value()) <=
                    power_test::kExpectedMaxChargeCode;
     });
 }

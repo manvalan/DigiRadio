@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E338-782B-3348-D993
+// uses-cert: stamp-file GOLD B3DA-F8EE-A123-5E9E
 /// @file
 /// Host tests of the status and fault registers of the BQ25896.
 
@@ -25,8 +25,8 @@ ChargePhase phaseOf(std::uint8_t reg0b)
 }
 
 /// Expects that a refused read of the register gives its error.
-// uses-cert: stamp GOLD 662E-E456-B760-FEED
-void expectRefusedRead(std::uint8_t reg)
+// uses-cert: stamp GOLD 48D2-81A7-18F9-0626
+void expectRefusedRead(power::ChargerRegister reg)
 {
     RecordingI2cBus bus;
     bus.inject({.refusedRead = reg});
@@ -126,7 +126,7 @@ TEST(Bq25896Status, AbsentChargerIsNeverADefaultStatus)
     EXPECT_EQ(status.error(), PlatformError::Nack);
 }
 
-// uses-cert: stamp GOLD 3E6F-9AAA-AE4A-074E
+// uses-cert: stamp GOLD C3FC-B867-CB68-F4D1
 TEST(Bq25896Status, ReadsTheLatchedThenTheCurrentFaults)
 {
     RecordingI2cBus bus;
@@ -137,6 +137,6 @@ TEST(Bq25896Status, ReadsTheLatchedThenTheCurrentFaults)
     EXPECT_EQ(status->faults.latched, power_test::kBatteryFaultByte);
     EXPECT_EQ(status->faults.current, 0);
     EXPECT_EQ(bus.reads(),
-              (std::vector<std::uint8_t>{
+              (std::vector<power::ChargerRegister>{
                   power::kRegStatus, power::kRegFault, power::kRegFault}));
 }

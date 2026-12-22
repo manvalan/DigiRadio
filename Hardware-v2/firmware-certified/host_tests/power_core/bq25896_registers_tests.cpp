@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6B6E-9A64-5376-C901
+// uses-cert: stamp-file GOLD 9236-CD4E-CC28-6E36
 /// @file
 /// Host tests of the BQ25896 register values.
 
@@ -23,21 +23,23 @@ TEST(Bq25896Registers, SafeSysMinIsCodeSeven)
     EXPECT_EQ(power::kSafeSysMinCode, power_test::kExpectedSysMinCode);
 }
 
-// uses-cert: stamp GOLD 3431-49CA-8C11-CE41
+// uses-cert: stamp GOLD D915-54AE-825A-FDD8
 TEST(Bq25896Registers, SysMinCodeFillsItsMaskOnly)
 {
     EXPECT_EQ(power::kSafeSysMinCode << power::kSysMinShift,
-              power::kSysMinMask);
+              power::kSysMinMask.value());
 }
 
-// uses-cert: stamp GOLD D301-2067-86EE-ADAA
+// uses-cert: stamp GOLD 0785-B076-37A3-E0CF
 TEST(Bq25896Registers, MasksStayClearOfNeighbourFields)
 {
-    EXPECT_EQ(power::kIchgMask & power::kEnPumpxMask, 0);
-    EXPECT_EQ(power::kWatchdogMask &
-                  (power::kTermEnMask | power::kTimerFieldsMask),
+    EXPECT_EQ(power::kIchgMask.value() & power::kEnPumpxMask.value(), 0);
+    EXPECT_EQ(power::kWatchdogMask.value() &
+                  (power::kTermEnMask.value() |
+                   power::kTimerFieldsMask.value()),
               0);
-    EXPECT_EQ(power::kSysMinMask &
-                  (power::kChargeConfigMask | power::kMinVbatMask),
+    EXPECT_EQ(power::kSysMinMask.value() &
+                  (power::kChargeConfigMask.value() |
+                   power::kMinVbatMask.value()),
               0);
 }
