@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 905C-850A-5604-80B4
+// uses-cert: stamp-file GOLD ADC7-6A67-08E6-C57A
 /// @file
 /// Values used by the tests of the sleep timer.
 #pragma once
@@ -38,6 +38,10 @@ constexpr core::Delay<core::ms> kOneMs{1};
 /// Half way through the fade out, and the last millisecond of the sleep.
 constexpr core::Delay<core::ms> kHalfFadeAtMs{105000};
 constexpr core::Delay<core::ms> kLastSleepMs{119999};
+
+/// Time left half way through the fade out, and at the end.
+constexpr core::Delay<core::ms> kLeftAtHalfFade{15000};
+constexpr core::Delay<core::ms> kNothingLeft{0};
 
 /// The first instant of the clock, before the start.
 constexpr core::Instant<core::ms> kBeforeTheStart{core::Delay<core::ms>{0}};

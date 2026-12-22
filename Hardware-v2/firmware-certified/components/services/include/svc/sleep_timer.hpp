@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 448C-FAC1-DB87-61C9
+// uses-cert: stamp-file GOLD 40B5-763D-25E5-CF17
 /// @file
 /// Countdown to standby, with a fade out at its end.
 #pragma once
@@ -54,7 +54,7 @@ struct StandbyStep {
 using SleepStep = std::variant<NoStep, FadeStep, StandbyStep>;
 
 /// Counts down to standby on the monotonic clock.
-// uses-cert: stamp GOLD 0DC6-6375-D85F-ACE3
+// uses-cert: stamp GOLD F445-3E70-7138-F383
 class SleepTimer {
 public:
     /// Starts, or restarts, a sleep.
@@ -70,6 +70,10 @@ public:
     /// Whether a sleep is running.
     [[nodiscard]] bool active() const noexcept;
 
+    /// The time left of the running sleep, never below zero.
+    [[nodiscard]] std::optional<core::Delay<core::ms>> remaining(
+        core::Instant<core::ms> now) const;
+
 private:
     /// A running sleep.
     // uses-cert: stamp GOLD 50FA-9984-0E80-7674
@@ -77,6 +81,11 @@ private:
         core::Instant<core::ms> start;
         core::Delay<core::ms> duration;
     };
+
+    /// The time left of that sleep; an instant before its start counts as
+    /// the start.
+    [[nodiscard]] static core::Delay<core::ms> timeLeft(
+        const Countdown& countdown, core::Instant<core::ms> now);
 
     /// The step while time is left: the fade out in the last part.
     [[nodiscard]] static SleepStep stepBeforeEnd(

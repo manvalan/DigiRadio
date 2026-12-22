@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0AF7-55D7-D2AE-20B7
+// uses-cert: stamp-file GOLD 5BEA-42A3-833A-B952
 /// @file
 /// Tests of the sleep timer.
 #include <gtest/gtest.h>
@@ -107,6 +107,22 @@ TEST(SleepTimer, ARefusedStartKeepsTheRunningSleep)
     timer.start(kTwoMinutes, kStartMs);
     EXPECT_FALSE(SleepMinutes::make(kNoMinutes));
     EXPECT_EQ(timer.tick(kStartMs + kTwoMinutesMs), kStandby);
+}
+
+// uses-cert: stamp GOLD 9561-A358-C295-8259
+TEST(SleepTimer, TellsTheTimeLeftNeverBelowZero)
+{
+    SleepTimer timer;
+    EXPECT_FALSE(timer.remaining(kStartMs));
+    timer.start(kTwoMinutes, kStartMs);
+    EXPECT_EQ(timer.remaining(kStartMs), kTwoMinutesMs);
+    EXPECT_EQ(timer.remaining(kStartMs + kHalfFadeAtMs), kLeftAtHalfFade);
+    EXPECT_EQ(timer.remaining(kStartMs + kTwoMinutesMs), kNothingLeft);
+    EXPECT_EQ(timer.remaining(kStartMs + kTwoMinutesMs + kOneMs),
+              kNothingLeft);
+    EXPECT_EQ(timer.remaining(kBeforeTheStart), kTwoMinutesMs);
+    timer.cancel();
+    EXPECT_FALSE(timer.remaining(kStartMs));
 }
 
 }  // namespace
