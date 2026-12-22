@@ -3315,6 +3315,32 @@ target_link_libraries(ram_confirm_consent_tests
   PRIVATE boot_core GTest::gtest_main)
 add_test(NAME ram_confirm_consent_tests COMMAND ram_confirm_consent_tests)
 
+# ---- dsp_shell: the DSP task on the board (5.11n) ----
+add_library(dsp_shell_logic
+  ../components/dsp_shell/src/dsp_task_plan.cpp
+  ../components/dsp_shell/src/dsp_periodic.cpp
+  ../components/dsp_shell/src/dsp_clock_adapter.cpp
+  ../components/dsp_shell/src/idf_dsp_delay.cpp)
+target_include_directories(dsp_shell_logic PUBLIC
+  ../components/dsp_shell/include)
+target_link_libraries(dsp_shell_logic PUBLIC dsp_core boot_shell_logic
+  radio_shell_logic)
+
+add_executable(dsp_shell_tests
+  dsp_shell/absent_board_options_tests.cpp
+  dsp_shell/idle_dsp_job_tests.cpp
+  dsp_shell/dsp_task_plan_tests.cpp
+  dsp_shell/dsp_periodic_tests.cpp
+  dsp_shell/dsp_clock_adapter_tests.cpp
+  dsp_shell/idf_dsp_delay_tests.cpp)
+target_include_directories(dsp_shell_tests PRIVATE
+  ${CMAKE_CURRENT_SOURCE_DIR})
+target_compile_definitions(dsp_shell_tests PRIVATE
+  DSP_PROGRAM_V5_PATH="${DSP_PROGRAM_V5}")
+target_link_libraries(dsp_shell_tests PRIVATE dsp_shell_logic platform_core
+  boot_shell_fakes
+  GTest::gtest_main)
+add_test(NAME dsp_shell_tests COMMAND dsp_shell_tests)
 # ---- platform_core: the single owner of the audio SPI host (C2) ----
 target_sources(platform_core PRIVATE
   ../components/platform_core/src/spi_session.cpp
