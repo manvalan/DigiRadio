@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8D46-B03E-072C-97A5
+// uses-cert: stamp-file GOLD 7E34-B181-4940-A07D
 /// @file
 /// Host tests of the check of the charger.
 
@@ -26,6 +26,9 @@ using power::BatteryFitted;
 /// Uptime of the start.
 constexpr core::Instant<core::ms> kStart{diag_test::kFirstReadAt};
 
+/// A charger whose REG14 named a BQ25896.
+constexpr auto kKnown = power::ChargerIdentity::Confirmed;
+
 /// A status read with the given latched and present faults.
 // uses-cert: stamp GOLD AF3D-38BF-9FFA-DC34
 power::ChargerStatus withFaults(std::uint8_t latched, std::uint8_t present)
@@ -37,10 +40,10 @@ power::ChargerStatus withFaults(std::uint8_t latched, std::uint8_t present)
 }
 
 /// Tells the check that the safe configuration worked.
-// uses-cert: stamp GOLD B037-E651-15DF-F446
+// uses-cert: stamp GOLD 53F8-8BD0-7B06-8752
 void configure(ChargerCheck& check)
 {
-    check.onSafeConfig(power::StartupReport{}, kStart);
+    check.onSafeConfig(power::StartupReport{}, kKnown, kStart);
 }
 
 }  // namespace
@@ -81,7 +84,7 @@ TEST(ChargerCheck, PassesWhenConfiguredAndReadClean)
     EXPECT_EQ(check.read().takenAtMs, diag_test::kLaterReadMs);
 }
 
-// uses-cert: stamp GOLD EF66-CE39-05AD-3F41
+// uses-cert: stamp GOLD 2889-AD9D-48C5-7E8D
 TEST(ChargerCheck, FailsWithTheErrorOfTheConfiguration)
 {
     const std::pair<PlatformError, std::string_view> cases[] = {
@@ -97,17 +100,18 @@ TEST(ChargerCheck, FailsWithTheErrorOfTheConfiguration)
         {PlatformError::NotPowered, "bus_unavailable"}};
     for (const auto& [error, word] : cases) {
         ChargerCheck check{BatteryFitted::No};
-        check.onSafeConfig(std::unexpected(error), kStart);
+        check.onSafeConfig(std::unexpected(error), kKnown, kStart);
         expectReading(check, Outcome::Failed, word);
         EXPECT_EQ(check.read().takenAtMs, diag_test::kFirstReadMs);
     }
 }
 
-// uses-cert: stamp GOLD EBE2-BD2F-F449-DFDC
+// uses-cert: stamp GOLD 9130-1F29-6394-C60D
 TEST(ChargerCheck, AFailedConfigurationOutlivesACleanStatus)
 {
     ChargerCheck check{BatteryFitted::No};
-    check.onSafeConfig(std::unexpected(PlatformError::Nack), kStart);
+    check.onSafeConfig(std::unexpected(PlatformError::Nack), kKnown,
+                       kStart);
     check.onStatus(withFaults(0, 0), diag_test::kLaterReadMs);
     expectReading(check, Outcome::Failed, "safe_config_nack");
 }

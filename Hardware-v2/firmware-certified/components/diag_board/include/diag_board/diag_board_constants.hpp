@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2DCD-3B4F-3595-3EE1
+// uses-cert: stamp-file GOLD 7888-96A9-E4EA-2171
 /// @file
 /// Words of the checks of the board. This file holds values only.
 #pragma once
@@ -30,6 +30,14 @@ inline constexpr std::array kSafeConfigDetails = {
 
 /// Detail of a chip whose bus was not opened.
 inline constexpr char kBusUnavailableDetail[] = "bus_unavailable";
+/// Detail of a charger whose part number could not be read: it was not
+/// written, so the charge was not turned off.
+inline constexpr char kUnreadChargerDetail[] =
+    "not_identified_read_charge_on";
+/// Detail of a part that is not a BQ25896: it was not written, so the
+/// charge was not turned off.
+inline constexpr char kOtherChargerDetail[] =
+    "not_identified_part_charge_on";
 /// Words before the byte of a present fault of the charger.
 inline constexpr char kChargerFaultWords[] = "fault_0x";
 

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BC1C-ED2D-B397-6DDF
+// uses-cert: stamp-file GOLD A619-68BF-88D5-ECE7
 /// @file
 /// Driver of the BQ25896 charger: safe charge configuration and status.
 #pragma once
@@ -43,12 +43,20 @@ enum class ChargeEnable : std::uint8_t {
 /// the chip did not do what the driver asked. A chip whose REG14 does not
 /// name a BQ25896, or cannot be read, is never written: not even to turn
 /// the charge off.
-// uses-cert: stamp GOLD 79C7-3666-C6F9-058F
+// uses-cert: stamp GOLD 8249-A7AE-46D9-FCF1
 class Bq25896 {
 public:
     /// Uses the bus without talking to the charger yet.
     // uses-cert: stamp GOLD 0F45-F28B-CF13-B194
     explicit Bq25896(platform::II2cBus& bus) noexcept : io_{bus} {}
+
+    /// Whether REG14 has named a BQ25896. It talks to no chip and may be
+    /// called from any task.
+    // uses-cert: stamp GOLD F9B8-AF7E-1A35-3B4B
+    [[nodiscard]] ChargerIdentity identity() const noexcept
+    {
+        return io_.identity();
+    }
 
     /// Sets the charge current first, then disables the charge and the
     /// watchdog, checks current and charge again (an expiry in between
