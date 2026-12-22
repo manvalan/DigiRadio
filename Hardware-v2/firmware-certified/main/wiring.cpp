@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8BAD-E1E1-F43A-44C0
+// uses-cert: stamp-file GOLD 0AED-74E9-6B88-970F
 /// @file
 /// Construction of the boot path groups, in dependency order, and the start
 /// of the boot once every group exists.
@@ -18,6 +18,7 @@
 #include "diag_wiring.hpp"
 #include "radio_wiring.hpp"
 #include "services_constants.hpp"
+#include "svc_shell/services_shell_constants.hpp"
 
 namespace firmware {
 
@@ -252,7 +253,7 @@ PowerStores::PowerStores(PlatformSide& platform, boot_shell::IEspNvsApi& nvs)
 }
 
 /// The task beats in the link monitor and ticks the power side.
-// uses-cert: stamp GOLD 9AC0-3737-F536-EE88
+// uses-cert: stamp GOLD 123A-0FAA-E2A1-D5E5
 Services::Services(const ServicesParts& parts, const ServicesViews& views)
     : power(parts.platform, parts.storage.nvs),
       mdns(views.stack),
@@ -264,7 +265,8 @@ Services::Services(const ServicesParts& parts, const ServicesViews& views)
                                      parts.run},
            boot_shell::PeriodicPlan{kServicesTaskId, kServicesTaskName,
                                     kServicesTaskStackWords,
-                                    kServicesTaskPriority, kServicesPeriod}),
+                                    kServicesTaskPriority,
+                                    svc_shell::kServicesPeriod}),
       radio(parts, views.analog),
       api(parts, power, PlayPorts{audio.ports.tuner, audio.ports.audio})
 {

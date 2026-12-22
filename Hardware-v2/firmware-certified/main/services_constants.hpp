@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D846-17B9-85AE-C56E
+// uses-cert: stamp-file GOLD 4C3C-D932-8C4E-B248
 /// @file
 /// Identity, size and period of the services task. Values only.
 #pragma once
@@ -22,10 +22,6 @@ constexpr std::uint32_t kServicesTaskStackWords = 8192;
 
 /// Priority of the services task, below the Wi-Fi one.
 constexpr std::uint32_t kServicesTaskPriority = 4;
-
-/// Wait between two periods: short, so that the alert line is sampled often;
-/// the power monitor reads the chips at its own pace.
-constexpr core::Delay<core::ms> kServicesPeriod{100};
 
 /// Wait between two attempts of the announcement on the local network: the
 /// first comes at once, the others while the network is not up yet.
