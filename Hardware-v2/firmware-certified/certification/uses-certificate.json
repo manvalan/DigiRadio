@@ -22,13 +22,13 @@
   "level": "gold",
   "summary": {
     "module": {
-      "gold": 2294
+      "gold": 2297
     },
     "class": {
-      "gold": 2395
+      "gold": 2397
     },
     "function": {
-      "gold": 9389
+      "gold": 9392
     }
   },
   "failures": {},
@@ -93297,6 +93297,94 @@
     },
     {
       "kind": "module",
+      "name": "components/dsp_shell/include/dsp_shell/dsp_periodic.hpp",
+      "path": "components/dsp_shell/include/dsp_shell/dsp_periodic.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        27
+      ],
+      "sha256": "e645cfe99dfb71e546b6eb09a4588fa4be2eb0c855a61fbdc58522d201bd15fa",
+      "metrics": {
+        "length_lines": 24,
+        "max_line_width": 74,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "2A0F-A943-3C2A-54EB",
+      "children": [
+        {
+          "kind": "class",
+          "name": "dsp_shell::DspPeriodic",
+          "path": "components/dsp_shell/include/dsp_shell/dsp_periodic.hpp",
+          "language": "cpp",
+          "lines": [
+            13,
+            25
+          ],
+          "sha256": "130c9a1f8207de1d3ddc17e991693db02fe21bc6288b38e88e12ffa033b57ee6",
+          "metrics": {
+            "field_count": 1,
+            "method_count": 2,
+            "length_lines": 12,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 2
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "AB5A-1AF6-1B46-BAA9",
+          "children": [
+            {
+              "kind": "function",
+              "name": "dsp_shell::DspPeriodic::DspPeriodic",
+              "path": "components/dsp_shell/include/dsp_shell/dsp_periodic.hpp",
+              "language": "cpp",
+              "lines": [
+                17,
+                17
+              ],
+              "sha256": "688c00649e771d0c2abfd1544b1c51bdc4b63bb8e6b0f39745ef754e5ffe9517",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 1,
+                "max_line_width": 74,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "94C3-200F-EFC6-DA9C",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "components/dsp_shell/include/dsp_shell/dsp_task_constants.hpp",
       "path": "components/dsp_shell/include/dsp_shell/dsp_task_constants.hpp",
       "language": "cpp",
@@ -93484,6 +93572,88 @@
               "level": "gold",
               "certified": true,
               "stamp": "0120-5989-338D-AFAE",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/dsp_shell/src/dsp_periodic.cpp",
+      "path": "components/dsp_shell/src/dsp_periodic.cpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        15
+      ],
+      "sha256": "b850bf107634827358599e543de669b44f6a75d48f5037704ec2d4e177674e4a",
+      "metrics": {
+        "length_lines": 13,
+        "max_line_width": 55,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "71D2-6E73-5185-110C",
+      "children": [
+        {
+          "kind": "class",
+          "name": "dsp_shell::DspPeriodic",
+          "path": "components/dsp_shell/src/dsp_periodic.cpp",
+          "language": "cpp",
+          "lines": [
+            10,
+            13
+          ],
+          "sha256": "2938e2ec234ddafc4c3cc8677170c3aeaf7b33bfdbd974fc357782627a1ae05b",
+          "metrics": {
+            "length_lines": 4
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "5176-7F3E-DBF2-9ED3",
+          "children": [
+            {
+              "kind": "function",
+              "name": "dsp_shell::DspPeriodic::tick",
+              "path": "components/dsp_shell/src/dsp_periodic.cpp",
+              "language": "cpp",
+              "lines": [
+                10,
+                13
+              ],
+              "sha256": "45d7d6ca2ecff4081969f0efc0fbed0ecaec3c6f108ce0d4e3defe21a47b3d4b",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 4,
+                "max_line_width": 55,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "2AB7-9B6A-E769-97A3",
               "children": []
             }
           ]
@@ -325801,6 +325971,67 @@
     },
     {
       "kind": "module",
+      "name": "host_tests/dsp_shell/dsp_periodic_tests.cpp",
+      "path": "host_tests/dsp_shell/dsp_periodic_tests.cpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        21
+      ],
+      "sha256": "d50c6a40d140d8465ff0b90330e879832c5aa750fa641cad8518b17edbf9e3ca",
+      "metrics": {
+        "length_lines": 19,
+        "max_line_width": 71,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "2F5C-807E-8DD4-0C94",
+      "children": [
+        {
+          "kind": "function",
+          "name": "TEST",
+          "path": "host_tests/dsp_shell/dsp_periodic_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            13,
+            21
+          ],
+          "sha256": "af08ff08029e77ddc8440a75188e701ccc2bd0ca9eddc486c27c80284c6a7787",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 9,
+            "max_line_width": 71,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "67AA-63BD-306C-5058",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "host_tests/dsp_shell/dsp_shell_test_constants.hpp",
       "path": "host_tests/dsp_shell/dsp_shell_test_constants.hpp",
       "language": "cpp",
@@ -450828,5 +451059,5 @@
       ]
     }
   ],
-  "certificate_id": "A354-191C-1833-B8D1"
+  "certificate_id": "B2CA-39B5-AC99-537A"
 }
