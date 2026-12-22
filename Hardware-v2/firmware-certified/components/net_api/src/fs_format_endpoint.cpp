@@ -1,0 +1,56 @@
+// uses-cert: stamp-file GOLD 3B5C-E361-E864-11B8
+/// @file
+/// The format: gate, confirmation word, command token, one call, answer.
+
+#include "api/fs_format_endpoint.hpp"
+
+#include "api/api_constants.hpp"
+#include "api/endpoint_answers.hpp"
+#include "api/json_keys.hpp"
+#include "api/station_codec.hpp"
+#include "api/status_answers.hpp"
+
+namespace api {
+
+namespace {
+
+/// What the format serves.
+constexpr Route kFormatRoute{boot::HttpMethod::Post,
+    commands::CommandId::FsFormat};
+
+}  // namespace
+
+// uses-cert: stamp GOLD BE01-8B70-9705-15D0
+boot::HttpResponse FsFormatEndpoint::handle(const boot::HttpRequest& request)
+{
+    if (auto refusal = refusalOf(request, kFormatRoute, gate_)) {
+        return *refusal;
+    }
+    const auto word = parseResetWord(request.body);
+    if (!word) {
+        return requestErrorResponse(BodyRule::AlwaysInvalidJson,
+                                    word.error());
+    }
+    if (*word != kFsFormatConfirmation) {
+        return {boot::HttpStatus::BadRequest,
+                errorAnswer(tokens::kNotConfirmed)};
+    }
+    return requestFormat();
+}
+
+// uses-cert: stamp GOLD 58E7-92CF-8D4A-0BB2
+boot::HttpResponse FsFormatEndpoint::requestFormat() const
+{
+    const auto token = dispatcher_.token(commands::CommandId::FsFormat,
+                                         commands::Channel::Http);
+    if (!token) {
+        return forbiddenResponse();
+    }
+    const auto taken = control_.requestFormat(*token);
+    if (!taken) {
+        return portFailureResponse(PortDomain::Audio, taken.error());
+    }
+    return {boot::HttpStatus::Accepted, statusAnswer(tokens::kAccepted)};
+}
+
+}  // namespace api

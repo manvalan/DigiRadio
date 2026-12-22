@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 295C-06FA-A501-E9A0
+// uses-cert: stamp-file GOLD 0472-4E9C-9C63-87BC
 /// @file
 /// Words of the checks of the board. This file holds values only.
 #pragma once
@@ -88,6 +88,16 @@ inline constexpr char kSpiErrorDetail[] = "spi_error";
 inline constexpr char kUnidentifiedDetail[] = "unidentified";
 /// Detail of a flash that refuses to be written.
 inline constexpr char kWriteProtectedDetail[] = "write_protected";
+/// Detail of a filesystem that did not mount or format.
+inline constexpr char kVolumeUnavailableDetail[] = "volume_unavailable";
+/// Detail of a mounted volume that failed a call.
+inline constexpr char kVolumeIoDetail[] = "volume_io";
+/// Detail of an ID read again that is not the one of the boot.
+inline constexpr char kIdentityChangedDetail[] = "identity_changed";
+/// Detail of an ID that could not be read again.
+inline constexpr char kReadFailedDetail[] = "read_failed";
+/// Words between a detail of U3 and the count of its failed reads.
+inline constexpr char kReadErrorsWords[] = " read_errors=";
 
 
 /// Detail of an EEPROM that gave fewer bytes than asked.
@@ -98,8 +108,9 @@ inline constexpr char kShortReadDetail[] = "short_read";
 inline constexpr char kBlankEuiDetail[] = "blank";
 
 
-/// Time between two reads of the identity of U3 and of the EEPROM. Three of
-/// them fit in the longest age the registry gives these passes.
+/// Time between two reads of the EEPROM identifier, and between two
+/// reads of the ID of U3. Three of them fit in the longest age
+/// the registry gives these passes.
 inline constexpr core::Delay<core::ms> kIdentityRefresh{60000};
 
 }  // namespace diag

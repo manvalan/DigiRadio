@@ -1,0 +1,83 @@
+// uses-cert: stamp-file GOLD 0277-4DD3-F1BD-7D2C
+/// @file
+/// Keeps the verdict of U3 true after the boot, by reading its ID again.
+/// It is in diag_board because it feeds a check: storage must not depend on
+/// the diagnostic.
+#pragma once
+
+#include <optional>
+
+#include "core/monotonic_clock.hpp"
+#include "diag_board/flash_u3_check.hpp"
+#include "storage/external_flash_identity.hpp"
+#include "storage/fs_service.hpp"
+#include "storage/u3_boot_look.hpp"
+
+namespace diag {
+
+/// While the filesystem on U3 is healthy, the ID of U3 is read again
+/// through its owner and compared with the one of the boot: only a real
+/// reading renews the pass. A failure of the filesystem is published
+/// instead when it is not healthy. A boot that did not pass is never
+/// replaced. Another ID than the one of the boot, seen once, stays Failed
+/// until the reboot, so the image cannot confirm in that boot; a read that
+/// failed may pass again, and is counted.
+///
+/// Call booted() once, before the task that ticks starts; tick() only from
+/// the services loop. The read of the ID may wait up to
+/// storage_shell::kSectorEraseWorstMs (600 ms) behind a sector erase, so it
+/// must never run on the DSP, radio, BT or HTTP tasks. With the period of
+/// the loop (svc_shell::kServicesPeriod, 100 ms) a beat of the Services
+/// task is at most 700 ms after the one before, against the
+/// boot::kHeartbeatTimeout of 5000 ms: 4300 ms of margin for the other
+/// works of the loop. A static_assert of the host tests holds it.
+// uses-cert: stamp GOLD 54B0-6C0B-36A6-1DA2
+class U3Watch {
+public:
+    /// The check it feeds, the service it asks and the chip it reads; all
+    /// must outlive it.
+    // uses-cert: stamp GOLD D2D4-6D45-7479-D156
+    U3Watch(FlashU3Check& flash, const storage::FsService& files,
+            storage::IExternalFlashIdentity& identity) noexcept
+        : flash_{flash}, files_{files}, identity_{identity}
+    {
+    }
+
+    /// Gives the check the verdict of the boot look.
+    void booted(const storage::U3Look& look, core::Instant<core::ms> at);
+
+    /// Publishes the verdict when a period has passed, or at once when the
+    /// health of the volume changed. It does nothing while the volume is
+    /// not yet mounted or is being formatted. While U3 is busy it publishes
+    /// nothing, so the last pass ages, and it asks again at the next tick.
+    void tick(core::Instant<core::ms> now);
+
+private:
+    /// What the filesystem says of U3.
+    enum class Health : std::uint8_t { Unknown, Sound, Unavailable, Io };
+
+    /// What was published last and when.
+    // uses-cert: stamp GOLD A0E8-8ACE-6FAF-44AA
+    struct Published {
+        Health health;
+        core::Instant<core::ms> at;
+    };
+
+    /// The health the snapshot shows.
+    [[nodiscard]] static Health healthOf(
+        const storage::FsSnapshot& snapshot) noexcept;
+
+    /// Gives the check what the health calls for.
+    void publish(const Published& next);
+
+    /// Reads the ID again and gives the check what it says.
+    void reread(core::Instant<core::ms> at);
+
+    FlashU3Check& flash_;
+    const storage::FsService& files_;
+    storage::IExternalFlashIdentity& identity_;
+    std::optional<storage::U3Look> passed_;
+    std::optional<Published> last_;
+};
+
+}  // namespace diag

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8DDE-78DD-1BAE-C574
+// uses-cert: stamp-file GOLD D67D-32DA-CA42-255E
 /// @file
 /// The Wi-Fi routes: gate, one port call, answer.
 
@@ -11,6 +11,7 @@
 #include "api/long_constants.hpp"
 #include "api/status_answers.hpp"
 #include "api/wifi_codec.hpp"
+#include "api/wifi_constants.hpp"
 
 namespace api {
 
@@ -18,18 +19,6 @@ namespace {
 
 using boot::HttpStatus;
 using commands::CommandId;
-
-/// Asks the restart of a stored change and answers it.
-// uses-cert: stamp GOLD 6C31-88BF-3FF3-32DF
-boot::HttpResponse restartingAnswer(IRestartScheduler& restart,
-                                    std::string_view status)
-{
-    const auto scheduled = restart.restartAfter(kRebootDelay);
-    if (!scheduled) {
-        return portFailureResponse(PortDomain::System, scheduled.error());
-    }
-    return okResponse(serializeRebootAnswer(status, kRebootDelay));
-}
 
 /// The answer of a failed scan.
 // uses-cert: stamp GOLD 56FC-F29C-F0CE-C971
@@ -43,7 +32,7 @@ boot::HttpResponse scanFailure(PortFailure failure)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 02A0-A07C-FDE5-82FB
+// uses-cert: stamp GOLD CF6C-A928-068D-49A2
 boot::HttpResponse WifiProvisionEndpoint::handle(
     const boot::HttpRequest& request)
 {
@@ -56,21 +45,21 @@ boot::HttpResponse WifiProvisionEndpoint::handle(
         return {HttpStatus::BadRequest, errorAnswer(wifiProvisionErrorToken(
                                             credentials.error()))};
     }
-    return storeAndRestart(*credentials);
+    return storeAndAnswer(*credentials);
 }
 
-// uses-cert: stamp GOLD DEBC-5278-3C47-C787
-boot::HttpResponse WifiProvisionEndpoint::storeAndRestart(
+// uses-cert: stamp GOLD 9ACE-AD7E-429A-14BD
+boot::HttpResponse WifiProvisionEndpoint::storeAndAnswer(
     const boot::WifiCredentials& credentials)
 {
     const auto stored = port_.store(credentials);
     if (!stored) {
         return portFailureResponse(PortDomain::System, stored.error());
     }
-    return restartingAnswer(restart_, tokens::kSaved);
+    return okResponse(serializeRebootAnswer(tokens::kSaved, kNoRestart));
 }
 
-// uses-cert: stamp GOLD 9E16-73C5-4B02-7CDE
+// uses-cert: stamp GOLD D2C6-D959-EFBF-52CB
 boot::HttpResponse WifiResetEndpoint::handle(
     const boot::HttpRequest& request)
 {
@@ -82,7 +71,7 @@ boot::HttpResponse WifiResetEndpoint::handle(
     if (!forgotten) {
         return portFailureResponse(PortDomain::System, forgotten.error());
     }
-    return restartingAnswer(restart_, tokens::kReset);
+    return okResponse(serializeRebootAnswer(tokens::kReset, kNoRestart));
 }
 
 // uses-cert: stamp GOLD 0C57-8A31-47D3-C6E0

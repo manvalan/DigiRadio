@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 993E-48C1-397A-405C
+// uses-cert: stamp-file GOLD 8B4C-FABB-2515-7874
 /// @file
 /// The settings of an SPI host and of the devices that share it.
 #pragma once
@@ -11,6 +11,10 @@
 #include "core/quantity.hpp"
 
 namespace platform {
+
+/// The SPI hosts the board uses: the one of the radio and the DSP, and the
+/// one of the external flash.
+enum class SpiHostId : std::uint8_t { Audio, ExtFlash };
 
 /// Polarity and phase of the SPI clock, numbered as the data sheets do.
 enum class SpiMode : std::uint8_t { Mode0, Mode1, Mode2, Mode3 };

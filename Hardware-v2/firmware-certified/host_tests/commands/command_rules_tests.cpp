@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9514-A332-D673-E3D0
+// uses-cert: stamp-file GOLD B20C-3BCA-BDB2-546D
 /// @file
 /// Host tests of the command registry: every command on every channel.
 
@@ -73,6 +73,7 @@ constexpr std::array<ExpectedVerdicts, commands::kCommandCount> kExpected{{
     {CommandId::GrantConfirmConsent, Verdict::Allowed, Verdict::Denied},
     {CommandId::BtStatus, Verdict::Allowed, Verdict::Allowed},
     {CommandId::BtPair, Verdict::Allowed, Verdict::Allowed},
+    {CommandId::FsFormat, Verdict::Allowed, Verdict::Denied},
 }};
 
 /// True when the side effect writes, erases or confirms an image or a memory,
@@ -144,12 +145,12 @@ TEST(CommandRules, TableHasOneRowPerCommandInOrder)
 
 // The Bluetooth has these two commands and no other: none hands text to the
 // module.
-// uses-cert: stamp GOLD 558C-32F5-8A81-C2A8
+// uses-cert: stamp GOLD DCF9-F6D0-F429-D6C3
 TEST(CommandRules, TheBluetoothHasNoPassthroughCommand)
 {
     const auto first = static_cast<std::size_t>(CommandId::BtStatus);
     const auto second = static_cast<std::size_t>(CommandId::BtPair);
-    ASSERT_EQ(second + 1, commands::kCommandCount);
+    ASSERT_EQ(second + 2, commands::kCommandCount);
     ASSERT_EQ(first + 1, second);
     EXPECT_EQ(commands::kCommandTable[first].sideEffect, SideEffect::ReadOnly);
     EXPECT_EQ(commands::kCommandTable[second].sideEffect,
@@ -231,6 +232,14 @@ TEST(CommandRules, AnalogOnIsHttpOnlyAndAnalogOffIsOnBothChannels)
               Verdict::Allowed);
     EXPECT_EQ(effectOf(CommandId::AnalogOn), SideEffect::AnalogPower);
     EXPECT_EQ(effectOf(CommandId::AnalogOff), SideEffect::AnalogPower);
+}
+
+// uses-cert: stamp GOLD ECCF-D3B1-9ED3-03B4
+TEST(CommandRules, FormattingTheFilesystemIsAnEraseOverHttpOnly)
+{
+    EXPECT_EQ(commands::allows(CommandId::FsFormat, Channel::Ble),
+              Verdict::Denied);
+    EXPECT_EQ(effectOf(CommandId::FsFormat), SideEffect::Erase);
 }
 
 // The preference rows store configuration; only removing it works over BLE.
