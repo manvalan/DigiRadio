@@ -1,10 +1,13 @@
-// uses-cert: stamp-file GOLD ADC7-6A67-08E6-C57A
+// uses-cert: stamp-file GOLD 5FF7-BCA4-FC2A-7B2A
 /// @file
 /// Values used by the tests of the sleep timer.
 #pragma once
 
+#include <cstddef>
+
 #include "core/point.hpp"
 #include "core/units.hpp"
+#include "svc/sleep_messages.hpp"
 #include "svc/sleep_timer.hpp"
 
 namespace svc_test {
@@ -73,5 +76,13 @@ constexpr core::VolumeLevel kLoudestChoice =
     core::VolumeLevel::fixed(core::Level<core::ddB>{120});
 constexpr core::VolumeLevel kLoudestAtHalf =
     core::VolumeLevel::fixed(core::Level<core::ddB>{-340});
+
+/// Status before anything, and one in the middle of a fade out.
+constexpr svc::SleepStatus kIdleStatus{};
+constexpr svc::SleepStatus kFadingStatus{
+    svc::SleepPhase::Fading, core::Delay<core::s>{15}, 0};
+
+/// Requests each of the two threads goes through.
+constexpr std::size_t kManyRequests = 1000;
 
 }  // namespace svc_test

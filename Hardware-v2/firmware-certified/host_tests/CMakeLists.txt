@@ -1373,12 +1373,17 @@ target_link_libraries(sleep_fade_tests PRIVATE svc_clock GTest::gtest_main)
 add_test(NAME sleep_fade_tests COMMAND sleep_fade_tests)
 
 add_library(svc_sleep
-  ../components/services/src/sleep_output.cpp)
+  ../components/services/src/sleep_output.cpp
+  ../components/services/src/sleep_desk.cpp)
 target_link_libraries(svc_sleep PUBLIC svc_clock svc_playback)
 
 add_executable(sleep_output_tests services/sleep_output_tests.cpp)
 target_link_libraries(sleep_output_tests PRIVATE svc_sleep GTest::gtest_main)
 add_test(NAME sleep_output_tests COMMAND sleep_output_tests)
+
+add_executable(sleep_desk_tests services/sleep_desk_tests.cpp)
+target_link_libraries(sleep_desk_tests PRIVATE svc_sleep GTest::gtest_main)
+add_test(NAME sleep_desk_tests COMMAND sleep_desk_tests)
 # ---- audio_io (chapter 8) ----
 add_library(aio_lib
   ../components/audio_io/src/i2s_link_config.cpp

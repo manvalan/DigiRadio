@@ -22,13 +22,13 @@
   "level": "gold",
   "summary": {
     "module": {
-      "gold": 1129
+      "gold": 1134
     },
     "class": {
-      "gold": 1128
+      "gold": 1137
     },
     "function": {
-      "gold": 4806
+      "gold": 4818
     }
   },
   "failures": {},
@@ -81417,6 +81417,58 @@
     },
     {
       "kind": "module",
+      "name": "components/services/include/svc/sleep_desk.hpp",
+      "path": "components/services/include/svc/sleep_desk.hpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        39
+      ],
+      "sha256": "61f0a08a7e7b7001324c7cb02b8c7f4dbb9b12a8095e0b111789897577991e71",
+      "metrics": {
+        "length_lines": 39,
+        "max_line_width": 73,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "6A25-4C43-A664-5D48",
+      "children": [
+        {
+          "kind": "class",
+          "name": "svc::SleepDesk",
+          "path": "components/services/include/svc/sleep_desk.hpp",
+          "language": "cpp",
+          "lines": [
+            14,
+            37
+          ],
+          "sha256": "33a10178f339d7f2e83ebc731e5ea8c04a2d5babfcc1a4285387a663a504aee8",
+          "metrics": {
+            "field_count": 4,
+            "method_count": 5,
+            "length_lines": 24,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 9
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "F4A0-1095-04B3-8063",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "components/services/include/svc/sleep_fade.hpp",
       "path": "components/services/include/svc/sleep_fade.hpp",
       "language": "cpp",
@@ -81439,6 +81491,186 @@
       "certified": true,
       "stamp": "7ABE-38DA-1EBA-422C",
       "children": []
+    },
+    {
+      "kind": "module",
+      "name": "components/services/include/svc/sleep_messages.hpp",
+      "path": "components/services/include/svc/sleep_messages.hpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        70
+      ],
+      "sha256": "6f2791231c031d1bb7941439f7361b2fab43b2a73171f2da6f8b02f5166e3f97",
+      "metrics": {
+        "length_lines": 70,
+        "max_line_width": 65,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "AA23-7888-5A79-CED0",
+      "children": [
+        {
+          "kind": "class",
+          "name": "svc::SleepStart",
+          "path": "components/services/include/svc/sleep_messages.hpp",
+          "language": "cpp",
+          "lines": [
+            16,
+            21
+          ],
+          "sha256": "19e1e0cb0da79757d5701e7991393a8e9e5de695eaf22ce0109543d9dd97ff90",
+          "metrics": {
+            "field_count": 1,
+            "method_count": 1,
+            "length_lines": 6,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 1,
+            "weighted_complexity": 0
+          },
+          "violations": [
+            {
+              "rule_id": "CC-015",
+              "severity": "info",
+              "title": "Public members of a class are documented",
+              "metric": "undocumented_public_members",
+              "value": 1,
+              "threshold": 0,
+              "operator": "==",
+              "line": 16,
+              "suppressed": false
+            }
+          ],
+          "score": 98,
+          "level": "gold",
+          "certified": true,
+          "stamp": "53B0-CEDE-D0B4-397F",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "svc::SleepCancel",
+          "path": "components/services/include/svc/sleep_messages.hpp",
+          "language": "cpp",
+          "lines": [
+            24,
+            27
+          ],
+          "sha256": "40b2d34b099bbcf17c7758ff65a5cab1c58502fb249a32f7bd060aaa3167514d",
+          "metrics": {
+            "field_count": 0,
+            "method_count": 1,
+            "length_lines": 4,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "2ABD-0F6F-A631-3378",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "svc::SleepWake",
+          "path": "components/services/include/svc/sleep_messages.hpp",
+          "language": "cpp",
+          "lines": [
+            30,
+            33
+          ],
+          "sha256": "0582d772a27ca56c495b14aa3f11de9fe646b878fb8f46096ba557b760e41518",
+          "metrics": {
+            "field_count": 0,
+            "method_count": 1,
+            "length_lines": 4,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "0003-1CCE-6686-58CD",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "svc::SleepYield",
+          "path": "components/services/include/svc/sleep_messages.hpp",
+          "language": "cpp",
+          "lines": [
+            36,
+            39
+          ],
+          "sha256": "2c195cd2fa452a3a3050677098b7bf9fbb49bf86e5daf38977932ecc546a6876",
+          "metrics": {
+            "field_count": 0,
+            "method_count": 1,
+            "length_lines": 4,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "3B05-182E-F98A-98F3",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "svc::SleepStatus",
+          "path": "components/services/include/svc/sleep_messages.hpp",
+          "language": "cpp",
+          "lines": [
+            56,
+            65
+          ],
+          "sha256": "a6d3a3eb13c58a413ed459246b5480bbb7125f119a00f35d30bb787dbf0bd4a7",
+          "metrics": {
+            "field_count": 3,
+            "method_count": 1,
+            "length_lines": 10,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 1,
+            "weighted_complexity": 0
+          },
+          "violations": [
+            {
+              "rule_id": "CC-015",
+              "severity": "info",
+              "title": "Public members of a class are documented",
+              "metric": "undocumented_public_members",
+              "value": 1,
+              "threshold": 0,
+              "operator": "==",
+              "line": 56,
+              "suppressed": false
+            }
+          ],
+          "score": 98,
+          "level": "gold",
+          "certified": true,
+          "stamp": "9F92-BD0F-D24B-DC80",
+          "children": []
+        }
+      ]
     },
     {
       "kind": "module",
@@ -81488,6 +81720,84 @@
           "level": "gold",
           "certified": true,
           "stamp": "9103-A002-C998-680E",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/services/include/svc/sleep_ports.hpp",
+      "path": "components/services/include/svc/sleep_ports.hpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        40
+      ],
+      "sha256": "f5a52b5c44a1dae41d85442fb5fc49c4dc8cf0be10354595e5a84a90eaeec789",
+      "metrics": {
+        "length_lines": 40,
+        "max_line_width": 73,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "28C8-DEA7-0630-9402",
+      "children": [
+        {
+          "kind": "class",
+          "name": "svc::ISleepControl",
+          "path": "components/services/include/svc/sleep_ports.hpp",
+          "language": "cpp",
+          "lines": [
+            13,
+            25
+          ],
+          "sha256": "aa3bd4111d8f2c44b4acb0e2ad4f66efdcd31aae276789a917bc2d728d899dfa",
+          "metrics": {
+            "field_count": 0,
+            "method_count": 3,
+            "length_lines": 13,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "094F-093C-386A-498B",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "svc::ISleepInbox",
+          "path": "components/services/include/svc/sleep_ports.hpp",
+          "language": "cpp",
+          "lines": [
+            28,
+            38
+          ],
+          "sha256": "eb665efb6ea2bcadaeb38092ec8bb26d572045667dc198db1217fd16afb028cf",
+          "metrics": {
+            "field_count": 0,
+            "method_count": 3,
+            "length_lines": 11,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "7C51-BFA3-A02F-14BE",
           "children": []
         }
       ]
@@ -87852,6 +88162,228 @@
               "level": "gold",
               "certified": true,
               "stamp": "EB0F-6DE0-09A3-8D50",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/services/src/sleep_desk.cpp",
+      "path": "components/services/src/sleep_desk.cpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        43
+      ],
+      "sha256": "7b0fbdfcfbb475b67287231f394385752ecd25974d70d9efa156e049e5f59eb9",
+      "metrics": {
+        "length_lines": 43,
+        "max_line_width": 79,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "55D1-77A5-A321-3981",
+      "children": [
+        {
+          "kind": "class",
+          "name": "svc::SleepDesk",
+          "path": "components/services/src/sleep_desk.cpp",
+          "language": "cpp",
+          "lines": [
+            10,
+            41
+          ],
+          "sha256": "685530883afe7e9995412e84980199ae848a1c84a8b77f9ae6834128aeedcb65",
+          "metrics": {
+            "length_lines": 32
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "5C25-FC3C-E7F3-8901",
+          "children": [
+            {
+              "kind": "function",
+              "name": "svc::SleepDesk::SleepDesk",
+              "path": "components/services/src/sleep_desk.cpp",
+              "language": "cpp",
+              "lines": [
+                10,
+                10
+              ],
+              "sha256": "67777476b7c3cb00c32e017543e4e3879632dd7259d55cdd2d302475654c3712",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 1,
+                "max_line_width": 79,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "6174-A9E1-CCC3-B9D9",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "svc::SleepDesk::request",
+              "path": "components/services/src/sleep_desk.cpp",
+              "language": "cpp",
+              "lines": [
+                12,
+                23
+              ],
+              "sha256": "6b2ce54d88adc8cbfc63c7624888c049ce3d21ad1e5f43441019fc1a71dba16a",
+              "metrics": {
+                "cyclomatic_complexity": 5,
+                "parameter_count": 1,
+                "length_lines": 12,
+                "max_line_width": 75,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 2,
+                "boolean_parameters": 0,
+                "activated_objects": 4,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "49E9-FBB1-EF68-8A9C",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "svc::SleepDesk::status",
+              "path": "components/services/src/sleep_desk.cpp",
+              "language": "cpp",
+              "lines": [
+                25,
+                29
+              ],
+              "sha256": "4a92f5b9dd73cdc08575bab456a762ecaa9f428f98f2400a272bc3aa7547f616",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 5,
+                "max_line_width": 40,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "53C4-43FE-B9F6-10A0",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "svc::SleepDesk::take",
+              "path": "components/services/src/sleep_desk.cpp",
+              "language": "cpp",
+              "lines": [
+                31,
+                35
+              ],
+              "sha256": "a7a60f4dd0a1151b641830efba6f7efaeef7cbc524be30cc80ed4840726a360c",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 5,
+                "max_line_width": 49,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "5951-0705-DF19-8706",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "svc::SleepDesk::publish",
+              "path": "components/services/src/sleep_desk.cpp",
+              "language": "cpp",
+              "lines": [
+                37,
+                41
+              ],
+              "sha256": "6150cc12348b486cc4fd1e9fab2d59e8e7e60d08a847cf3c698d84b735808925",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 5,
+                "max_line_width": 50,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 3,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "E16E-8364-205C-3555",
               "children": []
             }
           ]
@@ -206807,6 +207339,277 @@
     },
     {
       "kind": "module",
+      "name": "host_tests/services/sleep_desk_tests.cpp",
+      "path": "host_tests/services/sleep_desk_tests.cpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        101
+      ],
+      "sha256": "b03fe7e5e4cf5a05223d8976f91e44311b54d7b5d64a12602aa969ca7dd7f934",
+      "metrics": {
+        "length_lines": 101,
+        "max_line_width": 70,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "5EF7-ABE9-5118-78A3",
+      "children": [
+        {
+          "kind": "function",
+          "name": "waitingAfter",
+          "path": "host_tests/services/sleep_desk_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            26,
+            34
+          ],
+          "sha256": "d16beb5ab8b177652c2b84f787f87c207df64a4073dc130cecb22cf2b7c62e17",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 9,
+            "max_line_width": 68,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 4,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "6285-94FE-EF6A-0E34",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(SleepDesk,AWakeReplacesNothing)",
+          "path": "host_tests/services/sleep_desk_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            36,
+            41
+          ],
+          "sha256": "4ea4be8820501870eb0a177b59f02433548f152572f8cf3bccd90b779bbef344",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 6,
+            "max_line_width": 53,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "1E80-8829-873E-7AAD",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(SleepDesk,TheOtherRequestsReplaceWhatIsWaiting)",
+          "path": "host_tests/services/sleep_desk_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            43,
+            49
+          ],
+          "sha256": "1d6614b01b2dba89e06391704033e902790a306b8d78babd3b5c6d874c88954b",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 7,
+            "max_line_width": 63,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "B6A5-9D31-2076-C05B",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(SleepDesk,ATakenRequestIsGone)",
+          "path": "host_tests/services/sleep_desk_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            51,
+            59
+          ],
+          "sha256": "f152936367ae95086d7ec19224fe0e340dcd78d936497968e322a260b27ad403",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 9,
+            "max_line_width": 37,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "6B6E-E783-590F-9B9B",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(SleepDesk,RefusesOnlyAStartWithTheAnalogSupplyOff)",
+          "path": "host_tests/services/sleep_desk_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            61,
+            72
+          ],
+          "sha256": "9fbf3f5e38e9a9f81b5c897d63991d13d2efb8779c9adeb78493b5ce7696d545",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 12,
+            "max_line_width": 56,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "2C29-6C9F-A6EE-7B5F",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(SleepDesk,AnswersTheLastPublishedStatus)",
+          "path": "host_tests/services/sleep_desk_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            74,
+            81
+          ],
+          "sha256": "6fe2babd6c4d25f28ef8626b3294f4a3d9529c86b9c3f20225856d27e7b96a22",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 8,
+            "max_line_width": 46,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "8B80-73E7-413F-F110",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(SleepDesk,PassesRequestsAndStatusBetweenTasks)",
+          "path": "host_tests/services/sleep_desk_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            83,
+            99
+          ],
+          "sha256": "25b00839e31fb54776446b6af5a738effada4a7e0f8a0d21e758429aac83d737",
+          "metrics": {
+            "cyclomatic_complexity": 3,
+            "parameter_count": 2,
+            "length_lines": 17,
+            "max_line_width": 66,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 4,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "3DE4-EA39-D604-4F5C",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "host_tests/services/sleep_fade_tests.cpp",
       "path": "host_tests/services/sleep_fade_tests.cpp",
       "language": "cpp",
@@ -207697,11 +208500,11 @@
       "language": "cpp",
       "lines": [
         2,
-        77
+        88
       ],
-      "sha256": "1c0182aa08522d8b9a5b22326d9411639267066a728fc60944fc953a41fa4487",
+      "sha256": "83d7b2aee4bc8d903c44d0f91dbd51cee4a2b61c44d49a3de936dc6b0a803de0",
       "metrics": {
-        "length_lines": 76,
+        "length_lines": 87,
         "max_line_width": 76,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -207712,7 +208515,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "ADC7-6A67-08E6-C57A",
+      "stamp": "5FF7-BCA4-FC2A-7B2A",
       "children": []
     },
     {
@@ -226418,5 +227221,5 @@
       ]
     }
   ],
-  "certificate_id": "4E43-069D-7E59-A7D9"
+  "certificate_id": "E47D-433D-A4EC-B07D"
 }
