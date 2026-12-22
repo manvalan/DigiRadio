@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7421-D8A6-9D9F-9B3B
+// uses-cert: stamp-file GOLD E26A-CD2E-754D-1D17
 /// @file
 /// Decision to move to a stronger node of the same network.
 
@@ -8,30 +8,29 @@
 
 namespace boot {
 
-// uses-cert: stamp GOLD 9C2C-9111-8E72-F45E
+// uses-cert: stamp GOLD B013-7770-979A-CD4A
 void RoamPolicy::observe(const RoamInput& input)
 {
     countWeak(input.link.rssi);
     decision_.reset();
     const bool ready = weakReadings_ >= kRoamWeakReadingsRequired;
-    if (input.otaActive || !ready || !pauseElapsed(input.nowMs)) {
+    if (input.otaActive || !ready || !pauseElapsed(input.now)) {
         return;
     }
     decision_ = bestNode(input);
     if (decision_) {
-        lastMoveMs_ = input.nowMs;
-        hasMoved_ = true;
+        lastMove_ = input.now;
         weakReadings_ = 0;
     }
 }
 
-// uses-cert: stamp GOLD B121-EFF4-1FFD-6D5B
+// uses-cert: stamp GOLD E3DA-94BA-856E-D287
 std::optional<Bssid> RoamPolicy::decision() const noexcept
 {
     return decision_;
 }
 
-// uses-cert: stamp GOLD 823F-123B-13F1-109A
+// uses-cert: stamp GOLD 1CDA-E015-7450-4FBA
 void RoamPolicy::countWeak(std::int8_t rssi) noexcept
 {
     if (rssi >= kRoamThresholdDbm) {
@@ -41,13 +40,13 @@ void RoamPolicy::countWeak(std::int8_t rssi) noexcept
     }
 }
 
-// uses-cert: stamp GOLD E38E-424E-75B8-1DEF
-bool RoamPolicy::pauseElapsed(std::uint32_t nowMs) const noexcept
+// uses-cert: stamp GOLD 9801-65AE-DB8C-8BD1
+bool RoamPolicy::pauseElapsed(core::Instant<core::ms> now) const noexcept
 {
-    return !hasMoved_ || nowMs - lastMoveMs_ >= kRoamMinIntervalMs;
+    return !lastMove_ || now - *lastMove_ >= kRoamMinInterval;
 }
 
-// uses-cert: stamp GOLD 6226-3859-0D62-182A
+// uses-cert: stamp GOLD FA16-31DE-5A37-A1B0
 std::optional<Bssid> RoamPolicy::bestNode(const RoamInput& input) const
 {
     const int needed = input.link.rssi + kRoamHysteresisDb;

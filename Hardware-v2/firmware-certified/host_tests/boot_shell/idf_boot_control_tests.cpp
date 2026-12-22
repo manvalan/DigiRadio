@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3F26-0C75-5236-A91B
+// uses-cert: stamp-file GOLD 32A4-241D-F505-F020
 /// @file
 /// Tests of the boot control: each command reaches the OTA seam once, only
 /// confirmRunning marks the image valid, and no command writes a slot.
@@ -121,12 +121,12 @@ TEST_F(BootControlTest, OnlyConfirmRunningMarksValid)
     EXPECT_EQ(ota_.state.calls.markValids, 0);
 }
 
-// uses-cert: stamp GOLD 3515-84BF-E110-C091
+// uses-cert: stamp GOLD 9E0C-094F-28C2-854C
 TEST_F(BootControlTest, RestartAsksForTheApprovedDelay)
 {
     control_.restart();
     ASSERT_EQ(restart_.delays().size(), 1U);
-    EXPECT_EQ(restart_.delays().front(), boot::kRestartDelayMs);
+    EXPECT_EQ(restart_.delays().front(), boot::kRestartDelay);
 }
 
 // uses-cert: stamp GOLD E6D9-F718-B429-5C2F

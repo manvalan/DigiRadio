@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7A6E-0D44-03FA-2B3D
+// uses-cert: stamp-file GOLD 487F-8ED5-84E4-7ECE
 /// @file
 /// Host tests of the health endpoint: a pure query that never changes the
 /// confirmation of the running image.
@@ -17,19 +17,23 @@
 #include "fakes.hpp"
 #include "fakes_io.hpp"
 #include "test_constants.hpp"
+#include "../instant_at.hpp"
 
 namespace {
+
+using test_time::at;
 
 /// Firmware name of the sample build.
 constexpr char kSampleFirmware[] = "digiradio-v2";
 
 /// Health of a board that is working, past the stability window.
-// uses-cert: stamp GOLD B5FE-5EA1-76F0-FC73
+// uses-cert: stamp GOLD C78E-6C06-7873-2F51
 boot::HealthReport matureReport()
 {
     boot::HealthReport report{};
     report.snapshot = boot::HealthSnapshot{
-        boot::kStabilityWindowMs + boot_test::kSampleUptimeMs, true, true,
+        at(boot::kStabilityWindow + boot_test::kSampleUptime), true,
+        true,
         false, boot::HistoryHealth::Ok};
     report.reset = boot::ResetKind::PowerOn;
     report.abnormalCount = 0;

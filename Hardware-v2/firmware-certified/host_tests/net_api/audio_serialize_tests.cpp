@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 916D-FEC5-FF64-6066
+// uses-cert: stamp-file GOLD 0BB7-AE79-FC22-0F9E
 /// @file
 /// Contract tests of GET /api/audio/profile.
 
@@ -44,6 +44,14 @@ TEST(AudioProfileSerializer, WritesEverySourceToken)
     EXPECT_NE(api::serializeAudioProfile(profile).find(
                   R"("active_source":"beep")"),
               std::string::npos);
+}
+
+// uses-cert: stamp GOLD 4822-CBBA-49E5-CA8D
+TEST(AudioProfileSerializer, WritesTheEsp32SourceAsRadio)
+{
+    api::AudioProfileView profile = api_test::factoryProfile();
+    profile.source = api::AudioSource::Esp32;
+    EXPECT_EQ(api::serializeAudioProfile(profile), api_test::kFactoryBody);
 }
 
 // uses-cert: stamp GOLD 6F0E-B664-7C90-A1A3

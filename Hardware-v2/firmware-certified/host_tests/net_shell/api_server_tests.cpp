@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9BF3-F92C-44D2-FDBA
+// uses-cert: stamp-file GOLD E5CA-42C0-F958-8B8A
 /// @file
 /// ApiServer over the fake HTTP seam.
 #include <gtest/gtest.h>
@@ -19,6 +19,7 @@
 #include "api/tuner_query_endpoints.hpp"
 #include "audio_test_profile.hpp"
 #include "boot_shell/shell_constants.hpp"
+#include "concurrent_reader.hpp"
 #include "endpoint_test_support.hpp"
 #include "fake_audio_control.hpp"
 #include "fake_boot_parts.hpp"
@@ -281,6 +282,21 @@ TEST_F(ApiServerTest, IsServingOnlyAfterAnAnsweredRequest)
     EXPECT_FALSE(server_.isServing());
 
     static_cast<void>(send(api::kApiRouteTable.front(), ""));
+
+    EXPECT_TRUE(server_.isServing());
+}
+
+/// Serving is read from another task while the server task answers.
+// uses-cert: stamp GOLD F615-BBDB-D191-F593
+TEST_F(ApiServerTest, ServingIsReadWhileARequestIsServed)
+{
+    ASSERT_TRUE(server_.start().has_value());
+    auto reader = boot_shell_test::readUntilTrue(
+        [this] { return server_.isServing(); });
+
+    static_cast<void>(send(api::kApiRouteTable.front(), ""));
+    reader.request_stop();
+    reader.join();
 
     EXPECT_TRUE(server_.isServing());
 }
