@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9E75-B118-B518-3F39
+// uses-cert: stamp-file GOLD 2E41-A7E2-8742-FD7F
 /// @file
 /// Composition root of the boot path: the ESP-IDF seams, the boot classes and
 /// the order in which they are wired. Each group is built from the groups
@@ -23,7 +23,10 @@
 #include "ble_shell/nvs_password_store.hpp"
 #include "boot/application.hpp"
 #include "boot/ble_status.hpp"
+#include "boot/announcing_credential_sink.hpp"
 #include "boot/credential_presence.hpp"
+#include "boot/credential_revision_cell.hpp"
+#include "boot/saved_credentials_join.hpp"
 #include "boot/fallback_credential_source.hpp"
 #include "boot/boot_loop_guard.hpp"
 #include "boot/analog_view.hpp"
@@ -202,7 +205,7 @@ struct Roaming {
     boot::PeriodicPair loop;
 };
 
-// uses-cert: stamp GOLD 390B-8D35-EBED-06D6
+// uses-cert: stamp GOLD 0BBD-7106-1667-6380
 struct MaintenanceStores {
     /// Builds the stores over the NVS seam; the safe credentials are the
     /// fallback of the production ones.
@@ -215,9 +218,12 @@ struct MaintenanceStores {
     boot_shell::NvsBlobStore wifiBlobs;
     /// Password record of the BLE maintenance.
     ble_shell::NvsPasswordStore passwords;
-    /// Production Wi-Fi credentials: read, and written by the wifi-set
-    /// command; the safe namespace is never written.
+    /// Production Wi-Fi credentials; the safe namespace is never written.
     boot_shell::NvsWifiProdStore wifi;
+    /// Number of the last save, from the BLE task to the Wi-Fi task.
+    boot::CredentialRevisionCell revisions;
+    /// What wifi-set writes through: saves, then announces.
+    boot::AnnouncingCredentialSink sink{wifi, revisions};
     /// Credentials the boot uses: the production ones first, then the safe.
     boot::FallbackCredentialSource credentials;
 };
@@ -264,12 +270,11 @@ struct MaintenanceGuard {
     ble_maint::PhysicalPresence presence;
 };
 
-// uses-cert: stamp GOLD FE42-803E-B218-79A1
+// uses-cert: stamp GOLD E2BE-8B4D-3E87-09FA
 struct Maintenance {
     /// Builds the maintenance pieces over the storage, the persistence and
     /// the board clock.
-    Maintenance(StorageSeams& storage, Persistence& persistence,
-                const core::IMonotonicClock& clock);
+    Maintenance(StorageSeams& storage, Persistence& persistence, Link& link);
 
     /// Stores of the password and of the Wi-Fi credentials.
     MaintenanceStores stores;
@@ -283,6 +288,8 @@ struct Maintenance {
     boot::BleStatusCell bleStatus;
     /// What the start found and published: read by the health card.
     StartStatus start;
+    /// Joins with newly saved credentials, on the Wi-Fi task.
+    boot::SavedCredentialsJoin rejoin;
 };
 
 /// The Bluetooth module as the rest of the board sees it: where it is, and
@@ -375,7 +382,7 @@ struct SupervisionParts {
 
 /// Decisions of the boot: the health source, the application, the stop
 /// condition of the loops, the confirm task and the Wi-Fi sampling task.
-// uses-cert: stamp GOLD 8FC1-9D88-17FA-B9D1
+// uses-cert: stamp GOLD B03E-3FD2-FBC8-2DB9
 struct Supervision {
     /// Builds the decisions over the parts they are given and over what the
     /// confirmation waits for.
@@ -391,6 +398,8 @@ struct Supervision {
     boot_shell::PermanentRun run;
     /// Confirm loop, started as a task of the system.
     boot_shell::ConfirmTask confirm;
+    /// The join with saved credentials, then the station and the roaming.
+    boot::PeriodicPair wifiWork;
     /// Wi-Fi sampling loop, its own supervised task: it joins again a lost
     /// link, whatever the confirm task is doing.
     boot_shell::PeriodicTask wifiTask;
@@ -410,7 +419,7 @@ struct Seams {
 
 /// The groups every other group stands on: persistence, link, roaming,
 /// maintenance, Bluetooth, platform and confirmation.
-// uses-cert: stamp GOLD 11FF-38EE-2C78-82ED
+// uses-cert: stamp GOLD 685A-385C-C5A1-0D25
 struct Foundations {
     /// Builds the groups every other group stands on, over the seams.
     explicit Foundations(Seams& seams);
@@ -447,7 +456,7 @@ struct BleSideParts {
 };
 
 /// BLE maintenance: its endpoints, router, service and task.
-// uses-cert: stamp GOLD 9AB7-1BDC-E7A4-9183
+// uses-cert: stamp GOLD BD9C-2040-1915-3E14
 struct BleSide {
     /// Builds the BLE maintenance over the parts it is given.
     explicit BleSide(const BleSideParts& parts);

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7182-1DF6-8248-E5EA
+// uses-cert: stamp-file GOLD 9FC3-C51F-9F1B-8DB0
 /// @file
 /// Host tests of the start order: record the boot first, read the recovery
 /// button, apply the guard, connect, serve, and confirm only after the window.
@@ -223,7 +223,7 @@ TEST_F(ApplicationTest, StackStartsOnceBeforeTheStation)
 }
 
 /// A board without credentials, whose BLE is in the given state.
-// uses-cert: stamp GOLD 50B3-6DAF-A2B8-0BF8
+// uses-cert: stamp GOLD ED07-14C9-D427-CB50
 class NoCredentialsBootTest : public ApplicationTest {
 protected:
     /// Removes the credentials and shows the BLE state on the health card.
@@ -235,6 +235,19 @@ protected:
         report.radio.ble = ble;
         report.radio.bleFailuresInARow = failures;
         health_.setReport(report);
+    }
+
+    /// Boots and ticks once a minute, for a quarter of an hour.
+    // uses-cert: stamp GOLD 3260-3BF4-7A41-B2F4
+    void runAQuarterOfAnHour()
+    {
+        auto app = application();
+        static_cast<void>(app.startOrder());
+        for (auto now = boot_test::kOneMinute;
+             now <= boot_test::kQuarterOfAnHour;
+             now = now + boot_test::kOneMinute) {
+            static_cast<void>(app.confirmTick(at(now)));
+        }
     }
 };
 
@@ -248,58 +261,29 @@ TEST_F(NoCredentialsBootTest, MissingCredentialsArePublished)
     EXPECT_EQ(network_.presence.get(), boot::CredentialPresence::Missing);
 }
 
-/// With no way in, the board leaves for safe at the delay, and only once.
-// uses-cert: stamp GOLD A03B-825F-19C7-A79B
-TEST_F(NoCredentialsBootTest, NoWayInLeavesForSafeOnce)
+/// The lack of a network never sends the board to safe, even with no BLE.
+// uses-cert: stamp GOLD 650A-9151-4606-83B9
+TEST_F(NoCredentialsBootTest, NoCredentialsNeverLeaveForSafe)
 {
     arrange(boot::BleStatus::NoPassword);
-    auto app = application();
-    static_cast<void>(app.startOrder());
-    static_cast<void>(app.confirmTick(
-        at(boot::kNoCredentialsSafeDelay - core::Delay<core::ms>{1})));
-    EXPECT_EQ(log_.countOf("control.restart"), 0U);
-    static_cast<void>(app.confirmTick(at(boot::kNoCredentialsSafeDelay)));
-    static_cast<void>(app.confirmTick(at(boot_test::kOneHourMs)));
-    EXPECT_EQ(log_.countOf("control.selectSlot.1"), 1U);
-    EXPECT_EQ(log_.countOf("control.restart"), 1U);
-}
-
-/// A running BLE keeps the board in this image.
-// uses-cert: stamp GOLD 720A-E5E4-66C8-EFA6
-TEST_F(NoCredentialsBootTest, RunningBleKeepsTheBoard)
-{
-    arrange(boot::BleStatus::Running);
-    auto app = application();
-    static_cast<void>(app.startOrder());
-    static_cast<void>(app.confirmTick(at(boot::kNoCredentialsSafeDelay)));
+    runAQuarterOfAnHour();
+    arrange(boot::BleStatus::TransportFailed,
+            boot_test::kManyBleFailures);
+    runAQuarterOfAnHour();
+    EXPECT_EQ(log_.countOf("control.selectSlot.1"), 0U);
     EXPECT_EQ(log_.countOf("control.restart"), 0U);
 }
 
-/// Past the delay, a stack still being retried keeps the board; the third
-/// failure in a row sends it to safe.
-// uses-cert: stamp GOLD 5CBC-7C77-DB79-26FC
-TEST_F(NoCredentialsBootTest, FailedStackLeavesOnlyAtTheThirdFailure)
+/// Credentials of a network that is not there keep the board in this image.
+// uses-cert: stamp GOLD 25BE-AF59-D30E-35DA
+TEST_F(ApplicationTest, AnUnreachableNetworkNeverLeavesForSafe)
 {
-    constexpr auto down = boot_test::kExpectedBleDownAfterFailures;
-    arrange(boot::BleStatus::TransportFailed, down - 1);
+    boot::HealthReport report = healthAt(boot_test::kOneMinute);
+    report.snapshot.wifiConnected = false;
+    health_.setReport(report);
     auto app = application();
     static_cast<void>(app.startOrder());
-    static_cast<void>(app.confirmTick(at(boot::kNoCredentialsSafeDelay)));
-    EXPECT_EQ(log_.countOf("control.restart"), 0U);
-    arrange(boot::BleStatus::TransportFailed, down);
-    static_cast<void>(app.confirmTick(at(boot::kNoCredentialsSafeDelay)));
-    EXPECT_EQ(log_.countOf("control.restart"), 1U);
-}
-
-/// With the safe image running there is nowhere to go.
-// uses-cert: stamp GOLD 9042-E82D-253C-23DC
-TEST_F(NoCredentialsBootTest, NoSafeImageDoesNothing)
-{
-    arrange(boot::BleStatus::NoPassword);
-    recovery_.slots.setRunning(kSecondSlot);
-    auto app = application();
-    static_cast<void>(app.startOrder());
-    static_cast<void>(app.confirmTick(at(boot::kNoCredentialsSafeDelay)));
+    static_cast<void>(app.confirmTick(at(boot_test::kQuarterOfAnHour)));
     EXPECT_EQ(log_.countOf("control.selectSlot.1"), 0U);
     EXPECT_EQ(log_.countOf("control.restart"), 0U);
 }
