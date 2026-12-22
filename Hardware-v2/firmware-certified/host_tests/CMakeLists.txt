@@ -1225,7 +1225,8 @@ add_test(NAME i2s_link_io_tests COMMAND i2s_link_io_tests)
 add_library(diag_core
   ../components/diag_core/src/diag_check.cpp
   ../components/diag_core/src/diag_registry.cpp
-  ../components/diag_core/src/self_test_with_peripherals.cpp)
+  ../components/diag_core/src/self_test_with_peripherals.cpp
+  ../components/diag_core/src/reading_cell.cpp)
 target_include_directories(diag_core PUBLIC ../components/diag_core/include)
 target_link_libraries(diag_core PUBLIC platform_core boot_core)
 
@@ -1265,3 +1266,20 @@ target_include_directories(compact_status_tests PRIVATE ble_maint)
 target_link_libraries(compact_status_tests PRIVATE ble_maint
   GTest::gtest_main)
 add_test(NAME compact_status_tests COMMAND compact_status_tests)
+
+add_library(diag_board
+  ../components/diag_board/src/analog_gate_check.cpp)
+target_include_directories(diag_board PUBLIC
+  ../components/diag_board/include)
+target_link_libraries(diag_board PUBLIC diag_core)
+
+add_executable(reading_cell_tests diag_core/reading_cell_tests.cpp)
+target_link_libraries(reading_cell_tests PRIVATE diag_core GTest::gtest_main)
+add_test(NAME reading_cell_tests COMMAND reading_cell_tests)
+
+add_executable(analog_gate_check_tests
+  diag_board/analog_gate_check_tests.cpp)
+target_include_directories(analog_gate_check_tests PRIVATE diag_core)
+target_link_libraries(analog_gate_check_tests PRIVATE diag_board
+  GTest::gtest_main)
+add_test(NAME analog_gate_check_tests COMMAND analog_gate_check_tests)

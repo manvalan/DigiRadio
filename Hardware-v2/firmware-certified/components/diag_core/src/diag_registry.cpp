@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6A97-2BD3-2DDD-F0E7
+// uses-cert: stamp-file GOLD F878-27E5-5054-3B95
 /// @file
 /// Registration and reading of the peripheral checks.
 
@@ -36,14 +36,15 @@ Reading DiagRegistry::reading(PeripheralCheck check) const
 }
 
 /// The clock is read after the check, so a reading is never from the future.
-// uses-cert: stamp GOLD 1AF9-CC23-DA8D-AEE1
+// uses-cert: stamp GOLD 224F-87C9-CD52-37A9
 Reading DiagRegistry::judged(PeripheralCheck check, const Reading& pass) const
 {
     if (!pass.takenAtMs.has_value()) {
         return makeReading(Outcome::NotRun, kNoTimeDetail);
     }
     const std::uint32_t age = clock_.nowMs() - *pass.takenAtMs;
-    if (age > kPeripheralMaxAgesMs[static_cast<std::size_t>(check)]) {
+    const auto limit = kPeripheralMaxAgesMs[static_cast<std::size_t>(check)];
+    if (limit.has_value() && age > *limit) {
         return makeReading(Outcome::NotRun, kStaleDetail, pass.takenAtMs);
     }
     return pass;

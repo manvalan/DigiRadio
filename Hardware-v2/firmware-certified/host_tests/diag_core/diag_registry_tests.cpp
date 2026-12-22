@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6EBD-696E-3AB3-601A
+// uses-cert: stamp-file GOLD C466-B80B-EE4E-0043
 /// @file
 /// Host tests of the registry of the peripheral checks.
 
@@ -124,10 +124,10 @@ TEST(DiagRegistry, DuplicateMakesTheSummaryFailedWithAllChecksPassing)
     EXPECT_EQ(filled.registry.summary(), Outcome::Failed);
 }
 
-// uses-cert: stamp GOLD A352-CA86-6630-FDAD
+// uses-cert: stamp GOLD C026-BD05-0700-0106
 TEST(DiagRegistryAge, APassCountsUpToItsMaximumAgeAndNotBeyond)
 {
-    for (std::size_t at = 0; at < diag::kPeripheralCheckCount; ++at) {
+    for (std::size_t at = 0; at < diag_test::kAgedCheckCount; ++at) {
         diag_test::FilledRegistry filled;
         const auto check = diag::kExpectedChecks[at];
         filled.clock.now = diag_test::kSheetAgesMs[at];
@@ -173,4 +173,14 @@ TEST(DiagRegistryAge, AgeIsTheTimeSinceTheReadingAcrossTheClockWrap)
     const diag_test::FakeClock clock;
     const diag::DiagRegistry empty{clock};
     EXPECT_FALSE(empty.ageMs(PeripheralCheck::Charger));
+}
+
+/// bootSafe() is done once, so its pass does not expire.
+// uses-cert: stamp GOLD 45D3-2333-261C-5CC4
+TEST(DiagRegistryAge, TheAnalogGatePassNeverExpires)
+{
+    diag_test::FilledRegistry filled;
+    filled.clock.now = UINT32_MAX;
+    EXPECT_EQ(filled.registry.reading(PeripheralCheck::AnalogGate).outcome,
+              Outcome::Passed);
 }

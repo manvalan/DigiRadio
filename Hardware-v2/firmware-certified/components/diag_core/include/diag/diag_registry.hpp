@@ -23,7 +23,7 @@ enum class Registrations { AllAccepted, Refused };
 /// refused registration is remembered and makes the summary Failed; the
 /// boot goes on. add() runs before the tasks start, so the plain fields
 /// need no lock.
-// uses-cert: stamp GOLD BC39-D909-EF9C-9FF5
+// uses-cert: stamp GOLD 144F-3A1F-8D18-09E3
 class DiagRegistry {
 public:
     /// Judges the age of the readings on this clock, which must outlive the

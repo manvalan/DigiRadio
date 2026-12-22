@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9C61-79CD-8462-DFE7
+// uses-cert: stamp-file GOLD A39F-164F-9F72-47F2
 /// @file
 /// The fixed list of the peripheral checks, their names and the sizes of a
 /// reading. This file holds values only. The Wi-Fi is not listed: it is a
@@ -8,6 +8,7 @@
 #include <array>
 #include <cstddef>
 #include <cstdint>
+#include <optional>
 
 namespace diag {
 
@@ -24,11 +25,12 @@ enum class PeripheralCheck {
     Dsp,
     Radio,
     Bt,
-    Si4684Store
+    Si4684Store,
+    AnalogGate
 };
 
 /// Number of expected checks. Changing the list must change this value too.
-inline constexpr std::size_t kPeripheralCheckCount = 9;
+inline constexpr std::size_t kPeripheralCheckCount = 10;
 
 /// Every expected check, in the order it is reported.
 inline constexpr std::array kExpectedChecks = {
@@ -36,7 +38,7 @@ inline constexpr std::array kExpectedChecks = {
     PeripheralCheck::FlashU3, PeripheralCheck::FlashU7,
     PeripheralCheck::Eui64,   PeripheralCheck::Dsp,
     PeripheralCheck::Radio,   PeripheralCheck::Bt,
-    PeripheralCheck::Si4684Store};
+    PeripheralCheck::Si4684Store, PeripheralCheck::AnalogGate};
 
 static_assert(kExpectedChecks.size() == kPeripheralCheckCount,
               "a check was added or removed: review the list");
@@ -60,11 +62,14 @@ inline constexpr char kBtName[] = "bt";
 /// Name of the check of the stored tuner images.
 inline constexpr char kSi4684StoreName[] = "si4684_store";
 
+/// Name of the check of bootSafe(), which turns the analog domain off.
+inline constexpr char kAnalogGateName[] = "analog_gate";
 /// Names of the checks, indexed by PeripheralCheck.
 inline constexpr std::array<const char*, kPeripheralCheckCount>
     kPeripheralCheckNames = {kChargerName, kGaugeName, kFlashU3Name,
                              kFlashU7Name, kEui64Name, kDspName,
-                             kRadioName,   kBtName,    kSi4684StoreName};
+                             kRadioName,   kBtName,    kSi4684StoreName,
+                             kAnalogGateName};
 
 /// Name of the NVS check of the boot self-test.
 inline constexpr char kNvsName[] = "nvs";
@@ -94,12 +99,21 @@ inline constexpr std::uint32_t kIdentityMaxAgeMs = 180000;
 /// How long a pass of the DSP, the radio and the Bluetooth counts, in ms.
 inline constexpr std::uint32_t kLiveMaxAgeMs = 3000;
 
-/// Maximum age of a pass, indexed by PeripheralCheck.
-inline constexpr std::array<std::uint32_t, kPeripheralCheckCount>
+/// Maximum age of a pass, indexed by PeripheralCheck; empty for a pass that
+/// does not expire, as bootSafe() is done once.
+inline constexpr std::array<std::optional<std::uint32_t>,
+                            kPeripheralCheckCount>
     kPeripheralMaxAgesMs = {
         kPowerMaxAgeMs,    kPowerMaxAgeMs,    kIdentityMaxAgeMs,
         kIdentityMaxAgeMs, kIdentityMaxAgeMs, kLiveMaxAgeMs,
-        kLiveMaxAgeMs,     kLiveMaxAgeMs,     kIdentityMaxAgeMs};
+        kLiveMaxAgeMs,     kLiveMaxAgeMs,     kIdentityMaxAgeMs,
+        std::nullopt};
+
+/// Detail of the cached reading of a check before its first outcome.
+inline constexpr char kNotReadDetail[] = "not_read";
+
+/// Detail of a passed reading.
+inline constexpr char kOkDetail[] = "ok";
 
 /// Detail of a pass that carries no instant.
 inline constexpr char kNoTimeDetail[] = "no_time";
