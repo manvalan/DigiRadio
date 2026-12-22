@@ -3077,3 +3077,30 @@ foreach(spi_test shared_spi_bus shared_spi_bus_race)
     GTest::gtest_main Threads::Threads)
   add_test(NAME ${spi_test}_tests COMMAND ${spi_test}_tests)
 endforeach()
+
+# The one look at U3 of a boot, and its hand-over to esp_flash.
+target_sources(storage_core PRIVATE
+  ../components/storage_core/src/u3_boot_look.cpp)
+
+add_executable(u3_boot_look_tests storage_shell/u3_boot_look_tests.cpp)
+target_include_directories(u3_boot_look_tests PRIVATE platform_core
+  storage_core)
+target_link_libraries(u3_boot_look_tests PRIVATE storage_attach
+  GTest::gtest_main)
+add_test(NAME u3_boot_look_tests COMMAND u3_boot_look_tests)
+
+add_executable(u3_single_owner_tests storage_core/u3_single_owner_tests.cpp)
+target_compile_definitions(u3_single_owner_tests PRIVATE
+  DIGIRADIO_COMPONENTS_DIR="${CMAKE_CURRENT_SOURCE_DIR}/../components")
+target_link_libraries(u3_single_owner_tests PRIVATE GTest::gtest_main)
+add_test(NAME u3_single_owner_tests COMMAND u3_single_owner_tests)
+
+# Verdict of U3 after the boot.
+target_sources(diag_board PRIVATE
+  ../components/diag_board/src/u3_watch.cpp)
+
+add_executable(u3_watch_tests diag_board/u3_watch_tests.cpp)
+target_include_directories(u3_watch_tests PRIVATE diag_core storage_core
+  platform_core)
+target_link_libraries(u3_watch_tests PRIVATE diag_board GTest::gtest_main)
+add_test(NAME u3_watch_tests COMMAND u3_watch_tests)

@@ -65,4 +65,9 @@ inline constexpr core::Delay<core::ms> kBeforeThird{124999};
 /// Bytes of the fake flash; the probe reads only its ID.
 inline constexpr std::size_t kProbeFlashBytes = 4096;
 
+/// Room of a mounted volume.
+inline constexpr core::Size<core::bytes> kVolumeTotal{65536};
+/// Room taken in it.
+inline constexpr core::Size<core::bytes> kVolumeUsed{4096};
+
 }  // namespace diag_test

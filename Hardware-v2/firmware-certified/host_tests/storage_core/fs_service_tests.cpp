@@ -385,4 +385,32 @@ TEST(FsService, StandsConcurrentTasks)
     client.join();
 }
 
+TEST(FsService, AFailedWriteMarksTheVolumeForTheRestOfTheBoot)
+{
+    Rig rig;
+    rig.service.start(bomProbe());
+    EXPECT_TRUE(rig.service.step());
+    EXPECT_EQ(rig.service.snapshot().io, storage::VolumeIo::Sound);
+    const Content data{1, 2};
+    const auto name = FileName::make("slide");
+    rig.io.writeResult = std::unexpected{FsFileError::Io};
+    EXPECT_FALSE(rig.service.replace(*name, data));
+    EXPECT_EQ(rig.service.snapshot().io, storage::VolumeIo::Failed);
+    rig.io.writeResult = {};
+    EXPECT_TRUE(rig.service.replace(*name, data));
+    EXPECT_EQ(rig.service.snapshot().io, storage::VolumeIo::Failed);
+}
+
+TEST(FsService, AMissingFileIsNotAFailureOfTheVolume)
+{
+    Rig rig;
+    rig.service.start(bomProbe());
+    EXPECT_TRUE(rig.service.step());
+    const auto name = FileName::make("slide");
+    Content out(1);
+    EXPECT_FALSE(rig.service.read(*name, out));
+    EXPECT_FALSE(rig.service.remove(*name));
+    EXPECT_EQ(rig.service.snapshot().io, storage::VolumeIo::Sound);
+}
+
 }  // namespace
