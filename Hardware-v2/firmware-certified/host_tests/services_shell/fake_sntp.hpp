@@ -1,10 +1,10 @@
-// uses-cert: stamp-file GOLD C5EF-A29A-94BB-7AD4
+// uses-cert: stamp-file GOLD 944C-6967-46CC-5647
 /// @file
 /// Doubles of the SNTP client and of the monotonic clock.
 #pragma once
 
 #include <expected>
-#include <string>
+#include <optional>
 
 #include "clock_shell_test_constants.hpp"
 #include "core/monotonic_clock.hpp"
@@ -13,7 +13,7 @@
 namespace svc_shell_test {
 
 /// Counts the starts, answers what the test chose and keeps the listener.
-// uses-cert: stamp GOLD A166-8A20-F1F1-DCA4
+// uses-cert: stamp GOLD E0C5-C890-A8C2-427A
 class FakeSntpApi final : public svc_shell::ISntpApi {
 public:
     /// Makes the next starts fail.
@@ -24,13 +24,13 @@ public:
     // uses-cert: stamp GOLD 42FF-9425-E811-F386
     void accept() { result_ = {}; }
 
-    // uses-cert: stamp GOLD 71E4-EED8-1AD0-84B0
+    // uses-cert: stamp GOLD 7CCE-01F7-2BC9-BF93
     std::expected<void, svc_shell::SntpError> start(
         const svc_shell::SntpSettings& settings,
         svc_shell::ISntpListener& listener) override
     {
         ++starts_;
-        server_ = settings.server;
+        settings_ = settings;
         listener_ = &listener;
         return result_;
     }
@@ -39,9 +39,12 @@ public:
     // uses-cert: stamp GOLD 6E26-EC44-AA35-9F1A
     [[nodiscard]] int starts() const { return starts_; }
 
-    /// The server of the last start.
-    // uses-cert: stamp GOLD EDAF-B01B-8072-9F9B
-    [[nodiscard]] const std::string& server() const { return server_; }
+    /// The settings of the last start.
+    // uses-cert: stamp GOLD B629-AE73-86FF-C308
+    [[nodiscard]] const svc_shell::SntpSettings& settings() const
+    {
+        return settings_.value();
+    }
 
     /// The listener of the last start, or null.
     // uses-cert: stamp GOLD 8400-98E8-7477-0CD2
@@ -54,7 +57,7 @@ private:
     using Error = svc_shell::SntpError;
     std::expected<void, Error> result_;
     int starts_{0};
-    std::string server_;
+    std::optional<svc_shell::SntpSettings> settings_;
     svc_shell::ISntpListener* listener_{nullptr};
 };
 

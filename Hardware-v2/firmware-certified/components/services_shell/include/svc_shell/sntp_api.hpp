@@ -1,24 +1,35 @@
-// uses-cert: stamp-file GOLD 43CF-CA88-47D5-8739
+// uses-cert: stamp-file GOLD EF44-155D-1B58-6657
 /// @file
 /// Seam of the SNTP client of the board.
 #pragma once
 
+#include <array>
 #include <cstdint>
 #include <expected>
-#include <string_view>
 
 #include "svc/utc_time.hpp"
+#include "svc_shell/ntp_server_name.hpp"
+#include "svc_shell/sntp_constants.hpp"
 
 namespace svc_shell {
 
 /// Why the client did not start.
 enum class SntpError : std::uint8_t { StartFailed };
 
+/// What the client does with the server the home network offers (DHCP
+/// option 42): it asks it first, and the fixed ones after it.
+enum class NtpDhcpMode : std::uint8_t { PreferDhcp };
+
 /// What the client is started with.
-// uses-cert: stamp GOLD FB37-F4E0-66E5-0E4F
+// uses-cert: stamp GOLD 7C39-8464-C066-B781
 struct SntpSettings {
-    /// Name of the time server.
-    std::string_view server;
+    /// The fixed servers, in the order they are asked.
+    std::array<NtpServerName, kNtpFixedServers> fixed;
+    /// What to do with the server of the home network.
+    NtpDhcpMode dhcp;
+
+    /// Equal servers and mode.
+    bool operator==(const SntpSettings&) const = default;
 };
 
 /// Receives what the server said, on the task of the client.

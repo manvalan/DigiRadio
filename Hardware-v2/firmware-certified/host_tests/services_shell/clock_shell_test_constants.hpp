@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6634-FA68-28B8-BE8B
+// uses-cert: stamp-file GOLD FC3B-E058-AB71-10B4
 /// @file
 /// Values used by the tests of the shell of the clock.
 #pragma once
@@ -27,6 +27,10 @@ constexpr int kManyInvalidTimes = 1000;
 
 /// The age of the example of the card.
 constexpr std::int64_t kShownAgeSeconds = 12;
+
+/// The lengths around the longest DNS name.
+constexpr std::size_t kLongestDnsName = 253;
+constexpr std::size_t kTooLongDnsName = 254;
 
 /// Rounds of the concurrency tests.
 constexpr int kConcurrentRounds = 2000;

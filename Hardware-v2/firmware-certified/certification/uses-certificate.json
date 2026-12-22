@@ -22,13 +22,13 @@
   "level": "gold",
   "summary": {
     "module": {
-      "gold": 1159
+      "gold": 1165
     },
     "class": {
-      "gold": 1161
+      "gold": 1164
     },
     "function": {
-      "gold": 4875
+      "gold": 4890
     }
   },
   "failures": {},
@@ -92781,11 +92781,11 @@
       "language": "cpp",
       "lines": [
         2,
-        33
+        36
       ],
-      "sha256": "72f8884abb672370eef46a9a9f07d8db4cdb60375d613b37110414e154ff0981",
+      "sha256": "cf3dd082c025be1b596e742acc01a518607c23e1a09f2b2b0da5ff2d5262665b",
       "metrics": {
-        "length_lines": 31,
+        "length_lines": 34,
         "max_line_width": 76,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -92796,7 +92796,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "0245-2632-EE81-BBB4",
+      "stamp": "5917-16DE-24C6-7794",
       "children": [
         {
           "kind": "class",
@@ -92804,14 +92804,14 @@
           "path": "components/services_shell/include/svc_shell/idf_sntp_api.hpp",
           "language": "cpp",
           "lines": [
-            19,
-            31
+            21,
+            34
           ],
-          "sha256": "f956bab64650d819d03da9a0c6a4479f9bbdb64312ff6854cede63ef6d278ce1",
+          "sha256": "737e2e45a6c529fa40708360cb3eea985a1a664099d0e2e2ec80e641e0d7192a",
           "metrics": {
             "field_count": 1,
             "method_count": 2,
-            "length_lines": 13,
+            "length_lines": 14,
             "has_docstring": true,
             "is_public": true,
             "undocumented_public_members": 1,
@@ -92826,14 +92826,14 @@
               "value": 1,
               "threshold": 0,
               "operator": "==",
-              "line": 19,
+              "line": 21,
               "suppressed": false
             }
           ],
           "score": 98,
           "level": "gold",
           "certified": true,
-          "stamp": "BE08-77A0-F3B6-857E",
+          "stamp": "007B-F168-6B49-40C6",
           "children": []
         }
       ]
@@ -92886,6 +92886,58 @@
           "level": "gold",
           "certified": true,
           "stamp": "6395-2617-4EBE-70D9",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/services_shell/include/svc_shell/ntp_server_name.hpp",
+      "path": "components/services_shell/include/svc_shell/ntp_server_name.hpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        36
+      ],
+      "sha256": "b6e00dfce677fddc12395a5f421a721403aa732ba03bfc0b4e2479b1877cd510",
+      "metrics": {
+        "length_lines": 36,
+        "max_line_width": 78,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "60E4-0D86-CB2A-07DB",
+      "children": [
+        {
+          "kind": "class",
+          "name": "svc_shell::NtpServerName",
+          "path": "components/services_shell/include/svc_shell/ntp_server_name.hpp",
+          "language": "cpp",
+          "lines": [
+            17,
+            34
+          ],
+          "sha256": "ef3579f343e128e7dfaaa8fbc0e5fbd27af9a3e01cb3de11809c14c652a0ef03",
+          "metrics": {
+            "field_count": 1,
+            "method_count": 4,
+            "length_lines": 18,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 6
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "6E87-1B8F-A900-AA73",
           "children": []
         }
       ]
@@ -93026,11 +93078,11 @@
       "language": "cpp",
       "lines": [
         2,
-        51
+        61
       ],
-      "sha256": "60c679eebfe096a51954deee1ca59d97f67e5452e3a39a8725f06287bf845a4b",
+      "sha256": "97aeefaf1bca25f63a802697c6b99b55b96df29a587a7ca1adbc30e3a331580c",
       "metrics": {
-        "length_lines": 47,
+        "length_lines": 58,
         "max_line_width": 73,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -93041,7 +93093,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "43CF-CA88-47D5-8739",
+      "stamp": "EF44-155D-1B58-6657",
       "children": [
         {
           "kind": "class",
@@ -93049,14 +93101,14 @@
           "path": "components/services_shell/include/svc_shell/sntp_api.hpp",
           "language": "cpp",
           "lines": [
-            19,
-            22
+            24,
+            32
           ],
-          "sha256": "2c1f0ede37beb950eca8c49cb951c69a18c2cf7fd8d040854eab2a25fe233388",
+          "sha256": "7315ff6db5d4de5b79cae8347c82869ed5a41322daca42a4a6ae43148fb82699",
           "metrics": {
-            "field_count": 1,
-            "method_count": 0,
-            "length_lines": 4,
+            "field_count": 2,
+            "method_count": 1,
+            "length_lines": 9,
             "has_docstring": true,
             "is_public": true,
             "undocumented_public_members": 0,
@@ -93066,7 +93118,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "FB37-F4E0-66E5-0E4F",
+          "stamp": "7C39-8464-C066-B781",
           "children": []
         },
         {
@@ -93075,8 +93127,8 @@
           "path": "components/services_shell/include/svc_shell/sntp_api.hpp",
           "language": "cpp",
           "lines": [
-            26,
-            36
+            36,
+            46
           ],
           "sha256": "14f8c5ce364e11df260334f12141e939ba273ce210974124e6c4a79ab7d258d6",
           "metrics": {
@@ -93101,8 +93153,8 @@
           "path": "components/services_shell/include/svc_shell/sntp_api.hpp",
           "language": "cpp",
           "lines": [
-            40,
-            49
+            50,
+            59
           ],
           "sha256": "eb3ab90b016bae6f299b90ccf619342680bb169a53afcb1e365d8e9b8e79ba32",
           "metrics": {
@@ -93130,12 +93182,12 @@
       "language": "cpp",
       "lines": [
         2,
-        20
+        28
       ],
-      "sha256": "20d5445108a75484a300ae3881f335bcf54a112c5becc25cf8b3689c8e954b81",
+      "sha256": "533b950e1e3a1f5e4fe8a50c9fb59f9811d8276b1f4680282b3c12af8ef5b481",
       "metrics": {
-        "length_lines": 19,
-        "max_line_width": 77,
+        "length_lines": 27,
+        "max_line_width": 73,
         "todo_count": 0,
         "magic_numbers": 0,
         "mutable_globals": 0,
@@ -93145,7 +93197,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "8BD8-BC29-CA49-0155",
+      "stamp": "692A-7F2B-D9F4-7E5B",
       "children": []
     },
     {
@@ -93175,16 +93227,68 @@
     },
     {
       "kind": "module",
+      "name": "components/services_shell/include/svc_shell/sntp_settings.hpp",
+      "path": "components/services_shell/include/svc_shell/sntp_settings.hpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        32
+      ],
+      "sha256": "47bf3c38a71264e8e7343400ee435a0ba254d76cb54c13b472bcc9c953be3d6e",
+      "metrics": {
+        "length_lines": 32,
+        "max_line_width": 75,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "0104-DE86-3EAD-F4D4",
+      "children": [
+        {
+          "kind": "class",
+          "name": "svc_shell::SntpPlan",
+          "path": "components/services_shell/include/svc_shell/sntp_settings.hpp",
+          "language": "cpp",
+          "lines": [
+            14,
+            23
+          ],
+          "sha256": "bd0a1c12f68ed712a53b72ee1a74e8c01ddb7056d5f4d0bb4cdf02bb805d76fd",
+          "metrics": {
+            "field_count": 4,
+            "method_count": 0,
+            "length_lines": 10,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "E943-A0F8-0B7A-9AFC",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "components/services_shell/include/svc_shell/sntp_time_source.hpp",
       "path": "components/services_shell/include/svc_shell/sntp_time_source.hpp",
       "language": "cpp",
       "lines": [
         2,
-        55
+        58
       ],
-      "sha256": "810e76861441b117817d60fd5c9eb8532579b0f9c4f72afcd510023eed96d3d3",
+      "sha256": "b8fc9b4e747953f6c7daf3f03fd9d8ca792fda975d54d0a7eea25a6b1bdbaaeb",
       "metrics": {
-        "length_lines": 53,
+        "length_lines": 56,
         "max_line_width": 77,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -93195,7 +93299,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "0E13-31FE-4AF5-AFE5",
+      "stamp": "DED0-C7B6-090C-EF9C",
       "children": [
         {
           "kind": "class",
@@ -93204,17 +93308,17 @@
           "language": "cpp",
           "lines": [
             23,
-            53
+            56
           ],
-          "sha256": "d4bd9b82c0f66bb1618f211ffbfb283d23f12d36cc84fd76f578f81e4c1c213b",
+          "sha256": "83f7fa46eefeffd2acf42e1c2ea0a6bab2211a930e2ee40c19ad245caa8638c5",
           "metrics": {
             "field_count": 6,
-            "method_count": 8,
-            "length_lines": 31,
+            "method_count": 9,
+            "length_lines": 34,
             "has_docstring": true,
             "is_public": true,
             "undocumented_public_members": 3,
-            "weighted_complexity": 10
+            "weighted_complexity": 12
           },
           "violations": [
             {
@@ -93232,7 +93336,7 @@
           "score": 98,
           "level": "gold",
           "certified": true,
-          "stamp": "7F92-8A28-0BF8-6AD3",
+          "stamp": "0493-66E7-9D30-D0D7",
           "children": []
         }
       ]
@@ -93822,12 +93926,12 @@
       "language": "cpp",
       "lines": [
         2,
-        46
+        72
       ],
-      "sha256": "ac0574b2ada54ab2b8b483211a6ceee813048160698a55f14b955f79118de043",
+      "sha256": "73620c1f84b6a13a540a564f077ccaacfab925cf5c1734e0396985773ec765b7",
       "metrics": {
-        "length_lines": 43,
-        "max_line_width": 62,
+        "length_lines": 69,
+        "max_line_width": 74,
         "todo_count": 0,
         "magic_numbers": 0,
         "mutable_globals": 0,
@@ -93837,26 +93941,61 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "985C-8563-1764-1F49",
+      "stamp": "E69A-BACB-7B15-FECD",
       "children": [
+        {
+          "kind": "function",
+          "name": "svc_shell::configOf",
+          "path": "components/services_shell/src/idf_sntp_api.cpp",
+          "language": "cpp",
+          "lines": [
+            33,
+            42
+          ],
+          "sha256": "8835a85aae30f154e7a01d404ec50d0490f47e97a3512c5f2abf67c285079405",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 1,
+            "length_lines": 10,
+            "max_line_width": 70,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "E3DE-5A08-2149-F4C5",
+          "children": []
+        },
         {
           "kind": "class",
           "name": "svc_shell::IdfSntpApi",
           "path": "components/services_shell/src/idf_sntp_api.cpp",
           "language": "cpp",
           "lines": [
-            20,
-            44
+            47,
+            70
           ],
-          "sha256": "ae5c70fed6a276f2c1b6f75afa5aae2e360e5f36d5cc1241d001ee4eefd8adc5",
+          "sha256": "5faf5819ede9f2b10c61f6eb4e647ca50d5027af2ca17d6d3ae2f1c973307e0c",
           "metrics": {
-            "length_lines": 24
+            "length_lines": 23
           },
           "violations": [],
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "F5AF-7C94-E41C-2C60",
+          "stamp": "48EF-38BB-EA87-301D",
           "children": [
             {
               "kind": "function",
@@ -93864,15 +94003,15 @@
               "path": "components/services_shell/src/idf_sntp_api.cpp",
               "language": "cpp",
               "lines": [
-                20,
-                36
+                47,
+                62
               ],
-              "sha256": "3f760dfb9f7fdc89be174f41e513cb2df906dd5ff6a35443d444c0297a4a9ed8",
+              "sha256": "0f13d05cdec023a6e24593413056892471fa3f5f40a8d67aae6885cc8d7e7ce6",
               "metrics": {
                 "cyclomatic_complexity": 4,
                 "parameter_count": 2,
-                "length_lines": 17,
-                "max_line_width": 62,
+                "length_lines": 16,
+                "max_line_width": 64,
                 "generic_name": false,
                 "swallowed_errors": 0,
                 "magic_numbers": 0,
@@ -93890,7 +94029,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "2425-C88C-F62B-969F",
+              "stamp": "259D-CEC6-0E33-6A7A",
               "children": []
             },
             {
@@ -93899,10 +94038,10 @@
               "path": "components/services_shell/src/idf_sntp_api.cpp",
               "language": "cpp",
               "lines": [
-                39,
-                44
+                65,
+                70
               ],
-              "sha256": "36edf0b6a53b50d84734d8656adbbc9025c33c163a89a6bf696fbbf3b2ab1137",
+              "sha256": "28f7fe5ff6308ac1a6c923dc524a4c1125621dd3174c2c407cdad41dcba2c27e",
               "metrics": {
                 "cyclomatic_complexity": 2,
                 "parameter_count": 1,
@@ -93925,7 +94064,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "0522-1E0A-E771-B3AF",
+              "stamp": "8A4F-DD71-5924-55B1",
               "children": []
             }
           ]
@@ -94253,6 +94392,228 @@
               "level": "gold",
               "certified": true,
               "stamp": "1073-BBA0-CE45-EA7F",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/services_shell/src/ntp_server_name.cpp",
+      "path": "components/services_shell/src/ntp_server_name.cpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        48
+      ],
+      "sha256": "d26fcb0b3a2dd7ef283cb23589451f89bd79ce69fc1450976783da0b074bb407",
+      "metrics": {
+        "length_lines": 48,
+        "max_line_width": 73,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "2C1A-33E2-DDE9-0D82",
+      "children": [
+        {
+          "kind": "function",
+          "name": "svc_shell::isLetter",
+          "path": "components/services_shell/src/ntp_server_name.cpp",
+          "language": "cpp",
+          "lines": [
+            14,
+            18
+          ],
+          "sha256": "de6cc4b7d82eb676fd32163ffc4426d818335adb469383e6c273d0429f3a30e5",
+          "metrics": {
+            "cyclomatic_complexity": 4,
+            "parameter_count": 1,
+            "length_lines": 5,
+            "max_line_width": 52,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "AC61-B073-32DA-70E6",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "svc_shell::isOfDnsName",
+          "path": "components/services_shell/src/ntp_server_name.cpp",
+          "language": "cpp",
+          "lines": [
+            20,
+            25
+          ],
+          "sha256": "667f9751259b7bf0d9b324a9667b3a1bf0afd7385236d45c313ed67d171ee995",
+          "metrics": {
+            "cyclomatic_complexity": 5,
+            "parameter_count": 1,
+            "length_lines": 6,
+            "max_line_width": 62,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "6E5E-5E86-6465-3B91",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "svc_shell::NtpServerName",
+          "path": "components/services_shell/src/ntp_server_name.cpp",
+          "language": "cpp",
+          "lines": [
+            29,
+            46
+          ],
+          "sha256": "be021b5a9fefb0a5b82025aa655a8ee99dd7d182d062c90732725806ccf9e465",
+          "metrics": {
+            "length_lines": 18
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "C481-7F54-51AF-4A64",
+          "children": [
+            {
+              "kind": "function",
+              "name": "svc_shell::NtpServerName::make",
+              "path": "components/services_shell/src/ntp_server_name.cpp",
+              "language": "cpp",
+              "lines": [
+                29,
+                42
+              ],
+              "sha256": "4efbe5e7d7ddbe72d697e158eb72eb00e8e0f3369291a70b48617b7d96a7066d",
+              "metrics": {
+                "cyclomatic_complexity": 4,
+                "parameter_count": 1,
+                "length_lines": 14,
+                "max_line_width": 69,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 4,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "2CC0-656A-2E21-1E3D",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "svc_shell::NtpServerName::text",
+              "path": "components/services_shell/src/ntp_server_name.cpp",
+              "language": "cpp",
+              "lines": [
+                44,
+                44
+              ],
+              "sha256": "a27a4c759838f23dc522c4b88bf6a8ab376a8360ebc436944bd5b7d4dbd342f9",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 1,
+                "max_line_width": 73,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "7D6A-14F2-8193-7F6F",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "svc_shell::NtpServerName::NtpServerName",
+              "path": "components/services_shell/src/ntp_server_name.cpp",
+              "language": "cpp",
+              "lines": [
+                46,
+                46
+              ],
+              "sha256": "b0ce8d2df70232c71e3445a179fbfd112030a735d770a7431c7565f90ad8987c",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 1,
+                "max_line_width": 68,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "2763-40D9-9BC5-B972",
               "children": []
             }
           ]
@@ -94696,16 +95057,112 @@
     },
     {
       "kind": "module",
+      "name": "components/services_shell/src/sntp_settings.cpp",
+      "path": "components/services_shell/src/sntp_settings.cpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        31
+      ],
+      "sha256": "00640bfcfcc6c582891a1379125eda613353889f9fe0701ca7b06c691cf65837",
+      "metrics": {
+        "length_lines": 31,
+        "max_line_width": 73,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "C0F8-366C-0027-2EDB",
+      "children": [
+        {
+          "kind": "function",
+          "name": "svc_shell::defaultSntpSettings",
+          "path": "components/services_shell/src/sntp_settings.cpp",
+          "language": "cpp",
+          "lines": [
+            8,
+            19
+          ],
+          "sha256": "b1e5e773a76e67ed36a730f06c7e5f8d23bee264e71d9530b222cb4ff2f2878a",
+          "metrics": {
+            "cyclomatic_complexity": 3,
+            "parameter_count": 0,
+            "length_lines": 12,
+            "max_line_width": 73,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 3,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "648C-219E-53FD-A76D",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "svc_shell::sntpPlanOf",
+          "path": "components/services_shell/src/sntp_settings.cpp",
+          "language": "cpp",
+          "lines": [
+            21,
+            29
+          ],
+          "sha256": "a599211cc0973389ceeac4ec1a6f334510ca5e6c277a74c68844d9ecb2a52f94",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 1,
+            "length_lines": 9,
+            "max_line_width": 70,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "0A94-7B68-F2DE-9A57",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "components/services_shell/src/sntp_time_source.cpp",
       "path": "components/services_shell/src/sntp_time_source.cpp",
       "language": "cpp",
       "lines": [
         2,
-        72
+        81
       ],
-      "sha256": "8648e4bbb7973734274906639781963d051bf13dc2af2ce5a581e48526860868",
+      "sha256": "96259a3200e7fd5b61d35e5c1af00dde3830cea43308aba7fa5c869feb68d72b",
       "metrics": {
-        "length_lines": 63,
+        "length_lines": 72,
         "max_line_width": 77,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -94716,7 +95173,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "E77B-1F28-CDBB-FB48",
+      "stamp": "51AC-D05F-AE1C-D0DA",
       "children": [
         {
           "kind": "class",
@@ -94725,17 +95182,17 @@
           "language": "cpp",
           "lines": [
             12,
-            70
+            79
           ],
-          "sha256": "d3eea62920a53f5b10c1c6b7ff92cfdb273731224e325ada69f4b1e38078e079",
+          "sha256": "d3b32fc1367f05992a29d0f9aab29f9538b9cc81070c76344335ae5484cebb77",
           "metrics": {
-            "length_lines": 52
+            "length_lines": 61
           },
           "violations": [],
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "754F-7706-5D2D-5744",
+          "stamp": "8738-9CFE-FC60-DD13",
           "children": [
             {
               "kind": "function",
@@ -94746,7 +95203,7 @@
                 12,
                 16
               ],
-              "sha256": "2018e4e56cbfc4b26fc90eda68cdd0d1804ca38e799e3de180fa61c1d23ce45c",
+              "sha256": "96e526d16b33177318cc3a80469d4175d1511c878b274cfec732896c0d2cc484",
               "metrics": {
                 "cyclomatic_complexity": 1,
                 "parameter_count": 2,
@@ -94769,7 +95226,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "3876-8506-4937-C521",
+              "stamp": "1339-55C6-4CD7-BE45",
               "children": []
             },
             {
@@ -94779,13 +95236,48 @@
               "language": "cpp",
               "lines": [
                 19,
-                28
+                27
               ],
-              "sha256": "6e1bd1ebaad5959a590476b981fc96161d8c36e434b08d92ce527234a9381979",
+              "sha256": "497f5cfce4537de88c04ecfc7187840c9322b86c76bc30b5ea63e1d7cc6043dc",
               "metrics": {
                 "cyclomatic_complexity": 3,
                 "parameter_count": 0,
-                "length_lines": 10,
+                "length_lines": 9,
+                "max_line_width": 63,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 2,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "BB4A-C4E9-C2C5-B32F",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "svc_shell::SntpTimeSource::startClient",
+              "path": "components/services_shell/src/sntp_time_source.cpp",
+              "language": "cpp",
+              "lines": [
+                29,
+                37
+              ],
+              "sha256": "ec38cbcdfbd0cb16ca5c92d53571ff1dbdcc921849eb1b54b0c7ed061a31f615",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 0,
+                "length_lines": 9,
                 "max_line_width": 70,
                 "generic_name": false,
                 "swallowed_errors": 0,
@@ -94804,7 +95296,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "D2F2-6684-A0F0-455D",
+              "stamp": "0B58-8FBF-CCEB-1CC3",
               "children": []
             },
             {
@@ -94813,10 +95305,10 @@
               "path": "components/services_shell/src/sntp_time_source.cpp",
               "language": "cpp",
               "lines": [
-                31,
-                35
+                40,
+                44
               ],
-              "sha256": "a5ba1e609bc6fb30ee74727a0db1e331ff9917d5e43d4caf51faefb0c714603d",
+              "sha256": "7226f6ac27c41e9fe3931128376db0e410b517e4b9a7260ba29ffb8565954718",
               "metrics": {
                 "cyclomatic_complexity": 1,
                 "parameter_count": 0,
@@ -94839,7 +95331,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "FF1B-37AB-FD21-6C4B",
+              "stamp": "EF0D-7183-8EAA-5A56",
               "children": []
             },
             {
@@ -94848,10 +95340,10 @@
               "path": "components/services_shell/src/sntp_time_source.cpp",
               "language": "cpp",
               "lines": [
-                38,
-                42
+                47,
+                51
               ],
-              "sha256": "ae03a33f8a3efc6ba64023591b57659b80ad9a73acd7c91e74c3cb9a93a580e2",
+              "sha256": "1821ae5fa74c146339cb0097bfed9b08a5256e0d2aec6fbd425f2afc05bb5d79",
               "metrics": {
                 "cyclomatic_complexity": 1,
                 "parameter_count": 1,
@@ -94874,7 +95366,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "1464-F2BF-BFF1-0829",
+              "stamp": "CA45-D1C0-DFB6-8643",
               "children": []
             },
             {
@@ -94883,10 +95375,10 @@
               "path": "components/services_shell/src/sntp_time_source.cpp",
               "language": "cpp",
               "lines": [
-                45,
-                49
+                54,
+                58
               ],
-              "sha256": "e886c88471d71429f2859b82e64e92279cce09a2f28225de61f0bca040719081",
+              "sha256": "d1f6d574edbd616f21dab8799fa65c3dd6bad025c5f13dcac87c7881ec344adc",
               "metrics": {
                 "cyclomatic_complexity": 1,
                 "parameter_count": 0,
@@ -94909,7 +95401,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "8050-813C-5DF5-3A17",
+              "stamp": "76DD-5F43-18E9-6086",
               "children": []
             },
             {
@@ -94918,10 +95410,10 @@
               "path": "components/services_shell/src/sntp_time_source.cpp",
               "language": "cpp",
               "lines": [
-                52,
-                56
+                61,
+                65
               ],
-              "sha256": "5cb9ad7411dbcda5f71e722eefcbbad5286f6b0439425d23e599ec3971057753",
+              "sha256": "2893ef82cd9036fb9142b08982107644f730a1b8ad2a61201e4bbe9361df0266",
               "metrics": {
                 "cyclomatic_complexity": 1,
                 "parameter_count": 0,
@@ -94944,7 +95436,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "C1E0-A12E-BFC6-9D3D",
+              "stamp": "6F88-6167-EF87-70EB",
               "children": []
             },
             {
@@ -94953,10 +95445,10 @@
               "path": "components/services_shell/src/sntp_time_source.cpp",
               "language": "cpp",
               "lines": [
-                59,
-                63
+                68,
+                72
               ],
-              "sha256": "336c44a55dd4038eddfbdea5a43a74f1cb2907451fa220abe5d61c0d17b3b949",
+              "sha256": "4409577c6d3a4a05dac588b5dc761595113f56520fbf26d0006dccf340bafaba",
               "metrics": {
                 "cyclomatic_complexity": 1,
                 "parameter_count": 0,
@@ -94979,7 +95471,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "AB3F-D79E-2E75-6894",
+              "stamp": "909D-3443-5293-954F",
               "children": []
             },
             {
@@ -94988,10 +95480,10 @@
               "path": "components/services_shell/src/sntp_time_source.cpp",
               "language": "cpp",
               "lines": [
-                66,
-                70
+                75,
+                79
               ],
-              "sha256": "8c792176e92d7895b538fd176e0d8fde736d80d38c23a6129b8a8d388d8a9da4",
+              "sha256": "800b2cf2449638277f38f250a1ee30321e16c57e2bf61e108c674f755bf7fb09",
               "metrics": {
                 "cyclomatic_complexity": 1,
                 "parameter_count": 1,
@@ -95014,7 +95506,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "8278-E3C3-D343-A581",
+              "stamp": "975D-4C18-117E-B75E",
               "children": []
             }
           ]
@@ -217232,11 +217724,11 @@
       "language": "cpp",
       "lines": [
         2,
-        34
+        38
       ],
-      "sha256": "2957fea5e5b8b9ec893f828ec0c22fbd301baefd4d3635142a9fb832c2766de0",
+      "sha256": "ee9345343b3d86a932733fa0dd9c89eea3f9bcbe1d67b00170e3ee1769162bd4",
       "metrics": {
-        "length_lines": 33,
+        "length_lines": 37,
         "max_line_width": 76,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -217247,7 +217739,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "6634-FA68-28B8-BE8B",
+      "stamp": "FC3B-E058-AB71-10B4",
       "children": []
     },
     {
@@ -217450,11 +217942,11 @@
       "language": "cpp",
       "lines": [
         2,
-        72
+        75
       ],
-      "sha256": "3e0a2c925fee2b70025be537a12aa01bd4bf2dfbf1bf127c6f9335b39b38dc9f",
+      "sha256": "e85bf78dfc3969bcaf27c2c05c1ff2b2bd214afacbd47da4e15219d478cb2e74",
       "metrics": {
-        "length_lines": 62,
+        "length_lines": 65,
         "max_line_width": 74,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -217465,7 +217957,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "C5EF-A29A-94BB-7AD4",
+      "stamp": "944C-6967-46CC-5647",
       "children": [
         {
           "kind": "class",
@@ -217474,13 +217966,13 @@
           "language": "cpp",
           "lines": [
             17,
-            59
+            62
           ],
-          "sha256": "2b92ac4443588138115388a5ee272daa060a34d6b5cef16377e71a57646f479e",
+          "sha256": "fc035bbbea1001a1a6ea2cf5cf8ca01c5fc8cd7b21da2d72f2388903e0ea5a7b",
           "metrics": {
             "field_count": 4,
             "method_count": 6,
-            "length_lines": 37,
+            "length_lines": 40,
             "has_docstring": true,
             "is_public": true,
             "undocumented_public_members": 1,
@@ -217502,7 +217994,7 @@
           "score": 98,
           "level": "gold",
           "certified": true,
-          "stamp": "A166-8A20-F1F1-DCA4",
+          "stamp": "E0C5-C890-A8C2-427A",
           "children": [
             {
               "kind": "function",
@@ -217583,7 +218075,7 @@
                 28,
                 36
               ],
-              "sha256": "457a62753d1e6845f32f4b515124bdba9242837877065939fa6f63482caae493",
+              "sha256": "afc0ae19dfbe73397c7c60a791e09820a71025ac4bfe0ce925e27d1400faee84",
               "metrics": {
                 "cyclomatic_complexity": 1,
                 "parameter_count": 2,
@@ -217618,7 +218110,7 @@
               "score": 98,
               "level": "gold",
               "certified": true,
-              "stamp": "71E4-EED8-1AD0-84B0",
+              "stamp": "7CCE-01F7-2BC9-BF93",
               "children": []
             },
             {
@@ -217658,19 +218150,19 @@
             },
             {
               "kind": "function",
-              "name": "svc_shell_test::FakeSntpApi::server",
+              "name": "svc_shell_test::FakeSntpApi::settings",
               "path": "host_tests/services_shell/fake_sntp.hpp",
               "language": "cpp",
               "lines": [
                 44,
-                44
+                47
               ],
-              "sha256": "efb599d0d01bdcb2a5a5326d4cc37848dc5692149a5506b7a137e31c4114af06",
+              "sha256": "89152cd062d4aa1da36c134766e23296f54214ecce612e895130d7db66d0b514",
               "metrics": {
                 "cyclomatic_complexity": 1,
                 "parameter_count": 0,
-                "length_lines": 1,
-                "max_line_width": 71,
+                "length_lines": 4,
+                "max_line_width": 65,
                 "generic_name": false,
                 "swallowed_errors": 0,
                 "magic_numbers": 0,
@@ -217688,7 +218180,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "EDAF-B01B-8072-9F9B",
+              "stamp": "B629-AE73-86FF-C308",
               "children": []
             },
             {
@@ -217697,8 +218189,8 @@
               "path": "host_tests/services_shell/fake_sntp.hpp",
               "language": "cpp",
               "lines": [
-                48,
-                51
+                51,
+                54
               ],
               "sha256": "bf4015c523ee179c7ead39a750332af34b8e43837038019bf09cd9f75711077b",
               "metrics": {
@@ -217734,8 +218226,8 @@
           "path": "host_tests/services_shell/fake_sntp.hpp",
           "language": "cpp",
           "lines": [
-            63,
-            70
+            66,
+            73
           ],
           "sha256": "055d99e945d7c01d88280cf171df85b29c5a1ec90164350519a6164c59fb5f16",
           "metrics": {
@@ -217756,7 +218248,7 @@
               "value": 1,
               "threshold": 0,
               "operator": "==",
-              "line": 63,
+              "line": 66,
               "suppressed": false
             }
           ],
@@ -217771,8 +218263,8 @@
               "path": "host_tests/services_shell/fake_sntp.hpp",
               "language": "cpp",
               "lines": [
-                66,
-                69
+                69,
+                72
               ],
               "sha256": "b249400d3bc5fccc179a96c07fd3484847e468db137412fc708d54d04364e822",
               "metrics": {
@@ -217802,7 +218294,7 @@
                   "value": false,
                   "threshold": true,
                   "operator": "==",
-                  "line": 66,
+                  "line": 69,
                   "suppressed": false
                 }
               ],
@@ -218284,6 +218776,172 @@
           "level": "gold",
           "certified": true,
           "stamp": "8B92-C3B7-BF39-6DA2",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "host_tests/services_shell/ntp_server_name_tests.cpp",
+      "path": "host_tests/services_shell/ntp_server_name_tests.cpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        47
+      ],
+      "sha256": "16c5e491cd10cdd83702eaa7a55259ad925e505ed2dfd97dfd58ebffde4ce7ec",
+      "metrics": {
+        "length_lines": 47,
+        "max_line_width": 76,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "B7DA-1E94-7B1E-8ACC",
+      "children": [
+        {
+          "kind": "function",
+          "name": "TEST(NtpServerName,KeepsTheNameOfADnsHost)",
+          "path": "host_tests/services_shell/ntp_server_name_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            16,
+            21
+          ],
+          "sha256": "ba3782a2611e5342b23b1f50c921b148ff1d6a378bf5a079bc4b8e92f4a0a57f",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 6,
+            "max_line_width": 62,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "4F4C-BA9B-FE23-CC24",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(NtpServerName,RefusesAnEmptyName)",
+          "path": "host_tests/services_shell/ntp_server_name_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            23,
+            26
+          ],
+          "sha256": "82642d1c52b58f08f12daa4234e2eb08bffb55560ee0139289c7b644855dc4d6",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 4,
+            "max_line_width": 74,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "ACC1-A542-6971-7636",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(NtpServerName,TakesAtMostTheLengthOfADnsName)",
+          "path": "host_tests/services_shell/ntp_server_name_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            28,
+            35
+          ],
+          "sha256": "8b84ba04ece7d630407472e20318698b615e5e9f5272593cdb729d683dbe7df9",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 8,
+            "max_line_width": 58,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "BCA5-5B97-D269-1712",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(NtpServerName,RefusesWhatADnsNameCannotHold)",
+          "path": "host_tests/services_shell/ntp_server_name_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            37,
+            45
+          ],
+          "sha256": "9a23570854989eab0aedfab2becd5ef517bd0f72e642e13faf40b37e35a7b8d2",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 2,
+            "length_lines": 9,
+            "max_line_width": 76,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "348D-8CEC-115F-3676",
           "children": []
         }
       ]
@@ -219453,6 +220111,102 @@
     },
     {
       "kind": "module",
+      "name": "host_tests/services_shell/sntp_settings_tests.cpp",
+      "path": "host_tests/services_shell/sntp_settings_tests.cpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        32
+      ],
+      "sha256": "302276b516ebeaa3c8f4af95c4fd6b3d19eae21919b2159efb0565284494a683",
+      "metrics": {
+        "length_lines": 32,
+        "max_line_width": 69,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "8C16-E3FA-BBDB-B9A7",
+      "children": [
+        {
+          "kind": "function",
+          "name": "TEST(SntpSettings,PrefersTheDhcpServerAndHasTheTwoInrimServers)",
+          "path": "host_tests/services_shell/sntp_settings_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            11,
+            18
+          ],
+          "sha256": "936f01cf862efc40a3f33eb768618728a68dedef2331c2bfa8da685969b3a10f",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 8,
+            "max_line_width": 66,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "CDF3-F115-0A93-0164",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(SntpPlan,LeavesTheFirstPlaceToTheDhcpServer)",
+          "path": "host_tests/services_shell/sntp_settings_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            20,
+            30
+          ],
+          "sha256": "d4c587aec5491e130687e064eadf58848c08f89be77baef8550a57dc2826e65b",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 11,
+            "max_line_width": 69,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "A3F2-5C99-1894-B5CA",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "host_tests/services_shell/sntp_time_source_tests.cpp",
       "path": "host_tests/services_shell/sntp_time_source_tests.cpp",
       "language": "cpp",
@@ -219460,7 +220214,7 @@
         2,
         105
       ],
-      "sha256": "8be42fd0dfd6943b4a0c7e63a1fc9891ffe4711e35c4e0e00e3ee94ee4894849",
+      "sha256": "5d837d5c834ef964f8fefc50238b562022b2d3e38e98e2198227d0b2e6df67ea",
       "metrics": {
         "length_lines": 96,
         "max_line_width": 77,
@@ -219473,7 +220227,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "0F8F-535E-9F48-6C50",
+      "stamp": "0E71-A762-C7B7-712B",
       "children": [
         {
           "kind": "class",
@@ -219573,19 +220327,19 @@
         },
         {
           "kind": "function",
-          "name": "TEST(SntpTimeSource,StartsTheClientOnceWithTheConfiguredServer)",
+          "name": "TEST(SntpTimeSource,StartsTheClientOnceWithTheConfiguredServers)",
           "path": "host_tests/services_shell/sntp_time_source_tests.cpp",
           "language": "cpp",
           "lines": [
             42,
             51
           ],
-          "sha256": "8d73d4165120ccb3874e20963a9e53a874704648b5536d90847be7f73ba6e836",
+          "sha256": "0db0dfd332210438c8f728ec54e183d68d5411cae906f7bf7b5606e18dfe348b",
           "metrics": {
             "cyclomatic_complexity": 1,
             "parameter_count": 2,
             "length_lines": 10,
-            "max_line_width": 64,
+            "max_line_width": 76,
             "generic_name": false,
             "swallowed_errors": 0,
             "magic_numbers": 0,
@@ -219603,7 +220357,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "E501-9FE0-7791-6BAC",
+          "stamp": "107A-9537-9B83-F581",
           "children": []
         },
         {
@@ -230555,5 +231309,5 @@
       ]
     }
   ],
-  "certificate_id": "852C-E839-4638-2250"
+  "certificate_id": "59E5-7742-F4AC-9797"
 }

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0F8F-535E-9F48-6C50
+// uses-cert: stamp-file GOLD 0E71-A762-C7B7-712B
 /// @file
 /// Tests of the source of the network time.
 #include <gtest/gtest.h>
@@ -6,7 +6,7 @@
 #include <thread>
 
 #include "fake_sntp.hpp"
-#include "svc_shell/sntp_constants.hpp"
+#include "svc_shell/sntp_settings.hpp"
 #include "svc_shell/sntp_time_source.hpp"
 
 namespace {
@@ -38,15 +38,15 @@ TEST(SntpTimeSource, IsStoppedAndSilentBeforeTheStart)
     EXPECT_EQ(rig.source.invalidCount(), 0U);
 }
 
-// uses-cert: stamp GOLD E501-9FE0-7791-6BAC
-TEST(SntpTimeSource, StartsTheClientOnceWithTheConfiguredServer)
+// uses-cert: stamp GOLD 107A-9537-9B83-F581
+TEST(SntpTimeSource, StartsTheClientOnceWithTheConfiguredServers)
 {
     Rig rig;
     EXPECT_TRUE(rig.source.start().has_value());
     EXPECT_TRUE(rig.source.start().has_value());
     EXPECT_EQ(rig.source.state(), SntpState::Running);
     EXPECT_EQ(rig.api.starts(), 1);
-    EXPECT_EQ(rig.api.server(), svc_shell::kNtpServer);
+    EXPECT_EQ(rig.api.settings(), svc_shell::defaultSntpSettings().value());
     EXPECT_EQ(rig.api.listener(), &rig.source);
 }
 

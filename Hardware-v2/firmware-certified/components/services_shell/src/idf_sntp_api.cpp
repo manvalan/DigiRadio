@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 985C-8563-1764-1F49
+// uses-cert: stamp-file GOLD E69A-BACB-7B15-FECD
 /// @file
 /// Translation of the SNTP seam onto esp_netif_sntp.
 
@@ -7,25 +7,52 @@
 #include <cstdint>
 
 #include "esp_netif_sntp.h"
+#include "sdkconfig.h"
 #include "svc_shell/sntp_delivery.hpp"
+#include "svc_shell/sntp_settings.hpp"
+
+#ifndef CONFIG_LWIP_DHCP_GET_NTP_SRV
+#error "CONFIG_LWIP_DHCP_GET_NTP_SRV is needed for the server of the DHCP"
+#endif
 
 namespace svc_shell {
+
+static_assert(CONFIG_LWIP_DHCP_MAX_NTP_SERVERS <= kNtpDhcpSlots,
+              "the DHCP servers must not cover the fixed ones");
+static_assert(CONFIG_LWIP_SNTP_MAX_SERVERS >=
+                  kNtpDhcpSlots + kNtpFixedServers,
+              "the list of the client must hold every server");
 
 static_assert(sizeof(time_t) == sizeof(std::int64_t),
               "the time of the server must not wrap in 2038");
 
 std::atomic<ISntpListener*> IdfSntpApi::listener_{nullptr};
 
-// uses-cert: stamp GOLD 2425-C88C-F62B-969F
+namespace {
+
+// uses-cert: stamp GOLD E3DE-5A08-2149-F4C5
+esp_sntp_config_t configOf(const SntpPlan& plan)
+{
+    esp_sntp_config_t config = ESP_NETIF_SNTP_DEFAULT_CONFIG_MULTIPLE(
+        kNtpFixedServers,
+        ESP_SNTP_SERVER_LIST(plan.fixed.front(), plan.fixed.back()));
+    config.server_from_dhcp = plan.serverFromDhcp;
+    config.renew_servers_after_new_IP = plan.renewAfterNewAddress;
+    config.index_of_first_server = plan.firstFixedIndex;
+    return config;
+}
+
+}  // namespace
+
+// uses-cert: stamp GOLD 259D-CEC6-0E33-6A7A
 std::expected<void, SntpError> IdfSntpApi::start(
     const SntpSettings& settings, ISntpListener& listener)
 {
     listener_.store(&listener);
-    if (server_.empty()) {
-        server_ = settings.server;
+    if (!settings_) {
+        settings_ = settings;
     }
-    esp_sntp_config_t config =
-        ESP_NETIF_SNTP_DEFAULT_CONFIG(server_.c_str());
+    esp_sntp_config_t config = configOf(sntpPlanOf(*settings_));
     config.sync_cb = &IdfSntpApi::onSync;
     const esp_err_t result = esp_netif_sntp_init(&config);
     // An invalid state means the client was started already.
@@ -35,7 +62,7 @@ std::expected<void, SntpError> IdfSntpApi::start(
     return {};
 }
 
-// uses-cert: stamp GOLD 0522-1E0A-E771-B3AF
+// uses-cert: stamp GOLD 8A4F-DD71-5924-55B1
 void IdfSntpApi::onSync(timeval* time)
 {
     if (ISntpListener* listener = listener_.load()) {

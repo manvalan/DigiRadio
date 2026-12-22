@@ -1524,6 +1524,8 @@ add_test(NAME time_sync_tests COMMAND time_sync_tests)
 add_library(svc_clock_shell
   ../components/services_shell/src/sntp_time_source.cpp
   ../components/services_shell/src/sntp_delivery.cpp
+  ../components/services_shell/src/ntp_server_name.cpp
+  ../components/services_shell/src/sntp_settings.cpp
   ../components/services_shell/src/clock_health_part.cpp
   ../components/services_shell/src/dab_time_source.cpp
   ../components/services_shell/src/clock_periodic.cpp)
@@ -1552,6 +1554,17 @@ add_executable(dab_time_source_tests services_shell/dab_time_source_tests.cpp)
 target_link_libraries(dab_time_source_tests PRIVATE svc_clock_shell
   GTest::gtest_main)
 add_test(NAME dab_time_source_tests COMMAND dab_time_source_tests)
+
+add_executable(ntp_server_name_tests
+  services_shell/ntp_server_name_tests.cpp)
+target_link_libraries(ntp_server_name_tests PRIVATE svc_clock_shell
+  GTest::gtest_main)
+add_test(NAME ntp_server_name_tests COMMAND ntp_server_name_tests)
+
+add_executable(sntp_settings_tests services_shell/sntp_settings_tests.cpp)
+target_link_libraries(sntp_settings_tests PRIVATE svc_clock_shell
+  GTest::gtest_main)
+add_test(NAME sntp_settings_tests COMMAND sntp_settings_tests)
 
 add_executable(clock_periodic_tests services_shell/clock_periodic_tests.cpp)
 target_link_libraries(clock_periodic_tests PRIVATE svc_clock_shell
