@@ -40,7 +40,9 @@ list(APPEND srcs "src/profiled_source.cpp"
      "src/profile_set.cpp"
      "src/profile_codec.cpp"
      "src/profile_book.cpp"
-     "src/profile_applier.cpp")
+     "src/profile_applier.cpp"
+     "src/profile_patch.cpp"
+     "src/profile_editing.cpp")
 
 idf_component_register(SRCS ${srcs} INCLUDE_DIRS "include"
                        REQUIRES core radio_core)

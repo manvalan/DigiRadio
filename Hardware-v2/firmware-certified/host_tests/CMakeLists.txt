@@ -1516,7 +1516,9 @@ add_library(svc_profiles
   ../components/services/src/profile_set.cpp
   ../components/services/src/profile_codec.cpp
   ../components/services/src/profile_book.cpp
-  ../components/services/src/profile_applier.cpp)
+  ../components/services/src/profile_applier.cpp
+  ../components/services/src/profile_patch.cpp
+  ../components/services/src/profile_editing.cpp)
 target_include_directories(svc_profiles PUBLIC ../components/services/include)
 target_link_libraries(svc_profiles PUBLIC core)
 
@@ -1539,3 +1541,8 @@ add_executable(profile_applier_tests services/profile_applier_tests.cpp)
 target_link_libraries(profile_applier_tests PRIVATE svc_profiles svc_source
   GTest::gtest_main)
 add_test(NAME profile_applier_tests COMMAND profile_applier_tests)
+
+add_executable(profile_editing_tests services/profile_editing_tests.cpp)
+target_link_libraries(profile_editing_tests PRIVATE svc_profiles svc_source
+  GTest::gtest_main)
+add_test(NAME profile_editing_tests COMMAND profile_editing_tests)

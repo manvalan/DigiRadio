@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4297-46E4-0F3E-5431
+// uses-cert: stamp-file GOLD 84A6-CA25-2718-2A5E
 /// @file
 /// Values used by the tests of the sound profiles of the services.
 #pragma once
@@ -69,5 +69,12 @@ constexpr core::Delay<core::ms> kPast32Bits{5000000000};
 
 /// Rounds of each thread in the concurrency tests.
 constexpr int kConcurrentRounds = 1000;
+
+}  // namespace svc_test
+
+namespace svc_test {
+
+/// The level a patch asks for.
+constexpr core::Level<core::ddB> kPatchLevel{-30};
 
 }  // namespace svc_test
