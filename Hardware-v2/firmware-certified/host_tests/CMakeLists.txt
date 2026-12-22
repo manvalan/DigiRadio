@@ -127,6 +127,7 @@ add_library(boot_core
   ../components/boot_core/src/analog_on_window.cpp
   ../components/boot_core/src/confirm_consent.cpp
   ../components/boot_core/src/consent_endpoint.cpp
+  ../components/boot_core/src/confirm_progress.cpp
   ../components/boot_core/src/confirm_section.cpp
   ../components/boot_core/src/application.cpp
   ../components/boot_core/src/credential_presence.cpp

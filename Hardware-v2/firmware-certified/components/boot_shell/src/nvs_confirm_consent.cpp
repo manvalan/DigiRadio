@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 575F-406C-EED9-BCB2
+// uses-cert: stamp-file GOLD B0FD-08C2-75B2-428B
 /// @file
 /// Consent in NVS: granted only for the fingerprint that is stored.
 
@@ -17,16 +17,19 @@ namespace {
 /// Key of the fingerprint the consent was given for.
 constexpr char kConsentKey[] = "confirm_sha";
 
+/// Stored by a withdrawal: shorter than a fingerprint, so it matches none.
+constexpr std::array<std::uint8_t, 1> kWithdrawnMark{0};
+
 }  // namespace
 
-// uses-cert: stamp GOLD C318-8FF0-BD25-4F36
+// uses-cert: stamp GOLD E124-7B1E-8EC3-9260
 NvsConfirmConsent::NvsConfirmConsent(const IEspAppApi& app,
                                      NvsBlobStore& blobs) noexcept
     : app_(app), blobs_(blobs)
 {
 }
 
-// uses-cert: stamp GOLD 9AF1-C6A7-FA74-53A1
+// uses-cert: stamp GOLD 266E-9566-819E-78FB
 void NvsConfirmConsent::load()
 {
     std::array<std::uint8_t, core::kSha256DigestLength> stored{};
@@ -38,13 +41,13 @@ void NvsConfirmConsent::load()
                     : boot::ConfirmConsent::Withheld;
 }
 
-// uses-cert: stamp GOLD 8CA6-70B3-9E90-2E41
+// uses-cert: stamp GOLD 67AE-CB58-F0DD-BE51
 boot::ConfirmConsent NvsConfirmConsent::consent() const
 {
     return consent_;
 }
 
-// uses-cert: stamp GOLD D67C-A709-2128-8A5F
+// uses-cert: stamp GOLD 4AB2-87A1-AAD3-2709
 std::expected<void, boot::ConsentError> NvsConfirmConsent::grant()
 {
     const core::Sha256Digest running = app_.runningElfSha();
@@ -52,6 +55,16 @@ std::expected<void, boot::ConsentError> NvsConfirmConsent::grant()
         return std::unexpected(boot::ConsentError::StoreFailed);
     }
     consent_ = boot::ConfirmConsent::Granted;
+    return {};
+}
+
+// uses-cert: stamp GOLD F2EF-E18B-CE8B-48D6
+std::expected<void, boot::ConsentError> NvsConfirmConsent::withdraw()
+{
+    consent_ = boot::ConfirmConsent::Withheld;
+    if (!blobs_.write(kConsentKey, kWithdrawnMark)) {
+        return std::unexpected(boot::ConsentError::StoreFailed);
+    }
     return {};
 }
 

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0A3E-31A6-AAD1-FD22
+// uses-cert: stamp-file GOLD DF13-1297-3CA5-E2CB
 /// @file
 /// Cycle that asks the confirm policy about the running image and acts on it.
 #pragma once
@@ -11,6 +11,7 @@
 #include "boot/analog_view.hpp"
 #include "boot/boot_confirm_policy.hpp"
 #include "boot/confirm_consent.hpp"
+#include "boot/confirm_progress.hpp"
 #include "boot/boot_control.hpp"
 #include "boot/boot_error.hpp"
 #include "boot/boot_loop_guard.hpp"
@@ -22,7 +23,7 @@
 namespace boot {
 
 /// The analog evidence and the consent the confirmation waits for.
-// uses-cert: stamp GOLD 0D9A-E471-284B-B53C
+// uses-cert: stamp GOLD 5E6B-9FD4-83F6-E045
 struct ConfirmConditions {
     /// Read-only view of the analog domain.
     const IAnalogView& analog;
@@ -30,6 +31,8 @@ struct ConfirmConditions {
     AnalogOnWindow& window;
     /// Consent of the owner for the running image.
     const IConfirmConsent& consent;
+    /// Where the cycle publishes whether the consent may be given.
+    ConfirmProgress& progress;
 };
 
 /// Collaborators of the confirm cycle, passed as one object.
@@ -50,7 +53,7 @@ struct ConfirmSources {
 /// Decides once per period whether the running image is confirmed or
 /// rejected. Once it has confirmed or rejected, it does nothing more: a fault
 /// after confirmation is left to the watchdog and to the boot guard.
-// uses-cert: stamp GOLD AE8A-1D7E-B85E-EA43
+// uses-cert: stamp GOLD 1804-D886-4952-0C79
 class ConfirmCycle {
 public:
     /// Binds the cycle to its sources and to the analog-on window.
@@ -66,6 +69,8 @@ public:
 private:
     void observeAnalog(core::Instant<core::ms> now);
     void recheckIfDue(core::Instant<core::ms> now);
+    [[nodiscard]] ConfirmDecision judge(core::Instant<core::ms> now);
+    [[nodiscard]] std::expected<void, BootError> act(ConfirmDecision decision);
     [[nodiscard]] ConfirmEvidence evidenceAt(core::Instant<core::ms> now) const;
     [[nodiscard]] HealthSnapshot snapshotAt(core::Instant<core::ms> now) const;
     [[nodiscard]] std::expected<void, BootError> confirm();

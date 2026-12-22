@@ -1,10 +1,11 @@
-// uses-cert: stamp-file GOLD 389B-B42A-86F0-74EA
+// uses-cert: stamp-file GOLD DE03-0A88-7FCD-5671
 /// @file
 /// Host tests of the confirm cycle: it confirms only after one hour with the
 /// analog domain on, every check passed and the consent given; it rejects at
 /// once on a fault.
 
 #include <cstddef>
+#include <array>
 #include <cstdint>
 #include <optional>
 #include <utility>
@@ -14,6 +15,7 @@
 #include "boot/boot_constants.hpp"
 #include "boot/boot_loop_guard.hpp"
 #include "boot/confirm_cycle.hpp"
+#include "boot/consent_endpoint.hpp"
 #include "boot/health_report.hpp"
 #include "boot/self_test_report.hpp"
 #include "fakes.hpp"
@@ -259,7 +261,7 @@ TEST_F(ConfirmCycleTest, TheChecksAreRecheckedOncePerRecheckPeriod)
 }
 
 /// Fixture of the three conditions: a healthy board with nothing given yet.
-// uses-cert: stamp GOLD 52B8-2962-D524-718C
+// uses-cert: stamp GOLD 0BF4-0A7A-A907-F80D
 class ThreeConditionsTest : public ::testing::Test {
 protected:
     /// Every check passed and the board healthy.
@@ -284,6 +286,18 @@ protected:
     [[nodiscard]] std::size_t confirmations() const
     {
         return log_.countOf("control.confirm");
+    }
+
+    /// The status of a POST on the consent route with the body.
+    // uses-cert: stamp GOLD 4792-1E10-ADDA-4E8C
+    boot::HttpStatus post(const std::string& body)
+    {
+        boot::ConsentEndpoint endpoint{conditions_.consent,
+                                       conditions_.progress};
+        return endpoint
+            .handle(boot::HttpRequest{boot::HttpMethod::Post,
+                                      boot::kConfirmConsentPath, body})
+            .status;
     }
 
     fakes::CallLog log_;
@@ -374,4 +388,70 @@ TEST_F(ThreeConditionsTest, ALateConsentConfirmsAMatureImage)
     static_cast<void>(conditions_.consent.grant());
     runBetween(boot_test::kOneHourMs, boot_test::kOneHourMs);
     EXPECT_EQ(confirmations(), 1U);
+}
+
+/// Before the hour the route refuses the consent and stores nothing.
+// uses-cert: stamp GOLD 651D-2311-530D-CC32
+TEST_F(ThreeConditionsTest, ConsentBeforeTheHourIsRefused)
+{
+    conditions_.analog.powerOn();
+    runBetween(core::Delay<core::ms>{0}, boot_test::kJustUnderOneHourMs);
+    EXPECT_EQ(post(""), boot::HttpStatus::Conflict);
+    EXPECT_EQ(conditions_.consent.writes(), 0U);
+}
+
+/// At the hour with a check that did not pass the consent is refused.
+// uses-cert: stamp GOLD 8DE6-5490-EB52-8408
+TEST_F(ThreeConditionsTest, ConsentWithACheckNotPassedIsRefused)
+{
+    constexpr auto kNotPassed = std::to_array(
+        {boot::CheckResult::NotRun, boot::CheckResult::Failed});
+    for (const auto result : kNotPassed) {
+        boot::SelfTestReport report = fixtures::passedReport();
+        report.record(boot::CheckId::Wifi, result);
+        selfTest_.setReport(report);
+        conditions_.analog.powerOn();
+        runBetween(core::Delay<core::ms>{0}, boot_test::kOneHourMs);
+        EXPECT_EQ(post(""), boot::HttpStatus::Conflict);
+    }
+    EXPECT_EQ(conditions_.consent.writes(), 0U);
+}
+
+/// The domain going off takes the readiness away.
+// uses-cert: stamp GOLD A006-48C1-ABBA-2FC5
+TEST_F(ThreeConditionsTest, ConsentAfterTheDomainWentOffIsRefused)
+{
+    conditions_.analog.powerOn();
+    runBetween(core::Delay<core::ms>{0}, boot_test::kOneHourMs);
+    conditions_.analog.powerOff();
+    runBetween(boot_test::kOneHourMs, boot_test::kOneHourMs);
+    EXPECT_EQ(post(""), boot::HttpStatus::Conflict);
+}
+
+/// A consent given at a matured hour confirms at the next step; after that it
+/// cannot be taken back.
+// uses-cert: stamp GOLD 1896-A3BB-AE59-3601
+TEST_F(ThreeConditionsTest, AfterTheConfirmationAWithdrawalHasNoEffect)
+{
+    conditions_.analog.powerOn();
+    runBetween(core::Delay<core::ms>{0}, boot_test::kOneHourMs);
+    EXPECT_EQ(post(""), boot::HttpStatus::Ok);
+    runBetween(boot_test::kOneHourMs, boot_test::kOneHourMs);
+    EXPECT_EQ(confirmations(), 1U);
+    conditions_.image.setState(boot::BootImageState::Valid);
+    EXPECT_EQ(post("withheld"), boot::HttpStatus::Conflict);
+    EXPECT_EQ(conditions_.consent.consent(), boot::ConfirmConsent::Granted);
+}
+
+/// Withdrawn before the next step, the consent confirms nothing.
+// uses-cert: stamp GOLD B404-6F9B-0A00-C93F
+TEST_F(ThreeConditionsTest, AWithdrawnConsentConfirmsNothing)
+{
+    conditions_.analog.powerOn();
+    runBetween(core::Delay<core::ms>{0}, boot_test::kOneHourMs);
+    EXPECT_EQ(post(""), boot::HttpStatus::Ok);
+    EXPECT_EQ(post("withheld"), boot::HttpStatus::Ok);
+    runBetween(boot_test::kOneHourMs,
+               boot_test::kOneHourMs * boot_test::kManyHours);
+    EXPECT_EQ(confirmations(), 0U);
 }

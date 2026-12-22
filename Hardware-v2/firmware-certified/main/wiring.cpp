@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0889-1994-6605-1A3B
+// uses-cert: stamp-file GOLD 8311-F708-0AF1-CF68
 /// @file
 /// Construction of the boot path groups, in dependency order, and the start
 /// of the boot once every group exists.
@@ -160,7 +160,7 @@ Diagnostics::Diagnostics(StorageSeams& storage, Persistence& persistence,
 
 /// The health source is bound to the bridge of the web side, so that the
 /// health route answers from the same source the confirm policy reads.
-// uses-cert: stamp GOLD 74D3-3F5B-BB82-646A
+// uses-cert: stamp GOLD 076D-3DE3-51D8-8AD9
 Supervision::Supervision(SupervisionParts parts, Confirmation& confirmation)
     : image(parts.storage.ota),
       health(liveSources(parts),
@@ -173,7 +173,8 @@ Supervision::Supervision(SupervisionParts parts, Confirmation& confirmation)
           networkServices(parts),
           health, parts.diagnostics.checks,
           boot::ConfirmConditions{confirmation.analog, confirmation.window,
-                                  confirmation.consent}}),
+                                  confirmation.consent,
+                                  confirmation.gate.progress}}),
       run(),
       confirm(parts.link.tasks,
               boot_shell::ConfirmTaskParts{
@@ -227,13 +228,14 @@ Maintenance::Maintenance(StorageSeams& storage, Persistence& persistence,
 
 /// The consent is kept with the other preferences of the platform; the route
 /// and the health member read it.
-// uses-cert: stamp GOLD E6F6-8C2C-8F7F-AA4B
+// uses-cert: stamp GOLD C2ED-5D0C-D032-33B1
 Confirmation::Confirmation(StorageSeams& storage,
                            const core::IMonotonicClock& clock)
     : blobs(storage.nvs, boot_shell::kPlatformNamespace),
       consent(storage.app, blobs),
       section(window, consent, clock),
-      endpoint(consent)
+      gate{boot_shell::IdfBootStateQuery{storage.ota}},
+      endpoint(consent, gate.progress)
 {
 }
 

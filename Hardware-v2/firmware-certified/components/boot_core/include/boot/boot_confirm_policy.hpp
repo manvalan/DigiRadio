@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BD5C-F8A6-93E1-7B9D
+// uses-cert: stamp-file GOLD 78F9-C0B6-E62F-4BE3
 /// @file
 /// Decision to confirm, wait for or reject the image that is running.
 #pragma once
@@ -27,12 +27,18 @@ struct ConfirmEvidence {
 /// Confirms a boot only after one hour with the analog domain on, with every
 /// check passed and the consent given. A fault rejects at once and is never
 /// waited out.
-// uses-cert: stamp GOLD 9494-BEAD-9AAE-2DD5
+// uses-cert: stamp GOLD 0BA4-E21A-1A93-AE24
 class BootConfirmPolicy {
 public:
     /// Sets the analog-on time a boot needs before it may be confirmed. A
     /// window shorter than the approved minimum is raised to that minimum.
     explicit BootConfirmPolicy(core::Delay<core::s> analogWindow) noexcept;
+
+    /// True when only the consent may still be missing: no fault, the hour
+    /// matured, the board connected and every check passed.
+    [[nodiscard]] bool isReady(const HealthSnapshot& health,
+                               const SelfTestReport& report,
+                               core::Delay<core::s> analogOn) const noexcept;
 
     /// Decides what to do with the image, given the health, the self-test and
     /// the evidence.
@@ -41,9 +47,6 @@ public:
         const ConfirmEvidence& evidence) const noexcept;
 
 private:
-    [[nodiscard]] bool isAllowed(
-        const ConfirmEvidence& evidence) const noexcept;
-
     core::Delay<core::s> analogWindow_;
 };
 

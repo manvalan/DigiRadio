@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F921-63EC-08A3-DA1D
+// uses-cert: stamp-file GOLD 1BCE-507D-47EB-4B4F
 /// @file
 /// Host tests of the consent in NVS, tied to the fingerprint of the image.
 
@@ -114,4 +114,24 @@ TEST_F(NvsConfirmConsentTest, AShortStoredValueIsWithheld)
     const std::array<std::uint8_t, 2> junk{1, 1};
     ASSERT_TRUE(blobs_.write("confirm_sha", junk).has_value());
     EXPECT_EQ(consentAfterRestart(), ConfirmConsent::Withheld);
+}
+
+// uses-cert: stamp GOLD 58B8-29AE-D54D-E3E3
+TEST_F(NvsConfirmConsentTest, AWithdrawnConsentStaysWithheld)
+{
+    ASSERT_TRUE(consent_.grant().has_value());
+    ASSERT_TRUE(consent_.withdraw().has_value());
+    EXPECT_EQ(consent_.consent(), ConfirmConsent::Withheld);
+    EXPECT_EQ(consentAfterRestart(), ConfirmConsent::Withheld);
+}
+
+// uses-cert: stamp GOLD 2040-A966-AA54-9281
+TEST_F(NvsConfirmConsentTest, AFailedWithdrawalStillWithholds)
+{
+    ASSERT_TRUE(consent_.grant().has_value());
+    nvs_.state.faults.commit = boot_shell::kEspFail;
+    const auto taken = consent_.withdraw();
+    ASSERT_FALSE(taken.has_value());
+    EXPECT_EQ(taken.error(), boot::ConsentError::StoreFailed);
+    EXPECT_EQ(consent_.consent(), ConfirmConsent::Withheld);
 }

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9BC2-9B00-4F1B-A3A4
+// uses-cert: stamp-file GOLD DF9A-F421-EF5D-6308
 /// @file
 /// Composition root of the boot path: the ESP-IDF seams, the boot classes and
 /// the order in which they are wired. Each group is built from the groups
@@ -26,6 +26,7 @@
 #include "boot/fallback_credential_source.hpp"
 #include "boot/boot_loop_guard.hpp"
 #include "boot/analog_view.hpp"
+#include "boot/confirm_progress.hpp"
 #include "boot/confirm_section.hpp"
 #include "boot/consent_endpoint.hpp"
 #include "boot/bt_health_section.hpp"
@@ -279,9 +280,19 @@ struct Bluetooth {
     boot::BtHealthSection section{status};
 };
 
+/// State of the running image and the progress of its confirmation, which
+/// the confirm cycle and the consent route share.
+// uses-cert: stamp GOLD B339-3EC3-3575-01AC
+struct ConsentGate {
+    /// Read-only state of the running image.
+    boot_shell::IdfBootStateQuery image;
+    /// Readiness published by the confirm task.
+    boot::ConfirmProgress progress{image};
+};
+
 /// What the confirmation of the image waits for, and how it is shown and
 /// given: the analog-on window, the consent, its route and its health member.
-// uses-cert: stamp GOLD B356-7BFA-D73D-2516
+// uses-cert: stamp GOLD A74D-8A4C-CE99-9EEC
 struct Confirmation {
     /// Builds the confirmation over the storage seams and the board clock.
     Confirmation(StorageSeams& storage, const core::IMonotonicClock& clock);
@@ -297,7 +308,9 @@ struct Confirmation {
     boot::AnalogOnWindow window;
     /// The "confirm" member of the health card.
     boot::ConfirmSection section;
-    /// Route that gives the consent.
+    /// Image state and progress of the confirmation.
+    ConsentGate gate;
+    /// Route that gives and takes back the consent.
     boot::ConsentEndpoint endpoint;
 };
 
@@ -353,7 +366,7 @@ struct SupervisionParts {
 
 /// Decisions of the boot: the health source, the application, the stop
 /// condition of the loops, the confirm task and the Wi-Fi sampling task.
-// uses-cert: stamp GOLD 0D07-B64B-EA73-0AB0
+// uses-cert: stamp GOLD 3477-80FB-63C0-E22F
 struct Supervision {
     /// Builds the decisions over the parts they are given and over what the
     /// confirmation waits for.

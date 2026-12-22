@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 139B-B22A-A5EE-78EA
+// uses-cert: stamp-file GOLD 3E00-A93F-6314-816A
 /// @file
 /// In-memory fakes of the sinks, readers, controls and sources of the boot
 /// path, shared by the host tests.
@@ -16,6 +16,7 @@
 #include "boot/byte_size.hpp"
 #include "boot/confirm_cycle.hpp"
 #include "boot/confirm_consent.hpp"
+#include "boot/confirm_progress.hpp"
 #include "boot/network_stack.hpp"
 #include "boot/body_reader.hpp"
 #include "boot/boot_control.hpp"
@@ -29,6 +30,7 @@
 #include "boot/wifi.hpp"
 #include "boot/wifi_credential_source.hpp"
 #include "boot/wifi_credentials.hpp"
+#include "fake_boot_state_query.hpp"
 #include "fakes.hpp"
 
 namespace fakes {
@@ -308,10 +310,10 @@ private:
 };
 
 /// Consent kept in memory, which can refuse to store it.
-// uses-cert: stamp GOLD 3B22-B9C6-9F7E-9AF4
+// uses-cert: stamp GOLD 9A66-A0FF-2CB0-0F69
 class FakeConfirmConsent : public boot::IConfirmConsent {
 public:
-    /// Makes grant() fail.
+    /// Makes every later change fail.
     // uses-cert: stamp GOLD 270A-C80C-86EB-051E
     void failGrant() noexcept { failing_ = true; }
 
@@ -322,10 +324,27 @@ public:
         return consent_;
     }
 
+    /// Changes asked so far, stored or not.
+    // uses-cert: stamp GOLD FE5A-E0D6-C539-780E
+    [[nodiscard]] std::size_t writes() const noexcept { return writes_; }
+
+    /// Takes the consent back, reporting the failure when set to fail.
+    // uses-cert: stamp GOLD B9FF-CAE3-7E71-8462
+    std::expected<void, boot::ConsentError> withdraw() override
+    {
+        ++writes_;
+        consent_ = boot::ConfirmConsent::Withheld;
+        if (failing_) {
+            return std::unexpected(boot::ConsentError::StoreFailed);
+        }
+        return {};
+    }
+
     /// Gives the consent, unless set to fail.
-    // uses-cert: stamp GOLD D834-B8A0-727B-2623
+    // uses-cert: stamp GOLD B1D1-59D4-33B5-DB52
     std::expected<void, boot::ConsentError> grant() override
     {
+        ++writes_;
         if (failing_) {
             return std::unexpected(boot::ConsentError::StoreFailed);
         }
@@ -336,16 +355,17 @@ public:
 private:
     boot::ConfirmConsent consent_ = boot::ConfirmConsent::Withheld;
     bool failing_ = false;
+    std::size_t writes_ = 0;
 };
 
 /// The analog view, the window and the consent of one board.
-// uses-cert: stamp GOLD 1215-8BC5-D468-BFE6
+// uses-cert: stamp GOLD C4B3-F17C-D5E3-1835
 struct FakeConfirmation {
     /// Conditions as the confirm cycle takes them.
-    // uses-cert: stamp GOLD EE03-7470-5826-9F20
+    // uses-cert: stamp GOLD E971-456B-D470-061A
     [[nodiscard]] boot::ConfirmConditions conditions() noexcept
     {
-        return boot::ConfirmConditions{analog, window, consent};
+        return boot::ConfirmConditions{analog, window, consent, progress};
     }
 
     /// Powers the domain on at the instant and gives the consent.
@@ -363,6 +383,10 @@ struct FakeConfirmation {
     boot::AnalogOnWindow window;
     /// Consent in memory.
     FakeConfirmConsent consent;
+    /// State of the running image, as the board reports it.
+    FakeBootStateQuery image;
+    /// Real progress over that state.
+    boot::ConfirmProgress progress{image};
 };
 
 /// Reset history in memory and the real guard over it.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C8AF-C10B-EE8A-2F75
+// uses-cert: stamp-file GOLD 06BD-A82B-C2DB-084B
 /// @file
 /// Syntax tokens, member names and value names of the JSON the device sends.
 #pragma once
@@ -305,6 +305,25 @@ constexpr char kErrorConsentNotStored[] = "consent_not_stored";
 
 /// Text of the error code consent_not_stored.
 constexpr char kMessageConsentNotStored[] = "consenso non salvato";
+
+/// Error code: the hour or a check is not matured yet.
+constexpr char kErrorConsentNotReady[] = "not_ready";
+
+/// Text of the error code not_ready.
+constexpr char kMessageConsentNotReady[] =
+    "servono un'ora con analogico acceso e tutti i controlli superati";
+
+/// Error code: the running image is already confirmed.
+constexpr char kErrorAlreadyConfirmed[] = "already_confirmed";
+
+/// Text of the error code already_confirmed.
+constexpr char kMessageAlreadyConfirmed[] = "immagine gia confermata";
+
+/// Error code: the body names no consent.
+constexpr char kErrorBadConsent[] = "bad_consent";
+
+/// Text of the error code bad_consent.
+constexpr char kMessageBadConsent[] = "corpo ammesso: granted o withheld";
 
 /// Digits of an address, in lower case.
 constexpr char kJsonHexDigits[] = "0123456789abcdef";
