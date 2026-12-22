@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 667F-553F-DAAB-9790
+// uses-cert: stamp-file GOLD 5A73-DCCD-A5B9-9A57
 /// @file
 /// Host tests of one tick of the DSP task: service step, one mailbox command
 /// and the published snapshot.
@@ -275,6 +275,20 @@ TEST(DspTaskTick, RefusesCommandsOnAForeignProgram)
               dsp::DspError::ForeignProgram);
     EXPECT_EQ(bench.board.log.size(), actions);
     EXPECT_EQ(bench.snapshot.latest().audio.error(),
+              dsp::DspError::ForeignProgram);
+}
+
+/// The stages of a foreign program are not the ones read before.
+// uses-cert: stamp GOLD CEF6-3831-6EED-5EAE
+TEST(DspTaskTick, ForgetsTheEnhancementsOfAForeignProgram)
+{
+    TaskBench bench;
+    bench.task.tick();
+    EXPECT_TRUE(bench.snapshot.latest().enhancements.has_value());
+    bench.origin.markForeign();
+    bench.task.tick();
+    ASSERT_FALSE(bench.snapshot.latest().enhancements.has_value());
+    EXPECT_EQ(bench.snapshot.latest().enhancements.error(),
               dsp::DspError::ForeignProgram);
 }
 

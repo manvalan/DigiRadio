@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E6B0-11A9-52FE-0466
+// uses-cert: stamp-file GOLD A406-EF7D-DD62-00A3
 /// @file
 /// Reading of the DAB service list.
 
@@ -65,14 +65,15 @@ void copyLabel(Payload record,
     std::ranges::copy(text.first(length), label.begin());
 }
 
-// uses-cert: stamp GOLD 550B-6F8C-AEF7-1558
+// uses-cert: stamp GOLD ABAC-08D4-C58F-5A23
 DabService serviceOf(Payload record) noexcept
 {
-    DabService service{readLe32(record, 0), record[kServiceTypeAt],
-                       componentCountOf(record), {}, {}};
+    DabService service{.serviceId = DabServiceId{readLe32(record, 0)},
+                       .type = DabServiceType{record[kServiceTypeAt]},
+                       .componentCount = componentCountOf(record)};
     for (std::size_t index = 0; index < service.componentCount; ++index) {
-        service.componentIds[index] =
-            readLe16(record, kServiceFixedBytes + index * kComponentBytes);
+        service.componentIds[index] = DabComponentId{
+            readLe16(record, kServiceFixedBytes + index * kComponentBytes)};
     }
     copyLabel(record, service.label);
     return service;
@@ -100,7 +101,7 @@ RadioResult<ServiceList> readServices(Payload rest,
 
 }  // namespace
 
-// uses-cert: stamp GOLD EF78-6DC3-6A35-606A
+// uses-cert: stamp GOLD E637-091B-A386-CAED
 std::string_view DabService::name() const noexcept
 {
     return label.data();
@@ -131,6 +132,17 @@ RadioResult<ServiceList> parseServiceList(
     }
     return readServices(bytes->subspan(kListHeaderBytes),
                         (*bytes)[kListCountAt]);
+}
+
+// uses-cert: stamp GOLD 438C-EC14-082D-5076
+RadioResult<ListNews> parseEventStatus(const SiReply& reply) noexcept
+{
+    const auto payload = reply.payload();
+    if (payload.size() < kEventPayloadBytes) {
+        return std::unexpected(RadioError::BadReply);
+    }
+    const bool ready = (payload[kEventFlagsAt] & kEventServiceListBit) != 0;
+    return ready ? ListNews::Ready : ListNews::Unchanged;
 }
 
 }  // namespace radio

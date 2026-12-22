@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1092-4926-FB7D-0E1F
+// uses-cert: stamp-file GOLD 46AE-C9C7-9571-AA0E
 /// @file
 /// Host load of one firmware image.
 
@@ -11,7 +11,7 @@
 
 namespace radio {
 
-// uses-cert: stamp GOLD 64E6-E166-1021-7229
+// uses-cert: stamp GOLD BDBF-D092-4692-FAC5
 ImageStreamer::ImageStreamer(SiTransport& transport,
                              const BootDeadline& deadline,
                              std::span<std::uint8_t> scratch) noexcept
@@ -19,43 +19,47 @@ ImageStreamer::ImageStreamer(SiTransport& transport,
 {
 }
 
-// uses-cert: stamp GOLD D141-780E-0FF4-A243
-std::size_t ImageStreamer::pieceBytes() const noexcept
+// uses-cert: stamp GOLD EE37-2277-4565-74B4
+core::Size<core::bytes> ImageStreamer::pieceBytes() const noexcept
 {
-    return std::min(scratch_.size(), kHostLoadChunkBytes);
+    return core::Size<core::bytes>(
+        std::min(scratch_.size(), kHostLoadChunkBytes));
 }
 
-// uses-cert: stamp GOLD 3D4F-18CC-CCB9-EC8F
+// uses-cert: stamp GOLD AC6B-A126-7FE0-8F0C
 RadioStatus ImageStreamer::load(const IImageSource& image)
 {
     RadioStatus outcome;
-    for (std::size_t at = 0; outcome && at < image.size();
-         at += pieceBytes()) {
+    const ImageOffset end{image.size()};
+    for (ImageOffset at{core::Size<core::bytes>{0}}; outcome && at < end;
+         at = at + pieceBytes()) {
         outcome = sendPiece(image, at).and_then(
             [this] { return deadline_.inTime(); });
     }
     return outcome;
 }
 
-// uses-cert: stamp GOLD 7242-7599-8CAC-837F
+// uses-cert: stamp GOLD 9D91-D48F-0D53-03E9
 RadioStatus ImageStreamer::sendPiece(const IImageSource& image,
-                                     std::size_t offset)
+                                     ImageOffset offset)
 {
     return readPiece(image, offset).and_then([&](const auto piece) {
-        return hostLoadHeader(piece.size())
+        return hostLoadHeader(core::Size<core::bytes>(piece.size()))
             .and_then([&](const SiCommand& header) {
                 return transport_.sendHostLoad(header, piece);
             });
     });
 }
 
-// uses-cert: stamp GOLD 24CA-1037-1653-5B34
+// uses-cert: stamp GOLD 3A6F-36B3-FFA2-9989
 RadioResult<std::span<const std::uint8_t>> ImageStreamer::readPiece(
-    const IImageSource& image, std::size_t offset)
+    const IImageSource& image, ImageOffset offset)
 {
-    const auto piece = scratch_.first(pieceBytes());
-    const auto wanted =
-        piece.first(std::min(piece.size(), image.size() - offset));
+    const auto piece = scratch_.first(
+        static_cast<std::size_t>(pieceBytes().value()));
+    const auto left = static_cast<std::size_t>(
+        (ImageOffset{image.size()} - offset).value());
+    const auto wanted = piece.first(std::min(piece.size(), left));
     const auto got = image.read(offset, wanted);
     if (!got) {
         return std::unexpected(got.error());

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D1E3-ADEE-7D07-F02A
+// uses-cert: stamp-file GOLD 5F68-D72E-3865-BBDA
 /// @file
 /// Members of the "store" object, in the order the card shows them.
 
@@ -29,13 +29,14 @@ std::string crcText(std::uint32_t crc)
 }
 
 /// The identity of one image, marked when its CRC differs.
-// uses-cert: stamp GOLD A7A1-D374-BF9F-088B
+// uses-cert: stamp GOLD CC0C-BB1F-3854-43F8
 std::string renderImage(const radio::ImageReport& image)
 {
     boot::JsonObjectBuilder json;
-    json.addNumber(kImageSizeField, image.size);
-    json.addText(kImageCrcField, crcText(image.crc32));
-    if (!image.ok) {
+    json.addNumber(kImageSizeField,
+                   static_cast<std::uint64_t>(image.size.value()));
+    json.addText(kImageCrcField, crcText(image.crc32.value()));
+    if (image.verdict != radio::ImageVerdict::Good) {
         json.addLiteral(kImageOkField, boot::kJsonFalse);
     }
     return json.str();

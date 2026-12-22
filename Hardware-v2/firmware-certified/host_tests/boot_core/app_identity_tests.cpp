@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 532A-6897-1435-784F
+// uses-cert: stamp-file GOLD BBB3-3DC4-BC3B-8997
 /// @file
 /// Host tests of the serial number, of the EUI-64 text and of the firmware
 /// version text.
@@ -52,6 +52,54 @@ TEST(SerialNumberTest, JudgesBlankOnTheWholeEui)
 {
     EXPECT_NE(boot::serialNumberText(boot_test::kFirstByteOnlyEui),
               boot_test::kUnreadSerial);
+}
+
+/// The type gives the same twelve digits as the legacy text.
+// uses-cert: stamp GOLD B5F3-5E88-2512-117C
+TEST(SerialNumberTypeTest, KeepsTheLegacyDigitsOfARealIdentifier)
+{
+    const auto serial =
+        boot::SerialNumber::make(core::Eui64(boot_test::kSampleEui));
+
+    ASSERT_TRUE(serial.has_value());
+    EXPECT_EQ(serial->text(), boot_test::kSampleSerial);
+}
+
+/// A memory that does not answer has no serial number.
+// uses-cert: stamp GOLD 68BB-99DD-A40E-A216
+TEST(SerialNumberTypeTest, RefusesAnAllZeroIdentifier)
+{
+    const auto serial =
+        boot::SerialNumber::make(core::Eui64(boot_test::kZeroEui));
+
+    ASSERT_FALSE(serial.has_value());
+    EXPECT_EQ(serial.error(), boot::SerialError::Blank);
+}
+
+/// An erased memory has no serial number.
+// uses-cert: stamp GOLD 054B-5A0D-4957-8F96
+TEST(SerialNumberTypeTest, RefusesAnErasedIdentifier)
+{
+    const auto serial =
+        boot::SerialNumber::make(core::Eui64(boot_test::kErasedEui));
+
+    ASSERT_FALSE(serial.has_value());
+    EXPECT_EQ(serial.error(), boot::SerialError::Blank);
+}
+
+/// One byte that differs from a blank memory is enough.
+// uses-cert: stamp GOLD 4E99-2B08-740E-44EC
+TEST(SerialNumberTypeTest, AcceptsAnIdentifierThatDiffersInOneByte)
+{
+    const auto nearZero =
+        boot::SerialNumber::make(core::Eui64(boot_test::kAlmostZeroEui));
+    const auto nearErased =
+        boot::SerialNumber::make(core::Eui64(boot_test::kAlmostErasedEui));
+
+    ASSERT_TRUE(nearZero.has_value());
+    ASSERT_TRUE(nearErased.has_value());
+    EXPECT_EQ(nearZero->text(), boot_test::kAlmostZeroSerial);
+    EXPECT_EQ(nearErased->text(), boot_test::kAlmostErasedSerial);
 }
 
 /// The eui64 member is the whole identifier.

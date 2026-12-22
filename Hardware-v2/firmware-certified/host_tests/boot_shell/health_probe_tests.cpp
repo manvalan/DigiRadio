@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CA71-9878-DAA3-C777
+// uses-cert: stamp-file GOLD 7DBE-BDDC-2C25-0970
 /// @file
 /// Tests of HealthProbe: the loopback GET that proves HTTP answers, and the
 /// proof that reading health never confirms, rejects or restarts the board.
@@ -27,7 +27,7 @@ using boot_shell_test::FakeEndpoint;
 using boot_shell_test::FakeEspHttpApi;
 
 /// Fixture: a running server over the fake HTTP seam, and the probe on it.
-// uses-cert: stamp GOLD 7153-5174-957E-642C
+// uses-cert: stamp GOLD 7434-AD89-B9B2-4B0A
 class HealthProbeFixture : public boot_shell_test::OtaFixture {
 protected:
     /// Starts the server and expects success.
@@ -45,7 +45,7 @@ protected:
     boot_shell::HttpServer server_{
         http_, boot_shell::ServerEndpoints{
             routes_.health, routes_.recovery, upload_, routes_.maintenance,
-            boot_shell_test::kMaintenancePath}};
+            boot_shell_test::kMaintenancePath, routes_.consent}};
 
     /// Runs one loopback probe of the running server.
     // uses-cert: stamp GOLD C16D-DD48-DD6A-3B19

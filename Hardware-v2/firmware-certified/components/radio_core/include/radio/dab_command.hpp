@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 93A4-2C32-A30B-F3C8
+// uses-cert: stamp-file GOLD 1867-747C-A2F1-0F6D
 /// @file
 /// Bytes of the DAB commands of the Si4684, as the legacy driver sends them.
 #pragma once
@@ -6,28 +6,36 @@
 #include <array>
 #include <cstdint>
 
+#include "radio/antenna_capacitor.hpp"
 #include "radio/dab_channel.hpp"
+#include "radio/dab_ids.hpp"
 #include "radio/si_command.hpp"
 #include "radio/stc_ack.hpp"
 
 namespace radio {
 
 /// DAB_TUNE_FREQ: tunes a channel of the installed frequency list.
-[[nodiscard]] SiCommand dabTuneFreq(DabChannel channel) noexcept;
+[[nodiscard]] SiCommand dabTuneFreq(
+    DabChannel channel,
+    AntennaCapacitor capacitor = AntennaCapacitor::automatic()) noexcept;
 
 /// DAB_DIGRAD_STATUS: asks for the signal quality of the tuned channel.
 [[nodiscard]] SiCommand dabDigradStatus(StcAck ack) noexcept;
+
+/// DAB_GET_EVENT_STATUS: asks what changed, and acknowledges it, so that a
+/// change is told once.
+[[nodiscard]] SiCommand dabTakeEvents() noexcept;
 
 /// GET_DIGITAL_SERVICE_LIST: asks for the services of the ensemble.
 [[nodiscard]] SiCommand getDigitalServiceList() noexcept;
 
 /// The service and component that START and STOP name.
-// uses-cert: stamp GOLD B23B-CFD7-AD90-F592
+// uses-cert: stamp GOLD D334-A3E6-C917-99EB
 struct DabServiceRef {
     /// DAB service identifier.
-    std::uint32_t serviceId;
+    DabServiceId serviceId{0};
     /// Component identifier inside the service.
-    std::uint32_t componentId;
+    DabComponentId componentId{0};
 };
 
 /// START_DIGITAL_SERVICE of an audio component.

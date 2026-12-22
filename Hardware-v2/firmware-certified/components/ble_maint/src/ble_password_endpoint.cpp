@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D0C5-850C-340D-13BE
+// uses-cert: stamp-file GOLD D610-8E08-E802-3FFA
 /// @file
 /// Password endpoint: parse, ask the policy, build the record, save it.
 
@@ -44,12 +44,13 @@ const MaintenancePassword* currentOf(const PasswordRequest& request)
     return request.current ? &*request.current : nullptr;
 }
 
-/// True when the stored bytes are not a valid record (not a storage failure).
-// uses-cert: stamp GOLD 8283-C230-4722-79FB
-bool isCorrupt(const std::expected<std::optional<PasswordRecord>,
-                                   StoreError>& loaded)
+/// The refusal of stored bytes this firmware cannot use, when nobody is at
+/// the board to replace them.
+// uses-cert: stamp GOLD A92B-A6A5-0E38-D8CF
+PasswordAnswer refusalOf(StoreError error)
 {
-    return !loaded && loaded.error() == StoreError::Corrupt;
+    return error == StoreError::NewerVersion ? PasswordAnswer::RecordNewer
+                                             : PasswordAnswer::RecordCorrupt;
 }
 
 }  // namespace
@@ -75,16 +76,15 @@ boot::HttpResponse BlePasswordEndpoint::handle(
     return change(*parsed);
 }
 
-// uses-cert: stamp GOLD 88B5-62FE-27CF-9197
+// uses-cert: stamp GOLD F832-7AE0-98C9-621F
 boot::HttpResponse BlePasswordEndpoint::change(const PasswordRequest& request)
 {
     const auto loaded = parts_.store.load();
-    if (!loaded && !isCorrupt(loaded)) {
+    if (!loaded && loaded.error() == StoreError::ReadFailed) {
         return answerResponse(PasswordAnswer::StoreReadFailed);
     }
-    const bool present = parts_.presence.isPresent(parts_.clock.now());
-    if (isCorrupt(loaded) && !present) {
-        return answerResponse(PasswordAnswer::RecordCorrupt);
+    if (!loaded && !parts_.presence.isPresent(parts_.clock.now())) {
+        return answerResponse(refusalOf(loaded.error()));
     }
     const std::optional<PasswordRecord> stored =
         loaded ? *loaded : std::nullopt;

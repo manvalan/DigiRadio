@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CD04-02DC-64A5-2BC7
+// uses-cert: stamp-file GOLD A4B0-5432-6329-EDF1
 /// @file
 /// Host tests of the names no health section can take.
 
@@ -21,17 +21,15 @@
 
 namespace {
 
-using boot_test::FakeSection;
-using boot_test::refusal;
 using boot_test::sectionsBuild;
 
-/// A section with this name is refused as reserved.
-// uses-cert: stamp GOLD A9A9-94FF-4E04-8856
+/// No section can have this name: it is refused as reserved.
+// uses-cert: stamp GOLD F70F-1ACC-0612-95B5
 void expectRefused(std::string_view name)
 {
-    const FakeSection section{std::string(name), std::nullopt};
-    const std::array<const boot::IHealthSection*, 1> list{&section};
-    EXPECT_EQ(refusal(list), boot::HealthSectionError::ReservedName) << name;
+    const auto checked = boot::SectionName::check(name);
+    ASSERT_FALSE(checked.has_value()) << name;
+    EXPECT_EQ(checked.error(), boot::SectionNameError::Reserved) << name;
 }
 
 /// Every member of the card is one of the reserved names.

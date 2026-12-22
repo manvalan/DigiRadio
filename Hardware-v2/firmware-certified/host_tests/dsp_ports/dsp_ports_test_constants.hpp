@@ -1,13 +1,17 @@
-// uses-cert: stamp-file GOLD 5874-6DDD-DB6B-6B73
+// uses-cert: stamp-file GOLD C3E2-0B3C-12BC-751E
 /// @file
 /// Values of the adapter tests, kept here so that the test sources hold no
 /// number.
 #pragma once
 
+#include <chrono>
 #include <cstddef>
 #include <cstdint>
 
 #include "api/audio_views.hpp"
+#include "core/eq_stage.hpp"
+#include "core/quantity.hpp"
+#include "core/unit_ranges.hpp"
 
 namespace dsp_ports::test {
 
@@ -44,5 +48,81 @@ constexpr std::uint8_t kShownLevel = 100;
 
 /// Reads of the profile made to show that none reaches the bus.
 constexpr std::size_t kRepeatedReads = 100;
+
+/// A band of the profile that a test changes: a peaking stage.
+constexpr std::size_t kChangedBand = 2;
+
+/// A band of a sound profile, in the units of core and in those of the DSP.
+constexpr core::Quantity<core::Hz> kProfileHz{1000};
+constexpr core::Quantity<core::percent> kProfileQ{141};
+constexpr core::Quantity<core::ddB> kProfileGain{-35};
+constexpr double kProfileHzAsked = 1000;
+constexpr double kProfileQAsked = 1.41;
+constexpr double kProfileGainDb = -3.5;
+
+/// Levels of a source and calibrations of an input, and the trims they give.
+constexpr core::Quantity<core::ddB> kSourceLevel{-60};
+constexpr double kSourceLevelDb = -6.0;
+constexpr core::Quantity<core::ddB> kCalibrationUp{60};
+constexpr core::Quantity<core::ddB> kLevelUp{80};
+constexpr core::Quantity<core::ddB> kCalibrationDown{-10};
+constexpr core::Quantity<core::ddB> kLevelBottom{-240};
+constexpr double kTrimTopDb = 12.0;
+constexpr double kTrimBottomDb = -24.0;
+
+/// Bass intensity of a source, in percent of the compiled one.
+constexpr core::Quantity<core::percent> kSourceBass{150};
+constexpr int kSourceBassPercent = 150;
+
+/// Stage that holds a free band in the profile of the tests.
+constexpr std::uint8_t kFreeBandStage = 7;
+constexpr std::uint8_t kProfileBandStage = 3;
+
+/// A level on a tenth of a dB, as the volume port takes it, the same in dB,
+/// and the 8.24 word a volume cell holds for it.
+constexpr core::VolumeLevel kAskedLevel =
+    core::VolumeLevel::fixed(core::Level<core::ddB>{-305});
+constexpr double kAskedLevelDb = -30.5;
+constexpr std::int32_t kAskedLevelWord = 500864;
+
+/// The quietest level of the radio and full scale, as levels and in dB.
+constexpr core::VolumeLevel kQuietestLevel =
+    core::VolumeLevel::fixed(core::VolumeRange::kMin);
+constexpr core::VolumeLevel kFullScaleLevel =
+    core::VolumeLevel::fixed(core::Level<core::ddB>{0});
+constexpr double kQuietestDb = -80.0;
+constexpr double kFullScaleDb = 0.0;
+
+/// Times each of two tasks sets the volume while the other does.
+constexpr std::size_t kConcurrentSets = 20;
+
+/// Longest waits agreed for the steps of a change of source: mute, route and
+/// unmute each; the profile, inside the 400 ms of its port; the volume.
+constexpr std::chrono::milliseconds kAgreedSwitchWait{250};
+constexpr std::chrono::milliseconds kAgreedProfileWait{380};
+constexpr std::chrono::milliseconds kAgreedProfileBound{400};
+constexpr std::chrono::milliseconds kAgreedVolumeWait{800};
+
+/// Time the services give the ports of one change of source.
+constexpr std::chrono::milliseconds kSourceChangeBudget{2000};
+
+/// How late a waiting thread may wake on a loaded host.
+constexpr std::chrono::milliseconds kWakeSlack{100};
+
+/// Words a test leaves in the master volume, to see they are not written.
+constexpr std::int32_t kVolumeMarkLeft = 0x00123456;
+constexpr std::int32_t kVolumeMarkRight = 0x00234567;
+
+/// Trim cell of the left channel of the ESP32 input.
+constexpr std::uint16_t kTrimEsp32LeftCell = 1343;
+
+/// Reapplications raced against changes of source.
+constexpr std::size_t kConcurrentReapplies = 20;
+
+/// Wait of one command whose answer comes late, the delay of an answer
+/// inside it, and how much past it the call may return on a loaded host.
+constexpr std::chrono::milliseconds kReplyWait{200};
+constexpr std::chrono::milliseconds kReplyDelay{60};
+constexpr std::chrono::milliseconds kReplySlack{300};
 
 }  // namespace dsp_ports::test

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5D49-4971-1567-C6C5
+// uses-cert: stamp-file GOLD 3317-802D-01B1-DD5F
 /// @file
 /// The JSON of the tuner status, member by member in the legacy order.
 
@@ -27,13 +27,15 @@ void addTags(JsonBuilder &object, std::string_view name,
 }
 
 /// Adds the measures of the FM signal.
-// uses-cert: stamp GOLD EEF0-9331-3E65-2D56
+// uses-cert: stamp GOLD 2320-EC0B-3D55-BE10
 void addFmSignal(JsonBuilder &fm, const FmSignalView &signal)
 {
     fm.addUnsigned(keys::kFrequencyKhz, signal.frequencyKhz);
     addKnown(fm, keys::kRssiDbuv, signal.rssiDbuv);
     addKnown(fm, keys::kSnrDb, signal.snrDb);
-    addKnown(fm, keys::kFreqoffPpm, signal.freqOffPpm);
+    addKnown(fm, keys::kFreqoffPpm,
+             signal.freqOff.transform(
+                 [](auto offset) { return offset.value(); }));
     if (signal.stereo) {
         fm.addBool(keys::kStereo, JsonBool{*signal.stereo});
     }

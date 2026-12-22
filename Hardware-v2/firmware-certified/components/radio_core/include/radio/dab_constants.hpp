@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0058-F65A-5509-3CD3
+// uses-cert: stamp-file GOLD 12C0-1137-CA6F-5673
 /// @file
 /// Numbers of the DAB side of the Si4684 (AN649) and the Band III plan.
 /// Nothing else in the DAB code holds a number.
@@ -33,13 +33,18 @@ constexpr std::array<std::string_view, kDabChannelCount> kDabChannelNames = {
 /// DAB opcodes.
 constexpr std::uint8_t kOpDabTuneFreq = 0xB0;
 
-/// Antenna capacitor value that lets the chip choose.
-constexpr std::uint16_t kDabAntCapAuto = 0;
-
 constexpr std::uint8_t kOpDabDigradStatus = 0xB2;
 
 /// ARG1 bit of DAB_DIGRAD_STATUS that clears the seek/tune interrupt.
 constexpr std::uint8_t kDabStcAckArg = 0x01;
+
+/// DAB_GET_EVENT_STATUS, its ARG1 bit that acknowledges the events, and
+/// the flag of a new service list in RESP4, the first payload byte.
+constexpr std::uint8_t kOpDabGetEventStatus = 0xB3;
+constexpr std::uint8_t kDabEventAckArg = 0x01;
+constexpr std::size_t kEventFlagsAt = 0;
+constexpr std::uint8_t kEventServiceListBit = 0x01;
+constexpr std::size_t kEventPayloadBytes = kEventFlagsAt + 1;
 
 constexpr std::uint8_t kOpGetDigitalServiceList = 0x80;
 

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9F3B-7AD3-E46C-CB43
+// uses-cert: stamp-file GOLD 04EF-1DF9-45F4-1700
 /// @file
 /// Host tests of the gates on the reset line and the bus of the chip.
 
@@ -61,11 +61,11 @@ TEST(AnalogGates, DriveNothingWhileOff)
 
 /// After a new power-on the chip may only be held in reset, until the
 /// window is opened again.
-// uses-cert: stamp GOLD 8879-FD67-AE39-A9ED
+// uses-cert: stamp GOLD 1EB2-C340-D0A0-0749
 TEST(AnalogGates, AllowOnlyTheResetAfterANewPowerOn)
 {
     ServiceRig rig;
-    ++rig.seams.analog.cycles;
+    rig.seams.analog.cycles = rig.seams.analog.cycles.next();
     auto& rstb = rig.wires.gates.rstb;
     EXPECT_FALSE(rstb.setOutput(radio::kRstbReleased).has_value());
     EXPECT_FALSE(exchange(rig).has_value());

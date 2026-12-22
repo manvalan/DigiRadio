@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CF81-EB65-5CDA-3F42
+// uses-cert: stamp-file GOLD 51E2-1C9E-417B-A697
 /// @file
 /// Command registry: which command may arrive over which channel.
 #pragma once
@@ -56,6 +56,21 @@ enum class CommandId : std::uint8_t {
     AnalogAutoOff,
     /// Stores whether a battery is fitted.
     BatteryFittedSet,
+    /// Reads and compares the self boot EEPROM of the DSP; it writes nothing
+    /// there, but the audio stops while it runs.
+    DspEepromRead,
+    /// Stores an option of the board; it applies from the next boot.
+    BoardOptionWrite,
+    /// Writes the self boot EEPROM of the DSP.
+    DspEepromWrite,
+    /// Opens the DSP bridge to parameters: reads, and writes of data memory.
+    BridgeOpen,
+    /// Opens the DSP bridge to the whole program, registers included.
+    BridgeOpenProgram,
+    /// Closes the DSP bridge.
+    BridgeClose,
+    /// Gives the consent to confirm the running image; confirms nothing.
+    GrantConfirmConsent,
 };
 
 /// The channels a command can arrive over.
@@ -95,6 +110,8 @@ enum class SideEffect : std::uint8_t {
     AudioControl,
     /// Switches the power of the analog domain.
     AnalogPower,
+    /// Opens or closes the bridge that lets a PC read and write the DSP.
+    DspDebug,
 };
 
 /// One bit per channel, set when the channel admits the command.
@@ -148,6 +165,13 @@ constexpr std::array<CommandRule, kCommandCount> kCommandTable{{
     {CommandId::AnalogAutoOn, kHttpOnly, SideEffect::ConfigWrite},
     {CommandId::AnalogAutoOff, kBothChannels, SideEffect::ConfigWrite},
     {CommandId::BatteryFittedSet, kHttpOnly, SideEffect::ConfigWrite},
+    {CommandId::DspEepromRead, kHttpOnly, SideEffect::AudioControl},
+    {CommandId::BoardOptionWrite, kHttpOnly, SideEffect::ConfigWrite},
+    {CommandId::DspEepromWrite, kHttpOnly, SideEffect::MemoryWrite},
+    {CommandId::BridgeOpen, kHttpOnly, SideEffect::DspDebug},
+    {CommandId::BridgeOpenProgram, kHttpOnly, SideEffect::DspDebug},
+    {CommandId::BridgeClose, kHttpOnly, SideEffect::DspDebug},
+    {CommandId::GrantConfirmConsent, kHttpOnly, SideEffect::ConfigWrite},
 }};
 
 /// The table row of a command, or nothing when the id is not in the table.
@@ -203,6 +227,22 @@ static_assert(allows(CommandId::WriteEeprom, Channel::Ble) == Verdict::Denied,
 static_assert(allows(CommandId::WriteExternalFlash, Channel::Ble)
                   == Verdict::Denied,
               "WriteExternalFlash must not be admitted over BLE");
+static_assert(allows(CommandId::DspEepromRead, Channel::Ble)
+                  == Verdict::Denied,
+              "DspEepromRead must not be admitted over BLE");
+static_assert(allows(CommandId::BoardOptionWrite, Channel::Ble)
+                  == Verdict::Denied,
+              "BoardOptionWrite must not be admitted over BLE");
+static_assert(allows(CommandId::DspEepromWrite, Channel::Ble)
+                  == Verdict::Denied,
+              "DspEepromWrite must not be admitted over BLE");
+static_assert(allows(CommandId::BridgeOpen, Channel::Ble) == Verdict::Denied,
+              "BridgeOpen must not be admitted over BLE");
+static_assert(allows(CommandId::BridgeOpenProgram, Channel::Ble)
+                  == Verdict::Denied,
+              "BridgeOpenProgram must not be admitted over BLE");
+static_assert(allows(CommandId::BridgeClose, Channel::Ble) == Verdict::Denied,
+              "BridgeClose must not be admitted over BLE");
 static_assert(allows(CommandId::RadioRead, Channel::Ble) == Verdict::Denied,
               "RadioRead must not be admitted over BLE");
 static_assert(allows(CommandId::RadioControl, Channel::Ble)
@@ -231,6 +271,9 @@ static_assert(allows(CommandId::AnalogAutoOff, Channel::Ble)
 static_assert(allows(CommandId::BatteryFittedSet, Channel::Ble)
                   == Verdict::Denied,
               "BatteryFittedSet must not be admitted over BLE");
+static_assert(allows(CommandId::GrantConfirmConsent, Channel::Ble)
+                  == Verdict::Denied,
+              "GrantConfirmConsent must not be admitted over BLE");
 static_assert(allows(CommandId::Status, Channel::Ble) == Verdict::Allowed,
               "Status must be admitted over BLE");
 static_assert(allows(CommandId::Diag, Channel::Ble) == Verdict::Allowed,

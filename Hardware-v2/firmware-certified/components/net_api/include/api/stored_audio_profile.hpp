@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8A7E-03A2-F87F-1A73
+// uses-cert: stamp-file GOLD 8F32-DD01-A9F6-4812
 /// @file
 /// Port through which the HTTP layer brings back the saved audio profile.
 #pragma once
@@ -14,15 +14,16 @@ namespace api {
 /// recall. The call must answer within kPortReplyTimeoutMs, with Timeout
 /// past it. It never switches the analog supply on: with the supply off it
 /// answers AnalogOff.
-// uses-cert: stamp GOLD B247-FE13-1363-39D9
+// uses-cert: stamp GOLD BE00-30B0-0334-6213
 class IStoredAudioProfile {
 public:
     /// Lets the concrete port release its resources.
     virtual ~IStoredAudioProfile() = default;
 
     /// Applies again the saved audio profile: the source in use, through the
-    /// selector, its volume and its saved sound. It stores nothing and does
-    /// not change which source is in use. Must answer within
+    /// selector, and its saved sound. It leaves the listener's volume as it
+    /// is, stores nothing and does not change which source is in use. Must
+    /// answer within
     /// kPortReplyTimeoutMs, with Timeout past it.
     [[nodiscard]] virtual std::expected<void, PortFailure> reapply() = 0;
 };

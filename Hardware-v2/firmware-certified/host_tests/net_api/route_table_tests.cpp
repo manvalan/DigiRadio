@@ -1,8 +1,9 @@
-// uses-cert: stamp-file GOLD 9255-19DA-127C-3499
+// uses-cert: stamp-file GOLD 5E71-7E5E-B7F5-B4DD
 /// @file
 /// The checks of the route table, on tables that break them.
 #include <gtest/gtest.h>
 
+#include <algorithm>
 #include <array>
 
 #include "api/route_table.hpp"
@@ -63,3 +64,19 @@ TEST(RouteTable, TheSamePathWithTwoMethodsIsAccepted)
 
     EXPECT_TRUE(api::routesUnique(routes));
 }
+
+// uses-cert: stamp GOLD F9A7-2AAB-F495-1B51
+TEST(RouteTable, TheAnalogCommandsArePostRoutes)
+{
+    constexpr std::array analog{
+        CommandId::AnalogOn, CommandId::AnalogOff, CommandId::AnalogAutoOn,
+        CommandId::AnalogAutoOff};
+
+    for (const CommandId id : analog) {
+        const auto row = std::ranges::find(api::kApiRouteTable, id,
+                                           &ApiRoute::command);
+        ASSERT_NE(row, api::kApiRouteTable.end());
+        EXPECT_EQ(row->method, HttpMethod::Post);
+    }
+}
+

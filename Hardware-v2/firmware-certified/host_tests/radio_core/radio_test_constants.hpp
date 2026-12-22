@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2236-F372-389E-2982
+// uses-cert: stamp-file GOLD 994B-67DE-0CB2-2464
 /// @file
 /// Byte values that the radio host tests expect, copied from the datasheet
 /// (AN649) and not from the code under test.
@@ -10,7 +10,7 @@
 namespace radio_test {
 
 /// Crystal frequency of the board, 19.2 MHz.
-constexpr std::uint32_t kXtalHz = 19200000;
+constexpr std::int32_t kXtalHz = 19200000;
 
 /// Same frequency as little-endian bytes (0x0124F800).
 constexpr std::array<std::uint8_t, 4> kXtalBytes = {0x00, 0xF8, 0x24, 0x01};

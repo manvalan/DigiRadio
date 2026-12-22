@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E5CA-42C0-F958-8B8A
+// uses-cert: stamp-file GOLD 4208-2798-D5E2-1DE7
 /// @file
 /// ApiServer over the fake HTTP seam.
 #include <gtest/gtest.h>
@@ -7,10 +7,12 @@
 #include <cstddef>
 #include <string>
 
+#include "api/analog_endpoints.hpp"
 #include "api/api_constants.hpp"
 #include "api/audio_codec.hpp"
 #include "api/audio_endpoint.hpp"
 #include "api/diag_endpoint.hpp"
+#include "api/dsp_eeprom_endpoint.hpp"
 #include "api/route_table.hpp"
 #include "api/station_endpoints.hpp"
 #include "api/station_reset_endpoint.hpp"
@@ -21,12 +23,16 @@
 #include "boot_shell/shell_constants.hpp"
 #include "concurrent_reader.hpp"
 #include "endpoint_test_support.hpp"
+#include "fake_analog_ports.hpp"
 #include "fake_audio_control.hpp"
 #include "fake_boot_parts.hpp"
 #include "fake_diag_source.hpp"
+#include "fake_u14_control.hpp"
 #include "fake_esp_http_api.hpp"
+#include "fake_last_station.hpp"
 #include "fake_station_reset.hpp"
 #include "fake_station_store.hpp"
+#include "fake_stored_audio_profile.hpp"
 #include "fake_tuner_control.hpp"
 #include "net_shell/api_server.hpp"
 #include "net_shell_test_constants.hpp"
@@ -39,7 +45,13 @@ using boot::HttpMethod;
 using boot_shell_test::FakeEndpoint;
 using boot_shell_test::FakeEspHttpApi;
 using boot_shell_test::FakeHttpExchange;
+using net_shell_test::kAnalogAutoOffFake;
+using net_shell_test::kAnalogAutoOnFake;
+using net_shell_test::kAnalogOffFake;
+using net_shell_test::kAnalogOnFake;
 using net_shell_test::kDiagFake;
+using net_shell_test::kEepromFake;
+using net_shell_test::kFakeCount;
 using net_shell_test::kFakeOfRow;
 using net_shell_test::kListFake;
 using net_shell_test::kRemoveFake;
@@ -50,8 +62,15 @@ using net_shell_test::kProfileFake;
 using net_shell_test::kSeekFake;
 using net_shell_test::kTuneFake;
 
+/// The two ports only the station recall uses.
+// uses-cert: stamp GOLD FBA3-2019-863C-CC7C
+struct RecallPorts {
+    api_test::FakeStoredAudioProfile profile;
+    api_test::FakeLastStation last;
+};
+
 /// The fake ports and gate under the real endpoints.
-// uses-cert: stamp GOLD 7B87-ECB4-EF99-9227
+// uses-cert: stamp GOLD 13BE-E583-A499-8747
 struct Ports {
     api_test::FakeTunerControl tuner;
     api_test::FakeAudioControl audio;
@@ -59,6 +78,7 @@ struct Ports {
     api_test::FakeStationReset reset;
     api_test::FakeDiagSource diag;
     api_test::FakeCommandGate gate;
+    RecallPorts recall;
 };
 
 /// The real tuner endpoints of net_api.
@@ -82,15 +102,15 @@ struct TunerSide {
 };
 
 /// The real station endpoints of net_api.
-// uses-cert: stamp GOLD C379-1F97-8C4B-7A0F
+// uses-cert: stamp GOLD FE73-6E2E-4CD0-D506
 struct StationSide {
-    // uses-cert: stamp GOLD FB89-3D79-EC66-4558
+    // uses-cert: stamp GOLD BA57-0846-9428-1C6E
     explicit StationSide(Ports& ports)
         : list(ports.stations, ports.gate),
           remove(ports.stations, ports.gate),
           reorder(ports.stations, ports.gate),
           reset(ports.reset, ports.gate),
-          recaller(ports.tuner),
+          recaller(ports.tuner, ports.recall.profile, ports.recall.last),
           tune(ports.stations, recaller, ports.gate)
     {
     }
@@ -103,17 +123,61 @@ struct StationSide {
     api::StationTuneEndpoint tune;
 };
 
+/// The fakes behind the analog endpoints.
+// uses-cert: stamp GOLD 75BE-E243-9274-DA99
+struct AnalogFakes {
+    commands::CommandDispatcher dispatcher;
+    api_test::FakeAnalogSwitch control;
+    api_test::FakeAutoStore store;
+    api_test::FakeClock clock;
+};
+
+/// The real analog endpoints of net_api.
+// uses-cert: stamp GOLD E917-2865-59E9-6C7F
+struct AnalogSide {
+    // uses-cert: stamp GOLD 5A83-313C-046B-B6C7
+    explicit AnalogSide(Ports& ports)
+        : power{fakes.dispatcher, fakes.control, fakes.clock, ports.gate},
+          autos{fakes.dispatcher, fakes.store, ports.gate}
+    {
+    }
+
+    AnalogFakes fakes;
+    api::AnalogPowerPorts power;
+    api::AnalogAutoPorts autos;
+    api::AnalogPowerEndpoint on{power, api::AnalogSwitch::On};
+    api::AnalogPowerEndpoint off{power, api::AnalogSwitch::Off};
+    api::AnalogAutoEndpoint autoOn{autos, api::AnalogSwitch::On};
+    api::AnalogAutoEndpoint autoOff{autos, api::AnalogSwitch::Off};
+};
+
+/// The real EEPROM endpoint of net_api over its fakes.
+// uses-cert: stamp GOLD A0BE-DE04-D8EA-239D
+struct EepromSide {
+    // uses-cert: stamp GOLD F941-CAC4-5FBA-CCBB
+    explicit EepromSide(Ports& ports)
+        : endpoint{control, ports.gate, dispatcher}
+    {
+    }
+
+    api_test::FakeU14Control control;
+    commands::CommandDispatcher dispatcher;
+    api::DspEepromEndpoint endpoint;
+};
+
 /// Every real endpoint over its fake port.
-// uses-cert: stamp GOLD 63C8-B75D-207B-E63F
+// uses-cert: stamp GOLD F8AB-2F0C-3AA0-8C5E
 struct RealEndpoints {
     Ports ports;
     TunerSide tuner{ports};
     api::AudioProfileEndpoint profile{ports.audio, ports.gate};
     StationSide stations{ports};
     api::DiagEndpoint diag{ports.diag, ports.gate};
+    AnalogSide analog{ports};
+    EepromSide eeprom{ports};
 
     /// The references the server takes.
-    // uses-cert: stamp GOLD DB8F-991B-BFF1-5CD0
+    // uses-cert: stamp GOLD C698-378F-C3F9-4C98
     net_shell::ApiEndpoints all()
     {
         return {{tuner.status, tuner.services, tuner.tune, tuner.play,
@@ -121,7 +185,9 @@ struct RealEndpoints {
                 profile,
                 {stations.list, stations.remove, stations.reorder,
                  stations.reset, stations.tune},
-                diag};
+                diag,
+                {analog.on, analog.off, analog.autoOn, analog.autoOff},
+                eeprom.endpoint};
     }
 };
 
@@ -144,19 +210,20 @@ protected:
 };
 
 /// The server over one fake endpoint per endpoint reference.
-// uses-cert: stamp GOLD 68B9-482F-0157-28ED
+// uses-cert: stamp GOLD 346C-513B-9917-7E09
 struct MappingRig {
     FakeEspHttpApi http;
-    std::array<FakeEndpoint,
-               api::kApiRouteCount - net_shell_test::kSharedRows>
-        fakes;
+    std::array<FakeEndpoint, kFakeCount> fakes;
     net_shell::ApiServer server{
         http, {{fakes[0], fakes[1], fakes[2], fakes[kPlayFake],
                 fakes[kSeekFake]},
                fakes[kProfileFake],
                {fakes[kListFake], fakes[kRemoveFake],
                 fakes[kReorderFake], fakes[kResetFake], fakes[kTuneFake]},
-               fakes[kDiagFake]}};
+               fakes[kDiagFake],
+               {fakes[kAnalogOnFake], fakes[kAnalogOffFake],
+                fakes[kAnalogAutoOnFake], fakes[kAnalogAutoOffFake]},
+               fakes[kEepromFake]}};
 
     /// True when a request of the row reaches the endpoint it belongs to.
     // uses-cert: stamp GOLD 0308-59D7-7601-5861
@@ -352,4 +419,22 @@ TEST_F(ApiServerTest, TheStationTuneIsRegisteredForPost)
     ASSERT_TRUE(status.has_value());
     EXPECT_EQ(*status, boot::kHttpStatusOk);
     EXPECT_EQ(endpoints_.ports.tuner.calls.mutations, 1U);
+}
+
+// uses-cert: stamp GOLD 8BBD-BE6E-F1AE-9186
+TEST_F(ApiServerTest, TheAnalogRoutesReachTheDispatcherPorts)
+{
+    ASSERT_TRUE(server_.start().has_value());
+
+    for (const api::ApiRoute& route : api::kApiRouteTable) {
+        if (route.command >= commands::CommandId::AnalogOn &&
+            route.command <= commands::CommandId::AnalogAutoOff) {
+            EXPECT_EQ(send(route, ""), boot::kHttpStatusOk) << route.path;
+        }
+    }
+
+    const AnalogFakes& fakes = endpoints_.analog.fakes;
+    EXPECT_EQ(fakes.control.calls.ons, 1U);
+    EXPECT_EQ(fakes.control.calls.offs, 1U);
+    EXPECT_EQ(fakes.store.writes, 2U);
 }

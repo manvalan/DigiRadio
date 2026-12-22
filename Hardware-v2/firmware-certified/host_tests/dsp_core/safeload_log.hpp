@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2F9B-355D-43A1-683D
+// uses-cert: stamp-file GOLD 31C0-4008-4BD7-276F
 /// @file
 /// Turns the writes seen by the fake bus back into safeloaded cells.
 #pragma once
@@ -34,17 +34,35 @@ inline std::int32_t busWord(const fakes::BusWrite& write)
     return static_cast<std::int32_t>(bits);
 }
 
-/// The complete one-word safeloads of the bus, in order: the data write is
-/// followed by the target address.
-// uses-cert: stamp GOLD 0271-50CA-D703-0133
+/// True for a one-word write to a data slot; the download writes a memory
+/// block that starts where the slots are.
+// uses-cert: stamp GOLD A1F2-2EA7-C86D-0FB7
+inline bool fillsSlot(const fakes::BusWrite& write)
+{
+    return write.data.size() == kOneWordBytes.size()
+        && write.address >= kSafeloadDataAddress
+        && write.address < kSafeloadTargetAddress;
+}
+
+/// Every cell loaded by a safeload of the bus, in order. Other writes are
+/// passed over.
+// uses-cert: stamp GOLD 4B19-6DF0-169D-EDF1
 inline std::vector<Loaded> loadedCells(const fakes::FakeAdauBus& bus)
 {
-    const auto& writes = bus.writes();
     std::vector<Loaded> cells;
-    for (std::size_t i = 0; i + 1 < writes.size(); i += kWritesPerSafeload) {
-        const auto target = busWord(writes[i + 1]);
-        cells.push_back({static_cast<std::uint16_t>(target),
-                         busWord(writes[i])});
+    std::vector<std::int32_t> slots;
+    std::uint16_t target = 0;
+    for (const fakes::BusWrite& write : bus.writes()) {
+        if (fillsSlot(write)) {
+            slots.push_back(busWord(write));
+        } else if (write.address == kSafeloadTargetAddress) {
+            target = static_cast<std::uint16_t>(busWord(write));
+        } else if (write.address == kSafeloadCountAddress) {
+            for (const std::int32_t word : slots) {
+                cells.push_back({target++, word});
+            }
+            slots.clear();
+        }
     }
     return cells;
 }

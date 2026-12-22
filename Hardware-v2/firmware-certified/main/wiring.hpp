@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 983D-E3CA-8D01-AF1E
+// uses-cert: stamp-file GOLD 7A9E-9A10-C8D7-CF5D
 /// @file
 /// Composition root of the boot path: the ESP-IDF seams, the boot classes and
 /// the order in which they are wired. Each group is built from the groups
@@ -25,6 +25,10 @@
 #include "boot/credential_presence.hpp"
 #include "boot/fallback_credential_source.hpp"
 #include "boot/boot_loop_guard.hpp"
+#include "boot/analog_view.hpp"
+#include "boot/confirm_progress.hpp"
+#include "boot/confirm_section.hpp"
+#include "boot/consent_endpoint.hpp"
 #include "boot/bt_health_section.hpp"
 #include "boot/bt_status.hpp"
 #include "boot/health_endpoint.hpp"
@@ -35,6 +39,7 @@
 #include "boot/periodic_compose.hpp"
 #include "boot/recovery_endpoint.hpp"
 #include "boot/roaming_service.hpp"
+#include "board_parts.hpp"
 #include "boot_shell/board_health_source.hpp"
 #include "boot_shell/clock_adapter.hpp"
 #include "boot_shell/confirm_task.hpp"
@@ -44,6 +49,7 @@
 #include "boot_shell/health_bridge.hpp"
 #include "boot_shell/health_probe.hpp"
 #include "boot_shell/http_server.hpp"
+#include "boot_shell/idf_app_api.hpp"
 #include "boot_shell/idf_boot_button.hpp"
 #include "boot_shell/idf_boot_control.hpp"
 #include "boot_shell/idf_boot_state_query.hpp"
@@ -63,6 +69,7 @@
 #include "boot_shell/idf_wifi_api.hpp"
 #include "boot_shell/network_stack.hpp"
 #include "boot_shell/nvs_blob_store.hpp"
+#include "boot_shell/nvs_confirm_consent.hpp"
 #include "boot_shell/nvs_namespaces.hpp"
 #include "boot_shell/nvs_reset_history.hpp"
 #include "boot_shell/nvs_wifi_prod_store.hpp"
@@ -70,21 +77,17 @@
 #include "boot_shell/permanent_run.hpp"
 #include "boot_shell/task_constants.hpp"
 #include "boot_shell/safe_wifi_credentials.hpp"
-#include "boot_shell/self_test_runner.hpp"
 #include "boot_shell/wifi_station.hpp"
-#include "composition/app_identity_cache.hpp"
-#include "composition/platform_steps.hpp"
 #include "platform_side.hpp"
 #include "core/monotonic_clock.hpp"
-#include "diag/diag_registry.hpp"
-#include "diag/self_test_with_peripherals.hpp"
 
 namespace firmware {
 
 struct Foundations;
 
-/// ESP-IDF seams of the storage: OTA partitions, NVS, reset cause, restart.
-// uses-cert: stamp GOLD CCD8-CB67-D439-7863
+/// ESP-IDF seams of the storage: OTA partitions, NVS, reset cause, restart,
+/// running app.
+// uses-cert: stamp GOLD 0858-628B-F021-105D
 struct StorageSeams {
     /// OTA partition calls.
     boot_shell::IdfOtaApi ota;
@@ -92,6 +95,8 @@ struct StorageSeams {
     boot_shell::IdfNvsApi nvs;
     /// Reset cause of the chip.
     boot_shell::IdfResetApi reset;
+    /// Description of the running app.
+    boot_shell::IdfAppApi app;
     /// Blocking restart of the chip.
     boot_shell::IdfRestartApi chipRestart;
     /// Task creation of the restart task.
@@ -128,7 +133,7 @@ struct TimeSeams {
 
 /// Flash-backed state of the boot: slots, boot control, OTA sink, reset
 /// history with its guard, safe credentials and the BOOT button.
-// uses-cert: stamp GOLD FED8-B136-7641-0039
+// uses-cert: stamp GOLD DFCE-93F6-9E26-6180
 struct Persistence {
     /// Builds the state over the storage and radio seams.
     Persistence(StorageSeams& storage, RadioSeams& radio);
@@ -174,7 +179,7 @@ struct Link {
 
 /// Roaming between the nodes of the network: the update state that it reads,
 /// the service and what the Wi-Fi task runs.
-// uses-cert: stamp GOLD 8ECD-8D23-B331-C0E7
+// uses-cert: stamp GOLD A83D-1597-1301-DB8E
 struct Roaming {
     /// Builds the roaming over the radio seams, the station and the sink of
     /// the firmware image.
@@ -185,6 +190,8 @@ struct Roaming {
     boot::OtaActivitySink update;
     /// Roaming interface of the core over the seam.
     boot_shell::EspWifiRoaming radio;
+    /// Wi-Fi status: written by the Wi-Fi task, read by the health card.
+    boot::WifiStatusCell status;
     /// Looks at the signal and moves to a better node.
     boot::RoamingService service;
     /// The service, at most once in every roaming poll period.
@@ -230,6 +237,17 @@ struct MaintenanceCrypto {
     ble_maint::HashPasswordCheck check;
 };
 
+/// What the start publishes for the health card.
+// uses-cert: stamp GOLD 99C5-FB36-3B64-C401
+struct StartStatus {
+    /// Whether the start found Wi-Fi credentials.
+    boot::CredentialPresenceCell wifiPresence;
+    /// Whether the network stack started.
+    boot::NetworkStackStatusCell stackStatus;
+    /// Whether a return to the safe image failed.
+    boot::SafeReturnStatusCell safeReturn;
+};
+
 // uses-cert: stamp GOLD 0281-4DBB-00DE-648E
 struct MaintenanceGuard {
     /// Builds the guard and the presence it reads, over the board clock.
@@ -244,7 +262,7 @@ struct MaintenanceGuard {
     ble_maint::PhysicalPresence presence;
 };
 
-// uses-cert: stamp GOLD 1AD6-1415-541D-E7EF
+// uses-cert: stamp GOLD FE42-803E-B218-79A1
 struct Maintenance {
     /// Builds the maintenance pieces over the storage, the persistence and
     /// the board clock.
@@ -261,10 +279,8 @@ struct Maintenance {
     ble_maint::BlePasswordEndpoint passwordEndpoint;
     /// Where the BLE is: written by its service, read by the health card.
     boot::BleStatusCell bleStatus;
-    /// Whether the start found Wi-Fi credentials: read by the health card.
-    boot::CredentialPresenceCell wifiPresence;
-    /// Whether the network stack started: read by the health card.
-    boot::NetworkStackStatusCell stackStatus;
+    /// What the start found and published: read by the health card.
+    StartStatus start;
 };
 
 /// The Bluetooth module as the rest of the board sees it: where it is, and
@@ -277,9 +293,43 @@ struct Bluetooth {
     boot::BtHealthSection section{status};
 };
 
+/// State of the running image and the progress of its confirmation, which
+/// the confirm cycle and the consent route share.
+// uses-cert: stamp GOLD B339-3EC3-3575-01AC
+struct ConsentGate {
+    /// Read-only state of the running image.
+    boot_shell::IdfBootStateQuery image;
+    /// Readiness published by the confirm task.
+    boot::ConfirmProgress progress{image};
+};
+
+/// What the confirmation of the image waits for, and how it is shown and
+/// given: the analog-on window, the consent, its route and its health member.
+// uses-cert: stamp GOLD A74D-8A4C-CE99-9EEC
+struct Confirmation {
+    /// Builds the confirmation over the storage seams and the board clock.
+    Confirmation(StorageSeams& storage, const core::IMonotonicClock& clock);
+
+    /// Blobs of the platform namespace, where the consent is kept.
+    boot_shell::NvsBlobStore blobs;
+    /// Consent for the running image.
+    boot_shell::NvsConfirmConsent consent;
+    /// Analog view: the domain is not composed yet, so it is always off and
+    /// nothing is confirmed until the gate's view replaces it.
+    boot::NoAnalogView analog;
+    /// Continuous analog-on time of this boot.
+    boot::AnalogOnWindow window;
+    /// The "confirm" member of the health card.
+    boot::ConfirmSection section;
+    /// Image state and progress of the confirmation.
+    ConsentGate gate;
+    /// Route that gives and takes back the consent.
+    boot::ConsentEndpoint endpoint;
+};
+
 /// HTTP side: the bridge the health route reads through, the three endpoints
 /// and the server that serves them.
-// uses-cert: stamp GOLD BADD-C33E-3CF7-99DC
+// uses-cert: stamp GOLD C0FC-28F2-D9C7-4B26
 struct Web {
     /// Builds the endpoints and the server over the radio seams and the
     /// foundations: persistence, the roaming whose update state wraps the
@@ -288,47 +338,16 @@ struct Web {
 
     /// Health source the route reads; bound once the health source exists.
     boot_shell::HealthBridge bridge;
-    /// Identity the app reads in the card: image now, EEPROM identifier
-    /// recorded by the start step that reads the EEPROM.
-    composition::AppIdentityCache identity;
+    /// Members of the health route the web side holds.
+    HealthMembers members;
     /// Health route, read-only, with the members the app requires.
     boot::HealthEndpoint healthEndpoint;
     /// Recovery route.
     boot::RecoveryEndpoint recoveryEndpoint;
     /// Firmware upload route.
     boot::OtaEndpoint upload;
-    /// HTTP server with the three routes.
+    /// HTTP server with the boot routes.
     boot_shell::HttpServer server;
-};
-
-/// What the self-test and the platform steps are built over.
-// uses-cert: stamp GOLD 312D-9930-7ED8-2C50
-struct DiagnosticsParts {
-    /// NVS seam, read by the self-test.
-    StorageSeams& storage;
-    /// Persistence, link and platform.
-    Foundations& base;
-    /// Identity cache of the web side, where the EEPROM identifier goes.
-    composition::AppIdentityCache& identity;
-};
-
-/// Self-test of the board and the platform steps of the start.
-// uses-cert: stamp GOLD E5C6-ABCE-8874-28A7
-struct Diagnostics {
-    /// Builds the self-test, the registry and the platform steps.
-    explicit Diagnostics(const DiagnosticsParts& parts);
-
-    /// Self-test runner of chapter 1.
-    boot_shell::SelfTestRunner checks;
-    /// Registry of the peripheral checks. A peripheral that no step
-    /// registered reads NotRun, so the image cannot confirm without it.
-    diag::DiagRegistry registry;
-    /// What the confirm policy reads: the runner plus the peripheral summary.
-    diag::SelfTestWithPeripherals confirmChecks;
-    /// Checks the platform steps record.
-    composition::PlatformChecks platformChecks;
-    /// The platform steps of the start.
-    composition::PlatformSteps platformSteps;
 };
 
 /// Groups the decisions of the boot are built over, passed as one object.
@@ -352,10 +371,11 @@ struct SupervisionParts {
 
 /// Decisions of the boot: the health source, the application, the stop
 /// condition of the loops, the confirm task and the Wi-Fi sampling task.
-// uses-cert: stamp GOLD 8EC7-09EA-3AD8-8DC8
+// uses-cert: stamp GOLD CC3D-B72C-D126-20AE
 struct Supervision {
-    /// Builds the decisions over the parts they are given.
-    explicit Supervision(SupervisionParts parts);
+    /// Builds the decisions over the parts they are given and over what the
+    /// confirmation waits for.
+    Supervision(SupervisionParts parts, Confirmation& confirmation);
 
     /// Read-only state of the running image, which gives the confirmed flag.
     boot_shell::IdfBootStateQuery image;
@@ -384,7 +404,9 @@ struct Seams {
     TimeSeams time;
 };
 
-// uses-cert: stamp GOLD BF22-1CF7-B6F1-BEFE
+/// The groups every other group stands on: persistence, link, roaming,
+/// maintenance, Bluetooth, platform and confirmation.
+// uses-cert: stamp GOLD C72F-7D1C-4CB5-3811
 struct Foundations {
     /// Builds the groups every other group stands on, over the seams.
     explicit Foundations(Seams& seams);
@@ -401,8 +423,11 @@ struct Foundations {
     Bluetooth bluetooth;
     /// Analog gate, I2C bus, charger and EEPROM.
     PlatformSide platform;
+    /// What the confirmation of the image waits for.
+    Confirmation confirmation;
 };
 
+/// What the BLE maintenance is built over, passed as one object.
 // uses-cert: stamp GOLD 992D-3D4B-EF15-54F4
 struct BleSideParts {
     /// Password store, Wi-Fi credential sink and guard of the maintenance.
@@ -417,7 +442,8 @@ struct BleSideParts {
     Supervision& supervision;
 };
 
-// uses-cert: stamp GOLD F348-EC22-346F-441E
+/// BLE maintenance: its endpoints, router, service and task.
+// uses-cert: stamp GOLD 9AB7-1BDC-E7A4-9183
 struct BleSide {
     /// Builds the BLE maintenance over the parts it is given.
     explicit BleSide(const BleSideParts& parts);
@@ -440,7 +466,7 @@ struct BleSide {
 
 /// The whole board, built in dependency order. It lives in the frame of the
 /// entry point, which parks instead of returning.
-// uses-cert: stamp GOLD 682C-0CDF-3D4C-0CF8
+// uses-cert: stamp GOLD 18ED-0976-6B24-FEB4
 struct Board {
     /// Builds every group over the seams it holds.
     Board();
@@ -461,7 +487,8 @@ struct Board {
 
 /// Runs the boot: NVS first (never erased), then the start order, which
 /// records the boot before anything else, then the boot checks and the
-/// confirm task, unless the boot went to the safe image.
+/// confirm task, unless the boot went to the safe image; in minimal mode the
+/// checks and the confirm task are left out.
 void runBoot(Board& board);
 
 }  // namespace firmware

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 799E-7877-3A6E-307C
+// uses-cert: stamp-file GOLD A1B7-D274-167D-D878
 /// @file
 /// The DSP service on fake hardware, shared by the host tests of the
 /// service and of its task tick.
@@ -11,10 +11,14 @@
 #include <utility>
 #include <vector>
 
+#include "dsp/compressor_setup.hpp"
 #include "dsp/core_probe.hpp"
 #include "dsp/dsp_service.hpp"
+#include "dsp/feature_applier.hpp"
 #include "dsp/gated_adau_bus.hpp"
 #include "dsp/gated_dsp_pins.hpp"
+#include "dsp/safeload.hpp"
+#include "dsp/sound_restoring_setup.hpp"
 #include "dsp_test_constants.hpp"
 #include "fakes.hpp"
 
@@ -106,9 +110,42 @@ struct Parts {
     dsp::CoreProbe probe{registers};
 };
 
+/// The equalizer of the running program, the owner of the wanted sound and
+/// the setup of a downloaded program.
+// uses-cert: stamp GOLD 7067-8E14-2CE5-7F38
+struct SoundBench {
+    /// Over the bus and delay of the task.
+    // uses-cert: stamp GOLD 6C60-D2A4-6DBD-F04A
+    SoundBench(dsp::IAdauBus& bus, dsp::IDspDelay& delay,
+               const dsp::ICoreProbe& probe)
+        : safeload(bus, delay),
+          stages(safeload, bus, probe),
+          compressor(bus, delay) {}
+
+    /// Safeload over the bus.
+    dsp::SafeloadWriter safeload;
+    /// Loads the stages.
+    dsp::VerifiedStageWriter stages;
+    /// EQ of the program.
+    dsp::EqWriter eq{stages};
+    /// The wanted sound.
+    dsp::FeatureApplier features{eq};
+    /// The curve of a downloaded program.
+    dsp::CompressorSetup compressor;
+    /// What completes the downloaded program.
+    dsp::SoundRestoringSetup startup{compressor, features};
+};
+
+/// The origin of the program on the chip, which outlives the service.
+// uses-cert: stamp GOLD 063C-BD03-E444-9707
+struct OriginBench {
+    /// Told by each finished download, or by a test that plays the bridge.
+    dsp::ProgramOriginTracker origin;
+};
+
 /// The service with the real boot and loader, over an image.
-// uses-cert: stamp GOLD DD97-61F6-B0F3-1184
-struct Bench {
+// uses-cert: stamp GOLD D2F6-9E69-E4B6-7A62
+struct Bench : OriginBench {
     /// A chip that answers as a healthy one.
     // uses-cert: stamp GOLD 7136-2068-852D-810C
     explicit Bench(Buffer source = committedImage())
@@ -150,12 +187,12 @@ struct Bench {
     dsp::ProgramImage image{*dsp::ProgramImage::parse(bytes)};
     /// Start, download and probe.
     Parts parts{board};
-    /// Origin of the program on the chip.
-    dsp::ProgramOriginTracker origin;
+    /// Equalizer, wanted sound and the setup of the program.
+    SoundBench sound{parts.bus, board.delay, parts.probe};
     /// The service under test.
     dsp::DspService service{{board.power, parts.boot, parts.loader, image,
                              options, parts.registers, parts.pins},
-                            parts.probe, origin};
+                            parts.probe, {origin, sound.startup}};
 };
 
 }  // namespace dsp::test

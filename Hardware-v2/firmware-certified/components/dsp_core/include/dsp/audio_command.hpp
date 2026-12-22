@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E46A-DCB4-45D6-ED00
+// uses-cert: stamp-file GOLD 37AA-8719-5C57-B99B
 /// @file
 /// The commands other tasks may give to the DSP task.
 #pragma once
@@ -6,6 +6,9 @@
 #include <variant>
 
 #include "dsp/audio_controls.hpp"
+#include "dsp/path_command.hpp"
+#include "dsp/sound_command.hpp"
+#include "dsp/sound_settings.hpp"
 
 namespace dsp {
 
@@ -31,8 +34,31 @@ struct SetSourceIndex {
     SourceIndex source;
 };
 
+/// Change a group of the settings of the sound.
+// uses-cert: stamp GOLD 5F3A-0B94-EB28-12C9
+struct ChangeFeature {
+    /// The group and its new values.
+    FeatureChange change;
+};
+
+/// Make one input sound its own way. It is one command, so that it is
+/// waited for once: the bands, then the trim, the loudness and the bass
+/// enhancer; the first failure ends it and leaves what was written.
+// uses-cert: stamp GOLD BA23-BA86-893C-8B10
+struct ApplySourceSound {
+    /// Every band that may be changed.
+    EqBands eq;
+    /// Level of the input.
+    SetSourceTrim trim;
+    /// Loudness.
+    SetLoudness loudness;
+    /// Bass enhancer.
+    SetBassEnhancer bass;
+};
+
 /// One command for the DSP task.
-using AudioCommand =
-    std::variant<SetVolumeDb, Mute, Unmute, SetSourceIndex>;
+using AudioCommand = std::variant<SetVolumeDb, Mute, Unmute, SetSourceIndex,
+                                  SoundCommand, PathCommand,
+                                  ChangeFeature, ApplySourceSound>;
 
 }  // namespace dsp

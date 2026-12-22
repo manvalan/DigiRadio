@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8261-8D2C-118B-DC67
+// uses-cert: stamp-file GOLD 733E-241C-CFDF-7E6D
 /// @file
 /// The radio behind the tuner port of the HTTP layer.
 #pragma once
@@ -7,21 +7,34 @@
 
 #include "api/tuner_control.hpp"
 #include "radio/radio_health_source.hpp"
+#include "radio/service_list_box.hpp"
+#include "core/monotonic_clock.hpp"
 #include "radio_api/radio_command_queue.hpp"
 
 namespace radio_api {
 
-/// Implements api::ITunerControl over the radio task. status() reads the
-/// published health; every other call but seek() goes through the queue,
-/// waiting at most api::kPortReplyTimeoutMs for each request. play() and
-/// services() may make up to three requests, and move service lists of
-/// about 2 KB over the stack of the caller. It never powers the analog side.
-// uses-cert: stamp GOLD 973E-BD6E-1BF4-8998
+/// What the adapter is given. All must outlive it.
+// uses-cert: stamp GOLD E69A-B74B-01BF-59A9
+struct TunerAdapterPorts {
+    /// The way to the radio task.
+    IRadioCommandQueue& queue;
+    /// The published health.
+    const radio::IRadioHealthSource& health;
+    /// The published DAB services.
+    const radio::IServiceListSource& services;
+    /// The clock the deadlines are told on.
+    const core::IMonotonicClock& clock;
+};
+
+/// Implements api::ITunerControl over the radio task. status() and
+/// services() read what is published and ask nothing of the radio. tune()
+/// and play() answer synchronously, each within one budget
+/// (reply_budget_constants.hpp). It never powers the analog side.
+// uses-cert: stamp GOLD D7F9-54C1-B007-44C9
 class TunerControlAdapter final : public api::ITunerControl {
 public:
-    /// The queue and the source must outlive the adapter.
-    TunerControlAdapter(IRadioCommandQueue& queue,
-                        const radio::IRadioHealthSource& health) noexcept;
+    /// The collaborators must outlive the adapter.
+    explicit TunerControlAdapter(const TunerAdapterPorts& ports) noexcept;
 
     /// The state of the tuner as last published; it never fails.
     [[nodiscard]] std::expected<api::TunerStatusView, api::PortFailure>
@@ -33,7 +46,7 @@ public:
     [[nodiscard]] std::expected<api::TunerStatusView, api::PortFailure> tune(
         const api::TuneRequest& request) override;
 
-    /// Plays a service, reading the list first when there is none.
+    /// Plays a service, loading the list first when none is published.
     [[nodiscard]] std::expected<void, api::PortFailure> play(
         const api::PlayRequest& request) override;
 
@@ -41,30 +54,26 @@ public:
     [[nodiscard]] std::expected<std::uint32_t, api::PortFailure> seek(
         api::SeekDirection direction) override;
 
-    /// The programmes of the ensemble. It asks the radio to read the list
-    /// when there is none or it is empty: const for the port, which sees no
-    /// change of the tuner.
+    /// The programmes of the list last published; none when there is no
+    /// list.
     [[nodiscard]] std::expected<std::vector<api::DabServiceView>,
                                 api::PortFailure>
     services() const override;
 
 private:
+    /// The instant the budget ends.
+    [[nodiscard]] core::Instant<core::ms> deadlineAfter(
+        core::Delay<core::ms> budget) const;
+
     /// Submits a command; the health after it when it worked.
     [[nodiscard]] std::expected<radio::RadioHealth, api::PortFailure> run(
-        const radio::RadioCommand& command) const;
+        const radio::RadioCommand& command, core::Instant<core::ms> deadline);
 
-    /// The list the radio holds now, if any.
-    [[nodiscard]] std::expected<std::optional<radio::ServiceList>,
-                                api::PortFailure>
-    heldList() const;
+    /// Loads the list when none, or an empty one, is published.
+    [[nodiscard]] std::expected<void, api::PortFailure> ensureList(
+        core::Instant<core::ms> deadline);
 
-    /// The held list, loaded first when it is missing or empty.
-    [[nodiscard]] std::expected<std::optional<radio::ServiceList>,
-                                api::PortFailure>
-    loadedList() const;
-
-    IRadioCommandQueue& queue_;
-    const radio::IRadioHealthSource& health_;
+    TunerAdapterPorts ports_;
 };
 
 }  // namespace radio_api

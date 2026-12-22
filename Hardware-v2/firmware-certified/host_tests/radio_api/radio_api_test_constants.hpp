@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7CEE-ABCA-1672-EC3B
+// uses-cert: stamp-file GOLD B4CA-0CA1-E302-029F
 /// @file
 /// Sample values of the radio adapter tests. Every value is synthetic.
 #pragma once
@@ -30,12 +30,15 @@ constexpr std::int8_t kRssi = -3;
 constexpr std::int8_t kSnr = -12;
 constexpr std::int16_t kFreqOffPpm = -4;
 
+/// Antenna capacitors of a request: a usable one and one past the chip.
+constexpr std::uint8_t kAntCap = 100;
+constexpr std::uint8_t kBadAntCap = 129;
+
+/// Attenuator level of a booted chip: the loudest step.
+constexpr std::uint8_t kBootedVolume = 63;
+
 /// DAB measure.
 constexpr std::uint8_t kCnr = 14;
 constexpr std::uint8_t kFicQuality = 98;
-
-/// Requests of a list that had to be loaded first, and of a play after it.
-constexpr std::size_t kLoadedListRequests = 3;
-constexpr std::size_t kPlayAfterLoadRequests = 4;
 
 }  // namespace radio_api_test

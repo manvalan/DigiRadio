@@ -1,43 +1,40 @@
-// uses-cert: stamp-file GOLD F20C-0E98-A57E-F311
+// uses-cert: stamp-file GOLD 1DD0-A5D9-3C7B-965E
 /// @file
 /// Seam through which other tasks reach the radio task.
 #pragma once
 
 #include <cstdint>
 #include <expected>
-#include <optional>
 
-#include "radio/dab_service_list.hpp"
 #include "radio/radio_command.hpp"
 #include "radio/radio_service.hpp"
+#include "core/point.hpp"
 
 namespace radio_api {
 
 /// Why the radio task gave no answer.
 enum class QueueFailure : std::uint8_t {
-    /// No answer within the time given.
+    /// No answer by the deadline of the request.
     Timeout,
     /// The queue had no room for the request.
     Full,
 };
 
 /// The queue of the radio task, which alone calls RadioService. Safe to use
-/// from any task; every call waits at most timeoutMs for its answer. The
-/// shell of the radio task implements it.
-// uses-cert: stamp GOLD 4304-6282-08B7-F7A0
+/// from any task. The shell of the radio task implements it.
+// uses-cert: stamp GOLD DC16-6AA6-09C1-6865
 class IRadioCommandQueue {
 public:
     /// Lets the concrete queue release its resources.
     virtual ~IRadioCommandQueue() = default;
 
-    /// Hands the command to the radio task and waits for how it went.
+    /// Hands the command to the radio task and waits, at most until the
+    /// deadline, for how it went. Full at once when the queue has no room.
+    /// A command not started by its deadline is never carried out; one
+    /// already running when the deadline passes runs to its end.
     [[nodiscard]] virtual std::expected<radio::CommandStatus, QueueFailure>
-    submit(const radio::RadioCommand& command, std::uint32_t timeoutMs) = 0;
-
-    /// What RadioService::services() answers on the radio task.
-    [[nodiscard]] virtual std::expected<std::optional<radio::ServiceList>,
-                                        QueueFailure>
-    services(std::uint32_t timeoutMs) = 0;
+    submit(const radio::RadioCommand& command,
+           core::Instant<core::ms> deadline) = 0;
 };
 
 }  // namespace radio_api

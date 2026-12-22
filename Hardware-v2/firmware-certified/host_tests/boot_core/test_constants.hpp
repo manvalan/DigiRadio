@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0704-CDC6-8869-5AB6
+// uses-cert: stamp-file GOLD A583-4938-A7A4-5B98
 /// @file
 /// Constants used only by the host tests of the boot core.
 #pragma once
@@ -51,6 +51,35 @@ constexpr std::size_t kRecheckedPeriods = 3;
 /// Delay the Architect set before a board with no way in leaves for safe.
 constexpr core::Delay<core::ms> kExpectedNoCredentialsDelay{120000};
 
+/// Seconds of the confirm window, one second short of it, and the instant at
+/// which the analog domain goes off in the restart test.
+constexpr core::Delay<core::s> kOneHour{3600};
+constexpr core::Delay<core::ms> kOneHourMs{3600000};
+constexpr core::Delay<core::ms> kJustUnderOneHourMs{3599000};
+constexpr core::Delay<core::ms> kAnalogDropMs{3000000};
+constexpr core::Delay<core::ms> kAnalogBackMs{3001000};
+
+/// Instant at which a count restarted at kAnalogBackMs completes its hour.
+constexpr core::Delay<core::ms> kRestartedHourMs{6601000};
+
+/// One millisecond short of the stable uptime of the guard, the stable
+/// uptime, and an instant past it.
+constexpr core::Delay<core::ms> kJustUnderStableMs{599999};
+constexpr core::Delay<core::ms> kStableMs{600000};
+constexpr core::Delay<core::ms> kPastStableMs{601000};
+
+/// Boots in a row the guard tests run through: twice the abnormal limit.
+constexpr std::size_t kManyBoots = 6;
+
+/// Time the safe image has to be placed on the flash.
+constexpr core::Delay<core::ms> kTenMinutesMs{600000};
+
+/// Hours a board without consent or with a failed check is left running.
+constexpr std::int64_t kManyHours = 5;
+
+/// Failures in a row after which a failed BLE stack counts as down.
+constexpr std::uint32_t kExpectedBleDownAfterFailures = 3;
+
 /// Tasks the Architect wants the heartbeat table to hold.
 constexpr std::size_t kExpectedSupervisedTasks = 10;
 
@@ -70,5 +99,20 @@ constexpr auto kExpectedTaskPlaces =
     std::to_array<std::size_t>({kConfirmPlace, kWifiPlace, kBlePlace,
                                 kRadioPlace, kDspPlace, kBtPlace,
                                 kOutputPlace, kServicesPlace});
+
+/// A press that starts too late to complete inside the recovery window.
+constexpr core::Delay<core::ms> kLatePress{2500};
+
+/// Last sample of the recovery window, one poll before it closes.
+constexpr core::Delay<core::ms> kLastSamplePress{4980};
+
+/// Release of a late press, after the window has closed.
+constexpr core::Delay<core::ms> kReleaseAfterWindow{5500};
+
+/// Wait after which that release is confirmed by the debounce.
+constexpr core::Delay<core::ms> kReleaseSeen{5520};
+
+/// Longest the sampling of the button may last: window plus hold.
+constexpr core::Delay<core::ms> kExpectedSamplingLimit{8000};
 
 }  // namespace boot_test
