@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 62AC-F150-1917-B9D4
+// uses-cert: stamp-file GOLD E50C-D279-04DD-E218
 /// @file
 /// Seam over the salted hash of the password (PBKDF2-HMAC-SHA256).
 #pragma once
@@ -10,6 +10,7 @@
 
 #include "ble_maint/ble_constants.hpp"
 #include "ble_maint/maintenance_password.hpp"
+#include "ble_maint/pbkdf2_iterations.hpp"
 
 namespace ble_maint {
 
@@ -20,18 +21,20 @@ enum class HashError {
 };
 
 /// Derives the salted hash of a maintenance password. The real one forwards
-/// to the crypto library with kPbkdf2Iterations; tests use a fake.
-// uses-cert: stamp GOLD A293-63CF-6EC3-621A
+/// to the crypto library; tests use a fake.
+// uses-cert: stamp GOLD 8A1B-B67C-A93D-D6E5
 class IPasswordHasher {
 public:
     /// Lets the concrete hasher release its resources.
     virtual ~IPasswordHasher() = default;
 
-    /// The hash of the password with the salt, kPasswordHashBytes long.
+    /// The hash of the password with the salt after that many iterations,
+    /// kPasswordHashBytes long.
     [[nodiscard]] virtual std::expected<
         std::array<std::uint8_t, kPasswordHashBytes>, HashError>
     derive(const MaintenancePassword& password,
-           std::span<const std::uint8_t, kHashSaltBytes> salt) const = 0;
+           std::span<const std::uint8_t, kHashSaltBytes> salt,
+           Pbkdf2Iterations iterations) const = 0;
 };
 
 }  // namespace ble_maint
