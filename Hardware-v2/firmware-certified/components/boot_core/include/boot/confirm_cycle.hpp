@@ -54,7 +54,7 @@ struct ConfirmSources {
 /// Decides once per period whether the running image is confirmed or
 /// rejected. Once it has confirmed or rejected, it does nothing more: a fault
 /// after confirmation is left to the watchdog and to the boot guard.
-// uses-cert: stamp GOLD 5E08-E335-E60C-3F0C
+// uses-cert: stamp GOLD 4F9C-94BD-9DC2-4426
 class ConfirmCycle {
 public:
     /// Binds the cycle to its sources and to the analog-on window.
