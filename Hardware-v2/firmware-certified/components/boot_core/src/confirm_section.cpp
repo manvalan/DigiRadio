@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8607-3CCC-C0EC-FC04
+// uses-cert: stamp-file GOLD 79D8-B9F2-C67B-98FB
 /// @file
 /// Health section of the confirmation.
 
@@ -9,21 +9,23 @@
 
 namespace boot {
 
-// uses-cert: stamp GOLD 76DB-76EF-A9F0-9376
+// uses-cert: stamp GOLD FAA1-3625-0EEE-0E51
 ConfirmSection::ConfirmSection(const AnalogOnWindow& window,
                                const IConfirmConsent& consent,
-                               const core::IMonotonicClock& clock) noexcept
-    : window_(window), consent_(consent), clock_(clock)
+                               const core::IMonotonicClock& clock,
+                               const StabilityRecord& stability) noexcept
+    : window_(window), consent_(consent), clock_(clock),
+      stability_(stability)
 {
 }
 
-// uses-cert: stamp GOLD D117-768C-DD38-BED7
+// uses-cert: stamp GOLD 3AA5-BD2E-4E4E-B148
 SectionName ConfirmSection::name() const
 {
     return SectionName::fixed(kJsonConfirmField);
 }
 
-// uses-cert: stamp GOLD 1EC6-FDA8-7AC4-39A8
+// uses-cert: stamp GOLD 9682-7C25-BAB2-83F8
 std::optional<SectionValue> ConfirmSection::renderValue() const
 {
     const core::Delay<core::s> matured = window_.matured(clock_.now());
@@ -31,6 +33,8 @@ std::optional<SectionValue> ConfirmSection::renderValue() const
     json.addNumber(kJsonConfirmWindowField,
                    static_cast<std::uint64_t>(matured.value()));
     json.addText(kJsonConfirmConsentField, consentName(consent_.consent()));
+    json.addText(kJsonConfirmStableWriteField,
+                 stableWriteName(stability_.write()));
     return sectionValueOrNone(json.str());
 }
 

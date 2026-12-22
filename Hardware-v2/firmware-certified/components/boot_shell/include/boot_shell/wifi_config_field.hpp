@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 03C7-85FC-1035-59CC
+// uses-cert: stamp-file GOLD 7FB0-9396-E1D2-F651
 /// @file
 /// Copy of the Wi-Fi texts into the fixed fields of the driver settings.
 #pragma once
@@ -15,9 +15,13 @@ namespace boot_shell {
 void fillWholeField(std::span<std::uint8_t> field,
                     std::string_view text) noexcept;
 
-/// Copies the text into a field that always ends with a terminator, as the
-/// passphrase does. The rest of the field is zeroed.
-void fillTerminatedField(std::span<std::uint8_t> field,
-                         std::string_view text) noexcept;
+/// Fills the network name and password fields of the driver settings. A
+/// password shorter than its field ends with a terminator; a hex key of
+/// kWifiPskHexDigits fills it whole. The texts are those of
+/// boot::WifiCredentials, which already fit.
+void fillCredentialFields(std::span<std::uint8_t> ssidField,
+                          std::span<std::uint8_t> passwordField,
+                          std::string_view ssid,
+                          std::string_view password) noexcept;
 
 }  // namespace boot_shell

@@ -133,8 +133,10 @@ add_library(boot_core
   ../components/boot_core/src/analog_on_window.cpp
   ../components/boot_core/src/confirm_consent.cpp
   ../components/boot_core/src/consent_endpoint.cpp
+  ../components/boot_core/src/ram_confirm_consent.cpp
   ../components/boot_core/src/confirm_progress.cpp
   ../components/boot_core/src/confirm_section.cpp
+  ../components/boot_core/src/stability_record.cpp
   ../components/boot_core/src/application.cpp
   ../components/boot_core/src/credential_presence.cpp
   ../components/boot_core/src/network_stack_status.cpp
@@ -259,6 +261,13 @@ add_executable(application_tests boot_core/application_tests.cpp)
 target_link_libraries(application_tests PRIVATE boot_core GTest::gtest_main)
 add_test(NAME application_tests COMMAND application_tests)
 
+add_executable(application_stability_tests
+  boot_core/application_stability_tests.cpp)
+target_link_libraries(application_stability_tests
+  PRIVATE boot_core GTest::gtest_main)
+add_test(NAME application_stability_tests
+  COMMAND application_stability_tests)
+
 add_executable(application_recovery_tests
   boot_core/application_recovery_tests.cpp)
 target_link_libraries(application_recovery_tests
@@ -301,7 +310,6 @@ add_library(boot_shell_logic
   ../components/boot_shell/src/board_health_source.cpp
   ../components/boot_shell/src/self_test_runner.cpp
   ../components/boot_shell/src/confirm_task.cpp
-  ../components/boot_shell/src/nvs_confirm_consent.cpp
   ../components/boot_shell/src/periodic_task.cpp
   ../components/boot_shell/src/health_bridge.cpp
   ../components/boot_shell/src/network_stack.cpp
@@ -2006,6 +2014,43 @@ target_link_libraries(tuner_control_adapter_tests PRIVATE radio_api
 add_test(NAME tuner_control_adapter_tests
   COMMAND tuner_control_adapter_tests)
 
+# 7.B.7: pairing and A2DP of the module, and the Bluetooth commands.
+target_sources(bt1058 PRIVATE
+  ../components/bt1058/src/bt_link_features.cpp)
+target_sources(bt1058 PRIVATE
+  ../components/bt1058/src/bt_remote_cells.cpp
+  ../components/bt1058/src/bt_endpoints.cpp)
+target_sources(boot_core PRIVATE
+  ../components/boot_core/src/unserved_endpoint.cpp)
+target_sources(boot_shell_logic PRIVATE
+  ../components/boot_shell/src/bt_routes.cpp)
+
+add_executable(bt_command_tests bt1058/bt_command_tests.cpp)
+target_include_directories(bt_command_tests PRIVATE bt1058)
+target_link_libraries(bt_command_tests PRIVATE bt1058 ble_maint
+  GTest::gtest_main)
+add_test(NAME bt_command_tests COMMAND bt_command_tests)
+
+# 7.B.8a: BT1058 pins and analog view over the platform HAL.
+target_sources(bt1058 PRIVATE
+  ../components/bt1058/src/bt_gpio_pins.cpp
+  ../components/bt1058/src/gate_analog_view.cpp)
+
+add_executable(bt_adapter_tests bt1058/bt_adapter_tests.cpp)
+target_include_directories(bt_adapter_tests PRIVATE bt1058 platform_core)
+target_link_libraries(bt_adapter_tests PRIVATE bt1058 GTest::gtest_main)
+add_test(NAME bt_adapter_tests COMMAND bt_adapter_tests)
+
+# 7.B.17: UART lines of the BT1058, connected only with the rail on.
+target_sources(platform_core PRIVATE
+  ../components/platform_core/src/uart_lines.cpp)
+target_sources(bt1058 PRIVATE
+  ../components/bt1058/src/bt_serial_hookup.cpp)
+
+add_executable(uart_lines_tests platform_core/uart_lines_tests.cpp)
+target_link_libraries(uart_lines_tests PRIVATE platform_core GTest::gtest_main)
+add_test(NAME uart_lines_tests COMMAND uart_lines_tests)
+
 # Explicit command for the analog domain.
 add_executable(analog_control_tests power_core/analog_control_tests.cpp)
 target_include_directories(analog_control_tests PRIVATE platform_core)
@@ -2456,6 +2501,17 @@ target_link_libraries(bt_health_section_tests PRIVATE net_api
   GTest::gtest_main)
 add_test(NAME bt_health_section_tests COMMAND bt_health_section_tests)
 
+# 7.B.13: periodic query of the A2DP state of the BT1058.
+add_executable(bt_a2dp_poll_tests bt1058/bt_a2dp_poll_tests.cpp)
+target_include_directories(bt_a2dp_poll_tests PRIVATE bt1058)
+target_link_libraries(bt_a2dp_poll_tests PRIVATE bt1058 GTest::gtest_main)
+add_test(NAME bt_a2dp_poll_tests COMMAND bt_a2dp_poll_tests)
+
+add_executable(bt_pair_flow_tests bt1058/bt_pair_flow_tests.cpp)
+target_include_directories(bt_pair_flow_tests PRIVATE bt1058)
+target_link_libraries(bt_pair_flow_tests PRIVATE bt1058 GTest::gtest_main)
+add_test(NAME bt_pair_flow_tests COMMAND bt_pair_flow_tests)
+
 # ---- boot_core: grouped health section (10.9-N14) ----
 add_executable(group_health_section_tests
   boot_core/group_health_section_tests.cpp)
@@ -2480,10 +2536,6 @@ add_test(NAME consent_endpoint_tests COMMAND consent_endpoint_tests)
 add_executable(confirm_section_tests boot_core/confirm_section_tests.cpp)
 target_link_libraries(confirm_section_tests PRIVATE boot_core GTest::gtest_main)
 add_test(NAME confirm_section_tests COMMAND confirm_section_tests)
-
-add_executable(nvs_confirm_consent_tests boot_shell/nvs_confirm_consent_tests.cpp)
-target_link_libraries(nvs_confirm_consent_tests PRIVATE boot_shell_fakes GTest::gtest_main)
-add_test(NAME nvs_confirm_consent_tests COMMAND nvs_confirm_consent_tests)
 
 # ---- services_shell: station list shared by two tasks (10.9) ----
 add_executable(locked_station_store_tests
@@ -2775,3 +2827,13 @@ add_executable(af_follow_adapter_tests radio_api/af_follow_adapter_tests.cpp)
 target_link_libraries(af_follow_adapter_tests
   PRIVATE radio_api GTest::gtest_main)
 add_test(NAME af_follow_adapter_tests COMMAND af_follow_adapter_tests)
+
+add_executable(confirm_race_tests boot_core/confirm_race_tests.cpp)
+target_link_libraries(confirm_race_tests
+  PRIVATE boot_core GTest::gtest_main Threads::Threads)
+add_test(NAME confirm_race_tests COMMAND confirm_race_tests)
+
+add_executable(ram_confirm_consent_tests boot_core/ram_confirm_consent_tests.cpp)
+target_link_libraries(ram_confirm_consent_tests
+  PRIVATE boot_core GTest::gtest_main)
+add_test(NAME ram_confirm_consent_tests COMMAND ram_confirm_consent_tests)

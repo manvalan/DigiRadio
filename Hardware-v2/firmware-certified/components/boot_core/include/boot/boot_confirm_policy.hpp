@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 78F9-C0B6-E62F-4BE3
+// uses-cert: stamp-file GOLD A60F-1DAB-6676-F8DB
 /// @file
 /// Decision to confirm, wait for or reject the image that is running.
 #pragma once
@@ -9,25 +9,29 @@
 #include "boot/health_snapshot.hpp"
 #include "core/quantity.hpp"
 #include "boot/self_test_report.hpp"
+#include "boot/stability_record.hpp"
 
 namespace boot {
 
 /// What the boot path does with the running image.
 enum class ConfirmDecision { Wait, Confirm, Reject };
 
-/// What the owner and the analog domain say about the confirmation.
-// uses-cert: stamp GOLD F992-8EDA-CCDB-53B4
+/// What the owner, the analog domain and the boot say about the
+/// confirmation.
+// uses-cert: stamp GOLD 3A10-4A70-DE86-8C83
 struct ConfirmEvidence {
     /// Continuous time with the analog domain on in this boot.
     core::Delay<core::s> analogOn;
     /// Consent of the owner for the running image.
     ConfirmConsent consent;
+    /// Write that marks the boot as stable.
+    StableWrite stableWrite;
 };
 
-/// Confirms a boot only after one hour with the analog domain on, with every
-/// check passed and the consent given. A fault rejects at once and is never
-/// waited out.
-// uses-cert: stamp GOLD 0BA4-E21A-1A93-AE24
+/// Confirms a boot only after one hour with the analog domain on, with the
+/// stable boot written, every check passed and the consent given. A fault
+/// rejects at once and is never waited out.
+// uses-cert: stamp GOLD 98CD-86C4-9CEA-DF80
 class BootConfirmPolicy {
 public:
     /// Sets the analog-on time a boot needs before it may be confirmed. A
@@ -35,10 +39,11 @@ public:
     explicit BootConfirmPolicy(core::Delay<core::s> analogWindow) noexcept;
 
     /// True when only the consent may still be missing: no fault, the hour
-    /// matured, the board connected and every check passed.
+    /// matured, the stable boot written, the board connected and every check
+    /// passed.
     [[nodiscard]] bool isReady(const HealthSnapshot& health,
                                const SelfTestReport& report,
-                               core::Delay<core::s> analogOn) const noexcept;
+                               const ConfirmEvidence& evidence) const noexcept;
 
     /// Decides what to do with the image, given the health, the self-test and
     /// the evidence.

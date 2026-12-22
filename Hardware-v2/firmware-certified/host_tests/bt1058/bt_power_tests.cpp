@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5786-B8B3-8924-38E8
+// uses-cert: stamp-file GOLD C2A8-C781-2A7D-7996
 /// @file
 /// Tests of the power-up sequence of the BT1058 on fake pins.
 #include <gtest/gtest.h>
@@ -11,10 +11,12 @@
 #include "bt1058/bt_constants.hpp"
 #include "bt1058/bt_pins.hpp"
 #include "bt1058/bt_power_sequencer.hpp"
+#include "bt_instants.hpp"
 #include "bt_test_constants.hpp"
 
 namespace {
 
+using bt1058_test::at;
 using bt1058::AnalogState;
 using bt1058::BtPhase;
 using bt1058::BtPin;
@@ -45,7 +47,7 @@ private:
 };
 
 /// Fixture: a sequencer over recording pins, ticked at times the test picks.
-// uses-cert: stamp GOLD EE40-FACD-192E-6E01
+// uses-cert: stamp GOLD D892-5C01-F600-3C35
 class PowerFixture : public ::testing::Test {
 protected:
     PinLog log_;
@@ -53,18 +55,18 @@ protected:
     bt1058::BtPowerSequencer sequencer_{pins_};
 
     /// Ticks with the analog supply on and the module silent or heard.
-    // uses-cert: stamp GOLD B6BB-8ADB-232C-994D
-    void tickOn(std::uint32_t nowMs,
+    // uses-cert: stamp GOLD 5563-0781-46FE-61BD
+    void tickOn(std::int64_t nowMs,
                 ModuleSignal module = ModuleSignal::Silent)
     {
-        sequencer_.tick(nowMs, BtSignals{AnalogState::On, module});
+        sequencer_.tick(at(nowMs), BtSignals{AnalogState::On, module});
     }
 
     /// Ticks with the analog supply off.
-    // uses-cert: stamp GOLD 7410-B7D7-A5AA-7BD8
-    void tickOff(std::uint32_t nowMs)
+    // uses-cert: stamp GOLD F9C0-1257-FD40-8776
+    void tickOff(std::int64_t nowMs)
     {
-        sequencer_.tick(nowMs, BtSignals{AnalogState::Off,
+        sequencer_.tick(at(nowMs), BtSignals{AnalogState::Off,
                                          ModuleSignal::Silent});
     }
 
@@ -222,17 +224,18 @@ TEST_F(PowerFixture, PowerCycleStartsWithTheShortReset)
 }
 
 /// The waits are right across the wrap of the 32-bit time.
-// uses-cert: stamp GOLD EC57-4DBD-8A4B-D64F
+// uses-cert: stamp GOLD 975A-2AD7-37FC-2400
 TEST_F(PowerFixture, TheWaitsSurviveTheWrapOfTheTime)
 {
-    const std::uint32_t start =
+    const std::int64_t start =
         std::numeric_limits<std::uint32_t>::max() - bt1058_test::kWrapMarginMs;
 
     tickOn(start);
     tickOn(start + bt1058::kBtResetLowMs);
 
     EXPECT_EQ(sequencer_.phase(), BtPhase::WaitingModule);
-    EXPECT_EQ(sequencer_.sinceHighMs(start + bt1058::kBtResetLowMs + 1), 1U);
+    EXPECT_EQ(sequencer_.sinceHighMs(at(start + bt1058::kBtResetLowMs + 1)),
+              core::Delay<core::ms>{1});
 }
 
 /// A ready module stays ready when it goes quiet, and the pins are not
@@ -252,12 +255,14 @@ TEST_F(PowerFixture, ReadyStaysReadyAndWritesNoMorePins)
 }
 
 /// The time since the pins went high is zero before and after the wait.
-// uses-cert: stamp GOLD 3DD9-C0ED-E6EE-7347
+// uses-cert: stamp GOLD 049B-95C1-5928-70C8
 TEST_F(PowerFixture, SinceHighIsZeroOutsideTheWait)
 {
-    EXPECT_EQ(sequencer_.sinceHighMs(bt1058_test::kStartMs), 0U);
+    EXPECT_EQ(sequencer_.sinceHighMs(at(bt1058_test::kStartMs)),
+              core::Delay<core::ms>{0});
     tickOn(bt1058_test::kStartMs);
-    EXPECT_EQ(sequencer_.sinceHighMs(bt1058_test::kStartMs), 0U);
+    EXPECT_EQ(sequencer_.sinceHighMs(at(bt1058_test::kStartMs)),
+              core::Delay<core::ms>{0});
 }
 
 /// The first step with the analog supply off releases both pins once, so
