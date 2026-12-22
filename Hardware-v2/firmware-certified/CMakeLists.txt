@@ -16,7 +16,12 @@ if(NOT EXISTS "${DIGIRADIO_MDNS}/CMakeLists.txt")
     message(FATAL_ERROR "mdns missing: run "
         "'git submodule update --init Hardware-v2/third_party/esp-protocols'")
 endif()
-set(EXTRA_COMPONENT_DIRS "${DIGIRADIO_MDNS}")
+set(DIGIRADIO_LITTLEFS "${DIGIRADIO_THIRD_PARTY}/esp_littlefs")
+if(NOT EXISTS "${DIGIRADIO_LITTLEFS}/src/littlefs/lfs.c")
+    message(FATAL_ERROR "esp_littlefs missing: run 'git submodule update "
+        "--init --recursive Hardware-v2/third_party/esp_littlefs'")
+endif()
+set(EXTRA_COMPONENT_DIRS "${DIGIRADIO_MDNS}" "${DIGIRADIO_LITTLEFS}")
 
 include($ENV{IDF_PATH}/tools/cmake/project.cmake)
 project(digiradio_certified)
