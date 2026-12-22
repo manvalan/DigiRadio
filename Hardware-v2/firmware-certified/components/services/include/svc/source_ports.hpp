@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E5FD-8E81-CD64-582A
+// uses-cert: stamp-file GOLD C789-930B-4085-8EF0
 /// @file
 /// Ports the source selection drives, and the errors of a selection.
 #pragma once
@@ -23,6 +23,8 @@ enum class SourceError : std::uint8_t {
     Unavailable,
     /// The start-up volume could not be set; the output stays muted.
     VolumeFailed,
+    /// The profile of the source could not be applied; the source is heard.
+    ProfileFailed,
 };
 
 /// Connects one source to the audio output.
@@ -76,8 +78,20 @@ public:
     virtual void wait(core::Delay<core::ms> time) = 0;
 };
 
+/// Gives the output the sound profile of a source.
+// uses-cert: stamp GOLD DE84-B20F-D9F1-B86C
+class ISourceProfile {
+public:
+    /// Lets the concrete profile release its resources.
+    virtual ~ISourceProfile() = default;
+
+    /// Applies the profile of the source; called while the output is muted.
+    [[nodiscard]] virtual std::expected<void, SourceError> apply(
+        AudioSource source) = 0;
+};
+
 /// The ports the source selection drives; all must outlive the selector.
-// uses-cert: stamp GOLD F425-251F-5627-3A37
+// uses-cert: stamp GOLD 6EA0-A3B1-BEE8-6E48
 struct SourcePorts {
     /// Connects the chosen source.
     ISourceRoute& route;
@@ -91,6 +105,8 @@ struct SourcePorts {
     IVolume& volume;
     /// The volume to set, before the start-up ceiling.
     const IChosenVolume& chosen;
+    /// Shapes the sound of the source just routed.
+    ISourceProfile& profile;
 };
 
 }  // namespace svc

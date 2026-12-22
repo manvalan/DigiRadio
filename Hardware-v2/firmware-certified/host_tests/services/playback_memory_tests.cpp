@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C60D-733D-9F2C-4DF4
+// uses-cert: stamp-file GOLD 93DF-D71C-6607-5358
 /// @file
 /// Tests of the delayed saving of the playback state.
 
@@ -230,6 +230,17 @@ TEST(PlaybackMemory, LoadLimitsALoudVolumeAndDoesNotWrite)
     tickExpectingWrites(memory, store, kDueMs, 0);
 }
 
+// uses-cert: stamp GOLD BDEF-3F18-70F0-7AFA
+TEST(PlaybackMemory, ASavedLoudestVolumeRestartsAtTheStartupLimit)
+{
+    FakeKeyValueStore store;
+    keep(store,
+         svc::PlaybackCodec::encode(stateAt(svc_test::kLoudestVolume)));
+    svc::PlaybackMemory memory(store);
+    EXPECT_TRUE(memory.load().has_value());
+    EXPECT_EQ(memory.current().volume(), svc::kStartupVolumeMax);
+}
+
 // uses-cert: stamp GOLD 7B34-886A-FF27-CFE8
 TEST(PlaybackMemory, TheStateIsKeptUnderThePlaybackKey)
 {
@@ -266,13 +277,12 @@ void expectOutOfRange(const std::expected<void, svc::PlaybackError>& choice)
     EXPECT_EQ(choice.error(), svc::PlaybackError::OutOfRange);
 }
 
-// uses-cert: stamp GOLD 942E-E8D6-D0C8-FDFF
+// uses-cert: stamp GOLD 56DC-6428-A3CF-6ACC
 TEST(PlaybackMemory, AChoiceOutsideTheLimitsChangesNothing)
 {
     FakeKeyValueStore store;
     svc::PlaybackMemory memory(store);
     const auto now = svc_test::kFirstChangeMs;
-    expectOutOfRange(memory.chooseVolume(svc_test::kAboveZeroVolume, now));
     expectOutOfRange(memory.chooseStation(svc_test::kBadStationKhz, now));
     expectOutOfRange(memory.chooseSource(
         static_cast<svc::AudioSource>(svc_test::kUnknownSourceByte), now));

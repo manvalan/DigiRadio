@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 29DE-0B57-CF73-7441
+// uses-cert: stamp-file GOLD 801D-7BE0-9F1F-1E4D
 /// @file
 /// Values used by the tests of the local clock.
 #pragma once
@@ -59,5 +59,47 @@ constexpr int kThreeOClock = 3;
 constexpr int kThirteen = 13;
 constexpr int kLastHour = 23;
 constexpr int kLastMinute = 59;
+
+/// Wednesday 2026-12-23 12:00:00 UTC, 13:00 in Rome.
+constexpr std::int64_t kWednesdayNoonUtc = 1798027200;
+
+/// When the sample of the tests is taken, in milliseconds from the boot.
+constexpr std::int64_t kTakenAtMs = 10000;
+
+/// One minute after the sample; just before and at one second after it.
+constexpr std::int64_t kOneMinuteLaterMs = 70000;
+constexpr std::int64_t kJustBeforeOneSecondMs = 10999;
+constexpr std::int64_t kOneSecondLaterMs = 11000;
+
+/// Just before the sample was taken.
+constexpr std::int64_t kBeforeTheSampleMs = 9999;
+
+/// Further than a 32-bit millisecond counter reaches, and its seconds.
+constexpr std::int64_t kPastTheWrapMs = 4294977296;
+constexpr std::int64_t kPastTheWrapSeconds = 4294967;
+
+/// Rounds of the concurrency tests.
+constexpr int kConcurrentRounds = 2000;
+
+/// 2025-12-31 23:59:59 and 2026-01-01 00:00:00 UTC.
+constexpr std::int64_t kLastImplausibleUtc = 1767225599;
+constexpr std::int64_t kFirstPlausibleUtc = 1767225600;
+
+/// 2099-12-31 23:59:59 UTC and the second after it.
+constexpr std::int64_t kLastPlausibleUtc = 4102444799;
+constexpr std::int64_t kFirstTooLateUtc = 4102444800;
+
+/// Instants at which a later sample is taken.
+constexpr std::int64_t kEarlierMs = 5000;
+constexpr std::int64_t kLaterMs = 20000;
+constexpr std::int64_t kOneHourLaterMs = 3610000;
+
+/// Six hours after the sample, and the millisecond before.
+constexpr std::int64_t kJustBeforeExpiryMs = 21609999;
+constexpr std::int64_t kExpiryMs = 21610000;
+
+/// Six hours in seconds, and the second before.
+constexpr std::int64_t kExpirySeconds = 21600;
+constexpr std::int64_t kJustBeforeExpirySeconds = 21599;
 
 }  // namespace svc_test

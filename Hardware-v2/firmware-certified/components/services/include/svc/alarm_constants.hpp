@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6DEE-A6AA-DBAF-61E2
+// uses-cert: stamp-file GOLD 4201-AD69-4177-6193
 /// @file
 /// Limits of the alarms and of the wake-up fade-in.
 #pragma once
@@ -37,8 +37,13 @@ inline constexpr core::Delay<minute> kOneHour{60};
 inline constexpr core::Delay<minute> kOneDay{1440};
 inline constexpr core::Delay<minute> kOneWeek{kOneDay * kDaysPerWeek};
 
-/// Version written as the first byte of the stored alarms.
-inline constexpr std::uint8_t kAlarmBlobVersion = 1;
+/// Version written as the first byte of the stored alarms: the volume is in
+/// tenths of a decibel.
+inline constexpr std::uint8_t kAlarmBlobVersion = 2;
+
+/// The version before it, with the volume in whole decibels in one byte. It
+/// is read and never written.
+inline constexpr std::uint8_t kAlarmFirstBlobVersion = 1;
 
 /// Header of the stored alarms: version and number of records. The CRC-32
 /// of all the bytes before it closes the blob.
@@ -47,7 +52,8 @@ inline constexpr std::size_t kAlarmBlobCountOffset = 1;
 inline constexpr std::size_t kAlarmBlobHeaderBytes = 2;
 
 /// Offsets inside one record. The station is a stored tuning target behind
-/// a presence flag; the volume is a signed byte; the two times are words.
+/// a presence flag; the volume is two bytes (see stored_volume.hpp); the two
+/// times are words.
 inline constexpr std::size_t kAlarmActionOffset = 0;
 inline constexpr std::size_t kAlarmStateOffset = 1;
 inline constexpr std::size_t kAlarmHourOffset = 2;
@@ -57,10 +63,13 @@ inline constexpr std::size_t kAlarmHasStationOffset = 5;
 inline constexpr std::size_t kAlarmTargetOffset = 6;
 inline constexpr std::size_t kAlarmVolumeOffset =
     kAlarmTargetOffset + kTuneTargetBytes;
-inline constexpr std::size_t kAlarmDurationOffset = kAlarmVolumeOffset + 1;
+inline constexpr std::size_t kAlarmDurationOffset = kAlarmVolumeOffset + 2;
 inline constexpr std::size_t kAlarmFadeInOffset =
     kAlarmDurationOffset + kWordBytes;
 inline constexpr std::size_t kAlarmRecordBytes =
     kAlarmFadeInOffset + kWordBytes;
+
+/// Bytes of a record of the first version: one volume byte less.
+inline constexpr std::size_t kAlarmFirstRecordBytes = kAlarmRecordBytes - 1;
 
 }  // namespace svc
