@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C7AA-47B9-9826-7CF2
+// uses-cert: stamp-file GOLD A637-2EDD-77E3-D79D
 /// @file
 /// The groups a RadioStack is made of.
 #pragma once
@@ -12,6 +12,7 @@
 #include "platform/gpio_pin.hpp"
 #include "radio/analog_state.hpp"
 #include "radio/analog_window.hpp"
+#include "radio/antenna_store.hpp"
 #include "radio/beating_delay.hpp"
 #include "radio/boot_loader.hpp"
 #include "radio/crystal_settings.hpp"
@@ -69,12 +70,14 @@ struct CrystalSeams {
 };
 
 /// The records kept across restarts. All must outlive the stack.
-// uses-cert: stamp GOLD BC01-5A66-4EA8-6477
+// uses-cert: stamp GOLD E86B-8502-30C7-9628
 struct RadioRecords {
     /// Records of the crystal.
     CrystalSeams crystal;
     /// Record of the settings of following.
     radio::IAfSettingsStore& following;
+    /// Default antenna capacitor of each band.
+    radio::IAntennaCapStore& antennas;
 };
 
 /// How the task of the radio is made and stopped. Both must outlive the
@@ -316,7 +319,7 @@ struct FrontSeams {
 };
 
 /// What the other tasks reach the radio through, and its own loop.
-// uses-cert: stamp GOLD D3F1-41DA-290D-C8C0
+// uses-cert: stamp GOLD 0447-51A6-72CD-290E
 struct RadioFront {
     /// Over the service and the seams of the board.
     RadioFront(radio::RadioService& service, RadioPace& pace,

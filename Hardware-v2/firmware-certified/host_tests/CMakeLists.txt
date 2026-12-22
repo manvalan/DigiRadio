@@ -1484,6 +1484,7 @@ add_library(radio_shell_logic
   ../components/radio_shell/src/radio_parts_board.cpp
   ../components/radio_shell/src/radio_stack.cpp
   ../components/radio_shell/src/nvs_af_settings_store.cpp
+  ../components/radio_shell/src/nvs_antenna_store.cpp
   ../components/radio_shell/src/nvs_xtal_store.cpp
   ../components/radio_shell/src/eeprom_xtal_record.cpp
   ../components/radio_shell/src/slide_memory_psram.cpp)
@@ -2602,6 +2603,13 @@ target_link_libraries(nvs_af_settings_store_tests
   PRIVATE radio_shell_logic boot_shell_fakes GTest::gtest_main)
 add_test(NAME nvs_af_settings_store_tests
   COMMAND nvs_af_settings_store_tests)
+add_executable(nvs_antenna_store_tests
+  radio_shell/nvs_antenna_store_tests.cpp)
+target_include_directories(nvs_antenna_store_tests PRIVATE radio_core
+  boot_shell platform_core)
+target_link_libraries(nvs_antenna_store_tests
+  PRIVATE radio_shell_logic boot_shell_fakes GTest::gtest_main)
+add_test(NAME nvs_antenna_store_tests COMMAND nvs_antenna_store_tests)
 add_executable(crystal_adapters_tests
   radio_shell/crystal_adapters_tests.cpp)
 target_include_directories(crystal_adapters_tests PRIVATE radio_core

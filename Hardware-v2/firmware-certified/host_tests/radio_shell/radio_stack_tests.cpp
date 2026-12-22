@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C9FF-27EA-ABCC-1C0D
+// uses-cert: stamp-file GOLD 2271-EA35-390E-1F86
 /// @file
 /// Host tests of the whole radio over fakes of the board.
 
@@ -126,7 +126,7 @@ TEST(RadioStack, StartsFromTheLegacyRecordItIsGiven)
 }
 
 /// The following port stores through the seam of the board.
-// uses-cert: stamp GOLD 9069-DA8C-DBD0-2A9D
+// uses-cert: stamp GOLD DC82-817A-D52B-F926
 TEST(RadioStack, ServesFollowingFromItsStore)
 {
     RadioStackRig rig;
@@ -135,7 +135,7 @@ TEST(RadioStack, ServesFollowingFromItsStore)
     ASSERT_TRUE(
         rig.stack.following().apply({api::AfFollow::Enabled, {}}));
 
-    ASSERT_TRUE(rig.following.kept.has_value());
-    EXPECT_EQ(rig.following.kept->follow, radio::AfFollow::Enabled);
+    ASSERT_TRUE(rig.settings.following.kept.has_value());
+    EXPECT_EQ(rig.settings.following.kept->follow, radio::AfFollow::Enabled);
     EXPECT_EQ(rig.board.spi.transfers, 0);
 }

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8FE4-8E1B-34E0-66AC
+// uses-cert: stamp-file GOLD BCB3-DCE7-1A37-0079
 /// @file
 /// Host tests of the calibration port over a fake radio queue.
 
@@ -7,6 +7,7 @@
 #include <optional>
 #include <variant>
 
+#include "../radio_core/fake_antenna_store.hpp"
 #include "../radio_core/service_fakes.hpp"
 #include "calibration_adapter_values.hpp"
 #include "radio_api/calibration_control_adapter.hpp"
@@ -74,12 +75,14 @@ api::CrystalChange accepted()
 }
 
 /// The adapter over the fakes.
-// uses-cert: stamp GOLD FA02-BF20-D23D-FDE3
+// uses-cert: stamp GOLD C080-1205-2686-C463
 struct Rig {
     ScriptedQueue queue;
     StillClock clock;
     radio_test::FakeAnalog analog;
-    radio_api::CalibrationControlAdapter adapter{queue, clock, analog};
+    radio_test::FakeAntennaStore antennas;
+    radio_api::CalibrationControlAdapter adapter{queue, clock, analog,
+                                                 antennas};
 
     /// A measure of one station in band.
     // uses-cert: stamp GOLD 774D-0F4A-F0C6-18D9
@@ -197,4 +200,26 @@ TEST(CalibrationAdapter, AsksNothingToTheRadioWithTheAnalogSideOff)
     rig.analog.on = false;
     EXPECT_EQ(rig.apply().error(), Failure::AnalogOff);
     EXPECT_FALSE(rig.queue.got.has_value());
+}
+
+// uses-cert: stamp GOLD 8EEB-9F50-F1CB-0499
+TEST(CalibrationAdapter, KeepsTheAntennaCapacitorOfABand)
+{
+    Rig rig;
+    ASSERT_TRUE(rig.adapter.saveAntennaCap(
+        {api::TunerBand::Dab,
+         api::AntennaCap::fixed(api::AntennaCapRange::kMax)}));
+    EXPECT_EQ(rig.antennas.load(radio::Band::Dab)->chipValue(),
+              api::AntennaCapRange::kMax.value());
+    EXPECT_FALSE(rig.antennas.load(radio::Band::Fm));
+}
+
+// uses-cert: stamp GOLD 4421-19B2-3555-43B2
+TEST(CalibrationAdapter, TellsThatTheCapacitorWasNotStored)
+{
+    Rig rig;
+    rig.antennas.broken = true;
+    const api::AntennaCalibration calibration{};
+    EXPECT_EQ(rig.adapter.saveAntennaCap(calibration).error(),
+              api::PortFailure::StoreFailed);
 }

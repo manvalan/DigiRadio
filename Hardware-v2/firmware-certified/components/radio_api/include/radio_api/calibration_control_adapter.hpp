@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B12C-DB63-DD1B-B47B
+// uses-cert: stamp-file GOLD CA8E-2645-D5E9-4D62
 /// @file
 /// The radio behind the calibration port of the HTTP layer.
 #pragma once
@@ -7,6 +7,7 @@
 
 #include "api/radio_calibration.hpp"
 #include "radio/analog_state.hpp"
+#include "radio/antenna_store.hpp"
 #include "radio/calibration_command.hpp"
 #include "radio/calibration_outcome.hpp"
 #include "core/monotonic_clock.hpp"
@@ -20,15 +21,16 @@ namespace radio_api {
 /// its deadline is never carried out. It remembers what the last measure
 /// proposed: a failed measure, a new power-on of the analog side or a stored
 /// application forget it.
-// uses-cert: stamp GOLD 1682-2D99-F5FD-5CF7
+// uses-cert: stamp GOLD D74C-B3B9-FC33-1A29
 class CalibrationControlAdapter final : public api::IRadioCalibration {
 public:
     /// All must outlive the adapter.
     CalibrationControlAdapter(IRadioCommandQueue& queue,
                               const core::IMonotonicClock& clock,
-                              const radio::IAnalogState& analog) noexcept;
+                              const radio::IAnalogState& analog,
+                              radio::IAntennaCapStore& antennas) noexcept;
 
-    /// See the interface. Not offered yet.
+    /// See the interface.
     [[nodiscard]] std::expected<void, api::PortFailure> saveAntennaCap(
         const api::AntennaCalibration& calibration) override;
 
@@ -61,6 +63,7 @@ private:
     const core::IMonotonicClock& clock_;
     const radio::IAnalogState& analog_;
     CrystalProposalMemory memory_;
+    radio::IAntennaCapStore& antennas_;
 };
 
 }  // namespace radio_api
