@@ -108,6 +108,10 @@ add_library(boot_core
   ../components/boot_core/src/endpoint_response.cpp
   ../components/boot_core/src/safe_slot.cpp
   ../components/boot_core/src/confirm_cycle.cpp
+  ../components/boot_core/src/analog_on_window.cpp
+  ../components/boot_core/src/confirm_consent.cpp
+  ../components/boot_core/src/consent_endpoint.cpp
+  ../components/boot_core/src/confirm_section.cpp
   ../components/boot_core/src/application.cpp
   ../components/boot_core/src/credential_presence.cpp
   ../components/boot_core/src/network_stack_status.cpp
@@ -250,6 +254,7 @@ add_library(boot_shell_logic
   ../components/boot_shell/src/board_health_source.cpp
   ../components/boot_shell/src/self_test_runner.cpp
   ../components/boot_shell/src/confirm_task.cpp
+  ../components/boot_shell/src/nvs_confirm_consent.cpp
   ../components/boot_shell/src/periodic_task.cpp
   ../components/boot_shell/src/health_bridge.cpp
   ../components/boot_shell/src/network_stack.cpp)
@@ -1537,7 +1542,7 @@ add_library(analog_views ../components/analog_views/src/analog_gate_view.cpp)
 target_include_directories(analog_views PUBLIC
   ../components/analog_views/include)
 target_link_libraries(analog_views PUBLIC platform_core core dsp_core
-  svc_source)
+  svc_source boot_core)
 
 add_executable(analog_gate_view_tests
   analog_views/analog_gate_view_tests.cpp)
@@ -1683,3 +1688,19 @@ add_executable(periodic_list_tests boot_core/periodic_list_tests.cpp)
 target_link_libraries(periodic_list_tests PRIVATE boot_core
   GTest::gtest_main)
 add_test(NAME periodic_list_tests COMMAND periodic_list_tests)
+
+add_executable(analog_on_window_tests boot_core/analog_on_window_tests.cpp)
+target_link_libraries(analog_on_window_tests PRIVATE boot_core GTest::gtest_main)
+add_test(NAME analog_on_window_tests COMMAND analog_on_window_tests)
+
+add_executable(consent_endpoint_tests boot_core/consent_endpoint_tests.cpp)
+target_link_libraries(consent_endpoint_tests PRIVATE boot_core GTest::gtest_main)
+add_test(NAME consent_endpoint_tests COMMAND consent_endpoint_tests)
+
+add_executable(confirm_section_tests boot_core/confirm_section_tests.cpp)
+target_link_libraries(confirm_section_tests PRIVATE boot_core GTest::gtest_main)
+add_test(NAME confirm_section_tests COMMAND confirm_section_tests)
+
+add_executable(nvs_confirm_consent_tests boot_shell/nvs_confirm_consent_tests.cpp)
+target_link_libraries(nvs_confirm_consent_tests PRIVATE boot_shell_fakes GTest::gtest_main)
+add_test(NAME nvs_confirm_consent_tests COMMAND nvs_confirm_consent_tests)

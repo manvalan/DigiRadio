@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DF1D-C4B4-844D-0D32
+// uses-cert: stamp-file GOLD AB75-7B02-6D02-D159
 /// @file
 /// Start order of the boot path, in the order the boot must follow.
 
@@ -12,20 +12,21 @@ namespace boot {
 namespace {
 
 /// Collaborators the confirm cycle needs, taken from the application's.
-// uses-cert: stamp GOLD 6000-9266-B201-D21C
+// uses-cert: stamp GOLD 2FA6-48B1-474F-D712
 ConfirmSources confirmSourcesOf(const Services& services) noexcept
 {
     return ConfirmSources{services.health, services.selfTest,
-                          services.recovery.control, services.guard};
+                          services.recovery.control, services.guard,
+                          services.conditions};
 }
 
 }  // namespace
 
-// uses-cert: stamp GOLD 7D97-DC84-3ECA-C5C2
+// uses-cert: stamp GOLD 212B-EC00-1201-2754
 Application::Application(Services services) noexcept
     : services_(services),
       timeline_(kRecoveryWindow, kRecoveryHold),
-      confirm_(confirmSourcesOf(services), kStabilityWindow)
+      confirm_(confirmSourcesOf(services), kConfirmAnalogWindow)
 {
 }
 

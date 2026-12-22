@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C18F-5B5B-33E4-12FF
+// uses-cert: stamp-file GOLD C8AF-C10B-EE8A-2F75
 /// @file
 /// Syntax tokens, member names and value names of the JSON the device sends.
 #pragma once
@@ -284,6 +284,27 @@ constexpr char kJsonBtNoAnswer[] = "no_answer";
 constexpr char kJsonBtSettingsNotPersisted[] = "settings_not_persisted";
 constexpr char kJsonBtSettingsRefused[] = "settings_refused";
 constexpr char kJsonBtStopped[] = "stopped";
+
+/// Name of the health member about the confirmation of the image.
+constexpr char kJsonConfirmField[] = "confirm";
+
+/// Seconds of analog-on time matured for the confirmation.
+constexpr char kJsonConfirmWindowField[] = "confirm_window_s";
+
+/// Member with the consent to confirm the running image.
+constexpr char kJsonConfirmConsentField[] = "confirm_consent";
+
+/// Consent value while nobody has given it for the running image.
+constexpr char kJsonConsentWithheld[] = "withheld";
+
+/// Consent value once it was given for the running image.
+constexpr char kJsonConsentGranted[] = "granted";
+
+/// Error code: the consent could not be stored.
+constexpr char kErrorConsentNotStored[] = "consent_not_stored";
+
+/// Text of the error code consent_not_stored.
+constexpr char kMessageConsentNotStored[] = "consenso non salvato";
 
 /// Digits of an address, in lower case.
 constexpr char kJsonHexDigits[] = "0123456789abcdef";

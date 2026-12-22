@@ -7,7 +7,7 @@
 
 namespace analog_views {
 
-// uses-cert: stamp GOLD 42CE-85AA-2F1D-36E9
+// uses-cert: stamp GOLD B697-9693-168B-375D
 bool AnalogGateView::analogOn() const
 {
     // The gate counts in 32 bits and compares by difference, so it may wrap.
@@ -15,7 +15,7 @@ bool AnalogGateView::analogOn() const
     return gate_.mayUseAnalogPins(static_cast<std::uint32_t>(uptime));
 }
 
-// uses-cert: stamp GOLD 77F0-E959-AD86-23A3
+// uses-cert: stamp GOLD FF11-80CB-3BA3-4CCD
 std::uint32_t AnalogGateView::powerCycles() const
 {
     return gate_.powerCycles();

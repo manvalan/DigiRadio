@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D80F-BF62-778F-3BFF
+// uses-cert: stamp-file GOLD 6C85-8212-F81D-691B
 /// @file
 /// Confirm cycle: builds the snapshot, asks the policy, applies the answer.
 
@@ -10,16 +10,16 @@
 
 namespace boot {
 
-// uses-cert: stamp GOLD B0E8-47F6-2C7B-0763
+// uses-cert: stamp GOLD C28E-E656-ECB1-502C
 ConfirmCycle::ConfirmCycle(ConfirmSources sources,
-                           core::Delay<core::ms> stabilityWindow) noexcept
-    : sources_(sources), policy_(stabilityWindow)
+                           core::Delay<core::s> analogWindow) noexcept
+    : sources_(sources), policy_(analogWindow)
 {
 }
 
 /// The checks are read again once per recheck period, not at every poll: the
 /// first step always rechecks, then the period is counted from the last one.
-// uses-cert: stamp GOLD 6347-CD08-56E3-CE96
+// uses-cert: stamp GOLD 4ABA-58ED-D64B-DCAD
 void ConfirmCycle::recheckIfDue(core::Instant<core::ms> now)
 {
     if (lastRecheck_ && now - *lastRecheck_ < kRecheckPeriod) {
@@ -29,16 +29,17 @@ void ConfirmCycle::recheckIfDue(core::Instant<core::ms> now)
     lastRecheck_ = now;
 }
 
-// uses-cert: stamp GOLD BDA5-03BD-A198-468E
+// uses-cert: stamp GOLD 220F-1644-E55D-6077
 std::expected<void, BootError> ConfirmCycle::step(core::Instant<core::ms> now)
 {
+    observeAnalog(now);
     if (settled_) {
         return {};
     }
     recheckIfDue(now);
     const SelfTestReport selfTest = sources_.selfTest.report();
     const ConfirmDecision decision =
-        policy_.evaluate(snapshotAt(now), selfTest);
+        policy_.evaluate(snapshotAt(now), selfTest, evidenceAt(now));
     if (decision == ConfirmDecision::Confirm) {
         return confirm();
     }
@@ -48,7 +49,23 @@ std::expected<void, BootError> ConfirmCycle::step(core::Instant<core::ms> now)
     return {};
 }
 
-// uses-cert: stamp GOLD E3C5-BD6D-EB2C-12C5
+// uses-cert: stamp GOLD 6D4F-5DC1-03CE-3201
+ConfirmEvidence ConfirmCycle::evidenceAt(core::Instant<core::ms> now) const
+{
+    return ConfirmEvidence{sources_.conditions.window.matured(now),
+                           sources_.conditions.consent.consent()};
+}
+
+/// Read at every step, settled or not, so that the window shown by the health
+/// card never outlives the analog domain.
+// uses-cert: stamp GOLD 20A4-39DD-72EC-E538
+void ConfirmCycle::observeAnalog(core::Instant<core::ms> now)
+{
+    sources_.conditions.window.observe(sampleOf(sources_.conditions.analog),
+                                       now);
+}
+
+// uses-cert: stamp GOLD 7663-90C6-594A-2C6D
 HealthSnapshot ConfirmCycle::snapshotAt(core::Instant<core::ms> now) const
 {
     const HealthSnapshot current = sources_.health.report().snapshot;
@@ -57,7 +74,7 @@ HealthSnapshot ConfirmCycle::snapshotAt(core::Instant<core::ms> now) const
                           current.historyWrite};
 }
 
-// uses-cert: stamp GOLD 7A11-F214-08D4-FCBD
+// uses-cert: stamp GOLD 81D8-8806-7741-96AC
 std::expected<void, BootError> ConfirmCycle::confirm()
 {
     const auto outcome = sources_.control.confirmRunning();
@@ -69,7 +86,7 @@ std::expected<void, BootError> ConfirmCycle::confirm()
     return {};
 }
 
-// uses-cert: stamp GOLD 9293-8E77-BAA3-433B
+// uses-cert: stamp GOLD 6C35-AC3F-F7D4-67DA
 std::expected<void, BootError> ConfirmCycle::reject()
 {
     const auto rejected = sources_.control.rejectRunning();

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D012-012B-3900-3AD4
+// uses-cert: stamp-file GOLD 0889-1994-6605-1A3B
 /// @file
 /// Construction of the boot path groups, in dependency order, and the start
 /// of the boot once every group exists.
@@ -8,6 +8,7 @@
 #include <array>
 
 #include "boot/wifi_roam_constants.hpp"
+#include "boot_shell/nvs_namespaces.hpp"
 #include "firmware_constants.hpp"
 
 namespace firmware {
@@ -80,11 +81,11 @@ boot_shell::PeriodicPlan blePlan()
 
 /// Members the components add to the health card. The list cannot be
 /// refused: each section has its own name, not one of the card's.
-// uses-cert: stamp GOLD E67E-7B03-4DB5-7FBE
-boot::HealthSections healthSections(const Bluetooth& bluetooth)
+// uses-cert: stamp GOLD 72DE-47F4-5D9C-A1ED
+boot::HealthSections healthSections(const Foundations& base)
 {
-    const auto list =
-        std::to_array<const boot::IHealthSection*>({&bluetooth.section});
+    const auto list = std::to_array<const boot::IHealthSection*>(
+        {&base.bluetooth.section, &base.confirmation.section});
     return boot::HealthSections::create(list).value_or(
         boot::HealthSections{});
 }
@@ -132,10 +133,10 @@ Roaming::Roaming(RadioSeams& radio, boot_shell::WifiStation& station,
 
 /// The web side reads the health through the bridge, bound later by the
 /// supervision that builds the health source.
-// uses-cert: stamp GOLD 2A91-4CE7-A647-283C
+// uses-cert: stamp GOLD BE4F-F450-2923-1EDB
 Web::Web(Foundations& base, RadioSeams& radio)
     : healthEndpoint(bridge, boot::BuildInfo{kFirmwareName},
-                     healthSections(base.bluetooth)),
+                     healthSections(base)),
       recoveryEndpoint(base.persistence.table, base.persistence.control),
       upload(base.persistence.table, base.roaming.update,
              base.persistence.control),
@@ -143,7 +144,7 @@ Web::Web(Foundations& base, RadioSeams& radio)
              boot_shell::ServerEndpoints{
                  healthEndpoint, recoveryEndpoint, upload,
                  base.maintenance.passwordEndpoint,
-                 ble_maint::kBlePasswordPath})
+                 ble_maint::kBlePasswordPath, base.confirmation.endpoint})
 {
 }
 
@@ -159,8 +160,8 @@ Diagnostics::Diagnostics(StorageSeams& storage, Persistence& persistence,
 
 /// The health source is bound to the bridge of the web side, so that the
 /// health route answers from the same source the confirm policy reads.
-// uses-cert: stamp GOLD ED44-9A1A-08DD-4906
-Supervision::Supervision(SupervisionParts parts)
+// uses-cert: stamp GOLD 74D3-3F5B-BB82-646A
+Supervision::Supervision(SupervisionParts parts, Confirmation& confirmation)
     : image(parts.storage.ota),
       health(liveSources(parts),
              recordSources(parts, image)),
@@ -170,7 +171,9 @@ Supervision::Supervision(SupervisionParts parts)
                                  parts.persistence.table,
                                  parts.persistence.control},
           networkServices(parts),
-          health, parts.diagnostics.checks}),
+          health, parts.diagnostics.checks,
+          boot::ConfirmConditions{confirmation.analog, confirmation.window,
+                                  confirmation.consent}}),
       run(),
       confirm(parts.link.tasks,
               boot_shell::ConfirmTaskParts{
@@ -222,13 +225,26 @@ Maintenance::Maintenance(StorageSeams& storage, Persistence& persistence,
 {
 }
 
+/// The consent is kept with the other preferences of the platform; the route
+/// and the health member read it.
+// uses-cert: stamp GOLD E6F6-8C2C-8F7F-AA4B
+Confirmation::Confirmation(StorageSeams& storage,
+                           const core::IMonotonicClock& clock)
+    : blobs(storage.nvs, boot_shell::kPlatformNamespace),
+      consent(storage.app, blobs),
+      section(window, consent, clock),
+      endpoint(consent)
+{
+}
+
 /// The groups every other group stands on, in dependency order.
-// uses-cert: stamp GOLD D32A-49B0-EE9A-F0C0
+// uses-cert: stamp GOLD 8DCD-7D00-B61D-B5F9
 Foundations::Foundations(Seams& seams)
     : persistence(seams.storage, seams.radio),
       link(seams.radio, seams.time),
       roaming(seams.radio, link.station, persistence.sink),
-      maintenance(seams.storage, persistence, link.clock)
+      maintenance(seams.storage, persistence, link.clock),
+      confirmation(seams.storage, link.clock)
 {
 }
 
@@ -257,14 +273,15 @@ BleSide::BleSide(const BleSideParts& parts)
 }
 
 /// Builds the groups in the order they depend on each other.
-// uses-cert: stamp GOLD 077F-973B-2AEF-59B0
+// uses-cert: stamp GOLD C17F-7D2C-2EB8-12F7
 Board::Board()
     : base(seams),
       web(base, seams.radio),
       diagnostics(seams.storage, base.persistence, base.link),
       supervision(SupervisionParts{seams.storage, base.persistence, base.link,
                                    web, diagnostics, base.roaming,
-                                   base.maintenance}),
+                                   base.maintenance},
+                  base.confirmation),
       ble(BleSideParts{base.maintenance, base.bluetooth, web, base.link,
                      supervision})
 {
@@ -281,10 +298,11 @@ void initStorage(StorageSeams& storage)
 /// Runs the start order, then reads the slots once, runs the boot checks and
 /// starts the Wi-Fi, BLE and confirm tasks. They start only when the boot
 /// continued in this image.
-// uses-cert: stamp GOLD E2EA-690A-392F-1586
+// uses-cert: stamp GOLD 39B9-132E-1C4A-3CEC
 void runBoot(Board& board)
 {
     initStorage(board.seams.storage);
+    board.base.confirmation.consent.load();
     const auto outcome = board.supervision.app.startOrder();
     if (!outcome || *outcome == boot::StartOutcome::SafeRequested) {
         return;

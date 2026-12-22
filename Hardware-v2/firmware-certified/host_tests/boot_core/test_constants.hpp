@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E1DA-5C58-6D03-6E6E
+// uses-cert: stamp-file GOLD 691B-5838-96E1-AED0
 /// @file
 /// Constants used only by the host tests of the boot core.
 #pragma once
@@ -46,5 +46,22 @@ constexpr std::size_t kRecheckedPeriods = 3;
 
 /// Delay the Architect set before a board with no way in leaves for safe.
 constexpr core::Delay<core::ms> kExpectedNoCredentialsDelay{120000};
+
+/// Seconds of the confirm window, one second short of it, and the instant at
+/// which the analog domain goes off in the restart test.
+constexpr core::Delay<core::s> kOneHour{3600};
+constexpr core::Delay<core::ms> kOneHourMs{3600000};
+constexpr core::Delay<core::ms> kJustUnderOneHourMs{3599000};
+constexpr core::Delay<core::ms> kAnalogDropMs{3000000};
+constexpr core::Delay<core::ms> kAnalogBackMs{3001000};
+
+/// Instant at which a count restarted at kAnalogBackMs completes its hour.
+constexpr core::Delay<core::ms> kRestartedHourMs{6601000};
+
+/// Time the safe image has to be placed on the flash.
+constexpr core::Delay<core::ms> kTenMinutesMs{600000};
+
+/// Hours a board without consent or with a failed check is left running.
+constexpr std::int64_t kManyHours = 5;
 
 }  // namespace boot_test

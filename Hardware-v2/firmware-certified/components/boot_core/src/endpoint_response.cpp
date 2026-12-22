@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9E0E-AF86-703B-3694
+// uses-cert: stamp-file GOLD 7816-0850-CB4A-52D1
 /// @file
 /// Status, error codes and texts of the boot endpoint answers.
 
@@ -39,6 +39,8 @@ constexpr auto kFailureTexts = std::to_array<FailureText>({
      kMessageActivationFailed},
     {HttpStatus::BadRequest, kErrorBodyIncomplete, kMessageBodyIncomplete},
     {HttpStatus::BadRequest, kErrorBodyOverrun, kMessageBodyOverrun},
+    {HttpStatus::InternalError, kErrorConsentNotStored,
+     kMessageConsentNotStored},
 });
 
 }  // namespace

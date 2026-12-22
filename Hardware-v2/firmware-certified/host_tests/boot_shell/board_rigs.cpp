@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 24A9-C6BD-FCAC-8752
+// uses-cert: stamp-file GOLD E975-6E2C-8AEF-4670
 /// @file
 /// Construction of the test rigs: each one wires its members in order.
 
@@ -11,13 +11,14 @@
 namespace boot_shell_test {
 
 /// The upload path writes through the sink and boots through the control.
-// uses-cert: stamp GOLD 52FB-4462-4BD9-602E
+// uses-cert: stamp GOLD 5CC5-DD6B-90BF-A7B3
 ServerRig::ServerRig(boot_shell::IEspOtaApi& ota, boot::ISlotTable& table)
     : sink(ota, table),
       upload(table, sink, control),
       server(http, boot_shell::ServerEndpoints{
                   routes.health, routes.recovery, upload,
-                  routes.maintenance, kMaintenancePath})
+                  routes.maintenance, kMaintenancePath,
+                  routes.consent})
 {
 }
 
@@ -38,7 +39,7 @@ NetworkRig::NetworkRig(fakes::CallLog& log)
 }
 
 /// The application over the fakes, the guard and the real server control.
-// uses-cert: stamp GOLD 6031-3A42-11A4-23B5
+// uses-cert: stamp GOLD 22EE-44EE-FB26-56C1
 AppRig::AppRig(AppWiring wiring)
     : button(wiring.records.log, boot::ButtonLevel::Released),
       recoveryDelay(wiring.records.log),
@@ -51,8 +52,11 @@ AppRig::AppRig(AppWiring wiring)
                                 network.wifi, network.listener,
                                 network.presence, network.stackStatus},
           health,
-          wiring.selfTest})
+          wiring.selfTest,
+          conditions.conditions()})
 {
+    conditions.analog.powerOn();
+    static_cast<void>(conditions.consent.grant());
 }
 
 }  // namespace boot_shell_test

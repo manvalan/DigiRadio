@@ -1,7 +1,8 @@
-// uses-cert: stamp-file GOLD D484-49A7-1A96-22F6
+// uses-cert: stamp-file GOLD 389B-B42A-86F0-74EA
 /// @file
-/// Host tests of the confirm cycle: it confirms only after the stability
-/// window with every check passed, and rejects at once on a fault.
+/// Host tests of the confirm cycle: it confirms only after one hour with the
+/// analog domain on, every check passed and the consent given; it rejects at
+/// once on a fault.
 
 #include <cstddef>
 #include <cstdint>
@@ -41,9 +42,16 @@ boot::HealthReport healthAt(core::Delay<core::ms> uptime)
 }  // namespace
 
 /// Fixture with every source of the cycle, and a healthy board.
-// uses-cert: stamp GOLD C9FB-98B3-DB55-2D91
+// uses-cert: stamp GOLD C8D2-4335-F303-2023
 class ConfirmCycleTest : public ::testing::Test {
 protected:
+    /// The analog domain is on since the boot and the consent is given.
+    // uses-cert: stamp GOLD D6AB-E0D6-B9B1-279E
+    ConfirmCycleTest()
+    {
+        conditions_.arrange(at(core::Delay<core::ms>{0}));
+    }
+
     /// Sets the health the sources report, at the given uptime.
     // uses-cert: stamp GOLD 314E-7B16-AA1B-1C16
     void setHealthy(core::Delay<core::ms> uptime)
@@ -87,147 +95,151 @@ protected:
     fakes::FakeHealthSource health_;
     fakes::FakeSelfTestSource selfTest_;
     fakes::FakeBootControl control_{log_};
-    fakes::FakeResetHistory history_{log_};
-    boot::BootLoopGuard guard_{history_, boot::kMaxAbnormalResets};
+    fakes::FakeGuarding guarding_{log_};
+    fakes::FakeConfirmation conditions_;
     std::optional<boot::ConfirmCycle> cycle_{
         std::in_place,
-        boot::ConfirmSources{health_, selfTest_, control_, guard_},
-        boot::kStabilityWindow};
+        boot::ConfirmSources{health_, selfTest_, control_, guarding_.guard,
+                             conditions_.conditions()},
+        boot::kConfirmAnalogWindow};
 };
 
 /// Before the stability window nothing is confirmed or rejected.
-// uses-cert: stamp GOLD 1BBC-853F-64C9-98F3
+// uses-cert: stamp GOLD E888-5BAC-6378-37E1
 TEST_F(ConfirmCycleTest, BeforeTheWindowNothingHappens)
 {
-    setHealthy(boot::kStabilityWindow - core::Delay<core::ms>{1});
+    setHealthy(boot_test::kJustUnderOneHourMs);
     selfTest_.setReport(fixtures::passedReport());
-    stepAt(boot::kStabilityWindow - core::Delay<core::ms>{1});
+    stepAt(boot_test::kJustUnderOneHourMs);
     EXPECT_TRUE(log_.calls().empty());
 }
 
 /// At the window, with every check passed and the board healthy, the image
 /// is confirmed and the guard counter is cleared.
-// uses-cert: stamp GOLD 96CD-8E94-69F6-04AB
+// uses-cert: stamp GOLD 300E-E77C-9EFB-CBE1
 TEST_F(ConfirmCycleTest, HealthyBoardIsConfirmedAtTheWindow)
 {
-    setHealthy(boot::kStabilityWindow);
+    setHealthy(boot_test::kOneHourMs);
     selfTest_.setReport(fixtures::passedReport());
-    history_.setAbnormalCount(2);
-    stepAt(boot::kStabilityWindow);
+    guarding_.history.setAbnormalCount(2);
+    stepAt(boot_test::kOneHourMs);
     EXPECT_EQ(log_.countOf("control.confirm"), 1U);
-    EXPECT_EQ(history_.abnormalCount().value(), 0U);
+    EXPECT_EQ(guarding_.history.abnormalCount().value(), 0U);
 }
 
-/// A window shorter than the approved one is raised to it: the legacy
-/// two-minute window confirms nothing.
-// uses-cert: stamp GOLD 836C-7C74-3076-5516
-TEST_F(ConfirmCycleTest, LegacyWindowIsRaisedToTheApprovedOne)
+/// A window shorter than the approved one is raised to it.
+// uses-cert: stamp GOLD 6A19-73A2-FC29-D7B6
+TEST_F(ConfirmCycleTest, AShorterWindowIsRaisedToTheApprovedOne)
 {
-    setHealthy(boot_test::kLegacyStabilityWindow);
+    cycle_.emplace(
+        boot::ConfirmSources{health_, selfTest_, control_, guarding_.guard,
+                             conditions_.conditions()},
+        core::Delay<core::s>{1});
+    setHealthy(boot_test::kJustUnderOneHourMs);
     selfTest_.setReport(fixtures::passedReport());
-    stepAt(boot_test::kLegacyStabilityWindow);
+    stepAt(boot_test::kJustUnderOneHourMs);
     EXPECT_EQ(log_.countOf("control.confirm"), 0U);
 }
 
 /// Without Wi-Fi the image is never confirmed, however long it runs.
-// uses-cert: stamp GOLD A580-DA79-C2E3-251F
+// uses-cert: stamp GOLD 9093-F736-3DA1-D53C
 TEST_F(ConfirmCycleTest, WithoutWifiNothingIsConfirmed)
 {
-    setWifiDown(boot::kStabilityWindow);
+    setWifiDown(boot_test::kOneHourMs);
     selfTest_.setReport(fixtures::passedReport());
-    stepAt(boot::kStabilityWindow);
+    stepAt(boot_test::kOneHourMs);
     EXPECT_EQ(log_.countOf("control.confirm"), 0U);
     EXPECT_EQ(log_.countOf("control.reject"), 0U);
 }
 
 /// A check that is not passed at the window blocks the confirmation: a
 /// failed check rejects the image, a check that did not run waits.
-// uses-cert: stamp GOLD D1D8-A34A-EB4E-3CE1
+// uses-cert: stamp GOLD C09A-ADCE-94EB-F7A7
 TEST_F(ConfirmCycleTest, EveryCheckMustPassBeforeConfirmation)
 {
     for (const auto check : fixtures::kAllChecks) {
         boot::SelfTestReport report = fixtures::passedReport();
         report.record(check, boot::CheckResult::NotRun);
         selfTest_.setReport(report);
-        setHealthy(boot::kStabilityWindow);
-        stepAt(boot::kStabilityWindow);
+        setHealthy(boot_test::kOneHourMs);
+        stepAt(boot_test::kOneHourMs);
     }
     EXPECT_EQ(log_.countOf("control.confirm"), 0U);
     EXPECT_EQ(log_.countOf("control.reject"), 0U);
 }
 
 /// A failed check rejects the image at once, even before the window.
-// uses-cert: stamp GOLD F789-A63E-B7FF-9A0E
+// uses-cert: stamp GOLD CE30-CF69-8153-0A96
 TEST_F(ConfirmCycleTest, FailedCheckRejectsAtOnce)
 {
     boot::SelfTestReport report = fixtures::passedReport();
     report.record(boot::CheckId::Wifi, boot::CheckResult::Failed);
     selfTest_.setReport(report);
-    setHealthy(boot::kStabilityWindow - core::Delay<core::ms>{1});
-    stepAt(boot::kStabilityWindow - core::Delay<core::ms>{1});
+    setHealthy(boot_test::kJustUnderOneHourMs);
+    stepAt(boot_test::kJustUnderOneHourMs);
     EXPECT_EQ(log_.countOf("control.reject"), 1U);
     EXPECT_EQ(log_.countOf("control.confirm"), 0U);
 }
 
 /// A stuck task rejects the image.
-// uses-cert: stamp GOLD E848-2AF2-215D-2F70
+// uses-cert: stamp GOLD 9B87-16F4-A9AF-B74C
 TEST_F(ConfirmCycleTest, StuckTaskRejectsTheImage)
 {
     selfTest_.setReport(fixtures::passedReport());
-    setTaskStuck(boot::kStabilityWindow);
-    stepAt(boot::kStabilityWindow);
+    setTaskStuck(boot_test::kOneHourMs);
+    stepAt(boot_test::kOneHourMs);
     EXPECT_EQ(log_.countOf("control.reject"), 1U);
     EXPECT_EQ(log_.countOf("control.confirm"), 0U);
 }
 
 /// Once rejected, the cycle does not reject the same image again.
-// uses-cert: stamp GOLD E9B8-A854-BBB7-6D1E
+// uses-cert: stamp GOLD 37F2-DB6B-9A2F-1128
 TEST_F(ConfirmCycleTest, RejectIsSentOnlyOnce)
 {
     selfTest_.setReport(fixtures::passedReport());
-    setTaskStuck(boot::kStabilityWindow);
-    stepAt(boot::kStabilityWindow);
-    stepAt(boot::kStabilityWindow + core::Delay<core::ms>{1});
+    setTaskStuck(boot_test::kOneHourMs);
+    stepAt(boot_test::kOneHourMs);
+    stepAt(boot_test::kOneHourMs + core::Delay<core::ms>{1});
     EXPECT_EQ(log_.countOf("control.reject"), 1U);
 }
 
 /// Once confirmed, the cycle does not confirm the image again.
-// uses-cert: stamp GOLD 8440-3C20-A9E6-0850
+// uses-cert: stamp GOLD E7FD-7065-875A-AB32
 TEST_F(ConfirmCycleTest, ConfirmIsSentOnlyOnce)
 {
     selfTest_.setReport(fixtures::passedReport());
-    setHealthy(boot::kStabilityWindow);
-    stepAt(boot::kStabilityWindow);
-    stepAt(boot::kStabilityWindow + core::Delay<core::ms>{1});
+    setHealthy(boot_test::kOneHourMs);
+    stepAt(boot_test::kOneHourMs);
+    stepAt(boot_test::kOneHourMs + core::Delay<core::ms>{1});
     EXPECT_EQ(log_.countOf("control.confirm"), 1U);
 }
 
 /// A failed confirmation keeps the counter and is retried on the next step.
-// uses-cert: stamp GOLD 436B-5CAF-9AE5-F122
+// uses-cert: stamp GOLD C6B3-C914-1435-CE14
 TEST_F(ConfirmCycleTest, FailedConfirmIsRetriedAndKeepsTheCounter)
 {
     selfTest_.setReport(fixtures::passedReport());
-    setHealthy(boot::kStabilityWindow);
-    history_.setAbnormalCount(2);
+    setHealthy(boot_test::kOneHourMs);
+    guarding_.history.setAbnormalCount(2);
     control_.failConfirm();
-    const auto first = cycle().step(at(boot::kStabilityWindow));
+    const auto first = cycle().step(at(boot_test::kOneHourMs));
     EXPECT_FALSE(first.has_value());
-    EXPECT_EQ(history_.abnormalCount().value(), 2U);
-    stepAt(boot::kStabilityWindow + core::Delay<core::ms>{1});
+    EXPECT_EQ(guarding_.history.abnormalCount().value(), 2U);
+    stepAt(boot_test::kOneHourMs + core::Delay<core::ms>{1});
     EXPECT_EQ(log_.countOf("control.confirm"), 2U);
 }
 
 /// A failed rejection is reported and retried on the next step.
-// uses-cert: stamp GOLD 6BA2-75D2-A2E0-08AE
+// uses-cert: stamp GOLD EC20-8EB6-31E6-D0B4
 TEST_F(ConfirmCycleTest, FailedRejectIsReportedAndRetried)
 {
     boot::SelfTestReport report = fixtures::passedReport();
     report.record(boot::CheckId::Nvs, boot::CheckResult::Failed);
     selfTest_.setReport(report);
-    setHealthy(boot::kStabilityWindow);
+    setHealthy(boot_test::kOneHourMs);
     control_.failReject();
-    EXPECT_FALSE(cycle().step(at(boot::kStabilityWindow)).has_value());
-    stepAt(boot::kStabilityWindow + core::Delay<core::ms>{1});
+    EXPECT_FALSE(cycle().step(at(boot_test::kOneHourMs)).has_value());
+    stepAt(boot_test::kOneHourMs + core::Delay<core::ms>{1});
     EXPECT_EQ(log_.countOf("control.reject"), 2U);
 }
 
@@ -244,4 +256,122 @@ TEST_F(ConfirmCycleTest, TheChecksAreRecheckedOncePerRecheckPeriod)
         stepAt(now);
     }
     EXPECT_EQ(selfTest_.rechecks(), boot_test::kRecheckedPeriods);
+}
+
+/// Fixture of the three conditions: a healthy board with nothing given yet.
+// uses-cert: stamp GOLD 52B8-2962-D524-718C
+class ThreeConditionsTest : public ::testing::Test {
+protected:
+    /// Every check passed and the board healthy.
+    // uses-cert: stamp GOLD 48F2-DA68-4203-1A37
+    ThreeConditionsTest()
+    {
+        health_.setReport(healthAt(core::Delay<core::ms>{0}));
+        selfTest_.setReport(fixtures::passedReport());
+    }
+
+    /// Runs one step per confirm poll from the first instant up to the last.
+    // uses-cert: stamp GOLD 46C3-81EE-0E37-F03B
+    void runBetween(core::Delay<core::ms> first, core::Delay<core::ms> last)
+    {
+        for (auto now = first; now <= last; now = now + boot::kConfirmPoll) {
+            static_cast<void>(cycle_.step(at(now)));
+        }
+    }
+
+    /// Confirmations the control received.
+    // uses-cert: stamp GOLD C007-AA8A-87A1-C7B4
+    [[nodiscard]] std::size_t confirmations() const
+    {
+        return log_.countOf("control.confirm");
+    }
+
+    fakes::CallLog log_;
+    fakes::FakeHealthSource health_;
+    fakes::FakeSelfTestSource selfTest_;
+    fakes::FakeBootControl control_{log_};
+    fakes::FakeGuarding guarding_{log_};
+    fakes::FakeConfirmation conditions_;
+    boot::ConfirmCycle cycle_{
+        boot::ConfirmSources{health_, selfTest_, control_, guarding_.guard,
+                             conditions_.conditions()},
+        boot::kConfirmAnalogWindow};
+};
+
+/// Everything green for hours, without consent: never confirmed.
+// uses-cert: stamp GOLD A62E-84C6-7D40-5E67
+TEST_F(ThreeConditionsTest, WithoutConsentNothingIsEverConfirmed)
+{
+    conditions_.analog.powerOn();
+    runBetween(core::Delay<core::ms>{0},
+               boot_test::kOneHourMs * boot_test::kManyHours);
+    EXPECT_EQ(confirmations(), 0U);
+    EXPECT_EQ(log_.countOf("control.reject"), 0U);
+}
+
+/// Consent and the hour, with one check not passed: never confirmed.
+// uses-cert: stamp GOLD 8E5A-9AB3-B13B-60FC
+TEST_F(ThreeConditionsTest, AFailedCheckIsNeverConfirmed)
+{
+    boot::SelfTestReport report = fixtures::passedReport();
+    report.record(boot::CheckId::Wifi, boot::CheckResult::Failed);
+    selfTest_.setReport(report);
+    conditions_.analog.powerOn();
+    static_cast<void>(conditions_.consent.grant());
+    runBetween(core::Delay<core::ms>{0},
+               boot_test::kOneHourMs * boot_test::kManyHours);
+    EXPECT_EQ(confirmations(), 0U);
+}
+
+/// Consent without the analog domain ever on: never confirmed.
+// uses-cert: stamp GOLD 4519-4607-A847-1BB2
+TEST_F(ThreeConditionsTest, WithoutAnalogNothingIsConfirmed)
+{
+    static_cast<void>(conditions_.consent.grant());
+    runBetween(core::Delay<core::ms>{0},
+               boot_test::kOneHourMs * boot_test::kManyHours);
+    EXPECT_EQ(confirmations(), 0U);
+}
+
+/// One second short of the hour is not enough; the hour is, once.
+// uses-cert: stamp GOLD 6AF6-91D2-CD59-1636
+TEST_F(ThreeConditionsTest, TheHourWithConsentAndChecksConfirmsOnce)
+{
+    conditions_.analog.powerOn();
+    static_cast<void>(conditions_.consent.grant());
+    runBetween(core::Delay<core::ms>{0}, boot_test::kJustUnderOneHourMs);
+    EXPECT_EQ(confirmations(), 0U);
+    runBetween(boot_test::kOneHourMs,
+               boot_test::kOneHourMs * boot_test::kManyHours);
+    EXPECT_EQ(confirmations(), 1U);
+}
+
+/// Going off at 3000 s starts the hour again when the domain returns.
+// uses-cert: stamp GOLD DE54-6317-2F5A-C438
+TEST_F(ThreeConditionsTest, GoingOffStartsTheHourAgain)
+{
+    conditions_.analog.powerOn();
+    static_cast<void>(conditions_.consent.grant());
+    runBetween(core::Delay<core::ms>{0},
+               boot_test::kAnalogDropMs - boot::kConfirmPoll);
+    conditions_.analog.powerOff();
+    runBetween(boot_test::kAnalogDropMs, boot_test::kAnalogDropMs);
+    conditions_.analog.powerOn();
+    runBetween(boot_test::kAnalogBackMs,
+               boot_test::kRestartedHourMs - boot::kConfirmPoll);
+    EXPECT_EQ(confirmations(), 0U);
+    runBetween(boot_test::kRestartedHourMs, boot_test::kRestartedHourMs);
+    EXPECT_EQ(confirmations(), 1U);
+}
+
+/// The hour completed without consent waits; the consent then confirms.
+// uses-cert: stamp GOLD C3BB-6DB0-BF69-ED50
+TEST_F(ThreeConditionsTest, ALateConsentConfirmsAMatureImage)
+{
+    conditions_.analog.powerOn();
+    runBetween(core::Delay<core::ms>{0}, boot_test::kOneHourMs);
+    EXPECT_EQ(confirmations(), 0U);
+    static_cast<void>(conditions_.consent.grant());
+    runBetween(boot_test::kOneHourMs, boot_test::kOneHourMs);
+    EXPECT_EQ(confirmations(), 1U);
 }

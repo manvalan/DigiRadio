@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 692A-6C88-50B5-CF86
+// uses-cert: stamp-file GOLD 139B-B22A-A5EE-78EA
 /// @file
 /// In-memory fakes of the sinks, readers, controls and sources of the boot
 /// path, shared by the host tests.
@@ -12,7 +12,10 @@
 #include <string>
 #include <vector>
 
+#include "boot/analog_view.hpp"
 #include "boot/byte_size.hpp"
+#include "boot/confirm_cycle.hpp"
+#include "boot/confirm_consent.hpp"
 #include "boot/network_stack.hpp"
 #include "boot/body_reader.hpp"
 #include "boot/boot_control.hpp"
@@ -270,6 +273,109 @@ public:
 
 private:
     boot::HealthReport report_{};
+};
+
+/// Analog view that the test switches on and off.
+// uses-cert: stamp GOLD DE0B-9ECF-1E39-6557
+class FakeAnalogView : public boot::IAnalogView {
+public:
+    /// Switches the domain on, counting the power-on.
+    // uses-cert: stamp GOLD 331B-16F7-3B84-09C3
+    void powerOn() noexcept
+    {
+        cycles_ += on_ ? 0 : 1;
+        on_ = true;
+    }
+
+    /// Switches the domain off.
+    // uses-cert: stamp GOLD 26D2-D8D6-5CC3-260B
+    void powerOff() noexcept { on_ = false; }
+
+    /// The state last set.
+    // uses-cert: stamp GOLD 163A-E7DB-1E8B-1128
+    [[nodiscard]] bool analogOn() const override { return on_; }
+
+    /// Power-ons so far.
+    // uses-cert: stamp GOLD 005D-3C6E-E262-37FE
+    [[nodiscard]] std::uint32_t powerCycles() const override
+    {
+        return cycles_;
+    }
+
+private:
+    bool on_ = false;
+    std::uint32_t cycles_ = 0;
+};
+
+/// Consent kept in memory, which can refuse to store it.
+// uses-cert: stamp GOLD 3B22-B9C6-9F7E-9AF4
+class FakeConfirmConsent : public boot::IConfirmConsent {
+public:
+    /// Makes grant() fail.
+    // uses-cert: stamp GOLD 270A-C80C-86EB-051E
+    void failGrant() noexcept { failing_ = true; }
+
+    /// Consent as last given.
+    // uses-cert: stamp GOLD 06B6-570D-2C2A-2EB3
+    [[nodiscard]] boot::ConfirmConsent consent() const override
+    {
+        return consent_;
+    }
+
+    /// Gives the consent, unless set to fail.
+    // uses-cert: stamp GOLD D834-B8A0-727B-2623
+    std::expected<void, boot::ConsentError> grant() override
+    {
+        if (failing_) {
+            return std::unexpected(boot::ConsentError::StoreFailed);
+        }
+        consent_ = boot::ConfirmConsent::Granted;
+        return {};
+    }
+
+private:
+    boot::ConfirmConsent consent_ = boot::ConfirmConsent::Withheld;
+    bool failing_ = false;
+};
+
+/// The analog view, the window and the consent of one board.
+// uses-cert: stamp GOLD 1215-8BC5-D468-BFE6
+struct FakeConfirmation {
+    /// Conditions as the confirm cycle takes them.
+    // uses-cert: stamp GOLD EE03-7470-5826-9F20
+    [[nodiscard]] boot::ConfirmConditions conditions() noexcept
+    {
+        return boot::ConfirmConditions{analog, window, consent};
+    }
+
+    /// Powers the domain on at the instant and gives the consent.
+    // uses-cert: stamp GOLD 1BD1-2061-C342-23AC
+    void arrange(core::Instant<core::ms> now)
+    {
+        analog.powerOn();
+        static_cast<void>(consent.grant());
+        window.observe(boot::sampleOf(analog), now);
+    }
+
+    /// Switchable view of the analog domain.
+    FakeAnalogView analog;
+    /// Real window that counts the analog-on time.
+    boot::AnalogOnWindow window;
+    /// Consent in memory.
+    FakeConfirmConsent consent;
+};
+
+/// Reset history in memory and the real guard over it.
+// uses-cert: stamp GOLD A3AB-CD19-37AD-287E
+struct FakeGuarding {
+    /// Guard over a history that writes to the log.
+    // uses-cert: stamp GOLD C4E5-84B1-3903-0515
+    explicit FakeGuarding(CallLog& log) : history(log) {}
+
+    /// Fake reset history.
+    FakeResetHistory history;
+    /// Real guard over it.
+    boot::BootLoopGuard guard{history, boot::kMaxAbnormalResets};
 };
 
 /// Self-test source that returns a fixed report, set by the test.

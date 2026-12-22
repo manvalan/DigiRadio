@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E266-BC90-90B4-BEB5
+// uses-cert: stamp-file GOLD CA5E-5082-E11B-3613
 /// @file
 /// Start order of the boot path: wiring of the collaborators, no decisions
 /// of its own beyond the order in which they are asked.
@@ -62,7 +62,7 @@ struct NetworkServices {
 };
 
 /// Every collaborator of the boot path, passed as one object.
-// uses-cert: stamp GOLD 7F5D-4053-718E-12F0
+// uses-cert: stamp GOLD AA17-4E9D-C02E-783B
 struct Services {
     /// Guard that counts abnormal resets and decides the safe image.
     BootLoopGuard& guard;
@@ -74,12 +74,14 @@ struct Services {
     IHealthSource& health;
     /// Read-only self-test checks.
     ISelfTestSource& selfTest;
+    /// Analog window and consent of the confirmation.
+    ConfirmConditions conditions;
 };
 
 /// Runs the start order: record the boot, sample the recovery button, apply
 /// the guard, start the stack, connect, serve. Confirmation runs later, through
 /// confirmTick().
-// uses-cert: stamp GOLD 8905-C553-E3E3-C312
+// uses-cert: stamp GOLD 331B-EB17-3070-7630
 class Application {
 public:
     /// Wires the application to its services.

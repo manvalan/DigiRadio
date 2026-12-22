@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 92FB-3F14-FB5A-DC0E
+// uses-cert: stamp-file GOLD A768-9721-A286-041D
 /// @file
 /// Host tests of the confirm task: it starts one task, beats, checks and asks
 /// the application at each period, and never confirms before the window.
@@ -37,10 +37,14 @@ using test_time::at;
 /// A duration of the tests.
 using Delay = core::Delay<core::ms>;
 
-/// Periods that reach the minimum window: the last tick before it.
+/// Periods that reach the confirm window: the last tick before it.
 constexpr std::size_t kPeriodsBeforeWindow =
-    boot::kMinimumStabilityWindow.value() /
+    core::convertTo<core::ms>(boot::kConfirmAnalogWindow).value() /
     boot::kConfirmPoll.value();
+
+/// Periods that stay inside the grace time of the safe slot.
+constexpr std::size_t kPeriodsInsideGrace =
+    boot::kSafeSlotGrace.value() / boot::kConfirmPoll.value();
 
 /// A supervised task that is not the confirm task, for the stuck case.
 constexpr auto kOtherTask = static_cast<boot::TaskId>(2);
@@ -301,11 +305,11 @@ TEST_F(ConfirmTaskFixture, WhenTheLoopEndsTheTaskParksItself)
 
 /// Without a safe image the safe-slot check waits inside the window, so the
 /// image is neither rejected nor confirmed there.
-// uses-cert: stamp GOLD 9CF2-33CD-2151-9898
+// uses-cert: stamp GOLD 9E81-4465-A8DD-261B
 TEST_F(ConfirmTaskFixture, AMissingSafeImageWaitsInsideTheWindow)
 {
     arrangeBoardWithoutSafeSlot();
-    const auto run = untilPeriods(kPeriodsBeforeWindow);
+    const auto run = untilPeriods(kPeriodsInsideGrace);
     boot_shell::ConfirmTask task(tasks_, partsWith(run));
     startTask(task);
     task.runPeriods();
@@ -329,14 +333,14 @@ TEST_F(ConfirmTaskFixture, AMissingSafeImageIsRejectedAtTheWindow)
 
 /// A Wi-Fi link that joins after the start turns its NotRun into Passed on a
 /// later period, so the mature image is confirmed at the window.
-// uses-cert: stamp GOLD 95D2-10A2-0838-D516
+// uses-cert: stamp GOLD BA7D-46E4-81F6-5161
 TEST_F(ConfirmTaskFixture, AWifiLinkThatJoinsLaterIsConfirmedAtTheWindow)
 {
     arrangeHealthyBoard();
     runtime_.station.linkDown();
     JoiningDelay joining{runtime_.clock, runtime_.station,
                          Delay{
-                             boot::kMinimumStabilityWindow.value() / 2}};
+                             boot::kSafeSlotGrace.value() / 2}};
     const auto run = untilPeriods(kPeriodsBeforeWindow + 1);
     boot_shell::ConfirmTaskParts parts{
         app_.application, runtime_.monitor, runtime_.clock, joining, run};

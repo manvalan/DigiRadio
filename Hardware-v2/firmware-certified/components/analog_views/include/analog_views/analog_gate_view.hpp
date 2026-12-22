@@ -1,8 +1,9 @@
-// uses-cert: stamp-file GOLD 2173-DFEB-0622-BFFE
+// uses-cert: stamp-file GOLD 72F6-0107-6BCF-B136
 /// @file
 /// The analog gate as the other chapters see it.
 #pragma once
 
+#include "boot/analog_view.hpp"
 #include "core/monotonic_clock.hpp"
 #include "dsp/analog_power.hpp"
 #include "platform/analog_gate.hpp"
@@ -10,13 +11,14 @@
 
 namespace analog_views {
 
-/// Answers the analog ports of the services and of the DSP from the gate, so
-/// that there is one rule: on means that the pins may be used now. Off while
-/// the domain settles and from the moment a shutdown withdraws the pins. It
-/// switches nothing.
-// uses-cert: stamp GOLD 7853-8A36-ED4B-690C
+/// Answers the analog ports of the services, of the DSP and of the boot
+/// confirmation from the gate, so that there is one rule: on means that the
+/// pins may be used now. Off while the domain settles and from the moment a
+/// shutdown withdraws the pins. It switches nothing.
+// uses-cert: stamp GOLD C49F-A7FC-981A-81D3
 class AnalogGateView final : public svc::IAnalogStatus,
-                             public dsp::IAnalogPower {
+                             public dsp::IAnalogPower,
+                             public boot::IAnalogView {
 public:
     /// Both must outlive the view.
     // uses-cert: stamp GOLD 117E-84A5-A0BE-BD1E
