@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2DD1-045F-EB9B-0238
+// uses-cert: stamp-file GOLD 4E1F-8F57-A83E-8D8C
 /// @file
 /// A RadioService over a programmed band, and the turns of a scan.
 #pragma once
@@ -14,11 +14,15 @@
 namespace radio_test {
 
 /// The service with its chip on the fake band.
-// uses-cert: stamp GOLD 542C-1697-5357-4132
+// uses-cert: stamp GOLD 60DC-80D5-DBF9-9F1C
 struct ScanServiceRig {
     /// A rig whose tunes and seeks see the band.
-    // uses-cert: stamp GOLD BCDB-D475-13CC-90CC
-    ScanServiceRig() { base.chip.replies().useBand(band); }
+    // uses-cert: stamp GOLD E5E8-5167-9AB5-D4D4
+    ScanServiceRig()
+    {
+        base.chip.replies().useBand(band);
+        base.seams.scans.identity.useBand(band);
+    }
 
     /// Fakes and service.
     ServiceRig base;

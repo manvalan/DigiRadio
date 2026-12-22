@@ -19,6 +19,7 @@ idf_component_register(
          "src/radio_operations.cpp"
          "src/found_fm.cpp" "src/seek_job.cpp"
          "src/adjacent_merge.cpp" "src/fm_hit_job.cpp"
+         "src/name_order.cpp" "src/fm_name_job.cpp" "src/fm_scan_job.cpp"
          "src/tuner_link.cpp"
          "src/stc_waiter.cpp"
          "src/boot_status.cpp"

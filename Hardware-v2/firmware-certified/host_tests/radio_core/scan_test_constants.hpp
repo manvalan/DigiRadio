@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B8D0-78DA-7BB0-6E98
+// uses-cert: stamp-file GOLD 598A-8D09-420D-3777
 /// @file
 /// Values of the scan tests.
 #pragma once
@@ -76,6 +76,13 @@ constexpr std::uint16_t kMidStation = 9500;
 constexpr std::uint16_t kHighStation = 10450;
 constexpr std::int32_t kLowStationKhz = 89200;
 constexpr std::int32_t kMidStationKhz = 95000;
+
+/// RDS of the middle station: its PS, a part of it, a name nobody has,
+/// and the looks its PS needs.
+constexpr std::string_view kMidName = "Radio Uno";
+constexpr std::string_view kMidPart = "uno";
+constexpr std::string_view kAbsentName = "Nessuna";
+constexpr std::size_t kLateLooks = 10;
 
 /// Stations the first scan puts on the air.
 constexpr std::size_t kThreeStations = 3;

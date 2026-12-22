@@ -1,10 +1,11 @@
-// uses-cert: stamp-file GOLD F36A-462F-E5BC-8EE7
+// uses-cert: stamp-file GOLD 21C2-EFF7-B2D7-2B72
 /// @file
 /// Host tests of the full FM scan.
 
 #include <gtest/gtest.h>
 
 #include <array>
+#include <string>
 
 #include "scan_service_rig.hpp"
 
@@ -126,6 +127,76 @@ TEST(ScanFm, givesThePartialListWhenItsTimeEnds)
     EXPECT_EQ(rig.report().completeness,
               radio::ScanCompleteness::Incomplete);
     EXPECT_EQ(listed(rig), 1U);
+}
+
+/// Name of a listed station.
+// uses-cert: stamp GOLD 1249-5C89-4F38-8414
+std::string nameAt(const radio_test::ScanServiceRig& rig,
+                   std::size_t place)
+{
+    const radio::FoundFm station = *rig.station(place);
+    return std::string(station.name.text());
+}
+
+/// A search by a name.
+// uses-cert: stamp GOLD C1FA-1B91-2F4D-B00C
+radio::ScanRequest find(std::string_view name)
+{
+    return {.kind = radio::ScanKind::Find,
+            .name = radio::StationText::fitted(name)};
+}
+
+/// A band of two stations, the higher one telling its name late.
+// uses-cert: stamp GOLD DC95-59CF-940E-18DC
+void airTwo(radio_test::ScanServiceRig& rig)
+{
+    rig.band.air(radio_test::kLowStation);
+    rig.band.air(radio_test::kMidStation);
+    rig.base.seams.scans.identity.tell(
+        radio_test::kMidStation,
+        {radio_test::kMidName, radio_test::kLateLooks});
+}
+
+// uses-cert: stamp GOLD 0071-DA5D-CF52-0913
+TEST(ScanFmNames, namesThoseThatSpeakAndLeavesTheOthers)
+{
+    radio_test::ScanServiceRig rig;
+    airTwo(rig);
+
+    ASSERT_TRUE(rig.start(kFull));
+    rig.runToEnd();
+
+    EXPECT_EQ(rig.report().state, ScanState::Done);
+    EXPECT_EQ(nameAt(rig, 0), "");
+    EXPECT_EQ(nameAt(rig, 1), radio_test::kMidName);
+}
+
+// uses-cert: stamp GOLD 2F75-BB7A-3957-9E67
+TEST(ScanFmNames, findsAStationByItsNameAndStaysOnIt)
+{
+    radio_test::ScanServiceRig rig;
+    airTwo(rig);
+
+    ASSERT_TRUE(rig.start(find(radio_test::kMidPart)));
+    rig.runToEnd();
+
+    ASSERT_TRUE(rig.report().tally.match.has_value());
+    EXPECT_EQ(khzAt(rig, *rig.report().tally.match),
+              radio_test::kMidStationKhz);
+    EXPECT_EQ(rig.band.tuned(), radio_test::kMidStation);
+}
+
+// uses-cert: stamp GOLD 01D8-A8B0-55E2-AA5A
+TEST(ScanFmNames, saysWhenNoStationHasTheName)
+{
+    radio_test::ScanServiceRig rig;
+    airTwo(rig);
+
+    ASSERT_TRUE(rig.start(find(radio_test::kAbsentName)));
+    rig.runToEnd();
+
+    EXPECT_EQ(rig.report().state, ScanState::Done);
+    EXPECT_FALSE(rig.report().tally.match.has_value());
 }
 
 }  // namespace

@@ -932,6 +932,9 @@ add_library(radio_core
   ../components/radio_core/src/seek_job.cpp
   ../components/radio_core/src/adjacent_merge.cpp
   ../components/radio_core/src/fm_hit_job.cpp
+  ../components/radio_core/src/name_order.cpp
+  ../components/radio_core/src/fm_name_job.cpp
+  ../components/radio_core/src/fm_scan_job.cpp
   ../components/radio_core/src/tuner_link.cpp
   ../components/radio_core/src/stc_waiter.cpp
   ../components/radio_core/src/boot_status.cpp

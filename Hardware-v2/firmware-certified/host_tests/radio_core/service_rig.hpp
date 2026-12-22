@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C28F-9637-E009-B8C7
+// uses-cert: stamp-file GOLD CE5C-261C-86EB-5423
 /// @file
 /// A RadioService over the fakes.
 #pragma once
@@ -7,6 +7,7 @@
 
 #include "boot_fakes.hpp"
 #include "crystal_values.hpp"
+#include "fake_identity.hpp"
 #include "fake_flash_reader.hpp"
 #include "fake_xtal_stores.hpp"
 #include "image_test_constants.hpp"
@@ -30,12 +31,12 @@ enum class StoreSetup : std::uint8_t {
 };
 
 /// The published scan data and a radio without RDS.
-// uses-cert: stamp GOLD C819-BF0B-6066-82E9
+// uses-cert: stamp GOLD 8988-98F0-508F-8B1B
 struct ScanSeams {
     /// Published data.
     radio::ScanBox box;
-    /// Never synchronised.
-    radio::NoStationIdentity identity{};
+    /// Silent unless a test programs it.
+    FakeIdentity identity{};
 };
 
 /// Flash, analog side and watchdog.

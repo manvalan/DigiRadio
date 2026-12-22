@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 55AA-4B20-2534-4A7F
+// uses-cert: stamp-file GOLD EFC8-A628-FBE2-C749
 /// @file
 /// A band programmed with stations: it answers tunes, seeks and their
 /// cancellation as the chip does.
@@ -24,7 +24,7 @@ struct BandStation {
 };
 
 /// The stations of a fake FM band, in chip units of 10 kHz.
-// uses-cert: stamp GOLD 8EBA-4050-D424-20E6
+// uses-cert: stamp GOLD C38D-9818-2F13-B57F
 class FakeBand {
 public:
     /// Puts a station on the air.
@@ -55,6 +55,10 @@ public:
             pending_ = 0;
         }
     }
+
+    /// The channel the chip is on.
+    // uses-cert: stamp GOLD A48A-FA15-3F45-F43A
+    [[nodiscard]] std::uint16_t tuned() const noexcept { return tuned_; }
 
     /// The STC bit of the status of this look.
     // uses-cert: stamp GOLD 7842-3D32-E5B8-2287
