@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A4B0-5432-6329-EDF1
+// uses-cert: stamp-file GOLD 440C-0174-CDF3-16A8
 /// @file
 /// Host tests of the names no health section can take.
 
@@ -47,12 +47,15 @@ void expectAllReserved(const std::string& card)
 
 }  // namespace
 
-/// No section can take a reserved name.
-// uses-cert: stamp GOLD 12F7-BB92-59F6-16C6
+/// No section can take a reserved name. The serial field has a capital
+/// letter and is refused earlier, for its characters.
+// uses-cert: stamp GOLD 9924-6B15-66C8-0EA7
 TEST(HealthSectionNamesTest, RefusesEveryReservedName)
 {
     for (const std::string_view name : boot::kReservedHealthNames) {
-        expectRefused(name);
+        if (name != boot::kJsonSerialField) {
+            expectRefused(name);
+        }
     }
 }
 

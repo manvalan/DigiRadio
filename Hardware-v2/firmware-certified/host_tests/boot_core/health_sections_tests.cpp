@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3F6A-505F-BCCA-AC36
+// uses-cert: stamp-file GOLD 4B3F-C7AE-2840-CCDC
 /// @file
 /// Host tests of the sections the chapters add to the health card.
 
@@ -165,14 +165,14 @@ boot::AppIdentity longestIdentity()
     return identity;
 }
 
-/// As many sections as allowed, with the longest names, which need
-/// escaping, and the longest value.
-// uses-cert: stamp GOLD 1D91-DB38-C15A-A376
+/// As many sections as allowed, with the longest names a section can
+/// take and the longest value.
+// uses-cert: stamp GOLD DC9D-1D0D-300B-82E1
 std::vector<FakeSection> longestSections()
 {
     std::vector<FakeSection> sections;
     for (std::size_t index = 0; index < boot::kMaxHealthSections; ++index) {
-        std::string name = quotes(boot::kMaxHealthSectionNameBytes - 1);
+        std::string name(boot::kMaxHealthSectionNameBytes - 1, 'n');
         name += static_cast<char>('a' + index);
         sections.emplace_back(name, longestValue());
     }

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FEF8-37A4-5FBD-8C3E
+// uses-cert: stamp-file GOLD 3E60-A72D-F775-E4D2
 /// @file
 /// Values used only by the tests of the health sections.
 #pragma once
@@ -29,5 +29,12 @@ constexpr char kLiteralValue[] = "true";
 /// A card with nested members and a quote inside a text.
 constexpr char kNestedCard[] =
     R"({"outer":{"inner":true},"text":"a\":{b"})";
+
+/// Names made only of characters a section name can hold.
+constexpr const char *kGoodNames[] = {"dsp", "a_1"};
+
+/// Names holding a byte a section name cannot hold.
+constexpr const char *kBadNames[] = {"Dsp", "a-b",  "a b",
+                                     "\u00e8", "a\"b", "a\\b"};
 
 }  // namespace boot_test
