@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 87DD-9043-8DD3-5A08
+// uses-cert: stamp-file GOLD 7A35-7FA5-939D-F53C
 /// @file
 /// Host tests of the charge enable that follows the declared battery.
 
@@ -105,6 +105,34 @@ TEST(ChargeKeeper, NeverChargesAboveTheLimit)
     rig.bus.setByte(power::kRegChargeCurrent, power_test::kResetChargeByte);
     rig.bus.setByte(power::kRegPowerOnConfig, power_test::kResetConfigByte);
     expectRefusal(rig, PlatformError::Driver);
+}
+
+// uses-cert: stamp GOLD 6BB0-F00E-52F4-0317
+TEST(ChargeKeeper, ChargesAtTheLimitCodeAndRefusesTheNextOne)
+{
+    KeeperRig rig;
+    rig.bus.setByte(power::kRegChargeCurrent,
+                    power_test::kExpectedMaxChargeCode);
+    rig.fitment.value = BatteryFitted::Yes;
+    ASSERT_TRUE(rig.keeper.tick().has_value());
+    ASSERT_TRUE(rig.charging());
+    rig.bus.setByte(power::kRegChargeCurrent,
+                    power_test::kAboveMaxChargeCode);
+    expectRefusal(rig, PlatformError::Driver);
+}
+
+// uses-cert: stamp GOLD F3F5-6E0D-1E0E-8634
+TEST(ChargeKeeper, StopsAChargeThatAFailedStartUpLeftEnabled)
+{
+    KeeperRig rig;
+    rig.bus.inject({.chargeBackAfterWrite = power::kRegTimerControl});
+    const auto report = rig.charger.configureSafeCharge(
+        *power::ChargeLimit::fromMilliamps(power::kMaxChargeMa));
+    ASSERT_FALSE(report.has_value());
+    ASSERT_TRUE(rig.charging());
+    rig.bus.inject({});
+    ASSERT_TRUE(rig.keeper.tick().has_value());
+    EXPECT_FALSE(rig.charging());
 }
 
 // uses-cert: stamp GOLD 3789-03EB-E6AE-063F

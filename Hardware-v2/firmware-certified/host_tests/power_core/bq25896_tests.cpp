@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B2B9-422F-5683-8C0B
+// uses-cert: stamp-file GOLD 9EAD-170C-FA3C-C74A
 /// @file
 /// Host tests of the safe charge configuration of the BQ25896.
 
@@ -124,6 +124,13 @@ TEST(Bq25896, WatchdogThatDoesNotStickStopsBeforeSysMin)
 TEST(Bq25896, CurrentResetBeforeTheWatchdogIsOffIsNotOk)
 {
     expectFailure({.expiryAfterWrite = power::kRegTimerControl},
+                  PlatformError::Driver, power_test::kWritesUpToWatchdog);
+}
+
+// uses-cert: stamp GOLD B0E1-E62E-67E2-2A6D
+TEST(Bq25896, ChargeEnabledAgainBeforeTheWatchdogIsOffIsNotOk)
+{
+    expectFailure({.chargeBackAfterWrite = power::kRegTimerControl},
                   PlatformError::Driver, power_test::kWritesUpToWatchdog);
 }
 

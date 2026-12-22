@@ -1852,6 +1852,15 @@ target_link_libraries(periodic_list_tests PRIVATE boot_core
   GTest::gtest_main)
 add_test(NAME periodic_list_tests COMMAND periodic_list_tests)
 
+# ---- services_shell: station list shared by two tasks (10.9) ----
+add_executable(locked_station_store_tests
+  services_shell/locked_station_store_tests.cpp
+  ../components/services_shell/src/locked_station_store.cpp)
+target_include_directories(locked_station_store_tests PRIVATE
+  ../components/services_shell/include)
+target_link_libraries(locked_station_store_tests PRIVATE svc_stations
+  GTest::gtest_main)
+add_test(NAME locked_station_store_tests COMMAND locked_station_store_tests)
 # ---- clock sources and network time (10.10-C, 10.10-N) -----------------
 target_sources(svc_clock PRIVATE
   ../components/services/src/sync_policy.cpp
