@@ -100,6 +100,7 @@ add_library(boot_core
   ../components/boot_core/src/bt_health_section.cpp
   ../components/boot_core/src/health_render.cpp
   ../components/boot_core/src/health_sections.cpp
+  ../components/boot_core/src/group_health_section.cpp
   ../components/boot_core/src/json_writer.cpp
   ../components/boot_core/src/ota_endpoint.cpp
   ../components/boot_core/src/recovery_endpoint.cpp
@@ -616,7 +617,8 @@ add_test(NAME uart_tests COMMAND uart_tests)
 # Analog power domain.
 target_sources(platform_core PRIVATE
   ../components/platform_core/src/power_rails.cpp
-  ../components/platform_core/src/analog_gate.cpp)
+  ../components/platform_core/src/analog_gate.cpp
+  ../components/platform_core/src/gate_record.cpp)
 
 add_executable(explicit_command_tests
   platform_core/explicit_command_tests.cpp)
@@ -1150,7 +1152,8 @@ add_library(net_api
   ../components/net_api/src/station_answers.cpp
   ../components/net_api/src/station_reset_endpoint.cpp
   ../components/net_api/src/station_recall.cpp
-  ../components/net_api/src/station_tune_endpoint.cpp)
+  ../components/net_api/src/station_tune_endpoint.cpp
+  ../components/net_api/src/station_recaller.cpp)
 target_include_directories(net_api PUBLIC ../components/net_api/include)
 target_link_libraries(net_api PUBLIC commands boot_core svc_stations)
 
@@ -1516,7 +1519,7 @@ add_library(aio_lib
   ../components/audio_io/src/i2s_link.cpp)
 
 target_include_directories(aio_lib PUBLIC ../components/audio_io/include)
-target_link_libraries(aio_lib PUBLIC platform_core)
+target_link_libraries(aio_lib PUBLIC platform_core core)
 
 add_executable(i2s_link_config_tests audio_io/i2s_link_config_tests.cpp)
 target_link_libraries(i2s_link_config_tests PRIVATE aio_lib GTest::gtest_main)
@@ -1635,6 +1638,20 @@ target_compile_definitions(dsp_ports_tests PRIVATE
   EEPROM_WRITER_PATH="${DSP_DATA}/eeprom_writer.bin")
 target_link_libraries(dsp_ports_tests PRIVATE dsp_ports GTest::gtest_main)
 add_test(NAME dsp_ports_tests COMMAND dsp_ports_tests)
+# Analog ports of the other chapters, answered from the gate.
+add_library(analog_views ../components/analog_views/src/analog_gate_view.cpp)
+target_include_directories(analog_views PUBLIC
+  ../components/analog_views/include)
+target_link_libraries(analog_views PUBLIC platform_core core dsp_core
+  svc_source)
+
+add_executable(analog_gate_view_tests
+  analog_views/analog_gate_view_tests.cpp)
+target_include_directories(analog_gate_view_tests PRIVATE platform_core)
+target_link_libraries(analog_gate_view_tests PRIVATE analog_views
+  GTest::gtest_main)
+add_test(NAME analog_gate_view_tests COMMAND analog_gate_view_tests)
+
 add_executable(health_sections_tests boot_core/health_sections_tests.cpp)
 target_link_libraries(health_sections_tests PRIVATE net_api GTest::gtest_main)
 add_test(NAME health_sections_tests COMMAND health_sections_tests)
@@ -1658,6 +1675,58 @@ add_executable(station_endpoint_tests net_api/station_endpoint_tests.cpp)
 target_link_libraries(station_endpoint_tests PRIVATE net_api GTest::gtest_main)
 add_test(NAME station_endpoint_tests COMMAND station_endpoint_tests)
 
+# ---- legacy station migration (10.8-P1) -------------------------------
+add_library(svc_migration
+  ../components/services/src/legacy_text.cpp
+  ../components/services/src/legacy_station_json.cpp
+  ../components/services/src/legacy_stations_codec.cpp
+  ../components/services/src/legacy_station_reader.cpp
+  ../components/services/src/legacy_list_split.cpp
+  ../components/services/src/station_migration.cpp
+  ../components/services/src/utf8_text.cpp)
+target_include_directories(svc_migration PUBLIC ../components/services/include)
+target_link_libraries(svc_migration PUBLIC svc_stations)
+
+add_executable(utf8_text_tests services/utf8_text_tests.cpp)
+target_link_libraries(utf8_text_tests PRIVATE svc_migration GTest::gtest_main)
+add_test(NAME utf8_text_tests COMMAND utf8_text_tests)
+
+add_executable(legacy_text_tests services/legacy_text_tests.cpp)
+target_link_libraries(legacy_text_tests PRIVATE svc_migration GTest::gtest_main)
+add_test(NAME legacy_text_tests COMMAND legacy_text_tests)
+
+add_executable(legacy_station_json_tests services/legacy_station_json_tests.cpp)
+target_link_libraries(legacy_station_json_tests PRIVATE svc_migration GTest::gtest_main)
+add_test(NAME legacy_station_json_tests COMMAND legacy_station_json_tests)
+
+add_executable(legacy_stations_codec_tests services/legacy_stations_codec_tests.cpp)
+target_link_libraries(legacy_stations_codec_tests PRIVATE svc_migration GTest::gtest_main)
+add_test(NAME legacy_stations_codec_tests COMMAND legacy_stations_codec_tests)
+
+add_executable(station_migration_tests services/station_migration_tests.cpp)
+target_link_libraries(station_migration_tests PRIVATE svc_migration GTest::gtest_main)
+add_test(NAME station_migration_tests COMMAND station_migration_tests)
+
+add_library(svc_migration_shell
+  ../components/services_shell/src/nvs_legacy_stations.cpp
+  ../components/services_shell/src/station_reloader.cpp)
+target_include_directories(svc_migration_shell PUBLIC
+  ../components/services_shell/include)
+target_link_libraries(svc_migration_shell PUBLIC svc_migration core
+  boot_shell_logic)
+
+add_executable(nvs_legacy_stations_tests
+  services_shell/nvs_legacy_stations_tests.cpp)
+target_include_directories(nvs_legacy_stations_tests PRIVATE services)
+target_link_libraries(nvs_legacy_stations_tests PRIVATE svc_migration_shell
+  boot_shell_fakes GTest::gtest_main)
+add_test(NAME nvs_legacy_stations_tests COMMAND nvs_legacy_stations_tests)
+
+add_executable(station_reloader_tests
+  services_shell/station_reloader_tests.cpp)
+target_link_libraries(station_reloader_tests PRIVATE svc_migration_shell
+  GTest::gtest_main)
+add_test(NAME station_reloader_tests COMMAND station_reloader_tests)
 foreach(app_contract request response)
   set(app_test app_${app_contract}_contract_tests)
   add_executable(${app_test} net_api/${app_test}.cpp)
@@ -1668,13 +1737,60 @@ add_executable(station_recall_tests net_api/station_recall_tests.cpp)
 target_link_libraries(station_recall_tests PRIVATE net_api GTest::gtest_main)
 add_test(NAME station_recall_tests COMMAND station_recall_tests)
 
+add_executable(station_recaller_tests net_api/station_recaller_tests.cpp)
+target_link_libraries(station_recaller_tests PRIVATE net_api GTest::gtest_main)
+add_test(NAME station_recaller_tests COMMAND station_recaller_tests)
+
 add_executable(station_tune_endpoint_tests
   net_api/station_tune_endpoint_tests.cpp)
 target_link_libraries(station_tune_endpoint_tests PRIVATE net_api
   GTest::gtest_main)
 add_test(NAME station_tune_endpoint_tests COMMAND station_tune_endpoint_tests)
 
+# ---- composition of the services (10.9) -------------------------------
+add_library(compose_lib
+  ../components/services_shell/src/locked_playback_memory.cpp
+  ../components/services_compose/src/station_load_watch.cpp
+  ../components/services_compose/src/services_boot.cpp
+  ../components/services_compose/src/analog_cycle_view.cpp
+  ../components/services_compose/src/chosen_volume_view.cpp
+  ../components/services_compose/src/selector_resume.cpp
+  ../components/services_compose/src/standby_ledger.cpp
+  ../components/services_compose/src/playback_write_job.cpp
+  ../components/services_compose/src/resume_job.cpp
+  ../components/services_compose/src/source_sync_job.cpp
+  ../components/services_compose/src/stations_health.cpp
+  ../components/services_compose/src/playback_health.cpp
+  ../components/services_compose/src/source_health.cpp)
+target_include_directories(compose_lib PUBLIC
+  ../components/services_compose/include)
+target_link_libraries(compose_lib PUBLIC svc_migration_shell svc_playback
+  svc_source boot_core)
+
+foreach(compose_test services_boot station_load_watch
+    listening_adapters services_jobs health_parts)
+  add_executable(${compose_test}_tests
+    services_compose/${compose_test}_tests.cpp)
+  target_include_directories(${compose_test}_tests PRIVATE
+    ${CMAKE_CURRENT_SOURCE_DIR})
+  target_link_libraries(${compose_test}_tests PRIVATE compose_lib
+    GTest::gtest_main)
+  add_test(NAME ${compose_test}_tests COMMAND ${compose_test}_tests)
+endforeach()
 add_executable(bt_health_section_tests boot_core/bt_health_section_tests.cpp)
 target_link_libraries(bt_health_section_tests PRIVATE net_api
   GTest::gtest_main)
 add_test(NAME bt_health_section_tests COMMAND bt_health_section_tests)
+
+# ---- boot_core: grouped health section (10.9-N14) ----
+add_executable(group_health_section_tests
+  boot_core/group_health_section_tests.cpp)
+target_link_libraries(group_health_section_tests PRIVATE net_api
+  GTest::gtest_main)
+add_test(NAME group_health_section_tests COMMAND group_health_section_tests)
+
+# ---- boot_core: list of periodic works (10.9-N1) ----
+add_executable(periodic_list_tests boot_core/periodic_list_tests.cpp)
+target_link_libraries(periodic_list_tests PRIVATE boot_core
+  GTest::gtest_main)
+add_test(NAME periodic_list_tests COMMAND periodic_list_tests)

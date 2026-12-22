@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C07B-A6F3-BA8E-8B43
+// uses-cert: stamp-file GOLD A0CB-7030-7C11-624D
 /// @file
 /// Host tests of the rule that moves the station to a stronger node.
 
@@ -20,8 +20,8 @@ using boot::ApCandidate;
 using boot::RoamInput;
 
 /// A node seen by a scan.
-// uses-cert: stamp GOLD 2253-E132-6822-5D7F
-ApCandidate node(const boot::Bssid& bssid, std::int8_t rssi)
+// uses-cert: stamp GOLD 9C83-1D10-01F9-AEE2
+ApCandidate node(const boot::Bssid& bssid, core::Level<core::dBm> rssi)
 {
     return ApCandidate{bssid, rssi, roam_test::kChannel};
 }

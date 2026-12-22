@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 13D5-1FCE-587E-A2EE
+// uses-cert: stamp-file GOLD 321A-A439-2C12-C73A
 /// @file
 /// Constants used only by the host tests of the roaming policy.
 #pragma once
@@ -13,22 +13,22 @@
 namespace roam_test {
 
 /// Signal under the roaming threshold.
-constexpr std::int8_t kWeak = -78;
+constexpr core::Level<core::dBm> kWeak{-78};
 
 /// Signal over the roaming threshold.
-constexpr std::int8_t kStrong = -60;
+constexpr core::Level<core::dBm> kStrong{-60};
 
 /// One dB short of the hysteresis over kWeak.
-constexpr std::int8_t kJustShort = -71;
+constexpr core::Level<core::dBm> kJustShort{-71};
 
 /// Exactly the hysteresis over kWeak.
-constexpr std::int8_t kEnough = -70;
+constexpr core::Level<core::dBm> kEnough{-70};
 
 /// A good node.
-constexpr std::int8_t kGood = -55;
+constexpr core::Level<core::dBm> kGood{-55};
 
 /// A very good node.
-constexpr std::int8_t kBest = -45;
+constexpr core::Level<core::dBm> kBest{-45};
 
 /// Uptime of the first reading.
 constexpr core::Delay<core::ms> kStart{100000};
@@ -55,7 +55,7 @@ constexpr boot::Bssid kFirst{0xAA, 0, 0, 0, 0, 2};
 constexpr boot::Bssid kSecond{0xAA, 0, 0, 0, 0, 0xFF};
 
 /// Signal of the sample node of the health card, in dBm.
-constexpr std::int8_t kSampleRssi = -62;
+constexpr core::Level<core::dBm> kSampleRssi{-62};
 
 /// Radio channel of the sample node of the health card.
 constexpr std::uint8_t kSampleChannel = 11;
