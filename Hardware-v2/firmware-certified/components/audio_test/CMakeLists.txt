@@ -4,5 +4,6 @@
 idf_component_register(SRCS
     "src/verdict.cpp"
     "src/radio_line.cpp"
+    "src/bt_line.cpp"
     INCLUDE_DIRS "include"
     REQUIRES core dsp_core services radio_api bt1058 audio_io)

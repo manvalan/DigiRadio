@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D4BB-1EE8-0D22-A00F
+// uses-cert: stamp-file GOLD 1F92-4679-80B0-6D7B
 /// @file
 /// Times, levels and tones of the audio test. Values only.
 #pragma once
@@ -28,6 +28,19 @@ constexpr dsp::PhaseSpread kOneKilohertzSpread{
 /// The meters of each line.
 constexpr dsp::StereoMeter kRadioMeter{
     dsp::MeterId::RadioLeft, dsp::MeterId::RadioRight};
+
+constexpr dsp::StereoMeter kSpeakerMeter{
+    dsp::MeterId::OutBluetoothLeft, dsp::MeterId::OutBluetoothRight};
+
+/// Master volume while the tone may reach a speaker: quiet but audible.
+constexpr core::VolumeLevel kTestVolume =
+    core::VolumeLevel::fixed(core::Level<core::ddB>{-400});
+/// Least level of the DSP tone on the speaker output: -40 dBFS at 0 dB of
+/// volume, lowered by kTestVolume.
+constexpr core::Level<core::ddBFS> kOnSpeaker{-800};
+/// Longest wait for a fresh A2DP reading, and the time between two looks.
+constexpr core::Delay<core::ms> kA2dpProbeBudget{500};
+constexpr core::Delay<core::ms> kA2dpPoll{50};
 
 /// Least level of the radio tone at the DSP input.
 constexpr core::Level<core::ddBFS> kOnRadio{-200};
