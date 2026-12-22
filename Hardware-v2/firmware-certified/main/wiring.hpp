@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 089A-E3DA-BA15-8E57
+// uses-cert: stamp-file GOLD C8D7-2539-271A-0366
 /// @file
 /// Composition root of the boot path: the ESP-IDF seams, the boot classes and
 /// the order in which they are wired. Each group is built from the groups
@@ -368,10 +368,12 @@ struct Foundations {
     Bluetooth bluetooth;
 };
 
-// uses-cert: stamp GOLD FB8B-F809-A257-B644
+// uses-cert: stamp GOLD 992D-3D4B-EF15-54F4
 struct BleSideParts {
     /// Password store, Wi-Fi credential sink and guard of the maintenance.
     Maintenance& maintenance;
+    /// Bluetooth module: the status command shows where it is.
+    const Bluetooth& bluetooth;
     /// Health source of the status and recovery endpoint the BLE reuses.
     Web& web;
     /// The station, to choose the advertising.
@@ -380,7 +382,7 @@ struct BleSideParts {
     Supervision& supervision;
 };
 
-// uses-cert: stamp GOLD 2662-A8FF-DAC4-7656
+// uses-cert: stamp GOLD F348-EC22-346F-441E
 struct BleSide {
     /// Builds the BLE maintenance over the parts it is given.
     explicit BleSide(const BleSideParts& parts);
@@ -403,7 +405,7 @@ struct BleSide {
 
 /// The whole board, built in dependency order. It lives in the frame of the
 /// entry point, which parks instead of returning.
-// uses-cert: stamp GOLD 617B-28DA-240C-4E18
+// uses-cert: stamp GOLD 2CE1-1CFC-1157-7C63
 struct Board {
     /// Builds every group over the seams it holds.
     Board();
