@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AE55-39AE-CD0A-7A4F
+// uses-cert: stamp-file GOLD 2C69-B5FD-45DA-6C97
 /// @file
 /// Key-value store that also writes down which keys were read, in order.
 #pragma once
@@ -8,7 +8,6 @@
 #include <optional>
 #include <set>
 #include <span>
-#include <string>
 #include <vector>
 
 #include "services/fake_key_value_store.hpp"
@@ -17,13 +16,13 @@ namespace compose_test {
 
 /// The fake store, with the order of the reads and a read that fails on one
 /// key only.
-// uses-cert: stamp GOLD 8611-3782-1CB5-D1E7
+// uses-cert: stamp GOLD FB54-91B4-4933-D04C
 class RecordingStore final : public svc::IKeyValueStore {
 public:
     /// Writes the key down and answers from the fake.
     std::expected<std::optional<std::vector<std::uint8_t>>, svc::StoreError>
-    // uses-cert: stamp GOLD 4CB9-6578-EC4F-6B27
-    read(const char* key) const override
+    // uses-cert: stamp GOLD F5ED-C375-A66E-B2DF
+    read(svc::StoreKey key) const override
     {
         keys_.emplace_back(key);
         if (broken.contains(key)) {
@@ -33,16 +32,16 @@ public:
     }
 
     /// Keeps the bytes in the fake.
-    // uses-cert: stamp GOLD 4949-127E-D09E-7732
+    // uses-cert: stamp GOLD 7C40-3B93-30AC-3FA5
     std::expected<void, svc::StoreError> write(
-        const char* key, std::span<const std::uint8_t> bytes) override
+        svc::StoreKey key, std::span<const std::uint8_t> bytes) override
     {
         return values.write(key, bytes);
     }
 
     /// The keys read, first to last.
-    // uses-cert: stamp GOLD D69D-3E53-AA79-9926
-    [[nodiscard]] const std::vector<std::string>& keys() const
+    // uses-cert: stamp GOLD 698D-9E13-8A92-3594
+    [[nodiscard]] const std::vector<svc::StoreKey>& keys() const
     {
         return keys_;
     }
@@ -50,10 +49,10 @@ public:
     /// The values and the counters.
     station_test::FakeKeyValueStore values;
     /// Keys whose read fails.
-    std::set<std::string> broken;
+    std::set<svc::StoreKey> broken;
 
 private:
-    mutable std::vector<std::string> keys_;
+    mutable std::vector<svc::StoreKey> keys_;
 };
 
 }  // namespace compose_test

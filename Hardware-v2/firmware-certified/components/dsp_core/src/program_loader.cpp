@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E959-EFEA-7E9A-93BF
+// uses-cert: stamp-file GOLD C358-5E69-9772-FD2D
 /// @file
 /// Download of the DSP program image.
 
@@ -53,24 +53,27 @@ void applyOverride(Block& block, std::uint16_t address,
 
 /// The first block of the bytes left to write at the address, as this board
 /// sends it.
-// uses-cert: stamp GOLD 3452-696A-E645-1F07
+// uses-cert: stamp GOLD 1A4E-9F3E-8888-2A10
 Block boardBlock(std::span<const std::uint8_t> rest, std::uint16_t address,
-    const std::optional<RegisterOverride>& replacement)
+    const ImagePatch& patch)
 {
     const auto part = rest.first(std::min(kBlockMaxBytes, rest.size()));
     Block block{part.begin(), part.end()};
-    applyOverride(block, address, replacement);
+    applyOverride(block, address, patch.registerValue);
+    if (patch.cells) {
+        applyCellOverride(block, address, *patch.cells);
+    }
     return block;
 }
 
 }  // namespace
 
-// uses-cert: stamp GOLD 24AE-9E3D-D6A2-DBCA
-std::expected<void, DspError> ProgramLoader::load(const ProgramImage& image,
-    std::optional<RegisterOverride> replacement)
+// uses-cert: stamp GOLD CEF6-A290-81ED-4080
+std::expected<void, DspError> ProgramLoader::load(
+    const ProgramImage& image, const ImagePatch& patch)
 {
     for (const ImageRecord& record : image.records()) {
-        const auto done = runStep(record, replacement);
+        const auto done = runStep(record, patch);
         if (!done) {
             return done;
         }
@@ -80,23 +83,21 @@ std::expected<void, DspError> ProgramLoader::load(const ProgramImage& image,
 
 /// A delay record waits a fixed time: the delay count of the export has no
 /// documented unit, so it is not used. The wait covers the PLL lock.
-// uses-cert: stamp GOLD 9970-E55B-6039-4495
+// uses-cert: stamp GOLD 966B-F854-94DF-B47D
 std::expected<void, DspError> ProgramLoader::runStep(
-    const ImageRecord& record,
-    const std::optional<RegisterOverride>& replacement)
+    const ImageRecord& record, const ImagePatch& patch)
 {
     if (record.kind == RecordKind::Delay) {
         delay_.waitMs(kExportDelayWaitMs);
         return {};
     }
-    return writeRecord(record, replacement);
+    return writeRecord(record, patch);
 }
 
 /// Writes one record in blocks the bus accepts, each at its own address.
-// uses-cert: stamp GOLD EA92-EC10-01DE-74D8
+// uses-cert: stamp GOLD 3672-8F9A-5667-1B36
 std::expected<void, DspError> ProgramLoader::writeRecord(
-    const ImageRecord& record,
-    const std::optional<RegisterOverride>& replacement)
+    const ImageRecord& record, const ImagePatch& patch)
 {
     const std::size_t word = wordBytesAt(record.address);
     for (std::size_t done = 0; done < record.data.size();
@@ -104,7 +105,7 @@ std::expected<void, DspError> ProgramLoader::writeRecord(
         const auto address =
             static_cast<std::uint16_t>(record.address + done / word);
         const auto written = writeBlock(address,
-            boardBlock(record.data.subspan(done), address, replacement));
+            boardBlock(record.data.subspan(done), address, patch));
         if (!written) {
             return written;
         }
@@ -113,7 +114,7 @@ std::expected<void, DspError> ProgramLoader::writeRecord(
 }
 
 /// Writes one block and, in memory, checks it right away.
-// uses-cert: stamp GOLD 6632-CD5A-FA22-F711
+// uses-cert: stamp GOLD DB70-CB06-72D8-6BBC
 std::expected<void, DspError> ProgramLoader::writeBlock(
     std::uint16_t address, std::span<const std::uint8_t> block)
 {
@@ -124,7 +125,7 @@ std::expected<void, DspError> ProgramLoader::writeBlock(
 }
 
 /// Passes only when the chip holds exactly the bytes sent.
-// uses-cert: stamp GOLD 2264-FD2D-4760-20E0
+// uses-cert: stamp GOLD 86FD-5003-CF8D-635E
 std::expected<void, DspError> ProgramLoader::verifyBlock(
     std::uint16_t address, std::span<const std::uint8_t> block)
 {
@@ -140,7 +141,7 @@ std::expected<void, DspError> ProgramLoader::verifyBlock(
 }
 
 /// Passes only when the chip itself reports a locked PLL and a running core.
-// uses-cert: stamp GOLD 708F-683E-9EF0-D481
+// uses-cert: stamp GOLD F0DB-4A2A-C843-5E21
 std::expected<void, DspError> ProgramLoader::verifyStarted()
 {
     const AdauRegisters registers{bus_};
