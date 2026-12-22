@@ -1,0 +1,51 @@
+// uses-cert: stamp-file GOLD 6E85-885D-8253-8DFE
+/// @file
+/// Runs one long operation at a time.
+#pragma once
+
+#include "radio/radio_error.hpp"
+#include "radio/scan_job.hpp"
+#include "radio/scan_types.hpp"
+
+namespace radio {
+
+/// Starts a job, gives it turns and ends it. Only for the radio task.
+// uses-cert: stamp GOLD AE94-DB79-63B1-5319
+class ScanRunner {
+public:
+    /// Both must outlive the runner.
+    ScanRunner(const ScanContext& context, IScanJobFactory& jobs) noexcept;
+
+    /// Boots the band and starts the job. Busy while one runs;
+    /// BadArgument when there is no job for the request.
+    [[nodiscard]] RadioStatus start(const ScanRequest& request);
+
+    /// Gives the job its next turn and ends it when it is over. Ok, with
+    /// nothing done, when none runs.
+    [[nodiscard]] RadioStatus advance();
+
+    /// Stops the job: the operation failed.
+    void cancel();
+
+    /// Like cancel, for a command of the user that takes over.
+    void discard();
+
+    /// Forgets the job without using the bus: the chip is gone.
+    void drop();
+
+    /// Whether a job runs.
+    [[nodiscard]] ScanActivity activity() const noexcept;
+
+private:
+    /// Boots the band of the request.
+    [[nodiscard]] RadioStatus prepare(const ScanRequest& request);
+
+    /// Publishes how the job ended and forgets it.
+    void conclude(ScanStep step);
+
+    ScanContext context_;
+    IScanJobFactory& jobs_;
+    IScanJob* job_ = nullptr;
+};
+
+}  // namespace radio

@@ -25,7 +25,7 @@ namespace radio_shell {
 /// crystal records once (the NVS must be initialised, and no other task may
 /// be using the bus of the EEPROM); no line and no bus of the chip is
 /// touched until a command finds the analog side on.
-// uses-cert: stamp GOLD 8869-6942-4D26-BB89
+// uses-cert: stamp GOLD 9F68-6706-E57E-2420
 class RadioStack final {
 public:
     /// The seams must outlive the stack.

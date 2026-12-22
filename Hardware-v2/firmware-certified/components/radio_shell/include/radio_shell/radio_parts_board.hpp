@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2859-998E-1C9B-33D6
+// uses-cert: stamp-file GOLD DCDD-A93F-4271-E302
 /// @file
 /// The groups a RadioStack is made of.
 #pragma once
@@ -109,8 +109,17 @@ struct RadioLines {
     radio::GatedSpiDevice spi;
 };
 
-/// Clock, pauses and sign of life of the radio.
-// uses-cert: stamp GOLD 9D68-1AFC-09F2-71FE
+/// What the scans publish, and what they know of the RDS.
+// uses-cert: stamp GOLD B0A7-28F6-AEB8-7AED
+struct RadioScans {
+    /// Published scan data.
+    radio::ScanBox box;
+    /// RDS of the tuned station, until the RDS receiver is composed.
+    radio::NoStationIdentity identity{};
+};
+
+/// Clock, pauses and sign of life of the radio, and its scan data.
+// uses-cert: stamp GOLD 8D14-DFC6-0B5D-584A
 struct RadioPace {
     /// Over the timer and the ticks.
     explicit RadioPace(const RadioSystemSeams& system);
@@ -123,6 +132,8 @@ struct RadioPace {
     HeartbeatAlive alive;
     /// Pause that beats.
     radio::BeatingDelay beating;
+    /// Scan data, stamped with the clock.
+    RadioScans scans;
 };
 
 /// The image store and the boot of the chip.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 10F8-7D1D-B104-BFC8
+// uses-cert: stamp-file GOLD 88A6-74C5-5F9D-CC8C
 /// @file
 /// The whole radio over the seams of the board.
 
@@ -8,7 +8,7 @@
 
 namespace radio_shell {
 
-// uses-cert: stamp GOLD FF5F-0039-6BA2-5CDD
+// uses-cert: stamp GOLD F048-8614-C386-F639
 RadioStack::RadioStack(const RadioBoardSeams& board,
                        const RadioSystemSeams& system)
     : system_(system),
@@ -20,7 +20,9 @@ RadioStack::RadioStack(const RadioBoardSeams& board,
       chip_(board, lines_, pace_, crystal_),
       service_({chip_.loader, chip_.transport, chip_.stc, chip_.flash,
                 lines_.window, pace_.alive,
-                {crystal_, board.crystal.store, pace_.beating}}),
+                {{crystal_, board.crystal.store, pace_.beating},
+                 {pace_.scans.box, pace_.clock,
+                  pace_.scans.identity}}}),
       front_(service_, pace_, system.signals, board.analog)
 {
 }

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B3B4-58C3-0BFE-657E
+// uses-cert: stamp-file GOLD 1A93-870F-6FF9-5A80
 /// @file
 /// The loop of the radio task.
 #pragma once
@@ -28,24 +28,28 @@ struct RadioTaskParts {
 };
 
 /// Carries out one command at a time and a Refresh every kRefreshPeriod,
-/// also under a stream of commands. After each it publishes the DAB
-/// services, before the caller of a command has its reply. The composition
-/// registers the heartbeat and starts run() on a task of its own, with at
-/// least 8 KB of stack.
-// uses-cert: stamp GOLD B255-107F-5C9F-0DEC
+/// also under a stream of commands. While a scan runs, a waiting command
+/// goes first, otherwise the scan has its turn, and no Refresh is made.
+/// After each it publishes the DAB services, before the caller of a command
+/// has its reply. The composition registers the heartbeat and starts run()
+/// on a task of its own, with at least 8 KB of stack.
+// uses-cert: stamp GOLD 48E7-7F4C-D9D5-9477
 class RadioTask {
 public:
     /// The first step refreshes.
     explicit RadioTask(const RadioTaskParts& parts) noexcept;
 
-    /// One turn of the loop: the refresh when it is due, otherwise the next
-    /// command, waiting for it at most until the refresh is due.
+    /// One turn of the loop: a turn of the scan, or the refresh when it is
+    /// due, otherwise the next command, waited for until then.
     void step();
 
     /// Steps while the condition holds.
     void run(const boot::IRunCondition& condition);
 
 private:
+    /// Takes a waiting command, or else gives the scan its turn.
+    void scanTurn();
+
     /// Refreshes and plans the next refresh.
     void refresh();
 

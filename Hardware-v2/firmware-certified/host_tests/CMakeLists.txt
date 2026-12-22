@@ -924,6 +924,10 @@ add_library(radio_core
   ../components/radio_core/src/fm_seek_link.cpp
   ../components/radio_core/src/station_text.cpp
   ../components/radio_core/src/scan_box.cpp
+  ../components/radio_core/src/scan_job_slot.cpp
+  ../components/radio_core/src/scan_runner.cpp
+  ../components/radio_core/src/scan_commands.cpp
+  ../components/radio_core/src/radio_operations.cpp
   ../components/radio_core/src/tuner_link.cpp
   ../components/radio_core/src/stc_waiter.cpp
   ../components/radio_core/src/boot_status.cpp
@@ -2137,3 +2141,9 @@ add_executable(scan_box_tests radio_core/scan_box_tests.cpp)
 target_include_directories(scan_box_tests PRIVATE radio_core)
 target_link_libraries(scan_box_tests PRIVATE radio_core GTest::gtest_main)
 add_test(NAME scan_box_tests COMMAND scan_box_tests)
+
+add_executable(scan_runner_tests radio_core/scan_runner_tests.cpp)
+target_include_directories(scan_runner_tests PRIVATE radio_core)
+target_link_libraries(scan_runner_tests PRIVATE radio_core
+  GTest::gtest_main)
+add_test(NAME scan_runner_tests COMMAND scan_runner_tests)

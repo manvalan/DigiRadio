@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 569F-3CFE-8C21-1B3C
+// uses-cert: stamp-file GOLD 85D1-DDB1-EDFF-50D9
 /// @file
 /// The groups a RadioStack is made of.
 
@@ -19,12 +19,13 @@ RadioLines::RadioLines(const RadioBoardSeams& board)
 {
 }
 
-// uses-cert: stamp GOLD BE17-D922-C1A7-1F6F
+// uses-cert: stamp GOLD 9749-C7B4-E422-009F
 RadioPace::RadioPace(const RadioSystemSeams& system)
     : clock(system.timer),
       delay(system.ticks),
       alive(system.monitor, kRadioTaskId, system.uptime),
-      beating(delay, alive)
+      beating(delay, alive),
+      scans{radio::ScanBox{clock}}
 {
 }
 

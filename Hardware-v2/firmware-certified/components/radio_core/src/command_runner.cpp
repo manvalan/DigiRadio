@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 51EC-4C3E-19D3-A7C3
+// uses-cert: stamp-file GOLD 0B8A-88B6-E172-D02E
 /// @file
 /// The radio commands.
 
@@ -14,14 +14,16 @@ CommandRunner::CommandRunner(RadioHardware& radio) noexcept
 {
 }
 
-// uses-cert: stamp GOLD 17D8-D961-B0FF-C337
+// uses-cert: stamp GOLD D8D5-5E9F-D909-2E39
 RadioStatus CommandRunner::run(const RadioCommand& command)
 {
     return std::visit(
         [this](const auto& each) -> RadioStatus {
             if constexpr (std::is_same_v<std::decay_t<decltype(each)>,
-                                         command::Calibration>) {
-                // The service gives calibrations to the calibrator.
+                                         command::Calibration> ||
+                          command::kIsScanCommand<
+                              std::decay_t<decltype(each)>>) {
+                // The service gives these to the long operations.
                 return std::unexpected(RadioError::BadArgument);
             } else {
                 return apply(each);

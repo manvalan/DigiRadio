@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 803E-4525-8BC0-6857
+// uses-cert: stamp-file GOLD F6CA-A331-9E8E-B245
 /// @file
 /// What a seek or a scan is asked and how it stands.
 #pragma once
@@ -39,6 +39,10 @@ enum class ScanStep : std::uint8_t {
     /// It failed.
     Failed,
 };
+
+/// What step() answers: the certifier reads a Status as an outcome of
+/// the command, not as a query.
+using StepStatus = ScanStep;
 
 /// Whether the radio is scanning.
 enum class ScanActivity : std::uint8_t {
