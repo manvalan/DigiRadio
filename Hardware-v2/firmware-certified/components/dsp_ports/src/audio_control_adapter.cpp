@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CC43-1092-0233-C952
+// uses-cert: stamp-file GOLD 244F-A99C-6C26-A5B5
 /// @file
 /// Audio control of the HTTP layer over the DSP task.
 
@@ -75,11 +75,12 @@ std::expected<void, api::PortFailure> AudioControlAdapter::select(
 }
 
 /// Carries out one command and translates its failure.
-// uses-cert: stamp GOLD 65ED-3F6D-3B85-106E
+// uses-cert: stamp GOLD E66E-10A1-837B-8A65
 std::expected<void, api::PortFailure> AudioControlAdapter::send(
     dsp::AudioCommand command)
 {
-    return carryOut(mailbox_, command).transform_error(portFailureOf);
+    return carryOut(mailbox_, command, kCommandTimeout)
+        .transform_error(portFailureOf);
 }
 
 }  // namespace dsp_ports

@@ -1,7 +1,8 @@
-// uses-cert: stamp-file GOLD 10B4-52AF-F5BA-0550
+// uses-cert: stamp-file GOLD A532-3BBC-0745-5A5E
 /// @file
 /// Host tests of the command dispatcher.
 
+#include <array>
 #include <cstddef>
 #include <cstdint>
 
@@ -23,6 +24,12 @@ using platform::PlatformError;
 
 /// Time of the commands of these tests.
 constexpr std::uint32_t kNowMs = 0;
+
+/// The chapter 5 commands, each asked for by a person over HTTP only.
+constexpr std::array kDspAndBoardCommands{
+    CommandId::DspEepromRead,     CommandId::BoardOptionWrite,
+    CommandId::DspEepromWrite,    CommandId::BridgeOpen,
+    CommandId::BridgeOpenProgram, CommandId::BridgeClose};
 
 /// Control that only counts what it is asked.
 // uses-cert: stamp GOLD 2C07-47AB-4EE9-81C5
@@ -247,4 +254,17 @@ TEST(CommandDispatcher, AnotherCommandNeverTouchesTheBatteryFitted)
 
     EXPECT_EQ(answer.error(), PlatformError::BadArgument);
     EXPECT_EQ(fitment.writes, 0);
+}
+
+// Their token is a person's: never a stored preference or an alarm.
+// uses-cert: stamp GOLD 77E6-80EF-8C63-3C1F
+TEST(CommandDispatcher, DspAndBoardCommandsGetAPersonTokenOverHttpOnly)
+{
+    const CommandDispatcher dispatcher;
+    for (const CommandId id : kDspAndBoardCommands) {
+        const auto command = dispatcher.token(id, Channel::Http);
+        ASSERT_TRUE(command.has_value());
+        EXPECT_EQ(command->source(), platform::CommandSource::Http);
+        EXPECT_FALSE(dispatcher.token(id, Channel::Ble).has_value());
+    }
 }
