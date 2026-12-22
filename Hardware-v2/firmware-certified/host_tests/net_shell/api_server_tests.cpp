@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A978-4793-5424-C849
+// uses-cert: stamp-file GOLD FC2F-C3C7-EE2A-EF3C
 /// @file
 /// ApiServer over the fake HTTP seam.
 #include <gtest/gtest.h>
@@ -13,6 +13,7 @@
 #include "api/audio_codec.hpp"
 #include "api/audio_endpoint.hpp"
 #include "api/diag_endpoint.hpp"
+#include "api/dsp_eeprom_endpoint.hpp"
 #include "api/route_table.hpp"
 #include "api/station_endpoints.hpp"
 #include "api/station_reset_endpoint.hpp"
@@ -28,6 +29,7 @@
 #include "fake_audio_control.hpp"
 #include "fake_boot_parts.hpp"
 #include "fake_diag_source.hpp"
+#include "fake_u14_control.hpp"
 #include "fake_esp_http_api.hpp"
 #include "fake_last_station.hpp"
 #include "fake_station_reset.hpp"
@@ -50,6 +52,7 @@ using net_shell_test::kAnalogAutoOnFake;
 using net_shell_test::kAnalogOffFake;
 using net_shell_test::kAnalogOnFake;
 using net_shell_test::kDiagFake;
+using net_shell_test::kEepromFake;
 using net_shell_test::kFakeCount;
 using net_shell_test::kFakeOfRow;
 using net_shell_test::kFollowFake;
@@ -154,8 +157,22 @@ struct AnalogSide {
     api::AnalogAutoEndpoint autoOff{autos, api::AnalogSwitch::Off};
 };
 
+/// The real EEPROM endpoint of net_api over its fakes.
+// uses-cert: stamp GOLD A0BE-DE04-D8EA-239D
+struct EepromSide {
+    // uses-cert: stamp GOLD F941-CAC4-5FBA-CCBB
+    explicit EepromSide(Ports& ports)
+        : endpoint{control, ports.gate, dispatcher}
+    {
+    }
+
+    api_test::FakeU14Control control;
+    commands::CommandDispatcher dispatcher;
+    api::DspEepromEndpoint endpoint;
+};
+
 /// Every real endpoint over its fake port.
-// uses-cert: stamp GOLD 9904-86F1-73EE-72C2
+// uses-cert: stamp GOLD B848-4C32-B8BB-1C5B
 struct RealEndpoints {
     Ports ports;
     TunerSide tuner{ports};
@@ -163,9 +180,10 @@ struct RealEndpoints {
     StationSide stations{ports};
     api::DiagEndpoint diag{ports.diag, ports.gate};
     AnalogSide analog{ports};
+    EepromSide eeprom{ports};
 
     /// The references the server takes.
-    // uses-cert: stamp GOLD 9F88-5F77-E895-1AB8
+    // uses-cert: stamp GOLD 23ED-18CC-814B-8242
     net_shell::ApiEndpoints all()
     {
         return {{tuner.status, tuner.services, tuner.tune, tuner.play,
@@ -174,8 +192,8 @@ struct RealEndpoints {
                 {stations.list, stations.remove, stations.reorder,
                  stations.reset, stations.tune},
                 diag,
-                {analog.on, analog.off, analog.autoOn,
-                 analog.autoOff}};
+                {analog.on, analog.off, analog.autoOn, analog.autoOff},
+                eeprom.endpoint};
     }
 };
 
@@ -198,7 +216,7 @@ protected:
 };
 
 /// The server over one fake endpoint per endpoint reference.
-// uses-cert: stamp GOLD 2323-0442-1030-6D56
+// uses-cert: stamp GOLD E707-AC60-6F8D-1564
 struct MappingRig {
     FakeEspHttpApi http;
     std::array<FakeEndpoint, kFakeCount> fakes;
@@ -210,8 +228,8 @@ struct MappingRig {
                 fakes[kReorderFake], fakes[kResetFake], fakes[kTuneFake]},
                fakes[kDiagFake],
                {fakes[kAnalogOnFake], fakes[kAnalogOffFake],
-                fakes[kAnalogAutoOnFake],
-                fakes[kAnalogAutoOffFake]}}};
+                fakes[kAnalogAutoOnFake], fakes[kAnalogAutoOffFake]},
+               fakes[kEepromFake]}};
 
     /// True when a request of the row reaches the endpoint it belongs to.
     // uses-cert: stamp GOLD 0308-59D7-7601-5861
@@ -409,13 +427,14 @@ TEST_F(ApiServerTest, TheStationTuneIsRegisteredForPost)
     EXPECT_EQ(endpoints_.ports.tuner.calls.mutations, 1U);
 }
 
-// uses-cert: stamp GOLD 1D26-96F8-9C4C-885E
+// uses-cert: stamp GOLD 8BBD-BE6E-F1AE-9186
 TEST_F(ApiServerTest, TheAnalogRoutesReachTheDispatcherPorts)
 {
     ASSERT_TRUE(server_.start().has_value());
 
     for (const api::ApiRoute& route : api::kApiRouteTable) {
-        if (route.command >= commands::CommandId::AnalogOn) {
+        if (route.command >= commands::CommandId::AnalogOn &&
+            route.command <= commands::CommandId::AnalogAutoOff) {
             EXPECT_EQ(send(route, ""), boot::kHttpStatusOk) << route.path;
         }
     }

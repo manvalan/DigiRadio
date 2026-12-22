@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B4CA-0CA1-E302-029F
+// uses-cert: stamp-file GOLD DA3A-ECDB-5320-63BD
 /// @file
 /// Sample values of the radio adapter tests. Every value is synthetic.
 #pragma once
@@ -40,5 +40,8 @@ constexpr std::uint8_t kBootedVolume = 63;
 /// DAB measure.
 constexpr std::uint8_t kCnr = 14;
 constexpr std::uint8_t kFicQuality = 98;
+
+/// A wait of a scan: a whole number of poll periods.
+constexpr int kScanWaitMs = 1000;
 
 }  // namespace radio_api_test

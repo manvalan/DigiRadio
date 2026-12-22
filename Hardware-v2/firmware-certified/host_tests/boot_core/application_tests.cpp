@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 161F-FB77-A659-A444
+// uses-cert: stamp-file GOLD D064-CEFE-2966-EE40
 /// @file
 /// Host tests of the start order: record the boot first, read the recovery
 /// button, apply the guard, connect, serve, and confirm only after the window.
@@ -8,133 +8,11 @@
 
 #include <gtest/gtest.h>
 
-#include "boot/application.hpp"
-#include "boot/boot_constants.hpp"
-#include "boot/boot_loop_guard.hpp"
-#include "boot/button.hpp"
-#include "boot/health_report.hpp"
-#include "fakes.hpp"
-#include "fakes_io.hpp"
-#include "self_test_fixtures.hpp"
+#include "application_fixtures.hpp"
+#include "test_constants.hpp"
 #include "../instant_at.hpp"
 
-namespace {
-
 using test_time::at;
-
-/// Index of the first OTA slot.
-constexpr std::uint8_t kFirstSlot = 0;
-
-/// Index of the second OTA slot, where the safe image lives.
-constexpr std::uint8_t kSecondSlot = 1;
-
-/// Samples taken during the recovery window.
-constexpr std::size_t kWindowSamples =
-    boot::kRecoveryWindow.value() / boot::kButtonPoll.value();
-
-/// Health of a board that is working, with the given uptime.
-// uses-cert: stamp GOLD 1523-F101-762F-6A19
-boot::HealthReport healthAt(core::Delay<core::ms> uptime)
-{
-    boot::HealthReport report{};
-    report.snapshot = boot::HealthSnapshot{at(uptime), true, true, false,
-                                           boot::HistoryHealth::Ok};
-    report.reset = boot::ResetKind::PowerOn;
-    return report;
-}
-
-/// Fakes of the recovery window: the button, the wait, the slots and the
-/// boot control.
-// uses-cert: stamp GOLD 7B28-F467-3F60-E0CC
-class RecoveryFakes {
-public:
-    /// Binds the fakes to the log, with a button that reads the given level.
-    // uses-cert: stamp GOLD 2408-02B8-C725-70AC
-    RecoveryFakes(fakes::CallLog& log, boot::ButtonLevel level)
-        : button(log, level), delay(log), slots(log), control(log)
-    {
-    }
-
-    /// Collaborators of the recovery window, as the application takes them.
-    // uses-cert: stamp GOLD FC48-F7E0-DD2D-42AC
-    [[nodiscard]] boot::RecoveryServices services()
-    {
-        return boot::RecoveryServices{button, delay, slots, control};
-    }
-
-    fakes::FakeButton button;
-    fakes::FakeDelay delay;
-    fakes::FakeSlotTable slots;
-    fakes::FakeBootControl control;
-};
-
-/// Fakes of the network start: the credentials, the station and the server.
-// uses-cert: stamp GOLD 6A72-7C0B-6738-6D43
-class NetworkFakes {
-public:
-    /// Binds the fakes to the shared log.
-    // uses-cert: stamp GOLD C477-C951-B03D-174C
-    explicit NetworkFakes(fakes::CallLog& log)
-        : stack(log), credentials(log), wifi(log), http(log)
-    {
-    }
-
-    /// Collaborators of the network start, as the application takes them.
-    // uses-cert: stamp GOLD 360E-BA9C-0E00-2B8E
-    [[nodiscard]] boot::NetworkServices services()
-    {
-        return boot::NetworkServices{stack, credentials, wifi, http, presence,
-                                     stackStatus};
-    }
-
-    fakes::FakeNetworkStack stack;
-    fakes::FakeCredentialSource credentials;
-    fakes::FakeWifi wifi;
-    fakes::FakeHttpListener http;
-    boot::CredentialPresenceCell presence;
-    boot::NetworkStackStatusCell stackStatus;
-};
-
-}  // namespace
-
-/// Every fake of one board, with the application built over them.
-// uses-cert: stamp GOLD FBE0-93FC-7618-129C
-class ApplicationTest : public ::testing::Test {
-protected:
-    /// Board whose recovery button reads the given level.
-    // uses-cert: stamp GOLD EE16-01CD-6EA9-2B5D
-    explicit ApplicationTest(
-        boot::ButtonLevel level = boot::ButtonLevel::Released)
-        : recovery_(log_, level)
-    {
-        fakes::arrangeProductionRunningBesideSafe(recovery_.slots);
-        health_.setReport(healthAt(boot::kStabilityWindow));
-        selfTest_.setReport(fixtures::passedReport());
-    }
-
-    /// Application over the board's fakes.
-    // uses-cert: stamp GOLD C0D5-D62E-37B4-FC96
-    boot::Application application()
-    {
-        return boot::Application(services());
-    }
-
-    /// Services that wire the fakes of this board.
-    // uses-cert: stamp GOLD DD9E-D5B6-C619-6AAA
-    boot::Services services()
-    {
-        return boot::Services{guard_, recovery_.services(),
-                              network_.services(), health_, selfTest_};
-    }
-
-    fakes::CallLog log_;
-    fakes::FakeResetHistory history_{log_};
-    boot::BootLoopGuard guard_{history_, boot::kMaxAbnormalResets};
-    RecoveryFakes recovery_;
-    NetworkFakes network_{log_};
-    fakes::FakeHealthSource health_;
-    fakes::FakeSelfTestSource selfTest_;
-};
 
 /// A board whose BOOT button is held for the whole window.
 // uses-cert: stamp GOLD 78DC-4A6F-4D79-C5CD
@@ -187,11 +65,11 @@ TEST_F(PressedBootTest, HeldButtonGoesToSafeBeforeNetwork)
 
 /// The guard's decision to go to safe is applied right after the button, and
 /// it stops the start the same way.
-// uses-cert: stamp GOLD DBEF-F77A-CF96-C2B8
+// uses-cert: stamp GOLD E13C-4DA0-2330-1850
 TEST_F(ApplicationTest, GuardGoToSafeStopsTheStart)
 {
-    history_.setLastReset(boot::ResetKind::Panic);
-    history_.setAbnormalCount(boot::kMaxAbnormalResets - 1);
+    guarding_.history.setLastReset(boot::ResetKind::Panic);
+    guarding_.history.setAbnormalCount(boot::kMaxAbnormalResets - 1);
     auto app = application();
     const auto outcome = app.startOrder();
     ASSERT_TRUE(outcome.has_value());
@@ -202,16 +80,16 @@ TEST_F(ApplicationTest, GuardGoToSafeStopsTheStart)
 }
 
 /// With the safe image already running, a request to go to safe boots nothing.
-// uses-cert: stamp GOLD 476C-E088-7A51-0362
+// uses-cert: stamp GOLD 0265-3C82-E190-E49E
 TEST_F(ApplicationTest, GoToSafeWhileSafeRunsBootsNothing)
 {
     recovery_.slots.setRunning(kSecondSlot);
-    history_.setLastReset(boot::ResetKind::Panic);
-    history_.setAbnormalCount(boot::kMaxAbnormalResets - 1);
+    guarding_.history.setLastReset(boot::ResetKind::Panic);
+    guarding_.history.setAbnormalCount(boot::kMaxAbnormalResets - 1);
     auto app = application();
     const auto outcome = app.startOrder();
     ASSERT_TRUE(outcome.has_value());
-    EXPECT_EQ(*outcome, boot::StartOutcome::Continued);
+    EXPECT_EQ(*outcome, boot::StartOutcome::MinimalMode);
     EXPECT_EQ(log_.countOf("control.restart"), 0U);
 }
 
@@ -255,16 +133,16 @@ TEST_F(ApplicationTest, ServerThatCannotStartWhileSafeRunsBootsNothing)
 
 /// No confirmation happens during the start order, nor before the stability
 /// window; at the window a healthy board is confirmed once.
-// uses-cert: stamp GOLD C529-A270-E399-A58F
+// uses-cert: stamp GOLD A2C8-442D-9A5E-0554
 TEST_F(ApplicationTest, NothingIsConfirmedBeforeTheWindow)
 {
     auto app = application();
     static_cast<void>(app.startOrder());
     EXPECT_EQ(log_.countOf("control.confirm"), 0U);
     static_cast<void>(app.confirmTick(
-        at(boot::kStabilityWindow - core::Delay<core::ms>{1})));
+        at(boot_test::kJustUnderOneHourMs)));
     EXPECT_EQ(log_.countOf("control.confirm"), 0U);
-    static_cast<void>(app.confirmTick(at(boot::kStabilityWindow)));
+    static_cast<void>(app.confirmTick(at(boot_test::kOneHourMs)));
     EXPECT_EQ(log_.countOf("control.confirm"), 1U);
 }
 
@@ -345,16 +223,17 @@ TEST_F(ApplicationTest, StackStartsOnceBeforeTheStation)
 }
 
 /// A board without credentials, whose BLE is in the given state.
-// uses-cert: stamp GOLD 8B91-F4FC-B342-8824
+// uses-cert: stamp GOLD 50B3-6DAF-A2B8-0BF8
 class NoCredentialsBootTest : public ApplicationTest {
 protected:
     /// Removes the credentials and shows the BLE state on the health card.
-    // uses-cert: stamp GOLD 3679-058B-32C0-401B
-    void arrange(boot::BleStatus ble)
+    // uses-cert: stamp GOLD 93E8-51CE-1221-E958
+    void arrange(boot::BleStatus ble, boot::BleFailureCount failures = 0)
     {
         network_.credentials.setMissing();
         boot::HealthReport report = healthAt(core::Delay<core::ms>{0});
         report.radio.ble = ble;
+        report.radio.bleFailuresInARow = failures;
         health_.setReport(report);
     }
 };
@@ -370,7 +249,7 @@ TEST_F(NoCredentialsBootTest, MissingCredentialsArePublished)
 }
 
 /// With no way in, the board leaves for safe at the delay, and only once.
-// uses-cert: stamp GOLD 0E52-9C72-F59D-99F9
+// uses-cert: stamp GOLD A03B-825F-19C7-A79B
 TEST_F(NoCredentialsBootTest, NoWayInLeavesForSafeOnce)
 {
     arrange(boot::BleStatus::NoPassword);
@@ -380,7 +259,7 @@ TEST_F(NoCredentialsBootTest, NoWayInLeavesForSafeOnce)
         at(boot::kNoCredentialsSafeDelay - core::Delay<core::ms>{1})));
     EXPECT_EQ(log_.countOf("control.restart"), 0U);
     static_cast<void>(app.confirmTick(at(boot::kNoCredentialsSafeDelay)));
-    static_cast<void>(app.confirmTick(at(boot::kStabilityWindow)));
+    static_cast<void>(app.confirmTick(at(boot_test::kOneHourMs)));
     EXPECT_EQ(log_.countOf("control.selectSlot.1"), 1U);
     EXPECT_EQ(log_.countOf("control.restart"), 1U);
 }
@@ -396,6 +275,22 @@ TEST_F(NoCredentialsBootTest, RunningBleKeepsTheBoard)
     EXPECT_EQ(log_.countOf("control.restart"), 0U);
 }
 
+/// Past the delay, a stack still being retried keeps the board; the third
+/// failure in a row sends it to safe.
+// uses-cert: stamp GOLD 5CBC-7C77-DB79-26FC
+TEST_F(NoCredentialsBootTest, FailedStackLeavesOnlyAtTheThirdFailure)
+{
+    constexpr auto down = boot_test::kExpectedBleDownAfterFailures;
+    arrange(boot::BleStatus::TransportFailed, down - 1);
+    auto app = application();
+    static_cast<void>(app.startOrder());
+    static_cast<void>(app.confirmTick(at(boot::kNoCredentialsSafeDelay)));
+    EXPECT_EQ(log_.countOf("control.restart"), 0U);
+    arrange(boot::BleStatus::TransportFailed, down);
+    static_cast<void>(app.confirmTick(at(boot::kNoCredentialsSafeDelay)));
+    EXPECT_EQ(log_.countOf("control.restart"), 1U);
+}
+
 /// With the safe image running there is nowhere to go.
 // uses-cert: stamp GOLD 9042-E82D-253C-23DC
 TEST_F(NoCredentialsBootTest, NoSafeImageDoesNothing)
@@ -407,4 +302,64 @@ TEST_F(NoCredentialsBootTest, NoSafeImageDoesNothing)
     static_cast<void>(app.confirmTick(at(boot::kNoCredentialsSafeDelay)));
     EXPECT_EQ(log_.countOf("control.selectSlot.1"), 0U);
     EXPECT_EQ(log_.countOf("control.restart"), 0U);
+}
+
+/// Fixture: boots of one board, each ended by a fault reset.
+// uses-cert: stamp GOLD 0E83-81D2-E116-4B6E
+class GuardStabilityTest : public ApplicationTest {
+protected:
+    /// Every boot of the board was started by a panic.
+    // uses-cert: stamp GOLD 285C-E268-8757-50A4
+    GuardStabilityTest()
+    {
+        guarding_.history.setLastReset(boot::ResetKind::Panic);
+    }
+
+    /// Boots and runs one confirm tick at the uptime; returns the outcome
+    /// of the start.
+    // uses-cert: stamp GOLD A56C-C1E2-A9E0-10E5
+    boot::StartOutcome bootAndRunUntil(core::Delay<core::ms> uptime)
+    {
+        auto app = application();
+        const auto outcome = app.startOrder();
+        static_cast<void>(app.confirmTick(at(uptime)));
+        return outcome.value_or(boot::StartOutcome::SafeRequested);
+    }
+};
+
+/// A confirmed image whose fault resets are each hours apart never leaves.
+// uses-cert: stamp GOLD E03D-9F28-E409-CE73
+TEST_F(GuardStabilityTest, SeparatedFaultResetsNeverGoToSafe)
+{
+    conditions_.image.setState(boot::BootImageState::Valid);
+    for (std::size_t boot = 0; boot < boot_test::kManyBoots; ++boot) {
+        EXPECT_EQ(bootAndRunUntil(boot_test::kPastStableMs),
+                  boot::StartOutcome::Continued);
+    }
+    EXPECT_EQ(log_.countOf("control.selectSlot.1"), 0U);
+}
+
+/// Fault resets before the stable uptime still add up to the limit.
+// uses-cert: stamp GOLD 8E55-5420-152A-AB37
+TEST_F(GuardStabilityTest, FaultResetsInARowStillGoToSafe)
+{
+    for (std::size_t boot = 1; boot < boot::kMaxAbnormalResets; ++boot) {
+        EXPECT_EQ(bootAndRunUntil(boot_test::kJustUnderStableMs),
+                  boot::StartOutcome::Continued);
+    }
+    EXPECT_EQ(bootAndRunUntil(boot_test::kJustUnderStableMs),
+              boot::StartOutcome::SafeRequested);
+}
+
+/// The stable uptime clears the count, with nothing confirmed.
+// uses-cert: stamp GOLD 3DE8-9B93-4B81-1844
+TEST_F(GuardStabilityTest, TheCountIsClearedAtTheStableUptime)
+{
+    auto app = application();
+    static_cast<void>(app.startOrder());
+    static_cast<void>(app.confirmTick(at(boot_test::kJustUnderStableMs)));
+    EXPECT_EQ(guarding_.history.abnormalCount().value(), 1U);
+    static_cast<void>(app.confirmTick(at(boot_test::kStableMs)));
+    EXPECT_EQ(guarding_.history.abnormalCount().value(), 0U);
+    EXPECT_EQ(log_.countOf("control.confirm"), 0U);
 }

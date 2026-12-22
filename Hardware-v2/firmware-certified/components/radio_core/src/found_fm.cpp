@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5272-341E-7F54-0243
+// uses-cert: stamp-file GOLD 6C84-47F9-B08E-F5B7
 /// @file
 /// Stations from measures.
 
@@ -22,13 +22,13 @@ std::optional<FoundFm> foundOf(const FmSignal& signal) noexcept
                    .snr = signal.snr};
 }
 
-// uses-cert: stamp GOLD C953-B71B-8C41-4651
+// uses-cert: stamp GOLD 0A3D-2FAA-11C4-CAD9
 core::Ratio<core::percent> bandShare(core::Frequency<core::kHz> at,
                                      std::int32_t share) noexcept
 {
     const std::int32_t width = kFmBandTopKhz - kFmBandBottomKhz;
-    const std::int32_t above =
-        std::clamp(at.value() - kFmBandBottomKhz, 0, width);
+    const std::int32_t above = std::clamp<std::int32_t>(
+        at.value() - kFmBandBottomKhz, std::int32_t{0}, width);
     return core::Ratio<core::percent>{above / (width / share)};
 }
 

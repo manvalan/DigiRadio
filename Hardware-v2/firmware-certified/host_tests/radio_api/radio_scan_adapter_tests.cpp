@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 773D-8127-5730-273D
+// uses-cert: stamp-file GOLD DAA7-52AB-0B80-E847
 /// @file
 /// Host tests of the scan ports over a fake queue and the real scan data.
 
@@ -144,6 +144,23 @@ TEST(RadioScanAdapter, showsNoSpectrumAfterAnotherOperation)
     rig.publish({}, {});
 
     EXPECT_EQ(rig.adapter.snapshot()->state, api::SpectrumState::Idle);
+}
+
+// uses-cert: stamp GOLD 162E-F8A7-FC0C-D441
+TEST(ScanCall, StopsWaitingAtTheLimitAndCancels)
+{
+    Rig rig;
+    rig.box.begin({});
+    const core::Delay<core::ms> limit{radio_api_test::kScanWaitMs};
+
+    const auto report = rig.scans.run({}, limit);
+
+    ASSERT_FALSE(report);
+    EXPECT_EQ(report.error(), api::PortFailure::Timeout);
+    EXPECT_EQ(rig.time.nowMs(), radio_api_test::kScanWaitMs);
+    ASSERT_EQ(rig.queue.commands.size(), 2U);
+    EXPECT_TRUE(std::holds_alternative<radio::command::CancelScan>(
+        rig.queue.commands.back()));
 }
 
 }  // namespace

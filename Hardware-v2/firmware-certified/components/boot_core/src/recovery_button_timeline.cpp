@@ -8,14 +8,14 @@
 
 namespace boot {
 
-// uses-cert: stamp GOLD C520-09C1-497B-B1BE
+// uses-cert: stamp GOLD EADF-9506-D57A-8585
 RecoveryButtonTimeline::RecoveryButtonTimeline(
     core::Delay<core::ms> window, core::Delay<core::ms> hold) noexcept
     : window_(window), hold_(hold)
 {
 }
 
-// uses-cert: stamp GOLD F66C-DDC4-D6F3-BD71
+// uses-cert: stamp GOLD 58CB-E791-0C02-53B7
 void RecoveryButtonTimeline::sample(core::Delay<core::ms> elapsed,
     ButtonLevel level) noexcept
 {
@@ -32,7 +32,7 @@ void RecoveryButtonTimeline::sample(core::Delay<core::ms> elapsed,
     }
 }
 
-// uses-cert: stamp GOLD CB58-AC5D-5FB4-C96E
+// uses-cert: stamp GOLD 8987-9E76-5A48-C676
 ButtonAction RecoveryButtonTimeline::action() const noexcept
 {
     if (phase_ == Phase::Completed) {
@@ -44,7 +44,7 @@ ButtonAction RecoveryButtonTimeline::action() const noexcept
     return ButtonAction::Waiting;
 }
 
-// uses-cert: stamp GOLD F61E-16A3-4A3F-056B
+// uses-cert: stamp GOLD BCE6-4899-F204-C276
 void RecoveryButtonTimeline::reset() noexcept
 {
     phase_ = Phase::Armed;
@@ -52,7 +52,7 @@ void RecoveryButtonTimeline::reset() noexcept
     releasedRun_ = 0;
 }
 
-// uses-cert: stamp GOLD AFD4-460D-33D5-EE48
+// uses-cert: stamp GOLD EA9E-8C83-BC34-C14C
 void RecoveryButtonTimeline::sampleArmed(core::Delay<core::ms> elapsed,
     ButtonLevel level) noexcept
 {
@@ -63,7 +63,7 @@ void RecoveryButtonTimeline::sampleArmed(core::Delay<core::ms> elapsed,
     }
 }
 
-// uses-cert: stamp GOLD D50E-EEE1-BC17-2816
+// uses-cert: stamp GOLD 8627-033C-893E-7AF5
 void RecoveryButtonTimeline::samplePressing(core::Delay<core::ms> elapsed,
     ButtonLevel level) noexcept
 {
@@ -79,7 +79,7 @@ void RecoveryButtonTimeline::samplePressing(core::Delay<core::ms> elapsed,
     }
 }
 
-// uses-cert: stamp GOLD 3BCA-BD0A-739F-3D96
+// uses-cert: stamp GOLD 924D-3011-5376-5BC4
 void RecoveryButtonTimeline::startPress(core::Delay<core::ms> elapsed) noexcept
 {
     pressedSince_ = elapsed;
@@ -87,7 +87,7 @@ void RecoveryButtonTimeline::startPress(core::Delay<core::ms> elapsed) noexcept
     phase_ = Phase::Pressing;
 }
 
-// uses-cert: stamp GOLD 60DB-E0C2-EC6F-7DA7
+// uses-cert: stamp GOLD 7F97-12F3-DE0B-FCE0
 void RecoveryButtonTimeline::releasePress(
     core::Delay<core::ms> elapsed) noexcept
 {
@@ -95,14 +95,14 @@ void RecoveryButtonTimeline::releasePress(
     phase_ = windowClosed(elapsed) ? Phase::Expired : Phase::Armed;
 }
 
-// uses-cert: stamp GOLD 623A-9C08-095D-9F06
+// uses-cert: stamp GOLD 1830-29F2-4E14-2723
 bool RecoveryButtonTimeline::windowClosed(
     core::Delay<core::ms> elapsed) const noexcept
 {
     return elapsed >= window_;
 }
 
-// uses-cert: stamp GOLD 2597-4E1F-7D56-0049
+// uses-cert: stamp GOLD 2502-86C1-F199-E559
 core::Delay<core::ms> RecoveryButtonTimeline::held(
     core::Delay<core::ms> elapsed) const noexcept
 {

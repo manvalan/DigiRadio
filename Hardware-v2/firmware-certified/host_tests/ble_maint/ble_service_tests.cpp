@@ -1,70 +1,15 @@
-// uses-cert: stamp-file GOLD BDFA-06E8-345A-EC34
+// uses-cert: stamp-file GOLD 59AE-1B71-9FAB-DC38
 /// @file
 /// Host tests of the maintenance service: whether the BLE runs depends on the
 /// stored password, the advertising follows the Wi-Fi link, and failed
 /// sessions make the next ones wait.
 
 #include <cstddef>
-#include <cstdint>
+#include <string>
 
 #include <gtest/gtest.h>
 
-#include "ble_maint/ble_constants.hpp"
-#include "ble_maint/ble_service.hpp"
-#include "fake_ble_transport.hpp"
-#include "fake_password_store.hpp"
-#include "password_endpoint_rig.hpp"
-#include "password_test_constants.hpp"
-#include "../instant_at.hpp"
-
-namespace {
-
-using test_time::at;
-
-/// A duration of the service.
-using Delay = core::Delay<core::ms>;
-
-using ble_maint::AdvertisingMode;
-using ble_maint::BleState;
-using ble_maint_test::PasswordRig;
-
-/// A valid, plainly fake password.
-constexpr char kPassword[] = "fake-first-password";
-
-/// What the tests watch besides the transport: how many checks of the record
-/// ran, and the state the service published.
-// uses-cert: stamp GOLD B278-FDF8-4D3D-3895
-struct Observed {
-    /// Checks of the record the test has made due so far.
-    std::uint32_t checks = 0;
-
-    /// State the service publishes for the health card.
-    boot::BleStatusCell status;
-};
-
-/// Fixture: a service over a store that the test fills, a fake transport and
-/// a fake link.
-// uses-cert: stamp GOLD E3AB-A84C-E738-BA62
-class ServiceFixture : public ::testing::Test {
-protected:
-    PasswordRig rig_;
-    ble_maint_test::TransportLog transportLog_;
-    ble_maint_test::FakeTransport transport_{transportLog_};
-    ble_maint_test::FakeLink link_;
-    ble_maint::SessionGate gate_{rig_.guard, rig_.time.clock};
-    ble_maint::BleService service_{ble_maint::BleServiceParts{
-        rig_.store, transport_, link_, gate_, observed_.status}};
-    Observed observed_;
-
-    /// Ticks at the time of the next check of the record.
-    // uses-cert: stamp GOLD B9E4-0E40-90B7-4613
-    void nextCheck()
-    {
-        service_.tick(at(ble_maint::kBleRecheck * ++observed_.checks));
-    }
-};
-
-}  // namespace
+#include "ble_service_fixture.hpp"
 
 /// With no password stored, the BLE stays off and the transport is not asked
 /// to do anything.
@@ -375,4 +320,167 @@ TEST_F(ServiceFixture, PublishesItsStateForTheHealthCard)
 
     service_.shutdown();
     EXPECT_EQ(observed_.status.get(), boot::BleStatus::Stopped);
+}
+
+/// When the advertising does not come back after a wait, the BLE is not
+/// shown as running: the failure is published and the link is closed.
+// uses-cert: stamp GOLD 7C14-B9CC-47A4-6DC0
+TEST_F(ServiceFixture, AFailedRestartAfterAWaitIsReported)
+{
+    rig_.installPassword(kPassword);
+    service_.tick(at(Delay{0}));
+    startAWait();
+    service_.tick(at(Delay{1}));
+    transport_.failToAdvertise();
+    rig_.time.clock.setUptime(ble_maint::kBleBaseWait);
+
+    service_.tick(at(ble_maint::kBleBaseWait));
+
+    EXPECT_EQ(service_.state(), BleState::TransportFailed);
+    EXPECT_EQ(observed_.status.get(), boot::BleStatus::TransportFailed);
+    EXPECT_EQ(transportLog_.stops, 1U);
+}
+
+/// An advertise that fails right after the start is visible too.
+// uses-cert: stamp GOLD 72E0-CAD6-1467-7F17
+TEST_F(ServiceFixture, AFailedAdvertiseIsVisible)
+{
+    rig_.installPassword(kPassword);
+    transport_.failToAdvertise();
+
+    service_.tick(at(Delay{0}));
+
+    EXPECT_EQ(service_.state(), BleState::TransportFailed);
+    EXPECT_EQ(observed_.status.get(), boot::BleStatus::TransportFailed);
+}
+
+/// A stack that did not start is tried again after the first wait, and a
+/// good second attempt brings the BLE back.
+// uses-cert: stamp GOLD 3D1B-36F9-1482-1588
+TEST_F(ServiceFixture, AFailedStartIsRetriedAndRecovers)
+{
+    rig_.installPassword(kPassword);
+    transport_.failToStart();
+    service_.tick(at(Delay{0}));
+    transport_.startWorks();
+
+    expectAttemptAfter(Delay{0}, ble_maint_test::kApprovedRetryWaits.front());
+
+    EXPECT_EQ(service_.state(), BleState::Running);
+    EXPECT_EQ(observed_.status.get(), boot::BleStatus::Running);
+    EXPECT_EQ(transportLog_.advertised.size(), 1U);
+}
+
+/// Repeated failures wait longer each time, up to the ceiling.
+// uses-cert: stamp GOLD ECB9-E0D8-B650-73C2
+TEST_F(ServiceFixture, RepeatedStartFailuresWaitLongerUpToTheCeiling)
+{
+    rig_.installPassword(kPassword);
+    transport_.failToStart();
+    service_.tick(at(Delay{0}));
+    Delay now{0};
+    boot::BleFailureCount failures = 1;
+
+    for (const Delay wait : ble_maint_test::kApprovedRetryWaits) {
+        expectAttemptAfter(now, wait);
+        now = now + wait;
+        EXPECT_EQ(observed_.status.stackFailuresInARow(), ++failures);
+    }
+
+    EXPECT_EQ(service_.state(), BleState::TransportFailed);
+}
+
+/// A start that works is not enough to reset the waits: as long as the
+/// advertising fails, they keep growing.
+// uses-cert: stamp GOLD 4BBC-6C8E-4C51-1119
+TEST_F(ServiceFixture, RepeatedAdvertiseFailuresWaitLongerToo)
+{
+    rig_.installPassword(kPassword);
+    transport_.failToAdvertise();
+    service_.tick(at(Delay{0}));
+    Delay now{0};
+
+    for (const Delay wait : ble_maint_test::kApprovedRetryWaits) {
+        expectAttemptAfter(now, wait);
+        now = now + wait;
+    }
+
+    EXPECT_EQ(service_.state(), BleState::TransportFailed);
+}
+
+/// Once the BLE advertises again, the next failure waits the first wait.
+// uses-cert: stamp GOLD E3B1-A023-1157-6B92
+TEST_F(ServiceFixture, ARecoveredBleStartsFromTheFirstWaitAgain)
+{
+    const Delay first = ble_maint_test::kApprovedRetryWaits.front();
+    rig_.installPassword(kPassword);
+    link_.bringUp();
+    transport_.failToAdvertise();
+    service_.tick(at(Delay{0}));
+    expectAttemptAfter(Delay{0}, first);
+    EXPECT_EQ(observed_.status.stackFailuresInARow(), 2U);
+    transport_.advertiseWorks();
+    expectAttemptAfter(first, ble_maint_test::kApprovedRetryWaits[1]);
+    ASSERT_EQ(service_.state(), BleState::Running);
+    EXPECT_EQ(observed_.status.stackFailuresInARow(), 0U);
+    transport_.failToAdvertise();
+    link_.takeDown();
+    const Delay lost = first * 2 * 2;
+
+    service_.tick(at(lost));
+
+    ASSERT_EQ(service_.state(), BleState::TransportFailed);
+    expectAttemptAfter(lost, first);
+}
+
+/// A record of a newer version keeps the BLE off, is shown in health, and is
+/// not written over.
+// uses-cert: stamp GOLD 8EBF-D780-5CA6-F101
+TEST_F(ServiceFixture, ANewerRecordKeepsTheBleOffAndIsReported)
+{
+    rig_.store.failLoadWith(ble_maint::StoreError::NewerVersion);
+    service_.tick(at(Delay{0}));
+    nextCheck();
+    nextCheck();
+
+    EXPECT_EQ(service_.state(), BleState::StoreUnreadable);
+    EXPECT_NE(card().find(kNewerRecordNews), std::string::npos);
+    EXPECT_EQ(transportLog_.starts, 0U);
+    EXPECT_EQ(rig_.storeLog.saves, 0U);
+}
+
+/// A newer record found while the BLE runs closes it at the second check.
+// uses-cert: stamp GOLD DE4B-5031-DCD2-A56F
+TEST_F(ServiceFixture, ANewerRecordClosesTheBleAtTheSecondCheck)
+{
+    rig_.installPassword(kPassword);
+    service_.tick(at(Delay{0}));
+    EXPECT_NE(card().find(kNoRecordNews), std::string::npos);
+    rig_.store.failLoadWith(ble_maint::StoreError::NewerVersion);
+
+    nextCheck();
+    EXPECT_EQ(service_.state(), BleState::Running);
+
+    nextCheck();
+    EXPECT_EQ(service_.state(), BleState::StoreUnreadable);
+    EXPECT_EQ(transportLog_.stops, 1U);
+    EXPECT_NE(card().find(kNewerRecordNews), std::string::npos);
+}
+
+/// A failed read says nothing about the record; a good one clears the news.
+// uses-cert: stamp GOLD EBC9-18C3-0D65-7841
+TEST_F(ServiceFixture, TheNewsOfANewerRecordLastsUntilTheRecordIsRead)
+{
+    rig_.store.failLoadWith(ble_maint::StoreError::NewerVersion);
+    service_.tick(at(Delay{0}));
+    rig_.store.failLoadWith(ble_maint::StoreError::ReadFailed);
+    nextCheck();
+    EXPECT_NE(card().find(kNewerRecordNews), std::string::npos);
+
+    rig_.store.loadWorks();
+    rig_.installPassword(kPassword);
+    nextCheck();
+
+    EXPECT_NE(card().find(kNoRecordNews), std::string::npos);
+    EXPECT_EQ(service_.state(), BleState::Running);
 }

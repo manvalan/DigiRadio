@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D04A-A0A0-AB10-2158
+// uses-cert: stamp-file GOLD A21F-DE49-0DC6-8ED8
 /// @file
 /// Host tests of the DSP service: one cooperative step at a time, with the
 /// real boot, loader and committed program on fake ports.
@@ -22,12 +22,14 @@
 #include "dsp_test_constants.hpp"
 #include "fakes.hpp"
 #include "service_bench.hpp"
+#include "sent_cells.hpp"
 
 namespace {
 
 using dsp::test::Bench;
 using dsp::test::Buffer;
 using dsp::test::registerBytes;
+using dsp::test::sentToCell;
 using State = dsp::DspState;
 
 /// Steps the service many times.
@@ -64,23 +66,6 @@ std::span<const dsp::fakes::BusWrite> beforeCoreStart(
             && write.data == run;
     });
     return {bus.writes().begin(), start};
-}
-
-/// Every word these writes put into a parameter cell, in order.
-// uses-cert: stamp GOLD 50D7-4D57-8576-0711
-std::vector<Buffer> sentToCell(
-    std::span<const dsp::fakes::BusWrite> writes, std::uint16_t cell)
-{
-    std::vector<Buffer> words;
-    for (const auto& write : writes) {
-        const std::size_t cells = write.data.size() / dsp::kCellBytes;
-        if (write.address <= cell && cell < write.address + cells) {
-            const auto at = write.data.begin()
-                + (cell - write.address) * dsp::kCellBytes;
-            words.emplace_back(at, at + dsp::kCellBytes);
-        }
-    }
-    return words;
 }
 
 /// Checks a failed attempt and its cause.

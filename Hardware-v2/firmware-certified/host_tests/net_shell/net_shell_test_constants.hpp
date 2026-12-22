@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AC1E-2CD0-D27F-5D36
+// uses-cert: stamp-file GOLD 5656-CCF2-384E-AC8A
 /// @file
 /// Numbers of the net_shell tests.
 #pragma once
@@ -39,20 +39,23 @@ constexpr std::size_t kAnalogOffFake = 13;
 constexpr std::size_t kAnalogAutoOnFake = 14;
 constexpr std::size_t kAnalogAutoOffFake = 15;
 
+/// Position of the EEPROM endpoint among the fakes.
+constexpr std::size_t kEepromFake = 16;
+
 /// Position of the following endpoint among the fakes.
-constexpr std::size_t kFollowFake = 16;
+constexpr std::size_t kFollowFake = 17;
 
 /// Rows that share their endpoint with the row before them.
-constexpr std::size_t kSharedRows = 3;
+constexpr std::size_t kSharedRows = 4;
 
 /// Endpoint references of the server: one per row but the shared ones.
 constexpr std::size_t kFakeCount = api::kApiRouteCount - kSharedRows;
 
 /// The fake that each row of the route table must reach; the audio profile,
-/// the station list and following serve two rows each.
+/// the station list, the EEPROM and following serve two rows each.
 constexpr std::array<std::size_t, api::kApiRouteCount> kFakeOfRow{
-    0, 1, 2,  3,  4,  5,  5,  6,  6,
-    7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 16};
+    0,  1,  2,  3,  4,  5,  5,  6,  6,  7,  8,
+    9, 10, 11, 12, 13, 14, 15, 16, 16, 17, 17};
 
 /// Address whose suffix the app writes as "cc4db4".
 constexpr net_shell::MacAddress kBoardMac{0x00, 0x04, 0xA3,

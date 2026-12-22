@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 68CB-7161-3E8F-DB9F
+// uses-cert: stamp-file GOLD 1F1C-1E7A-9188-51D9
 /// @file
 /// Host tests of the calibration port over a fake radio queue.
 
@@ -172,4 +172,15 @@ TEST(CalibrationAdapter, TellsWhenTheRadioDoesNotAnswer)
     EXPECT_EQ(rig.measure().error(), Failure::Timeout);
     rig.queue.failure = radio_api::QueueFailure::Full;
     EXPECT_EQ(rig.measure().error(), Failure::Unavailable);
+}
+
+// uses-cert: stamp GOLD 5A30-83DF-B3B2-317F
+TEST(CalibrationAdapter, AsksNothingToTheRadioWithTheAnalogSideOff)
+{
+    Rig rig;
+    rig.propose();
+    rig.queue.got.reset();
+    rig.analog.on = false;
+    EXPECT_EQ(rig.apply().error(), Failure::AnalogOff);
+    EXPECT_FALSE(rig.queue.got.has_value());
 }

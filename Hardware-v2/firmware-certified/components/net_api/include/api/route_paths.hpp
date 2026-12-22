@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD EE78-C0BB-9CF4-4044
+// uses-cert: stamp-file GOLD 6F0E-8D68-6B92-DEA3
 /// @file
 /// Paths of the application API and the size of its route table.
 #pragma once
@@ -55,10 +55,16 @@ constexpr char kAnalogAutoOnPath[] = "/api/analog/auto/on";
 /// Stores that only a command powers the analog domain on.
 constexpr char kAnalogAutoOffPath[] = "/api/analog/auto/off";
 
+/// Self boot EEPROM of the DSP: what is known of it.
+constexpr char kDspEepromPath[] = "/api/dsp/eeprom";
+
+/// Reading and comparing the EEPROM of the DSP.
+constexpr char kDspEepromReadPath[] = "/api/dsp/eeprom/read";
+
 /// Service following, read and set.
 constexpr char kTunerFollowPath[] = "/api/tuner/af";
 
 /// Rows of the route table.
-constexpr std::size_t kApiRouteCount = 20;
+constexpr std::size_t kApiRouteCount = 22;
 
 }  // namespace api

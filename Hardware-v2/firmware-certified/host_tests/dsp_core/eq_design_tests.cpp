@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD EDC0-4D2E-5BA9-408D
+// uses-cert: stamp-file GOLD 24FB-9B15-E024-8FFB
 /// @file
 /// Host tests of the parametric EQ design: peaking filter, band validation,
 /// stages and the 8.24 words in memory order.
@@ -12,6 +12,7 @@
 #include "dsp/eq_settings.hpp"
 #include "dsp/eq_words.hpp"
 #include "dsp_test_constants.hpp"
+#include "eq_test_constants.hpp"
 
 namespace {
 
@@ -124,5 +125,26 @@ TEST(EqWords, SaturationAndNanAreRefused)
         const auto words = dsp::eqWords({1, 0, 0, bad, 0});
         ASSERT_FALSE(words) << bad;
         EXPECT_EQ(words.error(), dsp::DspError::BadArgument);
+    }
+}
+
+/// A pole on or outside the unit circle is refused, at every edge of the
+/// stability triangle.
+// uses-cert: stamp GOLD B5F3-3141-50B3-867C
+TEST(EqWords, UnstableFiltersAreRefused)
+{
+    for (const dsp::Biquad& filter : dsp::test::kUnstableFilters) {
+        const auto words = dsp::eqWords(filter);
+        ASSERT_FALSE(words) << filter.a1 << " " << filter.a2;
+        EXPECT_EQ(words.error(), dsp::DspError::Unstable);
+    }
+}
+
+/// One LSB inside the triangle is still a stable filter.
+// uses-cert: stamp GOLD A8A5-BF51-BAC4-8771
+TEST(EqWords, FiltersJustInsideTheTriangleAreAccepted)
+{
+    for (const dsp::Biquad& filter : dsp::test::kBarelyStableFilters) {
+        EXPECT_TRUE(dsp::eqWords(filter)) << filter.a1 << " " << filter.a2;
     }
 }
