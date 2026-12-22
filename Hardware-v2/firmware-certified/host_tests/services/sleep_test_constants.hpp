@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A923-8126-5438-5D5E
+// uses-cert: stamp-file GOLD 905C-850A-5604-80B4
 /// @file
 /// Values used by the tests of the sleep timer.
 #pragma once
@@ -39,9 +39,35 @@ constexpr core::Delay<core::ms> kOneMs{1};
 constexpr core::Delay<core::ms> kHalfFadeAtMs{105000};
 constexpr core::Delay<core::ms> kLastSleepMs{119999};
 
-/// The attenuation half way through the fade out and at its end.
-constexpr core::Level<core::dB> kNoAttenuation{0};
-constexpr core::Level<core::dB> kHalfFadeDb{-22};
-constexpr core::Level<core::dB> kLastFadeDb{-44};
+/// The first instant of the clock, before the start.
+constexpr core::Instant<core::ms> kBeforeTheStart{core::Delay<core::ms>{0}};
+
+/// Progress of the fade out at its start, middle, last instant and end.
+constexpr svc::FadeProgress kNoProgress =
+    svc::FadeProgress::fixed(core::Ratio<core::percent>{0});
+constexpr svc::FadeProgress kHalfProgress =
+    svc::FadeProgress::fixed(core::Ratio<core::percent>{50});
+constexpr svc::FadeProgress kLastProgress =
+    svc::FadeProgress::fixed(core::Ratio<core::percent>{99});
+constexpr svc::FadeProgress kFullProgress =
+    svc::FadeProgress::fixed(core::Ratio<core::percent>{100});
+
+/// Chosen volumes and what they are faded to.
+constexpr core::VolumeLevel kQuietChoice =
+    core::VolumeLevel::fixed(core::Level<core::ddB>{-300});
+constexpr core::VolumeLevel kQuietAtHalf =
+    core::VolumeLevel::fixed(core::Level<core::ddB>{-550});
+constexpr core::VolumeLevel kQuietAtLast =
+    core::VolumeLevel::fixed(core::Level<core::ddB>{-795});
+constexpr core::VolumeLevel kSilent =
+    core::VolumeLevel::fixed(core::Level<core::ddB>{-800});
+constexpr core::VolumeLevel kFlatChoice =
+    core::VolumeLevel::fixed(core::Level<core::ddB>{0});
+constexpr core::VolumeLevel kFlatAtHalf =
+    core::VolumeLevel::fixed(core::Level<core::ddB>{-400});
+constexpr core::VolumeLevel kLoudestChoice =
+    core::VolumeLevel::fixed(core::Level<core::ddB>{120});
+constexpr core::VolumeLevel kLoudestAtHalf =
+    core::VolumeLevel::fixed(core::Level<core::ddB>{-340});
 
 }  // namespace svc_test

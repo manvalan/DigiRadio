@@ -1,21 +1,12 @@
-// uses-cert: stamp-file GOLD B2F2-D8D5-C99E-F4A4
+// uses-cert: stamp-file GOLD 406B-EE8F-862A-4B30
 /// @file
 /// The sleep countdown.
 
 #include "svc/sleep_timer.hpp"
 
+#include <algorithm>
+
 namespace svc {
-namespace {
-
-/// A tick that asks for no change of volume.
-// uses-cert: stamp GOLD 5F67-7545-767A-AB16
-constexpr SleepStep plainStep(SleepAction action)
-{
-    return {action, core::Level<core::dB>{0}};
-}
-
-}  // namespace
-
 // uses-cert: stamp GOLD 28CC-EF75-8101-936D
 void SleepTimer::start(SleepMinutes length,
                        core::Instant<core::ms> now) noexcept
@@ -26,30 +17,33 @@ void SleepTimer::start(SleepMinutes length,
 // uses-cert: stamp GOLD 4A40-5136-F8DB-5C03
 bool SleepTimer::active() const noexcept { return countdown_.has_value(); }
 
-// uses-cert: stamp GOLD DFF0-F372-0653-7D3C
+// uses-cert: stamp GOLD 13AF-FBD8-9D24-5E7B
 SleepStep SleepTimer::tick(core::Instant<core::ms> now)
 {
     if (!countdown_) {
-        return plainStep(SleepAction::Nothing);
+        return NoStep{};
     }
-    const core::Delay<core::ms> elapsed = now - countdown_->start;
+    const core::Delay<core::ms> elapsed = std::max(
+        now - countdown_->start, core::Delay<core::ms>{0});
     if (elapsed < countdown_->duration) {
         return stepBeforeEnd(countdown_->duration - elapsed);
     }
     countdown_.reset();
-    return plainStep(SleepAction::Standby);
+    return StandbyStep{};
 }
 
-// uses-cert: stamp GOLD ED92-5AF3-AB52-C8E5
+// uses-cert: stamp GOLD 367A-6134-0019-2997
 SleepStep SleepTimer::stepBeforeEnd(core::Delay<core::ms> remaining)
 {
     if (remaining > kSleepFadeOut) {
-        return plainStep(SleepAction::Nothing);
+        return NoStep{};
     }
     const core::Delay<core::ms> faded = kSleepFadeOut - remaining;
-    const auto attenuation = static_cast<core::dB::Rep>(
-        faded.value() * kSleepFadeOutFloor.value() / kSleepFadeOut.value());
-    return {SleepAction::FadeOut, core::Level<core::dB>{attenuation}};
+    const auto percent = static_cast<core::percent::Rep>(
+        faded.value() * core::PercentRange::kMax.value() /
+        kSleepFadeOut.value());
+    // Time is left, so less than the whole fade has passed.
+    return FadeStep{*FadeProgress::make(core::Ratio<core::percent>{percent})};
 }
 
 // uses-cert: stamp GOLD 49FD-71F4-9746-C7D5

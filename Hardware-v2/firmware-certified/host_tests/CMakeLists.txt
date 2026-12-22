@@ -1347,7 +1347,8 @@ add_test(NAME alarm_ramp_tests COMMAND alarm_ramp_tests)
 add_library(svc_clock
   ../components/services/src/rome_time.cpp
   ../components/services/src/clock.cpp
-  ../components/services/src/sleep_timer.cpp)
+  ../components/services/src/sleep_timer.cpp
+  ../components/services/src/sleep_fade.cpp)
 target_include_directories(svc_clock PUBLIC ../components/services/include)
 target_link_libraries(svc_clock PUBLIC core)
 
@@ -1366,6 +1367,10 @@ add_test(NAME clock_tests COMMAND clock_tests)
 add_executable(sleep_timer_tests services/sleep_timer_tests.cpp)
 target_link_libraries(sleep_timer_tests PRIVATE svc_clock GTest::gtest_main)
 add_test(NAME sleep_timer_tests COMMAND sleep_timer_tests)
+
+add_executable(sleep_fade_tests services/sleep_fade_tests.cpp)
+target_link_libraries(sleep_fade_tests PRIVATE svc_clock GTest::gtest_main)
+add_test(NAME sleep_fade_tests COMMAND sleep_fade_tests)
 # ---- audio_io (chapter 8) ----
 add_library(aio_lib
   ../components/audio_io/src/i2s_link_config.cpp
