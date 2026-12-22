@@ -1601,3 +1601,23 @@ add_executable(station_tune_endpoint_tests
 target_link_libraries(station_tune_endpoint_tests PRIVATE net_api
   GTest::gtest_main)
 add_test(NAME station_tune_endpoint_tests COMMAND station_tune_endpoint_tests)
+
+# ---- composition of the services (10.9) -------------------------------
+add_library(compose_lib
+  ../components/services_shell/src/locked_playback_memory.cpp
+  ../components/services_compose/src/station_load_watch.cpp
+  ../components/services_compose/src/services_boot.cpp)
+target_include_directories(compose_lib PUBLIC
+  ../components/services_compose/include)
+target_link_libraries(compose_lib PUBLIC svc_migration_shell svc_playback
+  svc_source boot_core)
+
+foreach(compose_test services_boot station_load_watch)
+  add_executable(${compose_test}_tests
+    services_compose/${compose_test}_tests.cpp)
+  target_include_directories(${compose_test}_tests PRIVATE
+    ${CMAKE_CURRENT_SOURCE_DIR})
+  target_link_libraries(${compose_test}_tests PRIVATE compose_lib
+    GTest::gtest_main)
+  add_test(NAME ${compose_test}_tests COMMAND ${compose_test}_tests)
+endforeach()

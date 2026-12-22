@@ -1,0 +1,10 @@
+# Composition of the services (10.9): order of the start-up loads, the works
+# of the one services loop, the adapters between the ports of the services
+# and their parts of the health card. Pure C++, tested on the host.
+set(srcs)
+
+# Start-up loads (10.9-N2).
+list(APPEND srcs "src/station_load_watch.cpp" "src/services_boot.cpp")
+
+idf_component_register(SRCS ${srcs} INCLUDE_DIRS "include"
+                       REQUIRES services services_shell core boot_core)
