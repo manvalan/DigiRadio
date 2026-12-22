@@ -1142,6 +1142,7 @@ add_library(net_api
   ../components/net_api/src/tuner_query_endpoints.cpp
   ../components/net_api/src/tuner_command_endpoints.cpp
   ../components/net_api/src/audio_endpoint.cpp
+  ../components/net_api/src/dsp_eeprom_endpoint.cpp
   ../components/net_api/src/diag_codec.cpp
   ../components/net_api/src/diag_endpoint.cpp
   ../components/net_api/src/station_codec.cpp
@@ -1632,6 +1633,11 @@ add_test(NAME dsp_ports_tests COMMAND dsp_ports_tests)
 add_executable(health_sections_tests boot_core/health_sections_tests.cpp)
 target_link_libraries(health_sections_tests PRIVATE net_api GTest::gtest_main)
 add_test(NAME health_sections_tests COMMAND health_sections_tests)
+add_executable(dsp_eeprom_endpoint_tests
+  net_api/dsp_eeprom_endpoint_tests.cpp)
+target_link_libraries(dsp_eeprom_endpoint_tests PRIVATE net_api
+  GTest::gtest_main)
+add_test(NAME dsp_eeprom_endpoint_tests COMMAND dsp_eeprom_endpoint_tests)
 add_executable(station_codec_tests net_api/station_codec_tests.cpp)
 target_link_libraries(station_codec_tests PRIVATE net_api GTest::gtest_main)
 add_test(NAME station_codec_tests COMMAND station_codec_tests)
