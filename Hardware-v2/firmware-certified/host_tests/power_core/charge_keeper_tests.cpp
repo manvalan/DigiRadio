@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DA32-7E79-9D8F-523C
+// uses-cert: stamp-file GOLD A793-610E-8A3A-854B
 /// @file
 /// Host tests of the charge enable that follows the declared battery.
 
@@ -18,10 +18,12 @@ using platform::PlatformError;
 using power::BatteryFitted;
 
 /// A keeper over a charger left as the start-up leaves it.
-// uses-cert: stamp GOLD 576A-BAF0-9944-9FFE
+// uses-cert: stamp GOLD FC47-EE95-BF1B-9C3C
 struct KeeperRig {
-    // uses-cert: stamp GOLD 58FC-BE50-CBCF-7056
-    KeeperRig()
+    // uses-cert: stamp GOLD C674-C66C-8881-9F04
+    explicit KeeperRig(const platform::PlatformResult<power::StartupReport>&
+                           boot = power::StartupReport{})
+        : keeper{{charger, fitment, power::ChargeSafety::fromBoot(boot)}}
     {
         (void)charger.configureSafeCharge(
             *power::ChargeLimit::fromMilliamps(power::kMaxChargeMa));
@@ -38,7 +40,7 @@ struct KeeperRig {
     power_test::RecordingI2cBus bus;
     power::Bq25896 charger{bus};
     power_test::FakeBatteryFitment fitment;
-    power::ChargeKeeper keeper{{charger, fitment}};
+    power::ChargeKeeper keeper;
 };
 
 /// Expects the error and a charger that does not charge.
@@ -157,4 +159,30 @@ TEST(ChargeKeeper, ReportsAChargeBitThatDoesNotStick)
     KeeperRig rig;
     rig.bus.inject({.stuckWrite = power::kRegPowerOnConfig});
     expectRefusal(rig, PlatformError::Driver);
+}
+
+// uses-cert: stamp GOLD 89EF-A5D5-9BAB-86C9
+TEST(ChargeKeeper, NeverEnablesTheChargeAfterAFailedStartUp)
+{
+    KeeperRig rig{std::unexpected(PlatformError::Busy)};
+    rig.bus.setByte(power::kRegPowerOnConfig, power_test::kResetConfigByte);
+    const auto before = rig.bus.writes().size();
+    expectRefusal(rig, PlatformError::Busy);
+    ASSERT_TRUE(rig.keeper.tick().error() == PlatformError::Busy);
+    ASSERT_EQ(rig.bus.writes().size(), before + 1);
+    EXPECT_EQ(rig.bus.writes().back().reg, power::kRegPowerOnConfig);
+    EXPECT_EQ(rig.bus.writes().back().value
+                  & power_test::kExpectedChargeEnableBit,
+              0);
+}
+
+// uses-cert: stamp GOLD 2220-6BF1-4AEE-291B
+TEST(ChargeKeeper, KeepsTheStartUpErrorWhenTheChargeCannotBeTurnedOff)
+{
+    KeeperRig rig{std::unexpected(PlatformError::Busy)};
+    rig.bus.setByte(power::kRegPowerOnConfig, power_test::kResetConfigByte);
+    rig.bus.inject({.stuckWrite = power::kRegPowerOnConfig});
+    const auto status = rig.keeper.tick();
+    ASSERT_FALSE(status.has_value());
+    EXPECT_EQ(status.error(), PlatformError::Busy);
 }

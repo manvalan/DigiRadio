@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9395-25A8-F288-DA41
+// uses-cert: stamp-file GOLD DC1C-A2FB-78DB-7A40
 /// @file
 /// Host tests of the periodic power status.
 
@@ -40,7 +40,7 @@ struct FakeBoard {
 };
 
 /// A monitor over a fake charger, gauge and alert line.
-// uses-cert: stamp GOLD CC6E-6651-1175-AE42
+// uses-cert: stamp GOLD 46A1-910F-989A-85FB
 struct MonitorRig : FakeBoard {
     // uses-cert: stamp GOLD B6E2-D9DA-18F0-27AB
     MonitorRig() { pin.setInputLevel(1); }
@@ -69,7 +69,9 @@ struct MonitorRig : FakeBoard {
     power::Max17048 gauge{gaugeBus};
     power::PowerAlert alert{pin};
     power_test::FakeBatteryFitment fitment;
-    power::ChargeKeeper keeper{{charger, fitment}};
+    power::ChargeKeeper keeper{
+        {charger, fitment,
+         power::ChargeSafety::fromBoot(power::StartupReport{})}};
     power::PowerMonitor monitor{charger, gauge, alert, keeper};
 };
 
