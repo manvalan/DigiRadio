@@ -22,13 +22,13 @@
   "level": "gold",
   "summary": {
     "module": {
-      "gold": 1499
+      "gold": 1518
     },
     "class": {
-      "gold": 1506
+      "gold": 1515
     },
     "function": {
-      "gold": 6230
+      "gold": 6292
     }
   },
   "failures": {},
@@ -43743,6 +43743,240 @@
     },
     {
       "kind": "module",
+      "name": "components/core/include/core/json.hpp",
+      "path": "components/core/include/core/json.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        50
+      ],
+      "sha256": "51f677a2094ca72dedce71a0ad830127b72558dc177bccb29ce023d6ded1b8f2",
+      "metrics": {
+        "length_lines": 48,
+        "max_line_width": 74,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "AC9C-D948-E756-5248",
+      "children": [
+        {
+          "kind": "class",
+          "name": "core::json::Limits",
+          "path": "components/core/include/core/json.hpp",
+          "language": "cpp",
+          "lines": [
+            17,
+            24
+          ],
+          "sha256": "b31d1c249f9ed9b1d1c6f42cba0f5e9df9baddacff26019c605e1876e56f4f20",
+          "metrics": {
+            "field_count": 3,
+            "method_count": 0,
+            "length_lines": 8,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "55C5-1672-E0FA-3069",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/core/include/core/json_constants.hpp",
+      "path": "components/core/include/core/json_constants.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        146
+      ],
+      "sha256": "1b75862b8187a7762f23f8ceb11e9c3e2ccfd54bff922a61b7af10cb0ecbc73c",
+      "metrics": {
+        "length_lines": 142,
+        "max_line_width": 74,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "75E1-D88D-CA68-6608",
+      "children": [
+        {
+          "kind": "class",
+          "name": "core::json::Escape",
+          "path": "components/core/include/core/json_constants.hpp",
+          "language": "cpp",
+          "lines": [
+            70,
+            75
+          ],
+          "sha256": "7943e971dd709087cab75309e1a32a2093642ff177cca0a7a4c976129152952a",
+          "metrics": {
+            "field_count": 2,
+            "method_count": 0,
+            "length_lines": 6,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "4D18-C709-D961-EF32",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "core::json::ByteRange",
+          "path": "components/core/include/core/json_constants.hpp",
+          "language": "cpp",
+          "lines": [
+            100,
+            105
+          ],
+          "sha256": "24af57c0a500cfe8724e4581414bf0e36deef6eee7f0ca45f2876413046f865b",
+          "metrics": {
+            "field_count": 2,
+            "method_count": 0,
+            "length_lines": 6,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "0F1C-E861-E04D-9159",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "core::json::Utf8Form",
+          "path": "components/core/include/core/json_constants.hpp",
+          "language": "cpp",
+          "lines": [
+            110,
+            118
+          ],
+          "sha256": "37af8c214e27e9c3ce4ac3b2a23d9165c469cf6b516d2e6469673e5cca14c30d",
+          "metrics": {
+            "field_count": 3,
+            "method_count": 0,
+            "length_lines": 9,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "078F-3976-F9E3-97CF",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/core/include/core/json_ranges.hpp",
+      "path": "components/core/include/core/json_ranges.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        37
+      ],
+      "sha256": "18c9b5cdbc8b2427aedcecf4697d2715baebc82858c91d74de5d687d4a45a862",
+      "metrics": {
+        "length_lines": 34,
+        "max_line_width": 70,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "3EC4-3CDD-357E-1F8B",
+      "children": [
+        {
+          "kind": "class",
+          "name": "core::json::NestingDepthRange",
+          "path": "components/core/include/core/json_ranges.hpp",
+          "language": "cpp",
+          "lines": [
+            15,
+            20
+          ],
+          "sha256": "25490e6183a0a1f056834585a8f6a19b6bd0d71b7cfc860f7f87fcd5eb7a6688",
+          "metrics": {
+            "field_count": 0,
+            "method_count": 0,
+            "length_lines": 6,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "5452-BA01-3DDF-5D30",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "core::json::MemberCountRange",
+          "path": "components/core/include/core/json_ranges.hpp",
+          "language": "cpp",
+          "lines": [
+            24,
+            29
+          ],
+          "sha256": "d5e93e68e7628c1949c6fc5a63cb0b87e066e84543380bde9686861206f15b81",
+          "metrics": {
+            "field_count": 0,
+            "method_count": 0,
+            "length_lines": 6,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "C72A-5B2B-66AB-6CA6",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "components/core/include/core/levels.hpp",
       "path": "components/core/include/core/levels.hpp",
       "language": "cpp",
@@ -47029,6 +47263,1635 @@
           "certified": true,
           "stamp": "8EA4-95A8-0437-6F02",
           "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/core/src/json/escape.cpp",
+      "path": "components/core/src/json/escape.cpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        112
+      ],
+      "sha256": "d75d289167cd8b109dada7a77273ae325d7042bf91a0cc878fc59753acfe7824",
+      "metrics": {
+        "length_lines": 105,
+        "max_line_width": 76,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "7F0C-2121-C16B-D636",
+      "children": [
+        {
+          "kind": "function",
+          "name": "core::json::detail::badEscape",
+          "path": "components/core/src/json/escape.cpp",
+          "language": "cpp",
+          "lines": [
+            17,
+            20
+          ],
+          "sha256": "6a9aec37342a32e67ea6f8cbdc69e4314745571fe411ce595b7e84908b868d00",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 0,
+            "length_lines": 4,
+            "max_line_width": 51,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "4CEA-B44B-8453-E213",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "core::json::detail::takeHexUnit",
+          "path": "components/core/src/json/escape.cpp",
+          "language": "cpp",
+          "lines": [
+            24,
+            38
+          ],
+          "sha256": "fc7f1c45c22bc9bdb0bc3c143f008b2005b770934ad7ffd04b0de054c44fb1ef",
+          "metrics": {
+            "cyclomatic_complexity": 3,
+            "parameter_count": 1,
+            "length_lines": 15,
+            "max_line_width": 74,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 3,
+            "boolean_parameters": 0,
+            "activated_objects": 5,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "9189-2128-D3F1-4011",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "core::json::detail::expectSecondEscape",
+          "path": "components/core/src/json/escape.cpp",
+          "language": "cpp",
+          "lines": [
+            42,
+            52
+          ],
+          "sha256": "0476496fa1861184ee627a7556aff9c9a7c01a1019fa4dfe8d884c350c796d56",
+          "metrics": {
+            "cyclomatic_complexity": 3,
+            "parameter_count": 1,
+            "length_lines": 11,
+            "max_line_width": 55,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 3,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "1FF9-1E66-E884-A463",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "core::json::detail::takeLowHalf",
+          "path": "components/core/src/json/escape.cpp",
+          "language": "cpp",
+          "lines": [
+            56,
+            70
+          ],
+          "sha256": "9f17b4ba9c29cb3b9c9b45b249d2ceb530af274cb11d49e1b68186a6abca707d",
+          "metrics": {
+            "cyclomatic_complexity": 5,
+            "parameter_count": 2,
+            "length_lines": 15,
+            "max_line_width": 73,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 3,
+            "boolean_parameters": 0,
+            "activated_objects": 4,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "4846-0D34-A639-618C",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "core::json::detail::takeUnicode",
+          "path": "components/core/src/json/escape.cpp",
+          "language": "cpp",
+          "lines": [
+            75,
+            89
+          ],
+          "sha256": "28d3c095a1503e80e66f0f8dd54a5f76dba6264703efc61cb5a7525dbe5913b8",
+          "metrics": {
+            "cyclomatic_complexity": 7,
+            "parameter_count": 1,
+            "length_lines": 15,
+            "max_line_width": 70,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 4,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "6A85-8F86-6D7B-DF94",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "core::json::detail::takeEscape",
+          "path": "components/core/src/json/escape.cpp",
+          "language": "cpp",
+          "lines": [
+            94,
+            110
+          ],
+          "sha256": "22cedda28e22778951ff37bc40abacd9e6dc6340f33cb994e5043081c4174acf",
+          "metrics": {
+            "cyclomatic_complexity": 4,
+            "parameter_count": 1,
+            "length_lines": 17,
+            "max_line_width": 76,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 4,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "9868-8E6E-40DF-86C4",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/core/src/json/names.cpp",
+      "path": "components/core/src/json/names.cpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        64
+      ],
+      "sha256": "770105c5a1a53b4b2c8241363ac6ecebd84f1c13bcc40dd3992734d48bf72b37",
+      "metrics": {
+        "length_lines": 60,
+        "max_line_width": 74,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "8E59-3260-C122-D773",
+      "children": [
+        {
+          "kind": "function",
+          "name": "core::json::detail::sameCharacters",
+          "path": "components/core/src/json/names.cpp",
+          "language": "cpp",
+          "lines": [
+            18,
+            26
+          ],
+          "sha256": "bb1d40da3e81442342ab1978c9132bcad8da4f478b9eec24ee9292f4105f73f9",
+          "metrics": {
+            "cyclomatic_complexity": 5,
+            "parameter_count": 2,
+            "length_lines": 9,
+            "max_line_width": 66,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 2,
+            "return_count": 2,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "2D9B-DF5F-732C-3005",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "core::json::detail::nestingChange",
+          "path": "components/core/src/json/names.cpp",
+          "language": "cpp",
+          "lines": [
+            30,
+            39
+          ],
+          "sha256": "4f4a632283d0b259e79535b49298ab2559fc63893f5223ebcb670196e52a2aea",
+          "metrics": {
+            "cyclomatic_complexity": 5,
+            "parameter_count": 1,
+            "length_lines": 10,
+            "max_line_width": 58,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 3,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "FDCE-F8C7-D9F2-8371",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "core::json::detail::isNameUsed",
+          "path": "components/core/src/json/names.cpp",
+          "language": "cpp",
+          "lines": [
+            44,
+            62
+          ],
+          "sha256": "1b754f437c0628a3d663edb4ff824a28876c6333fe31fdfada01f21493134b1a",
+          "metrics": {
+            "cyclomatic_complexity": 6,
+            "parameter_count": 2,
+            "length_lines": 19,
+            "max_line_width": 73,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 2,
+            "return_count": 2,
+            "boolean_parameters": 0,
+            "activated_objects": 4,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "C0C1-D0A5-72F3-A48F",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/core/src/json/number.cpp",
+      "path": "components/core/src/json/number.cpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        81
+      ],
+      "sha256": "8147014ef687b1f5b2cfbb405c163c5f45c4dcf3a13636005d548cdf06690da0",
+      "metrics": {
+        "length_lines": 74,
+        "max_line_width": 70,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "9E6E-38D7-4074-E0CB",
+      "children": [
+        {
+          "kind": "function",
+          "name": "core::json::detail::skipOneOf",
+          "path": "components/core/src/json/number.cpp",
+          "language": "cpp",
+          "lines": [
+            16,
+            21
+          ],
+          "sha256": "861e1fbbf57d3e219264099f6f8dcb39fb676779f9221405491f148dd0ead2f5",
+          "metrics": {
+            "cyclomatic_complexity": 3,
+            "parameter_count": 2,
+            "length_lines": 6,
+            "max_line_width": 64,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "468E-2E2A-E46F-7F21",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "core::json::detail::digitRun",
+          "path": "components/core/src/json/number.cpp",
+          "language": "cpp",
+          "lines": [
+            25,
+            34
+          ],
+          "sha256": "a97a64bf50aa0f788c0a3e1729fad33c5b72551fd2e450480a434608c0849ca6",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 1,
+            "length_lines": 10,
+            "max_line_width": 70,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 2,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "6EE8-D5D7-4543-869E",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "core::json::detail::wholePart",
+          "path": "components/core/src/json/number.cpp",
+          "language": "cpp",
+          "lines": [
+            38,
+            45
+          ],
+          "sha256": "31e61435698fb89dac888580cb0379fbb8d35d5a0bb19c7cd8a43edc45b1286f",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 1,
+            "length_lines": 8,
+            "max_line_width": 38,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 2,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "A3C2-9839-01BE-71C3",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "core::json::detail::fractionPart",
+          "path": "components/core/src/json/number.cpp",
+          "language": "cpp",
+          "lines": [
+            49,
+            56
+          ],
+          "sha256": "34c0a7870f60f67f61e9713c7f5609ef6343c2844d46653dfba5c81ad7508387",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 1,
+            "length_lines": 8,
+            "max_line_width": 41,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 2,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "0E05-07E9-EF6C-604E",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "core::json::detail::exponentPart",
+          "path": "components/core/src/json/number.cpp",
+          "language": "cpp",
+          "lines": [
+            60,
+            68
+          ],
+          "sha256": "3a238aaf839a6967225b138f21641998b27d5bd088a81600a0e56c70f372bd9e",
+          "metrics": {
+            "cyclomatic_complexity": 3,
+            "parameter_count": 1,
+            "length_lines": 9,
+            "max_line_width": 59,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 2,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "80E3-9A93-3C8F-586A",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "core::json::detail::scanNumber",
+          "path": "components/core/src/json/number.cpp",
+          "language": "cpp",
+          "lines": [
+            73,
+            79
+          ],
+          "sha256": "d5df6b937a9821bc0c89ec730a867c216eed6538cb7764dccba974d4bc1b8a06",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 1,
+            "length_lines": 7,
+            "max_line_width": 58,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "18B7-2F91-828E-DBF4",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/core/src/json/recognize.cpp",
+      "path": "components/core/src/json/recognize.cpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        31
+      ],
+      "sha256": "b39272fc40faaf06a9ab9c293f4f15085ac4cf9e6fe06aa5d27a33b40525e9a2",
+      "metrics": {
+        "length_lines": 29,
+        "max_line_width": 66,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "9B1F-175F-6331-5754",
+      "children": [
+        {
+          "kind": "function",
+          "name": "core::json::recognize",
+          "path": "components/core/src/json/recognize.cpp",
+          "language": "cpp",
+          "lines": [
+            13,
+            29
+          ],
+          "sha256": "4f69a3b8385ce85dea93795f9e62dd434589fc8bc6c448a981dcbd4fb7c89822",
+          "metrics": {
+            "cyclomatic_complexity": 3,
+            "parameter_count": 2,
+            "length_lines": 17,
+            "max_line_width": 66,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 2,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "1390-6AA1-828E-82BB",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/core/src/json/scan.hpp",
+      "path": "components/core/src/json/scan.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        53
+      ],
+      "sha256": "343bc74a7885012467b1e3d012424dd36b394705205ed1378ec19fcb3521010e",
+      "metrics": {
+        "length_lines": 52,
+        "max_line_width": 74,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "C289-BCCD-B86D-0286",
+      "children": []
+    },
+    {
+      "kind": "module",
+      "name": "components/core/src/json/string.cpp",
+      "path": "components/core/src/json/string.cpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        44
+      ],
+      "sha256": "dcd7ef39440296825cc929454b77cbd7923b9543dc92adaa8935feeba0c372d7",
+      "metrics": {
+        "length_lines": 41,
+        "max_line_width": 69,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "3F77-ECE6-ECD5-2C3C",
+      "children": [
+        {
+          "kind": "function",
+          "name": "core::json::detail::takeCharacter",
+          "path": "components/core/src/json/string.cpp",
+          "language": "cpp",
+          "lines": [
+            11,
+            23
+          ],
+          "sha256": "2acb83b78b6f2554cf580be9460c1b4705c10ecb01eb6c23f6af46de14def6b6",
+          "metrics": {
+            "cyclomatic_complexity": 4,
+            "parameter_count": 1,
+            "length_lines": 13,
+            "max_line_width": 69,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 4,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "869C-8A22-F7BE-AA63",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "core::json::detail::scanString",
+          "path": "components/core/src/json/string.cpp",
+          "language": "cpp",
+          "lines": [
+            26,
+            42
+          ],
+          "sha256": "85b56faac8fd9c1391d110ee2a5be771d28be13b4e25e956cfb19e49ab6fa6b4",
+          "metrics": {
+            "cyclomatic_complexity": 4,
+            "parameter_count": 1,
+            "length_lines": 17,
+            "max_line_width": 65,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 2,
+            "return_count": 3,
+            "boolean_parameters": 0,
+            "activated_objects": 5,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "93A1-44B9-4DF3-94F2",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/core/src/json/token.cpp",
+      "path": "components/core/src/json/token.cpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        51
+      ],
+      "sha256": "57e6871d9199e1da3f50e957e41852913f28392e00e0be09c971547e5c55ee13",
+      "metrics": {
+        "length_lines": 46,
+        "max_line_width": 68,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "A121-0DA5-8AFB-68F0",
+      "children": [
+        {
+          "kind": "function",
+          "name": "core::json::detail::refusal",
+          "path": "components/core/src/json/token.cpp",
+          "language": "cpp",
+          "lines": [
+            13,
+            17
+          ],
+          "sha256": "13032cbaa38095d0617d18197243a1d76adff9ad6089ef73b3626adc798453ff",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 1,
+            "length_lines": 5,
+            "max_line_width": 67,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "24E7-AA5A-357A-6856",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "core::json::detail::expectToken",
+          "path": "components/core/src/json/token.cpp",
+          "language": "cpp",
+          "lines": [
+            20,
+            27
+          ],
+          "sha256": "7a93f6d6a0331d5470afa26929715f71a0a5aafced3e839f9810d295ca27a4f3",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 2,
+            "length_lines": 8,
+            "max_line_width": 52,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 2,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "2CCA-595B-D67D-1B3C",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "core::json::detail::skipWhitespace",
+          "path": "components/core/src/json/token.cpp",
+          "language": "cpp",
+          "lines": [
+            30,
+            34
+          ],
+          "sha256": "06896093cea0468f598865739dfe87ce66f46276a525f91c698f8253294256eb",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 1,
+            "length_lines": 5,
+            "max_line_width": 68,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "F0E8-09D7-8A6B-F1A9",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "core::json::detail::scanWord",
+          "path": "components/core/src/json/token.cpp",
+          "language": "cpp",
+          "lines": [
+            37,
+            49
+          ],
+          "sha256": "569a47f12c048672d52ed8c4035ab9c9d62fcffa4dab857051fb4671546a32db",
+          "metrics": {
+            "cyclomatic_complexity": 4,
+            "parameter_count": 1,
+            "length_lines": 13,
+            "max_line_width": 59,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 2,
+            "return_count": 3,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "50D0-279F-85DC-3878",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/core/src/json/utf8.cpp",
+      "path": "components/core/src/json/utf8.cpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        69
+      ],
+      "sha256": "2f6c626a994ed06bad4a5a2bb5d5a880c8e215fb8e6eb3ca7b1fb12fc996429f",
+      "metrics": {
+        "length_lines": 64,
+        "max_line_width": 78,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "FAE2-52CD-90AE-B225",
+      "children": [
+        {
+          "kind": "function",
+          "name": "core::json::detail::isWithin",
+          "path": "components/core/src/json/utf8.cpp",
+          "language": "cpp",
+          "lines": [
+            16,
+            20
+          ],
+          "sha256": "ab12e6e94b05d9a20aad0bf76414fa172e3ad8657d9374460f8bdeae5b6e83e8",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 2,
+            "length_lines": 5,
+            "max_line_width": 56,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "9355-33C5-2715-81E2",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "core::json::detail::fits",
+          "path": "components/core/src/json/utf8.cpp",
+          "language": "cpp",
+          "lines": [
+            24,
+            33
+          ],
+          "sha256": "95d4e1f58b86fa3ebea16f29624efaebcb0a16af2665e2a055ac2c570abf4101",
+          "metrics": {
+            "cyclomatic_complexity": 3,
+            "parameter_count": 2,
+            "length_lines": 10,
+            "max_line_width": 65,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 2,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "A892-1ED7-E188-2905",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "core::json::detail::codePointOf",
+          "path": "components/core/src/json/utf8.cpp",
+          "language": "cpp",
+          "lines": [
+            37,
+            46
+          ],
+          "sha256": "b3a09823b8771a78c319e4a7d5b73708aa5bd3f8d1a04262fcbb702e31ea43ce",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 1,
+            "length_lines": 10,
+            "max_line_width": 74,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 4,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "2129-64A9-F0F1-DC6C",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "core::json::detail::takeUtf8",
+          "path": "components/core/src/json/utf8.cpp",
+          "language": "cpp",
+          "lines": [
+            51,
+            67
+          ],
+          "sha256": "5ff71e09cee0e548c8cb840007cba6a968c9334979df441ab0df46910a008514",
+          "metrics": {
+            "cyclomatic_complexity": 4,
+            "parameter_count": 1,
+            "length_lines": 17,
+            "max_line_width": 78,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 3,
+            "boolean_parameters": 0,
+            "activated_objects": 4,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "3A1D-72F5-148B-03E5",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/core/src/json/value_scanner.cpp",
+      "path": "components/core/src/json/value_scanner.cpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        115
+      ],
+      "sha256": "2504954ede855365e15993cdc053db9472f88b79c87dffbfb3f3191d393d9388",
+      "metrics": {
+        "length_lines": 107,
+        "max_line_width": 74,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "9F5A-1FE1-6DB3-E08C",
+      "children": [
+        {
+          "kind": "function",
+          "name": "core::json::detail::scalar",
+          "path": "components/core/src/json/value_scanner.cpp",
+          "language": "cpp",
+          "lines": [
+            15,
+            27
+          ],
+          "sha256": "6641f1b242f04dfeb90bd1915fde9200ef29e71f73d42a560ea79cb45289004e",
+          "metrics": {
+            "cyclomatic_complexity": 5,
+            "parameter_count": 1,
+            "length_lines": 13,
+            "max_line_width": 71,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 4,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "5794-D970-B874-D2B2",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "core::json::detail::ValueScanner",
+          "path": "components/core/src/json/value_scanner.cpp",
+          "language": "cpp",
+          "lines": [
+            32,
+            113
+          ],
+          "sha256": "e689545b068d3b371e57441b1339885f35eea9988fbfa400d7c2cb56ec4df67d",
+          "metrics": {
+            "length_lines": 77
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "AF86-478F-AFC4-73C3",
+          "children": [
+            {
+              "kind": "function",
+              "name": "core::json::detail::ValueScanner::value",
+              "path": "components/core/src/json/value_scanner.cpp",
+              "language": "cpp",
+              "lines": [
+                32,
+                41
+              ],
+              "sha256": "f861aebce61d1cdd0db16fe3f79782da662612859f924240dcd27eec2242f0d1",
+              "metrics": {
+                "cyclomatic_complexity": 3,
+                "parameter_count": 0,
+                "length_lines": 10,
+                "max_line_width": 41,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 3,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "1913-F759-95FF-2ADA",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "core::json::detail::ValueScanner::container",
+              "path": "components/core/src/json/value_scanner.cpp",
+              "language": "cpp",
+              "lines": [
+                44,
+                53
+              ],
+              "sha256": "0fbec69b4eab996cf8bea065661ea04a6cdefe39edd1e82c5128065f5954e442",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 1,
+                "length_lines": 10,
+                "max_line_width": 53,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 2,
+                "boolean_parameters": 0,
+                "activated_objects": 5,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "A71D-2054-9956-2A63",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "core::json::detail::ValueScanner::items",
+              "path": "components/core/src/json/value_scanner.cpp",
+              "language": "cpp",
+              "lines": [
+                56,
+                74
+              ],
+              "sha256": "3316dbf9a5143fdc631d1b4019700b2c4d61dfdb8c9352b071ea755c0a7a8740",
+              "metrics": {
+                "cyclomatic_complexity": 5,
+                "parameter_count": 1,
+                "length_lines": 19,
+                "max_line_width": 74,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 2,
+                "return_count": 4,
+                "boolean_parameters": 0,
+                "activated_objects": 6,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "27F1-8A89-C1CA-5056",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "core::json::detail::ValueScanner::item",
+              "path": "components/core/src/json/value_scanner.cpp",
+              "language": "cpp",
+              "lines": [
+                77,
+                80
+              ],
+              "sha256": "46e7f8ecaf38ae9f634c9da627907388786065e2fd7d834cfdb3251342194aeb",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 2,
+                "length_lines": 4,
+                "max_line_width": 61,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "9B2A-003E-8C81-A454",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "core::json::detail::ValueScanner::member",
+              "path": "components/core/src/json/value_scanner.cpp",
+              "language": "cpp",
+              "lines": [
+                83,
+                99
+              ],
+              "sha256": "bab8a4d452bdf71143154029e4bd502bccb8b31f134a8946bbd314391d516407",
+              "metrics": {
+                "cyclomatic_complexity": 3,
+                "parameter_count": 1,
+                "length_lines": 17,
+                "max_line_width": 63,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 3,
+                "boolean_parameters": 0,
+                "activated_objects": 4,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "8135-2F8F-13EB-DCE0",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "core::json::detail::ValueScanner::afterItem",
+              "path": "components/core/src/json/value_scanner.cpp",
+              "language": "cpp",
+              "lines": [
+                102,
+                113
+              ],
+              "sha256": "fd18a8b456ca9c8eca1940dc1560c39efb2c4d583d5997ad393625d70ec69e31",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 1,
+                "length_lines": 12,
+                "max_line_width": 69,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 2,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "558D-350A-212B-276C",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/core/src/json/value_scanner.hpp",
+      "path": "components/core/src/json/value_scanner.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        87
+      ],
+      "sha256": "02fec4e1472b2bd50755b76817484f9cf9c85f8c7b5491fec73267b7fbf675ca",
+      "metrics": {
+        "length_lines": 80,
+        "max_line_width": 74,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "A130-8E88-31DE-7A17",
+      "children": [
+        {
+          "kind": "class",
+          "name": "core::json::detail::OpenContainer",
+          "path": "components/core/src/json/value_scanner.hpp",
+          "language": "cpp",
+          "lines": [
+            23,
+            44
+          ],
+          "sha256": "4d9d5c0d596a5a04eb3873456fdf17aeaa8076afdaf2c1250247af8bd89f93e0",
+          "metrics": {
+            "field_count": 1,
+            "method_count": 4,
+            "length_lines": 20,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 2
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "2A87-3B2B-0C87-88C7",
+          "children": [
+            {
+              "kind": "function",
+              "name": "core::json::detail::OpenContainer::OpenContainer",
+              "path": "components/core/src/json/value_scanner.hpp",
+              "language": "cpp",
+              "lines": [
+                27,
+                30
+              ],
+              "sha256": "1d3186bc0934fcf8dda4ebc73d7581752bc9654b0643eeb2706a016801acb745",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 4,
+                "max_line_width": 69,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "DFE0-5A50-B571-420D",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "core::json::detail::OpenContainer::~OpenContainer",
+              "path": "components/core/src/json/value_scanner.hpp",
+              "language": "cpp",
+              "lines": [
+                34,
+                34
+              ],
+              "sha256": "035dca0eaf5ea5bb9057ac19bcb4db2c35b8ff113ce39f3ae90bb3b1035880a4",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 1,
+                "max_line_width": 33,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "35FE-68F3-D4C9-593B",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "core::json::detail::ValueScanner",
+          "path": "components/core/src/json/value_scanner.hpp",
+          "language": "cpp",
+          "lines": [
+            49,
+            85
+          ],
+          "sha256": "7159de5108437c895b1caf3d99afad5b9e157845e53502e6ea9825dc8048a0cc",
+          "metrics": {
+            "field_count": 3,
+            "method_count": 8,
+            "length_lines": 35,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 19
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "837D-1745-E74B-ECD4",
+          "children": [
+            {
+              "kind": "function",
+              "name": "core::json::detail::ValueScanner::ValueScanner",
+              "path": "components/core/src/json/value_scanner.hpp",
+              "language": "cpp",
+              "lines": [
+                53,
+                56
+              ],
+              "sha256": "e26044b1918c4d454bffd352c2a46c4234483e9db5848ecf48f7908353fdc5b2",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 2,
+                "length_lines": 4,
+                "max_line_width": 70,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "98CD-F75C-EB42-C821",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "core::json::detail::ValueScanner::rest",
+              "path": "components/core/src/json/value_scanner.hpp",
+              "language": "cpp",
+              "lines": [
+                63,
+                63
+              ],
+              "sha256": "1608dbfed95c77a454cd29f50e384bfd48aacc9275f91c7ebe4adb6fdf2daed6",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 1,
+                "max_line_width": 74,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "1A86-C721-4177-47ED",
+              "children": []
+            }
+          ]
         }
       ]
     },
@@ -192862,6 +194725,1036 @@
     },
     {
       "kind": "module",
+      "name": "host_tests/core/json_container_tests.cpp",
+      "path": "host_tests/core/json_container_tests.cpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        85
+      ],
+      "sha256": "e61f70d55774e91f45f64d746d93b09c014bf210c9087ce4dee3b0776c326806",
+      "metrics": {
+        "length_lines": 77,
+        "max_line_width": 74,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "15AE-67CF-36C5-EC11",
+      "children": [
+        {
+          "kind": "function",
+          "name": "TEST(JsonContainer,AcceptsObjectsAndArraysOfEveryValue)",
+          "path": "host_tests/core/json_container_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            15,
+            23
+          ],
+          "sha256": "c83592963fc20f0ec8b73b560160f01628a38168e133c860fb54943befe78d61",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 2,
+            "length_lines": 9,
+            "max_line_width": 70,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "96AB-23FC-EAB5-2AFC",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(JsonContainer,RefusesMisplacedTokens)",
+          "path": "host_tests/core/json_container_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            26,
+            34
+          ],
+          "sha256": "163b97ac4a7385f402e1c74556332ddc39e5cc615471486e929a6365f2af20eb",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 2,
+            "length_lines": 9,
+            "max_line_width": 71,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "BBEF-7F6D-404F-BB65",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(JsonContainer,ReportsContainersThatEndTooSoon)",
+          "path": "host_tests/core/json_container_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            37,
+            43
+          ],
+          "sha256": "2e48889faad2f2226d41465dec5d3af7d9939dd877acacea7ecfa8280213f426",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 2,
+            "length_lines": 7,
+            "max_line_width": 74,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "4D81-9417-9453-2F19",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(JsonContainer,PassesOnTheFaultOfAnItem)",
+          "path": "host_tests/core/json_container_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            46,
+            51
+          ],
+          "sha256": "bb375a3c94c8f6c8528884f779793f7522727b1beb9dc8d07e3b028438f187ed",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 6,
+            "max_line_width": 60,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "84A3-F992-F89D-47C4",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(JsonContainer,AcceptsTheDepthLimitAndRefusesOneMore)",
+          "path": "host_tests/core/json_container_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            54,
+            61
+          ],
+          "sha256": "aaba0739419eefb52f074733ea17b59a968adbb07aec02b24c3275b965bb6840",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 8,
+            "max_line_width": 67,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "47DD-11F2-8651-484D",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(JsonContainer,AcceptsTheMemberLimitAndRefusesOneMore)",
+          "path": "host_tests/core/json_container_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            64,
+            71
+          ],
+          "sha256": "341947dd9d711d4a56f3bdf9436200c32b245053bdc5e3cb5f25ff136f28c150",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 8,
+            "max_line_width": 73,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "0FFB-B3BD-6663-EA15",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(JsonContainer,AllowsNoContainerAtDepthZero)",
+          "path": "host_tests/core/json_container_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            74,
+            83
+          ],
+          "sha256": "e2b5a70f604111c872836e182edaf6ea63b817a7509596d6b766300206cd7ab6",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 10,
+            "max_line_width": 69,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "5C91-5AC8-A56D-779D",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "host_tests/core/json_duplicate_tests.cpp",
+      "path": "host_tests/core/json_duplicate_tests.cpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        48
+      ],
+      "sha256": "d8b6b2f28fd921063dc0edabcca0461077aef7182f5b24548411effd76adb757",
+      "metrics": {
+        "length_lines": 44,
+        "max_line_width": 74,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "3850-51E6-A604-49B6",
+      "children": [
+        {
+          "kind": "function",
+          "name": "TEST(JsonDuplicate,RefusesANameUsedTwice)",
+          "path": "host_tests/core/json_duplicate_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            15,
+            23
+          ],
+          "sha256": "dc3698a543f043db48427ba77e3db1baf7a4d5594697d4bcd43131a3780e3302",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 2,
+            "length_lines": 9,
+            "max_line_width": 73,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "62E8-F610-3B10-B0D4",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(JsonDuplicate,ComparesTheCharactersAndNotTheirSpelling)",
+          "path": "host_tests/core/json_duplicate_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            26,
+            34
+          ],
+          "sha256": "27cb0e9c813515ee0e275766d58d6bbe730d19bb16c3eb9fdb69f0be02daa698",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 2,
+            "length_lines": 9,
+            "max_line_width": 69,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "3788-FFDB-F03E-EE52",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(JsonDuplicate,AcceptsTheSameNameInDifferentObjects)",
+          "path": "host_tests/core/json_duplicate_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            37,
+            46
+          ],
+          "sha256": "4cef1bcffbd3090ff66a44f9f5ccc8cc330b3e977bbd5479cd159b136902e261",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 2,
+            "length_lines": 10,
+            "max_line_width": 74,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "4E93-E9D1-3D2C-B14F",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "host_tests/core/json_scalar_tests.cpp",
+      "path": "host_tests/core/json_scalar_tests.cpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        70
+      ],
+      "sha256": "f1636f40338747b7fbb12699055f436f4da3539d3ae7803df1afc42d41f5daae",
+      "metrics": {
+        "length_lines": 63,
+        "max_line_width": 78,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "6375-EF04-2A5F-213C",
+      "children": [
+        {
+          "kind": "function",
+          "name": "TEST(JsonScalar,AcceptsEveryWordAndSurroundingSpaces)",
+          "path": "host_tests/core/json_scalar_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            17,
+            23
+          ],
+          "sha256": "1e82648d8016a4a7c0fac8a7373ba5442d68408c75a7f0f031a6164c6a803da0",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 7,
+            "max_line_width": 54,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "C90B-E519-DB8D-15B7",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(JsonScalar,AcceptsEveryShapeOfNumber)",
+          "path": "host_tests/core/json_scalar_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            26,
+            32
+          ],
+          "sha256": "8aaf22f095ea38d186ede04e9120ac1098b2bffdd1b4f109cb3223dcc977bfad",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 2,
+            "length_lines": 7,
+            "max_line_width": 77,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "1BB8-2620-A232-6D80",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(JsonScalar,RefusesMalformedNumbersAndWords)",
+          "path": "host_tests/core/json_scalar_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            35,
+            41
+          ],
+          "sha256": "e0ad6ca9756b62bb498d7a6bd23daef3c681277eb3a0df27a944b9b9b47f595d",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 2,
+            "length_lines": 7,
+            "max_line_width": 76,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "5A2B-2F3A-517C-36D7",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(JsonScalar,ReportsTextThatEndsTooSoon)",
+          "path": "host_tests/core/json_scalar_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            44,
+            49
+          ],
+          "sha256": "f47114b42edaf7725eebf603dff9f5bd473d879d83e02322573f6a3c44c56034",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 2,
+            "length_lines": 6,
+            "max_line_width": 78,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "5C1E-C748-E838-5442",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(JsonScalar,RefusesAnythingAfterTheValue)",
+          "path": "host_tests/core/json_scalar_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            52,
+            58
+          ],
+          "sha256": "6c7639d4c8c12368706495f004033e47269a80de391f84a95fb9b7cf4ed59f3a",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 7,
+            "max_line_width": 71,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "3A79-7D4D-D6D3-6B93",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(JsonScalar,AcceptsTheSizeLimitAndRefusesOneByteMore)",
+          "path": "host_tests/core/json_scalar_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            61,
+            68
+          ],
+          "sha256": "a92a95350ab65ca5997e4083cc0bf1a8bcb787f03298c20294fd13f524f46bdd",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 8,
+            "max_line_width": 65,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "2F61-3713-FC9E-C981",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "host_tests/core/json_string_tests.cpp",
+      "path": "host_tests/core/json_string_tests.cpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        90
+      ],
+      "sha256": "d0fea461246a60ddd18766b424273786082cb7794e8c708fe5462f86c069551e",
+      "metrics": {
+        "length_lines": 82,
+        "max_line_width": 75,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "E407-5372-664A-3006",
+      "children": [
+        {
+          "kind": "function",
+          "name": "TEST(JsonString,AcceptsPlainAndEveryOneLetterEscape)",
+          "path": "host_tests/core/json_string_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            18,
+            25
+          ],
+          "sha256": "3ef1c96dfd702edb13b9c90505fe314f4969e9b85bc2edd2cbdbbc1ac830f3b6",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 2,
+            "length_lines": 8,
+            "max_line_width": 67,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "E45B-5705-397C-A22F",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(JsonString,AcceptsUnicodeEscapesAndSurrogatePairs)",
+          "path": "host_tests/core/json_string_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            28,
+            35
+          ],
+          "sha256": "ec84bfda4bbd8333369374e2c6771d0ef6552b70a53382046c97c0457591bea0",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 2,
+            "length_lines": 8,
+            "max_line_width": 75,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "C14C-AEB5-4607-A05E",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(JsonString,RefusesBadEscapes)",
+          "path": "host_tests/core/json_string_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            38,
+            47
+          ],
+          "sha256": "736fc7dfd2e59a0602dbc630ffdd99951d5fc253f7d09820b3443dce8a4333bf",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 2,
+            "length_lines": 10,
+            "max_line_width": 69,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "8602-DC4F-94C5-3DD6",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(JsonString,ReportsStringsThatEndTooSoon)",
+          "path": "host_tests/core/json_string_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            50,
+            56
+          ],
+          "sha256": "d703b5f6480ffffa3c81a5eae0902eba1afa5c8513e187dd0c6bc0752a94114c",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 2,
+            "length_lines": 7,
+            "max_line_width": 72,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "FD3E-C86F-BE30-30DE",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(JsonString,RefusesRawControlCharacters)",
+          "path": "host_tests/core/json_string_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            59,
+            65
+          ],
+          "sha256": "4ba11c297bd49974a524dd1f2a355a7cb3c7944dd81f1837d549bbf94be5e814",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 7,
+            "max_line_width": 55,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "F2EA-3D38-79C2-1C6A",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(JsonString,AcceptsTheEndsOfEveryUtf8Form)",
+          "path": "host_tests/core/json_string_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            68,
+            76
+          ],
+          "sha256": "b42cb825d441a6c0caf15a9dbf974860e093894caddf456d77294f333f1087a8",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 2,
+            "length_lines": 9,
+            "max_line_width": 73,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "E71D-9EBE-A9ED-CEEE",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(JsonString,RefusesMalformedUtf8)",
+          "path": "host_tests/core/json_string_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            79,
+            88
+          ],
+          "sha256": "0616000d29ef7720c99a0c6fac630955d68a908aa15c0b2d9b3b7b35b5f6f8eb",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 2,
+            "length_lines": 10,
+            "max_line_width": 73,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "D101-A85D-A433-F9D6",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "host_tests/core/json_test_constants.hpp",
+      "path": "host_tests/core/json_test_constants.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        20
+      ],
+      "sha256": "e0fea2d4095906b04b591f6f4c26aac4d7e084007795a1d6d596ff73c3526d53",
+      "metrics": {
+        "length_lines": 19,
+        "max_line_width": 52,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "F842-834B-52EE-31B5",
+      "children": []
+    },
+    {
+      "kind": "module",
+      "name": "host_tests/core/json_test_support.hpp",
+      "path": "host_tests/core/json_test_support.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        39
+      ],
+      "sha256": "cd1a43cc49b75e609b9d5d7620b6e935aafff2e09895604816023535feb3f7f9",
+      "metrics": {
+        "length_lines": 36,
+        "max_line_width": 78,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "E178-462C-689B-FF58",
+      "children": [
+        {
+          "kind": "function",
+          "name": "core_test::expectValid",
+          "path": "host_tests/core/json_test_support.hpp",
+          "language": "cpp",
+          "lines": [
+            24,
+            27
+          ],
+          "sha256": "74e2bb9ef04187f3d3f9c3a141bd4ec384406489218498a62b65acce058e246c",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 1,
+            "length_lines": 4,
+            "max_line_width": 78,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": true,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "4E80-B883-0AA4-F140",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "core_test::expectRefused",
+          "path": "host_tests/core/json_test_support.hpp",
+          "language": "cpp",
+          "lines": [
+            31,
+            37
+          ],
+          "sha256": "bd8850112bea6813343cd211438b9d97a04a3f5629fc59894bf7ee6533bbda75",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 7,
+            "max_line_width": 65,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": true,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "791B-CA30-519B-834E",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "host_tests/core/point_test_constants.hpp",
       "path": "host_tests/core/point_test_constants.hpp",
       "language": "cpp",
@@ -295840,5 +298733,5 @@
       ]
     }
   ],
-  "certificate_id": "C6EF-3BB7-C24D-B464"
+  "certificate_id": "4ECF-4647-AC58-9E0B"
 }

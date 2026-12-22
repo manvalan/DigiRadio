@@ -15,6 +15,14 @@ add_library(core
   ../components/core/src/identity.cpp
   ../components/core/src/firmware_version.cpp
   ../components/core/src/crc32.cpp
+  ../components/core/src/json/token.cpp
+  ../components/core/src/json/number.cpp
+  ../components/core/src/json/recognize.cpp
+  ../components/core/src/json/utf8.cpp
+  ../components/core/src/json/escape.cpp
+  ../components/core/src/json/string.cpp
+  ../components/core/src/json/value_scanner.cpp
+  ../components/core/src/json/names.cpp
   ../components/core/src/little_endian.cpp
   ../components/core/src/eq_stage.cpp
   ../components/core/src/sound_profile.cpp)
@@ -76,6 +84,12 @@ target_link_libraries(flash_map_tests PRIVATE core GTest::gtest_main)
 target_compile_definitions(flash_map_tests PRIVATE
   PARTITIONS_CSV="${CMAKE_CURRENT_SOURCE_DIR}/../partitions.csv")
 add_test(NAME flash_map_tests COMMAND flash_map_tests)
+
+add_executable(json_tests core/json_scalar_tests.cpp
+  core/json_string_tests.cpp core/json_container_tests.cpp
+  core/json_duplicate_tests.cpp)
+target_link_libraries(json_tests PRIVATE core GTest::gtest_main)
+add_test(NAME json_tests COMMAND json_tests)
 
 add_library(boot_core
   ../components/boot_core/src/safe_image_scanner.cpp
