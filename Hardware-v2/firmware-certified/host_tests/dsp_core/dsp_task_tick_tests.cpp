@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 05C7-09A3-0898-7555
+// uses-cert: stamp-file GOLD 0C6F-9841-445C-8697
 /// @file
 /// Host tests of one tick of the DSP task: service step, one mailbox command
 /// and the published snapshot.
@@ -45,6 +45,40 @@ TEST(DspTaskTick, ReloadsTheProgramWhenAsked)
     bench.task.tick();
     EXPECT_EQ(bench.snapshot.latest().state, State::Running);
     EXPECT_TRUE(bench.snapshot.latest().audio);
+}
+
+/// The reload as the chip does it: the image opens the source again, which
+/// the fake bus, keyed by the start of each block, does not.
+// uses-cert: stamp GOLD FCE1-3321-233F-DF4B
+void reload(TaskBench& bench)
+{
+    ASSERT_TRUE(bench.served(dsp::ReloadProgram{}));
+    bench.preload(dsp::test::kSourceMuteLeftCell, dsp::test::kUnityCell);
+    bench.preload(dsp::test::kSourceMuteRightCell, dsp::test::kUnityCell);
+    bench.task.tick();
+}
+
+/// The downloaded program is open; the user's mute is put back on it.
+// uses-cert: stamp GOLD C018-2E69-FDE6-F4C1
+TEST(DspTaskTick, AReloadKeepsTheMuteOfTheUser)
+{
+    TaskBench bench;
+    bench.task.tick();
+    ASSERT_TRUE(bench.served(dsp::Mute{}));
+    reload(bench);
+    ASSERT_TRUE(bench.snapshot.latest().audio);
+    EXPECT_TRUE(bench.snapshot.latest().audio->muted);
+}
+
+/// A user who did not mute is not muted by a reload.
+// uses-cert: stamp GOLD 0F07-AF70-78CA-9DFD
+TEST(DspTaskTick, AReloadMutesNobodyWhoWasNot)
+{
+    TaskBench bench;
+    bench.task.tick();
+    reload(bench);
+    ASSERT_TRUE(bench.snapshot.latest().audio);
+    EXPECT_FALSE(bench.snapshot.latest().audio->muted);
 }
 
 }  // namespace

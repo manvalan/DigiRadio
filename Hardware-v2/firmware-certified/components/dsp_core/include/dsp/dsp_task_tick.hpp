@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FA31-31D4-FF9D-0296
+// uses-cert: stamp-file GOLD DC8E-2F43-7AB5-A3B3
 /// @file
 /// One period of the DSP task: the service step, the mailbox and the
 /// published status.
@@ -61,7 +61,7 @@ struct DspTaskPorts {
 };
 
 /// Runs in the task that owns the SPI bus, every kDspServicePeriod.
-// uses-cert: stamp GOLD AE6A-C453-7C1A-53F6
+// uses-cert: stamp GOLD 9A8E-84EF-7559-170D
 class DspTaskTick {
 public:
     /// Touches nothing until the first tick.
@@ -69,14 +69,14 @@ public:
     explicit DspTaskTick(DspTaskPorts ports) noexcept : ports_(ports) {}
 
     /// Steps the service and then the job. While the chip is lent, and until
-    /// the program is back, it refuses every command with Busy. In Running
-    /// with the core seen running it writes again the sound the chip may have
-    /// lost and carries out at most kCommandsPerTick commands; otherwise it
-    /// refuses every unanswered one without touching the bus: NotPowered in
-    /// AnalogOff, Unhealthy else. A foreign program refuses them too, with
-    /// ForeignProgram: no cell is read or written. The status is published
-    /// before any command is answered, so a waiter reads what its command
-    /// left.
+    /// the program is back, it refuses every command with Busy. In Running with
+    /// the core seen running it writes again the sound and the user's mute the
+    /// chip may have lost and carries out at most kCommandsPerTick commands;
+    /// otherwise it refuses every unanswered one without touching the bus:
+    /// NotPowered in AnalogOff, Unhealthy else. A foreign program refuses them
+    /// too, with ForeignProgram: no cell is read or written. The status is
+    /// published before any command is answered, so a waiter reads what its
+    /// command left.
     void tick();
 
 private:
@@ -84,6 +84,7 @@ private:
     void refuseAll(DspState state);
     void readChip();
     void noteChip();
+    void refreshChip();
     void refuseForeign();
     void publish();
 

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7AA2-B3E9-3BD2-B4F1
+// uses-cert: stamp-file GOLD B891-9A07-6697-7E3E
 /// @file
 /// One period of the DSP task.
 
@@ -119,7 +119,7 @@ DspError refusalIn(DspState state)
 
 }  // namespace
 
-// uses-cert: stamp GOLD C0FE-4BE5-AC17-025C
+// uses-cert: stamp GOLD A2B4-06A6-88E5-8E9C
 void DspTaskTick::tick()
 {
     ports_.service.step(ports_.clock.now());
@@ -134,9 +134,7 @@ void DspTaskTick::tick()
         refuseForeign();
         return;
     }
-    if (!audio_ || !enhancements_) {
-        readChip();
-    }
+    refreshChip();
     // A failure leaves the stages marked: the next tick tries again.
     static_cast<void>(ports_.sounds.features.reapply());
     for (std::size_t done = 0; done < kCommandsPerTick; ++done) {
@@ -145,8 +143,24 @@ void DspTaskTick::tick()
     publish();
 }
 
+/// Reads a chip not yet read. A program just downloaded has the source
+/// open: the user's mute is put back, and tried again each tick until the
+/// chip reads muted.
+// uses-cert: stamp GOLD 809D-B318-E79A-6963
+void DspTaskTick::refreshChip()
+{
+    if (!audio_ || !enhancements_) {
+        readChip();
+    }
+    const bool wanted = ports_.controls.muteWish() == MuteState::Muted;
+    if (wanted && audio_ && !audio_->muted) {
+        static_cast<void>(ports_.controls.mute());
+        readChip();
+    }
+}
+
 /// Carries out the oldest command, reads the chip again and answers.
-// uses-cert: stamp GOLD 7B8F-DA0F-E29B-9519
+// uses-cert: stamp GOLD EC52-6723-967D-1A09
 void DspTaskTick::serveOne()
 {
     const auto next = ports_.mailbox.takeNext();
@@ -162,7 +176,7 @@ void DspTaskTick::serveOne()
 }
 
 /// After a command: reads the chip, or forgets it when it was reloaded.
-// uses-cert: stamp GOLD BE4B-7642-C9C9-2675
+// uses-cert: stamp GOLD BBAF-1BB2-FFB9-68F4
 void DspTaskTick::noteChip()
 {
     if (ports_.service.state() == DspState::Running) {
@@ -174,7 +188,7 @@ void DspTaskTick::noteChip()
     ports_.sounds.paths.forget();
 }
 
-// uses-cert: stamp GOLD 4342-6C37-E80B-345F
+// uses-cert: stamp GOLD 0CF2-ECA7-75C1-F7C2
 void DspTaskTick::readChip()
 {
     audio_ = ports_.controls.settings();
@@ -183,7 +197,7 @@ void DspTaskTick::readChip()
 
 /// Forgets the audio and answers what waits or was taken. It does so in one
 /// pass, so that a busy producer cannot hold the tick.
-// uses-cert: stamp GOLD 8D19-B66A-3148-5E1E
+// uses-cert: stamp GOLD 661E-7B58-CD74-0D9A
 void DspTaskTick::refuseAll(DspState state)
 {
     const DspError refusal = refusalIn(state);
@@ -199,7 +213,7 @@ void DspTaskTick::refuseAll(DspState state)
 }
 
 /// The cells of a foreign program are unknown: nothing is read or written.
-// uses-cert: stamp GOLD 9F11-157F-92A0-097F
+// uses-cert: stamp GOLD ABD0-C42B-BB3D-B0D9
 void DspTaskTick::refuseForeign()
 {
     audio_ = std::unexpected(DspError::ForeignProgram);
@@ -208,7 +222,7 @@ void DspTaskTick::refuseForeign()
     ports_.mailbox.abandonInFlight(DspError::ForeignProgram);
 }
 
-// uses-cert: stamp GOLD 3F89-04B8-05F8-9A5C
+// uses-cert: stamp GOLD BBD3-E6AE-E32F-1CE0
 void DspTaskTick::publish()
 {
     ports_.snapshot.publishPaths(ports_.sounds.paths.state());
