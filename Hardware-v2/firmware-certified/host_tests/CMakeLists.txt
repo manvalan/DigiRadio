@@ -1060,7 +1060,8 @@ add_library(radio_health
   ../components/radio_health/src/store_member.cpp
   ../components/radio_health/src/xtal_member.cpp
   ../components/radio_health/src/radio_health_section.cpp
-  ../components/radio_health/src/radio_health_bridge.cpp)
+  ../components/radio_health/src/radio_health_bridge.cpp
+  ../components/radio_health/src/rds_health_section.cpp)
 target_include_directories(radio_health PUBLIC
   ../components/radio_health/include)
 target_link_libraries(radio_health PUBLIC boot_core radio_core)
@@ -2203,3 +2204,9 @@ add_executable(radio_service_rds_tests radio_core/radio_service_rds_tests.cpp)
 target_include_directories(radio_service_rds_tests PRIVATE radio_core)
 target_link_libraries(radio_service_rds_tests PRIVATE radio_core GTest::gtest_main)
 add_test(NAME radio_service_rds_tests COMMAND radio_service_rds_tests)
+
+add_executable(rds_health_section_tests
+  radio_health/rds_health_section_tests.cpp)
+target_link_libraries(rds_health_section_tests PRIVATE radio_health
+  GTest::gtest_main)
+add_test(NAME rds_health_section_tests COMMAND rds_health_section_tests)

@@ -18,7 +18,7 @@
 namespace radio {
 
 /// Owner of the FM receiver and the DAB tuner. About 5 KB: keep it static.
-// uses-cert: stamp GOLD BB65-0C38-DB6D-3E9F
+// uses-cert: stamp GOLD 3AA9-D731-CC28-A0FC
 class RadioTuners {
 public:
     /// The references must outlive the tuners.

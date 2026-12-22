@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E5B5-7A32-77BB-D9E3
+// uses-cert: stamp-file GOLD A95B-B8DA-8568-86A3
 /// @file
 /// The tuners of the service.
 
@@ -87,12 +87,13 @@ RadioStatus RadioTuners::stopService()
     return dab_->stopService(*playing_).transform([&] { playing_.reset(); });
 }
 
-// uses-cert: stamp GOLD 9372-A4FF-0D0D-0826
+// uses-cert: stamp GOLD 8C0A-91F1-4DE3-CC2E
 RadioPublications RadioTuners::publications() const noexcept
 {
     RadioPublications read{.services = dab_->serviceList()};
     if (boot_.state().isBooted(Band::Fm)) {
         read.programme = fm_->programme();
+        read.reception = fm_->reception();
     }
     return read;
 }

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BB3E-DF04-F103-E080
+// uses-cert: stamp-file GOLD 55DA-7C68-18AB-5E43
 /// @file
 /// The loop of the radio task.
 
@@ -48,13 +48,13 @@ void RadioTask::refresh()
                                 core::Delay<core::ms>{1});
 }
 
-// uses-cert: stamp GOLD 29A6-B652-1048-C006
+// uses-cert: stamp GOLD 324E-BA44-63E0-0B8B
 radio::CommandStatus RadioTask::execute(const radio::RadioCommand& command)
 {
     const radio::CommandStatus status = parts_.service.handle(command);
     const radio::RadioPublications read = parts_.service.publications();
     parts_.lists.publish(read.services);
-    parts_.programmes.publish(read.programme);
+    parts_.programmes.publish(read.programme, read.reception);
     return status;
 }
 

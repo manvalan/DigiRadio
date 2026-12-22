@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DE72-A8EC-E848-8225
+// uses-cert: stamp-file GOLD 2212-C183-CEB2-6E65
 /// @file
 /// The RDS published by the radio task for the other tasks.
 #pragma once
@@ -9,18 +9,23 @@
 #include "radio/fm_time_source.hpp"
 #include "radio/rds_snapshot.hpp"
 #include "radio/rds_source.hpp"
+#include "radio/rds_stats.hpp"
 
 namespace radio {
 
 /// One writer, any reader. About 1 KB.
-// uses-cert: stamp GOLD 1519-653A-A490-2F4A
+// uses-cert: stamp GOLD BCF6-E06D-9AFF-EE04
 class RdsBox final : public IRdsSource, public IFmTimeSource {
 public:
-    /// Replaces the published picture.
-    void publish(const RdsSnapshot& snapshot);
+    /// Replaces the published picture and counters.
+    void publish(const RdsSnapshot& snapshot,
+                 const RdsStats& counted = RdsStats{});
 
     /// The picture as last published.
     [[nodiscard]] RdsSnapshot snapshot() const override;
+
+    /// The counters as last published.
+    [[nodiscard]] RdsStats reception() const override;
 
     /// The trusted time of the picture.
     [[nodiscard]] std::optional<FmTimeReading> latestTime() const override;
@@ -28,6 +33,7 @@ public:
 private:
     mutable std::mutex mutex_;
     RdsSnapshot published_{};
+    RdsStats counted_{};
 };
 
 }  // namespace radio

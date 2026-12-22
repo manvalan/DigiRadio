@@ -35,7 +35,7 @@ struct RadioTaskParts {
 /// services and the RDS, before the caller of a command has its reply. The
 /// composition registers the heartbeat and starts run() on a task of its
 /// own, with at least 8 KB of stack.
-// uses-cert: stamp GOLD 411F-FA2C-3C03-4E28
+// uses-cert: stamp GOLD F208-9576-8460-7316
 class RadioTask {
 public:
     /// The first step refreshes.

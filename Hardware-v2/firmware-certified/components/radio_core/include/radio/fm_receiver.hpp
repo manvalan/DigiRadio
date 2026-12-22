@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8DB9-7B9A-9F69-D2E8
+// uses-cert: stamp-file GOLD 35C1-8C18-BB38-A7B3
 /// @file
 /// The FM side of the radio: the tuner and the RDS of its station.
 #pragma once
@@ -19,7 +19,7 @@
 namespace radio {
 
 /// Forgets the RDS of a station before it leaves it.
-// uses-cert: stamp GOLD 227E-EF56-C9A2-3132
+// uses-cert: stamp GOLD C70A-F597-D8E3-4DB4
 class FmReceiver {
 public:
     /// The collaborators must outlive the receiver.
@@ -45,6 +45,9 @@ public:
 
     /// The RDS of the station as decoded so far.
     [[nodiscard]] RdsSnapshot programme() const noexcept;
+
+    /// The RDS counters.
+    [[nodiscard]] RdsStats reception() const noexcept;
 
     /// Forgets the RDS of the station.
     void forgetProgramme() noexcept;

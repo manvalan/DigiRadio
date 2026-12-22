@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD EA5B-E675-F549-D083
+// uses-cert: stamp-file GOLD AA70-726C-17EA-BD60
 /// @file
 /// Host tests of the RDS in the radio service.
 
@@ -123,4 +123,14 @@ TEST(RadioServiceRds, AnalogOffUsesNoBus)
     EXPECT_FALSE(rig.run(radio::command::Refresh{}));
     EXPECT_EQ(rig.radio.chip.transfers(), before);
     EXPECT_EQ(rig.pi(), 0);
+}
+
+/// The counters of the reception are published with the station.
+// uses-cert: stamp GOLD 26F0-874F-26DF-8648
+TEST(RadioServiceRds, PublishesTheCounters)
+{
+    RdsRig rig;
+    ASSERT_TRUE(rig.run(tuneFm()));
+    ASSERT_TRUE(rig.run(radio::command::Refresh{}));
+    EXPECT_EQ(rig.radio.service.publications().reception.read, 1);
 }

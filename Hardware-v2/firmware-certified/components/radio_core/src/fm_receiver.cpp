@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6C82-61E3-E966-8C89
+// uses-cert: stamp-file GOLD 0513-6E9A-EA43-03BE
 /// @file
 /// The FM receiver.
 
@@ -6,7 +6,7 @@
 
 namespace radio {
 
-// uses-cert: stamp GOLD 8067-8AFF-4C27-357B
+// uses-cert: stamp GOLD 9F8D-5968-2496-69DE
 FmReceiver::FmReceiver(SiTransport& transport,
                        const IBootStatus& boot,
                        StcWaiter& stc,
@@ -16,7 +16,7 @@ FmReceiver::FmReceiver(SiTransport& transport,
 {
 }
 
-// uses-cert: stamp GOLD 46B0-C4C4-A51D-ECE7
+// uses-cert: stamp GOLD 3258-94A5-0170-D46D
 RadioStatus FmReceiver::tune(const FmFrequency& frequency,
                              AntennaCapacitor capacitor)
 {
@@ -24,32 +24,38 @@ RadioStatus FmReceiver::tune(const FmFrequency& frequency,
     return tuner_.tune(frequency, capacitor);
 }
 
-// uses-cert: stamp GOLD EFA8-6E04-F015-B518
+// uses-cert: stamp GOLD 2700-C9A2-5F87-9902
 RadioStatus FmReceiver::refresh()
 {
     return refreshSignal().and_then(
         [this] { return rds_.poll(clock_.now()); });
 }
 
-// uses-cert: stamp GOLD 9639-12CD-B014-5772
+// uses-cert: stamp GOLD 4954-9C90-1C38-3CEB
 RadioStatus FmReceiver::refreshSignal()
 {
     return tuner_.refresh();
 }
 
-// uses-cert: stamp GOLD 455B-C5AE-7617-2AA1
+// uses-cert: stamp GOLD EB65-CBB6-7455-C14F
 std::optional<FmSignal> FmReceiver::signal() const noexcept
 {
     return tuner_.signal();
 }
 
-// uses-cert: stamp GOLD B769-3377-701F-D5A4
+// uses-cert: stamp GOLD 593B-8AD1-51EF-ABA9
 RdsSnapshot FmReceiver::programme() const noexcept
 {
     return rds_.snapshot();
 }
 
-// uses-cert: stamp GOLD BF7C-3AA1-EF6A-CFE5
+// uses-cert: stamp GOLD DF36-0084-3569-D4FE
+RdsStats FmReceiver::reception() const noexcept
+{
+    return rds_.stats();
+}
+
+// uses-cert: stamp GOLD 569B-FD5B-3B73-DB12
 void FmReceiver::forgetProgramme() noexcept
 {
     rds_.reset();
