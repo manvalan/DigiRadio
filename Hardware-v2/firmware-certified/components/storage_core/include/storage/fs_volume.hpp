@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A8DB-6021-DD6B-7067
+// uses-cert: stamp-file GOLD 7C93-8000-E80B-CB9D
 /// @file
 /// Seam to the board filesystem: where it can live and what can be done
 /// with it. The shell over the real filesystem implements it.
@@ -19,6 +19,14 @@ enum class FsTarget : std::uint8_t {
     ExternalFlash,
     /// No place: nothing may be mounted or formatted.
     None,
+};
+
+/// What a look at the sampled zones of a target found.
+enum class FsContent : std::uint8_t {
+    /// Every sampled byte is erased.
+    Blank,
+    /// Something is stored there.
+    Written,
 };
 
 /// Room of a mounted volume; what is used never exceeds the total.

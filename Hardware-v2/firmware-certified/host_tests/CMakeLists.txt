@@ -1338,6 +1338,14 @@ target_include_directories(fs_mount_tests PRIVATE platform_core)
 target_link_libraries(fs_mount_tests PRIVATE storage_core GTest::gtest_main)
 add_test(NAME fs_mount_tests COMMAND fs_mount_tests)
 
+# Sample that says whether U3 is blank.
+target_sources(storage_core PRIVATE
+  ../components/storage_core/src/fs_blank.cpp)
+
+add_executable(fs_blank_tests storage_core/fs_blank_tests.cpp)
+target_link_libraries(fs_blank_tests PRIVATE storage_core GTest::gtest_main)
+add_test(NAME fs_blank_tests COMMAND fs_blank_tests)
+
 # Image verification (chapter 4).
 target_sources(storage_core PRIVATE
   ../components/storage_core/src/crc32.cpp

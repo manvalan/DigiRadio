@@ -22,13 +22,13 @@
   "level": "gold",
   "summary": {
     "module": {
-      "gold": 1328
+      "gold": 1334
     },
     "class": {
-      "gold": 1317
+      "gold": 1318
     },
     "function": {
-      "gold": 5617
+      "gold": 5625
     }
   },
   "failures": {},
@@ -107332,6 +107332,56 @@
     },
     {
       "kind": "module",
+      "name": "components/storage_core/include/storage/fs_blank.hpp",
+      "path": "components/storage_core/include/storage/fs_blank.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        19
+      ],
+      "sha256": "4d396d56fbbeef3bd785c29a2cdca487203d6a8932d5941c290a4b3b89b62523",
+      "metrics": {
+        "length_lines": 18,
+        "max_line_width": 76,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "64B6-AFED-80FD-A32E",
+      "children": []
+    },
+    {
+      "kind": "module",
+      "name": "components/storage_core/include/storage/fs_blank_constants.hpp",
+      "path": "components/storage_core/include/storage/fs_blank_constants.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        33
+      ],
+      "sha256": "a0d2a2898c7ae8eefa70304bf3f235875fb022c4fa1815cf6a8f1b2ef0ccdd79",
+      "metrics": {
+        "length_lines": 32,
+        "max_line_width": 76,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "ADBF-198F-1D2C-EA4C",
+      "children": []
+    },
+    {
+      "kind": "module",
       "name": "components/storage_core/include/storage/fs_limits.hpp",
       "path": "components/storage_core/include/storage/fs_limits.hpp",
       "language": "cpp",
@@ -107740,11 +107790,11 @@
       "language": "cpp",
       "lines": [
         2,
-        96
+        104
       ],
-      "sha256": "9c029aa73f51957eaa5fe6e89838d8398cd45bfa4d2333eae4da96233118f80d",
+      "sha256": "7b45e85beece64d25f4913de0a246d038cac412952d00d8857bb2fab5dbdf81b",
       "metrics": {
-        "length_lines": 88,
+        "length_lines": 96,
         "max_line_width": 78,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -107755,7 +107805,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "A8DB-6021-DD6B-7067",
+      "stamp": "7C93-8000-E80B-CB9D",
       "children": [
         {
           "kind": "class",
@@ -107763,8 +107813,8 @@
           "path": "components/storage_core/include/storage/fs_volume.hpp",
           "language": "cpp",
           "lines": [
-            26,
-            71
+            34,
+            79
           ],
           "sha256": "8e378882bd887fc677396802d1cf44c17651f7f19f58ff8dc20ed970faa9ca60",
           "metrics": {
@@ -107788,8 +107838,8 @@
               "path": "components/storage_core/include/storage/fs_volume.hpp",
               "language": "cpp",
               "lines": [
-                30,
-                38
+                38,
+                46
               ],
               "sha256": "71600722325affbcd99ea1d9423a67e588d4e639557f33c82e7ef2a30de5067b",
               "metrics": {
@@ -107823,8 +107873,8 @@
               "path": "components/storage_core/include/storage/fs_volume.hpp",
               "language": "cpp",
               "lines": [
-                42,
-                45
+                50,
+                53
               ],
               "sha256": "8612a1db46927f103e881b6c63437abf7db2b7df49d38c562ce13748ba5fba1f",
               "metrics": {
@@ -107858,8 +107908,8 @@
               "path": "components/storage_core/include/storage/fs_volume.hpp",
               "language": "cpp",
               "lines": [
-                49,
-                52
+                57,
+                60
               ],
               "sha256": "291a14dbee6d98fdb91533d8f926a5f0a9c8862ecdeb19202fd09e8954cafb2c",
               "metrics": {
@@ -107893,8 +107943,8 @@
               "path": "components/storage_core/include/storage/fs_volume.hpp",
               "language": "cpp",
               "lines": [
-                56,
-                59
+                64,
+                67
               ],
               "sha256": "73d595c26fb9a622fd0c45e469728c4ae23b65256dc06fb2ff940971d7db82a0",
               "metrics": {
@@ -107928,8 +107978,8 @@
               "path": "components/storage_core/include/storage/fs_volume.hpp",
               "language": "cpp",
               "lines": [
-                63,
-                67
+                71,
+                75
               ],
               "sha256": "d3af3c359b3f73cde76f4350f1432158a1d9e3ee010cc1d3b1fc22cb56254a30",
               "metrics": {
@@ -107965,8 +108015,8 @@
           "path": "components/storage_core/include/storage/fs_volume.hpp",
           "language": "cpp",
           "lines": [
-            75,
-            94
+            83,
+            102
           ],
           "sha256": "552e5826a3717df61ee551769409a089e382a1a858aaa0e24ca6882f6a06eeea",
           "metrics": {
@@ -110882,6 +110932,102 @@
               "children": []
             }
           ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/storage_core/src/fs_blank.cpp",
+      "path": "components/storage_core/src/fs_blank.cpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        48
+      ],
+      "sha256": "dab50385d9dbea28ee43d14673a0eedaa5f7f97f6b17b5496c2f3a461d8bf34e",
+      "metrics": {
+        "length_lines": 45,
+        "max_line_width": 72,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "8EF3-6F9C-80CF-6CF1",
+      "children": [
+        {
+          "kind": "function",
+          "name": "storage::contentAt",
+          "path": "components/storage_core/src/fs_blank.cpp",
+          "language": "cpp",
+          "lines": [
+            17,
+            31
+          ],
+          "sha256": "56f0e43edcffb0e5adeb19b34199ac9f4a1cb4bebfd675a70dce1d84db119e0d",
+          "metrics": {
+            "cyclomatic_complexity": 4,
+            "parameter_count": 2,
+            "length_lines": 15,
+            "max_line_width": 70,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 3,
+            "boolean_parameters": 0,
+            "activated_objects": 5,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "9699-5115-81DC-6308",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "storage::sampledContent",
+          "path": "components/storage_core/src/fs_blank.cpp",
+          "language": "cpp",
+          "lines": [
+            36,
+            46
+          ],
+          "sha256": "6dd02429d066a77b5e0bf8e1f7903c19df8768cfd0fa6b4c2750037be365b553",
+          "metrics": {
+            "cyclomatic_complexity": 3,
+            "parameter_count": 1,
+            "length_lines": 11,
+            "max_line_width": 72,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 4,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "463D-5FD0-5581-6022",
+          "children": []
         }
       ]
     },
@@ -250913,6 +251059,118 @@
     },
     {
       "kind": "module",
+      "name": "host_tests/storage_core/fake_erased_reader.hpp",
+      "path": "host_tests/storage_core/fake_erased_reader.hpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        44
+      ],
+      "sha256": "19e9a33d1ea719723e35882d077ca140d27182c4807efc687bc5297f830702f1",
+      "metrics": {
+        "length_lines": 44,
+        "max_line_width": 76,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "7553-DFDC-CAFA-6C18",
+      "children": [
+        {
+          "kind": "class",
+          "name": "storage_test::FakeErasedReader",
+          "path": "host_tests/storage_core/fake_erased_reader.hpp",
+          "language": "cpp",
+          "lines": [
+            16,
+            42
+          ],
+          "sha256": "d1ffbeb11f823ca4e9891a77a2f6b2a4e68493f51bcc45b2244873063522d93e",
+          "metrics": {
+            "field_count": 4,
+            "method_count": 1,
+            "length_lines": 27,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 1,
+            "weighted_complexity": 5
+          },
+          "violations": [
+            {
+              "rule_id": "CC-015",
+              "severity": "info",
+              "title": "Public members of a class are documented",
+              "metric": "undocumented_public_members",
+              "value": 1,
+              "threshold": 0,
+              "operator": "==",
+              "line": 16,
+              "suppressed": false
+            }
+          ],
+          "score": 98,
+          "level": "gold",
+          "certified": true,
+          "stamp": "0A8B-0A4F-27DD-45FF",
+          "children": [
+            {
+              "kind": "function",
+              "name": "storage_test::FakeErasedReader::read",
+              "path": "host_tests/storage_core/fake_erased_reader.hpp",
+              "language": "cpp",
+              "lines": [
+                18,
+                32
+              ],
+              "sha256": "e5fe24a9df25ef29c0a37ba42790219a39fb43202b5a9cc47621a35fe7eb4bc9",
+              "metrics": {
+                "cyclomatic_complexity": 5,
+                "parameter_count": 2,
+                "length_lines": 15,
+                "max_line_width": 70,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 2,
+                "return_count": 2,
+                "boolean_parameters": 0,
+                "activated_objects": 7,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [
+                {
+                  "rule_id": "CC-003",
+                  "severity": "info",
+                  "title": "Public functions have a docstring",
+                  "metric": "has_docstring",
+                  "value": false,
+                  "threshold": true,
+                  "operator": "==",
+                  "line": 18,
+                  "suppressed": false
+                }
+              ],
+              "score": 98,
+              "level": "gold",
+              "certified": true,
+              "stamp": "4BEA-491F-E1A8-4B44",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "host_tests/storage_core/fake_file_io.hpp",
       "path": "host_tests/storage_core/fake_file_io.hpp",
       "language": "cpp",
@@ -253033,6 +253291,232 @@
           "level": "gold",
           "certified": true,
           "stamp": "E189-1806-9FAD-0A98",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "host_tests/storage_core/fs_blank_test_constants.hpp",
+      "path": "host_tests/storage_core/fs_blank_test_constants.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        22
+      ],
+      "sha256": "771e14576a654fbcb26c899716a75044d5ba2d58b17536725902225c844c8559",
+      "metrics": {
+        "length_lines": 21,
+        "max_line_width": 71,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "7716-3F6B-561C-5F93",
+      "children": []
+    },
+    {
+      "kind": "module",
+      "name": "host_tests/storage_core/fs_blank_tests.cpp",
+      "path": "host_tests/storage_core/fs_blank_tests.cpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        64
+      ],
+      "sha256": "e4c0bdc9c09895eea7f344c103ddcff3b93fe3a96b6a898420c7011714990bf8",
+      "metrics": {
+        "length_lines": 58,
+        "max_line_width": 78,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "64E9-6FEF-7B5D-D71B",
+      "children": [
+        {
+          "kind": "function",
+          "name": "contentWith",
+          "path": "host_tests/storage_core/fs_blank_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            21,
+            26
+          ],
+          "sha256": "9acf0ca325e7b5ae84f1b8d419ff26c4a76c0cd030adce40d76f3720c7cc888d",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 1,
+            "length_lines": 6,
+            "max_line_width": 51,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "FA71-438C-8241-E7FE",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(FsBlank,AnErasedPartIsBlankOnTheWholeSample)",
+          "path": "host_tests/storage_core/fs_blank_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            29,
+            35
+          ],
+          "sha256": "2374f7778b4cbfd55f2c9c061d81b436f94380052af567ded0621772e3e2dff8",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 7,
+            "max_line_width": 75,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "18B9-E073-9DA4-8B9F",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(FsBlank,AByteInAnySampledZoneIsContent)",
+          "path": "host_tests/storage_core/fs_blank_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            38,
+            45
+          ],
+          "sha256": "4a88a2cd1e0c80d5d2f3ea7cb39750e7494e7d552c5fb939de7015e2651cf9ca",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 2,
+            "length_lines": 8,
+            "max_line_width": 73,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "F26F-2CCC-F22E-24AE",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(FsBlank,AFailedReadIsNotBlank)",
+          "path": "host_tests/storage_core/fs_blank_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            48,
+            54
+          ],
+          "sha256": "e1f9f5a20f7ffb935a5d00afd1c276636cfe6b75462693bd9309c54fe34eee8a",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 7,
+            "max_line_width": 60,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "45D3-BCA9-86A8-DB6E",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(FsBlank,AShortReadIsNotBlank)",
+          "path": "host_tests/storage_core/fs_blank_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            57,
+            62
+          ],
+          "sha256": "e824e2518420b13161dd73f42d117c5d28b7bb69a6538f5d70ef203692e3eac8",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 6,
+            "max_line_width": 78,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "605B-097E-BF71-CA48",
           "children": []
         }
       ]
@@ -265107,5 +265591,5 @@
       ]
     }
   ],
-  "certificate_id": "0D40-3E6A-BC45-5F65"
+  "certificate_id": "2293-6F5C-A20A-9BF5"
 }
