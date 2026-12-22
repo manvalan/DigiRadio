@@ -307,7 +307,7 @@ bool EspI2sDuplex::initPins(i2s_chan_handle_t ch, int dout, int din)
 bool EspI2sDuplex::openChannels()
 {
     if (wiring_ != I2sWiring::Split) {
-        const i2s_port_t port = wiring_ == I2sWiring::Duplex ? I2S_NUM_1 : I2S_NUM_0;
+        const int port = wiring_ == I2sWiring::Duplex ? I2S_NUM_1 : I2S_NUM_0;
         i2s_chan_config_t chan = I2S_CHANNEL_DEFAULT_CONFIG(port, I2S_ROLE_SLAVE);
         chan.auto_clear = true;
         return i2s_new_channel(&chan, &tx_, &rx_) == ESP_OK
