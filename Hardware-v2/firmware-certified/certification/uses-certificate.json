@@ -28,7 +28,7 @@
       "gold": 1433
     },
     "function": {
-      "gold": 6014
+      "gold": 6017
     }
   },
   "failures": {},
@@ -229517,11 +229517,11 @@
       "language": "cpp",
       "lines": [
         2,
-        191
+        198
       ],
-      "sha256": "68dcf04defc4469cfd10c8baf43080fa59ac5d09eedcd5fdc3e0e988d3b4c8c8",
+      "sha256": "b78b094e9a26f14dde9f57527b3f89779a7184cb255315c35486dc71160fc9aa",
       "metrics": {
-        "length_lines": 173,
+        "length_lines": 179,
         "max_line_width": 75,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -229532,7 +229532,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "B2B9-422F-5683-8C0B",
+      "stamp": "9EAD-170C-FA3C-C74A",
       "children": [
         {
           "kind": "function",
@@ -229921,12 +229921,47 @@
         },
         {
           "kind": "function",
-          "name": "TEST(Bq25896,SysMinThatDoesNotStickIsNotOk)",
+          "name": "TEST(Bq25896,ChargeEnabledAgainBeforeTheWatchdogIsOffIsNotOk)",
           "path": "host_tests/power_core/bq25896_tests.cpp",
           "language": "cpp",
           "lines": [
             131,
-            141
+            135
+          ],
+          "sha256": "eb969ba5c8c30d9fb47bc010fd1a4465c8cb86af6777fb297f2a120d1fd942cc",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 5,
+            "max_line_width": 74,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "B0E1-E62E-67E2-2A6D",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(Bq25896,SysMinThatDoesNotStickIsNotOk)",
+          "path": "host_tests/power_core/bq25896_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            138,
+            148
           ],
           "sha256": "9ff8b344397b8375fd55d7e9f5dab74b2635789587e60a13abd04f4f84bea604",
           "metrics": {
@@ -229960,8 +229995,8 @@
           "path": "host_tests/power_core/bq25896_tests.cpp",
           "language": "cpp",
           "lines": [
-            144,
-            155
+            151,
+            162
           ],
           "sha256": "a5f79d98692c4dba5f5535dd7f8f386741b69705e19627cbd2397c121a73d98d",
           "metrics": {
@@ -229995,8 +230030,8 @@
           "path": "host_tests/power_core/bq25896_tests.cpp",
           "language": "cpp",
           "lines": [
-            158,
-            162
+            165,
+            169
           ],
           "sha256": "574204cdb809b75e1d541eb0622368cfcaeacf32e37397874be4164b0362a622",
           "metrics": {
@@ -230030,8 +230065,8 @@
           "path": "host_tests/power_core/bq25896_tests.cpp",
           "language": "cpp",
           "lines": [
-            165,
-            169
+            172,
+            176
           ],
           "sha256": "8fbcbb367939436e92761bae58c9522bc9fe29a85358c90f11be83a41f2447e2",
           "metrics": {
@@ -230065,8 +230100,8 @@
           "path": "host_tests/power_core/bq25896_tests.cpp",
           "language": "cpp",
           "lines": [
-            172,
-            180
+            179,
+            187
           ],
           "sha256": "8dd893b0182f4d63c781f05765ba8484d10f476160ad0d1b7a92f9bb9571b9af",
           "metrics": {
@@ -230100,8 +230135,8 @@
           "path": "host_tests/power_core/bq25896_tests.cpp",
           "language": "cpp",
           "lines": [
-            183,
-            191
+            190,
+            198
           ],
           "sha256": "e66af5c7997025a5ea7071fdd7e3aae5d8713d73105c818a812191febb98bfde",
           "metrics": {
@@ -230138,11 +230173,11 @@
       "language": "cpp",
       "lines": [
         2,
-        132
+        160
       ],
-      "sha256": "62dffd83a65d22f065ded8ddb575e18c0d28c1d8cbc4b470499dd5555f92f59b",
+      "sha256": "0b0f0807d5922db86ba246c9d046c04d7282941cc03d9f3c5323c884d1739f48",
       "metrics": {
-        "length_lines": 119,
+        "length_lines": 145,
         "max_line_width": 76,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -230153,7 +230188,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "87DD-9043-8DD3-5A08",
+      "stamp": "7A35-7FA5-939D-F53C",
       "children": [
         {
           "kind": "class",
@@ -230464,12 +230499,82 @@
         },
         {
           "kind": "function",
-          "name": "TEST(ChargeKeeper,NeverChargesWithTheWatchdogRunning)",
+          "name": "TEST(ChargeKeeper,ChargesAtTheLimitCodeAndRefusesTheNextOne)",
           "path": "host_tests/power_core/charge_keeper_tests.cpp",
           "language": "cpp",
           "lines": [
             111,
-            116
+            122
+          ],
+          "sha256": "e510726f85ea5753347bd727bf98e0baced0d7e0ce8a4f460eac60b34b4a9847",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 12,
+            "max_line_width": 61,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "6BB0-F00E-52F4-0317",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(ChargeKeeper,StopsAChargeThatAFailedStartUpLeftEnabled)",
+          "path": "host_tests/power_core/charge_keeper_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            125,
+            136
+          ],
+          "sha256": "ae127c3ad35ff2b912dddd699e1c506d3d61595a2d9106391599a274923f8712",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 12,
+            "max_line_width": 70,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "F3F5-6E0D-1E0E-8634",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(ChargeKeeper,NeverChargesWithTheWatchdogRunning)",
+          "path": "host_tests/power_core/charge_keeper_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            139,
+            144
           ],
           "sha256": "ef8246a732c273cec3fda31658e56f128f55ee21d4eeb4547bdc1ad1b44442f4",
           "metrics": {
@@ -230503,8 +230608,8 @@
           "path": "host_tests/power_core/charge_keeper_tests.cpp",
           "language": "cpp",
           "lines": [
-            119,
-            124
+            147,
+            152
           ],
           "sha256": "458f5ffa8da3d7a48ab85ccfff1bda6bbbd66d2b57ff67792762023fc4c5cb7a",
           "metrics": {
@@ -230538,8 +230643,8 @@
           "path": "host_tests/power_core/charge_keeper_tests.cpp",
           "language": "cpp",
           "lines": [
-            127,
-            132
+            155,
+            160
           ],
           "sha256": "bae33166bfd03628b73fba2cb67d6d8937231c3c6239e256cc166719980f62f3",
           "metrics": {
@@ -234516,11 +234621,11 @@
       "language": "cpp",
       "lines": [
         2,
-        96
+        98
       ],
-      "sha256": "5e105e53192b62751c7770e87906a0c1f41a13fc7fe7798f4aac0790e37aa5f0",
+      "sha256": "5dce381af881dac7e0f8effb6a8df7e41ca1b1dcd896403062910f46ec447169",
       "metrics": {
-        "length_lines": 95,
+        "length_lines": 97,
         "max_line_width": 76,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -234531,7 +234636,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "F705-8A69-6221-A8FA",
+      "stamp": "F8DB-3A05-54B2-CBA2",
       "children": []
     },
     {
@@ -235250,11 +235355,11 @@
       "language": "cpp",
       "lines": [
         2,
-        191
+        199
       ],
-      "sha256": "bb84b3a66fe5bb3098e757648ef83ece5e3d74accc10237f8728b753b6fcb25d",
+      "sha256": "3c3098beb531ffd9295cdbaf20cc526bf496374abeec16cbd26903bf87624821",
       "metrics": {
-        "length_lines": 174,
+        "length_lines": 182,
         "max_line_width": 77,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -235265,7 +235370,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "3FDC-FFE7-2BC6-7B88",
+      "stamp": "7D29-1421-0E14-5A48",
       "children": [
         {
           "kind": "class",
@@ -235300,13 +235405,13 @@
           "language": "cpp",
           "lines": [
             34,
-            49
+            52
           ],
-          "sha256": "ebcfd3eb0db291dd7a135751fdc93d3e6b943248e2928b02303cafccb7af740d",
+          "sha256": "1603ee29abd8319988ee81aea8a73c80f7ec792a7c19871ce5a30920f34dc89d",
           "metrics": {
-            "field_count": 6,
+            "field_count": 7,
             "method_count": 0,
-            "length_lines": 16,
+            "length_lines": 19,
             "has_docstring": true,
             "is_public": true,
             "undocumented_public_members": 0,
@@ -235316,7 +235421,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "AD42-15F6-045B-7945",
+          "stamp": "0EE5-3305-E692-EEF7",
           "children": []
         },
         {
@@ -235325,24 +235430,24 @@
           "path": "host_tests/power_core/recording_i2c_bus.hpp",
           "language": "cpp",
           "lines": [
-            53,
-            189
+            56,
+            197
           ],
-          "sha256": "71f3fa32cfd3d6e62a5572621f602379d04054c197403e2a4a4a5a66b52a0e87",
+          "sha256": "b08a6c441c27e560dcb4084c9f5fdc02cf2ea994c5e26770b27f0fc603c37ef0",
           "metrics": {
             "field_count": 4,
             "method_count": 12,
-            "length_lines": 124,
+            "length_lines": 129,
             "has_docstring": true,
             "is_public": true,
             "undocumented_public_members": 0,
-            "weighted_complexity": 18
+            "weighted_complexity": 19
           },
           "violations": [],
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "1635-8885-3EEA-2252",
+          "stamp": "2E4A-7478-C78E-ADA4",
           "children": [
             {
               "kind": "function",
@@ -235350,8 +235455,8 @@
               "path": "host_tests/power_core/recording_i2c_bus.hpp",
               "language": "cpp",
               "lines": [
-                57,
-                62
+                60,
+                65
               ],
               "sha256": "a964dfa119b31154cb73e3efe1875f7b95270625f00ceacb9c2001320412350a",
               "metrics": {
@@ -235385,8 +235490,8 @@
               "path": "host_tests/power_core/recording_i2c_bus.hpp",
               "language": "cpp",
               "lines": [
-                66,
-                69
+                69,
+                72
               ],
               "sha256": "569e696f9fec51615267cca9e1804425daacdb0cca9bc709d023e6608ae2a922",
               "metrics": {
@@ -235420,8 +235525,8 @@
               "path": "host_tests/power_core/recording_i2c_bus.hpp",
               "language": "cpp",
               "lines": [
-                73,
-                80
+                76,
+                83
               ],
               "sha256": "1939d9ba255c358a61d6b2f3863802ef7e45b944d7f2c3ba5818578f8a75a054",
               "metrics": {
@@ -235455,8 +235560,8 @@
               "path": "host_tests/power_core/recording_i2c_bus.hpp",
               "language": "cpp",
               "lines": [
-                84,
-                88
+                87,
+                91
               ],
               "sha256": "4003c922de7275c450213698014a3ea38bd8d6b9c10871515b1aea9c330562fe",
               "metrics": {
@@ -235490,8 +235595,8 @@
               "path": "host_tests/power_core/recording_i2c_bus.hpp",
               "language": "cpp",
               "lines": [
-                92,
-                92
+                95,
+                95
               ],
               "sha256": "c92e4c0a4b24b5b3912b5236c8db2297cf11ba4083da09b4d1f270165f93a451",
               "metrics": {
@@ -235525,8 +235630,8 @@
               "path": "host_tests/power_core/recording_i2c_bus.hpp",
               "language": "cpp",
               "lines": [
-                96,
-                99
+                99,
+                102
               ],
               "sha256": "f99f5f212ddb9437e5ede7f013ff4067989ffefa73363284d6e2abc00c2ddeea",
               "metrics": {
@@ -235560,8 +235665,8 @@
               "path": "host_tests/power_core/recording_i2c_bus.hpp",
               "language": "cpp",
               "lines": [
-                103,
-                106
+                106,
+                109
               ],
               "sha256": "d7542d8dbc745e04d5f7b458aed38e0b1609bf0647b91db7e607e95045deb254",
               "metrics": {
@@ -235595,8 +235700,8 @@
               "path": "host_tests/power_core/recording_i2c_bus.hpp",
               "language": "cpp",
               "lines": [
-                110,
-                114
+                113,
+                117
               ],
               "sha256": "389aa37d521739230bf7ebf1f27b55b685118877a89fd1fad760aaab1fbd53b2",
               "metrics": {
@@ -235630,8 +235735,8 @@
               "path": "host_tests/power_core/recording_i2c_bus.hpp",
               "language": "cpp",
               "lines": [
-                118,
-                130
+                121,
+                133
               ],
               "sha256": "9aff8e3d6822c91024840715dac343ff82aab454ac00eb4b6aeb82190f0cda58",
               "metrics": {
@@ -235665,8 +235770,8 @@
               "path": "host_tests/power_core/recording_i2c_bus.hpp",
               "language": "cpp",
               "lines": [
-                134,
-                139
+                137,
+                142
               ],
               "sha256": "4142f9fc12ac6ce4c730778261e961468488f4e8987f4ad8f0032ab0e8d26627",
               "metrics": {
@@ -235700,8 +235805,8 @@
               "path": "host_tests/power_core/recording_i2c_bus.hpp",
               "language": "cpp",
               "lines": [
-                144,
-                158
+                147,
+                161
               ],
               "sha256": "5a2024ab687d93940b5e1ddc949509465a4ea3ce3b59f5a3d6ca20d326938118",
               "metrics": {
@@ -235735,14 +235840,14 @@
               "path": "host_tests/power_core/recording_i2c_bus.hpp",
               "language": "cpp",
               "lines": [
-                175,
-                183
+                178,
+                191
               ],
-              "sha256": "5d301589b3530feb66555ce696de4303f5c59b56ef4bc782b19fdad775af7f10",
+              "sha256": "1998f01b4c770069419b59cb0483c244e09a5333f951f38af2360ad8d5d723c9",
               "metrics": {
-                "cyclomatic_complexity": 2,
+                "cyclomatic_complexity": 3,
                 "parameter_count": 1,
-                "length_lines": 9,
+                "length_lines": 14,
                 "max_line_width": 68,
                 "generic_name": false,
                 "swallowed_errors": 0,
@@ -235761,7 +235866,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "2C75-DB25-1BC0-A08D",
+              "stamp": "88EE-EEC5-0AAD-D2A9",
               "children": []
             }
           ]
@@ -235772,8 +235877,8 @@
           "path": "host_tests/power_core/recording_i2c_bus.hpp",
           "language": "cpp",
           "lines": [
-            163,
-            170
+            166,
+            173
           ],
           "sha256": "2837e44011d649e239357061bddbee5101d54a4a4cf9acd06565209bd801ac10",
           "metrics": {
@@ -284682,5 +284787,5 @@
       ]
     }
   ],
-  "certificate_id": "92A8-3382-EB0A-1A6F"
+  "certificate_id": "E40A-5F72-6315-A54E"
 }
