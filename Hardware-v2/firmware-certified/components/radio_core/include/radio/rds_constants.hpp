@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9E7D-888C-3A5E-613B
+// uses-cert: stamp-file GOLD E3B3-5F47-5A87-F2B8
 /// @file
 /// Numbers of the RDS element. Nothing else in it holds a number.
 #pragma once
@@ -143,5 +143,23 @@ inline constexpr std::uint8_t kRtPlusArtist = 4;
 
 /// Tags of an RT+ group.
 inline constexpr std::size_t kRtPlusTagCount = 2;
+
+}  // namespace radio
+
+namespace radio {
+
+/// Group 0A, the only one with alternative frequencies.
+inline constexpr RdsGroupCode kRdsAfGroup{0};
+
+/// AF codes (IEC 62106): 1 to 204 are 87.6 to 107.9 MHz; 250 says that an
+/// LF/MF code follows.
+inline constexpr std::uint8_t kAfFirstCode = 1;
+inline constexpr std::uint8_t kAfLastCode = 204;
+inline constexpr std::uint8_t kAfLowBandFollows = 250;
+inline constexpr std::int32_t kAfBaseKhz = 87500;
+inline constexpr std::int32_t kAfStepKhz = 100;
+
+/// Frequencies the list holds (the most a 0A list announces).
+inline constexpr std::size_t kAfCapacity = 25;
 
 }  // namespace radio

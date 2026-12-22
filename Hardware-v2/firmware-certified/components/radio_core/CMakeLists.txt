@@ -41,6 +41,8 @@ idf_component_register(
          "src/rt_buffer.cpp"
          "src/rt_assembler.cpp"
          "src/rt_plus_reader.cpp"
+         "src/af_list.cpp"
+         "src/af_collector.cpp"
          "src/post_boot_plan.cpp" "src/post_boot_configurator.cpp"
     INCLUDE_DIRS "include"
     REQUIRES platform_core core)

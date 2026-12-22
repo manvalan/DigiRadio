@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5BD4-13B1-A488-BB6E
+// uses-cert: stamp-file GOLD 079D-0A8B-5513-473E
 /// @file
 /// Numbers of the RDS tests.
 #pragma once
@@ -136,5 +136,37 @@ inline constexpr RtPlusWords kBeyondTags = {0xB008, 0x3F82, 0x0000};
 
 /// Title from 14 to beyond the end of the text.
 inline constexpr RtPlusWords kLongTitleTags = {0xB008, 0x277E, 0x0000};
+
+}  // namespace radio_test
+
+namespace radio_test {
+
+/// Block C with AF codes 178 and 152, as the legacy vectors.
+inline constexpr std::uint16_t kTwoCodes = 0xB298;
+inline constexpr std::int32_t kKhz178 = 105300;
+inline constexpr std::int32_t kKhz152 = 102700;
+
+/// Block B of group 0A.
+inline constexpr std::uint16_t kType0A = 0x0000;
+
+/// Codes 1 and 204, the ends of the band.
+inline constexpr std::uint16_t kEndCodes = 0x01CC;
+inline constexpr std::int32_t kKhzFirst = 87600;
+inline constexpr std::int32_t kKhzLast = 107900;
+
+/// Filler (205) and count marker (224); zero and 255.
+inline constexpr std::uint16_t kFillerCodes = 0xCDE0;
+inline constexpr std::uint16_t kUnusedCodes = 0x00FF;
+
+/// The LF/MF marker 250 followed by an LF/MF code.
+inline constexpr std::uint16_t kLowBandCodes = 0xFA10;
+
+/// Error byte of block C.
+inline constexpr std::uint8_t kBleCCorrected = 0x04;
+
+/// More codes than the list holds, two per group.
+inline constexpr std::uint16_t kFirstPair = 0x0102;
+inline constexpr std::uint16_t kPairStep = 0x0202;
+inline constexpr std::size_t kPairsBeyondList = 14;
 
 }  // namespace radio_test

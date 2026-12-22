@@ -954,6 +954,8 @@ add_library(radio_core
   ../components/radio_core/src/rt_buffer.cpp
   ../components/radio_core/src/rt_assembler.cpp
   ../components/radio_core/src/rt_plus_reader.cpp
+  ../components/radio_core/src/af_list.cpp
+  ../components/radio_core/src/af_collector.cpp
   ../components/radio_core/src/post_boot_configurator.cpp)
 target_include_directories(radio_core PUBLIC ../components/radio_core/include)
 target_link_libraries(radio_core PUBLIC platform_core core)
@@ -2163,3 +2165,8 @@ add_executable(rt_plus_reader_tests radio_core/rt_plus_reader_tests.cpp)
 target_include_directories(rt_plus_reader_tests PRIVATE radio_core)
 target_link_libraries(rt_plus_reader_tests PRIVATE radio_core GTest::gtest_main)
 add_test(NAME rt_plus_reader_tests COMMAND rt_plus_reader_tests)
+
+add_executable(af_collector_tests radio_core/af_collector_tests.cpp)
+target_include_directories(af_collector_tests PRIVATE radio_core)
+target_link_libraries(af_collector_tests PRIVATE radio_core GTest::gtest_main)
+add_test(NAME af_collector_tests COMMAND af_collector_tests)
