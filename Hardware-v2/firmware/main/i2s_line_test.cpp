@@ -406,7 +406,8 @@ void lineSiToDsp(std::vector<LineVerdict>& out)
                            + std::to_string(static_cast<int>(b.error()))});
         return;
     }
-    if (auto t = si.tuneFm(core::FrequencyKHz(kFmKhz)); !t) {
+    const auto freq = core::FrequencyKHz::tryFromKhz(kFmKhz);
+    if (!freq || !si.tuneFm(*freq)) {
         d += "sintonia 98,0 MHz fallita; ";
     }
     d += applySi4684NoiseSettings(si);

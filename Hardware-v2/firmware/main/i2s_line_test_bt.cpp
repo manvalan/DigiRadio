@@ -416,7 +416,13 @@ std::int32_t sourceData(std::uint8_t* buf, std::int32_t len)
 [[nodiscard]] bool btUp(Bt1058At& log)
 {
     gEvents = gEvents != nullptr ? gEvents : xEventGroupCreate();
+    // IDF 6.1.0 esp32s31 esp_bt.h: the default macro leaves four fields to
+    // zero-initialisation (cca_drop_mode, cca_low_tx_pwr, mempool_size,
+    // mempool_ops), which -Werror=missing-field-initializers rejects.
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wmissing-field-initializers"
     esp_bt_controller_config_t cfg = BT_CONTROLLER_INIT_CONFIG_DEFAULT();
+#pragma GCC diagnostic pop
     esp_err_t e = esp_bt_controller_init(&cfg);
     e = e == ESP_OK ? esp_bt_controller_enable(BTDM_CONTROLLER_MODE_EFF) : e;
     e = e == ESP_OK ? esp_bluedroid_init() : e;
@@ -581,6 +587,9 @@ void lineBtToDsp(esp_bd_addr_t bt, std::vector<LineVerdict>& out)
     (void)esp_a2d_source_deinit();
     out.push_back({name, res, d});
 }
+
+[[nodiscard]] std::string espInquiry(Bt1058At& log);
+[[nodiscard]] std::string bt1058Scan(Bt1058At& at);
 
 // -------------------------------------------------------------- driver
 
