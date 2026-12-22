@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 93F8-E042-6256-24A4
+// uses-cert: stamp-file GOLD EE78-0E59-CEBA-62DD
 /// @file
 /// Host tests of the verdict of U3 after the boot, over the real filesystem
 /// service on a fake volume.
@@ -8,6 +8,7 @@
 
 #include <gtest/gtest.h>
 
+#include "boot/boot_constants.hpp"
 #include "command_key_for_tests.hpp"
 #include "diag/diag_registry.hpp"
 #include "diag_board/diag_board_constants.hpp"
@@ -22,6 +23,7 @@
 #include "storage/external_flash_identity.hpp"
 #include "storage/fs_service.hpp"
 #include "storage_shell/storage_shell_constants.hpp"
+#include "svc_shell/services_shell_constants.hpp"
 
 namespace {
 
@@ -260,17 +262,17 @@ TEST(U3Watch, FailsWhenAnotherIdAnswersAfterTheAttach)
     EXPECT_EQ(rig.flash.read().takenAtMs, diag_test::kAtRefreshMs);
 }
 
-// uses-cert: stamp GOLD 7BBE-C6AC-8188-8299
+// uses-cert: stamp GOLD D551-A71D-0C81-5634
 TEST(U3Watch, FailsWhenTheIdentityCannotBeRead)
 {
     Rig rig;
     rig.boot(goodLook());
     rig.identity.answer = std::unexpected{platform::PlatformError::Driver};
     rig.watch.tick(at(diag_test::kAtRefresh));
-    expectReading(rig.flash, Outcome::Failed, "read_failed");
+    expectReading(rig.flash, Outcome::Failed, "read_failed read_errors=1");
 }
 
-// uses-cert: stamp GOLD 5942-FA7C-153E-5512
+// uses-cert: stamp GOLD C655-26D5-64E3-574A
 TEST(U3Watch, ReadsAgainAPeriodAfterAFailedRead)
 {
     Rig rig;
@@ -279,9 +281,40 @@ TEST(U3Watch, ReadsAgainAPeriodAfterAFailedRead)
     rig.watch.tick(at(diag_test::kAtRefresh));
     rig.identity.answer = diag_test::kGd25q128Id;
     rig.watch.tick(at(diag_test::kBeforeThird));
-    expectReading(rig.flash, Outcome::Failed, "read_failed");
+    expectReading(rig.flash, Outcome::Failed, "read_failed read_errors=1");
     rig.watch.tick(at(diag_test::kAtThird));
-    expectPassAt(rig, diag_test::kAtThirdMs);
+    expectReading(rig.flash, Outcome::Passed, "ok C84018 read_errors=1");
+    EXPECT_EQ(rig.flash.read().takenAtMs, diag_test::kAtThirdMs);
+}
+
+// uses-cert: stamp GOLD E45A-03F8-E987-E598
+TEST(U3Watch, CountsEveryFailedRead)
+{
+    Rig rig;
+    rig.boot(goodLook());
+    rig.identity.answer = std::unexpected{platform::PlatformError::Driver};
+    rig.watch.tick(at(diag_test::kAtRefresh));
+    rig.watch.tick(at(diag_test::kAtThird));
+    expectReading(rig.flash, Outcome::Failed, "read_failed read_errors=2");
+    rig.identity.answer = diag_test::kGd25q128Id;
+    rig.watch.tick(at(diag_test::kAtFourth));
+    expectReading(rig.flash, Outcome::Passed, "ok C84018 read_errors=2");
+}
+
+/// A part that answered another ID once is not trusted again in this boot,
+/// so the image cannot confirm in it.
+// uses-cert: stamp GOLD A81D-8881-CF51-C48F
+TEST(U3Watch, StaysFailedAfterAChangedIdentity)
+{
+    Rig rig;
+    rig.boot(goodLook());
+    rig.identity.answer = diag_test::kW25q128jvId;
+    rig.watch.tick(at(diag_test::kAtRefresh));
+    rig.identity.answer = diag_test::kGd25q128Id;
+    rig.watch.tick(at(diag_test::kAtThird));
+    rig.watch.tick(at(diag_test::kAtFourth));
+    expectReading(rig.flash, Outcome::Failed, "identity_changed");
+    EXPECT_EQ(rig.flash.read().takenAtMs, diag_test::kAtRefreshMs);
 }
 
 // uses-cert: stamp GOLD 7744-5117-8E83-1A8D
@@ -362,5 +395,12 @@ static_assert(diag::kIdentityRefresh.value() +
                   storage_shell::kBlockEraseWorstMs +
                   storage_shell::kFormatYieldMs <
               diag::kIdentityMaxAgeMs);
+
+/// A read of the ID that waits for a sector erase, plus one period of the
+/// services loop, stays inside the silence the heartbeat monitor allows the
+/// Services task: 600 + 100 ms against 5000 ms.
+static_assert(storage_shell::kSectorEraseWorstMs +
+                  svc_shell::kServicesPeriod.value() <
+              boot::kHeartbeatTimeout.value());
 
 }  // namespace

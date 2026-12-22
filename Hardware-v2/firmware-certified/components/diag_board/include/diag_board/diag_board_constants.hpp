@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5FEF-FF1C-0C03-1E67
+// uses-cert: stamp-file GOLD 0472-4E9C-9C63-87BC
 /// @file
 /// Words of the checks of the board. This file holds values only.
 #pragma once
@@ -96,6 +96,8 @@ inline constexpr char kVolumeIoDetail[] = "volume_io";
 inline constexpr char kIdentityChangedDetail[] = "identity_changed";
 /// Detail of an ID that could not be read again.
 inline constexpr char kReadFailedDetail[] = "read_failed";
+/// Words between a detail of U3 and the count of its failed reads.
+inline constexpr char kReadErrorsWords[] = " read_errors=";
 
 
 /// Detail of an EEPROM that gave fewer bytes than asked.

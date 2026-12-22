@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 25A4-5CD4-7FC7-02FA
+// uses-cert: stamp-file GOLD F06B-4EDE-705D-33F2
 /// @file
 /// Read the ID again, or publish the failure of the volume.
 #include "diag_board/u3_watch.hpp"
@@ -62,7 +62,7 @@ void U3Watch::publish(const Published& next)
                          next.at);
 }
 
-// uses-cert: stamp GOLD 8AEC-0908-3A6E-9F0A
+// uses-cert: stamp GOLD A18F-282D-B252-5BE5
 void U3Watch::reread(core::Instant<core::ms> at)
 {
     const auto id = identity_.readId();
@@ -74,6 +74,8 @@ void U3Watch::reread(core::Instant<core::ms> at)
         flash_.onRereadFault(RereadFault::ReadFailed, at);
     } else if (*id != passed_->identity.readId) {
         flash_.onRereadFault(RereadFault::Changed, at);
+        // Latched: nothing later may turn this boot good again.
+        passed_.reset();
     } else {
         flash_.onIdentify(passed_->outcome, passed_->identity, at);
     }

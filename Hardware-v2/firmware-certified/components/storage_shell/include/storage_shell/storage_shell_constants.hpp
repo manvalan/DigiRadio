@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7BAF-F16D-9EB8-707D
+// uses-cert: stamp-file GOLD 2B4F-BDC2-5364-4089
 /// @file
 /// Unit conversions of the storage adapters.
 #pragma once
@@ -31,5 +31,10 @@ inline constexpr std::uint32_t kFormatYieldMs = 10;
 /// SPI_FLASH_GENERIC_BLOCK_ERASE_TIMEOUT_MS, used for GD and Winbond parts:
 /// the GD25Q127 at 125 C plus 100 ms).
 inline constexpr std::uint32_t kBlockEraseWorstMs = 4100;
+
+/// Longest wait for a sector erase before esp_flash gives up (IDF 6.1,
+/// SPI_FLASH_GENERIC_SECTOR_ERASE_TIMEOUT_MS): the longest a read of the ID
+/// may wait behind the erase of another task.
+inline constexpr std::uint32_t kSectorEraseWorstMs = 600;
 
 }  // namespace storage_shell

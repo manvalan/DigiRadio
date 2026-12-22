@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C006-D1EC-1263-9F05
+// uses-cert: stamp-file GOLD 6175-4D39-13B2-6E67
 /// @file
 /// Check of the flash U3.
 #pragma once
@@ -28,10 +28,19 @@ enum class RereadFault : std::uint8_t {
     ReadFailed,
 };
 
+/// Reads of the ID after the boot that brought none, since the start.
+// uses-cert: stamp GOLD DF97-0128-FF02-62BE
+struct ReadErrors {
+    /// How many.
+    std::uint32_t seen = 0;
+};
+
 /// Verdict of U3 from one identification. It passes only when the flash was
 /// identified as one of kU3Parts; a part of the board that belongs elsewhere
 /// is a wrong part. An error NotPowered means SPI3 was not opened.
-// uses-cert: stamp GOLD 01D0-951E-E3BA-3F3F
+/// Once a read of the ID after the boot has failed, every detail ends with
+/// how many did.
+// uses-cert: stamp GOLD 19B5-C85A-BFCC-04D4
 class FlashU3Check final : public IDiagCheck {
 public:
     /// Records the outcome of one identify() and the identity it left.
@@ -49,7 +58,12 @@ public:
     [[nodiscard]] Reading read() const override;
 
 private:
+    /// Publishes the reading with the failed reads, when there were any.
+    void publish(const Reading& reading);
+
     ReadingCell cell_;
+    /// Written and read only by the task that publishes.
+    ReadErrors errors_;
 };
 
 }  // namespace diag

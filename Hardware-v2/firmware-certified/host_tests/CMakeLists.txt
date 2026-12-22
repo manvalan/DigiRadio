@@ -3349,7 +3349,8 @@ target_sources(diag_board PRIVATE
 
 add_executable(u3_watch_tests diag_board/u3_watch_tests.cpp)
 target_include_directories(u3_watch_tests PRIVATE diag_core storage_core
-  platform_core ../components/storage_shell/include)
+  platform_core ../components/storage_shell/include
+  ../components/services_shell/include ../components/boot_core/include)
 target_link_libraries(u3_watch_tests PRIVATE diag_board GTest::gtest_main)
 add_test(NAME u3_watch_tests COMMAND u3_watch_tests)
 
