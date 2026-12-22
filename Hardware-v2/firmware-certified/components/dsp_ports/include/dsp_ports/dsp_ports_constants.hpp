@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5A2E-FBF1-4603-2AC0
+// uses-cert: stamp-file GOLD 480F-7671-1F6F-583E
 /// @file
 /// Waits and fixed audio settings of the DSP adapters. Values only: no
 /// function lives here.
@@ -19,6 +19,15 @@ constexpr std::chrono::milliseconds kCommandTimeout{900};
 /// task, its writes included. With two commands of kCommandTimeout, the most
 /// one call needs, it stays within the reply time of the HTTP ports.
 constexpr std::chrono::milliseconds kSoundCommandTimeout{180};
+
+/// Time the source selector allows the profile sink: it waits with its own
+/// mutex held.
+constexpr std::chrono::milliseconds kProfileReplyBound{400};
+
+/// Longest wait for the one command that writes a profile: a tick of the
+/// task (50 ms) and at most fourteen safeloads, with room to stay inside
+/// kProfileReplyBound.
+constexpr std::chrono::milliseconds kProfileCommandTimeout{300};
 
 /// Calibration of the inputs Radio, Bluetooth and Esp32, in the order of
 /// dsp::TrimInput: what the level of a source is relative to. The program
