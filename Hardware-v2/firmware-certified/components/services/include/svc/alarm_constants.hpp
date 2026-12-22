@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4FA8-A7F9-498B-0C4D
+// uses-cert: stamp-file GOLD 4201-AD69-4177-6193
 /// @file
 /// Limits of the alarms and of the wake-up fade-in.
 #pragma once
@@ -6,6 +6,10 @@
 #include <cstddef>
 #include <cstdint>
 
+#include "core/quantity.hpp"
+#include "core/units.hpp"
+#include "core/unit_ranges.hpp"
+#include "svc/minute_unit.hpp"
 #include "svc/tune_target_constants.hpp"
 
 namespace svc {
@@ -13,34 +17,33 @@ namespace svc {
 /// Most alarms the radio keeps.
 inline constexpr std::size_t kMaxAlarms = 8;
 
-/// Latest hour and minute of an alarm; the earliest are 0.
-inline constexpr int kMaxAlarmHour = 23;
-inline constexpr int kMaxAlarmMinute = 59;
-
 /// Weekday mask of every day: bit 0 is Monday, bit 6 is Sunday.
-inline constexpr std::uint8_t kAllWeekdaysMask = 0x7F;
+inline constexpr int kAllWeekdaysMask = 0x7F;
 
-/// Longest and default wake-up fade-in, in seconds.
-inline constexpr int kMaxAlarmFadeInSeconds = 300;
-inline constexpr int kDefaultAlarmFadeInSeconds = 30;
+/// Longest and default wake-up fade-in.
+inline constexpr core::Delay<core::s> kMaxAlarmFadeIn{300};
+inline constexpr core::Delay<core::s> kDefaultAlarmFadeIn{30};
 
-/// Longest time an alarm keeps the radio on, in minutes; 0 keeps it on.
-inline constexpr int kMaxAlarmDurationMinutes = 720;
+/// Longest time an alarm keeps the radio on; 0 keeps it on.
+inline constexpr core::Delay<minute> kMaxAlarmDuration{720};
 
-/// Volume the wake-up fade-in starts from, in dB.
-inline constexpr int kAlarmRampStartDb = -45;
+/// Volume the wake-up fade-in starts from.
+inline constexpr core::VolumeLevel kAlarmRampStart =
+    core::VolumeLevel::fixed(core::Level<core::ddB>{-450});
 
-/// Minutes of the clock units.
-inline constexpr std::uint32_t kMinutesPerHour = 60;
-inline constexpr std::uint32_t kMinutesPerDay = 1440;
-inline constexpr std::uint32_t kDaysPerWeek = 7;
-inline constexpr std::uint32_t kMinutesPerWeek = kDaysPerWeek * kMinutesPerDay;
+/// Days of a week, and the length of an hour, a day and a week.
+inline constexpr int kDaysPerWeek = 7;
+inline constexpr core::Delay<minute> kOneHour{60};
+inline constexpr core::Delay<minute> kOneDay{1440};
+inline constexpr core::Delay<minute> kOneWeek{kOneDay * kDaysPerWeek};
 
-/// NVS key of the stored alarms.
-inline constexpr char kAlarmsKey[] = "alarms";
+/// Version written as the first byte of the stored alarms: the volume is in
+/// tenths of a decibel.
+inline constexpr std::uint8_t kAlarmBlobVersion = 2;
 
-/// Version written as the first byte of the stored alarms.
-inline constexpr std::uint8_t kAlarmBlobVersion = 1;
+/// The version before it, with the volume in whole decibels in one byte. It
+/// is read and never written.
+inline constexpr std::uint8_t kAlarmFirstBlobVersion = 1;
 
 /// Header of the stored alarms: version and number of records. The CRC-32
 /// of all the bytes before it closes the blob.
@@ -49,7 +52,8 @@ inline constexpr std::size_t kAlarmBlobCountOffset = 1;
 inline constexpr std::size_t kAlarmBlobHeaderBytes = 2;
 
 /// Offsets inside one record. The station is a stored tuning target behind
-/// a presence flag; the volume is a signed byte; the two times are words.
+/// a presence flag; the volume is two bytes (see stored_volume.hpp); the two
+/// times are words.
 inline constexpr std::size_t kAlarmActionOffset = 0;
 inline constexpr std::size_t kAlarmStateOffset = 1;
 inline constexpr std::size_t kAlarmHourOffset = 2;
@@ -59,10 +63,13 @@ inline constexpr std::size_t kAlarmHasStationOffset = 5;
 inline constexpr std::size_t kAlarmTargetOffset = 6;
 inline constexpr std::size_t kAlarmVolumeOffset =
     kAlarmTargetOffset + kTuneTargetBytes;
-inline constexpr std::size_t kAlarmDurationOffset = kAlarmVolumeOffset + 1;
+inline constexpr std::size_t kAlarmDurationOffset = kAlarmVolumeOffset + 2;
 inline constexpr std::size_t kAlarmFadeInOffset =
     kAlarmDurationOffset + kWordBytes;
 inline constexpr std::size_t kAlarmRecordBytes =
     kAlarmFadeInOffset + kWordBytes;
+
+/// Bytes of a record of the first version: one volume byte less.
+inline constexpr std::size_t kAlarmFirstRecordBytes = kAlarmRecordBytes - 1;
 
 }  // namespace svc

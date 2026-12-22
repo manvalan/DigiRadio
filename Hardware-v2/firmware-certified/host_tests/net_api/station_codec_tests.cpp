@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 512E-911B-D481-5B9C
+// uses-cert: stamp-file GOLD 8420-32F0-4653-E88C
 /// @file
 /// The JSON of the station endpoints against the legacy contract.
 
@@ -122,13 +122,13 @@ TEST(StationCodec, BadStationsAreRefused)
     }
 }
 
-// uses-cert: stamp GOLD 8F77-7FBA-98DE-05BA
+// uses-cert: stamp GOLD 123A-2FAE-F4B2-FAEC
 TEST(StationCodec, AnIndexIsReadFromTheRemoveBody)
 {
     const auto index = api::parseStationIndex(R"({"index":2})");
 
-    ASSERT_TRUE(index.has_value());
-    EXPECT_EQ(*index, 2U);
+    ASSERT_TRUE(index.has_value() && index->has_value());
+    EXPECT_EQ((*index)->value(), 2U);
 }
 
 // uses-cert: stamp GOLD 1797-1FC2-F356-1026
@@ -141,14 +141,14 @@ TEST(StationCodec, BadIndexesAreRefused)
     }
 }
 
-// uses-cert: stamp GOLD A1CE-8088-CAC0-79DA
+// uses-cert: stamp GOLD 6822-8B60-43B8-8A55
 TEST(StationCodec, AMoveIsReadFromTheReorderBody)
 {
     const auto move = api::parseStationMove(R"({"from":1,"to":0})");
 
-    ASSERT_TRUE(move.has_value());
-    EXPECT_EQ(move->from, 1U);
-    EXPECT_EQ(move->to, 0U);
+    ASSERT_TRUE(move.has_value() && move->has_value());
+    EXPECT_EQ((*move)->from.value(), 1U);
+    EXPECT_EQ((*move)->to.value(), 0U);
 }
 
 // uses-cert: stamp GOLD AFC0-3099-15CA-F197

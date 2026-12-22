@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 038A-99C8-63C8-DB03
+// uses-cert: stamp-file GOLD 8490-B16B-C7A8-77ED
 /// @file
 /// The recall: gate, loaded list, body, recall, answer.
 
@@ -20,7 +20,7 @@ constexpr Route kTuneRoute{boot::HttpMethod::Post,
 
 }  // namespace
 
-// uses-cert: stamp GOLD 5DF5-A8B5-5FE5-12C0
+// uses-cert: stamp GOLD 6C28-29FA-EF48-41F3
 boot::HttpResponse StationTuneEndpoint::handle(
     const boot::HttpRequest &request)
 {
@@ -35,19 +35,23 @@ boot::HttpResponse StationTuneEndpoint::handle(
         return requestErrorResponse(BodyRule::AlwaysMissingField,
                                     index.error());
     }
-    return recall(*index);
+    if (!*index) {
+        return stationRefusal(StationChange::Edit,
+                              svc::StationListError::NotFound);
+    }
+    return recall(**index);
 }
 
-// uses-cert: stamp GOLD 77B3-5766-D328-F491
-boot::HttpResponse StationTuneEndpoint::recall(std::size_t index)
+// uses-cert: stamp GOLD 4642-4427-814C-B332
+boot::HttpResponse StationTuneEndpoint::recall(svc::PresetIndex index)
 {
     const auto &stations = stations_.list();
-    if (index >= stations.size()) {
+    if (index.value() >= stations.size()) {
         return stationRefusal(StationChange::Edit,
                               svc::StationListError::NotFound);
     }
     // A copy: no reference into the list is held while the tuner answers.
-    const svc::Station station = stations[index];
+    const svc::Station station = stations[index.value()];
     const auto done = recaller_.recall(station);
     if (!done) {
         return recallFailureResponse(done.error());

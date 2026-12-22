@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 48AB-F578-336D-7AE4
+// uses-cert: stamp-file GOLD 0556-379C-A702-01AF
 /// @file
 /// Tests of the playback memory shared between tasks; run them with TSan.
 
@@ -20,29 +20,29 @@ namespace {
 using station_test::FakeKeyValueStore;
 
 /// Chooses alternately two volumes, as the HTTP task would.
-// uses-cert: stamp GOLD B5EF-06AE-CEC5-990D
+// uses-cert: stamp GOLD 681E-F5A4-06D2-BD56
 void chooseRepeatedly(svc::IListenerChoice& choice)
 {
     for (std::size_t i = 0; i < svc_test::kConcurrentCalls; ++i) {
-        const int volume = i % 2 == 0 ? svc_test::kQuietVolumeDb
+        const auto volume = i % 2 == 0 ? svc_test::kQuietVolumeDb
                                       : svc_test::kOtherVolumeDb;
         EXPECT_TRUE(choice.chooseVolume(volume, svc_test::kFirstChangeMs));
     }
 }
 
 /// Ticks and reads, as the services task would.
-// uses-cert: stamp GOLD 0883-2029-C3ED-A226
+// uses-cert: stamp GOLD 01D0-F05E-070E-AE8F
 void tickRepeatedly(svc_shell::LockedPlaybackMemory& memory)
 {
-    const std::uint32_t due =
-        svc_test::kFirstChangeMs + svc::kPlaybackWriteDelayMs;
+    const auto due =
+        svc_test::kFirstChangeMs + svc::kPlaybackWriteDelay;
     for (std::size_t i = 0; i < svc_test::kConcurrentCalls; ++i) {
         EXPECT_TRUE(memory.tick(due));
-        EXPECT_LE(memory.current().volumeDb(), svc::kStartupVolumeMaxDb);
+        EXPECT_LE(memory.current().volume(), svc::kStartupVolumeMax);
     }
 }
 
-// uses-cert: stamp GOLD C6CE-B0D7-483D-1562
+// uses-cert: stamp GOLD 86D6-836A-C530-81DC
 TEST(LockedPlaybackMemory, ChoicesAndTicksOfTwoTasksDoNotRace)
 {
     FakeKeyValueStore store;
@@ -51,7 +51,7 @@ TEST(LockedPlaybackMemory, ChoicesAndTicksOfTwoTasksDoNotRace)
     std::thread services([&memory] { tickRepeatedly(memory); });
     listener.join();
     services.join();
-    EXPECT_EQ(memory.current().volumeDb(), svc_test::kOtherVolumeDb);
+    EXPECT_EQ(memory.current().volume(), svc_test::kOtherVolumeDb);
 }
 
 /// Recalls the same station again and again, as a preset key would.
@@ -78,7 +78,7 @@ TEST(LockedPlaybackMemory, RecallsAndTicksOfTwoTasksDoNotRace)
               svc::TuneTarget{svc_test::kStationKhz});
 }
 
-// uses-cert: stamp GOLD C087-BEF5-A84B-9460
+// uses-cert: stamp GOLD 290C-5ACE-EF13-63B6
 TEST(LockedPlaybackMemory, DelegatesToTheMemory)
 {
     FakeKeyValueStore store;
@@ -90,7 +90,7 @@ TEST(LockedPlaybackMemory, DelegatesToTheMemory)
     EXPECT_TRUE(memory.chooseSource(svc::AudioSource::Dab,
                                     svc_test::kFirstChangeMs));
     EXPECT_TRUE(memory.tick(svc_test::kFirstChangeMs +
-                            svc::kPlaybackWriteDelayMs));
+                            svc::kPlaybackWriteDelay));
     EXPECT_EQ(memory.status().write, svc::PlaybackWrite::Written);
     EXPECT_EQ(store.state().writes, 1U);
 }

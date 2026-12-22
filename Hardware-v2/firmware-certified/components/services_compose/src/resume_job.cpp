@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5D42-95CB-BA2C-44C0
+// uses-cert: stamp-file GOLD 8BA6-C75C-9E41-CEA6
 /// @file
 /// One step of the restore per round.
 
@@ -11,11 +11,11 @@ ResumeJob::ResumeJob(svc::PlaybackResume& resume) noexcept : resume_(resume)
 {
 }
 
-// uses-cert: stamp GOLD 40CF-012C-231D-A233
+// uses-cert: stamp GOLD C510-FBE8-2C49-D7FC
 void ResumeJob::tick(core::Instant<core::ms> now)
 {
     // A failed step keeps the stage and is retried by the restore.
-    static_cast<void>(resume_.step(wrappedMillis(now)));
+    static_cast<void>(resume_.step(now));
     stage_ = resume_.stage();
 }
 
