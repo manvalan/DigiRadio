@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1680-4E50-4618-201D
+// uses-cert: stamp-file GOLD 5F0D-5B39-6D4D-96A5
 /// @file
 /// Host tests of the published RDS, also across tasks.
 
@@ -61,4 +61,22 @@ TEST(RdsBox, ReadersSeeWholeSnapshots)
         EXPECT_TRUE(isWhole(box));
     }
     writer.join();
+}
+
+/// The clock is offered only the trusted time.
+// uses-cert: stamp GOLD DB88-3CC8-8532-C399
+TEST(RdsBox, OffersTheTrustedTimeOnly)
+{
+    radio::RdsBox box;
+    radio::RdsSnapshot snapshot{};
+    const radio::FmTimeReading reading{
+        radio::UtcTime{core::Delay<core::s>{1}},
+        core::Instant<core::ms>{core::Delay<core::ms>{1}}};
+    snapshot.clock.latest = reading;
+    box.publish(snapshot);
+    const radio::IFmTimeSource& source = box;
+    EXPECT_FALSE(source.latestTime().has_value());
+    snapshot.clock.trusted = reading;
+    box.publish(snapshot);
+    EXPECT_EQ(source.latestTime(), reading);
 }
