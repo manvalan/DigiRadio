@@ -1078,6 +1078,9 @@ add_library(radio_core
   ../components/radio_core/src/mot_header.cpp
   ../components/radio_core/src/slot_book.cpp
   ../components/radio_core/src/slide_shelf.cpp
+  ../components/radio_core/src/mot_object.cpp
+  ../components/radio_core/src/slide_signature.cpp
+  ../components/radio_core/src/slide_assembler.cpp
   ../components/radio_core/src/metadata_box.cpp
   ../components/radio_core/src/programme_data.cpp
   ../components/radio_core/src/service_data_job.cpp
@@ -2786,3 +2789,8 @@ add_executable(slide_memory_tests radio_shell/slide_memory_tests.cpp)
 target_link_libraries(slide_memory_tests PRIVATE radio_shell_logic
   GTest::gtest_main)
 add_test(NAME slide_memory_tests COMMAND slide_memory_tests)
+
+add_executable(slide_assembler_tests radio_core/slide_assembler_tests.cpp)
+target_link_libraries(slide_assembler_tests PRIVATE radio_core
+  GTest::gtest_main)
+add_test(NAME slide_assembler_tests COMMAND slide_assembler_tests)

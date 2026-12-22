@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1BDA-B152-822B-359C
+// uses-cert: stamp-file GOLD 06E4-C904-5714-00B2
 /// @file
 /// Numbers of the host tests of the slideshow.
 #pragma once
@@ -96,5 +96,16 @@ constexpr std::size_t kPicture = 16;
 constexpr std::size_t kHalfPicture = 8;
 constexpr std::uint32_t kThirdId = 3;
 constexpr std::size_t kRaces = 400;
+
+/// Segments of the pictures put together: the size of all but the last.
+constexpr std::size_t kSegment = 6;
+constexpr std::size_t kTail = 4;
+constexpr std::size_t kShortSegment = 5;
+/// The numbers of the three segments of a kPicture body, and one past them.
+constexpr std::uint16_t kSecondNumber = 1;
+constexpr std::uint16_t kLastNumber = 2;
+constexpr std::uint16_t kBeyondNumber = 3;
+/// Filler of a picture behind its signature.
+constexpr std::uint8_t kFiller = 0x30;
 
 }  // namespace radio_test

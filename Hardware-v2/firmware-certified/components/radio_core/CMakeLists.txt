@@ -71,5 +71,7 @@ idf_component_register(
          "src/service_data_reader.cpp"
          "src/msc_group.cpp" "src/mot_header.cpp"
          "src/slot_book.cpp" "src/slide_shelf.cpp"
+         "src/mot_object.cpp" "src/slide_signature.cpp"
+         "src/slide_assembler.cpp"
     INCLUDE_DIRS "include"
     REQUIRES platform_core core)
