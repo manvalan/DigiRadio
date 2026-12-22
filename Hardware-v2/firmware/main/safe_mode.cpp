@@ -1251,11 +1251,12 @@ esp_err_t handleMemU7Result(httpd_req_t* req) { return handleText(req, gU7Log); 
 #if CONFIG_DIGIRADIO_I2S_TEST
 std::string gI2sLog = "not run";
 std::atomic<bool> gI2sRan{false};
+bool gI2sForceEsp = false;
 
 void i2sTask(void* /*arg*/)
 {
     gI2sLog = "running (about 2 minutes)\n";
-    const auto verdicts = i2s_line_test::run();
+    const auto verdicts = i2s_line_test::run(gI2sForceEsp);
     gI2sLog = i2s_line_test::report(verdicts);
     ESP_LOGI(kTag, "I2S lines:\n%s", gI2sLog.c_str());
     gI2sRunning = false;
@@ -1264,7 +1265,7 @@ void i2sTask(void* /*arg*/)
 }
 
 /**
- * GET /api/i2s/run — every digital audio line, by itself, in one analog
+ * GET /api/i2s/run[?forza_esp_i2s=1] — every digital audio line, by itself, in one analog
  * cycle that also ends in 3V3_AUDIO off. Once per boot, and only on a boot
  * where the analog side was never switched on. Writes nothing to U3, U7,
  * U14 or the firmware slots. GET /api/i2s/result returns the report.
@@ -1281,6 +1282,13 @@ esp_err_t handleI2sRun(httpd_req_t* req)
     if (gLongBusy || gBtBusy || gPinBusy) {
         return httpd_resp_sendstr(req, "busy");
     }
+    char query[32] = {};
+    char value[4] = {};
+    // forza_esp_i2s=1: lines 1 and 2 even with the board's "I2S ESP32
+    // spento" option (only where the OUT1 bridge is known to be fixed).
+    gI2sForceEsp = httpd_req_get_url_query_str(req, query, sizeof(query)) == ESP_OK
+                   && httpd_query_key_value(query, "forza_esp_i2s", value, sizeof(value)) == ESP_OK
+                   && value[0] == '1';
     gI2sRan = true;
     gI2sRunning = true;
     gLongBusy = true;

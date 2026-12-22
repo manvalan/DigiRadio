@@ -153,6 +153,13 @@ void disableAnalog();
 /** @brief applyBoardQuirks — hand the per-board ADAU1452 overrides to the driver. */
 void applyBoardQuirks();
 
+/** Line-test image: for this boot, run the ESP32 I2S link (OUT1 master)
+ *  even when the "I2S ESP32 spento" option is stored. */
+void ignoreEspI2sOption(bool ignore);
+
+/** The option is stored and not ignored for this boot. */
+[[nodiscard]] bool espI2sLinkOff();
+
 /** Save a boot milestone in NVS "diag"/"bootstep" (read after a rollback). */
 void bootStep(const char* what);
 

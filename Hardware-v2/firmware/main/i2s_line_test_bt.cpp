@@ -55,7 +55,8 @@ constexpr char kTag[] = "i2s_bt";
 
 // Criteria, as the other lines.
 constexpr float kOnDb = -40.0F;
-constexpr float kOffDb = -80.0F;
+/** On/off contrast on the meters, per channel (as the other lines). */
+constexpr float kContrastDb = 30.0F;
 /** PCM from the A2DP decoder: silence is digital zero, so -70 is plenty. */
 constexpr double kPcmOnDbfs = -40.0;
 constexpr double kPcmOffDbfs = -70.0;
@@ -577,7 +578,8 @@ void lineBtToDsp(esp_bd_addr_t bt, std::vector<LineVerdict>& out)
             const auto off = btVu();
             d = vuText("tono ESP32 1 kHz via A2DP", on) + vuText("silenzio", off);
             const bool onOk = on.first > kOnDb && on.second > kOnDb;
-            const bool offOk = off.first < kOffDb && off.second < kOffDb;
+            const bool offOk = on.first - off.first >= kContrastDb
+                               && on.second - off.second >= kContrastDb;
             res = onOk && offOk ? LineResult::Pass : LineResult::Fail;
             if (!onOk && !offOk) {
                 d += "livello uguale nei due casi: linea flottante";
@@ -607,14 +609,21 @@ struct BtSettings {
 /** MODCFG to the wanted role (AUXCFG 3 and I2SCFG 35 checked), one reboot. */
 [[nodiscard]] bool setRole(Bt1058At& at, const char* mod)
 {
+    // AUXCFG picks the audio INPUT of the source role. On board 1 (22/12)
+    // AT+AUXCFG=3 answered ERROR in sink mode, so the sink role only sets
+    // MODCFG and I2SCFG and leaves AUXCFG as it is (3 from the source role).
+    const bool source = std::strcmp(mod, "1") == 0;
     const bool same = at.query("AT+MODCFG", "MODCFG") == mod
-                      && at.query("AT+AUXCFG", "AUXCFG") == "3"
+                      && (!source || at.query("AT+AUXCFG", "AUXCFG") == "3")
                       && at.query("AT+I2SCFG", "I2SCFG") == "35";
     if (same) {
         return true;
     }
-    const bool sent = at.command(std::string("AT+MODCFG=") + mod)
-                      && at.command("AT+AUXCFG=3") && at.command("AT+I2SCFG=35");
+    bool sent = at.command(std::string("AT+MODCFG=") + mod);
+    if (source) {
+        sent = sent && at.command("AT+AUXCFG=3");
+    }
+    sent = sent && at.command("AT+I2SCFG=35");
     return sent && at.reboot() && at.query("AT+MODCFG", "MODCFG") == mod;
 }
 
@@ -623,18 +632,28 @@ struct BtSettings {
 [[nodiscard]] bool restore(Bt1058At& at, const BtSettings& was, const std::string& espMac)
 {
     (void)at.command("AT+PLIST=" + espMac);
+    const std::string list = at.collect("AT+PLIST", "+PLIST=E", kAnswerMs * 2);
+    at.note(list.find(espMac) == std::string::npos
+                ? "abbinamento con l'ESP32 tolto dal BT1058 (AT+PLIST)\n"
+                : "ATTENZIONE: l'ESP32 resta nella lista abbinamenti del BT1058\n");
     const bool same = at.query("AT+MODCFG", "MODCFG") == was.mod
                       && at.query("AT+AUXCFG", "AUXCFG") == was.aux
                       && at.query("AT+I2SCFG", "I2SCFG") == was.i2s;
     const bool sameName = at.query("AT+NAME", "NAME") == was.name;
     if (!sameName && !was.name.empty()) {
-        (void)at.command("AT+NAME=" + was.name);
+        // ",0": no address suffix. Without it the module appended "-FF03"
+        // on board 1 (22/12); v1 sends the same (Bt1035At.cpp:154).
+        (void)at.command("AT+NAME=" + was.name + ",0");
     }
     if (!same) {
+        // MODCFG first: AUXCFG is refused while the module is a sink.
         (void)at.command("AT+MODCFG=" + was.mod);
-        (void)at.command("AT+AUXCFG=" + was.aux);
         (void)at.command("AT+I2SCFG=" + was.i2s);
         (void)at.reboot();
+        if (at.query("AT+AUXCFG", "AUXCFG") != was.aux) {
+            (void)at.command("AT+AUXCFG=" + was.aux);
+            (void)at.reboot();
+        }
     }
     const bool ok = at.query("AT+NAME", "NAME") == was.name
                     && at.query("AT+MODCFG", "MODCFG") == was.mod
@@ -774,6 +793,8 @@ void btLines(std::vector<LineVerdict>& out)
         out.push_back({"5 BT1058 I2S out -> DSP IN1", LineResult::Fail, "BT1058 non va in modo sink"});
     }
     (void)esp_bt_gap_remove_bond_device(bt);
+    at.note("abbinamenti rimasti sull'ESP32: " + std::to_string(esp_bt_gap_get_bond_device_num())
+            + "\n");
     btDown();
     if (restore(at, was, espMac)) {
         clearStart();

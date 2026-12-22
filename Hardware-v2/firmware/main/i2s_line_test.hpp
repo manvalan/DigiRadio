@@ -36,9 +36,12 @@ struct LineVerdict {
  * switched on since boot (the audio SPI pins are not reattached after an
  * analog off).
  *
+ * @param   forceEspI2s  run lines 1 and 2 even with the board's "I2S ESP32
+ *                       spento" option stored (only where the OUT1 bridge
+ *                       is known to be fixed).
  * @return  The verdicts, in line order.
  */
-[[nodiscard]] std::vector<LineVerdict> run();
+[[nodiscard]] std::vector<LineVerdict> run(bool forceEspI2s);
 
 /** Text report: one block per line and a last line "RISULTATO ...". */
 [[nodiscard]] std::string report(const std::vector<LineVerdict>& verdicts);

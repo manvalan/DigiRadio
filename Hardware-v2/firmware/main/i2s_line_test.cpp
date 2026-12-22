@@ -26,6 +26,7 @@
 #include "freertos/task.h"
 #include "si4684/Si4684Driver.hpp"
 
+#include <algorithm>
 #include <array>
 #include <atomic>
 #include <cmath>
@@ -42,8 +43,13 @@ constexpr char kTag[] = "i2s_lines";
 
 // Criteria (3-analisi-piano.md). The meters floor at about -100 dB.
 constexpr float kOnDb = -40.0F;       ///< a known tone is above this
-constexpr float kOffDb = -80.0F;      ///< silence we send is below this
 constexpr float kNoiseOnDb = -70.0F;  ///< FM hiss with no antenna
+/** A known signal must stand this far above its "off" state, per channel.
+ *  Board 1, 22/12: the meters were still falling 0.7 s after a mute, so an
+ *  absolute floor gave a false FAIL; a contrast does not depend on it. */
+constexpr float kContrastDb = 30.0F;
+/** Si4684 wake tone at full amplitude read -4 dB on board 1. */
+constexpr float kWakeToneMinDb = -20.0F;
 constexpr long kBclkHz = 3072000;
 constexpr long kBclkTolHz = 20000;
 constexpr long kLrclkHz = 48000;
@@ -55,8 +61,10 @@ constexpr int kVuRadioR = 1;
 constexpr int kVuEspL = 4;
 constexpr int kVuEspR = 5;
 
-/** The level detector needs about 600 ms to settle. */
-constexpr int kSettleMs = 700;
+/** The level detector needs about 600 ms to settle; then 10 reads. */
+constexpr int kSettleMs = 1000;
+constexpr int kReads = 10;
+constexpr int kReadGapMs = 100;
 
 constexpr int kSampleRate = 48000;
 constexpr int kToneHz = 1000;
@@ -94,14 +102,33 @@ using Vu = adau1452::VuLevels;
     return line;
 }
 
-/** Reads the 10 meters after the settle time; floor values on error. */
+/** The 10 meters after the settle time, each the median of kReads reads
+ *  (the readback moves from sample to sample); floor values on error. */
+/** Last readVuSettled() reads, kept so a line can print them one by one. */
+std::array<Vu, kReads> gLastReads{};
+
 [[nodiscard]] Vu readVuSettled()
 {
     vTaskDelay(pdMS_TO_TICKS(kSettleMs));
-    Vu floor;
-    floor.fill(-200.0F);
-    auto vu = board_v2::dsp().readVu();
-    return vu ? *vu : floor;
+    auto& reads = gLastReads;
+    for (auto& r : reads) {
+        auto vu = board_v2::dsp().readVu();
+        r.fill(-200.0F);
+        if (vu) {
+            r = *vu;
+        }
+        vTaskDelay(pdMS_TO_TICKS(kReadGapMs));
+    }
+    Vu med{};
+    for (std::size_t m = 0; m < med.size(); ++m) {
+        std::array<float, kReads> col{};
+        for (int i = 0; i < kReads; ++i) {
+            col[i] = reads[i][m];
+        }
+        std::nth_element(col.begin(), col.begin() + kReads / 2, col.end());
+        med[m] = col[kReads / 2];
+    }
+    return med;
 }
 
 /** 3V3_AUDIO on for the life of the object, off in every exit path. */
@@ -289,7 +316,7 @@ struct DspStart {
     if (!s.running) {
         return s;
     }
-    if (board_v2::espI2sDisabled()) {
+    if (board_v2::espI2sLinkOff()) {
         out.push_back({"1 DSP OUT1 -> ESP32 GPIO42", LineResult::Skip,
                        "opzione 'I2S ESP32 spento' attiva su questa scheda"});
         return s;
@@ -317,15 +344,15 @@ struct DspStart {
 [[nodiscard]] LineResult judgeEspToDsp(std::pair<float, float> l, std::pair<float, float> r,
                                        std::pair<float, float> z, std::string& why)
 {
-    const bool lOk = l.first > kOnDb && l.second < kOffDb;
-    const bool rOk = r.second > kOnDb && r.first < kOffDb;
-    const bool zOk = z.first < kOffDb && z.second < kOffDb;
+    const bool lOk = l.first > kOnDb && l.first - l.second >= kContrastDb;
+    const bool rOk = r.second > kOnDb && r.second - r.first >= kContrastDb;
+    const bool zOk = l.first - z.first >= kContrastDb && r.second - z.second >= kContrastDb;
     if (lOk && rOk && zOk) {
         return LineResult::Pass;
     }
-    if (l.second > kOnDb && r.first > kOnDb && l.first < kOffDb) {
+    if (l.second > kOnDb && r.first > kOnDb && l.second - l.first >= kContrastDb) {
         why = "L e R scambiati (WS invertito?)";
-    } else if (l.first < kOffDb && r.second < kOffDb) {
+    } else if (l.first <= kOnDb && r.second <= kOnDb) {
         why = "nessun dato: linea ferma, R50 o pad 67 aperti";
     } else if (!zOk) {
         why = "livello alto anche con zeri: linea flottante o disturbata";
@@ -370,6 +397,21 @@ void lineEspToDsp(EspI2sDuplex& io, std::vector<LineVerdict>& out)
     return {vu[kVuRadioL], vu[kVuRadioR]};
 }
 
+/** The kReads radio readings of the last radioVu(), L and R apart. */
+[[nodiscard]] std::string radioReads(const char* label)
+{
+    std::string l = std::string("  ") + label + " letture L:";
+    std::string r = std::string("  ") + label + " letture R:";
+    for (const auto& v : gLastReads) {
+        char w[12];
+        std::snprintf(w, sizeof(w), " %.0f", v[kVuRadioL]);
+        l += w;
+        std::snprintf(w, sizeof(w), " %.0f", v[kVuRadioR]);
+        r += w;
+    }
+    return l + "\n" + r + "\n";
+}
+
 /** No soft mute on the hiss (Si4684 RAM only, gone at the next reset). */
 [[nodiscard]] std::string applySi4684NoiseSettings(si4684::Si4684Driver& si)
 {
@@ -378,24 +420,28 @@ void lineEspToDsp(EspI2sDuplex& io, std::vector<LineVerdict>& out)
                : "soft mute non cambiato; ";
 }
 
-/** Informative: whether the AN649 wake tone reaches the I2S output. */
-[[nodiscard]] std::string wakeToneReading(si4684::Si4684Driver& si)
+/** Wake tone on (continuous, full amplitude) or off (AN649 p.81-82). */
+[[nodiscard]] bool wakeTone(si4684::Si4684Driver& si, bool on)
 {
-    const bool set = si.setProperty(kPropWakeTonePeriod, 0U)
-                     && si.setProperty(kPropWakeToneAmplitude, kWakeToneMaxAmplitude)
-                     && si.setProperty(kPropWakeToneEnable, 1U);
-    const auto tone = radioVu();
-    (void)si.setProperty(kPropWakeToneEnable, 0U);
-    if (!set) {
-        return "tono di sveglia: proprietà rifiutate (solo informativo)\n";
+    if (!on) {
+        return si.setProperty(kPropWakeToneEnable, 0U).has_value();
     }
-    return fmt("tono di sveglia 750 Hz (solo informativo): VU L %.0f R %.0f dB\n",
-               tone.first, tone.second);
+    return si.setProperty(kPropWakeTonePeriod, 0U)
+           && si.setProperty(kPropWakeToneAmplitude, kWakeToneMaxAmplitude)
+           && si.setProperty(kPropWakeToneEnable, 1U);
 }
 
-[[nodiscard]] bool loud(std::pair<float, float> v) { return v.first > kNoiseOnDb && v.second > kNoiseOnDb; }
-[[nodiscard]] bool quiet(std::pair<float, float> v) { return v.first < kOffDb && v.second < kOffDb; }
+[[nodiscard]] bool contrast(std::pair<float, float> on, std::pair<float, float> off)
+{
+    return on.first - off.first >= kContrastDb && on.second - off.second >= kContrastDb;
+}
 
+/**
+ * Known signal = the Si4684's own wake tone, against the tone off with
+ * AUDIO_MUTE on: the tone must be loud on both channels and the mute at
+ * least kContrastDb below it on each. The FM hiss with no antenna is only
+ * reported: its level is not documented (2-ricerca.md R3).
+ */
 void lineSiToDsp(std::vector<LineVerdict>& out)
 {
     auto& si = board_v2::si4684();
@@ -411,22 +457,34 @@ void lineSiToDsp(std::vector<LineVerdict>& out)
         d += "sintonia 98,0 MHz fallita; ";
     }
     d += applySi4684NoiseSettings(si);
-    const auto on = radioVu();
-    const bool muted = si.setProperty(kPropAudioMute, kMuteBoth).has_value();
-    const auto off = radioVu();
+    const auto hiss = radioVu();
+    const bool toneSet = wakeTone(si, true);
+    const auto tone = radioVu();
+    const std::string toneReads = radioReads("tono");
+    const bool muteSet = wakeTone(si, false)
+                         && si.setProperty(kPropAudioMute, kMuteBoth).has_value();
+    const auto muted = radioVu();
+    const std::string mutedReads = radioReads("muto");
     (void)si.setProperty(kPropAudioMute, 0U);
     const auto again = radioVu();
-    d += fmt("Si4684 acceso: VU L %.0f R %.0f dB; ", on.first, on.second)
-         + fmt("muto: L %.0f R %.0f dB; ", off.first, off.second)
-         + fmt("di nuovo acceso: L %.0f R %.0f dB\n", again.first, again.second);
-    d += wakeToneReading(si);
+    d += fmt("fruscio FM (informativo): VU L %.0f R %.0f dB\n", hiss.first, hiss.second)
+         + fmt("tono di sveglia 750 Hz: VU L %.0f R %.0f dB\n", tone.first, tone.second)
+         + toneReads
+         + fmt("tono spento + AUDIO_MUTE: VU L %.0f R %.0f dB\n", muted.first, muted.second)
+         + mutedReads
+         + fmt("muto tolto (informativo): VU L %.0f R %.0f dB\n", again.first, again.second);
+    const bool toneLoud = tone.first > kWakeToneMinDb && tone.second > kWakeToneMinDb;
     LineResult res = LineResult::Fail;
-    if (muted && loud(on) && quiet(off) && loud(again)) {
+    if (!toneSet || !muteSet) {
+        d += "proprietà del Si4684 rifiutate: prova non valida";
+    } else if (toneLoud && contrast(tone, muted)) {
         res = LineResult::Pass;
-    } else if (quiet(on) && quiet(again)) {
-        d += "nessun dato dal Si4684 (linea ferma, clock IN0, o soft mute)";
-    } else if (!quiet(off)) {
-        d += "livello alto anche col muto: dati non dal Si4684 o linea flottante";
+    } else if (tone.first <= kOnDb && tone.second <= kOnDb) {
+        d += "il tono non arriva: linea ferma, clock IN0 o formato";
+    } else if (!toneLoud) {
+        d += "tono basso su un canale: formato o un canale";
+    } else {
+        d += "col muto il livello non scende di 30 dB: dati non dal Si4684 o linea disturbata";
     }
     out.push_back({"3 Si4684 DOUT -> DSP IN0", res, d});
     gpio_set_level(static_cast<gpio_num_t>(board::pins::Si4684Rstb), 0);
@@ -449,9 +507,15 @@ void lineSiToDsp(std::vector<LineVerdict>& out)
 
 } // namespace
 
-std::vector<LineVerdict> run()
+std::vector<LineVerdict> run(bool forceEspI2s)
 {
     std::vector<LineVerdict> out;
+    board_v2::ignoreEspI2sOption(forceEspI2s);
+    if (board_v2::espI2sDisabled()) {
+        out.push_back({"Opzione 'I2S ESP32 spento' della scheda", LineResult::Skip,
+                       forceEspI2s ? "attiva, ignorata per questa prova (forza_esp_i2s=1)"
+                                   : "attiva: linee 1 e 2 saltate (forza_esp_i2s=1 per provarle)"});
+    }
     AnalogCycle analog;
     if (!analog.on() || !board_v2::initBuses()) {
         out.push_back({"3V3_AUDIO e bus", LineResult::Fail, "accensione o bus falliti"});
@@ -465,7 +529,7 @@ std::vector<LineVerdict> run()
     if (!dsp.running) {
         return out;
     }
-    if (board_v2::espI2sDisabled()) {
+    if (board_v2::espI2sLinkOff()) {
         out.push_back({"2 ESP32 GPIO48 -> DSP IN2", LineResult::Skip,
                        "opzione 'I2S ESP32 spento': nessun clock su GPIO46/47"});
     } else {
