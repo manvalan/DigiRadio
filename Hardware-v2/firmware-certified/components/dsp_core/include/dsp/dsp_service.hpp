@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 98E8-8DD3-9EEB-89D4
+// uses-cert: stamp-file GOLD 46D9-A84D-BD68-64E9
 /// @file
 /// The composition step of the ADAU1452: brings the chip up once when the
 /// analog supply is on. It never switches that supply, never writes an
@@ -22,6 +22,7 @@
 #include "dsp/dsp_pins.hpp"
 #include "dsp/program_image.hpp"
 #include "dsp/program_loader.hpp"
+#include "dsp/program_setup.hpp"
 
 namespace dsp {
 
@@ -59,14 +60,16 @@ struct DspServicePorts {
 /// One attempt for each time the analog supply comes on, then watch over
 /// the running core. step() and core() belong to the task that owns the SPI
 /// bus; state(), lastError() and heartbeat() may be asked from any task.
-// uses-cert: stamp GOLD 5441-18CD-4BB4-05A6
+// uses-cert: stamp GOLD 86A3-4B20-0EED-442A
 class DspService final {
 public:
-    /// Starts in AnalogOff and touches nothing. The ports and the probe must
-    /// outlive the service.
-    // uses-cert: stamp GOLD 1D4D-977E-F937-B7C3
-    DspService(DspServicePorts ports, const ICoreProbe& probe) noexcept
-        : ports_(ports), watch_(probe) {}
+    /// Starts in AnalogOff and touches nothing. The ports, the probe and the
+    /// setup must outlive the service. Running is reached only after the
+    /// setup has succeeded on the downloaded program.
+    // uses-cert: stamp GOLD 74EC-C17B-2992-410A
+    DspService(DspServicePorts ports, const ICoreProbe& probe,
+               IProgramSetup& setup) noexcept
+        : ports_(ports), watch_(probe), setup_(setup) {}
 
     /// One cooperative tick. The first tick that sees the supply on runs the
     /// whole bring-up, blocking until it ends in Running or Failed. In
@@ -110,6 +113,7 @@ private:
 
     DspServicePorts ports_;
     CoreWatch watch_;
+    IProgramSetup& setup_;
     std::atomic<DspState> state_{DspState::AnalogOff};
     std::atomic<std::optional<DspError>> lastError_{};
     std::atomic<std::uint32_t> heartbeat_{0};

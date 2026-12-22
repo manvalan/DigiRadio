@@ -1,16 +1,21 @@
-// uses-cert: stamp-file GOLD EFE1-91D0-C094-AF2E
+// uses-cert: stamp-file GOLD C2BF-CD14-3E71-DAD8
 /// @file
 /// The DSP task on fake hardware, shared by the host tests of its tick and
 /// of the adapters that command it.
 #pragma once
 
+#include <chrono>
 #include <cstdint>
+#include <expected>
 
 #include "dsp/dsp_task_tick.hpp"
 #include "dsp/feature_applier.hpp"
 #include "dsp/safeload.hpp"
+#include "dsp/sound_controls.hpp"
+#include "dsp/path_controls.hpp"
 #include "dsp_test_constants.hpp"
 #include "service_bench.hpp"
+#include "sound_test_constants.hpp"
 
 namespace dsp::test {
 
@@ -34,16 +39,19 @@ struct SoundBench {
 };
 
 /// The service with its controls, mailbox, snapshot and tick.
-// uses-cert: stamp GOLD 710F-A8C4-819B-53D5
+// uses-cert: stamp GOLD 2A84-1C80-38C6-8EC3
 struct TaskBench : dsp::test::Bench {
     /// A chip holding the start volume, with the source not muted.
-    // uses-cert: stamp GOLD 07C2-649D-CE6C-20B1
+    // uses-cert: stamp GOLD AA09-17BF-6087-F67A
     TaskBench()
     {
         preload(dsp::test::kMasterVolLeftCell, dsp::test::kStartWord);
         preload(dsp::test::kMasterVolRightCell, dsp::test::kStartWord);
         preload(dsp::test::kSourceMuteLeftCell, dsp::test::kUnityCell);
         preload(dsp::test::kSourceMuteRightCell, dsp::test::kUnityCell);
+        preload(dsp::test::kSpreadCell, dsp::test::kSpreadShippedWord);
+        preload(dsp::test::kBassTableLastCell,
+                dsp::test::kBassTableShippedLast);
     }
 
     /// Puts one word in a cell of the chip.
@@ -54,17 +62,31 @@ struct TaskBench : dsp::test::Bench {
         board.bus.preload(cell, {bytes.begin(), bytes.end()});
     }
 
+    /// Gives the command to the task, ticks once and returns its answer.
+    // uses-cert: stamp GOLD 8FC1-6864-10C8-9C8D
+    std::expected<void, dsp::DspError> served(dsp::AudioCommand command)
+    {
+        const auto ticket = mailbox.submit(command).value();
+        task.tick();
+        return mailbox.awaitResult(ticket, std::chrono::milliseconds{});
+    }
+
     /// Controls of the running program.
     dsp::AudioControls controls{{parts.bus, board.delay, parts.probe}};
     /// Commands of the other tasks.
     dsp::AudioMailbox mailbox;
     /// Published status.
     dsp::AudioSnapshot snapshot;
+    /// Enhancement and dynamics commands.
+    dsp::SoundControls effects{{parts.bus, board.delay, parts.probe},
+                               controls};
+    /// Path commands.
+    dsp::PathControls paths{{parts.bus, board.delay, parts.probe}, controls};
     /// Equalizer and wanted sound.
     SoundBench sound{parts.bus, board.delay, parts.probe};
     /// The tick under test.
-    dsp::DspTaskTick task{
-        {service, controls, mailbox, snapshot, board.clock, sound.features}};
+    dsp::DspTaskTick task{{service, controls, mailbox, snapshot, board.clock,
+                           {effects, paths, sound.features}}};
 };
 
 }  // namespace dsp::test

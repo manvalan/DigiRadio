@@ -584,6 +584,21 @@ uses_certifier_check(PROJECT_DIR "${CMAKE_CURRENT_SOURCE_DIR}/..")
 
 add_library(dsp_core
   ../components/dsp_core/src/adau_boot.cpp
+  ../components/dsp_core/src/compressor.cpp
+  ../components/dsp_core/src/compressor_setup.cpp
+  ../components/dsp_core/src/toslink_delay_control.cpp
+  ../components/dsp_core/src/test_signal_control.cpp
+  ../components/dsp_core/src/source_trims.cpp
+  ../components/dsp_core/src/sound_values.cpp
+  ../components/dsp_core/src/ducking.cpp
+  ../components/dsp_core/src/word_mix.cpp
+  ../components/dsp_core/src/table_write.cpp
+  ../components/dsp_core/src/stereo_image.cpp
+  ../components/dsp_core/src/silent_section.cpp
+  ../components/dsp_core/src/enhancements_read.cpp
+  ../components/dsp_core/src/enhance_level.cpp
+  ../components/dsp_core/src/bass_enhancer.cpp
+  ../components/dsp_core/src/bass_boost.cpp
   ../components/dsp_core/src/adau_registers.cpp
   ../components/dsp_core/src/audio_controls.cpp
   ../components/dsp_core/src/audio_mailbox.cpp
@@ -607,7 +622,10 @@ add_library(dsp_core
   ../components/dsp_core/src/gpio_dsp_pins.cpp
   ../components/dsp_core/src/healthy_read.cpp
   ../components/dsp_core/src/i2s_option.cpp
+  ../components/dsp_core/src/output_mute.cpp
+  ../components/dsp_core/src/path_controls.cpp
   ../components/dsp_core/src/platform_errors.cpp
+  ../components/dsp_core/src/sound_controls.cpp
   ../components/dsp_core/src/program_image.cpp
   ../components/dsp_core/src/program_loader.cpp
   ../components/dsp_core/src/rails_analog_power.cpp
@@ -633,6 +651,7 @@ add_executable(dsp_core_tests
   dsp_core/adau_registers_tests.cpp
   dsp_core/audio_controls_tests.cpp
   dsp_core/audio_mailbox_tests.cpp
+  dsp_core/bass_enhancer_startup_tests.cpp
   dsp_core/core_watch_tests.cpp
   dsp_core/dsp_constants_tests.cpp
   dsp_core/dsp_service_tests.cpp
@@ -646,6 +665,11 @@ add_executable(dsp_core_tests
   dsp_core/healthy_read_tests.cpp
   dsp_core/i2s_option_tests.cpp
   dsp_core/platform_adapters_tests.cpp
+  dsp_core/enhancement_command_tests.cpp
+  dsp_core/path_command_tests.cpp
+  dsp_core/compressor_command_tests.cpp
+  dsp_core/compressor_startup_tests.cpp
+  dsp_core/sound_command_tests.cpp
   dsp_core/program_image_tests.cpp
   dsp_core/program_loader_tests.cpp
   dsp_core/safeload_tests.cpp
@@ -694,6 +718,17 @@ add_test(NAME dsp_cell_map_reproducible
   COMMAND ${Python3_EXECUTABLE} -I ${DSP_IMAGE_TOOLS}/make_cell_map.py
           --output ${CMAKE_CURRENT_BINARY_DIR}/cell_map_v5_constants.hpp
           --compare ${DSP_CELL_MAP})
+# The same for the headers of the other groups of cells.
+set(DSP_GROUP_MAPS ${CMAKE_CURRENT_BINARY_DIR}/group_maps)
+file(MAKE_DIRECTORY ${DSP_GROUP_MAPS})
+add_test(NAME dsp_group_map_tests
+  COMMAND ${Python3_EXECUTABLE} -I ${DSP_IMAGE_TOOLS}/test_group_maps.py)
+add_test(NAME dsp_group_maps_reproducible
+  COMMAND ${Python3_EXECUTABLE} -I ${DSP_IMAGE_TOOLS}/make_cell_map.py
+          --output ${DSP_GROUP_MAPS}/cell_map_v5_constants.hpp
+          --groups ${DSP_GROUP_MAPS}
+          --compare-groups
+          ${CMAKE_CURRENT_SOURCE_DIR}/../components/dsp_core/include/dsp)
 
 # Sound of program v5 as downloaded: the committed header is what the export
 # gives, and the generator refuses another program.
