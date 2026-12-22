@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8050-045C-3099-C8FB
+// uses-cert: stamp-file GOLD D3CA-9B98-320B-AAD1
 /// @file
 /// Waits and fixed audio settings of the DSP adapters. Values only: no
 /// function lives here.
@@ -10,9 +10,13 @@
 
 namespace dsp_ports {
 
-/// Longest wait for the DSP task to answer one command. Two of them, the
-/// most one call needs, stay within the reply time of the HTTP ports.
+/// Longest wait for the DSP task to answer one command of source or volume.
 constexpr std::chrono::milliseconds kCommandTimeout{900};
+
+/// Longest wait for the answer to a change of the sound: a few ticks of the
+/// task, its writes included. With two commands of kCommandTimeout, the most
+/// one call needs, it stays within the reply time of the HTTP ports.
+constexpr std::chrono::milliseconds kSoundCommandTimeout{180};
 
 /// Steps in one unit of the numbers of the audio profile, as the JSON writes
 /// them: api::kMaxDecimals decimals for a gain, api::kFineDecimals for a Q.

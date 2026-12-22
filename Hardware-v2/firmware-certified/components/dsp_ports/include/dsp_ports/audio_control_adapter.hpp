@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9482-A015-3E61-DC18
+// uses-cert: stamp-file GOLD AFB4-748B-1B75-F487
 /// @file
 /// Audio control of the HTTP layer over the DSP task.
 #pragma once
@@ -18,7 +18,7 @@ namespace dsp_ports {
 /// enhancements are the sound section's. It never touches the bus. A change of
 /// source is written with no mute around it and is not told to
 /// svc::SourceSelector.
-// uses-cert: stamp GOLD A5DF-C52C-2491-BB87
+// uses-cert: stamp GOLD 4A98-070C-11F1-37D0
 class AudioControlAdapter final : public api::IAudioControl {
 public:
     /// All three must outlive the adapter.
@@ -33,10 +33,11 @@ public:
     [[nodiscard]] std::expected<api::AudioProfileView, api::PortFailure>
     profile() const override;
 
-    /// Sets source and volume of the running chip; anything the device
-    /// cannot do is Rejected before a command is sent. It persists nothing:
-    /// that belongs to the services. It blocks for up to two commands, and
-    /// when the second fails the first stays applied.
+    /// Sets sound, source and volume of the running chip, in this order;
+    /// anything the device cannot do is Rejected before a command is sent.
+    /// It persists nothing: that belongs to the services. It blocks for up to
+    /// three commands, within the reply time of the port; when one fails,
+    /// those before it stay applied and those after it are not sent.
     [[nodiscard]] std::expected<void, api::PortFailure> apply(
         const api::AudioProfileView& profile) override;
 

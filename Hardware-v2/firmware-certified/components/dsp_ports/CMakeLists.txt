@@ -3,6 +3,7 @@
 idf_component_register(SRCS
     "src/audio_control_adapter.cpp"
     "src/command_call.cpp"
+    "src/dsp_sound.cpp"
     "src/factory_sound.cpp"
     "src/mute_adapter.cpp"
     "src/profile_mapping.cpp"

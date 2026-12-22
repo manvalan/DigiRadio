@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5874-6DDD-DB6B-6B73
+// uses-cert: stamp-file GOLD 7872-1196-B295-B8CE
 /// @file
 /// Values of the adapter tests, kept here so that the test sources hold no
 /// number.
@@ -44,5 +44,8 @@ constexpr std::uint8_t kShownLevel = 100;
 
 /// Reads of the profile made to show that none reaches the bus.
 constexpr std::size_t kRepeatedReads = 100;
+
+/// A band of the profile that a test changes: a peaking stage.
+constexpr std::size_t kChangedBand = 2;
 
 }  // namespace dsp_ports::test
