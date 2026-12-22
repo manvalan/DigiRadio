@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E4E9-454A-1E8B-43B2
+// uses-cert: stamp-file GOLD D63B-BC8B-4DBD-FED8
 /// @file
 /// The recall of a saved station over a fake store and a fake tuner.
 
@@ -53,13 +53,14 @@ std::string errorBody(std::string_view reason)
 
 /// The fakes and the endpoint over them; the store holds an FM station and
 /// then a DAB one.
-// uses-cert: stamp GOLD 99AD-8F6B-A64E-80D4
+// uses-cert: stamp GOLD E992-E110-BCED-21C0
 class StationTuneTest : public ::testing::Test {
 protected:
     api_test::FakeStationStore store;
     api_test::FakeTunerControl tuner;
     api_test::FakeCommandGate gate;
-    api::StationTuneEndpoint endpoint{store, tuner, gate};
+    api::StationRecaller recaller{tuner};
+    api::StationTuneEndpoint endpoint{store, recaller, gate};
 
     // uses-cert: stamp GOLD B0F5-C1A5-2346-6E06
     void SetUp() override

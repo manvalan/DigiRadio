@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 41BA-24D5-3CFC-BDF3
+// uses-cert: stamp-file GOLD DB97-FD52-DDFA-B80B
 /// @file
 /// Tests of the source selection on fake ports.
 #include <gtest/gtest.h>
@@ -298,15 +298,13 @@ TEST_F(SourceSelectorFixture, TheLastRadioStartsFromTheInitialSource)
 }
 
 /// The beep is never a stored source: a blob that holds it is refused.
-// uses-cert: stamp GOLD 7D1F-5532-4181-19A7
+// uses-cert: stamp GOLD 0155-39C6-F4F9-4556
 TEST(SourceSelectorStoredState, RefusesAStoredBeep)
 {
     const auto state = svc::PlaybackState::create(
         std::nullopt, svc::kDefaultVolumeDb, AudioSource::Beep);
-    ASSERT_TRUE(state.has_value());
-
-    EXPECT_EQ(svc::PlaybackCodec::decode(svc::PlaybackCodec::encode(*state)),
-              std::unexpected(svc::PlaybackError::Corrupt));
+    ASSERT_FALSE(state.has_value());
+    EXPECT_EQ(state.error(), svc::PlaybackDecodeError::OutOfRange);
 }
 
 /// After a power-on the chosen volume, capped, is written before the sound
