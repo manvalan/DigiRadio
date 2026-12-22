@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C097-38B5-495D-1737
+// uses-cert: stamp-file GOLD 5795-2E6C-9C7B-3157
 /// @file
 /// One search of a better FM frequency, a candidate at each turn.
 #pragma once
@@ -15,6 +15,12 @@
 
 namespace radio {
 
+/// Tunes and measures a frequency; its PI is heard only on a usable
+/// signal, waiting at most the PI wait.
+[[nodiscard]] RadioResult<FmProbe> probeStation(
+    FollowDesk& desk, IFmStationIdentity& station,
+    const FmFrequency& frequency);
+
 /// The frequencies of a search, at most kAfMaxCandidates.
 using FmCandidateList = FixedList<FmFrequency, kAfMaxCandidates>;
 
@@ -24,7 +30,7 @@ using FmCandidateList = FixedList<FmFrequency, kAfMaxCandidates>;
 
 /// Mutes, tunes a candidate, hears its PI and goes home, once per turn;
 /// then moves to the best one. The user hears a short gap per candidate.
-// uses-cert: stamp GOLD 3ACC-6962-2C4E-8269
+// uses-cert: stamp GOLD 66B7-3D2B-6FE0-9FFF
 class FmHunt {
 public:
     /// The station being left, with its PI, and where to look.

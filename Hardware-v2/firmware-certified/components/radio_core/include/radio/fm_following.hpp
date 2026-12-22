@@ -15,7 +15,7 @@
 namespace radio {
 
 /// Watches the FM station on air and searches when it grows weak.
-// uses-cert: stamp GOLD C8A7-F5BD-FF88-B039
+// uses-cert: stamp GOLD 0026-FE88-7E13-8B70
 class FmFollowing {
 public:
     /// Both must outlive the object.

@@ -1,7 +1,9 @@
-// uses-cert: stamp-file GOLD 7D25-0BC9-E748-34E5
+// uses-cert: stamp-file GOLD EC26-F7A0-F586-BDEA
 /// @file
 /// The only things service following may do to the chip.
 #pragma once
+
+#include <optional>
 
 #include "core/quantity.hpp"
 #include "radio/dab_channel.hpp"
@@ -63,5 +65,16 @@ private:
     RadioHardware& radio_;
     IDelay& delay_;
 };
+
+/// Ends a search that runs, giving its origin back.
+template <typename Hunt>
+// uses-cert: stamp GOLD 9FA6-A302-201A-7CFF
+void endHunt(std::optional<Hunt>& hunt, FollowDesk& desk)
+{
+    if (hunt) {
+        hunt->abort(desk);
+        hunt.reset();
+    }
+}
 
 }  // namespace radio

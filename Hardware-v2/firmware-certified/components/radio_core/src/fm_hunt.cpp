@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DC08-46D3-5CB0-7D92
+// uses-cert: stamp-file GOLD 389E-F3FC-99F7-B6E2
 /// @file
 /// The FM search.
 
@@ -24,22 +24,6 @@ std::optional<RdsProgramId> hearPi(FollowDesk& desk,
     return std::nullopt;
 }
 
-/// Tunes and measures; the PI is heard only on a usable signal.
-// uses-cert: stamp GOLD E5CC-ED2C-11B3-7CFA
-RadioResult<FmProbe> probeAt(FollowDesk& desk, IFmStationIdentity& station,
-                             const FmFrequency& frequency)
-{
-    const auto signal = desk.probe(frequency);
-    if (!signal) {
-        return std::unexpected(signal.error());
-    }
-    FmProbe probe{frequency, signal->rssi, signal->validity};
-    if (probe.validity == SignalValidity::Valid) {
-        probe.pi = hearPi(desk, station);
-    }
-    return probe;
-}
-
 /// The stronger of the two.
 // uses-cert: stamp GOLD D862-71D5-482B-FFB2
 std::optional<FmProbe> stronger(const std::optional<FmProbe>& best,
@@ -52,11 +36,11 @@ std::optional<FmProbe> stronger(const std::optional<FmProbe>& best,
 }
 
 /// Whether the chosen frequency still carries the programme.
-// uses-cert: stamp GOLD 7FD3-3D08-562F-141E
+// uses-cert: stamp GOLD 77AF-55AB-03F0-FA5B
 bool carriesUs(FollowDesk& desk, IFmStationIdentity& station,
                const FmProbe& chosen, const FmProbe& home)
 {
-    const auto there = probeAt(desk, station, chosen.frequency);
+    const auto there = probeStation(desk, station, chosen.frequency);
     return there && there->pi == home.pi;
 }
 
@@ -68,6 +52,21 @@ RadioStatus goHome(FollowDesk& desk, const FmFrequency& home)
 }
 
 }  // namespace
+
+// uses-cert: stamp GOLD C463-886C-B984-CE99
+RadioResult<FmProbe> probeStation(FollowDesk& desk, IFmStationIdentity& station,
+                             const FmFrequency& frequency)
+{
+    const auto signal = desk.probe(frequency);
+    if (!signal) {
+        return std::unexpected(signal.error());
+    }
+    FmProbe probe{frequency, signal->rssi, signal->validity};
+    if (probe.validity == SignalValidity::Valid) {
+        probe.pi = hearPi(desk, station);
+    }
+    return probe;
+}
 
 // uses-cert: stamp GOLD 91B5-E79E-1EFF-376A
 FmCandidateList candidatesOf(const AfList& alternates,
@@ -110,10 +109,10 @@ RadioResult<HuntState> FmHunt::advance(FollowDesk& desk,
         .transform([] { return HuntState::Searching; });
 }
 
-// uses-cert: stamp GOLD A1EA-373E-986C-C498
+// uses-cert: stamp GOLD F822-0EAA-5302-AC41
 RadioStatus FmHunt::tryOne(FollowDesk& desk, IFmStationIdentity& station)
 {
-    const auto probe = probeAt(desk, station, candidates_.at(next_++));
+    const auto probe = probeStation(desk, station, candidates_.at(next_++));
     if (!probe) {
         return std::unexpected(probe.error());
     }

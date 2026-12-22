@@ -968,6 +968,10 @@ add_library(radio_core
   ../components/radio_core/src/fm_station_identity.cpp
   ../components/radio_core/src/fm_hunt.cpp
   ../components/radio_core/src/fm_following.cpp
+  ../components/radio_core/src/dab_return.cpp
+  ../components/radio_core/src/dab_follow_policy.cpp
+  ../components/radio_core/src/dab_hunt.cpp
+  ../components/radio_core/src/dab_following.cpp
   ../components/radio_core/src/fm_frequency.cpp
   ../components/radio_core/src/fm_command.cpp
   ../components/radio_core/src/fm_signal.cpp
@@ -1101,6 +1105,11 @@ add_executable(fm_following_tests radio_core/fm_following_tests.cpp)
 target_include_directories(fm_following_tests PRIVATE radio_core)
 target_link_libraries(fm_following_tests PRIVATE radio_core GTest::gtest_main)
 add_test(NAME fm_following_tests COMMAND fm_following_tests)
+
+add_executable(dab_following_tests radio_core/dab_following_tests.cpp)
+target_include_directories(dab_following_tests PRIVATE radio_core)
+target_link_libraries(dab_following_tests PRIVATE radio_core GTest::gtest_main)
+add_test(NAME dab_following_tests COMMAND dab_following_tests)
 
 add_executable(dab_service_list_tests radio_core/dab_service_list_tests.cpp)
 target_include_directories(dab_service_list_tests PRIVATE radio_core)

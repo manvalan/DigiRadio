@@ -1,8 +1,9 @@
-// uses-cert: stamp-file GOLD F2F8-626C-6665-23AC
+// uses-cert: stamp-file GOLD 998D-F762-4A40-372F
 /// @file
 /// Values of the tests of service following, written by hand.
 #pragma once
 
+#include <array>
 #include <cstddef>
 #include <cstdint>
 
@@ -50,5 +51,48 @@ namespace radio_test {
 
 /// AUDIO_MUTE with both channels muted.
 constexpr std::uint8_t kMutedValue = 3;
+
+}  // namespace radio_test
+
+namespace radio_test {
+
+/// Hard links: DAB service 0x0A01 and the FM PI 0x5201.
+constexpr std::array<std::uint8_t, 25> kHomeLinking = {
+    0x00, 0x80, 0x00, 0x00, 0x00, 0x14, 0x00, 0x02, 0x00, 0x01, 0x00, 0x82,
+    0x01, 0x01, 0x0A, 0x00, 0x00, 0x02, 0x00, 0x92, 0x01, 0x01, 0x52, 0x00,
+    0x00};
+
+/// A hard link to the FM PI 0x5201 alone.
+constexpr std::array<std::uint8_t, 17> kFmOnlyLinking = {
+    0x00, 0x80, 0x00, 0x00, 0x00, 0x0C, 0x00, 0x01, 0x00, 0x02, 0x00, 0x92,
+    0x01, 0x01, 0x52, 0x00, 0x00};
+
+/// No other ensemble carries the service.
+constexpr std::array<std::uint8_t, 9> kNoEnsembles = {
+    0x00, 0x80, 0x00, 0x00, 0x00, 0x04, 0x00, 0x00, 0x00};
+
+/// The ensemble of channel 10 and FM 99.0 MHz.
+constexpr std::array<std::uint8_t, 33> kAwayFrequencies = {
+    0x00, 0x80, 0x00, 0x00, 0x00, 0x02, 0x00, 0x00, 0x00, 0x01, 0x50, 0x00,
+    0x00, 0x00, 0x00, 0x00, 0x00, 0x0A, 0x00, 0x00, 0x00, 0x01, 0x52, 0x00,
+    0x00, 0xC0, 0x9E, 0xE6, 0x05, 0xFF, 0x08, 0x00, 0x00};
+
+/// Service of the fake band on the home channel.
+constexpr std::uint32_t kHomeSid = 0x0501;
+constexpr std::uint32_t kLinkedAwaySid = 0x0A01;
+
+/// FIC qualities: lost, usable, good enough to return.
+constexpr std::uint8_t kLostFic = 10;
+constexpr std::uint8_t kUsableFic = 40;
+constexpr std::uint8_t kFineFic = 90;
+
+/// Turns of one second while listening, and of a step while searching.
+constexpr std::size_t kListenTurns = 12;
+constexpr std::size_t kHuntTurns = 80;
+
+/// The opcodes of the three linking commands.
+constexpr std::uint8_t kSeenLinking = 0xB7;
+constexpr std::uint8_t kSeenOeServices = 0xC1;
+constexpr std::uint8_t kSeenFreqInfo = 0xBF;
 
 }  // namespace radio_test

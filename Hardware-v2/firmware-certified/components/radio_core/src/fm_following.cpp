@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F71F-AC2F-C761-23CA
+// uses-cert: stamp-file GOLD 84E0-3850-0EBC-1DEF
 /// @file
 /// FM following.
 
@@ -107,13 +107,10 @@ void FmFollowing::finish(core::Instant<core::ms> now)
     hunt_.reset();
 }
 
-// uses-cert: stamp GOLD F853-8161-FDDA-BB65
+// uses-cert: stamp GOLD 2B95-4512-56AA-B002
 void FmFollowing::interrupt(FollowDesk& desk)
 {
-    if (hunt_) {
-        hunt_->abort(desk);
-        hunt_.reset();
-    }
+    endHunt(hunt_, desk);
 }
 
 // uses-cert: stamp GOLD 3ED3-4A03-902A-CCEB
