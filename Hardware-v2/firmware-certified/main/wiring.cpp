@@ -268,7 +268,8 @@ Services::Services(const ServicesParts& parts, const ServicesViews& views)
       audio(parts.platform, views.analog, parts.link.clock),
       radio(parts, views.analog),
       api(parts, power,
-          PlayPorts{radio.tuner, audio.dsp.exchange.control})
+          PlayPorts{radio.tuner, audio.dsp.exchange.control,
+                    radio.scan})
 {
 }
 

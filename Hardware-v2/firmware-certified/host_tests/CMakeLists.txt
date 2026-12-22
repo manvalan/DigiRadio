@@ -3393,10 +3393,11 @@ add_test(NAME mdns_periodic_tests COMMAND mdns_periodic_tests)
 # ---- radio ports of the composition (stage 2) --------------------------
 target_sources(composition PRIVATE
   ../components/composition/src/late_tuner_control.cpp
+  ../components/composition/src/late_radio_scan.cpp
   ../components/composition/src/radio_ports.cpp)
 target_link_libraries(composition PUBLIC radio_core)
 
-foreach(radio_port late_tuner_control radio_ports)
+foreach(radio_port late_tuner_control late_radio_scan radio_ports)
   add_executable(${radio_port}_tests composition/${radio_port}_tests.cpp)
   target_link_libraries(${radio_port}_tests PRIVATE composition
     GTest::gtest_main)
