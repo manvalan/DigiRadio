@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 410C-4F66-2A39-E94E
+// uses-cert: stamp-file GOLD B98B-5DC2-C11C-A05D
 /// @file
 /// Composition root of the boot path: the ESP-IDF seams, the boot classes and
 /// the order in which they are wired. Each group is built from the groups
@@ -73,6 +73,8 @@
 #include "boot_shell/self_test_runner.hpp"
 #include "boot_shell/wifi_station.hpp"
 #include "core/monotonic_clock.hpp"
+#include "diag/diag_registry.hpp"
+#include "diag/self_test_with_peripherals.hpp"
 
 namespace firmware {
 
@@ -294,7 +296,7 @@ struct Web {
 };
 
 /// Self-test of the board, built over the storage, the link and the state.
-// uses-cert: stamp GOLD F285-BA9B-3BF1-7F78
+// uses-cert: stamp GOLD 61F0-5864-6CDA-E40F
 struct Diagnostics {
     /// Builds the self-test over the seams and the boot state.
     Diagnostics(StorageSeams& storage, Persistence& persistence, Link& link);
@@ -324,7 +326,7 @@ struct SupervisionParts {
 
 /// Decisions of the boot: the health source, the application, the stop
 /// condition of the loops, the confirm task and the Wi-Fi sampling task.
-// uses-cert: stamp GOLD 5B9E-062B-2E17-D5EC
+// uses-cert: stamp GOLD 8EC7-09EA-3AD8-8DC8
 struct Supervision {
     /// Builds the decisions over the parts they are given.
     explicit Supervision(SupervisionParts parts);

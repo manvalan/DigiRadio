@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D012-012B-3900-3AD4
+// uses-cert: stamp-file GOLD 3825-F2FE-517D-06A5
 /// @file
 /// Construction of the boot path groups, in dependency order, and the start
 /// of the boot once every group exists.
@@ -148,18 +148,20 @@ Web::Web(Foundations& base, RadioSeams& radio)
 }
 
 /// The self-test reads the same storage, link and state as the boot does.
-// uses-cert: stamp GOLD 9D60-C858-6E91-2CBE
+// uses-cert: stamp GOLD 188F-68CD-6840-22E8
 Diagnostics::Diagnostics(StorageSeams& storage, Persistence& persistence,
                          Link& link)
     : checks(boot_shell::SelfTestInputs{storage.nvs, link.station, link.probe,
                                         link.monitor, link.clock,
-                                        persistence.guard, persistence.table})
+                                        persistence.guard, persistence.table}),
+      registry(),
+      confirmChecks(checks, registry)
 {
 }
 
 /// The health source is bound to the bridge of the web side, so that the
 /// health route answers from the same source the confirm policy reads.
-// uses-cert: stamp GOLD ED44-9A1A-08DD-4906
+// uses-cert: stamp GOLD 84A4-5F3D-5B38-4D60
 Supervision::Supervision(SupervisionParts parts)
     : image(parts.storage.ota),
       health(liveSources(parts),
@@ -170,7 +172,7 @@ Supervision::Supervision(SupervisionParts parts)
                                  parts.persistence.table,
                                  parts.persistence.control},
           networkServices(parts),
-          health, parts.diagnostics.checks}),
+          health, parts.diagnostics.confirmChecks}),
       run(),
       confirm(parts.link.tasks,
               boot_shell::ConfirmTaskParts{
