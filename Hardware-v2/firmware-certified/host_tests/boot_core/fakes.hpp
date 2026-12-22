@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 94C2-B8B6-D990-C362
+// uses-cert: stamp-file GOLD 43A6-9FA3-4DD3-FFFF
 /// @file
 /// In-memory fakes of the boot-path interfaces, shared by the host tests.
 #pragma once
@@ -189,7 +189,7 @@ struct FakeSlot {
 };
 
 /// Slot table with scripted contents and read failures.
-// uses-cert: stamp GOLD 47DA-2450-708D-6CCF
+// uses-cert: stamp GOLD 1BE7-859C-8334-9E62
 class FakeSlotTable : public boot::ISlotTable {
 public:
     /// Binds the table to the shared call log.
@@ -218,10 +218,11 @@ public:
     }
 
     /// Describes the slot; each read is logged.
-    // uses-cert: stamp GOLD B907-C1E5-1617-3EFC
+    // uses-cert: stamp GOLD 5CE3-B3F9-2782-D34E
     [[nodiscard]] std::expected<boot::SlotInfo, boot::SlotError> describe(
-        std::uint8_t index) override
+        boot::SlotNumber number) override
     {
+        const std::uint8_t index = number.value();
         log_.record("slots.describe");
         if (index >= boot::kOtaSlotCount) {
             return std::unexpected(boot::SlotError::IndexOutOfRange);
@@ -230,10 +231,10 @@ public:
     }
 
     /// Index of the slot the running image came from.
-    // uses-cert: stamp GOLD 1E1F-FBD8-FACF-3A15
-    [[nodiscard]] std::uint8_t runningIndex() const override
+    // uses-cert: stamp GOLD 3E95-7FA5-D257-CC5C
+    [[nodiscard]] boot::SlotNumber runningIndex() const override
     {
-        return running_;
+        return boot::SlotNumber{running_};
     }
 
     /// Makes the slot with the given index the running one.
@@ -241,7 +242,7 @@ public:
     void setRunning(std::uint8_t index) noexcept { running_ = index; }
 
 private:
-    // uses-cert: stamp GOLD 3832-BF80-07BE-5E12
+    // uses-cert: stamp GOLD 2BA0-96CA-6DE1-A8C5
     [[nodiscard]] std::expected<boot::SlotInfo, boot::SlotError> describeSlot(
         std::uint8_t index) noexcept
     {
@@ -256,7 +257,7 @@ private:
         }
         const auto state = index == running_ ? boot::RunningState::Running
                                              : boot::RunningState::NotRunning;
-        return boot::SlotInfo::create(index, content, state);
+        return boot::SlotInfo::create(boot::SlotNumber{index}, content, state);
     }
 
     CallLog& log_;

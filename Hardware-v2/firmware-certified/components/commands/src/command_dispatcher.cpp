@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AAF1-F1BA-C39C-E731
+// uses-cert: stamp-file GOLD 9E6D-2EA6-CE53-2140
 /// @file
 /// Dispatch of the commands that need a token.
 #include "commands/command_dispatcher.hpp"
@@ -69,12 +69,15 @@ platform::PlatformStatus CommandDispatcher::handleBatteryFitted(
     return fitment.set(*command, fitted);
 }
 
-// uses-cert: stamp GOLD 4DE0-2BF6-0A6D-7921
+// uses-cert: stamp GOLD BE6D-9AF2-A654-0557
 std::optional<platform::ExplicitCommand> CommandDispatcher::presetToken(
     const power::IAnalogAutoPolicy& policy, PresetReason reason,
     std::uint32_t nowMs) const
 {
-    if (!policy.mayAutoEnable(nowMs)) {
+    const bool allowed = reason == PresetReason::Alarm
+        ? policy.mayAlarmEnable(nowMs)
+        : policy.mayAutoEnable(nowMs);
+    if (!allowed) {
         return std::nullopt;
     }
     const platform::CommandSource source = reason == PresetReason::Alarm

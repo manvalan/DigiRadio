@@ -10,7 +10,7 @@ namespace boot_shell {
 
 /// Reads the BOOT pin. When the pin cannot be configured it reports the
 /// button as released, and isUsable() tells the caller so.
-// uses-cert: stamp GOLD 4F5E-74E8-98EF-9F28
+// uses-cert: stamp GOLD 61D2-AD8C-C8CA-7B66
 class IdfBootButton final : public boot::IButton {
 public:
     /// Configures the BOOT pin through the given seam, which must outlive
