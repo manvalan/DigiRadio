@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7DE9-8537-B1B6-DF4B
+// uses-cert: stamp-file GOLD 7A0F-381D-E369-C53E
 /// @file
 /// The end of the connection.
 
@@ -43,12 +43,10 @@ void BtDisconnectRun::onAnswer(BtAnswerOutcome outcome)
 // uses-cert: stamp GOLD EED1-38B0-4F8D-D4A9
 void BtDisconnectRun::tick(core::Instant<core::ms>) {}
 
-// uses-cert: stamp GOLD 4F0A-9F78-FDE9-79CB
+// uses-cert: stamp GOLD D2DD-E10E-13E6-CA92
 void BtDisconnectRun::stop()
 {
-    if (!outcome_) {
-        outcome_ = std::unexpected(BtJobFailure::Aborted);
-    }
+    settleOnce(outcome_, std::unexpected(BtJobFailure::Aborted));
 }
 
 // uses-cert: stamp GOLD 17B7-380C-2FE1-47A8

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 91D3-D03F-2821-57A2
+// uses-cert: stamp-file GOLD 1292-DC03-DBEC-6D3C
 /// @file
 /// One order being carried out with the module, one AT line at a time.
 #pragma once
@@ -59,5 +59,8 @@ public:
     // uses-cert: stamp GOLD F910-97A6-9ECA-5C8B
     [[nodiscard]] virtual std::size_t discarded() const { return 0; }
 };
+
+/// Keeps the first end of an order: a later one changes nothing.
+void settleOnce(std::optional<BtJobReport>& kept, const BtJobReport& outcome);
 
 }  // namespace bt1058

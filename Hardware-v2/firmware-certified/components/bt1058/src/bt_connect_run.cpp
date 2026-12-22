@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C934-C5A9-2B5B-7378
+// uses-cert: stamp-file GOLD 7A05-2715-0C7B-A1C8
 /// @file
 /// One connection to a speaker.
 
@@ -29,13 +29,13 @@ Step stepAfter(Step step, const BtA2dpProbe& probe,
 
 }  // namespace
 
-// uses-cert: stamp GOLD 1E21-3C31-088D-07B3
+// uses-cert: stamp GOLD B2DB-1B7C-D196-3384
 BtConnectRun::BtConnectRun(const BtConnectOrder& order)
     : line_(connectLine(order.mac)), budget_(order.budget)
 {
 }
 
-// uses-cert: stamp GOLD F80C-E0E8-8743-EF15
+// uses-cert: stamp GOLD E9E3-0D2B-F9E0-7691
 std::optional<BtJobLine> BtConnectRun::nextLine(
     core::Instant<core::ms> now) const
 {
@@ -55,7 +55,7 @@ std::optional<BtJobLine> BtConnectRun::nextLine(
     return isProbing() ? probe_.askLine(now) : std::nullopt;
 }
 
-// uses-cert: stamp GOLD 4493-3BB0-7956-2991
+// uses-cert: stamp GOLD 1199-6F8A-6393-9A2D
 void BtConnectRun::markSent(core::Instant<core::ms> now)
 {
     started_ = started_.value_or(now);
@@ -79,10 +79,10 @@ void BtConnectRun::markSent(core::Instant<core::ms> now)
     }
 }
 
-// uses-cert: stamp GOLD 248E-82BE-536B-3FC5
+// uses-cert: stamp GOLD 31C3-3465-AA6A-5AFA
 void BtConnectRun::onEvent(const BtEvent& event) { probe_.onEvent(event); }
 
-// uses-cert: stamp GOLD 6437-4952-90A7-2569
+// uses-cert: stamp GOLD BC56-0FEC-1FC8-444A
 void BtConnectRun::onAnswer(BtAnswerOutcome outcome)
 {
     if (step_ == Step::AwaitRelease) {
@@ -92,63 +92,55 @@ void BtConnectRun::onAnswer(BtAnswerOutcome outcome)
     } else if (step_ == Step::AwaitConnect) {
         step_ = Step::Waiting;
         if (outcome == BtAnswerOutcome::Error) {
-            finish(std::unexpected(BtJobFailure::Refused));
+            settleOnce(outcome_, std::unexpected(BtJobFailure::Refused));
         }
     }
 }
 
-// uses-cert: stamp GOLD 8104-8622-068D-1604
+// uses-cert: stamp GOLD C145-7D65-2EF5-1C57
 void BtConnectRun::tick(core::Instant<core::ms> now)
 {
     advance(now);
     expire(now);
 }
 
-// uses-cert: stamp GOLD A0C7-67A8-3056-FE79
+// uses-cert: stamp GOLD FCFC-D328-1920-0D2F
 void BtConnectRun::stop()
 {
-    finish(std::unexpected(BtJobFailure::Aborted));
+    settleOnce(outcome_, std::unexpected(BtJobFailure::Aborted));
 }
 
-// uses-cert: stamp GOLD 0A23-144F-65DA-438A
+// uses-cert: stamp GOLD 4B64-3326-A951-0323
 std::optional<BtJobReport> BtConnectRun::report() const { return outcome_; }
 
-// uses-cert: stamp GOLD 1F6F-3D59-D729-15DA
+// uses-cert: stamp GOLD 68B8-F2D5-68C1-CE79
 bool BtConnectRun::isProbing() const noexcept
 {
     return step_ == Step::Idle || step_ == Step::Waiting ||
            step_ == Step::Streaming;
 }
 
-// uses-cert: stamp GOLD A8B3-ED08-FD1B-5DCF
+// uses-cert: stamp GOLD 7734-072E-F0EF-2DCE
 void BtConnectRun::expire(core::Instant<core::ms> now)
 {
     if (!started_ || now - *started_ < budget_) {
         return;
     }
     if (probe_.isLinked()) {
-        finish(BtScanList{});
+        settleOnce(outcome_, BtScanList{});
     } else {
-        finish(std::unexpected(BtJobFailure::TimedOut));
+        settleOnce(outcome_, std::unexpected(BtJobFailure::TimedOut));
     }
 }
 
-// uses-cert: stamp GOLD ECE7-8246-98C1-555C
+// uses-cert: stamp GOLD 178D-C330-4EE7-AD2F
 void BtConnectRun::advance(core::Instant<core::ms> now)
 {
     step_ = stepAfter(step_, probe_, now);
     if (step_ == Step::Waiting && probe_.hasGivenUp()) {
-        finish(std::unexpected(BtJobFailure::Refused));
+        settleOnce(outcome_, std::unexpected(BtJobFailure::Refused));
     } else if (step_ == Step::Streaming && probe_.isSettled(now)) {
-        finish(BtScanList{});
-    }
-}
-
-// uses-cert: stamp GOLD A8B2-5633-7E14-3598
-void BtConnectRun::finish(const BtJobReport& outcome)
-{
-    if (!outcome_) {
-        outcome_ = outcome;
+        settleOnce(outcome_, BtScanList{});
     }
 }
 

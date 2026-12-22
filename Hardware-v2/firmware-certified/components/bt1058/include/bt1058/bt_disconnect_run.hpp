@@ -11,7 +11,7 @@ namespace bt1058 {
 
 /// Sends AT+A2DPDISC once: OK and ERROR both leave the module without a
 /// connection asked for.
-// uses-cert: stamp GOLD 9F04-9722-C7A6-6582
+// uses-cert: stamp GOLD 2596-2CFB-4A27-9014
 class BtDisconnectRun final : public IBtJobRun {
 public:
     /// AT+A2DPDISC until written.

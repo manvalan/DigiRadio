@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 37D8-F064-F687-D4C3
+// uses-cert: stamp-file GOLD 9313-B486-B2F3-C6B1
 /// @file
 /// One connection to a speaker.
 #pragma once
@@ -28,7 +28,7 @@ enum class BtConnectStep {
 /// a search or not) and, once connected, asks for the audio once, whatever
 /// the answer, and waits for state 5 at most kBtStreamWaitMs. The outcome is
 /// read from +A2DPSTAT, not from OK.
-// uses-cert: stamp GOLD C6E1-3ED7-4277-E109
+// uses-cert: stamp GOLD E7B4-20BC-5517-3201
 class BtConnectRun final : public IBtJobRun {
 public:
     /// Connects as the order asks.
@@ -62,7 +62,6 @@ private:
     [[nodiscard]] bool isProbing() const noexcept;
     void expire(core::Instant<core::ms> now);
     void advance(core::Instant<core::ms> now);
-    void finish(const BtJobReport& outcome);
 
     Step step_ = Step::Release;
     std::string line_;

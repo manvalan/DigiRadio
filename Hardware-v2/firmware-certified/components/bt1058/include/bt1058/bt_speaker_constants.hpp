@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5A0B-7D48-91E7-E76B
+// uses-cert: stamp-file GOLD 6404-71FB-94CE-761E
 /// @file
 /// Values of the search of the speakers of the BT1058: the lines, as
 /// measured on the modules V2.1.0 and V2.1.2, and the limits.
@@ -65,5 +65,19 @@ constexpr std::uint32_t kBtConnectAnswerMs = 30000;
 /// Longest wait for the audio once connected, in ms: the speaker is
 /// connected all the same when it passes.
 constexpr std::uint32_t kBtStreamWaitMs = 10000;
+
+/// Lines of the unpairing. AT+PLIST alone lists the pairings, AT+PLIST=
+/// with an address or an index removes one. AT+PLIST=0, which removes all,
+/// is never sent.
+constexpr char kAtDropAll[] = "AT+DSCA\r\n";
+constexpr char kAtPairedList[] = "AT+PLIST\r\n";
+constexpr char kAtUnpairPrefix[] = "AT+PLIST=";
+
+/// Key of the lines of the list of pairings.
+constexpr char kKeyPairedList[] = "PLIST";
+
+/// The positions of a pairing that may be removed one by one.
+constexpr int kBtPairedIndexMin = 1;
+constexpr int kBtPairedIndexMax = 8;
 
 }  // namespace bt1058

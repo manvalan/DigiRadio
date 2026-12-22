@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AB45-A312-C20E-70E7
+// uses-cert: stamp-file GOLD 8671-CBB2-CB32-0D9D
 /// @file
 /// The lines of the BT1058 about speakers.
 
@@ -121,6 +121,17 @@ std::optional<BtScanEntry> parseScanEntry(std::string_view text)
 std::string connectLine(const BtMac& mac)
 {
     return kAtConnectPrefix + btMacText(mac) + kBtLineEnd;
+}
+
+// uses-cert: stamp GOLD D562-D83C-42AE-3EAE
+std::optional<int> pairedIndex(std::string_view text) noexcept
+{
+    const auto value = nextField(text).and_then(
+        [](std::string_view field) { return numberIn(field, kDecimalBase); });
+    if (!value || *value < kBtPairedIndexMin || *value > kBtPairedIndexMax) {
+        return std::nullopt;
+    }
+    return value;
 }
 
 }  // namespace bt1058

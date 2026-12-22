@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DA13-FE0B-8986-293B
+// uses-cert: stamp-file GOLD 6106-03F6-FB9A-5477
 /// @file
 /// The lines of the BT1058 about speakers, as values.
 #pragma once
@@ -25,5 +25,8 @@ namespace bt1058 {
 
 /// The line that connects the speaker.
 [[nodiscard]] std::string connectLine(const BtMac& mac);
+
+/// The index of a +PLIST line, when it is one that may be removed alone.
+[[nodiscard]] std::optional<int> pairedIndex(std::string_view text) noexcept;
 
 }  // namespace bt1058
