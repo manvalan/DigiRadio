@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9DCB-73DD-EBAA-9C63
+// uses-cert: stamp-file GOLD FC9E-CD7B-CA39-F1C1
 /// @file
 /// Numbers of the net_shell tests.
 #pragma once
@@ -32,13 +32,24 @@ constexpr std::size_t kTuneFake = 10;
 /// Position of the diagnostics endpoint among the fakes.
 constexpr std::size_t kDiagFake = 11;
 
+/// Position of the analog power-on endpoint among the fakes; off, auto on
+/// and auto off follow it.
+constexpr std::size_t kAnalogOnFake = 12;
+constexpr std::size_t kAnalogOffFake = 13;
+constexpr std::size_t kAnalogAutoOnFake = 14;
+constexpr std::size_t kAnalogAutoOffFake = 15;
+
 /// Rows that share their endpoint with the row before them.
 constexpr std::size_t kSharedRows = 2;
+
+/// Endpoint references of the server: one per row but the shared ones.
+constexpr std::size_t kFakeCount = api::kApiRouteCount - kSharedRows;
 
 /// The fake that each row of the route table must reach; the audio profile
 /// and the station list serve two rows each.
 constexpr std::array<std::size_t, api::kApiRouteCount> kFakeOfRow{
-    0, 1, 2, 3, 4, 5, 5, 6, 6, 7, 8, 9, 10, 11};
+    0, 1, 2,  3,  4,  5,  5,  6,  6,
+    7, 8, 9, 10, 11, 12, 13, 14, 15};
 
 /// Address whose suffix the app writes as "cc4db4".
 constexpr net_shell::MacAddress kBoardMac{0x00, 0x04, 0xA3,

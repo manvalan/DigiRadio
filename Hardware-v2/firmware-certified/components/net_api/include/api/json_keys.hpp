@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E7A3-4F1E-0B6E-6D73
+// uses-cert: stamp-file GOLD 5DB6-8134-661A-5808
 /// @file
 /// Member names and tokens of the app contract, taken from the legacy
 /// firmware.
@@ -123,6 +123,9 @@ constexpr std::string_view kRemoved = "removed";
 constexpr std::string_view kReordered = "reordered";
 constexpr std::string_view kTuned = "tuned";
 constexpr std::string_view kReset = "reset";
+/// Values of "status" of the analog domain routes.
+constexpr std::string_view kOn = "on";
+constexpr std::string_view kOff = "off";
 
 /// Values of "band".
 constexpr std::string_view kBandFm = "fm";
@@ -169,5 +172,9 @@ constexpr std::string_view kNotConfirmed = "not_confirmed";
 constexpr std::string_view kNotUnreadable = "not_unreadable";
 /// Reason of a saved station list that cannot be read.
 constexpr std::string_view kStationsUnreadable = "stations_unreadable";
+/// Reasons of a refused or failed analog command.
+constexpr std::string_view kOtaInProgress = "ota_in_progress";
+constexpr std::string_view kChargeNotSafe = "charge_not_safe";
+constexpr std::string_view kPinError = "pin_error";
 
 }  // namespace api::tokens
