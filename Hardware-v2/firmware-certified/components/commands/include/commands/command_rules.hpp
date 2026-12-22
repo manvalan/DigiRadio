@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 364E-9242-7684-2B91
+// uses-cert: stamp-file GOLD BA88-9077-D4C6-91DE
 /// @file
 /// Command registry: which command may arrive over which channel.
 #pragma once
@@ -46,6 +46,14 @@ enum class CommandId : std::uint8_t {
     AudioRead,
     /// Changes the audio settings.
     AudioWrite,
+    /// Powers the analog domain on.
+    AnalogOn,
+    /// Powers the analog domain off.
+    AnalogOff,
+    /// Stores that the analog domain may power on by itself after boot.
+    AnalogAutoOn,
+    /// Stores that only a command powers the analog domain on.
+    AnalogAutoOff,
     /// Reports the state of the Bluetooth module. Read-only.
     BtStatus,
     /// Opens the Bluetooth pairing window.
@@ -87,6 +95,8 @@ enum class SideEffect : std::uint8_t {
     /// Changes what plays or how loud; never power, OTA, confirmation or
     /// memories.
     AudioControl,
+    /// Switches the power of the analog domain.
+    AnalogPower,
     /// Makes the Bluetooth module visible for a limited time.
     RadioVisibility,
 };
@@ -137,6 +147,10 @@ constexpr std::array<CommandRule, kCommandCount> kCommandTable{{
     {CommandId::StationsWrite, kHttpOnly, SideEffect::ConfigWrite},
     {CommandId::AudioRead, kHttpOnly, SideEffect::ReadOnly},
     {CommandId::AudioWrite, kHttpOnly, SideEffect::AudioControl},
+    {CommandId::AnalogOn, kHttpOnly, SideEffect::AnalogPower},
+    {CommandId::AnalogOff, kBothChannels, SideEffect::AnalogPower},
+    {CommandId::AnalogAutoOn, kHttpOnly, SideEffect::ConfigWrite},
+    {CommandId::AnalogAutoOff, kBothChannels, SideEffect::ConfigWrite},
     {CommandId::BtStatus, kBothChannels, SideEffect::ReadOnly},
     {CommandId::BtPair, kBothChannels, SideEffect::RadioVisibility},
 }};
@@ -209,6 +223,16 @@ static_assert(allows(CommandId::AudioRead, Channel::Ble) == Verdict::Denied,
               "AudioRead must not be admitted over BLE");
 static_assert(allows(CommandId::AudioWrite, Channel::Ble) == Verdict::Denied,
               "AudioWrite must not be admitted over BLE");
+static_assert(allows(CommandId::AnalogOn, Channel::Ble) == Verdict::Denied,
+              "AnalogOn must not be admitted over BLE");
+static_assert(allows(CommandId::AnalogOff, Channel::Ble) == Verdict::Allowed,
+              "AnalogOff must be admitted over BLE");
+static_assert(allows(CommandId::AnalogAutoOn, Channel::Ble)
+                  == Verdict::Denied,
+              "AnalogAutoOn must not be admitted over BLE");
+static_assert(allows(CommandId::AnalogAutoOff, Channel::Ble)
+                  == Verdict::Allowed,
+              "AnalogAutoOff must be admitted over BLE");
 static_assert(allows(CommandId::Status, Channel::Ble) == Verdict::Allowed,
               "Status must be admitted over BLE");
 static_assert(allows(CommandId::Diag, Channel::Ble) == Verdict::Allowed,

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A92B-025B-A4C9-DD75
+// uses-cert: stamp-file GOLD 076B-0F19-6E85-AEDF
 /// @file
 /// Host tests of the BLE command filter: which commands the maintenance BLE
 /// may run, and which the HTTP interface runs without the same limit.
@@ -20,7 +20,8 @@ using commands::Channel;
 using commands::CommandId;
 using commands::Verdict;
 
-/// Commands the BLE channel must refuse: each writes, confirms or erases.
+/// Commands the BLE channel must refuse: each writes, confirms, erases or
+/// powers the analog domain on.
 constexpr std::array kForbiddenOverBle{
     CommandId::Ota,
     CommandId::ConfirmImage,
@@ -28,16 +29,21 @@ constexpr std::array kForbiddenOverBle{
     CommandId::EraseNvs,
     CommandId::WriteEeprom,
     CommandId::WriteExternalFlash,
+    CommandId::AnalogOn,
+    CommandId::AnalogAutoOn,
 };
 
 /// Commands the BLE channel admits: three reads, two approved configuration
-/// or restart commands and the pairing of the Bluetooth. Every BLE command
-/// runs after the secure session, so none is open to a stranger.
+/// or restart commands, switching the analog domain or its automatic power-on
+/// off, and the pairing of the Bluetooth. Every BLE command runs after the
+/// secure session, so none is open to a stranger.
 constexpr std::array kAdmittedOverBle{
     CommandId::Status,
     CommandId::Diag,
     CommandId::WifiSet,
     CommandId::SafeRestart,
+    CommandId::AnalogOff,
+    CommandId::AnalogAutoOff,
     CommandId::BtStatus,
     CommandId::BtPair,
 };

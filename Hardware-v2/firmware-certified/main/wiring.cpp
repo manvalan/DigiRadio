@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E01F-D20A-664A-30CA
+// uses-cert: stamp-file GOLD C8A5-30CB-1E07-3D03
 /// @file
 /// Construction of the boot path groups, in dependency order, and the start
 /// of the boot once every group exists.
@@ -59,23 +59,23 @@ boot::NetworkServices networkServices(const SupervisionParts& parts)
 }
 
 /// Identity, size and period of the Wi-Fi sampling task.
-// uses-cert: stamp GOLD 9F11-01EF-0378-DAF9
+// uses-cert: stamp GOLD 418A-4916-5550-B100
 boot_shell::PeriodicPlan wifiPlan()
 {
     return boot_shell::PeriodicPlan{
         boot_shell::kWifiTaskId, boot_shell::kWifiTaskName,
         boot_shell::kWifiTaskStackWords, boot_shell::kWifiTaskPriority,
-        boot_shell::kWifiSamplePeriodMs};
+        boot_shell::kWifiSamplePeriod};
 }
 
 /// Identity, size and period of the BLE maintenance task.
-// uses-cert: stamp GOLD E5C8-6378-9D64-C4C9
+// uses-cert: stamp GOLD 9BFC-4ED9-F65E-C4C3
 boot_shell::PeriodicPlan blePlan()
 {
     return boot_shell::PeriodicPlan{
         boot_shell::kBleTaskId, boot_shell::kBleTaskName,
         boot_shell::kBleTaskStackWords, boot_shell::kBleTaskPriority,
-        boot_shell::kBleSamplePeriodMs};
+        boot_shell::kBleSamplePeriod};
 }
 
 /// Members the components add to the health card. The list cannot be
@@ -119,13 +119,13 @@ Link::Link(RadioSeams& radio, TimeSeams& time)
 
 /// The roaming reads the station through the seam; it never moves while an
 /// update is being received.
-// uses-cert: stamp GOLD 4891-E43E-C93E-E36C
+// uses-cert: stamp GOLD 6458-9017-8781-91BD
 Roaming::Roaming(RadioSeams& radio, boot_shell::WifiStation& station,
                  boot::IOtaSink& sink)
     : update(sink),
       radio(radio.roaming),
       service(this->radio, update),
-      poll(service, boot::kRoamPollMs),
+      poll(service, boot::kRoamPoll),
       loop(station, poll)
 {
 }
@@ -203,17 +203,19 @@ MaintenanceCrypto::MaintenanceCrypto()
 }
 
 /// The presence reads the reset history of the boot guard.
-// uses-cert: stamp GOLD 16EB-FE0A-30C5-A2C4
-MaintenanceGuard::MaintenanceGuard(const boot::IResetHistory& resets)
-    : presence(resets)
+// uses-cert: stamp GOLD 2DD4-6A31-099A-5948
+MaintenanceGuard::MaintenanceGuard(const boot::IResetHistory& resets,
+                                   const core::IMonotonicClock& clock)
+    : clock(clock), presence(resets)
 {
 }
 
 /// The password route works over the stores, the crypto and the guard.
-// uses-cert: stamp GOLD D606-5CCD-59A8-3AF1
-Maintenance::Maintenance(StorageSeams& storage, Persistence& persistence)
+// uses-cert: stamp GOLD D686-4341-78BC-822F
+Maintenance::Maintenance(StorageSeams& storage, Persistence& persistence,
+                         const core::IMonotonicClock& clock)
     : stores(storage, persistence.credentials),
-      guarding(persistence.history),
+      guarding(persistence.history, clock),
       passwordEndpoint(ble_maint::PasswordEndpointParts{
           stores.passwords, crypto.factory, crypto.check, guarding.guard,
           guarding.presence, guarding.clock})
@@ -221,12 +223,12 @@ Maintenance::Maintenance(StorageSeams& storage, Persistence& persistence)
 }
 
 /// The groups every other group stands on, in dependency order.
-// uses-cert: stamp GOLD 2D45-F0DF-FD51-E413
+// uses-cert: stamp GOLD D32A-49B0-EE9A-F0C0
 Foundations::Foundations(Seams& seams)
     : persistence(seams.storage, seams.radio),
       link(seams.radio, seams.time),
       roaming(seams.radio, link.station, persistence.sink),
-      maintenance(seams.storage, persistence)
+      maintenance(seams.storage, persistence, link.clock)
 {
 }
 
