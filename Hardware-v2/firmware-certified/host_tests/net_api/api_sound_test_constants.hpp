@@ -1,11 +1,18 @@
-// uses-cert: stamp-file GOLD FE6B-7DE7-9F43-EF81
+// uses-cert: stamp-file GOLD 191E-1625-70A2-3786
 /// @file
 /// Sample values of the sound and DSP contract tests.
 #pragma once
 
 #include "api/level_meters.hpp"
+#include "dsp/adau_address.hpp"
 
 namespace api_test {
+
+/// Address of the sample cell.
+constexpr dsp::AdauAddress kCellAddress{24576};
+
+/// Value of the sample write.
+constexpr double kHalfGain = 0.5;
 
 /// Levels that show every case of the number format.
 constexpr api::FullScaleLevel kLoud{-6};

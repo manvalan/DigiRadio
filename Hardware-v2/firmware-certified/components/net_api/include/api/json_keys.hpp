@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 68D7-F3BD-3B34-6258
+// uses-cert: stamp-file GOLD 91CF-A56D-945E-3158
 /// @file
 /// Member names and tokens of the app contract, taken from the legacy
 /// firmware.
@@ -163,6 +163,10 @@ constexpr std::string_view kEsp32 = "esp32";
 constexpr std::string_view kOutBt = "out_bt";
 constexpr std::string_view kOutLine = "out_line";
 constexpr std::string_view kBands = "bands";
+/// Members of the DSP parameters.
+constexpr std::string_view kValue = "value";
+constexpr std::string_view kAddress = "address";
+constexpr std::string_view kParams = "params";
 /// Member of an enhancement level.
 constexpr std::string_view kLevel = "level";
 constexpr std::string_view kHunts = "hunts";
@@ -341,5 +345,8 @@ constexpr std::string_view kNotMeasured = "not_measured";
 
 /// Error of the meters when the DSP cannot be read.
 constexpr std::string_view kDspUnavailable = "dsp_unavailable";
+
+/// Reason of a parameter name that is not there.
+constexpr std::string_view kUnknownParam = "unknown_param";
 
 }  // namespace api::tokens

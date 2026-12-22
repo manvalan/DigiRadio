@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 067E-F827-0260-C510
+// uses-cert: stamp-file GOLD CB43-980A-12EA-8E11
 /// @file
 /// Every real endpoint of net_api over its fake port, as the ApiServer tests
 /// compose them.
@@ -11,6 +11,7 @@
 #include "api/calibration_endpoints.hpp"
 #include "api/clock_endpoint.hpp"
 #include "api/diag_endpoint.hpp"
+#include "api/dsp_param_endpoint.hpp"
 #include "api/enhancement_endpoints.hpp"
 #include "api/meter_endpoints.hpp"
 #include "api/follow_endpoints.hpp"
@@ -32,6 +33,7 @@
 #include "fake_time_sink.hpp"
 #include "fake_battery_fitment.hpp"
 #include "fake_diag_source.hpp"
+#include "fake_dsp_params.hpp"
 #include "fake_enhancement_control.hpp"
 #include "fake_esp_http_api.hpp"
 #include "fake_follow_ports.hpp"
@@ -303,21 +305,24 @@ struct SoundSide {
 };
 
 /// The real DSP endpoints over their fake ports.
-// uses-cert: stamp GOLD C63C-7F9E-C6B4-3180
+// uses-cert: stamp GOLD FC89-9F86-72C8-60E9
 struct DspSide {
-    // uses-cert: stamp GOLD 3FF6-C961-D941-F470
+    // uses-cert: stamp GOLD 88C2-4891-A6C4-8823
     explicit DspSide(Ports& ports)
-        : levels(meters, ports.gate), vu(meters, ports.gate)
+        : levels(meters, ports.gate), vu(meters, ports.gate),
+          params(cells, ports.gate)
     {
     }
 
     api_test::FakeLevelMeters meters;
     api::LevelsEndpoint levels;
     api::VuEndpoint vu;
+    api_test::FakeDspParams cells;
+    api::DspParamEndpoint params;
 
     /// The references the server takes.
-    // uses-cert: stamp GOLD 0FC2-A491-CAFA-05C5
-    net_shell::DspApiEndpoints all() { return {levels, vu}; }
+    // uses-cert: stamp GOLD 9FD6-20FF-26A7-022B
+    net_shell::DspApiEndpoints all() { return {levels, vu, params}; }
 };
 
 /// The sides of the sound and of the DSP.
