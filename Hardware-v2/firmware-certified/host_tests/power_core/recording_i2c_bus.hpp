@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3FDC-FFE7-2BC6-7B88
+// uses-cert: stamp-file GOLD 7D29-1421-0E14-5A48
 /// @file
 /// Test double that records the register writes and injects the faults of a
 /// charger: a refused write, a write that does not stick, a refused read and
@@ -30,7 +30,7 @@ struct RegisterWrite {
 };
 
 /// Faults to inject, each on one register; empty means no fault.
-// uses-cert: stamp GOLD AD42-15F6-045B-7945
+// uses-cert: stamp GOLD 0EE5-3305-E692-EEF7
 struct BusFaults {
     /// Writes to this register are refused with Nack.
     std::optional<std::uint8_t> refusedWrite{};
@@ -41,6 +41,9 @@ struct BusFaults {
     /// After a write to this register the charge current returns to its
     /// reset value, as when the watchdog expires.
     std::optional<std::uint8_t> expiryAfterWrite{};
+    /// After a write to this register CHG_CONFIG alone is set again, and
+    /// the charge current keeps what was written.
+    std::optional<std::uint8_t> chargeBackAfterWrite{};
     /// The next read of REG0C answers with this byte, as the fault latched
     /// since the previous read; later reads give the register.
     std::optional<std::uint8_t> latchedFault{};
@@ -49,7 +52,7 @@ struct BusFaults {
 };
 
 /// Charger on a fake bus, holding its reset registers.
-// uses-cert: stamp GOLD 1635-8885-3EEA-2252
+// uses-cert: stamp GOLD 2E4A-7478-C78E-ADA4
 class RecordingI2cBus final : public platform::II2cBus {
 public:
     /// Adds a charger with its reset values.
@@ -169,15 +172,20 @@ private:
         platform::I2cTiming timing;
     };
 
-    /// Stores the byte, then resets the charge current when the expiry
-    /// fault asks for it.
-    // uses-cert: stamp GOLD 2C75-DB25-1BC0-A08D
+    /// Stores the byte, then resets the charge current or sets CHG_CONFIG
+    /// when a fault asks for it.
+    // uses-cert: stamp GOLD 88EE-EEC5-0AAD-D2A9
     [[nodiscard]] platform::PlatformStatus store(const Frame& frame)
     {
         const auto status =
             inner_.write(frame.address, frame.data, frame.timing);
         if (faults_.expiryAfterWrite == frame.data.front()) {
             setByte(power::kRegChargeCurrent, kResetChargeByte);
+        }
+        if (faults_.chargeBackAfterWrite == frame.data.front()) {
+            setByte(power::kRegPowerOnConfig,
+                    byteAt(power::kRegPowerOnConfig)
+                        | kExpectedChargeEnableBit);
         }
         return status;
     }

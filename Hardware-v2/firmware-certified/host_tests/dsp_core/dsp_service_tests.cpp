@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 19CD-ED82-4D86-6DBC
+// uses-cert: stamp-file GOLD D04A-A0A0-AB10-2158
 /// @file
 /// Host tests of the DSP service: one cooperative step at a time, with the
 /// real boot, loader and committed program on fake ports.
@@ -170,6 +170,23 @@ TEST(DspService, StaysOffWithoutAnalogSupply)
     EXPECT_FALSE(bench.service.lastError());
     EXPECT_EQ(bench.board.log,
               dsp::fakes::CallLog{"pins.releaseAll"});
+}
+
+/// Only a finished download of the firmware's image clears a foreign origin.
+// uses-cert: stamp GOLD BAB6-5339-4E88-7B1F
+TEST(DspService, ClearsAForeignOriginWithItsOwnDownload)
+{
+    Bench bench;
+    bench.origin.markForeign();
+    bench.serve(dsp::test::kPllLockAddress, dsp::test::kSilentLow);
+    bench.step();
+    EXPECT_EQ(bench.origin.origin(), dsp::ProgramOrigin::Foreign);
+    bench.board.power.switchOff();
+    bench.step();
+    bench.board.power.switchOn();
+    bench.serve(dsp::test::kPllLockAddress, dsp::test::kPllLocked);
+    bench.step();
+    EXPECT_EQ(bench.origin.origin(), dsp::ProgramOrigin::Firmware);
 }
 
 /// Supply on: SPI-mode start, download, checks, and then Running, once.

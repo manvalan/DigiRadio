@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CDD3-E587-656C-B290
+// uses-cert: stamp-file GOLD 339E-DDFF-7EF8-D7F9
 /// @file
 /// One period of the DSP task.
 
@@ -51,7 +51,7 @@ struct CommandRunner {
 
 }  // namespace
 
-// uses-cert: stamp GOLD 651F-EAA7-4B7D-3AC1
+// uses-cert: stamp GOLD 5AB0-652C-5183-9BBF
 void DspTaskTick::tick()
 {
     ports_.service.step(ports_.clock.now());
@@ -59,6 +59,10 @@ void DspTaskTick::tick()
     if (state != DspState::Running
         || ports_.service.core().seen != CoreSeen::Running) {
         refuseAll(state);
+        return;
+    }
+    if (ports_.origin.origin() == ProgramOrigin::Foreign) {
+        refuseForeign();
         return;
     }
     if (!audio_) {
@@ -71,7 +75,7 @@ void DspTaskTick::tick()
 }
 
 /// Carries out the oldest command, reads the chip again and answers.
-// uses-cert: stamp GOLD 303B-1806-8099-AC84
+// uses-cert: stamp GOLD 814F-5761-1A96-AC7A
 void DspTaskTick::serveOne()
 {
     const auto next = ports_.mailbox.takeNext();
@@ -87,7 +91,7 @@ void DspTaskTick::serveOne()
 
 /// Forgets the audio and answers what waits or was taken. It does so in one
 /// pass, so that a busy producer cannot hold the tick.
-// uses-cert: stamp GOLD CACF-0AE0-C73F-A294
+// uses-cert: stamp GOLD 6BC7-A97D-329A-556F
 void DspTaskTick::refuseAll(DspState state)
 {
     const bool unpowered = state == DspState::AnalogOff;
@@ -98,7 +102,16 @@ void DspTaskTick::refuseAll(DspState state)
         unpowered ? DspError::NotPowered : DspError::Unhealthy);
 }
 
-// uses-cert: stamp GOLD 03A6-9747-9A5E-4AE9
+/// The cells of a foreign program are unknown: nothing is read or written.
+// uses-cert: stamp GOLD AED1-6398-8134-A0EE
+void DspTaskTick::refuseForeign()
+{
+    audio_ = std::unexpected(DspError::ForeignProgram);
+    publish();
+    ports_.mailbox.abandonInFlight(DspError::ForeignProgram);
+}
+
+// uses-cert: stamp GOLD 47A2-0ECE-01B6-4B15
 void DspTaskTick::publish()
 {
     // Timed here: a start or a command may have taken long.
