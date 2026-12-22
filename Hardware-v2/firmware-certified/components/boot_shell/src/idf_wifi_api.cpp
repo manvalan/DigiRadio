@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5966-00D4-7584-E2A1
+// uses-cert: stamp-file GOLD BB9E-5CAE-1CC8-355A
 /// @file
 /// ESP-IDF forwarders of the Wi-Fi station seam. Each method is a short run
 /// of ESP-IDF calls; no event handler is registered.
@@ -71,7 +71,7 @@ EspResult<void> startRadio()
 /// Sets how the station looks for a node in a mesh network: every channel,
 /// the strongest node, a floor for the signal, and 802.11k, 802.11v and MBO.
 /// The last three act only when the sdkconfig enables them in the driver.
-// uses-cert: stamp GOLD 3D05-C2C7-D0B2-C165
+// uses-cert: stamp GOLD AA5F-8B1E-0FB9-DA8E
 void applyJoinSettings(wifi_sta_config_t& sta)
 {
     const boot::StaJoinSettings& settings = boot::kStaJoinSettings;
@@ -79,7 +79,8 @@ void applyJoinSettings(wifi_sta_config_t& sta)
                                                : WIFI_FAST_SCAN;
     sta.sort_method = settings.sortBySignal ? WIFI_CONNECT_AP_BY_SIGNAL
                                             : WIFI_CONNECT_AP_BY_SECURITY;
-    sta.threshold.rssi = settings.minRssiDbm;
+    sta.threshold.rssi =
+        static_cast<std::int8_t>(settings.minRssiDbm.value());
     sta.rm_enabled = settings.radioMeasurements ? 1 : 0;
     sta.btm_enabled = settings.transitionManagement ? 1 : 0;
     sta.mbo_enabled = settings.multiBandOperation ? 1 : 0;

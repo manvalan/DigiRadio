@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5541-4C7B-7F4B-5DC7
+// uses-cert: stamp-file GOLD 049A-9238-2B3D-798C
 /// @file
 /// ESP-IDF forwarders of the roaming seam. Each function is a short run of
 /// ESP-IDF calls; no event handler is registered.
@@ -33,10 +33,11 @@ boot::Bssid addressOf(const std::uint8_t (&raw)[kIdfBssidBytes])
 }
 
 /// The node of the core that describes a record of ESP-IDF.
-// uses-cert: stamp GOLD C445-FF2D-D0E5-96AA
+// uses-cert: stamp GOLD E5BA-7ACE-03F6-E9E9
 boot::ApCandidate candidateOf(const wifi_ap_record_t& record)
 {
-    return boot::ApCandidate{addressOf(record.bssid), record.rssi,
+    return boot::ApCandidate{addressOf(record.bssid),
+                             core::Level<core::dBm>{record.rssi},
                              record.primary};
 }
 
@@ -61,15 +62,15 @@ EspResult<std::vector<boot::ApCandidate>> collectScan()
 }  // namespace
 
 // The node the station is joined to, from the record of the join.
-// uses-cert: stamp GOLD F4F5-879E-1AF0-F979
+// uses-cert: stamp GOLD 7816-F4DA-DD3F-861C
 std::optional<boot::LinkInfo> IdfRoamingApi::linkInfo() const
 {
     wifi_ap_record_t record{};
     if (esp_wifi_sta_get_ap_info(&record) != kEspOk) {
         return std::nullopt;
     }
-    return boot::LinkInfo{record.rssi, addressOf(record.bssid),
-                          record.primary};
+    return boot::LinkInfo{core::Level<core::dBm>{record.rssi},
+                          addressOf(record.bssid), record.primary};
 }
 
 // A blocking scan of every channel for the name of the joined network.

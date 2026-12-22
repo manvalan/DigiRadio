@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 28FC-6B4A-F3FA-095F
+// uses-cert: stamp-file GOLD 40E8-6E80-6D3C-6F1B
 /// @file
 /// The answers the station endpoints share. To a change of the saved
 /// stations that the store refused:
@@ -12,14 +12,14 @@
 ///     NotConfirmed   400  400     400      400    not_confirmed
 ///     NotUnreadable  409  409     409      409    not_unreadable
 ///
-/// To a recall the tuner could not do, always 500, with the legacy reasons:
-/// store_failed for StoreFailed and tune_failed for every other failure.
+/// To a failed recall, always 500, with the legacy reasons: tune_failed for
+/// TuneFailed and store_failed for StoreFailed.
 #pragma once
 
 #include <cstdint>
 #include <optional>
 
-#include "api/port_failure.hpp"
+#include "api/station_recaller.hpp"
 #include "boot/http_types.hpp"
 #include "svc/station_list.hpp"
 #include "svc/station_store_port.hpp"
@@ -43,7 +43,7 @@ enum class StationChange : std::uint8_t {
 [[nodiscard]] std::optional<boot::HttpResponse> stationListStop(
     svc::StationListCondition condition);
 
-/// The answer to a recall the tuner could not do.
-[[nodiscard]] boot::HttpResponse recallFailureResponse(PortFailure failure);
+/// The answer to a failed recall.
+[[nodiscard]] boot::HttpResponse recallFailureResponse(RecallFailure failure);
 
 }  // namespace api

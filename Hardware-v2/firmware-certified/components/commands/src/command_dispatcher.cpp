@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1A96-1A1D-4F95-527D
+// uses-cert: stamp-file GOLD 5C30-516B-8EDE-2693
 /// @file
 /// Dispatch of the commands that need a token.
 #include "commands/command_dispatcher.hpp"
@@ -54,12 +54,15 @@ platform::PlatformStatus CommandDispatcher::handleAnalogAuto(
                                         : power::AutoPreference::Off);
 }
 
-// uses-cert: stamp GOLD DA34-7754-ABB3-DA3A
+// uses-cert: stamp GOLD 77A2-D997-FC23-1AC8
 std::optional<platform::ExplicitCommand> CommandDispatcher::presetToken(
     const power::IAnalogAutoPolicy& policy, PresetReason reason,
     std::uint32_t nowMs) const
 {
-    if (!policy.mayAutoEnable(nowMs)) {
+    const bool allowed = reason == PresetReason::Alarm
+        ? policy.mayAlarmEnable(nowMs)
+        : policy.mayAutoEnable(nowMs);
+    if (!allowed) {
         return std::nullopt;
     }
     const platform::CommandSource source = reason == PresetReason::Alarm

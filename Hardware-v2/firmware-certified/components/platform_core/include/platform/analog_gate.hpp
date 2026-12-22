@@ -1,17 +1,18 @@
-// uses-cert: stamp-file GOLD 02A8-9C27-70E9-EB0D
+// uses-cert: stamp-file GOLD AC81-1757-2EC2-5FE0
 /// @file
 /// Keeps the ESP32 pins wired to the analog domain floating while it is off.
 #pragma once
 
 #include <algorithm>
 #include <array>
-#include <atomic>
 #include <cstddef>
 #include <cstdint>
+#include <mutex>
 #include <span>
 
 #include "platform/board_constants.hpp"
 #include "platform/explicit_command.hpp"
+#include "platform/gate_record.hpp"
 #include "platform/gpio_pin.hpp"
 #include "platform/platform_error.hpp"
 #include "platform/power_rails.hpp"
@@ -46,11 +47,12 @@ static_assert(!containsPin(kAnalogDomainPins, kPinBootButton));
 /// Orders the power switch and the analog pins so that the ESP32 never
 /// powers the unpowered chips through its GPIOs.
 ///
-/// One task at a time may command the gate; any task may call its const
-/// queries meanwhile. The grant of mayUseAnalogPins is withdrawn before the
-/// first pin floats, but a task already between asking and driving a pin is
-/// not waited for.
-// uses-cert: stamp GOLD CE36-79F1-2F16-BBFD
+/// Any task may command the gate: the commands run one at a time, so an OTA
+/// lock or a shutdown never falls inside a power-on. Any task may call the
+/// const queries meanwhile; they do not wait. The grant of mayUseAnalogPins
+/// is withdrawn before the first pin floats, but a task already between
+/// asking and driving a pin is not waited for.
+// uses-cert: stamp GOLD BD13-98A9-606B-B351
 class AnalogGate {
 public:
     /// One pin for each entry of kAnalogDomainPins.
@@ -79,10 +81,14 @@ public:
     [[nodiscard]] PlatformStatus shutDown();
 
     /// The only way to power the analog domain: with a command token, and
-    /// remembering when. While it is already on, does nothing and keeps the
-    /// first time. While locked for an OTA it fails with OtaInProgress and
-    /// leaves the pin alone. On a pin error the domain stays off.
-    [[nodiscard]] PlatformStatus enableAnalog(
+    /// remembering when. From off, every analog pin is floated first: if one
+    /// cannot be, the line is never driven high and that error is returned
+    /// (BadArgument for a null entry). While it is already on, touches no pin
+    /// and keeps the first time. While locked for an OTA it fails with
+    /// OtaInProgress and leaves the pin alone. On a pin error the domain stays
+    /// off.
+    /// A success says whether this call powered the domain on.
+    [[nodiscard]] PlatformResult<PowerChange> enableAnalog(
         const ExplicitCommand& command, std::uint32_t nowMs);
 
     /// Refuses every power-on until unlockAfterOta. Call it before shutting
@@ -113,20 +119,16 @@ public:
     [[nodiscard]] std::uint32_t powerCycles() const noexcept;
 
 private:
-    /// Bookkeeping of a power-on that succeeded: newCycles is 1 when the
-    /// domain was off before, 0 when it was already on.
-    void notePoweredOn(std::uint32_t newCycles) noexcept;
+    /// Floats every analog pin before a power-on from off, then asks the
+    /// switch. An already powered domain keeps its pins.
+    [[nodiscard]] PlatformResult<PowerChange> raise(
+        const ExplicitCommand& command, std::uint32_t nowMs);
 
     PowerRails& rails_;
     AnalogPins analogPins_;
-    /// True while an OTA forbids power-on.
-    std::atomic<bool> otaLocked_{false};
-    /// True when an OTA found the domain on, until it is powered again.
-    std::atomic<bool> cutByOta_{false};
-    /// Off-to-on transitions since boot.
-    std::atomic<std::uint32_t> powerCycles_{0};
-    /// True from the floating of the pins until the next power-on command.
-    std::atomic<bool> pinsWithdrawn_{false};
+    GateRecord record_;
+    /// Held by every command, so that only one writes the pins at a time.
+    std::mutex writer_;
 };
 
 }  // namespace platform

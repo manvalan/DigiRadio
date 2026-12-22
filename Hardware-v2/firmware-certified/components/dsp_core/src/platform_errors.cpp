@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2A28-E157-D55D-86D8
+// uses-cert: stamp-file GOLD 4C4E-C3C4-1AF8-66DD
 /// @file
 /// Translation of the board driver errors into the DSP causes.
 
@@ -6,7 +6,7 @@
 
 namespace dsp {
 
-// uses-cert: stamp GOLD 92BD-062F-F83C-77BF
+// uses-cert: stamp GOLD D675-0F6C-8064-EF16
 DspError toDspError(platform::PlatformError error) noexcept
 {
     if (error == platform::PlatformError::Timeout) {
@@ -15,6 +15,8 @@ DspError toDspError(platform::PlatformError error) noexcept
     if (error == platform::PlatformError::NotPowered) {
         return DspError::NotPowered;
     }
+    // WriteProtected belongs to the flash drivers and cannot reach the DSP
+    // bus; like any other unexpected bus failure it counts as Spi.
     return DspError::Spi;
 }
 

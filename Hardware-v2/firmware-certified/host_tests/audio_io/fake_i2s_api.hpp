@@ -1,10 +1,8 @@
-// uses-cert: stamp-file GOLD 9E73-750B-963A-733D
+// uses-cert: stamp-file GOLD 74CB-25A0-ABEF-DD57
 /// @file
 /// Test doubles of the I2S driver and of the start conditions.
 #pragma once
 
-#include <cstddef>
-#include <cstdint>
 #include <functional>
 #include <optional>
 #include <span>
@@ -13,11 +11,13 @@
 
 #include "aio/i2s_api.hpp"
 #include "aio/i2s_preconditions.hpp"
+#include "aio/pcm_frame.hpp"
+#include "core/quantity.hpp"
 
 namespace aio_test {
 
 /// I2S driver fake: it logs the calls and returns what the test scripted.
-// uses-cert: stamp GOLD B94B-A536-88AC-86A0
+// uses-cert: stamp GOLD 5998-6A61-4B2F-5535
 class FakeI2sApi final : public aio::II2sApi {
 public:
     /// Names of the calls, oldest first.
@@ -29,9 +29,9 @@ public:
     /// Hook that runs inside close.
     std::function<void()> onClose;
     /// Timeout of the last transfer.
-    std::uint32_t lastTimeoutMs = 0;
-    /// Samples that a transfer reports as moved.
-    std::size_t transferred = 0;
+    core::Delay<core::ms> lastTimeout{0};
+    /// Frames that a transfer reports as moved.
+    aio::FrameCount transferred{0};
 
     /// Records the configuration, or fails as scripted.
     // uses-cert: stamp GOLD BF6A-E3B1-1D38-1A61
@@ -57,35 +57,35 @@ public:
     }
 
     /// Records the timeout and answers as scripted.
-    // uses-cert: stamp GOLD E229-B9E4-2C2F-B057
-    [[nodiscard]] aio::I2sResult<std::size_t> write(
-        std::span<const std::int32_t>, std::uint32_t timeoutMs) override
+    // uses-cert: stamp GOLD ADCF-90C4-39E5-7C5B
+    [[nodiscard]] aio::I2sResult<aio::FrameCount> write(
+        std::span<const aio::PcmFrame>, core::Delay<core::ms> timeout) override
     {
-        record("write", timeoutMs);
+        record("write", timeout);
         return answer();
     }
 
     /// Records the timeout and answers as scripted.
-    // uses-cert: stamp GOLD DCC3-C685-A059-F0FC
-    [[nodiscard]] aio::I2sResult<std::size_t> read(
-        std::span<std::int32_t>, std::uint32_t timeoutMs) override
+    // uses-cert: stamp GOLD 34E8-F0FE-432F-F1A6
+    [[nodiscard]] aio::I2sResult<aio::FrameCount> read(
+        std::span<aio::PcmFrame>, core::Delay<core::ms> timeout) override
     {
-        record("read", timeoutMs);
+        record("read", timeout);
         return answer();
     }
 
 private:
     /// Logs one transfer.
-    // uses-cert: stamp GOLD 0FF3-F036-894E-B9AD
-    void record(const std::string& name, std::uint32_t timeoutMs)
+    // uses-cert: stamp GOLD 674B-0798-396B-66C7
+    void record(const std::string& name, core::Delay<core::ms> timeout)
     {
         calls.push_back(name);
-        lastTimeoutMs = timeoutMs;
+        lastTimeout = timeout;
     }
 
     /// Outcome of a transfer as scripted.
-    // uses-cert: stamp GOLD 4AD9-11AA-E873-69C0
-    [[nodiscard]] aio::I2sResult<std::size_t> answer() const
+    // uses-cert: stamp GOLD 77D3-C018-4CBA-3758
+    [[nodiscard]] aio::I2sResult<aio::FrameCount> answer() const
     {
         if (failure) {
             return std::unexpected(*failure);
