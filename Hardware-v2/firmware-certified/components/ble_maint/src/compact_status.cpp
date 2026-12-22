@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0951-BCD1-65A2-19DF
+// uses-cert: stamp-file GOLD 69AA-3197-C24B-46B8
 /// @file
 /// Members of the compact status, and the length of the longest one.
 
@@ -190,7 +190,7 @@ void addIdentity(boot::JsonObjectBuilder& json,
 }
 
 /// Writes the Wi-Fi state, the signal and the state of the BLE.
-// uses-cert: stamp GOLD 863C-97E0-720D-E145
+// uses-cert: stamp GOLD 92D0-4BE2-7A42-E931
 void addLinks(boot::JsonObjectBuilder& json, const boot::HealthReport& report)
 {
     json.addText(kBleStatusWifiKey, report.snapshot.wifiConnected
@@ -198,7 +198,7 @@ void addLinks(boot::JsonObjectBuilder& json, const boot::HealthReport& report)
                                         : kBleStatusWifiOff);
     const auto& link = report.radio.link;
     json.addLiteral(kBleStatusRssiKey,
-                    link ? std::to_string(link->rssi)
+                    link ? std::to_string(link->rssi.value())
                          : std::string(boot::kJsonNull));
     json.addText(kBleStatusBleKey, nameOf(kBleNames, report.radio.ble));
 }
