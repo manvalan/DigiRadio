@@ -788,13 +788,47 @@ void putBack(Bt1058At& at, const char* cmd, const char* key, const std::string& 
 
 /** Puts name and every setting the module has back, drops the ESP32
  *  pairing; true once the module reads back exactly the values given. */
-[[nodiscard]] bool restore(Bt1058At& at, const BtSettings& was, const std::string& espMac)
+/** Index of mac in an AT+PLIST answer ("+PLIST=1,320,08F0B67B823E,name"
+ *  on V2.1.2), or "" when it is not listed. */
+[[nodiscard]] std::string plistIndex(const std::string& list, const std::string& mac)
 {
-    (void)at.command("AT+PLIST=" + espMac);
-    const std::string list = at.collect("AT+PLIST", "+PLIST=E", kAnswerMs * 2);
-    at.note(list.find(espMac) == std::string::npos
-                ? "abbinamento con l'ESP32 tolto dal BT1058 (AT+PLIST)\n"
-                : "ATTENZIONE: l'ESP32 resta nella lista abbinamenti del BT1058\n");
+    const auto at = list.find(mac);
+    if (at == std::string::npos) {
+        return {};
+    }
+    const auto line = list.rfind("+PLIST=", at);
+    if (line == std::string::npos) {
+        return {};
+    }
+    const auto from = line + std::strlen("+PLIST=");
+    return list.substr(from, list.find(',', from) - from);
+}
+
+/** Drops mac from the module's pairing list, checked by reading the list
+ *  back. Board 3 (22/12): AT+PLIST=<mac> sent while the speaker was still
+ *  connected answered OK and left it listed, so the links go down first
+ *  (AT+DSCA), then the MAC form, then the index form of the AT manual. */
+[[nodiscard]] bool unpair(Bt1058At& at, const std::string& mac)
+{
+    (void)at.command("AT+DSCA", kAnswerMs);
+    (void)at.waitFor({"+A2DPSTAT=1"}, kAnswerMs * 2);
+    std::string arg = mac;
+    for (int i = 0; i < 2 && !arg.empty(); ++i) {
+        (void)at.command("AT+PLIST=" + arg);
+        const std::string list = at.collect("AT+PLIST", "+PLIST=E", kAnswerMs * 2);
+        arg = plistIndex(list, mac);
+        if (arg.empty()) {
+            return true;
+        }
+    }
+    return false;
+}
+
+[[nodiscard]] bool restore(Bt1058At& at, const BtSettings& was, const std::string& peerMac)
+{
+    // "000000000000": the phone test keeps the phone paired on purpose.
+    const bool keep = peerMac == "000000000000";
+    bool unpaired = keep || unpair(at, peerMac);
     if (!readsBack(at, was)) {
         // Role first (MODCFG or PROFILE): AUXCFG is refused while the
         // module is a sink (board 1, 22/12).
@@ -812,6 +846,13 @@ void putBack(Bt1058At& at, const char* cmd, const char* key, const std::string& 
     // (Bt1035At.cpp:154). Feasycom keeps AT+NAME across reboots.
     if (!was.name.empty() && at.query("AT+NAME", "NAME") != was.name) {
         (void)at.command("AT+NAME=" + was.name + ",0");
+    }
+    // After the reboot nothing is connected: one more try if needed.
+    unpaired = unpaired || unpair(at, peerMac);
+    if (!keep) {
+        at.note(unpaired ? "abbinamento con " + peerMac + " tolto dal BT1058 (lista riletta)\n"
+                         : "ATTENZIONE: " + peerMac
+                               + " resta nella lista abbinamenti del BT1058\n");
     }
     const bool ok = readsBack(at, was);
     at.note(ok ? "impostazioni e nome BT1058 come all'inizio (riletti)\n"
