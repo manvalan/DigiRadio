@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D9F2-9FF9-313C-8275
+// uses-cert: stamp-file GOLD 68CB-7161-3E8F-DB9F
 /// @file
 /// Host tests of the calibration port over a fake radio queue.
 
@@ -7,6 +7,7 @@
 #include <optional>
 #include <variant>
 
+#include "../radio_core/service_fakes.hpp"
 #include "calibration_adapter_values.hpp"
 #include "radio_api/calibration_control_adapter.hpp"
 
@@ -60,11 +61,12 @@ public:
 };
 
 /// The adapter over the fakes.
-// uses-cert: stamp GOLD 49A3-0BE8-47D6-12DC
+// uses-cert: stamp GOLD 9070-19F0-A896-3DA2
 struct Rig {
     ScriptedQueue queue;
     StillClock clock;
-    radio_api::CalibrationControlAdapter adapter{queue, clock};
+    radio_test::FakeAnalog analog;
+    radio_api::CalibrationControlAdapter adapter{queue, clock, analog};
 
     /// A measure of one station in band.
     // uses-cert: stamp GOLD F025-A498-A564-0C3B
@@ -74,11 +76,25 @@ struct Rig {
             {kInBand, std::nullopt, api::InterruptChoice::Keep});
     }
 
-    /// A change that keeps everything.
-    // uses-cert: stamp GOLD 885A-F091-FCCB-23BB
+    /// Measures the proposal and leaves the report as the next answer.
+    // uses-cert: stamp GOLD 4862-3A4A-976B-F31C
+    void propose()
+    {
+        queue.answer = radio_api_test::kProposal;
+        EXPECT_TRUE(measure().has_value());
+        queue.answer = radio_api_test::kReport;
+    }
+
+    /// The change that confirms the proposal.
+    // uses-cert: stamp GOLD 3F92-4C70-FA97-860B
     [[nodiscard]] std::expected<api::CrystalAppliedView, Failure> apply()
     {
-        return adapter.applyCrystal({});
+        return adapter.applyCrystal(
+            {api::CrystalBiasSetting::make(radio_api_test::kBiasSetting)
+                 .value(),
+             radio_api_test::kAccepted,
+             api::CrystalTrimSetting::make(radio_api_test::kTrimSetting)
+                 .value()});
     }
 };
 
@@ -97,11 +113,11 @@ TEST(CalibrationAdapter, MapsAProposalWithinTheMeasureBudget)
     EXPECT_EQ(rig.queue.deadline, radio_api_test::kMeasureDeadline);
 }
 
-// uses-cert: stamp GOLD A459-D7C8-7A4D-9A98
+// uses-cert: stamp GOLD BBA5-AD51-2260-5802
 TEST(CalibrationAdapter, MapsAReportWithinTheApplyBudget)
 {
     Rig rig;
-    rig.queue.answer = radio_api_test::kReport;
+    rig.propose();
     const auto view = rig.apply();
     ASSERT_TRUE(view.has_value());
     EXPECT_EQ(view->persisted, api::PersistedView::NotPersisted);
@@ -109,16 +125,12 @@ TEST(CalibrationAdapter, MapsAReportWithinTheApplyBudget)
     EXPECT_EQ(rig.queue.deadline, radio_api_test::kApplyDeadline);
 }
 
-// uses-cert: stamp GOLD 629D-E73A-5E80-3101
+// uses-cert: stamp GOLD 8E3D-276D-2A5C-91D2
 TEST(CalibrationAdapter, SendsTheValuesOfTheChange)
 {
     Rig rig;
-    rig.queue.answer = radio_api_test::kReport;
-    const api::CrystalChange change{
-        api::CrystalBiasSetting::make(radio_api_test::kBiasSetting).value(),
-        radio_api_test::kAccepted,
-        api::CrystalTrimSetting::make(radio_api_test::kTrimSetting).value()};
-    ASSERT_TRUE(rig.adapter.applyCrystal(change).has_value());
+    rig.propose();
+    ASSERT_TRUE(rig.apply().has_value());
     const auto& sent = std::get<radio::command::ApplyCrystal>(
         std::get<radio::command::Calibration>(*rig.queue.got));
     EXPECT_EQ(sent.bias->value(), radio_api_test::kBiasSetting);
@@ -140,13 +152,14 @@ TEST(CalibrationAdapter, RefusesValuesOutsideTheRadioWithoutAsking)
     EXPECT_FALSE(rig.queue.got.has_value());
 }
 
-// uses-cert: stamp GOLD D384-C70A-277E-250A
+// uses-cert: stamp GOLD 26D7-C84E-93B7-47C8
 TEST(CalibrationAdapter, TellsTheErrorOfTheRadio)
 {
     Rig rig;
     rig.queue.answer =
         std::unexpected(radio::XtalError::StationsDisagree);
     EXPECT_EQ(rig.measure().error(), Failure::StationsDisagree);
+    rig.propose();
     rig.queue.answer = std::unexpected(radio::XtalError::AnalogOff);
     EXPECT_EQ(rig.apply().error(), Failure::AnalogOff);
 }

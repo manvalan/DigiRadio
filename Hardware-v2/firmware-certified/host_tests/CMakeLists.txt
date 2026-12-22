@@ -1594,7 +1594,8 @@ add_library(radio_api
   ../components/radio_api/src/tuner_control_adapter.cpp
   ../components/radio_api/src/xtal_diag.cpp
   ../components/radio_api/src/calibration_map.cpp
-  ../components/radio_api/src/calibration_control_adapter.cpp)
+  ../components/radio_api/src/calibration_control_adapter.cpp
+  ../components/radio_api/src/crystal_proposal_memory.cpp)
 target_include_directories(radio_api PUBLIC
   ../components/radio_api/include)
 target_link_libraries(radio_api PUBLIC radio_core net_api)
@@ -1838,6 +1839,13 @@ target_link_libraries(calibration_control_adapter_tests
   PRIVATE radio_api GTest::gtest_main)
 add_test(NAME calibration_control_adapter_tests
   COMMAND calibration_control_adapter_tests)
+add_executable(calibration_confirmation_tests
+  radio_api/calibration_confirmation_tests.cpp)
+target_include_directories(calibration_confirmation_tests PRIVATE radio_core)
+target_link_libraries(calibration_confirmation_tests
+  PRIVATE radio_api GTest::gtest_main)
+add_test(NAME calibration_confirmation_tests
+  COMMAND calibration_confirmation_tests)
 
 add_executable(bt_health_section_tests boot_core/bt_health_section_tests.cpp)
 target_link_libraries(bt_health_section_tests PRIVATE net_api

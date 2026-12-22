@@ -4,5 +4,6 @@ idf_component_register(
          "src/tuner_control_adapter.cpp"
          "src/xtal_diag.cpp"
          "src/calibration_map.cpp" "src/calibration_control_adapter.cpp"
+         "src/crystal_proposal_memory.cpp"
     INCLUDE_DIRS "include"
     REQUIRES radio_core net_api)

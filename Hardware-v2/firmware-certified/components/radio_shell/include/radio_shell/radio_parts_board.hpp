@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B876-6AA3-4BE5-0628
+// uses-cert: stamp-file GOLD 00B1-4239-F5AD-6D4F
 /// @file
 /// The groups a RadioStack is made of.
 #pragma once
@@ -148,11 +148,11 @@ struct RadioChip {
 };
 
 /// What the other tasks reach the radio through, and its own loop.
-// uses-cert: stamp GOLD 31D1-561D-8347-764A
+// uses-cert: stamp GOLD FD5E-C0DA-9389-A82E
 struct RadioFront {
     /// Over the service.
     RadioFront(radio::RadioService& service, RadioPace& pace,
-               IRadioSignals& signals);
+               IRadioSignals& signals, const radio::IAnalogState& analog);
 
     /// Published DAB services.
     radio::ServiceListBox lists;
