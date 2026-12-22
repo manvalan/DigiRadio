@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 62D1-61BB-1C7F-C576
+// uses-cert: stamp-file GOLD 6F0E-8D68-6B92-DEA3
 /// @file
 /// Paths of the application API and the size of its route table.
 #pragma once
@@ -61,7 +61,10 @@ constexpr char kDspEepromPath[] = "/api/dsp/eeprom";
 /// Reading and comparing the EEPROM of the DSP.
 constexpr char kDspEepromReadPath[] = "/api/dsp/eeprom/read";
 
+/// Service following, read and set.
+constexpr char kTunerFollowPath[] = "/api/tuner/af";
+
 /// Rows of the route table.
-constexpr std::size_t kApiRouteCount = 20;
+constexpr std::size_t kApiRouteCount = 22;
 
 }  // namespace api

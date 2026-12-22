@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5B7D-9C31-6426-AE1E
+// uses-cert: stamp-file GOLD D70C-3F53-9878-11FC
 /// @file
 /// The sweep of the Band III.
 
@@ -19,10 +19,10 @@ bool isLost(const RadioStatus& status) noexcept
 }
 
 /// Whether the tuned channel carries an ensemble worth reading.
-// uses-cert: stamp GOLD 8F06-0B0C-E6AB-F9EC
+// uses-cert: stamp GOLD 2F71-80DB-448F-69F6
 bool isReceived(const std::optional<DabSignal>& signal) noexcept
 {
-    return signal && signal->lock.valid &&
+    return signal && signal->lock.validity == SignalValidity::Valid &&
            signal->fic.quality.value() >= kScanMinFicPercent;
 }
 

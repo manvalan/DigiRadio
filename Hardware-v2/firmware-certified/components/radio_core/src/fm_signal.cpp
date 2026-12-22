@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7062-0555-AB85-4B0F
+// uses-cert: stamp-file GOLD 5B6A-D7C3-8C98-AF09
 /// @file
 /// Reading of the FM_RSQ_STATUS reply.
 
@@ -41,18 +41,26 @@ core::Frequency<core::kHz> readFrequency(
         (low | (high << kBitsPerByte)) * kFmChipUnitKhz)};
 }
 
+/// The VALID flag.
+// uses-cert: stamp GOLD C4C0-C430-0A83-C027
+SignalValidity validityOf(std::uint8_t flags) noexcept
+{
+    return (flags & kFmRsqValidBit) != 0 ? SignalValidity::Valid
+                                         : SignalValidity::Invalid;
+}
+
 /// Fields of a payload of at least kFmRsqMinPayload bytes.
-// uses-cert: stamp GOLD 28B6-9166-9079-260B
+// uses-cert: stamp GOLD CB91-9056-6570-1FDC
 FmSignal readFields(std::span<const std::uint8_t> payload) noexcept
 {
     const std::uint8_t flags = payload[kFmRsqFlagsAt];
     const int offset = signedByte(payload[kFmRsqFreqOffAt]);
     return FmSignal{
-        .rssiDbuv = signedByte(payload[kFmRsqRssiAt]),
+        .rssi = {signedByte(payload[kFmRsqRssiAt])},
         .snr = core::Level<core::dB>{signedByte(payload[kFmRsqSnrAt])},
         .multipath = readMultipath(payload),
         .freqOffset = core::Deviation<core::ppm>(offset * kFmFreqOffPpm),
-        .valid = (flags & kFmRsqValidBit) != 0,
+        .validity = validityOf(flags),
         .afcRail = (flags & kFmRsqAfcRailBit) != 0,
         .frequency = readFrequency(payload)};
 }
