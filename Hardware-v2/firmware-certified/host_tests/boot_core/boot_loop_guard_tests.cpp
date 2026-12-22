@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B01F-5388-ED25-1FBC
+// uses-cert: stamp-file GOLD E306-549B-476F-75C2
 /// @file
 /// Host tests of the boot loop guard that counts abnormal resets in a row.
 
@@ -41,11 +41,11 @@ void repeatBoots(fakes::FakeResetHistory& history, boot::ResetKind kind,
 }
 
 /// Runs a boot that reaches the stability point and confirms itself.
-// uses-cert: stamp GOLD B55E-EDF7-8425-E37D
+// uses-cert: stamp GOLD 78D0-6905-C1A1-3DF7
 void stableBoot(fakes::FakeResetHistory& history)
 {
     boot::BootLoopGuard guard(history, boot::kMaxAbnormalResets);
-    guard.onStable();
+    static_cast<void>(guard.onStable());
 }
 
 }  // namespace
@@ -168,15 +168,31 @@ TEST_F(BootLoopGuardTest, SuccessfulWriteIsReportedAsNoError)
     EXPECT_TRUE(guard.historyError().has_value());
 }
 
-// uses-cert: stamp GOLD 163C-2A61-0823-2C6C
-TEST_F(BootLoopGuardTest, FailedClearOnStableBootIsReported)
+/// A clear that the storage refuses is returned to be tried again, and is
+/// not a failure of the history of this boot.
+// uses-cert: stamp GOLD E473-D391-D2F5-0CF3
+TEST_F(BootLoopGuardTest, FailedClearOnStableBootIsReturnedNotKept)
 {
     repeatBoots(history_, boot::ResetKind::Panic, 1);
     history_.failWrites();
     boot::BootLoopGuard guard(history_, boot::kMaxAbnormalResets);
-    guard.onStable();
-    ASSERT_FALSE(guard.historyError().has_value());
-    EXPECT_EQ(guard.historyError().error(), boot::HistoryError::WriteFailed);
+    const auto cleared = guard.onStable();
+    ASSERT_FALSE(cleared.has_value());
+    EXPECT_EQ(cleared.error(), boot::HistoryError::WriteFailed);
+    EXPECT_TRUE(guard.historyError().has_value());
+    EXPECT_EQ(history_.abnormalCount().value(), 1);
+}
+
+/// A counter that cannot be read at the stable uptime is returned as well.
+// uses-cert: stamp GOLD DCE6-09CD-E2E7-D16F
+TEST_F(BootLoopGuardTest, UnreadableCounterOnStableBootIsReturned)
+{
+    history_.failReads();
+    boot::BootLoopGuard guard(history_, boot::kMaxAbnormalResets);
+    const auto cleared = guard.onStable();
+    ASSERT_FALSE(cleared.has_value());
+    EXPECT_EQ(cleared.error(), boot::HistoryError::ReadFailed);
+    EXPECT_TRUE(guard.historyError().has_value());
 }
 
 /// Three presses of the RESET button in a row never send the device to the

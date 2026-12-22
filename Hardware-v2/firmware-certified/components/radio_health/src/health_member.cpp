@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D509-ED91-29D2-65B9
+// uses-cert: stamp-file GOLD 5F87-61E2-25AE-E792
 /// @file
 /// Fields of the "radio" object, in the order the card shows them.
 
@@ -42,10 +42,10 @@ void addSigned(boot::JsonObjectBuilder& json, std::string_view name,
 }
 
 /// Writes the FM measure.
-// uses-cert: stamp GOLD D164-7A48-D141-AE40
+// uses-cert: stamp GOLD 1457-7DED-D22D-EDA2
 void addFm(boot::JsonObjectBuilder& json, const radio::FmSignal& fm)
 {
-    addSigned(json, kRssiField, fm.rssiDbuv);
+    addSigned(json, kRssiField, fm.rssi.dbuv);
     addSigned(json, kSnrField,
               static_cast<std::int8_t>(fm.snr.value()));
     json.addNumber(kFreqKhzField,
@@ -63,10 +63,10 @@ void addChannel(boot::JsonObjectBuilder& json, const radio::DabLock& lock)
 }
 
 /// Writes the DAB measure.
-// uses-cert: stamp GOLD 6B35-265A-A1CA-E178
+// uses-cert: stamp GOLD 3482-6DAE-86C4-027C
 void addDab(boot::JsonObjectBuilder& json, const radio::DabSignal& dab)
 {
-    addSigned(json, kRssiField, dab.levels.rssi);
+    addSigned(json, kRssiField, dab.levels.rssi.dbuv);
     addSigned(json, kSnrField,
               static_cast<std::int8_t>(dab.levels.snr.value()));
     json.addNumber(kCnrField,

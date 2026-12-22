@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 12C0-1137-CA6F-5673
+// uses-cert: stamp-file GOLD 220B-41BD-E3EA-AB8D
 /// @file
 /// Numbers of the DAB side of the Si4684 (AN649) and the Band III plan.
 /// Nothing else in the DAB code holds a number.
@@ -44,9 +44,18 @@ constexpr std::uint8_t kOpDabGetEventStatus = 0xB3;
 constexpr std::uint8_t kDabEventAckArg = 0x01;
 constexpr std::size_t kEventFlagsAt = 0;
 constexpr std::uint8_t kEventServiceListBit = 0x01;
+/// The six event bits the chip defines in RESP4.
+constexpr std::uint8_t kEventKnownBits = 0x3F;
 constexpr std::size_t kEventPayloadBytes = kEventFlagsAt + 1;
 
 constexpr std::uint8_t kOpGetDigitalServiceList = 0x80;
+
+/// DAB_GET_ENSEMBLE_INFO (AN649, command 0xB4): EID in RESP4-5, the label
+/// of sixteen characters in RESP6-21.
+constexpr std::uint8_t kOpDabGetEnsembleInfo = 0xB4;
+constexpr std::size_t kEnsembleIdAt = 0;
+constexpr std::size_t kEnsembleLabelAt = 2;
+constexpr std::size_t kEnsemblePayloadBytes = kEnsembleLabelAt + 16;
 
 constexpr std::uint8_t kOpStartDigitalService = 0x81;
 constexpr std::uint8_t kOpStopDigitalService = 0x82;

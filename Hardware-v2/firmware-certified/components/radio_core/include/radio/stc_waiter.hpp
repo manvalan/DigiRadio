@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD ECBC-3570-6503-6BA3
+// uses-cert: stamp-file GOLD 316C-C196-817A-505C
 /// @file
 /// Wait for the tune-complete flag (STCINT) of the Si4684.
 #pragma once
@@ -12,7 +12,10 @@
 namespace radio {
 
 /// Polls STATUS0 until the last tune has finished. INTB is not used.
-// uses-cert: stamp GOLD 6286-717F-290F-8148
+/// Where a tune in two steps stands.
+enum class TuneProgress : std::uint8_t { Pending, Done };
+
+// uses-cert: stamp GOLD DD54-0255-4502-1338
 class StcWaiter {
 public:
     /// The references must outlive the waiter.
@@ -24,9 +27,14 @@ public:
     /// no poll starts after that limit. ChipMute or Bus from a read.
     [[nodiscard]] RadioStatus wait(core::Delay<core::ms> timeout);
 
+    /// The clock the wait is timed on.
+    [[nodiscard]] const core::IMonotonicClock& clock() const noexcept;
+
+    /// One look at STCINT, without waiting.
+    [[nodiscard]] RadioResult<TuneProgress> poll();
+
 private:
     /// Reads STATUS0 once; true when STCINT is set.
-    [[nodiscard]] RadioResult<bool> pollOnce();
 
     SiTransport& transport_;
     const core::IMonotonicClock& clock_;

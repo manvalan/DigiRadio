@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F213-AA26-249B-0894
+// uses-cert: stamp-file GOLD 1A62-FC57-1446-28C0
 /// @file
 /// Host tests of the board health source: every field of the report comes
 /// from its live or recorded source, and a read changes nothing.
@@ -244,11 +244,11 @@ TEST_F(BoardHealthFixture, OtherStateIsNotConfirmed)
 
 /// The guard's stable mark does not confirm the image: only the Valid state
 /// does, so a stable mark alone leaves the report unconfirmed.
-// uses-cert: stamp GOLD F9B4-F5FB-55DC-4CB0
+// uses-cert: stamp GOLD 9E62-4442-3EBA-E1CA
 TEST_F(BoardHealthFixture, StableMarkAloneDoesNotConfirm)
 {
     image_.setState(boot::BootImageState::PendingVerify);
-    records_.guard.onStable();
+    static_cast<void>(records_.guard.onStable());
     EXPECT_FALSE(report().confirmed);
 }
 

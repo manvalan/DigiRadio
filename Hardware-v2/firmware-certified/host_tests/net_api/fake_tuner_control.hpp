@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6865-25A6-1101-8667
+// uses-cert: stamp-file GOLD 4D11-FA24-9664-DB2C
 /// @file
 /// Tuner port that records the calls and answers what the test scripted.
 #pragma once
@@ -12,7 +12,7 @@
 namespace api_test {
 
 /// What the tuner port was asked: how often, and with what.
-// uses-cert: stamp GOLD D316-185B-4CE0-7279
+// uses-cert: stamp GOLD 8B03-A5B8-5E7F-1014
 struct TunerCalls {
     /// Number of calls of the queries.
     std::size_t reads = 0;
@@ -24,6 +24,8 @@ struct TunerCalls {
     std::optional<api::PlayRequest> play;
     /// Last seek direction.
     std::optional<api::SeekDirection> seek;
+    /// Deadline of the last seek.
+    core::Delay<core::ms> seekDeadline{0};
 
     /// Notes one query.
     // uses-cert: stamp GOLD 337C-2B11-C806-4E21
@@ -46,17 +48,18 @@ struct TunerCalls {
     }
 
     /// Notes a seek command.
-    // uses-cert: stamp GOLD C516-3C46-F7CC-D2D7
-    void note(api::SeekDirection direction)
+    // uses-cert: stamp GOLD AF60-069E-F06C-92A0
+    void note(api::SeekDirection direction, core::Delay<core::ms> deadline)
     {
         ++mutations;
         seek = direction;
+        seekDeadline = deadline;
     }
 };
 
 /// A tuner that counts reads and mutations; with a failure set, every call
 /// answers it.
-// uses-cert: stamp GOLD 7FD8-DFB9-3952-6332
+// uses-cert: stamp GOLD 446E-2808-276E-4DE0
 class FakeTunerControl final : public api::ITunerControl {
 public:
     /// Failure every call answers, when set.
@@ -66,7 +69,7 @@ public:
     /// State answered by status and tune.
     api::TunerStatusView view;
     /// Frequency answered by seek.
-    std::uint32_t soughtKhz = 0;
+    core::Frequency<core::kHz> sought{0};
     /// Programmes answered by services.
     std::vector<api::DabServiceView> list;
     /// The calls made so far; queries are noted too.
@@ -103,12 +106,13 @@ public:
     }
 
     /// Records the direction.
-    // uses-cert: stamp GOLD EB2A-8A44-C973-9E1B
-    [[nodiscard]] std::expected<std::uint32_t, api::PortFailure> seek(
-        api::SeekDirection direction) override
+    [[nodiscard]] std::expected<core::Frequency<core::kHz>, api::PortFailure>
+    // uses-cert: stamp GOLD 0E0A-B8F3-DD2A-CB61
+    seek(api::SeekDirection direction,
+         core::Delay<core::ms> deadline) override
     {
-        calls.note(direction);
-        return answer(soughtKhz);
+        calls.note(direction, deadline);
+        return answer(sought);
     }
 
     /// The scripted programmes.

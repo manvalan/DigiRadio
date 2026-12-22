@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BE23-ECE6-4E64-0FDA
+// uses-cert: stamp-file GOLD A067-9386-D175-2C5C
 /// @file
 /// Member names and tokens of the app contract, taken from the legacy
 /// firmware.
@@ -29,6 +29,8 @@ constexpr std::string_view kRtPlus = "rt_plus";
 constexpr std::string_view kTitle = "title";
 constexpr std::string_view kArtist = "artist";
 constexpr std::string_view kPi = "pi";
+constexpr std::string_view kPty = "pty";
+constexpr std::string_view kCtUtc = "ct_utc";
 constexpr std::string_view kAfKhz = "af_khz";
 constexpr std::string_view kFreqIndex = "freq_index";
 constexpr std::string_view kFicQuality = "fic_quality";
@@ -110,6 +112,18 @@ constexpr std::string_view kPercent = "percent";
 constexpr std::string_view kChargerStatus = "bq_status";
 constexpr std::string_view kChargerFault = "bq_fault";
 
+/// Members of service following.
+constexpr std::string_view kEnabled = "enabled";
+constexpr std::string_view kHunts = "hunts";
+constexpr std::string_view kSwitches = "switches";
+constexpr std::string_view kLastFromKhz = "last_from_khz";
+constexpr std::string_view kLastToKhz = "last_to_khz";
+constexpr std::string_view kDabHunts = "dab_hunts";
+constexpr std::string_view kDabSwitches = "dab_switches";
+constexpr std::string_view kDabReturnMin = "dab_return_min";
+constexpr std::string_view kOnFmFallback = "on_fm_fallback";
+constexpr std::string_view kDabReturns = "dab_returns";
+
 }  // namespace api::keys
 
 namespace api::tokens {
@@ -159,6 +173,7 @@ constexpr std::string_view kHardwareFailed = "hardware_failed";
 constexpr std::string_view kTunerError = "tuner_error";
 /// Reasons of the other failures.
 constexpr std::string_view kStoreFailed = "store_failed";
+constexpr std::string_view kBusy = "busy";
 constexpr std::string_view kAudioFailed = "audio_failed";
 constexpr std::string_view kNotFound = "not_found";
 constexpr std::string_view kTimeout = "timeout";

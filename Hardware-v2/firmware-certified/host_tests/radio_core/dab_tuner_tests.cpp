@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8A53-F7F9-E57D-6E53
+// uses-cert: stamp-file GOLD 44A2-1DC2-E686-9B7D
 /// @file
 /// Host tests of the DAB tuner: frequency list and tune.
 
@@ -61,7 +61,7 @@ TEST(DabTuner, TuneSendsTheCommandsInOrder)
 }
 
 /// The measure of the tune is what signal() answers.
-// uses-cert: stamp GOLD 1B14-CEF2-5831-4B4B
+// uses-cert: stamp GOLD 5360-8F5A-9558-443F
 TEST(DabTuner, TuneStoresTheSignal)
 {
     DabRig rig;
@@ -69,14 +69,14 @@ TEST(DabTuner, TuneStoresTheSignal)
     ASSERT_TRUE(rig.tuner.tune(lastChannel()).has_value());
     const auto signal = rig.tuner.signal();
     ASSERT_TRUE(signal.has_value());
-    EXPECT_EQ(signal->levels.rssi, radio_test::kRssi);
+    EXPECT_EQ(signal->levels.rssi.dbuv, radio_test::kRssi);
     EXPECT_EQ(signal->fic.quality, radio_test::kFicQuality);
-    EXPECT_TRUE(signal->lock.valid);
+    EXPECT_EQ(signal->lock.validity, radio::SignalValidity::Valid);
     EXPECT_EQ(signal->lock.tunedIndex, radio_test::kTunedIndex);
 }
 
 /// Without FIC quality the measure is not valid.
-// uses-cert: stamp GOLD 4A82-68DE-F410-640C
+// uses-cert: stamp GOLD A965-6A14-67A5-C071
 TEST(DabTuner, NoFicQualityIsNotValid)
 {
     DabRig rig;
@@ -86,7 +86,8 @@ TEST(DabTuner, NoFicQualityIsNotValid)
     rig.chip.spi.addReply(radio_test::kDigradNoSignalReply);
     ASSERT_TRUE(rig.tuner.tune(lastChannel()).has_value());
     ASSERT_TRUE(rig.tuner.signal().has_value());
-    EXPECT_FALSE(rig.tuner.signal()->lock.valid);
+    EXPECT_EQ(rig.tuner.signal()->lock.validity,
+              radio::SignalValidity::Invalid);
 }
 
 /// No STC: Timeout and no measure, not even the one of before.
@@ -156,7 +157,7 @@ TEST(DabTuner, MuteChipIsChipMute)
 }
 
 /// Refresh reads the status again, keeping STC, without tuning.
-// uses-cert: stamp GOLD ECFD-05E4-976B-1407
+// uses-cert: stamp GOLD 75C4-D2D0-5C8B-37AE
 TEST(DabTuner, RefreshReadsTheSignalAgain)
 {
     DabRig rig;
@@ -167,5 +168,5 @@ TEST(DabTuner, RefreshReadsTheSignalAgain)
         radio_test::bytesOf(radio_test::kDigradKeepBytes)};
     EXPECT_EQ(rig.chip.writes(), expected);
     ASSERT_TRUE(rig.tuner.signal().has_value());
-    EXPECT_EQ(rig.tuner.signal()->levels.rssi, radio_test::kRssi);
+    EXPECT_EQ(rig.tuner.signal()->levels.rssi.dbuv, radio_test::kRssi);
 }

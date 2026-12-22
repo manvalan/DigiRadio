@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E1FA-853F-D3EE-0A36
+// uses-cert: stamp-file GOLD E8FC-8131-9F53-12F3
 /// @file
 /// Periodic service of the BT1058.
 
@@ -7,6 +7,7 @@
 #include <array>
 #include <cstddef>
 #include <cstdint>
+#include <optional>
 #include <span>
 #include <string_view>
 
@@ -27,58 +28,91 @@ bool wroteLine(platform::IUart& uart, std::string_view line)
     return written.has_value() && *written == line.size();
 }
 
-/// The instant as the 32-bit millisecond count that the sequencer and the
-/// session take. It wraps; they only subtract one count from another.
-// uses-cert: stamp GOLD EED7-0D78-C4F5-A512
-std::uint32_t wrappingMs(core::Instant<core::ms> now) noexcept
-{
-    return static_cast<std::uint32_t>(now.fromOrigin().value());
-}
-
 }  // namespace
 
-// uses-cert: stamp GOLD 958D-40D1-819E-79D7
+// uses-cert: stamp GOLD F309-57CC-4647-98B7
 Bt1058Service::Bt1058Service(const Bt1058ServiceParts& parts) noexcept
-    : parts_(parts), sequencer_(parts.pins)
+    : parts_(parts), sequencer_(parts.pins), serial_(parts.serial)
 {
 }
 
-// uses-cert: stamp GOLD 8EA9-0F81-82BE-86D9
+// uses-cert: stamp GOLD 8004-608E-0058-FEDB
 void Bt1058Service::tick(core::Instant<core::ms> now)
 {
     if (run_ == Run::Active) {
-        advance(wrappingMs(now));
+        advance(now);
     }
 }
 
-// uses-cert: stamp GOLD 2100-38F9-D6E3-5051
-void Bt1058Service::advance(std::uint32_t nowMs)
+// uses-cert: stamp GOLD 4614-55A3-6007-C084
+void Bt1058Service::advance(core::Instant<core::ms> now)
 {
-    const AnalogState analog = parts_.analog.analog(nowMs);
-    if (analog == AnalogState::On) {
-        readModule(nowMs);
+    // Read before the state: a supply just raised is not yet On.
+    const core::PowerEpoch epoch = parts_.analog.powerEpoch();
+    const AnalogState analog = parts_.analog.analog(now);
+    const bool on = analog == AnalogState::On;
+    if (on && seenOn_ && *seenOn_ != epoch) {
+        // Cut and raised between two ticks: the Off that nobody saw.
+        stepWith(AnalogState::Off, now);
+    }
+    seenOn_ = on ? std::optional(epoch) : std::nullopt;
+    stepWith(analog, now);
+    publish();
+}
+
+// uses-cert: stamp GOLD 6E02-2882-FA00-B307
+void Bt1058Service::stepWith(AnalogState analog, core::Instant<core::ms> now)
+{
+    // Before any byte, and before the pins move.
+    listen(analog, now);
+    sequencer_.tick(now, BtSignals{analog, session_.moduleSignal()});
+    session_.consumeSignal();
+    // Before the tick of the session: in a phase without a module, the
+    // window just asked for is dropped at once.
+    parts_.pairRequest.passTo(session_, now);
+    session_.tick(now, sequencer_.phase());
+    writeNextLine(now);
+}
+
+// uses-cert: stamp GOLD E278-1C96-26FE-E1C6
+void Bt1058Service::shutDown()
+{
+    serial_.follow(AnalogState::Off);
+    parts_.pins.set(BtPin::Reset, BtPinMode::Float);
+    parts_.pins.set(BtPin::SysCtrl, BtPinMode::Float);
+    parts_.status.set(boot::BtStatus::Stopped);
+    parts_.link.set(A2dpState::Unknown, BtPairingState::Closed);
+    run_ = Run::Stopped;
+}
+
+// uses-cert: stamp GOLD 4A43-CD93-C7FF-5F00
+std::uint32_t Bt1058Service::lineFailures() const noexcept
+{
+    return serial_.failures();
+}
+
+// uses-cert: stamp GOLD 5995-38BD-E768-0B3A
+void Bt1058Service::listen(AnalogState analog, core::Instant<core::ms> now)
+{
+    serial_.follow(analog);
+    if (serial_.isConnected()) {
+        readModule(now);
     } else {
         // Half a line of the module that was cut off means nothing.
         lines_ = BtLineAssembler{};
     }
-    sequencer_.tick(nowMs, BtSignals{analog, session_.moduleSignal()});
-    session_.consumeSignal();
-    session_.tick(nowMs, sequencer_.phase());
-    writeNextLine(nowMs);
-    parts_.status.set(session_.status(sequencer_.phase()));
 }
 
-// uses-cert: stamp GOLD 1893-854D-8F0E-C61E
-void Bt1058Service::shutDown()
+// uses-cert: stamp GOLD E9B7-5B1F-E6BA-0E73
+void Bt1058Service::publish()
 {
-    parts_.pins.set(BtPin::Reset, BtPinMode::Float);
-    parts_.pins.set(BtPin::SysCtrl, BtPinMode::Float);
-    parts_.status.set(boot::BtStatus::Stopped);
-    run_ = Run::Stopped;
+    parts_.status.set(session_.status(sequencer_.phase()));
+    const BtLinkFeatures& features = session_.features();
+    parts_.link.set(features.a2dp(), features.pairing().state());
 }
 
-// uses-cert: stamp GOLD 4519-8FB3-A64B-838C
-void Bt1058Service::readModule(std::uint32_t nowMs)
+// uses-cert: stamp GOLD D09E-2357-290D-3222
+void Bt1058Service::readModule(core::Instant<core::ms> now)
 {
     std::array<std::uint8_t, kBtReadChunkBytes> buffer{};
     for (std::size_t chunk = 0; chunk < kBtReadChunksPerTick; ++chunk) {
@@ -87,25 +121,26 @@ void Bt1058Service::readModule(std::uint32_t nowMs)
             return;
         }
         lines_.feed(std::span(buffer).first(*received));
-        takeLines(nowMs);
+        takeLines(now);
     }
 }
 
-// uses-cert: stamp GOLD F6BE-24E3-5527-7C66
-void Bt1058Service::takeLines(std::uint32_t nowMs)
+// uses-cert: stamp GOLD 4D3A-9727-B0BA-8A79
+void Bt1058Service::takeLines(core::Instant<core::ms> now)
 {
     while (lines_.hasLine()) {
         lines_.next();
-        session_.onEvent(parseBtLine(lines_.current()), nowMs);
+        session_.onEvent(parseBtLine(lines_.current()), now);
     }
 }
 
-// uses-cert: stamp GOLD 300E-E3C5-C5C5-BCD0
-void Bt1058Service::writeNextLine(std::uint32_t nowMs)
+// uses-cert: stamp GOLD 16D2-D336-72C0-87CC
+void Bt1058Service::writeNextLine(core::Instant<core::ms> now)
 {
-    const auto outgoing = session_.nextLine(nowMs);
-    if (outgoing && wroteLine(parts_.uart, outgoing->line)) {
-        session_.markWritten(outgoing->owner, nowMs);
+    const auto outgoing = session_.nextLine(now);
+    if (serial_.isConnected() && outgoing &&
+        wroteLine(parts_.uart, outgoing->line)) {
+        session_.markWritten(outgoing->owner, now);
     }
 }
 

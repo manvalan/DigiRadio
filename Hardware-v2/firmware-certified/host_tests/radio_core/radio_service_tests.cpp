@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C28B-E8B3-2F37-3217
+// uses-cert: stamp-file GOLD 4886-973C-CB3A-2C30
 /// @file
 /// Host tests of the radio service: boot, analog side and store.
 
@@ -260,7 +260,7 @@ TEST(RadioService, SwitchingToDabRebootsAndSendsThePlanOnce)
 }
 
 /// The health follows the band: the FM measure goes, the DAB one comes.
-// uses-cert: stamp GOLD A08A-2558-790D-2486
+// uses-cert: stamp GOLD 0154-C247-E472-D20C
 TEST(RadioService, DabHealthReplacesTheFmMeasure)
 {
     ServiceRig rig;
@@ -269,7 +269,7 @@ TEST(RadioService, DabHealthReplacesTheFmMeasure)
     EXPECT_EQ(status.health.chip.band, radio::Band::Dab);
     EXPECT_FALSE(status.health.fm.has_value());
     ASSERT_TRUE(status.health.dab.has_value());
-    EXPECT_EQ(status.health.dab->levels.rssi, radio_test::kRssi);
+    EXPECT_EQ(status.health.dab->levels.rssi.dbuv, radio_test::kRssi);
 }
 
 /// After a shutdown the next DAB tune sends the list again.

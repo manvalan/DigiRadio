@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 52B9-49D7-FFE1-0D6A
+// uses-cert: stamp-file GOLD A767-96D1-F720-5FC0
 /// @file
 /// Reading of the reply of DAB_DIGRAD_STATUS.
 #pragma once
@@ -9,14 +9,15 @@
 #include "radio/dab_channel.hpp"
 #include "radio/radio_error.hpp"
 #include "radio/si_reply.hpp"
+#include "radio/signal_types.hpp"
 
 namespace radio {
 
 /// Radio levels of the tuned channel.
-// uses-cert: stamp GOLD E979-3B74-6C00-6225
+// uses-cert: stamp GOLD 7A57-A9F5-669E-253A
 struct DabLevels {
-    /// Received signal strength in dBuV.
-    std::int8_t rssi;
+    /// Received signal strength.
+    SignalStrength rssi;
     /// Signal to noise ratio in dB.
     core::Level<core::dB> snr{0};
     /// Carrier to noise ratio in dB.
@@ -35,12 +36,12 @@ struct DabFic {
 };
 
 /// Whether the ensemble is received, and where.
-// uses-cert: stamp GOLD EA16-3A04-699D-5889
+// uses-cert: stamp GOLD 04D3-BA35-3979-FC80
 struct DabLock {
     /// The chip has acquired the ensemble.
-    bool acquired;
+    Acquisition acquisition;
     /// The measures are usable: the FIC is being received (as the legacy).
-    bool valid;
+    SignalValidity validity;
     /// Index of the tuned channel in the frequency list.
     DabChannelIndex tunedIndex{0};
 };

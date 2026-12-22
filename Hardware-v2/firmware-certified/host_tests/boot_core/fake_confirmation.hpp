@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4BCD-A261-7429-6A2F
+// uses-cert: stamp-file GOLD 0A2F-3297-0AD4-1935
 /// @file
 /// Fakes of what the confirmation waits for and of the guard, shared by the
 /// host tests of the confirm cycle and of the start order.
@@ -98,13 +98,14 @@ private:
 };
 
 /// The analog view, the window and the consent of one board.
-// uses-cert: stamp GOLD E97D-1652-13AC-1B54
+// uses-cert: stamp GOLD 3B67-15E9-F987-238A
 struct FakeConfirmation {
     /// Conditions as the confirm cycle takes them.
-    // uses-cert: stamp GOLD A1C1-F8F2-F88E-EAB9
+    // uses-cert: stamp GOLD 3523-D451-5F33-6019
     [[nodiscard]] boot::ConfirmConditions conditions() noexcept
     {
-        return boot::ConfirmConditions{analog, window, consent, progress};
+        return boot::ConfirmConditions{analog, window, consent, progress,
+                                       stability};
     }
 
     /// Powers the domain on at the instant and gives the consent.
@@ -126,6 +127,8 @@ struct FakeConfirmation {
     FakeBootStateQuery image;
     /// Real progress over that state.
     boot::ConfirmProgress progress{image};
+    /// Stable boot write, not tried until something records it.
+    boot::StabilityRecord stability;
 };
 
 /// Reset history in memory and the real guard over it.

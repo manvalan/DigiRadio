@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A810-7CEB-8D65-D5E2
+// uses-cert: stamp-file GOLD B7CC-1C4B-645B-CADE
 /// @file
 /// Contract tests of the service list and of the seek answer.
 
@@ -50,17 +50,19 @@ TEST(ServicesCodec, HasEveryMemberTheAppRequires)
     EXPECT_TRUE(first->text("label").has_value());
 }
 
-// uses-cert: stamp GOLD 50BF-6BF5-1B24-EC31
+// uses-cert: stamp GOLD 4EE2-6B6B-C4DD-8E0E
 TEST(SeekResultCodec, WritesTheLegacyBody)
 {
-    EXPECT_EQ(api::serializeSeekResult(api_test::kFmKhz),
+    EXPECT_EQ(api::serializeSeekResult(
+        core::Frequency<core::kHz>{api_test::kFmKhz}),
               R"({"frequency_khz":101500})");
 }
 
-// uses-cert: stamp GOLD B6FE-A293-2B29-3A10
+// uses-cert: stamp GOLD B7A1-5893-AA1A-B63C
 TEST(SeekResultCodec, HasTheFrequencyAsAWholeNumber)
 {
-    const std::string body = api::serializeSeekResult(api_test::kFmKhz);
+    const std::string body = api::serializeSeekResult(
+        core::Frequency<core::kHz>{api_test::kFmKhz});
     const auto object = api::JsonReader::parse(body);
     ASSERT_TRUE(object.has_value());
     EXPECT_TRUE(object->integer("frequency_khz").has_value());

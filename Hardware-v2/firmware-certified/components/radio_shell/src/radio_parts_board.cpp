@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CC75-4019-FFA4-307A
+// uses-cert: stamp-file GOLD 8647-43C4-4D40-9DA9
 /// @file
 /// The groups a RadioStack is made of.
 
@@ -19,12 +19,13 @@ RadioLines::RadioLines(const RadioBoardSeams& board)
 {
 }
 
-// uses-cert: stamp GOLD BE17-D922-C1A7-1F6F
+// uses-cert: stamp GOLD 9749-C7B4-E422-009F
 RadioPace::RadioPace(const RadioSystemSeams& system)
     : clock(system.timer),
       delay(system.ticks),
       alive(system.monitor, kRadioTaskId, system.uptime),
-      beating(delay, alive)
+      beating(delay, alive),
+      scans{radio::ScanBox{clock}}
 {
 }
 
@@ -43,13 +44,46 @@ RadioChip::RadioChip(const RadioBoardSeams& board, RadioLines& lines,
 {
 }
 
-// uses-cert: stamp GOLD EEC0-2997-4EF8-2307
+// uses-cert: stamp GOLD 2B95-CC5F-54B6-F45D
+RadioFollowing::RadioFollowing(radio::IAfSettingsStore& store,
+                               const radio::IRadioUse& use, RadioPace& pace)
+    : box(store),
+      fm(station, box),
+      dab(station, box),
+      controller({fm, dab, box, use, pace.beating, pace.clock})
+{
+}
+
+// uses-cert: stamp GOLD 816E-C45F-1E25-0574
+RadioProgramme::RadioProgramme(const core::IMonotonicClock& clock,
+                               radio::IFollowingWork& follow)
+    : data(box), job(buffer, data), rdsJob(rdsBox),
+      activities({job, rdsJob, follow}, clock)
+{
+}
+
+// uses-cert: stamp GOLD 43DD-465C-2DDF-0BEF
+RadioScanFront::RadioScanFront(RadioMailbox& mailbox, RadioPace& pace)
+    : call({mailbox, pace.scans.box, pace.clock, pace.delay}), ports(call)
+{
+}
+
+// uses-cert: stamp GOLD 743B-194E-52CE-948A
 RadioFront::RadioFront(radio::RadioService& service, RadioPace& pace,
-                       IRadioSignals& signals)
-    : mailbox(signals, pace.clock),
-      tuner({mailbox, service, lists, pace.clock}),
-      calibration(mailbox, pace.clock),
-      task({service, mailbox, lists, pace.clock})
+                       const RadioSystemSeams& system,
+                       const RadioBoardSeams& board)
+    : mailbox(system.signals, pace.clock),
+      following(board.records.following, system.use, pace),
+      programme(pace.clock, following.controller),
+      scan(mailbox, pace),
+      ports{radio_api::TunerControlAdapter{
+                {mailbox, service, lists, pace.clock, programme.box,
+                 programme.rdsBox, scan.call}},
+            radio_api::CalibrationControlAdapter{mailbox, pace.clock,
+                                                 board.analog},
+            radio_api::AfFollowAdapter{following.box}},
+      task({service, mailbox, lists, pace.clock, programme.activities,
+            programme.rdsBox})
 {
 }
 

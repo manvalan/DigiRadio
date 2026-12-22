@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4CE8-58F7-6D08-D057
+// uses-cert: stamp-file GOLD 6C8D-E709-C511-7C01
 /// @file
 /// Tunes the DAB band and keeps what the chip says about the ensemble.
 #pragma once
@@ -11,6 +11,7 @@
 #include "radio/boot_status.hpp"
 #include "radio/dab_channel.hpp"
 #include "radio/dab_command.hpp"
+#include "radio/dab_events.hpp"
 #include "radio/dab_service_list.hpp"
 #include "radio/dab_signal.hpp"
 #include "radio/radio_error.hpp"
@@ -27,7 +28,7 @@ namespace radio {
 /// never on a task stack. loadServiceList() and serviceList() move a
 /// ServiceList (about 2 KB) over the stack: give the calling task at least
 /// 8 KB.
-// uses-cert: stamp GOLD 76BF-0C4B-057B-94D3
+// uses-cert: stamp GOLD 6558-2764-0E3A-608C
 class DabTuner {
 public:
     /// The collaborators must outlive the tuner.
@@ -45,6 +46,15 @@ public:
         DabChannel channel,
         AntennaCapacitor capacitor = AntennaCapacitor::automatic());
 
+    /// The first step of tune(): sends it without waiting for the chip.
+    /// Any signal and list of before are gone.
+    [[nodiscard]] RadioStatus beginTune(
+        DabChannel channel,
+        AntennaCapacitor capacitor = AntennaCapacitor::automatic());
+
+    /// The second step, once STCINT is set: measures the channel.
+    [[nodiscard]] RadioStatus completeTune();
+
     /// Measures the tuned channel again, without tuning. A failure leaves
     /// no signal.
     [[nodiscard]] RadioStatus refresh();
@@ -60,25 +70,20 @@ public:
     /// has. Ok, with the list unchanged, when there is nothing new.
     [[nodiscard]] RadioStatus refreshServiceList();
 
+    /// The events read from the chip and not yet taken.
+    [[nodiscard]] DabEventLog& events() noexcept;
+
     /// A copy of the services read since the last tune.
     [[nodiscard]] std::optional<ServiceList> serviceList() const noexcept;
 
-    /// START_DIGITAL_SERVICE of an audio component.
-    [[nodiscard]] RadioStatus startService(const DabServiceRef& service);
-
-    /// STOP_DIGITAL_SERVICE of an audio component.
-    [[nodiscard]] RadioStatus stopService(const DabServiceRef& service);
+    /// Sends START_DIGITAL_SERVICE or STOP_DIGITAL_SERVICE.
+    [[nodiscard]] RadioStatus sendService(const SiCommand& command);
 
 private:
-    /// Reads DAB_DIGRAD_STATUS and keeps what it says.
-    [[nodiscard]] RadioStatus measure(StcAck ack);
-
-    /// Reads size bytes of list and keeps the services.
-    [[nodiscard]] RadioStatus readList(std::size_t size);
-
     TunerLink link_;
     std::optional<DabSignal> signal_;
     std::optional<ServiceList> list_;
+    DabEventLog events_;
     std::array<std::uint8_t, kListReplyBytes> reply_{};
 };
 

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D50C-3179-DDB8-11C3
+// uses-cert: stamp-file GOLD CA8C-356B-A27F-AC33
 /// @file
 /// Command registry: which command may arrive over which channel.
 #pragma once
@@ -71,6 +71,10 @@ enum class CommandId : std::uint8_t {
     BridgeClose,
     /// Gives the consent to confirm the running image; confirms nothing.
     GrantConfirmConsent,
+    /// Reports the state of the Bluetooth module. Read-only.
+    BtStatus,
+    /// Opens the Bluetooth pairing window.
+    BtPair,
     /// Formats the missing filesystem of U3; every file of it is lost.
     FsFormat,
 };
@@ -114,6 +118,8 @@ enum class SideEffect : std::uint8_t {
     AnalogPower,
     /// Opens or closes the bridge that lets a PC read and write the DSP.
     DspDebug,
+    /// Makes the Bluetooth module visible for a limited time.
+    RadioVisibility,
 };
 
 /// One bit per channel, set when the channel admits the command.
@@ -174,6 +180,8 @@ constexpr std::array<CommandRule, kCommandCount> kCommandTable{{
     {CommandId::BridgeOpenProgram, kHttpOnly, SideEffect::DspDebug},
     {CommandId::BridgeClose, kHttpOnly, SideEffect::DspDebug},
     {CommandId::GrantConfirmConsent, kHttpOnly, SideEffect::ConfigWrite},
+    {CommandId::BtStatus, kBothChannels, SideEffect::ReadOnly},
+    {CommandId::BtPair, kBothChannels, SideEffect::RadioVisibility},
     {CommandId::FsFormat, kHttpOnly, SideEffect::Erase},
 }};
 
@@ -287,6 +295,10 @@ static_assert(allows(CommandId::WifiSet, Channel::Ble) == Verdict::Allowed,
               "WifiSet must be admitted over BLE");
 static_assert(allows(CommandId::SafeRestart, Channel::Ble) == Verdict::Allowed,
               "SafeRestart must be admitted over BLE");
+static_assert(allows(CommandId::BtStatus, Channel::Ble) == Verdict::Allowed,
+              "BtStatus must be admitted over BLE");
+static_assert(allows(CommandId::BtPair, Channel::Ble) == Verdict::Allowed,
+              "BtPair must be admitted over BLE");
 static_assert(countAllowedOn(Channel::Ble) == kBleAllowedCount,
               "BLE must admit exactly the approved commands");
 

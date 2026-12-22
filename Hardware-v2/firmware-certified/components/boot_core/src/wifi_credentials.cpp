@@ -1,8 +1,11 @@
-// uses-cert: stamp-file GOLD B5C1-E9C0-9BFF-65C7
+// uses-cert: stamp-file GOLD 6F74-A88D-C332-847C
 /// @file
-/// Length rules of the Wi-Fi network name and passphrase.
+/// Rules of the Wi-Fi network name and password.
 
 #include "boot/wifi_credentials.hpp"
+
+#include <algorithm>
+#include <cctype>
 
 #include "boot/wifi_constants.hpp"
 
@@ -23,14 +26,28 @@ std::expected<void, CredError> checkSsid(std::string_view ssid) noexcept
     return {};
 }
 
-/// Checks that the passphrase is empty (open network) or WPA2-sized.
-// uses-cert: stamp GOLD 924A-DA73-FFF4-E68F
+/// True for a hexadecimal digit, in either case.
+// uses-cert: stamp GOLD 0636-41BB-377E-8DB2
+bool isHexDigit(char character) noexcept
+{
+    return std::isxdigit(static_cast<unsigned char>(character)) != 0;
+}
+
+/// Checks a text as long as a pre-shared key: hex digits only.
+// uses-cert: stamp GOLD 48C9-A325-B5F6-B9B2
+std::expected<void, CredError> checkHexKey(std::string_view key) noexcept
+{
+    if (!std::ranges::all_of(key, isHexDigit)) {
+        return std::unexpected(CredError::PassphraseNotHex);
+    }
+    return {};
+}
+
+/// Checks a WPA2 passphrase: only its length, as any byte is allowed.
+// uses-cert: stamp GOLD 704F-C3C4-1D5F-6C31
 std::expected<void, CredError> checkPassphrase(
     std::string_view passphrase) noexcept
 {
-    if (passphrase.empty()) {
-        return {};
-    }
     if (passphrase.size() < kWifiPassphraseMinBytes) {
         return std::unexpected(CredError::PassphraseTooShort);
     }
@@ -40,34 +57,49 @@ std::expected<void, CredError> checkPassphrase(
     return {};
 }
 
+/// Checks the password: empty for an open network, a hex key when it is as
+/// long as one, else a passphrase.
+// uses-cert: stamp GOLD B081-70B8-69C9-7A7A
+std::expected<void, CredError> checkPassword(
+    std::string_view password) noexcept
+{
+    if (password.empty()) {
+        return {};
+    }
+    if (password.size() == kWifiPskHexDigits) {
+        return checkHexKey(password);
+    }
+    return checkPassphrase(password);
+}
+
 }  // namespace
 
-// uses-cert: stamp GOLD 3BB6-C57E-47AD-5439
+// uses-cert: stamp GOLD E079-F48A-06CE-072B
 std::expected<WifiCredentials, CredError> WifiCredentials::create(
     std::string_view ssid, std::string_view password)
 {
     if (auto checked = checkSsid(ssid); !checked) {
         return std::unexpected(checked.error());
     }
-    if (auto checked = checkPassphrase(password); !checked) {
+    if (auto checked = checkPassword(password); !checked) {
         return std::unexpected(checked.error());
     }
     return WifiCredentials(std::string(ssid), Secret(std::string(password)));
 }
 
-// uses-cert: stamp GOLD 1C5C-25FE-8145-D5F5
+// uses-cert: stamp GOLD 361D-1276-D261-6CE2
 std::string_view WifiCredentials::ssid() const noexcept
 {
     return ssid_;
 }
 
-// uses-cert: stamp GOLD D95E-FCEA-F784-F7B2
+// uses-cert: stamp GOLD 63BF-A33A-E6F0-4EC8
 const Secret& WifiCredentials::password() const noexcept
 {
     return password_;
 }
 
-// uses-cert: stamp GOLD C85E-B702-B027-9D57
+// uses-cert: stamp GOLD 1444-8A6E-5167-56D1
 WifiCredentials::WifiCredentials(std::string ssid, Secret password) noexcept
     : ssid_(std::move(ssid)), password_(std::move(password))
 {

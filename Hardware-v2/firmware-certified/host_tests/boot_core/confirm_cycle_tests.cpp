@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5560-9D6E-FD59-AA2B
+// uses-cert: stamp-file GOLD C3A1-4A21-B6AF-61EC
 /// @file
 /// Host tests of the confirm cycle: it confirms only after one hour with the
 /// analog domain on, every check passed and the consent given; it rejects at
@@ -43,13 +43,14 @@ boot::HealthReport healthAt(core::Delay<core::ms> uptime)
 }  // namespace
 
 /// Fixture with every source of the cycle, and a healthy board.
-// uses-cert: stamp GOLD 9B16-010A-567A-291B
+// uses-cert: stamp GOLD A6E6-2AAF-8497-F992
 class ConfirmCycleTest : public ::testing::Test {
 protected:
     /// The analog domain is on since the boot and the consent is given.
-    // uses-cert: stamp GOLD D6AB-E0D6-B9B1-279E
+    // uses-cert: stamp GOLD 3A79-77B1-B38D-2140
     ConfirmCycleTest()
     {
+        conditions_.stability.record(boot::StableWrite::Recorded);
         conditions_.arrange(at(core::Delay<core::ms>{0}));
     }
 
@@ -255,13 +256,14 @@ TEST_F(ConfirmCycleTest, TheChecksAreRecheckedOncePerRecheckPeriod)
 }
 
 /// Fixture of the three conditions: a healthy board with nothing given yet.
-// uses-cert: stamp GOLD 195F-08E7-DDB7-1B9F
+// uses-cert: stamp GOLD 5FB4-F797-ED12-ADB4
 class ThreeConditionsTest : public ::testing::Test {
 protected:
     /// Every check passed and the board healthy.
-    // uses-cert: stamp GOLD 48F2-DA68-4203-1A37
+    // uses-cert: stamp GOLD 3044-043E-6394-F62C
     ThreeConditionsTest()
     {
+        conditions_.stability.record(boot::StableWrite::Recorded);
         health_.setReport(healthAt(core::Delay<core::ms>{0}));
         selfTest_.setReport(fixtures::passedReport());
     }

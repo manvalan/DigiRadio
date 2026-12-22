@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D5ED-4122-B254-DCFC
+// uses-cert: stamp-file GOLD 6B84-94DA-D13A-BFC5
 /// @file
 /// The calculations of the calibration.
 
@@ -27,13 +27,14 @@ struct Offsets {
 };
 
 /// Whether a reading has a signal and an offset that can be trusted.
-// uses-cert: stamp GOLD A796-ECFF-1D02-78C1
+// uses-cert: stamp GOLD 0EED-86B2-7579-E540
 bool isGood(const FmSignal& reading) noexcept
 {
     const bool inRange = reading.freqOffset > kOffsetBottom &&
                          reading.freqOffset < kOffsetTop;
-    return reading.valid && !reading.afcRail && inRange &&
-           reading.rssiDbuv >= kMinRssiDbuv &&
+    const bool valid = reading.validity == SignalValidity::Valid;
+    return valid && !reading.afcRail && inRange &&
+           reading.rssi.dbuv >= kMinRssiDbuv &&
            reading.snr >= core::Level<core::dB>{kMinSnrDb};
 }
 

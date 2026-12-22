@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F1A1-EEC7-95FA-D64D
+// uses-cert: stamp-file GOLD 6997-7D69-B605-868B
 /// @file
 /// Host tests of the Wi-Fi settings endpoint: valid credentials are stored,
 /// anything else changes nothing, and no answer repeats what was sent.
@@ -21,6 +21,9 @@ using boot::HttpStatus;
 constexpr char kSsid[] = "test-ssid";
 constexpr char kPassphrase[] = "fake-pass-for-tests";
 constexpr char kShortPassphrase[] = "short";
+/// As long as a hex key; the last character is not hexadecimal.
+constexpr char kNotHexKey[] =
+    "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdeg";
 
 /// What the fake sink saw.
 // uses-cert: stamp GOLD BC33-6846-1491-972A
@@ -110,6 +113,16 @@ TEST_F(WifiSetFixture, BadRequestsStoreNothing)
               HttpStatus::BadRequest);
     EXPECT_EQ(endpoint_.handle(postOf(bodyOf(kSsid, kShortPassphrase))).status,
               HttpStatus::BadRequest);
+    EXPECT_EQ(log_.saves, 0U);
+}
+
+/// A text as long as a hex key that is not one is refused before any write.
+// uses-cert: stamp GOLD AE28-2C87-CC80-7AE5
+TEST_F(WifiSetFixture, AKeyLongTextThatIsNotHexStoresNothing)
+{
+    const auto response = endpoint_.handle(postOf(bodyOf(kSsid, kNotHexKey)));
+
+    EXPECT_EQ(response.status, HttpStatus::BadRequest);
     EXPECT_EQ(log_.saves, 0U);
 }
 

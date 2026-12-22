@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A406-EF7D-DD62-00A3
+// uses-cert: stamp-file GOLD F1EB-19E2-45DB-60E2
 /// @file
 /// Reading of the DAB service list.
 
@@ -132,17 +132,6 @@ RadioResult<ServiceList> parseServiceList(
     }
     return readServices(bytes->subspan(kListHeaderBytes),
                         (*bytes)[kListCountAt]);
-}
-
-// uses-cert: stamp GOLD 438C-EC14-082D-5076
-RadioResult<ListNews> parseEventStatus(const SiReply& reply) noexcept
-{
-    const auto payload = reply.payload();
-    if (payload.size() < kEventPayloadBytes) {
-        return std::unexpected(RadioError::BadReply);
-    }
-    const bool ready = (payload[kEventFlagsAt] & kEventServiceListBit) != 0;
-    return ready ? ListNews::Ready : ListNews::Unchanged;
 }
 
 }  // namespace radio
