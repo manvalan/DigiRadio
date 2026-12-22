@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BF31-0F5C-952C-D476
+// uses-cert: stamp-file GOLD 74C6-F3EC-94E1-BDE5
 /// @file
 /// Host tests of the beating pause: the longest silence of a cold tune.
 
