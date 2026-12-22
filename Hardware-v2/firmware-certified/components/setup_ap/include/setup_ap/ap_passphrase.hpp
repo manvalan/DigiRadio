@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AF42-049C-3B88-D9A2
+// uses-cert: stamp-file GOLD 8B3D-8093-A823-A99B
 /// @file
 /// Passphrase of the access point.
 #pragma once
@@ -7,13 +7,10 @@
 #include <expected>
 #include <string_view>
 
+#include "boot/board_ap_secret.hpp"
 #include "boot/wifi_constants.hpp"
-#include "core/secret.hpp"
 
 namespace setup_ap {
-
-/// The secret text of the access point, zeroed when it is destroyed.
-using ApSecret = core::Secret<boot::kWifiPassphraseMaxBytes>;
 
 /// Why a text is refused as a passphrase.
 enum class ApPassphraseError : std::uint8_t {
@@ -25,7 +22,7 @@ enum class ApPassphraseError : std::uint8_t {
 
 /// A WPA2 passphrase that is valid by construction, so an access point can
 /// never be opened without one.
-// uses-cert: stamp GOLD 3E1F-9962-B608-1594
+// uses-cert: stamp GOLD 04EF-18F2-559E-F720
 class ApPassphrase {
 public:
     /// Copies the text into a secret when its length fits WPA2.
@@ -33,12 +30,12 @@ public:
         std::string_view text) noexcept;
 
     /// The secret, for the radio driver only.
-    [[nodiscard]] const ApSecret& secret() const noexcept;
+    [[nodiscard]] const boot::BoardApPassphrase& secret() const noexcept;
 
 private:
-    explicit ApPassphrase(ApSecret secret) noexcept;
+    explicit ApPassphrase(boot::BoardApPassphrase secret) noexcept;
 
-    ApSecret secret_;
+    boot::BoardApPassphrase secret_;
 };
 
 }  // namespace setup_ap

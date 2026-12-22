@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 861C-D56D-45AC-026F
+// uses-cert: stamp-file GOLD E356-1AED-5CFC-A37F
 /// @file
 /// Length check of the access point passphrase.
 
@@ -8,28 +8,28 @@
 
 namespace setup_ap {
 
-// uses-cert: stamp GOLD 300E-72B0-9EB3-5E9D
+// uses-cert: stamp GOLD 3CAF-F678-2645-35C0
 std::expected<ApPassphrase, ApPassphraseError> ApPassphrase::make(
     std::string_view text) noexcept
 {
     if (text.size() < boot::kWifiPassphraseMinBytes) {
         return std::unexpected(ApPassphraseError::TooShort);
     }
-    auto secret = ApSecret::make(text);
+    auto secret = boot::BoardApPassphrase::make(text);
     if (!secret) {
         return std::unexpected(ApPassphraseError::TooLong);
     }
     return ApPassphrase{std::move(*secret)};
 }
 
-// uses-cert: stamp GOLD 773D-7B8D-32C2-DEF3
-ApPassphrase::ApPassphrase(ApSecret secret) noexcept
+// uses-cert: stamp GOLD 704F-C973-A402-2B8C
+ApPassphrase::ApPassphrase(boot::BoardApPassphrase secret) noexcept
     : secret_(std::move(secret))
 {
 }
 
-// uses-cert: stamp GOLD 542B-3EE8-BD81-0E83
-const ApSecret& ApPassphrase::secret() const noexcept
+// uses-cert: stamp GOLD 319A-2C83-10CB-D160
+const boot::BoardApPassphrase& ApPassphrase::secret() const noexcept
 {
     return secret_;
 }

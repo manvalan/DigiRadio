@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9A67-94EB-5F28-65C4
+// uses-cert: stamp-file GOLD 25E7-AB7A-B877-4C0F
 /// @file
 /// A controller with a scripted network and a recorded access point.
 #pragma once
@@ -8,7 +8,7 @@
 #include <vector>
 
 #include "ap_test_constants.hpp"
-#include "fake_board_ap_secret.hpp"
+#include "ble_maint/fake_board_ap_secret.hpp"
 #include "instant_at.hpp"
 #include "setup_ap/access_point_controller.hpp"
 #include "setup_ap/board_ap_config.hpp"
@@ -96,11 +96,11 @@ struct FakeNetwork {
 };
 
 /// The controller and everything around it.
-// uses-cert: stamp GOLD 73B2-FF54-4FEA-9AB5
+// uses-cert: stamp GOLD 90C7-F2DA-385C-EE6D
 struct ControllerRig {
     FakeNetwork network;
     FakeAccessPoint accessPoint;
-    FakeBoardApSecret record;
+    ble_maint_test::FakeBoardApSecret record;
     setup_ap::BoardApConfig config{record, core::MacAddress(kMac)};
     setup_ap::ApStateCell state;
     setup_ap::AccessPointController controller{
@@ -111,10 +111,10 @@ struct ControllerRig {
          setup_ap::kDefaultApTiming}};
 
     /// A prepared board with nothing stored for the home network.
-    // uses-cert: stamp GOLD F8F6-E2B7-6F29-51EE
+    // uses-cert: stamp GOLD 4CDE-B9C2-74A6-1A26
     ControllerRig()
     {
-        record.stored = kShortestPassphrase;
+        record.held = kBoardPassphrase;
         network.presence.set(boot::CredentialPresence::Missing);
     }
 

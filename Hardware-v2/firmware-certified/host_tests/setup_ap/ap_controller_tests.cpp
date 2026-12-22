@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6354-1AB8-2AB4-505F
+// uses-cert: stamp-file GOLD B7AB-89FD-56B1-02FE
 /// @file
 /// The access point opened and closed by the Wi-Fi task.
 
@@ -28,11 +28,11 @@ TEST(ApControllerTest, OpensAndPublishesIt)
     EXPECT_EQ(rig.state.fault(), ApFault::None);
 }
 
-// uses-cert: stamp GOLD F4BC-1335-70F0-3F44
+// uses-cert: stamp GOLD 4697-1B25-80CD-9C4F
 TEST(ApControllerTest, NeverStartsWithoutAPassphrase)
 {
     ControllerRig rig;
-    rig.record.stored.reset();
+    rig.record.held.reset();
     rig.tickAt(kStart);
     EXPECT_TRUE(rig.accessPoint.calls.empty());
     EXPECT_EQ(rig.state.state(), ApState::Failed);
@@ -80,6 +80,21 @@ TEST(ApControllerTest, StaysOnAndRetriesWhenTheCloseFails)
     rig.tickAt(kCloseDue);
     EXPECT_EQ(rig.accessPoint.calls, (Calls{kStarted, "stop", "stop"}));
     EXPECT_EQ(rig.state.state(), ApState::Off);
+}
+
+// uses-cert: stamp GOLD 0168-9437-84CB-CD53
+TEST(ApControllerTest, ClosesWhatAFailedStartLeftOnceConnected)
+{
+    ControllerRig rig;
+    rig.accessPoint.broken = true;
+    rig.tickAt(kStart);
+    rig.accessPoint.broken = false;
+    rig.network.station.connected = true;
+    rig.tickAt(kStart);
+    rig.tickAt(kCloseDue);
+    EXPECT_EQ(rig.accessPoint.calls, (Calls{kStarted, "stop"}));
+    EXPECT_EQ(rig.state.state(), ApState::Off);
+    EXPECT_EQ(rig.state.fault(), ApFault::None);
 }
 
 // uses-cert: stamp GOLD A1C7-F8EF-7359-E279

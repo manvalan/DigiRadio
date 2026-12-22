@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0D8D-5712-76D4-4110
+// uses-cert: stamp-file GOLD 438A-2204-C246-F906
 /// @file
 /// Values of the tests of the access point.
 #pragma once
@@ -23,6 +23,9 @@ constexpr MacBytes kMacWithZeros{0x10, 0x20, 0x30, 0x40, 0x00, 0x0A};
 
 /// A passphrase of the shortest length.
 constexpr char kShortestPassphrase[] = "abcdefgh";
+
+/// A passphrase of a prepared board.
+constexpr char kBoardPassphrase[] = "abcdefghijkl";
 
 /// One byte less than WPA2 allows.
 constexpr char kTooShortPassphrase[] = "abcdefg";

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2EB9-FF19-FAC5-E1CA
+// uses-cert: stamp-file GOLD 7C7A-7D16-0DFD-EA61
 /// @file
 /// Delays before opening and closing the access point.
 
@@ -74,11 +74,15 @@ ApCommand AccessPointPolicy::decideOpen(
     return ApCommand::Keep;
 }
 
-// uses-cert: stamp GOLD 4D27-C45C-830C-60F6
+// uses-cert: stamp GOLD 3C8E-23E1-DBCF-9C70
 ApCommand AccessPointPolicy::decideFailed(
     const NetworkObservation& network,
     core::Instant<core::ms> now) const noexcept
 {
+    // Back on the network: whatever the failed opening left is closed.
+    if (network.link == core::LinkState::Up) {
+        return decideOpen(now);
+    }
     if (failedAt_ && now - *failedAt_ < timing_.retryAfter) {
         return ApCommand::Keep;
     }

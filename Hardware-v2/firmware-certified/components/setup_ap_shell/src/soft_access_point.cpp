@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 69AC-A050-278E-6C4A
+// uses-cert: stamp-file GOLD DAFF-4990-B55E-F87B
 /// @file
 /// Order of the calls that open and close the access point.
 
@@ -6,38 +6,48 @@
 
 namespace setup_ap_shell {
 
-// uses-cert: stamp GOLD E90C-8567-4737-352D
-SoftAccessPoint::SoftAccessPoint(setup_ap::IStationRadio& radio,
+// uses-cert: stamp GOLD A2F8-038D-B3AE-DBF2
+SoftAccessPoint::SoftAccessPoint(boot::IStationRadio& radio,
                                  IEspSoftApApi& api) noexcept
     : radio_(radio), api_(api)
 {
 }
 
-// uses-cert: stamp GOLD C2C7-714E-A329-24C2
+// uses-cert: stamp GOLD 822B-C4AE-8696-1D00
 std::expected<void, setup_ap::ApError> SoftAccessPoint::start(
     const setup_ap::ApConfig& config)
 {
     if (!radio_.ensureStarted() || !api_.createInterface() ||
-        !api_.enterAccessPointAndStation()) {
+        !api_.stopRadio()) {
         return std::unexpected(setup_ap::ApError::Radio);
     }
-    return addAccessPoint(config);
-}
-
-// uses-cert: stamp GOLD 3022-0DB6-4413-5066
-std::expected<void, setup_ap::ApError> SoftAccessPoint::addAccessPoint(
-    const setup_ap::ApConfig& config)
-{
-    if (api_.configure(config)) {
-        return {};
+    if (!bringUp(config)) {
+        restoreStation();
+        return std::unexpected(setup_ap::ApError::Radio);
     }
-    // Never left with the settings of the driver. If leaving fails too, the
-    // failure reported is the same and the next attempt configures again.
-    static_cast<void>(api_.leaveAccessPoint());
-    return std::unexpected(setup_ap::ApError::Radio);
+    return {};
 }
 
-// uses-cert: stamp GOLD 6E71-4724-04CC-B60D
+// uses-cert: stamp GOLD 666A-C307-DDF0-A258
+bool SoftAccessPoint::bringUp(const setup_ap::ApConfig& config)
+{
+    return api_.enterAccessPointAndStation() && api_.configure(config) &&
+           api_.startRadio();
+}
+
+/// The radio starts again only once it has left the access point: otherwise
+/// it could come up with the settings of the driver, so it stays off and the
+/// next attempt configures again.
+// uses-cert: stamp GOLD DE4D-302C-6340-088A
+void SoftAccessPoint::restoreStation()
+{
+    if (api_.leaveAccessPoint()) {
+        // A refused start is repeated by the next attempt.
+        static_cast<void>(api_.startRadio());
+    }
+}
+
+// uses-cert: stamp GOLD 3AEA-5C4F-AF67-CC08
 std::expected<void, setup_ap::ApError> SoftAccessPoint::stop()
 {
     if (!api_.leaveAccessPoint()) {

@@ -40,7 +40,7 @@ constexpr ApTiming kDefaultApTiming{kApOpenAfter, kApLinger, kApRetryAfter};
 
 /// Decides whether to open or close the access point. It knows nothing of
 /// the radio: it is given what the station does and the instant.
-// uses-cert: stamp GOLD B4AC-7A0D-42C4-8390
+// uses-cert: stamp GOLD 1CC6-3C41-9DC5-B5F2
 class AccessPointPolicy {
 public:
     /// Decides with these delays.

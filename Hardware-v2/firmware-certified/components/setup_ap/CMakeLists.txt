@@ -8,6 +8,7 @@ idf_component_register(
         "src/ap_state_cell.cpp"
         "src/board_ap_config.cpp"
         "src/access_point_controller.cpp"
+        "src/setup_ap_section.cpp"
         "src/rank_networks.cpp"
         "src/wifi_scan_adapter.cpp"
         "src/wifi_setup_adapter.cpp"

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 785C-7E2D-215C-5BFA
+// uses-cert: stamp-file GOLD 0553-A87F-BAAD-EC98
 /// @file
 /// When the access point closes, stays or waits after a failure.
 
@@ -39,6 +39,18 @@ TEST(ApClosingTest, NeverClosesByTimeWithoutTheNetwork)
     PolicyRig rig;
     EXPECT_EQ(rig.at(kStart, kLost, ApState::On), ApCommand::Keep);
     EXPECT_EQ(rig.at(kOneHour, kLost, ApState::On), ApCommand::Keep);
+}
+
+// uses-cert: stamp GOLD D9A1-9ACD-E0C8-710D
+TEST(ApClosingTest, ClosesAfterAFailureOnceTheNetworkIsBack)
+{
+    PolicyRig rig;
+    rig.policy.onFailure(test_time::at(kStart));
+    EXPECT_EQ(rig.at(kStart, kJoined, ApState::Failed), ApCommand::Keep);
+    EXPECT_EQ(rig.at(kJustBeforeClose, kJoined, ApState::Failed),
+              ApCommand::Keep);
+    EXPECT_EQ(rig.at(kCloseDue, kJoined, ApState::Failed),
+              ApCommand::Close);
 }
 
 // uses-cert: stamp GOLD DEAD-A927-27E8-4745

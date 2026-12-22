@@ -3317,7 +3317,8 @@ add_library(setup_ap_policy
   ../components/setup_ap/src/access_point_policy.cpp
   ../components/setup_ap/src/ap_state_cell.cpp
   ../components/setup_ap/src/board_ap_config.cpp
-  ../components/setup_ap/src/access_point_controller.cpp)
+  ../components/setup_ap/src/access_point_controller.cpp
+  ../components/setup_ap/src/setup_ap_section.cpp)
 target_include_directories(setup_ap_policy PUBLIC
   ../components/setup_ap/include)
 target_link_libraries(setup_ap_policy PUBLIC core boot_core)
@@ -3338,6 +3339,8 @@ add_test(NAME ap_policy_tests COMMAND ap_policy_tests)
 find_package(Threads REQUIRED)
 add_executable(ap_shared_tests setup_ap/ap_state_cell_tests.cpp
   setup_ap/board_ap_config_tests.cpp)
+target_include_directories(ap_shared_tests PRIVATE
+  ${CMAKE_CURRENT_SOURCE_DIR})
 target_link_libraries(ap_shared_tests PRIVATE setup_ap_policy
   GTest::gtest_main Threads::Threads)
 add_test(NAME ap_shared_tests COMMAND ap_shared_tests)
@@ -3348,6 +3351,11 @@ target_include_directories(ap_controller_tests PRIVATE
 target_link_libraries(ap_controller_tests PRIVATE setup_ap_policy
   GTest::gtest_main)
 add_test(NAME ap_controller_tests COMMAND ap_controller_tests)
+
+add_executable(ap_health_tests setup_ap/ap_health_tests.cpp)
+target_link_libraries(ap_health_tests PRIVATE setup_ap_policy
+  GTest::gtest_main)
+add_test(NAME ap_health_tests COMMAND ap_health_tests)
 
 # Setup access point, the shell (AP-N6). The IDF seam is compiled for the
 # target only.
