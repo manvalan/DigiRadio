@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 692A-6C88-50B5-CF86
+// uses-cert: stamp-file GOLD 3EEC-0369-1B68-FFBF
 /// @file
 /// In-memory fakes of the sinks, readers, controls and sources of the boot
 /// path, shared by the host tests.
@@ -186,7 +186,7 @@ private:
 };
 
 /// Boot control that records each command and can refuse some of them.
-// uses-cert: stamp GOLD 4EE5-FBAA-249A-FE9A
+// uses-cert: stamp GOLD 3782-0D15-C562-3427
 class FakeBootControl : public boot::IBootControl {
 public:
     /// Binds the control to the shared call log.
@@ -240,14 +240,33 @@ public:
     }
 
     /// Reboots the board.
-    // uses-cert: stamp GOLD AFFF-8C25-5C55-82EF
-    void restart() override { log_.record("control.restart"); }
+    // uses-cert: stamp GOLD 0EAE-70C0-CAAE-8365
+    void restart() override
+    {
+        log_.record("control.restart");
+        restartState_ = boot::RestartState::Scheduled;
+    }
+
+    /// Sets what has been done about a restart.
+    // uses-cert: stamp GOLD 8A97-AD4F-3B2F-803E
+    void setRestartState(boot::RestartState state) noexcept
+    {
+        restartState_ = state;
+    }
+
+    /// Scheduled once restart() has been asked, or what the test set.
+    // uses-cert: stamp GOLD 3A6D-193F-D46E-2519
+    [[nodiscard]] boot::RestartState restartState() const noexcept override
+    {
+        return restartState_;
+    }
 
 private:
     CallLog& log_;
     bool selectFails_ = false;
     bool confirmFails_ = false;
     bool rejectFails_ = false;
+    boot::RestartState restartState_ = boot::RestartState::Idle;
 };
 
 /// Health source that returns a fixed report, set by the test.

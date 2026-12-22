@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C18F-5B5B-33E4-12FF
+// uses-cert: stamp-file GOLD 050F-5968-1B16-D535
 /// @file
 /// Syntax tokens, member names and value names of the JSON the device sends.
 #pragma once
@@ -235,6 +235,12 @@ constexpr char kErrorBodyOverrun[] = "body_overrun";
 
 /// Text of the error code body_overrun.
 constexpr char kMessageBodyOverrun[] = "corpo oltre la dimensione dichiarata";
+
+/// Error code: a restart is already programmed, nothing new may start.
+constexpr char kErrorRestartPending[] = "restart_pending";
+
+/// Text of the error code restart_pending.
+constexpr char kMessageRestartPending[] = "riavvio già programmato";
 
 /// Name of the member with the signal of the joined node, in dBm.
 constexpr char kJsonRssiField[] = "rssi";

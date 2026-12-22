@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C5D6-C911-CC8D-6C6A
+// uses-cert: stamp-file GOLD 7EC8-48FB-BE09-84FE
 /// @file
 /// Fakes of the app, reset, GPIO and restart seams of the boot-shell tests.
 /// Each keeps what the test set and what the shell asked, in its own fields.
@@ -77,8 +77,8 @@ public:
 };
 
 /// Restart seam that records each delay it was asked for, without rebooting.
-// uses-cert: stamp GOLD 8258-9DE3-F2F3-8861
-class FakeEspRestartApi final : public boot_shell::IEspRestartApi {
+// uses-cert: stamp GOLD 1BFC-A045-5F91-90EC
+class FakeEspRestartApi final : public boot_shell::IEspDeferredRestart {
 public:
     /// Records the delay and does not reboot.
     void restartAfter(core::Delay<core::ms> delay) override;
@@ -86,6 +86,9 @@ public:
     /// Every delay requested, in order.
     [[nodiscard]] const std::vector<core::Delay<core::ms>>& delays()
         const noexcept;
+
+    /// Scheduled once a delay has been asked for.
+    [[nodiscard]] boot::RestartState state() const noexcept override;
 
 private:
     std::vector<core::Delay<core::ms>> delays_;
